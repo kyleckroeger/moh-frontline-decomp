@@ -347,3 +347,15 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   to lose it. Volatile stack slots of inlines follow expansion depth: after the rewrite the two sqrtf
   volatiles swapped (motion's sqrtf one level shallower than away.Normalize()'s); a one-line wrapper,
   `static inline float MotionLength(const CVector3& v) { return v.Length(); }`, restored the order.
+- **When every node is far from K, the colour order is index order: place each web by its kind** (bg, coalescing
+  sweep 2026-11-29, CScene::Draw 18 -> 0). simadd.py showed all callee webs pushed in sweep 1 (visit degrees
+  14-21), so pops run from the highest vreg down and each takes the lowest obtained callee register no
+  coloured neighbour holds. Reading the original's colours back gives the required index order (here: two
+  camera reloads > the hoisted &m_tm192 temp > the draw loop's node > the first camera load > the light loop's
+  node). The three index bands are fixed: inline-expanded locals (created at expansion) > optimizer '@' temps
+  (later-created = lower) > user locals (reverse declaration order) > params. So: reloads that must colour first
+  become locals of member inlines holding their statements (SetupView, SetupFog); a value that must colour
+  below a user local becomes a user local (`vr.p = &(camera = m_camera)->m_tm192;` made the first load the
+  named camera while the promoted field vr stays a temp and keeps the hoist); user locals are ordered by
+  declaring them up front (`ISceneNode* node2; CCamera* camera;`). nmap.py printed STUCK here, but its
+  solver was wrong: hand-checking the pop order against the rule showed the original's colours were feasible.

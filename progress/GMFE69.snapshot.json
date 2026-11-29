@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1322276,
+    "matching_code_bytes": 1322908,
     "total_executable_code_bytes": 1414572,
-    "percent": 93.47534095118523,
+    "percent": 93.52001877599726,
     "categories": {
-      "reconstructed_game": 1085516,
+      "reconstructed_game": 1086148,
       "restored_library": 236760
     },
-    "matching_functions": 4952
+    "matching_functions": 4953
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -849,6 +849,7 @@
     "src/game/scene_closestplayer.cpp": "f940281f17979f0261bfa1ce5256b69e34d60375f6c9cd4d7af3d21eb85e9688",
     "src/game/scene_cmppairs.cpp": "890c6395e089c320ecc5e811ffa6ed4a329b5bbabe58fe2582d0de41611927e1",
     "src/game/scene_copy.cpp": "4dab252a944af634a2752e0df4aa980286d48c21c1d477eb2d757bee92dc79c2",
+    "src/game/scene_draw.cpp": "b5557941880d6f690844df29890bbb5b1ded85b5cc5ce0119a53b1536b9808ff",
     "src/game/scene_dtor.cpp": "4aa6edd83acb0f68575c0e70d7bf37ad26947e05aaac35b56432a01c93660074",
     "src/game/scene_fast.cpp": "9192175a69280b76a454aa97062c5e22c5c44d468f3270aa085d3bbd6260d176",
     "src/game/scene_fastvec_commands.cpp": "8e60072d01521f10ead2e51cea2e332d3b0ffaed6f7a1c95ce7e9fbd39cc17a6",
@@ -2148,7 +2149,7 @@
     "config/GMFE69/printf.json": "99130232b41dba4e0aa3f60aeb58e6020463cc30757edc204a72c608f46a890d",
     "config/GMFE69/printn3.json": "1b059db9124e39533bcc03c1a998aba35679bdfacb741be624a406fc37db7524",
     "config/GMFE69/printstr.json": "6c8e435abd4a0a942e15683b23398deea22caffd8f51111fcc53e69df75d09d7",
-    "config/GMFE69/project.json": "dbc8082135c7ebdd80f9911b21ccd61e652eb096c5673adf8e9bd63bcbf09fc9",
+    "config/GMFE69/project.json": "452e405ff6cb059c253b8b233d0d257acf3794d597e59bd3ac37fadf607355a4",
     "config/GMFE69/projectilebullet.json": "25e5e2ee4ef62017e0f7fb5a51e09ec10c0ea9e5688326434b4e016c4b2a2b09",
     "config/GMFE69/propdat.json": "0273b02d660a4a7864417ce18bf2258c6b9fb702dd64c5d61d0484f5e94ec462",
     "config/GMFE69/proxtrig_leafs.json": "4c6b859312c1da8b7c48c1bdfd28740823956ede838c03f5beb93fc716e65563",
@@ -2212,6 +2213,7 @@
     "config/GMFE69/scene_closestplayer.json": "a4a4b537ad38a9dfdeeb72f01ee174d956c212ceee72e9710ce4bd506ac38dfe",
     "config/GMFE69/scene_cmppairs.json": "53c62a986628b011097285325fe98080150641d06bbc6cacc4e72a12e05ec214",
     "config/GMFE69/scene_copy.json": "7dca4e054b8f7dbdf72fc2602de0e56a5d520cd32eb460ac6c9ae537e49b3372",
+    "config/GMFE69/scene_draw.json": "ae5f0e37946fea82a26c06ae5aaac432da55e0dcf10c79984be3431b74371cd9",
     "config/GMFE69/scene_dtor.json": "9d01d145658b33f01e6e9351758a147ba497fd065c767e592c10dc16110ad866",
     "config/GMFE69/scene_fast.json": "fb7515f84bec3f536df9e11090b3580c9b4755954e4582acb02e2e964c4ab43b",
     "config/GMFE69/scene_fastvec_commands.json": "561165448f25d21724e7bc0e8919a54548643bf9e9ba5e2373ebb92da0331ea1",
@@ -43180,6 +43182,45 @@
       "discarded_functions": [],
       "object_sha256": "5a43370be80cb75223ce50774417d19da3f80bf2eca62d652f1cdfe749f87672",
       "linked_sha256": "6a2fa715ab9e2c47124549b66c2e06c6b237d481281c442c33b862f6e777556c"
+    },
+    {
+      "id": "scene_draw",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 632,
+      "compiler_family": "GC",
+      "compiler_version": "1.3.2",
+      "compiler_flags": [
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "on",
+        "-O4,p",
+        "-inline",
+        "deferred,auto",
+        "-pragma",
+        "cats off",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-str",
+        "reuse,readonly",
+        "-use_lmw_stmw",
+        "on",
+        "-fp_contract",
+        "on"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "e40beb56b2a8c1c442a34795087e7a70045883de1bef6a68312a8d9ccccc06c8",
+      "linked_sha256": "bbff1daf474ce847796b64d911208f383b7eb41220bcbf4fbc2f55b330bf99eb"
     }
   ],
   "code_map": {
@@ -43634,13 +43675,6 @@
             "size": 800,
             "kind": "function",
             "name": "SweepAllExtents__6CSceneFv",
-            "evidence": "exception-index"
-          },
-          {
-            "address": "0x800da67c",
-            "size": 632,
-            "kind": "function",
-            "name": "Draw__6CSceneFR9CViewportR7CScreenR11CRenderListR4CFog",
             "evidence": "exception-index"
           }
         ]

@@ -986,7 +986,8 @@
     "explosion_obstruct.json",
     "ShellMenu_shellinit.json",
     "staticobjfactory.json",
-    "smixer_slice.json"
+    "smixer_slice.json",
+    "scene_draw.json"
   ],
   "progress": {
     "code_bytes": 1414572,

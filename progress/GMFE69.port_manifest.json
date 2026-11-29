@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
  "target": "GMFE69",
- "verified_units": 986,
- "function_bytes_by_status": {"consistent": 86372, "differs": 4532, "exact": 1220, "verified": 1313432},
+ "verified_units": 987,
+ "function_bytes_by_status": {"consistent": 85740, "differs": 4532, "exact": 1220, "verified": 1314064},
  "data_bytes_owned": 823816,
  "data_bytes_total": 1976252,
  "functions": [
@@ -2804,7 +2804,7 @@
  [2148376952, 508, "RemoveNodeExtents__6CSceneFR10ISceneNode", "verified", "src/game/scene_rmextents.cpp"],
  [2148377460, 460, "AddNodeExtents__6CSceneFR10ISceneNode", "verified", "src/game/scene_rmextents.cpp"],
  [2148377920, 316, "FindClosestPlayer__6CSceneF8CVector3", "verified", "src/game/scene_closestplayer.cpp"],
- [2148378236, 632, "Draw__6CSceneFR9CViewportR7CScreenR11CRenderListR4CFog", "consistent", "research/drafts/Draw.800da67c.cpp"],
+ [2148378236, 632, "Draw__6CSceneFR9CViewportR7CScreenR11CRenderListR4CFog", "verified", "src/game/scene_draw.cpp"],
  [2148378868, 2848, "Update__6CSceneFf", "verified", "src/game/scene_update.cpp"],
  [2148381716, 68, "__dt__Q23dwi28vec_const_iter<10CCollision>Fv", "verified", "src/game/scene_vecconst_dtor.cpp"],
  [2148381784, 360, "VisitAllNodesInVolume__6CSceneFRQ23dwi22IVisitor<10ISceneNode>RC7IVolumeQ210ISceneNode11EVolumeTypeb", "verified", "src/game/scene_visit.cpp"],
