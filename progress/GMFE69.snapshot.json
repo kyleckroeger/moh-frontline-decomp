@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1309504,
+    "matching_code_bytes": 1311632,
     "total_executable_code_bytes": 1414572,
-    "percent": 92.57245301052191,
+    "percent": 92.72288720545862,
     "categories": {
-      "reconstructed_game": 1072744,
+      "reconstructed_game": 1074872,
       "restored_library": 236760
     },
-    "matching_functions": 4943
+    "matching_functions": 4944
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -827,7 +827,7 @@
     "src/game/popup_displaytime.cpp": "c9abb6ed64f8b7462455519b152a90a5d0289f7ee9aa2227a6ffffec1a65e226",
     "src/game/projectilebullet.cpp": "7c604596e8352ef11e67698713a4990e2d184f80d22d86f5950c76838d23f76d",
     "src/game/propdat.cpp": "8090ceb8114946edc432e117f5db4f2ec6d15e73ba2242be625237aa499f597e",
-    "src/game/proxtrig_leafs.cpp": "a7c15cba3dcaaba09a4aa6fd461fe50fd1e590e679487961ad5d8952875175ee",
+    "src/game/proxtrig_leafs.cpp": "676ce912e8290132e52f759853ef140e57e6e495e38134f37345f1d9e7936e23",
     "src/game/proxtrig_messages.cpp": "c3926a3826dc3009524557ef6a3d0dcc9a6b41e89186d2eb89e142d1ae3a661d",
     "src/game/proxtrig_point.cpp": "34e72e141b46146bc6fc9e8629437b88b38d911202519edd57647e613479b456",
     "src/game/publisher.cpp": "be8db65e325ce14946ab26154cef64008f577aaf7689b22bd3ac8b297ad78b23",
@@ -2152,7 +2152,7 @@
     "config/GMFE69/project.json": "c30178f2f0353225f4d304f2d7dd759e7f47e42d7e6a3da70a160e29858f634e",
     "config/GMFE69/projectilebullet.json": "25e5e2ee4ef62017e0f7fb5a51e09ec10c0ea9e5688326434b4e016c4b2a2b09",
     "config/GMFE69/propdat.json": "0273b02d660a4a7864417ce18bf2258c6b9fb702dd64c5d61d0484f5e94ec462",
-    "config/GMFE69/proxtrig_leafs.json": "763286d4162fb0d337b5d9cb7d358824f3b2d3a29bc16ad23b2e85c11b8f53b2",
+    "config/GMFE69/proxtrig_leafs.json": "4c6b859312c1da8b7c48c1bdfd28740823956ede838c03f5beb93fc716e65563",
     "config/GMFE69/proxtrig_messages.json": "cea2e033de7a75cdd3a1f367321e7e72a4b229de014b5686a4ba271adaf3bcd8",
     "config/GMFE69/proxtrig_point.json": "4cc0e67ce6e6b2978ae534775da9f9b12756fa95ef14f72913a0c133dbdeca1e",
     "config/GMFE69/ptmf.json": "b261bfb2316a4aae28596c05a3ae448164b71e7fc35a597b7f09e1115a699973",
@@ -36892,8 +36892,8 @@
     {
       "id": "proxtrig_leafs",
       "category": "reconstructed_game",
-      "functions": 2,
-      "code_bytes": 1012,
+      "functions": 3,
+      "code_bytes": 3140,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -36925,8 +36925,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "777d2c240f8498187487d5cef2c2a1f14ebe4bc879efd2cab5a3b1b24a4ae723",
-      "linked_sha256": "e99b0c51610a8bf0222c976f8cb426598e9b6d9fc9c54757d04635be7331d007"
+      "object_sha256": "b72272e75374b5073e52f40a09d7deea3b3fa8e6bbde1e6a495be2b3fe985ea5",
+      "linked_sha256": "2772eae220da5a82b4e48ac3061295c36bd5dcd44f2bbe8c88cb1819a901b375"
     },
     {
       "id": "AIObject_reachable",
@@ -43279,20 +43279,6 @@
             "size": 1640,
             "kind": "function",
             "name": "CreateDumpObject__FRC8CVector3RC11CQuaternionii",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/proxtrig.cpp [symbol evidence]",
-        "file_record": 23,
-        "file_name": "proxtrig.cpp",
-        "ranges": [
-          {
-            "address": "0x80046378",
-            "size": 2128,
-            "kind": "function",
-            "name": "UpdateProximityTriggerStatus__Fv",
             "evidence": "exception-index"
           }
         ]

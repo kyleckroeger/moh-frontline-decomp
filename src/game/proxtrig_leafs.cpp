@@ -15,8 +15,15 @@
 // from g_pPBSPHead, alternating between the y and x splits, to the leaf to
 // check; then the enter and leave messages are sent. The node and object
 // views, the leaf bounds and the inline tests are inferred; the order of the
-// coordinate locals gives the original's loads. The rest of the file is in
-// other units.
+// coordinate locals gives the original's loads. UpdateProximityTriggerStatus
+// (0x80046378) counts the pop-up message timer down and runs the same update
+// for the active players, then the German, box and tank lists (boxes and tanks
+// only when their static or hierarchical object uses triggers). The player
+// copy and the list copy of the update are separate inlines: the players'
+// object is a single-use local, and the list copy toggles the axis with '!'
+// (same code; it gives the German-list pointer one more neighbour, so it is
+// pushed in the second simplify sweep and takes r31 like the original). The
+// rest of the file is in other units.
 #include "game/CVector3.h"
 
 struct PropPlane4 {
@@ -151,7 +158,8 @@ struct BSObjectView {
 class BSGO_Basic {
 public:
     BSObjectView* m_object;
-    unsigned char unknown04[8];
+    BSGO_Basic* m_next;
+    unsigned char unknown08[4];
 
     virtual void Destroy();
     virtual int GetScriptData();
@@ -214,4 +222,133 @@ void ForceUpdateProximityTriggerStatus(BSGO_Basic* object, bool flag) {
         axis = axis == false;
     }
     TriggerEnterAndLeaveMessages(object, true);
+}
+
+struct CTriggerUser {
+    unsigned char unknown000[0x1e0];
+    unsigned char bit7 : 1;
+    unsigned char bit6 : 1;
+    unsigned char bit5 : 1;
+    unsigned char bit4 : 1;
+    unsigned char bit3 : 1;
+    unsigned char bit2 : 1;
+};
+
+inline bool UsesTriggers(const CTriggerUser* user) {
+    bool result = false;
+    if (user->bit6 || user->bit5 || user->bit2)
+        result = true;
+    return result;
+}
+
+inline void UpdateStatus(BSGO_Basic* object, bool a, bool b) {
+    _ProximityData* data = object->GetProximityData();
+    if (!data)
+        return;
+    if (object->m_object && object->m_object->m_value10 == -1)
+        return;
+    CVector3 pos;
+    object->GetSceneNode()->GetPosition(pos);
+    if (IsInLeaf(data->leaf, pos)) {
+        CheckLeafsTriggers(data->leaf, pos, data, a, b);
+        TriggerEnterAndLeaveMessages(object, a);
+        return;
+    }
+    float y = pos.y;
+    bool axis = true;
+    float x = pos.x;
+    _PropBSPNode* node = g_pPBSPHead;
+    for (;;) {
+        if (IsInFront(node, y, x, axis)) {
+            if (node->backIsLeaf) {
+                CheckLeafsTriggers(node->back.leaf, pos, data, a, b);
+                break;
+            }
+            node = node->back.node;
+        } else {
+            if (node->frontIsLeaf) {
+                CheckLeafsTriggers(node->front.leaf, pos, data, a, b);
+                break;
+            }
+            node = node->front.node;
+        }
+        axis = !axis;
+    }
+    TriggerEnterAndLeaveMessages(object, a);
+}
+
+struct CPlayerView {
+    unsigned char unknown000[0x398];
+    unsigned char active : 1;
+    unsigned char unknown399[0x770 - 0x399];
+    BSGO_Basic m_object;
+};
+
+#include "game/CScene.h"
+
+
+extern CScene g_scene;
+extern int g_PopUpMsgTimer;
+extern BSGO_Basic* g_pGermanList;
+extern BSGO_Basic* g_pBoxList;
+extern BSGO_Basic* g_pTankList;
+
+inline void UpdatePlayerStatus(CPlayerView* player, bool a, bool b) {
+    BSGO_Basic* object = &player->m_object;
+    _ProximityData* data = object->GetProximityData();
+    if (!data)
+        return;
+    if (object->m_object && object->m_object->m_value10 == -1)
+        return;
+    CVector3 pos;
+    object->GetSceneNode()->GetPosition(pos);
+    if (IsInLeaf(data->leaf, pos)) {
+        CheckLeafsTriggers(data->leaf, pos, data, a, b);
+        TriggerEnterAndLeaveMessages(object, a);
+        return;
+    }
+    float y = pos.y;
+    bool axis = true;
+    float x = pos.x;
+    _PropBSPNode* node = g_pPBSPHead;
+    for (;;) {
+        if (IsInFront(node, y, x, axis)) {
+            if (node->backIsLeaf) {
+                CheckLeafsTriggers(node->back.leaf, pos, data, a, b);
+                break;
+            }
+            node = node->back.node;
+        } else {
+            if (node->frontIsLeaf) {
+                CheckLeafsTriggers(node->front.leaf, pos, data, a, b);
+                break;
+            }
+            node = node->front.node;
+        }
+        axis = axis == false;
+    }
+    TriggerEnterAndLeaveMessages(object, a);
+}
+void UpdateProximityTriggerStatus() {
+    int i;
+    BSGO_Basic* user;
+    if (g_PopUpMsgTimer > 0)
+        g_PopUpMsgTimer--;
+    for (i = 0; i < g_scene.m_playerCount; i++) {
+        CPlayerView* player = (CPlayerView*)g_scene.GetPlayer(i);
+        if (player && player->active)
+            UpdatePlayerStatus(player, false, false);
+    }
+    for (user = g_pGermanList; user; user = user->m_next)
+        UpdateStatus(user, true, false);
+    for (user = g_pBoxList; user; user = user->m_next) {
+        CTriggerUser* t = (CTriggerUser*)user->GetSceneNode()->AsStaticObject();
+        if (t && UsesTriggers(t))
+            UpdateStatus(user, true, false);
+    }
+    for (user = g_pTankList; user; user = user->m_next) {
+        CTriggerUser* t = (CTriggerUser*)user->GetSceneNode()->AsHierObject();
+        if (t && UsesTriggers(t))
+            UpdateStatus(user, true, false);
+    }
 }

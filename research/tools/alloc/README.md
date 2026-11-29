@@ -86,3 +86,8 @@ open rows on 2026-11-18 is research/notes/matching-triage-2026-11-18.tsv.
   pre-allocation order is consistent with the original's colouring: two values sharing an original
   register must have disjoint live ranges in the pre-allocation order (MechFollowPath: this showed that
   no argument order could work and that yaw/pitch needed an extra copy node, i.e. non-propagated locals).
+- `simadd.py <tracer json> <record> [name=+n ...]` (cA, 2026-11-29): sim2 with each callee node's degree
+  printed AT ITS VISIT in every sweep (sim2 prints sweep-start degrees), optionally with extra degree on
+  named nodes; prints the callee push order. A node at exactly K = 29 at its visit is one respelling away
+  from the other sweep (SNDtimeremaining, UpdateProximityTriggerStatus). The record index is the tracer
+  record of the function (list them from the JSON; `max` in sim2 can pick another function of the file).

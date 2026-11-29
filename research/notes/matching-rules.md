@@ -261,3 +261,8 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   degree 28, pushed in sweep 1, coloured after voice/result (r29). Then the user locals' reverse
   declaration order decides voice r31 > result r30. When a temp is one degree short of sweep 1
   (sim2 prints the degree at sweep start), look for a respelling that moves its number up by one.
+  Same lever the other way (UpdateProximityTriggerStatus 9 -> 0): a user pointer one degree short of
+  being stuck (28 at its sweep-1 visit) coloured late into r29; `axis = !axis;` for
+  `axis = axis == false;` inside the inline it spans compiles the same but adds one degree to every web
+  live across it, so it is pushed in sweep 2 and takes r31. Respellings of a boolean toggle are a cheap
+  degree knob; check sim2's visit degrees (research/tools/alloc/simadd.py prints them) before and after.
