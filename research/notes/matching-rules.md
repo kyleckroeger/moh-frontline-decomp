@@ -420,6 +420,12 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   same under both), while a few 1.3.2-matched units (pathxSND, path_stop, ssysreal, seffect, saemsmbf) break
   under 1.3. random/iSNDrandom (62/63) score the same under both versions with their current drafts: their
   `addi r7,r4,0` (first carry-in 0) needs a source whose zero reaches the backend as an ADDI, still open.
+  Disassembly diff of the two CP workers (1.3 0x573850 vs 1.3.2 0x574510): 1.3.2 added only the ADDI case's
+  "imm kind 2" check and "imm 0 -> MR"; ADD + LI 0 -> MR is in both. Under 1.3 the front end still folds every
+  carry-in-0 spelling tried (literal, typed locals, x-x, arrays, pointers, casts, pointer-typed `+ 0`, inline
+  step bodies, one-trip loops with index or pointer IVs; scratch/addi0/genr*.py, kern*.cpp), and stored
+  `t = s + 1; u = t - 1` stays two ADDIs (56a590 does not merge them). So random's zero most likely comes from
+  a backend IV (strength reduction) or another pass that only runs on a shape not found yet.
   Pragmas (opt_propagation, peephole, optimization_level 1-3, ...) never leave one under 1.3.2.
 - **Frame slots** (one; assign_locals_to_memory 0x4f8e60): after the IR optimizer, a local gets a slot only if the
   final IR references it and it is not in a register; slots go in size passes (<=1, <=2, <=4, <=8 ... <=512, rest),
