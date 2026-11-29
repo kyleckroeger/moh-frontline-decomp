@@ -1,9 +1,20 @@
-// Research draft for CShellMenu::MemoryCardBootUpPortCheck (0x800e270c), part of ShellMenu.cpp.
-// Includes the file's constant-block header so the strings sit at the original block offsets
-// (Formatting @792 before erase @832). CFont is 40 bytes (CRenderBin + m_data + m_texture).
-// ShowFormatting and ShowFormatFailed are single-use inline helpers: inline-expanded locals are laid
-// out below the user locals, the later inline lowest, which gives the original's stack slots.
-#include "../src/game/ShellMenu_block.h"
+// A fragment of ShellMenu.cpp (0x800e270c): CShellMenu::MemoryCardBootUpPortCheck. At boot it asks
+// MemoryCardSlotOkForStartup about the card in the slot and, until the card is usable or the player
+// continues (input 128), draws the matching message page; input 127 resets the console on the
+// space pages (mode 1) and formats the card on the format pages (mode 2: 60 frames of
+// "formatting", then a failure page if Format fails). The last format page passes the slot
+// check's result to sprintf where the slot letter belongs (original behaviour, kept).
+// Class layouts are inferred views of what this function uses. ShellMenu_block.h recreates the
+// constant block (Formatting @792 before erase @832). CFont is 40 bytes here. ShowFormatting and
+// ShowFormatFailed are single-use inlines: inline-expanded locals are laid out below the user
+// locals, the later inline lowest, which gives the original's stack slots.
+// Register shape (research/notes/matching-rules.md, coalescing sweep 2026-11-29): the second
+// overhead-size argument goes through a returning inline (one more coalesced copy in the loop);
+// the scale and the f1 page's erase string are fields of register-promoted local structs (optimizer
+// temporaries, not named locals); the line step is '(int)spacing' at each use so that LICM hoists it
+// after the loop's 50.0f * scale; each inline reloads the scale into its own local before its
+// multiply.
+#include "ShellMenu_block.h"
 void* TLT_LoadFileNormal(const char*, int*, int);
 enum ERenderPriority {};
 #include "game/CColor.h"
@@ -86,11 +97,11 @@ public:
 
 
 inline void CShellMenu::ShowFormatting(CFont& font, int slot) {
-    float line = g_screen.m_scaleY;
-    line *= 50.0f;
+    float s = g_screen.m_scaleY;
     char working[128];
     int i = 0;
     char letter = slot == 0 ? 'A' : 'B';
+    float line = 50.0f * s;
     do {
         i++;
         sprintf(working, m_messages.GetText(842), (int)letter);
@@ -110,9 +121,9 @@ inline void CShellMenu::ShowFormatting(CFont& font, int slot) {
 
 inline void CShellMenu::ShowFormatFailed(CFont& font, char letter) {
     char failed[80];
-    float failY = g_screen.m_scaleY;
-    failY *= 50.0f;
+    float s = g_screen.m_scaleY;
     do {
+        float failY = 50.0f * s;
         font.DrawTextCentered(failY, m_messages.GetText(835));
         float next = failY;
         next += 22.0f;
@@ -129,8 +140,8 @@ inline void CShellMenu::ShowFormatFailed(CFont& font, char letter) {
     } while (!g_inputMgr.GetValueAnyPlayer(128));
 }
 
+static inline int Overhead(CMemoryCard* c) { return c->GetSaveGameOverheadSize(false); }
 bool CShellMenu::MemoryCardBootUpPortCheck(int slot) {
-    int step;
     bool done;
     const char* data;
     int mode;
@@ -144,25 +155,25 @@ bool CShellMenu::MemoryCardBootUpPortCheck(int slot) {
     bool f1, f2, f3, f4;
     bool formatted;
     bool f5, f6;
-    char letter = slot != 0 ? 'B' : 'A';
     formatted = false;
-    float scale = g_screen.m_scaleY;
+    char letter = slot != 0 ? 'B' : 'A';
+    struct Scale { float y; } scale;
+    scale.y = g_screen.m_scaleY;
     result = true;
     data = (const char*)TLT_LoadFileNormal("data\\objFont.gfn", 0, 0);
     CFont font(data, (ERenderPriority)111);
     font.SetColor(CColor(95, 95, 95, 128));
     g_inputMgr.Update(1.0f);
     float spacing = 22.0f;
-    step = (int)spacing;
     do {
-        float top = 50.0f * scale;
+        float top = 50.0f * scale.y;
         char text[260];
         char fileText[256];
         char blockText[256];
         char format3[80];
         char format1[80];
         char format2[80];
-        bool ok = MemoryCardSlotOkForStartup(m_card, slot, m_card->GetSaveGameOverheadSize(false), m_card->GetSaveGameOverheadSize(false), &a0, &f1, &blocks, &f2, &f3, &f4, &formatted, &status, &f5, &f6);
+        bool ok = MemoryCardSlotOkForStartup(m_card, slot, m_card->GetSaveGameOverheadSize(false), Overhead(m_card), &a0, &f1, &blocks, &f2, &f3, &f4, &formatted, &status, &f5, &f6);
         if (formatted)
             break;
         if (!ok || !f4) {
@@ -276,14 +287,14 @@ bool CShellMenu::MemoryCardBootUpPortCheck(int slot) {
                 font.DrawTextCentered(y, text);
                 y += 22.0f;
                 fmt = "Formatting the Memory Card in Slot %c";
-                erase = "will erase all previously saved data.";
+                struct Er { const char* p; } er; er.p = "will erase all previously saved data.";
                 y += 22.0f;
                 // The original passes the slot check's result here, not the slot letter
                 // (extsb of the kept MemoryCardSlotOkForStartup result): an original bug.
                 sprintf(format2, fmt, (char)ok);
                 font.DrawTextCentered(y, format2);
                 y += 22.0f;
-                font.DrawTextCentered(y, erase);
+                font.DrawTextCentered(y, er.p);
                 mode = 2;
             } else {
                 if (!f4) {
@@ -295,22 +306,22 @@ bool CShellMenu::MemoryCardBootUpPortCheck(int slot) {
                     if (f6) {
                         line = (int)top;
                         font.DrawTextCentered((float)line, "Insufficient free files to save a new file on the");
-                        line += step;
+                        line += (int)spacing;
                         sprintf(fileText, "Memory Card in Slot %c. ", (int)letter);
                         font.DrawTextCentered((float)line, fileText);
-                        line += step;
+                        line += (int)spacing;
                         font.DrawTextCentered((float)line, "This game requires at least 2 files and 4 blocks to");
-                        line += step;
+                        line += (int)spacing;
                         font.DrawTextCentered((float)line, "save, 1 file and 2 blocks are needed for the Preference");
-                        line += step;
+                        line += (int)spacing;
                         font.DrawTextCentered((float)line, "file and 1 file and 2 blocks for each Save Game file.");
-                        line += step;
+                        line += (int)spacing;
                         font.DrawTextCentered((float)line, "Existing files may be loaded and overwritten.");
-                        line += step;
+                        line += (int)spacing;
                         font.DrawTextCentered((float)line, "Press the B Button to manage the Memory Card");
-                        line += step;
+                        line += (int)spacing;
                         font.DrawTextCentered((float)line, "or press the A Button to continue.");
-                        line += step;
+                        line += (int)spacing;
                         y = (float)line;
                     } else {
                         sprintf(text, m_messages.GetText(788), (int)letter);
@@ -320,22 +331,22 @@ bool CShellMenu::MemoryCardBootUpPortCheck(int slot) {
                 } else if (f6) {
                     line = (int)top;
                     font.DrawTextCentered((float)line, "Insufficient free blocks to save a new file on the");
-                    line += step;
+                    line += (int)spacing;
                     sprintf(blockText, "Memory Card in Slot %c. ", (int)letter);
                     font.DrawTextCentered((float)line, blockText);
-                    line += step;
+                    line += (int)spacing;
                     font.DrawTextCentered((float)line, "This game requires at least 2 files and 4 blocks to");
-                    line += step;
+                    line += (int)spacing;
                     font.DrawTextCentered((float)line, "save, 1 file and 2 blocks are needed for the Preference");
-                    line += step;
+                    line += (int)spacing;
                     font.DrawTextCentered((float)line, "file and 1 file and 2 blocks for each Save Game file.");
-                    line += step;
+                    line += (int)spacing;
                     font.DrawTextCentered((float)line, "Existing files may be loaded and overwritten.");
-                    line += step;
+                    line += (int)spacing;
                     font.DrawTextCentered((float)line, "Press the B Button to manage the Memory Card");
-                    line += step;
+                    line += (int)spacing;
                     font.DrawTextCentered((float)line, "or press the A Button to continue.");
-                    line += step;
+                    line += (int)spacing;
                     y = (float)line;
                 } else {
                     sprintf(text, m_messages.GetText(789), (int)letter);

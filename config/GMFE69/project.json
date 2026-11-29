@@ -988,7 +988,8 @@
     "staticobjfactory.json",
     "smixer_slice.json",
     "scene_draw.json",
-    "UserInterface_bulletstats.json"
+    "UserInterface_bulletstats.json",
+    "ShellMenu_portcheck.json"
   ],
   "progress": {
     "code_bytes": 1414572,

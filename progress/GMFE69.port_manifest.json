@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
  "target": "GMFE69",
- "verified_units": 988,
- "function_bytes_by_status": {"consistent": 83892, "differs": 4532, "exact": 1220, "verified": 1315912},
+ "verified_units": 989,
+ "function_bytes_by_status": {"consistent": 78868, "differs": 4532, "exact": 1220, "verified": 1320936},
  "data_bytes_owned": 823816,
  "data_bytes_total": 1976252,
  "functions": [
@@ -2912,7 +2912,7 @@
  [2148409344, 824, "CheckDataCRC__10CShellMenuCFPUciUl", "verified", "src/game/ShellMenu_fade.cpp"],
  [2148410168, 176, "LoadData__10CShellMenuFv", "verified", "src/game/ShellMenu_load.cpp"],
  [2148410344, 804, "SaveData__10CShellMenuFv", "verified", "src/game/ShellMenu_load.cpp"],
- [2148411148, 5024, "MemoryCardBootUpPortCheck__10CShellMenuFi", "consistent", "research/drafts/MemoryCardBootUpPortCheck.800e270c.cpp"],
+ [2148411148, 5024, "MemoryCardBootUpPortCheck__10CShellMenuFi", "verified", "src/game/ShellMenu_portcheck.cpp"],
  [2148416172, 624, "MemoryCardBootUpCheck__10CShellMenuFv", "verified", "src/game/ShellMenu_bootcheck.cpp"],
  [2148416796, 724, "CorruptFileDialog__10CShellMenuFPccPcibiPCcPCc", "verified", "src/game/ShellMenu_corrupt.cpp"],
  [2148417520, 556, "MemoryCardSlotOkForStartup__FP11CMemoryCardiiiPiPbPiPbPbPbPbPiPbPb", "verified", "src/game/ShellMenu_cardsize.cpp"],

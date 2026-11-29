@@ -30,7 +30,7 @@ declaration per class. It sets the overall order; these priorities apply within 
 ## What is left
 
 <!-- sync_docs:status -->
-Verified: **1,324,756 / 1,414,572 code bytes (93.65%)**. Left: about 89.6 KB in 55 functions across 37 source files.
+Verified: **1,329,780 / 1,414,572 code bytes (94.01%)**. Left: about 84.6 KB in 54 functions across 37 source files.
 
 | Priority | Area | Left | Main files |
 | ---: | --- | ---: | --- |
@@ -40,14 +40,14 @@ Verified: **1,324,756 / 1,414,572 code bytes (93.65%)**. Left: about 89.6 KB in 
 | 1 | AI | 11.6 KB | `Soldier_object.cpp`, `AISplinePath.cpp`, `AIFilter.cpp`, `PathNodeList.cpp`, `CoverPoint.cpp` |
 | 2 | Rendering | 12.3 KB | `particlesystem.cpp`, `compartment.cpp`, `scene.cpp`, `staticmesh.cpp`, `font.cpp` |
 | 2 | Audio | 7.0 KB | `path.c`, `salloc.c`, `spktplay.c`, `smixer.c` |
-| 2 | Shell and HUD | 5.9 KB | `ShellMenu.cpp` |
 | 2 | System | 3.1 KB | `toilet.cpp`, `debug_prof.cpp`, `aramalloc.cpp` |
+| 2 | Shell and HUD | 0.9 KB | `ShellMenu.cpp` |
 | 2 | Video | 0.6 KB | `swvideodisplaylist.cpp` |
 | 3 | Multiplayer (by name) | 8.4 KB | `BIFunc_UpdateFragCount`, `DrawFragCount`, `InitMultiplayer`, `BIFunc_MPAddPlayerHealth` |
 
-Priority 1 is 52.3 KB and would take the project to 97.4% at most.
+Priority 1 is 52.3 KB and would take the project to 97.7% at most.
 
-Partial-source sweep: 1 code-exact, not yet linked (1.2 KB), 53 consistent (83.9 KB), 1 flagged as differing (4.5 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
+Partial-source sweep: 1 code-exact, not yet linked (1.2 KB), 52 consistent (78.9 KB), 1 flagged as differing (4.5 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
 
 Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 50 of the 58 drafts proven in play (`docs/Dolphin.md`).
 <!-- /sync_docs:status -->

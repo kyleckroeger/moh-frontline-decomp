@@ -370,3 +370,23 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   store is forwarded: same code, the value becomes a late codegen vreg), and `sum = 0.5f * (sum + b)` numbers
   the constant before what follows where `sum += b; sum *= 0.5f;` did not. fitF_greedy.py names which node's
   number is wrong; when it asks for a named local "numbered last", the value should not be a named local at all.
+- **An order difference in a block with deleted copies is a post-RA colour question** (bg2, coalescing sweep
+  2026-11-29, CShellMenu::MemoryCardBootUpPortCheck 16 -> 0). The original's `extsb r5,r16; addi r4,fmt; addi r16,erase`
+  looked like a pre-RA tie lost on input order, but sched.py showed the block rescheduled after allocation (two
+  argument copies deleted by 57a596 there). In that pass the extsb is chosen first only because erase reuses ok's
+  register r16: the WAR edge to `addi r16` gives the extsb a successor it makes ready. So fix the colour, not the
+  statement order: erase's split web (an '@' temp) was numbered below another inline's char temp in the same simplify
+  sweep and took r15; writing that branch's string as a promoted struct field (`struct Er { const char* p; } er;
+  er.p = "..."`) renumbered it and gave r16. When an order difference sits in a block sched.py lists under 57a596,
+  replay it with the original's registers (blk.py) before searching source orders. For simplify on records sim2.py
+  does not reproduce (spill sweeps), big3's pessimistic pick min(uses/degree) (scratch/loop6/bg2/s4.py) did, up to the
+  last few top nodes.
+- **Codegen vregs follow generation order; LICM hoists invariants in loop order** (same function). Volatile swaps
+  between short codegen webs (`li r0,0` vs `or r5`) are index order: move the statement whose value must colour last
+  earlier (`formatted = false;` before `char letter = ...`). A constant that must be numbered before a preheader
+  computation (`step = (int)spacing;` before the loop) can be moved into the loop at its uses (`line += (int)spacing;`):
+  LICM hoists it after the invariants that come earlier in the body (the loop's `50.0f * scale`), same instructions.
+  A float reload `float s = g_screen.m_scaleY;` keeps its load first and its own vreg if its multiply `50.0f * s`
+  comes after another statement (or as the first statement of the following loop, hoisted back); adjacent, the IR
+  substitutes it and its constant-first canonical form loads 50.0f first. A float named local that must colour above
+  an inline's '@' temps becomes a promoted struct field (`struct Scale { float y; } scale;`).
