@@ -243,3 +243,13 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   that feeds it dead when the NEG sits in an earlier block (every call ends a block). This is how
   SweepAllExtents keeps `neg r31,r3` of a start tick whose `add` vanished; what keeps the add alive
   through the IR optimizer is still unknown (row 82).
+- **A statement split renumbers a hoisted temp into the first simplify sweep** (cA, coalescing sweep
+  2026-11-29, SNDtimeremaining 3 -> 0). sim2 showed the loop-hoisted `&sndgs` base (optimizer temp 45)
+  at degree 33 at the start of sweep 1 and 29 at its visit (K = 29): only its lower-index neighbours
+  pushed before it lower the count, so it fell to sweep 2 and, as the highest index there, coloured
+  first (r31) above the user locals voice and result. Writing `time = ((time << 12) / p << 12) / q;`
+  as two statements (`time = (time << 12) / p; time = (time << 12) / q;`) gives the same instructions
+  but numbers one more vreg before the base (45 -> 46), so one more neighbour is pushed ahead of it:
+  degree 28, pushed in sweep 1, coloured after voice/result (r29). Then the user locals' reverse
+  declaration order decides voice r31 > result r30. When a temp is one degree short of sweep 1
+  (sim2 prints the degree at sweep start), look for a respelling that moves its number up by one.

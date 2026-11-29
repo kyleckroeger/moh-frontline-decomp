@@ -15,10 +15,10 @@ point at scratch/ for the patched compilers, so recreate those first.
 
 ## Tools
 
-- `tr.py <src> <unit> <out.json>`: runs the trace copy under ptrace (about 2 s per compile) and
+- `tr.py <src> <unit> <out.json>`: runs the trace copy under ptrace (about 2 s per compile; the object goes
+  to last.o next to out.json, or $TR_LAST) and
   dumps every virtual register's number and name and the colouring stack with neighbours and
-  final registers. Known issues: writes last.o to a fixed path (give each parallel user a private
-  copy); FPR name lists can carry names from earlier functions in the same file.
+  final registers. Known issues: FPR name lists can carry names from earlier functions in the same file.
 - `cl.py`, `pdump.py`: print the dump (callee-saved webs in colour order; any function).
 - `nmap.py <src> <func> [F|R]`: maps every allocator node to its operands and to the original's
   registers, then says STUCK (the original's colours are impossible on our graph: a structural or

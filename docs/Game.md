@@ -934,7 +934,7 @@ establish a type, the source comments say so.
 | `shipass.c` | 1 | 108 | `0x8015d0dc`: SNDCTRL_highpass: set the high-pass cutoff on every platform voice of a sound; returns the voice index (or the negative error from the lookup). |
 | `sstop.c` | 1 | 92 | `0x8015d148`: SNDstop: stop every platform voice of a sound; returns the voice index (or the negative error from the lookup). |
 | `sstopall.c` | 1 | 112 | `0x8015d1a4`: SNDstopall: stop every voice. sndgs's layout is not known; the voice table (128-byte entries starting with the handle) and voice count are read through inferred offsets. |
-| `sover.c` | 1 | 36 | `0x8015d214`: SNDover: whether a sound handle has finished (no voice plays it). |
+| `sover.c` | 2 | 280 | `0x8015d214`: SNDover: whether a sound handle has finished (no voice plays it). Also: `SNDtimeremaining`. |
 | `sctlfilt.c` | 1 | 108 | `0x8015d3ec`: SNDCTRL_filteradd: add a filter on every platform voice of a sound; returns the voice index (or the negative error from the lookup). |
 | `splysdef.c` | 1 | 92 | `0x8015d458`: SNDplaysetdef: default play options. SNDPLAYOPTS is named by mangled symbols; its members are inferred from offsets and are not original. |
 | `sattrdef.c` | 1 | 124 | `0x8015d4b4`: SND_attrsetdef: default sound attributes. The record's members are inferred from offsets and are not original. |

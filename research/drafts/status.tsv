@@ -55,7 +55,6 @@ consistent	1.000	1.000	3	1332	OnCollision__13CStaticObjectFRC10CCollision	True	0
 consistent	0.996	1.000	138	3376	Init__20CStaticObjectFactoryFv	True	0	0	research/drafts/Init.800b254c.cpp	m1_opening@1ab0128d
 consistent	0.914	1.000	37	280	GetExtents__7CVolBoxCFR8CVector3R8CVector3	True	0	0	research/drafts/GetExtents.800c13b4.cpp	m1_opening@6e4e7440
 consistent	0.987	1.000	39	632	Draw__6CSceneFR9CViewportR7CScreenR11CRenderListR4CFog	True	0	0	research/drafts/Draw.800da67c.cpp	m1_opening@f8838ce6
-consistent	1.000	1.000	3	244	SNDtimeremaining	True	0	0	research/drafts/SNDtimeremaining.8015d238.c	route_sndtr_1_2@43d3aedd
 consistent	0.986	1.000	53	1700	SNDVOICEI_alloc__FiiPiii	True	0	0	research/drafts/SNDVOICEI_alloc.8015d530.c	route_menu@9d86b883
 consistent	0.988	1.000	80	340	iSNDrandom__Fv	True	0	0	research/drafts/iSNDrandom.8015f934.c	m1_opening@e7a4f577
 consistent	0.980	1.000	20	408	SNDMIXI_volramp__FP11SNDMIXVOICE	True	0	0	research/drafts/SNDMIXI_volramp.80160114.c	m1_opening@843d0d74

@@ -38,7 +38,7 @@
     {
       "name": ".text",
       "address": "0x8015d214",
-      "size": 36,
+      "size": 280,
       "type": 1
     }
   ],
@@ -48,10 +48,19 @@
       "address": "0x8015d214",
       "size": 36,
       "binding": 1
+    },
+    {
+      "name": "SNDtimeremaining",
+      "address": "0x8015d238",
+      "size": 244,
+      "binding": 1
     }
   ],
   "externals": {
-    "SNDVOICEI_get__Fi": "0x8015dd60"
+    "SNDPLATFORM_getcurframe__Fi": "0x8016c3e8",
+    "SNDVOICEI_get__Fi": "0x8015dd60",
+    "iSNDpatchkey__FiPi": "0x8015e110",
+    "sndgs": "0x80340860"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],

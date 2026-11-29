@@ -66,4 +66,4 @@ while True:
     else: fwd=sig
     libc.ptrace(7,pid,None,ctypes.c_void_p(fwd))
 json.dump(out,open(sys.argv[3] if len(sys.argv)>3 else '/dev/stdout','w'))
-import shutil; shutil.copy(w+'/probe.o','/tmp/claude-1000/-home-kyle-workspace-moh-frontline/e1f4a78d-97e2-4c48-9222-8d4f5cde9463/scratchpad/last.o')
+import shutil; shutil.copy(w+'/probe.o',os.environ.get('TR_LAST',os.path.join(os.path.dirname(os.path.abspath(sys.argv[3])) if len(sys.argv)>3 else tempfile.gettempdir(),'last.o')))

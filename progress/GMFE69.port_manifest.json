@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 986,
- "function_bytes_by_status": {"consistent": 100592, "differs": 5764, "exact": 1220, "verified": 1297980},
+ "function_bytes_by_status": {"consistent": 100348, "differs": 5764, "exact": 1220, "verified": 1298224},
  "data_bytes_owned": 822810,
  "data_bytes_total": 1976252,
  "functions": [
@@ -4793,7 +4793,7 @@
  [2148913480, 92, "SNDstop", "verified", "src/ea/sstop.c"],
  [2148913572, 112, "SNDstopall", "verified", "src/ea/sstopall.c"],
  [2148913684, 36, "SNDover", "verified", "src/ea/sover.c"],
- [2148913720, 244, "SNDtimeremaining", "consistent", "research/drafts/SNDtimeremaining.8015d238.c"],
+ [2148913720, 244, "SNDtimeremaining", "verified", "src/ea/sover.c"],
  [2148913964, 192, "SND3dpos", "verified", "src/ea/s3dlow.c"],
  [2148914156, 108, "SNDCTRL_filteradd", "verified", "src/ea/sctlfilt.c"],
  [2148914264, 92, "SNDplaysetdef", "verified", "src/ea/splysdef.c"],
