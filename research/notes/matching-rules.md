@@ -266,3 +266,13 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   `axis = axis == false;` inside the inline it spans compiles the same but adds one degree to every web
   live across it, so it is pushed in sweep 2 and takes r31. Respellings of a boolean toggle are a cheap
   degree knob; check sim2's visit degrees (research/tools/alloc/simadd.py prints them) before and after.
+- **Supply missing stale degree to a whole loop with temp->temp copies** (cD, coalesce sweep 2026-11-29,
+  CStaticObjectFactory::Init 138 -> 21, draft). fit.py found no single fix, but +4 degree on ALL six webs of
+  the variant loop (i, the resource, three IVs, count) gave 350 of 353 nodes: the original's loop kept more
+  coalesced copies. Two constructs add one deleted temp->temp copy each with unchanged instructions: a
+  branchy returning inline's result passed as an inline parameter (`inline void Unlit(CStaticMesh* m)
+  { m->EnableLighting(false); }`, `Unlit(t.GetMesh())` instead of `t.GetMesh()->EnableLighting(false)`),
+  and a placement-new result used as the call's object (`(new (mesh) CStaticMesh)->Init(data, flag);`
+  instead of `new (mesh) CStaticMesh; mesh->Init(data, flag);`). A plain field-reading inline or a
+  constant argument is propagated and adds nothing. Search degree on node groups (all locals of one loop
+  or region), not single nodes, when fit.py's single changes gain little.

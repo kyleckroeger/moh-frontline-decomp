@@ -1,3 +1,8 @@
+// coalesce sweep (cD, 2026-11-29): 138 -> 21. The variant loop's locals and IVs had to stay blocked
+// ~4 simplify sweeps longer; temp->temp copies that coalescing deletes supply that stale degree with the
+// same code: GetMesh()'s result passed to the Unlit/Unfog inlines, and the placement-new result as the
+// object of Init in CreateAnimMesh/CreateStaticMesh. Left: the variant loop's i*24 IV must be numbered
+// after the (3i+7)*8 IV (scratch/loop6/cD/notes.md).
 // forms1 (2026-11-12): the variant motion names are read through the LevelField view (accepted
 // pointer-cast spelling, as AnimObjFactory_head.cpp) instead of the declined byte-offset spelling;
 // same 138 real lines, the DELPTRCOND condition/object register ranks remain the knot.
@@ -124,14 +129,12 @@ struct StaticObjectTemplate {
     void CreateAnimMesh(void* data, bool flag) {
         CStaticAnimMesh* mesh = (CStaticAnimMesh*)m_meshSlot.m_mesh;
         m_meshSlot.m_index = 2;
-        new (mesh) CStaticAnimMesh;
-        mesh->Init(data, flag);
+        (new (mesh) CStaticAnimMesh)->Init(data, flag);
     }
     void CreateStaticMesh(void* data, bool flag) {
         CStaticMesh* mesh = (CStaticMesh*)m_meshSlot.m_mesh;
         m_meshSlot.m_index = 0;
-        new (mesh) CStaticMesh;
-        mesh->Init(data, flag);
+        (new (mesh) CStaticMesh)->Init(data, flag);
     }
 
     MESHSLOTVIEW m_meshSlot;
@@ -486,6 +489,8 @@ struct LevelFileInfo {
     LevelField fields[27];
 };
 
+inline void Unlit(CStaticMesh* m) { m->EnableLighting(false); }
+inline void Unfog(CStaticMesh* m) { m->EnableFogging(false); }
 #define DEF(type, r) ((type*)(r)->m_definition)
 
 void CStaticObjectFactory::Init() {
@@ -527,9 +532,9 @@ void CStaticObjectFactory::Init() {
                 else
                     g_pStaticObjectTemplates[count].CreateStaticMesh(data, !cached);
                 if (DEF(StaticDefView, r)->m_noLighting)
-                    g_pStaticObjectTemplates[count].GetMesh()->EnableLighting(false);
+                    Unlit(g_pStaticObjectTemplates[count].GetMesh());
                 if (DEF(StaticDefView, r)->m_noFog)
-                    g_pStaticObjectTemplates[count].GetMesh()->EnableFogging(false);
+                    Unfog(g_pStaticObjectTemplates[count].GetMesh());
                 count++;
             }
         }
@@ -593,9 +598,9 @@ void CStaticObjectFactory::Init() {
                 else
                     g_pStaticObjectTemplates[count].CreateStaticMesh(data, !cached);
                 if (DEF(VariantDefView, r)->m_noLighting)
-                    g_pStaticObjectTemplates[count].GetMesh()->EnableLighting(false);
+                    Unlit(g_pStaticObjectTemplates[count].GetMesh());
                 if (DEF(VariantDefView, r)->m_noFog)
-                    g_pStaticObjectTemplates[count].GetMesh()->EnableFogging(false);
+                    Unfog(g_pStaticObjectTemplates[count].GetMesh());
                 count++;
             }
         }
