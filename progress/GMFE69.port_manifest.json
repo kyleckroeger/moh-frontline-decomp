@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 989,
- "function_bytes_by_status": {"consistent": 78868, "differs": 4532, "exact": 1220, "verified": 1320936},
+ "function_bytes_by_status": {"consistent": 78056, "differs": 4532, "exact": 1220, "verified": 1321748},
  "data_bytes_owned": 823816,
  "data_bytes_total": 1976252,
  "functions": [
@@ -4732,7 +4732,7 @@
  [2148902440, 176, "SNDBANK_play", "verified", "src/ea/sbplay.c"],
  [2148902616, 56, "SNDPKTPLAY_overhead", "verified", "src/ea/spktplay.c"],
  [2148902672, 268, "SNDPKTPLAY_create", "verified", "src/ea/spktplay.c"],
- [2148902940, 812, "SNDPKTPLAY_start", "consistent", "research/drafts/SNDPKTPLAY_start.8015a81c.cpp"],
+ [2148902940, 812, "SNDPKTPLAY_start", "verified", "src/ea/spkt_tail.cpp"],
  [2148903752, 264, "SNDPKTPLAY_submit", "verified", "src/ea/spkt_tail.cpp"],
  [2148904016, 40, "SNDPKTPLAY_submitspace", "verified", "src/ea/spkt_tail.cpp"],
  [2148904056, 36, "SNDPKTPLAY_framesoutstanding", "verified", "src/ea/spkt_tail.cpp"],

@@ -408,12 +408,19 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
 - **Value numbering never replaces an instruction whose destination is one of its sources** (vn; `addi rR,rR,1`).
   random/iSNDrandom keep two adds (`addi r0,r3,1; addi r3,r3,1`) only with `result` a named local computed in
   place and the increments inside an if that rejoins before one `return result;`.
-- **`addi rX,rY,0` is never left by const-prop** (vn, ad): 0x574510 turns add-of-0 / addi-0 into `mr` (flag
-  0x20000000 is only the record-form flag, set by 0x4ea070). The MR -> `addi rD,rS,0` peephole (0x503030) fires
-  only for `-proc 603e` (processor id 8; Gekko is 22): that is where the Dolphin SDK's addi-0 copies come from.
-  Outside the SDK only random, iSNDrandom and SNDPKTPLAY_start have one; it must come from a +K/-K pair folded
-  after const-prop (second run of 0x500ad0 or of the add-propagation pass 0x56a590). "CONSTANT PROPAGATION 2"
-  runs only with the pcode-dump flag 0x5e90ec (0x4ff93e). Open.
+- **`addi rX,rY,0` outside the SDK means GC 1.3, not 1.3.2** (coord, 2026-11-29; SNDPKTPLAY_start 2 -> 0). In 1.3.2
+  the backend const prop 0x574510 (runs on every block, unconditionally, from 0x4ff740/0x4ffaf0 at -O3/-O4) turns
+  every plain `ADDI v,x,0` (imm kind 2, no flag 0x80 / record flag) into MR, and nothing later makes a new one (the
+  array->register pass 0x571a00 emits MR/RLWINM/EXTSH/FMR; the post-RA byte-swap store rewrite 0x501eb0 keeps a
+  nonzero offset; the MR -> `addi rD,rS,0` handler 0x503030 is `-proc 603e` only, which is where the Dolphin SDK's
+  come from). Strength reduction does create one: a pointer IV's start `ADDI t,base_index,i0*stride` with i0 = 0
+  (pd.py: present after SR, MR after CONSTPROP). GC 1.3 keeps it. So when the original has `addi rX,rY,0` and the
+  1.3.2 build has the same code with the zero folded, rebuild under 1.3 (research tools: change compiler_version in
+  the template). The EA sound library is mixed per file: spktplay.c builds under 1.3 (its other functions are the
+  same under both), while a few 1.3.2-matched units (pathxSND, path_stop, ssysreal, seffect, saemsmbf) break
+  under 1.3. random/iSNDrandom (62/63) score the same under both versions with their current drafts: their
+  `addi r7,r4,0` (first carry-in 0) needs a source whose zero reaches the backend as an ADDI, still open.
+  Pragmas (opt_propagation, peephole, optimization_level 1-3, ...) never leave one under 1.3.2.
 - **Frame slots** (one; assign_locals_to_memory 0x4f8e60): after the IR optimizer, a local gets a slot only if the
   final IR references it and it is not in a register; slots go in size passes (<=1, <=2, <=4, <=8 ... <=512, rest),
   list order within a pass, rising from the frame bottom. A dead slot is an object the final IR references whose

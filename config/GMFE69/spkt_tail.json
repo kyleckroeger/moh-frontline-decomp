@@ -3,7 +3,7 @@
   "source": "src/ea/spkt_tail.cpp",
   "category": "reconstructed_game",
   "compiler_family": "GC",
-  "compiler_version": "1.3.2",
+  "compiler_version": "1.3",
   "compiler_flags": [
     "-nodefaults",
     "-proc",
@@ -37,12 +37,18 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8015ab48",
-      "size": 1376,
+      "address": "0x8015a81c",
+      "size": 2188,
       "type": 1
     }
   ],
   "functions": [
+    {
+      "name": "SNDPKTPLAY_start",
+      "address": "0x8015a81c",
+      "size": 812,
+      "binding": 1
+    },
     {
       "name": "SNDPKTPLAY_submit",
       "address": "0x8015ab48",
@@ -93,9 +99,20 @@
     }
   ],
   "externals": {
+    "SNDI_calcfxlevel__Fii": "0x8015ddc0",
+    "SNDI_validrendermode__FPiP15SNDIPATCHHEADER": "0x80153798",
     "SNDMEMI_free__FPv": "0x80158ff0",
+    "SNDPLATFORM_getvoicerange__FiPiPi": "0x8016b0f0",
+    "SNDPLATFORM_packetplay__FiiiiiiP15SNDSAMPLEFORMATPPv": "0x8016b788",
     "SNDPLATFORM_packetplaydestroy__Fi": "0x8016bb50",
+    "SNDVOICEI_alloc__FiiPiii": "0x8015d530",
+    "SNDVOICEI_free__Fi": "0x8015dbd4",
     "SNDstop": "0x8015d148",
+    "_restgpr_21": "0x80138a44",
+    "_savegpr_21": "0x801389f8",
+    "iSNDcalcpitch__Fi": "0x8015e03c",
+    "iSNDcalcvol__Fi": "0x8015de40",
+    "sndgs": "0x80340860",
     "sndpps": "0x80340458"
   },
   "undefined_in_discarded_code": [],

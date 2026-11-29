@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1329780,
+    "matching_code_bytes": 1330592,
     "total_executable_code_bytes": 1414572,
-    "percent": 94.00581942806728,
+    "percent": 94.06322194981945,
     "categories": {
-      "reconstructed_game": 1093020,
+      "reconstructed_game": 1093832,
       "restored_library": 236760
     },
-    "matching_functions": 4955
+    "matching_functions": 4956
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -284,7 +284,7 @@
     "src/ea/spat2hdr.c": "32813357e001ceae2b7f2504b70b9a6eed165aa97b7840d8d08aaa171072c909",
     "src/ea/spatkey.c": "b4dbcbbf95c33db80e3442f28f6846a8e054ab762c3c73d2b45fca7e51d055f9",
     "src/ea/spitch.c": "9880d05515ac794b22e9801c80b806d0eaac31f46401279ea9dc837c22a9cac0",
-    "src/ea/spkt_tail.cpp": "87c0889a97c01eb03ea6c5f1ef5293f544f8dfeb7bff8cd1791cb5607f10031d",
+    "src/ea/spkt_tail.cpp": "ab3afd9ef0bc69b5d6e558ead1b77feb88cdb4621e306096ddd02a1e5b7cd2c2",
     "src/ea/spktctoh.c": "5c25e3007e80c474014cc2bb2237e8372a1c5ba7f43cf83b926cd39d91d4b51b",
     "src/ea/spktplay.c": "5bebcd30f37701116b896c740679bd2abd20aea8ebee722b45d8d88084a920f1",
     "src/ea/splysdef.c": "a9c0c6934ca3223c106baf17159de83aaa7db16687efecd10df82ded2b1d5a28",
@@ -2321,7 +2321,7 @@
     "config/GMFE69/spatkey.json": "bff5557b5581c610bdbc37b7db14e72fd656663c3acd429102ca9df7415d39f4",
     "config/GMFE69/sphere.json": "33ec6b25e31ab4a64e13ef8a7238bc0cf659814c10d67021ed8b8238a0e698fa",
     "config/GMFE69/spitch.json": "cb62e278b14f38415e8e5c27bbf52bcb5b5b0ac7ab471e9b1f556e22165a42ff",
-    "config/GMFE69/spkt_tail.json": "09a61ff089beb5f06d9d0915c33abd8b88b2060d11ffddbfba679d0e1fe4da2a",
+    "config/GMFE69/spkt_tail.json": "52cd8ab5b2ee10702c36f19b5172138ee4cf6553b324d8dc7fc2d964b759db10",
     "config/GMFE69/spktctoh.json": "32d07778d065bdc4f91fa7df1767303ac49ef857665a89458d479dc436b49e8e",
     "config/GMFE69/spktplay.json": "e3031d7fd2e6d5b807dad340cd7e7036ccf5f939c9ee55219901d340525a540e",
     "config/GMFE69/splysdef.json": "1638d2f55f48444894a7ccfb52aff3a616b52b1a6e9df0c16050153b8210b5d2",
@@ -27028,10 +27028,10 @@
     {
       "id": "spkt_tail",
       "category": "reconstructed_game",
-      "functions": 8,
-      "code_bytes": 1376,
+      "functions": 9,
+      "code_bytes": 2188,
       "compiler_family": "GC",
-      "compiler_version": "1.3.2",
+      "compiler_version": "1.3",
       "compiler_flags": [
         "-nodefaults",
         "-proc",
@@ -27061,8 +27061,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "0e5ad1a9678c99665384860334279ea95f804571f4967e1d8b2a1d868f13a4e5",
-      "linked_sha256": "1b233afd268d67b033b63568d6fbf9d3f2c40a56c0d6288f85729436b03bb179"
+      "object_sha256": "ee55d45ceb3c35bb24e15c61c1dc5792b1582e06722275158715e925f831b327",
+      "linked_sha256": "d9c03500abb6504ac2bb51fe3b3eb8d295fb88b330bdd39bdcf39bbaaf894d2e"
     },
     {
       "id": "smixer_reset",
@@ -43905,20 +43905,6 @@
             "kind": "function",
             "name": "ARAM_alloc_node__FP17ARAM_POOL_MANAGERPCcUi14ARAM_DIRECTION",
             "evidence": "local-file-symbol"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/spktplay.c [symbol evidence]",
-        "file_record": 445,
-        "file_name": "spktplay.c",
-        "ranges": [
-          {
-            "address": "0x8015a81c",
-            "size": 812,
-            "kind": "function",
-            "name": "SNDPKTPLAY_start",
-            "evidence": "between-same-file"
           }
         ]
       },
