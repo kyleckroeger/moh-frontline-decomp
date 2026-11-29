@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1322908,
+    "matching_code_bytes": 1324756,
     "total_executable_code_bytes": 1414572,
-    "percent": 93.52001877599726,
+    "percent": 93.65065899791598,
     "categories": {
-      "reconstructed_game": 1086148,
+      "reconstructed_game": 1087996,
       "restored_library": 236760
     },
-    "matching_functions": 4953
+    "matching_functions": 4954
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -480,6 +480,7 @@
     "src/game/UIStudio.c": "04cb8b8eb054fd7356f109cb733600c0353c2d20c3535ec635fc3435383cbc07",
     "src/game/UserInterface.cpp": "499ed98e835dbfa1eb6518a10059ab66f22bc5059b141318b3fa15ae7269b299",
     "src/game/UserInterface_block.h": "cfbcaf708db1fa9c84cb3998f81769b32aa7bc218affbffdb533f98ec1fbfcb6",
+    "src/game/UserInterface_bulletstats.cpp": "d84c18623d6a4441bd5017bd3386b58f33c4c1c7c3d763d2c474daf5378f9621",
     "src/game/UserInterface_compass.cpp": "9b129052d269957f9f0b252eab205c711bd21adc56267a5f13483347d899192e",
     "src/game/UserInterface_draw.cpp": "3f46a7625566f6363876f27b54c7ad77197c53a84e3181c07393fc2bd8d3cb49",
     "src/game/UserInterface_drawcompass.cpp": "398d73e7f8e41c76fdff3099baf9abfb4997743ce6398dc65b4f0127973cff15",
@@ -1674,6 +1675,7 @@
     "config/GMFE69/UISUtils.json": "ca09982bbd0be234252258d4ff8d29cc08a5cb50d9185f855a1caf6cafddf252",
     "config/GMFE69/UIStudio.json": "81da75dfbb685fc7ff6845c54bdf2e41a73eb31cdbf6697aca25800099b87a21",
     "config/GMFE69/UserInterface.json": "6bcc222d624fe3b776b05cd27dad3359a0d19039c52b17fcaaf5d029ad8ff945",
+    "config/GMFE69/UserInterface_bulletstats.json": "e6d6e7983702558e5a53de589cdb7636d25a3cc6d6a5c35ce987622261ae2d95",
     "config/GMFE69/UserInterface_compass.json": "8012daeda47953715078cad352525026f11b2fd4664b2eeacbf6d904f0e4bc45",
     "config/GMFE69/UserInterface_draw.json": "861ed2b0b1e47942157769389e0e60214a947e289e96c0506d2a6e07e8398f51",
     "config/GMFE69/UserInterface_drawcompass.json": "6f2b443ebfcaa76628e781d524f9513593606a661f8e98ec2b944f5b9f6bb245",
@@ -2149,7 +2151,7 @@
     "config/GMFE69/printf.json": "99130232b41dba4e0aa3f60aeb58e6020463cc30757edc204a72c608f46a890d",
     "config/GMFE69/printn3.json": "1b059db9124e39533bcc03c1a998aba35679bdfacb741be624a406fc37db7524",
     "config/GMFE69/printstr.json": "6c8e435abd4a0a942e15683b23398deea22caffd8f51111fcc53e69df75d09d7",
-    "config/GMFE69/project.json": "452e405ff6cb059c253b8b233d0d257acf3794d597e59bd3ac37fadf607355a4",
+    "config/GMFE69/project.json": "15f25b96635f99839d85bf99715eff140593b64e8077e9cc8e39e4e12be82960",
     "config/GMFE69/projectilebullet.json": "25e5e2ee4ef62017e0f7fb5a51e09ec10c0ea9e5688326434b4e016c4b2a2b09",
     "config/GMFE69/propdat.json": "0273b02d660a4a7864417ce18bf2258c6b9fb702dd64c5d61d0484f5e94ec462",
     "config/GMFE69/proxtrig_leafs.json": "4c6b859312c1da8b7c48c1bdfd28740823956ede838c03f5beb93fc716e65563",
@@ -43221,6 +43223,45 @@
       "discarded_functions": [],
       "object_sha256": "e40beb56b2a8c1c442a34795087e7a70045883de1bef6a68312a8d9ccccc06c8",
       "linked_sha256": "bbff1daf474ce847796b64d911208f383b7eb41220bcbf4fbc2f55b330bf99eb"
+    },
+    {
+      "id": "UserInterface_bulletstats",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 1848,
+      "compiler_family": "GC",
+      "compiler_version": "1.3.2",
+      "compiler_flags": [
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "on",
+        "-O4,p",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-str",
+        "reuse,readonly",
+        "-use_lmw_stmw",
+        "on",
+        "-fp_contract",
+        "on"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [],
+      "object_sha256": "2aa462ae135940775185f8651205ead2e29dceea7349d4738345dad9765a98ac",
+      "linked_sha256": "ff1bde809d2a36b76f2c2887284481bbb9fc0c2f5789aea8d8ac830ef30f0897"
     }
   ],
   "code_map": {
@@ -43607,13 +43648,6 @@
         "file_record": 125,
         "file_name": "UserInterface.cpp",
         "ranges": [
-          {
-            "address": "0x800bce58",
-            "size": 1848,
-            "kind": "function",
-            "name": "DrawBulletStats__13UserInterfaceFv",
-            "evidence": "exception-index"
-          },
           {
             "address": "0x800bd864",
             "size": 2212,

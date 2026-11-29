@@ -359,3 +359,14 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   named camera while the promoted field vr stays a temp and keeps the hoist); user locals are ordered by
   declaring them up front (`ISceneNode* node2; CCamera* camera;`). nmap.py printed STUCK here, but its
   solver was wrong: hand-checking the pop order against the rule showed the original's colours were feasible.
+- **A compound assignment keeps one vreg; an inline's return value gives the result a new one** (bg, coalescing
+  sweep 2026-11-29, UserInterface::DrawBulletStats 37 -> 0). The original's `fmadds f4,f30,f8,f5` wrote the
+  centre into a register other than the product it adds (f5), where `centerY += viewHeight * sum;` (named local,
+  in place) reused it. A second named local (`float cy = centerY + ...`, `base`) is forward-substituted into its
+  single use and moves the int->float conversions (stack slots and schedule change); `centerY = AddScaled(centerY,
+  viewHeight, sum)` with `static inline float AddScaled(float b, float e, float s) { return b + e * s; }` keeps the
+  statement order and gives the sum its own vreg. Two related shapes in the same block: a local whose only job is
+  to be stored and re-read (`top`) can be dropped by reading the stored element back (`TempVerts[1].y + h`, the
+  store is forwarded: same code, the value becomes a late codegen vreg), and `sum = 0.5f * (sum + b)` numbers
+  the constant before what follows where `sum += b; sum *= 0.5f;` did not. fitF_greedy.py names which node's
+  number is wrong; when it asks for a named local "numbered last", the value should not be a named local at all.

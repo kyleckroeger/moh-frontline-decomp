@@ -1,0 +1,181 @@
+{
+  "id": "UserInterface_bulletstats",
+  "source": "src/game/UserInterface_bulletstats.cpp",
+  "category": "reconstructed_game",
+  "compiler_family": "GC",
+  "compiler_version": "1.3.2",
+  "compiler_flags": [
+    "-nodefaults",
+    "-proc",
+    "gekko",
+    "-align",
+    "powerpc",
+    "-enum",
+    "int",
+    "-fp",
+    "hardware",
+    "-Cpp_exceptions",
+    "on",
+    "-O4,p",
+    "-inline",
+    "auto",
+    "-pragma",
+    "cats off",
+    "-nosyspath",
+    "-RTTI",
+    "off",
+    "-str",
+    "reuse,readonly",
+    "-use_lmw_stmw",
+    "on",
+    "-fp_contract",
+    "on"
+  ],
+  "include_dirs": [
+    "include/dolphin-sdk/libc",
+    "include"
+  ],
+  "strip_unused": true,
+  "source_root": "src/game",
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800bce58",
+      "size": 1848,
+      "type": 1
+    },
+    {
+      "name": "extab",
+      "address": "0x8000daf0",
+      "size": 8,
+      "type": 1
+    },
+    {
+      "name": "extabindex",
+      "address": "0x80014a2c",
+      "size": 12,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "DrawBulletStats__13UserInterfaceFv",
+      "address": "0x800bce58",
+      "size": 1848,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "AmmoSpriteVerts": "0x80189130",
+    "DrawPoly__7CSpriteFP15_spritepolyvertiQ27CSprite13EPolyPrimType": "0x8008240c",
+    "DrawText__5CFontFffPCc": "0x8007cf50",
+    "FONT_getrecta": "0x8014e53c",
+    "GetCurrentBulletSprite__13CPlayerObjectCFv": "0x8009f4ec",
+    "GetCurrentWeaponClipAmoCount__13CPlayerObjectCFv": "0x8009f4a8",
+    "GetCurrentWeaponReserveAmoCount__13CPlayerObjectCFv": "0x8009f464",
+    "GetCurrentWeapon__13CPlayerObjectCFv": "0x8009fb78",
+    "GetCurrent__7CScreenFv": "0x8001be68",
+    "GetPlayer__6CSceneCFi": "0x800d8274",
+    "GetScale__5CFontFRfRf": "0x8007cb30",
+    "GetWidthScale__7CScreenFv": "0x8001b134",
+    "SetColor__5CFontF6CColor": "0x8007cba0",
+    "SetScale__5CFontFff": "0x8007cb1c",
+    "TempVerts": "0x801ef4a8",
+    "ammoSprite__13UserInterface": "0x8034ebc8",
+    "bulletText__13UserInterface": "0x8034ebe8",
+    "g_NumPlayers": "0x8034e2d0",
+    "g_bInMultiplayerMode": "0x8034eca5",
+    "g_scene": "0x8019484c",
+    "g_screen": "0x80196ac0",
+    "g_viewport": "0x80194ca0",
+    "memcpy": "0x800094f8",
+    "sprintf": "0x8013dab4"
+  },
+  "undefined_in_discarded_code": [],
+  "discarded_functions": [],
+  "upstream": {},
+  "local_externals": [],
+  "discarded_local_functions": [],
+  "sda_externals": [
+    "ammoSprite__13UserInterface",
+    "bulletText__13UserInterface",
+    "g_NumPlayers",
+    "g_bInMultiplayerMode"
+  ],
+  "original_file": "UserInterface.cpp",
+  "original_file_index": 7237,
+  "weak_duplicates": [
+    "GetWidthScale__7CScreenFv"
+  ],
+  "pooled_sections": [
+    ".sdata2"
+  ],
+  "pool_references": [
+    {
+      "section": ".sdata2",
+      "offset": 0,
+      "size": 4,
+      "address": "0x80350a50"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 4,
+      "size": 4,
+      "address": "0x80350a9c"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 8,
+      "size": 4,
+      "address": "0x80350aa4"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 12,
+      "size": 3,
+      "address": "0x80350ac4"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 16,
+      "size": 4,
+      "address": "0x80350ac8"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 20,
+      "size": 4,
+      "address": "0x80350acc"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 24,
+      "size": 4,
+      "address": "0x80350ad0"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 28,
+      "size": 4,
+      "address": "0x80350a94"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 32,
+      "size": 4,
+      "address": "0x80350a8c"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 40,
+      "size": 8,
+      "address": "0x80350a40"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 48,
+      "size": 8,
+      "address": "0x80350a80"
+    }
+  ]
+}

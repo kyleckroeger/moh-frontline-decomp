@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
  "target": "GMFE69",
- "verified_units": 987,
- "function_bytes_by_status": {"consistent": 85740, "differs": 4532, "exact": 1220, "verified": 1314064},
+ "verified_units": 988,
+ "function_bytes_by_status": {"consistent": 83892, "differs": 4532, "exact": 1220, "verified": 1315912},
  "data_bytes_owned": 823816,
  "data_bytes_total": 1976252,
  "functions": [
@@ -2402,7 +2402,7 @@
  [2148252608, 736, "DrawHitStatus__13UserInterfaceFv", "verified", "src/game/UserInterface_hitstatus.cpp"],
  [2148253344, 3372, "DrawCompass__13UserInterfaceFv", "verified", "src/game/UserInterface_drawcompass.cpp"],
  [2148256716, 652, "UpdateCompassRotation__13UserInterfaceFP13CPlayerObjectf", "verified", "src/game/UserInterface_compass.cpp"],
- [2148257368, 1848, "DrawBulletStats__13UserInterfaceFv", "consistent", "research/drafts/DrawBulletStats.800bce58.cpp"],
+ [2148257368, 1848, "DrawBulletStats__13UserInterfaceFv", "verified", "src/game/UserInterface_bulletstats.cpp"],
  [2148259216, 724, "DrawWeaponName__13UserInterfaceFPCc", "verified", "src/game/UserInterface_weaponname.cpp"],
  [2148259940, 2212, "DrawFragCount__13UserInterfaceFb", "consistent", "research/drafts/DrawFragCount.800bd864.cpp"],
  [2148262152, 1160, "DrawViewportEdge__13UserInterfaceFv", "verified", "src/game/UserInterface_score.cpp"],

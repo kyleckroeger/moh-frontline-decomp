@@ -1,3 +1,13 @@
+// A fragment of UserInterface.cpp (0x800bce58): UserInterface::DrawBulletStats draws the
+// current weapon's clip and reserve counts with the bullet font (scaled down in split screen
+// with more than two players; no count for weapon type 37, one combined count for types 33
+// and 34) and the weapon's bullet sprite, its corners scaled to the screen and, in
+// multiplayer, re-centred in the player's viewport. The class and function are named by the
+// symbols; the views and the sprite vertex tables' layout are inferred.
+// Register allocation (coalescing sweep 2026-11-29): the viewport centre is
+// AddScaled(centerY, viewHeight, sum) (an inline's return value: a new vreg, where
+// 'centerY +=' reused centerY's), the half-sum is 'sum = 0.5f * (sum + ...)' and the bottom
+// edge reads back TempVerts[1].y (the stored top is forwarded, no top local).
 extern "C" {
 #include <stdio.h>
 #include <string.h>
@@ -79,6 +89,8 @@ public:
     int m_player;
 };
 
+static inline float AddScaled(float b, float e, float s) { return b + e * s; }
+static inline float Scaled(float e, float s) { return e * s; }
 void UserInterface::DrawBulletStats() {
     int type;
     CPlayerObject* player = g_scene.GetPlayer(m_player);
@@ -118,11 +130,11 @@ void UserInterface::DrawBulletStats() {
                 int ax = x;
                 ax *= viewWidth;
                 int bx = width * g_viewport.scaleX;
-ax += bx;
-int ay = viewHeight * (400.0f * g_screen.m_heightScale);
-int by = height * g_viewport.scaleY;
-ay += by;
-bulletText->DrawText(ax, ay - 10, text);
+                ax += bx;
+                int ay = viewHeight * (400.0f * g_screen.m_heightScale);
+                int by = height * g_viewport.scaleY;
+                ay += by;
+                bulletText->DrawText(ax, ay - 10, text);
             } else
                 bulletText->DrawText(x, (int)(400.0f * g_screen.m_heightScale), text);
         }
@@ -132,11 +144,11 @@ bulletText->DrawText(ax, ay - 10, text);
             sprintf(text, "%d", reserve);
         int x = 554.0f * g_screen.m_widthScale;
         if (g_bInMultiplayerMode) {
-x = x * viewWidth + width * g_viewport.scaleX;
-int ay = viewHeight * (400.0f * g_screen.m_heightScale);
-int by = height * g_viewport.scaleY;
-ay += by;
-bulletText->DrawText(x, ay - 10, text);
+            x = x * viewWidth + width * g_viewport.scaleX;
+            int ay = viewHeight * (400.0f * g_screen.m_heightScale);
+            int by = height * g_viewport.scaleY;
+            ay += by;
+            bulletText->DrawText(x, ay - 10, text);
         } else
             bulletText->DrawText(x, (int)(400.0f * g_screen.m_heightScale), text);
         bulletText->SetScale(scaleX, scaleY);
@@ -155,20 +167,19 @@ bulletText->DrawText(x, ay - 10, text);
     }
     if (g_bInMultiplayerMode) {
         float sum = TempVerts[0].y;
-        sum += TempVerts[3].y;
+        sum = 0.5f * (sum + TempVerts[3].y);
         float centerY = height * g_viewport.scaleY;
-        centerY += viewHeight * (0.5f * sum);
+        centerY = AddScaled(centerY, viewHeight, sum);
         int w = scale * (TempVerts[1].x - TempVerts[0].x);
         int h = scale * (TempVerts[3].y - TempVerts[0].y);
         float centerX = viewWidth * (0.5f * (TempVerts[0].x + TempVerts[1].x)) + width * g_viewport.scaleX;
         float left = centerX - 0.5f * w;
         float right = left;
         right += w;
-        float top = centerY - 0.5f * h - 5.0f;
         TempVerts[0].x = TempVerts[3].x = left;
-        TempVerts[0].y = TempVerts[1].y = top;
+        TempVerts[0].y = TempVerts[1].y = centerY - 0.5f * h - 5.0f;
         TempVerts[1].x = TempVerts[2].x = right;
-        TempVerts[2].y = TempVerts[3].y = top + h - 5.0f;
+        TempVerts[2].y = TempVerts[3].y = TempVerts[1].y + h - 5.0f;
     }
     ammoSprite->DrawPoly(TempVerts, 4, (CSprite::EPolyPrimType)5);
 }
