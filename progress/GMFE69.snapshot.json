@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1307068,
+    "matching_code_bytes": 1309504,
     "total_executable_code_bytes": 1414572,
-    "percent": 92.40024544526543,
+    "percent": 92.57245301052191,
     "categories": {
-      "reconstructed_game": 1070308,
+      "reconstructed_game": 1072744,
       "restored_library": 236760
     },
-    "matching_functions": 4942
+    "matching_functions": 4943
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -704,6 +704,7 @@
     "src/game/draw_context.cpp": "5c2e1ad294e586bb2d98908cb20a336a3567ae655b7e08a8648636c2082d4ed0",
     "src/game/dvdStatus_base.cpp": "cdc493723114ec465e6159ae7954120f0f1613aba8c2ae49c0f9d80c7338d03d",
     "src/game/explosion_dtor.cpp": "bad57ad5b7ce2282fd6630df10ac855fbc810eb68ae4792f1f318f480af8fa5b",
+    "src/game/explosion_obstruct.cpp": "723b64bcf3716f337728c98658e588501960b215e2400fdee5439f5f3bca64c5",
     "src/game/fader.cpp": "9dafd0433b511339e50f837320078b2b932415fd4d2c08b8f9012e454044a661",
     "src/game/fiber.cpp": "3bffe213b682c19fd59a8309ac940c8534f1415978f18c70bdadeaa7731d2eca",
     "src/game/filesys.cpp": "259a7430d3986a1818686346a3c8a30e877dce564d9164e20125770692720daa",
@@ -1942,6 +1943,7 @@
     "config/GMFE69/eaxadecf.json": "92bb89be08b4b7f762de7be43158b8a69a6356f186cfb65b9cbbf4ee2f1ad1cb",
     "config/GMFE69/exit.json": "3b07cadf08ece16c20653f652a53f18b61ca67f91a03125fec625b819e229da3",
     "config/GMFE69/explosion_dtor.json": "98b23b9bf5b26fd9bd989942580571c26d2fdf351acc77074495ecf6061ec251",
+    "config/GMFE69/explosion_obstruct.json": "f5184fedef479e6bdbe2297c49a50ba5f39dccbd0608e4f1ab52996fb2fa3864",
     "config/GMFE69/extab_patches.json": "8e2351e52c15126473cd6f99a53f05f1b270eb160c579b5fc0ffff2532c3f639",
     "config/GMFE69/fader.json": "20b18e64d58e8ab0cfa30a2d843f17269b21aed04ff18cee691873c81d9c5fd0",
     "config/GMFE69/fiber.json": "13a3ba1638acd978116d3e34dac551b11ee02c0b5e5d030ecda7202450788e99",
@@ -2147,7 +2149,7 @@
     "config/GMFE69/printf.json": "99130232b41dba4e0aa3f60aeb58e6020463cc30757edc204a72c608f46a890d",
     "config/GMFE69/printn3.json": "1b059db9124e39533bcc03c1a998aba35679bdfacb741be624a406fc37db7524",
     "config/GMFE69/printstr.json": "6c8e435abd4a0a942e15683b23398deea22caffd8f51111fcc53e69df75d09d7",
-    "config/GMFE69/project.json": "8a63b1f93796d38ac982ffdbbfec602e8e8ac707c708d6979b49329db0b9e795",
+    "config/GMFE69/project.json": "c30178f2f0353225f4d304f2d7dd759e7f47e42d7e6a3da70a160e29858f634e",
     "config/GMFE69/projectilebullet.json": "25e5e2ee4ef62017e0f7fb5a51e09ec10c0ea9e5688326434b4e016c4b2a2b09",
     "config/GMFE69/propdat.json": "0273b02d660a4a7864417ce18bf2258c6b9fb702dd64c5d61d0484f5e94ec462",
     "config/GMFE69/proxtrig_leafs.json": "763286d4162fb0d337b5d9cb7d358824f3b2d3a29bc16ad23b2e85c11b8f53b2",
@@ -43120,6 +43122,45 @@
       "discarded_functions": [],
       "object_sha256": "8509f79b45a12363055062bf21cf9f7e0740cca05707d0d3791159de94475edc",
       "linked_sha256": "debf1f288339562dc41f88a52fdd51a3e9e24c9578a82e320ef744397100cb12"
+    },
+    {
+      "id": "explosion_obstruct",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 2436,
+      "compiler_family": "GC",
+      "compiler_version": "1.3.2",
+      "compiler_flags": [
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "on",
+        "-O4,p",
+        "-inline",
+        "deferred,auto",
+        "-pragma",
+        "cats off",
+        "-nosyspath",
+        "-RTTI",
+        "on",
+        "-str",
+        "reuse,readonly",
+        "-use_lmw_stmw",
+        "on",
+        "-fp_contract",
+        "on"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [],
+      "object_sha256": "1952da338fd9b9c56c7046c310d7b8ee997989b649fed509b054f2083c122e56",
+      "linked_sha256": "5704aacd287f53c8a9a73ebbab667306a2bee07fd9742d95b3109c3ab54143c0"
     }
   ],
   "code_map": {
@@ -43631,20 +43672,6 @@
             "kind": "function",
             "name": "FindIntersection__FRC6CLine3RC11CVolCapsulePf",
             "evidence": "local-file-symbol"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/explosion.cpp [symbol evidence]",
-        "file_record": 137,
-        "file_name": "explosion.cpp",
-        "ranges": [
-          {
-            "address": "0x800ce450",
-            "size": 2436,
-            "kind": "function",
-            "name": "CheckForObstructions__10CExplosionFR10ISceneNode",
-            "evidence": "exception-index"
           }
         ]
       },

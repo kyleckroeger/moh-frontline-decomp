@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
  "target": "GMFE69",
- "verified_units": 986,
- "function_bytes_by_status": {"consistent": 100348, "differs": 5764, "exact": 1220, "verified": 1298224},
+ "verified_units": 987,
+ "function_bytes_by_status": {"consistent": 97912, "differs": 5764, "exact": 1220, "verified": 1300660},
  "data_bytes_owned": 822810,
  "data_bytes_total": 1976252,
  "functions": [
@@ -2655,7 +2655,7 @@
  [2148328216, 68, "Shutdown__102CBulletFactoryHelper<17CProjectileBullet,33ProjectileBulletProperties_struct,22EProjectileBulletTypes>Fv", "verified", "src/game/bulletfactory.cpp"],
  [2148328284, 124, "CreateBullet__102CBulletFactoryHelper<17CProjectileBullet,33ProjectileBulletProperties_struct,22EProjectileBulletTypes>F22EProjectileBulletTypes8CVector38CVector3f7EClsnIdfP10ISceneNode", "verified", "src/game/bulletfactory.cpp"],
  [2148328408, 120, "DestroyBullet__102CBulletFactoryHelper<17CProjectileBullet,33ProjectileBulletProperties_struct,22EProjectileBulletTypes>FP17CProjectileBullet", "verified", "src/game/bulletfactory.cpp"],
- [2148328528, 2436, "CheckForObstructions__10CExplosionFR10ISceneNode", "consistent", "research/drafts/CheckForObstructions.800ce450.cpp"],
+ [2148328528, 2436, "CheckForObstructions__10CExplosionFR10ISceneNode", "verified", "src/game/explosion_obstruct.cpp"],
  [2148330964, 2144, "Visit__10CExplosionFR10ISceneNode", "verified", "src/game/explosion_dtor.cpp"],
  [2148333108, 120, "__dt__10CExplosionFv", "verified", "src/game/explosion_dtor.cpp"],
  [2148333228, 232, "__ct__10CExplosionFR6CScene8CVector3fff17EScriptBulletTypeP10ISceneNodeb", "verified", "src/game/explosion_dtor.cpp"],

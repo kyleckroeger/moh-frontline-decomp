@@ -232,6 +232,14 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   value straight into its argument register (`srwi r6,...`) where ours computes into a temp and copies
   (`mr r6,r5`). Fix: make it not a named local (a single-use typed-read inline like
   `inline bool BoolArg(int* arg) { return *arg; }`); keep it named where the original keeps the copy.
+- **Add stale degree with returning inlines chained into a call** (cC, coalescing sweep 2026-11-29,
+  CExplosion::CheckForObstructions 25 -> 0; same lever as cD's Init in scratch/loop6/TRICKS.md). A
+  value one degree short of staying in simplify sweep 1 (sim2 shows it at K-1 at its visit) colours
+  too late. Each coalesced copy live across it adds +1 stale degree and changes no code: route a
+  value through small returning inlines whose result feeds the next one, `WorldVolume(World())->
+  TestCollision(..)` with `World() { return g_scene.m_world; }` and `WorldVolume(w) { return
+  w->GetWorldBoundingVolume(0); }`. A single inline was not enough here, and inlines returning a
+  constant (`False()`) are folded before allocation (no copy, no stale degree).
 - **A float local reassigned in place is not propagated into the call** (same function): `float yaw =
   *(float*)p; yaw = k2 * (k1 * yaw);` computes the rate at the declaration and adds an FMR into the
   argument register (deleted later), raising the chain's pre-RA height by the copy; the same expression

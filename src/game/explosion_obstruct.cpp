@@ -1,6 +1,15 @@
-// real2 (2026-11-12): 25 real lines, unchanged: front.Sub and the line's m_dir.Sub (the original's CVector3 Sub member).
-
-
+// A fragment of explosion.cpp (0x800ce450): CExplosion::CheckForObstructions is true when
+// the world blocks the explosion from the node. A node closer than 0.001 to the centre (in
+// the ground plane) is never obstructed. The test frame faces from the explosion
+// to the node; the height is 1.6 (the player's eye height subtracted for a player, a
+// crouching player scaled to 0.33, a soldier's eye height over 1.6 otherwise) and points up,
+// or down when the explosion is more than 2 above the node (bullet types 21-23). Three lines
+// (offsets 0.25, -0.25 and 0 sideways at full, half and 1% height) are tested against the
+// world's bounding volume; true only when all three hit something. The world volume is read
+// through two small returning inlines (World(), WorldVolume()): their results are copies the
+// allocator coalesces, and the stale interference they leave lifts 'sign' into the first
+// colour (research/notes/matching-rules.md, coalescing sweep 2026-11-29). Classes are views
+// named by the mangled symbols; members and argument names are inferred.
 #include "game/CVector3.h"
 
 
@@ -128,6 +137,9 @@ public:
 /* inferred: tests the line from the explosion side (end offset turned into the
    explosion's frame, from the center) to the target (start offset, from the
    target's position) against the world (1: nothing hit) */
+inline int HitLine(const IVolume* v, const CLine3& line, CCollision& collision) { return v->TestCollision(line, collision, false); }
+inline ISceneNode* World() { return g_scene.m_world; }
+inline IVolume* WorldVolume(ISceneNode* w) { return w->GetWorldBoundingVolume((ISceneNode::EVolumeType)0); }
 inline int TestLine(const CMatrix& frame, const CVector3& start, const CVector3& end, const CVector3& position,
                         const CVolSphere& sphere) {
     CVector3 center(sphere.GetCenter());
@@ -144,7 +156,7 @@ inline int TestLine(const CMatrix& frame, const CVector3& start, const CVector3&
     CLine3 line(source, target);
     CCollision collision;
     collision.m_flag10 = 0;
-    return g_scene.m_world->GetWorldBoundingVolume((ISceneNode::EVolumeType)0)->TestCollision(line, collision, false);
+    return WorldVolume(World())->TestCollision(line, collision, false);
 }
 
 /* inferred: is the explosion more than 2 units above the node (only for
