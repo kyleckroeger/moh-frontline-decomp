@@ -1,5 +1,6 @@
-// A fragment of bsbifunc.cpp (0x8003357c): AI built-ins that start a
-// cover-point walk to the stored point (returning the result), continue an A*
+// A fragment of bsbifunc.cpp (0x800334e0): AI built-ins that start a
+// cover-point walk to the stored point (with the script's flag, and with true;
+// both return the result), continue an A*
 // path walk (walk state 2) and stop one (clearing the path, moving the target
 // back to the stored position, read z, y and x, and recomputing the squared
 // distance to it, then cleaning the walk up). Each reaches the script object's
@@ -147,7 +148,15 @@ inline int BSTopBool(int** stack) {
     return **stack != 0;
 }
 
-void BIFunc_AIStartCoverPointWalkToStored(int** stack, void* object);
+// The doodad is kept in the object parameter (one virtual register for the
+// node and the doodad), which leaves the stack pointer the original's r30.
+void BIFunc_AIStartCoverPointWalkToStored(int** stack, void* object) {
+    bool flag = **stack;
+    object = ((ISceneNode*)object)->GetAIDoodad();
+    bool result = ((AIDoodadView*)object)->filter->object->StartCoverPointWalkToStored(flag);
+    *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
+    **stack = result;
+}
 
 void BIFunc_AIStartCoverPointWalk(int** stack, void* object) {
     bool result = GetAIObject(object)->StartCoverPointWalkToStored(true);

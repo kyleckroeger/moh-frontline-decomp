@@ -319,3 +319,11 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   when a constant or address appears in the original before a branch that guards its only use. Same
   row: a float tested as `if (x)` orders `fcmpu` (x, 0.0f); `x != 0.0f` and `0.0f != x` both gave
   (0.0f, x) there.
+- **Store a later pointer in a dead parameter to take a node off a list** (cC2, coalescing sweep
+  2026-11-29, BIFunc_AIStartCoverPointWalkToStored 7 -> 0). A parameter is vreg 32 or so, visited first
+  in simplify sweep 1, so its visit degree is its whole adjacency list (stale entries from coalesced
+  copies included): at K (29) it is stuck to sweep 2 and colours before the user locals. Respelling the
+  copies away does not lower it; a neighbour has to disappear. `object = ((ISceneNode*)object)->
+  GetAIDoodad();` then `((AIDoodadView*)object)->filter->object->Call(flag)` keeps the doodad in the
+  parameter's register web instead of a temp of its own: same instructions, list 29 -> 28, stack r30 /
+  flag r31 as the original.

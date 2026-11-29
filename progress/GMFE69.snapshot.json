@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1320220,
+    "matching_code_bytes": 1320376,
     "total_executable_code_bytes": 1414572,
-    "percent": 93.32999663502459,
+    "percent": 93.34102470570603,
     "categories": {
-      "reconstructed_game": 1083460,
+      "reconstructed_game": 1083616,
       "restored_library": 236760
     },
-    "matching_functions": 4949
+    "matching_functions": 4950
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -554,7 +554,7 @@
     "src/game/bsbifunc_cover.cpp": "ffa195ee394268cd68ac1f2e0000a707dfdd0452964b5a1253a108cd607678f1",
     "src/game/bsbifunc_coverleave.cpp": "e3fdd266244fba58b7f7c137aabf4c436c409586963be0dec91bc20aa77c065e",
     "src/game/bsbifunc_coverpoint.cpp": "5c839d1bef28c7ed7de30e7ed40cfd98b512adffd12e8f191965c41fe169a61b",
-    "src/game/bsbifunc_coverstart.cpp": "286c9ae5343b6803d98f82ac5ed620939e6b9edef273eb84cc2f5fcc8900b214",
+    "src/game/bsbifunc_coverstart.cpp": "e8cca03b91cbbc8dc9e1b8121c6eb1d1a5153daf9837603b42c8ff3ce8837974",
     "src/game/bsbifunc_death.cpp": "b79231c48ecebd0ff1a913db49974900a1abdda9827423c1068d711a057af008",
     "src/game/bsbifunc_debug.cpp": "894a8ac3823bb3909c9fcf23bed2aedd7853f95313b7b654d16899cc59af8426",
     "src/game/bsbifunc_distance.cpp": "f7f6d477c72aa6e8ee9a296f6b49328519e9f0148720bd7cafd43450371ed6e6",
@@ -1764,7 +1764,7 @@
     "config/GMFE69/bsbifunc_cover.json": "a4b90c4feaf9aaa5df229d98c42d9bae47a335eaa12b2e95a5a245d3a0d45b4b",
     "config/GMFE69/bsbifunc_coverleave.json": "7643184005a40f5cbbd145798d117332c77de23089f18e5c29312fd26b12a797",
     "config/GMFE69/bsbifunc_coverpoint.json": "8e4b8b7aa5fa1db35edf43185259b1332ef0fffe2dcd845515ab77d5a824cf86",
-    "config/GMFE69/bsbifunc_coverstart.json": "505847e6c50453f5b515d3fbf58f0232b23e2ce5bbf667172c56729e71f5fff7",
+    "config/GMFE69/bsbifunc_coverstart.json": "874549adbf3734ef0b4c6ba6817f7fb2ff91e25bcfbe171b1a826593ab49189e",
     "config/GMFE69/bsbifunc_death.json": "ebac39f32aa0a0e64e21bec07425dd7ddcc49a7d458162adbb15858224188ba6",
     "config/GMFE69/bsbifunc_debug.json": "7e207df2a3c16ce1f5442e2843954bd07dcd3e91ffdf334ecc2023012955967d",
     "config/GMFE69/bsbifunc_distance.json": "0253fd23feee31daf47137a6e6f710018d0cb2f3be6bc9a03e9e50afb95d30fc",
@@ -23898,8 +23898,8 @@
     {
       "id": "bsbifunc_coverstart",
       "category": "reconstructed_game",
-      "functions": 3,
-      "code_bytes": 428,
+      "functions": 4,
+      "code_bytes": 584,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -23931,8 +23931,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "e23f4e6b6635e954c170222fa36fcccea3348f7ea3c0975d05ad19e8c3c4ebd0",
-      "linked_sha256": "bffdd4ffebd07a57c09992a1f4e9451f9ad0f1dd5dc3aa3ba5c9cf57df5170b6"
+      "object_sha256": "f213db591c04ffec25e5aa3619a47c2b216578823810b39a8a663bf2186efea3",
+      "linked_sha256": "c4217ef98ac1b6beb5cc68b2db057e900d5fd9067a57829c215cbaac4e41a63b"
     },
     {
       "id": "bsbifunc_astar",
@@ -43256,13 +43256,6 @@
             "size": 388,
             "kind": "function",
             "name": "BIFunc_PlayerScreenFlash__FPPiPv",
-            "evidence": "exception-index"
-          },
-          {
-            "address": "0x800334e0",
-            "size": 156,
-            "kind": "function",
-            "name": "BIFunc_AIStartCoverPointWalkToStored__FPPiPv",
             "evidence": "exception-index"
           }
         ]

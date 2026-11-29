@@ -7,7 +7,6 @@ real_lines	size	address	function	compile_settings_from	draft
 3	480	80052f6c	FlagAsOccupied__11CCoverPointF15COVERPOINT_TYPE	config/GMFE69/CoverPoint_unoccupied.json	research/drafts/FlagAsOccupied.80052f6c.cpp
 5	800	800f2090	DrawNode__11CStaticMeshFR7MSHNodeUl	config/GMFE69/staticmesh_mshnode_copy.json	research/drafts/DrawNode.800f2090.cpp
 6	400	8001e0f8	DisplayHint__Fv	config/GMFE69/toilet_hashmap.json	research/drafts/DisplayHint.8001e0f8.cpp
-7	156	800334e0	BIFunc_AIStartCoverPointWalkToStored__FPPiPv	config/GMFE69/bsbifunc_cover.json	research/drafts/BIFunc_AIStartCoverPointWalkToStored.800334e0.cpp
 8	416	8007cdb0	DrawTextCentered__5CFontFfPCc	config/GMFE69/font.json	research/drafts/DrawTextCentered.8007cdb0.cpp
 16	6224	8002c258	BIFunc_GetObjInfo__FPPiPv	config/GMFE69/bsbifunc_setobjinfo.json	research/drafts/BIFunc_GetObjInfo.8002c258.cpp
 18	1272	80064ca0	LLCharObjCompositeMorph__FPfP18AnimMotFrameList_t	config/GMFE69/animmorph.json	research/drafts/LLCharObjCompositeMorph.80064ca0.cpp

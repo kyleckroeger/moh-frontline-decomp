@@ -40,24 +40,30 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8003357c",
-      "size": 428,
+      "address": "0x800334e0",
+      "size": 584,
       "type": 1
     },
     {
       "name": "extab",
-      "address": "0x8000a0fc",
-      "size": 24,
+      "address": "0x8000a0f4",
+      "size": 32,
       "type": 1
     },
     {
       "name": "extabindex",
-      "address": "0x80010f40",
-      "size": 36,
+      "address": "0x80010f34",
+      "size": 48,
       "type": 1
     }
   ],
   "functions": [
+    {
+      "name": "BIFunc_AIStartCoverPointWalkToStored__FPPiPv",
+      "address": "0x800334e0",
+      "size": 156,
+      "binding": 1
+    },
     {
       "name": "BIFunc_AIStartCoverPointWalk__FPPiPv",
       "address": "0x8003357c",

@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 986,
- "function_bytes_by_status": {"consistent": 88428, "differs": 4532, "exact": 1220, "verified": 1311376},
+ "function_bytes_by_status": {"consistent": 88272, "differs": 4532, "exact": 1220, "verified": 1311532},
  "data_bytes_owned": 823816,
  "data_bytes_total": 1976252,
  "functions": [
@@ -499,7 +499,7 @@
  [2147693284, 264, "BIFunc_AISnapToCoverPointPosition__FPPiPv", "verified", "src/game/bsbifunc_coverpoint.cpp"],
  [2147693548, 136, "BIFunc_AIStopCoverPointWalk__FPPiPv", "verified", "src/game/bsbifunc_cover.cpp"],
  [2147693684, 108, "BIFunc_AICommitCoverPointWalkToStored__FPPiPv", "verified", "src/game/bsbifunc_cover.cpp"],
- [2147693792, 156, "BIFunc_AIStartCoverPointWalkToStored__FPPiPv", "consistent", "research/drafts/BIFunc_AIStartCoverPointWalkToStored.800334e0.cpp"],
+ [2147693792, 156, "BIFunc_AIStartCoverPointWalkToStored__FPPiPv", "verified", "src/game/bsbifunc_coverstart.cpp"],
  [2147693948, 124, "BIFunc_AIStartCoverPointWalk__FPPiPv", "verified", "src/game/bsbifunc_coverstart.cpp"],
  [2147694072, 112, "BIFunc_AIContinueAStarPathWalk__FPPiPv", "verified", "src/game/bsbifunc_coverstart.cpp"],
  [2147694184, 192, "BIFunc_AIStopAStarPathWalk__FPPiPv", "verified", "src/game/bsbifunc_coverstart.cpp"],
