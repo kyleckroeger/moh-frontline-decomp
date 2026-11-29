@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
  "target": "GMFE69",
- "verified_units": 988,
- "function_bytes_by_status": {"consistent": 95784, "differs": 4532, "exact": 1220, "verified": 1304020},
+ "verified_units": 987,
+ "function_bytes_by_status": {"consistent": 95284, "differs": 4532, "exact": 1220, "verified": 1304520},
  "data_bytes_owned": 822810,
  "data_bytes_total": 1976252,
  "functions": [
@@ -2412,8 +2412,8 @@
  [2148266708, 280, "__dt__13UserInterfaceFv", "verified", "src/game/UserInterface.cpp"],
  [2148266988, 160, "__ct__13UserInterfaceFv", "verified", "src/game/UserInterface.cpp"],
  [2148267148, 92, "__sinit_UserInterface_cpp", "verified", "src/game/UserInterface.cpp"],
- [2148267240, 16, "UpdateDisplayTime__12PopUpMessageFf", "verified", "src/game/popup_displaytime.cpp"],
- [2148267256, 500, "Scroll__12PopUpMessageFv", "consistent", "research/drafts/Scroll.800bf4f8.cpp"],
+ [2148267240, 16, "UpdateDisplayTime__12PopUpMessageFf", "verified", "src/game/popup.cpp"],
+ [2148267256, 500, "Scroll__12PopUpMessageFv", "verified", "src/game/popup.cpp"],
  [2148267756, 124, "MoveTop__12PopUpMessageFv", "verified", "src/game/popup.cpp"],
  [2148267880, 8, "GetString__12PopUpMessageFv", "verified", "src/game/popup.cpp"],
  [2148267888, 8, "Get_top__12PopUpMessageFv", "verified", "src/game/popup.cpp"],

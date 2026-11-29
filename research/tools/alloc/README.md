@@ -91,3 +91,12 @@ open rows on 2026-11-18 is research/notes/matching-triage-2026-11-18.tsv.
   named nodes; prints the callee push order. A node at exactly K = 29 at its visit is one respelling away
   from the other sweep (SNDtimeremaining, UpdateProximityTriggerStatus). The record index is the tracer
   record of the function (list them from the JSON; `max` in sim2 can pick another function of the file).
+- `postsim.py`, `blk.py`, `inv.py` (cB2, 2026-11-29): post-allocation replay of a block that was scheduled
+  only before allocation. `blk.py <func-substr> <src> <dump> <block line> <asm index>` takes the block's
+  pre-RA picks, puts our real registers on them (register edges rebuilt as the post-RA pass does, memory
+  edges copied from the pre-RA graph; FP edges checked on 874 dump pairs), and runs ssim with prera=False:
+  if the result is the original's order, the original's block had an allocator edit (ORIG=1 also replays
+  the original's order; SRCORD=1 uses the source order as input). `inv.py <func> <dump> <line> <seed>
+  <iters>` searches input orders valid under the ORIGINAL's registers whose post-RA schedule is the
+  original's order (needs blind 0); the post-RA graph is the same for every valid order, so a strict
+  pick (urgency) that differs means no such order exists (GetExtents).

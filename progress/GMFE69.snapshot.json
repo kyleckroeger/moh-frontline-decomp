@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1312864,
+    "matching_code_bytes": 1313364,
     "total_executable_code_bytes": 1414572,
-    "percent": 92.80998068673776,
+    "percent": 92.84532706712702,
     "categories": {
-      "reconstructed_game": 1076104,
+      "reconstructed_game": 1076604,
       "restored_library": 236760
     },
-    "matching_functions": 4945
+    "matching_functions": 4946
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -824,8 +824,7 @@
     "src/game/player_weapon_object_init.cpp": "466cadb3a8b373374dce8bc49ab5e496a3e1ca47af483c604b452c4e85159c3e",
     "src/game/player_weapon_object_update.cpp": "f55048dd7068960fde8a6bbf86636dc1dc80cf22840b71b493ecadaaa8247aaa",
     "src/game/player_weapon_selectable.cpp": "63849c919055cb5cabbde0ba32948d96a3d98031cea51e9f4f9fa3f6ce108336",
-    "src/game/popup.cpp": "f7338a66e75f7f7549049f217d4e923f74433a9a8e5a97385b60b74aca1831a7",
-    "src/game/popup_displaytime.cpp": "c9abb6ed64f8b7462455519b152a90a5d0289f7ee9aa2227a6ffffec1a65e226",
+    "src/game/popup.cpp": "3a3a0ca2e7f7c4b4cfdab2be3020c09bc687903000ad3690b2eae732ca8f705a",
     "src/game/projectilebullet.cpp": "7c604596e8352ef11e67698713a4990e2d184f80d22d86f5950c76838d23f76d",
     "src/game/propdat.cpp": "8090ceb8114946edc432e117f5db4f2ec6d15e73ba2242be625237aa499f597e",
     "src/game/proxtrig_leafs.cpp": "676ce912e8290132e52f759853ef140e57e6e495e38134f37345f1d9e7936e23",
@@ -2146,12 +2145,11 @@
     "config/GMFE69/player_weapon_object_init.json": "af8631674fc4ffb43f941091bed572761ad18100883ed421e767eb66f93cc4be",
     "config/GMFE69/player_weapon_object_update.json": "f29c28d61ce246810a98958aff750804969262a55480f40c633c322b236a83dc",
     "config/GMFE69/player_weapon_selectable.json": "05205b1776614aa56965f47350f3ed4fb1877f46be22445c0fe6c742e7efacbf",
-    "config/GMFE69/popup.json": "47739561832811c8bbf6693ac803a5196b89812ef4fb952acbef56f7756808a3",
-    "config/GMFE69/popup_displaytime.json": "c04f63a7489ed10a714b1aaca658934f1a07cea9728f1880cfb2dc2764f8a954",
+    "config/GMFE69/popup.json": "822b7c7dd5d128fe4b7a441a6e2466518b1ce0ceffa9f4e3cd1c0b8f1464a6d7",
     "config/GMFE69/printf.json": "99130232b41dba4e0aa3f60aeb58e6020463cc30757edc204a72c608f46a890d",
     "config/GMFE69/printn3.json": "1b059db9124e39533bcc03c1a998aba35679bdfacb741be624a406fc37db7524",
     "config/GMFE69/printstr.json": "6c8e435abd4a0a942e15683b23398deea22caffd8f51111fcc53e69df75d09d7",
-    "config/GMFE69/project.json": "7906e5eca15beeca675ab47e37d21679591ea5be07962b6587e0233684db28a8",
+    "config/GMFE69/project.json": "26242c65e00e050dbd1bbb75cf8b78c5e6a785dcec2060ca6f323e2eeda57c87",
     "config/GMFE69/projectilebullet.json": "25e5e2ee4ef62017e0f7fb5a51e09ec10c0ea9e5688326434b4e016c4b2a2b09",
     "config/GMFE69/propdat.json": "0273b02d660a4a7864417ce18bf2258c6b9fb702dd64c5d61d0484f5e94ec462",
     "config/GMFE69/proxtrig_leafs.json": "4c6b859312c1da8b7c48c1bdfd28740823956ede838c03f5beb93fc716e65563",
@@ -19146,8 +19144,8 @@
     {
       "id": "popup",
       "category": "reconstructed_game",
-      "functions": 26,
-      "code_bytes": 832,
+      "functions": 28,
+      "code_bytes": 1348,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -19179,8 +19177,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "8b6c423e2f56bfdae7981d898de797a1f799612d956492384913567c56b12558",
-      "linked_sha256": "26a76de8d7031efcddca312a60c88c4316072659ba38bbd979d70cb0b24bcef1"
+      "object_sha256": "5ca38f9ccc3db0b9fbf6c0618d9d3a7831805dac2c527cf2a238185ac33f473d",
+      "linked_sha256": "7c3941cc618913a53f8d60918b698db7ac9f64fb6850d8b031ab85dad47c28fb"
     },
     {
       "id": "particlesystem_property",
@@ -37879,45 +37877,6 @@
       "linked_sha256": "fbd86dfc98dc3d891f0e8da5c214861cccb22de9e1f7deccead221dd5a9c7651"
     },
     {
-      "id": "popup_displaytime",
-      "category": "reconstructed_game",
-      "functions": 1,
-      "code_bytes": 16,
-      "compiler_family": "GC",
-      "compiler_version": "1.3.2",
-      "compiler_flags": [
-        "-nodefaults",
-        "-proc",
-        "gekko",
-        "-align",
-        "powerpc",
-        "-enum",
-        "int",
-        "-fp",
-        "hardware",
-        "-Cpp_exceptions",
-        "on",
-        "-O4,p",
-        "-inline",
-        "deferred,auto",
-        "-pragma",
-        "cats off",
-        "-nosyspath",
-        "-RTTI",
-        "off",
-        "-str",
-        "reuse,readonly",
-        "-use_lmw_stmw",
-        "on",
-        "-fp_contract",
-        "on"
-      ],
-      "strip_unused": false,
-      "discarded_functions": [],
-      "object_sha256": "61fcdaf7997a4d7e8dc76126e1393c4792ea3d51e009832268f8eb4d440893e9",
-      "linked_sha256": "d8d87001db26e3245f78866d69ba900cd9d93c8aea092e0ce6ec18932e34334e"
-    },
-    {
       "id": "box_testtriangle",
       "category": "reconstructed_game",
       "functions": 2,
@@ -43644,20 +43603,6 @@
             "size": 2212,
             "kind": "function",
             "name": "DrawFragCount__13UserInterfaceFb",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/popup.cpp [symbol evidence]",
-        "file_record": 126,
-        "file_name": "popup.cpp",
-        "ranges": [
-          {
-            "address": "0x800bf4f8",
-            "size": 500,
-            "kind": "function",
-            "name": "Scroll__12PopUpMessageFv",
             "evidence": "exception-index"
           }
         ]

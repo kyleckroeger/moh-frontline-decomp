@@ -1,13 +1,17 @@
-// PopUpMessage: from MoveTop to the end of the file (moving the message's top
-// line up, the getters, SetString and the setters, Reset with its default
-// placement, timing and colour, the destructor and the constructor).
-// PopUpMessage is named by the mangled symbols; the members are inferred from
-// the accessors' offsets and their names follow the accessor names; g_screen
-// is viewed through an inferred record (its height scale at +0x2C). The file
-// is compiled with -inline deferred,auto, so the functions are listed in
-// reverse image order. The scrolling and display-time functions before them
-// are not part of this unit (draft of the whole file in
-// scratch/lib/popup_wip.cpp; Scroll is off). The constants are entries of the
+// popup.cpp, the whole file: PopUpMessage from the constructor and destructor,
+// Reset with its default placement, timing and colour, the setters, SetString
+// and the getters, to MoveTop, Scroll (moving the message to its top line and
+// stepping the property; Reset once the display time has run out) and
+// UpdateDisplayTime. PopUpMessage is named by the mangled symbols; the members
+// are inferred from the accessors' offsets and their names follow the accessor
+// names; g_screen is viewed through an inferred record (its height scale at
+// +0x2C). The file is compiled with -inline deferred,auto, so the functions are
+// listed in reverse image order and Scroll inlines Reset. Reset's scaled
+// positions go through int ('(int)(12.0f * scale)'): the int-to-short mask this
+// leaves is dead after the halfword store and is deleted before allocation, and
+// that edit makes the compiler reschedule the block after allocation, which is
+// the order of the original's inlined Reset in Scroll (the out-of-line Reset and
+// the constructor are rescheduled anyway). The constants are entries of the
 // file's .sdata2 pool.
 extern "C" {
 void* memset(void*, int, unsigned long);
@@ -79,9 +83,9 @@ PopUpMessage::~PopUpMessage() {
 void PopUpMessage::Reset() {
     onScreenTime = 5.0f;
     screenLocX = 320;
-    screenLocY = 12.0f * g_screen.scale;
-    top = 12.0f * g_screen.scale;
-    bottom = 88.0f * g_screen.scale;
+    screenLocY = (int)(12.0f * g_screen.scale);
+    top = (int)(12.0f * g_screen.scale);
+    bottom = (int)(88.0f * g_screen.scale);
     field16 = 4;
     a = 35;
     b = 35;
@@ -201,4 +205,59 @@ void PopUpMessage::MoveTop() {
         top += textSize;
         break;
     }
+}
+
+void PopUpMessage::Scroll() {
+    if (onScreenTime > 0.0f) {
+        switch (placement) {
+        case 0:
+        case 4:
+            screenLocY = top;
+            if (screenLocY >= top) {
+                screenLocY = top;
+                switch (property) {
+                case 4:
+                    property = 1;
+                    break;
+                case 5:
+                    property = 2;
+                    break;
+                case 6:
+                    property = 3;
+                    break;
+                case 8:
+                    property = 7;
+                    break;
+                }
+            }
+            break;
+        case 1:
+        case 2:
+            screenLocY = top;
+            if (screenLocY <= top) {
+                screenLocY = top;
+                switch (property) {
+                case 4:
+                    property = 1;
+                    break;
+                case 5:
+                    property = 2;
+                    break;
+                case 6:
+                    property = 3;
+                    break;
+                case 8:
+                    property = 7;
+                    break;
+                }
+            }
+            break;
+        }
+    } else {
+        Reset();
+    }
+}
+
+void PopUpMessage::UpdateDisplayTime(float dt) {
+    onScreenTime -= dt;
 }

@@ -39,24 +39,36 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x800bf6ec",
-      "size": 832,
+      "address": "0x800bf4e8",
+      "size": 1348,
       "type": 1
     },
     {
       "name": "extab",
-      "address": "0x8000dbf8",
-      "size": 32,
+      "address": "0x8000dbf0",
+      "size": 40,
       "type": 1
     },
     {
       "name": "extabindex",
-      "address": "0x80014a98",
-      "size": 48,
+      "address": "0x80014a8c",
+      "size": 60,
       "type": 1
     }
   ],
   "functions": [
+    {
+      "name": "UpdateDisplayTime__12PopUpMessageFf",
+      "address": "0x800bf4e8",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "Scroll__12PopUpMessageFv",
+      "address": "0x800bf4f8",
+      "size": 500,
+      "binding": 1
+    },
     {
       "name": "MoveTop__12PopUpMessageFv",
       "address": "0x800bf6ec",
@@ -236,17 +248,23 @@
       "section": ".sdata2",
       "offset": 0,
       "size": 4,
-      "address": "0x80350b0c"
+      "address": "0x80350b08"
     },
     {
       "section": ".sdata2",
       "offset": 4,
       "size": 4,
-      "address": "0x80350b10"
+      "address": "0x80350b0c"
     },
     {
       "section": ".sdata2",
       "offset": 8,
+      "size": 4,
+      "address": "0x80350b10"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 12,
       "size": 4,
       "address": "0x80350b14"
     }

@@ -7,7 +7,6 @@ consistent	1.000	0.966	2	812	SNDPKTPLAY_start	True	0	0	research/drafts/SNDPKTPLA
 consistent	0.992	1.000	3	1060	TLT_LoadLevelContentsFile__Fii	True	0	0	research/drafts/TLT_LoadLevelContentsFile.8001cee4.cpp	m1_opening@ce865e53
 consistent	1.000	1.000	3	480	FlagAsOccupied__11CCoverPointF15COVERPOINT_TYPE	True	0	0	research/drafts/FlagAsOccupied.80052f6c.cpp	route_quit_1_2@90d24092
 consistent	1.000	1.000	5	800	DrawNode__11CStaticMeshFR7MSHNodeUl	True	0	0	research/drafts/DrawNode.800f2090.cpp	m1_opening@4506dd9d
-consistent	0.968	1.000	6	500	Scroll__12PopUpMessageFv	True	0	0	research/drafts/Scroll.800bf4f8.cpp	m1_opening@11b39319
 consistent	0.980	0.947	6	400	DisplayHint__Fv	True	0	0	research/drafts/DisplayHint.8001e0f8.cpp	route_quit_1_2@eb161c84
 consistent	0.974	1.000	7	156	BIFunc_AIStartCoverPointWalkToStored__FPPiPv	True	0	0	research/drafts/BIFunc_AIStartCoverPointWalkToStored.800334e0.cpp	route_quit_1_2@2d327216
 consistent	1.000	1.000	8	416	DrawTextCentered__5CFontFfPCc	True	0	0	research/drafts/DrawTextCentered.8007cdb0.cpp	route_menu@2777c065

@@ -174,6 +174,18 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   variable directly (`out = types & mask` through operator= still copies). CoverPoint_modified's
   GetAvailablePeekPosition was respelled the same way (still exact) so every fragment shares one
   GetTypes body.
+- **A dead instruction deleted before allocation also triggers the post-allocation reschedule**
+  (cB2, coalescing sweep 2026-11-29, PopUpMessage::Scroll 6 -> 0). The edit that clears a block's
+  scheduled flag need not be a coalesced copy: 0x579ee5 deletes dead pcode (an EXTSH, RLWINM or LI
+  whose result nobody reads) between the passes, which counts too. Scroll's inlined Reset block was
+  scheduled only once in ours; replaying the post-allocation pass on it (research/tools/alloc/blk.py)
+  gave the original's order exactly. `screenLocY = (int)(12.0f * g_screen.scale)` (an unsigned
+  short member through int) leaves an int-to-short `rlwinm ..,0,16,31` that the halfword store
+  makes dead; it is deleted, the block is rescheduled, and the code is otherwise identical. Test
+  first: if the post-RA replay of our block (real registers) gives the original, look for any
+  edit you can add to that block (a temp copy, or a narrowing cast whose mask a store makes dead);
+  if it doesn't (GetExtents: the original's order is not reachable by any post-RA input order,
+  research/tools/alloc/inv.py), the block was not rescheduled and the difference is elsewhere.
 - **A dead instruction can steal an issue slot from the one the original issued** (sched,
   SFILTER_rsf 5 -> 0). Before allocation a ready instruction that makes a successor ready (its
   only remaining predecessor) beats one that does not. `state->position &= 0xffffLL` on an unsigned
