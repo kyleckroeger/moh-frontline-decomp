@@ -166,6 +166,12 @@ public:
     static unsigned int MakeKey(int cx, int cy) {
         return ((cy & 0x7fff) << 16) + ((cx & 0x7fff) << 1);
     }
+    static unsigned int MakeKeyB(int cx, int cy) {
+        return (((unsigned)cy << 17) >> 1) + ((cx & 0x7fff) << 1);
+    }
+    static unsigned int MakeKeyC(int cx, int cy) {
+        return ((((unsigned)cy << 1) & 0xfffe) << 15) + ((cx & 0x7fff) << 1);
+    }
     static int GetX(unsigned int key) { return (key >> 1) & 0x7fff; }
     static int GetY(unsigned int key) { return (key >> 16) & 0x7fff; }
 
@@ -181,17 +187,18 @@ CPathNodeList::CPathNodeList(void* base, BPDPathFindingNode* nodes, int count) {
     m_nodes = (CPathNode*)((char*)base + (int)nodes);
     m_count = count;
     CPathNode* end = m_nodes + m_count;
-    for (CPathNode* node = m_nodes; node < end; node++) {
-        ChangeEndian(node->x);
-        ChangeEndian(node->y);
-        ChangeEndian(node->z);
-        ChangeEndian(node->field0c);
-        ChangeEndian(node->m_links);
-        node->m_enabled = 1;
-        node->field0c = 0;
-        node->m_links = (short*)((char*)base + (int)node->m_links);
-        for (int j = 0; j < node->m_linkCount; j++)
-            ChangeEndian(node->m_links[j]);
+    struct NodeRef { CPathNode* p; } r;
+    for (r.p = m_nodes; r.p < end; r.p++) {
+        ChangeEndian(r.p->x);
+        ChangeEndian(r.p->y);
+        ChangeEndian(r.p->z);
+        ChangeEndian(r.p->field0c);
+        ChangeEndian(r.p->m_links);
+        r.p->m_enabled = 1;
+        r.p->field0c = 0;
+        r.p->m_links = (short*)((char*)base + (int)r.p->m_links);
+        for (int j = 0; j < r.p->m_linkCount; j++)
+            ChangeEndian(r.p->m_links[j]);
     }
 
     s_pathNodeMap.Resize(dwi::max(m_count * 2 + 1, 1543), "AI Path Node Map");
@@ -221,20 +228,20 @@ CPathNodeList::CPathNodeList(void* base, BPDPathFindingNode* nodes, int count) {
         }
     }
 
-    CPathNode** entries = new ("AI Path Node Map Entries") CPathNode*[total];
-    s_pPathNodeMapEntries = entries;
+    CPathNode** entries = s_pPathNodeMapEntries = new ("AI Path Node Map Entries") CPathNode*[total];
     for (int i = 0; i < m_count; i++) {
+        unsigned int key = MakeKey(m_nodes[i].x, m_nodes[i].y);
         CPathNode* node = &m_nodes[i];
-        unsigned int key = MakeKey(node->x, node->y);
         int x = GetX(key);
         int y = GetY(key);
         unsigned int keys[9] = {
             MakeKey(x - 1, y - 1), MakeKey(x - 1, y), MakeKey(x - 1, y + 1),
-            MakeKey(x, y - 1),     MakeKey(x, y),     MakeKey(x, y + 1),
-            MakeKey(x + 1, y - 1), MakeKey(x + 1, y), MakeKey(x + 1, y + 1),
+            MakeKeyB(x, y - 1),     MakeKey(x, y),     MakeKey(x, y + 1),
+            MakeKeyC(x + 1, y - 1), MakeKey(x + 1, y), MakeKey(x + 1, y + 1),
         };
         for (int k = 0; k < 9; k++) {
-            dwi::hash_map<unsigned int, PathNodes>::iterator it = s_pathNodeMap.find(keys[k]);
+            unsigned int cellKey = keys[k];
+            dwi::hash_map<unsigned int, PathNodes>::iterator it = s_pathNodeMap.find(cellKey);
             PathNodes& cell = it->second;
             if (cell.nodes == 0) {
                 cell.nodes = entries;

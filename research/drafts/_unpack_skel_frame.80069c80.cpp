@@ -377,11 +377,11 @@ static void _unpack_skel_frame(CharFrame_t* frame, AnimMotWeightFrame_t* weight)
 
         for (; j < end; j++) {
             delta = ((SkelShorts_t*)data)[n];
-            n++;
             delta.EndianSwap();
             frame->m_values[j * 3] += delta.v[0];
             frame->m_values[j * 3 + 1] += delta.v[1];
             frame->m_values[j * 3 + 2] += delta.v[2];
+            n++;
         }
     }
     if (noangle) {

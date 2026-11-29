@@ -40,17 +40,15 @@ int iSNDrandom(void) {
     carry = addc2(&SNDIrandseed[3], SNDIrandseed[4], carry);
     carry = addc2(&SNDIrandseed[2], SNDIrandseed[3], carry);
     carry = addc2(&SNDIrandseed[1], SNDIrandseed[2], carry);
-    addc2(&SNDIrandseed[0], SNDIrandseed[1], carry);
+    unsigned int result = SNDIrandseed[0];
+    result += carry;
+    result += SNDIrandseed[1];
+    SNDIrandseed[0] = result;
 
-    if (++SNDIrandseed[5] != 0)
-        return SNDIrandseed[0];
-    if (++SNDIrandseed[4] != 0)
-        return SNDIrandseed[0];
-    if (++SNDIrandseed[3] != 0)
-        return SNDIrandseed[0];
-    if (++SNDIrandseed[2] != 0)
-        return SNDIrandseed[0];
-    if (++SNDIrandseed[1] != 0)
-        return SNDIrandseed[0];
-    return ++SNDIrandseed[0];
+    if (++SNDIrandseed[5] == 0 && ++SNDIrandseed[4] == 0 && ++SNDIrandseed[3] == 0 && ++SNDIrandseed[2] == 0 &&
+        ++SNDIrandseed[1] == 0) {
+        ++SNDIrandseed[0];
+        ++result;
+    }
+    return result;
 }

@@ -337,7 +337,10 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   `bool Differs(const iterator& o) const { return o.m_p != m_p; }` with `while (m_map.end().Differs(it))`, keeps
   the original's operand order and the new numbering. For a node one degree over K whose higher-index
   neighbours include an inline call's temporaries, try swapping the object and argument of that inline.
-- **An inlined sqrtf leaves a coalesced copy; a hand-written Normalize around a named length does not**
+- **An inlined sqrtf leaves a coalesced copy (CORRECTED by agent sq, 2026-11-29: the hand-written form does NOT remove
+  it; sched.py on the landed source still shows both sqrtf FMRs deleted by coalescing, since the copy is inside
+  msl_sqrtf's `return x;`. The rewrite closed OnCollision by shifting vreg numbering by one, not by losing the copy.
+  The method below (deletion test, wrapper for volatile slot order) still stands; the explanation does not)**
   (sm, coalesce sweep 2026-11-29, CStaticObject::OnCollision 3 -> 0). msl_sqrtf's `return x;` copies the
   argument into the inline's two-definition return temp (`FMR ret,sum`), which coalescing deletes, leaving +1
   stale degree on every FPR web live across it. CVector3::Normalize() keeps it; `float length = v.Length();
@@ -390,3 +393,36 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   comes after another statement (or as the first statement of the following loop, hoisted back); adjacent, the IR
   substitutes it and its constant-first canonical form loads 50.0f first. A float named local that must colour above
   an inline's '@' temps becomes a promoted struct field (`struct Scale { float y; } scale;`).
+
+## Compiler facts from the coalescing sweep (2026-11-29, no landing of their own)
+
+- **li -> mr comes from backend value numbering, temps only** (cp; 0x508140 passes 2/3, eligibility 0x508d80). IR
+  propagation (0x46f6b0) replaces any variable with a single reaching constant definition (only a two-path merge
+  keeps a copy), and backend const-prop (0x574460/0x574510) rewrites `MR d,s` with a single reaching `LI s,k` as
+  `LI d,k`. Afterwards value numbering replaces an `li`/`lis` with `mr` from an earlier register holding the same
+  constant in the same extended basic block, only if BOTH are compiler temps (numbered >= the 0x4cf3b0 snapshot and
+  below the pre-strength-reduction count: inline locals/params, IR temps, a split variable's later ranges). Named
+  locals and backend SR IVs never take part. A dead init turned into `mr` is removed (DCE 0x569780 reruns).
+  Constants merged this way keep the number of the first `li` made in codegen (nb): to swap two constants'
+  colours, create the other one first in source order.
+- **Value numbering never replaces an instruction whose destination is one of its sources** (vn; `addi rR,rR,1`).
+  random/iSNDrandom keep two adds (`addi r0,r3,1; addi r3,r3,1`) only with `result` a named local computed in
+  place and the increments inside an if that rejoins before one `return result;`.
+- **`addi rX,rY,0` is never left by const-prop** (vn, ad): 0x574510 turns add-of-0 / addi-0 into `mr` (flag
+  0x20000000 is only the record-form flag, set by 0x4ea070). The MR -> `addi rD,rS,0` peephole (0x503030) fires
+  only for `-proc 603e` (processor id 8; Gekko is 22): that is where the Dolphin SDK's addi-0 copies come from.
+  Outside the SDK only random, iSNDrandom and SNDPKTPLAY_start have one; it must come from a +K/-K pair folded
+  after const-prop (second run of 0x500ad0 or of the add-propagation pass 0x56a590). "CONSTANT PROPAGATION 2"
+  runs only with the pcode-dump flag 0x5e90ec (0x4ff93e). Open.
+- **Frame slots** (one; assign_locals_to_memory 0x4f8e60): after the IR optimizer, a local gets a slot only if the
+  final IR references it and it is not in a register; slots go in size passes (<=1, <=2, <=4, <=8 ... <=512, rest),
+  list order within a pass, rising from the frame bottom. A dead slot is an object the final IR references whose
+  code the backend removes; best candidate is the backend array->register pass (0x571a00, O4: int/float/enum
+  arrays of 1-8 elements, constant offsets, floats only as lfd/stfd), which runs after slot assignment.
+- **A spilled stack-object address is rematerialised before each use** (one; SpillCode.c 0x57b570 case 3): an
+  `addi rX,r1,obj` issued late may be a spilled shared &obj, not a leaf address.
+- **A named local redefined from itself is not forward-substituted** (nb): `x = expr; x = f(x);` keeps x's number
+  (user band) on the first web and numbers the second web lowest of all; an inline whose parameter is reassigned
+  does the same. A single assignment, an assignment inside an expression or a copy-out is substituted.
+- **The post-RA reschedule check finds only what it covers** (rs): research/tools/alloc/rt.py over all 61 drafts
+  found Scroll's case only; it cannot see blocks whose order already matches.

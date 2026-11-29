@@ -38,19 +38,14 @@ extern "C" long random(void) {
     carry = addc2(&seed[3], seed[4], carry);
     carry = addc2(&seed[2], seed[3], carry);
     carry = addc2(&seed[1], seed[2], carry);
-    long result = addlast(&seed[0], seed[1], carry);
+    long result = seed[0];
+    result += carry;
+    result = seed[1] + result;
+    seed[0] = result;
 
-    if (++seed[5] != 0)
-        return result;
-    if (++seed[4] != 0)
-        return result;
-    if (++seed[3] != 0)
-        return result;
-    if (++seed[2] != 0)
-        return result;
-    if (++seed[1] != 0)
-        return result;
-    ++seed[0];
-    ++result;
+    if (++seed[5] == 0 && ++seed[4] == 0 && ++seed[3] == 0 && ++seed[2] == 0 && ++seed[1] == 0) {
+        ++seed[0];
+        ++result;
+    }
     return result;
 }

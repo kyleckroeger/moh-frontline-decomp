@@ -113,6 +113,38 @@ public:
         }
     }
 
+    inline void SetGameType2(int type) {
+        int t = m_gameType = type;
+        m_flag218_40 = 0;
+        m_flag218_20 = 0;
+        switch (t) {
+        case 1:
+            m_gameTypeSuffix = "";
+            m_gameTypeIndex = 0;
+            break;
+        case 2:
+            m_gameTypeSuffix = "s";
+            m_gameTypeIndex = 1;
+            break;
+        case 3:
+            m_gameTypeSuffix = "i";
+            m_gameTypeIndex = 2;
+            break;
+        case 4:
+            m_gameTypeSuffix = "";
+            m_gameTypeIndex = 0;
+            break;
+        case 5:
+            m_gameTypeSuffix = "";
+            m_gameTypeIndex = 3;
+            break;
+        default:
+            m_gameTypeSuffix = "";
+            m_gameTypeIndex = 0;
+            break;
+        }
+    }
+
     inline void ResetPlayer(int player) {
         unsigned short index = player;
         m_players[index].flag13 = 0;
@@ -230,9 +262,7 @@ void CShellMenu::ResetShell() {
     g_cheats.Reset();
     memset(m_block120, 0, sizeof(m_block120));
     memset(m_block02c, 0, sizeof(m_block02c));
-    m_flag218_40 = 0;
-    m_flag218_20 = 0;
-    SetGameType(1);
+    SetGameType2(1);
     m_gameTypeSuffix = "";
     m_value18ec = 0;
     m_value19a5 = 0;

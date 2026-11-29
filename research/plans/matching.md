@@ -160,3 +160,16 @@ about together, once, near the end; not one at a time.
   a3d33104: the coalescer at 0x57a1f0 merges two vregs only if both are compiler temps or one is a
   physical register) over every parked register/order/near/structural row, with multiple agents
   (split the parked rows into lanes, protocol as structural-agents.md).
+- 2026-11-29: copy-coalescing sweep (research/plans/coalesce-agents.md, 4 lanes then targeted follow-ups, 22
+  agents, run state scratch/loop6/): 92.38% -> 94.01% (1,329,780), 16 functions landed: SNDtimeremaining,
+  UpdateProximityTriggerStatus, CheckForObstructions, ShellInit, Scroll (popup.cpp whole), staticobjfactory Init +
+  AllocateStaticObject, MIX_audioslice, AIStartCoverPointWalkToStored, PublishEvent, OnCollision, CScene::Draw,
+  DrawBulletStats, MemoryCardBootUpPortCheck (5,024 B). Few closed by the coalescing rule itself; the levers were
+  its relatives (matching-rules.md 2026-11-29 entries): degree at visit vs K (simadd.py/sk.py/thrfit.py), extra
+  coalesced copies from two-definition temps / placement new / chained returning inlines / struct-field loop
+  variables, region stale search (regfit.py), post-RA reschedule via a deleted dead instruction (rt.py), the
+  backend strength-reduction IV order + `(int)(i * 3)` cast, numbering bands when nothing is near K (nmap STUCK is
+  unreliable then). Drafts improved: CPathNodeList ctor 99 -> 52, ResetShell 18 -> 16, _unpack_skel_frame 157 ->
+  155, random/iSNDrandom tails exact (one `addi rX,rY,0` left, shared with SNDPKTPLAY_start: open, see rules).
+  CreateDumpObject is code-exact only with a nested trivial placement new: status `decision`, asked the maintainer.
+  Most remaining parked rows were swept with every new rule at least twice. Next: ask the maintainer.
