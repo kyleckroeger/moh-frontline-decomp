@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1313364,
+    "matching_code_bytes": 1319468,
     "total_executable_code_bytes": 1414572,
-    "percent": 92.84532706712702,
+    "percent": 93.27683567891914,
     "categories": {
-      "reconstructed_game": 1076604,
+      "reconstructed_game": 1082708,
       "restored_library": 236760
     },
-    "matching_functions": 4946
+    "matching_functions": 4948
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -911,11 +911,9 @@
     "src/game/staticmesh_mshnode_copy.cpp": "f78396a1c13e87d8c4ebec6647315bb6dc59f0bb9c7da292b4ed6be3aa46f046",
     "src/game/staticmesh_render.cpp": "bdd2c2cf5834866e034345d12c84f7b511f34a59a702092dbba1d015b99f83a0",
     "src/game/staticmesh_simplebin.cpp": "64eef49a6cf097400f67a7c0cb6970560904b3a39a5c4205c919bc385e3b9cf6",
-    "src/game/staticobjfactory_compare.cpp": "713d08159595fa45ee2498632dc7666ad6ee3deca9c5d03887be732880e0a9c2",
+    "src/game/staticobjfactory.cpp": "bd1faec3de248635a1d64cf8e5681083b8546261f2c46f9c21f3969687aa8f45",
     "src/game/staticobjfactory_helmet.cpp": "9b5a4f644352cb9549448714ea358a2644373c8bd515fddc78342451d20e9e8d",
-    "src/game/staticobjfactory_lookup.cpp": "19eb9d9ed032b6cc222426f494c36a3905175be43960e079bad86030b04feee9",
     "src/game/staticobjfactory_patchmvd.cpp": "24808ff4c3f97d6da9bbe30bfde1c52a5040e8038b80e616538f2e0cbd5fa748",
-    "src/game/staticobjfactory_weak.cpp": "56a75fc11a7d8e1ad182c3759e1e7cc376527a84a4da644d13b31eb10b6fa912",
     "src/game/surfacetype.cpp": "3499ce5dc7d066f093e39c158e9b096e37683df4d6b6d234eb9b08395d411390",
     "src/game/swvideodisplaylist.cpp": "2abcaf2de1cc9eecf45b1a564f58d3e6ca10808a9021490ee3cc1b1da48ac598",
     "src/game/swvideodisplaylist_dtor.cpp": "c9d2764233c8c580d2a7a7d0ffef5702a21477983371a8485f608c161cc4b25c",
@@ -1945,7 +1943,7 @@
     "config/GMFE69/exit.json": "3b07cadf08ece16c20653f652a53f18b61ca67f91a03125fec625b819e229da3",
     "config/GMFE69/explosion_dtor.json": "98b23b9bf5b26fd9bd989942580571c26d2fdf351acc77074495ecf6061ec251",
     "config/GMFE69/explosion_obstruct.json": "f5184fedef479e6bdbe2297c49a50ba5f39dccbd0608e4f1ab52996fb2fa3864",
-    "config/GMFE69/extab_patches.json": "8e2351e52c15126473cd6f99a53f05f1b270eb160c579b5fc0ffff2532c3f639",
+    "config/GMFE69/extab_patches.json": "812a2c547815ccf9362dbe3aceece25fb0a3cb099a497d1cb748fe0d84b597b5",
     "config/GMFE69/fader.json": "20b18e64d58e8ab0cfa30a2d843f17269b21aed04ff18cee691873c81d9c5fd0",
     "config/GMFE69/fiber.json": "13a3ba1638acd978116d3e34dac551b11ee02c0b5e5d030ecda7202450788e99",
     "config/GMFE69/file_io.json": "18806d70257141c6be85e210ecc9cf7d248e740af95caccff17e02f127f6becd",
@@ -2149,7 +2147,7 @@
     "config/GMFE69/printf.json": "99130232b41dba4e0aa3f60aeb58e6020463cc30757edc204a72c608f46a890d",
     "config/GMFE69/printn3.json": "1b059db9124e39533bcc03c1a998aba35679bdfacb741be624a406fc37db7524",
     "config/GMFE69/printstr.json": "6c8e435abd4a0a942e15683b23398deea22caffd8f51111fcc53e69df75d09d7",
-    "config/GMFE69/project.json": "26242c65e00e050dbd1bbb75cf8b78c5e6a785dcec2060ca6f323e2eeda57c87",
+    "config/GMFE69/project.json": "35c94785f1da3b0f057b838985cf428da4a8df55e8d763a333d35323ab913027",
     "config/GMFE69/projectilebullet.json": "25e5e2ee4ef62017e0f7fb5a51e09ec10c0ea9e5688326434b4e016c4b2a2b09",
     "config/GMFE69/propdat.json": "0273b02d660a4a7864417ce18bf2258c6b9fb702dd64c5d61d0484f5e94ec462",
     "config/GMFE69/proxtrig_leafs.json": "4c6b859312c1da8b7c48c1bdfd28740823956ede838c03f5beb93fc716e65563",
@@ -2380,11 +2378,9 @@
     "config/GMFE69/staticmesh_mshnode_copy.json": "47a01754624f180434dd9cdee6b121abe06d56e057d61ea0c67d53e5d08e79c7",
     "config/GMFE69/staticmesh_render.json": "69f38cc8cbc76446029c3afe4bd70033b4bb8937996c2e593ab3de52b398591b",
     "config/GMFE69/staticmesh_simplebin.json": "12a0fc65707f3c0964a03dc7b5d02dc51bf9070abe3b84ca59eb97f9d796dd82",
-    "config/GMFE69/staticobjfactory_compare.json": "de1e67e6914665d44c53427f73165463477956801f570f811aa1fe0e5cbd9ca8",
+    "config/GMFE69/staticobjfactory.json": "c5804fb5e61425750c0dcb05abcba6ed72b1b454b25425b1469505110cb9b8ce",
     "config/GMFE69/staticobjfactory_helmet.json": "2f6c5bd1badbac055cee6052433a73eb31ff69f724bb8439e2595d8129547181",
-    "config/GMFE69/staticobjfactory_lookup.json": "2c76c1d9181f0a2cf4d9ec71061b1ef82417b793908a375073312dd328cba2f4",
     "config/GMFE69/staticobjfactory_patchmvd.json": "12073d3ddf61e82637abfe72015695a36add93b82ddf48e9960f4f22295d63e8",
-    "config/GMFE69/staticobjfactory_weak.json": "afc8b502c5c0e974004831714710ab08f4e1334c4a6a29daf2a8a38286377c92",
     "config/GMFE69/stimemul.json": "8daf6f44288a9589aaf8719ff8e636e2f4d7d00296603d9d8ce6bcbc2ff41088",
     "config/GMFE69/stpparse.json": "f2a8a88fcf69076d6eae477faeaf668687f0f7ffe3a3400d735dc686e37439ea",
     "config/GMFE69/stream.json": "3848320ba09a7b6e14c52669852220ef39a2ecfd2cfa7b6cb07219805514b508",
@@ -26786,45 +26782,6 @@
       "linked_sha256": "38eef85b701bd825db5a3c027c58a2ef2c124a5e8a0b3f29a7a328d4cc6c4a67"
     },
     {
-      "id": "staticobjfactory_compare",
-      "category": "reconstructed_game",
-      "functions": 1,
-      "code_bytes": 84,
-      "compiler_family": "GC",
-      "compiler_version": "1.3.2",
-      "compiler_flags": [
-        "-nodefaults",
-        "-proc",
-        "gekko",
-        "-align",
-        "powerpc",
-        "-enum",
-        "int",
-        "-fp",
-        "hardware",
-        "-Cpp_exceptions",
-        "on",
-        "-O4,p",
-        "-inline",
-        "auto",
-        "-pragma",
-        "cats off",
-        "-nosyspath",
-        "-RTTI",
-        "off",
-        "-str",
-        "reuse,readonly",
-        "-use_lmw_stmw",
-        "on",
-        "-fp_contract",
-        "on"
-      ],
-      "strip_unused": false,
-      "discarded_functions": [],
-      "object_sha256": "cb736e4bcaabaef6ad0daa00c621b151273c59841614c75d8009a35864bdd74d",
-      "linked_sha256": "f9340d4a9de6ac41cf4bb92c835645259cfcde0719b34c69a2aca98142870921"
-    },
-    {
       "id": "smixfx",
       "category": "reconstructed_game",
       "functions": 4,
@@ -26940,47 +26897,6 @@
       "discarded_functions": [],
       "object_sha256": "4cd21dc729912e9882f10aab2acce16fea483c28b037923b6571de3924492eb2",
       "linked_sha256": "70ffcb4e614d307616f41854dc15300c06fb04fdc36b7125561b6edc7ac3e540"
-    },
-    {
-      "id": "staticobjfactory_lookup",
-      "category": "reconstructed_game",
-      "functions": 4,
-      "code_bytes": 1492,
-      "compiler_family": "GC",
-      "compiler_version": "1.3.2",
-      "compiler_flags": [
-        "-nodefaults",
-        "-proc",
-        "gekko",
-        "-align",
-        "powerpc",
-        "-enum",
-        "int",
-        "-fp",
-        "hardware",
-        "-Cpp_exceptions",
-        "on",
-        "-O4,p",
-        "-inline",
-        "auto",
-        "-pragma",
-        "cats off",
-        "-nosyspath",
-        "-RTTI",
-        "off",
-        "-str",
-        "reuse,readonly",
-        "-use_lmw_stmw",
-        "on",
-        "-fp_contract",
-        "on"
-      ],
-      "strip_unused": true,
-      "discarded_functions": [
-        "__dt__12MESHSLOTVIEWFv"
-      ],
-      "object_sha256": "5404b95d2f82faa9fa9ee4d3299f0f6790b019f990b1675e51d3bc6fb0c535f8",
-      "linked_sha256": "1665787dc7b26921911c5aeade4024df33d9935a77af95b94a81b383d9ac08fa"
     },
     {
       "id": "smemman",
@@ -29054,45 +28970,6 @@
       "discarded_functions": [],
       "object_sha256": "398b520bb2829ab86a5459c24a3f0316b44114fa3fd07ee323fcfdfb77fa98f3",
       "linked_sha256": "7a96bede91f66ec34cd07178f98a48e0292bc69996abcaefb743a8aa5d181ac2"
-    },
-    {
-      "id": "staticobjfactory_weak",
-      "category": "reconstructed_game",
-      "functions": 2,
-      "code_bytes": 28,
-      "compiler_family": "GC",
-      "compiler_version": "1.3.2",
-      "compiler_flags": [
-        "-nodefaults",
-        "-proc",
-        "gekko",
-        "-align",
-        "powerpc",
-        "-enum",
-        "int",
-        "-fp",
-        "hardware",
-        "-Cpp_exceptions",
-        "on",
-        "-O4,p",
-        "-inline",
-        "auto",
-        "-pragma",
-        "cats off",
-        "-nosyspath",
-        "-RTTI",
-        "off",
-        "-str",
-        "reuse,readonly",
-        "-use_lmw_stmw",
-        "on",
-        "-fp_contract",
-        "on"
-      ],
-      "strip_unused": false,
-      "discarded_functions": [],
-      "object_sha256": "08f617d0f7c30ece61dc3298b95b46f1c236b232bb5eb8663e34495015340762",
-      "linked_sha256": "84739a69d0d9ad5e5c7203fb7d938d7c50128c11946220c5664aa053c29d4964"
     },
     {
       "id": "hwvideodisplaylist_draw",
@@ -43163,6 +43040,105 @@
       ],
       "object_sha256": "7582cc9a2a05f48fd17f89beb10623e3986095e0d1b5db235ab058de3ce1ef80",
       "linked_sha256": "074ccf43952ec5f63a122fb72e7a578551aa9e7c835f2777dd2b8bb01f03b0e4"
+    },
+    {
+      "id": "staticobjfactory",
+      "category": "reconstructed_game",
+      "functions": 9,
+      "code_bytes": 7708,
+      "compiler_family": "GC",
+      "compiler_version": "1.3.2",
+      "compiler_flags": [
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "on",
+        "-O4,p",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-str",
+        "reuse,readonly",
+        "-use_lmw_stmw",
+        "on",
+        "-fp_contract",
+        "on"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [
+        "__dt__12MESHSLOTVIEWFv"
+      ],
+      "object_sha256": "7e3b7eb2eda7ad187130af3225c97a81a4dd0ecd3a2cb6019ceca1983902444c",
+      "extab_patches": [
+        {
+          "unit": "staticobjfactory",
+          "function": "Init__20CStaticObjectFactoryFv",
+          "offset": "0x46",
+          "action": "0x8b",
+          "compiled": "066c",
+          "original": "2500"
+        },
+        {
+          "unit": "staticobjfactory",
+          "function": "Init__20CStaticObjectFactoryFv",
+          "offset": "0x52",
+          "action": "0x8b",
+          "compiled": "066c",
+          "original": "2500"
+        },
+        {
+          "unit": "staticobjfactory",
+          "function": "Init__20CStaticObjectFactoryFv",
+          "offset": "0x5e",
+          "action": "0x8b",
+          "compiled": "066c",
+          "original": "2500"
+        },
+        {
+          "unit": "staticobjfactory",
+          "function": "Init__20CStaticObjectFactoryFv",
+          "offset": "0x6a",
+          "action": "0x8b",
+          "compiled": "066c",
+          "original": "2500"
+        },
+        {
+          "unit": "staticobjfactory",
+          "function": "Init__20CStaticObjectFactoryFv",
+          "offset": "0x76",
+          "action": "0x8b",
+          "compiled": "066c",
+          "original": "2500"
+        },
+        {
+          "unit": "staticobjfactory",
+          "function": "Init__20CStaticObjectFactoryFv",
+          "offset": "0x82",
+          "action": "0x8b",
+          "compiled": "066c",
+          "original": "2500"
+        },
+        {
+          "unit": "staticobjfactory",
+          "function": "Init__20CStaticObjectFactoryFv",
+          "offset": "0x8e",
+          "action": "0x8b",
+          "compiled": "066c",
+          "original": "2500"
+        }
+      ],
+      "linked_sha256": "1ddce46b621b52146848748c7ad3db50193823000c24e7eee0a475bd05f3f77d"
     }
   ],
   "code_map": {
@@ -43561,27 +43537,6 @@
             "size": 1332,
             "kind": "function",
             "name": "OnCollision__13CStaticObjectFRC10CCollision",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/staticobjfactory.cpp [symbol evidence]",
-        "file_record": 119,
-        "file_name": "staticobjfactory.cpp",
-        "ranges": [
-          {
-            "address": "0x800b254c",
-            "size": 3376,
-            "kind": "function",
-            "name": "Init__20CStaticObjectFactoryFv",
-            "evidence": "exception-index"
-          },
-          {
-            "address": "0x800b386c",
-            "size": 2728,
-            "kind": "function",
-            "name": "AllocateStaticObject__20CStaticObjectFactoryFii",
             "evidence": "exception-index"
           }
         ]

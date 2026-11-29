@@ -1,29 +1,42 @@
-/* CStaticObjectFactory::Reset, GetMotionData, GetStaticMesh and
-   DeallocateStaticObject (a fragment of staticobjfactory.cpp). Reset links each object pool into its free list
+/* The tail of staticobjfactory.cpp, from CStaticObjectFactory::Init to
+   CompareStaticObjectDefinitions (one unit for the former staticobjfactory_weak,
+   _lookup and _compare fragments plus Init and AllocateStaticObject).
+   Init counts the static, level, AI and variant resources, allocates the
+   template array and fills one template per resource (id, flags, contents,
+   variant, motion data, and the static or animated mesh built in place in the
+   template's mesh slot, with lighting and fog turned off when the definition
+   asks), then reads the pool sizes and allocates the object pools and their
+   free lists. The weak CStaticMesh::EnableFogging and StaticObjectTemplate
+   constructor follow it. Reset links each object pool into its free list
    (static, hierarchy, attachable, thrown and static AI objects; the next
    pointer at +36 of each slot; the thrown and static AI loops run to the pool
    size), clears the recycling and allocator indices, points the allocator
    free-list table at three of the free lists and allocates the shared grenade,
    stick grenade, knife, wrench and bazooka objects by id. GetMotionData and
-   GetStaticMesh binary-search the sorted templates by id and variant
-   and return the template's motion data or its mesh, if loaded.
+   GetStaticMesh binary-search the sorted templates by id and variant and
+   return the template's motion data or its mesh, if loaded.
    DeallocateStaticObject reports the object and returns it to the free list
-   of its kind by object type: a plain static object to the pool whose array
-   holds it, an attachable object, a thrown object (or marks it deleted when
-   its flag at +0x2f4 bit 4 is set) and a hierarchy object (the static AI
-   list when it is a hierarchy tank object). The virtual-table views follow
-   the original tables (GetObjectType at +300, AsThrownObject at +320,
-   AsHierTankObject at +328); the flag, the message's local and the case
-   order are inferred, and the message is a .rodata pool entry.
-   StaticObjectTemplate, CStaticObjectFactory and CStaticMesh are named by the
-   mangled symbols; the template's members are inferred from offsets (a mesh
-   slot whose index is -1 when empty, the object id at +20, motion data at +28,
-   definition data at +36 and the variant at +40; the embedded mesh's size is
-   not known). g_numTemplates and g_pStaticObjectTemplates are file-local in
-   the original and are declared here as externals. The weak template
-   destructor compiled here is a duplicate: the original linker kept the copy
-   that follows DoesHelmetTypeStopBullets. The pool slot views (their sizes
-   from the strides, the link at +36) and the globals' types are inferred. */
+   of its kind by object type. AllocateStaticObject finds the template and
+   takes a slot of the template's kind (tank or hierarchy, attachable, thrown
+   with the recycled ring, else a static object from the three alternate
+   allocator lists, destroying the oldest dump object when all are empty) and
+   constructs the object in place. CompareStaticObjectDefinitions orders the
+   templates for the sort.
+   The virtual-table views follow the original tables (GetObjectType at +300,
+   AsThrownObject at +320, AsHierTankObject at +328); the flag, the message's
+   local and the case order are inferred. StaticObjectTemplate,
+   CStaticObjectFactory and CStaticMesh are named by the mangled symbols; the
+   template's members are inferred from offsets (a mesh slot whose index is -1
+   when empty, the object id at +20, motion data at +28, definition data at
+   +36 and the variant at +40; the embedded mesh's size is not known). The
+   resource definitions are read through inferred views and the LevelField
+   view. The weak template destructor compiled here is a duplicate: the
+   original linker kept the copy that follows DoesHelmetTypeStopBullets.
+   Register-order spellings (matching): GetMesh()'s result is passed to the
+   Unlit/Unfog inlines and the placement-new result is the object of Init
+   (coalesced temp copies the original's colouring shows), and the variant
+   loop's entry fields are indexed with '(int)(i * 3)' so the entry offset
+   becomes the last strength-reduced induction variable, as in the original. */
 extern "C" void* bsearch(const void*, const void*, unsigned long, unsigned long, int (*)(const void*, const void*));
 
 inline void* operator new(unsigned long, void* p) { return p; }
@@ -121,14 +134,12 @@ struct StaticObjectTemplate {
     void CreateAnimMesh(void* data, bool flag) {
         CStaticAnimMesh* mesh = (CStaticAnimMesh*)m_meshSlot.m_mesh;
         m_meshSlot.m_index = 2;
-        new (mesh) CStaticAnimMesh;
-        mesh->Init(data, flag);
+        (new (mesh) CStaticAnimMesh)->Init(data, flag);
     }
     void CreateStaticMesh(void* data, bool flag) {
         CStaticMesh* mesh = (CStaticMesh*)m_meshSlot.m_mesh;
         m_meshSlot.m_index = 0;
-        new (mesh) CStaticMesh;
-        mesh->Init(data, flag);
+        (new (mesh) CStaticMesh)->Init(data, flag);
     }
 
     MESHSLOTVIEW m_meshSlot;
@@ -179,6 +190,7 @@ class CLight;
 class BSObject;
 class BPDLightVolume;
 struct AIDoodadView;
+enum EClsnId {};
 enum EBSEventEnum {};
 
 #include "game/CVector3.h"
@@ -187,9 +199,72 @@ class CThrownObject;
 class CStaticObject;
 
 /* inferred virtual-table views (slot order from the original tables) */
-#include "game/ISceneNode.h"
+class ISceneNode {
+public:
+    enum EVolumeType {};
+    virtual void MarkForDestruction(int);
+    virtual ~ISceneNode();
+    virtual void Destroy();
+    virtual void BeginUpdate(float);
+    virtual void UpdateAI(float);
+    virtual void CommitAI();
+    virtual void ConstrainVelocity();
+    virtual void AttemptUpdate(float);
+    virtual void OnCollision(const CCollision&);
+    virtual void CommitUpdate();
+    virtual void Draw(CDrawContext&);
+    virtual int GetLocalBoundingVolume(EVolumeType) const;
+    virtual int GetWorldBoundingVolume(EVolumeType) const;
+    virtual void GetTMLocalToWorld(CMatrix&) const;
+    virtual void GetPosition(CVector3&) const;
+    virtual void GetRightward(CVector3&) const;
+    virtual void GetForward(CVector3&) const;
+    virtual void GetUpward(CVector3&) const;
+    virtual int IsVisible(CDrawContext&) const;
+    virtual int IsDrawEnabled() const;
+    virtual EClsnId GetCollisionId() const;
+    virtual void SetCollisionId(EClsnId);
+    virtual int GetScriptObject() const;
+    virtual void TriggerScriptEvent(int, void*, bool);
+    virtual void HandleBulletCollision(CBullet*, const CCollision&);
+    virtual void* AsMovingNode();
+    virtual const void* AsMovingNode() const;
+    virtual CStaticObject* AsStaticObject();
+    virtual const void* AsStaticObject() const;
+    virtual void* AsHierObject();
+    virtual const void* AsHierObject() const;
+    virtual void* AsWorldObject();
+    virtual const void* AsWorldObject() const;
+    virtual void* AsAnimObject();
+    virtual const void* AsAnimObject() const;
+    virtual void* AsSoldierObject();
+    virtual const void* AsSoldierObject() const;
+    virtual CPlayerObject* AsPlayerObject();
+    virtual const void* AsPlayerObject() const;
+    virtual void* AsPlayerWeaponObject();
+    virtual const void* AsPlayerWeaponObject() const;
+    virtual void* AsAnimatedPlayerObject();
+    virtual const void* AsAnimatedPlayerObject() const;
+    virtual CLight* AsLight();
+    virtual const CLight* AsLight() const;
+    virtual CBullet* AsBullet();
+    virtual const CBullet* AsBullet() const;
+    virtual void* AsCollisionVolume();
+    virtual const void* AsCollisionVolume() const;
+    virtual AIDoodadView* GetAIDoodad();
+    virtual const void* GetAIDoodad() const;
+    virtual void SetAttachedLight(CLight*, CVector3);
+    virtual CLight* GetAttachedLight() const;
+};
 
-#include "game/IMovingSceneNode.h"
+class IMovingSceneNode : public ISceneNode {
+public:
+    virtual ~IMovingSceneNode();
+    virtual void Reset();
+    virtual void Halt();
+    virtual void ApplyForceTo(CVector3, float);
+    virtual void SetTMLocalToWorld(const CMatrix&);
+};
 
 class CStaticObject : public IMovingSceneNode {
 public:
@@ -371,19 +446,6 @@ struct VariantEntryView {
     int data14;
 };
 
-struct MotionEntryView {
-    int data00;
-    const char* m_name;
-    int data08[4];
-};
-struct MotionTableView {
-    MotionEntryView e[1];
-};
-struct VariantMotionView {
-    unsigned char unknown00[56];
-    MotionTableView m_table;
-};
-
 struct VariantDefView {
     int data00;
     int m_count;
@@ -417,44 +479,24 @@ struct PoolSettingsView {
     int m_thrownPool;
 };
 
-#define DEF(type, r) ((type*)(r)->m_definition)
+/* Inferred: a level contents field (a tag word, then the value), as in
+   AnimObjFactory_head.cpp; a variant's motion names are read through it. */
+struct LevelField {
+    int tag;
+    union {
+        int i;
+        float f;
+        const char* s;
+    };
+};
 
-static inline void LoadT() {
-    LevelFileContentsStruct_* r;
-    g_iMaxRecycledThrownObjects = DEF(ThrownSettingsView, TLT_FindNextResourceByType((TLTResourceID)11, 0))->m_maxRecycledThrown;
-    LevelFileContentsStruct_* pools = TLT_FindNextResourceByType((TLTResourceID)13, 0);
-    g_iStaticObjectPoolSize = DEF(PoolSettingsView, pools)->m_staticPool;
-    g_iAttachObjectPoolSize = DEF(PoolSettingsView, pools)->m_attachPool;
-    g_iHierObjectPoolSize = DEF(PoolSettingsView, pools)->m_hierPool;
-    g_iStaticAIObjectPoolSize = DEF(PoolSettingsView, pools)->m_staticAIPool;
-    g_iMaxThrownObjects = DEF(PoolSettingsView, pools)->m_thrownPool;
-    g_pStaticObjectArray = (StaticObjectSlotView*)new CStaticObject[g_iStaticObjectPoolSize];
-    g_pHierObjectArray = (HierObjectSlotView*)new CHierObject[g_iHierObjectPoolSize];
-    g_pStaticAIObjectArray = (StaticAIObjectSlotView*)new CTankObject[g_iStaticAIObjectPoolSize];
-    g_pAttachableObjectArray = (AttachableObjectSlotView*)new CAttachableObject[g_iAttachObjectPoolSize];
-    g_pThrownObjectArray = (ThrownObjectSlotView*)new CThrownObject[g_iMaxThrownObjects];
-    g_pRecycledThrownObjectArray = (RecycledThrownView*)new CThrownObject[g_iMaxRecycledThrownObjects];
-    g_pStaticObjectFreeList = g_pStaticObjectArray;
-    g_pHierObjectFreeList = g_pHierObjectArray;
-    g_pStaticAIObjectFreeList = g_pStaticAIObjectArray;
-    g_pAttachableObjectFreeList = g_pAttachableObjectArray;
-    g_pThrownObjectFreeList = g_pThrownObjectArray;
-    for (int i = 0; i < g_iStaticObjectPoolSize - 1; i++)
-        g_pStaticObjectArray[i].m_next = &g_pStaticObjectArray[i + 1];
-    g_pStaticObjectArray[g_iStaticObjectPoolSize - 1].m_next = 0;
-    for (int i = 0; i < g_iHierObjectPoolSize - 1; i++)
-        g_pHierObjectArray[i].m_next = &g_pHierObjectArray[i + 1];
-    g_pHierObjectArray[g_iHierObjectPoolSize - 1].m_next = 0;
-    for (int i = 0; i < g_iAttachObjectPoolSize - 1; i++)
-        g_pAttachableObjectArray[i].m_next = &g_pAttachableObjectArray[i + 1];
-    g_pAttachableObjectArray[g_iAttachObjectPoolSize - 1].m_next = 0;
-    for (int i = 0; i < g_iMaxThrownObjects; i++)
-        g_pThrownObjectArray[i].m_next = &g_pThrownObjectArray[i + 1];
-    g_pThrownObjectArray[g_iMaxThrownObjects - 1].m_next = 0;
-    for (int i = 0; i < g_iStaticAIObjectPoolSize; i++)
-        g_pStaticAIObjectArray[i].m_next = &g_pStaticAIObjectArray[i + 1];
-    g_pStaticAIObjectArray[g_iStaticAIObjectPoolSize - 1].m_next = 0;
-}
+struct LevelFileInfo {
+    LevelField fields[27];
+};
+
+inline void Unlit(CStaticMesh* m) { m->EnableLighting(false); }
+inline void Unfog(CStaticMesh* m) { m->EnableFogging(false); }
+#define DEF(type, r) ((type*)(r)->m_definition)
 
 void CStaticObjectFactory::Init() {
     LevelFileContentsStruct_* r;
@@ -483,7 +525,7 @@ void CStaticObjectFactory::Init() {
                     g_pStaticObjectTemplates[count].m_motionData =
                         (MotionData*)TLT_LoadFromRepository(DEF(StaticDefView, r)->m_motionName, &size, &cached);
                     if (!cached)
-                        CStaticObjectFactory::PatchUpMVDFile(g_pStaticObjectTemplates[count].m_motionData);
+                        PatchUpMVDFile(g_pStaticObjectTemplates[count].m_motionData);
                 } else {
                     g_pStaticObjectTemplates[count].m_motionData = 0;
                 }
@@ -495,9 +537,9 @@ void CStaticObjectFactory::Init() {
                 else
                     g_pStaticObjectTemplates[count].CreateStaticMesh(data, !cached);
                 if (DEF(StaticDefView, r)->m_noLighting)
-                    g_pStaticObjectTemplates[count].GetMesh()->EnableLighting(false);
+                    Unlit(g_pStaticObjectTemplates[count].GetMesh());
                 if (DEF(StaticDefView, r)->m_noFog)
-                    g_pStaticObjectTemplates[count].GetMesh()->EnableFogging(false);
+                    Unfog(g_pStaticObjectTemplates[count].GetMesh());
                 count++;
             }
         }
@@ -539,36 +581,68 @@ void CStaticObjectFactory::Init() {
         for (r = TLT_FindNextResourceByType((TLTResourceID)21, 0); r; r = TLT_FindNextResourceByType((TLTResourceID)21, r)) {
             for (int i = 0; i < DEF(VariantDefView, r)->m_count; i++) {
                 g_pStaticObjectTemplates[count].m_id = DEF(VariantDefView, r)->m_id;
-                g_pStaticObjectTemplates[count].m_flags = DEF(VariantDefView, r)->m_entries[i].m_flags;
+                g_pStaticObjectTemplates[count].m_flags = ((LevelFileInfo*)(r)->m_definition)->fields[(int)(i * 3) + 6].i;
                 g_pStaticObjectTemplates[count].m_flags |= 8;
                 g_pStaticObjectTemplates[count].m_contents = r;
                 g_pStaticObjectTemplates[count].m_variant = i;
-                if (((const char**)((char*)DEF(VariantDefView, r) + (i * 24 + 0x38)))[1]) {
+                if (((const char**)&((LevelFileInfo*)(r)->m_definition)->fields[i * 3 + 7])[1]) {
                     int size = 0;
                     bool cached = false;
                     g_pStaticObjectTemplates[count].m_motionData =
-                        (MotionData*)TLT_LoadFromRepository(((const char**)((char*)DEF(VariantDefView, r) + (i * 24 + 0x38)))[1], &size, &cached);
+                        (MotionData*)TLT_LoadFromRepository(((const char**)&((LevelFileInfo*)(r)->m_definition)->fields[i * 3 + 7])[1], &size, &cached);
                     if (!cached)
-                        CStaticObjectFactory::PatchUpMVDFile(g_pStaticObjectTemplates[count].m_motionData);
+                        PatchUpMVDFile(g_pStaticObjectTemplates[count].m_motionData);
                 } else {
                     g_pStaticObjectTemplates[count].m_motionData = 0;
                 }
                 int size;
                 bool cached;
-                void* data = TLT_LoadFromRepository(DEF(VariantDefView, r)->m_entries[i].m_meshName, &size, &cached);
+                void* data = TLT_LoadFromRepository(((LevelFileInfo*)(r)->m_definition)->fields[(int)(i * 3) + 5].s, &size, &cached);
                 if (g_pStaticObjectTemplates[count].m_flags & 2)
                     g_pStaticObjectTemplates[count].CreateAnimMesh(data, !cached);
                 else
                     g_pStaticObjectTemplates[count].CreateStaticMesh(data, !cached);
                 if (DEF(VariantDefView, r)->m_noLighting)
-                    g_pStaticObjectTemplates[count].GetMesh()->EnableLighting(false);
+                    Unlit(g_pStaticObjectTemplates[count].GetMesh());
                 if (DEF(VariantDefView, r)->m_noFog)
-                    g_pStaticObjectTemplates[count].GetMesh()->EnableFogging(false);
+                    Unfog(g_pStaticObjectTemplates[count].GetMesh());
                 count++;
             }
         }
     }
-        LoadT();
+    g_iMaxRecycledThrownObjects = DEF(ThrownSettingsView, TLT_FindNextResourceByType((TLTResourceID)11, 0))->m_maxRecycledThrown;
+    LevelFileContentsStruct_* pools = TLT_FindNextResourceByType((TLTResourceID)13, 0);
+    g_iStaticObjectPoolSize = DEF(PoolSettingsView, pools)->m_staticPool;
+    g_iAttachObjectPoolSize = DEF(PoolSettingsView, pools)->m_attachPool;
+    g_iHierObjectPoolSize = DEF(PoolSettingsView, pools)->m_hierPool;
+    g_iStaticAIObjectPoolSize = DEF(PoolSettingsView, pools)->m_staticAIPool;
+    g_iMaxThrownObjects = DEF(PoolSettingsView, pools)->m_thrownPool;
+    g_pStaticObjectArray = (StaticObjectSlotView*)new CStaticObject[g_iStaticObjectPoolSize];
+    g_pHierObjectArray = (HierObjectSlotView*)new CHierObject[g_iHierObjectPoolSize];
+    g_pStaticAIObjectArray = (StaticAIObjectSlotView*)new CTankObject[g_iStaticAIObjectPoolSize];
+    g_pAttachableObjectArray = (AttachableObjectSlotView*)new CAttachableObject[g_iAttachObjectPoolSize];
+    g_pThrownObjectArray = (ThrownObjectSlotView*)new CThrownObject[g_iMaxThrownObjects];
+    g_pRecycledThrownObjectArray = (RecycledThrownView*)new CThrownObject[g_iMaxRecycledThrownObjects];
+    g_pStaticObjectFreeList = g_pStaticObjectArray;
+    g_pHierObjectFreeList = g_pHierObjectArray;
+    g_pStaticAIObjectFreeList = g_pStaticAIObjectArray;
+    g_pAttachableObjectFreeList = g_pAttachableObjectArray;
+    g_pThrownObjectFreeList = g_pThrownObjectArray;
+    for (int i = 0; i < g_iStaticObjectPoolSize - 1; i++)
+        g_pStaticObjectArray[i].m_next = &g_pStaticObjectArray[i + 1];
+    g_pStaticObjectArray[g_iStaticObjectPoolSize - 1].m_next = 0;
+    for (int i = 0; i < g_iHierObjectPoolSize - 1; i++)
+        g_pHierObjectArray[i].m_next = &g_pHierObjectArray[i + 1];
+    g_pHierObjectArray[g_iHierObjectPoolSize - 1].m_next = 0;
+    for (int i = 0; i < g_iAttachObjectPoolSize - 1; i++)
+        g_pAttachableObjectArray[i].m_next = &g_pAttachableObjectArray[i + 1];
+    g_pAttachableObjectArray[g_iAttachObjectPoolSize - 1].m_next = 0;
+    for (int i = 0; i < g_iMaxThrownObjects; i++)
+        g_pThrownObjectArray[i].m_next = &g_pThrownObjectArray[i + 1];
+    g_pThrownObjectArray[g_iMaxThrownObjects - 1].m_next = 0;
+    for (int i = 0; i < g_iStaticAIObjectPoolSize; i++)
+        g_pStaticAIObjectArray[i].m_next = &g_pStaticAIObjectArray[i + 1];
+    g_pStaticAIObjectArray[g_iStaticAIObjectPoolSize - 1].m_next = 0;
     qsort(g_pStaticObjectTemplates, g_numTemplates, sizeof(StaticObjectTemplate), CompareStaticObjectDefinitions);
     g_currentAlternateAllocatorArrayIndex = 0;
     g_ppAllocatorFreeLists[0] = (void**)&g_pHierObjectFreeList;

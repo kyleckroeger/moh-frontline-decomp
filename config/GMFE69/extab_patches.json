@@ -64,6 +64,62 @@
       "action": "0x90",
       "compiled": "ff7f",
       "original": "2500"
+    },
+    {
+      "unit": "staticobjfactory",
+      "function": "Init__20CStaticObjectFactoryFv",
+      "offset": "0x46",
+      "action": "0x8b",
+      "compiled": "066c",
+      "original": "2500"
+    },
+    {
+      "unit": "staticobjfactory",
+      "function": "Init__20CStaticObjectFactoryFv",
+      "offset": "0x52",
+      "action": "0x8b",
+      "compiled": "066c",
+      "original": "2500"
+    },
+    {
+      "unit": "staticobjfactory",
+      "function": "Init__20CStaticObjectFactoryFv",
+      "offset": "0x5e",
+      "action": "0x8b",
+      "compiled": "066c",
+      "original": "2500"
+    },
+    {
+      "unit": "staticobjfactory",
+      "function": "Init__20CStaticObjectFactoryFv",
+      "offset": "0x6a",
+      "action": "0x8b",
+      "compiled": "066c",
+      "original": "2500"
+    },
+    {
+      "unit": "staticobjfactory",
+      "function": "Init__20CStaticObjectFactoryFv",
+      "offset": "0x76",
+      "action": "0x8b",
+      "compiled": "066c",
+      "original": "2500"
+    },
+    {
+      "unit": "staticobjfactory",
+      "function": "Init__20CStaticObjectFactoryFv",
+      "offset": "0x82",
+      "action": "0x8b",
+      "compiled": "066c",
+      "original": "2500"
+    },
+    {
+      "unit": "staticobjfactory",
+      "function": "Init__20CStaticObjectFactoryFv",
+      "offset": "0x8e",
+      "action": "0x8b",
+      "compiled": "066c",
+      "original": "2500"
     }
   ]
 }

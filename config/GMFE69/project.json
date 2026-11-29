@@ -575,11 +575,9 @@
     "matrix_endian.json",
     "stretch.json",
     "staticobjfactory_helmet.json",
-    "staticobjfactory_compare.json",
     "smixfx.json",
     "staticmesh_ctor.json",
     "box_setters.json",
-    "staticobjfactory_lookup.json",
     "smemman.json",
     "stream_cb.json",
     "path_restore.json",
@@ -633,7 +631,6 @@
     "Soldier_object_lit.json",
     "static_obj_type.json",
     "static_obj_firedby.json",
-    "staticobjfactory_weak.json",
     "hwvideodisplaylist_draw.json",
     "hwvideodisplaylist_delete.json",
     "scene_cmppairs.json",
@@ -987,7 +984,8 @@
     "CoverPoint_peek.json",
     "CoverPoint_collision.json",
     "explosion_obstruct.json",
-    "ShellMenu_shellinit.json"
+    "ShellMenu_shellinit.json",
+    "staticobjfactory.json"
   ],
   "progress": {
     "code_bytes": 1414572,

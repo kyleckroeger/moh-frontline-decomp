@@ -2,7 +2,6 @@ real_lines	size	address	function	compile_settings_from	draft
 0	1220	800a6408	InitMultiplayer__13CPlayerObjectFP12MPPlayerDatab	config/GMFE69/player_init.json	research/drafts/InitMultiplayer.800a6408.cpp
 1	2696	800701d4	TestCDBBranchNodeCollision<6CLine3>__10CCDBObjectCFRC13CDBBranchNodeRC6CLine3R10CCollisionbRQ23dwi24fast_vec<P11CDBTriGroup>	config/GMFE69/cdbobject_line.json	research/drafts/TestCDBBranchNodeCollision_6CLine3_.800701d4.cpp
 1	508	80164370	SFILTER_unpackxalf__FPviPvPvi	config/GMFE69/supxalf.json	research/drafts/SFILTER_unpackxalf.80164370.cpp
-2	2728	800b386c	AllocateStaticObject__20CStaticObjectFactoryFii	config/GMFE69/staticobjfactory_lookup.json	research/drafts/AllocateStaticObject.800b386c.cpp
 2	812	8015a81c	SNDPKTPLAY_start	config/GMFE69/spktplay.json	research/drafts/SNDPKTPLAY_start.8015a81c.cpp
 3	1060	8001cee4	TLT_LoadLevelContentsFile__Fii	config/GMFE69/toilet_files.json	research/drafts/TLT_LoadLevelContentsFile.8001cee4.cpp
 3	480	80052f6c	FlagAsOccupied__11CCoverPointF15COVERPOINT_TYPE	config/GMFE69/CoverPoint_unoccupied.json	research/drafts/FlagAsOccupied.80052f6c.cpp
@@ -47,7 +46,6 @@ real_lines	size	address	function	compile_settings_from	draft
 58	1704	80075024	DrawNode__12CCompartmentFR7CPTNodeUlRQ23dwi18fast_vec<P6CLight>	config/GMFE69/compartment.json	research/drafts/DrawNode.80075024.cpp
 21	376	800904e8	Rotate__7CMatrixF8CVector3f	config/GMFE69/matrix_translate.json	research/drafts/Rotate.800904e8.cpp
 3	1332	800afc08	OnCollision__13CStaticObjectFRC10CCollision	config/GMFE69/static_obj_rows.json	research/drafts/OnCollision.800afc08.cpp
-21	3376	800b254c	Init__20CStaticObjectFactoryFv	config/GMFE69/staticobjfactory_helmet.json	research/drafts/Init.800b254c.cpp
 37	280	800c13b4	GetExtents__7CVolBoxCFR8CVector3R8CVector3	config/GMFE69/box_dispatch.json	research/drafts/GetExtents.800c13b4.cpp
 39	632	800da67c	Draw__6CSceneFR9CViewportR7CScreenR11CRenderListR4CFog	config/GMFE69/scene.json	research/drafts/Draw.800da67c.cpp
 53	1700	8015d530	SNDVOICEI_alloc__FiiPiii	config/GMFE69/salloc.json	research/drafts/SNDVOICEI_alloc.8015d530.c

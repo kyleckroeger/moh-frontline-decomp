@@ -144,12 +144,13 @@ class DataStripping(unittest.TestCase):
         self.assertEqual([s['section'] for s in after.symbols() if s['name'] == name], [0])
 
     def weak_duplicate_unit(self):
-        compiled = (self.build / 'units/staticobjfactory_lookup/compiled.o').read_bytes()
-        return compiled, json.loads((CONFIG / 'staticobjfactory_lookup.json').read_text())
+        compiled = (self.build / 'units/staticobjfactory/compiled.o').read_bytes()
+        return compiled, json.loads((CONFIG / 'staticobjfactory.json').read_text())
 
     def test_weak_duplicate_references_go_to_the_original_copy(self):
         compiled, unit = self.weak_duplicate_unit()
-        name = unit['weak_duplicates'][0]
+        name = '__dt__20StaticObjectTemplateFv'
+        self.assertIn(name, unit['weak_duplicates'])
         before, after = Elf32(compiled), Elf32(strip_objects(compiled, unit))
         defined = [s for s in after.symbols() if s['name'] == name + '$duplicate']
         self.assertEqual([(s['binding'], s['type']) for s in defined], [(2, 2)])

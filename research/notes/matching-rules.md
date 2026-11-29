@@ -299,3 +299,14 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   instead of `new (mesh) CStaticMesh; mesh->Init(data, flag);`). A plain field-reading inline or a
   constant argument is propagated and adds nothing. Search degree on node groups (all locals of one loop
   or region), not single nodes, when fit.py's single changes gain little.
+- **Backend strength reduction numbers IVs in reverse order of their basic IVs' updates** (cD2, coalesce sweep
+  2026-11-29, CStaticObjectFactory::Init 21 -> 0; StrengthReduction.c 0x56ff80: 0x571500 finds basic IVs
+  block by block and 0x571640 PREPENDS each to the loop's list; 0x570140 walks the list and 0x570670 gives each
+  distinct multiplier of a BIV one new vreg from the counter, inits it right after the BIV's init (0x570b00,
+  `li` folded) and updates it right after each BIV update (0x570a40)). So the BIV updated LAST in the loop is
+  reduced FIRST (lower vreg), and a backend IV is always numbered above every IR-made IV ('@NNN' temps). The IR
+  loop optimizer folds `a[i*3]` with an 8-byte element into an i*24 IV itself, but keeps `i*3 + 7` (and
+  `(int)(i * 3)`) as an int IV J whose `*8` the backend reduces. When the original's colours need an offset IV
+  numbered after another backend IV, index through a cast `(int)(i * 3) + k` so the IR keeps a 3i IV whose update
+  precedes the other's; `(unsigned)i * 3` leaves the multiply on i itself (reduced first, its update after i++).
+  Check: the preheader init order and the latch increment order of the original show which BIV each IV came from.
