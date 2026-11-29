@@ -337,3 +337,13 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   `bool Differs(const iterator& o) const { return o.m_p != m_p; }` with `while (m_map.end().Differs(it))`, keeps
   the original's operand order and the new numbering. For a node one degree over K whose higher-index
   neighbours include an inline call's temporaries, try swapping the object and argument of that inline.
+- **An inlined sqrtf leaves a coalesced copy; a hand-written Normalize around a named length does not**
+  (sm, coalesce sweep 2026-11-29, CStaticObject::OnCollision 3 -> 0). msl_sqrtf's `return x;` copies the
+  argument into the inline's two-definition return temp (`FMR ret,sum`), which coalescing deletes, leaving +1
+  stale degree on every FPR web live across it. CVector3::Normalize() keeps it; `float length = v.Length();
+  if (length != 0.0f) { float scale = 1.0f / length; v.x *= scale; ... }` written in the function (a NAMED
+  user local) compiles to the same instructions without it. Test before editing: delete the merged node's id
+  from every adjacency list of the tracer JSON and rerun fitF.py; here only the second of two Normalizes had
+  to lose it. Volatile stack slots of inlines follow expansion depth: after the rewrite the two sqrtf
+  volatiles swapped (motion's sqrtf one level shallower than away.Normalize()'s); a one-line wrapper,
+  `static inline float MotionLength(const CVector3& v) { return v.Length(); }`, restored the order.

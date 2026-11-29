@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 986,
- "function_bytes_by_status": {"consistent": 87704, "differs": 4532, "exact": 1220, "verified": 1312100},
+ "function_bytes_by_status": {"consistent": 86372, "differs": 4532, "exact": 1220, "verified": 1313432},
  "data_bytes_owned": 823816,
  "data_bytes_total": 1976252,
  "functions": [
@@ -2270,7 +2270,7 @@
  [2148203468, 44, "GetTMLocalToWorld__13CStaticObjectCFR7CMatrix", "verified", "src/game/static_obj_rows.cpp"],
  [2148203512, 8, "GetCollisionId__13CStaticObjectCFv", "verified", "src/game/static_obj_collisionid.cpp"],
  [2148203520, 8, "IsVisible__13CStaticObjectCFR12CDrawContext", "verified", "src/game/static_obj_collisionid.cpp"],
- [2148203528, 1332, "OnCollision__13CStaticObjectFRC10CCollision", "consistent", "research/drafts/OnCollision.800afc08.cpp"],
+ [2148203528, 1332, "OnCollision__13CStaticObjectFRC10CCollision", "verified", "src/game/static_obj_commit.cpp"],
  [2148204860, 140, "Draw__13CStaticObjectFR12CDrawContext", "verified", "src/game/static_obj_commit.cpp"],
  [2148205000, 340, "CommitUpdate__13CStaticObjectFv", "verified", "src/game/static_obj_commit.cpp"],
  [2148205340, 64, "CommitPathMotionUpdate__13CStaticObjectFv", "verified", "src/game/static_obj_commit.cpp"],

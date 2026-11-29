@@ -40,20 +40,20 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x800b013c",
-      "size": 1060,
+      "address": "0x800afc08",
+      "size": 2392,
       "type": 1
     },
     {
       "name": "extab",
-      "address": "0x8000d430",
-      "size": 48,
+      "address": "0x8000d428",
+      "size": 56,
       "type": 1
     },
     {
       "name": "extabindex",
-      "address": "0x80014558",
-      "size": 72,
+      "address": "0x8001454c",
+      "size": 84,
       "type": 1
     }
   ],
@@ -77,6 +77,12 @@
       "binding": 1
     },
     {
+      "name": "OnCollision__13CStaticObjectFRC10CCollision",
+      "address": "0x800afc08",
+      "size": 1332,
+      "binding": 1
+    },
+    {
       "name": "Draw__13CStaticObjectFR12CDrawContext",
       "address": "0x800b013c",
       "size": 140,
@@ -96,12 +102,20 @@
     }
   ],
   "externals": {
+    "BSObjectTriggerEvent__FP8BSObjectUsPvP8BSObjectb": "0x8003a46c",
+    "BuildScale__7CMatrixFf": "0x80090af0",
+    "FastInverse__7CMatrixFRC7CMatrix": "0x8008f8fc",
+    "GetMatrix__11CQuaternionCFR7CMatrix": "0x80091c9c",
     "GetVolume__19CLightVolumeManagerFv": "0x80078a3c",
     "InitClass__7CMatrixFv": "0x80090b78",
+    "Multiply__7CMatrixFRC7CMatrixRC7CMatrix": "0x8008fc50",
     "PreTranslate__7CMatrixF8CVector3": "0x80090694",
     "SetFromMatrix__11CQuaternionFRC7CMatrix": "0x80091990",
     "SetLightVolume__11CStaticMeshFP14BPDLightVolume": "0x800f2434",
+    "SetPos__7CMatrixF8CVector3": "0x80090728",
+    "TransformPoint__7CMatrixCFR8CVector38CVector3": "0x8008fab0",
     "UpdatePathMotionDestAndSpeed__13CStaticObjectFv": "0x800aea0c",
+    "g_cheats": "0x80196a94",
     "s_ClassInit__7CMatrix": "0x8034eab0"
   },
   "undefined_in_discarded_code": [],
@@ -123,6 +137,24 @@
       "offset": 0,
       "size": 4,
       "address": "0x80350880"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 8,
+      "size": 8,
+      "address": "0x803508a0"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 16,
+      "size": 8,
+      "address": "0x803508a8"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 24,
+      "size": 4,
+      "address": "0x803508b0"
     }
   ]
 }

@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1320944,
+    "matching_code_bytes": 1322276,
     "total_executable_code_bytes": 1414572,
-    "percent": 93.38117819382823,
+    "percent": 93.47534095118523,
     "categories": {
-      "reconstructed_game": 1084184,
+      "reconstructed_game": 1085516,
       "restored_library": 236760
     },
-    "matching_functions": 4951
+    "matching_functions": 4952
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -888,7 +888,7 @@
     "src/game/static_obj_attempt.cpp": "c2d7696f484c1c40ff80ec047fd3b5715e1ad4ba6276acd53f76402b5a8706ca",
     "src/game/static_obj_bounds.cpp": "1b30a56f5ef07b5dc3336dbd2a25c934c01343e1b92bc516e670deea55668178",
     "src/game/static_obj_collisionid.cpp": "02c11739dec30c25c3c675a8bfd79795ef668a1544b75220af004bf1bbc9a8f1",
-    "src/game/static_obj_commit.cpp": "357079b96fa6c9e6428be99d99b323acff04cfb6d6d1d57b68332951ad20861a",
+    "src/game/static_obj_commit.cpp": "94b5089e381ca419b6862953a401794b1a0d8ecdf0843acc6c7189753f631d70",
     "src/game/static_obj_dtor.cpp": "acdac16e8e2c243a4d0d28aba27b965c6d76de90e30029007308184f0e17bb66",
     "src/game/static_obj_firedby.cpp": "b3ea90061b1402a4b960f44cc59058cd0ccfef3213fd5f62e07d849a14037271",
     "src/game/static_obj_pathbegin.cpp": "6ed2c5628b3d2913aeedf6ee8142528c414dabc70c812ed7615fd7523a32843c",
@@ -2356,7 +2356,7 @@
     "config/GMFE69/static_obj_attempt.json": "bba8f8d10f14da09627abe93ea86fb60cacf13de017af165ffd887442009cecd",
     "config/GMFE69/static_obj_bounds.json": "529e58dd077163c3a6833951df3e6b2e7f6b5741748f6e6ca211538c62fbf185",
     "config/GMFE69/static_obj_collisionid.json": "2e09b85ddda256c2d2c9ec91ccd8bd78419d2fb6a16bc9a74607a4a9a86e4101",
-    "config/GMFE69/static_obj_commit.json": "b4e5d617c45dd5dea7c23dad8499520227451b32eb900e1d2199517caa430515",
+    "config/GMFE69/static_obj_commit.json": "c207242179c6f730a5b104d4368977dc2b806869e5f5d50f4da51de79288483e",
     "config/GMFE69/static_obj_dtor.json": "24160d73cdbe037ff6245b700f9e5bf1c13046b940ab849125aa14695803da1d",
     "config/GMFE69/static_obj_firedby.json": "e42aa5c7378930075d2b010814c1ef8d3c5f472c8ed042f0f1fb294225794351",
     "config/GMFE69/static_obj_pathbegin.json": "dc62985bdb0a6c46751d07307a94c32d4905acab4a9553199d63e1392a3598f7",
@@ -28118,8 +28118,8 @@
     {
       "id": "static_obj_commit",
       "category": "reconstructed_game",
-      "functions": 6,
-      "code_bytes": 1060,
+      "functions": 7,
+      "code_bytes": 2392,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -28151,8 +28151,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "21e1e8bf03912d4be93da81031198f4a896c6ddb9305ee1d8cb606ffa1247eb3",
-      "linked_sha256": "7628abff24d02eb3cc01a99fdc4cc8cd4dadcd15abb7c8121f67787625aef435"
+      "object_sha256": "eb13eee8bb7749fb89953e4e6051256e0f106f6091347982ff3749284fe413cd",
+      "linked_sha256": "316ed5a2fdbf4b41e4f09336fed23e672cc6ec86f63b95ce85b329d8a0afbd1d"
     },
     {
       "id": "static_obj_bounds",
@@ -43557,20 +43557,6 @@
             "size": 3828,
             "kind": "function",
             "name": "UpdateAnimation__14CSoldierObjectFf",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/static_obj.cpp [symbol evidence]",
-        "file_record": 118,
-        "file_name": "static_obj.cpp",
-        "ranges": [
-          {
-            "address": "0x800afc08",
-            "size": 1332,
-            "kind": "function",
-            "name": "OnCollision__13CStaticObjectFRC10CCollision",
             "evidence": "exception-index"
           }
         ]
