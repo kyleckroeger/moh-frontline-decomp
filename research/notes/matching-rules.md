@@ -310,3 +310,12 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   numbered after another backend IV, index through a cast `(int)(i * 3) + k` so the IR keeps a 3i IV whose update
   precedes the other's; `(unsigned)i * 3` leaves the multiply on i itself (reduced first, its update after i++).
   Check: the preheader init order and the latch increment order of the original show which BIV each IV came from.
+- **Constants computed before an if's first test come from a one-trip loop** (cC2, coalescing sweep
+  2026-11-29, MIX_audioslice 20 -> 0). The original loaded `0.0f`, materialised the `0` later stored
+  to a flag (kept in a callee register across a call) and computed a buffer address in the block
+  ahead of `if (m->effects && voice->wet ...)`; ours computed them inside the if. Writing the block as
+  a loop over one effect send, `for (i = 0; i < 1; i++) { if (..) { ..; sndfx.active = 0; } }`, gives
+  the same instructions with those invariants hoisted into the (removed) loop's preheader. Look for it
+  when a constant or address appears in the original before a branch that guards its only use. Same
+  row: a float tested as `if (x)` orders `fcmpu` (x, 0.0f); `x != 0.0f` and `0.0f != x` both gave
+  (0.0f, x) there.

@@ -9,7 +9,12 @@
 // the caller's buffers. sndmix, sndfx and the functions are named by their
 // symbols; the mixer, channel and filter views are inferred (see
 // smixer_create.c and sfilter.c), and 0.0f is an entry of the file's .sdata2
-// pool.
+// pool. The effect fade and the effect send are loops over one send: their
+// invariants (0.0f, the send buffer address, the 0 stored to the active flag)
+// are hoisted ahead of the effects test as in the original. The mixer pointer
+// is a promoted struct field so the last loop's pointer can start in its
+// register, and the send and dry tests read the float itself ('if (x)'),
+// which orders the compare operands as the original.
 /* inferred: a filter stage's process entry, as in sfilter.c */
 struct SFILTERVIEW {
     int (*process)(SFILTERVIEW*, int, void*, void*, int);
@@ -71,24 +76,24 @@ void MIX_stop(int);
 
 extern "C" void MIX_audioslice(float** out, int samples) {
     SNDMIXVOICE* voice;
-    SNDMIXVIEW* m;
+    struct MixRef { SNDMIXVIEW* p; } mr;
     int i;
     int count;
     int ramp;
     int remaining;
     int channel;
 
-    m = &sndmix;
+    mr.p = &sndmix;
 
-    {
-        float* buf = sndfx.samples;
-        if (m->effects && m->effectGain != 0.0f)
-            MIXI_interpolateto0(&m->effectGain, buf);
+    /* one effect send: the original loops over a send count of 1 */
+    for (i = 0; i < 1; i++) {
+        if (mr.p->effects && mr.p->effectGain != 0.0f)
+            MIXI_interpolateto0(&mr.p->effectGain, sndfx.samples);
     }
     for (i = 0; i < sndmix.outputs; i++) {
-        memset(m->mix[i], 0, samples * 4);
-        if (m->gain[i] != 0.0f)
-            MIXI_interpolateto0(&m->gain[i], m->mix[i]);
+        memset(mr.p->mix[i], 0, samples * 4);
+        if (mr.p->gain[i] != 0.0f)
+            MIXI_interpolateto0(&mr.p->gain[i], mr.p->mix[i]);
     }
     for (channel = 0; channel < sndmix.channels; channel++) {
         voice = &sndmix.voices[channel];
@@ -114,14 +119,13 @@ extern "C" void MIX_audioslice(float** out, int samples) {
         if (!count)
             continue;
         voice->last = sndmix.work[1][count - 1];
-        for (i = 0; i < m->outputs; i++) {
-            if (0.0f != voice->dry[i])
-                sndmix.mixfn(count, sndmix.work[1], m->mix[i] + ramp, voice->dry[i]);
+        for (i = 0; i < sndmix.outputs; i++) {
+            if (voice->dry[i])
+                sndmix.mixfn(count, sndmix.work[1], mr.p->mix[i] + ramp, voice->dry[i]);
         }
-        {
-            float* const dst = sndfx.samples + ramp;
-            if (sndmix.effects && voice->wet != 0.0f) {
-                sndmix.mixfn(count, sndmix.work[1], dst, voice->wet);
+        for (i = 0; i < 1; i++) {
+            if (mr.p->effects && voice->wet) {
+                sndmix.mixfn(count, sndmix.work[1], sndfx.samples + ramp, voice->wet);
                 sndfx.active = 0;
             }
         }
@@ -129,11 +133,11 @@ extern "C" void MIX_audioslice(float** out, int samples) {
     if (sndmix.post)
         sndmix.post(samples);
     for (i = 0; i < sndmix.outputs; i++) {
-        if (m->effectFilters[i]) {
-            m->effectFilters[i]->process(m->effectFilters[i], samples, m->mix[i], sndmix.work[0], 0);
-            m->filters[i]->process(m->filters[i], samples, sndmix.work[0], out[i], 0);
+        if (mr.p->effectFilters[i]) {
+            mr.p->effectFilters[i]->process(mr.p->effectFilters[i], samples, mr.p->mix[i], sndmix.work[0], 0);
+            mr.p->filters[i]->process(mr.p->filters[i], samples, sndmix.work[0], out[i], 0);
         } else {
-            m->filters[i]->process(m->filters[i], samples, m->mix[i], out[i], 0);
+            mr.p->filters[i]->process(mr.p->filters[i], samples, mr.p->mix[i], out[i], 0);
         }
     }
 }

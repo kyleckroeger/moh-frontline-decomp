@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1319468,
+    "matching_code_bytes": 1320220,
     "total_executable_code_bytes": 1414572,
-    "percent": 93.27683567891914,
+    "percent": 93.32999663502459,
     "categories": {
-      "reconstructed_game": 1082708,
+      "reconstructed_game": 1083460,
       "restored_library": 236760
     },
-    "matching_functions": 4948
+    "matching_functions": 4949
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -270,6 +270,7 @@
     "src/ea/smixer_interp.c": "54be067bd4abcaf717cd0b56e3f1b24a1e27b8c7528b29c8eee775da34d2b99c",
     "src/ea/smixer_play.c": "4317334be3a096b121c249b158d4be735437ad53197100c8db40540a10d7d326",
     "src/ea/smixer_reset.c": "8061f975db5e5e97f5aeec01fde18019bc8797a92f96b7e6a9d607d82ac80655",
+    "src/ea/smixer_slice.c": "c953b22048955418e20f4d1eccaa899f3d2388cba2ca2467cb0baf847c564f50",
     "src/ea/smixer_stop.c": "76b102d37d5cbeedf318784213b1d95c86e990eaad3bc4676f1bff6777c98b35",
     "src/ea/smixfram.c": "3c376239f379551f317bc95bd1d5191ec8ead125237ccb17b979364884291b5f",
     "src/ea/smixfx.c": "1d0d406c2a02fc3396704ccfb619f17084eb47f99ef2ac1adb84761b841262bd",
@@ -2147,7 +2148,7 @@
     "config/GMFE69/printf.json": "99130232b41dba4e0aa3f60aeb58e6020463cc30757edc204a72c608f46a890d",
     "config/GMFE69/printn3.json": "1b059db9124e39533bcc03c1a998aba35679bdfacb741be624a406fc37db7524",
     "config/GMFE69/printstr.json": "6c8e435abd4a0a942e15683b23398deea22caffd8f51111fcc53e69df75d09d7",
-    "config/GMFE69/project.json": "35c94785f1da3b0f057b838985cf428da4a8df55e8d763a333d35323ab913027",
+    "config/GMFE69/project.json": "2d25eb7233140e23ccef0e3e0bc27db73ee8dfcd6fa855525e1b3d2b17c71504",
     "config/GMFE69/projectilebullet.json": "25e5e2ee4ef62017e0f7fb5a51e09ec10c0ea9e5688326434b4e016c4b2a2b09",
     "config/GMFE69/propdat.json": "0273b02d660a4a7864417ce18bf2258c6b9fb702dd64c5d61d0484f5e94ec462",
     "config/GMFE69/proxtrig_leafs.json": "4c6b859312c1da8b7c48c1bdfd28740823956ede838c03f5beb93fc716e65563",
@@ -2296,6 +2297,7 @@
     "config/GMFE69/smixer_interp.json": "4eb33ca6e9cff6af4e2775a7f0234ab91132b6bc026872c7a151ae08e03c1b99",
     "config/GMFE69/smixer_play.json": "863c3254355da3c3e60bbd7d19006c6008e6d69a1c7010a9afbb9bac46b397e4",
     "config/GMFE69/smixer_reset.json": "58c23a15b2de4fe8c811d7c48458987d9edc48707f992093db3ca0ba98a0d67f",
+    "config/GMFE69/smixer_slice.json": "4a2a61aec26569574c1bf89ee0f04b9c2547353be3dfb1aa335635190d8501fd",
     "config/GMFE69/smixer_stop.json": "0438b58dc8e4527dd53f8dab69d5aa96ed5fdb0c117179a247790346f6daa29f",
     "config/GMFE69/smixfram.json": "d51872b43a7c17cc24a25006ba590aa09cb544d5c2c3cf82734f9da270731eb7",
     "config/GMFE69/smixfx.json": "4b603b72ba12f40d76f32ac246c8dcdb30ac75248a6ad3541606893ded7593bd",
@@ -43139,6 +43141,45 @@
         }
       ],
       "linked_sha256": "1ddce46b621b52146848748c7ad3db50193823000c24e7eee0a475bd05f3f77d"
+    },
+    {
+      "id": "smixer_slice",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 752,
+      "compiler_family": "GC",
+      "compiler_version": "1.3.2",
+      "compiler_flags": [
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-O4,p",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-str",
+        "reuse",
+        "-use_lmw_stmw",
+        "off",
+        "-lang",
+        "c++"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "5a43370be80cb75223ce50774417d19da3f80bf2eca62d652f1cdfe749f87672",
+      "linked_sha256": "6a2fa715ab9e2c47124549b66c2e06c6b237d481281c442c33b862f6e777556c"
     }
   ],
   "code_map": {
@@ -43849,13 +43890,6 @@
             "kind": "function",
             "name": "SNDMIXI_volramp__FP11SNDMIXVOICE",
             "evidence": "between-same-file"
-          },
-          {
-            "address": "0x801609d0",
-            "size": 752,
-            "kind": "function",
-            "name": "MIX_audioslice",
-            "evidence": "private-reference"
           }
         ]
       },

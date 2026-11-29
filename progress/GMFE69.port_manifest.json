@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
  "target": "GMFE69",
- "verified_units": 985,
- "function_bytes_by_status": {"consistent": 89180, "differs": 4532, "exact": 1220, "verified": 1310624},
+ "verified_units": 986,
+ "function_bytes_by_status": {"consistent": 88428, "differs": 4532, "exact": 1220, "verified": 1311376},
  "data_bytes_owned": 823816,
  "data_bytes_total": 1976252,
  "functions": [
@@ -4839,7 +4839,7 @@
  [2148927580, 204, "MIX_stop", "verified", "src/ea/smixer_stop.c"],
  [2148927784, 52, "SNDMIX_setdrygain", "verified", "src/ea/smixer_dry.c"],
  [2148927836, 116, "SNDMIX_setwetgain", "verified", "src/ea/smixer_dry.c"],
- [2148927952, 752, "MIX_audioslice", "consistent", "research/drafts/MIX_audioslice.801609d0.c"],
+ [2148927952, 752, "MIX_audioslice", "verified", "src/ea/smixer_slice.c"],
  [2148928704, 148, "SNDMIXI_fxinit", "verified", "src/ea/smixfx.c"],
  [2148928852, 552, "SNDMIXI_modlapifxadd", "verified", "src/ea/smixfx.c"],
  [2148929404, 596, "SNDMIXI_fxadd", "verified", "src/ea/smixfx.c"],
