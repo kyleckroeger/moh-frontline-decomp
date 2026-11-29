@@ -172,4 +172,6 @@ about together, once, near the end; not one at a time.
   unreliable then). Drafts improved: CPathNodeList ctor 99 -> 52, ResetShell 18 -> 16, _unpack_skel_frame 157 ->
   155, random/iSNDrandom tails exact (one `addi rX,rY,0` left, shared with SNDPKTPLAY_start: open, see rules).
   CreateDumpObject is code-exact only with a nested trivial placement new: status `decision`, asked the maintainer.
-  Most remaining parked rows were swept with every new rule at least twice. Next: ask the maintainer.
+  Maintainer 2026-11-29: placement-new form declined (row 76 parked); struct-field wrappers, the `(int)(i * 3)` cast
+  and `Differs()` accepted (docs/Remaining.md).
+  Most remaining parked rows were swept with every new rule at least twice. Next: see the options in the 2026-11-29 report (gap-row review, merges, multiplayer last).

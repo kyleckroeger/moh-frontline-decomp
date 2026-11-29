@@ -248,5 +248,16 @@ toward the whole-file merge (first: cdbobject_dtor.cpp owns `__vt__10CCDBObject`
 - Tooling: cadmic/mwcc-debugger is not installed; the ptrace tracers in research/tools/alloc/
   cover the need.
 
+**Rulings of the 2026-11-29 coalescing sweep, maintainer (2026-11-29):**
+- Accepted: local struct-field wrappers that hold a loop or cursor variable (`struct Er { const
+  char* p; } er;`, MIX_audioslice, CShellMenu::MemoryCardBootUpPortCheck). They add no storage
+  or instructions; the field is promoted like a plain local.
+- Accepted: a no-op int cast inside an index (`fields[(int)(i * 3) + 6]`, staticobjfactory
+  `Init`), as with the decal form.
+- Accepted: a single-use member that fixes a compare's operand order (`bool Differs(const
+  iterator& o) const`, PublishEvent).
+- Declined: a nested trivial placement new used only to add a coalesced copy (`new ((void*)new
+  (p) char) CVolSphere`, CreateDumpObject). Same family as the copy chains above.
+
 **Accepted by the maintainer (2026-11-13):** `axDspSlave`/`axDspSlaveLength` (SDK DSP microcode,
 6,624 B .data + 2 B .sdata) are transcribed into `research/data/` as data, not left platform-owned.
