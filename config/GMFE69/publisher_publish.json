@@ -1,6 +1,6 @@
 {
-  "id": "publisher_erase",
-  "source": "src/game/publisher_erase.cpp",
+  "id": "publisher_publish",
+  "source": "src/game/publisher_publish.cpp",
   "category": "reconstructed_game",
   "compiler_family": "GC",
   "compiler_version": "1.3.2",
@@ -39,20 +39,20 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x800d7950",
-      "size": 608,
+      "address": "0x800d7718",
+      "size": 1176,
       "type": 1
     },
     {
       "name": "extab",
-      "address": "0x8000e884",
-      "size": 8,
+      "address": "0x8000e87c",
+      "size": 16,
       "type": 1
     },
     {
       "name": "extabindex",
-      "address": "0x80015608",
-      "size": 12,
+      "address": "0x800155fc",
+      "size": 24,
       "type": 1
     }
   ],
@@ -62,15 +62,25 @@
       "address": "0x800d7950",
       "size": 608,
       "binding": 2
+    },
+    {
+      "name": "PublishEvent__10CPublisherFR8ISubject13ESubjectEvent",
+      "address": "0x800d7718",
+      "size": 568,
+      "binding": 1
     }
   ],
-  "externals": {},
+  "externals": {
+    "sm_pThePublisher__10CPublisher": "0x8034ec80"
+  },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [],
+  "sda_externals": [
+    "sm_pThePublisher__10CPublisher"
+  ],
   "original_file": "publisher.cpp",
   "original_file_index": 8359
 }

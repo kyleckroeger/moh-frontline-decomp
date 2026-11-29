@@ -930,7 +930,7 @@
     "scene_list_reserve.json",
     "player_weapon_draw.json",
     "scene_update.json",
-    "publisher_erase.json",
+    "publisher_publish.json",
     "sfir.json",
     "PathNodeList_erase.json",
     "staticobjfactory_patchmvd.json",

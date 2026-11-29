@@ -327,3 +327,13 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   GetAIDoodad();` then `((AIDoodadView*)object)->filter->object->Call(flag)` keeps the doodad in the
   parameter's register web instead of a temp of its own: same instructions, list 29 -> 28, stack r30 /
   flag r31 as the original.
+- **Which side of an inline comparison a temporary sits on renumbers the inline temps** (pe, coalesce sweep
+  2026-11-29, CPublisher::PublishEvent 46 -> 0). With the callback named in loop 2 (the original's load order),
+  loop 2's iterator web (find_next's return temporary, coalesced with the iterator; index 60) had exactly K = 29
+  neighbours left at its sweep-1 visit (simadd.py), so it stayed for sweep 2 and coloured first (r31 for the
+  original's r29). `while (end() != it)` (end()'s temporary as the operator's object) numbers it one higher,
+  past the loop condition's end pointer: degree 28 at its visit, pushed in sweep 1, colours after the subject and
+  the event as in the original, but the compare reads `cmplw end,it`. A mirrored member called on the temporary,
+  `bool Differs(const iterator& o) const { return o.m_p != m_p; }` with `while (m_map.end().Differs(it))`, keeps
+  the original's operand order and the new numbering. For a node one degree over K whose higher-index
+  neighbours include an inline call's temporaries, try swapping the object and argument of that inline.

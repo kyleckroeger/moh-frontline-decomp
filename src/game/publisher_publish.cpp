@@ -1,40 +1,26 @@
-// A fragment of publisher.cpp (0x800d7bb0): CPublisher::CancelSubscription
-// finds the observer's subscription to the subject in the slot (same key,
-// observer and slot) and erases it; AddSubscription inserts a subscription
-// keyed by the slot's subject at the first free bucket from the key's hash
-// (wrapping at the end); RemoveObserver erases every subscription of the
-// observer. CPublisher::Shutdown deletes the
-// publisher (the hash map's destructor frees the table, whose allocation
-// starts one entry before the first bucket, and clears the members) and
-// CPublisher::Reset empties the map (every bucket key set to -1, the sentinel
-// keys before the first and after the last bucket set to -2, the count
-// cleared). CPublisher::Init creates the publisher (its map sized to the first
-// prime above the count from the header's prime list, allocated with a spare
-// entry on each side, then cleared). CPublisher, its SItem, ISubject,
-// IObserver and the dwi::hash_map template and its iterator are named by the
-// mangled symbols (hash_map<ISubject*, CPublisher::SItem>); the members are
-// inferred views, and the map's constructor, destructor, clear, find, insert,
-// begin and end, the iterator's members, SItem's constructor and comparison
-// (observer and slot) and NextPrime are inline (the names of NextPrime, find,
-// insert and IsValid are inferred). The map's erase is the weak instance
-// before this fragment, called here. The compiler also emits an unreferenced
-// weak copy of the map's destructor, which the original does not contain; it
-// is discarded. The rest of the file is not part of this unit.
+// A fragment of publisher.cpp (0x800d7718): CPublisher::PublishEvent calls
+// every subscription of the subject (the hash map's buckets keyed by the
+// subject, found with find and then find_next from the last hit); for event 3
+// each matching subscription is called and erased and the search starts over.
+// It is followed by the weak instance of
+// dwi::hash_map<ISubject*, CPublisher::SItem>::erase (PublishEvent is its
+// first user; the explicit instantiation emits it at the end of the unit),
+// which closes the hole left by the erased bucket by pulling forward entries
+// of the same home bucket (open addressing with linear probing), then
+// re-inserts every entry of the rest of the cluster. CPublisher, its SItem,
+// ISubject, IObserver and the dwi::hash_map template and its iterator are
+// named by the mangled symbols (hash_map<ISubject*, CPublisher::SItem>); the
+// members are the views of publisher_reset.cpp, and the map's members, the
+// iterator's members and SItem's constructor are inline (the names of find,
+// find_next, Hash, Next, insert, IsValid and Differs are inferred).
+// PublishEvent's second loop tests its end as 'end().Differs(it)' (end() as
+// the object, the compare still reads the iterator first): the original
+// colours that iterator after the subject and the event, which this order of
+// the inline temporaries gives ('it != end()' colours the iterator first).
+// The rest of the file is not part of this unit.
 class ISubject;
 class IObserver;
 enum ESubjectEvent {};
-
-extern "C" void MEM_free(void*);
-void* DWI_allocalign(const char*, int, int, int);
-
-// Header-defined hash-table primes; every unit that includes the header carries a copy.
-namespace dwi {
-static const unsigned long dwi_prime_list[27] = {
-    53,        97,        193,       389,       769,       1543,      3079,      6151,      12289,
-    24593,     49157,     98317,     196613,    393241,    786433,    1572869,   3145739,   6291469,
-    12582917,  25165843,  50331653,  100663319, 201326611, 402653189, 805306457, 1610612741, 3221225473u,
-};
-}
 
 namespace dwi {
 template <class K, class V>
@@ -44,41 +30,6 @@ public:
         K first;
         V second;
     };
-
-    hash_map(int count) {
-        int size = NextPrime(count + 1);
-        m_data = 0;
-        m_size = 0;
-        m_count = 0;
-        m_size = size;
-        m_data = (value_type*)DWI_allocalign(0, (size + 2) * sizeof(value_type), 16, 1024) + 1;
-        clear();
-    }
-
-    static int NextPrime(int n) {
-        const unsigned long* p = dwi_prime_list;
-        const unsigned long* end = dwi_prime_list + 27;
-        for (; p != end; p++) {
-            if ((int)*p >= n)
-                return *p;
-        }
-        return *(end - 1);
-    }
-
-    ~hash_map() {
-        MEM_free(m_data - 1);
-        m_data = 0;
-        m_size = 0;
-        m_count = 0;
-    }
-
-    void clear() {
-        for (value_type* it = m_data; it != m_data + m_size; ++it)
-            it->first = (K)-1;
-        m_data[-1].first = (K)-2;
-        m_data[m_size].first = (K)-2;
-        m_count = 0;
-    }
 
     class iterator {
     public:
@@ -92,6 +43,7 @@ public:
             return *this;
         }
         bool operator!=(const iterator& other) const { return m_p != other.m_p; }
+        bool Differs(const iterator& other) const { return other.m_p != m_p; }
         value_type* operator->() const { return m_p; }
         value_type* m_p;
     };
@@ -184,8 +136,6 @@ public:
         SubjectCallback m_callback;
     };
 
-    CPublisher(int count) : m_map(count) {}
-
     static void PublishEvent(ISubject&, ESubjectEvent);
     static void CancelSubscription(IObserver&, ISubject**);
     static void AddSubscription(IObserver&, ISubject**, SubjectCallback);
@@ -217,11 +167,13 @@ void CPublisher::PublishEvent(ISubject& subject, ESubjectEvent event) {
         }
     } else {
         dwi::hash_map<ISubject*, SItem>::iterator it = sm_pThePublisher->m_map.find(&subject);
-        while (it != sm_pThePublisher->m_map.end()) {
+        while (sm_pThePublisher->m_map.end().Differs(it)) {
             SItem& item = it->second;
             IObserver& observer = *item.m_observer;
-            if (&subject == *item.m_slot)
-                item.m_callback(observer, item.m_slot, event);
+            SubjectCallback callback = item.m_callback;
+            ISubject** slot = item.m_slot;
+            if (&subject == *slot)
+                callback(observer, slot, event);
             it = sm_pThePublisher->m_map.find_next(it);
         }
     }
@@ -262,44 +214,4 @@ __declspec(weak) void hash_map<K, V>::erase(iterator it) {
         insert(key, value);
     }
 }
-}
-
-
-void CPublisher::CancelSubscription(IObserver& observer, ISubject** slot) {
-    dwi::hash_map<ISubject*, SItem>::iterator it = sm_pThePublisher->m_map.find(*slot, SItem(observer, slot, 0));
-    if (it != sm_pThePublisher->m_map.end())
-        sm_pThePublisher->m_map.erase(it);
-}
-
-void CPublisher::AddSubscription(IObserver& observer, ISubject** slot, SubjectCallback callback) {
-    sm_pThePublisher->m_map.insert(*slot, SItem(observer, slot, callback));
-}
-
-void CPublisher::RemoveObserver(IObserver& observer) {
-    dwi::hash_map<ISubject*, SItem>::value_type* p = sm_pThePublisher->m_map.m_data;
-    bool valid = (int)p->first != -1 && (int)p->first != -2;
-    if (!valid) {
-        while ((int)(++p)->first == -1)
-            ;
-    }
-    while (p != sm_pThePublisher->m_map.m_data + sm_pThePublisher->m_map.m_size) {
-        if (p->second.m_observer == &observer) {
-            sm_pThePublisher->m_map.erase(p);
-        } else {
-            while ((int)(++p)->first == -1)
-                ;
-        }
-    }
-}
-
-void CPublisher::Shutdown() {
-    delete sm_pThePublisher;
-}
-
-void CPublisher::Reset() {
-    sm_pThePublisher->m_map.clear();
-}
-
-void CPublisher::Init(int count) {
-    sm_pThePublisher = new CPublisher(count);
 }
