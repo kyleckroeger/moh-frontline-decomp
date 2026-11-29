@@ -100,3 +100,14 @@ open rows on 2026-11-18 is research/notes/matching-triage-2026-11-18.tsv.
   <iters>` searches input orders valid under the ORIGINAL's registers whose post-RA schedule is the
   original's order (needs blind 0); the post-RA graph is the same for every valid order, so a strict
   pick (urgency) that differs means no such order exists (GetExtents).
+
+## Threshold, region and reschedule triage (coalescing sweep 2026-11-29)
+
+- `sk.py <json> <rec|max|cls=N> <K>`: sim2 per sweep; lists nodes whose degree AT THEIR VISIT is within 2 of K
+  (GPR K=29, FPR K=32) and whether sim2 reproduces the real push order (it doesn't on records with spill sweeps).
+- `thrfit.py <json> <rec> <K> <nmap>`: tries -2..+2 degree on every node within one of K at its visit (and +-1 on
+  pairs), scored against nmap. fit.py only tries wrongly coloured nodes; a node at the threshold is often right itself.
+- `regfit.py <json> <rec> <K> <nmap>`: +k stale degree on every node live with a chosen anchor set, i.e. models
+  coalesced copies placed in one region; says where extra copies must go before trying spellings.
+- `rt.py <func> <src> [unit]`: post-RA reschedule triage: replays the post-allocation pass on every block our build
+  scheduled only before allocation and says whether that gives the original's order (`== ORIG (exact)`).
