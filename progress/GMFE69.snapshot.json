@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1311632,
+    "matching_code_bytes": 1312864,
     "total_executable_code_bytes": 1414572,
-    "percent": 92.72288720545862,
+    "percent": 92.80998068673776,
     "categories": {
-      "reconstructed_game": 1074872,
+      "reconstructed_game": 1076104,
       "restored_library": 236760
     },
-    "matching_functions": 4944
+    "matching_functions": 4945
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -451,6 +451,7 @@
     "src/game/ShellMenu_pass.cpp": "e3c09b5f0f35cfc0b140ac9dac92f626512649c870f49c0daded18b149bb8bdd",
     "src/game/ShellMenu_playtime.cpp": "bab10c8b07350c545d7ebf229469a9df13b14421fbd2e8c54c467f3a279e4cba",
     "src/game/ShellMenu_savegame.cpp": "adb9d00c1333b5993762c2c6c08024334ba73a6378a4c960989debafaa89c05c",
+    "src/game/ShellMenu_shellinit.cpp": "667d361fb580ee4153bb6732c0be8ee9ee2b781cf622d3b44c77fb10ffb8c8e7",
     "src/game/ShellMenu_shelloff.cpp": "3a13f08286b624a9e799f944ec89afd94c63db5dd217439c1682f366b99b20bb",
     "src/game/ShellMenu_sku.cpp": "25548a130c7bc7bb40d965b8e9ecff0f45dabda5d0ccd8e3c39853f43d760171",
     "src/game/ShellMenu_specialmedals.cpp": "5ff0775d1be0aa26ed32a0036d6e6ab9a7b0ec7fd64a95ffe862b739bc633844",
@@ -1647,6 +1648,7 @@
     "config/GMFE69/ShellMenu_pass.json": "14a65a0950e859830e698be5b8e289c8c89b60afa92994cbc1db745ab864d944",
     "config/GMFE69/ShellMenu_playtime.json": "3b3c7b8389541f4d06200f606affc6f6566b59480b27e4ab4064ce3f241ee65d",
     "config/GMFE69/ShellMenu_savegame.json": "9bdaf10f908ff8cdee401590510b9ec157b8fd1c1b21141b2ce204cfb98fe7f9",
+    "config/GMFE69/ShellMenu_shellinit.json": "6fc2d04cf8d5727afc2017587865ca0967a987f3820d502d986d427c3064c10f",
     "config/GMFE69/ShellMenu_shelloff.json": "ad896cc240738f0d8b365002c536e17e584571dd32301208867dc8941d98de34",
     "config/GMFE69/ShellMenu_sku.json": "92acfee64243711bc4f93636dfb74e323c8ccfa8b16370e3af04e05eaa9a1b0f",
     "config/GMFE69/ShellMenu_specialmedals.json": "a188ee59a14b815badc1beb0ec9a5440f62857c310171940640dcbb1f0284630",
@@ -2149,7 +2151,7 @@
     "config/GMFE69/printf.json": "99130232b41dba4e0aa3f60aeb58e6020463cc30757edc204a72c608f46a890d",
     "config/GMFE69/printn3.json": "1b059db9124e39533bcc03c1a998aba35679bdfacb741be624a406fc37db7524",
     "config/GMFE69/printstr.json": "6c8e435abd4a0a942e15683b23398deea22caffd8f51111fcc53e69df75d09d7",
-    "config/GMFE69/project.json": "c30178f2f0353225f4d304f2d7dd759e7f47e42d7e6a3da70a160e29858f634e",
+    "config/GMFE69/project.json": "7906e5eca15beeca675ab47e37d21679591ea5be07962b6587e0233684db28a8",
     "config/GMFE69/projectilebullet.json": "25e5e2ee4ef62017e0f7fb5a51e09ec10c0ea9e5688326434b4e016c4b2a2b09",
     "config/GMFE69/propdat.json": "0273b02d660a4a7864417ce18bf2258c6b9fb702dd64c5d61d0484f5e94ec462",
     "config/GMFE69/proxtrig_leafs.json": "4c6b859312c1da8b7c48c1bdfd28740823956ede838c03f5beb93fc716e65563",
@@ -43161,6 +43163,47 @@
       "discarded_functions": [],
       "object_sha256": "1952da338fd9b9c56c7046c310d7b8ee997989b649fed509b054f2083c122e56",
       "linked_sha256": "5704aacd287f53c8a9a73ebbab667306a2bee07fd9742d95b3109c3ab54143c0"
+    },
+    {
+      "id": "ShellMenu_shellinit",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 1232,
+      "compiler_family": "GC",
+      "compiler_version": "1.3.2",
+      "compiler_flags": [
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "on",
+        "-O4,p",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-str",
+        "reuse,readonly",
+        "-use_lmw_stmw",
+        "on",
+        "-fp_contract",
+        "on"
+      ],
+      "strip_unused": true,
+      "discarded_functions": [
+        "ShellMenuBlockStrings__Fv"
+      ],
+      "object_sha256": "7582cc9a2a05f48fd17f89beb10623e3986095e0d1b5db235ab058de3ce1ef80",
+      "linked_sha256": "074ccf43952ec5f63a122fb72e7a578551aa9e7c835f2777dd2b8bb01f03b0e4"
     }
   ],
   "code_map": {
@@ -43706,13 +43749,6 @@
             "size": 5024,
             "kind": "function",
             "name": "MemoryCardBootUpPortCheck__10CShellMenuFi",
-            "evidence": "exception-index"
-          },
-          {
-            "address": "0x800e752c",
-            "size": 1232,
-            "kind": "function",
-            "name": "ShellInit__10CShellMenuFUl",
             "evidence": "exception-index"
           },
           {

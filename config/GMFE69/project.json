@@ -987,7 +987,8 @@
     "Soldier_object_draw.json",
     "CoverPoint_peek.json",
     "CoverPoint_collision.json",
-    "explosion_obstruct.json"
+    "explosion_obstruct.json",
+    "ShellMenu_shellinit.json"
   ],
   "progress": {
     "code_bytes": 1414572,

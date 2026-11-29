@@ -240,6 +240,17 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   TestCollision(..)` with `World() { return g_scene.m_world; }` and `WorldVolume(w) { return
   w->GetWorldBoundingVolume(0); }`. A single inline was not enough here, and inlines returning a
   constant (`False()`) are folded before allocation (no copy, no stale degree).
+- **Number a loop counter above another group by moving the loop into an inline, and the group
+  below it through a wrapper inline** (cC, coalescing sweep 2026-11-29, CShellMenu::ShellInit
+  135 -> 0). fit.py named the plain function-scope `i` (lowest index, coloured last) as the node to
+  renumber above the start file's temporaries (r27 vs the original's r28/r27 swap). Writing the
+  loop as `static inline void BootPolys(CSprite*, _spritepolyvert*) { for (int i = 0; ...) }` made
+  i an inline local above the user locals; the start file's inline-return temps still ranked above
+  it until StartScreen was called through a one-line wrapper (`StartFile(name) { return
+  StartScreen(name); }`), which creates its temps one depth later and numbers them below i
+  (inline locals: created later = lower index). Also: a named `unsigned long value = 14; if (..)
+  value = 35;` coloured after the volatile argument set-up; the ternary `screen = c ? 35 : 14`
+  (a temp) coloured first as in the original.
 - **A float local reassigned in place is not propagated into the call** (same function): `float yaw =
   *(float*)p; yaw = k2 * (k1 * yaw);` computes the rate at the declaration and adds an FMR into the
   argument register (deleted later), raising the chain's pre-RA height by the copy; the same expression

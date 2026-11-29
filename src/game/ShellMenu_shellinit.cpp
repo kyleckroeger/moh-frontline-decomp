@@ -1,3 +1,18 @@
+// A fragment of ShellMenu.cpp (0x800e752c): CShellMenu::ShellInit. It shows the start screen
+// (start, victory, return or the per-mission victory sprite, by LoadElf's state) as a full-screen
+// quad for two frames, then creates the memory card, reads the shell menu section of the config
+// file (stream file name, prompts), loads the shell big file and starts the studio, picks the
+// first studio screen (14/15 after a mission, 35 for a campaign's last stage, 42 when its stats are
+// ready), loads the sound modules, initialises the card and runs the boot-up check and auto
+// load when not returning, then loads the 'unplugged' sprite, the object font, the unlocked
+// levels and the controller configuration, and resets volumes and the multiplayer stats.
+// Class layouts are inferred views of what this function uses. ShellMenu_block.h recreates the
+// constant block its offsets depend on; the quad is the block's table after the briefing quad
+// (white vertices). Register shape: the start file comes through two returning inlines
+// (StartFile -> StartScreen) and the two-frame loop is an inline (BootPolys) so that its counter
+// is numbered above the start file's temporaries; the last-stage screen is a ternary temp
+// (research/notes/matching-rules.md, coalescing sweep 2026-11-29).
+#include "ShellMenu_block.h"
 extern "C" {
 int sprintf(char*, const char*, ...);
 char* strcpy(char*, const char*);
@@ -25,14 +40,6 @@ public:
     int m_state;
     int m_mission;
     int m_stage;
-};
-struct _spritepolyvert {
-    float u;
-    float v;
-    float x;
-    float y;
-    float z;
-    unsigned long color;
 };
 struct CRenderBinData {
     unsigned char unknown00[28];
@@ -166,22 +173,11 @@ static inline const char* StartScreen(char* name) {
     }
 }
 
+static inline const char* StartFile(char* name) { return StartScreen(name); }
 static inline bool IsZero(int d) { return d == 0; }
 
-void CShellMenu::ShellInit(unsigned long time) {
-    char name[28];
-    const char* file;
-    int i;
-    CSprite* sprite;
-    file = StartScreen(name);
-    sprite = new CSprite(file, (CSprite::ESpriteLoadType)1, (ERenderPriority)52);
-    _spritepolyvert verts[4] = {
-        {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0x80808080},
-        {1.0f, 0.0f, 640.0f, 0.0f, 0.0f, 0x80808080},
-        {1.0f, 1.0f, 640.0f, 448.0f, 0.0f, 0x80808080},
-        {0.0f, 1.0f, 0.0f, 448.0f, 0.0f, 0x80808080},
-    };
-    for (i = 0; i < 2; i++) {
+static inline void BootPolys(CSprite* sprite, _spritepolyvert* verts) {
+    for (int i = 0; i < 2; i++) {
         sprite->DrawPoly(verts, 4, (CSprite::EPolyPrimType)5);
         UpdateREAL();
         WaitRenderList();
@@ -189,6 +185,15 @@ void CShellMenu::ShellInit(unsigned long time) {
         SendRenderList();
         g_inputMgr.Update(1.0f);
     }
+}
+void CShellMenu::ShellInit(unsigned long time) {
+    char name[28];
+    const char* file;
+    CSprite* sprite;
+    file = StartFile(name);
+    sprite = new CSprite(file, (CSprite::ESpriteLoadType)1, (ERenderPriority)52);
+    SMBQuad quad = s_unusedQuad;
+    BootPolys(sprite, quad.v);
     delete sprite;
     m_a2 = -1;
     m_a3 = -1;
@@ -212,17 +217,13 @@ void CShellMenu::ShellInit(unsigned long time) {
             if (m_complete) {
                 unsigned char last[7];
                 last[0] = 0;
-                unsigned long value = 14;
                 last[1] = 4;
                 last[2] = 3;
                 last[3] = 3;
                 last[4] = 3;
                 last[5] = 4;
                 last[6] = 2;
-                bool isLast = IsZero(last[m_mission] - m_stage);
-                if (isLast)
-                    value = 35;
-                screen = value;
+                screen = IsZero(last[m_mission] - m_stage) ? 35 : 14;
                 if (m_mission == 6 && m_stage == 1) {
                     screen = 15;
                     SetStarRatingStatus((StarLevelsInBits*)((char*)this + 28), m_mission * 10 + m_stage, 3);

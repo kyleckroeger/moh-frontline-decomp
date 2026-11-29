@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
  "target": "GMFE69",
- "verified_units": 987,
- "function_bytes_by_status": {"consistent": 95784, "differs": 5764, "exact": 1220, "verified": 1302788},
+ "verified_units": 988,
+ "function_bytes_by_status": {"consistent": 95784, "differs": 4532, "exact": 1220, "verified": 1304020},
  "data_bytes_owned": 822810,
  "data_bytes_total": 1976252,
  "functions": [
@@ -2981,7 +2981,7 @@
  [2148430404, 48, "ShellDraw__10CShellMenuFUl", "verified", "src/game/ShellMenu_shelloff.cpp"],
  [2148430452, 640, "ShellUpdate__10CShellMenuFUl", "verified", "src/game/ShellMenu_update.cpp"],
  [2148431092, 56, "SetMoviePlaytime__10CShellMenuFv", "verified", "src/game/ShellMenu_playtime.cpp"],
- [2148431148, 1232, "ShellInit__10CShellMenuFUl", "differs", "research/drafts/ShellInit.800e752c.cpp"],
+ [2148431148, 1232, "ShellInit__10CShellMenuFUl", "verified", "src/game/ShellMenu_shellinit.cpp"],
  [2148432380, 128, "__dt__10CShellMenuFv", "verified", "src/game/ShellMenu_dtor.cpp"],
  [2148432508, 860, "ResetShell__10CShellMenuFv", "consistent", "research/drafts/ResetShell.800e7a7c.cpp"],
  [2148433368, 1232, "__ct__10CShellMenuFv", "verified", "src/game/ShellMenu_ctor.cpp"],
