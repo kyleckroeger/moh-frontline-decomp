@@ -458,3 +458,14 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   long before TLT_LoadLevelContentsFile's (@651..@656), while its only kept user is TLT_Init (emitted last):
   a stripped helper (accepted gap function) emitted between the two placed it; TLT_Init inlines it. Even a
   local's stack slot order (LLC's name/path pair) followed once the literal was right.
+- **CW splits straight-line code into pre-RA scheduling blocks by a generation-time pcode count** (dB2,
+  RenderSystem, 2026-11-30). Before generating each IR statement (mwcceppc 1.3.2 0x433695 and six sibling
+  sites, `cmp word [block+0x28],100; jle`), when the current pcode block already holds MORE THAN 100
+  pcodes, CW starts a new block (branch_label(makepclabel())). The count is taken at generation time:
+  it includes every rematerialised constant (lis/addi of a multiplier, the int->float magic lfd, lis
+  0x4330), every load later CSE'd or hoisted, so the final block is much shorter (62-70 instructions in
+  RenderSystem). The split lands only on IR statement boundaries, which include the statements of
+  expanded inlines (`g = ...; return g & 0x7fff;` gives a boundary after the seed store). Tool:
+  scratch/loop7/dB2/gencnt.py (+ gc.sh) prints the count at every statement boundary. When the
+  original's block ends earlier/later inside a long loop body, the source needs more/fewer generated
+  pcodes before that point (e.g. a `short` return type adds an extsh per call that is later removed).

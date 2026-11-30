@@ -1,15 +1,21 @@
-// Research draft for CParticleSystem::RenderSystem (0x8007d704), real 854 lines off
-// (the previous draft was 1064; branch targets: 1 difference against the previous 6).
-// It is the whole particlesystem.cpp fragment around it (the function can land only
-// with the whole file: rodata/bss block base). Vector locals are kept in memory by the
-// member `float& operator[](int)` and the inferred 3x3 view CMatrix33; the mixed `[i]`
-// and `.x` spellings in the inner loop were found by search (accepted forms, 2026-11-12).
-// check_draft reports the same extra 0.0f/1.0f constants and 8-byte access at +0x8 as
-// the previous draft. Source: scratch/loop3/vec3/RS_BEST514.cpp.
-// Fixed 2026-11-13 (dol2, Dolphin): `spawnRange.y` instead of `spawnRange[1]` in the
-// spawn loop (854 lines instead of 835). With `[1]` the compiler kept spawnRange.y in f19
-// across CMatrix::Multiply, whose hand-written PSMultMatrix overwrites f14-f19 without
-// saving them, so every particle's height came out wrong (research/tools/fprclob.py).
+// Research draft for CParticleSystem::RenderSystem (0x8007d704), real 543 lines off
+// (854 before the 2026-11-30 deep dive, agents dB/dB2; notes in scratch/loop7/dB/notes.md
+// and scratch/loop7/dB2/notes.md). It is the whole particlesystem.cpp fragment around it
+// (the function can land only with the whole file: rodata/bss block base). Same length as
+// the original (1133), check_draft consistent with every field offset matched; the fog
+// block and the frame layout are exact. What closed lines: spawnRange in memory
+// (`spawnRange[1]`), the shared-header CVector3 copy constructor (`: CVector3Base(o)`), the
+// texcoord constants as named locals (`zero`, `one`, kept in callee FPRs as the original),
+// the inner loop's statements in the original's store order, `r *= K` in RandomFloat and
+// `z *= -1.0f` in the fog test (operand order), `seconds`/`secondsStep` declared ahead of
+// `age`/`emitTime`, Random returning `short` with the seed store as its own statement
+// (551 -> 543 with the setup order of a hill climb, scratch/loop7/dB/srch). fprclob: no
+// f14-f19 value across CMatrix::Multiply (spawnRange is a memory object), only the
+// virtual-call risks the original shares. Still open: the setup block's schedule and the
+// inner loop's pre-RA block split: CW starts a new block before an IR statement when the
+// current block already has more than 100 pcodes at generation time (0x433695); the
+// original's first loop block ends after the 5th Random's seed store (gen count 101-106),
+// ours (93 there) one statement later; a compiler patched to split at 92 gives 522.
 // A fragment of particlesystem.cpp (0x8007d438): CParticleSystemManager::Link
 // (the GX state shared by the particle systems: position, colour and
 // texture coordinates in direct format, one textured stage modulating the
@@ -32,16 +38,19 @@
 extern "C" double sin(double);
 extern "C" double cos(double);
 
-class CVector3 {
+struct CVector3Base {
+    float x, y, z, w;
+} __attribute__((aligned(8)));
+
+class CVector3 : public CVector3Base {
 public:
     CVector3() {}
-    CVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    CVector3(const CVector3& o) { *(double*)&x = *(const double*)&o.x; *(double*)&z = *(const double*)&o.z; }
+    CVector3(float ax, float ay, float az) { x = ax; y = ay; z = az; }
+    CVector3(const CVector3& o) : CVector3Base(o) {}
     float& operator[](int i) { return ((float*)this)[i]; }
     void Scale(const CVector3& o, float k) { x = k * o.x; y = k * o.y; z = k * o.z; }
     void Sub(const CVector3& a, const CVector3& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
     CVector3& operator+=(const CVector3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    float x, y, z, w;
 } __attribute__((aligned(8)));
 
 /* inferred: a 3x3 matrix view (no 3x3 matrix type or name in the symbols or Rising Sun) */
@@ -237,11 +246,8 @@ public:
 };
 extern CShellMenu g_Shell;
 
-static inline int Random() {
-    g_CurrentSeed = g_CurrentSeed * 1103515245 + 12345;
-    return g_CurrentSeed & 0x7fff;
-}
-static inline float RandomFloat() { return (float)Random() * (1.0f / 32767.0f); }
+static inline short Random() { g_CurrentSeed = g_CurrentSeed * 1103515245 + 12345; return g_CurrentSeed & 0x7fff; }
+static inline float RandomFloat() { float r = Random(); r *= 1.0f / 32767.0f; return r; }
 
 void CParticleSystemManager::Link(CDmaTag*, CDmaPacket& packet) {
     GXClearVtxDesc();
@@ -350,14 +356,16 @@ bool CParticleSystem::RenderSystem(CDmaPacket&) {
     GetParticleAlpha(a0, a1, a2);
 
     if (g_pFog->m_type) {
+        const float (*w)[4] = g_WorldToCamera.m;
+        const float (*t)[4] = toWorld.m;
+        float z = w[3][2] + (t[3][0] * w[0][2] + t[3][1] * w[1][2] + t[3][2] * w[2][2]);
+        z *= -1.0f;
+        float x = w[3][0] + (t[3][0] * w[0][0] + t[3][1] * w[1][0] + t[3][2] * w[2][0]);
+        x *= -1.0f;
         float fadeEnd = 2.0f * g_pFog->m_end;
         float fadeStart = (9.0f * fadeEnd) / 10.0f;
         fadeStart *= fadeStart;
         fadeEnd *= fadeEnd;
-        const float (*w)[4] = g_WorldToCamera.m;
-        const float (*t)[4] = toWorld.m;
-        float z = (w[3][2] + (t[3][0] * w[0][2] + t[3][1] * w[1][2] + t[3][2] * w[2][2])) * -1.0f;
-        float x = (w[3][0] + (t[3][0] * w[0][0] + t[3][1] * w[1][0] + t[3][2] * w[2][0])) * -1.0f;
         float distance = x * x + z * z;
         if (distance > fadeStart) {
             float fade;
@@ -373,35 +381,36 @@ bool CParticleSystem::RenderSystem(CDmaPacket&) {
         }
     }
 
+    float seconds;
     float spin = 3.1415927f * (2.0f * lifetime);
     rotLow *= spin;
-    rotHigh *= spin;
     sizeLow.y *= 0.7f;
-    float rotRange = rotHigh - rotLow;
+    rotHigh *= spin;
     sizeHigh.y *= 0.7f;
     sizeRange.Sub(sizeHigh, sizeLow);
-    spawnRange.Sub(spawnHigh, spawnLow);
-    velRange.Sub(velHigh, velLow);
     birth[3] = a0;
+    spawnRange.Sub(spawnHigh, spawnLow);
+    float rotRange = rotHigh - rotLow;
     birth[0] = c0.r;
+    velRange.Sub(velHigh, velLow);
+    deathBase[0] = c2.r;
     birth[1] = c0.g;
     birth[2] = c0.b;
     birthRange.Sub(CVector3(c1.r, c1.g, c1.b), birth);
-    deathBase[0] = c2.r;
-    growth -= 1.0f;
-    birthRange[3] = a1 - a0;
     deathBase[1] = c2.g;
-    deathBase[2] = c2.b;
-    deathBase[3] = a2;
-    float emitStep = (float)delay / 60.0f;
-    deathRange.Sub(CVector3(c3.r, c3.g, c3.b), deathBase);
-    deathRange[3] = a2 - a2;
     float elapsed = now - m_time;
     float age = elapsed / life;
-    float seconds = elapsed / 60.0f;
-    float emitTime = (m_time - m_startTime) / 60.0f;
+    deathBase[2] = c2.b;
+    deathBase[3] = a2;
+    deathRange.Sub(CVector3(c3.r, c3.g, c3.b), deathBase);
     float secondsStep = -(float)delay / 60.0f;
+    deathRange[3] = a2 - a2;
+    birthRange[3] = a1 - a0;
+    float emitStep = (float)delay / 60.0f;
+    float emitTime = (m_time - m_startTime) / 60.0f;
+    seconds = elapsed / 60.0f;
     float ageStep = -(float)delay / life;
+    growth -= 1.0f;
     CMatrix toCamera(*(CMatrix*)&g_WorldToCamera);
     toCamera.Multiply(toWorld, toCamera);
     float gc[3][4];
@@ -415,6 +424,7 @@ bool CParticleSystem::RenderSystem(CDmaPacket&) {
     RotateByRows(axis, toWorld, *(CVector3*)&g_ZAxis);
 
     g_CurrentSeed = seed;
+    float zero = 0.0f, one = 1.0f;
     for (int gen = (int)m_time; (float)gen <= endTime; gen += delay) {
         float emit2 = emitTime * emitTime;
         float seconds2 = seconds * seconds;
@@ -428,21 +438,21 @@ bool CParticleSystem::RenderSystem(CDmaPacket&) {
         float youth = 1.0f - age;
         for (int i = 0; i < count; i++) {
             spawn.x = spawnLow.x + spawnRange.x * RandomFloat();
-            spawn.y = spawnLow.y + spawnRange.y * RandomFloat();
+            spawn.y = spawnLow.y + spawnRange[1] * RandomFloat();
             spawn.z = spawnLow.z + spawnRange.z * RandomFloat();
             vel[0] = velLow.x + velRange[0] * RandomFloat();
             vel[1] = velLow[1] + velRange[1] * RandomFloat();
             vel[2] = velLow.z + velRange.z * RandomFloat();
             float mixA = RandomFloat();
-            centre[0] = offset[0] + (spawn[0] + (vel.x * seconds + force.x));
-            centre[1] = offset[1] + (spawn[1] + (vel.y * seconds + force.y));
             float mixB = RandomFloat();
+            color[0] = youth * (birth[0] + birthRange.x * mixA) + age * (deathBase[0] + deathRange[0] * mixB);
             color[1] = youth * (birth.y + birthRange.y * mixA) + age * (deathBase[1] + deathRange[1] * mixB);
             color[2] = youth * (birth.z + birthRange[2] * mixA) + age * (deathBase[2] + deathRange.z * mixB);
             color[3] = youth * (birth.w + birthRange[3] * mixA) + age * (deathBase[3] + deathRange[3] * mixB);
-            color[0] = youth * (birth[0] + birthRange.x * mixA) + age * (deathBase[0] + deathRange[0] * mixB);
             size.x = sizeLow.x + sizeRange[0] * RandomFloat();
             size.y = sizeLow.y + sizeRange.y * RandomFloat();
+            centre[0] = offset[0] + (spawn[0] + (vel.x * seconds + force.x));
+            centre[1] = offset[1] + (spawn[1] + (vel.y * seconds + force.y));
             centre[2] = offset.z + (spawn.z + (vel[2] * seconds + force[2]));
             float angle = age * (rotLow + rotRange * RandomFloat());
             if (!rotate) {
@@ -479,16 +489,16 @@ bool CParticleSystem::RenderSystem(CDmaPacket&) {
             }
             GXPosition3f32(centre[0] - a[0] + b[0], centre[1] - a[1] + b[1], centre[2] - a[2] + b[2]);
             GXColor4u8(color[0], color.y, color[2], color[3]);
-            GXTexCoord2f32(0.0f, 0.0f);
+            GXTexCoord2f32(zero, zero);
             GXPosition3f32(centre[0] + a[0] + b[0], centre[1] + a[1] + b[1], centre[2] + a[2] + b[2]);
             GXColor4u8(color[0], color[1], color[2], color.w);
-            GXTexCoord2f32(1.0f, 0.0f);
+            GXTexCoord2f32(one, zero);
             GXPosition3f32(centre[0] + a[0] - b[0], centre[1] + a[1] - b[1], centre[2] + a[2] - b[2]);
             GXColor4u8(color[0], color[1], color[2], color[3]);
-            GXTexCoord2f32(1.0f, 1.0f);
+            GXTexCoord2f32(one, one);
             GXPosition3f32(centre[0] - a[0] - b[0], centre[1] - a[1] - b[1], centre[2] - a[2] - b[2]);
             GXColor4u8(color[0], color[1], color[2], color.w);
-            GXTexCoord2f32(0.0f, 1.0f);
+            GXTexCoord2f32(zero, one);
             g_ParticleCounter++;
         }
         seconds += secondsStep;
