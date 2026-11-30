@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
  "target": "GMFE69",
- "verified_units": 988,
- "function_bytes_by_status": {"consistent": 67348, "differs": 4532, "exact": 1220, "verified": 1332456},
+ "verified_units": 990,
+ "function_bytes_by_status": {"consistent": 62380, "differs": 4532, "exact": 1220, "verified": 1337424},
  "data_bytes_owned": 824756,
  "data_bytes_total": 1976252,
  "functions": [
@@ -223,7 +223,7 @@
  [2147609196, 120, "DoMMGPointCheck__FP8BSObjectiiiPiPi", "verified", "src/game/bsbifunc_targetsearch.cpp"],
  [2147609316, 144, "BIFunc_MPGetPlayerVelocity__FPPiPv", "verified", "src/game/bsbifunc_mpplayer.cpp"],
  [2147609460, 132, "BIFunc_MPGetPlayerBody__FPPiPv", "verified", "src/game/bsbifunc_mpplayer.cpp"],
- [2147609592, 1032, "BIFunc_MPAddPlayerHealth__FPPiPv", "consistent", "research/drafts/bsbifunc_multiplayer.cpp"],
+ [2147609592, 1032, "BIFunc_MPAddPlayerHealth__FPPiPv", "verified", "src/game/bsbifunc_mphealth.cpp"],
  [2147610624, 220, "BIFunc_MPAddPlayerAmmo__FPPiPv", "verified", "src/game/bsbifunc_mpweapons.cpp"],
  [2147610844, 160, "BIFunc_MPGetWeaponTypeFromWeaponSetID__FPPiPv", "verified", "src/game/bsbifunc_mpweapons.cpp"],
  [2147611004, 172, "BIFunc_MPGetAmmoPickupPromptFromWeaponSetID__FPPiPv", "verified", "src/game/bsbifunc_mpweapons.cpp"],
@@ -281,7 +281,7 @@
  [2147622412, 8, "GetAIDoodad__13CPlayerObjectFv", "verified", "src/game/bsbifunc_level.cpp"],
  [2147622420, 188, "BIFunc_ModifyTotalKillableEnemyCount__FPPiPv", "verified", "src/game/bsbifunc_level.cpp"],
  [2147622608, 536, "BIFunc_UpdatePlayerStats__FPPiPv", "verified", "src/game/bsbifunc_level.cpp"],
- [2147623144, 3936, "BIFunc_UpdateFragCount__FPPiPv", "consistent", "research/drafts/bsbifunc_multiplayer.cpp"],
+ [2147623144, 3936, "BIFunc_UpdateFragCount__FPPiPv", "verified", "src/game/bsbifunc_fragcount.cpp"],
  [2147627080, 248, "GetMPWeaponPrompt__F17EScriptBulletType", "verified", "src/game/bsbifunc_mpprompt.cpp"],
  [2147627328, 988, "BIFunc_FireProjectileAtPath__FPPiPv", "verified", "src/game/bsbifunc_mpprompt.cpp"],
  [2147628316, 968, "BIFunc_GiveEnemyGrenadeWeapon__FPPiPv", "verified", "src/game/bsbifunc_givegrenade.cpp"],

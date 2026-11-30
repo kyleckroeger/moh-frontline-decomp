@@ -988,7 +988,9 @@
     "UserInterface_bulletstats.json",
     "ShellMenu_portcheck.json",
     "bsbifunc_getobjinfo.json",
-    "AISplinePath_generate.json"
+    "AISplinePath_generate.json",
+    "bsbifunc_mphealth.json",
+    "bsbifunc_fragcount.json"
   ],
   "progress": {
     "code_bytes": 1414572,

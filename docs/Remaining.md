@@ -30,7 +30,7 @@ declaration per class. It sets the overall order; these priorities apply within 
 ## What is left
 
 <!-- sync_docs:status -->
-Verified: **1,341,300 / 1,414,572 code bytes (94.82%)**. Left: about 73.1 KB in 49 functions across 33 source files.
+Verified: **1,346,268 / 1,414,572 code bytes (95.17%)**. Left: about 68.1 KB in 47 functions across 33 source files.
 
 | Priority | Area | Left | Main files |
 | ---: | --- | ---: | --- |
@@ -43,13 +43,13 @@ Verified: **1,341,300 / 1,414,572 code bytes (94.82%)**. Left: about 73.1 KB in 
 | 2 | System | 2.0 KB | `debug_prof.cpp`, `aramalloc.cpp` |
 | 2 | Shell and HUD | 0.9 KB | `ShellMenu.cpp` |
 | 2 | Video | 0.6 KB | `swvideodisplaylist.cpp` |
-| 3 | Multiplayer (by name) | 8.4 KB | `BIFunc_UpdateFragCount`, `DrawFragCount`, `InitMultiplayer`, `BIFunc_MPAddPlayerHealth` |
+| 3 | Multiplayer (by name) | 3.4 KB | `DrawFragCount`, `InitMultiplayer` |
 
-Priority 1 is 42.7 KB and would take the project to 97.8% at most.
+Priority 1 is 42.7 KB and would take the project to 98.2% at most.
 
-Partial-source sweep: 1 code-exact, not yet linked (1.2 KB), 47 consistent (67.3 KB), 1 flagged as differing (4.5 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
+Partial-source sweep: 1 code-exact, not yet linked (1.2 KB), 45 consistent (62.4 KB), 1 flagged as differing (4.5 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
 
-Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 47 of the 55 drafts proven in play (`docs/Dolphin.md`).
+Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 46 of the 53 drafts proven in play (`docs/Dolphin.md`).
 <!-- /sync_docs:status -->
 
 All of it is game and engine C/C++, and most of those files are already partly

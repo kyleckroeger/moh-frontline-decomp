@@ -91,5 +91,5 @@ n	group	kind	size	real	blind	status	function	draft	note
 90	structural	structural	540	96	90	decision	DoTargetCheck__FP8BSObjectiiiPiPi	research/drafts/DoTargetCheck.8001e59c.cpp	last form used a declined identity Copy() (Remaining.md Declined)
 91	multiplayer	register	1220	0	0	open	InitMultiplayer__13CPlayerObjectFP12MPPlayerDatab	research/drafts/InitMultiplayer.800a6408.cpp	multiplayer; form accepted (D2) but needs the player.cpp merge
 92	multiplayer	structural	2212	25	6	open	DrawFragCount__13UserInterfaceFb	research/drafts/DrawFragCount.800bd864.cpp	
-93	multiplayer	structural	1032	256	250	open	BIFunc_MPAddPlayerHealth__FPPiPv	research/drafts/bsbifunc_multiplayer.cpp	
-94	multiplayer	structural	3936	1016	984	open	BIFunc_UpdateFragCount__FPPiPv	research/drafts/bsbifunc_multiplayer.cpp	
+93	multiplayer	structural	1032	0	0	landed	BIFunc_MPAddPlayerHealth__FPPiPv	research/drafts/bsbifunc_multiplayer.cpp	landed 2026-11-30 bsbifunc_mphealth: playerammo prompt inlines + int result copied out through *(int*)& (stack slot)
+94	multiplayer	structural	3936	0	0	landed	BIFunc_UpdateFragCount__FPPiPv	research/drafts/bsbifunc_multiplayer.cpp	landed 2026-11-30 bsbifunc_fragcount: playerammo prompt inlines, g_Shell sized (absolute), if-orders (attacker != victim, weapon >= 0), kill message as a named local before the weapon text
