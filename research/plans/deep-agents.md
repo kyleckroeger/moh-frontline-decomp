@@ -76,7 +76,7 @@ paths, parks, new rules, policy questions for the maintainer.
   209 -> 187, UpdateAnimation 16 -> 13, random/iSNDrandom 80 -> 24 (GC 1.3 + no-op pair, a question). Rows 6, 18, 27,
   30, 32, 45, 67, 89, 90 no gain. Phase B started while dA2 (UpdateAnimation) and dE2 (CVector3 copy + row 47) run.
 - 2026-11-30 RUN END: deep-dive run (research/plans/deep-agents.md, 13 agents, run state scratch/loop7/): 94.07% ->
-  95.44% (1,350,096). Landed 8 functions, 23,744 B: GetObjInfo 6,224 (d3d800ae), UpdateFragCount 3,936 +
+  95.44% (1,350,096). Landed 7 functions, 19,504 B: GetObjInfo 6,224 (d3d800ae), UpdateFragCount 3,936 +
   MPAddPlayerHealth 1,032 (e25c5a9d, multiplayer, unlocked this session only), UpdateAnimation 3,828 (06b39691),
   GenerateTestSplinePath 2,944 (ed9d6c30), TLT_LoadLevelContentsFile 1,060 via the toilet.cpp whole-file merge (57437ef4),
   FlagAsOccupied 480 (6de8ed03). Shared CVector3 operator= now the original whole-union copy (8cbfddd1, image identical).

@@ -176,7 +176,7 @@ about together, once, near the end; not one at a time.
   and `Differs()` accepted (docs/Remaining.md).
   Most remaining parked rows were swept with every new rule at least twice. Next: see the options in the 2026-11-29 report (gap-row review, merges, multiplayer last).
 - 2026-11-30 RUN END: deep-dive run (research/plans/deep-agents.md, 13 agents, run state scratch/loop7/): 94.07% ->
-  95.44% (1,350,096). Landed 8 functions, 23,744 B: GetObjInfo 6,224 (d3d800ae), UpdateFragCount 3,936 +
+  95.44% (1,350,096). Landed 7 functions, 19,504 B: GetObjInfo 6,224 (d3d800ae), UpdateFragCount 3,936 +
   MPAddPlayerHealth 1,032 (e25c5a9d, multiplayer, unlocked this session only), UpdateAnimation 3,828 (06b39691),
   GenerateTestSplinePath 2,944 (ed9d6c30), TLT_LoadLevelContentsFile 1,060 via the toilet.cpp whole-file merge (57437ef4),
   FlagAsOccupied 480 (6de8ed03). Shared CVector3 operator= now the original whole-union copy (8cbfddd1, image identical).
