@@ -40,7 +40,19 @@
     {
       "name": ".text",
       "address": "0x80052f5c",
-      "size": 16,
+      "size": 496,
+      "type": 1
+    },
+    {
+      "name": "extab",
+      "address": "0x8000aad0",
+      "size": 8,
+      "type": 1
+    },
+    {
+      "name": "extabindex",
+      "address": "0x80011c60",
+      "size": 12,
       "type": 1
     }
   ],
@@ -50,9 +62,17 @@
       "address": "0x80052f5c",
       "size": 16,
       "binding": 1
+    },
+    {
+      "name": "FlagAsOccupied__11CCoverPointF15COVERPOINT_TYPE",
+      "address": "0x80052f6c",
+      "size": 480,
+      "binding": 1
     }
   ],
-  "externals": {},
+  "externals": {
+    "DebugMsg__FPCce": "0x80018c88"
+  },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
@@ -60,5 +80,47 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "CoverPoint.cpp",
-  "original_file_index": 2151
+  "original_file_index": 2151,
+  "pooled_sections": [
+    ".rodata",
+    ".sdata"
+  ],
+  "pool_references": [
+    {
+      "section": ".rodata",
+      "offset": 0,
+      "size": 64,
+      "address": "0x8016fc70"
+    },
+    {
+      "section": ".rodata",
+      "offset": 64,
+      "size": 55,
+      "address": "0x8016fcb0"
+    },
+    {
+      "section": ".sdata",
+      "offset": 0,
+      "size": 4,
+      "address": "0x8034da90"
+    },
+    {
+      "section": ".sdata",
+      "offset": 4,
+      "size": 4,
+      "address": "0x8034da94"
+    },
+    {
+      "section": ".sdata",
+      "offset": 8,
+      "size": 4,
+      "address": "0x8034da98"
+    },
+    {
+      "section": ".sdata",
+      "offset": 12,
+      "size": 4,
+      "address": "0x8034da9c"
+    }
+  ]
 }
