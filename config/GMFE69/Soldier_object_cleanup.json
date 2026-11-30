@@ -40,24 +40,30 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x800adeac",
-      "size": 2176,
+      "address": "0x800acfb8",
+      "size": 6004,
       "type": 1
     },
     {
       "name": "extab",
-      "address": "0x8000d2c8",
-      "size": 40,
+      "address": "0x8000d2c0",
+      "size": 48,
       "type": 1
     },
     {
       "name": "extabindex",
-      "address": "0x80014408",
-      "size": 60,
+      "address": "0x800143fc",
+      "size": 72,
       "type": 1
     }
   ],
   "functions": [
+    {
+      "name": "UpdateAnimation__14CSoldierObjectFf",
+      "address": "0x800acfb8",
+      "size": 3828,
+      "binding": 1
+    },
     {
       "name": "InitAI__14CSoldierObjectFv",
       "address": "0x800ae218",
@@ -96,6 +102,7 @@
     }
   ],
   "externals": {
+    "AdjustRootTrans__9CAnimatedF8CVector3": "0x80060cc4",
     "AllocateAnimatedVolume__Fv": "0x8003c2cc",
     "AllocateBoxVolume__Fv": "0x8003c254",
     "CleanUp__16CAISoldierDoodadFv": "0x80059600",
@@ -104,12 +111,19 @@
     "DestroyWeapon__14CWeaponFactoryFP7CWeapon": "0x800d6c88",
     "FreeAnimatedVolume__FPv": "0x8003c2a0",
     "FreeBoxVolume__FPv": "0x8003c228",
+    "GetPlayer__6CSceneCFi": "0x800d8274",
+    "Ident__7CMatrixFv": "0x8008f1b0",
+    "InitClass__7CMatrixFv": "0x80090b78",
     "Init__10CAnimMorphFP11CAnimObjectUsP11CharFrame_t": "0x800652e0",
     "Init__11CAnimObjectFv": "0x80095850",
     "Init__16CAISoldierDoodadFP14CSoldierObject": "0x8005963c",
     "IsNodeInScene__6CSceneCFPC10ISceneNode": "0x800d8214",
+    "MathFunRandomReal__Fff": "0x80092d60",
+    "Multiply__7CMatrixFRC7CMatrixRC7CMatrix": "0x8008fc50",
     "Remove__6CSceneFR10ISceneNode": "0x800dc190",
+    "SetAnimationState__9CAnimatedFUsfRUslPv": "0x800613dc",
     "SetBasis__7CVolBoxF8CVector38CVector38CVector3": "0x800c5288",
+    "SetBlendTargetWeight__10CAnimMorphFUlf": "0x800652a0",
     "SetCenter__10CVolSphereF8CVector3": "0x800cba4c",
     "SetCenter__7CVolBoxF8CVector3": "0x800c52bc",
     "SetDepth__7CVolBoxFf": "0x800c5258",
@@ -121,6 +135,12 @@
     "SetRight__7CMatrixF8CVector3": "0x8009077c",
     "SetUp__7CMatrixF8CVector3": "0x80090744",
     "SetWidth__7CVolBoxFf": "0x800c5278",
+    "ToEulerXZY__7CMatrixCFRfRfRf": "0x8008efb8",
+    "TransformVector__7CMatrixCFR8CVector38CVector3": "0x8008fa84",
+    "Transpose__7CMatrixFv": "0x8008f498",
+    "UpdateAnimation__11CAnimObjectFf": "0x800952e4",
+    "Update__14CJawControllerFi": "0x8009c4a4",
+    "ValidState__9CAnimatedFUs": "0x800614c8",
     "__dl__FPv": "0x8001ca2c",
     "__dt__10CAnimMorphFv": "0x80065568",
     "__dt__10CVolSphereFv": "0x800cbb24",
@@ -129,98 +149,184 @@
     "__dt__16CCharacterShadowFv": "0x800816d8",
     "__vt__14CSoldierObject": "0x801882f0",
     "g_WeaponFactory": "0x801dde58",
+    "g_bConstraint": "0x8034dfc8",
     "g_scene": "0x8019484c",
     "memset": "0x80009410",
     "rand": "0x8013fc54",
+    "s_ClassInit__7CMatrix": "0x8034eab0",
     "stricmp": "0x80151ab8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [],
+  "local_externals": [
+    "g_bConstraint"
+  ],
   "discarded_local_functions": [],
-  "sda_externals": [],
+  "sda_externals": [
+    "g_bConstraint",
+    "s_ClassInit__7CMatrix"
+  ],
   "original_file": "Soldier_object.cpp",
   "original_file_index": 6587,
   "pooled_sections": [
-    ".sdata2"
+    ".sdata2",
+    ".rodata"
   ],
   "pool_references": [
     {
+      "section": ".rodata",
+      "offset": 0,
+      "size": 11,
+      "address": "0x801771d0"
+    },
+    {
       "section": ".sdata2",
       "offset": 0,
-      "size": 8,
-      "address": "0x80350838"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 8,
-      "address": "0x80350840"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 16,
-      "size": 5,
-      "address": "0x803507bc"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 24,
       "size": 4,
       "address": "0x803507b8"
     },
     {
       "section": ".sdata2",
-      "offset": 28,
-      "size": 4,
-      "address": "0x80350868"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 32,
-      "size": 4,
-      "address": "0x8035086c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 36,
-      "size": 4,
-      "address": "0x80350800"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 40,
-      "size": 4,
-      "address": "0x80350870"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 44,
+      "offset": 4,
       "size": 4,
       "address": "0x803507d8"
     },
     {
       "section": ".sdata2",
+      "offset": 8,
+      "size": 8,
+      "address": "0x803507c8"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 16,
+      "size": 8,
+      "address": "0x803507d0"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 24,
+      "size": 4,
+      "address": "0x803507e8"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 28,
+      "size": 4,
+      "address": "0x8035084c"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 32,
+      "size": 4,
+      "address": "0x80350850"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 36,
+      "size": 4,
+      "address": "0x8035080c"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 40,
+      "size": 4,
+      "address": "0x80350854"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 44,
+      "size": 4,
+      "address": "0x80350858"
+    },
+    {
+      "section": ".sdata2",
       "offset": 48,
       "size": 4,
-      "address": "0x80350834"
+      "address": "0x8035085c"
     },
     {
       "section": ".sdata2",
       "offset": 52,
       "size": 4,
-      "address": "0x80350874"
+      "address": "0x80350860"
     },
     {
       "section": ".sdata2",
       "offset": 56,
       "size": 4,
+      "address": "0x80350864"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 64,
+      "size": 8,
+      "address": "0x80350818"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 72,
+      "size": 8,
+      "address": "0x80350838"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 80,
+      "size": 8,
+      "address": "0x80350840"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 88,
+      "size": 5,
+      "address": "0x803507bc"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 96,
+      "size": 4,
+      "address": "0x80350868"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 100,
+      "size": 4,
+      "address": "0x8035086c"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 104,
+      "size": 4,
+      "address": "0x80350800"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 108,
+      "size": 4,
+      "address": "0x80350870"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 112,
+      "size": 4,
+      "address": "0x80350834"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 116,
+      "size": 4,
+      "address": "0x80350874"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 120,
+      "size": 4,
       "address": "0x80350878"
     },
     {
       "section": ".sdata2",
-      "offset": 60,
+      "offset": 124,
       "size": 4,
       "address": "0x80350828"
     }

@@ -480,3 +480,12 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
 - **Statement order of independent vector updates sets FPR colours, not just the schedule** (dE2): finishing b
   (`b.Sub; b *= 3; t.Scale; t += d1; b -= t`) before a (`a.Sub; a *= 2; a += d0; a += d1`) matched the
   original; swapping only `b -= t` and `a += d1` fixed the instruction order but moved every colour.
+- **Reading a vector through a reference local keeps its loads out of CSE with direct accesses** (dA3, deep-dive run
+  2026-11-30, CSoldierObject::UpdateAnimation 5 -> 0). A written-out dot product `flat.x * front.x + ...` CSEs flat's
+  loads with the later `flat += ...` (operator+='s `this->x`), while the member `flat.Dot(front)` keeps them reloaded
+  as the original does; a non-const `Dot` CSEs them too, and so does a cast `((const CVector3&)flat).x`. A local
+  `const CVector3& cf = flat;` with `cf.x * ...` keeps flat reloaded like the member call, which frees the written-out
+  form for an in-expression user local: `cf.x * (fx = front.x) + cf.y * front.y + cf.z * front.z` puts front.x in the
+  user band (dA's GetObjInfo rule) where a CSE temp found at operator*'s constructor arguments was numbered too early.
+  Free inlines with float parameters (`DotS(a, bx, by, bz)`) break the whole-dot CSE (each call's parameter copies
+  differ until propagation) and leave the last product unfused (fmuls + fadds).

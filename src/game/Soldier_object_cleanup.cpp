@@ -1,5 +1,9 @@
-// A fragment of Soldier_object.cpp (0x800adeac): CSoldierObject's
-// SetFaceAnimationState (stores the face state at +17182 and flags it as set
+// A fragment of Soldier_object.cpp (0x800acfb8): CSoldierObject's
+// UpdateAnimation (CAnimObject's, then the root motion of the "VisionCone"
+// node turned into velocity, the head bone turned toward player 0's camera,
+// held in front of the body and within 30 degrees of level when
+// g_bConstraint is set, blended in over time; then the face state, head
+// blends, blinking and jaw), SetFaceAnimationState (stores the face state at +17182 and flags it as set
 // at +17180), RemoveWeapons (detaches the hand objects "lt_hand" and
 // "rt_hand", removes each of the nine weapons from g_scene when it is in the
 // scene and returns it to g_WeaponFactory, then the other weapon at +17548)
@@ -26,13 +30,32 @@ enum EMoodType {};
 enum EClsnId {};
 enum EWeaponTypes {};
 
-
-
 /* inferred: CVector3 copies move it as a doubleword pair (player_weapon.cpp) */
 #include "game/CVector3.h"
 
+float MathFunRandomReal(float, float);
+
+/* inferred */
+inline CVector3 operator*(float k, const CVector3& v) { return CVector3(k * v.x, k * v.y, k * v.z); }
+/* inferred */
+static inline void SetNegative(CVector3& o, const CVector3& v) { o.x = -v.x; o.y = -v.y; o.z = -v.z; }
+
 class CMatrix {
 public:
+    CMatrix() {
+        if (!s_ClassInit)
+            InitClass();
+    }
+    static void InitClass();
+    static bool s_ClassInit;
+    void Ident();
+    void Transpose();
+    void Multiply(const CMatrix&, const CMatrix&);
+    void TransformVector(CVector3&, CVector3) const;
+    void ToEulerXZY(float&, float&, float&) const;
+    CVector3 GetFront() const { return *(const CVector3*)m[1]; }
+    CVector3 GetUp() const { return *(const CVector3*)m[2]; }
+    CVector3 GetPos() const { return *(const CVector3*)m[3]; }
     void SetRight(CVector3);
     void SetFront(CVector3);
     void SetUp(CVector3);
@@ -68,10 +91,46 @@ extern "C" int stricmp(const char*, const char*);
 void FreeAnimatedVolume(void*);
 void FreeBoxVolume(void*);
 
+class CCameraView {
+public:
+    virtual void unknown008();
+    virtual void unknown00c();
+    virtual void unknown010();
+    virtual void unknown014();
+    virtual void unknown018();
+    virtual void unknown01c();
+    virtual void unknown020();
+    virtual void unknown024();
+    virtual void unknown028();
+    virtual void unknown02c();
+    virtual void unknown030();
+    virtual void unknown034();
+    virtual void unknown038();
+    virtual void unknown03c();
+    virtual void GetPosition(CVector3&) const;
+};
+
+class CPlayerObject {
+public:
+    unsigned char unknown0000[2000];
+    CCameraView m_camera;
+};
+
 #include "game/CScene.h"
 
 
 extern CScene g_scene;
+/* inferred: CVector3::Cross written out with right.x read once into a
+   local after the x component (its load is then numbered as an inline
+   local and coloured first, as in the original) */
+static inline void UpCross(CVector3& up, const CVector3& right, const CVector3& dir) {
+    up.x = right.y * dir.z - right.z * dir.y;
+    float rx = right.x;
+    up.y = right.z * dir.x - rx * dir.z;
+    up.z = rx * dir.y - right.y * dir.x;
+}
+
+
 
 class CWeaponFactory {
 public:
@@ -106,8 +165,25 @@ struct SkeletonNodeView {
     unsigned char unknown14[4];
 };
 
+/* inferred: a bone's data; its parent's index at +2 of the info */
+struct BoneInfoView {
+    unsigned char unknown0[2];
+    unsigned char m_parent;
+};
+
+struct BoneDataView {
+    unsigned char unknown0[4];
+    BoneInfoView* m_info;
+};
+
+struct BoneView {
+    BoneDataView* m_data;
+    unsigned char unknown04[16];
+};
+
 struct SkeletonView {
-    unsigned char unknown00[16];
+    unsigned char unknown00[12];
+    BoneView* m_bones;
     unsigned int m_count;
     SkeletonNodeView* m_nodes;
 
@@ -123,6 +199,42 @@ struct SkeletonView {
 
 class CAnimObject;
 
+class CAnimated {
+public:
+    virtual void unknown008();
+    virtual void Update(float);
+    bool ValidState(unsigned short);
+    bool SetAnimationState(unsigned short, float, unsigned short&, long, void*);
+    void AdjustRootTrans(CVector3);
+
+    unsigned char unknown0004[2608];
+    unsigned short* m_rootFlag;
+};
+
+class CJawController {
+public:
+    void Update(int);
+
+    float m_value00;
+    float m_value04;
+    float m_value08;
+    float m_value0c;
+    float m_value10;
+    int m_value14;
+    int m_value18;
+    float m_value1c;
+    float m_value20;
+    int m_value24;
+    int m_value28;
+    float m_value2c;
+    float m_value30;
+    float m_value34;
+    int m_value38;
+    int m_value3c;
+};
+
+extern bool g_bConstraint;
+
 /* inferred: the soldier's animated sphere volume, its owner at +1968 */
 class CAnimatedSphereView {
 public:
@@ -133,6 +245,7 @@ public:
 class CAnimObject {
 public:
     void Init();
+    void UpdateAnimation(float);
     virtual void unknown008();
     virtual ~CAnimObject();
     virtual void unknown010();
@@ -211,29 +324,44 @@ public:
     virtual void unknown134();
     virtual void DetachObject(char*);
 
-    unsigned char unknown0004[3296];
+    unsigned char unknown0004[44];
+    CAnimated m_model;
+    unsigned char unknown0034[3252 - sizeof(CAnimated)];
     SkeletonView* m_skeleton;
     unsigned char unknown0ce8[24];
-    unsigned char m_frame[5760];
+    unsigned char m_frame[56];
+    short (*m_boneAngles)[3];
+    unsigned char unknown0d3c[516];
+    CMatrix m_bones[80];
+    CMatrix m_matrix;
     void* m_localBox;
     void* m_localAnimated;
     void* m_worldBox;
     void* m_worldAnimated;
     unsigned char unknown2390[8];
     void* m_animatedVolume;
-    unsigned char unknown239c[3396];
+    unsigned char unknown239c[44];
+    CVector3 m_velocity;
+    unsigned char unknown23d8[3336];
 };
 
-class CAnimMorph {
+class CAnimMorph : public CAnimated {
 public:
+    void SetBlendTargetWeight(unsigned long, float);
     ~CAnimMorph();
     void Init(CAnimObject*, unsigned short, CharFrame_t*);
 
-    unsigned char unknown0000[3568];
+    unsigned char unknown0a38[3568 - sizeof(CAnimated)];
 };
 
-#include "game/CVolSphere.h"
+class CVolSphere {
+public:
+    ~CVolSphere();
+    void SetRadius(float);
+    void SetCenter(CVector3);
 
+    unsigned char unknown00[32];
+};
 
 class CCharacterShadow {
 public:
@@ -246,6 +374,8 @@ class CSoldierObject : public CAnimObject {
 public:
     virtual void DetachObject(char*); /* defined elsewhere; keeps the table out */
     virtual ~CSoldierObject();
+    void UpdateAnimation(float);
+    void BaseUpdateAnimation(float dt) { CAnimObject::UpdateAnimation(dt); }
     int SetFaceAnimationState(unsigned short, long);
     void RemoveWeapons();
     void CleanUp();
@@ -289,7 +419,16 @@ public:
     float m_value42e8;
     float m_value42ec;
     float m_value42f0;
-    unsigned char unknown42f4[40];
+    float m_blinkTimer;
+    float m_blinkMin;
+    float m_blinkMax;
+    float m_blinkClose;
+    float m_blinkOpen;
+    float m_blinkDelay;
+    unsigned char unknown430c[4];
+    float m_blinkStart;
+    float m_blinkShut;
+    float m_blinkEnd;
     bool m_faceStateSet;
     unsigned char unknown431d;
     unsigned short m_faceState;
@@ -314,19 +453,208 @@ public:
     unsigned char unknown43e0[84];
     CSoldierObject* m_self;
     float m_fadeAmount;
-    unsigned char unknown443c[68];
+    unsigned char unknown443c[4];
+    CJawController m_jaw;
     int m_mood;
     bool m_drawFlash;
     void* m_attached;
     CWeapon* m_otherWeapon;
     float m_timer;
     int m_timerState;
-    bool m_flag4498;
+    char m_flag4498;
     unsigned char unknown4499[7];
-    float m_value44a0;
-    float m_value44a4;
-    float m_value44a8;
+    CVector3 m_rootMotion;
 };
+
+#define X_ZERO CVector3(0.0f, 0.0f, 0.0f)
+
+void CSoldierObject::UpdateAnimation(float dt) {
+    CMatrix boneWorld;
+    BaseUpdateAnimation(dt);
+    if (m_value43c1 || m_value43c4 > m_value43c8 || m_flag4498) {
+        SkeletonView* skeleton = m_skeleton;
+        unsigned int node = skeleton->Find("VisionCone");
+        if (node != (unsigned int)-1) {
+            if (m_flag4498) {
+                CVector3 offset;
+                CVector3 back;
+                CVector3 velocity;
+                CVector3 previous;
+                previous = m_rootMotion;
+                offset = m_bones[skeleton->m_nodes[node].m_bone].GetPos();
+                offset -= m_bones[0].GetPos();
+                offset.z = 0.0f;
+                m_matrix.TransformVector(velocity, offset);
+                m_rootMotion = velocity;
+                if (m_flag4498 == 1) {
+                    velocity *= 1.0f / dt;
+                    m_velocity += velocity;
+                    if ((int)*m_model.m_rootFlag != 0) {
+                        SetNegative(back, offset);
+                        m_model.AdjustRootTrans(back);
+                    }
+                    m_flag4498 = 2;
+                } else if (m_flag4498 == 2) {
+                    velocity -= previous;
+                    velocity *= 1.0f / dt;
+                    m_velocity += velocity;
+                    if ((int)*m_model.m_rootFlag != 0) {
+                        SetNegative(back, offset);
+                        m_model.AdjustRootTrans(back);
+                    }
+                } else if (m_flag4498 == 3) {
+                    velocity *= 1.0f / dt;
+                    SetNegative(back, velocity);
+                    m_velocity += back;
+                    m_flag4498 = 0;
+                }
+            }
+            if (m_value43c1 || m_value43c4 > m_value43c8) {
+                CMatrix result;
+                CMatrix parent;
+                float t = (float)m_value43c8 / (float)m_value43c4;
+                if (!m_value43c1)
+                    t = 1.0f - t;
+                int bone = skeleton->m_nodes[node].m_bone;
+                int parentBone = skeleton->m_bones[bone].m_data->m_info->m_parent;
+                boneWorld.Multiply(m_bones[bone], m_matrix);
+                CVector3 dir;
+                CVector3 right;
+                CVector3 up;
+                g_scene.GetPlayer(0)->m_camera.GetPosition(dir);
+                dir -= boneWorld.GetPos();
+                dir.Normalize();
+                parent.Multiply(m_bones[parentBone], m_matrix);
+                parent.SetPos(X_ZERO);
+                parent.Transpose();
+                if (g_bConstraint) {
+                    CMatrix body;
+                    float scale = -1.0f;
+                    body.Multiply(m_bones[4], m_matrix);
+                    body.SetPos(X_ZERO);
+                    CVector3 side;
+                    CVector3 flat;
+                    CVector3 front;
+                    front = body.GetFront();
+                    flat = dir;
+                    flat.z = 0.0f;
+                    front.z = 0.0f;
+                    front.Normalize();
+                    flat.Normalize();
+                    /* the reflection of flat off the body's front: the dot product is
+                       written out through a const reference (flat is reloaded for the
+                       sum, as in the original) and front.x is kept in fx from the test */
+                    const CVector3& cf = flat;
+                    float fx;
+                    if (cf.x * (fx = front.x) + cf.y * front.y + cf.z * front.z < 0.0f) {
+                        flat += ((cf.x * fx + cf.y * front.y + cf.z * front.z) * -2.0f) * CVector3(fx, front.y, front.z);
+                        scale = dir.x * dir.x + dir.y * dir.y;
+                    }
+                    front = body.GetUp();
+                    side = dir;
+                    side.x = 0.0f;
+                    float e = front.Dot(side);
+                    if (e > 0.8660254f) {
+                        scale = 0.8660254f;
+                        dir.z = 0.5f;
+                    } else if (e < -0.8660254f) {
+                        scale = 0.8660254f;
+                        dir.z = -0.5f;
+                    }
+                    if (scale > -1.0f) {
+                        dir.x = scale * flat.x;
+                        dir.y = scale * flat.y;
+                    }
+                }
+                up.x = 0.0f;
+                up.y = 0.0f;
+                up.z = 1.0f;
+                right.Cross(dir, up);
+                right.Normalize();
+                UpCross(up, right, dir);
+                up.Normalize();
+                result.Ident();
+                result.SetRight(right);
+                result.SetFront(dir);
+                result.SetUp(up);
+                result.Multiply(result, parent);
+                float ax;
+                float az;
+                float ay;
+                result.ToEulerXZY(ax, az, ay);
+                short dx = (int)(2670176.8f * (ax - 0.34906584f)) >> 8;
+                short dy = (int)(2670176.8f * az) >> 8;
+                short dz = (int)(2670176.8f * ay) >> 8;
+                short* angles = m_boneAngles[bone];
+                int x = angles[0];
+                int y = angles[1];
+                int z = angles[2];
+                dx = dx - x;
+                short sx = dx * t;
+                angles[0] = sx + x;
+                dy = dy - y;
+                short sy = dy * t;
+                angles[1] = sy + y;
+                dz = dz - z;
+                short sz = dz * t;
+                angles[2] = sz + z;
+                if (m_value43c8 < m_value43c4)
+                    m_value43c8++;
+            }
+        }
+    }
+    if (m_faceStateSet) {
+        m_faceStateSet = false;
+        if (m_head.ValidState(m_faceState)) {
+            unsigned short next;
+            m_head.SetAnimationState(m_faceState, 1.0f, next, -1, 0);
+        }
+    }
+    m_head.Update(dt);
+    if (m_value42d0 != -1)
+        m_head.SetBlendTargetWeight(m_value42d0 + 28, 1.0f);
+    if (m_value42d4 >= 0) {
+        m_head.SetBlendTargetWeight(m_value42d4 + 11, m_value42dc);
+        if (m_value42d8 >= 0)
+            m_head.SetBlendTargetWeight(m_value42d8 + 11, m_value42e0);
+        if (m_value42dc == 0.0f && m_value42d8 >= 0) {
+            m_value42d4 = m_value42d8;
+            m_value42dc = m_value42e0;
+            m_value42ec = 0.0f;
+            m_value42e4 = m_value42e8;
+            m_value42d8 = -1;
+        }
+        for (int i = 0; i < 2; i++) {
+            (&m_value42dc)[i] += (&m_value42ec)[i];
+            if ((&m_value42dc)[i] < 0.0f) {
+                (&m_value42dc)[i] = 0.0f;
+                (&m_value42ec)[i] = 0.0f;
+            } else if ((&m_value42dc)[i] > (&m_value42e4)[i]) {
+                (&m_value42dc)[i] = (&m_value42e4)[i];
+                (&m_value42ec)[i] = 0.0f;
+            }
+        }
+    }
+    m_blinkTimer -= dt / 59.94f;
+    if (m_blinkTimer <= 0.0f) {
+        m_blinkStart = m_blinkDelay;
+        m_blinkShut = m_blinkStart + m_blinkClose;
+        m_blinkEnd = m_blinkShut + m_blinkOpen;
+        m_blinkTimer = m_blinkEnd + MathFunRandomReal(m_blinkMin, m_blinkMax);
+    }
+    float blink = 0.0f;
+    if (m_blinkTimer >= m_blinkStart && m_blinkTimer <= m_blinkShut)
+        blink = 1.0f;
+    else if (m_blinkTimer > m_blinkShut && m_blinkTimer < m_blinkEnd)
+        blink = 1.0f - (m_blinkTimer - m_blinkShut) / (m_blinkEnd - m_blinkShut);
+    else if (m_blinkTimer < m_blinkStart)
+        blink = m_blinkTimer / m_blinkStart;
+    m_head.SetBlendTargetWeight(13, blink);
+    if (m_jaw.m_value24 >= 0)
+        m_head.SetBlendTargetWeight(m_jaw.m_value24, 0.0f);
+    m_jaw.Update((int)dt);
+    m_head.SetBlendTargetWeight(m_jaw.m_value28, m_jaw.m_value30);
+}
 
 int CSoldierObject::SetFaceAnimationState(unsigned short state, long) {
     m_faceState = state;
@@ -469,5 +797,5 @@ void CSoldierObject::Init() {
     m_timer = 0.0f;
     m_timerState = 0;
     m_flag4498 = false;
-    m_value44a0 = m_value44a4 = m_value44a8 = 0.0f;
+    m_rootMotion.x = m_rootMotion.y = m_rootMotion.z = 0.0f;
 }

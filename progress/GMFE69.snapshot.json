@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1346268,
+    "matching_code_bytes": 1350096,
     "total_executable_code_bytes": 1414572,
-    "percent": 95.17140166778361,
+    "percent": 95.4420135560438,
     "categories": {
-      "reconstructed_game": 1109508,
+      "reconstructed_game": 1113336,
       "restored_library": 236760
     },
-    "matching_functions": 4962
+    "matching_functions": 4963
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -468,7 +468,7 @@
     "src/game/Soldier_object_attach.cpp": "88894fb72d4026198120316f1ff888eee74faf4ae06c5bb35979bb9ef05fd641",
     "src/game/Soldier_object_bone.cpp": "9c7fbdac85cc64aa9832ad8578776fe0376a77f651004f9595ef3e95ad21e566",
     "src/game/Soldier_object_bounds.cpp": "de317d8ddac759011fc6d15819b43cf902b41d66badbb1e6fa0c79cd9fe12e9b",
-    "src/game/Soldier_object_cleanup.cpp": "2933ca5c78ff7069d772e0c1b1c06622ac18369138feb7d81d6e5b57a41e5aef",
+    "src/game/Soldier_object_cleanup.cpp": "fa07241c314148e4610475bad5c2bb8b34259cdb6184357be797535235822873",
     "src/game/Soldier_object_ctor.cpp": "8dbf8909c4d219dd6892d1fa10db85bd2730be52c57dc03bcdc8e2f5beeb9d64",
     "src/game/Soldier_object_draw.cpp": "bd69f07a5f6ff7d10c2a982007d224c09ec917ce4de4b9045e8e3ff154316dcb",
     "src/game/Soldier_object_lit.cpp": "b63d2bad3f99e97e066f78aaf298c3ee2d980e0fda7c7d1b333952eab494ba03",
@@ -1666,7 +1666,7 @@
     "config/GMFE69/Soldier_object_attach.json": "4533f19a8dbadecffe8a39a2ef083ee2aa64d09d88281131e726f452c81dd49b",
     "config/GMFE69/Soldier_object_bone.json": "38ce62183c7deb6c624b01eb076df8fa6fa2870f8efe2f294f30c6fb0945ce6d",
     "config/GMFE69/Soldier_object_bounds.json": "1413ce18a2848e1bb48bdb19546ce3c55316e972afdbc5a6177ec57f567e4701",
-    "config/GMFE69/Soldier_object_cleanup.json": "2274e2e5d22ff4ed34870dcaa16ecbf8dcb609b960c283e8bb9a8822d6236f0b",
+    "config/GMFE69/Soldier_object_cleanup.json": "4f92cad2e13038684797be44ce6585d9edce61211971924c948d67524c9ac210",
     "config/GMFE69/Soldier_object_ctor.json": "3762f16d06795a0c3fbf6bac141b8b6489fa4e9e352f49baabacd09617a6a9fe",
     "config/GMFE69/Soldier_object_draw.json": "5dd32b2c4653c5bc1284436199abf99383f6ae634ff5adf0bd807c37d6036ba1",
     "config/GMFE69/Soldier_object_lit.json": "717fb1ac9f3fc850cf5f8092fd6229e49652ec6b82f8a150cfae6786055df9bb",
@@ -35380,8 +35380,8 @@
     {
       "id": "Soldier_object_cleanup",
       "category": "reconstructed_game",
-      "functions": 6,
-      "code_bytes": 2176,
+      "functions": 7,
+      "code_bytes": 6004,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -35413,8 +35413,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "8d0080dc07ddda775b4602ef4168837286d64c72c7912a816720d6f04d04f099",
-      "linked_sha256": "118d33ecccb93dcbaaffa2e408961dd456e68bb88b1869a02a2a22b6a5c93d15"
+      "object_sha256": "1f2260856da25856aa2d3678e9b484ebb5f98dd8280131fd9df7dacc9c6a2344",
+      "linked_sha256": "80f225a500c7121df65fd2d97371bff3b6ac1ef853b4404e8445c6916341a0b6"
     },
     {
       "id": "Soldier_object_attach",
@@ -43658,20 +43658,6 @@
             "size": 1220,
             "kind": "function",
             "name": "InitMultiplayer__13CPlayerObjectFP12MPPlayerDatab",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/Soldier_object.cpp [symbol evidence]",
-        "file_record": 117,
-        "file_name": "Soldier_object.cpp",
-        "ranges": [
-          {
-            "address": "0x800acfb8",
-            "size": 3828,
-            "kind": "function",
-            "name": "UpdateAnimation__14CSoldierObjectFf",
             "evidence": "exception-index"
           }
         ]
