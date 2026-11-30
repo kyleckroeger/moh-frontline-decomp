@@ -394,6 +394,17 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   substitutes it and its constant-first canonical form loads 50.0f first. A float named local that must colour above
   an inline's '@' temps becomes a promoted struct field (`struct Scale { float y; } scale;`).
 
+- **An assignment inside an expression keeps an int local that a statement would fold into a CSE temp** (dA, deep-dive
+  run 2026-11-30, BIFunc_GetObjInfo 16 -> 0). A value used at the top and again in later cases (the ARG(2) byte offset
+  `(count - 2) << 2`) becomes an IR CSE temp; CSE temps are numbered in the order their re-use is found, so it sat
+  above a variable's late split web (filter, `@419`, created after CSE) and popped first. Named forms written as
+  statements (`off = (count - 2) * 4;`, `off = count - 2; off *= 4;`, a promoted struct field, `int off = ...`) are all
+  forward-substituted and CSE'd again (identical graph). Writing the assignment inside its first use, `ReadObject((int*)
+  ((char*)*stack - (off = (count - 2) * sizeof(int))))`, keeps `off` a user local (user band, below every '@'), with
+  the same instructions; the later reads use `(char*)*stack - off`. Same family as on3's in-expression copy. When
+  fit.py asks for a CSE temp to be numbered just above the user locals, try this before struct wrappers (promoted
+  fields are created after the late split webs and were substituted here too).
+
 ## Compiler facts from the coalescing sweep (2026-11-29, no landing of their own)
 
 - **li -> mr comes from backend value numbering, temps only** (cp; 0x508140 passes 2/3, eligibility 0x508d80). IR

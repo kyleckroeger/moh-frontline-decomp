@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1331072,
+    "matching_code_bytes": 1337296,
     "total_executable_code_bytes": 1414572,
-    "percent": 94.09715447499315,
+    "percent": 94.53714621807869,
     "categories": {
-      "reconstructed_game": 1094312,
+      "reconstructed_game": 1100536,
       "restored_library": 236760
     },
-    "matching_functions": 4957
+    "matching_functions": 4958
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -566,6 +566,7 @@
     "src/game/bsbifunc_explosion.cpp": "5deaa40daffbb1e294665c9cf1025cfd382ff0ecf488b610bdb9a76c5145af41",
     "src/game/bsbifunc_floatingbone.cpp": "6ebfc4da3b458e17bf8dbdaa06e9bcaf75feb33b7aaa72f14b4da7844719dfec",
     "src/game/bsbifunc_fog.cpp": "40116001b9cb0a079040ce45e9c4861b919e8fe77f962ffe4bf7ce16a4b907aa",
+    "src/game/bsbifunc_getobjinfo.cpp": "81f1865a812c94323132471e0e99efc55b6cd2a19f3b060de053ce145a367b7c",
     "src/game/bsbifunc_getpropbyid.cpp": "57dcf007dce4181644197a6c235dade7eeeb6de36bc8d27bf8195fecc4e64084",
     "src/game/bsbifunc_givegrenade.cpp": "761516467a3d60b8231c64b5d1a74489b45f34a12dc4c057a70557f5c1afea00",
     "src/game/bsbifunc_grenade.cpp": "7c4493f0fb1a982e9569b837d2bfc5504e90e9e0b77dbb0e1c56bd00283fe8f6",
@@ -1779,6 +1780,7 @@
     "config/GMFE69/bsbifunc_explosion.json": "9d7e5392d96dcd6620ee7a43bbe0a45c20410230b189cf93ba65dfb9186208f2",
     "config/GMFE69/bsbifunc_floatingbone.json": "4f816f5021817a4755409f663f829bef4132e3f47ee112771d5a855732c912bd",
     "config/GMFE69/bsbifunc_fog.json": "33af6e9ddf748ea1ecca380556c275dae60774dc994f2d3c2e632348a5196f32",
+    "config/GMFE69/bsbifunc_getobjinfo.json": "4ed96645d57881fcab5c7156c91c020628208f04c8792b20baa1c825eed0b970",
     "config/GMFE69/bsbifunc_getpropbyid.json": "b14f02bb4ac846ade09cad4f1a780851c2c1df8f39697db7c019e94bb426e942",
     "config/GMFE69/bsbifunc_givegrenade.json": "cb8671af1ad9780e1c867134e78c90263bba01e1c715c9318d49a01d1530372b",
     "config/GMFE69/bsbifunc_grenade.json": "0f9226f7977bd260cf70ca38b345286a321794773261c1f3b3b43b0d107bde21",
@@ -2153,7 +2155,7 @@
     "config/GMFE69/printf.json": "99130232b41dba4e0aa3f60aeb58e6020463cc30757edc204a72c608f46a890d",
     "config/GMFE69/printn3.json": "1b059db9124e39533bcc03c1a998aba35679bdfacb741be624a406fc37db7524",
     "config/GMFE69/printstr.json": "6c8e435abd4a0a942e15683b23398deea22caffd8f51111fcc53e69df75d09d7",
-    "config/GMFE69/project.json": "b4666337157e41a9d02a1076dcab2ddeadd6c6f5c3089a0e3c2709a3e779ecb7",
+    "config/GMFE69/project.json": "4f154555aaad6c4bf665f33d92075daa1a71c7d7872604724dec60b4ba46ff3a",
     "config/GMFE69/projectilebullet.json": "25e5e2ee4ef62017e0f7fb5a51e09ec10c0ea9e5688326434b4e016c4b2a2b09",
     "config/GMFE69/propdat.json": "0273b02d660a4a7864417ce18bf2258c6b9fb702dd64c5d61d0484f5e94ec462",
     "config/GMFE69/proxtrig_leafs.json": "4c6b859312c1da8b7c48c1bdfd28740823956ede838c03f5beb93fc716e65563",
@@ -43305,6 +43307,45 @@
       ],
       "object_sha256": "ca3f6fa7d50d10960e5fa5e7fdbc71c9934defe90835f47422c48b8b4c5ffc8a",
       "linked_sha256": "84632ed50ff2bb0b3ca44e3482eff7bbe2d76221fb1f809f56adace4128768cb"
+    },
+    {
+      "id": "bsbifunc_getobjinfo",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 6224,
+      "compiler_family": "GC",
+      "compiler_version": "1.3.2",
+      "compiler_flags": [
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "on",
+        "-O4,p",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-str",
+        "reuse,readonly",
+        "-use_lmw_stmw",
+        "on",
+        "-fp_contract",
+        "on"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "82f02ee2f1ceafb934757e0f1313fbc65eef3e8dbb550fc2ddd8681c49a780f4",
+      "linked_sha256": "21ce167ce15f75418814530447d71f4ee6f3342eb4955b850351a8d7f8eb805b"
     }
   ],
   "code_map": {
@@ -43367,13 +43408,6 @@
             "size": 3936,
             "kind": "function",
             "name": "BIFunc_UpdateFragCount__FPPiPv",
-            "evidence": "exception-index"
-          },
-          {
-            "address": "0x8002c258",
-            "size": 6224,
-            "kind": "function",
-            "name": "BIFunc_GetObjInfo__FPPiPv",
             "evidence": "exception-index"
           },
           {

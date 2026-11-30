@@ -1,3 +1,15 @@
+// A fragment of bsbifunc.cpp (0x8002c258): the built-in script function
+// GetObjInfo, which returns one kind of information (the first argument) about
+// the calling object or the target object (the second argument) as an int or a
+// float: the player and script objects, the target's AI filter script,
+// distances, pan/tilt/facing angles, line-of-sight, field-of-view and
+// reachability tests, team, health and trigger flags. The file name is this
+// project's; the original record is bsbifunc.cpp. The views, inlines and
+// virtual function names are inferred as in the other bsbifunc fragments.
+// The target is read through a single-use typed-read inline (ReadObject), and
+// the byte offset of the target argument is kept in a named local that cases
+// 29 and 30 reuse when they re-read the argument slot; both reproduce the
+// original's register use. The rest of the file is in other units.
 extern inline float sqrtf(float x)
 {
     const double _half = .5;
@@ -236,15 +248,14 @@ static inline CAIFilterObject* GetFilter(ISceneNode* node) {
 #define ARG(n) (*stack - (count - (n)))
 #define CheckVisionLine CAIFilterGlobal::CheckVisionLineToEnvironment
 
-// Draft workaround (not landable as is): ArgObject only steers registers; written out as
-// '*(BSObjectView**)ARG(2)' the function is 194 lines off (filter/ARG(2) offset ranks).
-static inline BSObjectView* ArgObject(int** stack, int count, int n) {
-    return *(BSObjectView**)(*stack - (count - n));
+static inline BSObjectView* ReadObject(int* p) {
+    return *(BSObjectView**)p;
 }
 
 void BIFunc_GetObjInfo(int** stack, void* object) {
     ISceneNode* self;
     CAIFilterObject* filter;
+    int targetOffset;
     BSGO_Basic* basic;
     int which;
     ISceneNode* node;
@@ -259,7 +270,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
     basic = 0;
     node = 0;
     fresult = 0.0f;
-    target = ArgObject(stack, count, 2);
+    target = ReadObject((int*)((char*)*stack - (targetOffset = (count - 2) * sizeof(int))));
     value = *(float*)ARG(3);
     self = (ISceneNode*)object;
     isFloat = false;
@@ -546,14 +557,14 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
     case 29:
         if (self)
             filter = self->GetAIDoodad()->filter;
-        (*(ISceneNode**)ARG(2))->GetPosition(targetPos);
+        (*(ISceneNode**)((char*)*stack - targetOffset))->GetPosition(targetPos);
         pos = targetPos;
         iresult = filter->m_ai->IsObjectInFieldOfView(pos, value, 50.0f, false);
         break;
     case 30:
         if (self)
             filter = self->GetAIDoodad()->filter;
-        (*(ISceneNode**)ARG(2))->GetPosition(targetPos);
+        (*(ISceneNode**)((char*)*stack - targetOffset))->GetPosition(targetPos);
         pos = targetPos;
         iresult = filter->m_ai->IsObjectReachable(pos);
         break;
