@@ -987,7 +987,8 @@
     "scene_draw.json",
     "UserInterface_bulletstats.json",
     "ShellMenu_portcheck.json",
-    "bsbifunc_getobjinfo.json"
+    "bsbifunc_getobjinfo.json",
+    "AISplinePath_generate.json"
   ],
   "progress": {
     "code_bytes": 1414572,

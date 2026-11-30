@@ -56,7 +56,12 @@ When a lane runs dry, its agent stops; the coordinator gives the next-largest pa
 Starts when phase A lanes are done. Rows 91 InitMultiplayer (form accepted D2, needs the
 player.cpp merge), 92 DrawFragCount, 93 BIFunc_MPAddPlayerHealth, 94 BIFunc_UpdateFragCount.
 Drafts first where missing (logic, check_draft.py), then matching and landing as usual. Lanes are
-set by the coordinator when phase B starts (`mA`, `mB`).
+set by the coordinator when phase B starts:
+
+| NAME | Lane | Rows |
+| --- | --- | --- |
+| mA | player.cpp | 91 InitMultiplayer: its accepted form reaches strings at +0x274 from player.cpp's shared `.rodata` base, so it lands only through a player.cpp whole-file merge (docs/Remaining.md). Plan the merge from the file map, keep every merged function exact, VERIFIED before landing. |
+| mB | MP built-ins + UI | 94 BIFunc_UpdateFragCount, 93 BIFunc_MPAddPlayerHealth (research/drafts/bsbifunc_multiplayer.cpp), 92 UserInterface::DrawFragCount (research/drafts/DrawFragCount.800bd864.cpp) |
 
 ## Stop conditions
 
@@ -66,4 +71,7 @@ paths, parks, new rules, policy questions for the maintainer.
 
 ## State
 
-- 2026-11-30: phase A started at 94.07%.
+- 2026-11-30: phase A started at 94.07%. Landed: FlagAsOccupied 6de8ed03, GetObjInfo d3d800ae, toilet.cpp merge
+  (TLT_LoadLevelContentsFile) 57437ef4 -> 94.61%+. Drafts improved: RenderSystem 854 -> 543 (841228a1), BSFileReadClass
+  209 -> 187, UpdateAnimation 16 -> 13, random/iSNDrandom 80 -> 24 (GC 1.3 + no-op pair, a question). Rows 6, 18, 27,
+  30, 32, 45, 67, 89, 90 no gain. Phase B started while dA2 (UpdateAnimation) and dE2 (CVector3 copy + row 47) run.

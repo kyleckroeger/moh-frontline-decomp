@@ -120,6 +120,14 @@
       "action": "0x8b",
       "compiled": "066c",
       "original": "2500"
+    },
+    {
+      "unit": "AISplinePath_generate",
+      "function": "GenerateTestSplinePath__13CAISplinePathFRC20CAISplinePathManagerUlPC19_aifilter_simple_v3b",
+      "offset": "0x16",
+      "action": "0x8b",
+      "compiled": "066c",
+      "original": "2500"
     }
   ]
 }

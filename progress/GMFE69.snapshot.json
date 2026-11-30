@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1338356,
+    "matching_code_bytes": 1341300,
     "total_executable_code_bytes": 1414572,
-    "percent": 94.61208054450393,
+    "percent": 94.8202000322359,
     "categories": {
-      "reconstructed_game": 1101596,
+      "reconstructed_game": 1104540,
       "restored_library": 236760
     },
-    "matching_functions": 4959
+    "matching_functions": 4960
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -390,6 +390,7 @@
     "src/game/AISplinePath_ctor.cpp": "9197d89e945988e9d542e242021cbb5de91216598ef0b1a5443173340d65f504",
     "src/game/AISplinePath_dtor.cpp": "0c6b3021d20049aa523f238f211f279cc1afd3918507fc6a0a5b76ba2986a0c6",
     "src/game/AISplinePath_finalpoint.cpp": "f3b060432e0cdac9ca09cd9fd97d25a23f12bf4a480c8d4afffa1b2e44b822d4",
+    "src/game/AISplinePath_generate.cpp": "8e5de58dc59fb5402f999b93af1b31a38e47005d8cc7f2d0250783cc0123f095",
     "src/game/AISplinePath_prepare.cpp": "eaa3f07886e1ec1ae8ca1712754a07901a11f3abf3710a764f0f6dc7ad0bdd03",
     "src/game/AISplinePath_segment.cpp": "71d4a71074b9c016f8677459f9b1a9eee0ee77dd5a101737460cd36c72fc8c17",
     "src/game/AISplinePath_traversal_ctor.cpp": "1bea30b7390eb51ee337eeb9e944c1afc97abce9a6476cb35650c09b285460d7",
@@ -1502,6 +1503,7 @@
     "config/GMFE69/AISplinePath_ctor.json": "ce2faed8dc2ac384c264c650ee22da611208d2287174844c43bbab18307bfc96",
     "config/GMFE69/AISplinePath_dtor.json": "ca8a7602d790168f6db0ec8bda87e7df865a8188eaa32138939dd26f9afe87ee",
     "config/GMFE69/AISplinePath_finalpoint.json": "83c8649784bee3ddbaa41b3903b71ce770fc8177cbfd12c9ffe4126560ad55a9",
+    "config/GMFE69/AISplinePath_generate.json": "69429182d58668b33663ed61084cfd1e6f3836b8638d486901e1313c61e8ef6d",
     "config/GMFE69/AISplinePath_prepare.json": "4778c31df15bbf9601c2e6d5aabe922677ddf5833c82d72163e2a715c5490929",
     "config/GMFE69/AISplinePath_segment.json": "11731781a4a093aef7290752e49eb49f51656e77c9f2681a067ae814b19c37b7",
     "config/GMFE69/AISplinePath_traversal_ctor.json": "546fd718c40f083da366cbe2448b0c90bcff3171998381ed5002ce8b34399d9a",
@@ -1948,7 +1950,7 @@
     "config/GMFE69/exit.json": "3b07cadf08ece16c20653f652a53f18b61ca67f91a03125fec625b819e229da3",
     "config/GMFE69/explosion_dtor.json": "98b23b9bf5b26fd9bd989942580571c26d2fdf351acc77074495ecf6061ec251",
     "config/GMFE69/explosion_obstruct.json": "f5184fedef479e6bdbe2297c49a50ba5f39dccbd0608e4f1ab52996fb2fa3864",
-    "config/GMFE69/extab_patches.json": "812a2c547815ccf9362dbe3aceece25fb0a3cb099a497d1cb748fe0d84b597b5",
+    "config/GMFE69/extab_patches.json": "dea77bdc0442eed26d1c1d3656b064b595187cd62ced960bed912f2f89860949",
     "config/GMFE69/fader.json": "20b18e64d58e8ab0cfa30a2d843f17269b21aed04ff18cee691873c81d9c5fd0",
     "config/GMFE69/fiber.json": "13a3ba1638acd978116d3e34dac551b11ee02c0b5e5d030ecda7202450788e99",
     "config/GMFE69/file_io.json": "18806d70257141c6be85e210ecc9cf7d248e740af95caccff17e02f127f6becd",
@@ -2152,7 +2154,7 @@
     "config/GMFE69/printf.json": "99130232b41dba4e0aa3f60aeb58e6020463cc30757edc204a72c608f46a890d",
     "config/GMFE69/printn3.json": "1b059db9124e39533bcc03c1a998aba35679bdfacb741be624a406fc37db7524",
     "config/GMFE69/printstr.json": "6c8e435abd4a0a942e15683b23398deea22caffd8f51111fcc53e69df75d09d7",
-    "config/GMFE69/project.json": "2382a516874526d194d43797e2cb5821589fd6b0686c0d468cfedee852b44ab9",
+    "config/GMFE69/project.json": "3cef859aef19a9c7830bbc09be058f9762d057b516625929f40dc64ddcfd12d5",
     "config/GMFE69/projectilebullet.json": "25e5e2ee4ef62017e0f7fb5a51e09ec10c0ea9e5688326434b4e016c4b2a2b09",
     "config/GMFE69/propdat.json": "0273b02d660a4a7864417ce18bf2258c6b9fb702dd64c5d61d0484f5e94ec462",
     "config/GMFE69/proxtrig_leafs.json": "4c6b859312c1da8b7c48c1bdfd28740823956ede838c03f5beb93fc716e65563",
@@ -43225,6 +43227,55 @@
       "discarded_functions": [],
       "object_sha256": "82f02ee2f1ceafb934757e0f1313fbc65eef3e8dbb550fc2ddd8681c49a780f4",
       "linked_sha256": "21ce167ce15f75418814530447d71f4ee6f3342eb4955b850351a8d7f8eb805b"
+    },
+    {
+      "id": "AISplinePath_generate",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 2944,
+      "compiler_family": "GC",
+      "compiler_version": "1.3.2",
+      "compiler_flags": [
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "on",
+        "-O4,p",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-str",
+        "reuse,readonly",
+        "-use_lmw_stmw",
+        "on",
+        "-fp_contract",
+        "on"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "68235d70017fc8f0d33ece0259e311318228989ceea3ce3e8040295a2619b755",
+      "extab_patches": [
+        {
+          "unit": "AISplinePath_generate",
+          "function": "GenerateTestSplinePath__13CAISplinePathFRC20CAISplinePathManagerUlPC19_aifilter_simple_v3b",
+          "offset": "0x16",
+          "action": "0x8b",
+          "compiled": "066c",
+          "original": "2500"
+        }
+      ],
+      "linked_sha256": "936d6a325c9a09f57b1cf8652d3c7b4da8a4f1c33328e0f22dceb0eb1678fa29"
     }
   ],
   "code_map": {
@@ -43315,20 +43366,6 @@
             "size": 1640,
             "kind": "function",
             "name": "CreateDumpObject__FRC8CVector3RC11CQuaternionii",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/AISplinePath.cpp [symbol evidence]",
-        "file_record": 28,
-        "file_name": "AISplinePath.cpp",
-        "ranges": [
-          {
-            "address": "0x80050af4",
-            "size": 2944,
-            "kind": "function",
-            "name": "GenerateTestSplinePath__13CAISplinePathFRC20CAISplinePathManagerUlPC19_aifilter_simple_v3b",
             "evidence": "exception-index"
           }
         ]

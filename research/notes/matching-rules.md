@@ -469,3 +469,14 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   scratch/loop7/dB2/gencnt.py (+ gc.sh) prints the count at every statement boundary. When the
   original's block ends earlier/later inside a long loop body, the source needs more/fewer generated
   pcodes before that point (e.g. a `short` return type adds an extsh per call that is later removed).
+- **A reference local to an array element can drop a long-lived CSE address under K** (dE2,
+  GenerateTestSplinePath, 2026-11-30). `CAISplinePathSegment& end = m_segments[last]; end.Set(..., tangents[last],
+  points[last])` left the CSE'd &tangents[last] at degree 28 at its sweep-1 visit, so it was pushed with the
+  short temps and coloured r9 after the segment loop's IVs; `m_segments[last].Set(...)` gives it degree 29, a
+  second-sweep push, and r3 as the original (IVs r6-r8 follow). Likewise a `float* g = &gamma[last]` pointer
+  made gamma[last]'s address a separate late-coloured web; indexing gamma[last] twice let it CSE as the original.
+  When a value live across a whole loop is coloured after the loop's IVs, look for a reference/pointer local
+  that changes its degree.
+- **Statement order of independent vector updates sets FPR colours, not just the schedule** (dE2): finishing b
+  (`b.Sub; b *= 3; t.Scale; t += d1; b -= t`) before a (`a.Sub; a *= 2; a += d0; a += d1`) matched the
+  original; swapping only `b -= t` and `a += d1` fixed the instruction order but moved every colour.

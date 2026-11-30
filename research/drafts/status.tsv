@@ -50,7 +50,6 @@ consistent	0.980	1.000	20	408	SNDMIXI_volramp__FP11SNDMIXVOICE	True	0	0	research
 consistent	0.979	1.000	102	2308	TestCollision__7CVolBoxCFRC11CVolCapsuleR10CCollisionb	True	0	0	research/drafts/TestCollision.800c290c.cpp	m1_opening@d7c30d57
 consistent	1.000	1.000	13	1472	TestCollision__7CVolBoxCFRC10CVolSphereR10CCollisionb	True	0	0	research/drafts/TestCollision.800c3210.cpp	m1_opening@08c62e29
 consistent	1.000	1.000	4	1492	Link__8CPartBinFP7CDmaTagR10CDmaPacket	True	0	0	research/drafts/CPartBin_Link.800f5930.cpp	m1_opening@0386b79f
-consistent	0.986	1.000	211	2944	GenerateTestSplinePath__13CAISplinePathFRC20CAISplinePathManagerUlPC19_aifilter_simple_v3b	True	0	0	research/drafts/GenerateTestSplinePath.80050af4.cpp	m1_opening@caaa6288
 consistent	0.866	0.975	None	1128	__sinit_compartment_cpp	True	0	0	research/drafts/compartment_init.cpp	route_menu@38caa3f4
 differs	0.752	0.967	854	4532	RenderSystem__15CParticleSystemFR10CDmaPacket	True	0	7	research/drafts/particlesystem_render.cpp	m1_opening_gx@1c514b2e
 consistent	0.894	0.923	256	1032	BIFunc_MPAddPlayerHealth__FPPiPv	True	0	0	research/drafts/bsbifunc_multiplayer.cpp	
