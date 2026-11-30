@@ -1,0 +1,69 @@
+# Deep-dive agents (2026-11-30)
+
+The maintainer's plan for this session (2026-11-30, unattended): go through every option of the
+2026-11-29 report: (1) deep dives on the six biggest parked rows, (2) the addi-0 lead on
+random/iSNDrandom, (3) a fresh look at the six `decision` rows, then (4) multiplayer, which the
+maintainer unlocked FOR THIS SESSION ONLY, once 1-3 are done. Coordinator launches each agent with:
+
+> Read research/plans/deep-agents.md and follow it as agent NAME on lane LANE.
+
+**Everything in research/plans/matching-agents.md applies** (brief, claims, shared-checkout
+protocol, memory rules, landing steps, stop conditions, never deciding policy), with these changes:
+
+- Run directory `scratch/loop7/`: your directory `scratch/loop7/NAME/`, `scratch/loop7/CLAIMS.txt`,
+  `scratch/loop7/TRICKS.md`. Also read `scratch/loop6/TRICKS.md`, `scratch/loop5/TRICKS.md`,
+  `scratch/loop4/TRICKS.md`, and grep `scratch/loop{4,5,6}/*/notes.md` for your functions: every
+  row has earlier attempts and a best draft there. Start from the best-scoring draft, and don't
+  repeat what is recorded as tried.
+- Commit log lines use `[match NAME]`.
+- Read `research/notes/matching-rules.md` in full and `research/tools/alloc/README.md`. The exact
+  allocator / scheduler / simplify tools (sched.py, ssim.py, post.py, sim2.py, fit.py, fitF*.py,
+  simadd.py, regfit.py, rt.py, nmap.py) are the lever: find WHAT the original's numbering or
+  ordering must be first, then search for a source form that gives it.
+- Lever list to try on every row (2026-11-29 rules): copy coalescing (temps vs named locals),
+  degree at visit vs K, inline-local numbering above `@` temps, reverse declaration order of user
+  locals, promoted struct-field wrappers (`struct { T* p; } r;`, accepted), returning inlines for a
+  fresh vreg, LICM hoist order, strength-reduction IV order and `(int)(i * 3)` casts (accepted),
+  post-RA reschedule via a dead instruction, compiler_version 1.3 when the original has
+  `addi rX,rY,0`.
+- Time box: the big rows get up to ~2.5 hours each when the score keeps moving; park after a full
+  hour with no improvement.
+
+## Lanes (phase A)
+
+| NAME | Lane | Rows (queue `n`) |
+| --- | --- | --- |
+| dA | big register | 20 BIFunc_GetObjInfo (6,224), then 19 CSoldierObject::UpdateAnimation (3,828) |
+| dB | particles | 86 CParticleSystem::RenderSystem (4,532; lead: split into inlines; Ghidra drops the GX FIFO writes, read the disassembly), then 27 UpdateBoundingBox (2,948) |
+| dC | collision + BS | 32 CCDBVolBox::TestCollision(CTriangle) (3,856; lead: the IR dead-code pass), then 85 BSFileReadClass (3,768, best 209) |
+| dD | addi-0 + decision rows | 62/63 random / iSNDrandom (find a shape that makes the zero a backend IV start: strength-reduced loops, pointer IVs; try GC 1.3), then the decision rows 33, 67, 88, 89, 90, 47 (below) |
+
+### Decision rows (dD)
+
+Declined forms stay declined (docs/Remaining.md "Declined"): never land one. For each of 33
+FlagAsOccupied, 67 DrawTextCentered, 88 TLT_LoadLevelContentsFile, 89 BIFunc_PlayerScreenFlash,
+90 DoTargetCheck: spend up to ~45 min looking for an ACCEPTABLE form that gives the same code
+(the 11-29 levers did not exist when they were parked). Land it if found. If not, write in your
+notes a short case for the maintainer: what the declined form is, why nothing else works, bytes
+gained. Row 47 GenerateTestSplinePath (2,944, draft unfinished) is now allowed: finish the draft
+(logic first, check_draft.py), then match it.
+
+When a lane runs dry, its agent stops; the coordinator gives the next-largest parked rows
+(`sort -t$'\t' -k4 -rn` on `parked` rows of matching_queue.tsv) to a fresh agent.
+
+## Phase B: multiplayer (this session only)
+
+Starts when phase A lanes are done. Rows 91 InitMultiplayer (form accepted D2, needs the
+player.cpp merge), 92 DrawFragCount, 93 BIFunc_MPAddPlayerHealth, 94 BIFunc_UpdateFragCount.
+Drafts first where missing (logic, check_draft.py), then matching and landing as usual. Lanes are
+set by the coordinator when phase B starts (`mA`, `mB`).
+
+## Stop conditions
+
+As matching-agents.md (about 3 hours, 6 landings, or an hour with no landing and no improved
+draft). Final message lists: landings (hash, bytes), per-row score before -> after, best WIP
+paths, parks, new rules, policy questions for the maintainer.
+
+## State
+
+- 2026-11-30: phase A started at 94.07%.
