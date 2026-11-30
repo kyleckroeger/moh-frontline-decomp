@@ -183,3 +183,4 @@ about together, once, near the end; not one at a time.
   Drafts improved: RenderSystem 854 -> 543 (841228a1, pre-RA 100-pcode block split rule), BSFileReadClass 209 -> 187,
   random/iSNDrandom 80 -> 24 (GC 1.3 + no-op pair). No gain: rows 6, 18, 27, 30, 31, 32, 45, 67, 89, 90, 92; 91 blocked.
   Maintainer questions: research/plans/deep-agents.md "Questions for the maintainer".
+- Next session: research/plans/last-five.md (tiers A/B/C, multiplayer unlocked from 2026-11-30).

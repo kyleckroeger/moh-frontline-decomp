@@ -43,7 +43,7 @@ Verified: **1,350,096 / 1,414,572 code bytes (95.44%)**. Left: about 64.3 KB in 
 | 2 | System | 2.0 KB | `debug_prof.cpp`, `aramalloc.cpp` |
 | 2 | Shell and HUD | 0.9 KB | `ShellMenu.cpp` |
 | 2 | Video | 0.6 KB | `swvideodisplaylist.cpp` |
-| 3 | Multiplayer (by name) | 3.4 KB | `DrawFragCount`, `InitMultiplayer` |
+| 2 | Multiplayer (by name, unlocked 2026-11-30) | 3.4 KB | `DrawFragCount`, `InitMultiplayer` |
 
 Priority 1 is 38.9 KB and would take the project to 98.2% at most.
 
