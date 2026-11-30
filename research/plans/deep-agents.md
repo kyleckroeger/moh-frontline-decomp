@@ -75,3 +75,28 @@ paths, parks, new rules, policy questions for the maintainer.
   (TLT_LoadLevelContentsFile) 57437ef4 -> 94.61%+. Drafts improved: RenderSystem 854 -> 543 (841228a1), BSFileReadClass
   209 -> 187, UpdateAnimation 16 -> 13, random/iSNDrandom 80 -> 24 (GC 1.3 + no-op pair, a question). Rows 6, 18, 27,
   30, 32, 45, 67, 89, 90 no gain. Phase B started while dA2 (UpdateAnimation) and dE2 (CVector3 copy + row 47) run.
+- 2026-11-30 RUN END: deep-dive run (research/plans/deep-agents.md, 13 agents, run state scratch/loop7/): 94.07% ->
+  95.44% (1,350,096). Landed 8 functions, 23,744 B: GetObjInfo 6,224 (d3d800ae), UpdateFragCount 3,936 +
+  MPAddPlayerHealth 1,032 (e25c5a9d, multiplayer, unlocked this session only), UpdateAnimation 3,828 (06b39691),
+  GenerateTestSplinePath 2,944 (ed9d6c30), TLT_LoadLevelContentsFile 1,060 via the toilet.cpp whole-file merge (57437ef4),
+  FlagAsOccupied 480 (6de8ed03). Shared CVector3 operator= now the original whole-union copy (8cbfddd1, image identical).
+  Drafts improved: RenderSystem 854 -> 543 (841228a1, pre-RA 100-pcode block split rule), BSFileReadClass 209 -> 187,
+  random/iSNDrandom 80 -> 24 (GC 1.3 + no-op pair). No gain: rows 6, 18, 27, 30, 31, 32, 45, 67, 89, 90, 92; 91 blocked.
+  Maintainer questions: research/plans/deep-agents.md "Questions".
+
+## Questions for the maintainer (2026-11-30 run)
+
+1. random/iSNDrandom: accept the no-op pair `sum = a + 1; sum -= 1;` (reproduces the original's `addi rX,rY,0`
+   under GC 1.3)? Rows still 23/24 off either way.
+2. toilet.cpp merge (landed 57437ef4) uses a linker-stripped gap function `TLT_GetLevelFileName` holding TLT_Init's own
+   sprintf, to place "data/%d/%d_%d/%s"; confirm it is the accepted gap-function form (not the declined dead branch).
+3. Assignment inside an expression into a named local the function reuses (landed: GetObjInfo `(targetOffset = ...)`,
+   UpdateAnimation `(fx = front.x)`)? Revert d3d800ae / 06b39691 if declined.
+4. UpdateAnimation's `UpCross` helper (Cross written out with a named `rx`) in place of the header's "original" Cross
+   (landed 06b39691); and should its free `operator*(float, const CVector3&)` / `SetNegative` move to the header?
+5. player.cpp (InitMultiplayer): is a `#pragma inline_max_size(n)` acceptable like dont_inline/auto_inline (best still
+   140 off)? Does the `GelziabarStone : dwi::IVisitor<ISceneNode>` RTTI-name stub count as a stripped class attested
+   by the original?
+6. Still declined, cases unchanged: DrawTextCentered (second inline body), PlayerScreenFlash (by-value operator=),
+   DoTargetCheck (identity Copy()). Re-rule any?
+7. Minor: BSFileReadClass's final loop as an inline helper (interim draft form only).

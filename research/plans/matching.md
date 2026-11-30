@@ -175,3 +175,11 @@ about together, once, near the end; not one at a time.
   Maintainer 2026-11-29: placement-new form declined (row 76 parked); struct-field wrappers, the `(int)(i * 3)` cast
   and `Differs()` accepted (docs/Remaining.md).
   Most remaining parked rows were swept with every new rule at least twice. Next: see the options in the 2026-11-29 report (gap-row review, merges, multiplayer last).
+- 2026-11-30 RUN END: deep-dive run (research/plans/deep-agents.md, 13 agents, run state scratch/loop7/): 94.07% ->
+  95.44% (1,350,096). Landed 8 functions, 23,744 B: GetObjInfo 6,224 (d3d800ae), UpdateFragCount 3,936 +
+  MPAddPlayerHealth 1,032 (e25c5a9d, multiplayer, unlocked this session only), UpdateAnimation 3,828 (06b39691),
+  GenerateTestSplinePath 2,944 (ed9d6c30), TLT_LoadLevelContentsFile 1,060 via the toilet.cpp whole-file merge (57437ef4),
+  FlagAsOccupied 480 (6de8ed03). Shared CVector3 operator= now the original whole-union copy (8cbfddd1, image identical).
+  Drafts improved: RenderSystem 854 -> 543 (841228a1, pre-RA 100-pcode block split rule), BSFileReadClass 209 -> 187,
+  random/iSNDrandom 80 -> 24 (GC 1.3 + no-op pair). No gain: rows 6, 18, 27, 30, 31, 32, 45, 67, 89, 90, 92; 91 blocked.
+  Maintainer questions: research/plans/deep-agents.md "Questions for the maintainer".
