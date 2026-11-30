@@ -204,6 +204,22 @@ spellings in the neighbouring fragment break functions that are already exact th
 its strings at +0x274 from player.cpp's shared `.rodata` base, and its draft got there only
 with a scoring-harness padding array. It waits for a player.cpp merge (multiplayer, last).
 
+**Accepted by the maintainer (2026-11-30, "go with your suggestions", deep-dive run questions):**
+- The no-op pair `sum = a + 1; sum -= 1;` where it reproduces an `addi rX,rY,0` the original has (GC 1.3 units:
+  random, iSNDrandom). It adds no storage and no instruction the original lacks.
+- toilet.cpp's linker-stripped gap function `TLT_GetLevelFileName` (TLT_Init's own sprintf), as the 2026-11-13 gap form.
+- Assignment inside an expression into a named local the function really reuses (GetObjInfo `(targetOffset = ...)`,
+  UpdateAnimation `(fx = front.x)`); distinct from the declined chained copies.
+- A written-out cross product helper with a named local (UpdateAnimation's `UpCross`) in place of the header's Cross,
+  and moving that unit's free `operator*(float, const CVector3&)` / `SetNegative` into include/game/CVector3.h after a
+  header trial over every user.
+- `#pragma inline_max_size(n)` / `inline_max_total_size`, as the accepted dont_inline/auto_inline pragmas.
+- The `GelziabarStone : dwi::IVisitor<ISceneNode>` stub in player.cpp, attested only by its RTTI name strings, as a
+  linker-stripped stub for a class the original attests.
+- As an interim draft form only (not landable until proven): BSFileReadClass's final loop in an inline helper.
+- Kept declined: DrawTextCentered's second inline body, PlayerScreenFlash's by-value operator=, DoTargetCheck's
+  identity Copy().
+
 **Declined:**
 - Devices that add storage, slots or code only to steer registers: one-element
   local arrays, padding arrays, chained `x(copy = y)` assignments, `(int)(filter=0)` and

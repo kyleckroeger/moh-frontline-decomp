@@ -84,7 +84,7 @@ paths, parks, new rules, policy questions for the maintainer.
   random/iSNDrandom 80 -> 24 (GC 1.3 + no-op pair). No gain: rows 6, 18, 27, 30, 31, 32, 45, 67, 89, 90, 92; 91 blocked.
   Maintainer questions: research/plans/deep-agents.md "Questions".
 
-## Questions for the maintainer (2026-11-30 run)
+## Questions for the maintainer (2026-11-30 run) - ANSWERED 2026-11-30: "go with your suggestions", see docs/Remaining.md
 
 1. random/iSNDrandom: accept the no-op pair `sum = a + 1; sum -= 1;` (reproduces the original's `addi rX,rY,0`
    under GC 1.3)? Rows still 23/24 off either way.
