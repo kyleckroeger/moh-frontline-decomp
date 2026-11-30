@@ -450,3 +450,11 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   does the same. A single assignment, an assignment inside an expression or a copy-out is substituted.
 - **The post-RA reschedule check finds only what it covers** (rs): research/tools/alloc/rt.py over all 61 drafts
   found Scroll's case only; it cannot see blocks whose order already matches.
+- **Local label numbers give the emission order, and a literal that sits between two functions' literals came
+  from a function emitted between them** (dE, toilet.cpp): MWCC numbers `@N` objects (string literals,
+  extab/extabindex records) as each function is code-generated, a function's literals just before its extab
+  record, so the original's label numbers read off the ELF show which function first used a pooled literal.
+  toilet.cpp's `"data/%d/%d_%d/%s"` (@512) follows TLT_LoadFromRepository's records (@504/@505) and comes
+  long before TLT_LoadLevelContentsFile's (@651..@656), while its only kept user is TLT_Init (emitted last):
+  a stripped helper (accepted gap function) emitted between the two placed it; TLT_Init inlines it. Even a
+  local's stack slot order (LLC's name/path pair) followed once the literal was right.

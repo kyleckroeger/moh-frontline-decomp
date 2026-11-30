@@ -37,11 +37,16 @@
   ],
   "strip_unused": true,
   "source_root": "src/game",
+  "linker_stripped": {
+    "functions": [
+      "TLT_GetLevelFileName__FPciiPCc"
+    ]
+  },
   "sections": [
     {
       "name": ".text",
-      "address": "0x8001de64",
-      "size": 556,
+      "address": "0x8001cca8",
+      "size": 5096,
       "type": 1
     },
     {
@@ -52,25 +57,43 @@
     },
     {
       "name": "extab",
-      "address": "0x800098d4",
-      "size": 16,
+      "address": "0x8000985c",
+      "size": 136,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 24
+      "linked_size": 152
     },
     {
       "name": "extabindex",
-      "address": "0x80010334",
-      "size": 24,
+      "address": "0x80010280",
+      "size": 204,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 36
+      "linked_size": 228
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8016e598",
+      "size": 646,
+      "type": 1
     },
     {
       "name": ".bss",
       "address": "0x80197458",
       "size": 24,
       "type": 8
+    },
+    {
+      "name": ".sdata",
+      "address": "0x8034d9e0",
+      "size": 16,
+      "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x8034f610",
+      "size": 7,
+      "type": 1
     }
   ],
   "functions": [
@@ -81,6 +104,108 @@
       "binding": 0
     },
     {
+      "name": "TLT_LoadFromRepository__FPCcPiPb",
+      "address": "0x8001cca8",
+      "size": 572,
+      "binding": 1
+    },
+    {
+      "name": "TLT_LoadLevelContentsFile__Fii",
+      "address": "0x8001cee4",
+      "size": 1060,
+      "binding": 1
+    },
+    {
+      "name": "TLT_LoadFileNormal__FPCcPii",
+      "address": "0x8001d308",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "TLT_InitResourceType__FPFP24LevelFileContentsStruct__v13TLTResourceID",
+      "address": "0x8001d394",
+      "size": 272,
+      "binding": 1
+    },
+    {
+      "name": "GetCompartmentSizeFromIndex__Fi",
+      "address": "0x8001d4a4",
+      "size": 464,
+      "binding": 1
+    },
+    {
+      "name": "GetCompartmentCPTNameFromIndex__FiPci",
+      "address": "0x8001d674",
+      "size": 216,
+      "binding": 1
+    },
+    {
+      "name": "GetCompartmentCDBNameFromIndex__FiPci",
+      "address": "0x8001d74c",
+      "size": 212,
+      "binding": 1
+    },
+    {
+      "name": "TLT_CloseFile__FPv",
+      "address": "0x8001d820",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "TLT_FindNextResourceByTypeAndVal__F13TLTResourceIDiiP24LevelFileContentsStruct_",
+      "address": "0x8001d878",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_",
+      "address": "0x8001d910",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "TLT_UnLoadShellBriefingLogBigFile__Fv",
+      "address": "0x8001d978",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "TLT_LoadShellBriefingLogBigFile__Fii",
+      "address": "0x8001d9b0",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "TLT_LoadFileFromShellBriefingLogBigFile__FPCcPi",
+      "address": "0x8001da40",
+      "size": 208,
+      "binding": 1
+    },
+    {
+      "name": "TLT_LoadFileFromSlidesBigFile__FPCcPi",
+      "address": "0x8001db10",
+      "size": 212,
+      "binding": 1
+    },
+    {
+      "name": "TLT_LoadFileFromShellBigFile__FPCcPi",
+      "address": "0x8001dbe4",
+      "size": 208,
+      "binding": 1
+    },
+    {
+      "name": "TLT_LoadFileFromLevelBigFile__FPCcPi",
+      "address": "0x8001dcb4",
+      "size": 308,
+      "binding": 1
+    },
+    {
+      "name": "TLT_Shutdown__Fv",
+      "address": "0x8001dde8",
+      "size": 124,
+      "binding": 1
+    },
+    {
       "name": "TLT_Init__Fii",
       "address": "0x8001de64",
       "size": 488,
@@ -89,70 +214,59 @@
   ],
   "externals": {
     "BIG_count": "0x8014aa10",
+    "BIG_locate": "0x8014a9a8",
+    "BIG_locateentryz": "0x8014a510",
     "DWI_allocalign__FPCciii": "0x8001c8ec",
+    "DebugMsg__FPCce": "0x80018c88",
     "FILESYS_addbigsync": "0x8014a1e0",
     "FILESYS_delbigsync": "0x8014a260",
     "FILE_loadbigheader": "0x8014e2ec",
+    "FILE_loadsize": "0x8014e0ec",
     "FILE_loadz": "0x8014dfc0",
     "FILE_sizez": "0x8014dea8",
     "MEM_free": "0x8014f83c",
-    "TLT_LoadLevelContentsFile__Fii": "0x8001cee4",
     "__dl__FPv": "0x8001ca2c",
     "__dt__Q23dwi15hash_map<Pc,Pc>Fv": "0x8001e090",
     "__register_global_object": "0x801381bc",
     "g_CompartmentBigFile": "0x8034e764",
     "g_LevelBigFileSize": "0x8034e758",
+    "g_ShellBriefingLogBigFileSize": "0x8034e75c",
     "g_pCompartmentBigFileHeader": "0x8034e760",
     "g_pLevelBigFile": "0x8034e750",
+    "g_pLevelFileContentsArray": "0x8034e768",
+    "g_pLevelFileContentsEndMarker": "0x8034e770",
+    "g_pNumLevelFileContents": "0x8034e76c",
+    "g_pShellBriefingLogBigFile": "0x8034e754",
     "sprintf": "0x8013dab4",
     "strchr": "0x8013fe64",
-    "szTLT_CompartmentBigFileName": "0x8034d9e8",
-    "szTLT_LevelBigFileName": "0x8034d9e4"
+    "strcpy": "0x80140040"
   },
   "undefined_in_discarded_code": [],
-  "discarded_functions": [],
+  "discarded_functions": [
+    "TLT_GetLevelFileName__FPciiPCc"
+  ],
   "upstream": {},
   "local_externals": [
     "g_CompartmentBigFile",
     "g_pCompartmentBigFileHeader",
-    "szTLT_CompartmentBigFileName",
-    "szTLT_LevelBigFileName"
+    "g_pLevelFileContentsArray",
+    "g_pLevelFileContentsEndMarker",
+    "g_pNumLevelFileContents"
   ],
   "discarded_local_functions": [],
   "sda_externals": [
     "g_CompartmentBigFile",
     "g_LevelBigFileSize",
+    "g_ShellBriefingLogBigFileSize",
     "g_pCompartmentBigFileHeader",
     "g_pLevelBigFile",
-    "szTLT_CompartmentBigFileName",
-    "szTLT_LevelBigFileName"
+    "g_pLevelFileContentsArray",
+    "g_pLevelFileContentsEndMarker",
+    "g_pNumLevelFileContents",
+    "g_pShellBriefingLogBigFile"
   ],
   "original_file": "toilet.cpp",
   "original_file_index": 367,
-  "pooled_sections": [
-    ".rodata",
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".rodata",
-      "offset": 0,
-      "size": 108,
-      "address": "0x8016e598"
-    },
-    {
-      "section": ".rodata",
-      "offset": 108,
-      "size": 17,
-      "address": "0x8016e6a4"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 3,
-      "address": "0x8034f614"
-    }
-  ],
   "weak_duplicates": [
     "__dt__Q23dwi15hash_map<Pc,Pc>Fv"
   ]

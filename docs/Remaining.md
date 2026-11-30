@@ -30,7 +30,7 @@ declaration per class. It sets the overall order; these priorities apply within 
 ## What is left
 
 <!-- sync_docs:status -->
-Verified: **1,337,296 / 1,414,572 code bytes (94.54%)**. Left: about 77.1 KB in 51 functions across 35 source files.
+Verified: **1,338,356 / 1,414,572 code bytes (94.61%)**. Left: about 76.0 KB in 50 functions across 34 source files.
 
 | Priority | Area | Left | Main files |
 | ---: | --- | ---: | --- |
@@ -40,16 +40,16 @@ Verified: **1,337,296 / 1,414,572 code bytes (94.54%)**. Left: about 77.1 KB in 
 | 1 | Scripting and level objects | 8.8 KB | `bsfile.cpp`, `objcreate.cpp`, `bsbifunc.cpp` |
 | 2 | Rendering | 12.3 KB | `particlesystem.cpp`, `compartment.cpp`, `scene.cpp`, `staticmesh.cpp`, `font.cpp` |
 | 2 | Audio | 6.2 KB | `path.c`, `salloc.c`, `smixer.c` |
-| 2 | System | 3.1 KB | `toilet.cpp`, `debug_prof.cpp`, `aramalloc.cpp` |
+| 2 | System | 2.0 KB | `debug_prof.cpp`, `aramalloc.cpp` |
 | 2 | Shell and HUD | 0.9 KB | `ShellMenu.cpp` |
 | 2 | Video | 0.6 KB | `swvideodisplaylist.cpp` |
 | 3 | Multiplayer (by name) | 8.4 KB | `BIFunc_UpdateFragCount`, `DrawFragCount`, `InitMultiplayer`, `BIFunc_MPAddPlayerHealth` |
 
 Priority 1 is 45.6 KB and would take the project to 97.8% at most.
 
-Partial-source sweep: 1 code-exact, not yet linked (1.2 KB), 49 consistent (71.4 KB), 1 flagged as differing (4.5 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
+Partial-source sweep: 1 code-exact, not yet linked (1.2 KB), 48 consistent (70.3 KB), 1 flagged as differing (4.5 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
 
-Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 49 of the 57 drafts proven in play (`docs/Dolphin.md`).
+Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 48 of the 56 drafts proven in play (`docs/Dolphin.md`).
 <!-- /sync_docs:status -->
 
 All of it is game and engine C/C++, and most of those files are already partly
@@ -213,7 +213,7 @@ with a scoring-harness padding array. It waits for a player.cpp merge (multiplay
 - Invented dead functions with made-up logic to hold orphan strings.
 - Identity wrappers such as `RetV`: useful for discovery, never landed.
 - Using the block header outside the files listed above.
-- Dead branches with logic inside a real function to place a string (TLT_LoadLevelContentsFile).
+- Dead branches with logic inside a real function to place a string (TLT_LoadLevelContentsFile, which landed 2026-11-30 without one: a stripped gap function places the string).
 - Hand-written vtable stores after placement new.
 - Different bodies for the same inline in different fragments (DrawTextCentered, FlagAsOccupied).
 - An identity `Copy()` to keep dead stack copies (DoTargetCheck), and a by-value `operator=`
