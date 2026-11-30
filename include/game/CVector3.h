@@ -59,8 +59,12 @@ public:
     // like an implicit one. A cast copy through CVector3Pair (the earlier form) or no copy constructor at all
     // each break a different group of matched units (research/notes/cvector3-header-variants.md).
     CVector3(const CVector3& other) : CVector3Base(other) {}                     // original
+    // operator= copies the whole union as one object, as the original's __as__ does
+    // (`d = other.d`: lfd, lfd, stfd, stfd where nothing else is scheduled between). The
+    // earlier pair cast (`*(CVector3Pair*)this = ...`) gave lfd/stfd/lfd/stfd heap-to-heap
+    // (GenerateTestSplinePath); every unit on this header compiles the same code either way.
     CVector3& operator=(const CVector3& other) {
-        *(CVector3Pair*)this = *(const CVector3Pair*)&other;
+        *(CVector3Data*)this = *(const CVector3Data*)&other;
         return *this;
     }
 

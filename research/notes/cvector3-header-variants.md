@@ -118,3 +118,23 @@ matrix_ps by hand with its `v.d.v` arguments rewritten to `&v.x`; their config g
 assignment forms above. All 210 units that include the header verify with one_unit.py; the
 refreshed table is research/layout/header_moves/CVector3.tsv (of the 111 units still on their
 own view: 77 lost, 33 don't compile, mostly own method sets or spellings).
+
+## 6. operator= as a whole-union copy (dE2, 2026-11-30)
+
+The original's one out-of-line `__as__` (800a4de0, player.cpp) copies with lfd, lfd, stfd, stfd:
+`d = other.d`, a whole-object copy of the union. The header's pair cast
+(`*(CVector3Pair*)this = *(const CVector3Pair*)&other`) was kept in 2026-11-12 only against the
+implicit operator= (variant S, which loses 56 units); a whole-union body was never tried. It
+matters where nothing else is scheduled into the copy: GenerateTestSplinePath's heap-to-heap
+copies (`tangents[last] = delta[last]`, the end segment's Set) come out lfd/stfd/lfd/stfd with the
+pair cast and lfd,lfd,stfd,stfd with `*(CVector3Data*)this = *(const CVector3Data*)&other`
+(dE, loop7).
+
+Trial (copy of the tree, scratch/loop7/dE2/wt): all 215 units that reach CVector3.h compile the
+same code with the whole-union body. 213 verify as they are; anim_obj and attachobject compile
+fewer compiler-local names (`@N` down by 2-3 after the first inlined assignment), so their
+stripped extab/extabindex label lists were renamed (anim_obj @1087/@1088/@1376/@1377/@1380/@1381/
+@1384/@1385 -> @1084/@1085/@1373/@1374/@1377/@1378/@1381/@1382; attachobject @411/@412 ->
+@409/@410; code unchanged). With those, the complete image is identical. Landed: the header
+now uses the whole-union body. Scripts: scratch/loop7/dE2/verall.py (every unit through
+try_header.verify against a tree), remap.py (old -> new label names by section and offset).
