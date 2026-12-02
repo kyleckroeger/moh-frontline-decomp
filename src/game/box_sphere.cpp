@@ -1,4 +1,17 @@
-// real2 (2026-11-12): 13 real lines, unchanged: diff.Sub, normal.Add, contact.m_vector1.Add and abs.Abs(local) (the original's CVector3 Sub/Add/Abs members) replace per-component code and the += operator.
+// A fragment of box.cpp (0x800c3210): CVolBox::TestCollision against a
+// sphere. The sphere centre is taken into the box frame (the offset from the
+// box centre dotted with each axis); per axis, the distance outside the half
+// extent adds to the squared distance and, when contacts are wanted, to the
+// contact normal (box.cpp's local Sign of the coordinate) and clamps the
+// closest point; inside, the largest (least negative) distance is kept. The
+// separation (outside: sqrt of the squared distance, inside: that distance,
+// minus the radius) is classified against CONTACT_EPSILON (1 apart,
+// 2 touching, 3 overlapping); a touching contact gets the normal and closest
+// point rotated back to world space. OSGetTick is called on entry and exit
+// (results unused). Sign is the body of box_dtor's inline copy (box_ivolume keeps the
+// out-of-line one); the absolute values are written per coordinate through
+// fabs. CVector3/CVolBox are views of this unit; CVolBox's member layout
+// (half extents, three axes, centre) is inferred from the offsets.
 #include <math.h>
 #undef fabs
 inline double fabs(double x) { return __fabs(x); }
@@ -41,7 +54,6 @@ public:
     }
     void Sub(const CVector3& a, const CVector3& b) { d.c.x = a.d.c.x - b.d.c.x; d.c.y = a.d.c.y - b.d.c.y; d.c.z = a.d.c.z - b.d.c.z; }
     void Add(const CVector3& o) { d.c.x += o.d.c.x; d.c.y += o.d.c.y; d.c.z += o.d.c.z; }
-    void Abs(const CVector3& o) { d.c.x = (float)fabs(o.d.c.x); d.c.y = (float)fabs(o.d.c.y); d.c.z = (float)fabs(o.d.c.z); }
     void Negate(const CVector3& v) {
         d.c.x = -v.d.c.x;
         d.c.y = -v.d.c.y;
@@ -90,15 +102,14 @@ extern "C" unsigned long OSGetTick();
 extern const float CONTACT_EPSILON;
 
 inline float Sign(float x) {
-    float r;
-    *(int*)&r = *(int*)&x;
-    if (*(int*)&x & 0x7f800000) {
-        *(int*)&r = *(int*)&x & 0x80000000;
-        *(int*)&r |= 0x3f800000;
+    unsigned int r = *(unsigned int*)&x;
+    if (r & 0x7f800000) {
+        r &= 0x80000000;
+        r |= 0x3f800000;
     } else {
-        *(int*)&r = 0;
+        r = 0;
     }
-    x = r;
+    x = *(float*)&r;
     return x;
 }
 
@@ -132,17 +143,16 @@ int CVolBox::TestCollision(const CVolSphere& sphere, CCollision& collision, bool
     const CVector3& center = sphere.GetCenter();
     CVector3 diff;
     diff.Sub(center, m_center);
-    CVector3 local;
-    local.d.c.z = m_axes[2].Dot(diff);
-    local.d.c.y = m_axes[1].Dot(diff);
-    local.d.c.x = m_axes[0].Dot(diff);
+    CVector3 local(m_axes[0].Dot(diff), m_axes[1].Dot(diff), m_axes[2].Dot(diff));
     CVector3 normal;
     bool outside;
     float maxDist;
     CVector3 closest;
     float distSq;
     CVector3 abs;
-    abs.Abs(local);
+    abs.d.c.x = fabs(local.d.c.x);
+    abs.d.c.y = fabs(local.d.c.y);
+    abs.d.c.z = fabs(local.d.c.z);
     outside = false;
     maxDist = -3.4028235e+38f;
     distSq = 0.0f;

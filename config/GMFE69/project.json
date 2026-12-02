@@ -990,7 +990,8 @@
     "bsbifunc_getobjinfo.json",
     "AISplinePath_generate.json",
     "bsbifunc_mphealth.json",
-    "bsbifunc_fragcount.json"
+    "bsbifunc_fragcount.json",
+    "box_sphere.json"
   ],
   "progress": {
     "code_bytes": 1414572,

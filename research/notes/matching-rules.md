@@ -489,3 +489,8 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   user band (dA's GetObjInfo rule) where a CSE temp found at operator*'s constructor arguments was numbered too early.
   Free inlines with float parameters (`DotS(a, bx, by, bz)`) break the whole-dot CSE (each call's parameter copies
   differ until propagation) and leave the last product unfused (fmuls + fadds).
+- **Rescore with the landed body of every shared helper before treating a knot as colouring** (tA, tier A 2026-12-02,
+  CVolBox::TestCollision(CVolSphere) 13 -> 0). The row's draft carried its own spelling of box.cpp's Sign
+  (int casts, a named float result); five agents treated the 3-register FPR rotation as index order. The landed
+  body (box_dtor, unsigned-int bits, `x = *(float*)&r`) gives the same instructions but a different CSE number for
+  the loaded result, which was exactly the one node ixclimb named. Same lesson as FlagAsOccupied's GetTypes (dD).
