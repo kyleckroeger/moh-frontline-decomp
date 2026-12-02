@@ -46,3 +46,19 @@ rules, policy questions for the maintainer.
 ## State
 
 - 2026-12-02: run started at 95.44%. Queue scores refreshed (62/63 -> 23/24, 85 -> 187).
+- 2026-12-02 RUN END: 95.44% -> 95.64% (1,352,840). Landed 2 functions, 2,744 B: CVolBox::TestCollision(CVolSphere)
+  1,472 (c0a28bc2, tA: landed sibling helper bodies), LLCharObjCompositeMorph 1,272 (9dc5eaf6, tC: cast before shift,
+  pre-RA scheduler pair rule). Drafts improved: 40 volramp 20 -> 13, 62/63 random/iSNDrandom 23/24 -> 21, 43 GetExtents
+  37 -> 35. No gain: 23, 22, 6, 74, 71, 50, 5, 51, 37, 73, 18, 92 and tier B 41, 44, 27, 59, 60, 28, 77, 29, 79, 75
+  (helper-body sweep, tE). 26 ARAM_alloc_node: real baseline 56 (25 needed the declined two-bodies form). Agents ran
+  14-35 min each and stopped on lead exhaustion. Rules: research/notes/matching-rules.md "Tier A run".
+- Coordinator ruling: GetExtents (43) may use box.cpp's landed `#undef fabs; inline double fabs` helper (same original
+  file, landed body).
+
+## Questions for the maintainer (2026-12-02 run; all moot until the row reaches 0)
+
+1. Rotate (23): it lands only with a BuildRot copy in matrix_rotate. Must it be the landed body, or is a per-function
+   rewrite (like UpCross) accepted?
+2. CPartBin::Link (50): any acceptable form for a three-copy chain whose first copy is created before the copy it feeds
+   (explicit-temporary / tmp-chain forms are declined)?
+3. CStaticMesh::DrawNode (71): would a helper that applies fabs in place to one double be acceptable?

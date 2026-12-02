@@ -501,3 +501,21 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   of which share one original register). `((unsigned int)us >> 6)` gives the single rlwinm before scheduling. When
   nmap says STUCK on an edge between two short temps, dump the block with sched.py and look for a pre-RA pcode pair
   that the final code shows as one instruction.
+
+## Tier A run (2026-12-02, scratch/loop8)
+
+- Compound add operand order (tB): `s += b` always emits `add s,s,b`. `s += X + Y` is reassociated to `X + (Y + s)` and
+  emitted with the other operand first; a constant Y moves after the add (`s += b - 1` gives `add s,b,s; addi s,s,-1`).
+- Promoted struct field for a global's address (tB, SNDMIXI_volramp 20 -> 13): `struct { T* p; } m; m.p = &global;`
+  keeps one long-lived register for the address across an if and into a loop; a named pointer local is
+  copy-propagated or kept as a separate `mr`.
+- IR vreg numbering (tB, from the pcode dump scratch/loop6/ad/pd.py): the tracer's node index is the IR vreg; IR temps
+  are numbered in reverse creation order: promoted fields, then loop IVs, then hoisted invariants, then merged CSEs.
+- Address-assigned locals (tD, DrawFragCount): codegen aliases `vp = &g_viewport` to the address temp (the `mr` is
+  dead at once; not a backend pass). The local stays a separate variable only when assigned on two converging paths
+  or also passed by value. Inliner-substituted constants (ResetShell's 1) never exist as a variable.
+- After swapping in a landed helper body, redo the order search before judging it (tE: GetExtents 55 with the old
+  order, 35 after a re-climb). Most parked drafts already use landed bodies; the shared CVector3.h made own-class
+  drafts worse (27, 59, 74).
+- ixfit.py in scratch/loop7/dB2 skipped unnamed codegen nodes; fixed copies: scratch/loop8/tA/rot/ixfit.py,
+  scratch/loop8/tC/ixfit.py.

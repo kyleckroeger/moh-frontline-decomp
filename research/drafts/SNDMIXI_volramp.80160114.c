@@ -1,3 +1,4 @@
+// tier A run 2026-12-02: [tB] 20 -> 13: promoted struct-field wrapper for &sndmix (struct { SNDMIXVIEW* p; } m) on value0f/scalemix/alignedMix; instructions match, colours left (m.p is vreg r43, orig needs r35-38; scratch/loop8/tB/notes.md).
 // late2c (2026-11-13): a Mix() accessor for value0f/scalemix/alignedMix (20), the post-return part as an inline taking
 // SNDMIXVIEW* or SNDMIXVIEW& (28), a 'SNDMIXVIEW& m = sndmix' local (68): none gives the orig's third &sndmix register.
 // best WIP (harvest1, 2026-11-12): 20 real lines (was 28; index said 28), from
@@ -69,22 +70,24 @@ int SNDMIXI_volramp(SNDMIXVOICE* voice) {
             voice->pan[i] = voice->targetPan[i];
         return 0;
     }
+    struct { SNDMIXVIEW* p; } m;
     voice->last = ((float*)sndmix.alignedWork[1])[15];
-    if (sndmix.value0f) {
+    m.p = &sndmix;
+    if (m.p->value0f) {
         if (voice->volume != voice->targetVolume) {
             MIXI_interpolatemix(voice->volume, voice->targetVolume, (float*)sndmix.alignedWork[1], sndfx);
             voice->volume = voice->targetVolume;
         } else if (0.0f != voice->targetVolume) {
-            sndmix.scalemix(16, voice->targetVolume, sndmix.alignedWork[1], sndfx);
+            m.p->scalemix(16, voice->targetVolume, sndmix.alignedWork[1], sndfx);
         }
     }
     for (int i = 0; i < sndmix.outputs; i++) {
         if (voice->pan[i] != voice->targetPan[i]) {
             MIXI_interpolatemix(voice->pan[i], voice->targetPan[i], (float*)sndmix.alignedWork[1],
-                                (float*)sndmix.alignedMix[i]);
+                                (float*)m.p->alignedMix[i]);
             voice->pan[i] = voice->targetPan[i];
         } else if (0.0f != voice->targetPan[i]) {
-            sndmix.scalemix(16, voice->targetPan[i], sndmix.alignedWork[1], (float*)sndmix.alignedMix[i]);
+            m.p->scalemix(16, voice->targetPan[i], sndmix.alignedWork[1], (float*)m.p->alignedMix[i]);
         }
     }
     return 16;
