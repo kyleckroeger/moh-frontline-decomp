@@ -8,7 +8,6 @@ consistent	1.000	1.000	5	800	DrawNode__11CStaticMeshFR7MSHNodeUl	True	0	0	resear
 consistent	0.980	0.947	6	400	DisplayHint__Fv	True	0	0	research/drafts/DisplayHint.8001e0f8.cpp	route_quit_1_2@eb161c84
 consistent	1.000	1.000	8	416	DrawTextCentered__5CFontFfPCc	True	0	0	research/drafts/DrawTextCentered.8007cdb0.cpp	route_menu@2777c065
 consistent	1.000	1.000	10	1184	CheckLineCollision__11CCoverPointCFRC21CAIFilterRealPositionRC21CAIFilterRealPositionP21CAIFilterRealPosition	True	0	0	research/drafts/CheckLineCollision.80052abc.cpp	route_storecp_1_2@f28b2beb
-consistent	1.000	1.000	18	1272	LLCharObjCompositeMorph__FPfP18AnimMotFrameList_t	True	0	0	research/drafts/LLCharObjCompositeMorph.80064ca0.cpp	m1_opening@6d166d20
 consistent	0.926	1.000	18	860	ResetShell__10CShellMenuFv	True	0	0	research/drafts/ResetShell.800e7a7c.cpp	route_reset_shell@7c494e11
 consistent	1.000	1.000	20	1632	ChooseCoverPointByType__15CAIFilterGlobalCFPC12_PropBSPLeafRC21CAIFilterRealPositionPC21CAIFilterRealPosition24ECoverPointSelectionTypeffP9CAIObject	True	0	0	research/drafts/ChooseCoverPointByType.8005ca88.cpp	route_1_2@e384536b
 consistent	0.997	1.000	25	2436	CheckForObstructions__10CExplosionFR10ISceneNode	True	0	0	research/drafts/CheckForObstructions.800ce450.cpp	m1_opening@227b7f48

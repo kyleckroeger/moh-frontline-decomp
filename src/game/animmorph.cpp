@@ -1,6 +1,10 @@
-// The end of animmorph.cpp (0x80065198), everything after the open
-// LLCharObjCompositeMorph, as one unit (merged 2026-11-13 by agent undef from
-// animmorph_weight, animmorph_dtor and animmorph): CAnimMorph::UpdateAnimation runs
+// The end of animmorph.cpp (0x80064ca0), from the static LLCharObjCompositeMorph on,
+// as one unit (merged 2026-11-13 by agent undef from animmorph_weight, animmorph_dtor
+// and animmorph; LLCharObjCompositeMorph prepended 2026-12-02 by agent tC).
+// LLCharObjCompositeMorph decodes the first frame's morph targets into the weights
+// (cleared to 0, then each byte-swapped entry: target (entry & 63) + 1, weight
+// 2 * ((entry >> 6) / 1024) - 0.5) and blends every later frame's decoded targets
+// into them by the frame's weight. CAnimMorph::UpdateAnimation runs
 // the base update, then composites the morph weights (the morph object at
 // +3280 starts with them) from the animation's frame list (+2612) when it
 // has frames, flagging the render object (+2624) and marking the weights
@@ -69,14 +73,79 @@ void DMRenderBindMorphObj(DMRenderObject_T*, DMMorphObject_T*);
 void DMMorphSetMaxActiveTargets(DMMorphObject_T*, unsigned long);
 void DMGeomSetNodeState(DMGeometryState_T*, long, long);
 void DMMorphBlendDisplayLists(DMRenderObject_T*);
-void LLCharObjCompositeMorph(float*, AnimMotFrameList_t*);
 
 extern "C" void AnimInitHeader(AnimHeaderView*, short, unsigned short, short);
+
+/* inferred: an animation frame: its blend weight (+8) and morph data (+76: a byte-swapped
+   count, then that many byte-swapped entries) */
+struct AnimMotFrame_t {
+    unsigned char unknown00[8];
+    float weight;
+    unsigned char unknown0c[64];
+    unsigned short* morph;
+};
 
 /* inferred: the frame list starts with its frame count */
 struct AnimMotFrameList_t {
     unsigned short count;
+    AnimMotFrame_t frames[1];
 };
+
+/* inferred: swaps a short's two bytes through a byte view (the morph data
+   is stored in the other byte order) */
+inline void ChangeEndian(short& value) {
+    unsigned char bytes[2];
+    *reinterpret_cast<short*>(bytes) = value;
+    unsigned char c = bytes[0];
+    bytes[0] = bytes[1];
+    bytes[1] = c;
+    value = *reinterpret_cast<short*>(bytes);
+}
+
+inline void ChangeEndian(unsigned short& value) {
+    ChangeEndian(*reinterpret_cast<short*>(&value));
+}
+
+/* inferred inlines: the decode is expanded once directly and once inside the
+   blend of each later frame */
+inline void DecodeMorphFrame(float* weights, unsigned short* data) {
+    for (int i = 0; i < 64; i++)
+        weights[i] = 0.0f;
+    unsigned short count = data[0];
+    ChangeEndian(count);
+    for (unsigned int i = 0; i < count; i++) {
+        unsigned short entry = data[i + 1];
+        ChangeEndian(entry);
+        int target = entry & 63;
+        target++;
+        weights[target] = 2.0f * (((unsigned int)entry >> 6) / 1024.0f) - 0.5f;
+    }
+}
+
+inline void CompositeFrame(float* weights, AnimMotFrame_t* f) {
+    float frame[64];
+    DecodeMorphFrame(frame, f->morph);
+    float w;
+    float weight = f->weight;
+    int j = 64;
+    float* in = frame;
+    float* out = weights;
+    while (j--) {
+        w = *out;
+        *out = w + weight * (*in - w);
+        out++;
+        in++;
+    }
+}
+
+static void LLCharObjCompositeMorph(float* weights, AnimMotFrameList_t* list) {
+    unsigned int count = list->count;
+    if (count == 0)
+        return;
+    DecodeMorphFrame(weights, list->frames[0].morph);
+    for (int i = 1; i < count; i++)
+        CompositeFrame(weights, &list->frames[i]);
+}
 
 /* inferred: a single-use assigning inline (name and body inferred). The original's last
    stack slot holds a dead copy of the view position below the argument copies, so

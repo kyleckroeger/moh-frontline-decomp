@@ -30,12 +30,12 @@ declaration per class. It sets the overall order; these priorities apply within 
 ## What is left
 
 <!-- sync_docs:status -->
-Verified: **1,351,568 / 1,414,572 code bytes (95.55%)**. Left: about 62.8 KB in 45 functions across 32 source files.
+Verified: **1,352,840 / 1,414,572 code bytes (95.64%)**. Left: about 61.6 KB in 44 functions across 31 source files.
 
 | Priority | Area | Left | Main files |
 | ---: | --- | ---: | --- |
-| 1 | Animation | 12.5 KB | `anim_callback.cpp`, `skelblend.cpp`, `animtran.cpp`, `dmcluster.cpp`, `dmesh.cpp`, `animmorph.cpp` |
 | 1 | Collision | 11.8 KB | `cdbgeom.cpp`, `cdbobject.cpp`, `box.cpp`, `capsule.cpp`, `matrix.cpp`, `quaternion.cpp` |
+| 1 | Animation | 11.3 KB | `anim_callback.cpp`, `skelblend.cpp`, `animtran.cpp`, `dmcluster.cpp`, `dmesh.cpp`, `dmmorph.cpp` |
 | 1 | Scripting and level objects | 8.8 KB | `bsfile.cpp`, `objcreate.cpp`, `bsbifunc.cpp` |
 | 1 | AI | 4.3 KB | `AIFilter.cpp`, `PathNodeList.cpp` |
 | 2 | Rendering | 12.3 KB | `particlesystem.cpp`, `compartment.cpp`, `scene.cpp`, `staticmesh.cpp`, `font.cpp` |
@@ -45,11 +45,11 @@ Verified: **1,351,568 / 1,414,572 code bytes (95.55%)**. Left: about 62.8 KB in 
 | 2 | Video | 0.6 KB | `swvideodisplaylist.cpp` |
 | 3 | Multiplayer (by name) | 3.4 KB | `DrawFragCount`, `InitMultiplayer` |
 
-Priority 1 is 37.4 KB and would take the project to 98.2% at most.
+Priority 1 is 36.1 KB and would take the project to 98.2% at most.
 
-Partial-source sweep: 1 code-exact, not yet linked (1.2 KB), 43 consistent (57.1 KB), 1 flagged as differing (4.5 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
+Partial-source sweep: 1 code-exact, not yet linked (1.2 KB), 42 consistent (55.8 KB), 1 flagged as differing (4.5 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
 
-Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 45 of the 52 drafts proven in play (`docs/Dolphin.md`).
+Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 44 of the 51 drafts proven in play (`docs/Dolphin.md`).
 <!-- /sync_docs:status -->
 
 All of it is game and engine C/C++, and most of those files are already partly

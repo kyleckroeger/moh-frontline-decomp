@@ -494,3 +494,10 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   (int casts, a named float result); five agents treated the 3-register FPR rotation as index order. The landed
   body (box_dtor, unsigned-int bits, `x = *(float*)&r`) gives the same instructions but a different CSE number for
   the loaded result, which was exactly the one node ixclimb named. Same lesson as FlagAsOccupied's GetTypes (dD).
+- **Pre-RA scheduling sees pcodes the later peephole merges, so an operand's spelling can move a live range** (tC,
+  LLCharObjCompositeMorph, 2026-12-02). `(unsigned int)(us >> 6)` on an `unsigned short` generated `clrlwi t = us; srawi
+  hi = t, 6` in one copy of an unrolled loop (one rlwinm only after the peephole), one cycle longer to hi's store, so
+  the pre-RA scheduler put the next `addi` before the store and hi interfered with it (nmap: STUCK on an edge both ends
+  of which share one original register). `((unsigned int)us >> 6)` gives the single rlwinm before scheduling. When
+  nmap says STUCK on an edge between two short temps, dump the block with sched.py and look for a pre-RA pcode pair
+  that the final code shows as one instruction.

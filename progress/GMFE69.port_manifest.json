@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 991,
- "function_bytes_by_status": {"consistent": 57080, "differs": 4532, "exact": 1220, "verified": 1342724},
+ "function_bytes_by_status": {"consistent": 55808, "differs": 4532, "exact": 1220, "verified": 1343996},
  "data_bytes_owned": 824756,
  "data_bytes_total": 1976252,
  "functions": [
@@ -1173,7 +1173,7 @@
  [2147894640, 344, "_AnimIntfOpcodeSkip__14CAnimCallbacksFPvUsUl", "verified", "src/game/animintf.cpp"],
  [2147894984, 1492, "_AnimIntfOpcodeProcess__14CAnimCallbacksFPvUsUl", "verified", "src/game/animintf.cpp"],
  [2147896476, 4, "AsAnimMorph__10CAnimMorphFv", "verified", "src/game/animmorph_as.cpp"],
- [2147896480, 1272, "LLCharObjCompositeMorph__FPfP18AnimMotFrameList_t", "consistent", "research/drafts/LLCharObjCompositeMorph.80064ca0.cpp"],
+ [2147896480, 1272, "LLCharObjCompositeMorph__FPfP18AnimMotFrameList_t", "verified", "src/game/animmorph.cpp"],
  [2147897752, 264, "UpdateAnimation__10CAnimMorphFf", "verified", "src/game/animmorph.cpp"],
  [2147898016, 64, "SetBlendTargetWeight__10CAnimMorphFUlf", "verified", "src/game/animmorph.cpp"],
  [2147898080, 224, "Init__10CAnimMorphFP11CAnimObjectUsP11CharFrame_t", "verified", "src/game/animmorph.cpp"],

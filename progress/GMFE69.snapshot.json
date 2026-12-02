@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1351568,
+    "matching_code_bytes": 1352840,
     "total_executable_code_bytes": 1414572,
-    "percent": 95.54607329990979,
+    "percent": 95.63599449162008,
     "categories": {
-      "reconstructed_game": 1114808,
+      "reconstructed_game": 1116080,
       "restored_library": 236760
     },
-    "matching_functions": 4964
+    "matching_functions": 4965
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -508,7 +508,7 @@
     "src/game/animdb.cpp": "4efceebf62fc3c040ccb7b0fb88c250a727ee135d842cc2972f146147153983f",
     "src/game/animemot.cpp": "17706f970a84f3e940e9eea70c65c53a46f91a3f8738c67933897c20ef738714",
     "src/game/animintf.cpp": "1ca4da49fa6863f3750d7a0560888ede62ac076374704a55b7319712ffd461b1",
-    "src/game/animmorph.cpp": "2cdecb54a2e5ef8a2ec5989839293a0b4ce73a4d044208e257e128e59cecc889",
+    "src/game/animmorph.cpp": "8befeab586ffd820148bef14e0fb7c8a9e96007c3a550036bb35578716c15726",
     "src/game/animmorph_as.cpp": "34d671d6f3e3c918326fa77ebb86c044ea15692bc23caddaa2401883f5952138",
     "src/game/animmot.cpp": "2daede4ccc7ad585e2dc4a83c31d6f38426a394b0982f822aaa5a0efdc1e4e9c",
     "src/game/animplayer.cpp": "e5f4866884cbb46c5ef23c522f7e074de8bb02e01aa0f8d3610e94db02e4b5db",
@@ -1716,7 +1716,7 @@
     "config/GMFE69/animdb.json": "144058a2faa5ca6e23c0083279d94f085d536c0982b14d820d0e8984aca5f620",
     "config/GMFE69/animemot.json": "f759639af8266a5958484957c3443d71945190bf0c600659cd27314dfe4e5ee5",
     "config/GMFE69/animintf.json": "3684c8b31d432313aa9478bc6079a7291dff2a8c7292cc3862733294aff48317",
-    "config/GMFE69/animmorph.json": "259641a0f4f97cb2e7c7cf1ac75f008d3ae636747140eb29de1e63167ec88440",
+    "config/GMFE69/animmorph.json": "2b4a7b32a5c27bf3ad92fd18dc6370bb74482bfdf4ffd693453f582632f2f472",
     "config/GMFE69/animmorph_as.json": "24a859903323347f1a0174446ef22652fe986515f521e5e912db773e582d174a",
     "config/GMFE69/animmot.json": "1e9b8b96c50beb3faadf8df8ab14e9205c27d4b83dfa1efc3413c068b7c65aa2",
     "config/GMFE69/animplayer.json": "6a2b70c2ec7724a414ef16edde91dbb0408f837e3749701abc28eebd1822853a",
@@ -32951,8 +32951,8 @@
     {
       "id": "animmorph",
       "category": "reconstructed_game",
-      "functions": 9,
-      "code_bytes": 1312,
+      "functions": 10,
+      "code_bytes": 2584,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -32984,8 +32984,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "10fabfa2867da98a2441b820f6d92e068f6bec09e169b35d50b8758717334367",
-      "linked_sha256": "e1ddb8853210e4650a70bbb9c9b178d3f8fbd0857c0105e9f43f280b49ee6076"
+      "object_sha256": "aa5069ff20537e33cb610186235c0427ca343af6265b42aec22494a35c37ca70",
+      "linked_sha256": "d050c510376d6ca95b54f32868b097ffe832980585c0d82e3ba1104b3c730e53"
     },
     {
       "id": "ObstacleAvoidance",
@@ -43532,20 +43532,6 @@
             "kind": "function",
             "name": "death_cb__14CAnimCallbacksFP23AnimFileStateAnimList_tUsP12AnimObjHdr_tP13AnimChannel_tPvUlPvf",
             "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/animmorph.cpp [local symbols only]",
-        "file_record": 50,
-        "file_name": "animmorph.cpp",
-        "ranges": [
-          {
-            "address": "0x80064ca0",
-            "size": 1272,
-            "kind": "function",
-            "name": "LLCharObjCompositeMorph__FPfP18AnimMotFrameList_t",
-            "evidence": "local-file-symbol"
           }
         ]
       },

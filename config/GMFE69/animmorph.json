@@ -40,8 +40,8 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x80065198",
-      "size": 1312,
+      "address": "0x80064ca0",
+      "size": 2584,
       "type": 1
     },
     {
@@ -52,24 +52,24 @@
     },
     {
       "name": "extab",
-      "address": "0x8000b448",
-      "size": 56,
+      "address": "0x8000b440",
+      "size": 64,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 64,
+      "linked_size": 72,
       "stripped_objects": [
-        "@133"
+        "@238"
       ]
     },
     {
       "name": "extabindex",
-      "address": "0x8001256c",
-      "size": 84,
+      "address": "0x80012560",
+      "size": 96,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 96,
+      "linked_size": 108,
       "stripped_objects": [
-        "@134"
+        "@239"
       ]
     },
     {
@@ -98,6 +98,12 @@
     }
   ],
   "functions": [
+    {
+      "name": "LLCharObjCompositeMorph__FPfP18AnimMotFrameList_t",
+      "address": "0x80064ca0",
+      "size": 1272,
+      "binding": 0
+    },
     {
       "name": "__sinit_animmorph_cpp",
       "address": "0x80065684",
@@ -173,7 +179,6 @@
     "GetEntry__16CAnimMatrixCacheFPvRb": "0x80060a04",
     "InitClass__7CMatrixFv": "0x80090b78",
     "Init__9CAnimatedFP11CAnimObjectUs": "0x80061530",
-    "LLCharObjCompositeMorph__FPfP18AnimMotFrameList_t": "0x80064ca0",
     "SetRotation__9CAnimatedFl": "0x800609f8",
     "TransformPoint__7CMatrixCFR8CVector38CVector3": "0x8008fab0",
     "Transform__7CMatrixCFR8CVector48CVector3": "0x8008fadc",
@@ -189,9 +194,7 @@
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [
-    "LLCharObjCompositeMorph__FPfP18AnimMotFrameList_t"
-  ],
+  "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
     "s_ClassInit__7CMatrix"
@@ -219,11 +222,35 @@
       "section": ".sdata2",
       "offset": 4,
       "size": 4,
-      "address": "0x8034fcb0"
+      "address": "0x8034fc9c"
     },
     {
       "section": ".sdata2",
       "offset": 8,
+      "size": 4,
+      "address": "0x8034fca0"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 12,
+      "size": 4,
+      "address": "0x8034fca4"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 16,
+      "size": 8,
+      "address": "0x8034fca8"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 24,
+      "size": 4,
+      "address": "0x8034fcb0"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 28,
       "size": 4,
       "address": "0x8034fcb4"
     }
