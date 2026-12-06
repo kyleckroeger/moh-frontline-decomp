@@ -264,7 +264,7 @@ inline void EndianSwap(_PropBSPNode& value) {
 inline void EndianSwap(BPDPolyPath& value) {
     ChangeEndian(value.id);
     ChangeEndian(value.count);
-    ChangeEndian(value.field08);
+    ChangeEndian(value.points);
 }
 
 inline void EndianSwap(BPDParticleTweaker& value) {
@@ -294,7 +294,7 @@ inline void EndianSwap(BPDLight& value) {
     ChangeEndian(value.color[0]);
     ChangeEndian(value.color[1]);
     ChangeEndian(value.color[2]);
-    ChangeEndian(value.field28);
+    ChangeEndian(value.intensity.bits);
     ChangeEndian(value.field2c);
 }
 
@@ -413,7 +413,7 @@ void EndianSwap(MOH_fogParams_Struct& value) {
 void EndianSwap(MOH_animatedLight_Struct& value) {
     EndianSwap(value.core);
     ChangeEndian(value.frameCount);
-    ChangeEndian(value.field74);
+    ChangeEndian(value.colors.words);
     ChangeEndian(value.intensities);
 }
 
@@ -456,30 +456,30 @@ void EndianSwap(MOH_particle_Struct& value) {
     ChangeEndian(value.field84);
     ChangeEndian(value.field88);
     ChangeEndian(value.field8c);
-    ChangeEndian(value.field90);
-    ChangeEndian(value.field94);
-    ChangeEndian(value.field98);
-    ChangeEndian(value.field9c);
-    ChangeEndian(value.fielda0);
-    ChangeEndian(value.fielda4);
-    ChangeEndian(value.fielda8);
-    ChangeEndian(value.fieldac);
-    ChangeEndian(value.fieldb0);
-    ChangeEndian(value.fieldb4);
-    ChangeEndian(value.fieldb8);
-    ChangeEndian(value.fieldbc);
-    ChangeEndian(value.fieldc0);
-    ChangeEndian(value.fieldc4);
-    ChangeEndian(value.fieldc8);
-    ChangeEndian(value.fieldcc);
-    ChangeEndian(value.fieldd0);
-    ChangeEndian(value.fieldd4);
-    ChangeEndian(value.fieldd8);
-    ChangeEndian(value.fielddc);
-    ChangeEndian(value.fielde0);
-    ChangeEndian(value.fielde4);
-    ChangeEndian(value.fielde8);
-    ChangeEndian(value.fieldec);
+    ChangeEndian(value.params.words.field90);
+    ChangeEndian(value.params.words.field94);
+    ChangeEndian(value.params.words.field98);
+    ChangeEndian(value.params.words.field9c);
+    ChangeEndian(value.params.words.fielda0);
+    ChangeEndian(value.params.words.fielda4);
+    ChangeEndian(value.params.words.fielda8);
+    ChangeEndian(value.params.words.fieldac);
+    ChangeEndian(value.params.words.fieldb0);
+    ChangeEndian(value.params.words.fieldb4);
+    ChangeEndian(value.params.words.fieldb8);
+    ChangeEndian(value.params.words.fieldbc);
+    ChangeEndian(value.params.words.fieldc0);
+    ChangeEndian(value.params.words.fieldc4);
+    ChangeEndian(value.params.words.fieldc8);
+    ChangeEndian(value.params.words.fieldcc);
+    ChangeEndian(value.params.words.fieldd0);
+    ChangeEndian(value.params.words.fieldd4);
+    ChangeEndian(value.params.words.fieldd8);
+    ChangeEndian(value.params.words.fielddc);
+    ChangeEndian(value.params.words.fielde0);
+    ChangeEndian(value.params.words.fielde4);
+    ChangeEndian(value.params.words.fielde8);
+    ChangeEndian(value.shape);
 }
 
 void EndianSwap(MOH_mechanicEnvMod_Struct& value) {
@@ -816,7 +816,7 @@ void PatchUpCore(MOH_core_Struct* core) {
 // and <unsigned long> first, and the image places those copies after the
 // light volumes' (the instances are emitted in reverse request order).
 template <class T> inline void PatchUpAnimatedLightArrays(T* light, int base) {
-    offsetPtr(light->field74, base);
+    offsetPtr(light->colors.words, base);
     offsetPtr(light->intensities, base);
     for (int i = 0; i < light->frameCount; i++)
         ChangeEndian(light->intensities[i]);
@@ -843,7 +843,7 @@ int PatchUpAllPropertyData(BPDHeader* header) {
         for (int i = 0; i < header->field34; i++) {
             EndianSwap(*(xyzProperty_Struct*)particle);
             EndianSwap(*particle);
-            offsetPtr(particle->fieldec, base);
+            offsetPtr(particle->shape, base);
             particle++;
         }
         char* data = (char*)(MOH_particle_Struct*)header->field30;
@@ -856,7 +856,7 @@ int PatchUpAllPropertyData(BPDHeader* header) {
         for (int i = 0; i < header->field3c; i++) {
             EndianSwap(*(xyzProperty_Struct*)light);
             EndianSwap(*light);
-            offsetPtr(light->field74, base);
+            offsetPtr(light->colors.words, base);
             offsetPtr(light->intensities, base);
             for (int j = 0; j < light->frameCount; j++)
                 EndianSwap(light->intensities[j], true);
@@ -982,7 +982,7 @@ int PatchUpAllPropertyData(BPDHeader* header) {
             case 9:
                 EndianSwap(*(MOH_particle_Struct*)trigger->core);
                 PatchUpCore(trigger->core);
-                offsetPtr(((MOH_particle_Struct*)trigger->core)->fieldec, GAME_ADDR32(header));
+                offsetPtr(((MOH_particle_Struct*)trigger->core)->shape, GAME_ADDR32(header));
                 break;
             case 14:
                 EndianSwap(*(MOH_animatedLight_Struct*)trigger->core);

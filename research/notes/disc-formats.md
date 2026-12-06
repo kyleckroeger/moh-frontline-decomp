@@ -427,12 +427,10 @@ Light and path records named from their readers (2026-12-06, dB): BPDLight `type
 BPDLightVolume `centre`, `priority`, the animated light's `mode`, `frameCount`, `intensities`,
 BPDPolyPath `id`, `count`; bsbifunc_level's trigger core view moved onto the header. The record
 names BPDHeader, BPDLight, BPDLightVolume and xyzProperty_Struct are the game's (EndianSwap
-symbols). Readers that read a word with another type than propdat swaps it keep their own views:
-light.cpp and lightvolman_volumes/staticmesh (BPDLight +0x28 as the float intensity, propdat an
-integer; the animated light's +0x74 as 4-byte colour frames), AIFilter_global (BPDPolyPath +0x08
-relocated as a point array, propdat swaps a float). Anonymous unions in the header would cover
-these but cost one compiler label (@NNN) each in every includer, which breaks light's data
-stripping (tried and reverted).
+symbols). Readers that read a word with another type than propdat swaps it kept their own views here
+(light.cpp, lightvolman_volumes, staticmesh, AIFilter_global); anonymous unions in the header
+cost one compiler label (@NNN) each in every includer, which breaks light's data stripping
+(tried and reverted). Named unions settled them (dB2, below).
 
 Message lists typed (2026-12-06, dB): the core's six lists are `GAME_PTR32(BPDMessageList)`
 (`count`, then the message ids) named `enter`, `leave`, `restoreEnter`, `restoreLeave`,
@@ -441,6 +439,32 @@ passes each to EndianSwapList as `unsigned long*`. Core +0x2c..+0x32 named `shap
 proxtrig_point moved onto the header (its +0x0c `enabled` is the core's `type`). proxtrig_messages
 keeps its view: it reads +0x34..+0x3a as four shorts (`acquire`), where bsmachin reads two bytes
 at +0x34/+0x35.
+
+### Property data (BPD): readers with other types, 2026-12-06 [port dB2] (decision (g))
+
+Where propdat swaps a word with another type than its readers use, the header now carries both
+as a named union (named types only: an anonymous union costs a compiler label in every
+includer). All VERIFIED, image unchanged:
+- BPDLight +0x28 `intensity` is `BPDLightIntensity { float value; unsigned long bits; }`:
+  propdat swaps `.bits` (typing it `float` changes the inlined swap in EndianSwap(BPDLight&)),
+  light.cpp, lightvolman_volumes and staticmesh read `.value`. Their own BPDLight /
+  BPDLightVolume / LightView views are gone (initialisers spelled out: `{1.0f}` for the union).
+- The animated light's +0x74 `colors` is `BPDLightFrames { GAME_PTR32(unsigned long) words;
+  GAME_PTR32(BPDColorFrame) frames; }`: propdat relocates `.words` (its offsetPtr<unsigned long>
+  instance is an image symbol), light.cpp reads `.frames` (4-byte colours). light.cpp's
+  MOH_animatedLight_Struct view is gone (`range` is the core's `size[0]`, `crc` the core's).
+- BPDPolyPath +0x08 is `GAME_PTR32(_aifilter_simple_v3) points` (a plain pointer type: propdat's
+  swap of it compiles the same as the float it swapped before); AIFilter_global's view is gone.
+- MOH_particle_Struct +0x90..+0xeb is `BPDParticleParams`, a union of `words` (the 23 ints
+  propdat swaps and bsmachin's _LoadPropertyData returns) and `values` (`extents[12]`,
+  `velocity[3]`, `rotationSpeed[2]`: the particle system's floats); +0xec is `shape`.
+  particlesystem_create and particlesystem_cpropertyparticlesystem_dtor include BPDFile.h
+  (create gains the PC's one `Ptr32<void>` error, question 8; the dtor's view had it already).
+
+proxtrig_messages still keeps its core view: it reads +0x34..+0x3a as four shorts (a type-0
+trigger's acquire set; propdat swaps them as shorts) where the soldier records' readers (~100 uses)
+read bytes `flags`/`team`. A union there means either an anonymous union in the core (a label in
+every includer) or renaming every `core.flags`/`team`/`field36..3a` use.
 
 ### offsetPtr bodies (every copy), 2026-12-06 [port dA2]
 

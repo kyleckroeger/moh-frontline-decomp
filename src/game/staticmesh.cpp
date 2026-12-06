@@ -206,25 +206,7 @@ public:
     DynamicLightListView* m_lights;
 };
 
-/* inferred: a light of the light volume (48 bytes) */
-struct LightView {
-    int type;
-    unsigned char unknown04[12];
-    float x;
-    float y;
-    float z;
-    float r;
-    float g;
-    float b;
-    float intensity;
-    unsigned char unknown2c[4];
-};
-
-struct BPDLightVolume {
-    unsigned char unknown00[32];
-    int count;
-    GAME_PTR32(LightView) lights;
-};
+#include "game/BPDRecords.h"
 
 /* inferred: the lighting block sent with each mesh (three directions, their colours, the ambient
    colour) */
@@ -386,33 +368,33 @@ void UpdateLightingParams(CDmaPacket& packet) {
             inverse.FastInverse(*g_pModelToWorld);
             float* dir;
             int count;
-            LightView* light;
+            BPDLight* light;
             int i;
             SLightParam* param;
             light = g_pLightVolume->lights;
             param = &g_LightParam;
             count = 0;
             dir = g_LightParam.dir[0];
-            for (i = 0; i < g_pLightVolume->count; i++, light++) {
+            for (i = 0; i < g_pLightVolume->lightCount; i++, light++) {
                 switch (light->type) {
                 case 0:
                     break;
                 case 1:
-                    param->ambient[0] = 255.0f * (2.0f * light->r) * light->intensity;
-                    param->ambient[1] = 255.0f * (2.0f * light->g) * light->intensity;
-                    param->ambient[2] = 255.0f * (2.0f * light->b) * light->intensity;
+                    param->ambient[0] = 255.0f * (2.0f * light->color[0]) * light->intensity.value;
+                    param->ambient[1] = 255.0f * (2.0f * light->color[1]) * light->intensity.value;
+                    param->ambient[2] = 255.0f * (2.0f * light->color[2]) * light->intensity.value;
                     break;
                 case 2: {
-                    CVector3 in(light->x, light->y, light->z);
+                    CVector3 in(light->direction[0], light->direction[1], light->direction[2]);
                     CVector3 out;
                     inverse.TransformVector(out, in);
                     count++;
                     dir[0] = out.x;
                     dir[1] = out.y;
                     dir[2] = out.z;
-                    dir[9] = 255.0f * light->r * light->intensity;
-                    dir[10] = 255.0f * light->g * light->intensity;
-                    dir[11] = 255.0f * light->b * light->intensity;
+                    dir[9] = 255.0f * light->color[0] * light->intensity.value;
+                    dir[10] = 255.0f * light->color[1] * light->intensity.value;
+                    dir[11] = 255.0f * light->color[2] * light->intensity.value;
                     dir += 3;
                     break;
                 }

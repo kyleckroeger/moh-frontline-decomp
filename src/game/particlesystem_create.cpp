@@ -23,16 +23,7 @@ extern "C" int rand(void);
 #include "game/CQuaternion.h"
 
 
-struct MOH_particle_Struct {
-    unsigned char unknown00[16];
-    float position[3];
-    CQuaternion rotation;
-    unsigned char unknown2c[28];
-    unsigned long id;
-    unsigned char unknown4c[116];
-    float velocity[3];
-    unsigned char unknownCC[36];
-};
+#include "game/BPDFile.h"
 
 class CDmaPacket;
 
@@ -134,7 +125,7 @@ class CInstancedParticleSystem : public CPropertyParticleSystem {
 public:
     CInstancedParticleSystem(MOH_particle_Struct* props) : CPropertyParticleSystem(props) {
         m_seed = rand();
-        m_velocity = CVelocity(props->velocity[0], props->velocity[1], props->velocity[2]);
+        m_velocity = CVelocity(props->params.values.velocity[0], props->params.values.velocity[1], props->params.values.velocity[2]);
     }
     virtual ~CInstancedParticleSystem();
     void* operator new(unsigned long, void* p) { return p; }
@@ -146,16 +137,16 @@ public:
 };
 
 static inline void Setup(CPropertyParticleSystem* ps) {
-    ps->m_props->rotation.GetMatrix(ps->m_matrix);
-    ps->m_matrix.SetPos(CVector3(ps->m_props->position[0], ps->m_props->position[1], ps->m_props->position[2]));
+    ps->m_props->core.rotation.GetMatrix(ps->m_matrix);
+    ps->m_matrix.SetPos(CVector3(ps->m_props->core.position[0], ps->m_props->core.position[1], ps->m_props->core.position[2]));
     CMatrix inverse;
     inverse.FastInverse(ps->m_matrix);
     CVector3 velocity;
     ps->GetVelocity(velocity);
     inverse.TransformVector(velocity, velocity);
-    ps->m_props->velocity[0] = velocity.x;
-    ps->m_props->velocity[1] = velocity.y;
-    ps->m_props->velocity[2] = velocity.z;
+    ps->m_props->params.values.velocity[0] = velocity.x;
+    ps->m_props->params.values.velocity[1] = velocity.y;
+    ps->m_props->params.values.velocity[2] = velocity.z;
 }
 
 CParticleSystem* CParticleSystem::Create(void* data) {
@@ -171,7 +162,7 @@ CParticleSystem* CParticleSystem::Create(void* data) {
 
 static inline CParticleSystem* CreateInstance(unsigned long id) {
     for (int i = 0; i < g_ParticleSystemManager.m_numDefs; i++) {
-        if (id == g_ParticleSystemManager.m_defs[i].id) {
+        if (id == g_ParticleSystemManager.m_defs[i].core.crc) {
             CParticleSystem* ps = g_ParticleSystemManager.m_instanced.Alloc();
             if (ps) {
                 ps = new (ps) CInstancedParticleSystem(&g_ParticleSystemManager.m_defs[i]);

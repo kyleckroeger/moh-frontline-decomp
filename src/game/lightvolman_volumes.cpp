@@ -13,24 +13,7 @@
 // constructor clear it. CLightVolumeManager, BPDLightVolume, BPDLight and the
 // blend globals are named by the symbols; the members, the layouts and the
 // direction-blend helper are inferred.
-struct BPDLight {
-    int type;
-    unsigned char unknown04[12];
-    float direction[3];
-    float color[3];
-    float intensity;
-    unsigned char unknown2c[4];
-};
-
-#include "game/GamePtr32.h"
-
-struct BPDLightVolume {
-    unsigned char unknown00[32];
-    int count;
-    GAME_PTR32(BPDLight) lights;
-    int priority;
-    unsigned char unknown2c[4];
-};
+#include "game/BPDRecords.h"
 
 extern inline float sqrtf(float x)
 {
@@ -52,12 +35,12 @@ extern inline float sqrtf(float x)
 // The blend light set (the same four lights as compartment.cpp's default set) and the
 // light volume that holds it; the zero bytes are the lights' positions and the volume's bounds.
 static BPDLight g_BlendLights[4] = {
-    {1, {0}, {0.0f, 0.0f, 0.0f}, {16.0f, 16.0f, 16.0f}, 1.0f, {0}},
-    {2, {0}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, 1.0f, {0}},
-    {2, {0}, {0.0f, 0.0f, 1.0f}, {64.0f, 64.0f, 64.0f}, 1.0f, {0}},
-    {2, {0}, {0.0f, 1.0f, 0.0f}, {128.0f, 128.0f, 128.0f}, 1.0f, {0}},
+    {1, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {16.0f, 16.0f, 16.0f}, {1.0f}, 0},
+    {2, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f}, 0},
+    {2, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f}, {64.0f, 64.0f, 64.0f}, {1.0f}, 0},
+    {2, {0.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {128.0f, 128.0f, 128.0f}, {1.0f}, 0},
 };
-static BPDLightVolume g_BlendLightVolume = {{0}, 4, g_BlendLights, 0, {0}};
+static BPDLightVolume g_BlendLightVolume = {{0.0f, 0.0f, 0.0f}, 0.0f, 0.0f, 0.0f, 0, 0, 4, g_BlendLights, 0, 0};
 
 class CLight {
 public:
@@ -114,7 +97,7 @@ BPDLightVolume* CLightVolumeManager::GetVolume() {
         return CLight::GetDefaultLightVolume();
     }
     for (int k = 0; k < 4; k++) {
-        g_BlendLights[k].intensity = 0.0f;
+        g_BlendLights[k].intensity.value = 0.0f;
         g_BlendLights[k].color[0] = 0.0f;
         g_BlendLights[k].color[1] = 0.0f;
         g_BlendLights[k].color[2] = 0.0f;
@@ -125,15 +108,15 @@ BPDLightVolume* CLightVolumeManager::GetVolume() {
     BPDLight* blend = &g_BlendLights[1];
     BPDLight* light = m_previous->lights;
     int i;
-    for (i = 0; i < m_previous->count; i++, light++) {
-        float scale = light->intensity * m_fade / 10.0f;
+    for (i = 0; i < m_previous->lightCount; i++, light++) {
+        float scale = light->intensity.value * m_fade / 10.0f;
         if (light->type == 1) {
-            g_BlendLights[0].intensity = 1.0f;
+            g_BlendLights[0].intensity.value = 1.0f;
             g_BlendLights[0].color[0] = light->color[0] * scale;
             g_BlendLights[0].color[1] = light->color[1] * scale;
             g_BlendLights[0].color[2] = light->color[2] * scale;
         } else {
-            blend->intensity = 1.0f;
+            blend->intensity.value = 1.0f;
             blend->color[0] = light->color[0] * scale;
             blend->color[1] = light->color[1] * scale;
             blend->color[2] = light->color[2] * scale;
@@ -148,27 +131,27 @@ BPDLightVolume* CLightVolumeManager::GetVolume() {
         volume = CLight::GetDefaultLightVolume();
     blend = &g_BlendLights[1];
     light = volume->lights;
-    for (i = 0; i < volume->count; i++, light++) {
-        float scale = light->intensity * (1.0f - m_fade / 10.0f);
+    for (i = 0; i < volume->lightCount; i++, light++) {
+        float scale = light->intensity.value * (1.0f - m_fade / 10.0f);
         if (light->type == 1) {
-            if (g_BlendLights[0].intensity) {
+            if (g_BlendLights[0].intensity.value) {
                 g_BlendLights[0].color[0] = light->color[0] * scale + g_BlendLights[0].color[0];
                 g_BlendLights[0].color[1] = light->color[1] * scale + g_BlendLights[0].color[1];
                 g_BlendLights[0].color[2] = light->color[2] * scale + g_BlendLights[0].color[2];
             } else {
-                g_BlendLights[0].intensity = 1.0f;
+                g_BlendLights[0].intensity.value = 1.0f;
                 g_BlendLights[0].color[0] = light->color[0] * scale;
                 g_BlendLights[0].color[1] = light->color[1] * scale;
                 g_BlendLights[0].color[2] = light->color[2] * scale;
             }
         } else {
-            if (blend->intensity) {
+            if (blend->intensity.value) {
                 blend->color[0] = light->color[0] * scale + blend->color[0];
                 blend->color[1] = light->color[1] * scale + blend->color[1];
                 blend->color[2] = light->color[2] * scale + blend->color[2];
                 BlendDirection(blend->direction, light->direction, scale);
             } else {
-                blend->intensity = 1.0f;
+                blend->intensity.value = 1.0f;
                 blend->color[0] = light->color[0] * scale;
                 blend->color[1] = light->color[1] * scale;
                 blend->color[2] = light->color[2] * scale;

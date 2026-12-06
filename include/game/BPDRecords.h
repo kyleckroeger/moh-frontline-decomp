@@ -68,12 +68,20 @@ struct MOH_fogParams_Struct {
     int field7c;
 };
 
+// An animated light's colour frames: propdat relocates and swaps them as words, light.cpp
+// reads each frame's four bytes.
+typedef unsigned char BPDColorFrame[4];
+union BPDLightFrames {
+    GAME_PTR32(unsigned long) words;
+    GAME_PTR32(BPDColorFrame) frames;
+};
+
 struct MOH_animatedLight_Struct {
     MOH_core_Struct core;
     unsigned char mode;
     unsigned char unknown71[1];
     short frameCount;
-    GAME_PTR32(unsigned long) field74; // colour frames, 4 bytes each (light.cpp's view)
+    BPDLightFrames colors;             // one 4-byte colour per frame
     GAME_PTR32(float) intensities;     // one per frame
 };
 
@@ -219,13 +227,19 @@ struct PropPlane4 {
     float x, y, z, d;
 };
 
+// A light's intensity: a float (light.cpp, lightvolman_volumes, staticmesh) that propdat
+// swaps as a word.
+union BPDLightIntensity {
+    float value;
+    unsigned long bits;
+};
+
 struct BPDLight {
     int type;                          // 1: the volume's ambient light
     float position[3];
     float direction[3];
     float color[3];
-    unsigned long field28;             // swapped as a word; light.cpp and lightvolman read
-                                       // it as the float intensity
+    BPDLightIntensity intensity;
     int field2c;
 };
 
@@ -242,12 +256,13 @@ struct BPDLightVolume {
     int field2c;
 };
 
+struct _aifilter_simple_v3;           // a path point (x, y, z; AIFilter_global.cpp)
+
 // A spline path (the paths table at header +0x10).
 struct BPDPolyPath {
     int id;
     int count;
-    float field08;                     // swapped as a float; AIFilter_global relocates it
-                                       // as the path's point array (its own view)
+    GAME_PTR32(_aifilter_simple_v3) points; // relocated by AIFilter_global
 };
 
 #endif

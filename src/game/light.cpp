@@ -148,59 +148,16 @@ struct LightDirectionView {
 #include "game/CColor.h"
 
 
-/* inferred: a property-data light record and the light volume that holds a set of them */
-struct BPDLight {
-    int type;
-    float position[3];
-    float direction[3];
-    float color[3];
-    float intensity;
-    int unknown2c;
-};
-
-struct PropPlane4;
-
-#include "game/GamePtr32.h"
-
-struct BPDLightVolume {
-    float centre[3];
-    float unknown0c;
-    float unknown10;
-    float unknown14;
-    int planeCount;
-    GAME_PTR32(PropPlane4) planes;
-    int lightCount;
-    GAME_PTR32(BPDLight) lights;
-    int unknown28;
-    int unknown2c;
-};
+#include "game/BPDRecords.h"
 
 BPDLight g_DefaultLights[4] = {
-    {1, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {16.0f, 16.0f, 16.0f}, 1.0f, 0},
-    {2, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, 1.0f, 0},
-    {2, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f}, {64.0f, 64.0f, 64.0f}, 1.0f, 0},
-    {2, {0.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {128.0f, 128.0f, 128.0f}, 1.0f, 0},
+    {1, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {16.0f, 16.0f, 16.0f}, {1.0f}, 0},
+    {2, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f}, 0},
+    {2, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f}, {64.0f, 64.0f, 64.0f}, {1.0f}, 0},
+    {2, {0.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {128.0f, 128.0f, 128.0f}, {1.0f}, 0},
 };
 
 BPDLightVolume g_DefaultLightVolume = {{0.0f, 0.0f, 0.0f}, 0.0f, 0.0f, 0.0f, 0, 0, 4, g_DefaultLights, 0, 0};
-
-typedef unsigned char LightColorFrame[4];
-
-/* inferred: an animated light's record (position, range, mode, frames, colours, intensities) */
-struct MOH_animatedLight_Struct {
-    unsigned char unknown00[16];
-    float position[3];
-    unsigned char unknown1c[18];
-    short range;
-    unsigned char unknown30[24];
-    unsigned long crc;
-    unsigned char unknown4c[36];
-    unsigned char mode;
-    unsigned char unknown71;
-    short frameCount;
-    GAME_PTR32(LightColorFrame) colors;
-    GAME_PTR32(float) intensities;
-};
 
 class CTriangle;
 class CPlane;
@@ -504,7 +461,7 @@ void CLight::SetDefaultLight(EDefaultLights light, CVector3 direction, CColor co
     g_DefaultLights[light].color[0] = r;
     g_DefaultLights[light].color[1] = g;
     g_DefaultLights[light].color[2] = b;
-    g_DefaultLights[light].intensity = intensity;
+    g_DefaultLights[light].intensity.value = intensity;
 }
 
 CLight::~CLight() {
@@ -598,8 +555,8 @@ void CLight::GetUpward(CVector3& v) const {
 }
 
 CPropertyAnimLight::CPropertyAnimLight(MOH_animatedLight_Struct* data) : m_data(data), m_frame(0), m_reverse(0) {
-    SetPosition(CVector3(data->position[0], data->position[1], data->position[2]));
-    SetRange((float)data->range / 16.0f);
+    SetPosition(CVector3(data->core.position[0], data->core.position[1], data->core.position[2]));
+    SetRange((float)data->core.size[0] / 16.0f);
 }
 
 CPropertyAnimLight::~CPropertyAnimLight() {
@@ -643,7 +600,7 @@ void CPropertyAnimLight::BeginUpdate(float delta) {
         }
         break;
     }
-    unsigned char* color = m_data->colors[m_frame];
+    unsigned char* color = m_data->colors.frames[m_frame];
     float r;
     float g;
     float b;
@@ -672,7 +629,7 @@ void CInstancedAnimLight::Destroy() {
 
 CInstancedAnimLight* CAnimLightManager::Create(unsigned long crc) {
     for (int i = 0; i < m_lightCount; i++) {
-        if (crc == m_lights[i].crc) {
+        if (crc == m_lights[i].core.crc) {
             CInstancedAnimLight* light = m_instanced.Alloc();
             if (light) {
                 light = new (light) CInstancedAnimLight(&m_lights[i]);

@@ -1240,35 +1240,35 @@ int _LoadPropertyData(MOH_particle_Struct* object, int field) {
     case 26:
         return object->field8c;
     case 27:
-        return object->field90;
+        return object->params.words.field90;
     case 28:
-        return object->field94;
+        return object->params.words.field94;
     case 29:
-        return object->field98;
+        return object->params.words.field98;
     case 30:
-        return object->field9c;
+        return object->params.words.field9c;
     case 31:
-        return object->fielda0;
+        return object->params.words.fielda0;
     case 32:
-        return object->fielda4;
+        return object->params.words.fielda4;
     case 33:
-        return object->fielda8;
+        return object->params.words.fielda8;
     case 34:
-        return object->fieldac;
+        return object->params.words.fieldac;
     case 35:
-        return object->fieldb0;
+        return object->params.words.fieldb0;
     case 36:
-        return object->fieldb4;
+        return object->params.words.fieldb4;
     case 37:
-        return object->fieldb8;
+        return object->params.words.fieldb8;
     case 38:
-        return object->fieldbc;
+        return object->params.words.fieldbc;
     case 39:
-        return object->fieldc0;
+        return object->params.words.fieldc0;
     case 40:
-        return object->fieldc4;
+        return object->params.words.fieldc4;
     case 41:
-        return object->fieldc8;
+        return object->params.words.fieldc8;
     case 42:
         return object->field71;
     case 43:
@@ -1288,21 +1288,21 @@ int _LoadPropertyData(MOH_particle_Struct* object, int field) {
     case 50:
         return object->field79;
     case 51:
-        return object->fieldcc;
+        return object->params.words.fieldcc;
     case 52:
-        return object->fieldd0;
+        return object->params.words.fieldd0;
     case 53:
-        return object->fieldd4;
+        return object->params.words.fieldd4;
     case 54:
-        return object->fieldd8;
+        return object->params.words.fieldd8;
     case 55:
-        return object->fielddc;
+        return object->params.words.fielddc;
     case 56:
-        return object->fielde0;
+        return object->params.words.fielde0;
     case 57:
-        return object->fielde4;
+        return object->params.words.fielde4;
     case 58:
-        return object->fielde8;
+        return object->params.words.fielde8;
     case 59:
         return object->field7a;
     case 60:

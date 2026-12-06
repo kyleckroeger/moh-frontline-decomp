@@ -9,6 +9,51 @@
 
 #include "game/BPDRecords.h"
 
+// A particle record's +0x90..+0xeb: propdat swaps the words one by one, the particle
+// system reads them as floats.
+struct BPDParticleWords {
+    int field90;
+    int field94;
+    int field98;
+    int field9c;
+    int fielda0;
+    int fielda4;
+    int fielda8;
+    int fieldac;
+    int fieldb0;
+    int fieldb4;
+    int fieldb8;
+    int fieldbc;
+    int fieldc0;
+    int fieldc4;
+    int fieldc8;
+    int fieldcc;
+    int fieldd0;
+    int fieldd4;
+    int fieldd8;
+    int fielddc;
+    int fielde0;
+    int fielde4;
+    int fielde8;
+};
+
+struct BPDParticleValues {
+    float extents[12];                 // the box corners, local to the record
+    float velocity[3];                 // +0xc0
+    int fieldcc;
+    int fieldd0;
+    int fieldd4;
+    int fieldd8;
+    int fielddc;
+    int fielde0;
+    float rotationSpeed[2];            // +0xe4
+};
+
+union BPDParticleParams {
+    BPDParticleWords words;
+    BPDParticleValues values;
+};
+
 struct MOH_particle_Struct {
     MOH_core_Struct core;
     unsigned char field70;
@@ -34,30 +79,8 @@ struct MOH_particle_Struct {
     unsigned char unknown86[2];
     int field88;
     int field8c;
-    int field90;
-    int field94;
-    int field98;
-    int field9c;
-    int fielda0;
-    int fielda4;
-    int fielda8;
-    int fieldac;
-    int fieldb0;
-    int fieldb4;
-    int fieldb8;
-    int fieldbc;
-    int fieldc0;
-    int fieldc4;
-    int fieldc8;
-    int fieldcc;
-    int fieldd0;
-    int fieldd4;
-    int fieldd8;
-    int fielddc;
-    int fielde0;
-    int fielde4;
-    int fielde8;
-    GAME_PTR32(void) fieldec;          // the particle shape
+    BPDParticleParams params;          // +0x90
+    GAME_PTR32(void) shape;            // +0xec, relocated by propdat
 };
 
 struct BPDPathFindingNode;

@@ -23,14 +23,7 @@ struct _aifilter_simple_v3 {
     float z;
 };
 
-#include "game/GamePtr32.h"
-
-/* Inferred: a poly path record (id, point count, point offset). */
-struct BPDPolyPath {
-    unsigned long id;
-    int count;
-    GAME_PTR32(_aifilter_simple_v3) points;
-};
+#include "game/BPDRecords.h"
 
 class CAISplinePathManager {
 public:

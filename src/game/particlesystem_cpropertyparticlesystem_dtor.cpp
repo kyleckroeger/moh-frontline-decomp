@@ -50,19 +50,7 @@ public:
 
 #include "game/GamePtr32.h"
 
-struct MOH_particle_Struct {
-    unsigned char unknown00[16];
-    float position[3];
-    CQuaternion rotation;
-    unsigned char unknown2c[28];
-    unsigned long id;
-    unsigned char unknown4c[68];
-    float extents[12];
-    float velocity[3];
-    unsigned char unknownCC[24];
-    float rotation_speed[2];
-    GAME_PTR32(void) shape;
-};
+#include "game/BPDFile.h"
 
 class CDmaPacket;
 
@@ -204,7 +192,7 @@ class CInstancedParticleSystem : public CPropertyParticleSystem {
 public:
     CInstancedParticleSystem(MOH_particle_Struct* props) : CPropertyParticleSystem(props) {
         m_seed = rand();
-        m_velocity = CVelocity(props->velocity[0], props->velocity[1], props->velocity[2]);
+        m_velocity = CVelocity(props->params.values.velocity[0], props->params.values.velocity[1], props->params.values.velocity[2]);
     }
     virtual ~CInstancedParticleSystem();
     void* operator new(unsigned long, void* p) { return p; }
@@ -216,16 +204,16 @@ public:
 };
 
 static inline void Setup(CPropertyParticleSystem* ps) {
-    ps->m_props->rotation.GetMatrix(ps->m_matrix);
-    ps->m_matrix.SetPos(CVector3(ps->m_props->position[0], ps->m_props->position[1], ps->m_props->position[2]));
+    ps->m_props->core.rotation.GetMatrix(ps->m_matrix);
+    ps->m_matrix.SetPos(CVector3(ps->m_props->core.position[0], ps->m_props->core.position[1], ps->m_props->core.position[2]));
     CMatrix inverse;
     inverse.FastInverse(ps->m_matrix);
     CVector3 velocity;
     ps->GetVelocity(velocity);
     inverse.TransformVector(velocity, velocity);
-    ps->m_props->velocity[0] = velocity.d.v[0];
-    ps->m_props->velocity[1] = velocity.d.v[1];
-    ps->m_props->velocity[2] = velocity.d.v[2];
+    ps->m_props->params.values.velocity[0] = velocity.d.v[0];
+    ps->m_props->params.values.velocity[1] = velocity.d.v[1];
+    ps->m_props->params.values.velocity[2] = velocity.d.v[2];
 }
 
 
@@ -247,34 +235,34 @@ static inline void SortExtents(CPropertyParticleSystem* ps, int i, const CVector
     float hx = a.d.v[0] > b.d.v[0] ? a.d.v[0] : b.d.v[0];
     float hy = a.d.v[1] > b.d.v[1] ? a.d.v[1] : b.d.v[1];
     float hz = a.d.v[2] > b.d.v[2] ? a.d.v[2] : b.d.v[2];
-    ps->m_props->extents[i + 0] = lx;
-    ps->m_props->extents[i + 1] = ly;
-    ps->m_props->extents[i + 2] = lz;
-    ps->m_props->extents[i + 3] = hx;
-    ps->m_props->extents[i + 4] = hy;
-    ps->m_props->extents[i + 5] = hz;
+    ps->m_props->params.values.extents[i + 0] = lx;
+    ps->m_props->params.values.extents[i + 1] = ly;
+    ps->m_props->params.values.extents[i + 2] = lz;
+    ps->m_props->params.values.extents[i + 3] = hx;
+    ps->m_props->params.values.extents[i + 4] = hy;
+    ps->m_props->params.values.extents[i + 5] = hz;
 }
 
 CPropertyParticleSystem::CPropertyParticleSystem(MOH_particle_Struct* props) {
     m_v208.Set(0.0f, 0.0f, 0.0f);
     m_v224.Set(0.0f, 0.0f, 0.0f);
     m_props = props;
-    m_hasRotation = 0.0f != m_props->rotation_speed[0] || 0.0f != m_props->rotation_speed[1];
-    props->rotation.GetMatrix(m_matrix);
-    m_matrix.SetPos(CVector3(props->position[0], props->position[1], props->position[2]));
+    m_hasRotation = 0.0f != m_props->params.values.rotationSpeed[0] || 0.0f != m_props->params.values.rotationSpeed[1];
+    props->core.rotation.GetMatrix(m_matrix);
+    m_matrix.SetPos(CVector3(props->core.position[0], props->core.position[1], props->core.position[2]));
     CMatrix inverse;
     inverse.FastInverse(m_matrix);
     CVector3 velocity;
     GetVelocity(velocity);
     inverse.TransformVector(velocity, velocity);
-    m_props->velocity[0] = velocity.d.v[0];
-    m_props->velocity[1] = velocity.d.v[1];
-    m_props->velocity[2] = velocity.d.v[2];
-    CVector3 a(m_props->extents[0], m_props->extents[1], m_props->extents[2]);
-    CVector3 b(m_props->extents[3], m_props->extents[4], m_props->extents[5]);
+    m_props->params.values.velocity[0] = velocity.d.v[0];
+    m_props->params.values.velocity[1] = velocity.d.v[1];
+    m_props->params.values.velocity[2] = velocity.d.v[2];
+    CVector3 a(m_props->params.values.extents[0], m_props->params.values.extents[1], m_props->params.values.extents[2]);
+    CVector3 b(m_props->params.values.extents[3], m_props->params.values.extents[4], m_props->params.values.extents[5]);
     SortExtents(this, 0, a, b);
-    a = CVector3(m_props->extents[6], m_props->extents[7], m_props->extents[8]);
-    b = CVector3(m_props->extents[9], m_props->extents[10], m_props->extents[11]);
+    a = CVector3(m_props->params.values.extents[6], m_props->params.values.extents[7], m_props->params.values.extents[8]);
+    b = CVector3(m_props->params.values.extents[9], m_props->params.values.extents[10], m_props->params.values.extents[11]);
     SortExtents(this, 6, a, b);
     m_textureBin = FindBin(m_props->shape);
 }
