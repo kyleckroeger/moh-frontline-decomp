@@ -151,6 +151,17 @@ m_scenePrev/m_sceneNext; CStaticObject +0x24 -> m_link). Relaunched as hA5.
     constructor to the header. Covers objcreate_createplayer (patch ready), bsbifunc_dump, bsbifunc_mpprompt,
     cdbgeom_volbox_ctor, cdbobject_intersect/_leaf/_trigroups.
 
+dB done 12-06 (353c6c3c..f8844e77: BPDRecords.h/BPDFile.h, 19+ units; BIFFile.h with GAME_BIF_FUNCTION accessors and
+the 75 BSBuiltinView copies on BIFEntry; on-disc records CVolBoxRecord, CTextureRecord, CMSHMatBinRecord,
+CCPTMatBinRecord, CPartBinRecord). Port hand-off grows by: GAME_BIF_FUNCTION/GAME_SET_BIF_FUNCTION side table, CDMesh
+vertex offsets (rebased with `+= this`). Relaunched as dB2.
+Coordinator decisions on dB's questions (reversible):
+(g) Where propdat and the readers disagree on a field's type, the field's meaning depends on the record kind: use a
+    named union (or per-kind record structs) when every user stays byte-exact; otherwise the reader keeps its own view
+    for now. No casts that re-interpret bits (they change code).
+(h) A view shared by several record kinds is typed as the shared core plus per-kind records; a player record is not
+    typed as MOH_enemy_Struct unless their layouts are identical (then a typedef with a comment).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
