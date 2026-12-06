@@ -30,7 +30,7 @@ declaration per class. It sets the overall order; these priorities apply within 
 ## What is left
 
 <!-- sync_docs:status -->
-Verified: **1,354,048 / 1,414,572 code bytes (95.72%)**. Left: about 60.4 KB in 42 functions across 29 source files.
+Verified: **1,354,728 / 1,414,572 code bytes (95.77%)**. Left: about 59.7 KB in 40 functions across 29 source files.
 
 | Priority | Area | Left | Main files |
 | ---: | --- | ---: | --- |
@@ -39,17 +39,17 @@ Verified: **1,354,048 / 1,414,572 code bytes (95.72%)**. Left: about 60.4 KB in 
 | 1 | Scripting and level objects | 8.8 KB | `bsfile.cpp`, `objcreate.cpp`, `bsbifunc.cpp` |
 | 1 | AI | 4.3 KB | `AIFilter.cpp`, `PathNodeList.cpp` |
 | 2 | Rendering | 11.5 KB | `particlesystem.cpp`, `compartment.cpp`, `scene.cpp`, `font.cpp` |
-| 2 | Audio | 5.8 KB | `path.c`, `salloc.c` |
-| 2 | System | 2.0 KB | `debug_prof.cpp`, `aramalloc.cpp` |
+| 2 | Audio | 5.4 KB | `path.c`, `salloc.c` |
+| 2 | System | 1.7 KB | `debug_prof.cpp`, `aramalloc.cpp` |
 | 2 | Shell and HUD | 0.9 KB | `ShellMenu.cpp` |
 | 2 | Video | 0.6 KB | `swvideodisplaylist.cpp` |
 | 3 | Multiplayer (by name) | 3.4 KB | `DrawFragCount`, `InitMultiplayer` |
 
 Priority 1 is 36.1 KB and would take the project to 98.3% at most.
 
-Partial-source sweep: 1 code-exact, not yet linked (1.2 KB), 41 consistent (59.1 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
+Partial-source sweep: 1 code-exact, not yet linked (1.2 KB), 39 consistent (58.5 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
 
-Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 40 of the 42 drafts proven in play (`docs/Dolphin.md`).
+Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 38 of the 40 drafts proven in play (`docs/Dolphin.md`).
 <!-- /sync_docs:status -->
 
 All of it is game and engine C/C++, and most of those files are already partly
@@ -210,7 +210,8 @@ with a scoring-harness padding array. It waits for a player.cpp merge (multiplay
 
 **Accepted by the maintainer (2026-11-30, "go with your suggestions", deep-dive run questions):**
 - The no-op pair `sum = a + 1; sum -= 1;` where it reproduces an `addi rX,rY,0` the original has (GC 1.3 units:
-  random, iSNDrandom). It adds no storage and no instruction the original lacks.
+  random, iSNDrandom). It adds no storage and no instruction the original lacks. Landed 2026-12-06 spelled
+  `c = a + 1; c = b + c - 1;` (the same pair in one statement, which also gives the original's add operand order).
 - toilet.cpp's linker-stripped gap function `TLT_GetLevelFileName` (TLT_Init's own sprintf), as the 2026-11-13 gap form.
 - Assignment inside an expression into a named local the function really reuses (GetObjInfo `(targetOffset = ...)`,
   UpdateAnimation `(fx = front.x)`); distinct from the declined chained copies.

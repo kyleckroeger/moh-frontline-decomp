@@ -1,10 +1,9 @@
-// tier B run 2026-12-05: [bA] 21 -> 1 (same forms as iSNDrandom.8015f934.c) under GC 1.3 (compiler_version 1.3; GC 1.3 allocator tracer scratch/loop9/bA/tr13.py).
-// Steps 2-4 reuse the carry-in parameter as the sum and step 1 reuses it too (first web = *src), with a passed as
-// a 4th parameter: a reused variable's later web is a late '@' temp, which gives the original's colours (nmap: 0
-// mismatching nodes). Left: step 1's `add r7,r7,r3` (orig `add r7,r3,r7`, operand order of c += b).
+// random.cpp: the game's own 192-bit add-with-carry random generator (the same algorithm as the sound
+// library's iSNDrandom in srandom.c). Compiled with GC 1.3 (the original keeps `addi r7,r4,0`, which 1.3.2 folds).
+// Step 1's first carry-in is zero: `c = a + 1; ... b + c - 1` is the accepted no-op pair (docs/Remaining.md) that
+// leaves the original's `addi rX,rY,0`; `a` is passed as a 4th parameter and `b = c` holds the carry-in's first web
+// (maintainer ruling 2, 2026-12-06), and steps 2-4 reuse the carry-in parameter as the sum.
 unsigned long seed[6] = { 0xf22d0e56, 0x883126e9, 0xc624dd2f, 0x0702c49c, 0x9e353f7d, 0x6fdf3b64 };
-
-
 
 static inline unsigned char addc2(unsigned long* dst, unsigned long b, unsigned long c) {
     unsigned long const a = *dst;
@@ -20,8 +19,7 @@ static inline unsigned char addc(unsigned long* dst, unsigned long* src, unsigne
     c = *src;
     unsigned long b = c;
     c = a + 1;
-    c -= 1;
-    c += b;
+    c = b + c - 1;
     unsigned char carry = 0;
     if (c < b || c < a) carry = 1;
     *dst = c;

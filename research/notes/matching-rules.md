@@ -578,3 +578,15 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
 - **nmap.py SDA fix**: research/tools/alloc/nmap.py now maps the original's `addi rX,r13,d` to our relocated
   `li rX,0`. Earlier nmap verdicts on functions whose locals hold an SDA address (e.g. a `short* list = sdaArray`)
   may have been spurious STUCKs.
+
+## Loop 10 (2026-12-06, scratch/loop10)
+- **`c = b + c - K` after `c = a + K` gives `addi c,a,0; add c,b,c`** (one, random/iSNDrandom, GC 1.3): the
+  reassociated `(b + c) - K` is emitted ADD c,b,c ... with the constant moved next to the earlier `+K`, the backend
+  merges the pair into `ADDI c,a,0` (kept under GC 1.3) and the add keeps the source's b-first operand order.
+  `c -= K; c += b` gives `add c,c,b`; `c += b - K`, `c -= K - b`, `c = c - K + b`, `c = b - K + c` all keep three
+  instructions (the constant goes after the add).
+- **A user-declared copy constructor changes by-value temporaries** (aim_cb on CVector3.h): `CVector3 su = s * up`
+  (free operator* building a named `r` and returning it) adds a stack copy per use; the header's original `Scale` has
+  none. `CVector3 diff = target;` (copy-init through the header's copy ctor) and `CVector3 diff; diff = target;`
+  (operator=, a cast copy) give the same lfd/stfd pair but different CSE numbering of the later diff.x/y/z loads.
+

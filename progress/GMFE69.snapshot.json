@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1354048,
+    "matching_code_bytes": 1354728,
     "total_executable_code_bytes": 1414572,
-    "percent": 95.72139134664054,
+    "percent": 95.76946242396994,
     "categories": {
-      "reconstructed_game": 1117288,
+      "reconstructed_game": 1117968,
       "restored_library": 236760
     },
-    "matching_functions": 4967
+    "matching_functions": 4969
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -194,6 +194,7 @@
     "src/ea/pathxSND.c": "792e5337a32ec76b88c693bf79a52cab7bc5721ab39d14381f4c15daf07fcbe0",
     "src/ea/printn3.cpp": "e260e8f11be93a4af6246aa0777791744bb479c223f80e9e78618811d1780c4b",
     "src/ea/printstr.cpp": "c90a47ec14ae903b7a61de3261078e6a7c3c921771838acb52d059f5a1abeea6",
+    "src/ea/random.cpp": "33cea17b53c89ce3b918648bb97b23bd353c697d5d1c2994856d8d38e090b7f1",
     "src/ea/rcmp2real.cpp": "1d046950eca9f279ad901b132d22290eb4f44d42d4605181f63b1b097122ac25",
     "src/ea/rcmp_mpc_codec_chunk_types.cpp": "b996231c1c402b6ecdd813bb69df3ae8a3580e537b71dd9fa91e238690bb3635",
     "src/ea/recon.cpp": "fa3159c198f40551a06bf9b84671b896f378e6e33c5693157cd6e56bface4521",
@@ -293,7 +294,7 @@
     "src/ea/spktplay.c": "9a642c5a6b8167490813c3bc53b0f0a115b2983f3163fd24f29c06b0b76871a0",
     "src/ea/splysdef.c": "a9c0c6934ca3223c106baf17159de83aaa7db16687efecd10df82ded2b1d5a28",
     "src/ea/spoutlat.c": "a1d7da3e55226f65c8871111fb1c3c281232dcaefa174cf0551e91a99e313408",
-    "src/ea/srandom.c": "e751340e45d9620e14ad2823eb0e0b70cbcd88fcff49af8df2446129115c8c87",
+    "src/ea/srandom.c": "1053c11049048450ad3bcd1cac1b1d4c44732551c505e0496f950be8e5ccb7f6",
     "src/ea/sresopat.c": "4c1d313083b31727fed7bc973879786094eba0259274cbb8367ddb89a6053c4b",
     "src/ea/srrange.c": "09c74bfc5c6aafd0cf8517454512d2bbadac4a8bb57cda77ccf7ca0e94ec8f28",
     "src/ea/sserver.c": "8be4cf6dbfe6380628466c22e501c2a13aeae8a64992f56408980746e2a2f881",
@@ -2199,7 +2200,7 @@
     "config/GMFE69/printf.json": "99130232b41dba4e0aa3f60aeb58e6020463cc30757edc204a72c608f46a890d",
     "config/GMFE69/printn3.json": "1b059db9124e39533bcc03c1a998aba35679bdfacb741be624a406fc37db7524",
     "config/GMFE69/printstr.json": "9c64a06970cb50b27f9738548b3157281a13fd990a3eb1f407ae9141479556f4",
-    "config/GMFE69/project.json": "cab69870432ccbdba8215ec84701898fd298f397882f80535ee17e9c3056a3e5",
+    "config/GMFE69/project.json": "8f6fd70e5588d4ef7484d7a32d0643c20556424712def8036792c4417c0f5b07",
     "config/GMFE69/projectilebullet.json": "7a0f30a70e9ce38b5ac6ce3ecbf135006a8a8966279b4859d437e42606008fcb",
     "config/GMFE69/propdat.json": "ce931bde11e8e719ababc4e68de3e9611c2fc5bf84aa172a484d1e6022a24fdf",
     "config/GMFE69/proxtrig_leafs.json": "882391c73477ca8570b60736d7acc0618f0716f6c567b434923f82bd6348043c",
@@ -2216,6 +2217,7 @@
     "config/GMFE69/quaternion.json": "06392beb5e9cc33d44f8014e337cb0e4e7468fbacc21ebf0a8237806ca87e2d8",
     "config/GMFE69/quaternion_matrix.json": "c9d7f30e9e7eaab83255d7c24c84c3d30b6c2f5b9e0e818a4c3cd234ba9ff11c",
     "config/GMFE69/rand.json": "958d1564ced02e430faca2258c920c5b7f36bd3ba70f168d2cbb54dace181f59",
+    "config/GMFE69/random.json": "fbc66190ccc3f5179fb4f2c871e51dd671393bbf65e0ff1a90eb90df1fb3fdb0",
     "config/GMFE69/rcmp2real.json": "7a6660763df07bcc921df0044bbfbe2c11bf23eb576075092436214c3c81b4d5",
     "config/GMFE69/rcmp_main.json": "3ef4b38acb9614e70dd404f787600185f3f5b4c9e20d612ad439962eb118425f",
     "config/GMFE69/rcmp_mpc_codec.json": "7136c44422a28df5f30f8469563f83951aef47173261684699ecabd4b780ad42",
@@ -2373,7 +2375,7 @@
     "config/GMFE69/splysdef.json": "1638d2f55f48444894a7ccfb52aff3a616b52b1a6e9df0c16050153b8210b5d2",
     "config/GMFE69/spoutlat.json": "4553cd58f368d1b6f94792e9bfc0e27722cb316ad252e27044d73174905b56bb",
     "config/GMFE69/sprite.json": "e533f95083aff99309b202b95c423885b276c48eb724cbd98d9e34f9a42e5000",
-    "config/GMFE69/srandom.json": "5b76703fc74b3d2999874866b5dc8000d6409377e1795965b9428ee22594ebda",
+    "config/GMFE69/srandom.json": "68d8fc4d32cd2edd0036ace166d08323b3a23cec08612608cce0b55c325afb88",
     "config/GMFE69/sresopat.json": "0326091f37307189def68532b5e49f21e4d66036974bad0c284294b67928558d",
     "config/GMFE69/srrange.json": "c40af795f9ba69dc137d2a911904e9b2d80da86aa67e87ebab6d69919b7165ab",
     "config/GMFE69/sserver.json": "9b208b0046322b393a79f907525977b2600c41d97ac07ed9d38c2be104414709",
@@ -16877,10 +16879,10 @@
     {
       "id": "srandom",
       "category": "reconstructed_game",
-      "functions": 1,
-      "code_bytes": 92,
+      "functions": 2,
+      "code_bytes": 432,
       "compiler_family": "GC",
-      "compiler_version": "1.3.2",
+      "compiler_version": "1.3",
       "compiler_flags": [
         "-nodefaults",
         "-proc",
@@ -16910,8 +16912,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "577cb3f308202480d146e49dc548959e16bc541e364b704ed3df5e87d1a6879f",
-      "linked_sha256": "e2f650ab35e234ea4e6abfc0677b1cb176fca25d06d87006be3f7a17a4a2a630"
+      "object_sha256": "350d9cd00cb6fa3cf45023a8b3445507da852833bb5eb6820f3f290fccd49339",
+      "linked_sha256": "ae316b243ceb45e3698a3145fc6c7d5a67c5fdd3bedb758378c5466cccf3feee"
     },
     {
       "id": "supxaf",
@@ -43268,6 +43270,45 @@
       "discarded_functions": [],
       "object_sha256": "0d0234cae9249094dfb97001f1be63d6b1e396fd237e667cb28b3ce1cd333e46",
       "linked_sha256": "a6ba53f818374b46a8efaa6e7a24900a860e16142eecb4570683fe01f243abf1"
+    },
+    {
+      "id": "random",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 340,
+      "compiler_family": "GC",
+      "compiler_version": "1.3",
+      "compiler_flags": [
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "off",
+        "-O4,p",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-str",
+        "reuse",
+        "-use_lmw_stmw",
+        "off",
+        "-fp_contract",
+        "on"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "98ad441462201f0c009f401cf8ba5d97cad007c577345f55fca16e89a5f4b4a8",
+      "linked_sha256": "b3ff95046a9f1a41691e9b1779b499fb95faeed66fc913b880d55d8ddda19b64"
     }
   ],
   "code_map": {
@@ -43734,18 +43775,6 @@
         ]
       },
       {
-        "name": "Unknown file/.text @ 8014f114",
-        "ranges": [
-          {
-            "address": "0x8014f114",
-            "size": 340,
-            "kind": "function",
-            "name": "random",
-            "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
         "name": "Unmatched files/aramalloc.cpp [local symbols only]",
         "file_record": 395,
         "file_name": "aramalloc.cpp",
@@ -43770,18 +43799,6 @@
             "kind": "function",
             "name": "SNDVOICEI_alloc__FiiPiii",
             "evidence": "private-reference"
-          }
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 8015f934",
-        "ranges": [
-          {
-            "address": "0x8015f934",
-            "size": 340,
-            "kind": "function",
-            "name": "iSNDrandom__Fv",
-            "evidence": "unknown-file"
           }
         ]
       },

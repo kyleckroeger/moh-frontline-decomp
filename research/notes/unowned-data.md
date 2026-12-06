@@ -174,7 +174,7 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   emptyString (messages), with their strings in .rodata: two fragments, so a merge.
 - Named constants in pooled .sdata2 (CONTACT_EPSILON/_SQRD in collision, TIME_STEP_EPSILON and
   MAX_TIME_STEP in scene, DEFAULT_FOV in player, CCamera::ASPECT_4x3): owning them needs the unit's
-  .sdata2 unpooled in the original's order. random.cpp's `seed` (.data): random.cpp has no unit.
+  .sdata2 unpooled in the original's order. random.cpp's `seed` (.data): owned since 2026-12-06 (unit random, mA).
 - sndvoicereserved (salloc.c): research/drafts/SNDVOICEI_alloc.8015d530.c defines it; owning it in
   salloc would duplicate the pure link's definition until that function lands.
 - Vtables and RTTI records of multi-unit files (particlesystem, AIFilter, player, compartment,

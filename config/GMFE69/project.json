@@ -986,7 +986,8 @@
     "DSPCode.json",
     "errno.json",
     "float.json",
-    "mbdefault.json"
+    "mbdefault.json",
+    "random.json"
   ],
   "progress": {
     "code_bytes": 1414572,
