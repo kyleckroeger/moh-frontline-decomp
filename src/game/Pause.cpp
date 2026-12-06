@@ -195,9 +195,12 @@ extern int g_PauseScreenLockedController;
 extern CheatsView g_cheats;
 extern ObjectiveTextTableView umTable;
 
-extern ObjectiveListView theObjectiveList;
-extern char g_cheatSequence[9]; // file-local in the original
-extern unsigned int g_cheatSequenceIndex; // file-local in the original
+// The file's globals in the original's .bss and .sbss order. g_unplugged is set by
+// the controller code elsewhere; the original places it in this file's .sbss.
+static char g_cheatSequence[9];
+ObjectiveListView theObjectiveList;
+static unsigned int g_cheatSequenceIndex;
+bool g_unplugged;
 
 class Pause {
 public:

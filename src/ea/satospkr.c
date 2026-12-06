@@ -16,7 +16,7 @@ struct SNDGSVIEW {
     unsigned char unknown098[416];
 };
 
-extern signed char sndaztospkr[256][4];
+signed char sndaztospkr[256][4];
 extern SNDGSVIEW sndgs;
 
 static inline signed char shape(int v) {

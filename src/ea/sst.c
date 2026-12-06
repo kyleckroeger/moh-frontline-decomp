@@ -31,7 +31,9 @@
 // different types or volatility (the packet player, the serial word, the
 // external flag), the stream record has an anonymous union of both views.
 extern "C" char sndgs[];
-extern "C" void* sndss[];
+extern "C" {
+void* sndss[32] __attribute__((aligned(32)));
+}
 
 struct TAGGEDPATCH;
 

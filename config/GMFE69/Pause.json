@@ -61,6 +61,18 @@
       "address": "0x80178298",
       "size": 303,
       "type": 1
+    },
+    {
+      "name": ".bss",
+      "address": "0x801f70e0",
+      "size": 816,
+      "type": 8
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034ec98",
+      "size": 5,
+      "type": 8
     }
   ],
   "functions": [
@@ -178,8 +190,6 @@
     "g_PauseScreenLockedController": "0x8034e2c8",
     "g_Shell": "0x80195090",
     "g_bInMultiplayerMode": "0x8034eca5",
-    "g_cheatSequence": "0x801f70e0",
-    "g_cheatSequenceIndex": "0x8034ec98",
     "g_cheats": "0x80196a94",
     "g_inputMgr": "0x801ec80c",
     "g_scene": "0x8019484c",
@@ -190,22 +200,17 @@
     "iSirenUpdate__7IStudioFUl": "0x8008b660",
     "memcpy": "0x800094f8",
     "strncmp": "0x8013fe94",
-    "theObjectiveList": "0x801f70ec",
     "umTable": "0x801ef3ec"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [
-    "g_cheatSequence",
-    "g_cheatSequenceIndex"
-  ],
+  "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
     "g_NumPlayers",
     "g_PauseScreenLockedController",
-    "g_bInMultiplayerMode",
-    "g_cheatSequenceIndex"
+    "g_bInMultiplayerMode"
   ],
   "original_file": "Pause.cpp",
   "original_file_index": 8565,

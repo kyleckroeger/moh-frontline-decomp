@@ -40,6 +40,12 @@
       "address": "0x8015b13c",
       "size": 4172,
       "type": 1
+    },
+    {
+      "name": ".bss",
+      "address": "0x803407e0",
+      "size": 128,
+      "type": 8
     }
   ],
   "functions": [
@@ -177,8 +183,7 @@
     "iSNDserverremoveclient__FPFv_v": "0x80153110",
     "memcmp": "0x8013d644",
     "memset": "0x80009410",
-    "sndgs": "0x80340860",
-    "sndss": "0x803407e0"
+    "sndgs": "0x80340860"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],

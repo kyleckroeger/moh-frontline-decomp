@@ -40,6 +40,12 @@
       "address": "0x8015f538",
       "size": 784,
       "type": 1
+    },
+    {
+      "name": ".bss",
+      "address": "0x80340a98",
+      "size": 1024,
+      "type": 8
     }
   ],
   "functions": [
@@ -57,7 +63,6 @@
     }
   ],
   "externals": {
-    "sndaztospkr": "0x80340a98",
     "sndgs": "0x80340860"
   },
   "undefined_in_discarded_code": [],

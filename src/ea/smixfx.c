@@ -18,7 +18,9 @@
 // (the mixer as in smixer_create.c). The file's last function,
 // MIX_getwetbuffer, returns the wet (effects) buffer, sndfx.
 extern "C" void* memset(void*, int, unsigned long);
-extern "C" float sndfx[];
+extern "C" {
+float sndfx[481];
+}
 
 extern int filtermodsizetable[];
 

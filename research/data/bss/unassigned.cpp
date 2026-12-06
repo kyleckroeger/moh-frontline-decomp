@@ -30,7 +30,6 @@ public:
     static int m_ModeCounter1;
 };
 
-unsigned char g_frame_cache[0xc800] __attribute__((aligned(32))); // ARAM DMA target: must be 32-byte aligned
 unsigned char g_scratch_pad[0x4000]; // no source names its type yet
 char movementText[14][24] __attribute__((aligned(32)));
 char MovementText[15][24];
@@ -43,9 +42,7 @@ PATHSTATEVIEW pfstates[4];
 PADStatus vgPadStatus[4] __attribute__((aligned(32)));
 PADStatus gPadStatus[4];
 MEMCLASS* memclass[64];
-void* sndss[32] __attribute__((aligned(32)));
 char sndgs[568];
-signed char sndaztospkr[256][4];
 SNDARAMVIEW sndaram;
 char* g_pLevelBigFile;
 char* g_pShellBriefingLogBigFile;
@@ -96,9 +93,6 @@ unsigned char pathabortmsg[0x4]; // no source names its type yet
 unsigned char pathprintf[0x4]; // no source names its type yet
 unsigned char pathService[0x4]; // no source names its type yet
 unsigned char pathTimer[0x4]; // no source names its type yet
-bool SoundHasBeenInitialized;
-int gMusicBufSize;
-void* gMusicMap;
 int CPerformanceCount::m_ModeCounter0;
 int CPerformanceCount::m_ModeCounter1;
 int MPDquiet_flag;

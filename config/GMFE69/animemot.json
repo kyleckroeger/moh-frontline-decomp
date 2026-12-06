@@ -64,6 +64,12 @@
       "type": 1
     },
     {
+      "name": ".bss",
+      "address": "0x801c6e20",
+      "size": 51264,
+      "type": 8
+    },
+    {
       "name": ".sdata2",
       "address": "0x8034fc70",
       "size": 24,
@@ -207,21 +213,15 @@
     "g_anim_copy_memory_sz": "0x8034e958",
     "g_bDMAToARAM": "0x8034e944",
     "g_bDMAToMRAM": "0x8034e945",
-    "g_frame_cache": "0x801c6e20",
     "g_frame_cache_used": "0x8034e940",
-    "g_fromARAM_request": "0x801d3620",
     "g_num_allocations": "0x8034e950",
-    "g_toARAM_request": "0x801d3640",
     "memcpy": "0x800094f8",
     "printf": "0x8013dc88"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [
-    "g_fromARAM_request",
-    "g_toARAM_request"
-  ],
+  "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
     "end",

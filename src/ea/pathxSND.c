@@ -103,7 +103,7 @@ struct PathxAttrView {
     int unknown00[21];
 };
 
-extern PathxTrackView* pathxinfo[24];
+PathxTrackView* pathxinfo[24];
 extern "C" int SNDSTRM_modifyhold(int, int);
 extern "C" void PATHX_statusall(int);
 extern "C" void SNDSYS_entercritical(void);

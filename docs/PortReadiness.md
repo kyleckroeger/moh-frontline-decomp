@@ -434,6 +434,13 @@ until a face-morph failure, where reads of animation frames from ARAM return 0x4
 probe that patches the morph count, the full 400 s route plays. Finding the writer of 0x486e486e
 is W1 in research/plans/endgame.md (research/notes/pure-link.md).
 
+Unowned data into units, 2026-12-05 (port item 4, agent uA, research/notes/unowned-data.md):
+whole-file units now define the data the image placed from the original: sound.cpp's buffers (with
+`SoundBankHeapStart`, whose `.bss` section marker shows it opens sound.cpp, not Pause.cpp),
+`g_MessageQueue`, `g_frame_cache` and the EA mixer and stream globals. `unowned_data.py`: `.bss`
+1,079,033 -> 64,264 B unowned, `.sbss` 1,215 -> 1,144 B, `.sdata` 907 -> 882 B, `.data` 36,284 ->
+36,264 B; the matching `research/data/` definitions are removed.
+
 Exit: the pure-source link has no undefined symbols, then boots, then passes the step 1
 routes.
 

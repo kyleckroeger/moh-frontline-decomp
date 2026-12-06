@@ -60,6 +60,12 @@
       "type": 1
     },
     {
+      "name": ".bss",
+      "address": "0x801f7410",
+      "size": 96,
+      "type": 8
+    },
+    {
       "name": ".sdata2",
       "address": "0x80350fa8",
       "size": 32,
@@ -222,7 +228,6 @@
     "pathTimer": "0x8034ecb4",
     "pathabortmsg": "0x8034eca8",
     "pathprintf": "0x8034ecac",
-    "pathxinfo": "0x801f7410",
     "printf": "0x8013dc88",
     "sprintf": "0x8013dab4"
   },

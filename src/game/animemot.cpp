@@ -321,10 +321,10 @@ struct FrameFile_t {
     unsigned long* frames;
 };
 
-extern unsigned char g_frame_cache[0xc800];
+unsigned char g_frame_cache[0xc800] __attribute__((aligned(32))); // ARAM DMA target: must be 32-byte aligned
 extern int g_frame_cache_used;
 extern volatile bool g_bDMAToMRAM;
-extern ARQRequest g_fromARAM_request; // file-local in the original
+static ARQRequest g_fromARAM_request;
 
 static inline unsigned char* DMAFrame(unsigned long src, int length) {
     unsigned char* cache;
@@ -356,7 +356,7 @@ extern "C" unsigned char* AnimFileGetFrame(FrameFile_t* file, int frame) {
 
 
 extern void* g_ARAM_poolman;
-extern ARQRequest g_toARAM_request;
+static ARQRequest g_toARAM_request;
 extern unsigned long end;
 extern volatile bool g_bDMAToARAM;
 void DMAToARAMCallback(unsigned long);

@@ -40,6 +40,12 @@
       "address": "0x8015385c",
       "size": 14380,
       "type": 1
+    },
+    {
+      "name": ".bss",
+      "address": "0x80340410",
+      "size": 68,
+      "type": 8
     }
   ],
   "functions": [
@@ -360,7 +366,6 @@
     "iSNDrandom__Fv": "0x8015f934",
     "iSNDsin__Fi": "0x8015f85c",
     "memset": "0x80009410",
-    "sndaems": "0x80340410",
     "sndgs": "0x80340860",
     "strcpy": "0x80140040",
     "strlen": "0x801400f8"

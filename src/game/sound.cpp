@@ -12,7 +12,7 @@ struct SoundPlayOptsView {
     signed char volume;
     unsigned char unknown01[7];
     short m_unknown08;
-    unsigned char unknown0a[54];
+    unsigned char unknown0a[14];
 };
 
 struct SoundSysOptsView {
@@ -324,7 +324,6 @@ public:
     void SetFaceAnimationState(unsigned short, long);
 };
 
-extern CSoldierObject* g_objSound;
 extern unsigned long g_pGenericSoundMemory[20];
 long long MathFunRandomI64(long long, long long);
 
@@ -456,35 +455,39 @@ static void LoadMusicTrack(char*, char*);
 static void UnloadAEMSModules();
 static void UnloadMusic();
 
-extern float g_sfxVolume;
-extern float g_musicVolume;
-extern int gMusicHandle;
-extern int gMusicProjectID;
+// The file's globals, defined in the original's section order (.data, .sdata, .sbss, .bss).
+// gMusicBuf, gMusicBufSize and gMusicMap are defined after AEMS_Pause, whose static
+// sits before them in .sbss. SoundBankHeapStart opens the file's .bss (the original's
+// .bss section symbol for sound.cpp is at its address); its size is SoundBankHeapSize.
+unsigned char SoundBankHeapStart[0x32000];
+int SoundBankHeapSize = 0x32000;
+static float g_sfxVolume = 1.0f;
+static float g_musicVolume = 1.0f;
+static bool g_ambientSourceOnPlayer = true;
+static int g_hAEMSAmbientTrack = -1;
+static int g_AEMSOneShotBankID = -1;
+static int g_AEMSOneShotBankHandle = -1;
+int gMusicHandle = -1;
+int gMusicProjectID = -1;
 extern int gMusicBufSize;
 extern void* gMusicMap;
 extern void* gMusicBuf;
-extern SoundPlayOptsView gMusicOpts;
-extern int g_hAEMSAmbientTrack;
-extern bool g_ambientSourceOnPlayer;
-extern int gAEMSAmbientTrackEvent[5];
-extern int gAEMSbHandle[8];
-extern void* gAEMSBank[8];
-extern int gAEMSBankCount;
-extern void* gAEMSsystem;
-extern bool gAEMSStreamUsed;
-extern char gAEMSStreamBuf[0x32000];
-extern char g_AEMSOneShotMem[0x70800];
-extern int g_AEMSOneShotMemOffset;
-extern int g_AEMSOneShotLoadState;
-extern char g_AEMSOneShotStreamBuf[0xc800];
-extern bool SoundHasBeenInitialized;
-extern unsigned char SoundBankHeapStart[];
-extern int SoundBankHeapSize;
-
-static int g_AEMSOneShotBankID = -1;
-static int g_AEMSOneShotBankHandle = -1;
+static int gAEMSAmbientTrackEvent[5] = {12, 0, 0, 0, 0};
+bool SoundHasBeenInitialized;
+static CSoldierObject* g_objSound;
+static int gAEMSBankCount;
+static void* gAEMSsystem;
+static bool gAEMSStreamUsed;
+int g_AEMSOneShotMemOffset;
+int g_AEMSOneShotLoadState;
+static int gAEMSbHandle[8];
 static CColor _subtitle_rgb[3] = {CColor(255, 255, 255, 128), CColor(255, 255, 0, 128), CColor(0, 255, 0, 128)};
 static CVector3 g_ambientSourcePos(0.0f, 0.0f, 0.0f);
+static void* gAEMSBank[8];
+static char gAEMSStreamBuf[0x32000];
+static char g_AEMSOneShotStreamBuf[0xc800];
+static char g_AEMSOneShotMem[0x70800];
+SoundPlayOptsView gMusicOpts;
 
 void EndianSwap(SOUND_MULTISUBTITLEDATA& data) {
     ChangeEndian(data.id);
@@ -908,6 +911,10 @@ bool AEMS_Pause(bool pause) {
     SNDSYS_leavecritical();
     return !(handle < 0);
 }
+
+void* gMusicBuf;
+int gMusicBufSize;
+void* gMusicMap;
 
 void AEMS_SetVolume(float volume) {
     g_sfxVolume = volume;

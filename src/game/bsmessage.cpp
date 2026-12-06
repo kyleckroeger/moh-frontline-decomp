@@ -152,16 +152,17 @@ struct MessageView {
     };
 };
 
-extern MessageView g_MessageQueue[1024];
-extern int g_MessageQueueHead;
-extern int g_MessageQueueTail;
+// The file's globals in the original's .bss and .sbss order.
 extern int* g_piStackTop;
-extern BSMessageRegistration_struct** g_MessageRegistrationArray;
-extern BSMessageRegistration_struct* g_MessageRegistrationFreeListHead;
-extern BSMessageRegistration_struct* g_MessageRegistrationFreeList;
-extern int g_iBSMessageRegistrationListSize;
-extern unsigned char* g_pBSMessageMemory;
-extern int g_pBSMessageMemoryOffset;
+static MessageView g_MessageQueue[1024];
+static BSMessageRegistration_struct** g_MessageRegistrationArray;
+static BSMessageRegistration_struct* g_MessageRegistrationFreeList;
+static BSMessageRegistration_struct* g_MessageRegistrationFreeListHead;
+static int g_MessageQueueHead;
+static int g_MessageQueueTail;
+int g_iBSMessageRegistrationListSize;
+static unsigned char* g_pBSMessageMemory;
+static int g_pBSMessageMemoryOffset;
 
 bool BSMessageIsGroupCategoryMember(TriggerObject_struct* first, TriggerObject_struct* second, unsigned int match) {
     unsigned int bv;

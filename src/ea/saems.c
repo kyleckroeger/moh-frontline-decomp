@@ -175,7 +175,7 @@ struct SNDAEMSVIEW {
     void (*handlers[6])(int, int*);
 };
 
-extern SNDAEMSVIEW sndaems;
+SNDAEMSVIEW sndaems;
 
 extern void (*SNDAEMS_removesystem)();
 extern int (*SNDAEMS_removemodulebank)(int);

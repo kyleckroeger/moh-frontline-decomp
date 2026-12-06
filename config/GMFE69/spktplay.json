@@ -40,6 +40,12 @@
       "address": "0x8015a6d8",
       "size": 324,
       "type": 1
+    },
+    {
+      "name": ".bss",
+      "address": "0x80340458",
+      "size": 900,
+      "type": 8
     }
   ],
   "functions": [
@@ -63,8 +69,7 @@
     "SNDSYS_leavecritical": "0x80153588",
     "_restgpr_25": "0x80138a54",
     "_savegpr_25": "0x80138a08",
-    "sndgs": "0x80340860",
-    "sndpps": "0x80340458"
+    "sndgs": "0x80340860"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],

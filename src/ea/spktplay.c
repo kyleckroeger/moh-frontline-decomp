@@ -14,14 +14,15 @@ struct SNDPKTPLAYER {
     int arg2;
 };
 
+/* 900 bytes in the original: 32 player slots at +772. */
 struct SNDPPSVIEW {
     char field0[772];
-    SNDPKTPLAYER* players[1];
+    SNDPKTPLAYER* players[32];
 };
 
 extern "C" {
 extern char sndgs[];
-extern SNDPPSVIEW sndpps;
+SNDPPSVIEW sndpps;
 void SNDSYS_entercritical(void);
 void SNDSYS_leavecritical(void);
 }

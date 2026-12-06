@@ -54,6 +54,18 @@
       "address": "0x800112e8",
       "size": 36,
       "type": 1
+    },
+    {
+      "name": ".bss",
+      "address": "0x80198098",
+      "size": 36864,
+      "type": 8
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034e818",
+      "size": 32,
+      "type": 8
     }
   ],
   "functions": [
@@ -111,40 +123,14 @@
     "BSEventProcessImmediateEvents__Fv": "0x8003521c",
     "BSExecuteThread__FP8BSObjectP22BSMachineThread_struct": "0x80037e70",
     "BSUtilGetMemory__Fii": "0x8003b83c",
-    "g_MessageQueue": "0x80198098",
-    "g_MessageQueueHead": "0x8034e824",
-    "g_MessageQueueTail": "0x8034e828",
-    "g_MessageRegistrationArray": "0x8034e818",
-    "g_MessageRegistrationFreeList": "0x8034e81c",
-    "g_MessageRegistrationFreeListHead": "0x8034e820",
-    "g_iBSMessageRegistrationListSize": "0x8034e82c",
-    "g_pBSMessageMemory": "0x8034e830",
-    "g_pBSMessageMemoryOffset": "0x8034e834",
     "g_piStackTop": "0x8034e7d8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [
-    "g_MessageQueue",
-    "g_MessageQueueHead",
-    "g_MessageQueueTail",
-    "g_MessageRegistrationArray",
-    "g_MessageRegistrationFreeList",
-    "g_MessageRegistrationFreeListHead",
-    "g_pBSMessageMemory",
-    "g_pBSMessageMemoryOffset"
-  ],
+  "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
-    "g_MessageQueueHead",
-    "g_MessageQueueTail",
-    "g_MessageRegistrationArray",
-    "g_MessageRegistrationFreeList",
-    "g_MessageRegistrationFreeListHead",
-    "g_iBSMessageRegistrationListSize",
-    "g_pBSMessageMemory",
-    "g_pBSMessageMemoryOffset",
     "g_piStackTop"
   ],
   "original_file": "bsmessage.cpp",
