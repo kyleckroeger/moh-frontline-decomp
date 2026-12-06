@@ -136,19 +136,6 @@ extern bool g_bInMultiplayerMode;
 
 #include "game/BPDFile.h"
 
-// The record type that swaps eight halfwords at +0x2c; its name is unknown.
-struct PropertyShortsView {
-    unsigned char unknown00[44];
-    short field2c;
-    short field2e;
-    short field30;
-    short field32;
-    short field34;
-    short field36;
-    short field38;
-    short field3a;
-};
-
 #include "game/PropBSP.h"
 
 // Element of the leaf array at +0x1c: two halfwords swapped by one inline call.
@@ -924,15 +911,15 @@ int PatchUpAllPropertyData(BPDHeader* header) {
             break;
         case 0x4d078f23: {
             handled = true;
-            PropertyShortsView* shorts = (PropertyShortsView*)trigger->core;
+            BPDAcquireRecord* shorts = (BPDAcquireRecord*)trigger->core;
             ChangeEndian(shorts->field2c);
             ChangeEndian(shorts->field2e);
             ChangeEndian(shorts->field30);
             ChangeEndian(shorts->field32);
-            ChangeEndian(shorts->field34);
-            ChangeEndian(shorts->field36);
-            ChangeEndian(shorts->field38);
-            ChangeEndian(shorts->field3a);
+            ChangeEndian(shorts->acquire[0]);
+            ChangeEndian(shorts->acquire[1]);
+            ChangeEndian(shorts->acquire[2]);
+            ChangeEndian(shorts->acquire[3]);
             break;
         }
         case (int)0xd4717f38:

@@ -3037,3 +3037,4 @@ Caveats told to the user: 100% may be unreachable (declined forms, unreproducibl
 - 2026-12-06 [port hB2] CCollision.h GetOther/GetContact (ruling 11); collision.cpp and 7 more units onto CCollision.h (10 -> 2 own views).
 - 2026-12-06 [port dB2] WeaponProperties.h (18 units onto it); BPD dump/hiermap/waypointinfo/mpprompt/objcreate_create/bsmessage onto BPDRecords.h/BPDFile.h; CDMeshVertexRecord; image identical
 - 2026-12-06 [port hA5] shared headers: CPlayerObject row accessors (ruling 11; player_rows, player_move moved), CycleWeapon bool; ISceneNode +0xc..+0x18 named m_extentMinX..m_extentMaxY (9 users renamed), bsbifunc_setobjinfo onto ISceneNode.h. Image identical.
+- 2026-12-06 [port dB2] BPDAcquireRecord + core id; proxtrig_messages, objcreate_createplayer, player_respawn, bsbifunc_soundoffset onto BPDRecords.h; image identical

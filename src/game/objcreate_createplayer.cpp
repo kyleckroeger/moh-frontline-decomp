@@ -21,27 +21,11 @@
 #include "game/GamePtr32.h"
 
 /* inferred: the trigger's position, three floats */
-struct TriggerPositionView {
-    float x;
-    float y;
-    float z;
-};
-
-struct TriggerCoreView {
-    unsigned char unknown00[16];
-    TriggerPositionView position;
-    CQuaternion rotation;
-    unsigned char unknown2c[9];
-    bool created;
-    unsigned char unknown36[22];
-    GAME_PTR32(char) scriptName;
-    unsigned char unknown50[32];
-    unsigned char health;
-};
+#include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
     unsigned int flags;
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
 };
 
 class BSObject;
@@ -95,19 +79,19 @@ BSGO_PlayerView* CreatePlayer(TriggerObject_struct* trigger, int index) {
     int mission;
     BSGO_PlayerView* script;
     CPlayerObject* player;
-    TriggerCoreView* core;
+    MOH_mechanic_Struct* record;
     int stage;
 
-    core = trigger->core;
+    record = (MOH_mechanic_Struct*)trigger->core;
     player = g_pPlayers[index];
 
-    core->created = true;
+    record->core.state.created = true;
     script = (BSGO_PlayerView*)(&player->m_scriptObject);
     {
         CMatrix matrix;
 
-        core->rotation.GetMatrix(matrix);
-        matrix.SetPos(CVector3(core->position.x, core->position.y, core->position.z));
+        record->core.rotation.GetMatrix(matrix);
+        matrix.SetPos(CVector3(record->core.position[0], record->core.position[1], record->core.position[2]));
         player->SetTMLocalToWorld(matrix);
     }
     script->owner = player;
@@ -126,27 +110,27 @@ BSGO_PlayerView* CreatePlayer(TriggerObject_struct* trigger, int index) {
         health = (int)g_Shell.GetPlayersFinishedLevelHealth(mission, stage - 1);
         switch (g_Shell.Get_currentDifficulty()) {
         case 1:
-            health = core->health;
+            health = record->health;
             break;
         case 2: {
             float scale = 0.5f;
-            health = (float)health < core->health * scale ? (int)(core->health * scale) : health;
+            health = (float)health < record->health * scale ? (int)(record->health * scale) : health;
             break;
         }
         case 3:
             break;
         default:
             DebugMsg("Unknown difficulty level.  Assuming Level TE\n");
-            health = core->health;
+            health = record->health;
             break;
         }
     } else if (g_bInMultiplayerMode) {
         health = g_Shell.mpHealth[player->m_controller];
     } else {
-        health = core->health;
+        health = record->health;
     }
     script->health = health;
-    CreateBSObject(core->scriptName, &script->object, (BSGO_Basic*)script, trigger, &script->data);
+    CreateBSObject(record->core.scriptName, &script->object, (BSGO_Basic*)script, trigger, &script->data);
     player->SetScript(script->object);
     if (g_bInMultiplayerMode)
         BSObjectTriggerEvent(script->object, 44, 0, 0, true);

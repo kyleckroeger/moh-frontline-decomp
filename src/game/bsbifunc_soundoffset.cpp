@@ -30,25 +30,13 @@ extern BSObjectView* g_pBSObject;
 
 int PlaySoundFromTriggerOrObject(TriggerObject_struct*, BSObject*, void*, int, int, CVector3&);
 
-struct PropertyListView {
-    int count;
-    unsigned int entries[1];
-};
-
 #include "game/GamePtr32.h"
 
-struct TriggerCoreView {
-    unsigned char unknown00[16];
-    float x;
-    float y;
-    float z;
-    unsigned char unknown1c[40];
-    GAME_PTR32(PropertyListView) properties;
-};
+#include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
     unsigned char unknown00[4];
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
 };
 
 #include "game/CPlayerObject.h"
@@ -120,12 +108,12 @@ int PlaySoundFromTriggerOrObject(TriggerObject_struct* trigger, BSObject* script
     int result = -1;
     int type = -1;
     int bank = -1;
-    PropertyListView* list;
-    TriggerCoreView* core = trigger->core;
+    unsigned long* list;
+    MOH_core_Struct* core = trigger->core;
     list = core->properties;
     if (list) {
-        unsigned int* p = list->entries;
-        unsigned int* end = p + list->count;
+        unsigned long* p = list + 1;
+        unsigned long* end = p + list[0];
         for (; p <= end; p++) {
             int key = (int)*p >> 16;
             int value = *p & 0xffff;
@@ -140,7 +128,7 @@ int PlaySoundFromTriggerOrObject(TriggerObject_struct* trigger, BSObject* script
     if (node)
         node->GetPosition(position);
     else
-        position.Set(core->x, core->y, core->z);
+        position.Set(core->position[0], core->position[1], core->position[2]);
     position.x = position.x + offset.x;
     position.y = position.y + offset.y;
     position.z = position.z + offset.z;

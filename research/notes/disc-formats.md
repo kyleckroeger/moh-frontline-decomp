@@ -502,8 +502,8 @@ move, decision (f)). All includers VERIFIED.
   x-first view did from +0x1c..+0x28.
 - Core +0x44 is `properties`, `GAME_PTR32(unsigned long)`: the count, then `(key << 16) | value`
   words (bsmessage's message groups; bsbifunc_soundoffset's sound type 11 and bank 12). bsmessage
-  is on the header (its list locals `unsigned long*`, same code). bsbifunc_soundoffset still has
-  its view (`PropertyListView`); it is in hA5's CPlayerObject batch, moved after that lands.
+  is on the header (its list locals `unsigned long*`, same code). bsbifunc_soundoffset reads it as
+  `unsigned long*` too (`list + 1`, `list[0]`; same code as its old `PropertyListView`).
 - CDMesh vertices: game/CDMesh.h declares `CDMeshVertexRecord` (18 bytes under `#pragma pack(push,
   2)`: `GAME_PTR32(unsigned char) field00`, the offset CDMesh::Init rebases with
   `+= (unsigned long)this`, then 14 bytes of vertex data). dmesh.cpp keeps its `unsigned long*`
@@ -512,8 +512,24 @@ move, decision (f)). All includers VERIFIED.
   record at load (with the CPartBinRecord conversion), so that rebase never runs on a 64-bit
   pointer. The six CDMesh.h includers VERIFIED.
 - Not moved: objcreate_thrown (reads +0x70 as the destructable's flag byte; its record kind is
-  not settled by the code), objcreate_createplayer, player_mmg and player_respawn (in hA5's
-  batch: their CVector3/CPlayerObject views first).
+  not settled by the code) and player_mmg (see the next section).
+
+### Property data (BPD): the last core views, 2026-12-06 [port dB2]
+
+- Core +0 is `id`, the record class hash propdat switches on. The class-0x4d078f23 records are
+  `BPDAcquireRecord` (propdat's `PropertyShortsView`, the eight halfwords it swaps at +0x2c;
+  +0x34..+0x3a `acquire[4]`): proxtrig_messages reads the acquire set through it and the
+  message lists (`BPDMessageList`) and light volumes through the header; its own core, list and
+  light volume views are gone.
+- objcreate_createplayer (now on CVector3.h, hA5) and player_respawn read the player's record as
+  MOH_mechanic_Struct (`health`; player_respawn's script value); bsbifunc_soundoffset reads the
+  core's `properties` and `position`. All VERIFIED.
+- Left: player_mmg (the mounted machine gun's record, type 2 like the player starts): it reads the
+  core's +0x34 as bit-fields (`ownWeapon` = bit 1, which bsmachin reads as `(flags >> 1) & 1`) and
+  MOH_mechanic_Struct's +0x70/+0x71 as turn rate and clip size, where the player readers see
+  `health` and bsbifunc_dump `dumpFlag`. Two named unions (core +0x34; mechanic +0x70..+0x71
+  per kind: player, gun) would cover it, at the cost of renaming every `core.flags` use (about 15).
+  objcreate_thrown: its +0x70 flag byte's record kind is unknown.
 
 ### Weapon parameters (WeaponProperties_struct), 2026-12-06 [port dB2]
 

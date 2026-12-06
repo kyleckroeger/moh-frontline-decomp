@@ -35,7 +35,7 @@ union BPDCoreState {
 
 // Every trigger record starts with this core (0x70 bytes).
 struct MOH_core_Struct {
-    unsigned char unknown00[4];
+    int id;                            // the record class hash (propdat switches on it)
     unsigned long field04;
     unsigned char unknown08[4];
     int type;                          // +0x0c record type (2 player start, 5 machine-gun waypoint, ...)
@@ -64,6 +64,18 @@ struct MOH_core_Struct {
     GAME_PTR32(BPDMessageList) restoreLeave;
     GAME_PTR32(BPDMessageList) deactivate;
     GAME_PTR32(BPDMessageList) activate;
+};
+
+// The records of class 0x4d078f23 (core +0): propdat swaps only the eight halfwords at
+// +0x2c; +0x34..+0x3a are the acquire set proxtrig_messages passes to CWorldObject. The
+// record's name is unknown.
+struct BPDAcquireRecord {
+    unsigned char unknown00[44];
+    short field2c;
+    short field2e;
+    short field30;
+    short field32;
+    short acquire[4];                  // +0x34
 };
 
 struct MOH_fogParams_Struct {

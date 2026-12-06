@@ -29,10 +29,6 @@ struct EClsnIdView;
 
 #include "game/CVector3.h"
 
-struct BPDLightVolume {
-    unsigned char data[48];
-};
-
 class IMovingSceneNode;
 
 #include "game/ISceneNode.h"
@@ -77,25 +73,7 @@ struct _ProximityData {
 #include "game/BSGO_Basic.h"
 
 
-struct TriggerMessagesView {
-    unsigned int count;
-    unsigned int messages[1];
-};
-
-struct MOH_core_Struct {
-    int id;
-    unsigned char unknown04[8];
-    int type;
-    unsigned char unknown10[36];
-    short acquire[4];
-    unsigned char unknown3c[12];
-    int crc;
-    unsigned char unknown4c[12];
-    GAME_PTR32(TriggerMessagesView) enter;
-    GAME_PTR32(TriggerMessagesView) leave;
-    GAME_PTR32(TriggerMessagesView) restoreEnter;
-    GAME_PTR32(TriggerMessagesView) restoreLeave;
-};
+#include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
     unsigned int flags;
@@ -138,7 +116,7 @@ inline void EnterTrigger(BSGO_Basic* object, unsigned short entry, bool restore)
         switch (core->id) {
         case 0x4d078f23:
             if (!restore) {
-                const CWorldObject::SAcquireSet set = {g_pTriggerObjects[index].core->acquire[0], g_pTriggerObjects[index].core->acquire[1], g_pTriggerObjects[index].core->acquire[2], g_pTriggerObjects[index].core->acquire[3]};
+                const CWorldObject::SAcquireSet set = {((BPDAcquireRecord*)g_pTriggerObjects[index].core)->acquire[0], ((BPDAcquireRecord*)g_pTriggerObjects[index].core)->acquire[1], ((BPDAcquireRecord*)g_pTriggerObjects[index].core)->acquire[2], ((BPDAcquireRecord*)g_pTriggerObjects[index].core)->acquire[3]};
                 g_scene.Acquire(set);
             }
             break;

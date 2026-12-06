@@ -73,10 +73,7 @@ public:
 #include "game/CVolBox.h"
 
 
-struct MOH_core_Struct {
-    unsigned char unknown00[112];
-    unsigned char flags;
-};
+#include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
     unsigned char unknown00[4];
@@ -447,12 +444,12 @@ void CPlayerObject::Respawn() {
     if (!g_bMPEndLevel) {
         BSObjectView* script = GetScriptObject();
         if (script) {
-            MOH_core_Struct* core = script->trigger->core;
+            MOH_mechanic_Struct* core = (MOH_mechanic_Struct*)script->trigger->core; // the player's record
             unsigned int* data = (unsigned int*)script->user->GetScriptData();
             if (g_bInMultiplayerMode)
                 *data = g_Shell.m_handicaps[m_shellIndex];
             else if (core)
-                *data = core->flags;
+                *data = core->health;
             else
                 *data = 255;
         }
