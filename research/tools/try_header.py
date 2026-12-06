@@ -59,6 +59,7 @@ PROVIDES = {
     "CJawController": {"enums": ["EJawType"]},
     # CVolBox.h includes IVolume.h: a box file's own IVolume view goes with it
     "CVolBox": {"types": ["IVolume"]},
+    "CCDBObject": {"types": ["IVolume"]},
     "CPlayerWeaponObject": {"types": ["CAnimObject"], "enums": ["EWeaponTypes", "EWeaponShootType"]},
     "CScreen": {"types": ["CColor", "CRect", "GXRenderModeObj", "_GXRenderModeObj", "CScreenFieldMode",
                           "CVector3Base", "CVector3XYZW", "CVector3Data", "CVector3Pair"],
@@ -66,7 +67,7 @@ PROVIDES = {
 }
 
 
-EARLY_INCLUDE = {"CVector3": True, "CBullet": True, "CPlayerWeaponObject": True, "CJawController": True, "CAnimObject": True, "CSoldierObject": True, "CWeapon": True, "CStaticObject": True, "CScreen": True, "CPlayerObject": True, "CAIFilterObject": True, "CFont": True, "CSprite": True}
+EARLY_INCLUDE = {"CCDBObject": True, "CVolBox": True, "CVector3": True, "CBullet": True, "CPlayerWeaponObject": True, "CJawController": True, "CAnimObject": True, "CSoldierObject": True, "CWeapon": True, "CStaticObject": True, "CScreen": True, "CPlayerObject": True, "CAIFilterObject": True, "CFont": True, "CSprite": True}
 
 
 # Spellings of the class's fields that only some views have, rewritten to the header's.
@@ -945,7 +946,11 @@ VIEW_REWRITES["CBullet"] = _canim_view("CBullet")
 OFFSET_NAMES["CVolBox"] = {0x4: "m_halfWidth", 0x8: "m_halfDepth", 0xc: "m_halfHeight", 0x10: "m_basis", 0x40: "m_center"}
 VECTOR_MEMBERS["CVolBox"] = {0x40: "m_center"}
 VIEW_REWRITES["CVolBox"] = _canim_view("CVolBox")
-VIEW_PATH = {"ISceneNode", "CVolBox", "CBullet", "CPlayerWeaponObject", "CAnimObject", "CSoldierObject", "CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
+# CCDBObject (2026-12-06, hB)
+OFFSET_NAMES["CCDBObject"] = {0x4: "m_db", 0x8: "m_min", 0x18: "m_max"}
+VECTOR_MEMBERS["CCDBObject"] = {0x8: "m_min", 0x18: "m_max"}
+VIEW_REWRITES["CCDBObject"] = _canim_view("CCDBObject")
+VIEW_PATH = {"ISceneNode", "CCDBObject", "CVolBox", "CBullet", "CPlayerWeaponObject", "CAnimObject", "CSoldierObject", "CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
 
 
 def moved(text, cls, path=None):

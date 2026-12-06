@@ -120,43 +120,49 @@ for u in sys.argv[2:]:
         cfg['include_dirs'].append('include')
     cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
     res = one(u)
-    if 'VERIFIED' not in res and 'function set' in res or 'dependencies' in res:
-        obj = Elf32((ROOT / f'scratch/one/{u}/compiled.o').read_bytes())
-        known = {f['name'] for f in cfg['functions']}
-        extra = sorted({s['name'] for s in obj.symbols() if s['binding'] == 2 and 0 < s['section'] < 0xFF00
-                        and s['type'] in (1, 2) and s['name'] not in known})
-        if extra and all(n in orig_weak for n in extra):  # every extra copy is one of the original's weak copies
-            cfg['weak_duplicates'] = sorted(set(cfg.get('weak_duplicates', [])) | set(extra))
-            cfg['externals'] = {**cfg.get('externals', {}), **{n: hex(orig[n]) for n in extra}}
+    # each fix can expose the next failure (stripped labels, then the weak copies of the header's base
+    # classes as a function-set difference): run the steps until the unit verifies or nothing changes
+    for _round in range(3):
+        before = (res, cfgp.read_text())
+        if 'VERIFIED' not in res and 'function set' in res or 'dependencies' in res:
+            obj = Elf32((ROOT / f'scratch/one/{u}/compiled.o').read_bytes())
+            known = {f['name'] for f in cfg['functions']}
+            extra = sorted({s['name'] for s in obj.symbols() if s['binding'] == 2 and 0 < s['section'] < 0xFF00
+                            and s['type'] in (1, 2) and s['name'] not in known})
+            if extra and all(n in orig_weak for n in extra):  # every extra copy is one of the original's weak copies
+                cfg['weak_duplicates'] = sorted(set(cfg.get('weak_duplicates', [])) | set(extra))
+                cfg['externals'] = {**cfg.get('externals', {}), **{n: hex(orig[n]) for n in extra}}
+                cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
+                res = one(u)
+        if 'lacks one retained original copy' in res and not cfg.get('strip_unused'):
+            # weak duplicates need a stripping unit (project_build); try it
+            cfg['strip_unused'] = True
             cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
             res = one(u)
-    if 'lacks one retained original copy' in res and not cfg.get('strip_unused'):
-        # weak duplicates need a stripping unit (project_build); try it
-        cfg['strip_unused'] = True
-        cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
-        res = one(u)
-    if 'VERIFIED' not in res and cfg.get('weak_duplicates') and any(
-            k in res for k in ('data layout differs', 'sections differ', 'source bytes differ', 'Trimmed data')):
-        # a weak table or exception records of the weak copies now sit in the data sections
-        cfg['strip_unused'] = True
-        if weak_layout(cfg, Elf32((ROOT / f'scratch/one/{u}/compiled.o').read_bytes()), set(cfg['weak_duplicates'])):
-            cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
-            res = one(u)
-    control = ROOT / f'scratch/try/{u}/control/compiled.o'
-    if 'VERIFIED' not in res and 'not one compiler object' in res and control.exists():
-        # the header's inline members add @N labels before the unit's own: rename the stripped ones
-        try:
-            changed = relabel(cfg, control, ROOT / f'scratch/one/{u}/compiled.o')
-        except Exception as e:  # keep going: the unit is reverted below
-            changed = False; res += f' (relabel: {e})'
-        if changed:
-            cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
-            res = one(u)
-            if 'VERIFIED' not in res and cfg.get('weak_duplicates') and any(
-                    k in res for k in ('data layout differs', 'sections differ', 'source bytes differ', 'Trimmed data')):
-                if weak_layout(cfg, Elf32((ROOT / f'scratch/one/{u}/compiled.o').read_bytes()), set(cfg['weak_duplicates'])):
-                    cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
-                    res = one(u)
+        if 'VERIFIED' not in res and cfg.get('weak_duplicates') and any(
+                k in res for k in ('data layout differs', 'sections differ', 'source bytes differ', 'Trimmed data')):
+            # a weak table or exception records of the weak copies now sit in the data sections
+            cfg['strip_unused'] = True
+            if weak_layout(cfg, Elf32((ROOT / f'scratch/one/{u}/compiled.o').read_bytes()), set(cfg['weak_duplicates'])):
+                cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
+                res = one(u)
+        control = ROOT / f'scratch/try/{u}/control/compiled.o'
+        if 'VERIFIED' not in res and 'not one compiler object' in res and control.exists():
+            # the header's inline members add @N labels before the unit's own: rename the stripped ones
+            try:
+                changed = relabel(cfg, control, ROOT / f'scratch/one/{u}/compiled.o')
+            except Exception as e:  # keep going: the unit is reverted below
+                changed = False; res += f' (relabel: {e})'
+            if changed:
+                cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
+                res = one(u)
+                if 'VERIFIED' not in res and cfg.get('weak_duplicates') and any(
+                        k in res for k in ('data layout differs', 'sections differ', 'source bytes differ', 'Trimmed data')):
+                    if weak_layout(cfg, Elf32((ROOT / f'scratch/one/{u}/compiled.o').read_bytes()), set(cfg['weak_duplicates'])):
+                        cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
+                        res = one(u)
+        if 'VERIFIED' in res or (res, cfgp.read_text()) == before:
+            break
     if 'VERIFIED' in res:
         print('MOVED', u)
         subprocess.run(['git', 'add', str(src), str(cfgp)], cwd=ROOT)

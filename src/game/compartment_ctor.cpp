@@ -44,17 +44,8 @@ struct CVector3View {
 #include "game/IVolume.h"
 
 
-class CCDBObject : public IVolume {
-public:
-    virtual bool TestCollision(const IVolume&, CCollision&, bool) const;
-    virtual ~CCDBObject();
-    CCDBObject(const CCDBObject&);
-    CCDBObject(CDB*);
+#include "game/CCDBObject.h"
 
-    CDB* m_db;
-    CVector3View data08;
-    CVector3View data18;
-};
 
 /* inferred: a compartment render bin (112 bytes), chained through +0/+4 */
 struct CCptBin {

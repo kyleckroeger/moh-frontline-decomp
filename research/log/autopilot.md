@@ -3014,3 +3014,4 @@ Caveats told to the user: 100% may be unreachable (declined forms, unreproducibl
 - 2026-12-06 [port rA2] routes: multiplayer route_7_2..route_7_8 (pads 2, level_7_N.cpp probes), each identical to its control incl. player and frame hashes; all 27 levels on the disc now have a recorded route.
 - 2026-12-06 [port hB] shared headers: CVolBox.h (IVolume subclass, 0x50) new; 11 units moved (43 -> 32 own views). Image identical.
 - 2026-12-06 [port hA4] shared headers: ISceneNode.h list links typed (m_scenePrev/m_sceneNext; bullet, decal_reset, hearingvolume follow), scene_query moved onto ISceneNode.h; try_header _incomplete_fix, player_lightvolume moved onto CPlayerObject.h.
+- 2026-12-06 [port hB] shared headers: CCDBObject.h new (3 units moved, 27 -> 24); move_header.py repeats its fix steps; EARLY_INCLUDE for CVolBox/CCDBObject. Image identical.

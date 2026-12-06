@@ -654,7 +654,7 @@
     "src/game/cdbobject_fastvec_branch.cpp": "b59233f54b8e8b3c49ce04a5859460a66d783d1d3f7320571a3b31837043be98",
     "src/game/cdbobject_fastvec_frame.cpp": "4911a1014e891f329d92412b2689792f1f9fa8ffcd1674fa8bcfe8c73f8aa043",
     "src/game/cdbobject_fastvec_push.cpp": "81ee1383f8e88025c86cb86e0d9bea2d32a9e69f19e645f48ab25f4d7844eb3a",
-    "src/game/cdbobject_init.cpp": "e44df121f1e5d31c7df26a6b607c413e4fbb789c9e636c81d17e77b611cbfa22",
+    "src/game/cdbobject_init.cpp": "b852c1f85ff74d556acc9bc9a59ea02ded4275c5884391f0bea8e1ad0aa80585",
     "src/game/cdbobject_intersect.cpp": "66e8e1e3c6d134010a49d4e1152f258a3aa343d59cb4a68f5aa06966d1bed5ce",
     "src/game/cdbobject_leaf.cpp": "8d85a2f8e8a0471db0e12228ff9433a101d80f1a54c219ffe42e0f734aa9e30f",
     "src/game/cdbobject_line.cpp": "46d156e173d9dff3213801c7f10efbf2c5ab4f1b079d35e401499ce133a9ab97",
@@ -667,7 +667,7 @@
     "src/game/compartment_bins.cpp": "409ec7f06c13ee2414a3b803f316f0d77fa3c119c82e96acce7bec67d2f649d4",
     "src/game/compartment_ccptmatbin_dtor.cpp": "015ab02ee24ab61895330b60262f44773e273eab080c0cea6c361d78089a2d21",
     "src/game/compartment_cptmaterial_dtor.cpp": "8f3d7f6c73095ce3ccd036b188e0009c81b76f7e105e28af90099cf2201515ff",
-    "src/game/compartment_ctor.cpp": "45302b7f95670a0b85658f52e9874a66fcb1fd2db6f3fca61b380847f7a668b8",
+    "src/game/compartment_ctor.cpp": "b364fac857f95919704b21275677007a329a3419bad8cea7f4391af66868927a",
     "src/game/compartment_draw.cpp": "c6ab8003134933418355e0c98176bff65dc8a928baf43e517232d6ced25cd08b",
     "src/game/compartment_fastvec.cpp": "b67fa66488486aa480bb256f6ce890c1659c38fd1ed0706c56064105ff4d9bb5",
     "src/game/compartment_fastvec_tri.cpp": "e9c478f35c42fd461c872e4419cfaff5d54abe5e90966e546ebf44b1beb6fd2e",
@@ -679,7 +679,7 @@
     "src/game/compartment_render.cpp": "0f2dee7ace79ab4f186b11ef3e22b649dfdf6b93751cb2a8e99928c0aea8000a",
     "src/game/compartment_renderbin.cpp": "83084feb3211971a2ffd3d92a6abf2d8accd1690df66ec815dff5017d10c97b9",
     "src/game/compartment_renderbin_dtor.cpp": "27318602e98e49e9f856754c5790850ee7c1aa1b74c6fff5312a870e582af98f",
-    "src/game/compartment_reset.cpp": "74965da17e6d0cf2ce1f25c9c21e2c98ec3a16aa71281684ea1e591379e51740",
+    "src/game/compartment_reset.cpp": "063865d578518538ae5558118bd0caa069692d74e656f1c71c4382b7bcd82593",
     "src/game/compartment_shadowbins.cpp": "8005b8d7265b86afc977d9502eadec0f0e68dc56f61b67c48c061307eb575265",
     "src/game/compartment_sharedsize.cpp": "84494f0289ea47115e3b04618042c14991bcb6e7b90900c52382276d17de3170",
     "src/game/compartment_sprstack_dtor.cpp": "38dbdf030fe98cbc8f736c7b2ade35531398c2bc406d484b306ff5e80c0a2df1",
@@ -1271,6 +1271,7 @@
     "include/game/CAISplinePathTraversal.h": "f466cdfebec8f92dcf96106fb19763cefd4bb2449621e4ba4d0e6dd2587682c8",
     "include/game/CAnimObject.h": "4df5ee086c683ffb97c9e7af4b50252bbf51c51b4464075e5eb238cd28d741bf",
     "include/game/CBullet.h": "dfde0503b76ecf0c43ee58184c2fd42984716cb271721d45627f7112d0423e29",
+    "include/game/CCDBObject.h": "5e02d1693490c0789c8923688ac6df50a3d6336ddabf20980002a2348350a99f",
     "include/game/CCamera.h": "c10e0d15e8cab433f0e35ca3feea1d498ef4b3f68379479c17579216fc314d0c",
     "include/game/CColor.h": "60dd559509558a598f205da2cdcd55880f7c900fed869a63736a732f2810748d",
     "include/game/CDBFile.h": "c52acac74c0a0f2fe00bb49e8f2941df21c97df901f7c187a7f0f087d8f0e697",
@@ -1900,7 +1901,7 @@
     "config/GMFE69/compartment_bins.json": "4c750e628935453e0ab25cfb5e9f9f7241afe8249fc112ec59fe931c0d6cf7a8",
     "config/GMFE69/compartment_ccptmatbin_dtor.json": "35ea67d548842ce2922efce8c4b0cd615c41b66829d401b4fca2ea37c8ed1e43",
     "config/GMFE69/compartment_cptmaterial_dtor.json": "12d0c83c86338fc26fa7a5dfccc1365335f9cd149bf57db54076242a528335bb",
-    "config/GMFE69/compartment_ctor.json": "88dd4370d80e650c5a2fac1ba2bb89352e1e15287449c3b3a606b23f367827a6",
+    "config/GMFE69/compartment_ctor.json": "56dbd6168332fee1649c47956802277ee880c6b19ddfc5e5d746b46e667cd269",
     "config/GMFE69/compartment_draw.json": "249684e90039b0886229894c7969d87e031b382832e068595c22bf504f99b8e5",
     "config/GMFE69/compartment_fastvec.json": "7713e637d0fc612620e8a649b85e20f06ae17e77a1b007db110fda38c192d73c",
     "config/GMFE69/compartment_fastvec_tri.json": "f73c33210fa562713e153a2d4f022a5279d2fbe05b9e741bae1fc030dca9ec3b",
@@ -30874,8 +30875,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "0af6a8f3ee1364c7ce3de7d60fef3f9c254d8afcf5b304fdef1a834a1aa50d8e",
-      "linked_sha256": "36af5ef38ca6a7b1212a326d54a1cd254df6b4d1ef1836bf23ece91e1473cb87"
+      "object_sha256": "043a73ce67f62f271d506d5a8a711ef4ee4f6a15072d9861fdf900fc68986548",
+      "linked_sha256": "101d0381cfd1779808904092704bd03c8d23cef3faba33d36f812efb439b959e"
     },
     {
       "id": "bullet",
@@ -35960,8 +35961,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "10ba80ea6b7e7b8fc89021d140395deda7436ba0c9768c8d585f57c828ba0abf",
-      "linked_sha256": "33818e2c48c5dde36c12a2f85feb8dea769773fd4a02a69dffe7e527acf468b0"
+      "object_sha256": "f81cf56ef7306f56b00be9fe86980d75363bc6bee043100887c54d5fd86ccef6",
+      "linked_sha256": "6e85f68c1ca304b950755db0bd943b8eacd044539fe7d262f3b98b52f3015c05"
     },
     {
       "id": "player_weapon_object_init",
@@ -41997,8 +41998,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "48ff418d36e41a90544bef859335acae1af9d443c5fb3e7fadb321ab366720c3",
-      "linked_sha256": "19a3871b8b8a9d4ddbfc4f506b99dbbd181f2f3763904a19baf5cbd2ef1251d4"
+      "object_sha256": "cd300d9391858146f8ef230a2f352f4fdb60ea1f440689cf2a30192d319b4d9b",
+      "linked_sha256": "5ae322b894d3e2c72b4824d07590048f22873ea4486becd8e58ade19d12bb1f3"
     },
     {
       "id": "UserInterface_init",

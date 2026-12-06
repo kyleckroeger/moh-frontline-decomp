@@ -24,15 +24,8 @@ template <class T> void offsetPtr(T*& pointer, int base);
 #include "game/IVolume.h"
 
 
-class CCDBObject : public IVolume {
-public:
-    virtual ~CCDBObject();
-    void Init(CDB*);
+#include "game/CCDBObject.h"
 
-    CDB* m_db;
-    CVector3 m_min;
-    CVector3 m_max;
-};
 
 void CCDBObject::Init(CDB* db) {
     m_db = db;

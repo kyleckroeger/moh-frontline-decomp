@@ -1105,3 +1105,22 @@ box_dispatch* (members the header names differently inside their own IVolume vie
 - try_header `_incomplete_fix` (with `_q5_fix` in attempt()): when the moved source stops on "illegal use of
   incomplete struct/union/class 'X'" and include/game/X.h exists, X.h is included after the class's header and
   the unit compiled again. **1 moved** onto CPlayerObject.h: player_lightvolume (with CPlayerWeaponObject.h).
+
+## CCDBObject, and move_header repeating its fixes (2026-12-06, agent hB)
+
+`include/game/CCDBObject.h` (on IVolume.h + DwiContainers.h): __vt__10CCDBObject (IVolume's table with the destructor,
+the 13 IVolume tests, GetExtents and the CCSGVolume test overridden; Create, TransformedCopy, TestVisibility stay
+IVolume's). The CCDBObject/CWorldVolume/CVector3/CPlane/CTriangle tests are weak copies returning false (inline, as
+cdbobject.cpp places them); the rest out of line (cdbobject*.cpp); the two node-test member templates declared only
+(their instances are weak, defined in cdbobject_trigroups/cdbobject_leaf; result int). Data: `CDB* m_db` (+4),
+`CVector3 m_min` (+8), `m_max` (+0x18); 0x28 bytes. try_header: `_canim_view("CCDBObject")`, PROVIDES the file's
+IVolume view; CCDBObject and CVolBox now use EARLY_INCLUDE (classes the file derives from its IVolume view before
+the class's own view need IVolume.h there: 11 more CCDBObject and 4 more CVolBox units then compile).
+Result: 27 units with their own view: 2 kept, 14 lost, 11 no_compile; **3 moved** (cdbobject_init, compartment_ctor,
+compartment_reset; 27 -> 24). Most of the lost units emit IVolume.h's inline weak copies (Create, GetExtents, the
+TestCollision defaults) with the table of their own volume class; the original placed those copies elsewhere.
+move_header.py now repeats its fix steps (weak duplicates, strip_unused, weak_layout, relabel) up to three rounds,
+since one fix exposes the next failure (stripped @N labels first, then the base class's weak copies as a function-set
+difference). With it fiber/sphere/animated_volume get past the function set and stop on "Trimmed data cuts through a
+compiler object" (the weak copies' data among the unit's own; not investigated further). CVolBox's 4 newly
+compiling units (animated_volume, box_dispatch2, capsule_dispatch2, cdbgeom_volbox) stay lost the same ways.

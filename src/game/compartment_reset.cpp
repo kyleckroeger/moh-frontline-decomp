@@ -41,12 +41,8 @@ public:
 
 extern CTextureSwapCache g_TextureSwapCache;
 
-class CCDBObject {
-public:
-    void Init(CDB*);
+#include "game/CCDBObject.h"
 
-    unsigned char unknown00[40];
-};
 
 class CCompartment {
 public:
