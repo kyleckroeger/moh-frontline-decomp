@@ -37,7 +37,10 @@ public:
     unsigned char unknown00[32];
 };
 
-extern CSoundStream* pSoundStream;
+// ShellMenu.cpp's first .sbss globals, defined ahead of Update's function static.
+CSoundStream* pSoundStream;
+bool g_bIsRubberGrenadeCheatEnabled;
+bool g_bInMultiplayerMode;
 extern int g_soundStreamRequest;
 extern char g_soundStreamFilename[];
 

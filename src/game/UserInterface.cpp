@@ -1,7 +1,7 @@
 // UserInterface's destructor: outside multiplayer it deletes the HUD sprites
 // and the bullet-count font. UserInterface, CSprite, CFont and CRenderBin are
 // named by the mangled symbols; the sprite and font pointers are the class's
-// static members (defined with the rest of the file, not part of this unit).
+// static members, defined here with the file's other zero-initialised globals.
 // CRenderBin is an inferred view: 28 bytes of members, then its virtual table
 // pointer, with the virtual destructor in the first slot. The constructor
 // after it sets the HUD defaults (a counter of 100, unit scales, flags
@@ -64,11 +64,31 @@ public:
 
     static CSprite* healthSprite;
     static CSprite* compassSprite;
+    static CSprite* ammoSprite;
     static CSprite* compassEdgeSprite;
     static CSprite* hitMeterSprite;
     static CSprite* blackSprite;
+    static CSprite* dotSprite;
+    static CSprite* greySprite;
+    static CSprite* starSprite;
+    static CSprite* circleSprite;
     static CFont* bulletText;
+    static CFont* smallMPFont;
 };
+
+// The HUD's class statics (.sbss, the file's first items, in the original's order).
+CSprite* UserInterface::healthSprite;
+CSprite* UserInterface::compassSprite;
+CSprite* UserInterface::ammoSprite;
+CSprite* UserInterface::compassEdgeSprite;
+CSprite* UserInterface::hitMeterSprite;
+CSprite* UserInterface::blackSprite;
+CSprite* UserInterface::dotSprite;
+CSprite* UserInterface::greySprite;
+CSprite* UserInterface::starSprite;
+CSprite* UserInterface::circleSprite;
+CFont* UserInterface::bulletText;
+CFont* UserInterface::smallMPFont;
 
 UserInterface::~UserInterface() {
     if (!g_bInMultiplayerMode) {
@@ -115,3 +135,21 @@ CColor teamColors[4] = {
     CColor(0, 96, 0, 128),
     CColor(32, 32, 128, 128),
 };
+
+// The rest of the file's .bss, after the team colours: the sprite vertex scratch
+// (24 vertices, UserInterface_bulletstats.cpp's view with the colour as four
+// bytes: a CColor member's constructor would make the array constructed) and
+// the X-Files style landmark/time stamp texts (UserInterface_xfilestime.cpp).
+struct _spritepolyvert {
+    unsigned char unknown00[8];
+    float x;
+    float y;
+    unsigned char unknown10[4];
+    unsigned char color[4];
+};
+
+_spritepolyvert TempVerts[24];
+char landmark[48];
+char timestamp[48];
+char landmarkDisplayText[48];
+char timestampDisplayText[48];

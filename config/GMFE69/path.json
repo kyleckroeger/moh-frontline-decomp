@@ -42,6 +42,18 @@
       "address": "0x8010c098",
       "size": 748,
       "type": 1
+    },
+    {
+      "name": ".bss",
+      "address": "0x80316920",
+      "size": 1696,
+      "type": 8
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034ef68",
+      "size": 20,
+      "type": 8
     }
   ],
   "functions": [
@@ -65,22 +77,14 @@
     }
   ],
   "externals": {
-    "PATHX_overheadtrack": "0x800e99f0",
-    "inited": "0x8034ef70",
-    "pfactive": "0x8034ef74",
-    "pfstate": "0x8034ef68",
-    "pfstates": "0x80316920"
+    "PATHX_overheadtrack": "0x800e99f0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [
-    "inited",
-    "pfactive",
-    "pfstate"
-  ],
+  "sda_externals": [],
   "original_file": "path.c",
   "original_file_index": 10551
 }

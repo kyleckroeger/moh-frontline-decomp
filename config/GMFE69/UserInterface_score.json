@@ -58,8 +58,8 @@
     },
     {
       "name": ".data",
-      "address": "0x801892b0",
-      "size": 80,
+      "address": "0x80188cc0",
+      "size": 1600,
       "type": 1
     }
   ],
@@ -87,10 +87,8 @@
     "GetPlayer__6CSceneCFi": "0x800d8274",
     "GetScale__5CFontFRfRf": "0x8007cb30",
     "GetWidthScale__7CScreenFv": "0x8001b134",
-    "LetterBoxVerts": "0x80188d10",
     "SetColor__5CFontF6CColor": "0x8007cba0",
     "SetScale__5CFontFff": "0x8007cb1c",
-    "StarSpriteVerts": "0x80189010",
     "TempVerts": "0x801ef4a8",
     "floor": "0x801432fc",
     "g_NumPlayers": "0x8034e2d0",
@@ -117,6 +115,9 @@
   ],
   "original_file": "UserInterface.cpp",
   "original_file_index": 7237,
+  "weak_duplicates": [
+    "GetWidthScale__7CScreenFv"
+  ],
   "pooled_sections": [
     ".sdata2",
     ".rodata"
@@ -212,8 +213,5 @@
       "size": 4,
       "address": "0x80350b04"
     }
-  ],
-  "weak_duplicates": [
-    "GetWidthScale__7CScreenFv"
   ]
 }

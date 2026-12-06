@@ -64,10 +64,9 @@
     },
     {
       "name": ".sbss",
-      "address": "0x8034eca6",
-      "size": 1,
-      "type": 8,
-      "input_alignment": 2
+      "address": "0x8034eca0",
+      "size": 7,
+      "type": 8
     }
   ],
   "functions": [
@@ -91,8 +90,7 @@
     "g_ControllerConfig": "0x803142bc",
     "g_soundStreamFilename": "0x801de44c",
     "g_soundStreamRequest": "0x8034dc80",
-    "iSirenUpdate__7IStudioFUl": "0x8008b660",
-    "pSoundStream": "0x8034eca0"
+    "iSirenUpdate__7IStudioFUl": "0x8008b660"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -100,8 +98,7 @@
   "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
-    "g_soundStreamRequest",
-    "pSoundStream"
+    "g_soundStreamRequest"
   ],
   "original_file": "ShellMenu.cpp",
   "original_file_index": 8612,

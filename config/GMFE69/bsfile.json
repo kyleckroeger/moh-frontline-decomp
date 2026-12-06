@@ -54,6 +54,12 @@
       "address": "0x80011120",
       "size": 24,
       "type": 1
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034e7d0",
+      "size": 4,
+      "type": 8
     }
   ],
   "functions": [
@@ -85,7 +91,6 @@
   "externals": {
     "BSFileReadClass__FPCcbbPP14BSClass_struct": "0x80035aa8",
     "TLT_CloseFile__FPv": "0x8001d820",
-    "g_pcClassList": "0x8034e7d0",
     "stricmp": "0x80151ab8"
   },
   "undefined_in_discarded_code": [],
@@ -93,9 +98,7 @@
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [
-    "g_pcClassList"
-  ],
+  "sda_externals": [],
   "original_file": "bsfile.cpp",
   "original_file_index": 1184
 }

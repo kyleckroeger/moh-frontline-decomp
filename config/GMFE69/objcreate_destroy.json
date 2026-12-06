@@ -69,6 +69,12 @@
       "type": 1,
       "linked_offset": 8,
       "linked_size": 32
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034e890",
+      "size": 20,
+      "type": 8
     }
   ],
   "functions": [
@@ -111,10 +117,6 @@
     "Remove__6CSceneFR10ISceneNode": "0x800dc190",
     "__RTTI__10BSGO_Basic": "0x8034da28",
     "g_AnimObjFactory": "0x801ddde0",
-    "g_numActiveSoldiers": "0x8034e89c",
-    "g_pBoxList": "0x8034e890",
-    "g_pGermanList": "0x8034e894",
-    "g_pTankList": "0x8034e898",
     "g_scene": "0x8019484c"
   },
   "undefined_in_discarded_code": [],
@@ -124,12 +126,7 @@
     "__RTTI__10BSGO_Basic"
   ],
   "discarded_local_functions": [],
-  "sda_externals": [
-    "g_numActiveSoldiers",
-    "g_pBoxList",
-    "g_pGermanList",
-    "g_pTankList"
-  ],
+  "sda_externals": [],
   "original_file": "objcreate.cpp",
   "original_file_index": 1440,
   "file_duplicates": [

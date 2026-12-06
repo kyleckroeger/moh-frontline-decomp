@@ -255,7 +255,9 @@ struct CPlayerView {
 
 
 extern CScene g_scene;
-extern int g_PopUpMsgTimer;
+// The file's .sbss: the pop-up message timer (a file static; only this part of
+// the file reads it).
+static int g_PopUpMsgTimer;
 extern BSGO_Basic* g_pGermanList;
 extern BSGO_Basic* g_pBoxList;
 extern BSGO_Basic* g_pTankList;

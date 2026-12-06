@@ -65,7 +65,13 @@
     {
       "name": ".bss",
       "address": "0x801ef498",
-      "size": 16,
+      "size": 784,
+      "type": 8
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034ebc0",
+      "size": 48,
       "type": 8
     }
   ],
@@ -91,13 +97,7 @@
   ],
   "externals": {
     "__dl__FPv": "0x8001ca2c",
-    "blackSprite__13UserInterface": "0x8034ebd4",
-    "bulletText__13UserInterface": "0x8034ebe8",
-    "compassEdgeSprite__13UserInterface": "0x8034ebcc",
-    "compassSprite__13UserInterface": "0x8034ebc4",
-    "g_bInMultiplayerMode": "0x8034eca5",
-    "healthSprite__13UserInterface": "0x8034ebc0",
-    "hitMeterSprite__13UserInterface": "0x8034ebd0"
+    "g_bInMultiplayerMode": "0x8034eca5"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -105,13 +105,7 @@
   "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
-    "blackSprite__13UserInterface",
-    "bulletText__13UserInterface",
-    "compassEdgeSprite__13UserInterface",
-    "compassSprite__13UserInterface",
-    "g_bInMultiplayerMode",
-    "healthSprite__13UserInterface",
-    "hitMeterSprite__13UserInterface"
+    "g_bInMultiplayerMode"
   ],
   "original_file": "UserInterface.cpp",
   "original_file_index": 7237,

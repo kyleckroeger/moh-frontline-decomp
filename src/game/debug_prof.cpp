@@ -170,8 +170,13 @@ struct DebugStat {
 };
 
 extern bool g_bDebugStatsDisabled;
-extern CRenderList* g_pRenderList;
-extern CScreen* g_pScreen;
+
+// The file's .sbss starts with the performance counter's class statics and the
+// screen and render list InitClass keeps (file statics), in the original's order.
+int CPerformanceCount::m_ModeCounter0;
+int CPerformanceCount::m_ModeCounter1;
+static CScreen* g_pScreen;
+static CRenderList* g_pRenderList;
 
 static DebugStat debugStats[60];
 SProfileBin g_ProfileBins[31];

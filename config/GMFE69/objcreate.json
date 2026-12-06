@@ -67,6 +67,12 @@
       "address": "0x801a1120",
       "size": 476,
       "type": 8
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034e878",
+      "size": 8,
+      "type": 8
     }
   ],
   "functions": [
@@ -190,8 +196,6 @@
     "g_delayDestroyTail": "0x8034e888",
     "g_fDumpObjectCollisionRadius": "0x8034e8a4",
     "g_frameCounter": "0x8034e88c",
-    "g_iGermanCreationQueueHeadIndex": "0x8034e878",
-    "g_iGermanCreationQueueTailIndex": "0x8034e87c",
     "g_iNumGermansQueuedThisFrame": "0x8034e880",
     "g_iNumberOfEnemiesSpawned": "0x8034e8a8",
     "g_maxActiveSoldiers": "0x8034e8a0",
@@ -217,8 +221,6 @@
     "g_delayDestroyTail",
     "g_fDumpObjectCollisionRadius",
     "g_frameCounter",
-    "g_iGermanCreationQueueHeadIndex",
-    "g_iGermanCreationQueueTailIndex",
     "g_iNumGermansQueuedThisFrame",
     "g_iNumberOfEnemiesSpawned",
     "g_maxActiveSoldiers",

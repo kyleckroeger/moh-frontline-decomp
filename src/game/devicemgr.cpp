@@ -54,9 +54,11 @@ int PADReset(unsigned long);
 
 inline double fabs(double x) { return __fabs(x); }
 
-extern unsigned long g_connectedBits;
-extern unsigned char s_minus_buttons[2];
-extern unsigned char s_plus_buttons[2];
+// The file's statics (.sdata, .sbss): the button pairs folded into the two
+// extra axes (values from the original) and the connected-pad bits.
+static unsigned char s_minus_buttons[2] = {7, 4};
+static unsigned char s_plus_buttons[2] = {6, 5};
+static unsigned long g_connectedBits;
 
 class Pause {
 public:

@@ -19,7 +19,9 @@ struct BSClass_struct {
 
 int BSFileReadClass(const char*, bool, bool, BSClass_struct**);
 
-extern BSClass_struct* g_pcClassList;
+// bsfile.cpp's .sbss: the registered script classes (between bsevents.cpp's and
+// bsmachin.cpp's .sbss in link order).
+BSClass_struct* g_pcClassList;
 
 // The name search is inlined in the original; this helper and its name are
 // inferred.

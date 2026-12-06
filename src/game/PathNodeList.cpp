@@ -16,11 +16,19 @@ public:
 };
 }
 
+struct CPathNode;
+
 class CPathNodeList {
 public:
     struct PathNodes;
 
+    static CPathNodeList* s_pnlCurrent;
+    static CPathNode** s_pPathNodeMapEntries;
     static dwi::hash_map<unsigned int, PathNodes> s_pathNodeMap;
 };
 
+// The file's two .sbss class statics (no matched function reads them yet; the
+// types are inferred: the current list and the map's entry table).
+CPathNodeList* CPathNodeList::s_pnlCurrent;
+CPathNode** CPathNodeList::s_pPathNodeMapEntries;
 dwi::hash_map<unsigned int, CPathNodeList::PathNodes> CPathNodeList::s_pathNodeMap;

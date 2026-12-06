@@ -98,8 +98,8 @@
     },
     {
       "name": ".sbss",
-      "address": "0x8034ed50",
-      "size": 41,
+      "address": "0x8034ed40",
+      "size": 57,
       "type": 8
     }
   ],
@@ -224,10 +224,6 @@
     "__register_global_object": "0x801381bc",
     "__vt__10CRenderBin": "0x80183c5c",
     "g_bDebugStatsDisabled": "0x8034e368",
-    "g_pRenderList": "0x8034ed4c",
-    "g_pScreen": "0x8034ed48",
-    "m_ModeCounter0__17CPerformanceCount": "0x8034ed40",
-    "m_ModeCounter1__17CPerformanceCount": "0x8034ed44",
     "printf": "0x8013dc88",
     "strcmp": "0x8013fed4",
     "strcpy": "0x80140040",
@@ -238,17 +234,10 @@
     "DebugProfCounterEventName__FiUi"
   ],
   "upstream": {},
-  "local_externals": [
-    "g_pRenderList",
-    "g_pScreen"
-  ],
+  "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
-    "g_bDebugStatsDisabled",
-    "g_pRenderList",
-    "g_pScreen",
-    "m_ModeCounter0__17CPerformanceCount",
-    "m_ModeCounter1__17CPerformanceCount"
+    "g_bDebugStatsDisabled"
   ],
   "original_file": "debug_prof.cpp",
   "original_file_index": 9478,

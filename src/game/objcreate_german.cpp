@@ -420,7 +420,8 @@ extern CAnimObjectFactory g_AnimObjFactory;
 extern BSGO_Basic* g_pGermanList;
 extern int g_maxActiveSoldiers;
 extern int g_numActiveSoldiers;
-extern int g_iNumberOfEnemiesSpawned;
+// objcreate.cpp's .sbss global just ahead of this part's function statics.
+int g_iNumberOfEnemiesSpawned;
 
 extern int g_iNumGermansQueuedThisFrame;
 extern int g_iGermanCreationQueueHeadIndex;

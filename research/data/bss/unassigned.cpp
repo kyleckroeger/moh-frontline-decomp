@@ -26,28 +26,10 @@ public:
 };
 
 unsigned char g_scratch_pad[0x4000]; // no source names its type yet
-PATHSTATEVIEW pfstates[4];
 PADStatus vgPadStatus[4] __attribute__((aligned(32)));
 PADStatus gPadStatus[4];
 MEMCLASS* memclass[64];
-BSClass_struct* g_pcClassList;
-int g_iGermanCreationQueueHeadIndex;
-int g_iGermanCreationQueueTailIndex;
-int g_iAIObjectCount;
 UISErrorFnc_t RuntimeErrorFnc;
-float g_fScriptExplosionVelocityScaleOnPlayer;
-float g_fScriptExplosionHeightScaleOnPlayer;
-CSoundStream* pSoundStream;
-bool g_bIsRubberGrenadeCheatEnabled;
-bool g_bInMultiplayerMode;
-int CPerformanceCount::m_ModeCounter0;
-int CPerformanceCount::m_ModeCounter1;
-PATHSTATEVIEW* pfstate;
-unsigned char songprogress[0x4]; // no source names its type yet
-signed char inited;
-signed char paused;
-unsigned int pfactive;
-int milliseconds;
 unsigned char errno[0x4]; // no source names its type yet
 int giPADStarted;
 PADSamplingCallback OldCallBack;

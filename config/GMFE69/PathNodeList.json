@@ -64,6 +64,12 @@
       "address": "0x801aabf8",
       "size": 24,
       "type": 8
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034e908",
+      "size": 8,
+      "type": 8
     }
   ],
   "functions": [

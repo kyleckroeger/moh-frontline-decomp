@@ -63,9 +63,21 @@
       "type": 1
     },
     {
+      "name": ".data",
+      "address": "0x801871d8",
+      "size": 64,
+      "type": 1
+    },
+    {
       "name": ".bss",
       "address": "0x801eeed0",
       "size": 128,
+      "type": 8
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034eab0",
+      "size": 1,
       "type": 8
     }
   ],
@@ -102,20 +114,14 @@
     }
   ],
   "externals": {
-    "_Mat_Data": "0x801871d8",
-    "memcpy": "0x800094f8",
-    "s_ClassInit__7CMatrix": "0x8034eab0"
+    "memcpy": "0x800094f8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [
-    "_Mat_Data"
-  ],
+  "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [
-    "s_ClassInit__7CMatrix"
-  ],
+  "sda_externals": [],
   "original_file": "matrix.cpp",
   "original_file_index": 5373,
   "pooled_sections": [

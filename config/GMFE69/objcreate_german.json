@@ -62,10 +62,9 @@
     },
     {
       "name": ".sbss",
-      "address": "0x8034e8ac",
-      "size": 5,
-      "type": 8,
-      "input_alignment": 4
+      "address": "0x8034e8a8",
+      "size": 9,
+      "type": 8
     }
   ],
   "functions": [
@@ -130,7 +129,6 @@
     "g_iGermanCreationQueueHeadIndex": "0x8034e878",
     "g_iGermanCreationQueueTailIndex": "0x8034e87c",
     "g_iNumGermansQueuedThisFrame": "0x8034e880",
-    "g_iNumberOfEnemiesSpawned": "0x8034e8a8",
     "g_maxActiveSoldiers": "0x8034e8a0",
     "g_numActiveSoldiers": "0x8034e89c",
     "g_pBoxList": "0x8034e890",
@@ -159,7 +157,6 @@
     "g_iGermanCreationQueueHeadIndex",
     "g_iGermanCreationQueueTailIndex",
     "g_iNumGermansQueuedThisFrame",
-    "g_iNumberOfEnemiesSpawned",
     "g_maxActiveSoldiers",
     "g_numActiveSoldiers",
     "g_pBoxList",

@@ -78,6 +78,9 @@ public:
 };
 
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
+
+// The class static's definition (AIFilter.cpp's .sbss starts with it).
+float CAIFilterGlobal::s_rNextSoundPropagateTime;
 extern dwi::fast_vec<NoiseInfo> recent_sounds;
 int GetFrameCount();
 

@@ -50,22 +50,24 @@ float MathFunRandomReal(float, float);
 void SoundGetVolumes(float&, float&);
 int AEMS_SendEvent(void*);
 
-extern float onscreenTime; // file-local in the original
-extern bool bDisplayLandmarkStamp;
-extern bool bDisplayTimeStamp;
-extern bool bDoneParsingLandmark;
-extern bool bDoneParsingTimeStamp;
-extern bool bDoneFading;
-extern bool bDoneShowingXFilesText;
 extern char landmark[48];
 extern char timestamp[48];
 extern float alpha;
 
-extern CFont* timestampFont;
-extern int charMarkerForLandmarkString;
-extern int charMarkerForTimeStampString;
 extern char landmarkDisplayText[48];
 extern char timestampDisplayText[48];
+// The stamps' state (.sbss globals, defined in the original's order ahead of
+// the functions' statics).
+float onscreenTime;
+CFont* timestampFont;
+int charMarkerForLandmarkString;
+int charMarkerForTimeStampString;
+bool bDisplayLandmarkStamp;
+bool bDisplayTimeStamp;
+bool bDoneParsingLandmark;
+bool bDoneParsingTimeStamp;
+bool bDoneFading;
+bool bDoneShowingXFilesText;
 
 void DisplayLandmarkStamp(float);
 void DisplayTimeStamp(float);

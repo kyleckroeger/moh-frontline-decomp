@@ -11,15 +11,25 @@
 // decal.cpp) and the default constructor. Ident is the paired-single routine
 // of matrix_endian, inlined here (inferred from the identical store
 // sequence); its 0 and 1 are entries of the file's .sdata2 pool. The unit
-// defines the file's .bss block (s_TempMat, _Mat_Unit).
+// defines the file's .bss block (s_TempMat, _Mat_Unit), its .data (_Mat_Data)
+// and CMatrix::s_ClassInit (.sbss).
 #include "game/CVector3.h"
 
 extern "C" void* memcpy(void*, const void*, unsigned long);
 
-class CMatrix;
-extern const CMatrix _Mat_Data;
-
 #include "game/CMatrix.h"
+
+// The file's .data: the identity matrix InitClass copies into _Mat_Unit (a file static
+// in the original; its type is not in any symbol, CMatrix has constructors, so a float
+// array view of the 4x4 rows).
+static float _Mat_Data[4][4] = {
+    {1.0f, 0.0f, 0.0f, 0.0f},
+    {0.0f, 1.0f, 0.0f, 0.0f},
+    {0.0f, 0.0f, 1.0f, 0.0f},
+    {0.0f, 0.0f, 0.0f, 1.0f},
+};
+
+bool CMatrix::s_ClassInit;
 
 
 inline void CMatrix::Ident() {

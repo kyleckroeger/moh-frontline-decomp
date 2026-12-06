@@ -267,8 +267,9 @@ extern int g_cScreenWidth;
 extern int g_cScreenHeight;
 extern CSprite* g_pMGCrossHair;
 extern unsigned char g_pMGCrossHairMem[100];
-extern float g_fScriptExplosionVelocityScaleOnPlayer;
-extern float g_fScriptExplosionHeightScaleOnPlayer;
+// player.cpp's first .sbss globals: the level's explosion scales for the player.
+float g_fScriptExplosionVelocityScaleOnPlayer;
+float g_fScriptExplosionHeightScaleOnPlayer;
 
 class CPlayerObject {
 public:

@@ -58,8 +58,8 @@
     },
     {
       "name": ".sbss",
-      "address": "0x8034ec0c",
-      "size": 53,
+      "address": "0x8034ebf4",
+      "size": 77,
       "type": 8,
       "input_alignment": 4
     }
@@ -109,26 +109,16 @@
     "SetColor__5CFontF6CColor": "0x8007cba0",
     "SoundGetVolumes__FRfRf": "0x800ecf4c",
     "alpha": "0x8034e100",
-    "bDisplayLandmarkStamp": "0x8034ec04",
-    "bDisplayTimeStamp": "0x8034ec05",
-    "bDoneFading": "0x8034ec08",
-    "bDoneParsingLandmark": "0x8034ec06",
-    "bDoneParsingTimeStamp": "0x8034ec07",
-    "bDoneShowingXFilesText": "0x8034ec09",
-    "charMarkerForLandmarkString": "0x8034ebfc",
-    "charMarkerForTimeStampString": "0x8034ec00",
     "g_Shell": "0x80195090",
     "g_screen": "0x80196ac0",
     "landmark": "0x801ef6e8",
     "landmarkDisplayText": "0x801ef748",
     "memcpy": "0x800094f8",
-    "onscreenTime": "0x8034ebf4",
     "strcmp": "0x8013fed4",
     "strcpy": "0x80140040",
     "strlen": "0x801400f8",
     "timestamp": "0x801ef718",
-    "timestampDisplayText": "0x801ef778",
-    "timestampFont": "0x8034ebf8"
+    "timestampDisplayText": "0x801ef778"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [
@@ -140,17 +130,7 @@
     "FadeValue__Fv"
   ],
   "sda_externals": [
-    "alpha",
-    "bDisplayLandmarkStamp",
-    "bDisplayTimeStamp",
-    "bDoneFading",
-    "bDoneParsingLandmark",
-    "bDoneParsingTimeStamp",
-    "bDoneShowingXFilesText",
-    "charMarkerForLandmarkString",
-    "charMarkerForTimeStampString",
-    "onscreenTime",
-    "timestampFont"
+    "alpha"
   ],
   "original_file": "UserInterface.cpp",
   "original_file_index": 7237,

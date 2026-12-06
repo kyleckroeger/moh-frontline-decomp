@@ -92,8 +92,10 @@ extern void* g_delayDestroyTail; // file-local in the original
 extern int g_numActiveSoldiers;
 extern int g_maxActiveSoldiers;
 extern int g_iNumGermansQueuedThisFrame; // file-local in the original
-extern int g_iGermanCreationQueueHeadIndex;
-extern int g_iGermanCreationQueueTailIndex;
+// objcreate.cpp's first two .sbss items (globals; the file statics after them are
+// shared with other parts of the file).
+int g_iGermanCreationQueueHeadIndex;
+int g_iGermanCreationQueueTailIndex;
 extern float g_fDumpObjectCollisionRadius; // file-local in the original
 extern int g_iNumberOfEnemiesSpawned;
 

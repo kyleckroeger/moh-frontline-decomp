@@ -9,7 +9,8 @@
    16-byte multiple. pfstates and the functions are named by their symbols;
    the state and track layouts and the inline helpers (state selection and
    track lookup) are inferred. The
-   functions around these are not part of the unit. */
+   functions around these are not part of the unit; the unit defines the
+   file's data (see below). */
 struct PATHTRACKVIEW {
     unsigned char unknown00;
     unsigned char control;
@@ -25,10 +26,16 @@ struct PATHSTATEVIEW {
     PATHTRACKVIEW* tracks[24];
 };
 
-extern signed char inited;
-extern unsigned int pfactive;
-extern PATHSTATEVIEW* pfstate;
-extern PATHSTATEVIEW pfstates[4];
+/* path.c's zero-initialised globals, in the original's order: the four player
+   states (.bss), then the current state, the song-progress callback, the
+   initialised and paused flags, the active handle and the clock (.sbss). */
+PATHSTATEVIEW pfstates[4];
+PATHSTATEVIEW* pfstate;
+void (*songprogress)(unsigned int, int);
+signed char inited;
+signed char paused;
+unsigned int pfactive;
+int milliseconds;
 
 extern "C" int PATHX_overheadtrack(int);
 

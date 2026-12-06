@@ -74,6 +74,30 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   AnimStGetCurrentState became unnecessary (the real definition precedes its users and -inline auto
   inlines it, as the original did).
 
+- 2026-12-06 uA2 batch 1 (17 units, code unchanged): file globals and statics that one fragment
+  can define because nothing between them in the original's section belongs to another unit.
+  matrix (_Mat_Data .data 64 B as a float[4][4] view, CMatrix::s_ClassInit), devicemgr
+  (s_minus_buttons/s_plus_buttons .sdata, g_connectedBits; the file's only data), AIFilter_global
+  (CAIFilterGlobal::s_rNextSoundPropagateTime), PathNodeList (CPathNodeList::s_pnlCurrent,
+  s_pPathNodeMapEntries), ShellMenu_update (pSoundStream, g_bIsRubberGrenadeCheatEnabled,
+  g_bInMultiplayerMode ahead of Update's static), UserInterface (the 12 HUD sprite/font class
+  statics in .sbss; TempVerts[24] and the four 48-byte stamp texts in .bss after teamColors),
+  UserInterface_xfilestime (the ten stamp-state globals ahead of its statics), UserInterface_score
+  (headshotImages and the seven HUD vertex tables, 1,520 B of .data, values from the original;
+  vertex = u, v, x, y, z, RGBA, a plain struct because _spritepolyvert's CColor has a
+  constructor), player_respawn (g_fScriptExplosion*OnPlayer), debug_prof
+  (CPerformanceCount::m_ModeCounter0/1 and the file statics g_pScreen/g_pRenderList, so its .sbss
+  now starts at the file's), proxtrig_leafs (g_PopUpMsgTimer: local, read only there; link order
+  propdat < proxtrig < soundschedule settles the file, owner.tsv's "next=soundschedule" was
+  wrong), bsfile (g_pcClassList; link order bsevents < bsfile < bsmachin), AIObject_init
+  (g_iAIObjectCount), objcreate (the German creation queue indices), objcreate_destroy (box,
+  German and tank lists, active-soldier count and limit), objcreate_german
+  (g_iNumberOfEnemiesSpawned ahead of its statics), path (pfstates .bss 1,696 B and the six .sbss
+  globals). research/data definitions removed (8 files deleted, unassigned/objcreate trimmed).
+  objcreate_german's manifest was edited by hand (.sbss 0x8034e8a8, 9 B; the external dropped):
+  a port_unit redraft loses its RTTI file-duplicate setup. Its .sbss now starts 8-aligned, so the
+  input-alignment tests in tests/test_data_strip.py use compartment_initclass (.sbss at 4 mod 8).
+
 ## What is left (after batch 4) and why
 - Data-only original files have no unit (no unit without .text exists yet; question queued):
   gcscratchpad.cpp (g_scratch_pad 16 KB, SPR_BEGIN/SPR_END), AX's DSPCode.c (axDspSlave 6.6 KB),

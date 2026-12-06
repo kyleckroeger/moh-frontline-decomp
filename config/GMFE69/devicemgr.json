@@ -62,6 +62,18 @@
       "type": 1
     },
     {
+      "name": ".sdata",
+      "address": "0x8034ddd0",
+      "size": 6,
+      "type": 1
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034ea80",
+      "size": 4,
+      "type": 8
+    },
+    {
       "name": ".sdata2",
       "address": "0x803500e8",
       "size": 120,
@@ -147,28 +159,18 @@
     "g_Pause": "0x80194fec",
     "g_bInMultiplayerMode": "0x8034eca5",
     "g_bMPEndLevel": "0x8034e9ec",
-    "g_connectedBits": "0x8034ea80",
     "masterEventTable": "0x80184fe0",
     "memcpy": "0x800094f8",
-    "memset": "0x80009410",
-    "s_minus_buttons": "0x8034ddd0",
-    "s_plus_buttons": "0x8034ddd4"
+    "memset": "0x80009410"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [
-    "g_connectedBits",
-    "s_minus_buttons",
-    "s_plus_buttons"
-  ],
+  "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
     "g_bInMultiplayerMode",
-    "g_bMPEndLevel",
-    "g_connectedBits",
-    "s_minus_buttons",
-    "s_plus_buttons"
+    "g_bMPEndLevel"
   ],
   "original_file": "devicemgr.cpp",
   "original_file_index": 4420

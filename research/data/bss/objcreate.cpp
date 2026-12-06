@@ -7,10 +7,4 @@ int g_iNumGermansQueuedThisFrame; // file-local in the original // address: g_iN
 void* g_delayDestroyHead; // file-local in the original // address: g_delayDestroyHead 0x8034e884
 void* g_delayDestroyTail; // file-local in the original // address: g_delayDestroyTail 0x8034e888
 int g_frameCounter; // file-local in the original // address: g_frameCounter 0x8034e88c
-BSGO_Basic* g_pBoxList;
-BSGO_Basic* g_pGermanList;
-BSGO_Basic* g_pTankList;
-int g_numActiveSoldiers;
-int g_maxActiveSoldiers;
 float g_fDumpObjectCollisionRadius; // file-local in the original // address: g_fDumpObjectCollisionRadius 0x8034e8a4
-int g_iNumberOfEnemiesSpawned;

@@ -247,11 +247,13 @@ public:
     DestructableNodeView* m_node;
 };
 
-extern BSGO_Basic* g_pBoxList;
-
-extern BSGO_Basic* g_pTankList;
-extern BSGO_Basic* g_pGermanList;
-extern int g_numActiveSoldiers;
+// Five of objcreate.cpp's .sbss globals, in the original's order (the object
+// lists and the active-soldier count and limit).
+BSGO_Basic* g_pBoxList;
+BSGO_Basic* g_pGermanList;
+BSGO_Basic* g_pTankList;
+int g_numActiveSoldiers;
+int g_maxActiveSoldiers;
 
 /* inferred: the file's .bss block (0x801a1120, 480 bytes) is reached from one
    base register, so it is defined here in original order with size views and
