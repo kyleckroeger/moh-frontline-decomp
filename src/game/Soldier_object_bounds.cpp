@@ -190,21 +190,17 @@ public:
 };
 
 /* inferred: an attachment point of the attached mesh (80 bytes) */
-struct AttachPointView {
+#include "game/StaticMeshFile.h"
+
+struct MSHAttachNode {
     CMatrix m_matrix;
     unsigned int m_nameCrc;
     unsigned char unknown44[12];
 };
 
-struct AttachListView {
-    unsigned char unknown00[40];
-    AttachPointView* m_points;
-    int m_count;
-};
-
 struct AttachHolderView {
     unsigned char unknown00[4];
-    AttachListView* m_list;
+    StaticMesh* m_list;
 };
 
 /* inferred: the object the weapon is attached to (+17544) */
@@ -438,9 +434,9 @@ void CSoldierObject::DrawMuzzleFlash(CDrawContext& context, CWeapon* weapon, boo
         rotation.RotateY(angle);
         matrix.Multiply(rotation, matrix);
     } else {
-        AttachListView* list = m_attached->m_holder->m_list;
-        int count = list->m_count;
-        AttachPointView* point = list->m_points;
+        StaticMesh* list = m_attached->m_holder->m_list;
+        int count = list->attachNodeCount;
+        MSHAttachNode* point = list->attachNodes;
         matrix = m_attached->m_matrix;
         for (int i = 0; i < count; i++, point++) {
             if (point->m_nameCrc == 0xe6e804d5) {

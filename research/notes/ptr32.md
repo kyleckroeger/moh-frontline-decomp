@@ -49,3 +49,6 @@ fields there, then convert its loader and its users.
   views' name fields are GAME_PTR32. Per-format status: research/notes/disc-formats.md.
 - skeleton (2026-12-05, port dA): include/game/CharSkel.h, skeleton.cpp's CharRelocateSkeleton and
   the three units that read a skeleton (dmesh, dmcluster, animskinned).
+- static mesh (2026-12-05, port dA): include/game/StaticMeshFile.h, staticmesh_init's relocation and
+  display-list build, staticmesh_draw, Soldier_object_attach, Soldier_object_bounds (CMSHMatBin
+  records not converted: runtime class built over the file).

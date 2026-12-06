@@ -322,16 +322,12 @@ public:
 };
 
 /* inferred: an attachment point of a mesh (80 bytes) */
-struct AttachPointView {
+#include "game/StaticMeshFile.h"
+
+struct MSHAttachNode {
     CMatrix m_matrix;
     int m_crc;
     unsigned char unknown44[12];
-};
-
-struct AttachListView {
-    unsigned char unknown00[40];
-    AttachPointView* m_points;
-    int m_count;
 };
 
 class CStaticMesh {
@@ -340,7 +336,7 @@ public:
     virtual void unknown00c();
     virtual void EnableLighting(bool on) { m_lit = on; }
 
-    AttachListView* m_attachList;
+    StaticMesh* m_attachList;
     unsigned char m_lit : 1;
 };
 
@@ -1255,9 +1251,9 @@ bool CSoldierObject::FireWeapon(int weapon, CVector3&, CVector3& target, float s
 }
 
 bool CSoldierObject::FireMMG(CVector3& target, CStaticObject* gun) {
-    AttachListView* list = gun->m_mesh->m_attachList;
-    int count = list->m_count;
-    AttachPointView* point = list->m_points;
+    StaticMesh* list = gun->m_mesh->m_attachList;
+    int count = list->attachNodeCount;
+    MSHAttachNode* point = list->attachNodes;
     CMatrix matrix;
     matrix = gun->m_matrix;
     for (int i = 0; i < count; i++, point++) {
@@ -1313,9 +1309,9 @@ bool CSoldierObject::AttachObject(CStaticObject* object, char* name, int crc) {
     CMatrix inverse;
     if (crc) {
         int i;
-        AttachListView* list = mesh->m_attachList;
-        int count = list->m_count;
-        AttachPointView* point = list->m_points;
+        StaticMesh* list = mesh->m_attachList;
+        int count = list->attachNodeCount;
+        MSHAttachNode* point = list->attachNodes;
         for (i = 0; i < count; i++, point++) {
             if (point->m_crc == crc) {
                 inverse.Inverse(point->m_matrix);
@@ -1363,9 +1359,9 @@ bool CSoldierObject::AttachMesh(CStaticMesh* mesh, char* name, int crc) {
     CMatrix inverse;
     if (crc) {
         int i;
-        AttachListView* list = mesh->m_attachList;
-        int count = list->m_count;
-        AttachPointView* point = list->m_points;
+        StaticMesh* list = mesh->m_attachList;
+        int count = list->attachNodeCount;
+        MSHAttachNode* point = list->attachNodes;
         for (i = 0; i < count; i++, point++) {
             if (point->m_crc == crc) {
                 i = count;

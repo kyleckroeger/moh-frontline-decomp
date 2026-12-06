@@ -18,7 +18,7 @@ Ranked by units.
 | format | loader(s) | on-disc structs | units / views | shared header | stored offsets | byte order |
 | --- | --- | --- | --- | --- | --- | --- |
 | level contents (levelfile.lfc) | toilet.cpp TLT_LoadLevelContentsFile | header, entry (LevelFileContentsStruct_), pair; per-type records | 25 / 25 | **game/LevelFileContents.h (done)** | header.entries, entry.data, pair value of types 0/4 (names); record views' name fields | LE, swapped |
-| static mesh | staticmesh_init.cpp, staticmesh.cpp | StaticMesh, mesh nodes | 28 / 1 | no | 17 offsetPtr fields (staticmesh_init) | BE, raw |
+| static mesh | staticmesh_init.cpp, staticmesh.cpp | StaticMesh, mesh nodes | 28 / 5 | **game/StaticMeshFile.h (done, materials excepted)** | 17 offsetPtr fields (staticmesh_init) | BE, raw |
 | UIStudio screens | IStudioFuncs.cpp, UIStudio.c | screen/group records | 20 / 8 | no | 17 in UIStudio.c (hazards) | BE, raw |
 | AEMS sound banks | sound.cpp, saems*.c, snddrv.c | bank, module headers | 19 / 5 | no | `(int)bank->modules + (int)bank` (21 in snddrv.c) | BE, raw (EA) |
 | weapon parameters | weaponfactory.cpp | weapon property records | 18 / 14 | no | none found | LE, swapped (27 ChangeEndian) |
@@ -99,6 +99,28 @@ on the disc, swapped once by CharRelocateSkeleton, flag 0x8000).
   are renumbered (@291/@292 -> @290/@291). All five units VERIFIED.
 - The other units only name `CharSkel_t` (pointer parameters, forward declarations).
 
+### Static mesh (StaticMesh), 2026-12-05 [port dA]
+
+`include/game/StaticMeshFile.h`: `StaticMesh` (header, 48 bytes), `MSHChunk`, `MSHNode`,
+`MSHDisplayList`; every stored offset is `GAME_PTR32`. Byte order documented (big-endian, never
+swapped by the game). The material records (`CMSHMatBin`, constructed in place over the file) and
+the attach node (`MSHAttachNode`: a `CMatrix` and a CRC; both its users keep their own CMatrix
+view) stay in the units (questions 7, 8).
+
+- Loader staticmesh_init.cpp: on the header; the display list's array addresses written into the
+  GX command list are `GAME_ADDR32(field) & 0x3fffffff` (on the PC that is the game-memory offset,
+  Aurora's physical address); `base = GAME_ADDR32(m_mesh)`. The chunk's display list is relocated
+  through the shared `offsetPtr<void>` copy, written `offsetPtr(*(GAME_PTR32(void)*)&chunk->list,
+  base)`: on the GameCube that is the original call, on the PC it does not compile until
+  `Ptr32<void>` does (question 8), on purpose rather than a silent 8-byte write.
+- Users moved: staticmesh_draw (its `MSHData` view is `StaticMesh`), Soldier_object_attach and
+  Soldier_object_bounds (`AttachListView` is `StaticMesh`, `AttachPointView` is the unit's
+  `MSHAttachNode`). include/ added to staticmesh_init and staticmesh_draw. All four VERIFIED; PC
+  errors unchanged except staticmesh_init (one `(int)m_mesh` error gone, the deliberate
+  `Ptr32<void>` one added).
+- Left: staticmesh_mshnode_copy.cpp keeps its `MSHNode` (copy constructor, `CVector3` members; all
+  32-bit fields, so its layout is already right on the PC).
+
 ## What blocks the other formats (found while measuring)
 
 - Script built-ins (BIF file, bsbifunc_schedules.cpp): each 16-byte `BIFEntry` starts with a slot
@@ -145,3 +167,7 @@ on the disc, swapped once by CharRelocateSkeleton, flag 0x8000).
 7. Disc records that embed runtime class images (CVolBox in the object collision data, CTexture in
    texture packs): convert at load into native objects, or keep the image and give the class a
    PC layout without the vtable slot? (Affects how the decomp should declare those records.)
+8. `GAME_PTR32(void)`: `pc::Ptr32<void>` doesn't compile (`T& operator*` with `T = void`). Files
+   relocate untyped fields through the one shared `offsetPtr<void>` instantiation (static mesh
+   chunks, texture pack shapes, CPT lists), and typing those fields differently would instantiate
+   new weak `offsetPtr` copies on the GameCube. Can the port make `Ptr32<void>` valid?

@@ -94,22 +94,13 @@ class CRenderList {
 public:
     void Render(CRenderBin&, void*);
 };
-struct MSHNode;
-struct MSHData {
-    unsigned char unknown00[8];
-    CMSHMatBin* m_simple;
-    int m_numSimple;
-    CMSHMatBin* m_alpha;
-    int m_numAlpha;
-    unsigned char unknown18[8];
-    MSHNode* m_root;
-};
+#include "game/StaticMeshFile.h"
 class CStaticMesh {
 public:
     void Draw(CDrawContext&, int);
     void DrawNode(MSHNode&, unsigned long);
     unsigned char unknown00[4];
-    MSHData* m_data;
+    StaticMesh* m_data;
     unsigned char m_allowLighting : 1;
 };
 struct ConfigView {
@@ -179,19 +170,19 @@ void CStaticMesh::Draw(CDrawContext& context, int) {
     ((CMatrix&)g_ModelToScreenMatrix).Multiply((CMatrix&)g_ModelToClipMatrix, (CMatrix&)g_ClipToScreenMatrix);
     g_pFrustum = context.m_camera->m_frustum;
     g_pFog = context.m_fog;
-    DrawNode(*m_data->m_root, 0x3ff);
+    DrawNode(*m_data->nodes, 0x3ff);
 
-    CMSHMatBin* bin = m_data->m_simple;
+    CMSHMatBin* bin = m_data->materials;
     g_CurrState = 1;
-    for (int i = 0; i < m_data->m_numSimple; i++, bin++) {
+    for (int i = 0; i < m_data->materialCount; i++, bin++) {
         if (bin->m_count) {
             g_MshSimpleBin.m_used = 1;
             g_pRenderList->Render(*bin, 0);
         }
     }
     g_CurrState = 2;
-    bin = m_data->m_alpha;
-    for (int i = 0; i < m_data->m_numAlpha; i++, bin++) {
+    bin = m_data->alphaMaterials;
+    for (int i = 0; i < m_data->alphaMaterialCount; i++, bin++) {
         if (bin->m_count) {
             g_MshSimpleAlphaBin.m_used = 1;
             g_pRenderList->Render(*bin, 0);

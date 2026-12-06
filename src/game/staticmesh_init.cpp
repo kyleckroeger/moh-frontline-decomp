@@ -11,6 +11,7 @@
 #define GAME_SDK_NO_LIBC
 #include <dolphin/os.h>
 #include <dolphin/gx.h>
+#include "game/StaticMeshFile.h"
 
 struct Shape {
     unsigned int format : 8;
@@ -26,9 +27,6 @@ struct ShapeFile {
     int shapeOffset;
 };
 
-struct MSHVertex_GC;
-struct MSHAttachNode;
-struct MSHNode;
 class CMSHMatBin;
 
 template <class T> void offsetPtr(T*&, int);
@@ -114,45 +112,6 @@ GXInitTexObj(&m_texObj, shape->data, shape->width, shape->height, (GXTexFmt)form
     }
 }
 
-struct MSHDisplayList {
-    unsigned int flags;
-    unsigned char unknown04[8];
-    unsigned int count;
-    float* position;
-    unsigned long* index;
-    unsigned char* color;
-    float* texcoord;
-    MSHVertex_GC* commands;
-};
-
-struct MSHChunk {
-    MSHNode* node;
-    CMSHMatBin* material;
-    void* list;
-    unsigned char unknown0c[20];
-};
-
-struct MSHNode {
-    MSHChunk* chunk;
-    unsigned char unknown04[4];
-    MSHNode* first;
-    MSHNode* second;
-    unsigned char unknown10[80];
-};
-
-struct StaticMesh {
-    unsigned char unknown00[8];
-    CMSHMatBin* materials;
-    int materialCount;
-    CMSHMatBin* alphaMaterials;
-    int alphaMaterialCount;
-    MSHChunk* chunks;
-    int chunkCount;
-    MSHNode* nodes;
-    int nodeCount;
-    MSHAttachNode* attachNodes;
-};
-
 struct CRenderBinList {
     unsigned char unknown00[8];
     CMSHMatBin* m_children;
@@ -182,13 +141,13 @@ static inline void WriteCP(char* p, char reg, unsigned long v) {
 }
 
 static inline void WriteVCD(MSHDisplayList* list, char* p) {
-    WriteCP(p + 0, -96, (unsigned long)list->position & 0x3fffffff);
+    WriteCP(p + 0, -96, GAME_ADDR32(list->position) & 0x3fffffff);
     WriteCP(p + 6, -80, 12);
-    WriteCP(p + 12, -95, (unsigned long)list->color & 0x3fffffff);
+    WriteCP(p + 12, -95, GAME_ADDR32(list->color) & 0x3fffffff);
     WriteCP(p + 18, -79, 3);
-    WriteCP(p + 24, -94, (unsigned long)list->index & 0x3fffffff);
+    WriteCP(p + 24, -94, GAME_ADDR32(list->index) & 0x3fffffff);
     WriteCP(p + 30, -78, 4);
-    WriteCP(p + 36, -92, (unsigned long)list->texcoord & 0x3fffffff);
+    WriteCP(p + 36, -92, GAME_ADDR32(list->texcoord) & 0x3fffffff);
     WriteCP(p + 42, -76, 8);
 }
 
@@ -214,7 +173,7 @@ static inline void FinishDL(MSHDisplayList* list, char* p) {
 }
 
 static inline void BuildDL(MSHDisplayList* list) {
-    char* p = (char*)list->commands;
+    char* p = (char*)(MSHVertex_GC*)list->commands;
     WriteVCD(list, p);
     FinishDL(list, p);
 }
@@ -233,7 +192,7 @@ void CStaticMesh::Init() {
     MSHNode* node;
     int k;
     CMSHMatBin* bin;
-    base = (int)m_mesh;
+    base = GAME_ADDR32(m_mesh);
     offsetPtr(m_mesh->materials, base);
     offsetPtr(m_mesh->alphaMaterials, base);
     offsetPtr(m_mesh->chunks, base);
@@ -261,7 +220,7 @@ void CStaticMesh::Init() {
     for (j = 0; j < m_mesh->chunkCount; j++, chunk++) {
         offsetPtr(chunk->node, base);
         offsetPtr(chunk->material, base);
-        offsetPtr(chunk->list, base);
+        offsetPtr(*(GAME_PTR32(void)*)&chunk->list, base);
         list = (MSHDisplayList*)chunk->list;
         if (list) {
             offsetPtr(list->position, base);
