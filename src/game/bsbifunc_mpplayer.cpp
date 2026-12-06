@@ -31,18 +31,10 @@ struct BSObject {
     unsigned char unknown00[12];
     BSGO_Basic* user;
 };
-enum aifilter_target_mode {};
+#include "game/CAIFilterObject.h"
 struct aistatus_match;
 
-class CAIFilterObject {
-public:
-    virtual ~CAIFilterObject();
-    virtual int ChooseTarget(float);
-    virtual void SetTargetMode(aifilter_target_mode);
-    virtual void ResetTargetMatchList(aifilter_target_mode);
-    virtual void SetupTargetMatchList(aifilter_target_mode, aistatus_match*, int);
-    int ShouldILeaveMMG(BSObject*);
-};
+
 
 struct AIDoodadView {
     void* unknown00;

@@ -70,11 +70,8 @@ public:
 };
 
 /* inferred: the filter object's AI object at +8 */
-class CAIFilterObject {
-public:
-    unsigned char unknown00[8];
-    CAIObject* m_object;
-};
+#include "game/CAIFilterObject.h"
+
 
 /* inferred: the path's segments */
 class CAISplinePath {
@@ -104,7 +101,7 @@ void CAISplinePathTraversal::PrepareForTraversalForward(CAISplinePath* path, boo
     m_t = 0.0f;
     m_segment->Expand(0.0f, m_point);
     if (patrol) {
-        if (filter->m_object->SetupAStarPathWalkForPatrol((CAIFilterRealVector3&)m_point))
+        if (filter->m_aiObject->SetupAStarPathWalkForPatrol((CAIFilterRealVector3&)m_point))
             m_state = 2;
         else
             m_state = 1;

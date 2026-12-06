@@ -110,12 +110,8 @@ public:
     CAIObject* m_target;
 };
 
-struct CAIFilterObject {
-    int ShouldILeaveMMG(BSObject*);
+#include "game/CAIFilterObject.h"
 
-    unsigned char unknown00[8];
-    CAIObject* object;
-};
 
 struct AIDoodadView {
     void* unknown00;
@@ -184,10 +180,10 @@ int DoTargetSearch(BSObject* object, int mode, int, int, int* found, int* extra)
     CAIFilterObject* filter = object->user->GetSceneNode()->GetAIDoodad()->filter;
     switch (mode) {
     case 2:
-        script = GetScript(filter->object->CheckFieldOfViewModeList());
+        script = GetScript(filter->m_aiObject->CheckFieldOfViewModeList());
         break;
     case 3:
-        script = GetScript(filter->object->CheckLineOfSightModeList());
+        script = GetScript(filter->m_aiObject->CheckLineOfSightModeList());
         break;
     }
     if (!script)
@@ -199,7 +195,7 @@ int DoTargetSearch(BSObject* object, int mode, int, int, int* found, int* extra)
 
 int DoDistanceToTarget(BSObject* object, int minimum, int maximum, int, int* found, int* extra) {
     float distance = 0.0f;
-    CAIObject* ai = object->user->GetSceneNode()->GetAIDoodad()->filter->object;
+    CAIObject* ai = object->user->GetSceneNode()->GetAIDoodad()->filter->m_aiObject;
     bool hasTarget = false;
     if (ai && (ai->m_targetIsPlayer || ai->m_target))
         hasTarget = true;

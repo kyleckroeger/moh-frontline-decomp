@@ -122,16 +122,13 @@ extern CScene g_scene;
 
 
 /* inferred: the filter's object (+12) and its script object (+12) */
-struct AIFilterOwnerView {
+struct BSObject {
     unsigned char unknown00[12];
     BSGO_Basic* m_script;
 };
 
-class CAIFilterObject {
-public:
-    unsigned char unknown00[12];
-    AIFilterOwnerView* m_owner;
-};
+#include "game/CAIFilterObject.h"
+
 
 
 bool MechanicCollisionChecker::Visit(ISceneNode& node) {

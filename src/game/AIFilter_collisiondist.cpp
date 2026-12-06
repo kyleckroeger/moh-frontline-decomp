@@ -228,16 +228,13 @@ extern CScene g_scene;
 
 
 /* inferred: the filter's object (+12) and its script object (+12) */
-struct AIFilterOwnerView {
+struct BSObject {
     unsigned char unknown00[12];
     BSGO_Basic* m_script;
 };
 
-class CAIFilterObject {
-public:
-    unsigned char unknown00[12];
-    AIFilterOwnerView* m_owner;
-};
+#include "game/CAIFilterObject.h"
+
 
 class CAIFilterGlobal {
 public:
@@ -261,7 +258,7 @@ float CAIFilterGlobal::GetCollisionDistLineToEnvironment(const CAIFilterRealPosi
         distance *= collision.m_t;
     ISceneNode* skip = 0;
     if (filter)
-        skip = filter->m_owner->m_script->GetSceneNode();
+        skip = filter->m_script->m_script->GetSceneNode();
     MechanicCollisionChecker checker(fiber, distance, skip);
     g_scene.VisitAllStaticObjects(checker);
     if (checker.m_nearest < distance) {

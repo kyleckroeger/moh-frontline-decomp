@@ -38,12 +38,8 @@ public:
 };
 
 /* inferred: the filter object's AI object (+8) and script object (+12) */
-class CAIFilterObject {
-public:
-    unsigned char unknown00[8];
-    CAIObject* m_ai;
-    BSObject* m_script;
-};
+#include "game/CAIFilterObject.h"
+
 
 class CAISplinePathSegment {
 public:
@@ -134,7 +130,7 @@ void CAISplinePathTraversal::GetNextPointForward(const CAIFilterRealPosition& po
         if (IsPointReached(position)) {
             if (filter) {
                 BSObjectTriggerEvent(filter->m_script, 55, 0, 0, false);
-                filter->m_ai->m_walkState = 0;
+                filter->m_aiObject->m_walkState = 0;
             }
             m_state = 7;
         }
@@ -176,7 +172,7 @@ void CAISplinePathTraversal::GetNextPointForward(const CAIFilterRealPosition& po
         }
     }
     if (m_state == 2)
-        filter->m_ai->UpdateAStarPathWalk();
+        filter->m_aiObject->UpdateAStarPathWalk();
     else {
         float y;
         float z = m_point.z;

@@ -641,3 +641,37 @@ Still on their views (research/layout/header_moves/ISceneNode.tsv, 22 lost, 41 n
   the original table; needs renaming by slot). IVolume 44 lost: function set 14, allocated compiler output 7, linked
   sections 6, data layout 5, dependencies 3, code bytes 6 (real codegen), pools 2. BSGO_Basic and CRenderBin: no
   new moves (BSGO_Basic's 34 no_compile still need the typed results of GetScriptData/GetProximityData).
+
+## CAIFilterObject (2026-12-05, agent hA)
+
+`include/game/CAIFilterObject.h`: the original's table order (__vt__15CAIFilterObject: destructor, ChooseTarget,
+SetTargetMode, ResetTargetMatchList, SetupTargetMatchList, SetMoveTarget, GetLookDirection), SetMoveTarget and
+GetLookDirection inline (weak empty copies in the original), every other member out of line (AIFilter.cpp), the
+aifilter_target_mode enum, and four data members after the table pointer: void* m_gameObject (+4, LinkGameObject's
+store), CAIObject* m_aiObject (+8), BSObject* m_script (+0xc), BSGO_Basic* m_user (+0x10). Result types are the
+defining fragments' (void* ChooseTarget, void* GetTargetScript, int ShouldILeaveMMG, void* ChooseMMGPoint).
+
+try_header.py `_member_view` (CAIFilterObject; usable for any simple class): reads each view's data members and
+offsets (pointers, scalars, byte arrays; the table pointer when the view declares a virtual), renames them to the
+header's by offset (skipped when another class of the file has a member of that name), renames a member's
+pointee view type to the header's real class as `_result_types` does, and shrinks the first byte array of classes
+derived from a smaller view (the soldier/tank/player filters' `unknown0c[8]` goes). The header goes where the enum
+was (EARLY_INCLUDE).
+
+Result: 41 units with their own view; try_header 21 kept, 7 lost, 13 no_compile; **23 moved** (the 21 kept, AIObject_threat
+with its weak copies listed, AIObject_visionseek with stripped labels renamed): AIFilter_collisiondist,
+_linechecks, _player_ctor, _runaway, _soldier_ctor, _tank_ctor, _visit, AIObject_globallist, _mmgpoint, _spline,
+_threat, _visionseek, AISplinePath_astar, _finalpoint, _prepare, ObstacleAvoidance, anim_callback_init,
+bsbifunc_ai, _distance, _getobjinfo, _mpplayer, _obstacle, _targetsearch. 41 -> 18 units with their own view.
+Not moved:
+- AIFilter_caifilterobject_dtor (defines the destructor: on the header it is the key function, so the unit
+  compiles the table; its view declares ChooseTarget first to keep it off) and AIFilter_soldier_dtor
+  (dependencies).
+- AIPlayerDoodad, AISoldierDoodad, AITankDoodad: their views of CAIFilterObject declare only LinkGameObject and
+  derive filter views from it with other layouts (`new` sizes and +8 reads move by 0x10).
+- Code changes (fields or results used as other types): m_gameObject read as a doodad view type
+  (AIFilter_player, _player_update, _soldier_update, _tank_dtor, _tank_update), ChooseTarget/ChooseMMGPoint results
+  as typed pointers (bsbifunc_choosetarget, bsbifunc_mmg), an int passed as aifilter_target_mode (bsbifunc_corpse),
+  AIFilter_queries (GetLookVectors on m_gameObject); renames another class's same-named member would also catch
+  (bsbifunc_makenoise, _makenoise_bi, bsbifunc_movewalk) or a field on the derived view (AIFilter_soldier_movetarget's
+  m_owner at +4).

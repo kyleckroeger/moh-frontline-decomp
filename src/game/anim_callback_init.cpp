@@ -112,11 +112,8 @@ public:
     CAIFilterRealPosition m_unknown150;
 };
 
-struct CAIFilterObject {
-    void* unknown00;
-    unsigned char unknown04[4];
-    CAIObject* m_object;
-};
+#include "game/CAIFilterObject.h"
+
 
 struct AIDoodadView {
     void* unknown00;
@@ -338,7 +335,7 @@ int CAnimCallbacks::turn_cb(AnimFileStateAnimList_t* list, unsigned short state,
                 CSoldierObject* soldier = owner->AsSoldierObject();
                 if (!soldier)
                     return 0;
-                CAIObject* ai = soldier->GetAIDoodad()->filter->m_object;
+                CAIObject* ai = soldier->GetAIDoodad()->filter->m_aiObject;
                 if (HasTarget(ai)) {
                     if (!ai->m_target) {
                         float x = ai->m_unknown150.x;

@@ -14,7 +14,7 @@
 // virtual functions follow their vtables; the members, the line-of-sight helper and the height tables are
 // inferred from offsets and the code; the thresholds are entries of the file's
 // .sdata2 pool.
-enum aifilter_target_mode {};
+#include "game/CAIFilterObject.h"
 struct aistatus_match;
 
 class CAIFilterRealPosition {
@@ -31,16 +31,7 @@ public:
 class CAIFilterRealVector3 : public CAIFilterRealPosition {
 };
 
-class CAIFilterObject {
-public:
-    virtual ~CAIFilterObject();
-    virtual void ChooseTarget(float);
-    virtual void SetTargetMode(aifilter_target_mode);
-    virtual void ResetTargetMatchList(aifilter_target_mode);
-    virtual void SetupTargetMatchList(aifilter_target_mode, aistatus_match*, int);
-    virtual void SetMoveTarget(const CAIFilterRealPosition&);
-    virtual void GetLookDirection(CAIFilterRealVector3&, CAIFilterRealVector3&);
-};
+
 
 class CAIFilterGlobal {
 public:

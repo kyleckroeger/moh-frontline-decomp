@@ -9,7 +9,7 @@
 // script record view and the result types not given by the symbols are
 // inferred. Both classes declare their destructors (defined elsewhere) first,
 // as in their tables, so the global virtual tables are not emitted here.
-enum aifilter_target_mode {};
+#include "game/CAIFilterObject.h"
 struct aistatus_match;
 class CAIFilterRealPosition;
 class CAIFilterRealVector3;
@@ -39,28 +39,13 @@ public:
     unsigned char unknown00c8[1792]; /* 1992 bytes in all, from the allocation */
 };
 
-class CAIFilterObject {
-public:
-    virtual ~CAIFilterObject();
-    virtual void* ChooseTarget(float); /* result type inferred */
-    virtual void SetTargetMode(aifilter_target_mode);
-    virtual void ResetTargetMatchList(aifilter_target_mode);
-    virtual void SetupTargetMatchList(aifilter_target_mode, aistatus_match*, int);
-    virtual void SetMoveTarget(const CAIFilterRealPosition&);
-    virtual void GetLookDirection(CAIFilterRealVector3&, CAIFilterRealVector3&);
-    void* GetTargetScript() const; /* result type inferred */
-    void LinkGameObject(void*);
 
-    void* m_gameObject;
-    CAIObject* m_aiObject;
-};
 
 class CAIFilterSoldierObject : public CAIFilterObject {
 public:
     virtual ~CAIFilterSoldierObject();
     CAIFilterSoldierObject();
 
-    unsigned char unknown0c[8];
     unsigned char m_storage[2008];
 };
 

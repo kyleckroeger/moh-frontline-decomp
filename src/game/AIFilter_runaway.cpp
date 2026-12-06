@@ -54,21 +54,16 @@ public:
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
 /* inferred: the AI object, its position at +24 */
-struct AIObjectView {
+struct CAIObject {
     unsigned char unknown00[24];
     CAIFilterRealPosition m_position;
 };
 
-class CAIFilterObject {
-public:
-    bool FindRunAwayPoint(const ISceneNode*, float, CAIFilterRealPosition*);
+#include "game/CAIFilterObject.h"
 
-    unsigned char unknown00[8];
-    AIObjectView* m_object;
-};
 
 bool CAIFilterObject::FindRunAwayPoint(const ISceneNode* node, float distance, CAIFilterRealPosition* point) {
-    AIObjectView* object = m_object;
+    CAIObject* object = m_aiObject;
     CAIFilterRealPosition away;
     CVector3 position;
     node->GetPosition(position);

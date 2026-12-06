@@ -196,14 +196,8 @@ public:
     bool lookPointSet;
 };
 
-class CAIFilterObject {
-public:
-    BSObjectView* GetTargetScript() const;
-    void GetTargetGuessPosition(CAIFilterRealPosition&);
+#include "game/CAIFilterObject.h"
 
-    unsigned char unknown00[8];
-    CAIObject* m_ai;
-};
 
 class CAIFilterGlobal {
 public:
@@ -460,7 +454,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         CVector3 right;
         if (self)
             filter = self->GetAIDoodad()->filter;
-        CAIObject* ai = filter->m_ai;
+        CAIObject* ai = filter->m_aiObject;
         { float z = ai->position.z; float y = ai->position.y; float x = ai->position.x; pos.Set(x, y, z); }
         self->GetPosition(selfPos);
         pos -= selfPos;
@@ -492,13 +486,13 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         fresult = 0.0f;
         if (self && self->AsSoldierObject()) {
             CAIFilterObject* f = GetFilter(self);
-            if (f && f->m_ai->lookPointSet) {
+            if (f && f->m_aiObject->lookPointSet) {
                 if (target)
                     basic = target->user;
                 if (basic)
                     node = basic->GetSceneNode();
                 if (node) {
-                    CAIObject* ai = f->m_ai;
+                    CAIObject* ai = f->m_aiObject;
                     { float z = ai->lookPoint.z; float y = ai->lookPoint.y; float x = ai->lookPoint.x; pos.Set(x, y, z); }
                     selfPos = pos;
                     node->GetPosition(targetPos);
@@ -511,7 +505,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
     case 25:
         iresult = 0;
         if (self->AsSoldierObject()) {
-            CAIObject* ai = GetFilter(self)->m_ai;
+            CAIObject* ai = GetFilter(self)->m_aiObject;
             if (ai->lookPointSet) {
                 { float z = ai->lookPoint.z; float y = ai->lookPoint.y; float x = ai->lookPoint.x; pos.Set(x, y, z); }
                 iresult = ai->IsObjectInLineOfSight(pos, value, false);
@@ -527,7 +521,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             CAIFilterObject* f = GetFilter(self);
             node->GetPosition(targetPos);
             pos = targetPos;
-            iresult = f->m_ai->IsObjectInLineOfSight(pos, value, false);
+            iresult = f->m_aiObject->IsObjectInLineOfSight(pos, value, false);
         }
         break;
     case 27:
@@ -539,7 +533,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             CAIFilterObject* f = GetFilter(self);
             node->GetPosition(targetPos);
             pos = targetPos;
-            iresult = f->m_ai->IsObjectInFieldOfView(pos, value, 50.0f, false);
+            iresult = f->m_aiObject->IsObjectInFieldOfView(pos, value, 50.0f, false);
         }
         break;
     case 28:
@@ -551,7 +545,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             CAIFilterObject* f = GetFilter(self);
             node->GetPosition(targetPos);
             pos = targetPos;
-            iresult = f->m_ai->IsObjectInFieldOfView(pos, value, 50.0f, false);
+            iresult = f->m_aiObject->IsObjectInFieldOfView(pos, value, 50.0f, false);
         }
         break;
     case 29:
@@ -559,14 +553,14 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             filter = self->GetAIDoodad()->filter;
         (*(ISceneNode**)((char*)*stack - targetOffset))->GetPosition(targetPos);
         pos = targetPos;
-        iresult = filter->m_ai->IsObjectInFieldOfView(pos, value, 50.0f, false);
+        iresult = filter->m_aiObject->IsObjectInFieldOfView(pos, value, 50.0f, false);
         break;
     case 30:
         if (self)
             filter = self->GetAIDoodad()->filter;
         (*(ISceneNode**)((char*)*stack - targetOffset))->GetPosition(targetPos);
         pos = targetPos;
-        iresult = filter->m_ai->IsObjectReachable(pos);
+        iresult = filter->m_aiObject->IsObjectReachable(pos);
         break;
     case 35:
         if (target)

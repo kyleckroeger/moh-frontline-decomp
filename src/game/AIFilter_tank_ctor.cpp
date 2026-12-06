@@ -22,15 +22,8 @@ public:
     unsigned char data004[1956];
 };
 
-class CAIFilterObject {
-public:
-    CAIFilterObject() {}
-    virtual void ChooseTarget(float); /* result type not known */
-    virtual ~CAIFilterObject();
+#include "game/CAIFilterObject.h"
 
-    void* m_gameObject;
-    CAIObject* m_aiObject;
-};
 
 class CAIFilterTankObject : public CAIFilterObject {
 public:
@@ -38,7 +31,6 @@ public:
     virtual void ChooseTarget(float); /* result type not known */
     virtual ~CAIFilterTankObject();
 
-    unsigned char unknown0c[8];
     char m_aiBuffer[1976];
 };
 

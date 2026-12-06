@@ -23,15 +23,9 @@ struct CAIDoodad;
 #include "game/ISceneNode.h"
 
 
-enum aifilter_target_mode {};
+#include "game/CAIFilterObject.h"
 
-class CAIFilterObject {
-public:
-    virtual ~CAIFilterObject();
-    virtual void ChooseTarget(float);
-    virtual void SetTargetMode(aifilter_target_mode);
-    virtual void ResetTargetMatchList(aifilter_target_mode);
-};
+
 
 struct CAIDoodad {
     void* unknown00;

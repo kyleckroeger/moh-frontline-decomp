@@ -57,13 +57,8 @@ public:
 #include "game/CAIFilterRealPosition.h"
 
 
-class CAIFilterObject {
-public:
-    bool FindRunAwayPoint(const ISceneNode*, float, CAIFilterRealPosition*);
+#include "game/CAIFilterObject.h"
 
-    unsigned char unknown00[8];
-    CAIObject* object;
-};
 
 class CAIDoodad {
 public:
@@ -153,7 +148,7 @@ inline float BSArgFloat(int** stack, int index) {
 }
 
 inline CAIObject* GetAIObject(void* object) {
-    return ((ISceneNode*)object)->GetAIDoodad()->filter->object;
+    return ((ISceneNode*)object)->GetAIDoodad()->filter->m_aiObject;
 }
 
 inline int BSArgInt(int** stack, int index) {
@@ -227,7 +222,7 @@ void BIFunc_AISetRunAwayMovepoint(int** stack, void* object) {
             data->x = point.x;
             data->y = point.y;
             data->z = point.z;
-            filter->object->SetupArbitraryPointUpdate((EMovePointType)3, (BS_STRUCT_Vector_struct*)&data->x, 0.8f);
+            filter->m_aiObject->SetupArbitraryPointUpdate((EMovePointType)3, (BS_STRUCT_Vector_struct*)&data->x, 0.8f);
         }
     }
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;

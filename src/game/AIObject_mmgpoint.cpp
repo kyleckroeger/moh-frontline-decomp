@@ -81,12 +81,8 @@ void* BSEventGetEventMemoryBlock(unsigned int);
 void BSRegisterTimerEvent(int, unsigned short, BSObject*, void*, ETimerReplaceMethod);
 float MathFunRandomReal(float, float);
 
-class CAIFilterObject {
-public:
-    unsigned char unknown00[8];
-    CAIObject* m_object;
-    BSObject* m_bsObject;
-};
+#include "game/CAIFilterObject.h"
+
 
 class CAIFilterSoundInfo {
 public:
@@ -272,13 +268,13 @@ void CAIObject::PropagateSoundToAllObjects(const CAIFilterSoundInfo& info, CAIOb
             event->volume = info.m_volume * (1.0f / distance);
             event->notSound51 = info.m_sound != 51;
             event->value = info.m_value2c;
-            if (info.m_source && !(AreEnemyTeams(object->m_team, info.m_source->m_object->m_team) ? 15 : 0))
+            if (info.m_source && !(AreEnemyTeams(object->m_team, info.m_source->m_aiObject->m_team) ? 15 : 0))
                 event->status = 0;
             else
                 event->status = info.m_status;
             unsigned short sound = info.m_sound;
             int delay = MathFunRandomReal(10.0f, 60.0f);
-            BSRegisterTimerEvent(delay, sound, object->m_filter->m_bsObject, event, (ETimerReplaceMethod)1);
+            BSRegisterTimerEvent(delay, sound, object->m_filter->m_script, event, (ETimerReplaceMethod)1);
         }
     }
 }

@@ -70,7 +70,7 @@ struct ProximityDataView;
 enum COVERPOINT_TYPE {};
 enum ECoverPointSelectionType {};
 enum COVERPOINT_WALK_MODE {};
-enum aifilter_target_mode {};
+#include "game/CAIFilterObject.h"
 enum EMovePointType {};
 enum aistatus_var {};
 
@@ -130,20 +130,7 @@ struct aistatus_match {
     int value[3];
 };
 
-class CAIFilterObject {
-public:
-    virtual ~CAIFilterObject();
-    virtual void ChooseTarget(float);
-    virtual void SetTargetMode(aifilter_target_mode);
-    virtual void ResetTargetMatchList(aifilter_target_mode);
-    virtual void SetupTargetMatchList(aifilter_target_mode, aistatus_match*, int);
-    virtual void SetMoveTarget(const CAIFilterRealPosition&) {}
-    virtual void GetLookDirection(CAIFilterRealVector3&, CAIFilterRealVector3&);
 
-    unsigned char unknown04[8];
-    BSObject* m_script;
-    BSGO_Basic* m_user;
-};
 
 class CAIFilterGlobal {
 public:
@@ -2177,8 +2164,7 @@ CAIObject* CAIObject::CheckLineOfSightModeList() {
     return result;
 }
 
-__declspec(weak) void CAIFilterObject::GetLookDirection(CAIFilterRealVector3&, CAIFilterRealVector3&) {
-}
+
 
 bool CAIObject::IsObjectInLineOfSight(CAIFilterRealPosition& position, float distance, bool low) {
     if ((m_flags & 8) == 8)

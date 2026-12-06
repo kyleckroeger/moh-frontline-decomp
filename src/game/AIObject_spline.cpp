@@ -7,7 +7,7 @@
 // (the earlier WalkNextSplinePathPoint inlined). The members are inferred from
 // offsets in a non-virtual view (see AIObject_visionseek.cpp); the 0.1f is an
 // entry of the file's .sdata2 pool.
-enum aifilter_target_mode {};
+#include "game/CAIFilterObject.h"
 enum EMovePointType {};
 struct aistatus_match;
 struct BS_STRUCT_Vector_struct;
@@ -17,16 +17,7 @@ struct BS_STRUCT_Vector_struct;
 
 class CAIFilterRealVector3;
 
-class CAIFilterObject {
-public:
-    virtual ~CAIFilterObject();
-    virtual void ChooseTarget(float);
-    virtual void SetTargetMode(aifilter_target_mode);
-    virtual void ResetTargetMatchList(aifilter_target_mode);
-    virtual void SetupTargetMatchList(aifilter_target_mode, aistatus_match*, int);
-    virtual void SetMoveTarget(const CAIFilterRealPosition&) {}
-    virtual void GetLookDirection(CAIFilterRealVector3&, CAIFilterRealVector3&);
-};
+
 
 class CLinkedListElement;
 

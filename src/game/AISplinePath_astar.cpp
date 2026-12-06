@@ -24,11 +24,8 @@ public:
     CAIFilterRealPosition m_position;
 };
 
-class CAIFilterObject {
-public:
-    unsigned char unknown00[8];
-    CAIObject* m_ai;
-};
+#include "game/CAIFilterObject.h"
+
 
 class CAISplinePathTraversal {
 public:
@@ -42,8 +39,8 @@ public:
 };
 
 void CAISplinePathTraversal::ContinueTraversalForwardAStar(CAIFilterObject* object) {
-    if (m_target.GetDistanceXYReal(object->m_ai->m_position) > 1.5f) {
-        if (object->m_ai->SetupAStarPathWalkForPatrol(m_target))
+    if (m_target.GetDistanceXYReal(object->m_aiObject->m_position) > 1.5f) {
+        if (object->m_aiObject->SetupAStarPathWalkForPatrol(m_target))
             m_state = 2;
         else
             m_state = 1;

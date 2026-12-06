@@ -102,11 +102,8 @@ public:
 };
 
 /* Only the members used here are part of this view. */
-class CAIFilterObject {
-public:
-    unsigned char unknown00[12];
-    BSObject* m_script;
-};
+#include "game/CAIFilterObject.h"
+
 
 class CAIFilterGlobal {
 public:

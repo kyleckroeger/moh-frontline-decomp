@@ -11,7 +11,7 @@ extern "C" {
 #include <math.h>
 }
 
-enum aifilter_target_mode {};
+#include "game/CAIFilterObject.h"
 struct aistatus_match;
 #include "game/CAIFilterRealPosition.h"
 
@@ -47,7 +47,7 @@ struct ScriptDataView {
     PlayerPropsView* props;
 };
 
-struct ScriptObjectView {
+struct BSObject {
     unsigned char unknown00[8];
     ScriptDataView* data;
     void* unknown0c;
@@ -84,7 +84,7 @@ public:
     virtual void unknown054();
     virtual void unknown058();
     virtual void unknown05c();
-    virtual ScriptObjectView* GetScriptObject() const;
+    virtual BSObject* GetScriptObject() const;
 };
 
 /* Inferred: the player game object. */
@@ -174,15 +174,7 @@ public:
 
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
-class CAIFilterObject {
-public:
-    virtual void* ChooseTarget(float); /* result type inferred */
-    virtual ~CAIFilterObject();
 
-    CPlayerDoodadView* m_gameObject;
-    CAIObject* m_aiObject;
-    ScriptObjectView* m_script;
-};
 
 class CAIFilterPlayerObject : public CAIFilterObject {
 public:

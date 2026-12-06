@@ -239,16 +239,13 @@ public:
 };
 
 /* inferred: the filter's object (+12) and its script object (+12) */
-struct AIFilterOwnerView {
+struct BSObject {
     unsigned char unknown00[12];
     BSGO_Basic* m_script;
 };
 
-class CAIFilterObject {
-public:
-    unsigned char unknown00[12];
-    AIFilterOwnerView* m_owner;
-};
+#include "game/CAIFilterObject.h"
+
 
 class CAIFilterGlobal {
 public:
@@ -272,7 +269,7 @@ bool CAIFilterGlobal::CheckCollisionLineToEnvironment(const CAIFilterRealPositio
     if (!hit) {
         ISceneNode* skip = 0;
         if (filter)
-            skip = filter->m_owner->m_script->GetSceneNode();
+            skip = filter->m_script->m_script->GetSceneNode();
         MechanicCollisionChecker checker(fiber, -1.0f, skip, true, false);
         hit = g_scene.VisitAllStaticObjects(checker);
     }
@@ -295,7 +292,7 @@ bool CAIFilterGlobal::CheckVisionLineToEnvironment(const CAIFilterRealPosition& 
     if (!hit) {
         ISceneNode* skip = 0;
         if (filter)
-            skip = filter->m_owner->m_script->GetSceneNode();
+            skip = filter->m_script->m_script->GetSceneNode();
         MechanicCollisionChecker checker(fiber, -1.0f, skip, true, true);
         hit = g_scene.VisitAllStaticObjects(checker);
     }

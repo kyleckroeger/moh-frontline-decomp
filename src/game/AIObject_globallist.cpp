@@ -14,11 +14,8 @@ void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 #include "game/CAIFilterRealPosition.h"
 
 
-class CAIFilterObject {
-public:
-    unsigned char unknown00[12];
-    BSObject* m_bsObject;
-};
+#include "game/CAIFilterObject.h"
+
 
 class CLinkedListElement;
 
@@ -123,7 +120,7 @@ CAIObject* CAIObject::GetGlobalListStart() {
 
 void CAIObject::RemovePointersTo(CAIObject* object) {
     if (m_target == object) {
-        BSObjectTriggerEvent(m_filterObject->m_bsObject, 67, 0, 0, true);
+        BSObjectTriggerEvent(m_filterObject->m_script, 67, 0, 0, true);
         m_unknown0c0 = false;
         if (m_target) {
             m_unknown6d8 = false;
@@ -143,7 +140,7 @@ void CAIObject::RemovePointersTo(CAIObject* object) {
         }
     }
     if (m_pathTarget == object) {
-        BSObjectTriggerEvent(m_filterObject->m_bsObject, 68, 0, 0, true);
+        BSObjectTriggerEvent(m_filterObject->m_script, 68, 0, 0, true);
         m_unknown264 = 0;
         m_unknown268 = 0;
         m_unknown26c = 0;
@@ -168,7 +165,7 @@ void CAIObject::RemovePointersTo(CAIObject* object) {
     if (m_unknown698 == object)
         m_unknown698 = 0;
     if (m_unknown69c == object) {
-        BSObjectTriggerEvent(m_filterObject->m_bsObject, 67, 0, 0, true);
+        BSObjectTriggerEvent(m_filterObject->m_script, 67, 0, 0, true);
         m_unknown69c = 0;
     }
 }

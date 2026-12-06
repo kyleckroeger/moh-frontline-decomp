@@ -194,15 +194,8 @@ public:
     CAIObject* m_target;
 };
 
-class CAIFilterObject {
-public:
-    virtual ~CAIFilterObject();
-    virtual void ChooseTarget(float);
-    virtual void SetTargetMode(int);
+#include "game/CAIFilterObject.h"
 
-    unsigned char unknown04[4];
-    CAIObject* m_object;
-};
 
 struct AIDoodadView {
     void* unknown00;
@@ -241,7 +234,7 @@ inline int BSArgBool(int** stack, int index) {
 }
 
 inline CAIObject* GetAIObject(void* object) {
-    return ((ISceneNode*)object)->GetAIDoodad()->filter->m_object;
+    return ((ISceneNode*)object)->GetAIDoodad()->filter->m_aiObject;
 }
 
 inline bool HasTarget(CAIObject* ai) {
@@ -257,7 +250,7 @@ void BIFunc_RegisterDistanceToTarget(int** stack, void* object) {
     int farDistance = *(*stack - (count - 3));
     int farSquared = farDistance * farDistance;
     int repeat = *(*stack - (count - 4));
-    CAIObject* ai = ((ISceneNode*)object)->GetAIDoodad()->filter->m_object;
+    CAIObject* ai = ((ISceneNode*)object)->GetAIDoodad()->filter->m_aiObject;
     if (HasTarget(ai))
         result = g_DistanceToTargetSchedule.Register(g_pBSObject, time, (bool)repeat, nearSquared, farSquared, 0);
     else
