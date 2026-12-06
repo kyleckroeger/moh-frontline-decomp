@@ -406,7 +406,7 @@ Worked by bA-bD and tF (research/plans/tierBC-agents.md); notes in scratch/loop9
 | 18 | CreateDestructable | 2,028 | 2 | research/drafts/CreateDestructable.8003c93c.cpp | `cmplwi; mr` vs `mr.`: box live across worldBox's null check; reopens on a natural source of coalesced argument copies |
 | 44 | YUV_WriteRow | 620 | 6 | research/drafts/YUV_WriteRow.801083dc.cpp | one register pair in the prefix loop's Put; nmap STUCK |
 | 29 | GetClosestWaypointByType | 784 | 16 | research/drafts/GetClosestWaypointByType.8005c6b8.cpp | parameter rank |
-| 59 | aim_cb | 2,264 | 18 | research/drafts/aim_cb.8005e9ec.cpp | diff.x/z dot-block colours + addi pair; own CVector3 view (525 on the header); form question (Q3) |
+| 59 | aim_cb | 2,264 | 8 | research/drafts/aim_cb.8005e9ec.cpp | on the shared CVector3.h since 12-06 (mA); target block store order needs `target` address-exposed (a copy ctor that casts its source gives 2) + addi IV pair |
 | 41 | CQuaternion::Multiply | 164 | 27 | research/drafts/Multiply.8009174c.cpp | pre-RA order, not colouring (nmap STUCK) |
 | 60 | CCompartment::DrawNode | 1,704 | 34 | research/drafts/DrawNode.80075024.cpp | IsOutside |row|*e colours; renumbering tops out 74/80 |
 | 43 | CVolBox::GetExtents | 280 | 35 | scratch/loop8/tE/r43/best_2.cpp | nodes need numbers below every user local |

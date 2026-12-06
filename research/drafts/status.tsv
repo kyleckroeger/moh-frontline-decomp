@@ -13,7 +13,7 @@ consistent	0.951	1.000	27	164	Multiply__11CQuaternionF11CQuaternion	True	0	0	res
 consistent	1.000	1.000	2	2028	CreateDestructable__FP20TriggerObject_structi	True	0	0	research/drafts/CreateDestructable.8003c93c.cpp	m1_opening@e2067351
 consistent	0.959	1.000	39	388	BIFunc_PlayerScreenFlash__FPPiPv	True	0	0	research/drafts/BIFunc_PlayerScreenFlash.80030658.cpp	route_flash_5_1@2b2392ad
 consistent	0.998	1.000	30	1640	CreateDumpObject__FRC8CVector3RC11CQuaternionii	True	0	0	research/drafts/CreateDumpObject.8003fc2c.cpp	route_5_4@abd54104
-consistent	1.000	1.000	18	2264	aim_cb__14CAnimCallbacksFP23AnimFileStateAnimList_tUsP12AnimObjHdr_tP13AnimChannel_tPvUlPvf	True	0	0	research/drafts/aim_cb.8005e9ec.cpp	m1_opening@72023ba8
+consistent	1.000	1.000	8	2264	aim_cb__14CAnimCallbacksFP23AnimFileStateAnimList_tUsP12AnimObjHdr_tP13AnimChannel_tPvUlPvf	True	0	0	research/drafts/aim_cb.8005e9ec.cpp	m1_opening@72023ba8
 consistent	1.000	1.000	6	620	YUV_WriteRow__FPUcPUcPUcPci	True	0	0	research/drafts/YUV_WriteRow.801083dc.cpp	
 consistent	1.000	1.000	63	908	PATHI_seeknextnode__Fi	True	0	0	research/drafts/PATHI_seeknextnode.8010e988.cpp	route_1_2@4afe1feb
 consistent	0.958	1.000	96	540	DoTargetCheck__FP8BSObjectiiiPiPi	True	0	0	research/drafts/DoTargetCheck.8001e59c.cpp	route_1_2@922c6d25

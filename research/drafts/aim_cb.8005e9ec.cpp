@@ -1,58 +1,16 @@
-// aim_cb (CAnimCallbacks): 18 real lines, structural 0 (bD, tier B run 2026-12-05; was 57).
-// Copy 2's pitch rotation goes through PitchA (c/s numbered as inline locals: c f29 / s f30 as the original).
-// PitchRotate: `cf` is built as c broadcast then `cf.x *= forward.x` (a self-redefinition, so CW does not
-// substitute cf.x into the x add and the IR keeps the original's cf, su, adds x,y,z order); b through the
-// header's original CVector3::Sub, then *= t and up -= b (fixes every pitch-block FPR colour).
-// POLICY QUESTION (scratch/loop9/bD/notes.md): is the broadcast-then-componentwise cf spelling acceptable?
-// Left: dot block diff.x/diff.z load colours swapped (16 lines, CSE temp order y,x,z vs original y,z,x);
-// addi r24/r30 pair at the index loop (2 lines).
-union CVector3Pair {
-    double pair[2];
-    float v[4];
-};
-
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    CVector3 operator*(float k) const { return CVector3(x * k, y * k, z * k); }
-    CVector3 operator+(CVector3 o) const { return CVector3(x + o.x, y + o.y, z + o.z); }
-    CVector3 operator-(CVector3 o) const { return CVector3(x - o.x, y - o.y, z - o.z); }
-    void operator*=(float k) {
-        x *= k;
-        y *= k;
-        z *= k;
-    }
-    void Scale(const CVector3& o, float k) { x = k * o.x; y = k * o.y; z = k * o.z; }
-    void Sub(const CVector3& a, const CVector3& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
-    void Set(const CVector3& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-    }
-    CVector3& operator=(const CVector3& other) {
-        *(CVector3Pair*)this = *(const CVector3Pair*)&other;
-        return *this;
-    }
-    void operator-=(const CVector3& other) {
-        x -= other.x;
-        y -= other.y;
-        z -= other.z;
-    }
-
-    float x;
-    float y;
-    float z;
-    float w;
-} __attribute__((aligned(8)));
-
-inline CVector3 operator*(float k, const CVector3& v) {
-    CVector3 r;
-    r.x = k * v.x;
-    r.y = k * v.y;
-    r.z = k * v.z;
-    return r;
-}
+// aim_cb (CAnimCallbacks): 8 real lines ON THE SHARED CVector3.h (mA, loop10 2026-12-06; was 18 on its own view).
+// On the header: `su` via the header's original Scale (`s * up` returning a named r adds a stack copy per use
+// once CVector3 has a user copy ctor), CMatrix view's GetPos returns the member directly, and both `diff`s are
+// copy-initialised (`CVector3 diff = target;`), which gives the original's dot-block load numbering.
+// Target stores in Y,Z,X order fix the target block's colours. Left (8): (a) the target block's store order in
+// both branches (6) and (b) the addi r24/r30 IV pair at the index loop (2).
+// LEAD (a): the original needs `target` address-exposed but the diffs not: with the header copy ctor spelled
+// `CVector3(const CVector3& other) : CVector3Base(*(const CVector3Base*)&other) {}` (source exposed through the
+// cast) and the x,z,y / X,Y,Z target form this draft scores 2 (only (b) left): a shared-header question.
+// (b): weights' IV must be created first: dropping the slot pointer does that, but recolours (11); 24 body forms
+// and the index type / loop variable are inert at 2 on the lead base (scratch/loop10/mA/notes.md).
+// Accepted forms used (rulings 2026-12-06): broadcast-then-componentwise cf (ruling 3).
+#include "game/CVector3.h"
 
 #define X(a) (a).x
 #define Y(a) (a).y
@@ -69,11 +27,7 @@ public:
     const CVector3& GetRight() const { return *(CVector3*)m[0]; }
     const CVector3& GetForward() const { return *(CVector3*)m[1]; }
     const CVector3& GetUp() const { return *(CVector3*)m[2]; }
-    CVector3 GetPos() const {
-        CVector3 v;
-        v = *(CVector3*)m[3];
-        return v;
-    }
+    CVector3 GetPos() const { return *(CVector3*)m[3]; }
 
     float m[4][4];
     static bool s_ClassInit;
@@ -262,7 +216,8 @@ static inline void PitchRotate(CVector3& forward, CVector3& up, float c, float s
     cf.x *= forward.x;
     cf.y *= forward.y;
     cf.z *= forward.z;
-    CVector3 su = s * up;
+    CVector3 su;
+    su.Scale(up, s);
     forward.x = cf.x + su.x;
     forward.y = cf.y + su.y;
     forward.z = cf.z + su.z;
@@ -303,17 +258,17 @@ int CAnimCallbacks::aim_cb(AnimFileStateAnimList_t* list, unsigned short state, 
         float x = filter->m_object->m_unknown150.x;
         float z = filter->m_object->m_unknown150.z;
         float y = filter->m_object->m_unknown150.y;
-        X(target) = x;
         Y(target) = y;
         Z(target) = z;
+        X(target) = x;
         Z(target) += 1.0f;
     } else {
         float x = filter->m_object->m_unknown0f0.x;
         float z = filter->m_object->m_unknown0f0.z;
         float y = filter->m_object->m_unknown0f0.y;
-        X(target) = x;
         Y(target) = y;
         Z(target) = z;
+        X(target) = x;
     }
     float tanHalf = tan(0.5235987901687622);
     AimStateView* memory = (AimStateView*)AnimStGetStateUserMemory(&animated->m_machine, state);
@@ -328,8 +283,7 @@ int CAnimCallbacks::aim_cb(AnimFileStateAnimList_t* list, unsigned short state, 
         memory->target.x = X(target);
         memory->target.y = Y(target);
         memory->target.z = Z(target);
-        CVector3 diff;
-        diff = target;
+        CVector3 diff = target;
         diff -= m.GetPos();
         CVector3 forward;
         forward = m.GetForward();
@@ -373,8 +327,7 @@ int CAnimCallbacks::aim_cb(AnimFileStateAnimList_t* list, unsigned short state, 
             if (memory->target.x != X(target) || memory->target.y != Y(target) || memory->target.z != Z(target)) {
                 CMatrix m;
                 m = owner->m_matrix;
-                CVector3 diff;
-                diff = target;
+                CVector3 diff = target;
                 diff -= m.GetPos();
                 CVector3 forward;
                 forward = m.GetForward();
