@@ -132,7 +132,10 @@
     "g_pBuiltInFunctions": "0x8034e778",
     "g_uiGameState": "0x8034e6a0",
     "umTable": "0x801ef3ec",
-    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8"
+    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8",
+    "AsPlayerObject__10ISceneNodeFv": "0x8001afe0",
+    "AsStaticObject__10ISceneNodeFv": "0x8001af90",
+    "GetAIDoodad__10ISceneNodeFv": "0x8001b040"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -161,6 +164,9 @@
     }
   ],
   "weak_duplicates": [
+    "AsPlayerObject__10ISceneNodeFv",
+    "AsStaticObject__10ISceneNodeFv",
+    "GetAIDoodad__10ISceneNodeFv",
     "GetSceneNode__10BSGO_BasicFv"
   ]
 }

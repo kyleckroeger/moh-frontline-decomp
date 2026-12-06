@@ -35,7 +35,7 @@
     "include/dolphin-sdk/libc",
     "include"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "src/game",
   "sections": [
     {
@@ -74,7 +74,8 @@
   "externals": {
     "CommitCoverPointWalkToStored__9CAIObjectFv": "0x8004ab24",
     "g_iCurrentBIFIndex": "0x8034e77c",
-    "g_pBuiltInFunctions": "0x8034e778"
+    "g_pBuiltInFunctions": "0x8034e778",
+    "GetAIDoodad__10ISceneNodeFv": "0x8001b040"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -86,5 +87,8 @@
     "g_pBuiltInFunctions"
   ],
   "original_file": "bsbifunc.cpp",
-  "original_file_index": 443
+  "original_file_index": 443,
+  "weak_duplicates": [
+    "GetAIDoodad__10ISceneNodeFv"
+  ]
 }

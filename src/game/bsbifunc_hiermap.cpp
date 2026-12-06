@@ -9,7 +9,7 @@
 // bsbifunc.cpp and the built-ins around these are not reconstructed. The
 // functions, classes and globals are named by the mangled symbols; ISceneNode
 // is declared with its virtual functions in the order of __vt__10ISceneNode
-// (AsHierObject at +124), IMovingSceneNode's and CStaticObject's after them in
+// (AsHierObject at +124), IMovingSceneNode's and CHierObject's after them in
 // the order of __vt__13CStaticObject (AsHierTankObject at +328; the unnamed
 // entry at +300 as a placeholder), and BSGO_Basic in the order of
 // __vt__10BSGO_Basic; the tank-object, trigger, script-object, script-data
@@ -17,74 +17,18 @@
 // views and the argument helper are inferred.
 #include "game/CVector3.h"
 
-enum EClsnId {};
 class CCollision;
 class CDrawContext;
 class CMatrix;
 class CBullet;
 class CLight;
 class CPlayerObject;
-class CStaticObject;
+class CHierObject;
 class CTankObject;
-struct AIDoodadView;
+struct CAIDoodad;
 
-class ISceneNode {
-public:
-    enum EVolumeType {};
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual int GetLocalBoundingVolume(EVolumeType) const;
-    virtual int GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual int IsVisible(CDrawContext&) const;
-    virtual int IsDrawEnabled() const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId);
-    virtual int GetScriptObject() const;
-    virtual void TriggerScriptEvent(int, void*, bool);
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual void* AsMovingNode();
-    virtual const void* AsMovingNode() const;
-    virtual void* AsStaticObject();
-    virtual const void* AsStaticObject() const;
-    virtual CStaticObject* AsHierObject();
-    virtual const void* AsHierObject() const;
-    virtual void* AsWorldObject();
-    virtual const void* AsWorldObject() const;
-    virtual void* AsAnimObject();
-    virtual const void* AsAnimObject() const;
-    virtual void* AsSoldierObject();
-    virtual const void* AsSoldierObject() const;
-    virtual CPlayerObject* AsPlayerObject();
-    virtual const void* AsPlayerObject() const;
-    virtual void* AsPlayerWeaponObject();
-    virtual const void* AsPlayerWeaponObject() const;
-    virtual void* AsAnimatedPlayerObject();
-    virtual const void* AsAnimatedPlayerObject() const;
-    virtual CLight* AsLight();
-    virtual const CLight* AsLight() const;
-    virtual CBullet* AsBullet();
-    virtual const CBullet* AsBullet() const;
-    virtual void* AsCollisionVolume();
-    virtual const void* AsCollisionVolume() const;
-    virtual AIDoodadView* GetAIDoodad();
-    virtual const void* GetAIDoodad() const;
-    virtual void SetAttachedLight(CLight*, CVector3);
-    virtual CLight* GetAttachedLight() const;
-};
+#include "game/ISceneNode.h"
+
 
 
 class IMovingSceneNode : public ISceneNode {
@@ -100,9 +44,9 @@ class BSObject;
 class BPDLightVolume;
 enum EBSEventEnum {};
 
-class CStaticObject : public IMovingSceneNode {
+class CHierObject : public IMovingSceneNode {
 public:
-    virtual ~CStaticObject();
+    virtual ~CHierObject();
     virtual void PreTransform(const CMatrix&);
     virtual void Transform(const CMatrix&);
     virtual void Move(CVector3);

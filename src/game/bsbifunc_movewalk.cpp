@@ -24,7 +24,6 @@
 // its double-pair assignment (the copy is made in two doublewords), and the
 // quaternion's four-value constructor. The constants are entries of the
 // file's .sdata2 pool.
-enum EClsnId {};
 enum EMovePointType {};
 struct BS_STRUCT_Vector_struct;
 
@@ -38,67 +37,11 @@ class CMatrix;
 class CBullet;
 class CLight;
 class CPlayerObject;
-struct AIDoodadView;
-struct BSObjectView;
-struct AIDoodadView;
+struct CAIDoodad;
+struct BSObject;
 
-class ISceneNode {
-public:
-    enum EVolumeType {};
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual int GetLocalBoundingVolume(EVolumeType) const;
-    virtual int GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual int IsVisible(CDrawContext&) const;
-    virtual int IsDrawEnabled() const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId);
-    virtual BSObjectView* GetScriptObject() const;
-    virtual void TriggerScriptEvent(int, void*, bool);
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual void* AsMovingNode();
-    virtual const void* AsMovingNode() const;
-    virtual void* AsStaticObject();
-    virtual const void* AsStaticObject() const;
-    virtual void* AsHierObject();
-    virtual const void* AsHierObject() const;
-    virtual void* AsWorldObject();
-    virtual const void* AsWorldObject() const;
-    virtual void* AsAnimObject();
-    virtual const void* AsAnimObject() const;
-    virtual void* AsSoldierObject();
-    virtual const void* AsSoldierObject() const;
-    virtual CPlayerObject* AsPlayerObject();
-    virtual const void* AsPlayerObject() const;
-    virtual void* AsPlayerWeaponObject();
-    virtual const void* AsPlayerWeaponObject() const;
-    virtual void* AsAnimatedPlayerObject();
-    virtual const void* AsAnimatedPlayerObject() const;
-    virtual CLight* AsLight();
-    virtual const CLight* AsLight() const;
-    virtual CBullet* AsBullet();
-    virtual const CBullet* AsBullet() const;
-    virtual void* AsCollisionVolume();
-    virtual const void* AsCollisionVolume() const;
-    virtual AIDoodadView* GetAIDoodad();
-    virtual const void* GetAIDoodad() const;
-    virtual void SetAttachedLight(CLight*, CVector3);
-    virtual CLight* GetAttachedLight() const;
-};
+#include "game/ISceneNode.h"
+
 
 class CAIFilterRealPosition {
 public:
@@ -128,7 +71,7 @@ public:
     virtual ISceneNode* GetSceneNode();
 };
 
-struct BSObjectView {
+struct BSObject {
     unsigned char unknown00[8];
     struct BSObjectDataView* data;
     BSGO_Basic* user;
@@ -158,7 +101,7 @@ struct CAIFilterView {
     CAIObject* object;
 };
 
-struct AIDoodadView {
+struct CAIDoodad {
     void* unknown00;
     CAIFilterView* filter;
 };
@@ -276,7 +219,7 @@ void BIFunc_AISetMovePoint(int** stack, void* object) {
         found = true;
         break;
     case 3: {
-        BSObjectView* target = (BSObjectView*)*(*stack - (count - 2));
+        BSObject* target = (BSObject*)*(*stack - (count - 2));
         if (target) {
             target->user->GetSceneNode()->GetPosition(pos);
             found = true;
@@ -285,7 +228,7 @@ void BIFunc_AISetMovePoint(int** stack, void* object) {
     }
     case 4:
     case 5: {
-        BSObjectView* target = (BSObjectView*)*(*stack - (count - 2));
+        BSObject* target = (BSObject*)*(*stack - (count - 2));
         if (target) {
             PlacementView* placement;
             found = true;
@@ -295,7 +238,7 @@ void BIFunc_AISetMovePoint(int** stack, void* object) {
         break;
     }
     case 6: {
-        PlacementView* placement = ((BSObjectView*)*(*stack - (count - 2)))->data->placement;
+        PlacementView* placement = ((BSObject*)*(*stack - (count - 2)))->data->placement;
         CMatrix matrix;
         placement->orientation.GetMatrix(matrix);
         found = true;
@@ -325,7 +268,7 @@ void BIFunc_AISetMovePoint(int** stack, void* object) {
         break;
     }
     case 10: {
-        BSObjectView* target = (BSObjectView*)*(*stack - (count - 2));
+        BSObject* target = (BSObject*)*(*stack - (count - 2));
         if (target) {
             PlacementView* placement = target->data->placement;
             pos.Set(placement->x, placement->y, placement->z);

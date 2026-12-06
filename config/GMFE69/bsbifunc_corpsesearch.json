@@ -35,7 +35,7 @@
     "include/dolphin-sdk/libc",
     "include"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "src/game",
   "sections": [
     {
@@ -79,7 +79,9 @@
   ],
   "externals": {
     "CheckFieldOfViewCorpse__9CAIObjectFv": "0x80049288",
-    "IsObjectInLineOfSight__9CAIObjectFR21CAIFilterRealPositionfb": "0x80048408"
+    "IsObjectInLineOfSight__9CAIObjectFR21CAIFilterRealPositionfb": "0x80048408",
+    "GetAIDoodad__10ISceneNodeFv": "0x8001b040",
+    "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -99,5 +101,9 @@
       "size": 8,
       "address": "0x8034f618"
     }
+  ],
+  "weak_duplicates": [
+    "GetAIDoodad__10ISceneNodeFv",
+    "GetPosition__10ISceneNodeCFR8CVector3"
   ]
 }

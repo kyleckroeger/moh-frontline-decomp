@@ -16,7 +16,6 @@
 // and BSGO_Basic in the order of __vt__10BSGO_Basic; BSObject (its user object
 // at +12), the doodad, value and built-in record views, the AI object's
 // hearing radius and the filter and argument helpers are inferred.
-enum EClsnId {};
 class CCollision;
 class CDrawContext;
 class CMatrix;
@@ -25,66 +24,10 @@ class CBullet;
 class CLight;
 struct BSObject;
 class CPlayerObject;
-struct AIDoodadView;
-struct AIDoodadView;
+struct CAIDoodad;
 
-class ISceneNode {
-public:
-    enum EVolumeType {};
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual int GetLocalBoundingVolume(EVolumeType) const;
-    virtual int GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual int IsVisible(CDrawContext&) const;
-    virtual int IsDrawEnabled() const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId);
-    virtual int GetScriptObject() const;
-    virtual void TriggerScriptEvent(int, void*, bool);
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual void* AsMovingNode();
-    virtual const void* AsMovingNode() const;
-    virtual void* AsStaticObject();
-    virtual const void* AsStaticObject() const;
-    virtual void* AsHierObject();
-    virtual const void* AsHierObject() const;
-    virtual void* AsWorldObject();
-    virtual const void* AsWorldObject() const;
-    virtual void* AsAnimObject();
-    virtual const void* AsAnimObject() const;
-    virtual void* AsSoldierObject();
-    virtual const void* AsSoldierObject() const;
-    virtual CPlayerObject* AsPlayerObject();
-    virtual const void* AsPlayerObject() const;
-    virtual void* AsPlayerWeaponObject();
-    virtual const void* AsPlayerWeaponObject() const;
-    virtual void* AsAnimatedPlayerObject();
-    virtual const void* AsAnimatedPlayerObject() const;
-    virtual CLight* AsLight();
-    virtual const CLight* AsLight() const;
-    virtual CBullet* AsBullet();
-    virtual const CBullet* AsBullet() const;
-    virtual void* AsCollisionVolume();
-    virtual const void* AsCollisionVolume() const;
-    virtual AIDoodadView* GetAIDoodad();
-    virtual const void* GetAIDoodad() const;
-    virtual void SetAttachedLight(CLight*, CVector3);
-    virtual CLight* GetAttachedLight() const;
-};
+#include "game/ISceneNode.h"
+
 
 enum aifilter_target_mode {};
 struct aistatus_match;
@@ -120,7 +63,7 @@ public:
     CAIObject* m_object;
 };
 
-struct AIDoodadView {
+struct CAIDoodad {
     void* unknown00;
     CAIFilterObject* filter;
 };
@@ -150,7 +93,7 @@ inline CAIFilterObject* GetAIFilter(BSObject* script) {
     if (script && script->user) {
         ISceneNode* node = script->user->GetSceneNode();
         if (node) {
-            AIDoodadView* doodad = node->GetAIDoodad();
+            CAIDoodad* doodad = node->GetAIDoodad();
             if (doodad)
                 return doodad->filter;
         }
@@ -159,7 +102,7 @@ inline CAIFilterObject* GetAIFilter(BSObject* script) {
 }
 
 void BIFunc_AISetHearingRadius(int** stack, void* object) {
-    AIDoodadView* doodad = ((ISceneNode*)object)->GetAIDoodad();
+    CAIDoodad* doodad = ((ISceneNode*)object)->GetAIDoodad();
     CAIFilterObject* filter = doodad->filter;
     float radius = BSArgFloat(stack, 1);
     CAIObject* ai = filter->m_object;
@@ -175,7 +118,7 @@ void BIFunc_AIChooseTargetByID(int** stack, void* object) {
     CAIObject* ai;
     CAIObject* other;
     BSObject* target;
-    AIDoodadView* doodad = ((ISceneNode*)object)->GetAIDoodad();
+    CAIDoodad* doodad = ((ISceneNode*)object)->GetAIDoodad();
     target = *(BSObject**)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
     ai = doodad->filter->m_object;
     bool result;
@@ -209,7 +152,7 @@ void BIFunc_AISetupTargetMatchList(int** stack, void* object);
 
 
 void BIFunc_AISetupTargetMatchList(int** stack, void* object) {
-    AIDoodadView* doodad = ((ISceneNode*)object)->GetAIDoodad();
+    CAIDoodad* doodad = ((ISceneNode*)object)->GetAIDoodad();
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
     doodad->filter->SetupTargetMatchList((aifilter_target_mode)*(*stack - (count - 1)),
                                  *(aistatus_match**)*(*stack - (count - 2)), *(*stack - (count - 3)));

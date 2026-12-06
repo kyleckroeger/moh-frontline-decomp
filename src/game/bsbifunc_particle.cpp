@@ -45,74 +45,18 @@
 #include "game/CQuaternion.h"
 
 
-enum EClsnId {};
 class CCollision;
 class CDrawContext;
 class CVector3;
 class CBullet;
 class CStaticObject;
-struct VolumeView;
+struct IVolume;
 class CLight;
 class CPlayerObject;
-struct AIDoodadView;
+struct CAIDoodad;
 
-class ISceneNode {
-public:
-    enum EVolumeType {};
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual int GetLocalBoundingVolume(EVolumeType) const;
-    virtual const VolumeView* GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual int IsVisible(CDrawContext&) const;
-    virtual int IsDrawEnabled() const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId);
-    virtual int GetScriptObject() const;
-    virtual void TriggerScriptEvent(int, void*, bool);
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual void* AsMovingNode();
-    virtual const void* AsMovingNode() const;
-    virtual CStaticObject* AsStaticObject();
-    virtual const void* AsStaticObject() const;
-    virtual void* AsHierObject();
-    virtual const void* AsHierObject() const;
-    virtual void* AsWorldObject();
-    virtual const void* AsWorldObject() const;
-    virtual void* AsAnimObject();
-    virtual const void* AsAnimObject() const;
-    virtual void* AsSoldierObject();
-    virtual const void* AsSoldierObject() const;
-    virtual CPlayerObject* AsPlayerObject();
-    virtual const void* AsPlayerObject() const;
-    virtual void* AsPlayerWeaponObject();
-    virtual const void* AsPlayerWeaponObject() const;
-    virtual void* AsAnimatedPlayerObject();
-    virtual const void* AsAnimatedPlayerObject() const;
-    virtual CLight* AsLight();
-    virtual const CLight* AsLight() const;
-    virtual CBullet* AsBullet();
-    virtual const CBullet* AsBullet() const;
-    virtual void* AsCollisionVolume();
-    virtual const void* AsCollisionVolume() const;
-    virtual AIDoodadView* GetAIDoodad();
-    virtual const void* GetAIDoodad() const;
-    virtual void SetAttachedLight(CLight*, CVector3);
-    virtual CLight* GetAttachedLight() const;
-};
+#include "game/ISceneNode.h"
+
 
 
 class IMovingSceneNode : public ISceneNode {
@@ -124,7 +68,7 @@ public:
     virtual void SetTMLocalToWorld(const CMatrix&);
 };
 
-struct VolumeView {
+struct IVolume {
     unsigned char unknown00[64];
     CVector3 center;
 };
@@ -311,7 +255,7 @@ void BIFunc_CreateParticleSystemByType(int** stack, void* object) {
         ISceneNode* node = (ISceneNode*)object;
         node->GetTMLocalToWorld(matrix);
         if (node->AsStaticObject() && !node->AsStaticObject()->AsThrownObject() && !node->AsStaticObject()->AsHierTankObject()) {
-            const VolumeView* volume = node->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
+            const IVolume* volume = node->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
             if (volume)
                 matrix.SetPos(volume->center);
         }

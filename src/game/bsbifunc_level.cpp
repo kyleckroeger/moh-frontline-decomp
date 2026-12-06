@@ -20,7 +20,6 @@
 // a placeholder), the argument helpers are inferred, and the shell, string
 // table, hint table, player, doodad and AI object views are inferred (members
 // at their offsets, names not original).
-enum EClsnId {};
 class CCollision;
 class CDrawContext;
 class CMatrix;
@@ -29,66 +28,10 @@ class CBullet;
 class CLight;
 class CPlayerObject;
 class CStaticObject;
-struct AIDoodadView;
-struct AIDoodadView;
+struct CAIDoodad;
 
-class ISceneNode {
-public:
-    enum EVolumeType {};
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual int GetLocalBoundingVolume(EVolumeType) const;
-    virtual int GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual int IsVisible(CDrawContext&) const;
-    virtual int IsDrawEnabled() const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId);
-    virtual int GetScriptObject() const;
-    virtual void TriggerScriptEvent(int, void*, bool);
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual void* AsMovingNode();
-    virtual const void* AsMovingNode() const;
-    virtual CStaticObject* AsStaticObject();
-    virtual const void* AsStaticObject() const;
-    virtual void* AsHierObject();
-    virtual const void* AsHierObject() const;
-    virtual void* AsWorldObject();
-    virtual const void* AsWorldObject() const;
-    virtual void* AsAnimObject();
-    virtual const void* AsAnimObject() const;
-    virtual void* AsSoldierObject();
-    virtual const void* AsSoldierObject() const;
-    virtual CPlayerObject* AsPlayerObject();
-    virtual const void* AsPlayerObject() const;
-    virtual void* AsPlayerWeaponObject();
-    virtual const void* AsPlayerWeaponObject() const;
-    virtual void* AsAnimatedPlayerObject();
-    virtual const void* AsAnimatedPlayerObject() const;
-    virtual CLight* AsLight();
-    virtual const CLight* AsLight() const;
-    virtual CBullet* AsBullet();
-    virtual const CBullet* AsBullet() const;
-    virtual void* AsCollisionVolume();
-    virtual const void* AsCollisionVolume() const;
-    virtual AIDoodadView* GetAIDoodad();
-    virtual const void* GetAIDoodad() const;
-    virtual void SetAttachedLight(CLight*, CVector3);
-    virtual CLight* GetAttachedLight() const;
-};
+#include "game/ISceneNode.h"
+
 
 struct CAIObjectTeamView {
     unsigned char unknown000[20];
@@ -102,7 +45,7 @@ struct CAIFilterView {
     CAIObjectTeamView* object;
 };
 
-struct AIDoodadView {
+struct CAIDoodad {
     void* unknown00;
     CAIFilterView* filter;
 };
@@ -151,10 +94,10 @@ public:
 
 class CPlayerObject {
 public:
-    AIDoodadView* GetAIDoodad();
+    CAIDoodad* GetAIDoodad();
 
     unsigned char unknown000[36];
-    AIDoodadView m_doodad;
+    CAIDoodad m_doodad;
     unsigned char unknown02c[876];
     unsigned char m_triggerChecks : 1;
     unsigned char unknown398 : 7;
@@ -262,7 +205,7 @@ void BIFunc_ChangePlayersTeam(int** stack, void* object) {
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
-__declspec(weak) AIDoodadView* CPlayerObject::GetAIDoodad() {
+__declspec(weak) CAIDoodad* CPlayerObject::GetAIDoodad() {
     return &m_doodad;
 }
 

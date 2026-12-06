@@ -32,9 +32,10 @@
     "on"
   ],
   "include_dirs": [
-    "include/dolphin-sdk/libc"
+    "include/dolphin-sdk/libc",
+    "include"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "src/game",
   "sections": [
     {
@@ -88,7 +89,10 @@
     "g_iCurrentBIFIndex": "0x8034e77c",
     "g_pBoxList": "0x8034e890",
     "g_pBuiltInFunctions": "0x8034e778",
-    "g_pTankList": "0x8034e898"
+    "g_pTankList": "0x8034e898",
+    "AsHierObject__10ISceneNodeFv": "0x8001afa0",
+    "AsStaticObject__10ISceneNodeFv": "0x8001af90",
+    "GetScriptObject__10ISceneNodeCFv": "0x8001af78"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -119,5 +123,10 @@
       "size": 8,
       "address": "0x8034f664"
     }
+  ],
+  "weak_duplicates": [
+    "AsHierObject__10ISceneNodeFv",
+    "AsStaticObject__10ISceneNodeFv",
+    "GetScriptObject__10ISceneNodeCFv"
   ]
 }

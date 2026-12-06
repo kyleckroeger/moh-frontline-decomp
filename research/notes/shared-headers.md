@@ -588,3 +588,30 @@ that is a placeholder (dataXX) yields to the most common real name among the vie
   not duplicates), allocated compiler output 6, stripped object not one compiler object 5 (pooled
   literals), code bytes 3 (particlesystem_active/_create, decal extab), file duplicates 2,
   pool size 1 (skybox), data layout 1 (motionblur).
+
+## ISceneNode: view result types take the real names (2026-12-05, agent hA, port-first item 1)
+
+Re-measured at dc697d6a: 81 units with their own ISceneNode view, 0 kept, 17 lost, 64 no_compile. 18 of the
+no_compile were "incomplete class" or "illegal implicit conversion": the view declared a virtual with a result of
+the file's own view type (`AIDoodadView* GetAIDoodad()`, `BSObjectView* GetScriptObject()`, a volume view for
+GetWorldBoundingVolume, static/hier object views for AsStaticObject/AsHierObject), where the header returns the real
+class (CAIDoodad, BSObject, IVolume, CStaticObject, CHierObject).
+
+try_header.py now has a view converter for ISceneNode (`_result_types`): for each pointer-returning virtual of the
+view whose result type differs from the header's, the view type takes the real name in the whole file (its
+definition becomes the file's own view of the real class), when the file doesn't define the real name already;
+forward declarations the rename doubles are dropped. No code changes; a rename that reaches a mangled name fails
+verification. With it: 0 kept, 40 lost, 41 no_compile; move_header.py (weak copies listed as weak duplicates,
+strip_unused on) moved **18 units**: bsbifunc_ai, _astar, _choosetarget, _corpse, _corpsesearch, _cover,
+_coverleave, _coverpoint, _coverstart, _floatingbone, _grenade, _hiermap, _level, _mmg, _mountedmg, _movewalk,
+_mpweapons, _particle. Units with their own ISceneNode view: 81 -> 63.
+
+Still on their views (research/layout/header_moves/ISceneNode.tsv, 22 lost, 41 no_compile):
+- .text differs after the weak copies are listed (AIFilter_queries .sdata2, bsbifunc_attach, _collision, _death,
+  _obstacle, _playercoll, compartment_render, explosion_dtor, mainloop_game, objcreate_destroy, objcreate_german,
+  particlesystem_beginupdate, player_bullet, player_draw); pools (bsbifunc_explosion, particlesystem, skybox);
+  bsbifunc_distance (compiler dependencies); scene_cmppairs and scene_list_reserve (file duplicate lacks an
+  original copy outside the unit); scene_dtor and staticobjfactory (stripped object not one compiler object).
+- 25 no_compile: their own CVector3 view (CVector3.h through CMatrix.h), 2 their own sqrtf; 6 scene units name
+  the data members (m_link8, m_prev, m_nextVisible, m_node, m_sceneNext; the header still has data04..data20,
+  the list links are not resolved); thrown_obj/thrownbullet use ISceneNode in CScene.h before the include.

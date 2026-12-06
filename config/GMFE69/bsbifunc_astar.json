@@ -82,7 +82,8 @@
     "StartAStarPathWalk__9CAIObjectFv": "0x8004c218",
     "g_iCurrentBIFIndex": "0x8034e77c",
     "g_pBuiltInFunctions": "0x8034e778",
-    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8"
+    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8",
+    "GetAIDoodad__10ISceneNodeFv": "0x8001b040"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -96,6 +97,7 @@
   "original_file": "bsbifunc.cpp",
   "original_file_index": 443,
   "weak_duplicates": [
+    "GetAIDoodad__10ISceneNodeFv",
     "GetSceneNode__10BSGO_BasicFv"
   ]
 }

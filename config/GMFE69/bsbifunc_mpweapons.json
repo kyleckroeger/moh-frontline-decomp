@@ -35,7 +35,7 @@
     "include/dolphin-sdk/libc",
     "include"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "src/game",
   "sections": [
     {
@@ -126,7 +126,11 @@
     "g_pBuiltInFunctions": "0x8034e778",
     "g_pMPWeaponSet": "0x8034e79c",
     "g_pTankList": "0x8034e898",
-    "s_ClassInit__7CMatrix": "0x8034eab0"
+    "s_ClassInit__7CMatrix": "0x8034eab0",
+    "AsHierObject__10ISceneNodeFv": "0x8001afa0",
+    "AsPlayerObject__10ISceneNodeFv": "0x8001afe0",
+    "AsStaticObject__10ISceneNodeFv": "0x8001af90",
+    "GetScriptObject__10ISceneNodeCFv": "0x8001af78"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -145,5 +149,11 @@
     "s_ClassInit__7CMatrix"
   ],
   "original_file": "bsbifunc.cpp",
-  "original_file_index": 443
+  "original_file_index": 443,
+  "weak_duplicates": [
+    "AsHierObject__10ISceneNodeFv",
+    "AsPlayerObject__10ISceneNodeFv",
+    "AsStaticObject__10ISceneNodeFv",
+    "GetScriptObject__10ISceneNodeCFv"
+  ]
 }

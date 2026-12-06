@@ -35,7 +35,7 @@
     "include/dolphin-sdk/libc",
     "include"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "src/game",
   "sections": [
     {
@@ -81,7 +81,8 @@
     "MapWeaponSlot__11CTankObjectFii": "0x800b44ac",
     "g_iCurrentBIFIndex": "0x8034e77c",
     "g_pBSObject": "0x8034e7e0",
-    "g_pBuiltInFunctions": "0x8034e778"
+    "g_pBuiltInFunctions": "0x8034e778",
+    "AsHierObject__10ISceneNodeFv": "0x8001afa0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -123,5 +124,8 @@
       "size": 8,
       "address": "0x8034f618"
     }
+  ],
+  "weak_duplicates": [
+    "AsHierObject__10ISceneNodeFv"
   ]
 }

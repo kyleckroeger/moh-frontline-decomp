@@ -306,6 +306,42 @@ def _cplayerobject_view(out, view, path=None):
 
 
 VIEW_REWRITES["CPlayerObject"] = _cplayerobject_view
+
+
+def _result_types(out, view, cls):
+    """Virtuals the view declares with a pointer result of its own view type (AIDoodadView*, a
+    BSObject view, a volume view) where the header returns a real class: the view type takes the
+    real name in the whole file, when the file doesn't define that name itself. Code is unchanged;
+    a rename that reaches a mangled name fails verification."""
+    header = (HEADER_DIR / f"game/{cls}.h").read_text()
+    real = {}
+    for r, n in re.findall(r"^\s*virtual\s+(\w+)\s*\*\s*(\w+)\s*\(", header, re.M):
+        real.setdefault(n, r)
+    done = set()
+    for r, n in re.findall(r"^\s*virtual\s+(?:const\s+)?(\w+)\s*\*\s*(\w+)\s*\(", view, re.M):
+        want = real.get(n)
+        if not want or want == r or r in done or r in ("void", "char", "int"):
+            continue
+        if not re.search(r"^\s*(?:class|struct)\s+" + r + r"\b", out, re.M):
+            continue
+        if re.search(r"^\s*(?:class|struct)\s+" + want + r"\b[^;{]*\{", out, re.M):
+            continue
+        out = re.sub(r"\b" + r + r"\b", want, out)
+        done.add(r)
+    if done:  # forward declarations the rename made repeat: keep the first
+        seen = set()
+        def once(m):
+            if m[2] not in done and m[2] not in real.values():
+                return m[0]
+            if m[2] in seen:
+                return ""
+            seen.add(m[2])
+            return m[0]
+        out = re.sub(r"^(struct|class)\s+(\w+)\s*;[ \t]*\n", once, out, flags=re.M)
+    return out
+
+
+VIEW_REWRITES["ISceneNode"] = lambda out, view: _result_types(out, view, "ISceneNode")
 VIEW_PATH = {"CCamera", "CInputManager", "CScene", "CPlayerObject"}
 
 
