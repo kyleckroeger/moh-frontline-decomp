@@ -123,6 +123,15 @@ Scope (maintainer, 2026-12-06, correcting an over-narrow reading): port-related 
 work that helps the port (shared headers incl. consistency moves and tidying, disc structs, data ownership). PC-only
 code stays in moh-frontline-pc. Nothing in items 1-4 is skipped.
 
+hB done 12-06 (03d78124..c92f991c, ~132 moves: CWeapon, BSGO_Dummy, CAnimObject, CSoldierObject, CJawController,
+CPlayerWeaponObject, CBullet, CVolBox, CCDBObject, CCollision 71 -> 10 own views). Relaunched as hB2.
+Coordinator decisions on hB's questions (reversible, 12-06; maintainer may override):
+(a) CStaticObject +0x24: type it as a pointer (`CStaticObject* m_link`, cast at weaponfactory's use) if every user stays
+    byte-exact; an int holding a pointer is a PC truncation hazard. hA4 owns CStaticObject.
+(b) Opaque byte ranges for member objects without a header yet (CAnimSkinned, CAISoldierDoodad, CAnimMorph,
+    CCharacterShadow): accepted as interim (CSprite/CTexture precedent); replaced when their headers land.
+(c) Member names: the class's defining file wins, except where its name is a placeholder; then the majority of views.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
