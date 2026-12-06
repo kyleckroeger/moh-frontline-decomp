@@ -280,10 +280,8 @@ struct SurfaceView {
     unsigned int m_rest : 10;
 };
 
-struct SClsnContact {
-    unsigned char unknown00[36];
-    SurfaceView* m_surface;
-};
+#include "game/SClsnContact.h"
+
 
 class CSurfaceType {
 public:
@@ -488,8 +486,8 @@ bool CImpact::Visit(ISceneNode& node) {
         {
             IVolume* world = (IVolume*)g_scene.m_world->GetWorldBoundingVolume((ISceneNode::EVolumeType)0);
             CCollision collision;
-            if (world->TestCollision(fiber, collision, true) == 2 && collision.m_contacts->m_surface->m_surface >= 0 &&
-                !CSurfaceType::IsShootThru(collision.m_contacts->m_surface->m_surface))
+            if (world->TestCollision(fiber, collision, true) == 2 && ((SurfaceView*)collision.m_contacts->m_tri)->m_surface >= 0 &&
+                !CSurfaceType::IsShootThru(((SurfaceView*)collision.m_contacts->m_tri)->m_surface))
                 return false;
         }
         if (sqrtf(delta.z * delta.z + (delta.x * delta.x + delta.y * delta.y)) < m_closest) {

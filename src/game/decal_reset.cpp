@@ -90,12 +90,8 @@ struct SurfaceInfo {
     short unknown0c : 5;
 };
 
-struct SClsnContact {
-    CVector3 m_normal;
-    CVector3 m_position;
-    unsigned char unknown20[4];
-    SurfaceInfo* m_surface;
-};
+#include "game/SClsnContact.h"
+
 
 #include "game/CCollision.h"
 
@@ -169,7 +165,7 @@ public:
 extern CScene g_scene;
 
 void CBulletDecalManager::InitBulletDecalFromCollision(BulletDecal* decal, const SClsnContact* contact, bool flag) {
-    decal->m_bin = CSurfaceType::GetDecalIndex(contact->m_surface->m_type);
+    decal->m_bin = CSurfaceType::GetDecalIndex(((SurfaceInfo*)contact->m_tri)->m_type);
     CVector3 normal = contact->m_normal;
     int first = decal->m_bin * 6;
     float width = TLT_RESOURCE_DATA(DecalResourceData, m_resource)->m_params[first + 1].value;
@@ -263,7 +259,7 @@ void CBulletDecalManager::AddBulletDecal(const CCollision& collision, bool flag)
         }
         m_active++;
         InitBulletDecalFromCollision(decal, contact, flag);
-        int index = CSurfaceType::GetDecalIndex(contact->m_surface->m_type);
+        int index = CSurfaceType::GetDecalIndex(((SurfaceInfo*)contact->m_tri)->m_type);
         decal->m_next = m_bins[index].m_decals;
         m_bins[index].m_decals = decal;
         m_bins[index].m_count++;

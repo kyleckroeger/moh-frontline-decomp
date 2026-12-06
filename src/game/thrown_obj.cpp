@@ -295,14 +295,8 @@ struct SurfaceView {
 };
 
 /* a collision contact: normal, point, surface, next contact */
-struct SClsnContact {
-    CVector3 m_normal;
-    CVector3 m_point;
-    unsigned char unknown20[4];
-    SurfaceView* m_surface;
-    unsigned char unknown28[4];
-    SClsnContact* m_next;
-};
+#include "game/SClsnContact.h"
+
 
 #include "game/CCollision.h"
 
@@ -535,8 +529,8 @@ public:
     }
     void PickImpactSound(ISceneNode* other, const SClsnContact* contact) {
         if (m_pendingSound == 0 && other->AsWorldObject()) {
-            if (contact->m_surface && contact->m_surface->m_sound >= 0)
-                m_pendingSound = CSurfaceType::GetSoundIndex(contact->m_surface->m_sound);
+            if (contact->m_tri && ((SurfaceView*)contact->m_tri)->m_sound >= 0)
+                m_pendingSound = CSurfaceType::GetSoundIndex(((SurfaceView*)contact->m_tri)->m_sound);
             else
                 m_pendingSound = 1;
         }
@@ -872,7 +866,7 @@ void CThrownObject::HandleBulletCollision(CBullet* bullet, const CCollision& col
         SetVelocity(m_velocity);
         hit = collision.m_contacts;
         if (m_impactSound == 1)
-            PlayImpactSound(15, 1, hit->m_point, false);
+            PlayImpactSound(15, 1, hit->m_position, false);
     }
 }
 

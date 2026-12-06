@@ -1455,3 +1455,19 @@ CDBVector constructor). bsbifunc_dump and bsbifunc_mpprompt then **onto CMatrix.
 ISceneNode.h** (bsbifunc_dump stops there on a dependency). cdbobject_leaf keeps its view (16-aligned; its frames
 realign the stack). Decision (f)'s call-site form (`CVector3(p.x, p.y, p.z)`) fails for these units because the
 float constructor schedules its argument loads differently from the views' member-by-member copies.
+- SClsnContact surface readers (hB2): decal_reset, thrown_obj, impact_dtor read the triangle's surface fields through
+  their own short/int bitfield views: `((SurfaceView*)contact->m_tri)->m_sound` (Q5 casts; the short-bitfield views
+  load a halfword, so CDBFile.h's int-bitfield CDBTriTexIndex can't replace them byte-exactly). **3 moved** (10 -> 7).
+  world_object: the offset rename also reaches its SurfaceView's own m_surface (fixed by hand) and then stops on
+  `contact->m_object == node->m_data.GetCDBObject()` (const IVolume* vs its CCDBObject view).
+
+### Where hB2 stopped (2026-12-06)
+
+Own views left on hB/hB2's headers (counted by `^(class|struct) X` definitions in src): IVolume 22, CVolBox 20,
+CCDBObject 12, CVolSphere 14, CVolCapsule 12, CVolFiber 14, CCollision 2, CParticleSystem 11, CAIDoodad 5,
+SClsnContact 7, CCharacterShadow 5. Next, by expected yield: CAnimated (~0xcc4 bytes with the DM sub-objects; base of
+CAnimSkinned and CAnimMorph, which CAnimObject.h/CSoldierObject.h still hold as byte ranges; Soldier_object and
+Soldier_object_bone's "GetEmitterTable" is CAnimated's m_skeleton at CSoldierObject+0xce4), then CAnimSkinned/
+CAnimMorph; CCollision's animated_volume (an inline AddContact(const SClsnContact&, int) once CCollision.h can include
+SClsnContact.h); the try_header offset rename reaching other classes' members of the same name (hand-fixed in
+scene_fast, fiber, anim_obj, world_object): a type-aware rename would save those hand fixes.
