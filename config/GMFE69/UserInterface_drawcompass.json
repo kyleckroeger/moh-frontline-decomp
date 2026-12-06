@@ -35,7 +35,7 @@
     "include/dolphin-sdk/libc",
     "include"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "src/game",
   "sections": [
     {
@@ -82,7 +82,8 @@
     "g_screen": "0x80196ac0",
     "g_viewport": "0x80194ca0",
     "healthSprite__13UserInterface": "0x8034ebc0",
-    "memcpy": "0x800094f8"
+    "memcpy": "0x800094f8",
+    "GetScriptObject__13CPlayerObjectCFv": "0x80040294"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -193,5 +194,8 @@
       "size": 8,
       "address": "0x80350a80"
     }
+  ],
+  "weak_duplicates": [
+    "GetScriptObject__13CPlayerObjectCFv"
   ]
 }

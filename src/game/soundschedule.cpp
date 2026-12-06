@@ -40,15 +40,10 @@ extern "C" {
 #include <math.h>
 }
 
-union CVector3Data {
-    double pair[2];
-    float v[4];
-};
 
-class CVector3 {
-public:
-    CVector3Data d;
-} __attribute__((aligned(8)));
+
+#include "game/CVector3.h"
+
 
 class CSoldierObject {
 public:
@@ -58,48 +53,11 @@ public:
 
 class CStaticObject;
 
-class ISceneNode {
-public:
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const void*);
-    virtual void CommitUpdate();
-    virtual void Draw(void*);
-    virtual int GetLocalBoundingVolume(int) const;
-    virtual int GetWorldBoundingVolume(int) const;
-    virtual void GetTMLocalToWorld(void*) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual int IsVisible(void*) const;
-    virtual int IsDrawEnabled() const;
-    virtual int GetCollisionId() const;
-    virtual void SetCollisionId(int);
-    virtual int GetScriptObject() const;
-    virtual void TriggerScriptEvent(int, void*, bool);
-    virtual void HandleBulletCollision(void*, const void*);
-    virtual void* AsMovingNode();
-    virtual const void* AsMovingNode() const;
-    virtual CStaticObject* AsStaticObject();
-    virtual const void* AsStaticObject() const;
-    virtual void* AsHierObject();
-    virtual const void* AsHierObject() const;
-    virtual void* AsWorldObject();
-    virtual const void* AsWorldObject() const;
-    virtual void* AsAnimObject();
-    virtual const void* AsAnimObject() const;
-    virtual CSoldierObject* AsSoldierObject();
-};
+#include "game/ISceneNode.h"
 
-class CPlayerObject : public ISceneNode {
-};
+
+#include "game/CPlayerObject.h"
+
 
 class CStaticObject {
 public:
@@ -221,10 +179,10 @@ static inline float NodeDistance(SoundScheduleRegistrationRecord* record) {
     }
     else
         g_scene.GetPlayer(0)->GetPosition(listener);
-    delta.d.v[0] -= listener.d.v[0];
-    delta.d.v[1] -= listener.d.v[1];
-    delta.d.v[2] -= listener.d.v[2];
-    return sqrtf(delta.d.v[0] * delta.d.v[0] + delta.d.v[1] * delta.d.v[1] + delta.d.v[2] * delta.d.v[2]);
+    delta.x -= listener.x;
+    delta.y -= listener.y;
+    delta.z -= listener.z;
+    return sqrtf(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z);
 }
 static inline int PositionAzimuth(const CVector3& position) {
     if (g_bInMultiplayerMode)
@@ -237,10 +195,10 @@ static inline float PositionDistance(const CVector3& position) {
         g_scene.FindClosestPlayer(position)->GetPosition(listener);
     else
         g_scene.GetPlayer(0)->GetPosition(listener);
-    listener.d.v[0] -= position.d.v[0];
-    listener.d.v[1] -= position.d.v[1];
-    listener.d.v[2] -= position.d.v[2];
-    return sqrtf(listener.d.v[0] * listener.d.v[0] + listener.d.v[1] * listener.d.v[1] + listener.d.v[2] * listener.d.v[2]);
+    listener.x -= position.x;
+    listener.y -= position.y;
+    listener.z -= position.z;
+    return sqrtf(listener.x * listener.x + listener.y * listener.y + listener.z * listener.z);
 }
 static inline unsigned int ObjectSpeed(CStaticObject* object) {
     unsigned int speed;
@@ -370,9 +328,9 @@ void SoundSchedule::AddSound(ESoundScheduleObjectType type, ISceneNode* node, CV
     if (position) {
         record->position = *position;
     } else {
-        record->position.d.v[0] = 0.0f;
-        record->position.d.v[1] = 0.0f;
-        record->position.d.v[2] = 0.0f;
+        record->position.x = 0.0f;
+        record->position.y = 0.0f;
+        record->position.z = 0.0f;
     }
     memcpy(record->aemsEvent, data, size);
     record->size = size;

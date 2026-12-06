@@ -1,28 +1,20 @@
 unit	source	status	detail
 Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\msl_sqrtf.h #    From: ..\src\Soldier_object_attach.cpp # -----------------------------------------
-Soldier_object_draw	scratch/try/Soldier_object_draw/src/Soldier_object_draw.cpp	lost	Unexpected compiler function set
 Tank_object	scratch/try/Tank_object/src/Tank_object.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Tank_object.cpp # ------------------------------- #     344: m_flag1E0 = 1;
 attachobject	scratch/try/attachobject/src/attachobject.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\attachobject.cpp # -------------------------------- #     130: tm = m_tm;
 bsbifunc_asweapon	scratch/try/bsbifunc_asweapon/src/bsbifunc_asweapon.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_asweapon.cpp # ------------------------------------- #     162: CWeaponView* weapon = object->AsWeaponObject();
-bsbifunc_corpse	scratch/try/bsbifunc_corpse/src/bsbifunc_corpse.cpp	kept	
 bsbifunc_distance	scratch/try/bsbifunc_distance/src/bsbifunc_distance.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_distance.cpp # ------------------------------------- #     142: return ((ISceneNode*)object)->GetAIDoodad()->filter->m_aiObject;
 bsbifunc_dump	scratch/try/bsbifunc_dump/src/bsbifunc_dump.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_dump.cpp # --------------------------------- #      48: class CVector3 {
-bsbifunc_grenade	scratch/try/bsbifunc_grenade/src/bsbifunc_grenade.cpp	kept	
 bsbifunc_hierfire	scratch/try/bsbifunc_hierfire/src/bsbifunc_hierfire.cpp	lost	Weak duplicate is not one compiled weak function or data object: GetForward__10ISceneNodeCFR8CVector3
-bsbifunc_level	scratch/try/bsbifunc_level/src/bsbifunc_level.cpp	kept	
 bsbifunc_mmg	scratch/try/bsbifunc_mmg/src/bsbifunc_mmg.cpp	lost	Unexpected compiler function set
 bsbifunc_mpprompt	scratch/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_mpprompt.cpp # ------------------------------------- #      88: class CVector3 {
 bsbifunc_particle	scratch/try/bsbifunc_particle/src/bsbifunc_particle.cpp	lost	Stripped object is not one compiler object: @118
-bsbifunc_playercoll	scratch/try/bsbifunc_playercoll/src/bsbifunc_playercoll.cpp	kept	
-bsbifunc_translate	scratch/try/bsbifunc_translate/src/bsbifunc_translate.cpp	kept	
-bsbifunc_vibration	scratch/try/bsbifunc_vibration/src/bsbifunc_vibration.cpp	kept	
 hearingvolume	scratch/try/hearingvolume/src/hearingvolume.cpp	lost	Stripped object is not one compiler object: @340
 hierobject	scratch/try/hierobject/src/hierobject.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CMatrix.h #    From: ..\src\hierobject.cpp # ------------------------------
 objcreate_dump	scratch/try/objcreate_dump/src/objcreate_dump.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\objcreate_dump.cpp # ---------------------------------- #      98: if (object->GetLocalBoundingVolume(3))
 objcreate_setscript_static	scratch/try/objcreate_setscript_static/src/objcreate_setscript_static.cpp	lost	'.text'
 objcreate_swap	scratch/try/objcreate_swap/src/objcreate_swap.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CStaticObject.h #    From: ..\src\objcreate_swap.cpp # ----------------------------------
 objcreate_thrown	scratch/try/objcreate_thrown/src/objcreate_thrown.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\objcreate_thrown.cpp # ------------------------------------ #     126: thrown->SetCollisionId(18);
-player_lightvolume	scratch/try/player_lightvolume/src/player_lightvolume.cpp	kept	
 player_mmg	scratch/try/player_mmg/src/player_mmg.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\msl_sqrtf.h #    From: ..\src\player_mmg.cpp # ------------------------------
 scene_now	scratch/try/scene_now/src/scene_now.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\scene_now.cpp # ----------------------------- #      97: ISceneNode* prev = node->m_prev;
 scene_visit	scratch/try/scene_visit/src/scene_visit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\scene_visit.cpp # ------------------------------- #     244: for (ISceneNode* node = m_firstNode; node; node = node->m_link8) {

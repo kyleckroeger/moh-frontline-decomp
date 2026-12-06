@@ -34,7 +34,7 @@
   "include_dirs": [
     "include"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "scratch/game",
   "sections": [
     {
@@ -47,13 +47,21 @@
       "name": "extab",
       "address": "0x8000d12c",
       "size": 32,
-      "type": 1
+      "type": 1,
+      "linked_size": 40,
+      "stripped_objects": [
+        "@174"
+      ]
     },
     {
       "name": "extabindex",
       "address": "0x80014204",
       "size": 48,
-      "type": 1
+      "type": 1,
+      "linked_size": 60,
+      "stripped_objects": [
+        "@175"
+      ]
     },
     {
       "name": ".data",
@@ -113,7 +121,10 @@
     "g_pStaticObjectMuzzleFlashPlayer": "0x8034ec7c",
     "g_scene": "0x8019484c",
     "s_ClassInit__7CMatrix": "0x8034eab0",
-    "stricmp": "0x80151ab8"
+    "stricmp": "0x80151ab8",
+    "GetForward__10ISceneNodeCFR8CVector3": "0x8001af2c",
+    "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00",
+    "GetTMLocalToWorld__10ISceneNodeCFR7CMatrix": "0x8001aedc"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -155,5 +166,10 @@
       "size": 5,
       "address": "0x80350730"
     }
+  ],
+  "weak_duplicates": [
+    "GetForward__10ISceneNodeCFR8CVector3",
+    "GetPosition__10ISceneNodeCFR8CVector3",
+    "GetTMLocalToWorld__10ISceneNodeCFR7CMatrix"
   ]
 }

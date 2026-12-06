@@ -235,10 +235,8 @@ public:
     unsigned char flag7 : 1;
 };
 
-class CPlayerObject {
-public:
-    CWeaponFlagsView* GetCurrentWeapon() const;
-};
+#include "game/CPlayerObject.h"
+
 
 #include "game/CScene.h"
 
@@ -352,7 +350,7 @@ void CPlayerWeaponObject::InitClass() {
 }
 
 void SetMuzzleStatusForPlayer(bool) {
-    CWeaponFlagsView* weapon = g_scene.GetPlayer(0)->GetCurrentWeapon();
+    CWeaponFlagsView* weapon = (CWeaponFlagsView*)(g_scene.GetPlayer(0)->GetCurrentWeapon());
     weapon->muzzle = true;
 }
 

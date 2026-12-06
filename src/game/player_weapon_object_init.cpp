@@ -40,129 +40,31 @@
 enum EWeaponTypes {};
 
 
-union CVector3Pair {
-    double pair[2];
-    float v[4];
-};
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(const CVector3& other) {
-        *(CVector3Pair*)this = *(const CVector3Pair*)&other;
-    }
-    CVector3(float ax, float ay, float az) {
-        x = ax;
-        y = ay;
-        z = az;
-    }
-    CVector3& operator=(const CVector3& other) {
-        *(CVector3Pair*)this = *(const CVector3Pair*)&other;
-        return *this;
-    }
 
-    float x;
-    float y;
-    float z;
-    float w;
-} __attribute__((aligned(8)));
+#include "game/CVector3.h"
 
-class CMatrix {
-public:
-    CMatrix() {
-        if (!s_ClassInit)
-            InitClass();
-    }
-    CMatrix(const CMatrix& other) { *this = other; }
-    static void InitClass();
-    CMatrix& operator=(const CMatrix&);
-    void Ident();
-    void Multiply(const CMatrix&, const CMatrix&);
-    void BuildTrans(CVector3);
-    void BuildScale(CVector3);
-    void RotateX(float);
-    void RotateY(float);
-    void RotateZ(float);
-    void BuildScale(float);
-    CVector3 GetPos() const { return *(const CVector3*)m[3]; }
 
-    float m[4][4];
-    static bool s_ClassInit;
-} __attribute__((aligned(16)));
+#include "game/CMatrix.h"
 
-enum EClsnId {};
+
 class CCollision;
 class CDrawContext;
 class CBullet;
 class CLight;
 
-class ISceneNode {
-public:
-    enum EVolumeType {};
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual int GetLocalBoundingVolume(EVolumeType) const;
-    virtual int GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual int IsVisible(CDrawContext&) const;
-    virtual int IsDrawEnabled() const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId);
-    virtual void* GetScriptObject() const;
-    virtual void TriggerScriptEvent(int, void*, bool);
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual void* AsMovingNode();
-    virtual const void* AsMovingNode() const;
-    virtual void* AsStaticObject();
-    virtual const void* AsStaticObject() const;
-    virtual void* AsHierObject();
-    virtual const void* AsHierObject() const;
-    virtual void* AsWorldObject();
-    virtual const void* AsWorldObject() const;
-    virtual void* AsAnimObject();
-    virtual const void* AsAnimObject() const;
-    virtual void* AsSoldierObject();
-    virtual const void* AsSoldierObject() const;
-    virtual void* AsPlayerObject();
-    virtual const void* AsPlayerObject() const;
-    virtual void* AsPlayerWeaponObject();
-    virtual const void* AsPlayerWeaponObject() const;
-    virtual void* AsAnimatedPlayerObject();
-    virtual const void* AsAnimatedPlayerObject() const;
-    virtual CLight* AsLight();
-    virtual const CLight* AsLight() const;
-    virtual CBullet* AsBullet();
-    virtual const CBullet* AsBullet() const;
-    virtual void* AsCollisionVolume();
-    virtual const void* AsCollisionVolume() const;
-    virtual void* GetAIDoodad();
-    virtual const void* GetAIDoodad() const;
-    virtual void SetAttachedLight(CLight*, CVector3);
-    virtual CLight* GetAttachedLight() const;
-};
+#include "game/ISceneNode.h"
+
 
 class CCamera : public ISceneNode {
 public:
-    unsigned char unknown004[124];
+    unsigned char unknown024[92];
     CMatrix m_matrix80;
 };
 
 class CPlayerObject : public ISceneNode {
 public:
-    unsigned char unknown004[188];
+    unsigned char unknown024[156];
     CMatrix m_matrixc0;
     unsigned char unknown100[660];
     unsigned char m_flag80 : 1;
@@ -318,7 +220,7 @@ public:
     void Shutdown();
     void Init(EWeaponTypes, int, CPlayerObject*);
 
-    unsigned char unknown0004[3296];
+    unsigned char unknown0024[3264];
     AttachMeshView* m_mesh;
     unsigned char unknown0ce8[600];
     CMatrix m_matrices[80];

@@ -3,7 +3,7 @@
 // whether the player has it (the views are inferred). The classes
 // and functions are named by the symbols. The rest of the file is in other
 // units.
-enum EWeaponTypes {};
+#include "game/CPlayerObject.h"
 
 /* inferred: the weapon's enable bit */
 struct WeaponView {
@@ -14,16 +14,10 @@ struct WeaponView {
     unsigned char m_flags : 5;
 };
 
-class CPlayerObject {
-public:
-    bool SetWeaponEnable(EWeaponTypes, bool);
 
-    unsigned char unknown0000[1120];
-    WeaponView* m_weapons[45];
-};
 
 bool CPlayerObject::SetWeaponEnable(EWeaponTypes type, bool enable) {
-    WeaponView* weapon = m_weapons[type];
+    WeaponView* weapon = (WeaponView*)(m_weapons[type]);
     if (weapon) {
         weapon->m_enabled = enable;
         return true;

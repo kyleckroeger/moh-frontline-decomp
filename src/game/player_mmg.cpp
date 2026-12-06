@@ -26,97 +26,17 @@
 // here); the members, the views, the virtual slot names, the core layout
 // and the event meanings are inferred. The two stand-up blocks are written
 // out as compiled. The rest of the file is in other units.
-extern inline float sqrtf(float x)
-{
-    const double _half = .5;
-    const double _three = 3.0;
-    volatile float y;
-    if (x > 0.0f)
-    {
-        double guess = __frsqrte((double)x);
-        guess = _half*guess*(_three - guess*guess*x);
-        guess = _half*guess*(_three - guess*guess*x);
-        guess = _half*guess*(_three - guess*guess*x);
-        y = (float)(x*guess);
-        return y ;
-    }
-    return x;
-}
+
 
 template <class T> T MathFunClamp(T, T, T);
 
 extern const float CONTACT_EPSILON;
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(float ax, float ay, float az) {
-        c.x = ax;
-        c.y = ay;
-        c.z = az;
-    }
-    CVector3& operator+=(const CVector3& o) {
-        this->c.x += o.c.x;
-        this->c.y += o.c.y;
-        this->c.z += o.c.z;
-        return *this;
-    }
-    CVector3& operator-=(const CVector3& o) {
-        this->c.x -= o.c.x;
-        this->c.y -= o.c.y;
-        this->c.z -= o.c.z;
-        return *this;
-    }
-    CVector3& operator*=(float k) {
-        this->c.x *= k;
-        this->c.y *= k;
-        this->c.z *= k;
-        return *this;
-    }
-    void Normalize() {
-        float length = sqrtf(this->c.x * this->c.x + this->c.y * this->c.y + this->c.z * this->c.z);
-        if (length != 0.0f) {
-            float inv = 1.0f / length;
-            this->c.x *= inv;
-            this->c.y *= inv;
-            this->c.z *= inv;
-        }
-    }
+#include "game/CVector3.h"
 
-    union {
-        double pair[2];
-        struct {
-            float x;
-            float y;
-            float z;
-            float w;
-        } c;
-    };
-} __attribute__((aligned(8)));
 
-class CMatrix {
-public:
-    CMatrix() {
-        if (!s_ClassInit)
-            InitClass();
-    }
-    static void InitClass();
-    static bool s_ClassInit;
-    CMatrix& operator=(const CMatrix&);
-    void SetPos(CVector3);
-    void BuildTrans(CVector3);
-    void BuildRotZ(float);
-    void RotateX(float);
-    void Multiply(const CMatrix&, const CMatrix&);
-    void ToEulerXYZ(float&, float&, float&) const;
-    CVector3 GetPos() const { return pos; }
-    CVector3 GetFront() const { return front; }
+#include "game/CMatrix.h"
 
-    CVector3 right;
-    CVector3 front;
-    CVector3 up;
-    CVector3 pos;
-} __attribute__((aligned(16)));
 
 #include "game/CQuaternion.h"
 

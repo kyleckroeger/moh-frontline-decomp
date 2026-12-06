@@ -8,7 +8,7 @@ AISplinePath_segment	scratch/loop3/hdr3/try/AISplinePath_segment/src/AISplinePat
 AnimObjFactory	scratch/loop3/hdr3/try/AnimObjFactory/src/AnimObjFactory.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AnimObjFactory.cpp # ---------------------------------- #     155: m_rows[0].EndianSwap();
 AnimObjFactory_head	scratch/loop3/hdr3/try/AnimObjFactory_head/src/AnimObjFactory_head.cpp	lost	Compiled source bytes differ: AnimObjFactory_head .text
 CoverPoint_invalidate	scratch/loop3/hdr3/try/CoverPoint_invalidate/src/CoverPoint_invalidate.cpp	lost	Linked source sections differ from manifest
-Moh2	scratch/loop3/hdr3/try/Moh2/src/Moh2.cpp	lost	Compiler data layout differs from manifest
+Moh2	scratch/try/Moh2/src/Moh2.cpp	lost	Compiler data layout differs from manifest
 Soldier_object_attach	scratch/loop3/hdr3/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object_attach.cpp # ----------------------------------------- #     100: CVector3 GetPos() const { return CVector3(*(const CVector3Pair*)&pos); }
 Soldier_object_bounds	scratch/loop3/hdr3/try/Soldier_object_bounds/src/Soldier_object_bounds.cpp	lost	Linked source sections differ from manifest
 Tank_object_weapons	scratch/loop3/hdr3/try/Tank_object_weapons/src/Tank_object_weapons.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Tank_object_weapons.cpp # --------------------------------------- #     150: pos.v.z += 1.0f;
@@ -29,11 +29,11 @@ box_linedist	scratch/loop3/hdr3/try/box_linedist/src/box_linedist.cpp	no_compile
 box_pointdist	scratch/loop3/hdr3/try/box_pointdist/src/box_pointdist.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\box_pointdist.cpp # --------------------------------- #      77: if (kClosest[0] < -rkBox.m_halfWidth) {
 box_setters	scratch/loop3/hdr3/try/box_setters/src/box_setters.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\box_setters.cpp # ------------------------------- #      53: m_center.v.x = b.v.x + a.v.x;
 box_testtriangle	scratch/loop3/hdr3/try/box_testtriangle/src/box_testtriangle.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\box_testtriangle.cpp # ------------------------------------ #      92: contact.m_vector0.Negate(plane.m_normal);
-bsbifunc_dump	scratch/loop3/hdr3/try/bsbifunc_dump/src/bsbifunc_dump.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_dump.cpp # --------------------------------- #     319: start = CVector3(core->position);
+bsbifunc_dump	scratch/try/bsbifunc_dump/src/bsbifunc_dump.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_dump.cpp # --------------------------------- #     313: start = CVector3(core->position);
 bsbifunc_getpropbyid	scratch/loop3/hdr3/try/bsbifunc_getpropbyid/src/bsbifunc_getpropbyid.cpp	lost	Linked source sections differ from manifest
-bsbifunc_makenoise	scratch/loop3/hdr3/try/bsbifunc_makenoise/src/bsbifunc_makenoise.cpp	lost	Linked source sections differ from manifest
-bsbifunc_makenoise_bi	scratch/loop3/hdr3/try/bsbifunc_makenoise_bi/src/bsbifunc_makenoise_bi.cpp	lost	Linked source sections differ from manifest
-bsbifunc_mpprompt	scratch/loop3/hdr3/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_mpprompt.cpp # ------------------------------------- #     398: start = CVector3(from->trigger->core->position);
+bsbifunc_makenoise	scratch/try/bsbifunc_makenoise/src/bsbifunc_makenoise.cpp	lost	Linked source sections differ from manifest
+bsbifunc_makenoise_bi	scratch/try/bsbifunc_makenoise_bi/src/bsbifunc_makenoise_bi.cpp	lost	Linked source sections differ from manifest
+bsbifunc_mpprompt	scratch/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_mpprompt.cpp # ------------------------------------- #     385: start = CVector3(from->trigger->core->position);
 bsbifunc_setobjinfo	scratch/loop3/hdr3/try/bsbifunc_setobjinfo/src/bsbifunc_setobjinfo.cpp	lost	Compiled source bytes differ: bsbifunc_setobjinfo .text
 camera_frustum	scratch/loop3/hdr3/try/camera_frustum/src/camera_frustum.cpp	lost	Linked source sections differ from manifest
 capsule_create	scratch/loop3/hdr3/try/capsule_create/src/capsule_create.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\capsule_create.cpp # ---------------------------------- #      41: m_dir.v[0] = m_end.v[0] - m_start.v[0];
@@ -48,7 +48,7 @@ cdbobject_intersect	scratch/loop3/hdr3/try/cdbobject_intersect/src/cdbobject_int
 cdbobject_leaf	scratch/loop3/hdr3/try/cdbobject_leaf/src/cdbobject_leaf.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\cdbobject_leaf.cpp # ---------------------------------- #     234: inline CPlane::CPlane(const CDBPlane& p) : m_normal(p.m_normal), m_d(p.m_d) {}
 cdbobject_line	scratch/loop3/hdr3/try/cdbobject_line/src/cdbobject_line.cpp	lost	Compiled source bytes differ: cdbobject_line .text
 cdbobject_trigroups	scratch/loop3/hdr3/try/cdbobject_trigroups/src/cdbobject_trigroups.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\cdbobject_trigroups.cpp # --------------------------------------- #     203: CVector3 normal(group.m_normal);
-collision	scratch/loop3/hdr3/try/collision/src/collision.cpp	lost	Compiled source bytes differ: collision .text
+collision	scratch/try/collision/src/collision.cpp	kept	
 compartment_volbox	scratch/loop3/hdr3/try/compartment_volbox/src/compartment_volbox.cpp	lost	Unexpected compiler function set
 csg_volume_line	scratch/loop3/hdr3/try/csg_volume_line/src/csg_volume_line.cpp	lost	Compiled source bytes differ: csg_volume_line .text
 fiber_create	scratch/loop3/hdr3/try/fiber_create/src/fiber_create.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\fiber_create.cpp # -------------------------------- #      39: m_dir.v[0] = m_end.v[0] - m_start.v[0];
@@ -60,33 +60,34 @@ hierobject	scratch/loop3/hdr3/try/hierobject/src/hierobject.cpp	kept	moved 2026-
 hierobject_motion	scratch/loop3/hdr3/try/hierobject_motion/src/hierobject_motion.cpp	lost	Compiled source bytes differ: hierobject_motion .text
 hierobject_playback	scratch/loop3/hdr3/try/hierobject_playback/src/hierobject_playback.cpp	lost	Compiled source bytes differ: hierobject_playback .text
 hierobject_tree	scratch/loop3/hdr3/try/hierobject_tree/src/hierobject_tree.cpp	lost	Stripped object is not one compiler object: @197
-impact_dtor	scratch/loop3/hdr3/try/impact_dtor/src/impact_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\impact_dtor.cpp # ------------------------------- #     438: origin.Add(0.0f, 0.0f, 0.75f);
+impact_dtor	scratch/try/impact_dtor/src/impact_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\impact_dtor.cpp # ------------------------------- #     408: origin.Add(0.0f, 0.0f, 0.75f);
 light_dtor	scratch/loop3/hdr3/try/light_dtor/src/light_dtor.cpp	lost	Compiled source bytes differ: light_dtor .text
 line	scratch/loop3/hdr3/try/line/src/line.cpp	lost	Compiled source bytes differ: line .text
-objcreate_createplayer	scratch/loop3/hdr3/try/objcreate_createplayer/src/objcreate_createplayer.cpp	lost	Linked source sections differ from manifest
+objcreate_createplayer	scratch/try/objcreate_createplayer/src/objcreate_createplayer.cpp	lost	Linked source sections differ from manifest
 particlesystem_active	scratch/loop3/hdr3/try/particlesystem_active/src/particlesystem_active.cpp	lost	Unexpected compiler function set
 particlesystem_cpropertyparticlesystem_dtor	scratch/loop3/hdr3/try/particlesystem_cpropertyparticlesystem_dtor/src/particlesystem_cpropertyparticlesystem_dtor.cpp	lost	Linked source sections differ from manifest
 particlesystem_emit	scratch/loop3/hdr3/try/particlesystem_emit/src/particlesystem_emit.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\..\..\include\game\CVector3.h #    From: ..\src\particlesystem_emit.cpp # ---------------------------------------
 particlesystem_property	scratch/loop3/hdr3/try/particlesystem_property/src/particlesystem_property.cpp	lost	Compiled source bytes differ: particlesystem_property .text
 plane_ctor	scratch/loop3/hdr3/try/plane_ctor/src/plane_ctor.cpp	lost	Linked source sections differ from manifest
-player_begincrouch	scratch/loop3/hdr3/try/player_begincrouch/src/player_begincrouch.cpp	lost	Compiled source bytes differ: player_begincrouch .text
-player_beginupdate	scratch/loop3/hdr3/try/player_beginupdate/src/player_beginupdate.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_beginupdate.cpp # -------------------------------------- #      89: CVector3 GetPos() const { return CVector3(m_pos.d); }
-player_commit	scratch/loop3/hdr3/try/player_commit/src/player_commit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_commit.cpp # --------------------------------- #     467: m_tm.SetPos(m_scriptPosition.d);
-player_health	scratch/loop3/hdr3/try/player_health/src/player_health.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_health.cpp # --------------------------------- #     343: c.m_normal.SetNegative(contact->m_normal);
-player_mmg	scratch/loop3/hdr3/try/player_mmg/src/player_mmg.cpp	lost	Linked source sections differ from manifest
-player_respawn	scratch/loop3/hdr3/try/player_respawn/src/player_respawn.cpp	lost	Linked source sections differ from manifest
-player_transform	scratch/loop3/hdr3/try/player_transform/src/player_transform.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_transform.cpp # ------------------------------------ #     124: m_vector268.Zero();
-player_updateai	scratch/loop3/hdr3/try/player_updateai/src/player_updateai.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_updateai.cpp # ----------------------------------- #     263: m_tm.SetPos(m_position.d);
+player_begincrouch	scratch/try/player_begincrouch/src/player_begincrouch.cpp	lost	Stripped object is not one compiler object: @84
+player_beginupdate	scratch/try/player_beginupdate/src/player_beginupdate.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_beginupdate.cpp # -------------------------------------- #      89: CVector3 GetPos() const { return CVector3(m_pos.d); }
+player_commit	scratch/try/player_commit/src/player_commit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_commit.cpp # --------------------------------- #     453: m_tm.SetPos(m_scriptPosition.d);
+player_health	scratch/try/player_health/src/player_health.cpp	kept	
+player_mmg	scratch/try/player_mmg/src/player_mmg.cpp	kept	
+player_respawn	scratch/try/player_respawn/src/player_respawn.cpp	kept	
+player_transform	scratch/try/player_transform/src/player_transform.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_transform.cpp # ------------------------------------ #     124: m_vector268.Zero();
+player_updateai	scratch/try/player_updateai/src/player_updateai.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_updateai.cpp # ----------------------------------- #     259: m_tm.SetPos(m_position.d);
 player_vec_add	scratch/loop3/hdr3/try/player_vec_add/src/player_vec_add.cpp	lost	'.text'
-player_vec_sub	scratch/loop3/hdr3/try/player_vec_sub/src/player_vec_sub.cpp	lost	Unexpected compiler function set
-player_weapon	scratch/loop3/hdr3/try/player_weapon/src/player_weapon.cpp	lost	Compiled source bytes differ: player_weapon .text
-player_weapon_object_init	scratch/loop3/hdr3/try/player_weapon_object_init/src/player_weapon_object_init.cpp	lost	Compiled source bytes differ: player_weapon_object_init .text
-projectilebullet	scratch/loop3/hdr3/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\projectilebullet.cpp # ------------------------------------ #     615: velocity.v[0] = speed * direction.v[0];
+player_vec_sub	scratch/try/player_vec_sub/src/player_vec_sub.cpp	lost	Unexpected compiler function set
+player_weapon	scratch/try/player_weapon/src/player_weapon.cpp	lost	Compiled source bytes differ: player_weapon .text
+player_weapon_object_init	scratch/try/player_weapon_object_init/src/player_weapon_object_init.cpp	kept	
+projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\projectilebullet.cpp # ------------------------------------ #     671: if (fabs(front.v[2]) < fabs(front.v[0])) {
 projectilebullet_link	scratch/loop3/hdr3/try/projectilebullet_link/src/projectilebullet_link.cpp	lost	Linked source sections differ from manifest
 proxtrig_point	scratch/loop3/hdr3/try/proxtrig_point/src/proxtrig_point.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\proxtrig_point.cpp # ---------------------------------- #      82: Set3(d0, d1, d2, r0.Dot(dx, dy, dz), r1.Dot(dx, dy, dz), r2.Dot(dx, dy, dz));
 shadow	scratch/loop3/hdr3/try/shadow/src/shadow.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\shadow.cpp # -------------------------- #     232: float distance = std::sqrtf(dx * dx + dy * dy + dz * dz);
 skybox	scratch/loop3/hdr3/try/skybox/src/skybox.cpp	kept	moved 2026-11-12 (hdr3, stripped_objects relabelled @372/@373 -> @379/@380, @480/@481 -> @473/@474)
-sound	scratch/loop3/hdr3/try/sound/src/sound.cpp	lost	Stripped object is not one compiler object: @673
+sound	scratch/try/sound/src/sound.cpp	lost	Stripped object is not one compiler object: @674
+soundschedule	scratch/try/soundschedule/src/soundschedule.cpp	kept	
 soundschedule_sound	scratch/loop3/hdr3/try/soundschedule_sound/src/soundschedule_sound.cpp	lost	Compiled source bytes differ: soundschedule_sound .text
 sphere	scratch/loop3/hdr3/try/sphere/src/sphere.cpp	lost	Compiled source bytes differ: sphere .text
 sphere_testtriangle	scratch/loop3/hdr3/try/sphere_testtriangle/src/sphere_testtriangle.cpp	lost	Linked source sections differ from manifest

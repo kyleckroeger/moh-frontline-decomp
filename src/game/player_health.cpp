@@ -133,28 +133,10 @@ struct SurfaceView {
     short m_type : 11;
 };
 
-union CVector3Pair {
-    double pair[2];
-    float v[4];
-};
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(float ax, float ay, float az) { d.v[0] = ax; d.v[1] = ay; d.v[2] = az; }
-    CVector3(const CVector3& other) { d.pair[0] = other.d.pair[0]; d.pair[1] = other.d.pair[1]; }
-    void SetNegative(const CVector3& o) {
-        float x = -o.d.v[0];
-        float y = -o.d.v[1];
-        float z = -o.d.v[2];
-        d.v[0] = x;
-        d.v[1] = y;
-        d.v[2] = z;
-    }
-    CVector3 operator-() const { return CVector3(-d.v[0], -d.v[1], -d.v[2]); }
 
-    CVector3Pair d;
-} __attribute__((aligned(8)));
+#include "game/CVector3.h"
+
 
 struct ContactView {
     CVector3 m_normal;
@@ -345,11 +327,11 @@ void CPlayerObject::OnCollision(const CCollision& collision) {
             else
                 c.m_normal = contact->m_normal;
             m_contacts.push_back(c);
-            if (contact->m_normal.d.v[2] > 0.642f)
+            if (contact->m_normal.z > 0.642f)
                 m_onFloor = 1;
             if (other->AsWorldObject()) {
-                if (contact->m_normal.d.v[2] > m_highestContact) {
-                    m_highestContact = contact->m_normal.d.v[2];
+                if (contact->m_normal.z > m_highestContact) {
+                    m_highestContact = contact->m_normal.z;
                     SurfaceView* surface = contact->m_surface;
                     if (surface && surface->m_type >= 0)
                         m_surfaceSound = CSurfaceType::GetSoundIndex(surface->m_type);

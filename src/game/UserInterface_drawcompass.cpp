@@ -55,37 +55,8 @@ public:
     CInventoryItem* m_item;
 };
 
-class CPlayerObject {
-public:
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4c();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5c();
-    virtual CInventory* GetInventory();
+#include "game/CPlayerObject.h"
 
-    unsigned char unknown004[915];
-    unsigned char flag397_7 : 1;
-    unsigned char m_dead : 1;
-    unsigned char flag397_low : 6;
-};
 
 #include "game/CScene.h"
 
@@ -160,7 +131,7 @@ void UserInterface::DrawCompass() {
         circleSprite->DrawPoly(TempVerts, 24, (CSprite::EPolyPrimType)3);
     }
     unsigned int health = 0;
-    CInventory* inventory = player->GetInventory();
+    CInventory* inventory = (CInventory*)(player->GetScriptObject());
     if (inventory) {
         unsigned int* item = inventory->m_item->GetId();
         if (item)

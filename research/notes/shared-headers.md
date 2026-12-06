@@ -877,3 +877,21 @@ AIFilter_tank_update, AIPlayerDoodad, AISoldierDoodad, AITankDoodad, bsbifunc_ma
 - bsbifunc_corpse: `SetTargetMode(0)` with an int; the header's parameter is the mangled enum
   aifilter_target_mode: an int-to-enum cast (question queued).
 - bsbifunc_movewalk: a second view of the filter (CAIFilterView) in the same file.
+
+### Chains onto CVector3 -> CMatrix -> ISceneNode -> CPlayerObject, and a Q5 compile-fix loop (2026-12-06, hA3)
+
+CPlayerObject's no_compile units mostly stop on their own CVector3/CMatrix/ISceneNode view (CPlayerObject.h
+includes those headers). Re-trying the base headers on them first, now that earlier moves have landed:
+- CVector3: **6 moved** (collision, player_health, player_mmg, player_respawn, player_weapon_object_init,
+  soundschedule). Still lost on CVector3: player_begincrouch, sound (.text), player_vec_sub (function set).
+- CMatrix: **2 moved** (player_mmg, player_weapon_object_init).
+- ISceneNode: **3 moved** (player_respawn, soundschedule, player_weapon_object_init); collision and
+  player_health stop on code-level differences (GetWorldBoundingVolume result as int; SetCollisionId).
+- CPlayerObject: **5 moved** (soundschedule, player_setweaponenable, player_weapon_object_head,
+  UserInterface_drawcompass, UserInterface_update).
+
+try_header.py `_q5_fix` (in attempt()): while the moved source stops on "illegal implicit conversion from
+'X *' to 'Y *'" (two class pointer types) at a line `T* v = EXPR;` or `v = EXPR;` of the unit itself, EXPR
+becomes `(Y*)(EXPR)` and the unit is compiled again (up to 12 times); the verification decides as always.
+Conversions from int, arrays or into a header line are left alone.
+Worktree runs need scratch/game linked in (22 units list it as an include directory).

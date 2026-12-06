@@ -27,18 +27,10 @@ extern "C" void MEM_free(void*);
 inline void* operator new(unsigned long, void* p) { return p; }
 void* DWI_allocalign(const char*, int, int, int);
 
-union CVector3Pair {
-    double pair[2];
-    float v[4];
-};
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(const CVector3& other) { d.pair[0] = other.d.pair[0]; d.pair[1] = other.d.pair[1]; }
 
-    CVector3Pair d;
-} __attribute__((aligned(8)));
+#include "game/CVector3.h"
+
 
 struct SClsnContact {
     SClsnContact() {}

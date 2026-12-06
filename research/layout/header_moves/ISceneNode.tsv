@@ -20,7 +20,7 @@ bsbifunc_makenoise_bi	scratch/try/bsbifunc_makenoise_bi/src/bsbifunc_makenoise_b
 bsbifunc_mpprompt	scratch/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_mpprompt.cpp # ------------------------------------- #      95: *(CVector3Pair*)this = *(const CVector3Pair*)&other;
 bsbifunc_setobjinfo	scratch/try/bsbifunc_setobjinfo/src/bsbifunc_setobjinfo.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\bsbifunc_setobjinfo.cpp # ---------------------------------------
 bsbifunc_targetsearch	scratch/try/bsbifunc_targetsearch/src/bsbifunc_targetsearch.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_targetsearch.cpp # ----------------------------------------- #     109: {
-collision	scratch/try/collision/src/collision.cpp	no_compile	### mwcceppc.exe Usage Warning: #   Specified directory '/home/kyle/workspace/moh-frontline/scratch/port1/hA/ #   wt/scratch/game' not found ### mwcceppc.exe Compiler:
+collision	scratch/try/collision/src/collision.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\collision.cpp # ----------------------------- #     241: IVolume* first = m_first->GetWorldBoundingVolume(volume);
 impact_dtor	scratch/try/impact_dtor/src/impact_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\impact_dtor.cpp # ------------------------------- #      58: *(CVector3Pair*)this = *(const CVector3Pair*)&other;
 mainloop_game	scratch/try/mainloop_game/src/mainloop.cpp	lost	Compiled source bytes differ: mainloop_game .text
 objcreate_destroy	scratch/try/objcreate_destroy/src/objcreate_destroy.cpp	lost	Compiled source bytes differ: objcreate_destroy .text
@@ -32,10 +32,10 @@ player_beginupdate	scratch/try/player_beginupdate/src/player_beginupdate.cpp	no_
 player_commit	scratch/try/player_commit/src/player_commit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_commit.cpp # --------------------------------- #      56: CVector3(const CVector3Data& o) : d(o) {}
 player_ctor	scratch/try/player_ctor/src/player_ctor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_ctor.cpp # ------------------------------- #      89: class CMatrix {
 player_draw	scratch/try/player_draw/src/player_draw.cpp	lost	Unexpected compiler function set
-player_health	scratch/try/player_health/src/player_health.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_health.cpp # --------------------------------- #     157: CVector3Pair d;
-player_respawn	scratch/try/player_respawn/src/player_respawn.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_respawn.cpp # ---------------------------------- #      47: CVector3Data d;
+player_health	scratch/try/player_health/src/player_health.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_health.cpp # --------------------------------- #     244: other->SetCollisionId(-1);
+player_respawn	scratch/try/player_respawn/src/player_respawn.cpp	kept	
 player_vec_sub	scratch/try/player_vec_sub/src/player_vec_sub.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_vec_sub.cpp # ---------------------------------- #      32: CVector3Data d;
-player_weapon_object_init	scratch/try/player_weapon_object_init/src/player_weapon_object_init.cpp	no_compile	### mwcceppc.exe Usage Warning: #   Specified directory '/home/kyle/workspace/moh-frontline/scratch/port1/hA/ #   wt/scratch/game' not found ### mwcceppc.exe Compiler:
+player_weapon_object_init	scratch/try/player_weapon_object_init/src/player_weapon_object_init.cpp	lost	Unexpected compiler function set
 projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\projectilebullet.cpp # ------------------------------------ #     206: #include "game/CStaticObject.h"
 scene_cmppairs	scratch/try/scene_cmppairs/src/scene_cmppairs.cpp	lost	Unexpected compiler function set
 scene_draw	scratch/try/scene_draw/src/scene_draw.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\scene_draw.cpp # ------------------------------ #     176: for (ISceneNode* node = m_lightHead; node; node = node->m_nextVisible) {
@@ -48,7 +48,7 @@ scene_update	scratch/try/scene_update/src/scene_update.cpp	no_compile	### mwccep
 scene_visit	scratch/try/scene_visit/src/scene_visit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\scene_visit.cpp # ------------------------------- #     248: for (ISceneNode* node = m_firstNode; node; node = node->m_link8) {
 skybox	scratch/try/skybox/src/skybox.cpp	lost	Pool item size differs: .rodata+0xb4
 sound	scratch/try/sound/src/sound.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\sound.cpp # ------------------------- #     161: CVector3Data d;
-soundschedule	scratch/try/soundschedule/src/soundschedule.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\soundschedule.cpp # --------------------------------- #      47: CVector3Data d;
+soundschedule	scratch/try/soundschedule/src/soundschedule.cpp	lost	Unexpected compiler function set
 static_obj_setlight	scratch/try/static_obj_setlight/src/static_obj_setlight.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\static_obj_setlight.cpp # --------------------------------------- #      37: *(CVector3Pair*)this = *(const CVector3Pair*)&other;
 staticobjfactory	scratch/try/staticobjfactory/src/staticobjfactory.cpp	lost	Stripped object is not one compiler object: @479
 thrown_obj	scratch/try/thrown_obj/src/thrown_obj.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\thrown_obj.cpp # ------------------------------ #     101: class IMovingSceneNode : public ISceneNode {

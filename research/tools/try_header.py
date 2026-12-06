@@ -856,9 +856,41 @@ def attempt(job):
     unit = dict(unit, source=str(copy.relative_to(ROOT)), include_dirs=([str(HEADER_DIR.relative_to(ROOT))] if HEADER_DIR != ROOT / "include" else []) + unit["include_dirs"] + ["include"])
     try:
         status, detail = verify(unit, base / "moved")
+        for _ in range(12):  # Q5: pointer casts where the file reads a header pointer as its own view type
+            if status != "no_compile" or not _q5_fix(copy, base / "moved" / "compile.log"):
+                break
+            status, detail = verify(unit, base / "moved")
     except Exception:
         status, detail = "error", traceback.format_exc().splitlines()[-1]
     return uid, unit["source"], status, detail
+
+
+def _q5_fix(copy, log):
+    """The first compile error of the moved source, when it is an implicit conversion between two
+    class pointer types at `T* v = EXPR;` or `v = EXPR;`: cast EXPR to the target pointer type
+    (Q5, 2026-12-06). Returns True when the source changed."""
+    if not log.exists():
+        return False
+    text = log.read_text(errors="replace")
+    m = re.search(r"#\s+(\d+): .*\n#\s+Error:.*\n#\s+illegal implicit conversion from '([^']*)' to\s*\n?#?\s*'([^']*)'", text)
+    if not m or "In:" in text[:m.start()].split("### mwcceppc.exe Compiler:")[-1]:
+        return False
+    src_t, dst_t = m[2].strip(), m[3].strip()
+    ptr = r"(?:const )?[A-Za-z_]\w*(?:::\w+)* \*"
+    if not re.fullmatch(ptr, src_t) or not re.fullmatch(ptr, dst_t):
+        return False
+    lines = copy.read_text().split("\n")
+    n = int(m[1]) - 1
+    if n >= len(lines):
+        return False
+    line = lines[n]
+    d = re.match(r"^(\s*(?:[\w:]+\s*\*\s*)?\w+(?:\[[^\]]*\])?\s*=\s*)([^;=][^;]*);(.*)$", line)
+    if not d or "?" in d[2]:
+        return False
+    cast = dst_t.replace(" *", "*")
+    lines[n] = f"{d[1]}({cast})({d[2].strip()});{d[3]}"
+    copy.write_text("\n".join(lines))
+    return True
 
 
 def main():

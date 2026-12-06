@@ -29,27 +29,10 @@
 // file's .sdata2 pool and the sprite name a .rodata pool entry. The rest of
 // the file is in other units.
 #include "game/LevelFileContents.h"
-union CVector3Data {
-    double pair[2];
-    float v[4];
-};
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(const CVector3& o) { d.pair[0] = o.d.pair[0]; d.pair[1] = o.d.pair[1]; }
-    CVector3(float x, float y, float z) {
-        d.v[0] = x;
-        d.v[1] = y;
-        d.v[2] = z;
-    }
-    CVector3 operator=(const CVector3& other) {
-        d = other.d;
-        return *this;
-    }
 
-    CVector3Data d;
-} __attribute__((aligned(8)));
+#include "game/CVector3.h"
+
 
 class CLine3 {
 public:
@@ -67,11 +50,11 @@ public:
         return *this;
     }
     void SetSE(CVector3 start, CVector3 end) {
-        m_start.d = start.d;
-        m_end.d = end.d;
-        m_dir.d.v[0] = m_end.d.v[0] - m_start.d.v[0];
-        m_dir.d.v[1] = m_end.d.v[1] - m_start.d.v[1];
-        m_dir.d.v[2] = m_end.d.v[2] - m_start.d.v[2];
+        *(CVector3Data*)&m_start = *(const CVector3Data*)&start;
+        *(CVector3Data*)&m_end = *(const CVector3Data*)&end;
+        m_dir.x = m_end.x - m_start.x;
+        m_dir.y = m_end.y - m_start.y;
+        m_dir.z = m_end.z - m_start.z;
         m_flag38 = 0;
         m_flag39 = 0;
     }
@@ -148,10 +131,8 @@ extern InputManagerView g_inputMgr;
 extern int RESPAWN_FIRE_DELAY;
 void RestartPlayer(int);
 
-class ISceneNode {
-public:
-    enum EVolumeType {};
-};
+#include "game/ISceneNode.h"
+
 
 /* inferred: three floats set together */
 struct Float3 {
@@ -168,7 +149,6 @@ struct Float3 {
 
 class IMovingSceneNode;
 class CBullet;
-enum EClsnId {};
 enum EObjectClass {};
 enum ERenderPriority {};
 
