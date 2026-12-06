@@ -3048,3 +3048,4 @@ Caveats told to the user: 100% may be unreachable (declined forms, unreproducibl
 - 2026-12-06 [port hA5] shared headers: cdbgeom_volbox_ctor, cdbobject_intersect, cdbobject_trigroups onto CVector3.h (float[3] record ctor; CDBVector via reference cast); bsbifunc_dump/_mpprompt onto CMatrix.h, _mpprompt onto ISceneNode.h. Image identical.
 - 2026-12-06 [port dB3] lfc per-type records 9/10/19/21 in LevelFileContents.h; AnimObjFactory, staticobjfactory, thrown_obj, player_respawn onto them; image identical
 - 2026-12-06 [port hB2] SClsnContact surface readers (decal_reset, thrown_obj, impact_dtor) moved with Q5 casts.
+- 2026-12-06 [port hA5] shared headers: player_transform onto CPlayerObject.h (IVolume::TransformedCopy for its placeholder slot). Image identical.

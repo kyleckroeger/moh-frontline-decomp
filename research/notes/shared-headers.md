@@ -1471,3 +1471,18 @@ Soldier_object_bone's "GetEmitterTable" is CAnimated's m_skeleton at CSoldierObj
 CAnimMorph; CCollision's animated_volume (an inline AddContact(const SClsnContact&, int) once CCollision.h can include
 SClsnContact.h); the try_header offset rename reaching other classes' members of the same name (hand-fixed in
 scene_fast, fiber, anim_obj, world_object): a type-aware rename would save those hand fixes.
+
+### player_transform onto CPlayerObject.h (2026-12-06, hA5)
+
+Its placeholder volume view (`unknown010(void*, const CMatrix&)` at +0x10) is IVolume's TransformedCopy: the unit now
+calls `m_worldVolume3->TransformedCopy(*m_localVolume3, m_tm)` on IVolume.h (same code) and the dead view is gone.
+**1 moved.** Still not on CPlayerObject.h, by cause: m_collisions untyped (player_constrain, player_health:
+DwiContainers.h in CPlayerObject.h breaks only pumhandler, whose own dwi::list push_back body differs from the
+header's); m_localCapsule untyped (player_respawn, player_updateai: CVolCapsule.h/IVolume.h in CPlayerObject.h would
+break the users that keep their own IVolume/CVolBox views: hierobject, objcreate_collvol, objcreate_german,
+objcreate_volumes, player_bounds, explosion_obstruct, player_beginupdate's CLine3); the original's weak copy of an
+ISceneNode inline where the header routes the call to CPlayerObject's override (bsbifunc_death, explosion_dtor,
+player_bullet, player_weapon_object_init, bsbifunc_level); CurrentWeapon (player_weapon, player_draw: needs
+CPlayerWeaponObject complete; a two-header inline is drafted in scratch/port1/hA5/park/); own CVector3/ISceneNode
+views that lose at code level (Moh2, impact_dtor, player_begincrouch, player_commit, player_ctor, player_vec_sub,
+scene_*, sound); attachobject (code differs once its flag setters write m_noExplosionPush/m_flag396_01).

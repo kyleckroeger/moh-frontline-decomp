@@ -827,7 +827,7 @@
     "src/game/player_sqrtf.cpp": "5244f4cca0d1bb5192bf073eefed7032fa74e4bfea45bcc7fe546afa0e6a368d",
     "src/game/player_switchweapon.cpp": "ba7833c462e14b4d26d477b243148984e8f6d41d976b8bad4186ef4ba935840a",
     "src/game/player_tm.cpp": "3cc054c675d256c0ca0eeb72719ba161cc599f27e6fb62211ef559c02f58534b",
-    "src/game/player_transform.cpp": "201fc76ee6180c535a9029b80c79eac5808dfa41d41e6954ec1d66c6e578c7ee",
+    "src/game/player_transform.cpp": "a21461a40b95675cd6a3ac47503d5a5cd0bb2d7041a66f0a21bdb773e4bf3e2c",
     "src/game/player_updateai.cpp": "162c88b889f5d73940c173a8e6aca4372879970820ac803b19089a5a72c2b8cd",
     "src/game/player_vec_add.cpp": "ce56941a1cb5ff6262f839238d95d29f1854cf7513c379df83318227c1fa9003",
     "src/game/player_vec_sub.cpp": "77d270814ba0e647ac4c4635f78eb59e7ff5f1a12441f9915359693ae6aaabbb",
@@ -2191,7 +2191,7 @@
     "config/GMFE69/player_sqrtf.json": "3ea25709db5c39b42d7f13c7a3caa1fce1598a04dd02b77b76524ad8d9865bb9",
     "config/GMFE69/player_switchweapon.json": "02d0e86ee2214e88c3d0db2ebc3ace9c3e7ce0baba4b00d46d8035a6c64af87a",
     "config/GMFE69/player_tm.json": "dcd1fc852094f32a3ab3fcbf117c8864052227a88847156494a351d1a087bfc5",
-    "config/GMFE69/player_transform.json": "4f4b2c1644a393836da3fb6688add2b1101dd7e859ce834ac434c9ad9571c7bc",
+    "config/GMFE69/player_transform.json": "9344a674ed531d6b26f77bfc1f0a2b2d82e84ca709e0190ad9e3e9c523e6a5c7",
     "config/GMFE69/player_updateai.json": "8bef2ebc6bf4b5c6810a44df22201fd146cb59691c0ecc9569f2c62835ed1414",
     "config/GMFE69/player_vec_add.json": "edf9bb0b85c2da782b3b3380df4474d7c5b49cf886378abd7ab4a2a21689dd8c",
     "config/GMFE69/player_vec_sub.json": "5c8f293bc23feb35e7bf2d3ec15e78a1405fb9f0397e539eccf2ca419a86908c",
@@ -22804,10 +22804,10 @@
         "-fp_contract",
         "on"
       ],
-      "strip_unused": false,
+      "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "f9ae22b2c4d839cbd05d70773a9517686794408224ac2c93fc008a769c7f744d",
-      "linked_sha256": "adee3bea5a24d946f17187a71cda8419a632f68e4d68f9917a2eabbe9d0390e3"
+      "object_sha256": "97529685f92f228155b10c7b4c88a83fff96b74bf3ae191abdbedd6ea9e94b57",
+      "linked_sha256": "90e54b8af3e565d85c0139822e18ac26cce229e0a97c83fcfd3f0f4f6cab4b86"
     },
     {
       "id": "static_obj_setpos",

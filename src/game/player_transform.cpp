@@ -17,21 +17,13 @@
 #include "game/CMatrix.h"
 
 
-enum EClsnId {};
+#include "game/CPlayerObject.h"
+#include "game/IVolume.h"
 
 class CDrawContext {
 public:
     unsigned char unknown000[256];
     int m_value100;
-};
-
-// The object at +260 is called through the virtual at +16 of its table; the
-// earlier slots are placeholders named by offset.
-class CPlayerDrawView {
-public:
-    virtual void unknown008();
-    virtual void unknown00c();
-    virtual void unknown010(void*, const CMatrix&);
 };
 
 class CSoldierObject {
@@ -43,55 +35,7 @@ class CPlayerWeaponObject;
 
 extern bool g_bInMultiplayerMode;
 
-class CPlayerObject {
-public:
-    void Transform(const CMatrix&);
-    void PreTransform(const CMatrix&);
-    void Halt();
-    void Reset();
-    EClsnId GetCollisionId() const;
-    bool IsDrawEnabled() const;
-    bool IsVisible(CDrawContext&) const;
 
-
-    unsigned char unknown00[128];
-    CMatrix m_tm;
-    CMatrix m_cameraTM;
-    void* m_drawData;
-    CPlayerDrawView* m_drawView;
-    unsigned char unknown108[336];
-    CVector3 m_velocity;
-    CVector3 m_vector268;
-    unsigned char unknown278[16];
-    CVector3 m_position;
-    float m_value298;
-    float m_yaw;
-    float m_pitch;
-    float m_value2a4;
-    unsigned char unknown2a8[232];
-    float m_value390;
-    unsigned char unknown394a : 1;
-    unsigned char m_flag394a : 1;
-    unsigned char m_flag394b : 1;
-    unsigned char unknown394b : 5;
-    unsigned char unknown395[35];
-    float m_value3b8;
-    unsigned char unknown3bc[164];
-    CPlayerWeaponObject* m_weapons[45];
-    int m_soldierWeapons[45];
-    unsigned char unknown5c8[12];
-    int m_value5d4;
-    int m_value5d8;
-    int m_value5dc;
-    unsigned char unknown5e0[236];
-    EClsnId m_collisionId;
-    unsigned char unknown6d0[112];
-    CVector3 m_vector740;
-    unsigned char unknown750[12];
-    float m_value75c;
-    unsigned char unknown760[104];
-    CSoldierObject* m_soldier;
-};
 
 void CPlayerObject::Transform(const CMatrix& matrix) {
     m_tm.Multiply(m_tm, matrix);
@@ -102,36 +46,36 @@ void CPlayerObject::PreTransform(const CMatrix& matrix) {
 }
 
 void CPlayerObject::Halt() {
-    m_vector268.Zero();
+    m_localVelocity.Zero();
     m_velocity.Zero();
-    m_value2a4 = 0.0f;
+    m_heightSpeed = 0.0f;
 }
 
 void CPlayerObject::Reset() {
     m_tm.Ident();
     m_cameraTM.Ident();
-    m_vector268.Zero();
+    m_localVelocity.Zero();
     m_velocity.Zero();
     m_position.Zero();
     m_yaw = 0.0f;
     m_pitch = 0.0f;
-    m_flag394a = 0;
-    m_flag394b = 0;
-    m_value3b8 = 0.0f;
+    m_onFloor = 0;
+    m_onGround = 0;
+    m_deathTime = 0.0f;
     m_value390 = 0.0f;
-    m_value75c = 1.0f;
-    m_value298 = 1.1f;
-    m_value2a4 = 0.0f;
-    m_vector740.Zero();
+    m_fallScale = 1.0f;
+    m_crouchHeight = 1.1f;
+    m_heightSpeed = 0.0f;
+    m_scriptPosition.Zero();
     for (int i = 0; i < 45; i++) {
         m_weapons[i] = 0;
         m_soldierWeapons[i] = -1;
         if (g_bInMultiplayerMode && m_soldier)
             m_soldier->RemoveWeapons();
     }
-    m_value5d4 = 0;
-    m_value5d8 = 0;
-    m_value5dc = 0;
+    m_mgWeaponA = 0;
+    m_mgWeaponB = 0;
+    m_lastWeapon = 0;
 }
 
 EClsnId CPlayerObject::GetCollisionId() const {
@@ -143,8 +87,8 @@ bool CPlayerObject::IsDrawEnabled() const {
 }
 
 bool CPlayerObject::IsVisible(CDrawContext& context) const {
-    if (m_drawData)
-        m_drawView->unknown010(m_drawData, m_tm);
+    if (m_localVolume3)
+        m_worldVolume3->TransformedCopy(*m_localVolume3, m_tm);
     context.m_value100 = 63;
     return true;
 }

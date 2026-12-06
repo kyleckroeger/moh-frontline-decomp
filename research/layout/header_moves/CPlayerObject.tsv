@@ -28,7 +28,7 @@ player_ctor	scratch/try/player_ctor/src/player_ctor.cpp	no_compile	### mwcceppc.
 player_draw	scratch/try/player_draw/src/player_draw.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\player_draw.cpp # -------------------------------
 player_dtor	scratch/try/player_dtor/src/player_dtor.cpp	lost	Unexpected compiler function set
 player_fastvec	scratch/try/player_fastvec/src/player_fastvec.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_fastvec.cpp # ---------------------------------- #      33: template class dwi::fast_vec<CPlayerObject::CClsnInfo>;
-player_health	scratch/try/player_health/src/player_health.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_health.cpp # --------------------------------- #     220: for (contact = collision.m_collisions; contact; contact = contact->m_next) {
+player_health	scratch/try/player_health/src/player_health.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_health.cpp # --------------------------------- #     214: for (contact = collision.m_collisions; contact; contact = contact->m_next) {
 player_init	scratch/try/player_init/src/player_init.cpp	kept	
 player_mmg	scratch/try/player_mmg/src/player_mmg.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_mmg.cpp # ------------------------------ #     311: MeshView* mesh = m_weaponNode->m_mesh;
 player_respawn	scratch/try/player_respawn/src/player_respawn.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_respawn.cpp # ---------------------------------- #     272: m_value1bc = 0.4f;
