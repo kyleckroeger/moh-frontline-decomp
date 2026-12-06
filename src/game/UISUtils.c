@@ -43,6 +43,8 @@ char* strncpy(char*, const char*, unsigned long);
 }
 
 /* inferred: a counted string (the length at +4, the text at +8) */
+#include "game/GamePtr32.h"
+
 struct UISString_t {
     unsigned long field00;
     unsigned long length;
@@ -85,7 +87,7 @@ struct UISControlInfo_t {
 struct UISEventEntry_t {
     unsigned short flags;
     unsigned short id;
-    void* pc;
+    GAME_PTR32(unsigned char) pc;
 };
 
 struct UISMapAction_t {
@@ -94,30 +96,30 @@ struct UISMapAction_t {
 };
 
 struct UISMap_t {
-    unsigned long* condition;
+    GAME_PTR32(unsigned long) condition;
     unsigned long count;
-    UISMapAction_t* actions;
+    GAME_PTR32(UISMapAction_t) actions;
 };
 
 /* a screen's control: its maps (the sibling search's view) and its events */
 struct UISControl_t {
-    UISControlInfo_t* control;
+    GAME_PTR32(UISControlInfo_t) control;
     unsigned long count;
-    UISMap_t** maps;
+    GAME_PTR32(GAME_PTR32(UISMap_t)) maps;
     unsigned long eventCount;
-    UISEventEntry_t* events;
+    GAME_PTR32(UISEventEntry_t) events;
 };
 typedef UISControl_t UISControlEntry_t;
 
 struct UISScrData_t {
     unsigned long controlCount;
-    UISControl_t* controls;
+    GAME_PTR32(UISControl_t) controls;
 };
 
 /* the sibling search's view of the same list */
 struct UISControlList_t {
     unsigned long count;
-    UISControlEntry_t* entries;
+    GAME_PTR32(UISControlEntry_t) entries;
 };
 
 struct UISScreen_t {
@@ -488,7 +490,7 @@ static void _ParseHints(UISInfo_t* info, UISScreen_t* screen, UISStackInfo_t* st
     for (unsigned long i = 0; i < control->eventCount; i++) {
         UISEventEntry_t* entry = &control->events[i];
         if (entry->id == 0xffff)
-            _ParseHints(info, screen, stack, (unsigned long)entry->pc, hint, value, params);
+            _ParseHints(info, screen, stack, (unsigned long)GAME_ADDR32(entry->pc), hint, value, params);
     }
     void* pc = _UISFindHintPC(control, hint);
     if (pc)

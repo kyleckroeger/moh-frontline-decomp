@@ -19,7 +19,7 @@ Ranked by units.
 | --- | --- | --- | --- | --- | --- | --- |
 | level contents (levelfile.lfc) | toilet.cpp TLT_LoadLevelContentsFile | header, entry (LevelFileContentsStruct_), pair; per-type records | 25 / 25 | **game/LevelFileContents.h (done)** | header.entries, entry.data, pair value of types 0/4 (names); record views' name fields | LE, swapped |
 | static mesh | staticmesh_init.cpp, staticmesh.cpp | StaticMesh, mesh nodes | 28 / 5 | **game/StaticMeshFile.h (done, materials excepted)** | 17 offsetPtr fields (staticmesh_init) | BE, raw |
-| UIStudio screens | IStudioFuncs.cpp, UIStudio.c | screen/group records | 20 / 8 | no | 17 in UIStudio.c (hazards) | BE, raw |
+| UIStudio screens | IStudioFuncs.cpp, UIStudio.c | screen data, controls, maps, events, objects | 20 / 3 | no; **GAME_PTR32 in place (done)** | 17 in UIStudio.c (PatchScrData) | BE, raw |
 | AEMS sound banks | sound.cpp, saems*.c, snddrv.c | bank, module headers | 19 / 5 | no | `(int)bank->modules + (int)bank` (21 in snddrv.c) | BE, raw (EA) |
 | weapon parameters | weaponfactory.cpp | weapon property records | 18 / 14 | no | none found | LE, swapped (27 ChangeEndian) |
 | shape files (decal, skybox, particles) | texture_load.cpp, decal, skybox | ShapeFile | 17 / 4 | no | ? | BE, raw |
@@ -289,6 +289,36 @@ links stay in dmesh.cpp.
   animated (its `CDMeshMaterialView` is now its partial `CPartBin` view: a cast at each use
   changed the `[index]` store's addressing, `stwx` instead of `add`+`stw`, so the view takes the
   real record name instead). All six VERIFIED; PC errors 0 in the five users.
+
+### UIStudio screen data (UISScrData_t), 2026-12-06 [port dA2]
+
+Converted in place, no shared header yet. The screen file (ResLoadScreen, IStudioFuncs.cpp) is
+relocated by PatchScrData (UIStudio.c) when its control table offset is below the file's own
+address: the controls, each control's state record, sub-control (map) table, each sub-control
+and its event refs and their code addresses, the event links, the map table and the
+records it points at, the fixup list (each fixup turns a map index in the file into that map's
+address) and the objects. Three files declare these records: UIStudio.c (all of them, with the
+pre-relocation views `UISControlEntryView`, `UISSubControlView`, `UISEventRefView`,
+`UISEventLinkView`, `UISMapView`, `UISObjectView`), UISUtils.c (`UISControl_t`, `UISMap_t`,
+`UISEventEntry_t`, `UISScrData_t`, `UISControlList_t`) and UISStack.c (`UISScrData_t`: the map
+table as `char*`).
+
+- Every stored pointer in those records is `GAME_PTR32` (the event code address `pc` is
+  `GAME_PTR32(unsigned char)`: script byte code, and `Ptr32<void>` doesn't compile, question 8).
+  Code-address fields that the views already hold as `unsigned long` stay so (32 bits).
+- PatchScrData: `(T*)((unsigned long)data + (unsigned long)field)` is
+  `GAME_FROM_ADDR32(T, (unsigned long)GAME_ADDR32(data) + (unsigned long)GAME_ADDR32(field))`,
+  the "already relocated?" test compares `(unsigned long)GAME_ADDR32(...)` (unsigned, as the
+  original's `cmplw`), the fixups store `GAME_ADDR32(&data->maps[i])`. Casts from one view to
+  another go through the field's own type (`(UISControlColorView*)(UISControlInfo_t*)...`) or
+  use the union's other member (`data->entries`). include/ added to the three units.
+- All three VERIFIED; PC errors 0 before and after (the old `(unsigned long)` casts compile on
+  the PC but truncate or widen silently; that is what the hazard scan listed).
+- Not converted: runtime records that hold pointers into the screen data (UISScreen_t,
+  UISRateFnc_t's `pc`, UISInfo_t) and the interpreter's 4-byte stack slots (UISStack.c
+  `UISParam_t`: pointers in a 32-bit slot; a runtime hazard, not a file format). A shared
+  header (include/game/UISScreen.h) would merge the three files' views: UIStudio's
+  `UISMapAction_t` {type, state, data} and UISUtils' {type, control} agree on the layout.
 
 ## What blocks the other formats (found while measuring)
 

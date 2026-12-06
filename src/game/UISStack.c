@@ -8,11 +8,12 @@
 // the original code layout order. Case 0x6a is a no-op (an int-to-pointer
 // conversion of the top slot).
 #include <string.h>
+#include "game/GamePtr32.h"
 
 struct UISScrData_t {
     char field0[8];
     unsigned long count;
-    char* table;
+    GAME_PTR32(char) table;
 };
 
 struct UISString_t {

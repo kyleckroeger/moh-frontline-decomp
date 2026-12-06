@@ -67,3 +67,5 @@ fields there, then convert its loader and its users.
   and four readers (proxtrig_leafs/messages/point, AIFilter_astar).
 - dynamic mesh (2026-12-06, port dA2): include/game/CDMesh.h (header offsets GAME_PTR32), CDMesh::Init
   and five users (CPartBin records not converted: runtime class built over the file).
+- UIStudio screen data (2026-12-06, port dA2): UIStudio.c's PatchScrData and the record views in
+  UIStudio.c, UISUtils.c, UISStack.c (GAME_PTR32 in place; no shared header yet).

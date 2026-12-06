@@ -10,6 +10,8 @@
 // the functions read one slot in two ways, the views keep both names in an
 // anonymous union. The loading path (UISInternalLoadScreen, _UISInternalLoad
 // and UISLoadScreen) returns int: none of the three extends the result.
+#include "game/GamePtr32.h"
+
 extern "C" {
 void* memset(void*, int, unsigned long);
 void* memmove(void*, const void*, unsigned long);
@@ -68,7 +70,7 @@ struct UISControlColorView {
 struct UISEventEntry_t {
     unsigned short flags;
     unsigned short id;
-    void* pc;
+    GAME_PTR32(unsigned char) pc;
 };
 
 struct UISEventRefView {
@@ -80,7 +82,7 @@ struct UISEventRefView {
 struct UISSubControlView {
     unsigned long control;
     unsigned long eventCount;
-    UISEventRefView* events;
+    GAME_PTR32(UISEventRefView) events;
 };
 
 struct UISEventLinkView {
@@ -98,24 +100,24 @@ struct UISMapAction_t {
 };
 
 struct UISMap_t {
-    unsigned long* condition;
+    GAME_PTR32(unsigned long) condition;
     unsigned long count;
-    UISMapAction_t* actions;
+    GAME_PTR32(UISMapAction_t) actions;
 };
 
 /* a screen control: its state, its maps (or sub-control tables) and its
    events */
 struct UISControl_t {
-    UISControlInfo_t* control;
+    GAME_PTR32(UISControlInfo_t) control;
     unsigned long count;
     union {
-        UISMap_t** maps;
-        UISSubControlView** subs;
+        GAME_PTR32(GAME_PTR32(UISMap_t)) maps;
+        GAME_PTR32(GAME_PTR32(UISSubControlView)) subs;
     };
     unsigned long eventCount;
     union {
-        UISEventEntry_t* events;
-        UISEventLinkView* links;
+        GAME_PTR32(UISEventEntry_t) events;
+        GAME_PTR32(UISEventLinkView) links;
     };
 };
 typedef UISControl_t UISControlEntry_t;
@@ -124,9 +126,9 @@ typedef UISControl_t UISControlEntry_t;
 struct UISControlEntryView {
     unsigned long control;
     unsigned long subCount;
-    UISSubControlView** subs;
+    GAME_PTR32(GAME_PTR32(UISSubControlView)) subs;
     unsigned long eventCount;
-    UISEventLinkView* events;
+    GAME_PTR32(UISEventLinkView) events;
 };
 
 struct UISMapView {
@@ -150,24 +152,24 @@ struct UISObjectIndexView {
 struct UISScrData_t {
     unsigned long controlCount;
     union {
-        UISControlEntryView* controls;
-        UISControl_t* entries;
+        GAME_PTR32(UISControlEntryView) controls;
+        GAME_PTR32(UISControl_t) entries;
     };
     unsigned long mapCount;
-    UISMapView* maps;
+    GAME_PTR32(UISMapView) maps;
     unsigned long fixupCount;
-    unsigned long* fixups;
+    GAME_PTR32(unsigned long) fixups;
     unsigned long objectCount;
-    UISObjectView* objects;
+    GAME_PTR32(UISObjectView) objects;
 };
 
 /* the visibility and initialiser parsers' view of the screen data */
 struct UISControlList_t {
     unsigned long count;
-    UISControlEntry_t* entries;
+    GAME_PTR32(UISControlEntry_t) entries;
     char field08[16];
     unsigned long initCount;
-    UISMapAction_t* inits;
+    GAME_PTR32(UISMapAction_t) inits;
 };
 
 /* a loaded screen (12 bytes): its group and id, the group and id of the
@@ -562,8 +564,8 @@ static void _ParseVisibility(UISInfo_t* info, UISScreen_t* screen, unsigned long
 // levels deep). The callback's parameter type is inferred from the calls.
 static void _ParseTransforms(UISInfo_t* info, UISTransformAction action, UISScreen_t* screen, unsigned long index) {
     if (screen->data) {
-        UISControl_t* control = &((UISControl_t*)screen->data->controls)[index];
-        info->draw(action, ((UISControlColorView*)control->control)->rect);
+        UISControl_t* control = &((UISControl_t*)screen->data->entries)[index];
+        info->draw(action, ((UISControlColorView*)(UISControlInfo_t*)control->control)->rect);
         for (unsigned long j = 0; j < control->count; j++) {
             UISSubControlView* sub = control->subs[j];
             if (*(unsigned long*)sub->control) {
@@ -586,9 +588,9 @@ static void _ParseObjects(UISInfo_t* info, UISScreen_t* screen, unsigned long in
     float multiply[4] = {1.0f, 1.0f, 1.0f, 1.0f};
     float add[4] = {0.0f, 0.0f, 0.0f, 0.0f};
     if (screen->data) {
-        control = &((UISControl_t*)screen->data->controls)[index];
+        control = &((UISControl_t*)screen->data->entries)[index];
         for (k = 0; k < screen->data->objectCount; k++) {
-            UISObjectIndexView* object = &((UISObjectIndexView*)screen->data->objects)[k];
+            UISObjectIndexView* object = &((UISObjectIndexView*)(UISObjectView*)screen->data->objects)[k];
             if (object->plugin < info->count38) {
                 UISPluginFnc_t fnc = ((UISPluginFnc_t*)info->table3C)[object->plugin];
                 if (fnc)
@@ -606,12 +608,12 @@ static void _ParseObjects(UISInfo_t* info, UISScreen_t* screen, unsigned long in
             add[1] = current[1];
             add[2] = current[2];
             add[3] = current[3];
-            color = (UISControlColorView*)control->control;
-            UISSetColorMultipler(multiply[0] * ((UISControlColorView*)control->control)->multiply[0],
-                                 multiply[1] * ((UISControlColorView*)control->control)->multiply[1],
+            color = (UISControlColorView*)(UISControlInfo_t*)control->control;
+            UISSetColorMultipler(multiply[0] * ((UISControlColorView*)(UISControlInfo_t*)control->control)->multiply[0],
+                                 multiply[1] * ((UISControlColorView*)(UISControlInfo_t*)control->control)->multiply[1],
                                  multiply[2] * color->multiply[2], multiply[3] * color->multiply[3]);
             UISSetColorAdditive(add[0] + color->add[0], add[1] + color->add[1], add[2] + color->add[2], add[3] + color->add[3]);
-            info->draw((UISTransformAction)1, ((UISControlColorView*)control->control)->rect);
+            info->draw((UISTransformAction)1, ((UISControlColorView*)(UISControlInfo_t*)control->control)->rect);
             for (j = 0; j < control->count; j++) {
                 sub = control->subs[j];
                 if (*(unsigned long*)sub->control) {
@@ -629,7 +631,7 @@ static void _ParseObjects(UISInfo_t* info, UISScreen_t* screen, unsigned long in
             }
             UISSetColorMultipler(multiply[0], multiply[1], multiply[2], multiply[3]);
             UISSetColorAdditive(add[0], add[1], add[2], add[3]);
-            info->draw((UISTransformAction)2, ((UISControlColorView*)control->control)->rect);
+            info->draw((UISTransformAction)2, ((UISControlColorView*)(UISControlInfo_t*)control->control)->rect);
         }
     }
 }
@@ -642,7 +644,7 @@ static int _ParseMaps(UISInfo_t* info, UISScreen_t* screen, UISStackInfo_t* stac
     UISScrData_t* data = screen->data;
     if (!data || index >= data->controlCount)
         return 0;
-    control = &((UISControl_t*)data->controls)[index];
+    control = &((UISControl_t*)data->entries)[index];
     if (!control->control->enable || !control->control->field60) {
         if (!(event + 10 <= 2 || event + 5 <= 3 || event == (unsigned long)-11))
             goto done;
@@ -666,7 +668,7 @@ static int _ParseMaps(UISInfo_t* info, UISScreen_t* screen, UISStackInfo_t* stac
     {
         void* pc = UISFindEventPC(control, event);
         if (event == (unsigned long)-6 || event == (unsigned long)-7) {
-            if ((unsigned long)control->control != params[2].value)
+            if ((unsigned long)GAME_ADDR32(control->control) != params[2].value)
                 pc = 0;
         }
         if (pc)
@@ -747,53 +749,53 @@ static void _ParseRateFncs(UISInfo_t* info, unsigned long elapsed) {
 }
 
 int PatchScrData(UISScrData_t* data) {
-    if ((unsigned long)data->controls < (unsigned long)data) {
-        data->controls = (UISControlEntryView*)((unsigned long)data + (unsigned long)data->controls);
+    if ((unsigned long)GAME_ADDR32(data->controls) < (unsigned long)GAME_ADDR32(data)) {
+        data->controls = GAME_FROM_ADDR32(UISControlEntryView, (unsigned long)GAME_ADDR32(data) + (unsigned long)GAME_ADDR32(data->controls));
         for (unsigned long i = 0; i < data->controlCount; i++) {
             UISControlEntryView* entry = &data->controls[i];
-            entry->control = (unsigned long)data + entry->control;
-            entry->subs = (UISSubControlView**)((unsigned long)data + (unsigned long)entry->subs);
+            entry->control = (unsigned long)GAME_ADDR32(data) + entry->control;
+            entry->subs = GAME_FROM_ADDR32(GAME_PTR32(UISSubControlView), (unsigned long)GAME_ADDR32(data) + (unsigned long)GAME_ADDR32(entry->subs));
             unsigned long n = entry->subCount;
             while (n-- != 0) {
-                entry->subs[n] = (UISSubControlView*)((unsigned long)data + (unsigned long)entry->subs[n]);
+                entry->subs[n] = GAME_FROM_ADDR32(UISSubControlView, (unsigned long)GAME_ADDR32(data) + (unsigned long)GAME_ADDR32(entry->subs[n]));
                 UISSubControlView* sub = entry->subs[n];
-                sub->control = (unsigned long)data + sub->control;
-                sub->events = (UISEventRefView*)((unsigned long)data + (unsigned long)sub->events);
+                sub->control = (unsigned long)GAME_ADDR32(data) + sub->control;
+                sub->events = GAME_FROM_ADDR32(UISEventRefView, (unsigned long)GAME_ADDR32(data) + (unsigned long)GAME_ADDR32(sub->events));
                 unsigned long m = sub->eventCount;
                 while (m-- != 0) {
                     UISEventRefView* event = &sub->events[m];
                     if (event->id != 0xffff) {
                         event->state = 0;
-                        event->pc = (unsigned long)data + event->pc;
+                        event->pc = (unsigned long)GAME_ADDR32(data) + event->pc;
                     }
                 }
             }
-            entry->events = (UISEventLinkView*)((unsigned long)data + (unsigned long)entry->events);
+            entry->events = GAME_FROM_ADDR32(UISEventLinkView, (unsigned long)GAME_ADDR32(data) + (unsigned long)GAME_ADDR32(entry->events));
             unsigned long k = entry->eventCount;
             while (k-- != 0) {
                 UISEventLinkView* link = &entry->events[k];
                 if (link->id != 0xffff)
-                    link->pc = (unsigned long)data + link->pc;
+                    link->pc = (unsigned long)GAME_ADDR32(data) + link->pc;
             }
         }
-        data->maps = (UISMapView*)((unsigned long)data + (unsigned long)data->maps);
+        data->maps = GAME_FROM_ADDR32(UISMapView, (unsigned long)GAME_ADDR32(data) + (unsigned long)GAME_ADDR32(data->maps));
         unsigned long n = data->mapCount;
         while (n-- != 0)
-            data->maps[n].data = (unsigned long)data + data->maps[n].data;
-        data->fixups = (unsigned long*)((char*)data + (unsigned long)data->fixups);
+            data->maps[n].data = (unsigned long)GAME_ADDR32(data) + data->maps[n].data;
+        data->fixups = GAME_FROM_ADDR32(unsigned long, GAME_ADDR32(data) + (unsigned long)GAME_ADDR32(data->fixups));
         unsigned long f = data->fixupCount;
         while (f-- != 0) {
             unsigned long* field = (unsigned long*)((char*)data + data->fixups[f]);
             if (*field < data->mapCount)
-                *field = (unsigned long)&data->maps[*field];
+                *field = (unsigned long)GAME_ADDR32(&data->maps[*field]);
             else
                 *field = 0;
         }
-        data->objects = (UISObjectView*)((unsigned long)data + (unsigned long)data->objects);
+        data->objects = GAME_FROM_ADDR32(UISObjectView, (unsigned long)GAME_ADDR32(data) + (unsigned long)GAME_ADDR32(data->objects));
         n = data->objectCount;
         while (n-- != 0) {
             if (data->objects[n].data)
-                data->objects[n].data = (unsigned long)data + data->objects[n].data;
+                data->objects[n].data = (unsigned long)GAME_ADDR32(data) + data->objects[n].data;
         }
         return 1;
     }
