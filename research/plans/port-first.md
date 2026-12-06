@@ -70,3 +70,18 @@ research/layout/classes.tsv, conflicts.tsv) before try_header, and land the rege
 identical; (b) CSprite.h may get the inline placement `operator new` that AnimObjFactory/player_respawn declare
 (inline, so no symbol; same as the DWI operator new already in a header) if every user stays byte-exact; (c) header
 agents land in small batches (hA's seven-commit apply conflicted with dA/uA landings).
+
+Rulings (maintainer, 2026-12-06):
+1. (Q1, row 28 `#define getnode`) Accepted. One body shared by all users = same as a static inline in C; not the
+   declined per-fragment macro (which produced different fragments per call site).
+2. (Q2, rows 62/63 extra-param + `unsigned int b = c`) Accepted. `b` holds the carry-in independently while `c`
+   becomes the sum; `b` has algorithmic role, so this is not a "copy that only steers registers."
+3. (Q3, rows 59/27 broadcast-componentwise multiply + Sec/Kin inlines) Accepted. Both forms are already documented
+   as the confirmed IR mechanism in matching-rules.md. Sec/Kin are single-purpose inlines under the small-
+   value-returning-helpers ruling.
+4. (Q4, row 71 DrawNode dead initialiser `double f0, f1 = 0.0, f2`) Accepted. Emits no code and no pool constant
+   (byte-identical). The original's web ordering required some first-definition of f1; this is the simplest
+   plausible source form. Land research/drafts/DrawNode.800f2090.cpp at once.
+5. (Q5, hA pointer-cast-only units onto shared headers) Accepted, provided try_header.py confirms byte-identical
+   output (pointer-to-pointer casts between standard-layout types must compile away). Extends the 11-13 hdrdraft
+   precedent to landings.
