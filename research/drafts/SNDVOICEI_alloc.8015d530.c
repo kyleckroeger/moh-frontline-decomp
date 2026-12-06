@@ -6,6 +6,10 @@
 // releases a voice, taking the rest of its sample group into account, and
 // SNDVOICEI_get maps a handle to its voice index. sndgs's voice table (128-byte
 // records) is accessed through inferred offsets.
+// Matching notes (bC, 2026-12-05): the bubble sort has its own flag (`sorted`), the first pass and the
+// SNDstop loop their own counters (`n`, `k`), with list/k declared before result: list r30, k r29, result r28
+// and the first pass's out r9 as the original. Left: the two passes' volatile/callee colours
+// (scratch/loop9/bC/notes.md).
 extern "C" char sndgs[];
 extern "C" int SNDstop(int handle);
 
@@ -70,13 +74,16 @@ static inline int stealvoice(int first, int last, short* list, int reserved, int
 }
 
 int SNDVOICEI_alloc(int count, int priority, int* handle, int first, int last) {
-    int result = -9;
-    static int lasthandle = 0;
-    int i;
-    int j;
-    short* list;
-    int reserved = 0;
     short* out;
+    short* list;
+    int k;
+    int n;
+    int sorted;
+    int result = -9;
+    int i;
+    static int lasthandle = 0;
+    int j;
+    int reserved = 0;
 
     for (i = 0; i < count; i++)
         sndvoicereserved[i] = -1;
@@ -85,7 +92,7 @@ int SNDVOICEI_alloc(int count, int priority, int* handle, int first, int last) {
         lasthandle = 0;
     out = list = sndvoicereserved;
 
-    for (i = 0; i < count; i++) {
+    for (n = 0; n < count; n++) {
         SNDVOICE* v;
         int best;
         unsigned int besttime;
@@ -123,20 +130,20 @@ int SNDVOICEI_alloc(int count, int priority, int* handle, int first, int last) {
 
     if (reserved == count) {
         do {
-            result = 1;
+            sorted = 1;
             for (i = 0; i < count - 1; i++) {
                 if (list[i] > list[i + 1]) {
                     short t = list[i];
                     list[i] = list[i + 1];
                     list[i + 1] = t;
-                    result = 0;
+                    sorted = 0;
                 }
             }
-        } while (!result);
+        } while (!sorted);
 
         *handle = lasthandle | sndvoicereserved[0];
         result = sndvoicereserved[0];
-        for (i = 0; i < reserved; i++) {
+        for (k = 0; k < reserved; k++) {
             SNDVOICE* v = &VOICES[*list];
             int h = v->handle;
             if (v->active) {

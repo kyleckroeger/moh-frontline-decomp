@@ -145,8 +145,13 @@ public:
     void DrawNode(CPTNode&, unsigned long, dwi::fast_vec<CLight*>&);
 };
 
-/* inferred inline: whether the light's sphere reaches the node's box */
+/* inferred inline: whether the light's sphere reaches the node's box
+   (matching, bC 2026-12-05: the three dots as named locals before the fabs give the original's order and
+   colours; IsOutside's center copy written after r numbers its loads after the expression temps) */
 static inline bool Touches(CPTNode& node, CLight* light) {
+    float ax;
+    float ay;
+    float az;
     float radius;
     float dx;
     float dz;
@@ -161,9 +166,12 @@ static inline bool Touches(CPTNode& node, CLight* light) {
     p.x -= node.m_center.x;
     p.y -= node.m_center.y;
     p.z -= node.m_center.z;
-    dx = (float)fabs(node.m_axes[0][0] * p.x + node.m_axes[0][1] * p.y + node.m_axes[0][2] * p.z);
-    dz = (float)fabs(node.m_axes[2][0] * p.x + node.m_axes[2][1] * p.y + node.m_axes[2][2] * p.z);
-    dy = (float)fabs(node.m_axes[1][0] * p.x + node.m_axes[1][1] * p.y + node.m_axes[1][2] * p.z);
+    ax = node.m_axes[0][0] * p.x + node.m_axes[0][1] * p.y + node.m_axes[0][2] * p.z;
+    az = node.m_axes[2][0] * p.x + node.m_axes[2][1] * p.y + node.m_axes[2][2] * p.z;
+    ay = node.m_axes[1][0] * p.x + node.m_axes[1][1] * p.y + node.m_axes[1][2] * p.z;
+    dx = (float)fabs(ax);
+    dz = (float)fabs(az);
+    dy = (float)fabs(ay);
     e0 = node.m_axes[0][3];
     e1 = node.m_axes[1][3];
     e2 = node.m_axes[2][3];
@@ -236,10 +244,10 @@ static inline bool IsOutside(CPTNode& node, unsigned long planes, unsigned long&
                 nx = plane->n[0];
                 ny = plane->n[1];
                 nz = plane->n[2];
-                CVector3 center = node.m_center;
                 r = (float)fabs(node.m_axes[0][0] * nx + node.m_axes[0][1] * ny + node.m_axes[0][2] * nz) * e0 +
                           (float)fabs(node.m_axes[1][0] * nx + node.m_axes[1][1] * ny + node.m_axes[1][2] * nz) * e1 +
                           (float)fabs(node.m_axes[2][0] * nx + node.m_axes[2][1] * ny + node.m_axes[2][2] * nz) * e2;
+                CVector3 center = node.m_center;
                 d = nx * center.x + ny * center.y + nz * center.z - plane->d;
                 if (d > r)
                     return true;

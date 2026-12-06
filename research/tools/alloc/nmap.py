@@ -25,6 +25,9 @@ def dis(args):
         m=re.match(r'^\s*([0-9a-f]+):\t[0-9a-f ]+\t(\S+)\s*(.*)$',l)
         if m: ins.append((int(m.group(1),16),m.group(2),re.sub(r'-?\d+\(r(2|13)\)','0(0)',m.group(3).split('<')[0].strip())))
     lisr=set(); out=[]
+    # bC 2026-12-05: the original's SDA `addi rX,r13,d` is our relocated `li rX,0`; without this every SDA address
+    # node maps to "orig r0" and the verdict can be a spurious STUCK (SNDVOICEI_alloc's `list`).
+    ins=[(a,'li',x.split(',')[0]+',0') if op=='addi' and re.match(r'^r\d+,r(2|13),-?\d+$',x) else (a,op,x) for a,op,x in ins]
     for a,op,args in ins:   # fitB: normalise lis/addi/d(rLIS) halves of absolute addresses (ours carry relocations = 0)
         t=args.split(',')
         if op=='lis': args=t[0]+',0'; lisr.add(t[0]); out.append((a,op,args)); continue

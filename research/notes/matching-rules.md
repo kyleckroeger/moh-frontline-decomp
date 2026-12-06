@@ -562,3 +562,19 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   code-exact. It does not land until the policy question on dead initialisers is answered (research/plans/tierBC-agents.md).
   Declaring the locals apart from their statements (`double f0, f1, f2;` then the assignments) keeps the statement
   order for the schedule and lets the declaration order set the user-local numbers.
+- **Reused variables put later webs above every named local** (bC, SNDVOICEI_alloc 53 -> 44, 2026-12-05). One variable
+  reused as the bubble sort's flag and the return value, or one counter reused by several loops, splits into webs whose
+  later ones get '@' temp indices above all named locals (popped first). Separate variables (a `sorted` flag, a counter
+  per loop) give each a named, reverse-declaration index; declaring `list` and the SNDstop loop's `k` before `result`
+  gave the original's list r30 / k r29 / result r28.
+- **Write a long-lived load after the expression it spans** (bC, CCompartment::DrawNode 38 -> 34). WHY=1 showed the
+  center copy's second lfd (live across the whole |row|*e sum) must pop before every temp of the sum, i.e. be numbered
+  after them. `CVector3 center = node.m_center;` written after `r = ...` numbers its vregs late, and the pre-RA scheduler
+  still hoists both lfd's to the top, as in the original.
+- **Named dot locals before the fabs** (bC, DrawNode's Touches block 58 -> 38): `ax = dot0; az = dot2; ay = dot1;
+  dx = (float)fabs(ax); ...` gives the original's instruction order and almost every colour where
+  `dx = (float)fabs(dot0)` per line did not. Not where the three |dot| feed one sum (IsOutside: named dots raise FPR
+  pressure to f31).
+- **nmap.py SDA fix**: research/tools/alloc/nmap.py now maps the original's `addi rX,r13,d` to our relocated
+  `li rX,0`. Earlier nmap verdicts on functions whose locals hold an SDA address (e.g. a `short* list = sdaArray`)
+  may have been spurious STUCKs.
