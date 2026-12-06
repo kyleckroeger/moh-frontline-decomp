@@ -58,19 +58,7 @@ public:
     VECTOR3VIEW m_center;
 };
 
-/* Inferred: a node's basis (half extents in the fourth words) and centre. */
-struct CPTNode {
-    CVector3 right;
-    CVector3 forward;
-    CVector3 up;
-    CVector3 center;
-    CPTNode* m_children[2];
-    void* m_items20;
-    unsigned char unknown4c[14];
-    signed char m_visible : 1;
-    signed char m_bits : 7;
-
-};
+#include "game/CPTFile.h"
 
 class CCharacterShadow {
 public:
@@ -111,7 +99,7 @@ public:
 
 void CCompartment::DrawNodeShadows(CPTNode& node, CCharacterShadow& shadow) {
     if (node.m_visible && IntersectNode(node, &shadow)) {
-        if (node.m_items20)
+        if (node.m_chunks)
             g_pRenderList->Render(g_CptShadowBin, &node);
         if (node.m_children[0])
             DrawNodeShadows(*node.m_children[0], shadow);

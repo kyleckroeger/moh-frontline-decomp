@@ -70,15 +70,7 @@ struct CCptBinList {
     CCptBin* m_children;
 };
 
-/* inferred: the compartment header's two bin arrays */
-class CPTHeader {
-public:
-    unsigned char unknown00[8];
-    CCptBin* m_bins;
-    int m_binCount;
-    CCptBin* m_alphaBins;
-    int m_alphaBinCount;
-};
+#include "game/CPTFile.h"
 
 extern CCptBinList g_CptSimpleBin;
 extern CCptBinList g_CptSimpleAlphaBin;
@@ -122,10 +114,10 @@ public:
 
 CCompartment::~CCompartment() {
     if (data58) {
-        if (data58->m_bins)
-            UnlinkBins(g_CptSimpleBin, data58->m_bins, data58->m_binCount);
-        if (data58->m_alphaBins)
-            UnlinkBins(g_CptSimpleAlphaBin, data58->m_alphaBins, data58->m_alphaBinCount);
+        if (data58->m_simple)
+            UnlinkBins(g_CptSimpleBin, (CCptBin*)(CCPTMatBin*)data58->m_simple, data58->m_numSimple);
+        if (data58->m_alpha)
+            UnlinkBins(g_CptSimpleAlphaBin, (CCptBin*)(CCPTMatBin*)data58->m_alpha, data58->m_numAlpha);
         g_TextureSwapCache.m_rows[data50] = 1;
     }
 }

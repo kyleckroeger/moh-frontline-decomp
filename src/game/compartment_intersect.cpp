@@ -53,15 +53,7 @@ public:
     VECTOR3VIEW m_center;
 };
 
-/* Inferred: a node's basis (half extents in the fourth words) and centre. */
-struct CPTNode {
-    CVector3 right;
-    CVector3 forward;
-    CVector3 up;
-    CVector3 center;
-
-    float Extent(int axis) const { return ((const float*)this)[axis * 4 + 3]; }
-};
+#include "game/CPTFile.h"
 
 class CCharacterShadow {
 public:

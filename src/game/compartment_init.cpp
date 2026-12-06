@@ -130,62 +130,9 @@ inline void CCPTMatBin::Load(int base) {
 }
 
 struct gcVertex;
-struct CPTDisplayList {
-    unsigned short m_flags;
-    unsigned short m_count;
-    float* m_positions;
-    unsigned long* m_colors;
-    signed char* m_normals;
-    short* m_uvs;
-    unsigned char* m_commands;
-};
-struct CPTNode;
-struct CPTChunk {
-    CPTNode* m_node;
-    unsigned char unknown04[4];
-    CCPTMatBin* m_bin;
-    CPTDisplayList* m_list;
-    unsigned char unknown10[4];
-};
-struct CPTTexSwap {
-    CPTNode* m_node;
-    unsigned char unknown04[4];
-    CCPTMatBin* m_bin;
-    CPTDisplayList* m_list;
-    unsigned char unknown10[4];
-    CCPTMatBin* m_alternate[5]; // +0x14: count in the low bits of +0x2b
-    unsigned char m_field28;
-    unsigned char m_cached;     // +0x29
-    unsigned char m_field2a;
-    unsigned char m_unknown2b : 2; // +0x2b
-    unsigned char m_enabled : 1;
-    unsigned char m_unknown2b3 : 2;
-    unsigned char m_numAlternates : 3;
-};
-struct CPTNode {
-    unsigned char unknown00[0x40];
-    CPTNode* m_left;
-    CPTNode* m_right;
-    CPTChunk* m_chunks;
-    unsigned char unknown4c[4];
-    CPTTexSwap* m_swaps;
-    int m_numSwaps;
-    unsigned char unknown58[0x18];
-};
-struct CPTData {
-    unsigned char unknown00[8];
-    CCPTMatBin* m_simple;
-    int m_numSimple;
-    CCPTMatBin* m_alpha;
-    int m_numAlpha;
-    CPTChunk* m_chunks;
-    int m_numChunks;
-    CPTNode* m_nodes;
-    int m_numNodes;
-    CPTTexSwap** m_swaps;
-    int m_numSwaps;
-};
+#include "game/CPTFile.h"
 
+struct CPTNode;
 // Writes the vertex-array setup at the front of a chunk's display list. Each
 // command is a 6-byte load (0x08, register, value): array base then stride.
 static inline void WriteCP(char* p, char reg, unsigned long v) {
@@ -194,13 +141,13 @@ static inline void WriteCP(char* p, char reg, unsigned long v) {
     *(unsigned long*)(p + 2) = v;
 }
 static inline void WriteVCD(CPTDisplayList* list, char* p) {
-    WriteCP(p + 0, -96, (unsigned long)list->m_positions & 0x3fffffff);
+    WriteCP(p + 0, -96, GAME_ADDR32(list->m_positions) & 0x3fffffff);
     WriteCP(p + 6, -80, 12);
-    WriteCP(p + 12, -95, (unsigned long)list->m_normals & 0x3fffffff);
+    WriteCP(p + 12, -95, GAME_ADDR32(list->m_normals) & 0x3fffffff);
     WriteCP(p + 18, -79, 3);
-    WriteCP(p + 24, -94, (unsigned long)list->m_colors & 0x3fffffff);
+    WriteCP(p + 24, -94, GAME_ADDR32(list->m_colors) & 0x3fffffff);
     WriteCP(p + 30, -78, 4);
-    WriteCP(p + 36, -92, (unsigned long)list->m_uvs & 0x3fffffff);
+    WriteCP(p + 36, -92, GAME_ADDR32(list->m_uvs) & 0x3fffffff);
     WriteCP(p + 42, -76, 8);
 }
 static inline void FinishDL(CPTDisplayList* list, char* p, int stride) {
@@ -213,27 +160,27 @@ static inline void FinishDL(CPTDisplayList* list, char* p, int stride) {
 }
 // The texture-swap loop's copy of the writer (the original repeats the block).
 static inline void WriteSwapVCD(CPTDisplayList* list, char* p) {
-    WriteCP(p + 0, -96, (unsigned long)list->m_positions & 0x3fffffff);
+    WriteCP(p + 0, -96, GAME_ADDR32(list->m_positions) & 0x3fffffff);
     WriteCP(p + 6, -80, 12);
     {
         // Same command as in WriteVCD, but the address is masked in a pointer local.
         signed char* normals = list->m_normals;
-        normals = (signed char*)((unsigned long)normals & 0x3fffffff);
-        WriteCP(p + 12, -95, (unsigned long)normals);
+        normals = GAME_FROM_ADDR32(signed char, GAME_ADDR32(normals) & 0x3fffffff);
+        WriteCP(p + 12, -95, GAME_ADDR32(normals));
     }
     WriteCP(p + 18, -79, 3);
-    WriteCP(p + 24, -94, (unsigned long)list->m_colors & 0x3fffffff);
+    WriteCP(p + 24, -94, GAME_ADDR32(list->m_colors) & 0x3fffffff);
     WriteCP(p + 30, -78, 4);
-    WriteCP(p + 36, -92, (unsigned long)list->m_uvs & 0x3fffffff);
+    WriteCP(p + 36, -92, GAME_ADDR32(list->m_uvs) & 0x3fffffff);
     WriteCP(p + 42, -76, 8);
 }
 static inline void BuildSwapDL(CPTDisplayList* list, int stride) {
-    char* p = (char*)list->m_commands;
+    char* p = (char*)(unsigned char*)list->m_commands;
     WriteSwapVCD(list, p);
     FinishDL(list, p, stride);
 }
 static inline void BuildDL(CPTDisplayList* list, int stride) {
-    char* p = (char*)list->m_commands;
+    char* p = (char*)(unsigned char*)list->m_commands;
     WriteVCD(list, p);
     FinishDL(list, p, stride);
 }
@@ -258,7 +205,7 @@ public:
     CCDBObject m_db;
     int m_field50;      // +0x50: texture swap slot (Init), or -1
     int m_field54;
-    CPTData* m_data;
+    CPTHeader* m_data;
     int m_field5c;
     bool m_field60;
     bool m_field61;
@@ -334,7 +281,7 @@ struct DestructorChainView {
 };
 struct CompartmentView {
     double unknown00[11];
-    CPTData* m_data; // +0x58
+    CPTHeader* m_data; // +0x58
     unsigned char unknown5c[0xc];
 };
 struct SimpleBinView {
@@ -391,7 +338,7 @@ void CCompartment::Init() {
     CPTTexSwap* swap;
     int j;
     unsigned int k;
-    base = (int)m_data;
+    base = GAME_ADDR32(m_data);
     offsetPtr(m_data->m_simple, base);
     offsetPtr(m_data->m_alpha, base);
     offsetPtr(m_data->m_chunks, base);
@@ -425,14 +372,14 @@ void CCompartment::Init() {
     for (i = 0; i < m_data->m_numChunks; i++, chunk++) {
         offsetPtr(chunk->m_node, base);
         offsetPtr(chunk->m_bin, base);
-        offsetPtr((void*&)chunk->m_list, base);
+        offsetPtr(*(GAME_PTR32(void)*)&chunk->m_list, base);
         CPTDisplayList* list = chunk->m_list;
         if (list) {
             offsetPtr(list->m_positions, base);
             offsetPtr(list->m_normals, base);
             offsetPtr(list->m_uvs, base);
             offsetPtr(list->m_colors, base);
-            offsetPtr((gcVertex*&)list->m_commands, base);
+            offsetPtr(*(GAME_PTR32(gcVertex)*)&list->m_commands, base);
             int stride;
             switch (list->m_flags & 1) {
             default:
@@ -451,14 +398,14 @@ void CCompartment::Init() {
 
     node = m_data->m_nodes;
     for (i = 0; i < m_data->m_numNodes; i++, node++) {
-        offsetPtr(node->m_left, base);
-        offsetPtr(node->m_right, base);
+        offsetPtr(node->m_children[0], base);
+        offsetPtr(node->m_children[1], base);
         offsetPtr(node->m_chunks, base);
         offsetPtr(node->m_swaps, base);
         swap = node->m_swaps;
         for (j = 0; j < node->m_numSwaps; j++, swap++) {
             offsetPtr(swap->m_node, base);
-            offsetPtr((void*&)swap->m_list, base);
+            offsetPtr(*(GAME_PTR32(void)*)&swap->m_list, base);
             offsetPtr(swap->m_bin, base);
             CPTDisplayList* list = swap->m_list;
             if (list) {
@@ -466,7 +413,7 @@ void CCompartment::Init() {
                 offsetPtr(list->m_normals, base);
                 offsetPtr(list->m_uvs, base);
                 offsetPtr(list->m_colors, base);
-                offsetPtr((gcVertex*&)list->m_commands, base);
+                offsetPtr(*(GAME_PTR32(gcVertex)*)&list->m_commands, base);
                 int stride;
                 switch (list->m_flags & 1) {
                 default:

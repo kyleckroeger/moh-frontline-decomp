@@ -54,3 +54,5 @@ fields there, then convert its loader and its users.
   records not converted: runtime class built over the file).
 - collision database (2026-12-05, port dA): include/game/CDBFile.h, CCDBObject::Init and seven units
   that walk or read it; CDBTri stays per unit (conflicting views, disc-formats.md).
+- compartment geometry (2026-12-05, port dA): include/game/CPTFile.h, CCompartment::Init and six
+  units that read it (CCPTMatBin records and the texture-swap views not converted).

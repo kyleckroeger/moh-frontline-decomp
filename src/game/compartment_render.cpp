@@ -108,21 +108,10 @@ struct CPTLightOwner {
     LightNode* m_lights;
 };
 
-/* Inferred: a display list (format flag, size, list). */
-struct CPTDisplayList {
-    unsigned short m_flags;
-    unsigned short m_size;
-    unsigned char unknown04[16];
-    void* m_list;
-};
+#include "game/CPTFile.h"
 
-/* Inferred: a draw node: owner, material and display list. */
-struct CPTDrawNode {
-    CPTLightOwner* m_owner;
-    unsigned char unknown04[4];
-    CCPTMatBin* m_material;
-    CPTDisplayList* m_list;
-};
+/* A draw node is a chunk of the CPT file (game/CPTFile.h): its node (viewed as the light
+   owner), material and display list. */
 
 #include "game/CRenderBin.h"
 
@@ -192,10 +181,10 @@ void CCPTMatBin::Link(CDmaTag* tag, CDmaPacket&) {
                 g_CurrMaterial = 0;
                 next = t->m_data[index++];
             }
-            CPTDrawNode* node = (CPTDrawNode*)next;
+            CPTChunk* node = (CPTChunk*)next;
             int i = 0;
             int mask = 0;
-            for (LightNode* l = node->m_owner->m_lights; l; l = l->m_next) {
+            for (LightNode* l = ((CPTLightOwner*)(CPTNode*)node->m_node)->m_lights; l; l = l->m_next) {
                 CLight* light = l->m_light;
                 GXColor color;
                 color.r = (u8)light->m_color[0];
@@ -225,7 +214,7 @@ void CCPTMatBin::Link(CDmaTag* tag, CDmaPacket&) {
                 GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
             }
             CPTDisplayList* list = node->m_list;
-            CCPTMatBin* mat = node->m_material;
+            CCPTMatBin* mat = node->m_bin;
             if (list) {
                 if (mat != g_CurrMaterial) {
                     g_CurrMaterial = mat;
@@ -261,7 +250,7 @@ void CCPTMatBin::Link(CDmaTag* tag, CDmaPacket&) {
                     }
                     prevVertFormat = format;
                 }
-                GXCallDisplayList(list->m_list, list->m_size);
+                GXCallDisplayList(list->m_commands, list->m_count);
             }
             Mtx identity;
             PSMTXIdentity(identity);

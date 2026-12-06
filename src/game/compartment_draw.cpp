@@ -75,15 +75,8 @@ public:
     void Register(CRenderBin&);
     void Render(CRenderBin&, void*);
 };
-struct CPTData {
-    unsigned char unknown00[8];
-    CCPTMatBin* m_simple;
-    int m_numSimple;
-    CCPTMatBin* m_alpha;
-    int m_numAlpha;
-    unsigned char unknown18[8];
-    struct CPTNode* m_root; // +0x20
-};
+#include "game/CPTFile.h"
+
 struct CProfileBin {
     unsigned char unknown00[8];
     unsigned int m_time;
@@ -102,7 +95,7 @@ public:
     void DrawNode(CPTNode&, unsigned long, dwi::fast_vec<CLight*>&);
     static void InitClass(CRenderList*, CScreen*);
     unsigned char unknown00[0x58];
-    CPTData* m_data;
+    CPTHeader* m_data;
     unsigned char unknown5c[0xc];
 } __attribute__((aligned(8)));
 struct CPTNode;
@@ -177,7 +170,7 @@ void CCompartment::Draw(CDrawContext& context) {
     if (!g_config.m_noWorldDraw) {
         g_ProfileBins[13].m_time -= OSGetTick();
         g_ProfileBins[14].m_time -= OSGetTick();
-        DrawNode(*m_data->m_root, 0x3ff, *(dwi::fast_vec<CLight*>*)context.m_lights);
+        DrawNode(*m_data->m_nodes, 0x3ff, *(dwi::fast_vec<CLight*>*)context.m_lights);
         g_ProfileBins[14].m_time += OSGetTick();
         g_ProfileBins[14].m_count++;
         CCPTMatBin* bin;

@@ -27,7 +27,7 @@ Ranked by units.
 | fonts (.gfn) | font.cpp (CFont), MakeFont | font header, glyph table | 10 / 0 | no | ? | BE, raw |
 | skeleton | skeleton.cpp CharRelocateSkeleton | CharSkel_t, joints, hierarchy | 9 / 4 | **game/CharSkel.h (done)** | joint, hierarchy, bone pointers | LE, swapped |
 | prop BSP tree | propdat.cpp LoadPropBSPTree | PBSPHeader, nodes, leaves | 8 / 1 | no | node/leaf links | LE, swapped |
-| compartment (CPT) | compartment_sharedsize.cpp, compartment_init.cpp, compartment_offsetptr.cpp | CPTHeader | 7 / 2 | no | 28+9 offsetPtr | BE, raw |
+| compartment (CPT) | compartment_sharedsize.cpp, compartment_init.cpp, compartment_offsetptr.cpp | CPTHeader, nodes, chunks, swaps, display lists | 9 / 9 | **game/CPTFile.h (done but texswap views)** | 28+9 offsetPtr | BE, raw |
 | dynamic mesh | AnimObjFactory.cpp, dmesh.cpp | CDMesh | 7 / 6 | no | ? | BE, raw |
 | motion data (.mvd) | staticobjfactory_patchmvd.cpp | MotionData, frames | 6 / 4 | no | none | LE, swapped |
 | property data (BPD) | propdat.cpp PatchUpAllPropertyData | BPDHeader and ~12 record types | 5 / 1 | no | 23 offsetPtr instantiations | LE, swapped (291 ChangeEndian) |
@@ -137,10 +137,38 @@ the loader `m_count`; one name now).
 - **CDBTri is not shared**: cdbobject_init and cdbgeom_triangle_ctor see three vertex pointers
   at 0/4/8 (relocated by the loader), cdbobject_leaf/intersect/trigroups and
   cdbgeom_triangle_line a flag byte at +14, but compartment_texswap and compartment_fastvec_tri
-  put a material pointer at +8 and five frame pointers at +0x14 (texture swaps). Either the
-  compartment's triangles are another record under the same name or one view is wrong; until
-  that is settled each unit keeps its view (the vertex pointers are `GAME_PTR32` in both units
+  put a material pointer at +8 and five frame pointers at +0x14: that is the CPT file's
+  `CPTTexSwap` (see "Compartment geometry"), not a CDB triangle. Until the names are settled each
+  unit keeps its view (the vertex pointers are `GAME_PTR32` in both units
   that declare them; the compartment views' `void*` fields are not converted).
+
+### Compartment geometry (CPT), 2026-12-05 [port dA]
+
+`include/game/CPTFile.h` (includes CVector3.h; every user already was on it): `CPTHeader` (the
+symbol's name; compartment_init and compartment_draw called it `CPTData`), `CPTNode` (oriented
+box, two children, chunks, swaps, the shadow-visibility bit), `CPTChunk`, `CPTTexSwap`,
+`CPTDisplayList`; every stored offset `GAME_PTR32` (the swap table is
+`GAME_PTR32(GAME_PTR32(CPTTexSwap))`); byte order documented (big-endian, never swapped).
+CCPTMatBin records stay per unit (built in place, question 7).
+
+- Loader compartment_init: `base = GAME_ADDR32(m_data)`, GX array addresses
+  `GAME_ADDR32(field) & 0x3fffffff` (the swap writer's masked normals through
+  `GAME_FROM_ADDR32`), display lists relocated as `offsetPtr(*(GAME_PTR32(void)*)&...)` and
+  commands as `offsetPtr(*(GAME_PTR32(gcVertex)*)&...)` (the original `(void*&)`/`(gcVertex*&)`
+  casts would be silent 8-byte writes on the PC).
+- Users moved: compartment_draw (`m_root` is `m_nodes`), compartment_render (its `CPTDrawNode` is
+  a `CPTChunk`: node viewed as the light owner, material, list), compartment_intersect and
+  compartment_nodeshadows (`CPTNode` with its `Extent` helper; `m_items20` is `m_chunks`),
+  compartment_ctor (`CPTHeader`'s bins, cast to its `CCptBin` list view), compartment_reset (its
+  `CPTHeaderItem` is `CPTTexSwap`: `m_current` = `m_bin`, `m_initial` = `m_alternate[0]`,
+  `m_byte29` = `m_cached`, `m_flag` = `m_enabled`). 7 units, all VERIFIED; PC errors only drop
+  (compartment_init keeps the CCPTMatBin ones and gains the deliberate `Ptr32<void>` one).
+- Found: compartment_texswap's `CCompartmentGeometry` is `CPTHeader` (+40 = the swap table) and
+  its `CDBTri` is `CPTTexSwap` (material at +8, five alternates at +0x14, state at +0x28..0x2b),
+  so its view is not a CDB triangle at all. compartment_fastvec_tri's `CDBTri` view has the same
+  layout but sits in a `dwi::fast_vec<const CDBTri*>` (a real symbol) — one of the two names is
+  wrong there. Not moved: the swap state byte is a bit-field struct in a union there (`m_reverse`,
+  `m_kind`, `m_count`) and plain bit-fields in the loader (`m_enabled`, `m_numAlternates`).
 
 ## What blocks the other formats (found while measuring)
 

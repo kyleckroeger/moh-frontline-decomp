@@ -11,26 +11,7 @@
 // extern here). The rest of the file is in other units.
 class CDB;
 
-/* inferred: a header item */
-struct CPTHeaderItem {
-    unsigned char unknown00[8];
-    int m_current;
-    unsigned char unknown0c[8];
-    int m_initial;
-    unsigned char unknown18[17];
-    unsigned char m_byte29;
-    unsigned char unknown2a;
-    unsigned char m_bits7 : 2;
-    unsigned char m_flag : 1;
-    unsigned char m_bits0 : 5;
-};
-
-class CPTHeader {
-public:
-    unsigned char unknown00[40];
-    CPTHeaderItem** m_items;
-    int m_count;
-};
+#include "game/CPTFile.h"
 
 /* inferred: a cache entry's fields */
 struct STextureSwapEntry {
@@ -83,11 +64,11 @@ public:
 };
 
 void CCompartment::Reset() {
-    for (int i = 0; i < m_header->m_count; i++) {
-        CPTHeaderItem* item = m_header->m_items[i];
-        item->m_byte29 = 0;
-        item->m_flag = 0;
-        item->m_current = item->m_initial;
+    for (int i = 0; i < m_header->m_numSwaps; i++) {
+        CPTTexSwap* item = m_header->m_swaps[i];
+        item->m_cached = 0;
+        item->m_enabled = 0;
+        item->m_bin = item->m_alternate[0];
     }
 }
 
