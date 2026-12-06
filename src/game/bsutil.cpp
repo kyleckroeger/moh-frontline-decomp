@@ -57,8 +57,6 @@ struct BSClass_struct {
 struct LevelFileResourceView {
     unsigned char unknown00[4];
     GAME_PTR32(char) m_name;
-    unsigned char unknown08[588];
-    int m_messageListSize;
 };
 void BSUtilPreLoadScriptCallback(LevelFileContentsStruct_*);
 void* BSUtilGetMemory(int, int);
@@ -164,7 +162,7 @@ inline int Align16(int size) {
 }
 
 void BSUtilInitScriptingSystem(bool reset) {
-    g_iBSMessageRegistrationListSize = TLT_RESOURCE_DATA(LevelFileResourceView, TLT_FindNextResourceByType((TLTResourceID)13, 0))->m_messageListSize;
+    g_iBSMessageRegistrationListSize = TLT_RESOURCE_DATA(TLTLevelResource, TLT_FindNextResourceByType((TLTResourceID)13, 0))->messageListSize.value;
     if (g_iBSMessageRegistrationListSize <= 0)
         g_iBSMessageRegistrationListSize = 3200;
     int size = Align16(BSEventGetMemoryRequirements());

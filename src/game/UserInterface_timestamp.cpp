@@ -22,11 +22,6 @@ void* memset(void*, int, unsigned long);
 
 #include "game/CFont.h"
 
-/* inferred: the level resource's file names (the font file at +20) */
-struct LevelFileNamesView {
-    unsigned char unknown00[20];
-    GAME_PTR32(const char) fontFile;
-};
 const char* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
 #include "game/CRenderBin.h"
@@ -70,7 +65,7 @@ void InitTimeStampStuff() {
     memset(landmarkDisplayText, 0, 48);
     memset(timestampDisplayText, 0, 48);
     LevelFileContentsStruct_* level = TLT_FindNextResourceByType((TLTResourceID)11, 0);
-    const char* file = TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(LevelFileNamesView, level)->fontFile, 0);
+    const char* file = TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTSettingsResource, level)->subtitleFont.value, 0);
     timestampFont = new CFont(file, (ERenderPriority)111);
     timestampFont->SetColor(CColor(128, 128, 128, 128));
     timestampFont->SetScale(1.0f, 1.0f);

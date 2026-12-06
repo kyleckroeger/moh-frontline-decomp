@@ -186,8 +186,6 @@ struct LevelObjectInfo {
     GAME_PTR32(const char) m_collisionEasy;
     unsigned char unknown70[4];
     int m_value74;
-    unsigned char unknown78[108];
-    GAME_PTR32(const char) m_texturePack;
 };
 
 /* Inferred: a player weapon's level contents info. */
@@ -731,7 +729,7 @@ void CAnimObjectFactory::Init(unsigned long maxObjects, char*) {
     bool cached;
     m_maxObjects = maxObjects;
     entry = TLT_FindNextResourceByType((TLTResourceID)13, 0);
-    m_textures = TLT_LoadFromRepository(TLT_RESOURCE_DATA(LevelObjectInfo, entry)->m_texturePack, &size, &cached);
+    m_textures = TLT_LoadFromRepository(TLT_RESOURCE_DATA(TLTLevelResource, entry)->texturePack.value, &size, &cached);
     m_textures = new (m_textures) CTexturePack;
     count = 0;
     for (entry = TLT_FindNextResourceByType((TLTResourceID)9, 0); entry; entry = TLT_FindNextResourceByType((TLTResourceID)9, entry))

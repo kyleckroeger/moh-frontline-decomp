@@ -467,10 +467,6 @@ class ShapeFile;
 #include "game/CTexture.h"
 
 
-struct LevelFileInfo {
-    unsigned char unknown00[4];
-    GAME_PTR32(const char) m_name;
-};
 ShapeFile* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
 /* Inferred: a render tag's link and its tracer. */
@@ -754,7 +750,7 @@ void CProjectileBullet::Init(EProjectileBulletTypes type, ProjectileBulletProper
     if (!g_BulletBin.m_loaded) {
         g_BulletBin.m_loaded = true;
         LevelFileContentsStruct_* entry = TLT_FindNextResourceByType((TLTResourceID)13, 0);
-        g_BulletBin.m_texture.Set(TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(LevelFileInfo, entry)->m_name, 0), false);
+        g_BulletBin.m_texture.Set(TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTLevelResource, entry)->bulletTexture.value, 0), false);
     }
 }
 

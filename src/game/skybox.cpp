@@ -126,17 +126,6 @@ extern ConfigView g_config;
 
 /* Inferred: the sky-box resource's six face entries (8 bytes each, the shape
    file name at +4). */
-struct SSkyBoxFace {
-    int unknown00;
-    GAME_PTR32(const char) m_name;
-};
-
-struct SSkyBoxResource {
-    unsigned char unknown00[8];
-    SSkyBoxFace m_faces[6];
-};
-
-
 class IDestructible {
 public:
     IDestructible() {}
@@ -460,12 +449,12 @@ void CSkyBox::SetTextures() {
         DebugMsg("No Skybox textures found in level contents file\n");
         return;
     }
-    m_shapes[0] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(SSkyBoxResource, resource)->m_faces[0].m_name, 0);
-    m_shapes[1] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(SSkyBoxResource, resource)->m_faces[1].m_name, 0);
-    m_shapes[2] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(SSkyBoxResource, resource)->m_faces[2].m_name, 0);
-    m_shapes[3] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(SSkyBoxResource, resource)->m_faces[3].m_name, 0);
-    m_shapes[4] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(SSkyBoxResource, resource)->m_faces[4].m_name, 0);
-    m_shapes[5] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(SSkyBoxResource, resource)->m_faces[5].m_name, 0);
+    m_shapes[0] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTLevelResource, resource)->skyboxFaces[0].value, 0);
+    m_shapes[1] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTLevelResource, resource)->skyboxFaces[1].value, 0);
+    m_shapes[2] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTLevelResource, resource)->skyboxFaces[2].value, 0);
+    m_shapes[3] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTLevelResource, resource)->skyboxFaces[3].value, 0);
+    m_shapes[4] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTLevelResource, resource)->skyboxFaces[4].value, 0);
+    m_shapes[5] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTLevelResource, resource)->skyboxFaces[5].value, 0);
     for (int i = 0; i < 6; i++) {
         if (m_shapes[i])
             m_textures[i].Set(m_shapes[i], false);

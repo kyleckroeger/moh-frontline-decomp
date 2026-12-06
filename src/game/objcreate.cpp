@@ -241,7 +241,7 @@ void InitObjectCreators() {
     g_delayDestroyHead = 0;
     g_delayDestroyTail = 0;
     g_numActiveSoldiers = 0;
-    g_maxActiveSoldiers = *(int*)(TLT_RESOURCE_DATA(char, TLT_FindNextResourceByType((TLTResourceID)13, 0)) + 0x1c4);
+    g_maxActiveSoldiers = TLT_RESOURCE_DATA(TLTLevelResource, TLT_FindNextResourceByType((TLTResourceID)13, 0))->maxActiveSoldiers.value;
     g_iNumGermansQueuedThisFrame = 0;
     g_iGermanCreationQueueHeadIndex = 0;
     g_iGermanCreationQueueTailIndex = 0;
@@ -250,7 +250,7 @@ void InitObjectCreators() {
         g_pGermanCreationQueue[j].index = -1;
         g_pGermanCreationQueue[j].data08 = 0;
     }
-    g_fDumpObjectCollisionRadius = *(float*)(TLT_RESOURCE_DATA(char, TLT_FindNextResourceByType((TLTResourceID)11, 0)) + 500);
+    g_fDumpObjectCollisionRadius = TLT_RESOURCE_DATA(TLTSettingsResource, TLT_FindNextResourceByType((TLTResourceID)11, 0))->dumpCollisionRadius.value;
     g_DumpObjectContainer.Clear();
     g_iNumberOfEnemiesSpawned = 0;
 }

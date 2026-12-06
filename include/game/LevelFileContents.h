@@ -50,6 +50,79 @@ struct LevelFileContentsHeader {
 // An entry's pairs through a resource type's record view.
 #define TLT_RESOURCE_DATA(T, entry) ((T*)(TLTPair*)(entry)->data)
 
+// Per-type records: a resource's pairs read as one struct (tltheader.h in the original, not
+// recovered). A field is a whole pair; readers use its `value`. Struct and field names are
+// inferred from the readers.
+struct TLTFloatPair {
+    int type;
+    float value;
+};
+
+struct TLTStringPair {
+    int type;
+    GAME_PTR32(const char) value;              // relocated by the loader
+};
+
+// Type 11 (one per level file): fonts, the weapon and bullet parameter files per difficulty,
+// thrown-object and dump-object settings.
+struct TLTSettingsResource {
+    TLTPair pair00;
+    TLTStringPair hudFont;                     // +0x08 (UserInterface_init)
+    TLTStringPair subtitleFont;                // +0x10 (pumhandler, UserInterface_timestamp)
+    TLTStringPair multiplayerFont;             // +0x18 (pumhandler)
+    TLTStringPair easyFile;                    // +0x20 parameter files (bulletfactory,
+    TLTStringPair normalFile;                  // +0x28  weaponfactory)
+    TLTStringPair hardFile;                    // +0x30
+    TLTPair pairs38[37];
+    TLTStringPair font;                        // +0x160 (Pause, pumhandler)
+    TLTPair pairs168[13];
+    TLTPair maxRecycledThrown;                 // +0x1d0 (staticobjfactory)
+    TLTPair pairs1d8[3];
+    TLTFloatPair dumpCollisionRadius;          // +0x1f0 (objcreate)
+    TLTPair pairs1f8[2];
+    TLTStringPair multiplayerFile;             // +0x208
+};
+
+// A light of the type-13 record (mainloop).
+struct TLTLightPairs {
+    TLTFloatPair direction[3];
+    TLTPair color[3];
+    TLTFloatPair intensity;
+};
+
+// Type 13 (one per level file): the level's settings.
+struct TLTLevelResource {
+    TLTStringPair bulletTexture;               // +0x00 (projectilebullet)
+    TLTStringPair skyboxFaces[6];              // +0x08 (skybox)
+    TLTPair pairs38[8];
+    TLTFloatPair fov;                          // +0x78 (mainloop)
+    TLTFloatPair fovMultiplayer;
+    TLTPair pair88;
+    TLTPair fogColor[3];                       // +0x90 (mainloop, bsbifunc_fog)
+    TLTFloatPair fogNear;
+    TLTFloatPair fogFar;
+    TLTPair clearColor[3];                     // +0xb8
+    TLTPair pairsd0[2];
+    TLTStringPair texturePack;                 // +0xe0 (AnimObjFactory, player_weapon_object_head)
+    TLTPair ambientColor[3];                   // +0xe8
+    TLTFloatPair ambientIntensity;
+    TLTLightPairs lights[3];                   // +0x108
+    TLTPair pairs1b0[2];
+    TLTPair maxActiveSoldiers;                 // +0x1c0 (objcreate)
+    TLTPair pair1c8;
+    TLTPair compassFlipped;                    // +0x1d0 (UserInterface_init)
+    TLTPair pair1d8;
+    TLTPair staticPool;                        // +0x1e0 object pool sizes (staticobjfactory)
+    TLTPair attachPool;
+    TLTPair hierPool;
+    TLTPair staticAIPool;
+    TLTPair thrownPool;                        // +0x200
+    TLTPair pairs208[9];
+    TLTPair messageListSize;                   // +0x250 (bsutil)
+    TLTPair pair258;                           // (mainloop)
+};
+
+
 LevelFileContentsStruct_* TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_*);
 LevelFileContentsStruct_* TLT_FindNextResourceByTypeAndVal(TLTResourceID, int, int, LevelFileContentsStruct_*);
 void TLT_InitResourceType(void (*)(LevelFileContentsStruct_*), TLTResourceID);

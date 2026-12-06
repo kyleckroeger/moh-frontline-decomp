@@ -435,24 +435,6 @@ struct VariantDefView {
     VariantEntryView m_entries[1];
 };
 
-struct ThrownSettingsView {
-    unsigned char unknown000[468];
-    int m_maxRecycledThrown;
-};
-
-struct PoolSettingsView {
-    unsigned char unknown000[484];
-    int m_staticPool;
-    int data1e8;
-    int m_attachPool;
-    int data1f0;
-    int m_hierPool;
-    int data1f8;
-    int m_staticAIPool;
-    int data200;
-    int m_thrownPool;
-};
-
 /* Inferred: a level contents field (a tag word, then the value), as in
    AnimObjFactory_head.cpp; a variant's motion names are read through it. */
 struct LevelField {
@@ -584,13 +566,13 @@ void CStaticObjectFactory::Init() {
             }
         }
     }
-    g_iMaxRecycledThrownObjects = DEF(ThrownSettingsView, TLT_FindNextResourceByType((TLTResourceID)11, 0))->m_maxRecycledThrown;
+    g_iMaxRecycledThrownObjects = DEF(TLTSettingsResource, TLT_FindNextResourceByType((TLTResourceID)11, 0))->maxRecycledThrown.value;
     LevelFileContentsStruct_* pools = TLT_FindNextResourceByType((TLTResourceID)13, 0);
-    g_iStaticObjectPoolSize = DEF(PoolSettingsView, pools)->m_staticPool;
-    g_iAttachObjectPoolSize = DEF(PoolSettingsView, pools)->m_attachPool;
-    g_iHierObjectPoolSize = DEF(PoolSettingsView, pools)->m_hierPool;
-    g_iStaticAIObjectPoolSize = DEF(PoolSettingsView, pools)->m_staticAIPool;
-    g_iMaxThrownObjects = DEF(PoolSettingsView, pools)->m_thrownPool;
+    g_iStaticObjectPoolSize = DEF(TLTLevelResource, pools)->staticPool.value;
+    g_iAttachObjectPoolSize = DEF(TLTLevelResource, pools)->attachPool.value;
+    g_iHierObjectPoolSize = DEF(TLTLevelResource, pools)->hierPool.value;
+    g_iStaticAIObjectPoolSize = DEF(TLTLevelResource, pools)->staticAIPool.value;
+    g_iMaxThrownObjects = DEF(TLTLevelResource, pools)->thrownPool.value;
     g_pStaticObjectArray = (StaticObjectSlotView*)new CStaticObject[g_iStaticObjectPoolSize];
     g_pHierObjectArray = (HierObjectSlotView*)new CHierObject[g_iHierObjectPoolSize];
     g_pStaticAIObjectArray = (StaticAIObjectSlotView*)new CTankObject[g_iStaticAIObjectPoolSize];

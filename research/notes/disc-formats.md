@@ -74,9 +74,22 @@ Byte order documented: little-endian on the disc, swapped by the loader.
 - PC check (clang -fsyntax-only with the port's flags and game_types.h, scratch/port1/dA/pc.sh):
   no new errors in any of the 25 files; toilet.cpp 6 -> 2 (the remaining two are DwiHashMap.h).
 - Not converted: research/drafts/InitMultiplayer.800a6408.cpp (a draft, own view).
-- The per-type records (tltheader.h in the original) stay per-unit views; several units view the
-  same type (11 = level settings, 13 = player/level resource) with different partial layouts.
-  Merging them into one record per type is the next step for this format.
+- The per-type records (tltheader.h in the original) stay per-unit views, except types 11 and 13
+  (below).
+
+Per-type records 11 and 13, 2026-12-06 [port dB2]: game/LevelFileContents.h declares a record
+as its pairs, a field being a whole pair (`TLTPair`, `TLTFloatPair`, `TLTStringPair` with a
+`GAME_PTR32(const char)` value; readers use `.value`): `TLTSettingsResource` (type 11: the fonts,
+the parameter files per difficulty and for multiplayer, the thrown-object recycle limit, the dump
+collision radius) and `TLTLevelResource` (type 13: the bullet texture, the six sky box faces, fov,
+fog, clear and ambient colours, three lights as `TLTLightPairs`, the texture pack, soldier and
+object-pool limits, the compass flag, the script message list size). Names inferred from the
+readers. Units moved, own views or raw offsets gone: bulletfactory, weaponfactory, Pause,
+UserInterface_timestamp, UserInterface_init (two raw `+0x1d4`/`[3]` reads), pumhandler (three
+raw indices), objcreate (two raw offsets), staticobjfactory (thrown and pool views), mainloop
+(LevelSettingsView and its LevelValue/LevelFloat/LevelLightView), bsbifunc_fog,
+projectilebullet, player_weapon_object_head, skybox, and the type-13 reads of bsutil and
+AnimObjFactory (their shared views keep the fields other types use). All VERIFIED.
 
 ### Skeleton (CharSkel_t), 2026-12-05 [port dA]
 

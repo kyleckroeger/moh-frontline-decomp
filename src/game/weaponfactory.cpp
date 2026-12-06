@@ -40,18 +40,6 @@ void DebugMsg(const char*, ...);
 void TLT_CloseFile(void*);
 
 
-// Inferred view of the level resource entry and its file names.
-struct BulletFileNamesView {
-    unsigned char unknown000[36];
-    GAME_PTR32(const char) m_easy;
-    unsigned char unknown028[4];
-    GAME_PTR32(const char) m_normal;
-    unsigned char unknown030[4];
-    GAME_PTR32(const char) m_hard;
-    unsigned char unknown038[468];
-    GAME_PTR32(const char) m_multiplayer;
-};
-
 void* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
 class CShellMenu {
@@ -372,21 +360,21 @@ void CWeaponFactory::LoadWeaponParameters() {
     char* file;
     LevelFileContentsStruct_* resource = TLT_FindNextResourceByType((TLTResourceID)11, 0);
     if (g_bInMultiplayerMode) {
-        file = (char*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(BulletFileNamesView, resource)->m_multiplayer, 0);
+        file = (char*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTSettingsResource, resource)->multiplayerFile.value, 0);
     } else {
         switch (g_Shell.Get_currentDifficulty()) {
         case 1:
-            file = (char*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(BulletFileNamesView, resource)->m_easy, 0);
+            file = (char*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTSettingsResource, resource)->easyFile.value, 0);
             break;
         case 2:
-            file = (char*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(BulletFileNamesView, resource)->m_normal, 0);
+            file = (char*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTSettingsResource, resource)->normalFile.value, 0);
             break;
         case 3:
-            file = (char*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(BulletFileNamesView, resource)->m_hard, 0);
+            file = (char*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTSettingsResource, resource)->hardFile.value, 0);
             break;
         default:
             DebugMsg("Unknown difficulty level.  Assuming Level TE\n");
-            file = (char*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(BulletFileNamesView, resource)->m_easy, 0);
+            file = (char*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTSettingsResource, resource)->easyFile.value, 0);
             break;
         }
     }

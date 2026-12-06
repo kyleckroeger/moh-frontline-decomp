@@ -53,19 +53,6 @@ extern BSSchedule g_CorpseSearchSchedule;
 
 
 
-struct FogResourceView {
-    unsigned char unknown00[148];
-    int red;
-    unsigned char unknown98[4];
-    int green;
-    unsigned char unknowna0[4];
-    int blue;
-    unsigned char unknowna8[4];
-    float nearDistance;
-    unsigned char unknownb0[4];
-    float farDistance;
-};
-
 void SetFog(CColor&, float, float);
 
 #include "game/BIFFile.h"
@@ -90,11 +77,11 @@ void BIFunc_SetDefaultFogParams(int** stack, void*) {
     LevelFileContentsStruct_* resource = TLT_FindNextResourceByType((TLTResourceID)13, 0);
     if (resource) {
         CColor color(0, 0, 0, 128);
-        FogResourceView* fog = TLT_RESOURCE_DATA(FogResourceView, resource);
-        color.r = fog->red;
-        color.g = fog->green;
-        color.b = fog->blue;
-        SetFog(color, fog->nearDistance, fog->farDistance);
+        TLTLevelResource* fog = TLT_RESOURCE_DATA(TLTLevelResource, resource);
+        color.r = fog->fogColor[0].value;
+        color.g = fog->fogColor[1].value;
+        color.b = fog->fogColor[2].value;
+        SetFog(color, fog->fogNear.value, fog->fogFar.value);
     }
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
@@ -110,10 +97,10 @@ void BIFunc_SetFogParams(int** stack, void*) {
     if (red < 0.0f || green < 0.0f || blue < 0.0f) {
         LevelFileContentsStruct_* resource = TLT_FindNextResourceByType((TLTResourceID)13, 0);
         if (resource) {
-            FogResourceView* fog = TLT_RESOURCE_DATA(FogResourceView, resource);
-            color.r = fog->red;
-            color.g = fog->green;
-            color.b = fog->blue;
+            TLTLevelResource* fog = TLT_RESOURCE_DATA(TLTLevelResource, resource);
+            color.r = fog->fogColor[0].value;
+            color.g = fog->fogColor[1].value;
+            color.b = fog->fogColor[2].value;
         } else {
             color.r = 255;
             color.g = 0;

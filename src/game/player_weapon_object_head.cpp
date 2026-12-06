@@ -215,11 +215,6 @@ class CVector3;
 class CTexture;
 void* TLT_LoadFromRepository(const char*, int*, bool*);
 
-struct LevelResourceView {
-    unsigned char unknown00[228];
-    GAME_PTR32(const char) name;
-};
-
 #include "game/CTexturePack.h"
 
 class CWeaponFlagsView {
@@ -338,7 +333,7 @@ bool CPlayerWeaponObject::IsVisible(CDrawContext&) const {
 void CPlayerWeaponObject::SetSleeveTexture(char* name) {
     bool loaded = false;
     LevelFileContentsStruct_* contents = TLT_FindNextResourceByType((TLTResourceID)13, 0);
-    CTexturePack* pack = (CTexturePack*)TLT_LoadFromRepository(TLT_RESOURCE_DATA(LevelResourceView, contents)->name, 0, &loaded);
+    CTexturePack* pack = (CTexturePack*)TLT_LoadFromRepository(TLT_RESOURCE_DATA(TLTLevelResource, contents)->texturePack.value, 0, &loaded);
     m_sleeveTexture = pack->FindTexture(name);
 }
 

@@ -55,7 +55,7 @@ void UserInterface::Init() {
     ammoSprite = 0;
 
     LevelFileContentsStruct_* fonts = TLT_FindNextResourceByType((TLTResourceID)11, 0);
-    const char* fontData = TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(GAME_PTR32(char), fonts)[3], 0);
+    const char* fontData = TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTSettingsResource, fonts)->hudFont.value, 0);
     if (!bulletText)
         bulletText = new CFont(fontData, (ERenderPriority)0x6f);
     bulletText->SetColor(CColor(64, 64, 64, 64));
@@ -82,6 +82,6 @@ void UserInterface::Init() {
     if (g_bInMultiplayerMode)
         m_timeFade = 0.0f;
     LevelFileContentsStruct_* level = TLT_FindNextResourceByType((TLTResourceID)13, 0);
-    if (level && *(int*)(TLT_RESOURCE_DATA(char, level) + 0x1d4))
+    if (level && TLT_RESOURCE_DATA(TLTLevelResource, level)->compassFlipped.value)
         m_compassFlipped = true;
 }

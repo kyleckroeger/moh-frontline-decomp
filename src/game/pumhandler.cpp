@@ -468,10 +468,10 @@ PopUpMessageHandler::PopUpMessageHandler(char* stringFile, char* lengthFile) {
     LevelFileContentsStruct_* fonts = TLT_FindNextResourceByType((TLTResourceID)11, 0);
     const char* fontData;
     if (!g_bInMultiplayerMode)
-        fontData = TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(GAME_PTR32(char), fonts)[0x164 / 4], 0);
+        fontData = TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTSettingsResource, fonts)->font.value, 0);
     else
-        fontData = TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(GAME_PTR32(char), fonts)[0x1c / 4], 0);
-    const char* subtitleData = TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(GAME_PTR32(char), fonts)[0x14 / 4], 0);
+        fontData = TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTSettingsResource, fonts)->multiplayerFont.value, 0);
+    const char* subtitleData = TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTSettingsResource, fonts)->subtitleFont.value, 0);
     if (g_bInMultiplayerMode)
         POPUPS_IN_SECTION = 2;
 

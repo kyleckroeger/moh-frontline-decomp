@@ -46,13 +46,6 @@ void GameMessage(unsigned long, unsigned short, unsigned short, unsigned long, U
 void* DWI_alloc(const char*, int, int);
 void* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
-/* inferred: the level's pause-font resource (the file name at +356) */
-struct PauseResourceData {
-    unsigned char unknown000[356];
-    GAME_PTR32(const char) m_font;
-};
-
-
 #include "game/CScreen.h"
 
 /* inferred view: 28 bytes of members, then the table with the virtual
@@ -238,7 +231,7 @@ void Pause::PauseInit() {
     CScreen* screen = CScreen::GetCurrent();
     if (screen) {
         LevelFileContentsStruct_* resource = TLT_FindNextResourceByType((TLTResourceID)11, 0);
-        const char* file = (const char*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(PauseResourceData, resource)->m_font, 0);
+        const char* file = (const char*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTSettingsResource, resource)->font.value, 0);
         m_font = new CFont(file, (ERenderPriority)111);
         m_font->SetColor(CColor(63, 63, 63, 128));
         m_font->SetScale(1.0f, 1.0f);
