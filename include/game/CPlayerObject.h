@@ -105,7 +105,7 @@ public:
     bool IsPlayerCrouching() const;
     bool IsPlayerJumping() const;
     bool CanPlayerSwitchWeapon();
-    void CycleWeapon(int, int);
+    bool CycleWeapon(int, int);                                             // result: player_weapon.cpp (defining file)
     void FireMyWeapon(float);
     void StartGrenadeCook();
     void DropMPDumpObject();
@@ -143,6 +143,10 @@ public:
     int GetTeam() const { return m_team; }                                  // name inferred from ShellMenu_levels
     float GetEyeHeight() const { return *(const float*)(m_localCapsule + 0xc); } // name inferred from explosion_obstruct (+0x1bc)
     unsigned char IsNoExplosionPush() const { return m_noExplosionPush; }   // name inferred from explosion_dtor
+    CVector3 UpRow() const { return m_tm.up; }                              // names inferred from player_rows
+    CVector3 ForwardRow() const { return m_tm.front; }
+    CVector3 RightRow() const { return m_tm.right; }
+    CVector3 PositionRow() const { return m_tm.pos; }
 
     unsigned char m_doodad[0x54];          // +0x24 the player's AI doodad (a CAIDoodad)
     float m_value078;

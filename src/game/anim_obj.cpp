@@ -872,17 +872,17 @@ void CAnimObject::AttemptUpdate(float dt) {
         CVector3 min;
         CVector3 max;
         m_worldVolume->GetExtents(min, max);
-        ((ExtentNodeView*)data0c)->m_value = min.x - CONTACT_EPSILON;
-        ((ExtentNodeView*)data14)->m_value = min.y - CONTACT_EPSILON;
-        ((ExtentNodeView*)data10)->m_value = CONTACT_EPSILON + max.x;
-        ((ExtentNodeView*)data18)->m_value = CONTACT_EPSILON + max.y;
+        ((ExtentNodeView*)m_extentMinX)->m_value = min.x - CONTACT_EPSILON;
+        ((ExtentNodeView*)m_extentMinY)->m_value = min.y - CONTACT_EPSILON;
+        ((ExtentNodeView*)m_extentMaxX)->m_value = CONTACT_EPSILON + max.x;
+        ((ExtentNodeView*)m_extentMaxY)->m_value = CONTACT_EPSILON + max.y;
     } else {
         CVector3 p;
         GetPosition(p);
-        ((ExtentNodeView*)data0c)->m_value = p.x - CONTACT_EPSILON;
-        ((ExtentNodeView*)data14)->m_value = p.y - CONTACT_EPSILON;
-        ((ExtentNodeView*)data10)->m_value = CONTACT_EPSILON + p.x;
-        ((ExtentNodeView*)data18)->m_value = CONTACT_EPSILON + p.y;
+        ((ExtentNodeView*)m_extentMinX)->m_value = p.x - CONTACT_EPSILON;
+        ((ExtentNodeView*)m_extentMinY)->m_value = p.y - CONTACT_EPSILON;
+        ((ExtentNodeView*)m_extentMaxX)->m_value = CONTACT_EPSILON + p.x;
+        ((ExtentNodeView*)m_extentMaxY)->m_value = CONTACT_EPSILON + p.y;
     }
     m_onGround = false;
     m_collisions.m_size = 0;

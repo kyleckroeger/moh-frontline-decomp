@@ -7,8 +7,8 @@ Moh2	scratch/try/Moh2/src/Moh2.cpp	no_compile	### mwcceppc.exe Compiler: #      
 Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object_attach.cpp # ----------------------------------------- #      93: CVector3(const CVector3Pair& p) { *(CVector3Pair*)this = p; }
 Soldier_object_bounds	scratch/try/Soldier_object_bounds/src/Soldier_object_bounds.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object_bounds.cpp # ----------------------------------------- #      35: CVector3(const CVector3& other) { *(CVector3Pair*)this = *(const CVector3Pair*)&other; }
 anim_callback_init	scratch/try/anim_callback_init/src/anim_callback_init.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\anim_callback_init.cpp # -------------------------------------- #     287: CAIObject* ai = soldier->GetAIDoodad()->filter->m_aiObject;
-bsbifunc_aim	scratch/try/bsbifunc_aim/src/bsbifunc_aim.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_aim.cpp # -------------------------------- #     164: value.i = ((ISceneNode*)object)->GetScriptObject();
-bsbifunc_asweapon	scratch/try/bsbifunc_asweapon/src/bsbifunc_asweapon.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_asweapon.cpp # ------------------------------------- #     196: BSGO_Basic* user = object->GetScriptObject()->user;
+bsbifunc_aim	scratch/try/bsbifunc_aim/src/bsbifunc_aim.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_aim.cpp # -------------------------------- #     158: value.i = ((ISceneNode*)object)->GetScriptObject();
+bsbifunc_asweapon	scratch/try/bsbifunc_asweapon/src/bsbifunc_asweapon.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_asweapon.cpp # ------------------------------------- #     190: BSGO_Basic* user = object->GetScriptObject()->user;
 bsbifunc_distance	scratch/try/bsbifunc_distance/src/bsbifunc_distance.cpp	lost	Unexpected compiler function set
 bsbifunc_dump	scratch/try/bsbifunc_dump/src/bsbifunc_dump.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_dump.cpp # --------------------------------- #      55: *(CVector3Pair*)this = *(const CVector3Pair*)&other;
 bsbifunc_explosion	scratch/try/bsbifunc_explosion/src/bsbifunc_explosion.cpp	lost	Pool item differs from the original: bsbifunc_explosion .sdata2+0x4
@@ -19,19 +19,16 @@ bsbifunc_makenoise_bi	scratch/try/bsbifunc_makenoise_bi/src/bsbifunc_makenoise_b
 bsbifunc_mpprompt	scratch/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_mpprompt.cpp # ------------------------------------- #      95: *(CVector3Pair*)this = *(const CVector3Pair*)&other;
 bsbifunc_setobjinfo	scratch/try/bsbifunc_setobjinfo/src/bsbifunc_setobjinfo.cpp	lost	Unexpected compiler function set
 bsbifunc_targetsearch	scratch/try/bsbifunc_targetsearch/src/bsbifunc_targetsearch.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_targetsearch.cpp # ----------------------------------------- #     105: {
-collision	scratch/try/collision/src/collision.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\collision.cpp # ----------------------------- #     286: CAnimController* controller = m_first->GetAnimController();
+collision	scratch/try/collision/src/collision.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\collision.cpp # ----------------------------- #     281: CAnimController* controller = m_first->GetAnimController();
 impact_dtor	scratch/try/impact_dtor/src/impact_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\impact_dtor.cpp # ------------------------------- #      58: *(CVector3Pair*)this = *(const CVector3Pair*)&other;
 mainloop_game	scratch/try/mainloop_game/src/mainloop.cpp	lost	Compiled source bytes differ: mainloop_game .text
 objcreate_destroy	scratch/try/objcreate_destroy/src/objcreate_destroy.cpp	lost	Compiled source bytes differ: objcreate_destroy .text
 particlesystem	scratch/try/particlesystem/src/particlesystem.cpp	lost	Pool item differs from the original: particlesystem .sdata2+0x4
-particlesystem_beginupdate	scratch/try/particlesystem_beginupdate/src/particlesystem_beginupdate.cpp	kept	
-particlesystem_reset	scratch/try/particlesystem_reset/src/particlesystem_reset.cpp	kept	
 player_begincrouch	scratch/try/player_begincrouch/src/player_begincrouch.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_begincrouch.cpp # -------------------------------------- #      30: CVector3Data d;
 player_beginupdate	scratch/try/player_beginupdate/src/player_beginupdate.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_beginupdate.cpp # -------------------------------------- #      55: CVector3(const CVector3Data& o) : d(o) {}
-player_commit	scratch/try/player_commit/src/player_commit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_commit.cpp # --------------------------------- #     232: thrown->SetPosition(matrix.GetPos());
+player_commit	scratch/try/player_commit/src/player_commit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_commit.cpp # --------------------------------- #     215: thrown->SetPosition(matrix.GetPos());
 player_ctor	scratch/try/player_ctor/src/player_ctor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_ctor.cpp # ------------------------------- #      89: class CMatrix {
 player_draw	scratch/try/player_draw/src/player_draw.cpp	lost	Unexpected compiler function set
-player_health	scratch/try/player_health/src/player_health.cpp	lost	Unexpected compiler function set
 player_vec_sub	scratch/try/player_vec_sub/src/player_vec_sub.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_vec_sub.cpp # ---------------------------------- #      32: CVector3Data d;
 projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\projectilebullet.cpp # ------------------------------------
 scene_cmppairs	scratch/try/scene_cmppairs/src/scene_cmppairs.cpp	lost	Unexpected compiler function set
@@ -39,7 +36,7 @@ scene_draw	scratch/try/scene_draw/src/scene_draw.cpp	no_compile	### mwcceppc.exe
 scene_dtor	scratch/try/scene_dtor/src/scene_dtor.cpp	lost	Stripped object is not one compiler object: @179
 scene_list_reserve	scratch/try/scene_list_reserve/src/scene_list_reserve.cpp	lost	Unexpected compiler dependencies
 scene_now	scratch/try/scene_now/src/scene_now.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\scene_now.cpp # ----------------------------- #     184: m_animTail->m_sceneNext = anim;
-scene_rmextents	scratch/try/scene_rmextents/src/scene_rmextents.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\scene_rmextents.cpp # ----------------------------------- #      57: return e.m_node == node && e.m_max == max;
+scene_rmextents	scratch/try/scene_rmextents/src/scene_rmextents.cpp	lost	Unexpected compiler dependencies
 scene_update	scratch/try/scene_update/src/scene_update.cpp	lost	Unexpected compiler function set
 scene_visit	scratch/try/scene_visit/src/scene_visit.cpp	lost	Pool item size differs: .sdata2+0x0
 skybox	scratch/try/skybox/src/skybox.cpp	lost	Pool item size differs: .rodata+0xb4

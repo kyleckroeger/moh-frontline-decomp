@@ -258,10 +258,10 @@ void CCamera::AttemptUpdate(float) {
     if (!g_bInMultiplayerMode) {
         CVector3 position;
         GetPosition(position);
-        ((CameraFollowerView*)data0c)->value = position.x;
-        ((CameraFollowerView*)data14)->value = position.y;
-        ((CameraFollowerView*)data10)->value = position.x;
-        ((CameraFollowerView*)data18)->value = position.y;
+        ((CameraFollowerView*)m_extentMinX)->value = position.x;
+        ((CameraFollowerView*)m_extentMinY)->value = position.y;
+        ((CameraFollowerView*)m_extentMaxX)->value = position.x;
+        ((CameraFollowerView*)m_extentMaxY)->value = position.y;
     }
 }
 

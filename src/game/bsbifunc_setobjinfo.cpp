@@ -173,7 +173,7 @@ struct TriggerObject_struct {
     MOH_core_Struct* core;
 };
 
-struct BSObjectView {
+struct BSObject {
     unsigned char unknown00[8];
     TriggerObject_struct* trigger;
     BSGO_Basic* user;
@@ -194,64 +194,13 @@ struct AIHolderView {
     AIObjectView* ai;
 };
 
-struct AIDoodadView {
+struct CAIDoodad {
     unsigned char unknown00[4];
     AIHolderView* holder;
 };
 
-class ISceneNode {
-public:
-    virtual void Function008();
-    virtual void Function00c();
-    virtual void Function010();
-    virtual void Function014();
-    virtual void Function018();
-    virtual void Function01c();
-    virtual void Function020();
-    virtual void Function024();
-    virtual void Function028();
-    virtual void Function02c();
-    virtual void Function030();
-    virtual void Function034();
-    virtual void Function038();
-    virtual void Function03c();
-    virtual void GetPosition(CVector3&) const;
-    virtual void Function044();
-    virtual void Function048();
-    virtual void Function04c();
-    virtual void Function050();
-    virtual void Function054();
-    virtual void Function058();
-    virtual void Function05c();
-    virtual BSObjectView* GetScriptObject() const;
-    virtual void Function064();
-    virtual void Function068();
-    virtual void Function06c();
-    virtual void Function070();
-    virtual void Function074();
-    virtual void Function078();
-    virtual void Function07c();
-    virtual void Function080();
-    virtual void Function084();
-    virtual void Function088();
-    virtual void Function08c();
-    virtual void Function090();
-    virtual CSoldierObject* AsSoldierObject();
-    virtual void Function098();
-    virtual void Function09c();
-    virtual void Function0a0();
-    virtual void Function0a4();
-    virtual void Function0a8();
-    virtual void Function0ac();
-    virtual void Function0b0();
-    virtual void Function0b4();
-    virtual void Function0b8();
-    virtual void Function0bc();
-    virtual void Function0c0();
-    virtual void Function0c4();
-    virtual void Function0c8();
-    virtual AIDoodadView* GetAIDoodad();
-};
+#include "game/ISceneNode.h"
+
 
 class CPlayerObject;
 
@@ -277,12 +226,12 @@ void BIFunc_SetObjInfo(int** stack, void* object) {
     bool result = false;
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
     int which = *(*stack - (count - 1));
-    BSObjectView* target = *(BSObjectView**)(*stack - (count - 2));
+    BSObject* target = *(BSObject**)(*stack - (count - 2));
     int value = *(*stack - (count - 3));
 
     switch (which) {
     case 2: {
-        BSObjectView* script = g_scene.GetPlayer(0)->GetScriptObject();
+        BSObject* script = g_scene.GetPlayer(0)->GetScriptObject();
 
         if (script) {
             MOH_mechanic_Struct* core = (MOH_mechanic_Struct*)script->trigger->core; // the player's record

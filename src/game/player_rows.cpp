@@ -18,28 +18,8 @@
 #include "game/CMatrix.h"
 
 
-class CPlayerObject {
-public:
-    void GetUpward(CVector3&) const;
-    void GetForward(CVector3&) const;
-    void GetRightward(CVector3&) const;
-    void GetPosition(CVector3&) const;
-    void Orthonormalize();
-    void Yaw(float);
-    void Roll(float);
-    void Pitch(float);
+#include "game/CPlayerObject.h"
 
-    CVector3 UpRow() const { return m_tm.up; }
-    CVector3 ForwardRow() const { return m_tm.front; }
-    CVector3 RightRow() const { return m_tm.right; }
-    CVector3 PositionRow() const { return m_tm.pos; }
-
-    unsigned char unknown00[128];
-    CMatrix m_tm;
-    unsigned char unknown0c0[476];
-    float m_yaw;
-    float m_pitch;
-};
 
 void CPlayerObject::GetUpward(CVector3& v) const {
     v = UpRow();

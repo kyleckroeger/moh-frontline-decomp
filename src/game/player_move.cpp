@@ -19,32 +19,8 @@
 #include "game/CMatrix.h"
 
 
-class CPlayerObject {
-public:
-    void Rotate(CVector3, float);
-    void Move(CVector3);
-    void SetBasis(CVector3, CVector3, CVector3);
-    void SetPosition(CVector3);
-    void SetTMLocalToWorld(const CMatrix&);
+#include "game/CPlayerObject.h"
 
-    CVector3 UpRow() const { return m_tm.up; }
-    CVector3 ForwardRow() const { return m_tm.front; }
-    CVector3 RightRow() const { return m_tm.right; }
-    CVector3 PositionRow() const { return m_tm.pos; }
-
-    unsigned char unknown00[128];
-    CMatrix m_tm;
-    CMatrix m_cameraTM;
-    unsigned char unknown100[392];
-    CVector3 m_position;
-    unsigned char unknown298[4];
-    float m_yaw;
-    float m_pitch;
-    unsigned char unknown2a4[242];
-    unsigned char unknown396 : 6;
-    unsigned char m_flag396a : 1;
-    unsigned char m_flag396b : 1;
-};
 
 extern CVector3 g_CameraOffset;
 
@@ -71,7 +47,7 @@ void CPlayerObject::SetTMLocalToWorld(const CMatrix& tm) {
     float roll;
     tm.ToEulerXYZ(m_pitch, roll, m_yaw);
     m_cameraTM.BuildTrans(g_CameraOffset);
-    if (!m_flag396a || m_flag396b)
+    if (!m_noExplosionPush || m_flag396_01)
         m_cameraTM.RotateX(m_pitch);
     m_position = PositionRow();
 }

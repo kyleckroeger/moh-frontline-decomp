@@ -205,7 +205,7 @@ public:
     void BeginPathMotionUpdate(float);
     void AttemptCollisionDamage(const CCollision&);
 
-    ExtentNodeView* Extent(int i) const { return ((ExtentNodeView* const*)&data0c)[i]; }
+    ExtentNodeView* Extent(int i) const { return ((ExtentNodeView* const*)&m_extentMinX)[i]; }
 
     unsigned char unknown024[12];
     CStaticMesh* m_mesh;

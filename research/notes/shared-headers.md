@@ -1283,3 +1283,21 @@ cdbgeom_volbox_ctor/_line, light (stripped label), 6 no_compile.
 fiber, anim_obj, collision. Left: animated_volume (a view-only `AddContact(const SClsnContact&, int)` that needs
 SClsnContact's members: collision.cpp's m_point/m_normal/m_depth/data24/data28 vs its m_separation/m_vector0/
 m_vector1/m_index; SClsnContact has no shared header yet) and projectilebullet (function set).
+
+### CPlayerObject row accessors; ISceneNode's extent entries named (2026-12-06, hA5)
+
+- Ruling 11: CPlayerObject.h gains UpRow/ForwardRow/RightRow/PositionRow (m_tm's rows; names inferred from
+  player_rows). **2 moved**: player_rows, player_move. CycleWeapon's result is bool (player_weapon.cpp, the defining
+  file; the header had void). CurrentWeapon/CurrentPlayerWeapon are not added yet: CurrentWeapon reads
+  CPlayerWeaponObject::m_weapon, so it needs a two-header inline (drafted, scratch/port1/hA5/park/), and its only
+  users (player_weapon, player_draw) still stop on their own CWeapon/CPlayerWeaponObject/ISceneNode views.
+- ISceneNode +0xc..+0x18: `void* m_extentMinX, m_extentMaxX, m_extentMinY, m_extentMaxY` (were int data0c..data18):
+  the node's entries in CScene's two sorted extent lists. hA4's note of a clash at +0xc was a misread: scene_draw's
+  m_nextVisible is at +0x28, a derived class's field after a 0x24-byte ISceneNode; the only real name at +0xc is
+  scene_rmextents' `m_extentNodes[4]`, and the bound each holds is fixed by the units that write them (anim_obj,
+  animplayer, collisionvolume, hierobject, world_object: min x, max x, min y, max y; hearingvolume's MinX..MaxY).
+  Separate members rather than the array keep the inline constructor's member-initialiser form. Users renamed: those
+  seven plus camera and static_obj_type (collisionvolume's Extent helper takes void*); scene_rmextents' own view
+  takes the header's names (fields and SExtent's node/start) but stays: on the header its SExtent copies go through
+  __copy (the header's SExtent has a user constructor). **1 moved** onto ISceneNode.h: bsbifunc_setobjinfo. All 150
+  ISceneNode.h users verify.

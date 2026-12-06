@@ -76,7 +76,7 @@ public:
         unsigned char unknown5[11];
     };
 
-    ISceneNode() : m_scenePrev(0), m_sceneNext(0), data0c(0), data10(0), data14(0), data18(0), data1c(0), data20(0) {}
+    ISceneNode() : m_scenePrev(0), m_sceneNext(0), m_extentMinX(0), m_extentMaxX(0), m_extentMinY(0), m_extentMaxY(0), data1c(0), data20(0) {}
     virtual ~ISceneNode() {}
     virtual void BeginUpdate(float) {}
     virtual void UpdateAI(float) {}
@@ -132,10 +132,12 @@ public:
     // the scene's list of every node (CScene m_head/m_tail): scene.cpp walks it through +0x8
     ISceneNode* m_scenePrev;
     ISceneNode* m_sceneNext;
-    int data0c;
-    int data10;
-    int data14;
-    int data18;
+    // the node's entries in the scene's sorted extent lists (scene_rmextents links them; anim_obj, animplayer,
+    // collisionvolume, hierobject, world_object store the bounds' min x, max x, min y, max y into them)
+    void* m_extentMinX;
+    void* m_extentMaxX;
+    void* m_extentMinY;
+    void* m_extentMaxY;
     int data1c;
     int data20;
 };

@@ -229,7 +229,7 @@ public:
     void BeginPathMotionUpdate(float);
     void AttemptCollisionDamage(const CCollision&);
 
-    ExtentNodeView* Extent(int i) const { return ((ExtentNodeView* const*)&data0c)[i]; }
+    ExtentNodeView* Extent(int i) const { return ((ExtentNodeView* const*)&m_extentMinX)[i]; }
 
     unsigned char unknown024[12];
     CStaticMesh* m_mesh;
@@ -625,10 +625,10 @@ void CHierObject::AttemptUpdate(float dt) {
         CVector3 min;
         CVector3 max;
         ((IVolume*)&m_volume)->GetExtents(min, max);
-        ((ExtentNodeView*)data0c)->m_value = min.x;
-        ((ExtentNodeView*)data14)->m_value = min.y;
-        ((ExtentNodeView*)data10)->m_value = max.x;
-        ((ExtentNodeView*)data18)->m_value = max.y;
+        ((ExtentNodeView*)m_extentMinX)->m_value = min.x;
+        ((ExtentNodeView*)m_extentMinY)->m_value = min.y;
+        ((ExtentNodeView*)m_extentMaxX)->m_value = max.x;
+        ((ExtentNodeView*)m_extentMaxY)->m_value = max.y;
     }
 }
 

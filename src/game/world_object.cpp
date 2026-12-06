@@ -1033,10 +1033,10 @@ void CWorldObject::BeginUpdate(float dt) {
     if (m_requests.m_count)
         ServiceDataStreamer(dt);
     m_volume.GetExtents(low, high);
-    ((WorldBoundView*)data0c)->key = low.x;
-    ((WorldBoundView*)data14)->key = low.y;
-    ((WorldBoundView*)data10)->key = high.x;
-    ((WorldBoundView*)data18)->key = high.y;
+    ((WorldBoundView*)m_extentMinX)->key = low.x;
+    ((WorldBoundView*)m_extentMinY)->key = low.y;
+    ((WorldBoundView*)m_extentMaxX)->key = high.x;
+    ((WorldBoundView*)m_extentMaxY)->key = high.y;
 }
 
 // Draw

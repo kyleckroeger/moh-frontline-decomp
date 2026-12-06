@@ -96,7 +96,7 @@ struct ExtentNodeView {
     float m_value;
 };
 
-inline ExtentNodeView* Extent(int node) {
+inline ExtentNodeView* Extent(void* node) {
     return (ExtentNodeView*)node;
 }
 
@@ -181,17 +181,17 @@ void CCollisionVolume::BeginUpdate(float) {
         CVector3 min;
         CVector3 max;
         ((IVolumeView*)m_volume)->GetExtents(min, max);
-        Extent(data0c)->m_value = min.x;
-        Extent(data14)->m_value = min.y;
-        Extent(data10)->m_value = max.x;
-        Extent(data18)->m_value = max.y;
+        Extent(m_extentMinX)->m_value = min.x;
+        Extent(m_extentMinY)->m_value = min.y;
+        Extent(m_extentMaxX)->m_value = max.x;
+        Extent(m_extentMaxY)->m_value = max.y;
     } else {
         CVector3 position;
         GetPosition(position);
-        Extent(data0c)->m_value = position.x;
-        Extent(data14)->m_value = position.y;
-        Extent(data10)->m_value = position.x;
-        Extent(data18)->m_value = position.y;
+        Extent(m_extentMinX)->m_value = position.x;
+        Extent(m_extentMinY)->m_value = position.y;
+        Extent(m_extentMaxX)->m_value = position.x;
+        Extent(m_extentMaxY)->m_value = position.y;
     }
 }
 

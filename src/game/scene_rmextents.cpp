@@ -14,13 +14,16 @@
 class ISceneNode {
 public:
     struct SExtent {
-        ISceneNode* m_node;
-        bool m_max;
+        ISceneNode* node;
+        bool start;
         unsigned char unknown05[11];
     };
 
     unsigned char unknown00[12];
-    void* m_extentNodes[4];
+    void* m_extentMinX;
+    void* m_extentMaxX;
+    void* m_extentMinY;
+    void* m_extentMaxY;
 };
 
 /* the standard placement new (inferred; no header in this unit) */
@@ -63,7 +66,7 @@ public:
 
 /* inferred inline predicate */
 inline bool IsExtent(const ISceneNode::SExtent& e, ISceneNode* node, bool max) {
-    return e.m_node == node && e.m_max == max;
+    return e.node == node && e.start == max;
 }
 
 class CScene {
@@ -97,24 +100,24 @@ inline void RemoveExtent(dwi::list<ISceneNode::SExtent>& extents, ISceneNode* no
 
 void CScene::AddNodeExtents(ISceneNode& node) {
     ISceneNode::SExtent extent;
-    extent.m_node = &node;
-    extent.m_max = true;
-    node.m_extentNodes[0] = m_extents128.push_back(extent);
-    extent.m_max = false;
-    node.m_extentNodes[1] = m_extents128.push_back(extent);
-    extent.m_max = true;
-    node.m_extentNodes[2] = m_extents172.push_back(extent);
-    extent.m_max = false;
-    node.m_extentNodes[3] = m_extents172.push_back(extent);
+    extent.node = &node;
+    extent.start = true;
+    node.m_extentMinX = m_extents128.push_back(extent);
+    extent.start = false;
+    node.m_extentMaxX = m_extents128.push_back(extent);
+    extent.start = true;
+    node.m_extentMinY = m_extents172.push_back(extent);
+    extent.start = false;
+    node.m_extentMaxY = m_extents172.push_back(extent);
 }
 
 void CScene::RemoveNodeExtents(ISceneNode& node) {
     RemoveExtent(m_extents128, &node, true);
-    node.m_extentNodes[0] = 0;
+    node.m_extentMinX = 0;
     RemoveExtent(m_extents128, &node, false);
-    node.m_extentNodes[1] = 0;
+    node.m_extentMaxX = 0;
     RemoveExtent(m_extents172, &node, true);
-    node.m_extentNodes[2] = 0;
+    node.m_extentMinY = 0;
     RemoveExtent(m_extents172, &node, false);
-    node.m_extentNodes[3] = 0;
+    node.m_extentMaxY = 0;
 }

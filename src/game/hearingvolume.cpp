@@ -199,10 +199,10 @@ public:
     CVector3 ForwardRow() const { return m_tm.front; }
     CVector3 RightRow() const { return m_tm.right; }
     CVector3 PositionRow() const { return m_tm.pos; }
-    SortKeyView* MinX() const { return (SortKeyView*)data0c; }
-    SortKeyView* MaxX() const { return (SortKeyView*)data10; }
-    SortKeyView* MinY() const { return (SortKeyView*)data14; }
-    SortKeyView* MaxY() const { return (SortKeyView*)data18; }
+    SortKeyView* MinX() const { return (SortKeyView*)m_extentMinX; }
+    SortKeyView* MaxX() const { return (SortKeyView*)m_extentMaxX; }
+    SortKeyView* MinY() const { return (SortKeyView*)m_extentMinY; }
+    SortKeyView* MaxY() const { return (SortKeyView*)m_extentMaxY; }
 
     CStaticObject* m_owner;
     unsigned char unknown28[8];
