@@ -3011,3 +3011,4 @@ Caveats told to the user: 100% may be unreachable (declined forms, unreproducibl
 - 2026-12-06 [port hB] shared headers: CPlayerWeaponObject.h (CAnimObject subclass, 0x31e0; 11 units moved, 27 -> 16) and CBullet.h (IMovingSceneNode subclass, 82 slots; 6 units moved, 19 -> 13); EWeaponShootType guarded. Image identical.
 - 2026-12-06 [port hA4] shared headers: CVector3 +3 (bsbifunc_setobjinfo pad after a 12-byte view; player_weapon, sound: view Normalize = header Unitize), CMatrix +2 (player_weapon, sound).
 - 2026-12-06 [port dB] BPD: include/game/BPDFile.h (header, core, 15 MOH_* records, light volumes, tweakers); propdat on it; GAME_PTR32 for the core's list/script-name fields in 7 more views (soundoffset, bsmessage, objcreate_*). Image identical.
+- 2026-12-06 [port rA2] routes: multiplayer route_7_2..route_7_8 (pads 2, level_7_N.cpp probes), each identical to its control incl. player and frame hashes; all 27 levels on the disc now have a recorded route.

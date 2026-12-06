@@ -669,6 +669,11 @@ card folder before each run, because a save left by one run changes the next.
     game pauses at once for the unplugged controller 2). A real split-screen deathmatch,
     identical to its control including the player hash and every frame to update 22,710. First
     proof of `InitMultiplayer` and `UserInterface::DrawFragCount` (marked `route_7_1`).
+  - The other seven multiplayer levels the same way (`route_7_2`..`route_7_8`, `level_7_N.cpp`,
+    `pads 2`, 240 s runs): each a two-player deathmatch that moves, identical to its control
+    including the player hash and every frame to the end of the shorter run: 7_2 (to update
+    17,910), 7_3 (25,170), 7_4 (24,570), 7_5 (17,460), 7_6 (21,240), 7_7 (13,830), 7_8 (42,780).
+    All 27 levels on the disc now have a route.
 
 ### Capturing a draft's graphics commands
 
