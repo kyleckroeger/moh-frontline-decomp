@@ -113,6 +113,22 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   After merge 1, batch 1 and merge 2: .bss 59,340 -> 53,872 B; .data 20,234 -> 18,650 B; .sbss
   491 -> 300 B (before batch 2).
 
+- 2026-12-06 hC merge: staticmesh.cpp whole (15 units -> `staticmesh`, 8,092 B code unchanged).
+  The original was compiled RTTI on and **-inline auto,deferred** (evidence: ~CStaticMesh inlined
+  into the earlier ~CStaticAnimMesh; IsFoggingEnabled's weak copy first in the file; function statics
+  numbered against image order, bReady$594 < CurIndexType$720; offsetPtr copies in reverse first-use
+  order), so the source is in reverse image order. Also needed: MSHNode's copy constructor under
+  `#pragma dont_inline` (DrawNode calls it); CStaticAnimMesh::Relocate defined last (template block
+  order); the CMSHMatBin(int) and both CMshSimpleBin constructors out of line as linker-stripped gap
+  functions with their real bodies (they place MSHMaterial's weak destructor after Render and give the
+  RTTI record order CUcodeRenderBin < MSHMaterial < CMSHMatBin < CMshSimpleBin; manifest
+  `linker_stripped`); `CStaticAnimMesh : private CStaticMesh` (its RTTI record has no base list, which
+  CW writes for a private base). The unit owns .data 0x8018b400 (272 B: g_GCFogType, 4 tables, 5
+  base lists; the weak CRenderBin/CUcodeRenderBin tables stripped), .sdata 68 B (8 RTTI records),
+  .rodata 132 B, .sbss 61 B (13 statics + 4 guards), .bss 720 B, .sdata2 40 B.
+  research/data/bss/staticmesh.cpp and research/data/init/staticmesh.cpp removed.
+  unowned_data.py: .data 18,650 -> 18,410, .rodata 9,164 -> 9,069, .sbss 296 -> 250, .sdata 637 -> 577 B.
+
 ## What is left (after uA2, 2026-12-06) and why
 - Data-only original files have no unit (no unit without .text exists yet; question 6 queued):
   gcscratchpad.cpp (g_scratch_pad 16 KB, SPR_BEGIN/SPR_END), AX's DSPCode.c (axDspSlave 6.6 KB),
@@ -124,8 +140,7 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   _AnimObj_StateSelFuncArray, _AnimObj_StateDef), matrix (Rotate unmatched; its data is owned now),
   bsbifunc's prompt statics, objcreate's queue/destroy statics, player's camera/crosshair statics,
   debug_prof's none left. AIObject.cpp's g_paioAIObjectListStart: users span the whole file with
-  mixed -inline/RTTI flags. staticmesh.cpp is fully matched since 84513bf4 but is 16 units with
-  mixed RTTI flags and weak/file duplicates: a large merge (13 .sbss statics, vtables, RTTI).
+  mixed -inline/RTTI flags. (staticmesh.cpp: merged and owned, hC 2026-12-06.)
 - Owner not settled by the evidence (question 7): vgPadStatus/gPadStatus (pad.cpp or ipad.cpp),
   giPADStarted/OldCallBack, memclass, sndfb/sndfxnummodules/filehead and modlist/conlist/
   SNDMIXfxv2inited (the smixc.c / smix_restorefx2 / sfxrevc.c file map is inconsistent),

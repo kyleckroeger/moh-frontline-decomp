@@ -103,7 +103,8 @@ on the disc, swapped once by CharRelocateSkeleton, flag 0x8000).
 
 `include/game/StaticMeshFile.h`: `StaticMesh` (header, 48 bytes), `MSHChunk`, `MSHNode`,
 `MSHDisplayList`; every stored offset is `GAME_PTR32`. Byte order documented (big-endian, never
-swapped by the game). The material records (`CMSHMatBin`, constructed in place over the file) and
+swapped by the game). The material records (`CMSHMatBin`, constructed in place over the file; declared in
+`include/game/CMSHMatBin.h` since 2026-12-06, hC, 0x70 bytes) and
 the attach node (`MSHAttachNode`: a `CMatrix` and a CRC; both its users keep their own CMatrix
 view) stay in the units (questions 7, 8).
 

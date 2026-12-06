@@ -981,3 +981,23 @@ names (m_drawer/m_drawData unions).
   inline accessors (bsbifunc_reload ClearReloading, player_weapon_drawenabled CanAddAmo/GetType: policy question),
   weaponfactory (+0x24 used as a CWeapon* free-list link; CStaticObject.h has `int data24`), player_crouch (a
   m_dumpInfo at +0x30e4: a soldier field read through a CWeapon view).
+
+## CMSHMatBin and the staticmesh.cpp merge (2026-12-06, agent hC, port-first item 1/4)
+
+The fragments disagreed on the bin bases; the original settles them: `__dt__10CMSHMatBin` calls
+`__dt__11MSHMaterial` (which calls `__dt__10CRenderBin`) and `__dt__13CMshSimpleBin` reaches
+`__dt__15CUcodeRenderBin`, so CMSHMatBin : MSHMaterial : CRenderBin and CMshSimpleBin : CUcodeRenderBin
+(the CRenderBin-derived views of staticmesh_draw/_render/_simplebin were reduced views).
+A header-only move of the bin units can't verify: on a shared header the unit defining the key
+function (Render/Link, Init/IsUsed/Link) compiles the class's global table, which no fragment owns.
+So the file was merged whole instead (see research/notes/unowned-data.md), and the classes got
+`include/game/CMSHMatBin.h` (MSHMaterial, CMSHMatBin; 0x70 bytes; GX objects typed when the SDK's
+GXStruct.h is in, else word arrays; shape and chunk queue as GAME_PTR32 since the record lives in the
+mesh file). CMshSimpleBin stays in staticmesh.cpp (only that file uses it). `StaticMeshFile.h`:
+MSHChunk gets `next` (+0x10, the material's draw queue), MSHNode `chunkCount` (+4) and, where
+CVector3.h is included, the box (axis0-2, center), flags and the declared weak copy constructor.
+The 15 staticmesh units' own CStaticMesh/CStaticAnimMesh/CRenderBin/CMatrix/CVector3 views are gone
+with them (CStaticMesh views: 8 -> 5 units; the merged unit uses CStaticMesh.h, CRenderBin.h,
+CUcodeRenderBin.h, CVector3.h, CMatrix.h, CPlane.h, StaticMeshFile.h, ShapeFile.h). Still local
+views in it: the camera (slot 0x40 GetPosition, near/far, frustum at +0x150), CDrawContext, the
+DMA tag/packet, light volume, dynamic light, fog, g_config.

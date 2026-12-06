@@ -18,12 +18,12 @@
     "on",
     "-O4,p",
     "-inline",
-    "auto",
+    "auto,deferred",
     "-pragma",
     "cats off",
     "-nosyspath",
     "-RTTI",
-    "off",
+    "on",
     "-str",
     "reuse,readonly",
     "-use_lmw_stmw",
@@ -32,15 +32,24 @@
     "on"
   ],
   "include_dirs": [
+    "include/dolsdk2001",
+    "include/dolsdk2001/libc",
     "include"
   ],
   "strip_unused": true,
-  "source_root": "scratch/game",
+  "source_root": "src/game",
+  "linker_stripped": {
+    "functions": [
+      "__ct__10CMSHMatBinFi",
+      "__ct__13CMshSimpleBinFv",
+      "__ct__13CMshSimpleBinFi"
+    ]
+  },
   "sections": [
     {
       "name": ".text",
-      "address": "0x800f32a0",
-      "size": 500,
+      "address": "0x800f14f8",
+      "size": 8092,
       "type": 1
     },
     {
@@ -51,25 +60,73 @@
     },
     {
       "name": "extab",
-      "address": "0x8000f738",
-      "size": 8,
+      "address": "0x8000f680",
+      "size": 192,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 24
+      "linked_size": 244,
+      "stripped_objects": [
+        "@773",
+        "@784",
+        "@801"
+      ]
     },
     {
       "name": "extabindex",
-      "address": "0x80016394",
-      "size": 12,
+      "address": "0x800162bc",
+      "size": 228,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 36
+      "linked_size": 276,
+      "stripped_objects": [
+        "@774",
+        "@785",
+        "@802"
+      ]
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8017a128",
+      "size": 132,
+      "type": 1
+    },
+    {
+      "name": ".data",
+      "address": "0x8018b400",
+      "size": 272,
+      "type": 1,
+      "linked_offset": 0,
+      "linked_size": 328,
+      "stripped_objects": [
+        "__vt__15CUcodeRenderBin",
+        "__vt__10CRenderBin"
+      ]
     },
     {
       "name": ".bss",
       "address": "0x802da520",
-      "size": 528,
+      "size": 720,
       "type": 8
+    },
+    {
+      "name": ".sdata",
+      "address": "0x8034e320",
+      "size": 68,
+      "type": 1
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034ed00",
+      "size": 61,
+      "type": 8
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x80351070",
+      "size": 40,
+      "type": 1,
+      "linked_offset": 32,
+      "linked_size": 72
     }
   ],
   "functions": [
@@ -78,6 +135,42 @@
       "address": "0x800f3360",
       "size": 308,
       "binding": 0
+    },
+    {
+      "name": "IsFoggingEnabled__11CStaticMeshFv",
+      "address": "0x800f14f8",
+      "size": 12,
+      "binding": 2
+    },
+    {
+      "name": "Draw__15CStaticAnimMeshFR12CDrawContexti",
+      "address": "0x800f15e4",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "__dt__15CStaticAnimMeshFv",
+      "address": "0x800f1634",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "ticksPerFrame__15CStaticAnimMeshCFv",
+      "address": "0x800f1504",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "numFrames__15CStaticAnimMeshCFv",
+      "address": "0x800f1510",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "Init__11CStaticMeshFv",
+      "address": "0x800f25bc",
+      "size": 1788,
+      "binding": 1
     },
     {
       "name": "offsetPtr<P10StaticMesh>__FRPP10StaticMeshi",
@@ -90,6 +183,96 @@
       "address": "0x800f32a0",
       "size": 24,
       "binding": 2
+    },
+    {
+      "name": "Init__15CStaticAnimMeshFPvb",
+      "address": "0x800f151c",
+      "size": 200,
+      "binding": 1
+    },
+    {
+      "name": "Draw__11CStaticMeshFR12CDrawContexti",
+      "address": "0x800f1e64",
+      "size": 556,
+      "binding": 1
+    },
+    {
+      "name": "__dt__11CStaticMeshFv",
+      "address": "0x800f2510",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "Link__10CMSHMatBinFP7CDmaTagR10CDmaPacket",
+      "address": "0x800f1690",
+      "size": 1480,
+      "binding": 1
+    },
+    {
+      "name": "UpdateLightingParams__FR10CDmaPacket",
+      "address": "0x800f2ce4",
+      "size": 1252,
+      "binding": 1
+    },
+    {
+      "name": "Render__10CMSHMatBinFR10CDmaPacketPv",
+      "address": "0x800f1c58",
+      "size": 328,
+      "binding": 1
+    },
+    {
+      "name": "__dt__11MSHMaterialFv",
+      "address": "0x800f1da0",
+      "size": 92,
+      "binding": 2
+    },
+    {
+      "name": "Init__13CMshSimpleBinFv",
+      "address": "0x800f1dfc",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "IsUsed__13CMshSimpleBinFv",
+      "address": "0x800f1e58",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "Link__13CMshSimpleBinFP7CDmaTagR10CDmaPacket",
+      "address": "0x800f1e60",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "DrawNode__11CStaticMeshFR7MSHNodeUl",
+      "address": "0x800f2090",
+      "size": 800,
+      "binding": 2
+    },
+    {
+      "name": "__ct__7MSHNodeFRC7MSHNode",
+      "address": "0x800f23b0",
+      "size": 132,
+      "binding": 2
+    },
+    {
+      "name": "SetLightVolume__11CStaticMeshFP14BPDLightVolume",
+      "address": "0x800f2434",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "InitClass__11CStaticMeshFP11CRenderListP7CScreen",
+      "address": "0x800f2478",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "__ct__11CStaticMeshFP10StaticMeshb",
+      "address": "0x800f2558",
+      "size": 100,
+      "binding": 1
     },
     {
       "name": "offsetPtr<10CMSHMatBin>__FRP10CMSHMatBini",
@@ -126,22 +309,96 @@
       "address": "0x800f32d0",
       "size": 24,
       "binding": 2
+    },
+    {
+      "name": "Init__11CStaticMeshFPvb",
+      "address": "0x800f2cb8",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "__dt__10CMSHMatBinFv",
+      "address": "0x800f31c8",
+      "size": 108,
+      "binding": 2
+    },
+    {
+      "name": "__dt__13CMshSimpleBinFv",
+      "address": "0x800f3234",
+      "size": 108,
+      "binding": 2
     }
   ],
   "externals": {
+    "DCFlushRange": "0x80111880",
+    "EnableFogging__11CStaticMeshFb": "0x800b327c",
+    "EnableLighting__11CStaticMeshFb": "0x800aa1a8",
+    "FastInverse__7CMatrixFRC7CMatrix": "0x8008f8fc",
+    "GXCallDisplayList": "0x8012ff14",
+    "GXClearVtxDesc": "0x8012b554",
+    "GXInitLightColor": "0x8012d39c",
+    "GXInitLightPos": "0x8012d370",
+    "GXInitTexObj": "0x8012da0c",
+    "GXInitTexObjCI": "0x8012dc80",
+    "GXInitTlutObj": "0x8012e080",
+    "GXLoadLightObjImm": "0x8012d3c4",
+    "GXLoadPosMtxImm": "0x80130238",
+    "GXLoadTexObj": "0x8012e02c",
+    "GXLoadTlut": "0x8012e0c8",
+    "GXSetAlphaCompare": "0x8012f4e4",
+    "GXSetBlendMode": "0x8012fa78",
+    "GXSetChanAmbColor": "0x8012d50c",
+    "GXSetChanCtrl": "0x8012d828",
+    "GXSetChanMatColor": "0x8012d674",
+    "GXSetColorUpdate": "0x8012fb7c",
+    "GXSetCullMode": "0x8012c63c",
+    "GXSetFog": "0x8012f7c8",
+    "GXSetNumChans": "0x8012d7dc",
+    "GXSetNumTevStages": "0x8012f794",
+    "GXSetNumTexGens": "0x8012bf4c",
+    "GXSetTevOp": "0x8012ee78",
+    "GXSetTevOrder": "0x8012f5b8",
+    "GXSetTexCoordGen2": "0x8012bc7c",
+    "GXSetVtxAttrFmt": "0x8012b5a0",
+    "GXSetVtxDesc": "0x8012b08c",
+    "GXSetZCompLoc": "0x8012fc74",
+    "GXSetZMode": "0x8012fbfc",
+    "GetGAMECUBEMatrix34__7CMatrixCFRA3_A4_f": "0x8008eefc",
     "InitClass__7CMatrixFv": "0x80090b78",
+    "Init__10CRenderBinFv": "0x80073b2c",
+    "IsLightingEnabled__11CStaticMeshFv": "0x800acfac",
+    "IsUsed__10CRenderBinFv": "0x80073b84",
+    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket": "0x80076e20",
+    "Link__15CUcodeRenderBinFP7CDmaTagR10CDmaPacket": "0x80076e14",
+    "Multiply__7CMatrixFRC7CMatrixRC7CMatrix": "0x8008fc50",
+    "OSReport": "0x80112520",
+    "Register__11CRenderListFR10CRenderBin": "0x800f127c",
+    "Render__10CRenderBinFR10CDmaPacketPv": "0x80076e18",
+    "Render__11CRenderListFR10CRenderBinPv": "0x800f1168",
+    "TransformPoint__7CMatrixCFR8CVector38CVector3": "0x8008fab0",
+    "TransformToLocal__7CMatrixCF8CVector3": "0x8008fa08",
+    "TransformVector__7CMatrixCFR8CVector38CVector3": "0x8008fa84",
+    "__as__7CMatrixFRC7CMatrix": "0x80090b34",
     "__dl__FPv": "0x8001ca2c",
     "__dt__10CRenderBinFv": "0x80074290",
-    "__dt__13CMshSimpleBinFv": "0x800f3234",
     "__dt__15CUcodeRenderBinFv": "0x80074304",
     "__register_global_object": "0x801381bc",
     "__vt__10CRenderBin": "0x80183c5c",
-    "__vt__13CMshSimpleBin": "0x8018b4d4",
     "__vt__15CUcodeRenderBin": "0x80183c40",
+    "g_config": "0x80196a80",
+    "memset": "0x80009410",
+    "offsetPtr<9ShapeFile>__FRP9ShapeFilei": "0x80076fcc",
+    "offsetPtr<Ul>__FRPUli": "0x80044cac",
+    "offsetPtr<f>__FRPfi": "0x80044c94",
+    "offsetPtr<v>__FRPvi": "0x80044d24",
     "s_ClassInit__7CMatrix": "0x8034eab0"
   },
   "undefined_in_discarded_code": [],
-  "discarded_functions": [],
+  "discarded_functions": [
+    "__ct__10CMSHMatBinFi",
+    "__ct__13CMshSimpleBinFv",
+    "__ct__13CMshSimpleBinFi"
+  ],
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
@@ -151,7 +408,21 @@
   "original_file": "staticmesh.cpp",
   "original_file_index": 9367,
   "weak_duplicates": [
+    "EnableFogging__11CStaticMeshFb",
+    "EnableLighting__11CStaticMeshFb",
+    "Init__10CRenderBinFv",
+    "IsLightingEnabled__11CStaticMeshFv",
+    "IsUsed__10CRenderBinFv",
+    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket",
+    "Link__15CUcodeRenderBinFP7CDmaTagR10CDmaPacket",
+    "Render__10CRenderBinFR10CDmaPacketPv",
     "__dt__10CRenderBinFv",
-    "__dt__15CUcodeRenderBinFv"
+    "__dt__15CUcodeRenderBinFv",
+    "__vt__10CRenderBin",
+    "__vt__15CUcodeRenderBin",
+    "offsetPtr<9ShapeFile>__FRP9ShapeFilei",
+    "offsetPtr<Ul>__FRPUli",
+    "offsetPtr<f>__FRPfi",
+    "offsetPtr<v>__FRPvi"
   ]
 }

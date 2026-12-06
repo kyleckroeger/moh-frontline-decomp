@@ -13,8 +13,9 @@
 // class with a vtable and GXTexObj/GXTlutObj fields), so they stay declared in the files that
 // use them (disc-formats.md question 7).
 //
-// Layout: StaticMesh 48 bytes; MSHChunk 32; MSHNode 96 (chunk, a word, two children, then
-// 80 bytes: four vectors and four words, staticmesh_mshnode_copy.cpp); MSHDisplayList 36;
+// Layout: StaticMesh 48 bytes; MSHChunk 32 (+0x10: the next chunk of a material's draw queue,
+// set at run time); MSHNode 96 (chunks, their count, two children, then 80 bytes: four vectors
+// and four words, typed where the including file has CVector3.h; staticmesh.cpp); MSHDisplayList 36;
 // MSHAttachNode 80 (a matrix, a CRC; Soldier_object_attach.cpp).
 //
 // Names from the symbols: StaticMesh, MSHNode, MSHChunk, MSHAttachNode, MSHVertex_GC, CMSHMatBin
@@ -44,15 +45,32 @@ struct MSHChunk {
     GAME_PTR32(MSHNode) node;
     GAME_PTR32(CMSHMatBin) material;
     GAME_PTR32(MSHDisplayList) list;  // relocated through offsetPtr<void> (disc-formats.md)
-    unsigned char unknown0c[20];
+    unsigned char unknown0c[4];
+    GAME_PTR32(MSHChunk) next;  // runtime: the material's draw queue (CStaticMesh::DrawNode)
+    unsigned char unknown14[12];
 };
 
 struct MSHNode {
-    GAME_PTR32(MSHChunk) chunk;
-    unsigned char unknown04[4];
+#ifdef GAME_CVECTOR3_H
+    MSHNode(const MSHNode&);  // weak in the original (placed by staticmesh.cpp after DrawNode)
+#endif
+
+    GAME_PTR32(MSHChunk) chunk;  // the node's chunks (chunkCount of them), or none for an inner node
+    int chunkCount;
     GAME_PTR32(MSHNode) first;
     GAME_PTR32(MSHNode) second;
+#ifdef GAME_CVECTOR3_H /* the bounding box: three half-axes and the centre */
+    CVector3 axis0;
+    CVector3 axis1;
+    CVector3 axis2;
+    CVector3 center;
+    unsigned int flags;  // runtime: DrawNode's draw flags
+    int word54;
+    int word58;
+    int word5c;
+#else /* files without CVector3.h: the same bytes */
     unsigned char unknown10[80];
+#endif
 };
 
 struct StaticMesh {
