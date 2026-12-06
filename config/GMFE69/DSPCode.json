@@ -1,0 +1,62 @@
+{
+  "id": "DSPCode",
+  "source": "src/dolsdk2001/ax/DSPCode.c",
+  "category": "restored_library",
+  "compiler_family": "GC",
+  "compiler_version": "1.2.5n",
+  "compiler_flags": [
+    "-char",
+    "unsigned",
+    "-O4,p",
+    "-inline",
+    "auto",
+    "-sym",
+    "on",
+    "-nodefaults",
+    "-proc",
+    "gekko",
+    "-fp",
+    "hard",
+    "-Cpp_exceptions",
+    "off",
+    "-enum",
+    "int",
+    "-warn",
+    "pragmas",
+    "-requireprotos",
+    "-pragma",
+    "cats off",
+    "-DRELEASE"
+  ],
+  "include_dirs": [
+    "include/dolsdk2001",
+    "include/dolsdk2001/libc"
+  ],
+  "strip_unused": false,
+  "source_root": "src/dolsdk2001",
+  "sections": [
+    {
+      "name": ".data",
+      "address": "0x8018e2a0",
+      "size": 6624,
+      "type": 1
+    },
+    {
+      "name": ".sdata",
+      "address": "0x8034e4e8",
+      "size": 2,
+      "type": 1
+    }
+  ],
+  "functions": [],
+  "externals": {},
+  "undefined_in_discarded_code": [],
+  "discarded_functions": [],
+  "upstream": {},
+  "local_externals": [],
+  "discarded_local_functions": [],
+  "sda_externals": [],
+  "original_file": "DSPCode.c",
+  "original_file_index": 11214,
+  "data_only": true
+}

@@ -112,7 +112,7 @@ Run these from the repository root, after `tools/setup.py` and `tools/audit.py`.
 | `move_header.py CLASS UNIT...` | Apply `try_header.py`'s moved source to each unit, listing weak duplicates and parking the data they bring (weak table, exception records) as stripped objects; keep the unit if `one_unit.py` verifies it, else revert |
 | `try_dwi.py [--jobs 4] [--only UNIT...] [--out TSV]` | Move units with their own dwi container views onto `game/DwiContainers.h` and `game/DwiHashMap.h` in a copy, and verify as `try_header.py` does |
 | `dedupe_protos.py FILE HEADER...` | Delete a file's own prototypes of functions the given SDK headers declare (`notes/sdk-views.md`); check each with `one_unit.py` |
-| `gen_axdsp.py <out.cpp>` | Write `data/init/axDspSlave.cpp` (the AX DSP microcode) from the original ELF |
+| `gen_axdsp.py <out.c>` | Write `src/dolsdk2001/ax/DSPCode.c` (the data-only unit holding the AX DSP microcode) from the original ELF |
 | `uis_disasm.py FILE.scr --events\|--dis\|--find` | Disassemble shell screen scripts (UI Studio `.scr`; `docs/ShellScripts.md`). Output is game data: don't commit it. |
 | `bs_find.py LEVELDIR --calls NAME...\|--uses CLASS...` | Which level scripts call given built-ins, and where classes are placed. Output is game data. |
 | `gcdisc.py DISC.iso -\|OUTDIR [GLOB]` | List or extract files of a GameCube disc through its FST (keep output outside the repo or under `scratch/`) |

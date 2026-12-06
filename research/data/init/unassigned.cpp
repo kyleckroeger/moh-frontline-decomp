@@ -16,18 +16,10 @@ const float DEFAULT_FOV = 35.0f;
 extern const float TIME_STEP_EPSILON;
 const float TIME_STEP_EPSILON = 0.015625f;
 
-// .sdata, after destructor_queue.cpp's RTTI records and before ShellMenu.cpp's globals:
-// the scratch pad's bounds, the controllers and the player count.
-extern unsigned char g_scratch_pad[0x4000];
-void* SPR_BEGIN = g_scratch_pad;
-void* SPR_END = g_scratch_pad + 0x4000;
+// .sdata, ShellMenu.cpp's first global (its .sdata section symbol opens here): the player count.
 int g_NumPlayers = 1;
 
 // .sdata, after camera.cpp's RTTI records, before fader.cpp's.
-
-// .sdata, after pumhandler.cpp's globals, before animated_volume.cpp's RTTI records.
-// UserInterface_xfilestime.cpp reads it as a float.
-float alpha = 128.0f;
 
 // --- EA libraries ---------------------------------------------------------------
 
@@ -50,15 +42,6 @@ struct FONTDRIVEREXT {
 
 // .data, right after FONTcurrentdriverext: the built-in font, a whole "FNTG" font file
 // (0x1cf0 bytes, no pointers). Read by src/ea/fontinit.cpp.
-
-// File system options: the first word 12, no allocator hooks. .data; the file map places
-// it in SISamplingRate.c, but only the file system units use it. View from src/ea/hlafile.cpp.
-struct FILESYSOPTSVIEW {
-    int unknown00;
-    void* (*malloc)(const char*, int, int);
-    int (*mfree)(void*);
-};
-FILESYSOPTSVIEW gFileSysOpts = {12, 0, 0};
 
 // MPEG decoder tables (.data). The file map places them in hwvideodisplaylist.cpp, but
 // only the EA MPEG decoder units (gethdr, getblk, getpic) use them. MPDscan holds the
@@ -120,12 +103,3 @@ struct SndBankAsyncView { // view from src/ea/sbasync.c
 
 // .sdata, after saemsmbf.c's globals: the default envelope (stpparse.c).
 
-// .sdata, after animplayer.cpp's RTTI records: the path player's volume scale and bank
-// service flags (path_*.c).
-signed char volscale = 100;
-unsigned char bankservice = 0x20;
-
-// --- MSL ----------------------------------------------------------------------------
-// .sdata, after rand.c's data. MSL's float.c defines these (infinity and NaN bits).
-unsigned long __float_nan[1] = {0x7fffffff};
-unsigned long __float_huge[1] = {0x7f800000};

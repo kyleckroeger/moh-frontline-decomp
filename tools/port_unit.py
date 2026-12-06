@@ -211,7 +211,8 @@ def match(obj, original, file_index, duplicates=(), pooled=(), file_duplicates=(
             label = symbol["type"] == 2 and target is not None and is_label(target)
             if target is not None and (target["size"] == symbol["size"] or label) and offset is not None:
                 anchor(addresses, names[symbol["section"]], target["address"] - offset)
-    if not any(names[i] in addresses for i in layout):
+    if not (any(names[i] in addresses for i in layout) if layout else addresses):
+        # A data-only file (no compiled code) is placed by its named data objects.
         raise ValueError("No compiled function was found in the original file record"
                          if file_index is not None else "No compiled global function was found in the original")
     # Relocations pin the rest; repeat until no new section is placed.
@@ -568,6 +569,8 @@ def draft(args):
         discarded_local_functions=[f["name"] for f in discarded if f["binding"] == 0], sda_externals=sda)
     if file_index is not None:
         unit.update(original_file=original.symbols[file_index]["name"], original_file_index=file_index)
+    if not code:
+        unit["data_only"] = True
     else:
         unit["discarded_local_functions"] = []
     if label_functions:

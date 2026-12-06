@@ -1,3 +1,6 @@
+// clsn_table.cpp (data only): the file record clsn_table.cpp opens the original's .rodata at
+// 0x801707a0 (g_theCollisionTable) and has no code.
+//
 // g_theCollisionTable (.rodata 0x801707a0, 0x1b3 bytes): what the scene's sweep does
 // with a pair of collision types. There are 29 types and the table is the lower
 // triangle of a symmetric 29x29 matrix: the pair (a, b) with a <= b is entry
@@ -6,8 +9,6 @@
 // never queued for a collision test; otherwise the value is stored as the pair's order,
 // and the query passes order - 1 on to the collision (src/game/scene_query.cpp,
 // scene_fast.cpp: m_order = order > 1 ? order - 1 : 0).
-// Checked by research/tools/check_data.py.
-// settings: config/GMFE69/scene_visit.json
 
 extern const signed char g_theCollisionTable[435];
 const signed char g_theCollisionTable[435] = {

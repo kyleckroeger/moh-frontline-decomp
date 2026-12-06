@@ -612,7 +612,7 @@ card folder before each run, because a save left by one run changes the next.
     `CCSGVolume::TestCollision(const CTriangle&)`, which is itself reached only through
     that slot; the collision database tests its triangles through `CCDBTriangle`'s own
     functions (`TestCollisionWithTriGroups`), and `g_theCollisionTable`
-    (research/data/collision_table.cpp) pairs scene-node collision types, not volume
+    (src/game/clsn_table.cpp) pairs scene-node collision types, not volume
     shapes, so no pair dispatches to it. `hooks_boxtri_1_2.txt` calls it on 5,000 random
     boxes (some axis-aligned) and triangles (some degenerate) at update 3400: 3,637
     separated, 60 touching, 1,303 overlapping, the same sequence as the original.

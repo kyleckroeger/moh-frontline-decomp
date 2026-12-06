@@ -52,7 +52,7 @@ int AEMS_SendEvent(void*);
 
 extern char landmark[48];
 extern char timestamp[48];
-extern float alpha;
+float alpha = 128.0f; // UserInterface.cpp's only .sdata (its section symbol opens at alpha)
 
 extern char landmarkDisplayText[48];
 extern char timestampDisplayText[48];

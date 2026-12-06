@@ -24,10 +24,11 @@ void* MEM_fill(void*, int, int);
 void SISetSamplingRate(unsigned long);
 }
 
-extern volatile PADStatus vgPadStatus[4];
-extern PADStatus gPadStatus[4];
-extern int giPADStarted;
-extern PADSamplingCallback OldCallBack;
+// The file's data (its .bss and .sbss, in the original's order).
+volatile PADStatus vgPadStatus[4] __attribute__((aligned(32)));
+PADStatus gPadStatus[4];
+int giPADStarted;
+PADSamplingCallback OldCallBack;
 
 void iPADVBLUpdate(void) {
     PADStatus status[4];

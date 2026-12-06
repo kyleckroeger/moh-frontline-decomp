@@ -43,9 +43,21 @@
     },
     {
       "name": ".data",
-      "address": "0x801943d0",
-      "size": 40,
+      "address": "0x801942d0",
+      "size": 296,
       "type": 1
+    },
+    {
+      "name": ".bss",
+      "address": "0x80341838",
+      "size": 464,
+      "type": 8
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034f4d8",
+      "size": 12,
+      "type": 8
     }
   ],
   "functions": [
@@ -107,28 +119,20 @@
     "SNDMIXI_fxinit": "0x80160cc0",
     "SNDMIXI_modlapifxadd": "0x80160d54",
     "SNDMIXI_restorefx2__Fv": "0x80167a98",
-    "SNDMIXfxv2inited": "0x8034f4e0",
     "_restgpr_20": "0x80138a40",
     "_restgpr_22": "0x80138a48",
     "_restgpr_27": "0x80138a5c",
     "_savegpr_20": "0x801389f4",
     "_savegpr_22": "0x801389fc",
     "_savegpr_27": "0x80138a10",
-    "conlist": "0x8034f4dc",
-    "filehead": "0x803419d0",
     "filtermodsizetable": "0x80193e28",
-    "filtersizetable": "0x801942d0",
     "lastoutputchannels": "0x8034f4cc",
-    "mapchannel": "0x801942f8",
     "memset": "0x80009410",
-    "modlist": "0x8034f4d8",
     "pconhead": "0x8034f4c8",
     "pfilterlist": "0x8034f4bc",
     "phead": "0x8034f4c0",
     "pheaderinfo": "0x8034f4b8",
     "plisthead": "0x8034f4c4",
-    "sndfb": "0x80341838",
-    "sndfxnummodules": "0x803419c4",
     "sndmix": "0x80340eb0",
     "validstructoutputs": "0x8034f4d0"
   },
@@ -138,10 +142,7 @@
   "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
-    "SNDMIXfxv2inited",
-    "conlist",
     "lastoutputchannels",
-    "modlist",
     "pconhead",
     "pfilterlist",
     "phead",

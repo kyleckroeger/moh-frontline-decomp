@@ -129,11 +129,33 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   research/data/bss/staticmesh.cpp and research/data/init/staticmesh.cpp removed.
   unowned_data.py: .data 18,650 -> 18,410, .rodata 9,164 -> 9,069, .sbss 296 -> 250, .sdata 637 -> 577 B.
 
-## What is left (after uA2, 2026-12-06) and why
-- Data-only original files have no unit (no unit without .text exists yet; question 6 queued):
-  gcscratchpad.cpp (g_scratch_pad 16 KB, SPR_BEGIN/SPR_END), AX's DSPCode.c (axDspSlave 6.6 KB),
-  the input tables (masterEventTable, g_config_keymap 3.3 KB; grouped before UISActionProcess.c
-  but not referenced by it); probably MSL's errno (grouped before file_io.c).
+- 2026-12-06 uA3 batch 1 (rulings 6-7): **data-only units** and owners settled by file records.
+  The original's file records (STT_FILE) are each followed by one STT_SECTION marker per section
+  the file contributes; a record with data markers and no .text marker is a data-only file. They
+  settle every "unsettled" owner but one fragment choice (scratch/port1/uA3: frec.py, fileof.py,
+  survey.py). Tooling: port_unit places a unit with no code by its named data objects and writes
+  `"data_only": true`; project_build accepts such a unit only with a file record, data sections,
+  no code section and no function (tests/test_data_only.py).
+  New data-only units: gcscratchpad (g_scratch_pad .bss, SPR_BEGIN/SPR_END .sdata), keymap
+  (masterEventTable, g_config_keymap .data), clsn_table (g_theCollisionTable .rodata), UISError
+  (RuntimeErrorFnc), memvars (memclass), filesysopts (gFileSysOpts), systemvars (vbltmrsub/tmrsub
+  .data, REALabortmessage .sdata, vblticks/TIMERhz/ticks/libticks .sbss), DSPCode (axDspSlave,
+  axDspSlaveLength; restored_library), MSL errno and float (__float_nan/__float_huge; TWW sources,
+  restored_library). Code units that now define their file's data: ipad (vgPadStatus, gPadStatus,
+  giPADStarted, OldCallBack: pad.cpp's record has only a .text marker), sfxrevc (filtersizetable,
+  mapchannel, sndfb, sndfxnummodules, filehead, modlist, conlist, SNDMIXfxv2inited), path
+  (volscale, bankservice), UserInterface_xfilestime (alpha). The file map had named the wrong file
+  for several: gFileSysOpts (SISamplingRate.c), vbltmrsub/tmrsub (exit.cpp), REALabortmessage
+  (abortmsg.cpp), filtersizetable/mapchannel (sdecmut.c), sndfb.. (srandom.c).
+  **Owner inferred** (ruling 7): alpha is UserInterface.cpp's only .sdata item (the file record
+  settles the file); the fragment is UserInterface_xfilestime, its only reader. Alternative: any
+  UserInterface fragment without other .sdata (UserInterface, _update ...) or a later merge.
+  research/data removed: master_event_table, config_keymap, collision_table, init/axDspSlave,
+  init/abortmsg, init/exit, init/sdecmut, bss/srandom, bss/unassigned; init/unassigned trimmed.
+  unowned_data.py before -> after: .bss 53,872 -> 36,672; .data 18,410 -> 8,146; .rodata 9,069
+  -> 8,634; .sbss 250 -> 206; .sdata 577 -> 549 B.
+
+## What is left (after uA3 batch 1, 2026-12-06) and why
 - File statics shared by several fragment units (local in the original: only a unit holding every
   user can define them), so they wait for merges, which wait for unmatched code:
   compartment (36.5 KB .bss, 2 gaps), dmesh (1,492 B gap), anim_callback (2 gaps;
@@ -141,11 +163,9 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   bsbifunc's prompt statics, objcreate's queue/destroy statics, player's camera/crosshair statics,
   debug_prof's none left. AIObject.cpp's g_paioAIObjectListStart: users span the whole file with
   mixed -inline/RTTI flags. (staticmesh.cpp: merged and owned, hC 2026-12-06.)
-- Owner not settled by the evidence (question 7): vgPadStatus/gPadStatus (pad.cpp or ipad.cpp),
-  giPADStarted/OldCallBack, memclass, sndfb/sndfxnummodules/filehead and modlist/conlist/
-  SNDMIXfxv2inited (the smixc.c / smix_restorefx2 / sfxrevc.c file map is inconsistent),
-  vbltmrsub/tmrsub (vblticks, TIMERhz, ticks, libticks), gFileSysOpts, RuntimeErrorFnc (input.cpp,
-  UISActionProcess.c or UISEvent.c), alpha (.sdata, own chunk).
+- ShellMenu.cpp's .sdata (g_NumPlayers, then the file-local g_ConfigFilename and emptyString),
+  bsbifunc's prompt statics and the other multi-fragment file statics above. mb_default is
+  mbdefault.cpp's (a data-only record; memblock defines it today).
 - sndvoicereserved (salloc.c): research/drafts/SNDVOICEI_alloc.8015d530.c defines it; owning it in
   salloc would duplicate the pure link's definition until that function lands.
 - Vtables and RTTI records of multi-unit files (particlesystem, AIFilter, player, compartment,

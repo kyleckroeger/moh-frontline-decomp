@@ -50,6 +50,12 @@
       "type": 8
     },
     {
+      "name": ".sdata",
+      "address": "0x8034e470",
+      "size": 2,
+      "type": 1
+    },
+    {
       "name": ".sbss",
       "address": "0x8034ef68",
       "size": 20,

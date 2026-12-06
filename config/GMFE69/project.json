@@ -975,7 +975,17 @@
     "AISplinePath_generate.json",
     "bsbifunc_mphealth.json",
     "bsbifunc_fragcount.json",
-    "box_sphere.json"
+    "box_sphere.json",
+    "gcscratchpad.json",
+    "keymap.json",
+    "clsn_table.json",
+    "UISError.json",
+    "memvars.json",
+    "filesysopts.json",
+    "systemvars.json",
+    "DSPCode.json",
+    "errno.json",
+    "float.json"
   ],
   "progress": {
     "code_bytes": 1414572,

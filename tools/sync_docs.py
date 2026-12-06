@@ -200,6 +200,12 @@ def unit_functions(unit):
     return sorted(unit["functions"] + unit.get("label_functions", []), key=lambda f: int(f["address"], 16))
 
 
+def unit_address(unit):
+    """A unit's first function, or a data-only unit's first data section."""
+    functions = unit_functions(unit)
+    return functions[0]["address"] if functions else unit["sections"][0]["address"]
+
+
 def short_name(name):
     m = re.match(r"(.+?)__(?:\d|F|C|Q)", name)
     return m[1] if m and m[1] else name
@@ -241,7 +247,7 @@ def new_row(root, unit, columns):
         names = list(dict.fromkeys(short_name(f["name"]) for f in functions))
         note = "Functions: " + ", ".join(f"`{n}`" for n in names[:12]) + (f" and {len(names) - 12} more" if len(names) > 12 else "") + "."
     size = sum(f["size"] for f in functions)
-    return f"| {cell} | {len(functions)} | {size:,} | " + ("— | " if columns == 5 else "") + f"`{functions[0]['address']}`: {note} |"
+    return f"| {cell} | {len(functions)} | {size:,} | " + ("— | " if columns == 5 else "") + f"`{unit_address(unit)}`: {note} |"
 
 
 def sync_tables(root, text, units):
@@ -291,7 +297,7 @@ def sync_tables(root, text, units):
                     cells[-1] = cells[-1].rstrip() + f" Also: {extra}."
                 line = "| " + " | ".join(c.strip() for c in cells) + " |"
             rows.append(line)
-        for source in sorted(game - seen, key=lambda s: int(unit_functions(by_source[s])[0]["address"], 16)):
+        for source in sorted(game - seen, key=lambda s: int(unit_address(by_source[s]), 16)):
             if source.startswith(folder + "/"):
                 rows.append(new_row(root, by_source[source], columns))
                 seen.add(source)

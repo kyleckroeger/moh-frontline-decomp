@@ -30,6 +30,9 @@ struct PATHSTATEVIEW {
    states (.bss), then the current state, the song-progress callback, the
    initialised and paused flags, the active handle and the clock (.sbss). */
 PATHSTATEVIEW pfstates[4];
+/* initialised (.sdata): the volume scale and the bank service flags (path_*.c) */
+signed char volscale = 100;
+unsigned char bankservice = 0x20;
 PATHSTATEVIEW* pfstate;
 void (*songprogress)(unsigned int, int);
 signed char inited;

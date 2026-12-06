@@ -189,7 +189,14 @@ def validate_units(original, units):
             raise ValueError("Private external dependency scope is missing")
         code = [(int(c["address"], 16), int(c["address"], 16) + c["size"])
                 for c in unit["sections"] if c["name"] in CODE_SECTIONS]
-        if not code or len({c["name"] for c in unit["sections"] if c["name"] in CODE_SECTIONS}) != len(code):
+        data_only = unit.get("data_only", False)
+        if data_only is not False:
+            # An original file with data and no code (a file record with only data
+            # section symbols, e.g. gcscratchpad.cpp): no code section, no function.
+            if (data_only is not True or code or unit["functions"] or unit.get("label_functions")
+                    or not unit["sections"] or not unit.get("original_file")):
+                raise ValueError("A data-only unit has data sections, a file record and no code")
+        elif not code or len({c["name"] for c in unit["sections"] if c["name"] in CODE_SECTIONS}) != len(code):
             raise ValueError("A unit needs one section of each covered code kind")
         functions = manifest_functions(unit)
         if functions != [f for f in original_functions if any(a <= f[1] < b for a, b in code)]:
@@ -434,7 +441,7 @@ def validate_object(obj, unit):
                 or filler > 8 + actual["alignment"]):
             raise ValueError("Leading filler is not the canonical first .bss object")
     code = {output[n]["index"]: output[n] for n in CODE_SECTIONS if n in kept}
-    if not code or any(c["flags"] != 6 or c["type"] != 1 or c["address"] != 0 for c in code.values()):
+    if (not code and not unit.get("data_only")) or any(c["flags"] != 6 or c["type"] != 1 or c["address"] != 0 for c in code.values()):
         raise ValueError("Unexpected compiler text")
     # SN's linker emits weak definitions as global, so the original binding
     # (weak, global or local) is checked here, before linking.

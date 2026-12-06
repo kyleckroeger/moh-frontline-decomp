@@ -87,15 +87,17 @@ void* SNDMEMI_allocz(int);
 void SNDMEMI_free(void*);
 extern "C" void MIX_restorereverb();
 
-extern MIXFXHEADERVIEW filehead;
 extern int filtermodsizetable[];
 extern int lastoutputchannels;
 extern int validstructoutputs;
-extern unsigned char* modlist;
-extern unsigned char* conlist;
-extern int SNDMIXfxv2inited;
-extern SNDFBENTRYVIEW sndfb[11];
-extern int sndfxnummodules[3];
+/* The file's zero-initialised data, in the original's order (its .bss and .sbss
+   section symbols open at sndfb and modlist). */
+SNDFBENTRYVIEW sndfb[11];
+int sndfxnummodules[3];
+MIXFXHEADERVIEW filehead;
+unsigned char* modlist;
+unsigned char* conlist;
+int SNDMIXfxv2inited;
 
 struct SRCSTATE;
 struct LPFRCSTATE;
@@ -132,8 +134,19 @@ extern void** pfilterlist;
 extern void** phead;
 extern unsigned char* plisthead;
 extern unsigned char* pconhead;
-extern int filtersizetable[];
-extern unsigned char mapchannel[6][6][6];
+/* The file's initialised data (.data, ahead of its functions' switch table): each
+   filter module's state size, and the output channel of each filter per structure
+   outputs, mixer outputs and module channel. */
+int filtersizetable[10] = {32, 40, 88, 88, 88, 64, 32, 52, 36, 40};
+
+unsigned char mapchannel[6][6][6] = {
+    {{1, 0, 0, 0, 0, 0}, {1, 0, 0, 0, 0, 0}, {1, 0, 0, 0, 0, 0}, {1, 0, 0, 0, 0, 0}, {1, 0, 0, 0, 0, 0}, {1, 0, 0, 0, 0, 0}},
+    {{0, 0, 0, 0, 0, 0}, {1, 2, 0, 0, 0, 0}, {1, 3, 0, 0, 0, 0}, {1, 3, 0, 0, 0, 0}, {1, 4, 0, 0, 0, 0}, {1, 4, 0, 0, 0, 0}},
+    {{0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {1, 2, 3, 0, 0, 0}, {1, 0, 3, 0, 0, 0}, {2, 1, 4, 0, 0, 0}, {2, 1, 4, 0, 0, 0}},
+    {{0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {1, 2, 3, 4, 0, 0}, {1, 3, 4, 5, 0, 0}, {1, 3, 4, 5, 0, 0}},
+    {{0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {1, 2, 3, 4, 5, 0}, {1, 2, 3, 4, 5, 0}},
+    {{0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, {1, 2, 3, 4, 5, 6}},
+};
 
 void SNDMIXI_initfx(int rate) {
     unsigned char* module;

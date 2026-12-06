@@ -1,0 +1,61 @@
+{
+  "id": "filesysopts",
+  "source": "src/ea/filesysopts.cpp",
+  "category": "reconstructed_game",
+  "compiler_family": "GC",
+  "compiler_version": "1.3.2",
+  "compiler_flags": [
+    "-nodefaults",
+    "-proc",
+    "gekko",
+    "-align",
+    "powerpc",
+    "-enum",
+    "int",
+    "-fp",
+    "hardware",
+    "-Cpp_exceptions",
+    "off",
+    "-O4,p",
+    "-inline",
+    "on",
+    "-pragma",
+    "cats off",
+    "-nosyspath",
+    "-RTTI",
+    "on",
+    "-str",
+    "reuse",
+    "-use_lmw_stmw",
+    "off",
+    "-fp_contract",
+    "on",
+    "-char",
+    "signed"
+  ],
+  "include_dirs": [
+    "include/dolsdk2001",
+    "include/dolsdk2001/libc"
+  ],
+  "strip_unused": false,
+  "source_root": "src/ea",
+  "sections": [
+    {
+      "name": ".data",
+      "address": "0x80190f38",
+      "size": 12,
+      "type": 1
+    }
+  ],
+  "functions": [],
+  "externals": {},
+  "undefined_in_discarded_code": [],
+  "discarded_functions": [],
+  "upstream": {},
+  "local_externals": [],
+  "discarded_local_functions": [],
+  "sda_externals": [],
+  "original_file": "filesysopts.cpp",
+  "original_file_index": 12084,
+  "data_only": true
+}
