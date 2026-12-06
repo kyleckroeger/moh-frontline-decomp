@@ -29,7 +29,7 @@ struct CAIDoodad;
 #include "game/ISceneNode.h"
 
 
-enum aifilter_target_mode {};
+#include "game/CAIFilterObject.h"
 struct aistatus_match;
 class CAIObject;
 
@@ -50,18 +50,7 @@ struct BSObject {
     BSGO_Basic* user;
 };
 
-class CAIFilterObject {
-public:
-    virtual ~CAIFilterObject();
-    virtual int ChooseTarget(float);
-    virtual void SetTargetMode(aifilter_target_mode);
-    virtual void ResetTargetMatchList(aifilter_target_mode);
-    virtual void SetupTargetMatchList(aifilter_target_mode, aistatus_match*, int);
-    int ShouldILeaveMMG(BSObject*);
 
-    unsigned char unknown04[4];
-    CAIObject* m_object;
-};
 
 struct CAIDoodad {
     void* unknown00;
@@ -70,6 +59,7 @@ struct CAIDoodad {
 union BSValueView {
     int i;
     float f;
+    void* p;
 };
 
 struct BSBuiltinView {
@@ -105,7 +95,7 @@ void BIFunc_AISetHearingRadius(int** stack, void* object) {
     CAIDoodad* doodad = ((ISceneNode*)object)->GetAIDoodad();
     CAIFilterObject* filter = doodad->filter;
     float radius = BSArgFloat(stack, 1);
-    CAIObject* ai = filter->m_object;
+    CAIObject* ai = filter->m_aiObject;
     if (radius <= 0.001f) {
         printf("Warning: Hearing Radius is zero, changing to default\n");
         radius = 20.0f;
@@ -120,7 +110,7 @@ void BIFunc_AIChooseTargetByID(int** stack, void* object) {
     BSObject* target;
     CAIDoodad* doodad = ((ISceneNode*)object)->GetAIDoodad();
     target = *(BSObject**)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
-    ai = doodad->filter->m_object;
+    ai = doodad->filter->m_aiObject;
     bool result;
     if (!target || target == (BSObject*)0xffffffff) {
         ai->SetTarget(0);
@@ -129,7 +119,7 @@ void BIFunc_AIChooseTargetByID(int** stack, void* object) {
         other = 0;
         CAIFilterObject* filter = GetAIFilter(target);
         if (filter)
-            other = filter->m_object;
+            other = filter->m_aiObject;
         if (other)
             ai->SetTarget(other);
         else
@@ -143,7 +133,7 @@ void BIFunc_AIChooseTargetByID(int** stack, void* object) {
 void BIFunc_AIChooseTarget(int** stack, void* object) {
     BSValueView value;
     float time = *(float*)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
-    value.i = ((ISceneNode*)object)->GetAIDoodad()->filter->ChooseTarget(time);
+    value.p = ((ISceneNode*)object)->GetAIDoodad()->filter->ChooseTarget(time);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     *(BSValueView*)*stack = value;
 }

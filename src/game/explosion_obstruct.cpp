@@ -71,14 +71,8 @@ class CSoldierObject;
 #include "game/ISceneNode.h"
 
 
-class CPlayerObject {
-public:
-    bool IsPlayerCrouching() const;
+#include "game/CPlayerObject.h"
 
-    unsigned char unknown000[444];
-    float m_eyeHeight;
-    float GetEyeHeight() const { return m_eyeHeight; }
-};
 
 class CSoldierObject {
 public:

@@ -79,15 +79,8 @@ public:
     CAIObject* m_target;
 };
 
-class CAIFilterObject {
-public:
-    virtual ~CAIFilterObject();
-    virtual void ChooseTarget(float);
-    virtual void SetTargetMode(int);
+#include "game/CAIFilterObject.h"
 
-    unsigned char unknown04[4];
-    CAIObject* m_object;
-};
 
 struct CAIDoodad {
     void* unknown00;
@@ -125,7 +118,7 @@ inline int BSArgBool(int** stack, int index) {
 }
 
 inline CAIObject* GetAIObject(void* object) {
-    return ((ISceneNode*)object)->GetAIDoodad()->filter->m_object;
+    return ((ISceneNode*)object)->GetAIDoodad()->filter->m_aiObject;
 }
 
 /* Inferred: a script object's scene node (through its user's GetSceneNode)
@@ -154,7 +147,7 @@ inline CAIObject* GetScriptAIObject(BSObjectView* script) {
     CAIObject* object = 0;
     CAIFilterObject* filter = GetScriptFilter(script);
     if (filter)
-        object = filter->m_object;
+        object = filter->m_aiObject;
     return object;
 }
 
@@ -184,19 +177,19 @@ void BIFunc_RegisterTargetCheck(int** stack, void* object) {
     time = *(args - (count - 5));
     flag = *(args - (count - 6));
     if (target && GetScriptFilter((BSObjectView*)target)) {
-        filter->SetTargetMode(0);
+        filter->SetTargetMode((aifilter_target_mode)0);
         switch (mode) {
         case 1:
             break;
         case 2:
-            filter->m_object->SetupFieldOfViewModeObject(GetScriptAIObject((BSObjectView*)target), range, angle);
+            filter->m_aiObject->SetupFieldOfViewModeObject(GetScriptAIObject((BSObjectView*)target), range, angle);
             break;
         case 3:
-            filter->m_object->SetupLineOfSightModeObject(GetScriptAIObject((BSObjectView*)target), range);
+            filter->m_aiObject->SetupLineOfSightModeObject(GetScriptAIObject((BSObjectView*)target), range);
             break;
         case 4: {
             CAIObject* other = GetScriptAIObject((BSObjectView*)target);
-            CAIObject* self = filter->m_object;
+            CAIObject* self = filter->m_aiObject;
             if (other == self->m_target) {
                 self->SetupVisionSeekingMode(other, *(CAIFilterRealPosition*)((char*)self + 336), range);
             } else {
@@ -207,7 +200,7 @@ void BIFunc_RegisterTargetCheck(int** stack, void* object) {
             break;
         }
         case 5:
-            filter->m_object->SetupLineOfSightModeObject(GetScriptAIObject((BSObjectView*)target), range);
+            filter->m_aiObject->SetupLineOfSightModeObject(GetScriptAIObject((BSObjectView*)target), range);
             break;
         }
         result = g_TargetCheckSchedule.Register(g_pBSObject, time, (bool)flag, mode, (int)range, target);
@@ -221,7 +214,7 @@ void BIFunc_RegisterTargetCheck(int** stack, void* object) {
 void BIFunc_RegisterCorpseSearch(int** stack, void* object) {
     CAIDoodad* doodad = ((ISceneNode*)object)->GetAIDoodad();
     unsigned short time = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 3));
-    doodad->filter->m_object->SetupFieldOfViewCorpse(*(float*)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1)), *(float*)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 2)));
+    doodad->filter->m_aiObject->SetupFieldOfViewCorpse(*(float*)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1)), *(float*)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 2)));
     int result = g_CorpseSearchSchedule.Register(g_pBSObject, time, true, 0, 0, 0);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     **stack = result;
@@ -246,13 +239,13 @@ void BIFunc_RegisterTargetSearch(int** stack, void* object) {
     count = *(*stack - (params - 5));
     time = *(*stack - (params - 6));
     repeat = *(*stack - (params - 7)) != 0;
-    filter->SetTargetMode(0);
+    filter->SetTargetMode((aifilter_target_mode)0);
     switch (mode) {
     case 2:
-        filter->m_object->SetupFieldOfViewModeList(list->list, count, range, angle);
+        filter->m_aiObject->SetupFieldOfViewModeList(list->list, count, range, angle);
         break;
     case 3:
-        filter->m_object->SetupLineOfSightModeList(list->list, count, range);
+        filter->m_aiObject->SetupLineOfSightModeList(list->list, count, range);
         break;
     }
     int result = g_TargetSearchSchedule.Register(g_pBSObject, time, repeat, mode, 0, 0);

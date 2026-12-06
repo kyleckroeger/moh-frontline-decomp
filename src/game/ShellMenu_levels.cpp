@@ -17,19 +17,8 @@
 
 
 
-class CPlayerObject {
-public:
-    CWeapon* GetCurrentWeapon() const;
-    int GetTeam() const { return m_team; }
+#include "game/CPlayerObject.h"
 
-    unsigned char unknown000[919];
-    unsigned char m_flag919 : 1;
-    unsigned char unknown397 : 7;
-    unsigned char unknown398[972];
-    int m_controller;
-    unsigned char unknown768[2888];
-    int m_team;
-};
 
 #include "game/CScene.h"
 
@@ -98,7 +87,7 @@ __declspec(weak) void iDebugMsg(const char*, ...) {
 }
 
 void CShellMenu::UpdateLevelTimer(CPlayerObject* player, unsigned int elapsed) {
-    if (!player->m_flag919)
+    if (!player->m_weaponHidden)
         m_levelTimer += elapsed;
 }
 

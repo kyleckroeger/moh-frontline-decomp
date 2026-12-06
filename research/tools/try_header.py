@@ -1085,6 +1085,7 @@ def attempt(job):
         status, detail = verify(unit, base / "moved")
         for _ in range(12):  # Q5: pointer casts where the file reads a header pointer as its own view type
             if status != "no_compile" or not (_q5_fix(copy, base / "moved" / "compile.log")
+                                               or _enum_fix(copy, base / "moved" / "compile.log")
                                                or _incomplete_fix(copy, base / "moved" / "compile.log", cls)):
                 break
             status, detail = verify(unit, base / "moved")
@@ -1108,6 +1109,37 @@ def _incomplete_fix(copy, log, cls):
     if inc in text or anchor not in text:
         return False
     copy.write_text(text.replace(anchor, anchor + inc, 1))
+    return True
+
+
+def _enum_fix(copy, log):
+    """The first compile error of the moved source is an int literal given where the header has an enum
+    (`m_collisionId = 25;`, `SetCollisionId(-1)`): cast the literal to the enum (ruling 10, 2026-12-06:
+    same code, the original's enumerator names are unknown). Returns True when the source changed."""
+    if not log.exists():
+        return False
+    text = log.read_text(errors="replace")
+    m = re.search(r"#\s+(\d+): .*\n#\s+Error:.*\n#\s+illegal implicit conversion from 'int' to\s*\n?#?\s*'(\w+(?:::\w+)?)'", text)
+    if not m or "In:" in text[:m.start()].split("### mwcceppc.exe Compiler:")[-1]:
+        return False
+    enum = m[2]
+    lines = copy.read_text().split("\n")
+    n = int(m[1]) - 1
+    if n >= len(lines) or not re.search(r"\benum\s+" + re.escape(enum.split("::")[-1]) + r"\b", copy.read_text()
+                                         + "".join(p.read_text(errors="replace") for p in (ROOT / "include/game").glob("*.h"))):
+        return False
+    lit = r"(-?(?:0x[0-9a-fA-F]+|\d+))"
+    line = lines[n]
+    new = re.sub(r"(=\s*)" + lit + r"\s*;", lambda k: f"{k[1]}({enum}){k[2]};", line, count=1)
+    if new == line:
+        # a single literal or int variable argument (`GetWorldBoundingVolume(volume)`)
+        calls = list(re.finditer(r"(\w+\s*\(\s*)" + r"(-?(?:0x[0-9a-fA-F]+|\d+)|[A-Za-z_]\w*)" + r"(\s*\))", line))
+        if len(calls) != 1:
+            return False
+        k = calls[0]
+        new = line[:k.start()] + f"{k[1]}({enum}){k[2]}{k[3]}" + line[k.end():]
+    lines[n] = new
+    copy.write_text("\n".join(lines))
     return True
 
 

@@ -1,7 +1,7 @@
 unit	source	status	detail
 Moh2	scratch/try/Moh2/src/Moh2.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\Moh2.cpp # ------------------------
 Pause	scratch/try/Pause/src/Pause.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Pause.cpp # ------------------------- #     268: if (!(g_scene.GetPlayer(0)->m_flags396 & 1))
-ShellMenu_levels	scratch/try/ShellMenu_levels/src/ShellMenu_levels.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\ShellMenu_levels.cpp # ------------------------------------ #     160: team = g_scene.GetPlayer(killer)->GetTeam();
+ShellMenu_levels	scratch/try/ShellMenu_levels/src/ShellMenu_levels.cpp	kept	
 Soldier_object_cleanup	scratch/try/Soldier_object_cleanup/src/Soldier_object_cleanup.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object_cleanup.cpp # ------------------------------------------ #      38: class CMatrix {
 attachobject	scratch/try/attachobject/src/attachobject.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\attachobject.cpp # -------------------------------- #     295: m_attached[i]->AsPlayerObject()->SetFlag02(false);
 bsbifunc_death	scratch/try/bsbifunc_death/src/bsbifunc_death.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_death.cpp # ---------------------------------- #     144: player->m_ui.AddHitDirection(1);
@@ -14,8 +14,8 @@ bsbifunc_mpplayer	scratch/try/bsbifunc_mpplayer/src/bsbifunc_mpplayer.cpp	no_com
 bsbifunc_mpprompt	scratch/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_mpprompt.cpp # ------------------------------------- #      88: class CVector3 {
 bsbifunc_playercoll	scratch/try/bsbifunc_playercoll/src/bsbifunc_playercoll.cpp	lost	Unexpected compiler function set
 collision	scratch/try/collision/src/collision.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\collision.cpp # ----------------------------- #     190: class ISceneNode {
-explosion_dtor	scratch/try/explosion_dtor/src/explosion_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\explosion_dtor.cpp # ---------------------------------- #     213: noPush = player->IsNoExplosionPush();
-explosion_obstruct	scratch/try/explosion_obstruct/src/explosion_obstruct.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\explosion_obstruct.cpp # -------------------------------------- #     185: position.z = position.z - node.AsPlayerObject()->GetEyeHeight();
+explosion_dtor	scratch/try/explosion_dtor/src/explosion_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\explosion_dtor.cpp # ---------------------------------- #     260: player->m_ui.AddHitDirection(2);
+explosion_obstruct	scratch/try/explosion_obstruct/src/explosion_obstruct.cpp	kept	
 impact_dtor	scratch/try/impact_dtor/src/impact_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\msl_sqrtf.h #    From: ..\src\impact_dtor.cpp # -------------------------------
 mainloop_game	scratch/try/mainloop_game/src/mainloop.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\mainloop.cpp # ---------------------------- #     308: class ISceneNode {};
 objcreate_collvol	scratch/try/objcreate_collvol/src/objcreate_collvol.cpp	kept	
@@ -30,15 +30,15 @@ player_commit	scratch/try/player_commit/src/player_commit.cpp	no_compile	### mwc
 player_constrain	scratch/try/player_constrain/src/player_constrain.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_constrain.cpp # ------------------------------------ #      47: if (m_collisions.m_size == 0)
 player_crouch	scratch/try/player_crouch/src/player_crouch.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_crouch.cpp # --------------------------------- #     193: CPlayerObject* shooter = info->source->owner->Destroy()->AsPlayerObject();
 player_ctor	scratch/try/player_ctor/src/player_ctor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_ctor.cpp # ------------------------------- #      38: class ISceneNode : public IObserver {
-player_death	scratch/try/player_death/src/player_death.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_death.cpp # -------------------------------- #      70: m_collisionId = 25;
+player_death	scratch/try/player_death/src/player_death.cpp	kept	
 player_draw	scratch/try/player_draw/src/player_draw.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\player_draw.cpp # -------------------------------
 player_dtor	scratch/try/player_dtor/src/player_dtor.cpp	lost	Unexpected compiler function set
 player_fastvec	scratch/try/player_fastvec/src/player_fastvec.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_fastvec.cpp # ---------------------------------- #      33: template class dwi::fast_vec<CPlayerObject::CClsnInfo>;
-player_health	scratch/try/player_health/src/player_health.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\player_health.cpp # ---------------------------------
+player_health	scratch/try/player_health/src/player_health.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_health.cpp # --------------------------------- #     228: for (contact = collision.m_collisions; contact; contact = contact->m_next) {
 player_init	scratch/try/player_init/src/player_init.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_init.cpp # ------------------------------- #      43: m_doodad.CleanUp();
 player_mmg	scratch/try/player_mmg/src/player_mmg.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_mmg.cpp # ------------------------------ #     315: MeshView* mesh = m_weaponNode->m_mesh;
 player_move	scratch/try/player_move/src/player_move.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_move.cpp # ------------------------------- #      52: m_position = PositionRow();
-player_respawn	scratch/try/player_respawn/src/player_respawn.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_respawn.cpp # ---------------------------------- #     277: m_collisionId = 1;
+player_respawn	scratch/try/player_respawn/src/player_respawn.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_respawn.cpp # ---------------------------------- #     280: m_value1bc = 0.4f;
 player_rows	scratch/try/player_rows/src/player_rows.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_rows.cpp # ------------------------------- #      25: v = UpRow();
 player_transform	scratch/try/player_transform/src/player_transform.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\player_transform.cpp # ------------------------------------
 player_updateai	scratch/try/player_updateai/src/player_updateai.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_updateai.cpp # ----------------------------------- #     217: m_localCapsule.m_axis = CLine3(start, end);

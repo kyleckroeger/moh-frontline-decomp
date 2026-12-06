@@ -1136,3 +1136,19 @@ compiling units (animated_volume, box_dispatch2, capsule_dispatch2, cdbgeom_volb
   ISceneNode, and the file's 0xc-byte ISceneNode view left the derived pad 0x18 too long (_derived_pads only handles
   a single base): the own view first gained `unknown0c[24]` and the pad shrank (unknown2c[36] -> unknown44[12];
   unknown2c[24] dropped), so the unit verified before the move.
+
+### Rulings 9-11 applied (2026-12-06, hA4)
+
+- Ruling 10: try_header `_enum_fix` (in attempt()'s fix loop): an int literal assigned to, or a lone literal/int
+  variable passed where the header has an enum gets a cast to the enum (`m_collisionId = (EClsnId)25;`).
+- Ruling 11: CPlayerObject.h gains GetTeam (m_team; name inferred from ShellMenu_levels), GetEyeHeight (the float
+  at +0x1bc, the local capsule's radius inside the opaque m_localCapsule; name inferred from explosion_obstruct),
+  IsNoExplosionPush (the m_noExplosionPush bit; name inferred from explosion_dtor), all inline.
+- Ruling 9: bsbifunc_choosetarget stores ChooseTarget's void* in a `void* p` member of its BSValueView union,
+  bsbifunc_mmg into `void* point` (it already copied it out as `*(int*)&point`); both own views first returned
+  void* so the units verified before the move. No `(int)` cast was needed (no PC truncation hazard added).
+Moved: CPlayerObject.h ShellMenu_levels, player_death, explosion_obstruct; CAIFilterObject.h bsbifunc_corpse,
+bsbifunc_choosetarget, bsbifunc_mmg; ISceneNode.h player_health (weak copies listed by move_header).
+Not yet: player_respawn (writes the +0x1bc float as m_value1bc; needs m_localCapsule typed as a CVolCapsule or a
+setter), explosion_dtor (m_ui.AddHitDirection: m_ui is opaque), player_health on CPlayerObject.h (collision record
+m_collisions), objcreate_thrown on CStaticObject.h (.text differs), collision (view-only GetAnimController).

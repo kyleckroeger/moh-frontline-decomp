@@ -60,43 +60,14 @@ struct WeaponAttachmentView {
 
 
 
-class CPlayerObject {
-public:
-    void StartDeathSequence();
+#include "game/CPlayerObject.h"
 
-    unsigned char unknown000[668];
-    float m_value29c;
-    float m_value2a0;
-    float m_value2a4;
-    unsigned char unknown2a8[236];
-    unsigned char unknown394;
-    unsigned char m_flag395a : 1;
-    unsigned char m_flag395b : 1;
-    unsigned char unknown395 : 6;
-    unsigned char unknown396 : 7;
-    unsigned char m_flag396 : 1;
-    unsigned char unknown397a : 1;
-    unsigned char m_dying : 1;
-    unsigned char unknown397b : 2;
-    unsigned char m_flag397 : 1;
-    unsigned char unknown397c : 3;
-    unsigned char unknown398[32];
-    float m_deathTime;
-    unsigned char unknown3bc[160];
-    int m_currentWeapon;
-    CPlayerWeaponObject* m_weapons[45];
-    unsigned char unknown514[440];
-    int m_state;
-    unsigned char unknown6d0[3052];
-    float m_value12bc;
-    float m_value12c0;
-};
 
 void CPlayerObject::StartDeathSequence() {
     if (m_deathTime != 0.0f)
         return;
-    m_dying = true;
-    m_state = 25;
+    m_dead = true;
+    m_collisionId = (EClsnId)25;
     if (m_currentWeapon >= 0) {
         m_weapons[m_currentWeapon]->m_drawEnabled = false;
         m_weapons[m_currentWeapon]->Shoot((EWeaponShootType)1, 0);
@@ -105,17 +76,17 @@ void CPlayerObject::StartDeathSequence() {
             attachment->value288 = 0.0f;
     }
     m_deathTime = 180.0f;
-    m_flag396 = false;
-    if (m_flag397) {
-        m_flag395a = true;
-        m_flag395b = true;
-        m_value2a4 = -(g_bInMultiplayerMode ? 0.02666667f : 0.07333334f);
+    m_flag396_01 = false;
+    if (m_canCrouch) {
+        m_crouched = true;
+        m_crouchStarted = true;
+        m_heightSpeed = -(g_bInMultiplayerMode ? 0.02666667f : 0.07333334f);
     }
     if (!g_bInMultiplayerMode) {
         static CFadeOut fadeOut;
         CFader::SetControl(&fadeOut);
         g_Pause.SetState((PauseState)7);
     }
-    m_value12bc = m_value29c;
-    m_value12c0 = m_value2a0;
+    m_startYaw = m_yaw;
+    m_startPitch = m_pitch;
 }

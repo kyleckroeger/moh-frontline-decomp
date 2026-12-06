@@ -138,6 +138,10 @@ public:
     CSprite* GetCurrentBulletSprite() const;
     int GetCurrentWeaponClipAmoCount() const;
     int GetCurrentWeaponReserveAmoCount() const;
+    // View-only inline accessors (no symbol; ruling 11, 2026-12-06), each named as the unit that uses it names it.
+    int GetTeam() const { return m_team; }                                  // name inferred from ShellMenu_levels
+    float GetEyeHeight() const { return *(const float*)(m_localCapsule + 0xc); } // name inferred from explosion_obstruct (+0x1bc)
+    unsigned char IsNoExplosionPush() const { return m_noExplosionPush; }   // name inferred from explosion_dtor
 
     unsigned char m_doodad[0x54];          // +0x24 the player's AI doodad (a CAIDoodad)
     float m_value078;

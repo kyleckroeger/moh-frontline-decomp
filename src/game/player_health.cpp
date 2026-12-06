@@ -155,55 +155,8 @@ public:
     ContactView* m_contacts;
 };
 
-class ISceneNode {
-public:
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(void*);
-    virtual int GetLocalBoundingVolume(int) const;
-    virtual int GetWorldBoundingVolume(int) const;
-    virtual void GetTMLocalToWorld(void*) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual int IsVisible(void*) const;
-    virtual int IsDrawEnabled() const;
-    virtual int GetCollisionId() const;
-    virtual void SetCollisionId(int);
-    virtual void* GetScriptObject() const;
-    virtual void TriggerScriptEvent(int, void*, bool);
-    virtual void HandleBulletCollision(void*, const CCollision&);
-    virtual void* AsMovingNode();
-    virtual const void* AsMovingNode() const;
-    virtual void* AsStaticObject();
-    virtual const void* AsStaticObject() const;
-    virtual void* AsHierObject();
-    virtual const void* AsHierObject() const;
-    virtual void* AsWorldObject();
-    virtual const void* AsWorldObject() const;
-    virtual void* AsAnimObject();
-    virtual const void* AsAnimObject() const;
-    virtual void* AsSoldierObject();
-    virtual const void* AsSoldierObject() const;
-    virtual void* AsPlayerObject();
-    virtual const void* AsPlayerObject() const;
-    virtual void* AsPlayerWeaponObject();
-    virtual const void* AsPlayerWeaponObject() const;
-    virtual void* AsAnimatedPlayerObject();
-    virtual const void* AsAnimatedPlayerObject() const;
-    virtual void* AsLight();
-    virtual const void* AsLight() const;
-    virtual void* AsBullet();
-};
+#include "game/ISceneNode.h"
+
 
 struct SContact {
 
@@ -288,7 +241,7 @@ static inline void Classify(CPlayerObject* self, ISceneNode* other, const int& c
         weapon = self->m_weapons[CPlayerObject::GetWeaponInfoByCRC(value, 0, 0)];
         if (!weapon) {
             DebugMsg("What the heck are we trying to pick up?  crc = 0x%x\n", crc);
-            other->SetCollisionId(-1);
+            other->SetCollisionId((EClsnId)-1);
         }
         break;
     }

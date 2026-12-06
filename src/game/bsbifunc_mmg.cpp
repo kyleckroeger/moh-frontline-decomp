@@ -36,10 +36,8 @@ public:
     unsigned char unknown00[16];
 };
 
-class CAIFilterObject {
-public:
-    int ChooseMMGPoint();
-};
+#include "game/CAIFilterObject.h"
+
 
 struct CAIDoodad {
     void* unknown00;
@@ -74,7 +72,7 @@ __declspec(weak) BSObject* CStaticObject::GetScriptObject() const {
 }
 
 void BIFunc_AIChooseMMGPoint(int** stack, void* object) {
-    int point = 0;
+    void* point = 0;
     point = ((ISceneNode*)object)->GetAIDoodad()->filter->ChooseMMGPoint();
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     **stack = *(int*)&point;
