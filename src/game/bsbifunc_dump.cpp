@@ -255,16 +255,13 @@ struct AITargetView {
     CVector3 GetVelocity() const { return velocity; }
 };
 
-struct AIObjectView {
+struct CAIFilterObject {
     unsigned char unknown00[8];
     AITargetView* target;
 };
 
-class CAIDoodad {
-public:
-    unsigned char unknown00[4];
-    AIObjectView* ai;
-};
+#include "game/CAIDoodad.h"
+
 
 #include "game/WeaponProperties.h"
 
@@ -327,7 +324,7 @@ void BIFunc_FireProjectile(int** stack, void* object) {
     if (to && to->user && to->user->GetSceneNode()) {
         ISceneNode* node = to->user->GetSceneNode();
         node->GetPosition(end);
-        lead = node->GetAIDoodad()->ai->target->GetVelocity();
+        lead = node->GetAIDoodad()->m_filter->target->GetVelocity();
     } else if (to && to->trigger && to->trigger->core) {
         MOH_core_Struct* core = to->trigger->core;
         end = CVector3(core->position);

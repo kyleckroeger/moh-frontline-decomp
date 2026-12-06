@@ -1301,3 +1301,70 @@ m_vector1/m_index; SClsnContact has no shared header yet) and projectilebullet (
   takes the header's names (fields and SExtent's node/start) but stays: on the header its SExtent copies go through
   __copy (the header's SExtent has a user constructor). **1 moved** onto ISceneNode.h: bsbifunc_setobjinfo. All 150
   ISceneNode.h users verify.
+
+## CParticleSystem (2026-12-06, agent hB2, port-first item 1)
+
+`include/game/CParticleSystem.h` (new, on CRenderBin.h; CVector3 complete before it): __vt__15CParticleSystem is
+CRenderBin's five slots (destructor overridden) and 48 more in the table's order, DeActivate .. ValidateBoundingBox;
+the 18 slots GetRenderType .. SetSeed are empty in the original (pure; names, parameters and result types from
+CPropertyParticleSystem's definitions: unsigned char GetRenderType, int GetSeed, short GetEmmisionRate/Delay, float
+lifetimes, bool GetFogEnable). Out of line: destructor, DeActivate, Terminate, GetTexture, UpdateSystem,
+RenderSystem, UpdateBoundingBox, IsVisible and the statics (Create x2, Register x2, Reset, InitClass). The weak
+copies (IsActive, IsEmitting, IsBoundingBoxValid, IsMoving, HasRotation, the empty setters, SetLocalToWorld,
+SetSystemInitialVelocity, ValidateBoundingBox) are declared only: their placing fragments define them
+`__declspec(weak)` (SetMood/EndianSwap precedent), so no includer emits copies. No constructor (inline in the
+original, no symbol). Data from +0x20: m_boundsMin/m_boundsMax/m_localMin/m_localMax/m_center (CVector3),
+m_cameraDistSq, `CParticleSystemTextureBin* m_textureBin` (+0x74; class named by its RTTI, forward declared),
+m_activationTicks/m_deactivationTicks/m_emitTicks/m_ticks, the five flag bits and m_flags:3 (+0x88).
+GetTexture's result: ShapeFile* (it returns the bin's word at +0x60, which particlesystem_register's bin view has
+as `ShapeFile* m_shape` after its CTexture; SetTexture takes a ShapeFile*); particlesystem_texture still declares
+CTexture* and doesn't move yet (with the type changed by hand it fails on linked sections).
+try_header.py: `_cparticle_view` (`_canim_view` + `_ptr_members`), OFFSET_NAMES/OFFSET_BITS/VECTOR_MEMBERS/PTR_TYPES,
+PROVIDES CRenderBin(+Data), EARLY_INCLUDE; new NEEDS_CVECTOR3: a file with no CVector3 of its own gets
+`#include "game/CVector3.h"` before the header.
+Result: 30 units with their own view -> **20 moved** (Moh2, Soldier_object_attach, Tank_object, animplayer,
+bsbifunc_hier, hearingvolume, mainloop_game, objcreate_create, particlesystem, particlesystem_beginupdate,
+particlesystem_moving, particlesystem_registerfn, particlesystem_reset, particlesystem_rotation,
+particlesystem_visible, player_commit, player_weapon_object_init, propdat, thrownbullet, world_object); 11 left:
+particlesystem_cparticlesystem_dtor (defines the key function: on the header it compiles the global table, which
+no fragment owns; hC's CMSHMatBin finding), particlesystem_active (its own CVector3 view comes after the
+include), bsbifunc_particle (view slot names unknown54..), particlesystem_create/_link/_register (CPropertyParticleSystem
+and the texture-bin views), particlesystem_cpropertyparticlesystem_dtor/_cinstancedparticlesystem_dtor (file/weak
+duplicates of the inline destructor), particlesystem_emit (function set), particlesystem_texture, projectilebullet.
+
+## CAIDoodad and CAISoldierDoodad (2026-12-06, agent hB2)
+
+`include/game/CAIDoodad.h` (new): __vt__9CAIDoodad (destructor, GetSceneNode, FireAtCurrentTarget,
+FireMMGAtCurrentTarget); constructor, destructor and Init out of line (AIDoodad.cpp); the weak GetSceneNode and empty
+Fire defaults declared only (AIDoodad.cpp and bsbifunc_obstacle.cpp place them `__declspec(weak)`). Data:
+`CAIFilterObject* m_filter` (+4; most views' `filter`), `int unknown08, unknown0c` (AISoldierDoodad tests their
+low bits; no name attested), AIDoodad.cpp's data10..data1c (the constructor points them at the four 12-byte stores
+m_storage0..3 after them); 0x50 bytes.
+`include/game/CAISoldierDoodad.h` (new, on CAIDoodad.h): its table's four overrides, Update/PreUpdate/CleanUp/
+Init(CSoldierObject*) out of line (AISoldierDoodad.cpp), GetSceneNode declared only (weak); `CSoldierObject*
+m_soldier` (+0x50), 0x54 bytes. AISoldierDoodad reads the filter as its CAIFilterSoldierObject through casts (Q5),
+including the two `delete`s (`delete (CAIFilterSoldierObject*)m_filter`: same bytes, and the PC deletes the
+complete type).
+CSoldierObject.h: `CAISoldierDoodad m_doodad` (+0x30e0) replaces the 84-byte range; GetAIDoodad returns
+&m_doodad. All 84 units on CSoldierObject/CPlayerObject/the doodad headers re-verified.
+try_header.py: `_doodad_view` (`_canim_view` + `_ptr_members`), OFFSET_NAMES/PTR_TYPES for both (a real class such
+as CAIFilterSoldierObject must not be in PTR_TYPES: `_ptr_members` renames the view's pointee type to it).
+Result: CAIDoodad 23 units with their own view -> **18 moved** (AIDoodad, the definer, with `data04` -> m_filter by
+hand; bsbifunc_ai, _aistatus, _astar, _choosetarget, _collision, _corpse, _corpsesearch, _cover, _coverleave,
+_coverpoint, _coverstart, _dump, _mmg, _mpprompt, _obstacle, _waypointinfo; thrownbullet). CAISoldierDoodad 4 ->
+**2 moved** (AISoldierDoodad, Soldier_object_cleanup); then CSoldierObject **1 more** (explosion_obstruct).
+Left: AIPlayerDoodad, AITankDoodad (.text differs: their own CAIDoodad-derived views), bsbifunc_level (.text),
+bsbifunc_movewalk (reads a view member through m_filter), Soldier_object_ctor and Soldier_object_bounds (.text).
+
+## CCharacterShadow (2026-12-06, agent hB2)
+
+`include/game/CCharacterShadow.h` (new, on CVolBox.h): __vt__16CCharacterShadow (destructor, Draw, IsDrawEnabled);
+constructor, destructor, Draw, InitClass out of line (shadow.cpp); IsDrawEnabled declared only (shadow.cpp places it
+weak); GetBox inline (compartment_nodeshadows places its weak copy). Data as shadow.cpp names it: `CVolBox m_box`
+(+0x10), `bool m_drawEnabled` (+0x60), `ISceneNode* m_owner` (+0x64; shadow.cpp calls ISceneNode's
+GetWorldBoundingVolume slot through its own owner view), m_value68, m_value6C; 0x70 bytes.
+CSoldierObject.h: `CCharacterShadow m_shadow` (+0x43d0) replaces the 100-byte range and the three words after it
+(m_self at +0x4434 was the shadow's owner; m_alpha its m_value68); 89 units on the soldier/player headers
+re-verified. 7 units with their own view: **2 moved** (Soldier_object_ctor, anim_obj); left: shadow (its owner view
+as a separate class: needs the cast form), compartment_intersect/compartment_nodeshadows (trimmed data cuts through
+an object: the inline GetBox's data), Soldier_object_cleanup (.text), compartment_volbox (no_compile).

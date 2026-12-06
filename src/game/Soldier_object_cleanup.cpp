@@ -139,14 +139,8 @@ public:
 
 class CSoldierObject;
 
-class CAISoldierDoodad {
-public:
-    ~CAISoldierDoodad();
-    void CleanUp();
-    void Init(CSoldierObject*);
+#include "game/CAISoldierDoodad.h"
 
-    unsigned char unknown00[84];
-};
 
 /* inferred: a skeleton node (24 bytes), its name first */
 struct SkeletonNodeView {

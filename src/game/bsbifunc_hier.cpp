@@ -46,17 +46,8 @@ struct BSObjectView {
     BSGO_Basic* user;
 };
 
-class CParticleSystem {
-    unsigned char unknown00[28];
+#include "game/CParticleSystem.h"
 
-public:
-    virtual ~CParticleSystem();
-    virtual void Render();
-    virtual void Init();
-    virtual void Link();
-    virtual int IsUsed();
-    virtual void DeActivate();
-};
 
 extern int g_iGermanCreationQueueHeadIndex;
 extern int g_iGermanCreationQueueTailIndex;

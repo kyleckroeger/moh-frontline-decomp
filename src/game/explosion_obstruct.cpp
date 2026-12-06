@@ -46,10 +46,8 @@ class CSoldierObject;
 #include "game/CPlayerObject.h"
 
 
-class CSoldierObject {
-public:
-    void GetLookMatrix(CMatrix&);
-};
+#include "game/CSoldierObject.h"
+
 
 #include "game/CScene.h"
 

@@ -52,10 +52,8 @@ struct BSObject {
 
 
 
-struct CAIDoodad {
-    void* unknown00;
-    CAIFilterObject* filter;
-};
+#include "game/CAIDoodad.h"
+
 union BSValueView {
     int i;
     float f;
@@ -79,7 +77,7 @@ inline CAIFilterObject* GetAIFilter(BSObject* script) {
         if (node) {
             CAIDoodad* doodad = node->GetAIDoodad();
             if (doodad)
-                return doodad->filter;
+                return doodad->m_filter;
         }
     }
     return 0;
@@ -87,7 +85,7 @@ inline CAIFilterObject* GetAIFilter(BSObject* script) {
 
 void BIFunc_AISetHearingRadius(int** stack, void* object) {
     CAIDoodad* doodad = ((ISceneNode*)object)->GetAIDoodad();
-    CAIFilterObject* filter = doodad->filter;
+    CAIFilterObject* filter = doodad->m_filter;
     float radius = BSArgFloat(stack, 1);
     CAIObject* ai = filter->m_aiObject;
     if (radius <= 0.001f) {
@@ -104,7 +102,7 @@ void BIFunc_AIChooseTargetByID(int** stack, void* object) {
     BSObject* target;
     CAIDoodad* doodad = ((ISceneNode*)object)->GetAIDoodad();
     target = *(BSObject**)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
-    ai = doodad->filter->m_aiObject;
+    ai = doodad->m_filter->m_aiObject;
     bool result;
     if (!target || target == (BSObject*)0xffffffff) {
         ai->SetTarget(0);
@@ -127,7 +125,7 @@ void BIFunc_AIChooseTargetByID(int** stack, void* object) {
 void BIFunc_AIChooseTarget(int** stack, void* object) {
     BSValueView value;
     float time = *(float*)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
-    value.p = ((ISceneNode*)object)->GetAIDoodad()->filter->ChooseTarget(time);
+    value.p = ((ISceneNode*)object)->GetAIDoodad()->m_filter->ChooseTarget(time);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     *(BSValueView*)*stack = value;
 }
@@ -138,7 +136,7 @@ void BIFunc_AISetupTargetMatchList(int** stack, void* object);
 void BIFunc_AISetupTargetMatchList(int** stack, void* object) {
     CAIDoodad* doodad = ((ISceneNode*)object)->GetAIDoodad();
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
-    doodad->filter->SetupTargetMatchList((aifilter_target_mode)*(*stack - (count - 1)),
+    doodad->m_filter->SetupTargetMatchList((aifilter_target_mode)*(*stack - (count - 1)),
                                  *(aistatus_match**)*(*stack - (count - 2)), *(*stack - (count - 3)));
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }

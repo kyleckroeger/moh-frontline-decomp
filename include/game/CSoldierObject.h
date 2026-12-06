@@ -12,21 +12,23 @@
 //
 // Inferred, not in any mangled name: the data members, named by offset or role as most matched views name
 // them (the views disagree on several; offsets are what they agree on), the result types. The member
-// objects that have no shared header yet are kept as their byte ranges: the AI doodad (CAISoldierDoodad,
-// +0x30e0), the head (CAnimMorph, +0x3170; the views put its end anywhere up to +0x3f60), the shadow
-// (CCharacterShadow, +0x43d0). The jaw controller (+0x4440) is game/CJawController.h. 0x44b0 bytes.
+// object that has no shared header yet is kept as its byte range: the head (CAnimMorph, +0x3170; the views put
+// its end anywhere up to +0x3f60). The AI doodad (+0x30e0) is game/CAISoldierDoodad.h, the shadow (+0x43d0, 0x70
+// bytes; its owner at +0x4434 is what two views called the soldier's m_self) game/CCharacterShadow.h, the jaw
+// controller (+0x4440) game/CJawController.h. 0x44b0 bytes.
 #ifndef GAME_CSOLDIEROBJECT_H
 #define GAME_CSOLDIEROBJECT_H
 
 #include "game/CAnimObject.h"
 #include "game/CVolSphere.h"
 #include "game/CJawController.h"
+#include "game/CAISoldierDoodad.h"
+#include "game/CCharacterShadow.h"
 
 class CWeapon;
 class CTexture;
 class CStaticMesh;
 class CLight;
-class CAIDoodad;
 
 enum EMoodType {};
 
@@ -46,8 +48,8 @@ public:
     virtual void HandleBulletCollision(CBullet*, const CCollision&);
     virtual CSoldierObject* AsSoldierObject() { return this; }
     virtual const CSoldierObject* AsSoldierObject() const { return this; }
-    virtual CAIDoodad* GetAIDoodad() { return (CAIDoodad*)m_doodad; }
-    virtual const CAIDoodad* GetAIDoodad() const { return (const CAIDoodad*)m_doodad; }
+    virtual CAIDoodad* GetAIDoodad() { return &m_doodad; }
+    virtual const CAIDoodad* GetAIDoodad() const { return &m_doodad; }
     virtual void SetAttachedLight(CLight*, CVector3);
     virtual void Init();
     virtual void UpdateAnimation(float);
@@ -79,7 +81,7 @@ public:
     void RemoveWeapons();
     void CleanUp();
 
-    unsigned char m_doodad[84];             // +0x30e0: CAISoldierDoodad
+    CAISoldierDoodad m_doodad;              // +0x30e0
     CTexture* m_modelTexture;               // +0x3134
     CTexture* m_headTexture;
     char m_modelTextureFlag;
@@ -156,10 +158,7 @@ public:
     int m_headTrackTarget;
     int m_headTrackChanged;
     unsigned char unknown43cc[4];
-    unsigned char m_shadow[100];            // +0x43d0: CCharacterShadow
-    CSoldierObject* m_self;                 // +0x4434
-    float m_alpha;
-    unsigned char unknown443c[4];
+    CCharacterShadow m_shadow;              // +0x43d0
     CJawController m_jaw;                   // +0x4440
     int m_mood;                             // +0x4480
     bool m_firingMMG;

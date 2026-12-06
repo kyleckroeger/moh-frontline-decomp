@@ -47,15 +47,13 @@ public:
     AIOwnerView* m_owner;
 };
 
-struct CAIFilterView {
+struct CAIFilterObject {
     unsigned char unknown00[8];
     CAIObject* object;
 };
 
-struct CAIDoodad {
-    void* unknown00;
-    CAIFilterView* filter;
-};
+#include "game/CAIDoodad.h"
+
 
 #include "game/BSGO_Basic.h"
 
@@ -81,7 +79,7 @@ inline BSObject* GetScript(CAIObject* ai) {
 }
 
 int DoBuddyPlayerCheck(BSObject* object, int mode, int distance, int target, int*, int* extra) {
-    CAIFilterView* filter = object->user->GetSceneNode()->GetAIDoodad()->filter;
+    CAIFilterObject* filter = object->user->GetSceneNode()->GetAIDoodad()->m_filter;
     CVector3 position;
     ((BSObject*)target)->user->GetSceneNode()->GetPosition(position);
     *extra = 0;
@@ -93,7 +91,7 @@ int DoBuddyPlayerCheck(BSObject* object, int mode, int distance, int target, int
 
 
 int DoCorpseSearch(BSObject* object, int, int, int, int* found, int* extra) {
-    BSObject* script = GetScript(object->user->GetSceneNode()->GetAIDoodad()->filter->object->CheckFieldOfViewCorpse());
+    BSObject* script = GetScript(object->user->GetSceneNode()->GetAIDoodad()->m_filter->object->CheckFieldOfViewCorpse());
     if (!script)
         return 0;
     *extra = 0;

@@ -995,7 +995,58 @@ def _ccollision_view(out, view, path=None):
 
 
 VIEW_REWRITES["CCollision"] = _ccollision_view
-VIEW_PATH = {"CCollision", "ISceneNode", "CCDBObject", "CVolBox", "CBullet", "CPlayerWeaponObject", "CAnimObject", "CSoldierObject", "CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
+
+
+# CParticleSystem (2026-12-06, hB2): on CRenderBin; members from +0x20 as the defining fragments name them.
+PROVIDES["CParticleSystem"] = {"types": ["CRenderBin", "CRenderBinData"]}
+OFFSET_NAMES["CParticleSystem"] = {0x20: "m_boundsMin", 0x30: "m_boundsMax", 0x40: "m_localMin", 0x50: "m_localMax",
+                                   0x60: "m_center", 0x70: "m_cameraDistSq", 0x74: "m_textureBin",
+                                   0x78: "m_activationTicks", 0x7c: "m_deactivationTicks", 0x80: "m_emitTicks",
+                                   0x84: "m_ticks"}
+OFFSET_BITS["CParticleSystem"] = {(0x88, i): n for i, n in enumerate(
+    ["m_active", "m_emitting", "m_boundingBoxValid", "m_moving", "m_hasRotation", "m_flags"])}
+VECTOR_MEMBERS["CParticleSystem"] = {0x20: "m_boundsMin", 0x30: "m_boundsMax", 0x40: "m_localMin", 0x50: "m_localMax",
+                                     0x60: "m_center"}
+PTR_TYPES["CParticleSystem"] = {0x74: "CParticleSystemTextureBin"}
+
+
+def _cparticle_view(out, view, path=None):
+    out = _canim_view("CParticleSystem")(out, view, path)
+    if path:
+        out = _ptr_members(out, "CParticleSystem", path)
+    return out
+
+
+VIEW_REWRITES["CParticleSystem"] = _cparticle_view
+EARLY_INCLUDE["CParticleSystem"] = True
+NEEDS_CVECTOR3 = {"CParticleSystem"}
+
+# CAIDoodad / CAISoldierDoodad (2026-12-06, hB2): include/game/CAIDoodad.h holds both.
+OFFSET_NAMES["CAIDoodad"] = {0x4: "m_filter"}
+OFFSET_NAMES["CAISoldierDoodad"] = {0x4: "m_filter", 0x50: "m_soldier"}
+PTR_TYPES["CAIDoodad"] = {0x4: "CAIFilterObject"}
+PTR_TYPES["CAISoldierDoodad"] = {0x50: "CSoldierObject"}
+PROVIDES["CAISoldierDoodad"] = {"types": ["CAIDoodad"]}
+
+
+def _doodad_view(cls):
+    def rewrite(out, view, path=None):
+        out = _canim_view(cls)(out, view, path)
+        if path:
+            out = _ptr_members(out, cls, path)
+        return out
+    return rewrite
+
+
+VIEW_REWRITES["CAIDoodad"] = _doodad_view("CAIDoodad")
+VIEW_REWRITES["CAISoldierDoodad"] = _doodad_view("CAISoldierDoodad")
+
+# CCharacterShadow (2026-12-06, hB2): on CVolBox.h; shadow.cpp's names.
+OFFSET_NAMES["CCharacterShadow"] = {0x10: "m_box", 0x60: "m_drawEnabled", 0x64: "m_owner", 0x68: "m_value68",
+                                    0x6c: "m_value6C"}
+PROVIDES["CCharacterShadow"] = {"types": ["IVolume", "CVolBox"]}
+VIEW_REWRITES["CCharacterShadow"] = _doodad_view("CCharacterShadow")
+VIEW_PATH = {"CCharacterShadow", "CAIDoodad", "CAISoldierDoodad", "CParticleSystem", "CCollision", "ISceneNode", "CCDBObject", "CVolBox", "CBullet", "CPlayerWeaponObject", "CAnimObject", "CSoldierObject", "CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
 
 
 def moved(text, cls, path=None):
@@ -1019,6 +1070,11 @@ def moved(text, cls, path=None):
             first = min(first, m.start())
         out = re.sub(r"^enum\s+" + re.escape(name) + r"\s*\{[^}]*\}\s*;[ \t]*\n?", "", out, flags=re.M)
     inc = f'#include "game/{cls}.h"\n'
+    # a header whose members are CVector3 values needs it complete; a file with no vector of its own gets
+    # the shared one with it
+    if cls in NEEDS_CVECTOR3 and not re.search(r"^(class|struct)\s+CVector3\b[^;]*$|game/CVector3\.h|game/CMatrix\.h",
+                                                out, re.M):
+        inc = '#include "game/CVector3.h"\n' + inc
     if EARLY_INCLUDE.get(cls) and out.index(MARK) > first:
         # the header goes where the first type it provides was (the file uses it before the view)
         out = out.replace(MARK, "")

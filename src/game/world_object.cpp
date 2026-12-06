@@ -143,10 +143,8 @@ public:
     virtual void SetLocalToWorld(const CMatrix&);
 };
 
-class CParticleSystem {
-public:
-    static ParticleSystemView* Create(unsigned long);
-};
+#include "game/CParticleSystem.h"
+
 
 class CBulletDecalManager {
 public:
@@ -989,7 +987,7 @@ void CWorldObject::HandleBulletCollision(CBullet* bullet, const CCollision& coll
             if (projectile || shootThru) {
                 int crc = CSurfaceType::GetParticleCRC(surface->m_surface);
                 if (crc) {
-                    ParticleSystemView* system = CParticleSystem::Create(crc);
+                    ParticleSystemView* system = (ParticleSystemView*)(CParticleSystem::Create(crc));
                     if (system)
                         system->SetLocalToWorld(matrix);
                 }
@@ -1010,7 +1008,7 @@ void CWorldObject::HandleBulletCollision(CBullet* bullet, const CCollision& coll
                 bullet->PassThrough(collision);
         } else {
             if (projectile) {
-                ParticleSystemView* system = CParticleSystem::Create(0xe9ac3f2e);
+                ParticleSystemView* system = (ParticleSystemView*)(CParticleSystem::Create(0xe9ac3f2e));
                 if (system)
                     system->SetLocalToWorld(matrix);
             }

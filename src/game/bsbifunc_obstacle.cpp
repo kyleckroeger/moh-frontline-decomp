@@ -60,15 +60,8 @@ public:
 #include "game/CAIFilterObject.h"
 
 
-class CAIDoodad {
-public:
-    virtual ~CAIDoodad();
-    virtual void unknown0c();
-    virtual void FireAtCurrentTarget(float);
-    virtual void FireMMGAtCurrentTarget(CStaticObject*);
+#include "game/CAIDoodad.h"
 
-    CAIFilterObject* filter;
-};
 
 class CSoldierObject : public ISceneNode {
 public:
@@ -134,7 +127,7 @@ inline float BSArgFloat(int** stack, int index) {
 }
 
 inline CAIObject* GetAIObject(void* object) {
-    return ((ISceneNode*)object)->GetAIDoodad()->filter->m_aiObject;
+    return ((ISceneNode*)object)->GetAIDoodad()->m_filter->m_aiObject;
 }
 
 inline int BSArgInt(int** stack, int index) {
@@ -200,7 +193,7 @@ void BIFunc_AISetRunAwayMovepoint(int** stack, void* object) {
     doodad = ((ISceneNode*)object)->GetAIDoodad();
     found = false;
     if (from) {
-        filter = doodad->filter;
+        filter = doodad->m_filter;
         CAIFilterRealPosition point;
         found = filter->FindRunAwayPoint(from, distance, &point);
         if (found) {

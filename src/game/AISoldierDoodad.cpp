@@ -102,41 +102,17 @@ public:
 
 };
 
-class CAIDoodad {
-public:
-    CAIDoodad();
-    virtual ~CAIDoodad();
-    virtual ISceneNode* GetSceneNode() const;
-    virtual void FireAtCurrentTarget(float);
-    virtual void FireMMGAtCurrentTarget(CStaticObject*);
-    void Init();
-};
 
-class CAISoldierDoodad : public CAIDoodad {
-public:
-    virtual ~CAISoldierDoodad();
-    virtual ISceneNode* GetSceneNode() const;
-    CAISoldierDoodad();
-    virtual void FireMMGAtCurrentTarget(CStaticObject*);
-    virtual void FireAtCurrentTarget(float);
-    void Update(float);
-    void PreUpdate();
-    void CleanUp();
-    void Init(CSoldierObject*);
 
-    CAIFilterSoldierObject* m_filter;
-    int unknown08;
-    int unknown0c;
-    unsigned char unknown10[64];
-    CSoldierObject* m_soldier;
-};
+#include "game/CAISoldierDoodad.h"
+
 
 __declspec(weak) ISceneNode* CAISoldierDoodad::GetSceneNode() const {
     return (ISceneNode*)m_soldier;
 }
 
 void CAISoldierDoodad::FireMMGAtCurrentTarget(CStaticObject* gun) {
-    CAIFilterSoldierObject* filter = m_filter;
+    CAIFilterSoldierObject* filter = (CAIFilterSoldierObject*)(m_filter);
     CAIFilterRealPosition target;
 
     filter->GetTargetGuessPosition(target);
@@ -147,7 +123,7 @@ void CAISoldierDoodad::FireMMGAtCurrentTarget(CStaticObject* gun) {
 }
 
 void CAISoldierDoodad::FireAtCurrentTarget(float spread) {
-    CAIFilterSoldierObject* filter = m_filter;
+    CAIFilterSoldierObject* filter = (CAIFilterSoldierObject*)(m_filter);
     CAIFilterRealPosition target;
 
     filter->GetTargetGuessPosition(target);
@@ -166,7 +142,7 @@ void CAISoldierDoodad::FireAtCurrentTarget(float spread) {
 }
 
 void CAISoldierDoodad::Update(float time) {
-    CAIFilterSoldierObject* filter = m_filter;
+    CAIFilterSoldierObject* filter = (CAIFilterSoldierObject*)(m_filter);
 
     filter->Update(time);
     if ((unknown08 & 1) && !(unknown0c & 1))
@@ -174,26 +150,26 @@ void CAISoldierDoodad::Update(float time) {
 }
 
 void CAISoldierDoodad::PreUpdate() {
-    m_filter->PreUpdate();
+    ((CAIFilterSoldierObject*)m_filter)->PreUpdate();
 }
 
 void CAISoldierDoodad::CleanUp() {
-    delete m_filter;
+    delete (CAIFilterSoldierObject*)m_filter;
 }
 
 void CAISoldierDoodad::Init(CSoldierObject* soldier) {
     m_filter = new ((char*)soldier + 17584) CAIFilterSoldierObject;
-    m_filter->LinkGameObject(this);
+    ((CAIFilterSoldierObject*)m_filter)->LinkGameObject(this);
     m_soldier = soldier;
     CAIDoodad::Init();
-    CAIFilterSoldierObject* filter = m_filter;
+    CAIFilterSoldierObject* filter = (CAIFilterSoldierObject*)(m_filter);
     filter->SetOneTimeVars();
     filter->UpdateManualUpdateVars();
     ((CAISoldierObject*)filter->m_aiObject)->Init();
 }
 
 CAISoldierDoodad::~CAISoldierDoodad() {
-    delete m_filter;
+    delete (CAIFilterSoldierObject*)m_filter;
 }
 
 CAISoldierDoodad::CAISoldierDoodad() {

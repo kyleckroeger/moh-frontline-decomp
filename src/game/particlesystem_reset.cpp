@@ -92,11 +92,8 @@ extern CScene* g_pScene;
 extern float g_WidthScale;
 extern float g_HeightScale;
 
-class CParticleSystem {
-public:
-    static void Reset();
-    static void InitClass(CRenderList*, CScreen*, CScene*);
-};
+#include "game/CParticleSystem.h"
+
 
 void CParticleSystem::Reset() {
     g_ParticleSystemManager.m_sceneNext = 0;

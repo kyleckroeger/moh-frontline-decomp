@@ -84,10 +84,9 @@ void* CreateDestructable(TriggerObject_struct*, int);
 void* CreateCollisionVolume(TriggerObject_struct*, int);
 void* CreateGerman(TriggerObject_struct*, int, bool);
 
-class CParticleSystem {
-public:
-    static void* Create(void*);
-};
+#include "game/CVector3.h"
+#include "game/CParticleSystem.h"
+
 
 class CLight {
 public:

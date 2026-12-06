@@ -293,16 +293,13 @@ struct AITargetView {
     CVector3 GetVelocity() const { return velocity; }
 };
 
-struct AIObjectView {
+struct CAIFilterObject {
     unsigned char unknown00[8];
     AITargetView* target;
 };
 
-class CAIDoodad {
-public:
-    unsigned char unknown00[4];
-    AIObjectView* ai;
-};
+#include "game/CAIDoodad.h"
+
 
 #include "game/WeaponProperties.h"
 

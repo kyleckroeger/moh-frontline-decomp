@@ -18,26 +18,9 @@ public:
 
 extern CPSManager g_ParticleSystemManager;
 
-class CParticleSystem {
-public:
-    void Terminate();
-    void DeActivate();
-    bool HasRotation() const;
-    bool IsActive() const;
-    void ValidateBoundingBox(bool);
-    bool IsMoving() const;
-    bool IsBoundingBoxValid() const;
+#include "game/CVector3.h"
+#include "game/CParticleSystem.h"
 
-    unsigned char unknown000[124];
-    float m_deactivationTicks;
-    unsigned char unknown080[8];
-    unsigned char m_active : 1;
-    unsigned char m_emitting : 1;
-    unsigned char m_boundingBoxValid : 1;
-    unsigned char m_moving : 1;
-    unsigned char m_hasRotation : 1;
-    unsigned char m_flags : 3;
-};
 
 __declspec(weak) bool CParticleSystem::IsMoving() const {
     return m_moving;

@@ -12,10 +12,9 @@ struct ParticleSystemManagerView {
 
 extern ParticleSystemManagerView g_ParticleSystemManager;
 
-class CParticleSystem {
-public:
-    static void Register(void*, int);
-};
+#include "game/CVector3.h"
+#include "game/CParticleSystem.h"
+
 
 void CParticleSystem::Register(void* data, int value) {
     g_ParticleSystemManager.m_registered = data;

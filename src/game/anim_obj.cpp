@@ -216,10 +216,8 @@ public:
     bool m_flag20;
 };
 
-class CCharacterShadow {
-public:
-    static void InitClass();
-};
+#include "game/CCharacterShadow.h"
+
 
 /* inferred: a node of the scene's extent lists, its value at +8 */
 struct ExtentNodeView {

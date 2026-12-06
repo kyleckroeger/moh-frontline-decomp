@@ -82,15 +82,13 @@ public:
     bool m_coverFlag;
 };
 
-struct CAIFilterView {
+struct CAIFilterObject {
     unsigned char unknown00[8];
     CAIObject* object;
 };
 
-struct CAIDoodad {
-    void* unknown00;
-    CAIFilterView* filter;
-};
+#include "game/CAIDoodad.h"
+
 
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
@@ -100,13 +98,13 @@ extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
 
 inline CAIObject* GetAIObject(void* object) {
-    return ((ISceneNode*)object)->GetAIDoodad()->filter->object;
+    return ((ISceneNode*)object)->GetAIDoodad()->m_filter->object;
 }
 
 void BIFunc_AIArrivedAtCoverpoint(int** stack, void* object) {
-    CAIFilterView* filter;
+    CAIFilterObject* filter;
     int index = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
-    filter = ((ISceneNode*)object)->GetAIDoodad()->filter;
+    filter = ((ISceneNode*)object)->GetAIDoodad()->m_filter;
     CCoverPoint* point = g_aigAIFilterGlobalObject.GetCoverPointByIndex(index);
     CAIObject* ai = filter->object;
     bool arrived = false;

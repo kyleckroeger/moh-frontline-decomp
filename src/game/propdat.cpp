@@ -164,12 +164,8 @@ int CreateBSObject(const char*, BSObject**, BSGO_Basic*, TriggerObject_struct*, 
 int BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 void CreateObject(TriggerObject_struct*, int, void*);
 
-class CParticleSystem {
-public:
-    static void Register(ShapeFile*);
-    static void Register(void*, int);
-    static void Create(void*);
-};
+#include "game/CParticleSystem.h"
+
 
 class CLight {
 public:

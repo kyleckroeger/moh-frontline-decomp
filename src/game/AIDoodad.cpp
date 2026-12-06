@@ -10,26 +10,8 @@
 class ISceneNode;
 class CStaticObject;
 
-class CAIDoodad {
-public:
-    virtual ~CAIDoodad();
-    virtual ISceneNode* GetSceneNode() const;
-    virtual void FireAtCurrentTarget(float); /* result type not known */
-    virtual void FireMMGAtCurrentTarget(CStaticObject*); /* result type not known */
-    CAIDoodad();
-    void Init();
+#include "game/CAIDoodad.h"
 
-    int data04;
-    unsigned char unknown08[8];
-    void* data10;
-    void* data14;
-    void* data18;
-    void* data1c;
-    unsigned char m_storage0[12];
-    unsigned char m_storage1[12];
-    unsigned char m_storage2[12];
-    unsigned char m_storage3[12];
-};
 
 __declspec(weak) ISceneNode* CAIDoodad::GetSceneNode() const {
     return 0;
@@ -42,7 +24,7 @@ CAIDoodad::~CAIDoodad() {
 }
 
 CAIDoodad::CAIDoodad() {
-    data04 = 0;
+    m_filter = 0;
     data10 = m_storage0;
     data14 = m_storage1;
     data18 = m_storage2;

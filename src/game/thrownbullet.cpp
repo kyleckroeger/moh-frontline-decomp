@@ -328,51 +328,8 @@ public:
 
 /* the particle system: 28 bytes of members before its table pointer; slots +0x1c (the
    release used here), +0x8c and +0xa0 */
-class CParticleSystem {
-    unsigned char m_unknown00[28];
+#include "game/CParticleSystem.h"
 
-public:
-    static CParticleSystem* Create(unsigned long);
-    virtual void unknown008();
-    virtual void unknown00c();
-    virtual void unknown010();
-    virtual void unknown014();
-    virtual void unknown018();
-    virtual void Release();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual void unknown028();
-    virtual void unknown02c();
-    virtual void unknown030();
-    virtual void unknown034();
-    virtual void unknown038();
-    virtual void unknown03c();
-    virtual void unknown040();
-    virtual void unknown044();
-    virtual void unknown048();
-    virtual void unknown04c();
-    virtual void unknown050();
-    virtual void unknown054();
-    virtual void unknown058();
-    virtual void unknown05c();
-    virtual void unknown060();
-    virtual void unknown064();
-    virtual void unknown068();
-    virtual void unknown06c();
-    virtual void unknown070();
-    virtual void unknown074();
-    virtual void unknown078();
-    virtual void unknown07c();
-    virtual void unknown080();
-    virtual void unknown084();
-    virtual void unknown088();
-    virtual void SetLocalToWorld(const CMatrix&);
-    virtual void unknown090();
-    virtual void unknown094();
-    virtual void unknown098();
-    virtual void unknown09c();
-    virtual void SetVelocity(CVector3);
-};
 
 /* the draw context's matrix pointer at +192 */
 class CDrawContext {
@@ -417,16 +374,13 @@ struct AIObjectView {
     CAIStatus m_status;
 };
 
-struct AIDoodadInfoView {
+struct CAIFilterObject {
     unsigned char unknown00[8];
     AIObjectView* m_object;
 };
 
-class CAIDoodad {
-public:
-    unsigned char unknown00[4];
-    AIDoodadInfoView* m_info;
-};
+#include "game/CAIDoodad.h"
+
 
 #include "game/WeaponProperties.h"
 
@@ -832,7 +786,7 @@ void CThrownBullet::Init(EThrownBulletTypes type, ThrownBulletProperties_struct*
         if (m_effect) {
             CVector3 velocity;
             velocity.Set(60.0f * m_velocity.d.v[0], 60.0f * m_velocity.d.v[1], 60.0f * m_velocity.d.v[2]);
-            m_effect->SetVelocity(velocity);
+            m_effect->SetSystemInitialVelocity(velocity);
             m_effect->SetLocalToWorld(m_tm);
         }
         break;
@@ -850,7 +804,7 @@ void CThrownBullet::Init(EThrownBulletTypes type, ThrownBulletProperties_struct*
         if (m_effect) {
             CVector3 velocity;
             velocity.Set(60.0f * m_velocity.d.v[0], 60.0f * m_velocity.d.v[1], 60.0f * m_velocity.d.v[2]);
-            m_effect->SetVelocity(velocity);
+            m_effect->SetSystemInitialVelocity(velocity);
             m_effect->SetLocalToWorld(m_tm);
         }
         break;
@@ -897,7 +851,7 @@ void CThrownBullet::MarkForDestruction(int flag) {
         }
     }
     if (m_effect) {
-        m_effect->Release();
+        m_effect->DeActivate();
         m_effect = 0;
     }
     m_halted = true;
@@ -1410,15 +1364,15 @@ void CThrownBullet::ApplyForceTo(CVector3 force, float scale) {
 
 inline void WarnOthers(CThrownBullet* self, BSGO_Basic* best, GrenadeWarningInfo& info, CVector3& delta, CSoldierObject*& soldier, AIObjectView*& target) {
     BSGO_Basic* other;
-    AIDoodadInfoView* doodad;
-    target = best->GetSceneNode()->GetAIDoodad()->m_info->m_object;
+    CAIFilterObject* doodad;
+    target = best->GetSceneNode()->GetAIDoodad()->m_filter->m_object;
     for (other = g_pGermanList; other; other = other->m_next) {
         soldier = other->GetSceneNode()->AsSoldierObject();
         if (self->m_firedBy && soldier == self->m_firedBy->AsSoldierObject())
             continue;
         if (other == best)
             continue;
-        doodad = soldier->GetAIDoodad()->m_info;
+        doodad = soldier->GetAIDoodad()->m_filter;
         if (doodad->m_object->m_status.GetVarValue((aistatus_var)0) <= 0)
             continue;
         soldier->GetPosition(delta);
@@ -1450,7 +1404,7 @@ void CThrownBullet::CheckEnemies() {
         soldier = node->GetSceneNode()->AsSoldierObject();
         if (m_firedBy && soldier == m_firedBy->AsSoldierObject())
             continue;
-        if (soldier->GetAIDoodad()->m_info->m_object->m_status.GetVarValue((aistatus_var)0) <= 0)
+        if (soldier->GetAIDoodad()->m_filter->m_object->m_status.GetVarValue((aistatus_var)0) <= 0)
             continue;
         soldier->GetPosition(delta);
         delta.d.v[0] = m_position.d.v[0] - delta.d.v[0];

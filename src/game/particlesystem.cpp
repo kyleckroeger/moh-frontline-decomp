@@ -24,33 +24,8 @@ struct ShapeFile;
 
 #include "game/CVector3.h"
 
-class CParticleSystem {
-public:
-    enum ERenderType {};
+#include "game/CParticleSystem.h"
 
-    bool IsEmitting() const;
-    void SetRenderType(ERenderType);
-    void SetTexture(ShapeFile*);
-    void SetEmmisionRate(float);
-    void SetEmmisionDelay(float);
-    void SetSystemLifetime(float);
-    void SetParticleLifetime(float);
-    void SetParticleColor(CColor, CColor);
-    void SetParticleSize(CVector3, CVector3, float);
-    void SetParticlePosition(CVector3, CVector3);
-    void SetParticleVelocity(CVector3, CVector3);
-    void SetParticleAcceleration(CVector3);
-    void SetFogEnable(bool);
-    void SetSystemAcceleration(CVector3);
-
-    unsigned char unknown000[136];
-    unsigned char m_active : 1;
-    unsigned char m_emitting : 1;
-    unsigned char m_boundingBoxValid : 1;
-    unsigned char m_moving : 1;
-    unsigned char m_hasRotation : 1;
-    unsigned char m_flags : 3;
-};
 
 __declspec(weak) bool CParticleSystem::IsEmitting() const {
     return m_emitting;

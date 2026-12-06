@@ -67,32 +67,8 @@ static bool IsBoxVisible(const CVolBox&, CDrawContext&);
 #include "game/CRenderBin.h"
 
 
-class CParticleSystem : public CRenderBin {
-public:
-    virtual ~CParticleSystem();
-    virtual void DeActivate();
-    virtual void Terminate();
-    virtual bool IsActive() const;
-    virtual void IsEmitting() const;
-    virtual void IsBoundingBoxValid() const;
-    virtual void IsMoving() const;
-    virtual void HasRotation() const;
-    virtual void GetTexture() const;
-    virtual void GetRenderType() const;
-    virtual void GetSeed() const;
-    virtual void GetEmmisionRate() const;
-    virtual void GetEmmisionDelay() const;
-    virtual void GetSystemLifetime() const;
-    virtual void GetParticleLifetime() const;
-    virtual void GetLocalToWorld(CMatrix&) const;
-    bool IsVisible(CDrawContext&);
+#include "game/CParticleSystem.h"
 
-    CVector3 m_boundsMin;
-    CVector3 m_boundsMax;
-    unsigned char unknown40[32];
-    CVector3 m_center;
-    float m_cameraDistSq;
-};
 
 bool CParticleSystem::IsVisible(CDrawContext& context) {
     if (!IsActive())

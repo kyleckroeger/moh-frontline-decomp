@@ -57,15 +57,13 @@ public:
     float m_storedZ;
 };
 
-struct CAIFilterView {
+struct CAIFilterObject {
     unsigned char unknown00[8];
     CAIObject* object;
 };
 
-struct CAIDoodad {
-    void* unknown00;
-    CAIFilterView* filter;
-};
+#include "game/CAIDoodad.h"
+
 
 #include "game/BSGO_Basic.h"
 
@@ -81,7 +79,7 @@ extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
 
 inline CAIObject* GetAIObject(void* object) {
-    return ((ISceneNode*)object)->GetAIDoodad()->filter->object;
+    return ((ISceneNode*)object)->GetAIDoodad()->m_filter->object;
 }
 
 void BIFunc_AIStopCoverPointWalk(int** stack, void* object);
@@ -110,13 +108,13 @@ void BIFunc_AIStartAStarPathWalkWithCurrentTarget(int** stack, void* object) {
 }
 
 
-inline CAIFilterView* GetAIFilter(BSObjectView* script) {
+inline CAIFilterObject* GetAIFilter(BSObjectView* script) {
     if (script && script->user) {
         ISceneNode* node = script->user->GetSceneNode();
         if (node) {
             CAIDoodad* doodad = node->GetAIDoodad();
             if (doodad)
-                return doodad->filter;
+                return doodad->m_filter;
         }
     }
     return 0;
@@ -129,7 +127,7 @@ void BIFunc_AIStartAStarPathWalk(int** stack, void* object) {
     script = *(BSObjectView**)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
     ai = GetAIObject(object);
     target = 0;
-    CAIFilterView* filter = GetAIFilter(script);
+    CAIFilterObject* filter = GetAIFilter(script);
     if (filter)
         target = filter->object;
     bool result;

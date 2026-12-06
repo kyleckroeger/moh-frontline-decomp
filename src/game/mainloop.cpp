@@ -563,10 +563,8 @@ public:
     static void Reset();
 };
 
-class CParticleSystem {
-public:
-    static void Reset();
-};
+#include "game/CParticleSystem.h"
+
 
 /* inferred: one bin of the debug profiler */
 struct SProfileBin {

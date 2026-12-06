@@ -82,10 +82,8 @@ public:
 #include "game/CAIFilterObject.h"
 
 
-struct CAIDoodad {
-    void* unknown00;
-    CAIFilterObject* filter;
-};
+#include "game/CAIDoodad.h"
+
 
 class BSSchedule {
 public:
@@ -112,7 +110,7 @@ inline int BSArgBool(int** stack, int index) {
 }
 
 inline CAIObject* GetAIObject(void* object) {
-    return ((ISceneNode*)object)->GetAIDoodad()->filter->m_aiObject;
+    return ((ISceneNode*)object)->GetAIDoodad()->m_filter->m_aiObject;
 }
 
 /* Inferred: a script object's scene node (through its user's GetSceneNode)
@@ -133,7 +131,7 @@ inline CAIFilterObject* GetScriptFilter(BSObjectView* script) {
     ISceneNode* node;
     CAIDoodad* doodad;
     if (script && script->user && (node = script->user->GetSceneNode()) && (doodad = node->GetAIDoodad()))
-        return doodad->filter;
+        return doodad->m_filter;
     return 0;
 }
 
@@ -161,7 +159,7 @@ void BIFunc_RegisterTargetCheck(int** stack, void* object) {
     unsigned short time;
     int flag;
     result = 0;
-    filter = ((ISceneNode*)object)->GetAIDoodad()->filter;
+    filter = ((ISceneNode*)object)->GetAIDoodad()->m_filter;
     count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
     args = *stack;
     mode = *(args - (count - 1));
@@ -208,7 +206,7 @@ void BIFunc_RegisterTargetCheck(int** stack, void* object) {
 void BIFunc_RegisterCorpseSearch(int** stack, void* object) {
     CAIDoodad* doodad = ((ISceneNode*)object)->GetAIDoodad();
     unsigned short time = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 3));
-    doodad->filter->m_aiObject->SetupFieldOfViewCorpse(*(float*)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1)), *(float*)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 2)));
+    doodad->m_filter->m_aiObject->SetupFieldOfViewCorpse(*(float*)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1)), *(float*)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 2)));
     int result = g_CorpseSearchSchedule.Register(g_pBSObject, time, true, 0, 0, 0);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     **stack = result;
@@ -224,7 +222,7 @@ void BIFunc_RegisterTargetSearch(int** stack, void* object) {
     int count;
     unsigned short time;
     int repeat;
-    filter = ((ISceneNode*)object)->GetAIDoodad()->filter;
+    filter = ((ISceneNode*)object)->GetAIDoodad()->m_filter;
     params = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
     mode = *(*stack - (params - 1));
     range = *(float*)(*stack - (params - 2));

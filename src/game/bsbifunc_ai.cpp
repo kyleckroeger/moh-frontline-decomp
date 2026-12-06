@@ -27,10 +27,8 @@ struct CAIDoodad;
 
 
 
-struct CAIDoodad {
-    void* unknown00;
-    CAIFilterObject* filter;
-};
+#include "game/CAIDoodad.h"
+
 
 #include "game/CVector3.h"
 
@@ -50,12 +48,12 @@ extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
 
 void BIFunc_AIResetTargetMatchList(int** stack, void* object) {
-    ((ISceneNode*)object)->GetAIDoodad()->filter->ResetTargetMatchList((aifilter_target_mode)**stack);
+    ((ISceneNode*)object)->GetAIDoodad()->m_filter->ResetTargetMatchList((aifilter_target_mode)**stack);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
 void BIFunc_AISetTargetMode(int** stack, void* object) {
-    ((ISceneNode*)object)->GetAIDoodad()->filter->SetTargetMode((aifilter_target_mode)**stack);
+    ((ISceneNode*)object)->GetAIDoodad()->m_filter->SetTargetMode((aifilter_target_mode)**stack);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 

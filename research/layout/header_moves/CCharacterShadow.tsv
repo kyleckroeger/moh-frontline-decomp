@@ -1,0 +1,8 @@
+unit	source	status	detail
+Soldier_object_cleanup	scratch/try/Soldier_object_cleanup/src/Soldier_object_cleanup.cpp	lost	Compiled source bytes differ: Soldier_object_cleanup .text
+Soldier_object_ctor	scratch/try/Soldier_object_ctor/src/Soldier_object_ctor.cpp	kept	
+anim_obj	scratch/try/anim_obj/src/anim_obj.cpp	kept	
+compartment_intersect	scratch/try/compartment_intersect/src/compartment_intersect.cpp	lost	Stripped object is not one compiler object: @39
+compartment_nodeshadows	scratch/try/compartment_nodeshadows/src/compartment_nodeshadows.cpp	lost	Unexpected compiler function set
+compartment_volbox	scratch/try/compartment_volbox/src/compartment_volbox.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVolBox.h #    From: ..\src\compartment_volbox.cpp # --------------------------------------
+shadow	scratch/try/shadow/src/shadow.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\shadow.cpp # -------------------------- #      59: virtual const CVolBox* GetWorldBoundingVolume(int) const;

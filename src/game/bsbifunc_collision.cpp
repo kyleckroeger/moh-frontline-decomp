@@ -36,15 +36,13 @@ struct AIShadowView {
     bool inShadow;
 };
 
-struct CAIFilterView {
+struct CAIFilterObject {
     unsigned char unknown00[8];
     AIShadowView* object;
 };
 
-struct CAIDoodad {
-    void* unknown00;
-    CAIFilterView* filter;
-};
+#include "game/CAIDoodad.h"
+
 
 #include "game/BIFFile.h"
 
@@ -59,7 +57,7 @@ void BIFunc_DisableCollision(int** stack, void* object) {
 void BIFunc_SetInShadow(int** stack, void* object) {
     bool inShadow = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1)) != 0;
     if (object) {
-        CAIFilterView* filter = ((ISceneNode*)object)->GetAIDoodad()->filter;
+        CAIFilterObject* filter = ((ISceneNode*)object)->GetAIDoodad()->m_filter;
         if (filter)
             filter->object->inShadow = inShadow;
     }

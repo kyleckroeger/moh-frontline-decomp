@@ -484,7 +484,8 @@ public:
 class CSkyBox { public: static void InitClass(CRenderList*, CScreen*); };
 class CProjectileBullet { public: static void InitClass(CRenderList*, CScreen*); };
 class CPlayerWeaponObject { public: static void InitClass(); };
-class CParticleSystem { public: static void InitClass(CRenderList*, CScreen*, CScene*); };
+#include "game/CParticleSystem.h"
+
 class CLight { public: static void InitClass(CScene*); };
 #include "game/CRenderBin.h"
 

@@ -58,15 +58,13 @@ public:
     CAIFilterRealPosition m_moveTarget;
 };
 
-struct CAIFilterView {
+struct CAIFilterObject {
     unsigned char unknown00[8];
     CAIObject* object;
 };
 
-struct CAIDoodad {
-    void* unknown00;
-    CAIFilterView* filter;
-};
+#include "game/CAIDoodad.h"
+
 
 struct ScriptDataView {
     unsigned char unknown00[184];
@@ -100,7 +98,7 @@ inline float BSArgFloat(int** stack, int index) {
 }
 
 inline CAIObject* GetAIObject(void* object) {
-    return ((ISceneNode*)object)->GetAIDoodad()->filter->object;
+    return ((ISceneNode*)object)->GetAIDoodad()->m_filter->object;
 }
 
 inline int ChooseGrenadeShot(CAIObject* ai, int flags, float& angle) {
@@ -141,11 +139,11 @@ void BIFunc_AISetStatusVar(int** stack, void* object) {
 }
 
 void BIFunc_AISendFlag(int** stack, void* object) {
-    CAIFilterView* filter;
+    CAIFilterObject* filter;
     int flag;
     int* top;
     int count;
-    filter = ((ISceneNode*)object)->GetAIDoodad()->filter;
+    filter = ((ISceneNode*)object)->GetAIDoodad()->m_filter;
     top = *stack;
     count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
     flag = *(top - (count - 1));

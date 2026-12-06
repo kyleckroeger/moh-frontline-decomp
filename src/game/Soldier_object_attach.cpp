@@ -455,40 +455,8 @@ extern CheatsView g_cheats;
 #include "game/CRenderBin.h"
 
 
-class CParticleSystem : public CRenderBin {
-public:
-    virtual ~CParticleSystem();
-    virtual void unknown01c();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual void unknown028();
-    virtual void unknown02c();
-    virtual void unknown030();
-    virtual void unknown034();
-    virtual void unknown038();
-    virtual void unknown03c();
-    virtual void unknown040();
-    virtual void unknown044();
-    virtual void unknown048();
-    virtual void unknown04c();
-    virtual void unknown050();
-    virtual void unknown054();
-    virtual void unknown058();
-    virtual void unknown05c();
-    virtual void unknown060();
-    virtual void unknown064();
-    virtual void unknown068();
-    virtual void unknown06c();
-    virtual void unknown070();
-    virtual void unknown074();
-    virtual void unknown078();
-    virtual void unknown07c();
-    virtual void unknown080();
-    virtual void unknown084();
-    virtual void unknown088();
-    virtual void SetLocalToWorld(const CMatrix&);
-    static CParticleSystem* Create(unsigned long);
-};
+#include "game/CParticleSystem.h"
+
 
 class CThrownBullet {
 public:

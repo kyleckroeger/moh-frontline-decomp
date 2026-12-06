@@ -1,0 +1,3 @@
+unit	source	status	detail
+Soldier_object_bounds	scratch/try/Soldier_object_bounds/src/Soldier_object_bounds.cpp	lost	Compiled source bytes differ: Soldier_object_bounds .text
+Soldier_object_ctor	scratch/try/Soldier_object_ctor/src/Soldier_object_ctor.cpp	lost	Compiled source bytes differ: Soldier_object_ctor .text

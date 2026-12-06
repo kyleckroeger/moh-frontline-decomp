@@ -53,16 +53,13 @@ struct AIFilterView {
     unsigned char target[4];
 };
 
-struct AIObjectView {
+struct CAIFilterObject {
     unsigned char unknown00[8];
     AIFilterView* filter;
 };
 
-class CAIDoodad {
-public:
-    unsigned char unknown00[4];
-    AIObjectView* ai;
-};
+#include "game/CAIDoodad.h"
+
 
 #include "game/ISceneNode.h"
 
@@ -175,7 +172,7 @@ void BIFunc_GetWayPointInfo(int** stack, void* object) {
         break;
     }
     case 3: {
-        float angle = GetAngleDiff(((ISceneNode*)object)->GetAIDoodad()->ai->filter);
+        float angle = GetAngleDiff(((ISceneNode*)object)->GetAIDoodad()->m_filter->filter);
         result = *(int*)&angle;
         break;
     }

@@ -54,15 +54,13 @@ public:
     bool m_coverFlag;
 };
 
-struct CAIFilterView {
+struct CAIFilterObject {
     unsigned char unknown00[8];
     CAIObject* object;
 };
 
-struct CAIDoodad {
-    void* unknown00;
-    CAIFilterView* filter;
-};
+#include "game/CAIDoodad.h"
+
 
 class CAIFilterGlobal {
 public:
@@ -91,7 +89,7 @@ inline float BSArgFloat(int** stack, int index) {
 }
 
 inline CAIObject* GetAIObject(void* object) {
-    return ((ISceneNode*)object)->GetAIDoodad()->filter->object;
+    return ((ISceneNode*)object)->GetAIDoodad()->m_filter->object;
 }
 
 inline int GetCoverPointIndex(CCoverPoint* point) {
@@ -114,7 +112,7 @@ void BIFunc_AIChooseCoverPoint(int** stack, void* object) {
     bool useNode = BSArgBool(stack, 2);
     float a = BSArgFloat(stack, 4);
     float b = BSArgFloat(stack, 5);
-    CAIFilterView* filter = ((ISceneNode*)object)->GetAIDoodad()->filter;
+    CAIFilterObject* filter = ((ISceneNode*)object)->GetAIDoodad()->m_filter;
     if (useNode)
         value = GetCoverPointIndex(filter->object->ChooseCoverPoint(type, *(const ISceneNode**)(*stack - (count - 3)), a, b));
     else
@@ -124,7 +122,7 @@ void BIFunc_AIChooseCoverPoint(int** stack, void* object) {
 }
 
 void BIFunc_AILeaveCoverPoint(int** stack, void* object) {
-    CAIObject* ai = ((ISceneNode*)object)->GetAIDoodad()->filter->object;
+    CAIObject* ai = ((ISceneNode*)object)->GetAIDoodad()->m_filter->object;
     ai->m_flags &= ~2;
     if (ai->m_coverPoint) {
         ai->m_coverPoint->FlagAsUnoccupied(ai->m_coverType);
@@ -136,7 +134,7 @@ void BIFunc_AILeaveCoverPoint(int** stack, void* object) {
 }
 
 void BIFunc_AIStoreBestCoverPoint(int** stack, void* object) {
-    int value = GetCoverPointIndex(((ISceneNode*)object)->GetAIDoodad()->filter->object->StoreClosestCoverPoint());
+    int value = GetCoverPointIndex(((ISceneNode*)object)->GetAIDoodad()->m_filter->object->StoreClosestCoverPoint());
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     **stack = *(int*)&value;
 }

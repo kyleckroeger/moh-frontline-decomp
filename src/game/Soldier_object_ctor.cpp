@@ -44,13 +44,8 @@ public:
     unsigned char unknown00[16];
 };
 
-class CCharacterShadow {
-public:
-    CCharacterShadow();
-    ~CCharacterShadow();
+#include "game/CCharacterShadow.h"
 
-    unsigned char unknown00[112];
-};
 
 #include "game/CJawController.h"
 
