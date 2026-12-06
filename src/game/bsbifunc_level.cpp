@@ -197,7 +197,7 @@ void DebugMsg(const char*, ...);
 void BIFunc_ModifyTotalKillableEnemyCount(int** stack, void*) {
     int count = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
     MOH_core_Struct* core = g_pBSObject->trigger->core;
-    if (core->type == 3 && core->team == 2) {
+    if (core->type == 3 && core->state.team == 2) {
         DebugMsg("-------------- Duplicate Creation:  Ignoring for total enemy count\n");
         g_iNumberOfEnemiesSpawned += count;
     }

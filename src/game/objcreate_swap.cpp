@@ -65,22 +65,11 @@ extern BSUtilObjectInstanceMemoryAllocator g_pObjectAllocators[2];
 #include "game/GamePtr32.h"
 
 /* inferred: the trigger's core record */
-struct TriggerCoreView {
-    unsigned char unknown00[16];
-    float position[3];
-    CQuaternion rotation;
-    unsigned char unknown2c[28];
-    int type;
-    GAME_PTR32(char) scriptName;
-    unsigned char unknown50[32];
-    unsigned char field70;
-    unsigned char unknown71[39];
-    int weapons[3];
-};
+#include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
     unsigned int flags;
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
 };
 
 class BSGO_Basic {
@@ -460,15 +449,15 @@ void CreateSubHierObject(CHierObject* parent, int sub, int index, DWI_ATTACHMENT
     object->Init(parent, sub, index, attachment, offset);
 }
 
-static inline void AttachScript(TriggerObject_struct* trigger, int flag, TriggerCoreView* core, BSGO_Tank* go, CHierObject* object, CTankObject* tank) {
-    CreateBSObject(core->scriptName, &go->m_object, go, trigger, (void**)go->m_script);
+static inline void AttachScript(TriggerObject_struct* trigger, int flag, MOH_enemy_Struct* record, BSGO_Tank* go, CHierObject* object, CTankObject* tank) {
+    CreateBSObject(record->core.scriptName, &go->m_object, go, trigger, (void**)go->m_script);
     object->SetScript(go->m_object);
     BSObjectTriggerEvent(go->m_object, 44, (void*)flag, 0, false);
     if (tank) {
         tank->SetCollisionId(23);
-        tank->AddWeapon(0, core->weapons[0]);
-        tank->AddWeapon(1, core->weapons[1]);
-        tank->AddWeapon(2, core->weapons[2]);
+        tank->AddWeapon(0, record->weapons[0]);
+        tank->AddWeapon(1, record->weapons[1]);
+        tank->AddWeapon(2, record->weapons[2]);
         tank->InitWeapons();
     }
 }
@@ -489,20 +478,20 @@ BSGO_Basic* CreateRootHierObject(TriggerObject_struct* trigger, int flag) {
     CHierObject* object;
     CTankObject* tank;
     CVolBox* box;
-    TriggerCoreView* core;
+    MOH_enemy_Struct* record;
     CVolBox* world;
-    core = trigger->core;
+    record = (MOH_enemy_Struct*)trigger->core;
     go = new BSGO_Tank;
     if (g_pTankList)
         g_pTankList->m_prev = go;
     go->m_next = g_pTankList;
     go->m_prev = 0;
     g_pTankList = go;
-    object = AllocHier(core->type);
+    object = AllocHier(record->core.crc);
     tank = TankOf(object);
     CMatrix matrix;
-    CVector3 position(core->position[0], core->position[1], core->position[2]);
-    core->rotation.GetMatrix(matrix);
+    CVector3 position(record->core.position[0], record->core.position[1], record->core.position[2]);
+    record->core.rotation.GetMatrix(matrix);
     matrix.SetPos(position);
     object->SetTMLocalToWorld(matrix);
     box = new (g_pVolumeAllocator.GetFreeElement(true)) CVolBox;
@@ -551,8 +540,8 @@ BSGO_Basic* CreateRootHierObject(TriggerObject_struct* trigger, int flag) {
     go->m_proximity[0] = 0;
     go->m_proximity[3] = 0;
     go->m_proximity[2] = 0;
-    go->m_field10 = core->field70;
-    AttachScript(trigger, flag, core, go, object, tank);
+    go->m_field10 = record->health;
+    AttachScript(trigger, flag, record, go, object, tank);
     ForceUpdateProximityTriggerStatus(go, true);
     return go;
 }

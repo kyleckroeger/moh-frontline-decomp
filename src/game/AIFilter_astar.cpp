@@ -191,7 +191,7 @@ CCoverPoint* CAIFilterGlobal::GetClosestUsableCoverPoint(const _PropBSPLeaf* lea
     CCoverPoint* best = 0;
     for (; point; point = NextCoverPoint(leaf, index, point)) {
         COVERPOINT_TYPE peek = point->GetAvailablePeekPosition();
-        unsigned char owner = ((TriggerObject_struct*)point)->core->team;
+        unsigned char owner = ((TriggerObject_struct*)point)->core->state.team;
         if (peek && (owner == 0 || owner == team)) {
             CAIFilterRealPositionView position;
             point->GetModifiedPosition((CAIFilterRealVector3&)position, peek);

@@ -121,14 +121,11 @@ struct AIDoodadView {
 #include "game/BSGO_Basic.h"
 
 
-struct TriggerCoreView {
-    unsigned char unknown00[121];
-    unsigned char searchScale;
-};
+#include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
     unsigned char unknown00[4];
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
 };
 
 class BSObject {
@@ -188,7 +185,7 @@ int DoTargetSearch(BSObject* object, int mode, int, int, int* found, int* extra)
     }
     if (!script)
         return 0;
-    *extra = MathFunRandomI64(1, 9) * object->trigger->core->searchScale;
+    *extra = MathFunRandomI64(1, 9) * ((MOH_enemy_Struct*)object->trigger->core)->searchScale;
     *found = (int)script;
     return 1;
 }

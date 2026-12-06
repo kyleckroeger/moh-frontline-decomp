@@ -501,9 +501,9 @@ void EndianSwap(MOH_enemy_Struct& value) {
     ChangeEndian(value.field8e);
     ChangeEndian(value.field90);
     ChangeEndian(value.field94);
-    ChangeEndian(value.field98);
-    ChangeEndian(value.field9c);
-    ChangeEndian(value.fielda0);
+    ChangeEndian(value.weapons[0]);
+    ChangeEndian(value.weapons[1]);
+    ChangeEndian(value.weapons[2]);
     ChangeEndian(value.fielda4);
     ChangeEndian(value.fielda8);
     ChangeEndian(value.fieldac);

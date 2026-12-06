@@ -169,14 +169,11 @@ struct ScriptDataView {
 #include "game/BSGO_Basic.h"
 
 
-struct TriggerCoreView {
-    unsigned char unknown00[112];
-    unsigned char health;
-};
+#include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
     unsigned int flags;
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
 };
 
 struct BSObjectView {
@@ -291,7 +288,7 @@ void BIFunc_SetObjInfo(int** stack, void* object) {
         BSObjectView* script = g_scene.GetPlayer(0)->GetScriptObject();
 
         if (script) {
-            TriggerCoreView* core = script->trigger->core;
+            MOH_mechanic_Struct* core = (MOH_mechanic_Struct*)script->trigger->core; // the player's record
             ScriptDataView* data = (ScriptDataView*)script->user->GetScriptData();
 
             if (core && data) {

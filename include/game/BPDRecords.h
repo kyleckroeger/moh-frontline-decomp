@@ -26,6 +26,13 @@ struct BPDMessageList {
     unsigned int messages[1];
 };
 
+// The core's +0x35: a soldier record's team, a player record's created flag (set when the
+// player is created from it).
+union BPDCoreState {
+    unsigned char team;
+    bool created;
+};
+
 // Every trigger record starts with this core (0x70 bytes).
 struct MOH_core_Struct {
     unsigned char unknown00[4];
@@ -37,8 +44,7 @@ struct MOH_core_Struct {
     short shape;                       // trigger volume shape (proxtrig_point, objcreate_*)
     short size[3];
     unsigned char flags;
-    unsigned char team;                // soldier records (player records: a created flag;
-                                       // bsbifunc_level: the creation state)
+    BPDCoreState state;                // +0x35
     short field36;
     short field38;
     short field3a;
@@ -138,9 +144,9 @@ struct MOH_projectileGenerator_Struct {
 };
 
 
-struct MOH_mechanicEnvMod_Struct {
+struct MOH_mechanicEnvMod_Struct {      // type 8: collision volumes
     MOH_core_Struct core;
-    unsigned char field70;
+    unsigned char health;              // objcreate_collvol
     unsigned char field71;
     unsigned char unknown72[2];
     int field74;
@@ -166,9 +172,9 @@ struct MOH_powerup_Struct {
     unsigned char field70;
 };
 
-struct MOH_enemy_Struct {
+struct MOH_enemy_Struct {              // type 3: soldiers (objcreate_german)
     MOH_core_Struct core;
-    unsigned char field70;
+    unsigned char health;
     unsigned char field71;
     unsigned char field72;
     unsigned char field73;
@@ -177,7 +183,7 @@ struct MOH_enemy_Struct {
     unsigned char field76;
     unsigned char field77;
     unsigned char field78;
-    unsigned char field79;
+    unsigned char searchScale;         // bsbifunc_targetsearch
     unsigned char field7a;
     unsigned char field7b;
     unsigned char field7c;
@@ -193,17 +199,15 @@ struct MOH_enemy_Struct {
     short field8e;
     int field90;
     int field94;
-    int field98;
-    int field9c;
-    int fielda0;
+    int weapons[3];                    // +0x98, the soldier's three weapon ids
     int fielda4;
     int fielda8;
     int fieldac;
 };
 
-struct MOH_mechanic_Struct {
+struct MOH_mechanic_Struct {           // type 2: unique objects, the player starts among them
     MOH_core_Struct core;
-    unsigned char field70;
+    unsigned char health;              // objcreate_createplayer
     unsigned char field71;
     unsigned char unknown72[2];
     int field74;

@@ -149,25 +149,11 @@ struct ScriptDataView {
 #include "game/BSGO_Basic.h"
 
 
-struct TriggerCoreView {
-    unsigned char unknown00[16];
-    float x;
-    float y;
-    float z;
-    unsigned char unknown1c[24];
-    unsigned char flags;
-    unsigned char team;
-    short field36;
-    short field38;
-    short field3a;
-    short field3c;
-    unsigned char unknown3e[50];
-    unsigned char health;
-};
+#include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
     unsigned int flags;
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
 };
 
 struct BSObjectView {
@@ -286,8 +272,8 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             if (self) {
                 self->GetPosition(selfPos);
             } else if (g_pBSObject && g_pBSObject->trigger && g_pBSObject->trigger->core) {
-                TriggerCoreView* core = g_pBSObject->trigger->core;
-                selfPos.Set(core->x, core->y, core->z);
+                MOH_core_Struct* core = g_pBSObject->trigger->core;
+                selfPos.Set(core->position[0], core->position[1], core->position[2]);
             }
             node->GetPosition(targetPos);
             isFloat = true;
@@ -305,8 +291,8 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             if (self) {
                 self->GetPosition(selfPos);
             } else if (g_pBSObject && g_pBSObject->trigger && g_pBSObject->trigger->core) {
-                TriggerCoreView* core = g_pBSObject->trigger->core;
-                selfPos.Set(core->x, core->y, core->z);
+                MOH_core_Struct* core = g_pBSObject->trigger->core;
+                selfPos.Set(core->position[0], core->position[1], core->position[2]);
             }
             node->GetPosition(targetPos);
             isFloat = true;
@@ -323,8 +309,8 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             if (self) {
                 self->GetPosition(selfPos);
             } else if (g_pBSObject && g_pBSObject->trigger && g_pBSObject->trigger->core) {
-                TriggerCoreView* core = g_pBSObject->trigger->core;
-                selfPos.Set(core->x, core->y, core->z);
+                MOH_core_Struct* core = g_pBSObject->trigger->core;
+                selfPos.Set(core->position[0], core->position[1], core->position[2]);
             }
             node->GetPosition(targetPos);
             isFloat = true;
@@ -342,8 +328,8 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             if (self) {
                 self->GetPosition(selfPos);
             } else if (g_pBSObject && g_pBSObject->trigger && g_pBSObject->trigger->core) {
-                TriggerCoreView* core = g_pBSObject->trigger->core;
-                selfPos.Set(core->x, core->y, core->z);
+                MOH_core_Struct* core = g_pBSObject->trigger->core;
+                selfPos.Set(core->position[0], core->position[1], core->position[2]);
             }
             node->GetPosition(targetPos);
             isFloat = true;
@@ -561,8 +547,8 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             if (self) {
                 self->GetPosition(selfPos);
             } else if (g_pBSObject && g_pBSObject->trigger && g_pBSObject->trigger->core) {
-                TriggerCoreView* core = g_pBSObject->trigger->core;
-                selfPos.Set(core->x, core->y, core->z);
+                MOH_core_Struct* core = g_pBSObject->trigger->core;
+                selfPos.Set(core->position[0], core->position[1], core->position[2]);
             }
             node->GetForward(forward);
             node->GetPosition(other);
@@ -644,9 +630,9 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
     }
     case 45: {
         BSObjectView* script = g_scene.GetPlayer(0)->GetScriptObject();
-        TriggerCoreView* core;
-        if (script && (core = script->trigger->core))
-            iresult = core->health;
+        MOH_mechanic_Struct* record;     // the player's record
+        if (script && (record = (MOH_mechanic_Struct*)script->trigger->core))
+            iresult = record->health;
         break;
     }
     case 60:
@@ -667,7 +653,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             if (target == g_scene.GetPlayer(0)->GetScriptObject())
                 iresult = 1;
             else
-                iresult = target->trigger->core->team == 1;
+                iresult = target->trigger->core->state.team == 1;
         }
         break;
     case 62:
@@ -675,7 +661,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             if (target == g_scene.GetPlayer(0)->GetScriptObject())
                 iresult = 0;
             else
-                iresult = target->trigger->core->team == 2;
+                iresult = target->trigger->core->state.team == 2;
         }
         break;
     case 63:
@@ -683,7 +669,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             if (target == g_scene.GetPlayer(0)->GetScriptObject())
                 iresult = 0;
             else
-                iresult = target->trigger->core->team == 0;
+                iresult = target->trigger->core->state.team == 0;
         }
         break;
     case 64:
@@ -695,7 +681,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             if (target == g_scene.GetPlayer(0)->GetScriptObject())
                 iresult = 1;
             else
-                iresult = target->trigger->core->team;
+                iresult = target->trigger->core->state.team;
         }
         break;
     case 66:
@@ -716,11 +702,11 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         break;
     case 70:
         if (target)
-            iresult = target->trigger->core->health;
+            iresult = ((MOH_enemy_Struct*)target->trigger->core)->health;
         break;
     case 71:
         if (target)
-            iresult = target->trigger->core->health;
+            iresult = ((MOH_enemy_Struct*)target->trigger->core)->health;
         break;
     case 72:
         if (target && target->user)

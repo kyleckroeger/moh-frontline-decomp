@@ -894,7 +894,7 @@ int _LoadPropertyData(MOH_fogParams_Struct* object, int field) {
     case 2:
         return object->core.field38;
     case 4:
-        return object->core.team;
+        return object->core.state.team;
     case 5:
         return object->core.crc;
     case 7:
@@ -942,7 +942,7 @@ int _LoadPropertyData(MOH_animatedLight_Struct* object, int field) {
     case 2:
         return object->core.field38;
     case 4:
-        return object->core.team;
+        return object->core.state.team;
     case 5:
         return object->core.crc;
     case 7:
@@ -984,7 +984,7 @@ int _LoadPropertyData(MOH_playerPathController_Struct* object, int field) {
     case 2:
         return object->core.field38;
     case 4:
-        return object->core.team;
+        return object->core.state.team;
     case 5:
         return object->core.crc;
     case 7:
@@ -1034,7 +1034,7 @@ int _LoadPropertyData(MOH_cameraShaker_Struct* object, int field) {
     case 2:
         return object->core.field38;
     case 4:
-        return object->core.team;
+        return object->core.state.team;
     case 5:
         return object->core.crc;
     case 7:
@@ -1086,7 +1086,7 @@ int _LoadPropertyData(MOH_projectileGeneratorTarget_Struct* object, int field) {
     case 2:
         return object->core.field38;
     case 4:
-        return object->core.team;
+        return object->core.state.team;
     case 5:
         return object->core.crc;
     case 7:
@@ -1142,7 +1142,7 @@ int _LoadPropertyData(MOH_projectileGenerator_Struct* object, int field) {
     case 2:
         return object->core.field38;
     case 4:
-        return object->core.team;
+        return object->core.state.team;
     case 5:
         return object->core.crc;
     case 7:
@@ -1204,7 +1204,7 @@ int _LoadPropertyData(MOH_particle_Struct* object, int field) {
     case 2:
         return object->core.field38;
     case 4:
-        return object->core.team;
+        return object->core.state.team;
     case 5:
         return object->core.crc;
     case 7:
@@ -1330,7 +1330,7 @@ int _LoadPropertyData(MOH_mechanicEnvMod_Struct* object, int field) {
     case 2:
         return object->core.field38;
     case 4:
-        return object->core.team;
+        return object->core.state.team;
     case 5:
         return object->core.crc;
     case 7:
@@ -1358,7 +1358,7 @@ int _LoadPropertyData(MOH_mechanicEnvMod_Struct* object, int field) {
     case 21:
         return object->core.field3c;
     case 22:
-        return object->field70;
+        return object->health;
     case 23:
         return object->field74;
     case 24:
@@ -1376,7 +1376,7 @@ int _LoadPropertyData(MOH_envMod_Struct* object, int field) {
     case 2:
         return object->core.field38;
     case 4:
-        return object->core.team;
+        return object->core.state.team;
     case 5:
         return object->core.crc;
     case 7:
@@ -1416,7 +1416,7 @@ int _LoadPropertyData(MOH_pathPoint_Struct* object, int field) {
     case 2:
         return object->core.field38;
     case 4:
-        return object->core.team;
+        return object->core.state.team;
     case 5:
         return object->core.crc;
     case 7:
@@ -1454,7 +1454,7 @@ int _LoadPropertyData(MOH_wayPoint_Struct* object, int field) {
     case 2:
         return object->core.field38;
     case 4:
-        return object->core.team;
+        return object->core.state.team;
     case 5:
         return object->core.crc;
     case 7:
@@ -1508,7 +1508,7 @@ int _LoadPropertyData(MOH_powerup_Struct* object, int field) {
     case 2:
         return object->core.field38;
     case 4:
-        return object->core.team;
+        return object->core.state.team;
     case 5:
         return object->core.crc;
     case 7:
@@ -1548,7 +1548,7 @@ int _LoadPropertyData(MOH_enemy_Struct* object, int field) {
     case 2:
         return object->core.field38;
     case 4:
-        return object->core.team;
+        return object->core.state.team;
     case 5:
         return object->core.crc;
     case 7:
@@ -1576,7 +1576,7 @@ int _LoadPropertyData(MOH_enemy_Struct* object, int field) {
     case 21:
         return object->core.field3c;
     case 22:
-        return object->field70;
+        return object->health;
     case 23:
         return object->field90;
     case 24:
@@ -1586,11 +1586,11 @@ int _LoadPropertyData(MOH_enemy_Struct* object, int field) {
     case 26:
         return object->field72;
     case 27:
-        return object->field98;
+        return object->weapons[0];
     case 28:
-        return object->field9c;
+        return object->weapons[1];
     case 29:
-        return object->fielda0;
+        return object->weapons[2];
     case 30:
         return object->field73;
     case 31:
@@ -1620,7 +1620,7 @@ int _LoadPropertyData(MOH_enemy_Struct* object, int field) {
     case 40:
         return object->field78;
     case 41:
-        return object->field79;
+        return object->searchScale;
     case 42:
         return object->field84;
     case 43:
@@ -1662,7 +1662,7 @@ int _LoadPropertyData(MOH_mechanic_Struct* object, int field) {
     case 2:
         return object->core.field38;
     case 4:
-        return object->core.team;
+        return object->core.state.team;
     case 5:
         return object->core.crc;
     case 7:
@@ -1690,7 +1690,7 @@ int _LoadPropertyData(MOH_mechanic_Struct* object, int field) {
     case 21:
         return object->core.field3c;
     case 22:
-        return object->field70;
+        return object->health;
     case 23:
         return object->field74;
     case 24:
@@ -1706,7 +1706,7 @@ int _LoadPropertyData(MOH_core_Struct* object, int field) {
     case 2:
         return object->field38;
     case 4:
-        return object->team;
+        return object->state.team;
     case 5:
         return object->crc;
     case 7:

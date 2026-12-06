@@ -162,30 +162,12 @@ public:
 
 #include "game/GamePtr32.h"
 
-struct TriggerCoreView {
-    unsigned char unknown00[16];
-    float position[3];
-    CQuaternion rotation;
-    short shape;
-    short size[3];
-    unsigned char unknown34;
-    union {
-        bool created;       /* player cores */
-        unsigned char team; /* soldier cores */
-    };
-    unsigned char unknown36[18];
-    unsigned long model;
-    GAME_PTR32(char) scriptName;
-    unsigned char unknown50[32];
-    unsigned char health;
-    unsigned char unknown71[39];
-    int weapons[3];
-};
+#include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
     unsigned int flags;
-    TriggerCoreView* core;
-    TriggerCoreView* GetCore() { return core; }
+    MOH_core_Struct* core;
+    MOH_core_Struct* GetCore() { return core; }
 };
 
 class BSGO_Destructable : public BSGO_Basic {
@@ -378,13 +360,13 @@ inline void CSoldierObject::SelectFirstWeapon() {
 }
 
 BSGO_Destructable* CreateCollisionVolume(TriggerObject_struct* trigger, int param) {
-    TriggerCoreView* core;
+    MOH_mechanicEnvMod_Struct* record;
     int const c_param = param;
     TriggerObject_struct* const c_trigger = trigger;
     int z;
     int y;
     int x;
-    core = c_trigger->core;
+    record = (MOH_mechanicEnvMod_Struct*)c_trigger->core;
     CCollisionVolume* node;
     IVolume* volume;
     BSGO_Destructable* object = new BSGO_Destructable;
@@ -399,24 +381,24 @@ BSGO_Destructable* CreateCollisionVolume(TriggerObject_struct* trigger, int para
 
     CMatrix matrix;
     CVector3 position;
-    position.x = core->position[0];
-    position.y = core->position[1];
-    position.z = core->position[2];
-    core->rotation.GetMatrix(matrix);
+    position.x = record->core.position[0];
+    position.y = record->core.position[1];
+    position.z = record->core.position[2];
+    record->core.rotation.GetMatrix(matrix);
     matrix.SetPos(position);
 
     volume = 0;
-    if (core->shape == 0) {
+    if (record->core.shape == 0) {
         CVolSphere* sphere = new (g_pVolumeAllocator.GetFreeElement(true)) CVolSphere;
-        sphere->SetRadius((float)core->size[0] / 16.0f);
+        sphere->SetRadius((float)record->core.size[0] / 16.0f);
         sphere->SetCenter(CVector3(0.0f, 0.0f, 0.0f));
         sphere->TransformedCopy(*sphere, matrix);
         volume = sphere;
-    } else if (core->shape == 2) {
+    } else if (record->core.shape == 2) {
         CVolBox* box = new (g_pVolumeAllocator.GetFreeElement(true)) CVolBox;
-        box->SetWidth((float)core->size[0] / 16.0f);
-        box->SetDepth(-((float)core->size[2] / 16.0f));
-        box->SetHeight((float)core->size[1] / 16.0f);
+        box->SetWidth((float)record->core.size[0] / 16.0f);
+        box->SetDepth(-((float)record->core.size[2] / 16.0f));
+        box->SetHeight((float)record->core.size[1] / 16.0f);
         box->SetCenter(CVector3(0.0f, 0.0f, 0.0f));
         box->SetBasis(CVector3(1.0f, 0.0f, 0.0f), CVector3(0.0f, 1.0f, 0.0f), CVector3(0.0f, 0.0f, 1.0f));
         box->TransformedCopy(*box, matrix);
@@ -425,10 +407,10 @@ BSGO_Destructable* CreateCollisionVolume(TriggerObject_struct* trigger, int para
     node->Init(volume, &matrix, (EClsnId)12);
     g_scene.Add(*node);
     object->m_node = node;
-    object->m_health = core->health;
+    object->m_health = record->health;
 
-    if (core->scriptName) {
-        CreateBSObject(core->scriptName, &object->m_object, object, c_trigger, &object->m_scriptData);
+    if (record->core.scriptName) {
+        CreateBSObject(record->core.scriptName, &object->m_object, object, c_trigger, &object->m_scriptData);
         node->SetScript(object->m_object);
         BSObjectTriggerEvent(object->m_object, 44, (void*)c_param, 0, false);
     } else {
@@ -454,19 +436,19 @@ BSGO_PlayerView* CreatePlayer(TriggerObject_struct* trigger, int index) {
     int mission;
     BSGO_PlayerView* script;
     CPlayerObject* player;
-    TriggerCoreView* core;
+    MOH_mechanic_Struct* record;
     int stage;
 
-    core = trigger->core;
+    record = (MOH_mechanic_Struct*)trigger->core;
     player = g_pPlayers[index];
 
-    core->created = true;
+    record->core.state.created = true;
     script = (BSGO_PlayerView*)(&player->m_scriptObject);
     {
         CMatrix matrix;
 
-        core->rotation.GetMatrix(matrix);
-        matrix.SetPos(CVector3(core->position[0], core->position[1], core->position[2]));
+        record->core.rotation.GetMatrix(matrix);
+        matrix.SetPos(CVector3(record->core.position[0], record->core.position[1], record->core.position[2]));
         player->SetTMLocalToWorld(matrix);
     }
     script->owner = player;
@@ -485,27 +467,27 @@ BSGO_PlayerView* CreatePlayer(TriggerObject_struct* trigger, int index) {
         health = (int)g_Shell.GetPlayersFinishedLevelHealth(mission, stage - 1);
         switch (g_Shell.Get_currentDifficulty()) {
         case 1:
-            health = core->health;
+            health = record->health;
             break;
         case 2: {
             float scale = 0.5f;
-            health = (float)health < core->health * scale ? (int)(core->health * scale) : health;
+            health = (float)health < record->health * scale ? (int)(record->health * scale) : health;
             break;
         }
         case 3:
             break;
         default:
             DebugMsg("Unknown difficulty level.  Assuming Level TE\n");
-            health = core->health;
+            health = record->health;
             break;
         }
     } else if (g_bInMultiplayerMode) {
         health = g_Shell.mpHealth[player->m_controller];
     } else {
-        health = core->health;
+        health = record->health;
     }
     script->health = health;
-    CreateBSObject(core->scriptName, &script->object, (BSGO_Basic*)script, trigger, &script->data);
+    CreateBSObject(record->core.scriptName, &script->object, (BSGO_Basic*)script, trigger, &script->data);
     player->SetScript(script->object);
     if (g_bInMultiplayerMode)
         BSObjectTriggerEvent(script->object, 44, 0, 0, true);

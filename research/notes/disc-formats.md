@@ -466,6 +466,23 @@ trigger's acquire set; propdat swaps them as shorts) where the soldier records' 
 read bytes `flags`/`team`. A union there means either an anonymous union in the core (a label in
 every includer) or renaming every `core.flags`/`team`/`field36..3a` use.
 
+### Property data (BPD): per-kind records in the readers, 2026-12-06 [port dB2] (decision (h))
+
+Readers that read past the core now take the record type propdat swaps for that kind (a pointer
+cast from the trigger's core, which compiles away) instead of a core view of their own:
+- MOH_enemy_Struct (type 3, soldiers): +0x70 `health`, +0x79 `searchScale`, +0x98 `weapons[3]`
+  (objcreate_german CreateGerman, objcreate_swap's tank records, which read the same two fields;
+  bsbifunc_getobjinfo cases 70/71, bsbifunc_targetsearch).
+- MOH_mechanic_Struct (type 2, the unique objects; player starts are among them): +0x70 `health`
+  (CreatePlayer in objcreate_german/collvol, bsbifunc_getobjinfo case 45, bsbifunc_setobjinfo).
+- MOH_mechanicEnvMod_Struct (type 8, collision volumes): +0x70 `health` (CreateCollisionVolume).
+- The core's +0x35 is `BPDCoreState state`, a named union: `team` (soldiers) or `created` (a
+  player record, set when the player is created from it); the old `core.team` uses read
+  `core.state.team`.
+Core view members renamed to the core's: `model`/`type` (+0x48) are `crc`, x/y/z `position[]`.
+objcreate_createplayer waits: its own CVector3 view has no 3-float constructor (hA's CVector3.h
+move, decision (f)). All includers VERIFIED.
+
 ### offsetPtr bodies (every copy), 2026-12-06 [port dA2]
 
 The six definitions of the relocation template `offsetPtr(T*& pointer, int base)`
