@@ -325,7 +325,8 @@
     "g_WeaponFactory": "0x801dde58",
     "g_aigAIFilterGlobalObject": "0x801c6cd4",
     "memset": "0x80009410",
-    "s_ClassInit__7CMatrix": "0x8034eab0"
+    "s_ClassInit__7CMatrix": "0x8034eab0",
+    "AsProjectile__7CBulletFv": "0x800950e8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -357,6 +358,7 @@
     "AsPlayerObject__10ISceneNodeFv",
     "AsPlayerWeaponObject__10ISceneNodeCFv",
     "AsPlayerWeaponObject__10ISceneNodeFv",
+    "AsProjectile__7CBulletFv",
     "AsSoldierObject__10ISceneNodeCFv",
     "AsSoldierObject__10ISceneNodeFv",
     "AsStaticObject__13CStaticObjectCFv",

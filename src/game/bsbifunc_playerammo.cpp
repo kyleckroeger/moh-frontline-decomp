@@ -183,19 +183,8 @@ class CVector3;
 #include "game/CWeapon.h"
 
 /* inferred: weapon at +0x30e4, state at +0x31b0, reloaded flag in +0x31d2 */
-class CPlayerWeaponObject {
-public:
-    bool IsSelectable() const;
-    void DoneReloading();
-    unsigned char unknown0000[0x30e4];
-    CWeapon* m_weapon;
-    unsigned char unknown30e8[0x31b0 - 0x30e8];
-    int m_state;
-    unsigned char unknown31b4[0x31d2 - 0x31b4];
-    unsigned char m_flags : 2;
-    unsigned char m_reloaded : 1;
-    unsigned char m_flags2 : 5;
-};
+#include "game/CPlayerWeaponObject.h"
+
 #include "game/CPlayerObject.h"
 
 #include "game/CScene.h"
@@ -212,7 +201,7 @@ void BIFunc_AddPlayerAmmo(int** sp, void*) {
     CPlayerWeaponObject* object = player->GetWeapon(weapon);
     object->m_weapon->AddAmo(amount);
     if (!object->IsSelectable() && notify) {
-        object->m_reloaded = 1;
+        object->m_selectable = 1;
         object->DoneReloading();
         if (message >= 0) {
             appendMessageToPrompt(umTable.GetText(message), -1);

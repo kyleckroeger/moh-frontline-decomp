@@ -50,7 +50,7 @@ public:
 extern Pause g_Pause;
 extern bool g_bInMultiplayerMode;
 
-enum EWeaponShootType {};
+#include "game/CPlayerWeaponObject.h"
 
 /* Inferred: the weapon attachment's value at +648. */
 struct WeaponAttachmentView {
@@ -58,17 +58,7 @@ struct WeaponAttachmentView {
     float value288;
 };
 
-class CPlayerWeaponObject {
-public:
-    void Shoot(EWeaponShootType, int);
 
-    unsigned char unknown0000[12516];
-    WeaponAttachmentView* m_attachment;
-    unsigned char unknown30e8[234];
-    unsigned char unknown31d2a : 1;
-    unsigned char m_flag31d2 : 1;
-    unsigned char unknown31d2b : 6;
-};
 
 class CPlayerObject {
 public:
@@ -108,9 +98,9 @@ void CPlayerObject::StartDeathSequence() {
     m_dying = true;
     m_state = 25;
     if (m_currentWeapon >= 0) {
-        m_weapons[m_currentWeapon]->m_flag31d2 = false;
+        m_weapons[m_currentWeapon]->m_drawEnabled = false;
         m_weapons[m_currentWeapon]->Shoot((EWeaponShootType)1, 0);
-        WeaponAttachmentView* attachment = m_weapons[m_currentWeapon]->m_attachment;
+        WeaponAttachmentView* attachment = (WeaponAttachmentView*)(m_weapons[m_currentWeapon]->m_weapon);
         if (attachment)
             attachment->value288 = 0.0f;
     }

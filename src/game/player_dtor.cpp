@@ -22,10 +22,8 @@ extern "C" void MEM_free(void*);
 #include "game/DwiContainers.h"
 
 class CAnimObject;
-class CPlayerWeaponObject {
-public:
-    void Shutdown();
-};
+#include "game/CPlayerWeaponObject.h"
+
 
 class CAnimObjectFactory {
 public:

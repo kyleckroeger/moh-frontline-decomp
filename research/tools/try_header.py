@@ -57,13 +57,14 @@ PROVIDES = {
     # CSoldierObject.h has its base (CAnimObject.h) and the mood enum
     "CSoldierObject": {"types": ["CAnimObject", "CJawController"], "enums": ["EMoodType", "EJawType"]},
     "CJawController": {"enums": ["EJawType"]},
+    "CPlayerWeaponObject": {"types": ["CAnimObject"], "enums": ["EWeaponTypes", "EWeaponShootType"]},
     "CScreen": {"types": ["CColor", "CRect", "GXRenderModeObj", "_GXRenderModeObj", "CScreenFieldMode",
                           "CVector3Base", "CVector3XYZW", "CVector3Data", "CVector3Pair"],
                 "enums": ["EScreenWidth", "EFrameFormat", "EDepthFormat"]},
 }
 
 
-EARLY_INCLUDE = {"CVector3": True, "CJawController": True, "CAnimObject": True, "CSoldierObject": True, "CWeapon": True, "CStaticObject": True, "CScreen": True, "CPlayerObject": True, "CAIFilterObject": True, "CFont": True, "CSprite": True}
+EARLY_INCLUDE = {"CVector3": True, "CBullet": True, "CPlayerWeaponObject": True, "CJawController": True, "CAnimObject": True, "CSoldierObject": True, "CWeapon": True, "CStaticObject": True, "CScreen": True, "CPlayerObject": True, "CAIFilterObject": True, "CFont": True, "CSprite": True}
 
 
 # Spellings of the class's fields that only some views have, rewritten to the header's.
@@ -910,7 +911,28 @@ def _canim_view(cls):
 
 VIEW_REWRITES["CAnimObject"] = _canim_view("CAnimObject")
 VIEW_REWRITES["CSoldierObject"] = _canim_view("CSoldierObject")
-VIEW_PATH = {"CAnimObject", "CSoldierObject", "CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
+
+
+# CPlayerWeaponObject (2026-12-06, hB): CAnimObject's names and its own from +0x30e0.
+OFFSET_NAMES["CPlayerWeaponObject"] = {**OFFSET_NAMES["CAnimObject"], **{
+    0x30e0: "m_player", 0x30e4: "m_weapon", 0x30e8: "m_scopeSprite", 0x30ec: "m_scopeSprite2", 0x30f0: "m_crosshair",
+    0x30f4: "m_unknown30f4", 0x30f8: "m_offset", 0x3108: "m_rotation", 0x3118: "m_scale", 0x3128: "m_flashPosition",
+    0x3140: "m_fireMatrix", 0x3180: "m_zoom", 0x3184: "m_zoomFov", 0x3188: "m_zoomTurnScale", 0x318c: "m_value318c",
+    0x3190: "m_value3190", 0x3194: "m_recoilRecovery", 0x3198: "m_flashScale", 0x319c: "m_flashAngle",
+    0x31a0: "m_flashEffect", 0x31a8: "m_attachNode", 0x31ac: "m_zoomType", 0x31b0: "m_state", 0x31b4: "m_weaponName",
+    0x31d4: "m_unknown31d4", 0x31d8: "m_sleeveTexture"}}
+OFFSET_BITS["CPlayerWeaponObject"] = {(0x31d2, i): n for i, n in enumerate(
+    ["m_flag0", "m_drawEnabled", "m_selectable", "m_flag3"])}
+VECTOR_MEMBERS["CPlayerWeaponObject"] = {**VECTOR_MEMBERS["CAnimObject"], 0x30f8: "m_offset", 0x3118: "m_scale",
+                                         0x3128: "m_flashPosition"}
+VIEW_REWRITES["CPlayerWeaponObject"] = _canim_view("CPlayerWeaponObject")
+
+# CBullet (2026-12-06, hB)
+OFFSET_NAMES["CBullet"] = {0x24: "data24", 0x28: "data28", 0x30: "m_position", 0x40: "m_prevPosition", 0x50: "m_tm",
+                           0x90: "data90", 0x94: "data94"}
+VECTOR_MEMBERS["CBullet"] = {0x30: "m_position", 0x40: "m_prevPosition"}
+VIEW_REWRITES["CBullet"] = _canim_view("CBullet")
+VIEW_PATH = {"CBullet", "CPlayerWeaponObject", "CAnimObject", "CSoldierObject", "CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
 
 
 def moved(text, cls, path=None):

@@ -1021,3 +1021,42 @@ capsule_create, hierobject, player_commit, player_updateai, shadow, static_obj_t
 Then CMatrix: **3 moved** (capsule_create, player_commit, player_updateai). player_commit stops on ISceneNode
 (its view puts IMovingSceneNode's SetPosition/SetTMLocalToWorld in ISceneNode's slots), player_updateai on
 CPlayerObject (needs CSoldierObject complete for m_soldier->SetPosition, and CLine3).
+
+## CPlayerWeaponObject (2026-12-06, agent hB)
+
+`include/game/CPlayerWeaponObject.h` (on CAnimObject.h): __vt__19CPlayerWeaponObject is CAnimObject's 80 slots (no new
+ones) with the destructor, Destroy, BeginUpdate, AttemptUpdate, CommitUpdate, Draw, IsVisible, IsDrawEnabled,
+GetScriptObject, both AsPlayerWeaponObject and Init() overridden; GetScriptObject (returns 0), AsPlayerWeaponObject
+and Init() (`CAnimObject::Init()`) inline as player_weapon_object_head's weak copies; the rest out of line, result
+types from the player_weapon*.cpp fragments. IsVisible is declared first, as player_weapon_object.cpp's view does.
+Data from +0x30e0 (player, weapon, three sprites, offset/rotation/scale/flash vectors, the fire matrix, zoom and
+flash values, the weapon name, the flag bits at +0x31d2, the sleeve texture), named as most views name them; 0x31e0
+bytes. EWeaponShootType is now guarded (`GAME_EWEAPONSHOOTTYPE`) in CWeapon.h too.
+try_header.py: `_canim_view("CPlayerWeaponObject")` with its OFFSET_NAMES/OFFSET_BITS/VECTOR_MEMBERS; PROVIDES its
+CAnimObject view and the two weapon enums.
+Result: 27 units with their own view: 11 kept, 2 lost, 14 no_compile; **11 moved** (UserInterface_draw, bsbifunc_ammo,
+_cheats, _playerammo, player_death, player_dtor, player_mmg, player_switchweapon, player_weapon_donereload,
+player_weapon_drawenabled, player_weapon_object_update): 27 -> 16. Not moved: animintf (weak duplicates),
+player_weapon_selectable (linked sections); no_compile: own CVector3/CMatrix/ISceneNode/CAnimObject-chain views
+(Moh2, AnimObjFactory, player_weapon, player_init, player_ctor, player_health, player_respawn, player_commit,
+player_beginupdate, player_draw, player_weapon_draw, player_weapon_object_init), player_weapon_object_head (places the
+weak copies), player_weapon_object (its view's members by other names inside CAnimObject).
+
+## CBullet (2026-12-06, agent hB)
+
+`include/game/CBullet.h` (on IMovingSceneNode.h): __vt__7CBullet is IMovingSceneNode's 71 slots and 11 more (Init,
+Shutdown, GetUp, GetDamage, GetScriptBulletType, GetFiredBy, AsThrown, AsProjectile, GetVelocity, SetExclusionPair,
+Penetrate) in bullet.cpp's order. 18 members are weak copies in the original and inline here, bodies as their
+placing fragments have them (bullet.cpp, bsbifunc_debug, anim_obj.cpp, Soldier_object_attach, hearingvolume); the
+destructor, Draw, Init, Shutdown and the constructor are out of line (bullet.cpp). Data: bullet.cpp's data24/data28/
+data90/data94 (the constructor sets -1, 0, 0.0, FLT_MAX), m_position (+0x30) and m_prevPosition (+0x40) as other
+views name them, the CMatrix m_tm (+0x50). 0x98 bytes of members, 0xa0 with the matrix's 16-byte alignment
+(thrownbullet's view names +0x90/+0x94 as its own members: they are CBullet's, set by its constructor).
+Alignment note for the other headers: CStaticObject has CMatrix members, so sizeof(CWeapon) is 0x300 (0x2fc of
+members); CAnimObject 0x30e0, CSoldierObject 0x44b0 and CPlayerWeaponObject 0x31e0 are already multiples of 16.
+Result: 19 units with their own view: 10 lost, 9 no_compile; move_header (weak duplicates listed) **6 moved**:
+Tank_object, anim_obj, animplayer, collisionvolume, explosion_dtor, thrown_obj (19 -> 13). Not moved: bullet
+(linked functions), bsbifunc_debug (function set), hearingvolume (stripped labels), static_obj_setlight (.text);
+no_compile: own CVector3/CMatrix/ISceneNode views (world_object, sound, Soldier_object_attach, player_bullet,
+scene_fast, scene_update), weapon (its own CStaticObject/IVolume chain), projectilebullet and thrownbullet (derived
+views laid out on their own shorter CBullet).

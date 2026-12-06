@@ -126,87 +126,8 @@ public:
     void Explode();
 };
 
-class CBullet {
-public:
-    virtual void unknown008();
-    virtual void unknown012();
-    virtual void unknown016();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual void unknown028();
-    virtual void unknown032();
-    virtual void unknown036();
-    virtual void unknown040();
-    virtual void unknown044();
-    virtual void unknown048();
-    virtual void unknown052();
-    virtual void unknown056();
-    virtual void unknown060();
-    virtual void unknown064();
-    virtual void unknown068();
-    virtual void unknown072();
-    virtual void unknown076();
-    virtual void unknown080();
-    virtual void unknown084();
-    virtual void unknown088();
-    virtual void unknown092();
-    virtual void unknown096();
-    virtual void unknown100();
-    virtual void unknown104();
-    virtual void unknown108();
-    virtual void unknown112();
-    virtual void unknown116();
-    virtual void unknown120();
-    virtual void unknown124();
-    virtual void unknown128();
-    virtual void unknown132();
-    virtual void unknown136();
-    virtual void unknown140();
-    virtual void unknown144();
-    virtual void unknown148();
-    virtual void unknown152();
-    virtual void unknown156();
-    virtual void unknown160();
-    virtual void unknown164();
-    virtual void unknown168();
-    virtual void unknown172();
-    virtual void unknown176();
-    virtual void unknown180();
-    virtual void unknown184();
-    virtual void unknown188();
-    virtual void unknown192();
-    virtual void unknown196();
-    virtual void unknown200();
-    virtual void unknown204();
-    virtual void unknown208();
-    virtual void unknown212();
-    virtual void unknown216();
-    virtual void unknown220();
-    virtual void unknown224();
-    virtual void unknown228();
-    virtual void unknown232();
-    virtual void unknown236();
-    virtual void unknown240();
-    virtual void unknown244();
-    virtual void unknown248();
-    virtual void unknown252();
-    virtual void unknown256();
-    virtual void unknown260();
-    virtual void unknown264();
-    virtual void unknown268();
-    virtual void unknown272();
-    virtual void unknown276();
-    virtual void unknown280();
-    virtual void unknown284();
-    virtual void unknown288();
-    virtual void unknown292();
-    virtual void unknown296();
-    virtual void unknown300();
-    virtual void unknown304();
-    virtual void unknown308();
-    virtual void unknown312();
-    virtual CThrownBullet* AsThrown();
-};
+#include "game/CBullet.h"
+
 
 #include "game/CInputManager.h"
 

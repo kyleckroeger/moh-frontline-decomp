@@ -322,7 +322,9 @@
     "g_scene": "0x8019484c",
     "s_ClassInit__7CMatrix": "0x8034eab0",
     "GetExtents__7IVolumeCFR8CVector3R8CVector3": "0x8001c134",
-    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix": "0x8001c0c8"
+    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix": "0x8001c0c8",
+    "AsProjectile__7CBulletFv": "0x800950e8",
+    "GetVelocity__7CBulletFR8CVector3": "0x800aae9c"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -356,6 +358,7 @@
     "AsPlayerObject__10ISceneNodeFv",
     "AsPlayerWeaponObject__10ISceneNodeCFv",
     "AsPlayerWeaponObject__10ISceneNodeFv",
+    "AsProjectile__7CBulletFv",
     "AsSoldierObject__10ISceneNodeCFv",
     "AsSoldierObject__10ISceneNodeFv",
     "AsStaticObject__13CStaticObjectCFv",
@@ -370,6 +373,7 @@
     "GetExtents__7IVolumeCFR8CVector3R8CVector3",
     "GetScriptObject__10ISceneNodeCFv",
     "GetScriptObject__13CStaticObjectCFv",
+    "GetVelocity__7CBulletFR8CVector3",
     "GetWorldLinearVelocity__16IMovingSceneNodeCFv",
     "Halt__16IMovingSceneNodeFv",
     "IsDrawEnabled__13CStaticObjectCFv",

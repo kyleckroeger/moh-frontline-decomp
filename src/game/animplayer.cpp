@@ -201,20 +201,8 @@ public:
 };
 
 /* the bullet's slots used here (from +0x124 as __vt__7CBullet) */
-class CBullet : public IMovingSceneNode {
-public:
-    virtual void unknown124();
-    virtual void unknown128();
-    virtual void unknown12c();
-    virtual float GetDamage() const;
-    virtual EScriptBulletType GetScriptBulletType() const;
-    virtual ISceneNode* GetFiredBy() const;
-    virtual CThrownBullet* AsThrown();
-    virtual CProjectileBullet* AsProjectile();
-    virtual void GetVelocity(CVector3&);
-    virtual void unknown148();
-    virtual void Penetrate(const CCollision&);
-};
+#include "game/CBullet.h"
+
 
 class CAnimObject : public IMovingSceneNode {
 public:

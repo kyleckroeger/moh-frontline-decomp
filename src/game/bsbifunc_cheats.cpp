@@ -29,10 +29,8 @@ struct CheatsView {
     unsigned char unknown01[19];
 };
 
-class CPlayerWeaponObject {
-public:
-    void CreateEjectedShell(int);
-};
+#include "game/CPlayerWeaponObject.h"
+
 
 #include "game/CPlayerObject.h"
 

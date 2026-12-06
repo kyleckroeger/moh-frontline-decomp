@@ -20,11 +20,8 @@ struct _spritepolyvert {
 #include "game/CSprite.h"
 
 
-class CPlayerWeaponObject {
-public:
-    unsigned char unknown0000[12724];
-    char m_name[1];
-};
+#include "game/CPlayerWeaponObject.h"
+
 
 #include "game/CPlayerObject.h"
 
@@ -100,7 +97,7 @@ void UserInterface::Draw(float time) {
                             DrawHitStatus();
                             CPlayerWeaponObject* weapon = player->GetCurrentPlayerWeapon();
                             if (weapon)
-                                DrawWeaponName(weapon->m_name);
+                                DrawWeaponName(weapon->m_weaponName);
                             DrawViewportEdge();
                             DrawRadar();
                             DrawScore();
@@ -112,7 +109,7 @@ void UserInterface::Draw(float time) {
                     DrawHitStatus();
                     CPlayerWeaponObject* weapon = player->GetCurrentPlayerWeapon();
                     if (weapon)
-                        DrawWeaponName(weapon->m_name);
+                        DrawWeaponName(weapon->m_weaponName);
                 }
             }
         } else {

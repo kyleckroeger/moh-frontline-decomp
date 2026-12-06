@@ -38,13 +38,8 @@ struct WeaponProperties_struct {
 #include "game/CWeapon.h"
 
 
-class CPlayerWeaponObject {
-public:
-    bool IsSelectable() const;
+#include "game/CPlayerWeaponObject.h"
 
-    unsigned char unknown0000[12516];
-    CWeapon* m_weapon;
-};
 
 #include "game/CPlayerObject.h"
 

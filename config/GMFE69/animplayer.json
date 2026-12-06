@@ -307,7 +307,10 @@
     "rand": "0x8013fc54",
     "s_ClassInit__7CMatrix": "0x8034eab0",
     "GetExtents__7IVolumeCFR8CVector3R8CVector3": "0x8001c134",
-    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix": "0x8001c0c8"
+    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix": "0x8001c0c8",
+    "AsProjectile__7CBulletFv": "0x800950e8",
+    "GetFiredBy__7CBulletCFv": "0x800950c8",
+    "Penetrate__7CBulletFRC10CCollision": "0x80098948"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -336,6 +339,7 @@
     "AsPlayerObject__10ISceneNodeFv",
     "AsPlayerWeaponObject__10ISceneNodeCFv",
     "AsPlayerWeaponObject__10ISceneNodeFv",
+    "AsProjectile__7CBulletFv",
     "AsStaticObject__10ISceneNodeCFv",
     "AsStaticObject__10ISceneNodeFv",
     "AsWorldObject__10ISceneNodeCFv",
@@ -343,6 +347,8 @@
     "CommitAI__10ISceneNodeFv",
     "GetAttachedLight__10ISceneNodeCFv",
     "GetExtents__7IVolumeCFR8CVector3R8CVector3",
+    "GetFiredBy__7CBulletCFv",
+    "Penetrate__7CBulletFRC10CCollision",
     "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix"
   ]
 }

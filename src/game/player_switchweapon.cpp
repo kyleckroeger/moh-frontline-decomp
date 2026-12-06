@@ -5,10 +5,8 @@
 // and CPlayerWeaponObject are named by the mangled symbols; the player is a
 // non-virtual view with only the current-weapon index (+1116) and the weapon
 // slots (+1120) placed (as in player_ctor.cpp).
-class CPlayerWeaponObject {
-public:
-    bool IsSelectable() const;
-};
+#include "game/CPlayerWeaponObject.h"
+
 
 #include "game/CPlayerObject.h"
 

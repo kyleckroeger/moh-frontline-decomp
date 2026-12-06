@@ -11,7 +11,8 @@
 // 41 matched views), the result types, the bitfields at +0x2c0. m_properties is the WeaponProperties_struct
 // that Init takes (its layout is not shared yet: each file keeps its view). The script object at +0x2d8 is
 // a BSGO_Dummy (game/BSGO_Dummy.h; Init points its scene node at the weapon); the words after it
-// (+0x2f0..+0x2f8) are zeroed by Init and may belong to its proximity record. 0x2fc bytes.
+// (+0x2f0..+0x2f8) are zeroed by Init and may belong to its proximity record. 0x2fc bytes of members, 0x300
+// with the 16-byte alignment of its matrices.
 #ifndef GAME_CWEAPON_H
 #define GAME_CWEAPON_H
 
@@ -26,7 +27,10 @@ struct WeaponProperties_struct;
 #define GAME_EWEAPONTYPES
 enum EWeaponTypes {};
 #endif
+#ifndef GAME_EWEAPONSHOOTTYPE
+#define GAME_EWEAPONSHOOTTYPE
 enum EWeaponShootType {};
+#endif
 
 class CWeapon : public CStaticObject {
 public:

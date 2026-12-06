@@ -187,7 +187,7 @@ public:
     CMatrix m_mountMatrix;
 };
 
-enum EWeaponShootType {};
+#include "game/CPlayerWeaponObject.h"
 
 /* inferred: the weapon's properties (clip size at +6) */
 struct WeaponPropertiesView {
@@ -206,13 +206,7 @@ public:
     float m_reloadTime;
 };
 
-class CPlayerWeaponObject {
-public:
-    unsigned char unknown0000[12754];
-    unsigned char m_flags31d2a : 1;
-    unsigned char m_holstered : 1;
-    unsigned char m_flags31d2b : 6;
-};
+
 
 /* inferred: the camera object embedded at +2000 */
 class CameraView {
@@ -459,7 +453,7 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject* mg) {
         m_hasMuzzle = false;
         m_weapon->Shoot((EWeaponShootType)1, 0.0f, -1.0f);
         if (m_currentWeapon >= 0)
-            m_weapons[m_currentWeapon]->m_holstered = 1;
+            m_weapons[m_currentWeapon]->m_drawEnabled = 1;
         if (!m_mgIsHier) {
             if (!m_mountingMG) {
                 CVector3 position(0.0f, 0.0f, 0.01f);

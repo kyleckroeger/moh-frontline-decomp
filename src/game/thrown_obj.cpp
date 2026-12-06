@@ -455,18 +455,8 @@ class CProjectileBullet;
 class CThrownObject;
 
 /* the bullet: AsProjectile and GetVelocity at +0x140/+0x144 */
-class CBullet : public IMovingSceneNode {
-public:
-    virtual void unknown124();
-    virtual void unknown128();
-    virtual void unknown12c();
-    virtual void unknown130();
-    virtual void unknown134();
-    virtual void unknown138();
-    virtual void unknown13c();
-    virtual CProjectileBullet* AsProjectile();
-    virtual void GetVelocity(CVector3&);
-};
+#include "game/CBullet.h"
+
 
 /* the thrown-object definition's properties (friction, restitution, roll speed, the record's
    lifetime and flag, the impulse scale) */

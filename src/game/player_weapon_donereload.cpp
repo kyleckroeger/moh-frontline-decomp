@@ -20,23 +20,8 @@ struct WeaponProperties_struct {
 #include "game/CPlayerObject.h"
 
 
-class CPlayerWeaponObject {
-public:
-    bool IsDrawEnabled() const;
-    void AddAmo(int);
-    void DoneReloading();
-    void Shoot(EWeaponShootType, int);
-    bool IsSelectable() const;
+#include "game/CPlayerWeaponObject.h"
 
-    unsigned char unknown0000[12512];
-    CPlayerObject* m_player;
-    CWeapon* m_weapon;
-    unsigned char unknown30e8[234];
-    unsigned char m_flag0 : 1;
-    unsigned char m_drawEnabled : 1;
-    bool m_selectable : 1;
-    unsigned char m_flags : 5;
-};
 
 void CPlayerWeaponObject::DoneReloading() {
     m_weapon->DoneReloading();

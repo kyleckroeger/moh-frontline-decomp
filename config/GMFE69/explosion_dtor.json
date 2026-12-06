@@ -136,7 +136,8 @@
     "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00",
     "GetRightward__10ISceneNodeCFR8CVector3": "0x8001af14",
     "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
-    "ApplyForceTo__16IMovingSceneNodeF8CVector3f": "0x8001ae50"
+    "ApplyForceTo__16IMovingSceneNodeF8CVector3f": "0x8001ae50",
+    "AsThrown__7CBulletFv": "0x800950e0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -158,6 +159,7 @@
     "AsMovingNode__10ISceneNodeFv",
     "AsPlayerObject__10ISceneNodeFv",
     "AsSoldierObject__10ISceneNodeFv",
+    "AsThrown__7CBulletFv",
     "GetForward__10ISceneNodeCFR8CVector3",
     "GetPosition__10ISceneNodeCFR8CVector3",
     "GetRightward__10ISceneNodeCFR8CVector3",
