@@ -13,12 +13,12 @@ box_ivolume	scratch/try/box_ivolume/src/box_ivolume.cpp	lost	Unexpected compiler
 box_line	scratch/try/box_line/src/box_line.cpp	lost	Linked source sections differ from manifest
 box_sphere	scratch/try/box_sphere/src/box_sphere.cpp	lost	Linked source sections differ from manifest
 box_testtriangle	scratch/try/box_testtriangle/src/box_testtriangle.cpp	lost	Linked source sections differ from manifest
-bsbifunc_dump	scratch/try/bsbifunc_dump/src/bsbifunc_dump.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_dump.cpp # --------------------------------- #     307: start = CVector3(core->position);
+bsbifunc_dump	scratch/try/bsbifunc_dump/src/bsbifunc_dump.cpp	kept	
 bsbifunc_getobjinfo	scratch/try/bsbifunc_getobjinfo/src/bsbifunc_getobjinfo.cpp	lost	Linked source sections differ from manifest
 bsbifunc_getpropbyid	scratch/try/bsbifunc_getpropbyid/src/bsbifunc_getpropbyid.cpp	lost	Linked source sections differ from manifest
 bsbifunc_makenoise	scratch/try/bsbifunc_makenoise/src/bsbifunc_makenoise.cpp	lost	Linked source sections differ from manifest
 bsbifunc_makenoise_bi	scratch/try/bsbifunc_makenoise_bi/src/bsbifunc_makenoise_bi.cpp	lost	Linked source sections differ from manifest
-bsbifunc_mpprompt	scratch/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_mpprompt.cpp # ------------------------------------- #     379: start = CVector3(from->trigger->core->position);
+bsbifunc_mpprompt	scratch/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	kept	
 capsule_dispatch	scratch/try/capsule_dispatch/src/capsule_dispatch.cpp	lost	Linked source sections differ from manifest
 capsule_dispatch2	scratch/try/capsule_dispatch2/src/capsule_dispatch2.cpp	lost	Linked source sections differ from manifest
 cdbgeom	scratch/try/cdbgeom/src/cdbgeom.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\cdbgeom.cpp # --------------------------- #     190: float fA11 = e0.LengthSq2();

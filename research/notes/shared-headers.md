@@ -1302,6 +1302,13 @@ m_vector1/m_index; SClsnContact has no shared header yet) and projectilebullet (
   __copy (the header's SExtent has a user constructor). **1 moved** onto ISceneNode.h: bsbifunc_setobjinfo. All 150
   ISceneNode.h users verify.
 
+### CVector3: a record-position constructor (2026-12-06, dB3, decision (i))
+
+`CVector3(const float (&v)[3]) { x = v[0]; y = v[1]; z = v[2]; }` (view-only, inferred from bsbifunc_dump and
+bsbifunc_mpprompt: they build vectors from a BPD record's `position`, and decision (f)'s `CVector3(p[0], p[1], p[2])`
+reorders their loads). **2 moved**: bsbifunc_dump (its `Normalize` is the header's `Unitize`), bsbifunc_mpprompt.
+All 288 CVector3.h users verify.
+
 ## CParticleSystem (2026-12-06, agent hB2, port-first item 1)
 
 `include/game/CParticleSystem.h` (new, on CRenderBin.h; CVector3 complete before it): __vt__15CParticleSystem is

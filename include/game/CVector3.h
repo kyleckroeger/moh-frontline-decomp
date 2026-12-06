@@ -50,6 +50,9 @@ public:
     // DotDotDot of CVector3.
     CVector3() {}
     CVector3(float ax, float ay, float az) { x = ax; y = ay; z = az; }          // original
+    // A record's 3-float position (BPD core `position`); inferred from bsbifunc_dump and bsbifunc_mpprompt
+    // (decision (i), 2026-12-06). View-only (no symbol).
+    CVector3(const float (&v)[3]) { x = v[0]; y = v[1]; z = v[2]; }
     // operator= returns a reference: with a by-value return the inlined assignment keeps
     // a dead copy on the stack that matched code doesn't have (e.g. CCamera::GetPosition).
     // The original's one out-of-line __as__ does return by value; the unit that emits it

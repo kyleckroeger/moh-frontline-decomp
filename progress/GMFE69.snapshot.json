@@ -567,7 +567,7 @@
     "src/game/bsbifunc_death.cpp": "45d68c3b04d59e1c532e9fbf196f5fcec22cc456f53b121a802d1d2b350f3072",
     "src/game/bsbifunc_debug.cpp": "6758c08791df86022ffe2ba6022b1a0c8e60764f5cddac37d45b1c70e464c5ce",
     "src/game/bsbifunc_distance.cpp": "7f5d7ff6cb735f67f0bd99de008985bd286c874095ba41385caf48f26404048f",
-    "src/game/bsbifunc_dump.cpp": "258a7a2c530f43e069ab61dccd3291a374a665c61e4414d2640707231a33dc1c",
+    "src/game/bsbifunc_dump.cpp": "5f7a73c1c18e0e95a12650204c0eccddd5aa3a6dd1cef7407836b4a70ad595a3",
     "src/game/bsbifunc_endsound.cpp": "5c556494073eafdb428d72939744da0e3378d634ace912aa36212527fe082d5d",
     "src/game/bsbifunc_events.cpp": "21d66f3984702eb9baa6f507cce0ecade4ab197566795179d70e77892d374eac",
     "src/game/bsbifunc_explosion.cpp": "9bb6c6a60ac0e092b61c803ff76303218eca25a9ae671ae945028a2278d2ea1d",
@@ -597,7 +597,7 @@
     "src/game/bsbifunc_movewalk.cpp": "4505f4bc4c0dbc459f20764187f92898a758af7411bf71f7e15d19ad7f56369e",
     "src/game/bsbifunc_mphealth.cpp": "cb58bcde3019b366d1bd8162bb39ab2807cde3bfdaecc0648b95360e684582e2",
     "src/game/bsbifunc_mpplayer.cpp": "3588e8ce316a32c18b131ce8f60fdf5ca688b893a6bf8cc8847011ea568564e1",
-    "src/game/bsbifunc_mpprompt.cpp": "0bdf90c7dc0b0870240c1fb66a509d0a0ed4d7c89b19591830aac3c3087ceaae",
+    "src/game/bsbifunc_mpprompt.cpp": "98b392802bb66512a83c29acede6b77c7541d990c53dab7f11ef350a40cf4e01",
     "src/game/bsbifunc_mpweapons.cpp": "86444e4b122e34196e658c0a96b0ce33201fd287f1f3baf28410fae4335eb09a",
     "src/game/bsbifunc_objective.cpp": "d0ac501c9a2625ddbb51bfe58a4ea5521b8684fad6eb251a00d32bb3a401a225",
     "src/game/bsbifunc_objectives.cpp": "e0bb898a90d482267af94224430a7f0fb904a52799ebc1e5bab498bbb08a0ce5",
@@ -776,7 +776,7 @@
     "src/game/objcreate_setscript_anim.cpp": "04734a75a8bbe97bbd34a5e57f58741d02ddce5aa611f27be32bb11b92062d97",
     "src/game/objcreate_setscript_static.cpp": "71730808faa7ee0f1af80c554b0dad8b983185857460ac66966694459a463df8",
     "src/game/objcreate_setscript_volume.cpp": "12a3843e480d1d2090ce101d2718f0dc5195ec1cb8fe1af313a94a05700784d6",
-    "src/game/objcreate_swap.cpp": "fac11c3bf5d0953e2ca8dd0ac3eade41b067b875ed1dd011d582954960674611",
+    "src/game/objcreate_swap.cpp": "5f42e1691f5875847eee1b7b52db1853b9b8214170a6b62de2615e726a59903d",
     "src/game/objcreate_thrown.cpp": "b4aaa16848edf71c7c6e51c174108f1ddebea844712780276f1a7acf7b26978d",
     "src/game/objcreate_volumes.cpp": "bd61bd3cddf82eecef8a63df839057f0d978f6df0843b4710863cfdac525f796",
     "src/game/orient.cpp": "031b0d870db82013b99a554649dfe99038d03705b3309d14909ed0094ee43304",
@@ -1277,7 +1277,7 @@
     "include/dolsdk2001/macros.h": "501c9c8160161354e35f291cb101a508877ab32d5e28450839be2b3d3da86a39",
     "include/game/BIFFile.h": "2d2e5c9cd2e8d6aa48235116c20998ab04563e63604f765bd3a9ff18f2461745",
     "include/game/BPDFile.h": "41cc8a3774ad8dbd4ad9864090740c813d84085891d6459220236162ef4b001d",
-    "include/game/BPDRecords.h": "9d344a101bbe52265755407b93ff6f44c3ed50a08563aaecadb4756ed4a02a75",
+    "include/game/BPDRecords.h": "7e3f589175fa43edffe670b56f29882d5859fa473c4b029c289fb8832f6befa0",
     "include/game/BSGO_Basic.h": "fd5e342c9143386947b256dae733f2f5cb13d2ec737fdb81f87ba4875722ed9e",
     "include/game/BSGO_Dummy.h": "d91a5f936342bf63655b68cafee9311a903cd7abc27b6d2f76f4ba33ddf7b5fe",
     "include/game/CAIDoodad.h": "c1a7ee60691103bff6019de5b141ba067b101d4099176b4b86b74459f75dac85",
@@ -1320,7 +1320,7 @@
     "include/game/CTexture.h": "0643aad884c7d3ef02a2596c05e2a0cd8c78eb2759766b259d949b9a8db303e9",
     "include/game/CTexturePack.h": "27acefc24fbe77828e980b657e99cd46c30a55bc469dd629f8ed425af52cb831",
     "include/game/CUcodeRenderBin.h": "b0260bd71cf0a7cdf7c5d8bad4d697b4fc5e2129035c03778f1eb93a62cc2dbe",
-    "include/game/CVector3.h": "83f07a777836c77d28ae588c536ef614ebe61fc4ac0fd2b1bf4a24f824dceb56",
+    "include/game/CVector3.h": "c0a1f4fe2ade19fa2898360bde636d8dd07883cfee62f14cc5ee4bae32c7573a",
     "include/game/CVolBox.h": "6516c282a7bbab6eab85414c687c434e2f1b088662ca9dabe7ede8fa10f4bba3",
     "include/game/CVolCapsule.h": "e0cb0d328dbfbaddc34167eedc3e1b37f0ad4fcf1f373a5c8052917d1cefe25e",
     "include/game/CVolFiber.h": "7b4b3010720893bdd61f10df7c741d94bdc1fccf742535ccd018e6964d1f0a0b",
@@ -25028,8 +25028,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "0f40c719b8f593fe6cabf1174fa7f8bbfc80179dcb8ac28aff6ea568b9baf7fc",
-      "linked_sha256": "fdac95fcdd79a62a38e06e07298576005e247845439e0110893960c18c738255"
+      "object_sha256": "03a8a379fb16e7842f745fbaa46ec06b989c945a6a2874f109a4aced019ae76a",
+      "linked_sha256": "05b113f7ac44c1fb952248867b05bfdc8a6b13879f32183fcbcdaa68a7f6452a"
     },
     {
       "id": "bsbifunc_floatingbone",
@@ -25184,8 +25184,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "2c764abc7e337f3415e3ef57239cdea4faa9f198c9ead9275af3d91dd96c996f",
-      "linked_sha256": "badad6a440d295ee168506a0fc8b4b84cc1b9ed5caed1549e6232a3013150314"
+      "object_sha256": "a99b8efb883b4cce86e0ead8f5be3ff445e591740e5e157e08836190a99793e6",
+      "linked_sha256": "a5c8cb41742777b8595fd3caccc2f9176eda0f02e954432802351127d513d29e"
     },
     {
       "id": "bsbifunc_ambselect",

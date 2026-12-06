@@ -36,61 +36,7 @@
 // creates the bullet with collision id 4 and the constant 512.
 #include <math.h>
 
-union CVector3Pair {
-    double pair[2];
-    float v[4];
-};
-
-class CVector3 {
-public:
-    CVector3(const float (&v)[3]) : x(v[0]), y(v[1]), z(v[2]) {}  // a record's position
-    CVector3() {}
-    CVector3(const CVector3& other) {
-        *(CVector3Pair*)this = *(const CVector3Pair*)&other;
-    }
-    CVector3& operator=(const CVector3& other) {
-        *(CVector3Pair*)this = *(const CVector3Pair*)&other;
-        return *this;
-    }
-    CVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    void Cross(const CVector3& a, const CVector3& b) {
-        x = a.y * b.z - a.z * b.y;
-        y = a.z * b.x - a.x * b.z;
-        z = a.x * b.y - a.y * b.x;
-    }
-    float LengthSq() const { return x * x + y * y + z * z; }
-    void Normalize() {
-        float length = sqrtf(LengthSq());
-        if (length != 0.0f) {
-            x *= 1.0f / length;
-            y *= 1.0f / length;
-            z *= 1.0f / length;
-        }
-    }
-    CVector3& operator*=(float f) {
-        x *= f;
-        y *= f;
-        z *= f;
-        return *this;
-    }
-    CVector3& operator-=(const CVector3& o) {
-        x -= o.x;
-        y -= o.y;
-        z -= o.z;
-        return *this;
-    }
-    CVector3& operator+=(const CVector3& o) {
-        x += o.x;
-        y += o.y;
-        z += o.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-    float w;
-} __attribute__((aligned(8)));
+#include "game/CVector3.h"
 
 float MathFunRandomReal(float, float);
 
@@ -343,9 +289,9 @@ static void AdjustAim(CVector3& dir, float accuracy) {
     CVector3 up(0.0f, 0.0f, 1.0f);
     CVector3 side;
     side.Cross(dir, up);
-    side.Normalize();
+    side.Unitize();
     up.Cross(side, dir);
-    up.Normalize();
+    up.Unitize();
     float spread = 0.5f * accuracy;
     float a = MathFunRandomReal(-spread, spread);
     float b = MathFunRandomReal(-spread, spread);
@@ -353,7 +299,7 @@ static void AdjustAim(CVector3& dir, float accuracy) {
     up *= b;
     dir += side;
     dir += up;
-    dir.Normalize();
+    dir.Unitize();
 }
 
 void BIFunc_CreateDumpObject(int** stack, void* object) {

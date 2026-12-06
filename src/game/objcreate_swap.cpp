@@ -449,7 +449,7 @@ void CreateSubHierObject(CHierObject* parent, int sub, int index, DWI_ATTACHMENT
     object->Init(parent, sub, index, attachment, offset);
 }
 
-static inline void AttachScript(TriggerObject_struct* trigger, int flag, MOH_enemy_Struct* record, BSGO_Tank* go, CHierObject* object, CTankObject* tank) {
+static inline void AttachScript(TriggerObject_struct* trigger, int flag, MOH_tank_Struct* record, BSGO_Tank* go, CHierObject* object, CTankObject* tank) {
     CreateBSObject(record->core.scriptName, &go->m_object, go, trigger, (void**)go->m_script);
     object->SetScript(go->m_object);
     BSObjectTriggerEvent(go->m_object, 44, (void*)flag, 0, false);
@@ -478,9 +478,9 @@ BSGO_Basic* CreateRootHierObject(TriggerObject_struct* trigger, int flag) {
     CHierObject* object;
     CTankObject* tank;
     CVolBox* box;
-    MOH_enemy_Struct* record;
+    MOH_tank_Struct* record;
     CVolBox* world;
-    record = (MOH_enemy_Struct*)trigger->core;
+    record = (MOH_tank_Struct*)trigger->core;
     go = new BSGO_Tank;
     if (g_pTankList)
         g_pTankList->m_prev = go;

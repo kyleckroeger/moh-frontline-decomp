@@ -236,6 +236,11 @@ struct MOH_enemy_Struct {              // type 3: soldiers (objcreate_german)
     int fieldac;
 };
 
+// A tank's trigger record (objcreate_swap CreateRootHierObject). No reader names a tank kind of its
+// own: the layout is inferred from the soldier record's health (+0x70) and weapons[3] (+0x98),
+// the two fields the tank code reads at the same offsets (decision (h)).
+typedef MOH_enemy_Struct MOH_tank_Struct;
+
 struct MOH_mechanic_Struct {           // type 2: unique objects, the player starts among them
     MOH_core_Struct core;
     unsigned char health;              // objcreate_createplayer

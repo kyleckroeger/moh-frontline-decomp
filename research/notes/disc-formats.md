@@ -544,6 +544,17 @@ move, decision (f)). All includers VERIFIED.
   per kind: player, gun) would cover it, at the cost of renaming every `core.flags` use (about 15).
   objcreate_thrown: its +0x70 flag byte's record kind is unknown.
 
+### Property data (BPD): tank records and record positions, 2026-12-06 [port dB3] (decisions (i), (j))
+
+- `MOH_tank_Struct` (BPDRecords.h) is `typedef MOH_enemy_Struct`: no reader names a tank kind of
+  its own, and objcreate_swap's CreateRootHierObject reads the soldier record's `health` (+0x70)
+  and `weapons[3]` (+0x98) at the same offsets (decision (h)). objcreate_swap reads it by that name.
+- CVector3.h gains `CVector3(const float (&)[3])` (a record's `position`; name and form inferred
+  from bsbifunc_dump and bsbifunc_mpprompt, body-assignment like the 3-float constructor, no
+  symbol). Both units moved onto CVector3.h (their own views gone; dump's `Normalize` is the
+  header's `Unitize`, the same body). All 297 users of CVector3.h, BPDRecords.h and BPDFile.h
+  VERIFIED.
+
 ### Weapon parameters (WeaponProperties_struct), 2026-12-06 [port dB2]
 
 include/game/WeaponProperties.h: the 80-byte record (the game's name, from the EndianSwap symbol)
