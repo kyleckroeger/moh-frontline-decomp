@@ -41,3 +41,8 @@ Coordinator rules while the maintainer is away:
 - Reversible choices: the coordinator decides. Policy questions are queued in "Questions" below for the maintainer.
 
 ## Questions for the maintainer (unattended run)
+1. (bB, row 28 PATHI_seeknextnode) Is getnode written as a `#define` acceptable? All three landed path.c users
+   (path_fadevolume, path_queuenode, path_serviceproject) stay byte-exact with it (one body for every user, not the
+   declined per-fragment macro). Moot until the row reaches 0 (62/11 with it, 73/0 without). Coordinator's
+   reversible call: row 28's queue score is to be re-based 63 -> 73 (63 rested on a choosebranch declaration order
+   that differs from the landed body), same reasoning as the row 31 ruling; done at the run's wrap-up.
