@@ -57,3 +57,7 @@ sweep another agent's staged changes, even when that agent holds the lock.
    out-of-line CVector3 method attests a componentwise multiply. Acceptable? Also UpdateBoundingBox's inferred
    single-purpose inlines `Sec`/`Kin` under the "small value-returning helpers" ruling? Note: aim_cb still uses its
    own CVector3 view (on the shared header it scores 525), to settle before it can land.
+4. (tF, row 71 CStaticMesh::DrawNode, 800 B, code-exact at 1 = reloc line) May it land with a dead initialiser
+   `double f0, f1 = 0.0, f2;` (or `f2 = f1 = 0.0;`)? Emits no code or pool constant; it only makes f1 first-defined
+   so its split web is numbered first. Not the accepted "redundant zeroing" form (that needs instructions in the
+   original). If accepted, it lands at once (research/drafts/DrawNode.800f2090.cpp). Details: tierBC-agents.md.
