@@ -115,6 +115,10 @@ native objects. disc-formats.md Q1-Q5 are still open and are port-side decisions
 Run 2 after the rulings: uA3 (item 4) takes rulings 6-7; hA4/hB/dB get rulings 9-13 by message; dB moves to
 disc-formats Q6/Q7 record declarations after BPD.
 
+Maintainer, 2026-12-06: repos stay focused (PC work only in moh-frontline-pc; this repo's goal is as much matching
+as possible). Port-first items run to completion since they are needed anyway; after that, slots return to
+matching (closest rows first: 62/63, 59 aim_cb, 27, 28 and the rows the 12-06 rulings unblocked).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
