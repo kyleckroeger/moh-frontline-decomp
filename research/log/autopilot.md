@@ -3027,3 +3027,4 @@ Caveats told to the user: 100% may be unreachable (declined forms, unreproducibl
 - 2026-12-06 [port uA3] mbdefault data-only unit (mb_default from memblock); g_NumPlayers defined in ShellMenu_shellinit (owner inferred). .sdata 549 -> 545 B unowned.
 - 2026-12-06 [port dB] BIF: include/game/BIFFile.h (function slot unsigned int behind GAME_BIF_FUNCTION, ruling 8 Q6), 77 units off their own BSBuiltinView; Q7 plain records CTextureRecord, CMSHMatBinRecord, CCPTMatBinRecord, CPartBinRecord. Image identical.
 - 2026-12-06 [port hA4] shared headers: CVector3.h view-only inlines (ruling 11): 6 units moved, 3 then onto CMatrix.h; CStaticObject +0x24 typed m_link.
+- 2026-12-06 [port dB] wrap-up: disc-formats BPD row; notes in scratch/port1/dB/notes.md. Image identical.

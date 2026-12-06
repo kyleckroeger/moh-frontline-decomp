@@ -30,7 +30,7 @@ Ranked by units.
 | compartment (CPT) | compartment_sharedsize.cpp, compartment_init.cpp, compartment_offsetptr.cpp | CPTHeader, nodes, chunks, swaps, display lists | 9 / 9 | **game/CPTFile.h (done; material image CCPTMatBinRecord, ruling 8)** | 28+9 offsetPtr | BE, raw |
 | dynamic mesh | AnimObjFactory.cpp, dmesh.cpp | CDMesh | 7 / 6 | **game/CDMesh.h (done; part image CPartBinRecord, ruling 8)** | 11 header offsets + 2 per part | BE, raw |
 | motion data (.mvd) | staticobjfactory_patchmvd.cpp | MotionData, frames | 6 / 4 | **game/MotionData.h (done)** | none | LE, swapped |
-| property data (BPD) | propdat.cpp PatchUpAllPropertyData | BPDHeader and ~12 record types | ~41 units view a record | **game/BPDFile.h (propdat; the other units' views in progress, dB)**; every pointer field in a view of the core GAME_PTR32 | 23 offsetPtr instantiations | LE, swapped (291 ChangeEndian) |
+| property data (BPD) | propdat.cpp PatchUpAllPropertyData | BPDHeader and ~12 record types | ~41 units view a record | **game/BPDRecords.h + BPDFile.h (19 units; the rest keep views that disagree in type, see the dB sections)**; every pointer field in a view of the core GAME_PTR32 | 23 offsetPtr instantiations | LE, swapped (291 ChangeEndian) |
 | texture pack | texpack.cpp | CTexturePack | 4 / 4 | **game/CTexturePack.h (done; CTexture image as CTextureRecord, ruling 8)** | 5 offsetPtr | BE, raw |
 | object collision data | AnimObjFactory.cpp | CObjLocationCollisionData, boxes | 4 / 3 | **game/ObjLocationCollision.h (done; CVolBox image as the plain CVolBoxRecord, ruling 8)** | none | LE, swapped |
 | bullet parameters | bulletfactory.cpp | bullet property records | 3 / 0 | no | none | LE, swapped |
