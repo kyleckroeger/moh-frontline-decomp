@@ -1,3 +1,11 @@
+// aim_cb (CAnimCallbacks): 18 real lines, structural 0 (bD, tier B run 2026-12-05; was 57).
+// Copy 2's pitch rotation goes through PitchA (c/s numbered as inline locals: c f29 / s f30 as the original).
+// PitchRotate: `cf` is built as c broadcast then `cf.x *= forward.x` (a self-redefinition, so CW does not
+// substitute cf.x into the x add and the IR keeps the original's cf, su, adds x,y,z order); b through the
+// header's original CVector3::Sub, then *= t and up -= b (fixes every pitch-block FPR colour).
+// POLICY QUESTION (scratch/loop9/bD/notes.md): is the broadcast-then-componentwise cf spelling acceptable?
+// Left: dot block diff.x/diff.z load colours swapped (16 lines, CSE temp order y,x,z vs original y,z,x);
+// addi r24/r30 pair at the index loop (2 lines).
 union CVector3Pair {
     double pair[2];
     float v[4];
@@ -15,6 +23,8 @@ public:
         y *= k;
         z *= k;
     }
+    void Scale(const CVector3& o, float k) { x = k * o.x; y = k * o.y; z = k * o.z; }
+    void Sub(const CVector3& a, const CVector3& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
     void Set(const CVector3& o) {
         x = o.x;
         y = o.y;
@@ -245,26 +255,39 @@ static inline unsigned short FindCentre(AnimFileStateAnimList_t* list) {
 // Inferred (g2, 11-13): the pitch rotation of forward/up as one inline used by both copies; tan(a) as its
 // argument gives the original's earlier colour for t (61 -> 59).
 static inline void PitchRotate(CVector3& forward, CVector3& up, float c, float s, float t) {
-    CVector3 cf = c * forward;
+    CVector3 cf;
+    cf.x = c;
+    cf.y = c;
+    cf.z = c;
+    cf.x *= forward.x;
+    cf.y *= forward.y;
+    cf.z *= forward.z;
     CVector3 su = s * up;
-    forward.y = cf.y + su.y;
-    float bx;
     forward.x = cf.x + su.x;
+    forward.y = cf.y + su.y;
     forward.z = cf.z + su.z;
     up *= c;
-    float bz;
-    float by;
-    bz = forward.z - su.z;
-    by = forward.y - su.y;
-    bx = forward.x - su.x;
-    bx *= t;
-    by *= t;
-    bz *= t;
-    up.x -= bx;
-    up.y -= by;
-    up.z -= bz;
+    CVector3 b;
+    b.Sub(forward, su);
+    b *= t;
+    up -= b;
 }
 
+
+static inline void PitchA(CVector3& forward, CVector3& up, float a) {
+    float c = cos(a);
+    float s = sin(a);
+    PitchRotate(forward, up, c, s, tan(a));
+}
+static inline void PitchB(CVector3& forward, CVector3& up, float a) {
+    float s;
+    float c;
+    c = cos(a);
+    s = sin(a);
+    PitchRotate(forward, up, c, s, tan(a));
+}
+static inline float Cos(float a) { return cos(a); }
+static inline float Sin(float a) { return sin(a); }
 int CAnimCallbacks::aim_cb(AnimFileStateAnimList_t* list, unsigned short state, AnimObjHdr_t* header,
                            AnimChannel_t* channel, void* user, unsigned long event, void* extra, float time) {
     CAIFilterObject* filter;
@@ -328,7 +351,7 @@ int CAnimCallbacks::aim_cb(AnimFileStateAnimList_t* list, unsigned short state, 
             s = sin(a);
             PitchRotate(forward, up, c, s, tan(a));
         }
-        float distance = X(forward) * X(diff) + Y(forward) * Y(diff) + (Z(diff)) * (Z(forward));
+        float distance = X(forward) * X(diff) + Y(forward) * Y(diff) + Z(forward) * Z(diff);
         float vertical = X(up) * X(diff) + Y(up) * Y(diff) + Z(up) * Z(diff);
         float horizontal = X(right) * X(diff) + Y(right) * Y(diff) + Z(right) * Z(diff);
         float d = distance;
@@ -362,12 +385,10 @@ int CAnimCallbacks::aim_cb(AnimFileStateAnimList_t* list, unsigned short state, 
                 unsigned short centre = FindCentre(list);
                 long pitch = list->entries[centre].info->pitch;
                 if (pitch != 0) {
-                    float a = 0.017453 * pitch;
-                    float c = cos(a);
-                    float s = sin(a);
-                    PitchRotate(forward, up, c, s, tan(a));
+float a = 0.017453 * pitch;
+ PitchA(forward, up, a);
                 }
-                float distance = X(forward) * X(diff) + Y(forward) * Y(diff) + (Z(diff)) * (Z(forward));
+                float distance = X(forward) * X(diff) + Y(forward) * Y(diff) + Z(forward) * Z(diff);
                 float vertical = X(up) * X(diff) + Y(up) * Y(diff) + Z(up) * Z(diff);
                 float horizontal = X(right) * X(diff) + Y(right) * Y(diff) + Z(right) * Z(diff);
                 float d = distance;

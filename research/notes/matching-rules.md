@@ -541,3 +541,14 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
 - Two webs whose values meet in one add (`addi t,a,0; add s,b,t`) cannot share a register when t's lowest free
   colour is lower (iSNDrandom step 1: the ADDI web always takes r6); the original's `addi r7,r4,0; add r7,r3,r7` is
   one web, and `c += b` gives `add c,c,b`. No spelling found for one web with b first (scratch/loop9/bA/notes.md).
+- **CW substitutes only the x member of a scalarised vector temp into a first-statement use** (bD, aim_cb and
+  UpdateBoundingBox, 2026-12-05). With `CVector3 cf = c * forward; forward.x = cf.x + su.x; forward.y = ...`, cf.x's
+  product (and its forward.x load) sinks below su in the pre-RA input order, while cf.y / cf.z never do, even when their
+  statement comes first. A member written as a second definition of itself (`cf.x = c; cf.x *= forward.x`, or a
+  broadcast vector times a componentwise `MulV`) is never substituted and keeps the original's IR order (aim_cb 48 ->
+  44, UpdateBoundingBox's t2*sa products interleave as the original). Check the pre-RA dump (sched.py) for a
+  component computed at its use rather than at its definition.
+- **A vector temp via the header's Sub / *= / -= colours differently from named floats** (bD, aim_cb 44 -> 18):
+  `CVector3 b; b.Sub(forward, su); b *= t; up -= b;` in place of three named bx/by/bz fixed every FPR of both pitch
+  blocks. **Fresh vregs from returning inlines keep a value volatile** (UpdateBoundingBox): t and age as
+  `Sec(ticks) { return d / 60.0f; }` plus the block in an inline took t/t2 out of callee-saved FPRs (frame exact).

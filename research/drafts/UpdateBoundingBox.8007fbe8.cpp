@@ -1,7 +1,11 @@
-// UpdateBoundingBox (CParticleSystem): 56 real lines, structural 0 (vec5's UBB_BEST56, promoted from research/drafts/pending
-// by unlockC 2026-11-12 now that the member operator[] pin used once and Mul/Mul2 value products are accepted).
-// Left: block-2 FPR colouring (t / t2 overflow into f31; vec5 notes). Tried: a Kin inline taking the tick members
-// or their difference instead of t (64 = KIN64, inert).
+// UpdateBoundingBox (CParticleSystem): 47 real lines, structural 0 (bD, tier B run 2026-12-05; was 56 with a
+// hand-ordered scalar IsMoving block). The IsMoving block is now vector code in the style of the first block
+// (Scale / +=): t and age through a returning inline Sec() (fresh vregs keep t volatile), the kinematics in an
+// inline Kin(start, vel, end, sv, sa, t, age); `CVector3 at(t2, t2, t2); at.MulV(sa);` (broadcast then
+// componentwise, inferred MulV) so the t2*sa products are not substituted into start += at and the
+// pre-RA order interleaves t*sv / t2*sa as the original.
+// POLICY QUESTION (scratch/loop9/bD/notes.md): inferred Sec/Kin helpers and the broadcast+MulV spelling.
+// Left: t f9 vs f8 and sv.x f8 vs f11 (index order; nmap feasible, ixclimb 92 -> 97 of 99).
 class CPSManager {
 public:
     float GetCurrentTicks() const { return m_currentTicks; }
@@ -21,6 +25,11 @@ public:
         d.v[2] = z;
     }
 
+    void MulV(const CVector3& v) {
+        d.v[0] *= v.d.v[0];
+        d.v[1] *= v.d.v[1];
+        d.v[2] *= v.d.v[2];
+    }
     float& operator[](int i) { return ((float*)this)[i]; }
     void Scale(const CVector3& v, float k) {
         d.v[0] = k * v.d.v[0];
@@ -147,12 +156,22 @@ static inline void Turn(float a, float v, const float& limit, float& lo, float& 
     }
 }
 
-static inline float Mul2(float a, float b) { float r = a; r *= b; return r; }
-static inline float SubV(float a, float b) { return a - b; }
-static inline float Mul(float a, float* v, int i) {
-    return a * v[i];
-}
 
+static inline float Sec(float d) { return d / 60.0f; }
+static inline void Kin(CVector3& start, CVector3& vel, CVector3& end, const CVector3& sv, const CVector3& sa, float t, float age) {
+    float t2 = t * t;
+    CVector3 at(t2, t2, t2);
+    at.MulV(sa);
+    start.Scale(sv, t);
+    start += at;
+    vel.Scale(sa, 2.0f * t);
+    vel += sv;
+    end.Scale(vel, age);
+    end += start;
+    CVector3 aa;
+    aa.Scale(sa, age * age);
+    end += aa;
+}
 void CParticleSystem::UpdateBoundingBox() {
     if (!IsBoundingBoxValid()) {
         m_min = CVector3(3.4028235e38f, 3.4028235e38f, 3.4028235e38f);
@@ -238,80 +257,32 @@ void CParticleSystem::UpdateBoundingBox() {
         ValidateBoundingBox(true);
     }
     if (IsMoving()) {
-        float t;
-        float saz;
-        float age;
-        float sy;
-        float ez;
-        float t2;
-        float svz;
-        float ay;
-        float sz;
-        float sx;
-        float vx;
-        float k;
-        float a2;
-        float az;
-        float ey;
         CVector3 sv;
-        float ax;
-        float ex;
-        float vy;
-        float vz;
         GetSystemInitialVelocity(sv);
         CVector3 sa;
         GetSystemAcceleration(sa);
-        svz = sv.d.v[2];
-        saz = sa.d.v[2];
-        t = (m_updateTicks - m_startTicks) / 60.0f;
-        age = (g_ParticleSystemManager.GetCurrentTicks() - m_updateTicks) / 60.0f;
-        t2 = t * t;
-        a2 = age * age;
-        k = 2.0f * t;
+        float t = Sec(m_updateTicks - m_startTicks);
+        float age = Sec(g_ParticleSystemManager.GetCurrentTicks() - m_updateTicks);
         CVector3 start;
-        sx = Mul(t2, sa.d.v, 0);
-        start.d.v[0] = t * sv.d.v[0];
-        start.d.v[2] = svz * t;
-        vx = sa.d.v[0] * k;
-        sz = Mul(t2, sa.d.v, 2);
-        start.d.v[1] = Mul2(t, sv.d.v[1]);
-        sy = Mul(t2, sa.d.v, 1);
-        start.d.v[0] += sx;
-        start.d.v[2] = start.d.v[2] + sz;
-        ax = sa.d.v[0] * a2;
-        vy = k * sa.d.v[1];
-        vz = saz * k;
-        vy += sv.d.v[1];
-        vz += svz;
-        vx += sv.d.v[0];
-        ex = vx * age;
-        ez = age * vz;
-        ey = vy * age;
-        start.d.v[1] = start.d.v[1] + sy;
-        ex += start.d.v[0];
-        ey = ey + start.d.v[1];
-        ez += start.d.v[2];
-        ay = sa.d.v[1] * a2;
-        az = Mul2(a2, saz);
-        ex = ax + ex;
+        CVector3 vel;
+        CVector3 end;
+        Kin(start, vel, end, sv, sa, t, age);
         CVector3 lo = start;
-        ez += az;
-        ey = ay + ey;
         CVector3 hi = start;
-        lo.d.v[0] = lo.d.v[0] < ex ? lo.d.v[0] : ex;
-        lo.d.v[1] = lo.d.v[1] < ey ? lo.d.v[1] : ey;
-        lo.d.v[2] = Min(lo.d.v[2], ez);
-        hi.d.v[0] = Max(hi.d.v[0], ex);
-        hi.d.v[1] = hi.d.v[1] > ey ? hi.d.v[1] : ey;
-        hi.d.v[2] = hi.d.v[2] > ez ? hi.d.v[2] : ez;
+        lo.d.v[0] = lo.d.v[0] < end.d.v[0] ? lo.d.v[0] : end.d.v[0];
+        lo.d.v[1] = lo.d.v[1] < end.d.v[1] ? lo.d.v[1] : end.d.v[1];
+        lo.d.v[2] = Min(lo.d.v[2], end.d.v[2]);
+        hi.d.v[0] = Max(hi.d.v[0], end.d.v[0]);
+        hi.d.v[1] = hi.d.v[1] > end.d.v[1] ? hi.d.v[1] : end.d.v[1];
+        hi.d.v[2] = hi.d.v[2] > end.d.v[2] ? hi.d.v[2] : end.d.v[2];
         CVector3 tlo = lo;
         CVector3 thi = hi;
         if ((float)__fabs(sa.d.v[0]) > 1e-05f)
-            Turn(sa.d.v[0], vx, age, tlo.d.v[0], thi.d.v[0]);
+            Turn(sa.d.v[0], vel.d.v[0], age, tlo.d.v[0], thi.d.v[0]);
         if ((float)__fabs(sa.d.v[1]) > 1e-05f)
-            Turn(sa.d.v[1], vy, age, tlo.d.v[1], thi.d.v[1]);
+            Turn(sa.d.v[1], vel.d.v[1], age, tlo.d.v[1], thi.d.v[1]);
         if ((float)__fabs(sa.d.v[2]) > 1e-05f)
-            Turn(sa.d.v[2], vz, age, tlo.d.v[2], thi.d.v[2]);
+            Turn(sa.d.v[2], vel.d.v[2], age, tlo.d.v[2], thi.d.v[2]);
         lo.d.v[0] = lo.d.v[0] < tlo.d.v[0] ? lo.d.v[0] : tlo.d.v[0];
         lo.d.v[1] = lo.d.v[1] < tlo.d.v[1] ? lo.d.v[1] : tlo.d.v[1];
         lo.d.v[2] = lo.d.v[2] < tlo.d.v[2] ? lo.d.v[2] : tlo.d.v[2];
