@@ -61,10 +61,8 @@ public:
 #include "game/CPlayerObject.h"
 
 
-class CSoldierObject {
-public:
-    void SetFaceAnimationState(unsigned short, long);
-};
+#include "game/CSoldierObject.h"
+
 
 struct ShellMPPlayerView {
     unsigned char unknown00[21];

@@ -38,10 +38,8 @@ struct BSObject;
 #include "game/CPlayerObject.h"
 
 
-class CSoldierObject {
-public:
-    void FadeOut(float);
-};
+#include "game/CSoldierObject.h"
+
 
 #include "game/CInputManager.h"
 

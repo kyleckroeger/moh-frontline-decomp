@@ -40,10 +40,8 @@ public:
 #include "game/CStaticObject.h"
 
 
-class CSoldierObject {
-public:
-    void SetHeadTrans(bool);
-};
+#include "game/CSoldierObject.h"
+
 
 #include "game/CScene.h"
 

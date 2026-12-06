@@ -92,11 +92,8 @@ public:
 #include "game/CPlayerObject.h"
 
 
-class CSoldierObject {
-public:
-    unsigned char unknown0000[17312];
-    int m_voice;
-};
+#include "game/CSoldierObject.h"
+
 
 class SoundSchedule {
 public:

@@ -1,0 +1,41 @@
+unit	source	status	detail
+AIFilter_soldier_movetarget	scratch/try/AIFilter_soldier_movetarget/src/AIFilter_soldier_movetarget.cpp	kept	
+AISoldierDoodad	scratch/try/AISoldierDoodad/src/AISoldierDoodad.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CMatrix.h #    From: ..\src\AISoldierDoodad.cpp # -----------------------------------
+AnimObjFactory	scratch/try/AnimObjFactory/src/AnimObjFactory.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\AnimObjFactory.cpp # ----------------------------------
+Soldier_object	scratch/try/Soldier_object/src/Soldier_object.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object.cpp # ---------------------------------- #     104: m_velocity = m_headTurn1 = m_headTurn2 = 0.0f;
+Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\msl_sqrtf.h #    From: ..\src\Soldier_object_attach.cpp # -----------------------------------------
+Soldier_object_bone	scratch/try/Soldier_object_bone/src/Soldier_object_bone.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object_bone.cpp # --------------------------------------- #     116: rObject::AttachObjectToFloatingBone(CStaticObject* object, char* name, int id) {
+Soldier_object_bounds	scratch/try/Soldier_object_bounds/src/Soldier_object_bounds.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\Soldier_object_bounds.cpp # -----------------------------------------
+Soldier_object_cleanup	scratch/try/Soldier_object_cleanup/src/Soldier_object_cleanup.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object_cleanup.cpp # ------------------------------------------ #      30: enum EClsnId {};
+Soldier_object_ctor	scratch/try/Soldier_object_ctor/src/Soldier_object_ctor.cpp	lost	Compiler data layout differs from manifest
+Soldier_object_draw	scratch/try/Soldier_object_draw/src/Soldier_object_draw.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object_draw.cpp # --------------------------------------- #     149: (CDrawContext& local, CMatrix& matrix, SkeletonView* skeleton, unsigned int i) {
+alarm	scratch/try/alarm/src/alarm.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\DwiContainers.h #    From: ..\src\alarm.cpp # -------------------------
+anim_callback_init	scratch/try/anim_callback_init/src/anim_callback_init.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\anim_callback_init.cpp # --------------------------------------
+animintf	scratch/try/animintf/src/animintf.cpp	lost	Weak duplicate is not one compiled weak function or data object: TriggerScriptEvent__10ISceneNodeFiPvb
+animplayer	scratch/try/animplayer/src/animplayer.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\animplayer.cpp # ------------------------------ #     127: class CVolSphere {
+bsbifunc_asweapon	scratch/try/bsbifunc_asweapon/src/bsbifunc_asweapon.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\bsbifunc_asweapon.cpp # -------------------------------------
+bsbifunc_attach	scratch/try/bsbifunc_attach/src/bsbifunc_attach.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_attach.cpp # ----------------------------------- #     222: __declspec(weak) void CAnimObject::SetCollisionId(EClsnId id) {
+bsbifunc_floatingbone	scratch/try/bsbifunc_floatingbone/src/bsbifunc_floatingbone.cpp	kept	
+bsbifunc_givegrenade	scratch/try/bsbifunc_givegrenade/src/bsbifunc_givegrenade.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_givegrenade.cpp # ---------------------------------------- #     145: soldier->SwitchWeapon(3);
+bsbifunc_ground	scratch/try/bsbifunc_ground/src/bsbifunc_ground.cpp	kept	
+bsbifunc_jaw	scratch/try/bsbifunc_jaw/src/bsbifunc_jaw.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_jaw.cpp # -------------------------------- #      58: ((ISceneNode*)object)->AsSoldierObject()->m_jaw.SetMotionType(type);
+bsbifunc_melee	scratch/try/bsbifunc_melee/src/bsbifunc_melee.cpp	kept	
+bsbifunc_mood	scratch/try/bsbifunc_mood/src/bsbifunc_mood.cpp	lost	Pooled compiler section is missing: .sdata2
+bsbifunc_obstacle	scratch/try/bsbifunc_obstacle/src/bsbifunc_obstacle.cpp	lost	Unexpected compiler function set
+bsbifunc_playercoll	scratch/try/bsbifunc_playercoll/src/bsbifunc_playercoll.cpp	kept	
+bsbifunc_random	scratch/try/bsbifunc_random/src/bsbifunc_random.cpp	kept	
+bsbifunc_setobjinfo	scratch/try/bsbifunc_setobjinfo/src/bsbifunc_setobjinfo.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_setobjinfo.cpp # --------------------------------------- #      63: class CVector3 {
+bsbifunc_soundbank	scratch/try/bsbifunc_soundbank/src/bsbifunc_soundbank.cpp	kept	
+bsbifunc_soundinfo	scratch/try/bsbifunc_soundinfo/src/bsbifunc_soundinfo.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_soundinfo.cpp # -------------------------------------- #     105: ((ISceneNode*)object)->AsSoldierObject()->m_value3140 = *info;
+bsbifunc_vibration	scratch/try/bsbifunc_vibration/src/bsbifunc_vibration.cpp	kept	
+explosion_dtor	scratch/try/explosion_dtor/src/explosion_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\explosion_dtor.cpp # ----------------------------------
+explosion_obstruct	scratch/try/explosion_obstruct/src/explosion_obstruct.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\explosion_obstruct.cpp # --------------------------------------
+objcreate_collvol	scratch/try/objcreate_collvol/src/objcreate_collvol.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\DwiContainers.h #    From: ..\src\objcreate_collvol.cpp # -------------------------------------
+objcreate_destroy	scratch/try/objcreate_destroy/src/objcreate_destroy.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\objcreate_destroy.cpp # -------------------------------------
+objcreate_german	scratch/try/objcreate_german/src/objcreate_german.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\DwiContainers.h #    From: ..\src\objcreate_german.cpp # ------------------------------------
+player_fov	scratch/try/player_fov/src/player_fov.cpp	kept	
+player_transform	scratch/try/player_transform/src/player_transform.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\player_transform.cpp # ------------------------------------
+player_weapon	scratch/try/player_weapon/src/player_weapon.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\player_weapon.cpp # ---------------------------------
+sound	scratch/try/sound/src/sound.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\sound.cpp # -------------------------
+soundschedule	scratch/try/soundschedule/src/soundschedule.cpp	kept	
+thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLightVolumeManager.h #    From: ..\src\thrownbullet.cpp # --------------------------------

@@ -37,10 +37,8 @@ struct CAIDoodad {
 #include "game/CCamera.h"
 
 
-class CAnimObject {
-public:
-    void SetMoveTarget(const CVector3&);
-};
+#include "game/CAnimObject.h"
+
 
 extern CCamera g_camera;
 

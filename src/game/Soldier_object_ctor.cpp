@@ -25,13 +25,8 @@
 #include "game/CVolSphere.h"
 
 
-class CAnimObject {
-public:
-    CAnimObject();
-    virtual ~CAnimObject();
+#include "game/CAnimObject.h"
 
-    unsigned char unknown0004[12508];
-};
 
 class CAISoldierDoodad {
 public:

@@ -23,10 +23,8 @@ double atan2(double, double);
 #include "game/CMatrix.h"
 
 
-class CSoldierObject {
-public:
-    void GetLookMatrix(CMatrix&);
-};
+#include "game/CSoldierObject.h"
+
 
 extern bool g_bInMultiplayerMode;
 void SoundSetMasterVolume(int);

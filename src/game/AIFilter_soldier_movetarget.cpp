@@ -33,15 +33,11 @@ public:
     void GetLookMatrix(CMatrix&);
 };
 
-class CSoldierObject {
-public:
-    void GetLookMatrix(CMatrix&);
-};
+#include "game/CSoldierObject.h"
 
-class CAnimObject {
-public:
-    void SetMoveTarget(const CVector3&);
-};
+
+#include "game/CAnimObject.h"
+
 
 /* inferred: the filter object's owner (the scene object at +80) */
 struct AIFilterOwnerView {

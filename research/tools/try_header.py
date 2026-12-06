@@ -54,13 +54,15 @@ PROVIDES = {
                                 "CVector3XYZW", "CVector3Data", "CVector3Pair"], "enums": ["EClsnId", "EBSEventEnum"]},
     # CWeapon.h has the weapon enums (EWeaponTypes guarded, shared with CPlayerObject.h)
     "CWeapon": {"enums": ["EWeaponTypes", "EWeaponShootType"]},
+    # CSoldierObject.h has its base (CAnimObject.h) and the mood enum
+    "CSoldierObject": {"types": ["CAnimObject"], "enums": ["EMoodType"]},
     "CScreen": {"types": ["CColor", "CRect", "GXRenderModeObj", "_GXRenderModeObj", "CScreenFieldMode",
                           "CVector3XYZW", "CVector3Data", "CVector3Pair"],
                 "enums": ["EScreenWidth", "EFrameFormat", "EDepthFormat"]},
 }
 
 
-EARLY_INCLUDE = {"CWeapon": True, "CStaticObject": True, "CScreen": True, "CPlayerObject": True, "CAIFilterObject": True, "CFont": True, "CSprite": True}
+EARLY_INCLUDE = {"CAnimObject": True, "CSoldierObject": True, "CWeapon": True, "CStaticObject": True, "CScreen": True, "CPlayerObject": True, "CAIFilterObject": True, "CFont": True, "CSprite": True}
 
 
 # Spellings of the class's fields that only some views have, rewritten to the header's.
@@ -779,7 +781,65 @@ def _cweapon_view(out, view, path=None):
 
 
 VIEW_REWRITES["CWeapon"] = _cweapon_view
-VIEW_PATH = {"CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
+
+
+# CAnimObject and CSoldierObject (2026-12-06, hB): the headers' names by offset (CSoldierObject adds its
+# own from +0x30e0 to CAnimObject's).
+OFFSET_NAMES["CAnimObject"] = {
+    0x24: "data24", 0x28: "data28", 0x2c: "data2c", 0x30: "m_skinned", 0xf40: "m_matrices", 0x2340: "m_tm",
+    0x2380: "m_localVolume3", 0x2384: "m_localVolume", 0x2388: "m_worldVolume3", 0x238c: "m_worldVolume",
+    0x2390: "m_script", 0x2394: "m_collisionId", 0x2398: "m_volume", 0x239c: "unknown239c",
+    0x23a0: "m_moveTarget", 0x23b0: "m_yaw", 0x23b4: "unknown23b4", 0x23b8: "m_lastPosition",
+    0x23c8: "m_velocity", 0x23d8: "m_animDelta", 0x23e8: "m_animScale", 0x23ec: "m_lastYaw", 0x23f0: "m_turn",
+    0x23f4: "unknown23f4", 0x23f8: "m_bonePosition", 0x2408: "m_boneRotation", 0x2418: "m_nextBonePosition",
+    0x2428: "m_nextBoneRotation", 0x2438: "m_collisions", 0x2450: "m_flag2450", 0x2451: "m_flag2451",
+    0x2452: "m_finished", 0x2453: "m_finishPending", 0x2454: "m_onGround", 0x2455: "m_falling",
+    0x2456: "m_forced", 0x2457: "m_noRotation", 0x2458: "unknown2458", 0x2459: "m_useTranslation",
+    0x245a: "m_attached", 0x245b: "m_attachedToLocation", 0x245c: "unknown245c", 0x2460: "m_fixedTM",
+    0x24a0: "m_queued", 0x24a1: "unknown24a1", 0x24a2: "m_queuedState", 0x24a4: "m_queuedTime",
+    0x24a8: "m_queuedValue", 0x24ac: "m_queuedData", 0x24b0: "m_finishing", 0x24b1: "m_hasMoveTarget",
+    0x24b2: "m_keepZ", 0x24b3: "m_detectGround", 0x24b4: "m_moved", 0x24b5: "m_stopped", 0x24b6: "unknown24b6",
+    0x24b8: "m_lightVolumes", 0x24bc: "unknown24bc", 0x24d0: "m_surfaceSound", 0x24d2: "unknown24d2",
+    0x24d8: "m_collisionStorage", 0x30d8: "m_value30d8", 0x30dc: "unknown30dc"}
+OFFSET_NAMES["CSoldierObject"] = {**OFFSET_NAMES["CAnimObject"], **{
+    0x30e0: "m_doodad", 0x3134: "m_modelTexture", 0x3138: "m_headTexture", 0x313c: "m_modelTextureFlag",
+    0x313d: "unknown313d", 0x3140: "m_value3140", 0x3144: "m_value3144", 0x3148: "m_value3148",
+    0x314c: "m_value314c", 0x3150: "m_value3150", 0x3154: "m_value3154", 0x3158: "unknown3158",
+    0x315c: "m_value315c", 0x3160: "m_flag3160", 0x3161: "m_noExplosionPush", 0x3162: "unknown3162",
+    0x3170: "m_head", 0x3f60: "m_aimMatrix", 0x3fa0: "m_aimOffset", 0x3fb0: "unknown3fb0",
+    0x3fc0: "m_floatingBoneAttached", 0x3fc1: "unknown3fc1", 0x3fc4: "m_floatingObject", 0x3fc8: "unknown3fc8",
+    0x3fd0: "m_floatingMatrix", 0x4010: "m_weapons", 0x4034: "m_attachments", 0x4054: "m_attachTypes",
+    0x4074: "m_currentWeapon", 0x4078: "unknown4078", 0x4080: "m_handMatrices", 0x4280: "m_emitterValid",
+    0x4281: "unknown4281", 0x4284: "m_emitterIndex", 0x4288: "unknown4288", 0x4290: "m_emitterMatrix",
+    0x42d0: "m_morphTarget", 0x42d4: "m_expression", 0x42d8: "m_nextExpression", 0x42dc: "m_weight",
+    0x42e0: "m_nextWeight", 0x42e4: "m_weightMax", 0x42e8: "m_nextWeightMax", 0x42ec: "m_weightRate",
+    0x42f0: "m_nextWeightRate", 0x42f4: "m_blinkTimer", 0x42f8: "m_blinkMin", 0x42fc: "m_blinkMax",
+    0x4300: "m_blinkClose", 0x4304: "m_blinkOpen", 0x4308: "m_blinkDelay", 0x430c: "unknown430c",
+    0x4310: "m_blinkStart", 0x4314: "m_blinkShut", 0x4318: "m_blinkEnd", 0x431c: "m_faceStateSet",
+    0x431d: "unknown431d", 0x431e: "m_faceState", 0x4320: "m_localVolume1", 0x4340: "m_worldVolume1",
+    0x4360: "m_localVolume2", 0x4380: "m_worldVolume2", 0x43a0: "m_voice", 0x43a4: "m_value43a4",
+    0x43a8: "m_helmetChance", 0x43ac: "m_helmetDamageScale", 0x43b0: "m_fading", 0x43b1: "unknown43b1",
+    0x43b4: "m_fadeTime", 0x43b8: "m_fadeDuration", 0x43bc: "m_value43bc", 0x43c0: "m_fadeFlag",
+    0x43c1: "m_headTrackPlayer", 0x43c2: "unknown43c2", 0x43c4: "m_headTrackTarget",
+    0x43c8: "m_headTrackChanged", 0x43cc: "unknown43cc", 0x43d0: "m_shadow", 0x4434: "m_self", 0x4438: "m_alpha",
+    0x443c: "unknown443c", 0x4440: "m_jaw", 0x4480: "m_mood", 0x4484: "m_firingMMG", 0x4485: "unknown4485",
+    0x4488: "m_mmg", 0x448c: "m_mmgWeapon", 0x4490: "m_hitTimer", 0x4494: "m_hitCount",
+    0x4498: "m_headTransState", 0x4499: "unknown4499", 0x44a0: "m_rootMotion"}}
+
+
+def _canim_view(cls):
+    def rewrite(out, view, path=None):
+        if path:
+            out = _offset_names(out, view, cls, path)
+        if not re.search(r"^\s*(class|struct)\s+" + cls + r"\s*:", view, re.M):
+            out = _virtual_names(out, view, cls)
+        return out
+    return rewrite
+
+
+VIEW_REWRITES["CAnimObject"] = _canim_view("CAnimObject")
+VIEW_REWRITES["CSoldierObject"] = _canim_view("CSoldierObject")
+VIEW_PATH = {"CAnimObject", "CSoldierObject", "CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
 
 
 def moved(text, cls, path=None):

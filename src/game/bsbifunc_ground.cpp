@@ -23,20 +23,11 @@ struct AIDoodadView;
 #include "game/ISceneNode.h"
 
 
-class CSoldierObject {
-public:
-    unsigned char unknown0000[9104];
-    BSObject* m_script;
-    unsigned char unknown2394[192];
-    bool m_groundCheckPending;
-};
+#include "game/CSoldierObject.h"
 
-class CAnimObject {
-public:
-    unsigned char unknown0000[9394];
-    bool m_gravity;
-    bool m_groundCheck;
-};
+
+#include "game/CAnimObject.h"
+
 
 void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
@@ -53,19 +44,19 @@ extern int g_iCurrentBIFIndex;
 
 void BIFunc_InduceGroundCheck(int** stack, void* object) {
     CSoldierObject* soldier = ((ISceneNode*)object)->AsSoldierObject();
-    if (soldier->m_groundCheckPending)
+    if (soldier->m_onGround)
         BSObjectTriggerEvent(soldier->m_script, 0x85, 0, 0, true);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
 void BIFunc_SetGroundCheck(int** stack, void* object) {
     int enable = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
-    ((ISceneNode*)object)->AsAnimObject()->m_groundCheck = enable != 0;
+    ((ISceneNode*)object)->AsAnimObject()->m_detectGround = enable != 0;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
 void BIFunc_SetGravity(int** stack, void* object) {
     int enable = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
-    ((ISceneNode*)object)->AsAnimObject()->m_gravity = enable != 0;
+    ((ISceneNode*)object)->AsAnimObject()->m_keepZ = enable != 0;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }

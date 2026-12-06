@@ -930,3 +930,34 @@ Full try_header + move_header passes, in include order, on the tree after the mo
 - CMatrix: **3 moved** (particlesystem_property, static_obj_scale, static_obj_setlight); 42 no_compile.
 - ISceneNode: **2 moved** (bsbifunc_aistatus, static_obj_setlight); 36 no_compile, 15 lost.
 - IMovingSceneNode (10 no_compile, 3 lost), CStaticObject (28/7), CPlayerObject (47/5): nothing new.
+
+## CAnimObject and CSoldierObject (2026-12-06, agent hB)
+
+`include/game/CAnimObject.h` (on IMovingSceneNode.h, CQuaternion.h, CLightVolumeManager.h, DwiContainers.h):
+__vt__11CAnimObject is IMovingSceneNode's 71 slots and 9 more (Init .. DetachFloatingBone), declared in
+anim_obj.cpp's order. Inline as the original's weak copies: the empty overrides, both AsAnimObject, the
+attach/detach defaults (anim_obj.cpp), GetScriptObject (bsbifunc_anim), SetCollisionId (bsbifunc_attach),
+SetScript (objcreate_setscript_anim), GetWorldLinearVelocity (AIFilter_animobj_velocity). Data members are
+anim_obj.cpp's (one name per offset where it has a union), 0x30e0 bytes (Soldier_object_ctor's view; anim_obj.cpp
+pads its own view to 0x3fc0, which overlaps CSoldierObject's members). The CAnimSkinned at +0x30 is kept as its
+byte range up to +0xf40 (`m_skinned[3856]`, no CAnimSkinned header; only anim_obj.cpp calls into it).
+`include/game/CSoldierObject.h` (on CAnimObject.h + CVolSphere.h): __vt__14CSoldierObject (CAnimObject's 80 slots +
+InitAI); AsSoldierObject and GetAIDoodad inline (weak in the original), SetMood declared only (weak, 0xc94 bytes,
+placed by its fragment). Data from +0x30e0 to 0x44b0 as the matched views most often name it; the member objects
+without a header are byte ranges: CAISoldierDoodad (+0x30e0, 0x54), CAnimMorph m_head (+0x3170, to the aim matrix
+at +0x3f60), CCharacterShadow (+0x43d0, 0x64: m_self at +0x4434 is named by two views, so the shadow ends there;
+Soldier_object_ctor's view gives it 0x70), CJawController (+0x4440, 0x40).
+try_header.py: `_canim_view(cls)` (`_offset_names` over OFFSET_NAMES generated from the two headers, plus
+`_virtual_names` for views without a base); PROVIDES CSoldierObject: its CAnimObject view and EMoodType.
+
+Result: CAnimObject 29 units with their own view: 5 kept, 7 lost, 17 no_compile; **5 moved** (AIFilter_soldier_movetarget,
+Soldier_object_ctor, animated, bsbifunc_ai, bsbifunc_ground). CSoldierObject 40: 10 kept, 4 lost, 26 no_compile;
+**10 moved** (AIFilter_soldier_movetarget, bsbifunc_floatingbone, _ground, _melee, _playercoll, _random, _soundbank,
+_vibration, player_fov, soundschedule).
+Not moved: objcreate_setscript_anim and AIFilter_animobj_velocity (they exist to place a weak copy that is now
+inline: the moved unit emits nothing; same as the CStaticMesh/CSprite placing fragments); animintf, bsbifunc_attach,
+bsbifunc_collision (weak duplicates move_header can't pair), player_weapon_object_head and Soldier_object_ctor on
+CSoldierObject (dependencies), bsbifunc_mood (pool), bsbifunc_obstacle (function set), Soldier_object_draw (.text).
+no_compile mostly: their own CVector3/CMatrix/ISceneNode/IVolume/CPlayerObject views, members inside the opaque
+member objects (m_aiFilter in the doodad, m_headMaterial in the head, the jaw's mouth fields), anim_obj.cpp's view
+names (m_drawer/m_drawData unions).

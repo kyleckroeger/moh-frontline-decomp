@@ -209,85 +209,8 @@ public:
 };
 
 /* the owner: its light-volume getter (table slot +288) and the flag at +9392 */
-class CAnimObject {
-public:
-    virtual void v08();
-    virtual void v0c();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1c();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2c();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3c();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4c();
-    virtual void v50();
-    virtual void v54();
-    virtual void v58();
-    virtual void v5c();
-    virtual void v60();
-    virtual void v64();
-    virtual void v68();
-    virtual void v6c();
-    virtual void v70();
-    virtual void v74();
-    virtual void v78();
-    virtual void v7c();
-    virtual void v80();
-    virtual void v84();
-    virtual void v88();
-    virtual void v8c();
-    virtual void v90();
-    virtual void v94();
-    virtual void v98();
-    virtual void v9c();
-    virtual void va0();
-    virtual void va4();
-    virtual void va8();
-    virtual void vac();
-    virtual void vb0();
-    virtual void vb4();
-    virtual void vb8();
-    virtual void vbc();
-    virtual void vc0();
-    virtual void vc4();
-    virtual void vc8();
-    virtual void vcc();
-    virtual void vd0();
-    virtual void vd4();
-    virtual void vd8();
-    virtual void vdc();
-    virtual void ve0();
-    virtual void ve4();
-    virtual void ve8();
-    virtual void vec();
-    virtual void vf0();
-    virtual void vf4();
-    virtual void vf8();
-    virtual void vfc();
-    virtual void v100();
-    virtual void v104();
-    virtual void v108();
-    virtual void v10c();
-    virtual void v110();
-    virtual void v114();
-    virtual void v118();
-    virtual void v11c();
-    virtual CLightVolume* GetLightVolume();
+#include "game/CAnimObject.h"
 
-    void FinishAnimationState(long, bool);
-
-    unsigned char unknown0004[9388];
-    bool m_flag24b0;
-};
 
 class CAnimated {
 public:
@@ -414,7 +337,7 @@ bool CAnimated::ValidState(unsigned short state) {
 }
 
 long CAnimated::SetAnimationState(unsigned short state, float blend, unsigned short& transition, long animation, void* data) {
-    if (unknown0cc0 && !m_animObject->m_flag24b0 && g_AnimDB.GetStateCallbackID(state, m_animSet) == 3)
+    if (unknown0cc0 && !m_animObject->m_finishing && g_AnimDB.GetStateCallbackID(state, m_animSet) == 3)
         return 0xFFFF0000;
     int pending = AnimStTransPreCheck(m_stateMachine, &unknown0004, state);
     if (pending >= 0) {
@@ -460,7 +383,7 @@ void CAnimated::Draw(CDrawContext& context) {
     DMRenderSetClusterMatrices(&m_render, m_cluster.m_matrices);
     g_matStack->Push();
     g_matStack->Load(context.m_worldToView);
-    CLightVolume* volume = m_animObject->GetLightVolume();
+    CLightVolume* volume = (CLightVolume*)(m_animObject->GetLightVolume());
     if (!volume)
         volume = CLight::GetDefaultLightVolume();
     context.m_lightVolume = volume;
