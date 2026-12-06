@@ -114,6 +114,23 @@ public:
         }
     }
     void Constrain(const CVector3&, float); // a real function (Constrain__8CVector3FRC8CVector3f)
+    // View-only inlines (no symbol; ruling 11, 2026-12-06), each in the form and name of the unit that uses it.
+    void Zero() { x = y = z = 0.0f; }                                        // name inferred from player_transform
+    float Dot(float ax, float ay, float az) const { return x * ax + y * ay + z * az; } // name inferred from proxtrig_point
+    bool IsZero() const {                                                    // name inferred from particlesystem_emit
+        bool zero = (float)__fabs(LengthSq()) < 1e-6f;
+        return zero;
+    }
+    void Lerp(const CVector3& a, const CVector3& b, float t) {              // name inferred from animmot
+        float ax = a.x;
+        x = t * (b.x - ax) + ax;
+        float ay = a.y;
+        y = t * (b.y - ay) + ay;
+        float az = a.z;
+        z = t * (b.z - az) + az;
+    }
+    float& operator[](int i) { return (&x)[i]; }                            // inferred from box_pointdist, box_linedist
+    const float& operator[](int i) const { return (&x)[i]; }
 } __attribute__((aligned(8)));
 
 // Not in the original's weak copies; the form of every matched unit on this header that uses it.

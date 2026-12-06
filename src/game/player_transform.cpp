@@ -11,37 +11,11 @@
 // named by the mangled symbols; CPlayerObject, CDrawContext and the draw
 // object are inferred views (members at their offsets, names not original),
 // as is CVector3's chained zeroing helper.
-class CVector3 {
-public:
-    void Zero() { x = y = z = 0.0f; }
+#include "game/CVector3.h"
 
-    float x;
-    float y;
-    float z;
-    float w;
-} __attribute__((aligned(8)));
 
-class CMatrix {
-public:
-    CMatrix& operator=(const CMatrix&);
-    void Orthonormalize();
-    void RotateX(float);
-    void RotateY(float);
-    void RotateZ(float);
-    void Rotate(CVector3, float);
-    void Translate(CVector3);
-    void SetRight(CVector3);
-    void SetFront(CVector3);
-    void SetUp(CVector3);
-    void SetPos(CVector3);
-    void Multiply(const CMatrix&, const CMatrix&);
-    void Ident();
+#include "game/CMatrix.h"
 
-    CVector3 right;
-    CVector3 forward;
-    CVector3 up;
-    CVector3 position;
-};
 
 enum EClsnId {};
 

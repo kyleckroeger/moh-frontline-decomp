@@ -18,43 +18,13 @@
 // g_pTriggerObjects are named by the symbols; the virtual order follows the
 // other BSGO_Basic views (GetProximityData at +0x14); the proximity, leaf and
 // message layouts are inferred. The rest of the file is in other units.
-union CVector3Data {
-    double pair[2];
-    struct { float x, y, z, w; } c;
-};
+#include "game/CVector3.h"
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(float x, float y, float z) {
-        d.c.x = x;
-        d.c.y = y;
-        d.c.z = z;
-    }
-    CVector3(const CVector3& o) : d(o.d) {}
-    CVector3 operator=(const CVector3& o) {
-        d.pair[0] = o.d.pair[0];
-        d.pair[1] = o.d.pair[1];
-        return *this;
-    }
-    float Dot(float x, float y, float z) const { return d.c.x * x + d.c.y * y + d.c.z * z; }
 
-    CVector3Data d;
-} __attribute__((aligned(8)));
 
-class CMatrix {
-public:
-    CMatrix() {
-        if (!s_ClassInit)
-            InitClass();
-    }
-    static void InitClass();
-    void SetPos(CVector3);
-    CVector3 GetRow(int i) const { return *(const CVector3*)m[i]; }
 
-    float m[4][4];
-    static bool s_ClassInit;
-} __attribute__((aligned(16)));
+#include "game/CMatrix.h"
+
 
 #include "game/CQuaternion.h"
 
@@ -80,9 +50,9 @@ static inline void Dots(float& d0, float& d1, float& d2, const CVector3& r0, con
 static inline void ToLocal(const CMatrix& m, const CVector3& point, float& d0, float& d1, float& d2) {
     CVector3 pos;
     pos = m.GetRow(3);
-    float dy = point.d.c.y - pos.d.c.y;
-    float dx = point.d.c.x - pos.d.c.x;
-    float dz = point.d.c.z - pos.d.c.z;
+    float dy = point.y - pos.y;
+    float dx = point.x - pos.x;
+    float dz = point.z - pos.z;
     Dots(d0, d1, d2, m.GetRow(0), m.GetRow(1), m.GetRow(2), dx, dy, dz);
 }
 
@@ -98,9 +68,9 @@ bool IsPointInTrigger(const CVector3& point, const TriggerObject_struct* trigger
     float top;
     switch (core->shape) {
     case 0: {
-        dx = point.d.c.x - center.d.c.x;
-        dy = point.d.c.y - center.d.c.y;
-        dz = point.d.c.z - center.d.c.z;
+        dx = point.x - center.x;
+        dy = point.y - center.y;
+        dz = point.z - center.z;
         radius = core->size[0] / 16.0f;
         if (dx * dx + dy * dy + dz * dz > radius * radius)
             result = false;
@@ -110,10 +80,10 @@ bool IsPointInTrigger(const CVector3& point, const TriggerObject_struct* trigger
     }
     case 1: {
         radius = core->size[0] / 16.0f;
-        dy = point.d.c.y - center.d.c.y;
-        dx = point.d.c.x - center.d.c.x;
+        dy = point.y - center.y;
+        dx = point.x - center.x;
         bottom = core->size[2] / 16.0f;
-        dz = point.d.c.z - center.d.c.z;
+        dz = point.z - center.z;
         top = core->size[1] / 16.0f;
         if (dx * dx + dy * dy > radius * radius)
             result = false;

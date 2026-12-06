@@ -27,42 +27,10 @@
 // constructor by __construct_array) and the weak, empty AnimMotWeightFrame_t
 // constructor emitted after it.
 /* inferred: CVector3 is copied as two doubles (16 bytes, 8-aligned) */
-union CVector3Data {
-    double pair[2];
-    float v[4];
-};
+#include "game/CVector3.h"
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(const CVector3& other) { d = other.d; }
-    void operator-=(const CVector3& o) {
-        d.v[0] -= o.d.v[0];
-        d.v[1] -= o.d.v[1];
-        d.v[2] -= o.d.v[2];
-    }
-    void operator+=(const CVector3& o) {
-        d.v[0] += o.d.v[0];
-        d.v[1] += o.d.v[1];
-        d.v[2] += o.d.v[2];
-    }
-    // each component of a is read just before its own result is stored
-    void Lerp(const CVector3& a, const CVector3& b, float t) {
-        float x = a.d.v[0];
-        d.v[0] = t * (b.d.v[0] - x) + x;
-        float y = a.d.v[1];
-        d.v[1] = t * (b.d.v[1] - y) + y;
-        float z = a.d.v[2];
-        d.v[2] = t * (b.d.v[2] - z) + z;
-    }
-    void operator*=(float s) {
-        d.v[0] *= s;
-        d.v[1] *= s;
-        d.v[2] *= s;
-    }
 
-    CVector3Data d;
-} __attribute__((aligned(8)));
+
 
 class CVector2 {
 public:
@@ -177,9 +145,9 @@ extern "C" bool AnimMotCalcFloatingBone(void* object, AnimChannel_t* channels, A
     int i;
     AnimMotWeightFrame_t* frame;
     bool changed;
-    result.d.v[2] = 0.0f;
-    result.d.v[1] = 0.0f;
-    result.d.v[0] = 0.0f;
+    result.z = 0.0f;
+    result.y = 0.0f;
+    result.x = 0.0f;
     float total = 0.0f;
     changed = false;
     for (i = 0; i < list->m_count; i++) {
@@ -234,9 +202,9 @@ extern "C" bool AnimMotCalcAnimPos(void* object, AnimChannel_t* channels, AnimMo
     int i;
     AnimMotWeightFrame_t* frame;
     bool changed;
-    result.d.v[2] = 0.0f;
-    result.d.v[1] = 0.0f;
-    result.d.v[0] = 0.0f;
+    result.z = 0.0f;
+    result.y = 0.0f;
+    result.x = 0.0f;
     float total = 0.0f;
     changed = false;
     for (i = 0; i < list->m_count; i++) {
@@ -253,9 +221,9 @@ extern "C" bool AnimMotCalcAnimPos(void* object, AnimChannel_t* channels, AnimMo
         if (use != true)
             continue;
         if (channel->m_flags & 1) {
-            channel->m_pos.d.v[2] = 0.0f;
-            channel->m_pos.d.v[1] = 0.0f;
-            channel->m_pos.d.v[0] = 0.0f;
+            channel->m_pos.z = 0.0f;
+            channel->m_pos.y = 0.0f;
+            channel->m_pos.x = 0.0f;
             channel->m_flags &= ~1;
             channel->m_flags |= 2;
         }
@@ -267,32 +235,32 @@ extern "C" bool AnimMotCalcAnimPos(void* object, AnimChannel_t* channels, AnimMo
             if (!(channel->m_flags & 2)) {
                 pos.Lerp(other->m_pos, frame->m_pos, channel->m_lerp);
             } else {
-                pos.d.v[0] = channel->m_lerp * frame->m_pos.d.v[0];
-                pos.d.v[1] = channel->m_lerp * frame->m_pos.d.v[1];
-                pos.d.v[2] = channel->m_lerp * frame->m_pos.d.v[2];
+                pos.x = channel->m_lerp * frame->m_pos.x;
+                pos.y = channel->m_lerp * frame->m_pos.y;
+                pos.z = channel->m_lerp * frame->m_pos.z;
             }
             i++;
         } else {
             pos = frame->m_pos;
         }
         if (!(frame->m_flags & 4)) {
-            pos.d.v[0] = 0.0f;
-            pos.d.v[1] = 0.0f;
+            pos.x = 0.0f;
+            pos.y = 0.0f;
         }
         if (!(frame->m_flags & 8))
-            pos.d.v[2] = 0.0f;
+            pos.z = 0.0f;
         delta = pos;
         delta -= channel->m_pos;
         channel->m_pos += delta;
         delta *= channel->m_scale;
         CVector2 flat;
-        flat.x = delta.d.v[0];
-        flat.y = delta.d.v[1];
+        flat.x = delta.x;
+        flat.y = delta.y;
         flat.Rotate(flat, channel->m_angle);
         total += frame->m_weight;
         float t = frame->m_weight / total;
-        delta.d.v[0] = flat.x;
-        delta.d.v[1] = flat.y;
+        delta.x = flat.x;
+        delta.y = flat.y;
         result.Lerp(result, delta, t);
     }
     if (changed)

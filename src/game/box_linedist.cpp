@@ -24,24 +24,10 @@
 // inverse, the line layout (see line.cpp), the CVolBox members (see
 // box_setters.cpp) and the inline extent switch (no default, as in the
 // original's case functions) are inferred.
-union CVector3Data {
-    double pair[2];
-    float v[4];
-};
+#include "game/CVector3.h"
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(float x, float y, float z) {
-        d.v[0] = x;
-        d.v[1] = y;
-        d.v[2] = z;
-    }
-    float& operator[](int i) { return d.v[i]; }
-    const float& operator[](int i) const { return d.v[i]; }
 
-    CVector3Data d;
-} __attribute__((aligned(8)));
+
 
 class CMatrix {
 public:

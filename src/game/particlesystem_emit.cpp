@@ -23,48 +23,12 @@
 // __vt__23CPropertyParticleSystem, after 28 bytes of data as for CRenderBin;
 // earlier slots are placeholders named by offset); the vector's
 // doubleword-pair copy and its zero test are inferred inlines.
-union CVector3Pair;
 
-class CVector3 {
-public:
-    CVector3& operator=(const CVector3& other) {
-        *(CVector3Pair*)this = *(const CVector3Pair*)&other;
-        return *this;
-    }
-    float LengthSq() const { return x * x + y * y + z * z; }
-    bool IsZero() const {
-        bool zero = (float)__fabs(LengthSq()) < 1e-6f;
-        return zero;
-    }
-    void Set(float x_, float y_, float z_) {
-        x = x_;
-        y = y_;
-        z = z_;
-    }
+#include "game/CVector3.h"
 
-    float x;
-    float y;
-    float z;
-    float w;
-} __attribute__((aligned(8)));
 
-class CMatrix {
-public:
-    CMatrix() {
-        if (!s_ClassInit)
-            InitClass();
-    }
-    CMatrix& operator=(const CMatrix&);
-    void FastInverse(const CMatrix&);
-    void TransformVector(CVector3&, CVector3) const;
-    static void InitClass();
-    static bool s_ClassInit;
+#include "game/CMatrix.h"
 
-    CVector3 right;
-    CVector3 front;
-    CVector3 up;
-    CVector3 pos;
-} __attribute__((aligned(16)));
 
 #include "game/CColor.h"
 
@@ -97,10 +61,7 @@ struct ParticlePropertiesView {
 };
 
 // Inferred: two doubles, CVector3's copies move it as a doubleword pair.
-union CVector3Pair {
-    double pair[2];
-    float v[4];
-};
+
 
 class CParticleSystem {
     unsigned char unknown000[28];

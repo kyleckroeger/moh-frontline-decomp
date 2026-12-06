@@ -1,19 +1,8 @@
 unit	source	status	detail
 AIFilter_caifilterobject_dtor	scratch/try/AIFilter_caifilterobject_dtor/src/AIFilter_caifilterobject_dtor.cpp	lost	Unexpected compiler function set
 AIFilter_player	scratch/try/AIFilter_player/src/AIFilter_player.cpp	lost	Unexpected compiler dependencies
-AIFilter_player_update	scratch/try/AIFilter_player_update/src/AIFilter_player_update.cpp	kept	
 AIFilter_queries	scratch/try/AIFilter_queries/src/AIFilter_queries.cpp	lost	Unexpected compiler function set
-AIFilter_soldier_dtor	scratch/try/AIFilter_soldier_dtor/src/AIFilter_soldier_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIFilter_soldier_dtor.cpp # ----------------------------------------- #     235: m_user = ((ScriptObjectView*)m_script)->unknown0c;
+AIFilter_soldier_dtor	scratch/try/AIFilter_soldier_dtor/src/AIFilter_soldier_dtor.cpp	lost	Unexpected compiler dependencies
 AIFilter_soldier_movetarget	scratch/try/AIFilter_soldier_movetarget/src/AIFilter_soldier_movetarget.cpp	lost	Unexpected compiler function set
-AIFilter_soldier_update	scratch/try/AIFilter_soldier_update/src/AIFilter_soldier_update.cpp	kept	
 AIFilter_tank_dtor	scratch/try/AIFilter_tank_dtor/src/AIFilter_tank_dtor.cpp	lost	Unexpected compiler dependencies
-AIFilter_tank_update	scratch/try/AIFilter_tank_update/src/AIFilter_tank_update.cpp	kept	
-AIPlayerDoodad	scratch/try/AIPlayerDoodad/src/AIPlayerDoodad.cpp	kept	
-AISoldierDoodad	scratch/try/AISoldierDoodad/src/AISoldierDoodad.cpp	kept	
-AITankDoodad	scratch/try/AITankDoodad/src/AITankDoodad.cpp	kept	
-bsbifunc_choosetarget	scratch/try/bsbifunc_choosetarget/src/bsbifunc_choosetarget.cpp	kept	
-bsbifunc_corpse	scratch/try/bsbifunc_corpse/src/bsbifunc_corpse.cpp	kept	
-bsbifunc_makenoise	scratch/try/bsbifunc_makenoise/src/bsbifunc_makenoise.cpp	kept	
-bsbifunc_makenoise_bi	scratch/try/bsbifunc_makenoise_bi/src/bsbifunc_makenoise_bi.cpp	kept	
-bsbifunc_mmg	scratch/try/bsbifunc_mmg/src/bsbifunc_mmg.cpp	kept	
 bsbifunc_movewalk	scratch/try/bsbifunc_movewalk/src/bsbifunc_movewalk.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_movewalk.cpp # ------------------------------------- #     115: return ((ISceneNode*)object)->GetAIDoodad()->filter->m_aiObject;

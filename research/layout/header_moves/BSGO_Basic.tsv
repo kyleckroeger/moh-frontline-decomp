@@ -1,30 +1,16 @@
 unit	source	status	detail
 AIFilter_linechecks	scratch/try/AIFilter_linechecks/src/AIFilter_linechecks.cpp	lost	Stripped object is not one compiler object: @62
-AIObject_visionseek	scratch/try/AIObject_visionseek/src/AIObject_visionseek.cpp	lost	Stripped object is not one compiler object: @2520
-bsbifunc_aistatus	scratch/try/bsbifunc_aistatus/src/bsbifunc_aistatus.cpp	lost	Unexpected compiler function set
-bsbifunc_anim	scratch/try/bsbifunc_anim/src/bsbifunc_anim.cpp	lost	Unexpected compiler function set
-bsbifunc_death	scratch/try/bsbifunc_death/src/bsbifunc_death.cpp	lost	Unexpected compiler function set
+AIObject_visionseek	scratch/try/AIObject_visionseek/src/AIObject_visionseek.cpp	lost	Stripped object is not one compiler object: @2525
 bsbifunc_fog	scratch/try/bsbifunc_fog/src/bsbifunc_fog.cpp	lost	Unexpected compiler function set
-bsbifunc_getobjinfo	scratch/try/bsbifunc_getobjinfo/src/bsbifunc_getobjinfo.cpp	lost	Unexpected compiler function set
 bsbifunc_grenade	scratch/try/bsbifunc_grenade/src/bsbifunc_grenade.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_grenade.cpp # ------------------------------------ #      68: class ISceneNode {
-bsbifunc_hiermap	scratch/try/bsbifunc_hiermap/src/bsbifunc_hiermap.cpp	lost	Unexpected compiler function set
-bsbifunc_makenoise	scratch/try/bsbifunc_makenoise/src/bsbifunc_makenoise.cpp	lost	Unexpected compiler function set
-bsbifunc_makenoise_bi	scratch/try/bsbifunc_makenoise_bi/src/bsbifunc_makenoise_bi.cpp	lost	Unexpected compiler function set
-bsbifunc_movewalk	scratch/try/bsbifunc_movewalk/src/bsbifunc_movewalk.cpp	lost	Unexpected compiler function set
-bsbifunc_obstacle	scratch/try/bsbifunc_obstacle/src/bsbifunc_obstacle.cpp	lost	Unexpected compiler function set
-bsbifunc_random	scratch/try/bsbifunc_random/src/bsbifunc_random.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_random.cpp # ----------------------------------- #     123: **stack = g_pBSObject->user->GetScriptData();
-bsbifunc_setobjinfo	scratch/try/bsbifunc_setobjinfo/src/bsbifunc_setobjinfo.cpp	lost	Unexpected compiler function set
+bsbifunc_random	scratch/try/bsbifunc_random/src/bsbifunc_random.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_random.cpp # ----------------------------------- #     121: **stack = g_pBSObject->user->GetScriptData();
 objcreate_collvol	scratch/try/objcreate_collvol/src/objcreate_collvol.cpp	lost	Unexpected compiler function set
-objcreate_destroy	scratch/try/objcreate_destroy/src/objcreate_destroy.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\objcreate_destroy.cpp # ------------------------------------- #     270: Unlink(g_pGermanList);
+objcreate_destroy	scratch/try/objcreate_destroy/src/objcreate_destroy.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\objcreate_destroy.cpp # ------------------------------------- #     272: Unlink(g_pGermanList);
 objcreate_german	scratch/try/objcreate_german/src/objcreate_german.cpp	lost	Unexpected compiler function set
 objcreate_swap	scratch/try/objcreate_swap/src/objcreate_swap.cpp	lost	Unexpected compiler function set
 objcreate_thrown	scratch/try/objcreate_thrown/src/objcreate_thrown.cpp	lost	Unexpected compiler function set
 objcreate_volumes	scratch/try/objcreate_volumes/src/objcreate_volumes.cpp	lost	Weak duplicate is not one compiled weak function or data object: __vt__10BSGO_Basic
-player_bullet	scratch/try/player_bullet/src/player_bullet.cpp	lost	Unexpected compiler function set
 player_ctor	scratch/try/player_ctor/src/player_ctor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_ctor.cpp # ------------------------------- #     200: ResetFields();
-player_health	scratch/try/player_health/src/player_health.cpp	lost	Unexpected compiler function set
-player_respawn	scratch/try/player_respawn/src/player_respawn.cpp	lost	Unexpected compiler function set
-player_weapon	scratch/try/player_weapon/src/player_weapon.cpp	lost	Unexpected compiler function set
 thrown_obj	scratch/try/thrown_obj/src/thrown_obj.cpp	lost	Unexpected compiler function set
 thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	lost	Stripped object is not one compiler object: @1495
 weapon	scratch/try/weapon/src/weapon.cpp	lost	Unexpected compiler function set

@@ -110,7 +110,7 @@ public:
     void PlayAnimation(int, int, int, EBSEventEnum);
     void StopMotionPlayback();
 
-    int data24;
+    CStaticObject* m_link;                  // +0x24 a factory's free-list link (weaponfactory chains CWeapons through it)
     CStaticObject* m_prev;                  // the scene's static list
     CStaticObject* m_next;
     CStaticMesh* m_mesh;

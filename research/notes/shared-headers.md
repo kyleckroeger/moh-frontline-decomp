@@ -1177,3 +1177,13 @@ CWeapon.h gains two view-only inlines (no symbol), commented "name inferred from
 m_type; player_weapon_drawenabled) and `ClearReloading()` (clears the reloading bit; bsbifunc_reload).
 bsbifunc_reload moved (CWeapon 24 -> 23). player_weapon_drawenabled still fails: it also needs CanAddAmo (a
 view-only accessor whose body reads members through its own CStaticObject view).
+- Ruling 11 applied to CVector3.h too (view-only inlines, each commented with the unit it is inferred from): Zero
+  (player_transform), Dot(float, float, float) (proxtrig_point), IsZero (particlesystem_emit), Lerp (animmot),
+  operator[] (box_pointdist, box_linedist). **6 moved** onto CVector3.h; then player_transform, particlesystem_emit,
+  proxtrig_point onto CMatrix.h. Tried and left out (their units still lose): Add/Sub(float, float, float)
+  (impact_dtor: a user default constructor alone breaks Visit, see cvector3-header-variants.md), LengthSq2
+  (cdbgeom). box_pointdist/_linedist lose on CMatrix.h (dependencies); player_transform stops on CPlayerObject.h at
+  its IVolume view's slot name (unknown010).
+- CStaticObject.h: +0x24 `int data24` becomes `CStaticObject* m_link` (coordinator decision (a) from hB's report:
+  weaponfactory chains its CWeapon pool through it, an int holding a pointer is a PC truncation hazard); no unit on
+  the header named it; weaponfactory casts at its use when it moves onto CWeapon.h (hB).

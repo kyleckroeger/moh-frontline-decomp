@@ -1,36 +1,36 @@
 unit	source	status	detail
 Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\msl_sqrtf.h #    From: ..\src\Soldier_object_attach.cpp # -----------------------------------------
-Tank_object	scratch/try/Tank_object/src/Tank_object.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Tank_object.cpp # ------------------------------- #     344: m_flag1E0 = 1;
+Tank_object	scratch/try/Tank_object/src/Tank_object.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Tank_object.cpp # ------------------------------- #     264: m_flag1E0 = 1;
 attachobject	scratch/try/attachobject/src/attachobject.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\attachobject.cpp # -------------------------------- #     130: tm = m_tm;
 bsbifunc_asweapon	scratch/try/bsbifunc_asweapon/src/bsbifunc_asweapon.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_asweapon.cpp # ------------------------------------- #     167: BSGO_Basic* user = object->GetScriptObject()->user;
-bsbifunc_distance	scratch/try/bsbifunc_distance/src/bsbifunc_distance.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_distance.cpp # ------------------------------------- #     142: return ((ISceneNode*)object)->GetAIDoodad()->filter->m_aiObject;
-bsbifunc_dump	scratch/try/bsbifunc_dump/src/bsbifunc_dump.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_dump.cpp # --------------------------------- #      48: class CVector3 {
+bsbifunc_distance	scratch/try/bsbifunc_distance/src/bsbifunc_distance.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_distance.cpp # ------------------------------------- #     134: return ((ISceneNode*)object)->GetAIDoodad()->filter->m_aiObject;
+bsbifunc_dump	scratch/try/bsbifunc_dump/src/bsbifunc_dump.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_dump.cpp # --------------------------------- #      49: class CVector3 {
 bsbifunc_hierfire	scratch/try/bsbifunc_hierfire/src/bsbifunc_hierfire.cpp	lost	Weak duplicate is not one compiled weak function or data object: GetForward__10ISceneNodeCFR8CVector3
 bsbifunc_mmg	scratch/try/bsbifunc_mmg/src/bsbifunc_mmg.cpp	lost	Unexpected compiler function set
-bsbifunc_mpprompt	scratch/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_mpprompt.cpp # ------------------------------------- #      88: class CVector3 {
+bsbifunc_mpprompt	scratch/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_mpprompt.cpp # ------------------------------------- #      89: class CVector3 {
 bsbifunc_particle	scratch/try/bsbifunc_particle/src/bsbifunc_particle.cpp	lost	Stripped object is not one compiler object: @118
 hearingvolume	scratch/try/hearingvolume/src/hearingvolume.cpp	lost	Stripped object is not one compiler object: @340
-hierobject	scratch/try/hierobject/src/hierobject.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CMatrix.h #    From: ..\src\hierobject.cpp # ------------------------------
-objcreate_dump	scratch/try/objcreate_dump/src/objcreate_dump.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\objcreate_dump.cpp # ---------------------------------- #      98: if (object->GetLocalBoundingVolume(3))
+hierobject	scratch/try/hierobject/src/hierobject.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\hierobject.cpp # ------------------------------ #     449: } else if (m_scriptMove || m_scriptTurn || m_flag10) {
+objcreate_dump	scratch/try/objcreate_dump/src/objcreate_dump.cpp	lost	Unexpected compiler function set
 objcreate_setscript_static	scratch/try/objcreate_setscript_static/src/objcreate_setscript_static.cpp	lost	'.text'
 objcreate_swap	scratch/try/objcreate_swap/src/objcreate_swap.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CStaticObject.h #    From: ..\src\objcreate_swap.cpp # ----------------------------------
-objcreate_thrown	scratch/try/objcreate_thrown/src/objcreate_thrown.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\objcreate_thrown.cpp # ------------------------------------ #     126: thrown->SetCollisionId(18);
-player_mmg	scratch/try/player_mmg/src/player_mmg.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_mmg.cpp # ------------------------------ #     298: MeshDataView* data = sub->m_mesh->m_data;
+objcreate_thrown	scratch/try/objcreate_thrown/src/objcreate_thrown.cpp	lost	Unexpected compiler function set
+player_mmg	scratch/try/player_mmg/src/player_mmg.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_mmg.cpp # ------------------------------ #     293: MeshDataView* data = sub->m_mesh->m_data;
 scene_now	scratch/try/scene_now/src/scene_now.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\scene_now.cpp # ----------------------------- #      97: ISceneNode* prev = node->m_prev;
 scene_visit	scratch/try/scene_visit/src/scene_visit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\scene_visit.cpp # ------------------------------- #     244: for (ISceneNode* node = m_firstNode; node; node = node->m_link8) {
-soundschedule	scratch/try/soundschedule/src/soundschedule.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\soundschedule.cpp # --------------------------------- #     192: float length = object->GetSpeed();
+soundschedule	scratch/try/soundschedule/src/soundschedule.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\soundschedule.cpp # --------------------------------- #     189: float length = object->GetSpeed();
 static_obj_anim	scratch/try/static_obj_anim/src/static_obj_anim.cpp	lost	Unexpected compiler function set
-static_obj_attempt	scratch/try/static_obj_attempt/src/static_obj_attempt.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\static_obj_attempt.cpp # -------------------------------------- #     236: m_worldVolume->Update(m_localVolume, m_matrix);
+static_obj_attempt	scratch/try/static_obj_attempt/src/static_obj_attempt.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\static_obj_attempt.cpp # -------------------------------------- #     237: m_worldVolume->Update(m_localVolume, m_matrix);
 static_obj_bounds	scratch/try/static_obj_bounds/src/static_obj_bounds.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\static_obj_bounds.cpp # ------------------------------------- #      61: if (unknown58() == -1)
 static_obj_collisionid	scratch/try/static_obj_collisionid/src/static_obj_collisionid.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\static_obj_collisionid.cpp # ------------------------------------------ #      14: int CStaticObject::IsVisible(CDrawContext&) const {
-static_obj_commit	scratch/try/static_obj_commit/src/static_obj_commit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\static_obj_commit.cpp # ------------------------------------- #     290: m_velocityZ = 0.0f;
+static_obj_commit	scratch/try/static_obj_commit/src/static_obj_commit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\static_obj_commit.cpp # ------------------------------------- #     291: m_velocityZ = 0.0f;
 static_obj_dtor	scratch/try/static_obj_dtor/src/static_obj_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\static_obj_dtor.cpp # ----------------------------------- #      56: : data24(0), data28(0), data2c(0), m_mesh(mesh), data118(0), flag1e0_7(1), flag1e0_3(flag != 0),
 static_obj_pathbegin	scratch/try/static_obj_pathbegin/src/static_obj_pathbegin.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\static_obj_pathbegin.cpp # ---------------------------------------- #     170: ((const ISceneNodeView*)((const ISceneNodeView*)(node = collision.GetOther(this)))))))))))));
 static_obj_rows	scratch/try/static_obj_rows/src/static_obj_rows.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\static_obj_rows.cpp # ----------------------------------- #      23: v = UpRow();
 static_obj_scale	scratch/try/static_obj_scale/src/static_obj_scale.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\static_obj_scale.cpp # ------------------------------------ #      82: m_pathLeader = g_scene.GetPlayer(0);
 static_obj_setlight	scratch/try/static_obj_setlight/src/static_obj_setlight.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\static_obj_setlight.cpp # --------------------------------------- #     319: } else if ((thrown->m_type != 3 && thrown->m_type != 4) || GetOwnerNode()) {
 static_obj_setpos	scratch/try/static_obj_setpos/src/static_obj_setpos.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CMatrix.h #    From: ..\src\static_obj_setpos.cpp # -------------------------------------
-static_obj_type	scratch/try/static_obj_type/src/static_obj_type.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CMatrix.h #    From: ..\src\static_obj_type.cpp # -----------------------------------
+static_obj_type	scratch/try/static_obj_type/src/static_obj_type.cpp	lost	Linked source functions differ from original
 staticobjfactory	scratch/try/staticobjfactory/src/staticobjfactory.cpp	lost	Stripped object is not one compiler object: @479
 thrown_obj	scratch/try/thrown_obj/src/thrown_obj.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CStaticObject.h #    From: ..\src\thrown_obj.cpp # ------------------------------
-weapon	scratch/try/weapon/src/weapon.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\weapon.cpp # --------------------------
+weapon	scratch/try/weapon/src/weapon.cpp	lost	Stripped object is not one compiler object: @289

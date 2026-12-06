@@ -11,18 +11,10 @@
 // matrix's 16-byte alignment, its inline constructor (class set-up and
 // identity) and inline inverse are inferred, as are the CVolBox members (see
 // box_setters.cpp). The '- -extent' form keeps the original's operand order.
-union CVector3Data {
-    double pair[2];
-    float v[4];
-};
+#include "game/CVector3.h"
 
-class CVector3 {
-public:
-    float& operator[](int i) { return d.v[i]; }
-    const float& operator[](int i) const { return d.v[i]; }
 
-    CVector3Data d;
-} __attribute__((aligned(8)));
+
 
 class CMatrix {
 public:
