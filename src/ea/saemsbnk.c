@@ -67,18 +67,13 @@ struct AEMSPLAYERTABLEVIEW {
     short count;
 };
 
-struct AEMSPLAYERBANKVIEW {
-    unsigned char unknown00[2];
-    unsigned char version;
-    unsigned char unknown03[45];
-    GAME_PTR32(int) bank;
-};
+#include "game/AEMSModuleBank.h"
 
 struct AEMSPLAYERDEFVIEW {
     unsigned char unknown00[8];
     GAME_PTR32(AEMSPLAYEROUTPUTSVIEW) outputs;
     GAME_PTR32(AEMSPLAYERTABLEVIEW) table;
-    GAME_PTR32(AEMSPLAYERBANKVIEW) bank;
+    GAME_PTR32(MODULEBANK) bank;
 };
 
 struct SNDVOICEVIEW {
@@ -169,7 +164,7 @@ void SNDAEMSI_updateplayerbank(AEMSCOMPDYNAMICPLAYER* player) {
                     player->dry = AEMS_CLAMP(player->in[10], 0, 32767);
                     opts.dry = player->dry >> 8;
                 }
-                player->handle = SNDBANK_play(*def->bank->bank, player->sound & 0x3FFF, &opts);
+                player->handle = SNDBANK_play(def->bank->info->soundBank, player->sound & 0x3FFF, &opts);
                 if (player->handle >= 0) {
                     player->out = 1;
                     player->unknown14 = 0x7FFFFFFF;

@@ -84,43 +84,7 @@ struct UISControlInfo_t {
     float value58;
 };
 
-struct UISEventEntry_t {
-    unsigned short flags;
-    unsigned short id;
-    GAME_PTR32(unsigned char) pc;
-};
-
-struct UISMapAction_t {
-    unsigned short type;
-    unsigned long control;
-};
-
-struct UISMap_t {
-    GAME_PTR32(unsigned long) condition;
-    unsigned long count;
-    GAME_PTR32(UISMapAction_t) actions;
-};
-
-/* a screen's control: its maps (the sibling search's view) and its events */
-struct UISControl_t {
-    GAME_PTR32(UISControlInfo_t) control;
-    unsigned long count;
-    GAME_PTR32(GAME_PTR32(UISMap_t)) maps;
-    unsigned long eventCount;
-    GAME_PTR32(UISEventEntry_t) events;
-};
-typedef UISControl_t UISControlEntry_t;
-
-struct UISScrData_t {
-    unsigned long controlCount;
-    GAME_PTR32(UISControl_t) controls;
-};
-
-/* the sibling search's view of the same list */
-struct UISControlList_t {
-    unsigned long count;
-    GAME_PTR32(UISControlEntry_t) entries;
-};
+#include "game/UISScrData.h"
 
 struct UISScreen_t {
     unsigned short group;
@@ -404,7 +368,7 @@ static inline unsigned char RefersTo(UISControlEntry_t* entries, UISControlEntry
         if (*map->condition != 0) {
             for (unsigned long j = 0; j < map->count; j++) {
                 UISMapAction_t* action = &map->actions[j];
-                if (action->type == 0xffff && entries[action->control].control == control)
+                if (action->type == 0xffff && entries[action->data].control == control)
                     return 1;
             }
         }
@@ -418,8 +382,8 @@ static inline UISControlInfo_t* FindEnabled(UISControlEntry_t* entries, UISContr
         if (*map->condition != 0) {
             for (unsigned long j = 0; j < map->count; j++) {
                 UISMapAction_t* action = &map->actions[j];
-                if (action->type == 0xffff && entries[action->control].control->enable == 1)
-                    return entries[action->control].control;
+                if (action->type == 0xffff && entries[action->data].control->enable == 1)
+                    return entries[action->data].control;
             }
         }
     }
@@ -486,7 +450,7 @@ void UISMoveScreenDrawPosition(UISInfo_t* info, unsigned short group, unsigned s
 
 static void _ParseHints(UISInfo_t* info, UISScreen_t* screen, UISStackInfo_t* stack, unsigned long index,
                         unsigned long hint, unsigned long value, UISParam_t* params) {
-    UISControl_t* control = &screen->data->controls[index];
+    UISControl_t* control = &screen->data->entries[index];
     for (unsigned long i = 0; i < control->eventCount; i++) {
         UISEventEntry_t* entry = &control->events[i];
         if (entry->id == 0xffff)

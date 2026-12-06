@@ -19,10 +19,10 @@ Ranked by units.
 | --- | --- | --- | --- | --- | --- | --- |
 | level contents (levelfile.lfc) | toilet.cpp TLT_LoadLevelContentsFile | header, entry (LevelFileContentsStruct_), pair; per-type records (all read types shared, dB3) | 25 / 25 | **game/LevelFileContents.h (done)** | header.entries, entry.data, pair value of types 0/4 (names); record views' name fields | LE, swapped |
 | static mesh | staticmesh_init.cpp, staticmesh.cpp | StaticMesh, mesh nodes | 28 / 5 | **game/StaticMeshFile.h (done; material image CMSHMatBinRecord in CMSHMatBin.h, ruling 8)** | 17 offsetPtr fields (staticmesh_init) | BE, raw |
-| UIStudio screens | IStudioFuncs.cpp, UIStudio.c | screen data, controls, maps, events, objects | 20 / 3 | no; **GAME_PTR32 in place (done)** | 17 in UIStudio.c (PatchScrData) | BE, raw |
-| AEMS sound banks | sound.cpp, saems*.c, snddrv.c | system, bank (MODULEBANK), module and component records | 19 / 5 | no; **GAME_PTR32 in place (done)** | 21 relocations in saems.c | BE, raw (EA) |
+| UIStudio screens | IStudioFuncs.cpp, UIStudio.c | screen data, controls, maps, events, objects | 20 / 3 | **game/UISScrData.h (done, dB3)**; GAME_PTR32 in place | 17 in UIStudio.c (PatchScrData) | BE, raw |
+| AEMS sound banks | sound.cpp, saems*.c, snddrv.c | system, bank (MODULEBANK), module and component records | 19 / 5 | **game/AEMSModuleBank.h (MODULEBANK, dB3)**; GAME_PTR32 in place (done) | 21 relocations in saems.c | BE, raw (EA) |
 | weapon parameters | weaponfactory.cpp | weapon property records | 18 / 14 | **game/WeaponProperties.h (done)** | +0x28 mesh, +0x40 sprite (run-time pointers the game writes) | LE, swapped (27 ChangeEndian) |
-| shape files (decal, skybox, particles) | texture_load.cpp, decal, skybox | ShapeFile | 17 / 4 | **game/ShapeFile.h (3 of 4 views)** | first shape at +0x14, added on use | BE, raw |
+| shape files (decal, skybox, particles) | texture_load.cpp, decal, skybox | ShapeFile | 17 / 4 | **game/ShapeFile.h (done; texture image CTextureRecord, ruling 8)** | first shape at +0x14, added on use | BE, raw |
 | collision database (CDB) | compartment_sharedsize.cpp, cdbobject_init.cpp, cdbobject_offsetptr.cpp | CDB, groups, leaves, branches, tris | 11 / 11 | **game/CDBFile.h (done)** | 12+7 offsetPtr | BE, raw |
 | fonts (.gfn) | font.cpp (CFont), MakeFont | FONT, FONTCHAR | 10 / 4 | **game/FontFile.h (done)** | shape offset (+0x1c, added on use); CFont slot +0x70 | BE, raw |
 | skeleton | skeleton.cpp CharRelocateSkeleton | CharSkel_t, joints, hierarchy | 9 / 4 | **game/CharSkel.h (done)** | joint, hierarchy, bone pointers | LE, swapped |
@@ -376,6 +376,15 @@ table as `char*`).
   header (include/game/UISScreen.h) would merge the three files' views: UIStudio's
   `UISMapAction_t` {type, state, data} and UISUtils' {type, control} agree on the layout.
 
+- Shared header, 2026-12-06 [port dB3]: `include/game/UISScrData.h` holds the screen-data records
+  as UIStudio.c declared them (UISEventEntry_t, the pre-relocation views, UISMapAction_t,
+  UISMap_t, UISControl_t/UISControlEntry_t, UISScrData_t, UISControlList_t; the two before/after
+  unions stay anonymous: three includers). UISUtils.c dropped its copies (its action's `control`
+  is the loader's `data`; the relocated control table is `entries`), UISStack.c its UISScrData_t
+  (`count`/`table` are `mapCount`/`maps`, the 12-byte map records addressed as before through
+  `(char*)(UISMapView*)maps + n * 12`). All three VERIFIED; PC errors 0 -> 0. The runtime records
+  (UISScreen_t, UISControlInfo_t, UISParam_t, UISInfo_t ...) still differ per file (item 1 work).
+
 ### AEMS system and module banks (EA), 2026-12-06 [port dA2]
 
 Converted in place, no shared header yet: the five EA files each keep their own views
@@ -404,6 +413,19 @@ component definitions, each definition's input links and its kind-specific data 
   platform code the port replaces, not this file format); the runtime structs
   (AEMSCOMPDYNAMIC, MODULEINSTANCE, SNDAEMSVIEW).
 
+- Shared header, 2026-12-06 [port dB3]: `include/game/AEMSModuleBank.h` holds MODULEBANK (the two
+  views merged: saems.c's version/moduleCount/modules/id/globalLinkCount/globalLinks/info/extra
+  and saemsamb/saemsmbf's size, patchOffset, moduleSize, midiOffset, soundBankSize; no offset
+  disagreed), AEMSBANKINFOVIEW (saems.c's four fields; the installers read the first two) and
+  AEMSGLOBALLINKVIEW. saems, saemsamb, saemsmbf dropped their copies; saemsbnk's
+  AEMSPLAYERBANKVIEW was the bank too (`version`, and +0x30 read as `int*`: the info record's
+  `soundBank`), so a player definition's `bank` is `GAME_PTR32(MODULEBANK)`. All four VERIFIED.
+  PC errors 5/0/0/0 -> 5/1/1/1: the installers and saemsbnk now see `extra`'s `GAME_PTR32(void)`
+  (question 8; gone with the port's `Ptr32<void>` specialisation, as for BPDFile.h). Left:
+  saemsstr's AEMSPLAYERBANKVIEW reads the same +0x30 info record as a stream file record (+8
+  file, +0xc base, where saems.c's has name and user) and +0x34 as its stream table: a per-kind
+  union of the info record (decision (g)) or its own view; kept.
+
 ### Shape files (ShapeFile header), 2026-12-06 [port dA2]
 
 `include/game/ShapeFile.h`: the header as the readers see it ("SHPG" tag, the first shape's
@@ -411,6 +433,11 @@ offset at +0x14, an `int` added on use). texture_load, compartment_init (`m_shap
 `shapeOffset`) and staticmesh_init moved; VERIFIED, PC errors unchanged. particlesystem_link keeps
 its view: it has a CTexture image at +0x20 (question 7). The shapes themselves (Shape, the
 texture headers inside) are not converted.
+- 2026-12-06 [port dB3] (ruling 8, Q7): ShapeFile.h declares the +0x20 image as the plain
+  `CTextureRecord texture` (CTexturePack.h); particlesystem_link moved, loading it through
+  `reinterpret_cast<CTexture&>` (the CVolBoxRecord precedent). All four ShapeFile.h users
+  VERIFIED; PC errors unchanged (particlesystem_link 0). Port hand-off: a particle shape
+  file's texture record is converted to a native CTexture at load, like the texture pack's.
 
 ### Fonts (FONT, FONTCHAR), 2026-12-06 [port dA2]
 

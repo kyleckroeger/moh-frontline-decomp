@@ -10,11 +10,7 @@
 #include <string.h>
 #include "game/GamePtr32.h"
 
-struct UISScrData_t {
-    char field0[8];
-    unsigned long count;
-    GAME_PTR32(char) table;
-};
+#include "game/UISScrData.h"
 
 struct UISString_t {
     long field0;
@@ -882,8 +878,8 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
         case 111:
             {
                 unsigned long n = sp[-1].u;
-                if (n < screen->data->count)
-                    sp[-1].p = screen->data->table + n * 12;
+                if (n < screen->data->mapCount)
+                    sp[-1].p = (char*)(UISMapView*)screen->data->maps + n * 12;
                 else
                     sp[-1].i = 0;
             }

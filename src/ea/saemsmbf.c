@@ -12,22 +12,7 @@
    are inferred. */
 #include "game/GamePtr32.h"
 
-struct AEMSBANKINFOVIEW {
-    int soundBank;
-    int soundBank2;
-};
-
-struct MODULEBANK {
-    unsigned char unknown00[4];
-    int size;
-    unsigned char unknown08[20];
-    unsigned int patchOffset;
-    int moduleSize;
-    unsigned int midiOffset;
-    int soundBankSize;
-    unsigned char unknown2c[4];
-    GAME_PTR32(AEMSBANKINFOVIEW) info;
-};
+#include "game/AEMSModuleBank.h"
 
 struct SNDAEMSVIEW {
     unsigned char unknown00[12];

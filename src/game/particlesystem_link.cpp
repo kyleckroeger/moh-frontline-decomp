@@ -34,11 +34,7 @@ class CDmaPacket;
 #include "game/CTexture.h"
 
 
-/* Inferred: the shape file's texture at +32. */
-struct ShapeFile {
-    unsigned char unknown00[32];
-    CTexture m_texture;
-};
+#include "game/ShapeFile.h"
 
 class CRenderBin;
 
@@ -158,7 +154,7 @@ void CPropertyParticleSystem::Link(CDmaTag*, CDmaPacket& packet) {
     if (m_prev && m_shape == ((CPropertyParticleSystem*)m_prev)->m_shape)
         load = false;
     if (load)
-        m_shape->m_texture.Load(packet, 0);
+        reinterpret_cast<CTexture&>(m_shape->texture).Load(packet, 0);
     RenderSystem(packet);
 }
 

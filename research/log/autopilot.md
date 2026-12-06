@@ -3050,3 +3050,4 @@ Caveats told to the user: 100% may be unreachable (declined forms, unreproducibl
 - 2026-12-06 [port hB2] SClsnContact surface readers (decal_reset, thrown_obj, impact_dtor) moved with Q5 casts.
 - 2026-12-06 [port hA5] shared headers: player_transform onto CPlayerObject.h (IVolume::TransformedCopy for its placeholder slot). Image identical.
 - 2026-12-06 [port dB3] MOH_mechanicGun_Struct (player_mmg), objcreate_thrown via MOH_mechanic_Struct; lfc file/sound/decal records + shadow fields, 9 units; no lfc views left; image identical
+- 2026-12-06 [port dB3] ShapeFile.h texture record (particlesystem_link), UISScrData.h (3 units), AEMSModuleBank.h (4 units); image identical

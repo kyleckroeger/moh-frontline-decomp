@@ -91,36 +91,7 @@ struct AEMSMODULERECVIEW {
     GAME_PTR32(AEMSMODULELISTVIEW) list;
 };
 
-/* inferred: a loaded bank's name and user value */
-struct AEMSBANKINFOVIEW {
-    int soundBank;
-    int soundBank2;
-    char* name;
-    int user;
-};
-
-/* inferred: a global link (cleared, then an offset made a pointer) */
-struct AEMSGLOBALLINKVIEW {
-    int value;
-    unsigned char unknown04[4];
-    int target;
-};
-
-/* MODULEBANK is named by the mangled symbols; its members are inferred */
-struct MODULEBANK {
-    unsigned char unknown00[2];
-    unsigned char version;
-    unsigned char unknown03[9];
-    int moduleCount;
-    GAME_PTR32(char) modules;
-    unsigned short id;
-    unsigned char unknown16[2];
-    short globalLinkCount;
-    unsigned char unknown1a[18];
-    GAME_PTR32(AEMSGLOBALLINKVIEW) globalLinks;
-    GAME_PTR32(AEMSBANKINFOVIEW) info;
-    GAME_PTR32(void) extra;
-};
+#include "game/AEMSModuleBank.h"
 
 /* inferred: a reference list (offset, then count) */
 struct AEMSREFLISTVIEW {
