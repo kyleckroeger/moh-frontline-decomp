@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 991,
- "function_bytes_by_status": {"consistent": 55400, "differs": 4532, "exact": 1220, "verified": 1344404},
+ "function_bytes_by_status": {"consistent": 59932, "exact": 1220, "verified": 1344404},
  "data_bytes_owned": 1839645,
  "data_bytes_total": 1976252,
  "functions": [
@@ -1537,7 +1537,7 @@
  [2147996728, 568, "Link__22CParticleSystemManagerFP7CDmaTagR10CDmaPacket", "verified", "src/game/particlesystem_link.cpp"],
  [2147997296, 140, "Link__23CPropertyParticleSystemFP7CDmaTagR10CDmaPacket", "verified", "src/game/particlesystem_link.cpp"],
  [2147997436, 8, "Render__23CPropertyParticleSystemFR10CDmaPacketPv", "verified", "src/game/particlesystem_link.cpp"],
- [2147997444, 4532, "RenderSystem__15CParticleSystemFR10CDmaPacket", "differs", "research/drafts/particlesystem_render.cpp"],
+ [2147997444, 4532, "RenderSystem__15CParticleSystemFR10CDmaPacket", "consistent", "research/drafts/particlesystem_render.cpp"],
  [2148001976, 24, "HasRotation__15CParticleSystemCFv", "verified", "src/game/particlesystem_rotation.cpp"],
  [2148002000, 436, "BeginUpdate__22CParticleSystemManagerFf", "verified", "src/game/particlesystem_beginupdate.cpp"],
  [2148002436, 24, "IsActive__15CParticleSystemCFv", "verified", "src/game/particlesystem_active.cpp"],

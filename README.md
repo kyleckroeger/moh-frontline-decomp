@@ -14,7 +14,7 @@ The project reports two figures. **Exact** is the verified progress figure: nono
 | Measure | Code bytes | Share | What it means |
 | --- | ---: | ---: | --- |
 | **Exact** | 1,353,248 | **95.66%** | Built from source and byte-identical to the original in the complete-image comparison: 4,966 functions in 991 units. |
-| **Linked** | 1,414,400 | **99.99%** | The exact code plus 195,128 bytes (13.79%) of partial source in 170 functions. It links into a non-matching build; that build plays scripted input routes in Dolphin, with 43 of the 50 drafts proven in play (`docs/Dolphin.md`). Linked doesn't mean correct. |
+| **Linked** | 1,414,400 | **99.99%** | The exact code plus 195,128 bytes (13.79%) of partial source in 170 functions. It links into a non-matching build; that build plays scripted input routes in Dolphin, with 31 of the 43 drafts proven in play (`docs/Dolphin.md`). Linked doesn't mean correct. |
 
 Both are shares of the 1,414,572 code bytes in `.init` and `.text`. Only exact bytes count as verified progress.
 

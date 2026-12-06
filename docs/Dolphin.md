@@ -635,6 +635,19 @@ card folder before each run, because a save left by one run changes the next.
   On 11-16 `PATHI_eventstart` (its node view renamed `PATHFINDNODE` after that proof, code
   unchanged) was proven again on `route_1_2` (4,351 lines identical, 67 drafts entered); every
   one of the 91 marks matches its draft file.
+- **Route coverage (rA, 2026-12-05).** 27 levels are on the disc: 19 single-player (missions
+  1-6) and 8 multiplayer (7_1..7_8). Images now also link `research/probes/arena_probe.cpp`.
+  `research/tools/stale_marks.py` lists the drafts whose mark is missing or names an older file
+  (the matching runs since 11-24 changed 20 drafts without re-proving them).
+  - Re-proof on `m1_opening`: identical to its control (`--no-hash --ignore-frames 1530`) for
+    1,464 trace lines, boot to update 21,930. 11 drafts marked again under `m1_opening`, the
+    route that first proved them: `BSFileReadClass`, `DMClusterSkelTraverseHeirarchy`,
+    `DMMorphBlendDisplayLists`, `CreateDestructable`, `random`, `iSNDrandom`,
+    `_unpack_skel_frame`, `_AnimTranDoTransition`, `GetClosestWaypointByType`,
+    `PROFILE_UPDATE`, `GetExtents`. 31 of the 43 drafts are proven.
+  - New level routes (as `route_4_2.txt`: the shell presses, a level probe, `level_play.txt`;
+    240 s runs): `route_1_4` identical to its control including every frame hash, 2,542 lines
+    to update 38,190.
 
 ### Capturing a draft's graphics commands
 
