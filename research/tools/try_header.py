@@ -324,7 +324,7 @@ def _result_types(out, view, cls):
     done = set()
     for r, n in re.findall(r"^\s*virtual\s+(?:const\s+)?(\w+)\s*\*\s*(\w+)\s*\(", view, re.M):
         want = real.get(n)
-        if not want or want == r or r in done or r in ("void", "char", "int"):
+        if not want or want == r or r in done or r in ("void", "char", "int") or want in ("void", "char", "int"):
             continue
         if not re.search(r"^\s*(?:class|struct)\s+" + r + r"\b", out, re.M):
             continue
@@ -438,13 +438,13 @@ def _derived_pads(out, view, cls, size, base=None):
     return "".join(res)
 
 
-def _member_view(out, view, cls, header_size, base_size=None):
+def _member_view(out, view, cls, header_size, base_size=None, vptr_first=True):
     """Data members renamed to the header's by offset (accesses through . and ->, bare names in the
     class's out-of-line members); a member typed as a pointer to the file's own view type, where the
     header has a real class, makes that view type take the real name (as _result_types); classes
     derived from the view lose the padding that the header's members now cover."""
     derived = re.match(r"(?:class|struct)\s+\w+\s*:", view)
-    lay = _view_layout(view, base_size if derived and base_size else None)
+    lay = _view_layout(view, base_size if derived and base_size else None if vptr_first else 0)
     if lay is None:
         return out
     header = (HEADER_DIR / f"game/{cls}.h").read_text()
@@ -452,7 +452,7 @@ def _member_view(out, view, cls, header_size, base_size=None):
     hview = hview[:block_end(hview, hview.index("{")) + 1]
     hview = re.sub(r"^#else\b.*?^#endif[^\n]*\n", "", hview, flags=re.M | re.S)  # the first branch counts
     hview = re.sub(r"^#.*\n", "", hview, flags=re.M)
-    hl = _view_layout(hview, base_size)
+    hl = _view_layout(hview, base_size if vptr_first else 0)
     if hl is None:
         return out
     hlay = {o: (t, n) for o, t, n, _ in hl}
@@ -485,7 +485,7 @@ def _member_view(out, view, cls, header_size, base_size=None):
                 seen.add(m[2])
                 return m[0]
             out = re.sub(r"^(struct|class)\s+(\w+)\s*;[ \t]*\n", once, out, flags=re.M)
-    size = None if derived else _view_size(view)
+    size = None if derived or not vptr_first else _view_size(view)
     if size is not None and size < header_size:
         out = _derived_pads(out, view, cls, header_size, base=size)
     return out
@@ -496,6 +496,8 @@ VIEW_REWRITES["CSprite"] = lambda out, view: _member_view(out, view, "CSprite", 
 VIEW_REWRITES["CTexture"] = lambda out, view: _member_view(out, view, "CTexture", 0x40)
 VIEW_REWRITES["CFont"] = lambda out, view: _member_view(out, view, "CFont", 0x28, 0x20)
 VIEW_REWRITES["CAIFilterObject"] = lambda out, view: _member_view(out, view, "CAIFilterObject", 0x14)
+VIEW_REWRITES["BSGO_Basic"] = lambda out, view: _member_view(_result_types(out, view, "BSGO_Basic"), view, "BSGO_Basic",
+                                                             0x10, vptr_first=False)
 VIEW_REWRITES["ISceneNode"] = lambda out, view: _derived_pads(_result_types(out, view, "ISceneNode"), view, "ISceneNode", 0x24)
 VIEW_PATH = {"CCamera", "CInputManager", "CScene", "CPlayerObject"}
 

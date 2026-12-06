@@ -91,7 +91,9 @@
     "g_pPBSPHead": "0x8034e8c8",
     "g_pTankList": "0x8034e898",
     "g_pTriggerObjects": "0x801a1300",
-    "g_scene": "0x8019484c"
+    "g_scene": "0x8019484c",
+    "GetProximityData__10BSGO_BasicFv": "0x8002b36c",
+    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -113,7 +115,9 @@
   "weak_duplicates": [
     "AsHierObject__10ISceneNodeFv",
     "AsStaticObject__10ISceneNodeFv",
-    "GetPosition__10ISceneNodeCFR8CVector3"
+    "GetPosition__10ISceneNodeCFR8CVector3",
+    "GetProximityData__10BSGO_BasicFv",
+    "GetSceneNode__10BSGO_BasicFv"
   ],
   "pooled_sections": [
     ".sdata2"

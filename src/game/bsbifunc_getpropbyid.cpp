@@ -125,16 +125,8 @@ struct TriggerObject_struct {
     TriggerCoreView* core;
 };
 
-class BSGO_Basic {
-    unsigned char unknown00[4];
+#include "game/BSGO_Basic.h"
 
-public:
-    BSGO_Basic* next;
-    unsigned char unknown08[4];
-    virtual void Destroy();
-    virtual void* GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-};
 
 struct BSObjectView {
     unsigned char unknown00[8];
@@ -173,7 +165,7 @@ void BIFunc_GetPropById(int** stack, void*) {
     BSObjectView* closest = 0;
     BSGO_Basic* user = g_pBoxList;
     float best = 1000.0f;
-    for (; user; user = user->next) {
+    for (; user; user = user->m_next) {
         if (user->GetSceneNode() && user->GetSceneNode()->GetScriptObject() &&
             id == user->GetSceneNode()->GetScriptObject()->trigger->core->id) {
             ISceneNode* node = user->GetSceneNode();
@@ -189,7 +181,7 @@ void BIFunc_GetPropById(int** stack, void*) {
         }
     }
     if (!closest) {
-        for (user = g_pTankList; user; user = user->next) {
+        for (user = g_pTankList; user; user = user->m_next) {
             if (user->GetSceneNode() && user->GetSceneNode()->GetScriptObject() &&
                 id == user->GetSceneNode()->GetScriptObject()->trigger->core->id) {
                 ISceneNode* node = user->GetSceneNode();

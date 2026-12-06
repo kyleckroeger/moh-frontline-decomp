@@ -178,23 +178,15 @@ struct _PropBSPLeaf {
     unsigned short* triggers;
 };
 
-struct ProximityDataView {
+struct _ProximityData {
     unsigned char unknown00[4];
     unsigned int mask;
     unsigned char unknown08[4];
     _PropBSPLeaf* leaf;
 };
 
-class BSGO_Basic {
-public:
-    BSObject* object;
-    unsigned char unknown04[8];
+#include "game/BSGO_Basic.h"
 
-    virtual void Destroy();
-    virtual int GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-    virtual ProximityDataView* GetProximityData();
-};
 
 extern TriggerObject_struct g_pTriggerObjects[2000];
 
@@ -215,14 +207,14 @@ static inline void SendMessages(unsigned short* trigger, bool activate, BSGO_Bas
         messages = g_pTriggerObjects[index].core->deactivate->messages;
     }
     for (i = 0; i < count; i++, messages++) {
-        BSSendMessage(*messages, g_pTriggerObjects[index].bsObject, &g_pTriggerObjects[index], object->object, 0);
+        BSSendMessage(*messages, g_pTriggerObjects[index].bsObject, &g_pTriggerObjects[index], object->m_object, 0);
     }
 }
 
 void TriggerActivateMessages(BSGO_Basic* object, bool activate) {
     unsigned short* trigger;
     unsigned short* end;
-    ProximityDataView* proximity;
+    _ProximityData* proximity;
     unsigned int mask;
     unsigned int bit;
     proximity = object->GetProximityData();

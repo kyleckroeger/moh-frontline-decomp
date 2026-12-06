@@ -150,22 +150,13 @@ extern _PropBSPNode* g_pPBSPHead;
 #include "game/ISceneNode.h"
 
 
-struct BSObjectView {
+struct BSObject {
     unsigned char unknown00[16];
     int m_value10;
 };
 
-class BSGO_Basic {
-public:
-    BSObjectView* m_object;
-    BSGO_Basic* m_next;
-    unsigned char unknown08[4];
+#include "game/BSGO_Basic.h"
 
-    virtual void Destroy();
-    virtual int GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-    virtual _ProximityData* GetProximityData();
-};
 
 void TriggerEnterAndLeaveMessages(BSGO_Basic*, bool);
 

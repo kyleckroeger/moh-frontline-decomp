@@ -71,23 +71,15 @@ struct _PropBSPLeaf {
     unsigned short* triggers;
 };
 
-struct ProximityDataView {
+struct _ProximityData {
     unsigned int previousTriggers;
     unsigned int triggers;
     _PropBSPLeaf* previousLeaf;
     _PropBSPLeaf* leaf;
 };
 
-class BSGO_Basic {
-public:
-    BSObject* object;
-    unsigned char unknown04[8];
+#include "game/BSGO_Basic.h"
 
-    virtual void Destroy();
-    virtual int GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-    virtual ProximityDataView* GetProximityData();
-};
 
 struct TriggerMessagesView {
     unsigned int count;
@@ -143,7 +135,7 @@ inline void EnterTrigger(BSGO_Basic* object, unsigned short entry, bool restore)
             messages = core->enter->messages;
         }
         for (i = 0; i < count; i++, messages++)
-            BSSendMessage(*messages, g_pTriggerObjects[index].bsObject, trigger, object->object, 0);
+            BSSendMessage(*messages, g_pTriggerObjects[index].bsObject, trigger, object->m_object, 0);
         if (trigger->core->type == 5 && trigger->core->crc == 0x2070a66d && !restore)
             ((CPlayerObject*)object->GetSceneNode())->SetClimbingState(true);
     } else {
@@ -180,13 +172,13 @@ inline void LeaveTrigger(BSGO_Basic* object, unsigned short entry, bool restore)
     }
     trigger = &g_pTriggerObjects[index];
     for (i = 0; i < count; i++, messages++)
-        BSSendMessage(*messages, g_pTriggerObjects[index].bsObject, trigger, object->object, 0);
+        BSSendMessage(*messages, g_pTriggerObjects[index].bsObject, trigger, object->m_object, 0);
     if (trigger->core->type == 5 && trigger->core->crc == 0x2070a66d && !restore)
         ((CPlayerObject*)object->GetSceneNode())->SetClimbingState(false);
 }
 
 void TriggerEnterAndLeaveMessages(BSGO_Basic* object, bool restore) {
-    ProximityDataView* proximity = object->GetProximityData();
+    _ProximityData* proximity = object->GetProximityData();
     if (proximity->leaf == proximity->previousLeaf || !proximity->previousLeaf) {
         unsigned int changed = proximity->triggers ^ proximity->previousTriggers;
         int entered = changed & proximity->triggers;

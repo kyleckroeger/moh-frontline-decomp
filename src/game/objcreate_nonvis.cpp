@@ -31,19 +31,8 @@ class CCollision;
 /* ISceneNode's table in slot order up to the script object (+0x60), as AIFilter_visit.cpp. */
 #include "game/ISceneNode.h"
 
-class BSGO_Basic {
-public:
-    BSObject* m_object;
-    BSGO_Basic* m_next;
-    BSGO_Basic* m_prev;
+#include "game/BSGO_Basic.h"
 
-    virtual void Destroy() {}
-    virtual int GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-    virtual void* GetProximityData(); /* result type not known */
-    virtual void* GetEmbeddedHitReactionInfo(); /* result type not known */
-
-};
 
 #include "game/CPlayerObject.h"
 

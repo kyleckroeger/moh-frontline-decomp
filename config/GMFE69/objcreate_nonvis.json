@@ -94,7 +94,10 @@
     "g_maxActiveSoldiers": "0x8034e8a0",
     "g_numActiveSoldiers": "0x8034e89c",
     "g_pGermanList": "0x8034e894",
-    "g_scene": "0x8019484c"
+    "g_scene": "0x8019484c",
+    "GetProximityData__10BSGO_BasicFv": "0x8002b36c",
+    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8",
+    "GetScriptData__10BSGO_BasicFv": "0x800206bc"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -133,7 +136,11 @@
     }
   ],
   "weak_duplicates": [
+    "GetEmbeddedHitReactionInfo__10BSGO_BasicFv",
     "GetPosition__10ISceneNodeCFR8CVector3",
+    "GetProximityData__10BSGO_BasicFv",
+    "GetSceneNode__10BSGO_BasicFv",
+    "GetScriptData__10BSGO_BasicFv",
     "GetScriptObject__10ISceneNodeCFv"
   ]
 }

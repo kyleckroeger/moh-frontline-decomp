@@ -6,22 +6,28 @@
 // others return 0). The table pointer is at +0xc, after 12 bytes of data, in every matched view.
 //
 // Inferred, not in any mangled name: the result types (pointers; 23 matched views say int for
-// GetScriptData, 11 a pointer) and the data members, named by offset.
+// GetScriptData, 11 a pointer) and the data members, as the matched views name them: the script
+// object at +0 (BSObject* m_object in 6 views, 3 other spellings) and the list links at +4 and +8
+// (m_next 7 and next 5, m_prev 5). GetProximityData's result is
+// the _ProximityData of CheckLeafsTriggers(const _PropBSPLeaf*, const CVector3&, _ProximityData*, bool,
+// bool), as one matched view has it (the others: void* 5, a ProximityDataView* 4).
 #ifndef GAME_BSGO_BASIC_H
 #define GAME_BSGO_BASIC_H
 
 class ISceneNode;
+struct _ProximityData;
+struct BSObject;
 
 class BSGO_Basic {
 public:
-    int m_field0;
-    int m_field4;
-    int m_field8;
+    BSObject* m_object;
+    BSGO_Basic* m_next;
+    BSGO_Basic* m_prev;
 
     virtual void Destroy() {}
     virtual void* GetScriptData() { return 0; }
     virtual ISceneNode* GetSceneNode() { return 0; }
-    virtual void* GetProximityData() { return 0; }
+    virtual _ProximityData* GetProximityData() { return 0; }
     virtual void* GetEmbeddedHitReactionInfo() { return 0; }
 };
 

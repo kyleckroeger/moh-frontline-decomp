@@ -74,7 +74,9 @@
     "SetClimbingState__13CPlayerObjectFb": "0x8009ea14",
     "g_pLightVolumes": "0x8034e8cc",
     "g_pTriggerObjects": "0x801a1300",
-    "g_scene": "0x8019484c"
+    "g_scene": "0x8019484c",
+    "GetProximityData__10BSGO_BasicFv": "0x8002b36c",
+    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -100,6 +102,8 @@
   "weak_duplicates": [
     "AsMovingNode__10ISceneNodeFv",
     "EnterLightVolume__16IMovingSceneNodeFP14BPDLightVolume",
-    "ExitLightVolume__16IMovingSceneNodeFP14BPDLightVolume"
+    "ExitLightVolume__16IMovingSceneNodeFP14BPDLightVolume",
+    "GetProximityData__10BSGO_BasicFv",
+    "GetSceneNode__10BSGO_BasicFv"
   ]
 }

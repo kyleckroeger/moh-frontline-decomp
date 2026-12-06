@@ -41,20 +41,13 @@ class CAIFilterRealPosition;
 struct _PropBSPLeaf;
 enum DWI_OBJECT_CRC_ENUM {};
 
-struct ProximityDataView {
+struct _ProximityData {
     unsigned char unknown00[12];
     _PropBSPLeaf* leaf;
 };
 
-class BSGO_Basic {
-    unsigned char unknown00[12];
+#include "game/BSGO_Basic.h"
 
-public:
-    virtual void Destroy();
-    virtual int GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-    virtual ProximityDataView* GetProximityData();
-};
 
 struct BSObjectView {
     unsigned char unknown00[12];
@@ -178,7 +171,7 @@ void BIFunc_DisplayLetterbox(int** stack, void*) {
 void BIFunc_AIGetClosestCoverPoint(int** stack, void*) {
     int index = -1;
     float radius = *(float*)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
-    ProximityDataView* proximity = g_pBSObject->user->GetProximityData();
+    _ProximityData* proximity = g_pBSObject->user->GetProximityData();
     if (proximity->leaf) {
         CVector3 position;
         g_pBSObject->user->GetSceneNode()->GetPosition(position);
@@ -191,16 +184,14 @@ void BIFunc_AIGetClosestCoverPoint(int** stack, void*) {
     **stack = *(int*)&index;
 }
 
-__declspec(weak) ProximityDataView* BSGO_Basic::GetProximityData() {
-    return 0;
-}
+
 
 void BIFunc_GetClosestValidWaypoint(int** stack, void*) {
     int value;
     DWI_OBJECT_CRC_ENUM type = (DWI_OBJECT_CRC_ENUM)BSArgInt(stack, 1);
     float radius = *(float*)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 3));
     bool any = BSArgBool(stack, 5);
-    ProximityDataView* proximity = g_pBSObject->user->GetProximityData();
+    _ProximityData* proximity = g_pBSObject->user->GetProximityData();
     if (proximity->leaf) {
         CVector3 position;
         g_pBSObject->user->GetSceneNode()->GetPosition(position);

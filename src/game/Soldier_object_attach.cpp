@@ -330,15 +330,8 @@ struct MSHAttachNode {
     unsigned char unknown44[12];
 };
 
-class CStaticMesh {
-public:
-    virtual void unknown008();
-    virtual void unknown00c();
-    virtual void EnableLighting(bool on) { m_lit = on; }
+#include "game/CStaticMesh.h"
 
-    StaticMesh* m_attachList;
-    unsigned char m_lit : 1;
-};
 
 /* inferred: the static object's mesh at +48 */
 class CStaticObject {
@@ -1251,7 +1244,7 @@ bool CSoldierObject::FireWeapon(int weapon, CVector3&, CVector3& target, float s
 }
 
 bool CSoldierObject::FireMMG(CVector3& target, CStaticObject* gun) {
-    StaticMesh* list = gun->m_mesh->m_attachList;
+    StaticMesh* list = gun->m_mesh->m_mesh;
     int count = list->attachNodeCount;
     MSHAttachNode* point = list->attachNodes;
     CMatrix matrix;
@@ -1309,7 +1302,7 @@ bool CSoldierObject::AttachObject(CStaticObject* object, char* name, int crc) {
     CMatrix inverse;
     if (crc) {
         int i;
-        StaticMesh* list = mesh->m_attachList;
+        StaticMesh* list = mesh->m_mesh;
         int count = list->attachNodeCount;
         MSHAttachNode* point = list->attachNodes;
         for (i = 0; i < count; i++, point++) {
@@ -1359,7 +1352,7 @@ bool CSoldierObject::AttachMesh(CStaticMesh* mesh, char* name, int crc) {
     CMatrix inverse;
     if (crc) {
         int i;
-        StaticMesh* list = mesh->m_attachList;
+        StaticMesh* list = mesh->m_mesh;
         int count = list->attachNodeCount;
         MSHAttachNode* point = list->attachNodes;
         for (i = 0; i < count; i++, point++) {

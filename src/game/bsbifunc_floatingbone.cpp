@@ -36,16 +36,8 @@ struct BSObject {
     TriggerObject_struct* trigger;
 };
 
-class BSGO_Basic {
-    unsigned char unknown00[4];
+#include "game/BSGO_Basic.h"
 
-public:
-    BSGO_Basic* next;
-    unsigned char unknown08[4];
-    virtual void Destroy();
-    virtual int GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-};
 
 extern BSGO_Basic* g_pBoxList;
 extern BSGO_Basic* g_pTankList;
@@ -152,12 +144,12 @@ inline ISceneNode* FindNode(TriggerObject_struct* trigger) {
     BSGO_Basic* user;
     ISceneNode* node;
     BSObject* script;
-    for (user = g_pBoxList; user; user = user->next) {
+    for (user = g_pBoxList; user; user = user->m_next) {
         node = user->GetSceneNode();
         if (node && node->AsStaticObject() && (script = node->GetScriptObject()) && script->trigger == trigger)
             return node;
     }
-    for (user = g_pTankList; user; user = user->next) {
+    for (user = g_pTankList; user; user = user->m_next) {
         node = user->GetSceneNode();
         if (node && node->AsHierObject() && (script = node->GetScriptObject()) && script->trigger == trigger)
             return node;

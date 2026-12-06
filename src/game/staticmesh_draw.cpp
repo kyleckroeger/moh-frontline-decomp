@@ -95,14 +95,8 @@ public:
     void Render(CRenderBin&, void*);
 };
 #include "game/StaticMeshFile.h"
-class CStaticMesh {
-public:
-    void Draw(CDrawContext&, int);
-    void DrawNode(MSHNode&, unsigned long);
-    unsigned char unknown00[4];
-    StaticMesh* m_data;
-    unsigned char m_allowLighting : 1;
-};
+#include "game/CStaticMesh.h"
+
 struct ConfigView {
     unsigned char m_noDraw;
     unsigned char unknown01[0x13]; // g_config is 0x14 bytes, addressed absolutely
@@ -153,7 +147,7 @@ void CStaticMesh::Draw(CDrawContext& context, int) {
         return;
     g_pContext = &context;
     g_bCacheLightParam = false;
-    g_bAllowLighting = m_allowLighting;
+    g_bAllowLighting = m_lighting;
     context.m_camera->GetPosition((CVector3&)g_CamPos);
     CVector3 local = context.m_modelToWorld->TransformToLocal((CVector3&)g_CamPos);
     (CVector3&)g_CamPos = local;
@@ -170,19 +164,19 @@ void CStaticMesh::Draw(CDrawContext& context, int) {
     ((CMatrix&)g_ModelToScreenMatrix).Multiply((CMatrix&)g_ModelToClipMatrix, (CMatrix&)g_ClipToScreenMatrix);
     g_pFrustum = context.m_camera->m_frustum;
     g_pFog = context.m_fog;
-    DrawNode(*m_data->nodes, 0x3ff);
+    DrawNode(*m_mesh->nodes, 0x3ff);
 
-    CMSHMatBin* bin = m_data->materials;
+    CMSHMatBin* bin = m_mesh->materials;
     g_CurrState = 1;
-    for (int i = 0; i < m_data->materialCount; i++, bin++) {
+    for (int i = 0; i < m_mesh->materialCount; i++, bin++) {
         if (bin->m_count) {
             g_MshSimpleBin.m_used = 1;
             g_pRenderList->Render(*bin, 0);
         }
     }
     g_CurrState = 2;
-    bin = m_data->alphaMaterials;
-    for (int i = 0; i < m_data->alphaMaterialCount; i++, bin++) {
+    bin = m_mesh->alphaMaterials;
+    for (int i = 0; i < m_mesh->alphaMaterialCount; i++, bin++) {
         if (bin->m_count) {
             g_MshSimpleAlphaBin.m_used = 1;
             g_pRenderList->Render(*bin, 0);

@@ -778,3 +778,41 @@ classes still keep their own IVolume or CVector3 view.
   CStaticObject/CHierObject views were laid out against the file's own shorter IMovingSceneNode view, so on the
   header (71 slots, the original's) their calls land two slots later (+0x148 -> +0x150). They need a CStaticObject
   header, not a converter.
+- CStaticMesh, later on 12-05: Soldier_object_attach and staticmesh_draw redone on dA's StaticMeshFile.h sources and
+  **moved** (15 units in all; 23 -> 8 with their own view).
+
+### BSGO_Basic: members and GetProximityData typed (2026-12-05, agent hA)
+
+- BSGO_Basic.h's data members were placeholders (int m_field0/4/8, used by no unit). They are now what the views
+  agree on: `BSObject* m_object` (+0), `BSGO_Basic* m_next` (+4), `BSGO_Basic* m_prev` (+8); GetProximityData returns
+  `_ProximityData*` (the struct CheckLeafsTriggers takes in the original's mangled names; one matched view has it).
+  All 19 units already on the header verify unchanged.
+- try_header.py: BSGO_Basic uses `_result_types` (ProximityDataView -> _ProximityData, and a view's result type is
+  never renamed to void/int/char) and `_member_view` with the table pointer after the data (`vptr_first=False`).
+- Result: 38 units with their own view: 20 lost, 18 no_compile; move_header moved **9** (bsbifunc_floatingbone,
+  _getpropbyid, _mountedmg, _mpweapons, _soundbank, objcreate_nonvis, proxtrig_leafs, _messages, _point): 38 -> 29.
+  Not moved: 12 no_compile use GetScriptData's result as their own type (int or a data view: the original's
+  result type is not known, the header says void*; these need a cast or a typed result per subclass), 6 other
+  spellings (Unlink, ResetFields, own ISceneNode view); 11 lost (function set, allocated output, data layout,
+  a weak table entry: the weak BSGO_Basic table and copies these units emit, which move_header doesn't place).
+
+### Where the rest stands (2026-12-05, hA, end of session)
+
+A final re-run of ISceneNode, IMovingSceneNode, IVolume, CPlayerObject, CAIFilterObject, CFont, CUcodeRenderBin and
+CRenderBin with every converter above moved nothing more: what is left there is real code differences, weak-copy
+manifests move_header can't place (weak tables, allocated output, data layout), and units that still keep their own
+CVector3/CMatrix view (copy semantics, the 11-11 decision).
+
+Next header with the most PC weight: **CStaticObject** (43 units with their own view, 87-slot table on
+IMovingSceneNode.h). Evidence already gathered: slots 0-86 in research/layout/vtables.tsv (own slots 71-86: Init,
+SetScript, GetObjectType, Translate/Rotate/ScaleFromScript, StartMotionPlayback, AsThrownObject, AsWeaponObject,
+AsHierTankObject, Attempt*/Commit*MotionUpdate); weak copies (inline in the header) GetScriptObject (+0x118),
+SetCollisionId (+0x1dc), SetScript, TriggerScriptEvent, both AsStaticObject, IsDrawEnabled, GetAttachedLight,
+IsFollowingPath, GetObjectType, AsThrownObject/AsWeaponObject/AsHierTankObject (0), with placing fragments
+bsbifunc_mmg, bsbifunc_distance, objcreate_setscript_static, static_obj_type, bsbifunc_particle, bsbifunc_asweapon,
+bsbifunc_hierfire; everything else out of line in static_obj.cpp (0x800ae80c..0x800b2024), including two
+constructors (default, and CStaticMesh*, five ints, MotionFrame*). The fullest layout is static_obj_attempt.cpp's view
+(to +0x230: extents, mesh +0x30, CMatrix +0x40, path parameters, listeners, script motion CVector3/CQuaternion
+block from +0x120, flag bits at +0x1e0). `_view_layout` needs CVector3/CQuaternion/CMatrix sizes to rename those
+views by offset. Four IMovingSceneNode units (bsbifunc_hierfire, _hiermap, _level, _translate) wait for it: their
+CStaticObject views were laid against their own shorter IMovingSceneNode view.
