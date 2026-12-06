@@ -62,21 +62,17 @@ struct AnimChannelView {
     unsigned char unknown00[136];
 };
 
-struct CDMeshMaterialView {
+/* inferred: this file's view of a mesh part (CPartBin, 0x38 bytes, built in place over the
+   CDMesh file; dmesh.cpp has the class): its flags and bound texture */
+class CPartBin {
+public:
     unsigned char unknown00[36];
     unsigned int flags;
     CTexture* texture;
     unsigned char unknown2c[12];
 };
 
-class CDMesh {
-public:
-    void Draw(CDrawContext&, DMRenderObject_T*);
-
-    unsigned char unknown00[40];
-    unsigned int materialCount;
-    CDMeshMaterialView* materials;
-};
+#include "game/CDMesh.h"
 
 class CMatrixStack {
 public:
@@ -564,19 +560,19 @@ void CAnimated::BindTexture(CTexture* texture, char index) {
     if (!m_mesh)
         return;
     if (index >= 0) {
-        m_mesh->materials[index].texture = texture;
+        m_mesh->m_parts[index].texture = texture;
         return;
     }
-    for (unsigned int i = 0; i < m_mesh->materialCount; i++)
-        m_mesh->materials[i].texture = texture;
+    for (unsigned int i = 0; i < m_mesh->m_partCount; i++)
+        m_mesh->m_parts[i].texture = texture;
 }
 
 void CAnimated::BindSleeveTexture(CTexture* texture) {
     if (!m_mesh)
         return;
-    for (unsigned int i = 0; i < m_mesh->materialCount; i++) {
-        if (m_mesh->materials[i].flags & 0x200)
-            m_mesh->materials[i].texture = texture;
+    for (unsigned int i = 0; i < m_mesh->m_partCount; i++) {
+        if (m_mesh->m_parts[i].flags & 0x200)
+            m_mesh->m_parts[i].texture = texture;
     }
 }
 

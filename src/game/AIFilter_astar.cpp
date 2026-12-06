@@ -119,12 +119,7 @@ public:
     COVERPOINT_WALK_MODE CheckLineCollision(const CAIFilterRealPosition&, const CAIFilterRealPosition&, CAIFilterRealPosition*) const;
 };
 
-struct _PropBSPLeaf {
-    unsigned char unknown00[6];
-    unsigned short coverCount;
-    unsigned char unknown08[32];
-    unsigned short* covers;
-};
+#include "game/PropBSP.h"
 
 struct AIObjectView {
     unsigned char unknown00[20];

@@ -156,40 +156,7 @@ struct DMRenderObject_T {
     DMRenderPartView parts[1];
 };
 
-class CDMesh {
-public:
-    void Draw(CDrawContext&, DMRenderObject_T*);
-    void BindTextures(CTexturePack*, char*);
-    void BindSkeleton(CharSkel_t*);
-    void Init(bool);
-    static void InitClass(CRenderList*);
-
-    unsigned char unknown00[5];
-    unsigned char m_version;
-    unsigned char unknown06[2];
-    unsigned long m_flags;
-    char m_name[20];
-    unsigned long m_refCount;
-    unsigned char* m_refs;
-    unsigned long m_partCount;
-    CPartBin* m_parts;
-    unsigned char unknown30[4];
-    char* m_textureNames;
-    unsigned char unknown38[4];
-    char* m_unknown3c;
-    char* m_unknown40;
-    char* m_unknown44;
-    unsigned long m_jointCount;
-    char* m_jointNames;
-    short* m_jointPositions;
-    unsigned char unknown54[8];
-    unsigned long m_count5c;
-    char* m_data60;
-    unsigned long m_count64;
-    char* m_data68;
-    unsigned long m_count6c;
-    char* m_data70;
-};
+#include "game/CDMesh.h"
 
 inline void* operator new(unsigned long, void* place) { return place; }
 
@@ -329,27 +296,27 @@ void CDMesh::Init(bool weapon) {
     m_flags |= weapon ? 0x10 : 0;
     if (!(m_flags & 1)) {
         if (m_refs)
-            m_refs = (unsigned char*)((int)m_refs + (int)this);
+            m_refs = GAME_FROM_ADDR32(unsigned char, GAME_ADDR32(m_refs) + GAME_ADDR32(this));
         if (m_parts)
-            m_parts = (CPartBin*)((int)m_parts + (int)this);
+            m_parts = GAME_FROM_ADDR32(CPartBin, GAME_ADDR32(m_parts) + GAME_ADDR32(this));
         if (m_textureNames)
-            m_textureNames = (char*)((int)m_textureNames + (int)this);
-        if (m_unknown3c)
-            m_unknown3c = (char*)((int)m_unknown3c + (int)this);
-        if (m_unknown40)
-            m_unknown40 = (char*)((int)m_unknown40 + (int)this);
-        if (m_unknown44)
-            m_unknown44 = (char*)((int)m_unknown44 + (int)this);
+            m_textureNames = GAME_FROM_ADDR32(char, GAME_ADDR32(m_textureNames) + GAME_ADDR32(this));
+        if (m_nodes)
+            m_nodes = GAME_FROM_ADDR32(DMNodeView, GAME_ADDR32(m_nodes) + GAME_ADDR32(this));
+        if (m_variants)
+            m_variants = GAME_FROM_ADDR32(DMNodeView, GAME_ADDR32(m_variants) + GAME_ADDR32(this));
+        if (m_partIndices)
+            m_partIndices = GAME_FROM_ADDR32(unsigned short, GAME_ADDR32(m_partIndices) + GAME_ADDR32(this));
         if (m_jointNames)
-            m_jointNames = (char*)((int)m_jointNames + (int)this);
+            m_jointNames = GAME_FROM_ADDR32(char, GAME_ADDR32(m_jointNames) + GAME_ADDR32(this));
         if (m_jointPositions)
-            m_jointPositions = (short*)((int)m_jointPositions + (int)this);
+            m_jointPositions = GAME_FROM_ADDR32(short, GAME_ADDR32(m_jointPositions) + GAME_ADDR32(this));
         if (m_data60)
-            m_data60 = (char*)((int)m_data60 + (int)this);
+            m_data60 = GAME_FROM_ADDR32(char, GAME_ADDR32(m_data60) + GAME_ADDR32(this));
         if (m_data68)
-            m_data68 = (char*)((int)m_data68 + (int)this);
+            m_data68 = GAME_FROM_ADDR32(char, GAME_ADDR32(m_data68) + GAME_ADDR32(this));
         if (m_data70)
-            m_data70 = (char*)((int)m_data70 + (int)this);
+            m_data70 = GAME_FROM_ADDR32(char, GAME_ADDR32(m_data70) + GAME_ADDR32(this));
         DCStoreRange(m_data60, m_count5c * 6);
         DCStoreRange(m_data68, m_count64 * 6);
         DCStoreRange(m_data70, m_count6c * 4);
@@ -380,15 +347,15 @@ void CDMesh::Init(bool weapon) {
             CPartBin* old;
             if (weapon) {
                 old = (CPartBin*)_DMRenderBinWeapon.m_children;
-                _DMRenderBinWeapon.m_children = (int)m_parts;
+                _DMRenderBinWeapon.m_children = GAME_ADDR32(m_parts);
             } else {
                 old = (CPartBin*)_DMRenderBin.m_children;
-                _DMRenderBin.m_children = (int)m_parts;
+                _DMRenderBin.m_children = GAME_ADDR32(m_parts);
             }
             if (m_flags & 8) {
                 m_parts[0].m_next = (int)old;
                 if (old)
-                    old->m_prev = (int)m_parts;
+                    old->m_prev = GAME_ADDR32(m_parts);
             } else {
                 m_parts[m_partCount - 1].m_next = (int)old;
                 if (old)

@@ -126,22 +126,7 @@ public:
 #include "game/CStaticMesh.h"
 
 
-class CDMesh {
-public:
-    void Init(bool);
-    void BindTextures(CTexturePack*, char*);
-    void BindSkeleton(CharSkel_t*);
-
-    unsigned char unknown00[4];
-    unsigned char m_major;
-    unsigned char m_minor;
-    unsigned short m_revision;
-    unsigned char unknown08[32];
-    unsigned int m_partCount;
-    unsigned char* m_parts;
-    unsigned int m_nameCount;
-    char (*m_names)[16];
-};
+#include "game/CDMesh.h"
 
 class CSprite {
 public:
@@ -544,7 +529,7 @@ void CAnimObjectFactory::InitPlayerWeaponFromLevelContentsStruct(LevelFileConten
     const char* name = WeaponInfo(contents)->m_meshName;
     m_entries[index].m_mesh = (CDMesh*)TLT_LoadFromRepository(name, &size, &cached);
     CDMesh* mesh = m_entries[index].m_mesh;
-    if (mesh && (mesh->m_major != 6 || mesh->m_minor != 1 || mesh->m_revision != 3)) {
+    if (mesh && (mesh->m_major != 6 || mesh->m_version != 1 || mesh->m_revision != 3)) {
         printf("WARNING! \"%s\" has an incompatible format for this executable. File ignored.\n", name);
         m_entries[index].m_mesh = 0;
     }
@@ -583,7 +568,7 @@ void CAnimObjectFactory::InitAnimObjectFromLevelContentsStruct(LevelFileContents
         else
             m_entries[index].m_texture2 = 0;
         CDMesh* mesh = m_entries[index].m_mesh;
-        if (mesh->m_major != 6 || mesh->m_minor != 1 || mesh->m_revision != 3) {
+        if (mesh->m_major != 6 || mesh->m_version != 1 || mesh->m_revision != 3) {
             printf("WARNING! \"%s\" has an incompatible format for this executable. File ignored.\n", TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_meshName);
             m_entries[index].m_mesh = 0;
             m_entries[index].m_texture = 0;
@@ -609,7 +594,7 @@ void CAnimObjectFactory::InitAnimObjectFromLevelContentsStruct(LevelFileContents
         m_entries[index].m_value30 = TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_value2c;
         m_entries[index].m_mesh2 = (CDMesh*)TLT_LoadFromRepository(TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_mesh2Name, &size, &cached);
         CDMesh* mesh2 = m_entries[index].m_mesh2;
-        if (mesh2->m_major != 6 || mesh2->m_minor != 1 || mesh2->m_revision != 3) {
+        if (mesh2->m_major != 6 || mesh2->m_version != 1 || mesh2->m_revision != 3) {
             printf("WARNING! \"%s\" has an incompatible format for this executable. File ignored.\n", TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_mesh2Name);
             m_entries[index].m_value30 = -1;
             m_entries[index].m_mesh2 = 0;
@@ -659,8 +644,8 @@ void CAnimObjectFactory::InitAnimObjectFromLevelContentsStruct(LevelFileContents
     if (m_entries[index].m_mesh) {
         for (unsigned int i = 0; i < m_entries[index].m_mesh->m_partCount; i++) {
             CDMesh* mesh = m_entries[index].m_mesh;
-            unsigned int name = *(unsigned int*)(mesh->m_parts + i * 0x38 + 0x28);
-            if (name < mesh->m_nameCount && !stricmp(mesh->m_names[name], "mohf_body")) {
+            unsigned int name = *(unsigned int*)((unsigned char*)(CPartBin*)mesh->m_parts + i * 0x38 + 0x28);
+            if (name < mesh->m_textureCount && !stricmp(((char (*)[16])(char*)mesh->m_textureNames)[name], "mohf_body")) {
                 m_entries[index].m_bodyPart = i;
                 i = m_entries[index].m_mesh->m_partCount;
             }

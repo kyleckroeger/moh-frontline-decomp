@@ -26,14 +26,7 @@ struct DMNodeView {
     unsigned char unknown13;
 };
 
-class CDMesh {
-public:
-    unsigned char unknown00[56];
-    unsigned long m_nodeCount;
-    DMNodeView* m_nodes;
-    DMNodeView* m_variants;
-    unsigned short* m_partIndices;
-};
+#include "game/CDMesh.h"
 
 void DMGeomSetNodeState(DMGeometryState_T* state, long node, long value) {
     if (state->nodes[node] != value) {

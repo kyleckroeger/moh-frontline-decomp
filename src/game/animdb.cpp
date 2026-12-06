@@ -12,11 +12,13 @@ void* ARAM_NEW_poolmanager(int, int, int, const char*);
 void* ARAM_NEW_pool(void*, int, int, const char*);
 }
 
+#include "game/GamePtr32.h"
+
 struct AnimFileFormat_t {
     unsigned char field00[10];
     unsigned short filenum;
     unsigned char field0C[12];
-    unsigned char** frames;
+    GAME_PTR32(GAME_PTR32(unsigned char)) frames;  // the relocated frame table (animemot.cpp)
 };
 
 struct AnimTranTransListArray_t {
@@ -159,7 +161,7 @@ void CAnimDatabase::AddFile(AnimFileFormat_t* file, CAnimDebugFile*) {
     unsigned long free;
     int g;
 
-    UploadFramesToARAM(copy, *file->frames, (unsigned char*)file->frames);
+    UploadFramesToARAM(copy, *file->frames, (unsigned char*)(GAME_PTR32(unsigned char)*)file->frames);
     unsigned short type = AnimFileGetObjectType(copy);
     for (g = 0; g < 2; g++) {
         if (type == m_groups[g].objecttype)

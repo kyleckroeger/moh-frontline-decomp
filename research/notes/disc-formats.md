@@ -26,15 +26,15 @@ Ranked by units.
 | collision database (CDB) | compartment_sharedsize.cpp, cdbobject_init.cpp, cdbobject_offsetptr.cpp | CDB, groups, leaves, branches, tris | 11 / 11 | **game/CDBFile.h (done)** | 12+7 offsetPtr | BE, raw |
 | fonts (.gfn) | font.cpp (CFont), MakeFont | font header, glyph table | 10 / 0 | no | ? | BE, raw |
 | skeleton | skeleton.cpp CharRelocateSkeleton | CharSkel_t, joints, hierarchy | 9 / 4 | **game/CharSkel.h (done)** | joint, hierarchy, bone pointers | LE, swapped |
-| prop BSP tree | propdat.cpp LoadPropBSPTree | PBSPHeader, nodes, leaves | 8 / 1 | no | node/leaf links | LE, swapped |
+| prop BSP tree | propdat.cpp LoadPropBSPTree | PBSPHeader, nodes, leaves | 8 / 5 | **game/PropBSP.h (done)** | node/leaf links, 5 leaf lists | LE, swapped |
 | compartment (CPT) | compartment_sharedsize.cpp, compartment_init.cpp, compartment_offsetptr.cpp | CPTHeader, nodes, chunks, swaps, display lists | 9 / 9 | **game/CPTFile.h (done but texswap views)** | 28+9 offsetPtr | BE, raw |
-| dynamic mesh | AnimObjFactory.cpp, dmesh.cpp | CDMesh | 7 / 6 | no | ? | BE, raw |
+| dynamic mesh | AnimObjFactory.cpp, dmesh.cpp | CDMesh | 7 / 6 | **game/CDMesh.h (done but the CPartBin records)** | 11 header offsets + 2 per part | BE, raw |
 | motion data (.mvd) | staticobjfactory_patchmvd.cpp | MotionData, frames | 6 / 4 | **game/MotionData.h (done)** | none | LE, swapped |
 | property data (BPD) | propdat.cpp PatchUpAllPropertyData | BPDHeader and ~12 record types | 5 / 1 | no | 23 offsetPtr instantiations | LE, swapped (291 ChangeEndian) |
 | texture pack | texpack.cpp | CTexturePack | 4 / 4 | **game/CTexturePack.h (done but the CTexture records)** | 5 offsetPtr | BE, raw |
 | object collision data | AnimObjFactory.cpp | CObjLocationCollisionData, boxes | 4 / 3 | no | none | LE, swapped |
 | bullet parameters | bulletfactory.cpp | bullet property records | 3 / 0 | no | none | LE, swapped |
-| animation (.emt) | mainloop.cpp, animemot.cpp | AnimFileFormat_t | 3 / 2 | no | 12 relocations | LE, swapped |
+| animation (.emt) | mainloop.cpp, animemot.cpp | AnimFileFormat_t | 3 / 2 | no; **GAME_PTR32 in place (done)** | 12 relocations | LE, swapped |
 | BIG archives | locatbig.cpp | BIG header, entries | 3 / 0 | no | none (offsets used as numbers) | BE, read by helper |
 | animation plug-ins | anim_callback.cpp | plug-in layouts | 2 / 0 | no | none | either (swapped when the version shows the other order) |
 | sound table event/anim files | soundtable.cpp | key, parameter, entry tables | 1 / 1 | in-file, GAME_PTR32 (2026-11-17) | keys, parms, entries | LE, swapped |
@@ -215,6 +215,80 @@ and FindTexture. Byte order documented (big-endian, never swapped).
   All four VERIFIED; PC errors unchanged for the users.
 - Left: the CTexture records (question 7) and the dynamic mesh's CPartBin texture slot (that
   format is not converted yet).
+
+### Animation (.emt, AnimFileFormat_t), 2026-12-06 [port dA2]
+
+Converted in place, no shared header yet: animemot.cpp is the loader (AnimFileRelocate: swap,
+version check, relocation), the copier (CopyAnimFileFormatStructureToDynMem builds a copy of the
+meta-data in its own block) and the query functions, and it views the file three times (the
+copier's `AnimEmot*`/`Anim*` structs, the queries' `AnimFile*` structs, the relocator's `Rel*`
+structs). Every stored pointer in all three is now `GAME_PTR32` (states, animations, frame
+table; each state's anims, info, transitions; each animation and its compressed data with its
+two tables; each transition's blob, each state-anim's plug-in data). The copy's pointers point
+into game memory (DWI_alloc), so 32 bits is right for them too.
+
+- Relocations `(T*)((char*)field + (int)file)` are `GAME_FROM_ADDR32(T, GAME_ADDR32(field) +
+  GAME_ADDR32(file))` (operands kept in order), pointer differences
+  `GAME_ADDR32(a) - GAME_ADDR32(b)`; byte-identical.
+- The pointer swap `template <class T> ChangeEndian(T*&)` is now `ChangeEndian(GAME_PTR32(T)&)`
+  (same instantiation on the GameCube). Calling the int swap directly instead
+  (`ChangeEndian(*(unsigned int*)&field)`) moves AnimFileRelocate's stack temporaries (the
+  file's header comment: the typed wrappers set their order), so the template stays.
+- The int/short swaps are empty under `GAME_LITTLE_ENDIAN` (as soundtable.cpp).
+- animdb.cpp's view: the frame table at +0x18 is `GAME_PTR32(GAME_PTR32(unsigned char))`; the
+  table's own address goes to UploadFramesToARAM as
+  `(unsigned char*)(GAME_PTR32(unsigned char)*)file->frames` (a no-op cast pair on the
+  GameCube). include/ added to animdb.json. mainloop only names the type.
+- Both units VERIFIED; PC errors animemot 14 -> 0, animdb 0 -> 0.
+- Left for a shared header (include/game/AnimFile.h): the copier's names for a state's +8 and
+  +16 lists are swapped against the symbols. AnimFileGetStateAnimList reads +8 (entries: id,
+  plug-in data) and AnimFileGetStateTransList +16 (entries: five shorts, blob), and the
+  relocator agrees; the copier calls +8 `transitions` (AnimTransition_t {state, blob}) and +16
+  `anims` (AnimStateAnim_t {values[5], blob}). The count fields also differ in type per view
+  (`int`, `long`, `unsigned int`), which sets signed or unsigned compares, so one merged view
+  needs per-loop checks.
+
+### Prop BSP tree (PBSPHeader, _PropBSPNode, _PropBSPLeaf), 2026-12-06 [port dA2]
+
+`include/game/PropBSP.h`: `PBSPHeader` (40 bytes, the root's offset at +0x24), `_PropBSPNode`
+(split, two `PBSPNodeOrLeaf` children, two leaf flags), `PBSPNodeOrLeaf` (named union:
+`GAME_PTR32` node / leaf, or the stored `int offset`), `_PropBSPLeaf` (48 bytes: four counts, the
+x/y extent, five lists). Byte order documented (little-endian, swapped once by the loader).
+The inventory's "1 view" was low: four more units declared the leaf (and proxtrig_leafs the node).
+
+- Leaf lists: the two that walkers read through pointers are `GAME_PTR32(unsigned short)`
+  (`triggers` +0x20, `covers` +0x28); the other three (+0x1c pairs, +0x24, +0x2c) stay `int`
+  32-bit addresses (only the loader touches them; +0x2c is tested `> 0`, signed). The extent is
+  `float` (it was `int` in the loader, swapped through `*reinterpret_cast<int*>`).
+- Loader propdat (PatchUpPropBSPTreeLeaf/Node): additions `GAME_ADDR32(base) + offset`, list
+  reads `GAME_FROM_ADDR32(short, ...)`, empty lists `GAME_ADDR32(&field)`; byte-identical.
+  PC errors 49 -> 37 (the rest are the property data, BPD, below in the inventory).
+- Users moved: proxtrig_leafs (leaf and node views; walks g_pPBSPHead), proxtrig_messages and
+  proxtrig_point (`count` is `triggerCount`), AIFilter_astar (`coverCount`, `covers`; include/
+  added). All five VERIFIED; PC errors 0 in the four readers.
+
+### Dynamic mesh (CDMesh), 2026-12-06 [port dA2]
+
+`include/game/CDMesh.h`: the 0x74-byte file header as `class CDMesh` (its five methods; no
+vtable), every stored offset `GAME_PTR32` (skeleton references, parts, texture names, node
+table, variants, part indices, joint names and positions, three vertex-stream tables); version
+6.1.3 at +4..+7; byte order documented (big-endian, never swapped). The parts are CPartBin
+images built in place by placement new (a runtime class with a vtable, question 7), so only a
+forward declaration is in the header; their own offsets (+0x30 vertices, +0x34) and render-list
+links stay in dmesh.cpp.
+
+- Loader dmesh.cpp: CDMesh::Init's relocations are `GAME_FROM_ADDR32(T, GAME_ADDR32(field) +
+  GAME_ADDR32(this))`; `(int)m_parts` stores into the render bins are `GAME_ADDR32(m_parts)`.
+  Its unnamed +0x3c/+0x40/+0x44 are dmgeom's node table, variants and part indices. PC errors
+  39 -> 14 (the rest: CRenderBin/CPartBin links and a virtual's return type, not this format).
+- Users moved (types unified, pointer casts at the use sites per ruling 5): dmcluster
+  (`m_orientSource` = `m_version`, `m_synth` = `(DMSynthEntry*)(unsigned char*)m_refs`,
+  `m_orients` = `(CharOrient3_t*)(short*)m_jointPositions`), AnimObjFactory (`m_minor` =
+  `m_version`, part bytes through `(unsigned char*)(CPartBin*)m_parts`, names through
+  `(char (*)[16])(char*)m_textureNames`), dmgeom (its node fields), Moh2 (methods only),
+  animated (its `CDMeshMaterialView` is now its partial `CPartBin` view: a cast at each use
+  changed the `[index]` store's addressing, `stwx` instead of `add`+`stw`, so the view takes the
+  real record name instead). All six VERIFIED; PC errors 0 in the five users.
 
 ## What blocks the other formats (found while measuring)
 

@@ -308,49 +308,12 @@ struct PropertyShortsView {
     short field3a;
 };
 
-struct _PropBSPLeaf {
-    unsigned int field00;
-    unsigned short field04;
-    unsigned short field06;
-    unsigned short field08;
-    unsigned short field0a;
-    int field0c;
-    int field10;
-    int field14;
-    int field18;
-    int field1c;
-    int field20;
-    int field24;
-    int field28;
-    int field2c;
-};
+#include "game/PropBSP.h"
 
 // Element of the leaf array at +0x1c: two halfwords swapped by one inline call.
 struct PropBSPLeafPairView {
     short field00;
     short field02;
-};
-
-struct _PropBSPNode;
-
-union PBSPNodeOrLeaf {
-    _PropBSPNode* node;
-    _PropBSPLeaf* leaf;
-    int offset;
-};
-
-struct _PropBSPNode {
-    float field00;
-    PBSPNodeOrLeaf front;
-    PBSPNodeOrLeaf back;
-    bool frontIsLeaf;
-    bool backIsLeaf;
-};
-
-struct PBSPHeader {
-    unsigned char unknown00[32];
-    int field20;
-    int field24;
 };
 
 struct PropPlane4 {
@@ -501,19 +464,19 @@ extern int g_playerStartIndices[15];
 extern bool g_takenPlayerStarts[15];
 
 inline void EndianSwap(_PropBSPLeaf& value) {
-    ChangeEndian(value.field00);
+    ChangeEndian(value.triggerCount);
     ChangeEndian(value.field04);
-    ChangeEndian(value.field06);
-    ChangeEndian(value.field08);
+    ChangeEndian(value.coverCount);
+    ChangeEndian(value.pairCount);
     ChangeEndian(value.field0a);
-    ChangeEndian(value.field0c);
-    ChangeEndian(value.field10);
-    ChangeEndian(value.field14);
-    ChangeEndian(value.field18);
-    ChangeEndian(value.field1c);
-    ChangeEndian(value.field20);
+    ChangeEndian(*reinterpret_cast<int*>(&value.minX));
+    ChangeEndian(*reinterpret_cast<int*>(&value.maxX));
+    ChangeEndian(*reinterpret_cast<int*>(&value.minY));
+    ChangeEndian(*reinterpret_cast<int*>(&value.maxY));
+    ChangeEndian(value.pairs);
+    ChangeEndian(*reinterpret_cast<int*>(&value.triggers));
     ChangeEndian(value.field24);
-    ChangeEndian(value.field28);
+    ChangeEndian(*reinterpret_cast<int*>(&value.covers));
     ChangeEndian(value.field2c);
 }
 
@@ -527,7 +490,7 @@ inline void EndianSwap(PBSPNodeOrLeaf& value) {
 }
 
 inline void EndianSwap(_PropBSPNode& value) {
-    EndianSwap(value.field00, false);
+    EndianSwap(value.split, false);
     EndianSwap(value.front);
     EndianSwap(value.back);
 }
@@ -911,51 +874,51 @@ void FreePropertyMemory() {
 
 void PatchUpPropBSPTreeLeaf(char* base, _PropBSPLeaf* leaf) {
     EndianSwap(*leaf);
-    int offset = leaf->field20;
-    if (leaf->field00) {
-        leaf->field20 = reinterpret_cast<int>(base) + offset;
-        for (unsigned int i = 0; i < leaf->field00; i++)
-            ChangeEndian(reinterpret_cast<short*>(leaf->field20)[i]);
+    int offset = GAME_ADDR32(leaf->triggers);
+    if (leaf->triggerCount) {
+        leaf->triggers = GAME_FROM_ADDR32(unsigned short, GAME_ADDR32(base) + offset);
+        for (unsigned int i = 0; i < leaf->triggerCount; i++)
+            ChangeEndian(GAME_FROM_ADDR32(short, GAME_ADDR32(leaf->triggers))[i]);
     } else {
-        leaf->field20 = reinterpret_cast<int>(&leaf->field20);
+        leaf->triggers = GAME_FROM_ADDR32(unsigned short, GAME_ADDR32(&leaf->triggers));
     }
     if (leaf->field2c > 0) {
-        leaf->field2c = reinterpret_cast<int>(base) + leaf->field2c;
+        leaf->field2c = GAME_ADDR32(base) + leaf->field2c;
         for (int i = 0; i < leaf->field0a; i++)
-            ChangeEndian(reinterpret_cast<short*>(leaf->field2c)[i]);
+            ChangeEndian(GAME_FROM_ADDR32(short, leaf->field2c)[i]);
     } else {
-        leaf->field2c = reinterpret_cast<int>(&leaf->field2c);
+        leaf->field2c = GAME_ADDR32(&leaf->field2c);
     }
-    offset = leaf->field28;
-    if (leaf->field06) {
-        leaf->field28 = reinterpret_cast<int>(base) + offset;
-        for (int i = 0; i < leaf->field06; i++)
-            ChangeEndian(reinterpret_cast<short*>(leaf->field28)[i]);
+    offset = GAME_ADDR32(leaf->covers);
+    if (leaf->coverCount) {
+        leaf->covers = GAME_FROM_ADDR32(unsigned short, GAME_ADDR32(base) + offset);
+        for (int i = 0; i < leaf->coverCount; i++)
+            ChangeEndian(GAME_FROM_ADDR32(short, GAME_ADDR32(leaf->covers))[i]);
     } else {
-        leaf->field28 = reinterpret_cast<int>(&leaf->field28);
+        leaf->covers = GAME_FROM_ADDR32(unsigned short, GAME_ADDR32(&leaf->covers));
     }
-    offset = leaf->field1c;
-    if (leaf->field08) {
-        leaf->field1c = reinterpret_cast<int>(base) + offset;
-        for (int i = 0; i < leaf->field08; i++)
-            EndianSwap(reinterpret_cast<PropBSPLeafPairView*>(leaf->field1c)[i]);
+    offset = leaf->pairs;
+    if (leaf->pairCount) {
+        leaf->pairs = GAME_ADDR32(base) + offset;
+        for (int i = 0; i < leaf->pairCount; i++)
+            EndianSwap(GAME_FROM_ADDR32(PropBSPLeafPairView, leaf->pairs)[i]);
     } else {
-        leaf->field1c = reinterpret_cast<int>(&leaf->field1c);
+        leaf->pairs = GAME_ADDR32(&leaf->pairs);
     }
     offset = leaf->field24;
     if (leaf->field04) {
-        leaf->field24 = reinterpret_cast<int>(base) + offset;
+        leaf->field24 = GAME_ADDR32(base) + offset;
         for (int i = 0; i < leaf->field04; i++)
-            ChangeEndian(reinterpret_cast<short*>(leaf->field24)[i]);
+            ChangeEndian(GAME_FROM_ADDR32(short, leaf->field24)[i]);
     } else {
-        leaf->field24 = reinterpret_cast<int>(&leaf->field24);
+        leaf->field24 = GAME_ADDR32(&leaf->field24);
     }
 }
 
 void PatchUpPropBSPTreeNode(char* base, _PropBSPNode* node) {
     EndianSwap(*node);
-    node->front.offset = reinterpret_cast<int>(base) + node->front.offset;
-    node->back.offset = reinterpret_cast<int>(base) + node->back.offset;
+    node->front.offset = GAME_ADDR32(base) + node->front.offset;
+    node->back.offset = GAME_ADDR32(base) + node->back.offset;
     if (node->frontIsLeaf)
         PatchUpPropBSPTreeLeaf(base, node->front.leaf);
     else

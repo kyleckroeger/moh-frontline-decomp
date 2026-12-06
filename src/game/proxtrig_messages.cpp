@@ -65,11 +65,7 @@ public:
 
 extern CScene g_scene;
 
-struct _PropBSPLeaf {
-    unsigned int count;
-    unsigned char unknown04[28];
-    unsigned short* triggers;
-};
+#include "game/PropBSP.h"
 
 struct _ProximityData {
     unsigned int previousTriggers;
@@ -205,8 +201,8 @@ void TriggerEnterAndLeaveMessages(BSGO_Basic* object, bool restore) {
         previous = proximity->previousLeaf->triggers;
         currentMask = proximity->triggers;
         previousMask = proximity->previousTriggers;
-        currentEnd = proximity->leaf->triggers + proximity->leaf->count;
-        previousEnd = proximity->previousLeaf->triggers + proximity->previousLeaf->count;
+        currentEnd = proximity->leaf->triggers + proximity->leaf->triggerCount;
+        previousEnd = proximity->previousLeaf->triggers + proximity->previousLeaf->triggerCount;
         currentBit = 1;
         previousBit = 1;
         for (;;) {

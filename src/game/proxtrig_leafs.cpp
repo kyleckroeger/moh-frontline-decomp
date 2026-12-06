@@ -64,16 +64,7 @@ struct TriggerObject_struct {
     BSObject* bsObject;
 };
 
-struct _PropBSPLeaf {
-    unsigned int triggerCount;
-    unsigned char unknown04[8];
-    float minX;
-    float maxX;
-    float minY;
-    float maxY;
-    unsigned char unknown1c[4];
-    unsigned short* triggers;
-};
+#include "game/PropBSP.h"
 
 struct _ProximityData {
     unsigned int previousTriggers;
@@ -129,21 +120,6 @@ void CheckLeafsTriggers(const _PropBSPLeaf* leaf, const CVector3& point, _Proxim
     data->previousLeaf = data->leaf;
     data->leaf = (_PropBSPLeaf*)leaf;
 }
-
-struct _PropBSPNode;
-
-union PBSPNodeOrLeaf {
-    _PropBSPNode* node;
-    _PropBSPLeaf* leaf;
-};
-
-struct _PropBSPNode {
-    float split;
-    PBSPNodeOrLeaf front;
-    PBSPNodeOrLeaf back;
-    bool frontIsLeaf;
-    bool backIsLeaf;
-};
 
 extern _PropBSPNode* g_pPBSPHead;
 

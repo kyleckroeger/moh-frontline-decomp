@@ -60,3 +60,10 @@ fields there, then convert its loader and its users.
   PatchUpMVDFile and three readers.
 - texture pack (2026-12-06, port dA2): include/game/CTexturePack.h (name and texture tables
   GAME_PTR32), texpack.cpp and three users (CTexture records not converted: runtime class).
+- animation .emt (2026-12-06, port dA2): animemot.cpp's three views of the file converted in place
+  (all stored pointers GAME_PTR32, relocations through GAME_ADDR32) and animdb's frame table; no
+  shared header yet (disc-formats.md).
+- prop BSP tree (2026-12-06, port dA2): include/game/PropBSP.h, propdat's PatchUpPropBSPTree*
+  and four readers (proxtrig_leafs/messages/point, AIFilter_astar).
+- dynamic mesh (2026-12-06, port dA2): include/game/CDMesh.h (header offsets GAME_PTR32), CDMesh::Init
+  and five users (CPartBin records not converted: runtime class built over the file).

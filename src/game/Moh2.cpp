@@ -460,7 +460,8 @@ struct _spritepolyvert {
 
 typedef CSprite::EPolyPrimType PolyPrimType;
 class CAnimObject { public: static void InitClass(CRenderList*, CScreen*); };
-class CDMesh { public: static void InitClass(CRenderList*); };
+#include "game/CDMesh.h"
+
 class UserInterface {
 public:
     void Draw(float);

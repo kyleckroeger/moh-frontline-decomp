@@ -59,16 +59,7 @@ struct DMSynthEntry {
     unsigned short t;
 };
 
-class CDMesh {
-public:
-    unsigned char unknown00[5];
-    unsigned char m_orientSource;
-    unsigned char unknown06[26];
-    int m_synthCount;
-    DMSynthEntry* m_synth;
-    unsigned char unknown28[40];
-    CharOrient3_t* m_orients;
-};
+#include "game/CDMesh.h"
 
 void DMClusterSynthesizeMatrices(unsigned long index, DMClusterObject_T* cluster, CDMesh* mesh, CharOrient3_t* orients) {
     DMSynthEntry* entry;
@@ -80,12 +71,12 @@ void DMClusterSynthesizeMatrices(unsigned long index, DMClusterObject_T* cluster
     CMatrix* mats;
     out = cluster->matrices[index];
     mats = &_scratchMats[1];
-    if (mesh->m_orientSource == 1)
-        base = mesh->m_orients;
+    if (mesh->m_version == 1)
+        base = (CharOrient3_t*)(short*)mesh->m_jointPositions;
     else
         base = (CharOrient3_t*)cluster->skeleton->shorts;
-    count = mesh->m_synthCount;
-    entry = mesh->m_synth;
+    count = mesh->m_refCount;
+    entry = (DMSynthEntry*)(unsigned char*)mesh->m_refs;
     while (count > 0) {
         bone = entry->bone;
         int parent = entry->parent;
