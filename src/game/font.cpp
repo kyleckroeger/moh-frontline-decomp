@@ -78,14 +78,7 @@ extern "C" int FONT_drawtexta(FONT*, float, float, const unsigned char*);
 extern "C" void FONT_installdriver(FONTDRIVER*);
 extern "C" void FONT_init();
 
-/* Inferred: the font record's scale at +56 and its owner at +112. */
-struct FONT {
-    unsigned char unknown00[56];
-    float m_scaleX;
-    float m_scaleY;
-    unsigned char unknown40[48];
-    CFont* m_owner;
-};
+#include "game/FontFile.h"
 
 /* Inferred: the screen's size queries (virtual slots +36 and +40). */
 #include "game/CScreen.h"

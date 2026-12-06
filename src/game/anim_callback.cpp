@@ -11,15 +11,18 @@
 // square, else barycentric weights in the quarter triangle (x, y) falls in.
 // The callbacks themselves and the rest of the file are not part of this unit.
 inline void ChangeEndian(short& value) {
+#ifndef GAME_LITTLE_ENDIAN
     unsigned char bytes[2];
     *reinterpret_cast<short*>(bytes) = value;
     unsigned char c = bytes[0];
     bytes[0] = bytes[1];
     bytes[1] = c;
     value = *reinterpret_cast<short*>(bytes);
+#endif
 }
 
 inline void ChangeEndian(int& value) {
+#ifndef GAME_LITTLE_ENDIAN
     unsigned char bytes[4];
     *reinterpret_cast<int*>(bytes) = value;
     unsigned char c = bytes[0];
@@ -29,6 +32,7 @@ inline void ChangeEndian(int& value) {
     bytes[1] = bytes[2];
     bytes[2] = c;
     value = *reinterpret_cast<int*>(bytes);
+#endif
 }
 
 inline void ChangeEndian(unsigned short& value) {

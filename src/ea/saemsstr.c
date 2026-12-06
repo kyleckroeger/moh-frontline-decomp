@@ -21,6 +21,8 @@
    inferred. */
 struct AEMSSTREAMREQUESTVIEW;
 
+#include "game/GamePtr32.h"
+
 struct AEMSCOMPDYNAMICPLAYER {
     void* def;
     unsigned char unknown04[8];
@@ -66,19 +68,19 @@ struct AEMSPLAYERBANKVIEW {
     unsigned char unknown00[2];
     unsigned char version;
     unsigned char unknown03[45];
-    AEMSSTREAMFILEVIEW* file;
-    AEMSSTREAMDEFVIEW* streams;
+    GAME_PTR32(AEMSSTREAMFILEVIEW) file;
+    GAME_PTR32(AEMSSTREAMDEFVIEW) streams;
 };
 
 struct AEMSPLAYERTABLEVIEW {
-    int* sounds;
+    GAME_PTR32(int) sounds;
     short count;
 };
 
 struct AEMSPLAYERDEFVIEW {
     unsigned char unknown00[12];
-    AEMSPLAYERTABLEVIEW* table;
-    AEMSPLAYERBANKVIEW* bank;
+    GAME_PTR32(AEMSPLAYERTABLEVIEW) table;
+    GAME_PTR32(AEMSPLAYERBANKVIEW) bank;
 };
 
 /* inferred: the request a stream status record carries (player, stream id,

@@ -11,6 +11,7 @@
 // functions are defined in reverse image order. The interpolation and matrix
 // functions after them are not part of this unit.
 inline void ChangeEndian(int& value) {
+#ifndef GAME_LITTLE_ENDIAN
     unsigned char bytes[4];
     *reinterpret_cast<int*>(bytes) = value;
     unsigned char c = bytes[0];
@@ -20,6 +21,7 @@ inline void ChangeEndian(int& value) {
     bytes[1] = bytes[2];
     bytes[2] = c;
     value = *reinterpret_cast<int*>(bytes);
+#endif
 }
 
 inline void EndianSwap(float& value, bool) {

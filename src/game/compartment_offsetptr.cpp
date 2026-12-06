@@ -14,9 +14,11 @@ struct CPTNode;
 struct CPTChunk;
 class CCPTMatBin;
 
+#include "game/GamePtr32.h"
+
 template <class T> __declspec(weak) void offsetPtr(T*& pointer, int base) {
     if (pointer)
-        pointer = reinterpret_cast<T*>(reinterpret_cast<int>(pointer) + base);
+        pointer = GAME_FROM_ADDR32(T, GAME_ADDR32(pointer) + base);
 }
 
 template void offsetPtr<ShapeFile>(ShapeFile*&, int);

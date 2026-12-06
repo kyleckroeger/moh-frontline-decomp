@@ -69,3 +69,15 @@ fields there, then convert its loader and its users.
   and five users (CPartBin records not converted: runtime class built over the file).
 - UIStudio screen data (2026-12-06, port dA2): UIStudio.c's PatchScrData and the record views in
   UIStudio.c, UISUtils.c, UISStack.c (GAME_PTR32 in place; no shared header yet).
+- AEMS system and module banks (2026-12-06, port dA2): saems.c's relocations and record views,
+  and the views in saemsamb, saemsmbf, saemsbnk, saemsstr (GAME_PTR32 in place).
+- fonts (2026-12-06, port dA2): include/game/FontFile.h (FONT's CFont slot GAME_PTR32), four units.
+- shape files (2026-12-06, port dA2): include/game/ShapeFile.h (no pointers), three of four views.
+- little-endian swaps (2026-12-06, port dA2): every byte-shuffling ChangeEndian is empty under
+  GAME_LITTLE_ENDIAN (17 files, research/tools/leguard.py).
+- offsetPtr (2026-12-06, port dA2): the six template bodies relocate through GAME_ADDR32 /
+  GAME_FROM_ADDR32 (local pointers copied out of a field round-trip on the PC).
+- property data, partly (2026-12-06, port dA2): propdat's BPDHeader, light volumes, tweakers and
+  the trigger core's strings and message lists, plus the same fields in proxtrig_leafs/messages/
+  point, light, lightvolman_volumes, staticmesh_cmshmatbin_dtor and AIFilter_global (poly path
+  points). The MOH_* records are not converted.

@@ -11,7 +11,7 @@
 // AnimFileFormat_t are named by the symbols; the record layouts are inferred
 // from the code. Notes on the forms: a blob's size is 'length + 4' computed
 // from a short local at each use; list entries are copied by small inlines
-// (the state-animation one takes the source first); the upload length is
+// (the transition one takes the source first); the upload length is
 // built as 'finish - start' plus the lead. The byte-swap helpers are reached
 // through one or two typed wrappers per field, which is what sets the order of
 // their stack temporaries; the header swap EndianSwap(AnimFileFormat_t&) is an
@@ -70,29 +70,29 @@ struct AnimBlob_t {
     unsigned short type;
     unsigned short length;
 };
-struct AnimTransition_t {
-    unsigned short state;
-    GAME_PTR32(AnimBlob_t) blob;
-};
-struct AnimTransList_t {
-    unsigned int count;
-    AnimTransition_t entries[1];
-};
 struct AnimStateAnim_t {
-    unsigned short values[5];
+    unsigned short state;
     GAME_PTR32(AnimBlob_t) blob;
 };
 struct AnimStateAnimList_t {
     unsigned int count;
     AnimStateAnim_t entries[1];
 };
+struct AnimTransition_t {
+    unsigned short values[5];
+    GAME_PTR32(AnimBlob_t) blob;
+};
+struct AnimTransList_t {
+    unsigned int count;
+    AnimTransition_t entries[1];
+};
 struct AnimEmotStateDef_t {
     unsigned short id;
     unsigned short flags;
     int callback;
-    GAME_PTR32(AnimTransList_t) transitions;
-    GAME_PTR32(AnimBlob_t) blob;
-    GAME_PTR32(AnimStateAnimList_t) anims;
+    GAME_PTR32(AnimStateAnimList_t) anims;  // +8 (AnimFileGetStateAnimList)
+    GAME_PTR32(AnimBlob_t) blob;            // +12: the state's plug-in data
+    GAME_PTR32(AnimTransList_t) transitions;  // +16 (AnimFileGetStateTransList)
 };
 
 struct AnimEmotStateList_t {
@@ -288,19 +288,19 @@ inline AnimBlob_t* CopyBlob(AnimBlob_t* from) {
     return 0;
 }
 
-inline void CopyTransEntry(AnimTransition_t* to, AnimTransition_t* from) {
+inline void CopyStateAnim(AnimStateAnim_t* to, AnimStateAnim_t* from) {
     to->state = from->state;
     to->blob = CopyBlob(from->blob);
 }
-inline AnimTransList_t* CopyTransList(AnimTransList_t* from) {
-    AnimTransList_t* to = (AnimTransList_t*)AnimCopyAlloc((from->count - 1) * sizeof(AnimTransition_t) + sizeof(AnimTransList_t));
+inline AnimStateAnimList_t* CopyStateAnimList(AnimStateAnimList_t* from) {
+    AnimStateAnimList_t* to = (AnimStateAnimList_t*)AnimCopyAlloc((from->count - 1) * sizeof(AnimStateAnim_t) + sizeof(AnimStateAnimList_t));
     to->count = from->count;
     for (unsigned int i = 0; i < to->count; i++)
-        CopyTransEntry(&to->entries[i], &from->entries[i]);
+        CopyStateAnim(&to->entries[i], &from->entries[i]);
     return to;
 }
 
-inline void CopyStateAnim(AnimStateAnim_t* from, AnimStateAnim_t* to) {
+inline void CopyTransEntry(AnimTransition_t* from, AnimTransition_t* to) {
     to->values[0] = from->values[0];
     to->values[1] = from->values[1];
     to->values[2] = from->values[2];
@@ -308,11 +308,11 @@ inline void CopyStateAnim(AnimStateAnim_t* from, AnimStateAnim_t* to) {
     to->values[4] = from->values[4];
     to->blob = CopyBlob(from->blob);
 }
-inline AnimStateAnimList_t* CopyStateAnimList(AnimStateAnimList_t* from) {
-    AnimStateAnimList_t* to = (AnimStateAnimList_t*)AnimCopyAlloc((from->count - 1) * sizeof(AnimStateAnim_t) + sizeof(AnimStateAnimList_t));
+inline AnimTransList_t* CopyTransList(AnimTransList_t* from) {
+    AnimTransList_t* to = (AnimTransList_t*)AnimCopyAlloc((from->count - 1) * sizeof(AnimTransition_t) + sizeof(AnimTransList_t));
     to->count = from->count;
     for (unsigned int i = 0; i < to->count; i++)
-        CopyStateAnim(&from->entries[i], &to->entries[i]);
+        CopyTransEntry(&from->entries[i], &to->entries[i]);
     return to;
 }
 
@@ -320,9 +320,9 @@ void CopyStateDef(AnimEmotStateDef_t* dst, AnimEmotStateDef_t* src) {
     dst->id = src->id;
     dst->flags = src->flags;
     dst->callback = src->callback;
-    dst->transitions = CopyTransList(src->transitions);
-    dst->blob = CopyBlob(src->blob);
     dst->anims = CopyStateAnimList(src->anims);
+    dst->blob = CopyBlob(src->blob);
+    dst->transitions = CopyTransList(src->transitions);
 }
 
 

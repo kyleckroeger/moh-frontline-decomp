@@ -15,7 +15,7 @@ void DebugMsg(const char*, ...);
 
 template <class T> void offsetPtr(T*& pointer, int base) {
     if (pointer)
-        pointer = reinterpret_cast<T*>(reinterpret_cast<int>(pointer) + base);
+        pointer = GAME_FROM_ADDR32(T, GAME_ADDR32(pointer) + base);
 }
 
 // The linked image keeps one copy of offsetPtr<void> (emitted with

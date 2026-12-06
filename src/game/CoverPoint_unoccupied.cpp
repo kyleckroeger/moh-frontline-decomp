@@ -6,6 +6,7 @@
 void DebugMsg(const char*, ...);
 
 inline void ChangeEndian(int& value) {
+#ifndef GAME_LITTLE_ENDIAN
     unsigned char bytes[4];
     *reinterpret_cast<int*>(bytes) = value;
     unsigned char c = bytes[0];
@@ -15,6 +16,7 @@ inline void ChangeEndian(int& value) {
     bytes[1] = bytes[2];
     bytes[2] = c;
     value = *reinterpret_cast<int*>(bytes);
+#endif
 }
 
 struct CoverPointTypes {

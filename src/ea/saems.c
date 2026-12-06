@@ -9,6 +9,8 @@
    module records, the timer's module view) or share one struct with anonymous unions
    (AEMSCOMPDYNAMIC's mode/connected byte and state words, the link's ends, the state's hooks).
    SNDAEMSI_destroyinstance returns int: it ends with li r3,0 (its callers ignore the value). */
+#include "game/GamePtr32.h"
+
 struct AEMSCOMPDYNAMIC;
 struct AEMSCOMPDYNAMICPLAYER;
 struct MODULE;
@@ -63,10 +65,10 @@ struct AEMSCOMPRECVIEW {
     unsigned char unknown05;
     unsigned char inputs;
     unsigned char unknown07;
-    AEMSLINKIDVIEW* links;
-    int* data0;
-    void* data1;
-    void* data2;
+    GAME_PTR32(AEMSLINKIDVIEW) links;
+    GAME_PTR32(int) data0;
+    GAME_PTR32(void) data1;
+    GAME_PTR32(void) data2;
 };
 
 /* inferred: a module's runtime lists (instance slots, live count, component
@@ -85,8 +87,8 @@ struct AEMSMODULERECVIEW {
     short components;
     unsigned char unknown06[2];
     int trigger;
-    char* definitions;
-    AEMSMODULELISTVIEW* list;
+    GAME_PTR32(char) definitions;
+    GAME_PTR32(AEMSMODULELISTVIEW) list;
 };
 
 /* inferred: a loaded bank's name and user value */
@@ -110,19 +112,19 @@ struct MODULEBANK {
     unsigned char version;
     unsigned char unknown03[9];
     int moduleCount;
-    char* modules;
+    GAME_PTR32(char) modules;
     unsigned short id;
     unsigned char unknown16[2];
     short globalLinkCount;
     unsigned char unknown1a[18];
-    AEMSGLOBALLINKVIEW* globalLinks;
-    AEMSBANKINFOVIEW* info;
-    void* extra;
+    GAME_PTR32(AEMSGLOBALLINKVIEW) globalLinks;
+    GAME_PTR32(AEMSBANKINFOVIEW) info;
+    GAME_PTR32(void) extra;
 };
 
 /* inferred: a reference list (offset, then count) */
 struct AEMSREFLISTVIEW {
-    int* refs;
+    GAME_PTR32(int) refs;
     short count;
 };
 
@@ -130,7 +132,7 @@ struct AEMSREFLISTVIEW {
 struct AEMSTRIGGERVIEW {
     short paramCount;
     unsigned char unknown02[2];
-    AEMSREFLISTVIEW* params;
+    GAME_PTR32(AEMSREFLISTVIEW) params;
     AEMSREFLISTVIEW lists[3];
 };
 
@@ -141,10 +143,10 @@ struct AEMSSYSTEMVIEW {
     short refCount;
     short triggerCount;
     short globalCount;
-    AEMSPARAMREFVIEW* params;
-    AEMSTRIGREFVIEW* refs;
-    AEMSTRIGGERVIEW* triggers;
-    AEMSREFLISTVIEW* globals;
+    GAME_PTR32(AEMSPARAMREFVIEW) params;
+    GAME_PTR32(AEMSTRIGREFVIEW) refs;
+    GAME_PTR32(AEMSTRIGGERVIEW) triggers;
+    GAME_PTR32(AEMSREFLISTVIEW) globals;
 };
 
 struct SNDGSVIEW {
@@ -488,23 +490,23 @@ int SNDAEMSI_addsystem(void* data) {
     SNDSYS_add100hzclient(AEMSI_timerupdate);
     sndaems.system = system;
     sndaems.handlerCount = 0;
-    system->params = (AEMSPARAMREFVIEW*)((int)system + (int)system->params);
-    sndaems.system->refs = (AEMSTRIGREFVIEW*)((int)system + (int)sndaems.system->refs);
-    sndaems.system->triggers = (AEMSTRIGGERVIEW*)((int)system + (int)sndaems.system->triggers);
-    sndaems.system->globals = (AEMSREFLISTVIEW*)((int)system + (int)sndaems.system->globals);
+    system->params = GAME_FROM_ADDR32(AEMSPARAMREFVIEW, GAME_ADDR32(system) + GAME_ADDR32(system->params));
+    sndaems.system->refs = GAME_FROM_ADDR32(AEMSTRIGREFVIEW, GAME_ADDR32(system) + GAME_ADDR32(sndaems.system->refs));
+    sndaems.system->triggers = GAME_FROM_ADDR32(AEMSTRIGGERVIEW, GAME_ADDR32(system) + GAME_ADDR32(sndaems.system->triggers));
+    sndaems.system->globals = GAME_FROM_ADDR32(AEMSREFLISTVIEW, GAME_ADDR32(system) + GAME_ADDR32(sndaems.system->globals));
     for (i = 0; i < sndaems.system->triggerCount; i++) {
         AEMSTRIGGERVIEW* trigger = &sndaems.system->triggers[i];
         int j;
 
-        trigger->params = (AEMSREFLISTVIEW*)((int)system + (int)trigger->params);
+        trigger->params = GAME_FROM_ADDR32(AEMSREFLISTVIEW, GAME_ADDR32(system) + GAME_ADDR32(trigger->params));
         for (j = 0; j < trigger->paramCount; j++)
-            trigger->params[j].refs = (int*)((int)system + (int)trigger->params[j].refs);
-        trigger->lists[0].refs = (int*)((int)system + (int)trigger->lists[0].refs);
-        trigger->lists[1].refs = (int*)((int)system + (int)trigger->lists[1].refs);
-        trigger->lists[2].refs = (int*)((int)system + (int)trigger->lists[2].refs);
+            trigger->params[j].refs = GAME_FROM_ADDR32(int, GAME_ADDR32(system) + GAME_ADDR32(trigger->params[j].refs));
+        trigger->lists[0].refs = GAME_FROM_ADDR32(int, GAME_ADDR32(system) + GAME_ADDR32(trigger->lists[0].refs));
+        trigger->lists[1].refs = GAME_FROM_ADDR32(int, GAME_ADDR32(system) + GAME_ADDR32(trigger->lists[1].refs));
+        trigger->lists[2].refs = GAME_FROM_ADDR32(int, GAME_ADDR32(system) + GAME_ADDR32(trigger->lists[2].refs));
     }
     for (i = 0; i < sndaems.system->globalCount; i++)
-        sndaems.system->globals[i].refs = (int*)((int)system + (int)sndaems.system->globals[i].refs);
+        sndaems.system->globals[i].refs = GAME_FROM_ADDR32(int, GAME_ADDR32(system) + GAME_ADDR32(sndaems.system->globals[i].refs));
     if (sndaems.system->globalCount > 0) {
         sndaems.globalState = (int*)SNDMEMI_allocz(sndaems.system->globalCount * 4);
         memset(sndaems.globalState, 0, sndaems.system->globalCount * 4);
@@ -545,15 +547,15 @@ void SNDAEMSI_resolvemodulebank(MODULEBANK* bank, char* name, int user) {
     bank->info = (AEMSBANKINFOVIEW*)SNDMEMI_allocz(16);
     memset(bank->info, 0, 16);
     if (bank->globalLinks) {
-        bank->globalLinks = (AEMSGLOBALLINKVIEW*)((int)bank->globalLinks + (int)bank);
+        bank->globalLinks = GAME_FROM_ADDR32(AEMSGLOBALLINKVIEW, GAME_ADDR32(bank->globalLinks) + GAME_ADDR32(bank));
         for (i = 0; i < bank->globalLinkCount; i++) {
-            bank->globalLinks[i].target += (int)bank;
+            bank->globalLinks[i].target += GAME_ADDR32(bank);
             bank->globalLinks[i].value = 0;
         }
     }
     if (bank->version >= 5 && bank->extra)
-        bank->extra = (void*)((int)bank->extra + (int)bank);
-    bank->modules = (char*)((int)bank->modules + (int)bank);
+        bank->extra = GAME_FROM_ADDR32(void, GAME_ADDR32(bank->extra) + GAME_ADDR32(bank));
+    bank->modules = GAME_FROM_ADDR32(char, GAME_ADDR32(bank->modules) + GAME_ADDR32(bank));
     for (i = 0; i < bank->moduleCount; i++) {
         AEMSMODULERECVIEW* module = bank->version >= 8 ? (AEMSMODULERECVIEW*)(bank->modules + i * 28)
                                                     : (AEMSMODULERECVIEW*)(bank->modules + i * 20);
@@ -568,29 +570,29 @@ void SNDAEMSI_resolvemodulebank(MODULEBANK* bank, char* name, int user) {
             module->list->instances[c] = 0;
         module->list->offsets = (int*)SNDMEMI_allocz(module->components * 4);
         offset = 0;
-        module->definitions = (char*)((int)module->definitions + (int)bank);
-        def = (AEMSCOMPRECVIEW*)module->definitions;
+        module->definitions = GAME_FROM_ADDR32(char, GAME_ADDR32(module->definitions) + GAME_ADDR32(bank));
+        def = (AEMSCOMPRECVIEW*)(char*)module->definitions;
         for (c = 0; c < module->components; c++) {
             int k;
 
-            def->links = (AEMSLINKIDVIEW*)((int)def->links + (int)bank);
+            def->links = GAME_FROM_ADDR32(AEMSLINKIDVIEW, GAME_ADDR32(def->links) + GAME_ADDR32(bank));
             for (k = 0; k < def->inputs; k++)
-                def->links[k].from = (int)bank + def->links[k].from;
+                def->links[k].from = GAME_ADDR32(bank) + def->links[k].from;
             if (def->kind == 4) {
-                def->data0 = (int*)((int)def->data0 + (int)bank);
-                if ((unsigned int)*def->data0 < (unsigned int)bank)
-                    *def->data0 = *def->data0 + (int)bank;
+                def->data0 = GAME_FROM_ADDR32(int, GAME_ADDR32(def->data0) + GAME_ADDR32(bank));
+                if ((unsigned int)*def->data0 < (unsigned int)GAME_ADDR32(bank))
+                    *def->data0 = *def->data0 + GAME_ADDR32(bank);
                 def->data1 = bank;
             } else if (def->kind == 6) {
-                def->data0 = (int*)((int)def->data0 + (int)bank);
+                def->data0 = GAME_FROM_ADDR32(int, GAME_ADDR32(def->data0) + GAME_ADDR32(bank));
             } else if (def->kind == 8 && def->data2) {
-                def->data2 = (void*)((int)def->data2 + (int)bank);
+                def->data2 = GAME_FROM_ADDR32(void, GAME_ADDR32(def->data2) + GAME_ADDR32(bank));
             } else if (def->kind == 17) {
-                def->data0 = (int*)((int)def->data0 + (int)bank);
+                def->data0 = GAME_FROM_ADDR32(int, GAME_ADDR32(def->data0) + GAME_ADDR32(bank));
             } else if (def->kind == 30) {
-                def->data0 = (int*)((int)def->data0 + (int)bank);
+                def->data0 = GAME_FROM_ADDR32(int, GAME_ADDR32(def->data0) + GAME_ADDR32(bank));
             } else if (def->kind == 25) {
-                def->data1 = (void*)((int)def->data1 + (int)bank);
+                def->data1 = GAME_FROM_ADDR32(void, GAME_ADDR32(def->data1) + GAME_ADDR32(bank));
             }
             module->list->offsets[c] = offset;
             offset += aemscompinfo[def->kind].componentSize;
@@ -606,7 +608,7 @@ void SNDAEMSI_resolvemodulebank(MODULEBANK* bank, char* name, int user) {
                                                             : (AEMSMODULERECVIEW*)(bank->modules + m * 20);
 
                 if (module->id == ref->module) {
-                    AEMSCOMPRECVIEW* def = (AEMSCOMPRECVIEW*)module->definitions;
+                    AEMSCOMPRECVIEW* def = (AEMSCOMPRECVIEW*)(char*)module->definitions;
                     int c;
 
                     for (c = 0; c < module->components; c++) {
@@ -632,7 +634,7 @@ void SNDAEMSI_resolvemodulebank(MODULEBANK* bank, char* name, int user) {
                                                             : (AEMSMODULERECVIEW*)(bank->modules + m * 20);
 
                 if (module->id == ref->module) {
-                    AEMSCOMPRECVIEW* def = (AEMSCOMPRECVIEW*)module->definitions;
+                    AEMSCOMPRECVIEW* def = (AEMSCOMPRECVIEW*)(char*)module->definitions;
                     int c;
 
                     for (c = 0; c < module->components; c++) {

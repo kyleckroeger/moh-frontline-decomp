@@ -64,6 +64,8 @@ struct TriggerMessagesView {
     unsigned int messages[1];
 };
 
+#include "game/GamePtr32.h"
+
 struct MOH_core_Struct {
     unsigned char unknown00[12];
     int enabled;
@@ -76,8 +78,8 @@ struct MOH_core_Struct {
     short size1;
     short size2;
     unsigned char unknown34[52];
-    TriggerMessagesView* deactivate;
-    TriggerMessagesView* activate;
+    GAME_PTR32(TriggerMessagesView) deactivate;
+    GAME_PTR32(TriggerMessagesView) activate;
 };
 
 struct BSObject;

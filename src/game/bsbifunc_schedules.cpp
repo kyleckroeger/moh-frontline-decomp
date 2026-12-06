@@ -127,6 +127,7 @@ int BSCleanUpBIFuncs() {
 }
 
 static inline void ChangeEndian(int& value) {
+#ifndef GAME_LITTLE_ENDIAN
     unsigned char bytes[4];
     *reinterpret_cast<int*>(bytes) = value;
     unsigned char c = bytes[0];
@@ -136,6 +137,7 @@ static inline void ChangeEndian(int& value) {
     bytes[1] = bytes[2];
     bytes[2] = c;
     value = *reinterpret_cast<int*>(bytes);
+#endif
 }
 static inline void ChangeEndian(unsigned int& value) {
     ChangeEndian(*reinterpret_cast<int*>(&value));
@@ -144,12 +146,14 @@ template <class T> inline void ChangeEndian(T& value) {
     ChangeEndian(*reinterpret_cast<unsigned int*>(&value));
 }
 static inline void ChangeEndian(short& value) {
+#ifndef GAME_LITTLE_ENDIAN
     unsigned char bytes[2];
     *reinterpret_cast<short*>(bytes) = value;
     unsigned char c = bytes[0];
     bytes[0] = bytes[1];
     bytes[1] = c;
     value = *reinterpret_cast<short*>(bytes);
+#endif
 }
 
 int BSResetBIFuncs() {

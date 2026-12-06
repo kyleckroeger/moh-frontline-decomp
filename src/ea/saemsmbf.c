@@ -10,6 +10,8 @@
    whether a load is pending. The global names come from the symbols;
    MODULEBANK is named by the mangled symbols, its members (and sndaems's)
    are inferred. */
+#include "game/GamePtr32.h"
+
 struct AEMSBANKINFOVIEW {
     int soundBank;
     int soundBank2;
@@ -24,7 +26,7 @@ struct MODULEBANK {
     unsigned int midiOffset;
     int soundBankSize;
     unsigned char unknown2c[4];
-    AEMSBANKINFOVIEW* info;
+    GAME_PTR32(AEMSBANKINFOVIEW) info;
 };
 
 struct SNDAEMSVIEW {

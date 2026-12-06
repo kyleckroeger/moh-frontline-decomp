@@ -23,11 +23,13 @@ struct _aifilter_simple_v3 {
     float z;
 };
 
+#include "game/GamePtr32.h"
+
 /* Inferred: a poly path record (id, point count, point offset). */
 struct BPDPolyPath {
     unsigned long id;
     int count;
-    _aifilter_simple_v3* points;
+    GAME_PTR32(_aifilter_simple_v3) points;
 };
 
 class CAISplinePathManager {
@@ -85,6 +87,7 @@ extern dwi::fast_vec<NoiseInfo> recent_sounds;
 int GetFrameCount();
 
 inline void ChangeEndian(int& value) {
+#ifndef GAME_LITTLE_ENDIAN
     unsigned char bytes[4];
     *reinterpret_cast<int*>(bytes) = value;
     unsigned char c = bytes[0];
@@ -94,6 +97,7 @@ inline void ChangeEndian(int& value) {
     bytes[1] = bytes[2];
     bytes[2] = c;
     value = *reinterpret_cast<int*>(bytes);
+#endif
 }
 
 inline void SwapPoint(_aifilter_simple_v3* point) {
@@ -109,7 +113,7 @@ void CAIFilterGlobal::CreateSplinePathManager(void* base, BPDPolyPath* paths, in
         int i;
         BPDPolyPath* p = paths;
         for (i = 0; i < count; i++, p++) {
-            p->points = (_aifilter_simple_v3*)((char*)base + (int)p->points);
+            p->points = GAME_FROM_ADDR32(_aifilter_simple_v3, GAME_ADDR32(base) + GAME_ADDR32(p->points));
             for (int j = 0; j < p->count; j++) {
                 SwapPoint(&p->points[j]);
             }

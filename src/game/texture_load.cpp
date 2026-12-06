@@ -40,12 +40,7 @@ struct Shape {
     unsigned char data[1];
 };
 
-/* inferred: a shape file: its "SHPG" tag and the offset of its shape */
-struct ShapeFile {
-    char tag[4];
-    unsigned char unknown04[16];
-    int shapeOffset;
-};
+#include "game/ShapeFile.h"
 
 void DebugMsg(const char*, ...);
 

@@ -48,6 +48,8 @@ public:
 #include "game/CQuaternion.h"
 
 
+#include "game/GamePtr32.h"
+
 struct MOH_particle_Struct {
     unsigned char unknown00[16];
     float position[3];
@@ -59,7 +61,7 @@ struct MOH_particle_Struct {
     float velocity[3];
     unsigned char unknownCC[24];
     float rotation_speed[2];
-    void* shape;
+    GAME_PTR32(void) shape;
 };
 
 class CDmaPacket;

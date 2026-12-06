@@ -12,13 +12,7 @@ extern "C" int FONT_getrecta(FONT*, const unsigned char*, float*, float*, float*
 
 class CFont;
 
-struct FONT {
-    unsigned char unknown00[56];
-    float m_scaleX;
-    float m_scaleY;
-    unsigned char unknown40[48];
-    CFont* m_owner;
-};
+#include "game/FontFile.h"
 
 #include "game/CScreen.h"
 

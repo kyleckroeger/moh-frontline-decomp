@@ -38,15 +38,18 @@ void* TLT_LoadFileFromLevelBigFile(const char*, int*);
 void TLT_CloseFile(void*);
 
 inline void ChangeEndian(short& value) {
+#ifndef GAME_LITTLE_ENDIAN
     unsigned char bytes[2];
     *reinterpret_cast<short*>(bytes) = value;
     unsigned char c = bytes[0];
     bytes[0] = bytes[1];
     bytes[1] = c;
     value = *reinterpret_cast<short*>(bytes);
+#endif
 }
 
 inline void ChangeEndian(int& value) {
+#ifndef GAME_LITTLE_ENDIAN
     unsigned char bytes[4];
     *reinterpret_cast<int*>(bytes) = value;
     unsigned char c = bytes[0];
@@ -56,9 +59,11 @@ inline void ChangeEndian(int& value) {
     bytes[1] = bytes[2];
     bytes[2] = c;
     value = *reinterpret_cast<int*>(bytes);
+#endif
 }
 
 inline void ChangeEndian(unsigned int& value) {
+#ifndef GAME_LITTLE_ENDIAN
     unsigned char bytes[4];
     *reinterpret_cast<unsigned int*>(bytes) = value;
     unsigned char c = bytes[0];
@@ -68,6 +73,7 @@ inline void ChangeEndian(unsigned int& value) {
     bytes[1] = bytes[2];
     bytes[2] = c;
     value = *reinterpret_cast<unsigned int*>(bytes);
+#endif
 }
 
 inline void ChangeEndian(unsigned short& value) {
@@ -93,11 +99,13 @@ inline void EndianSwapList(unsigned long* values) {
         ChangeEndian(values[i]);
 }
 
+#include "game/GamePtr32.h"
+
 template <class T> void offsetPtr(T*& pointer, int base);
 
 template <class T> void offsetPtr(T*& pointer, int base) {
     if (pointer)
-        pointer = reinterpret_cast<T*>(reinterpret_cast<int>(pointer) + base);
+        pointer = GAME_FROM_ADDR32(T, GAME_ADDR32(pointer) + base);
 }
 
 class CMatrix;
@@ -143,18 +151,18 @@ struct MOH_core_Struct {
     short field3a;
     short field3c;
     unsigned char unknown3e[2];
-    char* field40;
-    unsigned long* field44;
+    GAME_PTR32(char) field40;
+    GAME_PTR32(unsigned long) field44;
     int field48;
-    char* field4c;
+    GAME_PTR32(char) field4c;
     unsigned long field50;
-    char* field54;
-    unsigned long* field58;
-    unsigned long* field5c;
-    unsigned long* field60;
-    unsigned long* field64;
-    unsigned long* field68;
-    void* field6c;
+    GAME_PTR32(char) field54;
+    GAME_PTR32(unsigned long) field58;  // message lists (proxtrig_messages, proxtrig_point)
+    GAME_PTR32(unsigned long) field5c;
+    GAME_PTR32(unsigned long) field60;
+    GAME_PTR32(unsigned long) field64;
+    GAME_PTR32(unsigned long) field68;
+    GAME_PTR32(unsigned long) field6c;
 };
 
 struct MOH_fogParams_Struct {
@@ -171,8 +179,8 @@ struct MOH_animatedLight_Struct {
     MOH_core_Struct core;
     unsigned char unknown70[2];
     short field72;
-    unsigned long* field74;
-    float* field78;
+    GAME_PTR32(unsigned long) field74;
+    GAME_PTR32(float) field78;
 };
 
 struct MOH_playerPathController_Struct {
@@ -243,7 +251,7 @@ struct MOH_particle_Struct {
     int fielde0;
     int fielde4;
     int fielde8;
-    void* fieldec;
+    GAME_PTR32(void) fieldec;  // the particle shape
 };
 
 struct MOH_mechanicEnvMod_Struct {
@@ -342,9 +350,9 @@ struct BPDLightVolume {
     float field10;
     float field14;
     int planeCount;
-    PropPlane4* planes;
+    GAME_PTR32(PropPlane4) planes;
     int lightCount;
-    BPDLight* lights;
+    GAME_PTR32(BPDLight) lights;
     int field28;
     int field2c;
 };
@@ -362,8 +370,8 @@ struct BPDLightVolume;
 struct BPDParticleTweaker;
 
 struct BPDParticleTweaker {
-    char* field00;
-    void* field04;
+    GAME_PTR32(char) field00;
+    GAME_PTR32(void) field04;
 };
 
 struct BPDHeader {
@@ -371,23 +379,23 @@ struct BPDHeader {
     int field04;
     int field08;
     int field0c;
-    BPDPolyPath* paths;
+    GAME_PTR32(BPDPolyPath) paths;
     int pathCount;
-    BPDPathFindingNode* nodes;
+    GAME_PTR32(BPDPathFindingNode) nodes;
     int nodeCount;
-    void** field20;
+    GAME_PTR32(GAME_PTR32(void)) field20;  // particle shapes
     int field24;
-    void* field28;
+    GAME_PTR32(void) field28;  // the trigger records
     int field2c;
-    MOH_particle_Struct* field30;
+    GAME_PTR32(MOH_particle_Struct) field30;
     int field34;
-    MOH_animatedLight_Struct* field38;
+    GAME_PTR32(MOH_animatedLight_Struct) field38;
     int field3c;
-    BPDLightVolume* field40;
+    GAME_PTR32(BPDLightVolume) field40;
     int field44;
-    BPDParticleTweaker* field48;
+    GAME_PTR32(BPDParticleTweaker) field48;
     int field4c;
-    BPDParticleTweaker* field50;
+    GAME_PTR32(BPDParticleTweaker) field50;
     int field54;
 };
 
@@ -1012,35 +1020,35 @@ void RestartPlayer(int player) {
 
 void PatchUpCore(MOH_core_Struct* core) {
     if (core->field58) {
-        core->field58 = reinterpret_cast<unsigned long*>(reinterpret_cast<int>(core) + reinterpret_cast<int>(core->field58));
+        core->field58 = GAME_FROM_ADDR32(unsigned long, GAME_ADDR32(core) + GAME_ADDR32(core->field58));
         EndianSwapList(core->field58);
     }
     if (core->field5c) {
-        core->field5c = reinterpret_cast<unsigned long*>(reinterpret_cast<int>(core) + reinterpret_cast<int>(core->field5c));
+        core->field5c = GAME_FROM_ADDR32(unsigned long, GAME_ADDR32(core) + GAME_ADDR32(core->field5c));
         EndianSwapList(core->field5c);
     }
     if (core->field60) {
-        core->field60 = reinterpret_cast<unsigned long*>(reinterpret_cast<int>(core) + reinterpret_cast<int>(core->field60));
+        core->field60 = GAME_FROM_ADDR32(unsigned long, GAME_ADDR32(core) + GAME_ADDR32(core->field60));
         EndianSwapList(core->field60);
     }
     if (core->field64) {
-        core->field64 = reinterpret_cast<unsigned long*>(reinterpret_cast<int>(core) + reinterpret_cast<int>(core->field64));
+        core->field64 = GAME_FROM_ADDR32(unsigned long, GAME_ADDR32(core) + GAME_ADDR32(core->field64));
         EndianSwapList(core->field64);
     }
     if (core->field44) {
-        core->field44 = reinterpret_cast<unsigned long*>(reinterpret_cast<int>(core) + reinterpret_cast<int>(core->field44));
+        core->field44 = GAME_FROM_ADDR32(unsigned long, GAME_ADDR32(core) + GAME_ADDR32(core->field44));
         EndianSwapList(core->field44);
     }
     if (core->field68) {
-        core->field68 = reinterpret_cast<unsigned long*>(reinterpret_cast<int>(core) + reinterpret_cast<int>(core->field68));
+        core->field68 = GAME_FROM_ADDR32(unsigned long, GAME_ADDR32(core) + GAME_ADDR32(core->field68));
         EndianSwapList(core->field68);
     }
     if (core->field40)
-        core->field40 = reinterpret_cast<char*>(reinterpret_cast<int>(core) + reinterpret_cast<int>(core->field40));
+        core->field40 = GAME_FROM_ADDR32(char, GAME_ADDR32(core) + GAME_ADDR32(core->field40));
     if (core->field4c)
-        core->field4c = reinterpret_cast<char*>(reinterpret_cast<int>(core) + reinterpret_cast<int>(core->field4c));
+        core->field4c = GAME_FROM_ADDR32(char, GAME_ADDR32(core) + GAME_ADDR32(core->field4c));
     if (core->field54)
-        core->field54 = reinterpret_cast<char*>(reinterpret_cast<int>(core) + reinterpret_cast<int>(core->field54));
+        core->field54 = GAME_FROM_ADDR32(char, GAME_ADDR32(core) + GAME_ADDR32(core->field54));
     if (core->field6c)
         core->field6c = 0;
 }
@@ -1057,36 +1065,36 @@ template <class T> inline void PatchUpAnimatedLightArrays(T* light, int base) {
 }
 
 int PatchUpAllPropertyData(BPDHeader* header) {
-    offsetPtr(header->field28, (int)header);
+    offsetPtr(header->field28, GAME_ADDR32(header));
     TriggerObject_struct* trigger = g_pTriggerObjects;
-    char* start = (char*)header->field28;
+    char* start = (char*)GAME_FROM_ADDR32(void, GAME_ADDR32(header->field28));
     unsigned int count = header->field2c;
     char* cursor = start;
-    int base = (int)header;
+    int base = GAME_ADDR32(header);
     if (header->field24) {
-        offsetPtr(header->field20, (int)header);
+        offsetPtr(header->field20, GAME_ADDR32(header));
         for (int i = 0; i < header->field24; i++) {
             ChangeEndian(header->field20[i]);
             offsetPtr(header->field20[i], base);
-            CParticleSystem::Register((ShapeFile*)header->field20[i]);
+            CParticleSystem::Register(GAME_FROM_ADDR32(ShapeFile, GAME_ADDR32(header->field20[i])));
         }
     }
     if (header->field30) {
         MOH_particle_Struct* particle = header->field30;
-        offsetPtr(particle, (int)header);
+        offsetPtr(particle, GAME_ADDR32(header));
         for (int i = 0; i < header->field34; i++) {
             EndianSwap(*(xyzProperty_Struct*)particle);
             EndianSwap(*particle);
             offsetPtr(particle->fieldec, base);
             particle++;
         }
-        char* data = (char*)header->field30;
-        offsetPtr(data, (int)header);
+        char* data = (char*)(MOH_particle_Struct*)header->field30;
+        offsetPtr(data, GAME_ADDR32(header));
         CParticleSystem::Register(data, header->field34);
     }
     if (header->field38) {
         MOH_animatedLight_Struct* light = header->field38;
-        offsetPtr(light, (int)header);
+        offsetPtr(light, GAME_ADDR32(header));
         for (int i = 0; i < header->field3c; i++) {
             EndianSwap(*(xyzProperty_Struct*)light);
             EndianSwap(*light);
@@ -1096,12 +1104,12 @@ int PatchUpAllPropertyData(BPDHeader* header) {
                 EndianSwap(light->field78[j], true);
             light++;
         }
-        char* data = (char*)header->field38;
-        offsetPtr(data, (int)header);
+        char* data = (char*)(MOH_animatedLight_Struct*)header->field38;
+        offsetPtr(data, GAME_ADDR32(header));
         CLight::Register(data, header->field3c);
     }
     if (header->field40) {
-        offsetPtr(header->field40, (int)header);
+        offsetPtr(header->field40, GAME_ADDR32(header));
         for (int i = 0; i < header->field44; i++) {
             EndianSwap(header->field40[i]);
             if (header->field40[i].planeCount > 0) {
@@ -1117,7 +1125,7 @@ int PatchUpAllPropertyData(BPDHeader* header) {
         }
     }
     if (header->field48) {
-        offsetPtr(header->field48, (int)header);
+        offsetPtr(header->field48, GAME_ADDR32(header));
         for (int i = 0; i < header->field4c; i++) {
             EndianSwap(header->field48[i]);
             if (header->field48[i].field00)
@@ -1127,7 +1135,7 @@ int PatchUpAllPropertyData(BPDHeader* header) {
         }
     }
     if (header->field50) {
-        offsetPtr(header->field50, (int)header);
+        offsetPtr(header->field50, GAME_ADDR32(header));
         for (int i = 0; i < header->field54; i++) {
             EndianSwap(header->field50[i]);
             if (header->field50[i].field00)
@@ -1137,7 +1145,7 @@ int PatchUpAllPropertyData(BPDHeader* header) {
         }
     }
     if (header->paths) {
-        offsetPtr(header->paths, (int)header);
+        offsetPtr(header->paths, GAME_ADDR32(header));
         for (int i = 0; i < header->pathCount; i++)
             EndianSwap(header->paths[i]);
     }
@@ -1216,12 +1224,12 @@ int PatchUpAllPropertyData(BPDHeader* header) {
             case 9:
                 EndianSwap(*(MOH_particle_Struct*)trigger->core);
                 PatchUpCore(trigger->core);
-                offsetPtr(((MOH_particle_Struct*)trigger->core)->fieldec, (int)header);
+                offsetPtr(((MOH_particle_Struct*)trigger->core)->fieldec, GAME_ADDR32(header));
                 break;
             case 14:
                 EndianSwap(*(MOH_animatedLight_Struct*)trigger->core);
                 PatchUpCore(trigger->core);
-                PatchUpAnimatedLightArrays((MOH_animatedLight_Struct*)trigger->core, (int)cursor);
+                PatchUpAnimatedLightArrays((MOH_animatedLight_Struct*)trigger->core, GAME_ADDR32(cursor));
                 break;
             case 10:
                 EndianSwap(*(MOH_projectileGenerator_Struct*)trigger->core);

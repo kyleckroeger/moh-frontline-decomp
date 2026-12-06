@@ -160,15 +160,17 @@ struct BPDLight {
 
 struct PropPlane4;
 
+#include "game/GamePtr32.h"
+
 struct BPDLightVolume {
     float centre[3];
     float unknown0c;
     float unknown10;
     float unknown14;
     int planeCount;
-    PropPlane4* planes;
+    GAME_PTR32(PropPlane4) planes;
     int lightCount;
-    BPDLight* lights;
+    GAME_PTR32(BPDLight) lights;
     int unknown28;
     int unknown2c;
 };
@@ -182,6 +184,8 @@ BPDLight g_DefaultLights[4] = {
 
 BPDLightVolume g_DefaultLightVolume = {{0.0f, 0.0f, 0.0f}, 0.0f, 0.0f, 0.0f, 0, 0, 4, g_DefaultLights, 0, 0};
 
+typedef unsigned char LightColorFrame[4];
+
 /* inferred: an animated light's record (position, range, mode, frames, colours, intensities) */
 struct MOH_animatedLight_Struct {
     unsigned char unknown00[16];
@@ -194,8 +198,8 @@ struct MOH_animatedLight_Struct {
     unsigned char mode;
     unsigned char unknown71;
     short frameCount;
-    unsigned char (*colors)[4];
-    float* intensities;
+    GAME_PTR32(LightColorFrame) colors;
+    GAME_PTR32(float) intensities;
 };
 
 class CTriangle;

@@ -9,6 +9,8 @@
    members (and sndaems's) follow saemsmbf.c and are inferred, and the local
    names are not original. Compiled as C++ like the rest of the sound
    library. */
+#include "game/GamePtr32.h"
+
 struct AEMSBANKINFOVIEW {
     int soundBank;
     int soundBank2;
@@ -23,7 +25,7 @@ struct MODULEBANK {
     unsigned int midiOffset;
     int soundBankSize;
     unsigned char unknown2c[4];
-    AEMSBANKINFOVIEW* info;
+    GAME_PTR32(AEMSBANKINFOVIEW) info;
 };
 
 struct SNDAEMSVIEW {
@@ -62,12 +64,12 @@ int SNDAEMSI_addmodulebank(void* data, char* name, int flag, void* (*realloc)(vo
     }
 
     if (bank->patchOffset) {
-        patchResult = SNDbankadd(&patchBank, (void*)(bank->patchOffset + (unsigned int)data));
+        patchResult = SNDbankadd(&patchBank, GAME_FROM_ADDR32(void, bank->patchOffset + (unsigned int)GAME_ADDR32(data)));
         if (patchResult < 0)
             return patchResult;
     }
     if (bank->midiOffset) {
-        midiResult = SNDbankadd(&midiBank, (void*)(bank->midiOffset + (unsigned int)data));
+        midiResult = SNDbankadd(&midiBank, GAME_FROM_ADDR32(void, bank->midiOffset + (unsigned int)GAME_ADDR32(data)));
         if (midiResult < 0)
             return midiResult;
     }

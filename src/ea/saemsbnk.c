@@ -9,6 +9,8 @@
    symbols; the player, definition, play settings, voice and sndgs views
    (fields named by use) and the clamp helper are inferred, following
    saemsstr.c. */
+#include "game/GamePtr32.h"
+
 struct AEMSCOMPDYNAMICPLAYER {
     void* def;
     unsigned char unknown04[8];
@@ -61,7 +63,7 @@ struct AEMSPLAYEROUTPUTSVIEW {
 };
 
 struct AEMSPLAYERTABLEVIEW {
-    int* sounds;
+    GAME_PTR32(int) sounds;
     short count;
 };
 
@@ -69,14 +71,14 @@ struct AEMSPLAYERBANKVIEW {
     unsigned char unknown00[2];
     unsigned char version;
     unsigned char unknown03[45];
-    int* bank;
+    GAME_PTR32(int) bank;
 };
 
 struct AEMSPLAYERDEFVIEW {
     unsigned char unknown00[8];
-    AEMSPLAYEROUTPUTSVIEW* outputs;
-    AEMSPLAYERTABLEVIEW* table;
-    AEMSPLAYERBANKVIEW* bank;
+    GAME_PTR32(AEMSPLAYEROUTPUTSVIEW) outputs;
+    GAME_PTR32(AEMSPLAYERTABLEVIEW) table;
+    GAME_PTR32(AEMSPLAYERBANKVIEW) bank;
 };
 
 struct SNDVOICEVIEW {

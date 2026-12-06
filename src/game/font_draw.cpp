@@ -36,23 +36,7 @@ struct FontDataView {
 #include "game/CFont.h"
 
 
-struct FONT {
-    unsigned char unknown00[28];
-    int shapeOffset;
-    unsigned char unknown20[80];
-    CFont* font;
-};
-
-struct FONTCHAR {
-    unsigned char unknown00[2];
-    unsigned char u;
-    unsigned char v;
-    unsigned short width;
-    unsigned short height;
-    unsigned char unknown08;
-    signed char xOffset;
-    signed char yOffset;
-};
+#include "game/FontFile.h"
 
 struct FontPacketCharView {
     unsigned char u;

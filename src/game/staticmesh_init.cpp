@@ -22,10 +22,7 @@ struct Shape {
     unsigned char data[1];
 };
 
-struct ShapeFile {
-    unsigned char unknown00[20];
-    int shapeOffset;
-};
+#include "game/ShapeFile.h"
 
 class CMSHMatBin;
 

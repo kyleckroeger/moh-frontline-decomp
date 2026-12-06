@@ -59,10 +59,12 @@ struct LightView {
     unsigned char unknown2c[4];
 };
 
+#include "game/GamePtr32.h"
+
 struct BPDLightVolume {
     unsigned char unknown00[32];
     int count;
-    LightView* lights;
+    GAME_PTR32(LightView) lights;
 };
 
 /* inferred: a dynamic light object (position through slot +64) */

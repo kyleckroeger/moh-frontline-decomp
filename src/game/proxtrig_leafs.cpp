@@ -30,6 +30,8 @@ struct PropPlane4 {
     float x, y, z, d;
 };
 
+#include "game/GamePtr32.h"
+
 struct BPDLightVolume {
     float field00;
     float field04;
@@ -38,7 +40,7 @@ struct BPDLightVolume {
     float field10;
     float field14;
     int planeCount;
-    PropPlane4* planes;
+    GAME_PTR32(PropPlane4) planes;
     unsigned char unknown20[16];
 };
 
@@ -48,12 +50,12 @@ struct MOH_core_Struct {
     unsigned char unknown10[56];
     int field48;
     unsigned char unknown4c[12];
-    unsigned long* field58;
-    unsigned long* field5c;
-    unsigned long* field60;
-    unsigned long* field64;
-    unsigned long* field68;
-    void* field6c;
+    GAME_PTR32(unsigned long) field58;
+    GAME_PTR32(unsigned long) field5c;
+    GAME_PTR32(unsigned long) field60;
+    GAME_PTR32(unsigned long) field64;
+    GAME_PTR32(unsigned long) field68;
+    GAME_PTR32(unsigned long) field6c;
 };
 
 struct BSObject;

@@ -91,10 +91,10 @@ struct MOH_core_Struct {
     unsigned char unknown3c[12];
     int crc;
     unsigned char unknown4c[12];
-    TriggerMessagesView* enter;
-    TriggerMessagesView* leave;
-    TriggerMessagesView* restoreEnter;
-    TriggerMessagesView* restoreLeave;
+    GAME_PTR32(TriggerMessagesView) enter;
+    GAME_PTR32(TriggerMessagesView) leave;
+    GAME_PTR32(TriggerMessagesView) restoreEnter;
+    GAME_PTR32(TriggerMessagesView) restoreLeave;
 };
 
 struct TriggerObject_struct {

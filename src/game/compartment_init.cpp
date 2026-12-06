@@ -18,10 +18,8 @@ void GXInitTlutObj(void*, void*, GXTlutFmt, unsigned short);
 inline void* operator new(unsigned long, void* p) { return p; }
 template <class T> void offsetPtr(T*&, int);
 
-struct ShapeFile {
-    unsigned char unknown00[0x14];
-    int m_shapeOffset;
-};
+#include "game/ShapeFile.h"
+
 struct ShapeHeader {
     unsigned int m_type : 8;
     int m_paletteOffset : 24;
@@ -101,7 +99,7 @@ inline void CCPTMatBin::Load(int base) {
     offsetPtr(m_shape, base);
     if (!m_shape)
         return;
-    ShapeHeader* header = (ShapeHeader*)((char*)m_shape + m_shape->m_shapeOffset);
+    ShapeHeader* header = (ShapeHeader*)((char*)m_shape + m_shape->shapeOffset);
     if (((int)header & 0x10) != 0x10)
         return;
     PaletteHeader* palette = GetPalette(header);

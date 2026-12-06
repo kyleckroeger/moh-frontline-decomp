@@ -20,17 +20,17 @@ Ranked by units.
 | level contents (levelfile.lfc) | toilet.cpp TLT_LoadLevelContentsFile | header, entry (LevelFileContentsStruct_), pair; per-type records | 25 / 25 | **game/LevelFileContents.h (done)** | header.entries, entry.data, pair value of types 0/4 (names); record views' name fields | LE, swapped |
 | static mesh | staticmesh_init.cpp, staticmesh.cpp | StaticMesh, mesh nodes | 28 / 5 | **game/StaticMeshFile.h (done, materials excepted)** | 17 offsetPtr fields (staticmesh_init) | BE, raw |
 | UIStudio screens | IStudioFuncs.cpp, UIStudio.c | screen data, controls, maps, events, objects | 20 / 3 | no; **GAME_PTR32 in place (done)** | 17 in UIStudio.c (PatchScrData) | BE, raw |
-| AEMS sound banks | sound.cpp, saems*.c, snddrv.c | bank, module headers | 19 / 5 | no | `(int)bank->modules + (int)bank` (21 in snddrv.c) | BE, raw (EA) |
+| AEMS sound banks | sound.cpp, saems*.c, snddrv.c | system, bank (MODULEBANK), module and component records | 19 / 5 | no; **GAME_PTR32 in place (done)** | 21 relocations in saems.c | BE, raw (EA) |
 | weapon parameters | weaponfactory.cpp | weapon property records | 18 / 14 | no | none found | LE, swapped (27 ChangeEndian) |
-| shape files (decal, skybox, particles) | texture_load.cpp, decal, skybox | ShapeFile | 17 / 4 | no | ? | BE, raw |
+| shape files (decal, skybox, particles) | texture_load.cpp, decal, skybox | ShapeFile | 17 / 4 | **game/ShapeFile.h (3 of 4 views)** | first shape at +0x14, added on use | BE, raw |
 | collision database (CDB) | compartment_sharedsize.cpp, cdbobject_init.cpp, cdbobject_offsetptr.cpp | CDB, groups, leaves, branches, tris | 11 / 11 | **game/CDBFile.h (done)** | 12+7 offsetPtr | BE, raw |
-| fonts (.gfn) | font.cpp (CFont), MakeFont | font header, glyph table | 10 / 0 | no | ? | BE, raw |
+| fonts (.gfn) | font.cpp (CFont), MakeFont | FONT, FONTCHAR | 10 / 4 | **game/FontFile.h (done)** | shape offset (+0x1c, added on use); CFont slot +0x70 | BE, raw |
 | skeleton | skeleton.cpp CharRelocateSkeleton | CharSkel_t, joints, hierarchy | 9 / 4 | **game/CharSkel.h (done)** | joint, hierarchy, bone pointers | LE, swapped |
 | prop BSP tree | propdat.cpp LoadPropBSPTree | PBSPHeader, nodes, leaves | 8 / 5 | **game/PropBSP.h (done)** | node/leaf links, 5 leaf lists | LE, swapped |
 | compartment (CPT) | compartment_sharedsize.cpp, compartment_init.cpp, compartment_offsetptr.cpp | CPTHeader, nodes, chunks, swaps, display lists | 9 / 9 | **game/CPTFile.h (done but texswap views)** | 28+9 offsetPtr | BE, raw |
 | dynamic mesh | AnimObjFactory.cpp, dmesh.cpp | CDMesh | 7 / 6 | **game/CDMesh.h (done but the CPartBin records)** | 11 header offsets + 2 per part | BE, raw |
 | motion data (.mvd) | staticobjfactory_patchmvd.cpp | MotionData, frames | 6 / 4 | **game/MotionData.h (done)** | none | LE, swapped |
-| property data (BPD) | propdat.cpp PatchUpAllPropertyData | BPDHeader and ~12 record types | 5 / 1 | no | 23 offsetPtr instantiations | LE, swapped (291 ChangeEndian) |
+| property data (BPD) | propdat.cpp PatchUpAllPropertyData | BPDHeader and ~12 record types | ~41 units view a record | no; **header, core, light volumes, poly paths GAME_PTR32 in place**; the MOH_* records not | 23 offsetPtr instantiations | LE, swapped (291 ChangeEndian) |
 | texture pack | texpack.cpp | CTexturePack | 4 / 4 | **game/CTexturePack.h (done but the CTexture records)** | 5 offsetPtr | BE, raw |
 | object collision data | AnimObjFactory.cpp | CObjLocationCollisionData, boxes | 4 / 3 | no | none | LE, swapped |
 | bullet parameters | bulletfactory.cpp | bullet property records | 3 / 0 | no | none | LE, swapped |
@@ -240,13 +240,14 @@ into game memory (DWI_alloc), so 32 bits is right for them too.
   `(unsigned char*)(GAME_PTR32(unsigned char)*)file->frames` (a no-op cast pair on the
   GameCube). include/ added to animdb.json. mainloop only names the type.
 - Both units VERIFIED; PC errors animemot 14 -> 0, animdb 0 -> 0.
-- Left for a shared header (include/game/AnimFile.h): the copier's names for a state's +8 and
-  +16 lists are swapped against the symbols. AnimFileGetStateAnimList reads +8 (entries: id,
-  plug-in data) and AnimFileGetStateTransList +16 (entries: five shorts, blob), and the
-  relocator agrees; the copier calls +8 `transitions` (AnimTransition_t {state, blob}) and +16
-  `anims` (AnimStateAnim_t {values[5], blob}). The count fields also differ in type per view
-  (`int`, `long`, `unsigned int`), which sets signed or unsigned compares, so one merged view
-  needs per-loop checks.
+- The copier's names for a state's +8 and +16 lists were swapped against the symbols
+  (AnimFileGetStateAnimList reads +8: entries id + plug-in data; AnimFileGetStateTransList
+  +16: five shorts + blob; the relocator agrees). Renamed 2026-12-06 (dA2, names only,
+  VERIFIED): +8 `anims` (AnimStateAnimList_t of AnimStateAnim_t), +16 `transitions`
+  (AnimTransList_t of AnimTransition_t), and the copy inlines with them.
+- Left for a shared header (include/game/AnimFile.h): the three views' count fields differ in
+  type (`int`, `long`, `unsigned int`), which sets signed or unsigned compares, so one merged
+  view needs per-loop checks.
 
 ### Prop BSP tree (PBSPHeader, _PropBSPNode, _PropBSPLeaf), 2026-12-06 [port dA2]
 
@@ -319,6 +320,109 @@ table as `char*`).
   `UISParam_t`: pointers in a 32-bit slot; a runtime hazard, not a file format). A shared
   header (include/game/UISScreen.h) would merge the three files' views: UIStudio's
   `UISMapAction_t` {type, state, data} and UISUtils' {type, control} agree on the layout.
+
+### AEMS system and module banks (EA), 2026-12-06 [port dA2]
+
+Converted in place, no shared header yet: the five EA files each keep their own views
+(saems.c's are the full set). The system file (SNDAEMSI_installsystem) and each module bank
+(SNDAEMSI_resolvemodulebank) are relocated in saems.c: the system's parameter, trigger-ref,
+trigger and global tables, each trigger's parameter list and three reference lists, each
+global's list; the bank's global links, extra block (version 5+), module table, each module's
+component definitions, each definition's input links and its kind-specific data (kinds 4, 6, 8,
+17, 25, 30). The bank's info record and each module's instance list are allocated at load
+(SNDMEMI_allocz) and their addresses stored in the file's 32-bit slots.
+
+- saems.c: those fields are `GAME_PTR32` (`AEMSSYSTEMVIEW`, `AEMSTRIGGERVIEW`,
+  `AEMSREFLISTVIEW`, `MODULEBANK`, `AEMSMODULERECVIEW`, `AEMSCOMPRECVIEW`); the definition's
+  untyped slots and the bank's extra block are `GAME_PTR32(void)` (kind 4 stores the bank
+  itself there; question 8: deliberately a PC compile error until `Ptr32<void>` exists).
+  Relocations `GAME_FROM_ADDR32(T, GAME_ADDR32(a) + GAME_ADDR32(b))` in the original operand
+  order; the "already relocated?" test `(unsigned int)GAME_ADDR32(bank)`. PC errors 50 -> 5
+  (1 the deliberate one, 4 the instance buffers' alignment arithmetic, runtime).
+- The other views of the same records: saemsamb and saemsmbf (`MODULEBANK::info`; the patch
+  and MIDI banks at file offsets, `GAME_FROM_ADDR32(void, offset + GAME_ADDR32(data))`),
+  saemsbnk (`AEMSPLAYERDEFVIEW` = a player component definition: outputs, sound table, and the
+  bank that kind 4 stored; `AEMSPLAYERBANKVIEW::bank` is the bank's info record;
+  `AEMSPLAYERTABLEVIEW::sounds`), saemsstr (the same player views; the bank's +0x34 extra block
+  is its stream table). include/ added to all five. All five VERIFIED.
+- Not converted: snddrv.c (its remaining PC errors are DSP/ARAM addresses and DMA staging,
+  platform code the port replaces, not this file format); the runtime structs
+  (AEMSCOMPDYNAMIC, MODULEINSTANCE, SNDAEMSVIEW).
+
+### Shape files (ShapeFile header), 2026-12-06 [port dA2]
+
+`include/game/ShapeFile.h`: the header as the readers see it ("SHPG" tag, the first shape's
+offset at +0x14, an `int` added on use). texture_load, compartment_init (`m_shapeOffset` is
+`shapeOffset`) and staticmesh_init moved; VERIFIED, PC errors unchanged. particlesystem_link keeps
+its view: it has a CTexture image at +0x20 (question 7). The shapes themselves (Shape, the
+texture headers inside) are not converted.
+
+### Fonts (FONT, FONTCHAR), 2026-12-06 [port dA2]
+
+`include/game/FontFile.h`: `FONT` (the font header as the game reads it: the shape offset at
++0x1c, the scale at +0x38/+0x3c, and at +0x70 a 32-bit slot the game fills with the drawing
+CFont, now `GAME_PTR32(CFont)`) and `FONTCHAR` (a glyph: u, v, size, offsets). Byte order
+documented (big-endian, never swapped). Four units declared them (the inventory said none:
+the token grep looked for `FontFile`/`FontHeader`): font, font_centeredf, font_draw,
+font_driver (its `font` field is `m_owner`). All four VERIFIED; PC errors unchanged (font 1,
+font_draw 3: declarations, not this format). font_driver's and font_render's `FontDataView`
+(scale at the same offsets) is probably FONT too; not merged.
+
+### Property data (BPD), partly, 2026-12-06 [port dA2]
+
+In place, no shared header. propdat.cpp's `BPDHeader` (paths, path-finding nodes, particle
+shapes, trigger records, particles, animated lights, light volumes, two tweaker tables),
+`BPDLightVolume` (planes, lights), `BPDParticleTweaker` and the trigger record's core
+(`MOH_core_Struct`: the four script/name strings at +0x40..+0x54 and the six message lists at
++0x58..+0x6c) are `GAME_PTR32`; the untyped ones (shape table entries, trigger table, a
+tweaker's +4) are `GAME_PTR32(void)` (question 8). PatchUpCore and PatchUpAllPropertyData
+relocate through `GAME_ADDR32`/`GAME_FROM_ADDR32`; untyped reads go through
+`GAME_FROM_ADDR32(T, GAME_ADDR32(field))` or a cast through the field's own type. PC errors
+propdat 31 -> the `Ptr32<void>` ones only.
+
+The same fields in the other units that view them: the core's message lists in proxtrig_leafs
+(its +0x58..+0x6c; +0x6c was `void*`, proxtrig_point shows it is a message list too),
+proxtrig_messages (enter, leave, restore enter/leave) and proxtrig_point (deactivate,
+activate); the light volume's planes/lights in proxtrig_leafs, light, lightvolman_volumes,
+staticmesh_cmshmatbin_dtor; the poly path's points in AIFilter_global (relocated there;
+propdat swaps the same word as a float). All eight units VERIFIED; PC errors 0 in the seven
+readers.
+
+Also the particle's shape (`fieldec`, `GAME_PTR32(void)`; particlesystem_cpropertyparticlesystem_dtor's
+`shape`) and the animated light's frame arrays (`field74`/`field78`; light.cpp's `colors`, a
+`GAME_PTR32(LightColorFrame)` of 4-byte frames, and `intensities`); VERIFIED.
+
+Left: the rest of the MOH_* record types are viewed by ~40 units (mostly bsbifunc_*, objcreate_*, particlesystem_*); their pointer
+fields are still native. A shared include/game/BPDFile.h is the way to finish this format.
+
+### offsetPtr bodies (every copy), 2026-12-06 [port dA2]
+
+The six definitions of the relocation template `offsetPtr(T*& pointer, int base)`
+(cdbobject_offsetptr, compartment_offsetptr, staticmesh, propdat, texpack, soundtable) now read
+`pointer = GAME_FROM_ADDR32(T, GAME_ADDR32(pointer) + base)` (was
+`reinterpret_cast<T*>(reinterpret_cast<int>(pointer) + base)`; the same on the GameCube, all six
+VERIFIED). On the PC a `GAME_PTR32` field goes to the port's `pc::offsetPtr(Ptr32<T>&, int)`;
+this body serves the callers that relocate a local pointer copied out of a field
+(propdat's particle and light tables): once that field is `GAME_PTR32` (propdat's BPD views
+are not yet), the local holds `fromAddr32(offset)` and `GAME_ADDR32` gives the offset back
+before the base is added. PC errors: cdbobject_offsetptr
+7 -> 0, compartment_offsetptr 9 -> 0, propdat 37 -> 31.
+
+### Little-endian swaps skipped on the PC (every file), 2026-12-06 [port dA2]
+
+Every byte-shuffling `ChangeEndian` body in the game code is now inside
+`#ifndef GAME_LITTLE_ENDIAN` (the PC port defines it; the GameCube build is unchanged, and all
+17 units re-VERIFIED). Before, only toilet, skeleton, soundtable and animemot had it. A swap in
+the GameCube code means the bytes are little-endian (the GameCube is big-endian), so a
+little-endian host never needs it, whatever the data's source: disc files, saved data or
+anything the game writes back. Files: AIFilter_global, AnimObjFactory (object collision),
+CoverPoint_collision/modified/peek/unoccupied (cover-point data), animmorph, anim_callback
+(animation plug-ins), bsbifunc_schedules (BIF), bulletfactory, matrix_endian (CMatrix::EndianSwap),
+propdat (BPD and the prop BSP tree), pumhandler (text), quaternion (CQuaternion::EndianSwap),
+sound, staticobjfactory_patchmvd (motion data), weaponfactory. The delegating wrappers
+(`ChangeEndian(unsigned int&)`, the templates, `EndianSwap(float&, bool)`) call these and need
+nothing. Tool: research/tools/leguard.py. This settles the byte order for every "LE,
+swapped" row above (question 2 still asks whether the PC reads the GameCube files unchanged).
 
 ## What blocks the other formats (found while measuring)
 

@@ -49,23 +49,7 @@ public:
     CTexture* m_texture;
 };
 
-struct FONT {
-    unsigned char unknown00[28];
-    int shapeOffset;
-    unsigned char unknown20[80];
-    CFont* font;
-};
-
-struct FONTCHAR {
-    unsigned char unknown00[2];
-    unsigned char u;
-    unsigned char v;
-    unsigned short width;
-    unsigned short height;
-    unsigned char unknown08;
-    signed char xOffset;
-    signed char yOffset;
-};
+#include "game/FontFile.h"
 
 struct FontPacketCharView {
     unsigned char u;
@@ -108,12 +92,12 @@ void CFontDriver::CreateFont(FONT* font) {
         texture->m_owner = font;
         g_pCurrentFont->m_texture = texture;
         texture->m_font = g_pCurrentFont;
-        font->font = g_pCurrentFont;
+        font->m_owner = g_pCurrentFont;
     }
 }
 
 void CFontDriver::EndDraw(FONT* font) {
-    CFont* renderFont = font->font;
+    CFont* renderFont = font->m_owner;
     stringPacket.color = renderFont->m_data->GetColor();
     stringPacket.scaleX = renderFont->m_data->scaleX;
     stringPacket.scaleY = renderFont->m_data->scaleY;
