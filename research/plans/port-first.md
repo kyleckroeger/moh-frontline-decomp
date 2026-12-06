@@ -58,6 +58,19 @@ Questions queued for the maintainer (run 2):
 Run 2 progress: dA2 done 12-06 ~15:36 (4c319ef6..13b531cf, 5 commits); slot -> hB (item 1, CWeapon then
 CSoldierObject).
 
+hA3 done 12-06 ~15:55 (3eab6b8a, d2ba8fe6, 593c33b0: 39 views moved in 29 units). Slot -> hA4: CVector3's 37
+no_compile + 31 lost units (CVector3Data/CVector3Pair copy-semantics views), which block most of CPlayerObject.
+9. (hA3, CAIFilterObject) ChooseTarget/ChooseMMGPoint have inferred `void*` returns; bsbifunc_choosetarget and
+   bsbifunc_mmg store the result in an int. `(int)` cast at the use site, or change the header's inferred type to
+   int and re-verify every user?
+10. (hA3) May a unit pass an int to an enum parameter/member through a cast (`SetCollisionId((EClsnId)-1)`,
+   `m_collisionId = (EClsnId)25`, `SetTargetMode((aifilter_target_mode)0)`)? Same code; the original's
+   enumerator names are unknown. Unblocks player_death, player_health, player_respawn, objcreate_thrown,
+   bsbifunc_corpse.
+11. (hA3, CPlayerObject) View-only inline accessors with inferred names (GetTeam, GetEyeHeight, IsNoExplosionPush):
+   add them to CPlayerObject.h as inlines, or rewrite call sites to read the header field? Unblocks ShellMenu_levels,
+   explosion_obstruct, explosion_dtor.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
