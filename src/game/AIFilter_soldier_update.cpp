@@ -158,19 +158,8 @@ extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
 
 
-class CAIFilterSoldierObject : public CAIFilterObject {
-public:
-    virtual ~CAIFilterSoldierObject();
-    void UpdateToGameObject(float);
-    void UpdateFromGameObject();
-    void Update(float);
-    void PreUpdate();
-    void SetupTargetMatchList(aifilter_target_mode, aistatus_match*, int);
-    void ResetTargetMatchList(aifilter_target_mode);
-    void SetTargetMode(aifilter_target_mode);
-    void* ChooseTarget(float); /* result type inferred */
+#include "game/CAIFilterSoldierObject.h"
 
-};
 
 void CAIFilterSoldierObject::UpdateToGameObject(float time) {
     {

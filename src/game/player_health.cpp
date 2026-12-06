@@ -58,28 +58,8 @@ extern MessageTableView umTable;
 /* inferred: the weapon's properties (maximum ammo +18) */
 #include "game/WeaponProperties.h"
 
-class CWeapon {
-public:
-    short GetWeaponSoundType() const;
-
-    unsigned char unknown000[640];
-    WeaponProperties_struct* m_properties;
-    short m_ammo;
-};
-
-class CPlayerWeaponObject {
-public:
-    bool IsSelectable() const;
-    void AddAmo(int);
-    void DoneReloading();
-
-    unsigned char unknown0000[12516];
-    CWeapon* m_weapon;
-    unsigned char unknown30e8[234];
-    unsigned char m_flags31d2a : 2;
-    bool m_picked : 1;
-    unsigned char m_flags31d2b : 5;
-};
+#include "game/CWeapon.h"
+#include "game/CPlayerWeaponObject.h"
 
 class CShellMenu {
 public:
@@ -395,7 +375,7 @@ bool CPlayerObject::AddAmmoOrWeapon(int crc, int amount, void* dump) {
             sound = 29;
         else if (type < 24)
             sound = 33;
-        weapon->m_picked = true;
+        weapon->m_selectable = true;
         picked = true;
         if (pickupMessage >= 0) {
             appendMessageToPrompt(umTable.GetText(pickupMessage), m_promptPlayer);
@@ -408,7 +388,7 @@ bool CPlayerObject::AddAmmoOrWeapon(int crc, int amount, void* dump) {
         taken = true;
     }
     short maxAmmo = info->m_properties->maxReserve;
-    short ammo = info->m_ammo;
+    short ammo = info->m_reserve;
     if (amount > 0 && ammo < maxAmmo) {
         if (ammoMessage >= 0) {
             char text[32];

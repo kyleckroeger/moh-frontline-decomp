@@ -258,10 +258,8 @@ struct WeaponView {
     unsigned char unknown00[0x280];
     AnimDataView* m_anim;
 };
-class CAIFilterSoldierObject {
-public:
-    void UpdateManualUpdateVars();
-};
+#include "game/CAIFilterSoldierObject.h"
+
 struct SoldierAimView {
     void SetDirection(CVector3 d) { m_direction = d; }
     void SetPitchLimits(float lo, float hi) { m_limits[0] = lo; m_limits[1] = hi; }

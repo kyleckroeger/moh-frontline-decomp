@@ -90,17 +90,8 @@ public:
 #include "game/CAIFilterObject.h"
 
 
-class CAIFilterSoldierObject : public CAIFilterObject {
-public:
-    CAIFilterSoldierObject();
-    virtual ~CAIFilterSoldierObject();
-    void* operator new(unsigned long, void*);
-    void Update(float);
-    void PreUpdate();
-    void SetOneTimeVars();
-    void UpdateManualUpdateVars();
+#include "game/CAIFilterSoldierObject.h"
 
-};
 
 
 

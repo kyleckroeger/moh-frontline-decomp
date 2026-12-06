@@ -139,10 +139,8 @@ public:
 
 class CStaticObject;
 
-class CAIFilterSoldierObject {
-public:
-    void UpdateManualUpdateVars();
-};
+#include "game/CAIFilterSoldierObject.h"
+
 
 extern bool g_bInMultiplayerMode;
 

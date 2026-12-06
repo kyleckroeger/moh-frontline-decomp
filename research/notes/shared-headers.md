@@ -1464,7 +1464,7 @@ float constructor schedules its argument loads differently from the views' membe
 ### Where hB2 stopped (2026-12-06)
 
 Own views left on hB/hB2's headers (counted by `^(class|struct) X` definitions in src): IVolume 22, CVolBox 20,
-CCDBObject 12, CVolSphere 14, CVolCapsule 12, CVolFiber 14, CCollision 2, CParticleSystem 11, CAIDoodad 5,
+CCDBObject 12, CVolSphere 15, CVolCapsule 12, CVolFiber 14, CCollision 2, CParticleSystem 11, CAIDoodad 6,
 SClsnContact 7, CCharacterShadow 5. Next, by expected yield: CAnimated (~0xcc4 bytes with the DM sub-objects; base of
 CAnimSkinned and CAnimMorph, which CAnimObject.h/CSoldierObject.h still hold as byte ranges; Soldier_object and
 Soldier_object_bone's "GetEmitterTable" is CAnimated's m_skeleton at CSoldierObject+0xce4), then CAnimSkinned/
@@ -1486,3 +1486,29 @@ player_bullet, player_weapon_object_init, bsbifunc_level); CurrentWeapon (player
 CPlayerWeaponObject complete; a two-header inline is drafted in scratch/port1/hA5/park/); own CVector3/ISceneNode
 views that lose at code level (Moh2, impact_dtor, player_begincrouch, player_commit, player_ctor, player_vec_sub,
 scene_*, sound); attachobject (code differs once its flag setters write m_noExplosionPush/m_flag396_01).
+
+### CAIFilterSoldierObject.h, SwitchWeapon, player_health (2026-12-06, hB3)
+
+- Counts above corrected (hB2's wrap-up was off by one): CVolSphere 15, CAIDoodad 6.
+- **player_health onto CWeapon.h and CPlayerWeaponObject.h** (the retry hB2 dropped on dB2's WeaponProperties.h
+  conflict): its m_ammo/m_picked are the header's m_reserve/m_selectable. **1 unit, 2 views.**
+- **New include/game/CAIFilterSoldierObject.h** (CAIFilterObject subclass, its vtable's seven slots; SetMoveTarget and
+  GetLookDirection weak but declared only, their copies placed by AIFilter_soldier_movetarget). It adds **no data**:
+  CAISoldierDoodad::Init's placement new passes sizeof 0x14, so AIFilter_soldier_ctor's 0x7d8-byte `m_storage` view
+  was not the class's: the constructor now builds the AI object at `(char*)(this + 1)` (same code), the memory the
+  owner reserves after the filter. **9 moved:** AIFilter_soldier_ctor, AIFilter_soldier_update,
+  AIFilter_soldier_movetarget (its CAIFilterObject view gone: the owner is `(AIFilterOwnerView*)m_gameObject`; its
+  CAIFilterTankObject view declares its destructor first so the tank's table isn't emitted), AISoldierDoodad,
+  bsbifunc_givegrenade, bsbifunc_setobjinfo, objcreate_collvol, objcreate_german, player_weapon. Left:
+  AIFilter_soldier_dtor (its own CAIFilterObject view with the inline base destructor: code-level).
+- **CSoldierObject::SwitchWeapon** (decision (k)): the two views' `slot >> 7` and `slot / 128` turned out not to
+  matter for bsbifunc_givegrenade (constant slots 3 and 0x83 fold either way), so one body (`/ 128`, as
+  bsbifunc_setobjinfo needs) serves both. It needs CWeapon complete, so it is declared in the class and defined by a
+  guarded block at the end of both CSoldierObject.h and CWeapon.h (whichever is included second; hA5's parked
+  CurrentWeapon pattern). CSoldierObject.h now includes CAIFilterSoldierObject.h and WeaponProperties.h (the call to
+  `((CAIFilterSoldierObject*)m_doodad.m_filter)->UpdateManualUpdateVars()` is the views' m_aiFilter at +0x30e4).
+  **bsbifunc_givegrenade and bsbifunc_setobjinfo onto CSoldierObject.h** (setobjinfo also onto CWeapon.h; its
+  CAIDoodad/holder views are CAIDoodad.h's m_filter and m_aiObject). objcreate_collvol/objcreate_german's
+  SelectFirstWeapon is SwitchWeapon(0) folded, but they stay on their own CSoldierObject views (DwiContainers.h);
+  player_weapon's SelectWeapon(index) stores the index unmasked and tests `hand & 1`: a different inline.
+

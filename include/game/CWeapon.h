@@ -93,4 +93,47 @@ public:
     int m_unknown2f8;
 };
 
+// CSoldierObject::SwitchWeapon needs CWeapon complete: defined by whichever of CSoldierObject.h and CWeapon.h is
+// included second (the same block is in both). Bit 7 of the slot flips the weapon's hand; the dead second test of
+// 'current' is the original's.
+#if defined(GAME_CSOLDIEROBJECT_H) && defined(GAME_CWEAPON_H) && !defined(GAME_CSOLDIEROBJECT_SWITCHWEAPON)
+#define GAME_CSOLDIEROBJECT_SWITCHWEAPON
+inline void CSoldierObject::SwitchWeapon(int slot) {
+    CWeapon* current = m_weapons[m_currentWeapon];
+    char* bone;
+    int crc;
+
+    if (current) {
+        current->Update(1.0f, false);
+    } else {
+        if (current) {
+            if ((((slot / 128) + current->m_properties->hand) & 1) == 0)
+                DetachObject("lt_hand");
+            else
+                DetachObject("rt_hand");
+        }
+        m_currentWeapon = slot & ~0x80;
+        return;
+    }
+    m_currentWeapon = slot & ~0x80;
+    if ((((slot / 128) + m_weapons[m_currentWeapon]->m_properties->hand) & 1) == 0) {
+        bone = "lt_hand";
+        crc = 0x4C83C769;
+    } else {
+        bone = "rt_hand";
+        crc = 0xD58A96D3;
+    }
+    if (g_bInMultiplayerMode) {
+        DetachObject("lt_hand");
+        DetachObject("rt_hand");
+    } else {
+        DetachObject(bone);
+    }
+    AttachObject(m_weapons[m_currentWeapon], bone, crc);
+    if (!g_bInMultiplayerMode)
+        ((CAIFilterSoldierObject*)m_doodad.m_filter)->UpdateManualUpdateVars();
+    SetBulletEmitter(m_weapons[m_currentWeapon], bone);
+}
+#endif
+
 #endif

@@ -45,21 +45,12 @@ struct AIFilterOwnerView {
     void* object;
 };
 
-class CAIFilterObject {
-public:
-    void* vtable;
-    AIFilterOwnerView* m_owner;
-};
+#include "game/CAIFilterSoldierObject.h"
 
 class CAIFilterTankObject : public CAIFilterObject {
 public:
-    void GetLookDirection(CAIFilterRealVector3&, CAIFilterRealVector3&);
-};
-
-class CAIFilterSoldierObject : public CAIFilterObject {
-public:
-    void SetMoveTarget(const CAIFilterRealPosition&);
-    void GetLookDirection(CAIFilterRealVector3&, CAIFilterRealVector3&);
+    virtual ~CAIFilterTankObject();
+    virtual void GetLookDirection(CAIFilterRealVector3&, CAIFilterRealVector3&);
 };
 
 /* Inferred: copies the look matrix's forward row and position into the two
@@ -70,18 +61,18 @@ inline void SetLookVectors(const CMatrix& look, CAIFilterRealVector3& forward, C
 }
 
 __declspec(weak) void CAIFilterTankObject::GetLookDirection(CAIFilterRealVector3& forward, CAIFilterRealVector3& up) {
-    AIFilterOwnerView* owner = m_owner;
+    AIFilterOwnerView* owner = (AIFilterOwnerView*)m_gameObject;
     CMatrix look;
     ((CTankObject*)owner->object)->GetLookMatrix(look);
     SetLookVectors(look, forward, up);
 }
 
 __declspec(weak) void CAIFilterSoldierObject::SetMoveTarget(const CAIFilterRealPosition& target) {
-    ((CAnimObject*)m_owner->object)->SetMoveTarget((const CVector3&)target);
+    ((CAnimObject*)((AIFilterOwnerView*)m_gameObject)->object)->SetMoveTarget((const CVector3&)target);
 }
 
 __declspec(weak) void CAIFilterSoldierObject::GetLookDirection(CAIFilterRealVector3& forward, CAIFilterRealVector3& up) {
-    AIFilterOwnerView* owner = m_owner;
+    AIFilterOwnerView* owner = (AIFilterOwnerView*)m_gameObject;
     CMatrix look;
     ((CSoldierObject*)owner->object)->GetLookMatrix(look);
     SetLookVectors(look, forward, up);

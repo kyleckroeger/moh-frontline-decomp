@@ -14,10 +14,10 @@ animintf	scratch/try/animintf/src/animintf.cpp	lost	Weak duplicate is not one co
 animplayer	scratch/try/animplayer/src/animplayer.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\animplayer.cpp # ------------------------------ #      65: class CVolSphere {
 bsbifunc_asweapon	scratch/try/bsbifunc_asweapon/src/bsbifunc_asweapon.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\bsbifunc_asweapon.cpp # -------------------------------------
 bsbifunc_attach	scratch/try/bsbifunc_attach/src/bsbifunc_attach.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_attach.cpp # ----------------------------------- #     208: __declspec(weak) void CAnimObject::SetCollisionId(EClsnId id) {
-bsbifunc_givegrenade	scratch/try/bsbifunc_givegrenade/src/bsbifunc_givegrenade.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_givegrenade.cpp # ---------------------------------------- #     139: soldier->SwitchWeapon(3);
+bsbifunc_givegrenade	scratch/try/bsbifunc_givegrenade/src/bsbifunc_givegrenade.cpp	kept	
 bsbifunc_mood	scratch/try/bsbifunc_mood/src/bsbifunc_mood.cpp	lost	Pooled compiler section is missing: .sdata2
 bsbifunc_obstacle	scratch/try/bsbifunc_obstacle/src/bsbifunc_obstacle.cpp	lost	Unexpected compiler function set
-bsbifunc_setobjinfo	scratch/try/bsbifunc_setobjinfo/src/bsbifunc_setobjinfo.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_setobjinfo.cpp # --------------------------------------- #      83: class ISceneNode {
+bsbifunc_setobjinfo	scratch/try/bsbifunc_setobjinfo/src/bsbifunc_setobjinfo.cpp	kept	
 bsbifunc_soundinfo	scratch/try/bsbifunc_soundinfo/src/bsbifunc_soundinfo.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_soundinfo.cpp # -------------------------------------- #      99: ((ISceneNode*)object)->AsSoldierObject()->m_value3140 = *info;
 explosion_dtor	scratch/try/explosion_dtor/src/explosion_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\explosion_dtor.cpp # ----------------------------------
 explosion_obstruct	scratch/try/explosion_obstruct/src/explosion_obstruct.cpp	kept	

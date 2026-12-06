@@ -1,11 +1,11 @@
 // A fragment of AIFilter.cpp (0x8005bda4): the CAIFilterSoldierObject
 // constructor (CAIFilterObject's table, then its own, and a CAISoldierObject
-// for this filter constructed in place in the filter's storage, rounded up to
-// 16 bytes, and kept at +8), then CAIFilterObject's GetTargetScript (through
+// for this filter constructed in place in the memory its owner reserves right
+// after the filter, rounded up to 16 bytes, and kept at +8), then CAIFilterObject's GetTargetScript (through
 // the AI object's +196 record, if any), LinkGameObject (the game object kept
 // at +4) and its empty or null target functions. The file name is this
 // project's; the original record is AIFilter.cpp. The classes and functions
-// are named by the mangled symbols; the members, the storage view, the
+// are named by the mangled symbols; the members, the
 // script record view and the result types not given by the symbols are
 // inferred. Both classes declare their destructors (defined elsewhere) first,
 // as in their tables, so the global virtual tables are not emitted here.
@@ -39,18 +39,10 @@ public:
     unsigned char unknown00c8[1792]; /* 1992 bytes in all, from the allocation */
 };
 
-
-
-class CAIFilterSoldierObject : public CAIFilterObject {
-public:
-    virtual ~CAIFilterSoldierObject();
-    CAIFilterSoldierObject();
-
-    unsigned char m_storage[2008];
-};
+#include "game/CAIFilterSoldierObject.h"
 
 CAIFilterSoldierObject::CAIFilterSoldierObject() {
-    char* place = (char*)m_storage;
+    char* place = (char*)(this + 1);
     if ((unsigned long)place & 15)
         place = (char*)((unsigned long)place & ~15) + 16;
     m_aiObject = new (place) CAISoldierObject(this);

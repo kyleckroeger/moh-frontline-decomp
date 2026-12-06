@@ -6,166 +6,20 @@
 // inline CSoldierObject weapon switch (as in bsbifunc_givegrenade.cpp); 5
 // enables or disables dump collisions; 6 sets a soldier flag; 7 points the
 // soldier's AI at the target's scene node position, raised by 0.5. The file
-// name is this project's; the original record is bsbifunc.cpp. The views,
-// the inline and the virtual function names are inferred as in
-// bsbifunc_givegrenade.cpp; the empty case 3 and the case order follow the
-// dispatch, and the 'self' copy used only for the first call of each case
-// and the coordinate locals reproduce the original's register use. The rest
-// of the file is in other units.
-extern bool g_bInMultiplayerMode;
-
-class CAIFilterSoldierObject {
-public:
-    void UpdateManualUpdateVars();
-};
-
-#include "game/WeaponProperties.h"
-
-class CWeapon {
-public:
-    void Update(float, bool);
-
-    unsigned char unknown000[640];
-    WeaponProperties_struct* m_properties;
-};
-
-class CStaticObject;
-
-class CSoldierObject {
-public:
-    virtual void Function008();
-    virtual void Function00c();
-    virtual void Function010();
-    virtual void Function014();
-    virtual void Function018();
-    virtual void Function01c();
-    virtual void Function020();
-    virtual void Function024();
-    virtual void Function028();
-    virtual void Function02c();
-    virtual void Function030();
-    virtual void Function034();
-    virtual void Function038();
-    virtual void Function03c();
-    virtual void Function040();
-    virtual void Function044();
-    virtual void Function048();
-    virtual void Function04c();
-    virtual void Function050();
-    virtual void Function054();
-    virtual void Function058();
-    virtual void Function05c();
-    virtual void Function060();
-    virtual void Function064();
-    virtual void Function068();
-    virtual void Function06c();
-    virtual void Function070();
-    virtual void Function074();
-    virtual void Function078();
-    virtual void Function07c();
-    virtual void Function080();
-    virtual void Function084();
-    virtual void Function088();
-    virtual void Function08c();
-    virtual void Function090();
-    virtual void Function094();
-    virtual void Function098();
-    virtual void Function09c();
-    virtual void Function0a0();
-    virtual void Function0a4();
-    virtual void Function0a8();
-    virtual void Function0ac();
-    virtual void Function0b0();
-    virtual void Function0b4();
-    virtual void Function0b8();
-    virtual void Function0bc();
-    virtual void Function0c0();
-    virtual void Function0c4();
-    virtual void Function0c8();
-    virtual void Function0cc();
-    virtual void Function0d0();
-    virtual void Function0d4();
-    virtual void Function0d8();
-    virtual void Function0dc();
-    virtual void Function0e0();
-    virtual void Function0e4();
-    virtual void Function0e8();
-    virtual void Function0ec();
-    virtual void Function0f0();
-    virtual void Function0f4();
-    virtual void Function0f8();
-    virtual void Function0fc();
-    virtual void Function100();
-    virtual void Function104();
-    virtual void Function108();
-    virtual void Function10c();
-    virtual void Function110();
-    virtual void Function114();
-    virtual void Function118();
-    virtual void Function11c();
-    virtual void Function120();
-    virtual void Function124();
-    virtual void Function128();
-    virtual void Function12c();
-    virtual void Function130();
-    virtual void AttachWeapon(CWeapon*, const char*, int);
-    virtual void DetachWeapon(const char*);
-    void AddWeapon(int, int);
-    void SetBulletEmitter(CStaticObject*, char*);
-
-    inline void SwitchWeapon(int slot) {
-        CWeapon* current = m_weapons[m_currentWeapon];
-        const char* bone;
-        int crc;
-
-        if (current) {
-            current->Update(1.0f, false);
-        } else {
-            if (current) {
-                if ((((slot / 128) + current->m_properties->hand) & 1) == 0)
-                    DetachWeapon("lt_hand");
-                else
-                    DetachWeapon("rt_hand");
-            }
-            m_currentWeapon = slot & ~0x80;
-            return;
-        }
-        m_currentWeapon = slot & ~0x80;
-        if ((((slot / 128) + m_weapons[m_currentWeapon]->m_properties->hand) & 1) == 0) {
-            bone = "lt_hand";
-            crc = 0x4C83C769;
-        } else {
-            bone = "rt_hand";
-            crc = 0xD58A96D3;
-        }
-        if (g_bInMultiplayerMode) {
-            DetachWeapon("lt_hand");
-            DetachWeapon("rt_hand");
-        } else {
-            DetachWeapon(bone);
-        }
-        AttachWeapon(m_weapons[m_currentWeapon], bone, crc);
-        if (!g_bInMultiplayerMode)
-            m_aiFilter->UpdateManualUpdateVars();
-        SetBulletEmitter((CStaticObject*)m_weapons[m_currentWeapon], (char*)bone);
-    }
-
-    unsigned char unknown0004[12512];
-    CAIFilterSoldierObject* m_aiFilter;
-    unsigned char unknown30e8[121];
-    bool m_flag3161;
-    unsigned char unknown3162[3758];
-    CWeapon* m_weapons[25];
-    int m_currentWeapon;
-};
+// name is this project's; the original record is bsbifunc.cpp. The weapon
+// switch is CSoldierObject::SwitchWeapon (CSoldierObject.h, as in
+// bsbifunc_givegrenade.cpp); the remaining views are inferred. The empty case
+// 3 and the case order follow the dispatch, and the 'self' copy used only for
+// the first call of each case and the coordinate locals reproduce the
+// original's register use. The rest of the file is in other units.
+#include "game/CSoldierObject.h"
+#include "game/CWeapon.h"
 
 struct ScriptDataView {
     int value;
 };
 
 #include "game/BSGO_Basic.h"
-
-
 #include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
@@ -189,15 +43,7 @@ struct AIObjectView {
     bool lookPointSet;
 };
 
-struct AIHolderView {
-    unsigned char unknown00[8];
-    AIObjectView* ai;
-};
-
-struct CAIDoodad {
-    unsigned char unknown00[4];
-    AIHolderView* holder;
-};
+#include "game/CAIDoodad.h"
 
 #include "game/ISceneNode.h"
 
@@ -263,15 +109,15 @@ void BIFunc_SetObjInfo(int** stack, void* object) {
         CSoldierObject* soldier = self->AsSoldierObject();
 
         if (soldier)
-            soldier->m_flag3161 = value != 0;
+            soldier->m_noExplosionPush = value != 0;
         break;
     }
     case 7:
         if (self && target && self->AsSoldierObject()) {
-            AIHolderView* holder = 0;
+            CAIFilterObject* holder = 0;
 
             if (object)
-                holder = ((ISceneNode*)object)->GetAIDoodad()->holder;
+                holder = ((ISceneNode*)object)->GetAIDoodad()->m_filter;
             if (holder) {
                 ISceneNode* node = 0;
                 BSGO_Basic* user = 0;
@@ -288,7 +134,7 @@ void BIFunc_SetObjInfo(int** stack, void* object) {
                     float z = position.z += 0.5f;
                     float y = position.y;
                     float x = position.x;
-                    ai = holder->ai;
+                    ai = (AIObjectView*)holder->m_aiObject;
                     ai->lookPoint.x = x;
                     ai->lookPoint.y = y;
                     ai->lookPoint.z = z;
