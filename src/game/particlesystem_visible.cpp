@@ -33,10 +33,8 @@ struct VECTOR3VIEW {
 #include "game/CMatrix.h"
 
 
-class IVolume {
-public:
-    virtual ~IVolume();
-};
+#include "game/IVolume.h"
+
 
 class CVolBox : public IVolume {
 public:

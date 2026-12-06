@@ -60,6 +60,16 @@ def weak_layout(cfg, obj, weak):
         section['linked_size'] = compiled
         section['stripped_objects'] = sorted(set(section.get('stripped_objects', [])) | drop[name])
         changed = True
+    # a compiled data section the manifest doesn't list that holds only weak duplicates (a base class's
+    # weak table in a unit that has no .data of its own) is dead-stripped whole
+    listed = {s['name'] for s in cfg['sections']} | set(cfg.get('stripped_sections', [])) | set(cfg.get('pooled_sections', []))
+    for name, sec in secs.items():
+        if name in listed or not sec['flags'] & 2 or sec['flags'] & 4:
+            continue
+        held = objects(name)
+        if held and all(n in weak for _, n in held):
+            cfg['stripped_sections'] = sorted(set(cfg.get('stripped_sections', [])) | {name})
+            changed = True
     return changed
 def label_sigs(path):
     """Each @N object of a compiled object: (section, size, relocations with labels normalised, bytes)."""
@@ -134,13 +144,25 @@ for u in sys.argv[2:]:
                 cfg['externals'] = {**cfg.get('externals', {}), **{n: hex(orig[n]) for n in extra}}
                 cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
                 res = one(u)
+        if 'VERIFIED' not in res and 'dependencies' in res and cfg.get('weak_duplicates'):
+            # the discarded weak copies' own calls (the destructor's operator delete) resolve to the original
+            obj = Elf32((ROOT / f'scratch/one/{u}/compiled.o').read_bytes())
+            und = {s['name'] for s in obj.symbols() if s['binding'] and not s['section'] and s['name']}
+            pools = {n for n in cfg['externals'] if n.startswith('__pool_')}
+            want = set(cfg['externals']) | set(cfg['undefined_in_discarded_code'])
+            missing, extra = want - und - pools, und - want
+            weak = set(cfg['weak_duplicates'])
+            if extra and missing <= weak and all(n in orig and n not in orig_weak for n in extra):
+                cfg['externals'] = {**cfg['externals'], **{n: hex(orig[n]) for n in sorted(extra)}}
+                cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
+                res = one(u)
         if 'lacks one retained original copy' in res and not cfg.get('strip_unused'):
             # weak duplicates need a stripping unit (project_build); try it
             cfg['strip_unused'] = True
             cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
             res = one(u)
         if 'VERIFIED' not in res and cfg.get('weak_duplicates') and any(
-                k in res for k in ('data layout differs', 'sections differ', 'source bytes differ', 'Trimmed data')):
+                k in res for k in ('data layout differs', 'sections differ', 'source bytes differ', 'Trimmed data', 'allocated compiler output')):
             # a weak table or exception records of the weak copies now sit in the data sections
             cfg['strip_unused'] = True
             if weak_layout(cfg, Elf32((ROOT / f'scratch/one/{u}/compiled.o').read_bytes()), set(cfg['weak_duplicates'])):
@@ -157,7 +179,7 @@ for u in sys.argv[2:]:
                 cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
                 res = one(u)
                 if 'VERIFIED' not in res and cfg.get('weak_duplicates') and any(
-                        k in res for k in ('data layout differs', 'sections differ', 'source bytes differ', 'Trimmed data')):
+                        k in res for k in ('data layout differs', 'sections differ', 'source bytes differ', 'Trimmed data', 'allocated compiler output')):
                     if weak_layout(cfg, Elf32((ROOT / f'scratch/one/{u}/compiled.o').read_bytes()), set(cfg['weak_duplicates'])):
                         cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
                         res = one(u)

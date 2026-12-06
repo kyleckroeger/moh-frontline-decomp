@@ -486,7 +486,11 @@ def validate_object(obj, unit):
     absent = set(unit["undefined_in_discarded_code"])
     pool_names = {pool_symbol(r["address"]) for r in unit.get("pool_references", [])}
     undefined = {s["name"] for s in symbols if s["binding"] and not s["section"] and s["name"]}
-    if undefined != set(unit["externals"]) | absent | pool_names:
+    # A weak duplicate is an external by rule (its original copy is linked), but nothing may refer to it
+    # once the table that did is dead-stripped whole (a base class's weak table in a stripped section).
+    unreferenced = set(unit["externals"]) - undefined
+    if (undefined != (set(unit["externals"]) - unreferenced) | absent | pool_names
+            or not unreferenced <= set(unit.get("weak_duplicates", []))):
         raise ValueError("Unexpected compiler dependencies")
     discarded = [s for s in functions if s["name"] in unit["discarded_functions"] or s["name"] in duplicates]
     declared_local = set(unit.get("discarded_local_functions", []))

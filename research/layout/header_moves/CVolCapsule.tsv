@@ -1,13 +1,12 @@
 unit	source	status	detail
 capsule_capsule	scratch/try/capsule_capsule/src/capsule_capsule.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\capsule_capsule.cpp # -----------------------------------
-capsule_create	scratch/try/capsule_create/src/capsule_create.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\capsule_create.cpp # ----------------------------------
+capsule_create	scratch/try/capsule_create/src/capsule_create.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\capsule_create.cpp # ----------------------------------
 capsule_dispatch	scratch/try/capsule_dispatch/src/capsule_dispatch.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\capsule_dispatch.cpp # ------------------------------------
 capsule_dispatch2	scratch/try/capsule_dispatch2/src/capsule_dispatch2.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\capsule_dispatch2.cpp # -------------------------------------
-capsule_plane	scratch/try/capsule_plane/src/capsule_plane.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\capsule_plane.cpp # ---------------------------------
+capsule_plane	scratch/try/capsule_plane/src/capsule_plane.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\capsule_plane.cpp # --------------------------------- #     128: CVector3 start = m_axis.m_start;
 cdbgeom	scratch/try/cdbgeom/src/cdbgeom.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\cdbgeom.cpp # ---------------------------
-cdbgeom_volbox	scratch/try/cdbgeom_volbox/src/cdbgeom_volbox.cpp	kept	
 cdbobject_intersect	scratch/try/cdbobject_intersect/src/cdbobject_intersect.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\cdbobject_intersect.cpp # ---------------------------------------
-cdbobject_leaf	scratch/try/cdbobject_leaf/src/cdbobject_leaf.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\cdbobject_leaf.cpp # ----------------------------------
+cdbobject_leaf	scratch/try/cdbobject_leaf/src/cdbobject_leaf.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\cdbobject_leaf.cpp # ----------------------------------
 cdbobject_trigroups	scratch/try/cdbobject_trigroups/src/cdbobject_trigroups.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\cdbobject_trigroups.cpp # ---------------------------------------
 fiber	scratch/try/fiber/src/fiber.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\fiber.cpp # -------------------------
 player_begincrouch	scratch/try/player_begincrouch/src/player_begincrouch.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\player_begincrouch.cpp # --------------------------------------

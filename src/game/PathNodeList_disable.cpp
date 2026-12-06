@@ -17,27 +17,8 @@ class CMatrix;
 
 #include "game/CVector3.h"
 
-class IVolume {
-public:
-    IVolume() {}
-    virtual ~IVolume() {}
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void GetExtents(CVector3&, CVector3&) const;
-};
+#include "game/IVolume.h"
+
 
 class CVolSphere : public IVolume {
 public:

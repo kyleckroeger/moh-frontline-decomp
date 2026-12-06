@@ -1213,3 +1213,22 @@ Then try_header + move_header per class, in include order:
   CVolFiber 18 -> 15 (AIFilter_visit, animated_volume, cdbobject_line).
 IVolume's 35 left stop on: "Unexpected allocated compiler output" (12: the weak copies' data in sections the unit
 doesn't list), function set (6), data layout (5), dependencies (3), pools (2).
+
+### Weak tables in a section of their own; unreferenced weak duplicates (2026-12-06, hB2)
+
+- move_header.py `weak_layout`: a compiled data section the manifest doesn't list that holds only weak duplicates
+  (IVolume's weak table in a unit with no .data of its own) goes into `stripped_sections`; the step also runs on
+  "Unexpected allocated compiler output". A new step on "Unexpected compiler dependencies": the discarded weak
+  copies' own calls (the IVolume destructor's `__dl__FPv`) are listed as externals at their original address.
+- tools/project_build.py `validate_object`: a weak duplicate listed in externals (project_build's rule) may be
+  unreferenced, since the table that referred to it is dead-stripped whole; any other unreferenced external still
+  fails.
+**9 moved** onto IVolume.h (PathNodeList_disable, box_create, box_dispatch2, bsbifunc_explosion, capsule_create,
+capsule_plane, cdbobject_leaf, compartment_intersect, particlesystem_visible): 35 -> 26 own views; then CVolBox
+(box_dispatch2, cdbobject_leaf; 29 -> 27), CCDBObject (capsule_plane, cdbobject_leaf; 14 -> 12), CVolFiber
+(capsule_plane; 15 -> 14).
+Left on IVolume (26): views with an inline derived destructor the original has out of line (box_line, box_sphere,
+box_testtriangle, box_visibility, capsule_capsule, hierobject: function set; they need the derived header in the
+same move), data layout (Tank_object's .sdata, explosion_dtor, hearingvolume, shadow, thrownbullet), pools (box_dtor,
+projectilebullet), dependencies other than weak copies (compartment_nodeshadows, objcreate_collvol/_german/_swap),
+cdbgeom_volbox_ctor/_line, light (stripped label), 6 no_compile.

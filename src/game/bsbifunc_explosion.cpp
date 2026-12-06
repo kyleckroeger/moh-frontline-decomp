@@ -105,11 +105,8 @@ public:
 
 enum EScriptBulletType {};
 
-class IVolume {
-public:
-    IVolume() {}
-    virtual ~IVolume();
-};
+#include "game/IVolume.h"
+
 
 class CVolSphere : public IVolume {
 public:

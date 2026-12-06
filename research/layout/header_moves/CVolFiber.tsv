@@ -1,14 +1,11 @@
 unit	source	status	detail
 AIFilter_collisiondist	scratch/try/AIFilter_collisiondist/src/AIFilter_collisiondist.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\AIFilter_collisiondist.cpp # ------------------------------------------
 AIFilter_linechecks	scratch/try/AIFilter_linechecks/src/AIFilter_linechecks.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\AIFilter_linechecks.cpp # ---------------------------------------
-AIFilter_visit	scratch/try/AIFilter_visit/src/AIFilter_visit.cpp	kept	
 anim_obj	scratch/try/anim_obj/src/anim_obj.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\anim_obj.cpp # ---------------------------- #     788: CVolFiber fiber(line);
-animated_volume	scratch/try/animated_volume/src/animated_volume.cpp	lost	Stripped object is not one compiler object: @160
-box_dispatch2	scratch/try/box_dispatch2/src/box_dispatch2.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\box_dispatch2.cpp # ---------------------------------
+box_dispatch2	scratch/try/box_dispatch2/src/box_dispatch2.cpp	lost	Trimmed data cuts through a compiler object
 capsule_dispatch	scratch/try/capsule_dispatch/src/capsule_dispatch.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\capsule_dispatch.cpp # ------------------------------------
 capsule_dispatch2	scratch/try/capsule_dispatch2/src/capsule_dispatch2.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\capsule_dispatch2.cpp # -------------------------------------
-capsule_plane	scratch/try/capsule_plane/src/capsule_plane.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\capsule_plane.cpp # ---------------------------------
-cdbobject_line	scratch/try/cdbobject_line/src/cdbobject_line.cpp	kept	
+capsule_plane	scratch/try/capsule_plane/src/capsule_plane.cpp	kept	
 fiber	scratch/try/fiber/src/fiber.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\fiber.cpp # -------------------------
 impact_dtor	scratch/try/impact_dtor/src/impact_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\impact_dtor.cpp # ------------------------------- #     457: CVolFiber fiber(start, end);
 player_beginupdate	scratch/try/player_beginupdate/src/player_beginupdate.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\player_beginupdate.cpp # --------------------------------------

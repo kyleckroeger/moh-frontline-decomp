@@ -48,13 +48,21 @@
       "name": "extab",
       "address": "0x80009ae4",
       "size": 72,
-      "type": 1
+      "type": 1,
+      "linked_size": 80,
+      "stripped_objects": [
+        "@44"
+      ]
     },
     {
       "name": "extabindex",
       "address": "0x8001064c",
       "size": 60,
-      "type": 1
+      "type": 1,
+      "linked_size": 72,
+      "stripped_objects": [
+        "@45"
+      ]
     }
   ],
   "functions": [
@@ -107,7 +115,25 @@
     "g_iCurrentBIFIndex": "0x8034e77c",
     "g_pBSObject": "0x8034e7e0",
     "g_pBuiltInFunctions": "0x8034e778",
-    "g_scene": "0x8019484c"
+    "g_scene": "0x8019484c",
+    "Create__7IVolumeCFv": "0x8001c0c0",
+    "GetExtents__7IVolumeCFR8CVector3R8CVector3": "0x8001c134",
+    "TestCollision__7IVolumeCF8CVector3R10CCollisionb": "0x8001c0e4",
+    "TestCollision__7IVolumeCFRC10CCDBObjectR10CCollisionb": "0x8001c104",
+    "TestCollision__7IVolumeCFRC10CVolSphereR10CCollisionb": "0x8001c114",
+    "TestCollision__7IVolumeCFRC11CVolCapsuleR10CCollisionb": "0x8001c10c",
+    "TestCollision__7IVolumeCFRC12CWorldVolumeR10CCollisionb": "0x8001c0ec",
+    "TestCollision__7IVolumeCFRC15CAnimatedVolumeR10CCollisionb": "0x8001c0f4",
+    "TestCollision__7IVolumeCFRC6CLine3R10CCollisionb": "0x8001c0dc",
+    "TestCollision__7IVolumeCFRC6CPlaneR10CCollisionb": "0x8001c0d4",
+    "TestCollision__7IVolumeCFRC7CVolBoxR10CCollisionb": "0x8001c11c",
+    "TestCollision__7IVolumeCFRC7IVolumeR10CCollisionb": "0x8001c124",
+    "TestCollision__7IVolumeCFRC9CTriangleR10CCollisionb": "0x8001c0cc",
+    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb": "0x8001c0fc",
+    "TestVisibility__7IVolumeCFR12CDrawContext": "0x8001c12c",
+    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix": "0x8001c0c8",
+    "__dt__7IVolumeFv": "0x8001c078",
+    "__dl__FPv": "0x8001ca2c"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -125,6 +151,24 @@
     ".data"
   ],
   "weak_duplicates": [
+    "Create__7IVolumeCFv",
+    "GetExtents__7IVolumeCFR8CVector3R8CVector3",
+    "TestCollision__7IVolumeCF8CVector3R10CCollisionb",
+    "TestCollision__7IVolumeCFRC10CCDBObjectR10CCollisionb",
+    "TestCollision__7IVolumeCFRC10CVolSphereR10CCollisionb",
+    "TestCollision__7IVolumeCFRC11CVolCapsuleR10CCollisionb",
+    "TestCollision__7IVolumeCFRC12CWorldVolumeR10CCollisionb",
+    "TestCollision__7IVolumeCFRC15CAnimatedVolumeR10CCollisionb",
+    "TestCollision__7IVolumeCFRC6CLine3R10CCollisionb",
+    "TestCollision__7IVolumeCFRC6CPlaneR10CCollisionb",
+    "TestCollision__7IVolumeCFRC7CVolBoxR10CCollisionb",
+    "TestCollision__7IVolumeCFRC7IVolumeR10CCollisionb",
+    "TestCollision__7IVolumeCFRC9CTriangleR10CCollisionb",
+    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb",
+    "TestVisibility__7IVolumeCFR12CDrawContext",
+    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix",
+    "__dt__7IVolumeFv",
+    "__vt__7IVolume",
     "__vt__Q23dwi22IVisitor<10ISceneNode>"
   ],
   "pooled_sections": [

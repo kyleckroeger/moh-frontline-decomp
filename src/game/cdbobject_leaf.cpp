@@ -97,34 +97,11 @@ struct SProfileBin {
 extern SProfileBin g_ProfileBins[31];
 
 /* IVolume's virtual functions in the order of __vt__7IVolume. */
-class IVolume {
-public:
-    IVolume() {}
-    virtual ~IVolume() {}
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolBox&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolSphere&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolCapsule&, CCollision&, bool) const;
-    virtual int TestCollision(const CCDBObject&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolFiber&, CCollision&, bool) const;
-    virtual int TestCollision(const CAnimatedVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CWorldVolume&, CCollision&, bool) const;
-    virtual int TestCollision(CVector3, CCollision&, bool) const;
-    virtual int TestCollision(const CLine3&, CCollision&, bool) const;
-    virtual int TestCollision(const CPlane&, CCollision&, bool) const;
-    virtual int TestCollision(const CTriangle&, CCollision&, bool) const;
-};
+#include "game/IVolume.h"
 
-class CVolBox : public IVolume {
-public:
-    virtual ~CVolBox();
-    int TestCollision(const CVolBox&, CCollision&, bool) const;
 
-    float m_values[3];
-    CVector3 m_vectors[4];
-};
+#include "game/CVolBox.h"
+
 
 struct CDBBox;
 
@@ -210,14 +187,8 @@ inline float GetDistanceFromPlane(const CPlane& plane, const CVolSphere& sphere)
 
 /* CCDBObject's destructor (defined elsewhere) is declared first so its
    table is not emitted here; the leaf-node test template is declared only. */
-class CCDBObject : public IVolume {
-public:
-    virtual ~CCDBObject();
-    template <class T>
-    int TestCDBBranchNodeCollision(const CDBBranchNode&, const T&, CCollision&, bool, dwi::fast_vec<CDBTriGroup*>&) const;
-    template <class T>
-    int TestCDBLeafNodeCollision(const CDBLeafNode&, const T&, CCollision&, bool, dwi::fast_vec<CDBTriGroup*>&) const;
-};
+#include "game/CCDBObject.h"
+
 
 inline float Sq(float x) { return x * x; }
 static float GetDistanceFromPlane(const CPlane& plane, const CVolCapsule& capsule) {
