@@ -14,7 +14,7 @@ extern "C" {
 #include <math.h>
 }
 
-enum aifilter_target_mode {};
+#include "game/CAIFilterObject.h"
 struct aistatus_match;
 class CAIFilterRealPosition;
 class CAIFilterRealVector3;
@@ -196,14 +196,7 @@ public:
 
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
-class CAIFilterObject {
-public:
-    virtual void* ChooseTarget(float); /* result type inferred */
-    virtual ~CAIFilterObject() {}
 
-    CTankDoodadView* m_gameObject;
-    CAIObject* m_aiObject;
-};
 
 class CAIFilterTankObject : public CAIFilterObject {
 public:
@@ -222,8 +215,6 @@ public:
 
     static void operator delete(void*) {}
 
-    ScriptObjectView* m_script;
-    FilterRecordView* m_scriptData;
 };
 
 /* Inferred: whether the target's move goal applies (a target and flag 2). */
@@ -239,7 +230,7 @@ void CAIFilterTankObject::UpdateFromGameObject() {
         ai->m_previousFlags = ai->m_flags;
         ai->m_flags &= 3;
     }
-    CTankDoodadView* game = m_gameObject;
+    CTankDoodadView* game = ((CTankDoodadView*)m_gameObject);
     CAITankObject* ai = (CAITankObject*)m_aiObject;
     CVector3 rightward;
     CVector3 forward;
@@ -261,19 +252,19 @@ void CAIFilterTankObject::UpdateFromGameObject() {
     ai->m_previousLocation[1] = y;
     ai->m_previousLocation[2] = z;
     ai->m_speed = sqrtf(ai->m_velocity[0] * ai->m_velocity[0] + ai->m_velocity[1] * ai->m_velocity[1] + ai->m_velocity[2] * ai->m_velocity[2]);
-    ai->m_unknown738 = m_scriptData->m_value;
+    ai->m_unknown738 = ((FilterRecordView*)m_user)->m_value;
 }
 
 void CAIFilterTankObject::Update(float time) {
     CAIObject* object = m_aiObject;
     object->Update(time);
     {
-        CTankDoodadView* game = m_gameObject;
+        CTankDoodadView* game = ((CTankDoodadView*)m_gameObject);
         CAITankObject* ai = (CAITankObject*)m_aiObject;
         game->m_flags = ai->m_flags;
         game->m_previousFlags = ai->m_previousFlags;
     }
-    CTankDoodadView* game = m_gameObject;
+    CTankDoodadView* game = ((CTankDoodadView*)m_gameObject);
     CAITankObject* ai = (CAITankObject*)m_aiObject;
     if (HasMoveGoal(ai)) {
         game->m_tank->m_unknown810 = ai->m_unknown0c8;

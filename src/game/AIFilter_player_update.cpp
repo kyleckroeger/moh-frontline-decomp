@@ -14,7 +14,7 @@ extern "C" {
 #include <math.h>
 }
 
-enum aifilter_target_mode {};
+#include "game/CAIFilterObject.h"
 struct aistatus_match;
 #include "game/CAIFilterRealPosition.h"
 
@@ -50,7 +50,7 @@ struct ScriptDataView {
     PlayerPropsView* props;
 };
 
-struct ScriptObjectView {
+struct BSObject {
     unsigned char unknown00[8];
     ScriptDataView* data;
     void* unknown0c;
@@ -87,7 +87,7 @@ public:
     virtual void unknown054();
     virtual void unknown058();
     virtual void unknown05c();
-    virtual ScriptObjectView* GetScriptObject() const;
+    virtual BSObject* GetScriptObject() const;
 };
 
 /* Inferred: the player game object. */
@@ -177,15 +177,7 @@ public:
 
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
-class CAIFilterObject {
-public:
-    virtual void* ChooseTarget(float); /* result type inferred */
-    virtual ~CAIFilterObject() {}
 
-    CPlayerDoodadView* m_gameObject;
-    CAIObject* m_aiObject;
-    ScriptObjectView* m_script;
-};
 
 class CAIFilterPlayerObject : public CAIFilterObject {
 public:
@@ -198,7 +190,6 @@ public:
     void UpdateManualUpdateVars();
     void SetOneTimeVars();
 
-    FilterRecordView* m_scriptData;
     float m_nextCheck;
 };
 
@@ -208,7 +199,7 @@ void CAIFilterPlayerObject::UpdateFromGameObject() {
         ai->m_previousFlags = ai->m_flags;
         ai->m_flags &= 3;
     }
-    CPlayerDoodadView* game = m_gameObject;
+    CPlayerDoodadView* game = ((CPlayerDoodadView*)m_gameObject);
     CAIPlayerObject* ai = (CAIPlayerObject*)m_aiObject;
     CVector3 position;
     CVector3 rightward;
@@ -230,7 +221,7 @@ void CAIFilterPlayerObject::UpdateFromGameObject() {
     ai->m_previousLocation[1] = y;
     ai->m_previousLocation[2] = z;
     ai->m_speed = sqrtf(ai->m_velocity[0] * ai->m_velocity[0] + ai->m_velocity[1] * ai->m_velocity[1] + ai->m_velocity[2] * ai->m_velocity[2]);
-    ai->m_unknown738 = m_scriptData->m_value;
+    ai->m_unknown738 = ((FilterRecordView*)m_user)->m_value;
 }
 
 void CAIFilterPlayerObject::Update(float time) {
@@ -256,7 +247,7 @@ void CAIFilterPlayerObject::Update(float time) {
         m_nextCheck = 0.2f + g_aigAIFilterGlobalObject.m_time;
     }
     {
-        CPlayerDoodadView* game = m_gameObject;
+        CPlayerDoodadView* game = ((CPlayerDoodadView*)m_gameObject);
         CAIPlayerObject* ai = (CAIPlayerObject*)m_aiObject;
         game->m_flags = ai->m_flags;
         game->m_previousFlags = ai->m_previousFlags;

@@ -87,11 +87,8 @@ public:
     unsigned int m_flags;
 };
 
-class CAIFilterObject {
-public:
-    void LinkGameObject(void*);
-    void GetTargetGuessPosition(CAIFilterRealPosition&);
-};
+#include "game/CAIFilterObject.h"
+
 
 class CAIFilterSoldierObject : public CAIFilterObject {
 public:
@@ -103,10 +100,6 @@ public:
     void SetOneTimeVars();
     void UpdateManualUpdateVars();
 
-    unsigned char unknown04[4];
-    CAISoldierObject* m_soldierObject;
-    BSObject* m_script;
-    unsigned char unknown10[4];
 };
 
 class CAIDoodad {
@@ -150,7 +143,7 @@ void CAISoldierDoodad::FireMMGAtCurrentTarget(CStaticObject* gun) {
     if (m_soldier->IsReloading())
         m_soldier->FinishReloading(m_soldier->m_currentWeapon);
     if (m_soldier->FireMMG(target, gun))
-        filter->m_soldierObject->m_flags |= 1;
+        ((CAISoldierObject*)filter->m_aiObject)->m_flags |= 1;
 }
 
 void CAISoldierDoodad::FireAtCurrentTarget(float spread) {
@@ -169,7 +162,7 @@ void CAISoldierDoodad::FireAtCurrentTarget(float spread) {
     direction.y = target.y - origin.y;
     direction.z = target.z - origin.z;
     if (m_soldier->FireWeapon(m_soldier->m_currentWeapon, origin, direction, spread))
-        filter->m_soldierObject->m_flags |= 1;
+        ((CAISoldierObject*)filter->m_aiObject)->m_flags |= 1;
 }
 
 void CAISoldierDoodad::Update(float time) {
@@ -196,7 +189,7 @@ void CAISoldierDoodad::Init(CSoldierObject* soldier) {
     CAIFilterSoldierObject* filter = m_filter;
     filter->SetOneTimeVars();
     filter->UpdateManualUpdateVars();
-    filter->m_soldierObject->Init();
+    ((CAISoldierObject*)filter->m_aiObject)->Init();
 }
 
 CAISoldierDoodad::~CAISoldierDoodad() {

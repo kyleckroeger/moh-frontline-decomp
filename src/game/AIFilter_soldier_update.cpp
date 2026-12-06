@@ -27,7 +27,7 @@ extern "C" {
 #include <math.h>
 }
 
-enum aifilter_target_mode {};
+#include "game/CAIFilterObject.h"
 struct aistatus_match;
 class CAIFilterRealPosition;
 class CAIFilterRealVector3;
@@ -156,13 +156,7 @@ public:
 
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
-class CAIFilterObject {
-public:
-    virtual ~CAIFilterObject();
 
-    FilterGameObjectView* m_gameObject;
-    CAIObject* m_aiObject;
-};
 
 class CAIFilterSoldierObject : public CAIFilterObject {
 public:
@@ -176,18 +170,16 @@ public:
     void SetTargetMode(aifilter_target_mode);
     void* ChooseTarget(float); /* result type inferred */
 
-    unsigned char unknown0c[4];
-    FilterRecordView* m_record;
 };
 
 void CAIFilterSoldierObject::UpdateToGameObject(float time) {
     {
-        FilterGameObjectView* game = m_gameObject;
+        FilterGameObjectView* game = ((FilterGameObjectView*)m_gameObject);
         CAISoldierObject* ai = (CAISoldierObject*)m_aiObject;
         game->m_flags = ai->m_flags;
         game->m_previousFlags = ai->m_previousFlags;
     }
-    FilterGameObjectView* game = m_gameObject;
+    FilterGameObjectView* game = ((FilterGameObjectView*)m_gameObject);
     CAISoldierObject* ai = (CAISoldierObject*)m_aiObject;
     if (ai->m_flags & 2) {
         ai->m_flags &= ~2;
@@ -229,7 +221,7 @@ void CAIFilterSoldierObject::UpdateFromGameObject() {
         ai->m_previousFlags = ai->m_flags;
         ai->m_flags &= 3;
     }
-    FilterGameObjectView* game = m_gameObject;
+    FilterGameObjectView* game = ((FilterGameObjectView*)m_gameObject);
     CAISoldierObject* ai = (CAISoldierObject*)m_aiObject;
     CVector3 rightward;
     CVector3 forward;
@@ -259,7 +251,7 @@ void CAIFilterSoldierObject::UpdateFromGameObject() {
     game->m_animObject->GetRightward(rightward);
     game->m_animObject->GetForward(forward);
     game->m_animObject->GetUpward(upward);
-    ai->m_unknown768 = m_record->m_value;
+    ai->m_unknown768 = ((FilterRecordView*)m_user)->m_value;
     other = game->m_animObject->m_unknown3fa0;
     position = other;
     ai->m_unknown738[0] = other.x;

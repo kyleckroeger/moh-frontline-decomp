@@ -179,11 +179,8 @@ public:
 extern CScene g_scene;
 
 /* inferred: the filter object's object at +12 */
-class CAIFilterObject {
-public:
-    unsigned char unknown00[12];
-    void* m_object;
-};
+#include "game/CAIFilterObject.h"
+
 
 /* inferred layout */
 struct CAIFilterSoundInfo {
@@ -222,8 +219,8 @@ void MakeNoise(void* source, CAIFilterObject* filter, const CVector3& position, 
     info.m_type = type;
     CVector3 p(position);
     info.m_position = *(CAIFilterRealPosition*)&p;
-    if (filter && filter->m_object)
-        info.m_object = filter->m_object;
+    if (filter && filter->m_script)
+        info.m_object = filter->m_script;
     else
         info.m_object = 0;
     info.m_loudness = loudness;

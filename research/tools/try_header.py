@@ -519,11 +519,16 @@ def _member_view(out, view, cls, header_size, base_size=None, vptr_first=True):
         span = type_span(out, cls)
         rest = out[:span[0]] + out[span[1]:] if span else out
         if name != hname and re.search(r"^[ \t]*[\w:<>]+[\s\*&]+" + name + r"\s*(\[[^\]]*\]|:\s*\d+)?\s*;", rest, re.M):
+            # only accesses through names the file declares as CLS*
+            idents = set(re.findall(r"\b" + cls + r"\s*\*\s*(\w+)", out))
+            if idents:
+                out = re.sub(r"\b(" + "|".join(sorted(idents)) + r")(\s*->\s*)" + name + r"\b", r"\1\2" + hname, out)
             continue
         if name != hname:
             out = _rename_access(out, name, hname)
+            owners = [cls] + re.findall(r"^(?:class|struct)\s+(\w+)\s*:\s*public\s+" + cls + r"\b", out, re.M)
             spans = [(m.end(), block_end(out, m.end() - 1)) for m in
-                     re.finditer(r"\b" + cls + r"::~?\w+\s*\([^;{]*\)\s*(?:const\s*)?(?::[^{;]*)?\{", out)]
+                     re.finditer(r"\b(?:" + "|".join(owners) + r")::~?\w+\s*\([^;{]*\)\s*(?:const\s*)?(?::[^{;]*)?\{", out)]
             for a, b in reversed(spans):
                 out = out[:a] + re.sub(r"(?<![\w.>])" + name + r"\b", hname, out[a:b]) + out[b:]
         t, want = typ.rstrip("*").strip(), htyp.rstrip("*").strip()
@@ -546,11 +551,167 @@ def _member_view(out, view, cls, header_size, base_size=None, vptr_first=True):
     return out
 
 
+_KEYWORDS = {"return", "case", "else", "do", "sizeof", "delete", "throw"}
+
+
+def _void_member_casts(out, view, cls, base_size=None, vptr_first=True):
+    """Q5 (2026-12-06): a data member the header types void* that the view typed as a pointer to its
+    own type is read through a cast to that type at each use (rvalue) site; stores, address-of and
+    declarations of the name are left alone."""
+    derived = re.match(r"(?:class|struct)\s+\w+\s*:", view)
+    lay = _view_layout(view, base_size if derived and base_size else None if vptr_first else 0)
+    if lay is None:
+        return out
+    header = (HEADER_DIR / f"game/{cls}.h").read_text()
+    hview = header[re.search(r"^class\s+" + cls + r"\b[^;{]*\{", header, re.M).start():]
+    hview = hview[:block_end(hview, hview.index("{")) + 1]
+    hview = re.sub(r"^#.*\n", "", hview, flags=re.M)
+    hl = _view_layout(hview, base_size if vptr_first else 0)
+    if hl is None:
+        return out
+    hlay = {o: (t, n) for o, t, n, _ in hl}
+    for off, typ, name, size in lay:
+        if off not in hlay or not typ.endswith("*"):
+            continue
+        htyp, hname = hlay[off]
+        t = typ[:-1].strip()
+        if htyp.replace(" ", "") != "void*" or t in ("void", "char") or typ.count("*") != 1:
+            continue
+        if not re.search(r"\b" + t + r"\b", out):
+            continue
+        pat = re.compile(r"(?<![\w.>])((?:\w+\s*(?:->|\.)\s*)*)" + hname + r"\b")
+        res, last = [], 0
+        for m in pat.finditer(out):
+            after = out[m.end():m.end() + 3]
+            if re.match(r"\s*=(?!=)", after) or re.match(r"\s*[;,)\[]", after) and False:
+                continue
+            before = out[max(0, m.start() - 40):m.start()].rstrip()
+            if before.endswith("&") and not before.endswith("&&"):
+                continue
+            if before.endswith("*") and re.search(r"[\w\s]\*$", before) and re.search(r"\b\w+\s*\*+$", before) \
+                    and not re.search(r"(=|\(|,|return)\s*\*+$", before):
+                continue  # a declaration TYPE* name
+            pw = re.search(r"(\w+)$", before)
+            if pw and pw[1] not in _KEYWORDS:
+                continue  # a declaration TYPE name
+            if before.endswith(("::", "~")):
+                continue
+            res.append(out[last:m.start()]); res.append(f"(({t}*){m.group(0)})"); last = m.end()
+        res.append(out[last:])
+        out = "".join(res)
+    return out
+
+
+def _header_layout(cls, base_size=None):
+    header = (HEADER_DIR / f"game/{cls}.h").read_text()
+    hview = header[re.search(r"^class\s+" + cls + r"\b[^;{]*\{", header, re.M).start():]
+    hview = hview[:block_end(hview, hview.index("{")) + 1]
+    hview = re.sub(r"^#else\b.*?^#endif[^\n]*\n", "", hview, flags=re.M | re.S)
+    hview = re.sub(r"^#.*\n", "", hview, flags=re.M)
+    return _view_layout(hview, base_size)
+
+
+def _pointer_casts(out, name, view_t, header_t, owners=()):
+    """Accesses of member NAME (header type header_t*, the file's view type view_t*): reads become
+    ((view_t*)NAME), stores NAME = (header_t*)(value) (Q5: pointer casts at the use sites)."""
+    pat = re.compile(r"(?<![\w.>])((?:\w+\s*(?:->|\.)\s*)*)" + name + r"\b")
+    res, last = [], 0
+    for m in pat.finditer(out):
+        before = out[max(0, m.start() - 40):m.start()].rstrip()
+        if before.endswith("&") and not before.endswith("&&"):
+            continue
+        if re.search(r"\b\w+\s*\*+$", before) and not re.search(r"(=|\(|,|return|\[)\s*\*+$", before):
+            continue
+        pw = re.search(r"(\w+)$", before)
+        if pw and pw[1] not in _KEYWORDS:
+            continue
+        if before.endswith(("::", "~")):
+            continue
+        st = re.match(r"\s*=(?!=)\s*", out[m.end():])
+        if st:
+            if header_t == "void":
+                continue
+            e = out.index(";", m.end())
+            res.append(out[last:m.end() + st.end()]); res.append(f"({header_t}*)("); res.append(out[m.end() + st.end():e])
+            res.append(")"); last = e
+            continue
+        res.append(out[last:m.start()]); res.append(f"(({view_t}*){m.group(0)})"); last = m.end()
+    res.append(out[last:])
+    return "".join(res)
+
+
+def _derived_members(out, view, cls, header_size):
+    """Classes the file derives from its view of CLS whose own members cover the header's storage
+    (the view is shorter than the header): members at a header member's offset take its name (with
+    Q5 casts when the pointer types differ), padding arrays inside the header's storage go."""
+    hl = _header_layout(cls)
+    if hl is None:
+        return out
+    hlay = {o: (t, n, z) for o, t, n, z in hl}
+    vbody = view[view.index("{") + 1:view.rindex("}")]
+    vvirt = bool(re.search(r"\bvirtual\b", vbody))
+    vsize = _view_size(view)
+    if vsize is None:
+        return out
+    member = re.compile(r"^[ \t]*(?![ \t])(?!virtual\b|enum\b|typedef\b|friend\b|static\b|public:|private:|protected:)([^;(){}\n]*?)\s*;", re.M)
+    for dname in re.findall(r"^(?:class|struct)\s+(\w+)\s*:\s*public\s+" + cls + r"\s*\{", out, re.M):
+        dm = re.search(r"^(?:class|struct)\s+" + dname + r"\s*:\s*public\s+" + cls + r"\s*\{", out, re.M)
+        a, b = dm.end(), block_end(out, dm.end() - 1)
+        dtext = out[dm.start():b]
+        dvirt = bool(re.search(r"\bvirtual\b", dtext))
+        start = vsize if vvirt or not dvirt else max(vsize, 4) if vsize else 4
+        if start >= header_size:
+            continue
+        lay = _view_layout("{" + re.sub(r"\bvirtual\b", "", dtext[dtext.index("{") + 1:]), start)
+        if lay is None:
+            continue
+        drops, renames, shrink = [], [], {}
+        ok = True
+        for off, typ, nm, size in lay:
+            if isinstance(off, tuple) or off >= header_size:
+                continue
+            arr = re.fullmatch(r"(unsigned\s+)?char", typ) and size > 1
+            if arr and (_PLACEHOLDER.match(nm) or re.match(r"(unknown|pad|data|_unk|unk)[0-9a-fA-F]+$", nm)):
+                if off + size <= header_size:
+                    drops.append(nm)
+                else:
+                    shrink[nm] = (off + size - header_size, header_size)
+                continue
+            if off in hlay and size == hlay[off][2]:
+                renames.append((nm, typ, hlay[off][1], hlay[off][0]))
+                drops.append(nm)
+                continue
+            ok = False
+        if not ok:
+            continue
+        body = out[a:b]
+        for nm in drops:
+            body = re.sub(r"^[ \t]*[^;(){}\n]*?\b" + nm + r"\b\s*(\[[^\]]*\])?\s*;[ \t]*\n", "", body, count=1, flags=re.M)
+        for nm, (n, at) in shrink.items():
+            o = re.fullmatch(r"(unknown|pad|data|_unk|unk)([0-9a-fA-F]+)", nm)
+            new = f"{o[1]}{at:0{len(o[2])}x}" if o else nm
+            body = re.sub(r"\b" + nm + r"\s*\[[^\]]*\]", f"{new}[{n}]", body, count=1)
+        out = out[:a] + body + out[b:]
+        for nm, typ, hname, htyp in renames:
+            if nm != hname:
+                out = _rename_access(out, nm, hname)
+                owners = [cls, dname] + re.findall(r"^(?:class|struct)\s+(\w+)\s*:\s*public\s+" + dname + r"\b", out, re.M)
+                spans = [(m.end(), block_end(out, m.end() - 1)) for m in
+                         re.finditer(r"\b(?:" + "|".join(owners) + r")::~?\w+\s*\([^;{]*\)\s*(?:const\s*)?(?::[^{;]*)?\{", out)]
+                for x, y in reversed(spans):
+                    out = out[:x] + re.sub(r"(?<![\w.>])" + nm + r"\b", hname, out[x:y]) + out[y:]
+            vt, ht = typ.rstrip("*").strip(), htyp.rstrip("*").strip()
+            if typ.endswith("*") and htyp.endswith("*") and vt != ht and typ.count("*") == 1 and vt not in ("void",):
+                out = _pointer_casts(out, hname, vt, ht)
+    return out
+
+
 VIEW_REWRITES["CStaticMesh"] = lambda out, view: _member_view(out, view, "CStaticMesh", 0xc)
 VIEW_REWRITES["CSprite"] = lambda out, view: _member_view(out, view, "CSprite", 0x64, 0x20)
 VIEW_REWRITES["CTexture"] = lambda out, view: _member_view(out, view, "CTexture", 0x40)
 VIEW_REWRITES["CFont"] = lambda out, view: _member_view(out, view, "CFont", 0x28, 0x20)
-VIEW_REWRITES["CAIFilterObject"] = lambda out, view: _member_view(out, view, "CAIFilterObject", 0x14)
+VIEW_REWRITES["CAIFilterObject"] = lambda out, view: _void_member_casts(
+    _member_view(_derived_members(out, view, "CAIFilterObject", 0x14), view, "CAIFilterObject", 0), view, "CAIFilterObject")
 VIEW_REWRITES["BSGO_Basic"] = lambda out, view: _void_ptr_casts(
     _member_view(_result_types(out, view, "BSGO_Basic"), view, "BSGO_Basic", 0x10, vptr_first=False),
     view, "BSGO_Basic")

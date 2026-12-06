@@ -843,3 +843,37 @@ still on their own CVector3/ISceneNode view), 12 lost.
 - CAIFilterObject: 18 remaining; Q5 may apply to ChooseTarget/ChooseMMGPoint result-as-typed-pointer units
 - IMovingSceneNode 4 "lost": bsbifunc_hierfire/_hiermap/_level/_translate (need CStaticObject header)
 - CPlayerObject 57: 19 still on CVector3 view, 6 ISceneNode, others field/method mismatches
+
+### CAIFilterObject: Q5 casts and derived members (2026-12-06, agent hA3, run 2)
+
+The 7 "kept" CStaticObject units of the previous section were already in 46a9196e (8 moved there); nothing left
+to land for them.
+
+try_header.py, for CAIFilterObject:
+- `_derived_members`: a class the file derives from a view shorter than the header (0x14) declares its own
+  members inside the header's storage (`unsigned char unknown04[4]; CAISoldierObject* m_soldierObject;
+  BSObject* m_script; unsigned char unknown10[4];`). Members at a header member's offset and size take its name
+  (m_soldierObject -> m_aiObject, m_record/m_scriptData -> m_user, accesses through -> and . and bare names in the
+  class's and its bases' out-of-line members); padding inside the header's storage goes, padding that runs past
+  it shrinks and takes the new offset in its name. When the pointer types differ, `_pointer_casts` (Q5) casts
+  reads to the view type and stores to the header type.
+- `_void_member_casts` (Q5): a member the header types void* (m_gameObject) that the view typed TYPE* is read
+  as `((TYPE*)m_gameObject)`; stores, address-of and declarations are left alone.
+- `_member_view`: the bare-name rename covers out-of-line members of classes derived from the view too; when
+  another class of the file has a member of the same name, accesses are still renamed through identifiers the
+  file declares as `CLS*` (bsbifunc_makenoise's `filter->m_object` -> `filter->m_script`).
+
+Result: 18 units with their own view, **8 moved** (AIFilter_player_update, AIFilter_soldier_update,
+AIFilter_tank_update, AIPlayerDoodad, AISoldierDoodad, AITankDoodad, bsbifunc_makenoise, bsbifunc_makenoise_bi):
+18 -> 10. Left:
+- AIFilter_player, AIFilter_tank_dtor, AIFilter_soldier_dtor, AIFilter_caifilterobject_dtor: fragments of
+  AIFilter.cpp. The original's ~CAIFilterObject is out of line (global, 0x8005be5c) yet inlined into the derived
+  destructors, i.e. defined earlier in the same file; on the header these units call it instead. Needs the
+  destructor's definition in each fragment (with its symbol discarded), not a converter.
+- AIFilter_queries, AIFilter_soldier_movetarget: their views have no virtuals; on the header the derived
+  classes become polymorphic and the units emit their implicit destructors and SetMoveTarget (function set).
+- bsbifunc_choosetarget, bsbifunc_mmg: the views return int from ChooseTarget/ChooseMMGPoint (the header: void*,
+  itself inferred) and store it in an int: a pointer-to-int cast, not covered by Q5 (question queued).
+- bsbifunc_corpse: `SetTargetMode(0)` with an int; the header's parameter is the mangled enum
+  aifilter_target_mode: an int-to-enum cast (question queued).
+- bsbifunc_movewalk: a second view of the filter (CAIFilterView) in the same file.

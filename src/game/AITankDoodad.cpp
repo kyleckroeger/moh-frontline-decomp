@@ -19,10 +19,8 @@ public:
     void Init();
 };
 
-class CAIFilterObject {
-public:
-    void LinkGameObject(void*);
-};
+#include "game/CAIFilterObject.h"
+
 
 class CAIFilterTankObject : public CAIFilterObject {
 public:
@@ -34,9 +32,6 @@ public:
     void SetOneTimeVars();
     void UpdateManualUpdateVars();
 
-    unsigned char unknown04[4];
-    CAITankObject* m_tankObject;
-    unsigned char unknown0c[8];
 };
 
 class CAIDoodad {
@@ -89,7 +84,7 @@ void CAITankDoodad::Init(CTankObject* tank) {
     CAIFilterTankObject* filter = m_filter;
     filter->SetOneTimeVars();
     filter->UpdateManualUpdateVars();
-    filter->m_tankObject->Init();
+    ((CAITankObject*)filter->m_aiObject)->Init();
 }
 
 CAITankDoodad::~CAITankDoodad() {
