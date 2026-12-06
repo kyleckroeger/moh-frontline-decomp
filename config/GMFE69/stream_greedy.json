@@ -38,11 +38,23 @@
     {
       "name": ".text",
       "address": "0x8014cde0",
-      "size": 2300,
+      "size": 2964,
       "type": 1
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034f3a0",
+      "size": 4,
+      "type": 8
     }
   ],
   "functions": [
+    {
+      "name": "STREAM_kill",
+      "address": "0x8014d6dc",
+      "size": 664,
+      "binding": 1
+    },
     {
       "name": "STREAM_setgreedystate",
       "address": "0x8014ce78",
@@ -91,7 +103,6 @@
     "_savegpr_20": "0x801389f4",
     "_savegpr_27": "0x80138a10",
     "freerequest__FP15STREAMHEADERtagP16REQUESTSTRUCTtag": "0x8014bb68",
-    "requestidcounter": "0x8034f3a0",
     "startnextrequest__FP15STREAMHEADERtagi": "0x8014c0b0",
     "strncpy": "0x8013fffc"
   },
@@ -100,13 +111,10 @@
   "upstream": {},
   "local_externals": [
     "freerequest__FP15STREAMHEADERtagP16REQUESTSTRUCTtag",
-    "requestidcounter",
     "startnextrequest__FP15STREAMHEADERtagi"
   ],
   "discarded_local_functions": [],
-  "sda_externals": [
-    "requestidcounter"
-  ],
+  "sda_externals": [],
   "original_file": "stream.cpp",
   "original_file_index": 12162
 }

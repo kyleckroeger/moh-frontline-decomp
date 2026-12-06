@@ -975,7 +975,6 @@
     "UserInterface_init.json",
     "buddy.json",
     "AIObject_updatetarget.json",
-    "stream_kill.json",
     "Soldier_object_draw.json",
     "CoverPoint_peek.json",
     "CoverPoint_collision.json",

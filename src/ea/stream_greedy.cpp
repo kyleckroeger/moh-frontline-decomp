@@ -18,9 +18,15 @@
 // other parts of it). The handle check is the same inferred inline as in
 // stream.cpp; STREAMHEADERtag and REQUESTSTRUCTtag are named by the mangled
 // symbols, the request counter by its local symbol, and the header, request
-// and handle layouts and the helpers are inferred. STREAM_kill, next in the
-// file, is drafted in scratch/game/stream_kill_wip.cpp (the original keeps
-// the header pointer in a stack slot).
+// and handle layouts and the helpers are inferred. Then STREAM_kill (merged
+// from stream_kill.cpp, 0x8014d6dc, 2026-12-06), which marks the running
+// request killed, waits until the stream stops reading, then frees every queued
+// request and returns their chunks: the original keeps the header pointer in a
+// stack slot, so its handle check takes the header's address as a void** (an
+// alias accepted by the maintainer on 2026-11-16, docs/Remaining.md), and the
+// queue links the loop polls are volatile (the other functions compile the
+// same with them). The unit defines the request counter, a file static the two
+// parts share.
 // EA's streaming layer. Every public function validates the handle through
 // the same inline check (non-null handle whose header carries the stream
 // magic). STREAMHEADERtag is named by the mangled symbols; the header and
@@ -57,10 +63,10 @@ struct STREAMHEADERtag {
     int greedyState;
     int buffered;
     unsigned char* read;
-    unsigned char* requestStart;
+    unsigned char* volatile requestStart;
     unsigned char unknown64[4];
-    REQUESTSTRUCTtag* first;
-    REQUESTSTRUCTtag* current;
+    REQUESTSTRUCTtag* volatile first;
+    REQUESTSTRUCTtag* volatile current;
     REQUESTSTRUCTtag* last;
     REQUESTSTRUCTtag* free;
     unsigned char unknown78[264];
@@ -86,7 +92,7 @@ void STREAM_release(int, unsigned char*);
 // File-local in the original (defined elsewhere in the file).
 void startnextrequest(STREAMHEADERtag*, int);
 void freerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*);
-extern int requestidcounter;
+static int requestidcounter;
 
 #define STREAM_GET32(p) (((p)[3] << 24) | ((p)[2] << 16) | ((p)[1] << 8) | (p)[0])
 
@@ -375,5 +381,75 @@ extern "C" void STREAM_cancelrequest(int handle, int requestHandle) {
                 STREAM_release((int)tap, STREAM_get((int)tap));
             } while (tap->size > 0 && inrange(tap->first, start, end));
         }
+    }
+}
+
+// STREAM_kill's form of the check: the header's address taken as a void**
+// (the original keeps the header pointer in a stack slot; maintainer, 2026-11-16).
+static inline int validhandle(int handle, STREAMHANDLEVIEW** out, void** header) {
+    int error;
+    if (handle == 0) {
+        error = 1;
+    } else if (((STREAMHANDLEVIEW*)handle)->header->magic != 0x4D525453) {
+        error = 1;
+    } else {
+        *out = (STREAMHANDLEVIEW*)handle;
+        *(STREAMHEADERtag**)header = ((STREAMHANDLEVIEW*)handle)->header;
+        error = 0;
+    }
+    return error;
+}
+
+extern "C" void STREAM_kill(int handle) {
+    STREAMHANDLEVIEW* stream;
+    STREAMHEADERtag* header;
+    REQUESTSTRUCTtag* request;
+    unsigned char* chunk;
+    int size = 0;
+    int i;
+
+    if (validhandle(handle, &stream, (void**)&header) != 0)
+        return;
+    request = header->last;
+    if (!request)
+        return;
+    while (request->state == 1 || request->state == 2) {
+        STREAM_cancelrequest(handle, request->index);
+        request = header->last;
+    }
+    while (header->first != header->current)
+        freerequest(header, header->first);
+    header->current->state = 4;
+    for (i = 0; i < header->tapCount; i++)
+        ((STREAMHANDLEVIEW*)header->taps)[i].size = 0;
+    subbuffered(header, header->buffered);
+    chunk = header->read;
+    while (chunk != header->requestStart) {
+        if (STREAM_GET32(chunk) == -1) {
+            chunk = header->chunkStart;
+            continue;
+        }
+        size = STREAM_GET32(chunk + 4) & 0xFFFFFF;
+        chunk[0] = 0xFE;
+        chunk[1] = 0xFF;
+        chunk[2] = 0xFF;
+        chunk[3] = 0xFF;
+        put32(chunk + 4, size);
+        chunk += size;
+    }
+    if (header->state == 2) {
+        if (chunk == header->chunkStart) {
+            header->chunkStart = header->requestStart = (unsigned char*)header->bufferStart;
+        } else {
+            int pad = 32 - ((unsigned int)header->requestStart & 31);
+
+            if (pad == 32)
+                pad = 0;
+            chunk = header->requestStart - size;
+            size += pad;
+            put32(chunk + 4, size);
+            header->requestStart += pad;
+        }
+        header->state = 0;
     }
 }

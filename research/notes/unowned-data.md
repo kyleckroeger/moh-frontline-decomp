@@ -98,6 +98,11 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   a port_unit redraft loses its RTTI file-duplicate setup. Its .sbss now starts 8-aligned, so the
   input-alignment tests in tests/test_data_strip.py use compartment_initclass (.sbss at 4 mod 8).
 
+- 2026-12-06 uA2 merge 2: stream.cpp's stream_greedy + stream_kill (adjacent, same flags) -> one
+  `stream_greedy` unit (2,964 B, code unchanged), which defines the file static `requestidcounter`
+  (.sbss) both parts share. STREAM_kill's volatile queue links compile the same in the greedy
+  functions; its void** handle check stays as an overload. research/data/bss/stream.cpp removed.
+
 ## What is left (after batch 4) and why
 - Data-only original files have no unit (no unit without .text exists yet; question queued):
   gcscratchpad.cpp (g_scratch_pad 16 KB, SPR_BEGIN/SPR_END), AX's DSPCode.c (axDspSlave 6.6 KB),
