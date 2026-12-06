@@ -71,6 +71,13 @@ no_compile + 31 lost units (CVector3Data/CVector3Pair copy-semantics views), whi
    add them to CPlayerObject.h as inlines, or rewrite call sites to read the header field? Unblocks ShellMenu_levels,
    explosion_obstruct, explosion_dtor.
 
+hC done 12-06 ~16:13 (ae344fc2: staticmesh.cpp merged whole, 15 units -> 1, owns its vtables/RTTI/statics;
+95.721%). Slot -> dB: item 3, BPD MOH_* records on a shared include/game/BPDFile.h (~40 units; dA2 notes rank 1).
+12. (hC) CStaticAnimMesh declared `: private CStaticMesh`, inferred only from its RTTI record having no base list
+   (CW writes none for a private base). Acceptable?
+13. (hC) Merged units whose evidence shows `-inline auto,deferred` are written in reverse image order (precedent:
+   Soldier_object.cpp; staticmesh now too). Confirm as the rule?
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
