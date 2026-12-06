@@ -135,52 +135,13 @@ template <class T> inline void ChangeEndian(T& value) {
 #include "game/CColor.h"
 
 
-union CVector3Data {
-    double pair[2];
-    float v[4];
-};
+#include "game/CVector3.h"
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(float ax, float ay, float az) {
-        d.v[0] = ax;
-        d.v[1] = ay;
-        d.v[2] = az;
-    }
-    CVector3& operator-=(const CVector3& o) {
-        d.v[0] -= o.d.v[0];
-        d.v[1] -= o.d.v[1];
-        d.v[2] -= o.d.v[2];
-        return *this;
-    }
-    float LengthSquared() const { return d.v[0] * d.v[0] + d.v[1] * d.v[1] + d.v[2] * d.v[2]; }
-    float LengthSq() const { return d.v[0] * d.v[0] + d.v[1] * d.v[1] + d.v[2] * d.v[2]; }
-    float Length() const { return sqrtf(LengthSquared()); }
-    void Normalize() {
-        float length = Length();
-        if (length != 0.0f) {
-            d.v[0] *= 1.0f / length;
-            d.v[1] *= 1.0f / length;
-            d.v[2] *= 1.0f / length;
-        }
-    }
 
-    CVector3Data d;
-} __attribute__((aligned(8)));
 
-class CMatrix {
-public:
-    CMatrix() {
-        if (!s_ClassInit)
-            InitClass();
-    }
-    static void InitClass();
-    static bool s_ClassInit;
-    void FastInverse(const CMatrix&);
-    void TransformVector(CVector3&, CVector3) const;
-    float m[4][4];
-} __attribute__((aligned(16)));
+
+#include "game/CMatrix.h"
+
 
 struct BSObject;
 class CSoldierObject;
@@ -1089,9 +1050,9 @@ void PlayReloadSound(long id, CAnimObject* object) {
         unsigned short az = 0;
         CalcDistanceAndAzimuth(0, &az, position, player);
         azimuth = az;
-        position.d.v[0] -= playerPosition.d.v[0];
-        position.d.v[1] -= playerPosition.d.v[1];
-        position.d.v[2] -= playerPosition.d.v[2];
+        position.x -= playerPosition.x;
+        position.y -= playerPosition.y;
+        position.z -= playerPosition.z;
         distance = (unsigned short)(3.0f * (256.0f * position.Length()));
     }
     int event[4];
@@ -1118,9 +1079,9 @@ void PlayImpactSound(unsigned short sound, unsigned short bank, CVector3 positio
         unsigned short azimuth = 0;
         CalcDistanceAndAzimuth(0, &azimuth, source, player);
         int az = azimuth;
-        float dx = position.d.v[0] - listener.d.v[0];
-        float dy = position.d.v[1] - listener.d.v[1];
-        float dz = position.d.v[2] - listener.d.v[2];
+        float dx = position.x - listener.x;
+        float dy = position.y - listener.y;
+        float dz = position.z - listener.z;
         float distance = 256.0f * sqrtf(dx * dx + dy * dy + dz * dz);
         event[3] = az;
         event[2] = 0.5f + distance;
@@ -1132,7 +1093,7 @@ void PlayBackgroundImpactSound(CBullet* bullet, int sound) {
     int event[6];
     CVector3 velocity;
     bullet->GetVelocity(velocity);
-    if (velocity.d.v[0] * velocity.d.v[0] + velocity.d.v[1] * velocity.d.v[1] + velocity.d.v[2] * velocity.d.v[2] < 0.01f)
+    if (velocity.x * velocity.x + velocity.y * velocity.y + velocity.z * velocity.z < 0.01f)
         return;
     CProjectileBullet* projectile = bullet->AsProjectile();
     CThrownBullet* thrown = bullet->AsThrown();
@@ -1150,10 +1111,10 @@ void PlayBackgroundImpactSound(CBullet* bullet, int sound) {
     unsigned short azimuth = 0;
     CalcDistanceAndAzimuth(0, &azimuth, position, player);
     int az = azimuth;
-    position.d.v[0] -= playerPosition.d.v[0];
-    position.d.v[1] -= playerPosition.d.v[1];
-    position.d.v[2] -= playerPosition.d.v[2];
-    float distance = 256.0f * sqrtf(position.d.v[0] * position.d.v[0] + position.d.v[1] * position.d.v[1] + position.d.v[2] * position.d.v[2]);
+    position.x -= playerPosition.x;
+    position.y -= playerPosition.y;
+    position.z -= playerPosition.z;
+    float distance = 256.0f * sqrtf(position.x * position.x + position.y * position.y + position.z * position.z);
     event[0] = 3;
     event[4] = sound;
     if (projectile) {
@@ -1182,21 +1143,21 @@ int PlayBulletWhiz(CVector3 position, CVector3 direction, CPlayerObject* player)
     int first = startAzimuth;
     player->GetPosition(playerPosition);
     CVector3 delta;
-    delta.d.v[0] = playerPosition.d.v[0] - position.d.v[0];
-    delta.d.v[1] = playerPosition.d.v[1] - position.d.v[1];
-    delta.d.v[2] = playerPosition.d.v[2] - position.d.v[2];
+    delta.x = playerPosition.x - position.x;
+    delta.y = playerPosition.y - position.y;
+    delta.z = playerPosition.z - position.z;
     float distance = delta.Length();
-    delta.Normalize();
-    direction.Normalize();
-    float along = (float)__fabs(distance * (delta.d.v[0] * direction.d.v[0] + delta.d.v[1] * direction.d.v[1] + delta.d.v[2] * direction.d.v[2]));
+    delta.Unitize();
+    direction.Unitize();
+    float along = (float)__fabs(distance * (delta.x * direction.x + delta.y * direction.y + delta.z * direction.z));
     along *= 2.0f;
     CVector3 step;
-    step.d.v[0] = along * direction.d.v[0];
-    step.d.v[1] = along * direction.d.v[1];
-    step.d.v[2] = along * direction.d.v[2];
-    closest.d.v[0] = position.d.v[0] + step.d.v[0];
-    closest.d.v[1] = position.d.v[1] + step.d.v[1];
-    closest.d.v[2] = position.d.v[2] + step.d.v[2];
+    step.x = along * direction.x;
+    step.y = along * direction.y;
+    step.z = along * direction.z;
+    closest.x = position.x + step.x;
+    closest.y = position.y + step.y;
+    closest.z = position.z + step.z;
     unsigned short endAzimuth = 0;
     CalcDistanceAndAzimuth(0, &endAzimuth, closest, player);
     event[0] = 5;
@@ -1361,20 +1322,20 @@ static void CalcDistanceAndAzimuth(unsigned short* distance, unsigned short* azi
     CVector3 listener;
     player->GetPosition(listener);
     CVector3 delta;
-    delta.d.v[0] = source.d.v[0] - listener.d.v[0];
-    delta.d.v[1] = source.d.v[1] - listener.d.v[1];
-    delta.d.v[2] = source.d.v[2] - listener.d.v[2];
+    delta.x = source.x - listener.x;
+    delta.y = source.y - listener.y;
+    delta.z = source.z - listener.z;
     if (distance)
-        *distance = 256.0f * sqrtf(delta.d.v[0] * delta.d.v[0] + delta.d.v[1] * delta.d.v[1] + delta.d.v[2] * delta.d.v[2]);
+        *distance = 256.0f * sqrtf(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z);
     if (azimuth) {
         CMatrix toWorld;
         player->GetTMLocalToWorld(toWorld);
         CMatrix toLocal;
         toLocal.FastInverse(toWorld);
         toLocal.TransformVector(delta, delta);
-        delta.d.v[2] = 0.0f;
-        if (delta.d.v[0] * delta.d.v[0] + delta.d.v[1] * delta.d.v[1] + delta.d.v[2] * delta.d.v[2] > 0.0001f) {
-            float angle = (float)atan2(delta.d.v[0], delta.d.v[1]);
+        delta.z = 0.0f;
+        if (delta.x * delta.x + delta.y * delta.y + delta.z * delta.z > 0.0001f) {
+            float angle = (float)atan2(delta.x, delta.y);
             *azimuth = 65536.0f * (0.15915494f * angle);
         } else {
             *azimuth = 0;
@@ -1419,13 +1380,13 @@ int PlayScriptedSound(ISceneNode* node, CVector3 position, const CSoundTable::SS
         if (player)
             player->GetPosition(listener);
         else {
-            listener.d.v[2] = 0.0f;
-            listener.d.v[1] = 0.0f;
-            listener.d.v[0] = 0.0f;
+            listener.z = 0.0f;
+            listener.y = 0.0f;
+            listener.x = 0.0f;
         }
-        float dx = position.d.v[0] - listener.d.v[0];
-        float dy = position.d.v[1] - listener.d.v[1];
-        float dz = position.d.v[2] - listener.d.v[2];
+        float dx = position.x - listener.x;
+        float dy = position.y - listener.y;
+        float dz = position.z - listener.z;
         distance = scale * (256.0f * sqrtf(dx * dx + dy * dy + dz * dz));
         if (distance > 32767)
             distance = 32767;

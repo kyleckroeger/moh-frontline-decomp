@@ -33,11 +33,11 @@ player_ctor	scratch/try/player_ctor/src/player_ctor.cpp	lost	Compiled source byt
 player_transform	scratch/try/player_transform/src/player_transform.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\player_transform.cpp # ------------------------------------
 player_updateai	scratch/try/player_updateai/src/player_updateai.cpp	kept	
 player_vec_sub	scratch/try/player_vec_sub/src/player_vec_sub.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_vec_sub.cpp # ---------------------------------- #      32: CVector3Data d;
-player_weapon	scratch/try/player_weapon/src/player_weapon.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_weapon.cpp # --------------------------------- #      84: *(CVector3Pair*)this = *(const CVector3Pair*)&other;
+player_weapon	scratch/try/player_weapon/src/player_weapon.cpp	kept	
 projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\projectilebullet.cpp # ------------------------------------
 proxtrig_point	scratch/try/proxtrig_point/src/proxtrig_point.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\proxtrig_point.cpp # ---------------------------------- #      39: CVector3Data d;
 quaternion_matrix	scratch/try/quaternion_matrix/src/quaternion_matrix.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\msl_sqrtf.h #    From: ..\src\quaternion_matrix.cpp # -------------------------------------
-sound	scratch/try/sound/src/sound.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\sound.cpp # ------------------------- #     162: CVector3Data d;
+sound	scratch/try/sound/src/sound.cpp	lost	Stripped object is not one compiler object: @662
 sphere	scratch/try/sphere/src/sphere.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\sphere.cpp # -------------------------- #      42: CVector3Data d;
 static_obj_scale	scratch/try/static_obj_scale/src/static_obj_scale.cpp	kept	
 static_obj_setlight	scratch/try/static_obj_setlight/src/static_obj_setlight.cpp	kept	

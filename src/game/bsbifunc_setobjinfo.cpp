@@ -185,17 +185,13 @@ struct BSObjectView {
     BSGO_Basic* user;
 };
 
-class CVector3 {
-public:
-    float x;
-    float y;
-    float z;
-};
+#include "game/CVector3.h"
+
 
 struct AIObjectView {
     unsigned char unknown000[336];
     CVector3 lookPoint;
-    unsigned char unknown15c[1493];
+    unsigned char unknown160[1489];
     bool lookPointSet;
 };
 

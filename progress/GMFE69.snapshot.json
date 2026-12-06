@@ -610,7 +610,7 @@
     "src/game/bsbifunc_rotate.cpp": "f8ca86524944ad48418fe5009b924b2bfd70b96e8596566bbab6f59bee6f97a0",
     "src/game/bsbifunc_schedules.cpp": "a2a2840dc40f2773f8e1c0b859f79ae756d8fb7fbc85b29f32bdf18abf95ccd5",
     "src/game/bsbifunc_sedevent.cpp": "f08bfccf34c6a94bae55bc5894bc1f785da3c53140caa234595dc6cbeb700f1e",
-    "src/game/bsbifunc_setobjinfo.cpp": "7b7ad451b545aa0ee62a493490b86829e320d4ffc234f81f2d5f76c511858dfb",
+    "src/game/bsbifunc_setobjinfo.cpp": "7381f56953155b8b9d76e62e7738c47496ca64c9739dfbd7376d5a252cb9e4cf",
     "src/game/bsbifunc_shake.cpp": "a15d4537fc5c6fa6ad6e3c40583214cd97f08f67d27c7d4fc8eb32733a43f8f1",
     "src/game/bsbifunc_soundbank.cpp": "cb3735cb533c8d81f3a6dd9dcf6b6434eb24f4d518745f69a21793d9270a849e",
     "src/game/bsbifunc_soundinfo.cpp": "37517e597679184c9859d407a3796f44560fd4d8500a2b31d0759bd3d5b47b9f",
@@ -821,7 +821,7 @@
     "src/game/player_updateai.cpp": "162c88b889f5d73940c173a8e6aca4372879970820ac803b19089a5a72c2b8cd",
     "src/game/player_vec_add.cpp": "ce56941a1cb5ff6262f839238d95d29f1854cf7513c379df83318227c1fa9003",
     "src/game/player_vec_sub.cpp": "77d270814ba0e647ac4c4635f78eb59e7ff5f1a12441f9915359693ae6aaabbb",
-    "src/game/player_weapon.cpp": "ef4ba3f2ec40525a661e9796de8b65ef188ff31b850ed004c0736fd1bbeb1145",
+    "src/game/player_weapon.cpp": "025dfb0bed934c74f9b861ad01f990665cd7f4308ac12f8213c66b0fb3a6825f",
     "src/game/player_weapon_donereload.cpp": "3e411cf31eef01c22743a16b9a11d439ba1a8197fe2e75ed02280e6dc2bdcf26",
     "src/game/player_weapon_draw.cpp": "4034bbbda1e91b802790384707742c5b71facd774a23a19bd0ec598fc8045633",
     "src/game/player_weapon_drawenabled.cpp": "3422fe5a8f48bec4af07c991c5d016001efc7bc740bb0bbfd97658b01c3fc9c8",
@@ -885,7 +885,7 @@
     "src/game/skelblend.cpp": "c69cc53151e578203defa9d91faf9be2629cc7daac096e98eb8705f96dafb15d",
     "src/game/skeleton.cpp": "c9d544af149190880dba5300c1de88eb3f4c3a4b4a35efe952f5575344e8103e",
     "src/game/skybox.cpp": "12cf3ff7ab88313d73b09728c4a44e87849addf4c0f929cc598187eff38faee4",
-    "src/game/sound.cpp": "c3331efd49ae9a5b6c6d89c396e30d46293f0ab06570753dac6ef1849c30db56",
+    "src/game/sound.cpp": "144357c8f8780b0ffe0879a863f7b198c19d1460cb126af306c0805e4de2f16d",
     "src/game/soundschedule.cpp": "58a3e8921b0658fe86e2442749917b0af0ab8f8e0c669e9ea47ac4961fb330f4",
     "src/game/soundtable.cpp": "d93ed611cf249a77215eeed13f7a6e1e86aedf682c2661dcac5c048abfaaaef1",
     "src/game/sphere.cpp": "1169ef184298925cbf563d6afa4ed852ba2419257000cee3fbcfd817c1834eec",
@@ -2330,7 +2330,7 @@
     "config/GMFE69/smixptch.json": "3ee346a2468c72ab7527f27bcf6828417178cbb8b0f2d6e04fbe0403fd87e159",
     "config/GMFE69/smixtmul.json": "37f93dd19460569e21edd1a0a60fc37651d392a42d8313b9ac31b49488492459",
     "config/GMFE69/snddrv.json": "1923a2e8c4a0230c30b29c5e45cb8e4a7e4bb4ad7520b1aef4172d0d0015455d",
-    "config/GMFE69/sound.json": "609a239867f10265074130ba3794c85de8233c01f5dee4abbe2359b32cd3e429",
+    "config/GMFE69/sound.json": "e58ee2af674f4f8c39486894c08c880f3bff0da6dedc3f440a0a8c24cfac277d",
     "config/GMFE69/soundschedule.json": "1a66a83a80d2d4b08b52f836651c885bdcbf4795985a1a95c79f26c43539d539",
     "config/GMFE69/soundtable.json": "d9c439b682246c8972d4c1ebb4e7dd62809872263f5928fa22704ae4c5e2a737",
     "config/GMFE69/sover.json": "f846211069ec7d8dfaeba9726b51e211bc95cd061085c1b1af1f9beb21f5ed30",
@@ -22884,8 +22884,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "6b727b5bad7445fbcc0717d22decde6447002d60f2742357b96e15d99649a10e",
-      "linked_sha256": "7849eb0a20eb82dec06198938e5d69c2a6f4cd7a4f62f1c8320a716b1a2356b0"
+      "object_sha256": "93a5455df8d67cad951e6e90b5ddd7fff7d269cfcd6bf4e726629036bf32d0c1",
+      "linked_sha256": "21ad2e09a57ea3e0d6ca67479da0bea2b12c1d8571dcb50144649989f51b339d"
     },
     {
       "id": "objcreate_volumes",
@@ -32835,8 +32835,8 @@
         "UnloadAEMSModules__Fv",
         "UnloadMusic__Fv"
       ],
-      "object_sha256": "26c8ebfd7ee1870715c75f4b5662ecd896a2529aa5516e36f23d1f6ffd155a61",
-      "linked_sha256": "a4c5775042886e7ea26535f8cb7a279c96b1289bbc28954798662218b6b19772"
+      "object_sha256": "a84170b151888177aa52516d75183a8b32432ed34ac14f12db15f088364fff62",
+      "linked_sha256": "de8a3926276010a2b0e16a83e62cba9a0bd2d4385d50ae67ce4f305e248e63ba"
     },
     {
       "id": "player_weapon_object",
@@ -37779,8 +37779,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "d064c6d54457162dbb5d5c80a1d989fb5ac4284c73f0bd349248e53cc92c76d8",
-      "linked_sha256": "2e4bd032cabd1c527750f6334ed61b575b5ea28d0fc0b541848261de2bab09b1"
+      "object_sha256": "7d7693ddc9c4d9507ee4d79e1451367f4ae4ac9e96a82078916fffdd90d8806e",
+      "linked_sha256": "7896af0595a94515e9b848c792ff4881b289580d115dcb759f00d131c8987b11"
     },
     {
       "id": "stricmp",

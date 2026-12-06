@@ -55,85 +55,17 @@
 class CSprite;
 
 namespace std {
-inline float sqrtf(float x)
-{
-    const double _half = .5;
-    const double _three = 3.0;
-    volatile float y;
-    if (x > 0.0f)
-    {
-        double guess = __frsqrte((double)x);
-        guess = _half*guess*(_three - guess*guess*x);
-        guess = _half*guess*(_three - guess*guess*x);
-        guess = _half*guess*(_three - guess*guess*x);
-        y = (float)(x*guess);
-        return y;
-    }
-    return x;
-}
+
 }
 
 // Two doubles: CVector3's copies move it as a doubleword pair.
-union CVector3Pair {
-    double pair[2];
-    float v[4];
-};
+#include "game/CVector3.h"
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-    CVector3 operator=(const CVector3& other) {
-        *(CVector3Pair*)this = *(const CVector3Pair*)&other;
-        return *this;
-    }
-    CVector3& operator*=(float f) {
-        x *= f;
-        y *= f;
-        z *= f;
-        return *this;
-    }
-    float LengthSq() const { return x * x + y * y + z * z; }
-    void Normalize() {
-        float length = std::sqrtf(LengthSq());
-        if (length != 0.0f) {
-            x *= 1.0f / length;
-            y *= 1.0f / length;
-            z *= 1.0f / length;
-        }
-    }
-    void Cross(const CVector3& a, const CVector3& b) {
-        x = a.y * b.z - a.z * b.y;
-        y = a.z * b.x - a.x * b.z;
-        z = a.x * b.y - a.y * b.x;
-    }
-    void Sub(const CVector3& a, const CVector3& b) {
-        x = a.x - b.x;
-        y = a.y - b.y;
-        z = a.z - b.z;
-    }
 
-    float x;
-    float y;
-    float z;
-    float w;
-} __attribute__((aligned(8)));
 
-class CMatrix {
-public:
-    CMatrix() {
-        if (!s_ClassInit)
-            InitClass();
-    }
-    static void InitClass();
-    void SetRight(CVector3);
-    void SetUp(CVector3);
-    void SetFront(CVector3);
-    void ToEulerXYZ(float&, float&, float&) const;
 
-    float m[4][4];
-    static bool s_ClassInit;
-} __attribute__((aligned(16)));
+#include "game/CMatrix.h"
+
 
 class CAISplinePathSegment {
 public:
@@ -614,20 +546,20 @@ void CPlayerObject::UpdateMovePath(float dt) {
         CVector3 front;
         if (m_nextPath && m_nextPath == m_path) {
             m_path->ExpandDerivative(t, front);
-            front.Normalize();
+            front.Unitize();
         } else if (m_nextPath) {
             CVector3 next;
             m_nextPath->Expand(t, next);
             front.Sub(next, position);
-            front.Normalize();
+            front.Unitize();
         } else
             return;
         CVector3 up(0.0f, 0.0f, 1.0f);
         CVector3 right;
         right.Cross(front, up);
-        right.Normalize();
+        right.Unitize();
         up.Cross(right, front);
-        up.Normalize();
+        up.Unitize();
         CMatrix matrix;
         matrix.SetRight(right);
         matrix.SetUp(up);
@@ -933,6 +865,6 @@ void CPlayerObject::ApplyForceTo(CVector3 force, float scale) {
     m_forceApplied = 1;
     float strength = scale / 512.0f;
     m_force = force;
-    m_force.Normalize();
+    m_force.Unitize();
     m_force *= strength;
 }

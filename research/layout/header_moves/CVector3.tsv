@@ -25,7 +25,7 @@ bsbifunc_getpropbyid	scratch/try/bsbifunc_getpropbyid/src/bsbifunc_getpropbyid.c
 bsbifunc_makenoise	scratch/try/bsbifunc_makenoise/src/bsbifunc_makenoise.cpp	lost	Linked source sections differ from manifest
 bsbifunc_makenoise_bi	scratch/try/bsbifunc_makenoise_bi/src/bsbifunc_makenoise_bi.cpp	lost	Linked source sections differ from manifest
 bsbifunc_mpprompt	scratch/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_mpprompt.cpp # ------------------------------------- #     385: start = CVector3(from->trigger->core->position);
-bsbifunc_setobjinfo	scratch/try/bsbifunc_setobjinfo/src/bsbifunc_setobjinfo.cpp	lost	Compiled source bytes differ: bsbifunc_setobjinfo .text
+bsbifunc_setobjinfo	scratch/try/bsbifunc_setobjinfo/src/bsbifunc_setobjinfo.cpp	kept	
 capsule_create	scratch/try/capsule_create/src/capsule_create.cpp	kept	
 capsule_dispatch	scratch/try/capsule_dispatch/src/capsule_dispatch.cpp	lost	Linked source sections differ from manifest
 capsule_dispatch2	scratch/try/capsule_dispatch2/src/capsule_dispatch2.cpp	lost	Linked source sections differ from manifest
@@ -54,7 +54,7 @@ player_transform	scratch/try/player_transform/src/player_transform.cpp	no_compil
 player_updateai	scratch/try/player_updateai/src/player_updateai.cpp	kept	
 player_vec_add	scratch/try/player_vec_add/src/player_vec_add.cpp	lost	'.text'
 player_vec_sub	scratch/try/player_vec_sub/src/player_vec_sub.cpp	lost	Unexpected compiler function set
-player_weapon	scratch/try/player_weapon/src/player_weapon.cpp	lost	Compiled source bytes differ: player_weapon .text
+player_weapon	scratch/try/player_weapon/src/player_weapon.cpp	kept	
 projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\projectilebullet.cpp # ------------------------------------ #     803: SetPosition(m_matrix.GetPos() + dir);
 proxtrig_point	scratch/try/proxtrig_point/src/proxtrig_point.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\proxtrig_point.cpp # ---------------------------------- #      77: Set3(d0, d1, d2, r0.Dot(dx, dy, dz), r1.Dot(dx, dy, dz), r2.Dot(dx, dy, dz));
 shadow	scratch/try/shadow/src/shadow.cpp	kept	

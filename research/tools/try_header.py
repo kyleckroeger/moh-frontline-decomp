@@ -352,6 +352,10 @@ def _cvector3_view(out, view):
     # a file that wrapped MSL's sqrtf in namespace std: the header's sqrtf is the same function
     if not re.search(r"namespace\s+std\s*\{[^}]*\bsqrtf\b", out):
         out = re.sub(r"\bstd::sqrtf\b", "sqrtf", out)
+    # a void Normalize() with Unitize's body (x *= 1.0f / length, three times): the header's Unitize
+    if re.search(r"void\s+Normalize\s*\(\s*\)\s*\{\s*float\s+length\s*=\s*(?:std::)?(?:sqrtf\s*\(\s*LengthSq\s*\(\s*\)\s*\)|Length\s*\(\s*\))\s*;"
+                 r"\s*if\s*\(\s*length\s*!=\s*0\.0f\s*\)\s*\{(?:\s*[\w.\[\]]+\s*\*=\s*1\.0f\s*/\s*length\s*;){3}\s*\}\s*\}", view):
+        out = re.sub(r"(?<=[.>])Normalize(?=\s*\(\s*\))", "Unitize", out)
     # the view guarded the shared header out
     out = re.sub(r"^#define GAME_CVECTOR3_H[ \t]*\n", "", out, flags=re.M)
     # Negate(v) with SetNegative's body (x = -v.x, ...): the header's name for the same inline

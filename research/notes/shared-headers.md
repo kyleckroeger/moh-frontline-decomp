@@ -1060,3 +1060,13 @@ Tank_object, anim_obj, animplayer, collisionvolume, explosion_dtor, thrown_obj (
 no_compile: own CVector3/CMatrix/ISceneNode views (world_object, sound, Soldier_object_attach, player_bullet,
 scene_fast, scene_update), weapon (its own CStaticObject/IVolume chain), projectilebullet and thrownbullet (derived
 views laid out on their own shorter CBullet).
+Second pass (hA4): a view `void Normalize()` with Unitize's body (`x *= 1.0f / length` three times after
+`sqrtf(LengthSq())` or `Length()`) calls the header's Unitize. **3 more moved** onto CVector3.h: player_weapon,
+sound (both by the Unitize rule), bsbifunc_setobjinfo (its 12-byte vector view sat in an AI-object view at +0x150;
+on the 16-byte header the pad after it is 4 bytes shorter, unknown15c[1493] -> unknown160[1489], with `w` added
+to the own view first so the unit still verified before the move); then player_weapon and sound onto CMatrix.h.
+What is left on CVector3 (57 -> 54 own views): the no_compile need methods or constructors the header lacks
+(Lerp, LengthSq2, Zero, Add(fff), Dot(fff), IsZero, operator[]; conversions from TriggerPositionView, float[3],
+CDBVector, CVector3Pair), the lost are code-level: views without any constructor (variant A group of
+cvector3-header-variants.md: capsule_dispatch/_dispatch2 save one FPR fewer on the header), TibText's (fff)
+constructor stores z, y, x, and own copy forms.
