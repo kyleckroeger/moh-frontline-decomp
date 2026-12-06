@@ -11,6 +11,9 @@
 // writes each source row twice through YUV_WriteRow into the uncached
 // (0x40000000) mirror of the buffer. The rest of the file is not part of this
 // unit.
+// YUV_WriteRow (tier B 2026-12-05, bB): the two four-word groups in the statement orders found by a
+// hill climb over the 16 component statements (scratch/loop9/bB/climb44b.py): 45 -> 6, only the prefix
+// loop's Put colours left (y0 load / packed word swap r6/r7).
 
 /* inferred view of the decoded frame's header */
 struct FrameHeaderView {
@@ -181,18 +184,42 @@ static void YUV_WriteRow(unsigned char* y, unsigned char* u, unsigned char* v, c
                 unsigned char* vp = v + i;
                 unsigned int a, b, c, d;
 
-                a = yp[0 * 2] << 24; b = yp[1 * 2] << 24; c = yp[2 * 2] << 24; d = yp[3 * 2] << 24;
-                a |= yp[0 * 2 + 1] << 8; b |= yp[1 * 2 + 1] << 8; c |= yp[2 * 2 + 1] << 8; d |= yp[3 * 2 + 1] << 8;
-                a |= up[0] << 16; b |= up[1] << 16; c |= up[2] << 16; d |= up[3] << 16;
-                a |= vp[0]; b |= vp[1]; c |= vp[2]; d |= vp[3];
+                a = yp[0] << 24;
+                b = yp[2] << 24;
+                a |= yp[1] << 8;
+                c = yp[4] << 24;
+                c |= yp[5] << 8;
+                b |= yp[3] << 8;
+                d = yp[6] << 24;
+                b |= up[1] << 16;
+                d |= yp[7] << 8;
+                c |= up[2] << 16;
+                a |= up[0] << 16;
+                d |= up[3] << 16;
+                a |= vp[0];
+                b |= vp[1];
+                c |= vp[2];
+                d |= vp[3];
                 WG = a;
                 WG = b;
                 WG = c;
                 WG = d;
-                a = yp[4 * 2] << 24; a |= yp[4 * 2 + 1] << 8; a |= up[4] << 16; a |= vp[4];
-                b = yp[5 * 2] << 24; b |= yp[5 * 2 + 1] << 8; b |= up[5] << 16; b |= vp[5];
-                c = yp[6 * 2] << 24; c |= yp[6 * 2 + 1] << 8; c |= up[6] << 16; c |= vp[6];
-                d = yp[7 * 2] << 24; d |= yp[7 * 2 + 1] << 8; d |= up[7] << 16; d |= vp[7];
+                b = yp[10] << 24;
+                a = yp[8] << 24;
+                b |= yp[11] << 8;
+                c = yp[12] << 24;
+                c |= yp[13] << 8;
+                a |= yp[9] << 8;
+                a |= up[4] << 16;
+                d = yp[14] << 24;
+                d |= yp[15] << 8;
+                b |= up[5] << 16;
+                c |= up[6] << 16;
+                d |= up[7] << 16;
+                b |= vp[5];
+                a |= vp[4];
+                c |= vp[6];
+                d |= vp[7];
                 WG = a;
                 WG = b;
                 WG = c;

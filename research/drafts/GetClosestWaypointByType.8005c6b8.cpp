@@ -1,3 +1,5 @@
+// tier B 2026-12-05 (bB): loop4 regB's WIP copied back (88 -> 16): FindWaypoint's tail reuses one 'trigger'
+// variable for the scan and the result, and the point copy runs y, z, x. Left: parameter ranks (all/type/leaf).
 class CAIFilterRealPosition {
 public:
     float& operator[](int i) { return ((float*)this)[i]; }
@@ -45,19 +47,19 @@ inline TriggerObject_struct* FindWaypoint(const _PropBSPLeaf* leaf, int& index, 
         if (trigger->core->crc == type)
             return trigger;
     }
+    TriggerObject_struct* trigger;
     if (index == leaf->triggerCount) {
-        TriggerObject_struct* found = 0;
+        trigger = 0;
         if (all) {
-            for (TriggerObject_struct* trigger = g_pTriggerObjects; trigger < g_pTriggerObjects + g_pNumTriggers;
-                 trigger++) {
+            for (trigger = g_pTriggerObjects; trigger < g_pTriggerObjects + g_pNumTriggers; trigger++) {
                 if (trigger->core->type == 5 && trigger->core->crc == type)
                     return trigger;
             }
-            found = 0;
+            trigger = 0;
         }
-        return found;
+        return trigger;
     }
-    TriggerObject_struct* trigger = current;
+    trigger = current;
     for (trigger++; trigger < g_pTriggerObjects + g_pNumTriggers; trigger++) {
         if (trigger->core->type == 5 && trigger->core->crc == type)
             return trigger;
@@ -88,8 +90,8 @@ TriggerObject_struct* CAIFilterGlobal::GetClosestWaypointByType(const _PropBSPLe
     while (waypoint) {
         CAIFilterRealPosition point;
         point.y = waypoint->core->position.y;
-        point.x = waypoint->core->position.x;
         point.z = waypoint->core->position.z;
+        point.x = waypoint->core->position.x;
         if (MathFunCloseToZero(point[2] - position.z, 2.0f)) {
             float dy = point.y - position.y;
             float dx = point.x;

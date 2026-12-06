@@ -1,3 +1,5 @@
+// tier B 2026-12-05 (bB): '(float)GetValue(0, 137) / 128.0f' gives the original fmuls operand order and a
+// statement-move climb reordered the pointer setup: 82 -> 80. Left: outer-loop preheader colours/order.
 // loop knots2 (2026-11-12): 88 -> 82 real lines with all locals hoisted to the top in a hill-climbed
 // order (scratch/loop3/knots2/pu/hc.py); i now in r29 as the original. Left: hist/IV/pointer colouring.
 // Earlier: best WIP (harvest1, 2026-11-12): 88 real lines (was 113; index said 196), from
@@ -55,16 +57,16 @@ extern int g_ProfileBinTOP;
 extern int g_ProfileBinSelect;
 
 void PROFILE_UPDATE() {
-    short* min1;
     short* max2;
-    int k;
-    short* min2;
-    SProfHistBin* hist;
+    short* min1;
     short* min3;
+    SProfHistBin* hist;
     int j;
-    short* max1;
-    int* value;
     short* max3;
+    short* min2;
+    short* max1;
+    int k;
+    int* value;
     int i;
 
     if (g_bProfileUpdateHistory)
@@ -73,18 +75,18 @@ void PROFILE_UPDATE() {
         hist = &g_ProfileBinsHistory[i];
         hist->m_bins[g_HistoryCursor] = g_ProfileBins[i];
         min1 = &hist->m_value0;
-        max1 = &hist->m_value2;
-        min2 = &hist->m_value4;
-        max2 = &hist->m_value6;
-        min3 = &hist->m_value8;
-        max3 = &hist->m_valueA;
         *min1 = g_HistoryCursor;
+        max2 = &hist->m_value6;
+        min2 = &hist->m_value4;
+        max3 = &hist->m_valueA;
+        max1 = &hist->m_value2;
+        min3 = &hist->m_value8;
         *max1 = g_HistoryCursor;
         *min2 = g_HistoryCursor;
         *max2 = g_HistoryCursor;
         *min3 = g_HistoryCursor;
-        *max3 = g_HistoryCursor;
         j = (g_HistoryCursor + 1) % 300;
+        *max3 = g_HistoryCursor;
         for (k = 0; k < 300; k++) {
             value = &hist->m_bins[j].m_values[1];
             if (*value < hist->m_bins[*min1].m_values[1])
@@ -130,7 +132,7 @@ void PROFILE_UPDATE() {
     if (g_inputMgr.GetValue(0, 122))
         g_bProfileUpdateHistory = !g_bProfileUpdateHistory;
     if (!g_bProfileUpdateHistory) {
-        float move = 0.0078125f * (float)g_inputMgr.GetValue(0, 137);
+        float move = (float)g_inputMgr.GetValue(0, 137) / 128.0f;
         move = move * (move * move);
         g_fGraphCursor += move;
         if (g_fGraphCursor < 0.0f)
