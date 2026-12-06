@@ -35,7 +35,6 @@ void* DWI_alloc(const char*, int, int);
 void DebugMsg(const char*, ...);
 void* TLT_LoadFileNormal(const char*, int*, int);
 void TLT_CloseFile(void*);
-inline void* operator new(unsigned long, void* p) { return p; }
 
 #include "game/DwiHashMap.h"
 #include "game/CScreen.h"
@@ -54,178 +53,7 @@ struct QueuedSubtitle {
     char m_text[48];
 };
 
-namespace dwi {
-template <class T>
-struct list_node {
-    list_node(list_node* prev, list_node* next, const T& data) : m_prev(prev), m_next(next), m_data(data) {}
-
-    list_node* m_prev;
-    list_node* m_next;
-    T m_data;
-};
-
-template <class T>
-class list_iter {
-public:
-    list_iter(list_node<T>* node) : m_node(node) {}
-    list_iter(const list_iter& other) : m_node(other.m_node) {}
-    T& operator*() const { return m_node->m_data; }
-    list_iter& operator++() {
-        m_node = m_node->m_next;
-        return *this;
-    }
-    bool operator!=(const list_iter& other) const { return m_node != other.m_node; }
-
-    list_node<T>* m_node;
-};
-
-template <class T>
-class list {
-public:
-    list() : m_count(0), m_capacity(0), m_pool(0), m_free(0), m_head(&m_head, &m_head, T()), m_owned(true) {}
-    template <class I>
-    list(int capacity, I first, I last, char* name)
-        : m_count(0), m_capacity(capacity),
-          m_pool((list_node<T>*)DWI_allocalign(name, m_capacity * sizeof(list_node<T>), 16, 1024)), m_free(0),
-          m_head(&m_head, &m_head, T()), m_owned(true) {
-        init_free();
-        link_range(end(), first, last);
-    }
-    template <class I2> void link_range(I2 end, I2 first, I2 last) {
-        list_node<T>* head = end.m_node;
-        list_node<T>* stop = last.m_node;
-        list_node<T>* tail = m_head.m_prev;
-        for (I2 it = first; it.m_node != stop; ++it) {
-            list_node<T>* added = new (alloc_node()) list_node<T>(0, 0, *it);
-            tail->m_next = added;
-            added->m_prev = tail;
-            tail = added;
-            m_count++;
-        }
-        tail->m_next = head;
-        head->m_prev = tail;
-    }
-    void init_free() {
-        list_node<T>* next = 0;
-        list_node<T>* node = m_pool + (m_capacity - 1);
-        while (node != m_pool) {
-            node->m_next = next;
-            next = node;
-            node--;
-        }
-        node->m_next = next;
-        m_free = node;
-    }
-    list_node<T>* alloc_node() {
-        list_node<T>* node = m_free;
-        m_free = node->m_next;
-        return node;
-    }
-    list_iter<T> begin() { return list_iter<T>(m_head.m_next); }
-    list_iter<T> end() { return list_iter<T>(&m_head); }
-    void push_back(const T& value) {
-        list_node<T>* prev = m_head.m_prev;
-        list_node<T>* pos = &m_head;
-        list_node<T>* node = alloc_node();
-        new (node) list_node<T>(0, 0, value);
-        m_count++;
-        prev->m_next = node;
-        node->m_prev = prev;
-        node->m_next = pos;
-        pos->m_prev = node;
-    }
-    list_node<T>* erase(list_node<T>* node) {
-        list_node<T>* prev = node->m_prev;
-        list_node<T>* next = node->m_next;
-        prev->m_next = next;
-        next->m_prev = prev;
-        node->m_prev = 0;
-        node->m_next = m_free;
-        m_free = node;
-        m_count--;
-        return next;
-    }
-    void clear() {
-        list_node<T>* node = m_head.m_next;
-        list_node<T>* next;
-
-        while (node != &m_head) {
-            next = node->m_next;
-            node->~list_node<T>();
-            node->m_prev = 0;
-            node->m_next = m_free;
-            m_free = node;
-            node = next;
-        }
-        m_head.m_next = &m_head;
-        m_head.m_prev = &m_head;
-        m_count = 0;
-    }
-    ~list() {
-        clear();
-        if (m_owned)
-            MEM_free(m_pool);
-        m_pool = 0;
-    }
-
-    void swap(list& other) {
-        int count = m_count;
-        m_count = other.m_count;
-        other.m_count = count;
-        int capacity = m_capacity;
-        m_capacity = other.m_capacity;
-        other.m_capacity = capacity;
-        list_node<T>* pool = m_pool;
-        m_pool = other.m_pool;
-        other.m_pool = pool;
-        list_node<T>* free = m_free;
-        m_free = other.m_free;
-        other.m_free = free;
-        bool owned = m_owned;
-        m_owned = other.m_owned;
-        other.m_owned = owned;
-        if (m_count != 0) {
-            if (other.m_count != 0) {
-                list_node<T>* prev = m_head.m_prev;
-                m_head.m_prev = other.m_head.m_prev;
-                other.m_head.m_prev = prev;
-                list_node<T>* next = m_head.m_next;
-                m_head.m_next = other.m_head.m_next;
-                other.m_head.m_next = next;
-                m_head.m_prev->m_next = &m_head;
-                other.m_head.m_prev->m_next = &other.m_head;
-            } else {
-                other.m_head.m_prev = m_head.m_prev;
-                other.m_head.m_next = m_head.m_next;
-                other.m_head.m_prev->m_next = &other.m_head;
-                m_head.m_next = &m_head;
-                m_head.m_prev = &m_head;
-            }
-        } else if (other.m_count != 0) {
-            m_head.m_prev = other.m_head.m_prev;
-            m_head.m_next = other.m_head.m_next;
-            m_head.m_prev->m_next = &m_head;
-            other.m_head.m_next = &other.m_head;
-            other.m_head.m_prev = &other.m_head;
-        }
-    }
-
-    void reserve(int capacity, char* name) {
-        if (capacity > m_capacity) {
-            list<T> grown(capacity, begin(), end(), name);
-            swap(grown);
-        }
-    }
-
-    int m_count;
-    int m_capacity;
-    list_node<T>* m_pool;
-    list_node<T>* m_free;
-    list_node<T> m_head;
-    bool m_owned;
-};
-
-}
+#include "game/DwiContainers.h"
 
 /* the ChangeEndian overloads as in matrix_endian.cpp */
 inline void ChangeEndian(short& value) {
@@ -832,7 +660,7 @@ void DisplaySubtitle(const char* text, float time, CColor color) {
         line.m_time = time;
         line.m_color = color;
         line.m_delay = 0.0f;
-        g_subtitle_queue.push_back(line);
+        g_subtitle_queue.insert(g_subtitle_queue.end(), line);
         while (*end == ' ')
             end++;
         text = end;
@@ -846,7 +674,7 @@ void DisplaySubtitle(const char* text, float time, CColor color) {
         line.m_time = time;
         line.m_color = color;
         line.m_delay = 0.0f;
-        g_subtitle_queue.push_back(line);
+        g_subtitle_queue.insert(g_subtitle_queue.end(), line);
         lines++;
     }
     float minimum = 1.5f * lines;

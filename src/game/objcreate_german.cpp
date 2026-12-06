@@ -144,7 +144,6 @@ static DumpObjectContainerView g_DumpObjectContainer;
 static GermanQueueEntry g_pGermanCreationQueue[15];
 static DelayDestroyListView g_pDelayDestroyList;
 
-inline void* operator new(unsigned long, void* p) { return p; }
 
 class CSoldierObject;
 class BSGO_Soldier : public BSGO_Basic {

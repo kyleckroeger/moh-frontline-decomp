@@ -1528,3 +1528,25 @@ qualified `p->ISceneNode::F()` would be a direct call). **5 moved** onto CPlayer
   `__declspec(weak)` definition is gone) and reads `m_filter` through its CAIFilterView (Q5 cast). Its old
   ISceneNode-cast call emitted a stripped ISceneNode::GetAIDoodad copy that nothing in the image attests; that
   weak_duplicates/externals entry is dropped.
+
+### CPlayerObject m_collisions typed; dwi::list::insert (2026-12-06, hA6)
+
+- CPlayerObject.h: `dwi::fast_vec<CClsnInfo> m_collisions` (+0x2a8; was a 0x18-byte range) with the nested
+  `CClsnInfo { CVector3 m_normal; float m_depth; CAnimObject* m_object; }` (hA5's draft); the header now includes
+  DwiContainers.h, so objcreate_collvol/_german/_volumes drop their own placement `operator new`, and hierobject,
+  player_weapon_object_init and scene_dtor take relabelled stripped literals.
+- pumhandler (hA5's blocker) is on DwiContainers.h now. Two differences, both settled on the header: (1) its
+  weak list<QueuedSubtitle> range constructor links with all three iterators by value; buddy's list<BuddyInfo>
+  instance verifies that way too, so `link_range`'s `last` is by value (was a const reference). (2) its appends
+  compile as push_front's body at end(), not as push_back's: the header gains `insert(iterator, const T&)` (push_front's
+  body; push_front is now `insert(begin(), value)`, buddy unchanged) and pumhandler calls
+  `g_subtitle_queue.insert(g_subtitle_queue.end(), line)`.
+- **2 moved** onto CPlayerObject.h: player_constrain (the contact's object is a CAnimObject: its vf20 is
+  ConstrainVelocity; `m_onGround` is a `bool` bitfield, as this defining fragment's `&=` needs; no other header user
+  reads it), player_health (OnCollision fills `CClsnInfo`; +0x390 takes this defining file's name m_highestContact
+  over the placeholder m_value390, also in player_transform; `TriggerScriptEvent(162, (void*)sound, false)` as the
+  other int-argument callers; it emits the header's weak CPlayerObject::GetScriptObject, listed in its
+  weak_duplicates with objcreate_playerscript's address). All 119 users of CPlayerObject.h/DwiContainers.h verify.
+- player_fastvec stays: it is only the weak `fast_vec<CClsnInfo>` destructor, and CW accepts neither an explicit
+  instantiation of a destructor nor of the whole class (fast_vec::find needs CClsnInfo's operator==), so the
+  header's inline destructor can't be emitted alone. Its view is an incomplete CPlayerObject plus fast_vec's layout.

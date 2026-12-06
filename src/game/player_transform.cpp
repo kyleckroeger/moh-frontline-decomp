@@ -62,7 +62,7 @@ void CPlayerObject::Reset() {
     m_onFloor = 0;
     m_onGround = 0;
     m_deathTime = 0.0f;
-    m_value390 = 0.0f;
+    m_highestContact = 0.0f;
     m_fallScale = 1.0f;
     m_crouchHeight = 1.1f;
     m_heightSpeed = 0.0f;

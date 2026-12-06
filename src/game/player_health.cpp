@@ -124,63 +124,10 @@ struct SurfaceView {
 #include "game/ISceneNode.h"
 
 
-struct SContact {
-
-    CVector3 m_normal;
-    float m_depth;
-    void* m_object;
-};
-
 #include "game/DwiContainers.h"
 
-class CPlayerObject {
-public:
-    virtual void vf008();
-    virtual void vf00c();
-    virtual void vf010();
-    virtual void vf014();
-    virtual void vf018();
-    virtual void vf01c();
-    virtual void vf020();
-    virtual void vf024();
-    virtual void OnCollision(const CCollision&);
-    virtual void vf02c();
-    virtual void vf030();
-    virtual void vf034();
-    virtual void vf038();
-    virtual void vf03c();
-    virtual void vf040();
-    virtual void vf044();
-    virtual void vf048();
-    virtual void vf04c();
-    virtual void vf050();
-    virtual void vf054();
-    virtual void vf058();
-    virtual void vf05c();
-    virtual BSObject* GetScriptObject() const;
-    virtual void TriggerScriptEvent(int, int, bool);
+#include "game/CPlayerObject.h"
 
-    bool AddHealth(int, int, void*);
-    bool AddAmmoOrWeapon(int, int, void*);
-    static int GetWeaponInfoByCRC(int, int*, int*);
-    void CycleWeapon(int, int);
-
-    unsigned char unknown004[676];
-    dwi::fast_vec<SContact> m_contacts;
-    unsigned char unknown2c0[208];
-    float m_highestContact;
-    unsigned char m_landed : 1;
-    unsigned char m_onFloor : 1;
-    unsigned char m_flags394 : 6;
-    unsigned char unknown395[199];
-    int m_currentWeapon;
-    CPlayerWeaponObject* m_weapons[45];
-    unsigned char unknown514[572];
-    short m_surfaceSound;
-    unsigned char unknown752[18];
-    int m_controller;
-    int m_promptPlayer;
-};
 
 static inline void Give(CPlayerObject* self, const int& crc, const int& amount, CPlayerWeaponObject* weapon, int health,
                         void* dump) {
@@ -238,14 +185,14 @@ void CPlayerObject::OnCollision(const CCollision& collision) {
         PickUp(this, other);
     if (!other->AsBullet()) {
         for (contact = collision.m_contacts; contact; contact = contact->m_next) {
-            SContact c;
+            CClsnInfo c;
             c.m_object = other->AsAnimObject();
             c.m_depth = contact->m_depth;
             if (first)
                 c.m_normal.SetNegative(contact->m_normal);
             else
                 c.m_normal = contact->m_normal;
-            m_contacts.push_back(c);
+            m_collisions.push_back(c);
             if (contact->m_normal.z > 0.642f)
                 m_onFloor = 1;
             if (other->AsWorldObject()) {
@@ -253,9 +200,9 @@ void CPlayerObject::OnCollision(const CCollision& collision) {
                     m_highestContact = contact->m_normal.z;
                     SurfaceView* surface = (SurfaceView*)(contact->m_tri);
                     if (surface && surface->m_type >= 0)
-                        m_surfaceSound = CSurfaceType::GetSoundIndex(surface->m_type);
+                        m_soundHandle = CSurfaceType::GetSoundIndex(surface->m_type);
                     else
-                        m_surfaceSound = 1;
+                        m_soundHandle = 1;
                 }
             }
         }
@@ -378,11 +325,11 @@ bool CPlayerObject::AddAmmoOrWeapon(int crc, int amount, void* dump) {
         weapon->m_selectable = true;
         picked = true;
         if (pickupMessage >= 0) {
-            appendMessageToPrompt(umTable.GetText(pickupMessage), m_promptPlayer);
-            displayPromptBuffer(m_promptPlayer);
+            appendMessageToPrompt(umTable.GetText(pickupMessage), m_viewport);
+            displayPromptBuffer(m_viewport);
         }
         if (m_currentWeapon < 0) {
-            TriggerScriptEvent(162, sound, false);
+            TriggerScriptEvent(162, (void*)sound, false);
             CycleWeapon(1, -1);
         }
         taken = true;
@@ -397,15 +344,15 @@ bool CPlayerObject::AddAmmoOrWeapon(int crc, int amount, void* dump) {
                 sprintf(text, "%d", room);
             else
                 sprintf(text, "%d", amount);
-            appendMessageToPrompt(text, m_promptPlayer);
-            appendMessageToPrompt(umTable.GetText(ammoMessage), m_promptPlayer);
-            displayPromptBuffer(m_promptPlayer);
+            appendMessageToPrompt(text, m_viewport);
+            appendMessageToPrompt(umTable.GetText(ammoMessage), m_viewport);
+            displayPromptBuffer(m_viewport);
         }
         taken = true;
         weapon->AddAmo(amount);
         if (picked)
             weapon->DoneReloading();
-        TriggerScriptEvent(162, sound, false);
+        TriggerScriptEvent(162, (void*)sound, false);
     }
     if ((taken || g_bInMultiplayerMode) && dump) {
         MarkDumpObjectForDestruction(dump);

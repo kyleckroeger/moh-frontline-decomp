@@ -16,9 +16,6 @@
 // only as far as their constructors (inline for the sphere and box, which
 // store the IVolume and then the derived vtable), and their virtual tables
 // are defined elsewhere.
-inline void* operator new(unsigned long, void* place) {
-    return place;
-}
 
 class BSUtilObjectInstanceMemoryAllocator {
 public:

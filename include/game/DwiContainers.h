@@ -74,8 +74,9 @@ public:
     typedef list_iter<T> iterator;
 
     list() : m_count(0), m_capacity(0), m_pool(0), m_free(0), m_head(&m_head, &m_head, T()), m_owned(true) {}
-    // The range constructor's body is two members, the free-list setup and the range link (whose
-    // last iterator comes by reference): buddy.cpp's weak list<BuddyInfo> instance.
+    // The range constructor's body is two members, the free-list setup and the range link (its
+    // iterators by value): buddy.cpp's weak list<BuddyInfo> and pumhandler.cpp's
+    // list<QueuedSubtitle> instances.
     template <class I>
     list(int capacity, I first, I last, char* name)
         : m_count(0), m_capacity(capacity),
@@ -84,7 +85,7 @@ public:
         init_free();
         link_range(end(), first, last);
     }
-    void link_range(list_iter<T> end, list_iter<T> first, const list_iter<T>& last) {
+    void link_range(list_iter<T> end, list_iter<T> first, list_iter<T> last) {
         list_node<T>* head = end.m_node;
         list_node<T>* stop = last.m_node;
         list_node<T>* tail = m_head.m_prev;
@@ -141,8 +142,10 @@ public:
         m_head.m_prev = node;
         m_count++;
     }
-    void push_front(const T& value) {
-        list_node<T>* pos = begin().m_node;
+    // insert links before pos (push_front's body; pumhandler.cpp appends with insert(end(), ...),
+    // which compiles differently from push_back's)
+    void insert(iterator where, const T& value) {
+        list_node<T>* pos = where.m_node;
         list_node<T>* prev = pos->m_prev;
         list_node<T>* node = alloc_node();
         new (node) list_node<T>(0, 0, value);
@@ -152,6 +155,7 @@ public:
         node->m_next = pos;
         pos->m_prev = node;
     }
+    void push_front(const T& value) { insert(begin(), value); }
     list_node<T>* erase(list_node<T>* node) {
         list_node<T>* prev = node->m_prev;
         list_node<T>* next = node->m_next;

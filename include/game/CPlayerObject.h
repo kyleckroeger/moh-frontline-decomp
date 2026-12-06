@@ -17,7 +17,7 @@
 //
 // Inferred, not in any mangled name: the return types (the matched views'), every field name
 // and scalar type, and the unknown ranges. Layout only: embedded objects with no shared header
-// (the volumes, the contact list, the hearing volume, the script object) are
+// (the volumes, the hearing volume, the script object) are
 // byte ranges named by what they hold. The user interface is a UserInterface (UserInterface.h).
 #ifndef GAME_CPLAYEROBJECT_H
 #define GAME_CPLAYEROBJECT_H
@@ -25,8 +25,10 @@
 #include "game/CCamera.h"
 #include "game/UserInterface.h"
 #include "game/CAIPlayerDoodad.h"
+#include "game/DwiContainers.h"
 
 class CAIDoodad;
+class CAnimObject;
 class CAISplinePath;
 class CHierObject;
 class CPlayerWeaponObject;
@@ -43,6 +45,14 @@ enum EWeaponTypes {};
 
 class CPlayerObject : public IMovingSceneNode {
 public:
+    // A contact of this update (player_constrain, player_health, player_mmg; 0x18 bytes, the
+    // element of m_collisions, dwi::fast_vec<CPlayerObject::CClsnInfo> in player_fastvec).
+    struct CClsnInfo {
+        CVector3 m_normal;
+        float m_depth;
+        CAnimObject* m_object;             // other->AsAnimObject() (player_health)
+    };
+
     CPlayerObject();
     virtual ~CPlayerObject();
     virtual void Destroy() { delete this; }
@@ -171,13 +181,13 @@ public:
     float m_yaw;
     float m_pitch;
     float m_heightSpeed;
-    unsigned char m_collisions[0x18];      // +0x2a8 dwi::fast_vec<CPlayerObject::CClsnInfo>
+    dwi::fast_vec<CClsnInfo> m_collisions; // +0x2a8 this update's contacts
     unsigned char m_hearing[0xd0];         // +0x2c0 a CHearingVolume
-    float m_value390;                      // +0x390
+    float m_highestContact;                // +0x390 (player_health, the defining fragment)
     // +0x394..+0x398: flag bits, most significant first (names: the matched views')
     unsigned char m_landed : 1;                 // +0x394
     unsigned char m_onFloor : 1;
-    unsigned char m_onGround : 1;
+    bool m_onGround : 1;                        // bool: player_constrain's `&=` (the defining fragment)
     unsigned char m_collided : 1;
     unsigned char m_aiming : 1;
     unsigned char m_flag394_04 : 1;
