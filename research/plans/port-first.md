@@ -188,6 +188,16 @@ Coordinator decisions on hB2's questions (reversible):
 (m) b55b02d3's project_build change is accepted: only externals listed in the unit's weak_duplicates may be
     unreferenced, so the checker stays tight.
 
+hA5 done 12-06 (4b8c350f..0ff94f84, ~40 moves; new UserInterface.h, CAIPlayerDoodad.h; CPlayerObject m_ui/m_doodad
+typed). Relaunched as hA6.
+Coordinator decisions on hA5's questions (reversible):
+(n) Weak copies are evidence of how the original called: a unit whose original emitted ISceneNode's inline
+    GetScriptObject/GetRightward as a weak copy calls it through the base on the shared header (`p->ISceneNode::F()` or
+    an ISceneNode* local) so the same weak copy is emitted; it does not drop the weak-duplicate entry. If no such form
+    keeps the bytes, the unit keeps its own view.
+(o) The `(const float(&)[3])` reference cast on CDBVector (cdbobject_intersect/_trigroups) is accepted under ruling 5;
+    the disc header CDBFile.h does not get a CVector3 conversion.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
