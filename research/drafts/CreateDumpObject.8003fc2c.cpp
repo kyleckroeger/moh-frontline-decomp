@@ -356,8 +356,13 @@ DumpNode* HitDumpObject(CStaticObject* object, int* value8, int* value4, EDumpTy
     return node;
 }
 
+static inline CStaticObject* AllocateDumpObject(int type) {
+    CStaticObject* o = CStaticObjectFactory::AllocateStaticObject(type, -1);
+    return o;
+}
+
 CStaticObject* CreateDumpObject(const CVector3& position, const CQuaternion& rotation, int type, int value) {
-    CStaticObject* object = CStaticObjectFactory::AllocateStaticObject(type, -1);
+    CStaticObject* object = AllocateDumpObject(type);
     if (!object) {
         DebugMsg("\nERROR: Unable to create DumpObject type 0x%x.\n  CRP might not be in level file.\n", type);
         DebugMsg("Or it's possible the static object pool is all used up\n\n");
@@ -392,7 +397,8 @@ CStaticObject* CreateDumpObject(const CVector3& position, const CQuaternion& rot
     case 0x72441aa1: {
         BSObjectView* script = (BSObjectView*)g_scene.GetPlayer(0)->GetScriptObject();
         PickupPropertiesView* properties = script->m_owner->m_properties;
-        if (script->m_user->GetScriptData()->m_health == (int)properties->m_maxHealth)
+        int health = script->m_user->GetScriptData()->m_health;
+        if (health == (int)properties->m_maxHealth)
             object->SetCollisionId((EClsnId)-1);
         else
             object->SetCollisionId((EClsnId)14);

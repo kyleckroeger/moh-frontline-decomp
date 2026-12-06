@@ -55,7 +55,7 @@ rules, policy questions for the maintainer.
 - Coordinator ruling: GetExtents (43) may use box.cpp's landed `#undef fabs; inline double fabs` helper (same original
   file, landed body).
 
-## Questions for the maintainer (2026-12-02 run; all moot until the row reaches 0)
+## Questions for the maintainer (2026-12-02 run; all moot until the row reaches 0) - ANSWERED 2026-12-05, see docs/Remaining.md "Rulings (maintainer, 2026-12-05)"
 
 1. Rotate (23): it lands only with a BuildRot copy in matrix_rotate. Must it be the landed body, or is a per-function
    rewrite (like UpCross) accepted?

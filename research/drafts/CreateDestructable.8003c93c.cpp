@@ -357,8 +357,9 @@ BSGO_PlayerView* CreatePlayer(TriggerObject_struct* trigger, int index) {
 }
 
 BSGO_Destructable* CreateDestructable(TriggerObject_struct* trigger, int param) {
-    TriggerObject_struct* const c_trigger = trigger;
     int const c_param = param;
+    TriggerObject_struct* const c_trigger = trigger;
+    CVolBox* box;
     int z;
     int y;
     int x;
@@ -376,7 +377,8 @@ BSGO_Destructable* CreateDestructable(TriggerObject_struct* trigger, int param) 
     core->rotation.GetMatrix(matrix);
     matrix.SetPos(position);
     object->SetTMLocalToWorld(matrix);
-    CVolBox* box = new (g_pVolumeAllocator.GetFreeElement(true)) CVolBox;
+    box = (CVolBox*)g_pVolumeAllocator.GetFreeElement(true);
+    new (box) CVolBox;
     MeshView* mesh = object->m_mesh;
     CVector3 right = mesh->m_data->m_box->m_right;
     CVector3 front = mesh->m_data->m_box->m_front;

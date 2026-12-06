@@ -57,7 +57,7 @@ These rows are code-exact or nearly so with a form the maintainer declined, or t
 
 ### 90 DoTargetCheck (bsbifunc.cpp, 540 B)
 - **Score:** 96 (blind 90), research/drafts/DoTargetCheck.8001e59c.cpp. Pending forms:
-  - **0 (rescored 12-05):** research/drafts/pending/DoTargetCheck.DISC0_ctorcast.cpp. A CVector3 constructor writes through a cast of `this`. That changes the landed AIFilter_queries, which would need a re-check.
+  - **0 (rescored 12-05):** research/drafts/pending/DoTargetCheck.DISC0_ctorcast.cpp. A CVector3 constructor writes through a cast of `this`. Ruled 12-05: acceptable only if one body serves every user; re-checked 12-05, it makes the landed AIFilter_queries lose, so not landable.
   - 2: research/drafts/pending/DoTargetCheck.copy_bool.cpp, which uses the declined identity `Copy()`.
 - **Why:** In case 1 the original keeps two dead stack copies of the other node's position (slots 40/44).
   - CW 1.3.2 keeps stores to an unread temporary only if source reads it, or if its constructor writes through a cast of `this`.
@@ -262,7 +262,7 @@ In each of these the original keeps a variable, copy or instruction that our sou
 
 ### 31 _AnimTranDoTransition (animtran.cpp, 1,740 B)
 - **Score:** 177, research/drafts/_AnimTranDoTransition.8006862c.cpp (rescored 12-05). There is a WIP at scratch/loop7/dA2/atd_h3_wip.cpp that scores 347 but has the top six colours right.
-  - **Open:** loop4/regB found 185 with the landed FindTransition body (scratch/loop4/regB/atd3.cpp, rescored 185). Whether 177 rests on a non-landed helper body was not settled.
+  - **Settled 12-05:** the 177 draft carried a second FindTransition body (declined family); research/drafts/ now holds atd3 on the landed body, 185.
 - **Why:** This is pure GPR colouring.
   - dA2's spill-sweep replay reproduces the original's top five with +1 stale degree on the parameters at entry, before `array` is defined. That means a coalesced copy of the parameters, or the parameters being inline locals.
   - A whole-body static inline gets the colours, but it makes `transition`/`failed` temps and loses their `mr` copies (-5 instructions).

@@ -226,6 +226,20 @@ with a scoring-harness padding array. It waits for a player.cpp merge (multiplay
 - Kept declined: DrawTextCentered's second inline body, PlayerScreenFlash's by-value operator=, DoTargetCheck's
   identity Copy().
 
+**Rulings (maintainer, 2026-12-05: "go with your suggestions", tier A/B/C questions):**
+- Rotate (row 23): a per-function rewrite of its BuildRot copy is accepted (UpCross precedent), on the landing
+  condition that every landed user of the helper (matrix_rotate, matrix_translate) stays byte-exact. The notes
+  disagree on matrix_translate: verify it when the row reaches 0.
+- CPartBin::Link (row 50): no new form; the explicit-temporary / temp-chain forms stay declined.
+- CStaticMesh::DrawNode (row 71): an inline helper that applies fabs in place to one double is accepted (same family
+  as box.cpp's inline fabs helper).
+- DoTargetCheck (row 90): a constructor that writes through a cast of `this` would be accepted only if one body
+  serves every user of the class. Re-checked 12-05: that body on CAIFilterRealPosition(CVector3) makes the landed
+  AIFilter_queries lose ("Linked source sections differ"), so it is not the original constructor; row stays open.
+- _AnimTranDoTransition (row 31): scores use the landed FindTransition body (185); the 177 draft carried a second
+  FindTransition body, which is the declined second-inline-body family.
+- Better scratch drafts copied back (12-05): CreateDestructable 11 -> 2, CreateDumpObject 56 -> 30.
+
 **Declined:**
 - Devices that add storage, slots or code only to steer registers: one-element
   local arrays, padding arrays, chained `x(copy = y)` assignments, `(int)(filter=0)` and

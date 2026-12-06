@@ -59,14 +59,16 @@ extern AnimTranTransListArray_t AnimTran_TransListArray;
 
 static inline void* FindTransition(AnimTranTransListArray_t* array, unsigned short from, unsigned short file,
                                    unsigned short to, unsigned short state, unsigned short frame) {
-    void* found;
+    unsigned short target;
     int i;
+    void* found;
     unsigned short key;
     found = 0;
+    target = from;
     if (from != 0xffff) {
         key = file | 0x8000;
     } else {
-        from = to;
+        target = to;
         key = 0xffff;
     }
     for (i = 0; i < array->count; i++) {
@@ -74,7 +76,7 @@ static inline void* FindTransition(AnimTranTransListArray_t* array, unsigned sho
         for (int j = 0; j < list->count; j++) {
             AnimTranEntry_t* entry = &list->entries[j];
             if (entry->from == key || (key == 0xffff && !(entry->from & 0x8000))) {
-                if (entry->to == from && entry->state == state) {
+                if (entry->to == target && entry->state == state) {
                     if (state != 0xffff) {
                         if (frame >= entry->low && frame <= entry->high)
                             found = entry->transition;
@@ -194,13 +196,19 @@ void _AnimTranDoTransition(AnimStInfo_t* states, AnimObjHdr_t* object, AnimChann
             slot->trigger = 1;
             g_AnimDB.GetTransList(object->set, current, &AnimTran_TransListArray);
             if (array->count != 0) {
-                unsigned short fromChannel = StrongestChannel(object, channels, slot->state);
-                unsigned short toChannel = StrongestChannel(object, channels, to);
+                unsigned short fromChannel;
+                unsigned short toChannel;
+                AnimChannel_t* next;
+                AnimChannel_t* prev;
+                unsigned short prevAnim;
+                AnimTranData_t* transition;
+                fromChannel = StrongestChannel(object, channels, slot->state);
+                toChannel = StrongestChannel(object, channels, to);
                 if (fromChannel != 0xffff && toChannel != 0xffff) {
-                    AnimChannel_t* next = &channels[toChannel];
-                    AnimChannel_t* prev = &channels[fromChannel];
-                    unsigned short prevAnim = prev->anim;
-                    AnimTranData_t* transition =
+                    next = &channels[toChannel];
+                    prev = &channels[fromChannel];
+                    prevAnim = prev->anim;
+                    transition =
                         (AnimTranData_t*)FindTransition(array, next->anim, next->fileNum, to, prevAnim, prev->position);
                     if (!transition)
                         transition = (AnimTranData_t*)FindTransition(array, 0xffff, 0, to, prevAnim, prev->position);
