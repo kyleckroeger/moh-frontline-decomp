@@ -37,12 +37,8 @@ public:
 
 // The axis members' 16-byte stride and doubleword copies show an 8-byte
 // aligned vector inside CAIFilterRealVector3 (inferred).
-class CVector3 {
-public:
-    float x;
-    float y;
-    float z;
-} __attribute__((aligned(8)));
+#include "game/CVector3.h"
+
 
 class CAIFilterRealVector3 {
 public:

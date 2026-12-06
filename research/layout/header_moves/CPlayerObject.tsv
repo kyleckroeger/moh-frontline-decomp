@@ -3,8 +3,6 @@ Moh2	scratch/try/Moh2/src/Moh2.cpp	no_compile	### mwcceppc.exe Compiler: #      
 Pause	scratch/try/Pause/src/Pause.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Pause.cpp # ------------------------- #     268: if (!(g_scene.GetPlayer(0)->m_flags396 & 1))
 ShellMenu_levels	scratch/try/ShellMenu_levels/src/ShellMenu_levels.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\ShellMenu_levels.cpp # ------------------------------------ #     163: team = g_scene.GetPlayer(killer)->GetTeam();
 Soldier_object_cleanup	scratch/try/Soldier_object_cleanup/src/Soldier_object_cleanup.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object_cleanup.cpp # ------------------------------------------ #      38: class CMatrix {
-UserInterface_drawcompass	scratch/try/UserInterface_drawcompass/src/UserInterface_drawcompass.cpp	lost	Unexpected compiler function set
-UserInterface_update	scratch/try/UserInterface_update/src/UserInterface_update.cpp	lost	Unexpected compiler function set
 attachobject	scratch/try/attachobject/src/attachobject.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\attachobject.cpp # -------------------------------- #     295: m_attached[i]->AsPlayerObject()->SetFlag02(false);
 bsbifunc_death	scratch/try/bsbifunc_death/src/bsbifunc_death.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_death.cpp # ---------------------------------- #     149: player->m_ui.AddHitDirection(1);
 bsbifunc_dump	scratch/try/bsbifunc_dump/src/bsbifunc_dump.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_dump.cpp # --------------------------------- #      48: class CVector3 {
@@ -43,16 +41,13 @@ player_mmg	scratch/try/player_mmg/src/player_mmg.cpp	no_compile	### mwcceppc.exe
 player_move	scratch/try/player_move/src/player_move.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_move.cpp # ------------------------------- #      52: m_position = PositionRow();
 player_respawn	scratch/try/player_respawn/src/player_respawn.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_respawn.cpp # ---------------------------------- #     289: m_collisionId = 1;
 player_rows	scratch/try/player_rows/src/player_rows.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_rows.cpp # ------------------------------- #      25: v = UpRow();
-player_setweaponenable	scratch/try/player_setweaponenable/src/player_setweaponenable.cpp	kept	
 player_transform	scratch/try/player_transform/src/player_transform.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\player_transform.cpp # ------------------------------------
 player_updateai	scratch/try/player_updateai/src/player_updateai.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_updateai.cpp # ----------------------------------- #      21: class CVector3 {
 player_vec_sub	scratch/try/player_vec_sub/src/player_vec_sub.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_vec_sub.cpp # ---------------------------------- #      24: class CVector3 {
 player_weapon	scratch/try/player_weapon/src/player_weapon.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_weapon.cpp # --------------------------------- #      80: class CVector3 {
-player_weapon_object_head	scratch/try/player_weapon_object_head/src/player_weapon_object_head.cpp	kept	
 player_weapon_object_init	scratch/try/player_weapon_object_init/src/player_weapon_object_init.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_weapon_object_init.cpp # --------------------------------------------- #     334: matrix.Multiply(matrix, camera->m_matrix80);
 projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\projectilebullet.cpp # ------------------------------------
 scene_now	scratch/try/scene_now/src/scene_now.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\scene_now.cpp # -----------------------------
 scene_update	scratch/try/scene_update/src/scene_update.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\scene_update.cpp # --------------------------------
 scene_visit	scratch/try/scene_visit/src/scene_visit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\scene_visit.cpp # ------------------------------- #      95: class ISceneNode {
 sound	scratch/try/sound/src/sound.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\sound.cpp # ------------------------- #     137: class CVector3 {
-soundschedule	scratch/try/soundschedule/src/soundschedule.cpp	kept	

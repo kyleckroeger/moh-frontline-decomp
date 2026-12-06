@@ -1,6 +1,6 @@
 unit	source	status	detail
 AIObject_visionseek	scratch/try/AIObject_visionseek/src/AIObject_visionseek.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIObject_visionseek.cpp # --------------------------------------- #     110: *(CVector3Pair*)this = *(const CVector3Pair*)&other;
-AISoldierDoodad	scratch/try/AISoldierDoodad/src/AISoldierDoodad.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AISoldierDoodad.cpp # ----------------------------------- #     156: origin = emitter.GetTranslation();
+AISoldierDoodad	scratch/try/AISoldierDoodad/src/AISoldierDoodad.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AISoldierDoodad.cpp # ----------------------------------- #     149: origin = emitter.GetTranslation();
 CoverPoint_collision	scratch/try/CoverPoint_collision/src/CoverPoint_collision.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\CoverPoint_collision.cpp # ---------------------------------------- #      21: *(CVector3Pair*)this = *(const CVector3Pair*)&other;
 CoverPoint_invalidate	scratch/try/CoverPoint_invalidate/src/CoverPoint_invalidate.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\CoverPoint_invalidate.cpp # ----------------------------------------- #      26: CVector3Data d;
 CoverPoint_modified	scratch/try/CoverPoint_modified/src/CoverPoint_modified.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\CoverPoint_modified.cpp # --------------------------------------- #      33: *(CVector3Pair*)this = *(const CVector3Pair*)&other;
@@ -24,26 +24,24 @@ objcreate_createplayer	scratch/try/objcreate_createplayer/src/objcreate_createpl
 particlesystem_active	scratch/try/particlesystem_active/src/particlesystem_active.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\particlesystem_active.cpp # -----------------------------------------
 particlesystem_cpropertyparticlesystem_dtor	scratch/try/particlesystem_cpropertyparticlesystem_dtor/src/particlesystem_cpropertyparticlesystem_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\particlesystem_cpropertyparticlesystem_dtor.cpp # --------------------------------------------------------------- #      27: CVector3Pair d;
 particlesystem_emit	scratch/try/particlesystem_emit/src/particlesystem_emit.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\particlesystem_emit.cpp # ---------------------------------------
-particlesystem_property	scratch/try/particlesystem_property/src/particlesystem_property.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\particlesystem_property.cpp # -------------------------------------------
+particlesystem_property	scratch/try/particlesystem_property/src/particlesystem_property.cpp	kept	
 plane_ctor	scratch/try/plane_ctor/src/plane_ctor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\plane_ctor.cpp # ------------------------------ #      39: CVector3Data d;
 player_begincrouch	scratch/try/player_begincrouch/src/player_begincrouch.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_begincrouch.cpp # -------------------------------------- #      30: CVector3Data d;
 player_beginupdate	scratch/try/player_beginupdate/src/player_beginupdate.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_beginupdate.cpp # -------------------------------------- #      55: CVector3(const CVector3Data& o) : d(o) {}
 player_commit	scratch/try/player_commit/src/player_commit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_commit.cpp # --------------------------------- #      56: CVector3(const CVector3Data& o) : d(o) {}
 player_ctor	scratch/try/player_ctor/src/player_ctor.cpp	lost	Compiled source bytes differ: player_ctor .text
-player_mmg	scratch/try/player_mmg/src/player_mmg.cpp	kept	
 player_transform	scratch/try/player_transform/src/player_transform.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\player_transform.cpp # ------------------------------------
 player_updateai	scratch/try/player_updateai/src/player_updateai.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_updateai.cpp # ----------------------------------- #      25: CVector3(const CVector3Data& o) : d(o) {}
 player_vec_sub	scratch/try/player_vec_sub/src/player_vec_sub.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_vec_sub.cpp # ---------------------------------- #      32: CVector3Data d;
 player_weapon	scratch/try/player_weapon/src/player_weapon.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_weapon.cpp # --------------------------------- #      84: *(CVector3Pair*)this = *(const CVector3Pair*)&other;
-player_weapon_object_init	scratch/try/player_weapon_object_init/src/player_weapon_object_init.cpp	kept	
 projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\projectilebullet.cpp # ------------------------------------
 proxtrig_point	scratch/try/proxtrig_point/src/proxtrig_point.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\proxtrig_point.cpp # ---------------------------------- #      39: CVector3Data d;
 quaternion_matrix	scratch/try/quaternion_matrix/src/quaternion_matrix.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\msl_sqrtf.h #    From: ..\src\quaternion_matrix.cpp # -------------------------------------
-sound	scratch/try/sound/src/sound.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\sound.cpp # ------------------------- #     161: CVector3Data d;
+sound	scratch/try/sound/src/sound.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\sound.cpp # ------------------------- #     162: CVector3Data d;
 sphere	scratch/try/sphere/src/sphere.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\sphere.cpp # -------------------------- #      42: CVector3Data d;
-static_obj_scale	scratch/try/static_obj_scale/src/static_obj_scale.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\static_obj_scale.cpp # ------------------------------------ #      24: *(CVector3Pair*)this = *(const CVector3Pair*)&other;
-static_obj_setlight	scratch/try/static_obj_setlight/src/static_obj_setlight.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\static_obj_setlight.cpp # --------------------------------------- #      37: *(CVector3Pair*)this = *(const CVector3Pair*)&other;
-static_obj_setpos	scratch/try/static_obj_setpos/src/static_obj_setpos.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\static_obj_setpos.cpp # -------------------------------------
+static_obj_scale	scratch/try/static_obj_scale/src/static_obj_scale.cpp	kept	
+static_obj_setlight	scratch/try/static_obj_setlight/src/static_obj_setlight.cpp	kept	
+static_obj_setpos	scratch/try/static_obj_setpos/src/static_obj_setpos.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\static_obj_setpos.cpp # ------------------------------------- #     125: m_motionPosition = m_motionKeys[m_motionKey].pos;
 staticmesh_draw	scratch/try/staticmesh_draw/src/staticmesh_draw.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\staticmesh_draw.cpp # ----------------------------------- #      23: CVector3Data d;
 thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\thrownbullet.cpp # -------------------------------- #     136: virtual void GetTMLocalToWorld(CMatrix& matrix) const { matrix.Ident(); }
 weapon	scratch/try/weapon/src/weapon.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\weapon.cpp # -------------------------- #      39: *(CVector3Pair*)this = *(const CVector3Pair*)&other;

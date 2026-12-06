@@ -6,9 +6,9 @@ AIObject_visionseek	scratch/try/AIObject_visionseek/src/AIObject_visionseek.cpp	
 Moh2	scratch/try/Moh2/src/Moh2.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\Moh2.cpp # ------------------------
 Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object_attach.cpp # ----------------------------------------- #      93: CVector3(const CVector3Pair& p) { *(CVector3Pair*)this = p; }
 Soldier_object_bounds	scratch/try/Soldier_object_bounds/src/Soldier_object_bounds.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object_bounds.cpp # ----------------------------------------- #      35: CVector3(const CVector3& other) { *(CVector3Pair*)this = *(const CVector3Pair*)&other; }
-anim_callback_init	scratch/try/anim_callback_init/src/anim_callback_init.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\anim_callback_init.cpp # -------------------------------------- #     290: CAIObject* ai = soldier->GetAIDoodad()->filter->m_object;
+anim_callback_init	scratch/try/anim_callback_init/src/anim_callback_init.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\anim_callback_init.cpp # -------------------------------------- #     287: CAIObject* ai = soldier->GetAIDoodad()->filter->m_aiObject;
 bsbifunc_aim	scratch/try/bsbifunc_aim/src/bsbifunc_aim.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_aim.cpp # -------------------------------- #     164: value.i = ((ISceneNode*)object)->GetScriptObject();
-bsbifunc_aistatus	scratch/try/bsbifunc_aistatus/src/bsbifunc_aistatus.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_aistatus.cpp # ------------------------------------- #     147: ISceneNode* anim = ((ISceneNode*)object)->AsAnimObject();
+bsbifunc_aistatus	scratch/try/bsbifunc_aistatus/src/bsbifunc_aistatus.cpp	lost	Unexpected compiler function set
 bsbifunc_asweapon	scratch/try/bsbifunc_asweapon/src/bsbifunc_asweapon.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_asweapon.cpp # ------------------------------------- #     196: BSGO_Basic* user = object->GetScriptObject()->user;
 bsbifunc_distance	scratch/try/bsbifunc_distance/src/bsbifunc_distance.cpp	lost	Unexpected compiler function set
 bsbifunc_dump	scratch/try/bsbifunc_dump/src/bsbifunc_dump.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_dump.cpp # --------------------------------- #      55: *(CVector3Pair*)this = *(const CVector3Pair*)&other;
@@ -19,7 +19,7 @@ bsbifunc_makenoise	scratch/try/bsbifunc_makenoise/src/bsbifunc_makenoise.cpp	no_
 bsbifunc_makenoise_bi	scratch/try/bsbifunc_makenoise_bi/src/bsbifunc_makenoise_bi.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\bsbifunc_makenoise_bi.cpp # -----------------------------------------
 bsbifunc_mpprompt	scratch/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_mpprompt.cpp # ------------------------------------- #      95: *(CVector3Pair*)this = *(const CVector3Pair*)&other;
 bsbifunc_setobjinfo	scratch/try/bsbifunc_setobjinfo/src/bsbifunc_setobjinfo.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\bsbifunc_setobjinfo.cpp # ---------------------------------------
-bsbifunc_targetsearch	scratch/try/bsbifunc_targetsearch/src/bsbifunc_targetsearch.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_targetsearch.cpp # ----------------------------------------- #     109: {
+bsbifunc_targetsearch	scratch/try/bsbifunc_targetsearch/src/bsbifunc_targetsearch.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_targetsearch.cpp # ----------------------------------------- #     105: {
 collision	scratch/try/collision/src/collision.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\collision.cpp # ----------------------------- #     241: IVolume* first = m_first->GetWorldBoundingVolume(volume);
 impact_dtor	scratch/try/impact_dtor/src/impact_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\impact_dtor.cpp # ------------------------------- #      58: *(CVector3Pair*)this = *(const CVector3Pair*)&other;
 mainloop_game	scratch/try/mainloop_game/src/mainloop.cpp	lost	Compiled source bytes differ: mainloop_game .text
@@ -33,10 +33,8 @@ player_commit	scratch/try/player_commit/src/player_commit.cpp	no_compile	### mwc
 player_ctor	scratch/try/player_ctor/src/player_ctor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_ctor.cpp # ------------------------------- #      89: class CMatrix {
 player_draw	scratch/try/player_draw/src/player_draw.cpp	lost	Unexpected compiler function set
 player_health	scratch/try/player_health/src/player_health.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_health.cpp # --------------------------------- #     244: other->SetCollisionId(-1);
-player_respawn	scratch/try/player_respawn/src/player_respawn.cpp	kept	
 player_vec_sub	scratch/try/player_vec_sub/src/player_vec_sub.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_vec_sub.cpp # ---------------------------------- #      32: CVector3Data d;
-player_weapon_object_init	scratch/try/player_weapon_object_init/src/player_weapon_object_init.cpp	lost	Unexpected compiler function set
-projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\projectilebullet.cpp # ------------------------------------ #     206: #include "game/CStaticObject.h"
+projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\projectilebullet.cpp # ------------------------------------
 scene_cmppairs	scratch/try/scene_cmppairs/src/scene_cmppairs.cpp	lost	Unexpected compiler function set
 scene_draw	scratch/try/scene_draw/src/scene_draw.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\scene_draw.cpp # ------------------------------ #     176: for (ISceneNode* node = m_lightHead; node; node = node->m_nextVisible) {
 scene_dtor	scratch/try/scene_dtor/src/scene_dtor.cpp	lost	Stripped object is not one compiler object: @179
@@ -47,9 +45,8 @@ scene_rmextents	scratch/try/scene_rmextents/src/scene_rmextents.cpp	no_compile	#
 scene_update	scratch/try/scene_update/src/scene_update.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\scene_update.cpp # -------------------------------- #     190: for (node = m_head; node; node = node->m_next)
 scene_visit	scratch/try/scene_visit/src/scene_visit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\scene_visit.cpp # ------------------------------- #     248: for (ISceneNode* node = m_firstNode; node; node = node->m_link8) {
 skybox	scratch/try/skybox/src/skybox.cpp	lost	Pool item size differs: .rodata+0xb4
-sound	scratch/try/sound/src/sound.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\sound.cpp # ------------------------- #     161: CVector3Data d;
-soundschedule	scratch/try/soundschedule/src/soundschedule.cpp	lost	Unexpected compiler function set
-static_obj_setlight	scratch/try/static_obj_setlight/src/static_obj_setlight.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\static_obj_setlight.cpp # --------------------------------------- #      37: *(CVector3Pair*)this = *(const CVector3Pair*)&other;
+sound	scratch/try/sound/src/sound.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\sound.cpp # ------------------------- #     162: CVector3Data d;
+static_obj_setlight	scratch/try/static_obj_setlight/src/static_obj_setlight.cpp	lost	Unexpected compiler function set
 staticobjfactory	scratch/try/staticobjfactory/src/staticobjfactory.cpp	lost	Stripped object is not one compiler object: @479
-thrown_obj	scratch/try/thrown_obj/src/thrown_obj.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\thrown_obj.cpp # ------------------------------ #     101: class IMovingSceneNode : public ISceneNode {
+thrown_obj	scratch/try/thrown_obj/src/thrown_obj.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\thrown_obj.cpp # ------------------------------ #     102: class IMovingSceneNode : public ISceneNode {
 thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\thrownbullet.cpp # -------------------------------- #     123: class IMovingSceneNode : public ISceneNode {

@@ -37,41 +37,11 @@ struct CheatsView {
 
 extern CheatsView g_cheats;
 
-union CVector3Pair {
-    double pair[2];
-    float v[4];
-};
+
 
 /* inferred: CVector3 assignments move it as a doubleword pair */
-class CVector3 {
-public:
-    CVector3 operator=(const CVector3& other) {
-        *(CVector3Pair*)this = *(const CVector3Pair*)&other;
-        return *this;
-    }
+#include "game/CVector3.h"
 
-    float x;
-    float y;
-    float z;
-    float w;
-} __attribute__((aligned(8)));
-
-extern inline float sqrtf(float x)
-{
-    const double _half = .5;
-    const double _three = 3.0;
-    volatile float y;
-    if (x > 0.0f)
-    {
-        double guess = __frsqrte((double)x);
-        guess = _half*guess*(_three - guess*guess*x);
-        guess = _half*guess*(_three - guess*guess*x);
-        guess = _half*guess*(_three - guess*guess*x);
-        y = (float)(x*guess);
-        return y;
-    }
-    return x;
-}
 
 /* inferred: an AI position (x, y, z) built from a vector */
 class CAIFilterRealPosition {

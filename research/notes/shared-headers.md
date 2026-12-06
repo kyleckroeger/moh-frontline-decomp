@@ -920,3 +920,13 @@ ISceneNode/CVector3/CMatrix/CSoldierObject-chain conflicts): 16 kept, 1 lost (re
 no_compile; **17 moved**: AIFilter_soldier_dtor, ShellMenu_levels, ShellMenu_stats, Soldier_object,
 Soldier_object_bone, UserInterface_bulletstats, bsbifunc_ammo, _death, _events, _givegrenade, _melee, _playerammo,
 player_respawn, player_weapon_donereload, player_weapon_draw, player_weapon_object_init, player_weapon_selectable.
+
+### Full re-runs of the base headers with the Q5 loop (2026-12-06, hA3)
+
+Full try_header + move_header passes, in include order, on the tree after the moves above:
+- CVector3: 10 kept, **10 moved** (AIFilter_tank_update, AIObject, cdbobject_fastvec_push, cdbobject_line, line,
+  particlesystem_property, static_obj_pathbegin, static_obj_scale, static_obj_setlight, static_obj_setpos);
+  37 no_compile, 31 lost remain.
+- CMatrix: **3 moved** (particlesystem_property, static_obj_scale, static_obj_setlight); 42 no_compile.
+- ISceneNode: **2 moved** (bsbifunc_aistatus, static_obj_setlight); 36 no_compile, 15 lost.
+- IMovingSceneNode (10 no_compile, 3 lost), CStaticObject (28/7), CPlayerObject (47/5): nothing new.

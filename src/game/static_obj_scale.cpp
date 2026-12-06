@@ -14,25 +14,10 @@
 // other units.
 /* Inferred view: copied as two doubles through a union (the velocity
    store loads both halves before storing). */
-union CVector3Pair {
-    double pair[2];
-    float v[4];
-};
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(const CVector3& other) { *(CVector3Pair*)this = *(const CVector3Pair*)&other; }
-    CVector3& operator=(const CVector3& other) {
-        *(CVector3Pair*)this = *(const CVector3Pair*)&other;
-        return *this;
-    }
 
-    float x;
-    float y;
-    float z;
-    float w;
-} __attribute__((aligned(8)));
+#include "game/CVector3.h"
+
 
 class BSObject;
 class CAISplinePath;
@@ -70,20 +55,8 @@ public:
 
 enum EBSEventEnum {};
 
-class CMatrix {
-public:
-    CMatrix() {
-        if (!s_ClassInit)
-            InitClass();
-    }
-    static void InitClass();
-    void BuildRotX(float);
-    void RotateY(float);
-    void RotateZ(float);
-    static bool s_ClassInit;
+#include "game/CMatrix.h"
 
-    float m[4][4];
-} __attribute__((aligned(16)));
 
 #include "game/CQuaternion.h"
 
