@@ -15,11 +15,6 @@
 #include "game/LevelFileContents.h"
 class CDB;
 
-struct TLTFileView {
-    int unknown00;
-    GAME_PTR32(const char) m_name;
-};
-
 void* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
 class CPTHeader;
@@ -91,8 +86,8 @@ void CCompartment::LoadShared() {
     LevelFileContentsStruct_* database = TLT_FindNextResourceByType((TLTResourceID)2, 0);
     if (!database)
         return;
-    const char* databaseName = TLT_RESOURCE_DATA(TLTFileView, database)->m_name;
-    g_GlobalCpt.m_header = (CPTHeader*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTFileView, header)->m_name, &g_SharedCompartmentSize);
+    const char* databaseName = TLT_RESOURCE_DATA(TLTFileResource, database)->file.value;
+    g_GlobalCpt.m_header = (CPTHeader*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTFileResource, header)->file.value, &g_SharedCompartmentSize);
     g_GlobalCpt.m_database = (CDB*)TLT_LoadFileFromLevelBigFile(databaseName, 0);
     g_GlobalCpt.Init();
     g_GlobalCpt.m_collision.Init(g_GlobalCpt.m_database);

@@ -159,7 +159,7 @@ static inline void ChangeEndian(short& value) {
 int BSResetBIFuncs() {
     TLT_FindNextResourceByType((TLTResourceID)11, 0);
     LevelFileContentsStruct_* resource = TLT_FindNextResourceByType((TLTResourceID)1, 0);
-    int* file = (int*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(GAME_PTR32(char), resource)[1], 0);
+    int* file = (int*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTFileResource, resource)->file.value, 0);
     ChangeEndian(file[1]);
     ChangeEndian(file[2]);
     ChangeEndian(file[3]);
@@ -215,7 +215,7 @@ static inline void SwapEntry(BIFEntry& entry) {
 int BSInitBIFuncs() {
     TLT_FindNextResourceByType((TLTResourceID)11, 0);
     LevelFileContentsStruct_* resource = TLT_FindNextResourceByType((TLTResourceID)1, 0);
-    BIFFile* file = (BIFFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(GAME_PTR32(char), resource)[1], 0);
+    BIFFile* file = (BIFFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTFileResource, resource)->file.value, 0);
     ChangeEndian(file->version);
     ChangeEndian(file->checksum);
     ChangeEndian(file->count);

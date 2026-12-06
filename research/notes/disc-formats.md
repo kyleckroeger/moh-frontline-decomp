@@ -17,7 +17,7 @@ Ranked by units.
 
 | format | loader(s) | on-disc structs | units / views | shared header | stored offsets | byte order |
 | --- | --- | --- | --- | --- | --- | --- |
-| level contents (levelfile.lfc) | toilet.cpp TLT_LoadLevelContentsFile | header, entry (LevelFileContentsStruct_), pair; per-type records | 25 / 25 | **game/LevelFileContents.h (done)** | header.entries, entry.data, pair value of types 0/4 (names); record views' name fields | LE, swapped |
+| level contents (levelfile.lfc) | toilet.cpp TLT_LoadLevelContentsFile | header, entry (LevelFileContentsStruct_), pair; per-type records (all read types shared, dB3) | 25 / 25 | **game/LevelFileContents.h (done)** | header.entries, entry.data, pair value of types 0/4 (names); record views' name fields | LE, swapped |
 | static mesh | staticmesh_init.cpp, staticmesh.cpp | StaticMesh, mesh nodes | 28 / 5 | **game/StaticMeshFile.h (done; material image CMSHMatBinRecord in CMSHMatBin.h, ruling 8)** | 17 offsetPtr fields (staticmesh_init) | BE, raw |
 | UIStudio screens | IStudioFuncs.cpp, UIStudio.c | screen data, controls, maps, events, objects | 20 / 3 | no; **GAME_PTR32 in place (done)** | 17 in UIStudio.c (PatchScrData) | BE, raw |
 | AEMS sound banks | sound.cpp, saems*.c, snddrv.c | system, bank (MODULEBANK), module and component records | 19 / 5 | no; **GAME_PTR32 in place (done)** | 21 relocations in saems.c | BE, raw (EA) |
@@ -119,8 +119,18 @@ pair style (`TLTNamePair` added: a `GAME_PTR32(char)` name the readers pass as `
   `explosionHeightScale` (+0x1f8); type 13 `startCrouched` (+0x1c8), `weaponSpeedScale`
   (+0x1d8, a float).
 All 25 LevelFileContents.h users VERIFIED; PC clang errors in their 25 sources 14 -> 14.
-Still per-unit views: types 1/22 (bsbifunc_schedules), 2/3 (compartment_sharedsize), 4/5
-(bsutil), 12 (sound, soundtable), 20 (decal, decal_reset), shadow's type-11/13 view.
+
+The rest, 2026-12-06 [port dB3]: `TLTFileResource` (one file name: types 1 BIF, 2/3 compartment
+database and header, 4 prop BSP tree, 5 property data, 7 scripts; bsbifunc_schedules,
+compartment_sharedsize, bsutil), `TLTSoundResource` (type 12: system, banks, music, the event and
+animation tables; sound, soundtable), `TLTDecalResource` (type 20: count, then six pairs per decal
+type; decal reads each type's name through the `TLTStringPair` array, as its view's union did;
+its stripped `@` labels renumbered), the type-13 shadow settings (`hasShadow`, `shadowImage`,
+fade/alpha/projection/scale/z-delta floats at +0x208..+0x24c) and type 11's `shadowImage`
+(+0x190) from shadow; UserInterface_init's raw `[7]` is `multiplayerFont`. No reader of a
+level-contents record keeps its own view now (type 22, the multiplayer weapon set, is only looked
+up, not read; research/drafts/InitMultiplayer still has one). All 25 users VERIFIED; PC errors in
+those 9 sources 6 -> 6.
 
 ### Skeleton (CharSkel_t), 2026-12-05 [port dA]
 
@@ -555,8 +565,7 @@ move, decision (f)). All includers VERIFIED.
   changes Init's register allocation. Port hand-off: the PC converts the vertices from the
   record at load (with the CPartBinRecord conversion), so that rebase never runs on a 64-bit
   pointer. The six CDMesh.h includers VERIFIED.
-- Not moved: objcreate_thrown (reads +0x70 as the destructable's flag byte; its record kind is
-  not settled by the code) and player_mmg (see the next section).
+- Not moved: objcreate_thrown and player_mmg (both moved later by dB3, below).
 
 ### Property data (BPD): the last core views, 2026-12-06 [port dB2]
 
@@ -585,6 +594,23 @@ move, decision (f)). All includers VERIFIED.
   symbol). Both units moved onto CVector3.h (their own views gone; dump's `Normalize` is the
   header's `Unitize`, the same body). All 297 users of CVector3.h, BPDRecords.h and BPDFile.h
   VERIFIED.
+
+### Property data (BPD): the mounted gun and thrown objects, 2026-12-06 [port dB3]
+
+- `MOH_mechanicGun_Struct` (BPDRecords.h): the mounted machine gun's record, the record class of
+  MOH_mechanic_Struct, whose +0x70/+0x71 the gun reads as turn rate (/ 20) and clip size where
+  the player readers see `health` and bsbifunc_dump `dumpFlag` (decision (g), per-kind record
+  struct: no renames elsewhere). player_mmg reads it from the trigger's core (a pointer cast);
+  the turn limits are the core's `field3a`/`field3c`, the weapon crc the core's `crc`, and its
+  own-weapon bit the core's `flags` bit 1, read `(flags >> 1) & 1` as bsmachin and
+  bsbifunc_getobjinfo read it (the view's bit-field compiled the same). Its core view is gone.
+- objcreate_thrown (CreateSpecialThrownObject): its trigger view is gone; the +0x70 byte it gives
+  the destructable game object is `health` (BSGO_Destructable +0x10 is `m_health` in
+  objcreate_german/collvol, which store the envMod record's health there), read through
+  MOH_mechanic_Struct. The record kind is inferred: the triggers come from the calling script
+  (bsbifunc_distance's CreateChild*Object pass the script's trigger and its model crc), and every
+  kind with a byte at +0x70 that reaches a destructable calls it health.
+All BPDRecords.h/BPDFile.h users VERIFIED; PC errors in both sources 0 -> 0.
 
 ### Weapon parameters (WeaponProperties_struct), 2026-12-06 [port dB2]
 

@@ -54,10 +54,6 @@ struct BSClass_struct {
     unsigned short m_stateCount;
 };
 
-struct LevelFileResourceView {
-    unsigned char unknown00[4];
-    GAME_PTR32(char) m_name;
-};
 void BSUtilPreLoadScriptCallback(LevelFileContentsStruct_*);
 void* BSUtilGetMemory(int, int);
 
@@ -209,8 +205,8 @@ void BSUtilInitScriptingSystem(bool reset) {
         g_pcClassList = classList;
     if (!reset)
         TLT_InitResourceType(BSUtilPreLoadScriptCallback, (TLTResourceID)7);
-    char* properties = TLT_RESOURCE_DATA(LevelFileResourceView, TLT_FindNextResourceByType((TLTResourceID)5, 0))->m_name;
-    LoadPropBSPTree(TLT_RESOURCE_DATA(LevelFileResourceView, TLT_FindNextResourceByType((TLTResourceID)4, 0))->m_name, reset);
+    char* properties = TLT_RESOURCE_DATA(TLTFileResource, TLT_FindNextResourceByType((TLTResourceID)5, 0))->file.value;
+    LoadPropBSPTree(TLT_RESOURCE_DATA(TLTFileResource, TLT_FindNextResourceByType((TLTResourceID)4, 0))->file.value, reset);
     LoadPropertyData(properties, reset);
 }
 
@@ -282,7 +278,7 @@ int BSUtilComputeClassMemoryRequirements(BSClass_struct* cls) {
 void BSUtilPreLoadScriptCallback(LevelFileContentsStruct_* contents) {
     char name[64];
     BSClass_struct* cls;
-    strcpy(name, TLT_RESOURCE_DATA(LevelFileResourceView, contents)->m_name);
+    strcpy(name, TLT_RESOURCE_DATA(TLTFileResource, contents)->file.value);
     name[strlen(name) - 4] = 0;
     BSFileGetClass(name, &cls);
 }

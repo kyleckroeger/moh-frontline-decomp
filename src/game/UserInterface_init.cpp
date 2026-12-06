@@ -63,7 +63,7 @@ void UserInterface::Init() {
     if (CScreen::GetCurrent())
         bulletText->SetDepth(CScreen::GetDepthBufferMax());
     if (g_bInMultiplayerMode && !smallMPFont) {
-        fontData = TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(GAME_PTR32(char), fonts)[7], 0);
+        fontData = TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTSettingsResource, fonts)->multiplayerFont.value, 0);
         smallMPFont = new CFont(fontData, (ERenderPriority)0x6f);
         smallMPFont->SetColor(CColor(128, 128, 128, 128));
     }

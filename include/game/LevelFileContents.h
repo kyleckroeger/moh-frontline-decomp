@@ -77,7 +77,9 @@ struct TLTSettingsResource {
     TLTStringPair crossHair;                   // +0xe8 the mounted gun's cross hair (player_respawn)
     TLTPair pairsf0[14];
     TLTStringPair font;                        // +0x160 (Pause, pumhandler)
-    TLTPair pairs168[13];
+    TLTPair pairs168[5];
+    TLTStringPair shadowImage;                 // +0x190 the default shadow image (shadow)
+    TLTPair pairs198[7];
     TLTPair maxRecycledThrown;                 // +0x1d0 (staticobjfactory)
     TLTFloatPair playerValues[3];              // +0x1d8 (player_respawn: the player's +0x6d0 vector)
     TLTFloatPair dumpCollisionRadius;          // +0x1f0 (objcreate)
@@ -120,7 +122,15 @@ struct TLTLevelResource {
     TLTPair hierPool;
     TLTPair staticAIPool;
     TLTPair thrownPool;                        // +0x200
-    TLTPair pairs208[9];
+    TLTPair hasShadow;                         // +0x208 non-zero: the level's own shadow (shadow)
+    TLTStringPair shadowImage;                 // +0x210
+    TLTFloatPair shadowFadeDistance;
+    TLTFloatPair shadowAlpha;
+    TLTFloatPair shadowProjectionDistance;
+    TLTFloatPair shadowScale;
+    TLTFloatPair shadowProjectionHeight;
+    TLTFloatPair shadowZDeltaMin;
+    TLTFloatPair shadowZDeltaMax;              // +0x248
     TLTPair messageListSize;                   // +0x250 (bsutil)
     TLTPair pair258;                           // (mainloop)
 };
@@ -214,6 +224,35 @@ struct TLTVariantObjectResource {
     TLTPair noLighting;                        // +0x18
     TLTPair noFog;                             // +0x20
     TLTObjectVariant variants[1];              // +0x28, count of them
+};
+
+// Types 1 (the script function table, BIF: bsbifunc_schedules), 2 and 3 (the compartment database
+// and header: compartment_sharedsize), 4 (the prop BSP tree), 5 (the property data) and 7 (a
+// script; bsutil): one file name.
+struct TLTFileResource {
+    TLTNamePair file;
+};
+
+// Type 12 (one per level file): the sound system, its banks and music (sound), the event and
+// animation tables (soundtable).
+struct TLTSoundResource {
+    TLTNamePair system;                        // +0x00
+    TLTNamePair banks[5];                      // +0x08
+    TLTNamePair bank30;                        // +0x30 loaded with the name below
+    TLTNamePair bank30Name;
+    TLTNamePair musicMap;                      // +0x40
+    TLTNamePair music;
+    TLTNamePair bank50;
+    TLTStringPair eventFile;                   // +0x58 (soundtable)
+    TLTStringPair animFile;                    // +0x60
+};
+
+// Type 20 (decal.crp): the count of decal types, then six pairs per type: the texture name (a
+// TLTStringPair; decal reads it through the pair array), width, height, min and max scale and
+// the angle in degrees (decal, decal_reset).
+struct TLTDecalResource {
+    TLTPair count;                             // +0x00
+    TLTFloatPair params[6];                    // +0x08, six per decal type
 };
 
 LevelFileContentsStruct_* TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_*);

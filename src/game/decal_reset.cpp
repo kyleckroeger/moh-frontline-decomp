@@ -28,7 +28,6 @@ struct AIDoodadView;
 inline double fabs(double x) { return __fabs(x); }
 
 
-
 #include "game/CVector3.h"
 
 
@@ -37,26 +36,6 @@ inline double fabs(double x) { return __fabs(x); }
 
 float MathFunRandomReal(float, float);
 float MathFunRandomRealSigned(float, float);
-
-/* inferred: decal.crp holds six (key, value) pairs per decal type: the
-   name (pair 0, see Init), then width, height, the scale range and
-   the rotation range (degrees, converted to radians by Init). */
-struct DecalParam {
-    int key;
-    float value;
-};
-
-struct DecalResourceData {
-    int data00;
-    int m_count;
-    DecalParam m_params[6]; /* six pairs per decal type */
-};
-
-
-
-
-
-
 
 
 /* ISceneNode's virtuals in table order (slots 20 to 216). They are the weak
@@ -81,7 +60,6 @@ class CRenderBin;
 
 
 #include "game/CUcodeRenderBin.h"
-
 
 
 struct SurfaceInfo {
@@ -168,11 +146,11 @@ void CBulletDecalManager::InitBulletDecalFromCollision(BulletDecal* decal, const
     decal->m_bin = CSurfaceType::GetDecalIndex(((SurfaceInfo*)contact->m_tri)->m_type);
     CVector3 normal = contact->m_normal;
     int first = decal->m_bin * 6;
-    float width = TLT_RESOURCE_DATA(DecalResourceData, m_resource)->m_params[first + 1].value;
-    float height = TLT_RESOURCE_DATA(DecalResourceData, m_resource)->m_params[first + 2].value;
-    float minScale = TLT_RESOURCE_DATA(DecalResourceData, m_resource)->m_params[first + 3].value;
-    float maxScale = TLT_RESOURCE_DATA(DecalResourceData, m_resource)->m_params[first + 4].value;
-    float angle = TLT_RESOURCE_DATA(DecalResourceData, m_resource)->m_params[first + 5].value;
+    float width = TLT_RESOURCE_DATA(TLTDecalResource, m_resource)->params[first + 1].value;
+    float height = TLT_RESOURCE_DATA(TLTDecalResource, m_resource)->params[first + 2].value;
+    float minScale = TLT_RESOURCE_DATA(TLTDecalResource, m_resource)->params[first + 3].value;
+    float maxScale = TLT_RESOURCE_DATA(TLTDecalResource, m_resource)->params[first + 4].value;
+    float angle = TLT_RESOURCE_DATA(TLTDecalResource, m_resource)->params[first + 5].value;
     if (flag)
         normal *= -1.0f;
     CVector3 right;

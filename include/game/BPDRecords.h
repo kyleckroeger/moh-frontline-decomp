@@ -43,7 +43,8 @@ struct MOH_core_Struct {
     CQuaternion rotation;
     short shape;                       // trigger volume shape (proxtrig_point, objcreate_*)
     short size[3];
-    unsigned char flags;
+    unsigned char flags;               // +0x34 read as bits 0 and 1 (bsmachin, bsbifunc_getobjinfo); a
+                                       // mounted gun's bit 1: it has its own weapon (player_mmg)
     BPDCoreState state;                // +0x35
     short field36;
     short field38;
@@ -245,6 +246,18 @@ struct MOH_mechanic_Struct {           // type 2: unique objects, the player sta
     MOH_core_Struct core;
     unsigned char health;              // objcreate_createplayer
     unsigned char dumpFlag;           // bsbifunc_dump
+    unsigned char unknown72[2];
+    int dumpType;
+};
+
+// A mounted machine gun's record (player_mmg): the record class of MOH_mechanic_Struct (type 2),
+// whose +0x70/+0x71 the gun reads as its turn rate (/ 20) and clip size (decision (g): per kind).
+// The gun's turn limits are the core's field3a/field3c (degrees), its weapon crc the core's crc,
+// and the core's flags bit 1 says it has its own weapon.
+struct MOH_mechanicGun_Struct {
+    MOH_core_Struct core;
+    unsigned char turnRate;
+    unsigned char clipSize;
     unsigned char unknown72[2];
     int dumpType;
 };

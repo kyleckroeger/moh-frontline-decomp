@@ -8,12 +8,13 @@
 // script game object is allocated from the file's first object allocator
 // (a class operator new, inferred) and built by the inline BSGO_Basic and
 // BSGO_Destructable constructors; it is given the thrown object as its scene
-// node, its proximity words are cleared and it takes the trigger's flag byte;
+// node, its proximity words are cleared and it takes the record's health byte;
 // its script object is created and handed to the thrown object, and the
 // script receives event 44 with the given value. The
 // thrown object is returned. The file name is this project's; the original
 // record is objcreate.cpp. The classes, functions and globals are named by
-// the symbols; the members, the trigger-record view, the event and collision
+// the symbols; the members, the record kind (the mechanic record: its +0x70 health goes to the
+// destructable's health, as in objcreate_german), the event and collision
 // values and the result type are inferred. CStaticObject's virtuals are
 // declared in table order (placeholders for those not used here; CThrownObject's
 // CleanUp at +356 after eight more), and the tables stay elsewhere.
@@ -23,17 +24,11 @@ class CThrownObject;
 
 #include "game/GamePtr32.h"
 
-/* Inferred: the trigger's script record. */
-struct TriggerInfoView {
-    unsigned char unknown00[76];
-    GAME_PTR32(const char) scriptName;
-    unsigned char unknown50[32];
-    unsigned char flags;
-};
+#include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
     int unknown00;
-    TriggerInfoView* info;
+    MOH_core_Struct* core;
 };
 
 class CStaticObject {
@@ -167,7 +162,7 @@ public:
     BSGO_Destructable() {}
     virtual void Destroy();
 
-    int m_flags;
+    int m_health;
     unsigned char unknown14[4];
     void* m_scriptData;
     ISceneNode* m_sceneNode;
@@ -198,7 +193,7 @@ void DeleteSpecialThrownObject(CThrownObject* object) {
 CThrownObject* CreateSpecialThrownObject(TriggerObject_struct* trigger, int type, int value) {
     CStaticObject* object;
     CThrownObject* thrown;
-    TriggerInfoView* info;
+    MOH_mechanic_Struct* record;
     BSGO_Destructable* go;
     object = CStaticObjectFactory::AllocateStaticObject(type, -1);
     if (!object)
@@ -208,16 +203,16 @@ CThrownObject* CreateSpecialThrownObject(TriggerObject_struct* trigger, int type
     thrown->SetCollisionId(18);
     g_scene.Add(*(ISceneNode*)thrown);
     if (trigger) {
-        info = trigger->info;
-        if (info->scriptName) {
+        record = (MOH_mechanic_Struct*)trigger->core;
+        if (record->core.scriptName) {
             go = new BSGO_Destructable;
             go->m_sceneNode = (ISceneNode*)thrown;
             go->m_proximity[1] = 0;
             go->m_proximity[0] = 0;
             go->m_proximity[3] = 0;
             go->m_proximity[2] = 0;
-            go->m_flags = info->flags;
-            CreateBSObject(info->scriptName, &go->m_script, go, trigger, &go->m_scriptData);
+            go->m_health = record->health;
+            CreateBSObject(record->core.scriptName, &go->m_script, go, trigger, &go->m_scriptData);
             thrown->SetScript(go->m_script);
             BSObjectTriggerEvent(go->m_script, 44, (void*)value, 0, false);
         }

@@ -62,24 +62,7 @@ struct MeshView {
     MeshDataView* m_data;
 };
 
-/* inferred: the machine-gun trigger core (limits, flags, weapon CRC, ...) */
-struct MOH_core_Struct {
-    unsigned char unknown00[16];
-    float m_position[3];
-    CQuaternion m_rotation;
-    unsigned char unknown2c[8];
-    unsigned char m_flags34a : 6;
-    unsigned char m_ownWeapon : 1;
-    unsigned char m_flags34b : 1;
-    unsigned char unknown35[5];
-    short m_limitA;
-    short m_limitB;
-    unsigned char unknown3e[10];
-    unsigned int m_weaponCrc;
-    unsigned char unknown4c[36];
-    unsigned char m_turnRate;
-    unsigned char m_clipSize;
-};
+#include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
     unsigned int flags;
@@ -369,24 +352,24 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject* mg) {
         }
         MeshView* mesh = m_mg->m_mesh;
         BSObject* script = m_mg->GetScriptObject();
-        MOH_core_Struct* core = script->m_trigger->core;
-        m_limitB = 3.1415927f * (float)core->m_limitB / 180.0f;
-        m_limitA = 3.1415927f * (float)core->m_limitA / 180.0f;
+        MOH_mechanicGun_Struct* record = (MOH_mechanicGun_Struct*)script->m_trigger->core;
+        m_limitB = 3.1415927f * (float)record->core.field3c / 180.0f;
+        m_limitA = 3.1415927f * (float)record->core.field3a / 180.0f;
         m_flag397_02 = 0;
-        if (core->m_ownWeapon) {
+        if ((record->core.flags >> 1) & 1) {
             m_weapon = m_mgWeaponC;
             m_mgHasWeapon = 1;
-            m_mgTurnRate = (float)core->m_turnRate / 20.0f;
+            m_mgTurnRate = (float)record->turnRate / 20.0f;
         } else {
             m_mgHasWeapon = 0;
             m_mgTurnRate = 1.0f;
-            if (core->m_weaponCrc == 0xf6798fe8)
+            if (record->core.crc == 0xf6798fe8)
                 m_weapon = m_mgWeaponB;
             else
                 m_weapon = m_mgWeaponA;
         }
         m_savedClipSize = m_weapon->m_properties->fireDelay;
-        int clip = core->m_clipSize;
+        int clip = record->clipSize;
         if (clip > 1)
             m_weapon->m_properties->fireDelay = clip;
         m_mountingMG = 1;
@@ -477,8 +460,8 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject* mg) {
             m_mg->SetCollisionId(m_mgCollisionId);
             CMatrix tm;
             MOH_core_Struct* core = m_mg->GetScriptObject()->m_trigger->core;
-            core->m_rotation.GetMatrix(tm);
-            CVector3 position(core->m_position[0], core->m_position[1], core->m_position[2]);
+            core->rotation.GetMatrix(tm);
+            CVector3 position(core->position[0], core->position[1], core->position[2]);
             tm.SetPos(position);
             m_mg->SetTMLocalToWorld(tm);
         } else {

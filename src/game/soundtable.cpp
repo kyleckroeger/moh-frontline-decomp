@@ -16,12 +16,6 @@ void TLT_CloseFile(void*);
 
 // Inferred view of the level resource entry (the level contents file's entry:
 // type, count, then the relocated pointer to its data).
-struct LevelResourceNamesView {
-    unsigned char unknown00[92];
-    GAME_PTR32(const char) m_eventFile;
-    unsigned char unknown60[4];
-    GAME_PTR32(const char) m_animFile;
-};
 void* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
 inline void ChangeEndian(short& value) {
@@ -207,8 +201,8 @@ bool CSoundTable::GetSoundEvent(int a, int b, int c, SSoundParms* parms) const {
 
 void CSoundTable::Init(int, int) {
     LevelFileContentsStruct_* resource = TLT_FindNextResourceByType((TLTResourceID)12, 0);
-    m_file = (FileView*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(LevelResourceNamesView, resource)->m_eventFile, 0);
-    m_data = (DataView*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(LevelResourceNamesView, resource)->m_animFile, 0);
+    m_file = (FileView*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTSoundResource, resource)->eventFile.value, 0);
+    m_data = (DataView*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTSoundResource, resource)->animFile.value, 0);
     EndianSwap();
     if (m_file) {
         int base = GAME_ADDR32(m_file);

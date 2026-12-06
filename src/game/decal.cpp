@@ -122,20 +122,6 @@ struct ShapeFile;
 void DebugMsg(const char*, ...);
 void* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
-struct DecalParam {
-    int key;
-    union {
-        float value;
-        GAME_PTR32(const char) name;
-    };
-};
-
-struct DecalResourceData {
-    int data00;
-    int m_count;
-    DecalParam m_params[6]; /* six pairs per decal type */
-};
-
 
 #include "game/CTexture.h"
 
@@ -274,26 +260,26 @@ void CBulletDecalManager::Init__NotTheVirtualOne() {
     m_decals = g_DecalList;
     InitDecalList();
     resource = TLT_FindNextResourceByType((TLTResourceID)20, 0);
-    if (TLT_RESOURCE_DATA(DecalResourceData, (m_resource = resource))->m_count > 13) {
+    if (TLT_RESOURCE_DATA(TLTDecalResource, (m_resource = resource))->count.value > 13) {
         DebugMsg("WARNING:  WARNING:  WARNING:  WARNING:  WARNING:  WARNING:  \n");
         DebugMsg("WARNING:  The engine is only aware of %d number of decals while\n", 13);
-        DebugMsg("decal.crp is specifying %d.  That's wasting memory\n", TLT_RESOURCE_DATA(DecalResourceData, resource)->m_count);
-    } else if (TLT_RESOURCE_DATA(DecalResourceData, resource)->m_count < 13) {
+        DebugMsg("decal.crp is specifying %d.  That's wasting memory\n", TLT_RESOURCE_DATA(TLTDecalResource, resource)->count.value);
+    } else if (TLT_RESOURCE_DATA(TLTDecalResource, resource)->count.value < 13) {
         DebugMsg("WARNING:  WARNING:  WARNING:  WARNING:  WARNING:  WARNING:  \n");
         DebugMsg("WARNING:  The engine is aware of %d number of decals while\n", 13);
-        DebugMsg("decal.crp is specifying %d.\n", TLT_RESOURCE_DATA(DecalResourceData, resource)->m_count);
+        DebugMsg("decal.crp is specifying %d.\n", TLT_RESOURCE_DATA(TLTDecalResource, resource)->count.value);
         DebugMsg("Either specify more in decal.crp or reduce the engine number\n");
     }
     for (i = 0; i < 13; i++) {
         int size;
         const char* name;
-        if (i < TLT_RESOURCE_DATA(DecalResourceData, resource)->m_count)
-            name = ((DecalParam*)TLT_RESOURCE_DATA(DecalResourceData, resource))[(unsigned int)(i * 6 + 1)].name;
+        if (i < TLT_RESOURCE_DATA(TLTDecalResource, resource)->count.value)
+            name = TLT_RESOURCE_DATA(TLTStringPair, resource)[(unsigned int)(i * 6 + 1)].value;
         else
-            name = TLT_RESOURCE_DATA(DecalResourceData, resource)->m_params[0].name;
+            name = TLT_RESOURCE_DATA(TLTStringPair, resource)[1].value;
         m_bins[i].Init((ShapeFile*)TLT_LoadFileFromLevelBigFile(name, &size));
         AddChild(&m_bins[i]);
-        TLT_RESOURCE_DATA(DecalResourceData, resource)->m_params[(unsigned int)(i * 6) + 5].value *= 3.14159265f / 180.0;
+        TLT_RESOURCE_DATA(TLTDecalResource, resource)->params[(unsigned int)(i * 6) + 5].value *= 3.14159265f / 180.0;
     }
     m_active = 0;
     g_scene.Add(*this);
