@@ -82,6 +82,39 @@ rA2 done 12-06 (84513bf4 DrawNode row 71; 8bf1458f, 318c421c routes): all 27 lev
 marks left except YUV_WriteRow (unreachable) and RenderSystem (GX capture). Item 2 complete; not relaunched. Slot left
 free: the remaining work outside hA4/hB/dB waits on questions 6-13.
 
+Rulings on questions 6-13 (maintainer, 2026-12-06: "use your suggestions"):
+6. Data-only units: ACCEPTED. A unit with no .text may define data (gcscratchpad g_scratch_pad, AX DSPCode
+   axDspSlave, the input tables, MSL errno) when its bytes are exact and its placement follows the link order
+   evidence. Library files keep category restored_library; game files reconstructed_game.
+7. Unsettled owners: PICK ONE and write the evidence and the alternative in research/notes/unowned-data.md
+   ("owner inferred"). A defined symbol helps the port more than an unowned one, and moving it later is cheap.
+8. Disc formats (disc-formats.md Q6-Q8, decomp side; the PC side is a hand-off below):
+   - BIF code pointer (Q6): the decomp declares the slot as a plain 32-bit field (`unsigned int`, commented as a
+     run-time code pointer) behind one accessor; the PC resolves it through a side table indexed by entry.
+   - Class images in records (Q7): convert at load. The decomp declares a separate plain record struct for the
+     on-disc image (the vtable slot as a 32-bit field) next to the runtime class; the PC builds native objects
+     from it (a 64-bit vtable pointer can't sit in a 32-bit image).
+   - `GAME_PTR32(void)` (Q8): keep it in the decomp; the port gives `Ptr32<void>` a specialisation without
+     operator*.
+   - The `#ifndef GAME_LITTLE_ENDIAN` guard on byte-shuffling ChangeEndian bodies: KEEP everywhere.
+9. void* results stored in an int (ChooseTarget/ChooseMMGPoint): keep `void*` in the header. At the two use sites
+   store into a pointer-typed variable if the bytes stay identical; only if not, use an `(int)` cast and list it in
+   research/notes/shared-headers.md as a PC truncation hazard.
+10. Int-to-enum casts (`(EClsnId)-1`, `(aifilter_target_mode)0`): ACCEPTED. Same code; better than inventing
+   enumerator names. Name an enumerator only when evidence gives the name.
+11. View-only inline accessors (GetTeam, GetEyeHeight, IsNoExplosionPush): ADD them to CPlayerObject.h as inlines
+   (no symbol), each commented "name inferred from <unit>"; same as the single-purpose inline ruling.
+12. `CStaticAnimMesh : private CStaticMesh` from its base-less RTTI record: ACCEPTED (the CW behaviour was tested).
+13. Files with deferred-inline evidence are written in reverse image order: ACCEPTED as the rule (precedent
+   Soldier_object.cpp, staticmesh.cpp). Not every game file was compiled deferred; the evidence decides per file.
+
+Hand-off to the port session (moh-frontline-pc), from rulings 8: a `Ptr32<void>` specialisation; a BIF function
+side table indexed by entry; load-time conversion of CVolBox/CTexture/CPartBin/CCPTMatBin/CMSHMatBin records into
+native objects. disc-formats.md Q1-Q5 are still open and are port-side decisions.
+
+Run 2 after the rulings: uA3 (item 4) takes rulings 6-7; hA4/hB/dB get rulings 9-13 by message; dB moves to
+disc-formats Q6/Q7 record declarations after BPD.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
