@@ -56,21 +56,13 @@ class CRenderBin;
 #include "game/CRenderBin.h"
 
 
-class CUcodeRenderBin : public CRenderBin {
-public:
-    CUcodeRenderBin() {}
-    virtual ~CUcodeRenderBin() {}
-    virtual void Link(CDmaTag*, CDmaPacket&);
-};
+#include "game/CUcodeRenderBin.h"
+
 
 
 /* Only Load and the 64-byte size are part of this view. */
-class CTexture {
-public:
-    void Load(CDmaPacket&, CRenderList*);
+#include "game/CTexture.h"
 
-    unsigned char unknown00[64];
-};
 
 class CRenderList {
 public:

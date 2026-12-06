@@ -11,16 +11,9 @@
 // parameters are inferred.
 void* TLT_LoadFileNormal(const char*, int*, int);
 
-enum ERenderPriority {};
+#include "game/CFont.h"
 
-class CFont {
-public:
-    CFont(const char*, ERenderPriority);
-    ~CFont();
-    void DrawTextCentered(float, const char*);
 
-    unsigned char unknown00[36];
-};
 
 #include "game/CScreen.h"
 

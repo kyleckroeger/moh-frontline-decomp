@@ -44,10 +44,8 @@ public:
     unsigned char unknown00[4];
 };
 
-class CStaticMesh {
-public:
-    static void SetLightVolume(BPDLightVolume*);
-};
+#include "game/CStaticMesh.h"
+
 
 /* inferred: the draw context's transform pointer at +192 */
 class CDrawContext {

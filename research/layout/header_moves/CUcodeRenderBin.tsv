@@ -1,0 +1,10 @@
+unit	source	status	detail
+compartment_bins	scratch/try/compartment_bins/src/compartment_bins.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\compartment_bins.cpp # ------------------------------------ #      17: __declspec(weak) int CRenderBin::Render(CDmaPacket&, void*) {
+compartment_init	scratch/try/compartment_init/src/compartment_init.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\compartment_init.cpp # ------------------------------------ #      49: class CPTMaterial : public CRenderBin {
+compartment_shadowbins	scratch/try/compartment_shadowbins/src/compartment_shadowbins.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\compartment_shadowbins.cpp # ------------------------------------------ #      28: class CPTMaterial : public CRenderBin {
+decal	scratch/try/decal/src/decal.cpp	no_compile	### mwcceppc.exe Usage Warning: #   Specified directory '/home/kyle/workspace/moh-frontline/scratch/port1/hA/ #   wt/scratch/game' not found ### mwcceppc.exe Compiler:
+dmesh	scratch/try/dmesh/src/dmesh.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\dmesh.cpp # ------------------------- #     243: ((CRemapBin*)part->m_children)->m_prev = (int)remap;
+dmesh_bins	scratch/try/dmesh_bins/src/dmesh_bins.cpp	lost	Stripped object is not one compiler object: @215
+particlesystem	scratch/try/particlesystem/src/particlesystem.cpp	lost	Stripped object is not one compiler object: @130
+particlesystem_manager_dtor	scratch/try/particlesystem_manager_dtor/src/particlesystem_manager_dtor.cpp	lost	Stripped object is not one compiler object: @60
+staticmesh	scratch/try/staticmesh/src/staticmesh.cpp	lost	Unexpected compiler function set

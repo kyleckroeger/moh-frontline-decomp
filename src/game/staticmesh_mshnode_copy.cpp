@@ -56,10 +56,8 @@ extern BPDLightVolume* g_pLightVolume;
 extern bool g_bCacheLightParam;
 extern LightParamView g_LightParam;
 
-class CStaticMesh {
-public:
-    static void SetLightVolume(BPDLightVolume* volume);
-};
+#include "game/CStaticMesh.h"
+
 
 void CStaticMesh::SetLightVolume(BPDLightVolume* volume) {
     g_pLightVolume = volume;

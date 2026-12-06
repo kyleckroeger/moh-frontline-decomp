@@ -42,25 +42,8 @@ extern "C" void* bsearch(const void*, const void*, unsigned long, unsigned long,
 
 inline void* operator new(unsigned long, void* p) { return p; }
 class CDrawContext;
-class CStaticMesh {
-public:
-    CStaticMesh() {
-        m_data = 0;
-        m_lighting = true;
-        m_fogging = true;
-    }
-    virtual ~CStaticMesh();
-    virtual void Draw(CDrawContext&, int);
-    virtual void EnableLighting(bool enable) { m_lighting = enable; }
-    virtual bool IsLightingEnabled() { return m_lighting; }
-    virtual void EnableFogging(bool enable) { m_fogging = enable; }
-    virtual bool IsFoggingEnabled() { return m_fogging; }
-    void Init(void*, bool);
+#include "game/CStaticMesh.h"
 
-    void* m_data;
-    bool m_lighting : 1;
-    bool m_fogging : 1;
-};
 
 class CStaticObject;
 

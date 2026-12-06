@@ -43,6 +43,9 @@ PROVIDES = {
     # CRenderBin.h has its non-polymorphic base
     "CRenderBin": {"types": ["CRenderBinData"]},
     "CAIFilterObject": {"enums": ["aifilter_target_mode"]},
+    "CFont": {"types": ["CRenderBin", "CRenderBinData"], "enums": ["ERenderPriority"]},
+    "CUcodeRenderBin": {"types": ["CRenderBin", "CRenderBinData"]},
+    "CSprite": {"types": ["CRenderBin", "CRenderBinData"], "enums": ["ERenderPriority"]},
     "CPlayerObject": {"types": ["IMovingSceneNode", "CCamera", "CPlane", "IDestructible", "ISubject", "IObserver",
                                 "CVector3XYZW", "CVector3Data", "CVector3Pair"], "enums": ["EClsnId", "EWeaponTypes"]},
     "CScreen": {"types": ["CColor", "CRect", "GXRenderModeObj", "_GXRenderModeObj", "CScreenFieldMode",
@@ -51,7 +54,7 @@ PROVIDES = {
 }
 
 
-EARLY_INCLUDE = {"CScreen": True, "CPlayerObject": True, "CAIFilterObject": True}
+EARLY_INCLUDE = {"CScreen": True, "CPlayerObject": True, "CAIFilterObject": True, "CFont": True, "CSprite": True}
 
 
 # Spellings of the class's fields that only some views have, rewritten to the header's.
@@ -342,25 +345,47 @@ def _result_types(out, view, cls):
     return out
 
 
-def _view_layout(view):
+def _view_layout(view, start=None):
     """[(offset, type, name, size)] of a simple view's data members: pointers, 4-byte scalars, bools/
     chars and byte arrays (None when it has anything else). The table pointer comes first when the view
     declares a virtual."""
     body = view[view.index("{") + 1:view.rindex("}")]
-    off = 4 if re.search(r"\bvirtual\b", body) else 0
+    while True:  # inline member bodies are not members
+        i = body.find("{")
+        if i < 0:
+            break
+        body = body[:i] + ";" + body[block_end(body, i):]
+    off = start if start is not None else 4 if re.search(r"\bvirtual\b", body) else 0
     sizes = {"int": 4, "long": 4, "float": 4, "unsigned": 4, "unsigned int": 4, "unsigned long": 4,
-             "bool": 1, "char": 1, "unsigned char": 1, "signed char": 1, "short": 2, "unsigned short": 2}
+             "bool": 1, "char": 1, "unsigned char": 1, "signed char": 1, "short": 2, "unsigned short": 2,
+             "unsigned int": 4, "GXTexObj": 0x20, "GXTlutObj": 0xc}
     res = []
-    for m in re.finditer(r"^[ \t]*(?!virtual\b|enum\b|typedef\b|friend\b|static\b|public:|private:|protected:)"
+    bit = None  # (byte offset, next bit) of a run of one-byte bitfields
+    for m in re.finditer(r"^[ \t]*(?![ \t])(?!virtual\b|enum\b|typedef\b|friend\b|static\b|public:|private:|protected:)"
                          r"([^;(){}\n]*?)\s*;", body, re.M):
-        d = re.fullmatch(r"((?:const\s+)?(?:unsigned\s+|signed\s+)?\w+)\s*(\**)\s*(\w+)\s*(?:\[\s*(\w+)\s*\])?", m[1].strip())
+        d = re.fullmatch(r"((?:const\s+)?(?:unsigned\s+|signed\s+)?\w+)\s*(\**)\s*(\w+)\s*(?:\[\s*(\w+)\s*\])?"
+                         r"(?:\s*:\s*(\d+))?", m[1].strip())
         if not d:
             return None
+        if d[5]:  # a bitfield, keyed by (its unit's offset, first bit from the top)
+            k = sizes.get(d[1])
+            if not k:
+                return None
+            w = int(d[5])
+            if bit is None or bit[2] != k or bit[1] + w > 8 * k:
+                off = (off + k - 1) // k * k
+                bit = (off, 0, k)
+                off += k
+            res.append(((bit[0], bit[1]), d[1], d[3], 0))
+            bit = (bit[0], bit[1] + w, k)
+            continue
+        bit = None
         n = int(d[4], 0) if d[4] else 1
         size = 4 if d[2] else sizes.get(d[1])
         if size is None:
             return None
-        off = (off + size - 1) // size * size
+        align = min(size, 4)
+        off = (off + align - 1) // align * align
         res.append((off, d[1] + d[2], d[3], size * n))
         off += size * n
     return res
@@ -371,7 +396,8 @@ def _view_size(view):
     if lay is None:
         return None
     body = view[view.index("{") + 1:view.rindex("}")]
-    end = max([o + n for o, _, _, n in lay] + [4 if re.search(r"\bvirtual\b", body) else 0])
+    end = max([(o[0] + 1 if isinstance(o, tuple) else o + n) for o, _, _, n in lay]
+              + [4 if re.search(r"\bvirtual\b", body) else 0])
     return (end + 3) // 4 * 4
 
 
@@ -381,7 +407,7 @@ def _derived_pads(out, view, cls, size, base=None):
     On the header the base is SIZE bytes, so that array shrinks by SIZE - 4 (a name spelling the
     offset 4 takes the new offset)."""
     body = view[view.index("{") + 1:view.rindex("}")]
-    member = re.compile(r"^[ \t]*(?!virtual\b|enum\b|typedef\b|friend\b|static\b|public:|private:|protected:)([^;(){}\n]*?)\s*;", re.M)
+    member = re.compile(r"^[ \t]*(?![ \t])(?!virtual\b|enum\b|typedef\b|friend\b|static\b|public:|private:|protected:)([^;(){}\n]*?)\s*;", re.M)
     if base is None:
         if any(m[1].strip() for m in member.finditer(body)):
             return out
@@ -412,18 +438,24 @@ def _derived_pads(out, view, cls, size, base=None):
     return "".join(res)
 
 
-def _member_view(out, view, cls, header_size):
+def _member_view(out, view, cls, header_size, base_size=None):
     """Data members renamed to the header's by offset (accesses through . and ->, bare names in the
     class's out-of-line members); a member typed as a pointer to the file's own view type, where the
     header has a real class, makes that view type take the real name (as _result_types); classes
     derived from the view lose the padding that the header's members now cover."""
-    lay = _view_layout(view)
+    derived = re.match(r"(?:class|struct)\s+\w+\s*:", view)
+    lay = _view_layout(view, base_size if derived and base_size else None)
     if lay is None:
         return out
     header = (HEADER_DIR / f"game/{cls}.h").read_text()
-    hview = header[header.index("class " + cls + " {"):]
+    hview = header[re.search(r"^class\s+" + cls + r"\b[^;{]*\{", header, re.M).start():]
     hview = hview[:block_end(hview, hview.index("{")) + 1]
-    hlay = {o: (t, n) for o, t, n, _ in _view_layout(hview)}
+    hview = re.sub(r"^#else\b.*?^#endif[^\n]*\n", "", hview, flags=re.M | re.S)  # the first branch counts
+    hview = re.sub(r"^#.*\n", "", hview, flags=re.M)
+    hl = _view_layout(hview, base_size)
+    if hl is None:
+        return out
+    hlay = {o: (t, n) for o, t, n, _ in hl}
     for off, typ, name, size in lay:
         if off not in hlay or _PLACEHOLDER.match(name):
             continue
@@ -431,7 +463,7 @@ def _member_view(out, view, cls, header_size):
         # another class of the file has a member of that name: a token rename would reach it too
         span = type_span(out, cls)
         rest = out[:span[0]] + out[span[1]:] if span else out
-        if name != hname and re.search(r"^[ \t]*[\w:<>]+[\s\*&]+" + name + r"\s*(\[[^\]]*\])?\s*;", rest, re.M):
+        if name != hname and re.search(r"^[ \t]*[\w:<>]+[\s\*&]+" + name + r"\s*(\[[^\]]*\]|:\s*\d+)?\s*;", rest, re.M):
             continue
         if name != hname:
             out = _rename_access(out, name, hname)
@@ -453,12 +485,16 @@ def _member_view(out, view, cls, header_size):
                 seen.add(m[2])
                 return m[0]
             out = re.sub(r"^(struct|class)\s+(\w+)\s*;[ \t]*\n", once, out, flags=re.M)
-    size = _view_size(view)
+    size = None if derived else _view_size(view)
     if size is not None and size < header_size:
         out = _derived_pads(out, view, cls, header_size, base=size)
     return out
 
 
+VIEW_REWRITES["CStaticMesh"] = lambda out, view: _member_view(out, view, "CStaticMesh", 0xc)
+VIEW_REWRITES["CSprite"] = lambda out, view: _member_view(out, view, "CSprite", 0x64, 0x20)
+VIEW_REWRITES["CTexture"] = lambda out, view: _member_view(out, view, "CTexture", 0x40)
+VIEW_REWRITES["CFont"] = lambda out, view: _member_view(out, view, "CFont", 0x28, 0x20)
 VIEW_REWRITES["CAIFilterObject"] = lambda out, view: _member_view(out, view, "CAIFilterObject", 0x14)
 VIEW_REWRITES["ISceneNode"] = lambda out, view: _derived_pads(_result_types(out, view, "ISceneNode"), view, "ISceneNode", 0x24)
 VIEW_PATH = {"CCamera", "CInputManager", "CScene", "CPlayerObject"}

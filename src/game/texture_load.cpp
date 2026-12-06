@@ -49,22 +49,8 @@ struct ShapeFile {
 
 void DebugMsg(const char*, ...);
 
-class CTexture {
-public:
-    int Load(CDmaPacket&, CRenderList*);
-    void Set(Shape*, bool);
-    void Set(ShapeFile*, bool);
+#include "game/CTexture.h"
 
-    unsigned char unknown00[8];
-    GXTexObj m_texObj;
-    GXTlutObj m_tlutObj;
-    int m_value34; // nonzero when the texture has a palette
-    unsigned char unknown38[4];
-    int m_width : 10;
-    int m_height : 10;
-    int m_mips : 4;
-    unsigned int m_flags : 8;
-};
 
 /* inferred: the shape's palette record, when its type is known */
 static inline unsigned char* GetPalette(Shape* shape) {

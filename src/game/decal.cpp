@@ -137,12 +137,8 @@ struct DecalResourceData {
 };
 
 
-class CTexture {
-public:
-    void Set(ShapeFile*, bool);
+#include "game/CTexture.h"
 
-    unsigned char unknown00[64];
-};
 
 #include "game/CScene.h"
 

@@ -16,17 +16,10 @@
 // multiply.
 #include "ShellMenu_block.h"
 void* TLT_LoadFileNormal(const char*, int*, int);
-enum ERenderPriority {};
+#include "game/CFont.h"
 #include "game/CColor.h"
 
-class CFont {
-public:
-    CFont(const char*, ERenderPriority);
-    ~CFont();
-    void DrawTextCentered(float, const char*);
-    void SetColor(CColor);
-    unsigned char unknown00[40];
-};
+
 class CScreenScale {
 public:
     unsigned char unknown00[40];

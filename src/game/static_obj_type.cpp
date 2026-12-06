@@ -174,11 +174,8 @@ struct MeshDataView {
     int count;
 };
 
-class CStaticMesh {
-public:
-    unsigned char unknown00[4];
-    MeshDataView* data;
-};
+#include "game/CStaticMesh.h"
+
 
 class CStaticAnimMesh {
 public:

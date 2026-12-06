@@ -69,27 +69,14 @@ struct _spritepolyvert {
     unsigned long color;
 };
 
-class CTexture {
-public:
-    unsigned char unknown00[60];
-    int m_width : 10;
-    int m_height : 10;
-    int m_flags : 12;
-};
+#include "game/CTexture.h"
 
-class CSprite {
-public:
-    enum EPolyPrimType {};
-    void DrawPoly(_spritepolyvert*, int, EPolyPrimType);
 
-    unsigned char unknown00[36];
-    CTexture m_texture;
-};
+#include "game/CSprite.h"
 
-class CFont {
-public:
-    void DrawTextCentered(float, const char*);
-};
+
+#include "game/CFont.h"
+
 
 class CShellMenu {
 public:

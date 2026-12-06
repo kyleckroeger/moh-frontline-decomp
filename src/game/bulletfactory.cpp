@@ -86,24 +86,14 @@ template <class T> inline void ChangeEndian(T& value) {
 }
 
 
-enum ERenderPriority {};
+#include "game/CSprite.h"
 
 class CSpriteBase {
 public:
     unsigned char unknown00[28];
 };
 
-class CSprite : public CSpriteBase {
-public:
-    enum ESpriteLoadType {};
 
-    static void* operator new(unsigned long size) { return DWI_alloc(0, size, 1024); }
-    CSprite(const char*, ESpriteLoadType, ERenderPriority);
-    virtual ~CSprite();
-
-    void* m_texture;
-    unsigned char unknown24[64];
-};
 
 #include "game/CVector3.h"
 
@@ -411,7 +401,7 @@ void CBulletFactory::LoadBulletGUISprites() {
             }
             if (!m_projectileProperties[i].sprite) {
                 m_projectileProperties[i].sprite = new CSprite(name, (CSprite::ESpriteLoadType)1, (ERenderPriority)111);
-                if (!m_projectileProperties[i].sprite->m_texture)
+                if (!m_projectileProperties[i].sprite->m_file)
                     m_projectileProperties[i].sprite = 0;
             }
         }

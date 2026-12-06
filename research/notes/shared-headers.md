@@ -675,3 +675,106 @@ Not moved:
   AIFilter_queries (GetLookVectors on m_gameObject); renames another class's same-named member would also catch
   (bsbifunc_makenoise, _makenoise_bi, bsbifunc_movewalk) or a field on the derived view (AIFilter_soldier_movetarget's
   m_owner at +4).
+
+## CFont and CUcodeRenderBin (2026-12-05, agent hA)
+
+- `include/game/CFont.h` (on CRenderBin.h): __vt__5CFont's order (destructor, Render, Link over CRenderBin's
+  slots), every member out of line as in font.cpp (no weak copies), the ERenderPriority enum, FONT* m_font (+0x20,
+  the constructor's FONT_create result) and CTexture* m_texture (+0x24; 0x28 bytes). try_header.py: CFont uses
+  `_member_view` with the CRenderBin base (views derived from a CRenderBin view count from +0x20, flat views from
+  0); PROVIDES CRenderBin/CRenderBinData/ERenderPriority; the header goes where the first of them was.
+  Result: 23 units with their own view, 15 kept and **15 moved** (ConfigGC, Moh2, Pause, ShellMenu_autoload,
+  _bootcheck, _corrupt, _portcheck, _shellinit, _update, UserInterface, _init, _timestamp, _xfilestime,
+  font_draw, pumhandler): 23 -> 8. Not moved: font (stripped labels don't pair up), font_centeredf
+  (dependencies), and code-level: TibText and UserInterface_bulletstats/_score/_weaponname declare
+  FONT_getrecta over their own m_font type (int/long), font_driver and font_render use their own FONT view
+  members (m_data, GetColor).
+- `include/game/CUcodeRenderBin.h` (on CRenderBin.h): no data; the destructor and Link (an empty body) inline, as
+  the original's weak copies. 15 units with their own view: **6 moved** (compartment_bindtors, decal_link,
+  decal_reset, dmesh_cdmrenderbin_dtor, staticmesh_cmshsimplebin_dtor, particlesystem_link), 15 -> 10 (by
+  count_views; one moved unit had two views). Not moved: dmesh_bins, particlesystem, particlesystem_manager_dtor
+  (function set / stripped labels after relabelling), staticmesh (allocated compiler output); no_compile:
+  compartment_bins (places CRenderBin's weak copies itself), compartment_init (CRenderBin(int) constructor in its
+  view), compartment_shadowbins/decal (their CRenderBin views come after), dmesh (an int priority).
+- move_header.py relabel: only `@N` labels are paired (a unit's `@N@name` local statics are left alone); a relabel
+  error now reverts the unit instead of stopping the run.
+
+## CStaticMesh (2026-12-05, agent hA)
+
+`include/game/CStaticMesh.h`: __vt__11CStaticMesh's order (destructor, Draw, EnableLighting, IsLightingEnabled,
+EnableFogging, IsFoggingEnabled); the four flag accessors and the default constructor inline (weak copies in the
+original, bodies as the placing fragments have them), DrawNode declared only (weak, 800 bytes, placed by
+staticmesh_draw), the rest out of line; StaticMesh* m_mesh (+4) and the lighting/fogging bits at the top of +8
+(bool bitfields), 0xc bytes; SetLightVolume static as every view has it.
+try_header.py: `_view_layout` now reads one-byte bitfields (keyed by byte and bit) and skips inline member bodies,
+so `_member_view` renames m_flag80/flag0/m_lit -> m_lighting, m_flag40/fogging -> m_fogging and the +4 pointer.
+Result: 23 units with their own view, 13 kept; 15 verified on the header in a worktree, **13 moved**
+(AnimObjFactory, Moh2, Soldier_object_draw, static_obj_commit, static_obj_type, staticmesh_animdraw,
+staticmesh_ctor, staticmesh_init, staticmesh_initclass, staticmesh_mshnode_copy, staticobjfactory,
+staticobjfactory_helmet, weaponfactory): 23 -> 10. Soldier_object_attach and staticmesh_draw verified too but
+were left out of the landing: agent dA moved their StaticMesh views onto StaticMeshFile.h meanwhile, and the two
+edits overlap (redo them on the new sources). Not moved: Soldier_object_lit and staticmesh_head, which
+place IsLightingEnabled/IsFoggingEnabled themselves (staticmesh_head: function set; Soldier_object_lit: move_header
+stops on a KeyError '.text', not investigated),
+staticmesh_cstaticanimmesh_dtor (dependencies); no_compile: attachobject, hierobject, thrown_obj (their +4 is
+`data`, a name other classes of the file also use), staticmesh_initdata (void* data used as its own type),
+thrownbullet (a UsesLightVolume slot the original's table doesn't have).
+
+## CSprite (2026-12-05, agent hA)
+
+`include/game/CSprite.h` (on CRenderBin.h): __vt__7CSprite's order (destructor, Render, Init, Link), Init inline
+(the original's weak copy, CRenderBin::Init's body), the rest out of line as in sprite.cpp, the views' inline
+operator new (DWI_alloc flags 1024; the original has no operator new symbol), the nested ESpriteLoadType and
+EPolyPrimType, `void* m_file` (+0x20) and the CTexture at +0x24 as a 0x40-byte range (no CTexture header yet).
+ERenderPriority is defined under GAME_ERENDERPRIORITY in CSprite.h and CFont.h (both are included by Moh2, Pause,
+pumhandler, UserInterface ...). try_header.py: `_member_view` with the CRenderBin base; the view parser no longer
+reads an indented `enum X {};` as a data member (whitespace backtracking past the exclusions).
+Result: 26 units with their own view, 20 kept; **20 moved** (Moh2, Pause, ShellMenu_audio, _briefing, _credits,
+_shellinit, TibPolygon_process, UserInterface, _bulletstats, _draw, _drawcompass, _hitstatus, _init, _radar,
+_score, bulletfactory, player_draw, player_weapon_draw, pumhandler, weaponfactory): 26 -> 6. bulletfactory and
+weaponfactory called +0x20 m_texture (their check that the sprite loaded); the header keeps sprite.cpp's m_file.
+Not moved: player_init (dependencies); no_compile: sprite and ShellMenu_update (use m_texture as a CTexture),
+AnimObjFactory and player_respawn (placement new on the sprite, which the views declare and the header doesn't:
+adding it would be an invented member), ConfigGC (sprite members m_width/m_height of its own view).
+
+## CTexture, and CSprite's texture typed (2026-12-05, agent hA)
+
+`include/game/CTexture.h`: no table; Load, both Set out of line (texture.cpp), the weak empty default
+constructor inline; texture_load.cpp's members: m_shape (+0), GXTexObj m_texObj (+8), GXTlutObj m_tlutObj
+(+0x28), m_value34 (the palette flag), and the int bitfields of +0x3c (width 10, height 10, mips 4, flags 8).
+The GX objects are the SDK's types when the including file already has dolphin/gx (`_DOLPHIN_GX_GXSTRUCT_H_`),
+else word arrays of the same size: most users have no dolphin-sdk include dir. try_header.py's view parser now
+reads bitfields of any scalar width, the two GX object sizes, and only the first branch of a header's #ifdef.
+Result: 16 units with their own view, 13 kept; **14 moved** (ShellMenu_update, decal, decal_link, decal_reset,
+font_draw, font_render, particlesystem_link, particlesystem_register, particlesystem_texturebin_dtor,
+projectilebullet, shadow, sprite, texpack, texture_load): 16 -> 2. Not moved: skybox (linked functions differ),
+font_driver (its view is 0x48 bytes with m_font/m_owner after the
+texture and a zeroing constructor it allocates with `new CTexture`; the original's constructor is the empty weak
+copy, so what font_driver allocates is not resolved).
+CSprite.h then holds `CTexture m_texture` (it includes CTexture.h); the 20 units already on CSprite.h verify
+unchanged, and ShellMenu_update moved onto CSprite.h too (21 in all; 6 -> 5 with their own view).
+
+### Boot-path classes on fresh layouts (2026-12-05, hA)
+
+try_header's offset renames (`_offset_names`, CPlayerObject/CScene/CCamera/CInputManager) read
+build/layout/views.json, which dated from 2026-11-12. Regenerated in a worktree (`layout_lint.py --jobs 4`, 858
+files, about a minute; the lint's research/layout tables were left as they were), then: **6 more units moved**:
+CPlayerObject pumhandler, CCamera anim_obj and bsbifunc_ai, CInputManager and CScreen ShellMenu_shellinit, CScene
+attachobject. Run layout_lint before try_header on these classes. Units with their own view now: CPlayerObject
+57, CScene 18, CScreen 9, CCamera 9, CInputManager 2. CPlayerObject's 52 no_compile: 19 still have their own
+CVector3 view, 6 their own ISceneNode, 3 their own sqrtf, the rest name fields the header has under another name
+or doesn't have (see the 11-13 section).
+
+### Re-run of the other headers (2026-12-05, hA)
+
+After the moves above (and with the relabel step), try_header + move_header over the other headers moved **9 more
+units**: CVolSphere Soldier_object_cleanup; CLine3 explosion_obstruct; CVolCapsule capsule_dtor, player_ctor;
+CQuaternion CoverPoint_collision, CoverPoint_peek, anim_obj, objcreate_swap; CAIFilterRealPosition
+CoverPoint_collision. Units with their own view: CVolSphere 25 -> 24, CLine3 29 -> 28, CVolCapsule 19 -> 17,
+CQuaternion 6 -> 2, CAIFilterRealPosition 26 -> 25. No change: CVolFiber (18 no_compile), CColor (2 lost), CPlane
+(11 no_compile), CMatrix (47 no_compile, 1 lost), BSGO_Basic, CRenderBin. The no_compile units of the volume
+classes still keep their own IVolume or CVector3 view.
+- IMovingSceneNode's four .text losses (bsbifunc_hierfire, _hiermap, _level, _translate): their derived
+  CStaticObject/CHierObject views were laid out against the file's own shorter IMovingSceneNode view, so on the
+  header (71 slots, the original's) their calls land two slots later (+0x148 -> +0x150). They need a CStaticObject
+  header, not a converter.

@@ -23,7 +23,7 @@
 // hoisted declarations and the action and priority meanings are inferred.
 // The "master" test is made twice, as compiled. The rest of the file is in
 // other units.
-enum ERenderPriority {};
+#include "game/CSprite.h"
 
 #include "game/CVector3.h"
 
@@ -67,17 +67,7 @@ struct _spritepolyvert {
     unsigned char color[4];
 };
 
-class CSprite {
-public:
-    enum ESpriteLoadType {};
-    enum EPolyPrimType {};
-    static void* operator new(unsigned long size) { return DWI_alloc(0, size, 1024); }
-    CSprite(const char*, ESpriteLoadType, ERenderPriority);
-    void DrawPoly(_spritepolyvert*, int, EPolyPrimType);
-    static void DrawPolyNoTex(_spritepolyvert*, int, EPolyPrimType);
 
-    unsigned char unknown00[100];
-};
 
 extern "C" {
 float* UISGetColorMultipler(void);

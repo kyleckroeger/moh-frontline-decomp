@@ -31,10 +31,8 @@ void DebugMsg(const char*, ...);
 class CDmaPacket;
 
 /* Only Load and the 64-byte layout are part of this view. */
-class CTexture {
-public:
-    void Load(CDmaPacket&, CRenderList*);
-};
+#include "game/CTexture.h"
+
 
 /* Inferred: the shape file's texture at +32. */
 struct ShapeFile {
@@ -51,10 +49,8 @@ class CRenderBin;
 #include "game/CRenderBin.h"
 
 
-class CUcodeRenderBin : public CRenderBin {
-public:
-    virtual ~CUcodeRenderBin();
-};
+#include "game/CUcodeRenderBin.h"
+
 
 class CParticleSystemManager : public CUcodeRenderBin {
 public:

@@ -17,10 +17,8 @@ extern "C" void* memcpy(void*, const void*, unsigned long);
 #include "game/CRenderBin.h"
 
 
-class CSprite : public CRenderBin {
-public:
-    virtual ~CSprite();
-};
+#include "game/CSprite.h"
+
 
 // Inferred: the current library's sprite table at +140.
 struct LibraryInfoView {

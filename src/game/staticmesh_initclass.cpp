@@ -18,10 +18,8 @@ public:
 class CScreen;
 struct BPDLightVolume;
 
-class CStaticMesh {
-public:
-    static void InitClass(CRenderList*, CScreen*);
-};
+#include "game/CStaticMesh.h"
+
 
 extern CRenderList* g_pRenderList;
 extern CScreen* g_pScreen;

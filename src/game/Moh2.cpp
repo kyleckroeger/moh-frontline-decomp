@@ -439,13 +439,14 @@ extern KEYMAP g_config_keymap[4];
 
 extern CInputManager g_inputMgr;
 
-enum ERenderPriority {};
+#include "game/CFont.h"
 class CMatrixStack { public: static void InitClass(); static void EndClass(); };
 class CDestructorQueue { public: static void Init(int); static void Execute(); static void Shutdown(); };
 class CPublisher { public: static void Init(int); static void Shutdown(); };
 void SoundInit(ESoundMode);
 class CCompartment { public: static void InitClass(CRenderList*, CScreen*); };
-class CStaticMesh { public: static void InitClass(CRenderList*, CScreen*); };
+#include "game/CStaticMesh.h"
+
 struct _spritepolyvert {
     float u;
     float v;
@@ -455,17 +456,8 @@ struct _spritepolyvert {
     unsigned long color;
 };
 
-class CSprite {
-public:
-    enum ESpriteLoadType {};
-    static void InitClass(CRenderList*, CScreen*);
-    CSprite(const char*, ESpriteLoadType, ERenderPriority);
-    ~CSprite();
-    enum EPolyPrimType {};
-    void Unload();
-    void DrawPoly(_spritepolyvert*, int, EPolyPrimType);
-    unsigned char unknown00[100];
-};
+#include "game/CSprite.h"
+
 typedef CSprite::EPolyPrimType PolyPrimType;
 class CAnimObject { public: static void InitClass(CRenderList*, CScreen*); };
 class CDMesh { public: static void InitClass(CRenderList*); };
@@ -495,17 +487,7 @@ class CParticleSystem { public: static void InitClass(CRenderList*, CScreen*, CS
 class CLight { public: static void InitClass(CScene*); };
 #include "game/CRenderBin.h"
 
-class CFont : public CRenderBin {
-public:
-    static void InitClass(CRenderList*, CScreen*);
-    CFont(const char*, ERenderPriority);
-    virtual ~CFont();
-    void SetColor(CColor);
-    void SetScale(float, float);
-    void DrawText(float, float, const char*);
-    void DrawTextCentered(float, const char*);
-    unsigned char unknown20[8];
-};
+
 class CBulletDecalManager { public: static void InitClass(CRenderList*, CScreen*); };
 class CMotionBlur { public: static void Init(CRenderList*); static void SetAmount(float); };
 class CFaderControl {

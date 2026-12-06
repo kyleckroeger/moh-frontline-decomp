@@ -350,14 +350,8 @@ public:
     unsigned char unknown0a38[3568 - sizeof(CAnimated)];
 };
 
-class CVolSphere {
-public:
-    ~CVolSphere();
-    void SetRadius(float);
-    void SetCenter(CVector3);
+#include "game/CVolSphere.h"
 
-    unsigned char unknown00[32];
-};
 
 class CCharacterShadow {
 public:

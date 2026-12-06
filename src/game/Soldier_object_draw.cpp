@@ -58,14 +58,8 @@ public:
     int m_value114;
 };
 
-class CStaticMesh {
-public:
-    virtual void vf008();
-    virtual void Draw(CDrawContext&, int);
-    virtual void EnableLighting(bool);
-    virtual bool IsLightingEnabled();
-    static void SetLightVolume(BPDLightVolume*);
-};
+#include "game/CStaticMesh.h"
+
 
 class CStaticObject {
 public:

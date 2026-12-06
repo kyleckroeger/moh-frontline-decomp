@@ -15,10 +15,8 @@ class CDmaPacket;
 #include "game/CRenderBin.h"
 
 
-class CUcodeRenderBin : public CRenderBin {
-public:
-    virtual ~CUcodeRenderBin() {}
-};
+#include "game/CUcodeRenderBin.h"
+
 
 class CMshSimpleBin : public CUcodeRenderBin {
 public:

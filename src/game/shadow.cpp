@@ -164,13 +164,8 @@ struct ShadowConfigView {
 
 extern ShadowConfigView g_config;
 
-class CTexture {
-public:
-    CTexture() {}
-    void Set(ShapeFile*, bool);
+#include "game/CTexture.h"
 
-    unsigned char unknown00[64];
-};
 
 class CCompartment {
 public:

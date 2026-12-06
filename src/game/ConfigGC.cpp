@@ -201,7 +201,7 @@ extern CShellMenu g_Shell;
 
 extern CInputManager g_inputMgr;
 
-enum ERenderPriority {};
+#include "game/CFont.h"
 
 #include "game/CScreen.h"
 
@@ -232,19 +232,7 @@ public:
 struct FONT;
 extern "C" void FONT_getrecta(FONT*, const char*, float*, float*, float*, float*);
 
-class CFont {
-public:
-    CFont(const char*, ERenderPriority);
-    void SetColor(CColor);
-    void SetHeight(float);
-    void SetScale(float, float);
-    void SetDepth(unsigned long);
-    void DrawText(float, float, const char*);
 
-    unsigned char unknown00[32];
-    FONT* m_font;
-    unsigned char unknown24[4];
-};
 
 class CScreenView {
 public:

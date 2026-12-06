@@ -2,12 +2,8 @@
 // textures, both stored as offsets from the pack and fixed up on construction.
 class ShapeFile;
 
-class CTexture {
-public:
-    void* shape;
+#include "game/CTexture.h"
 
-    void Set(ShapeFile*, bool);
-};
 
 class CTexturePack {
 public:
@@ -52,9 +48,9 @@ CTexturePack::CTexturePack() {
     offsetPtr(textures, reinterpret_cast<int>(this));
     for (unsigned int i = 0; i < count; i++) {
         offsetPtr(textures[i], reinterpret_cast<int>(this));
-        if (textures[i]->shape)
-            offsetPtr(textures[i]->shape, reinterpret_cast<int>(this));
-        textures[i]->Set(static_cast<ShapeFile*>(textures[i]->shape), false);
+        if (textures[i]->m_shape)
+            offsetPtr(textures[i]->m_shape, reinterpret_cast<int>(this));
+        textures[i]->Set(static_cast<ShapeFile*>(textures[i]->m_shape), false);
     }
 }
 

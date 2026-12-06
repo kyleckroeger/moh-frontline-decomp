@@ -9,7 +9,7 @@ void WaitRenderList();
 void WaitScreen();
 void SendRenderList();
 void SoundSetVolumes(float, float);
-enum ERenderPriority {};
+#include "game/CSprite.h"
 struct SSndStreamStatus {
     unsigned char unknown00[12];
 };
@@ -39,19 +39,8 @@ public:
 };
 extern CSoundStream* pSoundStream;
 extern int g_soundStreamRequest;
-struct CRenderBinData {
-    unsigned char unknown00[28];
-};
-class CSprite : public CRenderBinData {
-public:
-    enum ESpriteLoadType {};
-    enum EPolyPrimType {};
-    CSprite(const char*, ESpriteLoadType, ERenderPriority);
-    virtual ~CSprite();
-    void DrawPoly(_spritepolyvert*, int, EPolyPrimType);
-    static void* operator new(unsigned long size) { return DWI_alloc(0, size, 1024); }
-    unsigned char unknown20[68];
-};
+
+
 #include "game/CInputManager.h"
 
 extern CInputManager g_inputMgr;

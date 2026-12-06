@@ -17,11 +17,8 @@ struct _spritepolyvert {
     unsigned char unknown10[8];
 };
 
-class CSprite {
-public:
-    enum EPolyPrimType {};
-    void DrawPoly(_spritepolyvert*, int, EPolyPrimType);
-};
+#include "game/CSprite.h"
+
 
 class CPlayerWeaponObject {
 public:

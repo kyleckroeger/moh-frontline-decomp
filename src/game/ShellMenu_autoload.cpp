@@ -3,19 +3,10 @@
 #include "ShellMenu_block.h"
 
 void* TLT_LoadFileNormal(const char*, int*, int);
-enum ERenderPriority {};
+#include "game/CFont.h"
 #include "game/CScreen.h"
 
-class CFont {
-public:
-    CFont(const char*, ERenderPriority);
-    ~CFont();
-    void DrawTextCentered(float, const char*);
-    void SetColor(CColor);
-    float GetHeight();
-    void DrawTextCenteredF(float, const char*, ...);
-    unsigned char unknown00[40];
-};
+
 
 #include "game/CInputManager.h"
 

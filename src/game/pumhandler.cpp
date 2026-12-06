@@ -267,7 +267,7 @@ public:
     int m_count;
 };
 
-enum ERenderPriority {};
+#include "game/CFont.h"
 const char* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
 /* inferred: 28 bytes of members, then the virtual table pointer (destructor in the first slot) */
@@ -283,34 +283,12 @@ struct _spritepolyvert {
     unsigned long color;
 };
 
-class CSprite : public CRenderBin {
-public:
-    enum ESpriteLoadType {};
-    enum EPolyPrimType {};
-    CSprite(const char*, ESpriteLoadType, ERenderPriority);
-    virtual ~CSprite();
-    void* operator new(unsigned long size) { return DWI_alloc(0, size, 0x400); }
-    void DrawPoly(_spritepolyvert*, int, EPolyPrimType);
+#include "game/CSprite.h"
 
-    unsigned char unknown20[0x44];
-};
 
 typedef CSprite::EPolyPrimType EPolyPrimType;
 
-class CFont : public CRenderBin {
-public:
-    CFont(const char*, ERenderPriority);
-    virtual ~CFont();
-    void SetScale(float, float);
-    void GetScale(float&, float&);
-    void SetColor(CColor);
-    void SetDepth(unsigned long);
-    void DrawText(float, float, const char*);
-    void DrawTextCentered(float, const char*);
 
-    void* m_font;
-    unsigned char unknown24[4];
-};
 
 /* inferred: the viewport's scale and offsets */
 struct ViewportView {
@@ -329,11 +307,8 @@ public:
     unsigned char unknown00[152];
 };
 
-class CPlayerObject {
-public:
-    unsigned char unknown0000[4720];
-    bool m_hideMessages;
-};
+#include "game/CPlayerObject.h"
+
 
 #include "game/CScene.h"
 
@@ -607,7 +582,7 @@ void PopUpMessageHandler::PopUpMessageHandler_Loop() {
             if (!m_messages[1][j].Available())
                 count++;
         }
-        if (count > 0 && !g_scene.GetPlayer(0)->m_hideMessages && !g_bInMultiplayerMode) {
+        if (count > 0 && !g_scene.GetPlayer(0)->m_showUI && !g_bInMultiplayerMode) {
             _spritepolyvert verts[4] = {
                 { 0.0f, 0.0f, left, top, 0.0f, 0x80808040 },
                 { 1.0f, 0.0f, right, top, 0.0f, 0x80808040 },
@@ -638,7 +613,7 @@ void PopUpMessageHandler::PopUpMessageHandler_Loop() {
                     if (!m_showBackground)
                         break;
                     if (section != 1) {
-                        if (!g_scene.GetPlayer(0)->m_hideMessages) {
+                        if (!g_scene.GetPlayer(0)->m_showUI) {
                             if (i != topSlot || g_bInMultiplayerMode) {
                                 if (message->Get_r() != 60)
                                     m_font->SetColor(CColor(35, 35, 35, 128));

@@ -111,16 +111,8 @@ public:
 class CRenderList;
 
 /* Inferred: the texture's packed size at +60. */
-class CTexture {
-public:
-    void Set(ShapeFile*, bool);
-    void Load(CDmaPacket&, CRenderList*);
+#include "game/CTexture.h"
 
-    unsigned char unknown00[60];
-    int m_width : 10;
-    int m_height : 10;
-    int m_flags : 12;
-};
 
 class CRenderBin;
 

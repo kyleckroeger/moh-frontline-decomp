@@ -30,11 +30,8 @@ void* memcpy(void*, const void*, unsigned long);
 #include "game/CScreen.h"
 
 
-class CFont {
-public:
-    void SetColor(CColor);
-    void DrawText(float, float, const char*);
-};
+#include "game/CFont.h"
+
 
 /* inferred: the screen's scale at +44 */
 

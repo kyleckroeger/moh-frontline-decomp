@@ -23,12 +23,8 @@ struct _spritepolyvert {
 
 #include "game/CScreen.h"
 
-class CSprite {
-public:
-    enum EPolyPrimType {};
-    void Draw(float, float, CColor);
-    void DrawPoly(_spritepolyvert*, int, EPolyPrimType);
-};
+#include "game/CSprite.h"
+
 
 class CDrawContext {
 public:

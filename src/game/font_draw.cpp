@@ -15,15 +15,8 @@ struct Shape;
 #include "game/CColor.h"
 
 
-class CTexture {
-public:
-    CTexture() { memset(this, 0, sizeof(CTexture)); }
-    void Set(Shape*, bool);
+#include "game/CTexture.h"
 
-    unsigned char unknown00[64];
-    void* m_font;
-    struct FONT* m_owner;
-};
 
 class CRenderBin;
 
@@ -40,12 +33,8 @@ struct FontDataView {
     float scaleY;
 };
 
-class CFont {
-public:
-    unsigned char unknown00[32];
-    FontDataView* m_data;
-    CTexture* m_texture;
-};
+#include "game/CFont.h"
+
 
 struct FONT {
     unsigned char unknown00[28];

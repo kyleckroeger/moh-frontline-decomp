@@ -8,30 +8,16 @@
 class CDrawContext;
 struct StaticMesh;
 
-class CStaticMesh {
-public:
-    CStaticMesh(StaticMesh*, bool);
-    virtual ~CStaticMesh();
-    virtual void Draw(CDrawContext&, int);
-    virtual void EnableLighting(bool);
-    virtual bool IsLightingEnabled();
-    virtual void EnableFogging(bool);
-    virtual bool IsFoggingEnabled();
-    void Init();
+#include "game/CStaticMesh.h"
 
-    StaticMesh* m_mesh;
-    unsigned char m_flag80 : 1;
-    unsigned char m_flag40 : 1;
-    unsigned char m_flags : 6;
-};
 
 CStaticMesh::~CStaticMesh() {
 }
 
 CStaticMesh::CStaticMesh(StaticMesh* mesh, bool init) {
     m_mesh = mesh;
-    m_flag80 = 1;
-    m_flag40 = 1;
+    m_lighting = 1;
+    m_fogging = 1;
     if (init)
         Init();
 }

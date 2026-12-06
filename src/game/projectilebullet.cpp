@@ -462,13 +462,8 @@ extern float MP_PROJBULLET_DRAW_DELAY;
 float MathFunRandomReal(float, float);
 
 class ShapeFile;
-class CTexture {
-public:
-    void Set(ShapeFile*, bool);
-    void Load(CDmaPacket&, CRenderList*);
+#include "game/CTexture.h"
 
-    int unknown00[16];
-};
 
 struct LevelFileInfo {
     unsigned char unknown00[4];

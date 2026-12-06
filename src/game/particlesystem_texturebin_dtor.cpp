@@ -31,10 +31,8 @@ public:
     virtual bool IsUsed();
 };
 
-class CTexture {
-public:
-    unsigned char unknown00[64];
-};
+#include "game/CTexture.h"
+
 
 class CParticleSystemTextureBin : public CRenderBin {
 public:

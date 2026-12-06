@@ -22,21 +22,14 @@ struct SAnimMeshData {
 
 template <class T> void offsetPtr(T*&, int);
 
-class CStaticMesh {
-public:
-    virtual void Draw(CDrawContext&, int);
-    virtual ~CStaticMesh();
-    void Init();
+#include "game/CStaticMesh.h"
 
-    StaticMesh* m_mesh;
-};
 
 class CStaticAnimMesh : public CStaticMesh {
 public:
     virtual ~CStaticAnimMesh();
     virtual void Draw(CDrawContext&, int);
 
-    unsigned char unknown08[4];
     SAnimMeshData* m_data;
     void Init(void*, bool);
     void Relocate(int base) {

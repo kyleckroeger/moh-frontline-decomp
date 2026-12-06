@@ -19,11 +19,8 @@ class CDmaPacket;
 #include "game/CRenderBin.h"
 
 
-class CUcodeRenderBin : public CRenderBin {
-public:
-    virtual void Link(CDmaTag*, CDmaPacket&) {}
-    virtual ~CUcodeRenderBin() {}
-};
+#include "game/CUcodeRenderBin.h"
+
 
 class CCptShadowCleanUpBin : public CRenderBin {
 public:

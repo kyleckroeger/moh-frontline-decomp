@@ -34,12 +34,8 @@ struct CAIDoodad {
 
 #include "game/CVector3.h"
 
-class CCamera {
-public:
-    void GetPosition(CVector3&) const;
+#include "game/CCamera.h"
 
-    unsigned char unknown000[328];
-};
 
 class CAnimObject {
 public:

@@ -127,12 +127,8 @@ public:
     void* FindTexture(char*);
 };
 
-class CStaticMesh {
-public:
-    CStaticMesh(StaticMesh*, bool);
+#include "game/CStaticMesh.h"
 
-    unsigned char unknown00[12];
-};
 
 class CDMesh {
 public:

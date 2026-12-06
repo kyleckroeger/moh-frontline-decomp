@@ -105,7 +105,7 @@ class ISceneNode;
 class CStaticMesh;
 class CStaticObject;
 
-enum ERenderPriority {};
+#include "game/CSprite.h"
 
 /* CSprite as in bulletfactory_sprites.cpp: its table pointer after 28 bytes */
 class CSpriteBase {
@@ -113,17 +113,7 @@ public:
     unsigned char unknown00[28];
 };
 
-class CSprite : public CSpriteBase {
-public:
-    enum ESpriteLoadType {};
 
-    static void* operator new(unsigned long size) { return DWI_alloc(0, size, 1024); }
-    CSprite(const char*, ESpriteLoadType, ERenderPriority);
-    virtual ~CSprite();
-
-    void* m_texture;
-    unsigned char unknown24[64];
-};
 
 /* inferred: a weapon's properties (80 bytes), its CRC first */
 struct WeaponProperties_struct {
@@ -220,17 +210,8 @@ public:
     int m_count;
 };
 
-class CStaticMesh {
-public:
-    virtual ~CStaticMesh(); /* defined elsewhere; keeps the table out */
-    CStaticMesh();
-    void Init(void*, bool);
+#include "game/CStaticMesh.h"
 
-    int m_unknown04;
-    unsigned char m_flag80 : 1;
-    unsigned char m_flag40 : 1;
-    unsigned char m_flags : 6;
-};
 
 // The fields of a weapon record used while loading its mesh (inferred).
 struct WeaponPropertiesView {
@@ -447,10 +428,7 @@ void CWeaponFactory::LoadWeaponParameters() {
     TLT_CloseFile(file);
 }
 
-__declspec(weak) CStaticMesh::CStaticMesh() : m_unknown04(0) {
-    m_flag80 = 1;
-    m_flag40 = 1;
-}
+
 
 
 void CWeaponFactory::LoadWeaponObjects() {

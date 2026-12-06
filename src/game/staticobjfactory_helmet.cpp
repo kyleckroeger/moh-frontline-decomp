@@ -11,10 +11,8 @@
    here as externals. */
 extern "C" void* bsearch(const void*, const void*, unsigned long, unsigned long, int (*)(const void*, const void*));
 
-class CStaticMesh {
-public:
-    virtual ~CStaticMesh();
-};
+#include "game/CStaticMesh.h"
+
 
 struct MotionData;
 

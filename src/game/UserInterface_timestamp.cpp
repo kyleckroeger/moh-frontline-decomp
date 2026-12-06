@@ -20,7 +20,7 @@ void* memset(void*, int, unsigned long);
 #include "game/CScreen.h"
 
 
-enum ERenderPriority {};
+#include "game/CFont.h"
 
 /* inferred: the level resource's file names (the font file at +20) */
 struct LevelFileNamesView {
@@ -32,15 +32,7 @@ const char* TLT_LoadFileFromLevelBigFile(const char*, int*);
 #include "game/CRenderBin.h"
 
 
-class CFont : public CRenderBin {
-public:
-    virtual ~CFont();
-    CFont(const char*, ERenderPriority);
-    void SetColor(CColor);
-    void SetScale(float, float);
-    void SetDepth(unsigned long);
-    unsigned char unknown20[8];
-};
+
 
 /* view: size from the original */
 struct _spritepolyvert {

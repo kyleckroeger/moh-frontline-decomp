@@ -71,7 +71,7 @@ def label_sigs(path):
         return f"{obj.sections[sec]['name']}+{addr:#x}"
     out = {}
     for s in syms:
-        if not (s['name'].startswith('@') and s['section'] and s['section'] < 0xff00):
+        if not (re.fullmatch(r'@[0-9]+', s['name']) and s['section'] and s['section'] < 0xff00):
             continue
         rel = []
         for rs in obj.sections:
@@ -98,7 +98,7 @@ def relabel(cfg, control, moved):
     mapping = {}
     for section in cfg['sections']:
         for l in section.get('stripped_objects', []):
-            if not l.startswith('@') or l not in a:
+            if not re.fullmatch(r'@[0-9]+', l) or l not in a:
                 continue
             same = [n for n in sorted(a, key=key) if a[n] == a[l]]
             allb = [n for n in sorted(b, key=key) if b[n] == a[l]]
@@ -145,7 +145,11 @@ for u in sys.argv[2:]:
     control = ROOT / f'scratch/try/{u}/control/compiled.o'
     if 'VERIFIED' not in res and 'not one compiler object' in res and control.exists():
         # the header's inline members add @N labels before the unit's own: rename the stripped ones
-        if relabel(cfg, control, ROOT / f'scratch/one/{u}/compiled.o'):
+        try:
+            changed = relabel(cfg, control, ROOT / f'scratch/one/{u}/compiled.o')
+        except Exception as e:  # keep going: the unit is reverted below
+            changed = False; res += f' (relabel: {e})'
+        if changed:
             cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
             res = one(u)
             if 'VERIFIED' not in res and cfg.get('weak_duplicates') and any(

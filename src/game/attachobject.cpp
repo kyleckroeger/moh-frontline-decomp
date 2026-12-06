@@ -188,12 +188,8 @@ public:
     CVector3 m_position;
 };
 
-class CScene {
-public:
-    void ExcludeCollision(const ISceneNode&, const ISceneNode&, int);
+#include "game/CScene.h"
 
-    char data[328];
-};
 
 extern CScene g_scene;
 

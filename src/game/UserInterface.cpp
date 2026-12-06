@@ -11,15 +11,11 @@
 #include "game/CRenderBin.h"
 
 
-class CSprite : public CRenderBin {
-public:
-    virtual ~CSprite();
-};
+#include "game/CSprite.h"
 
-class CFont : public CRenderBin {
-public:
-    virtual ~CFont();
-};
+
+#include "game/CFont.h"
+
 
 extern bool g_bInMultiplayerMode;
 

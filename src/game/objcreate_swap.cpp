@@ -59,15 +59,8 @@ extern BSUtilObjectInstanceMemoryAllocator g_pObjectAllocators[2];
 #include "game/CMatrix.h"
 
 
-class CQuaternion {
-public:
-    void GetMatrix(CMatrix&) const;
+#include "game/CQuaternion.h"
 
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 /* inferred: the trigger's core record */
 struct TriggerCoreView {

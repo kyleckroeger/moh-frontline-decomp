@@ -143,14 +143,8 @@ public:
     unsigned char unknown04[76];
 } __attribute__((aligned(8)));
 
-class CVolCapsule : public IVolume {
-public:
-    CVolCapsule() {}
-    virtual IVolume* Create() const;
-    virtual ~CVolCapsule();
+#include "game/CVolCapsule.h"
 
-    unsigned char unknown04[76];
-} __attribute__((aligned(8)));
 
 class CAIPlayerDoodad {
 public:

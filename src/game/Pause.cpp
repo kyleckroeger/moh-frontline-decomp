@@ -31,7 +31,7 @@ extern "C" void* memcpy(void*, const void*, unsigned long);
 #include "game/DwiHashMap.h"
 
 enum PauseState {};
-enum ERenderPriority {};
+#include "game/CFont.h"
 struct UISParam_t;
 
 template <class T>
@@ -60,17 +60,7 @@ struct PauseResourceData {
 #include "game/CRenderBin.h"
 
 
-class CFont : public CRenderBin {
-public:
-    CFont(const char*, ERenderPriority);
-    virtual ~CFont();
-    void SetColor(CColor);
-    void SetScale(float, float);
-    void SetDepth(unsigned long);
-    void DrawText(float, float, const char*);
 
-    unsigned char unknown20[8];
-};
 
 struct _spritepolyvert {
     float u;
@@ -81,17 +71,8 @@ struct _spritepolyvert {
     unsigned int color;
 };
 
-class CSprite : public CRenderBin {
-public:
-    enum ESpriteLoadType {};
-    enum EPolyPrimType {};
-    static void* operator new(unsigned long size) { return DWI_alloc(0, size, 1024); }
-    CSprite(const char*, ESpriteLoadType, ERenderPriority);
-    virtual ~CSprite();
-    void DrawPoly(_spritepolyvert*, int, EPolyPrimType);
+#include "game/CSprite.h"
 
-    unsigned char unknown20[68];
-};
 
 class IStudio {
 public:

@@ -26,13 +26,9 @@ void WaitScreen();
 void SendRenderList();
 void LoadShellBigFile();
 void LoadShellSoundModules();
-enum ERenderPriority {};
-struct CColor {
-    unsigned char r, g, b, a;
-    CColor(unsigned char r_, unsigned char g_, unsigned char b_, unsigned char a_) {
-        r = r_; g = g_; b = b_; a = a_;
-    }
-};
+#include "game/CFont.h"
+#include "game/CScreen.h"
+
 class LoadElf {
 public:
     static LoadElf* Get();
@@ -41,39 +37,13 @@ public:
     int m_mission;
     int m_stage;
 };
-struct CRenderBinData {
-    unsigned char unknown00[28];
-};
-class CSprite : public CRenderBinData {
-public:
-    enum ESpriteLoadType {};
-    enum EPolyPrimType {};
-    CSprite(const char*, ESpriteLoadType, ERenderPriority);
-    virtual ~CSprite();
-    void DrawPoly(_spritepolyvert*, int, EPolyPrimType);
-    static void* operator new(unsigned long size) { return DWI_alloc(0, size, 1024); }
-    // No class operator delete: the original's extab frees a failed 'new CSprite' through ::operator delete.
-    unsigned char unknown20[68];
-};
-class CFont {
-public:
-    CFont(const char*, ERenderPriority);
-    ~CFont();
-    void SetColor(CColor);
-    void SetScale(float, float);
-    void SetDepth(unsigned long);
-    unsigned char unknown00[40];
-};
-class CScreen {
-public:
-    unsigned long GetDepthBufferMax();
-    unsigned char unknown00[0x100];
-};
-class CInputManager {
-public:
-    void Update(float);
-    unsigned char unknown[0x2500];
-};
+
+#include "game/CSprite.h"
+
+
+
+#include "game/CInputManager.h"
+
 class CMemoryCard {
 public:
     CMemoryCard();
@@ -110,7 +80,7 @@ public:
     CUserMessageTable* m_messages;
 };
 extern CInputManager g_inputMgr;
-extern CScreen g_screen;
+extern CScreenFieldMode g_screen;
 extern char g_soundStreamFilename[];
 extern const char* g_ConfigFilename;
 extern CDualConfig g_ControllerConfig;

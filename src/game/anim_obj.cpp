@@ -75,10 +75,8 @@ struct ConfigView {
 
 extern ConfigView g_config;
 
-class CCamera {
-public:
-    bool IsPointVisible(CVector3, CDrawContext&) const;
-};
+#include "game/CCamera.h"
+
 
 /* inferred: the draw context's transform pointer at +192 and camera at +212 */
 class CDrawContext {
@@ -111,17 +109,8 @@ public:
     virtual bool unknown044(CDrawContext&);
 };
 
-class CQuaternion {
-public:
-    void SetFromMatrix(const CMatrix&);
-    void Slerp(CQuaternion, CQuaternion, float);
-    void GetMatrix(CMatrix&) const;
+#include "game/CQuaternion.h"
 
-    float w;
-    float x;
-    float y;
-    float z;
-};
 
 #include "game/CLine3.h"
 

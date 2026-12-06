@@ -13,24 +13,12 @@ extern "C" int sprintf(char*, const char*, ...);
 inline void* operator new(unsigned long, void* p) { return p; }
 
 void* DWI_alloc(const char*, int, int);
-enum ERenderPriority {};
-class CSprite {
-public:
-    enum ESpriteLoadType {};
-    CSprite(const char*, ESpriteLoadType, ERenderPriority);
-    static void* operator new(unsigned long size) { return DWI_alloc(0, size, 0x400); }
-    unsigned char unknown[100];
-};
+#include "game/CFont.h"
+#include "game/CSprite.h"
+
 #include "game/CColor.h"
 
-class CFont {
-public:
-    CFont(const char*, ERenderPriority);
-    void SetColor(CColor);
-    void SetScale(float, float);
-    void SetDepth(unsigned long);
-    unsigned char unknown[0x28];
-};
+
 class CScreen {
 public:
     static CScreen* GetCurrent();

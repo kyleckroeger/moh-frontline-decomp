@@ -126,13 +126,8 @@ struct CRenderBinList {
 extern CRenderBinList g_MshSimpleBin;
 extern CRenderBinList g_MshSimpleAlphaBin;
 
-class CStaticMesh {
-public:
-    void Init();
+#include "game/CStaticMesh.h"
 
-    unsigned char unknown00[4];
-    StaticMesh* m_mesh;
-};
 
 static inline void WriteCP(char* p, char reg, unsigned long v) {
     p[0] = 8;
