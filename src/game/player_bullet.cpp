@@ -70,13 +70,8 @@ public:
 };
 
 /* inferred: the script object's user (vtable after 12 bytes) */
-class BSGO_Basic {
-    unsigned char unknown00[12];
-public:
-    virtual void Destroy();
-    virtual int* GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-};
+#include "game/BSGO_Basic.h"
+
 
 struct BSObject {
     unsigned char unknown00[12];
@@ -242,7 +237,7 @@ void CPlayerObject::HandleBulletCollision(CBullet* bullet, const CCollision& col
                 break;
             }
             CPlayerObject* attacker = event->m_shooter->m_user->GetSceneNode()->AsPlayerObject();
-            if (event->m_damage != 0 && *m_script->m_user->GetScriptData() > 0) {
+            if (event->m_damage != 0 && *(int*)m_script->m_user->GetScriptData() > 0) {
                 int location;
                 switch (event->m_location) {
                 case 3:

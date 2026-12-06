@@ -82,18 +82,8 @@ public:
 };
 
 /* inferred: the moving state, speed values and velocity of a static object */
-class CStaticObject {
-public:
-    unsigned char unknown000[128];
-    float m_speedScale;
-    unsigned char unknown084[84];
-    float m_pathSpeed;
-    float m_pathSpeedMax;
-    unsigned char unknown0e0[36];
-    int m_moveState;
-    unsigned char unknown108[88];
-    CVector3 m_velocity;
-};
+#include "game/CStaticObject.h"
+
 
 class CScene {
 public:
@@ -335,10 +325,10 @@ void BIFunc_GetSoundInfo(int** stack, void*) {
         if (g_Shell.Get_currentMission() == 4 && g_Shell.Get_currentStage() == 2 && !g_bInMultiplayerMode) {
             bool moving = false;
 
-            if (object->m_moveState != 0 && object->m_moveState != 1)
+            if (object->m_pathState != 0 && object->m_pathState != 1)
                 moving = true;
             if (moving)
-                result = (0.16f + object->m_pathSpeed) * (220.0f / (0.16f + object->m_pathSpeedMax));
+                result = (0.16f + object->m_speed) * (220.0f / (0.16f + object->m_pathMaxSpeed));
             else {
                 float length = sqrtf(object->m_velocity.LengthSq());
 
@@ -347,10 +337,10 @@ void BIFunc_GetSoundInfo(int** stack, void*) {
         } else {
             bool moving = false;
 
-            if (object->m_moveState != 0 && object->m_moveState != 1)
+            if (object->m_pathState != 0 && object->m_pathState != 1)
                 moving = true;
             if (moving)
-                result = object->m_pathSpeed * (220.0f / object->m_pathSpeedMax);
+                result = object->m_speed * (220.0f / object->m_pathMaxSpeed);
             else {
                 float length = sqrtf(object->m_velocity.LengthSq());
 

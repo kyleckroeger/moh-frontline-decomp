@@ -32,18 +32,8 @@ struct AIDoodadView;
 
 struct BSObject;
 
-class CStaticObject {
-public:
-    unsigned char unknown000[232];
-    float m_pathSpeed;
-    unsigned char unknown0ec[245];
-    unsigned char m_pathFlag : 1;
-    unsigned char unknown1e1 : 7;
-    unsigned char unknown1e2[2];
-    unsigned int m_mechFlags;
+#include "game/CStaticObject.h"
 
-    void SetMovementPath(int, bool, bool, float, float, float, float, BSObject*, float, bool);
-};
 
 #include "game/CPlayerObject.h"
 
@@ -140,9 +130,9 @@ void BIFunc_MechSetPathFlag(int** stack, void* object) {
     int selector;
     selector = mode;
     if (selector != 1)
-        mech->m_pathSpeed = 0.01f * value;
+        mech->m_turnSlowdown = 0.01f * value;
     else
-        mech->m_pathFlag = value != 0;
+        mech->m_noSteer = value != 0;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 

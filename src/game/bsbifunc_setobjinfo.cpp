@@ -166,14 +166,8 @@ struct ScriptDataView {
     int value;
 };
 
-class BSGO_Basic {
-    unsigned char unknown00[12];
+#include "game/BSGO_Basic.h"
 
-public:
-    virtual void Destroy();
-    virtual ScriptDataView* GetScriptData();
-    virtual class ISceneNode* GetSceneNode();
-};
 
 struct TriggerCoreView {
     unsigned char unknown00[112];
@@ -308,7 +302,7 @@ void BIFunc_SetObjInfo(int** stack, void* object) {
 
         if (script) {
             TriggerCoreView* core = script->trigger->core;
-            ScriptDataView* data = script->user->GetScriptData();
+            ScriptDataView* data = (ScriptDataView*)script->user->GetScriptData();
 
             if (core && data) {
                 int health = data->value + value;

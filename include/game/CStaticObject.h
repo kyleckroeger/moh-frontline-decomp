@@ -1,0 +1,200 @@
+// CStaticObject: a scene object with a mesh, a transform, path, script and key motion (doors,
+// props, the base of weapons, thrown objects and hierarchical objects), shared by every file that
+// uses it (PortReadiness step 3.3).
+//
+// Evidence: __RTTI__13CStaticObject (IMovingSceneNode, ISceneNode, IObserver, ISubject,
+// IDestructible) and __vt__13CStaticObject: IMovingSceneNode's 71 slots with the overrides
+// declared below, then 16 new slots (Init .. CommitPathMotionUpdate), in order. Weak copies in the
+// original, so inline here: SetCollisionId, GetScriptObject, TriggerScriptEvent, both
+// AsStaticObject, IsDrawEnabled, GetAttachedLight, SetScript, GetObjectType, AsThrownObject,
+// AsWeaponObject, AsHierTankObject, IsFollowingPath (bodies as the placing fragments have them:
+// static_obj_type, objcreate_setscript_static, bsbifunc_mmg, bsbifunc_asweapon, soundschedule).
+// Everything else is out of line in static_obj.cpp (0x800ae80c..0x800b2024); the parameter types
+// are the mangled names'. 0x280 bytes (the hierobject.cpp family's view).
+// Inferred: the result types of the As* slots, the data members' names and types (the hierobject.cpp
+// family's view, gaps named from static_obj_attempt/anim/commit and the lint's other views), the
+// enumerators of EBSEventEnum (none known).
+#ifndef GAME_CSTATICOBJECT_H
+#define GAME_CSTATICOBJECT_H
+
+#include "game/IMovingSceneNode.h"
+#include "game/CQuaternion.h"
+#include "game/CLightVolumeManager.h"
+#include "game/CAISplinePathTraversal.h"
+
+class CStaticMesh;
+class CThrownObject;
+class CWeapon;
+class CTankObject;
+struct MotionKey;
+
+#ifndef GAME_EBSEVENTENUM
+#define GAME_EBSEVENTENUM
+// A script event id (the mangled names' EBSEventEnum); enumerators not known.
+enum EBSEventEnum {};
+#endif
+
+void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+
+class CStaticObject : public IMovingSceneNode {
+public:
+    struct MotionFrame;
+
+    CStaticObject();
+    CStaticObject(CStaticMesh*, int, int, int, int, int, MotionFrame*);
+    virtual void MarkForDestruction(int);
+    virtual ~CStaticObject();
+    virtual void Destroy();
+    virtual void BeginUpdate(float);
+    virtual void AttemptUpdate(float);
+    virtual void OnCollision(const CCollision&);
+    virtual void CommitUpdate();
+    virtual void Draw(CDrawContext&);
+    virtual IVolume* GetLocalBoundingVolume(EVolumeType) const;
+    virtual IVolume* GetWorldBoundingVolume(EVolumeType) const;
+    virtual void GetTMLocalToWorld(CMatrix&) const;
+    virtual void GetPosition(CVector3&) const;
+    virtual void GetRightward(CVector3&) const;
+    virtual void GetForward(CVector3&) const;
+    virtual void GetUpward(CVector3&) const;
+    virtual bool IsVisible(CDrawContext&) const;
+    virtual bool IsDrawEnabled() const { return m_drawEnabled; }
+    virtual EClsnId GetCollisionId() const;
+    virtual void SetCollisionId(EClsnId id) { m_collisionId = id; }
+    virtual BSObject* GetScriptObject() const { return m_script; }
+    virtual void TriggerScriptEvent(int event, void* data, bool flag) {
+        BSObjectTriggerEvent(m_script, event, data, 0, flag);
+    }
+    virtual void HandleBulletCollision(CBullet*, const CCollision&);
+    virtual CStaticObject* AsStaticObject() { return this; }
+    virtual const CStaticObject* AsStaticObject() const { return this; }
+    virtual void SetAttachedLight(CLight*, CVector3);
+    virtual CLight* GetAttachedLight() const { return m_attachedLight; }
+    virtual void SetTMLocalToWorld(const CMatrix&);
+    virtual void SetPosition(CVector3);
+    virtual void SetBasis(CVector3, CVector3, CVector3);
+    virtual void EnterLightVolume(BPDLightVolume*);
+    virtual void ExitLightVolume(BPDLightVolume*);
+    virtual BPDLightVolume* GetLightVolume();
+    virtual void Init();
+    virtual void SetScript(BSObject* script) { m_script = script; }
+    virtual int GetObjectType() const { return 0; }
+    virtual void TranslateFromScript(CVector3&, CVector3&, EBSEventEnum);
+    virtual void RotateFromScript(CVector3&, CVector3&, EBSEventEnum);
+    virtual void ScaleFromScript(float, float, EBSEventEnum);
+    virtual void StartMotionPlayback(int, int, EBSEventEnum);
+    virtual CThrownObject* AsThrownObject() { return 0; }
+    virtual CWeapon* AsWeaponObject() { return 0; }
+    virtual CTankObject* AsHierTankObject() { return 0; }
+    virtual void AttemptScriptMotionUpdate(float);
+    virtual void AttemptAnimMotionUpdate(float);
+    virtual void AttemptPathMotionUpdate(float);
+    virtual void CommitScriptMotionUpdate();
+    virtual void CommitAnimMotionUpdate();
+    virtual void CommitPathMotionUpdate();
+
+    bool IsFollowingPath() const {
+        bool following = false;
+        if (m_pathState != 0 && m_pathState != 1)
+            following = true;
+        return following;
+    }
+    void AnimUpdate(float);
+    void BeginAnimMotionUpdate(float);
+    void BeginPathMotionUpdate(float);
+    void UpdatePathMotionDestAndSpeed();
+    void AttemptCollisionDamage(const CCollision&);
+    void SetLocalBoundingVolume(EVolumeType, IVolume*);
+    void SetWorldBoundingVolume(EVolumeType, IVolume*);
+    void SetMovementPath(int, bool, bool, float, float, float, float, BSObject*, float, bool);
+    void PlayAnimation(int, int, int, EBSEventEnum);
+    void StopMotionPlayback();
+
+    int data24;
+    CStaticObject* m_prev;                  // the scene's static list
+    CStaticObject* m_next;
+    CStaticMesh* m_mesh;
+    unsigned char unknown034[12];
+    CMatrix m_matrix;
+    float m_speedScale;
+    unsigned char unknown084[4];
+    CAISplinePathTraversal m_lookTraversal;
+    CAISplinePathTraversal m_traversal;
+    float m_speed;
+    float m_pathMaxSpeed;
+    float m_acceleration;
+    float m_deceleration;
+    float m_turnSlowdown;
+    int m_pathLeader;
+    float m_pathGap;
+    float m_yawRate;
+    float m_pitchRate;
+    float m_maxTurnRate;
+    float m_turnAccel;
+    int m_pathState;
+    IVolume* m_localVolume3;
+    IVolume* m_localVolume;
+    IVolume* m_volume110;
+    IVolume* m_worldVolume;
+    BSObject* m_script;
+    unsigned char unknown11c[4];
+    CVector3 m_position;
+    CVector3 m_keyOffset;
+    CQuaternion m_keyRotation;
+    CQuaternion m_rotation;
+    CVector3 m_velocity;
+    CVector3 m_pathPosition;
+    CQuaternion m_animRotation;
+    CQuaternion m_scriptRotation;
+    CQuaternion m_nextRotation;
+    float m_value1b0;
+    float m_value1b4;
+    float m_moveTime;
+    float m_turnTime;
+    float m_valueTime;
+    int m_moveEvent;
+    int m_turnEvent;
+    int m_valueEvent;
+    float m_moveStep;
+    float m_turnStep;
+    float m_valueStep;
+    EClsnId m_collisionId;
+    bool m_drawEnabled : 1;
+    bool m_scriptMove : 1;
+    bool m_scriptTurn : 1;
+    bool m_scriptValue : 1;
+    bool m_transformDelta : 1;
+    bool m_animMove : 1;
+    bool m_flag1e0_02 : 1;
+    bool m_damageable : 1;
+    bool m_noSteer : 1;
+    bool m_dumped : 1;
+    bool m_scriptHold : 1;
+    unsigned char m_flags1e1 : 5;
+    unsigned int m_mechFlags;
+    CVector3 m_pathDest;
+    float m_pathSpeed;
+    int m_animEvent;
+    int m_animStart;
+    int m_animLast;
+    int m_frameCount;
+    float m_animTime;
+    int m_ticksPerFrame;
+    int m_drawMode;
+    int m_keyEvent;
+    int m_startKey;
+    int m_lastKey;
+    int m_keyCount;
+    float m_keyTime;
+    int m_keyFrames;
+    int m_key;
+    float m_rotationRate;
+    CQuaternion m_targetRotation;
+    MotionKey* m_keys;
+    CLight* m_attachedLight;
+    CVector3 m_attachOffset;
+    CLightVolumeManager m_lightVolumes;
+    unsigned char unknown264[28];
+};
+
+#endif

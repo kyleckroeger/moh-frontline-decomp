@@ -146,14 +146,8 @@ struct ScriptDataView {
     float z;
 };
 
-class BSGO_Basic {
-    unsigned char unknown00[12];
+#include "game/BSGO_Basic.h"
 
-public:
-    virtual void Destroy();
-    virtual ScriptDataView* GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-};
 
 struct TriggerCoreView {
     unsigned char unknown00[16];
@@ -438,7 +432,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
     }
     case 20: {
         CVector3 right;
-        ScriptDataView* data = self->GetScriptObject()->user->GetScriptData();
+        ScriptDataView* data = (ScriptDataView*)self->GetScriptObject()->user->GetScriptData();
         self->GetPosition(selfPos);
         targetPos.x = data->x;
         targetPos.y = data->y;
@@ -650,7 +644,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
     case 44: {
         BSObjectView* script = g_scene.GetPlayer(0)->GetScriptObject();
         ScriptDataView* data;
-        if (script && (data = script->user->GetScriptData()))
+        if (script && (data = (ScriptDataView*)script->user->GetScriptData()))
             iresult = data->value;
         break;
     }

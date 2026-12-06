@@ -796,23 +796,50 @@ classes still keep their own IVolume or CVector3 view.
   spellings (Unlink, ResetFields, own ISceneNode view); 11 lost (function set, allocated output, data layout,
   a weak table entry: the weak BSGO_Basic table and copies these units emit, which move_header doesn't place).
 
-### Where the rest stands (2026-12-05, hA, end of session)
+### BSGO_Basic: Q5 pointer-cast rule (2026-12-06, agent hA)
 
-A final re-run of ISceneNode, IMovingSceneNode, IVolume, CPlayerObject, CAIFilterObject, CFont, CUcodeRenderBin and
-CRenderBin with every converter above moved nothing more: what is left there is real code differences, weak-copy
-manifests move_header can't place (weak tables, allocated output, data layout), and units that still keep their own
-CVector3/CMatrix view (copy semantics, the 11-11 decision).
+12 of the 18 no_compile units (and 2 more "lost" that also called GetScriptData in a chain) were blocked because
+the header declares `virtual void* GetScriptData()` while the views declared typed pointer returns and used the
+result as that type. The Q5 ruling (2026-12-06) allows these moves with pointer casts at the use sites.
 
-Next header with the most PC weight: **CStaticObject** (43 units with their own view, 87-slot table on
-IMovingSceneNode.h). Evidence already gathered: slots 0-86 in research/layout/vtables.tsv (own slots 71-86: Init,
-SetScript, GetObjectType, Translate/Rotate/ScaleFromScript, StartMotionPlayback, AsThrownObject, AsWeaponObject,
-AsHierTankObject, Attempt*/Commit*MotionUpdate); weak copies (inline in the header) GetScriptObject (+0x118),
-SetCollisionId (+0x1dc), SetScript, TriggerScriptEvent, both AsStaticObject, IsDrawEnabled, GetAttachedLight,
-IsFollowingPath, GetObjectType, AsThrownObject/AsWeaponObject/AsHierTankObject (0), with placing fragments
-bsbifunc_mmg, bsbifunc_distance, objcreate_setscript_static, static_obj_type, bsbifunc_particle, bsbifunc_asweapon,
-bsbifunc_hierfire; everything else out of line in static_obj.cpp (0x800ae80c..0x800b2024), including two
-constructors (default, and CStaticMesh*, five ints, MotionFrame*). The fullest layout is static_obj_attempt.cpp's view
-(to +0x230: extents, mesh +0x30, CMatrix +0x40, path parameters, listeners, script motion CVector3/CQuaternion
-block from +0x120, flag bits at +0x1e0). `_view_layout` needs CVector3/CQuaternion/CMatrix sizes to rename those
-views by offset. Four IMovingSceneNode units (bsbifunc_hierfire, _hiermap, _level, _translate) wait for it: their
-CStaticObject views were laid against their own shorter IMovingSceneNode view.
+try_header.py `_void_ptr_casts(out, view, cls)`: for each virtual that returns void* in the header but TYPE* in
+the view, adds casts at every use pattern in the already-converted source:
+- Pattern 1: `TYPE* var = ...->Method()` → `TYPE* var = (TYPE*)...->Method()`
+- Pattern 1b: bare `var = ...->Method()` (no type annotation on the assignment line) → `var = (TYPE*)...->Method()`
+- Pattern 2: `...->Method()->field` chain access → `((TYPE*)...->Method())->field`
+- Pattern 3: `*...->Method() op val` dereference → `*(TYPE*)...->Method() op val`
+Applied after `_member_view` and `_result_types` for BSGO_Basic.
+
+Result: no_compile 18 → 4; 25 lost total. move_header (weak copies listed as weak_duplicates) moved **14 more**:
+bsbifunc_aistatus, _anim, _death, _getobjinfo, _hiermap, _makenoise, _makenoise_bi, _movewalk, _obstacle,
+_setobjinfo, player_bullet, player_health, player_respawn, player_weapon. Units: 29 → 15. Remaining no_compile:
+bsbifunc_random (`int GetScriptData()`, not a pointer), bsbifunc_grenade (ISceneNode conflict + multiple code
+changes), player_ctor (ResetFields), objcreate_destroy (Unlink).
+
+### CStaticObject header (2026-12-06, agent hA)
+
+`include/game/CStaticObject.h` (on IMovingSceneNode.h + CQuaternion.h): the 87-slot table, 14 inline weak copies
+(as the placing fragments have them: bsbifunc_mmg, _distance, objcreate_setscript_static, static_obj_type,
+bsbifunc_particle, _asweapon, soundschedule), all other members out of line. Data members (from static_obj_attempt's
+view): `int data24`, prev/next CStaticObject* pointers (+0x28/+0x2c), CStaticMesh* m_mesh (+0x30), CMatrix m_matrix
+(+0x40), path traversal pair at +0x88/+0xb0, motion float block from +0xd8, four IVolume* at +0x108..+0x114, the
+script BSObject* (+0x118), CVector3/CQuaternion block from +0x120 to +0x248, flag bitfields at +0x1e0, CLight*
+m_attachedLight (+0x24c), CVector3 m_attachOffset (+0x250), CLightVolumeManager m_lightVolumes (+0x260), 0x280
+bytes total.
+
+Also created: `include/game/CAISplinePathTraversal.h` (the two traversal members; no virtuals, all out of line in
+splinepath.cpp) and `include/game/CLightVolumeManager.h` (the light volume list; no virtuals, all out of line).
+
+try_header.py: `_cstaticobject_view` applies `_offset_names` (renaming scalar/pointer fields by offset) and
+`_virtual_names` (renaming virtual calls by vtable slot) for files that don't derive from CStaticObject.
+`OFFSET_BITS` for the flag bytes at +0x1e0/+0x1e1; `OFFSET_NAMES` for all named fields.
+Result (from previous try run in scratch/try_cso): 43 units; 7 kept (see CStaticObject.tsv), 24 no_compile (many
+still on their own CVector3/ISceneNode view), 12 lost.
+
+### Where the rest stands (2026-12-06, hA, after Q5 and CStaticObject header)
+
+- CStaticObject: 7 "kept" from prior try run → land now
+- BSGO_Basic: 15 remaining (function set, allocated output, data layout, non-Q5 code changes)
+- CAIFilterObject: 18 remaining; Q5 may apply to ChooseTarget/ChooseMMGPoint result-as-typed-pointer units
+- IMovingSceneNode 4 "lost": bsbifunc_hierfire/_hiermap/_level/_translate (need CStaticObject header)
+- CPlayerObject 57: 19 still on CVector3 view, 6 ISceneNode, others field/method mismatches

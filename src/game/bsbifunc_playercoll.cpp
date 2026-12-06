@@ -37,11 +37,8 @@ public:
     EClsnId m_collisionId;
 };
 
-struct CStaticObject {
-    unsigned char unknown000[480];
-    unsigned char unknown1e0 : 7;
-    unsigned char allowCollisionDamage : 1;
-};
+#include "game/CStaticObject.h"
+
 
 class CSoldierObject {
 public:
@@ -114,7 +111,7 @@ void BIFunc_SetHeadAsRoot(int** stack, void* object) {
 
 void BIFunc_PathMechAllowCollisionDamage(int** stack, void* object) {
     int allow = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
-    ((ISceneNode*)object)->AsStaticObject()->allowCollisionDamage = allow != 0;
+    ((ISceneNode*)object)->AsStaticObject()->m_damageable = allow != 0;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 

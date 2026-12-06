@@ -48,14 +48,8 @@ struct ScriptDataView {
 
 class ISceneNode;
 
-class BSGO_Basic {
-    unsigned char unknown00[12];
+#include "game/BSGO_Basic.h"
 
-public:
-    virtual void Destroy();
-    virtual ScriptDataView* GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-};
 
 struct TriggerCoreView {
     unsigned char unknown00[16];
@@ -214,7 +208,7 @@ public:
 void MakeNoise(void* source, CAIFilterObject* filter, const CVector3& position, int type, float loudness, bool flag,
                int value) {
     if (type == 51) {
-        ScriptDataView* data = g_scene.GetPlayer(0)->GetScriptObject()->user->GetScriptData();
+        ScriptDataView* data = (ScriptDataView*)g_scene.GetPlayer(0)->GetScriptObject()->user->GetScriptData();
         if (data->m_value10 != 0 && data->m_value14 != 0)
             return;
     }

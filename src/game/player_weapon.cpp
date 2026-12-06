@@ -213,13 +213,8 @@ struct PlayerScriptDataView {
     CPlayerWeaponObject* weapon;
 };
 
-class BSGO_Basic {
-    unsigned char unknown00[12];
+#include "game/BSGO_Basic.h"
 
-public:
-    virtual void Destroy();
-    virtual PlayerScriptDataView* GetScriptData();
-};
 
 class BSObject {
 public:
@@ -915,7 +910,7 @@ bool CPlayerObject::CycleWeapon(int direction, int only) {
             }
             m_currentWeapon = slot;
             m_weapons[m_currentWeapon]->m_selected = 1;
-            PlayerScriptDataView* data = m_script->user->GetScriptData();
+            PlayerScriptDataView* data = (PlayerScriptDataView*)m_script->user->GetScriptData();
             data->weapon = m_weapons[m_currentWeapon];
             if (m_weapons[m_currentWeapon])
                 data->weaponType = m_weapons[m_currentWeapon]->m_weapon->m_type;

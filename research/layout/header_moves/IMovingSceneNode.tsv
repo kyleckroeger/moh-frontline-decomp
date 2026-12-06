@@ -4,13 +4,11 @@ Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attac
 bsbifunc_distance	scratch/try/bsbifunc_distance/src/bsbifunc_distance.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\bsbifunc_distance.cpp # -------------------------------------
 bsbifunc_hierfire	scratch/try/bsbifunc_hierfire/src/bsbifunc_hierfire.cpp	lost	Compiled source bytes differ: bsbifunc_hierfire .text
 bsbifunc_hiermap	scratch/try/bsbifunc_hiermap/src/bsbifunc_hiermap.cpp	lost	Compiled source bytes differ: bsbifunc_hiermap .text
-bsbifunc_level	scratch/try/bsbifunc_level/src/bsbifunc_level.cpp	lost	Compiled source bytes differ: bsbifunc_level .text
 bsbifunc_particle	scratch/try/bsbifunc_particle/src/bsbifunc_particle.cpp	lost	Stripped object is not one compiler object: @118
-bsbifunc_translate	scratch/try/bsbifunc_translate/src/bsbifunc_translate.cpp	lost	Compiled source bytes differ: bsbifunc_translate .text
 player_beginupdate	scratch/try/player_beginupdate/src/player_beginupdate.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\player_beginupdate.cpp # --------------------------------------
 player_ctor	scratch/try/player_ctor/src/player_ctor.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\player_ctor.cpp # -------------------------------
 player_vec_sub	scratch/try/player_vec_sub/src/player_vec_sub.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\player_vec_sub.cpp # ----------------------------------
 projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\projectilebullet.cpp # ------------------------------------
 staticobjfactory	scratch/try/staticobjfactory/src/staticobjfactory.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\staticobjfactory.cpp # ------------------------------------
-thrown_obj	scratch/try/thrown_obj/src/thrown_obj.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\thrown_obj.cpp # ------------------------------ #     297: class CStaticObject : public IMovingSceneNode {
+thrown_obj	scratch/try/thrown_obj/src/thrown_obj.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\thrown_obj.cpp # ------------------------------ #     298: class CStaticObject : public IMovingSceneNode {
 thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\thrownbullet.cpp # -------------------------------- #     297: class CLight : public IMovingSceneNode {

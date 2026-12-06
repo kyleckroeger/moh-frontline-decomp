@@ -85,7 +85,8 @@
     "g_config": "0x80196a80",
     "g_scene": "0x8019484c",
     "s_ClassInit__7CMatrix": "0x8034eab0",
-    "IsLightingEnabled__11CStaticMeshFv": "0x800acfac"
+    "IsLightingEnabled__11CStaticMeshFv": "0x800acfac",
+    "IsDrawEnabled__13CStaticObjectCFv": "0x80097298"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -139,6 +140,7 @@
     }
   ],
   "weak_duplicates": [
+    "IsDrawEnabled__13CStaticObjectCFv",
     "IsLightingEnabled__11CStaticMeshFv"
   ]
 }

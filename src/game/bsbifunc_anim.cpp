@@ -19,13 +19,8 @@ struct PlayerScriptDataView {
     int m_value00;
 };
 
-class BSGO_Basic {
-    unsigned char unknown00[12];
+#include "game/BSGO_Basic.h"
 
-public:
-    virtual void Destroy();
-    virtual PlayerScriptDataView* GetScriptData();
-};
 
 class BSObject {
 public:
@@ -98,7 +93,7 @@ void BIFunc_PlayAnimationNoTranslation(int** stack, void* user) {
     ((CAnimObject*)user)->m_flag2458 = false;
     ((CAnimObject*)user)->m_flag2459 = false;
     if (((CAnimObject*)user)->SetAnimationState(state, 1.0f, value, data) == -65536 &&
-        ((CAnimObject*)user)->GetScriptObject()->user->GetScriptData()->m_value00 <= 0)
+((PlayerScriptDataView*)        ((CAnimObject*)user)->GetScriptObject()->user->GetScriptData())->m_value00 <= 0)
         ((CAnimObject*)user)->QueueAnimationState(state, 1.0f, value, data);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
@@ -115,7 +110,7 @@ void BIFunc_PlayLocomotion(int** stack, void* user) {
     ((CAnimObject*)user)->m_flag2458 = true;
     ((CAnimObject*)user)->m_flag2459 = true;
     if (((CAnimObject*)user)->SetAnimationState(state, 1.0f, value, data) == -65536 &&
-        ((CAnimObject*)user)->GetScriptObject()->user->GetScriptData()->m_value00 <= 0)
+((PlayerScriptDataView*)        ((CAnimObject*)user)->GetScriptObject()->user->GetScriptData())->m_value00 <= 0)
         ((CAnimObject*)user)->QueueAnimationState(state, 1.0f, value, data);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
@@ -130,7 +125,7 @@ void BIFunc_PlayAnimation(int** stack, void* user) {
     ((CAnimObject*)user)->m_flag2459 = true;
     object = (CAnimObject*)user;
     if (((CAnimObject*)user)->SetAnimationState(state, 1.0f, value, data) == -65536 &&
-        object->GetScriptObject()->user->GetScriptData()->m_value00 <= 0)
+((PlayerScriptDataView*)        object->GetScriptObject()->user->GetScriptData())->m_value00 <= 0)
         ((CAnimObject*)user)->QueueAnimationState(state, 1.0f, value, data);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }

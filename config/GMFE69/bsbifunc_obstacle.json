@@ -119,7 +119,9 @@
     "AsHierObject__10ISceneNodeFv": "0x8001afa0",
     "AsStaticObject__10ISceneNodeFv": "0x8001af90",
     "GetAIDoodad__10ISceneNodeFv": "0x8001b040",
-    "GetScriptObject__10ISceneNodeCFv": "0x8001af78"
+    "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
+    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8",
+    "GetScriptData__10BSGO_BasicFv": "0x800206bc"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -149,6 +151,8 @@
     "AsHierObject__10ISceneNodeFv",
     "AsStaticObject__10ISceneNodeFv",
     "GetAIDoodad__10ISceneNodeFv",
+    "GetSceneNode__10BSGO_BasicFv",
+    "GetScriptData__10BSGO_BasicFv",
     "GetScriptObject__10ISceneNodeCFv"
   ]
 }

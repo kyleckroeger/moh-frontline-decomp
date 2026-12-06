@@ -62,14 +62,8 @@ struct MovePointInstanceView {
 // BSGO_Basic, the object at BSObject+12: 12 bytes of members, then its
 // virtual table pointer; the virtual functions it needs, in the order of
 // __vt__10BSGO_Basic.
-class BSGO_Basic {
-    unsigned char unknown00[12];
+#include "game/BSGO_Basic.h"
 
-public:
-    virtual void Destroy();
-    virtual MovePointInstanceView* GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-};
 
 struct BSObject {
     unsigned char unknown00[8];
@@ -135,7 +129,7 @@ void BIFunc_AIStopMovePointWalk(int** stack, void* object) {
 
 void BIFunc_AIStartMovePointWalk(int** stack, void* object) {
     CAIFilterView* filter = ((ISceneNode*)object)->GetAIDoodad()->filter;
-    MovePointInstanceView* data = ((ISceneNode*)object)->GetScriptObject()->user->GetScriptData();
+    MovePointInstanceView* data = (MovePointInstanceView*)((ISceneNode*)object)->GetScriptObject()->user->GetScriptData();
     CAIFilterRealPosition point(data->x, data->y, data->z);
     filter->object->StartWalkToArbitraryPoint(point);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
@@ -289,7 +283,7 @@ void BIFunc_AISetMovePoint(int** stack, void* object) {
     }
     }
     float speed = *(float*)(*stack - (count - 3));
-    MovePointInstanceView* data = ((ISceneNode*)object)->GetScriptObject()->user->GetScriptData();
+    MovePointInstanceView* data = (MovePointInstanceView*)((ISceneNode*)object)->GetScriptObject()->user->GetScriptData();
     data->x = pos.x;
     data->y = pos.y;
     data->z = pos.z;

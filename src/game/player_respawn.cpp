@@ -108,13 +108,8 @@ struct TriggerObject_struct {
     MOH_core_Struct* core;
 };
 
-class BSGO_Basic {
-    unsigned char unknown00[12];
+#include "game/BSGO_Basic.h"
 
-public:
-    virtual void Destroy();
-    virtual unsigned int* GetScriptData();
-};
 
 struct BSObjectView {
     unsigned char unknown00[8];
@@ -486,7 +481,7 @@ void CPlayerObject::Respawn() {
         BSObjectView* script = GetScriptObject();
         if (script) {
             MOH_core_Struct* core = script->trigger->core;
-            unsigned int* data = script->user->GetScriptData();
+            unsigned int* data = (unsigned int*)script->user->GetScriptData();
             if (g_bInMultiplayerMode)
                 *data = g_Shell.m_handicaps[m_shellIndex];
             else if (core)

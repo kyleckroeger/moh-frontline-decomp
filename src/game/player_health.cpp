@@ -97,12 +97,8 @@ struct ScriptDataView {
     int m_health;
 };
 
-class BSGO_Basic {
-    unsigned char unknown00[12];
-public:
-    virtual void Destroy();
-    virtual ScriptDataView* GetScriptData();
-};
+#include "game/BSGO_Basic.h"
+
 
 /* inferred: the pickup's properties (maximum health at +112) */
 struct PickupPropertiesView {
@@ -387,7 +383,7 @@ bool CPlayerObject::AddHealth(int crc, int amount, void* dump) {
     BSObject* script = GetScriptObject();
     if (script) {
         PickupPropertiesView* properties = script->m_owner->m_properties;
-        ScriptDataView* data = script->m_user->GetScriptData();
+        ScriptDataView* data = (ScriptDataView*)script->m_user->GetScriptData();
         if (properties && data) {
             int maximum;
             if (g_bInMultiplayerMode)

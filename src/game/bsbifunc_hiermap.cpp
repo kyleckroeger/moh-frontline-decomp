@@ -120,13 +120,8 @@ struct SharedDataView {
     int unknown60;
 };
 
-class BSGO_Basic {
-    unsigned char unknown00[12];
+#include "game/BSGO_Basic.h"
 
-public:
-    virtual void Destroy();
-    virtual SharedDataView* GetScriptData();
-};
 
 struct BSObjectView {
     unsigned char unknown00[8];
@@ -167,7 +162,7 @@ void BIFunc_HierObjectSetLookObject(int** stack, void* object) {
 }
 
 void BIFunc_SetAIObjectSharedDataPropVars(int** stack, void*) {
-    SharedDataView* data = g_pBSObject->user->GetScriptData();
+    SharedDataView* data = (SharedDataView*)g_pBSObject->user->GetScriptData();
     TriggerCoreView* core = g_pBSObject->trigger->core;
     data->unknown34 = core->unknown77;
     data->unknown38 = core->unknown78;

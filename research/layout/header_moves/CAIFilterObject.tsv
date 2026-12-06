@@ -1,42 +1,19 @@
 unit	source	status	detail
 AIFilter_caifilterobject_dtor	scratch/try/AIFilter_caifilterobject_dtor/src/AIFilter_caifilterobject_dtor.cpp	lost	Unexpected compiler function set
-AIFilter_collisiondist	scratch/try/AIFilter_collisiondist/src/AIFilter_collisiondist.cpp	kept	
-AIFilter_linechecks	scratch/try/AIFilter_linechecks/src/AIFilter_linechecks.cpp	kept	
 AIFilter_player	scratch/try/AIFilter_player/src/AIFilter_player.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIFilter_player.cpp # ----------------------------------- #     203: CPlayerDoodadView* doodad = m_gameObject;
-AIFilter_player_ctor	scratch/try/AIFilter_player_ctor/src/AIFilter_player_ctor.cpp	kept	
 AIFilter_player_update	scratch/try/AIFilter_player_update/src/AIFilter_player_update.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIFilter_player_update.cpp # ------------------------------------------ #     203: CPlayerDoodadView* game = m_gameObject;
 AIFilter_queries	scratch/try/AIFilter_queries/src/AIFilter_queries.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIFilter_queries.cpp # ------------------------------------ #     130: GetLookVectors(m_gameObject, direction, position);
-AIFilter_runaway	scratch/try/AIFilter_runaway/src/AIFilter_runaway.cpp	kept	
-AIFilter_soldier_ctor	scratch/try/AIFilter_soldier_ctor/src/AIFilter_soldier_ctor.cpp	kept	
 AIFilter_soldier_dtor	scratch/try/AIFilter_soldier_dtor/src/AIFilter_soldier_dtor.cpp	lost	Unexpected compiler dependencies
 AIFilter_soldier_movetarget	scratch/try/AIFilter_soldier_movetarget/src/AIFilter_soldier_movetarget.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIFilter_soldier_movetarget.cpp # ----------------------------------------------- #      74: AIFilterOwnerView* owner = m_owner;
 AIFilter_soldier_update	scratch/try/AIFilter_soldier_update/src/AIFilter_soldier_update.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIFilter_soldier_update.cpp # ------------------------------------------- #     179: FilterGameObjectView* game = m_gameObject;
-AIFilter_tank_ctor	scratch/try/AIFilter_tank_ctor/src/AIFilter_tank_ctor.cpp	kept	
 AIFilter_tank_dtor	scratch/try/AIFilter_tank_dtor/src/AIFilter_tank_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIFilter_tank_dtor.cpp # -------------------------------------- #     251: CTankDoodadView* doodad = m_gameObject;
 AIFilter_tank_update	scratch/try/AIFilter_tank_update/src/AIFilter_tank_update.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIFilter_tank_update.cpp # ---------------------------------------- #     235: CTankDoodadView* game = m_gameObject;
-AIFilter_visit	scratch/try/AIFilter_visit/src/AIFilter_visit.cpp	kept	
-AIObject_globallist	scratch/try/AIObject_globallist/src/AIObject_globallist.cpp	kept	
-AIObject_mmgpoint	scratch/try/AIObject_mmgpoint/src/AIObject_mmgpoint.cpp	kept	
-AIObject_spline	scratch/try/AIObject_spline/src/AIObject_spline.cpp	kept	
-AIObject_threat	scratch/try/AIObject_threat/src/AIObject_threat.cpp	lost	Unexpected compiler function set
-AIObject_visionseek	scratch/try/AIObject_visionseek/src/AIObject_visionseek.cpp	lost	Stripped object is not one compiler object: @1459
 AIPlayerDoodad	scratch/try/AIPlayerDoodad/src/AIPlayerDoodad.cpp	lost	Compiled source bytes differ: AIPlayerDoodad .text
 AISoldierDoodad	scratch/try/AISoldierDoodad/src/AISoldierDoodad.cpp	lost	Compiled source bytes differ: AISoldierDoodad .text
-AISplinePath_astar	scratch/try/AISplinePath_astar/src/AISplinePath_astar.cpp	kept	
-AISplinePath_finalpoint	scratch/try/AISplinePath_finalpoint/src/AISplinePath_finalpoint.cpp	kept	
-AISplinePath_prepare	scratch/try/AISplinePath_prepare/src/AISplinePath_prepare.cpp	kept	
 AITankDoodad	scratch/try/AITankDoodad/src/AITankDoodad.cpp	lost	Compiled source bytes differ: AITankDoodad .text
-ObstacleAvoidance	scratch/try/ObstacleAvoidance/src/ObstacleAvoidance.cpp	kept	
-anim_callback_init	scratch/try/anim_callback_init/src/anim_callback_init.cpp	kept	
-bsbifunc_ai	scratch/try/bsbifunc_ai/src/bsbifunc_ai.cpp	kept	
 bsbifunc_choosetarget	scratch/try/bsbifunc_choosetarget/src/bsbifunc_choosetarget.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_choosetarget.cpp # ----------------------------------------- #     135: value.i = ((ISceneNode*)object)->GetAIDoodad()->filter->ChooseTarget(time);
 bsbifunc_corpse	scratch/try/bsbifunc_corpse/src/bsbifunc_corpse.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_corpse.cpp # ----------------------------------- #     207: filter->SetTargetMode(0);
-bsbifunc_distance	scratch/try/bsbifunc_distance/src/bsbifunc_distance.cpp	kept	
-bsbifunc_getobjinfo	scratch/try/bsbifunc_getobjinfo/src/bsbifunc_getobjinfo.cpp	kept	
-bsbifunc_makenoise	scratch/try/bsbifunc_makenoise/src/bsbifunc_makenoise.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_makenoise.cpp # -------------------------------------- #     194: if (filter && filter->m_object)
-bsbifunc_makenoise_bi	scratch/try/bsbifunc_makenoise_bi/src/bsbifunc_makenoise_bi.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_makenoise_bi.cpp # ----------------------------------------- #     228: if (filter && filter->m_object)
+bsbifunc_makenoise	scratch/try/bsbifunc_makenoise/src/bsbifunc_makenoise.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_makenoise.cpp # -------------------------------------- #     189: if (filter && filter->m_object)
+bsbifunc_makenoise_bi	scratch/try/bsbifunc_makenoise_bi/src/bsbifunc_makenoise_bi.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_makenoise_bi.cpp # ----------------------------------------- #     222: if (filter && filter->m_object)
 bsbifunc_mmg	scratch/try/bsbifunc_mmg/src/bsbifunc_mmg.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_mmg.cpp # -------------------------------- #      76: point = ((ISceneNode*)object)->GetAIDoodad()->filter->ChooseMMGPoint();
-bsbifunc_movewalk	scratch/try/bsbifunc_movewalk/src/bsbifunc_movewalk.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_movewalk.cpp # ------------------------------------- #     291: filter->object->SetupArbitraryPointUpdate(type, (BS_STRUCT_Vector_struct*)&data->x, speed);
-bsbifunc_mpplayer	scratch/try/bsbifunc_mpplayer/src/bsbifunc_mpplayer.cpp	kept	
-bsbifunc_obstacle	scratch/try/bsbifunc_obstacle/src/bsbifunc_obstacle.cpp	kept	
-bsbifunc_targetsearch	scratch/try/bsbifunc_targetsearch/src/bsbifunc_targetsearch.cpp	kept	
+bsbifunc_movewalk	scratch/try/bsbifunc_movewalk/src/bsbifunc_movewalk.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_movewalk.cpp # ------------------------------------- #     285: filter->object->SetupArbitraryPointUpdate(type, (BS_STRUCT_Vector_struct*)&data->x, speed);

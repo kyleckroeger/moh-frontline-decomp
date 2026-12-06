@@ -89,7 +89,9 @@
     "GetForward__10ISceneNodeCFR8CVector3": "0x8001af2c",
     "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00",
     "GetRightward__10ISceneNodeCFR8CVector3": "0x8001af14",
-    "GetScriptObject__10ISceneNodeCFv": "0x8001af78"
+    "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
+    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8",
+    "GetScriptData__10BSGO_BasicFv": "0x800206bc"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -165,6 +167,8 @@
     "GetForward__10ISceneNodeCFR8CVector3",
     "GetPosition__10ISceneNodeCFR8CVector3",
     "GetRightward__10ISceneNodeCFR8CVector3",
+    "GetSceneNode__10BSGO_BasicFv",
+    "GetScriptData__10BSGO_BasicFv",
     "GetScriptObject__10ISceneNodeCFv"
   ]
 }

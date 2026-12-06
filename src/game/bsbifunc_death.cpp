@@ -54,13 +54,8 @@ struct DisguiseView {
     int active;
 };
 
-class BSGO_Basic {
-    unsigned char unknown00[12];
+#include "game/BSGO_Basic.h"
 
-public:
-    virtual void Destroy();
-    virtual DisguiseView* GetScriptData();
-};
 
 struct BSObject {
     unsigned char unknown00[12];
@@ -148,7 +143,7 @@ inline bool HasArmedWeapon(CPlayerObject* player) {
 void BIFunc_IsPlayerDisguised(int** stack, void*) {
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
-    DisguiseView* disguise = g_scene.GetPlayer(0)->GetScriptObject()->user->GetScriptData();
+    DisguiseView* disguise = (DisguiseView*)g_scene.GetPlayer(0)->GetScriptObject()->user->GetScriptData();
     bool disguised = false;
     if (disguise->disguised && disguise->active && !HasArmedWeapon(g_scene.GetPlayer(0)))
         disguised = true;
