@@ -33,11 +33,8 @@ struct BSObject {
     BSObjectUserView* user;
 };
 
-class CWeapon {
-public:
-    unsigned char unknown000[716];
-    void* m_emitter;
-};
+#include "game/CWeapon.h"
+
 
 struct SoldierEmitterNameView {
     char name[24];
@@ -162,7 +159,7 @@ void CSoldierObject::FadeOut(float duration) {
 }
 
 void CSoldierObject::SetBulletEmitter(CStaticObject* object, char* name) {
-    if (!m_weapons[m_currentWeapon]->m_emitter) {
+    if (!m_weapons[m_currentWeapon]->m_muzzleFlash) {
         m_emitterValid = false;
         return;
     }

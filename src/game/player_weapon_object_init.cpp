@@ -37,7 +37,7 @@
 // offsets (the matrices as in anim_obj_ctor.cpp). The camera, player, weapon
 // and attach-point views are inferred (members at their offsets). Vectors are
 // copied as double pairs. The rest of the file is in other units.
-enum EWeaponTypes {};
+#include "game/CWeapon.h"
 
 
 
@@ -89,25 +89,12 @@ public:
 };
 
 /* inferred: the weapon properties' value at +18 */
-struct WeaponPropertiesView {
+struct WeaponProperties_struct {
     unsigned char unknown00[18];
     short m_value12;
 };
 
-class CWeapon {
-public:
-    void Update(float, bool);
-    unsigned char GetMuzzleFlashStatus();
 
-    unsigned char unknown000[640];
-    WeaponPropertiesView* m_properties;
-    short m_reserve;
-    unsigned char unknown286[18];
-    int m_type;
-    unsigned char unknown29c[4];
-    CVector3 m_forward;
-    CVector3 m_position;
-};
 
 extern "C" int stricmp(const char*, const char*);
 
@@ -321,8 +308,8 @@ void CPlayerWeaponObject::UpdateWeaponTransforms() {
     CVector3 position;
     camera->GetForward(forward);
     camera->GetPosition(position);
-    m_weapon->m_position = position;
-    m_weapon->m_forward = forward;
+    m_weapon->m_weaponPosition = position;
+    m_weapon->m_direction = forward;
     switch (m_weapon->m_type) {
     case 5:
     case 6:

@@ -30,18 +30,13 @@ struct BSObject;
 #include "game/ISceneNode.h"
 
 
-struct WeaponPropertiesView {
+struct WeaponProperties_struct {
     unsigned char unknown0[6];
     short refireRate;
 };
 
-class CWeapon {
-public:
-    unsigned char unknown000[640];
-    WeaponPropertiesView* m_properties;
-    unsigned char unknown284[20];
-    int m_type;
-};
+#include "game/CWeapon.h"
+
 
 class UserInterface {
 public:

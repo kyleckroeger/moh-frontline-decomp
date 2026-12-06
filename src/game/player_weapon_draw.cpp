@@ -74,16 +74,8 @@ public:
 #include "game/CPlayerObject.h"
 
 
-class CWeapon {
-public:
-    unsigned char GetMuzzleFlashStatus();
+#include "game/CWeapon.h"
 
-    unsigned char unknown000[644];
-    short m_reserve;
-    unsigned char unknown286[58];
-    unsigned char m_loaded : 1;
-    unsigned char m_flags2c0 : 7;
-};
 
 #include "game/CScreen.h"
 
@@ -252,10 +244,10 @@ void CPlayerWeaponObject::Draw(CDrawContext& context) {
         else
             mode = m_mode;
         if (mode == 3) {
-            if (!m_weapon->m_loaded || (unsigned int)m_weapon->m_reserve == 0)
+            if (!m_weapon->reloading || (unsigned int)m_weapon->m_reserve == 0)
                 draw = false;
         } else if (m_unknown30e8) {
-            if (!m_weapon->m_loaded || (unsigned int)m_weapon->m_reserve == 0)
+            if (!m_weapon->reloading || (unsigned int)m_weapon->m_reserve == 0)
                 draw = false;
         }
     }

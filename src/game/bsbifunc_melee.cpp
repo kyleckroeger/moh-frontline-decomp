@@ -46,11 +46,8 @@ struct BSObjectView {
     BSObjectUserView* user;
 };
 
-class CWeapon {
-public:
-    unsigned char unknown000[664];
-    int m_type;
-};
+#include "game/CWeapon.h"
+
 
 #include "game/CPlayerObject.h"
 

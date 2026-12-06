@@ -52,13 +52,15 @@ PROVIDES = {
     "CStaticObject": {"types": ["IMovingSceneNode", "ISceneNode", "IDestructible", "ISubject", "IObserver",
                                 "CQuaternion", "CLightVolumeManager", "CAISplinePathTraversal",
                                 "CVector3XYZW", "CVector3Data", "CVector3Pair"], "enums": ["EClsnId", "EBSEventEnum"]},
+    # CWeapon.h has the weapon enums (EWeaponTypes guarded, shared with CPlayerObject.h)
+    "CWeapon": {"enums": ["EWeaponTypes", "EWeaponShootType"]},
     "CScreen": {"types": ["CColor", "CRect", "GXRenderModeObj", "_GXRenderModeObj", "CScreenFieldMode",
                           "CVector3XYZW", "CVector3Data", "CVector3Pair"],
                 "enums": ["EScreenWidth", "EFrameFormat", "EDepthFormat"]},
 }
 
 
-EARLY_INCLUDE = {"CStaticObject": True, "CScreen": True, "CPlayerObject": True, "CAIFilterObject": True, "CFont": True, "CSprite": True}
+EARLY_INCLUDE = {"CWeapon": True, "CStaticObject": True, "CScreen": True, "CPlayerObject": True, "CAIFilterObject": True, "CFont": True, "CSprite": True}
 
 
 # Spellings of the class's fields that only some views have, rewritten to the header's.
@@ -725,7 +727,59 @@ def _cstaticobject_view(out, view, path=None):
 
 
 VIEW_REWRITES["CStaticObject"] = _cstaticobject_view
-VIEW_PATH = {"CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
+
+# CWeapon (2026-12-06, hB): CStaticObject's names below +0x280, weapon.cpp's from +0x280.
+OFFSET_NAMES["CWeapon"] = {**OFFSET_NAMES["CStaticObject"], **{
+    0x280: "m_properties", 0x284: "m_reserve", 0x286: "m_loaded", 0x288: "m_fireTimer", 0x28c: "m_reloadState",
+    0x290: "m_shootValue", 0x294: "m_clsnId", 0x298: "m_type", 0x29c: "m_cookTime", 0x2a0: "m_direction",
+    0x2b0: "m_weaponPosition", 0x2c4: "m_flashTime", 0x2c8: "m_flashDuration", 0x2cc: "m_muzzleFlash",
+    0x2d0: "m_weaponSpeedScale", 0x2d4: "m_owner", 0x2d8: "m_scriptObject", 0x2f0: "m_unknown2f0",
+    0x2f4: "m_unknown2f4", 0x2f8: "m_unknown2f8"}}
+OFFSET_BITS["CWeapon"] = {**OFFSET_BITS["CStaticObject"], **{(0x2c0, i): n for i, n in enumerate(
+    ["reloading", "fired", "falling", "infiniteAmmo", "flashShown", "muzzleFlash"])}}
+# the header's pointer members by offset: a view typing one as its own type is renamed or cast (Q5)
+CWEAPON_PTRS = {0x280: "WeaponProperties_struct", 0x2cc: "void", 0x2d4: "ISceneNode"}
+
+
+def _cweapon_view(out, view, path=None):
+    lint = None
+    if path:
+        for v in (_VIEWS or {}).get(path, []) if _lint_view(path, "CWeapon") is not None else []:
+            if v["name"] == "CWeapon" and v["members"]:
+                lint = v
+        out = _offset_names(out, view, "CWeapon", path)
+    if not re.search(r"^\s*(class|struct)\s+CWeapon\s*:", view, re.M):
+        out = _virtual_names(out, view, "CWeapon")
+    for m in (lint or {}).get("members", []):
+        name, off, typ = OFFSET_NAMES["CWeapon"].get(m[1]), m[1], m[5] or ""
+        want = CWEAPON_PTRS.get(off)
+        if m[2] is not None or not want or not typ.endswith("*"):
+            continue
+        t = typ.rstrip("*").strip()
+        if t == want or t in ("void", "char", "int"):
+            continue
+        if want != "void" and re.search(r"^\s*(?:class|struct)\s+" + t + r"\b[^;]*\{", out, re.M) \
+                and not re.search(r"^\s*(?:class|struct)\s+" + want + r"\b[^;{]*\{", out, re.M):
+            out = re.sub(r"\b" + t + r"\b", want, out)
+            seen = set()
+            def once(k):
+                if k[2] != want:
+                    return k[0]
+                if k[2] in seen:
+                    return ""
+                seen.add(k[2])
+                return k[0]
+            out = re.sub(r"^(struct|class)\s+(\w+)\s*;[ \t]*\n", once, out, flags=re.M)
+        else:
+            span = type_span(out, "CWeapon")
+            rest = out[:span[0]] + out[span[1]:] if span else out
+            out = _pointer_casts(rest, name, t, want) if not span else \
+                out[:span[0]] + out[span[0]:span[1]] + _pointer_casts(out[span[1]:], name, t, want)
+    return out
+
+
+VIEW_REWRITES["CWeapon"] = _cweapon_view
+VIEW_PATH = {"CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
 
 
 def moved(text, cls, path=None):

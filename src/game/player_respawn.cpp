@@ -102,7 +102,7 @@ struct BSObjectView {
 
 struct MPPlayerData;
 
-enum EWeaponTypes {};
+#include "game/CWeapon.h"
 
 class CShellMenu {
 public:
@@ -210,13 +210,7 @@ public:
 
 extern CAnimObjectFactory g_AnimObjFactory;
 
-class CWeapon {
-public:
-    void SetInfiniteAmo(bool);
 
-    unsigned char unknown000[720];
-    float m_value2d0;
-};
 
 class CWeaponFactory {
 public:
@@ -659,7 +653,7 @@ void CPlayerObject::Init() {
     if (TLT_RESOURCE_DATA(LevelResourceData, player)->m_startCrouched)
         StartPlayerCrouched();
     if (TLT_RESOURCE_DATA(LevelResourceData, player)->m_value1dc > 0.0f && m_weapon5dc)
-        m_weapon5dc->m_value2d0 = TLT_RESOURCE_DATA(LevelResourceData, player)->m_value1dc;
+        m_weapon5dc->m_weaponSpeedScale = TLT_RESOURCE_DATA(LevelResourceData, player)->m_value1dc;
     m_flag395_04 = 0;
     m_value754 = 0.0f;
     m_flag397_40 = 0;

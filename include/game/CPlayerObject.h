@@ -34,7 +34,10 @@ class CSprite;
 class CWeapon;
 struct MPPlayerData;
 struct BS_STRUCT_HitByBulletInfo_struct;
+#ifndef GAME_EWEAPONTYPES
+#define GAME_EWEAPONTYPES
 enum EWeaponTypes {};
+#endif
 
 class CPlayerObject : public IMovingSceneNode {
 public:

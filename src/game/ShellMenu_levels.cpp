@@ -13,13 +13,9 @@
 // names not original; 6 missions of 4 levels, 45 ammo slots and 256-byte
 // multiplayer records are sizes implied by the strides), as are the result
 // types and the GetTeam accessor.
-enum EWeaponTypes {};
+#include "game/CWeapon.h"
 
-class CWeapon {
-public:
-    unsigned char unknown000[664];
-    int m_type;
-};
+
 
 class CPlayerObject {
 public:

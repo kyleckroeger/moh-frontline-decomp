@@ -895,3 +895,28 @@ try_header.py `_q5_fix` (in attempt()): while the moved source stops on "illegal
 becomes `(Y*)(EXPR)` and the unit is compiled again (up to 12 times); the verification decides as always.
 Conversions from int, arrays or into a header line are left alone.
 Worktree runs need scratch/game linked in (22 units list it as an include directory).
+
+## CWeapon (2026-12-06, agent hB, port-first item 1)
+
+`include/game/CWeapon.h` (on CStaticObject.h + BSGO_Dummy.h): __vt__7CWeapon is CStaticObject's 87 slots with the
+destructor, BeginUpdate, Draw, GetPosition, Init and AsWeaponObject overridden; GetPosition/Init/AsWeaponObject
+inline (weapon.cpp's weak copies), the rest out of line (weapon.cpp). Data from +0x280 as weapon.cpp names it,
+except two that hid CStaticObject's members: +0x2b0 `m_weaponPosition` (CStaticObject has m_position at +0x120)
+and +0x2d0 `m_weaponSpeedScale` (CStaticObject's m_speedScale is +0x80). `m_properties` is a
+`WeaponProperties_struct*` (Init's parameter type; files keep their own view of that struct). The script object at
++0x2d8 is a BSGO_Dummy; 0x2fc bytes.
+`include/game/BSGO_Dummy.h` (new, on BSGO_Basic.h): GetSceneNode/GetProximityData overridden inline (objcreate's
+weak copies), `ISceneNode* m_sceneNode` (+0x10, CWeapon::Init points it at the weapon) and `unsigned char
+m_proximity[4]` (+0x14; Init zeroes four words from there, so the record may be longer: CWeapon keeps
+m_unknown2f0..2f8 after it).
+`EWeaponTypes` is defined under `GAME_EWEAPONTYPES` in CWeapon.h and CPlayerObject.h (units include both).
+
+try_header.py `_cweapon_view`: `_offset_names` with CStaticObject's names below +0x280 and CWeapon's above (incl.
+the +0x2c0 one-bit flags), `_virtual_names` for views without a base, and the header's pointer members
+(`CWEAPON_PTRS`: m_properties, m_muzzleFlash, m_owner): a view type the file defines takes the real name
+(WeaponPropertiesView -> WeaponProperties_struct, as `_result_types`), else reads are cast (Q5).
+Result (23 of the 41 units with their own view tried: those without their own CStaticObject/IMovingSceneNode/
+ISceneNode/CVector3/CMatrix/CSoldierObject-chain conflicts): 16 kept, 1 lost (relabelled by move_header), 6
+no_compile; **17 moved**: AIFilter_soldier_dtor, ShellMenu_levels, ShellMenu_stats, Soldier_object,
+Soldier_object_bone, UserInterface_bulletstats, bsbifunc_ammo, _death, _events, _givegrenade, _melee, _playerammo,
+player_respawn, player_weapon_donereload, player_weapon_draw, player_weapon_object_init, player_weapon_selectable.

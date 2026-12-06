@@ -36,16 +36,13 @@ struct BSObjectView {
     TriggerObject_struct* trigger;
 };
 
-struct WeaponPropertiesView {
+struct WeaponProperties_struct {
     unsigned char unknown00[14];
     short projectile;
 };
 
-class CWeapon {
-public:
-    unsigned char unknown000[640];
-    WeaponPropertiesView* m_properties;
-};
+#include "game/CWeapon.h"
+
 
 #include "game/CPlayerObject.h"
 

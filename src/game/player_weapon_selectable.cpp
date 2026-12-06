@@ -8,23 +8,13 @@ enum EDumpType {};
 
 void EnableDumpCollisionsByType(EDumpType, int, bool);
 
-struct WeaponPropertiesView {
+struct WeaponProperties_struct {
     unsigned char unknown00[18];
     short maxReserve;
 };
 
-class CWeapon {
-public:
-    void AddAmo(short);
-    void DoneReloading();
+#include "game/CWeapon.h"
 
-    unsigned char unknown000[640];
-    WeaponPropertiesView* m_properties;
-    short m_reserve;
-    short m_loaded;
-    unsigned char unknown288[16];
-    int m_type;
-};
 
 #include "game/CPlayerObject.h"
 

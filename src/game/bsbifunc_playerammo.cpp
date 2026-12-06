@@ -180,10 +180,8 @@ class CVector3;
 #include "game/ISceneNode.h"
 
 
-class CWeapon {
-public:
-    void AddAmo(short);
-};
+#include "game/CWeapon.h"
+
 /* inferred: weapon at +0x30e4, state at +0x31b0, reloaded flag in +0x31d2 */
 class CPlayerWeaponObject {
 public:

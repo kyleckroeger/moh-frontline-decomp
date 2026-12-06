@@ -25,13 +25,8 @@ public:
     virtual ~CAIObject();
 };
 
-class CWeapon {
-public:
-    float GetBulletSpeed() const;
+#include "game/CWeapon.h"
 
-    unsigned char unknown000[664];
-    unsigned int m_weaponId;
-};
 
 /* Inferred: the soldier's script properties (members by offset). */
 struct SoldierPropsView {
@@ -176,7 +171,7 @@ void CAIFilterSoldierObject::UpdateManualUpdateVars() {
     if (!weapon) {
         type = 9;
     } else {
-        switch (weapon->m_weaponId) {
+        switch (weapon->m_type) {
         case 0:
         case 1:
         case 2:

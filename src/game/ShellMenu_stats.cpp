@@ -17,11 +17,8 @@ enum EShotLocations {};
 
 extern "C" void* memset(void*, int, unsigned long);
 
-class CWeapon {
-public:
-    unsigned char unknown000[664];
-    int m_type;
-};
+#include "game/CWeapon.h"
+
 
 #include "game/CPlayerObject.h"
 

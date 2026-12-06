@@ -28,20 +28,15 @@ struct AIDoodadView;
 
 
 
-struct WeaponPropertiesView {
+struct WeaponProperties_struct {
     unsigned char unknown00[4];
     short maxAmmo;
     unsigned char unknown06[12];
     short info;
 };
 
-class CWeapon {
-public:
-    unsigned char unknown000[640];
-    WeaponPropertiesView* m_properties;
-    short m_reserveAmmo;
-    short m_clipAmmo;
-};
+#include "game/CWeapon.h"
+
 
 class CPlayerWeaponObject {
 public:
@@ -90,11 +85,11 @@ void BIFunc_GetPlayerAmmo(int** stack, void* object) {
         else if (request & 0x400)
             value = weapon->IsSelectable() != 0;
         else if (request & 0x800)
-            value = weapon->m_weapon->m_clipAmmo;
+            value = weapon->m_weapon->m_loaded;
         else if (request & 0x1000)
-            value = weapon->m_weapon->m_clipAmmo == weapon->m_weapon->m_properties->maxAmmo;
+            value = weapon->m_weapon->m_loaded == weapon->m_weapon->m_properties->maxAmmo;
         else
-            value = weapon->m_weapon->m_reserveAmmo + weapon->m_weapon->m_clipAmmo;
+            value = weapon->m_weapon->m_reserve + weapon->m_weapon->m_loaded;
     } else {
         value = -1;
     }
