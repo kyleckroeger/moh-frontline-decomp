@@ -10,6 +10,8 @@
 // origin, two neighbouring edge weights (split by the ratio) outside the unit
 // square, else barycentric weights in the quarter triangle (x, y) falls in.
 // The callbacks themselves and the rest of the file are not part of this unit.
+#include "game/AnimFile.h"
+
 inline void ChangeEndian(short& value) {
 #ifndef GAME_LITTLE_ENDIAN
     unsigned char bytes[2];
@@ -68,11 +70,6 @@ struct AnimStateSelView {
 
 extern AnimStateSelView _AnimObj_StateSelFuncArray[];
 
-struct AnimFilePluginData_t {
-    unsigned short version;
-    unsigned short length;
-    float words[9];
-};
 
 struct AimPluginView {
     unsigned short version;

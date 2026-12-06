@@ -3054,3 +3054,4 @@ Caveats told to the user: 100% may be unreachable (declined forms, unreproducibl
 - 2026-12-06 [port hB3] CAIFilterSoldierObject.h (9 units moved), CSoldierObject::SwitchWeapon inline (decision k; givegrenade, setobjinfo onto CSoldierObject.h), player_health onto CWeapon.h/CPlayerWeaponObject.h; image identical
 - 2026-12-06 [port hA6] shared headers (decision (n)): bsbifunc_death, explosion_dtor, player_bullet, player_weapon_object_init, bsbifunc_level onto CPlayerObject.h (ISceneNode* upcasts where the original emitted ISceneNode's weak copy). Image identical.
 - 2026-12-06 [port hA6] shared headers: CPlayerObject m_collisions as dwi::fast_vec<CClsnInfo>; DwiContainers list::insert, link_range by value (pumhandler onto DwiContainers.h); player_constrain, player_health onto CPlayerObject.h. Image identical.
+2026-12-06 [port dB4] AnimFile.h: .emt records on one shared header (animemot x3 views, animdb, mainloop, anim_callback); image identical

@@ -8,7 +8,7 @@
 // ARAM transfer callbacks; the state/animation queries; and relocating a
 // loaded file (byte-swapping it and turning its offsets into pointers, with a
 // warning for a file from another eMotion version). Globals, functions and
-// AnimFileFormat_t are named by the symbols; the record layouts are inferred
+// AnimFileFormat_t are named by the symbols; the file's records (game/AnimFile.h) are inferred
 // from the code. Notes on the forms: a blob's size is 'length + 4' computed
 // from a short local at each use; list entries are copied by small inlines
 // (the transition one takes the source first); the upload length is
@@ -20,6 +20,7 @@
 #define GAME_SDK_NO_LIBC
 #include "game/GameAddr.h"
 #include "game/GamePtr32.h"
+#include "game/AnimFile.h"
 #include <dolphin/os.h>
 #include <dolphin/ar.h>
 #include <dolphin/arq.h>
@@ -52,92 +53,6 @@ extern unsigned int g_num_allocations;
 extern char* g_anim_copy_memory;
 extern unsigned int g_anim_copy_memory_sz;
 extern unsigned int g_anim_copy_memory_cur;
-
-// Inferred views.
-struct AnimFilePluginData_t;
-struct AnimEmotAnimation_t {
-    unsigned char header[4];
-    GAME_PTR32(unsigned char) data;
-    unsigned short frames[1];
-};
-
-struct AnimEmotAnimList_t {
-    unsigned int count;
-    GAME_PTR32(AnimEmotAnimation_t) items[1];
-};
-
-struct AnimBlob_t {
-    unsigned short type;
-    unsigned short length;
-};
-struct AnimStateAnim_t {
-    unsigned short state;
-    GAME_PTR32(AnimBlob_t) blob;
-};
-struct AnimStateAnimList_t {
-    unsigned int count;
-    AnimStateAnim_t entries[1];
-};
-struct AnimTransition_t {
-    unsigned short values[5];
-    GAME_PTR32(AnimBlob_t) blob;
-};
-struct AnimTransList_t {
-    unsigned int count;
-    AnimTransition_t entries[1];
-};
-struct AnimEmotStateDef_t {
-    unsigned short id;
-    unsigned short flags;
-    int callback;
-    GAME_PTR32(AnimStateAnimList_t) anims;  // +8 (AnimFileGetStateAnimList)
-    GAME_PTR32(AnimBlob_t) blob;            // +12: the state's plug-in data
-    GAME_PTR32(AnimTransList_t) transitions;  // +16 (AnimFileGetStateTransList)
-};
-
-struct AnimEmotStateList_t {
-    int count;
-    AnimEmotStateDef_t states[1];
-};
-
-struct AnimFileFormat_t {
-    int field00;
-    int field04;
-    unsigned short field08;
-    unsigned short field0A;
-    unsigned short numFrames;
-    unsigned short field0E;
-    GAME_PTR32(AnimEmotStateList_t) states;
-    GAME_PTR32(AnimEmotAnimList_t) animations;
-    GAME_PTR32(unsigned int) frames;
-};
-
-struct AnimCompEntry_t {
-    short a;
-    short b;
-    short c;
-};
-
-struct AnimCompTable_t {
-    unsigned short count;
-    AnimCompEntry_t entries[1];
-};
-
-struct AnimCompPair_t {
-    unsigned char a;
-    unsigned char b;
-};
-
-struct AnimCompPairTable_t {
-    unsigned short count;
-    AnimCompPair_t entries[1];
-};
-
-struct AnimCompressedData_t {
-    int magic;
-    GAME_PTR32(AnimCompTable_t) table;
-    GAME_PTR32(AnimCompPairTable_t) pairs;
-};
 
 AnimEmotStateList_t* CopyStateList(AnimFileFormat_t*);
 AnimEmotAnimList_t* CopyAnimList(AnimFileFormat_t*);
@@ -183,10 +98,10 @@ AnimFileFormat_t* CopyAnimFileFormatStructureToDynMem(AnimFileFormat_t* file) {
     g_anim_copy_memory = (char*)DWI_alloc("Animation meta-data", g_anim_copy_memory_sz, 1024);
     g_anim_copy_memory_cur = 0;
     AnimFileFormat_t* copy = (AnimFileFormat_t*)AnimCopyAlloc(sizeof(AnimFileFormat_t));
-    copy->field00 = file->field00;
-    copy->field04 = file->field04;
-    copy->field08 = file->field08;
-    copy->field0A = file->field0A;
+    copy->magic = file->magic;
+    copy->version = file->version;
+    copy->objecttype = file->objecttype;
+    copy->filenum = file->filenum;
     copy->numFrames = file->numFrames;
     copy->states = CopyStateList(file);
     copy->animations = CopyAnimList(file);
@@ -219,7 +134,7 @@ AnimEmotAnimation_t* CopyEmotAnimation(AnimEmotAnimation_t* anim, AnimFileFormat
         count = bytes / 2;
     } else {
         AnimEmotAnimList_t* list = file->animations;
-        if (index < list->count - 1)
+        if (index < list->count - 1U)
             bytes = GAME_ADDR32(list->items[index + 1]) - GAME_ADDR32(list->items[index]);
         else
             bytes = GAME_ADDR32(list) - GAME_ADDR32(list->items[index]);
@@ -278,10 +193,20 @@ AnimEmotStateList_t* CopyStateList(AnimFileFormat_t* file) {
 }
 
 extern "C" void* memcpy(void*, const void*, unsigned long);
-inline AnimBlob_t* CopyBlob(AnimBlob_t* from) {
+// A plug-in record or a transition's data: the head and length bytes after it.
+inline AnimFilePluginData_t* CopyBlob(AnimFilePluginData_t* from) {
     if (from) {
         unsigned short len = from->length;
-        AnimBlob_t* p = (AnimBlob_t*)AnimCopyAlloc(len + 4);
+        AnimFilePluginData_t* p = (AnimFilePluginData_t*)AnimCopyAlloc(len + 4);
+        memcpy(p, from, len + 4);
+        return p;
+    }
+    return 0;
+}
+inline AnimTransBlob_t* CopyBlob(AnimTransBlob_t* from) {
+    if (from) {
+        unsigned short len = from->length;
+        AnimTransBlob_t* p = (AnimTransBlob_t*)AnimCopyAlloc(len + 4);
         memcpy(p, from, len + 4);
         return p;
     }
@@ -289,8 +214,8 @@ inline AnimBlob_t* CopyBlob(AnimBlob_t* from) {
 }
 
 inline void CopyStateAnim(AnimStateAnim_t* to, AnimStateAnim_t* from) {
-    to->state = from->state;
-    to->blob = CopyBlob(from->blob);
+    to->id = from->id;
+    to->data = CopyBlob(from->data);
 }
 inline AnimStateAnimList_t* CopyStateAnimList(AnimStateAnimList_t* from) {
     AnimStateAnimList_t* to = (AnimStateAnimList_t*)AnimCopyAlloc((from->count - 1) * sizeof(AnimStateAnim_t) + sizeof(AnimStateAnimList_t));
@@ -321,17 +246,12 @@ void CopyStateDef(AnimEmotStateDef_t* dst, AnimEmotStateDef_t* src) {
     dst->flags = src->flags;
     dst->callback = src->callback;
     dst->anims = CopyStateAnimList(src->anims);
-    dst->blob = CopyBlob(src->blob);
+    dst->info = CopyBlob(src->info);
     dst->transitions = CopyTransList(src->transitions);
 }
 
 
 void DMAFromARAMCallback(unsigned long);
-
-struct FrameFile_t {
-    unsigned char field00[24];
-    GAME_PTR32(unsigned long) frames;
-};
 
 unsigned char g_frame_cache[0xc800] __attribute__((aligned(32))); // ARAM DMA target: must be 32-byte aligned
 extern int g_frame_cache_used;
@@ -361,7 +281,7 @@ static inline unsigned char* DMAFrame(unsigned long src, int length) {
     return cache;
 }
 
-extern "C" unsigned char* AnimFileGetFrame(FrameFile_t* file, int frame) {
+extern "C" unsigned char* AnimFileGetFrame(AnimFileFormat_t* file, int frame) {
     unsigned long start = file->frames[frame];
     return DMAFrame(start, file->frames[frame + 1] - start);
 }
@@ -411,48 +331,14 @@ void DMAFromARAMCallback(unsigned long) {
     g_bDMAToMRAM = false;
 }
 
-struct AnimFileAnimItem_t {
-    unsigned short id;
-    unsigned short pad;
-    int data;
-};
-
-struct AnimFileAnimList_t {
-    unsigned int count;
-    AnimFileAnimItem_t items[1];
-};
-
-struct AnimFileState_t {
-    unsigned short id;
-    unsigned short pad;
-    int callbackid;
-    GAME_PTR32(AnimFileAnimList_t) anims;
-    GAME_PTR32(AnimFilePluginData_t) info;
-    GAME_PTR32(AnimTransList_t) transitions;
-};
-
-struct AnimFileStateTable_t {
-    unsigned int count;
-    AnimFileState_t states[1];
-};
-
-struct AnimFileView_t {
-    unsigned char field00[8];
-    unsigned short objecttype;
-    unsigned short filenum;
-    unsigned char field0c[4];
-    GAME_PTR32(AnimFileStateTable_t) states;
-    GAME_PTR32(GAME_PTR32(AnimEmotAnimation_t)) animations;
-};
-
 struct AnimFileTransEntry_t {
-    AnimFileView_t* file;
+    AnimFileFormat_t* file;
     unsigned short filenum;
     unsigned short pad;
-    void* transitions;
+    AnimTransList_t* transitions;
 };
 
-struct AnimFileTransList_t {
+struct AnimTranTransListArray_t {
     unsigned short count;
     unsigned short max;
     unsigned char field04[4];
@@ -460,10 +346,10 @@ struct AnimFileTransList_t {
 };
 
 struct AnimFileAnimEntry_t {
-    AnimFileView_t* file;
+    AnimFileFormat_t* file;
     unsigned short id;
     unsigned short pad;
-    int data;
+    AnimFilePluginData_t* data;
 };
 
 struct AnimFileStateAnimList_t {
@@ -474,7 +360,7 @@ struct AnimFileStateAnimList_t {
 
 extern "C" {
 
-void* AnimFileGetStateInfo(AnimFileView_t* file, unsigned int id) {
+void* AnimFileGetStateInfo(AnimFileFormat_t* file, unsigned long id) {
     for (unsigned int i = 0; i < file->states->count; i++) {
         if (file->states->states[i].id == id)
             return file->states->states[i].info;
@@ -482,7 +368,7 @@ void* AnimFileGetStateInfo(AnimFileView_t* file, unsigned int id) {
     return 0;
 }
 
-void AnimFileGetStateTransList(AnimFileView_t* file, unsigned int id, AnimFileTransList_t* list) {
+void AnimFileGetStateTransList(AnimFileFormat_t* file, unsigned long id, AnimTranTransListArray_t* list) {
     if (list->count >= list->max)
         return;
     for (unsigned int i = 0; i < file->states->count; i++) {
@@ -501,7 +387,7 @@ void AnimFileGetStateTransList(AnimFileView_t* file, unsigned int id, AnimFileTr
     }
 }
 
-void AnimFileGetStateAnimList(AnimFileView_t* file, unsigned int id, AnimFileStateAnimList_t* list) {
+void AnimFileGetStateAnimList(AnimFileFormat_t* file, unsigned long id, AnimFileStateAnimList_t* list) {
     if (list->count >= list->max)
         return;
     for (unsigned int i = 0; i < file->states->count; i++) {
@@ -510,8 +396,8 @@ void AnimFileGetStateAnimList(AnimFileView_t* file, unsigned int id, AnimFileSta
                 if (list->count >= list->max)
                     return;
                 list->entries[list->count].file = file;
-                list->entries[list->count].id = file->states->states[i].anims->items[j].id;
-                list->entries[list->count].data = file->states->states[i].anims->items[j].data;
+                list->entries[list->count].id = file->states->states[i].anims->entries[j].id;
+                list->entries[list->count].data = file->states->states[i].anims->entries[j].data;
                 list->count++;
             }
             return;
@@ -519,23 +405,23 @@ void AnimFileGetStateAnimList(AnimFileView_t* file, unsigned int id, AnimFileSta
     }
 }
 
-int AnimFileGetStateCallbackID(AnimFileView_t* file, unsigned int id) {
+int AnimFileGetStateCallbackID(AnimFileFormat_t* file, unsigned long id) {
     for (unsigned int i = 0; i < file->states->count; i++) {
         if (file->states->states[i].id == id)
-            return file->states->states[i].callbackid;
+            return file->states->states[i].callback;
     }
     return -1;
 }
 
-void* AnimFileGetAnimation(AnimFileView_t* file, int index) {
-    return file->animations[index + 1];
+void* AnimFileGetAnimation(AnimFileFormat_t* file, int index) {
+    return file->animations->items[index];
 }
 
-unsigned short AnimFileGetFileNum(AnimFileView_t* file) {
+unsigned short AnimFileGetFileNum(AnimFileFormat_t* file) {
     return file->filenum;
 }
 
-unsigned short AnimFileGetObjectType(AnimFileView_t* file) {
+unsigned short AnimFileGetObjectType(AnimFileFormat_t* file) {
     return file->objecttype;
 }
 
@@ -574,14 +460,13 @@ inline void SwapShort(unsigned short& value) { ChangeEndian(value); }
 
 
 
-struct AnimFilePluginData_t;
 void EndianSwapAnimPlugIn(AnimFilePluginData_t&, int);
 
 inline void EndianSwap(AnimFileFormat_t& value) {
-    ChangeEndian(value.field00);
-    ChangeEndian(value.field04);
-    ChangeEndian(value.field08);
-    ChangeEndian(value.field0A);
+    ChangeEndian(value.magic);
+    ChangeEndian(value.version);
+    ChangeEndian(value.objecttype);
+    ChangeEndian(value.filenum);
     ChangeEndian(value.numFrames);
     ChangeEndian(value.field0E);
     ChangeEndian(*reinterpret_cast<int*>(&value.states));
@@ -589,74 +474,28 @@ inline void EndianSwap(AnimFileFormat_t& value) {
     ChangeEndian(*reinterpret_cast<int*>(&value.frames));
 }
 
-// Views of the file as loaded (offsets not yet relocated) used by
-// AnimFileRelocate.
-struct RelCompTable_t { unsigned short count; };
-struct RelCompPairTable_t { unsigned short count; };
-struct RelCompressedData_t {
-    int magic;
-    GAME_PTR32(RelCompTable_t) table;
-    GAME_PTR32(RelCompPairTable_t) pairs;
-};
-
-struct RelEmotAnimation_t {
-    unsigned char header[4];
-    GAME_PTR32(RelCompressedData_t) data;
-    unsigned short frames[1];
-};
-
-struct RelEmotAnimList_t {
-    long count;
-    GAME_PTR32(RelEmotAnimation_t) items[1];
-};
-
-struct RelStateAnim_t {
-    unsigned short id;
-    unsigned short pad;
-    GAME_PTR32(AnimFilePluginData_t) data;
-};
-
-struct RelStateAnimList_t {
-    int count;
-    RelStateAnim_t items[1];
-};
-
-struct RelTransBlob_t {
-    short a, b, c, d;
-    int e;
-    short f, g;
-};
-inline void EndianSwap(RelTransBlob_t& blob) {
-    ChangeEndian(*(unsigned short*)&blob.a);
-    ChangeEndian(*(unsigned short*)&blob.b);
-    ChangeEndian(*(unsigned short*)&blob.c);
-    ChangeEndian(*(unsigned short*)&blob.d);
-    ChangeEndian(*(unsigned int*)&blob.e);
-    ChangeEndian(*(unsigned short*)&blob.f);
-    ChangeEndian(*(unsigned short*)&blob.g);
+// AnimFileRelocate's swaps of the file's records (offsets not yet relocated).
+inline void EndianSwap(AnimTransBlob_t& blob) {
+    ChangeEndian(blob.version);
+    ChangeEndian(blob.length);
+    ChangeEndian(*(unsigned short*)&blob.data04);
+    ChangeEndian(*(unsigned short*)&blob.data06);
+    ChangeEndian(*(unsigned int*)&blob.data08);
+    ChangeEndian(*(unsigned short*)&blob.data0c);
+    ChangeEndian(*(unsigned short*)&blob.data0e);
 }
 
-struct RelTransition_t {
-    unsigned short values[5];
-    GAME_PTR32(RelTransBlob_t) blob;
-};
-
-struct RelTransList_t {
-    int count;
-    RelTransition_t items[1];
-};
-
-inline void EndianSwap(RelStateAnim_t& item) {
+inline void EndianSwap(AnimStateAnim_t& item) {
     ChangeEndian(item.id);
     ChangeEndian(item.pad);
     ChangeEndian(*(unsigned int*)&item.data);
 }
-inline void EndianSwap(RelStateAnimList_t& list) {
+inline void EndianSwap(AnimStateAnimList_t& list) {
     ChangeEndian(*(unsigned int*)&list.count);
     for (unsigned int i = 0; i < list.count; i++)
-        EndianSwap(list.items[i]);
+        EndianSwap(list.entries[i]);
 }
-inline void EndianSwap(RelTransition_t& item) {
+inline void EndianSwap(AnimTransition_t& item) {
     ChangeEndian(item.values[0]);
     ChangeEndian(item.values[1]);
     ChangeEndian(item.values[2]);
@@ -664,44 +503,19 @@ inline void EndianSwap(RelTransition_t& item) {
     ChangeEndian(item.values[4]);
     ChangeEndian(*(unsigned int*)&item.blob);
 }
-inline void EndianSwap(RelTransList_t& list) {
+inline void EndianSwap(AnimTransList_t& list) {
     ChangeEndian(*(unsigned int*)&list.count);
     for (unsigned int i = 0; i < list.count; i++)
-        EndianSwap(list.items[i]);
+        EndianSwap(list.entries[i]);
 }
-struct RelEmotStateDef_t {
-    unsigned short id;
-    unsigned short flags;
-    int callback;
-    GAME_PTR32(RelStateAnimList_t) anims;
-    GAME_PTR32(AnimFilePluginData_t) info;
-    GAME_PTR32(RelTransList_t) transitions;
-};
 
-struct RelEmotStateList_t {
-    long count;
-    RelEmotStateDef_t states[1];
-};
-
-struct RelFileFormat_t {
-    int magic;
-    int version;
-    unsigned short objecttype;
-    unsigned short filenum;
-    unsigned short numFrames;
-    unsigned short field0e;
-    GAME_PTR32(RelEmotStateList_t) states;
-    GAME_PTR32(RelEmotAnimList_t) animations;
-    GAME_PTR32(int) frames;
-};
-
-inline void EndianSwap(RelEmotAnimList_t& list) {
+inline void EndianSwap(AnimEmotAnimList_t& list) {
     ChangeEndian(*(unsigned int*)&list.count);
     for (unsigned int i = 0; i < list.count; i++)
         ChangeEndian(*(unsigned int*)&list.items[i]);
 }
 
-inline int AnimFrameCount(RelEmotAnimation_t* anim, RelFileFormat_t* file, long index) {
+inline int AnimFrameCount(AnimEmotAnimation_t* anim, AnimFileFormat_t* file, long index) {
     unsigned int bytes;
     int count;
     if (anim->data) {
@@ -718,7 +532,7 @@ inline int AnimFrameCount(RelEmotAnimation_t* anim, RelFileFormat_t* file, long 
     return count;
 }
 
-inline void SwapAnimFrames(RelEmotAnimation_t* anim, RelFileFormat_t* file, long index) {
+inline void SwapAnimFrames(AnimEmotAnimation_t* anim, AnimFileFormat_t* file, long index) {
     unsigned int bytes;
     int count;
     if (anim->data) {
@@ -736,19 +550,19 @@ inline void SwapAnimFrames(RelEmotAnimation_t* anim, RelFileFormat_t* file, long
         ChangeEndian(anim->frames[k]);
 }
 
-inline void RelocateCompressed(RelCompressedData_t* data, RelFileFormat_t* file) {
+inline void RelocateCompressed(AnimCompressedData_t* data, AnimFileFormat_t* file) {
     {
         ChangeEndian(*(unsigned int*)&data->table);
         ChangeEndian(*(unsigned int*)&data->pairs);
-        data->table = GAME_FROM_ADDR32(RelCompTable_t, GAME_ADDR32(data->table) + GAME_ADDR32(file));
-        data->pairs = GAME_FROM_ADDR32(RelCompPairTable_t, GAME_ADDR32(data->pairs) + GAME_ADDR32(file));
+        data->table = GAME_FROM_ADDR32(AnimCompTable_t, GAME_ADDR32(data->table) + GAME_ADDR32(file));
+        data->pairs = GAME_FROM_ADDR32(AnimCompPairTable_t, GAME_ADDR32(data->pairs) + GAME_ADDR32(file));
         ChangeEndian(data->pairs->count);
         ChangeEndian(data->table->count);
     }
 }
 
-extern "C" void AnimFileRelocate(RelFileFormat_t* file, const char* name) {
-    EndianSwap(*(AnimFileFormat_t*)file);
+extern "C" void AnimFileRelocate(AnimFileFormat_t* file, const char* name) {
+    EndianSwap(*file);
     if (file->magic != 'EMT\0') {
         const char* def = "no_name_specified";
         if (!name)
@@ -758,18 +572,18 @@ extern "C" void AnimFileRelocate(RelFileFormat_t* file, const char* name) {
         printf("The EMT file %s was exported with an different version of eMotion\n", name);
         printf("EMT version = %d, code version = %d", file->version, 1);
     }
-    file->states = GAME_FROM_ADDR32(RelEmotStateList_t, GAME_ADDR32(file->states) + GAME_ADDR32(file));
-    file->animations = GAME_FROM_ADDR32(RelEmotAnimList_t, GAME_ADDR32(file->animations) + GAME_ADDR32(file));
-    file->frames = GAME_FROM_ADDR32(int, GAME_ADDR32(file->frames) + GAME_ADDR32(file));
+    file->states = GAME_FROM_ADDR32(AnimEmotStateList_t, GAME_ADDR32(file->states) + GAME_ADDR32(file));
+    file->animations = GAME_FROM_ADDR32(AnimEmotAnimList_t, GAME_ADDR32(file->animations) + GAME_ADDR32(file));
+    file->frames = GAME_FROM_ADDR32(unsigned int, GAME_ADDR32(file->frames) + GAME_ADDR32(file));
     int i;
     for (i = 0; i < file->numFrames; i++) {
-        ChangeEndian(*(unsigned int*)&file->frames[i]);
+        ChangeEndian(file->frames[i]);
         file->frames[i] += GAME_ADDR32(file);
     }
 
     ChangeEndian(file->states->count);
     for (i = 0; i < file->states->count; i++) {
-        RelEmotStateDef_t* state = &file->states->states[i];
+        AnimEmotStateDef_t* state = &file->states->states[i];
         SwapShort(state->id);
         SwapShort(state->flags);
         ChangeEndian(*(unsigned int*)&state->callback);
@@ -778,13 +592,13 @@ extern "C" void AnimFileRelocate(RelFileFormat_t* file, const char* name) {
         ChangeEndian(state->transitions);
         state->callback = AnimStGetCallbackIndexFromID(state->callback);
 
-        state->anims = GAME_FROM_ADDR32(RelStateAnimList_t, GAME_ADDR32(state->anims) + GAME_ADDR32(file));
+        state->anims = GAME_FROM_ADDR32(AnimStateAnimList_t, GAME_ADDR32(state->anims) + GAME_ADDR32(file));
         EndianSwap(*state->anims);
         int j;
         for (j = 0; j < state->anims->count; j++) {
-            if (state->anims->items[j].data) {
-                state->anims->items[j].data = GAME_FROM_ADDR32(AnimFilePluginData_t, GAME_ADDR32(state->anims->items[j].data) + GAME_ADDR32(file));
-                EndianSwapAnimPlugIn(*state->anims->items[j].data, state->callback);
+            if (state->anims->entries[j].data) {
+                state->anims->entries[j].data = GAME_FROM_ADDR32(AnimFilePluginData_t, GAME_ADDR32(state->anims->entries[j].data) + GAME_ADDR32(file));
+                EndianSwapAnimPlugIn(*state->anims->entries[j].data, state->callback);
             }
         }
         if (state->info) {
@@ -792,26 +606,26 @@ extern "C" void AnimFileRelocate(RelFileFormat_t* file, const char* name) {
             EndianSwapAnimPlugIn(*state->info, state->callback);
         }
 
-        state->transitions = GAME_FROM_ADDR32(RelTransList_t, GAME_ADDR32(state->transitions) + GAME_ADDR32(file));
+        state->transitions = GAME_FROM_ADDR32(AnimTransList_t, GAME_ADDR32(state->transitions) + GAME_ADDR32(file));
         EndianSwap(*state->transitions);
         for (j = 0; j < state->transitions->count; j++) {
-            if (state->transitions->items[j].blob) {
-                state->transitions->items[j].blob = GAME_FROM_ADDR32(RelTransBlob_t, GAME_ADDR32(state->transitions->items[j].blob) + GAME_ADDR32(file));
-                EndianSwap(*state->transitions->items[j].blob);
+            if (state->transitions->entries[j].blob) {
+                state->transitions->entries[j].blob = GAME_FROM_ADDR32(AnimTransBlob_t, GAME_ADDR32(state->transitions->entries[j].blob) + GAME_ADDR32(file));
+                EndianSwap(*state->transitions->entries[j].blob);
             }
         }
     }
 
     EndianSwap(*file->animations);
     for (i = 0; i < file->animations->count; i++) {
-        file->animations->items[i] = GAME_FROM_ADDR32(RelEmotAnimation_t, GAME_ADDR32(file->animations->items[i]) + GAME_ADDR32(file));
+        file->animations->items[i] = GAME_FROM_ADDR32(AnimEmotAnimation_t, GAME_ADDR32(file->animations->items[i]) + GAME_ADDR32(file));
         ChangeEndian(file->animations->items[i]->data);
         if (file->animations->items[i]->data) {
-            file->animations->items[i]->data = GAME_FROM_ADDR32(RelCompressedData_t, GAME_ADDR32(file->animations->items[i]->data) + GAME_ADDR32(file));
-            ChangeEndian(*(unsigned int*)&file->animations->items[i]->data->magic);
+            file->animations->items[i]->data = GAME_FROM_ADDR32(unsigned char, GAME_ADDR32(file->animations->items[i]->data) + GAME_ADDR32(file));
+            ChangeEndian(*(unsigned int*)(unsigned char*)file->animations->items[i]->data);  // the magic
             SwapAnimFrames(file->animations->items[i], file, i);
-            if (file->animations->items[i]->data->magic == 'SKEL')
-                RelocateCompressed(file->animations->items[i]->data, file);
+            if (((AnimCompressedData_t*)(unsigned char*)file->animations->items[i]->data)->magic == 'SKEL')
+                RelocateCompressed((AnimCompressedData_t*)(unsigned char*)file->animations->items[i]->data, file);
         }
     }
     for (i = 0; i < file->animations->count; i++) {

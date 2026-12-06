@@ -43,6 +43,7 @@
 // symbols; the object sizes come from the symbols and the other members are
 // opaque here.
 #include "game/LevelFileContents.h"
+#include "game/AnimFile.h"
 
 
 
@@ -343,13 +344,11 @@ int g_soundStreamRequest = -1; // set by the shell, with g_soundStreamFilename
 void LoadLevelSettings();
 
 class CSprite;
-struct AnimFileFormat_t;
 class CAnimDebugFile;
 struct BSObject;
 struct TriggerObject_struct;
 
 extern "C" int sprintf(char*, const char*, ...);
-extern "C" void AnimFileRelocate(AnimFileFormat_t*, int);
 void* TLT_LoadFileNormal(const char*, int*, int);
 void TLT_CloseFile(void*);
 void TLT_Init(int, int);

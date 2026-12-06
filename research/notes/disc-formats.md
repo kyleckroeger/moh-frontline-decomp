@@ -34,7 +34,7 @@ Ranked by units.
 | texture pack | texpack.cpp | CTexturePack | 4 / 4 | **game/CTexturePack.h (done; CTexture image as CTextureRecord, ruling 8)** | 5 offsetPtr | BE, raw |
 | object collision data | AnimObjFactory.cpp | CObjLocationCollisionData, boxes | 4 / 3 | **game/ObjLocationCollision.h (done; CVolBox image as the plain CVolBoxRecord, ruling 8)** | none | LE, swapped |
 | bullet parameters | bulletfactory.cpp | bullet property records | 3 / 0 | no | none | LE, swapped |
-| animation (.emt) | mainloop.cpp, animemot.cpp | AnimFileFormat_t | 3 / 2 | no; **GAME_PTR32 in place (done)** | 12 relocations | LE, swapped |
+| animation (.emt) | mainloop.cpp, animemot.cpp | AnimFileFormat_t, state/animation lists, plug-in head | 4 / 2 | **game/AnimFile.h (done, dB4)** | 12 relocations | LE, swapped |
 | BIG archives | locatbig.cpp | BIG header, entries | 3 / 0 | no | none (offsets used as numbers) | BE, read by helper |
 | animation plug-ins | anim_callback.cpp | plug-in layouts | 2 / 0 | no | none | either (swapped when the version shows the other order) |
 | sound table event/anim files | soundtable.cpp | key, parameter, entry tables | 1 / 1 | in-file, GAME_PTR32 (2026-11-17) | keys, parms, entries | LE, swapped |
@@ -303,6 +303,28 @@ into game memory (DWI_alloc), so 32 bits is right for them too.
 - Left for a shared header (include/game/AnimFile.h): the three views' count fields differ in
   type (`int`, `long`, `unsigned int`), which sets signed or unsigned compares, so one merged
   view needs per-loop checks.
+- Shared header, 2026-12-06 [port dB4]: include/game/AnimFile.h holds the file's records and the
+  animemot.cpp API. The three animemot views and animdb's are merged; mainloop and anim_callback
+  (AnimFilePluginData_t, the plug-in head) include it. Per-loop sign checks: the state and
+  animation lists' counts are `long` (the relocator swaps the state count through the long
+  wrapper, which sets its stack temporaries, and both relocator loops compare signed); the
+  per-state anim and transition lists' counts `int` (signed relocator loops; the copier and the
+  queries index them unsigned, so their compares stay unsigned). The copier's frame-count test
+  became `index < list->count - 1U` (the relocator's spelling; with a signed count the `1U` keeps
+  the unsigned compare). An animation's data is `GAME_PTR32(unsigned char)` (CopyCompressedData's
+  symbol takes `unsigned char*`); the relocator views it as AnimCompressedData_t through
+  `(AnimCompressedData_t*)(unsigned char*)` casts, and the magic swap stays on the unsigned-int
+  wrapper (`*(unsigned int*)(unsigned char*)data`; the int overload moves the temporaries). The
+  frame table is `GAME_PTR32(unsigned int)` (game addresses, then ARAM addresses); animdb passes
+  its first entry as `GAME_FROM_ADDR32(unsigned char, *file->frames)`. The queries' file view
+  read the animation list as a pointer array from +4 (`animations[index + 1]`); now
+  `animations->items[index]`, same code. CopyBlob is one overload per blob type (a template
+  doesn't deduce through the PC's Ptr32). The query results' run-time lists (AnimTranTransListArray_t,
+  AnimFileStateAnimList_t) are only forward-declared there. Not merged: animseq's
+  AnimSeqFrameList_t (its own mangled type for the same animation record: frame rate at +0,
+  opcodes at +8) and animchan's AnimFrameListHeaderView (+2 flags), both reached through
+  AnimFileGetAnimation's result. animemot, animdb, mainloop_game, anim_callback VERIFIED; PC errors
+  0/0/0/0 -> 0/0/0/0.
 
 ### Prop BSP tree (PBSPHeader, _PropBSPNode, _PropBSPLeaf), 2026-12-06 [port dA2]
 

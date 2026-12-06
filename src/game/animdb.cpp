@@ -12,14 +12,7 @@ void* ARAM_NEW_poolmanager(int, int, int, const char*);
 void* ARAM_NEW_pool(void*, int, int, const char*);
 }
 
-#include "game/GamePtr32.h"
-
-struct AnimFileFormat_t {
-    unsigned char field00[10];
-    unsigned short filenum;
-    unsigned char field0C[12];
-    GAME_PTR32(GAME_PTR32(unsigned char)) frames;  // the relocated frame table (animemot.cpp)
-};
+#include "game/AnimFile.h"
 
 struct AnimTranTransListArray_t {
     unsigned short count;
@@ -34,15 +27,6 @@ struct AnimFileStateAnimList_t {
 
 class CAnimDebugFile;
 
-extern "C" {
-void AnimFileGetStateTransList(AnimFileFormat_t*, unsigned long, AnimTranTransListArray_t*);
-void AnimFileGetStateAnimList(AnimFileFormat_t*, unsigned long, AnimFileStateAnimList_t*);
-void* AnimFileGetStateInfo(AnimFileFormat_t*, unsigned long);
-int AnimFileGetStateCallbackID(AnimFileFormat_t*, unsigned long);
-unsigned short AnimFileGetObjectType(AnimFileFormat_t*);
-}
-AnimFileFormat_t* CopyAnimFileFormatStructureToDynMem(AnimFileFormat_t*);
-void UploadFramesToARAM(AnimFileFormat_t*, unsigned char*, unsigned char*);
 
 void* g_ARAM_poolman;
 void* g_ARAM_pool;
@@ -161,7 +145,7 @@ void CAnimDatabase::AddFile(AnimFileFormat_t* file, CAnimDebugFile*) {
     unsigned long free;
     int g;
 
-    UploadFramesToARAM(copy, *file->frames, (unsigned char*)(GAME_PTR32(unsigned char)*)file->frames);
+    UploadFramesToARAM(copy, GAME_FROM_ADDR32(unsigned char, *file->frames), (unsigned char*)(unsigned int*)file->frames);
     unsigned short type = AnimFileGetObjectType(copy);
     for (g = 0; g < 2; g++) {
         if (type == m_groups[g].objecttype)
