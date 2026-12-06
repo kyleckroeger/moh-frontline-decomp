@@ -30,15 +30,15 @@ WORK = Path(os.environ.get("TRY_HEADER_WORK", ROOT / "scratch/try"))
 
 # What a header provides besides its class, by class: removed from the moved copy too.
 PROVIDES = {
-    "CVector3": {"types": ["CVector3XYZW", "CVector3Data", "CVector3Pair"], "functions": ["sqrtf"]},
+    "CVector3": {"types": ["CVector3Base", "CVector3XYZW", "CVector3Data", "CVector3Pair"], "functions": ["sqrtf"]},
     # CMatrix.h includes CVector3.h: a unit already on CVector3.h may still define its helpers
-    "CMatrix": {"types": ["CVector3XYZW", "CVector3Data", "CVector3Pair"]},
+    "CMatrix": {"types": ["CVector3Base", "CVector3XYZW", "CVector3Data", "CVector3Pair"]},
     # ISceneNode.h has the class's bases and includes CMatrix.h
-    "ISceneNode": {"types": ["IDestructible", "ISubject", "IObserver", "CVector3XYZW", "CVector3Data", "CVector3Pair"],
+    "ISceneNode": {"types": ["IDestructible", "ISubject", "IObserver", "CVector3Base", "CVector3XYZW", "CVector3Data", "CVector3Pair"],
                    "enums": ["EClsnId"]},
     # CScreen.h has CScreenFieldMode, the render mode record and includes CColor.h/CRect.h
     "CCamera": {"types": ["IMovingSceneNode", "CPlane", "IDestructible", "ISubject", "IObserver",
-                          "CVector3XYZW", "CVector3Data", "CVector3Pair"], "enums": ["EClsnId"]},
+                          "CVector3Base", "CVector3XYZW", "CVector3Data", "CVector3Pair"], "enums": ["EClsnId"]},
     "CInputManager": {"types": ["CDeviceManager", "CGCDevice", "CGCActuatorView"]},
     # CRenderBin.h has its non-polymorphic base
     "CRenderBin": {"types": ["CRenderBinData"]},
@@ -47,23 +47,23 @@ PROVIDES = {
     "CUcodeRenderBin": {"types": ["CRenderBin", "CRenderBinData"]},
     "CSprite": {"types": ["CRenderBin", "CRenderBinData"], "enums": ["ERenderPriority"]},
     "CPlayerObject": {"types": ["IMovingSceneNode", "CCamera", "CPlane", "IDestructible", "ISubject", "IObserver",
-                                "CVector3XYZW", "CVector3Data", "CVector3Pair"], "enums": ["EClsnId", "EWeaponTypes"]},
+                                "CVector3Base", "CVector3XYZW", "CVector3Data", "CVector3Pair"], "enums": ["EClsnId", "EWeaponTypes"]},
     # CStaticObject.h has the base chain, CQuaternion and the two member classes
     "CStaticObject": {"types": ["IMovingSceneNode", "ISceneNode", "IDestructible", "ISubject", "IObserver",
                                 "CQuaternion", "CLightVolumeManager", "CAISplinePathTraversal",
-                                "CVector3XYZW", "CVector3Data", "CVector3Pair"], "enums": ["EClsnId", "EBSEventEnum"]},
+                                "CVector3Base", "CVector3XYZW", "CVector3Data", "CVector3Pair"], "enums": ["EClsnId", "EBSEventEnum"]},
     # CWeapon.h has the weapon enums (EWeaponTypes guarded, shared with CPlayerObject.h)
     "CWeapon": {"enums": ["EWeaponTypes", "EWeaponShootType"]},
     # CSoldierObject.h has its base (CAnimObject.h) and the mood enum
     "CSoldierObject": {"types": ["CAnimObject", "CJawController"], "enums": ["EMoodType", "EJawType"]},
     "CJawController": {"enums": ["EJawType"]},
     "CScreen": {"types": ["CColor", "CRect", "GXRenderModeObj", "_GXRenderModeObj", "CScreenFieldMode",
-                          "CVector3XYZW", "CVector3Data", "CVector3Pair"],
+                          "CVector3Base", "CVector3XYZW", "CVector3Data", "CVector3Pair"],
                 "enums": ["EScreenWidth", "EFrameFormat", "EDepthFormat"]},
 }
 
 
-EARLY_INCLUDE = {"CJawController": True, "CAnimObject": True, "CSoldierObject": True, "CWeapon": True, "CStaticObject": True, "CScreen": True, "CPlayerObject": True, "CAIFilterObject": True, "CFont": True, "CSprite": True}
+EARLY_INCLUDE = {"CVector3": True, "CJawController": True, "CAnimObject": True, "CSoldierObject": True, "CWeapon": True, "CStaticObject": True, "CScreen": True, "CPlayerObject": True, "CAIFilterObject": True, "CFont": True, "CSprite": True}
 
 
 # Spellings of the class's fields that only some views have, rewritten to the header's.
@@ -323,6 +323,44 @@ def _cplayerobject_view(out, view, path=None):
 
 
 VIEW_REWRITES["CPlayerObject"] = _cplayerobject_view
+
+
+def _cvector3_view(out, view):
+    """Member spellings of CVector3 views that name the fields through their own members (hA4):
+    an anonymous union {double pair[2]; float v[4];}, a `VECTOR3VIEW v` (x, y, z) or the
+    whole `CVector3Data d` used as a value. Each becomes the header's x/y/z/w, a cast of the
+    vector's address (Q5: pointer casts between standard-layout types) or a cast copy of it."""
+    chain = r"([A-Za-z_][\w\]\[]*(?:(?:\.|->)[A-Za-z_][\w\]\[]*)*?)"
+    if re.search(r"union\s*\{[^}]*\bfloat\s+v\[4\]", view):
+        out = re.sub(chain + r"(\.|->)v\[([0-3])\]", lambda m: m[1] + m[2] + _XYZW[int(m[3])], out)
+        out = re.sub(chain + r"(\.|->)v\[", r"(&\1\2x)[", out)
+    if re.search(r"union\s*\{[^}]*\bdouble\s+pair\[2\]", view):
+        out = re.sub(chain + r"(\.|->)pair\[", r"((double*)&\1\2x)[", out)
+    if re.search(r"^\s*\w+\s+v\s*;", view, re.M):
+        out = re.sub(r"(\.|->)v\.([xyzw])\b", r"\1\2", out)
+    if re.search(r"^\s*CVector3Data\s+d\s*;", view, re.M):
+        if re.search(r"CVector3\s*\(\s*const\s+CVector3Data\s*&", view):
+            # the view converts its union back to a vector: the vector itself (copy constructor)
+            out = re.sub(chain + r"(\.|->)d\b(?!\s*[.\[(=])", r"\1", out)
+        out = re.sub(chain + r"(\.|->)d\b(?!\s*[.\[(])", r"(*(CVector3Data*)&\1\2x)", out)
+    # the header's operator*(float, const CVector3&), where the file spells it the same way
+    out = re.sub(r"^inline CVector3 operator\*\(float (\w+), const CVector3& (\w+)\)\s*\{\s*return CVector3\("
+                 r"\1 \* \2\.x, \1 \* \2\.y, \1 \* \2\.z\);\s*\}[ \t]*\n", "", out, flags=re.M)
+    # forward declarations of the header's helper types (a view's `union CVector3Pair;`)
+    out = re.sub(r"^(?:union|struct|class)\s+(?:CVector3Pair|CVector3Data|CVector3Base)\s*;[ \t]*\n", "", out, flags=re.M)
+    # a file that wrapped MSL's sqrtf in namespace std: the header's sqrtf is the same function
+    if not re.search(r"namespace\s+std\s*\{[^}]*\bsqrtf\b", out):
+        out = re.sub(r"\bstd::sqrtf\b", "sqrtf", out)
+    # the view guarded the shared header out
+    out = re.sub(r"^#define GAME_CVECTOR3_H[ \t]*\n", "", out, flags=re.M)
+    # Negate(v) with SetNegative's body (x = -v.x, ...): the header's name for the same inline
+    if re.search(r"void\s+Negate\s*\(\s*const\s+CVector3\s*&\s*(\w+)\s*\)\s*\{\s*(?:d\.c\.)?x\s*=\s*-\1\.(?:d\.c\.)?x;\s*"
+                 r"(?:d\.c\.)?y\s*=\s*-\1\.(?:d\.c\.)?y;\s*(?:d\.c\.)?z\s*=\s*-\1\.(?:d\.c\.)?z;\s*\}", view):
+        out = re.sub(r"(?<=[.>])Negate(?=\s*\()", "SetNegative", out)
+    return out
+
+
+VIEW_REWRITES["CVector3"] = _cvector3_view
 
 
 def _result_types(out, view, cls):

@@ -29,39 +29,13 @@ class CDrawContext;
 struct ShapeFile;
 
 namespace std {
-extern inline float sqrtf(float x)
-{
-    const double _half = .5;
-    const double _three = 3.0;
-    volatile float y;
-    if (x > 0.0f)
-    {
-        double guess = __frsqrte((double)x);
-        guess = _half*guess*(_three - guess*guess*x);
-        guess = _half*guess*(_three - guess*guess*x);
-        guess = _half*guess*(_three - guess*guess*x);
-        y = (float)(x*guess);
-        return y;
-    }
-    return x;
-}
+
 }
 
-union CVector3Pair {
-    double pair[2];
-    float v[4];
-};
+#include "game/CVector3.h"
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(const CVector3& other) { *(CVector3Pair*)this = *(const CVector3Pair*)&other; }
 
-    float x;
-    float y;
-    float z;
-    float w;
-} __attribute__((aligned(8)));
+
 
 class IVolume {
 public:
@@ -254,7 +228,7 @@ void CCharacterShadow::Draw(CDrawContext& context) {
     float dx = centre.x - camera.x;
     float dy = centre.y - camera.y;
     float dz = z - camera.z;
-    float distance = std::sqrtf(dx * dx + dy * dy + dz * dz);
+    float distance = sqrtf(dx * dx + dy * dy + dz * dz);
     if (distance >= g_FadeDistance)
         return;
     m_value6C = m_value68 * (g_ShadowAlpha * (1.0f - distance / g_FadeDistance));

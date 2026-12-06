@@ -22,80 +22,18 @@
 // functions in reverse source order, so they are written last to first.
 /* inferred: this file's CVector3 is the shared game/CVector3.h with the assignment through the
    double-pair union (both doublewords loaded before either is stored) */
-#define GAME_CVECTOR3_H
 #include "game/msl_sqrtf.h"
 
-struct CVector3XYZW {
-    float x, y, z, w;
-};
+#include "game/CVector3.h"
 
-union CVector3Data {
-    double pair[2];
-    float v[4];
-    CVector3XYZW c;
-};
 
-struct CVector3Pair {
-    double a;
-    double b;
-};
 
-struct CVector3Base {
-    float x, y, z, w;
-} __attribute__((aligned(8)));
 
-class CVector3 : public CVector3Base {
-public:
-    CVector3() {}
-    CVector3(float ax, float ay, float az) { x = ax; y = ay; z = az; }          // original
-    CVector3(const CVector3& other) : CVector3Base(other) {}
-    CVector3& operator=(const CVector3& other) {
-        *(CVector3Data*)this = *(const CVector3Data*)&other;
-        return *this;
-    }                     // original
 
-    void Set(float ax, float ay, float az) { x = ax; y = ay; z = az; }
-    float LengthSq() const { return x * x + y * y + z * z; }
-    float LengthSquared() const { return x * x + y * y + z * z; }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }               // original
-    float Normalize() {
-        float length = Length();
-        if (length != 0.0f) {
-            float scale = 1.0f / length;
-            x *= scale;
-            y *= scale;
-            z *= scale;
-        }
-        return length;
-    }
-    float Dot(const CVector3& o) const { return x * o.x + y * o.y + z * o.z; }
-    void Cross(const CVector3& a, const CVector3& b) {                         // original
-        x = a.y * b.z - a.z * b.y;
-        y = a.z * b.x - a.x * b.z;
-        z = a.x * b.y - a.y * b.x;
-    }
-    void DotDotDot(const CVector3& a, const CVector3& b, const CVector3& c, const CVector3& v) {
-        x = a.x * v.x + a.y * v.y + a.z * v.z;
-        y = b.x * v.x + b.y * v.y + b.z * v.z;
-        z = c.x * v.x + c.y * v.y + c.z * v.z;
-    }
-    void Abs(const CVector3& o) { x = __fabs(o.x); y = __fabs(o.y); z = __fabs(o.z); } // original
-    CVector3& operator+=(const CVector3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    CVector3& operator-=(const CVector3& o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
-    CVector3& operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-    void Scale(const CVector3& o, float k) { x = k * o.x; y = k * o.y; z = k * o.z; } // original
-    void Sub(const CVector3& a, const CVector3& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; } // original
-    void Add(const CVector3& o) { x += o.x; y += o.y; z += o.z; }              // original
-    void Unitize() {
-        float length = sqrtf(LengthSq());
-        if (length != 0.0f) {
-            x *= 1.0f / length;
-            y *= 1.0f / length;
-            z *= 1.0f / length;
-        }
-    }
-    void Constrain(const CVector3&, float); // a real function (Constrain__8CVector3FRC8CVector3f)
-} __attribute__((aligned(8)));
+
+
+
+
 
 
 #include "game/CPlayerObject.h"
@@ -121,7 +59,6 @@ struct BSObject {
 #include "game/CQuaternion.h"
 
 
-inline CVector3 operator*(float f, const CVector3& v) { return CVector3(f * v.x, f * v.y, f * v.z); }
 
 /* inferred: the volumes' virtual slots used here (TransformedCopy +0x10, GetExtents +0x48) */
 class IVolume {

@@ -29,7 +29,7 @@ particlesystem_beginupdate	scratch/try/particlesystem_beginupdate/src/particlesy
 particlesystem_reset	scratch/try/particlesystem_reset/src/particlesystem_reset.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\particlesystem_reset.cpp # ---------------------------------------- #     102: g_ParticleSystemManager.m_sceneNext = 0;
 player_begincrouch	scratch/try/player_begincrouch/src/player_begincrouch.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_begincrouch.cpp # -------------------------------------- #      30: CVector3Data d;
 player_beginupdate	scratch/try/player_beginupdate/src/player_beginupdate.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_beginupdate.cpp # -------------------------------------- #      55: CVector3(const CVector3Data& o) : d(o) {}
-player_commit	scratch/try/player_commit/src/player_commit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_commit.cpp # --------------------------------- #      56: CVector3(const CVector3Data& o) : d(o) {}
+player_commit	scratch/try/player_commit/src/player_commit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_commit.cpp # --------------------------------- #     232: thrown->SetPosition(matrix.GetPos());
 player_ctor	scratch/try/player_ctor/src/player_ctor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_ctor.cpp # ------------------------------- #      89: class CMatrix {
 player_draw	scratch/try/player_draw/src/player_draw.cpp	lost	Unexpected compiler function set
 player_health	scratch/try/player_health/src/player_health.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_health.cpp # --------------------------------- #     244: other->SetCollisionId(-1);

@@ -47,13 +47,8 @@ class CDrawContext;
 
 /* inferred: four floats, 8-byte aligned, overlaid with two doubles: an
    implicit copy moves it as two lfd/stfd pairs, as GetExtents does */
-class CVector3 {
-public:
-    union {
-        double pair[2];
-        float v[4];
-    };
-} __attribute__((aligned(8)));
+#include "game/CVector3.h"
+
 
 /* inferred: the collision record (32 bytes; the depth at +12, the line flag at +16) */
 class CCollision {
@@ -310,62 +305,62 @@ public:
 
     void UpdateExtents() {
         if (m_subVolumes.m_count != 0) {
-            m_min.v[0] = 3.4028235e38f;
-            m_min.v[1] = 3.4028235e38f;
-            m_min.v[2] = 3.4028235e38f;
-            m_max.v[0] = -m_min.v[0];
-            m_max.v[1] = -m_min.v[1];
-            m_max.v[2] = -m_min.v[2];
+            m_min.x = 3.4028235e38f;
+            m_min.y = 3.4028235e38f;
+            m_min.z = 3.4028235e38f;
+            m_max.x = -m_min.x;
+            m_max.y = -m_min.y;
+            m_max.z = -m_min.z;
             dwi::list_node<const CCDBObject*>* end = &m_subVolumes.m_head;
             for (dwi::list_node<const CCDBObject*>* node = m_subVolumes.m_head.m_next; node != end;
                  node = node->m_next) {
                 CVector3 min;
                 CVector3 max;
                 node->m_data->GetExtents(min, max);
-                m_min.v[0] = m_min.v[0] < min.v[0] ? m_min.v[0] : min.v[0];
-                m_min.v[1] = m_min.v[1] < min.v[1] ? m_min.v[1] : min.v[1];
-                m_min.v[2] = m_min.v[2] < min.v[2] ? m_min.v[2] : min.v[2];
-                m_max.v[0] = m_max.v[0] > max.v[0] ? m_max.v[0] : max.v[0];
-                m_max.v[1] = m_max.v[1] > max.v[1] ? m_max.v[1] : max.v[1];
-                m_max.v[2] = m_max.v[2] > max.v[2] ? m_max.v[2] : max.v[2];
+                m_min.x = m_min.x < min.x ? m_min.x : min.x;
+                m_min.y = m_min.y < min.y ? m_min.y : min.y;
+                m_min.z = m_min.z < min.z ? m_min.z : min.z;
+                m_max.x = m_max.x > max.x ? m_max.x : max.x;
+                m_max.y = m_max.y > max.y ? m_max.y : max.y;
+                m_max.z = m_max.z > max.z ? m_max.z : max.z;
             }
         } else {
-            m_min.v[2] = 0.0f;
-            m_min.v[1] = 0.0f;
-            m_min.v[0] = 0.0f;
-            m_max.v[2] = 0.0f;
-            m_max.v[1] = 0.0f;
-            m_max.v[0] = 0.0f;
+            m_min.z = 0.0f;
+            m_min.y = 0.0f;
+            m_min.x = 0.0f;
+            m_max.z = 0.0f;
+            m_max.y = 0.0f;
+            m_max.x = 0.0f;
         }
     }
 
     void UpdateExtents(dwi::list_node<const CCDBObject*>* end) {
         if (m_subVolumes.m_count != 0) {
-            m_min.v[0] = 3.4028235e38f;
-            m_min.v[1] = 3.4028235e38f;
-            m_min.v[2] = 3.4028235e38f;
-            m_max.v[0] = -m_min.v[0];
-            m_max.v[1] = -m_min.v[1];
-            m_max.v[2] = -m_min.v[2];
+            m_min.x = 3.4028235e38f;
+            m_min.y = 3.4028235e38f;
+            m_min.z = 3.4028235e38f;
+            m_max.x = -m_min.x;
+            m_max.y = -m_min.y;
+            m_max.z = -m_min.z;
             for (dwi::list_node<const CCDBObject*>* node = m_subVolumes.m_head.m_next; node != end;
                  node = node->m_next) {
                 CVector3 min;
                 CVector3 max;
                 node->m_data->GetExtents(min, max);
-                m_min.v[0] = m_min.v[0] < min.v[0] ? m_min.v[0] : min.v[0];
-                m_min.v[1] = m_min.v[1] < min.v[1] ? m_min.v[1] : min.v[1];
-                m_min.v[2] = m_min.v[2] < min.v[2] ? m_min.v[2] : min.v[2];
-                m_max.v[0] = m_max.v[0] > max.v[0] ? m_max.v[0] : max.v[0];
-                m_max.v[1] = m_max.v[1] > max.v[1] ? m_max.v[1] : max.v[1];
-                m_max.v[2] = m_max.v[2] > max.v[2] ? m_max.v[2] : max.v[2];
+                m_min.x = m_min.x < min.x ? m_min.x : min.x;
+                m_min.y = m_min.y < min.y ? m_min.y : min.y;
+                m_min.z = m_min.z < min.z ? m_min.z : min.z;
+                m_max.x = m_max.x > max.x ? m_max.x : max.x;
+                m_max.y = m_max.y > max.y ? m_max.y : max.y;
+                m_max.z = m_max.z > max.z ? m_max.z : max.z;
             }
         } else {
-            m_min.v[2] = 0.0f;
-            m_min.v[1] = 0.0f;
-            m_min.v[0] = 0.0f;
-            m_max.v[2] = 0.0f;
-            m_max.v[1] = 0.0f;
-            m_max.v[0] = 0.0f;
+            m_min.z = 0.0f;
+            m_min.y = 0.0f;
+            m_min.x = 0.0f;
+            m_max.z = 0.0f;
+            m_max.y = 0.0f;
+            m_max.x = 0.0f;
         }
     }
 

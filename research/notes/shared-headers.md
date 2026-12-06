@@ -1001,3 +1001,23 @@ with them (CStaticMesh views: 8 -> 5 units; the merged unit uses CStaticMesh.h, 
 CUcodeRenderBin.h, CVector3.h, CMatrix.h, CPlane.h, StaticMeshFile.h, ShapeFile.h). Still local
 views in it: the camera (slot 0x40 GetPosition, near/far, frustum at +0x150), CDrawContext, the
 DMA tag/packet, light volume, dynamic light, fog, g_config.
+
+### CVector3: views with their own member spellings (2026-12-06, agent hA4, run 2)
+
+try_header.py `_cvector3_view` (CVector3 views that reach the fields through their own members) and three
+general fixes:
+- PROVIDES gains `CVector3Base` (7 views defined their own; for every class whose header includes CVector3.h),
+  and CVector3 is an EARLY_INCLUDE class (AIObject_visionseek uses CVector3Pair in a class above its vector view).
+- An anonymous `union { double pair[2]; float v[4]; }`: `a.v[i]` -> `a.x`..`a.w`, `a.v[k]` -> `(&a.x)[k]`,
+  `a.pair[i]` -> `((double*)&a.x)[i]` (Q5 pointer cast). A `VECTOR3VIEW v` member: `a.v.x` -> `a.x`.
+- A `CVector3Data d` used as a value: `a.d` -> `a` where the view converted it back with a
+  `CVector3(const CVector3Data&)` constructor (now the copy constructor), else `*(CVector3Data*)&a.x`.
+- `#define GAME_CVECTOR3_H` (7 views guarded the header out) is dropped; a view `Negate(v)` with
+  SetNegative's body calls SetNegative; the file's `operator*(float, const CVector3&)` is dropped where it has
+  the header's body; forward declarations of CVector3Pair/Data/Base are dropped; `std::sqrtf` -> `sqrtf` once
+  the file's `namespace std` sqrtf is removed.
+**11 moved** (move_header, relabelled where needed): AIObject_visionseek, animplayer, box_setters,
+capsule_create, hierobject, player_commit, player_updateai, shadow, static_obj_type, weapon, world_volume.
+Then CMatrix: **3 moved** (capsule_create, player_commit, player_updateai). player_commit stops on ISceneNode
+(its view puts IMovingSceneNode's SetPosition/SetTMLocalToWorld in ISceneNode's slots), player_updateai on
+CPlayerObject (needs CSoldierObject complete for m_soldier->SetPosition, and CLine3).

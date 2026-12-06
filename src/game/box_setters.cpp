@@ -19,10 +19,8 @@ struct VECTOR3VIEW {
     float z;
 } __attribute__((aligned(8)));
 
-class CVector3 {
-public:
-    VECTOR3VIEW v;
-};
+#include "game/CVector3.h"
+
 
 class CVolBox : public IVolume {
 public:
@@ -52,18 +50,18 @@ float CVolBox::GetWidth() const {
 }
 
 void CVolBox::SetCorners(CVector3 a, CVector3 b) {
-    m_center.v.x = b.v.x + a.v.x;
-    m_center.v.y = b.v.y + a.v.y;
-    m_center.v.z = b.v.z + a.v.z;
-    m_center.v.x *= 0.5f;
-    m_center.v.y *= 0.5f;
-    m_center.v.z *= 0.5f;
-    float dx = m_center.v.x - a.v.x;
-    float dy = m_center.v.y - a.v.y;
-    float dz = m_center.v.z - a.v.z;
-    float t = m_basis[2].v.x * dx + m_basis[2].v.y * dy + m_basis[2].v.z * dz;
-    float h = m_basis[1].v.x * dx + m_basis[1].v.y * dy + m_basis[1].v.z * dz;
-    float w = m_basis[0].v.x * dx + m_basis[0].v.y * dy + m_basis[0].v.z * dz;
+    m_center.x = b.x + a.x;
+    m_center.y = b.y + a.y;
+    m_center.z = b.z + a.z;
+    m_center.x *= 0.5f;
+    m_center.y *= 0.5f;
+    m_center.z *= 0.5f;
+    float dx = m_center.x - a.x;
+    float dy = m_center.y - a.y;
+    float dz = m_center.z - a.z;
+    float t = m_basis[2].x * dx + m_basis[2].y * dy + m_basis[2].z * dz;
+    float h = m_basis[1].x * dx + m_basis[1].y * dy + m_basis[1].z * dz;
+    float w = m_basis[0].x * dx + m_basis[0].y * dy + m_basis[0].z * dz;
     double fw = __fabs(w);
     double fh = __fabs(h);
     double ft = __fabs(t);

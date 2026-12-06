@@ -11,18 +11,11 @@
 // start-and-end setter (named SetSE here; its original name is not known) are
 // inferred, as are the capsule's members and the CVector3 view (16 bytes,
 // copied as two doubles). The rest of the file is not part of this unit.
-class CVector3 {
-public:
-    union {
-        double pair[2];
-        float v[4];
-    };
-} __attribute__((aligned(8)));
+#include "game/CVector3.h"
 
-class CMatrix {
-public:
-    void TransformPoint(CVector3&, CVector3) const;
-};
+
+#include "game/CMatrix.h"
+
 class CTriangle;
 class CPlane;
 class CLine3 {
@@ -43,9 +36,9 @@ public:
     void SetSE(CVector3 start, CVector3 end) {
         m_start = start;
         m_end = end;
-        m_dir.v[0] = m_end.v[0] - m_start.v[0];
-        m_dir.v[1] = m_end.v[1] - m_start.v[1];
-        m_dir.v[2] = m_end.v[2] - m_start.v[2];
+        m_dir.x = m_end.x - m_start.x;
+        m_dir.y = m_end.y - m_start.y;
+        m_dir.z = m_end.z - m_start.z;
         m_flag38 = 0;
         m_flag39 = 0;
     }

@@ -15,34 +15,19 @@
 // used for the position passed to SetPos). The rest of the file is in other
 // units.
 /* inferred: the vector's doubleword-pair view */
-union CVector3Data {
-    double pair[2];
-    float v[4];
-};
+#include "game/CVector3.h"
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(const CVector3& o) { d.pair[0] = o.d.pair[0]; d.pair[1] = o.d.pair[1]; }
-    /* inferred: a whole (builtin) copy from the union view */
-    CVector3(const CVector3Data& o) : d(o) {}
-    CVector3(float x, float y, float z) {
-        d.v[0] = x;
-        d.v[1] = y;
-        d.v[2] = z;
-    }
 
-    CVector3Data d;
-} __attribute__((aligned(8)));
+
 
 class CLine3 {
 public:
     CLine3(CVector3 start, CVector3 end) { SetSE(start, end); }
     CLine3& operator=(const CLine3& other) {
         if (&other != this) {
-            m_start.d = other.m_start.d;
-            m_end.d = other.m_end.d;
-            m_dir.d = other.m_dir.d;
+            *(CVector3Data*)&m_start = *(const CVector3Data*)&other.m_start;
+            *(CVector3Data*)&m_end = *(const CVector3Data*)&other.m_end;
+            *(CVector3Data*)&m_dir = *(const CVector3Data*)&other.m_dir;
             m_value30 = other.m_value30;
             m_value34 = other.m_value34;
             m_flag38 = other.m_flag38;
@@ -51,11 +36,11 @@ public:
         return *this;
     }
     void SetSE(CVector3 start, CVector3 end) {
-        m_start.d = start.d;
-        m_end.d = end.d;
-        m_dir.d.v[0] = m_end.d.v[0] - m_start.d.v[0];
-        m_dir.d.v[1] = m_end.d.v[1] - m_start.d.v[1];
-        m_dir.d.v[2] = m_end.d.v[2] - m_start.d.v[2];
+        *(CVector3Data*)&m_start = *(const CVector3Data*)&start;
+        *(CVector3Data*)&m_end = *(const CVector3Data*)&end;
+        m_dir.x = m_end.x - m_start.x;
+        m_dir.y = m_end.y - m_start.y;
+        m_dir.z = m_end.z - m_start.z;
         m_flag38 = 0;
         m_flag39 = 0;
     }
@@ -69,20 +54,8 @@ public:
     unsigned char m_flag39;
 } __attribute__((aligned(16)));
 
-class CMatrix {
-public:
-    CMatrix(const CMatrix& other) { *this = other; }
-    CMatrix& operator=(const CMatrix&);
-    void BuildRotZ(float);
-    void SetPos(CVector3);
-    void Translate(CVector3);
-    const CVector3& GetPos() const { return m_pos; }
+#include "game/CMatrix.h"
 
-    CVector3 m_right;
-    CVector3 m_front;
-    CVector3 m_up;
-    CVector3 m_pos;
-} __attribute__((aligned(16)));
 
 #include "game/IVolume.h"
 
@@ -259,7 +232,7 @@ void CPlayerObject::AttemptUpdate(float delta) {
     if (g_bInMultiplayerMode) {
         if (m_flag397b) {
             CVector3 position = m_tm.GetPos();
-            position.d.v[2] += g_MPAnimMeshZOffset;
+            position.z += g_MPAnimMeshZOffset;
             m_mesh->SetPosition(position);
         } else {
             CMatrix tm(m_tm);
@@ -268,10 +241,10 @@ void CPlayerObject::AttemptUpdate(float delta) {
         }
     }
     m_delta = delta;
-    CVector3 move(delta * m_velocity.d.v[0], delta * m_velocity.d.v[1], delta * m_velocity.d.v[2]);
+    CVector3 move(delta * m_velocity.x, delta * m_velocity.y, delta * m_velocity.z);
     if (!m_flag396a && !m_flag396g) {
         m_tm.BuildRotZ(m_rotation);
-        m_tm.SetPos(m_position.d);
+        m_tm.SetPos(m_position);
         m_tm.Translate(move);
     }
     float height = m_heightSpeed * delta + m_crouchHeight;
@@ -284,17 +257,17 @@ void CPlayerObject::AttemptUpdate(float delta) {
         height = low;
     }
     CVector3 start;
-    start.d.v[0] = start.d.v[1] = start.d.v[2] = 0.0f;
+    start.x = start.y = start.z = 0.0f;
     CVector3 end(0.0f, 0.0f, height);
     m_localCapsule.m_axis = CLine3(start, end);
     m_worldCapsule.TransformedCopy(m_localCapsule, m_tm);
     CVector3 low3;
     CVector3 high3;
     m_worldCapsule.GetExtents(low3, high3);
-    m_minX->m_value = low3.d.v[0] - CONTACT_EPSILON;
-    m_minY->m_value = low3.d.v[1] - CONTACT_EPSILON;
-    m_maxX->m_value = CONTACT_EPSILON + high3.d.v[0];
-    m_maxY->m_value = CONTACT_EPSILON + high3.d.v[1];
+    m_minX->m_value = low3.x - CONTACT_EPSILON;
+    m_minY->m_value = low3.y - CONTACT_EPSILON;
+    m_maxX->m_value = CONTACT_EPSILON + high3.x;
+    m_maxY->m_value = CONTACT_EPSILON + high3.y;
     m_flag394b = 0;
     m_flag394c = 0;
     m_flag394a = 0;

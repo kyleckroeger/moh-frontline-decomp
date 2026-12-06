@@ -20,46 +20,16 @@
 // GetCollisionId slots). The unit is compiled -inline auto,deferred, which emits the
 // functions in reverse source order (and lets Update inline the later AddAmo and
 // DoneReloading), so they are written last to first.
-#define GAME_CVECTOR3_H
 #define GAME_CMATRIX_H
 #include "game/msl_sqrtf.h"
 
 /* inferred: file-private vector and matrix views */
-union CVector3Pair {
-    double pair[2];
-    float v[4];
-};
+#include "game/CVector3.h"
 
-struct CVector3Base {
-    float x, y, z, w;
-} __attribute__((aligned(8)));
 
-class CVector3 : public CVector3Base {
-public:
-    CVector3() {}
-    CVector3(const CVector3& other) : CVector3Base(other) {}
-    CVector3& operator=(const CVector3& other) {
-        *(CVector3Pair*)this = *(const CVector3Pair*)&other;
-        return *this;
-    }
-    CVector3(float ax, float ay, float az) { x = ax; y = ay; z = az; }
-    void Set(float ax, float ay, float az) { x = ax; y = ay; z = az; }
-    void Cross(const CVector3& a, const CVector3& b) {
-        x = a.y * b.z - a.z * b.y;
-        y = a.z * b.x - a.x * b.z;
-        z = a.x * b.y - a.y * b.x;
-    }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
-    void Normalize() {
-        float length = Length();
-        if (length != 0.0f) {
-            x *= 1.0f / length;
-            y *= 1.0f / length;
-            z *= 1.0f / length;
-        }
-    }
 
-} __attribute__((aligned(8)));
+
+
 
 class CMatrix {
 public:

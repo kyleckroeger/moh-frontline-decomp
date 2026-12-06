@@ -80,10 +80,8 @@ float MathFunRandomRealSigned(float, float);
 long long MathFunRandomI64(long long, long long);
 bool MathFunCloseToZero(float, float);
 
-union CVector3Pair {
-    double pair[2];
-    float v[4];
-};
+#include "game/CVector3.h"
+
 
 class CAIFilterRealPosition {
 public:
@@ -235,12 +233,7 @@ public:
 #include "game/CQuaternion.h"
 
 
-class CVector3 {
-public:
-    float x;
-    float y;
-    float z;
-};
+
 
 /* ISceneNode's virtuals up to GetPosition, in table order */
 class ISceneNode {

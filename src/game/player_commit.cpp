@@ -28,64 +28,24 @@
 // doubleword at a time, keeping the original's dead parameter copies) and
 // its constructor from the union (a whole copy, used for the scripted
 // position passed to SetPos). The rest of the file is in other units.
-extern inline float sqrtf(float x)
-{
-    const double _half = .5;
-    const double _three = 3.0;
-    volatile float y;
-    if (x > 0.0f)
-    {
-        double guess = __frsqrte((double)x);
-        guess = _half*guess*(_three - guess*guess*x);
-        guess = _half*guess*(_three - guess*guess*x);
-        guess = _half*guess*(_three - guess*guess*x);
-        y = (float)(x*guess);
-        return y ;
-    }
-    return x;
-}
+
 
 /* inferred: the vector's doubleword-pair view */
-union CVector3Data {
-    double pair[2];
-    float v[4];
-};
+#include "game/CVector3.h"
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(const CVector3& o) { d.pair[0] = o.d.pair[0]; d.pair[1] = o.d.pair[1]; }
-    /* inferred: a whole (builtin) copy from the union view */
-    CVector3(const CVector3Data& o) : d(o) {}
-    CVector3(float x, float y, float z) {
-        d.v[0] = x;
-        d.v[1] = y;
-        d.v[2] = z;
-    }
-    float Normalize() {
-        float length = sqrtf(d.v[0] * d.v[0] + d.v[1] * d.v[1] + d.v[2] * d.v[2]);
-        if (length != 0.0f) {
-            float inv = 1.0f / length;
-            d.v[0] *= inv;
-            d.v[1] *= inv;
-            d.v[2] *= inv;
-        }
-        return length;
-    }
 
-    CVector3Data d;
-} __attribute__((aligned(8)));
+
 
 class CLine3 {
 public:
     CLine3(CVector3 start, CVector3 end) { SetSE(start, end); }
     ~CLine3() {}
     void SetSE(CVector3 start, CVector3 end) {
-        m_start.d = start.d;
-        m_end.d = end.d;
-        m_dir.d.v[0] = m_end.d.v[0] - m_start.d.v[0];
-        m_dir.d.v[1] = m_end.d.v[1] - m_start.d.v[1];
-        m_dir.d.v[2] = m_end.d.v[2] - m_start.d.v[2];
+        *(CVector3Data*)&m_start = *(const CVector3Data*)&start;
+        *(CVector3Data*)&m_end = *(const CVector3Data*)&end;
+        m_dir.x = m_end.x - m_start.x;
+        m_dir.y = m_end.y - m_start.y;
+        m_dir.z = m_end.z - m_start.z;
         m_flag38 = 0;
         m_flag39 = 0;
     }
@@ -100,32 +60,8 @@ public:
     unsigned char m_flag39;
 } __attribute__((aligned(16)));
 
-class CMatrix {
-public:
-    CMatrix() {
-        if (!s_ClassInit)
-            InitClass();
-    }
-    CMatrix(const CMatrix& other) { *this = other; }
-    CMatrix& operator=(const CMatrix&);
-    static void InitClass();
-    static bool s_ClassInit;
-    void BuildRotZ(float);
-    void SetPos(CVector3);
-    void Translate(CVector3);
-    void Multiply(const CMatrix&, const CMatrix&);
-    void RotateX(float);
-    void RotateY(float);
-    void RotateZ(float);
-    void TransformVector(CVector3&, CVector3) const;
-    const CVector3& GetFront() const { return m_front; }
-    const CVector3& GetPos() const { return m_pos; }
+#include "game/CMatrix.h"
 
-    CVector3 m_right;
-    CVector3 m_front;
-    CVector3 m_up;
-    CVector3 m_pos;
-} __attribute__((aligned(16)));
 
 #include "game/CQuaternion.h"
 
@@ -429,7 +365,7 @@ void CPlayerObject::CommitUpdate() {
     if (g_bInMultiplayerMode) {
         if (m_flag397b) {
             CVector3 position = m_tm.GetPos();
-            position.d.v[2] += g_MPAnimMeshZOffset;
+            position.z += g_MPAnimMeshZOffset;
             m_mesh->SetPosition(position);
         } else {
             CMatrix tm(m_tm);
@@ -437,25 +373,25 @@ void CPlayerObject::CommitUpdate() {
             m_mesh->SetTMLocalToWorld(tm);
         }
         CVector3 direction = m_tm.GetPos();
-        direction.d.v[0] -= m_position.d.v[0];
-        direction.d.v[1] -= m_position.d.v[1];
-        direction.d.v[2] -= m_position.d.v[2];
-        direction.d.v[2] = 0.0f;
+        direction.x -= m_position.x;
+        direction.y -= m_position.y;
+        direction.z -= m_position.z;
+        direction.z = 0.0f;
         float speed = direction.Normalize();
         long type = 0;
         if (speed > 1.1920929e-07f) {
             CVector3 front = m_tm.GetFront();
             front.Normalize();
-            float dot = front.d.v[0] * direction.d.v[0] + front.d.v[1] * direction.d.v[1] + front.d.v[2] * direction.d.v[2];
+            float dot = front.x * direction.x + front.y * direction.y + front.z * direction.z;
             if (dot < -0.7071f) {
                 type = 3;
             } else if (dot < 0.7071f) {
-                front.d.v[2] = 0.0f;
-                direction.d.v[2] = 0.0f;
-                front.d.v[0] = front.d.v[1] * direction.d.v[2] - front.d.v[2] * direction.d.v[1];
-                front.d.v[1] = front.d.v[2] * direction.d.v[0] - front.d.v[0] * direction.d.v[2];
-                front.d.v[2] = front.d.v[0] * direction.d.v[1] - front.d.v[1] * direction.d.v[0];
-                if (front.d.v[2] > 0.0f)
+                front.z = 0.0f;
+                direction.z = 0.0f;
+                front.x = front.y * direction.z - front.z * direction.y;
+                front.y = front.z * direction.x - front.x * direction.z;
+                front.z = front.x * direction.y - front.y * direction.x;
+                if (front.z > 0.0f)
                     type = 2;
                 else
                     type = 1;
@@ -469,8 +405,8 @@ void CPlayerObject::CommitUpdate() {
     if (!m_flag396g) {
         IVolume* world = g_scene.m_world->GetWorldBoundingVolume(0);
         CVector3 start = m_tm.GetPos();
-        start.d.v[2] += 0.4f;
-        CLine3 line(start, CVector3(start.d.v[0], start.d.v[1], -1e30f));
+        start.z += 0.4f;
+        CLine3 line(start, CVector3(start.x, start.y, -1e30f));
         CVolFiber fiber(line);
         CCollision collision;
         CCDBObject::DisablePassThru(true);
@@ -480,8 +416,8 @@ void CPlayerObject::CommitUpdate() {
         if (result == 1) {
             if (toggle)
                 toggle = false;
-            m_localVelocity.d.v[0] = m_localVelocity.d.v[1] = m_localVelocity.d.v[2] = 0.0f;
-            m_velocity.d.v[0] = m_velocity.d.v[1] = m_velocity.d.v[2] = 0.0f;
+            m_localVelocity.x = m_localVelocity.y = m_localVelocity.z = 0.0f;
+            m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
             m_flag394b = 1;
             AttemptUpdate(0.0f);
             return;
@@ -490,7 +426,7 @@ void CPlayerObject::CommitUpdate() {
     } else {
         if (m_flag396h) {
             m_tm.BuildRotZ(m_rotation);
-            m_tm.SetPos(m_scriptPosition.d);
+            m_tm.SetPos(m_scriptPosition);
         }
         const CMatrix& eye = m_eyeMatrix;
         CMatrix tm(m_tm);
@@ -506,7 +442,7 @@ void CPlayerObject::CommitUpdate() {
     }
     ConstrainVelocity();
     m_position = CVector3(m_tm.GetPos());
-    m_crouchHeight = m_localCapsule.m_axis.GetEnd().d.v[2];
+    m_crouchHeight = m_localCapsule.m_axis.GetEnd().z;
     if (m_mountedWeapon) {
         m_mountedWeapon->Update(m_delta, !m_usingMountedWeapon);
         if (m_mountedWeapon->m_fired) {
