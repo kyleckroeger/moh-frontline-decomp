@@ -24,6 +24,29 @@ stays in moh-frontline-pc.
 
 - 2026-12-05: hA (item 1, shared headers) started; items 2-4 start as the matching agents finish.
 
+- 2026-12-06: run 2 launched (below). Stale uA LANDLOCK (scratch/loop3/LANDLOCK, 12-05 23:20, clean tree) released.
+
+## Run 2 (2026-12-06, maintainer approved "start all now")
+
+Four agents, same rules as the unattended run below (lock scratch/loop3/LANDLOCK, land.sh, small batches,
+~3 h or an hour without a landing). Each reads its predecessor's notes.md first, then writes its own in
+scratch/port1/NAME/notes.md.
+
+| NAME | Item | Predecessor notes | Work, in order |
+|---|---|---|---|
+| hA3 | 1 headers | scratch/port1/hA/notes.md (+ notes_landing.md) | land the 7 kept CStaticObject units; Q5 pointer-cast units (BSGO_Basic, CAIFilterObject ChooseTarget/ChooseMMGPoint users); the 4 IMovingSceneNode units now that CStaticObject.h exists; CPlayerObject units blocked only by their own CVector3/ISceneNode view |
+| rA2 | 2 routes | scratch/port1/rA/notes.md | first: land row 71 CStaticMesh::DrawNode (research/drafts/DrawNode.800f2090.cpp, ruling 4; it goes into the staticmesh_mshnode_copy unit, the 1 line left is the g_config relocation and must be 0 in the unit). Then re-prove the stale drafts (DrawNode, aim_cb, UpdateBoundingBox on m1_opening; the rest per rA's list); then routes for 3_3, 4_3, 5_2, 5_3, 6_2; then 7_2..7_8 with `pads 2` |
+| dA2 | 3 disc formats | scratch/port1/dA/notes.md | object collision, texture pack, BIF, motion data |
+| uA2 | 4 unowned data | scratch/port1/uA/notes.md + research/notes/unowned-data.md "What is left" | whole-file merges that free shared file statics (animst, matrix, compartment, dmesh, staticmesh); then the small tables left. Do NOT yet create data-only units or pick owners the evidence doesn't settle (questions 6, 7 below) |
+
+When dA2 or uA2 runs dry, its slot goes to a second header agent (hB, item 1: CWeapon, then CSoldierObject).
+
+Questions queued for the maintainer (run 2):
+6. (uA) May the decomp add units that contain only data (gcscratchpad g_scratch_pad, AX DSPCode axDspSlave, the
+   input tables)? Without them that data stays unowned.
+7. (uA) Owners the evidence doesn't settle (vgPadStatus pad vs ipad, sndfb/sndfxnummodules/filehead, vbltmrsub,
+   gFileSysOpts): pick one with the reasoning written down, or leave them for the port?
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
