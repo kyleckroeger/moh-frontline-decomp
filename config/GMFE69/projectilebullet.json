@@ -93,10 +93,9 @@
     },
     {
       "name": ".sdata",
-      "address": "0x8034e1d4",
-      "size": 80,
-      "type": 1,
-      "input_alignment": 4
+      "address": "0x8034e1d0",
+      "size": 84,
+      "type": 1
     },
     {
       "name": ".sbss",
@@ -371,7 +370,6 @@
     "IsDrawEnabled__7CBulletCFv": "0x800ccb7c",
     "IsUsed__10CRenderBinFv": "0x80073b84",
     "Load__8CTextureFR10CDmaPacketP11CRenderList": "0x80082a60",
-    "MP_PROJBULLET_DRAW_DELAY": "0x8034e1d0",
     "MarkForDestruction__8ISubjectFi": "0x800d8148",
     "MathFunRandomReal__Fff": "0x80092d60",
     "Move__16IMovingSceneNodeF8CVector3": "0x8001ae60",
@@ -429,7 +427,6 @@
   "discarded_local_functions": [],
   "sda_externals": [
     "CONTACT_EPSILON",
-    "MP_PROJBULLET_DRAW_DELAY",
     "g_bInMultiplayerMode",
     "g_pBulletFactory",
     "s_ClassInit__7CMatrix"

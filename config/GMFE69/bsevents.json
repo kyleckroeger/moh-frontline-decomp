@@ -64,6 +64,12 @@
       "address": "0x80197fe8",
       "size": 40,
       "type": 8
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034e7a0",
+      "size": 44,
+      "type": 8
     }
   ],
   "functions": [
@@ -174,48 +180,14 @@
     "Init__35BSUtilObjectInstanceMemoryAllocatorFPviii": "0x8003bdd0",
     "__dl__FPv": "0x8001ca2c",
     "__register_global_object": "0x801381bc",
-    "g_eProcessState": "0x8034e7c0",
-    "g_pBSEventMemory": "0x8034e7c4",
-    "g_pBSEventMemoryOffset": "0x8034e7c8",
-    "g_pCurrentProcessingEvent": "0x8034e7b4",
-    "g_pEventHashTable": "0x8034e7a0",
-    "g_pEventRecordArray": "0x8034e7a4",
-    "g_pEventRecordExecutionListHead": "0x8034e7ac",
-    "g_pEventRecordExecutionListTail": "0x8034e7b0",
-    "g_pFreeEventRecordHead": "0x8034e7a8",
-    "g_pImmediateEventQueue": "0x8034e7b8",
-    "g_pImmediateEventQueueTail": "0x8034e7bc",
     "g_piStackTop": "0x8034e7d8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [
-    "g_eProcessState",
-    "g_pBSEventMemory",
-    "g_pBSEventMemoryOffset",
-    "g_pCurrentProcessingEvent",
-    "g_pEventHashTable",
-    "g_pEventRecordArray",
-    "g_pEventRecordExecutionListHead",
-    "g_pEventRecordExecutionListTail",
-    "g_pFreeEventRecordHead",
-    "g_pImmediateEventQueue",
-    "g_pImmediateEventQueueTail"
-  ],
+  "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
-    "g_eProcessState",
-    "g_pBSEventMemory",
-    "g_pBSEventMemoryOffset",
-    "g_pCurrentProcessingEvent",
-    "g_pEventHashTable",
-    "g_pEventRecordArray",
-    "g_pEventRecordExecutionListHead",
-    "g_pEventRecordExecutionListTail",
-    "g_pFreeEventRecordHead",
-    "g_pImmediateEventQueue",
-    "g_pImmediateEventQueueTail",
     "g_piStackTop"
   ],
   "original_file": "bsevents.cpp",

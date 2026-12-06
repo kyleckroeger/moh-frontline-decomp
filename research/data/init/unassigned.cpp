@@ -21,12 +21,9 @@ const float TIME_STEP_EPSILON = 0.015625f;
 extern unsigned char g_scratch_pad[0x4000];
 void* SPR_BEGIN = g_scratch_pad;
 void* SPR_END = g_scratch_pad + 0x4000;
-int g_PauseScreenLockedController = -1;
-int g_FinalSinglePlayerController = -1;
 int g_NumPlayers = 1;
 
 // .sdata, after camera.cpp's RTTI records, before fader.cpp's.
-int g_soundStreamRequest = -1;
 
 // .sdata, after pumhandler.cpp's globals, before animated_volume.cpp's RTTI records.
 // UserInterface_xfilestime.cpp reads it as a float.

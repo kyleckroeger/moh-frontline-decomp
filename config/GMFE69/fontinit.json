@@ -40,6 +40,12 @@
       "address": "0x8014e334",
       "size": 132,
       "type": 1
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034f3a8",
+      "size": 4,
+      "type": 8
     }
   ],
   "functions": [
@@ -59,7 +65,6 @@
   "externals": {
     "FONT_create": "0x8014e3b8",
     "FONT_destroy": "0x8014e3fc",
-    "FONTstand": "0x8034f3a8",
     "FONTstandfile": "0x801910e0",
     "REAL_addexit": "0x801519b0",
     "REAL_removeexit": "0x80151a70"
@@ -69,9 +74,7 @@
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [
-    "FONTstand"
-  ],
+  "sda_externals": [],
   "original_file": "fontinit.cpp",
   "original_file_index": 12185
 }

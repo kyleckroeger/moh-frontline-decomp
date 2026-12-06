@@ -149,6 +149,8 @@ public:
     static CPublisher* sm_pThePublisher;
 };
 
+CPublisher* CPublisher::sm_pThePublisher;
+
 template class dwi::hash_map<ISubject*, CPublisher::SItem>;
 
 void CPublisher::PublishEvent(ISubject& subject, ESubjectEvent event) {

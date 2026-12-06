@@ -75,6 +75,12 @@
       "type": 8
     },
     {
+      "name": ".sbss",
+      "address": "0x8034e920",
+      "size": 1,
+      "type": 8
+    },
+    {
       "name": ".sdata2",
       "address": "0x8034fb30",
       "size": 24,
@@ -159,7 +165,6 @@
     "__ct__21CAIFilterRealPositionFv": "0x800523c8",
     "__dl__FPv": "0x8001ca2c",
     "__register_global_object": "0x801381bc",
-    "g_alarm_activated": "0x8034e920",
     "g_iCurrentBIFIndex": "0x8034e77c",
     "g_pBuiltInFunctions": "0x8034e778"
   },
@@ -169,7 +174,6 @@
   "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
-    "g_alarm_activated",
     "g_iCurrentBIFIndex",
     "g_pBuiltInFunctions"
   ],

@@ -32,6 +32,10 @@ extern "C" void GXDrawDone();
 extern "C" void MEM_free(void*);
 void* DWI_allocalign(const char*, int, int, int);
 
+// The file's globals in the original's section order.
+bool g_bEmptyList = true;
+bool g_bClearRenderList = true;
+static unsigned int g_ClearValue = 0xbeefcace;
 extern bool g_bEmptyList;
 extern bool g_bClearRenderList;
 extern unsigned int g_ClearValue;

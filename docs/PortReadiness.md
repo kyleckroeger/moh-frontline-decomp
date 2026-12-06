@@ -442,7 +442,7 @@ whole-file units now define the data the image placed from the original: sound.c
 36,264 B; the matching `research/data/` definitions are removed.
 A second batch (23 units: the screen-tool export files with their strings, the MPEG decoder's
 globals, the built-in font, EA sound tables) gives `.bss` 59,340 B, `.data` 20,234 B, `.rodata`
-9,185 B, `.sbss` 768 B, `.sdata` 714 B unowned. What is left needs data-only units, whole-file
+9,185 B, `.sbss` 768 B, `.sdata` 714 B unowned. A third batch (23 units' small globals) gives `.sbss` 575 B and `.sdata` 664 B. What is left needs data-only units, whole-file
 merges (file statics shared by fragments) or an owner the evidence doesn't settle.
 
 Exit: the pure-source link has no undefined symbols, then boots, then passes the step 1

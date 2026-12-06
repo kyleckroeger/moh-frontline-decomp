@@ -69,6 +69,12 @@
       "type": 8
     },
     {
+      "name": ".sdata",
+      "address": "0x8034e2c8",
+      "size": 8,
+      "type": 1
+    },
+    {
       "name": ".sbss",
       "address": "0x8034ec98",
       "size": 5,
@@ -187,7 +193,6 @@
     "__dt__7IStudioFv": "0x8008b8b8",
     "__nw__FUl": "0x8001cb60",
     "g_NumPlayers": "0x8034e2d0",
-    "g_PauseScreenLockedController": "0x8034e2c8",
     "g_Shell": "0x80195090",
     "g_bInMultiplayerMode": "0x8034eca5",
     "g_cheats": "0x80196a94",
@@ -209,7 +214,6 @@
   "discarded_local_functions": [],
   "sda_externals": [
     "g_NumPlayers",
-    "g_PauseScreenLockedController",
     "g_bInMultiplayerMode"
   ],
   "original_file": "Pause.cpp",

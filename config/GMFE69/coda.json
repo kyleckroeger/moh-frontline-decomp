@@ -40,6 +40,12 @@
       "address": "0x80168818",
       "size": 16,
       "type": 1
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034f4e8",
+      "size": 8,
+      "type": 8
     }
   ],
   "functions": [
@@ -56,19 +62,13 @@
       "binding": 1
     }
   ],
-  "externals": {
-    "CODADelete__3SND": "0x8034f4ec",
-    "CODANew__3SND": "0x8034f4e8"
-  },
+  "externals": {},
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [
-    "CODADelete__3SND",
-    "CODANew__3SND"
-  ],
+  "sda_externals": [],
   "original_file": "coda.cpp",
   "original_file_index": 13251
 }

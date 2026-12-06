@@ -42,6 +42,12 @@
       "address": "0x8008b00c",
       "size": 16,
       "type": 1
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034ea98",
+      "size": 8,
+      "type": 8
     }
   ],
   "functions": [
@@ -52,19 +58,13 @@
       "binding": 1
     }
   ],
-  "externals": {
-    "LibraryInfo": "0x8034ea9c",
-    "ScreenInfo": "0x8034ea98"
-  },
+  "externals": {},
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [
-    "LibraryInfo",
-    "ScreenInfo"
-  ],
+  "sda_externals": [],
   "original_file": "isexportdefs.cpp",
   "original_file_index": 5231
 }

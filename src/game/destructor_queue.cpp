@@ -61,6 +61,8 @@ public:
     static CDestructorQueue* sm_pSingleton;
 };
 
+CDestructorQueue* CDestructorQueue::sm_pSingleton;
+
 void CDestructorQueue::Execute() {
     DestructorQueueEntryView* dst = sm_pSingleton->m_entries;
     DestructorQueueEntryView* src = sm_pSingleton->m_entries;

@@ -66,6 +66,12 @@
       "address": "0x801aaad0",
       "size": 296,
       "type": 8
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034e900",
+      "size": 1,
+      "type": 8
     }
   ],
   "functions": [
@@ -134,7 +140,6 @@
     "__construct_array": "0x8013834c",
     "__destroy_arr": "0x801382d4",
     "__dl__FPv": "0x8001ca2c",
-    "f_bObstacleAvoidanceLinesInitialized": "0x8034e900",
     "memcpy": "0x800094f8"
   },
   "undefined_in_discarded_code": [],
@@ -142,9 +147,7 @@
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [
-    "f_bObstacleAvoidanceLinesInitialized"
-  ],
+  "sda_externals": [],
   "original_file": "ObstacleAvoidance.cpp",
   "original_file_index": 2213,
   "pooled_sections": [

@@ -56,6 +56,8 @@ static PrintChannelView PRINTchannellist[64] = {
     {"capture", 0, 1},
 };
 extern PrintDeviceView PRINTdevicelist[];
+// The file's globals in the original's section order.
+int PRINTinitialized;
 extern int PRINTinitialized;
 
 extern "C" void PRINT_setdevicestate(int device, int state);

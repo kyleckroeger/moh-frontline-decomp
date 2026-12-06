@@ -36,6 +36,16 @@ extern "C" void* MEM_resize(void*, unsigned int);
 extern "C" unsigned int MEM_size(void*);
 extern "C" int MEM_totalunused(int);
 
+// The file's globals in the original's section order.
+int g_frame_cache_used;
+volatile bool g_bDMAToARAM;
+volatile bool g_bDMAToMRAM;
+unsigned long end;
+unsigned int g_amount_allocated;
+unsigned int g_num_allocations;
+char* g_anim_copy_memory;
+unsigned int g_anim_copy_memory_sz;
+unsigned int g_anim_copy_memory_cur;
 extern unsigned int g_amount_allocated;
 extern unsigned int g_num_allocations;
 extern char* g_anim_copy_memory;

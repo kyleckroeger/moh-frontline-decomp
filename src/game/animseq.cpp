@@ -47,7 +47,9 @@ static unsigned short _ParseForFrame(AnimSeqAnimInfo_t*, float, unsigned char);
 bool _AnimDoUserOpcodeSkipCallback(unsigned short);
 bool _AnimDoUserOpcodeCallback(unsigned short);
 
-extern "C" AnimSeqAnimInfo_t* _AnimSeq_CurrentInfo;
+extern "C" {
+AnimSeqAnimInfo_t* _AnimSeq_CurrentInfo;
+}
 
 // Inferred helper: the body of AnimSeqSetRate, inlined into
 // AnimSeqScaleDuration.

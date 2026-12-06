@@ -458,6 +458,8 @@ struct CheatsView {
 
 extern CheatsView g_cheats;
 extern bool g_bInMultiplayerMode;
+// The file's globals in the original's section order.
+float MP_PROJBULLET_DRAW_DELAY = 1.0f;
 extern float MP_PROJBULLET_DRAW_DELAY;
 float MathFunRandomReal(float, float);
 

@@ -100,3 +100,6 @@ int SNDAEMSI_addmodulebank(void* data, char* name, int flag, void* (*realloc)(vo
     sndaems.banks[slot] = bank;
     return slot;
 }
+
+/* The AEMS entry hook for adding a module bank (.sdata), set to this file's function. */
+int (*SNDAEMS_addmodulebank)(void*, char*, int, void* (*)(void*, int, int)) = SNDAEMSI_addmodulebank;

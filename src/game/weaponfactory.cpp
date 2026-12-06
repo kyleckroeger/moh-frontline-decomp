@@ -142,6 +142,10 @@ public:
     static CStaticObject* AllocateStaticObject(int, int);
 };
 
+struct CStaticObject;
+// The file's globals in the original's section order.
+CStaticObject* g_pStaticObjectMuzzleFlashNPC;
+CStaticObject* g_pStaticObjectMuzzleFlashPlayer;
 extern CStaticObject* g_pStaticObjectMuzzleFlashNPC;
 extern CStaticObject* g_pStaticObjectMuzzleFlashPlayer;
 

@@ -36,6 +36,9 @@ public:
     static CAIObject* s_paioTarget;
 };
 
+CAIObject* CAIStatus::s_paioAttacker;
+CAIObject* CAIStatus::s_paioTarget;
+
 inline int CAIStatus::GetVarValue(aistatus_var var) const {
     int value = 0;
     switch (var) {

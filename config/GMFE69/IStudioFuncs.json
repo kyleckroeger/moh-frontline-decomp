@@ -57,6 +57,12 @@
       "type": 1
     },
     {
+      "name": ".sbss",
+      "address": "0x8034eaa0",
+      "size": 12,
+      "type": 8
+    },
+    {
       "name": ".sdata2",
       "address": "0x803501a8",
       "size": 24,
@@ -115,9 +121,6 @@
     "TLT_LoadFileFromShellBigFile__FPCcPi": "0x8001dbe4",
     "TLT_LoadFileNormal__FPCcPii": "0x8001d308",
     "g_LevelBigFileSize": "0x8034e758",
-    "g_fScaleValueX": "0x8034eaa0",
-    "g_fScaleValueY": "0x8034eaa4",
-    "g_fScaleValueZ": "0x8034eaa8",
     "g_matStack": "0x8034eab8",
     "g_pLevelBigFile": "0x8034e750",
     "szShellBigFileName": "0x8034de08"
@@ -132,9 +135,6 @@
   "sda_externals": [
     "ScreenInfo",
     "g_LevelBigFileSize",
-    "g_fScaleValueX",
-    "g_fScaleValueY",
-    "g_fScaleValueZ",
     "g_matStack",
     "g_pLevelBigFile",
     "szShellBigFileName"

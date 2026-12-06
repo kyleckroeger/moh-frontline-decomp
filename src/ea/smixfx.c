@@ -29,6 +29,17 @@ struct FXMODULEVIEW {
     unsigned char field01[19];
 };
 
+struct MIXFXHEADERVIEW;
+struct SRCSTATE;
+struct MIXFXHEADVIEW;
+// The file's globals in the original's section order.
+MIXFXHEADERVIEW* pheaderinfo;
+SRCSTATE** pfilterlist;
+MIXFXHEADVIEW** phead;
+FXMODULEVIEW* plisthead;
+void* pconhead; /* not used in this file; type not known */
+int lastoutputchannels; /* not used in this file */
+int validstructoutputs;
 extern FXMODULEVIEW* plisthead;
 
 static int FXfilterindex;

@@ -66,6 +66,12 @@
       "type": 8
     },
     {
+      "name": ".sbss",
+      "address": "0x8034eca8",
+      "size": 16,
+      "type": 8
+    },
+    {
       "name": ".sdata2",
       "address": "0x80350fa8",
       "size": 32,
@@ -224,10 +230,6 @@
     "SYNCTASK_del": "0x8015233c",
     "TIMER_gettick": "0x80151e00",
     "TIMERhz": "0x8034f3e4",
-    "pathService": "0x8034ecb0",
-    "pathTimer": "0x8034ecb4",
-    "pathabortmsg": "0x8034eca8",
-    "pathprintf": "0x8034ecac",
     "printf": "0x8013dc88",
     "sprintf": "0x8013dab4"
   },
@@ -237,11 +239,7 @@
   "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
-    "TIMERhz",
-    "pathService",
-    "pathTimer",
-    "pathabortmsg",
-    "pathprintf"
+    "TIMERhz"
   ],
   "original_file": "pathxSND.c",
   "original_file_index": 8920

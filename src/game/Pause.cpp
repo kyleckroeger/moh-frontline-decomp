@@ -165,6 +165,9 @@ extern bool g_bInMultiplayerMode;
 extern int g_NumPlayers;
 extern CScene g_scene;
 extern CInputManager g_inputMgr;
+// The file's globals in the original's section order.
+int g_PauseScreenLockedController = -1;
+int g_FinalSinglePlayerController = -1; // used by the shell; the original places it in this file
 extern int g_PauseScreenLockedController;
 extern CheatsView g_cheats;
 extern ObjectiveTextTableView umTable;

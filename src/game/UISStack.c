@@ -110,6 +110,8 @@ void UISStringFormat(UISScrData_t*, UISString_t*, UISString_t*, unsigned long, U
 void UISUpdateVisibility(UISInfo_t*, UISScreen_t*, unsigned long, void*, unsigned long);
 
 static UISParam_t uisFormatStringStack[20];
+// The file's globals in the original's section order.
+unsigned char uisEventNotProcess;
 extern unsigned char uisEventNotProcess;
 
 #define LONGC(v)                           \

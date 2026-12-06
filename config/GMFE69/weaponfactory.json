@@ -63,6 +63,12 @@
       "type": 1
     },
     {
+      "name": ".sbss",
+      "address": "0x8034ec78",
+      "size": 8,
+      "type": 8
+    },
+    {
       "name": ".sdata2",
       "address": "0x80350e50",
       "size": 6,
@@ -174,8 +180,6 @@
     "__vt__11CStaticMesh": "0x8018b4f0",
     "g_Shell": "0x80195090",
     "g_bInMultiplayerMode": "0x8034eca5",
-    "g_pStaticObjectMuzzleFlashNPC": "0x8034ec78",
-    "g_pStaticObjectMuzzleFlashPlayer": "0x8034ec7c",
     "memcpy": "0x800094f8",
     "strcmp": "0x8013fed4",
     "strcpy": "0x80140040",
@@ -187,9 +191,7 @@
   "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
-    "g_bInMultiplayerMode",
-    "g_pStaticObjectMuzzleFlashNPC",
-    "g_pStaticObjectMuzzleFlashPlayer"
+    "g_bInMultiplayerMode"
   ],
   "original_file": "weaponfactory.cpp",
   "original_file_index": 8328

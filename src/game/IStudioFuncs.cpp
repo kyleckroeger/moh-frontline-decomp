@@ -42,6 +42,10 @@ public:
 };
 
 extern CMatrixStack* g_matStack;
+// The file's globals in the original's section order.
+float g_fScaleValueX;
+float g_fScaleValueY;
+float g_fScaleValueZ;
 extern float g_fScaleValueX;
 extern float g_fScaleValueY;
 extern float g_fScaleValueZ;

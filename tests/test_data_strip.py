@@ -95,18 +95,21 @@ class DataStripping(unittest.TestCase):
             validate_object(Elf32(strip_objects(compiled, unit)), unit)
 
     def test_input_alignment_relaxes_only_the_section_header(self):
-        compiled = (self.build / 'units/smixfx/compiled.o').read_bytes()
-        unit = json.loads((CONFIG / 'smixfx.json').read_text())
-        before, after = Elf32(compiled), Elf32(strip_objects(compiled, unit))
+        compiled = (self.build / 'units/staticobjfactory/compiled.o').read_bytes()
+        unit = json.loads((CONFIG / 'staticobjfactory.json').read_text())
         sbss = next(s for s in unit['sections'] if s['name'] == '.sbss')
         self.assertEqual((int(sbss['address'], 16) % 8, sbss['input_alignment']), (4, 4))
+        # Stripping with and without the input alignment differs only in the .sbss header.
+        plain = json.loads(json.dumps(unit))
+        del next(s for s in plain['sections'] if s['name'] == '.sbss')['input_alignment']
+        before, after = Elf32(strip_objects(compiled, plain)), Elf32(strip_objects(compiled, unit))
         for old, new in zip(before.sections, after.sections):
             expected = 4 if old['name'] == '.sbss' else old['alignment']
             self.assertEqual((old['alignment'], new['alignment']), (old['alignment'], expected), old['name'])
             self.assertEqual(dict(old, alignment=0), dict(new, alignment=0))
 
     def test_input_alignment_needs_a_4_mod_8_placement(self):
-        unit = json.loads((CONFIG / 'smixfx.json').read_text())
+        unit = json.loads((CONFIG / 'staticobjfactory.json').read_text())
         validate_units(self.original, [unit])
         mutated = json.loads(json.dumps(unit))
         next(s for s in mutated['sections'] if s['name'] == '.text')['input_alignment'] = 4
@@ -119,8 +122,8 @@ class DataStripping(unittest.TestCase):
             validate_units(self.original, [pad])
 
     def test_input_alignment_only_relaxes_data(self):
-        compiled = (self.build / 'units/smixfx/compiled.o').read_bytes()
-        unit = json.loads((CONFIG / 'smixfx.json').read_text())
+        compiled = (self.build / 'units/staticobjfactory/compiled.o').read_bytes()
+        unit = json.loads((CONFIG / 'staticobjfactory.json').read_text())
         next(s for s in unit['sections'] if s['name'] == '.text')['input_alignment'] = 4
         with self.assertRaisesRegex(ValueError, 'only relax compiler data alignment'):
             strip_objects(compiled, unit)

@@ -198,7 +198,18 @@ struct ShadowResourceView {
 
 ShapeFile* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
+struct ShapeFile;
+// The file's globals in the original's section order.
+static float g_zDeltaMin;
+static ShapeFile* g_pImageData;
 extern ShapeFile* g_pImageData;
+// The file's globals in the original's section order.
+static float g_FadeDistance = 30.0f;
+static float g_ShadowAlpha = 0.25f;
+static float g_ProjectionDistance = 3.0f;
+static float g_ProjectionHeight = 1.5f;
+static float g_ShadowScale = 1.5f;
+static float g_zDeltaMax = 1.0f;
 extern float g_FadeDistance;
 extern float g_ShadowAlpha;
 extern float g_ProjectionDistance;

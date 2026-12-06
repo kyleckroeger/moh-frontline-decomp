@@ -49,6 +49,7 @@
       "address": "0x8000f648",
       "size": 56,
       "type": 1,
+      "linked_offset": 0,
       "linked_size": 64,
       "stripped_objects": [
         "@143"
@@ -59,6 +60,7 @@
       "address": "0x80016268",
       "size": 84,
       "type": 1,
+      "linked_offset": 0,
       "linked_size": 96,
       "stripped_objects": [
         "@144"
@@ -68,6 +70,12 @@
       "name": ".rodata",
       "address": "0x8017a118",
       "size": 11,
+      "type": 1
+    },
+    {
+      "name": ".sdata",
+      "address": "0x8034e318",
+      "size": 8,
       "type": 1
     }
   ],
@@ -142,28 +150,19 @@
   "externals": {
     "DWI_allocalign__FPCciii": "0x8001c8ec",
     "GXDrawDone": "0x8012bff0",
-    "MEM_free": "0x8014f83c",
-    "__dl__FPv": "0x8001ca2c",
-    "g_ClearValue": "0x8034e31c",
-    "g_bClearRenderList": "0x8034e319",
-    "g_bEmptyList": "0x8034e318",
     "Init__10CRenderBinFv": "0x80073b2c",
     "IsUsed__10CRenderBinFv": "0x80073b84",
     "Link__10CRenderBinFP7CDmaTagR10CDmaPacket": "0x80076e20",
-    "Render__10CRenderBinFR10CDmaPacketPv": "0x80076e18"
+    "MEM_free": "0x8014f83c",
+    "Render__10CRenderBinFR10CDmaPacketPv": "0x80076e18",
+    "__dl__FPv": "0x8001ca2c"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [
-    "g_ClearValue"
-  ],
+  "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [
-    "g_ClearValue",
-    "g_bClearRenderList",
-    "g_bEmptyList"
-  ],
+  "sda_externals": [],
   "original_file": "renderlist.cpp",
   "original_file_index": 9344,
   "weak_duplicates": [

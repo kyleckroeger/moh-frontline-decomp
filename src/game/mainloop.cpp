@@ -374,6 +374,7 @@ CBulletFactory g_BulletFactory;
 CWeaponFactory g_WeaponFactory;
 CBulletDecalManager g_BulletDecalManager;
 char g_soundStreamFilename[256]; // set by the shell; the original places it in this file's .bss
+int g_soundStreamRequest = -1; // set by the shell, with g_soundStreamFilename
 
 void LoadLevelSettings();
 

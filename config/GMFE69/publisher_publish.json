@@ -54,6 +54,12 @@
       "address": "0x800155fc",
       "size": 24,
       "type": 1
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034ec80",
+      "size": 4,
+      "type": 8
     }
   ],
   "functions": [
@@ -70,17 +76,13 @@
       "binding": 1
     }
   ],
-  "externals": {
-    "sm_pThePublisher__10CPublisher": "0x8034ec80"
-  },
+  "externals": {},
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [
-    "sm_pThePublisher__10CPublisher"
-  ],
+  "sda_externals": [],
   "original_file": "publisher.cpp",
   "original_file_index": 8359
 }

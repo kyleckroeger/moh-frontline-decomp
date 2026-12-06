@@ -60,6 +60,12 @@
       "address": "0x80183598",
       "size": 56,
       "type": 1
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034e8f0",
+      "size": 8,
+      "type": 8
     }
   ],
   "functions": [
@@ -89,19 +95,14 @@
     "ComputeStatusLOSValue__9CAIObjectFP9CAIObject": "0x8004cf48",
     "ComputeStatusThreatValue__9CAIObjectFP9CAIObject": "0x8004d0fc",
     "ComputeStatusVisibility__9CAIObjectFP9CAIObject": "0x8004d310",
-    "__dl__FPv": "0x8001ca2c",
-    "s_paioAttacker__9CAIStatus": "0x8034e8f0",
-    "s_paioTarget__9CAIStatus": "0x8034e8f4"
+    "__dl__FPv": "0x8001ca2c"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [
-    "s_paioAttacker__9CAIStatus",
-    "s_paioTarget__9CAIStatus"
-  ],
+  "sda_externals": [],
   "original_file": "AIStatus.cpp",
   "original_file_index": 2109
 }

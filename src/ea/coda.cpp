@@ -1,7 +1,7 @@
 // Allocation hooks for the sound library's CODA (codec) layer.
 namespace SND {
-extern void* (*CODANew)(unsigned long);
-extern void (*CODADelete)(void*);
+void* (*CODANew)(unsigned long);
+void (*CODADelete)(void*);
 
 void CODASetNew(void* (*allocate)(unsigned long)) {
     CODANew = allocate;

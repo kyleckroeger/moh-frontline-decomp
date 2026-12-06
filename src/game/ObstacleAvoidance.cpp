@@ -247,6 +247,8 @@ public:
 CVector3 f_rv3ObstacleAvoidanceLines[13];
 float f_rrObstacleAvoidanceLineAngleMin[11];
 float f_rrObstacleAvoidanceLineAngleMax[11];
+// The file's globals in the original's section order.
+bool f_bObstacleAvoidanceLinesInitialized;
 extern bool f_bObstacleAvoidanceLinesInitialized;
 
 /* Inferred: the line sector containing the angle, else the centre line. */

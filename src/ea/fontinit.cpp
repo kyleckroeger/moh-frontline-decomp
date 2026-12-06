@@ -1,6 +1,8 @@
 // FONT_init/FONT_restore: create the standard font once and destroy it again
 // at exit.
 extern "C" {
+// The file's globals in the original's section order.
+void* FONTstand;
 extern void* FONTstand;
 extern char FONTstandfile[];
 void* FONT_create(void*);

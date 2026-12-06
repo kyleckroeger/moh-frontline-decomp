@@ -249,6 +249,8 @@ template <class T> __declspec(weak) void list<T>::reserve(int capacity, char* na
 
 extern BSBuiltinView* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
+// The file's globals in the original's section order.
+bool g_alarm_activated;
 extern bool g_alarm_activated;
 
 dwi::list<AlarmInfo> g_alarms;

@@ -82,9 +82,15 @@
     },
     {
       "name": ".sdata",
-      "address": "0x8034dd58",
-      "size": 8,
+      "address": "0x8034dd40",
+      "size": 32,
       "type": 1
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034ea58",
+      "size": 8,
+      "type": 8
     }
   ],
   "functions": [
@@ -141,40 +147,14 @@
     "__dt__7CVolBoxFv": "0x800c5458",
     "__vt__7CVolBox": "0x801894f4",
     "__vt__7IVolume": "0x80181e28",
-    "g_FadeDistance": "0x8034dd40",
-    "g_ProjectionDistance": "0x8034dd48",
-    "g_ProjectionHeight": "0x8034dd4c",
-    "g_ShadowAlpha": "0x8034dd44",
-    "g_ShadowScale": "0x8034dd50",
-    "g_config": "0x80196a80",
-    "g_pImageData": "0x8034ea5c",
-    "g_zDeltaMax": "0x8034dd54",
-    "g_zDeltaMin": "0x8034ea58"
+    "g_config": "0x80196a80"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [
-    "g_FadeDistance",
-    "g_ProjectionDistance",
-    "g_ProjectionHeight",
-    "g_ShadowAlpha",
-    "g_ShadowScale",
-    "g_pImageData",
-    "g_zDeltaMax",
-    "g_zDeltaMin"
-  ],
+  "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [
-    "g_FadeDistance",
-    "g_ProjectionDistance",
-    "g_ProjectionHeight",
-    "g_ShadowAlpha",
-    "g_ShadowScale",
-    "g_pImageData",
-    "g_zDeltaMax",
-    "g_zDeltaMin"
-  ],
+  "sda_externals": [],
   "original_file": "shadow.cpp",
   "original_file_index": 4202,
   "pooled_sections": [

@@ -89,6 +89,20 @@ struct BSMachineThread_struct {
     unsigned short flags;
 };
 
+struct EventBucketView;
+struct EventRecordView;
+// The file's globals in the original's section order.
+static EventBucketView* g_pEventHashTable;
+static EventRecordView* g_pEventRecordArray;
+static EventRecordView* g_pFreeEventRecordHead;
+static EventRecordView* g_pEventRecordExecutionListHead;
+static EventRecordView* g_pEventRecordExecutionListTail;
+static EventRecordView* g_pCurrentProcessingEvent;
+static EventRecordView* g_pImmediateEventQueue;
+static EventRecordView* g_pImmediateEventQueueTail;
+static int g_eProcessState;
+static char* g_pBSEventMemory;
+static int g_pBSEventMemoryOffset;
 extern int g_eProcessState;
 
 

@@ -19,11 +19,6 @@ struct CSoundStream;
 typedef void (*PADSamplingCallback)(); // view: the real signature is in the source that calls it
 struct MIXFXHEADERVIEW;
 struct SRCSTATE;
-class CAIStatus {
-public:
-    static CAIObject* s_paioAttacker;
-    static CAIObject* s_paioTarget;
-};
 class CPerformanceCount {
 public:
     static int m_ModeCounter0;
@@ -43,27 +38,7 @@ BSClass_struct* g_pcClassList;
 int g_iGermanCreationQueueHeadIndex;
 int g_iGermanCreationQueueTailIndex;
 int g_iAIObjectCount;
-CAIObject* CAIStatus::s_paioAttacker;
-CAIObject* CAIStatus::s_paioTarget;
-bool f_bObstacleAvoidanceLinesInitialized;
-bool g_alarm_activated;
-int g_frame_cache_used;
-volatile bool g_bDMAToARAM;
-volatile bool g_bDMAToMRAM;
-unsigned long end;
-unsigned int g_amount_allocated;
-unsigned int g_num_allocations;
-char* g_anim_copy_memory;
-unsigned int g_anim_copy_memory_sz;
-unsigned int g_anim_copy_memory_cur;
-AnimSeqAnimInfo_t* _AnimSeq_CurrentInfo;
 UISErrorFnc_t RuntimeErrorFnc;
-unsigned char uisEventNotProcess;
-void* ScreenInfo;
-LibraryInfoView* LibraryInfo;
-float g_fScaleValueX;
-float g_fScaleValueY;
-float g_fScaleValueZ;
 float g_fScriptExplosionVelocityScaleOnPlayer;
 float g_fScriptExplosionHeightScaleOnPlayer;
 CStaticObject* g_pStaticObjectGrenade;
@@ -71,15 +46,9 @@ CStaticObject* g_pStaticObjectBazooka;
 CStaticObject* g_pStaticObjectStickGrenade;
 CStaticObject* g_pStaticObjectKnife;
 CStaticObject* g_pStaticObjectWrench;
-void* g_pStaticObjectMuzzleFlashNPC;
-ISceneNode* g_pStaticObjectMuzzleFlashPlayer;
 CSoundStream* pSoundStream;
 bool g_bIsRubberGrenadeCheatEnabled;
 bool g_bInMultiplayerMode;
-unsigned char pathabortmsg[0x4]; // no source names its type yet
-unsigned char pathprintf[0x4]; // no source names its type yet
-unsigned char pathService[0x4]; // no source names its type yet
-unsigned char pathTimer[0x4]; // no source names its type yet
 int CPerformanceCount::m_ModeCounter0;
 int CPerformanceCount::m_ModeCounter1;
 PATHSTATEVIEW* pfstate;
@@ -89,11 +58,9 @@ signed char paused;
 unsigned int pfactive;
 int milliseconds;
 unsigned char errno[0x4]; // no source names its type yet
-void* FONTstand;
 int giPADStarted;
 PADSamplingCallback OldCallBack;
 int mb_default;
-int PRINTinitialized;
 volatile int vblticks;
 int TIMERhz;
 volatile int ticks;
@@ -105,13 +72,6 @@ void* MIXplayinitfn;
 void* MIXplayfn;
 void* MIXstopfn;
 void* MIXsetpitchfn;
-MIXFXHEADERVIEW* pheaderinfo;
-SRCSTATE** pfilterlist;
-void** phead;
-void* plisthead;
-void* pconhead;
-int lastoutputchannels;
-int validstructoutputs;
 void* modlist;
 void* conlist;
 int SNDMIXfxv2inited;

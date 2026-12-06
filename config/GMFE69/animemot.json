@@ -70,6 +70,12 @@
       "type": 8
     },
     {
+      "name": ".sbss",
+      "address": "0x8034e940",
+      "size": 32,
+      "type": 8
+    },
+    {
       "name": ".sdata2",
       "address": "0x8034fc70",
       "size": 24,
@@ -205,16 +211,7 @@
     "MEM_totalunused": "0x8014f4b8",
     "OSGetTick": "0x80116a58",
     "VIWaitForRetrace": "0x8011b738",
-    "end": "0x8034e948",
     "g_ARAM_poolman": "0x8034e930",
-    "g_amount_allocated": "0x8034e94c",
-    "g_anim_copy_memory": "0x8034e954",
-    "g_anim_copy_memory_cur": "0x8034e95c",
-    "g_anim_copy_memory_sz": "0x8034e958",
-    "g_bDMAToARAM": "0x8034e944",
-    "g_bDMAToMRAM": "0x8034e945",
-    "g_frame_cache_used": "0x8034e940",
-    "g_num_allocations": "0x8034e950",
     "memcpy": "0x800094f8",
     "printf": "0x8013dc88"
   },
@@ -224,16 +221,7 @@
   "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
-    "end",
-    "g_ARAM_poolman",
-    "g_amount_allocated",
-    "g_anim_copy_memory",
-    "g_anim_copy_memory_cur",
-    "g_anim_copy_memory_sz",
-    "g_bDMAToARAM",
-    "g_bDMAToMRAM",
-    "g_frame_cache_used",
-    "g_num_allocations"
+    "g_ARAM_poolman"
   ],
   "original_file": "animemot.cpp",
   "original_file_index": 2906
