@@ -63,6 +63,10 @@ small-data constants. For the port, a logically correct draft may be usable befo
 it matches. Earlier attempts at each function are in `research/log/`: search there
 before retrying one.
 
+Why each row left after the 2026-12-02 tier A run still does not match, and what finding would
+reopen it, is in [`research/notes/known-unmatched.md`](../research/notes/known-unmatched.md)
+(30 rows, grouped by blocking mechanism).
+
 ## Partial-source sweep
 
 As of 2026-11-08 the main goal is logically correct source for every remaining

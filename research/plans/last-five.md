@@ -25,3 +25,5 @@ declined forms (67, 89, 90) and tier C differences look like compiler internals.
 2. DONE 2026-12-05 (218/218 header users kept). Housekeeping from the 11-30 rulings: header trial moving UpdateAnimation's free `operator*(float, const CVector3&)`
    and `SetNegative` into include/game/CVector3.h (dE2's worktree method, scratch/loop7/dE2).
 3. Tier B capped pass, then the tier C list, then the player.cpp merge.
+   The tier C list is done (2026-12-05): research/notes/known-unmatched.md, which covers tier C, the parked tier A rows, the
+   decision rows, `__sinit_compartment_cpp` and InitMultiplayer.
