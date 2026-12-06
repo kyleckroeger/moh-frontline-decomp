@@ -177,6 +177,17 @@ CDMesh::Init); WeaponProperties +0x28 holds a record index before it holds a poi
 (j) objcreate_swap's tank records: `typedef MOH_enemy_Struct MOH_tank_Struct;` with a comment that the layout is
     inferred from the shared health/weapons offsets (decision (h)).
 
+hB2 done 12-06 (cee6420b..409f528f, ~160 moves: IVolume family returns int; CCollision 10 -> 2; new CParticleSystem.h,
+CAIDoodad.h, CAISoldierDoodad.h, CCharacterShadow.h, SClsnContact.h). Relaunched as hB3.
+Coordinator decisions on hB2's questions (reversible):
+(k) SwitchWeapon: the two units compile `slot >> 7` and `slot / 128` differently, so they were different source. Add
+    the header inline with one body (the form the most users have); the other unit writes its expression out at the
+    call site on the header's field instead of keeping its own view.
+(l) Decision (c) refined: the defining file's names win when it uses the fields for what they mean; when it only
+    copies them, the readers' use decides (SClsnContact +0 m_normal, +0x10 m_position accepted).
+(m) b55b02d3's project_build change is accepted: only externals listed in the unit's weak_duplicates may be
+    unreferenced, so the checker stays tight.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
