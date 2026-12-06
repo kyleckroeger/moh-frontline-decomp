@@ -263,7 +263,7 @@
     "src/ea/smemman.c": "761aa9f6f526f20faf116a96ecccf9d0436e31802f40a266af28f39899f5275c",
     "src/ea/smix_restorefx2.c": "ab52a882e68bb529411a2a5dc2fc5732ef69f481f28e769c4e68fed04a0fb2ba",
     "src/ea/smixc.c": "d72ae89323bd6d4b639820f99931a5b3e179e87bad9466dd45091ab22f60f90d",
-    "src/ea/smixer.c": "8ca9db8b2777fb282e026ffbc9ec4e9e8c500fd03d867c3f758a6c531c93d5fa",
+    "src/ea/smixer.c": "b20a8e1c47ffd086d06ebbe45b43d07ba63b331fd4b81969e4713c3fe2f7a365",
     "src/ea/smixer_create.c": "f91636251d802cefdba99fdedd61ce052f522bfc16c7e72a033f09f4abd73843",
     "src/ea/smixer_destroy.c": "a6a97733c892887be40ae6f1db014e248827a1ffaec14fca7a25cbf8f314a1a8",
     "src/ea/smixer_dry.c": "f550454e9a28a0dbe8b0f1961e30a48087bf300111badf38e7d0d81a913e2ee2",
@@ -920,7 +920,7 @@
     "src/game/staticmesh_mshnode_copy.cpp": "0af44968aa20ea5809fe141c43fc83ca57a9e5747cea2959e0e9c1ac345e4d44",
     "src/game/staticmesh_render.cpp": "bdd2c2cf5834866e034345d12c84f7b511f34a59a702092dbba1d015b99f83a0",
     "src/game/staticmesh_simplebin.cpp": "64eef49a6cf097400f67a7c0cb6970560904b3a39a5c4205c919bc385e3b9cf6",
-    "src/game/staticobjfactory.cpp": "689e9c4f369b44e086d117b5b65829d92f23d194f731e4923bd90d9ccf2d4b7e",
+    "src/game/staticobjfactory.cpp": "75b5a2eafe34fffb088c8f5cd06340943f0fd99311e69f512a1ed20a6deff311",
     "src/game/staticobjfactory_helmet.cpp": "96c70e30cfbecf7d2c308d05bb908c3b7232f75d74f00beddec2df68e124217f",
     "src/game/staticobjfactory_patchmvd.cpp": "24808ff4c3f97d6da9bbe30bfde1c52a5040e8038b80e616538f2e0cbd5fa748",
     "src/game/surfacetype.cpp": "3f0ce015343dd42f2be733aff2a4c6e62790c8bb5111d2ec7818757dee4ad528",
@@ -931,7 +931,7 @@
     "src/game/texture_load.cpp": "2257a7f577734cc52184e5ab596a5e4299cb9afae3ff56f551e68a200aae2fdc",
     "src/game/thrown_obj.cpp": "c9763588c3e86de96922c3095cd6bc508d121285e6511cc7d0d1e0c0d4f84bbd",
     "src/game/thrownbullet.cpp": "fadf855400249c4ae3afeb3b0d84c25eb5fc444b04aea48e6c74ec7595cf47aa",
-    "src/game/toilet.cpp": "9029b2824ed9cf3e6bd0ee316f570f76fdea67cdb7bc8122c4e7a665ffdf2400",
+    "src/game/toilet.cpp": "2b2a5b21a68cbf4ad8d7804ce0c3ec431a71d59904d0e810ec8fee3e554836cc",
     "src/game/toilet_hashmap.cpp": "72018d6bdef6dc6c9c8678545711107cd8c2ed9a1357d5a4237e62b90f42a4a0",
     "src/game/trig.cpp": "d1a822fa510ed8a71d640bd7ae13dd8648de829126e077e09d336089f0c3bf0b",
     "src/game/vector.cpp": "418a16a82127cea03fd102a27d28bf20ccd7f83caafb1ff1425f09bd38ed113d",
@@ -2314,7 +2314,7 @@
     "config/GMFE69/smemman.json": "3046eeee979626e7f25c50e37aa72945428b8b2b6ec8b8872c5dc70ea6c7d04a",
     "config/GMFE69/smix_restorefx2.json": "596ff3091ef29ef96c11bc7cd65b48c8d538ab46d2520b71bf9b0839784cb9da",
     "config/GMFE69/smixc.json": "02df5e7acacf931ac3a7d7e050a3362b8bb65dabdaf1fcebe5bbea843ba2b101",
-    "config/GMFE69/smixer.json": "0097e452aeb0574aedcb28b07db21b4271d9a7b893971c065ece1722f3a5e88d",
+    "config/GMFE69/smixer.json": "0d7e5630368f8f063116e0d54727feca5ed376503bd1fe3fc09bf3b39dbb0e59",
     "config/GMFE69/smixer_create.json": "518a6d506e6644127d22e7e02c46242859f090fffdf5b73969a7b1b5fffcfae5",
     "config/GMFE69/smixer_destroy.json": "c7f9054b12e6e06e84a406f33d38d123829e0f63c96720a8bf90cb8999d2300c",
     "config/GMFE69/smixer_dry.json": "e1947c4ff72736a6a361619c53fe0f113d5333b1c34b888ef96773ecc1aeb83d",
@@ -2404,7 +2404,7 @@
     "config/GMFE69/staticmesh_mshnode_copy.json": "7560b242fa662940b77a92f958f0040a5b65fcd53fb15e5aca7f3b4528811656",
     "config/GMFE69/staticmesh_render.json": "69f38cc8cbc76446029c3afe4bd70033b4bb8937996c2e593ab3de52b398591b",
     "config/GMFE69/staticmesh_simplebin.json": "12a0fc65707f3c0964a03dc7b5d02dc51bf9070abe3b84ca59eb97f9d796dd82",
-    "config/GMFE69/staticobjfactory.json": "c5804fb5e61425750c0dcb05abcba6ed72b1b454b25425b1469505110cb9b8ce",
+    "config/GMFE69/staticobjfactory.json": "8c99be64cd10512cb4040555db132acde056e6432e52097c45a12bb6894584a3",
     "config/GMFE69/staticobjfactory_helmet.json": "dce819e16cb648b91246e20d62931d1df2ac1eaf72989befd8553540b0c79cff",
     "config/GMFE69/staticobjfactory_patchmvd.json": "12073d3ddf61e82637abfe72015695a36add93b82ddf48e9960f4f22295d63e8",
     "config/GMFE69/stimemul.json": "8daf6f44288a9589aaf8719ff8e636e2f4d7d00296603d9d8ce6bcbc2ff41088",
@@ -2448,7 +2448,7 @@
     "config/GMFE69/thrownbullet.json": "6643e1f628d09487605557f078c2856a2cd2f15b6cdfd28ed2405463d93bd9d8",
     "config/GMFE69/timer.json": "ae3403f8235fadb3bdcbcd4f4648ddf27c185cdab7db3542519793fce7267534",
     "config/GMFE69/timerthread.json": "673b7ac558d33ef9aa603d2482a20dafcb87d6835ce444fc638abddfb88b2cf4",
-    "config/GMFE69/toilet.json": "84cc9be1bece0ee9114fad2fd8faa3a431232e0be216fb0eb2bad16f7b460656",
+    "config/GMFE69/toilet.json": "541271075db42e13b7c0a64eb0178850c1bd1f0b14a563fc71239f2f16822de6",
     "config/GMFE69/toilet_hashmap.json": "8172d069ca8e65f58722379996f7b851aac2409a27ca9de5d7b770cbb1f7e49e",
     "config/GMFE69/trig.json": "df9e8c7a54f81b723e11f0f91cac6120eee3791d17299f80ef6201f94d028c5f",
     "config/GMFE69/uart_console_io.json": "c12ad27f08ae82aef8dffc7980694bcb0a18c94f53658fab67915a668275a538",
@@ -19946,8 +19946,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "ba0eecdf698ab5bee284012d07aae1b7d4924dded7a8de537d066589aa0f695e",
-      "linked_sha256": "8646ae0967653f748d551a3aaae67c895dd0eeecb0ff25115c69f8ec1633d132"
+      "object_sha256": "1a5c899aa45c2e301c4dddf3450a39649a516e8f9b0a361dc73f1cba25bd6ed4",
+      "linked_sha256": "15bdfaf469526dfe4aa586b524405e94eab92539bc91e35d825ffb975e3dc9b0"
     },
     {
       "id": "rcmp_main",
@@ -33277,8 +33277,8 @@
       "discarded_functions": [
         "TLT_GetLevelFileName__FPciiPCc"
       ],
-      "object_sha256": "3ec02ee670002105565a2b2d7eb52700f98d6594b732357edfcafdac272c6629",
-      "linked_sha256": "006df896f6bd55a6062c760d465830b78b733e123f58af49e56cfde74ca994f8"
+      "object_sha256": "836f3e22b4a36f367dcda042aa6e5a99bebb95101ad4425872901515035e3fac",
+      "linked_sha256": "4fa738c0c9b770db34c04d05f1282a17db7dad3a47ade5b8601009af673e1d48"
     },
     {
       "id": "mainloop_game",
@@ -42987,7 +42987,7 @@
       "discarded_functions": [
         "__dt__12MESHSLOTVIEWFv"
       ],
-      "object_sha256": "7e3b7eb2eda7ad187130af3225c97a81a4dd0ecd3a2cb6019ceca1983902444c",
+      "object_sha256": "7203f2258e99fbf2e493ee086dbdfc918ea023230b2fc3d211a6f04e07cba623",
       "extab_patches": [
         {
           "unit": "staticobjfactory",
@@ -43046,7 +43046,7 @@
           "original": "2500"
         }
       ],
-      "linked_sha256": "1ddce46b621b52146848748c7ad3db50193823000c24e7eee0a475bd05f3f77d"
+      "linked_sha256": "19eb46ecba02b33ec80c6b9c746ac3f721453ffe0e691a91b190145fc891c48f"
     },
     {
       "id": "smixer_slice",

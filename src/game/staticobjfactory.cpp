@@ -330,6 +330,12 @@ public:
 
 void DestroyOldestDumpObject();
 
+// The file's globals in the original's section order.
+CStaticObject* g_pStaticObjectGrenade;
+CStaticObject* g_pStaticObjectBazooka;
+CStaticObject* g_pStaticObjectStickGrenade;
+CStaticObject* g_pStaticObjectKnife;
+CStaticObject* g_pStaticObjectWrench;
 extern CStaticObject* g_pStaticObjectGrenade;
 extern CStaticObject* g_pStaticObjectStickGrenade;
 extern CStaticObject* g_pStaticObjectKnife;

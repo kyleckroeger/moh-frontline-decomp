@@ -55,13 +55,19 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   shadow (.sbss plus its six .sdata tunables), projectilebullet, renderlist, Pause
   (g_PauseScreenLockedController, g_FinalSinglePlayerController), mainloop_game
   (g_soundStreamRequest), saemsamb (SNDAEMS_addmodulebank). toilet's nine .sbss globals were left:
-  re-porting toilet needs its linker-stripped list redone (port_unit refused), not a data question.
+  (done in batch 4).
   unowned_data.py before -> after: .sbss 768 -> 575 B (260 -> 190 symbols); .sdata 714 -> 664 B.
   smixfx's .sbss now starts 8-aligned, so it no longer needs input_alignment; the three
   input-alignment tests in tests/test_data_strip.py use staticobjfactory instead (no unit both
   needs it and strips nothing else, so the header test compares stripping with and without it).
 
-## What is left (after batch 3) and why
+- 2026-12-05 uA batch 4: smixer (the seven MIX*fn driver hooks, void* as slinkmix.c declares them),
+  staticobjfactory (the five g_pStaticObject* weapon objects, ahead of the file's statics), toilet
+  (its nine big-file globals; the earlier refusal was apply.py passing linker_stripped's dict key).
+  staticobjfactory's .sbss now starts 8-aligned too, so the input-alignment tests use
+  objcreate_german. unowned_data.py before -> after: .sbss 575 -> 491 B (190 -> 166 symbols).
+
+## What is left (after batch 4) and why
 - Data-only original files have no unit (no unit without .text exists yet; question queued):
   gcscratchpad.cpp (g_scratch_pad 16 KB, SPR_BEGIN/SPR_END), AX's DSPCode.c (axDspSlave 6.6 KB),
   the input tables (masterEventTable, g_config_keymap 3.3 KB; grouped before UISActionProcess.c

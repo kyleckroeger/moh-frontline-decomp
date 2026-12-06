@@ -62,6 +62,14 @@ void MIXI_interpolatemix(float, float, float*, float*);
 
 extern "C" {
 SNDMIXVIEW sndmix;
+/* The driver hooks the sound driver calls (set by the link step in slinkmix.c). */
+void* MIXinitfn;
+void* MIXrestorefn;
+void* MIXaudioslicefn;
+void* MIXplayinitfn;
+void* MIXplayfn;
+void* MIXstopfn;
+void* MIXsetpitchfn;
 extern float sndfx[];
 }
 

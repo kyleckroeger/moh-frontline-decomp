@@ -68,6 +68,17 @@ static char* szTLT_LevelBigFileName = "level.viv";
 static char* szTLT_CompartmentBigFileName = "comp.viv";
 static char* szTLT_SlidesBigFileName = "slides.viv";
 
+struct LevelFileContentsStruct_;
+// The file's globals in the original's section order.
+char* g_pLevelBigFile;
+char* g_pShellBriefingLogBigFile;
+int g_LevelBigFileSize;
+int g_ShellBriefingLogBigFileSize;
+static void* g_pCompartmentBigFileHeader;
+static int g_CompartmentBigFile;
+static LevelFileContentsStruct_* g_pLevelFileContentsArray;
+static int* g_pNumLevelFileContents;
+static LevelFileContentsStruct_* g_pLevelFileContentsEndMarker;
 extern char* g_pLevelBigFile;
 extern char* g_pShellBriefingLogBigFile;
 extern int g_LevelBigFileSize;

@@ -82,10 +82,9 @@
     },
     {
       "name": ".sbss",
-      "address": "0x8034eb44",
-      "size": 84,
-      "type": 8,
-      "input_alignment": 4
+      "address": "0x8034eb30",
+      "size": 104,
+      "type": 8
     }
   ],
   "functions": [
@@ -178,11 +177,6 @@
     "__vt__11CStaticMesh": "0x8018b4f0",
     "__vt__15CStaticAnimMesh": "0x8018b410",
     "bsearch": "0x8013c274",
-    "g_pStaticObjectBazooka": "0x8034eb34",
-    "g_pStaticObjectGrenade": "0x8034eb30",
-    "g_pStaticObjectKnife": "0x8034eb3c",
-    "g_pStaticObjectStickGrenade": "0x8034eb38",
-    "g_pStaticObjectWrench": "0x8034eb40",
     "numFrames__15CStaticAnimMeshCFv": "0x800f1510",
     "qsort": "0x8013fadc",
     "ticksPerFrame__15CStaticAnimMeshCFv": "0x800f1504"
@@ -194,13 +188,7 @@
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [
-    "g_pStaticObjectBazooka",
-    "g_pStaticObjectGrenade",
-    "g_pStaticObjectKnife",
-    "g_pStaticObjectStickGrenade",
-    "g_pStaticObjectWrench"
-  ],
+  "sda_externals": [],
   "original_file": "staticobjfactory.cpp",
   "original_file_index": 6860,
   "weak_duplicates": [

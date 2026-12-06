@@ -90,6 +90,12 @@
       "type": 1
     },
     {
+      "name": ".sbss",
+      "address": "0x8034e750",
+      "size": 36,
+      "type": 8
+    },
+    {
       "name": ".sdata2",
       "address": "0x8034f610",
       "size": 7,
@@ -228,15 +234,6 @@
     "__dl__FPv": "0x8001ca2c",
     "__dt__Q23dwi15hash_map<Pc,Pc>Fv": "0x8001e090",
     "__register_global_object": "0x801381bc",
-    "g_CompartmentBigFile": "0x8034e764",
-    "g_LevelBigFileSize": "0x8034e758",
-    "g_ShellBriefingLogBigFileSize": "0x8034e75c",
-    "g_pCompartmentBigFileHeader": "0x8034e760",
-    "g_pLevelBigFile": "0x8034e750",
-    "g_pLevelFileContentsArray": "0x8034e768",
-    "g_pLevelFileContentsEndMarker": "0x8034e770",
-    "g_pNumLevelFileContents": "0x8034e76c",
-    "g_pShellBriefingLogBigFile": "0x8034e754",
     "sprintf": "0x8013dab4",
     "strchr": "0x8013fe64",
     "strcpy": "0x80140040"
@@ -246,25 +243,9 @@
     "TLT_GetLevelFileName__FPciiPCc"
   ],
   "upstream": {},
-  "local_externals": [
-    "g_CompartmentBigFile",
-    "g_pCompartmentBigFileHeader",
-    "g_pLevelFileContentsArray",
-    "g_pLevelFileContentsEndMarker",
-    "g_pNumLevelFileContents"
-  ],
+  "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [
-    "g_CompartmentBigFile",
-    "g_LevelBigFileSize",
-    "g_ShellBriefingLogBigFileSize",
-    "g_pCompartmentBigFileHeader",
-    "g_pLevelBigFile",
-    "g_pLevelFileContentsArray",
-    "g_pLevelFileContentsEndMarker",
-    "g_pNumLevelFileContents",
-    "g_pShellBriefingLogBigFile"
-  ],
+  "sda_externals": [],
   "original_file": "toilet.cpp",
   "original_file_index": 367,
   "weak_duplicates": [
