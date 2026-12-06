@@ -290,12 +290,8 @@ public:
     unsigned char unknown004[668];
 };
 
-class CAIPlayerDoodad {
-public:
-    void PreUpdate();
+#include "game/CAIPlayerDoodad.h"
 
-    unsigned char unknown00[84];
-};
 
 #include "game/CInputManager.h"
 

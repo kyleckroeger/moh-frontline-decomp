@@ -46,7 +46,7 @@ PROVIDES = {
     "CFont": {"types": ["CRenderBin", "CRenderBinData"], "enums": ["ERenderPriority"]},
     "CUcodeRenderBin": {"types": ["CRenderBin", "CRenderBinData"]},
     "CSprite": {"types": ["CRenderBin", "CRenderBinData"], "enums": ["ERenderPriority"]},
-    "CPlayerObject": {"types": ["IMovingSceneNode", "CCamera", "CPlane", "UserInterface", "IDestructible", "ISubject", "IObserver",
+    "CPlayerObject": {"types": ["IMovingSceneNode", "CCamera", "CPlane", "UserInterface", "CAIDoodad", "CAIPlayerDoodad", "IDestructible", "ISubject", "IObserver",
                                 "CVector3Base", "CVector3XYZW", "CVector3Data", "CVector3Pair"], "enums": ["EClsnId", "EWeaponTypes"]},
     # CStaticObject.h has the base chain, CQuaternion and the two member classes
     "CStaticObject": {"types": ["IMovingSceneNode", "ISceneNode", "IDestructible", "ISubject", "IObserver",
@@ -1040,13 +1040,18 @@ def _doodad_view(cls):
 
 VIEW_REWRITES["CAIDoodad"] = _doodad_view("CAIDoodad")
 VIEW_REWRITES["CAISoldierDoodad"] = _doodad_view("CAISoldierDoodad")
+# CAIPlayerDoodad (2026-12-06, hA5): include/game/CAIPlayerDoodad.h on CAIDoodad.h.
+OFFSET_NAMES["CAIPlayerDoodad"] = {0x4: "m_filter", 0x50: "m_player"}
+PTR_TYPES["CAIPlayerDoodad"] = {0x50: "CPlayerObject"}
+PROVIDES["CAIPlayerDoodad"] = {"types": ["CAIDoodad"]}
+VIEW_REWRITES["CAIPlayerDoodad"] = _doodad_view("CAIPlayerDoodad")
 
 # CCharacterShadow (2026-12-06, hB2): on CVolBox.h; shadow.cpp's names.
 OFFSET_NAMES["CCharacterShadow"] = {0x10: "m_box", 0x60: "m_drawEnabled", 0x64: "m_owner", 0x68: "m_value68",
                                     0x6c: "m_value6C"}
 PROVIDES["CCharacterShadow"] = {"types": ["IVolume", "CVolBox"]}
 VIEW_REWRITES["CCharacterShadow"] = _doodad_view("CCharacterShadow")
-VIEW_PATH = {"CCharacterShadow", "CAIDoodad", "CAISoldierDoodad", "CParticleSystem", "CCollision", "ISceneNode", "CCDBObject", "CVolBox", "CBullet", "CPlayerWeaponObject", "CAnimObject", "CSoldierObject", "CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
+VIEW_PATH = {"CCharacterShadow", "CAIDoodad", "CAISoldierDoodad", "CAIPlayerDoodad", "CParticleSystem", "CCollision", "ISceneNode", "CCDBObject", "CVolBox", "CBullet", "CPlayerWeaponObject", "CAnimObject", "CSoldierObject", "CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
 
 
 def moved(text, cls, path=None):

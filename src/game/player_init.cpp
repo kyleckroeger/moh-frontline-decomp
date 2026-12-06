@@ -13,11 +13,8 @@ public:
     ~CSprite();
 };
 
-class CAIPlayerDoodad {
-public:
-    void CleanUp();
-    void Init(CPlayerObject*);
-};
+#include "game/CPlayerObject.h"
+
 
 class CPlayerWeaponObject {
 public:
@@ -25,19 +22,7 @@ public:
     CSprite* m_sprites[3];
 };
 
-class CPlayerObject {
-public:
-    static void InitClass(CScreen*, CCamera*);
-    void CleanUp();
-    void InitAI();
-    void ReInit();
-    void Init();
 
-    unsigned char unknown000[36];
-    CAIPlayerDoodad m_aiDoodad;
-    unsigned char unknown025[1083];
-    CPlayerWeaponObject* m_weapons[45];
-};
 
 // File-local in the original.
 extern CScreen* g_pScreen;
@@ -51,11 +36,11 @@ void CPlayerObject::InitClass(CScreen* screen, CCamera* camera) {
 }
 
 void CPlayerObject::CleanUp() {
-    m_aiDoodad.CleanUp();
+    m_doodad.CleanUp();
 }
 
 void CPlayerObject::InitAI() {
-    m_aiDoodad.Init(this);
+    m_doodad.Init(this);
 }
 
 void CPlayerObject::ReInit() {

@@ -17,13 +17,14 @@
 //
 // Inferred, not in any mangled name: the return types (the matched views'), every field name
 // and scalar type, and the unknown ranges. Layout only: embedded objects with no shared header
-// (the AI doodad, the volumes, the contact list, the hearing volume, the script object) are
+// (the volumes, the contact list, the hearing volume, the script object) are
 // byte ranges named by what they hold. The user interface is a UserInterface (UserInterface.h).
 #ifndef GAME_CPLAYEROBJECT_H
 #define GAME_CPLAYEROBJECT_H
 
 #include "game/CCamera.h"
 #include "game/UserInterface.h"
+#include "game/CAIPlayerDoodad.h"
 
 class CAIDoodad;
 class CAISplinePath;
@@ -68,8 +69,8 @@ public:
     virtual void HandleBulletCollision(CBullet*, const CCollision&);
     virtual CPlayerObject* AsPlayerObject() { return this; }
     virtual const CPlayerObject* AsPlayerObject() const { return this; }
-    virtual CAIDoodad* GetAIDoodad() { return (CAIDoodad*)m_doodad; }
-    virtual const CAIDoodad* GetAIDoodad() const { return (const CAIDoodad*)m_doodad; }
+    virtual CAIDoodad* GetAIDoodad() { return &m_doodad; }
+    virtual const CAIDoodad* GetAIDoodad() const { return &m_doodad; }
     virtual void Reset();
     virtual void Halt();
     virtual void ApplyForceTo(CVector3, float);
@@ -148,7 +149,7 @@ public:
     CVector3 RightRow() const { return m_tm.right; }
     CVector3 PositionRow() const { return m_tm.pos; }
 
-    unsigned char m_doodad[0x54];          // +0x24 the player's AI doodad (a CAIDoodad)
+    CAIPlayerDoodad m_doodad;              // +0x24 the player's AI doodad
     float m_value078;
     float m_value07c;
     CMatrix m_tm;                          // +0x80

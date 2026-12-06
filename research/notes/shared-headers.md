@@ -1384,3 +1384,14 @@ an object: the inline GetBox's data), Soldier_object_cleanup (.text), compartmen
   sqrtf, identical to msl_sqrtf.h, now included from there).
 - scene_draw: the visible-light list is CScene's `CLight* m_lightHead` linked through +0x28 (light.cpp's data28,
   past the 0x24-byte base), not an ISceneNode field: the unit gets a layout-only CLight view with m_nextVisible.
+
+### CAIPlayerDoodad, and CPlayerObject's m_doodad typed (2026-12-06, hA5)
+
+`include/game/CAIPlayerDoodad.h` on hB2's CAIDoodad.h (as CAISoldierDoodad.h): __vt__15CAIPlayerDoodad has
+CAIDoodad's slots with the destructor and GetSceneNode overridden; `CPlayerObject* m_player` at +0x50 (0x54 bytes).
+The base's m_filter is the player's CAIFilterPlayerObject: AIPlayerDoodad.cpp casts at its uses (Q5).
+try_header: OFFSET_NAMES/PTR_TYPES/PROVIDES/_doodad_view for CAIPlayerDoodad; CPlayerObject PROVIDES CAIDoodad and
+CAIPlayerDoodad. CPlayerObject.h: `CAIPlayerDoodad m_doodad` (+0x24; was unsigned char[0x54]), GetAIDoodad returns
+`&m_doodad` (same code); all 64 users verify. **Moved**: AIPlayerDoodad, player_beginupdate (CAIPlayerDoodad.h),
+player_init, Pause (CPlayerObject.h; Pause tests the +0x396 low bit as `m_flag396_01`, same code). bsbifunc_level
+still emits no CPlayerObject::GetAIDoodad copy where the original placed it (its call goes through ISceneNode*).

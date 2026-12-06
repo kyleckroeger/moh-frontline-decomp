@@ -102,13 +102,8 @@ public:
     unsigned char unknown00[64];
 };
 
-class CPlayerObject {
-public:
-    unsigned char unknown000[918];
-    unsigned char m_flags396;
-    unsigned char unknown397[973];
-    int m_controller;
-};
+#include "game/CPlayerObject.h"
+
 
 #include "game/CScene.h"
 
@@ -263,7 +258,7 @@ void Pause::PauseUpdate(unsigned long time) {
     bool paused = m_paused;
     bool ready;
     if (!g_bInMultiplayerMode) {
-        if (!(g_scene.GetPlayer(0)->m_flags396 & 1))
+        if (!g_scene.GetPlayer(0)->m_flag396_01)
             ready = true;
         else
             ready = g_inputMgr.IsReady(g_scene.GetPlayer(0)->m_controller);
