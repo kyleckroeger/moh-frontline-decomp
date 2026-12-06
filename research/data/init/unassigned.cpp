@@ -16,8 +16,6 @@ const float DEFAULT_FOV = 35.0f;
 extern const float TIME_STEP_EPSILON;
 const float TIME_STEP_EPSILON = 0.015625f;
 
-// .sdata, ShellMenu.cpp's first global (its .sdata section symbol opens here): the player count.
-int g_NumPlayers = 1;
 
 // .sdata, after camera.cpp's RTTI records, before fader.cpp's.
 

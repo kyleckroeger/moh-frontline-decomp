@@ -82,6 +82,9 @@ public:
 extern CInputManager g_inputMgr;
 extern CScreenFieldMode g_screen;
 extern char g_soundStreamFilename[];
+// ShellMenu.cpp's first .sdata global (its section symbol opens at g_NumPlayers); the
+// fragment that defines it is inferred (research/notes/unowned-data.md, "owner inferred").
+int g_NumPlayers = 1;
 extern const char* g_ConfigFilename;
 extern CDualConfig g_ControllerConfig;
 

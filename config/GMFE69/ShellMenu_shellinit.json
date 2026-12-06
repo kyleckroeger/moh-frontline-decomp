@@ -55,6 +55,12 @@
       "address": "0x80015cf8",
       "size": 12,
       "type": 1
+    },
+    {
+      "name": ".sdata",
+      "address": "0x8034e2d0",
+      "size": 4,
+      "type": 1
     }
   ],
   "functions": [

@@ -155,7 +155,14 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   unowned_data.py before -> after: .bss 53,872 -> 36,672; .data 18,410 -> 8,146; .rodata 9,069
   -> 8,634; .sbss 250 -> 206; .sdata 577 -> 549 B.
 
-## What is left (after uA3 batch 1, 2026-12-06) and why
+- 2026-12-06 uA3 batch 2: mbdefault (data-only unit; mb_default, which uA2 batch 2 had put in
+  memblock: the file record mbdefault.cpp opens .sbss at 0x8034f3c0, memblock.cpp's has only
+  .text) and ShellMenu_shellinit (g_NumPlayers, ShellMenu.cpp's first .sdata item).
+  **Owner inferred** (ruling 7): no ShellMenu fragment reads g_NumPlayers; shellinit is chosen
+  because it reads the next item (the file-local g_ConfigFilename). Alternatives: the ShellMenu
+  unit, or whichever fragment a ShellMenu merge produces. unowned_data.py: .sdata 549 -> 545 B.
+
+## What is left (after uA3 batch 2, 2026-12-06) and why
 - File statics shared by several fragment units (local in the original: only a unit holding every
   user can define them), so they wait for merges, which wait for unmatched code:
   compartment (36.5 KB .bss, 2 gaps), dmesh (1,492 B gap), anim_callback (2 gaps;
@@ -163,9 +170,11 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   bsbifunc's prompt statics, objcreate's queue/destroy statics, player's camera/crosshair statics,
   debug_prof's none left. AIObject.cpp's g_paioAIObjectListStart: users span the whole file with
   mixed -inline/RTTI flags. (staticmesh.cpp: merged and owned, hC 2026-12-06.)
-- ShellMenu.cpp's .sdata (g_NumPlayers, then the file-local g_ConfigFilename and emptyString),
-  bsbifunc's prompt statics and the other multi-fragment file statics above. mb_default is
-  mbdefault.cpp's (a data-only record; memblock defines it today).
+- ShellMenu.cpp's .sdata after g_NumPlayers: the file-local g_ConfigFilename (shellinit) and
+  emptyString (messages), with their strings in .rodata: two fragments, so a merge.
+- Named constants in pooled .sdata2 (CONTACT_EPSILON/_SQRD in collision, TIME_STEP_EPSILON and
+  MAX_TIME_STEP in scene, DEFAULT_FOV in player, CCamera::ASPECT_4x3): owning them needs the unit's
+  .sdata2 unpooled in the original's order. random.cpp's `seed` (.data): random.cpp has no unit.
 - sndvoicereserved (salloc.c): research/drafts/SNDVOICEI_alloc.8015d530.c defines it; owning it in
   salloc would duplicate the pure link's definition until that function lands.
 - Vtables and RTTI records of multi-unit files (particlesystem, AIFilter, player, compartment,
