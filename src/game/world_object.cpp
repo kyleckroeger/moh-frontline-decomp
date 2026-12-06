@@ -83,7 +83,7 @@ struct SurfaceView {
 };
 
 /* inferred: a collision contact (normal, position, surface, object) */
-struct ContactView {
+struct SClsnContact {
     CVector3 m_normal;
     CVector3 m_position;
     unsigned char unknown20[4];
@@ -91,11 +91,8 @@ struct ContactView {
     CCDBObject* m_object;
 };
 
-class CCollision {
-public:
-    unsigned char unknown00[24];
-    ContactView* m_contacts;
-};
+#include "game/CCollision.h"
+
 
 class CSurfaceType {
 public:
@@ -957,7 +954,7 @@ void CWorldObject::ServiceDataStreamer(float dt) {
 
 // HandleBulletCollision
 void CWorldObject::HandleBulletCollision(CBullet* bullet, const CCollision& collision) {
-    ContactView* contact;
+    SClsnContact* contact;
     CompartmentNode* node;
     CompartmentNode* end;
     bool enabled;

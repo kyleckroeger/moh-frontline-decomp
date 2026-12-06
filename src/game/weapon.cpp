@@ -91,17 +91,8 @@ public:
     CLine3 m_line;
 };
 
-class CCollision {
-public:
-    CCollision();
-    ~CCollision();
+#include "game/CCollision.h"
 
-    unsigned char unknown00[12];
-    float m_t;
-    unsigned char unknown10[8];
-    CVector3* m_normal;
-    unsigned char unknown1c[4];
-};
 
 class CStaticMesh;
 struct MotionKey;
@@ -594,10 +585,10 @@ void CWeapon::Update(float elapsed, bool paused) {
             m_matrix.Translate(m_velocity);
             m_velocity.z += -0.005455351f * elapsed;
         } else {
-            m_velocity.z = 0.99f - collision.m_t;
+            m_velocity.z = 0.99f - collision.m_scale;
             m_matrix.Translate(m_velocity);
             m_velocity.z = 0.0f;
-            CVector3 right = *collision.m_normal;
+            CVector3 right = *((CVector3*)collision.m_contacts);
             CVector3 front = m_matrix.GetRow(1);
             CVector3 up;
             up.Cross(right, front);

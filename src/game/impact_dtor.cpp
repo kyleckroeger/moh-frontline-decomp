@@ -269,17 +269,8 @@ public:
 };
 }
 
-class CCollision {
-public:
-    CCollision();
-    ~CCollision();
+#include "game/CCollision.h"
 
-    unsigned char unknown00[12];
-    float m_t;
-    unsigned char unknown10[8];
-    struct ContactView* m_contacts;
-    unsigned char unknown1c[4];
-};
 
 /* inferred: a surface's packed type fields (+12) */
 struct SurfaceView {
@@ -289,7 +280,7 @@ struct SurfaceView {
     unsigned int m_rest : 10;
 };
 
-struct ContactView {
+struct SClsnContact {
     unsigned char unknown00[36];
     SurfaceView* m_surface;
 };
@@ -493,9 +484,9 @@ bool CImpact::Visit(ISceneNode& node) {
                 float dx = end.x - start.x;
                 float dy = end.y - start.y;
                 float dz = end.z - start.z;
-                dx *= collision.m_t;
-                dy *= collision.m_t;
-                dz *= collision.m_t;
+                dx *= collision.m_scale;
+                dy *= collision.m_scale;
+                dz *= collision.m_scale;
                 hit.x = start.x + dx;
                 hit.y = start.y + dy;
                 hit.z = start.z + dz;

@@ -7,14 +7,8 @@
 // The rest of the file is not part of this unit.
 class ISceneNode;
 
-class CCollision {
-public:
-    CCollision& operator=(const CCollision&);
+#include "game/CCollision.h"
 
-    ISceneNode* m_node0;
-    ISceneNode* m_node1;
-    unsigned char data08[24];
-};
 
 #include "game/DwiContainers.h"
 namespace dwi {

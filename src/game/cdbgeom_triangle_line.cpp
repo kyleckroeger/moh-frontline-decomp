@@ -121,18 +121,8 @@ struct SClsnContact {
     const IVolume* m_object;
 } __attribute__((aligned(16)));
 
-class CCollision {
-public:
-    void AddContact(const SClsnContact&);
-    void ClearContacts();
+#include "game/CCollision.h"
 
-    unsigned char unknown00[12];
-    float m_time;
-    unsigned char m_line : 1;
-    unsigned char unknown10 : 7;
-    unsigned char unknown11[3];
-    int m_result;
-};
 
 extern const float CONTACT_EPSILON;
 
@@ -340,7 +330,7 @@ int CCDBTriangle::TestCollision(const CVolBox& box, CCollision& collision, const
 }
 
 int CCDBTriangle::TestCollision(const CLine3& line, CCollision& collision, const CDBTri* tri, bool flag) const {
-    if (!collision.m_line && tri->m_info.m_bytes.m_noLine)
+    if (!collision.m_scaleTime && tri->m_info.m_bytes.m_noLine)
         return 1;
     CVector3 dir;
     CVector3 point;
@@ -385,14 +375,14 @@ int CCDBTriangle::TestCollision(const CLine3& line, CCollision& collision, const
         collision.ClearContacts();
     point.Scale(dir, t);
     point += line.GetStart();
-    collision.m_time = t;
+    collision.m_scale = t;
     CVector3 rest;
     rest.Sub(point, line.GetEnd());
     dir.Unitize();
     float separation = dir.Dot(rest);
     int result = Compare(separation);
     if (flag) {
-        if (collision.m_line) {
+        if (collision.m_scaleTime) {
             result = 2;
             separation = 0.0f;
         }

@@ -76,17 +76,8 @@ class CCDBObject;
 class CWorldVolume;
 class CAnimatedVolume;
 
-class CCollision {
-public:
-    void SwapOrder();
-    void AddContact(const SClsnContact&);
+#include "game/CCollision.h"
 
-    unsigned char unknown00[16];
-    unsigned char m_line : 1;
-    unsigned char unknown10 : 7;
-    unsigned char unknown11[3];
-    int m_result;
-};
 
 class IVolume {
 public:
@@ -232,7 +223,7 @@ int CVolCapsule::TestCollision(const CAnimatedVolume& other, CCollision& collisi
 
 int CVolCapsule::TestCollision(const CVolFiber& other, CCollision& collision, bool flag) const {
     const CLine3& line = other.GetLine();
-    collision.m_line = 1;
+    collision.m_scaleTime = 1;
     return TestCollision(line, collision, flag);
 }
 

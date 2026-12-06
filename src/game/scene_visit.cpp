@@ -64,12 +64,8 @@ struct ExclusionEventView {
 
 #include "game/CVector3.h"
 
-class CCollision {
-public:
-    CCollision();
-    ~CCollision();
-    unsigned char unknown00[32];
-};
+#include "game/CCollision.h"
+
 
 class IVolume {
 public:

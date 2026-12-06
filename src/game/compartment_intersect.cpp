@@ -8,13 +8,8 @@
 // (the frame is realigned), the shadow's box at +16, the collision test's
 // int result and IntersectNode's result type are inferred. The weak GetBox, CVector3 copy constructor and
 // CVolBox constructor emitted after it are not part of this unit.
-class CCollision {
-public:
-    CCollision();
-    ~CCollision();
+#include "game/CCollision.h"
 
-    unsigned char unknown00[32];
-};
 
 /* Inferred: a 16-byte vector copied as two doubles. */
 struct CVector3View {

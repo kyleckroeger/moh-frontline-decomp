@@ -186,16 +186,8 @@ public:
     CLine3 m_line;
 };
 
-class CCollision {
-public:
-    CCollision();
-    ~CCollision();
+#include "game/CCollision.h"
 
-    unsigned char unknown00[12];
-    float m_t;
-    bool m_lineTest : 1;
-    unsigned char unknown10[15];
-};
 
 namespace dwi {
 template <class T>
@@ -285,7 +277,7 @@ bool CAIFilterGlobal::CheckVisionLineToEnvironment(const CAIFilterRealPosition& 
     CVolFiber fiber(line);
     IVolume* world = (IVolume*)worldObject->GetWorldBoundingVolume((ISceneNode::EVolumeType)0);
     if (world) {
-        collision.m_lineTest = false;
+        collision.m_scaleTime = false;
         result = world->TestCollision(line, collision, false);
     }
     bool hit = result != 1;

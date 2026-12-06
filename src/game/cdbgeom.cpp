@@ -155,13 +155,8 @@ struct SClsnContact {
     const IVolume* m_object;
 } __attribute__((aligned(16)));
 
-class CCollision {
-public:
-    void AddContact(const SClsnContact&);
+#include "game/CCollision.h"
 
-    unsigned char unknown00[20];
-    int m_result;
-};
 
 extern const float CONTACT_EPSILON;
 

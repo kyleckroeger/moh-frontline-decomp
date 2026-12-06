@@ -97,11 +97,8 @@ struct SClsnContact {
     SurfaceInfo* m_surface;
 };
 
-class CCollision {
-public:
-    unsigned char unknown00[24];
-    SClsnContact* m_contact;
-};
+#include "game/CCollision.h"
+
 
 class CSurfaceType {
 public:
@@ -240,7 +237,7 @@ void CBulletDecalManager::InitBulletDecalFromCollision(BulletDecal* decal, const
 }
 
 void CBulletDecalManager::AddBulletDecal(const CCollision& collision, bool flag) {
-    SClsnContact* contact = collision.m_contact;
+    SClsnContact* contact = collision.m_contacts;
     if (contact) {
         BulletDecal* decal;
         if (m_active >= 512) {

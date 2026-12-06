@@ -22,12 +22,8 @@
 extern "C" void MEM_free(void*);
 void* DWI_allocalign(const char*, int, int, int);
 
-class CCollision {
-public:
-    ~CCollision();
+#include "game/CCollision.h"
 
-    unsigned char data[32];
-};
 
 class ISceneNode {
 public:

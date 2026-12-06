@@ -8,12 +8,8 @@
 // instantiated explicitly; copy is file-local in the original
 // (scene_copy.cpp) and, like the out-of-line end and operator+, only declared
 // here. The rest of the file is not part of this unit.
-class CCollision {
-public:
-    ~CCollision();
+#include "game/CCollision.h"
 
-    unsigned char data[32];
-};
 
 namespace dwi {
 template <class T>

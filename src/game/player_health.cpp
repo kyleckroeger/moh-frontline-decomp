@@ -138,22 +138,17 @@ struct SurfaceView {
 #include "game/CVector3.h"
 
 
-struct ContactView {
+struct SClsnContact {
     CVector3 m_normal;
     unsigned char unknown10[16];
     float m_depth;
     SurfaceView* m_surface;
     unsigned char unknown28[4];
-    ContactView* m_next;
+    SClsnContact* m_next;
 };
 
-class CCollision {
-public:
-    ISceneNode* m_first;
-    ISceneNode* m_second;
-    unsigned char unknown08[16];
-    ContactView* m_contacts;
-};
+#include "game/CCollision.h"
+
 
 #include "game/ISceneNode.h"
 
@@ -265,7 +260,7 @@ static inline void PickUp(CPlayerObject* self, ISceneNode* other) {
 void CPlayerObject::OnCollision(const CCollision& collision) {
     bool first;
     ISceneNode* other;
-    ContactView* contact;
+    SClsnContact* contact;
     first = collision.m_first == (ISceneNode*)this;
     other = collision.m_first == (ISceneNode*)this ? collision.m_second : collision.m_first;
     if (other->GetCollisionId() == 14)

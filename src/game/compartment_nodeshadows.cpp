@@ -13,13 +13,8 @@
 // compartment_intersect.cpp). DrawNodeShadows inlines IntersectNode, which
 // the image places after it, so this unit is compiled with deferred
 // inlining. The rest of the file is in other units.
-class CCollision {
-public:
-    CCollision();
-    ~CCollision();
+#include "game/CCollision.h"
 
-    unsigned char unknown00[32];
-};
 
 /* Inferred: CVector3 copied as two doubles. */
 

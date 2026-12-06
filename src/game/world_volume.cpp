@@ -51,19 +51,8 @@ class CDrawContext;
 
 
 /* inferred: the collision record (32 bytes; the depth at +12, the line flag at +16) */
-class CCollision {
-public:
-    CCollision(const CCollision&);
-    ~CCollision();
-    CCollision& operator=(const CCollision&);
-    void SwapOrder();
+#include "game/CCollision.h"
 
-    unsigned char unknown00[12];
-    float m_depth;
-    unsigned char m_line : 1;
-    unsigned char unknown10 : 7;
-    unsigned char unknown11[15];
-};
 
 /* IVolume's virtuals in the order of __vt__7IVolume; the results are int */
 class IVolume {
@@ -380,8 +369,8 @@ __declspec(weak) int CWorldVolume::TestCollisionWithSubVolumes(const T& other, C
         const CCDBObject* volume = node->m_data;
         CCollision local(collision);
         int test = volume->TestCollision(other, local, flag);
-        if (collision.m_line) {
-            if (test != 1 && local.m_depth <= collision.m_depth) {
+        if (collision.m_scaleTime) {
+            if (test != 1 && local.m_scale <= collision.m_scale) {
                 collision = local;
                 result = test;
             }

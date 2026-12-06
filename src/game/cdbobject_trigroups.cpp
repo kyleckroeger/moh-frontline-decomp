@@ -64,16 +64,8 @@ class CVolFiber;
 
 /* Only the members used here (the distance at +12 inferred); the copy
    constructor, destructor and assignment are out of line. */
-class CCollision {
-public:
-    CCollision(const CCollision&);
-    ~CCollision();
-    CCollision& operator=(const CCollision&);
+#include "game/CCollision.h"
 
-    unsigned char unknown00[12];
-    float m_distance;
-    unsigned char unknown10[16];
-};
 
 /* The line's two stored points (16-aligned); the by-value accessors are
    inferred inline helpers (names are this project's). */
@@ -189,7 +181,7 @@ int TestCollisionWithTriGroup(const CDBTriGroup& group, const CLine3& line, CCol
             g_ProfileBins[27].m_time += OSGetTick();
             g_ProfileBins[27].m_count++;
             if (r != 1) {
-                if (local.m_distance <= collision.m_distance) {
+                if (local.m_scale <= collision.m_scale) {
                     collision = local;
                     result = r;
                 }

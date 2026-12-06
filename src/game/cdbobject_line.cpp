@@ -37,21 +37,13 @@ class IVolume;
 class CVolFiber;
 
 // Inferred: the contact's colliding object at +40.
-struct SClsnContactView {
+struct SClsnContact {
     unsigned char unknown00[40];
     const IVolume* m_object;
 };
 
-class CCollision {
-public:
-    void SwapOrder();
+#include "game/CCollision.h"
 
-    unsigned char unknown00[16];
-    unsigned char m_line : 1;
-    unsigned char unknown10 : 7;
-    unsigned char unknown11[7];
-    SClsnContactView* m_contact;
-};
 
 class IVolume {
 public:
@@ -159,10 +151,10 @@ int CCDBObject::TestCollision(const CLine3& other, CCollision& collision, bool f
 
 int CCDBObject::TestCollision(const CVolFiber& other, CCollision& collision, bool flag) const {
     g_ProfileBins[28].m_time -= OSGetTick();
-    collision.m_line = 1;
+    collision.m_scaleTime = 1;
     int result = TestCollision(other.GetLine(), collision, flag);
-    if (result == 2 && collision.m_contact)
-        collision.m_contact->m_object = this;
+    if (result == 2 && collision.m_contacts)
+        collision.m_contacts->m_object = this;
     g_ProfileBins[28].m_time += OSGetTick();
     g_ProfileBins[28].m_count++;
     return result;

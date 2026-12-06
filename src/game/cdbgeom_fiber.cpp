@@ -18,14 +18,8 @@ class CCDBObject;
 class CWorldVolume;
 class CAnimatedVolume;
 
-class CCollision {
-public:
-    void SwapOrder();
+#include "game/CCollision.h"
 
-    unsigned char unknown00[16];
-    unsigned char m_line : 1;
-    unsigned char unknown10 : 7;
-};
 
 #include "game/CVector3.h"
 #include "game/IVolume.h"
@@ -70,6 +64,6 @@ public:
 };
 
 bool CCDBVolBox::TestCollision(const CVolFiber& fiber, CCollision& collision, bool flag) const {
-    collision.m_line = 1;
+    collision.m_scaleTime = 1;
     return TestCollision(fiber.GetLine(), collision, flag);
 }

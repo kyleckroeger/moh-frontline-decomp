@@ -295,22 +295,17 @@ struct SurfaceView {
 };
 
 /* a collision contact: normal, point, surface, next contact */
-struct ContactView {
+struct SClsnContact {
     CVector3 m_normal;
     CVector3 m_point;
     unsigned char unknown20[4];
     SurfaceView* m_surface;
     unsigned char unknown28[4];
-    ContactView* m_next;
+    SClsnContact* m_next;
 };
 
-class CCollision {
-public:
-    ISceneNode* m_nodeA;
-    ISceneNode* m_nodeB;
-    unsigned char unknown08[16];
-    ContactView* m_contacts;
-};
+#include "game/CCollision.h"
+
 
 class CStaticObject : public IMovingSceneNode {
 public:
@@ -555,7 +550,7 @@ public:
             }
         }
     }
-    void PickImpactSound(ISceneNode* other, const ContactView* contact) {
+    void PickImpactSound(ISceneNode* other, const SClsnContact* contact) {
         if (m_pendingSound == 0 && other->AsWorldObject()) {
             if (contact->m_surface && contact->m_surface->m_sound >= 0)
                 m_pendingSound = CSurfaceType::GetSoundIndex(contact->m_surface->m_sound);
@@ -667,15 +662,15 @@ void CThrownObject::CleanUp() {
 }
 
 void CThrownObject::OnCollision(const CCollision& collision) {
-    bool first = collision.m_nodeA == this;
+    bool first = collision.m_first == this;
     ISceneNode* other;
-    if (collision.m_nodeA == this)
-        other = collision.m_nodeB;
+    if (collision.m_first == this)
+        other = collision.m_second;
     else
-        other = collision.m_nodeA;
+        other = collision.m_first;
     if (m_state == -1) {
         if (!other->AsBullet()) {
-            for (ContactView* contact = collision.m_contacts; contact; contact = contact->m_next) {
+            for (SClsnContact* contact = collision.m_contacts; contact; contact = contact->m_next) {
                 CVector3 normal;
                 if (first) {
                     normal.v.x = -contact->m_normal.v.x;
@@ -700,7 +695,7 @@ void CThrownObject::OnCollision(const CCollision& collision) {
             BSObjectTriggerEvent(GetScriptObject(), 231, other->GetScriptObject(), 0, false);
             g_scene.ExcludeCollision(*this, *other, -1);
         } else {
-            for (ContactView* contact = collision.m_contacts; contact; contact = contact->m_next) {
+            for (SClsnContact* contact = collision.m_contacts; contact; contact = contact->m_next) {
                 if (contact->m_normal.v.z > 0.7f) {
                     flag1 = 1;
                     if (m_state != 2) {
@@ -887,7 +882,7 @@ void CThrownObject::CommitUpdate() {
 void CThrownObject::HandleBulletCollision(CBullet* bullet, const CCollision& collision) {
     if (bullet->AsProjectile() && m_state == -1) {
         CVector3 impulse;
-        ContactView* hit;
+        SClsnContact* hit;
         bullet->GetVelocity(impulse);
         impulse *= TLT_RESOURCE_DATA(ThrownPropertiesView, m_definition)->impulseScale;
         m_velocity += impulse;

@@ -12,13 +12,8 @@
 // IVolume's constructor and destructor are inline, so the compiler's copy of
 // its destructor is a weak duplicate. The rest of the file is in other units.
 class CMatrix;
-class CCollision {
-public:
-    CCollision();
-    ~CCollision();
+#include "game/CCollision.h"
 
-    unsigned char unknown00[32];
-};
 
 #include "game/CVector3.h"
 

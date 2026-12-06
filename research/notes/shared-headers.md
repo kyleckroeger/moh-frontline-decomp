@@ -1152,3 +1152,21 @@ bsbifunc_choosetarget, bsbifunc_mmg; ISceneNode.h player_health (weak copies lis
 Not yet: player_respawn (writes the +0x1bc float as m_value1bc; needs m_localCapsule typed as a CVolCapsule or a
 setter), explosion_dtor (m_ui.AddHitDirection: m_ui is opaque), player_health on CPlayerObject.h (collision record
 m_collisions), objcreate_thrown on CStaticObject.h (.text differs), collision (view-only GetAnimController).
+
+## CCollision (2026-12-06, agent hB)
+
+`include/game/CCollision.h`: no table; the constructors, destructor, operator=, ClearContacts, Test(float&),
+SwapOrder and AddContact out of line (collision.cpp). Data as collision.cpp (the class's own file) names it, which
+its Test supports: the two nodes (m_first/m_second), the bisected time at +8 (`m_time`; ten views call +0xc the
+time, but Test bisects +8 and multiplies it by +0xc), `m_scale` (+0xc), the flags at +0x10 (bit 0 `m_scaleTime`,
+26 views' `m_line`; bit 1 `m_single`; two bits `m_volume`), `m_result` (+0x14, as 16 views name it; collision.cpp's
+data14), `SClsnContact* m_contacts` and `m_numContacts`. 0x20 bytes. SClsnContact stays collision.cpp's (forward
+declared).
+try_header.py `_ccollision_view`: `_offset_names` (incl. the two one-bit flags) and `_ptr_members` (generic form of
+the CWeapon pointer step, table PTR_TYPES: a view's own pointee type takes the header's name, ContactView ->
+SClsnContact, else reads are cast).
+Result: 71 units with their own view: 61 kept, 1 lost, 9 no_compile; **61 moved** (71 -> 10). Not moved:
+projectilebullet (function set); no_compile: collision (the definer: data14 and the friend layout), anim_obj,
+animated_volume, fiber (renaming `m_line` also reaches CVolFiber's own m_line), Soldier_object_attach, scene_fast,
+scene_query, static_obj_commit, static_obj_pathbegin (view-only GetOther/GetContact accessors, m_order spellings,
+their own base views).

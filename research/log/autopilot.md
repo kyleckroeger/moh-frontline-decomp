@@ -3020,3 +3020,4 @@ Caveats told to the user: 100% may be unreachable (declined forms, unreproducibl
 - 2026-12-06 [port hA4] shared headers: particlesystem_reset, particlesystem_beginupdate onto ISceneNode.h (second-base pad).
 - 2026-12-06 [port dB] BPD: header split BPDRecords.h/BPDFile.h (Ptr32<void> only in propdat, bsmachin), typed message lists, record names; bsbifunc_level, proxtrig_point moved (19 units on the header). Image identical.
 - 2026-12-06 [port hA4] shared headers, rulings 9-11: 3 units onto CPlayerObject.h (GetTeam/GetEyeHeight/IsNoExplosionPush inlines, enum casts), 3 onto CAIFilterObject.h (void* use sites), player_health onto ISceneNode.h.
+- 2026-12-06 [port hB] shared headers: CCollision.h new (collision.cpp's members, 0x20); 61 units moved (71 -> 10 own views); try_header _ptr_members. Image identical.

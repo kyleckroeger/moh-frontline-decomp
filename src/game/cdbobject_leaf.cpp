@@ -66,16 +66,8 @@ class CVolFiber;
 
 /* Only the members used here (the distance at +12 inferred); the copy
    constructor, destructor and assignment are out of line. */
-class CCollision {
-public:
-    CCollision(const CCollision&);
-    ~CCollision();
-    CCollision& operator=(const CCollision&);
+#include "game/CCollision.h"
 
-    unsigned char unknown00[12];
-    float m_distance;
-    unsigned char unknown10[16];
-};
 
 /* The line's two stored points; the by-value accessors are inferred inline
    helpers (names are this project's). */

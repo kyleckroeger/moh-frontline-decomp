@@ -113,18 +113,8 @@ struct SClsnContact {
     const void* m_object;
 } __attribute__((aligned(16)));
 
-class CCollision {
-public:
-    void SwapOrder();
-    void AddContact(const SClsnContact&);
+#include "game/CCollision.h"
 
-    unsigned char unknown00[12];
-    float m_time;
-    unsigned char m_line : 1;
-    unsigned char unknown10 : 7;
-    unsigned char unknown11[3];
-    int m_result;
-};
 
 class CPlane {
 public:
@@ -369,7 +359,7 @@ int CVolSphere::TestCollision(const CVolCapsule& other, CCollision& collision, b
 }
 
 int CVolSphere::TestCollision(const CVolFiber& other, CCollision& collision, bool flag) const {
-    collision.m_line = 1;
+    collision.m_scaleTime = 1;
     return TestCollision(other.GetLine(), collision, flag);
 }
 
@@ -454,7 +444,7 @@ int CVolSphere::TestCollision(const CLine3& line, CCollision& collision, bool fl
             }
             if (t0 >= 0.0f) {
                 t = t0;
-            } else if (collision.m_line) {
+            } else if (collision.m_scaleTime) {
                 t = 0.0f;
             } else {
                 if (flag && collision.m_result < 3)
@@ -465,10 +455,10 @@ int CVolSphere::TestCollision(const CLine3& line, CCollision& collision, bool fl
             t = -b / (2.0f * a);
         }
     } else {
-        collision.m_time = 1.0f;
+        collision.m_scale = 1.0f;
         float separation = diff.Length() - m_radius;
         int code = Compare(separation);
-        if (collision.m_line && code == 3)
+        if (collision.m_scaleTime && code == 3)
             code = 2;
         if (flag) {
             if (code > collision.m_result)
@@ -490,10 +480,10 @@ int CVolSphere::TestCollision(const CLine3& line, CCollision& collision, bool fl
             collision.m_result = 1;
         return 1;
     }
-    collision.m_time = t;
+    collision.m_scale = t;
     point.Scale(dir, t);
     point += line.GetStart();
-    if (collision.m_line) {
+    if (collision.m_scaleTime) {
         distSq = 0.0f;
         result = 2;
     } else {

@@ -67,7 +67,7 @@ PROVIDES = {
 }
 
 
-EARLY_INCLUDE = {"CCDBObject": True, "CVolBox": True, "CVector3": True, "CMatrix": True, "CBullet": True, "CPlayerWeaponObject": True, "CJawController": True, "CAnimObject": True, "CSoldierObject": True, "CWeapon": True, "CStaticObject": True, "CScreen": True, "CPlayerObject": True, "CAIFilterObject": True, "CFont": True, "CSprite": True}
+EARLY_INCLUDE = {"CCollision": True, "CCDBObject": True, "CVolBox": True, "CVector3": True, "CMatrix": True, "CBullet": True, "CPlayerWeaponObject": True, "CJawController": True, "CAnimObject": True, "CSoldierObject": True, "CWeapon": True, "CStaticObject": True, "CScreen": True, "CPlayerObject": True, "CAIFilterObject": True, "CFont": True, "CSprite": True}
 
 
 # Spellings of the class's fields that only some views have, rewritten to the header's.
@@ -950,7 +950,52 @@ VIEW_REWRITES["CVolBox"] = _canim_view("CVolBox")
 OFFSET_NAMES["CCDBObject"] = {0x4: "m_db", 0x8: "m_min", 0x18: "m_max"}
 VECTOR_MEMBERS["CCDBObject"] = {0x8: "m_min", 0x18: "m_max"}
 VIEW_REWRITES["CCDBObject"] = _canim_view("CCDBObject")
-VIEW_PATH = {"ISceneNode", "CCDBObject", "CVolBox", "CBullet", "CPlayerWeaponObject", "CAnimObject", "CSoldierObject", "CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
+
+# CCollision (2026-12-06, hB): collision.cpp's names; a view's pointer member typed as its own view type takes
+# the header's type name (ContactView -> SClsnContact), or reads are cast (Q5).
+OFFSET_NAMES["CCollision"] = {0x0: "m_first", 0x4: "m_second", 0x8: "m_time", 0xc: "m_scale", 0x14: "m_result",
+                              0x18: "m_contacts", 0x1c: "m_numContacts"}
+OFFSET_BITS["CCollision"] = {(0x10, 0): "m_scaleTime", (0x10, 1): "m_single"}
+PTR_TYPES = {"CCollision": {0x0: "ISceneNode", 0x4: "ISceneNode", 0x18: "SClsnContact"}}
+
+
+def _ptr_members(out, cls, path):
+    _lint_view(path, cls)
+    lint = next((v for v in (_VIEWS or {}).get(path, []) if v["name"] == cls and v["members"]), None)
+    for m in (lint or {}).get("members", []):
+        name, off, typ = OFFSET_NAMES[cls].get(m[1]), m[1], m[5] or ""
+        want = PTR_TYPES.get(cls, {}).get(off)
+        if m[2] is not None or not want or not name or not typ.endswith("*"):
+            continue
+        t = typ.rstrip("*").strip()
+        if t == want or t in ("void", "char", "int"):
+            continue
+        if re.search(r"^\s*(?:class|struct)\s+" + t + r"\b[^;]*\{", out, re.M) \
+                and not re.search(r"^\s*(?:class|struct)\s+" + want + r"\b[^;{]*\{", out, re.M):
+            out = re.sub(r"\b" + t + r"\b", want, out)
+            seen = set()
+            def once(k):
+                if k[2] != want:
+                    return k[0]
+                if k[2] in seen:
+                    return ""
+                seen.add(k[2])
+                return k[0]
+            out = re.sub(r"^(struct|class)\s+(\w+)\s*;[ \t]*\n", once, out, flags=re.M)
+        else:
+            out = _pointer_casts(out, name, t, want)
+    return out
+
+
+def _ccollision_view(out, view, path=None):
+    if path:
+        out = _offset_names(out, view, "CCollision", path)
+        out = _ptr_members(out, "CCollision", path)
+    return out
+
+
+VIEW_REWRITES["CCollision"] = _ccollision_view
+VIEW_PATH = {"CCollision", "ISceneNode", "CCDBObject", "CVolBox", "CBullet", "CPlayerWeaponObject", "CAnimObject", "CSoldierObject", "CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
 
 
 def moved(text, cls, path=None):

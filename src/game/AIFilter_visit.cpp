@@ -77,16 +77,8 @@ public:
     CLine3 m_line;
 };
 
-class CCollision {
-public:
-    CCollision();
-    ~CCollision();
+#include "game/CCollision.h"
 
-    unsigned char unknown00[12];
-    float m_t;
-    bool m_lineTest : 1;
-    unsigned char unknown10[15];
-};
 
 namespace dwi {
 template <class T>
@@ -145,7 +137,7 @@ bool MechanicCollisionChecker::Visit(ISceneNode& node) {
         IVolume* volume = (IVolume*)node.GetWorldBoundingVolume((ISceneNode::EVolumeType)0);
         if (volume && volume->TestCollision(m_fiber, collision, false) != 1) {
             if (m_distance > 0.0f) {
-                float distance = m_distance * collision.m_t;
+                float distance = m_distance * collision.m_scale;
                 if (distance < m_nearest)
                     m_nearest = distance;
             }

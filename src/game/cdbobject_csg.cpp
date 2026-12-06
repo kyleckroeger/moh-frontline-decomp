@@ -29,14 +29,8 @@ class CCDBObject;
 class CWorldVolume;
 class CAnimatedVolume;
 
-class CCollision {
-public:
-    void SwapOrder();
+#include "game/CCollision.h"
 
-    unsigned char unknown00[16];
-    unsigned char m_line : 1;
-    unsigned char unknown10 : 7;
-};
 
 class IVolume {
 public:

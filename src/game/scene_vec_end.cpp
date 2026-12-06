@@ -5,10 +5,8 @@
 // The function is a weak template member emitted in this file, defined
 // __declspec(weak) and instantiated explicitly. The rest of the file is not
 // part of this unit.
-class CCollision {
-public:
-    unsigned char data[32];
-};
+#include "game/CCollision.h"
+
 
 namespace dwi {
 template <class T>

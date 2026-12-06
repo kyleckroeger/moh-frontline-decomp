@@ -140,16 +140,13 @@ public:
 };
 
 /* a collision contact: normal and position */
-struct ContactView {
+struct SClsnContact {
     CVector3 m_normal;
     CVector3 m_position;
 };
 
-class CCollision {
-public:
-    unsigned char unknown00[24];
-    ContactView* m_contacts;
-};
+#include "game/CCollision.h"
+
 
 /* the particle system: 28 bytes of members before its table pointer; SetLocalToWorld at +0x8c */
 class CParticleSystem {
@@ -537,7 +534,7 @@ void CAnimatedPlayer::HandleBulletCollision(CBullet* bullet, const CCollision& c
         return;
     }
     if (bullet->AsProjectile()) {
-        ContactView* contact = collision.m_contacts;
+        SClsnContact* contact = collision.m_contacts;
         CParticleSystem* blood = CParticleSystem::Create(0x6da45fe8);
         if (blood) {
             CMatrix matrix;

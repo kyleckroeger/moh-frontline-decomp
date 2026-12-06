@@ -546,21 +546,16 @@ struct ThrownBulletProperties_struct {
 };
 
 /* a contact of the collision: normal first, chained at +44 */
-struct ContactView {
+struct SClsnContact {
     float m_normalX;
     float m_normalY;
     float m_normalZ;
     unsigned char unknown0c[32];
-    ContactView* m_next;
+    SClsnContact* m_next;
 };
 
-class CCollision {
-public:
-    ISceneNode* m_nodeA;
-    ISceneNode* m_nodeB;
-    unsigned char unknown08[16];
-    ContactView* m_contacts;
-};
+#include "game/CCollision.h"
+
 
 /* the explosion's storage (its constructor and destructor are explosion.cpp's) */
 class CExplosion {
@@ -928,7 +923,7 @@ void CThrownBullet::OnCollision(const CCollision& collision) {
     case 4:
     case 9:
         m_normal.d.v[0] = m_normal.d.v[1] = m_normal.d.v[2] = 0.0f;
-        for (ContactView* contact = collision.m_contacts; contact; contact = contact->m_next) {
+        for (SClsnContact* contact = collision.m_contacts; contact; contact = contact->m_next) {
             if (contact->m_normalZ > 0.7f && contact->m_normalX * m_velocity.d.v[0] + contact->m_normalY * m_velocity.d.v[1] + contact->m_normalZ * m_velocity.d.v[2] <= 0.0f)
                 m_resting = true;
             m_normal.d.v[0] += contact->m_normalX;
@@ -942,7 +937,7 @@ void CThrownBullet::OnCollision(const CCollision& collision) {
     case 2:
     case 8:
     case 10:
-        for (ContactView* contact = collision.m_contacts; contact; contact = contact->m_next) {
+        for (SClsnContact* contact = collision.m_contacts; contact; contact = contact->m_next) {
             if (contact->m_normalZ > 0.7f)
                 m_resting = true;
             m_touched = true;
@@ -955,9 +950,9 @@ void CThrownBullet::OnCollision(const CCollision& collision) {
         break;
     }
     if (m_touched) {
-        ISceneNode* other = collision.m_nodeA;
+        ISceneNode* other = collision.m_first;
         if (other == (ISceneNode*)this)
-            other = collision.m_nodeB;
+            other = collision.m_second;
         other->HandleBulletCollision(this, collision);
     }
 }

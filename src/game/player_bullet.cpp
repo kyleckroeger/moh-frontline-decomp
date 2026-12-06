@@ -128,16 +128,13 @@ struct BulletHitEvent {
 };
 
 /* inferred: a collision contact's hit location (+36) */
-struct ContactView {
+struct SClsnContact {
     unsigned char unknown00[36];
     int m_location;
 };
 
-class CCollision {
-public:
-    unsigned char unknown00[24];
-    ContactView* m_contacts;
-};
+#include "game/CCollision.h"
+
 
 class CPlayerObject : public ISceneNode {
 public:

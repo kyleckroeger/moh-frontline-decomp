@@ -156,7 +156,7 @@ public:
 };
 
 /* inferred: a contact of a collision: its position at +16 and body part at +36 */
-struct ContactView {
+struct SClsnContact {
     unsigned char unknown00[16];
     CVector3 m_position;
     unsigned char unknown20[4];
@@ -164,11 +164,8 @@ struct ContactView {
 };
 
 /* inferred: the collision's contact list at +24 */
-class CCollision {
-public:
-    unsigned char unknown00[24];
-    ContactView* m_contacts;
-};
+#include "game/CCollision.h"
+
 
 /* inferred: the bullet event block (24 bytes) passed with script event 43 */
 struct BulletHitEvent {

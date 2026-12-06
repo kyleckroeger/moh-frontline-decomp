@@ -126,22 +126,17 @@ public:
 };
 
 /* a collision contact: position, collision state, next contact */
-struct ContactView {
+struct SClsnContact {
     unsigned char unknown00[16];
     CVector3 m_position;
     unsigned char unknown20[4];
     int m_state;
     unsigned char unknown28[4];
-    ContactView* m_next;
+    SClsnContact* m_next;
 };
 
-class CCollision {
-public:
-    ISceneNode* m_node0;
-    ISceneNode* m_node1;
-    unsigned char unknown08[16];
-    ContactView* m_contacts;
-};
+#include "game/CCollision.h"
+
 
 class CStaticObject : public IMovingSceneNode {
 public:

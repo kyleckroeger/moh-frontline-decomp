@@ -19,18 +19,8 @@
 #include "game/CLine3.h"
 
 
-class CCollision {
-public:
-    CCollision();
-    ~CCollision();
+#include "game/CCollision.h"
 
-    unsigned char unknown00[12];
-    float m_t;
-    unsigned char m_flag10 : 1;
-    unsigned char unknown11[7];
-    CVector3* m_normal;
-    unsigned char unknown1c[4];
-};
 
 class CVolBox;
 class CVolSphere;
@@ -131,7 +121,7 @@ inline int TestLine(const CMatrix& frame, const CVector3& start, const CVector3&
     source.z += center.z;
     CLine3 line(source, target);
     CCollision collision;
-    collision.m_flag10 = 0;
+    collision.m_scaleTime = 0;
     return WorldVolume(World())->TestCollision(line, collision, false);
 }
 

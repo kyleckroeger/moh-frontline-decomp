@@ -1,0 +1,72 @@
+unit	source	status	detail
+AIFilter_collisiondist	scratch/try/AIFilter_collisiondist/src/AIFilter_collisiondist.cpp	kept	
+AIFilter_linechecks	scratch/try/AIFilter_linechecks/src/AIFilter_linechecks.cpp	kept	
+AIFilter_visit	scratch/try/AIFilter_visit/src/AIFilter_visit.cpp	kept	
+PathNodeList_disable	scratch/try/PathNodeList_disable/src/PathNodeList_disable.cpp	kept	
+Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object_attach.cpp # ----------------------------------------- #    1030: SClsnContact* contact = collision.GetContact();
+anim_obj	scratch/try/anim_obj/src/anim_obj.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\anim_obj.cpp # ---------------------------- #     287: m_object = o.m_first;
+animated_volume	scratch/try/animated_volume/src/animated_volume.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\animated_volume.cpp # ----------------------------------- #     306: collision.AddContact(*hit.m_contacts, value);
+animplayer	scratch/try/animplayer/src/animplayer.cpp	kept	
+box_dispatch	scratch/try/box_dispatch/src/box_dispatch.cpp	kept	
+box_dispatch2	scratch/try/box_dispatch2/src/box_dispatch2.cpp	kept	
+box_ivolume	scratch/try/box_ivolume/src/box_ivolume.cpp	kept	
+box_line	scratch/try/box_line/src/box_line.cpp	kept	
+box_sphere	scratch/try/box_sphere/src/box_sphere.cpp	kept	
+box_testtriangle	scratch/try/box_testtriangle/src/box_testtriangle.cpp	kept	
+capsule_capsule	scratch/try/capsule_capsule/src/capsule_capsule.cpp	kept	
+capsule_dispatch	scratch/try/capsule_dispatch/src/capsule_dispatch.cpp	kept	
+capsule_dispatch2	scratch/try/capsule_dispatch2/src/capsule_dispatch2.cpp	kept	
+capsule_plane	scratch/try/capsule_plane/src/capsule_plane.cpp	kept	
+cdbgeom	scratch/try/cdbgeom/src/cdbgeom.cpp	kept	
+cdbgeom_fiber	scratch/try/cdbgeom_fiber/src/cdbgeom_fiber.cpp	kept	
+cdbgeom_sphere	scratch/try/cdbgeom_sphere/src/cdbgeom_sphere.cpp	kept	
+cdbgeom_triangle_line	scratch/try/cdbgeom_triangle_line/src/cdbgeom_triangle_line.cpp	kept	
+cdbgeom_volbox	scratch/try/cdbgeom_volbox/src/cdbgeom_volbox.cpp	kept	
+cdbgeom_volbox_line	scratch/try/cdbgeom_volbox_line/src/cdbgeom_volbox_line.cpp	kept	
+cdbobject_csg	scratch/try/cdbobject_csg/src/cdbobject_csg.cpp	kept	
+cdbobject_intersect	scratch/try/cdbobject_intersect/src/cdbobject_intersect.cpp	kept	
+cdbobject_leaf	scratch/try/cdbobject_leaf/src/cdbobject_leaf.cpp	kept	
+cdbobject_line	scratch/try/cdbobject_line/src/cdbobject_line.cpp	kept	
+cdbobject_trigroups	scratch/try/cdbobject_trigroups/src/cdbobject_trigroups.cpp	kept	
+collision	scratch/try/collision/src/collision.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\collision.cpp # ----------------------------- #     322: data14 = 0;
+compartment_intersect	scratch/try/compartment_intersect/src/compartment_intersect.cpp	kept	
+compartment_nodeshadows	scratch/try/compartment_nodeshadows/src/compartment_nodeshadows.cpp	kept	
+csg_volume	scratch/try/csg_volume/src/csg_volume.cpp	kept	
+decal_reset	scratch/try/decal_reset/src/decal_reset.cpp	kept	
+explosion_obstruct	scratch/try/explosion_obstruct/src/explosion_obstruct.cpp	kept	
+fiber	scratch/try/fiber/src/fiber.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\fiber.cpp # ------------------------- #     242: CVolFiber::CVolFiber(const CVolFiber& other) : m_line(other.m_scaleTime) {
+hearingvolume	scratch/try/hearingvolume/src/hearingvolume.cpp	kept	
+hierobject	scratch/try/hierobject/src/hierobject.cpp	kept	
+impact_dtor	scratch/try/impact_dtor/src/impact_dtor.cpp	kept	
+player_begincrouch	scratch/try/player_begincrouch/src/player_begincrouch.cpp	kept	
+player_beginupdate	scratch/try/player_beginupdate/src/player_beginupdate.cpp	kept	
+player_bullet	scratch/try/player_bullet/src/player_bullet.cpp	kept	
+player_commit	scratch/try/player_commit/src/player_commit.cpp	kept	
+player_health	scratch/try/player_health/src/player_health.cpp	kept	
+projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	lost	Unexpected compiler function set
+scene_copy	scratch/try/scene_copy/src/scene_copy.cpp	kept	
+scene_dtor	scratch/try/scene_dtor/src/scene_dtor.cpp	kept	
+scene_fast	scratch/try/scene_fast/src/scene_fast.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\scene_fast.cpp # ------------------------------ #     112: collision.m_order = a->nodes.order > 1 ? a->nodes.order - 1 : 0;
+scene_findif	scratch/try/scene_findif/src/scene_findif.cpp	kept	
+scene_query	scratch/try/scene_query/src/scene_query.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\scene_query.cpp # ------------------------------- #      95: collision.m_order = a->nodes.order > 1 ? a->nodes.order - 1 : 0;
+scene_reset	scratch/try/scene_reset/src/scene_reset.cpp	kept	
+scene_update	scratch/try/scene_update/src/scene_update.cpp	kept	
+scene_vec_begin	scratch/try/scene_vec_begin/src/scene_vec_begin.cpp	kept	
+scene_vec_dtor	scratch/try/scene_vec_dtor/src/scene_vec_dtor.cpp	kept	
+scene_vec_end	scratch/try/scene_vec_end/src/scene_vec_end.cpp	kept	
+scene_vec_erase	scratch/try/scene_vec_erase/src/scene_vec_erase.cpp	kept	
+scene_vec_reserve	scratch/try/scene_vec_reserve/src/scene_vec_reserve.cpp	kept	
+scene_vecconst_dtor	scratch/try/scene_vecconst_dtor/src/scene_vecconst_dtor.cpp	kept	
+scene_veciter_dtor	scratch/try/scene_veciter_dtor/src/scene_veciter_dtor.cpp	kept	
+scene_veciter_plus	scratch/try/scene_veciter_plus/src/scene_veciter_plus.cpp	kept	
+scene_visit	scratch/try/scene_visit/src/scene_visit.cpp	kept	
+sphere	scratch/try/sphere/src/sphere.cpp	kept	
+static_obj_commit	scratch/try/static_obj_commit/src/static_obj_commit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\static_obj_commit.cpp # ------------------------------------- #     312: other = node = collision.GetOther(this);
+static_obj_pathbegin	scratch/try/static_obj_pathbegin/src/static_obj_pathbegin.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\static_obj_pathbegin.cpp # ---------------------------------------- #     208: other = node = collision.GetOther(this);
+static_obj_setlight	scratch/try/static_obj_setlight/src/static_obj_setlight.cpp	kept	
+static_obj_type	scratch/try/static_obj_type/src/static_obj_type.cpp	kept	
+thrown_obj	scratch/try/thrown_obj/src/thrown_obj.cpp	kept	
+thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	kept	
+weapon	scratch/try/weapon/src/weapon.cpp	kept	
+world_object	scratch/try/world_object/src/world_object.cpp	kept	
+world_volume	scratch/try/world_volume/src/world_volume.cpp	kept	

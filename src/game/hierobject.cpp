@@ -150,22 +150,17 @@ public:
 };
 
 /* a collision contact: position, collision state, next contact */
-struct ContactView {
+struct SClsnContact {
     unsigned char unknown00[16];
     CVector3 m_position;
     unsigned char unknown20[4];
     int m_state;
     unsigned char unknown28[4];
-    ContactView* m_next;
+    SClsnContact* m_next;
 };
 
-class CCollision {
-public:
-    ISceneNode* m_node0;
-    ISceneNode* m_node1;
-    unsigned char unknown08[16];
-    ContactView* m_contacts;
-};
+#include "game/CCollision.h"
+
 
 class CStaticObject : public IMovingSceneNode {
 public:
@@ -840,11 +835,11 @@ bool CHierObject::SetHierCollisionState(int state) {
 void CHierObject::OnCollision(const CCollision& collision) {
     if (m_paused)
         return;
-    ISceneNode* other = collision.m_node0 == (ISceneNode*)this ? collision.m_node1 : collision.m_node0;
+    ISceneNode* other = collision.m_first == (ISceneNode*)this ? collision.m_second : collision.m_first;
     if (other->AsBullet())
         return;
     if (m_isRoot) {
-        for (ContactView* contact = collision.m_contacts; contact; contact = contact->m_next)
+        for (SClsnContact* contact = collision.m_contacts; contact; contact = contact->m_next)
             SetHierCollisionState(contact->m_state);
         AttemptCollisionDamage(collision);
     }
@@ -899,7 +894,7 @@ void CHierObject::OnCollision(const CCollision& collision) {
             m_active = 0;
             return;
         }
-        for (ContactView* contact = collision.m_contacts; contact; contact = contact->m_next)
+        for (SClsnContact* contact = collision.m_contacts; contact; contact = contact->m_next)
             AddAttached(AttachedEntry((ISceneNodeView*)other->AsAnimObject()));
     }
     for (CHierObject* child = m_firstChild; child; child = child->m_nextSibling)

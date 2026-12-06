@@ -10,12 +10,8 @@
 // of the file is not part of this unit.
 extern "C" void MEM_free(void*);
 
-class CCollision {
-public:
-    ~CCollision();
+#include "game/CCollision.h"
 
-    unsigned char data[32];
-};
 
 namespace dwi {
 template <class T>

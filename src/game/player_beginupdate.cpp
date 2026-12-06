@@ -115,13 +115,8 @@ public:
 #include "game/CQuaternion.h"
 
 
-class CCollision {
-public:
-    CCollision();
-    ~CCollision();
+#include "game/CCollision.h"
 
-    unsigned char unknown00[32];
-};
 
 class CVolFiber;
 

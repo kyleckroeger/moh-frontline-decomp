@@ -184,15 +184,8 @@ public:
     CLine3 m_line;
 };
 
-class CCollision {
-public:
-    CCollision();
-    ~CCollision();
+#include "game/CCollision.h"
 
-    unsigned char unknown00[12];
-    float m_t;
-    unsigned char unknown10[16];
-};
 
 namespace dwi {
 template <class T>
@@ -255,7 +248,7 @@ float CAIFilterGlobal::GetCollisionDistLineToEnvironment(const CAIFilterRealPosi
         result = world->TestCollision(fiber, collision, true);
     bool hit = result != 1;
     if (hit)
-        distance *= collision.m_t;
+        distance *= collision.m_scale;
     ISceneNode* skip = 0;
     if (filter)
         skip = filter->m_script->m_script->GetSceneNode();

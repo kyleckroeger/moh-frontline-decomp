@@ -57,17 +57,8 @@ class CVolFiber;
 
 /* Only the members used here (the distance at +12 inferred); the copy
    constructor, destructor and assignment are out of line. */
-class CCollision {
-public:
-    CCollision();
-    CCollision(const CCollision&);
-    ~CCollision();
-    CCollision& operator=(const CCollision&);
+#include "game/CCollision.h"
 
-    unsigned char unknown00[12];
-    float m_distance;
-    unsigned char unknown10[16];
-};
 
 extern "C" unsigned int OSGetTick();
 extern "C" void MEM_free(void*);

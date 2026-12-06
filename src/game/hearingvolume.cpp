@@ -105,18 +105,13 @@ public:
 };
 
 /* inferred: a collision contact (normal, then position at +16) */
-struct ContactView {
+struct SClsnContact {
     CVector3 m_normal;
     CVector3 m_position;
 };
 
-class CCollision {
-public:
-    ISceneNode* m_node0;
-    ISceneNode* m_node1;
-    unsigned char unknown08[16];
-    ContactView* m_contact;
-};
+#include "game/CCollision.h"
+
 
 class CParticleSystem {
     unsigned char m_unknown00[28];
@@ -325,11 +320,11 @@ void CHearingVolume::HandleBulletCollision(CBullet* bullet, const CCollision& co
             m_onBullet((IMovingSceneNode*)m_owner, bullet);
             bullet->SetExclusionPair((ISceneNode*)this);
             bullet->Penetrate(collision);
-            g_scene.ExcludeCollision(*collision.m_node0, *collision.m_node1, -1);
+            g_scene.ExcludeCollision(*collision.m_first, *collision.m_second, -1);
         }
         return;
     }
-    ContactView* contact = collision.m_contact;
+    SClsnContact* contact = collision.m_contacts;
     CParticleSystem* sparks = CParticleSystem::Create(0x59E08587);
     if (sparks) {
         static CVector3 vRight(1.0f, 0.0f, 0.0f);

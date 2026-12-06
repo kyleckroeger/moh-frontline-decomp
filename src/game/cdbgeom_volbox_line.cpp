@@ -43,17 +43,8 @@ struct SClsnContact {
     const IVolume* m_object;
 } __attribute__((aligned(16)));
 
-class CCollision {
-public:
-    void AddContact(const SClsnContact&);
+#include "game/CCollision.h"
 
-    unsigned char unknown00[12];
-    float m_time;
-    unsigned char m_line : 1;
-    unsigned char unknown10 : 7;
-    unsigned char unknown11[3];
-    int m_result;
-};
 
 inline bool Clip(CVector3 axis, CVector3 offset, CVector3 dir, float half, float& tNear, float& tFar) {
     float e = axis.Dot(offset);

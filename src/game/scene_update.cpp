@@ -155,13 +155,8 @@ public:
     unsigned char m_flags394b : 4;
 };
 
-class CCollision {
-public:
-    ISceneNode* m_node0;
-    ISceneNode* m_node1;
-    float m_time;
-    unsigned char unknown0c[20];
-};
+#include "game/CCollision.h"
+
 
 struct SExclusionEntry {
     ISceneNode* m_first;
@@ -290,8 +285,8 @@ void CScene::Update(float dt) {
         } else {
             if (m_collisions.size()) {
                 for (dwi::vec_const_iter<CCollision> c = m_collisions.begin(); c != m_collisions.end(); ++c) {
-                    c->m_node0->OnCollision(*c);
-                    c->m_node1->OnCollision(*c);
+                    c->m_first->OnCollision(*c);
+                    c->m_second->OnCollision(*c);
                 }
             }
             for (node = m_head; node; node = node->m_next) {
@@ -320,8 +315,8 @@ void CScene::Update(float dt) {
     }
     if (DetectFastCollisions(time)) {
         for (dwi::vec_const_iter<CCollision> c = m_collisions.begin(); c != m_collisions.end(); ++c) {
-            ISceneNode* other = c->m_node1;
-            CBullet* bullet = c->m_node0->AsBullet();
+            ISceneNode* other = c->m_second;
+            CBullet* bullet = c->m_first->AsBullet();
             if (!bullet)
                 bullet = other->AsBullet();
             else if (other->AsBullet())

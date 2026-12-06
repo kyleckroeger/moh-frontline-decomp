@@ -8,18 +8,12 @@
 // instantiated explicitly. The rest of the file is not part of this unit.
 class ISceneNode;
 
-class CCollision {
-public:
-    CCollision& operator=(const CCollision&);
+#include "game/CCollision.h"
 
-    ISceneNode* m_node0;
-    ISceneNode* m_node1;
-    unsigned char data08[24];
-};
 
 /* inferred: the predicate matching collisions that involve a bullet */
 struct ClsnInvolvesThisBullet {
-    bool operator()(const CCollision& c) const { return m_bullet == c.m_node0 || m_bullet == c.m_node1; }
+    bool operator()(const CCollision& c) const { return m_bullet == c.m_first || m_bullet == c.m_second; }
 
     ISceneNode* m_bullet;
 };

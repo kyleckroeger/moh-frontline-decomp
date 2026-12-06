@@ -64,23 +64,8 @@ struct SClsnContact {
     const IVolume* m_object;
 } __attribute__((aligned(16)));
 
-class CCollision {
-public:
-    CCollision();
-    void SwapOrder();
-    ~CCollision();
-    CCollision& operator=(const CCollision&);
-    void AddContact(const SClsnContact&);
+#include "game/CCollision.h"
 
-    unsigned char unknown00[12];
-    float m_depth;
-    unsigned char m_line : 1;
-    unsigned char unknown10 : 7;
-    unsigned char unknown11[3];
-    int m_result;
-    SClsnContact* m_contact;
-    unsigned char unknown1c[4];
-};
 
 class IVolume {
 public:
@@ -158,7 +143,7 @@ int CCSGVolume::TestCollision(const CLine3& other, CCollision& collision, bool f
             int result = volume->TestCollision(other, collisions[i], true);
             if (result == 2) {
                 indices[count] = i;
-                depths[count] = collisions[i].m_depth;
+                depths[count] = collisions[i].m_scale;
                 count++;
             } else if (result == 3) {
                 return 3;
@@ -186,8 +171,8 @@ int CCSGVolume::CheckContacts(int* indices, float* depths, CCollision* collision
         result = 1;
     } else {
         CCollision& best = collisions[index];
-        collision.m_depth = best.m_depth;
-        collision.m_line = best.m_line;
+        collision.m_scale = best.m_scale;
+        collision.m_scaleTime = best.m_scaleTime;
         result = Result(best);
         if (all) {
             for (int i = 0; i < count; i++) {
@@ -198,9 +183,9 @@ int CCSGVolume::CheckContacts(int* indices, float* depths, CCollision* collision
                         collision.m_result = result;
                     if (result == 2) {
                         SClsnContact contact;
-                        contact.m_separation = best.m_contact->m_separation;
-                        contact.m_vector0 = best.m_contact->m_vector0;
-                        contact.m_vector1 = best.m_contact->m_vector1;
+                        contact.m_separation = best.m_contacts->m_separation;
+                        contact.m_vector0 = best.m_contacts->m_vector0;
+                        contact.m_vector1 = best.m_contacts->m_vector1;
                         contact.m_index = other;
                         collision.AddContact(contact);
                     }
@@ -227,7 +212,7 @@ int CCSGVolume::TestCollision(const CVolBox& other, CCollision& collision, bool 
             int result = volume->TestCollision(other, collisions[i], true);
             if (result == 2) {
                 indices[count] = i;
-                depths[count] = collisions[i].m_depth;
+                depths[count] = collisions[i].m_scale;
                 count++;
             } else if (result == 3) {
                 return 3;
@@ -248,7 +233,7 @@ int CCSGVolume::TestCollision(const CVolSphere& other, CCollision& collision, bo
             int result = volume->TestCollision(other, collisions[i], true);
             if (result == 2) {
                 indices[count] = i;
-                depths[count] = collisions[i].m_depth;
+                depths[count] = collisions[i].m_scale;
                 count++;
             } else if (result == 3) {
                 return 3;
@@ -269,7 +254,7 @@ int CCSGVolume::TestCollision(const CVolCapsule& other, CCollision& collision, b
             int result = volume->TestCollision(other, collisions[i], true);
             if (result == 2) {
                 indices[count] = i;
-                depths[count] = collisions[i].m_depth;
+                depths[count] = collisions[i].m_scale;
                 count++;
             } else if (result == 3) {
                 return 3;
@@ -290,7 +275,7 @@ int CCSGVolume::TestCollision(const CCDBObject& other, CCollision& collision, bo
             int result = volume->TestCollision(other, collisions[i], true);
             if (result == 2) {
                 indices[count] = i;
-                depths[count] = collisions[i].m_depth;
+                depths[count] = collisions[i].m_scale;
                 count++;
             } else if (result == 3) {
                 return 3;
@@ -311,7 +296,7 @@ int CCSGVolume::TestCollision(CVector3 other, CCollision& collision, bool flag) 
             int result = volume->TestCollision(other, collisions[i], true);
             if (result == 2) {
                 indices[count] = i;
-                depths[count] = collisions[i].m_depth;
+                depths[count] = collisions[i].m_scale;
                 count++;
             } else if (result == 3) {
                 return 3;
@@ -332,7 +317,7 @@ int CCSGVolume::TestCollision(const CPlane& other, CCollision& collision, bool f
             int result = volume->TestCollision(other, collisions[i], true);
             if (result == 2) {
                 indices[count] = i;
-                depths[count] = collisions[i].m_depth;
+                depths[count] = collisions[i].m_scale;
                 count++;
             } else if (result == 3) {
                 return 3;
@@ -353,7 +338,7 @@ int CCSGVolume::TestCollision(const CTriangle& other, CCollision& collision, boo
             int result = volume->TestCollision(other, collisions[i], true);
             if (result == 2) {
                 indices[count] = i;
-                depths[count] = collisions[i].m_depth;
+                depths[count] = collisions[i].m_scale;
                 count++;
             } else if (result == 3) {
                 return 3;
@@ -374,7 +359,7 @@ int CCSGVolume::TestCollision(const CVolFiber& other, CCollision& collision, boo
             int result = volume->TestCollision(other, collisions[i], true);
             if (result == 2) {
                 indices[count] = i;
-                depths[count] = collisions[i].m_depth;
+                depths[count] = collisions[i].m_scale;
                 count++;
             } else if (result == 3) {
                 return 3;
@@ -395,7 +380,7 @@ int CCSGVolume::TestCollision(const CWorldVolume& other, CCollision& collision, 
             int result = volume->TestCollision(other, collisions[i], true);
             if (result == 2) {
                 indices[count] = i;
-                depths[count] = collisions[i].m_depth;
+                depths[count] = collisions[i].m_scale;
                 count++;
             } else if (result == 3) {
                 return 3;
@@ -416,7 +401,7 @@ int CCSGVolume::TestCollision(const CAnimatedVolume& other, CCollision& collisio
             int result = volume->TestCollision(other, collisions[i], true);
             if (result == 2) {
                 indices[count] = i;
-                depths[count] = collisions[i].m_depth;
+                depths[count] = collisions[i].m_scale;
                 count++;
             } else if (result == 3) {
                 return 3;
@@ -437,7 +422,7 @@ int CCSGVolume::TestCollision(const CCSGVolume& other, CCollision& collision, bo
             int result = volume->TestCollision(other, collisions[i], true);
             if (result == 2) {
                 indices[count] = i;
-                depths[count] = collisions[i].m_depth;
+                depths[count] = collisions[i].m_scale;
                 count++;
             } else if (result == 3) {
                 return 3;
