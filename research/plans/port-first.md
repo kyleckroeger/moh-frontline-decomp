@@ -46,3 +46,9 @@ Coordinator rules while the maintainer is away:
    declined per-fragment macro). Moot until the row reaches 0 (62/11 with it, 73/0 without). Coordinator's
    reversible call: row 28's queue score is to be re-based 63 -> 73 (63 rested on a choosebranch declaration order
    that differs from the landed body), same reasoning as the row 31 ruling; done at the run's wrap-up.
+2. (bA, rows 62/63 random/iSNDrandom, now 1 line each) Step 1 passes `SNDIrandseed[4]` as an extra parameter and
+   reuses the carry-in parameter `c` as the sum, with `unsigned int b = c;` copying c's first web. Acceptable, or a
+   declined "copy that only steers registers"? Moot until the rows reach 0.
+
+Coordinator process rule (after bA's report): coordinator commits use `git commit -m ... -- <path>` so they never
+sweep another agent's staged changes, even when that agent holds the lock.
