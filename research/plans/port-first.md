@@ -78,6 +78,10 @@ hC done 12-06 ~16:13 (ae344fc2: staticmesh.cpp merged whole, 15 units -> 1, owns
 13. (hC) Merged units whose evidence shows `-inline auto,deferred` are written in reverse image order (precedent:
    Soldier_object.cpp; staticmesh now too). Confirm as the rule?
 
+rA2 done 12-06 (84513bf4 DrawNode row 71; 8bf1458f, 318c421c routes): all 27 levels have a route, no stale proof
+marks left except YUV_WriteRow (unreachable) and RenderSystem (GX capture). Item 2 complete; not relaunched. Slot left
+free: the remaining work outside hA4/hB/dB waits on questions 6-13.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
