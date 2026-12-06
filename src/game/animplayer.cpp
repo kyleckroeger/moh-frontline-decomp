@@ -71,15 +71,8 @@ public:
     void* m_owner;
 };
 
-class CVolBox {
-public:
-    void SetCorners(CVector3, CVector3);
-    void SetBasis(CVector3, CVector3, CVector3);
-    void SetWidth(float);
-    void SetHeight(float);
-    void SetDepth(float);
-    void SetCenter(CVector3);
-};
+#include "game/CVolBox.h"
+
 
 class CAnimated {
 public:

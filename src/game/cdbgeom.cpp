@@ -79,14 +79,8 @@ public:
 
     CVector3Data d;
 } __attribute__((aligned(8)));
-class CVolBox {
-public:
-    virtual ~CVolBox();
-    bool TestCollision(CVector3, CCollision&, bool) const;
-    bool TestCollision(const CCDBObject&, CCollision&, bool) const;
-    bool TestCollision(const CVolBox&, CCollision&, bool) const;
-    bool TestCollision(const IVolume&, CCollision&, bool) const;
-};
+#include "game/CVolBox.h"
+
 
 class CCDBVolBox : public CVolBox {
 public:

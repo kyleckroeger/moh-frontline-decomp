@@ -58,10 +58,8 @@ public:
 #include "game/IVolume.h"
 
 
-class CVolBox : public IVolume {
-public:
-    void SetCorners(CVector3, CVector3);
-};
+#include "game/CVolBox.h"
+
 
 /* inferred: the matrix rows */
 class CMatrix {

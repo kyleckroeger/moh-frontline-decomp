@@ -68,14 +68,8 @@ public:
 } __attribute__((aligned(16)));
 
 class CVolSphere;
-class CVolBox {
-public:
-    void SetBasis(CVector3, CVector3, CVector3);
-    void SetWidth(float);
-    void SetHeight(float);
-    void SetDepth(float);
-    void SetCenter(CVector3);
-};
+#include "game/CVolBox.h"
+
 
 void* AllocateAnimatedVolume();
 void* AllocateBoxVolume();

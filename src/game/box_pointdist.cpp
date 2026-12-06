@@ -56,16 +56,8 @@ public:
 #include "game/IVolume.h"
 
 
-class CVolBox : public IVolume {
-public:
-    virtual ~CVolBox();
+#include "game/CVolBox.h"
 
-    float m_halfWidth;
-    float m_halfDepth;
-    float m_halfHeight;
-    CVector3 m_basis[3];
-    CVector3 m_center;
-};
 
 float BoxPointSqrDistance(const CVector3& rkPoint, const CVolBox& rkBox, float* pfBParam0, float* pfBParam1, float* pfBParam2) {
     CMatrix kMat;

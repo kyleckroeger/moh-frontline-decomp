@@ -243,18 +243,8 @@ struct BSObject {
 #include "game/IVolume.h"
 
 
-class CVolBox {
-public:
-    void SetWidth(float);
-    void SetHeight(float);
-    void SetDepth(float);
-    void SetBasis(CVector3, CVector3, CVector3);
-    void SetCenter(CVector3);
+#include "game/CVolBox.h"
 
-    unsigned char unknown00[16];
-    CVector3 m_axes[3];
-    CVector3 m_center;
-};
 
 /* the mesh's attach points, 80 bytes each (a matrix, then the id at +64) */
 struct AttachPoint {
@@ -638,9 +628,9 @@ void CThrownObject::Init() {
     markedForDestruction = 0;
     m_state = -1;
     CVolBox* frame = m_mesh->data->box;
-    CVector3 right = frame->m_axes[0];
-    CVector3 front = frame->m_axes[1];
-    CVector3 up = frame->m_axes[2];
+    CVector3 right = frame->m_basis[0];
+    CVector3 front = frame->m_basis[1];
+    CVector3 up = frame->m_basis[2];
     float a = right.Length();
     float b = front.Length();
     float c = up.Length();

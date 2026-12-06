@@ -1070,3 +1070,23 @@ What is left on CVector3 (57 -> 54 own views): the no_compile need methods or co
 CDBVector, CVector3Pair), the lost are code-level: views without any constructor (variant A group of
 cvector3-header-variants.md: capsule_dispatch/_dispatch2 save one FPR fewer on the header), TibText's (fff)
 constructor stores z, y, x, and own copy forms.
+
+## CVolBox (2026-12-06, agent hB)
+
+`include/game/CVolBox.h` (on IVolume.h, as CVolSphere.h): __vt__7CVolBox (destructor, Create, TransformedCopy, the
+13 IVolume TestCollision overrides, TestVisibility, GetExtents, the CCSGVolume TestCollision); those and the
+size/basis/centre setters, GetWidth/GetDepth and operator= out of line (box_*.cpp); the empty constructor inline
+(compartment_volbox's weak copy); EndianSwap declared only (weak, placed by AnimObjFactory with its file-private
+swap helpers); the views' inline operator new (DWI_alloc flags 1024, as CSprite.h). Data as most of the 43 views
+name it: m_halfWidth/m_halfDepth/m_halfHeight (+4/+8/+0xc), CVector3 m_basis[3] (+0x10), m_center (+0x40);
+0x50 bytes.
+try_header.py: `_canim_view("CVolBox")`; PROVIDES the file's IVolume view (most box files keep their own; IVolume.h
+comes with CVolBox.h).
+Result: 43 units with their own view; first pass 9 kept, 3 lost, 31 no_compile (own IVolume views); with IVolume
+provided 11 kept, 13 lost, 19 no_compile; **11 moved** (Soldier_object_bounds, Soldier_object_cleanup, animplayer,
+box_pointdist, box_setters, cdbgeom, cdbgeom_fiber, player_dtor, player_respawn, static_obj_type, thrown_obj; 43 ->
+32; those that had their own IVolume view are on IVolume.h now too). Not moved: lost on function set / allocated output / pools (the IVolume weak copies these files place: box_dtor,
+cdbgeom_volbox_ctor, cdbobject_leaf, compartment_intersect, compartment_nodeshadows, fiber, hierobject,
+particlesystem_visible, player_ctor, shadow, sphere), .text (AnimObjFactory, cdbobject_intersect); no_compile: views
+spelling the half extents as an array (`m_half[3]`, `m_values[3]`), own CVector3/CMatrix views, box_create and
+box_dispatch* (members the header names differently inside their own IVolume view).

@@ -71,18 +71,8 @@ struct BSObject {
 #include "game/IVolume.h"
 
 
-class CVolBox {
-public:
-    void SetWidth(float);
-    void SetHeight(float);
-    void SetDepth(float);
-    void SetBasis(CVector3, CVector3, CVector3);
-    void SetCenter(CVector3);
+#include "game/CVolBox.h"
 
-    unsigned char unknown00[16];
-    CVector3 m_axes[3];
-    CVector3 m_center;
-};
 
 class CHierObject;
 

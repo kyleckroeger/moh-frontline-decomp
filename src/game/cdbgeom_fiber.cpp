@@ -42,11 +42,8 @@ class CCSGVolume : public IVolume {};
 #include "game/CVolFiber.h"
 
 
-class CVolBox : public IVolume {
-public:
-    virtual ~CVolBox();
-    bool TestCollision(const CVolCapsule&, CCollision&, bool) const;
-};
+#include "game/CVolBox.h"
+
 
 class CCDBVolBox : public CVolBox {
 public:

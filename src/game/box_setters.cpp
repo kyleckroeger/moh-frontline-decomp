@@ -8,10 +8,7 @@
 // layout (half extents at +4, basis rows at +16, centre at +64) is inferred
 // from offsets. CVector3 is a view: its doubleword copies need an 8-byte
 // aligned three-float body.
-class IVolume {
-public:
-    virtual ~IVolume();
-};
+
 
 struct VECTOR3VIEW {
     float x;
@@ -22,24 +19,8 @@ struct VECTOR3VIEW {
 #include "game/CVector3.h"
 
 
-class CVolBox : public IVolume {
-public:
-    virtual ~CVolBox();
-    float GetDepth() const;
-    float GetWidth() const;
-    void SetCorners(CVector3, CVector3);
-    void SetDepth(float);
-    void SetHeight(float);
-    void SetWidth(float);
-    void SetBasis(CVector3, CVector3, CVector3);
-    void SetCenter(CVector3);
+#include "game/CVolBox.h"
 
-    float m_halfWidth;
-    float m_halfDepth;
-    float m_halfHeight;
-    CVector3 m_basis[3];
-    CVector3 m_center;
-};
 
 float CVolBox::GetDepth() const {
     return 2.0f * m_halfDepth;

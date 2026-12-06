@@ -57,6 +57,8 @@ PROVIDES = {
     # CSoldierObject.h has its base (CAnimObject.h) and the mood enum
     "CSoldierObject": {"types": ["CAnimObject", "CJawController"], "enums": ["EMoodType", "EJawType"]},
     "CJawController": {"enums": ["EJawType"]},
+    # CVolBox.h includes IVolume.h: a box file's own IVolume view goes with it
+    "CVolBox": {"types": ["IVolume"]},
     "CPlayerWeaponObject": {"types": ["CAnimObject"], "enums": ["EWeaponTypes", "EWeaponShootType"]},
     "CScreen": {"types": ["CColor", "CRect", "GXRenderModeObj", "_GXRenderModeObj", "CScreenFieldMode",
                           "CVector3Base", "CVector3XYZW", "CVector3Data", "CVector3Pair"],
@@ -936,7 +938,12 @@ OFFSET_NAMES["CBullet"] = {0x24: "data24", 0x28: "data28", 0x30: "m_position", 0
                            0x90: "data90", 0x94: "data94"}
 VECTOR_MEMBERS["CBullet"] = {0x30: "m_position", 0x40: "m_prevPosition"}
 VIEW_REWRITES["CBullet"] = _canim_view("CBullet")
-VIEW_PATH = {"CBullet", "CPlayerWeaponObject", "CAnimObject", "CSoldierObject", "CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
+
+# CVolBox (2026-12-06, hB)
+OFFSET_NAMES["CVolBox"] = {0x4: "m_halfWidth", 0x8: "m_halfDepth", 0xc: "m_halfHeight", 0x10: "m_basis", 0x40: "m_center"}
+VECTOR_MEMBERS["CVolBox"] = {0x40: "m_center"}
+VIEW_REWRITES["CVolBox"] = _canim_view("CVolBox")
+VIEW_PATH = {"CVolBox", "CBullet", "CPlayerWeaponObject", "CAnimObject", "CSoldierObject", "CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
 
 
 def moved(text, cls, path=None):

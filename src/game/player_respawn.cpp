@@ -68,18 +68,10 @@ public:
     unsigned char m_flag39;
 } __attribute__((aligned(16)));
 
-class IVolume {};
 
-class CVolBox : public IVolume {
-public:
-    void SetBasis(CVector3, CVector3, CVector3);
-    void SetWidth(float);
-    void SetHeight(float);
-    void SetDepth(float);
-    void SetCenter(CVector3);
 
-    unsigned char unknown00[80];
-};
+#include "game/CVolBox.h"
+
 
 struct MOH_core_Struct {
     unsigned char unknown00[112];
