@@ -36,18 +36,8 @@ struct ViewportView {
     float height;
 };
 
-class UserInterface {
-public:
-    void DrawHitStatus();
-    static CSprite* hitMeterSprite;
+#include "game/UserInterface.h"
 
-    unsigned char unknown000[1960];
-    float m_hits[4];
-    unsigned char unknown7b8[8];
-    float m_alpha;
-    unsigned char unknown7c4[4];
-    float m_fade;
-};
 
 extern bool g_bInMultiplayerMode;
 extern int g_NumPlayers;
@@ -68,7 +58,7 @@ void UserInterface::DrawHitStatus() {
     for (int i = 0; i < 4; i++) {
         if (m_hits[i] > 0.0f) {
             memcpy(TempVerts, HitSpriteVerts[i], sizeof(TempVerts));
-            unsigned char alpha = 96.0f * (m_fade * m_alpha * (m_hits[i] > 1.0f ? 1.0f : m_hits[i]));
+            unsigned char alpha = 96.0f * (m_healthFade * m_alpha * (m_hits[i] > 1.0f ? 1.0f : m_hits[i]));
             for (int j = 0; j < 3; j++) {
                 TempVerts[j].alpha = alpha;
                 if (!g_bInMultiplayerMode) {

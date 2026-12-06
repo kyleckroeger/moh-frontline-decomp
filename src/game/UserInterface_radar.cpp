@@ -71,18 +71,8 @@ extern CColor teamColors[4];
 extern _spritepolyvert TempVerts[4];
 extern _spritepolyvert DotSpriteVerts[4];
 
-class UserInterface {
-public:
-    void DrawRadar();
-    static CSprite* dotSprite;
+#include "game/UserInterface.h"
 
-    unsigned char unknown000[1984];
-    float m_alpha;
-    unsigned char unknown7c4[4];
-    float m_healthFade;
-    unsigned char unknown7cc[76];
-    int m_player;
-};
 
 void UserInterface::DrawRadar() {
     CPlayerObject* other;

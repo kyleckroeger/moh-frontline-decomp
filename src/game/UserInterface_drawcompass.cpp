@@ -71,28 +71,8 @@ extern ViewportView g_viewport;
 extern _spritepolyvert TempVerts[24];
 extern _spritepolyvert CompassVerts[24];
 
-class UserInterface {
-public:
-    void DrawCompass();
-    static CSprite* healthSprite;
-    static CSprite* compassSprite;
-    static CSprite* compassEdgeSprite;
-    static CSprite* circleSprite;
+#include "game/UserInterface.h"
 
-    unsigned char unknown000[1980];
-    unsigned int m_health;
-    float m_alpha;
-    unsigned char unknown7c4[4];
-    float m_healthFade;
-    unsigned char unknown7cc[8];
-    int m_healthMode;
-    unsigned char unknown7d8[4];
-    float m_healthTime;
-    unsigned char unknown7e0[28];
-    float m_compassAngle;
-    unsigned char unknown800[24];
-    int m_player;
-};
 
 void UserInterface::DrawCompass() {
     CPlayerObject* player = g_scene.GetPlayer(m_player);

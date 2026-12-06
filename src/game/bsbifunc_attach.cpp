@@ -247,7 +247,7 @@ void BIFunc_DetachPlayerFromProp(int** stack, void*) {
     CPlayerObject* player = g_scene.GetPlayer(0);
     attachable->DetachObject(player);
     player = g_scene.GetPlayer(0);
-    player->m_unknown1234 = 1.0f;
+    player->m_ui.m_fadeIn = 1.0f;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 

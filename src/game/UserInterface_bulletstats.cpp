@@ -69,19 +69,8 @@ extern ViewportView g_viewport;
 extern _spritepolyvert TempVerts[4];
 extern _spritepolyvert AmmoSpriteVerts[4];
 
-class UserInterface {
-public:
-    void DrawBulletStats();
-    static CSprite* ammoSprite;
-    static CFont* bulletText;
+#include "game/UserInterface.h"
 
-    unsigned char unknown000[1984];
-    float m_alpha;
-    unsigned char unknown7c4[8];
-    float m_ammoFade;
-    unsigned char unknown7d0[72];
-    int m_player;
-};
 
 static inline float AddScaled(float b, float e, float s) { return b + e * s; }
 static inline float Scaled(float e, float s) { return e * s; }

@@ -19,7 +19,7 @@ bsbifunc_mpprompt	scratch/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	no_com
 camera	scratch/try/camera/src/camera.cpp	lost	Unexpected compiler dependencies
 fiber	scratch/try/fiber/src/fiber.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\fiber.cpp # ------------------------- #      42: class CVector3 : public CVector3Base {
 matrix_ps	scratch/try/matrix_ps/src/matrix_ps.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\matrix_ps.cpp # ----------------------------- #      47: CVector3 forward = Row(1);
-objcreate_createplayer	scratch/try/objcreate_createplayer/src/objcreate_createplayer.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\objcreate_createplayer.cpp # ------------------------------------------
+objcreate_createplayer	scratch/try/objcreate_createplayer/src/objcreate_createplayer.cpp	kept	
 particlesystem_active	scratch/try/particlesystem_active/src/particlesystem_active.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\particlesystem_active.cpp # -----------------------------------------
 particlesystem_cpropertyparticlesystem_dtor	scratch/try/particlesystem_cpropertyparticlesystem_dtor/src/particlesystem_cpropertyparticlesystem_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\particlesystem_cpropertyparticlesystem_dtor.cpp # --------------------------------------------------------------- #      21: class CVector3 {
 particlesystem_emit	scratch/try/particlesystem_emit/src/particlesystem_emit.cpp	kept	

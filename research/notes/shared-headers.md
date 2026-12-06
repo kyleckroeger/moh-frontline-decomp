@@ -1232,3 +1232,37 @@ box_testtriangle, box_visibility, capsule_capsule, hierobject: function set; the
 same move), data layout (Tank_object's .sdata, explosion_dtor, hearingvolume, shadow, thrownbullet), pools (box_dtor,
 projectilebullet), dependencies other than weak copies (compartment_nodeshadows, objcreate_collvol/_german/_swap),
 cdbgeom_volbox_ctor/_line, light (stripped label), 6 no_compile.
+
+## UserInterface, and CPlayerObject's m_ui typed (2026-12-06, agent hA5, port-first item 1)
+
+- Decision (f) applied: objcreate_createplayer's trigger position is a plain three-float record converted with
+  `CVector3(p.x, p.y, p.z)` (hA4's held patch): **moved onto CVector3.h, CMatrix.h and CPlayerObject.h**. The
+  other six named units don't stay byte-identical with that call-site form: their own conversions are
+  member-initialiser constructors (`x(v.x), y(v.y), z(v.z)`, or stores from a reference) that load x, y, z in order,
+  while the header's float constructor evaluates its arguments first and loads them in another order
+  (bsbifunc_dump, bsbifunc_mpprompt, cdbgeom_volbox_ctor, cdbobject_intersect, cdbobject_trigroups: register
+  order of the loads). cdbobject_leaf verifies with the call-site form but loses on CVector3.h for another reason
+  (its view is 16-aligned and its frames realign the stack; the header's CVector3 is 8-aligned). Still own views.
+- `include/game/UserInterface.h`: the player's heads-up display, 0x824 bytes, not polymorphic; the 14 out-of-line
+  members from their symbols (plus DrawFragCount, a draft) and the 13 statics. UserInterface.cpp, the defining file,
+  had only placeholders, so field names are the other views' majority (renamed in UserInterface.cpp and
+  UserInterface_init to the header's names first, each verified). +0x7a4 is a flag byte (the constructor's
+  bitfields) and the hit timers are `float m_hits[4]` at +0x7a8 (hitstatus, update, init); AddHitDirection's view
+  indexed a 5-float array from +0x7a4 and now writes `m_hits[direction - 1]` (same code). Ties: +0x7d0 m_nameFade
+  (update called it m_weaponFade), +0x820 m_timeFade (update: m_messageTime); hitstatus's m_fade at +0x7c8 is
+  m_healthFade. **17 moved** (try_header/move_header UserInterface): UserInterface, _bulletstats, _compass, _draw,
+  _drawcompass, _hitdirection, _hitstatus, _init, _radar, _score, _update, _weaponname, bsbifunc_death,
+  explosion_dtor, player_ctor, player_draw, player_dtor. Lost: impact_dtor, player_beginupdate, player_bullet,
+  player_respawn, Moh2 (their own CPlayerObject views size m_ui as an empty class and pad after it; they go
+  directly onto CPlayerObject.h instead).
+- CPlayerObject.h: `UserInterface m_ui` (+0xa70..+0x1294) replaces the opaque m_ui[0x7c4] and five fields that
+  were the interface's own: m_unknown1234 = m_ui.m_fadeIn (bsbifunc_attach), m_showUI = m_ui.m_letterBox
+  (bsbifunc_soundbank, player_weapon_draw, pumhandler; UserInterface_draw's name), m_viewport1288 = m_ui.m_player,
+  m_timeRemaining/m_timeFlash = m_ui.m_timeLeft/m_timeFade (no header user). try_header PROVIDES UserInterface for
+  CPlayerObject. All 69 units that include either header verify.
+- Not yet on CPlayerObject.h: bsbifunc_death and explosion_dtor emit CPlayerObject's inline GetScriptObject /
+  GetRightward where the original has ISceneNode's weak copy at that place (their views derive CPlayerObject from
+  ISceneNode without the override): the call's static type in the original is open (CScene::GetPlayer's result
+  type is inferred). m_collisions typed as `dwi::fast_vec<CClsnInfo>` needs DwiContainers.h in CPlayerObject.h:
+  every user verifies (three own placement-new definitions dropped, hierobject relabelled) except pumhandler, whose
+  own dwi::list view compiles push_back differently from the header's (parked: scratch/port1/hA5/park/).

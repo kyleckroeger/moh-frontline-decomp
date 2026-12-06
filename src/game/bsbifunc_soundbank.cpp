@@ -155,7 +155,7 @@ void BIFunc_LoadOneShotSoundBank(int** stack, void*) {
 
 void BIFunc_DisplayLetterbox(int** stack, void*) {
     bool show = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1)) != 0;
-    g_scene.GetPlayer(0)->m_showUI = show;
+    g_scene.GetPlayer(0)->m_ui.m_letterBox = show;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 

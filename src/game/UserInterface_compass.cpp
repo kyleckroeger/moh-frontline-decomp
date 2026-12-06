@@ -18,20 +18,8 @@ double acos(double);
 #include "game/CPlayerObject.h"
 
 
-class UserInterface {
-public:
-    void UpdateCompassRotation(CPlayerObject*, float);
+#include "game/UserInterface.h"
 
-    unsigned char unknown000[8];
-    float m_referenceX;
-    float m_referenceY;
-    float m_referenceZ;
-    unsigned char unknown014[2020];
-    float m_compassVelocity;
-    float m_compassAngle;
-    unsigned char unknown800[20];
-    bool m_compassFlipped;
-};
 
 void UserInterface::UpdateCompassRotation(CPlayerObject* player, float time) {
     for (int i = 0; i < time; i++)

@@ -38,10 +38,8 @@ struct WeaponProperties_struct {
 #include "game/CWeapon.h"
 
 
-class UserInterface {
-public:
-    void AddHitDirection(unsigned int);
-};
+#include "game/UserInterface.h"
+
 
 struct DisguiseView {
     unsigned char unknown00[16];

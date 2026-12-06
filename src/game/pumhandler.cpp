@@ -584,7 +584,7 @@ void PopUpMessageHandler::PopUpMessageHandler_Loop() {
             if (!m_messages[1][j].Available())
                 count++;
         }
-        if (count > 0 && !g_scene.GetPlayer(0)->m_showUI && !g_bInMultiplayerMode) {
+        if (count > 0 && !g_scene.GetPlayer(0)->m_ui.m_letterBox && !g_bInMultiplayerMode) {
             _spritepolyvert verts[4] = {
                 { 0.0f, 0.0f, left, top, 0.0f, 0x80808040 },
                 { 1.0f, 0.0f, right, top, 0.0f, 0x80808040 },
@@ -615,7 +615,7 @@ void PopUpMessageHandler::PopUpMessageHandler_Loop() {
                     if (!m_showBackground)
                         break;
                     if (section != 1) {
-                        if (!g_scene.GetPlayer(0)->m_showUI) {
+                        if (!g_scene.GetPlayer(0)->m_ui.m_letterBox) {
                             if (i != topSlot || g_bInMultiplayerMode) {
                                 if (message->Get_r() != 60)
                                     m_font->SetColor(CColor(35, 35, 35, 128));

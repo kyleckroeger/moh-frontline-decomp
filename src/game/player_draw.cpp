@@ -63,10 +63,8 @@ public:
 
 extern PopUpMessageHandler* g_pPopUpMessageHandler[];
 
-class UserInterface {
-public:
-    void DrawFragCount(bool);
-};
+#include "game/UserInterface.h"
+
 
 class CShellMenu {
 public:

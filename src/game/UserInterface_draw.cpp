@@ -53,26 +53,8 @@ extern int g_PauseScreenLockedController;
 extern _spritepolyvert LetterBoxVerts[8];
 extern _spritepolyvert TempVerts[24];
 
-class UserInterface {
-public:
-    void Draw(float);
-    void Update(float);
-    void DrawFragCount(bool);
-    void DrawViewportEdge();
-    void DrawBulletStats();
-    void DrawCompass();
-    void DrawHitStatus();
-    void DrawWeaponName(const char*);
-    void DrawRadar();
-    void DrawScore();
+#include "game/UserInterface.h"
 
-    static CSprite* blackSprite;
-
-    unsigned char unknown000[2048];
-    bool m_letterBox;
-    unsigned char unknown801[23];
-    int m_player;
-};
 
 void UserInterface::Draw(float time) {
     CPlayerObject* player = g_scene.GetPlayer(m_player);

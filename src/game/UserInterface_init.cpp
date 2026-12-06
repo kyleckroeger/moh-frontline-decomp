@@ -27,38 +27,8 @@ public:
 const char* TLT_LoadFileFromLevelBigFile(const char*, int*);
 extern bool g_bInMultiplayerMode;
 
-class UserInterface {
-public:
-    void Init();
-    static CSprite* circleSprite;
-    static CSprite* compassSprite;
-    static CSprite* compassEdgeSprite;
-    static CSprite* healthSprite;
-    static CSprite* hitMeterSprite;
-    static CSprite* dotSprite;
-    static CSprite* greySprite;
-    static CSprite* starSprite;
-    static CSprite* headshotImages[20];
-    static CSprite* blackSprite;
-    static CSprite* ammoSprite;
-    static CFont* bulletText;
-    static CFont* smallMPFont;
-    unsigned char unknown000[0x7a8];
-    float m_hitFade[4];       // +0x7a8
-    unsigned char unknown7b8[0x1c];
-    int m_field7d4;
-    int m_field7d8;
-    float m_field7dc;
-    float m_field7e0;
-    unsigned char unknown7e4[0x14];
-    float m_field7f8;
-    float m_field7fc;
-    bool m_field800;
-    unsigned char unknown801[0x13];
-    bool m_field814;
-    unsigned char unknown815[0xb];
-    float m_field820;
-};
+#include "game/UserInterface.h"
+
 
 #include "UserInterface_block.h"
 
@@ -98,20 +68,20 @@ void UserInterface::Init() {
         smallMPFont->SetColor(CColor(128, 128, 128, 128));
     }
 
-    m_field7dc = 4.5f;
-    m_field7d4 = 0;
-    m_field7e0 = 4.5f;
-    m_field7d8 = 0;
-    m_hitFade[0] = 0.0f;
-    m_hitFade[1] = 0.0f;
-    m_hitFade[2] = 0.0f;
-    m_hitFade[3] = 0.0f;
-    m_field7fc = 0.0f;
-    m_field7f8 = 0.0f;
-    m_field800 = false;
+    m_healthTime = 4.5f;
+    m_healthMode = 0;
+    m_ammoTime = 4.5f;
+    m_ammoMode = 0;
+    m_hits[0] = 0.0f;
+    m_hits[1] = 0.0f;
+    m_hits[2] = 0.0f;
+    m_hits[3] = 0.0f;
+    m_compassAngle = 0.0f;
+    m_compassVelocity = 0.0f;
+    m_letterBox = false;
     if (g_bInMultiplayerMode)
-        m_field820 = 0.0f;
+        m_timeFade = 0.0f;
     LevelFileContentsStruct_* level = TLT_FindNextResourceByType((TLTResourceID)13, 0);
     if (level && *(int*)(TLT_RESOURCE_DATA(char, level) + 0x1d4))
-        m_field814 = true;
+        m_compassFlipped = true;
 }

@@ -91,10 +91,8 @@ struct BS_STRUCT_HitByBulletInfo_struct {
     int m_unknown14;
 };
 
-class UserInterface {
-public:
-    void AddHitDirection(unsigned int);
-};
+#include "game/UserInterface.h"
+
 
 class CPlayerObject : public ISceneNode {
 public:

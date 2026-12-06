@@ -217,13 +217,8 @@ public:
     int data2c;
 };
 
-class UserInterface {
-public:
-    UserInterface();
-    ~UserInterface();
+#include "game/UserInterface.h"
 
-    unsigned char unknown00[4];
-};
 
 class CPlayerObject : public IMovingSceneNode {
 public:

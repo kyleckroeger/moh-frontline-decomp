@@ -56,12 +56,8 @@ public:
 
 #include "game/CCamera.h"
 
-class UserInterface {
-public:
-    ~UserInterface();
+#include "game/UserInterface.h"
 
-    unsigned char unknown00[4];
-};
 
 class CPlayerObject : public IMovingSceneNode {
 public:

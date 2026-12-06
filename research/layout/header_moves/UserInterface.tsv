@@ -1,0 +1,23 @@
+unit	source	status	detail
+Moh2	scratch/try/Moh2/src/Moh2.cpp	lost	Compiled source bytes differ: Moh2 .text
+UserInterface	scratch/try/UserInterface/src/UserInterface.cpp	kept	
+UserInterface_bulletstats	scratch/try/UserInterface_bulletstats/src/UserInterface_bulletstats.cpp	kept	
+UserInterface_compass	scratch/try/UserInterface_compass/src/UserInterface_compass.cpp	kept	
+UserInterface_draw	scratch/try/UserInterface_draw/src/UserInterface_draw.cpp	kept	
+UserInterface_drawcompass	scratch/try/UserInterface_drawcompass/src/UserInterface_drawcompass.cpp	kept	
+UserInterface_hitdirection	scratch/try/UserInterface_hitdirection/src/UserInterface_hitdirection.cpp	kept	
+UserInterface_hitstatus	scratch/try/UserInterface_hitstatus/src/UserInterface_hitstatus.cpp	kept	
+UserInterface_init	scratch/try/UserInterface_init/src/UserInterface_init.cpp	kept	
+UserInterface_radar	scratch/try/UserInterface_radar/src/UserInterface_radar.cpp	kept	
+UserInterface_score	scratch/try/UserInterface_score/src/UserInterface_score.cpp	kept	
+UserInterface_update	scratch/try/UserInterface_update/src/UserInterface_update.cpp	kept	
+UserInterface_weaponname	scratch/try/UserInterface_weaponname/src/UserInterface_weaponname.cpp	kept	
+bsbifunc_death	scratch/try/bsbifunc_death/src/bsbifunc_death.cpp	kept	
+explosion_dtor	scratch/try/explosion_dtor/src/explosion_dtor.cpp	kept	
+impact_dtor	scratch/try/impact_dtor/src/impact_dtor.cpp	lost	Compiled source bytes differ: impact_dtor .text
+player_beginupdate	scratch/try/player_beginupdate/src/player_beginupdate.cpp	lost	Compiled source bytes differ: player_beginupdate .text
+player_bullet	scratch/try/player_bullet/src/player_bullet.cpp	lost	Compiled source bytes differ: player_bullet .text
+player_ctor	scratch/try/player_ctor/src/player_ctor.cpp	kept	
+player_draw	scratch/try/player_draw/src/player_draw.cpp	kept	
+player_dtor	scratch/try/player_dtor/src/player_dtor.cpp	kept	
+player_respawn	scratch/try/player_respawn/src/player_respawn.cpp	lost	Compiled source bytes differ: player_respawn .text

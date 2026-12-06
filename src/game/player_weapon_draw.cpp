@@ -251,7 +251,7 @@ void CPlayerWeaponObject::Draw(CDrawContext& context) {
                 draw = false;
         }
     }
-    if (!g_scene.GetPlayer(0)->m_showUI && draw)
+    if (!g_scene.GetPlayer(0)->m_ui.m_letterBox && draw)
         m_animated.Draw(context);
     context.m_viewToScreen = viewToScreen;
     (CMatrix&)context = saved;

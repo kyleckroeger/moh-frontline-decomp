@@ -23,58 +23,8 @@ extern bool g_bInMultiplayerMode;
 #include "game/CColor.h"
 
 
-class UserInterface {
-public:
-    ~UserInterface();
-    UserInterface();
+#include "game/UserInterface.h"
 
-    unsigned char unknown000[8];
-    float data008;
-    float data00c;
-    float data010;
-    unsigned char unknown014[1936];
-    unsigned char flag7a4_7 : 1;
-    unsigned char flag7a4_6 : 1;
-    unsigned char flag7a4_5 : 1;
-    unsigned char flag7a4_4 : 1;
-    unsigned char flag7a4_low : 4;
-    unsigned char unknown7a5[23];
-    int data7bc;
-    float data7c0;
-    float data7c4;
-    float data7c8;
-    float data7cc;
-    unsigned char unknown7d0[4];
-    int data7d4;
-    int data7d8;
-    float data7dc;
-    float data7e0;
-    float data7e4;
-    unsigned char unknown7e8[4];
-    float data7ec;
-    bool data7f0;
-    unsigned char unknown7f1[3];
-    float data7f4;
-    unsigned char unknown7f8[12];
-    int data804;
-    int data808;
-    int data80c;
-    int data810;
-    bool data814;
-
-    static CSprite* healthSprite;
-    static CSprite* compassSprite;
-    static CSprite* ammoSprite;
-    static CSprite* compassEdgeSprite;
-    static CSprite* hitMeterSprite;
-    static CSprite* blackSprite;
-    static CSprite* dotSprite;
-    static CSprite* greySprite;
-    static CSprite* starSprite;
-    static CSprite* circleSprite;
-    static CFont* bulletText;
-    static CFont* smallMPFont;
-};
 
 // The HUD's class statics (.sbss, the file's first items, in the original's order).
 CSprite* UserInterface::healthSprite;
@@ -102,31 +52,31 @@ UserInterface::~UserInterface() {
 }
 
 UserInterface::UserInterface() {
-    data7bc = 100;
-    data008 = 0.0f;
-    data00c = 1.0f;
-    data010 = 0.0f;
+    m_health = 100;
+    m_referenceX = 0.0f;
+    m_referenceY = 1.0f;
+    m_referenceZ = 0.0f;
     flag7a4_4 = 0;
     flag7a4_7 = 0;
     flag7a4_5 = 0;
     flag7a4_6 = 0;
-    data7c0 = 1.0f;
-    data7c4 = 0.0f;
-    data7c8 = 1.0f;
-    data7cc = 1.0f;
-    data7d4 = 0;
-    data7d8 = 0;
-    data7dc = 4.5f;
-    data7e0 = 4.5f;
-    data7e4 = 4.5f;
-    data7f4 = 0.0f;
-    data7ec = 4.5f;
-    data7f0 = true;
-    data804 = 0;
-    data808 = 0;
-    data80c = 0;
-    data810 = 0;
-    data814 = false;
+    m_alpha = 1.0f;
+    m_fadeIn = 0.0f;
+    m_healthFade = 1.0f;
+    m_ammoFade = 1.0f;
+    m_healthMode = 0;
+    m_ammoMode = 0;
+    m_healthTime = 4.5f;
+    m_ammoTime = 4.5f;
+    m_weaponTime = 4.5f;
+    m_rumbleTime = 0.0f;
+    m_value7ec = 4.5f;
+    m_alwaysShow = true;
+    m_reserve = 0;
+    m_clip = 0;
+    m_weapon = 0;
+    m_itemId = 0;
+    m_compassFlipped = false;
 }
 
 CColor teamColors[4] = {

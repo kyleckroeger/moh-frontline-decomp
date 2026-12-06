@@ -17,12 +17,13 @@
 //
 // Inferred, not in any mangled name: the return types (the matched views'), every field name
 // and scalar type, and the unknown ranges. Layout only: embedded objects with no shared header
-// (the AI doodad, the volumes, the contact list, the hearing volume, the script object, the
-// user interface) are byte ranges named by what they hold.
+// (the AI doodad, the volumes, the contact list, the hearing volume, the script object) are
+// byte ranges named by what they hold. The user interface is a UserInterface (UserInterface.h).
 #ifndef GAME_CPLAYEROBJECT_H
 #define GAME_CPLAYEROBJECT_H
 
 #include "game/CCamera.h"
+#include "game/UserInterface.h"
 
 class CAIDoodad;
 class CAISplinePath;
@@ -292,14 +293,7 @@ public:
     CSoldierObject* m_soldier;             // +0x7c8
     unsigned char unknown7cc[4];
     CCamera m_camera;                      // +0x7d0
-    unsigned char m_ui[0x7c4];             // +0xa70 the player's UserInterface
-    float m_unknown1234;                   // +0x1234
-    unsigned char unknown1238[0x38];
-    unsigned char m_showUI;                // +0x1270
-    unsigned char unknown1271[0x17];
-    int m_viewport1288;                    // +0x1288
-    float m_timeRemaining;
-    float m_timeFlash;                     // +0x1290
+    UserInterface m_ui;                    // +0xa70
     unsigned char unknown1294[4];
     short m_value1298;
     char m_name[16];                       // +0x129a

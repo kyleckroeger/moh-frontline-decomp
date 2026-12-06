@@ -47,39 +47,8 @@ extern Pause g_Pause;
 extern CInputManager g_inputMgr;
 extern bool g_bInMultiplayerMode;
 
-class UserInterface {
-public:
-    void Update(float);
-    void UpdateCompassRotation(CPlayerObject*, float);
+#include "game/UserInterface.h"
 
-    unsigned char unknown000[1960];
-    float m_hits[4];
-    unsigned char unknown7b8[8];
-    float m_alpha;
-    float m_fadeIn;
-    float m_healthFade;
-    float m_ammoFade;
-    float m_weaponFade;
-    int m_healthMode;
-    int m_ammoMode;
-    float m_healthTime;
-    float m_ammoTime;
-    float m_weaponTime;
-    float m_phase;
-    unsigned char unknown7ec[4];
-    bool m_alwaysShow;
-    unsigned char unknown7f1[3];
-    float m_rumbleTime;
-    unsigned char unknown7f8[12];
-    int m_reserve;
-    int m_clip;
-    void* m_weapon;
-    int m_itemId;
-    unsigned char unknown814[4];
-    int m_player;
-    unsigned char unknown81c[4];
-    float m_messageTime;
-};
 
 void UserInterface::Update(float time) {
     CPlayerObject* player = g_scene.GetPlayer(m_player);
@@ -166,10 +135,10 @@ void UserInterface::Update(float time) {
         }
     }
     m_weaponTime = MathFunClamp<float>(m_weaponTime - step, 0.0f, 4.5f);
-    m_weaponFade = m_weaponTime > 1.0f ? 1.0f : m_weaponTime;
-    m_weaponFade *= m_alpha;
-    if (g_bInMultiplayerMode && m_messageTime > 0.0f)
-        m_messageTime -= step;
+    m_nameFade = m_weaponTime > 1.0f ? 1.0f : m_weaponTime;
+    m_nameFade *= m_alpha;
+    if (g_bInMultiplayerMode && m_timeFade > 0.0f)
+        m_timeFade -= step;
     m_itemId = itemId;
     m_reserve = player->GetCurrentWeaponReserveAmoCount();
     m_clip = player->GetCurrentWeaponClipAmoCount();

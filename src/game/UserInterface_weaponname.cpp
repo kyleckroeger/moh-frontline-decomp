@@ -52,17 +52,8 @@ struct PopUpMessageHandlerView {
 #include "game/CScene.h"
 
 
-class UserInterface {
-public:
-    void DrawWeaponName(const char*);
+#include "game/UserInterface.h"
 
-    unsigned char unknown000[1984];
-    float m_alpha;
-    unsigned char unknown7c4[12];
-    float m_nameFade;
-    unsigned char unknown7d4[68];
-    int m_player;
-};
 
 extern bool g_bInMultiplayerMode;
 extern CScene g_scene;

@@ -46,7 +46,7 @@ PROVIDES = {
     "CFont": {"types": ["CRenderBin", "CRenderBinData"], "enums": ["ERenderPriority"]},
     "CUcodeRenderBin": {"types": ["CRenderBin", "CRenderBinData"]},
     "CSprite": {"types": ["CRenderBin", "CRenderBinData"], "enums": ["ERenderPriority"]},
-    "CPlayerObject": {"types": ["IMovingSceneNode", "CCamera", "CPlane", "IDestructible", "ISubject", "IObserver",
+    "CPlayerObject": {"types": ["IMovingSceneNode", "CCamera", "CPlane", "UserInterface", "IDestructible", "ISubject", "IObserver",
                                 "CVector3Base", "CVector3XYZW", "CVector3Data", "CVector3Pair"], "enums": ["EClsnId", "EWeaponTypes"]},
     # CStaticObject.h has the base chain, CQuaternion and the two member classes
     "CStaticObject": {"types": ["IMovingSceneNode", "ISceneNode", "IDestructible", "ISubject", "IObserver",

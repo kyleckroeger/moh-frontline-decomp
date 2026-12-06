@@ -83,21 +83,8 @@ public:
 #include "game/CScene.h"
 
 
-class UserInterface {
-public:
-    void DrawViewportEdge();
-    void DrawScore();
+#include "game/UserInterface.h"
 
-    static CSprite* headshotImages[20];
-    static CSprite* greySprite;
-    static CSprite* starSprite;
-    static CFont* smallMPFont;
-
-    unsigned char unknown000[2072];
-    int m_player;
-    float m_timeLeft;
-    float m_timeFade;
-};
 
 extern int g_NumPlayers;
 extern CScene g_scene;
