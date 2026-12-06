@@ -51,9 +51,11 @@ struct BSObject {
     int m_value10;
 };
 
+#include "game/GamePtr32.h"
+
 struct TriggerCoreView {
     unsigned char unknown00[68];
-    unsigned int* groups;
+    GAME_PTR32(unsigned int) groups;
 };
 
 struct TriggerObject_struct {

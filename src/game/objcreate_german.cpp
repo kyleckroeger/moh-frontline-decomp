@@ -247,6 +247,8 @@ public:
     int m_stateF4;
 };
 
+#include "game/GamePtr32.h"
+
 struct TriggerCoreView {
     unsigned char unknown00[16];
     float position[3];
@@ -260,7 +262,7 @@ struct TriggerCoreView {
     };
     unsigned char unknown36[18];
     unsigned long model;
-    char* scriptName;
+    GAME_PTR32(char) scriptName;
     unsigned char unknown50[32];
     unsigned char health;
     unsigned char unknown71[39];

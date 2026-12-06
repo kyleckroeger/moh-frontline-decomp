@@ -35,13 +35,15 @@ struct PropertyListView {
     unsigned int entries[1];
 };
 
+#include "game/GamePtr32.h"
+
 struct TriggerCoreView {
     unsigned char unknown00[16];
     float x;
     float y;
     float z;
     unsigned char unknown1c[40];
-    PropertyListView* properties;
+    GAME_PTR32(PropertyListView) properties;
 };
 
 struct TriggerObject_struct {

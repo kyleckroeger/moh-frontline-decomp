@@ -30,7 +30,7 @@ Ranked by units.
 | compartment (CPT) | compartment_sharedsize.cpp, compartment_init.cpp, compartment_offsetptr.cpp | CPTHeader, nodes, chunks, swaps, display lists | 9 / 9 | **game/CPTFile.h (done but texswap views)** | 28+9 offsetPtr | BE, raw |
 | dynamic mesh | AnimObjFactory.cpp, dmesh.cpp | CDMesh | 7 / 6 | **game/CDMesh.h (done but the CPartBin records)** | 11 header offsets + 2 per part | BE, raw |
 | motion data (.mvd) | staticobjfactory_patchmvd.cpp | MotionData, frames | 6 / 4 | **game/MotionData.h (done)** | none | LE, swapped |
-| property data (BPD) | propdat.cpp PatchUpAllPropertyData | BPDHeader and ~12 record types | ~41 units view a record | no; **header, core, light volumes, poly paths GAME_PTR32 in place**; the MOH_* records not | 23 offsetPtr instantiations | LE, swapped (291 ChangeEndian) |
+| property data (BPD) | propdat.cpp PatchUpAllPropertyData | BPDHeader and ~12 record types | ~41 units view a record | **game/BPDFile.h (propdat; the other units' views in progress, dB)**; every pointer field in a view of the core GAME_PTR32 | 23 offsetPtr instantiations | LE, swapped (291 ChangeEndian) |
 | texture pack | texpack.cpp | CTexturePack | 4 / 4 | **game/CTexturePack.h (done but the CTexture records)** | 5 offsetPtr | BE, raw |
 | object collision data | AnimObjFactory.cpp | CObjLocationCollisionData, boxes | 4 / 3 | no | none | LE, swapped |
 | bullet parameters | bulletfactory.cpp | bullet property records | 3 / 0 | no | none | LE, swapped |
@@ -395,6 +395,18 @@ Also the particle's shape (`fieldec`, `GAME_PTR32(void)`; particlesystem_cproper
 
 Left: the rest of the MOH_* record types are viewed by ~40 units (mostly bsbifunc_*, objcreate_*, particlesystem_*); their pointer
 fields are still native. A shared include/game/BPDFile.h is the way to finish this format.
+
+### Property data (BPD): shared header, 2026-12-06 [port dB]
+
+include/game/BPDFile.h holds the format: BPDHeader, the trigger record core MOH_core_Struct and
+the 15 MOH_* record types (each embeds the core as `core`; finer fields from bsmachin's
+_LoadPropertyData views), the light volume, light, poly path and particle tweaker records. Core
+member names where the views agree: `type` (+0x0c), `position[3]`, `rotation` (+0x1c), `crc`
+(+0x48), `scriptName` (+0x4c, the object script objcreate_* passes to CreateBSObject); the
+others keep their offsets as names. propdat.cpp includes it (its own copies removed).
+Every pointer field in another unit's view of the core is now GAME_PTR32 in place:
+bsbifunc_soundoffset (+0x44 property list), bsmessage (+0x44 message groups),
+objcreate_collvol/createplayer/german/swap/thrown (+0x4c script name). All eight units VERIFIED.
 
 ### offsetPtr bodies (every copy), 2026-12-06 [port dA2]
 

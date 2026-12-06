@@ -62,6 +62,8 @@ extern BSUtilObjectInstanceMemoryAllocator g_pObjectAllocators[2];
 #include "game/CQuaternion.h"
 
 
+#include "game/GamePtr32.h"
+
 /* inferred: the trigger's core record */
 struct TriggerCoreView {
     unsigned char unknown00[16];
@@ -69,7 +71,7 @@ struct TriggerCoreView {
     CQuaternion rotation;
     unsigned char unknown2c[28];
     int type;
-    char* scriptName;
+    GAME_PTR32(char) scriptName;
     unsigned char unknown50[32];
     unsigned char field70;
     unsigned char unknown71[39];

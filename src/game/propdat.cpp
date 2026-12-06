@@ -134,174 +134,7 @@ extern CScene g_scene;
 extern int g_NumPlayers;
 extern bool g_bInMultiplayerMode;
 
-struct MOH_core_Struct {
-    unsigned char unknown00[4];
-    unsigned long field04;
-    unsigned char unknown08[4];
-    int field0c;
-    float position[3];
-    CQuaternion field1c;
-    short field2c;
-    short field2e;
-    short field30;
-    short field32;
-    unsigned char unknown34[2];
-    short field36;
-    short field38;
-    short field3a;
-    short field3c;
-    unsigned char unknown3e[2];
-    GAME_PTR32(char) field40;
-    GAME_PTR32(unsigned long) field44;
-    int field48;
-    GAME_PTR32(char) field4c;
-    unsigned long field50;
-    GAME_PTR32(char) field54;
-    GAME_PTR32(unsigned long) field58;  // message lists (proxtrig_messages, proxtrig_point)
-    GAME_PTR32(unsigned long) field5c;
-    GAME_PTR32(unsigned long) field60;
-    GAME_PTR32(unsigned long) field64;
-    GAME_PTR32(unsigned long) field68;
-    GAME_PTR32(unsigned long) field6c;
-};
-
-struct MOH_fogParams_Struct {
-    MOH_core_Struct core;
-    short field70;
-    short field72;
-    short field74;
-    unsigned char unknown76[2];
-    int field78;
-    int field7c;
-};
-
-struct MOH_animatedLight_Struct {
-    MOH_core_Struct core;
-    unsigned char unknown70[2];
-    short field72;
-    GAME_PTR32(unsigned long) field74;
-    GAME_PTR32(float) field78;
-};
-
-struct MOH_playerPathController_Struct {
-    MOH_core_Struct core;
-    unsigned char unknown70[2];
-    short field72;
-    short field74;
-    unsigned char unknown76[2];
-    unsigned long field78;
-    int field7c;
-};
-
-struct MOH_projectileGeneratorTarget_Struct {
-    MOH_core_Struct core;
-    unsigned char unknown70[2];
-    short field72;
-    unsigned long field74;
-    unsigned long field78;
-    unsigned long field7c;
-    unsigned long field80;
-    unsigned long field84;
-    int field88;
-};
-
-struct MOH_projectileGenerator_Struct {
-    MOH_core_Struct core;
-    unsigned char unknown70[2];
-    short field72;
-    unsigned long field74;
-    unsigned long field78;
-    unsigned long field7c;
-    unsigned long field80;
-    unsigned long field84;
-    unsigned long field88;
-    unsigned long field8c;
-    int field90;
-    int field94;
-};
-
-struct MOH_particle_Struct {
-    MOH_core_Struct core;
-    unsigned char unknown70[18];
-    short field82;
-    short field84;
-    unsigned char unknown86[2];
-    int field88;
-    int field8c;
-    int field90;
-    int field94;
-    int field98;
-    int field9c;
-    int fielda0;
-    int fielda4;
-    int fielda8;
-    int fieldac;
-    int fieldb0;
-    int fieldb4;
-    int fieldb8;
-    int fieldbc;
-    int fieldc0;
-    int fieldc4;
-    int fieldc8;
-    int fieldcc;
-    int fieldd0;
-    int fieldd4;
-    int fieldd8;
-    int fielddc;
-    int fielde0;
-    int fielde4;
-    int fielde8;
-    GAME_PTR32(void) fieldec;  // the particle shape
-};
-
-struct MOH_mechanicEnvMod_Struct {
-    MOH_core_Struct core;
-    unsigned char unknown70[4];
-    int field74;
-    int field78;
-};
-
-struct MOH_enemy_Struct {
-    MOH_core_Struct core;
-    unsigned char unknown70[14];
-    short field7e;
-    short field80;
-    short field82;
-    short field84;
-    short field86;
-    short field88;
-    short field8a;
-    short field8c;
-    short field8e;
-    int field90;
-    int field94;
-    int field98;
-    int field9c;
-    int fielda0;
-    int fielda4;
-    int fielda8;
-    int fieldac;
-};
-
-struct MOH_mechanic_Struct {
-    MOH_core_Struct core;
-    unsigned char unknown70[4];
-    int field74;
-};
-
-struct xyzProperty_Struct {
-    int field00;
-    unsigned long field04;
-    int field08;
-    int field0c;
-    float field10;
-    float field14;
-    float field18;
-    unsigned long field1c;
-    float field20;
-    float field24;
-    float field28;
-};
+#include "game/BPDFile.h"
 
 // The record type that swaps eight halfwords at +0x2c; its name is unknown.
 struct PropertyShortsView {
@@ -322,81 +155,6 @@ struct PropertyShortsView {
 struct PropBSPLeafPairView {
     short field00;
     short field02;
-};
-
-struct PropPlane4 {
-    float x, y, z, d;
-};
-
-// Inferred: three floats swapped as one value (a vector type of its own).
-struct PropVector3 {
-    float x, y, z;
-};
-
-struct BPDLight {
-    int field00;
-    PropVector3 field04;
-    PropVector3 field10;
-    float field1c;
-    float field20;
-    float field24;
-    unsigned long field28;
-    int field2c;
-};
-
-struct BPDLightVolume {
-    PropVector3 field00;
-    float field0c;
-    float field10;
-    float field14;
-    int planeCount;
-    GAME_PTR32(PropPlane4) planes;
-    int lightCount;
-    GAME_PTR32(BPDLight) lights;
-    int field28;
-    int field2c;
-};
-
-struct BPDPolyPath {
-    int field00;
-    int field04;
-    float field08;
-};
-
-struct BPDPathFindingNode;
-struct MOH_particle_Struct;
-struct MOH_animatedLight_Struct;
-struct BPDLightVolume;
-struct BPDParticleTweaker;
-
-struct BPDParticleTweaker {
-    GAME_PTR32(char) field00;
-    GAME_PTR32(void) field04;
-};
-
-struct BPDHeader {
-    int field00;
-    int field04;
-    int field08;
-    int field0c;
-    GAME_PTR32(BPDPolyPath) paths;
-    int pathCount;
-    GAME_PTR32(BPDPathFindingNode) nodes;
-    int nodeCount;
-    GAME_PTR32(GAME_PTR32(void)) field20;  // particle shapes
-    int field24;
-    GAME_PTR32(void) field28;  // the trigger records
-    int field2c;
-    GAME_PTR32(MOH_particle_Struct) field30;
-    int field34;
-    GAME_PTR32(MOH_animatedLight_Struct) field38;
-    int field3c;
-    GAME_PTR32(BPDLightVolume) field40;
-    int field44;
-    GAME_PTR32(BPDParticleTweaker) field48;
-    int field4c;
-    GAME_PTR32(BPDParticleTweaker) field50;
-    int field54;
 };
 
 class BSObject;
@@ -616,16 +374,16 @@ static inline void InitTriggers() {
     unsigned int i;
     for (i = 0, trigger = g_pTriggerObjects; i < g_pNumTriggers; i++, trigger++) {
         trigger->flags = 0;
-        if (trigger->core->field0c != 0) {
+        if (trigger->core->type != 0) {
             if (trigger->core->field40) {
                 CreateBSObject(trigger->core->field40, &trigger->bsObject, 0, trigger, 0);
                 BSObjectTriggerEvent(trigger->bsObject, 44, 0, 0, true);
             } else {
                 trigger->bsObject = 0;
             }
-            if (trigger->core->field0c == 9 && trigger->core->field40 == 0)
+            if (trigger->core->type == 9 && trigger->core->field40 == 0)
                 CParticleSystem::Create(trigger->core);
-            if (trigger->core->field0c == 14 && trigger->core->field40 == 0)
+            if (trigger->core->type == 14 && trigger->core->field40 == 0)
                 CLight::Create(trigger->core);
         }
     }
@@ -767,8 +525,8 @@ void EndianSwap(MOH_core_Struct& value) {
     ChangeEndian(value.field3c);
     ChangeEndian(value.field40);
     ChangeEndian(value.field44);
-    ChangeEndian(value.field48);
-    ChangeEndian(value.field4c);
+    ChangeEndian(value.crc);
+    ChangeEndian(value.scriptName);
     ChangeEndian(value.field50);
     ChangeEndian(value.field54);
     ChangeEndian(value.field58);
@@ -829,14 +587,14 @@ void FindAllMGPointsInBPDFile() {
     TriggerObject_struct* trigger = g_pTriggerObjects;
     for (unsigned int i = 0; i < g_pNumTriggers; i++, trigger++) {
         MOH_core_Struct* core = trigger->core;
-        if (trigger->core->field0c == 5 && core->field48 == 0x5b607813) {
+        if (trigger->core->type == 5 && core->crc == 0x5b607813) {
             float best = 1e37f;
             TriggerObject_struct* other = g_pTriggerObjects;
             TriggerObject_struct* closest = 0;
             for (unsigned int j = 0; j < g_pNumTriggers; j++, other++) {
-                if (other->core->field0c == 2 &&
-                    (other->core->field48 == 0x29f985d6 || other->core->field48 == (int)0xf6798fe8 ||
-                     other->core->field48 == 0x6e39be8f)) {
+                if (other->core->type == 2 &&
+                    (other->core->crc == 0x29f985d6 || other->core->crc == (int)0xf6798fe8 ||
+                     other->core->crc == 0x6e39be8f)) {
                     float dx = other->core->position[0];
                     float dy = other->core->position[1];
                     float dz = other->core->position[2];
@@ -955,14 +713,14 @@ void FindPlayerStartTriggerAndCreatePlayer(bool useAlternate, int player) {
     TriggerObject_struct* alternate = 0;
     for (unsigned int i = 0; i < g_pNumTriggers; i++, trigger++) {
         MOH_core_Struct* core = trigger->core;
-        if (core->field0c == 2) {
-            if (!start && core->field48 == 0x271BD574) {
+        if (core->type == 2) {
+            if (!start && core->crc == 0x271BD574) {
                 if (g_bInMultiplayerMode && core->field38 != player)
                     continue;
                 start = trigger;
                 if (!useAlternate)
                     break;
-            } else if (!alternate && core->field48 == 0xFD092133) {
+            } else if (!alternate && core->crc == 0xFD092133) {
                 alternate = trigger;
                 if (useAlternate)
                     break;
@@ -980,7 +738,7 @@ void RestartPlayer(int player) {
         TriggerObject_struct* trigger = g_pTriggerObjects;
         for (unsigned int i = 0; i < g_pNumTriggers; i++, trigger++) {
             MOH_core_Struct* core = trigger->core;
-            if (core->field0c == 2 && core->field48 == 0x271BD574)
+            if (core->type == 2 && core->crc == 0x271BD574)
                 g_playerStartIndices[g_numPlayerStarts++] = i;
         }
     }
@@ -1010,7 +768,7 @@ void RestartPlayer(int player) {
         if (!g_takenPlayerStarts[index]) {
             TriggerObject_struct* trigger = &g_pTriggerObjects[g_playerStartIndices[index]];
             CMatrix matrix;
-            trigger->core->field1c.GetMatrix(matrix);
+            trigger->core->rotation.GetMatrix(matrix);
             matrix.SetPos(CVector3(trigger->core->position[0], trigger->core->position[1], trigger->core->position[2]));
             ((IMovingSceneNode*)g_scene.GetPlayer(player))->SetTMLocalToWorld(matrix);
             return;
@@ -1045,8 +803,8 @@ void PatchUpCore(MOH_core_Struct* core) {
     }
     if (core->field40)
         core->field40 = GAME_FROM_ADDR32(char, GAME_ADDR32(core) + GAME_ADDR32(core->field40));
-    if (core->field4c)
-        core->field4c = GAME_FROM_ADDR32(char, GAME_ADDR32(core) + GAME_ADDR32(core->field4c));
+    if (core->scriptName)
+        core->scriptName = GAME_FROM_ADDR32(char, GAME_ADDR32(core) + GAME_ADDR32(core->scriptName));
     if (core->field54)
         core->field54 = GAME_FROM_ADDR32(char, GAME_ADDR32(core) + GAME_ADDR32(core->field54));
     if (core->field6c)
@@ -1189,7 +947,7 @@ int PatchUpAllPropertyData(BPDHeader* header) {
             break;
         }
         if (!handled) {
-            switch (trigger->core->field0c) {
+            switch (trigger->core->type) {
             case 0:
                 break;
             case 1:
@@ -1240,7 +998,7 @@ int PatchUpAllPropertyData(BPDHeader* header) {
                 PatchUpCore(trigger->core);
                 break;
             default:
-                if (trigger->core->field0c < 16) {
+                if (trigger->core->type < 16) {
                     EndianSwap(*trigger->core);
                     PatchUpCore(trigger->core);
                 } else {

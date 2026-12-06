@@ -45,6 +45,8 @@ public:
 #include "game/CQuaternion.h"
 
 
+#include "game/GamePtr32.h"
+
 struct TriggerCoreView {
     unsigned char unknown00[16];
     CVector3 position;
@@ -52,7 +54,7 @@ struct TriggerCoreView {
     unsigned char unknown2c[9];
     bool created;
     unsigned char unknown36[22];
-    char* scriptName;
+    GAME_PTR32(char) scriptName;
     unsigned char unknown50[32];
     unsigned char health;
 };

@@ -21,10 +21,12 @@ class BSObject;
 class ISceneNode;
 class CThrownObject;
 
+#include "game/GamePtr32.h"
+
 /* Inferred: the trigger's script record. */
 struct TriggerInfoView {
     unsigned char unknown00[76];
-    const char* scriptName;
+    GAME_PTR32(const char) scriptName;
     unsigned char unknown50[32];
     unsigned char flags;
 };
