@@ -274,8 +274,8 @@ void CBulletDecalManager::AddBulletDecal(const CCollision& collision, bool flag)
 }
 
 void CBulletDecalManager::Reset() {
-    data08 = 0;
-    data04 = 0;
+    m_sceneNext = 0;
+    m_scenePrev = 0;
     g_scene.Add(*this);
     m_active = 0;
     for (CBulletDecalTextureBin* bin = (CBulletDecalTextureBin*)m_children; bin; bin = (CBulletDecalTextureBin*)bin->m_next) {

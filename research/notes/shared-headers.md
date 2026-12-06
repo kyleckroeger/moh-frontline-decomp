@@ -1090,3 +1090,18 @@ cdbgeom_volbox_ctor, cdbobject_leaf, compartment_intersect, compartment_nodeshad
 particlesystem_visible, player_ctor, shadow, sphere), .text (AnimObjFactory, cdbobject_intersect); no_compile: views
 spelling the half extents as an array (`m_half[3]`, `m_values[3]`), own CVector3/CMatrix views, box_create and
 box_dispatch* (members the header names differently inside their own IVolume view).
+
+### ISceneNode list links typed; incomplete-class includes (2026-12-06, hA4)
+
+- ISceneNode.h: `int data04, data08` become `ISceneNode* m_scenePrev, m_sceneNext` (the scene's list of every node,
+  CScene m_head/m_tail; the views call them m_link4/m_link8, m_prev/m_next or m_scenePrev/m_sceneNext; CStaticObject
+  already has m_prev/m_next at +0x28 for its own list, hence the scene prefix). Three units on the header that
+  cleared them by name follow (bullet, decal_reset, hearingvolume: `m_sceneNext = 0; m_scenePrev = 0;`).
+  try_header: ISceneNode views go through `_offset_names` (OFFSET_NAMES["ISceneNode"]). **1 moved**: scene_query.
+  The other scene files now compile but lose: scene_cmppairs/scene_update ("file duplicate lacks one original
+  copy": weak copies), scene_visit (pool item size), particlesystem_reset/_beginupdate (derived members 0x18 later:
+  their ISceneNode view is shorter and the derived view has no pad), scene_rmextents (m_node/m_max: extents record),
+  scene_now/scene_draw (CStaticObject/CScene list fields m_animTail->m_sceneNext, m_nextVisible).
+- try_header `_incomplete_fix` (with `_q5_fix` in attempt()): when the moved source stops on "illegal use of
+  incomplete struct/union/class 'X'" and include/game/X.h exists, X.h is included after the class's header and
+  the unit compiled again. **1 moved** onto CPlayerObject.h: player_lightvolume (with CPlayerWeaponObject.h).

@@ -279,6 +279,7 @@ OFFSET_BITS = {"CStaticObject": {(o, i): n for o, ns in (
 
 # The header's field names by offset, for _offset_names.
 OFFSET_NAMES = {
+    "ISceneNode": {0x4: "m_scenePrev", 0x8: "m_sceneNext"},
     "CPlayerObject": {0x24: "m_doodad", 0x78: "m_value078", 0x7c: "m_value07c", 0x80: "m_tm", 0xc0: "m_cameraTM", 0x100: "m_localVolume3", 0x104: "m_worldVolume3", 0x110: "m_boxA", 0x160: "m_boxB", 0x1b0: "m_localCapsule", 0x200: "m_worldCapsule", 0x250: "m_script", 0x258: "m_velocity", 0x268: "m_localVelocity", 0x278: "m_force", 0x288: "m_position", 0x298: "m_crouchHeight", 0x29c: "m_yaw", 0x2a0: "m_pitch", 0x2a4: "m_heightSpeed", 0x2a8: "m_collisions", 0x2c0: "m_hearing", 0x390: "m_value390", 0x39c: "m_footstepTimer", 0x3a0: "m_cameraShakeStrength", 0x3a4: "m_cameraShakeRate", 0x3a8: "m_cameraShakeTime", 0x3ac: "m_motionShakeStrength", 0x3b0: "m_motionShakeTime", 0x3b4: "m_motionShakeElapsed", 0x3b8: "m_deathTime", 0x3c0: "m_cameraForward", 0x3e0: "m_lastGroundPosition", 0x3f0: "m_peekRight", 0x400: "m_path", 0x404: "m_nextPath", 0x408: "m_pathTime", 0x40c: "m_pathRate", 0x410: "m_fallStartZ", 0x414: "m_mgYawLimit", 0x418: "m_mgPitchLimit", 0x41c: "m_mgYaw", 0x420: "m_mgPitch", 0x42c: "m_fov", 0x430: "m_zoomFov", 0x434: "m_targetFov", 0x438: "m_fovSpeed", 0x43c: "m_muzzleFlash", 0x440: "m_recoilYaw", 0x444: "m_recoilPitch", 0x448: "m_field448", 0x44c: "m_peek", 0x450: "m_duck", 0x454: "m_fireDelay", 0x458: "m_grenadeHoldTime", 0x45c: "m_currentWeapon", 0x460: "m_weapons", 0x514: "m_soldierWeapons", 0x5c8: "m_mgObject", 0x5cc: "m_weaponNode", 0x5d0: "m_lastMG", 0x5d4: "m_mgWeaponA", 0x5d8: "m_mgWeaponB", 0x5dc: "m_lastWeapon", 0x5e0: "m_mountedWeapon", 0x5f0: "m_flashMatrix", 0x630: "m_mountMatrix", 0x670: "m_mgSaved", 0x6b0: "m_mgCollisionId", 0x6b4: "m_turnScale", 0x6b8: "m_savedClipSize", 0x6cc: "m_collisionId", 0x6d0: "m_flashScale", 0x6e0: "m_mgDirection", 0x6f0: "m_mgIndex", 0x6f4: "m_crossHair", 0x6f8: "m_throwHelmet", 0x700: "m_handMatrix", 0x740: "m_scriptPosition", 0x750: "m_soundHandle", 0x752: "m_landTimer", 0x754: "m_fireValue", 0x758: "m_delta", 0x75c: "m_fallScale", 0x760: "m_value760", 0x764: "m_controller", 0x768: "m_viewport", 0x76c: "m_playerIndex", 0x770: "m_scriptObject", 0x7b0: "m_speedState", 0x7b4: "m_recoil", 0x7b8: "m_lastPitch", 0x7bc: "m_recoilStep", 0x7c0: "m_value7c0", 0x7c4: "m_value7c4", 0x7c8: "m_soldier", 0x7d0: "m_camera", 0xa70: "m_ui", 0x1234: "m_unknown1234", 0x1270: "m_showUI", 0x1288: "m_viewport1288", 0x128c: "m_timeRemaining", 0x1290: "m_timeFlash", 0x1298: "m_value1298", 0x129a: "m_name", 0x12b0: "m_team", 0x12b4: "m_jumping", 0x12b8: "m_jumpTimer", 0x12bc: "m_startYaw", 0x12c0: "m_startPitch"},
     "CStaticObject": {0x24: "data24", 0x28: "m_prev", 0x2c: "m_next", 0x30: "m_mesh", 0x40: "m_matrix", 0x80: "m_speedScale", 0x88: "m_lookTraversal", 0xb0: "m_traversal", 0xd8: "m_speed", 0xdc: "m_pathMaxSpeed", 0xe0: "m_acceleration", 0xe4: "m_deceleration", 0xe8: "m_turnSlowdown", 0xec: "m_pathLeader", 0xf0: "m_pathGap", 0xf4: "m_yawRate", 0xf8: "m_pitchRate", 0xfc: "m_maxTurnRate", 0x100: "m_turnAccel", 0x104: "m_pathState", 0x108: "m_localVolume3", 0x10c: "m_localVolume", 0x110: "m_volume110", 0x114: "m_worldVolume", 0x118: "m_script", 0x120: "m_position", 0x130: "m_keyOffset", 0x140: "m_keyRotation", 0x150: "m_rotation", 0x160: "m_velocity", 0x170: "m_pathPosition", 0x180: "m_animRotation", 0x190: "m_scriptRotation", 0x1a0: "m_nextRotation", 0x1b0: "m_value1b0", 0x1b4: "m_value1b4", 0x1b8: "m_moveTime", 0x1bc: "m_turnTime", 0x1c0: "m_valueTime", 0x1c4: "m_moveEvent", 0x1c8: "m_turnEvent", 0x1cc: "m_valueEvent", 0x1d0: "m_moveStep", 0x1d4: "m_turnStep", 0x1d8: "m_valueStep", 0x1dc: "m_collisionId", 0x1e4: "m_mechFlags", 0x1e8: "m_pathDest", 0x1f8: "m_pathSpeed", 0x1fc: "m_animEvent", 0x200: "m_animStart", 0x204: "m_animLast", 0x208: "m_frameCount", 0x20c: "m_animTime", 0x210: "m_ticksPerFrame", 0x214: "m_drawMode", 0x218: "m_keyEvent", 0x21c: "m_startKey", 0x220: "m_lastKey", 0x224: "m_keyCount", 0x228: "m_keyTime", 0x22c: "m_keyFrames", 0x230: "m_key", 0x234: "m_rotationRate", 0x238: "m_targetRotation", 0x248: "m_keys", 0x24c: "m_attachedLight", 0x250: "m_attachOffset", 0x260: "m_lightVolumes"},
     "CScene": {0x0: "m_head", 0x4: "m_tail", 0x8: "m_players", 0x18: "m_world", 0x1c: "m_camera",
@@ -765,7 +766,8 @@ VIEW_REWRITES["CAIFilterObject"] = lambda out, view: _void_member_casts(
 VIEW_REWRITES["BSGO_Basic"] = lambda out, view: _void_ptr_casts(
     _member_view(_result_types(out, view, "BSGO_Basic"), view, "BSGO_Basic", 0x10, vptr_first=False),
     view, "BSGO_Basic")
-VIEW_REWRITES["ISceneNode"] = lambda out, view: _derived_pads(_result_types(out, view, "ISceneNode"), view, "ISceneNode", 0x24)
+VIEW_REWRITES["ISceneNode"] = lambda out, view, path=None: _derived_pads(_result_types(
+    _offset_names(out, view, "ISceneNode", path) if path else out, view, "ISceneNode"), view, "ISceneNode", 0x24)
 def _cstaticobject_view(out, view, path=None):
     if path:
         out = _offset_names(out, view, "CStaticObject", path)
@@ -943,7 +945,7 @@ VIEW_REWRITES["CBullet"] = _canim_view("CBullet")
 OFFSET_NAMES["CVolBox"] = {0x4: "m_halfWidth", 0x8: "m_halfDepth", 0xc: "m_halfHeight", 0x10: "m_basis", 0x40: "m_center"}
 VECTOR_MEMBERS["CVolBox"] = {0x40: "m_center"}
 VIEW_REWRITES["CVolBox"] = _canim_view("CVolBox")
-VIEW_PATH = {"CVolBox", "CBullet", "CPlayerWeaponObject", "CAnimObject", "CSoldierObject", "CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
+VIEW_PATH = {"ISceneNode", "CVolBox", "CBullet", "CPlayerWeaponObject", "CAnimObject", "CSoldierObject", "CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
 
 
 def moved(text, cls, path=None):
@@ -1075,12 +1077,31 @@ def attempt(job):
     try:
         status, detail = verify(unit, base / "moved")
         for _ in range(12):  # Q5: pointer casts where the file reads a header pointer as its own view type
-            if status != "no_compile" or not _q5_fix(copy, base / "moved" / "compile.log"):
+            if status != "no_compile" or not (_q5_fix(copy, base / "moved" / "compile.log")
+                                               or _incomplete_fix(copy, base / "moved" / "compile.log", cls)):
                 break
             status, detail = verify(unit, base / "moved")
     except Exception:
         status, detail = "error", traceback.format_exc().splitlines()[-1]
     return uid, unit["source"], status, detail
+
+
+def _incomplete_fix(copy, log, cls):
+    """The first compile error of the moved source is a use of a class the shared headers declare
+    but don't define here (`illegal use of incomplete struct/union/class 'X'`), and include/game/X.h
+    exists: include it after the class's header (hA4). Returns True when the source changed."""
+    if not log.exists():
+        return False
+    m = re.search(r"illegal use of incomplete struct/union/class '(\w+)'", log.read_text(errors="replace"))
+    if not m or not (HEADER_DIR / f"game/{m[1]}.h").exists() and not (ROOT / f"include/game/{m[1]}.h").exists():
+        return False
+    text = copy.read_text()
+    inc = f'#include "game/{m[1]}.h"\n'
+    anchor = f'#include "game/{cls}.h"\n'
+    if inc in text or anchor not in text:
+        return False
+    copy.write_text(text.replace(anchor, anchor + inc, 1))
+    return True
 
 
 def _q5_fix(copy, log):

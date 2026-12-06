@@ -11,25 +11,20 @@ struct BPDLightVolume;
 #include "game/CStaticObject.h"
 
 
-class CPlayerObject {
-public:
-    void ExitLightVolume(BPDLightVolume*);
-    void EnterLightVolume(BPDLightVolume*);
+#include "game/CPlayerObject.h"
+#include "game/CPlayerWeaponObject.h"
 
-    unsigned char unknown000[1120];
-    CStaticObject* m_objects[45];
-};
 
 void CPlayerObject::ExitLightVolume(BPDLightVolume* volume) {
     for (int i = 0; i < 45; i++) {
-        if (m_objects[i])
-            m_objects[i]->ExitLightVolume(volume);
+        if (m_weapons[i])
+            m_weapons[i]->ExitLightVolume(volume);
     }
 }
 
 void CPlayerObject::EnterLightVolume(BPDLightVolume* volume) {
     for (int i = 0; i < 45; i++) {
-        if (m_objects[i])
-            m_objects[i]->EnterLightVolume(volume);
+        if (m_weapons[i])
+            m_weapons[i]->EnterLightVolume(volume);
     }
 }

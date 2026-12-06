@@ -92,7 +92,9 @@
     "__dt__10CCollisionFv": "0x800c7b80",
     "__dt__Q23dwi22vec_iter<10CCollision>Fv": "0x800d85a0",
     "begin__Q23dwi20vector<10CCollision>Fv": "0x800d85e4",
-    "end__Q23dwi20vector<10CCollision>Fv": "0x800d8588"
+    "end__Q23dwi20vector<10CCollision>Fv": "0x800d8588",
+    "AsBullet__10ISceneNodeFv": "0x8001b020",
+    "AsPlayerObject__10ISceneNodeFv": "0x8001afe0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -103,6 +105,8 @@
   "original_file": "scene.cpp",
   "original_file_index": 8404,
   "weak_duplicates": [
+    "AsBullet__10ISceneNodeFv",
+    "AsPlayerObject__10ISceneNodeFv",
     "__dt__Q23dwi22vec_iter<10CCollision>Fv",
     "begin__Q23dwi20vector<10CCollision>Fv",
     "end__Q23dwi20vector<10CCollision>Fv"

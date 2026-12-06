@@ -76,7 +76,7 @@ public:
         unsigned char unknown5[11];
     };
 
-    ISceneNode() : data04(0), data08(0), data0c(0), data10(0), data14(0), data18(0), data1c(0), data20(0) {}
+    ISceneNode() : m_scenePrev(0), m_sceneNext(0), data0c(0), data10(0), data14(0), data18(0), data1c(0), data20(0) {}
     virtual ~ISceneNode() {}
     virtual void BeginUpdate(float) {}
     virtual void UpdateAI(float) {}
@@ -129,8 +129,9 @@ public:
     virtual void SetAttachedLight(CLight*, CVector3) {}
     virtual CLight* GetAttachedLight() const { return 0; }
 
-    int data04;
-    int data08;
+    // the scene's list of every node (CScene m_head/m_tail): scene.cpp walks it through +0x8
+    ISceneNode* m_scenePrev;
+    ISceneNode* m_sceneNext;
     int data0c;
     int data10;
     int data14;

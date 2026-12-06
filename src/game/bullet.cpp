@@ -77,8 +77,8 @@ CBullet::~CBullet() {
 void CBullet::Init() {
     m_tm.Ident();
     CBullet::Shutdown();
-    data08 = 0;
-    data04 = 0;
+    m_sceneNext = 0;
+    m_scenePrev = 0;
 }
 
 void CBullet::Shutdown() {

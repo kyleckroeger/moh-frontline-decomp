@@ -234,8 +234,8 @@ void CHearingVolume::Init(IMovingSceneNode* owner, EClsnId id, float radius, flo
     m_owner = (CStaticObject*)owner;
     m_collisionId = id;
     m_onBullet = callback;
-    data08 = 0;
-    data04 = 0;
+    m_sceneNext = 0;
+    m_scenePrev = 0;
     g_scene.Add(*(ISceneNode*)this);
 }
 
