@@ -1,10 +1,10 @@
 unit	source	status	detail
 Moh2	scratch/try/Moh2/src/Moh2.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Moh2.cpp # ------------------------ #     173: class ISceneNode : public IObserver {
 box_visibility	scratch/try/box_visibility/src/box_visibility.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\box_visibility.cpp # ---------------------------------- #      58: const FrustumPlane* plane = context.m_camera->m_planes;
-camera	scratch/try/camera/src/camera.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\camera.cpp # -------------------------- #     175: const float CCamera::ASPECT_4x3 = 0.75f;
-mainloop_game	scratch/try/mainloop_game/src/mainloop.cpp	no_compile	### mwcceppc.exe Usage Warning: #   Specified directory '/home/kyle/workspace/moh-frontline/scratch/port1/hA/ #   wt/scratch/game' not found ### mwcceppc.exe Compiler:
+camera	scratch/try/camera/src/camera.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\camera.cpp # -------------------------- #     199: CPlane* plane = m_planes.m_planes;
+mainloop_game	scratch/try/mainloop_game/src/mainloop.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\mainloop.cpp # ---------------------------- #     351: class ISceneNode {};
 player_beginupdate	scratch/try/player_beginupdate/src/player_beginupdate.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_beginupdate.cpp # -------------------------------------- #      55: CVector3(const CVector3Data& o) : d(o) {}
-player_commit	scratch/try/player_commit/src/player_commit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_commit.cpp # --------------------------------- #      56: CVector3(const CVector3Data& o) : d(o) {}
+player_commit	scratch/try/player_commit/src/player_commit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_commit.cpp # --------------------------------- #     132: virtual void SetCollisionId(EClsnId);
 player_ctor	scratch/try/player_ctor/src/player_ctor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_ctor.cpp # ------------------------------- #      37: class ISceneNode : public IObserver {
-player_weapon_object_init	scratch/try/player_weapon_object_init/src/player_weapon_object_init.cpp	no_compile	### mwcceppc.exe Usage Warning: #   Specified directory '/home/kyle/workspace/moh-frontline/scratch/port1/hA/ #   wt/scratch/game' not found ### mwcceppc.exe Compiler:
+player_weapon_object_init	scratch/try/player_weapon_object_init/src/player_weapon_object_init.cpp	lost	Weak duplicate is not one compiled weak function or data object: GetForward__10ISceneNodeCFR8CVector3
 scene_draw	scratch/try/scene_draw/src/scene_draw.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\scene_draw.cpp # ------------------------------ #      80: CPlane m_near;

@@ -39,12 +39,11 @@ scene_draw	scratch/try/scene_draw/src/scene_draw.cpp	no_compile	### mwcceppc.exe
 scene_dtor	scratch/try/scene_dtor/src/scene_dtor.cpp	lost	Stripped object is not one compiler object: @179
 scene_list_reserve	scratch/try/scene_list_reserve/src/scene_list_reserve.cpp	lost	Unexpected compiler dependencies
 scene_now	scratch/try/scene_now/src/scene_now.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\scene_now.cpp # ----------------------------- #     184: m_animTail->m_sceneNext = anim;
-scene_query	scratch/try/scene_query/src/scene_query.cpp	lost	Unexpected compiler function set
 scene_rmextents	scratch/try/scene_rmextents/src/scene_rmextents.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\scene_rmextents.cpp # ----------------------------------- #      57: return e.m_node == node && e.m_max == max;
 scene_update	scratch/try/scene_update/src/scene_update.cpp	lost	Unexpected compiler function set
 scene_visit	scratch/try/scene_visit/src/scene_visit.cpp	lost	Pool item size differs: .sdata2+0x0
 skybox	scratch/try/skybox/src/skybox.cpp	lost	Pool item size differs: .rodata+0xb4
 sound	scratch/try/sound/src/sound.cpp	lost	Stripped object is not one compiler object: @684
 staticobjfactory	scratch/try/staticobjfactory/src/staticobjfactory.cpp	lost	Stripped object is not one compiler object: @479
-thrown_obj	scratch/try/thrown_obj/src/thrown_obj.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\thrown_obj.cpp # ------------------------------ #     102: class IMovingSceneNode : public ISceneNode {
-thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\thrownbullet.cpp # -------------------------------- #     123: class IMovingSceneNode : public ISceneNode {
+thrown_obj	scratch/try/thrown_obj/src/thrown_obj.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\thrown_obj.cpp # ------------------------------
+thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\thrownbullet.cpp # --------------------------------

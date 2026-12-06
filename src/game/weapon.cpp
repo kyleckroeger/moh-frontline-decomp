@@ -20,7 +20,6 @@
 // GetCollisionId slots). The unit is compiled -inline auto,deferred, which emits the
 // functions in reverse source order (and lets Update inline the later AddAmo and
 // DoneReloading), so they are written last to first.
-#define GAME_CMATRIX_H
 #include "game/msl_sqrtf.h"
 
 /* inferred: file-private vector and matrix views */
@@ -31,27 +30,8 @@
 
 
 
-class CMatrix {
-public:
-    CMatrix() {
-        if (!s_ClassInit)
-            InitClass();
-    }
-    static void InitClass();
-    void Ident();
-    void BuildRot(CVector3, float);
-    void Rotate(CVector3, float);
-    void TransformVector(CVector3&, CVector3) const;
-    void Translate(CVector3);
-    void SetFront(CVector3);
-    void SetRight(CVector3);
-    void SetUp(CVector3);
-    const CVector3& GetRow(int i) const { return *(const CVector3*)m[i]; }
-    const CVector3& GetPos() const { return GetRow(3); }
+#include "game/CMatrix.h"
 
-    float m[4][4];
-    static bool s_ClassInit;
-} __attribute__((aligned(16)));
 
 #include "game/ISceneNode.h"
 #include "game/IMovingSceneNode.h"

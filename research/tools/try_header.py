@@ -67,7 +67,7 @@ PROVIDES = {
 }
 
 
-EARLY_INCLUDE = {"CCDBObject": True, "CVolBox": True, "CVector3": True, "CBullet": True, "CPlayerWeaponObject": True, "CJawController": True, "CAnimObject": True, "CSoldierObject": True, "CWeapon": True, "CStaticObject": True, "CScreen": True, "CPlayerObject": True, "CAIFilterObject": True, "CFont": True, "CSprite": True}
+EARLY_INCLUDE = {"CCDBObject": True, "CVolBox": True, "CVector3": True, "CMatrix": True, "CBullet": True, "CPlayerWeaponObject": True, "CJawController": True, "CAnimObject": True, "CSoldierObject": True, "CWeapon": True, "CStaticObject": True, "CScreen": True, "CPlayerObject": True, "CAIFilterObject": True, "CFont": True, "CSprite": True}
 
 
 # Spellings of the class's fields that only some views have, rewritten to the header's.
@@ -987,6 +987,8 @@ def moved(text, cls, path=None):
         s = function_span(out, name)
         if s:
             out = out[:s[0]] + out[s[1]:]
+    # a file that guarded the shared header out (`#define GAME_CMATRIX_H` above its own view)
+    out = re.sub(r"^#define GAME_" + cls.upper() + r"_H[ \t]*\n", "", out, flags=re.M)
     for pattern, repl in REWRITES.get(cls, []):
         out = re.sub(pattern, repl, out)
     if cls in VIEW_REWRITES:
@@ -1121,7 +1123,9 @@ def _q5_fix(copy, log):
         return False
     src_t, dst_t = m[2].strip(), m[3].strip()
     ptr = r"(?:const )?[A-Za-z_]\w*(?:::\w+)* \*"
-    if not re.fullmatch(ptr, src_t) or not re.fullmatch(ptr, dst_t):
+    # a header's opaque byte-array member read through the file's own view type (`&p->m_record`)
+    arr = r"(?:const )?unsigned char \(\*\)\[\d+\]"
+    if not (re.fullmatch(ptr, src_t) or re.fullmatch(arr, src_t)) or not re.fullmatch(ptr, dst_t):
         return False
     lines = copy.read_text().split("\n")
     n = int(m[1]) - 1

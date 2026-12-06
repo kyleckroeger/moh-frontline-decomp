@@ -1124,3 +1124,11 @@ since one fix exposes the next failure (stripped @N labels first, then the base 
 difference). With it fiber/sphere/animated_volume get past the function set and stop on "Trimmed data cuts through a
 compiler object" (the weak copies' data among the unit's own; not investigated further). CVolBox's 4 newly
 compiling units (animated_volume, box_dispatch2, capsule_dispatch2, cdbgeom_volbox) stay lost the same ways.
+- try_header: CMatrix is an EARLY_INCLUDE class (CoverPoint files use the vector pair cast above their matrix
+  view); a file's `#define GAME_<CLASS>_H` guard is dropped for any class being moved (camera, thrownbullet,
+  weapon had GAME_CMATRIX_H). **weapon moved onto CMatrix.h**; camera loses on dependencies (its views emitted
+  __vt__10ISceneNode/__vt__16IMovingSceneNode; the header's CMatrix constructor calls InitClass), thrownbullet on
+  .text.
+- `_q5_fix` also casts a header's opaque byte-array member taken by address (`unsigned char (*)[N]`, e.g.
+  `script = &player->m_scriptObject` into the file's BSGO_PlayerView*): same rule, a pointer cast that compiles
+  away. **2 moved** onto CPlayerObject.h: objcreate_collvol, objcreate_german.

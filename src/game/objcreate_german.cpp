@@ -73,88 +73,8 @@ struct BSGO_PlayerView {
     int field3c;
 };
 
-class CPlayerObject {
-public:
-    virtual void Function08();
-    virtual void Function0c();
-    virtual void Function10();
-    virtual void Function14();
-    virtual void Function18();
-    virtual void Function1c();
-    virtual void Function20();
-    virtual void Function24();
-    virtual void Function28();
-    virtual void Function2c();
-    virtual void Function30();
-    virtual void Function34();
-    virtual void Function38();
-    virtual void Function3c();
-    virtual void Function40();
-    virtual void Function44();
-    virtual void Function48();
-    virtual void Function4c();
-    virtual void Function50();
-    virtual void Function54();
-    virtual void Function58();
-    virtual void Function5c();
-    virtual void Function60();
-    virtual void Function64();
-    virtual void Function68();
-    virtual void Function6c();
-    virtual void Function70();
-    virtual void Function74();
-    virtual void Function78();
-    virtual void Function7c();
-    virtual void Function80();
-    virtual void Function84();
-    virtual void Function88();
-    virtual void Function8c();
-    virtual void Function90();
-    virtual void Function94();
-    virtual void Function98();
-    virtual void Function9c();
-    virtual void Functiona0();
-    virtual void Functiona4();
-    virtual void Functiona8();
-    virtual void Functionac();
-    virtual void Functionb0();
-    virtual void Functionb4();
-    virtual void Functionb8();
-    virtual void Functionbc();
-    virtual void Functionc0();
-    virtual void Functionc4();
-    virtual void Functionc8();
-    virtual void Functioncc();
-    virtual void Functiond0();
-    virtual void Functiond4();
-    virtual void Functiond8();
-    virtual void Functiondc();
-    virtual void Functione0();
-    virtual void Functione4();
-    virtual void SetTMLocalToWorld(const CMatrix&);
-    virtual void Functionec();
-    virtual void Functionf0();
-    virtual void Functionf4();
-    virtual void Functionf8();
-    virtual void Functionfc();
-    virtual void Function100();
-    virtual void Function104();
-    virtual void Function108();
-    virtual void Function10c();
-    virtual void Function110();
-    virtual void Function114();
-    virtual void Function118();
-    virtual void Function11c();
-    virtual void Function120();
-    virtual void SetScriptObject(BSObject*);
-    void InitAI();
-    void CleanUp();
+#include "game/CPlayerObject.h"
 
-    unsigned char unknown004[1888];
-    int playerIndex;
-    unsigned char unknown768[8];
-    BSGO_PlayerView script;
-};
 
 class CShellMenu {
 public:
@@ -666,7 +586,7 @@ BSGO_PlayerView* CreatePlayer(TriggerObject_struct* trigger, int index) {
     player = g_pPlayers[index];
 
     core->created = true;
-    script = &player->script;
+    script = (BSGO_PlayerView*)(&player->m_scriptObject);
     {
         CMatrix matrix;
 
@@ -705,13 +625,13 @@ BSGO_PlayerView* CreatePlayer(TriggerObject_struct* trigger, int index) {
             break;
         }
     } else if (g_bInMultiplayerMode) {
-        health = g_Shell.mpHealth[player->playerIndex];
+        health = g_Shell.mpHealth[player->m_controller];
     } else {
         health = core->health;
     }
     script->health = health;
     CreateBSObject(core->scriptName, &script->object, (BSGO_Basic*)script, trigger, &script->data);
-    player->SetScriptObject(script->object);
+    player->SetScript(script->object);
     if (g_bInMultiplayerMode)
         BSObjectTriggerEvent(script->object, 44, 0, 0, true);
     else
