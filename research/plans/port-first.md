@@ -52,3 +52,8 @@ Coordinator rules while the maintainer is away:
 
 Coordinator process rule (after bA's report): coordinator commits use `git commit -m ... -- <path>` so they never
 sweep another agent's staged changes, even when that agent holds the lock.
+3. (bD, rows 59 aim_cb 18 and 27 UpdateBoundingBox 47, a7e83087) "Broadcast then componentwise multiply" spelling
+   (`cf.x = c; cf.x *= forward.x`; `CVector3 at(t2, t2, t2); at.MulV(sa)`): no storage or instructions added, but no
+   out-of-line CVector3 method attests a componentwise multiply. Acceptable? Also UpdateBoundingBox's inferred
+   single-purpose inlines `Sec`/`Kin` under the "small value-returning helpers" ruling? Note: aim_cb still uses its
+   own CVector3 view (on the shared header it scores 525), to settle before it can land.
