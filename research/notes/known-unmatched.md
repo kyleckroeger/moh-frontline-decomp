@@ -393,3 +393,24 @@ Rows by primary section:
 | 90 DoTargetCheck | 96 | research/drafts/pending/DoTargetCheck.DISC0_ctorcast.cpp | 0 | needs a ruling |
 
 Queue scores that are stale: 73 (18 in the queue, 16 now), 65 (157 in the queue, 155 now).
+
+## Tier B rows (added at the 2026-12-05 tier B run end)
+
+Worked by bA-bD and tF (research/plans/tierBC-agents.md); notes in scratch/loop9/NAME/notes.md. Scores are real lines.
+
+| Row | Function | Size | Score | Best draft | Blocker / what would reopen it |
+| --- | --- | ---: | ---: | --- | --- |
+| 71 | CStaticMesh::DrawNode | 800 | 1 | research/drafts/DrawNode.800f2090.cpp | code-exact; needs a ruling on a dead initialiser (port-first.md Q4) |
+| 62/63 | random / iSNDrandom | 680 | 1/1 | research/drafts/random.8014f114.cpp, iSNDrandom.8015f934.c | `add` operand order of `c += b` in step 1 needs one web; form question (Q2) |
+| 18 | CreateDestructable | 2,028 | 2 | research/drafts/CreateDestructable.8003c93c.cpp | `cmplwi; mr` vs `mr.`: box live across worldBox's null check; reopens on a natural source of coalesced argument copies |
+| 44 | YUV_WriteRow | 620 | 6 | research/drafts/YUV_WriteRow.801083dc.cpp | one register pair in the prefix loop's Put; nmap STUCK |
+| 29 | GetClosestWaypointByType | 784 | 16 | research/drafts/GetClosestWaypointByType.8005c6b8.cpp | parameter rank |
+| 59 | aim_cb | 2,264 | 18 | research/drafts/aim_cb.8005e9ec.cpp | diff.x/z dot-block colours + addi pair; own CVector3 view (525 on the header); form question (Q3) |
+| 41 | CQuaternion::Multiply | 164 | 27 | research/drafts/Multiply.8009174c.cpp | pre-RA order, not colouring (nmap STUCK) |
+| 60 | CCompartment::DrawNode | 1,704 | 34 | research/drafts/DrawNode.80075024.cpp | IsOutside |row|*e colours; renumbering tops out 74/80 |
+| 43 | CVolBox::GetExtents | 280 | 35 | scratch/loop8/tE/r43/best_2.cpp | nodes need numbers below every user local |
+| 75 | SNDVOICEI_alloc | 1,700 | 44 | research/drafts/SNDVOICEI_alloc.8015d530.c | volatile/callee split of the two passes; fit tops out 216/227 |
+| 27 | CParticleSystem::UpdateBoundingBox | 2,948 | 47 | research/drafts/UpdateBoundingBox.8007fbe8.cpp | degree/graph change needed (beam 97/99); form question (Q3) |
+| 79 | CPathNodeList ctor | 1,916 | 52 | research/drafts/__ct__13CPathNodeListFPvP18BPDPathFindingNodei.800557a0.cpp | same 6 mismatching nodes since loop4 |
+| 28 | PATHI_seeknextnode | 908 | 73 | research/drafts/PATHI_seeknextnode.8010e988.cpp | 62/11 with getnode as #define (Q1); CSE temps / lhax placement |
+| 77 | PROFILE_UPDATE | 980 | 80 | research/drafts/PROFILE_UPDATE.800f3578.cpp | outer-loop preheader pointer colours |

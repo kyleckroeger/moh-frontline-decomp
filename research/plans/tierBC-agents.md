@@ -58,6 +58,12 @@ questions for the maintainer.
 ## State
 
 - 2026-12-05: run started at 95.64% (1,352,840).
+- 2026-12-05 22:40 RUN END: 95.64% -> 95.66% (1,353,248). Landed SNDMIXI_volramp 408 B (f20a7854, bA: struct-field
+  wrapper assigned on both paths). Drafts improved: 62/63 21 -> 1, 44 45 -> 6, 29 88 -> 16, 77 82 -> 80, 59 57 -> 18,
+  27 56 -> 47, 75 53 -> 44, 60 58 -> 34, 71 5 -> 1 (code-exact, dead-initialiser question), 18 11 -> 2 (copied back).
+  No gain: 41, 43, 28 (re-based 63 -> 73), 79. cL wrote research/notes/known-unmatched.md (a8a3541e). Policy questions
+  moved to research/plans/port-first.md "Questions". Then the maintainer's pivot: no new matching lanes
+  (research/plans/port-first.md).
 
 ## Questions for the maintainer (2026-12-05 run)
 - (tF) CStaticMesh::DrawNode (row 71, 800 B, draft code-exact): may it land with a dead initialiser `double f0, f1 = 0.0,
