@@ -168,6 +168,15 @@ drafts on the shared headers). No leads left in its lane; slot left free.
    as in the original) takes the row 8 -> 2. Coordinator's suggestion: accept under the 10-30 named-copy rule (no
    added storage/code). Moot until the 2-line addi pair is solved, so not acted on.
 
+dB2 done 12-06 (73d0235f..2ebc48fc: BPD named unions and per-kind records, WeaponProperties.h, level-contents records
+11/13). Port hand-off adds: CDMesh vertices from CDMeshVertexRecord at load (no byte-keeping source form in
+CDMesh::Init); WeaponProperties +0x28 holds a record index before it holds a pointer. Relaunched as dB3.
+(i) Coordinator decision (reversible): where (f) doesn't keep the bytes (bsbifunc_dump, mpprompt), add a
+    `CVector3(const float (&)[3])` inline constructor to the shared CVector3.h ("inferred from <unit>", ruling 11) if
+    every CVector3.h user stays byte-exact; only if not, those units keep their own view.
+(j) objcreate_swap's tank records: `typedef MOH_enemy_Struct MOH_tank_Struct;` with a comment that the layout is
+    inferred from the shared health/weapons offsets (decision (h)).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
