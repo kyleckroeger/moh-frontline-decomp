@@ -23,3 +23,21 @@ stays in moh-frontline-pc.
 ## State
 
 - 2026-12-05: hA (item 1, shared headers) started; items 2-4 start as the matching agents finish.
+
+## Unattended run (2026-12-05, maintainer away ~12 h)
+
+Coordinator rules while the maintainer is away:
+- Up to 4 port agents at once (memory). Matching agents bA-bD and tF finish; each slot they free goes to the next
+  port item: rA (item 2, routes), dA (item 3, disc-file structs), uA (item 4, unowned data). Launch line:
+  > Read research/plans/port-first.md and follow it as agent NAME on item N.
+  Item agents follow the hA brief: measure first and write the ranked list in scratch/port1/NAME/notes.md, work
+  down it, land only image-identical changes under the lock with land.sh, record results in the item's
+  research/notes file in the same commit, stop after ~3 h or an hour without a landing.
+- An item agent that stops after landing something is relaunched fresh on the same item (it reads its
+  predecessor's notes.md). One that stops with nothing landed and no new lead is not relaunched; its slot goes to
+  the next item.
+- Agents killed by a usage limit are resumed (not relaunched) after the reset. A LANDLOCK held on a clean tree
+  whose commit exists is released by the coordinator.
+- Reversible choices: the coordinator decides. Policy questions are queued in "Questions" below for the maintainer.
+
+## Questions for the maintainer (unattended run)
