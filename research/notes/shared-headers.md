@@ -615,3 +615,29 @@ Still on their views (research/layout/header_moves/ISceneNode.tsv, 22 lost, 41 n
 - 25 no_compile: their own CVector3 view (CVector3.h through CMatrix.h), 2 their own sqrtf; 6 scene units name
   the data members (m_link8, m_prev, m_nextVisible, m_node, m_sceneNext; the header still has data04..data20,
   the list links are not resolved); thrown_obj/thrownbullet use ISceneNode in CScene.h before the include.
+
+### Derived padding and stripped labels (2026-12-05, hA, second pass)
+
+- try_header.py `_derived_pads`: a view of ISceneNode without data members is 4 bytes, so a class the file derives
+  from it pads from +4 with its first data member, a byte array (`unsigned char unknown0004[N]`); on the header the
+  base is 0x24 bytes, so that array shrinks by 0x20 (a name spelling offset 4 takes 0x24). Linked .text had
+  differed by exactly +0x20 in every field offset of those units.
+- move_header.py relabels: when a move fails with "Stripped object is not one compiler object: @N" (the header's
+  inline members add @N labels before the unit's own), the manifest's stripped @N labels are renamed from the control
+  compile (scratch/try/UNIT/control) to the moved compile, matching objects by section, size, relocations and
+  bytes (the archived hdr6 relabel.py, folded in), then weak_layout is retried.
+- Moved, all verified: ISceneNode 9 more (bsbifunc_collision, compartment_render, bsbifunc_attach, bsbifunc_death,
+  bsbifunc_obstacle, bsbifunc_playercoll, explosion_dtor, player_bullet, objcreate_german); then, on the units now on
+  ISceneNode.h, IMovingSceneNode 5 (bsbifunc_corpse, bsbifunc_mpweapons, explosion_dtor, propdat, static_obj_dtor),
+  CPlayerObject 3 (bsbifunc_attach, bsbifunc_mountedmg, bsbifunc_mpweapons) and IVolume 3 (capsule_dtor,
+  cdbobject_dtor, compartment_ctor).
+- Units with their own view (count_views, before this session -> now): ISceneNode 81 -> 54, IMovingSceneNode 20 -> 15,
+  CPlayerObject 61 -> 58, IVolume 63 -> 61.
+- Left (tables in research/layout/header_moves/): ISceneNode 13 lost (player_draw, mainloop_game, objcreate_destroy,
+  particlesystem_beginupdate, staticobjfactory: views with data members or mislabelled slots, fields still +0x20 or
+  other slots; pools in bsbifunc_explosion, particlesystem, skybox; AIFilter_queries .sdata2; bsbifunc_distance
+  dependencies; scene_cmppairs/scene_list_reserve file duplicates; scene_dtor trimmed data). IMovingSceneNode:
+  bsbifunc_hierfire/hiermap/level/translate call a different slot (their derived views' virtual lists differ from
+  the original table; needs renaming by slot). IVolume 44 lost: function set 14, allocated compiler output 7, linked
+  sections 6, data layout 5, dependencies 3, code bytes 6 (real codegen), pools 2. BSGO_Basic and CRenderBin: no
+  new moves (BSGO_Basic's 34 no_compile still need the typed results of GetScriptData/GetProximityData).

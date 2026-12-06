@@ -15,7 +15,6 @@
 // (AsStaticObject at +116), CPlayerObject derives from it (its destructor is
 // declared first and defined elsewhere), and the static-object, soldier, scene
 // and built-in record views are inferred.
-enum EClsnId {};
 class CCollision;
 class CDrawContext;
 class CMatrix;
@@ -23,77 +22,22 @@ class CVector3;
 class CBullet;
 class CLight;
 class CPlayerObject;
-struct CStaticFlagsView;
-struct AIDoodadView;
+struct CStaticObject;
+struct CAIDoodad;
 
-class ISceneNode {
-public:
-    enum EVolumeType {};
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual int GetLocalBoundingVolume(EVolumeType) const;
-    virtual int GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual int IsVisible(CDrawContext&) const;
-    virtual int IsDrawEnabled() const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId);
-    virtual int GetScriptObject() const;
-    virtual void TriggerScriptEvent(int, void*, bool);
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual void* AsMovingNode();
-    virtual const void* AsMovingNode() const;
-    virtual CStaticFlagsView* AsStaticObject();
-    virtual const void* AsStaticObject() const;
-    virtual void* AsHierObject();
-    virtual const void* AsHierObject() const;
-    virtual void* AsWorldObject();
-    virtual const void* AsWorldObject() const;
-    virtual void* AsAnimObject();
-    virtual const void* AsAnimObject() const;
-    virtual void* AsSoldierObject();
-    virtual const void* AsSoldierObject() const;
-    virtual CPlayerObject* AsPlayerObject();
-    virtual const void* AsPlayerObject() const;
-    virtual void* AsPlayerWeaponObject();
-    virtual const void* AsPlayerWeaponObject() const;
-    virtual void* AsAnimatedPlayerObject();
-    virtual const void* AsAnimatedPlayerObject() const;
-    virtual CLight* AsLight();
-    virtual const CLight* AsLight() const;
-    virtual CBullet* AsBullet();
-    virtual const CBullet* AsBullet() const;
-    virtual void* AsCollisionVolume();
-    virtual const void* AsCollisionVolume() const;
-    virtual AIDoodadView* GetAIDoodad();
-    virtual const void* GetAIDoodad() const;
-    virtual void SetAttachedLight(CLight*, CVector3);
-    virtual CLight* GetAttachedLight() const;
-};
+#include "game/ISceneNode.h"
+
 
 class CPlayerObject : public ISceneNode {
 public:
     virtual ~CPlayerObject();
     void SetCollisionId(EClsnId);
 
-    unsigned char unknown0004[1736];
+    unsigned char unknown0024[1704];
     EClsnId m_collisionId;
 };
 
-struct CStaticFlagsView {
+struct CStaticObject {
     unsigned char unknown000[480];
     unsigned char unknown1e0 : 7;
     unsigned char allowCollisionDamage : 1;

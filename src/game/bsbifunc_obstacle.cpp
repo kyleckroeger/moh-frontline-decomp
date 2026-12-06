@@ -22,7 +22,6 @@
 // derives from ISceneNode (its destructor declared and defined elsewhere);
 // the filter, AI object, script-object and built-in record views, the node
 // search and the argument helpers are inferred.
-enum EClsnId {};
 class CCollision;
 class CDrawContext;
 class CMatrix;
@@ -32,65 +31,10 @@ class CLight;
 class CPlayerObject;
 class CAIDoodad;
 class CStaticObject;
-struct BSObjectView;
+struct BSObject;
 
-class ISceneNode {
-public:
-    enum EVolumeType {};
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual int GetLocalBoundingVolume(EVolumeType) const;
-    virtual int GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual int IsVisible(CDrawContext&) const;
-    virtual int IsDrawEnabled() const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId);
-    virtual BSObjectView* GetScriptObject() const;
-    virtual void TriggerScriptEvent(int, void*, bool);
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual void* AsMovingNode();
-    virtual const void* AsMovingNode() const;
-    virtual CStaticObject* AsStaticObject();
-    virtual const void* AsStaticObject() const;
-    virtual void* AsHierObject();
-    virtual const void* AsHierObject() const;
-    virtual void* AsWorldObject();
-    virtual const void* AsWorldObject() const;
-    virtual void* AsAnimObject();
-    virtual const void* AsAnimObject() const;
-    virtual void* AsSoldierObject();
-    virtual const void* AsSoldierObject() const;
-    virtual CPlayerObject* AsPlayerObject();
-    virtual const void* AsPlayerObject() const;
-    virtual void* AsPlayerWeaponObject();
-    virtual const void* AsPlayerWeaponObject() const;
-    virtual void* AsAnimatedPlayerObject();
-    virtual const void* AsAnimatedPlayerObject() const;
-    virtual CLight* AsLight();
-    virtual const CLight* AsLight() const;
-    virtual CBullet* AsBullet();
-    virtual const CBullet* AsBullet() const;
-    virtual void* AsCollisionVolume();
-    virtual const void* AsCollisionVolume() const;
-    virtual CAIDoodad* GetAIDoodad();
-    virtual const void* GetAIDoodad() const;
-    virtual void SetAttachedLight(CLight*, CVector3);
-    virtual CLight* GetAttachedLight() const;
-};
+#include "game/ISceneNode.h"
+
 
 
 enum ECollisionTestDirection {};
@@ -136,7 +80,7 @@ public:
     virtual ~CSoldierObject();
     virtual CAIDoodad* GetAIDoodad();
 
-    unsigned char unknown0004[12508];
+    unsigned char unknown0024[12476];
     CAIDoodad m_doodad;
 };
 
@@ -144,7 +88,7 @@ struct TriggerObject_struct;
 
 class BSGO_Basic;
 
-struct BSObjectView {
+struct BSObject {
     unsigned char unknown00[8];
     TriggerObject_struct* trigger;
     BSGO_Basic* user;
@@ -190,7 +134,7 @@ inline int BSArgBool(int** stack, int index) {
 inline ISceneNode* FindMMGNode(TriggerObject_struct* trigger) {
     BSGO_Basic* user;
     ISceneNode* node;
-    BSObjectView* script;
+    BSObject* script;
     for (user = g_pBoxList; user; user = user->next) {
         node = user->GetSceneNode();
         if (node && node->AsStaticObject() && (script = node->GetScriptObject()) && script->trigger == trigger)
@@ -235,7 +179,7 @@ void BIFunc_AICollisionTest(int** stack, void* object) {
 }
 
 void BIFunc_AIFireMMGAtCurrentTarget(int** stack, void* object) {
-    BSObjectView* gun = *(BSObjectView**)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
+    BSObject* gun = *(BSObject**)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
     if (gun) {
         TriggerObject_struct* trigger;
         ISceneNode* self = (ISceneNode*)object;

@@ -61,6 +61,56 @@ def weak_layout(cfg, obj, weak):
         section['stripped_objects'] = sorted(set(section.get('stripped_objects', [])) | drop[name])
         changed = True
     return changed
+def label_sigs(path):
+    """Each @N object of a compiled object: (section, size, relocations with labels normalised, bytes)."""
+    obj = Elf32(path.read_bytes()); syms = list(obj.symbols())
+    def at(sec, addr):
+        for s in syms:
+            if s['section'] == sec and s['type'] in (1, 2) and s['address'] <= addr < s['address'] + max(s['size'], 1):
+                return f"{s['name']}+{addr - s['address']:#x}"
+        return f"{obj.sections[sec]['name']}+{addr:#x}"
+    out = {}
+    for s in syms:
+        if not (s['name'].startswith('@') and s['section'] and s['section'] < 0xff00):
+            continue
+        rel = []
+        for rs in obj.sections:
+            if rs['type'] != 4 or rs['info'] != s['section']:
+                continue
+            data = obj.contents(rs)
+            for o in range(0, rs['size'], 12):
+                loc, info, add = struct.unpack_from('>IIi', data, o)
+                if s['address'] <= loc < s['address'] + s['size']:
+                    t = syms[info >> 8]
+                    name = t['name'] if t['name'] and t['type'] != 3 else None
+                    tgt = f"{name}+{add:#x}" if name else at(t['section'], t['address'] + add)
+                    rel.append(f"{loc - s['address']:#x}:{info & 255}:{re.sub(r'@[0-9]+', '@', tgt)}")
+        sec = obj.sections[s['section']]
+        data = obj.contents(sec) if sec['type'] != 8 else b''
+        out[s['name']] = (sec['name'], s['size'], tuple(rel), data[s['address']:s['address'] + s['size']].hex())
+    return out
+
+def relabel(cfg, control, moved):
+    """Rename the manifest's stripped @N labels from the control compile to the moved compile's
+    (matched by section, size, relocations and bytes, in order among equals). Returns True on change."""
+    a, b = label_sigs(control), label_sigs(moved)
+    key = lambda n: int(n[1:])
+    mapping = {}
+    for section in cfg['sections']:
+        for l in section.get('stripped_objects', []):
+            if not l.startswith('@') or l not in a:
+                continue
+            same = [n for n in sorted(a, key=key) if a[n] == a[l]]
+            allb = [n for n in sorted(b, key=key) if b[n] == a[l]]
+            if len(same) != len(allb):
+                return False
+            mapping[l] = allb[same.index(l)]
+    if all(k == v for k, v in mapping.items()):
+        return False
+    for section in cfg['sections']:
+        if 'stripped_objects' in section:
+            section['stripped_objects'] = [mapping.get(x, x) for x in section['stripped_objects']]
+    return True
 for u in sys.argv[2:]:
     cfgp = ROOT / f'config/GMFE69/{u}.json'; cfg = json.loads(cfgp.read_text())
     src = ROOT / cfg['source']; moved = ROOT / f'scratch/try/{u}/src/{src.name}'
@@ -92,6 +142,17 @@ for u in sys.argv[2:]:
         if weak_layout(cfg, Elf32((ROOT / f'scratch/one/{u}/compiled.o').read_bytes()), set(cfg['weak_duplicates'])):
             cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
             res = one(u)
+    control = ROOT / f'scratch/try/{u}/control/compiled.o'
+    if 'VERIFIED' not in res and 'not one compiler object' in res and control.exists():
+        # the header's inline members add @N labels before the unit's own: rename the stripped ones
+        if relabel(cfg, control, ROOT / f'scratch/one/{u}/compiled.o'):
+            cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
+            res = one(u)
+            if 'VERIFIED' not in res and cfg.get('weak_duplicates') and any(
+                    k in res for k in ('data layout differs', 'sections differ', 'source bytes differ', 'Trimmed data')):
+                if weak_layout(cfg, Elf32((ROOT / f'scratch/one/{u}/compiled.o').read_bytes()), set(cfg['weak_duplicates'])):
+                    cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
+                    res = one(u)
     if 'VERIFIED' in res:
         print('MOVED', u)
         subprocess.run(['git', 'add', str(src), str(cfgp)], cwd=ROOT)

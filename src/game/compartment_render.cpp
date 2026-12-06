@@ -82,31 +82,13 @@ class CCollision;
 
 // The scene-node interface, flattened in the order of __vt__10ISceneNode up
 // to GetPosition.
-class ISceneNode {
-public:
-    enum EVolumeType {};
+#include "game/ISceneNode.h"
 
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual const void* GetLocalBoundingVolume(EVolumeType) const;
-    virtual const void* GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-};
 
 /* Inferred: the light object, colour and radius of a light. */
 class CLight : public ISceneNode {
 public:
-    unsigned char unknown04[40];
+    unsigned char unknown24[8];
     GXLightObj m_lightObj;
     unsigned char unknown6c[68];
     float m_color[4];

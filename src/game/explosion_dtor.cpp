@@ -26,58 +26,8 @@ class CSoldierObject;
 class IMovingSceneNode;
 class CBullet;
 
-class ISceneNode {
-public:
-    enum EVolumeType {};
-    virtual void unknown008();
-    virtual void unknown012();
-    virtual void unknown016();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual void unknown028();
-    virtual void unknown032();
-    virtual void unknown036();
-    virtual void unknown040();
-    virtual void unknown044();
-    virtual void unknown048();
-    virtual void unknown052();
-    virtual void unknown056();
-    virtual void unknown060();
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void unknown076();
-    virtual void unknown080();
-    virtual void unknown084();
-    virtual void unknown088();
-    virtual void unknown092();
-    virtual BSObject* GetScriptObject() const;
-    virtual void unknown100();
-    virtual void unknown104();
-    virtual IMovingSceneNode* AsMovingNode();
-    virtual void unknown112();
-    virtual void unknown116();
-    virtual void unknown120();
-    virtual void* AsHierObject();
-    virtual void unknown128();
-    virtual void unknown132();
-    virtual void unknown136();
-    virtual void unknown140();
-    virtual void unknown144();
-    virtual CSoldierObject* AsSoldierObject();
-    virtual void unknown152();
-    virtual CPlayerObject* AsPlayerObject();
-    virtual void unknown160();
-    virtual void unknown164();
-    virtual void unknown168();
-    virtual void unknown172();
-    virtual void unknown176();
-    virtual void unknown180();
-    virtual void unknown184();
-    virtual CBullet* AsBullet();
-    virtual void unknown192();
-    virtual void* AsCollisionVolume();
-};
+#include "game/ISceneNode.h"
+
 class CAIFilterObject;
 class CWorldObject;
 class CExplosion;
@@ -152,7 +102,7 @@ public:
     /* inferred accessor for the flag bit */
     unsigned char IsNoExplosionPush() const { return m_noExplosionPush; }
 
-    unsigned char unknown004[914];
+    unsigned char unknown024[882];
     unsigned char unknown396 : 6;
     unsigned char m_noExplosionPush : 1;
     unsigned char unknown396b : 1;
@@ -168,65 +118,8 @@ public:
     bool m_noExplosionPush;
 };
 
-class IMovingSceneNode {
-public:
-    virtual void unknown008();
-    virtual void unknown012();
-    virtual void unknown016();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual void unknown028();
-    virtual void unknown032();
-    virtual void unknown036();
-    virtual void unknown040();
-    virtual void unknown044();
-    virtual void unknown048();
-    virtual void unknown052();
-    virtual void unknown056();
-    virtual void unknown060();
-    virtual void unknown064();
-    virtual void unknown068();
-    virtual void unknown072();
-    virtual void unknown076();
-    virtual void unknown080();
-    virtual void unknown084();
-    virtual void unknown088();
-    virtual void unknown092();
-    virtual void unknown096();
-    virtual void unknown100();
-    virtual void unknown104();
-    virtual void unknown108();
-    virtual void unknown112();
-    virtual void unknown116();
-    virtual void unknown120();
-    virtual void unknown124();
-    virtual void unknown128();
-    virtual void unknown132();
-    virtual void unknown136();
-    virtual void unknown140();
-    virtual void unknown144();
-    virtual void unknown148();
-    virtual void unknown152();
-    virtual void unknown156();
-    virtual void unknown160();
-    virtual void unknown164();
-    virtual void unknown168();
-    virtual void unknown172();
-    virtual void unknown176();
-    virtual void unknown180();
-    virtual void unknown184();
-    virtual void unknown188();
-    virtual void unknown192();
-    virtual void unknown196();
-    virtual void unknown200();
-    virtual void unknown204();
-    virtual void unknown208();
-    virtual void unknown212();
-    virtual void unknown216();
-    virtual void unknown220();
-    virtual void unknown224();
-    virtual void ApplyForceTo(CVector3, float);
-};
+#include "game/IMovingSceneNode.h"
+
 
 class CThrownBullet {
 public:

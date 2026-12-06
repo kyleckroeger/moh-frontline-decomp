@@ -34,14 +34,8 @@ struct CAIDoodad;
 
 
 
-class IMovingSceneNode : public ISceneNode {
-public:
-    virtual ~IMovingSceneNode();
-    virtual void Reset();
-    virtual void Halt();
-    virtual void ApplyForceTo(CVector3, float);
-    virtual void SetTMLocalToWorld(const CMatrix&);
-};
+#include "game/IMovingSceneNode.h"
+
 
 class BSObject;
 class BPDLightVolume;

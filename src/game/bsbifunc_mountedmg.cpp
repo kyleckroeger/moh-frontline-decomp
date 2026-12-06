@@ -26,10 +26,8 @@ class CStaticObject;
 
 
 
-class CPlayerObject {
-public:
-    void SetUsingMountedMachineGun(bool, CStaticObject*);
-};
+#include "game/CPlayerObject.h"
+
 
 struct TriggerObject_struct;
 

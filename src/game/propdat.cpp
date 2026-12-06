@@ -116,13 +116,8 @@ class CLight;
 
 #include "game/ISceneNode.h"
 
-class IMovingSceneNode : public ISceneNode {
-public:
-    virtual void Reset();
-    virtual void Halt();
-    virtual void ApplyForceTo(CVector3, float);
-    virtual void SetTMLocalToWorld(const CMatrix&);
-};
+#include "game/IMovingSceneNode.h"
+
 
 // Only the size (328 bytes, from the g_scene symbol) and this method are established.
 #include "game/CScene.h"

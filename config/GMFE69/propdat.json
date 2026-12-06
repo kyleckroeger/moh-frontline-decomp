@@ -372,7 +372,8 @@
     "g_bInMultiplayerMode": "0x8034eca5",
     "g_scene": "0x8019484c",
     "rand": "0x8013fc54",
-    "s_ClassInit__7CMatrix": "0x8034eab0"
+    "s_ClassInit__7CMatrix": "0x8034eab0",
+    "SetTMLocalToWorld__16IMovingSceneNodeFRC7CMatrix": "0x8001ae54"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -387,6 +388,7 @@
   "original_file": "propdat.cpp",
   "original_file_index": 1602,
   "weak_duplicates": [
-    "GetPosition__10ISceneNodeCFR8CVector3"
+    "GetPosition__10ISceneNodeCFR8CVector3",
+    "SetTMLocalToWorld__16IMovingSceneNodeFRC7CMatrix"
   ]
 }

@@ -132,7 +132,11 @@
     "g_pBuiltInFunctions": "0x8034e778",
     "g_scene": "0x8019484c",
     "s_ClassInit__7CMatrix": "0x8034eab0",
-    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8"
+    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8",
+    "AsAnimObject__10ISceneNodeFv": "0x8001afc0",
+    "AsPlayerObject__10ISceneNodeFv": "0x8001afe0",
+    "AsStaticObject__10ISceneNodeFv": "0x8001af90",
+    "GetCollisionId__10ISceneNodeCFv": "0x8001af6c"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -178,6 +182,10 @@
     }
   ],
   "weak_duplicates": [
+    "AsAnimObject__10ISceneNodeFv",
+    "AsPlayerObject__10ISceneNodeFv",
+    "AsStaticObject__10ISceneNodeFv",
+    "GetCollisionId__10ISceneNodeCFv",
     "GetSceneNode__10BSGO_BasicFv"
   ]
 }

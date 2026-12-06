@@ -46,14 +46,8 @@ struct BSObject;
 
 
 
-class IMovingSceneNode : public ISceneNode {
-public:
-    virtual ~IMovingSceneNode();
-    virtual void Reset();
-    virtual void Halt();
-    virtual void ApplyForceTo(CVector3, float);
-    virtual void SetTMLocalToWorld(const CMatrix&);
-};
+#include "game/IMovingSceneNode.h"
+
 
 union BSValueView {
     int i;
@@ -118,11 +112,8 @@ public:
 extern BSGO_Basic* g_pBoxList;
 extern BSGO_Basic* g_pTankList;
 
-class CPlayerObject {
-public:
-    static int GetWeaponInfoByCRC(int, int*, int*);
-    bool AddAmmoOrWeapon(int, int, void*);
-};
+#include "game/CPlayerObject.h"
+
 
 int* CreateObject(TriggerObject_struct*, int, void*);
 

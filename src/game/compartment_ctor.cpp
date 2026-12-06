@@ -41,10 +41,8 @@ struct CVector3View {
     double pair[2];
 };
 
-class IVolume {
-public:
-    virtual ~IVolume();
-};
+#include "game/IVolume.h"
+
 
 class CCDBObject : public IVolume {
 public:

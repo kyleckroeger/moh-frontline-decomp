@@ -140,7 +140,10 @@
     "s_ClassInit__7CMatrix": "0x8034eab0",
     "__RTTI__10BSGO_Basic": "0x8034da28",
     "__RTTI__11BSGO_Player": "0x8034da30",
-    "__vt__11BSGO_Player": "0x801832cc"
+    "__vt__11BSGO_Player": "0x801832cc",
+    "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00",
+    "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
+    "SetCollisionId__10ISceneNodeF7EClsnId": "0x8001af74"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -262,5 +265,10 @@
   "stripped_sections": [
     ".data",
     ".sdata"
+  ],
+  "weak_duplicates": [
+    "GetPosition__10ISceneNodeCFR8CVector3",
+    "GetScriptObject__10ISceneNodeCFv",
+    "SetCollisionId__10ISceneNodeF7EClsnId"
   ]
 }

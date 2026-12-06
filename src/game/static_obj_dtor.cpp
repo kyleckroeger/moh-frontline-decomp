@@ -31,11 +31,8 @@
 #include "game/ISceneNode.h"
 
 
-class IMovingSceneNode : public ISceneNode {
-public:
-    IMovingSceneNode() {}
-    virtual ~IMovingSceneNode() {}
-};
+#include "game/IMovingSceneNode.h"
+
 
 class CAISplinePathTraversal {
 public:
