@@ -1,9 +1,11 @@
-// Animation states: each object carries four 104-byte state slots. This unit
-// covers the slot accessors at the start of the file and AnimStProcess, which
-// runs each active slot's delay, weight and callbacks, stops finished states
-// and compacts the slots. The slot, owner and
+// animst.cpp, the whole file (0x80066f9c..0x80068188). Animation states: each
+// object carries four 104-byte state slots. The file starts with the slot
+// accessors and AnimStProcess, which runs each active slot's delay, weight and
+// callbacks, stops finished states and compacts the slots. The slot, owner and
 // callback-table views are inferred from offsets; their names are not
-// original.
+// original. The unit defines the file's statics: the state animation list
+// buffer (.bss, 0xbbc bytes), the finish callback and the callback table
+// (.sbss, in that order).
 /* inferred: an animation weight block (its current weight first) */
 struct AnimWgtInfo_t {
     float weight;
@@ -35,17 +37,23 @@ struct AnimStCallbackTableView {
     AnimStCallbackEntryView* entries;
 };
 
-extern AnimStCallbackTableView* _AnimSt_CallbackTable;
 
 struct AnimObjHdr_t {
     unsigned short field00;
     unsigned short id;
 };
 
-struct AnimChannel_t;
+struct AnimChannel_t {
+    unsigned char field00[14];
+    unsigned short state;
+    unsigned char field10[120];
+};
 
+/* inferred: the list's value read at +8 */
 struct AnimFileStateAnimList_t {
-    unsigned char field00[0xbbc];
+    unsigned char field00[8];
+    unsigned short value08;
+    unsigned char field0A[0xbbc - 10];
 };
 
 class CAnimDatabase {
@@ -57,12 +65,13 @@ public:
 };
 
 extern CAnimDatabase g_AnimDB;
-extern AnimFileStateAnimList_t _AnimSt_pStatAnimList; // file-local in the original
+static AnimFileStateAnimList_t _AnimSt_pStatAnimList;
 
 typedef int (*AnimStateSelFunc)(AnimFileStateAnimList_t*, unsigned short, AnimObjHdr_t*, AnimChannel_t*, void*, unsigned long, void*, float);
 typedef void (*AnimStFinishFunc)(unsigned short, void*);
 
-extern AnimStFinishFunc _AnimSt_FinishCb; // file-local in the original
+static AnimStFinishFunc _AnimSt_FinishCb;
+static AnimStCallbackTableView* _AnimSt_CallbackTable;
 
 extern "C" void AnimWgtProcess(AnimWgtInfo_t*, float);
 extern "C" unsigned short AnimChanGetNumActiveByState(AnimObjHdr_t*, AnimChannel_t*, unsigned short);
@@ -208,4 +217,193 @@ extern "C" void AnimStProcess(AnimStateOwnerView* owner, AnimObjHdr_t* object, A
         _AnimStProcessSlot(owner, i, slot, object, channel, user, frames);
     }
     _AnimStCompactSlots(owner);
+}
+
+// 0x800676d8: starting states, the init/shutdown entry points and the
+// free-slot search.
+int _AnimTranQuickScan(AnimObjHdr_t*, unsigned short, unsigned short, unsigned short, unsigned short);
+
+
+struct AnimStInfo_t : AnimStateOwnerView {
+};
+
+
+
+typedef AnimStFinishFunc AnimStFinishCallback;
+typedef AnimStCallbackTableView* AnimStCallbackTable;
+
+
+static unsigned short _AnimStGetFreeSlotIndex(AnimStInfo_t*, AnimObjHdr_t*, AnimChannel_t*, void*, unsigned short);
+int _AnimTranDoTransition(AnimStInfo_t*, AnimObjHdr_t*, AnimChannel_t*, unsigned short, unsigned short, unsigned long, void*);
+extern "C" void AnimWgtSetLinear(AnimWgtInfo_t*, float, float, unsigned int);
+extern "C" void AnimWgtSet(AnimWgtInfo_t*, float, float, int, void*);
+extern "C" unsigned short AnimChanGetStateChannelByIndex(AnimObjHdr_t*, AnimChannel_t*, unsigned short, int);
+extern "C" void* memset(void*, int, unsigned long);
+
+/* inferred: a state id no slot uses, counting down from 0xFFFE */
+inline unsigned short _AnimStGetUnusedStateID(AnimStateOwnerView* owner) {
+    unsigned int id = 0xFFFE;
+    bool unique;
+    do {
+        unique = true;
+        AnimStateSlotView* slot = owner->slots;
+        for (int j = 0; j < 4; j++, slot++) {
+            if (slot->state == (unsigned short)id) { unique = false; id--; break; }
+        }
+    } while (!unique);
+    return id;
+}
+
+extern "C" int AnimStStartState(AnimStInfo_t* owner, AnimObjHdr_t* object, AnimChannel_t* channel, unsigned short state, void* user, unsigned long extra, float blend) {
+    unsigned short current = AnimStGetCurrentState(owner);
+    for (int i = 0; i < 4; i++) {
+        if (owner->slots[i].status == 3) {
+            AnimStateSlotView* slot = &owner->slots[i];
+            slot->status = 2;
+            if (slot->delay != 0.0f && i > 0) {
+                int p = i - 1;
+                if (owner->slots[p].state == 0xFFFF) {
+                    owner->slots[p].state = _AnimStGetUnusedStateID(owner);
+                    AnimWgtSetLinear(&owner->slots[p].weight, -1.0f, 0.0f, 10);
+                    while (AnimChanGetNumActiveByState(object, channel, 0xFFFF)) {
+                        unsigned short index = AnimChanGetStateChannelByIndex(object, channel, 0xFFFF, 0);
+                        channel[index].state = owner->slots[p].state;
+                    }
+                }
+            }
+            break;
+        }
+    }
+    for (int k = 0; k < 4; k++) {
+        if (owner->slots[k].state == 0xFFFF)
+            owner->slots[k].delay = 1.0f;
+    }
+    unsigned short blank = _AnimStGetFreeSlotIndex(owner, object, channel, user, 0xFFFF);
+    for (int j = 0; j < 4; j++) {
+        AnimStateSlotView* slot = &owner->slots[j];
+        if (slot->status != 0 && slot->state == state) {
+            slot->state = _AnimStGetUnusedStateID(owner);
+            slot->flags &= ~1;
+            while (AnimChanGetNumActiveByState(object, channel, state)) {
+                unsigned short index = AnimChanGetStateChannelByIndex(object, channel, state, 0);
+                channel[index].state = slot->state;
+            }
+        }
+    }
+    memset(&owner->slots[blank].state, 0, sizeof(AnimStateSlotView));
+    owner->slots[blank].state = 0xFFFF;
+    owner->slots[blank].status = 1;
+    owner->slots[blank].delay = 0.0f;
+    AnimWgtSet(&owner->slots[blank].weight, 0.0f, 0.0f, 0, 0);
+    unsigned short index = _AnimStGetFreeSlotIndex(owner, object, channel, user, state);
+    memset(&owner->slots[index].state, 0, sizeof(AnimStateSlotView));
+    owner->slots[index].state = state;
+    owner->slots[index].status = 3;
+    owner->slots[index].delay = 0.0f;
+    AnimWgtSetLinear(&owner->slots[index].weight, 0.0f, blend, 10);
+    _AnimStCallStateCallback(state, object, channel, user, 0, (void*)extra, 1.0f);
+    _AnimTranDoTransition(owner, object, channel, state, current, 2, user);
+    return 0;
+}
+
+extern "C" int AnimStTransPreCheck(AnimStateOwnerView* owner, AnimObjHdr_t* object, unsigned short target) {
+    unsigned short current = AnimStGetCurrentState(owner);
+    if (current == 0xFFFF || current == target)
+        return -1;
+    g_AnimDB.GetStateAnimList(object->id, current, &_AnimSt_pStatAnimList);
+    unsigned short currentCount = _AnimSt_pStatAnimList.value08;
+    g_AnimDB.GetStateAnimList(object->id, target, &_AnimSt_pStatAnimList);
+    return _AnimTranQuickScan(object, target, _AnimSt_pStatAnimList.value08, current, currentCount);
+}
+
+extern "C" void AnimStInitStructure(AnimStateOwnerView* owner) {
+    owner->slots[0].state = 0;
+    owner->slots[0].status = 0;
+    owner->slots[1].state = 0;
+    owner->slots[1].status = 0;
+    owner->slots[2].state = 0;
+    owner->slots[2].status = 0;
+    owner->slots[3].state = 0;
+    owner->slots[3].status = 0;
+}
+
+extern "C" void AnimStRegisterFinishCallback(AnimStFinishCallback callback) {
+    _AnimSt_FinishCb = callback;
+}
+
+extern "C" void AnimStSetCallbackTable(AnimStCallbackTable table) {
+    _AnimSt_CallbackTable = table;
+}
+
+extern "C" int AnimStShutdown() {
+    if (_AnimSt_CallbackTable)
+        _AnimSt_CallbackTable = 0;
+    return 0;
+}
+
+extern "C" int AnimStInit() {
+    return 0;
+}
+
+
+
+/* inferred: ends the state in a slot and compacts the slots (the compaction
+   is AnimStProcess's, through the owner base) */
+inline void _AnimStKillSlot(AnimStInfo_t* owner, int slot, AnimObjHdr_t* object, AnimChannel_t* channel, void* user) {
+    _AnimStCallStateCallback(owner->slots[slot].state, object, channel, user, 3, 0, 1.0f);
+    AnimChanStopByStateIndex(object, channel, owner->slots[slot].state);
+    owner->slots[slot].status = 0;
+    _AnimStCompactSlots(owner);
+}
+
+static unsigned short _AnimStGetFreeSlotIndex(AnimStInfo_t* owner, AnimObjHdr_t* object, AnimChannel_t* channel, void* user, unsigned short) {
+    int result = -1;
+    bool killed = false;
+    int i;
+
+    _AnimStCompactSlots(owner);
+    i = 0;
+    if (!owner->slots[0].status) {
+        result = 0;
+    } else {
+        i = 1;
+        if (!owner->slots[1].status) {
+            result = 1;
+        } else {
+            i = 2;
+            if (!owner->slots[2].status) {
+                result = 2;
+            } else {
+                i = 3;
+                if (!owner->slots[3].status)
+                    result = 3;
+                else
+                    i = 4;
+            }
+        }
+    }
+    if (i == 4) {
+        for (i = 0; i < 4; i++) {
+            if (owner->slots[i].delay != 0.0f) {
+                _AnimStKillSlot(owner, i, object, channel, user);
+                killed = true;
+                break;
+            }
+        }
+        if (killed == true) {
+            if (!owner->slots[0].status)
+                result = 0;
+            else if (!owner->slots[1].status)
+                result = 1;
+            else if (!owner->slots[2].status)
+                result = 2;
+            else if (!owner->slots[3].status)
+                result = 3;
+        }
+    }
+    if (result == -1) {
+        _AnimStKillSlot(owner, 0, object, channel, user);
+        result = 3;
+    }
+    return result;
 }

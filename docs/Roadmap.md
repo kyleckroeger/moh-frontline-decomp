@@ -12,8 +12,8 @@ in `AGENTS.md` win.
 
 <!-- sync_docs:status -->
 - Verified snapshot: **1,353,248 / 1,414,572** executable bytes
-  (**95.66%**), 4,966 functions in 991 units: **1,116,488** bytes of
-  `reconstructed_game` (814 units, `docs/Game.md`) and **236,760** bytes of
+  (**95.66%**), 4,966 functions in 990 units: **1,116,488** bytes of
+  `reconstructed_game` (813 units, `docs/Game.md`) and **236,760** bytes of
   `restored_library` (177 units: Dolphin SDK, MSL, MW runtime, EA audio
   libraries; `docs/Dolphin.md`). Priorities and what is left
   are in `docs/Remaining.md`.

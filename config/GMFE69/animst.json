@@ -40,29 +40,47 @@
     {
       "name": ".text",
       "address": "0x80066f9c",
-      "size": 1852,
+      "size": 4628,
       "type": 1
     },
     {
       "name": "extab",
       "address": "0x8000b520",
-      "size": 8,
+      "size": 32,
       "type": 1
     },
     {
       "name": "extabindex",
       "address": "0x800126b0",
-      "size": 12,
+      "size": 48,
       "type": 1
+    },
+    {
+      "name": ".bss",
+      "address": "0x801d3e38",
+      "size": 3004,
+      "type": 8
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034e968",
+      "size": 8,
+      "type": 8
     },
     {
       "name": ".sdata2",
       "address": "0x8034fcf0",
-      "size": 8,
+      "size": 16,
       "type": 1
     }
   ],
   "functions": [
+    {
+      "name": "_AnimStGetFreeSlotIndex__FP12AnimStInfo_tP12AnimObjHdr_tP13AnimChannel_tPvUs",
+      "address": "0x80067ca4",
+      "size": 1292,
+      "binding": 0
+    },
     {
       "name": "AnimStSetStateDelay",
       "address": "0x80066f9c",
@@ -104,33 +122,71 @@
       "address": "0x800672c4",
       "size": 1044,
       "binding": 1
+    },
+    {
+      "name": "AnimStStartState",
+      "address": "0x800676d8",
+      "size": 1156,
+      "binding": 1
+    },
+    {
+      "name": "AnimStTransPreCheck",
+      "address": "0x80067b5c",
+      "size": 236,
+      "binding": 1
+    },
+    {
+      "name": "AnimStInitStructure",
+      "address": "0x80067c48",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "AnimStRegisterFinishCallback",
+      "address": "0x80067c70",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AnimStSetCallbackTable",
+      "address": "0x80067c78",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AnimStShutdown",
+      "address": "0x80067c80",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "AnimStInit",
+      "address": "0x80067c9c",
+      "size": 8,
+      "binding": 1
     }
   ],
   "externals": {
     "AnimChanGetNumActiveByState": "0x800616c0",
+    "AnimChanGetStateChannelByIndex": "0x80061608",
     "AnimChanStopByStateIndex": "0x800618a8",
     "AnimWgtProcess": "0x80068eec",
+    "AnimWgtSet": "0x80068f9c",
+    "AnimWgtSetLinear": "0x80068e0c",
     "GetStateAnimList__13CAnimDatabaseFUlUlP23AnimFileStateAnimList_t": "0x80061d98",
     "GetStateCallbackID__13CAnimDatabaseFUlUs": "0x80061f04",
-    "_AnimSt_CallbackTable": "0x8034e96c",
-    "_AnimSt_FinishCb": "0x8034e968",
-    "_AnimSt_pStatAnimList": "0x801d3e38",
+    "_AnimTranDoTransition__FP12AnimStInfo_tP12AnimObjHdr_tP13AnimChannel_tUsUsUlPv": "0x8006862c",
+    "_AnimTranQuickScan__FP12AnimObjHdr_tUsUsUsUs": "0x800681b0",
     "g_AnimDB": "0x801d4a84",
-    "memcpy": "0x800094f8"
+    "memcpy": "0x800094f8",
+    "memset": "0x80009410"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [
-    "_AnimSt_CallbackTable",
-    "_AnimSt_FinishCb",
-    "_AnimSt_pStatAnimList"
-  ],
+  "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [
-    "_AnimSt_CallbackTable",
-    "_AnimSt_FinishCb"
-  ],
+  "sda_externals": [],
   "original_file": "animst.cpp",
   "original_file_index": 3104
 }

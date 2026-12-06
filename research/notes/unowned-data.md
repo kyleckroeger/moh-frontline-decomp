@@ -67,15 +67,21 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   staticobjfactory's .sbss now starts 8-aligned too, so the input-alignment tests use
   objcreate_german. unowned_data.py before -> after: .sbss 575 -> 491 B (190 -> 166 symbols).
 
+- 2026-12-06 uA2 merge 1: animst.cpp whole (animst + animst_transprecheck -> `animst`, 4,628 B of
+  code unchanged): the unit defines the file statics `_AnimSt_pStatAnimList` (.bss 3,004 B),
+  `_AnimSt_FinishCb`, `_AnimSt_CallbackTable` (.sbss) and owns its 16 B of .sdata2 (no pool);
+  research/data/bss/animst.cpp removed. The fragment's `extern "C" inline` copy of
+  AnimStGetCurrentState became unnecessary (the real definition precedes its users and -inline auto
+  inlines it, as the original did).
+
 ## What is left (after batch 4) and why
 - Data-only original files have no unit (no unit without .text exists yet; question queued):
   gcscratchpad.cpp (g_scratch_pad 16 KB, SPR_BEGIN/SPR_END), AX's DSPCode.c (axDspSlave 6.6 KB),
   the input tables (masterEventTable, g_config_keymap 3.3 KB; grouped before UISActionProcess.c
   but not referenced by it).
 - File statics shared by several fragment units (local in the original, so a fragment can't define
-  them global and still be placed: port_unit anchors a local only by its file's locals): animst
-  (_AnimSt_pStatAnimList 3 KB), anim_callback, matrix (_Mat_Data), compartment (36.5 KB .bss),
-  staticmesh, dmesh, UserInterface. These come with whole-file merges.
+  them global and still be placed: port_unit anchors a local only by its file's locals): anim_callback, matrix (_Mat_Data), compartment (36.5 KB .bss),
+  staticmesh, dmesh, UserInterface. These come with whole-file merges (animst merged 12-06).
 - Owner not settled by the evidence: vgPadStatus/gPadStatus (pad.cpp or ipad.cpp), memclass,
   sndfb/sndfxnummodules/filehead (the smixc.c / smix_restorefx2 / sfxrevc.c file map is
   inconsistent), vbltmrsub/tmrsub, gFileSysOpts.
