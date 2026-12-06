@@ -11,7 +11,7 @@
 //
 // Inferred, not in any mangled name: the data members (anim_obj.cpp's names, one name where it has a
 // union of two; offsets as anim_obj.cpp and the matched views agree), the row accessors (anim_obj.cpp's
-// inline helpers), the result types. The skinned animation at +0x30 is a CAnimSkinned (no shared header
+// inline helpers), the result types (the attach defaults' as CSoldierObject's overrides have them). The skinned animation at +0x30 is a CAnimSkinned (no shared header
 // yet: kept as its byte range up to the bone matrices at +0xf40). 0x30e0 bytes: Soldier_object_ctor's
 // CAnimObject view and the members CSoldierObject (+0x30e0) and CPlayerWeaponObject place after it.
 #ifndef GAME_CANIMOBJECT_H
@@ -24,6 +24,7 @@
 
 struct BSObject;
 class CStaticObject;
+class CStaticMesh;
 class CAnimatedVolume;
 class CObjLocationCollisionData;
 class CObjLocationCollisionMap;
@@ -91,9 +92,9 @@ public:
     virtual void UpdateAnimation(float);
     virtual void SetScript(BSObject* script) { m_script = script; }
     virtual void UpdateLocalBoundingVolume(EVolumeType, const CVector3&, const CVector3&) {}
-    virtual int AttachObject(CStaticObject*, char*, int) { return 0; }
-    virtual int DetachObject(char*) { return 0; }
-    virtual int GetAttachPointMatrix(char*, CMatrix*) { return 0; }
+    virtual bool AttachObject(CStaticObject*, char*, int) { return 0; }
+    virtual CStaticMesh* DetachObject(char*) { return 0; }
+    virtual bool GetAttachPointMatrix(char*, CMatrix*) { return 0; }
     virtual void AttachFloatingBone() {}
     virtual void DetachFloatingBone() {}
 

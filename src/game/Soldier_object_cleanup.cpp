@@ -207,27 +207,8 @@ public:
     unsigned short* m_rootFlag;
 };
 
-class CJawController {
-public:
-    void Update(int);
+#include "game/CJawController.h"
 
-    float m_value00;
-    float m_value04;
-    float m_value08;
-    float m_value0c;
-    float m_value10;
-    int m_value14;
-    int m_value18;
-    float m_value1c;
-    float m_value20;
-    int m_value24;
-    int m_value28;
-    float m_value2c;
-    float m_value30;
-    float m_value34;
-    int m_value38;
-    int m_value3c;
-};
 
 // Soldier_object.cpp's first .sdata item (a file static only this part reads; on).
 static bool g_bConstraint = true;

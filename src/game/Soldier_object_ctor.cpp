@@ -52,12 +52,8 @@ public:
     unsigned char unknown00[112];
 };
 
-class CJawController {
-public:
-    CJawController();
+#include "game/CJawController.h"
 
-    unsigned char unknown00[4];
-};
 
 class CSoldierObject : public CAnimObject {
 public:

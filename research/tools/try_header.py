@@ -55,14 +55,15 @@ PROVIDES = {
     # CWeapon.h has the weapon enums (EWeaponTypes guarded, shared with CPlayerObject.h)
     "CWeapon": {"enums": ["EWeaponTypes", "EWeaponShootType"]},
     # CSoldierObject.h has its base (CAnimObject.h) and the mood enum
-    "CSoldierObject": {"types": ["CAnimObject"], "enums": ["EMoodType"]},
+    "CSoldierObject": {"types": ["CAnimObject", "CJawController"], "enums": ["EMoodType", "EJawType"]},
+    "CJawController": {"enums": ["EJawType"]},
     "CScreen": {"types": ["CColor", "CRect", "GXRenderModeObj", "_GXRenderModeObj", "CScreenFieldMode",
                           "CVector3XYZW", "CVector3Data", "CVector3Pair"],
                 "enums": ["EScreenWidth", "EFrameFormat", "EDepthFormat"]},
 }
 
 
-EARLY_INCLUDE = {"CAnimObject": True, "CSoldierObject": True, "CWeapon": True, "CStaticObject": True, "CScreen": True, "CPlayerObject": True, "CAIFilterObject": True, "CFont": True, "CSprite": True}
+EARLY_INCLUDE = {"CJawController": True, "CAnimObject": True, "CSoldierObject": True, "CWeapon": True, "CStaticObject": True, "CScreen": True, "CPlayerObject": True, "CAIFilterObject": True, "CFont": True, "CSprite": True}
 
 
 # Spellings of the class's fields that only some views have, rewritten to the header's.
@@ -746,6 +747,7 @@ CWEAPON_PTRS = {0x280: "WeaponProperties_struct", 0x2cc: "void", 0x2d4: "ISceneN
 def _cweapon_view(out, view, path=None):
     lint = None
     if path:
+        out = _vector_parts(out, view, "CWeapon", path)
         for v in (_VIEWS or {}).get(path, []) if _lint_view(path, "CWeapon") is not None else []:
             if v["name"] == "CWeapon" and v["members"]:
                 lint = v
@@ -827,9 +829,40 @@ OFFSET_NAMES["CSoldierObject"] = {**OFFSET_NAMES["CAnimObject"], **{
     0x4498: "m_headTransState", 0x4499: "unknown4499", 0x44a0: "m_rootMotion"}}
 
 
+# A view that spells a header CVector3 member as three scalars (m_impulseX/Y/Z at +o, +o+4, +o+8): accesses
+# become the header member's components (`m_velocity.x`), 2026-12-06 hB.
+VECTOR_MEMBERS = {
+    "CAnimObject": {0x23a0: "m_moveTarget", 0x23b8: "m_lastPosition", 0x23c8: "m_velocity", 0x23d8: "m_animDelta",
+                    0x23f8: "m_bonePosition", 0x2418: "m_nextBonePosition"},
+    "CWeapon": {0x2a0: "m_direction", 0x2b0: "m_weaponPosition"},
+}
+VECTOR_MEMBERS["CSoldierObject"] = {**VECTOR_MEMBERS["CAnimObject"], 0x3fa0: "m_aimOffset", 0x44a0: "m_rootMotion"}
+
+
+def _vector_parts(out, view, cls, path):
+    _lint_view(path, cls)
+    for v in (_VIEWS or {}).get(path, []):
+        if v["name"] != cls or not v["members"]:
+            continue
+        for m in v["members"]:
+            name, off, bit, size, typ = m[0], m[1], m[2], m[4], m[5]
+            if bit is not None or size != 4 or typ not in ("float", "int", "long"):
+                continue
+            for base, h in VECTOR_MEMBERS.get(cls, {}).items():
+                if 0 <= off - base < 12 and name != h:
+                    new = h + "." + "xyz"[(off - base) // 4]
+                    out = _rename_access(out, name, new)
+                    spans = [(k.end(), block_end(out, k.end() - 1)) for k in
+                             re.finditer(r"\b" + cls + r"::~?\w+\s*\([^;{]*\)\s*(?:const\s*)?(?::[^{;]*)?\{", out)]
+                    for a, b in reversed(spans):
+                        out = out[:a] + re.sub(r"(?<![\w.>])" + name + r"\b", new, out[a:b]) + out[b:]
+    return out
+
+
 def _canim_view(cls):
     def rewrite(out, view, path=None):
         if path:
+            out = _vector_parts(out, view, cls, path)
             out = _offset_names(out, view, cls, path)
         if not re.search(r"^\s*(class|struct)\s+" + cls + r"\s*:", view, re.M):
             out = _virtual_names(out, view, cls)

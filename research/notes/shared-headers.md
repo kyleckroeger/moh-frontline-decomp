@@ -961,3 +961,23 @@ CSoldierObject (dependencies), bsbifunc_mood (pool), bsbifunc_obstacle (function
 no_compile mostly: their own CVector3/CMatrix/ISceneNode/IVolume/CPlayerObject views, members inside the opaque
 member objects (m_aiFilter in the doodad, m_headMaterial in the head, the jaw's mouth fields), anim_obj.cpp's view
 names (m_drawer/m_drawData unions).
+
+### CJawController, result types, vector components (2026-12-06, hB)
+
+- `include/game/CJawController.h` (new): no table; constructor, SetMotionType(EJawType), Update(int) out of line
+  (jaw_controller.cpp); jaw_controller.cpp's sixteen words (0x40 bytes). CSoldierObject.h now holds
+  `CJawController m_jaw` (+0x4440) instead of the byte range. 6 units with their own view: **5 moved**
+  (jaw_controller, Soldier_object_ctor, Soldier_object_cleanup, bsbifunc_jaw, bsbifunc_mood); animplayer lost (.text).
+  bsbifunc_jaw then moved onto CSoldierObject.h too (m_jaw.SetMotionType).
+- Result types from the defining fragments: CSoldierObject's AttachObject, GetAttachPointMatrix, AddWeapon,
+  AttachMesh, AttachObjectToFloatingBone, EjectHelmet, FireMMG, FireWeapon return bool, DetachObject
+  CStaticMesh*, SetFaceAnimationState int; CAnimObject's three attach defaults follow (an override can't change
+  them; their weak bodies return 0 either way). The 13 units already on the two headers re-verified.
+- try_header.py `_vector_parts` (CAnimObject, CSoldierObject, CWeapon): a view's float/int scalars at +0/+4/+8 of a
+  header CVector3 member are renamed to its components (`m_impulseX` -> `m_velocity.x`). No new moves from it yet
+  (Soldier_object and Soldier_object_bone then stop on a view-only GetEmitterTable accessor).
+- Left on CWeapon (24 units with their own view): all no_compile: their own CVector3/CMatrix/ISceneNode/
+  IMovingSceneNode/CStaticObject/BSGO_Basic/IVolume views (conflict with the headers CWeapon.h includes), view-only
+  inline accessors (bsbifunc_reload ClearReloading, player_weapon_drawenabled CanAddAmo/GetType: policy question),
+  weaponfactory (+0x24 used as a CWeapon* free-list link; CStaticObject.h has `int data24`), player_crouch (a
+  m_dumpInfo at +0x30e4: a soldier field read through a CWeapon view).

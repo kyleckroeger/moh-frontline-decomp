@@ -8,18 +8,19 @@
 // floating-bone pair overridden, and one more slot (InitAI). AsSoldierObject, GetAIDoodad and SetMood are
 // weak in the original (inline here; SetMood declared only: its weak copy is placed by its own fragment);
 // every other member is out of line (Soldier_object*.cpp). Member functions and parameter types from the
-// mangled names.
+// mangled names; result types from the defining fragments.
 //
 // Inferred, not in any mangled name: the data members, named by offset or role as most matched views name
 // them (the views disagree on several; offsets are what they agree on), the result types. The member
 // objects that have no shared header yet are kept as their byte ranges: the AI doodad (CAISoldierDoodad,
 // +0x30e0), the head (CAnimMorph, +0x3170; the views put its end anywhere up to +0x3f60), the shadow
-// (CCharacterShadow, +0x43d0) and the jaw controller (CJawController, +0x4440). 0x44b0 bytes.
+// (CCharacterShadow, +0x43d0). The jaw controller (+0x4440) is game/CJawController.h. 0x44b0 bytes.
 #ifndef GAME_CSOLDIEROBJECT_H
 #define GAME_CSOLDIEROBJECT_H
 
 #include "game/CAnimObject.h"
 #include "game/CVolSphere.h"
+#include "game/CJawController.h"
 
 class CWeapon;
 class CTexture;
@@ -51,9 +52,9 @@ public:
     virtual void Init();
     virtual void UpdateAnimation(float);
     virtual void UpdateLocalBoundingVolume(EVolumeType, const CVector3&, const CVector3&);
-    virtual int AttachObject(CStaticObject*, char*, int);
-    virtual int DetachObject(char*);
-    virtual int GetAttachPointMatrix(char*, CMatrix*);
+    virtual bool AttachObject(CStaticObject*, char*, int);
+    virtual CStaticMesh* DetachObject(char*);
+    virtual bool GetAttachPointMatrix(char*, CMatrix*);
     virtual void AttachFloatingBone();
     virtual void DetachFloatingBone();
     virtual void InitAI();
@@ -64,17 +65,17 @@ public:
     void FadeOut(float);
     void SetBulletEmitter(CStaticObject*, char*);
     void DetachObjectFromFloatingBone();
-    void AttachObjectToFloatingBone(CStaticObject*, char*, int);
+    bool AttachObjectToFloatingBone(CStaticObject*, char*, int);
     void SetHelmetOffset(CVector3&);
-    void AttachMesh(CStaticMesh*, char*, int);
-    void FireMMG(CVector3&, CStaticObject*);
-    void FireWeapon(int, CVector3&, CVector3&, float);
+    bool AttachMesh(CStaticMesh*, char*, int);
+    bool FireMMG(CVector3&, CStaticObject*);
+    bool FireWeapon(int, CVector3&, CVector3&, float);
     void GetBulletEmitterMatrix(CMatrix&);
-    void EjectHelmet(CVector3*);
+    bool EjectHelmet(CVector3*);
     void GetLookMatrix(CMatrix&);
-    void AddWeapon(int, int);
+    bool AddWeapon(int, int);
     void DrawMuzzleFlash(CDrawContext&, CWeapon*, bool);
-    void SetFaceAnimationState(unsigned short, long);
+    int SetFaceAnimationState(unsigned short, long);
     void RemoveWeapons();
     void CleanUp();
 
@@ -159,7 +160,7 @@ public:
     CSoldierObject* m_self;                 // +0x4434
     float m_alpha;
     unsigned char unknown443c[4];
-    unsigned char m_jaw[64];                // +0x4440: CJawController
+    CJawController m_jaw;                   // +0x4440
     int m_mood;                             // +0x4480
     bool m_firingMMG;
     unsigned char unknown4485[3];

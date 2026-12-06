@@ -14,31 +14,9 @@
 unsigned int MathFunRandomUI32Raw();
 extern "C" double sin(double);
 
-enum EJawType {};
+#include "game/CJawController.h"
 
-class CJawController {
-public:
-    CJawController();
-    void SetMotionType(EJawType);
-    void Update(int);
 
-    float m_value00;
-    float m_value04;
-    float m_value08;
-    float m_value0c;
-    float m_value10;
-    int m_value14;
-    int m_value18;
-    float m_value1c;
-    float m_value20;
-    int m_value24;
-    int m_value28;
-    float m_value2c;
-    float m_value30;
-    float m_value34;
-    int m_value38;
-    int m_value3c;
-};
 
 void CJawController::SetMotionType(EJawType type) {
     m_value3c = type;

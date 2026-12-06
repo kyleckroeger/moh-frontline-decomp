@@ -27,33 +27,12 @@ struct AIDoodadView;
 
 
 
-enum EJawType {};
+#include "game/CJawController.h"
 
-class CJawController {
-public:
-    void SetMotionType(EJawType);
-};
 
-class CSoldierObject {
-public:
-    unsigned char unknown0000[17108];
-    int m_unknown42d4;
-    int m_unknown42d8;
-    float m_unknown42dc;
-    float m_unknown42e0;
-    float m_unknown42e4;
-    float m_unknown42e8;
-    float m_unknown42ec;
-    float m_unknown42f0;
-    float m_unknown42f4;
-    float m_unknown42f8;
-    float m_unknown42fc;
-    float m_unknown4300;
-    float m_unknown4304;
-    float m_unknown4308;
-    unsigned char unknown430c[308];
-    CJawController m_jaw;
-};
+
+#include "game/CSoldierObject.h"
+
 
 struct BSBuiltinView {
     void (*function)(int**, void*);
@@ -82,71 +61,71 @@ void BIFunc_SetBlinkState(int** stack, void* object) {
     CSoldierObject* soldier = ((ISceneNode*)object)->AsSoldierObject();
     switch (state) {
     case 0:
-        soldier->m_unknown42f8 = 0.0f;
-        soldier->m_unknown42fc = 0.0f;
-        soldier->m_unknown4300 = 0.0f;
-        soldier->m_unknown4308 = 0.0f;
-        soldier->m_unknown4304 = 86400.0f;
+        soldier->m_blinkMin = 0.0f;
+        soldier->m_blinkMax = 0.0f;
+        soldier->m_blinkClose = 0.0f;
+        soldier->m_blinkDelay = 0.0f;
+        soldier->m_blinkOpen = 86400.0f;
         break;
     case 1:
-        soldier->m_unknown42f8 = 2.0f;
-        soldier->m_unknown42fc = 4.0f;
-        soldier->m_unknown4300 = 0.1f;
-        soldier->m_unknown4308 = 0.1f;
-        soldier->m_unknown4304 = 0.1f;
+        soldier->m_blinkMin = 2.0f;
+        soldier->m_blinkMax = 4.0f;
+        soldier->m_blinkClose = 0.1f;
+        soldier->m_blinkDelay = 0.1f;
+        soldier->m_blinkOpen = 0.1f;
         break;
     case 6:
-        soldier->m_unknown42f8 = 2.0f;
-        soldier->m_unknown42fc = 4.0f;
-        soldier->m_unknown4300 = 1.5f;
-        soldier->m_unknown4308 = 0.5f;
-        soldier->m_unknown4304 = 0.5f;
+        soldier->m_blinkMin = 2.0f;
+        soldier->m_blinkMax = 4.0f;
+        soldier->m_blinkClose = 1.5f;
+        soldier->m_blinkDelay = 0.5f;
+        soldier->m_blinkOpen = 0.5f;
         break;
     case 2:
     case 3:
-        soldier->m_unknown42f8 = 1.0f;
-        soldier->m_unknown42fc = 2.0f;
-        soldier->m_unknown4300 = 0.017f;
-        soldier->m_unknown4308 = 0.017f;
-        soldier->m_unknown4304 = 0.017f;
+        soldier->m_blinkMin = 1.0f;
+        soldier->m_blinkMax = 2.0f;
+        soldier->m_blinkClose = 0.017f;
+        soldier->m_blinkDelay = 0.017f;
+        soldier->m_blinkOpen = 0.017f;
         break;
     case 4:
-        soldier->m_unknown42f8 = 0.5f;
-        soldier->m_unknown42fc = 2.0f;
-        soldier->m_unknown4300 = 0.017f;
-        soldier->m_unknown4308 = 0.017f;
-        soldier->m_unknown4304 = 0.017f;
+        soldier->m_blinkMin = 0.5f;
+        soldier->m_blinkMax = 2.0f;
+        soldier->m_blinkClose = 0.017f;
+        soldier->m_blinkDelay = 0.017f;
+        soldier->m_blinkOpen = 0.017f;
         break;
     case 5:
-        soldier->m_unknown42f8 = 2.0f;
-        soldier->m_unknown42fc = 6.0f;
-        soldier->m_unknown4300 = 0.017f;
-        soldier->m_unknown4308 = 0.017f;
-        soldier->m_unknown4304 = 0.017f;
+        soldier->m_blinkMin = 2.0f;
+        soldier->m_blinkMax = 6.0f;
+        soldier->m_blinkClose = 0.017f;
+        soldier->m_blinkDelay = 0.017f;
+        soldier->m_blinkOpen = 0.017f;
         break;
     case 8:
-        soldier->m_unknown42f8 = 0.0f;
-        soldier->m_unknown42fc = 0.0f;
-        soldier->m_unknown4300 = 0.0f;
-        soldier->m_unknown4308 = 0.0f;
-        soldier->m_unknown4304 = 86400.0f;
+        soldier->m_blinkMin = 0.0f;
+        soldier->m_blinkMax = 0.0f;
+        soldier->m_blinkClose = 0.0f;
+        soldier->m_blinkDelay = 0.0f;
+        soldier->m_blinkOpen = 86400.0f;
         break;
     case 7:
-        soldier->m_unknown42f8 = 0.0f;
-        soldier->m_unknown42fc = 0.0f;
-        soldier->m_unknown4300 = 86400.0f;
-        soldier->m_unknown4308 = 0.0f;
-        soldier->m_unknown4304 = 0.5f;
+        soldier->m_blinkMin = 0.0f;
+        soldier->m_blinkMax = 0.0f;
+        soldier->m_blinkClose = 86400.0f;
+        soldier->m_blinkDelay = 0.0f;
+        soldier->m_blinkOpen = 0.5f;
         break;
     default:
-        soldier->m_unknown42f8 = 2.0f;
-        soldier->m_unknown42fc = 5.0f;
-        soldier->m_unknown4300 = 0.017f;
-        soldier->m_unknown4308 = 0.017f;
-        soldier->m_unknown4304 = 0.017f;
+        soldier->m_blinkMin = 2.0f;
+        soldier->m_blinkMax = 5.0f;
+        soldier->m_blinkClose = 0.017f;
+        soldier->m_blinkDelay = 0.017f;
+        soldier->m_blinkOpen = 0.017f;
         break;
     }
-    soldier->m_unknown42f4 = 0.0f;
+    soldier->m_blinkTimer = 0.0f;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
@@ -156,26 +135,26 @@ void BIFunc_SetExpression(int** stack, void* object) {
     float time = *(float*)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 2));
     value.i = -1;
     CSoldierObject* soldier = ((ISceneNode*)object)->AsSoldierObject();
-    if (soldier->m_unknown42d8 >= 0) {
-        soldier->m_unknown42e4 = time;
-        soldier->m_unknown42ec = 0.0f;
-        soldier->m_unknown42dc = time;
-        soldier->m_unknown42d4 = expression;
-        soldier->m_unknown42e8 = 0.0f;
-        soldier->m_unknown42f0 = 0.0f;
-        soldier->m_unknown42e0 = 0.0f;
-        soldier->m_unknown42d8 = -1;
-    } else if (soldier->m_unknown42d4 == -1) {
-        soldier->m_unknown42e4 = time;
-        soldier->m_unknown42ec = 0.25f * soldier->m_unknown42e4;
-        soldier->m_unknown42dc = 0.0f;
-        soldier->m_unknown42d4 = expression;
-    } else if (soldier->m_unknown42d4 != expression) {
-        soldier->m_unknown42ec = 0.25f * -soldier->m_unknown42dc;
-        soldier->m_unknown42e8 = time;
-        soldier->m_unknown42f0 = 0.25f * soldier->m_unknown42e8;
-        soldier->m_unknown42e0 = 0.0f;
-        soldier->m_unknown42d8 = expression;
+    if (soldier->m_nextExpression >= 0) {
+        soldier->m_weightMax = time;
+        soldier->m_weightRate = 0.0f;
+        soldier->m_weight = time;
+        soldier->m_expression = expression;
+        soldier->m_nextWeightMax = 0.0f;
+        soldier->m_nextWeightRate = 0.0f;
+        soldier->m_nextWeight = 0.0f;
+        soldier->m_nextExpression = -1;
+    } else if (soldier->m_expression == -1) {
+        soldier->m_weightMax = time;
+        soldier->m_weightRate = 0.25f * soldier->m_weightMax;
+        soldier->m_weight = 0.0f;
+        soldier->m_expression = expression;
+    } else if (soldier->m_expression != expression) {
+        soldier->m_weightRate = 0.25f * -soldier->m_weight;
+        soldier->m_nextWeightMax = time;
+        soldier->m_nextWeightRate = 0.25f * soldier->m_nextWeightMax;
+        soldier->m_nextWeight = 0.0f;
+        soldier->m_nextExpression = expression;
     }
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     *(BSValueView*)*stack = value;

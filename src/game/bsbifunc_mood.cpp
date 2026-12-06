@@ -29,14 +29,9 @@ struct AIDoodadView;
 
 enum EMoodType {};
 
-enum EJawType {};
+#include "game/CJawController.h"
 
-class CJawController {
-public:
-    void SetMotionType(EJawType);
 
-    unsigned char unknown00[64];
-};
 
 extern "C" int rand();
 
