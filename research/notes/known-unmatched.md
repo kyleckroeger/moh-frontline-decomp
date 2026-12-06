@@ -93,6 +93,7 @@ These rows are code-exact or nearly so with a form the maintainer declined, or t
 - **Sources:** scratch/loop8/tC/notes.md, scratch/loop4/near/notes.md.
 
 ### 71 CStaticMesh::DrawNode (staticmesh.cpp, 800 B)
+- **LANDED 2026-12-06 (rA2):** in staticmesh_mshnode_copy.cpp with the dead initialiser (ruling 4, research/plans/port-first.md).
 - **Update 12-05 (tF):** the draft is now code-exact (1 = the blind reloc line) with the accepted in-place helper and a dead initialiser on f1; it waits on the dead-initialiser question (research/plans/tierBC-agents.md). Mechanism: late split webs are numbered in first-definition order (research/notes/matching-rules.md, Tier B run).
 - **Score:** 5 (blind 1), research/drafts/DrawNode.800f2090.cpp. Other states at 5 are in scratch/loop6/nb (c010.cpp, x/P_W2.cpp, dn.cpp).
 - **Why:** Only the FPR temp creation index differs: all 57 nodes are in sweep 1 and none is near K.
@@ -400,7 +401,7 @@ Worked by bA-bD and tF (research/plans/tierBC-agents.md); notes in scratch/loop9
 
 | Row | Function | Size | Score | Best draft | Blocker / what would reopen it |
 | --- | --- | ---: | ---: | --- | --- |
-| 71 | CStaticMesh::DrawNode | 800 | 1 | research/drafts/DrawNode.800f2090.cpp | code-exact; needs a ruling on a dead initialiser (port-first.md Q4) |
+| 71 | CStaticMesh::DrawNode | 800 | 0 | src/game/staticmesh_mshnode_copy.cpp | LANDED 12-06 (rA2) after ruling 4 (dead initialiser accepted) |
 | 62/63 | random / iSNDrandom | 680 | 1/1 | research/drafts/random.8014f114.cpp, iSNDrandom.8015f934.c | `add` operand order of `c += b` in step 1 needs one web; form question (Q2) |
 | 18 | CreateDestructable | 2,028 | 2 | research/drafts/CreateDestructable.8003c93c.cpp | `cmplwi; mr` vs `mr.`: box live across worldBox's null check; reopens on a natural source of coalesced argument copies |
 | 44 | YUV_WriteRow | 620 | 6 | research/drafts/YUV_WriteRow.801083dc.cpp | one register pair in the prefix loop's Put; nmap STUCK |

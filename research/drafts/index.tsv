@@ -2,7 +2,6 @@ real_lines	size	address	function	compile_settings_from	draft
 0	1220	800a6408	InitMultiplayer__13CPlayerObjectFP12MPPlayerDatab	config/GMFE69/player_init.json	research/drafts/InitMultiplayer.800a6408.cpp
 1	2696	800701d4	TestCDBBranchNodeCollision<6CLine3>__10CCDBObjectCFRC13CDBBranchNodeRC6CLine3R10CCollisionbRQ23dwi24fast_vec<P11CDBTriGroup>	config/GMFE69/cdbobject_line.json	research/drafts/TestCDBBranchNodeCollision_6CLine3_.800701d4.cpp
 1	508	80164370	SFILTER_unpackxalf__FPviPvPvi	config/GMFE69/supxalf.json	research/drafts/SFILTER_unpackxalf.80164370.cpp
-1	800	800f2090	DrawNode__11CStaticMeshFR7MSHNodeUl	config/GMFE69/staticmesh_mshnode_copy.json	research/drafts/DrawNode.800f2090.cpp
 6	400	8001e0f8	DisplayHint__Fv	config/GMFE69/toilet_hashmap.json	research/drafts/DisplayHint.8001e0f8.cpp
 8	416	8007cdb0	DrawTextCentered__5CFontFfPCc	config/GMFE69/font.json	research/drafts/DrawTextCentered.8007cdb0.cpp
 16	860	800e7a7c	ResetShell__10CShellMenuFv	config/GMFE69/ShellMenu_dtor.json	research/drafts/ResetShell.800e7a7c.cpp

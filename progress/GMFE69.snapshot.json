@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1353248,
+    "matching_code_bytes": 1354048,
     "total_executable_code_bytes": 1414572,
-    "percent": 95.66483713801772,
+    "percent": 95.72139134664054,
     "categories": {
-      "reconstructed_game": 1116488,
+      "reconstructed_game": 1117288,
       "restored_library": 236760
     },
-    "matching_functions": 4966
+    "matching_functions": 4967
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -916,7 +916,7 @@
     "src/game/staticmesh_initclass.cpp": "8d93735df1e9694589079b096ed38c7e65c1b35bf48754590a6e3728d3163bb9",
     "src/game/staticmesh_initdata.cpp": "4f6f5143030470d067fbe9507186c6c743722765acf40b43a9e13b312fc01a0f",
     "src/game/staticmesh_mshmaterial_dtor.cpp": "7a239e5183faa24db2200b66d46942b541f6ae4220851ef5561e2112a82a5aa0",
-    "src/game/staticmesh_mshnode_copy.cpp": "0af44968aa20ea5809fe141c43fc83ca57a9e5747cea2959e0e9c1ac345e4d44",
+    "src/game/staticmesh_mshnode_copy.cpp": "01a30680bbe5e193ac80e831e4650e9618b02c6a4d3517354034410b16fdb08d",
     "src/game/staticmesh_render.cpp": "bdd2c2cf5834866e034345d12c84f7b511f34a59a702092dbba1d015b99f83a0",
     "src/game/staticmesh_simplebin.cpp": "64eef49a6cf097400f67a7c0cb6970560904b3a39a5c4205c919bc385e3b9cf6",
     "src/game/staticobjfactory.cpp": "75b5a2eafe34fffb088c8f5cd06340943f0fd99311e69f512a1ed20a6deff311",
@@ -1300,7 +1300,7 @@
     "include/game/CScene.h": "7cbf50f03acb5e0341eacd56fa49c425404d9b89345a4aaf022cd2297ab3b378",
     "include/game/CScreen.h": "081a035fc730c4da9a451e5c01c6ff38a9f5fbd8431951b5037d3986c474654a",
     "include/game/CSprite.h": "10c815ad9bef157d5ac766e7aff1818dd3f2ec169bf533e5d3b86102e52e8a0b",
-    "include/game/CStaticMesh.h": "305bbfd011c1b849d6317de6c8ccea29c77dc0eaf0f0348b76c26d328f8ce052",
+    "include/game/CStaticMesh.h": "fb27645c945c1562b558f79b3dfc07d3b34bf52e0d9e465ac2d4ad854e16f6c0",
     "include/game/CStaticObject.h": "a36c65db20100e5dce5306477bbc14cf5d69408518fde32f207cd79c07e5b46a",
     "include/game/CTexture.h": "0643aad884c7d3ef02a2596c05e2a0cd8c78eb2759766b259d949b9a8db303e9",
     "include/game/CUcodeRenderBin.h": "b0260bd71cf0a7cdf7c5d8bad4d697b4fc5e2129035c03778f1eb93a62cc2dbe",
@@ -2402,7 +2402,7 @@
     "config/GMFE69/staticmesh_initclass.json": "08d2a30338666c8d7cacaf81717ceabfecbe67a5bd44b1c3ad4dd036626357c7",
     "config/GMFE69/staticmesh_initdata.json": "b7d6cbe0e96412cde141964b74bed29a3afb64ae2a4ab74149a7e9dfbe0c25d9",
     "config/GMFE69/staticmesh_mshmaterial_dtor.json": "62302a7e6ba4919a4c4286192d84bdf5796992e28886571f6f27026c58dd22ab",
-    "config/GMFE69/staticmesh_mshnode_copy.json": "7560b242fa662940b77a92f958f0040a5b65fcd53fb15e5aca7f3b4528811656",
+    "config/GMFE69/staticmesh_mshnode_copy.json": "f2631205783e1f30aae3a0f9608ddef832e9625cbff2f873906f5f5a2fc97227",
     "config/GMFE69/staticmesh_render.json": "69f38cc8cbc76446029c3afe4bd70033b4bb8937996c2e593ab3de52b398591b",
     "config/GMFE69/staticmesh_simplebin.json": "12a0fc65707f3c0964a03dc7b5d02dc51bf9070abe3b84ca59eb97f9d796dd82",
     "config/GMFE69/staticobjfactory.json": "8c99be64cd10512cb4040555db132acde056e6432e52097c45a12bb6894584a3",
@@ -35004,8 +35004,8 @@
     {
       "id": "staticmesh_mshnode_copy",
       "category": "reconstructed_game",
-      "functions": 2,
-      "code_bytes": 200,
+      "functions": 3,
+      "code_bytes": 1000,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -35037,8 +35037,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "df858de019c2ab938f21ffddd8fc1d61a7d31d74173733a4eb8707698e00382a",
-      "linked_sha256": "fb018213b410d2cab4ca470023d926918de46a3a4eb0659d91fa52b72fafd481"
+      "object_sha256": "224fc1b4c0fde2160da2d8f9992bedbc040dd8c587f33749bdc2660c5914d4cf",
+      "linked_sha256": "d8c1ef00eb802897ea343f78aaa1d2acb937751570942cb3dafee4923a20724c"
     },
     {
       "id": "compartment_texswap",
@@ -43735,20 +43735,6 @@
             "size": 860,
             "kind": "function",
             "name": "ResetShell__10CShellMenuFv",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/staticmesh.cpp [symbol evidence]",
-        "file_record": 155,
-        "file_name": "staticmesh.cpp",
-        "ranges": [
-          {
-            "address": "0x800f2090",
-            "size": 800,
-            "kind": "function",
-            "name": "DrawNode__11CStaticMeshFR7MSHNodeUl",
             "evidence": "exception-index"
           }
         ]

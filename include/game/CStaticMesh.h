@@ -5,7 +5,7 @@
 // IsLightingEnabled, EnableFogging, IsFoggingEnabled. The four flag accessors, the default constructor
 // and DrawNode are weak copies (inline in the original's header); the flag accessors and the default
 // constructor are inline here with the bodies of the fragments that place them (Soldier_object_lit,
-// staticmesh_head, weaponfactory, staticobjfactory). DrawNode (800 bytes, placed by staticmesh_draw.cpp)
+// staticmesh_head, weaponfactory, staticobjfactory). DrawNode (800 bytes, placed by staticmesh_mshnode_copy.cpp)
 // is only declared. Out of line (staticmesh.cpp): Draw, SetLightVolume, InitClass, the destructor, the
 // constructor from a StaticMesh, both Init.
 //

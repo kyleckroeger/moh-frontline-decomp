@@ -2,7 +2,6 @@ status	similarity	offsets	lines	size	function	calls_same	missing	extra	draft	pro
 code_exact	1.000	1.000	0	1220	InitMultiplayer__13CPlayerObjectFP12MPPlayerDatab	True	0	0	research/drafts/InitMultiplayer.800a6408.cpp	
 consistent	1.000	1.000	1	2696	TestCDBBranchNodeCollision<6CLine3>__10CCDBObjectCFRC13CDBBranchNodeRC6CLine3R10CCollisionbRQ23dwi24fast_vec<P11CDBTriGroup>	True	0	0	research/drafts/TestCDBBranchNodeCollision_6CLine3_.800701d4.cpp	m1_opening@147ec715
 consistent	1.000	1.000	1	508	SFILTER_unpackxalf__FPviPvPvi	True	0	0	research/drafts/SFILTER_unpackxalf.80164370.cpp	route_xalf_1_2@6a3d204d
-consistent	1.000	1.000	1	800	DrawNode__11CStaticMeshFR7MSHNodeUl	True	0	0	research/drafts/DrawNode.800f2090.cpp	
 consistent	0.980	0.947	6	400	DisplayHint__Fv	True	0	0	research/drafts/DisplayHint.8001e0f8.cpp	route_quit_1_2@eb161c84
 consistent	1.000	1.000	8	416	DrawTextCentered__5CFontFfPCc	True	0	0	research/drafts/DrawTextCentered.8007cdb0.cpp	route_menu@2777c065
 consistent	0.907	1.000	16	860	ResetShell__10CShellMenuFv	True	0	0	research/drafts/ResetShell.800e7a7c.cpp	

@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 990,
- "function_bytes_by_status": {"consistent": 59932, "exact": 1220, "verified": 1344404},
+ "function_bytes_by_status": {"consistent": 59132, "exact": 1220, "verified": 1345204},
  "data_bytes_owned": 1884031,
  "data_bytes_total": 1976252,
  "functions": [
@@ -3138,7 +3138,7 @@
  [2148474456, 8, "IsUsed__13CMshSimpleBinFv", "verified", "src/game/staticmesh_simplebin.cpp"],
  [2148474464, 4, "Link__13CMshSimpleBinFP7CDmaTagR10CDmaPacket", "verified", "src/game/staticmesh_simplebin.cpp"],
  [2148474468, 556, "Draw__11CStaticMeshFR12CDrawContexti", "verified", "src/game/staticmesh_draw.cpp"],
- [2148475024, 800, "DrawNode__11CStaticMeshFR7MSHNodeUl", "consistent", "research/drafts/DrawNode.800f2090.cpp"],
+ [2148475024, 800, "DrawNode__11CStaticMeshFR7MSHNodeUl", "verified", "src/game/staticmesh_mshnode_copy.cpp"],
  [2148475824, 132, "__ct__7MSHNodeFRC7MSHNode", "verified", "src/game/staticmesh_mshnode_copy.cpp"],
  [2148475956, 68, "SetLightVolume__11CStaticMeshFP14BPDLightVolume", "verified", "src/game/staticmesh_mshnode_copy.cpp"],
  [2148476024, 152, "InitClass__11CStaticMeshFP11CRenderListP7CScreen", "verified", "src/game/staticmesh_initclass.cpp"],
