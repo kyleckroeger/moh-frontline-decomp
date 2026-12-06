@@ -18,6 +18,7 @@
 // started. The skeleton, casing and owner views and the node search are
 // inferred; the constants and node names are .sdata2 pool entries. The rest
 // of the file is not reconstructed.
+#include "game/LevelFileContents.h"
 extern "C" char* strcpy(char*, const char*);
 extern "C" int stricmp(const char*, const char*);
 
@@ -212,20 +213,11 @@ class CCollision;
 class CMatrix;
 class CVector3;
 class CTexture;
-struct LevelFileContentsStruct_;
-enum TLTResourceID {};
-
-LevelFileContentsStruct_* TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_*);
 void* TLT_LoadFromRepository(const char*, int*, bool*);
 
 struct LevelResourceView {
     unsigned char unknown00[228];
-    const char* name;
-};
-
-struct LevelFileContentsView {
-    unsigned char unknown00[8];
-    LevelResourceView* resource;
+    GAME_PTR32(const char) name;
 };
 
 class CTexturePack {
@@ -350,8 +342,8 @@ bool CPlayerWeaponObject::IsVisible(CDrawContext&) const {
 
 void CPlayerWeaponObject::SetSleeveTexture(char* name) {
     bool loaded = false;
-    LevelFileContentsView* contents = (LevelFileContentsView*)TLT_FindNextResourceByType((TLTResourceID)13, 0);
-    CTexturePack* pack = (CTexturePack*)TLT_LoadFromRepository(contents->resource->name, 0, &loaded);
+    LevelFileContentsStruct_* contents = TLT_FindNextResourceByType((TLTResourceID)13, 0);
+    CTexturePack* pack = (CTexturePack*)TLT_LoadFromRepository(TLT_RESOURCE_DATA(LevelResourceView, contents)->name, 0, &loaded);
     m_sleeveTexture = pack->FindTexture(name);
 }
 

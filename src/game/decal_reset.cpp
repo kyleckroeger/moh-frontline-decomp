@@ -12,6 +12,7 @@
 // Each class declares its destructor (defined in decal.cpp) first so
 // its table is not emitted here. The inline fabs is MSL's; SetXYZ and the
 // CVector3 Cross helper are inferred inlines.
+#include "game/LevelFileContents.h"
 class CDmaTag;
 class CDmaPacket;
 class CRenderList;
@@ -51,11 +52,6 @@ struct DecalResourceData {
     DecalParam m_params[6]; /* six pairs per decal type */
 };
 
-struct TLTResourceView {
-    int data00;
-    int data04;
-    DecalResourceData* data;
-};
 
 
 
@@ -173,7 +169,7 @@ public:
     CBulletDecalTextureBin m_bins[13];
     BulletDecal* m_decals;
     int m_active;
-    TLTResourceView* m_resource;
+    LevelFileContentsStruct_* m_resource;
 };
 
 
@@ -187,11 +183,11 @@ void CBulletDecalManager::InitBulletDecalFromCollision(BulletDecal* decal, const
     decal->m_bin = CSurfaceType::GetDecalIndex(contact->m_surface->m_type);
     CVector3 normal = contact->m_normal;
     int first = decal->m_bin * 6;
-    float width = m_resource->data->m_params[first + 1].value;
-    float height = m_resource->data->m_params[first + 2].value;
-    float minScale = m_resource->data->m_params[first + 3].value;
-    float maxScale = m_resource->data->m_params[first + 4].value;
-    float angle = m_resource->data->m_params[first + 5].value;
+    float width = TLT_RESOURCE_DATA(DecalResourceData, m_resource)->m_params[first + 1].value;
+    float height = TLT_RESOURCE_DATA(DecalResourceData, m_resource)->m_params[first + 2].value;
+    float minScale = TLT_RESOURCE_DATA(DecalResourceData, m_resource)->m_params[first + 3].value;
+    float maxScale = TLT_RESOURCE_DATA(DecalResourceData, m_resource)->m_params[first + 4].value;
+    float angle = TLT_RESOURCE_DATA(DecalResourceData, m_resource)->m_params[first + 5].value;
     if (flag)
         normal *= -1.0f;
     CVector3 right;

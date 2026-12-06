@@ -37,12 +37,15 @@
 // emitted between those two, and its local label (@512) follows
 // TLT_LoadFromRepository's records by a few labels. TLT_Init's two sprintf
 // calls are that helper inlined. Function, type and global names come from
-// the symbols; the 12-byte contents entry, the resource data view (a count,
-// then 8-byte entries), the header pair view and ChangeEndian are inferred.
+// the symbols; ChangeEndian is inferred. The file's header, entries and pairs
+// are the shared on-disc structs of game/LevelFileContents.h (32-bit offset
+// fields as GAME_PTR32/GAME_ADDR32; ChangeEndian is empty where the port
+// defines GAME_LITTLE_ENDIAN).
 // The .sbss globals are defined elsewhere in this project (the file-local
 // ones are referenced as local externals).
 // Header-defined hash-table primes; every unit that includes the header carries a copy.
 #include "game/DwiHashMap.h"
+#include "game/LevelFileContents.h"
 
 extern "C" {
 int sprintf(char*, const char*, ...);
@@ -59,22 +62,6 @@ char* FILE_loadsize(const char*, int*, int);
 int BIG_count(void*);
 }
 void DebugMsg(const char*, ...);
-
-enum TLTResourceID {};
-
-struct TLTResourceDataView {
-    int count;
-    struct {
-        int value;
-        int unknown04;
-    } entries[1];
-};
-
-struct LevelFileContentsStruct_ {
-    TLTResourceID type;
-    int unknown04;
-    TLTResourceDataView* data;
-};
 
 static char* szTLT_LevelContentsFileName = "levelfile.lfc";
 static char* szTLT_LevelBigFileName = "level.viv";
@@ -250,7 +237,7 @@ LevelFileContentsStruct_* TLT_FindNextResourceByTypeAndVal(TLTResourceID type, i
         entry = TLT_FindNextResourceByType(type, entry);
         if (!entry)
             break;
-        if (value == entry->data->entries[index].value)
+        if (value == entry->data[index].value)
             return entry;
     }
     return 0;
@@ -271,7 +258,7 @@ void GetCompartmentCDBNameFromIndex(int index, char* name, int) {
     if (!entry)
         name[0] = 0;
     else
-        sprintf(name, "%s", (char*)entry->data->entries[0].value);
+        sprintf(name, "%s", GAME_FROM_ADDR32(char, entry->data[0].value));
 }
 
 void GetCompartmentCPTNameFromIndex(int index, char* name, int) {
@@ -279,7 +266,7 @@ void GetCompartmentCPTNameFromIndex(int index, char* name, int) {
     if (!entry)
         name[0] = 0;
     else
-        sprintf(name, "%s", (char*)entry->data->entries[0].value);
+        sprintf(name, "%s", GAME_FROM_ADDR32(char, entry->data[0].value));
 }
 
 int GetCompartmentSizeFromIndex(int index) {
@@ -288,11 +275,11 @@ int GetCompartmentSizeFromIndex(int index) {
     LevelFileContentsStruct_* cdb = TLT_FindNextResourceByTypeAndVal((TLTResourceID)0, 1, index * 2, 0);
     if (!cdb)
         return -1;
-    char* cdbName = (char*)cdb->data->entries[0].value;
+    char* cdbName = GAME_FROM_ADDR32(char, cdb->data[0].value);
     LevelFileContentsStruct_* cpt = TLT_FindNextResourceByTypeAndVal((TLTResourceID)0, 1, index * 2 + 1, 0);
     if (!cpt)
         return -1;
-    char* cptName = (char*)cpt->data->entries[0].value;
+    char* cptName = GAME_FROM_ADDR32(char, cpt->data[0].value);
     int offset;
     int cdbSize;
     int cptSize;
@@ -322,11 +309,8 @@ char* TLT_LoadFileNormal(const char* name, int* size, int flags) {
     return FILE_loadz(path, flags | 1024);
 }
 
-struct TLTPairView {
-    int type;
-    unsigned int value;
-};
 inline void ChangeEndian(int& value) {
+#ifndef GAME_LITTLE_ENDIAN
     unsigned char bytes[4];
     *reinterpret_cast<int*>(bytes) = value;
     unsigned char c = bytes[0];
@@ -336,44 +320,45 @@ inline void ChangeEndian(int& value) {
     bytes[1] = bytes[2];
     bytes[2] = c;
     value = *reinterpret_cast<int*>(bytes);
+#endif
 }
 
 void TLT_LoadLevelContentsFile(int, int) {
     char name[256];
     int size;
     strcpy(name, szTLT_LevelContentsFileName);
-    int* header = (int*)TLT_LoadFileFromLevelBigFile(name, &size);
-    ChangeEndian(header[0]);
-    ChangeEndian(header[1]);
-    ChangeEndian(header[2]);
-    ChangeEndian(header[3]);
-    if (header[0] != 1) {
+    LevelFileContentsHeader* header = (LevelFileContentsHeader*)TLT_LoadFileFromLevelBigFile(name, &size);
+    ChangeEndian(header->version);
+    ChangeEndian(header->checksum);
+    ChangeEndian(header->count);
+    ChangeEndian(*(int*)&header->entries);
+    if (header->version != 1) {
         DebugMsg("Error: version check failed on level contents file\n");
-        DebugMsg("       Engine is version %d.  File is version %d.\n", 1, header[0]);
+        DebugMsg("       Engine is version %d.  File is version %d.\n", 1, header->version);
     }
-    if (header[1] != 0x858cd) {
+    if (header->checksum != 0x858cd) {
         DebugMsg("Error: checksum failed on level contents file\n");
-        DebugMsg("       Engine checksum = %d.  File checksum = %d.\n", 0x858cd, header[1]);
+        DebugMsg("       Engine checksum = %d.  File checksum = %d.\n", 0x858cd, header->checksum);
         DebugMsg("Use Toilet to generate a new tltheader.h for the engine or get a new definition.crd and reprocess your level\n");
     }
-    header[3] = (int)header + header[3];
-    g_pLevelFileContentsArray = (LevelFileContentsStruct_*)header[3];
-    g_pNumLevelFileContents = (int*)header[2];
-    for (int i = 0; i < header[2]; i++) {
+    header->entries = GAME_FROM_ADDR32(LevelFileContentsStruct_, GAME_ADDR32(header) + *(int*)&header->entries);
+    g_pLevelFileContentsArray = header->entries;
+    g_pNumLevelFileContents = (int*)header->count;
+    for (int i = 0; i < header->count; i++) {
         LevelFileContentsStruct_* entry = &g_pLevelFileContentsArray[i];
         ChangeEndian(*(int*)&entry->type);
-        ChangeEndian(entry->unknown04);
+        ChangeEndian(entry->count);
         ChangeEndian(*(int*)&entry->data);
-        entry->data = (TLTResourceDataView*)((int)header + (int)entry->data);
-        for (int j = 0; j < entry->unknown04; j++) {
-            ChangeEndian(((TLTPairView*)entry->data)[j].type);
-            ChangeEndian(*(int*)&((TLTPairView*)entry->data)[j].value);
-            TLTPairView* pair = &((TLTPairView*)entry->data)[j];
-            if ((pair->type == 0 || pair->type == 4) && pair->value)
-                pair->value = (unsigned int)header + pair->value;
+        entry->data = GAME_FROM_ADDR32(TLTPair, GAME_ADDR32(header) + *(int*)&entry->data);
+        for (int j = 0; j < entry->count; j++) {
+            ChangeEndian(entry->data[j].type);
+            ChangeEndian(entry->data[j].value);
+            TLTPair* pair = &entry->data[j];
+            if ((pair->type == 0 || pair->type == 4) && *(unsigned int*)&pair->value)
+                pair->value = GAME_ADDR32(header) + pair->value;
         }
     }
-    g_pLevelFileContentsEndMarker = g_pLevelFileContentsArray + header[2];
+    g_pLevelFileContentsEndMarker = g_pLevelFileContentsArray + header->count;
 }
 
 /* inferred: gap function (see the file comment), stripped at link. */

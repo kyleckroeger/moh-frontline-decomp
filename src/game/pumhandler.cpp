@@ -22,6 +22,7 @@
 // gives the original's word copy of it. 12.0f has its own .sdata2 label between UpdateSubtitles'
 // and PromptUserMessage's extab labels (probably a function the original linker removed), so .sdata2 is
 // pooled.
+#include "game/LevelFileContents.h"
 extern "C" unsigned long strlen(const char*);
 extern "C" char* strchr(const char*, int);
 extern "C" char* strncpy(char*, const char*, unsigned long);
@@ -267,12 +268,6 @@ public:
 };
 
 enum ERenderPriority {};
-enum TLTResourceID {};
-struct LevelFileContentsStruct_ {
-    unsigned char unknown00[8];
-    char** m_data;
-};
-LevelFileContentsStruct_* TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_*);
 const char* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
 /* inferred: 28 bytes of members, then the virtual table pointer (destructor in the first slot) */
@@ -496,10 +491,10 @@ PopUpMessageHandler::PopUpMessageHandler(char* stringFile, char* lengthFile) {
     LevelFileContentsStruct_* fonts = TLT_FindNextResourceByType((TLTResourceID)11, 0);
     const char* fontData;
     if (!g_bInMultiplayerMode)
-        fontData = TLT_LoadFileFromLevelBigFile(((char**)fonts->m_data)[0x164 / 4], 0);
+        fontData = TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(GAME_PTR32(char), fonts)[0x164 / 4], 0);
     else
-        fontData = TLT_LoadFileFromLevelBigFile(((char**)fonts->m_data)[0x1c / 4], 0);
-    const char* subtitleData = TLT_LoadFileFromLevelBigFile(((char**)fonts->m_data)[0x14 / 4], 0);
+        fontData = TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(GAME_PTR32(char), fonts)[0x1c / 4], 0);
+    const char* subtitleData = TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(GAME_PTR32(char), fonts)[0x14 / 4], 0);
     if (g_bInMultiplayerMode)
         POPUPS_IN_SECTION = 2;
 

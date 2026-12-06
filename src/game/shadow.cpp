@@ -24,10 +24,9 @@
 // named shadow.cpp because the initialiser's name comes from it, and the unit
 // defines g_texture, file-local as in the image). The rest of the file is in
 // other units.
+#include "game/LevelFileContents.h"
 class CDrawContext;
 struct ShapeFile;
-struct LevelFileContentsStruct_;
-enum TLTResourceID {};
 
 namespace std {
 extern inline float sqrtf(float x)
@@ -181,11 +180,11 @@ public:
 /* inferred: the level resources read here */
 struct ShadowResourceView {
     unsigned char unknown000[404];
-    const char* m_imageName;
+    GAME_PTR32(const char) m_imageName;
     unsigned char unknown198[116];
     int m_hasImage;
     unsigned char unknown210[4];
-    const char* m_image;
+    GAME_PTR32(const char) m_image;
     unsigned char unknown218[4];
     float m_fadeDistance;
     unsigned char unknown220[4];
@@ -202,12 +201,6 @@ struct ShadowResourceView {
     float m_zDeltaMax;
 };
 
-struct TLTResourceView {
-    unsigned char unknown00[8];
-    ShadowResourceView* data;
-};
-
-TLTResourceView* TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_*);
 ShapeFile* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
 extern ShapeFile* g_pImageData;
@@ -285,17 +278,17 @@ CCharacterShadow::CCharacterShadow() {
     m_value68 = 1.0f;
     m_value6C = 0.0f;
     if (!g_pImageData) {
-        g_pImageData = TLT_LoadFileFromLevelBigFile(TLT_FindNextResourceByType((TLTResourceID)11, 0)->data->m_imageName, 0);
-        TLTResourceView* resource = TLT_FindNextResourceByType((TLTResourceID)13, 0);
-        if (resource->data->m_hasImage) {
-            g_pImageData = TLT_LoadFileFromLevelBigFile(resource->data->m_image, 0);
-            g_FadeDistance = resource->data->m_fadeDistance;
-            g_ShadowAlpha = resource->data->m_alpha;
-            g_ProjectionDistance = resource->data->m_projectionDistance;
-            g_ShadowScale = resource->data->m_scale;
-            g_ProjectionHeight = resource->data->m_projectionHeight;
-            g_zDeltaMin = resource->data->m_zDeltaMin;
-            g_zDeltaMax = resource->data->m_zDeltaMax;
+        g_pImageData = TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(ShadowResourceView, TLT_FindNextResourceByType((TLTResourceID)11, 0))->m_imageName, 0);
+        LevelFileContentsStruct_* resource = TLT_FindNextResourceByType((TLTResourceID)13, 0);
+        if (TLT_RESOURCE_DATA(ShadowResourceView, resource)->m_hasImage) {
+            g_pImageData = TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(ShadowResourceView, resource)->m_image, 0);
+            g_FadeDistance = TLT_RESOURCE_DATA(ShadowResourceView, resource)->m_fadeDistance;
+            g_ShadowAlpha = TLT_RESOURCE_DATA(ShadowResourceView, resource)->m_alpha;
+            g_ProjectionDistance = TLT_RESOURCE_DATA(ShadowResourceView, resource)->m_projectionDistance;
+            g_ShadowScale = TLT_RESOURCE_DATA(ShadowResourceView, resource)->m_scale;
+            g_ProjectionHeight = TLT_RESOURCE_DATA(ShadowResourceView, resource)->m_projectionHeight;
+            g_zDeltaMin = TLT_RESOURCE_DATA(ShadowResourceView, resource)->m_zDeltaMin;
+            g_zDeltaMax = TLT_RESOURCE_DATA(ShadowResourceView, resource)->m_zDeltaMax;
         }
         if (g_pImageData) {
             g_texture.Set(g_pImageData, false);

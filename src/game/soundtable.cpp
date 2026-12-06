@@ -8,12 +8,11 @@
 // (inferred). CSoundTable and its nested types are named by the mangled
 // symbols; members, record layouts, the key comparison and the parameter
 // copy are inferred and are not original.
+#include "game/LevelFileContents.h"
 #include "game/GamePtr32.h"
 
 void TLT_CloseFile(void*);
 
-enum TLTResourceID {};
-struct LevelFileContentsStruct_;
 
 // Inferred view of the level resource entry (the level contents file's entry:
 // type, count, then the relocated pointer to its data).
@@ -23,12 +22,6 @@ struct LevelResourceNamesView {
     unsigned char unknown60[4];
     GAME_PTR32(const char) m_animFile;
 };
-struct LevelResourceView {
-    unsigned char unknown00[8];
-    GAME_PTR32(LevelResourceNamesView) m_names;
-};
-
-LevelResourceView* TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_*);
 void* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
 inline void ChangeEndian(short& value) {
@@ -213,9 +206,9 @@ bool CSoundTable::GetSoundEvent(int a, int b, int c, SSoundParms* parms) const {
 }
 
 void CSoundTable::Init(int, int) {
-    LevelResourceView* resource = TLT_FindNextResourceByType((TLTResourceID)12, 0);
-    m_file = (FileView*)TLT_LoadFileFromLevelBigFile(resource->m_names->m_eventFile, 0);
-    m_data = (DataView*)TLT_LoadFileFromLevelBigFile(resource->m_names->m_animFile, 0);
+    LevelFileContentsStruct_* resource = TLT_FindNextResourceByType((TLTResourceID)12, 0);
+    m_file = (FileView*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(LevelResourceNamesView, resource)->m_eventFile, 0);
+    m_data = (DataView*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(LevelResourceNamesView, resource)->m_animFile, 0);
     EndianSwap();
     if (m_file) {
         int base = GAME_ADDR32(m_file);

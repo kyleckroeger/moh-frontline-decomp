@@ -12,21 +12,14 @@
 // skybox_textures.cpp, the compartment members and cache layout follow
 // compartment_reset.cpp; the resource type values and the loaded files'
 // roles are inferred from the calls. The rest of the file is in other units.
+#include "game/LevelFileContents.h"
 class CDB;
-struct LevelFileContentsStruct_;
-enum TLTResourceID {};
 
 struct TLTFileView {
     int unknown00;
-    const char* m_name;
+    GAME_PTR32(const char) m_name;
 };
 
-struct TLTResourceView {
-    unsigned char unknown00[8];
-    TLTFileView* data;
-};
-
-TLTResourceView* TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_*);
 void* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
 class CPTHeader;
@@ -92,14 +85,14 @@ int CCompartment::GetSharedSize() {
 
 void CCompartment::LoadShared() {
     g_GlobalCpt.m_header = 0;
-    TLTResourceView* header = TLT_FindNextResourceByType((TLTResourceID)3, 0);
+    LevelFileContentsStruct_* header = TLT_FindNextResourceByType((TLTResourceID)3, 0);
     if (!header)
         return;
-    TLTResourceView* database = TLT_FindNextResourceByType((TLTResourceID)2, 0);
+    LevelFileContentsStruct_* database = TLT_FindNextResourceByType((TLTResourceID)2, 0);
     if (!database)
         return;
-    const char* databaseName = database->data->m_name;
-    g_GlobalCpt.m_header = (CPTHeader*)TLT_LoadFileFromLevelBigFile(header->data->m_name, &g_SharedCompartmentSize);
+    const char* databaseName = TLT_RESOURCE_DATA(TLTFileView, database)->m_name;
+    g_GlobalCpt.m_header = (CPTHeader*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTFileView, header)->m_name, &g_SharedCompartmentSize);
     g_GlobalCpt.m_database = (CDB*)TLT_LoadFileFromLevelBigFile(databaseName, 0);
     g_GlobalCpt.Init();
     g_GlobalCpt.m_collision.Init(g_GlobalCpt.m_database);

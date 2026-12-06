@@ -12,6 +12,7 @@
 // UserInterface_xfilestime.cpp. CFont, CScreen, CColor and the TLT loaders
 // are named by the symbols; the font's layout (table at +28) and the level
 // resource view are inferred.
+#include "game/LevelFileContents.h"
 extern "C" {
 void* memset(void*, int, unsigned long);
 }
@@ -24,14 +25,8 @@ enum ERenderPriority {};
 /* inferred: the level resource's file names (the font file at +20) */
 struct LevelFileNamesView {
     unsigned char unknown00[20];
-    const char* fontFile;
+    GAME_PTR32(const char) fontFile;
 };
-struct LevelFileContentsStruct_ {
-    unsigned char unknown00[8];
-    LevelFileNamesView* m_data;
-};
-enum TLTResourceID {};
-LevelFileContentsStruct_* TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_*);
 const char* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
 #include "game/CRenderBin.h"
@@ -83,7 +78,7 @@ void InitTimeStampStuff() {
     memset(landmarkDisplayText, 0, 48);
     memset(timestampDisplayText, 0, 48);
     LevelFileContentsStruct_* level = TLT_FindNextResourceByType((TLTResourceID)11, 0);
-    const char* file = TLT_LoadFileFromLevelBigFile(level->m_data->fontFile, 0);
+    const char* file = TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(LevelFileNamesView, level)->fontFile, 0);
     timestampFont = new CFont(file, (ERenderPriority)111);
     timestampFont->SetColor(CColor(128, 128, 128, 128));
     timestampFont->SetScale(1.0f, 1.0f);

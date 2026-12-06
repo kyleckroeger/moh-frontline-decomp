@@ -1,0 +1,96 @@
+# Disc-file formats: on-disc structs, 32-bit offsets and byte order (port-first item 3)
+
+The game loads many files and uses them in place, through structs that mirror the file's layout,
+after turning the file's stored offsets into pointers (research/notes/ptr32.md). For the PC port,
+each format needs one shared header with its on-disc structs: fixed-size fields, every stored
+pointer/offset declared 32 bits (`GAME_PTR32`, include/game/GamePtr32.h) and the byte order on
+the disc written down. The decomp does that one format at a time, keeping the GameCube build
+byte-identical; how the PC side swaps big-endian formats is not decided here (questions below).
+
+## Inventory (2026-12-05, HEAD 8e4629ec)
+
+Units = units whose source loads or reads the format (token grep, scratch/port1/dA/count.sh);
+views = units declaring their own struct for it. Byte order: "LE, swapped" = the GameCube code
+byte-swaps it after loading (so it is little-endian on the disc and the PC skips the swap under
+`GAME_LITTLE_ENDIAN`); "BE, raw" = read as is (big-endian on the disc, the PC needs swapping).
+Ranked by units.
+
+| format | loader(s) | on-disc structs | units / views | shared header | stored offsets | byte order |
+| --- | --- | --- | --- | --- | --- | --- |
+| level contents (levelfile.lfc) | toilet.cpp TLT_LoadLevelContentsFile | header, entry (LevelFileContentsStruct_), pair; per-type records | 25 / 25 | **game/LevelFileContents.h (done)** | header.entries, entry.data, pair value of types 0/4 (names); record views' name fields | LE, swapped |
+| static mesh | staticmesh_init.cpp, staticmesh.cpp | StaticMesh, mesh nodes | 28 / 1 | no | 17 offsetPtr fields (staticmesh_init) | BE, raw |
+| UIStudio screens | IStudioFuncs.cpp, UIStudio.c | screen/group records | 20 / 8 | no | 17 in UIStudio.c (hazards) | BE, raw |
+| AEMS sound banks | sound.cpp, saems*.c, snddrv.c | bank, module headers | 19 / 5 | no | `(int)bank->modules + (int)bank` (21 in snddrv.c) | BE, raw (EA) |
+| weapon parameters | weaponfactory.cpp | weapon property records | 18 / 14 | no | none found | LE, swapped (27 ChangeEndian) |
+| shape files (decal, skybox, particles) | texture_load.cpp, decal, skybox | ShapeFile | 17 / 4 | no | ? | BE, raw |
+| collision database (CDB) | compartment_sharedsize.cpp, cdbobject_init.cpp, cdbobject_offsetptr.cpp | CDB, objects | 11 / 2 | no | 12+7 offsetPtr | BE, raw |
+| fonts (.gfn) | font.cpp (CFont), MakeFont | font header, glyph table | 10 / 0 | no | ? | BE, raw |
+| skeleton | skeleton.cpp CharRelocateSkeleton | CharSkel_t, joints, hierarchy | 9 / 4 | no | joint, hierarchy, bone pointers | LE, swapped |
+| prop BSP tree | propdat.cpp LoadPropBSPTree | PBSPHeader, nodes, leaves | 8 / 1 | no | node/leaf links | LE, swapped |
+| compartment (CPT) | compartment_sharedsize.cpp, compartment_init.cpp, compartment_offsetptr.cpp | CPTHeader | 7 / 2 | no | 28+9 offsetPtr | BE, raw |
+| dynamic mesh | AnimObjFactory.cpp, dmesh.cpp | CDMesh | 7 / 6 | no | ? | BE, raw |
+| motion data (.mvd) | staticobjfactory_patchmvd.cpp | MotionData, frames | 6 / 4 | no | none | LE, swapped |
+| property data (BPD) | propdat.cpp PatchUpAllPropertyData | BPDHeader and ~12 record types | 5 / 1 | no | 23 offsetPtr instantiations | LE, swapped (291 ChangeEndian) |
+| texture pack | texpack.cpp | CTexturePack | 4 / 4 | no | 5 offsetPtr | BE, raw |
+| object collision data | AnimObjFactory.cpp | CObjLocationCollisionData, boxes | 4 / 3 | no | none | LE, swapped |
+| bullet parameters | bulletfactory.cpp | bullet property records | 3 / 0 | no | none | LE, swapped |
+| animation (.emt) | mainloop.cpp, animemot.cpp | AnimFileFormat_t | 3 / 2 | no | 12 relocations | LE, swapped |
+| BIG archives | locatbig.cpp | BIG header, entries | 3 / 0 | no | none (offsets used as numbers) | BE, read by helper |
+| animation plug-ins | anim_callback.cpp | plug-in layouts | 2 / 0 | no | none | either (swapped when the version shows the other order) |
+| sound table event/anim files | soundtable.cpp | key, parameter, entry tables | 1 / 1 | in-file, GAME_PTR32 (2026-11-17) | keys, parms, entries | LE, swapped |
+| script schedules (BIF) | bsbifunc_schedules.cpp | BIFFile | 1 / 1 | no | 1 relocation `(int)` | LE, swapped |
+| text (pumhandler text/index, config, TibText) | pumhandler.cpp, configfile.cpp, TibText.cpp | bytes / index | - | n/a | none | n/a |
+
+"?" = not examined yet. A format is only finished when every view of it is on the header
+(ptr32.md "A format is converted only when every view of it is").
+
+## Converted
+
+### Level contents (levelfile.lfc), 2026-12-05 [port dA]
+
+`include/game/LevelFileContents.h`: `LevelFileContentsHeader` (version, checksum, count,
+`GAME_PTR32` entry table), `LevelFileContentsStruct_` (type, pair count, `GAME_PTR32(TLTPair)`
+data), `TLTPair` (type, `int value`; a value of field type 0 or 4 is a relocated 32-bit address,
+read with `GAME_FROM_ADDR32`), `enum TLTResourceID`, the three lookup functions, and
+`TLT_RESOURCE_DATA(T, entry)` for reading an entry's pairs through a resource type's record view.
+Byte order documented: little-endian on the disc, swapped by the loader.
+
+- Loader: toilet.cpp reads the header and pairs through the shared structs; relocations go
+  through `GAME_ADDR32`/`GAME_FROM_ADDR32`; `ChangeEndian` is empty under `GAME_LITTLE_ENDIAN`.
+  Byte notes: the lookup compares the pair value signed (cmpw) and the loader's null test is
+  unsigned (cmplwi), so the value is `int` and the loader tests `*(unsigned int*)&pair->value`;
+  an anonymous union for the two views renumbers the unit's `@` labels in other units
+  (projectilebullet's stripped object list), so the header has none.
+- Users, 24 units, all VERIFIED with one_unit.py: AnimObjFactory, Pause, UserInterface_init,
+  UserInterface_timestamp, bsbifunc_fog, bsbifunc_schedules, bsutil, bulletfactory,
+  compartment_sharedsize, decal, decal_reset, mainloop_game, objcreate, player_respawn,
+  player_weapon_object_head, projectilebullet, pumhandler, shadow, skybox, sound, soundtable,
+  staticobjfactory, thrown_obj, weaponfactory. Each dropped its own entry view (13 of them
+  declared `LevelFileContentsStruct_` with a typed data pointer; 11 declared
+  `TLT_FindNextResourceByType` returning their own view type: `TLTResourceView*`,
+  `LevelResourceView*`, `PauseResourceView*`), and reads its record through `TLT_RESOURCE_DATA`;
+  the record views' name fields are now `GAME_PTR32`. Units without `include/` on their path got
+  it (player_respawn, weaponfactory, objcreate, compartment_sharedsize, shadow).
+- PC check (clang -fsyntax-only with the port's flags and game_types.h, scratch/port1/dA/pc.sh):
+  no new errors in any of the 25 files; toilet.cpp 6 -> 2 (the remaining two are DwiHashMap.h).
+- Not converted: research/drafts/InitMultiplayer.800a6408.cpp (a draft, own view).
+- The per-type records (tltheader.h in the original) stay per-unit views; several units view the
+  same type (11 = level settings, 13 = player/level resource) with different partial layouts.
+  Merging them into one record per type is the next step for this format.
+
+## Questions for the maintainer / port (not decided here)
+
+1. Big-endian ("BE, raw") formats: the port's note (moh-frontline-pc research_notes/
+   64bit-loaded-data.md "Endianness") recommends `BE<T>` field types in the on-disc structs. Is
+   that the decision? Until it is, the decomp's shared headers only document the byte order and
+   leave the fields as plain `int`/`float`.
+2. Little-endian formats: the PC skips the game's swaps (`GAME_LITTLE_ENDIAN`). This assumes the
+   PC reads the GameCube disc's files unchanged. Confirm (a PC data set re-exported by tools
+   would change it).
+3. `TLT_LoadFileFromLevelBigFile` (and the other TLT loaders) are still declared with different
+   return types per unit (`char*`, `const char*`, `void*`, `ShapeFile*`). Harmless for the
+   GameCube and Itanium mangling; MSVC mangles return types, so a Windows link would see
+   different symbols. Should the TLT functions get one shared declaration (needs casts at the
+   call sites)?
+4. `g_pNumLevelFileContents` is an `int*` global that the loader sets to the entry *count*
+   (`(int*)header->count`), as in the original. The port sees an int-to-pointer cast there.

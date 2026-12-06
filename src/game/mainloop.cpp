@@ -42,6 +42,7 @@
 // table between them needs no construction. The classes and globals are named by the
 // symbols; the object sizes come from the symbols and the other members are
 // opaque here.
+#include "game/LevelFileContents.h"
 
 
 
@@ -158,14 +159,6 @@ struct LevelSettingsView {
     unsigned char unknown1b4[168];
     LevelValue value25c;
 };
-
-struct LevelFileContentsStruct_ {
-    unsigned char unknown00[8];
-    LevelSettingsView* m_data;
-};
-
-enum TLTResourceID {};
-LevelFileContentsStruct_* TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_*);
 
 class ISceneNode;
 
@@ -870,8 +863,8 @@ void Gameloop_Init(void (*progress)(CSprite*, CSprite*, float), CSprite* backgro
 void LoadLevelSettings() {
     int i;
     LevelFileContentsStruct_* level = TLT_FindNextResourceByType((TLTResourceID)13, 0);
-    float valueA = level->m_data->fov.f;
-    float valueB = level->m_data->fovMultiplayer.f;
+    float valueA = TLT_RESOURCE_DATA(LevelSettingsView, level)->fov.f;
+    float valueB = TLT_RESOURCE_DATA(LevelSettingsView, level)->fovMultiplayer.f;
     int mission;
     int stage;
     if (g_bInMultiplayerMode) {
@@ -886,52 +879,52 @@ void LoadLevelSettings() {
     char* time = umTable.GetText(index + 476);
     SetLandmarkStampString(landmark);
     SetTimeStampString(time);
-    g_Shell.m_value10 = level->m_data->value25c.i;
+    g_Shell.m_value10 = TLT_RESOURCE_DATA(LevelSettingsView, level)->value25c.i;
     for (i = 0; i < g_NumPlayers; i++) {
         CPlayerObject* player = g_pPlayers[i];
         player->m_camera.SetNear(valueA);
         player->m_camera.SetFar(valueB);
     }
     CColor color(0, 0, 0, 128);
-    color.r = level->m_data->fogColor[0].i;
-    color.g = level->m_data->fogColor[1].i;
-    color.b = level->m_data->fogColor[2].i;
-    SetFog(color, level->m_data->fogNear.f, level->m_data->fogFar.f);
-    color.r = level->m_data->clearColor[0].i;
-    color.g = level->m_data->clearColor[1].i;
-    color.b = level->m_data->clearColor[2].i;
+    color.r = TLT_RESOURCE_DATA(LevelSettingsView, level)->fogColor[0].i;
+    color.g = TLT_RESOURCE_DATA(LevelSettingsView, level)->fogColor[1].i;
+    color.b = TLT_RESOURCE_DATA(LevelSettingsView, level)->fogColor[2].i;
+    SetFog(color, TLT_RESOURCE_DATA(LevelSettingsView, level)->fogNear.f, TLT_RESOURCE_DATA(LevelSettingsView, level)->fogFar.f);
+    color.r = TLT_RESOURCE_DATA(LevelSettingsView, level)->clearColor[0].i;
+    color.g = TLT_RESOURCE_DATA(LevelSettingsView, level)->clearColor[1].i;
+    color.b = TLT_RESOURCE_DATA(LevelSettingsView, level)->clearColor[2].i;
     g_screen.SetClearColor(color);
     CVector3 direction;
-    color.r = level->m_data->ambientColor[0].i;
-    color.g = level->m_data->ambientColor[1].i;
-    color.b = level->m_data->ambientColor[2].i;
-    float intensity = level->m_data->ambientIntensity.f;
+    color.r = TLT_RESOURCE_DATA(LevelSettingsView, level)->ambientColor[0].i;
+    color.g = TLT_RESOURCE_DATA(LevelSettingsView, level)->ambientColor[1].i;
+    color.b = TLT_RESOURCE_DATA(LevelSettingsView, level)->ambientColor[2].i;
+    float intensity = TLT_RESOURCE_DATA(LevelSettingsView, level)->ambientIntensity.f;
     CLight::SetDefaultLight((CLight::EDefaultLights)0, direction, color, intensity);
-    color.r = level->m_data->lights[0].color[0].i;
-    color.g = level->m_data->lights[0].color[1].i;
-    color.b = level->m_data->lights[0].color[2].i;
-    direction.x = level->m_data->lights[0].direction[0].f;
-    direction.y = level->m_data->lights[0].direction[1].f;
-    direction.z = level->m_data->lights[0].direction[2].f;
+    color.r = TLT_RESOURCE_DATA(LevelSettingsView, level)->lights[0].color[0].i;
+    color.g = TLT_RESOURCE_DATA(LevelSettingsView, level)->lights[0].color[1].i;
+    color.b = TLT_RESOURCE_DATA(LevelSettingsView, level)->lights[0].color[2].i;
+    direction.x = TLT_RESOURCE_DATA(LevelSettingsView, level)->lights[0].direction[0].f;
+    direction.y = TLT_RESOURCE_DATA(LevelSettingsView, level)->lights[0].direction[1].f;
+    direction.z = TLT_RESOURCE_DATA(LevelSettingsView, level)->lights[0].direction[2].f;
     direction.Normalize();
-    intensity = level->m_data->lights[0].intensity.f;
+    intensity = TLT_RESOURCE_DATA(LevelSettingsView, level)->lights[0].intensity.f;
     CLight::SetDefaultLight((CLight::EDefaultLights)1, direction, color, intensity);
-    color.r = level->m_data->lights[1].color[0].i;
-    color.g = level->m_data->lights[1].color[1].i;
-    color.b = level->m_data->lights[1].color[2].i;
-    direction.x = level->m_data->lights[1].direction[0].f;
-    direction.y = level->m_data->lights[1].direction[1].f;
-    direction.z = level->m_data->lights[1].direction[2].f;
+    color.r = TLT_RESOURCE_DATA(LevelSettingsView, level)->lights[1].color[0].i;
+    color.g = TLT_RESOURCE_DATA(LevelSettingsView, level)->lights[1].color[1].i;
+    color.b = TLT_RESOURCE_DATA(LevelSettingsView, level)->lights[1].color[2].i;
+    direction.x = TLT_RESOURCE_DATA(LevelSettingsView, level)->lights[1].direction[0].f;
+    direction.y = TLT_RESOURCE_DATA(LevelSettingsView, level)->lights[1].direction[1].f;
+    direction.z = TLT_RESOURCE_DATA(LevelSettingsView, level)->lights[1].direction[2].f;
     direction.Normalize();
-    intensity = level->m_data->lights[1].intensity.f;
+    intensity = TLT_RESOURCE_DATA(LevelSettingsView, level)->lights[1].intensity.f;
     CLight::SetDefaultLight((CLight::EDefaultLights)2, direction, color, intensity);
-    color.r = level->m_data->lights[2].color[0].i;
-    color.g = level->m_data->lights[2].color[1].i;
-    color.b = level->m_data->lights[2].color[2].i;
-    direction.x = level->m_data->lights[2].direction[0].f;
-    direction.y = level->m_data->lights[2].direction[1].f;
-    direction.z = level->m_data->lights[2].direction[2].f;
+    color.r = TLT_RESOURCE_DATA(LevelSettingsView, level)->lights[2].color[0].i;
+    color.g = TLT_RESOURCE_DATA(LevelSettingsView, level)->lights[2].color[1].i;
+    color.b = TLT_RESOURCE_DATA(LevelSettingsView, level)->lights[2].color[2].i;
+    direction.x = TLT_RESOURCE_DATA(LevelSettingsView, level)->lights[2].direction[0].f;
+    direction.y = TLT_RESOURCE_DATA(LevelSettingsView, level)->lights[2].direction[1].f;
+    direction.z = TLT_RESOURCE_DATA(LevelSettingsView, level)->lights[2].direction[2].f;
     direction.Normalize();
-    intensity = level->m_data->lights[2].intensity.f;
+    intensity = TLT_RESOURCE_DATA(LevelSettingsView, level)->lights[2].intensity.f;
     CLight::SetDefaultLight((CLight::EDefaultLights)3, direction, color, intensity);
 }

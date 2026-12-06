@@ -18,6 +18,7 @@
 // pooled; the bsbifunc.cpp unit places it. The schedule, sound schedule and pop-up
 // handler classes are named by the symbols; their sizes come from the original and
 // their members are inferred.
+#include "game/LevelFileContents.h"
 void DebugMsg(const char*, ...);
 class BSObject;
 typedef bool (*ScheduleFn)(BSObject*, int, int, int, int*, int*);
@@ -50,14 +51,6 @@ bool DoTargetCheck(BSObject*, int, int, int, int*, int*);
 bool DoCorpseSearch(BSObject*, int, int, int, int*, int*);
 bool DoBuddyPlayerCheck(BSObject*, int, int, int, int*, int*);
 bool DoMMGPointCheck(BSObject*, int, int, int, int*, int*);
-
-enum TLTResourceID {};
-/* inferred: the level resource's file names (the built-in table file second) */
-struct LevelFileContentsStruct_ {
-    unsigned char unknown00[8];
-    char** m_data;
-};
-LevelFileContentsStruct_* TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_*);
 void* TLT_LoadFileFromLevelBigFile(const char*, int*);
 int BSBifuncInvalid(int**, void*);
 LevelFileContentsStruct_* TLT_FindNextResourceByTypeAndVal(TLTResourceID, int, int, LevelFileContentsStruct_*);
@@ -162,7 +155,7 @@ static inline void ChangeEndian(short& value) {
 int BSResetBIFuncs() {
     TLT_FindNextResourceByType((TLTResourceID)11, 0);
     LevelFileContentsStruct_* resource = TLT_FindNextResourceByType((TLTResourceID)1, 0);
-    int* file = (int*)TLT_LoadFileFromLevelBigFile(resource->m_data[1], 0);
+    int* file = (int*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(GAME_PTR32(char), resource)[1], 0);
     ChangeEndian(file[1]);
     ChangeEndian(file[2]);
     ChangeEndian(file[3]);
@@ -232,7 +225,7 @@ static inline void SwapEntry(BIFEntry& entry) {
 int BSInitBIFuncs() {
     TLT_FindNextResourceByType((TLTResourceID)11, 0);
     LevelFileContentsStruct_* resource = TLT_FindNextResourceByType((TLTResourceID)1, 0);
-    BIFFile* file = (BIFFile*)TLT_LoadFileFromLevelBigFile(resource->m_data[1], 0);
+    BIFFile* file = (BIFFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(GAME_PTR32(char), resource)[1], 0);
     ChangeEndian(file->m_version);
     ChangeEndian(file->m_checksum);
     ChangeEndian(file->m_count);

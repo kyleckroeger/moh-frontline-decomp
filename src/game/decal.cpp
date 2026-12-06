@@ -37,6 +37,7 @@
 // of this view (the scene-node defaults of Moh2.cpp, CRenderBin's Init and
 // IsUsed) are declared without one; the compiler's copies of the bases' weak
 // inline destructors are weak duplicates.
+#include "game/LevelFileContents.h"
 class CDmaTag;
 class CDmaPacket;
 class CBullet;
@@ -117,8 +118,6 @@ public:
 
 class CScreen;
 struct ShapeFile;
-struct LevelFileContentsStruct_;
-enum TLTResourceID {};
 
 void DebugMsg(const char*, ...);
 void* TLT_LoadFileFromLevelBigFile(const char*, int*);
@@ -127,7 +126,7 @@ struct DecalParam {
     int key;
     union {
         float value;
-        const char* name;
+        GAME_PTR32(const char) name;
     };
 };
 
@@ -137,13 +136,6 @@ struct DecalResourceData {
     DecalParam m_params[6]; /* six pairs per decal type */
 };
 
-struct TLTResourceView {
-    int data00;
-    int data04;
-    DecalResourceData* data;
-};
-
-TLTResourceView* TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_*);
 
 class CTexture {
 public:
@@ -229,7 +221,7 @@ public:
     CBulletDecalTextureBin m_bins[13];
     BulletDecal* m_decals;
     int m_active;
-    TLTResourceView* m_resource;
+    LevelFileContentsStruct_* m_resource;
 };
 
 extern CBulletDecalManager g_BulletDecalManager;
@@ -280,32 +272,32 @@ static inline void InitDecalList() {
 }
 
 void CBulletDecalManager::Init__NotTheVirtualOne() {
-    TLTResourceView* resource;
+    LevelFileContentsStruct_* resource;
     int i;
 
     m_decals = g_DecalList;
     InitDecalList();
     resource = TLT_FindNextResourceByType((TLTResourceID)20, 0);
-    if ((m_resource = resource)->data->m_count > 13) {
+    if (TLT_RESOURCE_DATA(DecalResourceData, (m_resource = resource))->m_count > 13) {
         DebugMsg("WARNING:  WARNING:  WARNING:  WARNING:  WARNING:  WARNING:  \n");
         DebugMsg("WARNING:  The engine is only aware of %d number of decals while\n", 13);
-        DebugMsg("decal.crp is specifying %d.  That's wasting memory\n", resource->data->m_count);
-    } else if (resource->data->m_count < 13) {
+        DebugMsg("decal.crp is specifying %d.  That's wasting memory\n", TLT_RESOURCE_DATA(DecalResourceData, resource)->m_count);
+    } else if (TLT_RESOURCE_DATA(DecalResourceData, resource)->m_count < 13) {
         DebugMsg("WARNING:  WARNING:  WARNING:  WARNING:  WARNING:  WARNING:  \n");
         DebugMsg("WARNING:  The engine is aware of %d number of decals while\n", 13);
-        DebugMsg("decal.crp is specifying %d.\n", resource->data->m_count);
+        DebugMsg("decal.crp is specifying %d.\n", TLT_RESOURCE_DATA(DecalResourceData, resource)->m_count);
         DebugMsg("Either specify more in decal.crp or reduce the engine number\n");
     }
     for (i = 0; i < 13; i++) {
         int size;
         const char* name;
-        if (i < resource->data->m_count)
-            name = ((DecalParam*)resource->data)[(unsigned int)(i * 6 + 1)].name;
+        if (i < TLT_RESOURCE_DATA(DecalResourceData, resource)->m_count)
+            name = ((DecalParam*)TLT_RESOURCE_DATA(DecalResourceData, resource))[(unsigned int)(i * 6 + 1)].name;
         else
-            name = resource->data->m_params[0].name;
+            name = TLT_RESOURCE_DATA(DecalResourceData, resource)->m_params[0].name;
         m_bins[i].Init((ShapeFile*)TLT_LoadFileFromLevelBigFile(name, &size));
         AddChild(&m_bins[i]);
-        resource->data->m_params[(unsigned int)(i * 6) + 5].value *= 3.14159265f / 180.0;
+        TLT_RESOURCE_DATA(DecalResourceData, resource)->m_params[(unsigned int)(i * 6) + 5].value *= 3.14159265f / 180.0;
     }
     m_active = 0;
     g_scene.Add(*this);

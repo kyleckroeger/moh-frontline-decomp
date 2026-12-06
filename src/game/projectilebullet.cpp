@@ -72,6 +72,7 @@
 // type numbers are inferred. CVector3 is a double-pair view (copies move
 // doubleword pairs). The accessors are inline in the original (weak
 // symbols); they are defined __declspec(weak) in the original text order.
+#include "game/LevelFileContents.h"
 #include <dolphin/gx.h>
 #include <math.h>
 
@@ -469,16 +470,10 @@ public:
     int unknown00[16];
 };
 
-enum TLTResourceID {};
 struct LevelFileInfo {
     unsigned char unknown00[4];
-    const char* m_name;
+    GAME_PTR32(const char) m_name;
 };
-struct LevelFileContentsStruct_ {
-    unsigned char unknown00[8];
-    LevelFileInfo* m_info;
-};
-LevelFileContentsStruct_* TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_*);
 ShapeFile* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
 /* Inferred: a render tag's link and its tracer. */
@@ -762,7 +757,7 @@ void CProjectileBullet::Init(EProjectileBulletTypes type, ProjectileBulletProper
     if (!g_BulletBin.m_loaded) {
         g_BulletBin.m_loaded = true;
         LevelFileContentsStruct_* entry = TLT_FindNextResourceByType((TLTResourceID)13, 0);
-        g_BulletBin.m_texture.Set(TLT_LoadFileFromLevelBigFile(entry->m_info->m_name, 0), false);
+        g_BulletBin.m_texture.Set(TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(LevelFileInfo, entry)->m_name, 0), false);
     }
 }
 

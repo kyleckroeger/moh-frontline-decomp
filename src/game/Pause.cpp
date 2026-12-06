@@ -23,6 +23,7 @@
 // The file is compiled with deferred inlining and its functions are written
 // here in reverse image order (the compiler emits them reversed), which gives
 // the original .rodata order PauseInit addresses from the section base.
+#include "game/LevelFileContents.h"
 extern "C" int strncmp(const char*, const char*, unsigned long);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 
@@ -31,9 +32,7 @@ extern "C" void* memcpy(void*, const void*, unsigned long);
 
 enum PauseState {};
 enum ERenderPriority {};
-enum TLTResourceID {};
 struct UISParam_t;
-struct LevelFileContentsStruct_;
 
 template <class T>
 T MathFunClamp(T, T, T);
@@ -50,15 +49,9 @@ void* TLT_LoadFileFromLevelBigFile(const char*, int*);
 /* inferred: the level's pause-font resource (the file name at +356) */
 struct PauseResourceData {
     unsigned char unknown000[356];
-    const char* m_font;
+    GAME_PTR32(const char) m_font;
 };
 
-struct PauseResourceView {
-    unsigned char unknown00[8];
-    PauseResourceData* data;
-};
-
-PauseResourceView* TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_*);
 
 #include "game/CScreen.h"
 
@@ -260,8 +253,8 @@ void Pause::PauseInit() {
     memcpy(m_vertices, vertices, sizeof(vertices));
     CScreen* screen = CScreen::GetCurrent();
     if (screen) {
-        PauseResourceView* resource = TLT_FindNextResourceByType((TLTResourceID)11, 0);
-        const char* file = (const char*)TLT_LoadFileFromLevelBigFile(resource->data->m_font, 0);
+        LevelFileContentsStruct_* resource = TLT_FindNextResourceByType((TLTResourceID)11, 0);
+        const char* file = (const char*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(PauseResourceData, resource)->m_font, 0);
         m_font = new CFont(file, (ERenderPriority)111);
         m_font->SetColor(CColor(63, 63, 63, 128));
         m_font->SetScale(1.0f, 1.0f);

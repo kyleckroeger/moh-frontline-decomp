@@ -1,4 +1,5 @@
 // bsutil.cpp: behaviour-script utilities.
+#include "game/LevelFileContents.h"
 extern "C" void MEM_free(void*);
 
 #include "game/DwiHashMap.h"
@@ -55,20 +56,10 @@ struct BSClass_struct {
 
 struct LevelFileResourceView {
     unsigned char unknown00[4];
-    char* m_name;
+    GAME_PTR32(char) m_name;
     unsigned char unknown08[588];
     int m_messageListSize;
 };
-
-struct LevelFileContentsStruct_ {
-    unsigned char unknown00[8];
-    LevelFileResourceView* m_resource;
-};
-
-enum TLTResourceID {};
-
-LevelFileContentsStruct_* TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_*);
-void TLT_InitResourceType(void (*)(LevelFileContentsStruct_*), TLTResourceID);
 void BSUtilPreLoadScriptCallback(LevelFileContentsStruct_*);
 void* BSUtilGetMemory(int, int);
 
@@ -173,7 +164,7 @@ inline int Align16(int size) {
 }
 
 void BSUtilInitScriptingSystem(bool reset) {
-    g_iBSMessageRegistrationListSize = TLT_FindNextResourceByType((TLTResourceID)13, 0)->m_resource->m_messageListSize;
+    g_iBSMessageRegistrationListSize = TLT_RESOURCE_DATA(LevelFileResourceView, TLT_FindNextResourceByType((TLTResourceID)13, 0))->m_messageListSize;
     if (g_iBSMessageRegistrationListSize <= 0)
         g_iBSMessageRegistrationListSize = 3200;
     int size = Align16(BSEventGetMemoryRequirements());
@@ -220,8 +211,8 @@ void BSUtilInitScriptingSystem(bool reset) {
         g_pcClassList = classList;
     if (!reset)
         TLT_InitResourceType(BSUtilPreLoadScriptCallback, (TLTResourceID)7);
-    char* properties = TLT_FindNextResourceByType((TLTResourceID)5, 0)->m_resource->m_name;
-    LoadPropBSPTree(TLT_FindNextResourceByType((TLTResourceID)4, 0)->m_resource->m_name, reset);
+    char* properties = TLT_RESOURCE_DATA(LevelFileResourceView, TLT_FindNextResourceByType((TLTResourceID)5, 0))->m_name;
+    LoadPropBSPTree(TLT_RESOURCE_DATA(LevelFileResourceView, TLT_FindNextResourceByType((TLTResourceID)4, 0))->m_name, reset);
     LoadPropertyData(properties, reset);
 }
 
@@ -293,7 +284,7 @@ int BSUtilComputeClassMemoryRequirements(BSClass_struct* cls) {
 void BSUtilPreLoadScriptCallback(LevelFileContentsStruct_* contents) {
     char name[64];
     BSClass_struct* cls;
-    strcpy(name, contents->m_resource->m_name);
+    strcpy(name, TLT_RESOURCE_DATA(LevelFileResourceView, contents)->m_name);
     name[strlen(name) - 4] = 0;
     BSFileGetClass(name, &cls);
 }

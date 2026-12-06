@@ -44,3 +44,6 @@ fields there, then convert its loader and its users.
 - soundtable (2026-11-17): the key, parameter and entry tables, its `ChangeEndian` helpers, and
   its view of the level resource entry (`LevelResourceView`, `LevelResourceNamesView`; the level
   contents format's other views are not converted yet).
+- level contents (2026-12-05, port dA): include/game/LevelFileContents.h (header, entry, pair;
+  byte order documented), the loader (toilet.cpp) and all 24 units that read it; the record
+  views' name fields are GAME_PTR32. Per-format status: research/notes/disc-formats.md.

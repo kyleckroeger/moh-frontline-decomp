@@ -37,6 +37,7 @@
    (coalesced temp copies the original's colouring shows), and the variant
    loop's entry fields are indexed with '(int)(i * 3)' so the entry offset
    becomes the last strength-reduced induction variable, as in the original. */
+#include "game/LevelFileContents.h"
 extern "C" void* bsearch(const void*, const void*, unsigned long, unsigned long, int (*)(const void*, const void*));
 
 inline void* operator new(unsigned long, void* p) { return p; }
@@ -120,11 +121,6 @@ struct ObjectDefinitionView {
     int m_recycled;
 };
 
-struct LevelFileContentsStruct_ {
-    int data00;
-    int data04;
-    ObjectDefinitionView* m_definition;
-};
 
 struct StaticObjectTemplate {
     CStaticMesh* GetMesh() { if (m_meshSlot.m_index >= 0) return (CStaticMesh*)m_meshSlot.m_mesh; return 0; }
@@ -397,16 +393,13 @@ int CompareStaticObjectDefinitions(const void*, const void*);
 #include "game/DwiHashMap.h"
 
 void DebugMsg(const char*, ...);
-
-enum TLTResourceID {};
-LevelFileContentsStruct_* TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_*);
 LevelFileContentsStruct_* TLT_FindNextResourceByTypeAndVal(TLTResourceID, int, int, LevelFileContentsStruct_*);
 void* TLT_LoadFromRepository(const char*, int*, bool*);
 extern "C" void qsort(void*, unsigned long, unsigned long, int (*)(const void*, const void*));
 
 struct StaticDefView {
     int data00;
-    const char* m_meshName;
+    GAME_PTR32(const char) m_meshName;
     int data08;
     int m_id;
     int data10;
@@ -416,7 +409,7 @@ struct StaticDefView {
     int data20;
     int m_noFog;
     int data28;
-    const char* m_motionName;
+    GAME_PTR32(const char) m_motionName;
 };
 
 struct LevelDefView {
@@ -425,24 +418,24 @@ struct LevelDefView {
     int data08;
     int data0c;
     int data10;
-    const char* m_meshName;
+    GAME_PTR32(const char) m_meshName;
     unsigned char unknown18[36];
     int m_id;
 };
 
 struct AIDefView {
     unsigned char unknown00[60];
-    const char* m_meshName;
+    GAME_PTR32(const char) m_meshName;
     unsigned char unknown40[52];
     int m_id;
 };
 
 struct VariantEntryView {
-    const char* m_meshName;
+    GAME_PTR32(const char) m_meshName;
     int data04;
     int m_flags;
     int data0c;
-    const char* m_motionName;
+    GAME_PTR32(const char) m_motionName;
     int data14;
 };
 
@@ -486,7 +479,7 @@ struct LevelField {
     union {
         int i;
         float f;
-        const char* s;
+        GAME_PTR32(const char) s;
     };
 };
 
@@ -496,7 +489,7 @@ struct LevelFileInfo {
 
 inline void Unlit(CStaticMesh* m) { m->EnableLighting(false); }
 inline void Unfog(CStaticMesh* m) { m->EnableFogging(false); }
-#define DEF(type, r) ((type*)(r)->m_definition)
+#define DEF(type, r) TLT_RESOURCE_DATA(type, r)
 
 void CStaticObjectFactory::Init() {
     LevelFileContentsStruct_* r;
@@ -581,15 +574,15 @@ void CStaticObjectFactory::Init() {
         for (r = TLT_FindNextResourceByType((TLTResourceID)21, 0); r; r = TLT_FindNextResourceByType((TLTResourceID)21, r)) {
             for (int i = 0; i < DEF(VariantDefView, r)->m_count; i++) {
                 g_pStaticObjectTemplates[count].m_id = DEF(VariantDefView, r)->m_id;
-                g_pStaticObjectTemplates[count].m_flags = ((LevelFileInfo*)(r)->m_definition)->fields[(int)(i * 3) + 6].i;
+                g_pStaticObjectTemplates[count].m_flags = TLT_RESOURCE_DATA(LevelFileInfo, r)->fields[(int)(i * 3) + 6].i;
                 g_pStaticObjectTemplates[count].m_flags |= 8;
                 g_pStaticObjectTemplates[count].m_contents = r;
                 g_pStaticObjectTemplates[count].m_variant = i;
-                if (((const char**)&((LevelFileInfo*)(r)->m_definition)->fields[i * 3 + 7])[1]) {
+                if (((GAME_PTR32(const char)*)&TLT_RESOURCE_DATA(LevelFileInfo, r)->fields[i * 3 + 7])[1]) {
                     int size = 0;
                     bool cached = false;
                     g_pStaticObjectTemplates[count].m_motionData =
-                        (MotionData*)TLT_LoadFromRepository(((const char**)&((LevelFileInfo*)(r)->m_definition)->fields[i * 3 + 7])[1], &size, &cached);
+                        (MotionData*)TLT_LoadFromRepository(((GAME_PTR32(const char)*)&TLT_RESOURCE_DATA(LevelFileInfo, r)->fields[i * 3 + 7])[1], &size, &cached);
                     if (!cached)
                         PatchUpMVDFile(g_pStaticObjectTemplates[count].m_motionData);
                 } else {
@@ -597,7 +590,7 @@ void CStaticObjectFactory::Init() {
                 }
                 int size;
                 bool cached;
-                void* data = TLT_LoadFromRepository(((LevelFileInfo*)(r)->m_definition)->fields[(int)(i * 3) + 5].s, &size, &cached);
+                void* data = TLT_LoadFromRepository(TLT_RESOURCE_DATA(LevelFileInfo, r)->fields[(int)(i * 3) + 5].s, &size, &cached);
                 if (g_pStaticObjectTemplates[count].m_flags & 2)
                     g_pStaticObjectTemplates[count].CreateAnimMesh(data, !cached);
                 else
@@ -797,7 +790,7 @@ CStaticObject* CStaticObjectFactory::AllocateStaticObject(int id, int variant) {
     key.m_variant = variant;
     t = (StaticObjectTemplate*)bsearch(&key, g_pStaticObjectTemplates, g_numTemplates, sizeof(StaticObjectTemplate), CompareStaticObjectDefinitions);
     if (t->m_flags & 8) {
-        if (variant == 0 && t->m_contents->m_definition->m_hasAI != 0) {
+        if (variant == 0 && TLT_RESOURCE_DATA(ObjectDefinitionView, t->m_contents)->m_hasAI != 0) {
             StaticAIObjectSlotView* slot = g_pStaticAIObjectFreeList;
             if (!slot) {
                 DebugMsg("Static object factory memory is used up.  Unable to allocate hierobject with AI 0x%x\n", id);
@@ -837,7 +830,7 @@ CStaticObject* CStaticObjectFactory::AllocateStaticObject(int id, int variant) {
             object = (CStaticObject*)new (slot) CAttachableObject(t->GetMesh(), t->NumFrames(), t->TicksPerFrame(), 0, 0, 0, 0);
     } else if (t->m_flags & 4) {
         void* slot;
-        if (t->m_contents->m_definition->m_recycled != 0) {
+        if (TLT_RESOURCE_DATA(ObjectDefinitionView, t->m_contents)->m_recycled != 0) {
             int index = g_iRecycledThrownObjectsIndex % g_iMaxRecycledThrownObjects;
             if (g_iRecycledThrownObjectsIndex >= g_iMaxRecycledThrownObjects) {
                 int last = index > 0 ? index - 1 : g_iMaxRecycledThrownObjects - 1;

@@ -19,6 +19,7 @@
 // block is defined here, its .sbss variables are declared extern (the
 // file-local ones marked). The creators before them are not part of this
 // unit.
+#include "game/LevelFileContents.h"
 extern "C" void* memset(void*, int, unsigned long);
 class ISceneNode;
 struct ProximityDataView;
@@ -80,13 +81,6 @@ struct DelayDestroyEntry {
 static GermanCreationEntry g_pGermanCreationQueue[15];
 static DelayDestroyEntry g_pDelayDestroyList[10];
 
-struct LevelFileContentsStruct_;
-enum TLTResourceID {};
-struct TLTResourceView {
-    unsigned char unknown00[8];
-    char* data;
-};
-TLTResourceView* TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_*);
 void* BSUtilGetMemory(int, int);
 
 extern void* g_pBoxList;
@@ -245,7 +239,7 @@ void InitObjectCreators() {
     g_delayDestroyHead = 0;
     g_delayDestroyTail = 0;
     g_numActiveSoldiers = 0;
-    g_maxActiveSoldiers = *(int*)(TLT_FindNextResourceByType((TLTResourceID)13, 0)->data + 0x1c4);
+    g_maxActiveSoldiers = *(int*)(TLT_RESOURCE_DATA(char, TLT_FindNextResourceByType((TLTResourceID)13, 0)) + 0x1c4);
     g_iNumGermansQueuedThisFrame = 0;
     g_iGermanCreationQueueHeadIndex = 0;
     g_iGermanCreationQueueTailIndex = 0;
@@ -254,7 +248,7 @@ void InitObjectCreators() {
         g_pGermanCreationQueue[j].index = -1;
         g_pGermanCreationQueue[j].data08 = 0;
     }
-    g_fDumpObjectCollisionRadius = *(float*)(TLT_FindNextResourceByType((TLTResourceID)11, 0)->data + 500);
+    g_fDumpObjectCollisionRadius = *(float*)(TLT_RESOURCE_DATA(char, TLT_FindNextResourceByType((TLTResourceID)11, 0)) + 500);
     g_DumpObjectContainer.Clear();
     g_iNumberOfEnemiesSpawned = 0;
 }

@@ -24,33 +24,26 @@
 // table position (+28), its size and allocator and the factory's members are
 // inferred. The helper members are defined out of the class at the end of the
 // file; the factory's calls instantiate them (weak, thrown then projectile).
+#include "game/LevelFileContents.h"
 extern "C" int strcmp(const char*, const char*);
 void* DWI_alloc(const char*, int, int);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 void DebugMsg(const char*, ...);
 void TLT_CloseFile(void*);
 
-enum TLTResourceID {};
-struct LevelFileContentsStruct_;
 
 // Inferred view of the level resource entry and its file names.
 struct BulletFileNamesView {
     unsigned char unknown000[36];
-    const char* m_easy;
+    GAME_PTR32(const char) m_easy;
     unsigned char unknown028[4];
-    const char* m_normal;
+    GAME_PTR32(const char) m_normal;
     unsigned char unknown030[4];
-    const char* m_hard;
+    GAME_PTR32(const char) m_hard;
     unsigned char unknown038[468];
-    const char* m_multiplayer;
+    GAME_PTR32(const char) m_multiplayer;
 };
 
-struct LevelResourceView {
-    unsigned char unknown00[8];
-    BulletFileNamesView* m_names;
-};
-
-LevelResourceView* TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_*);
 void* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
 class CShellMenu {
@@ -442,23 +435,23 @@ void CBulletFactory::LoadBulletGUISprites() {
 void CBulletFactory::LoadBulletParameters() {
     short offset;
     char* file;
-    LevelResourceView* resource = TLT_FindNextResourceByType((TLTResourceID)11, 0);
+    LevelFileContentsStruct_* resource = TLT_FindNextResourceByType((TLTResourceID)11, 0);
     if (g_bInMultiplayerMode) {
-        file = (char*)TLT_LoadFileFromLevelBigFile(resource->m_names->m_multiplayer, 0);
+        file = (char*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(BulletFileNamesView, resource)->m_multiplayer, 0);
     } else {
         switch (g_Shell.Get_currentDifficulty()) {
         case 1:
-            file = (char*)TLT_LoadFileFromLevelBigFile(resource->m_names->m_easy, 0);
+            file = (char*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(BulletFileNamesView, resource)->m_easy, 0);
             break;
         case 2:
-            file = (char*)TLT_LoadFileFromLevelBigFile(resource->m_names->m_normal, 0);
+            file = (char*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(BulletFileNamesView, resource)->m_normal, 0);
             break;
         case 3:
-            file = (char*)TLT_LoadFileFromLevelBigFile(resource->m_names->m_hard, 0);
+            file = (char*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(BulletFileNamesView, resource)->m_hard, 0);
             break;
         default:
             DebugMsg("Unknown difficulty level.  Assuming Level TE\n");
-            file = (char*)TLT_LoadFileFromLevelBigFile(resource->m_names->m_easy, 0);
+            file = (char*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(BulletFileNamesView, resource)->m_easy, 0);
             break;
         }
     }

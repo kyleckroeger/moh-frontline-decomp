@@ -14,6 +14,7 @@
 // and BSGO_Basic in the order of __vt__10BSGO_Basic; the schedule (BSSchedule's
 // size is not known), colour (built by an inline constructor), resource and
 // fog-resource views and the built-in record view are inferred.
+#include "game/LevelFileContents.h"
 class CCollision;
 class CDrawContext;
 class CMatrix;
@@ -51,8 +52,6 @@ extern BSSchedule g_CorpseSearchSchedule;
 #include "game/CColor.h"
 
 
-enum TLTResourceID {};
-struct LevelFileContentsStruct_;
 
 struct FogResourceView {
     unsigned char unknown00[148];
@@ -67,12 +66,6 @@ struct FogResourceView {
     float farDistance;
 };
 
-struct TLTResourceView {
-    unsigned char unknown00[8];
-    FogResourceView* data;
-};
-
-TLTResourceView* TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_*);
 void SetFog(CColor&, float, float);
 
 struct BSBuiltinView {
@@ -100,10 +93,10 @@ void BIFunc_StopCorpseSearch(int** stack, void* object) {
 }
 
 void BIFunc_SetDefaultFogParams(int** stack, void*) {
-    TLTResourceView* resource = TLT_FindNextResourceByType((TLTResourceID)13, 0);
+    LevelFileContentsStruct_* resource = TLT_FindNextResourceByType((TLTResourceID)13, 0);
     if (resource) {
         CColor color(0, 0, 0, 128);
-        FogResourceView* fog = resource->data;
+        FogResourceView* fog = TLT_RESOURCE_DATA(FogResourceView, resource);
         color.r = fog->red;
         color.g = fog->green;
         color.b = fog->blue;
@@ -121,9 +114,9 @@ void BIFunc_SetFogParams(int** stack, void*) {
     float blue = *(float*)(*stack - (count - 5));
     CColor color(0, 0, 0, 128);
     if (red < 0.0f || green < 0.0f || blue < 0.0f) {
-        TLTResourceView* resource = TLT_FindNextResourceByType((TLTResourceID)13, 0);
+        LevelFileContentsStruct_* resource = TLT_FindNextResourceByType((TLTResourceID)13, 0);
         if (resource) {
-            FogResourceView* fog = resource->data;
+            FogResourceView* fog = TLT_RESOURCE_DATA(FogResourceView, resource);
             color.r = fog->red;
             color.g = fog->green;
             color.b = fog->blue;

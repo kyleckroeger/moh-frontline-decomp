@@ -1,3 +1,4 @@
+#include "game/LevelFileContents.h"
 #include <math.h>
 
 struct SNDUSERDATACBINFO;
@@ -381,36 +382,28 @@ struct SNDUSERDATACBINFO {
 /* inferred: the level resource's sound record (system, banks, music names) */
 struct SoundResourceView {
     unsigned char unknown00[4];
-    char* system;
+    GAME_PTR32(char) system;
     unsigned char unknown08[4];
-    char* bank0c;
+    GAME_PTR32(char) bank0c;
     unsigned char unknown10[4];
-    char* bank14;
+    GAME_PTR32(char) bank14;
     unsigned char unknown18[4];
-    char* bank1c;
+    GAME_PTR32(char) bank1c;
     unsigned char unknown20[4];
-    char* bank24;
+    GAME_PTR32(char) bank24;
     unsigned char unknown28[4];
-    char* bank2c;
+    GAME_PTR32(char) bank2c;
     unsigned char unknown30[4];
-    char* bank34;
+    GAME_PTR32(char) bank34;
     unsigned char unknown38[4];
-    char* bankName3c;
+    GAME_PTR32(char) bankName3c;
     unsigned char unknown40[4];
-    char* musicMap;
+    GAME_PTR32(char) musicMap;
     unsigned char unknown48[4];
-    char* music;
+    GAME_PTR32(char) music;
     unsigned char unknown50[4];
-    char* bank54;
+    GAME_PTR32(char) bank54;
 };
-
-struct LevelFileContentsStruct_ {
-    unsigned char unknown00[8];
-    SoundResourceView* m_data;
-};
-
-enum TLTResourceID {};
-LevelFileContentsStruct_* TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_*);
 
 class CSoundSysLock {
 public:
@@ -549,16 +542,16 @@ int SoundClose() {
 
 void LoadLevelSoundModules(int level, int stage) {
     LevelFileContentsStruct_* resource = TLT_FindNextResourceByType((TLTResourceID)12, 0);
-    aems_Init("data\\", resource->m_data->system, 0, 0, false);
+    aems_Init("data\\", TLT_RESOURCE_DATA(SoundResourceView, resource)->system, 0, 0, false);
     char path[64];
     sprintf(path, "data\\%d\\%d_%d\\", level, level, stage);
-    aems_Init(path, 0, resource->m_data->bank0c, 0, false);
-    aems_Init(path, 0, resource->m_data->bank14, 0, false);
-    aems_Init(path, 0, resource->m_data->bank1c, 0, false);
-    aems_Init(path, 0, resource->m_data->bank24, 0, false);
-    aems_Init(path, 0, resource->m_data->bank2c, 0, false);
-    aems_Init(path, 0, resource->m_data->bank34, resource->m_data->bankName3c, false);
-    aems_Init(path, 0, resource->m_data->bank54, 0, false);
+    aems_Init(path, 0, TLT_RESOURCE_DATA(SoundResourceView, resource)->bank0c, 0, false);
+    aems_Init(path, 0, TLT_RESOURCE_DATA(SoundResourceView, resource)->bank14, 0, false);
+    aems_Init(path, 0, TLT_RESOURCE_DATA(SoundResourceView, resource)->bank1c, 0, false);
+    aems_Init(path, 0, TLT_RESOURCE_DATA(SoundResourceView, resource)->bank24, 0, false);
+    aems_Init(path, 0, TLT_RESOURCE_DATA(SoundResourceView, resource)->bank2c, 0, false);
+    aems_Init(path, 0, TLT_RESOURCE_DATA(SoundResourceView, resource)->bank34, TLT_RESOURCE_DATA(SoundResourceView, resource)->bankName3c, false);
+    aems_Init(path, 0, TLT_RESOURCE_DATA(SoundResourceView, resource)->bank54, 0, false);
     SNDSYS_entercritical();
     int result = SNDAEMS_setglobal(0, (int)(32767.0f * g_sfxVolume));
     SNDSYS_leavecritical();
@@ -586,8 +579,8 @@ void LoadLevelSoundModules(int level, int stage) {
             DebugMsg("MusicFile: %s \n", music);
             LoadMusicTrack(map, music);
         } else {
-            char* map = resource->m_data->musicMap;
-            char* music = resource->m_data->music;
+            char* map = TLT_RESOURCE_DATA(SoundResourceView, resource)->musicMap;
+            char* music = TLT_RESOURCE_DATA(SoundResourceView, resource)->music;
             LoadMusicTrack(map, music);
         }
     }

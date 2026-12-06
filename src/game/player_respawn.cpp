@@ -28,6 +28,7 @@
 // gives the latter but not the former). The constants are entries of the
 // file's .sdata2 pool and the sprite name a .rodata pool entry. The rest of
 // the file is in other units.
+#include "game/LevelFileContents.h"
 union CVector3Data {
     double pair[2];
     float v[4];
@@ -174,7 +175,6 @@ class IMovingSceneNode;
 class CBullet;
 enum EClsnId {};
 enum EObjectClass {};
-enum TLTResourceID {};
 enum ERenderPriority {};
 
 void* DWI_alloc(const char*, int, int);
@@ -271,7 +271,7 @@ struct LevelResourceData {
     unsigned char unknown000[60];
     unsigned long m_crc;
     unsigned char unknown040[172];
-    const char* m_crossHairName;
+    GAME_PTR32(const char) m_crossHairName;
     unsigned char unknown0f0[220];
     int m_startCrouched;
     unsigned char unknown1d0[12];
@@ -285,13 +285,6 @@ struct LevelResourceData {
     unsigned char unknown200[4];
     float m_explosionHeightScale;
 };
-
-struct LevelFileContentsStruct_ {
-    unsigned char unknown00[8];
-    LevelResourceData* m_data;
-};
-
-LevelFileContentsStruct_* TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_*);
 void PlayBulletWhizBys(IMovingSceneNode*, CBullet*);
 
 extern CScreen* g_pScreen;
@@ -594,7 +587,7 @@ void CPlayerObject::Init() {
         LevelFileContentsStruct_* resource;
         for (resource = TLT_FindNextResourceByType((TLTResourceID)19, 0); resource;
              resource = TLT_FindNextResourceByType((TLTResourceID)19, resource)) {
-            unsigned long crc = resource->m_data->m_crc;
+            unsigned long crc = TLT_RESOURCE_DATA(LevelResourceData, resource)->m_crc;
             EWeaponTypes type = GetWeaponInfoByCRC(crc, 0, 0);
             if (!m_weaponObjects[type]) {
                 m_weaponObjects[type] = (CPlayerWeaponObject*)g_AnimObjFactory.AllocateObject(crc, (EObjectClass)3);
@@ -629,9 +622,9 @@ void CPlayerObject::Init() {
     m_weapon5dc = g_WeaponFactory.CreateWeapon((EWeaponTypes)39, (ISceneNode*)this, 999);
     m_weapon5dc->SetInfiniteAmo(true);
     LevelFileContentsStruct_* level = TLT_FindNextResourceByType((TLTResourceID)11, 0);
-    m_value6d0.Set(level->m_data->m_value1dc, level->m_data->m_value1e4, level->m_data->m_value1ec);
-    g_fScriptExplosionVelocityScaleOnPlayer = level->m_data->m_explosionVelocityScale;
-    g_fScriptExplosionHeightScaleOnPlayer = level->m_data->m_explosionHeightScale;
+    m_value6d0.Set(TLT_RESOURCE_DATA(LevelResourceData, level)->m_value1dc, TLT_RESOURCE_DATA(LevelResourceData, level)->m_value1e4, TLT_RESOURCE_DATA(LevelResourceData, level)->m_value1ec);
+    g_fScriptExplosionVelocityScaleOnPlayer = TLT_RESOURCE_DATA(LevelResourceData, level)->m_explosionVelocityScale;
+    g_fScriptExplosionHeightScaleOnPlayer = TLT_RESOURCE_DATA(LevelResourceData, level)->m_explosionHeightScale;
     m_value5d0 = 0;
     m_value45c = -1;
     m_value454 = -1.0f;
@@ -687,16 +680,16 @@ void CPlayerObject::Init() {
     m_value752 = 0;
     m_flag395_10 = 0;
     LevelFileContentsStruct_* player = TLT_FindNextResourceByType((TLTResourceID)13, 0);
-    if (player->m_data->m_startCrouched)
+    if (TLT_RESOURCE_DATA(LevelResourceData, player)->m_startCrouched)
         StartPlayerCrouched();
-    if (player->m_data->m_value1dc > 0.0f && m_weapon5dc)
-        m_weapon5dc->m_value2d0 = player->m_data->m_value1dc;
+    if (TLT_RESOURCE_DATA(LevelResourceData, player)->m_value1dc > 0.0f && m_weapon5dc)
+        m_weapon5dc->m_value2d0 = TLT_RESOURCE_DATA(LevelResourceData, player)->m_value1dc;
     m_flag395_04 = 0;
     m_value754 = 0.0f;
     m_flag397_40 = 0;
     if (!g_pMGCrossHair) {
         LevelFileContentsStruct_* hud = TLT_FindNextResourceByType((TLTResourceID)11, 0);
-        g_pMGCrossHair = new (g_pMGCrossHairMem) CSprite(hud->m_data->m_crossHairName, (CSprite::ESpriteLoadType)1, (ERenderPriority)10);
+        g_pMGCrossHair = new (g_pMGCrossHairMem) CSprite(TLT_RESOURCE_DATA(LevelResourceData, hud)->m_crossHairName, (CSprite::ESpriteLoadType)1, (ERenderPriority)10);
     }
     m_crossHair = g_pMGCrossHair;
     if (!m_muzzleFlash)
