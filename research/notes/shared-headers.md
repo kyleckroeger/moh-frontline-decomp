@@ -1512,3 +1512,19 @@ scene_*, sound); attachobject (code differs once its flag setters write m_noExpl
   SelectFirstWeapon is SwitchWeapon(0) folded, but they stay on their own CSoldierObject views (DwiContainers.h);
   player_weapon's SelectWeapon(index) stores the index unmasked and tests `hand & 1`: a different inline.
 
+## Decision (n): weak copies through ISceneNode* (2026-12-06, agent hA6, port-first item 1)
+
+Where the original emitted ISceneNode's inline virtual as a weak copy, the call's static type was ISceneNode: the
+unit now calls through an upcast `((ISceneNode*)p)->F()` on CPlayerObject.h (same virtual call, same code; a
+qualified `p->ISceneNode::F()` would be a direct call). **5 moved** onto CPlayerObject.h:
+- bsbifunc_death (GetScriptObject on g_scene.GetPlayer(0)), explosion_dtor (the player's GetForward/GetRightward),
+  player_bullet (HandleBulletCollision's own GetForward/GetRightward, through `(ISceneNode*)this`; m_interface ->
+  m_ui, m_ignoreBullets is the header's m_dead), player_weapon_object_init (m_player's GetTMLocalToWorld and the
+  camera's GetForward/GetPosition; its CCamera view's m_matrix80 is CCamera.h's m_worldToCamera; stripped labels
+  relabelled).
+- bsbifunc_level is the other way round: the image places a weak CPlayerObject::GetAIDoodad after
+  BIFunc_ChangePlayersTeam, so that call's static type was CPlayerObject. The unit now calls
+  `AsPlayerObject()->GetAIDoodad()` directly (the header's inline is emitted in place; the explicit
+  `__declspec(weak)` definition is gone) and reads `m_filter` through its CAIFilterView (Q5 cast). Its old
+  ISceneNode-cast call emitted a stripped ISceneNode::GetAIDoodad copy that nothing in the image attests; that
+  weak_duplicates/externals entry is dropped.

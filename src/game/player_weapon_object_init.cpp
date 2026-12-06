@@ -56,37 +56,10 @@ class CLight;
 #include "game/ISceneNode.h"
 
 
-class CCamera : public ISceneNode {
-public:
-    unsigned char unknown024[92];
-    CMatrix m_matrix80;
-};
+#include "game/CPlayerObject.h"
 
-class CPlayerObject : public ISceneNode {
-public:
-    unsigned char unknown024[156];
-    CMatrix m_matrixc0;
-    unsigned char unknown100[660];
-    unsigned char m_flag80 : 1;
-    unsigned char m_flag40 : 1;
-    unsigned char m_flag20 : 1;
-    unsigned char m_flag10 : 1;
-    unsigned char m_flag08 : 1;
-    unsigned char m_flag04 : 1;
-    unsigned char m_flag02 : 1;
-    unsigned char m_flag01 : 1;
-    unsigned char unknown395;
-    unsigned char m_flags396a : 1;
-    unsigned char m_flag396 : 1;
-    unsigned char m_flags396b : 6;
-    unsigned char m_flag397 : 1;
-    unsigned char m_flags397 : 7;
-    unsigned char unknown398[180];
-    float m_pitch;
-    float m_roll;
-    unsigned char unknown458[888];
-    CCamera m_camera;
-};
+
+
 
 #include "game/WeaponProperties.h"
 
@@ -220,10 +193,10 @@ void CPlayerWeaponObject::BeginUpdate(float dt) {
     }
     if (m_flag1) {
         UpdateAnimation(dt);
-        if (!m_player->m_flag397) {
+        if (!m_player->m_weaponHidden) {
             UpdateWeaponTransforms();
             m_weapon->Update(dt, false);
-            if (m_weapon->GetMuzzleFlashStatus() && !m_player->m_flag396) {
+            if (m_weapon->GetMuzzleFlashStatus() && !m_player->m_noShells) {
                 m_flashAngle = 0.0f;
                 m_flashAngle = MathFunRandomReal(0.0f, 6.28f * dt);
                 float scale = m_flashScale;
@@ -254,24 +227,26 @@ void CPlayerWeaponObject::BeginUpdate(float dt) {
 }
 
 void CPlayerWeaponObject::UpdateWeaponTransforms() {
-    m_player->GetTMLocalToWorld(m_matrix2340);
+    // through ISceneNode* (decision (n)), as the camera calls below
+    ((ISceneNode*)m_player)->GetTMLocalToWorld(m_matrix2340);
     CMatrix head;
-    head = m_player->m_matrixc0;
+    head = m_player->m_cameraTM;
     m_matrix2340.Multiply(head, m_matrix2340);
     CMatrix local;
     CVector3 offset = m_offset;
     offset.y += 1.0f;
     local.BuildTrans(offset);
-    local.RotateX(m_rotation[0] + m_player->m_pitch);
+    local.RotateX(m_rotation[0] + m_player->m_peek);
     local.RotateY(m_rotation[1]);
-    local.RotateZ(m_rotation[2] + m_player->m_roll);
+    local.RotateZ(m_rotation[2] + m_player->m_duck);
     m_matrix2340.Multiply(local, m_matrix2340);
-    m_flag0 = m_player->m_flag08;
+    m_flag0 = m_player->m_aiming;
     CCamera* camera = &m_player->m_camera;
     CVector3 forward;
     CVector3 position;
-    camera->GetForward(forward);
-    camera->GetPosition(position);
+    // through ISceneNode*: the original emitted ISceneNode's weak copy here (decision (n))
+    ((ISceneNode*)camera)->GetForward(forward);
+    ((ISceneNode*)camera)->GetPosition(position);
     m_weapon->m_weaponPosition = position;
     m_weapon->m_direction = forward;
     switch (m_weapon->m_type) {
@@ -310,7 +285,7 @@ done:
         matrix.Multiply(matrix, m_fireMatrix);
         matrix.Multiply(matrix, m_matrices[bone]);
         matrix.Multiply(matrix, m_matrix2340);
-        matrix.Multiply(matrix, camera->m_matrix80);
+        matrix.Multiply(matrix, camera->m_worldToCamera);
         m_vector3128 = matrix.GetPos();
     }
 }

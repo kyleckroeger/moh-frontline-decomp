@@ -52,21 +52,8 @@ struct BSObject {
     BSGO_Basic* user;
 };
 
-class CPlayerObject : public ISceneNode {
-public:
-    CWeapon* GetCurrentWeapon() const;
-    void StartDeathSequence();
-    void DropMPDumpObject();
-    void StopPath();
-    void MoveOnPath(CAISplinePath*, CAISplinePath*, float);
+#include "game/CPlayerObject.h"
 
-    unsigned char unknown024[880];
-    unsigned char unknown394 : 4;
-    unsigned char m_aiming : 1;
-    unsigned char unknown394b : 3;
-    unsigned char unknown395[1755];
-    UserInterface m_interface;
-};
 
 class CAISplinePath {
 public:
@@ -127,7 +114,8 @@ inline bool HasArmedWeapon(CPlayerObject* player) {
 void BIFunc_IsPlayerDisguised(int** stack, void*) {
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
-    DisguiseView* disguise = (DisguiseView*)g_scene.GetPlayer(0)->GetScriptObject()->user->GetScriptData();
+    // through ISceneNode*: the original emitted ISceneNode's weak copy here (decision (n))
+    DisguiseView* disguise = (DisguiseView*)((ISceneNode*)g_scene.GetPlayer(0))->GetScriptObject()->user->GetScriptData();
     bool disguised = false;
     if (disguise->disguised && disguise->active && !HasArmedWeapon(g_scene.GetPlayer(0)))
         disguised = true;
@@ -143,13 +131,13 @@ void BIFunc_PlayerAddHitDirection(int** stack, void* object) {
     int direction = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
     CPlayerObject* player = ((ISceneNode*)object)->AsPlayerObject();
     if (direction == 0)
-        player->m_interface.AddHitDirection(1);
+        player->m_ui.AddHitDirection(1);
     else if (direction == 1)
-        player->m_interface.AddHitDirection(3);
+        player->m_ui.AddHitDirection(3);
     else if (direction == 2)
-        player->m_interface.AddHitDirection(4);
+        player->m_ui.AddHitDirection(4);
     else if (direction == 3)
-        player->m_interface.AddHitDirection(2);
+        player->m_ui.AddHitDirection(2);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 

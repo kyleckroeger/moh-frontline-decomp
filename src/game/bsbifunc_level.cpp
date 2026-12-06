@@ -45,10 +45,8 @@ struct CAIFilterView {
     CAIObjectTeamView* object;
 };
 
-struct CAIDoodad {
-    void* unknown00;
-    CAIFilterView* filter;
-};
+#include "game/CPlayerObject.h"
+
 
 #include "game/CStaticObject.h"
 
@@ -58,18 +56,7 @@ class BPDLightVolume;
 
 
 
-class CPlayerObject {
-public:
-    CAIDoodad* GetAIDoodad();
 
-    unsigned char unknown000[36];
-    CAIDoodad m_doodad;
-    unsigned char unknown02c[876];
-    unsigned char m_triggerChecks : 1;
-    unsigned char unknown398 : 7;
-    unsigned char unknown399[979];
-    int m_port;
-};
 
 enum EShotLocations {};
 
@@ -159,15 +146,13 @@ void BIFunc_TogglePlayerVsTriggerChecks(int** stack, void* object) {
 
 void BIFunc_ChangePlayersTeam(int** stack, void* object) {
     int team = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
-    CAIFilterView* filter = ((ISceneNode*)((ISceneNode*)object)->AsPlayerObject())->GetAIDoodad()->filter;
+    CAIFilterView* filter = (CAIFilterView*)((ISceneNode*)object)->AsPlayerObject()->GetAIDoodad()->m_filter;
     filter->object->team = team;
     filter->object->teamByte = team;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
-__declspec(weak) CAIDoodad* CPlayerObject::GetAIDoodad() {
-    return &m_doodad;
-}
+
 
 // Inferred views for BIFunc_ModifyTotalKillableEnemyCount: the current script
 // object's trigger and core record (type at +12, the creation mode at +53).
@@ -215,7 +200,7 @@ void BIFunc_UpdatePlayerStats(int** stack, void*) {
     case 0:
         g_Shell.Set_shotsFired(value, false);
         if (g_bInMultiplayerMode)
-            g_Shell.Add_MPShotFired(g_pBSObject->user->GetSceneNode()->AsPlayerObject()->m_port, value);
+            g_Shell.Add_MPShotFired(g_pBSObject->user->GetSceneNode()->AsPlayerObject()->m_playerIndex, value);
         break;
     case 1:
         g_Shell.Set_hits(value, false);

@@ -94,21 +94,8 @@ struct BS_STRUCT_HitByBulletInfo_struct {
 #include "game/UserInterface.h"
 
 
-class CPlayerObject : public ISceneNode {
-public:
-    void SetMPShotLocation(BS_STRUCT_HitByBulletInfo_struct*);
-    /* inferred accessor for the flag bit */
-    unsigned char IsNoExplosionPush() const { return m_noExplosionPush; }
+#include "game/CPlayerObject.h"
 
-    unsigned char unknown024[882];
-    unsigned char unknown396 : 6;
-    unsigned char m_noExplosionPush : 1;
-    unsigned char unknown396b : 1;
-    unsigned char unknown397[1892 - 919];
-    unsigned long m_controller;
-    unsigned char unknown768[2672 - 1896];
-    UserInterface m_ui;
-};
 
 class CSoldierObject {
 public:
@@ -262,9 +249,10 @@ bool CExplosion::Visit(ISceneNode& node) {
         CPlayerObject* player = node.AsPlayerObject();
         if (player) {
             CVector3 playerForward;
-            player->GetForward(playerForward);
+            // through ISceneNode*: the original emitted ISceneNode's weak copy here (decision (n))
+            ((ISceneNode*)player)->GetForward(playerForward);
             CVector3 playerRight;
-            player->GetRightward(playerRight);
+            ((ISceneNode*)player)->GetRightward(playerRight);
             float ahead = playerForward.x * delta.x + playerForward.y * delta.y + playerForward.z * delta.z;
             float side = playerRight.x * delta.x + playerRight.y * delta.y + playerRight.z * delta.z;
             if (side < -0.7071f)

@@ -64,10 +64,8 @@ extern CShellMenu g_Shell;
 
 extern CInputManager g_inputMgr;
 
-class UserInterface {
-public:
-    void AddHitDirection(unsigned int);
-};
+#include "game/CPlayerObject.h"
+
 
 /* inferred: the script object's user (vtable after 12 bytes) */
 #include "game/BSGO_Basic.h"
@@ -136,29 +134,10 @@ struct SClsnContact {
 #include "game/CCollision.h"
 
 
-class CPlayerObject : public ISceneNode {
-public:
-    virtual ~CPlayerObject();
-    void HandleBulletCollision(CBullet*, const CCollision&);
 
-    unsigned char unknown024[556];
-    BSObject* m_script;
-    unsigned char unknown254[323];
-    unsigned char m_flags919a : 1;
-    bool m_ignoreBullets : 1;
-    unsigned char m_flags919b : 6;
-    unsigned char unknown398[971];
-    int m_controller;
-    unsigned char unknown768[4];
-    int m_playerIndex;
-    unsigned char unknown770[768];
-    UserInterface m_interface;
-    unsigned char unknownA71[2111];
-    int m_team;
-};
 
 void CPlayerObject::HandleBulletCollision(CBullet* bullet, const CCollision& collision) {
-    if (m_ignoreBullets)
+    if (m_dead)
         return;
     void* projectile = bullet->AsProjectile();
     bool grenade = false;
@@ -177,22 +156,23 @@ void CPlayerObject::HandleBulletCollision(CBullet* bullet, const CCollision& col
         CVector3 direction;
         bullet->GetForward(direction);
         CVector3 forward;
-        GetForward(forward);
+        // through ISceneNode*: the original emitted ISceneNode's weak copy here (decision (n))
+        ((ISceneNode*)this)->GetForward(forward);
         CVector3 right;
-        GetRightward(right);
+        ((ISceneNode*)this)->GetRightward(right);
         float front = forward.x * direction.x + forward.y * direction.y + forward.z * direction.z;
         float side = right.x * direction.x + right.y * direction.y + right.z * direction.z;
         if (side < -0.7071f) {
-            m_interface.AddHitDirection(2);
+            m_ui.AddHitDirection(2);
             event->m_direction = 3;
         } else if (side > 0.7071f) {
-            m_interface.AddHitDirection(4);
+            m_ui.AddHitDirection(4);
             event->m_direction = 2;
         } else if (front < 0.0f) {
-            m_interface.AddHitDirection(1);
+            m_ui.AddHitDirection(1);
             event->m_direction = 0;
         } else {
-            m_interface.AddHitDirection(3);
+            m_ui.AddHitDirection(3);
             event->m_direction = 1;
         }
         if (g_cheats.m_noDamage)
