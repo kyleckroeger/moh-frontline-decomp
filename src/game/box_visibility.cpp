@@ -41,19 +41,10 @@ public:
 
 inline float Radius(float a0, float a1, float a2, float h0, float h1, float h2) { return a0 * h0 + a1 * h1 + a2 * h2; }
 
-class IVolume {
-public:
-    virtual ~IVolume();
-};
+#include "game/CVolBox.h"
 
-class CVolBox : public IVolume {
-public:
-    bool TestVisibility(CDrawContext&) const;
 
-    float m_half[3];
-    CVector3 m_axes[3];
-    CVector3 m_center;
-};
+
 
 bool CVolBox::TestVisibility(CDrawContext& context) const {
     static unsigned int remapCodes[6] = {0x20, 0x10, 0x2, 0x1, 0x4, 0x8};
@@ -62,15 +53,15 @@ bool CVolBox::TestVisibility(CDrawContext& context) const {
     float h0;
     float h1;
     float h2;
-    h2 = m_half[2];
-    h1 = m_half[1];
-    h0 = m_half[0];
+    h2 = m_halfHeight;
+    h1 = m_halfDepth;
+    h0 = m_halfWidth;
     for (int i = 0; i < 6; i++) {
         unsigned int mask = *code;
         float nx = plane->m_normal.x;
         float ny = plane->m_normal.y;
         float nz = plane->m_normal.z;
-        CVector3 proj(m_axes[0].x * nx + m_axes[0].y * ny + m_axes[0].z * nz, m_axes[1].x * nx + m_axes[1].y * ny + m_axes[1].z * nz, m_axes[2].x * nx + m_axes[2].y * ny + m_axes[2].z * nz);
+        CVector3 proj(m_basis[0].x * nx + m_basis[0].y * ny + m_basis[0].z * nz, m_basis[1].x * nx + m_basis[1].y * ny + m_basis[1].z * nz, m_basis[2].x * nx + m_basis[2].y * ny + m_basis[2].z * nz);
         float a0 = (float)fabs(proj.x);
         float a1 = (float)fabs(proj.y);
         float a2 = (float)fabs(proj.z);

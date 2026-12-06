@@ -1,12 +1,10 @@
 unit	source	status	detail
 box_dispatch	scratch/try/box_dispatch/src/box_dispatch.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\box_dispatch.cpp # --------------------------------
-capsule_plane	scratch/try/capsule_plane/src/capsule_plane.cpp	lost	Stripped object is not one compiler object: @117
 cdbobject	scratch/try/cdbobject/src/cdbobject.cpp	lost	'.text'
 cdbobject_csg	scratch/try/cdbobject_csg/src/cdbobject_csg.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\cdbobject_csg.cpp # ---------------------------------
 cdbobject_ctor	scratch/try/cdbobject_ctor/src/cdbobject_ctor.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\cdbobject_ctor.cpp # ----------------------------------
 cdbobject_dtor	scratch/try/cdbobject_dtor/src/cdbobject_dtor.cpp	lost	Unexpected compiler function set
 cdbobject_intersect	scratch/try/cdbobject_intersect/src/cdbobject_intersect.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\cdbobject_intersect.cpp # --------------------------------------- #     186: stack.push_back(m_db->m_root);
-cdbobject_leaf	scratch/try/cdbobject_leaf/src/cdbobject_leaf.cpp	kept	
 cdbobject_line	scratch/try/cdbobject_line/src/cdbobject_line.cpp	lost	'extab'
 compartment_fastvec_tri	scratch/try/compartment_fastvec_tri/src/compartment_fastvec_tri.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\compartment_fastvec_tri.cpp # -------------------------------------------
 compartment_init	scratch/try/compartment_init/src/compartment_init.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\DwiContainers.h #    From: ..\src\compartment_init.cpp # ------------------------------------

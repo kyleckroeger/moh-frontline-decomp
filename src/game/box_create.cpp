@@ -46,30 +46,19 @@ class CCollision;
 #include "game/IVolume.h"
 
 
-class CVolBox : public IVolume {
-public:
-    virtual ~CVolBox();
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
+#include "game/CVolBox.h"
 
-    static void* operator new(unsigned long size) { return DWI_alloc(0, size, 1024); }
-
-    CVolBox& operator=(const CVolBox&);
-
-    float m_values[3];
-    CVector3 m_vectors[4];
-};
 
 void CVolBox::TransformedCopy(const IVolume& volume, const CMatrix& matrix) {
     const CVolBox& other = (const CVolBox&)volume;
 
-    m_values[0] = other.m_values[0];
-    m_values[1] = other.m_values[1];
-    m_values[2] = other.m_values[2];
-    matrix.TransformVector(m_vectors[0], other.m_vectors[0]);
-    matrix.TransformVector(m_vectors[1], other.m_vectors[1]);
-    matrix.TransformVector(m_vectors[2], other.m_vectors[2]);
-    matrix.TransformPoint(m_vectors[3], other.m_vectors[3]);
+    m_halfWidth = other.m_halfWidth;
+    m_halfDepth = other.m_halfDepth;
+    m_halfHeight = other.m_halfHeight;
+    matrix.TransformVector(m_basis[0], other.m_basis[0]);
+    matrix.TransformVector(m_basis[1], other.m_basis[1]);
+    matrix.TransformVector(m_basis[2], other.m_basis[2]);
+    matrix.TransformPoint(m_center, other.m_center);
 }
 
 IVolume* CVolBox::Create() const {
@@ -78,13 +67,13 @@ IVolume* CVolBox::Create() const {
 
 CVolBox& CVolBox::operator=(const CVolBox& other) {
     if (&other != this) {
-        m_values[0] = other.m_values[0];
-        m_values[1] = other.m_values[1];
-        m_values[2] = other.m_values[2];
-        m_vectors[0] = other.m_vectors[0];
-        m_vectors[1] = other.m_vectors[1];
-        m_vectors[2] = other.m_vectors[2];
-        m_vectors[3] = other.m_vectors[3];
+        m_halfWidth = other.m_halfWidth;
+        m_halfDepth = other.m_halfDepth;
+        m_halfHeight = other.m_halfHeight;
+        m_basis[0] = other.m_basis[0];
+        m_basis[1] = other.m_basis[1];
+        m_basis[2] = other.m_basis[2];
+        m_center = other.m_center;
     }
     return *this;
 }

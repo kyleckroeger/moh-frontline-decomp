@@ -945,7 +945,30 @@ VIEW_REWRITES["CBullet"] = _canim_view("CBullet")
 # CVolBox (2026-12-06, hB)
 OFFSET_NAMES["CVolBox"] = {0x4: "m_halfWidth", 0x8: "m_halfDepth", 0xc: "m_halfHeight", 0x10: "m_basis", 0x40: "m_center"}
 VECTOR_MEMBERS["CVolBox"] = {0x40: "m_center"}
-VIEW_REWRITES["CVolBox"] = _canim_view("CVolBox")
+
+
+def _volbox_half(out, view):
+    """A view spelling the half extents as one array (`float m_half[3]` first in the class, at +4): constant
+    indices become the header's three members, others index from m_halfWidth (a pointer form, Q5)."""
+    m = re.search(r"^\s*(?:class|struct)\s+CVolBox\b[^{;]*\{(.*?)^\};", view, re.S | re.M)
+    first = m and re.search(r"^\s*float\s+(\w+)\s*\[\s*3\s*\]\s*;", m[1], re.M)
+    if not first or re.search(r"^\s*(?:float|int|unsigned|CVector3|CMatrix)\b[^(]*;", m[1][:first.start()], re.M):
+        return out
+    name = first[1]
+    names = ["m_halfWidth", "m_halfDepth", "m_halfHeight"]
+    out = re.sub(r"\b" + name + r"\s*\[\s*([0-2])\s*\]", lambda k: names[int(k[1])], out)
+    out = re.sub(r"\b" + name + r"\s*\[", "(&m_halfWidth)[", out)
+    # the array passed as a pointer
+    out = re.sub(r"(?<![.>\w])" + name + r"\b(?!\s*[\[(])", "&m_halfWidth", out)
+    return out
+
+
+def _volbox_view(out, view, path=None):
+    out = _volbox_half(out, view)
+    return _canim_view("CVolBox")(out, view, path)
+
+
+VIEW_REWRITES["CVolBox"] = _volbox_view
 # CCDBObject (2026-12-06, hB)
 OFFSET_NAMES["CCDBObject"] = {0x4: "m_db", 0x8: "m_min", 0x18: "m_max"}
 VECTOR_MEMBERS["CCDBObject"] = {0x8: "m_min", 0x18: "m_max"}

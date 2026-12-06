@@ -227,7 +227,8 @@
     "g_bInMultiplayerMode": "0x8034eca5",
     "s_ClassInit__7CMatrix": "0x8034eab0",
     "sin": "0x80143790",
-    "GetScriptData__10BSGO_BasicFv": "0x800206bc"
+    "GetScriptData__10BSGO_BasicFv": "0x800206bc",
+    "SetScript__11CAnimObjectFP8BSObject": "0x8003f8b0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -354,6 +355,7 @@
     }
   ],
   "weak_duplicates": [
-    "GetScriptData__10BSGO_BasicFv"
+    "GetScriptData__10BSGO_BasicFv",
+    "SetScript__11CAnimObjectFP8BSObject"
   ]
 }

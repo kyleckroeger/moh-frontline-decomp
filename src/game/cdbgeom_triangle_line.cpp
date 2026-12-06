@@ -141,15 +141,8 @@ struct VECTOR3VIEW {
 #include "game/IVolume.h"
 
 
-class CVolBox : public IVolume {
-public:
-    CVector3 GetCenter() const { return *(const CVector3*)&m_center; }
-    CVector3 GetAxis(int i) const { return *(const CVector3*)&m_basis[i]; }
+#include "game/CVolBox.h"
 
-    float m_half[3];
-    VECTOR3VIEW m_basis[3];
-    VECTOR3VIEW m_center;
-};
 
 enum EBoxTriSeperatingAxis { kAxisNone };
 
@@ -199,17 +192,17 @@ int CCDBTriangle::TestCollision(const CVolBox& box, CCollision& collision, const
     e0.Sub(m_vertices[1], m_vertices[0]);
     e1.Sub(m_vertices[2], m_vertices[0]);
     e2.Sub(m_vertices[2], m_vertices[1]);
-    h0 = box.m_half[0];
+    h0 = box.m_halfWidth;
     CVector3 a0 = box.GetAxis(0);
     p.DotDotDot(diff, e0, e1, a0);
     if (separate(h0, p.d.c.x, p.d.c.y, p.d.c.z, (EBoxTriSeperatingAxis)1, best, bestAxis))
         FAIL();
-    h1 = box.m_half[1];
+    h1 = box.m_halfDepth;
     CVector3 a1 = box.GetAxis(1);
     p.DotDotDot(diff, e0, e1, a1);
     if (separate(h1, p.d.c.x, p.d.c.y, p.d.c.z, (EBoxTriSeperatingAxis)2, best, bestAxis))
         FAIL();
-    h2 = box.m_half[2];
+    h2 = box.m_halfHeight;
     CVector3 a2 = box.GetAxis(2);
     p.DotDotDot(diff, e0, e1, a2);
     if (separate(h2, p.d.c.x, p.d.c.y, p.d.c.z, (EBoxTriSeperatingAxis)3, best, bestAxis))

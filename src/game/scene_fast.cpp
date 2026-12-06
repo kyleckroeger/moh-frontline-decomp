@@ -28,11 +28,8 @@ extern "C" long OSGetTick();
 
 class ISceneNode;
 
-class CBullet {
-public:
-    unsigned char unknown000[148];
-    float m_hitTime;
-};
+#include "game/CBullet.h"
+
 
 #include "game/CCollision.h"
 
@@ -121,8 +118,8 @@ bool CScene::DetectFastCollisions(float dt) {
                     CBullet* bullet = collision.m_first->AsBullet();
                     if (!bullet)
                         bullet = collision.m_second->AsBullet();
-                    if (collision.m_scale < bullet->m_hitTime) {
-                        bullet->m_hitTime = collision.m_scale;
+                    if (collision.m_scale < bullet->data94) {
+                        bullet->data94 = collision.m_scale;
                         dwi::vec_iter<CCollision> it;
                         it = dwi::find_if(m_collisions.begin(), m_collisions.end(), ClsnInvolvesThisBullet(bullet));
                         if (it != m_collisions.end())

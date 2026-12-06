@@ -104,11 +104,8 @@ struct CVolBoxFrame {
     CVector3 m_row[4];
 };
 
-class CVolBox : public IVolume {
-public:
-    float m_halfSize[3];
-    CVolBoxFrame m_frame;
-};
+#include "game/CVolBox.h"
+
 #include "game/CVolSphere.h"
 
 class CVolCapsule : public IVolume {};
@@ -239,15 +236,15 @@ float GetDistanceFromPlane(const CPlane&, const CVolCapsule&);
    (arguments evaluated right to left), and the centre row is copied last. */
 inline float GetDistanceFromPlane(const CPlane& plane, const CVolBox& box) {
     CVector3 r0, r1, r2;
-    r2 = box.m_frame.m_row[2];
-    r1 = box.m_frame.m_row[1];
-    r0 = box.m_frame.m_row[0];
+    r2 = box.m_basis[2];
+    r1 = box.m_basis[1];
+    r0 = box.m_basis[0];
     CVector3 proj(r0.Dot(plane.m_normal), r1.Dot(plane.m_normal), r2.Dot(plane.m_normal));
     float width = (float)fabs(proj.d.v[0]);
     float depth = (float)fabs(proj.d.v[1]);
     float height = (float)fabs(proj.d.v[2]);
-    float radius = width * box.m_halfSize[0] + depth * box.m_halfSize[1] + height * box.m_halfSize[2];
-    CVector3 r3 = box.m_frame.m_row[3];
+    float radius = width * box.m_halfWidth + depth * box.m_halfDepth + height * box.m_halfHeight;
+    CVector3 r3 = box.m_center;
     float distance = plane.Dist(r3);
     float side = distance - radius;
     if (side > 0.0f)

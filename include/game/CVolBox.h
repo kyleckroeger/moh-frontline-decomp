@@ -42,10 +42,16 @@ public:
     virtual int TestCollision(const CCSGVolume&, CCollision&, bool) const;
 
     static void* operator new(unsigned long size) { return DWI_alloc(0, size, 1024); }
+    // the placement form the volume allocator's users call (objcreate_*); inline, no symbol (CSprite.h precedent)
+    static void* operator new(unsigned long, void* place) { return place; }
 
     CVolBox& operator=(const CVolBox&);
     float GetWidth() const;
     float GetDepth() const;
+    // View-only inline accessors (no symbol in the original; ruling 11): names inferred from box_line,
+    // box_sphere, box_testtriangle, box_visibility (GetAxis) and cdbgeom_triangle_line, box_linedist (GetCenter)
+    CVector3 GetAxis(int i) const { return m_basis[i]; }
+    CVector3 GetCenter() const { return m_center; }
     void SetWidth(float);
     void SetDepth(float);
     void SetHeight(float);

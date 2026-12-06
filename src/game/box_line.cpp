@@ -129,20 +129,10 @@ inline bool Clip(CVector3 axis, CVector3 offset, CVector3 dir, float half, float
     return tNear <= tFar && tFar >= 0.0f;
 }
 
-class IVolume {
-public:
-    virtual ~IVolume();
-};
+#include "game/CVolBox.h"
 
-class CVolBox : public IVolume {
-public:
-    int TestCollision(const CLine3&, CCollision&, bool) const;
-    CVector3 GetAxis(int i) const { return m_axes[i]; }
 
-    float m_half[3];
-    CVector3 m_axes[3];
-    CVector3 m_center;
-};
+
 
 int CVolBox::TestCollision(const CLine3& line, CCollision& collision, bool flag) const {
     CVector3 nearNormal;
@@ -160,17 +150,17 @@ int CVolBox::TestCollision(const CLine3& line, CCollision& collision, bool flag)
     const CVector3* roff = &offset;
     float tNear = -3.4028235e+38f;
     float tFar = 3.4028235e+38f;
-    if (!Clip(GetAxis(0), *roff, *rdir, m_half[0], tNear, tFar, nearNormal, farNormal)) {
+    if (!Clip(GetAxis(0), *roff, *rdir, m_halfWidth, tNear, tFar, nearNormal, farNormal)) {
         if (flag && collision.m_result < 1)
             collision.m_result = 1;
         return 1;
     }
-    if (!Clip(GetAxis(1), *roff, *rdir, m_half[1], tNear, tFar, nearNormal, farNormal)) {
+    if (!Clip(GetAxis(1), *roff, *rdir, m_halfDepth, tNear, tFar, nearNormal, farNormal)) {
         if (flag && collision.m_result < 1)
             collision.m_result = 1;
         return 1;
     }
-    if (!Clip(GetAxis(2), *roff, *rdir, m_half[2], tNear, tFar, nearNormal, farNormal)) {
+    if (!Clip(GetAxis(2), *roff, *rdir, m_halfHeight, tNear, tFar, nearNormal, farNormal)) {
         if (flag && collision.m_result < 1)
             collision.m_result = 1;
         return 1;

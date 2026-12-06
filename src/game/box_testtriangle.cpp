@@ -70,20 +70,10 @@ public:
     float m_distance;
 };
 
-class IVolume {
-public:
-    virtual ~IVolume();
-};
+#include "game/CVolBox.h"
 
-class CVolBox : public IVolume {
-public:
-    int TestCollision(const CTriangle&, CCollision&, bool) const;
-    int TestCollision(const CPlane&, CCollision&, bool) const;
 
-    float m_half[3];
-    CVector3 m_axes[3];
-    CVector3 m_center;
-};
+
 
 int CVolBox::TestCollision(const CTriangle&, CCollision&, bool) const {
     return false;
@@ -95,9 +85,9 @@ int CVolBox::TestCollision(const CPlane& plane, CCollision& collision, bool flag
     CVector3 c;
     SClsnContact contact;
     CVector3 point;
-    a.Scale(m_axes[0], m_half[0]);
-    b.Scale(m_axes[1], m_half[1]);
-    c.Scale(m_axes[2], m_half[2]);
+    a.Scale(m_basis[0], m_halfWidth);
+    b.Scale(m_basis[1], m_halfDepth);
+    c.Scale(m_basis[2], m_halfHeight);
     contact.m_vector0.Negate(plane.m_normal);
     CVector3 corner = m_center;
     corner.Sub(corner, a);

@@ -1395,3 +1395,23 @@ CAIPlayerDoodad. CPlayerObject.h: `CAIPlayerDoodad m_doodad` (+0x24; was unsigne
 `&m_doodad` (same code); all 64 users verify. **Moved**: AIPlayerDoodad, player_beginupdate (CAIPlayerDoodad.h),
 player_init, Pause (CPlayerObject.h; Pause tests the +0x396 low bit as `m_flag396_01`, same code). bsbifunc_level
 still emits no CPlayerObject::GetAIDoodad copy where the original placed it (its call goes through ISceneNode*).
+
+### CVolBox: half-extent arrays, accessors, placement new (2026-12-06, hB2)
+
+- try_header `_volbox_half`: a CVolBox view whose first member is `float NAME[3]` (m_half, m_values, m_halfSize)
+  has `NAME[0..2]` rewritten to m_halfWidth/m_halfDepth/m_halfHeight, other indices to `(&m_halfWidth)[i]` and the
+  bare array to `&m_halfWidth` (Q5 pointer forms).
+- CVolBox.h gains view-only inlines (ruling 11): `CVector3 GetAxis(int i) const` (m_basis[i]; box_line, box_sphere,
+  box_testtriangle, box_visibility) and `CVector3 GetCenter() const` (m_center; cdbgeom_triangle_line,
+  box_linedist), and the inline placement `operator new(unsigned long, void*)` (decision (b), CSprite.h precedent;
+  the class operator new hid the global placement form objcreate_collvol/_german/_swap use). All 80 units on the
+  volume/soldier/player headers re-verified.
+**5 moved** (box_line, box_sphere, box_testtriangle, box_visibility, cdbgeom_triangle_line): CVolBox 27 -> 22,
+IVolume 26 -> 22. Left on CVolBox: box_create (`m_vectors[4]`: basis and centre as one array), box_ivolume (the
+basis as a CMatrix), box_linedist (Extent(i) accessor; two views disagree on its form), cdbobject_trigroups
+(`m_basis.m_row[i]`), objcreate_* (function set: the file's own global placement new), the lost ones as before.
+- Hand-fixed try copies: box_create (`m_vectors[0..2]` -> m_basis[i], `[3]` -> m_center) and cdbobject_trigroups
+  (`box.m_basis.m_row[i]` -> `box.m_basis[i]`, row 3 -> m_center): **2 moved** onto CVolBox.h (22 -> 20).
+- Sweep of the volume, bullet, anim, weapon and player-weapon headers after today's moves: **4 more moves**
+  (box_sphere onto CVolSphere.h, scene_fast onto CBullet.h, player_weapon onto CAnimObject.h and CPlayerWeaponObject.h;
+  player_health also moved onto CWeapon.h/CPlayerWeaponObject.h but conflicted with dB2's WeaponProperties.h move and was dropped: retry it).

@@ -3042,3 +3042,4 @@ Caveats told to the user: 100% may be unreachable (declined forms, unreproducibl
 - 2026-12-06 [port hA5] shared headers: 6 units onto ISceneNode.h (objcreate_destroy and mainloop_game placeholder slots/links mapped, bsbifunc_aim/_asweapon/_targetsearch, scene_draw with a CLight link view). Image identical.
 - 2026-12-06 [port dB2] lfc per-type records 11/13 (TLTSettingsResource, TLTLevelResource) in LevelFileContents.h; 17 units onto them; image identical
 - 2026-12-06 [port hA5] shared headers: include/game/CAIPlayerDoodad.h (on hB2's CAIDoodad.h); CPlayerObject m_doodad typed; AIPlayerDoodad, player_beginupdate, player_init, Pause moved. Image identical.
+- 2026-12-06 [port hB2] CVolBox.h GetAxis/GetCenter (ruling 11) and placement new; half-extent array rewrite; 7 units onto CVolBox.h, 4 more moves from a sweep.

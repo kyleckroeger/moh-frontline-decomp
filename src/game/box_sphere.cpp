@@ -104,37 +104,20 @@ inline float Sign(float x) {
     return x;
 }
 
-class IVolume {
-public:
-    virtual ~IVolume();
-};
+#include "game/CVolBox.h"
 
-class CVolSphere : public IVolume {
-public:
-    CVector3 GetCenter() const;
-    float GetRadius() const;
-};
 
-class CVolBox : public IVolume {
-public:
-    int TestCollision(const CVolSphere&, CCollision&, bool) const;
-    void Rotate(CVector3& r, const CVector3& v) const {
-        r.d.c.x = m_axes[0].d.c.x * v.d.c.x + m_axes[1].d.c.x * v.d.c.y + m_axes[2].d.c.x * v.d.c.z;
-        r.d.c.y = m_axes[0].d.c.y * v.d.c.x + m_axes[1].d.c.y * v.d.c.y + m_axes[2].d.c.y * v.d.c.z;
-        r.d.c.z = m_axes[0].d.c.z * v.d.c.x + m_axes[1].d.c.z * v.d.c.y + m_axes[2].d.c.z * v.d.c.z;
-    }
+#include "game/CVolSphere.h"
 
-    float m_half[3];
-    CVector3 m_axes[3];
-    CVector3 m_center;
-};
+
+
 
 int CVolBox::TestCollision(const CVolSphere& sphere, CCollision& collision, bool flag) const {
     OSGetTick();
     const CVector3& center = sphere.GetCenter();
     CVector3 diff;
     diff.Sub(center, m_center);
-    CVector3 local(m_axes[0].Dot(diff), m_axes[1].Dot(diff), m_axes[2].Dot(diff));
+    CVector3 local(m_basis[0].Dot(diff), m_basis[1].Dot(diff), m_basis[2].Dot(diff));
     CVector3 normal;
     bool outside;
     float maxDist;
@@ -152,52 +135,52 @@ int CVolBox::TestCollision(const CVolSphere& sphere, CCollision& collision, bool
         normal.d.c.z = 0.0f;
         normal.d.c.y = 0.0f;
         normal.d.c.x = 0.0f;
-        float d = abs.d.c.x - m_half[0];
+        float d = abs.d.c.x - m_halfWidth;
         if (d > 0.0f) {
             distSq += d * d;
             outside = true;
             float s = Sign(local.d.c.x);
             normal.Add(CVector3(s * d, 0.0f, 0.0f));
-            closest.d.c.x = s * m_half[0];
+            closest.d.c.x = s * m_halfWidth;
         } else {
             maxDist = d;
         }
-        d = abs.d.c.y - m_half[1];
+        d = abs.d.c.y - m_halfDepth;
         if (d > 0.0f) {
             distSq += d * d;
             outside = true;
             float s = Sign(local.d.c.y);
             normal.Add(CVector3(0.0f, s * d, 0.0f));
-            closest.d.c.y = s * m_half[1];
+            closest.d.c.y = s * m_halfDepth;
         } else if (d > maxDist) {
             maxDist = d;
         }
-        d = abs.d.c.z - m_half[2];
+        d = abs.d.c.z - m_halfHeight;
         if (d > 0.0f) {
             distSq += d * d;
             outside = true;
             float s = Sign(local.d.c.z);
             normal.Add(CVector3(0.0f, 0.0f, s * d));
-            closest.d.c.z = s * m_half[2];
+            closest.d.c.z = s * m_halfHeight;
         } else if (d > maxDist) {
             maxDist = d;
         }
     } else {
-        float d = abs.d.c.x - m_half[0];
+        float d = abs.d.c.x - m_halfWidth;
         if (d > 0.0f) {
             distSq += d * d;
             outside = true;
         } else {
             maxDist = d;
         }
-        d = abs.d.c.y - m_half[1];
+        d = abs.d.c.y - m_halfDepth;
         if (d > 0.0f) {
             distSq += d * d;
             outside = true;
         } else if (d > maxDist) {
             maxDist = d;
         }
-        d = abs.d.c.z - m_half[2];
+        d = abs.d.c.z - m_halfHeight;
         if (d > 0.0f) {
             distSq += d * d;
             outside = true;
@@ -223,15 +206,15 @@ int CVolBox::TestCollision(const CVolSphere& sphere, CCollision& collision, bool
         if (result == 2) {
             SClsnContact contact;
             contact.m_separation = separation;
-            float zx = m_axes[2].d.c.x;
-            float yx = m_axes[1].d.c.x;
-            float xx = m_axes[0].d.c.x;
-            float zy = m_axes[2].d.c.y;
-            float yy = m_axes[1].d.c.y;
-            float xy = m_axes[0].d.c.y;
-            float zz = m_axes[2].d.c.z;
-            float yz = m_axes[1].d.c.z;
-            float xz = m_axes[0].d.c.z;
+            float zx = m_basis[2].d.c.x;
+            float yx = m_basis[1].d.c.x;
+            float xx = m_basis[0].d.c.x;
+            float zy = m_basis[2].d.c.y;
+            float yy = m_basis[1].d.c.y;
+            float xy = m_basis[0].d.c.y;
+            float zz = m_basis[2].d.c.z;
+            float yz = m_basis[1].d.c.z;
+            float xz = m_basis[0].d.c.z;
             contact.m_vector0.d.c.x = xx * normal.d.c.x + yx * normal.d.c.y + zx * normal.d.c.z;
             contact.m_vector0.d.c.y = xy * normal.d.c.x + yy * normal.d.c.y + zy * normal.d.c.z;
             contact.m_vector0.d.c.z = xz * normal.d.c.x + yz * normal.d.c.y + zz * normal.d.c.z;
