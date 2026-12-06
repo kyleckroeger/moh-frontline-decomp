@@ -119,11 +119,9 @@ Maintainer, 2026-12-06: repos stay focused (PC work only in moh-frontline-pc; th
 as possible). Port-first items run to completion since they are needed anyway; after that, slots return to
 matching (closest rows first: 62/63, 59 aim_cb, 27, 28 and the rows the 12-06 rulings unblocked).
 
-Scope rule (maintainer, 2026-12-06): port work in this repo is limited to what the port needs as a priority:
-things that block the PC compile or link (class layouts/vtables that disagree, disc structs the PC loads wrong,
-undefined data). Work that is for consistency or tidiness only (e.g. pointer-free views like the weapon parameters,
-renames, merging views that already agree) is skipped. When an agent's remaining list is only such work, it stops and
-its slot returns to matching.
+Scope (maintainer, 2026-12-06, correcting an over-narrow reading): port-related work in this repo is the decomp
+work that helps the port (shared headers incl. consistency moves and tidying, disc structs, data ownership). PC-only
+code stays in moh-frontline-pc. Nothing in items 1-4 is skipped.
 
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
