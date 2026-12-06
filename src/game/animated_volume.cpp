@@ -45,13 +45,8 @@ class CAnimatedVolume;
 class CCSGVolume;
 class IVolume;
 
-struct SClsnContact {
-    CVector3Data m_vector0;
-    CVector3Data m_vector1;
-    float m_separation;
-    int m_index;
-    const IVolume* m_object;
-} __attribute__((aligned(16)));
+#include "game/SClsnContact.h"
+
 
 class CCollision {
 public:
@@ -63,10 +58,10 @@ public:
     void AddContact(const SClsnContact&);
     void AddContact(const SClsnContact& source, int index) {
         SClsnContact contact;
-        contact.m_separation = source.m_separation;
-        contact.m_vector0 = source.m_vector0;
-        contact.m_vector1 = source.m_vector1;
-        contact.m_index = index;
+        contact.m_depth = source.m_depth;
+        contact.m_normal = source.m_normal;
+        contact.m_position = source.m_position;
+        contact.m_part = index;
         AddContact(contact);
     }
 

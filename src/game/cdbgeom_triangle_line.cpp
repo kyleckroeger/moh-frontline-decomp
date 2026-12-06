@@ -113,13 +113,8 @@ public:
 
 class IVolume;
 
-struct SClsnContact {
-    CVector3 m_vector0;
-    CVector3 m_vector1;
-    float m_separation;
-    const CDBTri* m_tri;
-    const IVolume* m_object;
-} __attribute__((aligned(16)));
+#include "game/SClsnContact.h"
+
 
 #include "game/CCollision.h"
 
@@ -299,21 +294,21 @@ int CCDBTriangle::TestCollision(const CVolBox& box, CCollision& collision, const
         if (code > collision.m_result)
             collision.m_result = code;
         if (code == 2) {
-            contact.m_separation = best;
+            contact.m_depth = best;
             switch (bestAxis) {
-            case 1: contact.m_vector0 = a0; break;
-            case 2: contact.m_vector0 = a1; break;
-            case 3: contact.m_vector0 = a2; break;
-            case 4: contact.m_vector0 = normal; break;
-            case 5: contact.m_vector0 = c00; break;
-            case 6: contact.m_vector0 = c01; break;
-            case 7: contact.m_vector0 = c02; break;
-            case 8: contact.m_vector0 = c10; break;
-            case 9: contact.m_vector0 = c11; break;
-            case 10: contact.m_vector0 = c12; break;
-            case 11: contact.m_vector0 = c20; break;
-            case 12: contact.m_vector0 = c21; break;
-            case 13: contact.m_vector0 = c22; break;
+            case 1: contact.m_normal = a0; break;
+            case 2: contact.m_normal = a1; break;
+            case 3: contact.m_normal = a2; break;
+            case 4: contact.m_normal = normal; break;
+            case 5: contact.m_normal = c00; break;
+            case 6: contact.m_normal = c01; break;
+            case 7: contact.m_normal = c02; break;
+            case 8: contact.m_normal = c10; break;
+            case 9: contact.m_normal = c11; break;
+            case 10: contact.m_normal = c12; break;
+            case 11: contact.m_normal = c20; break;
+            case 12: contact.m_normal = c21; break;
+            case 13: contact.m_normal = c22; break;
             }
             contact.m_tri = tri;
             collision.AddContact(contact);
@@ -385,9 +380,9 @@ int CCDBTriangle::TestCollision(const CLine3& line, CCollision& collision, const
             SClsnContact contact;
             normal.Cross(e1, e2);
             normal.Unitize();
-            contact.m_vector1 = point;
-            contact.m_vector0 = normal;
-            contact.m_separation = separation;
+            contact.m_position = point;
+            contact.m_normal = normal;
+            contact.m_depth = separation;
             contact.m_tri = tri;
             collision.AddContact(contact);
         }

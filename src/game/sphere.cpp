@@ -105,13 +105,8 @@ public:
     CVector3 m_dir;
 };
 
-struct SClsnContact {
-    CVector3 m_vector0;
-    CVector3 m_vector1;
-    float m_separation;
-    int m_index;
-    const void* m_object;
-} __attribute__((aligned(16)));
+#include "game/SClsnContact.h"
+
 
 #include "game/CCollision.h"
 
@@ -307,16 +302,16 @@ int CVolSphere::TestCollision(const CVolSphere& other, CCollision& collision, bo
             collision.m_result = result;
         if (result == 2) {
             SClsnContact contact;
-            contact.m_separation = separation;
+            contact.m_depth = separation;
             float radius = m_radius;
-            contact.m_vector0 = direction;
+            contact.m_normal = direction;
             direction.d.v[0] *= radius;
             direction.d.v[1] *= radius;
             direction.d.v[2] *= radius;
-            contact.m_vector1.d.v[0] = m_center.d.v[0] + direction.d.v[0];
-            contact.m_vector1.d.v[1] = m_center.d.v[1] + direction.d.v[1];
-            contact.m_vector1.d.v[2] = m_center.d.v[2] + direction.d.v[2];
-            contact.m_index = 0;
+            contact.m_position.d.v[0] = m_center.d.v[0] + direction.d.v[0];
+            contact.m_position.d.v[1] = m_center.d.v[1] + direction.d.v[1];
+            contact.m_position.d.v[2] = m_center.d.v[2] + direction.d.v[2];
+            contact.m_tri = 0;
             collision.AddContact(contact);
         }
     }
@@ -377,16 +372,16 @@ int CVolSphere::TestCollision(CVector3 point, CCollision& collision, bool flag) 
             collision.m_result = result;
         if (result == 2) {
             SClsnContact contact;
-            contact.m_separation = separation;
+            contact.m_depth = separation;
             float radius = m_radius;
-            contact.m_vector0 = direction;
+            contact.m_normal = direction;
             direction.d.v[0] *= radius;
             direction.d.v[1] *= radius;
             direction.d.v[2] *= radius;
-            contact.m_vector1.d.v[0] = m_center.d.v[0] + direction.d.v[0];
-            contact.m_vector1.d.v[1] = m_center.d.v[1] + direction.d.v[1];
-            contact.m_vector1.d.v[2] = m_center.d.v[2] + direction.d.v[2];
-            contact.m_index = 0;
+            contact.m_position.d.v[0] = m_center.d.v[0] + direction.d.v[0];
+            contact.m_position.d.v[1] = m_center.d.v[1] + direction.d.v[1];
+            contact.m_position.d.v[2] = m_center.d.v[2] + direction.d.v[2];
+            contact.m_tri = 0;
             collision.AddContact(contact);
         }
     }
@@ -449,11 +444,11 @@ int CVolSphere::TestCollision(const CLine3& line, CCollision& collision, bool fl
                 collision.m_result = code;
             if (code == 2) {
                 SClsnContact contact;
-                contact.m_vector0 = diff;
-                contact.m_separation = separation;
-                contact.m_vector1 = line.GetEnd();
-                contact.m_vector0.Normalize();
-                contact.m_index = 0;
+                contact.m_normal = diff;
+                contact.m_depth = separation;
+                contact.m_position = line.GetEnd();
+                contact.m_normal.Normalize();
+                contact.m_tri = 0;
                 collision.AddContact(contact);
             }
         }
@@ -489,10 +484,10 @@ int CVolSphere::TestCollision(const CLine3& line, CCollision& collision, bool fl
             normal.d.v[2] = point.d.v[2] - m_center.d.v[2];
             normal.Normalize();
             SClsnContact contact;
-            contact.m_separation = -sqrtf(distSq);
-            contact.m_vector1 = point;
-            contact.m_vector0 = normal;
-            contact.m_index = 0;
+            contact.m_depth = -sqrtf(distSq);
+            contact.m_position = point;
+            contact.m_normal = normal;
+            contact.m_tri = 0;
             collision.AddContact(contact);
         }
     }
@@ -515,16 +510,16 @@ int CVolSphere::TestCollision(const CPlane& plane, CCollision& collision, bool f
         if (result == 2) {
             SClsnContact contact;
             distance = -distance;
-            contact.m_vector1.d.v[0] = distance * plane.m_normal.d.v[0];
-            contact.m_vector1.d.v[1] = distance * plane.m_normal.d.v[1];
-            contact.m_vector1.d.v[2] = distance * plane.m_normal.d.v[2];
-            contact.m_vector1.d.v[0] += m_center.d.v[0];
-            contact.m_vector1.d.v[1] += m_center.d.v[1];
-            contact.m_vector1.d.v[2] += m_center.d.v[2];
-            contact.m_vector0.d.v[0] = -plane.m_normal.d.v[0];
-            contact.m_vector0.d.v[1] = -plane.m_normal.d.v[1];
-            contact.m_vector0.d.v[2] = -plane.m_normal.d.v[2];
-            contact.m_index = 0;
+            contact.m_position.d.v[0] = distance * plane.m_normal.d.v[0];
+            contact.m_position.d.v[1] = distance * plane.m_normal.d.v[1];
+            contact.m_position.d.v[2] = distance * plane.m_normal.d.v[2];
+            contact.m_position.d.v[0] += m_center.d.v[0];
+            contact.m_position.d.v[1] += m_center.d.v[1];
+            contact.m_position.d.v[2] += m_center.d.v[2];
+            contact.m_normal.d.v[0] = -plane.m_normal.d.v[0];
+            contact.m_normal.d.v[1] = -plane.m_normal.d.v[1];
+            contact.m_normal.d.v[2] = -plane.m_normal.d.v[2];
+            contact.m_tri = 0;
             collision.AddContact(contact);
         }
     }

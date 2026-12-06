@@ -3044,3 +3044,4 @@ Caveats told to the user: 100% may be unreachable (declined forms, unreproducibl
 - 2026-12-06 [port hA5] shared headers: include/game/CAIPlayerDoodad.h (on hB2's CAIDoodad.h); CPlayerObject m_doodad typed; AIPlayerDoodad, player_beginupdate, player_init, Pause moved. Image identical.
 - 2026-12-06 [port hB2] CVolBox.h GetAxis/GetCenter (ruling 11) and placement new; half-extent array rewrite; 7 units onto CVolBox.h, 4 more moves from a sweep.
 - 2026-12-06 [port dB3] MOH_tank_Struct typedef (objcreate_swap); CVector3(const float (&)[3]) inline, bsbifunc_dump/_mpprompt onto CVector3.h; image identical
+- 2026-12-06 [port hB2] SClsnContact.h (16-aligned; +0x24 a CDBTri*/part-index union): 23 units moved (33 -> 10 own views).

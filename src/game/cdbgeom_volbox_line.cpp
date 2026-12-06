@@ -35,13 +35,8 @@ class CAnimatedVolume;
 
 class IVolume;
 
-struct SClsnContact {
-    CVector3 m_vector0;
-    CVector3 m_vector1;
-    float m_separation;
-    int m_index;
-    const IVolume* m_object;
-} __attribute__((aligned(16)));
+#include "game/SClsnContact.h"
+
 
 #include "game/CCollision.h"
 

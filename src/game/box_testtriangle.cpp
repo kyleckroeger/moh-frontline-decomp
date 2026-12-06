@@ -34,13 +34,8 @@ public:
 
 class IVolume;
 
-struct SClsnContact {
-    CVector3 m_vector0;
-    CVector3 m_vector1;
-    float m_separation;
-    int m_index;
-    const IVolume* m_object;
-} __attribute__((aligned(16)));
+#include "game/SClsnContact.h"
+
 
 #include "game/CCollision.h"
 
@@ -88,82 +83,82 @@ int CVolBox::TestCollision(const CPlane& plane, CCollision& collision, bool flag
     a.Scale(m_basis[0], m_halfWidth);
     b.Scale(m_basis[1], m_halfDepth);
     c.Scale(m_basis[2], m_halfHeight);
-    contact.m_vector0.Negate(plane.m_normal);
+    contact.m_normal.Negate(plane.m_normal);
     CVector3 corner = m_center;
     corner.Sub(corner, a);
     corner.Sub(corner, b);
     corner.Sub(corner, c);
-    contact.m_separation = plane.Project2(corner, point);
-    contact.m_vector1 = point;
+    contact.m_depth = plane.Project2(corner, point);
+    contact.m_position = point;
     corner.Add(a);
     corner.Add(a);
     {
         float distance = plane.Project2(corner, point);
-        if (distance < contact.m_separation) {
-            contact.m_separation = distance;
-            contact.m_vector1 = point;
+        if (distance < contact.m_depth) {
+            contact.m_depth = distance;
+            contact.m_position = point;
         }
     }
     corner.Add(b);
     corner.Add(b);
     {
         float distance = plane.Project2(corner, point);
-        if (distance < contact.m_separation) {
-            contact.m_separation = distance;
-            contact.m_vector1 = point;
+        if (distance < contact.m_depth) {
+            contact.m_depth = distance;
+            contact.m_position = point;
         }
     }
     corner.Sub(corner, a);
     corner.Sub(corner, a);
     {
         float distance = plane.Project2(corner, point);
-        if (distance < contact.m_separation) {
-            contact.m_separation = distance;
-            contact.m_vector1 = point;
+        if (distance < contact.m_depth) {
+            contact.m_depth = distance;
+            contact.m_position = point;
         }
     }
     corner.Add(c);
     corner.Add(c);
     {
         float distance = plane.Project2(corner, point);
-        if (distance < contact.m_separation) {
-            contact.m_separation = distance;
-            contact.m_vector1 = point;
+        if (distance < contact.m_depth) {
+            contact.m_depth = distance;
+            contact.m_position = point;
         }
     }
     corner.Sub(corner, b);
     corner.Sub(corner, b);
     {
         float distance = plane.Project2(corner, point);
-        if (distance < contact.m_separation) {
-            contact.m_separation = distance;
-            contact.m_vector1 = point;
+        if (distance < contact.m_depth) {
+            contact.m_depth = distance;
+            contact.m_position = point;
         }
     }
     corner.Add(a);
     corner.Add(a);
     {
         float distance = plane.Project2(corner, point);
-        if (distance < contact.m_separation) {
-            contact.m_separation = distance;
-            contact.m_vector1 = point;
+        if (distance < contact.m_depth) {
+            contact.m_depth = distance;
+            contact.m_position = point;
         }
     }
     corner.Add(b);
     corner.Add(b);
     {
         float distance = plane.Project2(corner, point);
-        if (distance < contact.m_separation) {
-            contact.m_separation = distance;
-            contact.m_vector1 = point;
+        if (distance < contact.m_depth) {
+            contact.m_depth = distance;
+            contact.m_position = point;
         }
     }
-    int result = Compare(contact.m_separation);
+    int result = Compare(contact.m_depth);
     if (flag) {
         if (result > collision.m_result)
             collision.m_result = result;
         if (result == 2) {
-            contact.m_index = 0;
+            contact.m_tri = 0;
             collision.AddContact(contact);
         }
     }

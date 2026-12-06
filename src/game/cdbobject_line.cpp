@@ -37,10 +37,8 @@ class IVolume;
 class CVolFiber;
 
 // Inferred: the contact's colliding object at +40.
-struct SClsnContact {
-    unsigned char unknown00[40];
-    const IVolume* m_object;
-};
+#include "game/SClsnContact.h"
+
 
 #include "game/CCollision.h"
 

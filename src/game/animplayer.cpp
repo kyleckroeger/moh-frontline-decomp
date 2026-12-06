@@ -140,10 +140,8 @@ public:
 };
 
 /* a collision contact: normal and position */
-struct SClsnContact {
-    CVector3 m_normal;
-    CVector3 m_position;
-};
+#include "game/SClsnContact.h"
+
 
 #include "game/CCollision.h"
 

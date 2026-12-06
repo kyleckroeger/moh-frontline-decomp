@@ -32,24 +32,8 @@ void* DWI_allocalign(const char*, int, int, int);
 #include "game/CVector3.h"
 
 
-struct SClsnContact {
-    SClsnContact() {}
-    SClsnContact& operator=(const SClsnContact& o) {
-        m_depth = o.m_depth;
-        m_point = o.m_point;
-        m_normal = o.m_normal;
-        data24 = o.data24;
-        data28 = o.data28;
-        return *this;
-    }
+#include "game/SClsnContact.h"
 
-    CVector3 m_point;
-    CVector3 m_normal;
-    float m_depth;
-    int data24;
-    int data28;
-    SClsnContact* m_next;
-};
 
 namespace dwi {
 template <class T, class P>

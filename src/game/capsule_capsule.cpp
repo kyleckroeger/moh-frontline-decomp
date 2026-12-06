@@ -59,13 +59,8 @@ public:
 
 // Inferred contact record view: two vectors, the separation, an index and
 // an object.
-struct SClsnContact {
-    CVector3 m_vector0;
-    CVector3 m_vector1;
-    float m_separation;
-    int m_index;
-    const IVolume* m_object;
-} __attribute__((aligned(16)));
+#include "game/SClsnContact.h"
+
 
 // Inferred collision view: the time, the line flag and the result.
 #include "game/CCollision.h"
@@ -153,10 +148,10 @@ int CVolCapsule::TestCollision(const CVolCapsule& other, CCollision& collision, 
                 collision.m_result = result;
             if (result == 2) {
                 SClsnContact contact;
-                contact.m_separation = separation;
-                contact.m_vector1 = point;
-                contact.m_vector0 = normal;
-                contact.m_index = 0;
+                contact.m_depth = separation;
+                contact.m_position = point;
+                contact.m_normal = normal;
+                contact.m_tri = 0;
                 contact.m_object = 0;
                 collision.AddContact(contact);
             }

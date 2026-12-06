@@ -74,13 +74,8 @@ public:
 
 class IVolume;
 
-struct SClsnContact {
-    CVector3 m_vector0;
-    CVector3 m_vector1;
-    float m_separation;
-    int m_index;
-    const IVolume* m_object;
-} __attribute__((aligned(16)));
+#include "game/SClsnContact.h"
+
 
 #include "game/CCollision.h"
 
@@ -198,10 +193,10 @@ int CVolBox::TestCollision(const CLine3& line, CCollision& collision, bool flag)
             point.Scale(dir, t);
             point += line.GetStart();
             SClsnContact contact;
-            contact.m_separation = sqrtf(distSq);
-            contact.m_vector1 = point;
-            contact.m_vector0 = normal;
-            contact.m_index = 0;
+            contact.m_depth = sqrtf(distSq);
+            contact.m_position = point;
+            contact.m_normal = normal;
+            contact.m_tri = 0;
             collision.AddContact(contact);
         }
     }

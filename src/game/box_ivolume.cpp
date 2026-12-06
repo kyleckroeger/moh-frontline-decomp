@@ -75,12 +75,8 @@ class CWorldVolume;
 class CAnimatedVolume;
 class IVolume;
 
-struct SClsnContact {
-    CVector3 m_vector0;
-    CVector3 m_vector1;
-    float m_separation;
-    const IVolume* m_object;
-} __attribute__((aligned(16)));
+#include "game/SClsnContact.h"
+
 
 #include "game/CCollision.h"
 
@@ -232,67 +228,67 @@ int CVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool fla
         if (code > collision.m_result)
             collision.m_result = code;
         if (code == 2) {
-            contact.m_separation = depth;
+            contact.m_depth = depth;
             switch (axis) {
             case 1:
                 {
-                contact.m_vector0.Scale(a0, sign);
+                contact.m_normal.Scale(a0, sign);
                 p.d.c.x = other.m_half[0] * (-sign * Sign(R00));
                 p.d.c.y = other.m_half[1] * (-sign * Sign(R01));
                 p.d.c.z = other.m_half[2] * (-sign * Sign(R02));
-                mb.TransformPoint(contact.m_vector1, p);
+                mb.TransformPoint(contact.m_position, p);
                 }
                 break;
             case 2:
                 {
-                contact.m_vector0.Scale(a1, sign);
+                contact.m_normal.Scale(a1, sign);
                 p.d.c.x = other.m_half[0] * (-sign * Sign(R10));
                 p.d.c.y = other.m_half[1] * (-sign * Sign(R11));
                 p.d.c.z = other.m_half[2] * (-sign * Sign(R12));
-                mb.TransformPoint(contact.m_vector1, p);
+                mb.TransformPoint(contact.m_position, p);
                 }
                 break;
             case 3:
                 {
-                contact.m_vector0.Scale(a2, sign);
+                contact.m_normal.Scale(a2, sign);
                 p.d.c.x = other.m_half[0] * (-sign * Sign(R20));
                 p.d.c.y = other.m_half[1] * (-sign * Sign(R21));
                 p.d.c.z = other.m_half[2] * (-sign * Sign(R22));
-                mb.TransformPoint(contact.m_vector1, p);
+                mb.TransformPoint(contact.m_position, p);
                 }
                 break;
             case 4:
                 {
-                contact.m_vector0.Scale(b0, sign);
+                contact.m_normal.Scale(b0, sign);
                 p.d.c.x = m_half[0] * (sign * Sign(R00));
                 p.d.c.y = m_half[1] * (sign * Sign(R10));
                 p.d.c.z = m_half[2] * (sign * Sign(R20));
-                ma.TransformPoint(contact.m_vector1, p);
+                ma.TransformPoint(contact.m_position, p);
                 }
                 break;
             case 5:
                 {
-                contact.m_vector0.Scale(b1, sign);
+                contact.m_normal.Scale(b1, sign);
                 p.d.c.x = m_half[0] * (sign * Sign(R01));
                 p.d.c.y = m_half[1] * (sign * Sign(R11));
                 p.d.c.z = m_half[2] * (sign * Sign(R21));
-                ma.TransformPoint(contact.m_vector1, p);
+                ma.TransformPoint(contact.m_position, p);
                 }
                 break;
             case 6:
                 {
-                contact.m_vector0.Scale(b2, sign);
+                contact.m_normal.Scale(b2, sign);
                 p.d.c.x = m_half[0] * (sign * Sign(R02));
                 p.d.c.y = m_half[1] * (sign * Sign(R12));
                 p.d.c.z = m_half[2] * (sign * Sign(R22));
-                ma.TransformPoint(contact.m_vector1, p);
+                ma.TransformPoint(contact.m_position, p);
                 }
                 break;
             case 7:
                 {
-                contact.m_vector0.Cross(a0, b0);
-                contact.m_vector0.Normalize();
-                contact.m_vector0 *= sign;
+                contact.m_normal.Cross(a0, b0);
+                contact.m_normal.Normalize();
+                contact.m_normal *= sign;
                 p.d.c.y = m_half[1] * (-sign * Sign(R20));
                 p.d.c.z = m_half[2] * (sign * Sign(R10));
                 float qy = other.m_half[1] * (-sign * Sign(R02));
@@ -302,14 +298,14 @@ int CVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool fla
                     p.d.c.x = (tx + R00 * (R10 * p.d.c.y + R20 * p.d.c.z - ux) + R01 * qy + R02 * qz) / den;
                 else
                     p.d.c.x = 0.0f;
-                ma.TransformPoint(contact.m_vector1, p);
+                ma.TransformPoint(contact.m_position, p);
                 }
                 break;
             case 8:
                 {
-                contact.m_vector0.Cross(a0, b1);
-                contact.m_vector0.Normalize();
-                contact.m_vector0 *= sign;
+                contact.m_normal.Cross(a0, b1);
+                contact.m_normal.Normalize();
+                contact.m_normal *= sign;
                 p.d.c.y = m_half[1] * (-sign * Sign(R21));
                 p.d.c.z = m_half[2] * (sign * Sign(R11));
                 float qx = other.m_half[0] * (sign * Sign(R02));
@@ -319,14 +315,14 @@ int CVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool fla
                     p.d.c.x = (tx + R01 * (R11 * p.d.c.y + R21 * p.d.c.z - uy) + R00 * qx + R02 * qz) / den;
                 else
                     p.d.c.x = 0.0f;
-                ma.TransformPoint(contact.m_vector1, p);
+                ma.TransformPoint(contact.m_position, p);
                 }
                 break;
             case 9:
                 {
-                contact.m_vector0.Cross(a0, b2);
-                contact.m_vector0.Normalize();
-                contact.m_vector0 *= sign;
+                contact.m_normal.Cross(a0, b2);
+                contact.m_normal.Normalize();
+                contact.m_normal *= sign;
                 p.d.c.y = m_half[1] * (-sign * Sign(R22));
                 p.d.c.z = m_half[2] * (sign * Sign(R12));
                 float qx = other.m_half[0] * (-sign * Sign(R01));
@@ -336,14 +332,14 @@ int CVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool fla
                     p.d.c.x = (tx + R02 * (R12 * p.d.c.y + R22 * p.d.c.z - uz) + R00 * qx + R01 * qy) / den;
                 else
                     p.d.c.x = 0.0f;
-                ma.TransformPoint(contact.m_vector1, p);
+                ma.TransformPoint(contact.m_position, p);
                 }
                 break;
             case 10:
                 {
-                contact.m_vector0.Cross(a1, b0);
-                contact.m_vector0.Normalize();
-                contact.m_vector0 *= sign;
+                contact.m_normal.Cross(a1, b0);
+                contact.m_normal.Normalize();
+                contact.m_normal *= sign;
                 p.d.c.x = m_half[0] * (sign * Sign(R20));
                 p.d.c.z = m_half[2] * (-sign * Sign(R00));
                 float qy = other.m_half[1] * (-sign * Sign(R12));
@@ -353,14 +349,14 @@ int CVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool fla
                     p.d.c.y = (ty + R10 * (R00 * p.d.c.x + R20 * p.d.c.z - ux) + R11 * qy + R12 * qz) / den;
                 else
                     p.d.c.y = 0.0f;
-                ma.TransformPoint(contact.m_vector1, p);
+                ma.TransformPoint(contact.m_position, p);
                 }
                 break;
             case 11:
                 {
-                contact.m_vector0.Cross(a1, b1);
-                contact.m_vector0.Normalize();
-                contact.m_vector0 *= sign;
+                contact.m_normal.Cross(a1, b1);
+                contact.m_normal.Normalize();
+                contact.m_normal *= sign;
                 p.d.c.x = m_half[0] * (sign * Sign(R21));
                 p.d.c.z = m_half[2] * (-sign * Sign(R01));
                 float qx = other.m_half[0] * (sign * Sign(R12));
@@ -370,14 +366,14 @@ int CVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool fla
                     p.d.c.y = (ty + R11 * (R01 * p.d.c.x + R21 * p.d.c.z - uy) + R10 * qx + R12 * qz) / den;
                 else
                     p.d.c.y = 0.0f;
-                ma.TransformPoint(contact.m_vector1, p);
+                ma.TransformPoint(contact.m_position, p);
                 }
                 break;
             case 12:
                 {
-                contact.m_vector0.Cross(a1, b2);
-                contact.m_vector0.Normalize();
-                contact.m_vector0 *= sign;
+                contact.m_normal.Cross(a1, b2);
+                contact.m_normal.Normalize();
+                contact.m_normal *= sign;
                 p.d.c.x = m_half[0] * (sign * Sign(R22));
                 p.d.c.z = m_half[2] * (-sign * Sign(R02));
                 float qx = other.m_half[0] * (-sign * Sign(R11));
@@ -387,14 +383,14 @@ int CVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool fla
                     p.d.c.y = (ty + R12 * (R02 * p.d.c.x + R22 * p.d.c.z - uz) + R10 * qx + R11 * qy) / den;
                 else
                     p.d.c.y = 0.0f;
-                ma.TransformPoint(contact.m_vector1, p);
+                ma.TransformPoint(contact.m_position, p);
                 }
                 break;
             case 13:
                 {
-                contact.m_vector0.Cross(a2, b0);
-                contact.m_vector0.Normalize();
-                contact.m_vector0 *= sign;
+                contact.m_normal.Cross(a2, b0);
+                contact.m_normal.Normalize();
+                contact.m_normal *= sign;
                 p.d.c.x = m_half[0] * (-sign * Sign(R10));
                 p.d.c.y = m_half[1] * (sign * Sign(R00));
                 float qy = other.m_half[1] * (-sign * Sign(R22));
@@ -404,14 +400,14 @@ int CVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool fla
                     p.d.c.z = (tz + R20 * (R00 * p.d.c.x + R10 * p.d.c.y - ux) + R21 * qy + R22 * qz) / den;
                 else
                     p.d.c.z = 0.0f;
-                ma.TransformPoint(contact.m_vector1, p);
+                ma.TransformPoint(contact.m_position, p);
                 }
                 break;
             case 14:
                 {
-                contact.m_vector0.Cross(a2, b1);
-                contact.m_vector0.Normalize();
-                contact.m_vector0 *= sign;
+                contact.m_normal.Cross(a2, b1);
+                contact.m_normal.Normalize();
+                contact.m_normal *= sign;
                 p.d.c.x = m_half[0] * (-sign * Sign(R11));
                 p.d.c.y = m_half[1] * (sign * Sign(R01));
                 float qx = other.m_half[0] * (sign * Sign(R22));
@@ -421,14 +417,14 @@ int CVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool fla
                     p.d.c.z = (tz + R21 * (R01 * p.d.c.x + R11 * p.d.c.y - uy) + R20 * qx + R22 * qz) / den;
                 else
                     p.d.c.z = 0.0f;
-                ma.TransformPoint(contact.m_vector1, p);
+                ma.TransformPoint(contact.m_position, p);
                 }
                 break;
             case 15:
                 {
-                contact.m_vector0.Cross(a2, b2);
-                contact.m_vector0.Normalize();
-                contact.m_vector0 *= sign;
+                contact.m_normal.Cross(a2, b2);
+                contact.m_normal.Normalize();
+                contact.m_normal *= sign;
                 p.d.c.x = m_half[0] * (-sign * Sign(R12));
                 p.d.c.y = m_half[1] * (sign * Sign(R02));
                 float qx = other.m_half[0] * (-sign * Sign(R21));
@@ -438,11 +434,11 @@ int CVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool fla
                     p.d.c.z = (tz + R22 * (R02 * p.d.c.x + R12 * p.d.c.y - uz) + R20 * qx + R21 * qy) / den;
                 else
                     p.d.c.z = 0.0f;
-                ma.TransformPoint(contact.m_vector1, p);
+                ma.TransformPoint(contact.m_position, p);
                 }
                 break;
             }
-            contact.m_object = 0;
+            contact.m_tri = 0;
             collision.AddContact(contact);
         }
     }

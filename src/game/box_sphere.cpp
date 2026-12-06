@@ -78,13 +78,8 @@ public:
 
 class IVolume;
 
-struct SClsnContact {
-    CVector3 m_vector0;
-    CVector3 m_vector1;
-    float m_separation;
-    int m_index;
-    const IVolume* m_object;
-} __attribute__((aligned(16)));
+#include "game/SClsnContact.h"
+
 
 #include "game/CCollision.h"
 
@@ -205,7 +200,7 @@ int CVolBox::TestCollision(const CVolSphere& sphere, CCollision& collision, bool
             collision.m_result = result;
         if (result == 2) {
             SClsnContact contact;
-            contact.m_separation = separation;
+            contact.m_depth = separation;
             float zx = m_basis[2].d.c.x;
             float yx = m_basis[1].d.c.x;
             float xx = m_basis[0].d.c.x;
@@ -215,15 +210,15 @@ int CVolBox::TestCollision(const CVolSphere& sphere, CCollision& collision, bool
             float zz = m_basis[2].d.c.z;
             float yz = m_basis[1].d.c.z;
             float xz = m_basis[0].d.c.z;
-            contact.m_vector0.d.c.x = xx * normal.d.c.x + yx * normal.d.c.y + zx * normal.d.c.z;
-            contact.m_vector0.d.c.y = xy * normal.d.c.x + yy * normal.d.c.y + zy * normal.d.c.z;
-            contact.m_vector0.d.c.z = xz * normal.d.c.x + yz * normal.d.c.y + zz * normal.d.c.z;
-            contact.m_vector0.Normalize();
-            contact.m_vector1.d.c.z = xz * closest.d.c.x + yz * closest.d.c.y + zz * closest.d.c.z;
-            contact.m_vector1.d.c.x = xx * closest.d.c.x + yx * closest.d.c.y + zx * closest.d.c.z;
-            contact.m_vector1.d.c.y = xy * closest.d.c.x + yy * closest.d.c.y + zy * closest.d.c.z;
-            contact.m_vector1.Add(m_center);
-            contact.m_index = 0;
+            contact.m_normal.d.c.x = xx * normal.d.c.x + yx * normal.d.c.y + zx * normal.d.c.z;
+            contact.m_normal.d.c.y = xy * normal.d.c.x + yy * normal.d.c.y + zy * normal.d.c.z;
+            contact.m_normal.d.c.z = xz * normal.d.c.x + yz * normal.d.c.y + zz * normal.d.c.z;
+            contact.m_normal.Normalize();
+            contact.m_position.d.c.z = xz * closest.d.c.x + yz * closest.d.c.y + zz * closest.d.c.z;
+            contact.m_position.d.c.x = xx * closest.d.c.x + yx * closest.d.c.y + zx * closest.d.c.z;
+            contact.m_position.d.c.y = xy * closest.d.c.x + yy * closest.d.c.y + zy * closest.d.c.z;
+            contact.m_position.Add(m_center);
+            contact.m_tri = 0;
             collision.AddContact(contact);
         }
     }

@@ -39,13 +39,8 @@ class IVolume;
 
 // Inferred contact record view: two vectors, the separation, an index and
 // an object.
-struct SClsnContact {
-    CVector3 m_vector0;
-    CVector3 m_vector1;
-    float m_separation;
-    int m_index;
-    const IVolume* m_object;
-} __attribute__((aligned(16)));
+#include "game/SClsnContact.h"
+
 
 extern const float CONTACT_EPSILON;
 extern const float CONTACT_EPSILON_SQRD;
@@ -276,10 +271,10 @@ int CVolCapsule::TestCollision(const CLine3& line, CCollision& collision, bool f
             delta.z = point.z - nearest.z;
             delta.Normalize();
             SClsnContact contact;
-            contact.m_separation = -sqrtf(t);
-            contact.m_vector0 = delta;
-            contact.m_vector1 = point;
-            contact.m_index = 0;
+            contact.m_depth = -sqrtf(t);
+            contact.m_normal = delta;
+            contact.m_position = point;
+            contact.m_tri = 0;
             contact.m_object = 0;
             collision.AddContact(contact);
         }

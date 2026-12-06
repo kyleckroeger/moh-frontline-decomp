@@ -1422,3 +1422,25 @@ basis as a CMatrix), box_linedist (Extent(i) accessor; two views disagree on its
 - Sweep of the volume, bullet, anim, weapon and player-weapon headers after today's moves: **4 more moves**
   (box_sphere onto CVolSphere.h, scene_fast onto CBullet.h, player_weapon onto CAnimObject.h and CPlayerWeaponObject.h;
   player_health also moved onto CWeapon.h/CPlayerWeaponObject.h but conflicted with dB2's WeaponProperties.h move and was dropped: retry it).
+
+## SClsnContact (2026-12-06, agent hB2)
+
+`include/game/SClsnContact.h` (new; CVector3 complete before it): the empty constructor inline (its weak copy
+__ct__12SClsnContactFv is placed near collision.cpp) and collision.cpp's inline operator= (every member but the
+link). Members: `CVector3 m_normal` (+0), `CVector3 m_position` (+0x10), `float m_depth` (+0x20),
+`union { const CDBTri* m_tri; int m_part; }` (+0x24), `const IVolume* m_object` (+0x28), `SClsnContact* m_next`
+(+0x2c); 0x30 bytes, 16-byte aligned (15 views had `__attribute__((aligned(16)))`: without it the tests that
+build a contact on the stack lose their stack-realignment code, 16 bytes). Names: collision.cpp calls +0 m_point and +0x10 m_normal but only copies them; hearingvolume
+reflects about +0 and places a matrix at +0x10, so the usage names win there (exception to decision (c), the
+definer's names being evidently swapped). +0x24 holds the CDB triangle for world hits (its info word's 11-bit
+surface fields are what decal_reset/thrown_obj/world_object/player_health read through their SurfaceView casts),
+the part index for animated volumes (hierobject, anim_obj: m_part), 0 for the other tests: hence the union.
+try_header: OFFSET_NAMES values may be a tuple (a header union): a view name in the tuple is kept, any other takes
+the first.
+Result: 33 own views -> **23 moved** (animated_volume, with its part-index store as m_part by hand; collision, Soldier_object_attach, animplayer, capsule_plane,
+cdbgeom_volbox_line, cdbobject_line, hearingvolume, player_health, static_obj_setlight, static_obj_type; then with the
+alignment box_ivolume, box_line, box_sphere, box_testtriangle, capsule_capsule, capsule_dispatch, capsule_dispatch2,
+cdbgeom, cdbgeom_sphere, cdbgeom_triangle_line, fiber, sphere); left: surface readers (decal_reset, thrown_obj,
+world_object, impact_dtor: casts to their SurfaceView not automated), csg_volume (an int stored into
+m_tri: their int-named views map to m_tri, should map to m_part), thrownbullet/static_obj_commit/anim_obj (own
+spellings), player_bullet (m_tri read into an int event field).

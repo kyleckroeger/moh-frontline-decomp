@@ -147,13 +147,8 @@ public:
 
 class CDBTri;
 
-struct SClsnContact {
-    CVector3 m_vector0;
-    CVector3 m_vector1;
-    float m_separation;
-    const CDBTri* m_tri;
-    const IVolume* m_object;
-} __attribute__((aligned(16)));
+#include "game/SClsnContact.h"
+
 
 #include "game/CCollision.h"
 
@@ -462,9 +457,9 @@ int CCDBTriangle::TestCollision(const CVolCapsule& capsule, CCollision& collisio
             diff.d.c.y = start.d.c.y + rv.d.c.y - point.d.c.y;
             diff.d.c.z = start.d.c.z + rv.d.c.z - point.d.c.z;
             diff.Normalize();
-            contact.m_separation = separation;
-            contact.m_vector1 = point;
-            contact.m_vector0 = diff;
+            contact.m_depth = separation;
+            contact.m_position = point;
+            contact.m_normal = diff;
             contact.m_tri = tri;
             collision.AddContact(contact);
         }

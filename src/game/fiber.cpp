@@ -144,13 +144,8 @@ public:
 
 class IVolume;
 
-struct SClsnContact {
-    CVector3 m_vector0;
-    CVector3 m_vector1;
-    float m_separation;
-    int m_index;
-    const IVolume* m_object;
-} __attribute__((aligned(16)));
+#include "game/SClsnContact.h"
+
 
 #include "game/CCollision.h"
 
@@ -332,20 +327,20 @@ int CVolFiber::TestCollision(CVector3 point, CCollision& collision, bool flag) c
         else
             collision.m_scale = 0.0f;
         SClsnContact contact;
-        contact.m_separation = t;
+        contact.m_depth = t;
         double ay = fabs(dir.d.v[1]);
         double ax = fabs(dir.d.v[0]);
         if (ax < ay)
-            contact.m_vector0.Cross(dir, CVector3(1.0f, 0.0f, 0.0f));
+            contact.m_normal.Cross(dir, CVector3(1.0f, 0.0f, 0.0f));
         else {
-            CVector3& normal = contact.m_vector0;
+            CVector3& normal = contact.m_normal;
             if (ay < fabs(dir.d.v[2]))
                 normal.Cross(dir, CVector3(0.0f, 1.0f, 0.0f));
             else
                 normal.Cross(dir, CVector3(0.0f, 0.0f, 1.0f));
         }
-        contact.m_vector1 = point;
-        contact.m_index = 0;
+        contact.m_position = point;
+        contact.m_tri = 0;
         collision.AddContact(contact);
     }
     return 2;
@@ -417,15 +412,15 @@ int CVolFiber::TestCollision(const CLine3& line, CCollision& collision, bool fla
             collision.m_result = 2;
         SClsnContact contact;
         n.Sub(pa, m_line.GetStart());
-        contact.m_separation = n.Length();
+        contact.m_depth = n.Length();
         collision.m_scale = mua;
         n = m_line.GetDirection();
         l = line.GetDirection();
-        contact.m_vector0.d.v[0] = n.d.v[1] * l.d.v[2] - n.d.v[2] * l.d.v[1];
-        contact.m_vector0.d.v[1] = n.d.v[2] * l.d.v[0] - n.d.v[0] * l.d.v[2];
-        contact.m_vector0.d.v[2] = n.d.v[0] * l.d.v[1] - n.d.v[1] * l.d.v[0];
-        contact.m_vector1 = pa;
-        contact.m_index = 0;
+        contact.m_normal.d.v[0] = n.d.v[1] * l.d.v[2] - n.d.v[2] * l.d.v[1];
+        contact.m_normal.d.v[1] = n.d.v[2] * l.d.v[0] - n.d.v[0] * l.d.v[2];
+        contact.m_normal.d.v[2] = n.d.v[0] * l.d.v[1] - n.d.v[1] * l.d.v[0];
+        contact.m_position = pa;
+        contact.m_tri = 0;
         collision.AddContact(contact);
     }
     return 2;
@@ -451,12 +446,12 @@ int CVolFiber::TestCollision(const CPlane& plane, CCollision& collision, bool re
         if (result > collision.m_result)
             collision.m_result = result;
         SClsnContact contact;
-        contact.m_separation = 0.0f;
-        contact.m_vector0.d.v[0] = -plane.m_normal.d.v[0];
-        contact.m_vector0.d.v[1] = -plane.m_normal.d.v[1];
-        contact.m_vector0.d.v[2] = -plane.m_normal.d.v[2];
-        contact.m_vector1 = point;
-        contact.m_index = 0;
+        contact.m_depth = 0.0f;
+        contact.m_normal.d.v[0] = -plane.m_normal.d.v[0];
+        contact.m_normal.d.v[1] = -plane.m_normal.d.v[1];
+        contact.m_normal.d.v[2] = -plane.m_normal.d.v[2];
+        contact.m_position = point;
+        contact.m_tri = 0;
         collision.AddContact(contact);
     }
     return result;

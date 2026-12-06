@@ -255,6 +255,8 @@ def _offset_names(out, view, cls, path):
             want[(off, bit)] = OFFSET_BITS[cls][(off, bit)]
     for off, name in have.items():
         new = want.get(off)
+        if isinstance(new, tuple):  # a header union: any of its names is kept, others take the first
+            new = name if name in new else new[0]
         if not new or new == name or _PLACEHOLDER.match(name) or name.startswith("__vptr"):
             continue
         out = _rename_access(out, name, new)
@@ -1074,7 +1076,14 @@ OFFSET_NAMES["CCharacterShadow"] = {0x10: "m_box", 0x60: "m_drawEnabled", 0x64: 
                                     0x6c: "m_value6C"}
 PROVIDES["CCharacterShadow"] = {"types": ["IVolume", "CVolBox"]}
 VIEW_REWRITES["CCharacterShadow"] = _doodad_view("CCharacterShadow")
-VIEW_PATH = {"CCharacterShadow", "CAIDoodad", "CAISoldierDoodad", "CAIPlayerDoodad", "CParticleSystem", "CCollision", "ISceneNode", "CCDBObject", "CVolBox", "CBullet", "CPlayerWeaponObject", "CAnimObject", "CSoldierObject", "CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
+
+# SClsnContact (2026-12-06, hB2): normal, point, depth, the triangle/part union, volume, link.
+OFFSET_NAMES["SClsnContact"] = {0x0: "m_normal", 0x10: "m_position", 0x20: "m_depth", 0x24: ("m_tri", "m_part"),
+                                0x28: "m_object", 0x2c: "m_next"}
+VECTOR_MEMBERS["SClsnContact"] = {0x0: "m_normal", 0x10: "m_position"}
+VIEW_REWRITES["SClsnContact"] = _canim_view("SClsnContact")
+NEEDS_CVECTOR3.add("SClsnContact")
+VIEW_PATH = {"SClsnContact", "CCharacterShadow", "CAIDoodad", "CAISoldierDoodad", "CAIPlayerDoodad", "CParticleSystem", "CCollision", "ISceneNode", "CCDBObject", "CVolBox", "CBullet", "CPlayerWeaponObject", "CAnimObject", "CSoldierObject", "CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
 
 
 def moved(text, cls, path=None):

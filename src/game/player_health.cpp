@@ -135,14 +135,8 @@ struct SurfaceView {
 #include "game/CVector3.h"
 
 
-struct SClsnContact {
-    CVector3 m_normal;
-    unsigned char unknown10[16];
-    float m_depth;
-    SurfaceView* m_surface;
-    unsigned char unknown28[4];
-    SClsnContact* m_next;
-};
+#include "game/SClsnContact.h"
+
 
 #include "game/CCollision.h"
 
@@ -277,7 +271,7 @@ void CPlayerObject::OnCollision(const CCollision& collision) {
             if (other->AsWorldObject()) {
                 if (contact->m_normal.z > m_highestContact) {
                     m_highestContact = contact->m_normal.z;
-                    SurfaceView* surface = contact->m_surface;
+                    SurfaceView* surface = (SurfaceView*)(contact->m_tri);
                     if (surface && surface->m_type >= 0)
                         m_surfaceSound = CSurfaceType::GetSoundIndex(surface->m_type);
                     else

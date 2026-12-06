@@ -29,13 +29,8 @@
 class CDBTri;
 class IVolume;
 
-struct SClsnContact {
-    CVector3 m_vector0;
-    CVector3 m_vector1;
-    float m_separation;
-    const CDBTri* m_tri;
-    const IVolume* m_object;
-} __attribute__((aligned(16)));
+#include "game/SClsnContact.h"
+
 
 #include "game/CCollision.h"
 
@@ -78,11 +73,11 @@ inline int TestSphere(const CCDBTriangle* t, const CVolSphere& sphere, CCollisio
         if (result == 2) {
             float scale = 1.0f / distance;
             SClsnContact contact;
-            contact.m_vector0.x = scale * diff.x;
-            contact.m_vector0.y = scale * diff.y;
-            contact.m_vector0.z = scale * diff.z;
-            contact.m_vector1 = nearest;
-            contact.m_separation = separation;
+            contact.m_normal.x = scale * diff.x;
+            contact.m_normal.y = scale * diff.y;
+            contact.m_normal.z = scale * diff.z;
+            contact.m_position = nearest;
+            contact.m_depth = separation;
             contact.m_tri = tri;
             collision.AddContact(contact);
         }
@@ -116,11 +111,11 @@ int CCDBTriangle::TestCollision(const CVolSphere& sphere, CCollision& collision,
         if (result == 2) {
             float scale = 1.0f / distance;
             SClsnContact contact;
-            contact.m_vector0.x = scale * diff.x;
-            contact.m_vector0.y = scale * diff.y;
-            contact.m_vector0.z = scale * diff.z;
-            contact.m_vector1 = nearest;
-            contact.m_separation = separation;
+            contact.m_normal.x = scale * diff.x;
+            contact.m_normal.y = scale * diff.y;
+            contact.m_normal.z = scale * diff.z;
+            contact.m_position = nearest;
+            contact.m_depth = separation;
             contact.m_tri = tri;
             collision.AddContact(contact);
         }

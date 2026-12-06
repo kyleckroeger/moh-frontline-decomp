@@ -649,14 +649,8 @@ struct BSObject {
 };
 
 /* inferred: a collision contact (48 bytes): normal, position, body part */
-struct SClsnContact {
-    CVector3 m_normal;
-    CVector3 m_position;
-    unsigned char unknown20[4];
-    int m_part;
-    unsigned char unknown28[4];
-    SClsnContact* m_next;
-};
+#include "game/SClsnContact.h"
+
 
 #include "game/CCollision.h"
 

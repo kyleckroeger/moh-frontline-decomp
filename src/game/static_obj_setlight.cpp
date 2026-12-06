@@ -156,12 +156,8 @@ public:
 };
 
 /* inferred: a contact of a collision: its position at +16 and body part at +36 */
-struct SClsnContact {
-    unsigned char unknown00[16];
-    CVector3 m_position;
-    unsigned char unknown20[4];
-    int m_part;
-};
+#include "game/SClsnContact.h"
+
 
 /* inferred: the collision's contact list at +24 */
 #include "game/CCollision.h"
