@@ -162,6 +162,12 @@ Coordinator decisions on dB's questions (reversible):
 (h) A view shared by several record kinds is typed as the shared core plus per-kind records; a player record is not
     typed as MOH_enemy_Struct unless their layouts are identical (then a typedef with a comment).
 
+mA done 12-06 17:52 (7ec5d584: random/iSNDrandom rows 62/63, 680 B, 95.769%; aim_cb 18 -> 8 on CVector3.h; rows 27, 74
+drafts on the shared headers). No leads left in its lane; slot left free.
+14. (mA, row 59 aim_cb) A reference local `CVector3& tr = target;` (no code or storage; makes target address-taken,
+   as in the original) takes the row 8 -> 2. Coordinator's suggestion: accept under the 10-30 named-copy rule (no
+   added storage/code). Moot until the 2-line addi pair is solved, so not acted on.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
