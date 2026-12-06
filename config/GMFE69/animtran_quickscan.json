@@ -54,6 +54,12 @@
       "address": "0x800126e0",
       "size": 12,
       "type": 1
+    },
+    {
+      "name": ".bss",
+      "address": "0x801d49f8",
+      "size": 104,
+      "type": 8
     }
   ],
   "functions": [
@@ -65,7 +71,6 @@
     }
   ],
   "externals": {
-    "AnimTran_TransListArray": "0x801d49f8",
     "GetTransList__13CAnimDatabaseFUlUlP24AnimTranTransListArray_t": "0x80061ce4",
     "g_AnimDB": "0x801d4a84"
   },

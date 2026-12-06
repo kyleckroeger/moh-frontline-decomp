@@ -440,6 +440,10 @@ whole-file units now define the data the image placed from the original: sound.c
 `g_MessageQueue`, `g_frame_cache` and the EA mixer and stream globals. `unowned_data.py`: `.bss`
 1,079,033 -> 64,264 B unowned, `.sbss` 1,215 -> 1,144 B, `.sdata` 907 -> 882 B, `.data` 36,284 ->
 36,264 B; the matching `research/data/` definitions are removed.
+A second batch (23 units: the screen-tool export files with their strings, the MPEG decoder's
+globals, the built-in font, EA sound tables) gives `.bss` 59,340 B, `.data` 20,234 B, `.rodata`
+9,185 B, `.sbss` 768 B, `.sdata` 714 B unowned. What is left needs data-only units, whole-file
+merges (file statics shared by fragments) or an owner the evidence doesn't settle.
 
 Exit: the pure-source link has no undefined symbols, then boots, then passes the step 1
 routes.

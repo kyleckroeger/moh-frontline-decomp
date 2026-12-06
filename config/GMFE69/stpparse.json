@@ -46,6 +46,12 @@
       "address": "0x8017b790",
       "size": 16,
       "type": 1
+    },
+    {
+      "name": ".sdata",
+      "address": "0x8034e690",
+      "size": 8,
+      "type": 1
     }
   ],
   "functions": [
@@ -58,7 +64,6 @@
   ],
   "externals": {
     "SNDI_gettag__FP10SNDTAGINFO": "0x8015e29c",
-    "snddefaultenvelope": "0x8034e690",
     "sndgs": "0x80340860"
   },
   "undefined_in_discarded_code": [],
@@ -66,9 +71,7 @@
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [
-    "snddefaultenvelope"
-  ],
+  "sda_externals": [],
   "original_file": "stpparse.c",
   "original_file_index": 12885
 }

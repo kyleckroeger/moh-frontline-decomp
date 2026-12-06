@@ -40,6 +40,12 @@
       "address": "0x8016cbc0",
       "size": 1100,
       "type": 1
+    },
+    {
+      "name": ".bss",
+      "address": "0x8034c540",
+      "size": 16,
+      "type": 8
     }
   ],
   "functions": [
@@ -78,8 +84,7 @@
     "SNDMEMI_allocz__Fi": "0x80158d64",
     "SNDMEMI_free__FPv": "0x80158ff0",
     "SNDSYS_entercritical": "0x80153554",
-    "SNDSYS_leavecritical": "0x80153588",
-    "sndaram": "0x8034c540"
+    "SNDSYS_leavecritical": "0x80153588"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],

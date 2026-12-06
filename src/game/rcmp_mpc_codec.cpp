@@ -87,6 +87,123 @@ extern int MPDtrace_flag;
 extern int MPDquiet_flag;
 extern unsigned char* MPDbackward_reference_frame[3];
 
+// The MPEG decoder's globals (the reference decoder's global.h), defined here in the original's
+// .data, .sbss and .bss order.
+unsigned char MPDscan[2][64] = {
+    0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5,
+    12, 19, 26, 33, 40, 48, 41, 34, 27, 20, 13, 6, 7, 14, 21, 28,
+    35, 42, 49, 56, 57, 50, 43, 36, 29, 22, 15, 23, 30, 37, 44, 51,
+    58, 59, 52, 45, 38, 31, 39, 46, 53, 60, 61, 54, 47, 55, 62, 63,
+    0, 8, 16, 24, 1, 9, 2, 10, 17, 25, 32, 40, 48, 56, 57, 49,
+    41, 33, 26, 18, 3, 11, 4, 12, 19, 27, 34, 42, 50, 58, 35, 43,
+    51, 59, 20, 28, 5, 13, 6, 14, 21, 29, 36, 44, 52, 60, 37, 45,
+    53, 61, 22, 30, 7, 15, 23, 31, 38, 46, 54, 62, 39, 47, 55, 63,
+};
+unsigned char MPDdefault_intra_quantizer_matrix[64] = {
+    8, 16, 19, 22, 26, 27, 29, 34, 16, 16, 22, 24, 27, 29, 34, 37,
+    19, 22, 26, 27, 29, 34, 34, 38, 22, 22, 26, 27, 29, 34, 37, 40,
+    22, 26, 27, 29, 32, 35, 40, 48, 26, 27, 29, 32, 35, 40, 48, 58,
+    26, 27, 29, 34, 38, 46, 56, 69, 27, 29, 35, 38, 46, 56, 69, 83,
+};
+unsigned char MPDnon_linear_quantizer_scale[32] = {
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 18, 20, 22,
+    24, 28, 32, 36, 40, 44, 48, 52, 56, 64, 72, 80, 88, 96, 104, 112,
+};
+int MPDquiet_flag;
+int MPDtrace_flag;
+int MPDfault_flag;
+int MPDverbose_flag;
+unsigned char* MPDclip;
+int MPDcoded_picture_width;
+int MPDcoded_picture_height;
+int MPDchroma_width;
+int MPDchroma_height;
+int MPDsecond_field;
+int MPDprofile;
+int MPDlevel;
+int MPDhorizontal_size;
+int MPDvertical_size;
+int MPDmb_width;
+int MPDmb_height;
+double MPDbit_rate;
+double MPDframe_rate;
+int MPDaspect_ratio_information;
+int MPDframe_rate_code;
+int MPDbit_rate_value;
+int MPDvbv_buffer_size;
+int MPDconstrained_parameters_flag;
+int MPDprofile_and_level_indication;
+int MPDprogressive_sequence;
+int MPDchroma_format;
+int MPDlow_delay;
+int MPDframe_rate_extension_n;
+int MPDframe_rate_extension_d;
+int MPDvideo_format;
+int MPDcolor_description;
+int MPDcolor_primaries;
+int MPDtransfer_characteristics;
+int MPDmatrix_coefficients;
+int MPDdisplay_horizontal_size;
+int MPDdisplay_vertical_size;
+int MPDtemporal_reference;
+int MPDpicture_coding_type;
+int MPDvbv_delay;
+int MPDfull_pel_forward_vector;
+int MPDforward_f_code;
+int MPDfull_pel_backward_vector;
+int MPDbackward_f_code;
+int MPDintra_dc_precision;
+int MPDpicture_structure;
+int MPDtop_field_first;
+int MPDframe_pred_frame_dct;
+int MPDconcealment_motion_vectors;
+int MPDintra_vlc_format;
+int MPDrepeat_first_field;
+int MPDchroma_420_type;
+int MPDprogressive_frame;
+int MPDcomposite_display_flag;
+int MPDv_axis;
+int MPDfield_sequence;
+int MPDsub_carrier;
+int MPDburst_amplitude;
+int MPDsub_carrier_phase;
+int MPDlayer_id;
+int MPDlower_layer_prediction_horizontal_size;
+int MPDlower_layer_prediction_vertical_size;
+int MPDhorizontal_subsampling_factor_m;
+int MPDhorizontal_subsampling_factor_n;
+int MPDvertical_subsampling_factor_m;
+int MPDvertical_subsampling_factor_n;
+int MPDlower_layer_temporal_reference;
+int MPDlower_layer_horizontal_offset;
+int MPDlower_layer_vertical_offset;
+int MPDspatial_temporal_weight_code_table_index;
+int MPDlower_layer_progressive_frame;
+int MPDlower_layer_deinterlaced_field_select;
+int MPDcopyright_flag;
+int MPDcopyright_identifier;
+int MPDoriginal_or_copy;
+int MPDcopyright_number_1;
+int MPDcopyright_number_2;
+int MPDcopyright_number_3;
+int MPDdrop_flag;
+int MPDhour;
+int MPDminute;
+int MPDsec;
+int MPDframe;
+int MPDclosed_gop;
+int MPDbroken_link;
+layer_data* MPDld;
+int MPDtrue_framenum;
+unsigned char MPDtranspose_table[64];
+unsigned char* MPDbackward_reference_frame[3];
+unsigned char* MPDforward_reference_frame[3];
+unsigned char* MPDcurrent_frame[3];
+int MPDf_code[2][2];
+int MPDframe_center_horizontal_offset[3];
+int MPDframe_center_vertical_offset[3];
+layer_data MPDbase __attribute__((aligned(8))); // 8-aligned in the original (the real record holds doubles)
+
 namespace RCMP {
 class RCMP_SYSTEM {
 public:

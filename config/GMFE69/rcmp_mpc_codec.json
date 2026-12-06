@@ -75,15 +75,27 @@
     },
     {
       "name": ".data",
-      "address": "0x8018c408",
-      "size": 76,
+      "address": "0x8018c328",
+      "size": 300,
       "type": 1
+    },
+    {
+      "name": ".bss",
+      "address": "0x80314dc8",
+      "size": 2776,
+      "type": 8
     },
     {
       "name": ".sdata",
       "address": "0x8034e3f8",
       "size": 16,
       "type": 1
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034edd8",
+      "size": 352,
+      "type": 8
     },
     {
       "name": ".sdata2",
@@ -203,28 +215,6 @@
     "Initialize_Buffer__FPUc": "0x800fd7bc",
     "Initialize_Fast_IDCT__Fv": "0x80102d28",
     "MEM_fill": "0x80150db4",
-    "MPDbackward_reference_frame": "0x80314e08",
-    "MPDbase": "0x80314e58",
-    "MPDchroma_height": "0x8034edf8",
-    "MPDchroma_width": "0x8034edf4",
-    "MPDclip": "0x8034ede8",
-    "MPDcoded_picture_height": "0x8034edf0",
-    "MPDcoded_picture_width": "0x8034edec",
-    "MPDframe_pred_frame_dct": "0x8034ee98",
-    "MPDframe_rate": "0x8034ee20",
-    "MPDhorizontal_size": "0x8034ee08",
-    "MPDld": "0x8034ef30",
-    "MPDmatrix_coefficients": "0x8034ee64",
-    "MPDmb_height": "0x8034ee14",
-    "MPDmb_width": "0x8034ee10",
-    "MPDpicture_structure": "0x8034ee90",
-    "MPDprogressive_frame": "0x8034eeac",
-    "MPDprogressive_sequence": "0x8034ee40",
-    "MPDquiet_flag": "0x8034edd8",
-    "MPDtrace_flag": "0x8034eddc",
-    "MPDtranspose_table": "0x80314dc8",
-    "MPDverbose_flag": "0x8034ede4",
-    "MPDvertical_size": "0x8034ee0c",
     "ReleaseChunk__Q24RCMP7DECODERFPQ24RCMP5CHUNK": "0x80105280",
     "__dl__FPv": "0x8001ca2c",
     "rcmp_sys__4RCMP": "0x803158ac"
@@ -237,27 +227,7 @@
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [
-    "MPDchroma_height",
-    "MPDchroma_width",
-    "MPDclip",
-    "MPDcoded_picture_height",
-    "MPDcoded_picture_width",
-    "MPDframe_pred_frame_dct",
-    "MPDframe_rate",
-    "MPDhorizontal_size",
-    "MPDld",
-    "MPDmatrix_coefficients",
-    "MPDmb_height",
-    "MPDmb_width",
-    "MPDpicture_structure",
-    "MPDprogressive_frame",
-    "MPDprogressive_sequence",
-    "MPDquiet_flag",
-    "MPDtrace_flag",
-    "MPDverbose_flag",
-    "MPDvertical_size"
-  ],
+  "sda_externals": [],
   "original_file": "rcmp_mpc_codec.cpp",
   "original_file_index": 10240
 }

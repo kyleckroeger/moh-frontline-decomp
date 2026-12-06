@@ -55,6 +55,7 @@
       "address": "0x8000f944",
       "size": 160,
       "type": 1,
+      "linked_offset": 0,
       "linked_size": 176,
       "stripped_objects": [
         "@1157",
@@ -66,6 +67,7 @@
       "address": "0x80016658",
       "size": 168,
       "type": 1,
+      "linked_offset": 0,
       "linked_size": 192,
       "stripped_objects": [
         "@1158",
@@ -77,15 +79,13 @@
       "address": "0x8018b6b8",
       "size": 575,
       "type": 1,
-      "linked_size": 604,
-      "stripped_objects": [
-        "__vt__10CRenderBin"
-      ]
+      "linked_offset": 0,
+      "linked_size": 604
     },
     {
       "name": ".bss",
       "address": "0x803142b0",
-      "size": 80,
+      "size": 776,
       "type": 8
     }
   ],
@@ -216,8 +216,11 @@
     "GetDepthBufferMax__7CScreenFv": "0x8001b840",
     "GetValue__13CInputManagerFUlUl": "0x80084c14",
     "Get_currentControllerSetting__10CShellMenuFv": "0x800e6ecc",
-    "MovementText": "0x80314450",
+    "Init__10CRenderBinFv": "0x80073b2c",
+    "IsUsed__10CRenderBinFv": "0x80073b84",
+    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket": "0x80076e20",
     "PlayShellSound__10CShellMenuFi": "0x800df1cc",
+    "Render__10CRenderBinFR10CDmaPacketPv": "0x80076e18",
     "RetrieveShellControllerButtons__10CShellMenuFPci": "0x800e1508",
     "SetColor__5CFontF6CColor": "0x8007cba0",
     "SetDepth__5CFontFUl": "0x8007cb4c",
@@ -228,22 +231,17 @@
     "__ct__5CFontFPCc15ERenderPriority": "0x8007d148",
     "__ct__7CSpriteFPCcQ27CSprite15ESpriteLoadType15ERenderPriority": "0x80082648",
     "__dl__FPv": "0x8001ca2c",
+    "__dt__10CRenderBinFv": "0x80074290",
     "__nw__FUl": "0x8001cb60",
     "__register_global_object": "0x801381bc",
+    "__vt__10CRenderBin": "0x80183c5c",
     "g_Shell": "0x80195090",
     "g_config_keymap": "0x801858bc",
     "g_inputMgr": "0x801ec80c",
     "g_screen": "0x80196ac0",
     "memcpy": "0x800094f8",
     "memset": "0x80009410",
-    "movementText": "0x80314300",
-    "strcpy": "0x80140040",
-    "Init__10CRenderBinFv": "0x80073b2c",
-    "IsUsed__10CRenderBinFv": "0x80073b84",
-    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket": "0x80076e20",
-    "Render__10CRenderBinFR10CDmaPacketPv": "0x80076e18",
-    "__dt__10CRenderBinFv": "0x80074290",
-    "__vt__10CRenderBin": "0x80183c5c"
+    "strcpy": "0x80140040"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -253,6 +251,14 @@
   "sda_externals": [],
   "original_file": "ConfigGC.cpp",
   "original_file_index": 9826,
+  "weak_duplicates": [
+    "Init__10CRenderBinFv",
+    "IsUsed__10CRenderBinFv",
+    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket",
+    "Render__10CRenderBinFR10CDmaPacketPv",
+    "__dt__10CRenderBinFv",
+    "__vt__10CRenderBin"
+  ],
   "pooled_sections": [
     ".sdata2",
     ".rodata"
@@ -456,13 +462,5 @@
       "size": 4,
       "address": "0x80351230"
     }
-  ],
-  "weak_duplicates": [
-    "Init__10CRenderBinFv",
-    "IsUsed__10CRenderBinFv",
-    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket",
-    "Render__10CRenderBinFR10CDmaPacketPv",
-    "__dt__10CRenderBinFv",
-    "__vt__10CRenderBin"
   ]
 }

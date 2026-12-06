@@ -52,7 +52,7 @@ public:
 };
 
 extern CAnimDatabase g_AnimDB;
-extern AnimTranTransListArray_t AnimTran_TransListArray;
+AnimTranTransListArray_t AnimTran_TransListArray;
 
 static inline void* FindTransition(AnimTranTransListArray_t* array, unsigned short from, unsigned short to,
                                    unsigned short state, unsigned short frame) {

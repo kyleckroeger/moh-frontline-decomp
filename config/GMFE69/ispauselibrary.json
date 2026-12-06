@@ -42,6 +42,24 @@
       "address": "0x8008afd4",
       "size": 16,
       "type": 1
+    },
+    {
+      "name": ".rodata",
+      "address": "0x801712c8",
+      "size": 969,
+      "type": 1
+    },
+    {
+      "name": ".data",
+      "address": "0x80185fa0",
+      "size": 256,
+      "type": 1
+    },
+    {
+      "name": ".sdata",
+      "address": "0x8034ddd8",
+      "size": 16,
+      "type": 1
     }
   ],
   "functions": [
@@ -53,8 +71,7 @@
     }
   ],
   "externals": {
-    "LibraryInfo": "0x8034ea9c",
-    "PauseLibraryInfo": "0x80186070"
+    "LibraryInfo": "0x8034ea9c"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],

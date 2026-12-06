@@ -5,7 +5,9 @@
 // handle's low byte) and checks that the voice is active and still owns the
 // handle. SNDVOICEI_alloc before them is not reconstructed. sndgs's voice
 // table (128-byte records) is accessed through inferred offsets.
-extern "C" char sndgs[];
+extern "C" {
+char sndgs[568];
+}
 
 /* inferred: voice record view */
 typedef struct SNDVOICE {

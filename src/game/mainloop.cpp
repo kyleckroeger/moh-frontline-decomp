@@ -373,6 +373,7 @@ CPlayerObject* g_pPlayers[4];
 CBulletFactory g_BulletFactory;
 CWeaponFactory g_WeaponFactory;
 CBulletDecalManager g_BulletDecalManager;
+char g_soundStreamFilename[256]; // set by the shell; the original places it in this file's .bss
 
 void LoadLevelSettings();
 
@@ -438,7 +439,7 @@ public:
     float m_loaded;
     int m_total;
 };
-extern CWorldObject::SAcquireSet g_idSet;
+CWorldObject::SAcquireSet g_idSet = {{0, 1, 2, 3}};
 
 class ISceneNode {};
 class CSkyBox : public ISceneNode {
@@ -531,12 +532,12 @@ extern CheatsView g_cheats;
 
 extern int g_levelWeaponSetID;
 extern int g_FinalSinglePlayerController;
-extern AnimFileFormat_t* g_pLevelEMT; // file-local in the original
-extern CWorldObject* g_pWorld;
-extern CBulletFactory* g_pBulletFactory;
-extern CWeaponFactory* g_pWeaponFactory;
-extern int g_mpTimeLimit;
-extern int g_bMPEndLevel;
+static AnimFileFormat_t* g_pLevelEMT;
+CWorldObject* g_pWorld;
+CBulletFactory* g_pBulletFactory;
+CWeaponFactory* g_pWeaponFactory;
+int g_mpTimeLimit;
+int g_bMPEndLevel;
 
 class SoundSchedule {
 public:

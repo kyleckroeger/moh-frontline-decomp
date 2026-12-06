@@ -317,7 +317,9 @@ void SNDI_precalcaztospkrvol(void);
 extern "C" {
 void* memset(void*, int, unsigned long);
 }
-extern "C" char sndlibauthor[];
+extern "C" {
+char sndlibauthor[0x3a] = "SNDAUTHOR:  Blair Bitonti, Wednesday 04:13PM Jul 31, 2002";
+}
 
 
 extern "C" int SNDSYSI_init(void* memory, int size) {

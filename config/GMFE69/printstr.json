@@ -42,6 +42,18 @@
       "address": "0x80151234",
       "size": 1692,
       "type": 1
+    },
+    {
+      "name": ".data",
+      "address": "0x80193038",
+      "size": 536,
+      "type": 1
+    },
+    {
+      "name": ".sdata",
+      "address": "0x8034e5f0",
+      "size": 104,
+      "type": 1
     }
   ],
   "functions": [
@@ -89,7 +101,6 @@
     }
   ],
   "externals": {
-    "PRINTchannellist": "0x80193050",
     "PRINTdevicelist": "0x80192fd4",
     "PRINTinitialized": "0x8034f3d8",
     "vsprintf": "0x8013db94"
@@ -97,9 +108,7 @@
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [
-    "PRINTchannellist"
-  ],
+  "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
     "PRINTinitialized"

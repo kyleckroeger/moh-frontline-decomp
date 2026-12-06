@@ -40,6 +40,12 @@
       "address": "0x8015dbd4",
       "size": 492,
       "type": 1
+    },
+    {
+      "name": ".bss",
+      "address": "0x80340860",
+      "size": 568,
+      "type": 8
     }
   ],
   "functions": [
@@ -56,9 +62,7 @@
       "binding": 1
     }
   ],
-  "externals": {
-    "sndgs": "0x80340860"
-  },
+  "externals": {},
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},

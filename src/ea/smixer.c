@@ -38,6 +38,7 @@ struct SNDMIXVIEW {
     FT24_32STATE ft[4];
     void* channelRecords;
     void (*scalemix)(int, float, int*, float*);
+    unsigned char unknown1fc[4]; /* sndmix is 512 bytes in the original */
 };
 
 
@@ -60,7 +61,7 @@ struct SNDMIXVOICE {
 void MIXI_interpolatemix(float, float, float*, float*);
 
 extern "C" {
-extern SNDMIXVIEW sndmix;
+SNDMIXVIEW sndmix;
 extern float sndfx[];
 }
 

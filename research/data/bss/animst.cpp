@@ -7,6 +7,5 @@ struct AnimStFinishCallback { unsigned char data[0x4]; }; // view: size from the
 struct AnimStCallbackTableView;
 
 AnimFileStateAnimList_t _AnimSt_pStatAnimList; // file-local in the original // address: _AnimSt_pStatAnimList 0x801d3e38
-AnimTranTransListArray_t AnimTran_TransListArray;
 AnimStFinishCallback _AnimSt_FinishCb; // file-local in the original // address: _AnimSt_FinishCb 0x8034e968
 AnimStCallbackTableView* _AnimSt_CallbackTable; // file-local in the original // address: _AnimSt_CallbackTable 0x8034e96c

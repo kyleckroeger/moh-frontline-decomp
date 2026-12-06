@@ -40,6 +40,12 @@
       "address": "0x801599ec",
       "size": 2436,
       "type": 1
+    },
+    {
+      "name": ".data",
+      "address": "0x801934e8",
+      "size": 12,
+      "type": 1
     }
   ],
   "functions": [
@@ -93,7 +99,6 @@
     "SNDSYS_add100hzclient": "0x801535bc",
     "SNDSYS_remove100hzclient": "0x801535f4",
     "iSNDserverremoveclient__FPFv_v": "0x80153110",
-    "sndbas": "0x801934e8",
     "sndgs": "0x80340860"
   },
   "undefined_in_discarded_code": [],

@@ -74,7 +74,7 @@ struct SndBankAsyncView {
     int error;
 };
 
-extern SndBankAsyncView sndbas;
+SndBankAsyncView sndbas = {0, 100, 0};
 
 void SNDBANKI_asynccompletereads(void) {
     SndBankReadView* read;

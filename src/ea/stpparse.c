@@ -62,7 +62,7 @@ struct SNDIPATCHHEADER {
 };
 
 extern "C" char sndgs[];
-extern int snddefaultenvelope[2];
+int snddefaultenvelope[2] = {0x7fffffff, 0x7f}; /* the default envelope */
 int SNDI_gettag(SNDTAGINFO*);
 
 int SNDI_parsetimbre(void** stream, SNDIPATCHHEADER* header) {

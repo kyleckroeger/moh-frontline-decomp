@@ -177,7 +177,7 @@ struct SNDAEMSVIEW {
 
 SNDAEMSVIEW sndaems;
 
-extern void (*SNDAEMS_removesystem)();
+extern int (*SNDAEMS_removesystem)();
 extern int (*SNDAEMS_removemodulebank)(int);
 
 extern "C" {
@@ -381,7 +381,7 @@ struct AEMSCOMPDYNAMIC {
     long long* current;
 };
 
-extern void (*SNDAEMS_beginevent)(int*);
+extern int (*SNDAEMS_beginevent)(void*);
 
 int SNDAEMSI_destroyinstance(MODULE*, int);
 void SNDAEMSI_updatemodules(int);
@@ -467,7 +467,7 @@ void SNDMEMI_free(void*);
 void SNDAEMSI_streamupdatestatus(AEMSCOMPDYNAMICPLAYER*);
 extern "C" void SNDSTRM_purge(int);
 extern "C" void SNDstop(int);
-extern void (*SNDAEMS_beginevent)(int*);
+extern int (*SNDAEMS_beginevent)(void*);
 
 int SNDAEMSI_destroyinstance(MODULE*, int);
 
@@ -1770,3 +1770,49 @@ void SNDAEMSI_reordermodule2(MODULE* module, MODULEINSTANCE* instance) {
         comp = (AEMSCOMPDYNAMIC*)((char*)comp + aemscompinfo[def->kind].componentSize);
     }
 }
+
+/* The AEMS system's entry hooks (.sdata), each set to this file's function. */
+int (*SNDAEMS_addsystem)(void*) = SNDAEMSI_addsystem;
+int (*SNDAEMS_removesystem)() = SNDAEMSI_removesystem;
+int (*SNDAEMS_removemodulebank)(int) = SNDAEMSI_removemodulebank;
+int (*SNDAEMS_beginevent)(void*) = SNDAEMSI_beginevent;
+int (*SNDAEMS_updateevent)(int, void*) = SNDAEMSI_updateevent;
+int (*SNDAEMS_endevent)(int, void*) = SNDAEMSI_endevent;
+int (*SNDAEMS_setglobal)(int, int) = SNDAEMSI_setglobal;
+
+/* Component kinds: update function, definition and component sizes, output mode. */
+AEMSCOMPINFOVIEW aemscompinfo[33] = {
+    {0, 0, 0, 0}, // 0
+    {AEMSI_updateinparam, 12, 24, 1}, // 1
+    {AEMSI_updatetrigger, 12, 24, 1}, // 2
+    {AEMSI_updatetrigger, 12, 24, 1}, // 3
+    {SNDAEMSI_updateplayer, 20, 68, 1}, // 4
+    {AEMSI_updaterangetrig, 28, 28, 1}, // 5
+    {AEMSI_updateenvelope, 24, 32, 1}, // 6
+    {AEMSI_updatecounter, 24, 24, 1}, // 7
+    {AEMSI_updaterandom, 28, 32, 1}, // 8
+    {AEMSI_updatemux, 16, 20, 1}, // 9
+    {AEMSI_updatedemux, 16, 20, 2}, // 10
+    {AEMSI_updateadd, 20, 20, 1}, // 11
+    {AEMSI_updatesubtract, 16, 20, 1}, // 12
+    {AEMSI_updatescale, 20, 20, 1}, // 13
+    {AEMSI_updatemultiply, 16, 20, 1}, // 14
+    {AEMSI_updatedivide, 12, 20, 1}, // 15
+    {AEMSI_updatemodulo, 12, 20, 1}, // 16
+    {AEMSI_updatetable, 24, 20, 1}, // 17
+    {AEMSI_updatedelaytrig, 16, 28, 1}, // 18
+    {AEMSI_updatedelayline, 16, 32, 1}, // 19
+    {AEMSI_updatestatic, 16, 16, 0}, // 20
+    {AEMSI_updateoscillator, 16, 28, 1}, // 21
+    {AEMSI_updatewarp, 12, 20, 1}, // 22
+    {AEMSI_updatemax, 16, 20, 1}, // 23
+    {AEMSI_updatemin, 16, 20, 1}, // 24
+    {AEMSI_updatestategen, 20, 24, 1}, // 25
+    {0, 0, 0, 0}, // 26
+    {0, 0, 0, 0}, // 27
+    {SNDAEMSI_updatedestroy, 12, 24, 1}, // 28
+    {SNDAEMSI_updatesend, 20, 28, 1}, // 29
+    {AEMSI_updatetable2, 32, 20, 1}, // 30
+    {SNDAEMSI_updateramp, 12, 60, 1}, // 31
+    {SNDAEMSI_updatemerge, 12, 20, 1}, // 32
+};

@@ -68,9 +68,21 @@
       "type": 1
     },
     {
+      "name": ".data",
+      "address": "0x80184730",
+      "size": 16,
+      "type": 1
+    },
+    {
       "name": ".bss",
       "address": "0x801ddde0",
-      "size": 1644,
+      "size": 1900,
+      "type": 8
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034e9d8",
+      "size": 24,
       "type": 8
     }
   ],
@@ -230,18 +242,11 @@
     "g_SoundSchedule": "0x8034e784",
     "g_aigAIFilterGlobalObject": "0x801c6cd4",
     "g_bInMultiplayerMode": "0x8034eca5",
-    "g_bMPEndLevel": "0x8034e9ec",
     "g_camera": "0x801949a0",
     "g_cheats": "0x80196a94",
     "g_config_keymap": "0x801858bc",
-    "g_idSet": "0x80184730",
     "g_inputMgr": "0x801ec80c",
     "g_levelWeaponSetID": "0x8034da0c",
-    "g_mpTimeLimit": "0x8034e9e8",
-    "g_pBulletFactory": "0x8034e9e0",
-    "g_pLevelEMT": "0x8034e9d8",
-    "g_pWeaponFactory": "0x8034e9e4",
-    "g_pWorld": "0x8034e9dc",
     "g_scene": "0x8019484c",
     "g_screen": "0x80196ac0",
     "s_ClassInit__7CMatrix": "0x8034eab0",
@@ -251,9 +256,7 @@
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [
-    "g_pLevelEMT"
-  ],
+  "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
     "ASPECT_4x3__7CCamera",
@@ -262,13 +265,7 @@
     "g_NumPlayers",
     "g_SoundSchedule",
     "g_bInMultiplayerMode",
-    "g_bMPEndLevel",
     "g_levelWeaponSetID",
-    "g_mpTimeLimit",
-    "g_pBulletFactory",
-    "g_pLevelEMT",
-    "g_pWeaponFactory",
-    "g_pWorld",
     "s_ClassInit__7CMatrix"
   ],
   "original_file": "mainloop.cpp",

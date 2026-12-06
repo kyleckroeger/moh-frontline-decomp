@@ -42,6 +42,12 @@
       "type": 1
     },
     {
+      "name": ".data",
+      "address": "0x801933a0",
+      "size": 58,
+      "type": 1
+    },
+    {
       "name": ".sbss",
       "address": "0x8034f418",
       "size": 13,
@@ -101,8 +107,7 @@
     "_restgpr_14": "0x80138a28",
     "_savegpr_14": "0x801389dc",
     "memset": "0x80009410",
-    "sndgs": "0x80340860",
-    "sndlibauthor": "0x801933a0"
+    "sndgs": "0x80340860"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],

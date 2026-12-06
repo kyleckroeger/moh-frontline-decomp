@@ -42,6 +42,24 @@
       "address": "0x8008b000",
       "size": 12,
       "type": 1
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80175b90",
+      "size": 1635,
+      "type": 1
+    },
+    {
+      "name": ".data",
+      "address": "0x801870d8",
+      "size": 172,
+      "type": 1
+    },
+    {
+      "name": ".sdata",
+      "address": "0x8034de00",
+      "size": 8,
+      "type": 1
     }
   ],
   "functions": [
@@ -53,8 +71,7 @@
     }
   ],
   "externals": {
-    "ScreenInfo": "0x8034ea98",
-    "ShellScreenInfo": "0x8034de00"
+    "ScreenInfo": "0x8034ea98"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -62,8 +79,7 @@
   "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
-    "ScreenInfo",
-    "ShellScreenInfo"
+    "ScreenInfo"
   ],
   "original_file": "isShellGroup.cpp",
   "original_file_index": 5182

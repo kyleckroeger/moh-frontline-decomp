@@ -42,6 +42,12 @@
       "type": 1
     },
     {
+      "name": ".data",
+      "address": "0x80194818",
+      "size": 24,
+      "type": 1
+    },
+    {
       "name": ".sdata2",
       "address": "0x80351ca8",
       "size": 16,
@@ -78,7 +84,6 @@
     "SNDSYS_leavecritical": "0x80153588",
     "_restgpr_27": "0x80138a5c",
     "_savegpr_27": "0x80138a10",
-    "fxdefault": "0x80194818",
     "snddrv": "0x80341a20",
     "sndgs": "0x80340860",
     "sndmix": "0x80340eb0"

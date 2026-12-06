@@ -1266,3 +1266,5 @@ CDualConfig::~CDualConfig() {
 }
 
 CDualConfig g_ControllerConfig;
+char movementText[14][24];
+char MovementText[15][24];

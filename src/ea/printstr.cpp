@@ -20,7 +20,7 @@
 enum PRINTCHANNEL {};
 
 struct PrintChannelView {
-    void* unknown00;
+    const char* name;
     unsigned char enabled : 1;
     unsigned char grouped : 1;
     unsigned char flags : 6;
@@ -35,7 +35,26 @@ struct PrintDeviceView {
     unsigned char unknown09[3];
 };
 
-extern PrintChannelView PRINTchannellist[];
+// The print channels by number: 16 named, the rest of the 64 empty. "all" and "alert" start
+// enabled; every named channel has the grouped bit.
+static PrintChannelView PRINTchannellist[64] = {
+    {"all", 1, 1},
+    {"real", 0, 1},
+    {"alert", 1, 1},
+    {"general", 0, 1},
+    {"memory", 0, 1},
+    {"connection", 0, 1},
+    {"graphics", 0, 1},
+    {"file", 0, 1},
+    {"input", 0, 1},
+    {"system", 0, 1},
+    {"3d", 0, 1},
+    {"font", 0, 1},
+    {"codec", 0, 1},
+    {"math", 0, 1},
+    {"eagl", 0, 1},
+    {"capture", 0, 1},
+};
 extern PrintDeviceView PRINTdevicelist[];
 extern int PRINTinitialized;
 
@@ -77,7 +96,7 @@ extern "C" void PRINT_init(void) {
             PRINTdevicelist[i].print = 0;
         }
         for (i = 14; i < 64; i++) {
-            PRINTchannellist[i].unknown00 = 0;
+            PRINTchannellist[i].name = 0;
             PRINTchannellist[i].grouped = 0;
         }
         PRINT_setchannelstate((PRINTCHANNEL)2, 1);

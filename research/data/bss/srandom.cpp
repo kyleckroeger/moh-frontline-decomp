@@ -4,7 +4,6 @@
 struct REVERBVIEW { unsigned char data[0x18c]; }; // view: size from the original
 struct MIXFXHEADERVIEW { unsigned char data[0x38]; }; // view: size from the original
 
-char sndmix[512];
 REVERBVIEW sndfb;
 int sndfxnummodules[3];
 MIXFXHEADERVIEW filehead;

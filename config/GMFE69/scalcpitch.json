@@ -40,6 +40,12 @@
       "address": "0x8015df5c",
       "size": 436,
       "type": 1
+    },
+    {
+      "name": ".data",
+      "address": "0x801934f8",
+      "size": 256,
+      "type": 1
     }
   ],
   "functions": [
@@ -57,7 +63,6 @@
     }
   ],
   "externals": {
-    "sndcents": "0x801934f8",
     "sndgs": "0x80340860"
   },
   "undefined_in_discarded_code": [],

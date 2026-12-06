@@ -42,6 +42,12 @@
       "type": 1
     },
     {
+      "name": ".bss",
+      "address": "0x80340eb0",
+      "size": 512,
+      "type": 8
+    },
+    {
       "name": ".sdata2",
       "address": "0x80351a80",
       "size": 4,
@@ -74,8 +80,7 @@
     "SNDMEMI_free__FPv": "0x80158ff0",
     "_restgpr_26": "0x80138a58",
     "_savegpr_26": "0x80138a0c",
-    "sndfx": "0x803410b0",
-    "sndmix": "0x80340eb0"
+    "sndfx": "0x803410b0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],

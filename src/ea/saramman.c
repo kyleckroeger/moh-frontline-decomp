@@ -20,7 +20,7 @@ struct SNDARAMVIEW {
 };
 
 extern "C" {
-extern SNDARAMVIEW sndaram;
+SNDARAMVIEW sndaram;
 void SNDSYS_entercritical(void);
 void SNDSYS_leavecritical(void);
 }

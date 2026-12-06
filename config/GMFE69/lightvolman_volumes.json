@@ -54,6 +54,12 @@
       "address": "0x80012d58",
       "size": 48,
       "type": 1
+    },
+    {
+      "name": ".data",
+      "address": "0x80184490",
+      "size": 240,
+      "type": 1
     }
   ],
   "functions": [
@@ -102,17 +108,12 @@
   ],
   "externals": {
     "GetDefaultLightVolume__6CLightFv": "0x800785a4",
-    "__dl__FPv": "0x8001ca2c",
-    "g_BlendLightVolume": "0x80184550",
-    "g_BlendLights": "0x80184490"
+    "__dl__FPv": "0x8001ca2c"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [
-    "g_BlendLightVolume",
-    "g_BlendLights"
-  ],
+  "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "lightvolman.cpp",

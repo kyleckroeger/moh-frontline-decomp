@@ -42,10 +42,22 @@
       "type": 1
     },
     {
+      "name": ".data",
+      "address": "0x801933e0",
+      "size": 264,
+      "type": 1
+    },
+    {
       "name": ".bss",
       "address": "0x80340410",
       "size": 68,
       "type": 8
+    },
+    {
+      "name": ".sdata",
+      "address": "0x8034e660",
+      "size": 28,
+      "type": 1
     }
   ],
   "functions": [
@@ -334,10 +346,7 @@
   ],
   "externals": {
     "SNDAEMSI_streamupdatestatus__FP21AEMSCOMPDYNAMICPLAYER": "0x80157b78",
-    "SNDAEMS_beginevent": "0x8034e66c",
     "SNDAEMS_linkbank__Fv": "0x80157778",
-    "SNDAEMS_removemodulebank": "0x8034e668",
-    "SNDAEMS_removesystem": "0x8034e664",
     "SNDMEMI_allocz__Fi": "0x80158d64",
     "SNDMEMI_free__FPv": "0x80158ff0",
     "SNDSTRM_purge": "0x8015c028",
@@ -362,7 +371,6 @@
     "_savegpr_25": "0x80138a08",
     "_savegpr_26": "0x80138a0c",
     "_savegpr_27": "0x80138a10",
-    "aemscompinfo": "0x801933e0",
     "iSNDrandom__Fv": "0x8015f934",
     "iSNDsin__Fi": "0x8015f85c",
     "memset": "0x80009410",
@@ -375,11 +383,7 @@
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [
-    "SNDAEMS_beginevent",
-    "SNDAEMS_removemodulebank",
-    "SNDAEMS_removesystem"
-  ],
+  "sda_externals": [],
   "original_file": "saems.c",
   "original_file_index": 12620
 }

@@ -47,8 +47,15 @@ extern inline float sqrtf(float x)
     return x;
 }
 
-extern BPDLight g_BlendLights[4];
-extern BPDLightVolume g_BlendLightVolume;
+// The blend light set (the same four lights as compartment.cpp's default set) and the
+// light volume that holds it; the zero bytes are the lights' positions and the volume's bounds.
+static BPDLight g_BlendLights[4] = {
+    {1, {0}, {0.0f, 0.0f, 0.0f}, {16.0f, 16.0f, 16.0f}, 1.0f, {0}},
+    {2, {0}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, 1.0f, {0}},
+    {2, {0}, {0.0f, 0.0f, 1.0f}, {64.0f, 64.0f, 64.0f}, 1.0f, {0}},
+    {2, {0}, {0.0f, 1.0f, 0.0f}, {128.0f, 128.0f, 128.0f}, 1.0f, {0}},
+};
+static BPDLightVolume g_BlendLightVolume = {{0}, 4, g_BlendLights, 0, {0}};
 
 class CLight {
 public:

@@ -32,3 +32,33 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   bsmessage, Pause, animemot, smixfx (sndfx), satospkr, spktplay (sndpps), sst (sndss), pathxSND
   (pathxinfo), saems (sndaems). unowned_data.py before -> after: .bss 1,079,033 -> 64,264 B
   (88 -> 59 symbols); .sbss 1,215 -> 1,144 B; .sdata 907 -> 882 B; .data 36,284 -> 36,264 B.
+- 2026-12-05 uA batch 2 (23 units): smixer (sndmix), saramman (sndaram), salloc (sndgs), mainloop_game
+  (g_soundStreamFilename, six .sbss globals, g_idSet), ConfigGC (movementText/MovementText),
+  animtran_quickscan (AnimTran_TransListArray), saems (the SNDAEMS_ hooks and aemscompinfo),
+  lightvolman_volumes (blend lights), printstr (PRINTchannellist), fontdriver (FONTcurrentdriver,
+  FONTcurrentdriverext), fontchar (FONTstandfile, the built-in font), stpparse (snddefaultenvelope),
+  ssysinit (sndlibauthor), sdfx (fxdefault), sbasync (sndbas), scalcpitch (sndcents), smixfx
+  (tablecopyto, filtermodsizetable), eaxadecf (SND::xafilterf/xatablef), rcmp_mpc_codec (the MPEG
+  decoder's 97 MPD* globals: 3 tables, 86 .sbss, 8 .bss; MPDbase 8-aligned) and the four screen-tool
+  export files isShellLibrary, isShellGroup, ispauselibrary, ispausegroup (tables plus their
+  17.6 KB of file-name strings in .rodata). Sizes from the original: SNDMIXVIEW padded to 512.
+  Several research/data comments had named the wrong file (file map): fxdefault is sdfx.c's,
+  not coda.cpp's; tablecopyto smixfx.c's, not srandom.c's.
+  unowned_data.py before -> after: .bss 64,264 -> 59,340 B; .data 36,264 -> 20,234 B;
+  .rodata 28,725 -> 9,185 B; .sbss 1,144 -> 768 B; .sdata 882 -> 714 B; .sdata2 5,324 -> 5,323 B.
+
+## What is left (after batch 2) and why
+- Data-only original files have no unit (no unit without .text exists yet; question queued):
+  gcscratchpad.cpp (g_scratch_pad 16 KB, SPR_BEGIN/SPR_END), AX's DSPCode.c (axDspSlave 6.6 KB),
+  the input tables (masterEventTable, g_config_keymap 3.3 KB; grouped before UISActionProcess.c
+  but not referenced by it).
+- File statics shared by several fragment units (local in the original, so a fragment can't define
+  them global and still be placed: port_unit anchors a local only by its file's locals): animst
+  (_AnimSt_pStatAnimList 3 KB), anim_callback, matrix (_Mat_Data), compartment (36.5 KB .bss),
+  staticmesh, dmesh, UserInterface. These come with whole-file merges.
+- Owner not settled by the evidence: vgPadStatus/gPadStatus (pad.cpp or ipad.cpp), memclass,
+  sndfb/sndfxnummodules/filehead (the smixc.c / smix_restorefx2 / sfxrevc.c file map is
+  inconsistent), vbltmrsub/tmrsub, gFileSysOpts.
+- Not whole-file: path (pfstates), player, particlesystem, ShellMenu, AIFilter ...
+- Literal pools (.sdata2, .rodata @N) of whole-file units stay pooled where the original's order
+  isn't reproduced.

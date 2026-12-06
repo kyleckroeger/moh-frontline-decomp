@@ -40,6 +40,18 @@
       "address": "0x8014e430",
       "size": 8,
       "type": 1
+    },
+    {
+      "name": ".data",
+      "address": "0x801910a8",
+      "size": 28,
+      "type": 1
+    },
+    {
+      "name": ".sdata",
+      "address": "0x8034e5b8",
+      "size": 4,
+      "type": 1
     }
   ],
   "functions": [
@@ -51,16 +63,14 @@
     }
   ],
   "externals": {
-    "FONTcurrentdriver": "0x8034e5b8"
+    "FONTnulldriver": "0x80192dd0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [
-    "FONTcurrentdriver"
-  ],
+  "sda_externals": [],
   "original_file": "fontdriver.cpp",
   "original_file_index": 12192
 }

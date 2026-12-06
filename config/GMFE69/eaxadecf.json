@@ -42,6 +42,12 @@
       "type": 1
     },
     {
+      "name": ".data",
+      "address": "0x801943f8",
+      "size": 1056,
+      "type": 1
+    },
+    {
       "name": ".sdata2",
       "address": "0x80351c70",
       "size": 4,
@@ -100,9 +106,7 @@
   ],
   "externals": {
     "CODADelete__3SND": "0x8034f4ec",
-    "CODANew__3SND": "0x8034f4e8",
-    "xafilterf__3SND": "0x801943f8",
-    "xatablef__3SND": "0x80194418"
+    "CODANew__3SND": "0x8034f4e8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
