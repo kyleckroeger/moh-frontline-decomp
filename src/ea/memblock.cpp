@@ -2,6 +2,10 @@
 // links) and return the block's total length. The name and tail-size
 // arguments are not stored. MEMBLOCK is named by the mangled symbol; its
 // members are inferred from offsets and are not original.
+// memblock.cpp's .sbss: the default block flags (link order memalloc < memblock <
+// initosalloc; grouped with this file's functions).
+int mb_default;
+
 struct MEMBLOCK {
     unsigned short magic;
     unsigned short flags;

@@ -229,7 +229,8 @@ public:
     int m_value3c;
 };
 
-extern bool g_bConstraint;
+// Soldier_object.cpp's first .sdata item (a file static only this part reads; on).
+static bool g_bConstraint = true;
 
 /* inferred: the soldier's animated sphere volume, its owner at +1968 */
 class CAnimatedSphereView {

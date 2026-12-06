@@ -124,7 +124,8 @@ void* TLT_LoadFileNormal(const char*, int*, int);
 
 extern void* g_pLevelBigFile;
 extern int g_LevelBigFileSize;
-extern const char* szShellBigFileName;
+// The shell's big file (a file static in .sdata; its string is the file's .rodata).
+static const char* szShellBigFileName = "data/shell/shell.viv";
 
 void UnloadShellBigFile() {
     if (g_pLevelBigFile) {

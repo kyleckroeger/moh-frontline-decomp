@@ -57,6 +57,18 @@
       "type": 1
     },
     {
+      "name": ".rodata",
+      "address": "0x80176208",
+      "size": 21,
+      "type": 1
+    },
+    {
+      "name": ".sdata",
+      "address": "0x8034de08",
+      "size": 4,
+      "type": 1
+    },
+    {
       "name": ".sbss",
       "address": "0x8034eaa0",
       "size": 12,
@@ -122,22 +134,18 @@
     "TLT_LoadFileNormal__FPCcPii": "0x8001d308",
     "g_LevelBigFileSize": "0x8034e758",
     "g_matStack": "0x8034eab8",
-    "g_pLevelBigFile": "0x8034e750",
-    "szShellBigFileName": "0x8034de08"
+    "g_pLevelBigFile": "0x8034e750"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [
-    "szShellBigFileName"
-  ],
+  "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
     "ScreenInfo",
     "g_LevelBigFileSize",
     "g_matStack",
-    "g_pLevelBigFile",
-    "szShellBigFileName"
+    "g_pLevelBigFile"
   ],
   "original_file": "IStudioFuncs.cpp",
   "original_file_index": 5262

@@ -85,8 +85,8 @@
     },
     {
       "name": ".sdata",
-      "address": "0x8034da10",
-      "size": 16,
+      "address": "0x8034da00",
+      "size": 32,
       "type": 1
     },
     {

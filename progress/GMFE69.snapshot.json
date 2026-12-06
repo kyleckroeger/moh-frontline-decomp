@@ -160,7 +160,7 @@
     "src/ea/ipad.cpp": "c14cacb760bc03471c8f3d6bd453561234a9ba2c727e148c8ef8ac739678b531",
     "src/ea/locatbig.cpp": "0b987ea0e326347a29edc19c2278b7c4e93bac9ce55ddc3962d70f3b92421d9a",
     "src/ea/memalloc.cpp": "b45b76fadc210585710cee819a72225dacbf59af45c05060aab3fd35c706a0f3",
-    "src/ea/memblock.cpp": "9c22c07fb0234fb28e395fc44ebaa5d07b2ae93122bdbfb90b8e1b0da347e3ef",
+    "src/ea/memblock.cpp": "8ae1b1dcdeba578c70a6e1aa78fd9d0756da90a362fe275229054230157837fb",
     "src/ea/memclass.cpp": "dc64467bed5fdfa29f36a040717b1298015babbc16ccf77dd52a1c9170b8e433",
     "src/ea/memclear.cpp": "8533b60f48b86f07d120cb308bc5018b0275144d78c0cdeaa4bbf265d98c4d9e",
     "src/ea/memcopy.cpp": "3f0f478c68f8768a78a25a26b586a914c33dd3b94761909ff543e74e3fe2bd24",
@@ -407,7 +407,7 @@
     "src/game/CoverPoint_unoccupied.cpp": "b83ec1b737283f98b85652865540f2f776e46749e4e954e13f9495bebf02a5d6",
     "src/game/GameMessage.cpp": "abab0191bd25dc3dd5e5e88fc3ffbecfe7606e8419046a7eb1e9bd1b0f5ed50a",
     "src/game/IStudio.cpp": "d8248255ac4e268861960bef0deee7bc26de24e69971017c42dbe62587786ef8",
-    "src/game/IStudioFuncs.cpp": "7bc78a474986253ccb432b905c5651e3382e74d79327cfc5c5f128e5f0d8722b",
+    "src/game/IStudioFuncs.cpp": "afe484ea5bdc305b1af113a9cc32146a9cfeb7f7463071a7c5e11e940f359c87",
     "src/game/LinkedList.cpp": "3007b79180a5844b8b799dc4fc11618f6b5da77679e6c73c6f388fec501beb2a",
     "src/game/MallocInit.cpp": "ba35f4c9ac530c717f81930ab9aa3a203ea81844e4776914ae6b51acf4188a74",
     "src/game/MathFun.cpp": "e3d2cd9c721bb38a57c01471f283cf56d45f61403f0828de65159b9acd9d7803",
@@ -467,7 +467,7 @@
     "src/game/Soldier_object_attach.cpp": "83ee374f10b39070344eaa910bf13cbc37a135db14a76ef5f984714ff1d6ecde",
     "src/game/Soldier_object_bone.cpp": "9c7fbdac85cc64aa9832ad8578776fe0376a77f651004f9595ef3e95ad21e566",
     "src/game/Soldier_object_bounds.cpp": "9a9f73932667d63cf0633f3691140222c1cd9efb9af9a3ad4c6640e9a44849ab",
-    "src/game/Soldier_object_cleanup.cpp": "7a76a142f8254e591ea501dc976df6c4b726df1f810f27aa438a5807570d046e",
+    "src/game/Soldier_object_cleanup.cpp": "8f157e1e4f6729a65b6defa8cd59e2eb5f0d3406e19c5517bf45507481221570",
     "src/game/Soldier_object_ctor.cpp": "8dbf8909c4d219dd6892d1fa10db85bd2730be52c57dc03bcdc8e2f5beeb9d64",
     "src/game/Soldier_object_draw.cpp": "40bcc5252a50567c89b3ab7f168e3cb106440c62aace79017d0d1ac005e9cbb8",
     "src/game/Soldier_object_lit.cpp": "b63d2bad3f99e97e066f78aaf298c3ee2d980e0fda7c7d1b333952eab494ba03",
@@ -533,7 +533,7 @@
     "src/game/box_sphere.cpp": "b842720c2db41f7ce1fe9bcbb11db9daf537810ad51ada7081d813a4ed73eca3",
     "src/game/box_testtriangle.cpp": "fb162e55fea2b2b48dad3ae30e0bf621cc62ef01e21e543c103e6a38eb327f01",
     "src/game/box_visibility.cpp": "a8d41137f1849ca8b90803825d87e498c8dfba07c0caa04f0d15c6c508e979f3",
-    "src/game/bsbifunc.cpp": "aca93dd1254be5c6a6c3ccfb3845e7dc610dbe797bf0513a17011b8cb246c608",
+    "src/game/bsbifunc.cpp": "8b0eff96885496765fb76e2687b3df187efc17a94e5ab84411ff6c62887e9247",
     "src/game/bsbifunc_aemsvalues.cpp": "383bf42ba27fc516db1f68e9af0272e233b8e413fa99ff431f860495a406355f",
     "src/game/bsbifunc_ai.cpp": "4841183e9ec4781510321243c1a145e8c9c4d92160a7f1132511e5a2ae8a972a",
     "src/game/bsbifunc_aim.cpp": "d768b13aa9600c7ce9db211f5e474e238474a993c5bbc09f68b270c68dec2e90",
@@ -689,7 +689,7 @@
     "src/game/configfile.cpp": "e71239c66131f5a2ec56f4c0ddff2b928ec91d259e735cc3fa9c709315910496",
     "src/game/csg_volume.cpp": "5f9ad682d61ea87d761f2c54ce041d01c410a2895cbd6514336a9a3451f46dc7",
     "src/game/debug_picker.cpp": "ca1ce94366dc57924a2e30e5ee82a6e21ce74205ea84d2961b1ce7654e135531",
-    "src/game/debug_prof.cpp": "8f352d8db2a762cafc77d8b39d411e332f75010f68ffc0aa0b986b927463aec2",
+    "src/game/debug_prof.cpp": "0723173ee845c18d9aa18b9591eddd8117e957b38515fee714e51f017c2f860a",
     "src/game/debug_prof_cprofhistrenderbin_dtor.cpp": "da3f902f0bc1823c3bd365bacb3625f79c0f75e0605c7314ba783419ad86df4d",
     "src/game/debug_prof_profilebin_ctor.cpp": "7b2140c03134bf6ffa9e220a077888fb3578113c95335ff5d9a91da49d8c5204",
     "src/game/decal.cpp": "a9454c8c75c33868d7f516c5bc652b476a11c9349c147d79f2e2d96fb04183a9",
@@ -1593,7 +1593,7 @@
     "config/GMFE69/Gecko_ExceptionPPC_unexpected.json": "bab448bc51652150bcf8670a4a4ee83c3083380a31dfc8c42535945471dc3b7a",
     "config/GMFE69/Gecko_ExceptionPPC_what.json": "af228e218fa88f001e891f6608cebc27f5e68c02e955542a5495dec4a372aad2",
     "config/GMFE69/IStudio.json": "2835d2d6422c777747bf3ee191fa5bd6de97c88472cfce38f46d016361928f20",
-    "config/GMFE69/IStudioFuncs.json": "a44f664b165352304fc0f8ef20c7d13bf4dc8b917bee6a0c45a3b48c8d411c91",
+    "config/GMFE69/IStudioFuncs.json": "37920c9ec7af314a34d9a974b15b854321a5bed29084f1d0b21527d61262277f",
     "config/GMFE69/LinkedList.json": "602f883f2de084765f8942b8e59f71e78eba4a2f6decd323bf7ba7b64498ec81",
     "config/GMFE69/MallocInit.json": "8084909a7be143dbe22e68d1ec13bf2de5447a3ce15fc2023dff212530d007d1",
     "config/GMFE69/MathFun.json": "c24e7cc2490e5d0592a02b30ba2b5f6c6bd7ab77ba831e378e41ddd65c46f70f",
@@ -1685,7 +1685,7 @@
     "config/GMFE69/Soldier_object_attach.json": "4533f19a8dbadecffe8a39a2ef083ee2aa64d09d88281131e726f452c81dd49b",
     "config/GMFE69/Soldier_object_bone.json": "38ce62183c7deb6c624b01eb076df8fa6fa2870f8efe2f294f30c6fb0945ce6d",
     "config/GMFE69/Soldier_object_bounds.json": "1413ce18a2848e1bb48bdb19546ce3c55316e972afdbc5a6177ec57f567e4701",
-    "config/GMFE69/Soldier_object_cleanup.json": "4f92cad2e13038684797be44ce6585d9edce61211971924c948d67524c9ac210",
+    "config/GMFE69/Soldier_object_cleanup.json": "cf5c712debcbd2ace199537b234993aaac78fae20b4ef7027a20dbb70d5a2d7e",
     "config/GMFE69/Soldier_object_ctor.json": "3762f16d06795a0c3fbf6bac141b8b6489fa4e9e352f49baabacd09617a6a9fe",
     "config/GMFE69/Soldier_object_draw.json": "ea67ab1c5dd8234e529980de95815be1704b6f3a4d10efb2f116f77e0cce6c71",
     "config/GMFE69/Soldier_object_lit.json": "717fb1ac9f3fc850cf5f8092fd6229e49652ec6b82f8a150cfae6786055df9bb",
@@ -1768,7 +1768,7 @@
     "config/GMFE69/box_sphere.json": "33fa5f825b25788a6d117353bf6d32281a01a8e67ae3246079e0f767cc4da0f5",
     "config/GMFE69/box_testtriangle.json": "3a5cf7ab6356713b91a2331b5c370e4c4b829232332599760e0468c9cceee3be",
     "config/GMFE69/box_visibility.json": "02b41474296f3f604bb90ec15796bc7033e191b3cbc519d0f5977754bd2d3777",
-    "config/GMFE69/bsbifunc.json": "5440e4e89b2b7d964e837d7e56315673035d40ad81d4093dd168d5efee1f0c3a",
+    "config/GMFE69/bsbifunc.json": "1d02fd1c606861c3ac063a55c99fe9ce2081ded20f505764d87cef7ee7413b05",
     "config/GMFE69/bsbifunc_aemsvalues.json": "cfb2c81b75868952f4f6d26c0c9f9be92bd5f89688d84e132632f06900955cd9",
     "config/GMFE69/bsbifunc_ai.json": "fdc507105b4cc4ea16812438d7f2ea4568a56ac5ceb55b5a18cce06959268f45",
     "config/GMFE69/bsbifunc_aim.json": "213f275adfc8e6bbfd8658fc03a904e831d1730113c2fcc44749f5c3a46b3a6f",
@@ -1929,7 +1929,7 @@
     "config/GMFE69/ctype.json": "204f2baf71f1c77a57c8bb685dba45f7583994fc6c39201224cb2a0ed20eb580",
     "config/GMFE69/db.json": "f5cdac8d1b6ec28c05d82995e2918679665f81055beaea75273deb9b2bb4a458",
     "config/GMFE69/debug_picker.json": "6542a0d3df4d98cad4314b225dc31827b275653307a28dd4df22abcb5a9965a9",
-    "config/GMFE69/debug_prof.json": "c95f7dc39d7cae0f87a2c1c8ea1c917fafec0aa2a01edf451709a58e03845fb6",
+    "config/GMFE69/debug_prof.json": "13bf460c4557830f4c13b6bd0522845384d9c938006655c585c2399aabc59b4d",
     "config/GMFE69/debug_prof_cprofhistrenderbin_dtor.json": "f728c85051626ec7ba64e52c222ef9809adcd161456ea572cb8b13fe3824f6e8",
     "config/GMFE69/debug_prof_profilebin_ctor.json": "2c58b2f55b872d81b5a2b7b1997417b5270e4ece7991a1349e35017bfd0ddf7f",
     "config/GMFE69/debugger.json": "b4812b86753209416cae697106b949c189ef985bbe634aca332ff006abd18fdb",
@@ -2052,7 +2052,7 @@
     "config/GMFE69/mem_TRK.json": "82b5639f357bff0171c140ac4e8673074ecd259a7578e9dd2cc0fa8f032114aa",
     "config/GMFE69/mem_funcs.json": "cdc21eee7ec690a2964eff60bc9e230f0115ca0eb200b536179c0a35c292ae7a",
     "config/GMFE69/memalloc.json": "9409d32727814afdbe739478b839eea089abe4b20a0ac53565eab1cca56965e1",
-    "config/GMFE69/memblock.json": "a977671a106b065e421ed7ba52dc1c546f6602d88af2d8e96e5715cccc8ebbb8",
+    "config/GMFE69/memblock.json": "47348474c10c8a97934c67c2dd75f5d272cb326fecb7fa67e57ef5aa3040d8e5",
     "config/GMFE69/memclass.json": "bd3eb85f748a024917f020168820322686ed77df1d9b1825791bcc04a15eddf5",
     "config/GMFE69/memclear.json": "14ed66bb9f1df277a76613048da6cdd05021817f4d48a33cde217c54a6035c7b",
     "config/GMFE69/memcopy.json": "0330568031415c48128091886690c21c9191493b167613550e074170964278f4",
@@ -12023,8 +12023,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "911c1d89ff1b1c007e68f044c02b8c08813583d7af968402eb173cb59e56e3a7",
-      "linked_sha256": "f42c24adfcfa330e59f979cbe7abef3c097e9cee499d0bdb684b5dff84b95d3e"
+      "object_sha256": "098556856019be6f72da3e7805f7cc3f3d7b03ce74cc8fe46c3544c6bf4be826",
+      "linked_sha256": "c0b12891ce36233fadda5ba8ff85321c214adfc3149992256bdbacf22ee09e3a"
     },
     {
       "id": "memstd",
@@ -20385,8 +20385,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "4408ede2ce1b13976a8d1122c96333e6f59b1f3c21ac06b5856ec99076518ce9",
-      "linked_sha256": "50ed95c5562a091731839deac5945e89dced1b7057fa66f179b6b19698933db6"
+      "object_sha256": "b3076ae1ab376e9d0cc5fdf98ff7ce4a8a1918423b6aefcb173471bb993c07d9",
+      "linked_sha256": "419e8d125f47d1b9378911900c9cb8e370afce11c8dfd4feeccf20cb80c06945"
     },
     {
       "id": "hwvideodisplaylist",
@@ -32571,8 +32571,8 @@
       "discarded_functions": [
         "DebugProfCounterEventName__FiUi"
       ],
-      "object_sha256": "663f31f3c04bc8ff85f2b377ab52bf6a3d03c29a2234cae3a5d9cd4607a3a204",
-      "linked_sha256": "e8852b2e4bcdcd0bbc4fceece0bee371d6d654e4824226f787acfc0f68ffca13"
+      "object_sha256": "1215ecd4c88813f46c488cd1cb33b5e559a8c61115add875a61c9d0435b675c8",
+      "linked_sha256": "58a86b81781fd0704fd29af1ee525a75ec9deed4b2954bd90bbbe4b06ef7b0fa"
     },
     {
       "id": "dmesh",
@@ -32649,8 +32649,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "7a38a5bbade00cac885e5c905aa158077bb3615045cc582a0b10e2a9f856c2e3",
-      "linked_sha256": "ccb30c99123c106c1959f14f0fe61d547f7b6e91241cdf928cf0a77a055f1213"
+      "object_sha256": "bd75f40d173bf0899ef544198aa35a2d30d2de56317d5b0beddf4a085fbe8b25",
+      "linked_sha256": "eae4aa1cae7f5e999e4f832b0f67e63238ac503c741595b412d6b0aad5e81dda"
     },
     {
       "id": "cdbgeom_volbox_ctor",
@@ -35431,8 +35431,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "91d7bd2b1529c9d6ed801230795fb6e466625c989fa1baeb87278c2c5170aa69",
-      "linked_sha256": "771bb8acaf0333eb0a93240ef155ac4793845f18f1cdd17d5f35e93f6e2eb067"
+      "object_sha256": "d3f2f6a52b22dc4b8e1d4676dabb79b23c4257bdb7607f1c1850b8d951f6d839",
+      "linked_sha256": "11a30c93508e7b68256ebaff8b22401198adef2cc160959e326609de25542f86"
     },
     {
       "id": "Soldier_object_attach",

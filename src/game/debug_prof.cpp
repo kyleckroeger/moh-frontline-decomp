@@ -169,7 +169,9 @@ struct DebugStat {
     int data10;
 };
 
-extern bool g_bDebugStatsDisabled;
+// The file's first .sdata items (both on in the original).
+bool g_bDebugStatsDisabled = true;
+bool g_bProfileUpdateHistory = true;
 
 // The file's .sbss starts with the performance counter's class statics and the
 // screen and render list InitClass keeps (file statics), in the original's order.

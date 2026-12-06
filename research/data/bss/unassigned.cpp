@@ -33,7 +33,6 @@ UISErrorFnc_t RuntimeErrorFnc;
 unsigned char errno[0x4]; // no source names its type yet
 int giPADStarted;
 PADSamplingCallback OldCallBack;
-int mb_default;
 volatile int vblticks;
 int TIMERhz;
 volatile int ticks;

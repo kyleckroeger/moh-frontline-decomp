@@ -9,7 +9,3 @@ int g_promptstart = 19; // file-local in the original
 char* g_promptCursor = g_promptBuffer; // file-local in the original
 int g_promptLineWidth = 40; // file-local in the original
 int g_promptMaxSize = 48; // file-local in the original
-int g_CurrentMission = -1;
-int g_CurrentLevel = -1;
-int g_CurrentSoundBank = -1;
-int g_levelWeaponSetID = 1;

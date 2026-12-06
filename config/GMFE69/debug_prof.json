@@ -91,10 +91,9 @@
     },
     {
       "name": ".sdata",
-      "address": "0x8034e36c",
-      "size": 32,
-      "type": 1,
-      "input_alignment": 4
+      "address": "0x8034e368",
+      "size": 36,
+      "type": 1
     },
     {
       "name": ".sbss",
@@ -223,7 +222,6 @@
     "__dt__18CProfHistRenderBinFv": "0x800f3494",
     "__register_global_object": "0x801381bc",
     "__vt__10CRenderBin": "0x80183c5c",
-    "g_bDebugStatsDisabled": "0x8034e368",
     "printf": "0x8013dc88",
     "strcmp": "0x8013fed4",
     "strcpy": "0x80140040",
@@ -236,9 +234,7 @@
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [
-    "g_bDebugStatsDisabled"
-  ],
+  "sda_externals": [],
   "original_file": "debug_prof.cpp",
   "original_file_index": 9478,
   "weak_duplicates": [

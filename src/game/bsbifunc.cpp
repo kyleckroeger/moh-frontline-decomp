@@ -5,8 +5,8 @@
 // fade control from (128, 128, 128, 255) to (128, 128, 128, 0); its duration
 // is an entry of the file's .sdata2 pool) is built through CFaderControl's
 // constructor and its own table. The file's .bss block and .sbss data are
-// defined here; the initialised .sdata variables between them are not part of
-// this unit. The globals, BSSchedule, SoundSchedule, PopUpMessage,
+// defined here, and four of the initialised .sdata variables (the prompt
+// variables before them are not part of this unit). The globals, BSSchedule, SoundSchedule, PopUpMessage,
 // CFaderControl and CScreenFlash are named by the symbols; object sizes come
 // from the symbols, element types from the other units' views, and the
 // opaque objects' contents and the colour constructor are inferred.
@@ -59,6 +59,13 @@ public:
 class PopUpMessageHandler;
 struct BSBuiltinView;
 struct MPWeaponSetView;
+
+// The level selection the built-ins read and set (.sdata globals, values from the
+// original; they follow the prompt variables, which other parts of the file share).
+int g_CurrentMission = -1;
+int g_CurrentLevel = -1;
+int g_CurrentSoundBank = -1;
+int g_levelWeaponSetID = 1;
 
 BSBuiltinView* g_pBuiltInFunctions;
 int g_iCurrentBIFIndex;

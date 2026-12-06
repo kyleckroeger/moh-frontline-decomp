@@ -55,6 +55,12 @@
       "address": "0x800143fc",
       "size": 72,
       "type": 1
+    },
+    {
+      "name": ".sdata",
+      "address": "0x8034dfc8",
+      "size": 1,
+      "type": 1
     }
   ],
   "functions": [
@@ -149,7 +155,6 @@
     "__dt__16CCharacterShadowFv": "0x800816d8",
     "__vt__14CSoldierObject": "0x801882f0",
     "g_WeaponFactory": "0x801dde58",
-    "g_bConstraint": "0x8034dfc8",
     "g_scene": "0x8019484c",
     "memset": "0x80009410",
     "rand": "0x8013fc54",
@@ -159,12 +164,9 @@
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [
-    "g_bConstraint"
-  ],
+  "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
-    "g_bConstraint",
     "s_ClassInit__7CMatrix"
   ],
   "original_file": "Soldier_object.cpp",
