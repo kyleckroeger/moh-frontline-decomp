@@ -93,6 +93,7 @@ These rows are code-exact or nearly so with a form the maintainer declined, or t
 - **Sources:** scratch/loop8/tC/notes.md, scratch/loop4/near/notes.md.
 
 ### 71 CStaticMesh::DrawNode (staticmesh.cpp, 800 B)
+- **Update 12-05 (tF):** the draft is now code-exact (1 = the blind reloc line) with the accepted in-place helper and a dead initialiser on f1; it waits on the dead-initialiser question (research/plans/tierBC-agents.md). Mechanism: late split webs are numbered in first-definition order (research/notes/matching-rules.md, Tier B run).
 - **Score:** 5 (blind 1), research/drafts/DrawNode.800f2090.cpp. Other states at 5 are in scratch/loop6/nb (c010.cpp, x/P_W2.cpp, dn.cpp).
 - **Why:** Only the FPR temp creation index differs: all 57 nodes are in sweep 1 and none is near K.
   - ixfit/fitF get 46 of 48 colours right. The fix needs node 45 (the v2.z load) numbered between 62 (dot1's fmadds) and 63, or 62 below 45.

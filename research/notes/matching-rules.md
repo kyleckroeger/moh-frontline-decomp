@@ -552,3 +552,13 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   `CVector3 b; b.Sub(forward, su); b *= t; up -= b;` in place of three named bx/by/bz fixed every FPR of both pitch
   blocks. **Fresh vregs from returning inlines keep a value volatile** (UpdateBoundingBox): t and age as
   `Sec(ticks) { return d / 60.0f; }` plus the block in an inline took t/t2 out of callee-saved FPRs (frame exact).
+- **Several late split webs are numbered in the order of their variables' FIRST definition** (tF, CStaticMesh::DrawNode
+  5 -> code-exact draft, 2026-12-05). The accepted in-place helper `inline void AbsInPlace(double& x) { x = fabs(x); }`
+  builds the same graph as a two-definition local: the value after the fabs is a late '@' web. With two such variables
+  (f2 and f1, each `f = dot; AbsInPlace(f);`), the late webs follow the order the variables were first defined. That
+  order is not the declaration order, not the order of the second definitions and not the use order. DrawNode needs
+  f1's late web numbered first, but the dot statements must stay in order 2,1,0 for the schedule. A dead initialiser
+  (`double f0, f1 = 0.0, f2;`) gives f1 the first definition with no code and no pool constant, and the draft becomes
+  code-exact. It does not land until the policy question on dead initialisers is answered (research/plans/tierBC-agents.md).
+  Declaring the locals apart from their statements (`double f0, f1, f2;` then the assignments) keeps the statement
+  order for the schedule and lets the declaration order set the user-local numbers.

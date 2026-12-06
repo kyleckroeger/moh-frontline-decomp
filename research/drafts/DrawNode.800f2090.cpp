@@ -1,3 +1,7 @@
+// best (tF, 2026-12-05): 1 real line = the g_config lbz relocation (blind 1); every instruction and register
+// matches. Form: the accepted in-place fabs helper on f2 and f1 plus a dead initialiser on f1 that makes f1 the
+// first-defined variable. NOT landable until the dead-initialiser question is answered
+// (research/plans/tierBC-agents.md, scratch/loop9/tF/notes.md). Without the initialiser: 5.
 #include <math.h>
 
 
@@ -81,6 +85,9 @@ public:
 };
 
 static inline float Abs(float x) { return fabs(x); }
+/* inferred inline: applies fabs in place to one double (accepted 2026-12-05,
+   docs/Remaining.md "Rulings (maintainer, 2026-12-05)", row 71) */
+static inline void AbsInPlace(double& x) { x = fabs(x); }
 /* inferred inline: the node's world box against the frustum planes still to
    test (true when outside one of them); the planes it straddles are added to
    clipped */
@@ -94,9 +101,15 @@ static inline bool IsOutside(MSHNode& world, unsigned long planes, unsigned long
         if (planes & bit) {
             plane = &g_pFrustum[i];
             const CVector3& n = plane->m_normal;
-            double f2 = fabs(world.vectors[2].Dot(n));
-            double f1 = fabs(world.vectors[1].Dot(n));
-            double f0 = fabs(world.vectors[0].Dot(n));
+            /* f1's dead initialiser compiles to nothing; it makes f1 the first
+               variable defined, so its second (in-place) web is numbered before
+               f2's (QUESTION 2026-12-05, scratch/loop9/tF/notes.md). Without it: 5. */
+            double f0, f1 = 0.0, f2;
+            f2 = world.vectors[2].Dot(n);
+            AbsInPlace(f2);
+            f1 = world.vectors[1].Dot(n);
+            AbsInPlace(f1);
+            f0 = fabs(world.vectors[0].Dot(n));
             float r = (float)f0 + (float)f1 + (float)f2;
             float d = plane->GetDistance(world.vectors[3]);
             if (d > r)

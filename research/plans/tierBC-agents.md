@@ -60,3 +60,8 @@ questions for the maintainer.
 - 2026-12-05: run started at 95.64% (1,352,840).
 
 ## Questions for the maintainer (2026-12-05 run)
+- (tF) CStaticMesh::DrawNode (row 71, 800 B, draft code-exact): may it land with a dead initialiser `double f0, f1 = 0.0,
+  f2;`? It emits no code and no data. Its only effect is to make f1 the first-defined variable, so that f1's in-place
+  web (the accepted AbsInPlace helper) is numbered before f2's. It is not "redundant zeroing" (that form needs
+  instructions in the original), and it adds no code or storage. Another spelling that is also exact: a dead
+  constant chain `f2 = f1 = 0.0;` (the accepted chain family, but dead here). Without it the draft scores 5.
