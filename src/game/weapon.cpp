@@ -269,23 +269,7 @@ struct WeaponSoundEvent {
 };
 
 /* the weapon properties record */
-struct WeaponPropertiesView {
-    unsigned char unknown00[4];
-    short clipSize;
-    short fireDelay;
-    float speed;
-    short bulletType;
-    short bulletFlag;
-    short bulletsPerShot;
-    short maxReserve;
-    unsigned char unknown14[20];
-    void* mesh;
-    unsigned char unknown2c[24];
-    float spread;
-    short soundType;
-    unsigned char unknown4a[2];
-    float noise;
-};
+#include "game/WeaponProperties.h"
 
 class CBulletFactory {
 public:
@@ -314,7 +298,6 @@ public:
 
 enum EWeaponTypes {};
 enum EWeaponShootType {};
-struct WeaponProperties_struct;
 
 class CWeapon : public CStaticObject {
 public:
@@ -344,7 +327,7 @@ public:
     void Shutdown();
     void Init(EWeaponTypes, WeaponProperties_struct*, ISceneNode*, short);
 
-    WeaponPropertiesView* m_properties;
+    WeaponProperties_struct* m_properties;
     short m_reserve;
     short m_loaded;
     float m_fireTimer;
@@ -398,9 +381,9 @@ void CWeapon::Init(EWeaponTypes type, WeaponProperties_struct* properties, IScen
     m_flashDuration = 4.0f;
     m_owner = holder;
     infiniteAmmo = 0;
-    m_properties = (WeaponPropertiesView*)properties;
+    m_properties = properties;
     m_type = type;
-    m_mesh = (CStaticMesh*)((WeaponPropertiesView*)properties)->mesh;
+    m_mesh = properties->mesh;
     flashShown = 0;
     muzzleFlash = 0;
     m_flashTime = 0.0f;
@@ -416,19 +399,19 @@ void CWeapon::Init(EWeaponTypes type, WeaponProperties_struct* properties, IScen
         case 2:
         case 13:
         case 23:
-            if (m_properties->bulletFlag)
+            if (m_properties->projectile)
                 m_clsnId = 4;
             else
                 m_clsnId = 10;
             break;
         case 1:
-            if (m_properties->bulletFlag)
+            if (m_properties->projectile)
                 m_clsnId = 3;
             else
                 m_clsnId = 9;
             break;
         case 5:
-            if (m_properties->bulletFlag)
+            if (m_properties->projectile)
                 m_clsnId = 6;
             else
                 m_clsnId = 11;
@@ -462,7 +445,7 @@ void CWeapon::Shutdown() {
 }
 
 void* CWeapon::GetBulletSprite() const {
-    return g_pBulletFactory->GetBulletSprite(m_properties->bulletFlag != 0, m_properties->bulletType);
+    return g_pBulletFactory->GetBulletSprite(m_properties->projectile != 0, m_properties->bulletType);
 }
 
 void CWeapon::Shoot(EWeaponShootType type, float value, float value2) {
@@ -622,7 +605,7 @@ void CWeapon::FireBullet() {
         CPlayerObject* player = m_owner->AsPlayerObject();
         if (player) {
             m_owner->TriggerScriptEvent(24, 0, false);
-            if (m_properties->bulletFlag == 0 && (m_properties->bulletType == 4 || m_properties->bulletType == 3)) {
+            if (m_properties->projectile == 0 && (m_properties->bulletType == 4 || m_properties->bulletType == 3)) {
                 CVector3 right;
                 right.Cross(direction, CVector3(0.0f, 0.0f, 1.0f));
                 CVector3 up;
@@ -633,19 +616,19 @@ void CWeapon::FireBullet() {
             }
         }
         rotation.TransformVector(direction, m_direction);
-        if (m_owner != (ISceneNode*)player && m_properties->bulletFlag == 0 &&
+        if (m_owner != (ISceneNode*)player && m_properties->projectile == 0 &&
             (m_properties->bulletType == 4 || m_properties->bulletType == 3)) {
             direction.z = 0.0f;
             direction.z = 0.577f * direction.Length();
         }
-        bullet = g_pBulletFactory->CreateBullet(m_properties->bulletType, m_properties->bulletFlag != 0, start,
+        bullet = g_pBulletFactory->CreateBullet(m_properties->bulletType, m_properties->projectile != 0, start,
                                                          direction, m_properties->speed * m_speedScale, (EClsnId)m_clsnId,
                                                          m_shootValue, m_owner);
         if (!bullet) {
             m_fireTimer += m_properties->fireDelay;
             return;
         }
-        if (m_properties->bulletFlag == 0) {
+        if (m_properties->projectile == 0) {
             CThrownBullet* thrown = bullet->AsThrown();
             if (m_cookTime >= 0.0)
                 thrown->SetDetonationTime(m_cookTime);
@@ -677,7 +660,7 @@ void CWeapon::FireBullet() {
         event.azimuth2 = 0;
         event.distance = 0;
         event.distance2 = 0;
-    } else if (m_properties->bulletFlag != 0 || m_type == 44 || m_type == 31 || m_type == 32 || m_type == 30) {
+    } else if (m_properties->projectile != 0 || m_type == 44 || m_type == 31 || m_type == 32 || m_type == 30) {
         CPlayerObject* listener = g_scene.GetPlayer(0);
         CVector3 position;
         CVector3 listenerPosition;
@@ -712,7 +695,7 @@ void CWeapon::FireBullet() {
     }
     AEMS_SendEvent(&event);
 done:
-    if (m_owner->AsPlayerObject() && m_properties->bulletType == 3 && m_properties->bulletFlag == 0 && m_cookTime < 0.0f) {
+    if (m_owner->AsPlayerObject() && m_properties->bulletType == 3 && m_properties->projectile == 0 && m_cookTime < 0.0f) {
         event.type = 1;
         event.sound = 24;
         event.unknown08 = 1;
@@ -728,7 +711,7 @@ done:
 }
 
 float CWeapon::GetBulletSpeed() const {
-    float weight = g_pBulletFactory->GetBulletWeight(m_properties->bulletFlag != 0, m_properties->bulletType);
+    float weight = g_pBulletFactory->GetBulletWeight(m_properties->projectile != 0, m_properties->bulletType);
     return m_properties->speed * weight;
 }
 
@@ -737,7 +720,7 @@ int CWeapon::GetWeaponSoundType() const {
 }
 
 bool CWeapon::CanCook() const {
-    return g_pBulletFactory->CanBulletTypeCook(m_properties->bulletFlag != 0, m_properties->bulletType);
+    return g_pBulletFactory->CanBulletTypeCook(m_properties->projectile != 0, m_properties->bulletType);
 }
 
 void CWeapon::SetInfiniteAmo(bool infinite) {

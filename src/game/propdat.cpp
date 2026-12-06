@@ -454,8 +454,8 @@ void EndianSwap(MOH_particle_Struct& value) {
     EndianSwap(value.core);
     ChangeEndian(value.field82);
     ChangeEndian(value.field84);
-    ChangeEndian(value.field88);
-    ChangeEndian(value.field8c);
+    ChangeEndian(value.params.words.field88);
+    ChangeEndian(value.params.words.field8c);
     ChangeEndian(value.params.words.field90);
     ChangeEndian(value.params.words.field94);
     ChangeEndian(value.params.words.field98);
@@ -484,7 +484,7 @@ void EndianSwap(MOH_particle_Struct& value) {
 
 void EndianSwap(MOH_mechanicEnvMod_Struct& value) {
     EndianSwap(value.core);
-    ChangeEndian(value.field74);
+    ChangeEndian(value.dumpType);
     ChangeEndian(value.field78);
 }
 
@@ -499,7 +499,7 @@ void EndianSwap(MOH_enemy_Struct& value) {
     ChangeEndian(value.field8a);
     ChangeEndian(value.field8c);
     ChangeEndian(value.field8e);
-    ChangeEndian(value.field90);
+    ChangeEndian(value.dumpType);
     ChangeEndian(value.field94);
     ChangeEndian(value.weapons[0]);
     ChangeEndian(value.weapons[1]);
@@ -511,7 +511,7 @@ void EndianSwap(MOH_enemy_Struct& value) {
 
 void EndianSwap(MOH_mechanic_Struct& value) {
     EndianSwap(value.core);
-    ChangeEndian(value.field74);
+    ChangeEndian(value.dumpType);
 }
 
 void EndianSwap(MOH_core_Struct& value) {
@@ -524,7 +524,7 @@ void EndianSwap(MOH_core_Struct& value) {
     ChangeEndian(value.field3a);
     ChangeEndian(value.field3c);
     ChangeEndian(value.field40);
-    ChangeEndian(value.field44);
+    ChangeEndian(value.properties);
     ChangeEndian(value.crc);
     ChangeEndian(value.scriptName);
     ChangeEndian(value.createArgument);
@@ -793,9 +793,9 @@ void PatchUpCore(MOH_core_Struct* core) {
         core->restoreLeave = GAME_FROM_ADDR32(BPDMessageList, GAME_ADDR32(core) + GAME_ADDR32(core->restoreLeave));
         EndianSwapList((unsigned long*)(BPDMessageList*)core->restoreLeave);
     }
-    if (core->field44) {
-        core->field44 = GAME_FROM_ADDR32(unsigned long, GAME_ADDR32(core) + GAME_ADDR32(core->field44));
-        EndianSwapList(core->field44);
+    if (core->properties) {
+        core->properties = GAME_FROM_ADDR32(unsigned long, GAME_ADDR32(core) + GAME_ADDR32(core->properties));
+        EndianSwapList(core->properties);
     }
     if (core->deactivate) {
         core->deactivate = GAME_FROM_ADDR32(BPDMessageList, GAME_ADDR32(core) + GAME_ADDR32(core->deactivate));

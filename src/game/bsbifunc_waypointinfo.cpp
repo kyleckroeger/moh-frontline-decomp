@@ -21,12 +21,6 @@
 
 
 
-struct TriggerPositionView {
-    float x;
-    float y;
-    float z;
-};
-
 #include "game/CVector3.h"
 
 
@@ -73,28 +67,11 @@ public:
 #include "game/ISceneNode.h"
 
 
-struct TriggerCoreView {
-    unsigned char unknown00[16];
-    float x;
-    float y;
-    float z;
-    CQuaternion rotation;
-    unsigned char unknown2c[14];
-    short value;
-    unsigned char unknown3c[52];
-    unsigned char flag80 : 1;
-    unsigned char flag40 : 1;
-    unsigned char flag20 : 1;
-    unsigned char flag10 : 1;
-    unsigned char flag08 : 1;
-    unsigned char flag04 : 1;
-    unsigned char flag02 : 1;
-    unsigned char flag01 : 1;
-};
+#include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
     unsigned char unknown00[4];
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
     unsigned char unknown08[4];
 };
 
@@ -131,16 +108,16 @@ void BIFunc_GetWayPointInfo(int** stack, void* object) {
     int arg = *(*stack - (count - 1));
     int type = *(*stack - (count - 2));
     int info = *(*stack - (count - 3));
-    TriggerCoreView* waypoint = 0;
+    MOH_wayPoint_Struct* waypoint = 0;
     int result = 0;
     float v;
     float u;
     switch (type) {
     case 0:
-        waypoint = g_pTriggerObjects[arg].core;
+        waypoint = (MOH_wayPoint_Struct*)g_pTriggerObjects[arg].core;
         break;
     case 1:
-        waypoint = ((BSObjectView*)arg)->trigger->core;
+        waypoint = (MOH_wayPoint_Struct*)((BSObjectView*)arg)->trigger->core;
         break;
     }
     switch (info) {
@@ -151,7 +128,7 @@ void BIFunc_GetWayPointInfo(int** stack, void* object) {
         g_pBSObject->user->GetSceneNode()->GetForward(front);
         g_pBSObject->user->GetSceneNode()->GetRightward(right);
         g_pBSObject->user->GetSceneNode()->GetPosition(position);
-        CVector3 dir(waypoint->x, waypoint->y, waypoint->z);
+        CVector3 dir(waypoint->core.position[0], waypoint->core.position[1], waypoint->core.position[2]);
         dir -= position;
         dir.Normalize();
         float ahead = front.Dot(dir);
@@ -167,9 +144,9 @@ void BIFunc_GetWayPointInfo(int** stack, void* object) {
         break;
     }
     case 1: {
-        float x = waypoint->x;
-        float y = waypoint->y;
-        float z = waypoint->z;
+        float x = waypoint->core.position[0];
+        float y = waypoint->core.position[1];
+        float z = waypoint->core.position[2];
         CVector3 position;
         g_pBSObject->user->GetSceneNode()->GetPosition(position);
         x -= position.x;
@@ -186,8 +163,8 @@ void BIFunc_GetWayPointInfo(int** stack, void* object) {
         g_pBSObject->user->GetSceneNode()->GetPosition(position);
         float x;
         float z = 0.0f;
-        x = waypoint->x;
-        u = waypoint->y;
+        x = waypoint->core.position[0];
+        u = waypoint->core.position[1];
         x -= position.x;
         u -= position.y;
         g_pBSObject->user->GetSceneNode()->GetForward(front);
@@ -210,7 +187,7 @@ void BIFunc_GetWayPointInfo(int** stack, void* object) {
     }
     case 5: {
         CMatrix matrix;
-        waypoint->rotation.GetMatrix(matrix);
+        waypoint->core.rotation.GetMatrix(matrix);
         CVector3 direction;
         direction = matrix.GetFront();
         CVector3 front;
@@ -225,7 +202,7 @@ void BIFunc_GetWayPointInfo(int** stack, void* object) {
         break;
     }
     case 6:
-        if (waypoint->flag04)
+        if (waypoint->wayFlags.bits.flag04)
             result = 2;
         else
             result = 1;
@@ -235,17 +212,17 @@ void BIFunc_GetWayPointInfo(int** stack, void* object) {
         break;
     case 8:
         if (waypoint)
-            result = waypoint->value;
+            result = waypoint->core.field3a;
         else
             result = 0;
         break;
     case 9: {
         CMatrix matrix;
-        waypoint->rotation.GetMatrix(matrix);
+        waypoint->core.rotation.GetMatrix(matrix);
         CVector3 inverse;
         CVector3 position;
-        v = waypoint->y;
-        u = waypoint->x;
+        v = waypoint->core.position[1];
+        u = waypoint->core.position[0];
         g_pBSObject->user->GetSceneNode()->GetPosition(position);
         position.z = 0.0f;
         position -= CVector3(u, v, 0.0f);
@@ -266,11 +243,11 @@ void BIFunc_GetWayPointInfo(int** stack, void* object) {
         break;
     }
     case 10:
-        if (waypoint->flag04 || waypoint->flag08)
+        if (waypoint->wayFlags.bits.flag04 || waypoint->wayFlags.bits.flag08)
             result = 4;
-        else if (waypoint->flag01 || waypoint->flag10 || waypoint->flag40)
+        else if (waypoint->wayFlags.bits.flag01 || waypoint->wayFlags.bits.flag10 || waypoint->wayFlags.bits.flag40)
             result = 1;
-        else if (waypoint->flag02 || waypoint->flag20 || waypoint->flag80)
+        else if (waypoint->wayFlags.bits.flag02 || waypoint->wayFlags.bits.flag20 || waypoint->wayFlags.bits.flag80)
             result = 2;
         else
             result = 0;

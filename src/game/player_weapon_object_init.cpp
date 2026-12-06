@@ -88,11 +88,7 @@ public:
     CCamera m_camera;
 };
 
-/* inferred: the weapon properties' value at +18 */
-struct WeaponProperties_struct {
-    unsigned char unknown00[18];
-    short m_value12;
-};
+#include "game/WeaponProperties.h"
 
 
 
@@ -250,7 +246,7 @@ void CPlayerWeaponObject::BeginUpdate(float dt) {
     if (m_weapon && !g_bInMultiplayerMode) {
         short reserve = m_weapon->m_reserve;
         if (reserve != m_unknown31d4) {
-            EnableDumpCollisionsByType((EDumpType)1, m_weapon->m_type, (unsigned int)reserve < (unsigned int)m_weapon->m_properties->m_value12);
+            EnableDumpCollisionsByType((EDumpType)1, m_weapon->m_type, (unsigned int)reserve < (unsigned int)m_weapon->m_properties->maxReserve);
             m_unknown31d4 = reserve;
         }
     }

@@ -21,7 +21,7 @@ Ranked by units.
 | static mesh | staticmesh_init.cpp, staticmesh.cpp | StaticMesh, mesh nodes | 28 / 5 | **game/StaticMeshFile.h (done; material image CMSHMatBinRecord in CMSHMatBin.h, ruling 8)** | 17 offsetPtr fields (staticmesh_init) | BE, raw |
 | UIStudio screens | IStudioFuncs.cpp, UIStudio.c | screen data, controls, maps, events, objects | 20 / 3 | no; **GAME_PTR32 in place (done)** | 17 in UIStudio.c (PatchScrData) | BE, raw |
 | AEMS sound banks | sound.cpp, saems*.c, snddrv.c | system, bank (MODULEBANK), module and component records | 19 / 5 | no; **GAME_PTR32 in place (done)** | 21 relocations in saems.c | BE, raw (EA) |
-| weapon parameters | weaponfactory.cpp | weapon property records | 18 / 14 | no | none found | LE, swapped (27 ChangeEndian) |
+| weapon parameters | weaponfactory.cpp | weapon property records | 18 / 14 | **game/WeaponProperties.h (done)** | +0x28 mesh, +0x40 sprite (run-time pointers the game writes) | LE, swapped (27 ChangeEndian) |
 | shape files (decal, skybox, particles) | texture_load.cpp, decal, skybox | ShapeFile | 17 / 4 | **game/ShapeFile.h (3 of 4 views)** | first shape at +0x14, added on use | BE, raw |
 | collision database (CDB) | compartment_sharedsize.cpp, cdbobject_init.cpp, cdbobject_offsetptr.cpp | CDB, groups, leaves, branches, tris | 11 / 11 | **game/CDBFile.h (done)** | 12+7 offsetPtr | BE, raw |
 | fonts (.gfn) | font.cpp (CFont), MakeFont | FONT, FONTCHAR | 10 / 4 | **game/FontFile.h (done)** | shape offset (+0x1c, added on use); CFont slot +0x70 | BE, raw |
@@ -482,6 +482,55 @@ cast from the trigger's core, which compiles away) instead of a core view of the
 Core view members renamed to the core's: `model`/`type` (+0x48) are `crc`, x/y/z `position[]`.
 objcreate_createplayer waits: its own CVector3 view has no 3-float constructor (hA's CVector3.h
 move, decision (f)). All includers VERIFIED.
+
+### Property data (BPD): more per-kind readers, the +0x44 property list, 2026-12-06 [port dB2]
+
+- Named from their readers (bsmachin's and propdat's uses renamed with them): MOH_enemy_Struct
+  +0x71 `dumpFlag`, +0x90 `dumpType`; MOH_mechanic_Struct and MOH_mechanicEnvMod_Struct +0x71
+  `dumpFlag`, +0x74 `dumpType` (bsbifunc_dump's BIFunc_CreateDumpObject switches on the core's
+  type and reads each kind's pair). MOH_wayPoint_Struct +0x70 is `BPDWayPointFlags wayFlags`, a
+  named union of the byte (bsmachin) and eight one-bit flags (bsbifunc_waypointinfo).
+  MOH_particle_Struct's `params` union now starts at +0x88: `values.field88` is the float
+  objcreate_create tests (non-zero: no particle system is created).
+- Units onto the records: bsbifunc_hiermap (MOH_enemy_Struct: its +0x76..+0x98 reads, +0x98 is
+  `weapons[0]`), bsbifunc_dump, bsbifunc_mpprompt, bsbifunc_waypointinfo, objcreate_create (the
+  particle's +0x88 and the animated light's `mode` through casts). dump's and mpprompt's own
+  CVector3 views take the record's `float (&)[3]` position (their `TriggerPositionView` is gone):
+  dump's 3-float constructor orders the loads and stores differently, so decision
+  (f)'s spelling does not keep the bytes there. dump now uses CQuaternion.h:
+  `CQuaternion(r.x, r.y, r.z, r.w)` from the core's rotation builds the same object as its old
+  x-first view did from +0x1c..+0x28.
+- Core +0x44 is `properties`, `GAME_PTR32(unsigned long)`: the count, then `(key << 16) | value`
+  words (bsmessage's message groups; bsbifunc_soundoffset's sound type 11 and bank 12). bsmessage
+  is on the header (its list locals `unsigned long*`, same code). bsbifunc_soundoffset still has
+  its view (`PropertyListView`); it is in hA5's CPlayerObject batch, moved after that lands.
+- CDMesh vertices: game/CDMesh.h declares `CDMeshVertexRecord` (18 bytes under `#pragma pack(push,
+  2)`: `GAME_PTR32(unsigned char) field00`, the offset CDMesh::Init rebases with
+  `+= (unsigned long)this`, then 14 bytes of vertex data). dmesh.cpp keeps its `unsigned long*`
+  rebase: indexing the record there (either as `record + j` or `(record*)(vertices + j * 18)`)
+  changes Init's register allocation. Port hand-off: the PC converts the vertices from the
+  record at load (with the CPartBinRecord conversion), so that rebase never runs on a 64-bit
+  pointer. The six CDMesh.h includers VERIFIED.
+- Not moved: objcreate_thrown (reads +0x70 as the destructable's flag byte; its record kind is
+  not settled by the code), objcreate_createplayer, player_mmg and player_respawn (in hA5's
+  batch: their CVector3/CPlayerObject views first).
+
+### Weapon parameters (WeaponProperties_struct), 2026-12-06 [port dB2]
+
+include/game/WeaponProperties.h: the 80-byte record (the game's name, from the EndianSwap symbol)
+of the weapon parameter file the level contents' type-11 resource names. Field names from the
+readers, weapon.cpp's where they differ except its placeholder `bulletFlag` (+0x0e is
+`projectile`, three readers). Two slots are run-time pointers the game writes into the loaded
+records, so they are `GAME_PTR32`: +0x28 `mesh` (CStaticMesh; LoadWeaponObjects first stores a
+record index or -1 there through `(CStaticMesh*)j` and reads it back with `(int)`, a PC hazard: an
+index is not an address) and +0x40 `sprite` (the CSprite LoadMeshes creates; weaponfactory's old
+view called it `mesh` and the name before it `name`, now `spriteName`). The 18 units that viewed
+it moved onto the header (16 with automove.py, player_health, weapon, weaponfactory by hand):
+bsbifunc_ammo, death, dump, events, givegrenade, grenade, mpprompt, setobjinfo, player_health,
+player_mmg, player_weapon, player_weapon_donereload, _drawenabled, _object_init, _selectable,
+thrownbullet, weapon, weaponfactory. All VERIFIED; PC errors over them unchanged (weaponfactory 1).
+Port hand-off: the index-in-pointer slot at +0x28 needs the PC's own pass (keep the index in a
+side array, or resolve the meshes before storing).
 
 ### offsetPtr bodies (every copy), 2026-12-06 [port dA2]
 

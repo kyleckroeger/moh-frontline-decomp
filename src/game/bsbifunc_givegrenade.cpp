@@ -20,10 +20,7 @@ public:
     void UpdateManualUpdateVars();
 };
 
-struct WeaponProperties_struct {
-    unsigned char unknown00[74];
-    short hand;
-};
+#include "game/WeaponProperties.h"
 
 #include "game/CWeapon.h"
 

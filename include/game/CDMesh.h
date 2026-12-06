@@ -40,6 +40,17 @@ struct CPartBinRecord {
     GAME_PTR32(char) vertices;         // +0x30
     GAME_PTR32(unsigned char) field34; // +0x34 rebased when set; target unknown
 };
+// A part's vertex (18 bytes, so 2-byte aligned): the first word is a file offset CDMesh::Init
+// rebases when set (target unknown); the rest is the vertex data the GPU reads as it is.
+// CDMesh::Init still rebases the word through an `unsigned long*` (indexing this record there
+// changes its register allocation); the PC converts the vertices from this record at load.
+#pragma pack(push, 2)
+struct CDMeshVertexRecord {
+    GAME_PTR32(unsigned char) field00;
+    unsigned char data[14];
+};
+#pragma pack(pop)
+
 struct DMRenderObject_T;
 struct CharSkel_t;
 struct DMNodeView;

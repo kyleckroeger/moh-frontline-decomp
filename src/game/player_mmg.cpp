@@ -189,11 +189,7 @@ public:
 
 #include "game/CPlayerWeaponObject.h"
 
-/* inferred: the weapon's properties (clip size at +6) */
-struct WeaponPropertiesView {
-    unsigned char unknown00[6];
-    short m_clipSize;
-};
+#include "game/WeaponProperties.h"
 
 class CWeapon {
 public:
@@ -201,7 +197,7 @@ public:
     void Shoot(EWeaponShootType, float, float);
 
     unsigned char unknown000[640];
-    WeaponPropertiesView* m_properties;
+    WeaponProperties_struct* m_properties;
     unsigned char unknown284[4];
     float m_reloadTime;
 };
@@ -389,10 +385,10 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject* mg) {
             else
                 m_weapon = m_mgWeaponA;
         }
-        m_savedClipSize = m_weapon->m_properties->m_clipSize;
+        m_savedClipSize = m_weapon->m_properties->fireDelay;
         int clip = core->m_clipSize;
         if (clip > 1)
-            m_weapon->m_properties->m_clipSize = clip;
+            m_weapon->m_properties->fireDelay = clip;
         m_mountingMG = 1;
         MeshDataView* data = mesh->m_data;
         int count = data->m_count;
@@ -519,7 +515,7 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject* mg) {
             rotation.Set(0.0f, 0.0f, 0.0f, 1.0f);
             hier->SetRotation(rotation);
         }
-        m_weapon->m_properties->m_clipSize = m_savedClipSize;
+        m_weapon->m_properties->fireDelay = m_savedClipSize;
         m_state = 1;
         m_value41c = 0.0f;
         m_value420 = 0.0f;

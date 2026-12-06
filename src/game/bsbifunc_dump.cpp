@@ -41,15 +41,9 @@ union CVector3Pair {
     float v[4];
 };
 
-struct TriggerPositionView {
-    float x;
-    float y;
-    float z;
-};
-
 class CVector3 {
 public:
-    CVector3(const TriggerPositionView& v) : x(v.x), y(v.y), z(v.z) {}
+    CVector3(const float (&v)[3]) : x(v[0]), y(v[1]), z(v[2]) {}  // a record's position
     CVector3() {}
     CVector3(const CVector3& other) {
         *(CVector3Pair*)this = *(const CVector3Pair*)&other;
@@ -100,15 +94,6 @@ public:
 
 float MathFunRandomReal(float, float);
 
-class CQuaternion {
-public:
-    CQuaternion(float ax, float ay, float az, float aw) : x(ax), y(ay), z(az), w(aw) {}
-
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 enum EClsnId {};
 class CCollision;
@@ -180,25 +165,11 @@ public:
 };
 
 
-struct TriggerCoreView {
-    unsigned char unknown00[12];
-    int type;
-    TriggerPositionView position;
-    float rx;
-    float ry;
-    float rz;
-    float rw;
-    unsigned char unknown2c[69];
-    unsigned char dumpFlag;
-    unsigned char unknown72[2];
-    int dumpType;
-    unsigned char unknown78[24];
-    int dumpType3;
-};
+#include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
     unsigned char unknown00[4];
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
 };
 
 #include "game/BSGO_Basic.h"
@@ -295,12 +266,7 @@ public:
     AIObjectView* ai;
 };
 
-struct WeaponProperties_struct {
-    unsigned char unknown00[8];
-    float speed;
-    short bulletType;
-    short projectile;
-};
+#include "game/WeaponProperties.h"
 
 class CWeaponFactory {
 public:
@@ -354,7 +320,7 @@ void BIFunc_FireProjectile(int** stack, void* object) {
             from->user->GetSceneNode()->GetPosition(start);
         }
     } else if (from && from->trigger && from->trigger->core) {
-        TriggerCoreView* core = from->trigger->core;
+        MOH_core_Struct* core = from->trigger->core;
         start = CVector3(core->position);
     }
     CVector3 lead(0.0f, 0.0f, 0.0f);
@@ -363,7 +329,7 @@ void BIFunc_FireProjectile(int** stack, void* object) {
         node->GetPosition(end);
         lead = node->GetAIDoodad()->ai->target->GetVelocity();
     } else if (to && to->trigger && to->trigger->core) {
-        TriggerCoreView* core = to->trigger->core;
+        MOH_core_Struct* core = to->trigger->core;
         end = CVector3(core->position);
     }
     end -= start;
@@ -395,21 +361,21 @@ static void AdjustAim(CVector3& dir, float accuracy) {
 
 void BIFunc_CreateDumpObject(int** stack, void* object) {
     ISceneNode* node = (ISceneNode*)object;
-    TriggerCoreView* core = node->GetScriptObject()->trigger->core;
+    MOH_core_Struct* core = node->GetScriptObject()->trigger->core;
     int flag;
     int type;
     switch (core->type) {
     case 3:
-        flag = core->dumpFlag;
-        type = core->dumpType3;
+        flag = ((MOH_enemy_Struct*)core)->dumpFlag;
+        type = ((MOH_enemy_Struct*)core)->dumpType;
         break;
     case 8:
-        flag = core->dumpFlag;
-        type = core->dumpType;
+        flag = ((MOH_mechanicEnvMod_Struct*)core)->dumpFlag;
+        type = ((MOH_mechanicEnvMod_Struct*)core)->dumpType;
         break;
     case 2:
-        flag = core->dumpFlag;
-        type = core->dumpType;
+        flag = ((MOH_mechanic_Struct*)core)->dumpFlag;
+        type = ((MOH_mechanic_Struct*)core)->dumpType;
         break;
     default:
         flag = 0;
@@ -418,7 +384,7 @@ void BIFunc_CreateDumpObject(int** stack, void* object) {
     }
     if (type != 0 && type != 0xffffffff) {
         CVector3 position;
-        CQuaternion rotation(core->rx, core->ry, core->rz, core->rw);
+        CQuaternion rotation(core->rotation.x, core->rotation.y, core->rotation.z, core->rotation.w);
         node->GetPosition(position);
         CreateDumpObject(position, rotation, type, flag);
     }

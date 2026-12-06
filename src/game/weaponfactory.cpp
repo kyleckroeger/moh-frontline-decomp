@@ -119,14 +119,7 @@ public:
 
 
 
-/* inferred: a weapon's properties (80 bytes), its CRC first */
-struct WeaponProperties_struct {
-    unsigned long crc;
-    unsigned char unknown04[40];
-    char name[20];
-    CSprite* mesh;
-    unsigned char unknown44[12];
-};
+#include "game/WeaponProperties.h"
 
 class CWeapon {
 public:
@@ -170,20 +163,20 @@ public:
     void LoadMeshes() {
         for (int i = 0; i < m_count; i++) {
             int j;
-            m_properties[i].mesh = 0;
-            char* name = m_properties[i].name;
+            m_properties[i].sprite = 0;
+            char* name = m_properties[i].spriteName;
             if (*name) {
                 for (j = 0; j < i; j++) {
-                    if (strcmp(name, m_properties[j].name) == 0) {
-                        m_properties[i].mesh = m_properties[j].mesh;
+                    if (strcmp(name, m_properties[j].spriteName) == 0) {
+                        m_properties[i].sprite = m_properties[j].sprite;
                         break;
                     }
                 }
-                if (!m_properties[i].mesh) {
+                if (!m_properties[i].sprite) {
                     char path[64];
                     strcpy(path, "data\\");
                     strcpy(path + strlen("data\\"), name);
-                    m_properties[i].mesh = new CSprite(name, (CSprite::ESpriteLoadType)1, (ERenderPriority)111);
+                    m_properties[i].sprite = new CSprite(name, (CSprite::ESpriteLoadType)1, (ERenderPriority)111);
                 }
             }
         }
@@ -192,17 +185,17 @@ public:
     void ReleaseMeshes() {
         for (int i = 0; i < m_count; i++) {
             int j;
-            char* name = m_properties[i].name;
+            char* name = m_properties[i].spriteName;
             if (*name) {
                 for (j = 0; j < i; j++) {
-                    if (strcmp(name, m_properties[j].name) == 0) {
-                        m_properties[i].mesh = 0;
+                    if (strcmp(name, m_properties[j].spriteName) == 0) {
+                        m_properties[i].sprite = 0;
                         break;
                     }
                 }
-                if (m_properties[i].mesh) {
-                    delete m_properties[i].mesh;
-                    m_properties[i].mesh = 0;
+                if (m_properties[i].sprite) {
+                    delete m_properties[i].sprite;
+                    m_properties[i].sprite = 0;
                 }
             }
         }
@@ -220,14 +213,6 @@ public:
 
 #include "game/CStaticMesh.h"
 
-
-// The fields of a weapon record used while loading its mesh (inferred).
-struct WeaponPropertiesView {
-    unsigned char unknown00[20];
-    char meshName[20];
-    CStaticMesh* mesh;
-    unsigned char unknown2c[36];
-};
 
 void EndianSwap(WeaponProperties_struct&);
 
@@ -440,7 +425,7 @@ void CWeaponFactory::LoadWeaponParameters() {
 
 
 void CWeaponFactory::LoadWeaponObjects() {
-    WeaponPropertiesView*& props = *(WeaponPropertiesView**)&m_properties;
+    WeaponProperties_struct*& props = m_properties;
     int unique = 0;
     int i;
     int j;

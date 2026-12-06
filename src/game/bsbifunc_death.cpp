@@ -30,10 +30,7 @@ struct BSObject;
 #include "game/ISceneNode.h"
 
 
-struct WeaponProperties_struct {
-    unsigned char unknown0[6];
-    short refireRate;
-};
+#include "game/WeaponProperties.h"
 
 #include "game/CWeapon.h"
 
@@ -160,7 +157,7 @@ void BIFunc_PlayerGetWeaponRefireRate(int** stack, void* object) {
     CWeapon* weapon = ((ISceneNode*)object)->AsPlayerObject()->GetCurrentWeapon();
     int rate = 0;
     if (weapon)
-        rate = weapon->m_properties->refireRate;
+        rate = weapon->m_properties->fireDelay;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     **stack = rate;
 }

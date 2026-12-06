@@ -56,17 +56,14 @@ struct MessageTableView {
 extern MessageTableView umTable;
 
 /* inferred: the weapon's properties (maximum ammo +18) */
-struct WeaponPropertiesView {
-    unsigned char unknown00[18];
-    short m_maxAmmo;
-};
+#include "game/WeaponProperties.h"
 
 class CWeapon {
 public:
     short GetWeaponSoundType() const;
 
     unsigned char unknown000[640];
-    WeaponPropertiesView* m_properties;
+    WeaponProperties_struct* m_properties;
     short m_ammo;
 };
 
@@ -416,7 +413,7 @@ bool CPlayerObject::AddAmmoOrWeapon(int crc, int amount, void* dump) {
         }
         taken = true;
     }
-    short maxAmmo = info->m_properties->m_maxAmmo;
+    short maxAmmo = info->m_properties->maxReserve;
     short ammo = info->m_ammo;
     if (amount > 0 && ammo < maxAmmo) {
         if (ammoMessage >= 0) {

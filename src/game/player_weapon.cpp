@@ -99,10 +99,7 @@ void DebugMsg(const char*, ...);
 
 enum EWeaponShootType {};
 
-struct WeaponPropertiesView {
-    unsigned char unknown00[74];
-    short flags;
-};
+#include "game/WeaponProperties.h"
 
 class CWeapon {
 public:
@@ -113,7 +110,7 @@ public:
     short GetWeaponSoundType() const;
 
     unsigned char unknown000[640];
-    WeaponPropertiesView* m_properties;
+    WeaponProperties_struct* m_properties;
     short m_reserveAmmo;
     short m_clipAmmo;
     unsigned char unknown288[16];
@@ -340,7 +337,7 @@ public:
             m_weapons[m_currentWeapon]->Update(1.0f, false);
         } else {
             if (m_weapons[m_currentWeapon]) {
-                if (!(m_weapons[m_currentWeapon]->m_properties->flags & 1))
+                if (!(m_weapons[m_currentWeapon]->m_properties->hand & 1))
                     DetachObject("lt_hand");
                 else
                     DetachObject("rt_hand");
@@ -351,7 +348,7 @@ public:
         m_currentWeapon = index;
         char* bone;
         int crc;
-        if (!(m_weapons[m_currentWeapon]->m_properties->flags & 1)) {
+        if (!(m_weapons[m_currentWeapon]->m_properties->hand & 1)) {
             bone = "lt_hand";
             crc = 0x4c83c769;
         } else {

@@ -20,20 +20,11 @@ void BSSendMessage(unsigned short, BSObject*, TriggerObject_struct*, BSObject*, 
 void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 void NonVisDestructFarthestSoldiers(int);
 
-struct TriggerCoreView {
-    unsigned char unknown00[12];
-    unsigned int m_type;
-    unsigned char unknown10[56];
-    int m_crc;
-    unsigned char unknown4c[36];
-    bool m_enabled;
-    unsigned char unknown71[23];
-    float m_value88;
-};
+#include "game/BPDFile.h"
 
 struct TriggerObject_struct {
     unsigned char unknown00[4];
-    TriggerCoreView* m_core;
+    MOH_core_Struct* m_core;
     BSObject* m_script;
 };
 
@@ -105,7 +96,7 @@ public:
 
 /* inferred: the player creation types by CRC */
 inline void* CreateUnique(TriggerObject_struct* trigger, int index, void* data) {
-    switch (trigger->m_core->m_crc) {
+    switch (trigger->m_core->crc) {
     case 0x271bd574:
     case (int)0xfd092133:
         return CreatePlayer(trigger, (int)data);
@@ -115,8 +106,8 @@ inline void* CreateUnique(TriggerObject_struct* trigger, int index, void* data) 
 
 void* CreateObject(TriggerObject_struct* trigger, int index, void* data) {
     void* object = 0;
-    TriggerCoreView* core = trigger->m_core;
-    switch (core->m_type) {
+    MOH_core_Struct* core = trigger->m_core;
+    switch (core->type) {
     case 2:
         object = CreateUnique(trigger, index, data);
         break;
@@ -131,12 +122,12 @@ void* CreateObject(TriggerObject_struct* trigger, int index, void* data) {
         break;
     case 9:
         object = CParticleSystem::Create(core);
-        if (trigger->m_core->m_value88 != 0.0f)
+        if (((MOH_particle_Struct*)trigger->m_core)->params.values.field88 != 0.0f)
             object = 0;
         break;
     case 14:
         object = CLight::Create(core);
-        if (!trigger->m_core->m_enabled)
+        if (!((MOH_animatedLight_Struct*)trigger->m_core)->mode)
             object = 0;
         break;
     case 0:

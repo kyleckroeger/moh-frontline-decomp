@@ -1236,9 +1236,9 @@ int _LoadPropertyData(MOH_particle_Struct* object, int field) {
     case 24:
         return object->field84;
     case 25:
-        return object->field88;
+        return object->params.words.field88;
     case 26:
-        return object->field8c;
+        return object->params.words.field8c;
     case 27:
         return object->params.words.field90;
     case 28:
@@ -1360,9 +1360,9 @@ int _LoadPropertyData(MOH_mechanicEnvMod_Struct* object, int field) {
     case 22:
         return object->health;
     case 23:
-        return object->field74;
+        return object->dumpType;
     case 24:
-        return object->field71;
+        return object->dumpFlag;
     case 25:
         return object->field78;
     }
@@ -1482,21 +1482,21 @@ int _LoadPropertyData(MOH_wayPoint_Struct* object, int field) {
     case 21:
         return object->core.field3c;
     case 22:
-        return object->field70 & 1;
+        return object->wayFlags.byte & 1;
     case 23:
-        return (object->field70 >> 1) & 1;
+        return (object->wayFlags.byte >> 1) & 1;
     case 24:
-        return (object->field70 >> 2) & 1;
+        return (object->wayFlags.byte >> 2) & 1;
     case 25:
-        return (object->field70 >> 3) & 1;
+        return (object->wayFlags.byte >> 3) & 1;
     case 26:
-        return (object->field70 >> 4) & 1;
+        return (object->wayFlags.byte >> 4) & 1;
     case 27:
-        return (object->field70 >> 5) & 1;
+        return (object->wayFlags.byte >> 5) & 1;
     case 28:
-        return (object->field70 >> 6) & 1;
+        return (object->wayFlags.byte >> 6) & 1;
     case 29:
-        return (object->field70 >> 7) & 1;
+        return (object->wayFlags.byte >> 7) & 1;
     }
     return 0;
 }
@@ -1578,9 +1578,9 @@ int _LoadPropertyData(MOH_enemy_Struct* object, int field) {
     case 22:
         return object->health;
     case 23:
-        return object->field90;
+        return object->dumpType;
     case 24:
-        return object->field71;
+        return object->dumpFlag;
     case 25:
         return object->field94;
     case 26:
@@ -1692,9 +1692,9 @@ int _LoadPropertyData(MOH_mechanic_Struct* object, int field) {
     case 22:
         return object->health;
     case 23:
-        return object->field74;
+        return object->dumpType;
     case 24:
-        return object->field71;
+        return object->dumpFlag;
     }
     return 0;
 }

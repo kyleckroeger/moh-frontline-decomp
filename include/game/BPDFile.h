@@ -9,9 +9,11 @@
 
 #include "game/BPDRecords.h"
 
-// A particle record's +0x90..+0xeb: propdat swaps the words one by one, the particle
+// A particle record's +0x88..+0xeb: propdat swaps the words one by one, the particle
 // system reads them as floats.
 struct BPDParticleWords {
+    int field88;
+    int field8c;
     int field90;
     int field94;
     int field98;
@@ -38,6 +40,8 @@ struct BPDParticleWords {
 };
 
 struct BPDParticleValues {
+    float field88;                     // non-zero: CreateObject creates no particle system
+    int field8c;
     float extents[12];                 // the box corners, local to the record
     float velocity[3];                 // +0xc0
     int fieldcc;
@@ -77,9 +81,7 @@ struct MOH_particle_Struct {
     short field82;
     short field84;
     unsigned char unknown86[2];
-    int field88;
-    int field8c;
-    BPDParticleParams params;          // +0x90
+    BPDParticleParams params;          // +0x88
     GAME_PTR32(void) shape;            // +0xec, relocated by propdat
 };
 

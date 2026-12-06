@@ -428,15 +428,11 @@ public:
     AIDoodadInfoView* m_info;
 };
 
-/* the weapon's properties pointer (+640) and the flag at +74 */
-struct WeaponPropertiesView {
-    unsigned char unknown00[74];
-    short m_flag4a;
-};
+#include "game/WeaponProperties.h"
 
 struct WeaponView {
     unsigned char unknown000[640];
-    WeaponPropertiesView* m_properties;
+    WeaponProperties_struct* m_properties;
 };
 
 /* the soldier's weapons */
@@ -1468,7 +1464,7 @@ void CThrownBullet::CheckEnemies() {
                 float low = -0.1f;
                 float high = 0.5f;
                 WeaponView* weapon = soldier->m_weapons[soldier->m_currentWeapon];
-                if (weapon && weapon->m_properties->m_flag4a) {
+                if (weapon && weapon->m_properties->hand) {
                     low = -0.3f;
                     high = 0.2f;
                 }

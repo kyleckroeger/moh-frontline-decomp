@@ -43,17 +43,14 @@ struct BSObject;
 
 
 
-struct WeaponPropertiesView {
-    unsigned char unknown00[18];
-    short info1;
-};
+#include "game/WeaponProperties.h"
 
 class CWeapon {
 public:
     short GetWeaponSoundType() const;
 
     unsigned char unknown000[640];
-    WeaponPropertiesView* m_properties;
+    WeaponProperties_struct* m_properties;
     unsigned char unknown284[2];
     short m_info0;
     unsigned char unknown288[16];
@@ -182,7 +179,7 @@ inline int GetWeaponInfo(CWeapon* weapon, int info) {
     case 0:
         return weapon->m_info0;
     case 1:
-        return weapon->m_properties->info1;
+        return weapon->m_properties->maxReserve;
     }
     return -1;
 }

@@ -81,15 +81,9 @@ union CVector3Pair {
     float v[4];
 };
 
-struct TriggerPositionView {
-    float x;
-    float y;
-    float z;
-};
-
 class CVector3 {
 public:
-    CVector3(const TriggerPositionView& v) : x(v.x), y(v.y), z(v.z) {}
+    CVector3(const float (&v)[3]) : x(v[0]), y(v[1]), z(v[2]) {}  // a record's position
     CVector3() {}
     CVector3(const CVector3& other) {
         *(CVector3Pair*)this = *(const CVector3Pair*)&other;
@@ -211,25 +205,11 @@ public:
 };
 
 
-struct TriggerCoreView {
-    unsigned char unknown00[12];
-    int type;
-    TriggerPositionView position;
-    float rx;
-    float ry;
-    float rz;
-    float rw;
-    unsigned char unknown2c[69];
-    unsigned char dumpFlag;
-    unsigned char unknown72[2];
-    int dumpType;
-    unsigned char unknown78[24];
-    int dumpType3;
-};
+#include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
     unsigned char unknown00[4];
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
 };
 
 #include "game/BSGO_Basic.h"
@@ -324,12 +304,7 @@ public:
     AIObjectView* ai;
 };
 
-struct WeaponProperties_struct {
-    unsigned char unknown00[8];
-    float speed;
-    short bulletType;
-    short projectile;
-};
+#include "game/WeaponProperties.h"
 
 class CWeaponFactory {
 public:

@@ -51,7 +51,9 @@ struct MOH_core_Struct {
     short field3c;
     unsigned char unknown3e[2];
     GAME_PTR32(char) field40;          // trigger script name (CreateBSObject in propdat)
-    GAME_PTR32(unsigned long) field44; // counted list (message groups in bsmessage)
+    GAME_PTR32(unsigned long) properties; // +0x44 counted list: the count, then (key << 16) | value
+                                       // words (message groups in bsmessage, the sound type
+                                       // and bank in bsbifunc_soundoffset)
     int crc;                           // +0x48 name hash
     GAME_PTR32(char) scriptName;       // object script name (objcreate_*)
     unsigned long createArgument;      // passed to CreateObject (bsbifunc_mpweapons)
@@ -147,9 +149,9 @@ struct MOH_projectileGenerator_Struct {
 struct MOH_mechanicEnvMod_Struct {      // type 8: collision volumes
     MOH_core_Struct core;
     unsigned char health;              // objcreate_collvol
-    unsigned char field71;
+    unsigned char dumpFlag;           // bsbifunc_dump
     unsigned char unknown72[2];
-    int field74;
+    int dumpType;
     int field78;
 };
 
@@ -162,9 +164,26 @@ struct MOH_pathPoint_Struct {
     MOH_core_Struct core;
 };
 
+// A waypoint's +0x70: eight flags (bsbifunc_waypointinfo reads them one by one).
+struct BPDWayPointBits {
+    unsigned char flag80 : 1;
+    unsigned char flag40 : 1;
+    unsigned char flag20 : 1;
+    unsigned char flag10 : 1;
+    unsigned char flag08 : 1;
+    unsigned char flag04 : 1;
+    unsigned char flag02 : 1;
+    unsigned char flag01 : 1;
+};
+
+union BPDWayPointFlags {
+    unsigned char byte;
+    BPDWayPointBits bits;
+};
+
 struct MOH_wayPoint_Struct {
     MOH_core_Struct core;
-    unsigned char field70;
+    BPDWayPointFlags wayFlags;
 };
 
 struct MOH_powerup_Struct {
@@ -175,7 +194,7 @@ struct MOH_powerup_Struct {
 struct MOH_enemy_Struct {              // type 3: soldiers (objcreate_german)
     MOH_core_Struct core;
     unsigned char health;
-    unsigned char field71;
+    unsigned char dumpFlag;           // bsbifunc_dump
     unsigned char field72;
     unsigned char field73;
     unsigned char field74;
@@ -197,7 +216,7 @@ struct MOH_enemy_Struct {              // type 3: soldiers (objcreate_german)
     short field8a;
     short field8c;
     short field8e;
-    int field90;
+    int dumpType;
     int field94;
     int weapons[3];                    // +0x98, the soldier's three weapon ids
     int fielda4;
@@ -208,9 +227,9 @@ struct MOH_enemy_Struct {              // type 3: soldiers (objcreate_german)
 struct MOH_mechanic_Struct {           // type 2: unique objects, the player starts among them
     MOH_core_Struct core;
     unsigned char health;              // objcreate_createplayer
-    unsigned char field71;
+    unsigned char dumpFlag;           // bsbifunc_dump
     unsigned char unknown72[2];
-    int field74;
+    int dumpType;
 };
 
 struct xyzProperty_Struct {

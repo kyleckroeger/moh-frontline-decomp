@@ -53,14 +53,11 @@ struct BSObject {
 
 #include "game/GamePtr32.h"
 
-struct TriggerCoreView {
-    unsigned char unknown00[68];
-    GAME_PTR32(unsigned int) groups;
-};
+#include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
     unsigned char unknown00[4];
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
     BSObject* object;
 };
 
@@ -169,23 +166,23 @@ static int g_pBSMessageMemoryOffset;
 bool BSMessageIsGroupCategoryMember(TriggerObject_struct* first, TriggerObject_struct* second, unsigned int match) {
     unsigned int bv;
     unsigned int av;
-    unsigned int* a;
-    unsigned int* b;
+    unsigned long* a;
+    unsigned long* b;
     unsigned int category;
-    unsigned int* pa;
-    unsigned int* lastA;
-    unsigned int* lastB;
-    TriggerCoreView* firstCore;
-    TriggerCoreView* secondCore;
-    unsigned int* pb;
+    unsigned long* pa;
+    unsigned long* lastA;
+    unsigned long* lastB;
+    MOH_core_Struct* firstCore;
+    MOH_core_Struct* secondCore;
+    unsigned long* pb;
 
     if (!first || !second)
         return 0;
     category = match >> 16;
     firstCore = first->core;
     secondCore = second->core;
-    if ((a = firstCore->groups) != 0) {
-        if ((b = secondCore->groups) != 0) {
+    if ((a = firstCore->properties) != 0) {
+        if ((b = secondCore->properties) != 0) {
             pa = a + 1;
             lastA = a + a[0];
             pb = b + 1;
@@ -296,10 +293,10 @@ inline bool IsGroupMember(TriggerObject_struct* trigger, unsigned int match) {
     if (!trigger)
         return false;
     unsigned int category = match >> 16;
-    unsigned int* groups = trigger->core->groups;
+    unsigned long* groups = trigger->core->properties;
     if (groups) {
-        unsigned int* group = groups + 1;
-        unsigned int* last = group + groups[0];
+        unsigned long* group = groups + 1;
+        unsigned long* last = group + groups[0];
         for (; group <= last; group++) {
             if ((*group & 0xff) == category)
                 return true;

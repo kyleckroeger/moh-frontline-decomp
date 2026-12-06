@@ -82,28 +82,11 @@ public:
     int m_lookObject;
 };
 
-struct TriggerCoreView {
-    unsigned char unknown00[118];
-    unsigned char unknown76;
-    unsigned char unknown77;
-    unsigned char unknown78;
-    unsigned char unknown79;
-    unsigned char unknown7a;
-    unsigned char unknown7b[3];
-    short unknown7e;
-    short unknown80;
-    unsigned char unknown82[2];
-    short unknown84;
-    unsigned char unknown86[2];
-    short unknown88;
-    short unknown8a;
-    unsigned char unknown8c[12];
-    int unknown98;
-};
+#include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
     unsigned char unknown00[4];
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
 };
 
 struct SharedDataView {
@@ -157,21 +140,21 @@ void BIFunc_HierObjectSetLookObject(int** stack, void* object) {
 
 void BIFunc_SetAIObjectSharedDataPropVars(int** stack, void*) {
     SharedDataView* data = (SharedDataView*)g_pBSObject->user->GetScriptData();
-    TriggerCoreView* core = g_pBSObject->trigger->core;
-    data->unknown34 = core->unknown77;
-    data->unknown38 = core->unknown78;
-    data->unknown48 = core->unknown7e >> 4;
-    data->unknown4c = core->unknown76;
-    int a = core->unknown80 >> 4;
-    int b = core->unknown88 >> 4;
+    MOH_enemy_Struct* core = (MOH_enemy_Struct*)g_pBSObject->trigger->core;
+    data->unknown34 = core->field77;
+    data->unknown38 = core->field78;
+    data->unknown48 = core->field7e >> 4;
+    data->unknown4c = core->field76;
+    int a = core->field80 >> 4;
+    int b = core->field88 >> 4;
     if (a > b)
         data->unknown50 = a;
     else
         data->unknown50 = b;
-    data->unknown54 = core->unknown8a >> 4;
-    data->unknown58 = core->unknown98;
-    data->unknown5c = core->unknown84;
-    data->unknown60 = core->unknown7a;
+    data->unknown54 = core->field8a >> 4;
+    data->unknown58 = core->weapons[0];
+    data->unknown5c = core->field84;
+    data->unknown60 = core->field7a;
     if (data->unknown50 <= 0.001f)
         data->unknown50 = 100.0f;
     if (data->unknown54 <= 0.001f)

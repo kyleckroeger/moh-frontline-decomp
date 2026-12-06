@@ -19,17 +19,14 @@ public:
     void UpdateManualUpdateVars();
 };
 
-struct CWeaponPropertiesView {
-    unsigned char unknown00[74];
-    short hand;
-};
+#include "game/WeaponProperties.h"
 
 class CWeapon {
 public:
     void Update(float, bool);
 
     unsigned char unknown000[640];
-    CWeaponPropertiesView* m_properties;
+    WeaponProperties_struct* m_properties;
 };
 
 class CStaticObject;
