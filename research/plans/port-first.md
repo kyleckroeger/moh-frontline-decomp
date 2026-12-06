@@ -198,6 +198,17 @@ Coordinator decisions on hA5's questions (reversible):
 (o) The `(const float(&)[3])` reference cast on CDBVector (cdbobject_intersect/_trigroups) is accepted under ruling 5;
     the disc header CDBFile.h does not get a CVector3 conversion.
 
+dB3 done 12-06 (e7621bd6..28ce73df: decisions (i)(j); level-contents types 1-5, 7, 9, 10, 12, 19, 20, 21 records, so no
+source unit keeps its own level-contents view; MOH_mechanicGun_Struct; UISScrData.h, AEMSModuleBank.h). Relaunched as
+dB4 for the last item 3 views (.emt AnimFile.h, saemsstr).
+Coordinator decisions on dB3's questions (reversible):
+(p) Renumbering a unit's stripped `@` labels in its config when a local anonymous union goes away (move_header's
+    relabel step) is accepted: they are compiler-generated names, bookkeeping only.
+(q) objcreate_thrown's record kind (MOH_mechanic_Struct, from the BSGO_Destructable health evidence) is accepted as an
+    inference, written up in disc-formats.md.
+(r) A header's `GAME_PTR32(void)` slots stay where they belong; the temporary PC error per includer is accepted until
+    the port adds `Ptr32<void>` (hand-off). No splitting headers only for that.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
