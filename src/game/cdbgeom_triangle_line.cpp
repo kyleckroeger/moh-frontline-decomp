@@ -109,18 +109,8 @@ public:
     CVector3 m_dir;
 };
 
-class CDBTri {
-public:
-    unsigned char unknown00[14];
-    signed char m_flag7 : 1;
-    signed char m_flag6 : 1;
-    signed char m_flag5 : 1;
-    signed char m_flag4 : 1;
-    signed char m_flag3 : 1;
-    signed char m_flag2 : 1;
-    signed char m_flag1 : 1;
-    signed char m_noLine : 1;
-};
+#include "game/CDBFile.h"
+
 class IVolume;
 
 struct SClsnContact {
@@ -350,7 +340,7 @@ int CCDBTriangle::TestCollision(const CVolBox& box, CCollision& collision, const
 }
 
 int CCDBTriangle::TestCollision(const CLine3& line, CCollision& collision, const CDBTri* tri, bool flag) const {
-    if (!collision.m_line && tri->m_noLine)
+    if (!collision.m_line && tri->m_info.m_bytes.m_noLine)
         return 1;
     CVector3 dir;
     CVector3 point;

@@ -148,14 +148,6 @@ namespace dwi {
 
 }
 
-// Inferred: a triangle's pass-through flag (bit 1 of +14, a signed field).
-struct CDBTri {
-    unsigned char unknown00[14];
-    signed char unknown0e_0 : 6;
-    signed char m_passThru : 1;
-    signed char unknown0e_7 : 1;
-};
-
 #include "game/CDBFile.h"
 
 inline CVector3::CVector3(const CDBVector& v) {
@@ -225,7 +217,7 @@ __declspec(weak) int TestCollisionWithTriGroups(const dwi::fast_vec<CDBTriGroup*
             GAME_PTR32(CDBTri)* tris = group->m_tris;
             for (int i = 0; i < -group->m_count; i++, tris++) {
                 CDBTri* tri = *tris;
-                if (g_bDisablePassThru & tri->m_passThru)
+                if (g_bDisablePassThru & tri->m_info.m_bytes.m_passThru)
                     break;
                 CCDBTriangle triangle(*tri);
                 int r = triangle.TestCollision(volume, collision, tri, flag);

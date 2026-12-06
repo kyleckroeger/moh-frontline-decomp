@@ -2,10 +2,9 @@
    byte-swap a loaded motion data file in place (the header's count, a word
    at +4 and the relative flag, then each frame's position and rotation); a
    relative file then turns its per-frame position deltas into running sums.
-   MotionData, CVector3, CQuaternion and CStaticObjectFactory are named by
-   the mangled symbols; the layouts are inferred from offsets (frames of a
-   16-byte position and a quaternion from +16, the count at +8, the relative
-   flag at +12). ChangeEndian is the byte-swap helper as in AnimObjFactory.cpp.
+   MotionData is the shared on-disc struct (game/MotionData.h), CVector3 and
+   CQuaternion the shared headers; the vector's swap is a file-local inline.
+   ChangeEndian is the byte-swap helper as in AnimObjFactory.cpp.
    The relative pass copies each frame's rotation through a local and stores
    it back before the position (the original reloads and stores all four
    rotation words). */
@@ -25,52 +24,16 @@ inline void EndianSwap(float& value, bool) {
     ChangeEndian(*reinterpret_cast<int*>(&value));
 }
 
-/* inferred: a 16-byte vector copied as a double pair */
-union CVector3Data {
-    double pair[2];
-    float v[4];
-};
+#include "game/CVector3.h"
 
-struct CVector3 {
-    CVector3() {}
-    CVector3(const CVector3& o) : d(o.d) {}
-    CVector3& operator=(const CVector3& o) { d = o.d; return *this; }
-    CVector3(float x, float y, float z) {
-        d.v[0] = x;
-        d.v[1] = y;
-        d.v[2] = z;
-    }
-    void EndianSwap() {
-        ::EndianSwap(d.v[0], true);
-        ::EndianSwap(d.v[1], true);
-        ::EndianSwap(d.v[2], true);
-    }
-    CVector3& operator+=(const CVector3& o) {
-        d.v[0] += o.d.v[0];
-        d.v[1] += o.d.v[1];
-        d.v[2] += o.d.v[2];
-        return *this;
-    }
+/* inferred: the vector's byte swap, inline (no CVector3::EndianSwap symbol) */
+inline void EndianSwap(CVector3& v) {
+    EndianSwap(v.x, true);
+    EndianSwap(v.y, true);
+    EndianSwap(v.z, true);
+}
 
-    CVector3Data d;
-} __attribute__((aligned(8)));
-
-#include "game/CQuaternion.h"
-
-
-/* inferred views */
-struct MotionFrameView {
-    CVector3 position;
-    CQuaternion rotation;
-};
-
-struct MotionData {
-    int data00;
-    int data04;
-    int count;
-    int relative;
-    MotionFrameView frames[1];
-};
+#include "game/MotionData.h"
 
 class CStaticObjectFactory {
 public:
@@ -79,19 +42,19 @@ public:
 
 void CStaticObjectFactory::PatchUpMVDFile(MotionData* data) {
     ChangeEndian(data->count);
-    ChangeEndian(data->data04);
-    ChangeEndian(data->relative);
+    ChangeEndian(data->ticks);
+    ChangeEndian(data->transform);
     for (int i = 0; i < data->count; i++) {
-        data->frames[i].position.EndianSwap();
-        data->frames[i].rotation.EndianSwap();
+        EndianSwap(data->keys[i].m_position);
+        data->keys[i].m_rotation.EndianSwap();
     }
-    if (data->relative) {
+    if (data->transform) {
         CVector3 sum(0.0f, 0.0f, 0.0f);
         for (int i = 0; i < data->count; i++) {
-            sum += data->frames[i].position;
-            CQuaternion q(data->frames[i].rotation);
-            data->frames[i].rotation = q;
-            data->frames[i].position = sum;
+            sum += data->keys[i].m_position;
+            CQuaternion q(data->keys[i].m_rotation);
+            data->keys[i].m_rotation = q;
+            data->keys[i].m_position = sum;
         }
     }
 }

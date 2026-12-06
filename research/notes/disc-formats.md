@@ -23,15 +23,15 @@ Ranked by units.
 | AEMS sound banks | sound.cpp, saems*.c, snddrv.c | bank, module headers | 19 / 5 | no | `(int)bank->modules + (int)bank` (21 in snddrv.c) | BE, raw (EA) |
 | weapon parameters | weaponfactory.cpp | weapon property records | 18 / 14 | no | none found | LE, swapped (27 ChangeEndian) |
 | shape files (decal, skybox, particles) | texture_load.cpp, decal, skybox | ShapeFile | 17 / 4 | no | ? | BE, raw |
-| collision database (CDB) | compartment_sharedsize.cpp, cdbobject_init.cpp, cdbobject_offsetptr.cpp | CDB, groups, leaves, branches, tris | 11 / 11 | **game/CDBFile.h (done but CDBTri)** | 12+7 offsetPtr | BE, raw |
+| collision database (CDB) | compartment_sharedsize.cpp, cdbobject_init.cpp, cdbobject_offsetptr.cpp | CDB, groups, leaves, branches, tris | 11 / 11 | **game/CDBFile.h (done)** | 12+7 offsetPtr | BE, raw |
 | fonts (.gfn) | font.cpp (CFont), MakeFont | font header, glyph table | 10 / 0 | no | ? | BE, raw |
 | skeleton | skeleton.cpp CharRelocateSkeleton | CharSkel_t, joints, hierarchy | 9 / 4 | **game/CharSkel.h (done)** | joint, hierarchy, bone pointers | LE, swapped |
 | prop BSP tree | propdat.cpp LoadPropBSPTree | PBSPHeader, nodes, leaves | 8 / 1 | no | node/leaf links | LE, swapped |
 | compartment (CPT) | compartment_sharedsize.cpp, compartment_init.cpp, compartment_offsetptr.cpp | CPTHeader, nodes, chunks, swaps, display lists | 9 / 9 | **game/CPTFile.h (done but texswap views)** | 28+9 offsetPtr | BE, raw |
 | dynamic mesh | AnimObjFactory.cpp, dmesh.cpp | CDMesh | 7 / 6 | no | ? | BE, raw |
-| motion data (.mvd) | staticobjfactory_patchmvd.cpp | MotionData, frames | 6 / 4 | no | none | LE, swapped |
+| motion data (.mvd) | staticobjfactory_patchmvd.cpp | MotionData, frames | 6 / 4 | **game/MotionData.h (done)** | none | LE, swapped |
 | property data (BPD) | propdat.cpp PatchUpAllPropertyData | BPDHeader and ~12 record types | 5 / 1 | no | 23 offsetPtr instantiations | LE, swapped (291 ChangeEndian) |
-| texture pack | texpack.cpp | CTexturePack | 4 / 4 | no | 5 offsetPtr | BE, raw |
+| texture pack | texpack.cpp | CTexturePack | 4 / 4 | **game/CTexturePack.h (done but the CTexture records)** | 5 offsetPtr | BE, raw |
 | object collision data | AnimObjFactory.cpp | CObjLocationCollisionData, boxes | 4 / 3 | no | none | LE, swapped |
 | bullet parameters | bulletfactory.cpp | bullet property records | 3 / 0 | no | none | LE, swapped |
 | animation (.emt) | mainloop.cpp, animemot.cpp | AnimFileFormat_t | 3 / 2 | no | 12 relocations | LE, swapped |
@@ -134,14 +134,16 @@ the loader `m_count`; one name now).
   material record, its `SurfaceTypeEntryView`, is now the unit's `CDBMaterial`): 8 units, all
   VERIFIED. PC-only spellings that keep the bytes: node children cast through `(CDBNode*)` before
   the derived cast, triangle iterators typed `GAME_PTR32(CDBTri) const*`.
-- **CDBTri is not shared yet**: cdbobject_init and cdbgeom_triangle_ctor see three vertex
-  pointers at 0/4/8 (relocated by the loader), cdbobject_leaf/intersect/trigroups and
-  cdbgeom_triangle_line flag bits in the byte at +14, compartment_fastvec_tri an 11-bit
-  texture-swap index in the word at +12 (the views that put a material at +8 were the CPT swap
-  record, fixed, see "Compartment geometry"). The views now agree; the flag bit-fields differ in
-  signedness and naming, so merging them into the header is a separate byte check. Each unit
-  keeps its view (the vertex pointers are `GAME_PTR32` in both units
-  that declare them; the compartment views' `void*` fields are not converted).
+- CDBTri (2026-12-06, dA2): on the header too. Three `GAME_PTR32(CDBVector)` vertex pointers and
+  the info word at +12 as the named union `CDBTriInfo`: `m_word` (`CDBTriTexIndex`: 11 bits, the
+  11-bit texture-swap index, 10 bits; compartment_fastvec_tri reads it as a word) and `m_bytes`
+  (`CDBTriFlags`: two bytes, then in the byte at +14 the index's low six bits, `m_passThru`,
+  `m_noLine`; the walkers read it as a byte). The union keeps both access widths (a single
+  word bit-field would turn the walkers' `lbz` into `lwz`). cdbobject_init, cdbobject_leaf,
+  cdbobject_intersect, cdbobject_trigroups, cdbgeom_triangle_ctor, cdbgeom_triangle_line and
+  compartment_fastvec_tri dropped their views (triangle_line's `m_flag1..7` were unused; its
+  `m_flag1` is `m_passThru`). All 10 CDBFile.h users VERIFIED; PC errors unchanged or fewer.
+  The CDB format is now fully on the header.
 
 ### Compartment geometry (CPT), 2026-12-05 [port dA]
 
@@ -175,6 +177,45 @@ CCPTMatBin records stay per unit (built in place, question 7).
   cache restore sets the countdown and the direction bit). Both units and the loader, reset and
   the other CPT users re-VERIFIED.
 
+### Motion data (.mvd), 2026-12-06 [port dA2]
+
+`include/game/MotionData.h` (includes CVector3.h and CQuaternion.h): `MotionData` (16-byte header:
+an unswapped word, `ticks`, `count`, `transform`, then the keys) and `MotionKey` (a 16-byte
+`CVector3` position and a `CQuaternion`, 32 bytes). No stored offsets; every field is 32 bits, so
+the layout is the PC's too. Byte order documented (little-endian, swapped once by
+PatchUpMVDFile; the word at +0 is never swapped or read).
+
+- Loader staticobjfactory_patchmvd: dropped its own CVector3 view (a `CVector3Data` double-pair
+  union) and moved onto the shared CVector3.h; the vector's swap, which has no symbol, is a
+  file-local `inline void EndianSwap(CVector3&)` (the shared header has no EndianSwap). Its
+  `data04`/`relative`/`frames` are `ticks`/`transform`/`keys`.
+- Users moved: hierobject and static_obj_type (identical views, `keys` was `unsigned char[4]`),
+  staticobjfactory (its `data04/08/0c`, `m_frames` view; the header is included after
+  CVector3.h, a forward declaration stays where the view was). objcreate_swap and
+  staticobjfactory_helmet only name the type. All four VERIFIED; PC errors 0 before and after.
+- Name: the key's real name is `CStaticObject::MotionFrame` (the CStaticObject constructor's
+  mangled parameter; declared, not defined, in game/CStaticObject.h). The header calls it
+  `MotionKey` because MotionData.h cannot see CStaticObject; staticobjfactory still casts
+  `keys` to `CStaticObject::MotionFrame*`. Defining the nested struct as this layout (or a
+  typedef the other way) is for whoever next touches CStaticObject.h.
+
+### Texture pack (CTexturePack), 2026-12-06 [port dA2]
+
+`include/game/CTexturePack.h`: the 16-byte pack header (a word, `count`, the name table
+`GAME_PTR32(CTexturePackName)` where `CTexturePackName` is `char[16]`, so the GameCube type stays
+`char (*)[16]`, and the texture table `GAME_PTR32(GAME_PTR32(CTexture))`), with the constructor
+and FindTexture. Byte order documented (big-endian, never swapped).
+
+- Loader texpack.cpp: on the header; the base is `GAME_ADDR32(this)` (was
+  `reinterpret_cast<int>(this)`). PC errors 4 -> 0 (`CTexture::m_shape` is still a `void*` in
+  CTexture.h and relocated through `offsetPtr<void>`: question 7/8, not touched).
+- Users moved: AnimObjFactory (declared `void* FindTexture`), dmesh (`int FindTexture`; its
+  CPartBin's `m_texture` word holds a name index from the file and then the texture, now
+  written `GAME_ADDR32(pack->FindTexture(name))`), player_weapon_object_head (methods only).
+  All four VERIFIED; PC errors unchanged for the users.
+- Left: the CTexture records (question 7) and the dynamic mesh's CPartBin texture slot (that
+  format is not converted yet).
+
 ## What blocks the other formats (found while measuring)
 
 - Script built-ins (BIF file, bsbifunc_schedules.cpp): each 16-byte `BIFEntry` starts with a slot
@@ -185,13 +226,10 @@ CCPTMatBin records stay per unit (built in place, question 7).
   128-byte box record embeds a `CVolBox` image, vtable slot included (`unknown00[4]` at +0), and
   `CVolBox::EndianSwap` runs on it in place. On the PC a class with a vtable has another layout,
   so the record can't be the runtime class (question 7).
-- Texture packs (texpack.cpp): the in-file `CTexture` records are the runtime class `CTexture`
-  (`Set` fills them in), and `shape` is relocated through the shared `offsetPtr<void>` copy
+- Texture packs (texpack.cpp; the pack header is converted): the in-file `CTexture` records are
+  the runtime class `CTexture` (`Set` fills them in), and `shape` is relocated through the shared `offsetPtr<void>` copy
   (propdat.cpp). `GAME_PTR32(void)` doesn't compile on the PC (`Ptr32<void>::operator*` forms
   `void&`), and typing it `ShapeFile` would instantiate another weak `offsetPtr` on the GameCube.
-- Motion data (.mvd): no stored pointers; the four views differ only in the frame array's type,
-  but the frames are `CVector3` + `CQuaternion`, so a shared header needs units already on
-  CVector3.h (shared-headers item 1).
 - Compartment / CDB / static mesh: the largest pointer sets (offsetPtr 28 + 12 + 17), big-endian
   raw; they wait on question 1 for the byte order, but their `GAME_PTR32` fields don't.
 

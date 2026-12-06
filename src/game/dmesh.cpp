@@ -122,10 +122,7 @@ public:
     void Render(CRenderBin&, void*);
 };
 
-class CTexturePack {
-public:
-    int FindTexture(char*);
-};
+#include "game/CTexturePack.h"
 
 /* the joint record a skeleton joint's relocated offset points to */
 struct CharJointView {
@@ -279,7 +276,7 @@ void CDMesh::BindTextures(CTexturePack* pack, char*) {
         if (g_bInMultiplayerMode && stricmp(name, "gi_256") == 0)
             other = true;
         if (!body && !head && !other) {
-            m_parts[i].m_texture = pack ? pack->FindTexture(name) : 0;
+            m_parts[i].m_texture = pack ? GAME_ADDR32(pack->FindTexture(name)) : 0;
             m_parts[i].m_flags &= ~0x200;
         } else {
             m_parts[i].m_flags |= 0x200;

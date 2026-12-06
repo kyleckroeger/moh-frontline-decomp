@@ -12,8 +12,9 @@
 //
 // Layout: the header (CDB) is 116 bytes; a triangle group is 20 bytes plus 4 per triangle and a
 // leaf 68 plus 4 per group (CCDBObject::Init steps through them by those sizes); a branch is
-// 28 bytes. The triangle record (CDBTri: three vertex pointers, then flag bytes) stays declared
-// in the files that use it: their views disagree (disc-formats.md, "Collision database").
+// 28 bytes. A triangle (CDBTri) is three vertex pointers and an info word: an 11-bit texture-swap
+// index in its middle bits, read as a word (compartment_fastvec_tri), and two flags in its third
+// byte, read as a byte (the walkers); the union keeps both access widths.
 //
 // Names from the symbols: CDB, CDBNode, CDBTri, CDBTriGroup, CDBLeafNode, CDBBranchNode,
 // CDBVector, CDBMaterial (the offsetPtr instantiations in cdbobject_offsetptr.cpp). Field names
@@ -23,11 +24,38 @@
 
 #include "game/GamePtr32.h"
 
-struct CDBTri;
 class CDBMaterial;
 
 struct CDBVector {
     float x, y, z;
+};
+
+// The triangle's info word (+12), as a word: bits 31..21, the texture-swap index (bits 20..10,
+// negative = none), bits 9..0.
+struct CDBTriTexIndex {
+    int m_other : 11;
+    int m_index : 11;
+    int m_rest : 10;
+};
+
+// The same word's third byte (+14): the index's low six bits, then the pass-through flag
+// (cleared triangles are skipped while g_bDisablePassThru is set) and the no-line flag (line
+// tests skip the triangle).
+struct CDBTriFlags {
+    unsigned char unknown0c[2];
+    signed char m_indexLow : 6;
+    signed char m_passThru : 1;
+    signed char m_noLine : 1;
+};
+
+union CDBTriInfo {
+    CDBTriTexIndex m_word;
+    CDBTriFlags m_bytes;
+};
+
+struct CDBTri {
+    GAME_PTR32(CDBVector) m_verts[3];
+    CDBTriInfo m_info;  // +12
 };
 
 struct CDBNode {

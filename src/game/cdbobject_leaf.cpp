@@ -175,14 +175,6 @@ namespace dwi {
 
 }
 
-// Inferred: a triangle's pass-through flag (bit 1 of +14, a signed field).
-struct CDBTri {
-    unsigned char unknown00[14];
-    signed char unknown0e_0 : 6;
-    signed char m_passThru : 1;
-    signed char unknown0e_7 : 1;
-};
-
 #include "game/CDBFile.h"
 
 inline CVector3::CVector3(const CDBVector& v) {

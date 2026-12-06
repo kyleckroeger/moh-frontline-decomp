@@ -23,10 +23,6 @@ public:
 
 #include "game/CDBFile.h"
 
-struct CDBTri {
-    GAME_PTR32(CDBVector) m_verts[3];
-};
-
 class CCDBTriangle {
 public:
     CCDBTriangle(const CDBTri&);

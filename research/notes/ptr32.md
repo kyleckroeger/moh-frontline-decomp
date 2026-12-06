@@ -53,6 +53,10 @@ fields there, then convert its loader and its users.
   display-list build, staticmesh_draw, Soldier_object_attach, Soldier_object_bounds (CMSHMatBin
   records not converted: runtime class built over the file).
 - collision database (2026-12-05, port dA): include/game/CDBFile.h, CCDBObject::Init and seven units
-  that walk or read it; CDBTri stays per unit (conflicting views, disc-formats.md).
+  that walk or read it; CDBTri joined 2026-12-06 (dA2, six more units).
 - compartment geometry (2026-12-05, port dA): include/game/CPTFile.h, CCompartment::Init and six
-  units that read it (CCPTMatBin records and the texture-swap views not converted).
+  units that read it (CCPTMatBin records not converted); texture-swap views moved 2026-12-06 (dA2).
+- motion data (2026-12-06, port dA2): include/game/MotionData.h (no offsets; byte order documented),
+  PatchUpMVDFile and three readers.
+- texture pack (2026-12-06, port dA2): include/game/CTexturePack.h (name and texture tables
+  GAME_PTR32), texpack.cpp and three users (CTexture records not converted: runtime class).

@@ -121,11 +121,7 @@ public:
     unsigned char unknown000[0x124];
 };
 
-class CTexturePack {
-public:
-    CTexturePack();
-    void* FindTexture(char*);
-};
+#include "game/CTexturePack.h"
 
 #include "game/CStaticMesh.h"
 

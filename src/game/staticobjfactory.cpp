@@ -47,16 +47,7 @@ class CDrawContext;
 
 class CStaticObject;
 
-struct MotionFrameView;
-
-/* inferred: motion data with its frames inline from +16 */
-struct MotionData {
-    int data00;
-    int data04;
-    int data08;
-    int data0c;
-    unsigned char m_frames[16];
-};
+struct MotionData;  // game/MotionData.h, after CVector3.h
 
 /* inferred views */
 struct HELMETVIEW {
@@ -173,6 +164,7 @@ enum EClsnId {};
 enum EBSEventEnum {};
 
 #include "game/CVector3.h"
+#include "game/MotionData.h"
 
 class CThrownObject;
 class CStaticObject;
@@ -789,7 +781,7 @@ CStaticObject* CStaticObjectFactory::AllocateStaticObject(int id, int variant) {
             CTankObject* mem = (CTankObject*)slot;
             DebugMsg("Allocating static object CRC: %x, obj num %d, returned %x <<<a AIObj %x,%x>>>\n", id, variant, slot, id, slot);
             if (t->m_motionData)
-                object = (CStaticObject*)new (mem) CTankObject(t->GetMesh(), t->NumFrames(), t->TicksPerFrame(), t->m_motionData->data08, t->m_motionData->data04, t->m_motionData->data0c, (CStaticObject::MotionFrame*)t->m_motionData->m_frames);
+                object = (CStaticObject*)new (mem) CTankObject(t->GetMesh(), t->NumFrames(), t->TicksPerFrame(), t->m_motionData->count, t->m_motionData->ticks, t->m_motionData->transform, (CStaticObject::MotionFrame*)t->m_motionData->keys);
             else
                 object = (CStaticObject*)new (mem) CTankObject(t->GetMesh(), t->NumFrames(), t->TicksPerFrame(), 0, 0, 0, 0);
         } else {
@@ -801,7 +793,7 @@ CStaticObject* CStaticObjectFactory::AllocateStaticObject(int id, int variant) {
             g_pHierObjectFreeList = slot->m_next;
             DebugMsg("Allocating static object CRC: %x, obj num %d, returned %x <<<a Hier %x,%x>>>\n", id, variant, slot, id, slot);
             if (t->m_motionData)
-                object = (CStaticObject*)new (slot) CHierObject(t->GetMesh(), t->NumFrames(), t->TicksPerFrame(), t->m_motionData->data08, t->m_motionData->data04, t->m_motionData->data0c, (CStaticObject::MotionFrame*)t->m_motionData->m_frames);
+                object = (CStaticObject*)new (slot) CHierObject(t->GetMesh(), t->NumFrames(), t->TicksPerFrame(), t->m_motionData->count, t->m_motionData->ticks, t->m_motionData->transform, (CStaticObject::MotionFrame*)t->m_motionData->keys);
             else
                 object = (CStaticObject*)new (slot) CHierObject(t->GetMesh(), t->NumFrames(), t->TicksPerFrame(), 0, 0, 0, 0);
         }
@@ -814,7 +806,7 @@ CStaticObject* CStaticObjectFactory::AllocateStaticObject(int id, int variant) {
         g_pAttachableObjectFreeList = slot->m_next;
         DebugMsg("Allocating static object CRC: %x, obj num %d, returned %x <<<a Attach %x,%x>>>\n", id, variant, slot, id, slot);
         if (t->m_motionData)
-            object = (CStaticObject*)new (slot) CAttachableObject(t->GetMesh(), t->NumFrames(), t->TicksPerFrame(), t->m_motionData->data08, t->m_motionData->data04, t->m_motionData->data0c, (CStaticObject::MotionFrame*)t->m_motionData->m_frames);
+            object = (CStaticObject*)new (slot) CAttachableObject(t->GetMesh(), t->NumFrames(), t->TicksPerFrame(), t->m_motionData->count, t->m_motionData->ticks, t->m_motionData->transform, (CStaticObject::MotionFrame*)t->m_motionData->keys);
         else
             object = (CStaticObject*)new (slot) CAttachableObject(t->GetMesh(), t->NumFrames(), t->TicksPerFrame(), 0, 0, 0, 0);
     } else if (t->m_flags & 4) {
@@ -852,7 +844,7 @@ CStaticObject* CStaticObjectFactory::AllocateStaticObject(int id, int variant) {
         }
         DebugMsg("Allocating static object CRC: %x, obj num %d, returned %x <<<a Normal %x,%x>>>\n", id, variant, slot, id, slot);
         if (t->m_motionData)
-            object = (CStaticObject*)new (slot) CStaticObject(t->GetMesh(), t->NumFrames(), t->TicksPerFrame(), t->m_motionData->data08, t->m_motionData->data04, t->m_motionData->data0c, (CStaticObject::MotionFrame*)t->m_motionData->m_frames);
+            object = (CStaticObject*)new (slot) CStaticObject(t->GetMesh(), t->NumFrames(), t->TicksPerFrame(), t->m_motionData->count, t->m_motionData->ticks, t->m_motionData->transform, (CStaticObject::MotionFrame*)t->m_motionData->keys);
         else
             object = (CStaticObject*)new (slot) CStaticObject(t->GetMesh(), t->NumFrames(), t->TicksPerFrame(), 0, 0, 0, 0);
     }

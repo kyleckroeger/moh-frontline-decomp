@@ -55,22 +55,8 @@ public:
     unsigned char m_sphere[1];
 };
 
-/* Inferred: the triangle's swap flags (high bits first: two unused bits,
-   the ping-pong direction, the swap kind and the frame count). */
 #include "game/CPTFile.h"
-
-/* Inferred: the triangle's texture-swap index (an 11-bit signed field in the
-   word at +12). */
-struct CDBTriTexIndex {
-    int m_other : 11;
-    int m_index : 11;
-    int m_rest : 10;
-};
-
-struct CDBTri {
-    unsigned char unknown00[12];
-    CDBTriTexIndex m_texIndex;
-};
+#include "game/CDBFile.h"
 
 /* Inferred: the cache entry's current frame in its top three bits. */
 struct STextureSwapBits {
@@ -166,8 +152,8 @@ void CCompartment::HandleExplosion(const CExplosion& explosion) {
         int storage2[512];
         dwi::fast_vec<int> indices(storage2, 512, 1);
         for (int i = 0; i < tris.m_size; i++) {
-            if (tris.m_data[i]->m_texIndex.m_index >= 0) {
-                int index = tris.m_data[i]->m_texIndex.m_index;
+            if (tris.m_data[i]->m_info.m_word.m_index >= 0) {
+                int index = tris.m_data[i]->m_info.m_word.m_index;
                 if (Find(indices.begin(), indices.end(), index) == indices.end())
                     indices.push_back(index);
             }

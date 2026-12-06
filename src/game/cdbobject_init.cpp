@@ -17,10 +17,6 @@ class CDBMaterial;
 
 #include "game/CDBFile.h"
 
-struct CDBTri {
-    GAME_PTR32(CDBVector) m_verts[3];
-};
-
 template <class T> void offsetPtr(T*& pointer, int base);
 
 #include "game/CVector3.h"

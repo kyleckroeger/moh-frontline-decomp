@@ -5,16 +5,7 @@ class ShapeFile;
 #include "game/CTexture.h"
 
 
-class CTexturePack {
-public:
-    CTexture* FindTexture(char*);
-    CTexturePack();
-
-    unsigned char unknown00[4];
-    unsigned int count;
-    char (*names)[16];
-    CTexture** textures;
-};
+#include "game/CTexturePack.h"
 
 extern "C" {
 void* bsearch(const void*, const void*, unsigned long, unsigned long, int (*)(const void*, const void*));
@@ -44,12 +35,12 @@ CTexture* CTexturePack::FindTexture(char* name) {
 }
 
 CTexturePack::CTexturePack() {
-    offsetPtr(names, reinterpret_cast<int>(this));
-    offsetPtr(textures, reinterpret_cast<int>(this));
+    offsetPtr(names, GAME_ADDR32(this));
+    offsetPtr(textures, GAME_ADDR32(this));
     for (unsigned int i = 0; i < count; i++) {
-        offsetPtr(textures[i], reinterpret_cast<int>(this));
+        offsetPtr(textures[i], GAME_ADDR32(this));
         if (textures[i]->m_shape)
-            offsetPtr(textures[i]->m_shape, reinterpret_cast<int>(this));
+            offsetPtr(textures[i]->m_shape, GAME_ADDR32(this));
         textures[i]->Set(static_cast<ShapeFile*>(textures[i]->m_shape), false);
     }
 }

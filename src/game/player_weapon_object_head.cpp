@@ -220,10 +220,7 @@ struct LevelResourceView {
     GAME_PTR32(const char) name;
 };
 
-class CTexturePack {
-public:
-    CTexture* FindTexture(char*);
-};
+#include "game/CTexturePack.h"
 
 class CWeaponFlagsView {
 public:

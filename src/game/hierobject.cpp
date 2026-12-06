@@ -197,20 +197,7 @@ public:
     int ticksPerFrame() const;
 };
 
-/* the motion record (key ticks, key count, transform flag, keys) */
-struct MotionData {
-    unsigned char unknown00[4];
-    int ticks;
-    int count;
-    int transform;
-    unsigned char keys[4];
-};
-
-/* a motion key (32 bytes): position and rotation */
-struct MotionKey {
-    CVector3 m_position;
-    CQuaternion m_rotation;
-};
+#include "game/MotionData.h"
 
 /* a node of the scene's extent lists, its value at +8 */
 struct ExtentNodeView {
