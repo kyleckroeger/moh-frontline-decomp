@@ -32,7 +32,7 @@ Ranked by units.
 | motion data (.mvd) | staticobjfactory_patchmvd.cpp | MotionData, frames | 6 / 4 | **game/MotionData.h (done)** | none | LE, swapped |
 | property data (BPD) | propdat.cpp PatchUpAllPropertyData | BPDHeader and ~12 record types | ~41 units view a record | **game/BPDFile.h (propdat; the other units' views in progress, dB)**; every pointer field in a view of the core GAME_PTR32 | 23 offsetPtr instantiations | LE, swapped (291 ChangeEndian) |
 | texture pack | texpack.cpp | CTexturePack | 4 / 4 | **game/CTexturePack.h (done but the CTexture records)** | 5 offsetPtr | BE, raw |
-| object collision data | AnimObjFactory.cpp | CObjLocationCollisionData, boxes | 4 / 3 | no | none | LE, swapped |
+| object collision data | AnimObjFactory.cpp | CObjLocationCollisionData, boxes | 4 / 3 | **game/ObjLocationCollision.h (done; CVolBox image as the plain CVolBoxRecord, ruling 8)** | none | LE, swapped |
 | bullet parameters | bulletfactory.cpp | bullet property records | 3 / 0 | no | none | LE, swapped |
 | animation (.emt) | mainloop.cpp, animemot.cpp | AnimFileFormat_t | 3 / 2 | no; **GAME_PTR32 in place (done)** | 12 relocations | LE, swapped |
 | BIG archives | locatbig.cpp | BIG header, entries | 3 / 0 | no | none (offsets used as numbers) | BE, read by helper |
@@ -487,6 +487,28 @@ swapped" row above (question 2 still asks whether the PC reads the GameCube file
   `void&`), and typing it `ShapeFile` would instantiate another weak `offsetPtr` on the GameCube.
 - Compartment / CDB / static mesh: the largest pointer sets (offsetPtr 28 + 12 + 17), big-endian
   raw; they wait on question 1 for the byte order, but their `GAME_PTR32` fields don't.
+
+### Rulings on Q6-Q8 (maintainer, 2026-12-06; research/plans/port-first.md ruling 8)
+
+- Q6 BIF code pointer: the decomp declares the slot as a plain 32-bit field (`unsigned int`,
+  commented as a run-time code pointer) behind one accessor; the PC resolves it through a side
+  table indexed by entry.
+- Q7 class images in records: convert at load. The decomp declares a separate plain record struct
+  for the on-disc image (vtable slot as a 32-bit field) next to the runtime class; the PC builds
+  native objects from it.
+- Q8 `GAME_PTR32(void)`: stays; the port gives `Ptr32<void>` a specialisation without operator*.
+- The `#ifndef GAME_LITTLE_ENDIAN` guard on byte-shuffling ChangeEndian bodies stays everywhere.
+
+### Object collision data, 2026-12-06 [port dB] (ruling 8, Q7)
+
+include/game/ObjLocationCollision.h: CObjLocationCollisionData (24 boxes, count at +0xc00) and
+CObjLocationCollisionBox (0x80: the CVolBox image, the location name at +0x50, the bone at +0x70);
+the image is the plain `CVolBoxRecord` (vtable slot `unsigned int`, half extents, basis and
+centre as float[4] CVector3 images). AnimObjFactory swaps it through its CVolBox view
+(`reinterpret_cast<CVolBox&>(box.box).EndianSwap()`, the game's CVolBox::EndianSwap on the image);
+animated_volume still passes the image to CVolBox::TransformedCopy as an `IVolume` (the PC
+conversion at load replaces that); location_collision reads the names. AnimObjFactory,
+animated_volume, location_collision VERIFIED (anim_obj only forward-declares the record).
 
 ## Questions for the maintainer / port (not decided here)
 

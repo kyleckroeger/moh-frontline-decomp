@@ -98,20 +98,9 @@ public:
     float m_height;
     CVector3 m_rows[3];
     CVector3 m_center;
-    unsigned char unknown50[32];
 };
 
-struct CObjLocationCollisionBox {
-    CVolBox box;
-    int field70;
-    unsigned char unknown74[12];
-};
-
-struct CObjLocationCollisionData {
-    CObjLocationCollisionBox boxes[24];
-    int count;
-    int field0c04;
-};
+#include "game/ObjLocationCollision.h"
 
 void EndianSwap(CObjLocationCollisionData&);
 void EndianSwap(CObjLocationCollisionBox&);
@@ -702,8 +691,8 @@ __declspec(weak) void EndianSwap(CObjLocationCollisionData& data) {
 }
 
 __declspec(weak) void EndianSwap(CObjLocationCollisionBox& box) {
-    box.box.EndianSwap();
-    ChangeEndian(box.field70);
+    reinterpret_cast<CVolBox&>(box.box).EndianSwap();
+    ChangeEndian(box.bone);
 }
 
 __declspec(weak) void CVolBox::EndianSwap() {

@@ -18,16 +18,7 @@
 extern "C" char* strncpy(char*, const char*, unsigned long);
 extern "C" int stricmp(const char*, const char*);
 
-struct CObjLocationCollisionBox {
-    unsigned char unknown00[80];
-    char m_name[48];
-};
-
-struct CObjLocationCollisionData {
-    CObjLocationCollisionBox boxes[24];
-    int count;
-    int field0c04;
-};
+#include "game/ObjLocationCollision.h"
 
 struct ClsnMapEntry {
     ClsnMapEntry(const char* name, int location, int value, bool flag) : m_location(location), m_value(value), m_flag(flag) {
@@ -96,7 +87,7 @@ CObjLocationCollisionMap::CObjLocationCollisionMap(const CObjLocationCollisionDa
     m_count = data.count;
     for (int i = 0; i < m_count; i++) {
         char name[48];
-        strncpy(name, data.boxes[i].m_name, 31);
+        strncpy(name, data.boxes[i].name, 31);
         ClsnMapEntry* entry = FindClsnMapEntry(name);
         m_info[i].m_location = entry->m_location;
         m_info[i].m_value = entry->m_value;

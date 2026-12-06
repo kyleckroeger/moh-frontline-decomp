@@ -159,18 +159,7 @@ public:
     unsigned char unknown04[76];
 } __attribute__((aligned(8))); /* it holds 8-aligned vectors */
 
-// Inferred: one location-collision entry (a box descriptor of 128 bytes
-// with its bone index at +112) and the entry count at +3072.
-struct CObjLocationCollisionEntry {
-    unsigned char unknown00[112];
-    int m_bone;
-    unsigned char unknown74[12];
-};
-
-struct CObjLocationCollisionData {
-    CObjLocationCollisionEntry m_entries[24];
-    int m_count;
-};
+#include "game/ObjLocationCollision.h"
 
 struct CObjLocationCollisionMapEntry {
     int m_value;
@@ -225,10 +214,10 @@ public:
     virtual int TestCollision(const CCSGVolume&, CCollision&, bool) const;
     void Set(CObjLocationCollisionData*, CObjLocationCollisionMap*);
     void UpdateBox(int i, CMatrix* bones, const CMatrix& tm) {
-        CMatrix bone(bones[m_data->m_entries[i].m_bone]);
+        CMatrix bone(bones[m_data->boxes[i].bone]);
         bone.TibToMOHFL();
         CVolBox box;
-        box.TransformedCopy((const IVolume&)m_data->m_entries[i], bone);
+        box.TransformedCopy((const IVolume&)m_data->boxes[i].box, bone);
         m_boxes[i].TransformedCopy(box, tm);
     }
     void UpdateBoxes() {
@@ -237,7 +226,7 @@ public:
             m_object->GetTM(tm);
             CMatrix* bones = m_object->m_bones;
             if (m_data) {
-                for (int i = 0; i < m_data->m_count; i++)
+                for (int i = 0; i < m_data->count; i++)
                     UpdateBox(i, bones, tm);
             }
             m_valid = true;
@@ -282,7 +271,7 @@ int CAnimatedVolume::TestCollision(const CLine3& line, CCollision& collision, bo
     float times[24];
     count = 0;
     ((CAnimatedVolume*)volume)->UpdateBoxes();
-    for (int i = 0; i < volume->m_data->m_count; i++) {
+    for (int i = 0; i < volume->m_data->count; i++) {
         collisions[i] = collision;
         if (volume->m_boxes[i].TestCollision(line, collisions[i], true) != 1) {
             indices[count] = i;
