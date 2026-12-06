@@ -14,6 +14,7 @@ Then link it into a test image:
 Script lines (times are pad updates, counted from boot; `#` starts a comment):
 
   trace N                  print the state trace every N updates (default 30)
+  pads N                   N controllers connected (default 1); 2-4 idle (multiplayer)
   at N                     move the cursor to update N
   wait N                   move the cursor forward N updates
   press A+START [N]        hold buttons for N updates (default 6), then release for 6
@@ -69,6 +70,9 @@ def parse(text):
         try:
             if op == "trace":
                 trace = int(rest[0])
+            elif op == "pads":
+                if not 1 <= int(rest[0]) <= 4:
+                    raise ValueError("pads must be 1..4")
             elif op == "at":
                 cursor = int(rest[0])
             elif op == "wait":
@@ -101,11 +105,22 @@ def parse(text):
     return [merged[k] for k in sorted(merged)], trace
 
 
-def probe_source(steps, trace, real_pad=False):
+def pads_of(text):
+    """The script's `pads N` (connected controllers), 1 if it has none."""
+    pads = 1
+    for line in text.splitlines():
+        words = line.split("#")[0].split()
+        if words[:1] and words[0].lower() == "pads":
+            pads = int(words[1])
+    return pads
+
+
+def probe_source(steps, trace, real_pad=False, pads=1):
     rows = "\n".join("    {%d, 0x%x, %d, %d, %d, %d, %d, %d}," % s for s in steps)
     block = (f"// SCRIPT BEGIN\nstatic const Step s_script[] = {{\n{rows}\n}};\n"
              f"static const unsigned int TRACE_EVERY = {trace};\n"
-             f"static const int REAL_PAD = {int(real_pad)};\n// SCRIPT END")
+             f"static const int REAL_PAD = {int(real_pad)};\n"
+             f"static const int PADS = {pads};\n// SCRIPT END")
     return re.sub(r"// SCRIPT BEGIN.*?// SCRIPT END", lambda m: block, TEMPLATE.read_text(), flags=re.S)
 
 
@@ -173,9 +188,11 @@ def main():
         out, source = args[1], probe_source([(0, 0, 0, 0, 0, 0, 0, 0)], 30, real_pad=True)
         steps = None
     elif len(args) == 2:
-        steps, trace = parse(Path(args[0]).read_text())
+        text = Path(args[0]).read_text()
+        steps, trace = parse(text)
+        pads = pads_of(text)
         out = args[1]
-        source = dtm(steps) if out.endswith(".dtm") else probe_source(steps, trace)
+        source = dtm(steps) if out.endswith(".dtm") else probe_source(steps, trace, pads=pads)
     else:
         sys.exit(__doc__)
     Path(out).parent.mkdir(parents=True, exist_ok=True)

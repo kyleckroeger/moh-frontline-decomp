@@ -648,6 +648,27 @@ card folder before each run, because a save left by one run changes the next.
   - New level routes (as `route_4_2.txt`: the shell presses, a level probe, `level_play.txt`;
     240 s runs): `route_1_4` identical to its control including every frame hash, 2,542 lines
     to update 38,190.
+- **Route coverage, run 2 (rA2, 2026-12-06).** `input_script.py` gained `pads N`
+  (`research/probes/input_probe.cpp` `PADS`; default 1, unchanged probes).
+  - Re-proof (rA's images, built with the current draft files; rA2 marked them): `m1_opening`
+    (to update 23,010: `aim_cb`, `UpdateBoundingBox`, `CCompartment::DrawNode`), `route_menu`
+    (70,530: `SNDVOICEI_alloc`), `route_1_2` (65,790: the `CPathNodeList` constructor),
+    `route_5_4` (34,200, both runs to the end: `CreateDumpObject`), `route_reset_shell` (21,090:
+    `ResetShell`); all identical to their controls (`--no-hash --ignore-frames 1530,5850`) to the
+    end of the shorter run, each draft marked under the route that first proved it.
+    `CStaticMesh::DrawNode` (also run by `m1_opening`) is exact source since 84513bf4.
+  - More level routes, each identical to its control including every frame hash to the end of
+    the shorter run: `route_2_2` (to update 40,050), `route_2_3` (44,970), `route_3_2` (22,320),
+    `route_3_3` (28,140), `route_4_3` (59,760), `route_6_2` (38,550, both runs to the end, player
+    hash included), `route_5_2` (77,490) and `route_5_3` (49,140). In 5_2 and 5_3 one
+    player-object hash differs (updates 35,160 and 20,220) and the next one agrees again, the
+    stale-stack effect above, so those two are `--no-hash` proofs.
+  - Multiplayer: `route_7_1` with `research/probes/levels/level_7_1.cpp` (fills the shell's
+    multiplayer set-up: two players on controllers 0 and 1, shell defaults otherwise) and the
+    new `pads N` line of `input_script.py` (controllers 2..N connected and idle; without it the
+    game pauses at once for the unplugged controller 2). A real split-screen deathmatch,
+    identical to its control including the player hash and every frame to update 22,710. First
+    proof of `InitMultiplayer` and `UserInterface::DrawFragCount` (marked `route_7_1`).
 
 ### Capturing a draft's graphics commands
 

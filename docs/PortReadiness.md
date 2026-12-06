@@ -101,6 +101,8 @@ without saving them. Fixed, and proven by comparing its graphics commands per ca
 (`research/probes/gx_capture_probe.cpp`); frame hashes also depend on CPU timing.
 Routes for the menu and for levels 1_2, 2_1, 3_1, 4_1, 5_1 and 6_1 (dol2) found one crash,
 `__sinit_compartment_cpp` (fixed), and prove 29 more drafts: 79 of the 100 are proven.
+Routes 1_4, 2_2, 2_3, 3_2, 3_3, 4_3, 5_2, 5_3, 6_2 and multiplayer 7_1 (rA/rA2, 12-05/06) play
+identically to their controls; every single-player level now has a route (`docs/Dolphin.md`).
 
 Exit: every non-multiplayer draft is proven, or bisected and fixed. Multiplayer drafts
 are recorded as unproven.

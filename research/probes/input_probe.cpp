@@ -53,6 +53,7 @@ static const Step s_script[] = {
 };
 static const unsigned int TRACE_EVERY = 30;
 static const int REAL_PAD = 0;
+static const int PADS = 1;
 // SCRIPT END
 
 static unsigned int s_update;
@@ -110,8 +111,20 @@ static void ScriptPad(void) {
     pad.analogA = (s.button & 0x100) ? 0xff : 0;
     pad.analogB = (s.button & 0x200) ? 0xff : 0;
     pad.err = 0;
-    for (int i = 1; i < 4; i++)
-        gPadStatus[i].err = -1;
+    // Controllers 2..PADS are connected and idle (a multiplayer game pauses when a
+    // player's controller is missing); the rest are unplugged.
+    for (int i = 1; i < 4; i++) {
+        if (i < PADS) {
+            PADStatus& idle = gPadStatus[i];
+            idle.button = 0;
+            idle.stickX = idle.stickY = idle.substickX = idle.substickY = 0;
+            idle.triggerLeft = idle.triggerRight = 0;
+            idle.analogA = idle.analogB = 0;
+            idle.err = 0;
+        } else {
+            gPadStatus[i].err = -1;
+        }
+    }
 }
 
 void iPAD_update(void) {
