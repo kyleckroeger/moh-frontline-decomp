@@ -143,6 +143,14 @@ to matching: agent mA, run dir scratch/loop10/ (rules: research/plans/tierBC-age
 28 PATHI_seeknextnode (ruling 1), 27 UpdateBoundingBox (47, ruling 3); then the unmatched functions that block the
 compartment, dmesh and anim_callback whole-file merges.
 
+hA4 done 12-06 (b9fd22e1..9094f23c: 46 moves in 37 units; CVector3 own views 68 -> 48; ISceneNode data04/08 ->
+m_scenePrev/m_sceneNext; CStaticObject +0x24 -> m_link). Relaunched as hA5.
+(f) Coordinator decision (reversible) on hA4's question: a view that converts a foreign 3-float record into a CVector3
+    through a view-only constructor or mistyped member may write `CVector3(p.x, p.y, p.z)` at the call site with the
+    header's existing constructor, when the bytes stay identical. This is preferred to adding a new converting
+    constructor to the header. Covers objcreate_createplayer (patch ready), bsbifunc_dump, bsbifunc_mpprompt,
+    cdbgeom_volbox_ctor, cdbobject_intersect/_leaf/_trigroups.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
