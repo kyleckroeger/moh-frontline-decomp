@@ -46,6 +46,13 @@ Questions queued for the maintainer (run 2):
    input tables)? Without them that data stays unowned.
 7. (uA) Owners the evidence doesn't settle (vgPadStatus pad vs ipad, sndfb/sndfxnummodules/filehead, vbltmrsub,
    gFileSysOpts): pick one with the reasoning written down, or leave them for the port?
+8. (dA2, item 3) research/notes/disc-formats.md "Questions for the maintainer / port" Q6-Q8 block the rest of
+   item 3: BIF's code pointer (Q6), runtime class images/vtables inside file records (Q7: object collision,
+   CTexture/CPartBin/CCPTMatBin/CMSHMatBin), `Ptr32<void>` (Q8). Also: keep the `#ifndef GAME_LITTLE_ENDIAN` guard
+   on byte-shuffling ChangeEndian bodies everywhere (applied in 17 files, 13b531cf)?
+
+Run 2 progress: dA2 done 12-06 ~15:36 (4c319ef6..13b531cf, 5 commits); slot -> hB (item 1, CWeapon then
+CSoldierObject).
 
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
