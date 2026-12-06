@@ -1,54 +1,47 @@
 unit	source	status	detail
 AIFilter_collisiondist	scratch/try/AIFilter_collisiondist/src/AIFilter_collisiondist.cpp	lost	Linked source sections differ from manifest
-AIFilter_linechecks	scratch/try/AIFilter_linechecks/src/AIFilter_linechecks.cpp	lost	Stripped object is not one compiler object: @54
+AIFilter_linechecks	scratch/try/AIFilter_linechecks/src/AIFilter_linechecks.cpp	lost	Stripped object is not one compiler object: @56
 AISplinePath_segment	scratch/try/AISplinePath_segment/src/AISplinePath_segment.cpp	lost	Unexpected compiler function set
-AnimObjFactory	scratch/try/AnimObjFactory/src/AnimObjFactory.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AnimObjFactory.cpp # ---------------------------------- #     689: m_rows[0].EndianSwap();
+AnimObjFactory	scratch/try/AnimObjFactory/src/AnimObjFactory.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AnimObjFactory.cpp # ---------------------------------- #     669: m_basis[0].EndianSwap();
 CoverPoint_invalidate	scratch/try/CoverPoint_invalidate/src/CoverPoint_invalidate.cpp	lost	Linked source sections differ from manifest
 Moh2	scratch/try/Moh2/src/Moh2.cpp	lost	Compiler data layout differs from manifest
 Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object_attach.cpp # ----------------------------------------- #      94: CVector3 GetPos() const { return CVector3(*(const CVector3Pair*)&pos); }
 Soldier_object_bounds	scratch/try/Soldier_object_bounds/src/Soldier_object_bounds.cpp	lost	Linked source sections differ from manifest
 TibText	scratch/try/TibText/src/TibText.cpp	lost	Compiled source bytes differ: TibText .text
-animmot	scratch/try/animmot/src/animmot.cpp	kept	
-box_create	scratch/try/box_create/src/box_create.cpp	lost	Unexpected compiler function set
+box_create	scratch/try/box_create/src/box_create.cpp	lost	Stripped object is not one compiler object: @40
 box_ivolume	scratch/try/box_ivolume/src/box_ivolume.cpp	lost	Unexpected compiler function set
 box_line	scratch/try/box_line/src/box_line.cpp	lost	Linked source sections differ from manifest
-box_linedist	scratch/try/box_linedist/src/box_linedist.cpp	kept	
-box_pointdist	scratch/try/box_pointdist/src/box_pointdist.cpp	kept	
 box_sphere	scratch/try/box_sphere/src/box_sphere.cpp	lost	Linked source sections differ from manifest
 box_testtriangle	scratch/try/box_testtriangle/src/box_testtriangle.cpp	lost	Linked source sections differ from manifest
-bsbifunc_dump	scratch/try/bsbifunc_dump/src/bsbifunc_dump.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_dump.cpp # --------------------------------- #     313: start = CVector3(core->position);
+bsbifunc_dump	scratch/try/bsbifunc_dump/src/bsbifunc_dump.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_dump.cpp # --------------------------------- #     307: start = CVector3(core->position);
 bsbifunc_getobjinfo	scratch/try/bsbifunc_getobjinfo/src/bsbifunc_getobjinfo.cpp	lost	Linked source sections differ from manifest
 bsbifunc_getpropbyid	scratch/try/bsbifunc_getpropbyid/src/bsbifunc_getpropbyid.cpp	lost	Linked source sections differ from manifest
 bsbifunc_makenoise	scratch/try/bsbifunc_makenoise/src/bsbifunc_makenoise.cpp	lost	Linked source sections differ from manifest
 bsbifunc_makenoise_bi	scratch/try/bsbifunc_makenoise_bi/src/bsbifunc_makenoise_bi.cpp	lost	Linked source sections differ from manifest
-bsbifunc_mpprompt	scratch/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_mpprompt.cpp # ------------------------------------- #     385: start = CVector3(from->trigger->core->position);
+bsbifunc_mpprompt	scratch/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_mpprompt.cpp # ------------------------------------- #     379: start = CVector3(from->trigger->core->position);
 capsule_dispatch	scratch/try/capsule_dispatch/src/capsule_dispatch.cpp	lost	Linked source sections differ from manifest
 capsule_dispatch2	scratch/try/capsule_dispatch2/src/capsule_dispatch2.cpp	lost	Linked source sections differ from manifest
-cdbgeom	scratch/try/cdbgeom/src/cdbgeom.cpp	lost	Compiler data layout differs from manifest
+cdbgeom	scratch/try/cdbgeom/src/cdbgeom.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\cdbgeom.cpp # --------------------------- #     190: float fA11 = e0.LengthSq2();
 cdbgeom_triangle_ctor	scratch/try/cdbgeom_triangle_ctor/src/cdbgeom_triangle_ctor.cpp	lost	Unexpected compiler function set
 cdbgeom_triangle_line	scratch/try/cdbgeom_triangle_line/src/cdbgeom_triangle_line.cpp	lost	Pool item differs from the original: cdbgeom_triangle_line .sdata2+0x4
 cdbgeom_vector	scratch/try/cdbgeom_vector/src/cdbgeom_vector.cpp	lost	Pooled compiler section is missing: .sdata2
 cdbgeom_volbox_ctor	scratch/try/cdbgeom_volbox_ctor/src/cdbgeom_volbox_ctor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\cdbgeom_volbox_ctor.cpp # --------------------------------------- #      68: CVector3 right(box.basis[0]);
-cdbobject_intersect	scratch/try/cdbobject_intersect/src/cdbobject_intersect.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\cdbobject_intersect.cpp # --------------------------------------- #     120: inline CPlane::CPlane(const CDBPlane& p) : m_normal(p.m_normal), m_d(p.m_d) {}
-cdbobject_leaf	scratch/try/cdbobject_leaf/src/cdbobject_leaf.cpp	lost	Stripped object is not one compiler object: @78
-cdbobject_trigroups	scratch/try/cdbobject_trigroups/src/cdbobject_trigroups.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\cdbobject_trigroups.cpp # --------------------------------------- #     163: CVector3 normal(group.m_normal);
+cdbobject_intersect	scratch/try/cdbobject_intersect/src/cdbobject_intersect.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\cdbobject_intersect.cpp # --------------------------------------- #     111: inline CPlane::CPlane(const CDBPlane& p) : m_normal(p.m_normal), m_d(p.m_d) {}
+cdbobject_leaf	scratch/try/cdbobject_leaf/src/cdbobject_leaf.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\cdbobject_leaf.cpp # ---------------------------------- #     157: inline CPlane::CPlane(const CDBPlane& p) : m_normal(p.m_normal), m_d(p.m_d) {}
+cdbobject_trigroups	scratch/try/cdbobject_trigroups/src/cdbobject_trigroups.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\cdbobject_trigroups.cpp # --------------------------------------- #     136: CVector3 normal(group.m_normal);
 compartment_volbox	scratch/try/compartment_volbox/src/compartment_volbox.cpp	lost	Unexpected compiler function set
 fiber	scratch/try/fiber/src/fiber.cpp	lost	Trimmed data cuts through a compiler object
-impact_dtor	scratch/try/impact_dtor/src/impact_dtor.cpp	lost	Stripped object is not one compiler object: @279
+impact_dtor	scratch/try/impact_dtor/src/impact_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\impact_dtor.cpp # ------------------------------- #     384: origin.Add(0.0f, 0.0f, 0.75f);
 light	scratch/try/light/src/light.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\light.cpp # ------------------------- #      74: x *= 1.0f / length;
-objcreate_createplayer	scratch/try/objcreate_createplayer/src/objcreate_createplayer.cpp	kept	
 particlesystem_active	scratch/try/particlesystem_active/src/particlesystem_active.cpp	lost	Unexpected compiler function set
 particlesystem_cpropertyparticlesystem_dtor	scratch/try/particlesystem_cpropertyparticlesystem_dtor/src/particlesystem_cpropertyparticlesystem_dtor.cpp	lost	Linked source sections differ from manifest
-particlesystem_emit	scratch/try/particlesystem_emit/src/particlesystem_emit.cpp	kept	
 plane_ctor	scratch/try/plane_ctor/src/plane_ctor.cpp	lost	Linked source sections differ from manifest
-player_begincrouch	scratch/try/player_begincrouch/src/player_begincrouch.cpp	lost	Stripped object is not one compiler object: @84
+player_begincrouch	scratch/try/player_begincrouch/src/player_begincrouch.cpp	lost	Stripped object is not one compiler object: @93
 player_beginupdate	scratch/try/player_beginupdate/src/player_beginupdate.cpp	lost	Pool item is not one compiler object: .sdata2+0x64
-player_transform	scratch/try/player_transform/src/player_transform.cpp	kept	
 player_vec_add	scratch/try/player_vec_add/src/player_vec_add.cpp	lost	'.text'
 player_vec_sub	scratch/try/player_vec_sub/src/player_vec_sub.cpp	lost	Unexpected compiler function set
 projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\projectilebullet.cpp # ------------------------------------ #     803: SetPosition(m_matrix.GetPos() + dir);
-proxtrig_point	scratch/try/proxtrig_point/src/proxtrig_point.cpp	kept	
-sphere	scratch/try/sphere/src/sphere.cpp	lost	Stripped object is not one compiler object: @610
+sphere	scratch/try/sphere/src/sphere.cpp	lost	Stripped object is not one compiler object: @616
 thrown_obj	scratch/try/thrown_obj/src/thrown_obj.cpp	lost	Linked source sections differ from manifest
 thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	lost	Stripped object is not one compiler object: @547
 vector	scratch/try/vector/src/vector.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\vector.cpp # -------------------------- #      15: inline CVector3 operator*(float s, const CVector3& v) {

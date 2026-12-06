@@ -13,34 +13,16 @@ class CDrawContext;
 class CCollision;
 class IVolume;
 
-class ISceneNode {
-public:
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual int GetLocalBoundingVolume(int) const;
-    virtual const IVolume* GetWorldBoundingVolume(int) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(void*) const;
-    virtual void GetRightward(void*) const;
-    virtual void GetForward(void*) const;
-    virtual void GetUpward(void*) const;
-    virtual bool IsVisible(CDrawContext&) const;
-    virtual bool IsDrawEnabled() const;
+#include "game/ISceneNode.h"
 
-    ISceneNode* m_link4;
-    ISceneNode* m_link8;
-    unsigned char unknown0c[28];
-    ISceneNode* m_nextVisible;
+/* inferred: a light's link in the scene's visible-light list (+0x28, after a 0x24-byte base; light.cpp
+   has data28 there) */
+class CLight : public ISceneNode {
+public:
+    int data24;
+    CLight* m_nextVisible;
 };
+
 
 class CScreen {
 public:
@@ -179,7 +161,7 @@ public:
     CWorldObject* m_world;
     CCamera* m_camera;
     unsigned char unknown020[16];
-    ISceneNode* m_lightHead;
+    CLight* m_lightHead;
     unsigned char unknown034[20];
     bool m_updating;
     unsigned char unknown049[7];
@@ -199,12 +181,12 @@ void CScene::Draw(CViewport& viewport, CScreen& screen, CRenderList& list, CFog&
     SetupFog(fog);
     m_lights.clear();
     m_shadows.clear();
-    for (ISceneNode* node = m_lightHead; node; node = node->m_nextVisible) {
+    for (CLight* node = m_lightHead; node; node = node->m_nextVisible) {
         if (node->IsVisible(context))
             m_lights.push_back(node);
     }
     m_updating = true;
-    for (node2 = m_head; node2; node2 = node2->m_link8) {
+    for (node2 = m_head; node2; node2 = node2->m_sceneNext) {
         if (node2->IsDrawEnabled() && node2->IsVisible(context))
             node2->Draw(context);
     }

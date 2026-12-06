@@ -32,66 +32,13 @@ public:
     unsigned char unknown00[28];
 };
 
-class ISceneNode {
-public:
-    virtual void MarkForDestruction(int);
-};
+#include "game/ISceneNode.h"
 
-/* inferred: the tank's scene object, cleaned up through its slot +356 */
+
+/* inferred: the tank's scene object (a CTankObject: CleanUp is slot +356 of __vt__11CTankObject);
+   the slots between ISceneNode's last (+0xd8) and CleanUp are placeholders */
 class TankNodeView : public ISceneNode {
 public:
-    virtual void vf00c();
-    virtual void vf010();
-    virtual void vf014();
-    virtual void vf018();
-    virtual void vf01c();
-    virtual void vf020();
-    virtual void vf024();
-    virtual void vf028();
-    virtual void vf02c();
-    virtual void vf030();
-    virtual void vf034();
-    virtual void vf038();
-    virtual void vf03c();
-    virtual void vf040();
-    virtual void vf044();
-    virtual void vf048();
-    virtual void vf04c();
-    virtual void vf050();
-    virtual void vf054();
-    virtual void vf058();
-    virtual void vf05c();
-    virtual void vf060();
-    virtual void vf064();
-    virtual void vf068();
-    virtual void vf06c();
-    virtual void vf070();
-    virtual void vf074();
-    virtual void vf078();
-    virtual void vf07c();
-    virtual void vf080();
-    virtual void vf084();
-    virtual void vf088();
-    virtual void vf08c();
-    virtual void vf090();
-    virtual void vf094();
-    virtual void vf098();
-    virtual void vf09c();
-    virtual void vf0a0();
-    virtual void vf0a4();
-    virtual void vf0a8();
-    virtual void vf0ac();
-    virtual void vf0b0();
-    virtual void vf0b4();
-    virtual void vf0b8();
-    virtual void vf0bc();
-    virtual void vf0c0();
-    virtual void vf0c4();
-    virtual void vf0c8();
-    virtual void vf0cc();
-    virtual void vf0d0();
-    virtual void vf0d4();
-    virtual void vf0d8();
     virtual void vf0dc();
     virtual void vf0e0();
     virtual void vf0e4();
@@ -198,22 +145,12 @@ public:
     unsigned char m_proximity[4];
 };
 
-/* inferred: a destructable's scene object, whose bounding volumes (slots +52
-   and +56 of __vt__10ISceneNode) come from the volume allocator */
+/* inferred: a destructable's scene object; its bounding-volume overrides (out of line elsewhere)
+   return volumes from the volume allocator */
 class DestructableNodeView : public ISceneNode {
 public:
-    virtual void vf00c();
-    virtual void vf010();
-    virtual void vf014();
-    virtual void vf018();
-    virtual void vf01c();
-    virtual void vf020();
-    virtual void vf024();
-    virtual void vf028();
-    virtual void vf02c();
-    virtual void vf030();
-    virtual void* GetLocalBoundingVolume(int);
-    virtual void* GetWorldBoundingVolume(int);
+    virtual IVolume* GetLocalBoundingVolume(EVolumeType) const;
+    virtual IVolume* GetWorldBoundingVolume(EVolumeType) const;
 };
 
 class CStaticObject;
@@ -310,10 +247,10 @@ void BSGO_Tank::Destroy() {
 void BSGO_Destructable::Destroy() {
     Unlink(g_pBoxList);
     g_scene.Remove(*m_node);
-    void* local = m_node->GetLocalBoundingVolume(3);
+    void* local = m_node->GetLocalBoundingVolume((ISceneNode::EVolumeType)3);
     if (local)
         g_pVolumeAllocator.FreeElement(local);
-    void* world = m_node->GetWorldBoundingVolume(3);
+    void* world = m_node->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
     if (world && world != local)
         g_pVolumeAllocator.FreeElement(world);
     switch (((BSObjectView*)m_object)->m_class->m_info->m_type) {

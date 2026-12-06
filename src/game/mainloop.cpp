@@ -442,7 +442,8 @@ public:
 };
 CWorldObject::SAcquireSet g_idSet = {{0, 1, 2, 3}};
 
-class ISceneNode {};
+#include "game/ISceneNode.h"
+
 class CSkyBox : public ISceneNode {
 public:
     static CSkyBox* CreateInstance();
@@ -450,13 +451,9 @@ public:
     static void DestroyInstance();
     void SetTextures();
     void ClearNodes() {
-        m_node08 = 0;
-        m_node04 = 0;
+        m_sceneNext = 0;
+        m_scenePrev = 0;
     }
-
-    unsigned char unknown00[4];
-    ISceneNode* m_node04;
-    ISceneNode* m_node08;
 };
 
 #include "game/CScene.h"

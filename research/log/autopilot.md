@@ -3039,3 +3039,4 @@ Caveats told to the user: 100% may be unreachable (declined forms, unreproducibl
 - 2026-12-06 [port hA5] shared headers: CPlayerObject row accessors (ruling 11; player_rows, player_move moved), CycleWeapon bool; ISceneNode +0xc..+0x18 named m_extentMinX..m_extentMaxY (9 users renamed), bsbifunc_setobjinfo onto ISceneNode.h. Image identical.
 - 2026-12-06 [port dB2] BPDAcquireRecord + core id; proxtrig_messages, objcreate_createplayer, player_respawn, bsbifunc_soundoffset onto BPDRecords.h; image identical
 - 2026-12-06 [port hB2] new headers CParticleSystem.h (20 units), CAIDoodad.h/CAISoldierDoodad.h (20 units), CCharacterShadow.h (2 units); CSoldierObject.h holds the doodad and shadow as typed members.
+- 2026-12-06 [port hA5] shared headers: 6 units onto ISceneNode.h (objcreate_destroy and mainloop_game placeholder slots/links mapped, bsbifunc_aim/_asweapon/_targetsearch, scene_draw with a CLight link view). Image identical.

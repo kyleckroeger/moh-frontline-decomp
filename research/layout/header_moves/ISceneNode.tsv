@@ -7,8 +7,8 @@ Moh2	scratch/try/Moh2/src/Moh2.cpp	no_compile	### mwcceppc.exe Compiler: #      
 Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object_attach.cpp # ----------------------------------------- #      93: CVector3(const CVector3Pair& p) { *(CVector3Pair*)this = p; }
 Soldier_object_bounds	scratch/try/Soldier_object_bounds/src/Soldier_object_bounds.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object_bounds.cpp # ----------------------------------------- #      35: CVector3(const CVector3& other) { *(CVector3Pair*)this = *(const CVector3Pair*)&other; }
 anim_callback_init	scratch/try/anim_callback_init/src/anim_callback_init.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\anim_callback_init.cpp # -------------------------------------- #     287: CAIObject* ai = soldier->GetAIDoodad()->filter->m_aiObject;
-bsbifunc_aim	scratch/try/bsbifunc_aim/src/bsbifunc_aim.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_aim.cpp # -------------------------------- #     158: value.i = ((ISceneNode*)object)->GetScriptObject();
-bsbifunc_asweapon	scratch/try/bsbifunc_asweapon/src/bsbifunc_asweapon.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_asweapon.cpp # ------------------------------------- #     190: BSGO_Basic* user = object->GetScriptObject()->user;
+bsbifunc_aim	scratch/try/bsbifunc_aim/src/bsbifunc_aim.cpp	lost	Unexpected compiler function set
+bsbifunc_asweapon	scratch/try/bsbifunc_asweapon/src/bsbifunc_asweapon.cpp	lost	Unexpected compiler function set
 bsbifunc_distance	scratch/try/bsbifunc_distance/src/bsbifunc_distance.cpp	lost	Unexpected compiler function set
 bsbifunc_dump	scratch/try/bsbifunc_dump/src/bsbifunc_dump.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_dump.cpp # --------------------------------- #      55: *(CVector3Pair*)this = *(const CVector3Pair*)&other;
 bsbifunc_explosion	scratch/try/bsbifunc_explosion/src/bsbifunc_explosion.cpp	lost	Pool item differs from the original: bsbifunc_explosion .sdata2+0x4
@@ -18,7 +18,7 @@ bsbifunc_makenoise	scratch/try/bsbifunc_makenoise/src/bsbifunc_makenoise.cpp	no_
 bsbifunc_makenoise_bi	scratch/try/bsbifunc_makenoise_bi/src/bsbifunc_makenoise_bi.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\bsbifunc_makenoise_bi.cpp # -----------------------------------------
 bsbifunc_mpprompt	scratch/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_mpprompt.cpp # ------------------------------------- #      95: *(CVector3Pair*)this = *(const CVector3Pair*)&other;
 bsbifunc_setobjinfo	scratch/try/bsbifunc_setobjinfo/src/bsbifunc_setobjinfo.cpp	lost	Unexpected compiler function set
-bsbifunc_targetsearch	scratch/try/bsbifunc_targetsearch/src/bsbifunc_targetsearch.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_targetsearch.cpp # ----------------------------------------- #     105: {
+bsbifunc_targetsearch	scratch/try/bsbifunc_targetsearch/src/bsbifunc_targetsearch.cpp	lost	Unexpected compiler function set
 collision	scratch/try/collision/src/collision.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\collision.cpp # ----------------------------- #     281: CAnimController* controller = m_first->GetAnimController();
 impact_dtor	scratch/try/impact_dtor/src/impact_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\impact_dtor.cpp # ------------------------------- #      58: *(CVector3Pair*)this = *(const CVector3Pair*)&other;
 mainloop_game	scratch/try/mainloop_game/src/mainloop.cpp	lost	Compiled source bytes differ: mainloop_game .text

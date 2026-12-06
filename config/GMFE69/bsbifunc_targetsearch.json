@@ -87,7 +87,8 @@
     "ShouldILeaveMMG__15CAIFilterObjectFP8BSObject": "0x8005a4d0",
     "Unregister__10BSScheduleFP8BSObject": "0x8003aa58",
     "g_DistanceToTargetSchedule": "0x8019747c",
-    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8"
+    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8",
+    "GetAIDoodad__10ISceneNodeFv": "0x8001b040"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -129,6 +130,7 @@
     }
   ],
   "weak_duplicates": [
+    "GetAIDoodad__10ISceneNodeFv",
     "GetSceneNode__10BSGO_BasicFv"
   ]
 }

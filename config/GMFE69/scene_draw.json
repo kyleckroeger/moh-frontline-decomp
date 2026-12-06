@@ -35,7 +35,7 @@
     "include/dolphin-sdk/libc",
     "include"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "src/game",
   "sections": [
     {
@@ -48,13 +48,21 @@
       "name": "extab",
       "address": "0x8000ea6c",
       "size": 8,
-      "type": 1
+      "type": 1,
+      "linked_size": 16,
+      "stripped_objects": [
+        "@85"
+      ]
     },
     {
       "name": "extabindex",
       "address": "0x80015764",
       "size": 12,
-      "type": 1
+      "type": 1,
+      "linked_size": 24,
+      "stripped_objects": [
+        "@86"
+      ]
     }
   ],
   "functions": [
@@ -74,7 +82,12 @@
     "Transform__8CFrustumFRC7CMatrix": "0x800793e0",
     "__ct__12CDrawContextFRC7CMatrixRC7CMatrixRC7CMatrixRC7CMatrixi": "0x8007761c",
     "__ptmf_scall": "0x801388c0",
-    "s_ClassInit__7CMatrix": "0x8034eab0"
+    "s_ClassInit__7CMatrix": "0x8034eab0",
+    "Draw__10ISceneNodeFR12CDrawContext": "0x8001aec8",
+    "GetTMLocalToWorld__10ISceneNodeCFR7CMatrix": "0x8001aedc",
+    "IsDrawEnabled__10ISceneNodeCFv": "0x8001af64",
+    "IsVisible__10ISceneNodeCFR12CDrawContext": "0x8001af5c",
+    "Ident__7CMatrixFv": "0x8008f1b0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -108,5 +121,11 @@
       "size": 4,
       "address": "0x80350e78"
     }
+  ],
+  "weak_duplicates": [
+    "Draw__10ISceneNodeFR12CDrawContext",
+    "GetTMLocalToWorld__10ISceneNodeCFR7CMatrix",
+    "IsDrawEnabled__10ISceneNodeCFv",
+    "IsVisible__10ISceneNodeCFR12CDrawContext"
   ]
 }

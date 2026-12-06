@@ -1368,3 +1368,19 @@ CSoldierObject.h: `CCharacterShadow m_shadow` (+0x43d0) replaces the 100-byte ra
 re-verified. 7 units with their own view: **2 moved** (Soldier_object_ctor, anim_obj); left: shadow (its owner view
 as a separate class: needs the cast form), compartment_intersect/compartment_nodeshadows (trimmed data cuts through
 an object: the inline GetBox's data), Soldier_object_cleanup (.text), compartment_volbox (no_compile).
+
+### ISceneNode: placeholder slots mapped, view result types (2026-12-06, hA5)
+
+**6 moved** onto ISceneNode.h:
+- objcreate_destroy: its derived views had placeholder slots counted from a one-slot ISceneNode. The destructable's
+  view now only declares ISceneNode's GetLocalBoundingVolume/GetWorldBoundingVolume overrides (called with
+  `(ISceneNode::EVolumeType)3`, ruling 10; declaring them keeps the base's inline copies out); the tank's view
+  (a CTankObject: CleanUp is slot +0x164 of __vt__11CTankObject) has placeholders from +0xdc (__vt__10ISceneNode is
+  0xdc bytes) to CleanUp.
+- mainloop_game: CSkyBox's view put the base's list links in its own m_node04/m_node08 over an empty ISceneNode;
+  ClearNodes clears m_sceneNext/m_scenePrev.
+- bsbifunc_aim (ruling 9: GetScriptObject's BSObject* into a `void* p` member of its value union, no int cast),
+  bsbifunc_asweapon (BSObject* result, Q5 cast to its script-object view for `user`), bsbifunc_targetsearch (its
+  sqrtf, identical to msl_sqrtf.h, now included from there).
+- scene_draw: the visible-light list is CScene's `CLight* m_lightHead` linked through +0x28 (light.cpp's data28,
+  past the 0x24-byte base), not an ISceneNode field: the unit gets a layout-only CLight view with m_nextVisible.
