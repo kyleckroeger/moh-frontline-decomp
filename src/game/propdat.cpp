@@ -262,8 +262,8 @@ inline void EndianSwap(_PropBSPNode& value) {
 }
 
 inline void EndianSwap(BPDPolyPath& value) {
-    ChangeEndian(value.field00);
-    ChangeEndian(value.field04);
+    ChangeEndian(value.id);
+    ChangeEndian(value.count);
     ChangeEndian(value.field08);
 }
 
@@ -279,27 +279,27 @@ inline void EndianSwap(PropPlane4& value) {
     EndianSwap(value.d, true);
 }
 
-inline void EndianSwap(PropVector3& value) {
-    EndianSwap(value.x, true);
-    EndianSwap(value.y, true);
-    EndianSwap(value.z, true);
+inline void EndianSwap(float (&value)[3]) {
+    EndianSwap(value[0], true);
+    EndianSwap(value[1], true);
+    EndianSwap(value[2], true);
 }
 
 // The two record swaps are too large to inline; the compiler emits them as
 // weak functions after their first caller, PatchUpAllPropertyData.
 inline void EndianSwap(BPDLight& value) {
-    ChangeEndian(value.field00);
-    EndianSwap(value.field04);
-    EndianSwap(value.field10);
-    ChangeEndian(value.field1c);
-    ChangeEndian(value.field20);
-    ChangeEndian(value.field24);
+    ChangeEndian(value.type);
+    EndianSwap(value.position);
+    EndianSwap(value.direction);
+    ChangeEndian(value.color[0]);
+    ChangeEndian(value.color[1]);
+    ChangeEndian(value.color[2]);
     ChangeEndian(value.field28);
     ChangeEndian(value.field2c);
 }
 
 inline void EndianSwap(BPDLightVolume& value) {
-    EndianSwap(value.field00);
+    EndianSwap(value.centre);
     ChangeEndian(value.field0c);
     ChangeEndian(value.field10);
     ChangeEndian(value.field14);
@@ -307,7 +307,7 @@ inline void EndianSwap(BPDLightVolume& value) {
     ChangeEndian(value.planes);
     ChangeEndian(value.lightCount);
     ChangeEndian(value.lights);
-    ChangeEndian(value.field28);
+    ChangeEndian(value.priority);
     ChangeEndian(value.field2c);
 }
 
@@ -412,9 +412,9 @@ void EndianSwap(MOH_fogParams_Struct& value) {
 
 void EndianSwap(MOH_animatedLight_Struct& value) {
     EndianSwap(value.core);
-    ChangeEndian(value.field72);
+    ChangeEndian(value.frameCount);
     ChangeEndian(value.field74);
-    ChangeEndian(value.field78);
+    ChangeEndian(value.intensities);
 }
 
 void EndianSwap(MOH_playerPathController_Struct& value) {
@@ -515,10 +515,10 @@ void EndianSwap(MOH_mechanic_Struct& value) {
 }
 
 void EndianSwap(MOH_core_Struct& value) {
-    ChangeEndian(value.field2c);
-    ChangeEndian(value.field2e);
-    ChangeEndian(value.field30);
-    ChangeEndian(value.field32);
+    ChangeEndian(value.shape);
+    ChangeEndian(value.size[0]);
+    ChangeEndian(value.size[1]);
+    ChangeEndian(value.size[2]);
     ChangeEndian(value.field36);
     ChangeEndian(value.field38);
     ChangeEndian(value.field3a);
@@ -529,11 +529,11 @@ void EndianSwap(MOH_core_Struct& value) {
     ChangeEndian(value.scriptName);
     ChangeEndian(value.createArgument);
     ChangeEndian(value.field54);
-    ChangeEndian(value.field58);
-    ChangeEndian(value.field5c);
-    ChangeEndian(value.field60);
-    ChangeEndian(value.field64);
-    ChangeEndian(value.field68);
+    ChangeEndian(value.enter);
+    ChangeEndian(value.leave);
+    ChangeEndian(value.restoreEnter);
+    ChangeEndian(value.restoreLeave);
+    ChangeEndian(value.deactivate);
 }
 
 void EndianSwap(xyzProperty_Struct& value) {
@@ -777,29 +777,29 @@ void RestartPlayer(int player) {
 }
 
 void PatchUpCore(MOH_core_Struct* core) {
-    if (core->field58) {
-        core->field58 = GAME_FROM_ADDR32(unsigned long, GAME_ADDR32(core) + GAME_ADDR32(core->field58));
-        EndianSwapList(core->field58);
+    if (core->enter) {
+        core->enter = GAME_FROM_ADDR32(BPDMessageList, GAME_ADDR32(core) + GAME_ADDR32(core->enter));
+        EndianSwapList((unsigned long*)(BPDMessageList*)core->enter);
     }
-    if (core->field5c) {
-        core->field5c = GAME_FROM_ADDR32(unsigned long, GAME_ADDR32(core) + GAME_ADDR32(core->field5c));
-        EndianSwapList(core->field5c);
+    if (core->leave) {
+        core->leave = GAME_FROM_ADDR32(BPDMessageList, GAME_ADDR32(core) + GAME_ADDR32(core->leave));
+        EndianSwapList((unsigned long*)(BPDMessageList*)core->leave);
     }
-    if (core->field60) {
-        core->field60 = GAME_FROM_ADDR32(unsigned long, GAME_ADDR32(core) + GAME_ADDR32(core->field60));
-        EndianSwapList(core->field60);
+    if (core->restoreEnter) {
+        core->restoreEnter = GAME_FROM_ADDR32(BPDMessageList, GAME_ADDR32(core) + GAME_ADDR32(core->restoreEnter));
+        EndianSwapList((unsigned long*)(BPDMessageList*)core->restoreEnter);
     }
-    if (core->field64) {
-        core->field64 = GAME_FROM_ADDR32(unsigned long, GAME_ADDR32(core) + GAME_ADDR32(core->field64));
-        EndianSwapList(core->field64);
+    if (core->restoreLeave) {
+        core->restoreLeave = GAME_FROM_ADDR32(BPDMessageList, GAME_ADDR32(core) + GAME_ADDR32(core->restoreLeave));
+        EndianSwapList((unsigned long*)(BPDMessageList*)core->restoreLeave);
     }
     if (core->field44) {
         core->field44 = GAME_FROM_ADDR32(unsigned long, GAME_ADDR32(core) + GAME_ADDR32(core->field44));
         EndianSwapList(core->field44);
     }
-    if (core->field68) {
-        core->field68 = GAME_FROM_ADDR32(unsigned long, GAME_ADDR32(core) + GAME_ADDR32(core->field68));
-        EndianSwapList(core->field68);
+    if (core->deactivate) {
+        core->deactivate = GAME_FROM_ADDR32(BPDMessageList, GAME_ADDR32(core) + GAME_ADDR32(core->deactivate));
+        EndianSwapList((unsigned long*)(BPDMessageList*)core->deactivate);
     }
     if (core->field40)
         core->field40 = GAME_FROM_ADDR32(char, GAME_ADDR32(core) + GAME_ADDR32(core->field40));
@@ -807,8 +807,8 @@ void PatchUpCore(MOH_core_Struct* core) {
         core->scriptName = GAME_FROM_ADDR32(char, GAME_ADDR32(core) + GAME_ADDR32(core->scriptName));
     if (core->field54)
         core->field54 = GAME_FROM_ADDR32(char, GAME_ADDR32(core) + GAME_ADDR32(core->field54));
-    if (core->field6c)
-        core->field6c = 0;
+    if (core->activate)
+        core->activate = 0;
 }
 
 // A template so that its offsetPtr instances are requested where it is first
@@ -817,9 +817,9 @@ void PatchUpCore(MOH_core_Struct* core) {
 // light volumes' (the instances are emitted in reverse request order).
 template <class T> inline void PatchUpAnimatedLightArrays(T* light, int base) {
     offsetPtr(light->field74, base);
-    offsetPtr(light->field78, base);
-    for (int i = 0; i < light->field72; i++)
-        ChangeEndian(light->field78[i]);
+    offsetPtr(light->intensities, base);
+    for (int i = 0; i < light->frameCount; i++)
+        ChangeEndian(light->intensities[i]);
 }
 
 int PatchUpAllPropertyData(BPDHeader* header) {
@@ -857,9 +857,9 @@ int PatchUpAllPropertyData(BPDHeader* header) {
             EndianSwap(*(xyzProperty_Struct*)light);
             EndianSwap(*light);
             offsetPtr(light->field74, base);
-            offsetPtr(light->field78, base);
-            for (int j = 0; j < light->field72; j++)
-                EndianSwap(light->field78[j], true);
+            offsetPtr(light->intensities, base);
+            for (int j = 0; j < light->frameCount; j++)
+                EndianSwap(light->intensities[j], true);
             light++;
         }
         char* data = (char*)(MOH_animatedLight_Struct*)header->field38;

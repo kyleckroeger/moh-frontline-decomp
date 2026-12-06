@@ -903,17 +903,17 @@ int _LoadPropertyData(MOH_fogParams_Struct* object, int field) {
     case 7:
         return object->core.createArgument;
     case 8:
-        return object->core.field2c;
+        return object->core.shape;
     case 9: {
-        float value = object->core.field2e / 16.0f;
+        float value = object->core.size[0] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->core.field30 / 16.0f;
+        float value = object->core.size[1] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->core.field32 / 16.0f;
+        float value = object->core.size[2] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
@@ -951,17 +951,17 @@ int _LoadPropertyData(MOH_animatedLight_Struct* object, int field) {
     case 7:
         return object->core.createArgument;
     case 8:
-        return object->core.field2c;
+        return object->core.shape;
     case 9: {
-        float value = object->core.field2e / 16.0f;
+        float value = object->core.size[0] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->core.field30 / 16.0f;
+        float value = object->core.size[1] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->core.field32 / 16.0f;
+        float value = object->core.size[2] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
@@ -973,9 +973,9 @@ int _LoadPropertyData(MOH_animatedLight_Struct* object, int field) {
     case 21:
         return object->core.field3c;
     case 24:
-        return object->field70;
+        return object->mode;
     case 25:
-        return object->field72;
+        return object->frameCount;
     }
     return 0;
 }
@@ -993,17 +993,17 @@ int _LoadPropertyData(MOH_playerPathController_Struct* object, int field) {
     case 7:
         return object->core.createArgument;
     case 8:
-        return object->core.field2c;
+        return object->core.shape;
     case 9: {
-        float value = object->core.field2e / 16.0f;
+        float value = object->core.size[0] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->core.field30 / 16.0f;
+        float value = object->core.size[1] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->core.field32 / 16.0f;
+        float value = object->core.size[2] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
@@ -1043,17 +1043,17 @@ int _LoadPropertyData(MOH_cameraShaker_Struct* object, int field) {
     case 7:
         return object->core.createArgument;
     case 8:
-        return object->core.field2c;
+        return object->core.shape;
     case 9: {
-        float value = object->core.field2e / 16.0f;
+        float value = object->core.size[0] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->core.field30 / 16.0f;
+        float value = object->core.size[1] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->core.field32 / 16.0f;
+        float value = object->core.size[2] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
@@ -1095,17 +1095,17 @@ int _LoadPropertyData(MOH_projectileGeneratorTarget_Struct* object, int field) {
     case 7:
         return object->core.createArgument;
     case 8:
-        return object->core.field2c;
+        return object->core.shape;
     case 9: {
-        float value = object->core.field2e / 16.0f;
+        float value = object->core.size[0] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->core.field30 / 16.0f;
+        float value = object->core.size[1] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->core.field32 / 16.0f;
+        float value = object->core.size[2] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
@@ -1151,17 +1151,17 @@ int _LoadPropertyData(MOH_projectileGenerator_Struct* object, int field) {
     case 7:
         return object->core.createArgument;
     case 8:
-        return object->core.field2c;
+        return object->core.shape;
     case 9: {
-        float value = object->core.field2e / 16.0f;
+        float value = object->core.size[0] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->core.field30 / 16.0f;
+        float value = object->core.size[1] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->core.field32 / 16.0f;
+        float value = object->core.size[2] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
@@ -1213,17 +1213,17 @@ int _LoadPropertyData(MOH_particle_Struct* object, int field) {
     case 7:
         return object->core.createArgument;
     case 8:
-        return object->core.field2c;
+        return object->core.shape;
     case 9: {
-        float value = object->core.field2e / 16.0f;
+        float value = object->core.size[0] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->core.field30 / 16.0f;
+        float value = object->core.size[1] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->core.field32 / 16.0f;
+        float value = object->core.size[2] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
@@ -1339,17 +1339,17 @@ int _LoadPropertyData(MOH_mechanicEnvMod_Struct* object, int field) {
     case 7:
         return object->core.createArgument;
     case 8:
-        return object->core.field2c;
+        return object->core.shape;
     case 9: {
-        float value = object->core.field2e / 16.0f;
+        float value = object->core.size[0] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->core.field30 / 16.0f;
+        float value = object->core.size[1] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->core.field32 / 16.0f;
+        float value = object->core.size[2] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
@@ -1385,17 +1385,17 @@ int _LoadPropertyData(MOH_envMod_Struct* object, int field) {
     case 7:
         return object->core.createArgument;
     case 8:
-        return object->core.field2c;
+        return object->core.shape;
     case 9: {
-        float value = object->core.field2e / 16.0f;
+        float value = object->core.size[0] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->core.field30 / 16.0f;
+        float value = object->core.size[1] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->core.field32 / 16.0f;
+        float value = object->core.size[2] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
@@ -1425,17 +1425,17 @@ int _LoadPropertyData(MOH_pathPoint_Struct* object, int field) {
     case 7:
         return object->core.createArgument;
     case 8:
-        return object->core.field2c;
+        return object->core.shape;
     case 9: {
-        float value = object->core.field2e / 16.0f;
+        float value = object->core.size[0] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->core.field30 / 16.0f;
+        float value = object->core.size[1] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->core.field32 / 16.0f;
+        float value = object->core.size[2] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
@@ -1463,17 +1463,17 @@ int _LoadPropertyData(MOH_wayPoint_Struct* object, int field) {
     case 7:
         return object->core.createArgument;
     case 8:
-        return object->core.field2c;
+        return object->core.shape;
     case 9: {
-        float value = object->core.field2e / 16.0f;
+        float value = object->core.size[0] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->core.field30 / 16.0f;
+        float value = object->core.size[1] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->core.field32 / 16.0f;
+        float value = object->core.size[2] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
@@ -1517,17 +1517,17 @@ int _LoadPropertyData(MOH_powerup_Struct* object, int field) {
     case 7:
         return object->core.createArgument;
     case 8:
-        return object->core.field2c;
+        return object->core.shape;
     case 9: {
-        float value = object->core.field2e / 16.0f;
+        float value = object->core.size[0] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->core.field30 / 16.0f;
+        float value = object->core.size[1] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->core.field32 / 16.0f;
+        float value = object->core.size[2] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
@@ -1557,17 +1557,17 @@ int _LoadPropertyData(MOH_enemy_Struct* object, int field) {
     case 7:
         return object->core.createArgument;
     case 8:
-        return object->core.field2c;
+        return object->core.shape;
     case 9: {
-        float value = object->core.field2e / 16.0f;
+        float value = object->core.size[0] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->core.field30 / 16.0f;
+        float value = object->core.size[1] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->core.field32 / 16.0f;
+        float value = object->core.size[2] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
@@ -1671,17 +1671,17 @@ int _LoadPropertyData(MOH_mechanic_Struct* object, int field) {
     case 7:
         return object->core.createArgument;
     case 8:
-        return object->core.field2c;
+        return object->core.shape;
     case 9: {
-        float value = object->core.field2e / 16.0f;
+        float value = object->core.size[0] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->core.field30 / 16.0f;
+        float value = object->core.size[1] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->core.field32 / 16.0f;
+        float value = object->core.size[2] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
@@ -1715,17 +1715,17 @@ int _LoadPropertyData(MOH_core_Struct* object, int field) {
     case 7:
         return object->createArgument;
     case 8:
-        return object->field2c;
+        return object->shape;
     case 9: {
-        float value = object->field2e / 16.0f;
+        float value = object->size[0] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->field30 / 16.0f;
+        float value = object->size[1] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->field32 / 16.0f;
+        float value = object->size[2] / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:

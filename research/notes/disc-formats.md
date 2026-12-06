@@ -415,8 +415,32 @@ AIFilter_astar, AIObject_mmgpoint, proxtrig_leafs (with its light volume and pla
 bsbifunc units attach, corpsesearch, distance, explosion, getpropbyid, grenade, hier,
 makenoise_bi, mpweapons, particle, pathfinder, playercoll (their `TriggerCoreView`; x/y/z became
 position[0..2]). Core names added: `flags` (+0x34), `team` (+0x35), `createArgument` (+0x50).
-On the PC each includer shows the one `Ptr32<void>` error (MOH_particle_Struct's shape slot,
-question 8) until the port makes `Ptr32<void>` valid.
+The header is split (dB, same day): include/game/BPDRecords.h holds the core, the records and
+the light/path records; include/game/BPDFile.h adds BPDHeader, MOH_particle_Struct and
+BPDParticleTweaker, the three with `GAME_PTR32(void)` slots, so only propdat and bsmachin
+instantiate the PC's `Ptr32<void>` (question 8; one error each). The other units include
+BPDRecords.h. PC clang errors over the 78 units that touch the format: 22 before, 23 after
+(bsmachin +1).
+
+Light and path records named from their readers (2026-12-06, dB): BPDLight `type`, `position`,
+`direction`, `color` (float[3] each; propdat's PropVector3 swap now takes `float (&)[3]`),
+BPDLightVolume `centre`, `priority`, the animated light's `mode`, `frameCount`, `intensities`,
+BPDPolyPath `id`, `count`; bsbifunc_level's trigger core view moved onto the header. The record
+names BPDHeader, BPDLight, BPDLightVolume and xyzProperty_Struct are the game's (EndianSwap
+symbols). Readers that read a word with another type than propdat swaps it keep their own views:
+light.cpp and lightvolman_volumes/staticmesh (BPDLight +0x28 as the float intensity, propdat an
+integer; the animated light's +0x74 as 4-byte colour frames), AIFilter_global (BPDPolyPath +0x08
+relocated as a point array, propdat swaps a float). Anonymous unions in the header would cover
+these but cost one compiler label (@NNN) each in every includer, which breaks light's data
+stripping (tried and reverted).
+
+Message lists typed (2026-12-06, dB): the core's six lists are `GAME_PTR32(BPDMessageList)`
+(`count`, then the message ids) named `enter`, `leave`, `restoreEnter`, `restoreLeave`,
+`deactivate`, `activate` (proxtrig_messages' and proxtrig_point's names); propdat's PatchUpCore
+passes each to EndianSwapList as `unsigned long*`. Core +0x2c..+0x32 named `shape`, `size[3]`.
+proxtrig_point moved onto the header (its +0x0c `enabled` is the core's `type`). proxtrig_messages
+keeps its view: it reads +0x34..+0x3a as four shorts (`acquire`), where bsmachin reads two bytes
+at +0x34/+0x35.
 
 ### offsetPtr bodies (every copy), 2026-12-06 [port dA2]
 

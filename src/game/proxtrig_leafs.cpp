@@ -28,7 +28,7 @@
 
 #include "game/GamePtr32.h"
 
-#include "game/BPDFile.h"
+#include "game/BPDRecords.h"
 
 struct BSObject;
 
@@ -73,13 +73,13 @@ void CheckLeafsTriggers(const _PropBSPLeaf* leaf, const CVector3& point, _Proxim
         } else if (a && !b) {
             TriggerObject_struct* trigger = &g_pTriggerObjects[index];
             MOH_core_Struct* core = trigger->core;
-            if (core->type != 0 && (core->field60 || core->field64 || core->field6c) && IsPointInTrigger(point, trigger))
+            if (core->type != 0 && (core->restoreEnter || core->restoreLeave || core->activate) && IsPointInTrigger(point, trigger))
                 inside |= bit;
         } else if (!b) {
             TriggerObject_struct* trigger = &g_pTriggerObjects[index];
             MOH_core_Struct* core = trigger->core;
             int type = core->type;
-            if (type == 0 || core->field58 || core->field5c || core->field68) {
+            if (type == 0 || core->enter || core->leave || core->deactivate) {
                 if (IsPointInTrigger(point, trigger))
                     inside |= bit;
             } else if (type == 5) {

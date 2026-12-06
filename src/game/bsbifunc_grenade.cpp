@@ -129,7 +129,7 @@ public:
     virtual CPlayerObject* GetSceneNode();
 };
 
-#include "game/BPDFile.h"
+#include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
     unsigned int flags;

@@ -81,3 +81,7 @@ fields there, then convert its loader and its users.
   the trigger core's strings and message lists, plus the same fields in proxtrig_leafs/messages/
   point, light, lightvolman_volumes, staticmesh_cmshmatbin_dtor and AIFilter_global (poly path
   points). The MOH_* records are not converted.
+- property data (2026-12-06, port dB): include/game/BPDRecords.h (trigger core, the 15 MOH_* records,
+  light/path records) and include/game/BPDFile.h (header, particle record, tweakers); propdat,
+  bsmachin and 16 readers on them; every pointer field in the remaining own views of the core
+  (bsbifunc_soundoffset, bsmessage, objcreate_*) GAME_PTR32 in place.

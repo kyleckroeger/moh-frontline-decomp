@@ -59,28 +59,9 @@ public:
 #include "game/CQuaternion.h"
 
 
-struct TriggerMessagesView {
-    unsigned int count;
-    unsigned int messages[1];
-};
-
 #include "game/GamePtr32.h"
 
-struct MOH_core_Struct {
-    unsigned char unknown00[12];
-    int enabled;
-    float x;
-    float y;
-    float z;
-    CQuaternion rotation;
-    short type;
-    short size0;
-    short size1;
-    short size2;
-    unsigned char unknown34[52];
-    GAME_PTR32(TriggerMessagesView) deactivate;
-    GAME_PTR32(TriggerMessagesView) activate;
-};
+#include "game/BPDRecords.h"
 
 struct BSObject;
 
@@ -107,7 +88,7 @@ static inline void ToLocal(const CMatrix& m, const CVector3& point, float& d0, f
 
 bool IsPointInTrigger(const CVector3& point, const TriggerObject_struct* trigger) {
     MOH_core_Struct* core = trigger->core;
-    CVector3 center(core->x, core->y, core->z);
+    CVector3 center(core->position[0], core->position[1], core->position[2]);
     bool result;
     float dy;
     float dx;
@@ -115,12 +96,12 @@ bool IsPointInTrigger(const CVector3& point, const TriggerObject_struct* trigger
     float radius;
     float bottom;
     float top;
-    switch (core->type) {
+    switch (core->shape) {
     case 0: {
         dx = point.d.c.x - center.d.c.x;
         dy = point.d.c.y - center.d.c.y;
         dz = point.d.c.z - center.d.c.z;
-        radius = core->size0 / 16.0f;
+        radius = core->size[0] / 16.0f;
         if (dx * dx + dy * dy + dz * dz > radius * radius)
             result = false;
         else
@@ -128,12 +109,12 @@ bool IsPointInTrigger(const CVector3& point, const TriggerObject_struct* trigger
         break;
     }
     case 1: {
-        radius = core->size0 / 16.0f;
+        radius = core->size[0] / 16.0f;
         dy = point.d.c.y - center.d.c.y;
         dx = point.d.c.x - center.d.c.x;
-        bottom = core->size2 / 16.0f;
+        bottom = core->size[2] / 16.0f;
         dz = point.d.c.z - center.d.c.z;
-        top = core->size1 / 16.0f;
+        top = core->size[1] / 16.0f;
         if (dx * dx + dy * dy > radius * radius)
             result = false;
         else if (dz <= top && dz >= bottom)
@@ -145,12 +126,12 @@ bool IsPointInTrigger(const CVector3& point, const TriggerObject_struct* trigger
     case 2: {
         CMatrix matrix;
         trigger->core->rotation.GetMatrix(matrix);
-        matrix.SetPos(CVector3(trigger->core->x, trigger->core->y, trigger->core->z));
+        matrix.SetPos(CVector3(trigger->core->position[0], trigger->core->position[1], trigger->core->position[2]));
         core = trigger->core;
         float hx;
         float hy;
         float hz;
-        Set3(hz, hy, hx, core->size1 / 16.0f / 2.0f, -(core->size2 / 16.0f) / 2.0f, core->size0 / 16.0f / 2.0f);
+        Set3(hz, hy, hx, core->size[1] / 16.0f / 2.0f, -(core->size[2] / 16.0f) / 2.0f, core->size[0] / 16.0f / 2.0f);
         float d0;
         float d1;
         float d2;
@@ -195,7 +176,7 @@ static inline void SendMessages(unsigned short* trigger, bool activate, BSGO_Bas
     unsigned int index = *trigger & 0x7FFF;
     if ((*trigger & 0x8000) >> 15)
         return;
-    if (!g_pTriggerObjects[index].core->enabled)
+    if (!g_pTriggerObjects[index].core->type)
         return;
     if (activate && g_pTriggerObjects[index].core->activate) {
         count = g_pTriggerObjects[index].core->activate->count;

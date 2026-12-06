@@ -112,7 +112,7 @@ public:
     static CLight* Create(unsigned long);
 };
 
-#include "game/BPDFile.h"
+#include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
     unsigned char unknown00[4];

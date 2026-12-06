@@ -33,7 +33,7 @@ struct AIDoodadView;
 enum DWI_ATTACHMENT_CRC_ENUM {};
 class BSGO_Basic;
 
-#include "game/BPDFile.h"
+#include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
     unsigned char unknown00[4];

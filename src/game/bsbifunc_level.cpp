@@ -179,16 +179,11 @@ __declspec(weak) CAIDoodad* CPlayerObject::GetAIDoodad() {
 // object's trigger and core record (type at +12, the creation mode at +53).
 // g_pBSObject is declared through this view; the original symbol is the
 // script machine's current BSObject.
-struct LevelTriggerCoreView {
-    unsigned char unknown00[12];
-    int type;
-    unsigned char unknown10[37];
-    unsigned char creation;
-};
+#include "game/BPDRecords.h"
 
 struct LevelTriggerView {
     unsigned char unknown00[4];
-    LevelTriggerCoreView* core;
+    MOH_core_Struct* core;
 };
 
 #include "game/BSGO_Basic.h"
@@ -207,8 +202,8 @@ void DebugMsg(const char*, ...);
 
 void BIFunc_ModifyTotalKillableEnemyCount(int** stack, void*) {
     int count = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
-    LevelTriggerCoreView* core = g_pBSObject->trigger->core;
-    if (core->type == 3 && core->creation == 2) {
+    MOH_core_Struct* core = g_pBSObject->trigger->core;
+    if (core->type == 3 && core->team == 2) {
         DebugMsg("-------------- Duplicate Creation:  Ignoring for total enemy count\n");
         g_iNumberOfEnemiesSpawned += count;
     }

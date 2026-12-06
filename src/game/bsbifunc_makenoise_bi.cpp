@@ -51,7 +51,7 @@ class ISceneNode;
 #include "game/BSGO_Basic.h"
 
 
-#include "game/BPDFile.h"
+#include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
     unsigned int flags;

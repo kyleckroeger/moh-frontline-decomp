@@ -48,7 +48,7 @@ public:
 
 extern CScene g_scene;
 
-#include "game/BPDFile.h"
+#include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
     unsigned char unknown00[4];

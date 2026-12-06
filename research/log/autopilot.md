@@ -3018,3 +3018,4 @@ Caveats told to the user: 100% may be unreachable (declined forms, unreproducibl
 - 2026-12-06 [port hA4] shared headers: weapon onto CMatrix.h (guard define dropped); objcreate_collvol, objcreate_german onto CPlayerObject.h (Q5 cast of the opaque m_scriptObject).
 - 2026-12-06 [port dB] BPD: 15 units onto include/game/BPDFile.h (bsmachin's records, AIFilter_astar, AIObject_mmgpoint, proxtrig_leafs, 11 bsbifunc core views); core +0x34/+0x35/+0x50 named. Image identical.
 - 2026-12-06 [port hA4] shared headers: particlesystem_reset, particlesystem_beginupdate onto ISceneNode.h (second-base pad).
+- 2026-12-06 [port dB] BPD: header split BPDRecords.h/BPDFile.h (Ptr32<void> only in propdat, bsmachin), typed message lists, record names; bsbifunc_level, proxtrig_point moved (19 units on the header). Image identical.
