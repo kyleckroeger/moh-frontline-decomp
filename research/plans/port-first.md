@@ -40,6 +40,10 @@ scratch/port1/NAME/notes.md.
 | uA2 | 4 unowned data | scratch/port1/uA/notes.md + research/notes/unowned-data.md "What is left" | whole-file merges that free shared file statics (animst, matrix, compartment, dmesh, staticmesh); then the small tables left. Do NOT yet create data-only units or pick owners the evidence doesn't settle (questions 6, 7 below) |
 
 When dA2 or uA2 runs dry, its slot goes to a second header agent (hB, item 1: CWeapon, then CSoldierObject).
+uA2 done 12-06 (e57de27c da32f1e7 815167c3 2d67f3d5; .bss 59,340 -> 53,872, .data 20,234 -> 18,650 B unowned). Q6 adds MSL errno; Q7 adds
+RuntimeErrorFnc, alpha, giPADStarted/OldCallBack, modlist/conlist/SNDMIXfxv2inited. Slot -> hC: staticmesh header
+pass (CMSHMatBin/CMshSimpleBin bases agreed across its 16 units), then the staticmesh whole-file merge that owns its
+statics.
 
 Questions queued for the maintainer (run 2):
 6. (uA) May the decomp add units that contain only data (gcscratchpad g_scratch_pad, AX DSPCode axDspSlave, the
