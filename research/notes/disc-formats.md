@@ -25,7 +25,7 @@ Ranked by units.
 | shape files (decal, skybox, particles) | texture_load.cpp, decal, skybox | ShapeFile | 17 / 4 | no | ? | BE, raw |
 | collision database (CDB) | compartment_sharedsize.cpp, cdbobject_init.cpp, cdbobject_offsetptr.cpp | CDB, objects | 11 / 2 | no | 12+7 offsetPtr | BE, raw |
 | fonts (.gfn) | font.cpp (CFont), MakeFont | font header, glyph table | 10 / 0 | no | ? | BE, raw |
-| skeleton | skeleton.cpp CharRelocateSkeleton | CharSkel_t, joints, hierarchy | 9 / 4 | no | joint, hierarchy, bone pointers | LE, swapped |
+| skeleton | skeleton.cpp CharRelocateSkeleton | CharSkel_t, joints, hierarchy | 9 / 4 | **game/CharSkel.h (done)** | joint, hierarchy, bone pointers | LE, swapped |
 | prop BSP tree | propdat.cpp LoadPropBSPTree | PBSPHeader, nodes, leaves | 8 / 1 | no | node/leaf links | LE, swapped |
 | compartment (CPT) | compartment_sharedsize.cpp, compartment_init.cpp, compartment_offsetptr.cpp | CPTHeader | 7 / 2 | no | 28+9 offsetPtr | BE, raw |
 | dynamic mesh | AnimObjFactory.cpp, dmesh.cpp | CDMesh | 7 / 6 | no | ? | BE, raw |
@@ -78,6 +78,47 @@ Byte order documented: little-endian on the disc, swapped by the loader.
   same type (11 = level settings, 13 = player/level resource) with different partial layouts.
   Merging them into one record per type is the next step for this format.
 
+### Skeleton (CharSkel_t), 2026-12-05 [port dA]
+
+`include/game/CharSkel.h`: `CharSkel_t` (1792 bytes: header, 80 entries, 80 orientation triples),
+`CharJoint_t`, `CharJointHierarchy_t`, `CharBone_t`, `CharSkelEntry_t`, `CharSkelShorts_t`; the
+stored offsets (hierarchy, joints, bones, bone matrix, node parent/children) are `GAME_PTR32`, the
+joint's own offset stays an `int` holding a 32-bit address. Byte order documented (little-endian
+on the disc, swapped once by CharRelocateSkeleton, flag 0x8000).
+
+- Loader skeleton.cpp: relocations written `GAME_FROM_ADDR32(T, GAME_ADDR32(skel) +
+  GAME_ADDR32(field))`. `*(int*)&field` instead of `GAME_ADDR32(field)` costs CharRelocateSkeleton
+  one instruction (the bones loop schedules differently); `GAME_ADDR32(field)` is the original
+  `(int)field`. On the PC that reads a not-yet-relocated Ptr32 through fromAddr32/toAddr32, which
+  round-trips the raw offset (see question 5). `CharSkelShorts_t::EndianSwap` is declared in the
+  header and defined inline in skeleton.cpp (after its ChangeEndian helpers).
+- Users moved: dmesh (the joint record behind a joint's offset is its `CharJointView`, read with
+  `GAME_FROM_ADDR32`; its `data` field is now `GAME_PTR32`, who relocates it is not known),
+  dmcluster (the orientations are `shorts`), animskinned (`jointcount`, `shorts[i].v`). dmesh's
+  removed view had an anonymous struct, so its two stripped `@` labels in config/GMFE69/dmesh.json
+  are renumbered (@291/@292 -> @290/@291). All five units VERIFIED.
+- The other units only name `CharSkel_t` (pointer parameters, forward declarations).
+
+## What blocks the other formats (found while measuring)
+
+- Script built-ins (BIF file, bsbifunc_schedules.cpp): each 16-byte `BIFEntry` starts with a slot
+  that BSInitBIFuncs overwrites with a *function* pointer (`m_function`); about 75 bsbifunc units
+  read the table through their own `BSBuiltinView`. A code address can't live in a 32-bit
+  game-memory offset on the PC (question 6).
+- Object collision data (AnimObjFactory.cpp, location_collision.cpp, animated_volume.cpp): each
+  128-byte box record embeds a `CVolBox` image, vtable slot included (`unknown00[4]` at +0), and
+  `CVolBox::EndianSwap` runs on it in place. On the PC a class with a vtable has another layout,
+  so the record can't be the runtime class (question 7).
+- Texture packs (texpack.cpp): the in-file `CTexture` records are the runtime class `CTexture`
+  (`Set` fills them in), and `shape` is relocated through the shared `offsetPtr<void>` copy
+  (propdat.cpp). `GAME_PTR32(void)` doesn't compile on the PC (`Ptr32<void>::operator*` forms
+  `void&`), and typing it `ShapeFile` would instantiate another weak `offsetPtr` on the GameCube.
+- Motion data (.mvd): no stored pointers; the four views differ only in the frame array's type,
+  but the frames are `CVector3` + `CQuaternion`, so a shared header needs units already on
+  CVector3.h (shared-headers item 1).
+- Compartment / CDB / static mesh: the largest pointer sets (offsetPtr 28 + 12 + 17), big-endian
+  raw; they wait on question 1 for the byte order, but their `GAME_PTR32` fields don't.
+
 ## Questions for the maintainer / port (not decided here)
 
 1. Big-endian ("BE, raw") formats: the port's note (moh-frontline-pc research_notes/
@@ -94,3 +135,13 @@ Byte order documented: little-endian on the disc, swapped by the loader.
    call sites)?
 4. `g_pNumLevelFileContents` is an `int*` global that the loader sets to the entry *count*
    (`(int*)header->count`), as in the original. The port sees an int-to-pointer cast there.
+5. Relocations read a not-yet-relocated offset field as `GAME_ADDR32(field)` (skeleton.cpp), which
+   on the PC goes through `fromAddr32`/`toAddr32` and gives the raw offset back (debug builds check
+   it against the game memory size, which a file offset passes). Does the port want a separate
+   macro for "the field's raw 32 bits" (e.g. `GAME_RAW32(field)` = `.raw()` on PC, `(int)field` on
+   the GameCube)? toilet.cpp uses `*(int*)&field` where that keeps the bytes.
+6. BIF built-in table: the loaded file's 32-bit `m_function` slot holds a code pointer at run time.
+   On the PC: a side table indexed by entry, a 32-bit index into g_BIFCRCArray, or another scheme?
+7. Disc records that embed runtime class images (CVolBox in the object collision data, CTexture in
+   texture packs): convert at load into native objects, or keep the image and give the class a
+   PC layout without the vtable slot? (Affects how the decomp should declare those records.)

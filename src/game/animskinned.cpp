@@ -33,19 +33,13 @@
 // with the skeleton code's names (the header, rotation, motion channels,
 // state machine, animation data, render and geometry objects).
 #include "game/CMatrix.h"
+#include "game/CharSkel.h"
 class CDrawContext;
 class CAnimObject;
 
 
 struct CharFrame_t;
 
-/* inferred: the skeleton's bone count (+6) and per-bone short triples (+1312) */
-struct CharSkel_t {
-    unsigned char unknown000[6];
-    unsigned short numBones;
-    unsigned char unknown008[1304];
-    short offsets[1][3];
-};
 
 struct AnimHeaderView {
     short field00;
@@ -200,10 +194,10 @@ public:
     static void InitClass();
     /* inferred inline helper: the register numbering of the copy needs one */
     void CopyOffsets(CharSkel_t* skeleton) {
-        for (unsigned int i = 0; i < skeleton->numBones; i++) {
-            m_boneOffsets[i][0] = skeleton->offsets[i][0] << 4;
-            m_boneOffsets[i][1] = skeleton->offsets[i][1] << 4;
-            m_boneOffsets[i][2] = skeleton->offsets[i][2] << 4;
+        for (unsigned int i = 0; i < skeleton->jointcount; i++) {
+            m_boneOffsets[i][0] = skeleton->shorts[i].v[0] << 4;
+            m_boneOffsets[i][1] = skeleton->shorts[i].v[1] << 4;
+            m_boneOffsets[i][2] = skeleton->shorts[i].v[2] << 4;
         }
     }
 

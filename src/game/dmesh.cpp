@@ -36,6 +36,7 @@ class CDmaTag;
 class CDmaPacket;
 
 #include "game/CMatrix.h"
+#include "game/CharSkel.h"
 
 
 class CRenderBinData {
@@ -126,17 +127,10 @@ public:
     int FindTexture(char*);
 };
 
+/* the joint record a skeleton joint's relocated offset points to */
 struct CharJointView {
     unsigned char unknown00[4];
-    unsigned char* data;
-};
-
-struct CharSkel_t {
-    unsigned char unknown00[12];
-    struct {
-        CharJointView* joint;
-        unsigned char unknown04[16];
-    }* joints;
+    GAME_PTR32(unsigned char) data;
 };
 
 struct CameraView {
@@ -314,7 +308,7 @@ void CDMesh::BindSkeleton(CharSkel_t* skeleton) {
                 DebugMsg("ERROR: Skeleton node '%s' not found in skeleton for model '%s'\n", m_jointNames + index * 16, m_name);
             m_refs[i * 4] = map[m_refs[i * 4]];
             unsigned char* ref = &m_refs[i * 4];
-            ref[1] = skeleton->joints[ref[0]].joint->data[2];
+            ref[1] = GAME_FROM_ADDR32(CharJointView, skeleton->joints[ref[0]].offset)->data[2];
         }
         if (m_version == 1) {
             memcpy(positions, m_jointPositions, m_jointCount * 6);

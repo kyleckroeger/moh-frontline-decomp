@@ -7,19 +7,23 @@
 // record members and the per-record conversion helpers are inferred from
 // offsets and the order of the conversions' stack temporaries, and are not
 // original. The byte-order helpers are the inlined ones described in
-// propdat.cpp (inferred).
+// propdat.cpp (inferred), empty where the port defines GAME_LITTLE_ENDIAN.
+// The records are the shared on-disc structs of game/CharSkel.h.
 extern "C" int strcmp(const char*, const char*);
 
 inline void ChangeEndian(short& value) {
+#ifndef GAME_LITTLE_ENDIAN
     unsigned char bytes[2];
     *reinterpret_cast<short*>(bytes) = value;
     unsigned char c = bytes[0];
     bytes[0] = bytes[1];
     bytes[1] = c;
     value = *reinterpret_cast<short*>(bytes);
+#endif
 }
 
 inline void ChangeEndian(int& value) {
+#ifndef GAME_LITTLE_ENDIAN
     unsigned char bytes[4];
     *reinterpret_cast<int*>(bytes) = value;
     unsigned char c = bytes[0];
@@ -29,6 +33,7 @@ inline void ChangeEndian(int& value) {
     bytes[1] = bytes[2];
     bytes[2] = c;
     value = *reinterpret_cast<int*>(bytes);
+#endif
 }
 
 inline void ChangeEndian(unsigned short& value) {
@@ -40,57 +45,14 @@ template <class T> inline void ChangeEndian(T& value) {
 }
 
 
-struct CharJoint_t {
-    int offset;
-    char name[16];
-};
-
-struct CharJointHierarchy_t {
-    unsigned char childcount;
-    unsigned char limit;
-    unsigned char field02[2];
-    CharJointHierarchy_t* parent;
-    CharJointHierarchy_t* children[1];
-};
-
+#include "game/CharSkel.h"
 #include "game/CMatrix.h"
 
-
-struct CharBone_t {
-    unsigned char field00[16];
-    int field10;
-    CMatrix* matrix;
-};
-
-struct CharSkelEntry_t {
-    float a;
-    float b;
-    float c;
-    int d;
-};
-
-struct CharSkelShorts_t {
-    short v[3];
-
-    void EndianSwap() {
-        ChangeEndian(v[0]);
-        ChangeEndian(v[1]);
-        ChangeEndian(v[2]);
-    }
-};
-
-struct CharSkel_t {
-    int field00;
-    unsigned short flags;
-    unsigned short jointcount;
-    CharJointHierarchy_t* hierarchy;
-    CharJoint_t* joints;
-    unsigned int bonecount;
-    CharBone_t* bones;
-    unsigned char field18[8];
-    CharSkelEntry_t entries[80];
-    CharSkelShorts_t shorts[80];
-};
+inline void CharSkelShorts_t::EndianSwap() {
+    ChangeEndian(v[0]);
+    ChangeEndian(v[1]);
+    ChangeEndian(v[2]);
+}
 
 inline void EndianSwap(CharJoint_t& joint) {
     ChangeEndian(joint.offset);
@@ -123,19 +85,19 @@ void CharRelocateSkeleton(CharSkel_t* skel) {
     EndianSwap(*skel);
     if (skel->flags & 0x8000)
         return;
-    skel->joints = (CharJoint_t*)((int)skel + (int)skel->joints);
-    skel->hierarchy = (CharJointHierarchy_t*)((int)skel + (int)skel->hierarchy);
-    skel->bones = (CharBone_t*)((int)skel + (int)skel->bones);
+    skel->joints = GAME_FROM_ADDR32(CharJoint_t, GAME_ADDR32(skel) + GAME_ADDR32(skel->joints));
+    skel->hierarchy = GAME_FROM_ADDR32(CharJointHierarchy_t, GAME_ADDR32(skel) + GAME_ADDR32(skel->hierarchy));
+    skel->bones = GAME_FROM_ADDR32(CharBone_t, GAME_ADDR32(skel) + GAME_ADDR32(skel->bones));
     for (unsigned int i = 0; i < skel->bonecount; i++) {
         EndianSwap(skel->bones[i]);
-        skel->bones[i].matrix = (CMatrix*)((int)skel + (int)skel->bones[i].matrix);
+        skel->bones[i].matrix = GAME_FROM_ADDR32(CMatrix, GAME_ADDR32(skel) + GAME_ADDR32(skel->bones[i].matrix));
         skel->bones[i].matrix->EndianSwap();
     }
     CharTraverseSkeleton(skel->hierarchy, _SkelRelocateHierarchyNode, skel);
     skel->hierarchy->parent = skel->hierarchy;
     for (unsigned int i = 0; i < skel->jointcount; i++) {
         EndianSwap(skel->joints[i]);
-        skel->joints[i].offset = (int)skel + skel->joints[i].offset;
+        skel->joints[i].offset = GAME_ADDR32(skel) + skel->joints[i].offset;
     }
     skel->flags |= 0x8000;
 }
@@ -182,7 +144,7 @@ static inline void EndianSwap(CharJointHierarchy_t& node) {
 
 static void _SkelRelocateHierarchyNode(CharJointHierarchy_t* node, void* base) {
     EndianSwap(*node);
-    node->parent = (CharJointHierarchy_t*)((int)base + (int)node->parent);
+    node->parent = GAME_FROM_ADDR32(CharJointHierarchy_t, GAME_ADDR32(base) + GAME_ADDR32(node->parent));
     for (int i = 0; i < node->childcount; i++)
-        node->children[i] = (CharJointHierarchy_t*)((int)base + (int)node->children[i]);
+        node->children[i] = GAME_FROM_ADDR32(CharJointHierarchy_t, GAME_ADDR32(base) + GAME_ADDR32(node->children[i]));
 }

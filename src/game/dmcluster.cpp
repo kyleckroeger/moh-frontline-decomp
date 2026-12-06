@@ -31,6 +31,7 @@ public:
 
 
 #include "game/CMatrix.h"
+#include "game/CharSkel.h"
 
 
 static CMatrixStack* _dmeshStack;
@@ -38,10 +39,6 @@ static CMatrix _scratchMats[128];
 extern CMatrixStack* g_matStack;
 void _matrix_rot_yzx(CMatrix&, long, long, long); // file-local in the original
 
-struct CharSkel_t {
-    unsigned char unknown00[1312];
-    unsigned char m_orients[1]; /* inferred: the default orientations */
-};
 
 struct DMClusterObject_T {
     unsigned long count;
@@ -86,7 +83,7 @@ void DMClusterSynthesizeMatrices(unsigned long index, DMClusterObject_T* cluster
     if (mesh->m_orientSource == 1)
         base = mesh->m_orients;
     else
-        base = (CharOrient3_t*)cluster->skeleton->m_orients;
+        base = (CharOrient3_t*)cluster->skeleton->shorts;
     count = mesh->m_synthCount;
     entry = mesh->m_synth;
     while (count > 0) {

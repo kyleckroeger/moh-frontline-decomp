@@ -47,3 +47,5 @@ fields there, then convert its loader and its users.
 - level contents (2026-12-05, port dA): include/game/LevelFileContents.h (header, entry, pair;
   byte order documented), the loader (toilet.cpp) and all 24 units that read it; the record
   views' name fields are GAME_PTR32. Per-format status: research/notes/disc-formats.md.
+- skeleton (2026-12-05, port dA): include/game/CharSkel.h, skeleton.cpp's CharRelocateSkeleton and
+  the three units that read a skeleton (dmesh, dmcluster, animskinned).
