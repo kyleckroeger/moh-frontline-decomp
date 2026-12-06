@@ -21,15 +21,10 @@ public:
     CVector3Data d;
 } __attribute__((aligned(8)));
 
-/* Inferred: a database vertex and a triangle's three vertex pointers. */
-struct CDBVector {
-    float x;
-    float y;
-    float z;
-};
+#include "game/CDBFile.h"
 
 struct CDBTri {
-    CDBVector* m_verts[3];
+    GAME_PTR32(CDBVector) m_verts[3];
 };
 
 class CCDBTriangle {

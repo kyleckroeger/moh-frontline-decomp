@@ -23,7 +23,7 @@ Ranked by units.
 | AEMS sound banks | sound.cpp, saems*.c, snddrv.c | bank, module headers | 19 / 5 | no | `(int)bank->modules + (int)bank` (21 in snddrv.c) | BE, raw (EA) |
 | weapon parameters | weaponfactory.cpp | weapon property records | 18 / 14 | no | none found | LE, swapped (27 ChangeEndian) |
 | shape files (decal, skybox, particles) | texture_load.cpp, decal, skybox | ShapeFile | 17 / 4 | no | ? | BE, raw |
-| collision database (CDB) | compartment_sharedsize.cpp, cdbobject_init.cpp, cdbobject_offsetptr.cpp | CDB, objects | 11 / 2 | no | 12+7 offsetPtr | BE, raw |
+| collision database (CDB) | compartment_sharedsize.cpp, cdbobject_init.cpp, cdbobject_offsetptr.cpp | CDB, groups, leaves, branches, tris | 11 / 11 | **game/CDBFile.h (done but CDBTri)** | 12+7 offsetPtr | BE, raw |
 | fonts (.gfn) | font.cpp (CFont), MakeFont | font header, glyph table | 10 / 0 | no | ? | BE, raw |
 | skeleton | skeleton.cpp CharRelocateSkeleton | CharSkel_t, joints, hierarchy | 9 / 4 | **game/CharSkel.h (done)** | joint, hierarchy, bone pointers | LE, swapped |
 | prop BSP tree | propdat.cpp LoadPropBSPTree | PBSPHeader, nodes, leaves | 8 / 1 | no | node/leaf links | LE, swapped |
@@ -120,6 +120,27 @@ view) stay in the units (questions 7, 8).
   `Ptr32<void>` one added).
 - Left: staticmesh_mshnode_copy.cpp keeps its `MSHNode` (copy constructor, `CVector3` members; all
   32-bit fields, so its layout is already right on the PC).
+
+### Collision database (CDB), 2026-12-05 [port dA]
+
+`include/game/CDBFile.h`: `CDB` (116-byte header), `CDBVector`, `CDBNode`, `CDBTriGroup`,
+`CDBPlane`, `CDBLeafNode` and `CDBBranchNode` (both derived from `CDBNode`, as three units had
+them); every stored offset `GAME_PTR32`; byte order documented (big-endian, never swapped). The
+group's word at +16 is its triangle count, negated while marked (four units called it `m_mark`,
+the loader `m_count`; one name now).
+
+- Loader cdbobject_init.cpp (`base = GAME_ADDR32(m_db)`), and cdbobject_leaf, cdbobject_intersect,
+  cdbobject_trigroups, cdbobject_line, cdbobject_csg, cdbgeom_triangle_ctor, surfacetype (the
+  material record, its `SurfaceTypeEntryView`, is now the unit's `CDBMaterial`): 8 units, all
+  VERIFIED. PC-only spellings that keep the bytes: node children cast through `(CDBNode*)` before
+  the derived cast, triangle iterators typed `GAME_PTR32(CDBTri) const*`.
+- **CDBTri is not shared**: cdbobject_init and cdbgeom_triangle_ctor see three vertex pointers
+  at 0/4/8 (relocated by the loader), cdbobject_leaf/intersect/trigroups and
+  cdbgeom_triangle_line a flag byte at +14, but compartment_texswap and compartment_fastvec_tri
+  put a material pointer at +8 and five frame pointers at +0x14 (texture swaps). Either the
+  compartment's triangles are another record under the same name or one view is wrong; until
+  that is settled each unit keeps its view (the vertex pointers are `GAME_PTR32` in both units
+  that declare them; the compartment views' `void*` fields are not converted).
 
 ## What blocks the other formats (found while measuring)
 

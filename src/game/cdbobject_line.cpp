@@ -94,11 +94,7 @@ namespace dwi {
 
 }
 
-// Inferred: a tri group's mark at +16, negated after each test.
-struct CDBTriGroup {
-    unsigned char unknown00[16];
-    int m_mark;
-};
+#include "game/CDBFile.h"
 
 struct CDBBranchNode;
 
@@ -159,7 +155,7 @@ int CCDBObject::TestCollision(const CLine3& other, CCollision& collision, bool f
     dwi::fast_vec<CDBTriGroup*> groups(storage, 2048);
     int result = TestCDBBranchNodeCollision(*m_data->m_root, other, collision, flag, groups);
     for (CDBTriGroup** group = groups.m_data; group != groups.m_data + groups.m_size; group++)
-        (*group)->m_mark = -(*group)->m_mark;
+        (*group)->m_count = -(*group)->m_count;
     OSGetTick();
     g_ProfileBins[24].m_time += OSGetTick();
     g_ProfileBins[24].m_count++;

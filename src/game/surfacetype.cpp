@@ -1,7 +1,11 @@
 // Surface-type queries over the collision database's surface table. Only the
-// table pointer at CDB +0x34 and the 12-byte entry fields used here are
+// table pointer at CDB +0x34 (m_materials, game/CDBFile.h) and the 12-byte entry fields used here are
 // established; entry field names are descriptive.
-struct SurfaceTypeEntryView {
+#include "game/CDBFile.h"
+
+// The CDB's material record (CDBMaterial, named by the offsetPtr instantiation).
+class CDBMaterial {
+public:
     unsigned char unknownFlags : 7;
     unsigned char shootThru : 1;
     unsigned char unknown01;
@@ -9,12 +13,6 @@ struct SurfaceTypeEntryView {
     short soundIndex;
     unsigned char unknown06[2];
     int particleCRC;
-};
-
-class CDB {
-public:
-    unsigned char unknown00[52];
-    SurfaceTypeEntryView* surfaceTypes;
 };
 
 class CSurfaceType {
@@ -29,19 +27,19 @@ public:
 static CDB* g_pCDB;
 
 bool CSurfaceType::IsShootThru(int type) {
-    return g_pCDB->surfaceTypes[type].shootThru;
+    return g_pCDB->m_materials[type].shootThru;
 }
 
 int CSurfaceType::GetSoundIndex(int type) {
-    return g_pCDB->surfaceTypes[type].soundIndex;
+    return g_pCDB->m_materials[type].soundIndex;
 }
 
 int CSurfaceType::GetParticleCRC(int type) {
-    return g_pCDB->surfaceTypes[type].particleCRC;
+    return g_pCDB->m_materials[type].particleCRC;
 }
 
 int CSurfaceType::GetDecalIndex(int type) {
-    return g_pCDB->surfaceTypes[type].decalIndex;
+    return g_pCDB->m_materials[type].decalIndex;
 }
 
 void CSurfaceType::InitClass(CDB* cdb) {

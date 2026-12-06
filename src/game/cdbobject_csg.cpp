@@ -69,11 +69,7 @@ namespace dwi {
 
 }
 
-// Inferred: a tri group's mark at +16, negated after each test.
-struct CDBTriGroup {
-    unsigned char unknown00[16];
-    int m_mark;
-};
+#include "game/CDBFile.h"
 
 struct CDBBranchNode;
 
@@ -136,7 +132,7 @@ int CCDBObject::TestCollision(const CAnimatedVolume& other, CCollision& collisio
     if (TestCDBBranchNodeCollision(*m_data->m_root, other, collision, flag, groups) != 1)
         result = TestCollisionWithTriGroups(groups, other, collision, flag);
     for (CDBTriGroup** group = groups.m_data; group != groups.m_data + groups.m_size; group++)
-        (*group)->m_mark = -(*group)->m_mark;
+        (*group)->m_count = -(*group)->m_count;
     return result;
 }
 
@@ -149,7 +145,7 @@ int CCDBObject::TestCollision(const CVolCapsule& other, CCollision& collision, b
     if (TestCDBBranchNodeCollision(*m_data->m_root, other, collision, flag, groups) != 1)
         result = TestCollisionWithTriGroups(groups, other, collision, flag);
     for (CDBTriGroup** group = groups.m_data; group != groups.m_data + groups.m_size; group++)
-        (*group)->m_mark = -(*group)->m_mark;
+        (*group)->m_count = -(*group)->m_count;
     OSGetTick();
     g_ProfileBins[30].m_time += OSGetTick();
     g_ProfileBins[30].m_count++;
@@ -165,7 +161,7 @@ int CCDBObject::TestCollision(const CVolSphere& other, CCollision& collision, bo
     if (TestCDBBranchNodeCollision(*m_data->m_root, other, collision, flag, groups) != 1)
         result = TestCollisionWithTriGroups(groups, other, collision, flag);
     for (CDBTriGroup** group = groups.m_data; group != groups.m_data + groups.m_size; group++)
-        (*group)->m_mark = -(*group)->m_mark;
+        (*group)->m_count = -(*group)->m_count;
     OSGetTick();
     g_ProfileBins[29].m_time += OSGetTick();
     g_ProfileBins[29].m_count++;
@@ -179,7 +175,7 @@ int CCDBObject::TestCollision(const CVolBox& other, CCollision& collision, bool 
     if (TestCDBBranchNodeCollision(*m_data->m_root, other, collision, flag, groups) != 1)
         result = TestCollisionWithTriGroups(groups, other, collision, flag);
     for (CDBTriGroup** group = groups.m_data; group != groups.m_data + groups.m_size; group++)
-        (*group)->m_mark = -(*group)->m_mark;
+        (*group)->m_count = -(*group)->m_count;
     return result;
 }
 

@@ -121,24 +121,13 @@ struct CDBTri {
     signed char unknown0e_7 : 1;
 };
 
-struct CDBVector {
-    float x, y, z;
-};
+#include "game/CDBFile.h"
 
 inline CVector3::CVector3(const CDBVector& v) {
     d.v[0] = v.x;
     d.v[1] = v.y;
     d.v[2] = v.z;
 }
-
-// Inferred: a tri group's plane, its mark at +16 (negated once gathered)
-// and its triangles from +20.
-struct CDBTriGroup {
-    CDBVector m_normal;
-    float m_d;
-    int m_mark;
-    CDBTri* m_tris[1];
-};
 
 class CCDBTriangle {
 public:
@@ -148,30 +137,7 @@ public:
     unsigned char unknown00[48];
 };
 
-// Inferred: a branch node's plane (the struct name is this project's).
-struct CDBPlane {
-    CDBVector m_normal;
-    float m_d;
-};
-
 inline CPlane::CPlane(const CDBPlane& p) : m_normal(p.m_normal), m_d(p.m_d) {}
-
-// Inferred: a node's type (1 is a branch) and a branch node's children.
-struct CDBNode {
-    int m_type;
-};
-
-struct CDBLeafNode : CDBNode {
-    unsigned char m_box[60];
-    int m_groupCount;
-    CDBTriGroup* m_groups[1];
-};
-
-struct CDBBranchNode : CDBNode {
-    CDBNode* m_front;
-    CDBNode* m_back;
-    CDBPlane m_plane;
-};
 
 /* The branch test's classification of a volume against a node's plane: the
    distance beyond the volume's extent, or 0 when the plane crosses it. The
@@ -225,7 +191,7 @@ inline void GetLeafTris(const CDBLeafNode& leaf, dwi::fast_vec<const CDBTri*>& t
     if (box.TestCollision(sphere, collision, false) != 1) {
         for (int i = 0; i < leaf.m_groupCount; i++) {
             CDBTriGroup* group = leaf.m_groups[i];
-            for (int j = 0; j < group->m_mark; j++) {
+            for (int j = 0; j < group->m_count; j++) {
                 if (tris.size() == tris.capacity())
                     return;
                 const CDBTri* tri = group->m_tris[j];
@@ -251,17 +217,17 @@ void CCDBObject::GetIntersectingTris(dwi::fast_vec<const CDBTri*>& tris, const C
         float side = GetDistanceFromPlane(plane, sphere);
         if (node->m_front && side >= 0.0f) {
             if (node->m_front->m_type == 1) {
-                stack.push_back((const CDBBranchNode*)node->m_front);
+                stack.push_back((const CDBBranchNode*)(CDBNode*)node->m_front);
             } else {
-                const CDBLeafNode* leaf = (const CDBLeafNode*)node->m_front;
+                const CDBLeafNode* leaf = (const CDBLeafNode*)(CDBNode*)node->m_front;
                 GetLeafTris(*leaf, tris, sphere);
             }
         }
         if (node->m_back && side <= 0.0f) {
             if (node->m_back->m_type == 1) {
-                stack.push_back((const CDBBranchNode*)node->m_back);
+                stack.push_back((const CDBBranchNode*)(CDBNode*)node->m_back);
             } else {
-                const CDBLeafNode* leaf = (const CDBLeafNode*)node->m_back;
+                const CDBLeafNode* leaf = (const CDBLeafNode*)(CDBNode*)node->m_back;
                 GetLeafTris(*leaf, tris, sphere);
             }
         }

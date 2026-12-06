@@ -52,3 +52,5 @@ fields there, then convert its loader and its users.
 - static mesh (2026-12-05, port dA): include/game/StaticMeshFile.h, staticmesh_init's relocation and
   display-list build, staticmesh_draw, Soldier_object_attach, Soldier_object_bounds (CMSHMatBin
   records not converted: runtime class built over the file).
+- collision database (2026-12-05, port dA): include/game/CDBFile.h, CCDBObject::Init and seven units
+  that walk or read it; CDBTri stays per unit (conflicting views, disc-formats.md).

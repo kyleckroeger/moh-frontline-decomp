@@ -15,48 +15,10 @@ inline double fabs(double x) { return __fabs(x); }
 class CDBNode;
 class CDBMaterial;
 
-struct CDBVector {
-    float x, y, z;
-};
+#include "game/CDBFile.h"
 
 struct CDBTri {
-    CDBVector* m_verts[3];
-};
-
-struct CDBTriGroup {
-    unsigned char unknown00[16];
-    int m_count;
-    CDBTri* m_tris[1];
-};
-
-struct CDBLeafNode {
-    unsigned char unknown00[64];
-    int m_groupCount;
-    CDBTriGroup* m_groups[1];
-};
-
-struct CDBBranchNode {
-    int m_type;
-    CDBNode* m_front;
-    CDBNode* m_back;
-    unsigned char unknown0c[16];
-};
-
-class CDB {
-public:
-    unsigned char unknown00[20];
-    int m_groupCount;
-    int m_leafCount;
-    int m_branchCount;
-    int unknown20;
-    CDBTri* m_tris;
-    CDBTriGroup* m_groups;
-    CDBLeafNode* m_leaves;
-    CDBBranchNode* m_branches;
-    CDBMaterial* m_materials;
-    CDBVector m_size;
-    CDBVector m_rows[3];
-    CDBVector m_position;
+    GAME_PTR32(CDBVector) m_verts[3];
 };
 
 template <class T> void offsetPtr(T*& pointer, int base);
@@ -78,7 +40,7 @@ public:
 
 void CCDBObject::Init(CDB* db) {
     m_db = db;
-    int base = (int)m_db;
+    int base = GAME_ADDR32(m_db);
     offsetPtr(m_db->m_tris, base);
     offsetPtr(m_db->m_groups, base);
     offsetPtr(m_db->m_leaves, base);
