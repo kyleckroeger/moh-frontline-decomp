@@ -519,3 +519,25 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   drafts worse (27, 59, 74).
 - ixfit.py in scratch/loop7/dB2 skipped unnamed codegen nodes; fixed copies: scratch/loop8/tA/rot/ixfit.py,
   scratch/loop8/tC/ixfit.py.
+
+## Tier B run (2026-12-05, scratch/loop9)
+
+- **A reused variable's later web is a late '@' temp: use it to number a value after the IR loop IVs or after
+  every inline local** (bA, SNDMIXI_volramp 13 -> 0, landed; random/iSNDrandom 21 -> 1). When a variable is
+  assigned on two separate webs, the first web keeps the variable's number and every later web gets a new '@'
+  temp created after the IR optimizer's IVs, hoists and inline locals (lower index, so it colours after them and
+  before the user locals). volramp: the struct-field wrapper `m.p = &sndmix` was a promoted '@' created before the
+  pan loop's IVs (colour r29, original r27); also setting `m.p = &sndmix` on the early-return path (the first loop's
+  bound `m.p->outputs`) made the post-decode `m.p = &sndmix` a later web, numbered after the IVs: 0. iSNDrandom:
+  reusing the carry-in parameter as the sum (`c = (unsigned char)c; c += b + a;`) made each step's sum a late temp
+  in program order, which is the order the fit asked for (sum1 after carry2 and a2, before sum2). The first web must
+  be real (a constant-propagated first value, e.g. a parameter that is 0, leaves the variable's own number). Look
+  for it when a fit says a value must be numbered below temps created later in the IR (IVs, hoists, another
+  inline's locals) but above the user locals.
+- **GC 1.3 allocator tracer** (bA): research/tools/alloc/tr13.py and nmap13.py are tr.py / nmap.py for the 1.3
+  compiler (colour entry 0x506f50, numbering 0x4fcba0, globals = 1.3.2's less 0x2000 / 0x2008). gfit.py is a greedy
+  multi-change fit.py (index moves + degree adds). The 1.3.2 colouring model (index order, lowest free volatile)
+  reproduces 1.3's colours exactly on random/iSNDrandom.
+- Two webs whose values meet in one add (`addi t,a,0; add s,b,t`) cannot share a register when t's lowest free
+  colour is lower (iSNDrandom step 1: the ADDI web always takes r6); the original's `addi r7,r4,0; add r7,r3,r7` is
+  one web, and `c += b` gives `add c,c,b`. No spelling found for one web with b first (scratch/loop9/bA/notes.md).

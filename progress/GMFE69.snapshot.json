@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1352840,
+    "matching_code_bytes": 1353248,
     "total_executable_code_bytes": 1414572,
-    "percent": 95.63599449162008,
+    "percent": 95.66483713801772,
     "categories": {
-      "reconstructed_game": 1116080,
+      "reconstructed_game": 1116488,
       "restored_library": 236760
     },
-    "matching_functions": 4965
+    "matching_functions": 4966
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -263,7 +263,7 @@
     "src/ea/smemman.c": "761aa9f6f526f20faf116a96ecccf9d0436e31802f40a266af28f39899f5275c",
     "src/ea/smix_restorefx2.c": "ab52a882e68bb529411a2a5dc2fc5732ef69f481f28e769c4e68fed04a0fb2ba",
     "src/ea/smixc.c": "d72ae89323bd6d4b639820f99931a5b3e179e87bad9466dd45091ab22f60f90d",
-    "src/ea/smixer.c": "42f20d586014ed92c3f870b261de87733f26d111fdf95ebe384c1da426216d28",
+    "src/ea/smixer.c": "17d8dd0c36c5945140da11b3d9411bf383da79f4ee3d302b9e03844d7ff85061",
     "src/ea/smixer_create.c": "f91636251d802cefdba99fdedd61ce052f522bfc16c7e72a033f09f4abd73843",
     "src/ea/smixer_destroy.c": "a6a97733c892887be40ae6f1db014e248827a1ffaec14fca7a25cbf8f314a1a8",
     "src/ea/smixer_dry.c": "f550454e9a28a0dbe8b0f1961e30a48087bf300111badf38e7d0d81a913e2ee2",
@@ -2303,7 +2303,7 @@
     "config/GMFE69/smemman.json": "3046eeee979626e7f25c50e37aa72945428b8b2b6ec8b8872c5dc70ea6c7d04a",
     "config/GMFE69/smix_restorefx2.json": "596ff3091ef29ef96c11bc7cd65b48c8d538ab46d2520b71bf9b0839784cb9da",
     "config/GMFE69/smixc.json": "02df5e7acacf931ac3a7d7e050a3362b8bb65dabdaf1fcebe5bbea843ba2b101",
-    "config/GMFE69/smixer.json": "2ff9d9a8c952ddc00ce6c9de4df2ab0090ae102c9a5b040edcbc642f0cd59922",
+    "config/GMFE69/smixer.json": "bed03915186839e2881baec99fe07ef0d598959c8ab01d1a3757aea6a1d7ab21",
     "config/GMFE69/smixer_create.json": "518a6d506e6644127d22e7e02c46242859f090fffdf5b73969a7b1b5fffcfae5",
     "config/GMFE69/smixer_destroy.json": "c7f9054b12e6e06e84a406f33d38d123829e0f63c96720a8bf90cb8999d2300c",
     "config/GMFE69/smixer_dry.json": "e1947c4ff72736a6a361619c53fe0f113d5333b1c34b888ef96773ecc1aeb83d",
@@ -19902,8 +19902,8 @@
     {
       "id": "smixer",
       "category": "reconstructed_game",
-      "functions": 2,
-      "code_bytes": 64,
+      "functions": 3,
+      "code_bytes": 472,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -19935,8 +19935,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "10aec61288ce07c8145e8f56e0946d6587644b1478bfc9cdace41080f8be85c2",
-      "linked_sha256": "949c0244c3406e9d2287d5d24bff0df7e782709d3565977888b1c2f763004592"
+      "object_sha256": "2992ddff2a2ce9583d9e125c21d1acf18627f199af1066d1a92e39828131af8d",
+      "linked_sha256": "5bffd175111a74619d31b52b9c56eda3a0b3107ae03c7d83359be29ec9a863d2"
     },
     {
       "id": "rcmp_main",
@@ -43927,20 +43927,6 @@
             "kind": "function",
             "name": "iSNDrandom__Fv",
             "evidence": "unknown-file"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/smixer.c [symbol evidence]",
-        "file_record": 510,
-        "file_name": "smixer.c",
-        "ranges": [
-          {
-            "address": "0x80160114",
-            "size": 408,
-            "kind": "function",
-            "name": "SNDMIXI_volramp__FP11SNDMIXVOICE",
-            "evidence": "between-same-file"
           }
         ]
       },

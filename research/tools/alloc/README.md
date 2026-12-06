@@ -111,3 +111,13 @@ open rows on 2026-11-18 is research/notes/matching-triage-2026-11-18.tsv.
   coalesced copies placed in one region; says where extra copies must go before trying spellings.
 - `rt.py <func> <src> [unit]`: post-RA reschedule triage: replays the post-allocation pass on every block our build
   scheduled only before allocation and says whether that gives the original's order (`== ORIG (exact)`).
+
+## GC 1.3 (tier B run 2026-12-05, bA)
+
+- `tr13.py`, `nmap13.py`: tr.py / nmap.py for compiler_version 1.3 units (random, iSNDrandom, spktplay). The int3
+  copy of build/compiler/GC/1.3 is made in `$TR13_CC` (default scratch/tr13cc) on first use; addresses: colour entry
+  0x506f50, vreg numbering 0x4fcba0, per-class tables 0x5e6778 / 0x5e67d0 / 0x5e6a7c, class byte 0x5e7317. No
+  nosched patch (the real scheduler). nmap13 needs UNIT/REC like nmap.py; give it a 1.3 template only through the
+  tracer (it always runs the 1.3 compiler with the unit's flags).
+- `gfit.py <json> <nmap> [steps]`: greedy fit.py (GPR, K=29): applies the best index move or degree add each step and
+  prints the remaining wrong nodes.

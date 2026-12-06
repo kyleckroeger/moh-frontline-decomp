@@ -37,12 +37,24 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x801602ac",
-      "size": 64,
+      "address": "0x80160114",
+      "size": 472,
+      "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x80351a80",
+      "size": 4,
       "type": 1
     }
   ],
   "functions": [
+    {
+      "name": "SNDMIXI_volramp__FP11SNDMIXVOICE",
+      "address": "0x80160114",
+      "size": 408,
+      "binding": 1
+    },
     {
       "name": "SNDI_New__FUl",
       "address": "0x801602ac",
@@ -57,8 +69,13 @@
     }
   ],
   "externals": {
+    "MIXI_interpolatemix__FffPfPf": "0x8015fee4",
     "SNDMEMI_allocz__Fi": "0x80158d64",
-    "SNDMEMI_free__FPv": "0x80158ff0"
+    "SNDMEMI_free__FPv": "0x80158ff0",
+    "_restgpr_26": "0x80138a58",
+    "_savegpr_26": "0x80138a0c",
+    "sndfx": "0x803410b0",
+    "sndmix": "0x80340eb0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],

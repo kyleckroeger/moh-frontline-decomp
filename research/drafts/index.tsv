@@ -38,7 +38,6 @@ real_lines	size	address	function	compile_settings_from	draft
 37	280	800c13b4	GetExtents__7CVolBoxCFR8CVector3R8CVector3	config/GMFE69/box_dispatch.json	research/drafts/GetExtents.800c13b4.cpp
 53	1700	8015d530	SNDVOICEI_alloc__FiiPiii	config/GMFE69/salloc.json	research/drafts/SNDVOICEI_alloc.8015d530.c
 80	340	8015f934	iSNDrandom__Fv	config/GMFE69/srandom.json	research/drafts/iSNDrandom.8015f934.c
-20	408	80160114	SNDMIXI_volramp__FP11SNDMIXVOICE	config/GMFE69/smixer.json	research/drafts/SNDMIXI_volramp.80160114.c
 102	2308	800c290c	TestCollision__7CVolBoxCFRC11CVolCapsuleR10CCollisionb	config/GMFE69/box_dispatch.json	research/drafts/TestCollision.800c290c.cpp
 4	1492	800f5930	Link__8CPartBinFP7CDmaTagR10CDmaPacket	config/GMFE69/dmesh_bins.json	research/drafts/CPartBin_Link.800f5930.cpp
 	1128	80077178	__sinit_compartment_cpp	config/GMFE69/compartment_render.json	research/drafts/compartment_init.cpp
