@@ -1,10 +1,9 @@
-// UpdateBoundingBox (CParticleSystem): 47 real lines, structural 0 (bD, tier B run 2026-12-05; was 56 with a
-// hand-ordered scalar IsMoving block). The IsMoving block is now vector code in the style of the first block
-// (Scale / +=): t and age through a returning inline Sec() (fresh vregs keep t volatile), the kinematics in an
-// inline Kin(start, vel, end, sv, sa, t, age); `CVector3 at(t2, t2, t2); at.MulV(sa);` (broadcast then
-// componentwise, inferred MulV) so the t2*sa products are not substituted into start += at and the
-// pre-RA order interleaves t*sv / t2*sa as the original.
-// POLICY QUESTION (scratch/loop9/bD/notes.md): inferred Sec/Kin helpers and the broadcast+MulV spelling.
+// UpdateBoundingBox (CParticleSystem): 47 real lines ON THE SHARED CVector3.h (mA, loop10 2026-12-06: own view
+// dropped, same score; bD tier B run 2026-12-05 took it 56 -> 47). The IsMoving block is vector code in the style of
+// the first block (Scale / +=): t and age through a returning inline Sec() (fresh vregs keep t volatile), the
+// kinematics in an inline Kin(start, vel, end, sv, sa, t, age); `CVector3 at(t2, t2, t2); MulV(at, sa);` (broadcast
+// then componentwise, a file-local inline: ruling 3, 2026-12-06) so the t2*sa products are not substituted into
+// start += at and the pre-RA order interleaves t*sv / t2*sa as the original. Sec/Kin: ruling 3.
 // Left: t f9 vs f8 and sv.x f8 vs f11 (index order; nmap feasible, ixclimb 92 -> 97 of 99).
 class CPSManager {
 public:
@@ -16,38 +15,14 @@ public:
 
 extern CPSManager g_ParticleSystemManager;
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(float x, float y, float z) {
-        d.v[0] = x;
-        d.v[1] = y;
-        d.v[2] = z;
-    }
+#include "game/CVector3.h"
 
-    void MulV(const CVector3& v) {
-        d.v[0] *= v.d.v[0];
-        d.v[1] *= v.d.v[1];
-        d.v[2] *= v.d.v[2];
-    }
-    float& operator[](int i) { return ((float*)this)[i]; }
-    void Scale(const CVector3& v, float k) {
-        d.v[0] = k * v.d.v[0];
-        d.v[1] = k * v.d.v[1];
-        d.v[2] = k * v.d.v[2];
-    }
-    CVector3& operator+=(const CVector3& v) {
-        d.v[0] += v.d.v[0];
-        d.v[1] += v.d.v[1];
-        d.v[2] += v.d.v[2];
-        return *this;
-    }
-
-    union {
-        double pair[2];
-        float v[4];
-    } d;
-} __attribute__((aligned(8)));
+// inferred: componentwise multiply in place (ruling 3)
+static inline void MulV(CVector3& a, const CVector3& v) {
+    a.x *= v.x;
+    a.y *= v.y;
+    a.z *= v.z;
+}
 
 class CMatrix;
 class CColor;
@@ -161,7 +136,7 @@ static inline float Sec(float d) { return d / 60.0f; }
 static inline void Kin(CVector3& start, CVector3& vel, CVector3& end, const CVector3& sv, const CVector3& sa, float t, float age) {
     float t2 = t * t;
     CVector3 at(t2, t2, t2);
-    at.MulV(sa);
+    MulV(at, sa);
     start.Scale(sv, t);
     start += at;
     vel.Scale(sa, 2.0f * t);
@@ -191,69 +166,69 @@ void CParticleSystem::UpdateBoundingBox() {
         p1.Scale(v1, life);
         p0 += at;
         p1 += at;
-        m_min.d.v[0] = m_min.d.v[0] < p0.d.v[0] ? m_min.d.v[0] : p0.d.v[0];
-        m_min.d.v[1] = m_min.d.v[1] < p0.d.v[1] ? m_min.d.v[1] : p0.d.v[1];
-        m_min.d.v[2] = m_min.d.v[2] < p0.d.v[2] ? m_min.d.v[2] : p0.d.v[2];
-        m_max.d.v[0] = m_max.d.v[0] > p1.d.v[0] ? m_max.d.v[0] : p1.d.v[0];
-        m_max.d.v[1] = m_max.d.v[1] > p1.d.v[1] ? m_max.d.v[1] : p1.d.v[1];
-        m_max.d.v[2] = m_max.d.v[2] > p1.d.v[2] ? m_max.d.v[2] : p1.d.v[2];
+        m_min.x = m_min.x < p0.x ? m_min.x : p0.x;
+        m_min.y = m_min.y < p0.y ? m_min.y : p0.y;
+        m_min.z = m_min.z < p0.z ? m_min.z : p0.z;
+        m_max.x = m_max.x > p1.x ? m_max.x : p1.x;
+        m_max.y = m_max.y > p1.y ? m_max.y : p1.y;
+        m_max.z = m_max.z > p1.z ? m_max.z : p1.z;
         CVector3 lo(0.0f, 0.0f, 0.0f);
         CVector3 hi(0.0f, 0.0f, 0.0f);
-        if ((float)__fabs(a.d.v[0]) > 1e-05f) {
-            Turn(a.d.v[0], v0.d.v[0], life, lo[0], hi[0]);
-            Turn(a.d.v[0], v1.d.v[0], life, lo[0], hi[0]);
+        if ((float)__fabs(a.x) > 1e-05f) {
+            Turn(a.x, v0.x, life, lo[0], hi[0]);
+            Turn(a.x, v1.x, life, lo[0], hi[0]);
         }
-        if ((float)__fabs(a.d.v[1]) > 1e-05f) {
-            Turn(a.d.v[1], v0.d.v[1], life, lo[1], hi[1]);
-            Turn(a.d.v[1], v1.d.v[1], life, lo[1], hi[1]);
+        if ((float)__fabs(a.y) > 1e-05f) {
+            Turn(a.y, v0.y, life, lo[1], hi[1]);
+            Turn(a.y, v1.y, life, lo[1], hi[1]);
         }
-        if ((float)__fabs(a.d.v[2]) > 1e-05f) {
-            Turn(a.d.v[2], v0.d.v[2], life, lo[2], hi[2]);
-            Turn(a.d.v[2], v1.d.v[2], life, lo[2], hi[2]);
+        if ((float)__fabs(a.z) > 1e-05f) {
+            Turn(a.z, v0.z, life, lo[2], hi[2]);
+            Turn(a.z, v1.z, life, lo[2], hi[2]);
         }
-        m_min.d.v[0] = m_min.d.v[0] < lo.d.v[0] ? m_min.d.v[0] : lo.d.v[0];
-        m_min.d.v[1] = m_min.d.v[1] < lo.d.v[1] ? m_min.d.v[1] : lo.d.v[1];
-        m_min.d.v[2] = m_min.d.v[2] < lo.d.v[2] ? m_min.d.v[2] : lo.d.v[2];
-        m_max.d.v[0] = m_max.d.v[0] > hi.d.v[0] ? m_max.d.v[0] : hi.d.v[0];
-        m_max.d.v[1] = m_max.d.v[1] > hi.d.v[1] ? m_max.d.v[1] : hi.d.v[1];
-        m_max.d.v[2] = m_max.d.v[2] > hi.d.v[2] ? m_max.d.v[2] : hi.d.v[2];
+        m_min.x = m_min.x < lo.x ? m_min.x : lo.x;
+        m_min.y = m_min.y < lo.y ? m_min.y : lo.y;
+        m_min.z = m_min.z < lo.z ? m_min.z : lo.z;
+        m_max.x = m_max.x > hi.x ? m_max.x : hi.x;
+        m_max.y = m_max.y > hi.y ? m_max.y : hi.y;
+        m_max.z = m_max.z > hi.z ? m_max.z : hi.z;
         CVector3 q0;
         CVector3 q1;
         GetParticlePosition(q0, q1);
-        m_min.d.v[0] += q0.d.v[0];
-        m_min.d.v[1] += q0.d.v[1];
-        m_min.d.v[2] += q0.d.v[2];
-        m_max.d.v[0] += q1.d.v[0];
-        m_max.d.v[1] += q1.d.v[1];
-        m_max.d.v[2] += q1.d.v[2];
+        m_min.x += q0.x;
+        m_min.y += q0.y;
+        m_min.z += q0.z;
+        m_max.x += q1.x;
+        m_max.y += q1.y;
+        m_max.z += q1.z;
         CVector3 s0;
         CVector3 s1;
         float scale;
         GetParticleSize(s0, s1, scale);
         float radius;
-        if (s1.d.v[0] > s1.d.v[1])
-            radius = 0.5f * s1.d.v[0];
+        if (s1.x > s1.y)
+            radius = 0.5f * s1.x;
         else
-            radius = 0.5f * s1.d.v[1];
+            radius = 0.5f * s1.y;
         if (scale > 1.0f)
             radius *= scale;
-        m_min.d.v[0] -= radius;
-        m_min.d.v[1] -= radius;
-        m_min.d.v[2] -= radius;
-        m_max.d.v[0] += radius;
-        m_max.d.v[1] += radius;
-        m_max.d.v[2] += radius;
+        m_min.x -= radius;
+        m_min.y -= radius;
+        m_min.z -= radius;
+        m_max.x += radius;
+        m_max.y += radius;
+        m_max.z += radius;
         m_localMin = m_min;
         m_localMax = m_max;
-        m_center.d.v[0] = m_max.d.v[0] - m_min.d.v[0];
-        m_center.d.v[1] = m_max.d.v[1] - m_min.d.v[1];
-        m_center.d.v[2] = m_max.d.v[2] - m_min.d.v[2];
-        m_center.d.v[0] *= 0.5f;
-        m_center.d.v[1] *= 0.5f;
-        m_center.d.v[2] *= 0.5f;
-        m_center.d.v[0] += m_min.d.v[0];
-        m_center.d.v[1] += m_min.d.v[1];
-        m_center.d.v[2] += m_min.d.v[2];
+        m_center.x = m_max.x - m_min.x;
+        m_center.y = m_max.y - m_min.y;
+        m_center.z = m_max.z - m_min.z;
+        m_center.x *= 0.5f;
+        m_center.y *= 0.5f;
+        m_center.z *= 0.5f;
+        m_center.x += m_min.x;
+        m_center.y += m_min.y;
+        m_center.z += m_min.z;
         ValidateBoundingBox(true);
     }
     if (IsMoving()) {
@@ -269,40 +244,40 @@ void CParticleSystem::UpdateBoundingBox() {
         Kin(start, vel, end, sv, sa, t, age);
         CVector3 lo = start;
         CVector3 hi = start;
-        lo.d.v[0] = lo.d.v[0] < end.d.v[0] ? lo.d.v[0] : end.d.v[0];
-        lo.d.v[1] = lo.d.v[1] < end.d.v[1] ? lo.d.v[1] : end.d.v[1];
-        lo.d.v[2] = Min(lo.d.v[2], end.d.v[2]);
-        hi.d.v[0] = Max(hi.d.v[0], end.d.v[0]);
-        hi.d.v[1] = hi.d.v[1] > end.d.v[1] ? hi.d.v[1] : end.d.v[1];
-        hi.d.v[2] = hi.d.v[2] > end.d.v[2] ? hi.d.v[2] : end.d.v[2];
+        lo.x = lo.x < end.x ? lo.x : end.x;
+        lo.y = lo.y < end.y ? lo.y : end.y;
+        lo.z = Min(lo.z, end.z);
+        hi.x = Max(hi.x, end.x);
+        hi.y = hi.y > end.y ? hi.y : end.y;
+        hi.z = hi.z > end.z ? hi.z : end.z;
         CVector3 tlo = lo;
         CVector3 thi = hi;
-        if ((float)__fabs(sa.d.v[0]) > 1e-05f)
-            Turn(sa.d.v[0], vel.d.v[0], age, tlo.d.v[0], thi.d.v[0]);
-        if ((float)__fabs(sa.d.v[1]) > 1e-05f)
-            Turn(sa.d.v[1], vel.d.v[1], age, tlo.d.v[1], thi.d.v[1]);
-        if ((float)__fabs(sa.d.v[2]) > 1e-05f)
-            Turn(sa.d.v[2], vel.d.v[2], age, tlo.d.v[2], thi.d.v[2]);
-        lo.d.v[0] = lo.d.v[0] < tlo.d.v[0] ? lo.d.v[0] : tlo.d.v[0];
-        lo.d.v[1] = lo.d.v[1] < tlo.d.v[1] ? lo.d.v[1] : tlo.d.v[1];
-        lo.d.v[2] = lo.d.v[2] < tlo.d.v[2] ? lo.d.v[2] : tlo.d.v[2];
-        hi.d.v[0] = Max(hi.d.v[0], thi.d.v[0]);
-        hi.d.v[1] = hi.d.v[1] > thi.d.v[1] ? hi.d.v[1] : thi.d.v[1];
-        hi.d.v[2] = hi.d.v[2] > thi.d.v[2] ? hi.d.v[2] : thi.d.v[2];
-        m_min.d.v[0] = lo.d.v[0] + m_localMin.d.v[0];
-        m_min.d.v[1] = lo.d.v[1] + m_localMin.d.v[1];
-        m_min.d.v[2] = lo.d.v[2] + m_localMin.d.v[2];
-        m_max.d.v[0] = hi.d.v[0] + m_localMax.d.v[0];
-        m_max.d.v[1] = hi.d.v[1] + m_localMax.d.v[1];
-        m_max.d.v[2] = hi.d.v[2] + m_localMax.d.v[2];
-        m_center.d.v[0] = m_max.d.v[0] - m_min.d.v[0];
-        m_center.d.v[1] = m_max.d.v[1] - m_min.d.v[1];
-        m_center.d.v[2] = m_max.d.v[2] - m_min.d.v[2];
-        m_center.d.v[0] *= 0.5f;
-        m_center.d.v[1] *= 0.5f;
-        m_center.d.v[2] *= 0.5f;
-        m_center.d.v[0] += m_min.d.v[0];
-        m_center.d.v[1] += m_min.d.v[1];
-        m_center.d.v[2] += m_min.d.v[2];
+        if ((float)__fabs(sa.x) > 1e-05f)
+            Turn(sa.x, vel.x, age, tlo.x, thi.x);
+        if ((float)__fabs(sa.y) > 1e-05f)
+            Turn(sa.y, vel.y, age, tlo.y, thi.y);
+        if ((float)__fabs(sa.z) > 1e-05f)
+            Turn(sa.z, vel.z, age, tlo.z, thi.z);
+        lo.x = lo.x < tlo.x ? lo.x : tlo.x;
+        lo.y = lo.y < tlo.y ? lo.y : tlo.y;
+        lo.z = lo.z < tlo.z ? lo.z : tlo.z;
+        hi.x = Max(hi.x, thi.x);
+        hi.y = hi.y > thi.y ? hi.y : thi.y;
+        hi.z = hi.z > thi.z ? hi.z : thi.z;
+        m_min.x = lo.x + m_localMin.x;
+        m_min.y = lo.y + m_localMin.y;
+        m_min.z = lo.z + m_localMin.z;
+        m_max.x = hi.x + m_localMax.x;
+        m_max.y = hi.y + m_localMax.y;
+        m_max.z = hi.z + m_localMax.z;
+        m_center.x = m_max.x - m_min.x;
+        m_center.y = m_max.y - m_min.y;
+        m_center.z = m_max.z - m_min.z;
+        m_center.x *= 0.5f;
+        m_center.y *= 0.5f;
+        m_center.z *= 0.5f;
+        m_center.x += m_min.x;
+        m_center.y += m_min.y;
+        m_center.z += m_min.z;
     }
 }

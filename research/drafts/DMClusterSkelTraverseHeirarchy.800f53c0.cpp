@@ -1,3 +1,6 @@
+// mA loop10 2026-12-06: on the shared CVector3.h and CMatrix.h (score unchanged 6); `pos.Set(...)` is the header's
+// Set(float, float, float) (the header operator= copies the whole union and scores 121). The CharSkel_t view stays:
+// include/game/CharSkel.h has a different layout (to reconcile at the dmcluster merge).
 // A fragment of dmcluster.cpp (0x800f53c0): DMClusterSkelTraverseHeirarchy
 // walks a skeleton's bones in order: the cluster matrix stack is popped back
 // to each bone's parent depth, the bone's position is transformed by the
@@ -9,44 +12,9 @@
 // _matrix_rot_yzx are file-local in the original and declared extern here;
 // the skeleton, bone and orientation views are inferred. The rest of the file
 // is in other units.
-union CVector3Data {
-    double pair[2];
-    float v[4];
-};
+#include "game/CVector3.h"
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(float x, float y, float z) {
-        d.v[0] = x;
-        d.v[1] = y;
-        d.v[2] = z;
-    }
-    CVector3(const CVector3& other) : d(other.d) {}
-    CVector3& operator=(const CVector3& o) {
-        d.v[0] = o.d.v[0];
-        d.v[1] = o.d.v[1];
-        d.v[2] = o.d.v[2];
-        return *this;
-    }
-
-    CVector3Data d;
-} __attribute__((aligned(8)));
-
-class CMatrix {
-public:
-    CMatrix(int unknown = 0) {
-        if (!s_ClassInit)
-            InitClass();
-    }
-    CMatrix& operator=(const CMatrix&);
-    void TransformPoint(CVector3&, CVector3) const;
-    void SetPos(CVector3);
-    static void InitClass();
-    static bool s_ClassInit;
-
-    float m[4][4];
-} __attribute__((aligned(16)));
+#include "game/CMatrix.h"
 
 class CMatrixStack {
 public:
@@ -108,11 +76,11 @@ void DMClusterSkelTraverseHeirarchy(CharOrient3_t* orient, CharSkel_t* skeleton,
     _dmeshStack->Store(scratch);
     scratch++;
     depth = -1;
-    low.d.v[3] = 3.4028235e38f;
-    low.d.v[2] = 3.4028235e38f;
-    low.d.v[1] = 3.4028235e38f;
-    low.d.v[0] = 3.4028235e38f;
-    high.d.v[0] = high.d.v[1] = high.d.v[2] = high.d.v[3] = -3.4028235e38f;
+    low.w = 3.4028235e38f;
+    low.z = 3.4028235e38f;
+    low.y = 3.4028235e38f;
+    low.x = 3.4028235e38f;
+    high.x = high.y = high.z = high.w = -3.4028235e38f;
     while (count--) {
         a = orient->a;
         b = orient->b;
@@ -122,7 +90,7 @@ void DMClusterSkelTraverseHeirarchy(CharOrient3_t* orient, CharSkel_t* skeleton,
             _dmeshStack->Pop();
             depth--;
         }
-        pos = CVector3(bone->x, bone->y, bone->z);
+        pos.Set(bone->x, bone->y, bone->z);
         _dmeshStack->Push();
         depth++;
         TransformByTop(pos);
@@ -132,10 +100,10 @@ void DMClusterSkelTraverseHeirarchy(CharOrient3_t* orient, CharSkel_t* skeleton,
         matrix.SetPos(pos);
         _dmeshStack->Load(&matrix);
         for (int i = 0; i < 3; i++) {
-            if (low.d.v[i] > pos.d.v[i])
-                low.d.v[i] = pos.d.v[i];
-            else if (high.d.v[i] < pos.d.v[i])
-                high.d.v[i] = pos.d.v[i];
+            if (low[i] > pos[i])
+                low[i] = pos[i];
+            else if (high[i] < pos[i])
+                high[i] = pos[i];
         }
         _dmeshStack->Store(matrices);
         *scratch = *matrices;
@@ -144,13 +112,13 @@ void DMClusterSkelTraverseHeirarchy(CharOrient3_t* orient, CharSkel_t* skeleton,
         scratch++;
     }
     if (minimum) {
-        minimum->d.v[0] = low.d.v[0];
-        minimum->d.v[1] = low.d.v[1];
-        minimum->d.v[2] = low.d.v[2];
+        minimum->x = low.x;
+        minimum->y = low.y;
+        minimum->z = low.z;
     }
     if (maximum) {
-        maximum->d.v[0] = high.d.v[0];
-        maximum->d.v[1] = high.d.v[1];
-        maximum->d.v[2] = high.d.v[2];
+        maximum->x = high.x;
+        maximum->y = high.y;
+        maximum->z = high.z;
     }
 }
