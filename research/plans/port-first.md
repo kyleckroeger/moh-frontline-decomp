@@ -132,6 +132,17 @@ Coordinator decisions on hB's questions (reversible, 12-06; maintainer may overr
     CCharacterShadow): accepted as interim (CSprite/CTexture precedent); replaced when their headers land.
 (c) Member names: the class's defining file wins, except where its name is a placeholder; then the majority of views.
 
+uA3 done 12-06 (83b3f2a4, 35746fd6, d8d68f06): data-only units (port_unit/project_build `data_only`), 11 new units;
+.data 18,410 -> 8,146, .bss 53,872 -> 36,672 B unowned. File records (STT_FILE + section markers) settled most owners.
+Coordinator decisions on uA3's questions (reversible): (d) the `data_only` manifest flag with 0-function Game.md rows is
+the convention; (e) restored SDK headers follow the SDK this image links: set AX_DSP_SLAVE_LENGTH to 3312 when a unit
+first includes dolphin/ax.h, noted in the header.
+Item 4 is now blocked on unmatched code (merges for compartment, dmesh, anim_callback, player ...), so the slot returns
+to matching: agent mA, run dir scratch/loop10/ (rules: research/plans/tierBC-agents.md with loop10 paths, tag
+[match mA]). Rows, closest first: 62/63 random/iSNDrandom (1 line each, ruling 2), 59 aim_cb (18, ruling 3),
+28 PATHI_seeknextnode (ruling 1), 27 UpdateBoundingBox (47, ruling 3); then the unmatched functions that block the
+compartment, dmesh and anim_callback whole-file merges.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
