@@ -102,6 +102,8 @@ public:
     void Scale(const CVector3& o, float k) { x = k * o.x; y = k * o.y; z = k * o.z; } // original
     void Sub(const CVector3& a, const CVector3& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; } // original
     void Add(const CVector3& o) { x += o.x; y += o.y; z += o.z; }              // original
+    // Not in the original's weak copies; Soldier_object_cleanup's (UpdateAnimation) form.
+    void SetNegative(const CVector3& o) { x = -o.x; y = -o.y; z = -o.z; }
     // Not in the original's weak copies; cdbgeom_triangle_line's form.
     void Unitize() {
         float length = sqrtf(LengthSq());
@@ -113,5 +115,8 @@ public:
     }
     void Constrain(const CVector3&, float); // a real function (Constrain__8CVector3FRC8CVector3f)
 } __attribute__((aligned(8)));
+
+// Not in the original's weak copies; the form of every matched unit on this header that uses it.
+inline CVector3 operator*(float k, const CVector3& v) { return CVector3(k * v.x, k * v.y, k * v.z); }
 
 #endif

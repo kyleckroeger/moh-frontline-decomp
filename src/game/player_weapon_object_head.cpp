@@ -27,7 +27,6 @@ float MathFunRandomReal(float, float);
 
 #include "game/CVector3.h"
 
-inline CVector3 operator*(float f, const CVector3& v) { return CVector3(f * v.x, f * v.y, f * v.z); }
 
 #include "game/CMatrix.h"
 

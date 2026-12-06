@@ -35,10 +35,6 @@ enum EWeaponTypes {};
 
 float MathFunRandomReal(float, float);
 
-/* inferred */
-inline CVector3 operator*(float k, const CVector3& v) { return CVector3(k * v.x, k * v.y, k * v.z); }
-/* inferred */
-static inline void SetNegative(CVector3& o, const CVector3& v) { o.x = -v.x; o.y = -v.y; o.z = -v.z; }
 
 class CMatrix {
 public:
@@ -490,7 +486,7 @@ void CSoldierObject::UpdateAnimation(float dt) {
                     velocity *= 1.0f / dt;
                     m_velocity += velocity;
                     if ((int)*m_model.m_rootFlag != 0) {
-                        SetNegative(back, offset);
+                        back.SetNegative(offset);
                         m_model.AdjustRootTrans(back);
                     }
                     m_flag4498 = 2;
@@ -499,12 +495,12 @@ void CSoldierObject::UpdateAnimation(float dt) {
                     velocity *= 1.0f / dt;
                     m_velocity += velocity;
                     if ((int)*m_model.m_rootFlag != 0) {
-                        SetNegative(back, offset);
+                        back.SetNegative(offset);
                         m_model.AdjustRootTrans(back);
                     }
                 } else if (m_flag4498 == 3) {
                     velocity *= 1.0f / dt;
-                    SetNegative(back, velocity);
+                    back.SetNegative(velocity);
                     m_velocity += back;
                     m_flag4498 = 0;
                 }

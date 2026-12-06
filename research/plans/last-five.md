@@ -22,6 +22,6 @@ declined forms (67, 89, 90) and tier C differences look like compiler internals.
 
 1. Tier A with 3-4 agents, protocol as research/plans/deep-agents.md (new run dir scratch/loop8/). Refresh stale
    queue scores first (62/63 best 23/24, 85 best 187, 86 best 543, 19 landed).
-2. Housekeeping from the 11-30 rulings: header trial moving UpdateAnimation's free `operator*(float, const CVector3&)`
+2. DONE 2026-12-05 (218/218 header users kept). Housekeeping from the 11-30 rulings: header trial moving UpdateAnimation's free `operator*(float, const CVector3&)`
    and `SetNegative` into include/game/CVector3.h (dE2's worktree method, scratch/loop7/dE2).
 3. Tier B capped pass, then the tier C list, then the player.cpp merge.

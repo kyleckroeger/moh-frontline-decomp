@@ -66,13 +66,6 @@ class CPlayerObject;
 #include "game/CVector3.h"
 
 
-inline CVector3 operator*(float f, const CVector3& v) {
-    CVector3 r;
-    r.x = f * v.x;
-    r.y = f * v.y;
-    r.z = f * v.z;
-    return r;
-}
 
 #include "game/CMatrix.h"
 
