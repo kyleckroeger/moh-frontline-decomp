@@ -134,12 +134,13 @@ the loader `m_count`; one name now).
   material record, its `SurfaceTypeEntryView`, is now the unit's `CDBMaterial`): 8 units, all
   VERIFIED. PC-only spellings that keep the bytes: node children cast through `(CDBNode*)` before
   the derived cast, triangle iterators typed `GAME_PTR32(CDBTri) const*`.
-- **CDBTri is not shared**: cdbobject_init and cdbgeom_triangle_ctor see three vertex pointers
-  at 0/4/8 (relocated by the loader), cdbobject_leaf/intersect/trigroups and
-  cdbgeom_triangle_line a flag byte at +14, but compartment_texswap and compartment_fastvec_tri
-  put a material pointer at +8 and five frame pointers at +0x14: that is the CPT file's
-  `CPTTexSwap` (see "Compartment geometry"), not a CDB triangle. Until the names are settled each
-  unit keeps its view (the vertex pointers are `GAME_PTR32` in both units
+- **CDBTri is not shared yet**: cdbobject_init and cdbgeom_triangle_ctor see three vertex
+  pointers at 0/4/8 (relocated by the loader), cdbobject_leaf/intersect/trigroups and
+  cdbgeom_triangle_line flag bits in the byte at +14, compartment_fastvec_tri an 11-bit
+  texture-swap index in the word at +12 (the views that put a material at +8 were the CPT swap
+  record, fixed, see "Compartment geometry"). The views now agree; the flag bit-fields differ in
+  signedness and naming, so merging them into the header is a separate byte check. Each unit
+  keeps its view (the vertex pointers are `GAME_PTR32` in both units
   that declare them; the compartment views' `void*` fields are not converted).
 
 ### Compartment geometry (CPT), 2026-12-05 [port dA]
@@ -163,12 +164,16 @@ CCPTMatBin records stay per unit (built in place, question 7).
   `CPTHeaderItem` is `CPTTexSwap`: `m_current` = `m_bin`, `m_initial` = `m_alternate[0]`,
   `m_byte29` = `m_cached`, `m_flag` = `m_enabled`). 7 units, all VERIFIED; PC errors only drop
   (compartment_init keeps the CCPTMatBin ones and gains the deliberate `Ptr32<void>` one).
-- Found: compartment_texswap's `CCompartmentGeometry` is `CPTHeader` (+40 = the swap table) and
-  its `CDBTri` is `CPTTexSwap` (material at +8, five alternates at +0x14, state at +0x28..0x2b),
-  so its view is not a CDB triangle at all. compartment_fastvec_tri's `CDBTri` view has the same
-  layout but sits in a `dwi::fast_vec<const CDBTri*>` (a real symbol) — one of the two names is
-  wrong there. Not moved: the swap state byte is a bit-field struct in a union there (`m_reverse`,
-  `m_kind`, `m_count`) and plain bit-fields in the loader (`m_enabled`, `m_numAlternates`).
+- Texture swaps (second landing): compartment_texswap's `CCompartmentGeometry` was `CPTHeader`
+  (+40 = the swap table) and its `CDBTri` was `CPTTexSwap` (material at +8, five frames at +0x14,
+  delay, countdown, state byte at +0x2b). compartment_fastvec_tri had merged that record with the
+  real CDB triangle (whose word at +12 holds the 11-bit texture-swap index, read through
+  `dwi::fast_vec<const CDBTri*>`): it now keeps only the triangle's index view and reads swaps as
+  `CPTTexSwap`. The header's state byte is `CPTTexSwapState` (named union of the byte and
+  `CPTTexSwapBits`: m_reverse, m_kind, m_count), +0x28/+0x29 are `m_delay`/`m_countdown`; the
+  loader's former names (`m_numAlternates`, `m_enabled`, `m_cached`) map onto those (Init's
+  cache restore sets the countdown and the direction bit). Both units and the loader, reset and
+  the other CPT users re-VERIFIED.
 
 ## What blocks the other formats (found while measuring)
 

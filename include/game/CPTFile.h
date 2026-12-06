@@ -48,20 +48,31 @@ struct CPTChunk {
     unsigned char unknown10[4];
 };
 
+// The texture-swap state byte (+0x2b): how many alternates, how the frames advance (0 stops at
+// the last, 1 wraps, 2 ping-pongs) and the ping-pong direction (compartment_texswap.cpp).
+struct CPTTexSwapBits {
+    unsigned char unused : 2;
+    unsigned char m_reverse : 1;
+    unsigned char m_kind : 2;
+    unsigned char m_count : 3;
+};
+
+union CPTTexSwapState {
+    unsigned char m_flags;
+    CPTTexSwapBits m_bits;
+};
+
 struct CPTTexSwap {
     GAME_PTR32(CPTNode) m_node;
     unsigned char unknown04[4];
     GAME_PTR32(CCPTMatBin) m_bin;  // the current material
     GAME_PTR32(CPTDisplayList) m_list;
     unsigned char unknown10[4];
-    GAME_PTR32(CCPTMatBin) m_alternate[5];  // +0x14: count in the low bits of +0x2b
-    unsigned char m_field28;
-    unsigned char m_cached;  // +0x29
+    GAME_PTR32(CCPTMatBin) m_alternate[5];  // +0x14: the frames, m_swap.m_bits.m_count of them
+    unsigned char m_delay;      // +0x28
+    unsigned char m_countdown;  // +0x29 (restored from the swap cache by CCompartment::Init)
     unsigned char m_field2a;
-    unsigned char m_unknown2b : 2;  // +0x2b
-    unsigned char m_enabled : 1;
-    unsigned char m_unknown2b3 : 2;
-    unsigned char m_numAlternates : 3;
+    CPTTexSwapState m_swap;     // +0x2b
 };
 
 struct CPTNode {

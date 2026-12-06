@@ -66,8 +66,8 @@ public:
 void CCompartment::Reset() {
     for (int i = 0; i < m_header->m_numSwaps; i++) {
         CPTTexSwap* item = m_header->m_swaps[i];
-        item->m_cached = 0;
-        item->m_enabled = 0;
+        item->m_countdown = 0;
+        item->m_swap.m_bits.m_reverse = 0;
         item->m_bin = item->m_alternate[0];
     }
 }

@@ -428,7 +428,7 @@ void CCompartment::Init() {
             }
             if (swap->m_bin->m_flags & 2)
                 swap->m_bin = swap->m_bin->m_global;
-            for (k = 0; k < swap->m_numAlternates; k++) {
+            for (k = 0; k < swap->m_swap.m_bits.m_count; k++) {
                 offsetPtr(swap->m_alternate[k], base);
                 if (swap->m_alternate[k]->m_flags & 2)
                     swap->m_alternate[k] = swap->m_alternate[k]->m_global;
@@ -459,8 +459,8 @@ void CCompartment::Init() {
     if (m_field50 >= 0 && g_TextureSwapCache.m_enabled[m_field50]) {
         for (int m = 0; m < m_data->m_numSwaps;  m++) {
             CPTTexSwap* swap = m_data->m_swaps[m];
-            swap->m_cached = g_TextureSwapCache.m_entries[m_field50][m].m_active;
-            swap->m_enabled = g_TextureSwapCache.m_entries[m_field50][m].m_active != 0;
+            swap->m_countdown = g_TextureSwapCache.m_entries[m_field50][m].m_active;
+            swap->m_swap.m_bits.m_reverse = g_TextureSwapCache.m_entries[m_field50][m].m_active != 0;
         }
     }
 }

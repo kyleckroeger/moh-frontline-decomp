@@ -15,31 +15,7 @@
 // of the file is not part of this unit.
 /* Inferred: the triangle's swap flags (high bits first: two unused bits,
    the ping-pong direction, the swap kind and the frame count). */
-struct CDBTriSwapBits {
-    unsigned char unused : 2;
-    unsigned char m_reverse : 1;
-    unsigned char m_kind : 2;
-    unsigned char m_count : 3;
-};
-
-struct CDBTri {
-    unsigned char unknown00[8];
-    void* m_material;
-    unsigned char unknown0c[8];
-    void* m_frames[5];
-    unsigned char m_delay;
-    unsigned char m_countdown;
-    unsigned char unknown2a;
-    union {
-        unsigned char m_flags;
-        CDBTriSwapBits m_bits;
-    } m_swap;
-};
-
-struct CCompartmentGeometry {
-    unsigned char unknown00[40];
-    CDBTri** m_tris;
-};
+#include "game/CPTFile.h"
 
 /* Inferred: the cache entry's current frame in its top three bits. */
 struct STextureSwapBits {
@@ -71,18 +47,18 @@ public:
     unsigned char unknown00[80];
     int m_swapSet;
     unsigned char unknown54[4];
-    CCompartmentGeometry* m_geometry;
+    CPTHeader* m_geometry;
 };
 
 bool CCompartment::TextureSwapCollisionDisabled(int index) {
-    const CDBTri* tri = m_geometry->m_tris[index];
+    const CPTTexSwap* tri = m_geometry->m_swaps[index];
     if (((tri->m_swap.m_flags >> 3) & 3) == 0)
         return ((g_TextureSwapCache.m_entries[m_swapSet][index].m_state.m_flags >> 5) & 7) == (tri->m_swap.m_flags & 7) - 1;
     return false;
 }
 
 void CCompartment::TextureSwap(int index) {
-    CDBTri* tri = m_geometry->m_tris[index];
+    CPTTexSwap* tri = m_geometry->m_swaps[index];
     if (tri->m_countdown-- != 0)
         return;
     tri->m_countdown = tri->m_delay;
@@ -109,6 +85,6 @@ void CCompartment::TextureSwap(int index) {
         }
         break;
     }
-    tri->m_material = tri->m_frames[frame];
+    tri->m_bin = tri->m_alternate[frame];
     g_TextureSwapCache.m_entries[m_swapSet][index].m_state.m_bits.m_frame = frame;
 }

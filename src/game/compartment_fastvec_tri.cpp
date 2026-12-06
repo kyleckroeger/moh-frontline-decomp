@@ -57,12 +57,7 @@ public:
 
 /* Inferred: the triangle's swap flags (high bits first: two unused bits,
    the ping-pong direction, the swap kind and the frame count). */
-struct CDBTriSwapBits {
-    unsigned char unused : 2;
-    unsigned char m_reverse : 1;
-    unsigned char m_kind : 2;
-    unsigned char m_count : 3;
-};
+#include "game/CPTFile.h"
 
 /* Inferred: the triangle's texture-swap index (an 11-bit signed field in the
    word at +12). */
@@ -73,23 +68,8 @@ struct CDBTriTexIndex {
 };
 
 struct CDBTri {
-    unsigned char unknown00[8];
-    void* m_material;
+    unsigned char unknown00[12];
     CDBTriTexIndex m_texIndex;
-    unsigned char unknown10[4];
-    void* m_frames[5];
-    unsigned char m_delay;
-    unsigned char m_countdown;
-    unsigned char unknown2a;
-    union {
-        unsigned char m_flags;
-        CDBTriSwapBits m_bits;
-    } m_swap;
-};
-
-struct CCompartmentGeometry {
-    unsigned char unknown00[40];
-    CDBTri** m_tris;
 };
 
 /* Inferred: the cache entry's current frame in its top three bits. */
@@ -125,20 +105,20 @@ public:
     unsigned char unknown29[39];
     int m_swapSet;
     unsigned char unknown54[4];
-    CCompartmentGeometry* m_geometry;
+    CPTHeader* m_geometry;
 };
 
 /* Inferred: the bodies of TextureSwapCollisionDisabled and TextureSwap, shared
    with HandleExplosion. */
 inline bool CCompartment::TextureSwapCollisionDisabled(int index) {
-    const CDBTri* tri = m_geometry->m_tris[index];
+    const CPTTexSwap* tri = m_geometry->m_swaps[index];
     if (((tri->m_swap.m_flags >> 3) & 3) == 0)
         return ((g_TextureSwapCache.m_entries[m_swapSet][index].m_state.m_flags >> 5) & 7) == (tri->m_swap.m_flags & 7) - 1;
     return false;
 }
 
 inline void CCompartment::TextureSwap(int index) {
-    CDBTri* tri = m_geometry->m_tris[index];
+    CPTTexSwap* tri = m_geometry->m_swaps[index];
     if (tri->m_countdown-- != 0)
         return;
     tri->m_countdown = tri->m_delay;
@@ -165,7 +145,7 @@ inline void CCompartment::TextureSwap(int index) {
         }
         break;
     }
-    tri->m_material = tri->m_frames[frame];
+    tri->m_bin = tri->m_alternate[frame];
     g_TextureSwapCache.m_entries[m_swapSet][index].m_state.m_bits.m_frame = frame;
 }
 
