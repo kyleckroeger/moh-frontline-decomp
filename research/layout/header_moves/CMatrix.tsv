@@ -14,8 +14,8 @@ box_create	scratch/try/box_create/src/box_create.cpp	no_compile	### mwcceppc.exe
 box_ivolume	scratch/try/box_ivolume/src/box_ivolume.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\box_ivolume.cpp # ------------------------------- #      32: class CVector3 {
 box_linedist	scratch/try/box_linedist/src/box_linedist.cpp	lost	Unexpected compiler dependencies
 box_pointdist	scratch/try/box_pointdist/src/box_pointdist.cpp	lost	Unexpected compiler dependencies
-bsbifunc_dump	scratch/try/bsbifunc_dump/src/bsbifunc_dump.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_dump.cpp # --------------------------------- #      48: class CVector3 {
-bsbifunc_mpprompt	scratch/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_mpprompt.cpp # ------------------------------------- #      88: class CVector3 {
+bsbifunc_dump	scratch/try/bsbifunc_dump/src/bsbifunc_dump.cpp	kept	
+bsbifunc_mpprompt	scratch/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	kept	
 camera	scratch/try/camera/src/camera.cpp	lost	Unexpected compiler dependencies
 fiber	scratch/try/fiber/src/fiber.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\fiber.cpp # ------------------------- #      42: class CVector3 : public CVector3Base {
 matrix_ps	scratch/try/matrix_ps/src/matrix_ps.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\matrix_ps.cpp # ----------------------------- #      47: CVector3 forward = Row(1);

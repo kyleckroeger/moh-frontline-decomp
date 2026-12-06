@@ -155,22 +155,8 @@ extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
 
 
-class CMatrix {
-public:
-    CMatrix() {
-        if (!s_ClassInit)
-            InitClass();
-    }
-    static void InitClass();
-    void Multiply(const CMatrix&, const CMatrix&);
-    CVector3 GetPos() const { return pos; }
+#include "game/CMatrix.h"
 
-    CVector3 right;
-    CVector3 front;
-    CVector3 up;
-    CVector3 pos;
-    static bool s_ClassInit;
-} __attribute__((aligned(16)));
 
 struct BoneView {
     CMatrix matrix;

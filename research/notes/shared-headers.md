@@ -1444,3 +1444,14 @@ cdbgeom, cdbgeom_sphere, cdbgeom_triangle_line, fiber, sphere); left: surface re
 world_object, impact_dtor: casts to their SurfaceView not automated), csg_volume (an int stored into
 m_tri: their int-named views map to m_tri, should map to m_part), thrownbullet/static_obj_commit/anim_obj (own
 spellings), player_bullet (m_tri read into an int event field).
+
+### After decision (i): the rest of the record-position units (2026-12-06, hA5)
+
+dB3 landed CVector3.h's `CVector3(const float (&)[3])` and moved bsbifunc_dump/bsbifunc_mpprompt onto it (e7621bd6).
+With it: **cdbgeom_volbox_ctor** onto CVector3.h (its box record's basis rows and centre are float[3]);
+**cdbobject_intersect, cdbobject_trigroups** onto CVector3.h, reading CDBFile.h's CDBVector (a plain three-float struct)
+through a reference cast to `const float (&)[3]` at the use site (ruling 5's cast rule; same code; their views had a
+CDBVector constructor). bsbifunc_dump and bsbifunc_mpprompt then **onto CMatrix.h**, bsbifunc_mpprompt **onto
+ISceneNode.h** (bsbifunc_dump stops there on a dependency). cdbobject_leaf keeps its view (16-aligned; its frames
+realign the stack). Decision (f)'s call-site form (`CVector3(p.x, p.y, p.z)`) fails for these units because the
+float constructor schedules its argument loads differently from the views' member-by-member copies.

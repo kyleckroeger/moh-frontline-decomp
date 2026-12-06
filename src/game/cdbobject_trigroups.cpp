@@ -19,19 +19,10 @@ class CMatrix;
 #include <math.h>
 #undef fabs
 inline double fabs(double x) { return __fabs(x); }
-union CVector3Data {
-    double pair[2];
-    float v[4];
-};
+#include "game/CVector3.h"
 
-class CVector3 {
-public:
-    float Dot(const CVector3& o) const { return d.v[0] * o.d.v[0] + d.v[1] * o.d.v[1] + d.v[2] * o.d.v[2]; }
-    CVector3() {}
-    CVector3(const struct CDBVector& v);
-    CVector3(float x, float y, float z) { d.v[0] = x; d.v[1] = y; d.v[2] = z; }
-    CVector3Data d;
-} __attribute__((aligned(8)));
+
+
 
 /* CPlane: the normal and the distance (inferred layout; 16-aligned, as the
    frames holding planes are). Its destructor is
@@ -45,7 +36,7 @@ public:
     CPlane(const struct CDBPlane& p);
     ~CPlane() {}
     float Dist(const CVector3& v) const {
-        return m_normal.d.v[0] * v.d.v[0] + m_normal.d.v[1] * v.d.v[1] + m_normal.d.v[2] * v.d.v[2] - m_d;
+        return m_normal.x * v.x + m_normal.y * v.y + m_normal.z * v.z - m_d;
     }
     CVector3 m_normal;
     float m_d;
@@ -120,11 +111,6 @@ namespace dwi {
 
 #include "game/CDBFile.h"
 
-inline CVector3::CVector3(const CDBVector& v) {
-    d.v[0] = v.x;
-    d.v[1] = v.y;
-    d.v[2] = v.z;
-}
 
 class CCDBTriangle {
 public:
@@ -144,7 +130,7 @@ extern bool g_bDisablePassThru;
 int TestCollisionWithTriGroup(const CDBTriGroup& group, const CLine3& line, CCollision& collision, bool flag) {
     g_ProfileBins[26].m_time -= OSGetTick();
     int result = 1;
-    CVector3 normal(group.m_normal);
+    CVector3 normal((const float(&)[3])group.m_normal);
     CPlane plane(normal, group.m_d);
     float a = plane.Dist(line.GetStart());
     float b = plane.Dist(line.GetEnd());
@@ -181,7 +167,7 @@ __declspec(weak) int TestCollisionWithTriGroups(const dwi::fast_vec<CDBTriGroup*
     int result = 1;
     for (CDBTriGroup** it = groups.begin(); it != groups.end(); it++) {
         CDBTriGroup* group = *it;
-        CVector3 normal(group->m_normal);
+        CVector3 normal((const float(&)[3])group->m_normal);
         CPlane plane(normal, group->m_d);
         if (volume.TestCollision(plane, collision, false) != 1) {
             GAME_PTR32(CDBTri)* tris = group->m_tris;
@@ -209,7 +195,7 @@ template int TestCollisionWithTriGroups<CVolSphere>(const dwi::fast_vec<CDBTriGr
 template int TestCollisionWithTriGroups<CVolCapsule>(const dwi::fast_vec<CDBTriGroup*>&, const CVolCapsule&, CCollision&, bool);
 template int TestCollisionWithTriGroups<CAnimatedVolume>(const dwi::fast_vec<CDBTriGroup*>&, const CAnimatedVolume&, CCollision&, bool);
 
-inline CPlane::CPlane(const CDBPlane& p) : m_normal(p.m_normal), m_d(p.m_d) {}
+inline CPlane::CPlane(const CDBPlane& p) : m_normal((const float(&)[3])p.m_normal), m_d(p.m_d) {}
 
 /* The branch test's classification of a volume against a node's plane: the
    distance beyond the volume's extent, or 0 when the plane crosses it. The
@@ -240,9 +226,9 @@ inline float GetDistanceFromPlane(const CPlane& plane, const CVolBox& box) {
     r1 = box.m_basis[1];
     r0 = box.m_basis[0];
     CVector3 proj(r0.Dot(plane.m_normal), r1.Dot(plane.m_normal), r2.Dot(plane.m_normal));
-    float width = (float)fabs(proj.d.v[0]);
-    float depth = (float)fabs(proj.d.v[1]);
-    float height = (float)fabs(proj.d.v[2]);
+    float width = (float)fabs(proj.x);
+    float depth = (float)fabs(proj.y);
+    float height = (float)fabs(proj.z);
     float radius = width * box.m_halfWidth + depth * box.m_halfDepth + height * box.m_halfHeight;
     CVector3 r3 = box.m_center;
     float distance = plane.Dist(r3);

@@ -14,17 +14,10 @@
 class CMatrix;
 /* Inferred: CVector3 as four floats overlaid with two doubles (its copies
    move doubleword pairs). */
-union CVector3Data {
-    double pair[2];
-    float v[4];
-};
+#include "game/CVector3.h"
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(const struct CDBVector& v);
-    CVector3Data d;
-} __attribute__((aligned(8)));
+
+
 
 /* CPlane: the normal and the distance (inferred layout; 16-aligned, as the
    frames holding planes are). Its destructor is
@@ -38,7 +31,7 @@ public:
     CPlane(const struct CDBPlane& p);
     ~CPlane() {}
     float Dist(const CVector3& v) const {
-        return m_normal.d.v[0] * v.d.v[0] + m_normal.d.v[1] * v.d.v[1] + m_normal.d.v[2] * v.d.v[2] - m_d;
+        return m_normal.x * v.x + m_normal.y * v.y + m_normal.z * v.z - m_d;
     }
     CVector3 m_normal;
     float m_d;
@@ -106,11 +99,6 @@ namespace dwi {
 
 #include "game/CDBFile.h"
 
-inline CVector3::CVector3(const CDBVector& v) {
-    d.v[0] = v.x;
-    d.v[1] = v.y;
-    d.v[2] = v.z;
-}
 
 class CCDBTriangle {
 public:
@@ -120,7 +108,7 @@ public:
     unsigned char unknown00[48];
 };
 
-inline CPlane::CPlane(const CDBPlane& p) : m_normal(p.m_normal), m_d(p.m_d) {}
+inline CPlane::CPlane(const CDBPlane& p) : m_normal((const float(&)[3])p.m_normal), m_d(p.m_d) {}
 
 /* The branch test's classification of a volume against a node's plane: the
    distance beyond the volume's extent, or 0 when the plane crosses it. The

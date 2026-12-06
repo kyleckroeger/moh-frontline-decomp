@@ -24,20 +24,8 @@ struct VECTOR3VIEW {
     float z;
 } __attribute__((aligned(8)));
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(const float* v) : x(v[0]), y(v[1]), z(v[2]) {}
-    CVector3(const CVector3& o) {
-        ((double*)this)[0] = ((const double*)&o)[0];
-        ((double*)this)[1] = ((const double*)&o)[1];
-    }
+#include "game/CVector3.h"
 
-    float x;
-    float y;
-    float z;
-    float w;
-} __attribute__((aligned(8)));
 
 /* Inferred: the database box record. */
 struct CDBBox {
