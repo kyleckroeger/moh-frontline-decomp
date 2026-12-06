@@ -7,7 +7,8 @@
 // weapon.cpp has them); every other member is out of line (weapon.cpp). Member functions and parameter
 // types from the mangled names.
 //
-// Inferred, not in any mangled name: the data members (weapon.cpp's names; offsets from weapon.cpp and the
+// Inferred, not in any mangled name: GetType and ClearReloading (view-only inline accessors, ruling 11; no
+// symbol), the data members (weapon.cpp's names; offsets from weapon.cpp and the
 // 41 matched views), the result types, the bitfields at +0x2c0. m_properties is the WeaponProperties_struct
 // that Init takes (its layout is not shared yet: each file keeps its view). The script object at +0x2d8 is
 // a BSGO_Dummy (game/BSGO_Dummy.h; Init points its scene node at the weapon); the words after it
@@ -59,6 +60,8 @@ public:
     void* GetBulletSprite() const;
     void Shutdown();
     void Init(EWeaponTypes, WeaponProperties_struct*, ISceneNode*, short);
+    int GetType() { return m_type; }               // name inferred from player_weapon_drawenabled
+    void ClearReloading() { reloading = 0; }        // name inferred from bsbifunc_reload
 
     WeaponProperties_struct* m_properties;  // +0x280
     short m_reserve;

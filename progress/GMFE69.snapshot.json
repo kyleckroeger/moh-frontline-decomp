@@ -610,7 +610,7 @@
     "src/game/bsbifunc_promptinteger.cpp": "ecc26a79933719376d0639aed0fe0eaad01285e69433c170896243ae24aa7a7c",
     "src/game/bsbifunc_prompttext.cpp": "fec9603a6fc064f3326f0e97f2975d5f65a26e6322e0de0f25ba7c8a557f2037",
     "src/game/bsbifunc_random.cpp": "f512b35535f63ac74f91a26336d009278f5eb815420a50f4675e3305befab861",
-    "src/game/bsbifunc_reload.cpp": "7e406f45d085251db42edaf7e4db0f7caf1d671c97cbfb6e600885a3a346dba1",
+    "src/game/bsbifunc_reload.cpp": "bd39ac610e2c082e0f753f85eccdfd037bae07695f9f34fb8e9093a9fe8889a9",
     "src/game/bsbifunc_respawn.cpp": "e93147d74d6f9ddd511101c27aee7b630a923c98a4ea27afd06123be1d4b8114",
     "src/game/bsbifunc_rotate.cpp": "f8ca86524944ad48418fe5009b924b2bfd70b96e8596566bbab6f59bee6f97a0",
     "src/game/bsbifunc_schedules.cpp": "a2a2840dc40f2773f8e1c0b859f79ae756d8fb7fbc85b29f32bdf18abf95ccd5",
@@ -1317,7 +1317,7 @@
     "include/game/CVolCapsule.h": "9d3b00f29a27fa49244333b0beff18ce7b0d028f0a2518f40658a2cda8dd846c",
     "include/game/CVolFiber.h": "c84d76517529cb04b5fb251e4a92bf6fb602e0ede0ac49d7d02747a2594eff97",
     "include/game/CVolSphere.h": "6c1a82a1b215dadabbac65ad9f979540082603b55ba00f85bc36d6129fdd1350",
-    "include/game/CWeapon.h": "a7edf47c088b740a2b33e06a10aa5b3933bbcd488b18a139588a327031e4a05a",
+    "include/game/CWeapon.h": "fef066e8a3827f9390239c78eccbe791743d4456dce68f666e9d4250973540e7",
     "include/game/CharSkel.h": "59a23a06bec6d26feade35740429a3ec87292786ed61066e5b82d18b9a246278",
     "include/game/DwiContainers.h": "c37dc98ffca02b1dd55fab124477314483e975a4ea7bfe4749b37c1c89499347",
     "include/game/DwiHashMap.h": "360f72604080a4f1e2067658a7bae62626395deccfdc5cd6f0863ec892407cb2",
@@ -23534,8 +23534,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "0a7c06df783855cf86920a9ae9df1e7ee6e94b7a64c8bbf97669c85e691c123a",
-      "linked_sha256": "601bea988a35c26d7e140fde3795e658a60131d1778108ed4aebec1b970a01bb"
+      "object_sha256": "8b83bef2792ef60b0a1d987e6d3c614bcb4e90cefd1e6542e7912c627c1e6fb2",
+      "linked_sha256": "d35ad26ef3461536b641e1cbc3d3849bf985afb5e14567f2c95ecc2782d089db"
     },
     {
       "id": "bsbifunc_cook",

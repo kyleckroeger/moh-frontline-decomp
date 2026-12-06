@@ -21,17 +21,8 @@ class CPlayerObject;
 #include "game/ISceneNode.h"
 
 
-class CWeapon {
-public:
-    void DoneReloading();
-    void ReloadSingle();
-    void StartReloading();
-    void ClearReloading() { reloading = 0; }
+#include "game/CWeapon.h"
 
-    unsigned char unknown000[704];
-    unsigned char reloading : 1;
-    unsigned char flags : 7;
-};
 
 #include "game/CPlayerObject.h"
 

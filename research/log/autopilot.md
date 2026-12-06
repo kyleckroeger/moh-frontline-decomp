@@ -3023,3 +3023,4 @@ Caveats told to the user: 100% may be unreachable (declined forms, unreproducibl
 - 2026-12-06 [port hB] shared headers: CCollision.h new (collision.cpp's members, 0x20); 61 units moved (71 -> 10 own views); try_header _ptr_members. Image identical.
 - 2026-12-06 [port uA3] data-only units (rulings 6-7): 10 new units (gcscratchpad, keymap, clsn_table, UISError, memvars, filesysopts, systemvars, DSPCode, errno, float) + ipad/sfxrevc/path/UserInterface_xfilestime own their data; port_unit/project_build/sync_docs accept data_only units. .bss 53,872 -> 36,672, .data 18,410 -> 8,146 B unowned.
 - 2026-12-06 [port dB] object collision: include/game/ObjLocationCollision.h (CVolBoxRecord plain image, ruling 8 Q7); AnimObjFactory, animated_volume, location_collision on it. Image identical.
+- 2026-12-06 [port hB] CWeapon.h: GetType/ClearReloading view-only inlines (ruling 11); bsbifunc_reload moved. Image identical.

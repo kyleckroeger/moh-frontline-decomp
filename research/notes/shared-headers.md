@@ -1170,3 +1170,10 @@ projectilebullet (function set); no_compile: collision (the definer: data14 and 
 animated_volume, fiber (renaming `m_line` also reaches CVolFiber's own m_line), Soldier_object_attach, scene_fast,
 scene_query, static_obj_commit, static_obj_pathbegin (view-only GetOther/GetContact accessors, m_order spellings,
 their own base views).
+
+## CWeapon accessors (2026-12-06, agent hB, ruling 11)
+
+CWeapon.h gains two view-only inlines (no symbol), commented "name inferred from <unit>": `GetType()` (returns
+m_type; player_weapon_drawenabled) and `ClearReloading()` (clears the reloading bit; bsbifunc_reload).
+bsbifunc_reload moved (CWeapon 24 -> 23). player_weapon_drawenabled still fails: it also needs CanAddAmo (a
+view-only accessor whose body reads members through its own CStaticObject view).
