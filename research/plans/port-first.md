@@ -61,3 +61,12 @@ sweep another agent's staged changes, even when that agent holds the lock.
    `double f0, f1 = 0.0, f2;` (or `f2 = f1 = 0.0;`)? Emits no code or pool constant; it only makes f1 first-defined
    so its split web is numbered first. Not the accepted "redundant zeroing" form (that needs instructions in the
    original). If accepted, it lands at once (research/drafts/DrawNode.800f2090.cpp). Details: tierBC-agents.md.
+5. (hA, item 1) May a unit move onto a shared header when it only needs pointer casts at the use sites where it
+   reads a header field or result through its own view type (11-13 hdrdraft precedent for drafts)? Would unblock
+   ~12 BSGO_Basic, ~8 CAIFilterObject and several CPlayerObject/CFont units.
+
+Coordinator decisions (reversible, 12-05 23:20, hA's report): (a) run layout_lint (regenerating build/layout/views.json,
+research/layout/classes.tsv, conflicts.tsv) before try_header, and land the regenerated tables when the image stays
+identical; (b) CSprite.h may get the inline placement `operator new` that AnimObjFactory/player_respawn declare
+(inline, so no symbol; same as the DWI operator new already in a header) if every user stays byte-exact; (c) header
+agents land in small batches (hA's seven-commit apply conflicted with dA/uA landings).
