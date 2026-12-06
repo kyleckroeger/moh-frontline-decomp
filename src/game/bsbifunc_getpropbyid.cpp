@@ -111,18 +111,11 @@ public:
     virtual CLight* GetAttachedLight() const;
 };
 
-struct TriggerCoreView {
-    unsigned char unknown00[16];
-    float x;
-    float y;
-    float z;
-    unsigned char unknown1c[28];
-    short id;
-};
+#include "game/BPDFile.h"
 
 struct TriggerObject_struct {
     unsigned char unknown00[4];
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
 };
 
 #include "game/BSGO_Basic.h"
@@ -159,15 +152,15 @@ void BIFunc_GetPropById(int** stack, void*) {
     if (self->user) {
         self->user->GetSceneNode()->GetPosition(position);
     } else {
-        TriggerCoreView* core = self->trigger->core;
-        position = CVector3(core->x, core->y, core->z);
+        MOH_core_Struct* core = self->trigger->core;
+        position = CVector3(core->position[0], core->position[1], core->position[2]);
     }
     BSObjectView* closest = 0;
     BSGO_Basic* user = g_pBoxList;
     float best = 1000.0f;
     for (; user; user = user->m_next) {
         if (user->GetSceneNode() && user->GetSceneNode()->GetScriptObject() &&
-            id == user->GetSceneNode()->GetScriptObject()->trigger->core->id) {
+            id == user->GetSceneNode()->GetScriptObject()->trigger->core->field38) {
             ISceneNode* node = user->GetSceneNode();
             BSObjectView* script = user->GetSceneNode()->GetScriptObject();
             if (script != self) {
@@ -183,7 +176,7 @@ void BIFunc_GetPropById(int** stack, void*) {
     if (!closest) {
         for (user = g_pTankList; user; user = user->m_next) {
             if (user->GetSceneNode() && user->GetSceneNode()->GetScriptObject() &&
-                id == user->GetSceneNode()->GetScriptObject()->trigger->core->id) {
+                id == user->GetSceneNode()->GetScriptObject()->trigger->core->field38) {
                 ISceneNode* node = user->GetSceneNode();
                 BSObjectView* script = user->GetSceneNode()->GetScriptObject();
                 if (script != self) {

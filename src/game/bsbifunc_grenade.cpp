@@ -129,14 +129,11 @@ public:
     virtual CPlayerObject* GetSceneNode();
 };
 
-struct TriggerCoreView {
-    unsigned char unknown00[16];
-    float position[3];
-};
+#include "game/BPDFile.h"
 
 struct TriggerObject_struct {
     unsigned int flags;
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
 };
 
 struct BSObject {
@@ -282,7 +279,7 @@ void BIFunc_GetSoundInfo(int** stack, void*) {
         ((ISceneNode*)g_pBSObject->user->GetSceneNode())->GetPosition(position);
         break;
     case 1: {
-        TriggerCoreView* core = g_pBSObject->trigger->core;
+        MOH_core_Struct* core = g_pBSObject->trigger->core;
         float x;
         float y;
         float z;

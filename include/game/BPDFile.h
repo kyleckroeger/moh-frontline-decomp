@@ -28,8 +28,8 @@ struct MOH_core_Struct {
     short field2e;
     short field30;
     short field32;
-    unsigned char field34;
-    unsigned char field35;
+    unsigned char flags;
+    unsigned char team;               // soldier records
     short field36;
     short field38;
     short field3a;
@@ -39,7 +39,7 @@ struct MOH_core_Struct {
     GAME_PTR32(unsigned long) field44; // counted list (message groups in bsmessage)
     int crc;                           // +0x48 name hash
     GAME_PTR32(char) scriptName;       // object script name (objcreate_*)
-    unsigned long field50;
+    unsigned long createArgument;      // passed to CreateObject (bsbifunc_mpweapons)
     GAME_PTR32(char) field54;
     GAME_PTR32(unsigned long) field58; // message lists (proxtrig_messages: enter, leave,
     GAME_PTR32(unsigned long) field5c; // restore enter, restore leave;

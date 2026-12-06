@@ -73,21 +73,11 @@ struct MPWeaponSetView {
 
 struct TriggerObject_struct;
 
-struct TriggerCoreView {
-    unsigned char unknown00[16];
-    float x;
-    float y;
-    float z;
-    CQuaternion rotation;
-    unsigned char unknown2c[28];
-    int crc;
-    unsigned char unknown4c[4];
-    int createArgument;
-};
+#include "game/BPDFile.h"
 
 struct TriggerObject_struct {
     unsigned char unknown00[4];
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
 };
 
 class BSGO_Basic;
@@ -166,7 +156,7 @@ void BIFunc_MPCreateAmmoByType(int** stack, void*) {
     BSValueView value;
     int count = g_pMPWeaponSet->data->count;
     TriggerObject_struct* trigger = g_pBSObject->trigger;
-    TriggerCoreView* core = trigger->core;
+    MOH_core_Struct* core = trigger->core;
     int crc = core->crc;
     value.i = 0;
     for (int i = 0; i < count; i++) {
@@ -183,7 +173,7 @@ void BIFunc_MPCreateWeaponByType(int** stack, void*) {
     BSValueView value;
     int count = g_pMPWeaponSet->data->count;
     TriggerObject_struct* trigger = g_pBSObject->trigger;
-    TriggerCoreView* core = trigger->core;
+    MOH_core_Struct* core = trigger->core;
     int crc = core->crc;
     value.i = 0;
     for (int i = 0; i < count; i++) {
@@ -244,9 +234,9 @@ void BIFunc_ResetMMG(int** stack, void*) {
         trigger = object->trigger;
         ISceneNode* node = FindMMGNode(trigger);
         CMatrix matrix;
-        TriggerCoreView* core = node->GetScriptObject()->trigger->core;
+        MOH_core_Struct* core = node->GetScriptObject()->trigger->core;
         core->rotation.GetMatrix(matrix);
-        CVector3 position(core->x, core->y, core->z);
+        CVector3 position(core->position[0], core->position[1], core->position[2]);
         matrix.SetPos(position);
         ((IMovingSceneNode*)node)->SetTMLocalToWorld(matrix);
     }

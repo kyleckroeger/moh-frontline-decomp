@@ -26,37 +26,9 @@
 // rest of the file is in other units.
 #include "game/CVector3.h"
 
-struct PropPlane4 {
-    float x, y, z, d;
-};
-
 #include "game/GamePtr32.h"
 
-struct BPDLightVolume {
-    float field00;
-    float field04;
-    float field08;
-    float field0c;
-    float field10;
-    float field14;
-    int planeCount;
-    GAME_PTR32(PropPlane4) planes;
-    unsigned char unknown20[16];
-};
-
-struct MOH_core_Struct {
-    unsigned char unknown00[12];
-    int field0c;
-    unsigned char unknown10[56];
-    int field48;
-    unsigned char unknown4c[12];
-    GAME_PTR32(unsigned long) field58;
-    GAME_PTR32(unsigned long) field5c;
-    GAME_PTR32(unsigned long) field60;
-    GAME_PTR32(unsigned long) field64;
-    GAME_PTR32(unsigned long) field68;
-    GAME_PTR32(unsigned long) field6c;
-};
+#include "game/BPDFile.h"
 
 struct BSObject;
 
@@ -101,17 +73,17 @@ void CheckLeafsTriggers(const _PropBSPLeaf* leaf, const CVector3& point, _Proxim
         } else if (a && !b) {
             TriggerObject_struct* trigger = &g_pTriggerObjects[index];
             MOH_core_Struct* core = trigger->core;
-            if (core->field0c != 0 && (core->field60 || core->field64 || core->field6c) && IsPointInTrigger(point, trigger))
+            if (core->type != 0 && (core->field60 || core->field64 || core->field6c) && IsPointInTrigger(point, trigger))
                 inside |= bit;
         } else if (!b) {
             TriggerObject_struct* trigger = &g_pTriggerObjects[index];
             MOH_core_Struct* core = trigger->core;
-            int type = core->field0c;
+            int type = core->type;
             if (type == 0 || core->field58 || core->field5c || core->field68) {
                 if (IsPointInTrigger(point, trigger))
                     inside |= bit;
             } else if (type == 5) {
-                if (core->field48 == 0x2070a66d && IsPointInTrigger(point, trigger))
+                if (core->crc == 0x2070a66d && IsPointInTrigger(point, trigger))
                     inside |= bit;
             }
         }

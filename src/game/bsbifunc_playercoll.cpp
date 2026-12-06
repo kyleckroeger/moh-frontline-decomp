@@ -48,14 +48,11 @@ public:
 
 extern CScene g_scene;
 
-struct TriggerCoreView {
-    unsigned char unknown00[12];
-    int type;
-};
+#include "game/BPDFile.h"
 
 struct TriggerObject_struct {
     unsigned char unknown00[4];
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
 };
 
 struct BSObjectView {

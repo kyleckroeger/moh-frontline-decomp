@@ -78,18 +78,7 @@ struct RecentSoundsView {
 
 extern RecentSoundsView recent_sounds;
 
-// Inferred views (named in propdat_bsp.cpp): a trigger table entry and the
-// core record it points to (type +0x0c, team +0x35, id +0x38, class CRC +0x48).
-struct MOH_core_Struct {
-    unsigned char unknown00[12];
-    int field0c;
-    unsigned char unknown10[37];
-    unsigned char team;
-    unsigned char unknown36[2];
-    short field38;
-    unsigned char unknown3a[14];
-    unsigned long field48;
-};
+#include "game/BPDFile.h"
 
 struct TriggerObject_struct {
     unsigned int flags;
@@ -152,7 +141,7 @@ public:
 static inline CCoverPoint* FindCoverPoint(TriggerObject_struct* trigger) {
     TriggerObject_struct* end = g_pTriggerObjects + g_pNumTriggers;
     for (; trigger < end; trigger++) {
-        if (trigger->core->field0c == 5 && trigger->core->field48 == 0x9101c906)
+        if (trigger->core->type == 5 && trigger->core->crc == 0x9101c906)
             return (CCoverPoint*)trigger;
     }
     return 0;
@@ -162,7 +151,7 @@ static inline CCoverPoint* FindCoverPoint(TriggerObject_struct* trigger) {
 static inline CCoverPoint* FindNextCoverPoint(TriggerObject_struct* trigger) {
     TriggerObject_struct* end = g_pTriggerObjects + g_pNumTriggers;
     for (trigger++; trigger < end; trigger++) {
-        if (trigger->core->field0c == 5 && trigger->core->field48 == 0x9101c906)
+        if (trigger->core->type == 5 && trigger->core->crc == 0x9101c906)
             return (CCoverPoint*)trigger;
     }
     return 0;

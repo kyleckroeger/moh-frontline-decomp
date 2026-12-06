@@ -33,17 +33,11 @@ class CSoldierObject;
 #include "game/ISceneNode.h"
 
 
-// Inferred: the script object's trigger (+8) and its core (+4), whose position
-// is at +16.
-struct TriggerCoreView {
-    unsigned char unknown00[16];
-    float x;
-    float y;
-    float z;
-};
+#include "game/BPDFile.h"
+
 struct TriggerObject_struct {
     unsigned char unknown00[4];
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
 };
 struct BSObject {
     unsigned char unknown00[8];
@@ -121,7 +115,7 @@ void BIFunc_AEMSEvent(int** stack, void* object) {
     positional = false;
     if (schedule && !node) {
         positional = true;
-        position.Set(g_pBSObject->trigger->core->x, g_pBSObject->trigger->core->y, g_pBSObject->trigger->core->z);
+        position.Set(g_pBSObject->trigger->core->position[0], g_pBSObject->trigger->core->position[1], g_pBSObject->trigger->core->position[2]);
     }
     persistent = false;
     if (soldier) {

@@ -112,19 +112,11 @@ public:
     virtual void SetTMLocalToWorld(const CMatrix&);
 };
 
-struct TriggerCoreView {
-    unsigned char unknown00[16];
-    float x;
-    float y;
-    float z;
-    CQuaternion rotation;
-    unsigned char unknown2c[28];
-    int crc;
-};
+#include "game/BPDFile.h"
 
 struct TriggerObject_struct {
     unsigned char unknown00[4];
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
 };
 
 class BSObject {
@@ -279,8 +271,8 @@ void BIFunc_CreateChildFallingObject(int** stack, void* object) {
         ((ISceneNode*)object)->GetTMLocalToWorld(matrix);
         thrown->SetTMLocalToWorld(matrix);
     } else {
-        TriggerCoreView* core = g_pBSObject->trigger->core;
-        CVector3 position(core->x, core->y, core->z);
+        MOH_core_Struct* core = g_pBSObject->trigger->core;
+        CVector3 position(core->position[0], core->position[1], core->position[2]);
         core->rotation.GetMatrix(matrix);
         matrix.SetPos(position);
         thrown->SetTMLocalToWorld(matrix);
@@ -351,8 +343,8 @@ void BIFunc_CreateChildThrownObject(int** stack, void* object) {
         ((ISceneNode*)object)->GetTMLocalToWorld(matrix);
         thrown->SetTMLocalToWorld(matrix);
     } else {
-        TriggerCoreView* core = g_pBSObject->trigger->core;
-        CVector3 position(core->x, core->y, core->z);
+        MOH_core_Struct* core = g_pBSObject->trigger->core;
+        CVector3 position(core->position[0], core->position[1], core->position[2]);
         core->rotation.GetMatrix(matrix);
         matrix.SetPos(position);
         thrown->SetTMLocalToWorld(matrix);

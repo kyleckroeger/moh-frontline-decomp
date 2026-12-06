@@ -527,7 +527,7 @@ void EndianSwap(MOH_core_Struct& value) {
     ChangeEndian(value.field44);
     ChangeEndian(value.crc);
     ChangeEndian(value.scriptName);
-    ChangeEndian(value.field50);
+    ChangeEndian(value.createArgument);
     ChangeEndian(value.field54);
     ChangeEndian(value.field58);
     ChangeEndian(value.field5c);

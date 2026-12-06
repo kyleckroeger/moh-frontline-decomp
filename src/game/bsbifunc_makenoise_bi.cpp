@@ -51,16 +51,11 @@ class ISceneNode;
 #include "game/BSGO_Basic.h"
 
 
-struct TriggerCoreView {
-    unsigned char unknown00[16];
-    float x;
-    float y;
-    float z;
-};
+#include "game/BPDFile.h"
 
 struct TriggerObject_struct {
     unsigned int flags;
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
 };
 
 struct BSObjectView {
@@ -252,8 +247,8 @@ void BIFunc_MakeNoiseFromInputTrigger(int** stack, void* object) {
         type = NOISE_TYPE_51;
     else
         type = NOISE_TYPE_52;
-    TriggerCoreView* core = trigger->core;
-    CVector3 position(core->x, core->y, core->z);
+    MOH_core_Struct* core = trigger->core;
+    CVector3 position(core->position[0], core->position[1], core->position[2]);
     MakeNoise(object, 0, position, type, loudness, true, 1);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
@@ -274,8 +269,8 @@ void BIFunc_MakeNoise(int** stack, void* object) {
         ISceneNode* node = g_pBSObject->user->GetSceneNode();
         MakeNoise(node, type, loudness, type == 51 ? 1 : 3);
     } else if (g_pBSObject && g_pBSObject->trigger && g_pBSObject->trigger->core) {
-        TriggerCoreView* core = g_pBSObject->trigger->core;
-        CVector3 position(core->x, core->y, core->z);
+        MOH_core_Struct* core = g_pBSObject->trigger->core;
+        CVector3 position(core->position[0], core->position[1], core->position[2]);
         MakeNoise(object, 0, position, type, loudness, true, type == 51 ? 1 : 3);
     }
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;

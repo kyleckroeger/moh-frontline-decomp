@@ -112,17 +112,11 @@ public:
     static CLight* Create(unsigned long);
 };
 
-struct TriggerCoreView {
-    unsigned char unknown00[16];
-    float x;
-    float y;
-    float z;
-    CQuaternion rotation;
-};
+#include "game/BPDFile.h"
 
 struct TriggerObject_struct {
     unsigned char unknown00[4];
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
 };
 
 struct BSObjectView {
@@ -207,8 +201,8 @@ void BIFunc_CreateLightByType(int** stack, void* object) {
     if (object && attach) {
         ((ISceneNode*)object)->SetAttachedLight(light, offset);
     } else {
-        TriggerCoreView* core = g_pBSObject->trigger->core;
-        CVector3 position(core->x, core->y, core->z);
+        MOH_core_Struct* core = g_pBSObject->trigger->core;
+        CVector3 position(core->position[0], core->position[1], core->position[2]);
         const CQuaternion& rotation = core->rotation;
         CMatrix matrix;
         rotation.GetMatrix(matrix);
@@ -260,8 +254,8 @@ void BIFunc_CreateParticleSystemByType(int** stack, void* object) {
                 matrix.SetPos(volume->center);
         }
     } else {
-        TriggerCoreView* core = g_pBSObject->trigger->core;
-        CVector3 position(core->x, core->y, core->z);
+        MOH_core_Struct* core = g_pBSObject->trigger->core;
+        CVector3 position(core->position[0], core->position[1], core->position[2]);
         core->rotation.GetMatrix(matrix);
         matrix.SetPos(position);
     }

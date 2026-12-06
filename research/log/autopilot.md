@@ -3016,3 +3016,4 @@ Caveats told to the user: 100% may be unreachable (declined forms, unreproducibl
 - 2026-12-06 [port hA4] shared headers: ISceneNode.h list links typed (m_scenePrev/m_sceneNext; bullet, decal_reset, hearingvolume follow), scene_query moved onto ISceneNode.h; try_header _incomplete_fix, player_lightvolume moved onto CPlayerObject.h.
 - 2026-12-06 [port hB] shared headers: CCDBObject.h new (3 units moved, 27 -> 24); move_header.py repeats its fix steps; EARLY_INCLUDE for CVolBox/CCDBObject. Image identical.
 - 2026-12-06 [port hA4] shared headers: weapon onto CMatrix.h (guard define dropped); objcreate_collvol, objcreate_german onto CPlayerObject.h (Q5 cast of the opaque m_scriptObject).
+- 2026-12-06 [port dB] BPD: 15 units onto include/game/BPDFile.h (bsmachin's records, AIFilter_astar, AIObject_mmgpoint, proxtrig_leafs, 11 bsbifunc core views); core +0x34/+0x35/+0x50 named. Image identical.

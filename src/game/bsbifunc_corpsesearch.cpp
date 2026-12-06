@@ -60,14 +60,11 @@ struct CAIDoodad {
 #include "game/BSGO_Basic.h"
 
 
-struct TriggerCoreView {
-    unsigned char unknown00[121];
-    unsigned char searchScale;
-};
+#include "game/BPDFile.h"
 
 struct TriggerObject_struct {
     unsigned char unknown00[4];
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
 };
 
 class BSObject {

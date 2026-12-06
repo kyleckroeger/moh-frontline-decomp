@@ -408,6 +408,16 @@ Every pointer field in another unit's view of the core is now GAME_PTR32 in plac
 bsbifunc_soundoffset (+0x44 property list), bsmessage (+0x44 message groups),
 objcreate_collvol/createplayer/german/swap/thrown (+0x4c script name). All eight units VERIFIED.
 
+Units on the header (their own views of the core or records removed; members renamed to the
+header's at the same offset and type, scratch/port1/dB/automove.py; all VERIFIED): bsmachin (the
+15 records its _LoadPropertyData overloads name; its flat views became `rec->core.field2c` etc.),
+AIFilter_astar, AIObject_mmgpoint, proxtrig_leafs (with its light volume and plane), and the
+bsbifunc units attach, corpsesearch, distance, explosion, getpropbyid, grenade, hier,
+makenoise_bi, mpweapons, particle, pathfinder, playercoll (their `TriggerCoreView`; x/y/z became
+position[0..2]). Core names added: `flags` (+0x34), `team` (+0x35), `createArgument` (+0x50).
+On the PC each includer shows the one `Ptr32<void>` error (MOH_particle_Struct's shape slot,
+question 8) until the port makes `Ptr32<void>` valid.
+
 ### offsetPtr bodies (every copy), 2026-12-06 [port dA2]
 
 The six definitions of the relocation template `offsetPtr(T*& pointer, int base)`

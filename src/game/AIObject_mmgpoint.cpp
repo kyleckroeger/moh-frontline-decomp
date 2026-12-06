@@ -52,20 +52,11 @@ inline void SqrtInPlace(float& x)
 #include "game/CAIFilterRealPosition.h"
 
 
-struct TriggerCoreView {
-    unsigned char unknown00[12];
-    int m_type;
-    float x;
-    float y;
-    float z;
-    CQuaternion rotation;
-    unsigned char unknown2c[28];
-    unsigned long m_crc;
-};
+#include "game/BPDFile.h"
 
 struct TriggerObject_struct {
     unsigned int flags;
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
     void* bsObject;
 };
 
@@ -171,14 +162,14 @@ public:
 
 bool CAIObject::ShouldILeaveMMG(TriggerObject_struct* trigger) {
     if (m_target && m_unknown6d8) {
-        TriggerCoreView* core = trigger->core;
+        MOH_core_Struct* core = trigger->core;
         CAIFilterRealPosition position;
         float x;
         float y;
         float z;
-        z = core->z;
-        y = core->y;
-        x = core->x;
+        z = core->position[2];
+        y = core->position[1];
+        x = core->position[0];
         position.x = x;
         position.y = y;
         position.z = z;
@@ -204,13 +195,13 @@ TriggerObject_struct* CAIObject::ChooseMMGPoint() {
     float best = 25.0f;
     for (trigger = g_pTriggerObjects; trigger != g_pTriggerObjects + g_pNumTriggers; trigger++) {
         /* the tests read the core through the trigger (its register order) */
-        if (trigger->core->m_type == 5 && trigger->core->m_crc == 0x5b607813 && !(trigger->flags & 1)) {
-            TriggerCoreView* core = trigger->core;
+        if (trigger->core->type == 5 && trigger->core->crc == 0x5b607813 && !(trigger->flags & 1)) {
+            MOH_core_Struct* core = trigger->core;
             CAIFilterRealPosition position;
             float y;
-            float z = core->z;
-            y = core->y;
-            float x = core->x;
+            float z = core->position[2];
+            y = core->position[1];
+            float x = core->position[0];
             position.x = x;
             position.y = y;
             position.z = z;

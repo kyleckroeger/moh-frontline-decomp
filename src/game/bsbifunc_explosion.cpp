@@ -154,16 +154,11 @@ public:
     unsigned char unknown00[80];
 } __attribute__((aligned(16)));
 
-struct TriggerCoreView {
-    unsigned char unknown00[16];
-    float x;
-    float y;
-    float z;
-};
+#include "game/BPDFile.h"
 
 struct TriggerObject_struct {
     unsigned char unknown00[4];
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
 };
 
 struct BSObjectView {
@@ -214,8 +209,8 @@ void BIFunc_CreateImpact(int** stack, void* object) {
     if (object) {
         node->GetPosition(position);
     } else {
-        TriggerCoreView* core = g_pBSObject->trigger->core;
-        position.Set(core->x, core->y, core->z);
+        MOH_core_Struct* core = g_pBSObject->trigger->core;
+        position.Set(core->position[0], core->position[1], core->position[2]);
     }
     position.x += dx;
     position.y += dy;
@@ -236,8 +231,8 @@ void BIFunc_CreateExplosion(int** stack, void* object) {
     if (object) {
         ((ISceneNode*)object)->GetPosition(position);
     } else {
-        TriggerCoreView* core = g_pBSObject->trigger->core;
-        position.Set(core->x, core->y, core->z);
+        MOH_core_Struct* core = g_pBSObject->trigger->core;
+        position.Set(core->position[0], core->position[1], core->position[2]);
     }
     position.x += dx;
     position.y += dy;
@@ -249,8 +244,8 @@ void BIFunc_CreateExplosion(int** stack, void* object) {
 void BIFunc_AmbientTrack_Azimuth(int** stack, void*) {
     if (*(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1))) {
         CVector3 position;
-        TriggerCoreView* core = g_pBSObject->trigger->core;
-        position.Set(core->x, core->y, core->z);
+        MOH_core_Struct* core = g_pBSObject->trigger->core;
+        position.Set(core->position[0], core->position[1], core->position[2]);
         AmbientTrack_SetLocation(&position);
     } else {
         AmbientTrack_SetLocation(0);

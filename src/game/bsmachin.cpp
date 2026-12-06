@@ -10,415 +10,7 @@
 // and strides are established.
 
 
-struct xyzProperty_Struct {
-    unsigned char unknown00[12];
-    int field0c;
-};
-
-// Property-data readers. Field names give the byte offset; only the
-// accessed members of each structure are established.
-struct MOH_fogParams_Struct {
-    unsigned char unknown00[44];
-    short field2c;
-    short field2e;
-    short field30;
-    short field32;
-    unsigned char field34;
-    unsigned char field35;
-    short field36;
-    short field38;
-    short field3a;
-    short field3c;
-    unsigned char unknown3e[10];
-    int field48;
-    unsigned char unknown4c[4];
-    int field50;
-    unsigned char unknown54[28];
-    short field70;
-    short field72;
-    short field74;
-    unsigned char unknown76[2];
-    int field78;
-    int field7c;
-};
-struct MOH_animatedLight_Struct {
-    unsigned char unknown00[44];
-    short field2c;
-    short field2e;
-    short field30;
-    short field32;
-    unsigned char field34;
-    unsigned char field35;
-    short field36;
-    short field38;
-    short field3a;
-    short field3c;
-    unsigned char unknown3e[10];
-    int field48;
-    unsigned char unknown4c[4];
-    int field50;
-    unsigned char unknown54[28];
-    unsigned char field70;
-    unsigned char unknown71[1];
-    short field72;
-};
-struct MOH_playerPathController_Struct {
-    unsigned char unknown00[44];
-    short field2c;
-    short field2e;
-    short field30;
-    short field32;
-    unsigned char field34;
-    unsigned char field35;
-    short field36;
-    short field38;
-    short field3a;
-    short field3c;
-    unsigned char unknown3e[10];
-    int field48;
-    unsigned char unknown4c[4];
-    int field50;
-    unsigned char unknown54[28];
-    unsigned char field70;
-    unsigned char field71;
-    short field72;
-    short field74;
-    unsigned char unknown76[2];
-    int field78;
-    int field7c;
-};
-struct MOH_cameraShaker_Struct {
-    unsigned char unknown00[44];
-    short field2c;
-    short field2e;
-    short field30;
-    short field32;
-    unsigned char field34;
-    unsigned char field35;
-    short field36;
-    short field38;
-    short field3a;
-    short field3c;
-    unsigned char unknown3e[10];
-    int field48;
-    unsigned char unknown4c[4];
-    int field50;
-    unsigned char unknown54[28];
-    unsigned char field70;
-    unsigned char field71;
-    unsigned char unknown72[2];
-    int field74;
-    int field78;
-    int field7c;
-    int field80;
-    int field84;
-};
-struct MOH_projectileGeneratorTarget_Struct {
-    unsigned char unknown00[44];
-    short field2c;
-    short field2e;
-    short field30;
-    short field32;
-    unsigned char field34;
-    unsigned char field35;
-    short field36;
-    short field38;
-    short field3a;
-    short field3c;
-    unsigned char unknown3e[10];
-    int field48;
-    unsigned char unknown4c[4];
-    int field50;
-    unsigned char unknown54[28];
-    unsigned char field70;
-    unsigned char field71;
-    short field72;
-    int field74;
-    int field78;
-    int field7c;
-    int field80;
-    int field84;
-    int field88;
-};
-struct MOH_projectileGenerator_Struct {
-    unsigned char unknown00[44];
-    short field2c;
-    short field2e;
-    short field30;
-    short field32;
-    unsigned char field34;
-    unsigned char field35;
-    short field36;
-    short field38;
-    short field3a;
-    short field3c;
-    unsigned char unknown3e[10];
-    int field48;
-    unsigned char unknown4c[4];
-    int field50;
-    unsigned char unknown54[28];
-    unsigned char field70;
-    unsigned char field71;
-    short field72;
-    int field74;
-    int field78;
-    int field7c;
-    int field80;
-    int field84;
-    int field88;
-    int field8c;
-    int field90;
-    int field94;
-};
-struct MOH_particle_Struct {
-    unsigned char unknown00[44];
-    short field2c;
-    short field2e;
-    short field30;
-    short field32;
-    unsigned char field34;
-    unsigned char field35;
-    short field36;
-    short field38;
-    short field3a;
-    short field3c;
-    unsigned char unknown3e[10];
-    int field48;
-    unsigned char unknown4c[4];
-    int field50;
-    unsigned char unknown54[28];
-    unsigned char field70;
-    unsigned char field71;
-    unsigned char field72;
-    unsigned char field73;
-    unsigned char field74;
-    unsigned char field75;
-    unsigned char field76;
-    unsigned char field77;
-    unsigned char field78;
-    unsigned char field79;
-    unsigned char field7a;
-    unsigned char field7b;
-    unsigned char field7c;
-    unsigned char field7d;
-    unsigned char field7e;
-    unsigned char field7f;
-    unsigned char field80;
-    unsigned char unknown81[1];
-    short field82;
-    short field84;
-    unsigned char unknown86[2];
-    int field88;
-    int field8c;
-    int field90;
-    int field94;
-    int field98;
-    int field9c;
-    int fielda0;
-    int fielda4;
-    int fielda8;
-    int fieldac;
-    int fieldb0;
-    int fieldb4;
-    int fieldb8;
-    int fieldbc;
-    int fieldc0;
-    int fieldc4;
-    int fieldc8;
-    int fieldcc;
-    int fieldd0;
-    int fieldd4;
-    int fieldd8;
-    int fielddc;
-    int fielde0;
-    int fielde4;
-    int fielde8;
-};
-struct MOH_mechanicEnvMod_Struct {
-    unsigned char unknown00[44];
-    short field2c;
-    short field2e;
-    short field30;
-    short field32;
-    unsigned char field34;
-    unsigned char field35;
-    short field36;
-    short field38;
-    short field3a;
-    short field3c;
-    unsigned char unknown3e[10];
-    int field48;
-    unsigned char unknown4c[4];
-    int field50;
-    unsigned char unknown54[28];
-    unsigned char field70;
-    unsigned char field71;
-    unsigned char unknown72[2];
-    int field74;
-    int field78;
-};
-struct MOH_envMod_Struct {
-    unsigned char unknown00[44];
-    short field2c;
-    short field2e;
-    short field30;
-    short field32;
-    unsigned char field34;
-    unsigned char field35;
-    short field36;
-    short field38;
-    short field3a;
-    short field3c;
-    unsigned char unknown3e[10];
-    int field48;
-    unsigned char unknown4c[4];
-    int field50;
-    unsigned char unknown54[28];
-    int field70;
-};
-struct MOH_pathPoint_Struct {
-    unsigned char unknown00[44];
-    short field2c;
-    short field2e;
-    short field30;
-    short field32;
-    unsigned char field34;
-    unsigned char field35;
-    short field36;
-    short field38;
-    short field3a;
-    short field3c;
-    unsigned char unknown3e[10];
-    int field48;
-    unsigned char unknown4c[4];
-    int field50;
-};
-struct MOH_wayPoint_Struct {
-    unsigned char unknown00[44];
-    short field2c;
-    short field2e;
-    short field30;
-    short field32;
-    unsigned char field34;
-    unsigned char field35;
-    short field36;
-    short field38;
-    short field3a;
-    short field3c;
-    unsigned char unknown3e[10];
-    int field48;
-    unsigned char unknown4c[4];
-    int field50;
-    unsigned char unknown54[28];
-    unsigned char field70;
-};
-struct MOH_powerup_Struct {
-    unsigned char unknown00[44];
-    short field2c;
-    short field2e;
-    short field30;
-    short field32;
-    unsigned char field34;
-    unsigned char field35;
-    short field36;
-    short field38;
-    short field3a;
-    short field3c;
-    unsigned char unknown3e[10];
-    int field48;
-    unsigned char unknown4c[4];
-    int field50;
-    unsigned char unknown54[28];
-    unsigned char field70;
-};
-struct MOH_enemy_Struct {
-    unsigned char unknown00[44];
-    short field2c;
-    short field2e;
-    short field30;
-    short field32;
-    unsigned char field34;
-    unsigned char field35;
-    short field36;
-    short field38;
-    short field3a;
-    short field3c;
-    unsigned char unknown3e[10];
-    int field48;
-    unsigned char unknown4c[4];
-    int field50;
-    unsigned char unknown54[28];
-    unsigned char field70;
-    unsigned char field71;
-    unsigned char field72;
-    unsigned char field73;
-    unsigned char field74;
-    unsigned char field75;
-    unsigned char field76;
-    unsigned char field77;
-    unsigned char field78;
-    unsigned char field79;
-    unsigned char field7a;
-    unsigned char field7b;
-    unsigned char field7c;
-    unsigned char unknown7d[1];
-    short field7e;
-    short field80;
-    short field82;
-    short field84;
-    short field86;
-    short field88;
-    short field8a;
-    short field8c;
-    short field8e;
-    int field90;
-    int field94;
-    int field98;
-    int field9c;
-    int fielda0;
-    int fielda4;
-    int fielda8;
-    int fieldac;
-};
-struct MOH_mechanic_Struct {
-    unsigned char unknown00[44];
-    short field2c;
-    short field2e;
-    short field30;
-    short field32;
-    unsigned char field34;
-    unsigned char field35;
-    short field36;
-    short field38;
-    short field3a;
-    short field3c;
-    unsigned char unknown3e[10];
-    int field48;
-    unsigned char unknown4c[4];
-    int field50;
-    unsigned char unknown54[28];
-    unsigned char field70;
-    unsigned char field71;
-    unsigned char unknown72[2];
-    int field74;
-};
-struct MOH_core_Struct {
-    unsigned char unknown00[44];
-    short field2c;
-    short field2e;
-    short field30;
-    short field32;
-    unsigned char field34;
-    unsigned char field35;
-    short field36;
-    short field38;
-    short field3a;
-    short field3c;
-    unsigned char unknown3e[10];
-    int field48;
-    unsigned char unknown4c[4];
-    int field50;
-};
+#include "game/BPDFile.h"
 
 
 int _LoadPropertyData(MOH_fogParams_Struct* object, int field);
@@ -1301,37 +893,37 @@ int LoadPropertyData(xyzProperty_Struct* properties, int field) {
 int _LoadPropertyData(MOH_fogParams_Struct* object, int field) {
     switch (field) {
     case 0:
-        return object->field36;
+        return object->core.field36;
     case 2:
-        return object->field38;
+        return object->core.field38;
     case 4:
-        return object->field35;
+        return object->core.team;
     case 5:
-        return object->field48;
+        return object->core.crc;
     case 7:
-        return object->field50;
+        return object->core.createArgument;
     case 8:
-        return object->field2c;
+        return object->core.field2c;
     case 9: {
-        float value = object->field2e / 16.0f;
+        float value = object->core.field2e / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->field30 / 16.0f;
+        float value = object->core.field30 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->field32 / 16.0f;
+        float value = object->core.field32 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
-        return object->field34 & 1;
+        return object->core.flags & 1;
     case 19:
-        return object->field3a;
+        return object->core.field3a;
     case 20:
-        return (object->field34 >> 1) & 1;
+        return (object->core.flags >> 1) & 1;
     case 21:
-        return object->field3c;
+        return object->core.field3c;
     case 22:
         return object->field78;
     case 23:
@@ -1349,37 +941,37 @@ int _LoadPropertyData(MOH_fogParams_Struct* object, int field) {
 int _LoadPropertyData(MOH_animatedLight_Struct* object, int field) {
     switch (field) {
     case 0:
-        return object->field36;
+        return object->core.field36;
     case 2:
-        return object->field38;
+        return object->core.field38;
     case 4:
-        return object->field35;
+        return object->core.team;
     case 5:
-        return object->field48;
+        return object->core.crc;
     case 7:
-        return object->field50;
+        return object->core.createArgument;
     case 8:
-        return object->field2c;
+        return object->core.field2c;
     case 9: {
-        float value = object->field2e / 16.0f;
+        float value = object->core.field2e / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->field30 / 16.0f;
+        float value = object->core.field30 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->field32 / 16.0f;
+        float value = object->core.field32 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
-        return object->field34 & 1;
+        return object->core.flags & 1;
     case 19:
-        return object->field3a;
+        return object->core.field3a;
     case 20:
-        return (object->field34 >> 1) & 1;
+        return (object->core.flags >> 1) & 1;
     case 21:
-        return object->field3c;
+        return object->core.field3c;
     case 24:
         return object->field70;
     case 25:
@@ -1391,37 +983,37 @@ int _LoadPropertyData(MOH_animatedLight_Struct* object, int field) {
 int _LoadPropertyData(MOH_playerPathController_Struct* object, int field) {
     switch (field) {
     case 0:
-        return object->field36;
+        return object->core.field36;
     case 2:
-        return object->field38;
+        return object->core.field38;
     case 4:
-        return object->field35;
+        return object->core.team;
     case 5:
-        return object->field48;
+        return object->core.crc;
     case 7:
-        return object->field50;
+        return object->core.createArgument;
     case 8:
-        return object->field2c;
+        return object->core.field2c;
     case 9: {
-        float value = object->field2e / 16.0f;
+        float value = object->core.field2e / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->field30 / 16.0f;
+        float value = object->core.field30 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->field32 / 16.0f;
+        float value = object->core.field32 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
-        return object->field34 & 1;
+        return object->core.flags & 1;
     case 19:
-        return object->field3a;
+        return object->core.field3a;
     case 20:
-        return (object->field34 >> 1) & 1;
+        return (object->core.flags >> 1) & 1;
     case 21:
-        return object->field3c;
+        return object->core.field3c;
     case 22:
         return object->field70;
     case 23:
@@ -1441,37 +1033,37 @@ int _LoadPropertyData(MOH_playerPathController_Struct* object, int field) {
 int _LoadPropertyData(MOH_cameraShaker_Struct* object, int field) {
     switch (field) {
     case 0:
-        return object->field36;
+        return object->core.field36;
     case 2:
-        return object->field38;
+        return object->core.field38;
     case 4:
-        return object->field35;
+        return object->core.team;
     case 5:
-        return object->field48;
+        return object->core.crc;
     case 7:
-        return object->field50;
+        return object->core.createArgument;
     case 8:
-        return object->field2c;
+        return object->core.field2c;
     case 9: {
-        float value = object->field2e / 16.0f;
+        float value = object->core.field2e / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->field30 / 16.0f;
+        float value = object->core.field30 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->field32 / 16.0f;
+        float value = object->core.field32 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
-        return object->field34 & 1;
+        return object->core.flags & 1;
     case 19:
-        return object->field3a;
+        return object->core.field3a;
     case 20:
-        return (object->field34 >> 1) & 1;
+        return (object->core.flags >> 1) & 1;
     case 21:
-        return object->field3c;
+        return object->core.field3c;
     case 22:
         return object->field70;
     case 23:
@@ -1493,37 +1085,37 @@ int _LoadPropertyData(MOH_cameraShaker_Struct* object, int field) {
 int _LoadPropertyData(MOH_projectileGeneratorTarget_Struct* object, int field) {
     switch (field) {
     case 0:
-        return object->field36;
+        return object->core.field36;
     case 2:
-        return object->field38;
+        return object->core.field38;
     case 4:
-        return object->field35;
+        return object->core.team;
     case 5:
-        return object->field48;
+        return object->core.crc;
     case 7:
-        return object->field50;
+        return object->core.createArgument;
     case 8:
-        return object->field2c;
+        return object->core.field2c;
     case 9: {
-        float value = object->field2e / 16.0f;
+        float value = object->core.field2e / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->field30 / 16.0f;
+        float value = object->core.field30 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->field32 / 16.0f;
+        float value = object->core.field32 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
-        return object->field34 & 1;
+        return object->core.flags & 1;
     case 19:
-        return object->field3a;
+        return object->core.field3a;
     case 20:
-        return (object->field34 >> 1) & 1;
+        return (object->core.flags >> 1) & 1;
     case 21:
-        return object->field3c;
+        return object->core.field3c;
     case 22:
         return object->field70;
     case 23:
@@ -1549,37 +1141,37 @@ int _LoadPropertyData(MOH_projectileGeneratorTarget_Struct* object, int field) {
 int _LoadPropertyData(MOH_projectileGenerator_Struct* object, int field) {
     switch (field) {
     case 0:
-        return object->field36;
+        return object->core.field36;
     case 2:
-        return object->field38;
+        return object->core.field38;
     case 4:
-        return object->field35;
+        return object->core.team;
     case 5:
-        return object->field48;
+        return object->core.crc;
     case 7:
-        return object->field50;
+        return object->core.createArgument;
     case 8:
-        return object->field2c;
+        return object->core.field2c;
     case 9: {
-        float value = object->field2e / 16.0f;
+        float value = object->core.field2e / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->field30 / 16.0f;
+        float value = object->core.field30 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->field32 / 16.0f;
+        float value = object->core.field32 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
-        return object->field34 & 1;
+        return object->core.flags & 1;
     case 19:
-        return object->field3a;
+        return object->core.field3a;
     case 20:
-        return (object->field34 >> 1) & 1;
+        return (object->core.flags >> 1) & 1;
     case 21:
-        return object->field3c;
+        return object->core.field3c;
     case 22:
         return object->field70;
     case 23:
@@ -1611,37 +1203,37 @@ int _LoadPropertyData(MOH_projectileGenerator_Struct* object, int field) {
 int _LoadPropertyData(MOH_particle_Struct* object, int field) {
     switch (field) {
     case 0:
-        return object->field36;
+        return object->core.field36;
     case 2:
-        return object->field38;
+        return object->core.field38;
     case 4:
-        return object->field35;
+        return object->core.team;
     case 5:
-        return object->field48;
+        return object->core.crc;
     case 7:
-        return object->field50;
+        return object->core.createArgument;
     case 8:
-        return object->field2c;
+        return object->core.field2c;
     case 9: {
-        float value = object->field2e / 16.0f;
+        float value = object->core.field2e / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->field30 / 16.0f;
+        float value = object->core.field30 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->field32 / 16.0f;
+        float value = object->core.field32 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
-        return object->field34 & 1;
+        return object->core.flags & 1;
     case 19:
-        return object->field3a;
+        return object->core.field3a;
     case 20:
-        return (object->field34 >> 1) & 1;
+        return (object->core.flags >> 1) & 1;
     case 21:
-        return object->field3c;
+        return object->core.field3c;
     case 23:
         return object->field82;
     case 24:
@@ -1737,37 +1329,37 @@ int _LoadPropertyData(MOH_particle_Struct* object, int field) {
 int _LoadPropertyData(MOH_mechanicEnvMod_Struct* object, int field) {
     switch (field) {
     case 0:
-        return object->field36;
+        return object->core.field36;
     case 2:
-        return object->field38;
+        return object->core.field38;
     case 4:
-        return object->field35;
+        return object->core.team;
     case 5:
-        return object->field48;
+        return object->core.crc;
     case 7:
-        return object->field50;
+        return object->core.createArgument;
     case 8:
-        return object->field2c;
+        return object->core.field2c;
     case 9: {
-        float value = object->field2e / 16.0f;
+        float value = object->core.field2e / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->field30 / 16.0f;
+        float value = object->core.field30 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->field32 / 16.0f;
+        float value = object->core.field32 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
-        return object->field34 & 1;
+        return object->core.flags & 1;
     case 19:
-        return object->field3a;
+        return object->core.field3a;
     case 20:
-        return (object->field34 >> 1) & 1;
+        return (object->core.flags >> 1) & 1;
     case 21:
-        return object->field3c;
+        return object->core.field3c;
     case 22:
         return object->field70;
     case 23:
@@ -1783,37 +1375,37 @@ int _LoadPropertyData(MOH_mechanicEnvMod_Struct* object, int field) {
 int _LoadPropertyData(MOH_envMod_Struct* object, int field) {
     switch (field) {
     case 0:
-        return object->field36;
+        return object->core.field36;
     case 2:
-        return object->field38;
+        return object->core.field38;
     case 4:
-        return object->field35;
+        return object->core.team;
     case 5:
-        return object->field48;
+        return object->core.crc;
     case 7:
-        return object->field50;
+        return object->core.createArgument;
     case 8:
-        return object->field2c;
+        return object->core.field2c;
     case 9: {
-        float value = object->field2e / 16.0f;
+        float value = object->core.field2e / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->field30 / 16.0f;
+        float value = object->core.field30 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->field32 / 16.0f;
+        float value = object->core.field32 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
-        return object->field34 & 1;
+        return object->core.flags & 1;
     case 19:
-        return object->field3a;
+        return object->core.field3a;
     case 20:
-        return (object->field34 >> 1) & 1;
+        return (object->core.flags >> 1) & 1;
     case 21:
-        return object->field3c;
+        return object->core.field3c;
     case 22:
         return object->field70;
     }
@@ -1823,37 +1415,37 @@ int _LoadPropertyData(MOH_envMod_Struct* object, int field) {
 int _LoadPropertyData(MOH_pathPoint_Struct* object, int field) {
     switch (field) {
     case 0:
-        return object->field36;
+        return object->core.field36;
     case 2:
-        return object->field38;
+        return object->core.field38;
     case 4:
-        return object->field35;
+        return object->core.team;
     case 5:
-        return object->field48;
+        return object->core.crc;
     case 7:
-        return object->field50;
+        return object->core.createArgument;
     case 8:
-        return object->field2c;
+        return object->core.field2c;
     case 9: {
-        float value = object->field2e / 16.0f;
+        float value = object->core.field2e / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->field30 / 16.0f;
+        float value = object->core.field30 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->field32 / 16.0f;
+        float value = object->core.field32 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
-        return object->field34 & 1;
+        return object->core.flags & 1;
     case 19:
-        return object->field3a;
+        return object->core.field3a;
     case 20:
-        return (object->field34 >> 1) & 1;
+        return (object->core.flags >> 1) & 1;
     case 21:
-        return object->field3c;
+        return object->core.field3c;
     }
     return 0;
 }
@@ -1861,37 +1453,37 @@ int _LoadPropertyData(MOH_pathPoint_Struct* object, int field) {
 int _LoadPropertyData(MOH_wayPoint_Struct* object, int field) {
     switch (field) {
     case 0:
-        return object->field36;
+        return object->core.field36;
     case 2:
-        return object->field38;
+        return object->core.field38;
     case 4:
-        return object->field35;
+        return object->core.team;
     case 5:
-        return object->field48;
+        return object->core.crc;
     case 7:
-        return object->field50;
+        return object->core.createArgument;
     case 8:
-        return object->field2c;
+        return object->core.field2c;
     case 9: {
-        float value = object->field2e / 16.0f;
+        float value = object->core.field2e / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->field30 / 16.0f;
+        float value = object->core.field30 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->field32 / 16.0f;
+        float value = object->core.field32 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
-        return object->field34 & 1;
+        return object->core.flags & 1;
     case 19:
-        return object->field3a;
+        return object->core.field3a;
     case 20:
-        return (object->field34 >> 1) & 1;
+        return (object->core.flags >> 1) & 1;
     case 21:
-        return object->field3c;
+        return object->core.field3c;
     case 22:
         return object->field70 & 1;
     case 23:
@@ -1915,37 +1507,37 @@ int _LoadPropertyData(MOH_wayPoint_Struct* object, int field) {
 int _LoadPropertyData(MOH_powerup_Struct* object, int field) {
     switch (field) {
     case 0:
-        return object->field36;
+        return object->core.field36;
     case 2:
-        return object->field38;
+        return object->core.field38;
     case 4:
-        return object->field35;
+        return object->core.team;
     case 5:
-        return object->field48;
+        return object->core.crc;
     case 7:
-        return object->field50;
+        return object->core.createArgument;
     case 8:
-        return object->field2c;
+        return object->core.field2c;
     case 9: {
-        float value = object->field2e / 16.0f;
+        float value = object->core.field2e / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->field30 / 16.0f;
+        float value = object->core.field30 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->field32 / 16.0f;
+        float value = object->core.field32 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
-        return object->field34 & 1;
+        return object->core.flags & 1;
     case 19:
-        return object->field3a;
+        return object->core.field3a;
     case 20:
-        return (object->field34 >> 1) & 1;
+        return (object->core.flags >> 1) & 1;
     case 21:
-        return object->field3c;
+        return object->core.field3c;
     case 22:
         return object->field70;
     }
@@ -1955,37 +1547,37 @@ int _LoadPropertyData(MOH_powerup_Struct* object, int field) {
 int _LoadPropertyData(MOH_enemy_Struct* object, int field) {
     switch (field) {
     case 0:
-        return object->field36;
+        return object->core.field36;
     case 2:
-        return object->field38;
+        return object->core.field38;
     case 4:
-        return object->field35;
+        return object->core.team;
     case 5:
-        return object->field48;
+        return object->core.crc;
     case 7:
-        return object->field50;
+        return object->core.createArgument;
     case 8:
-        return object->field2c;
+        return object->core.field2c;
     case 9: {
-        float value = object->field2e / 16.0f;
+        float value = object->core.field2e / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->field30 / 16.0f;
+        float value = object->core.field30 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->field32 / 16.0f;
+        float value = object->core.field32 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
-        return object->field34 & 1;
+        return object->core.flags & 1;
     case 19:
-        return object->field3a;
+        return object->core.field3a;
     case 20:
-        return (object->field34 >> 1) & 1;
+        return (object->core.flags >> 1) & 1;
     case 21:
-        return object->field3c;
+        return object->core.field3c;
     case 22:
         return object->field70;
     case 23:
@@ -2069,37 +1661,37 @@ int _LoadPropertyData(MOH_enemy_Struct* object, int field) {
 int _LoadPropertyData(MOH_mechanic_Struct* object, int field) {
     switch (field) {
     case 0:
-        return object->field36;
+        return object->core.field36;
     case 2:
-        return object->field38;
+        return object->core.field38;
     case 4:
-        return object->field35;
+        return object->core.team;
     case 5:
-        return object->field48;
+        return object->core.crc;
     case 7:
-        return object->field50;
+        return object->core.createArgument;
     case 8:
-        return object->field2c;
+        return object->core.field2c;
     case 9: {
-        float value = object->field2e / 16.0f;
+        float value = object->core.field2e / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 10: {
-        float value = object->field30 / 16.0f;
+        float value = object->core.field30 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 11: {
-        float value = object->field32 / 16.0f;
+        float value = object->core.field32 / 16.0f;
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
-        return object->field34 & 1;
+        return object->core.flags & 1;
     case 19:
-        return object->field3a;
+        return object->core.field3a;
     case 20:
-        return (object->field34 >> 1) & 1;
+        return (object->core.flags >> 1) & 1;
     case 21:
-        return object->field3c;
+        return object->core.field3c;
     case 22:
         return object->field70;
     case 23:
@@ -2117,11 +1709,11 @@ int _LoadPropertyData(MOH_core_Struct* object, int field) {
     case 2:
         return object->field38;
     case 4:
-        return object->field35;
+        return object->team;
     case 5:
-        return object->field48;
+        return object->crc;
     case 7:
-        return object->field50;
+        return object->createArgument;
     case 8:
         return object->field2c;
     case 9: {
@@ -2137,11 +1729,11 @@ int _LoadPropertyData(MOH_core_Struct* object, int field) {
         return *reinterpret_cast<int*>(&value);
     }
     case 18:
-        return object->field34 & 1;
+        return object->flags & 1;
     case 19:
         return object->field3a;
     case 20:
-        return (object->field34 >> 1) & 1;
+        return (object->flags >> 1) & 1;
     case 21:
         return object->field3c;
     }

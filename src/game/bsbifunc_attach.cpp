@@ -77,19 +77,11 @@ public:
 #include "game/BSGO_Basic.h"
 
 
-struct TriggerCoreView {
-    unsigned char unknown00[16];
-    float x;
-    float y;
-    float z;
-    CQuaternion rotation;
-    unsigned char unknown2c[12];
-    short id;
-};
+#include "game/BPDFile.h"
 
 struct TriggerObject_struct {
     unsigned char unknown00[4];
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
 };
 
 struct BSObjectView {
@@ -218,7 +210,7 @@ void BIFunc_AttachToSoldierEmptyHand(int** stack, void* object) {
         if (prop)
             DebugMsg("Prop %d has already been attached or destroyed. "
                      "Check with Designers for possible duplicate ID.\n",
-                     prop->trigger->core->id);
+                     prop->trigger->core->field38);
     } else {
         if (!soldier->AttachObject((CStaticObject*)node, "rt_hand", arg)) {
             if (!soldier->AttachObject((CStaticObject*)node, "lt_hand", arg))
@@ -321,8 +313,8 @@ void BIFunc_AttachToWaypoint(int** stack, void* object) {
     CAnimObject* anim = node->AsAnimObject();
     CMatrix matrix;
     if (waypoint) {
-        TriggerCoreView* core = waypoint->trigger->core;
-        CVector3 position(core->x, core->y, core->z);
+        MOH_core_Struct* core = waypoint->trigger->core;
+        CVector3 position(core->position[0], core->position[1], core->position[2]);
         core->rotation.GetMatrix(matrix);
         matrix.SetPos(position);
         if (anim->GetCollisionId() == 5)
