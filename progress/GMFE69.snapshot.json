@@ -772,7 +772,7 @@
     "src/game/orient.cpp": "031b0d870db82013b99a554649dfe99038d03705b3309d14909ed0094ee43304",
     "src/game/particlesystem.cpp": "d6fd993597e781c877975c72742d73e5d769a53b8fbc6630542e8499a3a3cf41",
     "src/game/particlesystem_active.cpp": "c6900100e25bc2343e8bc91544bd038ce33e62b4f8ee35b613f0ec891cd22913",
-    "src/game/particlesystem_beginupdate.cpp": "767db85578c375e8f588a455e21b90ee62db484adbff660a26ca15dc286e191a",
+    "src/game/particlesystem_beginupdate.cpp": "b221e919b18a5095b0488f8a6ef22aaf4419d577beec30f021dca26182385796",
     "src/game/particlesystem_cinstancedparticlesystem_dtor.cpp": "9f8f781a53f51a46e0de5979c26c9bf6f6367f1ae896e6029492b007a92c141f",
     "src/game/particlesystem_color.cpp": "4e2fb88cbae3e3c31ac0a528c597b893462f9359fc41799112651d929786156b",
     "src/game/particlesystem_cparticlesystem_dtor.cpp": "13cc45520c4c1aa9f93b0125e0ef3c293c72825760ae68d5338f117afb9b773e",
@@ -786,7 +786,7 @@
     "src/game/particlesystem_property.cpp": "2c2fc5dfb7204d5b814a3f0f03c0d60dcbfe610ea0b7d2d32314853410cc0e96",
     "src/game/particlesystem_register.cpp": "f3d8134ff77a606fa460131924ec0812229ae5f8c53f11c463bfe3016f245a81",
     "src/game/particlesystem_registerfn.cpp": "ff6c74db155496d4ee0cabcc0f50dfc44fa22f93b18d8a849e6392242adf50af",
-    "src/game/particlesystem_reset.cpp": "58b270c25e2cf088eb2eae3d0bc99c6690891d2d196501f20ff8af62a0e1176a",
+    "src/game/particlesystem_reset.cpp": "497fc7e02b37034ab8e30bfe0aa9f5025f636b3d6b89a33ccecc5e5326b655fe",
     "src/game/particlesystem_rotation.cpp": "41bd5b6cf4c66b720f11cd0a65f702fbfaaff0fccd0cdc966cbfa82beee31855",
     "src/game/particlesystem_texture.cpp": "7bad990fa32156064c574d6c094d0b5c24b6c36095c2a4601ef31357e4d6c5c4",
     "src/game/particlesystem_texturebin_dtor.cpp": "ad58bd323f8e542b6fa966f7631b1c2a05fdb14a4decc366e4d5359108201bb1",
@@ -33152,8 +33152,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "1dc65afc63dc6ddf2da96546578bda5a173c9c4866e229a34508f26edd11f870",
-      "linked_sha256": "94d50f3eb8cfde7d681f7f0cac4852b6f2330206a13746be34259d17f83543ca"
+      "object_sha256": "be543b8b446fe4fd09ed4f85f447af589e5df3642391a652d3b55173aa2dba82",
+      "linked_sha256": "5689c205801279f4246e812d6ee732002c1bcace85f9b025f03b1578126143de"
     },
     {
       "id": "AIObject_ctor",
@@ -39432,8 +39432,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "d81220dd741e5672f47ddbc8a4daa1d82b4a1293da87887e62b7a5d06490fbb3",
-      "linked_sha256": "40cd456214cd4c3e90bd78c03f485931825fe356a129aa5d4c16824839b4827a"
+      "object_sha256": "ca85bd9c50e9cac1db08ae641935c67e4e82df901cfa260b398acbc10f96a2b8",
+      "linked_sha256": "3368efeecf1c3a1f2f9bc9c95787aac791a540d83eea00a36f21b7befa829ade"
     },
     {
       "id": "AIObject_mmgpoint",

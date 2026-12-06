@@ -30,13 +30,8 @@ struct CRect;
 #include "game/CScreen.h"
 
 
-class ISceneNode {
-public:
-    virtual void MarkForDestruction(int);
+#include "game/ISceneNode.h"
 
-    void* m_scenePrev;
-    void* m_sceneNext;
-};
 
 #include "game/CScene.h"
 
@@ -83,7 +78,7 @@ class CParticleSystemManager : public CRenderBin, public ISceneNode {
 public:
     virtual void BeginUpdate(float);
 
-    unsigned char unknown2c[36];
+    unsigned char unknown44[12];
     void* m_bins;
     ParticlePoolView<ParticleNodeView<288> > m_pool54;
     ParticlePoolView<ParticleNodeView<256> > m_pool68;

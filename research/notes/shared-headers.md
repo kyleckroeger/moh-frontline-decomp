@@ -1132,3 +1132,7 @@ compiling units (animated_volume, box_dispatch2, capsule_dispatch2, cdbgeom_volb
 - `_q5_fix` also casts a header's opaque byte-array member taken by address (`unsigned char (*)[N]`, e.g.
   `script = &player->m_scriptObject` into the file's BSGO_PlayerView*): same rule, a pointer cast that compiles
   away. **2 moved** onto CPlayerObject.h: objcreate_collvol, objcreate_german.
+- particlesystem_reset, particlesystem_beginupdate **moved onto ISceneNode.h**: CParticleSystemManager : CRenderBin,
+  ISceneNode, and the file's 0xc-byte ISceneNode view left the derived pad 0x18 too long (_derived_pads only handles
+  a single base): the own view first gained `unknown0c[24]` and the pad shrank (unknown2c[36] -> unknown44[12];
+  unknown2c[24] dropped), so the unit verified before the move.

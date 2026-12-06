@@ -70,13 +70,8 @@ struct CRect;
 #include "game/CScreen.h"
 
 
-class ISceneNode {
-public:
-    virtual void MarkForDestruction(int);
+#include "game/ISceneNode.h"
 
-    void* m_scenePrev;
-    void* m_sceneNext;
-};
 
 #include "game/CScene.h"
 
@@ -145,7 +140,6 @@ public:
     virtual ~CParticleSystemManager();
     virtual void BeginUpdate(float);
 
-    unsigned char unknown2c[24];
     float m_time;
     unsigned char unknown48[8];
     void* m_bins;
