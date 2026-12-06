@@ -1266,3 +1266,20 @@ cdbgeom_volbox_ctor/_line, light (stripped label), 6 no_compile.
   type is inferred). m_collisions typed as `dwi::fast_vec<CClsnInfo>` needs DwiContainers.h in CPlayerObject.h:
   every user verifies (three own placement-new definitions dropped, hierobject relabelled) except pumhandler, whose
   own dwi::list view compiles push_back differently from the header's (parked: scratch/port1/hA5/park/).
+
+### CCollision: accessors (ruling 11), the definer and the last views (2026-12-06, hB2)
+
+- CCollision.h gains two view-only inlines: `GetOther(const void* node)` (the node that isn't `node`; name inferred
+  from static_obj_commit and static_obj_pathbegin) and `GetContact()` (m_contacts; name inferred from
+  Soldier_object_attach). GetOther is written as a conditional expression: the views' `if` form numbers one more
+  compiler label in every unit that includes the header (18 users then failed on their stripped @N labels); the
+  conditional verifies in its users and shifts nothing.
+- try_header `_lint_bits` renames bitfields of any width by start bit (was one-bit only); OFFSET_BITS["CCollision"]
+  gains (0x10, 2) `m_volume` (scene_fast/scene_query call the two bits m_order).
+- Hand-fixed try copies (the offset rename also reached other classes' members of the same name): scene_fast
+  (`bullet->m_hitTime`), fiber (CVolFiber's own `m_line`), anim_obj (CClsnInfo's `m_object`). collision.cpp, the
+  class's own file, now uses the header (its `data14` is the header's `m_result`).
+**8 moved** (10 -> 2): Soldier_object_attach, static_obj_commit, static_obj_pathbegin, scene_query, scene_fast,
+fiber, anim_obj, collision. Left: animated_volume (a view-only `AddContact(const SClsnContact&, int)` that needs
+SClsnContact's members: collision.cpp's m_point/m_normal/m_depth/data24/data28 vs its m_separation/m_vector0/
+m_vector1/m_index; SClsnContact has no shared header yet) and projectilebullet (function set).

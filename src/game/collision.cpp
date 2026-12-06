@@ -236,28 +236,8 @@ public:
 extern CScene g_scene;
 extern const float TIME_STEP_EPSILON;
 
-class CCollision {
-public:
-    CCollision();
-    CCollision(const CCollision& other);
-    ~CCollision();
-    CCollision& operator=(const CCollision& other);
-    void ClearContacts();
-    int Test(float&);
-    void SwapOrder();
-    void AddContact(const SClsnContact& contact);
+#include "game/CCollision.h"
 
-    ISceneNode* m_first;
-    ISceneNode* m_second;
-    float m_time;
-    float m_scale;
-    unsigned char m_scaleTime : 1;
-    unsigned char m_single : 1;
-    unsigned char m_volume : 2;
-    int data14;
-    SClsnContact* m_contacts;
-    int m_numContacts;
-};
 
 void CCollision::ClearContacts() {
     while (m_contacts) {
@@ -334,7 +314,7 @@ int CCollision::Test(float& fraction) {
             player1->m_collided = 0;
         if (player2)
             player2->m_collided = 0;
-        data14 = 0;
+        m_result = 0;
         m_scale = 1.0f;
         ClearContacts();
         return 1;
@@ -374,7 +354,7 @@ CCollision& CCollision::operator=(const CCollision& other) {
         m_scaleTime = other.m_scaleTime;
         m_single = other.m_single;
         m_volume = other.m_volume;
-        data14 = other.data14;
+        m_result = other.m_result;
         for (SClsnContact* c = other.m_contacts; c; c = c->m_next)
             AddContact(*c);
     }
@@ -393,7 +373,7 @@ CCollision::~CCollision() {
 
 CCollision::CCollision(const CCollision& other)
     : m_first(other.m_first), m_second(other.m_second), m_time(other.m_time), m_scale(other.m_scale),
-      m_scaleTime(other.m_scaleTime), m_single(other.m_single), m_volume(other.m_volume), data14(other.data14),
+      m_scaleTime(other.m_scaleTime), m_single(other.m_single), m_volume(other.m_volume), m_result(other.m_result),
       m_contacts(0), m_numContacts(0) {
     for (SClsnContact* c = other.m_contacts; c; c = c->m_next)
         AddContact(*c);
@@ -401,5 +381,5 @@ CCollision::CCollision(const CCollision& other)
 
 CCollision::CCollision()
     : m_first(0), m_second(0), m_time(-1.0f), m_scale(1.0f), m_scaleTime(0), m_single(0), m_volume(0),
-      data14(0), m_contacts(0), m_numContacts(0) {
+      m_result(0), m_contacts(0), m_numContacts(0) {
 }

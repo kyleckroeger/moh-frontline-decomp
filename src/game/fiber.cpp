@@ -152,18 +152,8 @@ struct SClsnContact {
     const IVolume* m_object;
 } __attribute__((aligned(16)));
 
-class CCollision {
-public:
-    void SwapOrder();
-    void AddContact(const SClsnContact&);
+#include "game/CCollision.h"
 
-    unsigned char unknown00[12];
-    float m_time;
-    unsigned char m_line : 1;
-    unsigned char unknown10 : 7;
-    unsigned char unknown11[3];
-    int m_result;
-};
 
 class CPlane {
 public:
@@ -274,50 +264,50 @@ int CVolFiber::TestCollision(const IVolume& other, CCollision& collision, bool f
 
 int CVolFiber::TestCollision(const CVolBox& other, CCollision& collision, bool flag) const {
     collision.SwapOrder();
-    collision.m_line = 1;
+    collision.m_scaleTime = 1;
     return other.TestCollision(*this, collision, flag);
 }
 
 int CVolFiber::TestCollision(const CVolSphere& other, CCollision& collision, bool flag) const {
     collision.SwapOrder();
-    collision.m_line = 1;
+    collision.m_scaleTime = 1;
     return other.TestCollision(*this, collision, flag);
 }
 
 int CVolFiber::TestCollision(const CVolCapsule& other, CCollision& collision, bool flag) const {
     collision.SwapOrder();
-    collision.m_line = 1;
+    collision.m_scaleTime = 1;
     return other.TestCollision(*this, collision, flag);
 }
 
 int CVolFiber::TestCollision(const CCDBObject& other, CCollision& collision, bool flag) const {
     collision.SwapOrder();
-    collision.m_line = 1;
+    collision.m_scaleTime = 1;
     return other.TestCollision(*this, collision, flag);
 }
 
 int CVolFiber::TestCollision(const CAnimatedVolume& other, CCollision& collision, bool flag) const {
     collision.SwapOrder();
-    collision.m_line = 1;
+    collision.m_scaleTime = 1;
     return other.TestCollision(*this, collision, flag);
 }
 
 int CVolFiber::TestCollision(const CCSGVolume& other, CCollision& collision, bool flag) const {
     collision.SwapOrder();
-    collision.m_line = 1;
+    collision.m_scaleTime = 1;
     return other.TestCollision(*this, collision, flag);
 }
 
 int CVolFiber::TestCollision(const CWorldVolume& other, CCollision& collision, bool flag) const {
     collision.SwapOrder();
-    collision.m_line = 1;
+    collision.m_scaleTime = 1;
     return other.TestCollision(*this, collision, flag);
 }
 
 int CVolFiber::TestCollision(CVector3 point, CCollision& collision, bool flag) const {
     CVector3 dir;
     CVector3 diff;
-    collision.m_line = 1;
+    collision.m_scaleTime = 1;
     dir = m_line.GetDirection();
     diff.Sub(point, m_line.GetStart());
     float t = dir.Dot(diff);
@@ -338,9 +328,9 @@ int CVolFiber::TestCollision(CVector3 point, CCollision& collision, bool flag) c
         if (collision.m_result < 2)
             collision.m_result = 2;
         if (length > 1e-12f)
-            collision.m_time = t / length;
+            collision.m_scale = t / length;
         else
-            collision.m_time = 0.0f;
+            collision.m_scale = 0.0f;
         SClsnContact contact;
         contact.m_separation = t;
         double ay = fabs(dir.d.v[1]);
@@ -362,7 +352,7 @@ int CVolFiber::TestCollision(CVector3 point, CCollision& collision, bool flag) c
 }
 
 int CVolFiber::TestCollision(const CVolFiber& other, CCollision& collision, bool flag) const {
-    collision.m_line = 1;
+    collision.m_scaleTime = 1;
     return TestCollision(other.m_line, collision, flag);
 }
 
@@ -370,7 +360,7 @@ int CVolFiber::TestCollision(const CLine3& line, CCollision& collision, bool fla
     CVector3 pa;
     CVector3 n;
     CVector3 l;
-    collision.m_line = 1;
+    collision.m_scaleTime = 1;
     CVector3 p21;
     CVector3 p43;
     CVector3 p13;
@@ -428,7 +418,7 @@ int CVolFiber::TestCollision(const CLine3& line, CCollision& collision, bool fla
         SClsnContact contact;
         n.Sub(pa, m_line.GetStart());
         contact.m_separation = n.Length();
-        collision.m_time = mua;
+        collision.m_scale = mua;
         n = m_line.GetDirection();
         l = line.GetDirection();
         contact.m_vector0.d.v[0] = n.d.v[1] * l.d.v[2] - n.d.v[2] * l.d.v[1];
@@ -442,7 +432,7 @@ int CVolFiber::TestCollision(const CLine3& line, CCollision& collision, bool fla
 }
 
 int CVolFiber::TestCollision(const CPlane& plane, CCollision& collision, bool record) const {
-    collision.m_line = 1;
+    collision.m_scaleTime = 1;
     float t;
     CVector3 point;
     bool hit = plane.GetIntersection(m_line, t, &point);
@@ -455,7 +445,7 @@ int CVolFiber::TestCollision(const CPlane& plane, CCollision& collision, bool re
             collision.m_result = 1;
         return 1;
     }
-    collision.m_time = t;
+    collision.m_scale = t;
     long result = 2;
     if (record) {
         if (result > collision.m_result)
@@ -473,7 +463,7 @@ int CVolFiber::TestCollision(const CPlane& plane, CCollision& collision, bool re
 }
 
 int CVolFiber::TestCollision(const CTriangle&, CCollision& collision, bool) const {
-    collision.m_line = 1;
+    collision.m_scaleTime = 1;
     return false;
 }
 

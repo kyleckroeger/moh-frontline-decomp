@@ -134,7 +134,7 @@ public:
 };
 
 /* inferred: the other node of a collision (slots +64, +96, +156, +188) */
-class OtherNodeView {
+class ISceneNode {
 public:
     virtual void vf08();
     virtual void vf0c();
@@ -173,7 +173,7 @@ public:
     virtual void vf90();
     virtual void vf94();
     virtual void vf98();
-    virtual OtherNodeView* AsPlayerObject();
+    virtual ISceneNode* AsPlayerObject();
     virtual void vfa0();
     virtual void vfa4();
     virtual void vfa8();
@@ -185,25 +185,13 @@ public:
 };
 
 /* inferred: a contact (point at +16) */
-struct ContactView {
+struct SClsnContact {
     unsigned char unknown00[16];
     CVector3 m_point;
 };
 
-class CCollision {
-public:
-    OtherNodeView* GetOther(const void* node) const {
-        OtherNodeView* other = m_nodeA;
-        if (other == node)
-            other = m_nodeB;
-        return other;
-    }
+#include "game/CCollision.h"
 
-    OtherNodeView* m_nodeA;
-    OtherNodeView* m_nodeB;
-    unsigned char unknown08[16];
-    ContactView* m_contacts;
-};
 
 /* inferred: the collision damage event block (script event 192) */
 struct CollisionDamageEvent {
@@ -316,8 +304,8 @@ public:
     void AttemptCollisionDamage(const CCollision& collision) {
         if (!m_damageable)
             return;
-        OtherNodeView* other;
-        OtherNodeView* node;
+        ISceneNode* other;
+        ISceneNode* node;
         float zero = 0.0f;
         if (m_value0e0 == zero && m_speed216 == zero)
             return;
@@ -420,9 +408,9 @@ void CStaticObject::OnCollision(const CCollision& collision) {
             m_speed216 = 0.0f;
         }
     } else if (m_scriptMove || m_scriptRotate || m_scriptValue) {
-        OtherNodeView* other = collision.GetOther(this);
+        ISceneNode* other = collision.GetOther(this);
         bool stop = true;
-        OtherNodeView* player = other->AsPlayerObject();
+        ISceneNode* player = other->AsPlayerObject();
         if (player && collision.m_contacts && !m_scriptValue) {
             CMatrix tm;
             CVector3 local;

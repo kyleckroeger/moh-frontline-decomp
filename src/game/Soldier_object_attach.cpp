@@ -681,24 +681,17 @@ struct BSObject {
 };
 
 /* inferred: a collision contact (48 bytes): normal, position, body part */
-struct ContactView {
+struct SClsnContact {
     CVector3 m_normal;
     CVector3 m_position;
     unsigned char unknown20[4];
     int m_part;
     unsigned char unknown28[4];
-    ContactView* m_next;
+    SClsnContact* m_next;
 };
 
-class CCollision {
-public:
-    ISceneNode* m_object0;
-    ISceneNode* m_object1;
-    unsigned char unknown08[16];
-    ContactView* m_contacts;
+#include "game/CCollision.h"
 
-    ContactView* GetContact() const { return m_contacts; }
-};
 
 /* inferred: the bullet event block (24 bytes) passed with script event 43 */
 struct BulletHitEvent {
@@ -902,7 +895,7 @@ static inline void FindClasses(CollisionClassView* classes, int id, int otherId,
 }
 void CSoldierObject::OnCollision(const CCollision& collision) {
     CAnimObject::OnCollision(collision);
-    ISceneNode* other = collision.m_object0 == this ? collision.m_object1 : collision.m_object0;
+    ISceneNode* other = collision.m_first == this ? collision.m_second : collision.m_first;
     if (other->AsSoldierObject() || other->AsPlayerObject()) {
         int id = GetCollisionId();
         int otherId = other->GetCollisionId();
@@ -925,10 +918,10 @@ void CSoldierObject::OnCollision(const CCollision& collision) {
         if (player) {
             if (player->GetAIDoodad()->m_filter->m_object->m_status.GetVarValue((aistatus_var)5) == 1)
                 BSObjectTriggerEvent(m_script, event, other->GetScriptObject(), 0, true);
-            bool first = collision.m_object0 == this;
+            bool first = collision.m_first == this;
             CVector3 normal;
             normal.x = normal.y = normal.z = 0.0f;
-            for (ContactView* contact = collision.m_contacts; contact; contact = contact->m_next) {
+            for (SClsnContact* contact = collision.m_contacts; contact; contact = contact->m_next) {
                 normal.x += contact->m_normal.x;
                 normal.y += contact->m_normal.y;
                 normal.z += contact->m_normal.z;
@@ -958,7 +951,7 @@ void CSoldierObject::OnCollision(const CCollision& collision) {
         vertical.x = 0.0f;
         vertical.y = 0.0f;
         vertical.z = 1.0f;
-        for (ContactView* contact = collision.m_contacts; contact; contact++) {
+        for (SClsnContact* contact = collision.m_contacts; contact; contact++) {
             if (contact->m_normal.x * vertical.x + contact->m_normal.y * vertical.y + contact->m_normal.z * vertical.z > 0.8f) {
                 up = true;
                 break;
@@ -1034,7 +1027,7 @@ void CSoldierObject::HandleBulletCollision(CBullet* bullet, const CCollision& co
             event->m_side = 0;
         else
             event->m_side = 1;
-        ContactView* contact = collision.GetContact();
+        SClsnContact* contact = collision.GetContact();
         bool stopped = false;
         event->m_part = contact->m_part;
         switch (event->m_part) {

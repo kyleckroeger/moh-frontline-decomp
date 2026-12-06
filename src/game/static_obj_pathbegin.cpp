@@ -87,7 +87,7 @@ public:
     virtual void MarkForDestruction(int);
 };
 
-class ISceneNodeView : public ISubject {
+class ISceneNode : public ISubject {
 public:
     virtual void unknown00c();
     virtual void unknown010();
@@ -154,7 +154,7 @@ struct CollisionDamageEvent {
     int m_value10;
 };
 
-class CStaticObject : public ISceneNodeView {
+class CStaticObject : public ISceneNode {
 public:
     virtual void Draw(); /* defined elsewhere; keeps the table out */
     virtual void Destroy();
@@ -173,7 +173,7 @@ public:
     float m_value0e0;
     float m_pathAccel;
     unsigned char unknown0e8[4];
-    ISceneNodeView* m_pathLeader;
+    ISceneNode* m_pathLeader;
     float m_pathGap;
     unsigned char unknown0f4[16];
     int m_pathState;
@@ -194,25 +194,14 @@ public:
     float m_pathDamage;
 };
 
-class CCollision {
-public:
-    /* inferred: the node that is not the given one */
-    ISceneNodeView* GetOther(const ISceneNodeView* node) const {
-        ISceneNodeView* other = m_nodeA;
-        if (other == node)
-            other = m_nodeB;
-        return other;
-    }
+#include "game/CCollision.h"
 
-    ISceneNodeView* m_nodeA;
-    ISceneNodeView* m_nodeB;
-};
 
 void CStaticObject::AttemptCollisionDamage(const CCollision& collision) {
     if (!m_damageable)
         return;
-    ISceneNodeView* other;
-    ISceneNodeView* node;
+    ISceneNode* other;
+    ISceneNode* node;
     float zero = 0.0f;
     if (m_value0e0 == zero && m_damage == zero)
         return;

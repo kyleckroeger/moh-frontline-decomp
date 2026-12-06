@@ -34,23 +34,8 @@ public:
     float m_hitTime;
 };
 
-class CCollision {
-public:
-    CCollision();
-    CCollision(const CCollision&);
-    ~CCollision();
-    int Test(float&);
+#include "game/CCollision.h"
 
-    ISceneNode* m_node0;
-    ISceneNode* m_node1;
-    float m_time;
-    float m_hitTime;
-    unsigned char m_line : 1;
-    unsigned char unknown10 : 1;
-    unsigned char m_order : 2;
-    unsigned char unknown10b : 4;
-    unsigned char unknown11[15];
-};
 
 class CCDBObject {
 public:
@@ -121,10 +106,10 @@ bool CScene::DetectFastCollisions(float dt) {
         if (a->key == b->key) {
             if (InvolvesBullet(*a)) {
                 CCollision collision;
-                collision.m_node0 = a->nodes.first;
-                collision.m_node1 = a->nodes.second;
+                collision.m_first = a->nodes.first;
+                collision.m_second = a->nodes.second;
                 collision.m_time = dt;
-                collision.m_order = a->nodes.order > 1 ? a->nodes.order - 1 : 0;
+                collision.m_volume = a->nodes.order > 1 ? a->nodes.order - 1 : 0;
                 ticks -= OSGetTick();
                 float limit = 1.0f;
                 int status = collision.Test(limit);
@@ -133,11 +118,11 @@ bool CScene::DetectFastCollisions(float dt) {
                 case 1:
                     break;
                 case 2: {
-                    CBullet* bullet = collision.m_node0->AsBullet();
+                    CBullet* bullet = collision.m_first->AsBullet();
                     if (!bullet)
-                        bullet = collision.m_node1->AsBullet();
-                    if (collision.m_hitTime < bullet->m_hitTime) {
-                        bullet->m_hitTime = collision.m_hitTime;
+                        bullet = collision.m_second->AsBullet();
+                    if (collision.m_scale < bullet->m_hitTime) {
+                        bullet->m_hitTime = collision.m_scale;
                         dwi::vec_iter<CCollision> it;
                         it = dwi::find_if(m_collisions.begin(), m_collisions.end(), ClsnInvolvesThisBullet(bullet));
                         if (it != m_collisions.end())

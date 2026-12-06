@@ -142,7 +142,7 @@ struct SurfaceView {
 
 /* inferred: a contact of a collision: its normal, position, body part or surface, and the
    next contact */
-struct ContactView {
+struct SClsnContact {
     CVector3 m_normal;
     CVector3 m_position;
     unsigned char unknown20[4];
@@ -151,23 +151,12 @@ struct ContactView {
         SurfaceView* m_surface;
     };
     unsigned char unknown28[4];
-    ContactView* m_next;
+    SClsnContact* m_next;
 };
 
 /* inferred: the collision's two objects, its time and its contact list */
-class CCollision {
-public:
-    CCollision();
-    ~CCollision();
+#include "game/CCollision.h"
 
-    ISceneNode* m_object;
-    ISceneNode* m_other;
-    unsigned char unknown08[4];
-    float m_t;
-    unsigned char unknown10[8];
-    ContactView* m_contacts;
-    unsigned char unknown1c[4];
-};
 
 /* inferred: the bullet event block (24 bytes) passed with script event 43 */
 struct BulletHitEvent {
@@ -675,7 +664,7 @@ void CAnimObject::TriggerScriptEvent(int event, void* data, bool flag) {
 
 
 void CAnimObject::HandleBulletCollision(CBullet* bullet, const CCollision& collision) {
-    ContactView* contact;
+    SClsnContact* contact;
     CProjectileBullet* projectile = bullet->AsProjectile();
     CThrownBullet* thrown = bullet->AsThrown();
     if (projectile) {
@@ -808,7 +797,7 @@ float CAnimObject::DetectGround() {
     } else if (hit != 1) {
         m_onGround = true;
         m_jumping = false;
-        ground = 0.99f - collision.m_t;
+        ground = 0.99f - collision.m_scale;
         if (m_falling) {
             TriggerScriptEvent(133, 0, false);
             m_falling = false;
@@ -1042,9 +1031,9 @@ void CAnimObject::ConstrainVelocity() {
 
 void CAnimObject::OnCollision(const CCollision& collision) {
     m_flag2450 = false;
-    bool first = collision.m_object == this;
-    ISceneNode* other = collision.m_object == this ? collision.m_other : collision.m_object;
-    for (ContactView* contact = collision.m_contacts; contact; contact = contact->m_next) {
+    bool first = collision.m_first == this;
+    ISceneNode* other = collision.m_first == this ? collision.m_second : collision.m_first;
+    for (SClsnContact* contact = collision.m_contacts; contact; contact = contact->m_next) {
         CClsnInfo info;
         info.m_object = 0;
         if (m_flag2451) {

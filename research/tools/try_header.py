@@ -233,11 +233,11 @@ def _lint_view(path, cls):
 
 
 def _lint_bits(path, cls):
-    """The view's one-bit bitfields: {(offset, bit): name}."""
+    """The view's bitfields (by start bit; any width): {(offset, bit): name}."""
     _lint_view(path, cls)
     for v in _VIEWS.get(path, []):
         if v["name"] == cls and v["members"]:
-            return {(m[1], m[2]): m[0] for m in v["members"] if m[2] is not None and m[3] == 1}
+            return {(m[1], m[2]): m[0] for m in v["members"] if m[2] is not None}
     return {}
 
 
@@ -955,7 +955,7 @@ VIEW_REWRITES["CCDBObject"] = _canim_view("CCDBObject")
 # the header's type name (ContactView -> SClsnContact), or reads are cast (Q5).
 OFFSET_NAMES["CCollision"] = {0x0: "m_first", 0x4: "m_second", 0x8: "m_time", 0xc: "m_scale", 0x14: "m_result",
                               0x18: "m_contacts", 0x1c: "m_numContacts"}
-OFFSET_BITS["CCollision"] = {(0x10, 0): "m_scaleTime", (0x10, 1): "m_single"}
+OFFSET_BITS["CCollision"] = {(0x10, 0): "m_scaleTime", (0x10, 1): "m_single", (0x10, 2): "m_volume"}
 PTR_TYPES = {"CCollision": {0x0: "ISceneNode", 0x4: "ISceneNode", 0x18: "SClsnContact"}}
 
 

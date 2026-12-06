@@ -26,23 +26,8 @@ extern "C" long OSGetTick();
 
 class ISceneNode;
 
-class CCollision {
-public:
-    CCollision();
-    CCollision(const CCollision&);
-    ~CCollision();
-    int Test(float&);
+#include "game/CCollision.h"
 
-    ISceneNode* m_node0;
-    ISceneNode* m_node1;
-    float m_time;
-    unsigned char unknown0c[4];
-    unsigned char m_line : 1;
-    unsigned char unknown10 : 1;
-    unsigned char m_order : 2;
-    unsigned char unknown10b : 4;
-    unsigned char unknown11[15];
-};
 
 class CCDBObject {
 public:
@@ -104,12 +89,12 @@ int CScene::DetectSlowCollisions(float dt, float& time) {
         if (a->key == b->key) {
             if (!InvolvesBullet(*a)) {
                 CCollision collision;
-                collision.m_node0 = a->nodes.first;
-                collision.m_node1 = a->nodes.second;
+                collision.m_first = a->nodes.first;
+                collision.m_second = a->nodes.second;
                 collision.m_time = dt;
-                collision.m_order = a->nodes.order > 1 ? a->nodes.order - 1 : 0;
+                collision.m_volume = a->nodes.order > 1 ? a->nodes.order - 1 : 0;
                 bool passThru = false;
-                if (collision.m_node0->AsPlayerObject() || collision.m_node1->AsPlayerObject()) {
+                if (collision.m_first->AsPlayerObject() || collision.m_second->AsPlayerObject()) {
                     CCDBObject::DisablePassThru(true);
                     passThru = true;
                 }
