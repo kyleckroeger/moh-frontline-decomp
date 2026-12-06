@@ -31,7 +31,7 @@ extern bool g_bDisablePassThru;
 
 class CCDBObject : public IVolume {
 public:
-    virtual bool TestCollision(const IVolume&, CCollision&, bool) const;
+    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
     virtual ~CCDBObject();
     static void DisablePassThru(bool);
     CCDBObject(const CCDBObject&);

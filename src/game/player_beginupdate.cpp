@@ -120,18 +120,8 @@ public:
 
 class CVolFiber;
 
-class IVolume {
-public:
-    virtual ~IVolume();
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const class CVolBox&, CCollision&, bool) const;
-    virtual int TestCollision(const class CVolSphere&, CCollision&, bool) const;
-    virtual int TestCollision(const class CVolCapsule&, CCollision&, bool) const;
-    virtual int TestCollision(const class CCDBObject&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolFiber&, CCollision&, bool) const;
-};
+#include "game/IVolume.h"
+
 
 class CVolFiber : public IVolume {
 public:
@@ -343,10 +333,8 @@ extern CheatsView g_cheats;
 
 extern CScene g_scene;
 
-class CCDBObject {
-public:
-    static void DisablePassThru(bool);
-};
+#include "game/CCDBObject.h"
+
 
 template <class T> T MathFunClamp(T, T, T);
 float MathFunAtan2F(float, float);

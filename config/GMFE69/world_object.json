@@ -58,8 +58,8 @@
       "linked_offset": 8,
       "linked_size": 356,
       "stripped_objects": [
-        "@1086",
-        "@1090"
+        "@1087",
+        "@1091"
       ]
     },
     {
@@ -70,8 +70,8 @@
       "linked_offset": 12,
       "linked_size": 264,
       "stripped_objects": [
-        "@1087",
-        "@1091"
+        "@1088",
+        "@1092"
       ]
     },
     {
@@ -380,7 +380,8 @@
     "__vt__8ISubject": "0x8018a1d4",
     "__vt__9IObserver": "0x8018a1c0",
     "g_BulletDecalManager": "0x801dde80",
-    "s_ClassInit__7CMatrix": "0x8034eab0"
+    "s_ClassInit__7CMatrix": "0x8034eab0",
+    "GetExtents__7IVolumeCFR8CVector3R8CVector3": "0x8001c134"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -428,6 +429,7 @@
     "GetAIDoodad__10ISceneNodeFv",
     "GetAttachedLight__10ISceneNodeCFv",
     "GetCollisionId__10ISceneNodeCFv",
+    "GetExtents__7IVolumeCFR8CVector3R8CVector3",
     "GetForward__10ISceneNodeCFR8CVector3",
     "GetLocalBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",
     "GetPosition__10ISceneNodeCFR8CVector3",

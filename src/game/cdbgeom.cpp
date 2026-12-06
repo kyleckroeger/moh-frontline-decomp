@@ -86,33 +86,33 @@ class CCDBVolBox : public CVolBox {
 public:
     virtual IVolume* Create() const; /* defined elsewhere; keeps the table out */
     virtual ~CCDBVolBox();
-    bool TestCollision(const CWorldVolume&, CCollision&, bool) const;
-    bool TestCollision(CVector3, CCollision&, bool) const;
-    bool TestCollision(const CCDBObject&, CCollision&, bool) const;
-    bool TestCollision(const CVolBox&, CCollision&, bool) const;
-    bool TestCollision(const IVolume&, CCollision&, bool) const;
+    int TestCollision(const CWorldVolume&, CCollision&, bool) const;
+    int TestCollision(CVector3, CCollision&, bool) const;
+    int TestCollision(const CCDBObject&, CCollision&, bool) const;
+    int TestCollision(const CVolBox&, CCollision&, bool) const;
+    int TestCollision(const IVolume&, CCollision&, bool) const;
 };
 
 __declspec(weak) CCDBVolBox::~CCDBVolBox() {
 }
 
-__declspec(weak) bool CCDBVolBox::TestCollision(const CWorldVolume&, CCollision&, bool) const {
+__declspec(weak) int CCDBVolBox::TestCollision(const CWorldVolume&, CCollision&, bool) const {
     return false;
 }
 
-__declspec(weak) bool CCDBVolBox::TestCollision(CVector3 point, CCollision& collision, bool flag) const {
+__declspec(weak) int CCDBVolBox::TestCollision(CVector3 point, CCollision& collision, bool flag) const {
     return CVolBox::TestCollision(point, collision, flag);
 }
 
-__declspec(weak) bool CCDBVolBox::TestCollision(const CCDBObject& other, CCollision& collision, bool flag) const {
+__declspec(weak) int CCDBVolBox::TestCollision(const CCDBObject& other, CCollision& collision, bool flag) const {
     return CVolBox::TestCollision(other, collision, flag);
 }
 
-__declspec(weak) bool CCDBVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool flag) const {
+__declspec(weak) int CCDBVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool flag) const {
     return CVolBox::TestCollision(other, collision, flag);
 }
 
-__declspec(weak) bool CCDBVolBox::TestCollision(const IVolume& other, CCollision& collision, bool flag) const {
+__declspec(weak) int CCDBVolBox::TestCollision(const IVolume& other, CCollision& collision, bool flag) const {
     return CVolBox::TestCollision(other, collision, flag);
 }
 

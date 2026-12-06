@@ -87,16 +87,8 @@ public:
 
 class CVolCapsule;
 
-class IVolume {
-public:
-    virtual ~IVolume();
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const class CVolBox&, CCollision&, bool) const;
-    virtual int TestCollision(const class CVolSphere&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolCapsule&, CCollision&, bool) const;
-};
+#include "game/IVolume.h"
+
 
 class CVolCapsule : public IVolume {
 public:
@@ -131,10 +123,8 @@ public:
 
 extern CScene g_scene;
 
-class CCDBObject {
-public:
-    static void DisablePassThru(bool);
-};
+#include "game/CCDBObject.h"
+
 
 enum EWeaponTypes {};
 

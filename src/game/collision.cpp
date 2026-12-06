@@ -117,13 +117,8 @@ extern "C" int sprintf(char*, const char*, ...);
 
 class CCollision;
 
-class IVolume {
-public:
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
-};
+#include "game/IVolume.h"
+
 
 class CAnimController {
 public:

@@ -88,17 +88,8 @@ public:
     } d;
 } __attribute__((aligned(8)));
 
-class CVolBox {
-public:
-    void EndianSwap();
+#include "game/CVolBox.h"
 
-    unsigned char unknown00[4];
-    float m_width;
-    float m_depth;
-    float m_height;
-    CVector3 m_rows[3];
-    CVector3 m_center;
-};
 
 #include "game/ObjLocationCollision.h"
 
@@ -696,12 +687,12 @@ __declspec(weak) void EndianSwap(CObjLocationCollisionBox& box) {
 }
 
 __declspec(weak) void CVolBox::EndianSwap() {
-    ::EndianSwap(m_width, true);
-    ::EndianSwap(m_depth, true);
-    ::EndianSwap(m_height, true);
-    m_rows[0].EndianSwap();
-    m_rows[1].EndianSwap();
-    m_rows[2].EndianSwap();
+    ::EndianSwap(m_halfWidth, true);
+    ::EndianSwap(m_halfDepth, true);
+    ::EndianSwap(m_halfHeight, true);
+    m_basis[0].EndianSwap();
+    m_basis[1].EndianSwap();
+    m_basis[2].EndianSwap();
     m_center.EndianSwap();
 }
 

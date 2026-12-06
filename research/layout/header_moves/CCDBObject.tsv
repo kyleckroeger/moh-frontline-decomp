@@ -1,28 +1,25 @@
 unit	source	status	detail
 animated_volume	scratch/try/animated_volume/src/animated_volume.cpp	lost	Stripped object is not one compiler object: @155
 box_dispatch	scratch/try/box_dispatch/src/box_dispatch.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\box_dispatch.cpp # --------------------------------
-capsule_dispatch	scratch/try/capsule_dispatch/src/capsule_dispatch.cpp	lost	Unexpected compiler function set
-capsule_dispatch2	scratch/try/capsule_dispatch2/src/capsule_dispatch2.cpp	lost	Unexpected compiler function set
+capsule_dispatch	scratch/try/capsule_dispatch/src/capsule_dispatch.cpp	kept	
+capsule_dispatch2	scratch/try/capsule_dispatch2/src/capsule_dispatch2.cpp	kept	
 capsule_plane	scratch/try/capsule_plane/src/capsule_plane.cpp	lost	Unexpected compiler function set
 cdbobject	scratch/try/cdbobject/src/cdbobject.cpp	lost	'.text'
 cdbobject_csg	scratch/try/cdbobject_csg/src/cdbobject_csg.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\cdbobject_csg.cpp # ---------------------------------
 cdbobject_ctor	scratch/try/cdbobject_ctor/src/cdbobject_ctor.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\cdbobject_ctor.cpp # ----------------------------------
 cdbobject_dtor	scratch/try/cdbobject_dtor/src/cdbobject_dtor.cpp	lost	Unexpected compiler function set
-cdbobject_init	scratch/try/cdbobject_init/src/cdbobject_init.cpp	kept	
-cdbobject_intersect	scratch/try/cdbobject_intersect/src/cdbobject_intersect.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\cdbobject_intersect.cpp # --------------------------------------- #     195: stack.push_back(m_db->m_root);
-cdbobject_leaf	scratch/try/cdbobject_leaf/src/cdbobject_leaf.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\cdbobject_leaf.cpp # ---------------------------------- #     118: };
+cdbobject_intersect	scratch/try/cdbobject_intersect/src/cdbobject_intersect.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\cdbobject_intersect.cpp # --------------------------------------- #     186: stack.push_back(m_db->m_root);
+cdbobject_leaf	scratch/try/cdbobject_leaf/src/cdbobject_leaf.cpp	lost	Stripped object is not one compiler object: @149
 cdbobject_line	scratch/try/cdbobject_line/src/cdbobject_line.cpp	lost	'extab'
-cdbobject_trigroups	scratch/try/cdbobject_trigroups/src/cdbobject_trigroups.cpp	lost	Stripped object is not one compiler object: @439
-compartment_ctor	scratch/try/compartment_ctor/src/compartment_ctor.cpp	lost	Stripped object is not one compiler object: @85
+cdbobject_trigroups	scratch/try/cdbobject_trigroups/src/cdbobject_trigroups.cpp	kept	
 compartment_fastvec_tri	scratch/try/compartment_fastvec_tri/src/compartment_fastvec_tri.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\compartment_fastvec_tri.cpp # -------------------------------------------
 compartment_init	scratch/try/compartment_init/src/compartment_init.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\DwiContainers.h #    From: ..\src\compartment_init.cpp # ------------------------------------
-compartment_reset	scratch/try/compartment_reset/src/compartment_reset.cpp	kept	
 compartment_sharedsize	scratch/try/compartment_sharedsize/src/compartment_sharedsize.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\compartment_sharedsize.cpp # ------------------------------------------
 fiber	scratch/try/fiber/src/fiber.cpp	lost	Stripped object is not one compiler object: @293
-player_begincrouch	scratch/try/player_begincrouch/src/player_begincrouch.cpp	lost	Stripped object is not one compiler object: @84
-player_beginupdate	scratch/try/player_beginupdate/src/player_beginupdate.cpp	lost	Unexpected compiler function set
-player_commit	scratch/try/player_commit/src/player_commit.cpp	lost	Unexpected compiler function set
+player_begincrouch	scratch/try/player_begincrouch/src/player_begincrouch.cpp	lost	Stripped object is not one compiler object: @88
+player_beginupdate	scratch/try/player_beginupdate/src/player_beginupdate.cpp	kept	
+player_commit	scratch/try/player_commit/src/player_commit.cpp	kept	
 scene_fast	scratch/try/scene_fast/src/scene_fast.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\scene_fast.cpp # ------------------------------
 scene_query	scratch/try/scene_query/src/scene_query.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\scene_query.cpp # -------------------------------
-sphere	scratch/try/sphere/src/sphere.cpp	lost	Stripped object is not one compiler object: @610
+sphere	scratch/try/sphere/src/sphere.cpp	lost	Stripped object is not one compiler object: @611
 world_volume	scratch/try/world_volume/src/world_volume.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\DwiContainers.h #    From: ..\src\world_volume.cpp # --------------------------------

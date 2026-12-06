@@ -3028,3 +3028,4 @@ Caveats told to the user: 100% may be unreachable (declined forms, unreproducibl
 - 2026-12-06 [port dB] BIF: include/game/BIFFile.h (function slot unsigned int behind GAME_BIF_FUNCTION, ruling 8 Q6), 77 units off their own BSBuiltinView; Q7 plain records CTextureRecord, CMSHMatBinRecord, CCPTMatBinRecord, CPartBinRecord. Image identical.
 - 2026-12-06 [port hA4] shared headers: CVector3.h view-only inlines (ruling 11): 6 units moved, 3 then onto CMatrix.h; CStaticObject +0x24 typed m_link.
 - 2026-12-06 [port dB] wrap-up: disc-formats BPD row; notes in scratch/port1/dB/notes.md. Image identical.
+- 2026-12-06 [port hB2] shared headers: IVolume-family TestCollision results int (PathNodeList_disable evidence), 13 bool views fixed; 24 units onto IVolume.h, 24 moves onto CVolBox/CCDBObject/CVolSphere/CVolCapsule/CVolFiber.h.

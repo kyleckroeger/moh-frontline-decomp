@@ -30,20 +30,20 @@ public:
     CCDBObject(CDB*);
     CCDBObject(const CCDBObject&);
     virtual ~CCDBObject();
-    virtual bool TestCollision(const IVolume&, CCollision&, bool) const;
-    virtual bool TestCollision(const CVolBox&, CCollision&, bool) const;
-    virtual bool TestCollision(const CVolSphere&, CCollision&, bool) const;
-    virtual bool TestCollision(const CVolCapsule&, CCollision&, bool) const;
-    virtual bool TestCollision(const CCDBObject&, CCollision&, bool) const { return false; }
-    virtual bool TestCollision(const CVolFiber&, CCollision&, bool) const;
-    virtual bool TestCollision(const CAnimatedVolume&, CCollision&, bool) const;
-    virtual bool TestCollision(const CWorldVolume&, CCollision&, bool) const { return false; }
-    virtual bool TestCollision(CVector3, CCollision&, bool) const { return false; }
-    virtual bool TestCollision(const CLine3&, CCollision&, bool) const;
-    virtual bool TestCollision(const CPlane&, CCollision&, bool) const { return false; }
-    virtual bool TestCollision(const CTriangle&, CCollision&, bool) const { return false; }
+    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
+    virtual int TestCollision(const CVolBox&, CCollision&, bool) const;
+    virtual int TestCollision(const CVolSphere&, CCollision&, bool) const;
+    virtual int TestCollision(const CVolCapsule&, CCollision&, bool) const;
+    virtual int TestCollision(const CCDBObject&, CCollision&, bool) const { return 0; }
+    virtual int TestCollision(const CVolFiber&, CCollision&, bool) const;
+    virtual int TestCollision(const CAnimatedVolume&, CCollision&, bool) const;
+    virtual int TestCollision(const CWorldVolume&, CCollision&, bool) const { return 0; }
+    virtual int TestCollision(CVector3, CCollision&, bool) const { return 0; }
+    virtual int TestCollision(const CLine3&, CCollision&, bool) const;
+    virtual int TestCollision(const CPlane&, CCollision&, bool) const { return 0; }
+    virtual int TestCollision(const CTriangle&, CCollision&, bool) const { return 0; }
     virtual void GetExtents(CVector3&, CVector3&) const;
-    virtual bool TestCollision(const CCSGVolume&, CCollision&, bool) const;
+    virtual int TestCollision(const CCSGVolume&, CCollision&, bool) const;
 
     static void DisablePassThru(bool);
     void Init(CDB*);

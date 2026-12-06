@@ -115,26 +115,8 @@ public:
 #include "game/CLine3.h"
 
 
-class IVolume {
-public:
-    virtual ~IVolume();
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolBox&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolSphere&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolCapsule&, CCollision&, bool) const;
-    virtual int TestCollision(const CCDBObject&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolFiber&, CCollision&, bool) const;
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void GetExtents(CVector3&, CVector3&) const;
-};
+#include "game/IVolume.h"
+
 
 class CVolFiber : public IVolume {
 public:
@@ -145,10 +127,8 @@ public:
     CLine3 m_line;
 };
 
-class CVolSphere {
-public:
-    void SetCenter(CVector3);
-};
+#include "game/CVolSphere.h"
+
 
 class CSurfaceType {
 public:

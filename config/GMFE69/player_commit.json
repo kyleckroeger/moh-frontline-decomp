@@ -111,7 +111,8 @@
     "g_bInMultiplayerMode": "0x8034eca5",
     "g_pStaticObjectMuzzleFlashPlayer": "0x8034ec7c",
     "g_scene": "0x8019484c",
-    "s_ClassInit__7CMatrix": "0x8034eab0"
+    "s_ClassInit__7CMatrix": "0x8034eab0",
+    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb": "0x8001c0fc"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -130,6 +131,7 @@
   "original_file": "player.cpp",
   "original_file_index": 6101,
   "weak_duplicates": [
+    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb",
     "__dt__6CLine3Fv"
   ],
   "pooled_sections": [

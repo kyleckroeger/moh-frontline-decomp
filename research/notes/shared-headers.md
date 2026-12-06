@@ -1187,3 +1187,29 @@ view-only accessor whose body reads members through its own CStaticObject view).
 - CStaticObject.h: +0x24 `int data24` becomes `CStaticObject* m_link` (coordinator decision (a) from hB's report:
   weaponfactory chains its CWeapon pool through it, an int holding a pointer is a PC truncation hazard); no unit on
   the header named it; weaponfactory casts at its use when it moves onto CWeapon.h (hB).
+
+## IVolume tests return int; the volume headers' lost units (2026-12-06, agent hB2, port-first item 1)
+
+The "Trimmed data cuts through a compiler object" stops (fiber, sphere, animated_volume, shadow, player_ctor) were
+not a weak_layout gap: the moved units' derived views declared `int TestCollision(...)` over IVolume.h's `bool`
+ones, so CW made them new virtuals (fiber's __vt__9CVolFiber grew 80 -> 128 bytes) and the data then cut through.
+The result type is int: PathNodeList_disable compares `sphere.TestCollision(*volume, ...) != 1` and does not verify
+with a bool declaration (the full-width compare). 489 view declarations said int, 159 bool.
+- IVolume.h, CVolBox.h, CVolSphere.h, CVolCapsule.h, CVolFiber.h, CCDBObject.h: every TestCollision returns int
+  (weak copies `return 0`). TestVisibility stays bool (all 20 views). Rising Sun calls the type EClsnState;
+  Frontline attests no enumerator names (ruling 10), so int.
+- The 13 units with bool views (box_create, box_dispatch, box_dispatch2, box_dtor, box_testtriangle, capsule_create,
+  cdbgeom, cdbgeom_fiber, cdbobject, cdbobject_ctor, cdbobject_dtor, light, volume_query_test) now say int; all
+  60 units on or near the volume headers re-verified unchanged.
+Then try_header + move_header per class, in include order:
+- IVolume: 59 -> 35 own views; **24 moved** (AIFilter_collisiondist, AIFilter_linechecks, AIFilter_visit, anim_obj,
+  animated_volume, box_ivolume, capsule_dispatch, capsule_dispatch2, cdbgeom_volbox, cdbobject_line,
+  cdbobject_trigroups, collision, csg_volume, explosion_obstruct, fiber, impact_dtor, player_begincrouch,
+  player_beginupdate, player_commit, scene_visit, sphere, weapon, world_object, world_volume).
+- Then **24 more moves** of the derived classes: CVolBox (AnimObjFactory, capsule_dispatch2, sphere), CCDBObject
+  21 -> 14 (animated_volume, capsule_dispatch, capsule_dispatch2, cdbobject_trigroups, fiber, player_begincrouch,
+  player_beginupdate, player_commit, sphere), CVolSphere 23 -> 16 (anim_obj, capsule_dispatch, capsule_dispatch2,
+  cdbgeom_volbox, cdbobject_trigroups, explosion_obstruct, fiber, impact_dtor), CVolCapsule (cdbgeom_volbox),
+  CVolFiber 18 -> 15 (AIFilter_visit, animated_volume, cdbobject_line).
+IVolume's 35 left stop on: "Unexpected allocated compiler output" (12: the weak copies' data in sections the unit
+doesn't list), function set (6), data layout (5), dependencies (3), pools (2).

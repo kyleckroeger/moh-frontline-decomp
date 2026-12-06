@@ -52,10 +52,10 @@
       "linked_offset": 0,
       "linked_size": 576,
       "stripped_objects": [
-        "@1072",
-        "@1363",
-        "@1367",
-        "@1371"
+        "@1077",
+        "@1368",
+        "@1372",
+        "@1376"
       ]
     },
     {
@@ -66,10 +66,10 @@
       "linked_offset": 0,
       "linked_size": 552,
       "stripped_objects": [
-        "@1073",
-        "@1364",
-        "@1368",
-        "@1372"
+        "@1078",
+        "@1369",
+        "@1373",
+        "@1377"
       ]
     },
     {
@@ -668,7 +668,10 @@
     "g_Shell": "0x80195090",
     "g_config": "0x80196a80",
     "g_scene": "0x8019484c",
-    "s_ClassInit__7CMatrix": "0x8034eab0"
+    "s_ClassInit__7CMatrix": "0x8034eab0",
+    "GetExtents__7IVolumeCFR8CVector3R8CVector3": "0x8001c134",
+    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb": "0x8001c0fc",
+    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix": "0x8001c0c8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -722,6 +725,7 @@
     "GetAIDoodad__10ISceneNodeFv",
     "GetAttachedLight__10ISceneNodeCFv",
     "GetCollisionId__10ISceneNodeCFv",
+    "GetExtents__7IVolumeCFR8CVector3R8CVector3",
     "GetForward__10ISceneNodeCFR8CVector3",
     "GetLightVolume__16IMovingSceneNodeFv",
     "GetLocalBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",
@@ -749,7 +753,9 @@
     "SetCollisionId__10ISceneNodeF7EClsnId",
     "SetPosition__16IMovingSceneNodeF8CVector3",
     "SetTMLocalToWorld__16IMovingSceneNodeFRC7CMatrix",
+    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb",
     "Transform__16IMovingSceneNodeFRC7CMatrix",
+    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix",
     "TriggerScriptEvent__10ISceneNodeFiPvb",
     "UpdateAI__10ISceneNodeFf",
     "Yaw__16IMovingSceneNodeFf",

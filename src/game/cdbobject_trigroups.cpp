@@ -95,24 +95,8 @@ struct SProfileBin {
 extern SProfileBin g_ProfileBins[31];
 
 /* IVolume's virtual functions in the order of __vt__7IVolume. */
-class IVolume {
-public:
-    virtual ~IVolume();
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolBox&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolSphere&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolCapsule&, CCollision&, bool) const;
-    virtual int TestCollision(const CCDBObject&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolFiber&, CCollision&, bool) const;
-    virtual int TestCollision(const CAnimatedVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CWorldVolume&, CCollision&, bool) const;
-    virtual int TestCollision(CVector3, CCollision&, bool) const;
-    virtual int TestCollision(const CLine3&, CCollision&, bool) const;
-    virtual int TestCollision(const CPlane&, CCollision&, bool) const;
-    virtual int TestCollision(const CTriangle&, CCollision&, bool) const;
-};
+#include "game/IVolume.h"
+
 
 /* Inferred: the box's half sizes and its frame (three axis rows and the
    centre row, 16-aligned), as GetDistanceFromPlane reads them. */
@@ -125,11 +109,8 @@ public:
     float m_halfSize[3];
     CVolBoxFrame m_frame;
 };
-class CVolSphere : public IVolume {
-public:
-    float GetRadius() const;
-    CVector3 GetCenter() const;
-};
+#include "game/CVolSphere.h"
+
 class CVolCapsule : public IVolume {};
 class CAnimatedVolume : public CVolSphere {};
 
@@ -279,14 +260,8 @@ inline float GetDistanceFromPlane(const CPlane& plane, const CVolBox& box) {
 
 /* CCDBObject's destructor (defined elsewhere) is declared first so its
    table is not emitted here; the leaf-node test template is declared only. */
-class CCDBObject : public IVolume {
-public:
-    virtual ~CCDBObject();
-    template <class T>
-    int TestCDBBranchNodeCollision(const CDBBranchNode&, const T&, CCollision&, bool, dwi::fast_vec<CDBTriGroup*>&) const;
-    template <class T>
-    int TestCDBLeafNodeCollision(const CDBLeafNode&, const T&, CCollision&, bool, dwi::fast_vec<CDBTriGroup*>&) const;
-};
+#include "game/CCDBObject.h"
+
 
 template <class T>
 __declspec(weak) int CCDBObject::TestCDBBranchNodeCollision(const CDBBranchNode& root, const T& volume, CCollision& collision, bool flag,

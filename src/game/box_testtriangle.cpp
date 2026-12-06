@@ -77,7 +77,7 @@ public:
 
 class CVolBox : public IVolume {
 public:
-    bool TestCollision(const CTriangle&, CCollision&, bool) const;
+    int TestCollision(const CTriangle&, CCollision&, bool) const;
     int TestCollision(const CPlane&, CCollision&, bool) const;
 
     float m_half[3];
@@ -85,7 +85,7 @@ public:
     CVector3 m_center;
 };
 
-bool CVolBox::TestCollision(const CTriangle&, CCollision&, bool) const {
+int CVolBox::TestCollision(const CTriangle&, CCollision&, bool) const {
     return false;
 }
 

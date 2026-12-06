@@ -44,18 +44,18 @@ public:
     virtual ~IVolume();
     virtual IVolume* Create() const;
     virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    virtual bool TestCollision(const IVolume&, CCollision&, bool) const;
-    virtual bool TestCollision(const CVolBox&, CCollision&, bool) const;
-    virtual bool TestCollision(const CVolSphere&, CCollision&, bool) const;
-    virtual bool TestCollision(const CVolCapsule&, CCollision&, bool) const;
-    virtual bool TestCollision(const CCDBObject&, CCollision&, bool) const;
-    virtual bool TestCollision(const CVolFiber&, CCollision&, bool) const;
-    virtual bool TestCollision(const CAnimatedVolume&, CCollision&, bool) const;
-    virtual bool TestCollision(const CWorldVolume&, CCollision&, bool) const;
-    virtual bool TestCollision(CVector3, CCollision&, bool) const;
-    virtual bool TestCollision(const CLine3&, CCollision&, bool) const;
-    virtual bool TestCollision(const CPlane&, CCollision&, bool) const;
-    virtual bool TestCollision(const CTriangle&, CCollision&, bool) const;
+    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
+    virtual int TestCollision(const CVolBox&, CCollision&, bool) const;
+    virtual int TestCollision(const CVolSphere&, CCollision&, bool) const;
+    virtual int TestCollision(const CVolCapsule&, CCollision&, bool) const;
+    virtual int TestCollision(const CCDBObject&, CCollision&, bool) const;
+    virtual int TestCollision(const CVolFiber&, CCollision&, bool) const;
+    virtual int TestCollision(const CAnimatedVolume&, CCollision&, bool) const;
+    virtual int TestCollision(const CWorldVolume&, CCollision&, bool) const;
+    virtual int TestCollision(CVector3, CCollision&, bool) const;
+    virtual int TestCollision(const CLine3&, CCollision&, bool) const;
+    virtual int TestCollision(const CPlane&, CCollision&, bool) const;
+    virtual int TestCollision(const CTriangle&, CCollision&, bool) const;
     virtual bool TestVisibility(CDrawContext&) const;
     virtual void GetExtents(CVector3&, CVector3&) const;
 };
@@ -70,51 +70,51 @@ __declspec(weak) IVolume* IVolume::Create() const {
 __declspec(weak) void IVolume::TransformedCopy(const IVolume&, const CMatrix&) {
 }
 
-__declspec(weak) bool IVolume::TestCollision(const CTriangle&, CCollision&, bool) const {
+__declspec(weak) int IVolume::TestCollision(const CTriangle&, CCollision&, bool) const {
     return false;
 }
 
-__declspec(weak) bool IVolume::TestCollision(const CPlane&, CCollision&, bool) const {
+__declspec(weak) int IVolume::TestCollision(const CPlane&, CCollision&, bool) const {
     return false;
 }
 
-__declspec(weak) bool IVolume::TestCollision(const CLine3&, CCollision&, bool) const {
+__declspec(weak) int IVolume::TestCollision(const CLine3&, CCollision&, bool) const {
     return false;
 }
 
-__declspec(weak) bool IVolume::TestCollision(CVector3, CCollision&, bool) const {
+__declspec(weak) int IVolume::TestCollision(CVector3, CCollision&, bool) const {
     return false;
 }
 
-__declspec(weak) bool IVolume::TestCollision(const CWorldVolume&, CCollision&, bool) const {
+__declspec(weak) int IVolume::TestCollision(const CWorldVolume&, CCollision&, bool) const {
     return false;
 }
 
-__declspec(weak) bool IVolume::TestCollision(const CAnimatedVolume&, CCollision&, bool) const {
+__declspec(weak) int IVolume::TestCollision(const CAnimatedVolume&, CCollision&, bool) const {
     return false;
 }
 
-__declspec(weak) bool IVolume::TestCollision(const CVolFiber&, CCollision&, bool) const {
+__declspec(weak) int IVolume::TestCollision(const CVolFiber&, CCollision&, bool) const {
     return false;
 }
 
-__declspec(weak) bool IVolume::TestCollision(const CCDBObject&, CCollision&, bool) const {
+__declspec(weak) int IVolume::TestCollision(const CCDBObject&, CCollision&, bool) const {
     return false;
 }
 
-__declspec(weak) bool IVolume::TestCollision(const CVolCapsule&, CCollision&, bool) const {
+__declspec(weak) int IVolume::TestCollision(const CVolCapsule&, CCollision&, bool) const {
     return false;
 }
 
-__declspec(weak) bool IVolume::TestCollision(const CVolSphere&, CCollision&, bool) const {
+__declspec(weak) int IVolume::TestCollision(const CVolSphere&, CCollision&, bool) const {
     return false;
 }
 
-__declspec(weak) bool IVolume::TestCollision(const CVolBox&, CCollision&, bool) const {
+__declspec(weak) int IVolume::TestCollision(const CVolBox&, CCollision&, bool) const {
     return false;
 }
 
-__declspec(weak) bool IVolume::TestCollision(const IVolume&, CCollision&, bool) const {
+__declspec(weak) int IVolume::TestCollision(const IVolume&, CCollision&, bool) const {
     return false;
 }
 

@@ -293,18 +293,8 @@ public:
 #include "game/CLine3.h"
 
 
-class IVolume {
-public:
-    virtual ~IVolume();
-    virtual void unknown0c();
-    virtual void unknown10();
-    virtual void unknown14();
-    virtual void unknown18();
-    virtual void unknown1c();
-    virtual void unknown20();
-    virtual void unknown24();
-    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
-};
+#include "game/IVolume.h"
+
 
 class CVolFiber : public IVolume {
 public:
@@ -316,13 +306,8 @@ public:
     CLine3 m_line;
 };
 
-class CVolSphere : public IVolume {
-public:
-    virtual ~CVolSphere();
-    CVector3 GetCenter() const;
+#include "game/CVolSphere.h"
 
-    unsigned char unknown04[28];
-} __attribute__((aligned(8)));
 
 class CImpact : public dwi::IVisitor<ISceneNode> {
 public:

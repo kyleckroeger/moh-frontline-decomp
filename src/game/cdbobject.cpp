@@ -12,29 +12,29 @@ class CWorldVolume;
 
 class CCDBObject {
 public:
-    bool TestCollision(const CTriangle&, CCollision&, bool) const;
-    bool TestCollision(const CPlane&, CCollision&, bool) const;
-    bool TestCollision(CVector3, CCollision&, bool) const;
-    bool TestCollision(const CWorldVolume&, CCollision&, bool) const;
-    bool TestCollision(const CCDBObject&, CCollision&, bool) const;
+    int TestCollision(const CTriangle&, CCollision&, bool) const;
+    int TestCollision(const CPlane&, CCollision&, bool) const;
+    int TestCollision(CVector3, CCollision&, bool) const;
+    int TestCollision(const CWorldVolume&, CCollision&, bool) const;
+    int TestCollision(const CCDBObject&, CCollision&, bool) const;
 };
 
-__declspec(weak) bool CCDBObject::TestCollision(const CTriangle&, CCollision&, bool) const {
+__declspec(weak) int CCDBObject::TestCollision(const CTriangle&, CCollision&, bool) const {
     return false;
 }
 
-__declspec(weak) bool CCDBObject::TestCollision(const CPlane&, CCollision&, bool) const {
+__declspec(weak) int CCDBObject::TestCollision(const CPlane&, CCollision&, bool) const {
     return false;
 }
 
-__declspec(weak) bool CCDBObject::TestCollision(CVector3, CCollision&, bool) const {
+__declspec(weak) int CCDBObject::TestCollision(CVector3, CCollision&, bool) const {
     return false;
 }
 
-__declspec(weak) bool CCDBObject::TestCollision(const CWorldVolume&, CCollision&, bool) const {
+__declspec(weak) int CCDBObject::TestCollision(const CWorldVolume&, CCollision&, bool) const {
     return false;
 }
 
-__declspec(weak) bool CCDBObject::TestCollision(const CCDBObject&, CCollision&, bool) const {
+__declspec(weak) int CCDBObject::TestCollision(const CCDBObject&, CCollision&, bool) const {
     return false;
 }

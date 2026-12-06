@@ -71,18 +71,8 @@ public:
 
 class CVolFiber;
 
-class IVolume {
-public:
-    virtual ~IVolume();
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const class CVolBox&, CCollision&, bool) const;
-    virtual int TestCollision(const class CVolSphere&, CCollision&, bool) const;
-    virtual int TestCollision(const class CVolCapsule&, CCollision&, bool) const;
-    virtual int TestCollision(const class CCDBObject&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolFiber&, CCollision&, bool) const;
-};
+#include "game/IVolume.h"
+
 
 class CVolFiber : public IVolume {
 public:
@@ -249,10 +239,8 @@ extern CShellMenu g_Shell;
 
 extern CScene g_scene;
 
-class CCDBObject {
-public:
-    static void DisablePassThru(bool);
-};
+#include "game/CCDBObject.h"
+
 
 class CWeapon {
 public:

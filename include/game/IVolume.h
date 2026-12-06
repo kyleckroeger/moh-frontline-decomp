@@ -8,8 +8,10 @@
 // TransformedCopy and GetExtents do nothing. IVolume has no data: its destructor stores only the
 // vtable pointer.
 //
-// Inferred, not in any mangled name: the result types (bool for the tests and TestVisibility, a
-// volume pointer for Create), as volume_query_test.cpp and the other matched views have them.
+// Inferred, not in any mangled name: the result types. The tests return int: callers compare the
+// result with 1 at full width (PathNodeList_disable's `!= 1` does not verify with bool; Rising Sun
+// has an EClsnState enum here, whose enumerator names Frontline doesn't attest). TestVisibility
+// returns bool and Create a volume pointer, as volume_query_test.cpp and the other views have them.
 #ifndef GAME_IVOLUME_H
 #define GAME_IVOLUME_H
 
@@ -35,18 +37,18 @@ public:
     virtual ~IVolume() {}
     virtual IVolume* Create() const { return 0; }
     virtual void TransformedCopy(const IVolume&, const CMatrix&) {}
-    virtual bool TestCollision(const IVolume&, CCollision&, bool) const { return false; }
-    virtual bool TestCollision(const CVolBox&, CCollision&, bool) const { return false; }
-    virtual bool TestCollision(const CVolSphere&, CCollision&, bool) const { return false; }
-    virtual bool TestCollision(const CVolCapsule&, CCollision&, bool) const { return false; }
-    virtual bool TestCollision(const CCDBObject&, CCollision&, bool) const { return false; }
-    virtual bool TestCollision(const CVolFiber&, CCollision&, bool) const { return false; }
-    virtual bool TestCollision(const CAnimatedVolume&, CCollision&, bool) const { return false; }
-    virtual bool TestCollision(const CWorldVolume&, CCollision&, bool) const { return false; }
-    virtual bool TestCollision(CVector3, CCollision&, bool) const { return false; }
-    virtual bool TestCollision(const CLine3&, CCollision&, bool) const { return false; }
-    virtual bool TestCollision(const CPlane&, CCollision&, bool) const { return false; }
-    virtual bool TestCollision(const CTriangle&, CCollision&, bool) const { return false; }
+    virtual int TestCollision(const IVolume&, CCollision&, bool) const { return 0; }
+    virtual int TestCollision(const CVolBox&, CCollision&, bool) const { return 0; }
+    virtual int TestCollision(const CVolSphere&, CCollision&, bool) const { return 0; }
+    virtual int TestCollision(const CVolCapsule&, CCollision&, bool) const { return 0; }
+    virtual int TestCollision(const CCDBObject&, CCollision&, bool) const { return 0; }
+    virtual int TestCollision(const CVolFiber&, CCollision&, bool) const { return 0; }
+    virtual int TestCollision(const CAnimatedVolume&, CCollision&, bool) const { return 0; }
+    virtual int TestCollision(const CWorldVolume&, CCollision&, bool) const { return 0; }
+    virtual int TestCollision(CVector3, CCollision&, bool) const { return 0; }
+    virtual int TestCollision(const CLine3&, CCollision&, bool) const { return 0; }
+    virtual int TestCollision(const CPlane&, CCollision&, bool) const { return 0; }
+    virtual int TestCollision(const CTriangle&, CCollision&, bool) const { return 0; }
     virtual bool TestVisibility(CDrawContext&) const { return false; }
     virtual void GetExtents(CVector3&, CVector3&) const {}
 };

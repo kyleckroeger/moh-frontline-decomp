@@ -109,7 +109,8 @@
     "Scale__8CVector3FRC8CVector3f": "0x800a4cec",
     "Sub__8CVector3FRC8CVector3RC8CVector3": "0x800a4dac",
     "SwapOrder__10CCollisionFv": "0x800c79c4",
-    "TransformPoint__7CMatrixCFR8CVector38CVector3": "0x8008fab0"
+    "TransformPoint__7CMatrixCFR8CVector38CVector3": "0x8008fab0",
+    "TestCollision__7IVolumeCFRC7CVolBoxR10CCollisionb": "0x8001c11c"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -154,5 +155,8 @@
       "size": 4,
       "address": "0x80350b68"
     }
+  ],
+  "weak_duplicates": [
+    "TestCollision__7IVolumeCFRC7CVolBoxR10CCollisionb"
   ]
 }
