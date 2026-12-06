@@ -12,7 +12,8 @@
 // the node table, its variants and part indices, the joint names and positions, and three
 // vertex-stream tables (+0x60, +0x68, +0x70). Each part's own offsets (its vertices, +0x34)
 // are relocated too. The parts are CPartBin images (a runtime class with a vtable, built in
-// place by placement new: disc-formats.md question 7), so their layout is not declared here.
+// place by placement new); ruling 8 (Q7, disc-formats.md) declares the image below as the plain
+// CPartBinRecord, from which the PC builds native CPartBin objects at load.
 //
 // Layout: 0x74 bytes. Version 6.1.3 (+4, +5, +6; AnimObjFactory rejects any other).
 //
@@ -26,6 +27,19 @@ class CDrawContext;
 class CTexturePack;
 class CRenderList;
 class CPartBin;
+
+// The on-disc image of a CPartBin (0x38 bytes). The render-bin words and the vtable slot are
+// overwritten at load. Each vertex (18 bytes) starts with a file offset CDMesh::Init rebases.
+struct CPartBinRecord {
+    unsigned int renderBin[7];         // CRenderBinData (links, tags, priority)
+    unsigned int vtable;               // +0x1c
+    int field20;
+    unsigned long flags;               // +0x24 (0x100 on part 1: the mesh's flag 8)
+    unsigned long texture;             // +0x28
+    unsigned long vertexCount;         // +0x2c
+    GAME_PTR32(char) vertices;         // +0x30
+    GAME_PTR32(unsigned char) field34; // +0x34 rebased when set; target unknown
+};
 struct DMRenderObject_T;
 struct CharSkel_t;
 struct DMNodeView;

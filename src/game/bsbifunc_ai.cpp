@@ -42,18 +42,11 @@ struct CAIDoodad {
 
 extern CCamera g_camera;
 
-struct BSBuiltinView {
-    void (*function)(int**, void*);
-    unsigned int crc;
-    unsigned char unknown08[2];
-    short argumentCount;
-    short parameterCount;
-    unsigned char unknown0e[2];
-};
+#include "game/BIFFile.h"
 
 void DebugMsg(const char*, ...);
 
-extern BSBuiltinView* g_pBuiltInFunctions;
+extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
 
 void BIFunc_AIResetTargetMatchList(int** stack, void* object) {

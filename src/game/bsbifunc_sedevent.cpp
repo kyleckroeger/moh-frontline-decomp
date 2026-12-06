@@ -2,15 +2,9 @@
 // built-in record view follows bsbifunc_grenade.cpp). The classes
 // and functions are named by the symbols. The rest of the file is in other
 // units.
-struct BSBuiltinView {
-    void (*function)(int**, void*);
-    unsigned char unknown04[6];
-    short argumentCount;
-    short parameterCount;
-    unsigned char unknown0e[2];
-};
+#include "game/BIFFile.h"
 
-extern BSBuiltinView* g_pBuiltInFunctions;
+extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
 
 void BIFunc_SEDEvent(int** stack, void*) {

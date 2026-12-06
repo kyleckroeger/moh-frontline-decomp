@@ -127,14 +127,11 @@ public:
     virtual void* unknownVirtual2();
 };
 
-struct BSBuiltinView {
-    void (*function)(int**, void*);
-    unsigned char unknown04[12];
-};
+#include "game/BIFFile.h"
 
 extern int g_iBSMessageRegistrationListSize;
 extern BSClass_struct* g_pcClassList;
-extern BSBuiltinView* g_pBuiltInFunctions;
+extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
 
 
@@ -307,7 +304,7 @@ void BSOpCodeFunc_RETURN() {
 
 void BSOpCodeFunc_BIFNCALL() {
     g_iCurrentBIFIndex = BSInstructionArgument();
-    g_pBuiltInFunctions[g_iCurrentBIFIndex].function(&g_piStackTop, g_pObj);
+    GAME_BIF_FUNCTION(g_pBuiltInFunctions[g_iCurrentBIFIndex])(&g_piStackTop, g_pObj);
     ++g_piIP;
 }
 

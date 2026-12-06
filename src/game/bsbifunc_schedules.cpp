@@ -185,21 +185,7 @@ int BSResetBIFuncs() {
 
 // The built-in function table is loaded from the level's "bif" file, whose fields
 // are little endian. Each entry's CRC names one of the engine's built-ins.
-struct BIFEntry {
-    int (*m_function)(int**, void*);
-    int m_crc;
-    short m_field08;
-    short m_field0a;
-    short m_field0c;
-    short m_field0e;
-};
-struct BIFFile {
-    unsigned char unknown00[4];
-    int m_version;
-    int m_checksum;
-    int m_count;
-    BIFEntry* m_entries; // an offset in the file, then a pointer
-};
+#include "game/BIFFile.h"
 struct BIFCRCEntry {
     int m_crc;
     int (*m_function)(int**, void*);
@@ -215,10 +201,10 @@ extern int g_promptMaxSize;
 extern LevelFileContentsStruct_* g_pMPWeaponSet;
 
 static inline void SwapEntry(BIFEntry& entry) {
-    ChangeEndian(entry.m_crc);
-    ChangeEndian(entry.m_field08);
-    ChangeEndian(entry.m_field0a);
-    ChangeEndian(entry.m_field0c);
+    ChangeEndian(entry.crc);
+    ChangeEndian(entry.field08);
+    ChangeEndian(entry.argumentCount);
+    ChangeEndian(entry.parameterCount);
 }
 
 // bsbifunc_block.h recreates the head of the file's constant block, which
@@ -230,32 +216,32 @@ int BSInitBIFuncs() {
     TLT_FindNextResourceByType((TLTResourceID)11, 0);
     LevelFileContentsStruct_* resource = TLT_FindNextResourceByType((TLTResourceID)1, 0);
     BIFFile* file = (BIFFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(GAME_PTR32(char), resource)[1], 0);
-    ChangeEndian(file->m_version);
-    ChangeEndian(file->m_checksum);
-    ChangeEndian(file->m_count);
-    ChangeEndian(file->m_entries);
-    if (file->m_version != 29) {
+    ChangeEndian(file->version);
+    ChangeEndian(file->checksum);
+    ChangeEndian(file->count);
+    ChangeEndian(file->entries);
+    if (file->version != 29) {
         DebugMsg("Version error on bif data file\n");
-        DebugMsg("  engine version = %d.  file version = %d\n", 29, file->m_version);
+        DebugMsg("  engine version = %d.  file version = %d\n", 29, file->version);
         DebugMsg("  The script compiler and/or the engine needs to be updated\n");
     }
-    if (file->m_checksum != 0x3352b) {
+    if (file->checksum != 0x3352b) {
         DebugMsg("Checksum error on bif data file\n");
-        DebugMsg("  engine checksum = %d.  file checksum = %d\n", 0x3352b, file->m_checksum);
+        DebugMsg("  engine checksum = %d.  file checksum = %d\n", 0x3352b, file->checksum);
         DebugMsg("  Scripts need to be rebuilt or the engine needs to be built with a new bsstruct.h\n");
     }
-    file->m_entries = (BIFEntry*)((int)file + (int)file->m_entries);
-    g_pBuiltInFunctions = file->m_entries;
-    g_pNumBuiltInFunctions = file->m_count;
+    file->entries = GAME_FROM_ADDR32(BIFEntry, GAME_ADDR32(file) + GAME_ADDR32(file->entries));
+    g_pBuiltInFunctions = file->entries;
+    g_pNumBuiltInFunctions = file->count;
 
-    for (int i = 0; i < file->m_count; i++) {
+    for (int i = 0; i < file->count; i++) {
         SwapEntry(g_pBuiltInFunctions[i]);
-        g_pBuiltInFunctions[i].m_function = BSBifuncInvalid;
+        GAME_SET_BIF_FUNCTION(g_pBuiltInFunctions[i], BSBifuncInvalid);
     }
-    for (int i2 = 0; i2 < file->m_count; i2++) {
+    for (int i2 = 0; i2 < file->count; i2++) {
         for (int j = 0; j < 288; j++) {
-            if (g_BIFCRCArray[j].m_crc == g_pBuiltInFunctions[i2].m_crc) {
-                g_pBuiltInFunctions[i2].m_function = g_BIFCRCArray[j].m_function;
+            if (g_BIFCRCArray[j].m_crc == g_pBuiltInFunctions[i2].crc) {
+                GAME_SET_BIF_FUNCTION(g_pBuiltInFunctions[i2], g_BIFCRCArray[j].m_function);
                 break;
             }
         }

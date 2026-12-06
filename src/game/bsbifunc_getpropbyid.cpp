@@ -127,15 +127,9 @@ struct BSObjectView {
     BSGO_Basic* user;
 };
 
-struct BSBuiltinView {
-    void (*function)(int**, void*);
-    unsigned char unknown04[6];
-    short argumentCount;
-    short parameterCount;
-    unsigned char unknown0e[2];
-};
+#include "game/BIFFile.h"
 
-extern BSBuiltinView* g_pBuiltInFunctions;
+extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
 extern BSObjectView* g_pBSObject;
 extern BSGO_Basic* g_pBoxList;

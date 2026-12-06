@@ -25,6 +25,23 @@
 struct ShapeFile;
 struct MSHChunk;
 
+// The on-disc image of a CMSHMatBin (0x70 bytes): ruling 8 (Q7, disc-formats.md) declares it as a
+// plain record; the PC builds native CMSHMatBin objects from it at load (the game constructs the
+// class in place over it). The render-bin words and the vtable slot are overwritten at load.
+struct CMSHMatBinRecord {
+    unsigned int renderBin[7];         // CRenderBinData (links, tags, priority)
+    unsigned int vtable;               // +0x1c
+    unsigned char unknown20[8];
+    unsigned long texObj[8];           // +0x28 GXTexObj, built at load
+    unsigned long tlutObj[3];          // +0x48 GXTlutObj
+    int hasTlut;                       // +0x54
+    unsigned char unknown58[8];
+    GAME_PTR32(ShapeFile) shape;       // +0x60 a file offset, rebased by the constructor
+    unsigned int flags;                // +0x64 bit 0 two-sided, 3 wrap, 0x10 unlit
+    GAME_PTR32(MSHChunk) chunks;       // +0x68 (run time: the chunks queued for drawing)
+    unsigned char unknown6c[4];
+};
+
 class MSHMaterial : public CRenderBin {
 public:
     virtual ~MSHMaterial() {}

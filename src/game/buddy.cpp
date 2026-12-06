@@ -16,19 +16,13 @@
 extern "C" void MEM_free(void*);
 void* DWI_allocalign(const char*, int, int, int);
 
-struct BSBuiltinView {
-    void (*function)(int**, void*);
-    unsigned char unknown04[6];
-    short argumentCount;
-    short firstArgument;
-    unsigned char unknown0e[2];
-};
+#include "game/BIFFile.h"
 
 void DebugMsg(const char*, ...);
 
 #include "game/DwiHashMap.h"
 
-extern BSBuiltinView* g_pBuiltInFunctions;
+extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
 
 /* inferred: a script object's placement (position +16, path index +56) */
@@ -319,7 +313,7 @@ inline void DumpReadyBuddies() {
 
 void BIFunc_SetBuddyPathGroup(int** stack, void*) {
     int* args = *stack;
-    short first = g_pBuiltInFunctions[g_iCurrentBIFIndex].firstArgument;
+    short first = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
     int index = *(args - (first - 1));
     int base = *(args - (first - 2));
     DebugMsg("BUDDY_DEBUG: SetBuddyPathGroup Index=%d PathBase=%d\n", index, base);
@@ -328,7 +322,7 @@ void BIFunc_SetBuddyPathGroup(int** stack, void*) {
 }
 
 void BIFunc_UpdateBuddyCheckpoints(int** stack, void*) {
-    g_player_checkpoint = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].firstArgument - 1));
+    g_player_checkpoint = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
     DebugMsg("BUDDY_DEBUG: UpdateBuddyCheckpoints Checkpoint=%d\n", g_player_checkpoint);
     dwi::vec_iter<BuddyInfo> it;
     for (it = g_attached_buddies.begin(); it != g_attached_buddies.end(); ++it) {
@@ -343,7 +337,7 @@ void BIFunc_UpdateBuddyProgress(int** stack, void*) {
     float z;
     float y;
     float x;
-    short first = g_pBuiltInFunctions[g_iCurrentBIFIndex].firstArgument;
+    short first = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
     BSObject* object = (BSObject*)*(*stack - (first - 1));
     int checkpoint = *(*stack - (first - 2));
     CBuddySoldier* soldier = object->m_class->GetOwner()->GetSoldier();
@@ -411,7 +405,7 @@ void BIFunc_UpdateBuddyProgress(int** stack, void*) {
 }
 
 void BIFunc_BuddyDied(int** stack, void*) {
-    BSObject* object = (BSObject*)*(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].firstArgument - 1));
+    BSObject* object = (BSObject*)*(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
     CBuddySoldier* soldier = object->m_class->GetOwner()->GetSoldier();
     if (soldier) {
         bool found = false;
@@ -691,7 +685,7 @@ inline void DumpReadyBuddiesBA() {
 }
 void BIFunc_AddBuddy(int** stack, void* caller) {
     BuddyInfo info;
-    short first = g_pBuiltInFunctions[g_iCurrentBIFIndex].firstArgument;
+    short first = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
     info.soldier = ((BSOwnerView*)caller)->GetSoldier();
     info.progress = *(*stack - (first - 1));
     info.state.moving = 0;
@@ -796,7 +790,7 @@ template <class T> inline void vector<T>::reserve(int capacity, char* name) {
 }
 
 void BIFunc_CreateBuddyDataStructures(int** stack, void*) {
-    int first = g_pBuiltInFunctions[g_iCurrentBIFIndex].firstArgument;
+    int first = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
     int count = *(*stack - (first - 1));
     int ready = *(*stack - (first - 2));
     if (!g_bInitialized) {

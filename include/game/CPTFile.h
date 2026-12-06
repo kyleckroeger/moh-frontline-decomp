@@ -29,6 +29,25 @@
 class CCPTMatBin;
 struct gcVertex;
 struct CPTNode;
+struct ShapeFile;
+
+// The on-disc image of a CCPTMatBin (0x70 bytes; the material records the loader constructs in
+// place, `new (bin) CCPTMatBin(base)` in compartment_init.cpp). Ruling 8 (Q7, disc-formats.md):
+// a plain record; the PC builds native CCPTMatBin objects from it at load. The render-bin words
+// and the vtable slot are overwritten at load.
+struct CCPTMatBinRecord {
+    unsigned int renderBin[7];         // CRenderBinData (links, tags, priority)
+    unsigned int vtable;               // +0x1c
+    unsigned char unknown20[8];
+    unsigned long texObj[8];           // +0x28 GXTexObj, built at load
+    unsigned long tlutObj[3];          // +0x48 GXTlutObj
+    int hasPalette;                    // +0x54
+    unsigned char unknown58[8];
+    GAME_PTR32(ShapeFile) shape;       // +0x60 a file offset, rebased by CCPTMatBin::Load
+    int flags;                         // +0x64 8 wraps the texture, 2 redirects to a global bin
+    int field68;
+    unsigned int global;               // +0x6c the global bin's index (a pointer once fixed up)
+};
 
 struct CPTDisplayList {
     unsigned short m_flags;

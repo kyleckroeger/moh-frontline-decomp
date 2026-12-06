@@ -39,13 +39,7 @@ public:
     CAIFilterRealPosition();
 };
 
-struct BSBuiltinView {
-    void (*function)(int**, void*);
-    unsigned char unknown04[6];
-    short argumentCount;
-    short firstArgument;
-    unsigned char unknown0e[2];
-};
+#include "game/BIFFile.h"
 
 union BSValueView {
     int i;
@@ -247,7 +241,7 @@ template <class T> __declspec(weak) void list<T>::reserve(int capacity, char* na
 }
 
 
-extern BSBuiltinView* g_pBuiltInFunctions;
+extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
 // The file's globals in the original's section order.
 bool g_alarm_activated;
@@ -256,8 +250,8 @@ extern bool g_alarm_activated;
 dwi::list<AlarmInfo> g_alarms;
 
 void BIFunc_SetAlarmActivated(int** stack, void*) {
-    BSBuiltinView* builtin = &g_pBuiltInFunctions[g_iCurrentBIFIndex];
-    g_alarm_activated = *(*stack - (builtin->firstArgument - 1)) != 0;
+    BIFEntry* builtin = &g_pBuiltInFunctions[g_iCurrentBIFIndex];
+    g_alarm_activated = *(*stack - (builtin->parameterCount - 1)) != 0;
     *stack -= builtin->argumentCount;
 }
 
@@ -342,7 +336,7 @@ void BIFunc_SetAlarmOccupy(int** stack, void* object) {
     BSObject* alarm;
     BSObject* script;
     int* args = *stack;
-    short count = g_pBuiltInFunctions[g_iCurrentBIFIndex].firstArgument;
+    short count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
     alarm = *(BSObject**)(args - (count - 1));
     occupy = *(args - (count - 2)) != 0;
     script = ((ISceneNode*)object)->AsSoldierObject()->GetScriptObject();

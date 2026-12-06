@@ -20,14 +20,9 @@ class CPlayerObject;
 #include "game/CPlayerObject.h"
 
 
-struct BSBuiltinView {
-    void (*function)(int**, void*);
-    unsigned char unknown04[6];
-    short argumentCount;
-    unsigned char unknown0c[4];
-};
+#include "game/BIFFile.h"
 
-extern BSBuiltinView* g_pBuiltInFunctions;
+extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
 
 void BIFunc_GetGrenadeHoldTime(int** stack, void* object) {

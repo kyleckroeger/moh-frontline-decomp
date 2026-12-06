@@ -86,15 +86,9 @@ union BSValueView {
     float f;
 };
 
-struct BSBuiltinView {
-    void (*function)(int**, void*);
-    unsigned char unknown04[6];
-    short argumentCount;
-    short parameterCount;
-    unsigned char unknown0e[2];
-};
+#include "game/BIFFile.h"
 
-extern BSBuiltinView* g_pBuiltInFunctions;
+extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
 
 inline int BSArgInt(int** stack, int index) {

@@ -18,7 +18,7 @@ Ranked by units.
 | format | loader(s) | on-disc structs | units / views | shared header | stored offsets | byte order |
 | --- | --- | --- | --- | --- | --- | --- |
 | level contents (levelfile.lfc) | toilet.cpp TLT_LoadLevelContentsFile | header, entry (LevelFileContentsStruct_), pair; per-type records | 25 / 25 | **game/LevelFileContents.h (done)** | header.entries, entry.data, pair value of types 0/4 (names); record views' name fields | LE, swapped |
-| static mesh | staticmesh_init.cpp, staticmesh.cpp | StaticMesh, mesh nodes | 28 / 5 | **game/StaticMeshFile.h (done, materials excepted)** | 17 offsetPtr fields (staticmesh_init) | BE, raw |
+| static mesh | staticmesh_init.cpp, staticmesh.cpp | StaticMesh, mesh nodes | 28 / 5 | **game/StaticMeshFile.h (done; material image CMSHMatBinRecord in CMSHMatBin.h, ruling 8)** | 17 offsetPtr fields (staticmesh_init) | BE, raw |
 | UIStudio screens | IStudioFuncs.cpp, UIStudio.c | screen data, controls, maps, events, objects | 20 / 3 | no; **GAME_PTR32 in place (done)** | 17 in UIStudio.c (PatchScrData) | BE, raw |
 | AEMS sound banks | sound.cpp, saems*.c, snddrv.c | system, bank (MODULEBANK), module and component records | 19 / 5 | no; **GAME_PTR32 in place (done)** | 21 relocations in saems.c | BE, raw (EA) |
 | weapon parameters | weaponfactory.cpp | weapon property records | 18 / 14 | no | none found | LE, swapped (27 ChangeEndian) |
@@ -27,18 +27,18 @@ Ranked by units.
 | fonts (.gfn) | font.cpp (CFont), MakeFont | FONT, FONTCHAR | 10 / 4 | **game/FontFile.h (done)** | shape offset (+0x1c, added on use); CFont slot +0x70 | BE, raw |
 | skeleton | skeleton.cpp CharRelocateSkeleton | CharSkel_t, joints, hierarchy | 9 / 4 | **game/CharSkel.h (done)** | joint, hierarchy, bone pointers | LE, swapped |
 | prop BSP tree | propdat.cpp LoadPropBSPTree | PBSPHeader, nodes, leaves | 8 / 5 | **game/PropBSP.h (done)** | node/leaf links, 5 leaf lists | LE, swapped |
-| compartment (CPT) | compartment_sharedsize.cpp, compartment_init.cpp, compartment_offsetptr.cpp | CPTHeader, nodes, chunks, swaps, display lists | 9 / 9 | **game/CPTFile.h (done but texswap views)** | 28+9 offsetPtr | BE, raw |
-| dynamic mesh | AnimObjFactory.cpp, dmesh.cpp | CDMesh | 7 / 6 | **game/CDMesh.h (done but the CPartBin records)** | 11 header offsets + 2 per part | BE, raw |
+| compartment (CPT) | compartment_sharedsize.cpp, compartment_init.cpp, compartment_offsetptr.cpp | CPTHeader, nodes, chunks, swaps, display lists | 9 / 9 | **game/CPTFile.h (done; material image CCPTMatBinRecord, ruling 8)** | 28+9 offsetPtr | BE, raw |
+| dynamic mesh | AnimObjFactory.cpp, dmesh.cpp | CDMesh | 7 / 6 | **game/CDMesh.h (done; part image CPartBinRecord, ruling 8)** | 11 header offsets + 2 per part | BE, raw |
 | motion data (.mvd) | staticobjfactory_patchmvd.cpp | MotionData, frames | 6 / 4 | **game/MotionData.h (done)** | none | LE, swapped |
 | property data (BPD) | propdat.cpp PatchUpAllPropertyData | BPDHeader and ~12 record types | ~41 units view a record | **game/BPDFile.h (propdat; the other units' views in progress, dB)**; every pointer field in a view of the core GAME_PTR32 | 23 offsetPtr instantiations | LE, swapped (291 ChangeEndian) |
-| texture pack | texpack.cpp | CTexturePack | 4 / 4 | **game/CTexturePack.h (done but the CTexture records)** | 5 offsetPtr | BE, raw |
+| texture pack | texpack.cpp | CTexturePack | 4 / 4 | **game/CTexturePack.h (done; CTexture image as CTextureRecord, ruling 8)** | 5 offsetPtr | BE, raw |
 | object collision data | AnimObjFactory.cpp | CObjLocationCollisionData, boxes | 4 / 3 | **game/ObjLocationCollision.h (done; CVolBox image as the plain CVolBoxRecord, ruling 8)** | none | LE, swapped |
 | bullet parameters | bulletfactory.cpp | bullet property records | 3 / 0 | no | none | LE, swapped |
 | animation (.emt) | mainloop.cpp, animemot.cpp | AnimFileFormat_t | 3 / 2 | no; **GAME_PTR32 in place (done)** | 12 relocations | LE, swapped |
 | BIG archives | locatbig.cpp | BIG header, entries | 3 / 0 | no | none (offsets used as numbers) | BE, read by helper |
 | animation plug-ins | anim_callback.cpp | plug-in layouts | 2 / 0 | no | none | either (swapped when the version shows the other order) |
 | sound table event/anim files | soundtable.cpp | key, parameter, entry tables | 1 / 1 | in-file, GAME_PTR32 (2026-11-17) | keys, parms, entries | LE, swapped |
-| script schedules (BIF) | bsbifunc_schedules.cpp | BIFFile | 1 / 1 | no | 1 relocation `(int)` | LE, swapped |
+| script schedules (BIF) | bsbifunc_schedules.cpp | BIFFile, BIFEntry | 77 / 1 | **game/BIFFile.h (done; function slot behind GAME_BIF_FUNCTION, ruling 8)** | 1 relocation, GAME_PTR32 | LE, swapped |
 | text (pumhandler text/index, config, TibText) | pumhandler.cpp, configfile.cpp, TibText.cpp | bytes / index | - | n/a | none | n/a |
 
 "?" = not examined yet. A format is only finished when every view of it is on the header
@@ -509,6 +509,36 @@ centre as float[4] CVector3 images). AnimObjFactory swaps it through its CVolBox
 animated_volume still passes the image to CVolBox::TransformedCopy as an `IVolume` (the PC
 conversion at load replaces that); location_collision reads the names. AnimObjFactory,
 animated_volume, location_collision VERIFIED (anim_obj only forward-declares the record).
+
+### Texture pack records and the BIF table, 2026-12-06 [port dB] (ruling 8, Q7 and Q6)
+
+- Texture packs: game/CTexturePack.h declares `CTextureRecord`, the on-disc image of a CTexture
+  (0x40: the shape as `GAME_PTR32(ShapeFile)`, the GX object words CTexture::Set fills in, the
+  size bits). The pack's table stays typed `CTexture` in the game code: its offsetPtr<CTexture>
+  and offsetPtr<CTexture*> instances are symbols in the image. The PC builds native CTexture
+  objects from the records at load. texpack, AnimObjFactory, dmesh, player_weapon_object_head
+  VERIFIED.
+- BIF: include/game/BIFFile.h (BIFFile, BIFEntry: `unsigned int function`, crc, counts at +0x0a,
+  +0x0c). The function slot is read and written only through GAME_BIF_FUNCTION /
+  GAME_SET_BIF_FUNCTION (bsmachin's BIFNCALL, BSInitBIFuncs), macros the PC defines first (side
+  table by entry). The 75 units' own `BSBuiltinView` (a 4-byte function pointer at +0, so 24
+  bytes per entry on a 64-bit host) are gone: they index `BIFEntry`. The file's entry offset is
+  `GAME_PTR32(BIFEntry)`. 77 units VERIFIED; PC errors over them unchanged (16; bsmachin and
+  bsbifunc_schedules use the macros, whose GameCube bodies cast a pointer to 32 bits, until the
+  PC supplies its own).
+
+### Material and part records, 2026-12-06 [port dB] (ruling 8, Q7)
+
+The three in-place render-bin records get their plain on-disc images next to the format:
+`CMSHMatBinRecord` (game/CMSHMatBin.h, 0x70), `CCPTMatBinRecord` (game/CPTFile.h, 0x70),
+`CPartBinRecord` (game/CDMesh.h, 0x38). Each starts with CRenderBinData's seven words and the
+vtable slot at +0x1c (both overwritten at load), then the file fields (shape offsets as
+`GAME_PTR32(ShapeFile)`; CPartBin's vertices `GAME_PTR32(char)` and +0x34 `GAME_PTR32(unsigned
+char)`, target unknown). The game code still constructs the runtime classes in place (its
+offsetPtr<CMSHMatBin>/<CCPTMatBin> instances are image symbols); the PC builds native objects
+from the records. Not yet in the records: CDMesh's 18-byte vertices, whose first word is a file
+offset rebased with `+= (unsigned long)this` (dmesh.cpp), a pointer-in-int on the PC.
+staticmesh, the 9 CPTFile.h and 6 CDMesh.h includers VERIFIED; PC errors unchanged.
 
 ## Questions for the maintainer / port (not decided here)
 

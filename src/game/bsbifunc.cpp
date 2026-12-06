@@ -57,7 +57,7 @@ public:
 };
 
 class PopUpMessageHandler;
-struct BSBuiltinView;
+struct BIFEntry;
 struct MPWeaponSetView;
 
 // The level selection the built-ins read and set (.sdata globals, values from the
@@ -67,7 +67,7 @@ int g_CurrentLevel = -1;
 int g_CurrentSoundBank = -1;
 int g_levelWeaponSetID = 1;
 
-BSBuiltinView* g_pBuiltInFunctions;
+BIFEntry* g_pBuiltInFunctions;
 int g_iCurrentBIFIndex;
 int g_pNumBuiltInFunctions; /* type not known */
 static BSSchedule g_DistanceToTargetSchedule;

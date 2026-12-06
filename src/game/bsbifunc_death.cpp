@@ -109,15 +109,9 @@ extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 extern CScene g_scene;
 extern bool g_bInMultiplayerMode;
 
-struct BSBuiltinView {
-    void (*function)(int**, void*);
-    unsigned char unknown04[6];
-    short argumentCount;
-    short parameterCount;
-    unsigned char unknown0e[2];
-};
+#include "game/BIFFile.h"
 
-extern BSBuiltinView* g_pBuiltInFunctions;
+extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
 
 inline int GetWeaponType(CPlayerObject* player) {
