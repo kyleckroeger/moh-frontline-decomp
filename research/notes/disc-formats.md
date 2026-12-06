@@ -91,6 +91,37 @@ raw indices), objcreate (two raw offsets), staticobjfactory (thrown and pool vie
 projectilebullet, player_weapon_object_head, skybox, and the type-13 reads of bsutil and
 AnimObjFactory (their shared views keep the fields other types use). All VERIFIED.
 
+Per-type records 9, 10, 19, 21, 2026-12-06 [port dB3]: the object definitions, in the same
+pair style (`TLTNamePair` added: a `GAME_PTR32(char)` name the readers pass as `char*`).
+- `TLTAnimObjectResource` (type 9, animated objects: soldiers, the player models): skeleton, mesh,
+  texture, head mesh/texture, morph target, head node state, the helmet's static mesh and
+  offset, three collision files (hard/medium/easy), `id` (+0x70), the helmet values (+0x78..).
+  AnimObjFactory's `LevelObjectInfo` and `LevelFileInfo` (`fields[15..19]`) views and
+  staticobjfactory's `AIDefView` (the helmet mesh becomes a thrown-object template) are gone.
+- `TLTStaticObjectResource` (type 10, static objects): mesh, `id` (the key
+  TLT_FindNextResourceByTypeAndVal matches), flags, no lighting/fog, motion, and the thrown
+  physics: friction, restitution, min roll speed, `recycled`, lifetime, impulse scale.
+  staticobjfactory's `StaticDefView`/`ObjectDefinitionView`, thrown_obj's
+  `ThrownPropertiesView` and AnimObjFactory's ".msh" count are on it.
+- `TLTPlayerWeaponResource` (type 19, player weapons): skeleton, mesh, static mesh, the three
+  sprites, name, `id`, then the values AllocateObject copies to CPlayerWeaponObject (named after
+  those members: flashEffect, offset/rotation/scale[3], zoom, zoomType, flashScale, ...).
+  AnimObjFactory's `LevelWeaponInfo` and `fields[3..26]`, staticobjfactory's `LevelDefView`,
+  player_respawn's crc read are on it.
+- `TLTVariantObjectResource` (type 21, static objects with variants; variant 0 may be an AI
+  tank): count, id, hasAI, no lighting/fog, then `TLTObjectVariant variants[]` (mesh, flags,
+  motion). staticobjfactory indexes the variants' pairs from the record start as before
+  (`TLT_RESOURCE_DATA(TLTPair, r)[i * 3 + 6]`; `variants[i].motion.value` reorders the
+  address arithmetic). Its `VariantDefView`, `LevelField` and `LevelFileInfo` are gone; the
+  unit's stripped `@` labels renumbered (the local view's anonymous union cost one).
+- Types 11/13 gain fields from player_respawn (its `LevelResourceData` view is gone): type 11
+  `crossHair` (+0xe8), `playerValues[3]` (+0x1d8, floats), `explosionVelocityScale`/
+  `explosionHeightScale` (+0x1f8); type 13 `startCrouched` (+0x1c8), `weaponSpeedScale`
+  (+0x1d8, a float).
+All 25 LevelFileContents.h users VERIFIED; PC clang errors in their 25 sources 14 -> 14.
+Still per-unit views: types 1/22 (bsbifunc_schedules), 2/3 (compartment_sharedsize), 4/5
+(bsutil), 12 (sound, soundtable), 20 (decal, decal_reset), shadow's type-11/13 view.
+
 ### Skeleton (CharSkel_t), 2026-12-05 [port dA]
 
 `include/game/CharSkel.h`: `CharSkel_t` (1792 bytes: header, 80 entries, 80 orientation triples),

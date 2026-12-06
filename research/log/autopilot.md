@@ -3046,3 +3046,4 @@ Caveats told to the user: 100% may be unreachable (declined forms, unreproducibl
 - 2026-12-06 [port dB3] MOH_tank_Struct typedef (objcreate_swap); CVector3(const float (&)[3]) inline, bsbifunc_dump/_mpprompt onto CVector3.h; image identical
 - 2026-12-06 [port hB2] SClsnContact.h (16-aligned; +0x24 a CDBTri*/part-index union): 23 units moved (33 -> 10 own views).
 - 2026-12-06 [port hA5] shared headers: cdbgeom_volbox_ctor, cdbobject_intersect, cdbobject_trigroups onto CVector3.h (float[3] record ctor; CDBVector via reference cast); bsbifunc_dump/_mpprompt onto CMatrix.h, _mpprompt onto ISceneNode.h. Image identical.
+- 2026-12-06 [port dB3] lfc per-type records 9/10/19/21 in LevelFileContents.h; AnimObjFactory, staticobjfactory, thrown_obj, player_respawn onto them; image identical

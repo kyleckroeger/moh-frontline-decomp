@@ -87,14 +87,6 @@ public:
     void* m_anim;
 };
 
-/* inferred: the object definition the template's level contents point at */
-struct ObjectDefinitionView {
-    unsigned char unknown00[20];
-    int m_hasAI;
-    unsigned char unknown18[52];
-    int m_recycled;
-};
-
 
 struct StaticObjectTemplate {
     CStaticMesh* GetMesh() { if (m_meshSlot.m_index >= 0) return (CStaticMesh*)m_meshSlot.m_mesh; return 0; }
@@ -378,78 +370,6 @@ LevelFileContentsStruct_* TLT_FindNextResourceByTypeAndVal(TLTResourceID, int, i
 void* TLT_LoadFromRepository(const char*, int*, bool*);
 extern "C" void qsort(void*, unsigned long, unsigned long, int (*)(const void*, const void*));
 
-struct StaticDefView {
-    int data00;
-    GAME_PTR32(const char) m_meshName;
-    int data08;
-    int m_id;
-    int data10;
-    int m_flags;
-    int data18;
-    int m_noLighting;
-    int data20;
-    int m_noFog;
-    int data28;
-    GAME_PTR32(const char) m_motionName;
-};
-
-struct LevelDefView {
-    int data00;
-    int data04;
-    int data08;
-    int data0c;
-    int data10;
-    GAME_PTR32(const char) m_meshName;
-    unsigned char unknown18[36];
-    int m_id;
-};
-
-struct AIDefView {
-    unsigned char unknown00[60];
-    GAME_PTR32(const char) m_meshName;
-    unsigned char unknown40[52];
-    int m_id;
-};
-
-struct VariantEntryView {
-    GAME_PTR32(const char) m_meshName;
-    int data04;
-    int m_flags;
-    int data0c;
-    GAME_PTR32(const char) m_motionName;
-    int data14;
-};
-
-struct VariantDefView {
-    int data00;
-    int m_count;
-    int data08;
-    int m_id;
-    int data10;
-    int data14;
-    int data18;
-    int m_noLighting;
-    int data20;
-    int m_noFog;
-    int data28;
-    VariantEntryView m_entries[1];
-};
-
-/* Inferred: a level contents field (a tag word, then the value), as in
-   AnimObjFactory_head.cpp; a variant's motion names are read through it. */
-struct LevelField {
-    int tag;
-    union {
-        int i;
-        float f;
-        GAME_PTR32(const char) s;
-    };
-};
-
-struct LevelFileInfo {
-    LevelField fields[27];
-};
-
 inline void Unlit(CStaticMesh* m) { m->EnableLighting(false); }
 inline void Unfog(CStaticMesh* m) { m->EnableFogging(false); }
 #define DEF(type, r) TLT_RESOURCE_DATA(type, r)
@@ -457,29 +377,29 @@ inline void Unfog(CStaticMesh* m) { m->EnableFogging(false); }
 void CStaticObjectFactory::Init() {
     LevelFileContentsStruct_* r;
     for (r = TLT_FindNextResourceByType((TLTResourceID)10, 0); r; r = TLT_FindNextResourceByType((TLTResourceID)10, r))
-        if (DEF(StaticDefView, r)->m_meshName)
+        if (DEF(TLTStaticObjectResource, r)->mesh.value)
             g_numTemplates++;
     for (r = TLT_FindNextResourceByType((TLTResourceID)19, 0); r; r = TLT_FindNextResourceByType((TLTResourceID)19, r))
         g_numTemplates++;
     for (r = TLT_FindNextResourceByType((TLTResourceID)9, 0); r; r = TLT_FindNextResourceByType((TLTResourceID)9, r))
-        if (DEF(AIDefView, r)->m_meshName)
+        if (DEF(TLTAnimObjectResource, r)->helmetMesh.value)
             g_numTemplates++;
     for (r = TLT_FindNextResourceByType((TLTResourceID)21, 0); r; r = TLT_FindNextResourceByType((TLTResourceID)21, r))
-        g_numTemplates += DEF(VariantDefView, r)->m_count;
+        g_numTemplates += DEF(TLTVariantObjectResource, r)->count.value;
     if (g_numTemplates > 0) {
         g_pStaticObjectTemplates = new StaticObjectTemplate[g_numTemplates];
         int count = 0;
         for (r = TLT_FindNextResourceByType((TLTResourceID)10, 0); r; r = TLT_FindNextResourceByType((TLTResourceID)10, r)) {
-            if (DEF(StaticDefView, r)->m_meshName) {
-                g_pStaticObjectTemplates[count].m_id = DEF(StaticDefView, r)->m_id;
-                g_pStaticObjectTemplates[count].m_flags = DEF(StaticDefView, r)->m_flags;
+            if (DEF(TLTStaticObjectResource, r)->mesh.value) {
+                g_pStaticObjectTemplates[count].m_id = DEF(TLTStaticObjectResource, r)->id.value;
+                g_pStaticObjectTemplates[count].m_flags = DEF(TLTStaticObjectResource, r)->flags.value;
                 g_pStaticObjectTemplates[count].m_contents = r;
                 g_pStaticObjectTemplates[count].m_variant = -1;
-                if (DEF(StaticDefView, r)->m_motionName) {
+                if (DEF(TLTStaticObjectResource, r)->motion.value) {
                     int size = 0;
                     bool cached = false;
                     g_pStaticObjectTemplates[count].m_motionData =
-                        (MotionData*)TLT_LoadFromRepository(DEF(StaticDefView, r)->m_motionName, &size, &cached);
+                        (MotionData*)TLT_LoadFromRepository(DEF(TLTStaticObjectResource, r)->motion.value, &size, &cached);
                     if (!cached)
                         PatchUpMVDFile(g_pStaticObjectTemplates[count].m_motionData);
                 } else {
@@ -487,30 +407,30 @@ void CStaticObjectFactory::Init() {
                 }
                 int size;
                 bool cached;
-                void* data = TLT_LoadFromRepository(DEF(StaticDefView, r)->m_meshName, &size, &cached);
+                void* data = TLT_LoadFromRepository(DEF(TLTStaticObjectResource, r)->mesh.value, &size, &cached);
                 if (g_pStaticObjectTemplates[count].m_flags & 2)
                     g_pStaticObjectTemplates[count].CreateAnimMesh(data, !cached);
                 else
                     g_pStaticObjectTemplates[count].CreateStaticMesh(data, !cached);
-                if (DEF(StaticDefView, r)->m_noLighting)
+                if (DEF(TLTStaticObjectResource, r)->noLighting.value)
                     Unlit(g_pStaticObjectTemplates[count].GetMesh());
-                if (DEF(StaticDefView, r)->m_noFog)
+                if (DEF(TLTStaticObjectResource, r)->noFog.value)
                     Unfog(g_pStaticObjectTemplates[count].GetMesh());
                 count++;
             }
         }
         r = TLT_FindNextResourceByType((TLTResourceID)19, 0);
         while (r) {
-            g_pStaticObjectTemplates[count].m_id = DEF(LevelDefView, r)->m_id;
+            g_pStaticObjectTemplates[count].m_id = DEF(TLTPlayerWeaponResource, r)->id.value;
             g_pStaticObjectTemplates[count].m_flags = 0;
             g_pStaticObjectTemplates[count].m_motionData = 0;
             g_pStaticObjectTemplates[count].m_contents = r;
             g_pStaticObjectTemplates[count].m_variant = -1;
             int size;
             bool cached;
-            void* data = TLT_LoadFromRepository(DEF(LevelDefView, r)->m_meshName, &size, &cached);
+            void* data = TLT_LoadFromRepository(DEF(TLTPlayerWeaponResource, r)->staticMesh.value, &size, &cached);
             int flags = g_pStaticObjectTemplates[count].m_flags;
-            DebugMsg("Loading static mesh file %s\n", DEF(LevelDefView, r)->m_meshName);
+            DebugMsg("Loading static mesh file %s\n", DEF(TLTPlayerWeaponResource, r)->staticMesh.value);
             if (flags & 2)
                 g_pStaticObjectTemplates[count].CreateAnimMesh(data, !cached);
             else
@@ -520,8 +440,8 @@ void CStaticObjectFactory::Init() {
         }
         LevelFileContentsStruct_* thrown = TLT_FindNextResourceByTypeAndVal((TLTResourceID)10, 1, 0x7d06eb90, 0);
         for (r = TLT_FindNextResourceByType((TLTResourceID)9, 0); r; r = TLT_FindNextResourceByType((TLTResourceID)9, r)) {
-            if (DEF(AIDefView, r)->m_meshName) {
-                g_pStaticObjectTemplates[count].m_id = DEF(AIDefView, r)->m_id;
+            if (DEF(TLTAnimObjectResource, r)->helmetMesh.value) {
+                g_pStaticObjectTemplates[count].m_id = DEF(TLTAnimObjectResource, r)->id.value;
                 g_pStaticObjectTemplates[count].m_flags = 4;
                 g_pStaticObjectTemplates[count].m_motionData = 0;
                 g_pStaticObjectTemplates[count].m_contents = thrown;
@@ -529,23 +449,23 @@ void CStaticObjectFactory::Init() {
                 g_pStaticObjectTemplates[count].m_variant = -1;
                 int size;
                 bool cached;
-                void* data = TLT_LoadFromRepository(DEF(AIDefView, r)->m_meshName, &size, &cached);
+                void* data = TLT_LoadFromRepository(DEF(TLTAnimObjectResource, r)->helmetMesh.value, &size, &cached);
                 g_pStaticObjectTemplates[count].CreateStaticMesh(data, !cached);
                 count++;
             }
         }
         for (r = TLT_FindNextResourceByType((TLTResourceID)21, 0); r; r = TLT_FindNextResourceByType((TLTResourceID)21, r)) {
-            for (int i = 0; i < DEF(VariantDefView, r)->m_count; i++) {
-                g_pStaticObjectTemplates[count].m_id = DEF(VariantDefView, r)->m_id;
-                g_pStaticObjectTemplates[count].m_flags = TLT_RESOURCE_DATA(LevelFileInfo, r)->fields[(int)(i * 3) + 6].i;
+            for (int i = 0; i < DEF(TLTVariantObjectResource, r)->count.value; i++) {
+                g_pStaticObjectTemplates[count].m_id = DEF(TLTVariantObjectResource, r)->id.value;
+                g_pStaticObjectTemplates[count].m_flags = TLT_RESOURCE_DATA(TLTPair, r)[(int)(i * 3) + 6].value;
                 g_pStaticObjectTemplates[count].m_flags |= 8;
                 g_pStaticObjectTemplates[count].m_contents = r;
                 g_pStaticObjectTemplates[count].m_variant = i;
-                if (((GAME_PTR32(const char)*)&TLT_RESOURCE_DATA(LevelFileInfo, r)->fields[i * 3 + 7])[1]) {
+                if (((GAME_PTR32(const char)*)&TLT_RESOURCE_DATA(TLTPair, r)[i * 3 + 7])[1]) {
                     int size = 0;
                     bool cached = false;
                     g_pStaticObjectTemplates[count].m_motionData =
-                        (MotionData*)TLT_LoadFromRepository(((GAME_PTR32(const char)*)&TLT_RESOURCE_DATA(LevelFileInfo, r)->fields[i * 3 + 7])[1], &size, &cached);
+                        (MotionData*)TLT_LoadFromRepository(((GAME_PTR32(const char)*)&TLT_RESOURCE_DATA(TLTPair, r)[i * 3 + 7])[1], &size, &cached);
                     if (!cached)
                         PatchUpMVDFile(g_pStaticObjectTemplates[count].m_motionData);
                 } else {
@@ -553,14 +473,14 @@ void CStaticObjectFactory::Init() {
                 }
                 int size;
                 bool cached;
-                void* data = TLT_LoadFromRepository(TLT_RESOURCE_DATA(LevelFileInfo, r)->fields[(int)(i * 3) + 5].s, &size, &cached);
+                void* data = TLT_LoadFromRepository(TLT_RESOURCE_DATA(TLTStringPair, r)[(int)(i * 3) + 5].value, &size, &cached);
                 if (g_pStaticObjectTemplates[count].m_flags & 2)
                     g_pStaticObjectTemplates[count].CreateAnimMesh(data, !cached);
                 else
                     g_pStaticObjectTemplates[count].CreateStaticMesh(data, !cached);
-                if (DEF(VariantDefView, r)->m_noLighting)
+                if (DEF(TLTVariantObjectResource, r)->noLighting.value)
                     Unlit(g_pStaticObjectTemplates[count].GetMesh());
-                if (DEF(VariantDefView, r)->m_noFog)
+                if (DEF(TLTVariantObjectResource, r)->noFog.value)
                     Unfog(g_pStaticObjectTemplates[count].GetMesh());
                 count++;
             }
@@ -753,7 +673,7 @@ CStaticObject* CStaticObjectFactory::AllocateStaticObject(int id, int variant) {
     key.m_variant = variant;
     t = (StaticObjectTemplate*)bsearch(&key, g_pStaticObjectTemplates, g_numTemplates, sizeof(StaticObjectTemplate), CompareStaticObjectDefinitions);
     if (t->m_flags & 8) {
-        if (variant == 0 && TLT_RESOURCE_DATA(ObjectDefinitionView, t->m_contents)->m_hasAI != 0) {
+        if (variant == 0 && TLT_RESOURCE_DATA(TLTVariantObjectResource, t->m_contents)->hasAI.value != 0) {
             StaticAIObjectSlotView* slot = g_pStaticAIObjectFreeList;
             if (!slot) {
                 DebugMsg("Static object factory memory is used up.  Unable to allocate hierobject with AI 0x%x\n", id);
@@ -793,7 +713,7 @@ CStaticObject* CStaticObjectFactory::AllocateStaticObject(int id, int variant) {
             object = (CStaticObject*)new (slot) CAttachableObject(t->GetMesh(), t->NumFrames(), t->TicksPerFrame(), 0, 0, 0, 0);
     } else if (t->m_flags & 4) {
         void* slot;
-        if (TLT_RESOURCE_DATA(ObjectDefinitionView, t->m_contents)->m_recycled != 0) {
+        if (TLT_RESOURCE_DATA(TLTStaticObjectResource, t->m_contents)->recycled.value != 0) {
             int index = g_iRecycledThrownObjectsIndex % g_iMaxRecycledThrownObjects;
             if (g_iRecycledThrownObjectsIndex >= g_iMaxRecycledThrownObjects) {
                 int last = index > 0 ? index - 1 : g_iMaxRecycledThrownObjects - 1;

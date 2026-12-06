@@ -138,69 +138,9 @@ extern CheatsView g_cheats;
 
 static int g_staticObjCount;
 
-/* Inferred: a level contents field (a tag word, then the value). */
-struct LevelField {
-    int tag;
-    union {
-        int i;
-        float f;
-        GAME_PTR32(const char) s;
-    };
-};
-
-/* Inferred: a level resource's record as {tag, value} fields. */
-struct LevelFileInfo {
-    LevelField fields[27];
-};
-
-/* Inferred: the same record by name: file names and values (the value words of the fields),
-   and the texture pack's name at +228. */
-struct LevelObjectInfo {
-    unsigned char unknown00[4];
-    GAME_PTR32(const char) m_skeletonName;
-    unsigned char unknown08[4];
-    GAME_PTR32(const char) m_meshName;
-    unsigned char unknown10[4];
-    GAME_PTR32(char) m_textureName;
-    unsigned char unknown18[4];
-    GAME_PTR32(const char) m_mesh2Name;
-    unsigned char unknown20[4];
-    GAME_PTR32(char) m_texture2Name;
-    unsigned char unknown28[4];
-    int m_value2c;
-    unsigned char unknown30[4];
-    int m_value34;
-    unsigned char unknown38[4];
-    GAME_PTR32(const char) m_staticMeshName;
-    unsigned char unknown40[4];
-    float m_value44;
-    unsigned char unknown48[4];
-    float m_value4c;
-    unsigned char unknown50[4];
-    float m_value54;
-    unsigned char unknown58[4];
-    GAME_PTR32(const char) m_collisionHard;
-    unsigned char unknown60[4];
-    GAME_PTR32(const char) m_collisionMedium;
-    unsigned char unknown68[4];
-    GAME_PTR32(const char) m_collisionEasy;
-    unsigned char unknown70[4];
-    int m_value74;
-};
-
-/* Inferred: a player weapon's level contents info. */
-struct LevelWeaponInfo {
-    unsigned char unknown00[4];
-    GAME_PTR32(const char) m_skeletonName;
-    unsigned char unknown08[4];
-    GAME_PTR32(const char) m_meshName;
-    unsigned char unknown10[44];
-    int m_value3c;
-};
-
 /* Inferred: a weapon's contents carry a weapon info record. */
-inline LevelWeaponInfo* WeaponInfo(LevelFileContentsStruct_* contents) {
-    return (LevelWeaponInfo*)TLT_RESOURCE_DATA(LevelFileInfo, contents);
+inline TLTPlayerWeaponResource* WeaponInfo(LevelFileContentsStruct_* contents) {
+    return TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents);
 }
 
 
@@ -379,7 +319,6 @@ inline void* operator new(unsigned long, void* place) {
     return place;
 }
 
-#define FIELD(o, n) ((LevelField*)((char*)(o) + 0))
 #define AT(type, o, off) (*(type*)((char*)(o) + (off)))
 
 #define INIT_SOLDIER(object_, entry) \
@@ -393,10 +332,10 @@ inline void* operator new(unsigned long, void* place) {
     AT(void*, object, 12596) = entry->m_texture; \
     AT(void*, object, 12600) = entry->m_texture2; \
     AT(unsigned char, object, 12604) = entry->m_bodyPart; \
-    if (TLT_RESOURCE_DATA(LevelFileInfo, entry->m_contents)->fields[15].i) { \
-        AT(float, object, 17324) = (float)TLT_RESOURCE_DATA(LevelFileInfo, entry->m_contents)->fields[17].i / 100.0f; \
-        AT(int, object, 17320) = TLT_RESOURCE_DATA(LevelFileInfo, entry->m_contents)->fields[18].i; \
-        AT(int, object, 17316) = TLT_RESOURCE_DATA(LevelFileInfo, entry->m_contents)->fields[16].i;
+    if (TLT_RESOURCE_DATA(TLTAnimObjectResource, entry->m_contents)->helmet.value) { \
+        AT(float, object, 17324) = (float)TLT_RESOURCE_DATA(TLTAnimObjectResource, entry->m_contents)->helmetDamagePercent.value / 100.0f; \
+        AT(int, object, 17320) = TLT_RESOURCE_DATA(TLTAnimObjectResource, entry->m_contents)->helmetChance.value; \
+        AT(int, object, 17316) = TLT_RESOURCE_DATA(TLTAnimObjectResource, entry->m_contents)->helmetValue.value;
 
 
 void CAnimObjectFactory::SetLargestObjectSize(int size) {
@@ -436,11 +375,11 @@ CAnimObject* CAnimObjectFactory::AllocateObject(unsigned long id, EObjectClass t
         CPlayerWeaponObject* weapon = (CPlayerWeaponObject*)object;
         LevelFileContentsStruct_* contents = entry->m_contents;
         CVector3 scale;
-        scale.Set(TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[9].f, TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[10].f, TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[11].f);
+        scale.Set(TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->offset[0].value, TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->offset[1].value, TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->offset[2].value);
         AT(CVector3, weapon, 12536) = scale;
-        scale.Set(TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[12].f, TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[13].f, TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[14].f);
+        scale.Set(TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->rotation[0].value, TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->rotation[1].value, TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->rotation[2].value);
         AT(CVector3, weapon, 12552) = scale;
-        scale.Set(TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[15].f, TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[16].f, TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[17].f);
+        scale.Set(TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->scale[0].value, TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->scale[1].value, TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->scale[2].value);
         if (!scale.d.v[0])
             scale.d.v[0] = 1.0f;
         if (!scale.d.v[1])
@@ -448,38 +387,38 @@ CAnimObject* CAnimObjectFactory::AllocateObject(unsigned long id, EObjectClass t
         if (!scale.d.v[2])
             scale.d.v[2] = 1.0f;
         AT(CVector3, weapon, 12568) = scale;
-        float range = TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[19].f;
+        float range = TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->zoom.value;
         AT(float, weapon, 12672) = range > 0.0f ? range : 1.0f;
         char* sprites = (char*)object + 12768;
-        AT(int, weapon, 12708) = TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[18].i;
-        AT(int, weapon, 12716) = TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[20].i;
+        AT(int, weapon, 12708) = TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->value31a4.value;
+        AT(int, weapon, 12716) = TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->zoomType.value;
         AT(CSprite*, weapon, 12520) = 0;
-        if (TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[3].s) {
-            AT(CSprite*, weapon, 12520) = new (sprites) CSprite(TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[3].s, (CSprite::ESpriteLoadType)1, (ERenderPriority)10);
+        if (TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->scopeSprite.value) {
+            AT(CSprite*, weapon, 12520) = new (sprites) CSprite(TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->scopeSprite.value, (CSprite::ESpriteLoadType)1, (ERenderPriority)10);
             sprites += 100;
         }
         AT(CSprite*, weapon, 12524) = 0;
-        if (TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[4].s) {
-            AT(CSprite*, weapon, 12524) = new (sprites) CSprite(TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[4].s, (CSprite::ESpriteLoadType)1, (ERenderPriority)7);
+        if (TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->scopeSprite2.value) {
+            AT(CSprite*, weapon, 12524) = new (sprites) CSprite(TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->scopeSprite2.value, (CSprite::ESpriteLoadType)1, (ERenderPriority)7);
             sprites += 100;
         }
         AT(CSprite*, weapon, 12528) = 0;
-        if (TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[5].s)
-            AT(CSprite*, weapon, 12528) = new (sprites) CSprite(TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[5].s, (CSprite::ESpriteLoadType)1, (ERenderPriority)10);
+        if (TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->crosshair.value)
+            AT(CSprite*, weapon, 12528) = new (sprites) CSprite(TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->crosshair.value, (CSprite::ESpriteLoadType)1, (ERenderPriority)10);
         float x, y, z;
-        z = TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[24].f;
-        y = TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[22].f;
-        x = TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[23].f;
+        z = TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->recoilRecovery.value;
+        y = TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->value3190.value;
+        x = TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->value318c.value;
         if (z == 0.0f)
             z = 1.0f;
         AT(float, weapon, 12684) = x;
         AT(float, weapon, 12688) = y;
         AT(float, weapon, 12692) = z;
-        AT(float, weapon, 12696) = TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[21].f;
-        AT(float, weapon, 12676) = TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[25].f;
-        AT(float, weapon, 12680) = TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[26].f;
-        AT(int, weapon, 12704) = TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[8].i;
-        weapon->SetWeaponName(TLT_RESOURCE_DATA(LevelFileInfo, contents)->fields[6].s);
+        AT(float, weapon, 12696) = TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->flashScale.value;
+        AT(float, weapon, 12676) = TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->zoomFov.value;
+        AT(float, weapon, 12680) = TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->zoomTurnScale.value;
+        AT(int, weapon, 12704) = TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->flashEffect.value;
+        weapon->SetWeaponName(TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->name.value);
         break;
     }
     }
@@ -491,7 +430,7 @@ CAnimObject* CAnimObjectFactory::AllocateObject(unsigned long id, EObjectClass t
     if (type == 1) {
         INIT_SOLDIER(object0, entry)
         }
-        AT(bool, object, 17456) = TLT_RESOURCE_DATA(LevelFileInfo, entry->m_contents)->fields[19].i == 0;
+        AT(bool, object, 17456) = TLT_RESOURCE_DATA(TLTAnimObjectResource, entry->m_contents)->pair98.value == 0;
     } else if (type == 4) {
         INIT_SOLDIER(object0, entry)
         }
@@ -504,9 +443,9 @@ void CAnimObjectFactory::InitPlayerWeaponFromLevelContentsStruct(LevelFileConten
     bool cached = false;
     int size;
     m_entries[index].m_contents = contents;
-    m_entries[index].m_id = WeaponInfo(contents)->m_value3c;
+    m_entries[index].m_id = WeaponInfo(contents)->id.value;
     m_entries[index].m_value34 = -1;
-    const char* name = WeaponInfo(contents)->m_meshName;
+    const char* name = WeaponInfo(contents)->mesh.value;
     m_entries[index].m_mesh = (CDMesh*)TLT_LoadFromRepository(name, &size, &cached);
     CDMesh* mesh = m_entries[index].m_mesh;
     if (mesh && (mesh->m_major != 6 || mesh->m_version != 1 || mesh->m_revision != 3)) {
@@ -515,13 +454,13 @@ void CAnimObjectFactory::InitPlayerWeaponFromLevelContentsStruct(LevelFileConten
     }
     if (!cached && m_entries[index].m_mesh) {
         m_entries[index].m_mesh->Init(true);
-        m_entries[index].m_skeleton = (CharSkel_t*)TLT_LoadFromRepository(WeaponInfo(contents)->m_skeletonName, &size, &cached);
+        m_entries[index].m_skeleton = (CharSkel_t*)TLT_LoadFromRepository(WeaponInfo(contents)->skeleton.value, &size, &cached);
         if (!cached)
             CharRelocateSkeleton(m_entries[index].m_skeleton);
         m_entries[index].m_mesh->BindTextures(m_texturePack, 0);
         m_entries[index].m_mesh->BindSkeleton(m_entries[index].m_skeleton);
     } else {
-        m_entries[index].m_skeleton = (CharSkel_t*)TLT_LoadFromRepository(WeaponInfo(contents)->m_skeletonName, &size, &cached);
+        m_entries[index].m_skeleton = (CharSkel_t*)TLT_LoadFromRepository(WeaponInfo(contents)->skeleton.value, &size, &cached);
         if (!m_entries[index].m_mesh && !cached)
             CharRelocateSkeleton(m_entries[index].m_skeleton);
     }
@@ -535,21 +474,21 @@ void CAnimObjectFactory::InitAnimObjectFromLevelContentsStruct(LevelFileContents
     bool cached = false;
     int size;
     m_entries[index].m_contents = contents;
-    m_entries[index].m_id = TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_value74;
-    m_entries[index].m_value34 = TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_value34;
-    m_entries[index].m_mesh = (CDMesh*)TLT_LoadFromRepository(TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_meshName, &size, &cached);
+    m_entries[index].m_id = TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->id.value;
+    m_entries[index].m_value34 = TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->headNodeState.value;
+    m_entries[index].m_mesh = (CDMesh*)TLT_LoadFromRepository(TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->mesh.value, &size, &cached);
     if (m_entries[index].m_mesh) {
-        if (m_texturePack && TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_textureName)
-            m_entries[index].m_texture = m_texturePack->FindTexture(TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_textureName);
+        if (m_texturePack && TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->texture.value)
+            m_entries[index].m_texture = m_texturePack->FindTexture(TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->texture.value);
         else
             m_entries[index].m_texture = 0;
-        if (m_texturePack && TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_texture2Name)
-            m_entries[index].m_texture2 = m_texturePack->FindTexture(TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_texture2Name);
+        if (m_texturePack && TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->headTexture.value)
+            m_entries[index].m_texture2 = m_texturePack->FindTexture(TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->headTexture.value);
         else
             m_entries[index].m_texture2 = 0;
         CDMesh* mesh = m_entries[index].m_mesh;
         if (mesh->m_major != 6 || mesh->m_version != 1 || mesh->m_revision != 3) {
-            printf("WARNING! \"%s\" has an incompatible format for this executable. File ignored.\n", TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_meshName);
+            printf("WARNING! \"%s\" has an incompatible format for this executable. File ignored.\n", TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->mesh.value);
             m_entries[index].m_mesh = 0;
             m_entries[index].m_texture = 0;
             m_entries[index].m_texture2 = 0;
@@ -560,35 +499,35 @@ void CAnimObjectFactory::InitAnimObjectFromLevelContentsStruct(LevelFileContents
     }
     if (!cached && m_entries[index].m_mesh) {
         m_entries[index].m_mesh->Init(false);
-        m_entries[index].m_skeleton = (CharSkel_t*)TLT_LoadFromRepository(TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_skeletonName, &size, &cached);
+        m_entries[index].m_skeleton = (CharSkel_t*)TLT_LoadFromRepository(TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->skeleton.value, &size, &cached);
         if (!cached)
             CharRelocateSkeleton(m_entries[index].m_skeleton);
-        m_entries[index].m_mesh->BindTextures(m_texturePack, TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_textureName);
+        m_entries[index].m_mesh->BindTextures(m_texturePack, TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->texture.value);
         m_entries[index].m_mesh->BindSkeleton(m_entries[index].m_skeleton);
     } else {
-        m_entries[index].m_skeleton = (CharSkel_t*)TLT_LoadFromRepository(TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_skeletonName, &size, &cached);
+        m_entries[index].m_skeleton = (CharSkel_t*)TLT_LoadFromRepository(TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->skeleton.value, &size, &cached);
         if (!m_entries[index].m_mesh && !cached)
             CharRelocateSkeleton(m_entries[index].m_skeleton);
     }
-    if (TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_mesh2Name) {
-        m_entries[index].m_value30 = TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_value2c;
-        m_entries[index].m_mesh2 = (CDMesh*)TLT_LoadFromRepository(TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_mesh2Name, &size, &cached);
+    if (TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->headMesh.value) {
+        m_entries[index].m_value30 = TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->morphTarget.value;
+        m_entries[index].m_mesh2 = (CDMesh*)TLT_LoadFromRepository(TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->headMesh.value, &size, &cached);
         CDMesh* mesh2 = m_entries[index].m_mesh2;
         if (mesh2->m_major != 6 || mesh2->m_version != 1 || mesh2->m_revision != 3) {
-            printf("WARNING! \"%s\" has an incompatible format for this executable. File ignored.\n", TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_mesh2Name);
+            printf("WARNING! \"%s\" has an incompatible format for this executable. File ignored.\n", TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->headMesh.value);
             m_entries[index].m_value30 = -1;
             m_entries[index].m_mesh2 = 0;
         }
         if (!cached && m_entries[index].m_mesh2) {
             m_entries[index].m_mesh2->Init(false);
-            m_entries[index].m_mesh2->BindTextures(m_texturePack, TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_texture2Name);
+            m_entries[index].m_mesh2->BindTextures(m_texturePack, TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->headTexture.value);
             m_entries[index].m_mesh2->BindSkeleton(m_entries[index].m_skeleton);
         }
     } else {
         m_entries[index].m_value30 = -1;
         m_entries[index].m_mesh2 = 0;
     }
-    if (TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_staticMeshName) {
+    if (TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->helmetMesh.value) {
         bool found = false;
         if (g_cheats.m_randomStaticMeshes && g_staticObjCount > 0) {
             int n = 1;
@@ -596,7 +535,7 @@ void CAnimObjectFactory::InitAnimObjectFromLevelContentsStruct(LevelFileContents
             LevelFileContentsStruct_* resource;
             for (resource = TLT_FindNextResourceByType((TLTResourceID)10, 0); resource;
                  resource = TLT_FindNextResourceByType((TLTResourceID)10, resource)) {
-                const char* name = TLT_RESOURCE_DATA(LevelObjectInfo, resource)->m_skeletonName;
+                const char* name = TLT_RESOURCE_DATA(TLTStaticObjectResource, resource)->mesh.value;
                 if (name) {
                     if (!stricmp(&name[strlen(name) - 3], "msh")) {
                     if (n >= pick)
@@ -606,21 +545,21 @@ void CAnimObjectFactory::InitAnimObjectFromLevelContentsStruct(LevelFileContents
                 }
             }
             if (resource) {
-                StaticMesh* data = (StaticMesh*)TLT_LoadFromRepository(TLT_RESOURCE_DATA(LevelObjectInfo, resource)->m_skeletonName, &size, &cached);
+                StaticMesh* data = (StaticMesh*)TLT_LoadFromRepository(TLT_RESOURCE_DATA(TLTStaticObjectResource, resource)->mesh.value, &size, &cached);
                 m_entries[index].m_staticMesh = new CStaticMesh(data, !cached);
                 found = true;
             }
         }
         if (!found) {
-            StaticMesh* data = (StaticMesh*)TLT_LoadFromRepository(TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_staticMeshName, &size, &cached);
+            StaticMesh* data = (StaticMesh*)TLT_LoadFromRepository(TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->helmetMesh.value, &size, &cached);
             m_entries[index].m_staticMesh = new CStaticMesh(data, !cached);
         }
     } else {
         m_entries[index].m_staticMesh = 0;
     }
-    m_entries[index].m_helmetOffset[0] = TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_value44;
-    m_entries[index].m_helmetOffset[1] = TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_value4c;
-    m_entries[index].m_helmetOffset[2] = TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_value54;
+    m_entries[index].m_helmetOffset[0] = TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->helmetOffset[0].value;
+    m_entries[index].m_helmetOffset[1] = TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->helmetOffset[1].value;
+    m_entries[index].m_helmetOffset[2] = TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->helmetOffset[2].value;
     if (m_entries[index].m_mesh) {
         for (unsigned int i = 0; i < m_entries[index].m_mesh->m_partCount; i++) {
             CDMesh* mesh = m_entries[index].m_mesh;
@@ -631,25 +570,25 @@ void CAnimObjectFactory::InitAnimObjectFromLevelContentsStruct(LevelFileContents
             }
         }
     }
-    if (TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_collisionHard) {
+    if (TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->collisionHard.value) {
         const char* collision;
         switch (g_Shell.Get_currentDifficulty()) {
         case 1:
-            collision = TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_collisionMedium;
+            collision = TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->collisionMedium.value;
             break;
         case 2:
-            collision = TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_collisionEasy;
+            collision = TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->collisionEasy.value;
             break;
         case 3:
-            collision = TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_collisionHard;
+            collision = TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->collisionHard.value;
             break;
         default:
             DebugMsg("Unknown difficulty level.  Assuming Level Hard\n");
-            collision = TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_collisionHard;
+            collision = TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->collisionHard.value;
             break;
         }
         if (!collision)
-            collision = TLT_RESOURCE_DATA(LevelObjectInfo, contents)->m_collisionHard;
+            collision = TLT_RESOURCE_DATA(TLTAnimObjectResource, contents)->collisionHard.value;
         CObjLocationCollisionData* data = (CObjLocationCollisionData*)TLT_LoadFromRepository(collision, &size, &cached);
         m_entries[index].m_collisionData = data;
         if (!cached) {
@@ -737,7 +676,7 @@ void CAnimObjectFactory::Init(unsigned long maxObjects, char*) {
     for (entry = TLT_FindNextResourceByType((TLTResourceID)19, 0); entry; entry = TLT_FindNextResourceByType((TLTResourceID)19, entry))
         count++;
     for (mesh = TLT_FindNextResourceByType((TLTResourceID)10, 0); mesh; mesh = TLT_FindNextResourceByType((TLTResourceID)10, mesh)) {
-        name = TLT_RESOURCE_DATA(LevelObjectInfo, mesh)->m_skeletonName;
+        name = TLT_RESOURCE_DATA(TLTStaticObjectResource, mesh)->mesh.value;
         if (name && !stricmp(&name[strlen(name) - 3], "msh"))
             g_staticObjCount++;
     }

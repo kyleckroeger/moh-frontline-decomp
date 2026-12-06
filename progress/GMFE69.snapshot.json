@@ -403,7 +403,7 @@
     "src/game/AIStatus.cpp": "00baf6421a992e8c03ec7b213d9c92cf231b9df951770b3b9c273110957f715e",
     "src/game/AITankDoodad.cpp": "d7b5e31c12c002f80733706475b18cb2891ff240490952a4b64113554dc6d421",
     "src/game/AITankObject.cpp": "f9ea509a81906ab7c377f59668f289ae08a566b7ac3d8bc23db11e74f1a70000",
-    "src/game/AnimObjFactory.cpp": "ee38f682f3c7d062b92e00b95d77e9faa4edc5b8534ef547c7069b9ff001d642",
+    "src/game/AnimObjFactory.cpp": "59071d45e154f0151e9b0811fd94d62253c8a0c23860c605df2327f387d48858",
     "src/game/ConfigGC.cpp": "12be27c8722e682d7edfb379e583d01730501f3e8bbcb8d023d6a30cfb337c0a",
     "src/game/CoverPoint.cpp": "6543df862a43d1cff97aa960f9575641c6df1378c548eb06b7ffd5f33a201706",
     "src/game/CoverPoint_collision.cpp": "d651d774767fea93ac2b5b30330be237f0703cabce0b3e8d7ab3d9e4b995b1c5",
@@ -821,7 +821,7 @@
     "src/game/player_lightvolume.cpp": "a789e309c7d21e5a5f2903afae4330d148c1a05b7e85dd8c3c02526a551dbfae",
     "src/game/player_mmg.cpp": "e7c8a988a1c275588d440421afaf5c79fc6c6b5e9981ac460087ca2e1a09492a",
     "src/game/player_move.cpp": "69b7bb8c33867c0b6f36368f888a60da9c419e2bf8e3e44668edcfea5cae9668",
-    "src/game/player_respawn.cpp": "8bd239a030b3a3421ec86469d0d191e619883fe36d10e25b3c80d4ac19bd6bc1",
+    "src/game/player_respawn.cpp": "fcda9e7b20a29b7032b04a03988e6785f67ecb6b491d6ce3d80146bcba6fa186",
     "src/game/player_rows.cpp": "f9c275f6fd68b3ab9f56e40b73201c868e256c92832f877f707227c91f82c13e",
     "src/game/player_setweaponenable.cpp": "55c7891b55c48964cc53d31c147c7e439a4c3e7d7040568f1714495ee9445528",
     "src/game/player_sqrtf.cpp": "5244f4cca0d1bb5192bf073eefed7032fa74e4bfea45bcc7fe546afa0e6a368d",
@@ -914,7 +914,7 @@
     "src/game/static_obj_setpos.cpp": "db612981905f8b3253ef2dc761e17754c112d06e26abe5fea162227b3884ff02",
     "src/game/static_obj_type.cpp": "cd64020b0a02b082c8dd8f26e0841a9398203a813d6aeb5571bd8b10d04de371",
     "src/game/staticmesh.cpp": "77cd2b1f082e1d47c76e077344d725ede33598d6f0b0c5c5f0aa3809c1258e6f",
-    "src/game/staticobjfactory.cpp": "a4021679fc750f32d407b1fd2f5e009312b9f295cff495251cd2f499080583ea",
+    "src/game/staticobjfactory.cpp": "b86c9f2d713bda52b4c0c506450df3d5f2c1b539b1d7ea3247edc38aa3d0c7f9",
     "src/game/staticobjfactory_helmet.cpp": "96c70e30cfbecf7d2c308d05bb908c3b7232f75d74f00beddec2df68e124217f",
     "src/game/staticobjfactory_patchmvd.cpp": "d3fbf0a9f3f0b848d5fe73ce884e3022c422e78d2719c83ecb76fcf45ab25847",
     "src/game/surfacetype.cpp": "3f0ce015343dd42f2be733aff2a4c6e62790c8bb5111d2ec7818757dee4ad528",
@@ -923,7 +923,7 @@
     "src/game/system.cpp": "a6b1bce950e974ebaf7e6c7afc31ecab8f41566550163428c632534bc8f78b83",
     "src/game/texpack.cpp": "3759cc52e9800f2d80cad8c265d439a190a3c1a5c78db59594deae9b6ef81c71",
     "src/game/texture_load.cpp": "f1c4b994fa5d5746f65faee2dacb46fd736786c0e15b2f64e5ccdb9ab6ff2746",
-    "src/game/thrown_obj.cpp": "44601dea7b2adfc8ba4fbdd4e719ff54674fe96d169e70297ed2e9d87e3577c4",
+    "src/game/thrown_obj.cpp": "d3d7c5445e39bde92cea57f68c859f61eb55a9394456b7f1c01940f24016b2d2",
     "src/game/thrownbullet.cpp": "93ded4e144c347f41155a7f7372b195fd1be25a63d1695646c54f7f5c7ac213b",
     "src/game/toilet.cpp": "2b2a5b21a68cbf4ad8d7804ce0c3ec431a71d59904d0e810ec8fee3e554836cc",
     "src/game/toilet_hashmap.cpp": "72018d6bdef6dc6c9c8678545711107cd8c2ed9a1357d5a4237e62b90f42a4a0",
@@ -1336,7 +1336,7 @@
     "include/game/IMovingSceneNode.h": "24397129e5a00578381b70aca371a95dd81cc21d0aba06746fc106ac0c41d604",
     "include/game/ISceneNode.h": "8968142c772d5e6f855058b2909dfeb8703aa3d31965acd87952563a7e273ac2",
     "include/game/IVolume.h": "85d64b575a09cfd8945fb019f01b0f150cdc44a72787aad5fcfa1ac81bdba16c",
-    "include/game/LevelFileContents.h": "fc15630c902924c83f2d6c26be50a3f1c7be5d851dbefdc18d9cce9033c6f6fa",
+    "include/game/LevelFileContents.h": "08406367e5f2c2de0db43b42e277821b8d17c5e9856006da67a5af86383423f8",
     "include/game/MotionData.h": "9509bb07670b4141625efc02e6ebe2ad446be196f88d656793ffe94a44f2397e",
     "include/game/ObjLocationCollision.h": "47fb062885b196b08047154c1654d8e7d6c6618ea511f81f4a2159b11a02e79f",
     "include/game/PropBSP.h": "389f4197f7abe3d73e92ff3c273fec31e4dc39f03d939fc25f74ffb81ebc7b49",
@@ -2428,7 +2428,7 @@
     "config/GMFE69/static_obj_setpos.json": "da859465677c42b0edf114e43faec81aa074418367e3873bcc7e3d074bb6d13a",
     "config/GMFE69/static_obj_type.json": "7a6c66d6649af264be494439e866f20d8e3d47e8faceb28f264ae6472237d262",
     "config/GMFE69/staticmesh.json": "44f65f0d916f05fd71d4ea0bdcffec939398dd748de60445e8051512c1862ae7",
-    "config/GMFE69/staticobjfactory.json": "8c99be64cd10512cb4040555db132acde056e6432e52097c45a12bb6894584a3",
+    "config/GMFE69/staticobjfactory.json": "29458e501679919dbfa1f029cea2b1148899a635ee84c4228707102aec3559a7",
     "config/GMFE69/staticobjfactory_helmet.json": "dce819e16cb648b91246e20d62931d1df2ac1eaf72989befd8553540b0c79cff",
     "config/GMFE69/staticobjfactory_patchmvd.json": "12073d3ddf61e82637abfe72015695a36add93b82ddf48e9960f4f22295d63e8",
     "config/GMFE69/stimemul.json": "8daf6f44288a9589aaf8719ff8e636e2f4d7d00296603d9d8ce6bcbc2ff41088",
@@ -20886,7 +20886,7 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "4c2321a55f4b615758e8f362cecc35c8ecb4de724204c2d05fdb8dbf071fa1aa",
+      "object_sha256": "0fb4b63b72cda932f8dbba1e3ec1db751f2dec0f7267b5c1e5db4be3fcba0780",
       "extab_patches": [
         {
           "unit": "AnimObjFactory",
@@ -20897,7 +20897,7 @@
           "original": "2500"
         }
       ],
-      "linked_sha256": "d5769316be8c784fb9f524337a47b23e09149af69ce447679139766727f05acd"
+      "linked_sha256": "7a9ccad34a1c39b59fd24ce48725c923f42590b14079f03b3870993cb9dad1d2"
     },
     {
       "id": "anim_callback",
@@ -42391,7 +42391,7 @@
       "discarded_functions": [
         "__dt__12MESHSLOTVIEWFv"
       ],
-      "object_sha256": "7203f2258e99fbf2e493ee086dbdfc918ea023230b2fc3d211a6f04e07cba623",
+      "object_sha256": "adc4c72640c7020adfc25033f17ddc5db97d4ad0a50f4d914e4a4b05a12c9672",
       "extab_patches": [
         {
           "unit": "staticobjfactory",
@@ -42450,7 +42450,7 @@
           "original": "2500"
         }
       ],
-      "linked_sha256": "19eb46ecba02b33ec80c6b9c746ac3f721453ffe0e691a91b190145fc891c48f"
+      "linked_sha256": "b324e7357a77d8cd46b745b6e6db031ef820ac7cc4efbe63ef9104998f89c72f"
     },
     {
       "id": "smixer_slice",

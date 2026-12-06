@@ -73,13 +73,16 @@ struct TLTSettingsResource {
     TLTStringPair easyFile;                    // +0x20 parameter files (bulletfactory,
     TLTStringPair normalFile;                  // +0x28  weaponfactory)
     TLTStringPair hardFile;                    // +0x30
-    TLTPair pairs38[37];
+    TLTPair pairs38[22];
+    TLTStringPair crossHair;                   // +0xe8 the mounted gun's cross hair (player_respawn)
+    TLTPair pairsf0[14];
     TLTStringPair font;                        // +0x160 (Pause, pumhandler)
     TLTPair pairs168[13];
     TLTPair maxRecycledThrown;                 // +0x1d0 (staticobjfactory)
-    TLTPair pairs1d8[3];
+    TLTFloatPair playerValues[3];              // +0x1d8 (player_respawn: the player's +0x6d0 vector)
     TLTFloatPair dumpCollisionRadius;          // +0x1f0 (objcreate)
-    TLTPair pairs1f8[2];
+    TLTFloatPair explosionVelocityScale;       // +0x1f8 on the player (player_respawn)
+    TLTFloatPair explosionHeightScale;
     TLTStringPair multiplayerFile;             // +0x208
 };
 
@@ -109,9 +112,9 @@ struct TLTLevelResource {
     TLTLightPairs lights[3];                   // +0x108
     TLTPair pairs1b0[2];
     TLTPair maxActiveSoldiers;                 // +0x1c0 (objcreate)
-    TLTPair pair1c8;
+    TLTPair startCrouched;                     // +0x1c8 (player_respawn)
     TLTPair compassFlipped;                    // +0x1d0 (UserInterface_init)
-    TLTPair pair1d8;
+    TLTFloatPair weaponSpeedScale;             // +0x1d8 the player's weapon, if > 0 (player_respawn)
     TLTPair staticPool;                        // +0x1e0 object pool sizes (staticobjfactory)
     TLTPair attachPool;
     TLTPair hierPool;
@@ -122,6 +125,96 @@ struct TLTLevelResource {
     TLTPair pair258;                           // (mainloop)
 };
 
+
+// A name the readers pass as `char*` (CTexturePack::FindTexture, CDMesh::BindTextures).
+struct TLTNamePair {
+    int type;
+    GAME_PTR32(char) value;                    // relocated by the loader
+};
+
+// Type 9: an animated object's definition (soldiers and the player's models; AnimObjFactory
+// InitAnimObjectFromLevelContentsStruct and AllocateObject, staticobjfactory's AI templates).
+struct TLTAnimObjectResource {
+    TLTStringPair skeleton;                    // +0x00
+    TLTStringPair mesh;                        // +0x08
+    TLTNamePair texture;                       // +0x10
+    TLTStringPair headMesh;                    // +0x18
+    TLTNamePair headTexture;                   // +0x20
+    TLTPair morphTarget;                       // +0x28 the soldier's head morph target
+    TLTPair headNodeState;                     // +0x30 SetNodeState(1, ...)
+    TLTStringPair helmetMesh;                  // +0x38 static mesh attached to "head"
+    TLTFloatPair helmetOffset[3];              // +0x40
+    TLTStringPair collisionHard;               // +0x58 location collision files per difficulty
+    TLTStringPair collisionMedium;
+    TLTStringPair collisionEasy;
+    TLTPair id;                                // +0x70 the definitions are sorted by it
+    TLTPair helmet;                            // +0x78 non-zero: the three helmet values apply
+    TLTPair helmetValue;                       // +0x80 the soldier's +0x43a4
+    TLTPair helmetDamagePercent;               // +0x88 /100: the soldier's helmet damage scale
+    TLTPair helmetChance;                      // +0x90
+    TLTPair pair98;                            // +0x98 zero: the soldier's +0x4430 flag is set
+};
+
+// Type 10: a static object's definition (staticobjfactory); thrown objects' physics (thrown_obj).
+struct TLTStaticObjectResource {
+    TLTStringPair mesh;                        // +0x00 (AnimObjFactory counts the ".msh" ones)
+    TLTPair id;                                // +0x08 (TLT_FindNextResourceByTypeAndVal key 1)
+    TLTPair flags;                             // +0x10 the template's flags (2: animated mesh)
+    TLTPair noLighting;                        // +0x18
+    TLTPair noFog;                             // +0x20
+    TLTStringPair motion;                      // +0x28 motion data (.mvd)
+    TLTFloatPair friction;                     // +0x30 (thrown_obj)
+    TLTFloatPair restitution;
+    TLTFloatPair minRollSpeed;
+    TLTPair recycled;                          // +0x48 (staticobjfactory, thrown_obj)
+    TLTPair pair50;
+    TLTPair lifetime;                          // +0x58 (thrown_obj)
+    TLTFloatPair impulseScale;                 // +0x60
+};
+
+// Type 19: a player weapon's definition (AnimObjFactory, staticobjfactory, player_respawn).
+// Member names follow the CPlayerWeaponObject members AllocateObject copies them to.
+struct TLTPlayerWeaponResource {
+    TLTStringPair skeleton;                    // +0x00
+    TLTStringPair mesh;                        // +0x08
+    TLTStringPair staticMesh;                  // +0x10 (staticobjfactory)
+    TLTStringPair scopeSprite;                 // +0x18
+    TLTStringPair scopeSprite2;                // +0x20
+    TLTStringPair crosshair;                   // +0x28
+    TLTStringPair name;                        // +0x30
+    TLTPair id;                                // +0x38 (the crc player_respawn looks up)
+    TLTPair flashEffect;                       // +0x40
+    TLTFloatPair offset[3];                    // +0x48
+    TLTFloatPair rotation[3];                  // +0x60
+    TLTFloatPair scale[3];                     // +0x78 (zero: 1)
+    TLTPair value31a4;                         // +0x90
+    TLTFloatPair zoom;                         // +0x98 (not > 0: 1)
+    TLTPair zoomType;                          // +0xa0
+    TLTFloatPair flashScale;                   // +0xa8
+    TLTFloatPair value3190;                    // +0xb0
+    TLTFloatPair value318c;                    // +0xb8
+    TLTFloatPair recoilRecovery;               // +0xc0 (zero: 1)
+    TLTFloatPair zoomFov;                      // +0xc8
+    TLTFloatPair zoomTurnScale;                // +0xd0
+};
+
+// One variant of a type-21 record: three pairs.
+struct TLTObjectVariant {
+    TLTStringPair mesh;
+    TLTPair flags;
+    TLTStringPair motion;
+};
+
+// Type 21: a static object with variants (staticobjfactory; tanks among them). The readers index
+// the variants' pairs from the record's start (pair 5 + 3 * i), as one TLTPair array.
+struct TLTVariantObjectResource {
+    TLTPair count;                             // +0x00 variants
+    TLTPair id;                                // +0x08
+    TLTPair hasAI;                             // +0x10 variant 0 is an AI (tank) object
+    TLTPair noLighting;                        // +0x18
+    TLTPair noFog;                             // +0x20
+    TLTObjectVariant variants[1];              // +0x28, count of them
+};
 
 LevelFileContentsStruct_* TLT_FindNextResourceByType(TLTResourceID, LevelFileContentsStruct_*);
 LevelFileContentsStruct_* TLT_FindNextResourceByTypeAndVal(TLTResourceID, int, int, LevelFileContentsStruct_*);

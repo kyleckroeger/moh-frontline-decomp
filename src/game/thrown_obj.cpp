@@ -443,23 +443,6 @@ class CThrownObject;
 #include "game/CBullet.h"
 
 
-/* the thrown-object definition's properties (friction, restitution, roll speed, the record's
-   lifetime and flag, the impulse scale) */
-struct ThrownPropertiesView {
-    unsigned char unknown00[52];
-    float friction;
-    unsigned char unknown38[4];
-    float restitution;
-    unsigned char unknown40[4];
-    float minRollSpeed;
-    unsigned char unknown48[4];
-    int m_value4c;
-    unsigned char unknown50[12];
-    int m_value5c;
-    unsigned char unknown60[4];
-    float impulseScale;
-};
-
 
 /* the draw context's current-matrix pointer at +192 */
 struct DRAWCONTEXTVIEW {
@@ -607,8 +590,8 @@ CThrownObject::~CThrownObject() {
 
 void CThrownObject::Init() {
     CStaticObject::Init();
-    m_lifetime = TLT_RESOURCE_DATA(ThrownPropertiesView, m_definition)->m_value5c;
-    flag3 = TLT_RESOURCE_DATA(ThrownPropertiesView, m_definition)->m_value4c != 0;
+    m_lifetime = TLT_RESOURCE_DATA(TLTStaticObjectResource, m_definition)->lifetime.value;
+    flag3 = TLT_RESOURCE_DATA(TLTStaticObjectResource, m_definition)->recycled.value != 0;
     m_lastVelocity.v.z = 0.0f;
     m_lastVelocity.v.y = 0.0f;
     m_lastVelocity.v.x = 0.0f;
@@ -742,19 +725,19 @@ void CThrownObject::ConstrainVelocity() {
         ty = m_velocity.v.y - normalPart.v.y;
         tz = m_velocity.v.z - normalPart.v.z;
         if (!m_impactSound || flag1)
-            normalPart *= TLT_RESOURCE_DATA(ThrownPropertiesView, m_definition)->restitution;
+            normalPart *= TLT_RESOURCE_DATA(TLTStaticObjectResource, m_definition)->restitution.value;
         if (normalPart.LengthSq() < 0.0001f) {
             normalPart.v.z = 0.0f;
             normalPart.v.y = 0.0f;
             normalPart.v.x = 0.0f;
         }
         if (flag1) {
-            float f = 1.0f - TLT_RESOURCE_DATA(ThrownPropertiesView, m_definition)->friction;
+            float f = 1.0f - TLT_RESOURCE_DATA(TLTStaticObjectResource, m_definition)->friction.value;
             tx *= f;
             ty *= f;
             tz *= f;
         } else if (!m_impactSound) {
-            float f = 1.0f - TLT_RESOURCE_DATA(ThrownPropertiesView, m_definition)->friction;
+            float f = 1.0f - TLT_RESOURCE_DATA(TLTStaticObjectResource, m_definition)->friction.value;
             f *= f;
             f *= f;
             f *= f;
@@ -783,7 +766,7 @@ void CThrownObject::ConstrainVelocity() {
 
 void CThrownObject::Draw(CDrawContext& context) {
     CMatrix rotation;
-    float minSpeed = TLT_RESOURCE_DATA(ThrownPropertiesView, m_definition)->minRollSpeed;
+    float minSpeed = TLT_RESOURCE_DATA(TLTStaticObjectResource, m_definition)->minRollSpeed.value;
     if (sqrtf(m_velocity.LengthSq()) > minSpeed) {
         CVector3 up;
         CVector3 axis;
@@ -884,7 +867,7 @@ void CThrownObject::HandleBulletCollision(CBullet* bullet, const CCollision& col
         CVector3 impulse;
         SClsnContact* hit;
         bullet->GetVelocity(impulse);
-        impulse *= TLT_RESOURCE_DATA(ThrownPropertiesView, m_definition)->impulseScale;
+        impulse *= TLT_RESOURCE_DATA(TLTStaticObjectResource, m_definition)->impulseScale.value;
         m_velocity += impulse;
         SetVelocity(m_velocity);
         hit = collision.m_contacts;
