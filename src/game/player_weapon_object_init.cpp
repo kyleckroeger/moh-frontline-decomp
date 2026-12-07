@@ -31,12 +31,9 @@
 // +12754 and +12756 (-1) and the 80 matrices from +3904, creates the weapon
 // of the given type for the player, marks +9298, adds the object to the
 // scene and clears +12532, the vector at +12584 and +12720. The classes and
-// functions are named by the symbols; ISceneNode is declared with its
-// virtual functions in the order of __vt__10ISceneNode, so the object's
-// members start after its table pointer, and the members are inferred from
-// offsets (the matrices as in anim_obj_ctor.cpp). The camera, player, weapon
-// and attach-point views are inferred (members at their offsets). Vectors are
-// copied as double pairs. The rest of the file is in other units.
+// functions are named by the symbols; the class is CPlayerWeaponObject.h's,
+// and the attach points are the skeleton's named bones (CharSkel.h), searched
+// by an inferred inline helper. The rest of the file is in other units.
 #include "game/CWeapon.h"
 
 
@@ -67,28 +64,20 @@ class CLight;
 
 extern "C" int stricmp(const char*, const char*);
 
-struct AttachPointView {
-    char name[16];
-    int bone;
-    CMatrix* matrix;
-};
+#include "game/CharSkel.h"
 
-struct AttachMeshView {
-    CMatrix* Find(const char* name, unsigned long& index) {
-        unsigned long i;
-        for (i = 0; i < count; i++) {
-            if (stricmp(points[i].name, name) == 0)
-                break;
-        }
-        if (i == count)
-            i = 0;
-        index = i;
-        return points[i].matrix;
+// inferred inline helper (the attach point named `name` among the skeleton's bones, else the first)
+static inline CMatrix* FindAttachPoint(CharSkel_t* skeleton, const char* name, unsigned long& index) {
+    unsigned long i;
+    for (i = 0; i < skeleton->bonecount; i++) {
+        if (stricmp(skeleton->bones[i].name, name) == 0)
+            break;
     }
-    unsigned char unknown00[16];
-    unsigned long count;
-    AttachPointView* points;
-};
+    if (i == skeleton->bonecount)
+        i = 0;
+    index = i;
+    return skeleton->bones[i].matrix;
+}
 
 extern int g_pStaticObjectMuzzleFlashPlayer;
 
@@ -110,71 +99,8 @@ float MathFunRandomReal(float, float);
 extern bool g_bInMultiplayerMode;
 extern CScene g_scene;
 
-class CPlayerWeaponObject : public ISceneNode {
-public:
-    virtual void vf0dc();
-    virtual void vf0e0();
-    virtual void vf0e4();
-    virtual void vf0e8();
-    virtual void vf0ec();
-    virtual void vf0f0();
-    virtual void vf0f4();
-    virtual void vf0f8();
-    virtual void vf0fc();
-    virtual void vf100();
-    virtual void vf104();
-    virtual void vf108();
-    virtual void vf10c();
-    virtual void vf110();
-    virtual void vf114();
-    virtual void vf118();
-    virtual void vf11c();
-    virtual void vf120();
-    virtual void vf124();
-    virtual void UpdateAnimation(float);
-    virtual void BeginUpdate(float);
-    void UpdateWeaponTransforms();
-    void Shutdown();
-    void Init(EWeaponTypes, int, CPlayerObject*);
+#include "game/CPlayerWeaponObject.h"
 
-    unsigned char unknown0024[3264];
-    AttachMeshView* m_mesh;
-    unsigned char unknown0ce8[600];
-    CMatrix m_matrices[80];
-    CMatrix m_matrix2340;
-    unsigned char unknown2380[210];
-    bool m_flag2452;
-    unsigned char unknown2453[3213];
-    CPlayerObject* m_player;
-    CWeapon* m_weapon;
-    unsigned char unknown30e8[12];
-    unsigned int m_unknown30f4;
-    CVector3 m_offset;
-    float m_rotation[3];
-    unsigned char unknown3114[4];
-    float m_scale[3];
-    unsigned char unknown3124[4];
-    CVector3 m_vector3128;
-    unsigned char unknown3138[8];
-    CMatrix m_fireMatrix;
-    unsigned char unknown3180[24];
-    float m_flashScale;
-    float m_flashAngle;
-    long m_flashEffect;
-    unsigned char unknown31a4[4];
-    unsigned long m_firePoint;
-    unsigned char unknown31ac[4];
-    int m_unknown31b0;
-    unsigned char unknown31b4[30];
-    unsigned char m_flag0 : 1;
-    unsigned char m_flag1 : 1;
-    unsigned char m_flag2 : 1;
-    unsigned char m_flag3 : 1;
-    unsigned char m_flags : 4;
-    unsigned char unknown31d3;
-    int m_unknown31d4;
-    int m_unknown31d8;
-};
 
 void CPlayerWeaponObject::BeginUpdate(float dt) {
     if (m_weapon && !g_bInMultiplayerMode) {
@@ -184,7 +110,7 @@ void CPlayerWeaponObject::BeginUpdate(float dt) {
             m_unknown31d4 = reserve;
         }
     }
-    if (m_flag1) {
+    if (m_drawEnabled) {
         UpdateAnimation(dt);
         if (!m_player->m_weaponHidden) {
             UpdateWeaponTransforms();
@@ -195,16 +121,16 @@ void CPlayerWeaponObject::BeginUpdate(float dt) {
                 float scale = m_flashScale;
                 if (m_unknown30f4) {
                     CMatrix world;
-                    AttachMeshView* mesh = m_mesh;
+                    CharSkel_t* mesh = GetSkeleton();
                     CMatrix scaling;
                     scaling.BuildScale(scale);
                     CMatrix rotation(m_fireMatrix);
                     rotation.RotateY(m_flashAngle);
                     rotation.Multiply(scaling, rotation);
-                    world.Multiply(rotation, m_matrices[mesh->points[m_firePoint].bone]);
-                    scaling.BuildScale(*(const CVector3*)m_scale);
+                    world.Multiply(rotation, m_matrices[mesh->bones[m_attachNode].boneIndex]);
+                    scaling.BuildScale(m_scale);
                     world.Multiply(world, scaling);
-                    world.Multiply(world, m_matrix2340);
+                    world.Multiply(world, m_tm);
                     unsigned long effect = 0x67d7fa88;
                     if (m_flashEffect)
                         effect = m_flashEffect;
@@ -221,10 +147,10 @@ void CPlayerWeaponObject::BeginUpdate(float dt) {
 
 void CPlayerWeaponObject::UpdateWeaponTransforms() {
     // through ISceneNode* (decision (n)), as the camera calls below
-    ((ISceneNode*)m_player)->GetTMLocalToWorld(m_matrix2340);
+    ((ISceneNode*)m_player)->GetTMLocalToWorld(m_tm);
     CMatrix head;
     head = m_player->m_cameraTM;
-    m_matrix2340.Multiply(head, m_matrix2340);
+    m_tm.Multiply(head, m_tm);
     CMatrix local;
     CVector3 offset = m_offset;
     offset.d.v[1] += 1.0f;
@@ -232,7 +158,7 @@ void CPlayerWeaponObject::UpdateWeaponTransforms() {
     local.RotateX(m_rotation[0] + m_player->m_peek);
     local.RotateY(m_rotation[1]);
     local.RotateZ(m_rotation[2] + m_player->m_duck);
-    m_matrix2340.Multiply(local, m_matrix2340);
+    m_tm.Multiply(local, m_tm);
     m_flag0 = m_player->m_aiming;
     CCamera* camera = &m_player->m_camera;
     CVector3 forward;
@@ -269,17 +195,17 @@ void CPlayerWeaponObject::UpdateWeaponTransforms() {
         m_unknown30f4 = 0;
         goto done;
     }
-    m_fireMatrix = *m_mesh->Find("Fire", m_firePoint);
+    m_fireMatrix = *FindAttachPoint(m_skinned.m_skeleton, "Fire", m_attachNode);
 done:
     if (m_flag3) {
-        int bone = m_mesh->points[m_firePoint].bone;
+        int bone = GetSkeleton()->bones[m_attachNode].boneIndex;
         CMatrix matrix;
-        matrix.BuildScale(CVector3(m_scale[0], m_scale[1], m_scale[2]));
+        matrix.BuildScale(CVector3(m_scale.d.v[0], m_scale.d.v[1], m_scale.d.v[2]));
         matrix.Multiply(matrix, m_fireMatrix);
         matrix.Multiply(matrix, m_matrices[bone]);
-        matrix.Multiply(matrix, m_matrix2340);
+        matrix.Multiply(matrix, m_tm);
         matrix.Multiply(matrix, camera->m_worldToCamera);
-        m_vector3128 = matrix.GetPos();
+        m_flashPosition = matrix.GetPos();
     }
 }
 
@@ -290,20 +216,20 @@ void CPlayerWeaponObject::Shutdown() {
 }
 
 void CPlayerWeaponObject::Init(EWeaponTypes type, int index, CPlayerObject* player) {
-    m_unknown31d8 = 0;
+    m_sleeveTexture = 0;
     m_player = player;
-    m_matrix2340.Ident();
+    m_tm.Ident();
     m_flag0 = 0;
-    m_flag1 = 0;
-    m_flag2 = 0;
+    m_drawEnabled = 0;
+    m_selectable = 0;
     m_flag3 = 0;
     m_unknown31d4 = -1;
     for (int i = 0; i < 80; i++)
         m_matrices[i].Ident();
     m_weapon = g_WeaponFactory.CreateWeapon(type, player, index);
-    m_flag2452 = true;
+    m_singleAnimEndsEvent = true;
     g_scene.Add(*this);
     m_unknown30f4 = 0;
-    m_vector3128 = CVector3(0.0f, 0.0f, 0.0f);
-    m_unknown31b0 = 0;
+    m_flashPosition = CVector3(0.0f, 0.0f, 0.0f);
+    m_state = 0;
 }

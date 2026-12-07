@@ -4193,3 +4193,11 @@ AIFilter_runaway. No CPathNode own views are left in src/ (the CPathNodeList cto
   f29-f31 until the inlined copy, the shared CVector3 (union storage) is stored at once (-24 B each).
 - alarm stays: it calls CAIFilterRealPosition's constructor out of line (AITankObject's weak copy), which the header's
   inline constructor can't give, and passes the object as a CVector3&.
+
+### player_weapon_object_init onto CPlayerWeaponObject.h (hA18, 2026-12-07)
+Its AttachMeshView at +0xce4 is CAnimated::m_skeleton (CharSkel_t: bonecount +16, bones +20, CharBone_t name/boneIndex/
+matrix), so the view's inline Find becomes a file-local inferred inline `FindAttachPoint(CharSkel_t*, name, unsigned
+long& index)` called on `m_skinned.m_skeleton` (GetSkeleton() there swaps two registers); m_scale is the header's
+CVector3; m_flag2452 is m_singleAnimEndsEvent; m_firePoint is m_attachNode. Header: m_unknown30f4 becomes `unsigned
+int` (BeginUpdate's cmplwi) and m_attachNode `unsigned long` (the search's index type); header_change over the 16 other
+includers VERIFIED, the unit VERIFIED (labels renumbered by fixweak).

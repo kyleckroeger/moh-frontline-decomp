@@ -791,7 +791,7 @@
     "src/game/player_weapon_drawenabled.cpp": "527bd86ae485c12afbec35472aef5b2e2d47426fcb2434bea4291472eb8f17f3",
     "src/game/player_weapon_object.cpp": "f31dfe91fa13e24fd2de2cfdc40be7ebda0cd1bed23a2d6817afdb8c7823c848",
     "src/game/player_weapon_object_head.cpp": "f18255a11c3d81b9ab4de6ffddb7ec4b0f75db09461112b0be00f9ee70e11607",
-    "src/game/player_weapon_object_init.cpp": "0f2a5f1178efbcd6ac38e5bce3a3399b88a92ee9311229621958616f8903c3a6",
+    "src/game/player_weapon_object_init.cpp": "1e9ff42d00f4a957b86c8eb400969ff884410271e9c39c6a082195193e9c720e",
     "src/game/player_weapon_object_update.cpp": "1407f48a20958c7332c9bd3f1ee67da57d7d54f51f1a043bf3cf8921c951fd2d",
     "src/game/player_weapon_selectable.cpp": "0b29a10a879348173a5ecb51fcbb1ed5b94cde4643561bb24903400ee948079a",
     "src/game/popup.cpp": "f1b280be3bf778d758bc40c53718d2e302f379428423122f5ed7d5fb3b4d5520",
@@ -1321,7 +1321,7 @@
     "include/game/CPathNode.h": "40dde19c462c934b3cff7c82e95cda9e28734a25681929cd26985dfcd18536cc",
     "include/game/CPlane.h": "b70a530ce030c7d76deb1b2966e530b2a19ca7cb9a8ca341318f4b12628b7082",
     "include/game/CPlayerObject.h": "27a0b02c7f9bebb2b79c21d9258ce00c01e158db6478be19e049cf499aabb7c7",
-    "include/game/CPlayerWeaponObject.h": "1fd92f08aa193cfc62243a9b45d67e82f4e8a10f0884651ecfeff0008d422418",
+    "include/game/CPlayerWeaponObject.h": "cbc45164b0f2a55b0e9f10d1724e6935de12f835ba236e99790dbd314ad6d6a0",
     "include/game/CProjectileBullet.h": "cacfba124da7485316ab7f0846046f439fd5f4352f0897bf34ac092e75e7319a",
     "include/game/CPublisher.h": "b05ad639c677cb72496d8bfaf6a5f68071faddd4a078bef0e1e583685acf0ed3",
     "include/game/CQuaternion.h": "003887b92959984e9ac7cbf60b0f6664b8deccbd80c4dbae2bfc2cf124ec99e2",
@@ -2215,7 +2215,7 @@
     "config/GMFE69/player_weapon_drawenabled.json": "ee1c6df96c28ad43a8fded5013bd67dd657db3e6aa8ca8085db83155d9323b7f",
     "config/GMFE69/player_weapon_object.json": "05635b3a30d91cbee0e98390b70015dc5217de39907cc4107a1ef05bab04a4e3",
     "config/GMFE69/player_weapon_object_head.json": "c4c67c2ee4676381705827ed16a09537cf1111c3ddbe94047cdd66f7806ab02a",
-    "config/GMFE69/player_weapon_object_init.json": "dd716e4237eef8002ba973221fe93620529288b6a71c5d822156777ede979a66",
+    "config/GMFE69/player_weapon_object_init.json": "06a3d8bec864ebd1c73ea713a8cf0c73db4172fd3b642c9503dac3a6c0b2eed9",
     "config/GMFE69/player_weapon_object_update.json": "6b46be990d7cac083cbfdbafdde833015c040c149ae10010219e43c58b320285",
     "config/GMFE69/player_weapon_selectable.json": "40cf0a7433dee6d0b6328ed73f17a0c123309672554152e7aacde0c81ad39ee2",
     "config/GMFE69/popup.json": "5ecd31cb1170fa76efdf2af6300b4f0992aa77c6dabdcebd128e809e21239622",
@@ -35619,8 +35619,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "b96b8cfd90ff792b27684992cd4c2f4179e5b3df5607b196cd8d09986ece1162",
-      "linked_sha256": "1e862f0ff0c052cffa413be4e3690c75082d64ae668f10f314d40df50000a4ac"
+      "object_sha256": "fd29c8fba63e7f71d1b3fde9329df58c862126eb813943b497edbf2a6d7683d9",
+      "linked_sha256": "829af81044ec4bdc12cc41092ff4d0aafa7d6474ab5fbe2bb8d463219786d240"
     },
     {
       "id": "gethdr",

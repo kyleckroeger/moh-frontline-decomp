@@ -69,7 +69,7 @@ public:
     CSprite* m_scopeSprite;
     CSprite* m_scopeSprite2;
     CSprite* m_crosshair;                   // +0x30f0
-    int m_unknown30f4;
+    unsigned int m_unknown30f4;             // unsigned: BeginUpdate tests it with cmplwi (player_weapon_object_init)
     CVector3 m_offset;                      // +0x30f8
     float m_rotation[3];                    // +0x3108
     unsigned char unknown3114[4];
@@ -87,7 +87,7 @@ public:
     float m_flashAngle;
     long m_flashEffect;                     // +0x31a0
     unsigned char unknown31a4[4];
-    int m_attachNode;
+    unsigned long m_attachNode;             // the "Fire" bone; unsigned long: the attach-point search's index (player_weapon_object_init)
     int m_zoomType;
     int m_state;                            // +0x31b0
     char m_weaponName[30];
