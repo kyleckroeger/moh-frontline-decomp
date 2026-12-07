@@ -447,6 +447,15 @@ CPlane gains GetDistance/Dist; own views CAIFilterRealVector3 18 -> 3, CAIFilter
    its storage project-wide, with every includer's spelling changed and ~325 matched units re-verified. This also
    decides the player.cpp merge, because player.cpp's own copy needs the union form. Interim: (A). hC4 measures
    (B) in a worktree (no landing) so the maintainer can decide with numbers.
+   hC4 MEASURED (B) (f0f63ac6; research/notes/shared-headers.md "Q17 measurement", scratch/port1/hC4/):
+   design U4 = CVector3Base { CVector3Data d; } with d a union { double pair[2]; float v[4]; CVector3XYZW c; },
+   operator= `d = other.d` by value (exactly player.cpp's weak __as__), members spelled d.v[i] except Set in d.c.
+   Rewrite: 3012 sites in 121 files by an AST script. 332 of 335 includers stay exact, 0 fail to compile, 3 change
+   (anim_callback_init turn_cb, AIFilter_soldier_update, animmorph UpdateAnimation), and 6 of the 7 blocked units
+   match (player_begincrouch, plane_ctor, AnimObjFactory, light, box_sphere, the particlesystem dtor). Cost: every
+   member access reads `v.d.v[0]` instead of `v.x`. (B) unblocks player.cpp's CVector3 side; under (A) player.cpp
+   keeps its own CVector3 view. Landing (B) needs the 3 changed units re-matched first; hC5 tries that in a worktree
+   (no landing). Coordinator suggestion: (B), if hC5 brings the 3 back.
 
 hB9 done 12-07 (2c2f100c..9bc218d3: CPlayerWeaponObject vtable placed in player_weapon_object_head; CLightVolumeManager
 24 bytes; CSoundTable.h, IStudio.h, CUserMessageTable.h, CMemoryCard.h; CShellMenu.h, 6620 bytes, 52 of 75 views).
