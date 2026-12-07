@@ -1,0 +1,38 @@
+# CVolBox::TestCollision(const CVolCapsule&, CCollision&, bool) (row 45, 0x800c290c)
+
+## mN, loop12 2026-12-07: 86 -> 84 on the shared headers (not landed)
+
+The draft now includes the shared CVector3.h, CLine3.h, SClsnContact.h, CCollision.h, CVolBox.h and CVolCapsule.h
+(m_basisX/Y/Z and m_halfWidth/Depth/Height for the old m_axes[k]/m_half[k], m_line, Unitize for the old
+Normalize, the contact's m_normal/m_position/m_depth/m_tri). BoxPoint is a file-local inline taking the box
+(CVolBox is shared, so it can't be a member). The old proof mark (m1_opening@3add1c49) is gone: the file changed.
+
+Steps (each scored with d.py on box_dispatch.json):
+- Plain respell: 197 (+4 instructions, frame +32). Bisected to the header's base-copy constructor: Evaluate's
+  `CVector3 s, d; d = line.GetDirection(); s = line.GetStart();` (operator= from a temporary) keeps two extra
+  16-byte copies. Copy-init (`CVector3 d = line.GetDirection(); CVector3 s = line.GetStart();`): 87 (slots
+  swapped: dir at 96, start at 112); start first: 88 (slots right, dir loaded after start).
+- Evaluate(const CLine3&, CVector3 d, float t, ...) called as `Evaluate(line, line.GetDirection(), t, ...)`, start
+  copied inside: dir loaded first, start at 96 and dir at 112 as in the original: 86 on the shared headers. Other
+  splits (both by value, start by value) 87-88.
+- research/tools/alloc/preorder.py on the tail block (0x80c..0x8c8, rows 433-500): with sched.py's real pre-RA
+  graph, two input-order changes give the original's order exactly: bx.z's load before the centre's x load
+  (BoxPoint's products before the adds) and Evaluate's x add after its y/z parts (products first). Our named
+  product locals (`float sx = t * d.x; x = s.x + sx;`) are substituted into the adds; the original wasn't.
+- Products into the out-references, then the add on the same variable (`x = t * d.x; y = ..; z = ..; x = s.x + x;
+  ...`) keeps them apart: Evaluate in that form = 84 (this draft). BoxPoint in the same form too
+  (scratch/loop12/mN/p/eRbR.cpp) = 86, but the tail's instruction order then equals the original exactly
+  (only colours differ). Scale/Add vector forms in either helper: 86-90; a copy of m_center: 198+.
+- On top of eRbR, the q/r sums as compound adds (`x += qx; y += qy; z += qz; x += rx; ...`,
+  scratch/loop12/mN/q/q1.cpp) put each of X/Y/Z in one register as the original does (and the operand order
+  `X + rx`); score 95, but nmap finds no conflicting edge any more (all FPR colours feasible on our graph): only
+  index/degree order is left. nmap WHY=1 on q1: the separation temp (@202) has to colour after the three Evaluate
+  sums (orig f3; theirs f0-f2), and the X/Y/Z chains late (orig f9-f11). Reusing `len` for the separation: same.
+  `x += qx + rx`: 99; compound forms on this draft (eRb0): 96.
+- Separation spelled in the function (`sqrtf(SegmentBoxSqrDistance(..)) - radius`, several forms): 116-142.
+- Evaluate returning a CVector3 (by-value result into a named local): 205.
+
+Left in this draft: first-block pair swaps (rows 30-56, dF's c8 pick), projection colours (311-321), compare
+colours and the `cmpwi r30,2` on the result copy (412-431), tail colours. Next lever: the q1 form is
+colour-feasible; fitF_greedy.py on its tracer record (scratch/loop12/mN/q1_tr.json, q1.nmap) to name the index
+moves, then look for a source form that renumbers the separation temp below the Evaluate sums.

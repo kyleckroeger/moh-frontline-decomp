@@ -121,3 +121,7 @@ open rows on 2026-11-18 is research/notes/matching-triage-2026-11-18.tsv.
   tracer (it always runs the 1.3 compiler with the unit's flags).
 - `gfit.py <json> <nmap> [steps]`: greedy fit.py (GPR, K=29): applies the best index move or degree add each step and
   prints the remaining wrong nodes.
+- `preorder.py DUMP BLOCKLINE SRC LO HI` (mN, loop12): for one block that our build does not reschedule after
+  allocation, matches our instructions to the original's by symbolic value and replays the pre-RA pass (ssim) for
+  our input order or an ORDER list; GREEDY=1 searches single node moves that give the original's order. KEY=
+  function-name substring. Tells whether a block's order difference is codegen order (a source change) or colours.

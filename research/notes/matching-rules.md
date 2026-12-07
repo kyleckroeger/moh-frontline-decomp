@@ -729,3 +729,14 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   CreateDestructable (2) is GPR degree (dF), and Rotate (21) needs four or more index moves including two codegen
   temps (the 1.0f constant and the substituted axis.x); a 3,000-step climb over BuildRot's decl/statement/product
   forms (BuildRot kept exact) stays on a flat 21 (scratch/loop11/mJ2/notes.md).
+
+- **A named product local is substituted into its add; a product written into the result variable first is not**
+  (mN, loop12, row 45 CVolBox::TestCollision(CVolCapsule), 86 -> 84, 2026-12-07). `float sx = t * d.x; x = s.x +
+  sx;` emits the product at the add (the leaf load first), so a block whose original computes all products before
+  any add keeps a different input order. `x = t * d.x; y = ..; z = ..; x = s.x + x; ...` (the out-reference
+  redefined from itself) emits the products at their statements. Find such cases with
+  research/tools/alloc/preorder.py (sched.py dump + the original's order: replays the pre-RA pass for our input
+  order or searches the node moves that reach the original's order). Also on the shared CVector3 (base-copy
+  constructor, by-value operator=): `CVector3 v; v = f();` from a temporary keeps an extra 16-byte stack copy;
+  copy-init has none. A vector passed BY VALUE as an inline parameter is copied at the call, before the body's own
+  copies (Evaluate(line, line.GetDirection(), t, ..): direction loaded first, start keeps the lower slot).

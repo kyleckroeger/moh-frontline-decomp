@@ -1,9 +1,20 @@
-// mC 2026-12-06 (decision (ae)): projection terms as the header's own methods, `CVector3 sK; sK.Scale(m_axes[K], hK); aK = fabs(sK.Dot(n));` in place of the file-local MulS/Dot3 helpers: same 86. mB 2026-12-06: 102 -> 86. Projection terms as fabs(Dot3(MulS(h, axis), n)) with a local CVector3 n (small value-returning helpers; the declined identity Val() gave 96 the same way); BoxPoint computes the three b0 products first, x = centre + p per component, then the b1/b2 products and x = x + q + r. Left: first-block c8 pick, projection colours, the cmpwi on the result copy, contact-tail colours. Notes: scratch/loop10/mB/notes.md.
-// real2 (2026-11-12): 102 real lines, unchanged: diff.Sub and o.Scale (the original's CVector3 members) replace per-component code; n as a CVector3 with Sub/Scale costs 25-458 lines.
+// mN loop12 2026-12-07: 86 -> 84, respelled onto the shared headers (CVector3.h, CLine3.h, SClsnContact.h,
+// CCollision.h, CVolBox.h, CVolCapsule.h; BoxPoint is a file-local inline taking the box). On the shared
+// CVector3 (base-copy ctor, by-value operator=) the old `CVector3 s, d; d = ..; s = ..;` in Evaluate costs 197
+// (extra stack copies); copy-init fixes that. Evaluate takes the direction BY VALUE as a parameter
+// (`Evaluate(line, line.GetDirection(), t, ..)`) and copies the start inside: the original's copy order (dir
+// loaded first) with its slots (start at 96, dir at 112) = 86. Evaluate writes the three products into its
+// out-references first and adds the start after (`x = t * d.x; ..; x = s.x + x;`): the redefinition keeps the
+// products out of the adds, so the tail's pre-RA input order matches: 84. With BoxPoint in the same form
+// (`x = b0 * ax.x; ..; x = c.x + x;`, scratch/loop12/mN/p/eRbR.cpp, 86) the tail's schedule equals the original
+// exactly (sched.py + scratch/loop12/mN/pre.py); with the q/r adds as compound `x += qx; .. x += rx;`
+// (scratch/loop12/mN/q/q1.cpp, 95) every FPR colour is feasible on our graph (nmap: no conflicting edge), only
+// index/degree order is left (separation must colour after the Evaluate sums; the X/Y/Z chains late).
+// Left in this draft: first-block pair swaps (30-56), projection colours (311-321), compare colours and the
+// cmpwi on the result copy (412-431), tail colours. Notes: research/drafts/notes/TestCollision.800c290c.md.
 #include <math.h>
 #undef fabs
 inline double fabs(double x) { return __fabs(x); }
-
 class CMatrix;
 class CTriangle;
 class CPlane;
@@ -13,84 +24,11 @@ class CVolFiber;
 class CCDBObject;
 class CWorldVolume;
 class CAnimatedVolume;
-
-union CVector3Data {
-    double pair[2];
-    struct { float x, y, z, w; } c;
-};
-
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(float x, float y, float z) {
-        d.c.x = x;
-        d.c.y = y;
-        d.c.z = z;
-    }
-    void Normalize() {
-        float length = sqrtf(LengthSq());
-        if (length != 0.0f) {
-            d.c.x *= 1.0f / length;
-            d.c.y *= 1.0f / length;
-            d.c.z *= 1.0f / length;
-        }
-    }
-    void Scale(const CVector3& v, float k) {
-        d.c.x = k * v.d.c.x;
-        d.c.y = k * v.d.c.y;
-        d.c.z = k * v.d.c.z;
-    }
-    void Sub(const CVector3& a, const CVector3& b) { d.c.x = a.d.c.x - b.d.c.x; d.c.y = a.d.c.y - b.d.c.y; d.c.z = a.d.c.z - b.d.c.z; }
-    void Add(const CVector3& o) { d.c.x += o.d.c.x; d.c.y += o.d.c.y; d.c.z += o.d.c.z; }
-    void Negate(const CVector3& v) {
-        d.c.x = -v.d.c.x;
-        d.c.y = -v.d.c.y;
-        d.c.z = -v.d.c.z;
-    }
-    float Dot(const CVector3& o) const { return d.c.x * o.d.c.x + d.c.y * o.d.c.y + d.c.z * o.d.c.z; }
-    float LengthSq() const { return d.c.x * d.c.x + d.c.y * d.c.y + d.c.z * d.c.z; }
-
-    CVector3Data d;
-} __attribute__((aligned(8)));
-
-class CLine3 {
-public:
-    CVector3 GetStart() const { return m_start; }
-    CVector3 GetEnd() const { return m_end; }
-    CVector3 GetDirection() const { return m_dir; }
-    void GetProjection(CVector3, CVector3&, float&) const;
-
-    CVector3 m_start;
-    CVector3 m_end;
-    CVector3 m_dir;
-    mutable float m_length;
-    mutable float m_lengthSq;
-    mutable unsigned char m_lengthValid;
-    mutable unsigned char m_lengthSqValid;
-};
-
+#include "game/CVector3.h"
+#include "game/CLine3.h"
 class IVolume;
-
-struct SClsnContact {
-    CVector3 m_vector0;
-    CVector3 m_vector1;
-    float m_separation;
-    int m_index;
-    const IVolume* m_object;
-} __attribute__((aligned(16)));
-
-class CCollision {
-public:
-    void AddContact(const SClsnContact&);
-
-    unsigned char unknown00[12];
-    float m_time;
-    unsigned char m_line : 1;
-    unsigned char unknown10 : 7;
-    unsigned char unknown11[3];
-    int m_result;
-};
-
+#include "game/SClsnContact.h"
+#include "game/CCollision.h"
 extern "C" unsigned long OSGetTick();
 extern const float CONTACT_EPSILON;
 
@@ -107,57 +45,13 @@ inline float Sign(float x) {
     return x;
 }
 
-class IVolume {
-public:
-    virtual ~IVolume();
-};
-
-class CVolSphere : public IVolume {
-public:
-    CVector3 GetCenter() const;
-    float GetRadius() const;
-};
 
 
-class CVolBox : public IVolume {
-public:
-    int TestCollision(const CVolCapsule&, CCollision&, bool) const;
-    CVector3 GetCenter() const { return m_center; }
-    void BoxPoint(float b0, float b1, float b2, float& x, float& y, float& z) const {
-        float px = b0 * m_axes[0].d.c.x;
-        float py = b0 * m_axes[0].d.c.y;
-        float pz = b0 * m_axes[0].d.c.z;
-        x = m_center.d.c.x + px;
-        y = m_center.d.c.y + py;
-        z = m_center.d.c.z + pz;
-        float qx = b1 * m_axes[1].d.c.x;
-        float qy = b1 * m_axes[1].d.c.y;
-        float qz = b1 * m_axes[1].d.c.z;
-        float rx = b2 * m_axes[2].d.c.x;
-        float ry = b2 * m_axes[2].d.c.y;
-        float rz = b2 * m_axes[2].d.c.z;
-        x = x + qx + rx;
-        y = y + qy + ry;
-        z = z + qz + rz;
-    }
-    void Rotate(CVector3& r, const CVector3& v) const {
-        r.d.c.x = m_axes[0].d.c.x * v.d.c.x + m_axes[1].d.c.x * v.d.c.y + m_axes[2].d.c.x * v.d.c.z;
-        r.d.c.y = m_axes[0].d.c.y * v.d.c.x + m_axes[1].d.c.y * v.d.c.y + m_axes[2].d.c.y * v.d.c.z;
-        r.d.c.z = m_axes[0].d.c.z * v.d.c.x + m_axes[1].d.c.z * v.d.c.y + m_axes[2].d.c.z * v.d.c.z;
-    }
 
-    float m_half[3];
-    CVector3 m_axes[3];
-    CVector3 m_center;
-};
 
-class CVolCapsule : public IVolume {
-public:
-    unsigned char unknown04[8];
-    float m_radius;
-    CLine3 m_axis;
-};
 
+#include "game/CVolBox.h"
+#include "game/CVolCapsule.h"
 float BoxLineSqrDistance(const CLine3&, const CVolBox&, float*, float*, float*, float*);
 float BoxPointSqrDistance(const CVector3&, const CVolBox&, float*, float*, float*);
 
@@ -204,17 +98,14 @@ inline float SegmentBoxSqrDistance(const CLine3& line, const CVolBox& box, float
     }
 }
 
-inline void Evaluate(const CLine3& line, float t, float& x, float& y, float& z) {
-    CVector3 s;
-    CVector3 d;
-    d = line.GetDirection();
-    s = line.GetStart();
-    float sx = t * d.d.c.x;
-    float sy = t * d.d.c.y;
-    float sz = t * d.d.c.z;
-    x = s.d.c.x + sx;
-    y = s.d.c.y + sy;
-    z = s.d.c.z + sz;
+inline void Evaluate(const CLine3& line, CVector3 d, float t, float& x, float& y, float& z) {
+    CVector3 s = line.GetStart();
+    x = t * d.d.c.x;
+    y = t * d.d.c.y;
+    z = t * d.d.c.z;
+    x = s.d.c.x + x;
+    y = s.d.c.y + y;
+    z = s.d.c.z + z;
 }
 
 inline float SegmentBoxDistance(const CLine3& line, const CVolBox& box, float* t, float* b0, float* b1, float* b2, const float& radius) {
@@ -232,26 +123,42 @@ inline int Compare(float separation) {
 }
 
 
-inline CVector3 MakeV(float x, float y, float z) { return CVector3(x, y, z); }
+inline void BoxPoint(const CVolBox& box, float b0, float b1, float b2, float& x, float& y, float& z) {
+    float px = b0 * box.m_basisX.d.c.x;
+    float py = b0 * box.m_basisX.d.c.y;
+    float pz = b0 * box.m_basisX.d.c.z;
+    x = box.m_center.d.c.x + px;
+    y = box.m_center.d.c.y + py;
+    z = box.m_center.d.c.z + pz;
+    float qx = b1 * box.m_basisY.d.c.x;
+    float qy = b1 * box.m_basisY.d.c.y;
+    float qz = b1 * box.m_basisY.d.c.z;
+    float rx = b2 * box.m_basisZ.d.c.x;
+    float ry = b2 * box.m_basisZ.d.c.y;
+    float rz = b2 * box.m_basisZ.d.c.z;
+    x = x + qx + rx;
+    y = y + qy + ry;
+    z = z + qz + rz;
+}
 
 int CVolBox::TestCollision(const CVolCapsule& capsule, CCollision& collision, bool flag) const {
     OSGetTick();
-    CVector3 start = capsule.m_axis.GetStart();
-    CVector3 dir = capsule.m_axis.GetDirection();
-    const CLine3& line = capsule.m_axis;
+    CVector3 start = capsule.m_line.GetStart();
+    CVector3 dir = capsule.m_line.GetDirection();
+    const CLine3& line = capsule.m_line;
     CVector3 diff;
     diff.Sub(start, m_center);
     float r = CONTACT_EPSILON + capsule.m_radius;
     int result;
-    if (AxisSeparates(dir.Dot(m_axes[0]), diff.Dot(m_axes[0]), m_half[0], r)) {
+    if (AxisSeparates(dir.Dot(m_basisX), diff.Dot(m_basisX), m_halfWidth, r)) {
         if (flag && collision.m_result < 1)
             collision.m_result = 1;
         result = 1;
-    } else if (AxisSeparates(dir.Dot(m_axes[1]), diff.Dot(m_axes[1]), m_half[1], r)) {
+    } else if (AxisSeparates(dir.Dot(m_basisY), diff.Dot(m_basisY), m_halfDepth, r)) {
         if (flag && collision.m_result < 1)
             collision.m_result = 1;
         result = 1;
-    } else if (AxisSeparates(dir.Dot(m_axes[2]), diff.Dot(m_axes[2]), m_half[2], r)) {
+    } else if (AxisSeparates(dir.Dot(m_basisZ), diff.Dot(m_basisZ), m_halfHeight, r)) {
         if (flag && collision.m_result < 1)
             collision.m_result = 1;
         result = 1;
@@ -281,17 +188,17 @@ int CVolBox::TestCollision(const CVolCapsule& capsule, CCollision& collision, bo
             ny *= inv;
             nz *= inv;
             CVector3 n(nx, ny, nz);
-        h0 = m_half[0];
-            h2 = m_half[2];
+        h0 = m_halfWidth;
+            h2 = m_halfHeight;
             CVector3 s2;
-            s2.Scale(m_axes[2], h2);
+            s2.Scale(m_basisZ, h2);
             a2 = (float)fabs(s2.Dot(n));
-            h1 = m_half[1];
+            h1 = m_halfDepth;
             CVector3 s1;
-            s1.Scale(m_axes[1], h1);
+            s1.Scale(m_basisY, h1);
             a1 = (float)fabs(s1.Dot(n));
             CVector3 s0;
-            s0.Scale(m_axes[0], h0);
+            s0.Scale(m_basisX, h0);
             a0 = (float)fabs(s0.Dot(n));
             float proj = a0 + a1 + a2;
             if (len - proj > r) {
@@ -309,23 +216,23 @@ int CVolBox::TestCollision(const CVolCapsule& capsule, CCollision& collision, bo
                 collision.m_result = code;
             if (code == 2) {
                 float cx, cy, cz;
-                Evaluate(line, t, cx, cy, cz);
+                Evaluate(line, line.GetDirection(), t, cx, cy, cz);
                 float bx, by, bz;
-                BoxPoint(b0, b1, b2, bx, by, bz);
+                BoxPoint(*this, b0, b1, b2, bx, by, bz);
                 normal.d.c.x = cx - bx;
                 normal.d.c.y = cy - by;
                 normal.d.c.z = cz - bz;
-                normal.Normalize();
+                normal.Unitize();
                 SClsnContact contact;
-                contact.m_separation = separation;
+                contact.m_depth = separation;
                 CVector3 o;
                 o.Scale(normal, -capsule.m_radius);
                 tmp.d.c.x = cx + o.d.c.x;
                 tmp.d.c.y = cy + o.d.c.y;
                 tmp.d.c.z = cz + o.d.c.z;
-                contact.m_vector1 = tmp;
-                contact.m_vector0 = normal;
-                contact.m_index = 0;
+                contact.m_position = tmp;
+                contact.m_normal = normal;
+                contact.m_tri = 0;
                 collision.AddContact(contact);
             }
         }
