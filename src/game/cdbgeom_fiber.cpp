@@ -25,7 +25,8 @@ class CAnimatedVolume;
 #include "game/IVolume.h"
 
 
-class CCSGVolume : public IVolume {};
+#include "game/CCSGVolume.h"
+
 
 #include "game/CVolSphere.h"
 

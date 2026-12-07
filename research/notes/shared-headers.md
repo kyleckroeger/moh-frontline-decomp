@@ -3358,3 +3358,38 @@ New include/game/CAttachableObject.h (on CStaticObject.h; attachobject's class):
 hierobject; Tank_object (code differs) and staticobjfactory (its ctor-less view: the function set changes with the
 real class's weak destructor) are left. New include/game/tBigSwizzler.h (GXTexObj typed only when the includer has the
 SDK, as CMSHMatBin.h): bigswizzler, bigyuvswizzler.
+
+### CCSGVolume.h, CFaderControl.h (hB10, 2026-12-07)
+New include/game/CCSGVolume.h (on IVolume.h; csg_volume's class: m_object, m_count; the TestCollision overloads
+override IVolume's): 14 units moved, most of them dropping an empty `class CCSGVolume : public IVolume {}` stand-in;
+box_dispatch and cdbobject_csg are left (their own IVolume views). New include/game/CFaderControl.h (on CColor.h,
+which every user already includes): all 4 units moved, and CFader.h's comment points to it. CFadeOut (the death fade,
+player_death and Moh2) stays in its files: in the header it renumbers fader's labels.
+
+### _spritepolyvert.h, Pause.h (hB10, 2026-12-07)
+New include/game/_spritepolyvert.h (u, v, x, y, z and the colour as one word: the users initialise vertex tables as
+aggregates, {u, v, x, y, z, 0x80808080}, which a CColor member with constructors would not allow): ConfigGC, Moh2,
+Pause, ShellMenu_update, player_draw, player_weapon_draw, pumhandler moved. Left: sprite (the definer; its own CColor
+view and colour reads), TibPolygon_process and the UserInterface_* units that read the colour bytes (a cast to CColor
+each, ruling 5; not done here to stay off the UserInterface files). New include/game/Pause.h (on _spritepolyvert.h and
+IStudio.h; PauseState guarded, try_header.py PROVIDES entry; DrawObjectives z3 in Pause.cpp; g_Pause): Pause,
+devicemgr, mainloop, player_death, player_draw, pumhandler, GameMessage (its m_flag94 is m_hideObjectives) moved; Moh2
+is left (its code differs with the header).
+
+### tidy: unused type definitions (hB10, 2026-12-07)
+From hA14's scan of type definitions whose name occurs once in their file: dropped from AIFilter_player
+(ScriptDataView, AIVisionView), AIFilter_player_ctor (AIVisionView, CPlayerDoodadView, ScriptDataView),
+AIFilter_player_update (ScriptDataView), bsbifunc_mpprompt (CAIObject). The other listed ones are still needed: their
+class is reached through a member's type (g_aigAIFilterGlobalObject.m_pathNodes->..., a CAIObject* member), which a
+name count misses (AIFilter_runaway, bsbifunc_movewalk, AISplinePath_astar/_finalpoint/_prepare, bsbifunc_collision,
+bsbifunc_dump).
+
+### TibPolygon_process on _spritepolyvert.h; CAISplinePathSegment.h (hB10, 2026-12-07)
+TibPolygon_process moved onto _spritepolyvert.h (its colour bytes through `((unsigned char*)&out->color)[i]`). New
+include/game/CAISplinePathSegment.h (on CVector3.h, which is only included; CAIFilterRealVector3 forward-declared for
+GetClosestParameter's reference; Set declared inline and defined by AISplinePath_generate, z3): AISplinePath_finalpoint,
+_prepare, _generate, bsbifunc_mpprompt, player_weapon moved; AISplinePath_segment (the definer) is left: its own
+CVector3 view clashes with CVector3.h (question 17).
+
+### pc-hazards: _spritepolyvert colour words (hB10, 2026-12-07)
+research/notes/pc-hazards.md: new section for the vertex colour word (its initialisers are GameCube byte images).

@@ -193,16 +193,9 @@ public:
 };
 extern CDualConfig g_ControllerConfig;
 
-enum PauseState {};
 
-class Pause {
-public:
-    void PauseInit();
-    void PauseShutdown();
-    void SetState(PauseState);
+#include "game/Pause.h"
 
-    unsigned char unknown00[152];
-};
 extern Pause g_Pause;
 
 #include "game/CAIFilterGlobal.h"

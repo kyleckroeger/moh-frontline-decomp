@@ -41,14 +41,8 @@ public:
 #include "game/CAIFilterObject.h"
 
 
-class CAISplinePathSegment {
-public:
-    void Expand(float, CVector3&);
-    float GetClosestParameter(float, const CAIFilterRealVector3&);
+#include "game/CAISplinePathSegment.h"
 
-    unsigned char unknown00[8];
-    CVector3 m_coefficients[4];
-};
 
 inline void CAISplinePathSegment::Expand(float t, CVector3& out) {
     out.x = t * m_coefficients[0].x;

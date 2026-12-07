@@ -381,14 +381,8 @@ void SoundInit(ESoundMode);
 class CCompartment { public: static void InitClass(CRenderList*, CScreen*); };
 #include "game/CStaticMesh.h"
 
-struct _spritepolyvert {
-    float u;
-    float v;
-    float x;
-    float y;
-    float z;
-    unsigned long color;
-};
+#include "game/_spritepolyvert.h"
+
 
 #include "game/CSprite.h"
 
@@ -426,18 +420,8 @@ class CLight { public: static void InitClass(CScene*); };
 
 class CBulletDecalManager { public: static void InitClass(CRenderList*, CScreen*); };
 class CMotionBlur { public: static void Init(CRenderList*); static void SetAmount(float); };
-class CFaderControl {
-public:
-    CFaderControl(CColor, CColor, float);
-    virtual void Update(float);
-    bool IsFading() const;
-    void SetFrom(CColor c) { m_from = c; }
+#include "game/CFaderControl.h"
 
-    CColor m_from;
-    CColor m_to;
-    float m_duration;
-    float m_time;
-};
 
 class CFadeOut : public CFaderControl {
 public:

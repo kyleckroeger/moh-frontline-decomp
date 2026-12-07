@@ -60,12 +60,8 @@ static unsigned char s_minus_buttons[2] = {7, 4};
 static unsigned char s_plus_buttons[2] = {6, 5};
 static unsigned long g_connectedBits;
 
-class Pause {
-public:
-    bool bIsGamePaused();
+#include "game/Pause.h"
 
-    unsigned char unknown00[152];
-};
 
 extern Pause g_Pause;
 extern bool g_bInMultiplayerMode;

@@ -1,0 +1,18 @@
+unit	source	status	detail
+ConfigGC	scratch/try/ConfigGC/src/ConfigGC.cpp	kept	
+Moh2	scratch/try/Moh2/src/Moh2.cpp	kept	
+Pause	scratch/try/Pause/src/Pause.cpp	kept	
+ShellMenu_update	scratch/try/ShellMenu_update/src/ShellMenu_update.cpp	kept	
+TibPolygon_process	scratch/try/TibPolygon_process/src/TibPolygon_process.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\TibPolygon_process.cpp # -------------------------------------- #     127: out->color[0] = (int)(0.5f * (mul[0] * ((float)poly->vertices[i].r + add[0])));
+UserInterface	scratch/try/UserInterface/src/UserInterface.cpp	kept	
+UserInterface_bulletstats	scratch/try/UserInterface_bulletstats/src/UserInterface_bulletstats.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\UserInterface_bulletstats.cpp # --------------------------------------------- #     142: vert->color.a = m_alpha * (TempVerts->color.a * m_ammoFade);
+UserInterface_draw	scratch/try/UserInterface_draw/src/UserInterface_draw.cpp	kept	
+UserInterface_drawcompass	scratch/try/UserInterface_drawcompass/src/UserInterface_drawcompass.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\UserInterface_drawcompass.cpp # --------------------------------------------- #      93: TempVerts[i].color.a = 128.0f * m_healthFade * m_alpha;
+UserInterface_hitstatus	scratch/try/UserInterface_hitstatus/src/UserInterface_hitstatus.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\UserInterface_hitstatus.cpp # ------------------------------------------- #      58: TempVerts[j].alpha = alpha;
+UserInterface_radar	scratch/try/UserInterface_radar/src/UserInterface_radar.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\UserInterface_radar.cpp # --------------------------------------- #     122: TempVerts[j].color.r = teamColors[team].r;
+UserInterface_score	scratch/try/UserInterface_score/src/UserInterface_score.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\UserInterface_score.cpp # --------------------------------------- #     213: TempVerts[i].color = color;
+UserInterface_timestamp	scratch/try/UserInterface_timestamp/src/UserInterface_timestamp.cpp	kept	
+player_draw	scratch/try/player_draw/src/player_draw.cpp	kept	
+player_weapon_draw	scratch/try/player_weapon_draw/src/player_weapon_draw.cpp	kept	
+pumhandler	scratch/try/pumhandler/src/pumhandler.cpp	kept	
+sprite	scratch/try/sprite/src/sprite.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\sprite.cpp # -------------------------- #     384: GXColor4u8(MathFunClamp<int>(vert.color.r * 2, 0, 255), MathFunClamp<int>(vert.color.g * 2, 0, 255),

@@ -56,14 +56,8 @@ bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 class CHierObject;
 
-class CCSGVolume {
-public:
-    CCSGVolume();
-    ~CCSGVolume();
-    void Init(int, CHierObject*);
+#include "game/CCSGVolume.h"
 
-    unsigned char unknown00[12];
-};
 
 #include "game/CStaticMesh.h"
 

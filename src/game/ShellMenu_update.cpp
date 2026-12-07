@@ -42,14 +42,8 @@ extern CDualConfig g_ControllerConfig;
 #include "game/CScreen.h"
 
 
-struct _spritepolyvert {
-    float u;
-    float v;
-    float x;
-    float y;
-    float z;
-    unsigned long color;
-};
+#include "game/_spritepolyvert.h"
+
 
 #include "game/CTexture.h"
 

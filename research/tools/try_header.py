@@ -78,6 +78,7 @@ PROVIDES = {
                 "enums": ["EScreenWidth", "EFrameFormat", "EDepthFormat"]},
     "SoundSchedule": {"enums": ["EBSEventEnum"]},
     "CAnimObjectFactory": {"enums": ["EObjectClass"]},
+    "Pause": {"enums": ["PauseState"]},
     "CAIFilterGlobal": {"enums": ["COVERPOINT_WALK_MODE", "COVERPOINT_TYPE", "ECoverPointSelectionType", "DWI_OBJECT_CRC_ENUM"]},
 }
 

@@ -41,17 +41,8 @@ public:
     virtual void Link(CDmaTag*, CDmaPacket&);
 };
 
-class CFaderControl {
-public:
-    CFaderControl(CColor, CColor, float);
-    virtual void Update(float);
-    bool IsFading() const;
+#include "game/CFaderControl.h"
 
-    CColor m_from;
-    CColor m_to;
-    float m_duration;
-    float m_time;
-};
 
 #include "game/CFader.h"
 

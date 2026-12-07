@@ -46,7 +46,8 @@ class CVolFiber;
 #include "game/IVolume.h"
 
 
-class CCSGVolume : public IVolume {};
+#include "game/CCSGVolume.h"
+
 
 #include "game/CVolFiber.h"
 

@@ -65,13 +65,8 @@ namespace std {
 #include "game/CMatrix.h"
 
 
-class CAISplinePathSegment {
-public:
-    void Expand(float, CVector3&);
-    void ExpandDerivative(float, CVector3&);
+#include "game/CAISplinePathSegment.h"
 
-    unsigned char unknown00[72];
-};
 
 #include "game/CAISplinePath.h"
 

@@ -29,11 +29,6 @@ class CAIFilterRealVector3;
 
 #include "game/BPDRecords.h"
 
-struct ScriptDataView {
-    unsigned char unknown00[4];
-    MOH_core_Struct* core;  // the object's trigger record
-};
-
 #include "game/BSObject.h"
 #include "game/TriggerObject_struct.h"
 
@@ -139,13 +134,6 @@ public:
 
 /* Inferred: the field-of-view values of an AI object (+1768 angle, +1840 a
    halving flag), as in AIObject_visionseek.cpp. */
-struct AIVisionView {
-    unsigned char unknown000[1768];
-    float m_angle;
-    unsigned char unknown6ec[68];
-    bool m_halved;
-};
-
 struct BSObject;
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 

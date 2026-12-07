@@ -1,8 +1,7 @@
 // CFader: the screen fader (a full-screen colour drawn by its render bin, driven by a CFaderControl), static only;
 // shared by every file that uses it (PortReadiness step 3.3).
 //
-// From the original: the name and the functions (mangled names). CFaderControl is not here: its colour members need
-// CColor, which has no shared header yet (its views differ; see shared-headers.md).
+// From the original: the name and the functions (mangled names). The fade it runs is CFaderControl.h's.
 #ifndef GAME_CFADER_H
 #define GAME_CFADER_H
 

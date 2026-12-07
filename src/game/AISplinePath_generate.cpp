@@ -16,23 +16,17 @@ struct _aifilter_simple_v3 {
     float x, y, z;
 };
 
-class CAISplinePathSegment {
-public:
-    CAISplinePathSegment();
-    ~CAISplinePathSegment();
-    CAISplinePathSegment* m_next;
-    float m_step;
-    // Inferred setter. The original keeps a dead stack copy of the step at each of its three
-    // uses (one slot per inlined call), which the cast read reproduces.
-    void Set(float step, const CVector3& a, const CVector3& b, const CVector3& c, const CVector3& d) {
-        m_step = *(float*)&step;
-        m_coefficients[0] = a;
-        m_coefficients[1] = b;
-        m_coefficients[2] = c;
-        m_coefficients[3] = d;
-    }
-    CVector3 m_coefficients[4];
-};
+#include "game/CAISplinePathSegment.h"
+
+// Inferred setter. The original keeps a dead stack copy of the step at each of its three
+// uses (one slot per inlined call), which the cast read reproduces.
+inline void CAISplinePathSegment::Set(float step, const CVector3& a, const CVector3& b, const CVector3& c, const CVector3& d) {
+    m_step = *(float*)&step;
+    m_coefficients[0] = a;
+    m_coefficients[1] = b;
+    m_coefficients[2] = c;
+    m_coefficients[3] = d;
+}
 
 class CAISplinePath;
 

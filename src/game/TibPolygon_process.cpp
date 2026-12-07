@@ -48,14 +48,7 @@ extern CScreenFieldMode g_screen;
 
 void* DWI_alloc(const char*, int, int);
 
-struct _spritepolyvert {
-    float u;
-    float v;
-    float x;
-    float y;
-    float z;
-    unsigned char color[4];
-};
+#include "game/_spritepolyvert.h"
 
 
 
@@ -130,23 +123,23 @@ void TibPolyDraw(TibPolyData_t* poly) {
         out->y = screen.y * g_screen.m_heightScale;
         out->z = screen.z;
         if ((poly->flags & 1) || !(poly->flags & 2)) {
-            out->color[0] = (int)(0.5f * (mul[0] * ((float)poly->vertices[i].r + add[0])));
-            if (out->color[0] > 127)
-                out->color[0] = 127;
-            out->color[1] = (int)(0.5f * (mul[1] * ((float)poly->vertices[i].b + add[1])));
-            if (out->color[1] > 127)
-                out->color[1] = 127;
-            out->color[2] = (int)(0.5f * (mul[2] * ((float)poly->vertices[i].g + add[2])));
-            if (out->color[2] > 127)
-                out->color[2] = 127;
-            out->color[3] = (int)(0.5f * (mul[3] * ((float)poly->vertices[i].a + add[3])));
-            if (out->color[3] > 127)
-                out->color[3] = 127;
+            ((unsigned char*)&out->color)[0] = (int)(0.5f * (mul[0] * ((float)poly->vertices[i].r + add[0])));
+            if (((unsigned char*)&out->color)[0] > 127)
+                ((unsigned char*)&out->color)[0] = 127;
+            ((unsigned char*)&out->color)[1] = (int)(0.5f * (mul[1] * ((float)poly->vertices[i].b + add[1])));
+            if (((unsigned char*)&out->color)[1] > 127)
+                ((unsigned char*)&out->color)[1] = 127;
+            ((unsigned char*)&out->color)[2] = (int)(0.5f * (mul[2] * ((float)poly->vertices[i].g + add[2])));
+            if (((unsigned char*)&out->color)[2] > 127)
+                ((unsigned char*)&out->color)[2] = 127;
+            ((unsigned char*)&out->color)[3] = (int)(0.5f * (mul[3] * ((float)poly->vertices[i].a + add[3])));
+            if (((unsigned char*)&out->color)[3] > 127)
+                ((unsigned char*)&out->color)[3] = 127;
         } else {
-            out->color[0] = 127;
-            out->color[1] = 127;
-            out->color[2] = 127;
-            out->color[3] = 127;
+            ((unsigned char*)&out->color)[0] = 127;
+            ((unsigned char*)&out->color)[1] = 127;
+            ((unsigned char*)&out->color)[2] = 127;
+            ((unsigned char*)&out->color)[3] = 127;
         }
         out->u = poly->vertices[i].x0;
         out->v = poly->vertices[i].y0;

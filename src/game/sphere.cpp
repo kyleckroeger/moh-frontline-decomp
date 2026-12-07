@@ -189,7 +189,8 @@ inline int CompareSqrd(float distSq) {
 
 class CVolCapsule : public IVolume {};
 class CWorldVolume : public IVolume {};
-class CCSGVolume : public IVolume {};
+#include "game/CCSGVolume.h"
+
 
 class CVolFiber : public IVolume {
 public:

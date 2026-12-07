@@ -44,19 +44,8 @@ struct PauseSoundEvent {
     int unknown24;
 };
 
-enum PauseState {};
 
-class Pause {
-public:
-    void SetState(PauseState);
-    void UnpauseGame();
-    bool bIsGamePaused();
-
-    unsigned char unknown00[148];
-    bool m_flag94;
-    bool m_flag95;
-    unsigned char unknown96[2];
-};
+#include "game/Pause.h"
 
 #include "game/CShellMenu.h"
 
@@ -93,7 +82,6 @@ struct SecretStatus {
     int found;
 };
 
-extern Pause g_Pause;
 extern CDualConfig g_ControllerConfig;
 extern CDeviceManager g_inputMgr;
 extern CScene g_scene;
@@ -425,10 +413,10 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
         break;
     }
     case 5:
-        g_Pause.m_flag94 = true;
+        g_Pause.m_hideObjectives = true;
         break;
     case 6:
-        g_Pause.m_flag94 = false;
+        g_Pause.m_hideObjectives = false;
         break;
     case 80:
         out->value = g_Shell.PassControllerOptionsSettingToIStudio((int*)in[0].value);

@@ -30,7 +30,6 @@ extern "C" void* memcpy(void*, const void*, unsigned long);
 // The header's prime table (unused here; this file's .rodata starts with it).
 #include "game/DwiHashMap.h"
 
-enum PauseState {};
 #include "game/CFont.h"
 struct UISParam_t;
 
@@ -53,14 +52,8 @@ void* TLT_LoadFileFromLevelBigFile(const char*, int*);
 #include "game/CRenderBin.h"
 
 
-struct _spritepolyvert {
-    float u;
-    float v;
-    float x;
-    float y;
-    float z;
-    unsigned int color;
-};
+#include "game/_spritepolyvert.h"
+
 
 #include "game/CSprite.h"
 
@@ -139,34 +132,8 @@ ObjectiveListView theObjectiveList;
 static unsigned int g_cheatSequenceIndex;
 bool g_unplugged;
 
-class Pause {
-public:
-    Pause();
-    ~Pause();
-    void SetState(PauseState);
-    void PauseShutdown();
-    void UnpauseGame();
-    bool bIsGamePaused();
-    void PauseDraw(unsigned long);
-    void PauseUpdate(unsigned long);
-    void Reset();
-    void PauseInit();
-    void DrawObjectives();
+#include "game/Pause.h"
 
-    CFont* m_font;
-    CSprite* m_completedSprite;
-    CSprite* m_pendingSprite;
-    _spritepolyvert m_vertices[4];
-    bool m_paused;
-    unsigned char unknown6d[3];
-    IStudio m_studio;
-    PauseState m_state;
-    float m_volume;
-    float m_volumeFade;
-    bool m_hideObjectives;
-    bool m_flag95;
-    char m_controller;
-};
 
 Pause::Pause() : m_paused(false) {
     m_font = 0;

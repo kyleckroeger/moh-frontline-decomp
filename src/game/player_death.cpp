@@ -17,16 +17,8 @@
 #include "game/CColor.h"
 
 
-class CFaderControl {
-public:
-    CFaderControl(CColor, CColor, float);
-    virtual void Update(float);
+#include "game/CFaderControl.h"
 
-    CColor m_from;
-    CColor m_to;
-    float m_duration;
-    float m_time;
-};
 
 class CFadeOut : public CFaderControl {
 public:
@@ -36,14 +28,9 @@ public:
 #include "game/CFader.h"
 
 
-enum PauseState {};
 
-class Pause {
-public:
-    void SetState(PauseState);
+#include "game/Pause.h"
 
-    unsigned char unknown00[152];
-};
 
 extern Pause g_Pause;
 extern bool g_bInMultiplayerMode;

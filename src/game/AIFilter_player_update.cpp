@@ -26,11 +26,6 @@ class CAIFilterRealVector3;
 
 #include "game/BPDRecords.h"
 
-struct ScriptDataView {
-    unsigned char unknown00[4];
-    MOH_core_Struct* core;  // the object's trigger record
-};
-
 #include "game/BSObject.h"
 
 

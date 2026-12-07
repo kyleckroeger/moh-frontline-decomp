@@ -134,12 +134,6 @@ extern int g_iCurrentBIFIndex;
 #include "game/CStaticObject.h"
 
 
-struct CAIObject {
-    unsigned char unknown00[168];
-    CVector3 velocity;
-    CVector3 GetVelocity() const { return velocity; }
-};
-
 #include "game/CAIFilterObject.h"
 
 
@@ -156,12 +150,8 @@ struct CAIObject {
 /* File-local in bsbifunc.cpp (defined with FireProjectile); declared non-static here. */
 void AdjustAim(CVector3& dir, float accuracy);
 
-class CAISplinePathSegment {
-public:
-    void Expand(float, CVector3&);
+#include "game/CAISplinePathSegment.h"
 
-    unsigned char unknown00[72];
-};
 
 #include "game/CAISplinePath.h"
 #include "game/CAISplinePathManager.h"

@@ -19,14 +19,8 @@ extern "C" double tan(double);
 #include "game/CDrawContext.h"
 
 
-struct _spritepolyvert {
-    float u;
-    float v;
-    float x;
-    float y;
-    float z;
-    unsigned long color;
-};
+#include "game/_spritepolyvert.h"
+
 
 #include "game/CSprite.h"
 

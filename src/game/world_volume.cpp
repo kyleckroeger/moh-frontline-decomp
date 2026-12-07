@@ -58,7 +58,8 @@ class CDrawContext;
 #include "game/IVolume.h"
 
 
-class CCSGVolume : public IVolume {};
+#include "game/CCSGVolume.h"
+
 class CCDBObject : public IVolume {};
 
 namespace dwi {

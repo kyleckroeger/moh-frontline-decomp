@@ -75,32 +75,8 @@ public:
     IVolume* GetSubVolume(int) const;
 };
 
-class CCSGVolume : public IVolume {
-public:
-    virtual ~CCSGVolume();
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    void GetExtents(CVector3&, CVector3&) const;
-    virtual int TestCollision(const CCSGVolume&, CCollision&, bool) const;
-    int TestCollision(const CAnimatedVolume&, CCollision&, bool) const;
-    int TestCollision(const CWorldVolume&, CCollision&, bool) const;
-    int TestCollision(const CVolFiber&, CCollision&, bool) const;
-    int TestCollision(const CTriangle&, CCollision&, bool) const;
-    int TestCollision(const CPlane&, CCollision&, bool) const;
-    int TestCollision(CVector3, CCollision&, bool) const;
-    int TestCollision(const CCDBObject&, CCollision&, bool) const;
-    int TestCollision(const CVolCapsule&, CCollision&, bool) const;
-    int TestCollision(const CVolSphere&, CCollision&, bool) const;
-    int TestCollision(const CVolBox&, CCollision&, bool) const;
-    int TestCollision(const IVolume&, CCollision&, bool) const;
-    int TestCollision(const CLine3&, CCollision&, bool) const;
-    int CheckContacts(int*, float*, CCollision*, int, CCollision&, bool) const;
-    void Init(int, CHierObject*);
-    CCSGVolume();
+#include "game/CCSGVolume.h"
 
-    CHierObject* m_object;
-    int m_count;
-};
 
 CCSGVolume::CCSGVolume() : m_object(0), m_count(0) {
 }

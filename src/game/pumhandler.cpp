@@ -81,14 +81,8 @@ const char* TLT_LoadFileFromLevelBigFile(const char*, int*);
 #include "game/CRenderBin.h"
 
 
-struct _spritepolyvert {
-    float u;
-    float v;
-    float x;
-    float y;
-    float z;
-    unsigned long color;
-};
+#include "game/_spritepolyvert.h"
+
 
 #include "game/CSprite.h"
 
@@ -107,12 +101,8 @@ struct ViewportView {
     unsigned char unknown18[88];
 };
 
-class Pause {
-public:
-    bool bIsGamePaused();
+#include "game/Pause.h"
 
-    unsigned char unknown00[152];
-};
 
 #include "game/CPlayerObject.h"
 

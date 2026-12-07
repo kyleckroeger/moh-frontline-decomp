@@ -16,16 +16,8 @@
 #include "game/CColor.h"
 
 
-class CFaderControl {
-public:
-    CFaderControl(CColor, CColor, float);
-    virtual void Update(float);
+#include "game/CFaderControl.h"
 
-    CColor m_from;
-    CColor m_to;
-    float m_duration;
-    float m_time;
-};
 
 class CScreenFlash : public CFaderControl {
 public:

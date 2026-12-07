@@ -168,7 +168,8 @@ public:
 
 class CVolCapsule : public IVolume {};
 class CWorldVolume : public IVolume {};
-class CCSGVolume : public IVolume {};
+#include "game/CCSGVolume.h"
+
 #include "game/CVolSphere.h"
 
 #include "game/CAnimatedVolume.h"

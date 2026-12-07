@@ -54,10 +54,8 @@ class IVolume;
 #include "game/IVolume.h"
 
 
-class CCSGVolume : public IVolume {
-public:
-    virtual ~CCSGVolume();
-};
+#include "game/CCSGVolume.h"
+
 
 #include "game/CCDBObject.h"
 

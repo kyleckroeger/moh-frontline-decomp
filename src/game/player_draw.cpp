@@ -17,14 +17,8 @@
 // the callee-saved registers.
 #include "game/DwiHashMap.h"
 
-struct _spritepolyvert {
-    float u;
-    float v;
-    float x;
-    float y;
-    float z;
-    unsigned long color;
-};
+#include "game/_spritepolyvert.h"
+
 
 #include "game/CScreen.h"
 
@@ -50,12 +44,8 @@ struct ViewportView {
 
 extern ViewportView g_viewport;
 
-class Pause {
-public:
-    bool bIsGamePaused();
+#include "game/Pause.h"
 
-    unsigned char unknown00[152];
-};
 
 extern Pause g_Pause;
 

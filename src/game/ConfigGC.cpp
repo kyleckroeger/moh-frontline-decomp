@@ -196,14 +196,8 @@ extern CInputManager g_inputMgr;
 #include "game/CScreen.h"
 
 /* inferred: the sprite's size bitfields at +0x60 */
-struct _spritepolyvert {
-    float u;
-    float v;
-    float x;
-    float y;
-    float z;
-    unsigned long color;
-};
+#include "game/_spritepolyvert.h"
+
 
 class CSprite {
 public:

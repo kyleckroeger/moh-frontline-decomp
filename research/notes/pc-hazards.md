@@ -76,6 +76,12 @@ BSGO_Destructable store (CThrownObject derives from CStaticObject: implicit upca
 | ShellMenu_savegame, ShellMenu_load, ShellMenu_fade, ShellMenu_cardquery | include/game/CShellMenu.h (everything before `m_crc`, +0x18dc) | The save data is CShellMenu's own bytes up to m_crc, written to and read from the memory card raw, with a CRC over them (DataCRC). It holds bit-field records (StarLevelsInBits, UnlockedLevelsInBits, ShellSecretsInBits, ShellMedalsInBits, the +0x218 flags) whose bit order follows the GameCube's big-endian allocation, and big-endian ints. | A PC save format: either keep PC saves PC-only (any layout, CRC over the PC bytes), or convert field by field to read GameCube saves. (hB9) |
 | MemoryCardGC vs CMemoryCard.h | src/game/MemoryCardGC.cpp (own view, `CARDFileInfo m_fileInfo`); include/game/CMemoryCard.h (`unsigned char m_fileInfo[20]`) | The defining file keeps its own view with the SDK's CARDFileInfo; the shared header declares the same 20 bytes. | If the port's CARDFileInfo is not 20 bytes, the two views disagree: give CMemoryCard.h the port's type (or move MemoryCardGC onto the header). (hB9) |
 
+## Colour words whose byte order is the GameCube's
+
+| Unit(s) | Where | What | Port needs |
+|---|---|---|---|
+| ConfigGC, Moh2, Pause, ShellMenu_update, player_draw, player_weapon_draw, pumhandler, TibPolygon_process | include/game/_spritepolyvert.h (`unsigned long color`, +0x14) | The vertex colour is one word so that the vertex tables can be aggregates (`{u, v, x, y, z, 0x80808040}`); CSprite::DrawPoly reads it as the bytes r, g, b, a (sprite.cpp's CColor). On the GameCube 0x80808040 is r=g=b=0x80, a=0x40; little-endian it is a=0x80, r=0x40. TibPolygon_process writes the bytes through `(unsigned char*)&color` (the same bytes on both). | Write the initialisers byte-order-independent (a CColor, or a macro packing r, g, b, a for the host), or have the PC DrawPoly read the word as 0xRRGGBBAA. (hB10) |
+
 ## Functions whose result is read but which return nothing
 
 None open. CAnimObject::SetAnimationState (decision (af)) is declared `long` and anim_obj's body returns the value the
