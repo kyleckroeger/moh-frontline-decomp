@@ -783,6 +783,15 @@ Coordinator decisions (reversible):
 (dc) A changed draft loses its proof mark by design. It is re-proved before landing (or by the next drafts agent).
 The slot goes to pD2 (port docs refresh); mN2 (row 45's q1 lead, then row 32) takes the next free slot.
 
+mO done 12-07 (3f57ba96): row 85 BSFileReadClass draft 187 -> 110. Row 30 not worked. Relaunched as mO2 (row 85 has
+big momentum); mN2 (row 45's q1 lead, row 32) takes the next free slot.
+18. (mO, row 85) The best form reads the count through `inline const int& Swapped(int v) { SwapInPlace(v); return v; }`:
+   a reference to the inline's own by-value parameter. That is a DANGLING REFERENCE in standard C++ (CW warns), though
+   it adds no code or storage and is the only form found that gives the original's memory read. It is undefined
+   behaviour, so a modern PC compiler could miscompile the port. Coordinator's suggestion: allow it only behind a
+   port-safe spelling (e.g. a GAME_* macro that returns by value when the port builds), with a pc-hazards.md entry.
+   Waiting for the maintainer; it only matters if row 85 reaches 0.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
