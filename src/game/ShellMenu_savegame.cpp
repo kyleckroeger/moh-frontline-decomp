@@ -64,40 +64,22 @@ public:
 
 #include "game/CMemoryCard.h"
 
-class CShellMenu {
-public:
-    int MemoryCardSaveGame(int, int, char*);
-    inline unsigned long DataCRC(unsigned char*, unsigned long) const;
-    bool IsSlotOpen(int slot) {
-        if (slot != m_card->GetPort() && !m_card->OpenSlot(slot))
-            return false;
-        return true;
-    }
-    bool SavePrefsFile(int slot) {
-        struct {
-            unsigned char file;
-            char tag[11];
-        } prefs;
-        if (!IsSlotOpen(slot))
-            return false;
-        if (!m_card->ArePrefsPresent())
-            m_card->CreatePrefs();
-        prefs.file = m_prefsFile;
-        strncpy(prefs.tag, "Frontline", 9);
-        return m_card->SavePrefs((unsigned char*)&prefs, 12);
-    }
-    int FreeMemory(int slot) {
-        if (IsSlotOpen(slot))
-            return m_card->GetAvailableMemory();
-        return 0;
-    }
+#include "game/CShellMenu.h"
 
-    unsigned char m_savedData[6364];
-    unsigned long m_crc;
-    unsigned char m_afterSaved[44];
-    CMemoryCard* m_card;
-    unsigned char m_prefsFile;
-};
+// Inferred (no symbol): declared inline in CShellMenu.h; its library calls are declared here.
+inline bool CShellMenu::SavePrefsFile(int slot) {
+    struct {
+        unsigned char file;
+        char tag[11];
+    } prefs;
+    if (!IsSlotOpen(slot))
+        return false;
+    if (!m_card->ArePrefsPresent())
+        m_card->CreatePrefs();
+    prefs.file = m_prefsFile;
+    strncpy(prefs.tag, "Frontline", 9);
+    return m_card->SavePrefs((unsigned char*)&prefs, 12);
+}
 
 unsigned long CShellMenu::DataCRC(unsigned char* data, unsigned long size) const {
     CRCModelView* crc = new CRCModelView;

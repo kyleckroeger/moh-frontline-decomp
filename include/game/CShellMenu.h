@@ -13,6 +13,7 @@
 
 #include "game/IStudio.h"
 #include "game/CUserMessageTable.h"
+#include "game/CMemoryCard.h"
 
 class CMemoryCard;
 class CPlayerObject;
@@ -125,6 +126,11 @@ struct AudioOptionsView {
         if (this)
             m_settings[index] = value;
     }
+    // Inferred (ShellMenu_audioset): Set with the value by reference.
+    void Store(int index, const unsigned char& value) {
+        if (this)
+            m_settings[index] = value;
+    }
 };
 
 // The controller options (ShellMenu_options).
@@ -164,30 +170,27 @@ struct FinishedLevelView {
     unsigned char unknownb9[3];
 };
 
-// A multiplayer player's settings (ShellMenu_ctor, _mp).
+// A multiplayer player's settings (ShellMenu_ctor, _mp, _sku).
 struct MPPlayerView {
     int id;
     int character;
     char name[11];
-    unsigned char flag13;
-    unsigned char flag14;
-    unsigned char flag15;
-    unsigned char flag16;
-    unsigned char flag17;
-    unsigned char flag18;
+    unsigned char advanced[5];              // +0x13
+    unsigned char controller;               // +0x18
 };
 
-// A multiplayer player's stats (ShellMenu_levels; ShellMenu_ctor writes id).
+// A multiplayer player's stats (ShellMenu_levels, _mp, _sku, _stats).
 struct MPPlayerStatsView {
-    unsigned char unknown000[32];
-    int weaponKills[45];
+    int shotsFired;
+    int hitLocations[7];
+    int weaponKills[45];                    // +0x20
     int victims[4];
     int kills;
     int teamKills;
     int score;
     int teamScore;
     int deaths;
-    int id;                                 // +0xf8
+    int lastShooter;                        // +0xf8
     bool winner;
     unsigned char unknown0fd[3];
 };
@@ -255,6 +258,13 @@ public:
     // Inferred (no symbol): the CRC-32 of the save data that CheckDataCRC inlines; declared inline here and defined,
     // with the same body, by each fragment that uses it (ShellMenu_load, _fade, _savegame), as decision (z3).
     inline unsigned long DataCRC(unsigned char*, unsigned long) const;
+    // Inferred (no symbol): ShellMenu_portcheck's "Formatting" and format-failed message boxes, declared inline here and defined there.
+    inline void ShowFormatting(CFont&, int);
+    inline void ShowFormatFailed(CFont&, char);
+    // Inferred (no symbol): the preferences file's load and save (they call strncmp/strncpy, which the fragments
+    // declare differently): declared inline here, defined by ShellMenu_autoload and ShellMenu_savegame.
+    inline bool LoadPrefsNow();
+    inline bool SavePrefsFile(int);
     void LoadData();
     void SaveData();
     bool MemoryCardBootUpPortCheck(int);
@@ -330,6 +340,56 @@ public:
     CShellMenu();
     void GetLevelUnlockedStatus(int*);
     void GetAllLevelsStarStatus(int*);
+
+    // Inferred (ruling 11; name inferred from ShellMenu_autoload): no symbol. Opens the memory card slot unless it is
+    // the open one. The card helpers below (inferred names) are the in-class inlines the card screens share.
+    bool IsSlotOpen(int slot) {
+        if (slot != m_card->GetPort() && !m_card->OpenSlot(slot))
+            return false;
+        return true;
+    }
+
+    // Inferred (ruling 11; name inferred from ShellMenu_autoload): no symbol.
+    int IsFormated(int slot) {
+        if (IsSlotOpen(slot))
+            return m_card->IsFormated();
+        return 0;
+    }
+
+    // Inferred (ruling 11; name inferred from ShellMenu_autoload): no symbol.
+    bool ArePrefsPresent(int slot) {
+        if (IsSlotOpen(slot))
+            return m_card->ArePrefsPresent();
+        return false;
+    }
+
+    // Inferred (ruling 11; name inferred from ShellMenu_autoload): no symbol.
+    bool LoadPrefs(int slot) {
+        if (!IsSlotOpen(slot))
+            return false;
+        return LoadPrefsNow();
+    }
+
+    // Inferred (ruling 11; name inferred from ShellMenu_savegame): no symbol.
+    int FreeMemory(int slot) {
+        if (IsSlotOpen(slot))
+            return m_card->GetAvailableMemory();
+        return 0;
+    }
+
+    // Inferred (ruling 11; name inferred from ShellMenu_portcheck): no symbol.
+    bool FormatCard(int slot) {
+        if (IsSlotOpen(slot))
+            return m_card->Format();
+        return false;
+    }
+
+    // Inferred (ruling 11; name inferred from ShellMenu_corrupt): no symbol.
+    bool DeleteGame(int slot, int file) {
+        if (IsSlotOpen(slot))
+            return m_card->DeleteSaveGame(file);
+        return false;
+    }
 
     unsigned char m_currentControllerSetting;   // +0x0000
     unsigned char m_currentDifficulty;

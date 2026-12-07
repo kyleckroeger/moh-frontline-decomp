@@ -37,15 +37,9 @@ void* memcpy(void*, const void*, unsigned long);
 
 
 /* inferred: the shell's effects volume setting (+40, 1..7) */
-class CShellMenu {
-public:
-    unsigned char unknown0000[40];
-    unsigned char m_sfxSetting;
-    unsigned char unknown0029[6611];
-};
+#include "game/CShellMenu.h"
 
 extern CScreenFieldMode g_screen;
-extern CShellMenu g_Shell;
 float MathFunRandomReal(float, float);
 void SoundGetVolumes(float&, float&);
 int AEMS_SendEvent(void*);
@@ -159,7 +153,7 @@ void DisplayLandmarkStamp(float dt) {
                     float sfx;
                     float music;
                     SoundGetVolumes(sfx, music);
-                    sfx = (float)(g_Shell.m_sfxSetting - 1) / 6.0f;
+                    sfx = (float)((unsigned char)g_Shell.m_audio.m_settings[0] - 1) / 6.0f;
                     sfx *= 0.25f;
                     int event[10] = {7, 3, 0, 0x1000, 0, 0, 0x9c4, 0, 0, 0};
                     event[2] = sound;
@@ -198,7 +192,7 @@ void DisplayTimeStamp(float dt) {
                     float sfx;
                     float music;
                     SoundGetVolumes(sfx, music);
-                    sfx = (float)(g_Shell.m_sfxSetting - 1) / 6.0f;
+                    sfx = (float)((unsigned char)g_Shell.m_audio.m_settings[0] - 1) / 6.0f;
                     sfx *= 0.25f;
                     int event[10] = {7, 3, 0, 0x1000, 0, 0, 0x9c4, 0, 0, 0};
                     event[2] = sound;

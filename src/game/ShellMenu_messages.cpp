@@ -8,49 +8,14 @@
 // totals at +44 and the level at +288, keep the chosen message indices. The
 // file name is this project's; the original record is ShellMenu.cpp.
 // CShellMenu and the functions are named by the mangled symbols; the members,
-// the records, the string table and its inline lookup are inferred views
-// (members at their offsets, names not original).
+// the records (ShellStatsView), the string table (CUserMessageTable) and its
+// inline lookup are inferred (the shared CShellMenu.h; names not original).
 extern char* emptyString;
 
-struct ShellStatsView {
-    unsigned int m_value00;
-    unsigned char unknown04[16];
-    unsigned int m_eval[7];
-    unsigned char unknown30[12];
-    unsigned int m_weaponKills[45];
-    unsigned char m_weaponMessage;
-    unsigned char m_evalMessage;
-    unsigned char unknownf2[2];
-};
-
-struct ShellStringView {
-    char* text;
-    unsigned char unknown4[4];
-};
 
 extern "C" int rand();
 
-class CShellMenu {
-public:
-    char* GetWeaponMessageForTotalStats();
-    char* GetEvalMessageForTotalStats();
-    char* GetWeaponMessage();
-    char* GetEvalMessage();
-
-    char* GetString(int index) {
-        if (index < m_stringCount)
-            return m_strings[index].text;
-        return 0;
-    }
-
-    unsigned char unknown0000[44];
-    ShellStatsView m_totalStats;
-    ShellStatsView m_levelStats;
-    unsigned char unknown0214[6064];
-    ShellStringView* m_strings;
-    unsigned char unknown19c8[8];
-    int m_stringCount;
-};
+#include "game/CShellMenu.h"
 
 char* CShellMenu::GetWeaponMessageForTotalStats() {
     int i = 0;
@@ -62,33 +27,33 @@ char* CShellMenu::GetWeaponMessageForTotalStats() {
             weapon = i;
         }
     }
-    if (!m_totalStats.m_value00 || weapon == -1)
+    if (!m_totalStats.m_shotsFired || weapon == -1)
         return emptyString;
-    m_totalStats.m_weaponMessage = weapon;
-    return GetString(m_totalStats.m_weaponMessage + 407);
+    m_totalStats.m_weapon = weapon;
+    return m_messages.GetMessage(m_totalStats.m_weapon + 407);
 }
 
 char* CShellMenu::GetEvalMessageForTotalStats() {
     bool empty;
-    if (m_totalStats.m_eval[0])
+    if (m_totalStats.m_shotLocations[0])
         empty = false;
-    else if (m_totalStats.m_eval[3])
+    else if (m_totalStats.m_shotLocations[3])
         empty = false;
-    else if (m_totalStats.m_eval[6])
+    else if (m_totalStats.m_shotLocations[6])
         empty = false;
-    else if (m_totalStats.m_eval[4])
+    else if (m_totalStats.m_shotLocations[4])
         empty = false;
-    else if (m_totalStats.m_eval[1])
+    else if (m_totalStats.m_shotLocations[1])
         empty = false;
-    else if (m_totalStats.m_eval[5])
+    else if (m_totalStats.m_shotLocations[5])
         empty = false;
-    else if (m_totalStats.m_eval[2])
+    else if (m_totalStats.m_shotLocations[2])
         empty = false;
     else
         empty = true;
     if (empty)
         return emptyString;
-    return GetString(m_totalStats.m_evalMessage + 372);
+    return m_messages.GetMessage(m_totalStats.m_evaluation + 372);
 }
 
 char* CShellMenu::GetWeaponMessage() {
@@ -101,23 +66,23 @@ char* CShellMenu::GetWeaponMessage() {
             weapon = i;
         }
     }
-    if (!m_levelStats.m_value00 || weapon == -1)
+    if (!m_levelStats.m_shotsFired || weapon == -1)
         return emptyString;
-    m_levelStats.m_weaponMessage = weapon;
-    return GetString(m_levelStats.m_weaponMessage + 407);
+    m_levelStats.m_weapon = weapon;
+    return m_messages.GetMessage(m_levelStats.m_weapon + 407);
 }
 
 char* CShellMenu::GetEvalMessage() {
     unsigned int most = 0;
     int eval = 0;
     for (int i = 0; i < 7; i++) {
-        if (m_levelStats.m_eval[i] > most) {
-            most = m_levelStats.m_eval[i];
+        if (m_levelStats.m_shotLocations[i] > most) {
+            most = m_levelStats.m_shotLocations[i];
             eval = i;
         }
     }
-    m_levelStats.m_evalMessage = eval * 5 + rand() % 5;
-    if (!m_levelStats.m_value00)
+    m_levelStats.m_evaluation = eval * 5 + rand() % 5;
+    if (!m_levelStats.m_shotsFired)
         return emptyString;
-    return GetString(m_levelStats.m_evalMessage + 372);
+    return m_messages.GetMessage(m_levelStats.m_evaluation + 372);
 }

@@ -2825,3 +2825,18 @@ AISplinePath_segment (weak copies, z5); cdbobject_leaf (its CVector3 view is ali
 16-aligned); cdbgeom (by-value operators match, but the weak Normalize copy pools 4 more .sdata2 bytes: needs a
 project_build feature); makenoise (a temp the original keeps in memory); player_vec_add/_sub/fastvec/sqrtf are weak
 copies that only the player.cpp merge places. Details: scratch/port1/hC3/notes.md, WIP in scratch/port1/hC3/wip/.
+- hB9 batch 7: CShellMenu.h gets the card screens' in-class helpers as inferred inlines (ruling 11): IsSlotOpen
+  (ShellMenu_card's SelectCardPort is the same body; corrupt's compares in the other order and still matches),
+  IsFormated, ArePrefsPresent, LoadPrefs, FreeMemory, FormatCard, DeleteGame, AudioOptionsView::Store; and declares
+  inline, (z3)-like, LoadPrefsNow/SavePrefsFile (defined by ShellMenu_autoload/_savegame: they call strncmp/strncpy,
+  which the SDK's string.h declares with size_t = unsigned int and many fragments with unsigned long, so the header
+  cannot declare them) and ShowFormatting/ShowFormatFailed (ShellMenu_portcheck). CShellMenu.h now includes
+  CMemoryCard.h. ShellMenu's +532 record is m_options (ControllerOptionsView::Set). 6 more own views moved (autoload,
+  savegame, corrupt, portcheck, ShellMenu, audioset): 45 of 75. 10 includers relabelled (decision (p)).
+- hB9 batch 8: CShellMenu.h's multiplayer records named from their users (decision (c)): MPPlayerView advanced[5]
+  (+0x13) and controller (+0x18) (ShellMenu_mp, _sku), MPPlayerStatsView shotsFired, hitLocations[7] (indexed by
+  EShotLocations in Add_MPShotLocation), lastShooter (+0xf8; ShellMenu_stats sets it, the ctor resets it to -1).
+  7 more own views moved (52 of 75): ShellMenu_messages (the string lookup is CUserMessageTable::GetMessage),
+  UserInterface_xfilestime (reads m_audio.m_settings[0] as unsigned char), ShellMenu_mp (its sound-mode read is
+  AudioOptionsView::Get(2)), ShellMenu_stats, UserInterface_score, bsbifunc_soundoffset (m_players[i].character),
+  player_respawn (relabelled, (p)). header_change: 50 includers unchanged.

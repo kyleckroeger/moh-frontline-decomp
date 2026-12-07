@@ -34,30 +34,8 @@ void SoundSetVolumes(float, float);
 void SoundSetMode(ESoundMode);
 extern "C" void OSSetSoundMode(unsigned long);
 
-struct AudioOptionsView {
-    signed char m_settings[3];
 
-    signed char Get(int index) { return this == 0 ? -1 : m_settings[index]; }
-    void Set(int index, unsigned char value) {
-        if (this)
-            m_settings[index] = value;
-    }
-    void Store(int index, const unsigned char& value) {
-        if (this)
-            m_settings[index] = value;
-    }
-};
-
-class CShellMenu {
-public:
-    void ResetAudio();
-    void SetMusicValue(int);
-    void SetSoundFXValue(int);
-    void SetupAudioSettings(int*);
-
-    unsigned char unknown0000[40];
-    AudioOptionsView m_audio;
-};
+#include "game/CShellMenu.h"
 
 void CShellMenu::ResetAudio() {
     int settings[3];

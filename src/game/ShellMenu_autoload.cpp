@@ -26,54 +26,25 @@ void TLT_CloseFile(void*);
 
 #include "game/CMemoryCard.h"
 
-class CShellMenu {
-public:
-    int MemoryCardAutoLoad(int);
-    int MemoryCardLoadGame(int, unsigned int);
-    void CorruptFileDialog(char*, char, char*, int, bool, int, const char*, const char*);
-    bool IsSlotOpen(int slot) {
-        if (slot != m_card->GetPort() && !m_card->OpenSlot(slot))
-            return false;
-        return true;
-    }
-    int IsFormated(int slot) {
-        if (IsSlotOpen(slot))
-            return m_card->IsFormated();
-        return 0;
-    }
-    bool ArePrefsPresent(int slot) {
-        if (IsSlotOpen(slot))
-            return m_card->ArePrefsPresent();
+#include "game/CShellMenu.h"
+
+// Inferred (no symbol): declared inline in CShellMenu.h; its library calls are declared here.
+inline bool CShellMenu::LoadPrefsNow() {
+    struct {
+        unsigned char file;
+        char tag[11];
+    } prefs;
+    if (!m_card->LoadPrefs((unsigned char*)&prefs, 12)) {
+        DebugMsg("m_MemoryCard->LoadPrefs() return false\n");
         return false;
     }
-    bool LoadPrefsNow() {
-        struct {
-            unsigned char file;
-            char tag[11];
-        } prefs;
-        if (!m_card->LoadPrefs((unsigned char*)&prefs, 12)) {
-            DebugMsg("m_MemoryCard->LoadPrefs() return false\n");
-            return false;
-        }
-        if (strncmp(prefs.tag, "Frontline", 9) != 0) {
-            DebugMsg("Prefs file is corrupted since I can't find the frontline signature\n");
-            return false;
-        }
-        m_prefsFile = prefs.file;
-        return true;
+    if (strncmp(prefs.tag, "Frontline", 9) != 0) {
+        DebugMsg("Prefs file is corrupted since I can't find the frontline signature\n");
+        return false;
     }
-    bool LoadPrefs(int slot) {
-        if (!IsSlotOpen(slot))
-            return false;
-        return LoadPrefsNow();
-    }
-
-    unsigned char unknown0000[6412];
-    CMemoryCard* m_card;
-    unsigned char m_prefsFile;
-    unsigned char unknown1911[179];
-    CUserMessageTable m_messages;
-};
+    m_prefsFile = prefs.file;
+    return true;
+}
 
 int CShellMenu::MemoryCardAutoLoad(int slot) {
     if (!IsSlotOpen(slot))

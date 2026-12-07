@@ -30,82 +30,21 @@ public:
 
 extern CDeviceManager g_inputMgr;
 
-struct MPPlayerSettingsView {
-    int teamColor;
-    int model;
-    char name[11];
-    unsigned char advanced[5];
-    unsigned char controller;
-    unsigned char unknown19[3];
-};
-
-struct MPStatsView {
-    int shots;
-    int hits[7];
-    unsigned char unknown20[196];
-    int stats[5];
-    unsigned char unknownf8[8];
-};
-
-struct SoundOptionsView {
-    unsigned char unknown0[2];
-    signed char mode;
-};
-
-class CShellMenu {
-public:
-    void PassMP_StatsToIStudio(int, int*);
-    int Get_NumPlayers();
-    void Pass_ActiveWindowsToIStudio(int*);
-    void Save_ActiveWindowsFromIStudio(int*);
-    void SetActivePlayers(int*);
-    void PassMultiPlayerLevelSettingsToIStudio(int*);
-    void SetupMultiPlayerLevelSettings(int*);
-    int PassPlayersMultiPlayerControllerValue(int);
-    void SetupPlayersMultiPlayerControllerValue(int, int);
-    int PassPlayersModelAndTeamColorSettingForMultiplayer(int, int*);
-    void SetupPlayersModelAndTeamColorSettingForMultiplayer(int, int*);
-    void PassPlayersMultiPlayerName(int, char*);
-    void SetupPlayersMultiPlayerName(int, char*);
-    int PassPlayersAdvancedMultiPlayerSettingToIStudio(int, int*);
-    void SetupPlayersAdvancedMultiPlayerSettings(int, int*);
-    int GetSoundModeValue();
-
-    SoundOptionsView* GetSoundOptions() { return &m_soundOptions; }
-
-    unsigned char unknown0000[40];
-    SoundOptionsView m_soundOptions;
-    unsigned char unknown002b[5097];
-    int m_activeWindowCount;
-    int m_levelSetting0;
-    int unknown1418;
-    int m_levelSetting1;
-    int m_levelSetting2;
-    int m_levelSetting3;
-    int m_levelFlag2;
-    int m_levelFlag3;
-    int m_levelSetting4;
-    int m_levelSetting5;
-    int m_advanced[4];
-    MPPlayerSettingsView m_players[4];
-    int m_activePlayers[4];
-    MPStatsView m_mpStats[4];
-    int m_activeWindows[4];
-};
+#include "game/CShellMenu.h"
 
 void CShellMenu::PassMP_StatsToIStudio(int player, int* values) {
     int stats[6];
-    stats[0] = m_mpStats[player].stats[0];
-    stats[1] = m_mpStats[player].stats[1];
-    stats[2] = m_mpStats[player].stats[2];
-    stats[3] = m_mpStats[player].stats[3];
-    stats[4] = m_mpStats[player].stats[4];
+    stats[0] = m_mpStats[player].kills;
+    stats[1] = m_mpStats[player].teamKills;
+    stats[2] = m_mpStats[player].score;
+    stats[3] = m_mpStats[player].teamScore;
+    stats[4] = m_mpStats[player].deaths;
     float accuracy = 0.0f;
-    if (m_mpStats[player].shots > 0) {
+    if (m_mpStats[player].shotsFired > 0) {
         float hits = 0.0f;
         for (int i = 0; i < 7; i++)
-            hits += m_mpStats[player].hits[i];
-        accuracy = hits / m_mpStats[player].shots;
+            hits += m_mpStats[player].hitLocations[i];
+        accuracy = hits / m_mpStats[player].shotsFired;
         if (accuracy > 1.0f)
             accuracy = 1.0f;
     }
@@ -162,38 +101,38 @@ void CShellMenu::Save_ActiveWindowsFromIStudio(int* windows) {
 void CShellMenu::SetActivePlayers(int* windows) {
     for (int i = 0; i < 4; i++) {
         if (g_inputMgr.IsReady(i) && windows[i] != 0)
-            m_activePlayers[i] = i;
+            m_teams[i] = i;
         else
-            m_activePlayers[i] = -1;
+            m_teams[i] = -1;
     }
 }
 
 void CShellMenu::PassMultiPlayerLevelSettingsToIStudio(int* out) {
     int values[6];
-    values[0] = m_levelSetting0;
-    values[1] = m_levelSetting1;
-    values[2] = m_levelSetting2;
-    values[3] = m_levelSetting3;
-    values[4] = m_levelSetting4;
-    values[5] = m_levelSetting5;
+    values[0] = m_weaponSetID;
+    values[1] = m_mpStage;
+    values[2] = m_timeLimit;
+    values[3] = m_scoreLimit;
+    values[4] = m_friendlyFire;
+    values[5] = m_musicTrack;
     memcpy(out, values, sizeof(values));
 }
 
 void CShellMenu::SetupMultiPlayerLevelSettings(int* in) {
-    m_levelSetting0 = in[0];
-    m_levelSetting1 = in[1];
-    m_levelSetting2 = in[2];
-    m_levelSetting3 = in[3];
-    m_levelSetting4 = in[4];
-    m_levelSetting5 = in[5];
-    if (m_levelSetting2 > 0)
-        m_levelFlag2 = 1;
+    m_weaponSetID = in[0];
+    m_mpStage = in[1];
+    m_timeLimit = in[2];
+    m_scoreLimit = in[3];
+    m_friendlyFire = in[4];
+    m_musicTrack = in[5];
+    if (m_timeLimit > 0)
+        m_timeLimitOn = 1;
     else
-        m_levelFlag2 = 0;
-    if (m_levelSetting3 > 0)
-        m_levelFlag3 = 1;
+        m_timeLimitOn = 0;
+    if (m_scoreLimit > 0)
+        m_useScoreLimit = 1;
     else
-        m_levelFlag3 = 0;
+        m_useScoreLimit = 0;
 }
 
 int CShellMenu::PassPlayersMultiPlayerControllerValue(int player) {
@@ -206,15 +145,15 @@ void CShellMenu::SetupPlayersMultiPlayerControllerValue(int player, int value) {
 
 int CShellMenu::PassPlayersModelAndTeamColorSettingForMultiplayer(int player, int* out) {
     int values[2];
-    values[0] = m_players[player].model;
-    values[1] = m_players[player].teamColor;
+    values[0] = m_players[player].character;
+    values[1] = m_players[player].id;
     memcpy(out, values, sizeof(values));
     return 2;
 }
 
 void CShellMenu::SetupPlayersModelAndTeamColorSettingForMultiplayer(int player, int* in) {
-    m_players[player].model = in[0];
-    m_players[player].teamColor = in[1];
+    m_players[player].character = in[0];
+    m_players[player].id = in[1];
 }
 
 void CShellMenu::PassPlayersMultiPlayerName(int player, char* out) {
@@ -233,7 +172,7 @@ int CShellMenu::PassPlayersAdvancedMultiPlayerSettingToIStudio(int player, int* 
     values[2] = m_players[player].advanced[2];
     values[3] = m_players[player].advanced[3];
     values[4] = m_players[player].advanced[4];
-    values[5] = m_advanced[player];
+    values[5] = m_handicaps[player];
     memcpy(out, values, sizeof(values));
     return 6;
 }
@@ -244,11 +183,11 @@ void CShellMenu::SetupPlayersAdvancedMultiPlayerSettings(int player, int* in) {
     m_players[player].advanced[2] = in[2];
     m_players[player].advanced[3] = in[3];
     m_players[player].advanced[4] = in[4];
-    m_advanced[player] = in[5];
+    m_handicaps[player] = in[5];
 }
 
 int CShellMenu::GetSoundModeValue() {
-    signed char mode = !GetSoundOptions() ? -1 : m_soundOptions.mode;
+    signed char mode = m_audio.Get(2);
     switch (mode) {
     case 0:
         return 1;

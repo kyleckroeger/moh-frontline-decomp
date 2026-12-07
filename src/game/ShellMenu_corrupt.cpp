@@ -33,25 +33,7 @@ void SendRenderList();
 extern CScreenFieldMode g_screen;
 extern CInputManager g_inputMgr;
 
-class CShellMenu {
-public:
-    void CorruptFileDialog(char*, char, char*, int, bool, int, const char*, const char*);
-    bool DeleteGame(int slot, int file) {
-        if (IsSlotOpen(slot))
-            return m_card->DeleteSaveGame(file);
-        return false;
-    }
-    bool IsSlotOpen(int slot) {
-        if (m_card->GetPort() != slot && !m_card->OpenSlot(slot))
-            return false;
-        return true;
-    }
-
-    unsigned char unknown0000[6412];
-    CMemoryCard* m_card;
-    unsigned char unknown1910[180];
-    CUserMessageTable m_messages;
-};
+#include "game/CShellMenu.h"
 
 void CShellMenu::CorruptFileDialog(char* message, char, char*, int slot, bool game, int file, const char* line1,
                                    const char* line2) {

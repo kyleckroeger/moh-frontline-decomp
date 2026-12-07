@@ -46,26 +46,7 @@ void OSResetSystem(int, unsigned long, int);
 void TLT_CloseFile(void*);
 #include "game/CMemoryCard.h"
 bool MemoryCardSlotOkForStartup(CMemoryCard*, int, int, int, int*, bool*, int*, bool*, bool*, bool*, bool*, int*, bool*, bool*);
-class CShellMenu {
-public:
-    bool MemoryCardBootUpPortCheck(int);
-    inline void ShowFormatting(CFont&, int);
-    inline void ShowFormatFailed(CFont&, char);
-    bool IsSlotOpen(int slot) {
-        if (slot != m_card->GetPort() && !m_card->OpenSlot(slot))
-            return false;
-        return true;
-    }
-    bool FormatCard(int slot) {
-        if (IsSlotOpen(slot))
-            return m_card->Format();
-        return false;
-    }
-    unsigned char unknown0000[6412];
-    CMemoryCard* m_card;
-    unsigned char unknown1910[180];
-    CUserMessageTable m_messages;
-};
+#include "game/CShellMenu.h"
 #include "game/CScreen.h"
 
 

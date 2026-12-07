@@ -58,24 +58,7 @@ struct ViewportView {
     float height;
 };
 
-struct MPStatsView {
-    unsigned char unknown000[240];
-    int score;
-    unsigned char unknown0f4[8];
-    unsigned char leader;
-    unsigned char unknown0fd[3];
-};
-
-class CShellMenu {
-public:
-    MPStatsView* GetMPPlayerStats(int);
-
-    unsigned char unknown0000[5160];
-    int m_scoreLimit;
-    unsigned char unknown142c[4];
-    int m_useScoreLimit;
-    unsigned char unknown1434[1448];
-};
+#include "game/CShellMenu.h"
 
 #include "game/CPlayerObject.h"
 
@@ -88,7 +71,6 @@ public:
 
 extern int g_NumPlayers;
 extern CScene g_scene;
-extern CShellMenu g_Shell;
 extern ViewportView g_viewport;
 extern CColor teamColors[4];
 // UserInterface.cpp's initialised .data ahead of this part's function static, in
@@ -300,11 +282,11 @@ void UserInterface::DrawScore() {
     int right = (int)(width * viewWidth);
     int top = (int)(height * g_viewport.top);
     int left = (int)(width * g_viewport.left);
-    MPStatsView* stats = g_Shell.GetMPPlayerStats(m_player);
+    MPPlayerStatsView* stats = g_Shell.GetMPPlayerStats(m_player);
     if (g_Shell.m_useScoreLimit)
-        sprintf(buffer, "%d / %d", stats->score, g_Shell.m_scoreLimit);
+        sprintf(buffer, "%d / %d", stats->teamScore, g_Shell.m_scoreLimit);
     else
-        sprintf(buffer, "%d", stats->score);
+        sprintf(buffer, "%d", stats->teamScore);
     float scaleX;
     float scaleY;
     smallMPFont->GetScale(scaleX, scaleY);
@@ -321,7 +303,7 @@ void UserInterface::DrawScore() {
     int textY = top + 16;
     smallMPFont->SetColor(teamColors[player->m_team]);
     smallMPFont->DrawText(textX, textY, buffer);
-    if (stats->leader) {
+    if (stats->winner) {
         memcpy(TempVerts, StarSpriteVerts, sizeof(StarSpriteVerts));
         for (int i = 0; i < 4; i++) {
             TempVerts[i].x = (float)right + (0.75f * TempVerts[i].x + (float)left) - margin - 12.0f;

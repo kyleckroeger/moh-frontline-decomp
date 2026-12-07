@@ -47,19 +47,9 @@ struct TriggerObject_struct {
 
 #include "game/CSoundTable.h"
 
-struct MPPlayerView {
-    int character;
-    unsigned char unknown04[24];
-};
 
-class CShellMenu {
-public:
-    unsigned char unknown0000[5200];
-    MPPlayerView m_mpPlayers[4];
-    unsigned char unknown14c0[1308];
-};
+#include "game/CShellMenu.h"
 
-extern CShellMenu g_Shell;
 extern bool g_bInMultiplayerMode;
 
 int PlayScriptedSound(ISceneNode*, CVector3, const CSoundTable::SSoundParms&, int, BSObject*);
@@ -126,7 +116,7 @@ int PlaySoundFromTriggerOrObject(TriggerObject_struct* trigger, BSObject* script
     if (type == -1 && sound == 82 && node && node->AsPlayerObject()) {
         if (g_bInMultiplayerMode) {
             int index = node->AsPlayerObject()->m_viewport;
-            switch (g_Shell.m_mpPlayers[index].character) {
+            switch (g_Shell.m_players[index].character) {
             case 5:
             case 7:
             case 8:

@@ -61,20 +61,7 @@ struct MPPlayerData;
 
 #include "game/CWeapon.h"
 
-class CShellMenu {
-public:
-    int Get_currentMission();
-    int Get_currentStage();
-    bool ShouldIUsePlayersFinishedLevelData(int, int);
-    int GetPlayersFinishedLevelAmmo(int, int, EWeaponTypes);
-
-    unsigned char unknown0000[5148];
-    int m_mission;
-    int m_stage;
-    unsigned char unknown1424[24];
-    unsigned int m_handicaps[4];
-    unsigned char m_players[4][28];
-};
+#include "game/CShellMenu.h"
 
 struct InputManagerView {
     unsigned char unknown0000[9286];
@@ -83,7 +70,6 @@ struct InputManagerView {
 
 extern int g_bMPEndLevel;
 extern bool g_bInMultiplayerMode;
-extern CShellMenu g_Shell;
 extern InputManagerView g_inputMgr;
 extern int RESPAWN_FIRE_DELAY;
 void RestartPlayer(int);
@@ -224,7 +210,7 @@ void CPlayerObject::Respawn() {
         m_value760 = -1;
         m_pitch = 0.0f;
         g_inputMgr.m_rumble[m_viewport] = 0;
-        InitMultiplayer((MPPlayerData*)g_Shell.m_players[m_controller], true);
+        InitMultiplayer((MPPlayerData*)&g_Shell.m_players[m_controller], true);
         RestartPlayer(m_playerIndex);
     }
 }
@@ -262,8 +248,8 @@ void CPlayerObject::Init() {
         int mission;
         int stage;
         if (g_bInMultiplayerMode) {
-            mission = g_Shell.m_mission;
-            stage = g_Shell.m_stage;
+            mission = g_Shell.m_mpMission;
+            stage = g_Shell.m_mpStage;
         } else {
             mission = g_Shell.Get_currentMission();
             stage = g_Shell.Get_currentStage();
