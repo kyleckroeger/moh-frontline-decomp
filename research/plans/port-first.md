@@ -771,6 +771,10 @@ Coordinator decisions on hA17's questions (reversible):
 (da) A shared CPathNode.h with a three-float position (m_searchNode at +0xc) is the next step; the views that type it as
      CAIFilterRealPosition move to it if byte-exact.
 
+Run 5 (12-07 afternoon, the maintainer approved): the big rows, loop12. mM row 86 RenderSystem (4,532 B); mN rows 32
+cdbgeom (3,856) and 45 box (2,308); mO rows 85 bsfile (3,768) and 30 PATHI_eventstart (2,296). hA18 finishes the header
+line. pD2 (port hand-off docs refresh) takes the first free slot (max 4 agents).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
