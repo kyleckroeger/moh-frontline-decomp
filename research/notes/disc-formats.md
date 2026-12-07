@@ -24,7 +24,7 @@ Ranked by units.
 | weapon parameters | weaponfactory.cpp | weapon property records | 18 / 14 | **game/WeaponProperties.h (done)** | +0x28 mesh, +0x40 sprite (run-time pointers the game writes) | LE, swapped (27 ChangeEndian) |
 | shape files (decal, skybox, particles) | texture_load.cpp, decal, skybox | ShapeFile | 17 / 4 | **game/ShapeFile.h (done; texture image CTextureRecord, ruling 8)** | first shape at +0x14, added on use | BE, raw |
 | collision database (CDB) | compartment_sharedsize.cpp, cdbobject_init.cpp, cdbobject_offsetptr.cpp | CDB, groups, leaves, branches, tris | 11 / 11 | **game/CDBFile.h (done)** | 12+7 offsetPtr | BE, raw |
-| fonts (.gfn) | font.cpp (CFont), MakeFont | FONT, FONTCHAR | 10 / 4 | **game/FontFile.h (done)** | shape offset (+0x1c, added on use); CFont slot +0x70 | BE, raw |
+| fonts (.gfn) | font.cpp (CFont), MakeFont | FONT, FONTCHAR | 10 / 7 | **game/FontFile.h (done; all 7 views, dB4)** | shape offset (+0x1c, added on use); CFont slot +0x70 | BE, raw |
 | skeleton | skeleton.cpp CharRelocateSkeleton | CharSkel_t, joints, hierarchy | 9 / 4 | **game/CharSkel.h (done)** | joint, hierarchy, bone pointers | LE, swapped |
 | prop BSP tree | propdat.cpp LoadPropBSPTree | PBSPHeader, nodes, leaves | 8 / 5 | **game/PropBSP.h (done)** | node/leaf links, 5 leaf lists | LE, swapped |
 | compartment (CPT) | compartment_sharedsize.cpp, compartment_init.cpp, compartment_offsetptr.cpp | CPTHeader, nodes, chunks, swaps, display lists | 9 / 9 | **game/CPTFile.h (done; material image CCPTMatBinRecord, ruling 8)** | 28+9 offsetPtr | BE, raw |
@@ -502,6 +502,19 @@ the token grep looked for `FontFile`/`FontHeader`): font, font_centeredf, font_d
 font_driver (its `font` field is `m_owner`). All four VERIFIED; PC errors unchanged (font 1,
 font_draw 3: declarations, not this format). font_driver's and font_render's `FontDataView`
 (scale at the same offsets) is probably FONT too; not merged.
+- Merged, 2026-12-06 [port dB4]: FontDataView is FONT (colour +0x20, line height +0x24, depth
+  +0x28, scale +0x38), and EA's font library had two more views (fontdraw.cpp's FONT/FONTCHAR,
+  fontkern.cpp's FONTVIEW/FONTCHARVIEW). FontFile.h now has the union of all of them: FONT's glyph
+  count, flags (0x40000 = 16-byte glyphs), ascent/descent, glyph table and kerning offsets;
+  FONTCHAR's code, size, texture position, advance, offsets, kerning count/index and wide advance.
+  The game's old FONTCHAR names had size and texture position swapped (+2/+3 "u, v", +4/+6
+  "width, height"); fontdraw sizes its rectangles with +2/+3 and font_render divides +4/+6 by the
+  texture size, so +2/+3 are `width`/`height` and +4/+6 `u`/`v`; font_draw's and font_driver's
+  packet views are renamed to font_render's names (same order, same code). font_driver's and
+  font_render's CFont views point at `FONT* m_font` (CFont.h's name); font_driver's colour copy is
+  a static inline `GetColor(const FONT*)` (the colour is `unsigned char m_color[4]` in the header
+  because font_render still has its own CColor with a copy constructor). font, font_centeredf,
+  font_draw, font_driver, font_render, fontdraw, fontkern VERIFIED; PC errors unchanged (1/0/3/0/0/0/0).
 
 ### Property data (BPD), partly, 2026-12-06 [port dA2]
 

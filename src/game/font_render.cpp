@@ -74,16 +74,7 @@ public:
     unsigned char* m_cur;
 };
 
-/* Inferred: the font data's colour, height, depth and scale. */
-struct FontDataView {
-    unsigned char unknown00[32];
-    CColor m_color;
-    float m_height;
-    float m_depth;
-    unsigned char unknown2c[12];
-    float m_scaleX;
-    float m_scaleY;
-};
+#include "game/FontFile.h"
 
 /* Inferred: a text run's render record: the character count, position,
    colour, then 16 bytes per character. */
@@ -128,7 +119,7 @@ public:
     CColor GetColor();
     void SetColor(CColor);
 
-    FontDataView* m_data;
+    FONT* m_font;
     CTexture* m_texture;
 };
 
@@ -238,33 +229,33 @@ int CFont::Render(CDmaPacket& packet, void* data) {
 }
 
 float CFont::GetHeight() {
-    return m_data->m_height;
+    return m_font->m_height;
 }
 
 void CFont::SetHeight(float height) {
-    m_data->m_height = height;
+    m_font->m_height = height;
 }
 
 void CFont::SetScale(float x, float y) {
-    m_data->m_scaleX = x;
-    m_data->m_scaleY = y;
+    m_font->m_scaleX = x;
+    m_font->m_scaleY = y;
 }
 
 void CFont::GetScale(float& x, float& y) {
-    x = m_data->m_scaleX;
-    y = m_data->m_scaleY;
+    x = m_font->m_scaleX;
+    y = m_font->m_scaleY;
 }
 
 void CFont::SetDepth(unsigned long depth) {
-    m_data->m_depth = *(float*)&depth;
+    m_font->m_depth = *(float*)&depth;
 }
 
 CColor CFont::GetColor() {
     CColor color;
-    *(unsigned int*)&color = *(unsigned int*)&m_data->m_color;
+    *(unsigned int*)&color = *(unsigned int*)&m_font->m_color;
     return color;
 }
 
 void CFont::SetColor(CColor color) {
-    *(unsigned int*)&m_data->m_color = *(unsigned int*)&color;
+    *(unsigned int*)&m_font->m_color = *(unsigned int*)&color;
 }

@@ -14,38 +14,10 @@
 // time, with the user data and a first-batch flag when given). The file
 // is compiled with -inline on, -fp_contract off and -use_lmw_stmw off. FONT,
 // the functions and the template names come from the mangled symbols; the
-// font and glyph record views and the local helper are inferred, as are the
+// font and glyph records (game/FontFile.h) and the local helper are inferred, as are the
 // result types; the driver views are inferred from the calls. The rest of the
 // file is in other units.
-/* inferred: a glyph record (12 bytes, or 16 with the wide-advance flag):
-   code, size, advance and offsets */
-struct FONTCHAR {
-    unsigned short code;
-    unsigned char width;
-    unsigned char height;
-    unsigned char unknown04[4];
-    signed char advance;
-    signed char xoffset;
-    signed char yoffset;
-    unsigned char unknown0b[3];
-    short wideAdvance;
-};
-
-/* inferred: the font record's glyph count (+10), flags (+12; 0x40000 =
-   16-byte glyphs with wide advances), line spacing bytes (+18, +19), glyph
-   table offset (+20) and scale (+56, +60) */
-struct FONT {
-    unsigned char unknown00[10];
-    unsigned short count;
-    unsigned int flags;
-    unsigned char unknown10[2];
-    unsigned char descent;
-    unsigned char ascent;
-    int table;
-    unsigned char unknown18[32];
-    float scaleX;
-    float scaleY;
-};
+#include "game/FontFile.h"
 
 /* inferred: one queued glyph of a batched draw */
 struct FONTBATCH {
@@ -121,8 +93,8 @@ template <class T> void FONT_drawtextx(FONT* font, float x, float y, const T* te
     startX = x;
     if (FONTcurrentdriver->begin)
         FONTcurrentdriver->begin(font);
-    scaleX = font->scaleX;
-    scaleY = font->scaleY;
+    scaleX = font->m_scaleX;
+    scaleY = font->m_scaleY;
     while (*text) {
         FONTCHAR* glyph = FONT_findchar(font, *text);
         if (!glyph) {
@@ -180,8 +152,8 @@ template <class T> void FONT_drawtextx(FONT* font, float x, float y, const T* te
 }
 
 template <class T> void FONT_getrectx(FONT* font, const T* text, float* x, float* y, float* w, float* h) {
-    float scaleX = font->scaleX;
-    float scaleY = font->scaleY;
+    float scaleX = font->m_scaleX;
+    float scaleY = font->m_scaleY;
     float penX = 0.0f;
     float penY = 0.0f;
     float minX = 1.0e7f;
@@ -211,8 +183,8 @@ template <class T> void FONT_getrectx(FONT* font, const T* text, float* x, float
         }
         int kern = FONT_getkern(font, glyph, prev);
         penX += kern * scaleX;
-        float left = penX + glyph->xoffset * scaleX;
-        float top = penY + glyph->yoffset * scaleY;
+        float left = penX + glyph->xOffset * scaleX;
+        float top = penY + glyph->yOffset * scaleY;
         if (left < minX)
             minX = left;
         if (top < minY)

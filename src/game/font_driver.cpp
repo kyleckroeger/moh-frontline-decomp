@@ -6,7 +6,7 @@
 // from the mangled symbols; the members, the FONT, FONTCHAR, packet and
 // font-data views and CTexture's zeroing constructor are inferred from
 // offsets. CFont is a non-virtual view here. EndDraw's colour goes through a
-// word on the stack: the inferred inline FontDataView::GetColor copies the
+// word on the stack: the inferred inline GetColor copies the
 // colour word into a local and returns it viewed as a CColor (the shared
 // game/CColor.h, implicit copy).
 extern "C" void* memset(void*, int, unsigned long);
@@ -32,30 +32,24 @@ public:
     void Render(CRenderBin&, void*);
 };
 
-struct FontDataView {
-    /* inferred: copies the colour as one word through a local (the original's stack word) */
-    CColor GetColor() const { unsigned int w = *(unsigned int*)&color; return *(CColor*)&w; }
-    unsigned char unknown00[32];
-    CColor color;
-    unsigned char unknown24[20];
-    float scaleX;
-    float scaleY;
-};
+#include "game/FontFile.h"
+
+/* inferred: copies the font's colour as one word through a local (the original's stack word) */
+static inline CColor GetColor(const FONT* font) { unsigned int w = *(unsigned int*)&font->m_color; return *(CColor*)&w; }
 
 class CFont {
 public:
     unsigned char unknown00[32];
-    FontDataView* m_data;
+    FONT* m_font;
     CTexture* m_texture;
 };
 
-#include "game/FontFile.h"
 
 struct FontPacketCharView {
-    unsigned char u;
-    unsigned char v;
-    unsigned short width;
-    unsigned short height;
+    unsigned char width;
+    unsigned char height;
+    unsigned short u;
+    unsigned short v;
     unsigned char unknown06[2];
     float x;
     float y;
@@ -98,8 +92,8 @@ void CFontDriver::CreateFont(FONT* font) {
 
 void CFontDriver::EndDraw(FONT* font) {
     CFont* renderFont = font->m_owner;
-    stringPacket.color = renderFont->m_data->GetColor();
-    stringPacket.scaleX = renderFont->m_data->scaleX;
-    stringPacket.scaleY = renderFont->m_data->scaleY;
+    stringPacket.color = GetColor(renderFont->m_font);
+    stringPacket.scaleX = renderFont->m_font->m_scaleX;
+    stringPacket.scaleY = renderFont->m_font->m_scaleY;
     g_pRenderList->Render(*(CRenderBin*)renderFont, &stringPacket);
 }

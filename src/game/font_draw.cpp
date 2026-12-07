@@ -25,24 +25,16 @@ public:
     void Render(CRenderBin&, void*);
 };
 
-struct FontDataView {
-    unsigned char unknown00[32];
-    CColor color;
-    unsigned char unknown24[20];
-    float scaleX;
-    float scaleY;
-};
-
 #include "game/CFont.h"
 
 
 #include "game/FontFile.h"
 
 struct FontPacketCharView {
-    unsigned char u;
-    unsigned char v;
-    unsigned short width;
-    unsigned short height;
+    unsigned char width;
+    unsigned char height;
+    unsigned short u;
+    unsigned short v;
     unsigned char unknown06[2];
     float x;
     float y;
@@ -81,10 +73,10 @@ void CFontDriver::StartDraw(FONT*) {
 }
 
 void CFontDriver::Draw(FONT*, const FONTCHAR* c, float x, float y) {
-    stringPacket.chars[stringPacket.count].u = c->u;
-    stringPacket.chars[stringPacket.count].v = c->v;
     stringPacket.chars[stringPacket.count].width = c->width;
     stringPacket.chars[stringPacket.count].height = c->height;
+    stringPacket.chars[stringPacket.count].u = c->u;
+    stringPacket.chars[stringPacket.count].v = c->v;
     stringPacket.chars[stringPacket.count].x = x + c->xOffset;
     stringPacket.chars[stringPacket.count].y = y + c->yOffset;
     stringPacket.count++;

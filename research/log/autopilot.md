@@ -3059,3 +3059,4 @@ Caveats told to the user: 100% may be unreachable (declined forms, unreproducibl
 2026-12-06 [port dB4] AEMS saemsstr + player defs on AEMSModuleBank.h; AnimFile.h plug-in records, transition list, query lists (14 units); image identical
 - 2026-12-06 [port hB3] CAnimated.h/DMRender.h/CAnimSkinned.h/CAnimMorph.h/CVector4.h (5 units moved: animated, anim_callback_finish, animskinned, animmorph, animintf); CAnimObject::m_skinned, CSoldierObject::m_head typed; image identical
 - 2026-12-06 [port hA6] shared headers: CPlayerObject m_localCapsule/m_worldCapsule as CVolCapsule; objcreate_volumes/_collvol/_german, explosion_dtor, hierobject onto IVolume.h (CVolSphere.h for four; hierobject's buffer is dwi::fast_vec<ISceneNode*>); CVolSphere inline ctors. Image identical.
+2026-12-06 [port dB4] FontFile.h: font views merged (font_driver, font_render, fontdraw, fontkern; 7 units); image identical
