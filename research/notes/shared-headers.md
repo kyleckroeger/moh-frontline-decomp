@@ -2587,7 +2587,7 @@ Left for the next hA agent (details: scratch/port1/hA10/notes.md):
 ### Where hC2 stopped (2026-12-07)
 Landed (all image identical): c77c2575 (CMatrix::GetFront(CVector3&); visionseek, 3 CoverPoint units, matrix_ps),
 78ff4a0d (quaternion_matrix, box_create; bsbifunc_getpropbyid, bsbifunc_getobjinfo), 423848b2 (TibText, vector),
-Soldier_object_bounds, 8dca2ed6 (decision (al): inline costs). Own views: CVector3 39 -> 32, CMatrix 24 -> 15.
+165c5a59 (Soldier_object_bounds), 8dca2ed6 (decision (al): inline costs). Own views: CVector3 39 -> 34, CMatrix 24 -> 15.
 Left (details and tried forms: scratch/port1/hC2/notes.md), all code-level on their own views:
 - CVector3: thrown_obj/thrownbullet (ConstrainVelocity FPR saves), CoverPoint_invalidate and capsule_dispatch/_2,
   AIFilter_collisiondist (constructor-less views: FPR saves), box_sphere, box_line, box_testtriangle, plane_ctor,
