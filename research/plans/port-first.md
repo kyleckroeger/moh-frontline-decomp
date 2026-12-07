@@ -642,6 +642,13 @@ left); the 39-line local-view draft stays. Both remain gates for bsbifunc.cpp's 
      research/tools/cvector3_respell.py (logic unchanged), re-scored, and re-proved where they carried a proof mark.
      A mark is tied to the file's SHA-1, so it is re-run, not carried over. Agent dR does it for all of research/drafts/.
 
+mH2 12-07: the player.cpp whole-file merge is verified (image identical, 95.981%, InitMultiplayer +1,220 B) with
+CPlayerObject.h unchanged (the RTTI order follows from weak tables being emitted in reverse order of first reference,
+so (bv) wasn't needed). It's blocked only by tests/test_data_strip.py, which reads the removed player_death unit.
+(ce) Coordinator decision (reversible): mH2's tests.patch is allowed in the landing (the test then checks the
+     rejection half on the merged player unit). Three test checks lose their only live unit and now skip: the
+     byte-only .sbss acceptance, LeadingFiller and PoolReferences. Agent tA adds synthetic fixtures so they run again.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
