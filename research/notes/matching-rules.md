@@ -639,3 +639,27 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   registers and keep the .rodata order (objects are laid out in definition order with the literals; string
   literals pool with an identical earlier literal under `-str reuse`, arrays don't, so a string that a merged
   function compiles is dropped from the header).
+- **Deferred mode's .data order is codegen order** (mF2, compartment.cpp tail, research/drafts/compartment_tail.cpp).
+  Under `-inline auto,deferred -RTTI on` functions are compiled in reverse source order (= text order), and a table
+  is emitted, with the RTTI base lists of its classes not yet listed, (a) when its key function is compiled, but
+  only for the first key function compiled, (b) for a weak table, when compiled code first requests it (an inlined
+  constructor or destructor storing the vtable pointer), or (c) at the end, keyed tables in compile order of their key
+  functions. A weak table's own weak functions (dtor, inline overrides) are compiled right after the table; the
+  key-function table's ones right before the key function. RTTI `@N` labels number in that same order. Probe: a
+  function `{ CUcodeRenderBin u; CVolBox b; }` placed just before ~CCompartment requests IVolume's and then
+  CUcodeRenderBin's table (destructors run in reverse) and reproduces compartment.cpp's .data object order exactly.
+- **The original linker zero-filled two weak duplicate tables in place** in compartment.cpp's .data: 0x80183b04..
+  0x80183c2c (0x128 bytes, no symbol) = __vt__10ISceneNode (0xdc) + __vt__7IVolume (0x4c), between ISceneNode's
+  base lists and CUcodeRenderBin's. Elsewhere (staticmesh's CUcodeRenderBin) it removed them. data_strip can only
+  remove a stripped object, so a unit owning this .data block needs a tools change (zero-filled weak duplicates),
+  or pools .data. It also means compartment.cpp emitted IVolume's table, i.e. IVolume::Create (or whichever was
+  the key) was not a declared-only key function in that TU (compare include/game/IVolume.h).
+- **compartment.cpp row 4 status**: the sinit compiles byte-exact apart from the four .data immediates (+584/+640/
+  +696/+760 from ...data.0) once the tail's 13 fragments are one TU named compartment.cpp, the bins' key functions
+  (Link, declared first) and CCPTMatBin's (Render) are compiled as file duplicates, CLightPool has a constructor
+  clearing its five words and the texture cache's constructor clears +4, +0, +8 in that order. Every real tail
+  function stays exact under the original profile. The requests for IVolume's and CUcodeRenderBin's tables come
+  from code outside the tail (the original's ~ISceneNode/~IDestructible weak copies are in the head, so the head
+  had requested ISceneNode's table first), so only the whole-file merge (row 60 DrawNode) reproduces the order
+  without a probe; the weak fast_vec<CLight*> copies of the tail span are likewise instantiated only by head code
+  (`template class` emits none of a class's in-class inline members).
