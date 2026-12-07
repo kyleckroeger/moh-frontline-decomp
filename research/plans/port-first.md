@@ -228,6 +228,15 @@ Coordinator decisions on hA6's questions (reversible):
     self-checking operator= (the original had it: player_updateai) and relabels its 13 users; hA7 then lands
     player_updateai and player_respawn.
 
+dB4 done 12-06 (b08005d8..4d5567df: AnimFile.h, AEMSModuleBank.h tables, FontFile.h merged, ShapeFile.h Shape/Palette,
+bone and attach-node readers, MOH_particle_Struct named). Relaunched as dB5.
+Coordinator decisions on dB4's questions (reversible):
+(v) The EA sound-bank header/patch views (BANKVER5, SNDBANKSLOT, SNDIPATCHHEADER) are item 3 (loaded from disc): one
+    more agent, dB5. Item 3 then hands its slot to matching.
+(w) `GAME_PTR32(void)` stays the rule for untyped slots (ruling 8, decision (r)); the port fixes Ptr32<void>. But a
+    slot whose real type the evidence shows (e.g. MOH_particle_Struct `shape`, if its readers use it as a Shape) gets
+    that type, as better information, when every user stays byte-exact.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
