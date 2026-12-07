@@ -51,7 +51,7 @@
       "type": 1,
       "linked_size": 32,
       "stripped_objects": [
-        "@37"
+        "@108"
       ]
     },
     {
@@ -61,7 +61,7 @@
       "type": 1,
       "linked_size": 48,
       "stripped_objects": [
-        "@38"
+        "@109"
       ]
     },
     {
@@ -69,8 +69,9 @@
       "address": "0x801836e0",
       "size": 164,
       "type": 1,
-      "linked_size": 200,
+      "linked_size": 236,
       "stripped_objects": [
+        "__vt__22CAIFilterSoldierObject",
         "__vt__15CAIFilterObject"
       ]
     }
@@ -102,18 +103,26 @@
     }
   ],
   "externals": {
-    "GetBulletSpeed__7CWeaponCFv": "0x800d5004",
-    "UpdateFromGameObject__22CAIFilterSoldierObjectFv": "0x8005b62c",
-    "__vt__15CAIFilterObject": "0x80183800",
-    "__vt__22CAIFilterSoldierObject": "0x801837dc",
-    "__dt__15CAIFilterObjectFv": "0x8005be5c",
-    "GetLookDirection__15CAIFilterObjectFR20CAIFilterRealVector3R20CAIFilterRealVector3": "0x80048560",
-    "SetMoveTarget__15CAIFilterObjectFRC21CAIFilterRealPosition": "0x8004a0d8",
     "ChooseTarget__15CAIFilterObjectFf": "0x8005be54",
+    "ChooseTarget__22CAIFilterSoldierObjectFf": "0x8005b9bc",
+    "GetBulletSpeed__7CWeaponCFv": "0x800d5004",
+    "GetLookDirection__15CAIFilterObjectFR20CAIFilterRealVector3R20CAIFilterRealVector3": "0x80048560",
+    "GetLookDirection__22CAIFilterSoldierObjectFR20CAIFilterRealVector3R20CAIFilterRealVector3": "0x8005dc8c",
+    "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
+    "GetScriptObject__11CAnimObjectCFv": "0x8002fcec",
     "ResetTargetMatchList__15CAIFilterObjectF20aifilter_target_mode": "0x8005be4c",
+    "ResetTargetMatchList__22CAIFilterSoldierObjectF20aifilter_target_mode": "0x8005b970",
+    "SetMoveTarget__15CAIFilterObjectFRC21CAIFilterRealPosition": "0x8004a0d8",
+    "SetMoveTarget__22CAIFilterSoldierObjectFRC21CAIFilterRealPosition": "0x8005dc64",
     "SetTargetMode__15CAIFilterObjectF20aifilter_target_mode": "0x8005be50",
+    "SetTargetMode__22CAIFilterSoldierObjectF20aifilter_target_mode": "0x8005b994",
     "SetupTargetMatchList__15CAIFilterObjectF20aifilter_target_modeP14aistatus_matchi": "0x8005be48",
-    "__dl__FPv": "0x8001ca2c"
+    "SetupTargetMatchList__22CAIFilterSoldierObjectF20aifilter_target_modeP14aistatus_matchi": "0x8005b94c",
+    "UpdateFromGameObject__22CAIFilterSoldierObjectFv": "0x8005b62c",
+    "__dl__FPv": "0x8001ca2c",
+    "__dt__15CAIFilterObjectFv": "0x8005be5c",
+    "__vt__15CAIFilterObject": "0x80183800",
+    "__vt__22CAIFilterSoldierObject": "0x801837dc"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -208,10 +217,13 @@
   ],
   "file_duplicates": [
     "__dt__15CAIFilterObjectFv",
-    "__vt__15CAIFilterObject"
+    "__vt__15CAIFilterObject",
+    "__vt__22CAIFilterSoldierObject"
   ],
   "weak_duplicates": [
     "GetLookDirection__15CAIFilterObjectFR20CAIFilterRealVector3R20CAIFilterRealVector3",
+    "GetScriptObject__10ISceneNodeCFv",
+    "GetScriptObject__11CAnimObjectCFv",
     "SetMoveTarget__15CAIFilterObjectFRC21CAIFilterRealPosition"
   ]
 }

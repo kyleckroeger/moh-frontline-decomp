@@ -3420,3 +3420,31 @@ stages only the given paths that exist (a deletion or rename is already staged b
 the vanished path failed: hB10's landDE.fail1.log) and commits exactly those paths. tests/test_commit_paths.py covers a
 rename plus a delete and checks that other staged changes are not swept in. research/tools/land.sh (whole-tree
 `git add -A` of directories) already handled deletions and is unchanged.
+
+### (bg) inline empty constructor: no (hB11, 2026-12-07)
+Tested on bsbifunc_schedules' BSSchedule statics: with `BSSchedule() {}` (and the header's out-of-line destructor) CW
+still emits `__sinit_bsbifunc_schedules_cpp` and registers the destructor (__register_global_object, weak
+__dt__ when the destructor is inline too); with the constructor alone and no destructor it still emits an empty
+`__sinit` (a lone blr). The real constructors aren't empty either (BSSchedule clears m_active, PopUpMessage calls
+Reset). So the 8 units (bsbifunc_schedules; bsbifunc_fragcount, _hinttext, _mphealth, _playerammo, _promptbuffer,
+_promptinteger, _prompttext) keep their stand-in views. Reason: they are fragments of bsbifunc.cpp, whose one
+`__sinit_bsbifunc_cpp` (placed by the bsbifunc unit) constructs and registers these statics; the fragment that defines
+the file's .bss block writes the destructor-chain records out by hand (DtorChainView). They move with a bsbifunc.cpp
+merge (one __sinit for the file), not by a header form.
+
+### CAIFilterPlayerObject.h; CAIDoodad m_flags/m_previousFlags; AIFilter player/soldier views (hB11, 2026-12-07)
+CAIDoodad +0x08/+0x0c are `unsigned int m_flags, m_previousFlags` (the AI filters' views; the header had placeholders):
+141 includers byte-exact (header_change), AISoldierDoodad renamed. New include/game/CAIFilterPlayerObject.h (0x18:
+m_nextCheck at +0x14). The original's GetLookDirection override is weak (0x8005a410) and the destructor is out of
+line, so the destructor is the key function: AIFilter_player now compiles the table and lists
+__vt__21CAIFilterPlayerObject as a file duplicate (its .data is already a stripped section); AIFilter_queries keeps
+its weak GetLookDirection (decision (y)). All 5 views moved: AIFilter_player, _player_ctor, _player_update,
+AIPlayerDoodad, AIFilter_queries. hA14's mapping applied in AIFilter_player and _player_update: CSceneObjectView ->
+ISceneNode (unknown00c() is GetSceneNode), CPlayerDoodadView -> CAIPlayerDoodad, CPlayerView -> CPlayerObject;
+AIFilter_player's ISceneNode::GetScriptObject call adds that weak copy as a weak duplicate (original 0x8001af78, (ab)).
+AIFilter_soldier_dtor moved onto CAIFilterSoldierObject.h, CSoldierObject.h and CAISoldierDoodad.h (its CSoldierView,
+CSoldierDoodadView, script views and CAIFilterSoldierObject view gone): the table __vt__22CAIFilterSoldierObject is now
+compiled and stripped from .data (file duplicate, (au)); ISceneNode/CAnimObject GetScriptObject are weak duplicates.
+Left: the units' CAIObject/CAIPlayerObject/CAISoldierView views (CAIObject embeds CAIFilterRealPosition, question 17);
+AIFilter_tank_dtor/_tank_update (their CTankView needs CTankObject, a per-file-base class; CTankDoodadView becomes a
+CAITankDoodad header with it).

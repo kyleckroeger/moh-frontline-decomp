@@ -92,7 +92,7 @@ void CAISoldierDoodad::Update(float time) {
     CAIFilterSoldierObject* filter = (CAIFilterSoldierObject*)(m_filter);
 
     filter->Update(time);
-    if ((unknown08 & 1) && !(unknown0c & 1))
+    if ((m_flags & 1) && !(m_previousFlags & 1))
         BSObjectTriggerEvent(filter->m_script, 124, 0, 0, false);
 }
 

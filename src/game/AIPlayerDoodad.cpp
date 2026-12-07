@@ -21,17 +21,7 @@ public:
 #include "game/CAIFilterObject.h"
 
 
-class CAIFilterPlayerObject : public CAIFilterObject {
-public:
-    CAIFilterPlayerObject();
-    virtual ~CAIFilterPlayerObject();
-    void Update(float);
-    void PreUpdate();
-    void SetOneTimeVars();
-    void UpdateManualUpdateVars();
-
-    unsigned char unknown14[4];
-};
+#include "game/CAIFilterPlayerObject.h"
 
 
 

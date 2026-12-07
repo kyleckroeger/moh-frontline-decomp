@@ -8,8 +8,7 @@
 // stored). The file name is this project's; the original record is AIFilter.cpp. The
 // classes and functions are named by the mangled symbols; the views, members
 // and result types not given by the symbols are inferred, and the constants
-// are .sdata2 pool entries. The player filter class declares GetLookDirection
-// (defined elsewhere) first, so its global virtual table is not emitted here.
+// are .sdata2 pool entries.
 extern "C" {
 #include <math.h>
 }
@@ -35,50 +34,8 @@ struct FilterRecordView {
     int m_value;
 };
 
-/* Inferred: scene-node views with the table slots used here. */
-class CSceneObjectView {
-public:
-    virtual void unknown008();
-    virtual void unknown00c();
-    virtual void unknown010();
-    virtual void unknown014();
-    virtual void unknown018();
-    virtual void unknown01c();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual void unknown028();
-    virtual void unknown02c();
-    virtual void unknown030();
-    virtual void unknown034();
-    virtual void unknown038();
-    virtual void unknown03c();
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual void unknown050();
-    virtual void unknown054();
-    virtual void unknown058();
-    virtual void unknown05c();
-    virtual BSObject* GetScriptObject() const;
-};
-
-/* Inferred: the player game object. */
-class CPlayerView : public CSceneObjectView {
-};
-
-/* Inferred: the filter's game object (members by offset). */
-class CPlayerDoodadView {
-public:
-    virtual void unknown008();
-    virtual CSceneObjectView* unknown00c();
-
-    unsigned char unknown004[4];
-    unsigned int m_flags;
-    unsigned int m_previousFlags;
-    unsigned char unknown010[64];
-    CPlayerView* m_player;
-};
+#include "game/CPlayerObject.h"
+#include "game/CAIPlayerDoodad.h"
 
 class CAIFilterObject;
 
@@ -147,19 +104,7 @@ bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 
 
-class CAIFilterPlayerObject : public CAIFilterObject {
-public:
-    virtual void GetLookDirection(CAIFilterRealVector3&, CAIFilterRealVector3&);
-    virtual ~CAIFilterPlayerObject();
-    CAIFilterPlayerObject();
-    void UpdateFromGameObject();
-    void Update(float);
-    void PreUpdate();
-    void UpdateManualUpdateVars();
-    void SetOneTimeVars();
-
-    float m_nextCheck;
-};
+#include "game/CAIFilterPlayerObject.h"
 
 void CAIFilterPlayerObject::UpdateFromGameObject() {
     {
@@ -167,7 +112,7 @@ void CAIFilterPlayerObject::UpdateFromGameObject() {
         ai->m_previousFlags = ai->m_flags;
         ai->m_flags &= 3;
     }
-    CPlayerDoodadView* game = ((CPlayerDoodadView*)m_gameObject);
+    CAIPlayerDoodad* game = ((CAIPlayerDoodad*)m_gameObject);
     CAIPlayerObject* ai = (CAIPlayerObject*)m_aiObject;
     CVector3 position;
     CVector3 rightward;
@@ -215,7 +160,7 @@ void CAIFilterPlayerObject::Update(float time) {
         m_nextCheck = 0.2f + g_aigAIFilterGlobalObject.m_time;
     }
     {
-        CPlayerDoodadView* game = ((CPlayerDoodadView*)m_gameObject);
+        CAIPlayerDoodad* game = ((CAIPlayerDoodad*)m_gameObject);
         CAIPlayerObject* ai = (CAIPlayerObject*)m_aiObject;
         game->m_flags = ai->m_flags;
         game->m_previousFlags = ai->m_previousFlags;

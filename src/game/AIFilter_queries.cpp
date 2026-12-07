@@ -56,13 +56,9 @@ public:
 
 #include "game/CAIFilterObject.h"
 
-/* CAIFilterPlayerObject's view: its destructor (out of line, AIFilter_player.cpp) is declared first so that the
-   weak GetLookDirection defined here is not the table's key function (the table is not emitted here) */
-class CAIFilterPlayerObject : public CAIFilterObject {
-public:
-    virtual ~CAIFilterPlayerObject();
-    virtual void GetLookDirection(CAIFilterRealVector3&, CAIFilterRealVector3&);
-};
+/* CAIFilterPlayerObject's destructor (out of line, AIFilter_player.cpp) is its key function, so the weak
+   GetLookDirection defined here does not emit the table */
+#include "game/CAIFilterPlayerObject.h"
 
 /* Inferred: the doodad's player's forward vector and position as real vectors
    (each through a by-value temporary). */

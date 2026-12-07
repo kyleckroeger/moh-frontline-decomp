@@ -92,17 +92,19 @@
     }
   ],
   "externals": {
+    "ChooseTarget__15CAIFilterObjectFf": "0x8005be54",
+    "GetLookDirection__15CAIFilterObjectFR20CAIFilterRealVector3R20CAIFilterRealVector3": "0x80048560",
+    "GetLookDirection__21CAIFilterPlayerObjectFR20CAIFilterRealVector3R20CAIFilterRealVector3": "0x8005a410",
+    "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
+    "ResetTargetMatchList__15CAIFilterObjectF20aifilter_target_mode": "0x8005be4c",
+    "SetMoveTarget__15CAIFilterObjectFRC21CAIFilterRealPosition": "0x8004a0d8",
+    "SetTargetMode__15CAIFilterObjectF20aifilter_target_mode": "0x8005be50",
+    "SetupTargetMatchList__15CAIFilterObjectF20aifilter_target_modeP14aistatus_matchi": "0x8005be48",
     "UpdateFromGameObject__21CAIFilterPlayerObjectFv": "0x8005a844",
     "__dl__FPv": "0x8001ca2c",
-    "__vt__15CAIFilterObject": "0x80183800",
-    "__vt__21CAIFilterPlayerObject": "0x801836bc",
     "__dt__15CAIFilterObjectFv": "0x8005be5c",
-    "GetLookDirection__15CAIFilterObjectFR20CAIFilterRealVector3R20CAIFilterRealVector3": "0x80048560",
-    "SetMoveTarget__15CAIFilterObjectFRC21CAIFilterRealPosition": "0x8004a0d8",
-    "ChooseTarget__15CAIFilterObjectFf": "0x8005be54",
-    "ResetTargetMatchList__15CAIFilterObjectF20aifilter_target_mode": "0x8005be4c",
-    "SetTargetMode__15CAIFilterObjectF20aifilter_target_mode": "0x8005be50",
-    "SetupTargetMatchList__15CAIFilterObjectF20aifilter_target_modeP14aistatus_matchi": "0x8005be48"
+    "__vt__15CAIFilterObject": "0x80183800",
+    "__vt__21CAIFilterPlayerObject": "0x801836bc"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -125,10 +127,12 @@
   ],
   "file_duplicates": [
     "__dt__15CAIFilterObjectFv",
-    "__vt__15CAIFilterObject"
+    "__vt__15CAIFilterObject",
+    "__vt__21CAIFilterPlayerObject"
   ],
   "weak_duplicates": [
     "GetLookDirection__15CAIFilterObjectFR20CAIFilterRealVector3R20CAIFilterRealVector3",
+    "GetScriptObject__10ISceneNodeCFv",
     "SetMoveTarget__15CAIFilterObjectFRC21CAIFilterRealPosition"
   ],
   "stripped_sections": [

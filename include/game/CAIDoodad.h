@@ -29,8 +29,8 @@ public:
     void Init();
 
     CAIFilterObject* m_filter;                  // +0x04
-    int unknown08;
-    int unknown0c;
+    unsigned int m_flags;                       // +0x08: the AI's state flags this frame (the AI filters' views)
+    unsigned int m_previousFlags;               // +0x0c: and last frame's
     void* data10;
     void* data14;
     void* data18;
