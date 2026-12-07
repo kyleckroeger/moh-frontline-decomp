@@ -19,21 +19,9 @@
 // node's position is three floats (its search node follows at +0xc); the
 // distance takes CAIFilterRealPosition's (fff) constructor (shared header).
 #include "game/CSearchNode.h"
-struct CPathNodePositionView {
-    float x;
-    float y;
-    float z;
-};
-
 #include "game/CAIFilterRealPosition.h"
 
-class CSearchNode;
-
-class CPathNode {
-public:
-    CPathNodePositionView m_position;
-    CSearchNode* m_searchNode;
-};
+#include "game/CPathNode.h"
 
 static CSearchNode s_rsnAStarSearchNodePool[4096];
 
@@ -66,17 +54,17 @@ void* CSearchNode::operator new(unsigned long) {
 }
 
 float CSearchNode::GetCostValue(const CSearchNode* other) {
-    CPathNodePositionView& a = m_node->m_position;
+    CPathNodePosition& a = m_node->m_position;
     CAIFilterRealPosition mine(a.x, a.y, a.z);
-    CPathNodePositionView& b = other->m_node->m_position;
+    CPathNodePosition& b = other->m_node->m_position;
     CAIFilterRealPosition theirs(b.x, b.y, b.z);
     return theirs.GetDistanceXYZReal(mine);
 }
 
 // inferred inline: the distance from this node's path node to the goal
 inline float GetEstimate(const CSearchNode* node, const CPathNode* goal) {
-    const CPathNodePositionView& c = node->m_node->m_position;
-    const CPathNodePositionView& d = goal->m_position;
+    const CPathNodePosition& c = node->m_node->m_position;
+    const CPathNodePosition& d = goal->m_position;
     CAIFilterRealPosition mine(c.x, c.y, c.z);
     CAIFilterRealPosition target(d.x, d.y, d.z);
     return mine.GetDistanceXYZReal(target);

@@ -92,25 +92,7 @@ extern CAIObject* g_paioAIObjectListStart; // file-local in the original
 static inline bool IsOpen(const CSearchNode* node) {
     return node->m_open;
 }
-class CPathNode;
-
-/* A path node's position is three floats: m_searchNode follows at +0xc, so it is not a 16-byte
-   CAIFilterRealPosition (decision (ct)); SearchNode.cpp has the same 12-byte view. */
-struct CPathNodePosition {
-    float x;
-    float y;
-    float z;
-};
-
-class CPathNode {
-public:
-    CPathNodePosition m_position;
-    CSearchNode* m_searchNode;
-    unsigned char m_childCount;
-    unsigned char m_enabled : 1;
-    unsigned char m_flags17 : 7;
-    unsigned short* m_children;
-};
+#include "game/CPathNode.h"
 
 #include "game/CMatrix.h"
 

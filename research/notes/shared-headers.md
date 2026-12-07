@@ -4160,3 +4160,13 @@ the one new row is a draft's (CharSkel_t `bones`, DMClusterSkelTraverseHeirarchy
 hA17 touched: CAIFilterRealPosition 2 own views left (alarm, bsbifunc_getobjinfo: no_compile), CColor 0, CMatrix 2
 (box_ivolume, particlesystem_active: no_compile), IMovingSceneNode 3 (Soldier_object_attach, projectilebullet:
 no_compile; thrown_obj: lost), SClsnContact 1 (csg_volume, parked under (bl)).
+
+### CPathNode.h (hA18, 2026-12-07, decision (da))
+New include/game/CPathNode.h: 24 bytes, a three-float CPathNodePosition (project name) at +0, m_searchNode +0xc,
+m_childCount +0x10 (the name follows the attested AddChildrenToSearchNodeQueue; PathNodeList_closest called them
+neighbours), m_enabled/m_flags bits of +0x11, m_children +0x14. Moved, all VERIFIED: AIObject_visionseek, SearchNode
+(their 12-byte position views are the header's), PathNodeList_closest (copies of a node's position into a
+CAIFilterRealPosition written with the header's (fff) constructor, `CAIFilterRealPosition copy(n.x, n.y, n.z)`, and
+`p->Set(o.x, o.y, o.z)` for the assignment: same code, decision (f)/(cz)), PathNodeList_disable (its view-only inline
+GetPosition() becomes `const CAIFilterRealPosition& position = CAIFilterRealPosition(n.x, n.y, n.z);`),
+AIFilter_runaway. No CPathNode own views are left in src/ (the CPathNodeList ctor draft keeps its own).

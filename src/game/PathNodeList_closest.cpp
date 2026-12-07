@@ -36,16 +36,7 @@ class CAIFilterObject;
 #include "game/CAIFilterGlobal.h"
 
 
-/* inferred: a path node (24 bytes) */
-class CPathNode {
-public:
-    CAIFilterRealPosition m_position;
-    unsigned char m_neighbourCount;
-    unsigned char m_enabled : 1;
-    unsigned char m_flags : 7;
-    unsigned char unknown12[2];
-    unsigned short* m_neighbours;
-};
+#include "game/CPathNode.h"
 
 namespace dwi {
 template <class K, class V>
@@ -147,17 +138,19 @@ CPathNode* CPathNodeList::GreedySearchAwayFromPoint(const CAIFilterRealPosition&
     CPathNode* node = GetClosestNode(from, false);
     if (!node)
         return 0;
-    CAIFilterRealPosition position = node->m_position;
+    const CPathNodePosition& n = node->m_position;
+    CAIFilterRealPosition position(n.x, n.y, n.z);
     CAIFilterRealPosition* p = &position;
     float best = p->GetDistance(away);
     bool moved = true;
     while (best < distance && moved) {
         moved = false;
-        unsigned short* neighbour = node->m_neighbours;
-        unsigned short* end = neighbour + node->m_neighbourCount;
+        unsigned short* neighbour = node->m_children;
+        unsigned short* end = neighbour + node->m_childCount;
         for (; neighbour < end; neighbour++) {
             CPathNode* other = &m_nodes[*neighbour];
-            *p = other->m_position;
+            const CPathNodePosition& o = other->m_position;
+            p->Set(o.x, o.y, o.z);
             float d = p->GetDistance(away);
             if (d > best) {
                 best = d;
@@ -182,7 +175,8 @@ CPathNode* CPathNodeList::GetClosestNode(const CAIFilterRealPosition& position, 
     for (int i = 0; i < count; nodes++, i++) {
         CPathNode* node = *nodes;
         if (node->m_enabled) {
-            CAIFilterRealPosition copy __attribute__((aligned(8))) = node->m_position;
+            const CPathNodePosition& n = node->m_position;
+            CAIFilterRealPosition copy __attribute__((aligned(8)))(n.x, n.y, n.z);
             float d = copy.GetDistance(position);
             if (d < best) {
                 bool blocked;
@@ -214,7 +208,8 @@ CPathNode* CPathNodeList::GetClosestNode(const CAIFilterRealPosition& position,
     for (int i = 0; i < count; nodes++, i++) {
         CPathNode* node = *nodes;
         if (node->m_enabled) {
-            CAIFilterRealPosition copy __attribute__((aligned(8))) = node->m_position;
+            const CPathNodePosition& n = node->m_position;
+            CAIFilterRealPosition copy __attribute__((aligned(8)))(n.x, n.y, n.z);
             float dx = copy.x - position.x;
             float dy = copy.y - position.y;
             float dz = copy.z - position.z;

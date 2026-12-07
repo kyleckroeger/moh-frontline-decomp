@@ -20,11 +20,7 @@ class CCollision;
 #include "game/CAIFilterRealPosition.h"
 
 
-/* inferred: a path node, its position first */
-class CPathNode {
-public:
-    CAIFilterRealPosition m_position;
-};
+#include "game/CPathNode.h"
 
 class CPathNodeList {
 public:

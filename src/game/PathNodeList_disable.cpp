@@ -26,16 +26,7 @@ class CMatrix;
 #include "game/CAIFilterRealPosition.h"
 
 
-class CPathNode {
-public:
-    CAIFilterRealPosition GetPosition() const { return m_position; }
-
-    CAIFilterRealPosition m_position;
-    unsigned char unknown10[1];
-    unsigned char m_enabled : 1;
-    unsigned char m_flags : 7;
-    unsigned char unknown12[6];
-};
+#include "game/CPathNode.h"
 
 #include "game/DwiHashMap.h"
 
@@ -62,7 +53,8 @@ public:
         for (int i = 0; i < cell.count; i++) {
             CCollision collision;
             CPathNode* node = cell.nodes[i];
-            const CAIFilterRealPosition& position = node->GetPosition();
+            const CPathNodePosition& n = node->m_position;
+            const CAIFilterRealPosition& position = CAIFilterRealPosition(n.x, n.y, n.z);
             const CVector3& center = CVector3(position.x, position.y, position.z);
             sphere.SetCenter(center);
             if (sphere.TestCollision(*volume, collision, false) != 1) {
