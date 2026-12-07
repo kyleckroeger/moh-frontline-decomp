@@ -3087,3 +3087,9 @@ CAISplinePathManager::GetPath) are declared `inline` in the headers and defined 
 bsbifunc_mpprompt's GetPoint is Expand. All 11 units with own views moved (AISplinePath, _ctor, _dtor, _finalpoint,
 _generate, _prepare, AIFilter_astar, AIFilter_global, bsbifunc_death, bsbifunc_mpprompt, player_weapon). AISplinePath
 casts DWI_alloc's void* to the buffers' types.
+
+### CAIStatus.h (hB10, 2026-12-07)
+New include/game/CAIStatus.h (56 bytes: m_values[14]; the statics s_paioAttacker/s_paioTarget; aistatus_var declared
+behind a guard, aistatus_match forward-declared). AIStatus, AIObject_ctor, AIObject_visionseek, Soldier_object_attach
+and thrownbullet moved (the last two had only a GetVarValue declaration; their AIObjectView's `CAIStatus m_status` now
+has the real size).

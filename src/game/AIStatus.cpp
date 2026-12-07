@@ -5,7 +5,7 @@
 // target) compared by equality, inequality, less-than or greater-than. The
 // classes and statics are named by the mangled symbols; the record fields,
 // the value array and the comparison helper are inferred.
-enum aistatus_var {};
+#include "game/CAIStatus.h"
 
 struct aistatus_match {
     aistatus_var var;
@@ -23,18 +23,6 @@ public:
     int ComputeStatusVisibility(CAIObject*);
 };
 
-class CAIStatus {
-public:
-    CAIStatus();
-    ~CAIStatus();
-    bool MatchStatusList(aistatus_match*, int);
-    int GetVarValue(aistatus_var) const;
-
-    int m_values[14];
-
-    static CAIObject* s_paioAttacker;
-    static CAIObject* s_paioTarget;
-};
 
 CAIObject* CAIStatus::s_paioAttacker;
 CAIObject* CAIStatus::s_paioTarget;

@@ -69,7 +69,7 @@ struct _ProximityData;
 
 #include "game/CAIFilterObject.h"
 enum EMovePointType {};
-enum aistatus_var {};
+#include "game/CAIStatus.h"
 
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 void DebugMsg(const char*, ...);
@@ -207,16 +207,6 @@ public:
     unsigned char unknown374[20];
 };
 
-class CAIStatus {
-public:
-    ~CAIStatus();
-    bool MatchStatusList(aistatus_match*, int);
-    int GetVarValue(aistatus_var) const;
-
-    int m_values[14];
-    static CAIObject* s_paioAttacker;
-    static CAIObject* s_paioTarget;
-};
 
 /* inferred: a position set from three components (a path node's position) */
 inline void Copy(CAIFilterRealPosition& d, float x, float y, float z) {

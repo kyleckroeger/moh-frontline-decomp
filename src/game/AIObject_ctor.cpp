@@ -44,13 +44,7 @@ public:
     unsigned char unknown04[52];
 };
 
-class CAIStatus {
-public:
-    CAIStatus();
-    ~CAIStatus();
-
-    int m_values[14];
-};
+#include "game/CAIStatus.h"
 
 class CAISplinePathTraversal {
 public:

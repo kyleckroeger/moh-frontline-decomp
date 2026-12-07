@@ -641,12 +641,8 @@ struct BulletHitEvent {
     int m_hitCount;
 };
 
-enum aistatus_var {};
 
-class CAIStatus {
-public:
-    int GetVarValue(aistatus_var) const;
-};
+#include "game/CAIStatus.h"
 
 /* inferred: the AI doodad's filter object's AI object and its status */
 struct AIObjectView {

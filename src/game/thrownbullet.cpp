@@ -356,12 +356,8 @@ extern StaticObjectView* g_pStaticObjectKnife;
 extern StaticObjectView* g_pStaticObjectWrench;
 extern StaticObjectView* g_pStaticObjectBazooka;
 
-enum aistatus_var {};
 
-class CAIStatus {
-public:
-    int GetVarValue(aistatus_var) const;
-};
+#include "game/CAIStatus.h"
 
 /* the AI object behind a doodad (team at +20, status at +436) */
 struct AIObjectView {

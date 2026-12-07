@@ -3190,3 +3190,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hA13] layout tables regenerated (ak, 64 conflicts); hA13 stop notes
 2026-12-07 [port hB10] tidy: 39 redundant externs dropped; bsbifunc_level onto BSObject.h/TriggerObject_struct.h
 2026-12-07 [port hB10] CAISplinePath.h, CAISplinePathManager.h (new): 11 units onto them
+2026-12-07 [port hB10] CAIStatus.h (new): 5 units onto it
