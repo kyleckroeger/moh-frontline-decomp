@@ -90,7 +90,13 @@
     "__dt__10CCollisionFv": "0x800c7b80",
     "g_cheats": "0x80196a94",
     "TestCollision__7IVolumeCF8CVector3R10CCollisionb": "0x8001c0e4",
-    "TestCollision__7IVolumeCFRC7IVolumeR10CCollisionb": "0x8001c124"
+    "TestCollision__7IVolumeCFRC7IVolumeR10CCollisionb": "0x8001c124",
+    "AsHierObject__10ISceneNodeCFv": "0x8001af98",
+    "AsPlayerObject__10ISceneNodeCFv": "0x8001afd8",
+    "AsWorldObject__10ISceneNodeFv": "0x8001afb0",
+    "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00",
+    "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
+    "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType": "0x8001aed4"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -106,12 +112,18 @@
   "pool_references": [
     {
       "section": ".sdata2",
-      "offset": 0,
+      "offset": 8,
       "size": 8,
       "address": "0x80350e88"
     }
   ],
   "weak_duplicates": [
+    "AsHierObject__10ISceneNodeCFv",
+    "AsPlayerObject__10ISceneNodeCFv",
+    "AsWorldObject__10ISceneNodeFv",
+    "GetPosition__10ISceneNodeCFR8CVector3",
+    "GetScriptObject__10ISceneNodeCFv",
+    "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",
     "TestCollision__7IVolumeCF8CVector3R10CCollisionb",
     "TestCollision__7IVolumeCFRC7IVolumeR10CCollisionb"
   ]

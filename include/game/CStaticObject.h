@@ -105,6 +105,9 @@ public:
     virtual void CommitAnimMotionUpdate();
     virtual void CommitPathMotionUpdate();
 
+    // Whether a script move or turn or an animation motion is running: no symbol, name inferred from scene_visit
+    // (ExcludeCollision; ruling 11).
+    bool IsMoving() const { return m_scriptMove || m_scriptTurn || m_animMove; }
     bool IsFollowingPath() const {
         bool following = false;
         if (m_pathState != 0 && m_pathState != 1)

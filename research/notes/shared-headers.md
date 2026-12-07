@@ -2738,3 +2738,10 @@ fiber, box_testtriangle, cdbgeom_volbox need their own CVector3/CLine3/CVolBox v
   config; fails on the old checker). AIFilter_soldier_dtor onto CAIFilterObject.h with hA11's AIFilter recipe
   (scratch/port1/hA12/aif.sh): ~CAIFilterObject and __vt__15CAIFilterObject file duplicates, the table a stripped object
   inside the unit's own .data; GetLookDirection/SetMoveTarget weak duplicates.
+- hA12 batch 3: scene_visit onto ISceneNode.h, CStaticObject.h, CPlayerObject.h, CScene.h (its views gone except a
+  member-less `CHierObject : CStaticObject`, since CHierObject has no header yet, and dwi::IVisitor). CScene.h declares
+  SExclusionEntry::Matches and CScene::FindExclusion `inline`; scene_visit defines them (decision (z3); names
+  inferred). CStaticObject.h gains IsMoving() (m_scriptMove || m_scriptTurn || m_animMove; ruling 11, inferred from
+  scene_visit's ExcludeCollision; the state/flag view was CStaticObject's own +0x104/+0x1e0). ISceneNode's inline
+  GetPosition now emits a weak copy whose 0.0f enters the .sdata2 pool first: pool reference re-based
+  (scratch/port1/hA12/repool.py). header_change: 123 CStaticObject.h/CScene.h users unchanged.

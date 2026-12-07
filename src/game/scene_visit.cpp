@@ -15,7 +15,7 @@
 // event 43 with a 24-byte event block (value 0x7fffffff, 0 with the
 // invincibility cheat, the first byte of g_cheats); it then adds the ordered
 // pair with the priority as a float unless the pair is already excluded. The
-// flag and state helpers and the event-block and cheats views are inferred.
+// motion test (CStaticObject::IsMoving) and the event-block view are inferred.
 // The exclusion search and match test are inline helpers whose names
 // (FindExclusion, Matches) are inferred, as are the fast_vec begin, end and
 // erase members. The file name is this
@@ -40,7 +40,6 @@ class CBullet;
 class CPlayerObject;
 class CHierObject;
 class BSObject;
-enum EClsnId {};
 
 void* BSEventGetEventMemoryBlock(unsigned int);
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
@@ -65,62 +64,8 @@ struct ExclusionEventView {
 #include "game/IVolume.h"
 
 
-class ISceneNode {
-public:
-    enum EVolumeType {};
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual int GetLocalBoundingVolume(EVolumeType) const;
-    virtual const IVolume* GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual int IsVisible(CDrawContext&) const;
-    virtual int IsDrawEnabled() const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId);
-    virtual BSObject* GetScriptObject() const;
-    virtual void TriggerScriptEvent(int, void*, bool);
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual void* AsMovingNode();
-    virtual const void* AsMovingNode() const;
-    virtual void* AsStaticObject();
-    virtual const void* AsStaticObject() const;
-    virtual void* AsHierObject();
-    virtual const CHierObject* AsHierObject() const;
-    virtual void* AsWorldObject();
-    virtual const void* AsWorldObject() const;
-    virtual void* AsAnimObject();
-    virtual const void* AsAnimObject() const;
-    virtual void* AsSoldierObject();
-    virtual const void* AsSoldierObject() const;
-    virtual CPlayerObject* AsPlayerObject();
-    virtual const void* AsPlayerObject() const;
-    virtual void* AsPlayerWeaponObject();
-    virtual const void* AsPlayerWeaponObject() const;
-    virtual void* AsAnimatedPlayerObject();
-    virtual const void* AsAnimatedPlayerObject() const;
-    virtual void* AsLight();
-    virtual const void* AsLight() const;
-    virtual CBullet* AsBullet();
-    virtual const CBullet* AsBullet() const;
-    virtual void* AsCollisionVolume();
-    virtual const void* AsCollisionVolume() const;
+#include "game/ISceneNode.h"
 
-    ISceneNode* m_link4;
-    ISceneNode* m_link8;
-};
 
 namespace dwi {
 template <class T>
@@ -132,76 +77,38 @@ public:
 }
 
 /* inferred view: static objects are chained through +44 */
-class CStaticObject : public ISceneNode {
-public:
-    unsigned char unknown00c[32];
-    CStaticObject* m_nextStatic;
+#include "game/CStaticObject.h"
+
+
+// CHierObject has no shared header yet: a hierarchy object is a CStaticObject (its state +0x104 and flag bits
+// +0x1e0 are CStaticObject's; IsFollowingPath is CStaticObject's inline, weak copy at 0x8009b944).
+class CHierObject : public CStaticObject {
 };
 
-/* inferred view: a state at +260 and flag bits at +480 */
-class CHierObject : public ISceneNode {
-public:
-    unsigned char unknown00c[248];
-    int m_state;
-    unsigned char unknown108[216];
-    unsigned char m_flags1e0a : 1;
-    bool m_flag1e0a : 1;
-    bool m_flag1e0b : 1;
-    unsigned char m_flags1e0b : 2;
-    bool m_flag1e0c : 1;
-    unsigned char m_flags1e0c : 2;
+#include "game/CPlayerObject.h"
 
-    /* inferred helpers */
-    bool IsFlagged() const { return m_flag1e0a || m_flag1e0b || m_flag1e0c; }
-    /* CStaticObject::IsFollowingPath (weak copy at 0x8009b944) */
-    bool IsFollowingPath() const { return m_state != 0 && m_state != 1; }
-};
-
-/* inferred view: the player flag word at +916 */
-class CPlayerObject {
-public:
-    unsigned char unknown000[916];
-    unsigned char m_flags394 : 3;
-    unsigned char m_excluded : 1;
-    unsigned char m_flags394b : 4;
-};
 
 #include "game/DwiContainers.h"
 
-class CScene {
-public:
-    struct SExclusionEntry {
-        const ISceneNode* m_first;
-        const ISceneNode* m_second;
-        float m_value;
+#include "game/CScene.h"
 
-        /* inferred: whether this is the exclusion of the given (address-ordered) pair */
-        bool Matches(const ISceneNode* first, const ISceneNode* second) const {
-            bool match = m_first == first && m_second == second;
-            return match;
-        }
-    };
+// The exclusion match test and search are inline members (no symbol; names inferred), defined here, where the
+// original's ExcludeCollision/IncludeCollision inline them (decision (z3)).
+inline bool CScene::SExclusionEntry::Matches(const ISceneNode* first, const ISceneNode* second) const {
+    bool match = m_first == first && m_second == second;
+    return match;
+}
 
-    void IncludeCollision(const ISceneNode&, const ISceneNode&);
-    void ExcludeCollision(const ISceneNode&, const ISceneNode&, int);
-    SExclusionEntry* FindExclusion(const ISceneNode* first, const ISceneNode* second) {
-        SExclusionEntry* entry = m_exclusions.begin();
-        SExclusionEntry* last = m_exclusions.end();
-        for (; entry != last; entry++) {
-            if (entry->Matches(first, second))
-                break;
-        }
-        return entry;
+inline CScene::SExclusionEntry* CScene::FindExclusion(const ISceneNode* first, const ISceneNode* second) {
+    SExclusionEntry* entry = m_exclusions.begin();
+    SExclusionEntry* last = m_exclusions.end();
+    for (; entry != last; entry++) {
+        if (entry->Matches(first, second))
+            break;
     }
-    bool VisitAllNodesInVolume(dwi::IVisitor<ISceneNode>&, const IVolume&, ISceneNode::EVolumeType, bool);
-    bool VisitAllStaticObjects(dwi::IVisitor<ISceneNode>&);
+    return entry;
+}
 
-    ISceneNode* m_firstNode;
-    unsigned char unknown004[28];
-    CStaticObject* m_firstStatic;
-    unsigned char unknown024[244];
-    dwi::fast_vec<SExclusionEntry> m_exclusions;
-};
 
 void CScene::ExcludeCollision(const ISceneNode& a, const ISceneNode& b, int priority) {
     const ISceneNode* player;
@@ -220,7 +127,7 @@ void CScene::ExcludeCollision(const ISceneNode& a, const ISceneNode& b, int prio
     if (player) {
         const CHierObject* other = b.AsHierObject() ? b.AsHierObject() : a.AsHierObject();
         if (other && other->GetCollisionId() == 23) {
-            if (other->IsFlagged() || other->IsFollowingPath()) {
+            if (other->IsMoving() || other->IsFollowingPath()) {
                 ExclusionEventView* event = (ExclusionEventView*)BSEventGetEventMemoryBlock(24);
                 event->m_valuec = 0;
                 event->m_value4 = 0x7fffffff;
@@ -256,15 +163,15 @@ void CScene::IncludeCollision(const ISceneNode& a, const ISceneNode& b) {
         CPlayerObject* player0 = (CPlayerObject*)entry->m_first->AsPlayerObject();
         CPlayerObject* player1 = (CPlayerObject*)entry->m_second->AsPlayerObject();
         if (player0)
-            player0->m_excluded = 1;
+            player0->m_collided = 1;
         if (player1)
-            player1->m_excluded = 1;
+            player1->m_collided = 1;
         m_exclusions.erase(entry);
     }
 }
 
 bool CScene::VisitAllStaticObjects(dwi::IVisitor<ISceneNode>& visitor) {
-    for (CStaticObject* object = m_firstStatic; object; object = object->m_nextStatic) {
+    for (CStaticObject* object = m_staticHead; object; object = object->m_next) {
         if (visitor.Visit(*object))
             return true;
     }
@@ -273,7 +180,7 @@ bool CScene::VisitAllStaticObjects(dwi::IVisitor<ISceneNode>& visitor) {
 
 bool CScene::VisitAllNodesInVolume(dwi::IVisitor<ISceneNode>& visitor, const IVolume& volume,
                                    ISceneNode::EVolumeType type, bool skipWorld) {
-    for (ISceneNode* node = m_firstNode; node; node = node->m_link8) {
+    for (ISceneNode* node = m_head; node; node = node->m_sceneNext) {
         if (skipWorld && node->AsWorldObject())
             continue;
         CCollision collision;
