@@ -211,7 +211,8 @@ extern CInputManager g_inputMgr;
 #include "game/CPublisher.h"
 
 void SoundInit(ESoundMode);
-class CCompartment { public: static void InitClass(CRenderList*, CScreen*); };
+#include "game/CCompartment.h"
+
 #include "game/CStaticMesh.h"
 
 #include "game/_spritepolyvert.h"
@@ -220,15 +221,18 @@ class CCompartment { public: static void InitClass(CRenderList*, CScreen*); };
 #include "game/CSprite.h"
 
 typedef CSprite::EPolyPrimType PolyPrimType;
-class CAnimObject { public: static void InitClass(CRenderList*, CScreen*); };
+#include "game/CAnimObject.h"
+
 #include "game/CDMesh.h"
 
 #include "game/CPlayerObject.h"
 
 
 class CSkyBox { public: static void InitClass(CRenderList*, CScreen*); };
-class CProjectileBullet { public: static void InitClass(CRenderList*, CScreen*); };
-class CPlayerWeaponObject { public: static void InitClass(); };
+#include "game/CProjectileBullet.h"
+
+#include "game/CPlayerWeaponObject.h"
+
 #include "game/CParticleSystem.h"
 
 #include "game/CLight.h"

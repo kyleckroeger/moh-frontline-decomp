@@ -50,99 +50,10 @@ void PlayImpactSound(unsigned short, unsigned short, CVector3, bool);
 class CProjectileBullet;
 class CCollision;
 
-class CBullet {
-public:
-    virtual void vf008();
-    virtual void vf00c();
-    virtual void vf010();
-    virtual void vf014();
-    virtual void vf018();
-    virtual void vf01c();
-    virtual void vf020();
-    virtual void vf024();
-    virtual void vf028();
-    virtual void vf02c();
-    virtual void vf030();
-    virtual void vf034();
-    virtual void vf038();
-    virtual void vf03c();
-    virtual void vf040();
-    virtual void vf044();
-    virtual void GetForward(CVector3&) const;
-    virtual void vf04c();
-    virtual void vf050();
-    virtual void vf054();
-    virtual void vf058();
-    virtual void vf05c();
-    virtual void vf060();
-    virtual void vf064();
-    virtual void vf068();
-    virtual void vf06c();
-    virtual void vf070();
-    virtual void vf074();
-    virtual void vf078();
-    virtual void vf07c();
-    virtual void vf080();
-    virtual void vf084();
-    virtual void vf088();
-    virtual void vf08c();
-    virtual void vf090();
-    virtual void vf094();
-    virtual void vf098();
-    virtual void vf09c();
-    virtual void vf0a0();
-    virtual void vf0a4();
-    virtual void vf0a8();
-    virtual void vf0ac();
-    virtual void vf0b0();
-    virtual void vf0b4();
-    virtual void vf0b8();
-    virtual void vf0bc();
-    virtual void vf0c0();
-    virtual void vf0c4();
-    virtual void vf0c8();
-    virtual void vf0cc();
-    virtual void vf0d0();
-    virtual void vf0d4();
-    virtual void vf0d8();
-    virtual void vf0dc();
-    virtual void vf0e0();
-    virtual void vf0e4();
-    virtual void vf0e8();
-    virtual void vf0ec();
-    virtual void vf0f0();
-    virtual void vf0f4();
-    virtual void vf0f8();
-    virtual void vf0fc();
-    virtual void vf100();
-    virtual void vf104();
-    virtual void vf108();
-    virtual void vf10c();
-    virtual void vf110();
-    virtual void vf114();
-    virtual void vf118();
-    virtual void vf11c();
-    virtual void vf120();
-    virtual void vf124();
-    virtual void vf128();
-    virtual void vf12c();
-    virtual float GetDamage() const;
-    virtual int GetScriptBulletType() const;
-    virtual ISceneNode* GetFiredBy() const;
-    virtual class CThrownBullet* AsThrown();
-    virtual CProjectileBullet* AsProjectile();
-    virtual void vf144();
-    virtual void vf148();
-    virtual void Deflect(const CCollision&);
-};
+#include "game/CBullet.h"
 
-class CThrownBullet : public CBullet {
-public:
-    void Explode();
 
-    unsigned char unknown004[160];
-    int m_type;
-};
+#include "game/CThrownBullet.h"
 
 /* inferred: a contact of a collision: its position at +16 and body part at +36 */
 #include "game/SClsnContact.h"
@@ -188,10 +99,10 @@ void CStaticObject::HandleBulletCollision(CBullet* bullet, const CCollision& col
         if (m_script) {
             ISceneNode* shooter = bullet->GetFiredBy();
             if (shooter == (ISceneNode*)this) {
-                bullet->Deflect(collision);
+                bullet->Penetrate(collision);
             } else {
                 if (m_mechFlags & 1)
-                    bullet->Deflect(collision);
+                    bullet->Penetrate(collision);
                 BS_STRUCT_HitByBulletInfo_struct* event = (BS_STRUCT_HitByBulletInfo_struct*)BSEventGetEventMemoryBlock(24);
                 event->m_type = bullet->GetScriptBulletType();
                 event->m_damage = (int)bullet->GetDamage();
@@ -221,7 +132,7 @@ void CStaticObject::HandleBulletCollision(CBullet* bullet, const CCollision& col
         }
     } else if (thrown) {
         if (thrown->GetFiredBy() == (ISceneNode*)this) {
-            thrown->Deflect(collision);
+            thrown->Penetrate(collision);
         } else if ((thrown->m_type != 3 && thrown->m_type != 4) || ((ISceneNode*)AsHierTankObject())) {
             if (((ISceneNode*)AsHierTankObject()) && *(int*)((BSObject*)((ISceneNode*)AsHierTankObject())->GetScriptObject())->basic->GetScriptData() <= 0)
                 return;

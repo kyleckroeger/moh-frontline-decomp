@@ -66,9 +66,8 @@ extern const float CONTACT_EPSILON;
 
 #include "game/CCDBVolBox.h"
 
-class CAnimatedVolume : public CVolSphere {
-public:
-};
+#include "game/CAnimatedVolume.h"
+
 
 int CCDBVolBox::TestCollision(const CPlane& plane, CCollision&, bool) const {
     CVector3 proj(m_basisX.Dot(plane.m_normal), m_basisY.Dot(plane.m_normal), m_basisZ.Dot(plane.m_normal));

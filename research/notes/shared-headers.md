@@ -3986,3 +3986,27 @@ research/layout/header_moves re-run for all 98 classes on the same tree (try_hea
 views left in those classes; 9 kept, 63 lost, 93 no_compile. Kept (moves to try next): Moh2 onto CAnimObject,
 CPlayerWeaponObject, CCompartment, CProjectileBullet; Soldier_object_bounds onto CWeapon; dmesh_bins onto CTexture;
 cdbgeom_volbox onto CAnimatedVolume; UserInterface, UserInterface_timestamp onto _spritepolyvert.h.
+
+### Parked units and the refreshed header_moves' kept rows (hA16, 2026-12-07)
+Each unit VERIFIED with one_unit on the landing base; label renumbering relabelled under (p), weak copies the
+original places elsewhere listed as weak duplicates under (ab) (fixweak).
+- sprite onto CColor.h, _spritepolyvert.h and CScreen.h: the parked CColor move works once the vertex is the shared
+  _spritepolyvert (colour as one word, read through `(const CColor*)&vert.color`, ruling 5). The unit's own vertex
+  struct held a CColor member, and with CColor's constructors that changed CSprite::Link's frame. Added to the
+  _spritepolyvert row of pc-hazards.md.
+- light onto IVolume.h: ~IVolume (original copy 0x8001c078, elsewhere) is now a weak duplicate; relabelled.
+  (hA15's "extab differs" was the stripped labels.)
+- static_obj_setlight onto CBullet.h and CThrownBullet.h: its own CThrownBullet view derived from the header's
+  CBullet put m_type at +0x140; with CThrownBullet.h it is +0xa4 again. The view's Deflect slot (+0x14c) is the
+  header's Penetrate (decision (c)). Six CBullet inlines are weak duplicates; GetForward's stripped extab entry.
+- Soldier_object_bounds onto CWeapon.h, and its muzzle-flash view replaced by CWeapon's `CStaticObject*
+  m_muzzleFlash` through CStaticObject.h (Draw +48, SetTMLocalToWorld +232 are CStaticObject's slots; no cast).
+- dmesh_bins onto CTexture.h; cdbgeom_volbox onto CAnimatedVolume.h; UserInterface, UserInterface_timestamp onto
+  _spritepolyvert.h; Moh2 onto CAnimObject.h, CPlayerWeaponObject.h, CCompartment.h, CProjectileBullet.h.
+Parked under (bl) (the original places the weak copy of a header in-class body in this fragment): skybox
+(CTexture's `CTexture() {}`), bsbifunc_mmg (CStaticObject::GetScriptObject).
+Still parked: bsbifunc_makenoise/_bi (MakeNoiseFromInputTrigger in _bi keeps the trigger position in f29-f31 only
+with the view's member-initialiser constructor and a field-by-field copy; on CVector3.h it goes through the stack;
+tried the (fff) CAIFilterRealPosition copy, a 12-byte CAIFilterRealPosition temp, the float-array constructor);
+projectilebullet CMatrix (code: its view's matrix offsets) and static_obj_pathbegin CAIFilterRealPosition (code
+differs, -12 B).

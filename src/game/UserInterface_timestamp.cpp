@@ -30,9 +30,8 @@ const char* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
 
 /* view: size from the original */
-struct _spritepolyvert {
-    unsigned char data[0x18];
-};
+#include "game/_spritepolyvert.h"
+
 
 /* view: teamColors is a CColor[4] the UserInterface.cpp unit constructs;
    a constructor-less view keeps this fragment from compiling an initialiser */

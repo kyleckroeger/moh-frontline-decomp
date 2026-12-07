@@ -90,13 +90,8 @@ CColor teamColors[4] = {
 // (24 vertices, UserInterface_bulletstats.cpp's view with the colour as four
 // bytes: a CColor member's constructor would make the array constructed) and
 // the X-Files style landmark/time stamp texts (UserInterface_xfilestime.cpp).
-struct _spritepolyvert {
-    unsigned char unknown00[8];
-    float x;
-    float y;
-    unsigned char unknown10[4];
-    unsigned char color[4];
-};
+#include "game/_spritepolyvert.h"
+
 
 _spritepolyvert TempVerts[24];
 char landmark[48];

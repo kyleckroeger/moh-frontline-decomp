@@ -27,8 +27,9 @@
 // viewport, screen and texture views, the draw-context fields (its type name,
 // DrawContextView, is this project's), the packet layout, the vertex-copy
 // helper, the polygon and load types, the priorities and CScreen's slots (as
-// in particlesystem_reset.cpp) are inferred. CColor is an aggregate here (a
-// constructor changes Link's frame). Compiled with deferred inlining,
+// in particlesystem_reset.cpp) are inferred. The vertex is the shared
+// _spritepolyvert (colour as one word, read as CColor bytes): a CColor member
+// with constructors changes Link's frame. Compiled with deferred inlining,
 // so the functions are written in reverse image order.
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
@@ -70,21 +71,10 @@ struct ScreenScaleView {
 
 extern ScreenScaleView g_screen;
 
-struct CColor {
-    unsigned char r;
-    unsigned char g;
-    unsigned char b;
-    unsigned char a;
-};
+#include "game/CColor.h"
 
-struct _spritepolyvert {
-    float u;
-    float v;
-    float x;
-    float y;
-    float z;
-    CColor color;
-};
+
+#include "game/_spritepolyvert.h"
 
 /* inferred: a vertex as raw words */
 struct PolyVertWords {
@@ -106,18 +96,8 @@ class CRenderBin;
 #include "game/CRenderList.h"
 
 
-class CScreen {
-public:
-    virtual ~CScreen();
-    virtual void SetCurrent();
-    virtual void Flip();
-    virtual unsigned long Wait();
-    virtual void SetClear(bool);
-    virtual void SetClearColor(const CColor&);
-    virtual void SetClearRect(const void*);
-    virtual int GetHeight();
-    virtual int GetWidth();
-};
+#include "game/CScreen.h"
+
 
 /* inferred: the configuration flag at +8 that turns sprites off */
 struct ConfigView {
@@ -350,8 +330,8 @@ void CSprite::Link(CDmaTag* tag, CDmaPacket& packet) {
                 for (int i = 0; i < count; i++) {
                     _spritepolyvert vert = *(_spritepolyvert*)((char*)current->m_data + i * sizeof(_spritepolyvert) + sizeof(DrawContextView));
                     GXPosition3s16(vert.x, vert.y, 10);
-                    GXColor4u8(MathFunClamp<int>(vert.color.r * 2, 0, 255), MathFunClamp<int>(vert.color.g * 2, 0, 255),
-                               MathFunClamp<int>(vert.color.b * 2, 0, 255), MathFunClamp<int>(vert.color.a * 2, 0, 255));
+                    GXColor4u8(MathFunClamp<int>(((const CColor*)&vert.color)->r * 2, 0, 255), MathFunClamp<int>(((const CColor*)&vert.color)->g * 2, 0, 255),
+                               MathFunClamp<int>(((const CColor*)&vert.color)->b * 2, 0, 255), MathFunClamp<int>(((const CColor*)&vert.color)->a * 2, 0, 255));
                     GXTexCoord2f32(vert.u, vert.v);
                 }
             }

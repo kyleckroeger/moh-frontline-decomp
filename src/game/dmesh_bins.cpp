@@ -35,10 +35,8 @@ public:
 
 class CRenderList;
 
-class CTexture {
-public:
-    void Load(CDmaPacket&, CRenderList*);
-};
+#include "game/CTexture.h"
+
 
 /* Inferred: a part: its display list, size in 32-byte units and the indices
    of its matrices. */

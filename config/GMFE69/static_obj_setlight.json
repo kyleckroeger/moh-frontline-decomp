@@ -50,13 +50,21 @@
       "name": "extab",
       "address": "0x8000d3a8",
       "size": 16,
-      "type": 1
+      "type": 1,
+      "linked_size": 24,
+      "stripped_objects": [
+        "@167"
+      ]
     },
     {
       "name": "extabindex",
       "address": "0x8001448c",
       "size": 24,
-      "type": 1
+      "type": 1,
+      "linked_size": 36,
+      "stripped_objects": [
+        "@168"
+      ]
     }
   ],
   "functions": [
@@ -75,17 +83,23 @@
   ],
   "externals": {
     "AddSubscription__10CPublisherFR9IObserverPP8ISubjectPFR9IObserverPP8ISubject13ESubjectEvent_v": "0x800d7cb8",
+    "AsHierTankObject__13CStaticObjectFv": "0x800201ec",
+    "AsProjectile__7CBulletFv": "0x800950e8",
+    "AsThrown__7CBulletFv": "0x800950e0",
     "BSEventGetEventMemoryBlock__FUi": "0x80034dbc",
     "BSObjectTriggerEvent__FP8BSObjectUsPvP8BSObjectb": "0x8003a46c",
     "CancelSubscription__10CPublisherFR9IObserverPP8ISubject": "0x800d7bb0",
     "Explode__13CThrownBulletFv": "0x800d2528",
+    "GetDamage__7CBulletCFv": "0x800950d0",
+    "GetFiredBy__7CBulletCFv": "0x800950c8",
+    "GetForward__7CBulletCFR8CVector3": "0x800950a4",
+    "GetScriptBulletType__7CBulletCFv": "0x800950d8",
+    "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
     "InitClass__7CMatrixFv": "0x80090b78",
     "PreTranslate__7CMatrixF8CVector3": "0x80090694",
     "SECB_NullifyPointerOnMarked__FR9IObserverPP8ISubject13ESubjectEvent": "0x800d80b0",
-    "s_ClassInit__7CMatrix": "0x8034eab0",
-    "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
-    "AsHierTankObject__13CStaticObjectFv": "0x800201ec",
-    "SetTMLocalToWorld__16IMovingSceneNodeFRC7CMatrix": "0x8001ae54"
+    "SetTMLocalToWorld__16IMovingSceneNodeFRC7CMatrix": "0x8001ae54",
+    "s_ClassInit__7CMatrix": "0x8034eab0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -122,6 +136,12 @@
   ],
   "weak_duplicates": [
     "AsHierTankObject__13CStaticObjectFv",
+    "AsProjectile__7CBulletFv",
+    "AsThrown__7CBulletFv",
+    "GetDamage__7CBulletCFv",
+    "GetFiredBy__7CBulletCFv",
+    "GetForward__7CBulletCFR8CVector3",
+    "GetScriptBulletType__7CBulletCFv",
     "GetScriptObject__10ISceneNodeCFv",
     "SetTMLocalToWorld__16IMovingSceneNodeFRC7CMatrix"
   ]
