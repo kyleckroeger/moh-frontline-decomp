@@ -1,37 +1,13 @@
 unit	source	status	detail
-AIObject_visionseek	scratch/try/AIObject_visionseek/src/AIObject_visionseek.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIObject_visionseek.cpp # --------------------------------------- #    1517: matrix.GetFront(direction);
-AISoldierDoodad	scratch/try/AISoldierDoodad/src/AISoldierDoodad.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AISoldierDoodad.cpp # ----------------------------------- #     149: origin = emitter.GetTranslation();
-CoverPoint_collision	scratch/try/CoverPoint_collision/src/CoverPoint_collision.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\CoverPoint_collision.cpp # ---------------------------------------- #      49: matrix.GetFront(v);
-CoverPoint_invalidate	scratch/try/CoverPoint_invalidate/src/CoverPoint_invalidate.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\CoverPoint_invalidate.cpp # ----------------------------------------- #      25: class CVector3 {
-CoverPoint_modified	scratch/try/CoverPoint_modified/src/CoverPoint_modified.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\CoverPoint_modified.cpp # --------------------------------------- #     119: matrix.GetFront(front);
-CoverPoint_peek	scratch/try/CoverPoint_peek/src/CoverPoint_peek.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\CoverPoint_peek.cpp # ----------------------------------- #      81: m.GetFront(v);
+CoverPoint_invalidate	scratch/try/CoverPoint_invalidate/src/CoverPoint_invalidate.cpp	kept	
 Moh2	scratch/try/Moh2/src/Moh2.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\Moh2.cpp # ------------------------
 Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\msl_sqrtf.h #    From: ..\src\Soldier_object_attach.cpp # -----------------------------------------
-Soldier_object_bounds	scratch/try/Soldier_object_bounds/src/Soldier_object_bounds.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object_bounds.cpp # ----------------------------------------- #      33: class CVector3 {
-Soldier_object_cleanup	scratch/try/Soldier_object_cleanup/src/Soldier_object_cleanup.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object_cleanup.cpp # ------------------------------------------ #     700: m_aimMatrix.SetAxes(right, front, up);
-TibText	scratch/try/TibText/src/TibText.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\TibText.cpp # ---------------------------
-box_create	scratch/try/box_create/src/box_create.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\box_create.cpp # ------------------------------
 box_ivolume	scratch/try/box_ivolume/src/box_ivolume.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\box_ivolume.cpp # ------------------------------- #      32: class CVector3 {
-box_linedist	scratch/try/box_linedist/src/box_linedist.cpp	lost	Unexpected compiler dependencies
-box_pointdist	scratch/try/box_pointdist/src/box_pointdist.cpp	lost	Unexpected compiler dependencies
-bsbifunc_dump	scratch/try/bsbifunc_dump/src/bsbifunc_dump.cpp	kept	
-bsbifunc_mpprompt	scratch/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	kept	
-camera	scratch/try/camera/src/camera.cpp	lost	Unexpected compiler dependencies
 fiber	scratch/try/fiber/src/fiber.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\fiber.cpp # ------------------------- #      42: class CVector3 : public CVector3Base {
-matrix_ps	scratch/try/matrix_ps/src/matrix_ps.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\matrix_ps.cpp # ----------------------------- #      47: CVector3 forward = Row(1);
-objcreate_createplayer	scratch/try/objcreate_createplayer/src/objcreate_createplayer.cpp	kept	
 particlesystem_active	scratch/try/particlesystem_active/src/particlesystem_active.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\particlesystem_active.cpp # -----------------------------------------
-particlesystem_cpropertyparticlesystem_dtor	scratch/try/particlesystem_cpropertyparticlesystem_dtor/src/particlesystem_cpropertyparticlesystem_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\particlesystem_cpropertyparticlesystem_dtor.cpp # --------------------------------------------------------------- #      21: class CVector3 {
-particlesystem_emit	scratch/try/particlesystem_emit/src/particlesystem_emit.cpp	kept	
-plane_ctor	scratch/try/plane_ctor/src/plane_ctor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\plane_ctor.cpp # ------------------------------ #      19: class CVector3 {
+particlesystem_cpropertyparticlesystem_dtor	scratch/try/particlesystem_cpropertyparticlesystem_dtor/src/particlesystem_cpropertyparticlesystem_dtor.cpp	kept	
 player_begincrouch	scratch/try/player_begincrouch/src/player_begincrouch.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_begincrouch.cpp # -------------------------------------- #      21: class CVector3 {
-player_beginupdate	scratch/try/player_beginupdate/src/player_beginupdate.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_beginupdate.cpp # -------------------------------------- #      49: class CVector3 {
-player_ctor	scratch/try/player_ctor/src/player_ctor.cpp	lost	Compiled source bytes differ: player_ctor .text
-player_transform	scratch/try/player_transform/src/player_transform.cpp	kept	
 player_vec_sub	scratch/try/player_vec_sub/src/player_vec_sub.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_vec_sub.cpp # ---------------------------------- #      24: class CVector3 {
 projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\projectilebullet.cpp # ------------------------------------
-proxtrig_point	scratch/try/proxtrig_point/src/proxtrig_point.cpp	kept	
-quaternion_matrix	scratch/try/quaternion_matrix/src/quaternion_matrix.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\msl_sqrtf.h #    From: ..\src\quaternion_matrix.cpp # -------------------------------------
-sphere	scratch/try/sphere/src/sphere.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\sphere.cpp # -------------------------- #      44: class CVector3 : public CVector3Base {
-static_obj_setpos	scratch/try/static_obj_setpos/src/static_obj_setpos.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\static_obj_setpos.cpp # ------------------------------------- #     125: m_motionPosition = m_motionKeys[m_motionKey].pos;
-thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	lost	Stripped object is not one compiler object: @547
+sphere	scratch/try/sphere/src/sphere.cpp	lost	Stripped object is not one compiler object: @650
+thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CMatrix.h #    From: ..\src\thrownbullet.cpp # --------------------------------

@@ -34,15 +34,8 @@ class CDrawContext;
 
 class CTriangle;
 // Inferred plane view: the normal and the distance from the origin.
-class CPlane {
-public:
-    float GetDistance(CVector3 point) const {
-        return m_normal.d.v[0] * point.d.v[0] + m_normal.d.v[1] * point.d.v[1] + m_normal.d.v[2] * point.d.v[2] - m_distance;
-    }
+#include "game/CPlane.h"
 
-    CVector3 m_normal;
-    float m_distance;
-};
 class CLine3;
 class CVolBox;
 class CVolSphere;

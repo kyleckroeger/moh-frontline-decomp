@@ -38,12 +38,8 @@
 #include "game/CVolBox.h"
 
 
-class CLine3 {
-public:
-    CVector3 m_start;
-    CVector3 m_end;
-    CVector3 m_dir;
-};
+#include "game/CLine3.h"
+
 
 static void Case00(int, int, int, CVector3&, const CVector3&, const CVolBox&, float*, float&);
 static void Case0(int, int, int, CVector3&, const CVector3&, const CVolBox&, float*, float&);

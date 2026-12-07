@@ -8,8 +8,8 @@
 // and the remaining distance. The file name is this project's; the original
 // record is box.cpp. The classes and functions are named by the mangled
 // symbols; the members, the inline clip helper with by-value vectors, the
-// squared-distance compare and the result codes are inferred. // The vector helpers use the x, y, z view of CVector3 (its copies move
-// doubleword pairs) and fabs is the inline double function of the MSL math
+// squared-distance compare and the result codes are inferred. CVector3 and CLine3 are the shared headers;
+// fabs is the inline double function of the MSL math
 // header (the SDK macro form gives other register numbers). 
 // Constants are the file's .sdata2 pool entries. The rest of the file is in
 // other units.
@@ -27,50 +27,11 @@ class CCDBObject;
 class CWorldVolume;
 class CAnimatedVolume;
 
-union CVector3Data {
-    double pair[2];
-    struct { float x, y, z, w; } c;
-};
+#include "game/CVector3.h"
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(const CVector3& o) {
-        d.pair[0] = o.d.pair[0];
-        d.pair[1] = o.d.pair[1];
-    }
-    void Scale(const CVector3& v, float k) {
-        d.c.x = k * v.d.c.x;
-        d.c.y = k * v.d.c.y;
-        d.c.z = k * v.d.c.z;
-    }
-    CVector3& operator+=(const CVector3& o) {
-        d.c.x += o.d.c.x;
-        d.c.y += o.d.c.y;
-        d.c.z += o.d.c.z;
-        return *this;
-    }
-    void Negate(const CVector3& v) {
-        d.c.x = -v.d.c.x;
-        d.c.y = -v.d.c.y;
-        d.c.z = -v.d.c.z;
-    }
-    float Dot(const CVector3& o) const { return d.c.x * o.d.c.x + d.c.y * o.d.c.y + d.c.z * o.d.c.z; }
-    float LengthSq() const { return d.c.x * d.c.x + d.c.y * d.c.y + d.c.z * d.c.z; }
 
-    CVector3Data d;
-} __attribute__((aligned(8)));
+#include "game/CLine3.h"
 
-class CLine3 {
-public:
-    CVector3 GetStart() const { return m_start; }
-    CVector3 GetEnd() const { return m_end; }
-    CVector3 GetDirection() const { return m_dir; }
-
-    CVector3 m_start;
-    CVector3 m_end;
-    CVector3 m_dir;
-};
 
 class IVolume;
 
@@ -102,7 +63,7 @@ inline bool Clip(CVector3 axis, CVector3 offset, CVector3 dir, float half, float
         if (t2 < t1) {
             if (t2 > tNear) {
                 tNear = t2;
-                nearNormal.Negate(axis);
+                nearNormal.SetNegative(axis);
             }
             if (t1 < tFar) {
                 tFar = t1;
@@ -115,7 +76,7 @@ inline bool Clip(CVector3 axis, CVector3 offset, CVector3 dir, float half, float
             }
             if (t2 < tFar) {
                 tFar = t2;
-                farNormal.Negate(axis);
+                farNormal.SetNegative(axis);
             }
         }
     } else if ((float)fabs(e) > half) {
@@ -125,8 +86,6 @@ inline bool Clip(CVector3 axis, CVector3 offset, CVector3 dir, float half, float
 }
 
 #include "game/CVolBox.h"
-
-
 
 
 int CVolBox::TestCollision(const CLine3& line, CCollision& collision, bool flag) const {

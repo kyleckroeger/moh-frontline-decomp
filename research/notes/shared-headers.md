@@ -3868,3 +3868,21 @@ is CDeviceManager::IsReady(int) (CInputManager's own IsReady takes nothing); on 
 (`m_deviceMgr.Init()`; its field244a[0..4] are m_inverted and m_zooming[4]); the IsReady it inlines (input.cpp,
 deferred) is defined again before Init as a file duplicate of input_manager's (external 0x80084a0c, strip_unused on,
 its extab entries stripped). thrownbullet onto CBulletFactory.h (its own EThrownBulletTypes dropped).
+
+### try_header under U4; 14 more units off their own CVector3/CMatrix/CLine3/CPlane views (hC6, 2026-12-07)
+try_header.py now re-spells for the union storage: plain x/y/z/w uses of a view's CVector3 are rewritten type-exactly
+before the move (new research/tools/cvector3_respell.py, clang AST, the landing's method for one file); anonymous-union
+`v[i]`/`pair[i]` become `d.v[i]`/`d.pair[i]`, `v.x` and bare `c.x` become `d.v[i]`, whole-`d` copies are native; CMatrix
+`m[i][j]` rows become `row.d.v[j]`, vector-part members `member.d.v[i]`. Results (header_moves/*.tsv):
+CVector3 6 kept + 17 lost + 5 no_compile; CMatrix 2 kept; CLine3 7 kept; CPlane 1 kept.
+Moved, each VERIFIED with one_unit:
+- CVector3: AIFilter_collisiondist, CoverPoint_invalidate, box_line, capsule_dispatch, capsule_dispatch2, thrown_obj;
+  AIFilter_linechecks and sphere (extab labels relabelled under (p)).
+- CMatrix: CoverPoint_invalidate, particlesystem_cpropertyparticlesystem_dtor.
+- CLine3: AIFilter_collisiondist, box_line, box_linedist, box_sphere, capsule_dispatch, capsule_dispatch2,
+  cdbobject_fastvec_push; AIFilter_linechecks, cdbobject_trigroups (relabelled).
+- CPlane: cdbgeom_volbox.
+Not moved: thrownbullet (CVector3: 8 lines in one function after the relabel), capsule_create (CLine3: function set
+changes), fiber (CLine3: the copy redefines CVector3Data under one_unit).
+- sphere's CMatrix, CLine3 and CPlane views also go (chained try_header copies, relabelled under (p)): sphere is now
+  wholly on the shared vector headers.

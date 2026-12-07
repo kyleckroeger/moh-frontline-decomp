@@ -20,6 +20,9 @@ import argparse, glob, json, os, re, shutil, sys, traceback
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cvector3_respell  # noqa: E402
+
 ROOT = Path(os.environ.get("TRY_HEADER_ROOT", Path(__file__).resolve().parents[2]))
 CONFIG = ROOT / "config/GMFE69"
 OUT = ROOT / "research/layout/header_moves"
@@ -90,15 +93,11 @@ EARLY_INCLUDE = {"CCollision": True, "CCDBObject": True, "CVolBox": True, "CVect
 # Only forms specific to the class: anything else fails to compile and is counted.
 _XYZW = "xyzw"
 REWRITES = {
+    # The header keeps the fields in a union member d (question 17 (B), 2026-12-07): the views' d.v[i],
+    # d.c.x, d.pair and whole-d copies are the header's own spellings; a bare union member c (c.x) becomes d.v[i].
     "CVector3": [
-        # whole-union copies and double halves of the views' "d" member
-        (r"([\w\]\[.>-]+?)\.d\s*=\s*([\w\]\[.>-]+?)\.d\s*;", r"*(CVector3Data*)&\1 = *(const CVector3Data*)&\2;"),
-        (r"([\w\]\[.>-]+?)\.d\.pair\[([01])\]", r"((double*)&\1)[\2]"),
-        (r"(?<![\w.>])d\.pair\[([01])\]", r"((double*)this)[\1]"),
-        (r"\bd\.v\[([0-3])\]", lambda m: _XYZW[int(m[1])]),
-        (r"\bd\.c\.([xyzw])\b", r"\1"),
-        (r"(?<=[.>])c\.([xyzw])\b", r"\1"),
-        (r"(?<![\w.>])c\.([xyzw])\b", r"\1"),
+        (r"(?<=[.>])(?<!\bd\.)c\.([xyzw])\b", lambda m: "d.v[%d]" % _XYZW.index(m[1])),
+        (r"(?<![\w.>])c\.([xyzw])\b", lambda m: "d.v[%d]" % _XYZW.index(m[1])),
     ],
 }
 
@@ -162,8 +161,8 @@ def _cmatrix_view(out, view):
         return "".join(res)
 
     if dims == [4, 4] or dims == [3, 4]:
-        two = lambda pre: (lambda m: f"{pre(m)}{ROWS[int(m['i'])]}.{_XYZW[int(m['j'])]}")
-        one = lambda pre: (lambda m: f"&{pre(m)}{ROWS[int(m['i'])]}.x")
+        two = lambda pre: (lambda m: f"{pre(m)}{ROWS[int(m['i'])]}.d.v[{int(m['j'])}]")
+        one = lambda pre: (lambda m: f"{pre(m)}{ROWS[int(m['i'])]}.d.v")
         anyi = lambda pre: (lambda m: f"((float(*)[4])&{pre(m)}right)")
         q = lambda m: m["x"] + m["op"]
         bare = lambda m: ""
@@ -174,7 +173,7 @@ def _cmatrix_view(out, view):
         out = sub(r"(?<![\w.>])m\[(?P<i>\d)\](?!\[)", one(bare), out)
         out = sub(r"(?<![\w.>&])m\b(?!\w)", anyi(bare), out)
     elif dims == [16]:
-        flat = lambda pre: (lambda m: f"{pre(m)}{ROWS[int(m['k']) // 4]}.{_XYZW[int(m['k']) % 4]}")
+        flat = lambda pre: (lambda m: f"{pre(m)}{ROWS[int(m['k']) // 4]}.d.v[{int(m['k']) % 4}]")
         anyk = lambda pre: (lambda m: f"((float*)&{pre(m)}right)")
         q = lambda m: m["x"] + m["op"]
         bare = lambda m: ""
@@ -355,26 +354,26 @@ VIEW_REWRITES["CPlayerObject"] = _cplayerobject_view
 
 
 def _cvector3_view(out, view):
-    """Member spellings of CVector3 views that name the fields through their own members (hA4):
-    an anonymous union {double pair[2]; float v[4];}, a `VECTOR3VIEW v` (x, y, z) or the
-    whole `CVector3Data d` used as a value. Each becomes the header's x/y/z/w, a cast of the
-    vector's address (Q5: pointer casts between standard-layout types) or a cast copy of it."""
+    """Member spellings of CVector3 views that name the fields through their own members (hA4),
+    for the header's union storage (question 17 (B), 2026-12-07: `d.v[i]`, Set through `d.c`):
+    an anonymous union {double pair[2]; float v[4];} becomes the header's d.v / d.pair, a
+    `VECTOR3VIEW v` (x, y, z) d.v[i], and a whole `CVector3Data d` is the header's own member.
+    Plain x/y/z/w uses are re-spelled before this, type-exactly (cvector3_respell.py, attempt())."""
     chain = r"([A-Za-z_][\w\]\[]*(?:(?:\.|->)[A-Za-z_][\w\]\[]*)*?)"
-    if re.search(r"union\s*\{[^}]*\bfloat\s+v\[4\]", view):
-        out = re.sub(chain + r"(\.|->)v\[([0-3])\]", lambda m: m[1] + m[2] + _XYZW[int(m[3])], out)
-        out = re.sub(chain + r"(\.|->)v\[", r"(&\1\2x)[", out)
-    if re.search(r"union\s*\{[^}]*\bdouble\s+pair\[2\]", view):
-        out = re.sub(chain + r"(\.|->)pair\[", r"((double*)&\1\2x)[", out)
+    # (an anonymous union only: a union member `union {...} d;` is already the header's d)
+    if re.search(r"union\s*\{[^}]*\bfloat\s+v\[4\][^}]*\}\s*;", view):
+        out = re.sub(chain + r"(\.|->)v\[", r"\1\2d.v[", out)
+    if re.search(r"union\s*\{[^}]*\bdouble\s+pair\[2\][^}]*\}\s*;", view):
+        out = re.sub(chain + r"(\.|->)pair\[", r"\1\2d.pair[", out)
     if re.search(r"^\s*\w+\s+v\s*;", view, re.M):
-        out = re.sub(r"(\.|->)v\.([xyzw])\b", r"\1\2", out)
+        out = re.sub(r"(\.|->)v\.([xyzw])\b", lambda m: m[1] + "d.v[%d]" % "xyzw".index(m[2]), out)
     if re.search(r"^\s*CVector3Data\s+d\s*;", view, re.M):
         if re.search(r"CVector3\s*\(\s*const\s+CVector3Data\s*&", view):
             # the view converts its union back to a vector: the vector itself (copy constructor)
             out = re.sub(chain + r"(\.|->)d\b(?!\s*[.\[(=])", r"\1", out)
-        out = re.sub(chain + r"(\.|->)d\b(?!\s*[.\[(])", r"(*(CVector3Data*)&\1\2x)", out)
     # the header's operator*(float, const CVector3&), where the file spells it the same way
     out = re.sub(r"^inline CVector3 operator\*\(float (\w+), const CVector3& (\w+)\)\s*\{\s*return CVector3\("
-                 r"\1 \* \2\.x, \1 \* \2\.y, \1 \* \2\.z\);\s*\}[ \t]*\n", "", out, flags=re.M)
+                 r"\1 \* \2\.(?:x|d\.v\[0\]), \1 \* \2\.(?:y|d\.v\[1\]), \1 \* \2\.(?:z|d\.v\[2\])\);\s*\}[ \t]*\n", "", out, flags=re.M)
     # forward declarations of the header's helper types (a view's `union CVector3Pair;`)
     out = re.sub(r"^(?:union|struct|class)\s+(?:CVector3Pair|CVector3Data|CVector3Base)\s*;[ \t]*\n", "", out, flags=re.M)
     # a file that wrapped MSL's sqrtf in namespace std: the header's sqrtf is the same function
@@ -902,7 +901,7 @@ OFFSET_NAMES["CSoldierObject"] = {**OFFSET_NAMES["CAnimObject"], **{
 
 
 # A view that spells a header CVector3 member as three scalars (m_impulseX/Y/Z at +o, +o+4, +o+8): accesses
-# become the header member's components (`m_velocity.x`), 2026-12-06 hB.
+# become the header member's components (`m_velocity.d.v[0]`, union spelling since question 17 (B)), 2026-12-06 hB.
 VECTOR_MEMBERS = {
     "CAnimObject": {0x23a0: "m_moveTarget", 0x23b8: "m_lastPosition", 0x23c8: "m_velocity", 0x23d8: "m_animDelta",
                     0x23f8: "m_bonePosition", 0x2418: "m_nextBonePosition"},
@@ -922,7 +921,7 @@ def _vector_parts(out, view, cls, path):
                 continue
             for base, h in VECTOR_MEMBERS.get(cls, {}).items():
                 if 0 <= off - base < 12 and name != h:
-                    new = h + "." + "xyz"[(off - base) // 4]
+                    new = h + ".d.v[%d]" % ((off - base) // 4)  # the header's union spelling (question 17 (B))
                     out = _rename_access(out, name, new)
                     spans = [(k.end(), block_end(out, k.end() - 1)) for k in
                              re.finditer(r"\b" + cls + r"::~?\w+\s*\([^;{]*\)\s*(?:const\s*)?(?::[^{;]*)?\{", out)]
@@ -1266,6 +1265,11 @@ def attempt(job):
     if status != "kept":
         return uid, unit["source"], "control_fail", detail
     text = (ROOT / unit["source"]).read_text(errors="replace")
+    if cls == "CVector3" and cvector3_respell.available():
+        # the header keeps the fields in a union (d.v[i]): re-spell the file's plain x/y/z/w uses first
+        inc = [str(ROOT / d) for d in unit["include_dirs"]]
+        sites = cvector3_respell.uses(str(ROOT / unit["source"]), inc)
+        text = cvector3_respell.respell(text.encode(errors="replace"), sites)[0].decode(errors="replace")
     new = moved(text, cls, unit["source"])
     copy = base / "src" / Path(unit["source"]).name
     copy.parent.mkdir(parents=True, exist_ok=True)

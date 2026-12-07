@@ -10,7 +10,7 @@
 // point rotated back to world space. OSGetTick is called on entry and exit
 // (results unused). Sign is the body of box_dtor's inline copy (box_ivolume keeps the
 // out-of-line one); the absolute values are written per coordinate through
-// fabs. CVector3/CVolBox are views of this unit; CVolBox's member layout
+// fabs. CVector3 and CLine3 are the shared headers, CVolBox a view of this unit; CVolBox's member layout
 // (half extents, three axes, centre) is inferred from the offsets.
 #include <math.h>
 #undef fabs
@@ -28,16 +28,8 @@ class CAnimatedVolume;
 
 #include "game/CVector3.h"
 
-class CLine3 {
-public:
-    CVector3 GetStart() const { return m_start; }
-    CVector3 GetEnd() const { return m_end; }
-    CVector3 GetDirection() const { return m_dir; }
+#include "game/CLine3.h"
 
-    CVector3 m_start;
-    CVector3 m_end;
-    CVector3 m_dir;
-};
 
 class IVolume;
 

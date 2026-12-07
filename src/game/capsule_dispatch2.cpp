@@ -18,37 +18,13 @@ class IVolume;
 
 // Inferred: CVector3 as four floats overlaid with two doubles (its copies
 // move doubleword pairs).
-union CVector3Data {
-    double pair[2];
-    float v[4];
-};
+#include "game/CVector3.h"
 
-class CVector3 {
-public:
-    float LengthSq() const { return d.v[0] * d.v[0] + d.v[1] * d.v[1] + d.v[2] * d.v[2]; }
-    void Normalize() {
-        float length = sqrtf(LengthSq());
-        if (length != 0.0f) {
-            d.v[0] *= 1.0f / length;
-            d.v[1] *= 1.0f / length;
-            d.v[2] *= 1.0f / length;
-        }
-    }
-
-    CVector3Data d;
-} __attribute__((aligned(8)));
 
 // Inferred: the line's start and end (as in fiber_ivolume.cpp) with the
 // projection of a point.
-class CLine3 {
-public:
-    void GetProjection(CVector3, CVector3&, float&) const;
-    CVector3 GetStart() const { return m_start; }
-    CVector3 GetEnd() const { return m_end; }
+#include "game/CLine3.h"
 
-    CVector3 m_start;
-    CVector3 m_end;
-};
 
 // Inferred contact record view: two vectors, the separation, an index and
 // an object.
@@ -152,7 +128,7 @@ int CVolCapsule::TestCollision(const CVolSphere& other, CCollision& collision, b
         if (result > collision.m_result)
             collision.m_result = result;
         if (result == 2) {
-            direction.Normalize();
+            direction.Unitize();
             SClsnContact contact;
             contact.m_depth = separation;
             float radius = m_radius;

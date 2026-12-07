@@ -18,58 +18,17 @@
 // context, the collision, the bullet (AsProjectile and GetVelocity at +0x140/+0x144) and the
 // sphere volume. The unit is compiled -inline auto,deferred, which emits the functions in
 // reverse source order, so they are written last to first.
-/* inferred: this file's CVector3 holds its three floats in an 8-aligned record and declares no
-   constructors, so implicit copies move it as two doublewords and the returned rows keep their
-   temporaries (the shared header's constructors change both). It is declared before the shared
-   CMatrix header (its include guard predefined); ISceneNode and IMovingSceneNode below are
+/* CVector3 and CMatrix are the shared headers (since question 17 (B)); ISceneNode and IMovingSceneNode below are
    game/ISceneNode.h and game/IMovingSceneNode.h with the two bodies that name a vector's members
    or construct one written for this view (their guards predefined too) */
 #include "game/LevelFileContents.h"
-#define GAME_CVECTOR3_H
 #define GAME_ISCENENODE_H
 #define GAME_IMOVINGSCENENODE_H
 #include "game/msl_sqrtf.h"
 
-/* the shared CMatrix rows (game/CVector3.h is guarded out above) */
-struct CVector3Base {
-    float x, y, z, w;
-} __attribute__((aligned(8)));
+/* the shared vector and matrix */
+#include "game/CVector3.h"
 
-struct VECTOR3VIEW {
-    float x;
-    float y;
-    float z;
-} __attribute__((aligned(8)));
-
-class CVector3 {
-public:
-    void Set(float ax, float ay, float az) { v.x = ax; v.y = ay; v.z = az; }
-    float Dot(const CVector3& o) const { return v.x * o.v.x + v.y * o.v.y + v.z * o.v.z; }
-    float LengthSq() const { return v.x * v.x + v.y * v.y + v.z * v.z; }
-    float Length() const { return sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
-    void Normalize() {
-        float length = sqrtf(LengthSq());
-        if (length != 0.0f) {
-            v.x *= 1.0f / length;
-            v.y *= 1.0f / length;
-            v.z *= 1.0f / length;
-        }
-    }
-    CVector3& operator*=(float f) {
-        v.x *= f;
-        v.y *= f;
-        v.z *= f;
-        return *this;
-    }
-    CVector3& operator+=(const CVector3& o) {
-        v.x += o.v.x;
-        v.y += o.v.y;
-        v.z += o.v.z;
-        return *this;
-    }
-
-    VECTOR3VIEW v;
-};
 
 #include "game/CMatrix.h"
 
@@ -138,7 +97,7 @@ public:
     virtual IVolume* GetLocalBoundingVolume(EVolumeType) const { return 0; }
     virtual IVolume* GetWorldBoundingVolume(EVolumeType) const { return 0; }
     virtual void GetTMLocalToWorld(CMatrix& matrix) const { matrix.Ident(); }
-    virtual void GetPosition(CVector3& position) const { position.v.x = position.v.y = position.v.z = 0.0f; }
+    virtual void GetPosition(CVector3& position) const { position.d.v[0] = position.d.v[1] = position.d.v[2] = 0.0f; }
     virtual void GetRightward(CVector3& direction) const { direction.Set(1.0f, 0.0f, 0.0f); }
     virtual void GetForward(CVector3& direction) const { direction.Set(0.0f, 1.0f, 0.0f); }
     virtual void GetUpward(CVector3& direction) const { direction.Set(0.0f, 0.0f, 1.0f); }
@@ -239,7 +198,6 @@ bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 
 #include "game/CQuaternion.h"
-
 
 
 /* inferred: the volumes' virtual slots used here (TransformedCopy +0x10, GetExtents +0x48) */
@@ -410,7 +368,6 @@ class CThrownObject;
 #include "game/CBullet.h"
 
 
-
 /* the draw context's current-matrix pointer at +192 */
 struct DRAWCONTEXTVIEW {
     unsigned char unknown000[192];
@@ -464,10 +421,10 @@ public:
     void SetDeleted(bool);
     void SetVelocity(CVector3&);
     void SetBounds(const CVector3& low, const CVector3& high) {
-        ((BOUNDVIEW*)data0c)->key = low.v.x;
-        ((BOUNDVIEW*)data14)->key = low.v.y;
-        ((BOUNDVIEW*)data10)->key = high.v.x;
-        ((BOUNDVIEW*)data18)->key = high.v.y;
+        ((BOUNDVIEW*)data0c)->key = low.d.v[0];
+        ((BOUNDVIEW*)data14)->key = low.d.v[1];
+        ((BOUNDVIEW*)data10)->key = high.d.v[0];
+        ((BOUNDVIEW*)data18)->key = high.d.v[1];
     }
     CVector3 PositionRow() const { return *(const CVector3*)&m_matrix.pos; }
     void SaveState() {
@@ -477,13 +434,13 @@ public:
     void ClampVelocity() {
         CVolSphere* sphere = (CVolSphere*)m_localVolume;
         if (m_collisionId != -1) {
-            float speed = sqrtf(m_velocity.v.x * m_velocity.v.x + m_velocity.v.y * m_velocity.v.y + m_velocity.v.z * m_velocity.v.z);
+            float speed = sqrtf(m_velocity.d.v[0] * m_velocity.d.v[0] + m_velocity.d.v[1] * m_velocity.d.v[1] + m_velocity.d.v[2] * m_velocity.d.v[2]);
             float limit = 2.0f * sphere->GetRadius();
             if (limit < speed) {
                 float scale = limit / speed;
-                m_velocity.v.x *= scale;
-                m_velocity.v.y *= scale;
-                m_velocity.v.z *= scale;
+                m_velocity.d.v[0] *= scale;
+                m_velocity.d.v[1] *= scale;
+                m_velocity.d.v[2] *= scale;
             }
         }
     }
@@ -546,12 +503,12 @@ void CThrownObject::Init() {
     CStaticObject::Init();
     m_lifetime = TLT_RESOURCE_DATA(TLTStaticObjectResource, m_definition)->lifetime.value;
     flag3 = TLT_RESOURCE_DATA(TLTStaticObjectResource, m_definition)->recycled.value != 0;
-    m_lastVelocity.v.z = 0.0f;
-    m_lastVelocity.v.y = 0.0f;
-    m_lastVelocity.v.x = 0.0f;
-    m_step.v.z = 0.0f;
-    m_step.v.y = 0.0f;
-    m_step.v.x = 0.0f;
+    m_lastVelocity.d.v[2] = 0.0f;
+    m_lastVelocity.d.v[1] = 0.0f;
+    m_lastVelocity.d.v[0] = 0.0f;
+    m_step.d.v[2] = 0.0f;
+    m_step.d.v[1] = 0.0f;
+    m_step.d.v[0] = 0.0f;
     flag0 = 1;
     flag1 = 0;
     flag2 = 0;
@@ -610,18 +567,18 @@ void CThrownObject::OnCollision(const CCollision& collision) {
             for (SClsnContact* contact = collision.m_contacts; contact; contact = contact->m_next) {
                 CVector3 normal;
                 if (first) {
-                    normal.v.x = -contact->m_normal.v.x;
-                    normal.v.y = -contact->m_normal.v.y;
-                    normal.v.z = -contact->m_normal.v.z;
+                    normal.d.v[0] = -contact->m_normal.d.v[0];
+                    normal.d.v[1] = -contact->m_normal.d.v[1];
+                    normal.d.v[2] = -contact->m_normal.d.v[2];
                 } else
                     normal = contact->m_normal;
-                if (!(m_velocity.v.x * normal.v.x + m_velocity.v.y * normal.v.y + m_velocity.v.z * normal.v.z >= 0.0f)) {
-                    m_push.v.x += normal.v.x;
-                    m_push.v.y += normal.v.y;
-                    m_push.v.z += normal.v.z;
+                if (!(m_velocity.d.v[0] * normal.d.v[0] + m_velocity.d.v[1] * normal.d.v[1] + m_velocity.d.v[2] * normal.d.v[2] >= 0.0f)) {
+                    m_push.d.v[0] += normal.d.v[0];
+                    m_push.d.v[1] += normal.d.v[1];
+                    m_push.d.v[2] += normal.d.v[2];
                     flag2 = 1;
                 }
-                if (contact->m_normal.v.z > 0.7f) {
+                if (contact->m_normal.d.v[2] > 0.7f) {
                     flag1 = 1;
                     PickImpactSound(other, contact);
                 }
@@ -633,7 +590,7 @@ void CThrownObject::OnCollision(const CCollision& collision) {
             g_scene.ExcludeCollision(*this, *other, -1);
         } else {
             for (SClsnContact* contact = collision.m_contacts; contact; contact = contact->m_next) {
-                if (contact->m_normal.v.z > 0.7f) {
+                if (contact->m_normal.d.v[2] > 0.7f) {
                     flag1 = 1;
                     if (m_state != 2) {
                         BSObjectTriggerEvent(GetScriptObject(), 232, 0, 0, false);
@@ -659,31 +616,31 @@ void CThrownObject::ConstrainVelocity() {
         float dot;
         float d;
         float tx, ty, tz;
-        m_push.Normalize();
+        m_push.Unitize();
         normal = m_push;
         dot = m_velocity.Dot(normal);
         if (dot < 0.0f) {
             normal *= 2.0f * dot;
-            m_velocity.v.x -= normal.v.x;
-            m_velocity.v.y -= normal.v.y;
-            m_velocity.v.z -= normal.v.z;
+            m_velocity.d.v[0] -= normal.d.v[0];
+            m_velocity.d.v[1] -= normal.d.v[1];
+            m_velocity.d.v[2] -= normal.d.v[2];
         } else {
             flag2 = 0;
             return;
         }
         d = m_push.Dot(m_velocity);
-        normalPart.v.x = d * m_push.v.x;
-        normalPart.v.y = d * m_push.v.y;
-        normalPart.v.z = d * m_push.v.z;
-        tx = m_velocity.v.x - normalPart.v.x;
-        ty = m_velocity.v.y - normalPart.v.y;
-        tz = m_velocity.v.z - normalPart.v.z;
+        normalPart.d.v[0] = d * m_push.d.v[0];
+        normalPart.d.v[1] = d * m_push.d.v[1];
+        normalPart.d.v[2] = d * m_push.d.v[2];
+        tx = m_velocity.d.v[0] - normalPart.d.v[0];
+        ty = m_velocity.d.v[1] - normalPart.d.v[1];
+        tz = m_velocity.d.v[2] - normalPart.d.v[2];
         if (!m_impactSound || flag1)
             normalPart *= TLT_RESOURCE_DATA(TLTStaticObjectResource, m_definition)->restitution.value;
         if (normalPart.LengthSq() < 0.0001f) {
-            normalPart.v.z = 0.0f;
-            normalPart.v.y = 0.0f;
-            normalPart.v.x = 0.0f;
+            normalPart.d.v[2] = 0.0f;
+            normalPart.d.v[1] = 0.0f;
+            normalPart.d.v[0] = 0.0f;
         }
         if (flag1) {
             float f = 1.0f - TLT_RESOURCE_DATA(TLTStaticObjectResource, m_definition)->friction.value;
@@ -699,20 +656,20 @@ void CThrownObject::ConstrainVelocity() {
             ty *= f;
             tz *= f;
         }
-        normalPart.v.x += tx;
-        normalPart.v.y += ty;
-        normalPart.v.z += tz;
+        normalPart.d.v[0] += tx;
+        normalPart.d.v[1] += ty;
+        normalPart.d.v[2] += tz;
         m_velocity = normalPart;
         if (!flag1) {
             CVector3 row = PositionRow();
             CVector3 offset;
             float e = 2.0f * CONTACT_EPSILON;
-            offset.v.x = e * m_push.v.x;
-            offset.v.y = e * m_push.v.y;
-            offset.v.z = e * m_push.v.z;
-            pos.v.x = row.v.x + offset.v.x;
-            pos.v.y = row.v.y + offset.v.y;
-            pos.v.z = row.v.z + offset.v.z;
+            offset.d.v[0] = e * m_push.d.v[0];
+            offset.d.v[1] = e * m_push.d.v[1];
+            offset.d.v[2] = e * m_push.d.v[2];
+            pos.d.v[0] = row.d.v[0] + offset.d.v[0];
+            pos.d.v[1] = row.d.v[1] + offset.d.v[1];
+            pos.d.v[2] = row.d.v[2] + offset.d.v[2];
             m_matrix.SetPos(pos);
         }
     }
@@ -727,13 +684,13 @@ void CThrownObject::Draw(CDrawContext& context) {
         CVolSphere* sphere = (CVolSphere*)m_localVolume;
         float radius;
         CQuaternion turn;
-        up.v.x = 0.0f;
-        up.v.y = 0.0f;
-        up.v.z = 1.0f;
-        axis.v.x = up.v.y * m_velocity.v.z - up.v.z * m_velocity.v.y;
-        axis.v.y = up.v.z * m_velocity.v.x - up.v.x * m_velocity.v.z;
-        axis.v.z = up.v.x * m_velocity.v.y - up.v.y * m_velocity.v.x;
-        axis.Normalize();
+        up.d.v[0] = 0.0f;
+        up.d.v[1] = 0.0f;
+        up.d.v[2] = 1.0f;
+        axis.d.v[0] = up.d.v[1] * m_velocity.d.v[2] - up.d.v[2] * m_velocity.d.v[1];
+        axis.d.v[1] = up.d.v[2] * m_velocity.d.v[0] - up.d.v[0] * m_velocity.d.v[2];
+        axis.d.v[2] = up.d.v[0] * m_velocity.d.v[1] - up.d.v[1] * m_velocity.d.v[0];
+        axis.Unitize();
         if (sphere)
             radius = sphere->GetRadius();
         else
@@ -773,18 +730,18 @@ void CThrownObject::AttemptUpdate(float dt) {
         CVector3 low;
         CVector3 high;
         CVector3 position;
-        m_push.v.z = 0.0f;
-        m_push.v.y = 0.0f;
-        m_push.v.x = 0.0f;
+        m_push.d.v[2] = 0.0f;
+        m_push.d.v[1] = 0.0f;
+        m_push.d.v[0] = 0.0f;
         if (flag0 && m_state)
-            m_velocity.v.z = -0.00545535097f * dt + m_lastVelocity.v.z;
+            m_velocity.d.v[2] = -0.00545535097f * dt + m_lastVelocity.d.v[2];
         ClampVelocity();
-        m_step.v.x = dt * m_velocity.v.x;
-        m_step.v.y = dt * m_velocity.v.y;
-        m_step.v.z = dt * m_velocity.v.z;
-        pos.v.x = m_position.v.x + m_step.v.x;
-        pos.v.y = m_position.v.y + m_step.v.y;
-        pos.v.z = m_position.v.z + m_step.v.z;
+        m_step.d.v[0] = dt * m_velocity.d.v[0];
+        m_step.d.v[1] = dt * m_velocity.d.v[1];
+        m_step.d.v[2] = dt * m_velocity.d.v[2];
+        pos.d.v[0] = m_position.d.v[0] + m_step.d.v[0];
+        pos.d.v[1] = m_position.d.v[1] + m_step.d.v[1];
+        pos.d.v[2] = m_position.d.v[2] + m_step.d.v[2];
         m_matrix.SetPos(pos);
         if (m_worldVolume) {
             m_worldVolume->TransformedCopy(*m_localVolume, m_matrix);
@@ -834,13 +791,13 @@ void CThrownObject::SetVelocity(CVector3& velocity) {
     m_velocity = velocity;
     if (m_collisionId != -1) {
         CVolSphere* sphere = (CVolSphere*)m_localVolume;
-        float speed = sqrtf(m_velocity.v.x * m_velocity.v.x + m_velocity.v.y * m_velocity.v.y + m_velocity.v.z * m_velocity.v.z);
+        float speed = sqrtf(m_velocity.d.v[0] * m_velocity.d.v[0] + m_velocity.d.v[1] * m_velocity.d.v[1] + m_velocity.d.v[2] * m_velocity.d.v[2]);
         float limit = 2.0f * sphere->GetRadius();
         if (limit < speed) {
             float scale = limit / speed;
-            m_velocity.v.x *= scale;
-            m_velocity.v.y *= scale;
-            m_velocity.v.z *= scale;
+            m_velocity.d.v[0] *= scale;
+            m_velocity.d.v[1] *= scale;
+            m_velocity.d.v[2] *= scale;
         }
     }
     m_lastVelocity = m_velocity;

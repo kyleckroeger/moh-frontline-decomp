@@ -27,41 +27,14 @@ class CMatrix;
 struct AIDoodadView;
 enum EClsnId {};
 
-union CVector3Data {
-    double pair[2];
-    float v[4];
-};
+#include "game/CVector3.h"
 
-class CVector3 {
-public:
-    CVector3Data d;
-} __attribute__((aligned(8)));
 
 /* inferred: a 16-byte, 8-aligned position (copied as two doubles) */
 class CAIFilterRealPosition : public CVector3 {};
 
-class CLine3 {
-public:
-    CLine3(CVector3 start, CVector3 end) { SetSE(start, end); }
-    ~CLine3() {}
-    void SetSE(CVector3 start, CVector3 end) {
-        m_start = start;
-        m_end = end;
-        m_dir.d.v[0] = m_end.d.v[0] - m_start.d.v[0];
-        m_dir.d.v[1] = m_end.d.v[1] - m_start.d.v[1];
-        m_dir.d.v[2] = m_end.d.v[2] - m_start.d.v[2];
-        m_flag38 = 0;
-        m_flag39 = 0;
-    }
+#include "game/CLine3.h"
 
-    CVector3 m_start;
-    CVector3 m_end;
-    CVector3 m_dir;
-    float m_value30;
-    float m_value34;
-    unsigned char m_flag38;
-    unsigned char m_flag39;
-} __attribute__((aligned(16)));
 class IDestructible {
 public:
     IDestructible() {}

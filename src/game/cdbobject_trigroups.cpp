@@ -50,13 +50,8 @@ class CVolFiber;
 
 /* The line's two stored points (16-aligned); the by-value accessors are
    inferred inline helpers (names are this project's). */
-class CLine3 {
-public:
-    CVector3 GetStart() const { return m_start; }
-    CVector3 GetEnd() const { return m_end; }
-    CVector3 m_start;
-    CVector3 m_end;
-} __attribute__((aligned(16)));
+#include "game/CLine3.h"
+
 
 extern "C" unsigned int OSGetTick();
 extern "C" void MEM_free(void*);

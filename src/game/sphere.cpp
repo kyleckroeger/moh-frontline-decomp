@@ -12,10 +12,9 @@
 //
 // Inferred, not in any mangled name: the int results of the tests, the members (radius at
 // +12, centre at +16), the collision view (time, line flag, result), the contact record, the
-// frustum and draw-context views, the inline class operator new, and the file-private views
-// of CVector3 and CMatrix (only the functions used). The CVector3 view copies through an
-// 8-byte-aligned base as game/CVector3.h does, but keeps the implicit assignment: the shared
-// header's pair-cast operator= schedules SetCenter's copy differently. The point helpers
+// frustum and draw-context views, and the inline class operator new. CVector3, CMatrix,
+// CLine3 and CPlane are the shared headers (since question 17 (B) CVector3's union operator=
+// gives SetCenter's copy). The point helpers
 // Compare/CompareSqrd are inferred inlines. The unit is compiled -inline auto,deferred, which
 // emits the functions in reverse source order (and the RTTI name before the constants), so
 // they are written last to first.
@@ -36,68 +35,16 @@ class CCSGVolume;
 void* DWI_alloc(const char*, int, int);
 
 /* file-private views (inferred) */
-union CVector3Data {
-    double pair[2];
-    float v[4];
-};
+#include "game/CVector3.h"
 
-struct CVector3Base {
-    CVector3Data d;
-} __attribute__((aligned(8)));
-
-class CVector3 : public CVector3Base {
-public:
-    CVector3() {}
-    CVector3(float x, float y, float z) {
-        d.v[0] = x;
-        d.v[1] = y;
-        d.v[2] = z;
-    }
-    CVector3(const CVector3& o) : CVector3Base(o) {}
-    void Scale(const CVector3& v, float k) {
-        d.v[0] = k * v.d.v[0];
-        d.v[1] = k * v.d.v[1];
-        d.v[2] = k * v.d.v[2];
-    }
-    CVector3& operator+=(const CVector3& o) {
-        d.v[0] += o.d.v[0];
-        d.v[1] += o.d.v[1];
-        d.v[2] += o.d.v[2];
-        return *this;
-    }
-    float Dot(const CVector3& o) const { return d.v[0] * o.d.v[0] + d.v[1] * o.d.v[1] + d.v[2] * o.d.v[2]; }
-    float Length() const { return sqrtf(LengthSq()); }
-    float LengthSq() const { return d.v[0] * d.v[0] + d.v[1] * d.v[1] + d.v[2] * d.v[2]; }
-    void Normalize() {
-        float length = sqrtf(LengthSq());
-        if (length != 0.0f) {
-            d.v[0] *= 1.0f / length;
-            d.v[1] *= 1.0f / length;
-            d.v[2] *= 1.0f / length;
-        }
-    }
-} __attribute__((aligned(8)));
 
 #include "game/CVector4.h"
 
-class CMatrix {
-public:
-    void TransformPoint(CVector3&, CVector3) const;
-    void Transform(CVector4&, CVector3) const;
+#include "game/CMatrix.h"
 
-    float m[4][4];
-} __attribute__((aligned(16)));
 
-class CLine3 {
-public:
-    CVector3 GetStart() const { return m_start; }
-    CVector3 GetEnd() const { return m_end; }
-    CVector3 GetDirection() const { return m_dir; }
+#include "game/CLine3.h"
 
-    CVector3 m_start;
-    CVector3 m_end;
-    CVector3 m_dir;
-};
 
 #include "game/SClsnContact.h"
 
@@ -105,15 +52,8 @@ public:
 #include "game/CCollision.h"
 
 
-class CPlane {
-public:
-    float Dist(const CVector3& v) const {
-        return m_normal.d.v[0] * v.d.v[0] + m_normal.d.v[1] * v.d.v[1] + m_normal.d.v[2] * v.d.v[2] - m_d;
-    }
+#include "game/CPlane.h"
 
-    CVector3 m_normal;
-    float m_d;
-};
 
 struct CFrustumPlane {
     float GetDistance(CVector3 point) const {
@@ -410,7 +350,7 @@ int CVolSphere::TestCollision(const CLine3& line, CCollision& collision, bool fl
                 contact.m_normal = diff;
                 contact.m_depth = separation;
                 contact.m_position = line.GetEnd();
-                contact.m_normal.Normalize();
+                contact.m_normal.Unitize();
                 contact.m_tri = 0;
                 collision.AddContact(contact);
             }
@@ -445,7 +385,7 @@ int CVolSphere::TestCollision(const CLine3& line, CCollision& collision, bool fl
             normal.d.v[0] = point.d.v[0] - m_center.d.v[0];
             normal.d.v[1] = point.d.v[1] - m_center.d.v[1];
             normal.d.v[2] = point.d.v[2] - m_center.d.v[2];
-            normal.Normalize();
+            normal.Unitize();
             SClsnContact contact;
             contact.m_depth = -sqrtf(distSq);
             contact.m_position = point;
