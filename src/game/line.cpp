@@ -16,34 +16,15 @@
 #include "game/CVector3.h"
 
 
-class CLine3 {
-public:
-    bool IsDegenerate() const;
-    bool GetSquaredDistanceBetweenSegments(const CLine3&, float&, float&, float*) const;
-    void GetProjection(CVector3, CVector3&, float&) const;
-    float GetLengthSquared() const {
-        if (!m_flag39) {
-            m_value34 = m_dir.d.v[0] * m_dir.d.v[0] + m_dir.d.v[1] * m_dir.d.v[1] + m_dir.d.v[2] * m_dir.d.v[2];
-            m_flag39 = 1;
-        }
-        return m_value34;
-    }
+#include "game/CLine3.h"
 
-    CVector3 m_start;
-    CVector3 m_end;
-    CVector3 m_dir;
-    mutable float m_value30;
-    mutable float m_value34;
-    mutable unsigned char m_flag38;
-    mutable unsigned char m_flag39;
-} __attribute__((aligned(16)));
 
 inline double fabs(double x) {
     return __fabs(x);
 }
 
 bool CLine3::IsDegenerate() const {
-    return GetLengthSquared() < 1e-12f;
+    return GetLengthSq() < 1e-12f;
 }
 
 bool CLine3::GetSquaredDistanceBetweenSegments(const CLine3& other, float& fS, float& fT, float* pfSqrDist) const {
@@ -51,9 +32,9 @@ bool CLine3::GetSquaredDistanceBetweenSegments(const CLine3& other, float& fS, f
     kDiff.d.v[0] = m_start.d.v[0] - other.m_start.d.v[0];
     kDiff.d.v[1] = m_start.d.v[1] - other.m_start.d.v[1];
     kDiff.d.v[2] = m_start.d.v[2] - other.m_start.d.v[2];
-    float fA00 = GetLengthSquared();
+    float fA00 = GetLengthSq();
     float fA01 = -m_dir.Dot(other.m_dir);
-    float fA11 = other.GetLengthSquared();
+    float fA11 = other.GetLengthSq();
     float fB0 = m_dir.Dot(kDiff);
     float fB1 = -other.m_dir.Dot(kDiff);
     float fC = kDiff.Dot(kDiff);
@@ -287,7 +268,7 @@ void CLine3::GetProjection(CVector3 point, CVector3& projection, float& t) const
         diff.d.v[0] = point.d.v[0] - m_start.d.v[0];
         diff.d.v[1] = point.d.v[1] - m_start.d.v[1];
         diff.d.v[2] = point.d.v[2] - m_start.d.v[2];
-        t = m_dir.Dot(diff) / GetLengthSquared();
+        t = m_dir.Dot(diff) / GetLengthSq();
         float s = t;
         projection.d.v[0] = s * m_dir.d.v[0];
         projection.d.v[1] = s * m_dir.d.v[1];

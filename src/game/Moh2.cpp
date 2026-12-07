@@ -83,33 +83,10 @@ public:
     void SetCurrent();
 } __attribute__((aligned(16)));
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-    void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
-    float x, y, z;
-} __attribute__((aligned(16)));
+#include "game/CVector3.h"
 
-class CMatrix {
-public:
-    CMatrix(bool ident = false) {
-        if (!s_ClassInit)
-            InitClass();
-        if (ident)
-            Ident();
-    }
-    CMatrix(const CMatrix& m) { *this = m; }
-    static void InitClass();
-    static bool s_ClassInit;
-    void Ident();
-    CMatrix& operator=(const CMatrix&);
 
-    CVector3 right;
-    CVector3 forward;
-    CVector3 up;
-    CVector3 position;
-};
+#include "game/CMatrix.h"
 
 class CViewport {
 public:
@@ -150,168 +127,25 @@ class IMovingSceneNode;
 class IVolume;
 struct BSObject;
 struct BPDLightVolume;
-enum EClsnId {};
 
-class IDestructible {
-public:
-    IDestructible() {}
-    virtual void MarkForDestruction(int);
-    virtual ~IDestructible() {}
-    virtual void Destroy() {}
-};
 
-class ISubject : public IDestructible {
-public:
-    ISubject() {}
-    virtual void MarkForDestruction(int);
-    virtual ~ISubject();
-};
 
-class IObserver : public ISubject {
-public:
-    IObserver() {}
-    virtual ~IObserver();
-};
 
-class ISceneNode : public IObserver {
-public:
-    enum EVolumeType {};
-    ISceneNode() : data04(0), data08(0), data0c(0), data10(0), data14(0), data18(0), data1c(0), data20(0) {}
-    virtual ~ISceneNode() {}
-    virtual void BeginUpdate(float) {}
-    virtual void UpdateAI(float) {}
-    virtual void CommitAI() {}
-    virtual void ConstrainVelocity() {}
-    virtual void AttemptUpdate(float) {}
-    virtual void OnCollision(const CCollision&) {}
-    virtual void CommitUpdate() {}
-    virtual void Draw(CDrawContext&) {}
-    virtual IVolume* GetLocalBoundingVolume(EVolumeType) const { return 0; }
-    virtual IVolume* GetWorldBoundingVolume(EVolumeType) const { return 0; }
-    virtual void GetTMLocalToWorld(CMatrix& matrix) const;
-    virtual void GetPosition(CVector3& position) const;
-    virtual void GetRightward(CVector3& direction) const;
-    virtual void GetForward(CVector3& direction) const;
-    virtual void GetUpward(CVector3& direction) const;
-    virtual bool IsVisible(CDrawContext&) const { return false; }
-    virtual bool IsDrawEnabled() const { return false; }
-    virtual EClsnId GetCollisionId() const { return (EClsnId)-1; }
-    virtual void SetCollisionId(EClsnId) {}
-    virtual BSObject* GetScriptObject() const { return 0; }
-    virtual void TriggerScriptEvent(int, void*, bool) {}
-    virtual void HandleBulletCollision(CBullet*, const CCollision&) {}
-    virtual IMovingSceneNode* AsMovingNode() { return 0; }
-    virtual const IMovingSceneNode* AsMovingNode() const { return 0; }
-    virtual CStaticObject* AsStaticObject() { return 0; }
-    virtual const CStaticObject* AsStaticObject() const { return 0; }
-    virtual CHierObject* AsHierObject() { return 0; }
-    virtual const CHierObject* AsHierObject() const { return 0; }
-    virtual CWorldObject* AsWorldObject() { return 0; }
-    virtual const CWorldObject* AsWorldObject() const { return 0; }
-    virtual CAnimObject* AsAnimObject() { return 0; }
-    virtual const CAnimObject* AsAnimObject() const { return 0; }
-    virtual CSoldierObject* AsSoldierObject() { return 0; }
-    virtual const CSoldierObject* AsSoldierObject() const { return 0; }
-    virtual CPlayerObject* AsPlayerObject() { return 0; }
-    virtual const CPlayerObject* AsPlayerObject() const { return 0; }
-    virtual CPlayerWeaponObject* AsPlayerWeaponObject() { return 0; }
-    virtual const CPlayerWeaponObject* AsPlayerWeaponObject() const { return 0; }
-    virtual CAnimatedPlayerObject* AsAnimatedPlayerObject() { return 0; }
-    virtual const CAnimatedPlayerObject* AsAnimatedPlayerObject() const { return 0; }
-    virtual CLight* AsLight() { return 0; }
-    virtual const CLight* AsLight() const { return 0; }
-    virtual CBullet* AsBullet() { return 0; }
-    virtual const CBullet* AsBullet() const { return 0; }
-    virtual CCollisionVolume* AsCollisionVolume() { return 0; }
-    virtual const CCollisionVolume* AsCollisionVolume() const { return 0; }
-    virtual CAIDoodad* GetAIDoodad() { return 0; }
-    virtual const CAIDoodad* GetAIDoodad() const { return 0; }
-    virtual void SetAttachedLight(CLight*, CVector3) {}
-    virtual CLight* GetAttachedLight() const { return 0; }
 
-    int data04;
-    int data08;
-    int data0c;
-    int data10;
-    int data14;
-    int data18;
-    int data1c;
-    int data20;
-};
 
-class IMovingSceneNode : public ISceneNode {
-public:
-    IMovingSceneNode() {}
-    virtual ~IMovingSceneNode() {}
-    virtual void Reset() {}
-    virtual void Halt() {}
-    virtual void ApplyForceTo(CVector3, float) {}
-    virtual void SetTMLocalToWorld(const CMatrix&) {}
-    virtual void PreTransform(const CMatrix&) {}
-    virtual void Transform(const CMatrix&) {}
-    virtual void Move(CVector3) {}
-    virtual void Rotate(CVector3, float) {}
-    virtual void Pitch(float) {}
-    virtual void Roll(float) {}
-    virtual void Yaw(float) {}
-    virtual void SetPosition(CVector3) {}
-    virtual void SetBasis(CVector3, CVector3, CVector3) {}
-    virtual void Orthonormalize() {}
-    virtual CVector3 GetWorldLinearVelocity() const { return CVector3(0.0f, 0.0f, 0.0f); }
-    virtual void EnterLightVolume(BPDLightVolume*) {}
-    virtual void ExitLightVolume(BPDLightVolume*) {}
-    virtual BPDLightVolume* GetLightVolume() { return 0; }
-    virtual IMovingSceneNode* AsMovingNode() { return this; }
-    virtual const IMovingSceneNode* AsMovingNode() const { return this; }
-};
 
-inline void ISceneNode::GetTMLocalToWorld(CMatrix& matrix) const {
-    matrix.Ident();
-}
+#include "game/ISceneNode.h"
 
-inline void ISceneNode::GetPosition(CVector3& position) const {
-    position.x = position.y = position.z = 0.0f;
-}
 
-inline void ISceneNode::GetRightward(CVector3& direction) const {
-    direction.Set(1.0f, 0.0f, 0.0f);
-}
+#include "game/IMovingSceneNode.h"
 
-inline void ISceneNode::GetForward(CVector3& direction) const {
-    direction.Set(0.0f, 1.0f, 0.0f);
-}
 
-inline void ISceneNode::GetUpward(CVector3& direction) const {
-    direction.Set(0.0f, 0.0f, 1.0f);
-}
 
-class CPlane {
-public:
-    CPlane() {}
-    ~CPlane() {}
-    float a, b, c, d;
-    float unknown10[4];
-};
+#include "game/CPlane.h"
 
-class CCamera : public IMovingSceneNode {
-public:
-    CCamera() : m_tm(true), m_worldToCamera(true), m_perspective(true), m_flag142(false), m_flag143(false), m_unknown290(0), m_unknown294(0) {}
-    virtual ~CCamera();
-    unsigned char unknown024[28];
-    CMatrix m_tm;
-    CMatrix m_worldToCamera;
-    CMatrix m_projection;
-    CMatrix m_worldToScreen;
-    unsigned char unknown140;
-    bool m_perspective;
-    bool m_flag142;
-    bool m_flag143;
-    unsigned char unknown144[12];
-    CPlane m_planes[10];
-    int m_unknown290;
-    int m_unknown294;
-    unsigned char unknown298[8];
-};
+
+#include "game/CCamera.h"
+
 
 class CPlayerObject;
 #include "game/CScene.h"
@@ -389,31 +223,16 @@ typedef CSprite::EPolyPrimType PolyPrimType;
 class CAnimObject { public: static void InitClass(CRenderList*, CScreen*); };
 #include "game/CDMesh.h"
 
-class UserInterface {
-public:
-    void Draw(float);
-    void DrawFragCount(bool);
-};
-class CPlayerObject {
-public:
-    static void InitClass(CScreen*, CCamera*);
-    void SetFinishedLevelData();
-    void SetShowUI(bool b) { m_showUI = b; }
-    unsigned char unknown0000[2000];
-    CCamera m_camera;
-    UserInterface m_ui;
-    unsigned char unknown0a71[4720 - 2673];
-    unsigned char m_showUI;
-    unsigned char unknown1271[4748 - 4721];
-    float m_timeRemaining;
-    float m_timeFlash;
-};
+#include "game/CPlayerObject.h"
+
+
 class CSkyBox { public: static void InitClass(CRenderList*, CScreen*); };
 class CProjectileBullet { public: static void InitClass(CRenderList*, CScreen*); };
 class CPlayerWeaponObject { public: static void InitClass(); };
 #include "game/CParticleSystem.h"
 
-class CLight { public: static void InitClass(CScene*); };
+#include "game/CLight.h"
+
 #include "game/CRenderBin.h"
 
 
@@ -792,9 +611,9 @@ static void GameLoop() {
                         flash = 5.0f;
                     for (int i = 0; i < g_NumPlayers; i++) {
                         CPlayerObject* player = g_scene.GetPlayer(i);
-                        player->m_timeRemaining = minutes;
-                        if (player->m_timeFlash <= 0.0f)
-                            player->m_timeFlash = flash;
+                        player->m_ui.m_timeLeft = minutes;
+                        if (player->m_ui.m_timeFade <= 0.0f)
+                            player->m_ui.m_timeFade = flash;
                     }
                     lastTimeRemaining = minutes;
                 }
@@ -819,7 +638,7 @@ static void GameLoop() {
     } else {
         g_prevUpdateTime = g_updateTime;
         g_updateTime = 0;
-        if (g_scene.GetPlayer(0)->m_showUI && !g_unplugged)
+        if (g_scene.GetPlayer(0)->m_ui.m_letterBox && !g_unplugged)
             g_scene.GetPlayer(0)->m_ui.Draw(delta);
         if (g_bInMultiplayerMode && g_Shell.m_mp.timeLimitOn)
             g_mpTimeLimit += vsyncs - lastVSync;
@@ -984,7 +803,7 @@ int main() {
         g_Pause.SetState((PauseState)3);
     while (true) {
         CPlayerObject* player = g_scene.GetPlayer(0);
-        player->m_showUI = 0;
+        player->m_ui.m_letterBox = 0;
         g_Shell.ResetCurrentLevelStats();
         CFader::SetControl(&g_FadeIn);
         if (!g_inputMgr.VerifyAnalog()) {

@@ -93,52 +93,8 @@ void DebugMsg(const char*, ...);
 void* DWI_alloc(const char*, int, int);
 
 /* inferred: CVector3 as four floats (copies move doubleword pairs) */
-class CVector3 {
-public:
-    float Dot(const CVector3& o) const { return v[0] * o.v[0] + v[1] * o.v[1] + v[2] * o.v[2]; }
-    CVector3() {}
-    CVector3(const CVector3& o) {
-        pair[0] = o.pair[0];
-        pair[1] = o.pair[1];
-    }
-    CVector3(float ax, float ay, float az) {
-        v[0] = ax;
-        v[1] = ay;
-        v[2] = az;
-    }
+#include "game/CVector3.h"
 
-    CVector3 operator+(const CVector3& o) const { return CVector3(v[0] + o.v[0], v[1] + o.v[1], v[2] + o.v[2]); }
-    void operator*=(float s) {
-        v[0] *= s;
-        v[1] *= s;
-        v[2] *= s;
-    }
-    void Set(float x, float y, float z) {
-        v[0] = x;
-        v[1] = y;
-        v[2] = z;
-    }
-    void Cross(const CVector3& a, const CVector3& b) {
-        v[0] = a.v[1] * b.v[2] - a.v[2] * b.v[1];
-        v[1] = a.v[2] * b.v[0] - a.v[0] * b.v[2];
-        v[2] = a.v[0] * b.v[1] - a.v[1] * b.v[0];
-    }
-    float Length() const { return sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]); }
-    void Normalize() {
-        float length = Length();
-        if (length != 0.0f) {
-            float scale = 1.0f / length;
-            v[0] *= scale;
-            v[1] *= scale;
-            v[2] *= scale;
-        }
-    }
-
-    union {
-        double pair[2];
-        float v[4];
-    };
-} __attribute__((aligned(8)));
 
 class CMatrix {
 public:
@@ -645,12 +601,12 @@ void CProjectileBullet::Init(EProjectileBulletTypes type, ProjectileBulletProper
     front.Normalize();
     CVector3 right;
     CVector3 up;
-    if (fabs(front.v[2]) < fabs(front.v[0])) {
+    if (fabs(front.d.v[2]) < fabs(front.d.v[0])) {
         up.Set(0.0f, 0.0f, 1.0f);
         right.Cross(front, up);
         up.Cross(right, front);
     } else {
-        if (front.v[1] < 0.0f)
+        if (front.d.v[1] < 0.0f)
             right.Set(-1.0f, 0.0f, 0.0f);
         else
             right.Set(1.0f, 0.0f, 0.0f);
@@ -735,10 +691,10 @@ void CProjectileBullet::AttemptUpdate(float dt) {
     m_value94 = 3.4028235e+38f;
     float step = m_speed * dt;
     const CVector3& dir = m_matrix.GetFront();
-    float dx = step * dir.v[0];
-    float dy = step * dir.v[1];
-    float dz = step * dir.v[2];
-    CVector3 newPos(m_position.v[0] + dx, m_position.v[1] + dy, m_position.v[2] + dz);
+    float dx = step * dir.d.v[0];
+    float dy = step * dir.d.v[1];
+    float dz = step * dir.d.v[2];
+    CVector3 newPos(m_position.d.v[0] + dx, m_position.d.v[1] + dy, m_position.d.v[2] + dz);
     m_matrix.SetPos(newPos);
     CVector3 start(0.0f, -step, 0.0f);
     m_fiberA.Set(start, CVector3(0.0f, 0.0f, 0.0f));
@@ -746,10 +702,10 @@ void CProjectileBullet::AttemptUpdate(float dt) {
     CVector3 low;
     CVector3 high;
     m_fiberB.GetExtents(low, high);
-    m_extentMinX->m_value = low.v[0] - CONTACT_EPSILON;
-    m_extentMinY->m_value = low.v[1] - CONTACT_EPSILON;
-    m_extentMaxX->m_value = CONTACT_EPSILON + high.v[0];
-    m_extentMaxY->m_value = CONTACT_EPSILON + high.v[1];
+    m_extentMinX->m_value = low.d.v[0] - CONTACT_EPSILON;
+    m_extentMinY->m_value = low.d.v[1] - CONTACT_EPSILON;
+    m_extentMaxX->m_value = CONTACT_EPSILON + high.d.v[0];
+    m_extentMaxY->m_value = CONTACT_EPSILON + high.d.v[1];
 }
 
 void CProjectileBullet::CommitUpdate() {
@@ -770,13 +726,13 @@ void CProjectileBullet::Penetrate(const CCollision& collision) {
     if ((float)__fabs(d) > 1e-5f) {
         dir *= CONTACT_EPSILON / (float)__fabs(d);
     } else if (d > 0.0f) {
-        dir.v[0] = CONTACT_EPSILON * normal.v[0];
-        dir.v[1] = CONTACT_EPSILON * normal.v[1];
-        dir.v[2] = CONTACT_EPSILON * normal.v[2];
+        dir.d.v[0] = CONTACT_EPSILON * normal.d.v[0];
+        dir.d.v[1] = CONTACT_EPSILON * normal.d.v[1];
+        dir.d.v[2] = CONTACT_EPSILON * normal.d.v[2];
     } else {
-        dir.v[0] = -CONTACT_EPSILON * normal.v[0];
-        dir.v[1] = -CONTACT_EPSILON * normal.v[1];
-        dir.v[2] = -CONTACT_EPSILON * normal.v[2];
+        dir.d.v[0] = -CONTACT_EPSILON * normal.d.v[0];
+        dir.d.v[1] = -CONTACT_EPSILON * normal.d.v[1];
+        dir.d.v[2] = -CONTACT_EPSILON * normal.d.v[2];
     }
     SetPosition(m_matrix.GetPos() + dir);
     m_dead = false;
@@ -801,11 +757,11 @@ void CProjectileBullet::Draw(CDrawContext& context) {
     velocity *= 0.09f * (m_properties->width - 0.5f) + 0.455f;
     float offset = m_offset;
     const CVector3& dir = m_fiberB.GetLine().GetDirection();
-    float x = offset * dir.v[0];
-    float y = offset * dir.v[1];
-    float z = offset * dir.v[2];
-    CVector3 start(m_prevPosition.v[0] + x, m_prevPosition.v[1] + y, m_prevPosition.v[2] + z);
-    CVector3 end(start.v[0] + velocity.v[0], start.v[1] + velocity.v[1], start.v[2] + velocity.v[2]);
+    float x = offset * dir.d.v[0];
+    float y = offset * dir.d.v[1];
+    float z = offset * dir.d.v[2];
+    CVector3 start(m_prevPosition.d.v[0] + x, m_prevPosition.d.v[1] + y, m_prevPosition.d.v[2] + z);
+    CVector3 end(start.d.v[0] + velocity.d.v[0], start.d.v[1] + velocity.d.v[1], start.d.v[2] + velocity.d.v[2]);
     data.width = m_properties->width;
     data.start = start;
     data.end = end;
@@ -882,44 +838,44 @@ void CProjectileBullet::SetExclusionPair(ISceneNode* node) {
 void CProjectileBullet::GetVelocity(CVector3& velocity) {
     CVector3 direction = m_matrix.front;
     float speed = m_speed;
-    velocity.v[0] = speed * direction.v[0];
-    velocity.v[1] = speed * direction.v[1];
-    velocity.v[2] = speed * direction.v[2];
+    velocity.d.v[0] = speed * direction.d.v[0];
+    velocity.d.v[1] = speed * direction.d.v[1];
+    velocity.d.v[2] = speed * direction.d.v[2];
 }
 
 inline void STracer::GetVerts(CVector3* verts) {
     CVector3 side;
     CVector3 dir;
-    dir.v[0] = m_end.v[0] - m_start.v[0];
-    dir.v[1] = m_end.v[1] - m_start.v[1];
-    dir.v[2] = m_end.v[2] - m_start.v[2];
+    dir.d.v[0] = m_end.d.v[0] - m_start.d.v[0];
+    dir.d.v[1] = m_end.d.v[1] - m_start.d.v[1];
+    dir.d.v[2] = m_end.d.v[2] - m_start.d.v[2];
     if (dir.Dot(g_XAxis) * dir.Dot(g_YAxis) > 0.0f) {
-        side.v[0] = g_YAxis.v[0] - g_XAxis.v[0];
-        side.v[1] = g_YAxis.v[1] - g_XAxis.v[1];
-        side.v[2] = g_YAxis.v[2] - g_XAxis.v[2];
+        side.d.v[0] = g_YAxis.d.v[0] - g_XAxis.d.v[0];
+        side.d.v[1] = g_YAxis.d.v[1] - g_XAxis.d.v[1];
+        side.d.v[2] = g_YAxis.d.v[2] - g_XAxis.d.v[2];
     } else {
-        CVector3 flipped(-1.0f * g_YAxis.v[0], -1.0f * g_YAxis.v[1], -1.0f * g_YAxis.v[2]);
-        side.v[0] = flipped.v[0] - g_XAxis.v[0];
-        side.v[1] = flipped.v[1] - g_XAxis.v[1];
-        side.v[2] = flipped.v[2] - g_XAxis.v[2];
+        CVector3 flipped(-1.0f * g_YAxis.d.v[0], -1.0f * g_YAxis.d.v[1], -1.0f * g_YAxis.d.v[2]);
+        side.d.v[0] = flipped.d.v[0] - g_XAxis.d.v[0];
+        side.d.v[1] = flipped.d.v[1] - g_XAxis.d.v[1];
+        side.d.v[2] = flipped.d.v[2] - g_XAxis.d.v[2];
     }
     float width = m_width * (g_bInMultiplayerMode ? 0.05f : 0.025f);
     side.Normalize();
-    side.v[0] *= width;
-    side.v[1] *= width;
-    side.v[2] *= width;
-    verts[0].v[0] = m_start.v[0] + side.v[0];
-    verts[0].v[1] = m_start.v[1] + side.v[1];
-    verts[0].v[2] = m_start.v[2] + side.v[2];
-    verts[1].v[0] = m_start.v[0] - side.v[0];
-    verts[1].v[1] = m_start.v[1] - side.v[1];
-    verts[1].v[2] = m_start.v[2] - side.v[2];
-    verts[2].v[0] = m_end.v[0] - side.v[0];
-    verts[2].v[1] = m_end.v[1] - side.v[1];
-    verts[2].v[2] = m_end.v[2] - side.v[2];
-    verts[3].v[0] = m_end.v[0] + side.v[0];
-    verts[3].v[1] = m_end.v[1] + side.v[1];
-    verts[3].v[2] = m_end.v[2] + side.v[2];
+    side.d.v[0] *= width;
+    side.d.v[1] *= width;
+    side.d.v[2] *= width;
+    verts[0].d.v[0] = m_start.d.v[0] + side.d.v[0];
+    verts[0].d.v[1] = m_start.d.v[1] + side.d.v[1];
+    verts[0].d.v[2] = m_start.d.v[2] + side.d.v[2];
+    verts[1].d.v[0] = m_start.d.v[0] - side.d.v[0];
+    verts[1].d.v[1] = m_start.d.v[1] - side.d.v[1];
+    verts[1].d.v[2] = m_start.d.v[2] - side.d.v[2];
+    verts[2].d.v[0] = m_end.d.v[0] - side.d.v[0];
+    verts[2].d.v[1] = m_end.d.v[1] - side.d.v[1];
+    verts[2].d.v[2] = m_end.d.v[2] - side.d.v[2];
+    verts[3].d.v[0] = m_end.d.v[0] + side.d.v[0];
+    verts[3].d.v[1] = m_end.d.v[1] + side.d.v[1];
+    verts[3].d.v[2] = m_end.d.v[2] + side.d.v[2];
 }
 
 int CProjectileBulletRenderBin::Render(CDmaPacket& packet, void* data) {
@@ -972,16 +928,16 @@ void CProjectileBulletRenderBin::Link(CDmaTag* tag, CDmaPacket& packet) {
         GXLoadPosMtxImm(matrix, GX_PNMTX0);
         GXSetCurrentMtx(GX_PNMTX0);
         GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-        GXPosition3f32(verts[0].v[0], verts[0].v[1], verts[0].v[2]);
+        GXPosition3f32(verts[0].d.v[0], verts[0].d.v[1], verts[0].d.v[2]);
         GXColor4u8(255, 255, 255, 255);
         GXTexCoord2f32(0.0f, 0.0f);
-        GXPosition3f32(verts[1].v[0], verts[1].v[1], verts[1].v[2]);
+        GXPosition3f32(verts[1].d.v[0], verts[1].d.v[1], verts[1].d.v[2]);
         GXColor4u8(255, 255, 255, 255);
         GXTexCoord2f32(0.0f, 1.0f);
-        GXPosition3f32(verts[2].v[0], verts[2].v[1], verts[2].v[2]);
+        GXPosition3f32(verts[2].d.v[0], verts[2].d.v[1], verts[2].d.v[2]);
         GXColor4u8(255, 255, 255, 255);
         GXTexCoord2f32(1.0f, 1.0f);
-        GXPosition3f32(verts[3].v[0], verts[3].v[1], verts[3].v[2]);
+        GXPosition3f32(verts[3].d.v[0], verts[3].d.v[1], verts[3].d.v[2]);
         GXColor4u8(255, 255, 255, 255);
         GXTexCoord2f32(1.0f, 0.0f);
     }

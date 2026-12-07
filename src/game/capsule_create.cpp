@@ -18,39 +18,8 @@
 
 class CTriangle;
 class CPlane;
-class CLine3 {
-public:
-    CLine3& operator=(const CLine3& other) {
-        if (&other != this) {
-            m_start = other.m_start;
-            m_end = other.m_end;
-            m_dir = other.m_dir;
-            m_value30 = other.m_value30;
-            m_value34 = other.m_value34;
-            m_flag38 = other.m_flag38;
-            m_flag39 = other.m_flag39;
-        }
-        return *this;
-    }
+#include "game/CLine3.h"
 
-    void SetSE(CVector3 start, CVector3 end) {
-        m_start = start;
-        m_end = end;
-        m_dir.d.v[0] = m_end.d.v[0] - m_start.d.v[0];
-        m_dir.d.v[1] = m_end.d.v[1] - m_start.d.v[1];
-        m_dir.d.v[2] = m_end.d.v[2] - m_start.d.v[2];
-        m_flag38 = 0;
-        m_flag39 = 0;
-    }
-
-    CVector3 m_start;
-    CVector3 m_end;
-    CVector3 m_dir;
-    float m_value30;
-    float m_value34;
-    unsigned char m_flag38;
-    unsigned char m_flag39;
-};
 class CVolBox;
 class CVolSphere;
 class CVolCapsule;

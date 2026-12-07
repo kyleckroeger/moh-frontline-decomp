@@ -113,6 +113,8 @@ public:
         d.v[2] = c.d.v[0] * v.d.v[0] + c.d.v[1] * v.d.v[1] + c.d.v[2] * v.d.v[2];
     }
     void Abs(const CVector3& o) { d.v[0] = __fabs(o.d.v[0]); d.v[1] = __fabs(o.d.v[1]); d.v[2] = __fabs(o.d.v[2]); } // original
+    // View-only (no symbol), inferred from projectilebullet (ruling 11): the (fff) constructor's sum.
+    CVector3 operator+(const CVector3& o) const { return CVector3(d.v[0] + o.d.v[0], d.v[1] + o.d.v[1], d.v[2] + o.d.v[2]); }
     CVector3& operator+=(const CVector3& o) { d.v[0] += o.d.v[0]; d.v[1] += o.d.v[1]; d.v[2] += o.d.v[2]; return *this; }
     CVector3& operator-=(const CVector3& o) { d.v[0] -= o.d.v[0]; d.v[1] -= o.d.v[1]; d.v[2] -= o.d.v[2]; return *this; }
     CVector3& operator*=(float f) { d.v[0] *= f; d.v[1] *= f; d.v[2] *= f; return *this; }

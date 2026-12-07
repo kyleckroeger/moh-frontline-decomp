@@ -3908,3 +3908,20 @@ bsbifunc_aim/_movewalk (CAIFilterObject members), AnimObjFactory (CAnimMorph Set
   defines it once CMatrix.h is in). VERIFIED.
 - (bz) player_begincrouch's ISceneNode::GetWorldBoundingVolume: the original's only copy is Moh2's at 0x8001aed4,
   outside player_begincrouch's span (0x8009d0f8..), so under (ab) it is correctly a weak duplicate. No change.
+
+### Moh2 onto eight shared headers; projectilebullet, capsule_create, fiber, line (hA15, 2026-12-07)
+- Moh2: its CVector3 view (16-aligned) only worked with its own CMatrix view; both go together (CMatrix.h's 16-aligned
+  rows keep .bss), then CPlane, ISceneNode, IMovingSceneNode, CCamera (its CCamera view needs no CFrustum here),
+  CPlayerObject and CLight (try_header kept each). Its CPlayerObject view's fields are UserInterface's, by the header's
+  names: m_showUI = m_ui.m_letterBox (+0xa70+0x800), m_timeRemaining/m_timeFlash = m_ui.m_timeLeft/m_timeFade.
+  Left in Moh2: CScreen/CViewport (CColor aggregate, hB14), Pause, CRenderList and the InitClass-only stubs.
+- CVector3.h: view-only `operator+` (projectilebullet's, through the (fff) constructor; ruling 11). header_change over
+  all 356 includers: byte-exact, 0 relabelled. projectilebullet drops its CVector3 view (relabelled); its CMatrix view
+  stays (15 functions differ on CMatrix.h).
+- CLine3.h: GetSquaredDistanceBetweenSegments returns bool, as its defining file line.cpp has it (decision (c); the
+  parallel test stays in r3, no caller reads it); header comment corrected (the out-of-line members are line.cpp's).
+  138 includers byte-exact. line moves onto CLine3.h (its GetLengthSquared is the header's GetLengthSq).
+- debug_picker: config takes include/ and source_root src/game like the other units (plane_ctor precedent). It keeps
+  its own CLine3 view: it places the weak ~CLine3, whose in-class body the header keeps ((bl)).
+- capsule_create, fiber onto CLine3.h: the header's ~CLine3 is a weak duplicate of debug_picker's copy ((ab)); fiber
+  also onto CVector3.h and CMatrix.h (relabelled, (p)); fiber's CPlane move changes its sections (kept).

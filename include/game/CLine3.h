@@ -1,7 +1,7 @@
 // CLine3: a line segment (start, end, direction start->end), shared by every file that uses it
 // (PortReadiness step 3.3).
 //
-// From the original: out of line (cdbgeom.cpp): GetProjection, GetSquaredDistanceBetweenSegments,
+// From the original: out of line (line.cpp): GetProjection, GetSquaredDistanceBetweenSegments,
 // IsDegenerate. Weak (inline) copies: the constructor from two points (placed by player_vec_sub.cpp),
 // SetSD (cdbgeom_vector.cpp) and the destructor (debug_picker.cpp), whose bodies these follow. The
 // constructor sets the end points through SetSE, inline everywhere. 0x40 bytes, 16-byte aligned.
@@ -55,7 +55,7 @@ public:
     CVector3 GetEnd() const { return m_end; }
     CVector3 GetDirection() const { return m_dir; }
     void GetProjection(CVector3, CVector3&, float&) const;
-    float GetSquaredDistanceBetweenSegments(const CLine3&, float&, float&, float*) const;
+    bool GetSquaredDistanceBetweenSegments(const CLine3&, float&, float&, float*) const; // bool: line.cpp (the parallel test stays in r3)
     bool IsDegenerate() const;
     float GetLengthSq() const {
         if (!m_lengthSqValid) {

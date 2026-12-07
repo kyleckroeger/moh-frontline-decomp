@@ -50,9 +50,10 @@
       "size": 168,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 176,
+      "linked_size": 184,
       "stripped_objects": [
-        "@311"
+        "@340",
+        "@756"
       ]
     },
     {
@@ -61,9 +62,10 @@
       "size": 228,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 240,
+      "linked_size": 252,
       "stripped_objects": [
-        "@312"
+        "@341",
+        "@757"
       ]
     },
     {
@@ -236,15 +238,16 @@
     "GetIntersection__6CPlaneCFRC6CLine3RfP8CVector3": "0x800910ac",
     "SetCorners__7CVolBoxF8CVector38CVector3": "0x800c516c",
     "SwapOrder__10CCollisionFv": "0x800c79c4",
+    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb": "0x8001c0fc",
     "TestVisibility__7CVolBoxCFR12CDrawContext": "0x800c14cc",
     "TransformPoint__7CMatrixCFR8CVector38CVector3": "0x8008fab0",
     "__dl__FPv": "0x8001ca2c",
+    "__dt__6CLine3Fv": "0x8001c5d0",
     "__dt__7CVolBoxFv": "0x800c5458",
     "__dt__7IVolumeFv": "0x8001c078",
     "__nw__FUl": "0x8001cb60",
     "__vt__7CVolBox": "0x801894f4",
-    "__vt__7IVolume": "0x80181e28",
-    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb": "0x8001c0fc"
+    "__vt__7IVolume": "0x80181e28"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -256,6 +259,7 @@
   "original_file_index": 7678,
   "weak_duplicates": [
     "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb",
+    "__dt__6CLine3Fv",
     "__dt__7IVolumeFv"
   ]
 }

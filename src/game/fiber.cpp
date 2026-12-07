@@ -34,113 +34,18 @@ class CAnimatedVolume;
 class CCSGVolume;
 
 /* file-private views (inferred) */
-union CVector3Data {
-    double pair[2];
-    float v[4];
-};
+#include "game/CVector3.h"
 
-struct CVector3Base {
-    CVector3Data d;
-} __attribute__((aligned(8)));
 
-class CVector3 : public CVector3Base {
-public:
-    CVector3() {}
-    CVector3(float x, float y, float z) {
-        d.v[0] = x;
-        d.v[1] = y;
-        d.v[2] = z;
-    }
-    CVector3(const CVector3& o) : CVector3Base(o) {}
-    void Sub(const CVector3& a, const CVector3& b) { d.v[0] = a.d.v[0] - b.d.v[0]; d.v[1] = a.d.v[1] - b.d.v[1]; d.v[2] = a.d.v[2] - b.d.v[2]; }
-    void Scale(const CVector3& v, float k) {
-        d.v[0] = k * v.d.v[0];
-        d.v[1] = k * v.d.v[1];
-        d.v[2] = k * v.d.v[2];
-    }
-    CVector3& operator+=(const CVector3& o) {
-        d.v[0] += o.d.v[0];
-        d.v[1] += o.d.v[1];
-        d.v[2] += o.d.v[2];
-        return *this;
-    }
-    CVector3& operator-=(const CVector3& o) {
-        d.v[0] -= o.d.v[0];
-        d.v[1] -= o.d.v[1];
-        d.v[2] -= o.d.v[2];
-        return *this;
-    }
-    void Cross(const CVector3& a, const CVector3& b) {
-        d.v[0] = a.d.v[1] * b.d.v[2] - a.d.v[2] * b.d.v[1];
-        d.v[1] = a.d.v[2] * b.d.v[0] - a.d.v[0] * b.d.v[2];
-        d.v[2] = a.d.v[0] * b.d.v[1] - a.d.v[1] * b.d.v[0];
-    }
-    float Dot(const CVector3& o) const { return d.v[0] * o.d.v[0] + d.v[1] * o.d.v[1] + d.v[2] * o.d.v[2]; }
-    float LengthSq() const { return d.v[0] * d.v[0] + d.v[1] * d.v[1] + d.v[2] * d.v[2]; }
-    float Length() const { return sqrtf(LengthSq()); }
-} __attribute__((aligned(8)));
 
-class CMatrix {
-public:
-    void TransformPoint(CVector3&, CVector3) const;
 
-    float m[4][4];
-} __attribute__((aligned(16)));
 
-class CLine3 {
-public:
-    CLine3() {}
-    CLine3(const CLine3& other)
-        : m_start(other.m_start), m_end(other.m_end), m_dir(other.m_dir), m_length(other.m_length),
-          m_lengthSq(other.m_lengthSq), m_lengthValid(other.m_lengthValid), m_lengthSqValid(other.m_lengthSqValid) {}
-    CLine3(CVector3 start, CVector3 end) { SetSE(start, end); }
-    CLine3& operator=(const CLine3& other) {
-        if (&other != this) {
-            m_start = other.m_start;
-            m_end = other.m_end;
-            m_dir = other.m_dir;
-            m_length = other.m_length;
-            m_lengthSq = other.m_lengthSq;
-            m_lengthValid = other.m_lengthValid;
-            m_lengthSqValid = other.m_lengthSqValid;
-        }
-        return *this;
-    }
-    void SetSE(CVector3 start, CVector3 end) {
-        m_start = start;
-        m_end = end;
-        m_dir.d.v[0] = m_end.d.v[0] - m_start.d.v[0];
-        m_dir.d.v[1] = m_end.d.v[1] - m_start.d.v[1];
-        m_dir.d.v[2] = m_end.d.v[2] - m_start.d.v[2];
-        m_lengthValid = 0;
-        m_lengthSqValid = 0;
-    }
-    CVector3 GetStart() const { return m_start; }
-    CVector3 GetEnd() const { return m_end; }
-    CVector3 GetDirection() const { return m_dir; }
-    float GetLengthSq() const {
-        if (!m_lengthSqValid) {
-            m_lengthSq = m_dir.LengthSq();
-            m_lengthSqValid = 1;
-        }
-        return m_lengthSq;
-    }
-    float GetLength() const {
-        if (!m_lengthValid) {
-            m_length = sqrtf(GetLengthSq());
-            m_lengthValid = 1;
-        }
-        return m_length;
-    }
 
-    CVector3 m_start;
-    CVector3 m_end;
-    CVector3 m_dir;
-    mutable float m_length;
-    mutable float m_lengthSq;
-    mutable unsigned char m_lengthValid;
-    mutable unsigned char m_lengthSqValid;
-};
+#include "game/CMatrix.h"
+
+
+#include "game/CLine3.h"
+
 
 class IVolume;
 
