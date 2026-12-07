@@ -52,10 +52,10 @@
       "linked_offset": 0,
       "linked_size": 576,
       "stripped_objects": [
-        "@1100",
-        "@1391",
-        "@1395",
-        "@1399"
+        "@1099",
+        "@1390",
+        "@1394",
+        "@1398"
       ]
     },
     {
@@ -66,10 +66,10 @@
       "linked_offset": 0,
       "linked_size": 552,
       "stripped_objects": [
-        "@1101",
-        "@1392",
-        "@1396",
-        "@1400"
+        "@1100",
+        "@1391",
+        "@1395",
+        "@1399"
       ]
     },
     {
@@ -737,7 +737,6 @@
     "GetTMLocalToWorld__10ISceneNodeCFR7CMatrix",
     "GetUpward__10ISceneNodeCFR8CVector3",
     "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",
-    "GetWorldLinearVelocity__11CAnimObjectCFv",
     "GetWorldLinearVelocity__16IMovingSceneNodeCFv",
     "Halt__16IMovingSceneNodeFv",
     "HandleBulletCollision__10ISceneNodeFP7CBulletRC10CCollision",
@@ -756,7 +755,6 @@
     "SetCollisionId__10ISceneNodeF7EClsnId",
     "SetCollisionId__11CAnimObjectF7EClsnId",
     "SetPosition__16IMovingSceneNodeF8CVector3",
-    "SetScript__11CAnimObjectFP8BSObject",
     "SetTMLocalToWorld__16IMovingSceneNodeFRC7CMatrix",
     "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb",
     "TestVisibility__7IVolumeCFR12CDrawContext",

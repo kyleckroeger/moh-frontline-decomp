@@ -349,10 +349,8 @@
     "GetExtents__7IVolumeCFR8CVector3R8CVector3",
     "GetFiredBy__7CBulletCFv",
     "GetScriptObject__11CAnimObjectCFv",
-    "GetWorldLinearVelocity__11CAnimObjectCFv",
     "Penetrate__7CBulletFRC10CCollision",
     "SetCollisionId__11CAnimObjectF7EClsnId",
-    "SetScript__11CAnimObjectFP8BSObject",
     "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix"
   ]
 }

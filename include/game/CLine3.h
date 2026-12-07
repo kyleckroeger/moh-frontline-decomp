@@ -11,6 +11,8 @@
 // names them), SetSE and the getters. CVector3 must be complete before this header.
 // The explicit self-checking operator= is inferred from player_updateai/player_respawn: with the implicit
 // assignment their copies take another float register, so the original declared one (no symbol: inline).
+// GetLengthSq/GetLength fill the cached lengths on first use (inferred inlines, ruling 11; names and bodies as
+// capsule_capsule, fiber and plane_ctor have them), so the cache members are mutable; GetLength uses MSL's sqrtf (game/msl_sqrtf.h, through CVector3.h).
 #ifndef GAME_CLINE3_H
 #define GAME_CLINE3_H
 
@@ -55,14 +57,28 @@ public:
     void GetProjection(CVector3, CVector3&, float&) const;
     float GetSquaredDistanceBetweenSegments(const CLine3&, float&, float&, float*) const;
     bool IsDegenerate() const;
+    float GetLengthSq() const {
+        if (!m_lengthSqValid) {
+            m_lengthSq = m_dir.LengthSq();
+            m_lengthSqValid = 1;
+        }
+        return m_lengthSq;
+    }
+    float GetLength() const {
+        if (!m_lengthValid) {
+            m_length = sqrtf(GetLengthSq());
+            m_lengthValid = 1;
+        }
+        return m_length;
+    }
 
     CVector3 m_start;
     CVector3 m_end;
     CVector3 m_dir;
-    float m_length;
-    float m_lengthSq;
-    unsigned char m_lengthValid;
-    unsigned char m_lengthSqValid;
+    mutable float m_length;
+    mutable float m_lengthSq;
+    mutable unsigned char m_lengthValid;
+    mutable unsigned char m_lengthSqValid;
 } __attribute__((aligned(16)));
 
 #endif

@@ -5,9 +5,11 @@
 // more (Init, UpdateAnimation, SetScript, UpdateLocalBoundingVolume, AttachObject, DetachObject,
 // GetAttachPointMatrix, AttachFloatingBone, DetachFloatingBone). Weak in the original: the empty overrides,
 // the attach defaults and the two AsAnimObject are only declared here (anim_obj.cpp places them
-// __declspec(weak), in the original's order, which the class's inline order would not give); inline: GetScriptObject
-// (bsbifunc_anim), SetCollisionId (bsbifunc_attach), SetScript (objcreate_setscript_anim) and
-// GetWorldLinearVelocity (AIFilter_animobj_velocity), bodies as those fragments have them; every other
+// __declspec(weak), in the original's order, which the class's inline order would not give); SetScript and
+// GetWorldLinearVelocity are declared only too, defined __declspec(weak) by the one-function fragments that hold
+// their copies (objcreate_setscript_anim, AIFilter_animobj_velocity; decision (y)); inline: GetScriptObject
+// (bsbifunc_anim) and SetCollisionId (bsbifunc_attach emits it after its first use, where the original has it),
+// bodies as those fragments have them; every other
 // member is out of line (anim_obj.cpp). Member functions and parameter types from the mangled names.
 //
 // Inferred, not in any mangled name: the data members (anim_obj.cpp's names, one name where it has a
@@ -86,13 +88,13 @@ public:
     virtual void SetPosition(CVector3);
     virtual void SetBasis(CVector3, CVector3, CVector3);
     virtual void Orthonormalize();
-    virtual CVector3 GetWorldLinearVelocity() const { return m_velocity; }
+    virtual CVector3 GetWorldLinearVelocity() const;  // weak: placed by AIFilter_animobj_velocity
     virtual void EnterLightVolume(BPDLightVolume*);
     virtual void ExitLightVolume(BPDLightVolume*);
     virtual BPDLightVolume* GetLightVolume();
     virtual void Init();
     virtual void UpdateAnimation(float);
-    virtual void SetScript(BSObject* script) { m_script = script; }
+    virtual void SetScript(BSObject*);           // weak: placed by objcreate_setscript_anim
     virtual void UpdateLocalBoundingVolume(EVolumeType, const CVector3&, const CVector3&);
     virtual bool AttachObject(CStaticObject*, char*, int);
     virtual CStaticMesh* DetachObject(char*);

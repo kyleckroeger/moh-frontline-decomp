@@ -2064,3 +2064,16 @@ library run-time records; 6 library units, CAnimated.h, anim_callback_weapon). L
   one weak copy, and with it __vt__10BSGO_Basic, sit after this fragment's volume pools, so BSGO_Basic.h declares
   Destroy and objcreate_volumes defines it __declspec(weak) (decision (y)); every other BSGO_Basic.h user (64) is
   unchanged. Its table now pulls BSGO_Basic's other four inline copies, listed as weak duplicates.
+- hB6 batch 4: CAnimObject::SetScript and GetWorldLinearVelocity are declared only (decision (y)): their weak copies
+  lie in one-function fragments (objcreate_setscript_anim, AIFilter_animobj_velocity), which an inline can't place
+  (nothing there uses it), so those fragments now include CAnimObject.h and define them __declspec(weak);
+  anim_obj/animplayer/player_weapon drop the weak duplicates they no longer emit. header_change on CAnimObject.h: 53
+  users verified, anim_obj relabelled.
+- hB6 batch 4: CLine3.h gains GetLengthSq/GetLength (inferred inlines, ruling 11: capsule_capsule, fiber and
+  plane_ctor all have the same caching bodies), so its cache members are mutable; sqrtf comes from msl_sqrtf.h
+  through CVector3.h (including <math.h> in the header broke units without the libc include dir and player_weapon's
+  own `extern "C" sin`). capsule_capsule onto CVolCapsule.h/CLine3.h (m_axis = m_line). header_change on CLine3.h:
+  101 users verified, 19 relabelled (anim_obj, animated_volume, attachobject, bsbifunc_dump, capsule_dtor,
+  capsule_plane, explosion_dtor, hierobject, impact_dtor, objcreate_collvol, objcreate_volumes, player_commit,
+  player_ctor, player_dtor, player_respawn, player_updateai, player_weapon_object_init, sound, weapon). Next for
+  CLine3: fiber, plane_ctor, cdbgeom, cdbgeom_vector still have their own CLine3 views.
