@@ -29,25 +29,8 @@ extern const signed char g_theCollisionTable[];
 
 #include "game/DwiContainers.h"
 
-class CScene {
-public:
-    union UNodePair {
-        struct {
-            ISceneNode* first;
-            ISceneNode* second;
-            signed char order;
-        } nodes;
-        unsigned long long key;
-        unsigned char data[16];
-    };
-    struct SExclusionEntry {
-        ISceneNode* first;
-        ISceneNode* second;
-        int unknown8;
+#include "game/CScene.h"
 
-        bool Matches(ISceneNode* a, ISceneNode* b) const { return first == a && second == b; }
-    };
-};
 
 static inline signed char GetCollisionOrder(int a, int b) {
     int index;

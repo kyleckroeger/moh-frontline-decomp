@@ -20,7 +20,9 @@ class CPlayerObject;
 
 void CScene::AddPlayer(CPlayerObject* player) {
     if (m_updating) {
-        SModCommand command(&CScene::AddPlayer_now, (ISceneNode*)player);
+        SModCommand command;
+        command.function = &CScene::AddPlayer_now;
+        command.node = (ISceneNode*)player;
         m_commands.push_back(command);
     } else {
         AddPlayer_now((ISceneNode*)player);
@@ -29,7 +31,9 @@ void CScene::AddPlayer(CPlayerObject* player) {
 
 void CScene::SetWorld(CWorldObject* world) {
     if (m_updating) {
-        SModCommand command(&CScene::SetWorld_now, (ISceneNode*)world);
+        SModCommand command;
+        command.function = &CScene::SetWorld_now;
+        command.node = (ISceneNode*)world;
         m_commands.push_back(command);
     } else {
         SetWorld_now((ISceneNode*)world);
@@ -38,7 +42,9 @@ void CScene::SetWorld(CWorldObject* world) {
 
 void CScene::SetCamera(CCamera* camera) {
     if (m_updating) {
-        SModCommand command(&CScene::SetCamera_now, (ISceneNode*)camera);
+        SModCommand command;
+        command.function = &CScene::SetCamera_now;
+        command.node = (ISceneNode*)camera;
         m_commands.push_back(command);
     } else {
         SetCamera_now((ISceneNode*)camera);
@@ -47,7 +53,9 @@ void CScene::SetCamera(CCamera* camera) {
 
 void CScene::Add(ISceneNode& node) {
     if (m_updating) {
-        SModCommand command(&CScene::AddNode_now, &node);
+        SModCommand command;
+        command.function = &CScene::AddNode_now;
+        command.node = &node;
         m_commands.push_back(command);
     } else {
         AddNode_now(&node);
@@ -56,7 +64,9 @@ void CScene::Add(ISceneNode& node) {
 
 void CScene::Remove(ISceneNode& node) {
     if (m_updating) {
-        SModCommand command(&CScene::RemoveNode_now, &node);
+        SModCommand command;
+        command.function = &CScene::RemoveNode_now;
+        command.node = &node;
         m_commands.push_back(command);
     } else {
         RemoveNode_now(&node);

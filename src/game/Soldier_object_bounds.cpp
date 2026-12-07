@@ -178,10 +178,8 @@ struct EmbeddedVolumeView {
     unsigned char data[32];
 };
 
-class ISceneNode {
-public:
-    enum EVolumeType {};
-};
+#include "game/ISceneNode.h"
+
 
 class CAnimObject {
 public:

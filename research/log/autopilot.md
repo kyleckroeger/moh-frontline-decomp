@@ -3172,3 +3172,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hC3] CPlane GetDistance; capsule_plane, scene_draw, box_visibility; CAIFilterRealVector3 operator=(CVector3); AIFilter_queries, AIFilter_soldier_movetarget
 2026-12-07 [port hC3] AIObject_setlocation, ObstacleAvoidance moved; CAIFilterRealVector3 own views 18 -> 3
 2026-12-07 [port hB9] CShellMenu.h: 13 more own views moved (52 of 75)
+2026-12-07 [port hA12] 10 units onto ISceneNode/CStaticObject/CScene/CAIFilterObject.h (hierobject, scene_update, scene_cmppairs, particlesystem, bsbifunc_explosion, ...)

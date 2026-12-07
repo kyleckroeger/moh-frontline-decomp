@@ -64,7 +64,8 @@ bsbifunc_mountedmg, bsbifunc_obstacle (CStaticObject).
 | staticobjfactory | src/game/staticobjfactory.cpp:586-613, 639 | `(CStaticObject*)new (slot) CTankObject/CHierObject/CAttachableObject(...)`, `(CStaticObject*)` of a CThrownObject* | The file's own byte-array views of the derived classes (no base declared); the pool slot views (StaticObjectSlotView etc.) read `m_link` at +0x24 the same way. |
 | bsbifunc_attach | src/game/bsbifunc_attach.cpp:131, 142, 159, 213 | `(CAttachableObject*)node` (ISceneNode*) | Its CAttachableObject is a file-local view (attachobject.cpp defines the class; no shared header). |
 | Soldier_object_cleanup, Soldier_object_draw | src/game/Soldier_object_cleanup.cpp:305-306; src/game/Soldier_object_draw.cpp:58-59, 91, 93 | `(ISceneNode*)` / `(CStaticObject*)` of a CWeapon* and back | CWeapon.h exists; these units only forward-declare it (hB line's units). |
-| bsbifunc_aistatus, hierobject | src/game/bsbifunc_aistatus.cpp:132; src/game/hierobject.cpp:824 | `(ISceneNode*)` of a CAnimObject* | CAnimObject.h exists; these units forward-declare it (hB line). |
+| bsbifunc_aistatus, hierobject | src/game/bsbifunc_aistatus.cpp:132; src/game/hierobject.cpp:688 (hA12) | `(ISceneNode*)` of a CAnimObject* | CAnimObject.h exists; these units forward-declare it (hB line). |
+| hierobject | src/game/hierobject.cpp:769 (hA12) | `(CStaticObject::MotionFrame*)motion->keys` | SwapOut points m_keys at MotionData.h's on-disc MotionKey records, read in place as CStaticObject's nested runtime MotionFrame (same 32-byte layout: CVector3 + CQuaternion). Unrelated types; on the PC the keys must be byte-swapped/converted at load (disc-formats.md). |
 | thrownbullet, weapon | src/game/thrownbullet.cpp:1148, 1197; src/game/weapon.cpp:468, 519 | `(ISceneNode*)` of a CPlayerObject* | thrownbullet keeps its own ISceneNode view; weapon forward-declares CPlayerObject (hB line's units). |
 
 ## Saved or shared records whose layout the PC changes

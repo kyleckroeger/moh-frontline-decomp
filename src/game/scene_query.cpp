@@ -43,11 +43,11 @@ class CCollision;
 #include "game/CScene.h"
 
 
-int CScene::DetectSlowCollisions(float dt, float& time) {
+bool CScene::DetectSlowCollisions(float dt, float& time) {
     UNodePair* aEnd;
     UNodePair* bEnd;
     long ticks = 0;
-    int result;
+    bool result;
     UNodePair* a;
     UNodePair* b;
 
@@ -55,7 +55,7 @@ int CScene::DetectSlowCollisions(float dt, float& time) {
     m_collisions.clear();
     SweepAllExtents();
     OSGetTick();
-    result = 0;
+    result = false;
     a = m_pairsX.m_data;
     aEnd = m_pairsX.m_data + m_pairsX.m_size;
     b = m_pairsY.m_data;
@@ -85,7 +85,7 @@ int CScene::DetectSlowCollisions(float dt, float& time) {
                     m_collisions.push_back(collision);
                     break;
                 case 3:
-                    result = 1;
+                    result = true;
                     goto done;
                 }
             }

@@ -187,24 +187,8 @@ public:
 
 
 /* ISceneNode's virtuals up to GetPosition, in table order */
-class ISceneNode {
-public:
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const void*);
-    virtual void CommitUpdate();
-    virtual void Draw(void*);
-    virtual int GetLocalBoundingVolume(int) const;
-    virtual int GetWorldBoundingVolume(int) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-};
+#include "game/ISceneNode.h"
+
 
 struct _ProximityData {
     unsigned char unknown00[12];

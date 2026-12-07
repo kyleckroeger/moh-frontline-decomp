@@ -2840,3 +2840,33 @@ copies that only the player.cpp merge places. Details: scratch/port1/hC3/notes.m
   UserInterface_xfilestime (reads m_audio.m_settings[0] as unsigned char), ShellMenu_mp (its sound-mode read is
   AudioOptionsView::Get(2)), ShellMenu_stats, UserInterface_score, bsbifunc_soundoffset (m_players[i].character),
   player_respawn (relabelled, (p)). header_change: 50 includers unchanged.
+- hA12 batch 6: hierobject (CHierObject's defining file) onto CStaticObject.h: its 640-byte CStaticObject view is gone
+  (m_flag04 -> m_animMove, m_flag10 -> m_scriptValue, m_volume110 -> m_worldVolume3; SwapOut's keys cast to the nested
+  CStaticObject::MotionFrame, listed in pc-hazards.md). Config: SetScript/AsThrownObject no longer compiled weak here
+  (declared only in the header, (y)), dropped by fixweak (decision (ab)); @N relabelled (p). Its CAttachableObject and
+  CHierObject classes stay in the unit (no headers yet: the next step for scene_visit's member-less CHierObject too).
+- hA12 batch 7: scene_cmppairs onto CScene.h (its CScene/SExclusionEntry view gone); SExclusionEntry::Matches is now
+  a header inline body (two users, scene_visit's form `bool match = ...; return match;` gives both), so scene_visit
+  defines only FindExclusion (z3). header_change: 76 CScene.h users unchanged.
+- hA12 batch 8: Soldier_object_bounds, bsbifunc_getpropbyid, AIObject_visionseek onto ISceneNode.h (their ISceneNode
+  views gone; getpropbyid/visionseek weak copies and @N labels bookkept under (ab)/(p)). try_header ISceneNode on the 12
+  remaining own-view units: skybox lost on its .rodata/.sdata2 pools (ISceneNode's GetPosition weak copy), the rest
+  need per-unit work (no_compile: AIFilter_collisiondist/_linechecks, bsbifunc_makenoise/_bi, projectilebullet,
+  Soldier_object_attach; lost: AIFilter_queries, particlesystem).
+- hA12 batch 9: bsbifunc_movewalk onto CAIFilterObject.h (view member `object` -> m_aiObject); bsbifunc_hiermap off its
+  IMovingSceneNode/CHierObject view: its CHierObject is a member-less `CHierObject : CStaticObject` (as scene_visit's),
+  so AsHierTankObject is CStaticObject's slot +0x148; that inline's weak copy (0x800201ec, the previous fragment's
+  span) is a weak duplicate (ab).
+- hA12 batch 11: bsbifunc_explosion onto ISceneNode.h and CScene.h (parked by hA7 on the pool: ISceneNode's inline
+  GetPosition, called virtually, emits a weak copy whose 0.0f enters the .sdata2 pool ahead of 1000.0f). The weak copy
+  is a weak duplicate (ab) and repool.py re-bases the pool references by value, so every pooled item still links at its
+  original address; the extra 0.0f is only referenced by the dropped weak copy (same as scene_visit, batch 3).
+- hA12 batch 12: particlesystem onto ISceneNode.h (parked by hA7 on the pool): the ISceneNode inline weak copies are
+  weak duplicates (ab), their 1.0f enters the .sdata2 pool, re-based by repool.py; extab/extabindex @N relabelled (p).
+  skybox stays: on ISceneNode.h its RTTI name strings and records come out in another order (the .data trim cuts an
+  object), not just extra pool items.
+- hA12 batch 13: scene_update onto CScene.h. CScene::ProcessCommands is declared inline and defined by scene_update
+  (z3). SModCommand loses its inferred constructor: with it, the inlined command copy loads in another order; scene.cpp
+  now fills the command member by member (same bytes). DetectSlowCollisions returns bool (scene_update's caller tests
+  the low byte; scene_query's result local becomes bool, same bytes), resolving the int/bool disagreement.
+  header_change: 81 CScene.h users unchanged.

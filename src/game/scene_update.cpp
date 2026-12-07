@@ -42,51 +42,21 @@ class CPlayerObject;
 #include "game/CCollision.h"
 
 
-struct SExclusionEntry {
-    const ISceneNode* m_first;
-    const ISceneNode* m_second;
-    float m_value;
-};
-
 #include "game/DwiContainers.h"
+#include "game/CScene.h"
 
 static const float MAX_TIME_STEP = 1.0f;
 
-class CScene {
-public:
-    struct SModCommand {
-        void (CScene::*m_fn)(ISceneNode*);
-        ISceneNode* m_node;
-    };
-
-    void Update(float);
-    bool DetectSlowCollisions(float, float&);
-    bool DetectFastCollisions(float);
-
-    void ProcessCommands() {
-        m_updating = false;
-        for (SModCommand* cmd = m_commands.begin(); cmd != m_commands.end(); cmd++) {
-            SModCommand c = *cmd;
-            (this->*c.m_fn)(c.m_node);
-        }
-        m_commands.clear();
+// Runs and clears the deferred scene changes: an inline member (no symbol; name inferred), defined here, where the
+// original's Update inlines it (decision (z3)).
+inline void CScene::ProcessCommands() {
+    m_updating = false;
+    for (SModCommand* cmd = m_commands.begin(); cmd != m_commands.end(); cmd++) {
+        SModCommand c = *cmd;
+        (this->*c.function)(c.node);
     }
-
-    ISceneNode* m_head;
-    ISceneNode* m_tail;
-    ISceneNode* m_players[4];
-    ISceneNode* m_world;
-    ISceneNode* m_camera;
-    unsigned char unknown020[40];
-    bool m_updating;
-    unsigned char unknown049[3];
-    int m_playerCount;
-    unsigned char unknown050[184];
-    dwi::vector<CCollision> m_collisions;
-    dwi::fast_vec<SExclusionEntry> m_exclusions;
-    dwi::fast_vec<SModCommand> m_commands;
-    unsigned char unknown148[8];
-};
+    m_commands.clear();
+}
 
 void CScene::Update(float dt) {
     g_ProfileBins[2].m_values[1] -= OSGetTick();
@@ -95,7 +65,7 @@ void CScene::Update(float dt) {
         return;
     if (dt > 6.0f)
         dt = 6.0f;
-    SExclusionEntry* it = m_exclusions.begin();
+    CScene::SExclusionEntry* it = m_exclusions.begin();
     while (it != m_exclusions.end()) {
         if (it->m_value == 0.0f) {
             CPlayerObject* a = (CPlayerObject*)it->m_first->AsPlayerObject();

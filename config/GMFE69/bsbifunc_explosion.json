@@ -51,7 +51,7 @@
       "type": 1,
       "linked_size": 80,
       "stripped_objects": [
-        "@47"
+        "@58"
       ]
     },
     {
@@ -61,7 +61,7 @@
       "type": 1,
       "linked_size": 72,
       "stripped_objects": [
-        "@48"
+        "@59"
       ]
     }
   ],
@@ -117,7 +117,8 @@
     "g_pBuiltInFunctions": "0x8034e778",
     "g_scene": "0x8019484c",
     "__dt__7IVolumeFv": "0x8001c078",
-    "__dl__FPv": "0x8001ca2c"
+    "__dl__FPv": "0x8001ca2c",
+    "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -135,6 +136,7 @@
     ".data"
   ],
   "weak_duplicates": [
+    "GetPosition__10ISceneNodeCFR8CVector3",
     "__dt__7IVolumeFv",
     "__vt__Q23dwi22IVisitor<10ISceneNode>"
   ],
@@ -150,13 +152,13 @@
     },
     {
       "section": ".sdata2",
-      "offset": 4,
+      "offset": 8,
       "size": 4,
       "address": "0x8034f69c"
     },
     {
       "section": ".sdata2",
-      "offset": 8,
+      "offset": 16,
       "size": 8,
       "address": "0x8034f618"
     }

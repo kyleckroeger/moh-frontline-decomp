@@ -92,13 +92,8 @@ class CHierObject : public CStaticObject {
 
 #include "game/CScene.h"
 
-// The exclusion match test and search are inline members (no symbol; names inferred), defined here, where the
-// original's ExcludeCollision/IncludeCollision inline them (decision (z3)).
-inline bool CScene::SExclusionEntry::Matches(const ISceneNode* first, const ISceneNode* second) const {
-    bool match = m_first == first && m_second == second;
-    return match;
-}
-
+// The exclusion search is an inline member (no symbol; name inferred), defined here, where the original's
+// ExcludeCollision/IncludeCollision inline it (decision (z3)).
 inline CScene::SExclusionEntry* CScene::FindExclusion(const ISceneNode* first, const ISceneNode* second) {
     SExclusionEntry* entry = m_exclusions.begin();
     SExclusionEntry* last = m_exclusions.end();

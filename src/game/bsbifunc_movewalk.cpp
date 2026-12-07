@@ -1,15 +1,15 @@
 // A fragment of bsbifunc.cpp (0x80032208): AI built-ins that continue (walk
 // state 8) or stop (walk state 0) a move-point walk, start a walk to the move
-// point held in the script object's script data, and set that move point
+// point held in the script m_aiObject's script data, and set that move point
 // (AISetMovePoint) from the kind of point named by the first argument: the AI
-// filter's guess of its target's position (1, 2), a script object's scene node
-// position (3), a placed object's position (4, 5), the front row of its
+// filter's guess of its target's position (1, 2), a script m_aiObject's scene node
+// position (3), a placed m_aiObject's position (4, 5), the front row of its
 // orientation matrix less its position (6), a scene node's position (7), the
 // closest path node to a script vector (8, failing when there is none) or a
 // point 1.5 units along its rotated -Y axis (10); the second argument is the
-// object or vector and the third the speed passed to
+// m_aiObject or vector and the third the speed passed to
 // CAIObject::SetupArbitraryPointUpdate, and the result (whether a point was
-// found) replaces the arguments. Each reaches the script object's AI object
+// found) replaces the arguments. Each reaches the script m_aiObject's AI m_aiObject
 // through the scene node's AI doodad and its filter, and pops the built-in's
 // arguments. The file name is this project's; the original record is
 // bsbifunc.cpp; AISnapToMovePoint before these is 8 instructions off (a
@@ -17,8 +17,8 @@
 // are named by the mangled symbols; ISceneNode is declared with its virtual
 // functions in the order of __vt__10ISceneNode (GetPosition at +64,
 // GetScriptObject at +96, GetAIDoodad at +204) and BSGO_Basic in the order of
-// __vt__10BSGO_Basic; the doodad, filter, CAIObject, script object, placed
-// object, path node and instance data views are inferred (members at their
+// __vt__10BSGO_Basic; the doodad, filter, CAIObject, script m_aiObject, placed
+// m_aiObject, path node and instance data views are inferred (members at their
 // offsets, names not original), as are CVector3's in-place setter (its
 // arguments are evaluated right to left, so the source is read z, y, x) and
 // its double-pair assignment (the copy is made in two doublewords), and the
@@ -59,7 +59,7 @@ struct MovePointInstanceView {
     float z;
 };
 
-// BSGO_Basic, the object at BSObject+12: 12 bytes of members, then its
+// BSGO_Basic, the m_aiObject at BSObject+12: 12 bytes of members, then its
 // virtual table pointer; the virtual functions it needs, in the order of
 // __vt__10BSGO_Basic.
 #include "game/BSGO_Basic.h"
@@ -92,7 +92,7 @@ public:
 
 struct CAIFilterView {
     unsigned char unknown00[8];
-    CAIObject* object;
+    CAIObject* m_aiObject;
 };
 
 struct CAIDoodad {
@@ -105,27 +105,27 @@ struct CAIDoodad {
 extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
 
-inline CAIObject* GetAIObject(void* object) {
-    return ((ISceneNode*)object)->GetAIDoodad()->filter->object;
+inline CAIObject* GetAIObject(void* m_aiObject) {
+    return ((ISceneNode*)m_aiObject)->GetAIDoodad()->filter->m_aiObject;
 }
 
-void BIFunc_AISnapToMovePoint(int** stack, void* object);
+void BIFunc_AISnapToMovePoint(int** stack, void* m_aiObject);
 
-void BIFunc_AIContinueMovePointWalk(int** stack, void* object) {
-    GetAIObject(object)->m_walkState = 8;
+void BIFunc_AIContinueMovePointWalk(int** stack, void* m_aiObject) {
+    GetAIObject(m_aiObject)->m_walkState = 8;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
-void BIFunc_AIStopMovePointWalk(int** stack, void* object) {
-    GetAIObject(object)->m_walkState = 0;
+void BIFunc_AIStopMovePointWalk(int** stack, void* m_aiObject) {
+    GetAIObject(m_aiObject)->m_walkState = 0;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
-void BIFunc_AIStartMovePointWalk(int** stack, void* object) {
-    CAIFilterView* filter = ((ISceneNode*)object)->GetAIDoodad()->filter;
-    MovePointInstanceView* data = (MovePointInstanceView*)((ISceneNode*)object)->GetScriptObject()->user->GetScriptData();
+void BIFunc_AIStartMovePointWalk(int** stack, void* m_aiObject) {
+    CAIFilterView* filter = ((ISceneNode*)m_aiObject)->GetAIDoodad()->filter;
+    MovePointInstanceView* data = (MovePointInstanceView*)((ISceneNode*)m_aiObject)->GetScriptObject()->user->GetScriptData();
     CAIFilterRealPosition point(data->x, data->y, data->z);
-    filter->object->StartWalkToArbitraryPoint(point);
+    filter->m_aiObject->StartWalkToArbitraryPoint(point);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
@@ -184,18 +184,13 @@ public:
 
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
-class CAIFilterObject {
-public:
-    void GetTargetGuessPosition(CAIFilterRealPosition&);
+#include "game/CAIFilterObject.h"
 
-    unsigned char unknown00[8];
-    CAIObject* object;
-};
 
-void BIFunc_AISetMovePoint(int** stack, void* object) {
+void BIFunc_AISetMovePoint(int** stack, void* m_aiObject) {
     CAIFilterObject* filter;
     bool found = false;
-    filter = (CAIFilterObject*)((ISceneNode*)object)->GetAIDoodad()->filter;
+    filter = (CAIFilterObject*)((ISceneNode*)m_aiObject)->GetAIDoodad()->filter;
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
     EMovePointType type = (EMovePointType)*(*stack - (count - 1));
     CVector3 pos;
@@ -277,11 +272,11 @@ void BIFunc_AISetMovePoint(int** stack, void* object) {
     }
     }
     float speed = *(float*)(*stack - (count - 3));
-    MovePointInstanceView* data = (MovePointInstanceView*)((ISceneNode*)object)->GetScriptObject()->user->GetScriptData();
+    MovePointInstanceView* data = (MovePointInstanceView*)((ISceneNode*)m_aiObject)->GetScriptObject()->user->GetScriptData();
     data->x = pos.x;
     data->y = pos.y;
     data->z = pos.z;
-    filter->object->SetupArbitraryPointUpdate(type, (BS_STRUCT_Vector_struct*)&data->x, speed);
+    filter->m_aiObject->SetupArbitraryPointUpdate(type, (BS_STRUCT_Vector_struct*)&data->x, speed);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     **stack = found;
 }

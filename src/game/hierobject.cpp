@@ -42,7 +42,7 @@
 class CThrownObject;
 class CWeapon;
 class CTankObject;
-enum EBSEventEnum {};
+#include "game/CStaticObject.h"
 
 extern CScene g_scene;
 void DebugMsg(const char*, ...);
@@ -99,12 +99,7 @@ struct ExtentNodeView {
     float m_value;
 };
 
-class CLightVolumeManager {
-public:
-    BPDLightVolume* GetVolume();
 
-    unsigned char unknown00[4];
-};
 
 /* a collision contact: position, collision state, next contact */
 struct SClsnContact {
@@ -119,138 +114,7 @@ struct SClsnContact {
 #include "game/CCollision.h"
 
 
-class CStaticObject : public IMovingSceneNode {
-public:
-    struct MotionFrame;
 
-    CStaticObject();
-    CStaticObject(CStaticMesh*, int, int, int, int, int, MotionFrame*);
-    virtual void MarkForDestruction(int);
-    virtual ~CStaticObject();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual IVolume* GetLocalBoundingVolume(EVolumeType) const;
-    virtual IVolume* GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual bool IsVisible(CDrawContext&) const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId id) { m_collisionId = id; }
-    virtual BSObject* GetScriptObject() const { return m_script; }
-    virtual void TriggerScriptEvent(int event, void* data, bool flag) {
-        BSObjectTriggerEvent(m_script, event, data, 0, flag);
-    }
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual CStaticObject* AsStaticObject() { return this; }
-    virtual const CStaticObject* AsStaticObject() const { return this; }
-    virtual bool IsDrawEnabled() const { return m_drawEnabled; }
-    virtual void SetAttachedLight(CLight*, CVector3);
-    virtual CLight* GetAttachedLight() const { return m_attachedLight; }
-    virtual void SetTMLocalToWorld(const CMatrix&);
-    virtual void SetPosition(CVector3);
-    virtual void SetBasis(CVector3, CVector3, CVector3);
-    virtual void EnterLightVolume(BPDLightVolume*);
-    virtual void ExitLightVolume(BPDLightVolume*);
-    virtual BPDLightVolume* GetLightVolume();
-    virtual void Init();
-    virtual void SetScript(BSObject* script) { m_script = script; }
-    virtual int GetObjectType() const;
-    virtual void TranslateFromScript(CVector3&, CVector3&, EBSEventEnum);
-    virtual void RotateFromScript(CVector3&, CVector3&, EBSEventEnum);
-    virtual void ScaleFromScript(float, float, EBSEventEnum);
-    virtual void StartMotionPlayback(int, int, EBSEventEnum);
-    virtual CThrownObject* AsThrownObject() { return 0; }
-    virtual CWeapon* AsWeaponObject() { return 0; }
-    virtual CTankObject* AsHierTankObject() { return 0; }
-    virtual void AttemptScriptMotionUpdate(float);
-    virtual void AttemptAnimMotionUpdate(float);
-    virtual void AttemptPathMotionUpdate(float);
-    virtual void CommitScriptMotionUpdate();
-    virtual void CommitAnimMotionUpdate();
-    virtual void CommitPathMotionUpdate();
-
-    bool IsFollowingPath() const {
-        bool following = false;
-        if (m_pathState != 0 && m_pathState != 1)
-            following = true;
-        return following;
-    }
-    void AnimUpdate(float);
-    void BeginPathMotionUpdate(float);
-    void AttemptCollisionDamage(const CCollision&);
-
-    ExtentNodeView* Extent(int i) const { return ((ExtentNodeView* const*)&m_extentMinX)[i]; }
-
-    unsigned char unknown024[12];
-    CStaticMesh* m_mesh;
-    unsigned char unknown034[12];
-    CMatrix m_matrix;
-    unsigned char unknown080[88];
-    float m_speed;
-    unsigned char unknown0dc[40];
-    int m_pathState;
-    unsigned char unknown108[4];
-    IVolume* m_localVolume;
-    IVolume* m_volume110;
-    IVolume* m_worldVolume;
-    BSObject* m_script;
-    unsigned char unknown11c[4];
-    CVector3 m_position;
-    CVector3 m_keyOffset;
-    CQuaternion m_keyRotation;
-    CQuaternion m_rotation;
-    CVector3 m_velocity;
-    CVector3 m_pathPosition;
-    CQuaternion m_animRotation;
-    CQuaternion m_scriptRotation;
-    CQuaternion m_nextRotation;
-    unsigned char unknown1b0[8];
-    float m_moveTime;
-    float m_turnTime;
-    unsigned char unknown1c0[4];
-    int m_moveEvent;
-    int m_turnEvent;
-    unsigned char unknown1cc[4];
-    float m_moveStep;
-    float m_turnStep;
-    unsigned char unknown1d8[4];
-    EClsnId m_collisionId;
-    bool m_drawEnabled : 1;
-    bool m_scriptMove : 1;
-    bool m_scriptTurn : 1;
-    bool m_flag10 : 1;
-    bool m_transformDelta : 1;
-    bool m_flag04 : 1;
-    unsigned char m_flags1e0b : 2;
-    unsigned char unknown1e1[23];
-    float m_pathSpeed;
-    unsigned char unknown1fc[12];
-    int m_frameCount;
-    unsigned char unknown20c[4];
-    int m_ticksPerFrame;
-    unsigned char unknown214[4];
-    int m_keyEvent;
-    int m_startKey;
-    int m_lastKey;
-    int m_keyCount;
-    float m_keyTime;
-    int m_keyFrames;
-    int m_key;
-    float m_rotationRate;
-    CQuaternion m_targetRotation;
-    MotionKey* m_keys;
-    CLight* m_attachedLight;
-    unsigned char unknown250[16];
-    CLightVolumeManager m_lightVolumes;
-    unsigned char unknown264[28];
-};
 
 class CAttachableObject : public CStaticObject {
 public:
@@ -503,9 +367,9 @@ void CHierObject::DoBeginUpdate(float time, bool child) {
     AnimUpdate(time);
     if (IsFollowingPath()) {
         BeginPathMotionUpdate(time);
-    } else if (m_scriptMove || m_scriptTurn || m_flag10) {
+    } else if (m_scriptMove || m_scriptTurn || m_scriptValue) {
         BeginScriptMotionUpdate(time);
-    } else if (m_flag04) {
+    } else if (m_animMove) {
         BeginAnimMotionUpdate(time);
     } else {
         m_animRotation.GetMatrix(m_matrix);
@@ -531,9 +395,9 @@ CVector3 CHierObject::GetWorldLinearVelocity() const {
 void CHierObject::AttemptUpdate(float dt) {
     if (IsFollowingPath()) {
         AttemptPathMotionUpdate(dt);
-    } else if (m_scriptMove || m_scriptTurn || m_flag10) {
+    } else if (m_scriptMove || m_scriptTurn || m_scriptValue) {
         AttemptScriptMotionUpdate(dt);
-    } else if (m_flag04) {
+    } else if (m_animMove) {
         AttemptAnimMotionUpdate(dt);
     } else {
         m_animRotation.GetMatrix(m_matrix);
@@ -560,15 +424,15 @@ void CHierObject::AttemptUpdate(float dt) {
 
 void CHierObject::CommitUpdate() {
     ConstrainVelocity();
-    if (m_volume110 != m_worldVolume)
-        m_volume110->TransformedCopy(*m_localVolume, m_matrix);
+    if (m_worldVolume3 != m_worldVolume)
+        m_worldVolume3->TransformedCopy(*m_localVolume, m_matrix);
     if (IsFollowingPath()) {
         CommitPathMotionUpdate();
         m_animPosition = m_matrix.GetPos();
         m_animRotation.SetFromMatrix(m_matrix);
-    } else if (m_scriptMove || m_scriptTurn || m_flag10) {
+    } else if (m_scriptMove || m_scriptTurn || m_scriptValue) {
         CommitScriptMotionUpdate();
-    } else if (m_flag04) {
+    } else if (m_animMove) {
         CommitAnimMotionUpdate();
     }
     for (CHierObject* child = m_firstChild; child; child = child->m_nextSibling)
@@ -673,7 +537,7 @@ void CHierObject::BeginAnimMotionUpdate(float dt) {
                     m_keyEvent = -1;
                 }
                 m_key = m_lastKey - 1;
-                m_flag04 = false;
+                m_animMove = false;
             }
         } else {
             m_key %= m_keyCount;
@@ -783,7 +647,7 @@ void CHierObject::OnCollision(const CCollision& collision) {
                 normal.y = pos.y - m_pathPosition.y;
                 normal.z = pos.z - m_pathPosition.z;
                 normal.Normalize();
-            } else if (m_scriptMove || m_scriptTurn || m_flag10) {
+            } else if (m_scriptMove || m_scriptTurn || m_scriptValue) {
                 CMatrix inverse;
                 inverse.FastInverse(m_matrix);
                 CVector3 local;
@@ -808,7 +672,7 @@ void CHierObject::OnCollision(const CCollision& collision) {
                     m_matrix.Translate(m_animPosition);
                     m_matrix.Multiply(m_matrix, m_matrix630);
                     m_matrix.Multiply(m_matrix, m_matrix5f0);
-                } else if (m_flag04) {
+                } else if (m_animMove) {
                     m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
                     m_targetRotation = m_rotation;
                 }
@@ -845,7 +709,7 @@ void CHierObject::ConstrainVelocity() {
             m_matrix.Translate(m_animPosition);
             m_matrix.Multiply(m_matrix, m_matrix630);
             m_matrix.Multiply(m_matrix, m_matrix5f0);
-        } else if (m_flag04) {
+        } else if (m_animMove) {
             m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
             m_targetRotation = m_rotation;
         }
@@ -902,7 +766,7 @@ void CHierObject::SwapOut(CStaticMesh* mesh, MotionData* motion) {
         m_keyCount = motion->count;
         m_keyFrames = motion->ticks;
         m_transformDelta = motion->transform != 0;
-        m_keys = (MotionKey*)motion->keys;
+        m_keys = (CStaticObject::MotionFrame*)motion->keys;
     } else {
         m_frameCount = 0;
         m_ticksPerFrame = 0;
@@ -959,7 +823,7 @@ void CHierObject::StartMotionPlayback(int frame, int end, EBSEventEnum event) {
     m_keyEvent = event;
     m_keyRotation = m_animRotation;
     m_keyOffset = m_animPosition;
-    m_flag04 = true;
+    m_animMove = true;
 }
 
 void CHierObject::RegisterBulletDamage(int part, int minimum, int maximum, float multiplier) {
