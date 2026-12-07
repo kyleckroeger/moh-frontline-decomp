@@ -178,7 +178,7 @@ void CPlayerObject::Respawn() {
         m_currentWeapon = -1;
         m_fireDelay = -1.0f;
         m_grenadeHoldTime = -1.0f;
-        m_jumpTimer = RESPAWN_FIRE_DELAY;
+        m_respawnFireDelay = RESPAWN_FIRE_DELAY;
         m_flag394_04 = 0;
         m_flag397_02 = 0;
         m_crouched = 0;
@@ -326,7 +326,7 @@ void CPlayerObject::Init() {
     m_mountedWeapon = 0;
     m_triggerChecks = 1;
     m_superAim = 0;
-    m_jumpTimer = 0;
+    m_respawnFireDelay = 0;
     m_speedState = 0;
     m_recoil = 0.0f;
     m_lastPitch = 0.0f;

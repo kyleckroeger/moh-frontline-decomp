@@ -86,7 +86,17 @@
     "begin__Q23dwi20vector<10CCollision>Fv": "0x800d85e4",
     "end__Q23dwi20vector<10CCollision>Fv": "0x800d8588",
     "g_ProfileBins": "0x802daca0",
-    "g_updateTime": "0x8034e6b8"
+    "g_updateTime": "0x8034e6b8",
+    "AsBullet__10ISceneNodeFv": "0x8001b020",
+    "AsMovingNode__10ISceneNodeFv": "0x8001b060",
+    "AsPlayerObject__10ISceneNodeCFv": "0x8001afd8",
+    "AttemptUpdate__10ISceneNodeFf": "0x8001aebc",
+    "BeginUpdate__10ISceneNodeFf": "0x8001aeac",
+    "CommitAI__10ISceneNodeFv": "0x8001aeb4",
+    "CommitUpdate__10ISceneNodeFv": "0x8001aec4",
+    "ConstrainVelocity__10ISceneNodeFv": "0x8001aeb8",
+    "OnCollision__10ISceneNodeFRC10CCollision": "0x8001aec0",
+    "UpdateAI__10ISceneNodeFf": "0x8001aeb0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -144,6 +154,16 @@
     }
   ],
   "weak_duplicates": [
+    "AsBullet__10ISceneNodeFv",
+    "AsMovingNode__10ISceneNodeFv",
+    "AsPlayerObject__10ISceneNodeCFv",
+    "AttemptUpdate__10ISceneNodeFf",
+    "BeginUpdate__10ISceneNodeFf",
+    "CommitAI__10ISceneNodeFv",
+    "CommitUpdate__10ISceneNodeFv",
+    "ConstrainVelocity__10ISceneNodeFv",
+    "OnCollision__10ISceneNodeFRC10CCollision",
+    "UpdateAI__10ISceneNodeFf",
     "begin__Q23dwi20vector<10CCollision>Fv",
     "end__Q23dwi20vector<10CCollision>Fv"
   ]

@@ -50,11 +50,9 @@ public:
     void GetFlocoParams(float&, long&);
 };
 
-class CPlayerObject {
-public:
-    unsigned char unknown000[1992];
-    CAnimatedPlayer* m_animatedPlayer;
-};
+#include "game/CPlayerObject.h"
+#include "game/CSoldierObject.h"
+
 
 extern BSObject* g_pBSObject;
 
@@ -70,7 +68,7 @@ void BIFunc_MPGetPlayerVelocity(int** stack, void*) {
     float velocity;
     CPlayerObject* player = g_pBSObject->user->GetSceneNode()->AsPlayerObject();
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
-    player->m_animatedPlayer->GetFlocoParams(velocity, frame);
+    ((CAnimatedPlayer*)player->m_soldier)->GetFlocoParams(velocity, frame);
     **stack = *(int*)&velocity;
 }
 
@@ -78,7 +76,7 @@ void BIFunc_MPGetPlayerBody(int** stack, void*) {
     BSValueView value;
     CPlayerObject* player = g_pBSObject->user->GetSceneNode()->AsPlayerObject();
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
-    value.i = (int)player->m_animatedPlayer;
+    value.i = (int)player->m_soldier;
     *(BSValueView*)*stack = value;
 }
 

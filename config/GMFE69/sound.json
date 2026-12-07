@@ -56,14 +56,16 @@
       "size": 472,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 520,
+      "linked_size": 536,
       "stripped_objects": [
-        "@684",
-        "@692",
-        "@857",
-        "@1395",
-        "@1473",
-        "@1482"
+        "@1141",
+        "@1445",
+        "@1523",
+        "@1532",
+        "@672",
+        "@722",
+        "@730",
+        "@895"
       ]
     },
     {
@@ -72,14 +74,16 @@
       "size": 684,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 756,
+      "linked_size": 780,
       "stripped_objects": [
-        "@685",
-        "@693",
-        "@858",
-        "@1396",
-        "@1474",
-        "@1483"
+        "@1142",
+        "@1446",
+        "@1524",
+        "@1533",
+        "@673",
+        "@723",
+        "@731",
+        "@896"
       ]
     },
     {
@@ -570,7 +574,16 @@
     "rand": "0x8013fc54",
     "s_ClassInit__7CMatrix": "0x8034eab0",
     "sprintf": "0x8013dab4",
-    "strlen": "0x801400f8"
+    "strlen": "0x801400f8",
+    "AsProjectile__7CBulletFv": "0x800950e8",
+    "AsSoldierObject__10ISceneNodeFv": "0x8001afd0",
+    "AsThrown__7CBulletFv": "0x800950e0",
+    "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00",
+    "GetPosition__7CBulletCFR8CVector3": "0x8002daa8",
+    "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
+    "GetTMLocalToWorld__10ISceneNodeCFR7CMatrix": "0x8001aedc",
+    "GetVelocity__7CBulletFR8CVector3": "0x800aae9c",
+    "Ident__7CMatrixFv": "0x8008f1b0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [
@@ -738,5 +751,15 @@
       "size": 6,
       "address": "0x80351028"
     }
+  ],
+  "weak_duplicates": [
+    "AsProjectile__7CBulletFv",
+    "AsSoldierObject__10ISceneNodeFv",
+    "AsThrown__7CBulletFv",
+    "GetPosition__10ISceneNodeCFR8CVector3",
+    "GetPosition__7CBulletCFR8CVector3",
+    "GetScriptObject__10ISceneNodeCFv",
+    "GetTMLocalToWorld__10ISceneNodeCFR7CMatrix",
+    "GetVelocity__7CBulletFR8CVector3"
   ]
 }

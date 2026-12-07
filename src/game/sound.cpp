@@ -146,48 +146,10 @@ template <class T> inline void ChangeEndian(T& value) {
 struct BSObject;
 class CSoldierObject;
 
-class ISceneNode {
-public:
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const void*);
-    virtual void CommitUpdate();
-    virtual void Draw(void*);
-    virtual int GetLocalBoundingVolume(int) const;
-    virtual int GetWorldBoundingVolume(int) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4c();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5c();
-    virtual BSObject* GetScriptObject() const;
-    virtual void vf64();
-    virtual void vf68();
-    virtual void vf6c();
-    virtual void vf70();
-    virtual void vf74();
-    virtual void vf78();
-    virtual void vf7c();
-    virtual void vf80();
-    virtual void vf84();
-    virtual void vf88();
-    virtual void vf8c();
-    virtual void vf90();
-    virtual CSoldierObject* AsSoldierObject();
-};
+#include "game/ISceneNode.h"
 
-class CPlayerObject : public ISceneNode {
-};
+
+#include "game/CPlayerObject.h"
 
 #include "game/CScene.h"
 
@@ -195,7 +157,7 @@ extern CScene g_scene;
 
 class CAnimObject : public ISceneNode {
 public:
-    unsigned char unknown004[9420];
+    unsigned char unknown024[9388];
     short m_unknown24d0;
 };
 
@@ -210,53 +172,7 @@ public:
     int m_impacts;
 };
 
-class CBullet : public ISceneNode {
-public:
-    virtual void vf98();
-    virtual void vf9c();
-    virtual void vfa0();
-    virtual void vfa4();
-    virtual void vfa8();
-    virtual void vfac();
-    virtual void vfb0();
-    virtual void vfb4();
-    virtual void vfb8();
-    virtual void vfbc();
-    virtual void vfc0();
-    virtual void vfc4();
-    virtual void vfc8();
-    virtual void vfcc();
-    virtual void vfd0();
-    virtual void vfd4();
-    virtual void vfd8();
-    virtual void vfdc();
-    virtual void vfe0();
-    virtual void vfe4();
-    virtual void vfe8();
-    virtual void vfec();
-    virtual void vff0();
-    virtual void vff4();
-    virtual void vff8();
-    virtual void vffc();
-    virtual void vf100();
-    virtual void vf104();
-    virtual void vf108();
-    virtual void vf10c();
-    virtual void vf110();
-    virtual void vf114();
-    virtual void vf118();
-    virtual void vf11c();
-    virtual void vf120();
-    virtual void vf124();
-    virtual void vf128();
-    virtual void vf12c();
-    virtual void vf130();
-    virtual void vf134();
-    virtual void* GetFiredBy() const;
-    virtual CThrownBullet* AsThrown();
-    virtual CProjectileBullet* AsProjectile();
-    virtual void GetVelocity(CVector3&);
-};
+#include "game/CBullet.h"
 
 class CSoundTable {
 public:
@@ -1304,7 +1220,7 @@ static void CalcDistanceAndAzimuth(unsigned short* distance, unsigned short* azi
         *distance = 256.0f * sqrtf(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z);
     if (azimuth) {
         CMatrix toWorld;
-        player->GetTMLocalToWorld(toWorld);
+        ((const ISceneNode*)player)->GetTMLocalToWorld(toWorld); // through the base: the original emits its weak copy (decision (n))
         CMatrix toLocal;
         toLocal.FastInverse(toWorld);
         toLocal.TransformVector(delta, delta);

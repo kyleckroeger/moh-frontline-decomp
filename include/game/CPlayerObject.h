@@ -325,7 +325,7 @@ public:
     int m_team;                            // +0x12b0
     unsigned char m_jumping;               // +0x12b4
     unsigned char unknown12b5[3];
-    int m_jumpTimer;                       // +0x12b8
+    int m_respawnFireDelay;                // +0x12b8 RESPAWN_FIRE_DELAY at (re)spawn, counted down in multiplayer (player_beginupdate)
     float m_startYaw;
     float m_startPitch;                    // +0x12c0
     unsigned char unknown12c4[12];

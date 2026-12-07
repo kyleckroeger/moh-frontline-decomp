@@ -52,8 +52,8 @@
       "linked_offset": 0,
       "linked_size": 292,
       "stripped_objects": [
-        "@478",
-        "@493"
+        "@491",
+        "@506"
       ]
     },
     {
@@ -64,8 +64,8 @@
       "linked_offset": 0,
       "linked_size": 96,
       "stripped_objects": [
-        "@479",
-        "@494"
+        "@492",
+        "@507"
       ]
     },
     {
@@ -179,7 +179,10 @@
     "bsearch": "0x8013c274",
     "numFrames__15CStaticAnimMeshCFv": "0x800f1510",
     "qsort": "0x8013fadc",
-    "ticksPerFrame__15CStaticAnimMeshCFv": "0x800f1504"
+    "ticksPerFrame__15CStaticAnimMeshCFv": "0x800f1504",
+    "AsThrownObject__13CStaticObjectFv": "0x80029734",
+    "AsHierTankObject__13CStaticObjectFv": "0x800201ec",
+    "GetObjectType__13CStaticObjectCFv": "0x800ae804"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [
@@ -192,7 +195,10 @@
   "original_file": "staticobjfactory.cpp",
   "original_file_index": 6860,
   "weak_duplicates": [
+    "AsHierTankObject__13CStaticObjectFv",
+    "AsThrownObject__13CStaticObjectFv",
     "EnableLighting__11CStaticMeshFb",
+    "GetObjectType__13CStaticObjectCFv",
     "__dt__20StaticObjectTemplateFv"
   ]
 }

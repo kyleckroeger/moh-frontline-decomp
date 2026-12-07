@@ -14,11 +14,10 @@
 // Each reads its arguments below the script stack top. The file name is this
 // project's; the original record is bsbifunc.cpp and the built-ins around
 // these are not reconstructed. The functions, classes and globals are
-// named by the mangled symbols; ISceneNode is declared with its virtual
-// functions in the order of __vt__10ISceneNode (GetAIDoodad at +204),
-// IMovingSceneNode's and CStaticObject's after them in the order of
-// __vt__13CStaticObject (AsThrownObject at +320), CAIFilterObject's in the
-// order of its table; the doodad, filter, AI object, schedule (BSSchedule's
+// named by the mangled symbols; ISceneNode, IMovingSceneNode and
+// CStaticObject come from their shared headers (the thrown object is a
+// CStaticObject: the call emits CStaticObject's inline SetCollisionId),
+// CAIFilterObject's virtuals are in the order of its table; the doodad, filter, AI object, schedule (BSSchedule's
 // size is not known), thrown-object, trigger, script-object and built-in
 // record views, the helpers, CVector3's inline Normalize and scaling (sqrtf
 // is the SDK's inline) and the collision-id table's meaning are inferred.
@@ -33,7 +32,6 @@
 #include "game/CQuaternion.h"
 
 
-enum EClsnId {};
 class CCollision;
 class CDrawContext;
 class CMatrix;
@@ -42,76 +40,13 @@ class CLight;
 class CPlayerObject;
 class CStaticObject;
 class CThrownObject;
-struct AIDoodadView;
+struct CAIDoodad;
 
-class ISceneNode {
-public:
-    enum EVolumeType {};
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual int GetLocalBoundingVolume(EVolumeType) const;
-    virtual int GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual int IsVisible(CDrawContext&) const;
-    virtual int IsDrawEnabled() const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId);
-    virtual int GetScriptObject() const;
-    virtual void TriggerScriptEvent(int, void*, bool);
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual void* AsMovingNode();
-    virtual const void* AsMovingNode() const;
-    virtual CStaticObject* AsStaticObject();
-    virtual const void* AsStaticObject() const;
-    virtual void* AsHierObject();
-    virtual const void* AsHierObject() const;
-    virtual void* AsWorldObject();
-    virtual const void* AsWorldObject() const;
-    virtual void* AsAnimObject();
-    virtual const void* AsAnimObject() const;
-    virtual void* AsSoldierObject();
-    virtual const void* AsSoldierObject() const;
-    virtual CPlayerObject* AsPlayerObject();
-    virtual const void* AsPlayerObject() const;
-    virtual void* AsPlayerWeaponObject();
-    virtual const void* AsPlayerWeaponObject() const;
-    virtual void* AsAnimatedPlayerObject();
-    virtual const void* AsAnimatedPlayerObject() const;
-    virtual CLight* AsLight();
-    virtual const CLight* AsLight() const;
-    virtual CBullet* AsBullet();
-    virtual const CBullet* AsBullet() const;
-    virtual void* AsCollisionVolume();
-    virtual const void* AsCollisionVolume() const;
-    virtual AIDoodadView* GetAIDoodad();
-    virtual const void* GetAIDoodad() const;
-    virtual void SetAttachedLight(CLight*, CVector3);
-    virtual CLight* GetAttachedLight() const;
-};
+#include "game/ISceneNode.h"
 
 
-class IMovingSceneNode : public ISceneNode {
-public:
-    virtual ~IMovingSceneNode();
-    virtual void Reset();
-    virtual void Halt();
-    virtual void ApplyForceTo(CVector3, float);
-    virtual void SetTMLocalToWorld(const CMatrix&);
-};
 
+#include "game/IMovingSceneNode.h"
 #include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
@@ -119,52 +54,18 @@ struct TriggerObject_struct {
     MOH_core_Struct* core;
 };
 
-class BSObject {
-public:
+struct BSObject {
     unsigned char unknown00[8];
     TriggerObject_struct* trigger;
 };
 class BPDLightVolume;
-enum EBSEventEnum {};
 
-class CStaticObject : public IMovingSceneNode {
-public:
-    virtual ~CStaticObject();
-    virtual void PreTransform(const CMatrix&);
-    virtual void Transform(const CMatrix&);
-    virtual void Move(CVector3);
-    virtual void Rotate(CVector3, float);
-    virtual void Pitch(float);
-    virtual void Roll(float);
-    virtual void Yaw(float);
-    virtual void SetPosition(CVector3);
-    virtual void SetBasis(CVector3, CVector3, CVector3);
-    virtual void Orthonormalize();
-    virtual int GetWorldLinearVelocity() const;
-    virtual void EnterLightVolume(BPDLightVolume*);
-    virtual void ExitLightVolume(BPDLightVolume*);
-    virtual int GetLightVolume();
-    virtual void Init();
-    virtual void SetScript(BSObject*);
-    virtual void unknown12c();
-    virtual void TranslateFromScript(CVector3&, CVector3&, EBSEventEnum);
-    virtual void RotateFromScript(CVector3&, CVector3&, EBSEventEnum);
-    virtual void ScaleFromScript(float, float, EBSEventEnum);
-    virtual void StartMotionPlayback(int, int, EBSEventEnum);
-    virtual CThrownObject* AsThrownObject();
-    virtual void* AsWeaponObject();
-    virtual void* AsHierTankObject();
-    virtual void SetCollisionId(EClsnId);
-
-    unsigned char unknown004[472];
-    EClsnId m_collisionId;
-};
-
-class CThrownObject : public IMovingSceneNode {
+#include "game/CStaticObject.h"
+class CThrownObject : public CStaticObject {
 public:
     void SetVelocity(CVector3&);
 
-    unsigned char unknown004[756];
+    unsigned char unknown280[120];
     int m_drop;
 };
 
@@ -189,7 +90,7 @@ public:
 #include "game/CAIFilterObject.h"
 
 
-struct AIDoodadView {
+struct CAIDoodad {
     void* unknown00;
     CAIFilterObject* filter;
 };
@@ -317,10 +218,6 @@ void BIFunc_CreateChildFallingObject(int** stack, void* object) {
     }
     thrown->SetCollisionId((EClsnId)id);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
-}
-
-__declspec(weak) void CStaticObject::SetCollisionId(EClsnId id) {
-    m_collisionId = id;
 }
 
 void BIFunc_CreateChildThrownObject(int** stack, void* object) {

@@ -1839,3 +1839,19 @@ non-const GetAIDoodad by bsbifunc_obstacle, SetMood).
   box_dispatch2, capsule_plane (CVolSphere). Left: cdbgeom_volbox_ctor: on the header the inline IVolume copies need
   weak duplicates, so strip_unused, which then drops the file-local `separate(float, float, float, ...)` (no caller in
   the fragment; retain_function_symbols does not keep it). Needs a build-tool way to root a local function.
+- bsbifunc_distance, staticobjfactory onto IMovingSceneNode.h/CStaticObject.h (their views assumed a 4-byte ISceneNode
+  base: CStaticObject padded to 0x280 by hand; the thrown object in bsbifunc_distance is a CStaticObject, whose inline
+  SetCollisionId the call emits in place of the hand-written `__declspec(weak)` copy). sound onto ISceneNode.h,
+  CBullet.h and CPlayerObject.h (CalcDistanceAndAzimuth calls GetTMLocalToWorld through `const ISceneNode*`: the
+  original emits ISceneNode's weak copy, decision (n)). scene_update onto ISceneNode.h (its exclusion entries are
+  `const ISceneNode*` as in CScene.h, so AsPlayerObject is the const slot +0xa0; the result is cast to CPlayerObject*
+  for the flag write). bsbifunc_playercoll, bsbifunc_mpplayer onto CPlayerObject.h (playercoll calls SetCollisionId on
+  the player, which emits CPlayerObject's inline copy the original placed there; mpplayer's +0x7c8 floco call casts to
+  its CAnimatedPlayer view, and stores the pointer in an int: existing PC truncation hazard).
+- CPlayerObject +0x12b8 renamed m_jumpTimer -> m_respawnFireDelay (Respawn/Init store RESPAWN_FIRE_DELAY there;
+  player_beginupdate counts it down in multiplayer).
+- move_header.py: a unit's own discarded functions no longer block the weak-duplicate step (staticobjfactory).
+- Re-run (fresh try_header, 12-06 20:00): CPlayerObject 23 own views left, CStaticObject 26, BSGO_Basic 13,
+  IMovingSceneNode 11, ISceneNode 30; no "kept" left. bsbifunc_fog/bsbifunc_mmg place a weak inline copy
+  (BSGO_Basic::GetScriptData, CStaticObject::GetScriptObject) whose caller is not reconstructed: CW emits no copy on the
+  header, so they keep their views.

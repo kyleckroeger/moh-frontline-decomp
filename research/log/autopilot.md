@@ -3082,3 +3082,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-06 [port hB5] CParticleSystem table on its destructor; particlesystem_cparticlesystem_dtor, _cinstancedparticlesystem_dtor, _emit onto CParticleSystem.h; image identical
 - 2026-12-06 [port hA7] player_commit, player_mmg, scene_cmppairs onto shared headers; CVolFiber ctors; CPlayerObject m_weaponNode/EjectCasing; image identical
 - 2026-12-06 [port hB5] CVolBox/CVolSphere aligned(16); fiber, compartment_intersect, PathNodeList_disable, box_dispatch2, capsule_plane onto the shared headers; image identical
+- 2026-12-06 [port hA7] bsbifunc_distance, staticobjfactory, sound, scene_update, bsbifunc_playercoll, bsbifunc_mpplayer onto shared headers; image identical

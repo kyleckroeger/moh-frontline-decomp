@@ -139,7 +139,8 @@ for u in sys.argv[2:]:
             known = {f['name'] for f in cfg['functions']}
             extra = sorted({s['name'] for s in obj.symbols() if s['binding'] == 2 and 0 < s['section'] < 0xFF00
                             and s['type'] in (1, 2) and s['name'] not in known
-                            and s['name'] not in cfg.get('file_duplicates', [])})  # placed by a sibling unit already
+                            and s['name'] not in cfg.get('file_duplicates', [])  # placed by a sibling unit already
+                            and s['name'] not in cfg.get('discarded_functions', [])})  # the unit's own discarded copies
             if extra and all(n in orig_weak for n in extra):  # every extra copy is one of the original's weak copies
                 cfg['weak_duplicates'] = sorted(set(cfg.get('weak_duplicates', [])) | set(extra))
                 cfg['externals'] = {**cfg.get('externals', {}), **{n: hex(orig[n]) for n in extra}}

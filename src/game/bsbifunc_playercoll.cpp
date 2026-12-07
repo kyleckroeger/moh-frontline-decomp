@@ -10,11 +10,10 @@
 // copy for the type-8 case. Each reads its argument below the
 // script stack top and pops the built-in's arguments. The file name is this
 // project's; the original record is bsbifunc.cpp. The
-// functions, classes and globals are named by the mangled symbols; ISceneNode
-// is declared with its virtual functions in the order of __vt__10ISceneNode
-// (AsStaticObject at +116), CPlayerObject derives from it (its destructor is
-// declared first and defined elsewhere), and the static-object, soldier, scene
-// and built-in record views are inferred.
+// functions, classes and globals are named by the mangled symbols; ISceneNode,
+// CPlayerObject and CStaticObject come from their shared headers (the call on
+// the player emits CPlayerObject's inline SetCollisionId), and the soldier,
+// scene and built-in record views are inferred.
 class CCollision;
 class CDrawContext;
 class CMatrix;
@@ -28,14 +27,8 @@ struct CAIDoodad;
 #include "game/ISceneNode.h"
 
 
-class CPlayerObject : public ISceneNode {
-public:
-    virtual ~CPlayerObject();
-    void SetCollisionId(EClsnId);
+#include "game/CPlayerObject.h"
 
-    unsigned char unknown0024[1704];
-    EClsnId m_collisionId;
-};
 
 #include "game/CStaticObject.h"
 
@@ -84,14 +77,12 @@ void BIFunc_SetPlayerCollision(int** stack, void*) {
             id = 21;
             break;
         }
-        ((ISceneNode*)player)->SetCollisionId((EClsnId)id);
+        player->SetCollisionId((EClsnId)id);
     }
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
-__declspec(weak) void CPlayerObject::SetCollisionId(EClsnId id) {
-    m_collisionId = id;
-}
+
 
 void BIFunc_SetHeadAsRoot(int** stack, void* object) {
     ((CSoldierObject*)object)->SetHeadTrans(*(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1)) != 0);

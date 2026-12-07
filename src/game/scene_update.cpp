@@ -30,7 +30,7 @@ class CCollision;
 class CBullet;
 class CPlayerObject;
 
-class CMovingNode {
+class IMovingSceneNode {
 public:
     virtual void unknown008();
     virtual void unknown00c();
@@ -89,60 +89,8 @@ public:
     virtual void unknown0e0();
 };
 
-class ISceneNode {
-public:
-    enum EVolumeType {};
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual int GetLocalBoundingVolume(EVolumeType) const;
-    virtual int GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual int IsVisible(CDrawContext&) const;
-    virtual int IsDrawEnabled() const;
-    virtual int GetCollisionId() const;
-    virtual void SetCollisionId(int);
-    virtual int GetScriptObject() const;
-    virtual void TriggerScriptEvent(int, void*, bool);
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual CMovingNode* AsMovingNode();
-    virtual const void* AsMovingNode() const;
-    virtual void* AsStaticObject();
-    virtual const void* AsStaticObject() const;
-    virtual void* AsHierObject();
-    virtual const void* AsHierObject() const;
-    virtual void* AsWorldObject();
-    virtual const void* AsWorldObject() const;
-    virtual void* AsAnimObject();
-    virtual const void* AsAnimObject() const;
-    virtual void* AsSoldierObject();
-    virtual const void* AsSoldierObject() const;
-    virtual void* unknown09c(); // the non-const AsPlayerObject
-    virtual CPlayerObject* AsPlayerObject() const;
-    virtual void* AsPlayerWeaponObject();
-    virtual const void* AsPlayerWeaponObject() const;
-    virtual void* AsAnimatedPlayerObject();
-    virtual const void* AsAnimatedPlayerObject() const;
-    virtual void* AsLight();
-    virtual const void* AsLight() const;
-    virtual CBullet* AsBullet();
-    virtual const CBullet* AsBullet() const;
+#include "game/ISceneNode.h"
 
-    ISceneNode* m_prev;
-    ISceneNode* m_next;
-};
 
 class CBullet : public ISceneNode {
 };
@@ -159,8 +107,8 @@ public:
 
 
 struct SExclusionEntry {
-    ISceneNode* m_first;
-    ISceneNode* m_second;
+    const ISceneNode* m_first;
+    const ISceneNode* m_second;
     float m_value;
 };
 
@@ -214,8 +162,8 @@ void CScene::Update(float dt) {
     SExclusionEntry* it = m_exclusions.begin();
     while (it != m_exclusions.end()) {
         if (it->m_value == 0.0f) {
-            CPlayerObject* a = it->m_first->AsPlayerObject();
-            CPlayerObject* b = it->m_second->AsPlayerObject();
+            CPlayerObject* a = (CPlayerObject*)it->m_first->AsPlayerObject();
+            CPlayerObject* b = (CPlayerObject*)it->m_second->AsPlayerObject();
             if (a)
                 a->m_flag394 = true;
             if (b)
@@ -234,23 +182,23 @@ void CScene::Update(float dt) {
     ISceneNode* node;
     m_updating = true;
     g_ProfileBins[3].m_values[1] -= OSGetTick();
-    for (node = m_head; node; node = node->m_next)
+    for (node = m_head; node; node = node->m_sceneNext)
         node->BeginUpdate(dt);
     g_ProfileBins[3].m_values[1] += OSGetTick();
     g_ProfileBins[3].m_values[4]++;
     g_ProfileBins[4].m_values[1] -= OSGetTick();
-    for (node = m_head; node; node = node->m_next)
+    for (node = m_head; node; node = node->m_sceneNext)
         node->ConstrainVelocity();
     g_ProfileBins[4].m_values[1] += OSGetTick();
     g_ProfileBins[4].m_values[4]++;
     g_ProfileBins[5].m_values[1] -= OSGetTick();
     g_ProfileBins[6].m_values[1] -= OSGetTick();
-    for (node = m_head; node; node = node->m_next)
+    for (node = m_head; node; node = node->m_sceneNext)
         node->UpdateAI(dt);
     g_ProfileBins[6].m_values[1] += OSGetTick();
     g_ProfileBins[6].m_values[4]++;
     g_ProfileBins[7].m_values[1] -= OSGetTick();
-    for (node = m_head; node; node = node->m_next)
+    for (node = m_head; node; node = node->m_sceneNext)
         node->CommitAI();
     ProcessCommands();
     g_ProfileBins[5].m_values[1] += OSGetTick();
@@ -274,7 +222,7 @@ void CScene::Update(float dt) {
         if (slice < 1.0f / 64.0f)
             goto tooSmall;
         m_updating = true;
-        for (node = m_head; node; node = node->m_next) {
+        for (node = m_head; node; node = node->m_sceneNext) {
             if (!node->AsBullet())
                 node->AttemptUpdate(slice);
         }
@@ -289,7 +237,7 @@ void CScene::Update(float dt) {
                     c->m_second->OnCollision(*c);
                 }
             }
-            for (node = m_head; node; node = node->m_next) {
+            for (node = m_head; node; node = node->m_sceneNext) {
                 if (!node->AsBullet())
                     node->CommitUpdate();
             }
@@ -309,7 +257,7 @@ void CScene::Update(float dt) {
     time = dt;
     isCSFWarningEnabled = true;
     m_updating = true;
-    for (node = m_head; node; node = node->m_next) {
+    for (node = m_head; node; node = node->m_sceneNext) {
         if (node->AsBullet())
             node->AttemptUpdate(time);
     }
@@ -325,7 +273,7 @@ void CScene::Update(float dt) {
             bullet->OnCollision(*c);
         }
     }
-    for (node = m_head; node; node = node->m_next) {
+    for (node = m_head; node; node = node->m_sceneNext) {
         if (node->AsBullet())
             node->CommitUpdate();
     }
@@ -337,8 +285,8 @@ tooSmall:
     if (isCSFWarningEnabled)
         isCSFWarningEnabled = false;
     m_updating = true;
-    for (node = m_head; node; node = node->m_next) {
-        CMovingNode* moving = node->AsMovingNode();
+    for (node = m_head; node; node = node->m_sceneNext) {
+        IMovingSceneNode* moving = node->AsMovingNode();
         if (moving)
             moving->unknown0e0();
         node->AttemptUpdate(0.0f);
