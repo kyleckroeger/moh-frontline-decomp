@@ -18,14 +18,7 @@
 // mangled symbols; the node and path-node layouts are inferred, and the
 // position class is built from three floats here (its constructors are
 // inline; this one is inferred).
-class CLinkedListElement {
-public:
-    CLinkedListElement* next;
-
-    ~CLinkedListElement();
-    CLinkedListElement();
-};
-
+#include "game/CSearchNode.h"
 struct CPathNodePositionView {
     float x;
     float y;
@@ -48,24 +41,6 @@ class CPathNode {
 public:
     CPathNodePositionView m_position;
     CSearchNode* m_searchNode;
-};
-
-class CSearchNode : public CLinkedListElement {
-public:
-    CSearchNode();
-    ~CSearchNode();
-    static void Reset();
-    static void operator delete(void*, unsigned long);
-    static void* operator new(unsigned long);
-    float GetCostValue(const CSearchNode*);
-    CSearchNode* Setup(CSearchNode*, CPathNode*, const CPathNode*);
-
-    CSearchNode* m_next;
-    CPathNode* m_node;
-    float m_cost;
-    float m_estimate;
-    float m_total;
-    bool m_open;
 };
 
 static CSearchNode s_rsnAStarSearchNodePool[4096];

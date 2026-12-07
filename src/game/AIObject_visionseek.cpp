@@ -94,42 +94,13 @@ struct aistatus_match {
 
 extern CAIObject* g_paioAIObjectListStart; // file-local in the original
 
-class CLinkedListElement {
-public:
-    CLinkedListElement* m_next;
-};
+#include "game/CSearchNode.h"
 
-class CLinkedList {
-public:
-    bool IsEmpty();
-    void RemoveElement(CLinkedListElement*);
-    void AddElementAtEnd(CLinkedListElement*);
-    void AddElementAtBeginning(CLinkedListElement*);
-
-    CLinkedListElement* m_head;
-};
-
+// inferred inline getter (the tests read like an inlined bool return)
+static inline bool IsOpen(const CSearchNode* node) {
+    return node->m_open;
+}
 class CPathNode;
-
-class CSearchNode : public CLinkedListElement {
-public:
-    static void* operator new(unsigned long);
-    static void operator delete(void*, unsigned long);
-    CSearchNode();
-    ~CSearchNode();
-    CSearchNode* Setup(CSearchNode*, CPathNode*, const CPathNode*);
-    float GetCostValue(const CSearchNode*);
-
-    CSearchNode* m_parent;
-    CPathNode* m_pathNode;
-    float m_unknown0c;
-    float m_unknown10;
-    float m_cost;
-    bool m_closed;
-
-    /* inferred inline getter (the test reads like an inlined bool return) */
-    bool IsClosed() const { return m_closed; }
-};
 
 class CPathNode {
 public:
@@ -139,21 +110,6 @@ public:
     unsigned char m_enabled : 1;
     unsigned char m_flags17 : 7;
     unsigned short* m_children;
-};
-
-class CSearchNodeQueue {
-public:
-    void Clear();
-    CSearchNode* PopFirst();
-    void ReplaceElement(CSearchNode*, CSearchNode*);
-    void Insert(CSearchNode*);
-
-    int m_count;
-};
-
-class CSearchNodeList : public CLinkedList {
-public:
-    ~CSearchNodeList();
 };
 
 #include "game/CMatrix.h"
@@ -390,7 +346,6 @@ public:
     unsigned char unknown22c[4];
     CAISplinePathTraversal m_spline;
     CSearchNodeList m_searchNodes;
-    unsigned char unknown25c[8];
     CPathNode* m_startNode;
     CPathNode* m_endNode;
     CPathNode* m_nextNode;
@@ -482,7 +437,7 @@ inline float PathCost(CSearchNode* node) {
     if (!node)
         return 0.0f;
     float cost = 0.0f;
-    for (CSearchNode* next = (CSearchNode*)node->m_next; next; next = (CSearchNode*)next->m_next) {
+    for (CSearchNode* next = (CSearchNode*)node->next; next; next = (CSearchNode*)next->next) {
         cost += next->GetCostValue(node);
         node = next;
     }
@@ -564,11 +519,11 @@ CAIObject::~CAIObject() {
             AdjustTargetedCount(old, -1);
     }
     RemoveFromGlobalList();
-    CSearchNode* node = (CSearchNode*)m_searchNodes.m_head;
+    CSearchNode* node = (CSearchNode*)m_searchNodes.head;
     while (node) {
         m_searchNodes.RemoveElement(node);
         delete node;
-        node = (CSearchNode*)m_searchNodes.m_head;
+        node = (CSearchNode*)m_searchNodes.head;
     }
 }
 
@@ -653,11 +608,11 @@ bool CAIObject::StartAStarPathWalk(CAIObject* object) {
     m_closing = false;
     m_retried = false;
     m_moveMode = 0;
-    CSearchNode* node = (CSearchNode*)m_searchNodes.m_head;
+    CSearchNode* node = (CSearchNode*)m_searchNodes.head;
     while (node) {
         m_searchNodes.RemoveElement(node);
         delete node;
-        node = (CSearchNode*)m_searchNodes.m_head;
+        node = (CSearchNode*)m_searchNodes.head;
     }
     m_followObject = 0;
     CAIFilterRealVector3 start(*(const CAIFilterRealVector3*)&m_position);
@@ -779,11 +734,11 @@ bool CAIObject::SetupAStarPathWalkForPatrol(const CAIFilterRealVector3& point) {
     m_closing = false;
     m_retried = false;
     m_moveMode = 0;
-    CSearchNode* node = (CSearchNode*)m_searchNodes.m_head;
+    CSearchNode* node = (CSearchNode*)m_searchNodes.head;
     while (node) {
         m_searchNodes.RemoveElement(node);
         delete node;
-        node = (CSearchNode*)m_searchNodes.m_head;
+        node = (CSearchNode*)m_searchNodes.head;
     }
     m_arbitraryPointType = (EMovePointType)9;
     CAIFilterRealVector3 patrol(point);
@@ -858,11 +813,11 @@ bool CAIObject::StartAStarPathWalk() {
     m_closing = false;
     m_retried = false;
     m_moveMode = 0;
-    CSearchNode* node = (CSearchNode*)m_searchNodes.m_head;
+    CSearchNode* node = (CSearchNode*)m_searchNodes.head;
     while (node) {
         m_searchNodes.RemoveElement(node);
         delete node;
-        node = (CSearchNode*)m_searchNodes.m_head;
+        node = (CSearchNode*)m_searchNodes.head;
     }
     if (m_unknown2e0) {
         m_arbitraryPoint.x = m_unknown2e0->x;
@@ -1125,20 +1080,20 @@ void CAIObject::WalkAStarPath() {
 
 CSearchNode* CAIObject::AddChildrenToSearchNodeQueue(CSearchNode* parent, const CPathNode* goal,
                                                      CSearchNodeQueue& queue, CSearchNodeList& list) {
-    CPathNode* node = parent->m_pathNode;
+    CPathNode* node = parent->m_node;
     unsigned short* child = node->m_children;
     unsigned short* end = child + node->m_childCount;
     for (; child < end; child++) {
         CPathNode* next = g_aigAIFilterGlobalObject.GetAStarPathNodeByIndex(*child);
         if (!(next->m_enabled))
             continue;
-        if (parent->m_parent && parent->m_parent->m_pathNode == next)
+        if (parent->m_next && parent->m_next->m_node == next)
             continue;
         CSearchNode* search = new CSearchNode;
         CSearchNode* existing = search->Setup(parent, next, goal);
-        if (existing && !existing->IsClosed()) {
-            if (search->m_cost < existing->m_cost) {
-                search->m_pathNode->m_searchNode = search;
+        if (existing && !IsOpen(existing)) {
+            if (search->m_total < existing->m_total) {
+                search->m_node->m_searchNode = search;
                 queue.ReplaceElement(existing, search);
                 delete existing;
             } else {
@@ -1156,22 +1111,22 @@ CSearchNode* CAIObject::AddChildrenToSearchNodeQueue(CSearchNode* parent, const 
 }
 
 void CAIObject::CleanupAStarPathWalk() {
-    CSearchNode* node = (CSearchNode*)m_searchNodes.m_head;
+    CSearchNode* node = (CSearchNode*)m_searchNodes.head;
     while (node) {
         m_searchNodes.RemoveElement(node);
         delete node;
-        node = (CSearchNode*)m_searchNodes.m_head;
+        node = (CSearchNode*)m_searchNodes.head;
     }
 }
 
 CPathNode* CAIObject::GetNextPathNode(CPathNode* start, CPathNode* end) {
-    CSearchNode* first = (CSearchNode*)m_searchNodes.m_head;
+    CSearchNode* first = (CSearchNode*)m_searchNodes.head;
     if (end == m_endNode && first) {
         m_searchNodes.RemoveElement(first);
         delete first;
-        CSearchNode* head = (CSearchNode*)m_searchNodes.m_head;
+        CSearchNode* head = (CSearchNode*)m_searchNodes.head;
         if (head)
-            m_nextNode = head->m_pathNode;
+            m_nextNode = head->m_node;
         else
             m_nextNode = 0;
         return m_nextNode;
@@ -1180,8 +1135,8 @@ CPathNode* CAIObject::GetNextPathNode(CPathNode* start, CPathNode* end) {
         m_endNode = end;
     bool found = ComputeAStarPath(start, m_endNode, 100.0f, *(CSearchNodeQueue*)SPR_BEGIN,
                                   *(CSearchNodeList*)&m_searchNodes);
-    first = (CSearchNode*)m_searchNodes.m_head;
-    CSearchNode* next = (CSearchNode*)first->m_next;
+    first = (CSearchNode*)m_searchNodes.head;
+    CSearchNode* next = (CSearchNode*)first->next;
     if (next) {
         CAIFilterRealVector3 to;
         CAIFilterRealVector3 from;
@@ -1192,7 +1147,7 @@ CPathNode* CAIObject::GetNextPathNode(CPathNode* start, CPathNode* end) {
         from.y = y;
         from.z = z;
         from.z += 0.4f;
-        CPathNode* node = next->m_pathNode;
+        CPathNode* node = next->m_node;
         float ny;
         float nz = node->m_position.z;
         ny = node->m_position.y;
@@ -1204,11 +1159,11 @@ CPathNode* CAIObject::GetNextPathNode(CPathNode* start, CPathNode* end) {
         if (!CAIFilterGlobal::CheckCollisionLineToEnvironment(from, to, m_filter)) {
             m_searchNodes.RemoveElement(first);
             delete first;
-            m_nextNode = next->m_pathNode;
+            m_nextNode = next->m_node;
             return m_nextNode;
         }
     }
-    m_nextNode = first->m_pathNode;
+    m_nextNode = first->m_node;
     if (found)
         return m_nextNode;
     return 0;
@@ -1220,7 +1175,7 @@ bool CAIObject::ComputeAStarPath(CPathNode* start, const CPathNode* goal, float 
     CSearchNode* node;
     CSearchNode* found = 0;
     while (!list.IsEmpty()) {
-        CSearchNode* node = (CSearchNode*)list.m_head;
+        CSearchNode* node = (CSearchNode*)list.head;
         list.RemoveElement(node);
         delete node;
     }
@@ -1234,11 +1189,11 @@ bool CAIObject::ComputeAStarPath(CPathNode* start, const CPathNode* goal, float 
         float limit = 0.25f * maxCost;
         while (queue.m_count > 1) {
             CSearchNode* best = queue.PopFirst();
-            if (best->m_cost > maxCost && best->m_unknown0c > limit) {
+            if (best->m_total > maxCost && best->m_cost > limit) {
                 delete best;
                 break;
             }
-            best->m_closed = true;
+            best->m_open = true;
             list.AddElementAtEnd(best);
             found = AddChildrenToSearchNodeQueue(best, goal, queue, list);
             if (found)
@@ -1248,15 +1203,15 @@ bool CAIObject::ComputeAStarPath(CPathNode* start, const CPathNode* goal, float 
     }
     bool result = found != 0;
     if (found) {
-        if (!found->IsClosed())
-            found->m_closed = true;
+        if (!IsOpen(found))
+            found->m_open = true;
         list.AddElementAtEnd(found);
     } else {
         CSearchNode* nearestNode = 0;
         float distance;
         float nearest = 0.0f;
-        for (CSearchNode* node = (CSearchNode*)list.m_head; node; node = (CSearchNode*)node->m_next) {
-            distance = node->m_unknown10;
+        for (CSearchNode* node = (CSearchNode*)list.head; node; node = (CSearchNode*)node->next) {
+            distance = node->m_estimate;
             if (!nearestNode || distance < nearest) {
                 nearestNode = node;
                 nearest = distance;
@@ -1265,21 +1220,21 @@ bool CAIObject::ComputeAStarPath(CPathNode* start, const CPathNode* goal, float 
         found = nearestNode;
     }
     if (found) {
-        for (node = found; node; node = node->m_parent) {
-            node->m_pathNode->m_searchNode = 0;
-            node->m_closed = !node->m_closed;
+        for (node = found; node; node = node->m_next) {
+            node->m_node->m_searchNode = 0;
+            node->m_open = !node->m_open;
         }
-        CSearchNode* cur = (CSearchNode*)list.m_head;
+        CSearchNode* cur = (CSearchNode*)list.head;
         while (cur) {
-            node = (CSearchNode*)cur->m_next;
+            node = (CSearchNode*)cur->next;
             list.RemoveElement(cur);
-            if (cur->m_closed) {
-                cur->m_closed = !cur->m_closed;
+            if (cur->m_open) {
+                cur->m_open = !cur->m_open;
                 delete cur;
             }
             cur = node;
         }
-        for (node = found; node; node = node->m_parent)
+        for (node = found; node; node = node->m_next)
             list.AddElementAtBeginning(node);
     }
     return result;
@@ -1403,11 +1358,11 @@ bool CAIObject::StartCoverPointWalk(bool commit) {
     m_closing = false;
     m_retried = false;
     m_moveMode = 0;
-    CSearchNode* node = (CSearchNode*)m_searchNodes.m_head;
+    CSearchNode* node = (CSearchNode*)m_searchNodes.head;
     while (node) {
         m_searchNodes.RemoveElement(node);
         delete node;
-        node = (CSearchNode*)m_searchNodes.m_head;
+        node = (CSearchNode*)m_searchNodes.head;
     }
     m_coverPoint->GetModifiedPosition(m_arbitraryPoint, m_coverType);
     float pz = m_arbitraryPoint.z;
@@ -1523,7 +1478,7 @@ void CAIObject::WalkToCoverPoint() {
             m_state |= 2;
         } else if (dx * front.x + dy * front.y + dz * front.z > 0.01f) {
             if (facing.x * dx + facing.y * dy + facing.z * dz > 0.7071f) {
-                if (PathCost(((CSearchNode*)m_searchNodes.m_head)) < 1.25f * distance) {
+                if (PathCost(((CSearchNode*)m_searchNodes.head)) < 1.25f * distance) {
                     CAIFilterRealVector3 to = m_coverPosition;
                     CAIFilterRealVector3 from = m_position;
                     to.z += 0.5f;
@@ -1638,11 +1593,11 @@ void CAIObject::StartWalkToArbitraryPoint(CAIFilterRealPosition& point) {
     m_closing = false;
     m_retried = false;
     m_moveMode = 0;
-    CSearchNode* node = (CSearchNode*)m_searchNodes.m_head;
+    CSearchNode* node = (CSearchNode*)m_searchNodes.head;
     while (node) {
         m_searchNodes.RemoveElement(node);
         delete node;
-        node = (CSearchNode*)m_searchNodes.m_head;
+        node = (CSearchNode*)m_searchNodes.head;
     }
     m_moveMode = 8;
     float pz = point.z;

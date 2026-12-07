@@ -19,31 +19,7 @@
 // helper are inferred, the member classes are views of the size their
 // offsets allow, and the result types of IsCrouching and IsPlayer are not
 // known. The constants are entries of the file's .sdata2 pool.
-class CLinkedListElement {
-public:
-    unsigned char unknown00[4];
-};
-
-class CLinkedList {
-public:
-    void RemoveElement(CLinkedListElement*);
-
-    CLinkedListElement* m_head;
-};
-
-class CSearchNode : public CLinkedListElement {
-public:
-    ~CSearchNode();
-};
-
-class CSearchNodeList : public CLinkedList {
-public:
-    CSearchNodeList();
-    ~CSearchNodeList();
-
-    unsigned char unknown04[52];
-};
-
+#include "game/CSearchNode.h"
 #include "game/CAIStatus.h"
 
 class CAISplinePathTraversal {
@@ -128,6 +104,7 @@ public:
     CAIObjectParameters m_parameters;
     CAISplinePathTraversal m_spline;
     CSearchNodeList m_searchNodes;
+    unsigned char unknown264[44];
     int m_unknown290;
     unsigned char unknown294[48];
     float m_unknown2c4;
@@ -184,10 +161,10 @@ CAIObject::~CAIObject() {
             AdjustTargetedCount(old, -1);
     }
     RemoveFromGlobalList();
-    CSearchNode* node = (CSearchNode*)m_searchNodes.m_head;
+    CSearchNode* node = (CSearchNode*)m_searchNodes.head;
     while (node) {
         m_searchNodes.RemoveElement(node);
         delete node;
-        node = (CSearchNode*)m_searchNodes.m_head;
+        node = (CSearchNode*)m_searchNodes.head;
     }
 }

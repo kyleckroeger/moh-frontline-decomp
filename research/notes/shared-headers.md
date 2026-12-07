@@ -3120,3 +3120,15 @@ has the real size).
   and left the hole. `stripped_objects` emulates the drop by moving the object to the section end and closing up,
   which puts the doubles at +4 (misaligned) instead of +8. data_strip.offset_map would have to keep each kept
   object's alignment; that's a tools/ change (outside the header agents' paths).
+
+### CLinkedList.h, CSearchNode.h (hB10, 2026-12-07)
+New include/game/CLinkedList.h (CLinkedListElement: next; CLinkedList: head, tail, count, 12 bytes; LinkedList.cpp's
+names) and include/game/CSearchNode.h (CSearchNode: m_next (the parent while searching, the pool's free link),
+m_node, m_cost, m_estimate, m_total, m_open, SearchNode.cpp's names; CSearchNodeList, an empty CLinkedList;
+CSearchNodeQueue: m_count and the heap m_nodes). LinkedList, SearchNode, SearchNodeList, AIFilter_astar,
+AIObject_ctor/_globallist/_spline/_visionseek moved. CAIObject's views: m_searchNodes is a 12-byte CSearchNodeList
+(their 8-byte pad after it folded in; the ctor's view gets the padding it had inside its 56-byte list view).
+AIObject_visionseek's names were shuffled (its m_cost is m_total, m_unknown0c m_cost, m_closed m_open); its inlined
+IsClosed getter is a file-local `IsOpen(node)` (the member form isn't in the header; same bytes, labels relabelled).
+SearchNodeList keeps a node's heap position in the node's list link word: a file-local `HeapIndex(node)` reads it as
+an int (`*(int*)&node->next`).

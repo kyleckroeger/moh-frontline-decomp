@@ -19,23 +19,7 @@ bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 class CLinkedListElement;
 
-class CLinkedList {
-public:
-    void RemoveElement(CLinkedListElement*);
-
-    CLinkedListElement* m_head;
-};
-
-class CLinkedListElement {
-public:
-    unsigned char unknown00[4];
-};
-
-class CSearchNode : public CLinkedListElement {
-public:
-    ~CSearchNode();
-};
-
+#include "game/CSearchNode.h"
 class CAIObject {
 public:
     void ResetGlobalList();
@@ -68,8 +52,7 @@ public:
     bool m_unknown224;
     bool m_unknown225;
     unsigned char unknown226[50];
-    CLinkedList m_searchNodes;
-    unsigned char unknown25c[8];
+    CSearchNodeList m_searchNodes;
     int m_unknown264;
     int m_unknown268;
     int m_unknown26c;
@@ -149,11 +132,11 @@ void CAIObject::RemovePointersTo(CAIObject* object) {
         m_unknown224 = false;
         m_unknown225 = false;
         m_unknown218 = 0;
-        CSearchNode* node = (CSearchNode*)m_searchNodes.m_head;
+        CSearchNode* node = (CSearchNode*)m_searchNodes.head;
         while (node) {
             m_searchNodes.RemoveElement(node);
             delete node;
-            node = (CSearchNode*)m_searchNodes.m_head;
+            node = (CSearchNode*)m_searchNodes.head;
         }
         m_pathTarget = 0;
     }

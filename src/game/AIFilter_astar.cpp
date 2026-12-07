@@ -41,11 +41,7 @@ public:
     unsigned char unknown00[8];
 };
 
-class CSearchNode {
-public:
-    static void Reset();
-};
-
+#include "game/CSearchNode.h"
 class CAIObject {
 public:
     static void ResetGlobalList();

@@ -1,26 +1,5 @@
 // A singly linked list with head, tail and count.
-class CLinkedListElement {
-public:
-    CLinkedListElement* next;
-
-    ~CLinkedListElement();
-    CLinkedListElement();
-};
-
-class CLinkedList {
-public:
-    CLinkedListElement* head;
-    CLinkedListElement* tail;
-    int count;
-
-    bool IsEmpty();
-    void RemoveElement(CLinkedListElement*);
-    void AddElementAtEnd(CLinkedListElement*);
-    void AddElementAtBeginning(CLinkedListElement*);
-    ~CLinkedList();
-    CLinkedList();
-};
-
+#include "game/CLinkedList.h"
 bool CLinkedList::IsEmpty() {
     return head == 0;
 }

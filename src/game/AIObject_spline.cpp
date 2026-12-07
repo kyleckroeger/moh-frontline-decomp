@@ -21,23 +21,7 @@ class CAIFilterRealVector3;
 
 class CLinkedListElement;
 
-class CLinkedList {
-public:
-    void RemoveElement(CLinkedListElement*);
-
-    CLinkedListElement* m_head;
-};
-
-class CLinkedListElement {
-public:
-    unsigned char unknown00[4];
-};
-
-class CSearchNode : public CLinkedListElement {
-public:
-    ~CSearchNode();
-};
-
+#include "game/CSearchNode.h"
 class CAISplinePath;
 
 class CAISplinePathTraversal {
@@ -71,8 +55,7 @@ public:
     bool m_unknown225;
     unsigned char unknown226[10];
     CAISplinePathTraversal m_traversal;
-    CLinkedList m_searchNodes;
-    unsigned char unknown25c[8];
+    CSearchNodeList m_searchNodes;
     int m_unknown264;
     int m_unknown268;
     int m_unknown26c;
@@ -100,11 +83,11 @@ void CAIObject::StartSplinePathWalkForward(CAISplinePath* path) {
     m_unknown224 = false;
     m_unknown225 = false;
     m_unknown218 = 0;
-    CSearchNode* node = (CSearchNode*)m_searchNodes.m_head;
+    CSearchNode* node = (CSearchNode*)m_searchNodes.head;
     while (node) {
         m_searchNodes.RemoveElement(node);
         delete node;
-        node = (CSearchNode*)m_searchNodes.m_head;
+        node = (CSearchNode*)m_searchNodes.head;
     }
     m_traversal.PrepareForTraversalForward(path, true, m_filterObject);
     m_unknown218 = 1;
