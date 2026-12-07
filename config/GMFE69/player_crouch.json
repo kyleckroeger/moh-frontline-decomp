@@ -139,8 +139,7 @@
     "g_inputMgr": "0x801ec80c",
     "s_ClassInit__7CMatrix": "0x8034eab0",
     "AsPlayerObject__10ISceneNodeFv": "0x8001afe0",
-    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8",
-    "GetScriptData__10BSGO_BasicFv": "0x800206bc"
+    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -304,7 +303,6 @@
   ],
   "weak_duplicates": [
     "AsPlayerObject__10ISceneNodeFv",
-    "GetSceneNode__10BSGO_BasicFv",
-    "GetScriptData__10BSGO_BasicFv"
+    "GetSceneNode__10BSGO_BasicFv"
   ]
 }

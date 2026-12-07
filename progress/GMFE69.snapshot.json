@@ -573,7 +573,7 @@
     "src/game/bsbifunc_events.cpp": "8192f6a874268c4d5f6a4189707ad2a2ff0c6ef03e423b9fcc0b8166188429de",
     "src/game/bsbifunc_explosion.cpp": "4df8cc85a75f9c6c8680993eec12d8a2a127fb659374b3d184e17fae53cabb86",
     "src/game/bsbifunc_floatingbone.cpp": "460f7afb5bf2ddff809146a81a5692337eadf8b8b2154c69fbcc7c98d3dd4de1",
-    "src/game/bsbifunc_fog.cpp": "2f61569e70e65742924a7633f35be34b4048bdd4a4392d3ae59cd5f0db727029",
+    "src/game/bsbifunc_fog.cpp": "f29f3aa7021db698133c99b173cea011e4a996bc12d0575943f97c8cee85e301",
     "src/game/bsbifunc_fragcount.cpp": "454fa54b75a1b0486600c37e306f7d96357465695a2c55dbc24cb97024c000dc",
     "src/game/bsbifunc_getobjinfo.cpp": "b402cbd3f0d65663fdbcd76b9e0a2a766588d9529580c56aeaf8735528feeee1",
     "src/game/bsbifunc_getpropbyid.cpp": "53ebe082a3708ca6f11a63775cb691acf9293a053841868a62a50f2ba488a950",
@@ -1282,7 +1282,7 @@
     "include/game/BIFFile.h": "2d2e5c9cd2e8d6aa48235116c20998ab04563e63604f765bd3a9ff18f2461745",
     "include/game/BPDFile.h": "3e9147bfd8cb9cec15fb611b4a859b41c6dafdb15507f7ae634364053eb32d7d",
     "include/game/BPDRecords.h": "44955b288d8248df3dc58e54e24ed7e3b3d5ae1e8a34a58923f326b7ca95030a",
-    "include/game/BSGO_Basic.h": "b2426c999c8456d39bd635587b1139c8def229a78b4b013d6d583ac270142c99",
+    "include/game/BSGO_Basic.h": "2628810ccb94ff03bb0485db26a3a4a82bb4adda16961de7350bbc49994df63c",
     "include/game/BSGO_Dummy.h": "d91a5f936342bf63655b68cafee9311a903cd7abc27b6d2f76f4ba33ddf7b5fe",
     "include/game/BSGO_Player.h": "574c2c8dfc67262a7c89c137165e3fc91ec3ebfc60cb7dd07b6556ca1215084a",
     "include/game/CAIDoodad.h": "c1a7ee60691103bff6019de5b141ba067b101d4099176b4b86b74459f75dac85",
@@ -1813,10 +1813,10 @@
     "config/GMFE69/bsbifunc_aemsvalues.json": "cfb2c81b75868952f4f6d26c0c9f9be92bd5f89688d84e132632f06900955cd9",
     "config/GMFE69/bsbifunc_ai.json": "fdc507105b4cc4ea16812438d7f2ea4568a56ac5ceb55b5a18cce06959268f45",
     "config/GMFE69/bsbifunc_aim.json": "2ea6b355c310f64a0636d454ad7ba0fb209c02ab6521e747f9766682bd7cfb2e",
-    "config/GMFE69/bsbifunc_aistatus.json": "181c860229a7a58cdd93c07218fa5502d1979e0b8140353d1c47514c33b5996c",
+    "config/GMFE69/bsbifunc_aistatus.json": "abb42a710cdcc7bbed8ae504658f22b448840c59082d28462e09b4d5f414b09c",
     "config/GMFE69/bsbifunc_ambselect.json": "af6ad3a6485e86499fa2eadc13b13ec633c709d5bb0ceb8e97d98905acc0feb6",
     "config/GMFE69/bsbifunc_ammo.json": "afd4a779eef220c42db5fd52e37ed4ddb5e067675eeaaec3cbfe0c6dce22cb20",
-    "config/GMFE69/bsbifunc_anim.json": "f2cafd1e592491979228a671ad5da7325204876465c9d7d75c9db2e94b961539",
+    "config/GMFE69/bsbifunc_anim.json": "420e4984ad86eaee839cd338e5e387867d8bad32f7f0bf0ce18458bd69069400",
     "config/GMFE69/bsbifunc_animevent.json": "d245c8891653286da85e7d2ca7ae385d4ddfe17d18a4f3a0dc5262b37465ac8f",
     "config/GMFE69/bsbifunc_appendprompt.json": "7ee7db63bf8c53644486247dba4de7ab65aecf865440f80011b35b41b2561680",
     "config/GMFE69/bsbifunc_astar.json": "10cc02b2555a4a8a3506de1d3d5dd9bbdc94dede832b032a2c0e146883c7bdbb",
@@ -1832,7 +1832,7 @@
     "config/GMFE69/bsbifunc_coverleave.json": "83047f39f67536808b24ba79874ed0dc23c95a57b5f99210b4b487892b68d4ab",
     "config/GMFE69/bsbifunc_coverpoint.json": "2f59815c45137466797f7f8ac163ddddc452ae2d74e887385cd743210b0f5031",
     "config/GMFE69/bsbifunc_coverstart.json": "dd5f59fc5afb9eca81a4de64222ea7a8244c3a24a04c40998330b041fbb2f264",
-    "config/GMFE69/bsbifunc_death.json": "476f5323b0ad74a9e35542db680d3876b37b27b340d58cf2f36a2c891326b266",
+    "config/GMFE69/bsbifunc_death.json": "4b4c10c77130d0b293cbd98014c2af59cece493588d1d407ffad7cffcb356fbb",
     "config/GMFE69/bsbifunc_debug.json": "7e207df2a3c16ce1f5442e2843954bd07dcd3e91ffdf334ecc2023012955967d",
     "config/GMFE69/bsbifunc_distance.json": "2fba2ecb88f5244fd3f2bcc0a7e8a5f7d6f96d793c3b20bc827f8b6c381cc8b3",
     "config/GMFE69/bsbifunc_dump.json": "1e851b0706071aab0c3d905bdefdac970bfc358acb0cf2d6542508565e919970",
@@ -1842,34 +1842,34 @@
     "config/GMFE69/bsbifunc_floatingbone.json": "eff1c70fe34021c37f5fa82ca79151c94f55ece463dbad7aa8c8bcf213163e4f",
     "config/GMFE69/bsbifunc_fog.json": "33af6e9ddf748ea1ecca380556c275dae60774dc994f2d3c2e632348a5196f32",
     "config/GMFE69/bsbifunc_fragcount.json": "9d47bb7d3de5befc5eb54d3d048c15b66af512c9ab47380326196a055b738e0e",
-    "config/GMFE69/bsbifunc_getobjinfo.json": "96e88f03a2f9418ed0dd98123abf7b1c2e02006d47562b79475034d586a34a10",
+    "config/GMFE69/bsbifunc_getobjinfo.json": "963997eca29a230d9943db1774727ab2f81fdd70ac076a7cda7b5931d87355c3",
     "config/GMFE69/bsbifunc_getpropbyid.json": "c2a1ef965351a001855b75c9873f403ed880af758e607349f0614042f03da565",
     "config/GMFE69/bsbifunc_givegrenade.json": "01dc44d6379203a535eb23939063a712333feac32c6aa84d7802966f5e47d4d6",
     "config/GMFE69/bsbifunc_grenade.json": "c76053405eca4725bb89ea3eeb132702966b48769c317b477f24fb36bdb2bff4",
     "config/GMFE69/bsbifunc_ground.json": "50d03648e2a1fed6f7f27359780faa7daeb0da1a3680a2031e172885b14c32ee",
     "config/GMFE69/bsbifunc_hier.json": "a6e30cc99b2c066882f6031b6e456e9a30451cd7c46ce97dc4a64582760d8b09",
     "config/GMFE69/bsbifunc_hierfire.json": "440f7cf22e15cacbed025c652f23657cc3275a290097ab77f2a3322afc52b4c6",
-    "config/GMFE69/bsbifunc_hiermap.json": "da77db95da8fd52b09843d58f47611b5fc08add97903a90e1eb4e1e632ef1f05",
+    "config/GMFE69/bsbifunc_hiermap.json": "f535779b7694fdc8d252440caba42d54f5da4591d30a1b970776834ed37c030e",
     "config/GMFE69/bsbifunc_hinttext.json": "4bdf2b007d1551e71ca03d7204b25c2aa36d1653a4fffb507a3de4fc301cdc01",
     "config/GMFE69/bsbifunc_holdtime.json": "57bb2a96a3696a39d57449bb7e2d328d1b289b7818c0c408cc3a21994eaf180c",
     "config/GMFE69/bsbifunc_jaw.json": "0f0438bff6a7865a994acfd347ce45fde386db5ec9d4723734121ce9b0ea96df",
     "config/GMFE69/bsbifunc_level.json": "7e613f4a5888917121ca12037d1e789992e6d9cad275b22155822eff597c9855",
-    "config/GMFE69/bsbifunc_makenoise.json": "b3c04733482bedc555d8634a5a81e48f0b1435a20af5bce71fa1f6634f90f81c",
-    "config/GMFE69/bsbifunc_makenoise_bi.json": "2befb18f2d3fe083a0ad41f47aba101a3e211cd027ac219f72a1a82e2b3d2027",
+    "config/GMFE69/bsbifunc_makenoise.json": "9468a37d79a985297111e021e06602bbbe4fb825450cf3117722ab8ba49f974c",
+    "config/GMFE69/bsbifunc_makenoise_bi.json": "6fdcecc812ef14b84d4dd8a0959947946d98f132cf8df26b6af51dc803a93b22",
     "config/GMFE69/bsbifunc_melee.json": "d2853dcf8e0de36556696a85ab9d4cbd39763ae261a32faab910861d30d4c44e",
     "config/GMFE69/bsbifunc_mgflag.json": "bf6335016bd0126190a37e448e2cdf405d83a10affb75e6ace32366e0e859bee",
     "config/GMFE69/bsbifunc_misc.json": "f234e03758a1ebeb25a31d1fc918c16b7f73959ee0b3fbc679abc83b55038338",
     "config/GMFE69/bsbifunc_mmg.json": "b04d0669e46014972ce709171cd271100d89afa9aab4b562fa86cda46ccb109c",
     "config/GMFE69/bsbifunc_mood.json": "a578d5c1b57209fa55219098b7bd3af7f0191c06192e18569a497b4bc9627c15",
     "config/GMFE69/bsbifunc_mountedmg.json": "585af424c09b30cc71bb9f553aa4983dc2d8ba66496d476b157c214ea207a682",
-    "config/GMFE69/bsbifunc_movewalk.json": "40d873ca86dd58dfaf3e984b7e023dbd3fe763a93f015bd8d805b3c623969527",
+    "config/GMFE69/bsbifunc_movewalk.json": "242e99127d1f68691cd01c4b709044646dd52cfdae2d8a50696a9b40d5b6b33b",
     "config/GMFE69/bsbifunc_mphealth.json": "d0aaa7784f05c2dcabd36ebcacb3df4bb718b69e90446cc1f6b7fc0d81eb223f",
     "config/GMFE69/bsbifunc_mpplayer.json": "edda91e24de46545594cf1730f6bfb4a5f1d2b490f39f0f8f719f632f98a6904",
     "config/GMFE69/bsbifunc_mpprompt.json": "a29dee6e32d141226b5157bfefe272d3199c2744c32c55a2101d041852103541",
     "config/GMFE69/bsbifunc_mpweapons.json": "dce1c8ff8b609f7327fcc6025d4f5ddce4e50a15481256de9f84500702612147",
     "config/GMFE69/bsbifunc_objective.json": "4abeeb58c700d33f378c9377ebbc23a362742584e2827e9c6d219f19dc553ab7",
     "config/GMFE69/bsbifunc_objectives.json": "726c7d61ed1aedee72d9391a4a6e209fe962fc99150546d26deafe1b0f54e22d",
-    "config/GMFE69/bsbifunc_obstacle.json": "d12b4d8960b896421a6bd0881a1091914e4f2e95af3508dec862a3d3e4e501a7",
+    "config/GMFE69/bsbifunc_obstacle.json": "160aa09a1e3e5a12b8aa4136e5957d00e2736f6bc07f10d01e376452c498f3d1",
     "config/GMFE69/bsbifunc_orient.json": "d65ee38f239c50d45ce41f5667b1888168b25fd72dcb841cbc0429aa7c07f958",
     "config/GMFE69/bsbifunc_particle.json": "a1236c4cc6c9d743cc76d27ac581c865fa645bb2c7e60574008e32d10ca9b15e",
     "config/GMFE69/bsbifunc_pathfinder.json": "f1d3f7ec33e844ad0d742c8547b5149b564c7b3eadcca03ae836a17b7a88f430",
@@ -1879,13 +1879,13 @@
     "config/GMFE69/bsbifunc_promptbuffer.json": "fbb684d2f2dba8ce02f9fa47f8b4812b7e334cf460497696e20f5e8493ae6d10",
     "config/GMFE69/bsbifunc_promptinteger.json": "f2facee0b6350d20f0c91f7625229343edc02f11a93246922094e055a0548068",
     "config/GMFE69/bsbifunc_prompttext.json": "3b6f90cde43de0371419015003b16199017dc42ee96786a86bcdf937cca6e95d",
-    "config/GMFE69/bsbifunc_random.json": "7faf8a019a0934773994e1fbf92a44dbbff8895551f3b1816dd8affd7ac6aad5",
+    "config/GMFE69/bsbifunc_random.json": "cba7f8a2af62fae47eae5fc3919c3195fb7e9eaaf3cfffa101b22c3273cee03e",
     "config/GMFE69/bsbifunc_reload.json": "7fd74674a6fc8239e8a6f2414091e0059acd51d06cf161436e97a8dbec2659ff",
     "config/GMFE69/bsbifunc_respawn.json": "5e2fbc1de5d9cb42826fdf29fdea07def5559bc340ca9d0b3acd978f96cd134b",
     "config/GMFE69/bsbifunc_rotate.json": "fbf815921e6320da590d2f4e00ed4be31c48c274d2317220a604cbad653d943a",
     "config/GMFE69/bsbifunc_schedules.json": "667eae7857c71f01a1620ac05d13ee4aa8af6c0d79ae6325af38aafb95a34266",
     "config/GMFE69/bsbifunc_sedevent.json": "4f0c0382e7313142db83545b5e592bf5e597a79278311f96cd9b54be12918f9b",
-    "config/GMFE69/bsbifunc_setobjinfo.json": "fac128ac1859752ce6aa209adba09b12328041638e1452ec97ae17281bd76050",
+    "config/GMFE69/bsbifunc_setobjinfo.json": "3be368b4557cde8e7e651b52ea499a19db64c6a0835dc76324a706b48fee5bec",
     "config/GMFE69/bsbifunc_shake.json": "9bf1577d07ffc519f1b041125f2c68a3d49bc261177ca22da51f22ecd0359430",
     "config/GMFE69/bsbifunc_soundbank.json": "63d8df2e53b1f51670d936cc7138fb2d6336fa71d854fcc8e200be0f1f2c63e3",
     "config/GMFE69/bsbifunc_soundinfo.json": "aac58aec00c99e36a1ef500bb7f871955dd2cf3a3bb8f3ca7868448f17f67c01",
@@ -2146,7 +2146,7 @@
     "config/GMFE69/objcreate_setscript_volume.json": "571b30b8077c9731ccee7bc9e0b29f726b868a3cca8b3db50655c4a37f1fd10a",
     "config/GMFE69/objcreate_swap.json": "7ed797795c6d295e17d182619f8723578ea457388ad77d1cb1a53f0152d759fb",
     "config/GMFE69/objcreate_thrown.json": "5ab24a3d5f417377615ba33bfa1c6d542f4e99c70d877ef0b6ee34efe1225743",
-    "config/GMFE69/objcreate_volumes.json": "6e62ba1d954ad2d6ac0fde760b4e81b3bd6513eef360e331f6ef0a585606960a",
+    "config/GMFE69/objcreate_volumes.json": "1cf2c62faaa64def29565e59a83bc4312928a03f4dfd9f36c50113500253efed",
     "config/GMFE69/odenotstub.json": "cde02d0bad08735240dc149deb947f684b59c706dfabe1fb3f4af2f61ebd0dd5",
     "config/GMFE69/orient.json": "72f98d12bf7b19da6ff9a44a8ce663105d3d9487243682393bb08cac62bb16bd",
     "config/GMFE69/pad.json": "076b7efcece6d1a3efc8eb45512acfb0d2b461306af9e3ee8cb7911de5f6af63",
@@ -2188,22 +2188,22 @@
     "config/GMFE69/player_begincrouch.json": "18c5c65607a2e615b02495bf93a817fded61142d9b09a7fa27f9c226c3a90b4b",
     "config/GMFE69/player_beginupdate.json": "0148e48a553e7646378a904beac98a944dda07cc8603303f45ca58a87103b7c6",
     "config/GMFE69/player_bounds.json": "670b43a88c0f3aef640be5a21dea567f210618b1659277302c02266e98c10cfb",
-    "config/GMFE69/player_bullet.json": "8ae5d620f4476d8758136360777155f9ff9c424a3a5dfcfb83fdbcf1bd443da6",
+    "config/GMFE69/player_bullet.json": "2f7506c86f8b130734ef21eba38021164191f08c9b868ae820d96a25dc92696c",
     "config/GMFE69/player_commit.json": "d6cc554c5e4327d2c1ca08eb13fbc78a6b1bfcb467b6d1663b23ee7faf718f9f",
     "config/GMFE69/player_constrain.json": "78636cf5ccfa2de994603c67c2696704b64093c4628d4eca77803d3068fc948a",
-    "config/GMFE69/player_crouch.json": "2eb1fb107fb00deb13e6e79889bca252acbacc86412d820bb1972de55b29e91f",
+    "config/GMFE69/player_crouch.json": "d583995a2d40acd4d04baa9b0b7e8d4ca2f4f72f9fe6ce7f778d27530ee736ae",
     "config/GMFE69/player_ctor.json": "a664c382f8c1d9480209b6a743e541128331320ce611d11713e59087ff609ead",
     "config/GMFE69/player_death.json": "92b90aaa41f68ccd7969ee6397882c4b297c54377b71bbaf950b1ac75ab06523",
     "config/GMFE69/player_draw.json": "c9f30ac05a5fddd3f3886a8c45c9732cc2e6196ba8bc9dd314b0556de87bdf06",
     "config/GMFE69/player_dtor.json": "7b6e0aa950f509f487321693591b9990f071c35e50bb55e02b62d6a6f96697f6",
     "config/GMFE69/player_fastvec.json": "153f1254b111c01809192da6859030d347549296ae4eeccb87c58108764a04fa",
     "config/GMFE69/player_fov.json": "9bc221128255f6256db8f6709ae39b849ca2d2b3b5a3de5601299ed560c949d1",
-    "config/GMFE69/player_health.json": "d3475f9888cde7f8007f8fa1cc9005ce5b45cdd2afd66489bee47225cab512d1",
+    "config/GMFE69/player_health.json": "826264fa9b4039f5d4cdff83d314eba163cbf9bf7643cb300fc86dd7f4f27fcb",
     "config/GMFE69/player_init.json": "2f305279e7446438a4b31f0604525aa433ba282bbe8fa58a6f4f197b67dadc3a",
     "config/GMFE69/player_lightvolume.json": "dfff1f67d2f5b89fa324e24878e508ecc5cb8fc942878fafc6b6881f7445a192",
     "config/GMFE69/player_mmg.json": "af3863b68bc3552dcaa43b3ccf955ea4a72269495b3d071f779df2518878eecd",
     "config/GMFE69/player_move.json": "e8269ea2f868ad40b161647fd06bbad7f2c270109b84a376ca7f2eac3397a34d",
-    "config/GMFE69/player_respawn.json": "113d8fb8126affe1cb9b70019a19f5440fb626dc70a63620b59953e9d147dc78",
+    "config/GMFE69/player_respawn.json": "e73c0ca8c85814c9b70e46244fcace3140819fb8be81880ffc8d8bc7735717c9",
     "config/GMFE69/player_rows.json": "5e767ceb45693c1688f27b96fb04f86f6dffb0ce5a55b3546c9dd547ca63a828",
     "config/GMFE69/player_setweaponenable.json": "71bafdb11ad79a18b51776d3074129e15a04f0fa4560b3b59c3f13935f78db99",
     "config/GMFE69/player_sqrtf.json": "3ea25709db5c39b42d7f13c7a3caa1fce1598a04dd02b77b76524ad8d9865bb9",
@@ -2213,7 +2213,7 @@
     "config/GMFE69/player_updateai.json": "8cd6f162cdfb2c34ccf3ceeeeca40785c1ba15044f7a0e87920e53e79eb95f4e",
     "config/GMFE69/player_vec_add.json": "edf9bb0b85c2da782b3b3380df4474d7c5b49cf886378abd7ab4a2a21689dd8c",
     "config/GMFE69/player_vec_sub.json": "5c8f293bc23feb35e7bf2d3ec15e78a1405fb9f0397e539eccf2ca419a86908c",
-    "config/GMFE69/player_weapon.json": "594384f7b21086ba55c7bdf026e4bb92d9a01c5686c0866503edae9f67ac85f3",
+    "config/GMFE69/player_weapon.json": "be96ac01ada95e317649adffeb37f53c66c87fdbb0cf306d260966ee0e2dfd1d",
     "config/GMFE69/player_weapon_donereload.json": "754265741edf5c17f059fb72450ae72833510bafb0e8338e0c30610ffaa486eb",
     "config/GMFE69/player_weapon_draw.json": "79a87c4fee6d509ac2d1a6149478f60a5b695e95fa0f5d04841ffd6cca10ffa0",
     "config/GMFE69/player_weapon_drawenabled.json": "0d8be015f06e5b42dbb90819818c66d7a2be26ba63676a3c236f0c472b740dc1",
@@ -22939,8 +22939,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "d8af45ed95dde9e792cd497317b5c1333c422f9bed3b9a0e366424ee490705f0",
-      "linked_sha256": "90ae82c9f401dedae5a028b8d2204991c8a6552d5d31c0620e0b5b9d5f75394d"
+      "object_sha256": "0ca76a2fefe00de4871f32350b739e8c3a95cb34522b13165cd41050a8b1a240",
+      "linked_sha256": "cccd4a7e7927d052f1ec35d9262b9b5200c160c2de286207860a8f624369cb13"
     },
     {
       "id": "objcreate_volumes",
@@ -22978,8 +22978,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "35c7569a7995276345e27c8963304ea344de72c4be3531e2bd7379193a9ede10",
-      "linked_sha256": "96ec6c5766781e28d8ccb40cedc89277fe4353965733d9262d4804e8dc041cce"
+      "object_sha256": "e758c72c21fb0ffaf67f8806b10e4a11c3148c679f8bcd439564559b4fdf092e",
+      "linked_sha256": "afa696b668a93fed0d1d1fa8100768e810f7ce2a288a5bc7ab4a086ece849405"
     },
     {
       "id": "particlesystem_emit",
@@ -23758,8 +23758,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "25ba38936b182c2fff47d0f0481e608ef498f2f536911af54878d7c72847eb70",
-      "linked_sha256": "6d98fd4aa8c1e6767f4581a23aa0bceca2bfac9b8a39a637c2492cf5df501019"
+      "object_sha256": "59c8cd35428cea7c69100129bb8607235806ac4d46d03b4d5f18b0044a3715f6",
+      "linked_sha256": "735805b278071cb4cdab110381fa94df41a8a95bfa89e31f83992d4548e62399"
     },
     {
       "id": "bsbifunc_melee",
@@ -24109,8 +24109,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "6619bfb987024e8ec51c6ee7cc428721baa0c3d98d9c4050450c8a6663f92aa7",
-      "linked_sha256": "f90702d6eb8f7227009fbd2ec366547e1dac47e031a9e1a6eacd5941e85cdba1"
+      "object_sha256": "ac90ddb6347a47c08fb6c3d2e9190add7df805e9e7e06b56a8dd3278698abf53",
+      "linked_sha256": "db57a86344308fe92f21b2774f63fe0ebffd4f58d5959f579a4fda166ae42419"
     },
     {
       "id": "bsbifunc_mpweapons",
@@ -24499,8 +24499,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "8026c0d60f01b9a5ab25be899d54de9045ef36dd42da4956cc4cd53f3e34cc93",
-      "linked_sha256": "bc2781262b82c9466c8dd07d332c56acf50f46fedd58c4a740138388c1b0cc4c"
+      "object_sha256": "a6e79105ab9e919df06e897aa2b78bb77facd428a21519dcca5d6d0f14bf6116",
+      "linked_sha256": "f5f9f8cc654d14cfce6c64ed38f6925999bc098d4b6ed6f7076c1385ae7d8745"
     },
     {
       "id": "bsbifunc_hier",
@@ -25474,8 +25474,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "4d31d6436d33f10dc702be226a696004722898a6823799e16d5f44586747077b",
-      "linked_sha256": "8a841437097d19a484f8e0377ab572a41afb1a08489183617b89bd42fbc879c4"
+      "object_sha256": "bb0f58f3ffdd4db2469c517d50e5379599cb315185d7af667f220d7e1a0e419e",
+      "linked_sha256": "694f5804d9a9c32ad72a8850e437ed19fa8e5da6a3ac489e12bb749328a8ce8b"
     },
     {
       "id": "bsbifunc_aistatus",
@@ -25513,8 +25513,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "da9fd36da8acdea28626f0cc6612ba3251dc4157d441797d2450d72e1024266a",
-      "linked_sha256": "051db640af556dbdd137f1b26b07a64b4c4091558f42e0fc0854097f4672e393"
+      "object_sha256": "351aaf29c59a23cd2b23992cd3b79f299b5db2ea98ed60de7ac3afd3e24e7fbe",
+      "linked_sha256": "1151930ff0d1dd7843da7f83bdc7594f23a015ce41bfceb18ecaa8be80035e6e"
     },
     {
       "id": "bsbifunc_debug",
@@ -25630,8 +25630,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "8d1fcaf140db275447d130a47304d62cbe252618b5a267cf6162898f4b6cbd77",
-      "linked_sha256": "3ba1b57bc7c66368a246b2f3afa0bfd32de0d9a9b62258d6e43293205a20af1e"
+      "object_sha256": "06b877f15b8c82e44dc133553bc436dfc2e43610c3b777571ed4dd67125c6861",
+      "linked_sha256": "e6c95ecd2ad802e25b87938ddb51e63c8e424fb1279640598647d34018fc3c62"
     },
     {
       "id": "bsbifunc_pathfinder",
@@ -25825,8 +25825,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "00e944f602dd5e577de4d88c6311e9672a7b11e3793316a1c23fd49a6a3ed20a",
-      "linked_sha256": "1bb6ef40331a638345e667e975f6f78151878d3a75b330ccbec4498476fff1c5"
+      "object_sha256": "a51a93b855131d0b61ee138364a0e0c73f17e024e5287a0046e4e27990ecf95d",
+      "linked_sha256": "6a39b9333d608f97c4aaf20e44c3127c8a448724dda0ebe669bb8683fbc4d3f9"
     },
     {
       "id": "bsbifunc_animevent",
@@ -29969,8 +29969,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "c0e7729dcf8cc3b334cb9f0cdb3e8aaed8ae600fab7a9637de186159d82c91f8",
-      "linked_sha256": "90c47bc701c73c3449246cbccd9ad516a754b58b3207ba694d1a173f67efeed3"
+      "object_sha256": "25a613de2da381418fdcd5b91c8269d052cd27b15e51e03282c69571e21b4a65",
+      "linked_sha256": "4a1d5b65f54cb15ff60075d1019ddcc830bcfd9fc1a91e626e7d8116ddd20382"
     },
     {
       "id": "AIObject_spline",
@@ -34846,8 +34846,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "515e923519fca06db5cbb224e1a756732eaa43826a05c9f3417feaaef7c9cb7d",
-      "linked_sha256": "5f4344781c48f92ba77366fd6f114726fa730832587674160bdd36ee2f1d6418"
+      "object_sha256": "20ca1f309cd4ebf1f4a62abb30d169d6c8f3b02b7a6d4c3b84d7d6e8d5ebf178",
+      "linked_sha256": "c0ed128c2542c3fdebbbf63ee079e2f2cca2d7ad27017879ae64ba42f7d9261e"
     },
     {
       "id": "matrix_scale",
@@ -37834,8 +37834,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "9451e906ebcc01377d8f142f962fcb2dd56c9b56063863222eb2949507a12542",
-      "linked_sha256": "c542f436b44ad6a22e26626aa3dfa45301e6d27b913edb8aeb4ef84f1b339a31"
+      "object_sha256": "c90ee09bcbad0de2c981b51651cbe055d7cca4f8bebf85eac688bc91cbd86443",
+      "linked_sha256": "7e1850c30c7c5c913143f80ce129e724431630bdb70d4067147d5d8cd35fb729"
     },
     {
       "id": "stricmp",
@@ -38501,8 +38501,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "ec19633fc99bd726ffd674f04f9d3c0601826c6e213639c34cc46b7cd5bef4dd",
-      "linked_sha256": "ec5caac9e2708828901a9254ac9d95da6bf8702a8ee800ace074024f750cd32d"
+      "object_sha256": "114631f874aa037df33f187f82794458dfde63cad215e5b5e4e57bc45d719b4f",
+      "linked_sha256": "a777c3e5fabf4e2675e86f69d2b13ed1bdf1cbbeef928e8cce606bf7380e72e9"
     },
     {
       "id": "player_health",
@@ -38540,8 +38540,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "0e3e9b5d2ec80a1affde3f153373e884f556d424f7a5302bafd2b71f298c32eb",
-      "linked_sha256": "0506e817d5842dd908f70ac76947e1f1ec123f9fcba567d956dde718aeeca076"
+      "object_sha256": "a783acc2406f2582d1275cd5d5e5ffa0b69f32d14e7f4207c521645ea1dc9215",
+      "linked_sha256": "0b13357264bb6560ba1ef51d951a220839e4faac133962c366ee3d8c680612a5"
     },
     {
       "id": "player_bullet",
@@ -38579,8 +38579,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "5c227d6bec41d14385639d191b4ab0e4f0f432eaa2df45a1a1f4d01e2fa63e01",
-      "linked_sha256": "ba92ab35fdefc9baa3a8b46e6e0da3fe1a6c85f015a1309e7716690ff8add69f"
+      "object_sha256": "7022f639a93eccd75ab191b5f94f719f656c6a1b6677930123cb3e87e479d0b6",
+      "linked_sha256": "464f5ce7a5e6083c82a34f5d4a8fbc6c7dbab5ef7e51fe3d492fe84ebcdc0f82"
     },
     {
       "id": "player_respawn",
@@ -38618,8 +38618,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "b01cb7d4d1197e8fc4c5c13c3e2fa8a9ac862b65a3a22b89eb7c3552e8ba3bba",
-      "linked_sha256": "c104246b400f74bd74cb3bdce89bc03209fd9b35277e84077338b4af5422933c"
+      "object_sha256": "f4067759d0e9338f115f12ce63caad32cf6b328236d4da0f3266effd67e0863f",
+      "linked_sha256": "2ba4daf7195641dda404788e2661f8c035812ea22d1b3024f3a1fa69772bc48a"
     },
     {
       "id": "scene_fast",
@@ -40112,8 +40112,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "d7a7b09c4a03d73051f81d88cf3752726c795fe3472b8e5512e5ae4867f6ce4f",
-      "linked_sha256": "a59240d57e9c92c3a696fc091f1848abe8da4e5fdee789b59ea1761a502c3351"
+      "object_sha256": "e7aff0ec08ddeab5c3814eefdf49a121c503cb624fa76a6548dfb30117164022",
+      "linked_sha256": "da2fc62f1d31a1fd4d7bb7573cf373e59cfc7410178b10a3d97b31316c2eaff0"
     },
     {
       "id": "path_serviceproject",
@@ -42662,8 +42662,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "b277c9b4f0a3721d7c4c1462641e8f1bd087df49cd507ff988575eecc2e0eb3d",
-      "linked_sha256": "16e13292c51d87b09bdf01d0cd33ddbf22c46d0de4472df6f2756be747cc269c"
+      "object_sha256": "d20877d2069ab92b2205a974fb910d1e9b9adf20bc39b74553b4630c9d1e1fc0",
+      "linked_sha256": "bd38a384a905ee86000dea259b3f75a92efa1fcef5249ceba0a00e1eb44c5a41"
     },
     {
       "id": "AISplinePath_generate",

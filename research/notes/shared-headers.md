@@ -2265,3 +2265,7 @@ Left (details in scratch/port1/hB7/notes.md):
   pairs exception records through the function each extabindex entry covers (extab_mapping) instead of in order
   among identical extab entries, which paired them wrongly when a function was added or dropped (hB7's sound case).
   Checked by replaying 207bfe7a's sound config change: fixweak reproduces it exactly.
+- hA9, decision (y): BSGO_Basic::GetScriptData is only declared in BSGO_Basic.h (`void*`, returns 0); bsbifunc_fog, the
+  fragment that places its one weak copy, defines it __declspec(weak) and drops its BSGO_Basic view. The 17 units
+  that listed the copy as a weak duplicate stop compiling it (entries dropped with hB7's fixweak.py); 124 users
+  verified. BSGO_Basic own views left: bsbifunc_grenade only (hB line).

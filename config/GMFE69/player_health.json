@@ -97,7 +97,6 @@
     "g_bInMultiplayerMode": "0x8034eca5",
     "sprintf": "0x8013dab4",
     "umTable": "0x801ef3ec",
-    "GetScriptData__10BSGO_BasicFv": "0x800206bc",
     "AsAnimObject__10ISceneNodeFv": "0x8001afc0",
     "AsBullet__10ISceneNodeFv": "0x8001b020",
     "AsWorldObject__10ISceneNodeFv": "0x8001afb0",
@@ -144,7 +143,6 @@
     "AsBullet__10ISceneNodeFv",
     "AsWorldObject__10ISceneNodeFv",
     "GetCollisionId__10ISceneNodeCFv",
-    "GetScriptData__10BSGO_BasicFv",
     "GetScriptObject__13CPlayerObjectCFv",
     "SetCollisionId__10ISceneNodeF7EClsnId"
   ]

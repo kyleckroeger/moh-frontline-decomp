@@ -11,7 +11,7 @@
 // built-ins around these are not reconstructed. The functions, classes and
 // globals are named by the mangled symbols; ISceneNode is declared with its
 // virtual functions in the order of __vt__10ISceneNode (GetScriptObject at +96)
-// and BSGO_Basic in the order of __vt__10BSGO_Basic; the schedule (BSSchedule's
+// and BSGO_Basic is the shared header's; the schedule (BSSchedule's
 // size is not known), colour (built by an inline constructor), resource and
 // fog-resource views and the built-in record view are inferred.
 #include "game/LevelFileContents.h"
@@ -29,13 +29,7 @@ class BSObject;
 
 
 
-class BSGO_Basic {
-    unsigned char unknown00[12];
-
-public:
-    virtual void Destroy();
-    virtual int GetScriptData();
-};
+#include "game/BSGO_Basic.h"
 
 struct BSScheduleRegistrationRecord_struct;
 
@@ -60,7 +54,7 @@ void SetFog(CColor&, float, float);
 extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
 
-__declspec(weak) int BSGO_Basic::GetScriptData() {
+__declspec(weak) void* BSGO_Basic::GetScriptData() {
     return 0;
 }
 

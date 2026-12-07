@@ -4,7 +4,8 @@
 // From the original: __vt__10BSGO_Basic (weak): Destroy, GetScriptData, GetSceneNode,
 // GetProximityData, GetEmbeddedHitReactionInfo, all weak copies (Destroy does nothing, the others
 // return 0). Destroy's one copy and the table follow objcreate_volumes' volume pools, so Destroy is
-// declared here and defined __declspec(weak) there (decision (y)); the others are inline. The table pointer is at +0xc, after 12 bytes of data, in every matched view.
+// declared here and defined __declspec(weak) there (decision (y)); GetScriptData likewise, placed by bsbifunc_fog; the
+// others are inline. The table pointer is at +0xc, after 12 bytes of data, in every matched view.
 //
 // Inferred, not in any mangled name: the result types (pointers; 23 matched views say int for
 // GetScriptData, 11 a pointer) and the data members, as the matched views name them: the script
@@ -42,7 +43,7 @@ public:
     BSGO_Basic* m_prev;
 
     virtual void Destroy(); // empty; its one weak copy (and so the table) is placed by objcreate_volumes (decision (y))
-    virtual void* GetScriptData() { return 0; }
+    virtual void* GetScriptData(); // returns 0; its one weak copy is placed by bsbifunc_fog (decision (y))
     virtual ISceneNode* GetSceneNode() { return 0; }
     virtual _ProximityData* GetProximityData() { return 0; }
     virtual void* GetEmbeddedHitReactionInfo() { return 0; }

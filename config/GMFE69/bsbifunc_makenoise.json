@@ -74,8 +74,7 @@
   "externals": {
     "GetPlayer__6CSceneCFi": "0x800d8274",
     "PropagateSoundToAllObjects__15CAIFilterGlobalFRC18CAIFilterSoundInfo": "0x8005d8b4",
-    "g_scene": "0x8019484c",
-    "GetScriptData__10BSGO_BasicFv": "0x800206bc"
+    "g_scene": "0x8019484c"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -107,8 +106,5 @@
       "size": 4,
       "address": "0x8034f700"
     }
-  ],
-  "weak_duplicates": [
-    "GetScriptData__10BSGO_BasicFv"
   ]
 }

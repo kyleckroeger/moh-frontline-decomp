@@ -91,7 +91,6 @@
     "CreateWeapon__14CWeaponFactoryF12EWeaponTypesP10ISceneNodei": "0x800d7090",
     "DWI_alloc__FPCcii": "0x8001c974",
     "GetPlayersFinishedLevelAmmo__10CShellMenuFii12EWeaponTypes": "0x800e65d4",
-    "GetScriptData__10BSGO_BasicFv": "0x800206bc",
     "GetWeaponInfoByCRC__13CPlayerObjectFiPiPi": "0x8009f58c",
     "Get_currentMission__10CShellMenuFv": "0x800e6ebc",
     "Get_currentStage__10CShellMenuFv": "0x800e6eb4",
@@ -153,7 +152,6 @@
   "original_file": "player.cpp",
   "original_file_index": 6101,
   "weak_duplicates": [
-    "GetScriptData__10BSGO_BasicFv",
     "GetScriptObject__13CPlayerObjectCFv",
     "__dt__6CLine3Fv"
   ],

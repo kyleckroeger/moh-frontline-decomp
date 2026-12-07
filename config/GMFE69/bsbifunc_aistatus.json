@@ -100,7 +100,6 @@
     "TestGrenadeShot__9CAIObjectFf": "0x8004e9f8",
     "g_iCurrentBIFIndex": "0x8034e77c",
     "g_pBuiltInFunctions": "0x8034e778",
-    "GetScriptData__10BSGO_BasicFv": "0x800206bc",
     "AsAnimObject__10ISceneNodeFv": "0x8001afc0",
     "GetAIDoodad__10ISceneNodeFv": "0x8001b040",
     "GetCollisionId__10ISceneNodeCFv": "0x8001af6c",
@@ -151,7 +150,6 @@
     "AsAnimObject__10ISceneNodeFv",
     "GetAIDoodad__10ISceneNodeFv",
     "GetCollisionId__10ISceneNodeCFv",
-    "GetScriptData__10BSGO_BasicFv",
     "GetScriptObject__10ISceneNodeCFv",
     "SetCollisionId__10ISceneNodeF7EClsnId"
   ]
