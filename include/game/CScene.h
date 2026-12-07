@@ -37,6 +37,7 @@ class CViewport;
 class CScreen;
 class CRenderList;
 class CFog;
+class CDrawContext;
 class CCharacterShadow;
 class CCollision;
 namespace dwi {
@@ -104,6 +105,9 @@ public:
     // Runs and clears the deferred commands (m_commands): no symbol, name inferred, defined by scene_update, whose Update
     // inlines it (decision (z3)).
     inline void ProcessCommands();
+    // inferred (scene_draw: defined there, z3): Draw's camera/frustum and fog set-up
+    inline void SetupView(CDrawContext&, CScreen&, CViewport&, CFog&);
+    inline void SetupFog(CFog&);
     // The node list's inline link helpers: append at the tail / take out, counting the nodes. No symbol; names
     // inferred from scene_now, whose *_now functions inline them and which defines them (decision (z3)).
     inline void Link(ISceneNode*);

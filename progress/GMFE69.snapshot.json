@@ -865,7 +865,7 @@
     "src/game/scene_closestplayer.cpp": "f940281f17979f0261bfa1ce5256b69e34d60375f6c9cd4d7af3d21eb85e9688",
     "src/game/scene_cmppairs.cpp": "e7ecdbb91e49d9b96de571d167f108bc6a82b0004a462aa8c4c4e4b378959a20",
     "src/game/scene_copy.cpp": "51c388e10e28790331bf795aafc8072615110dc2c338d32a8885bb001f45c89c",
-    "src/game/scene_draw.cpp": "1a4a677e03c725ae61f8421519ed62ddacc506baf023d247dc417572c7ac9d29",
+    "src/game/scene_draw.cpp": "c52026b5372dac777acdb999ca2de0352337a7ecfc70c066ac36cb426621ffac",
     "src/game/scene_dtor.cpp": "4e92bd383eb73eedf23ccb4d84b93b0ffb4b3e91e78899aa8515508c07f4194d",
     "src/game/scene_fast.cpp": "b73d5d0e2e38806a3559abb7c6bb3ad172384915a5a2691040826662f584fc08",
     "src/game/scene_fastvec_commands.cpp": "8e60072d01521f10ead2e51cea2e332d3b0ffaed6f7a1c95ce7e9fbd39cc17a6",
@@ -1333,7 +1333,7 @@
     "include/game/CQuaternion.h": "003887b92959984e9ac7cbf60b0f6664b8deccbd80c4dbae2bfc2cf124ec99e2",
     "include/game/CRect.h": "bd79c7f913dd835c13df9ee6e911b38fa548ee4878e1840489a4bdf47c68a64d",
     "include/game/CRenderBin.h": "28e4ad13baa8d407eccb32f79092b597ae26231207711b6399185ada17f67b49",
-    "include/game/CScene.h": "15dd71772c0794fa4b1f6167de029cb71daac36f3474c8a443d3967f39b831e3",
+    "include/game/CScene.h": "36bc74c82183dcb67d04d2b1797640c9241100b465144501d645b14709e967b2",
     "include/game/CScreen.h": "081a035fc730c4da9a451e5c01c6ff38a9f5fbd8431951b5037d3986c474654a",
     "include/game/CShellMenu.h": "154bd86903cb8d79aff14d5654455806302dd871aa19652abdad677530ae5607",
     "include/game/CSoldierObject.h": "1bf286550cb55ce0996cabfb8a4d80ce167957f9fd6ef907a8d61924fdf63b2e",
@@ -2310,7 +2310,7 @@
     "config/GMFE69/scene_closestplayer.json": "a4a4b537ad38a9dfdeeb72f01ee174d956c212ceee72e9710ce4bd506ac38dfe",
     "config/GMFE69/scene_cmppairs.json": "5396ba81e986eedce90ec8a79bab05d4077859ad1920e29f39f4586ef8deb846",
     "config/GMFE69/scene_copy.json": "7dca4e054b8f7dbdf72fc2602de0e56a5d520cd32eb460ac6c9ae537e49b3372",
-    "config/GMFE69/scene_draw.json": "7bfc86a41d7d6042f29710890071c2111ca51c844ec64404adb81bd1b9a38a06",
+    "config/GMFE69/scene_draw.json": "4a5c5089bc5e1f010efd79f513ebb8c7caa5b3f6f66f7da59c32753939730892",
     "config/GMFE69/scene_dtor.json": "7b485ed1558c7b75196e101b78f32bdcba27b94ff3f754ece9ec8cee7a79864d",
     "config/GMFE69/scene_fast.json": "fb7515f84bec3f536df9e11090b3580c9b4755954e4582acb02e2e964c4ab43b",
     "config/GMFE69/scene_fastvec_commands.json": "561165448f25d21724e7bc0e8919a54548643bf9e9ba5e2373ebb92da0331ea1",
@@ -42562,8 +42562,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "78b6b690794befaf7d1acdc7e57b42735f613d19fbb9799a958372a46ab6b1af",
-      "linked_sha256": "6942c31e99a6ebf6b712dad9b3fc3a9d075c8c9ae6a5e894d78fe545fae0349f"
+      "object_sha256": "ad4c59eb9b61ad17a46d0c5270bc231f6a63214ce9f6449f04bb0e3020cd9228",
+      "linked_sha256": "a7dbd18793e1b287987c9a1ca59cbe142b53f1ff7dc19c7bb6635d30e69f429b"
     },
     {
       "id": "UserInterface_bulletstats",

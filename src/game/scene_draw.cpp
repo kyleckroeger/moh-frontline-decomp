@@ -2,7 +2,10 @@
 // the camera, sets the camera frustum and the two fog planes, culls the lights into the
 // visible-light list, draws every enabled visible node, then the world's shadows, and runs
 // the deferred commands. The class and function are named by the symbols; the scene,
-// camera, context and fog views are inferred (field names as game/CScene.h).
+// camera, screen, viewport and fog views are inferred. CScene and CWorldObject are the shared
+// headers'; SetupView/SetupFog are CScene inlines declared there and defined here (z3). The
+// camera keeps its own view: its planes are a CFrustum member (Set/Transform), which CCamera.h
+// can't declare (decision (bb)).
 // Register allocation: the &m_tm192 argument is a promoted struct field (a compiler temp)
 // so it is hoisted ahead of the calls; the camera reloads are the locals of the SetupView /
 // SetupFog inlines and the draw loop's node is declared first, which gives the original's
@@ -91,73 +94,49 @@ public:
 
 #include "game/CDrawContext.h"
 
-class CWorldObject {
-public:
-    void DrawShadows(CDrawContext&);
-};
+#include "game/CWorldObject.h"
+#include "game/CScene.h"
 
-class CScene {
-public:
-    struct SModCommand {
-        void (CScene::*m_fn)(ISceneNode*);
-        ISceneNode* m_node;
-    };
+inline void CScene::SetupView(CDrawContext& context, CScreen& screen, CViewport& viewport, CFog& fog) {
+    CCamera* camera = static_cast<CCamera*>(m_camera);
+    context.m_camera = camera;
+    context.m_fog = &fog;
+    context.m_lights = (dwi::fast_vec<CLight*>*)&m_lights;
+    context.m_shadows = (dwi::fast_vec<CCharacterShadow*>*)&m_shadows;
+    camera->m_frustum.Set(*camera, screen, viewport);
+    camera->m_frustum.Transform(camera->m_tm);
+}
 
-    void Draw(CViewport&, CScreen&, CRenderList&, CFog&);
+inline void CScene::SetupFog(CFog& fog) {
+    CCamera* camera = static_cast<CCamera*>(m_camera);
+    CMatrix tm;
+    camera->GetTMLocalToWorld(tm);
+    fog.m_near.m_normal.x = 0.0f;
+    fog.m_near.m_normal.y = 1.0f;
+    fog.m_near.m_normal.z = 0.0f;
+    fog.m_near.m_d = fog.m_nearDistance;
+    fog.m_near.Transform(tm);
+    fog.m_far.m_normal.x = 0.0f;
+    fog.m_far.m_normal.y = -1.0f;
+    fog.m_far.m_normal.z = 0.0f;
+    fog.m_far.m_d = fog.m_farDistance;
+    fog.m_far.Transform(tm);
+}
 
-    void SetupView(CDrawContext& context, CScreen& screen, CViewport& viewport, CFog& fog) {
-        CCamera* camera = m_camera;
-        context.m_camera = camera;
-        context.m_fog = &fog;
-        context.m_lights = (dwi::fast_vec<CLight*>*)&m_lights;
-        context.m_shadows = (dwi::fast_vec<CCharacterShadow*>*)&m_shadows;
-        camera->m_frustum.Set(*camera, screen, viewport);
-        camera->m_frustum.Transform(camera->m_tm);
+inline void CScene::ProcessCommands() {
+    m_updating = false;
+    for (SModCommand* cmd = m_commands.begin(); cmd != m_commands.end(); cmd++) {
+        SModCommand c = *cmd;
+        (this->*c.function)(c.node);
     }
-    void SetupFog(CFog& fog) {
-        CCamera* camera = m_camera;
-        CMatrix tm;
-        camera->GetTMLocalToWorld(tm);
-        fog.m_near.m_normal.x = 0.0f;
-        fog.m_near.m_normal.y = 1.0f;
-        fog.m_near.m_normal.z = 0.0f;
-        fog.m_near.m_d = fog.m_nearDistance;
-        fog.m_near.Transform(tm);
-        fog.m_far.m_normal.x = 0.0f;
-        fog.m_far.m_normal.y = -1.0f;
-        fog.m_far.m_normal.z = 0.0f;
-        fog.m_far.m_d = fog.m_farDistance;
-        fog.m_far.Transform(tm);
-    }
-    void ProcessCommands() {
-        m_updating = false;
-        for (SModCommand* cmd = m_commands.begin(); cmd != m_commands.end(); cmd++) {
-            SModCommand c = *cmd;
-            (this->*c.m_fn)(c.m_node);
-        }
-        m_commands.clear();
-    }
-
-    ISceneNode* m_head;
-    unsigned char unknown004[20];
-    CWorldObject* m_world;
-    CCamera* m_camera;
-    unsigned char unknown020[16];
-    CLight* m_lightHead;
-    unsigned char unknown034[20];
-    bool m_updating;
-    unsigned char unknown049[7];
-    dwi::fast_vec<ISceneNode*> m_lights;
-    dwi::fast_vec<ISceneNode*> m_shadows;
-    unsigned char unknown080[176];
-    dwi::fast_vec<SModCommand> m_commands;
-};
+    m_commands.clear();
+}
 
 void CScene::Draw(CViewport& viewport, CScreen& screen, CRenderList& list, CFog& fog) {
     ISceneNode* node2;
     CCamera* camera;
     struct VRef { const CMatrix* p; } vr;
-    vr.p = &(camera = m_camera)->m_tm192;
+    vr.p = &(camera = static_cast<CCamera*>(m_camera))->m_tm192;
     CDrawContext context(camera->m_tm128, *vr.p, viewport.GetTMClipToView(), screen.GetTMViewToScreen(), viewport.m_mode);
     SetupView(context, screen, viewport, fog);
     SetupFog(fog);
@@ -172,6 +151,6 @@ void CScene::Draw(CViewport& viewport, CScreen& screen, CRenderList& list, CFog&
         if (node2->IsDrawEnabled() && node2->IsVisible(context))
             node2->Draw(context);
     }
-    m_world->DrawShadows(context);
+    static_cast<CWorldObject*>(m_world)->DrawShadows(context);
     ProcessCommands();
 }
