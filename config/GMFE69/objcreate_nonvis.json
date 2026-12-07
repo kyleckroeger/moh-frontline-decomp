@@ -21,6 +21,8 @@
     "deferred,auto",
     "-pragma",
     "cats off",
+    "-pragma",
+    "inline_max_total_size(6300)",
     "-nosyspath",
     "-RTTI",
     "on",

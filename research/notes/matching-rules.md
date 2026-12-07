@@ -675,3 +675,14 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
 - **A template's weak attribute must be on its first declaration**: a fragment's plain `template <class T> T
   MathFunClamp(T, T, T);` before the `__declspec(weak)` definition made the explicit instance global (the binding
   check in one_unit caught it; the code compare doesn't).
+- **One inline budget for the game's C++ units** (mI/mI2, decisions (ap)/(cg), landed after the player.cpp merge): every
+  reconstructed_game C++ unit on GC 1.3.2 carries `-pragma "inline_max_total_size(6300)"` in its config's
+  compiler_flags (after `-pragma "cats off"`), and player.cpp's own `#pragma inline_max_total_size(6300)` is gone.
+  Measured with scratch/loop11/mI/gbud2.py (re-run by mI2 at 7d027ed9: 751 units, only UISStack.c differs) (each unit compiled as the build does, -ir source root and leading
+  filler included; whole object bytes compared, configured vs flag-plus-pragma-removed): over all 760
+  reconstructed_game units, N = 6220, 6300 and 6380 change no object except UISStack.c. The C++ window is now
+  [6217, 6503]: below 6217 cdbgeom's TestCollision(CVolCapsule) out-lines helpers, above 6503 the merged player.cpp
+  changes (BeginUpdate takes helpers back in). UISStack.c (C, `-inline deferred,auto`) needs N >= 6634, so the game's
+  C files were not compiled under the same budget (no C unit is in scope; they keep the compiler default). The
+  window is consistent with a C++-only project setting in the original build (a C++ prefix or C++ build flags).
+  New C++ units get the flag through port_unit's reference flags; drafts through compile_settings_from.

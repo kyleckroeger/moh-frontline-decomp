@@ -6,13 +6,13 @@
 // fragment unit brought; each function keeps its fragment's comment.
 //
 // Compiled as the original was: RTTI on and deferred inlining, `-inline on,deferred` (decision (bu): the template
-// MathFunClamp is called out of line 11 times), with the inline budget of (ap)/(at). Deferred emission reverses the
+// MathFunClamp is called out of line 11 times), under the game C++ profile's inline budget (`-pragma
+// inline_max_total_size(6300)` in every game .cpp unit's flags, decision (ap)). Deferred emission reverses the
 // functions, so the definitions below run from the end of the original's .text back to its start. CPlayerObject's
 // key function is its destructor: its global table and RTTI record are emitted after the weak tables the code
 // references (BSGO_Basic, ISceneNode, IMovingSceneNode, then CFadeOut through the death sequence's static), which
 // gives the original's order of type-name strings. BSGO_Basic::Destroy/GetScriptData are defined inline here, where
 // the original's emission shows them (decision (bv)); GelziabarStone at the end is a linker-stripped stub (bw).
-#pragma inline_max_total_size(6300)
 #include "game/CColor.h"
 #include "game/CFaderControl.h"
 
