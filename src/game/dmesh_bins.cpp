@@ -25,10 +25,8 @@ class CRenderBin;
 #include "game/CRenderBin.h"
 
 
-class CUcodeRenderBin : public CRenderBin {
-public:
-    virtual ~CUcodeRenderBin();
-};
+#include "game/CUcodeRenderBin.h"
+
 
 class CDMRenderBin : public CUcodeRenderBin {
 public:

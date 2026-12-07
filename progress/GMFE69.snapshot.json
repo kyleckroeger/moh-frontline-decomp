@@ -708,8 +708,8 @@
     "src/game/devicemgr.cpp": "0bcf8d6ced36e12554f118a3300a0e344b18999b5444dea2ec9c1ad1332008d2",
     "src/game/dmcluster.cpp": "f46f69308f38f84e5f490347311bde5542d6b87badc94490d3023903fecb99cf",
     "src/game/dmcluster_init.cpp": "485dffdccabd8d0912d489a10c1261200a6db25b7cbb6fd1bd688adceddb1948",
-    "src/game/dmesh.cpp": "e4b44e881d9e85aa3719c9f6120cdb86c9a2a00e7426aefda504f0455df28807",
-    "src/game/dmesh_bins.cpp": "a07b81262b8c65a2be2bf74db8600640a82cdc051f4b6639f3db8f5a40307caa",
+    "src/game/dmesh.cpp": "4d8ee309f51f60ce45bc97c02854518398b07a8df34e3f894fa4b0cb03e64c6e",
+    "src/game/dmesh_bins.cpp": "1b39f25720401144b0d0a76727697d31c611e59bee8fe15a1280e845cd38ba16",
     "src/game/dmesh_cdmrenderbin_dtor.cpp": "6e15bb6934ae79572873db785ab832bf2c6d62e16985acab6f6f1c242cde1b1c",
     "src/game/dmesh_cremapbin_ctor.cpp": "e8f1e6032b36d1afb6e2e062a35369a706a5dcaf36702ed409c9c27dafdd002d",
     "src/game/dmesh_partbin_render.cpp": "c7ef0d6f239be7e9f83c760a936d56b395f5d855f070a1451faa224a447ba53c",
@@ -2070,8 +2070,8 @@
     "config/GMFE69/dispatch.json": "9785b3256f8baf02b4d894ff082a1103522e7730d2bea7f05c504b418b5a462f",
     "config/GMFE69/dmcluster.json": "b8f4d0178fa2798136201e3fe4af751d5854a0512d3e422287efd8401cc31768",
     "config/GMFE69/dmcluster_init.json": "36589378817e8e287a46c66ff2d209cfde16da961cec5150911695d1391178d4",
-    "config/GMFE69/dmesh.json": "f15d4f1bccedb817f3eb32309a31488598556d42604636a046924c4efeac507f",
-    "config/GMFE69/dmesh_bins.json": "b0666646e5883d977b0e2dc4b6304517219f40a07ddb3601bc0eb36856b77c80",
+    "config/GMFE69/dmesh.json": "27423de58839aa9164f9b5eeca214f717016f5a3213721a7a6031c394cf2a4b9",
+    "config/GMFE69/dmesh_bins.json": "852570a2b00e58994ce1b9be684239db1ea62cb1b8f76a945f486fbfd5c61667",
     "config/GMFE69/dmesh_cdmrenderbin_dtor.json": "6bc8b0154679ff180dcc4ce0891f9633073d295d7b64b429f10fa6c7e7608c32",
     "config/GMFE69/dmesh_cremapbin_ctor.json": "ce8bfe10c9e9e0edb852f852ece49c12a51a0d97c9f1f5d6f75cf4b3e2ebe2f4",
     "config/GMFE69/dmesh_partbin_render.json": "481186ef27ac2cbf1b56a894bffba5f37d5d13557cef0478c13bbf68bc7a2473",
@@ -31832,8 +31832,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "5784750c4afaaeddf441ff96c7cdc3aad9f75e5a53323de4cee37358c9989011",
-      "linked_sha256": "699c23bac0c19e51be572ab82847a66864655fdeeddd9b0ebd949283305b213a"
+      "object_sha256": "e086719c368066ebab12e4bd94c967fee867df3608d2844134a58ddd530d0077",
+      "linked_sha256": "39a16658d6b08389289a03d83764689d0b7dfda4761dcf6bba0736aeef8d369c"
     },
     {
       "id": "dmesh_partbin_render",
@@ -32384,8 +32384,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "d0665fe40a04532bbe6949993518595c6f84be4f0dfc5a1f6b7eabc2fd5d6b49",
-      "linked_sha256": "466d4739719d3c6b56c1df5d1375e7917392334c545a24b180371f7a8705eb59"
+      "object_sha256": "0258f553ee0e41671c71232589033039e9e571634a5ab1a8495c37fe7598514d",
+      "linked_sha256": "53f833102db6591af672224663e621dec41e401489de71786377f57b6b64d6f8"
     },
     {
       "id": "bsbifunc",

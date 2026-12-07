@@ -3679,3 +3679,11 @@ AISplinePath_finalpoint (no_compile: view-only GetDistanceXYReal/IsPointReached 
 headers), AISplinePath_traversal_ctor (bytes differ); CParticleSystem's bsbifunc_particle, particlesystem_active,
 _create, _link, _texture (placeholder slot names: unknown54, view members), particlesystem_cpropertyparticlesystem_dtor
 (file duplicate).
+
+### dmesh, dmesh_bins onto CUcodeRenderBin.h (hB13, 2026-12-07)
+dmesh_bins drops its CUcodeRenderBin view (relabelled). dmesh's view declared a Render override the original lacks
+(no Render__15CUcodeRenderBin symbol), which kept the table out; with the header (all-inline, as the original's weak
+table and Link/destructor copies show) dmesh emits CUcodeRenderBin's weak table and its Init/Render/Link copies:
+weak duplicates (ab), IsUsed__10CRenderBinFv external. Left: particlesystem, particlesystem_manager_dtor (their
+CParticleSystemManager table/IsUsed weak copies change with the header; needs a closer look), compartment_bins and
+compartment_shadowbins (they place CRenderBin's/CUcodeRenderBin's weak copies, (bl)).

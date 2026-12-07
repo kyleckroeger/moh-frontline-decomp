@@ -56,9 +56,11 @@
       "size": 80,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 96,
+      "linked_size": 104,
       "stripped_objects": [
-        "@305"
+        "@305",
+        "@392",
+        "@401"
       ]
     },
     {
@@ -67,9 +69,11 @@
       "size": 120,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 144,
+      "linked_size": 156,
       "stripped_objects": [
-        "@306"
+        "@306",
+        "@393",
+        "@402"
       ]
     },
     {
@@ -159,7 +163,11 @@
     "DebugMsg__FPCce": "0x80018c88",
     "FindTexture__12CTexturePackFPc": "0x800828b4",
     "InitClass__7CMatrixFv": "0x80090b78",
+    "Init__10CRenderBinFv": "0x80073b2c",
+    "IsUsed__10CRenderBinFv": "0x80073b84",
+    "Link__15CUcodeRenderBinFP7CDmaTagR10CDmaPacket": "0x80076e14",
     "Register__11CRenderListFR10CRenderBin": "0x800f127c",
+    "Render__10CRenderBinFR10CDmaPacketPv": "0x80076e18",
     "Render__11CRenderListFR10CRenderBinPv": "0x800f1168",
     "__as__7CMatrixFRC7CMatrix": "0x80090b34",
     "__construct_array": "0x8013834c",
@@ -217,8 +225,12 @@
   "original_file": "dmesh.cpp",
   "original_file_index": 9689,
   "weak_duplicates": [
+    "Init__10CRenderBinFv",
+    "Link__15CUcodeRenderBinFP7CDmaTagR10CDmaPacket",
+    "Render__10CRenderBinFR10CDmaPacketPv",
     "__dt__10CRenderBinFv",
-    "__dt__15CUcodeRenderBinFv"
+    "__dt__15CUcodeRenderBinFv",
+    "__vt__15CUcodeRenderBin"
   ],
   "pooled_sections": [
     ".rodata"
@@ -248,5 +260,8 @@
       "size": 11,
       "address": "0x8017a7b4"
     }
+  ],
+  "stripped_sections": [
+    ".data"
   ]
 }
