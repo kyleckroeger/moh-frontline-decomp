@@ -21,13 +21,7 @@ extern "C" {
 #include "game/CScreen.h"
 
 
-struct _spritepolyvert {
-    unsigned char unknown00[8];
-    float x;
-    float y;
-    unsigned char unknown10[4];
-    CColor color;
-};
+#include "game/_spritepolyvert.h"
 
 #include "game/CSprite.h"
 
@@ -124,10 +118,10 @@ void UserInterface::DrawRadar() {
                 TempVerts[j].x += x + offset.x;
                 TempVerts[j].y += y + offset.y;
             }
-            TempVerts[j].color.r = teamColors[team].r;
-            TempVerts[j].color.g = teamColors[team].g;
-            TempVerts[j].color.b = teamColors[team].b;
-            TempVerts[j].color.a = m_alpha * (m_healthFade * teamColors[team].a);
+            ((CColor*)&TempVerts[j].color)->r = teamColors[team].r;
+            ((CColor*)&TempVerts[j].color)->g = teamColors[team].g;
+            ((CColor*)&TempVerts[j].color)->b = teamColors[team].b;
+            ((CColor*)&TempVerts[j].color)->a = m_alpha * (m_healthFade * teamColors[team].a);
         }
         dotSprite->DrawPoly(TempVerts, 4, (CSprite::EPolyPrimType)5);
     }

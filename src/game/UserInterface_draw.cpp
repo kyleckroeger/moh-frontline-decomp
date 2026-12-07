@@ -10,12 +10,7 @@
 // symbols; the members, the HUD flag bits and the vertex layout are inferred.
 extern "C" void* memcpy(void*, const void*, unsigned long);
 
-struct _spritepolyvert {
-    unsigned char unknown00[8];
-    float x;
-    float y;
-    unsigned char unknown10[8];
-};
+#include "game/_spritepolyvert.h"
 
 #include "game/CSprite.h"
 

@@ -3393,3 +3393,10 @@ CVector3 view clashes with CVector3.h (question 17).
 
 ### pc-hazards: _spritepolyvert colour words (hB10, 2026-12-07)
 research/notes/pc-hazards.md: new section for the vertex colour word (its initialisers are GameCube byte images).
+
+### _spritepolyvert.h: four UserInterface units (hB10, 2026-12-07)
+UserInterface_bulletstats, _draw, _radar and _score moved onto _spritepolyvert.h; they read and write the colour bytes
+through `((CColor*)&v.color)->a` and `*(CColor*)&v.color = color` (ruling 5). UserInterface_drawcompass and
+_hitstatus are left: with the header their code differs beyond the casts (int-to-float conversions move; their views
+type +0x00..+0x14 differently). UserInterface and _timestamp change their function set with it. sprite (the definer,
+its own CColor) is left. pc-hazards.md's colour-word row lists the four.

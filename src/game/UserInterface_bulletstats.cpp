@@ -29,13 +29,7 @@ public:
     int m_font;
 };
 
-struct _spritepolyvert {
-    unsigned char unknown00[8];
-    float x;
-    float y;
-    unsigned char unknown10[4];
-    CColor color;
-};
+#include "game/_spritepolyvert.h"
 
 #include "game/CSprite.h"
 
@@ -144,7 +138,7 @@ void UserInterface::DrawBulletStats() {
     float sx = g_screen.m_widthScale;
     float sy = g_screen.m_heightScale;
     for (int i = 0; i < 4; i++, vert++) {
-        vert->color.a = m_alpha * (TempVerts->color.a * m_ammoFade);
+        ((CColor*)&vert->color)->a = m_alpha * (((CColor*)&TempVerts->color)->a * m_ammoFade);
         vert->x *= sx;
         vert->y *= sy;
     }

@@ -36,13 +36,7 @@ public:
     int m_font;
 };
 
-struct _spritepolyvert {
-    unsigned char unknown00[8];
-    float x;
-    float y;
-    unsigned char unknown10[4];
-    CColor color;
-};
+#include "game/_spritepolyvert.h"
 
 #include "game/CSprite.h"
 
@@ -215,7 +209,7 @@ void UserInterface::DrawViewportEdge() {
     CPlayerObject* player = g_scene.GetPlayer(m_player);
     CColor color = TeamColor(player->m_team);
     for (int i = 0; i < 4; i++)
-        TempVerts[i].color = color;
+        *(CColor*)&TempVerts[i].color = color;
     CScreen* screen = CScreen::GetCurrent();
     int width = screen->GetWidth();
     int height = screen->GetHeight();
