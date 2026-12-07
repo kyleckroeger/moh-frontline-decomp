@@ -466,6 +466,26 @@ def adapted_from(like, reference, unit_id, config=CONFIG):
     return None
 
 
+def foreign_type_records(obj, original, file_index):
+    """Compiled type records (`__RTTI__`) whose copies only other files' records hold.
+
+    MW emits a class's type record file-local wherever its table is emitted. A
+    unit that drops a weak table (another file's copy is linked) still compiles
+    the record, between its own `.sdata` objects; the original linker dropped
+    that copy too, and its name exists only as other files' locals, so it is
+    neither a weak nor a file duplicate. Such records (and, through
+    `rtti_base_lists`, their base lists) are dropped like linker-stripped
+    objects: they pin nothing and are drafted as `stripped_objects`."""
+    if file_index is None:
+        return set()
+    own = original.locals_of(file_index)
+    elsewhere = {s["name"] for s in original.symbols if s["binding"] == 0 and s["section"]
+                 and s["name"].startswith("__RTTI__")}
+    return {s["name"] for s in obj.symbols() if s["type"] == 1 and s["binding"] == 0 and 0 < s["section"] < 0xFF00
+            and s["name"].startswith("__RTTI__") and s["name"] not in own and s["name"] in elsewhere
+            and not original.globals(s["name"])}
+
+
 def owned_elsewhere(unit_id):
     """[start, end) original ranges other configured units place or refer to as pool items."""
     project = json.loads((CONFIG / "project.json").read_text())
@@ -560,6 +580,8 @@ def draft(args):
         stubs = {s["name"] for s in objects}
     # A duplicate RTTI record's base list goes with it (nothing else refers to it).
     stubs |= rtti_base_lists(obj, set(args.weak_duplicate) | set(args.file_duplicate))
+    foreign = foreign_type_records(obj, original, file_index)
+    stubs |= foreign | rtti_base_lists(obj, foreign)
     try:
         if not set(args.zero_fill) <= set(args.weak_duplicate) | set(args.file_duplicate):
             raise ValueError("A zero-filled object must be a weak or file duplicate")
@@ -576,6 +598,7 @@ def draft(args):
     if stubs and not {f["name"] for f in discarded} >= set(unit.get("linker_stripped", {}).get("functions", [])):
         raise ValueError("A linker-stripped function is in the original")
     owned = owned_elsewhere(args.id) if args.pool_run else []
+    compiled_obj = Elf32((work / "compiled.o").read_bytes())
     for section in obj.sections:
         if section["name"] in args.pool_run and section["name"] in args.pool:
             # Place the pool's own run of objects; the other items stay pool references.
@@ -611,12 +634,26 @@ def draft(args):
             continue
         start, end, inner = span if span and dropped else (0, section["size"], [])
         inner = [name for name in inner if name not in args.zero_fill]  # kept in place as zeros
-        # Kept objects move down past stripped ones, keeping their alignment.
-        remap, linked_size = stripped_layout(obj, section, inner) if inner else (None, section["size"])
+        # Kept objects move down past stripped ones, keeping the alignment their compiled
+        # offsets give (data_strip lays out the compiler output, before linker-stripped
+        # objects move, so the layout is taken from compiled.o).
+        linked_size, kept_start, kept_end = section["size"], start, end
+        if inner:
+            raw = next(s for s in compiled_obj.sections if s["name"] == section["name"])
+            raw_objects = {o["name"]: o for o in compiled_obj.symbols() if o["section"] == raw["index"]
+                           and o["type"] == 1 and o["size"]}
+            moved = sorted({n for n in raw_objects if n in stubs} - set(inner))
+            remap, linked_size = stripped_layout(compiled_obj, raw, inner + moved)
+
+            def at_compiled(offset):
+                held = next(o for o in obj.symbols() if o["section"] == section["index"] and o["type"] == 1
+                            and o["size"] and o["address"] <= offset < o["address"] + o["size"])
+                return raw_objects[held["name"]]["address"] + offset - held["address"]
+            kept_start, kept_end = remap(at_compiled(start)), remap(at_compiled(end - 1)) + 1
         entry = {"name": section["name"], "address": hex(addresses[section["name"]] + start),
-                 "size": (remap(end - 1) + 1 if inner else end) - start, "type": section["type"]}
+                 "size": kept_end - kept_start, "type": section["type"]}
         if (start, end) != (0, section["size"]) or inner:
-            entry.update(linked_offset=start, linked_size=linked_size)
+            entry.update(linked_offset=kept_start, linked_size=linked_size)
         if inner:
             entry["stripped_objects"] = inner
         if section["alignment"] == 8 and addresses[section["name"]] % 8 == 4:

@@ -262,6 +262,13 @@ The original was linked by the MW linker, unlike Rising Sun's ProDG link:
   section that holds only such copies is a stripped section. Its bytes are
   never placed, compared or counted.
   `port_unit.py --weak-duplicate NAME` drafts all of this.
+  A dropped weak table's type record (`__RTTI__...`) is file-local, so it is
+  neither a weak nor a file duplicate: its name exists only as other files'
+  locals. `port_unit.py` drops every compiled type record whose name only
+  other files' records hold (and its base list) and drafts them as
+  `stripped_objects`; such records pin nothing (`player`'s `BSGO_Basic`,
+  `CFaderControl`, `CFadeOut` and `dwi::IVisitor<ISceneNode>` records in
+  `.sdata`).
 - **Zero-filled duplicates.** MW's linker sometimes kept a dropped duplicate
   in place as zeros of its size instead of closing up (`compartment.cpp`'s
   `.data` holds 0x128 zero bytes at `0x80183b04`, `ISceneNode`'s and

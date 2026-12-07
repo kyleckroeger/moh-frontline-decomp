@@ -426,6 +426,28 @@ class PlacedPoolRun(unittest.TestCase):
         self.assertEqual(pool_run(obj, section, pool, self.original, []), (0, 988, 0x8016e820))
 
 
+class ForeignTypeRecords(unittest.TestCase):
+    """player (the merged player.cpp) compiles the type records of weak tables it drops between its own
+    .sdata objects; only other files' records hold those names, and port_unit drafts them as stripped."""
+
+    def test_player_drops_the_records_other_files_place(self):
+        path = ROOT / 'build/reconstruction/units/player/compiled.o'
+        if not path.exists():
+            self.skipTest('Run reconstruct.py first')
+        from port_unit import Original, foreign_type_records
+        unit = json.loads((CONFIG / 'player.json').read_text())
+        _, elf = load_target()
+        obj = Elf32(path.read_bytes())
+        records = foreign_type_records(obj, Original(elf), unit['original_file_index'])
+        stripped = {s['name']: set(s.get('stripped_objects', [])) for s in unit['sections']}
+        self.assertEqual(records, stripped['.sdata'])
+        self.assertNotIn('__RTTI__13CPlayerObject', records)
+        # CFadeOut's base list goes with its record, out of .data.
+        self.assertEqual(rtti_base_lists(obj, records), {'@5448'})
+        self.assertIn('@5448', stripped['.data'])
+        self.assertEqual(foreign_type_records(obj, Original(elf), None), set())
+
+
 class StrippedAlignment(unittest.TestCase):
     """Decision (bf): kept objects after a stripped one keep their alignment."""
 
