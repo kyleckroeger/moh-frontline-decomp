@@ -57,11 +57,8 @@ class CVolFiber;
 #include "game/CPlayerObject.h"
 
 
-class CAnimatedPlayer : public ISceneNode {
-public:
-    void GetFlocoParams(float&, long&);
-    void SetFlocoParams(float, long);
-};
+#include "game/CAnimatedPlayer.h"
+
 
 
 

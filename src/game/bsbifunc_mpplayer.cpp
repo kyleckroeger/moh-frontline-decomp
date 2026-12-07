@@ -45,10 +45,8 @@ union BSValueView {
     float f;
 };
 
-class CAnimatedPlayer {
-public:
-    void GetFlocoParams(float&, long&);
-};
+#include "game/CAnimatedPlayer.h"
+
 
 #include "game/CPlayerObject.h"
 #include "game/CSoldierObject.h"

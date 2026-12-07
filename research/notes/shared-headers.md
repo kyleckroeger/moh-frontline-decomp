@@ -1898,3 +1898,9 @@ Agent notes: scratch/port1/hA7/notes.md (helpers, incident, full left-over list)
   views left: Moh2, Soldier_object_bounds, particlesystem_active, projectilebullet, sphere (each defines its own
   CVector3, which conflicts with CMatrix.h: they wait for CVector3, hA's class), Soldier_object_draw ("Linked source
   sections differ").
+- hB5 batch 5: new `include/game/CAnimatedPlayer.h` (on CSoldierObject.h), animplayer.cpp's class as it was, plus a
+  view-only inline GetPlayer (ruling 11, from anim_callback_weapon). animplayer (whole file, emits the table and the
+  weak UpdateAI/AsAnimatedPlayerObject copies), bsbifunc_mpplayer and player_commit moved. Decision (z1)
+  (CPlayerObject +0x7c8 as `CAnimatedPlayer* m_soldier`) is now possible for CPlayerObject's owner. Left:
+  AnimObjFactory (own CVector3), animintf (own CAnimObject), anim_callback_weapon (own CAnimated and the anim-library
+  records).

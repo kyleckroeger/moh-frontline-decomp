@@ -129,66 +129,7 @@ public:
 
 
 
-class CAnimatedPlayer : public CSoldierObject {
-public:
-    CAnimatedPlayer();
-    virtual ~CAnimatedPlayer();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float) {}
-    virtual void AttemptUpdate(float);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual IVolume* GetLocalBoundingVolume(EVolumeType) const;
-    virtual IVolume* GetWorldBoundingVolume(EVolumeType) const;
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual CAnimatedPlayerObject* AsAnimatedPlayerObject() { return (CAnimatedPlayerObject*)this; }
-    virtual const CAnimatedPlayerObject* AsAnimatedPlayerObject() const { return (const CAnimatedPlayerObject*)this; }
-    virtual void Init();
-    virtual void UpdateAnimation(float);
-    virtual void UpdateLocalBoundingVolume(ISceneNode::EVolumeType, const CVector3&, const CVector3&);
-    virtual void InitAI();
-
-    void GetFlocoParams(float&, long&);
-    void SetFlocoParams(float, long);
-    void ResetState4498() {
-        m_headTransState = false;
-        m_rootMotion.x = m_rootMotion.y = m_rootMotion.z = 0.0f;
-    }
-    void ResetState() {
-        m_floatingBoneAttached = false;
-        m_emitterValid = false;
-        m_voice = -1;
-        m_value43a4 = 1;
-        m_helmetChance = 40;
-        m_helmetDamageScale = 0.75f;
-        m_fading = false;
-        m_value43bc = 0.0f;
-        m_shadow.m_owner = this;
-        m_shadow.m_alpha = 1.0f;
-        m_headTrackPlayer = false;
-        m_headTrackTarget = 0;
-        m_headTrackChanged = 0;
-        m_value315c = 1;
-        m_value3150 = 0.0f;
-        m_value3140 = 0.0f;
-        m_value3144 = 0.0f;
-        m_value3148 = 0.0f;
-        m_value314c = 0;
-        m_value3154 = 0;
-        m_flag3160 = false;
-        m_noExplosionPush = false;
-        m_firingMMG = false;
-        m_mmg = 0;
-        m_mmgWeapon = 0;
-        m_hitTimer = 0.0f;
-        m_hitCount = 0;
-        ResetState4498();
-    }
-
-    CPlayerObject* m_player;
-    float m_flocoParam;
-    long m_flocoCount;
-};
+#include "game/CAnimatedPlayer.h"
 CAnimatedPlayer::CAnimatedPlayer() {
     m_player = 0;
 }
