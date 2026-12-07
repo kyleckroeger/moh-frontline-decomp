@@ -10,17 +10,7 @@
 
 #include "game/CUserMessageTable.h"
 
-class CShellMenu {
-public:
-    ~CShellMenu();
-
-    unsigned char unknown0000[6384];
-    IStudio m_studio;
-    unsigned char unknown1908[4];
-    CMemoryCard* m_card;
-    unsigned char unknown1910[180];
-    CUserMessageTable m_messages;
-};
+#include "game/CShellMenu.h"
 
 CShellMenu::~CShellMenu() {
     if (m_card) {

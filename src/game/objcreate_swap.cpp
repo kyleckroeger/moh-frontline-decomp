@@ -223,15 +223,8 @@ public:
 
 enum DWI_ATTACHMENT_CRC_ENUM {};
 
-class CShellMenu {
-public:
-    unsigned int Get_currentMission();
-    unsigned int Get_currentStage();
+#include "game/CShellMenu.h"
 
-    unsigned char unknown0000[6620];
-};
-
-extern CShellMenu g_Shell;
 extern bool g_bInMultiplayerMode;
 
 /* inferred: the views from the slot-0x60 result to the type */

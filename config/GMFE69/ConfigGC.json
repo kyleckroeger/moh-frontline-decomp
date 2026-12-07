@@ -58,8 +58,8 @@
       "linked_offset": 0,
       "linked_size": 176,
       "stripped_objects": [
-        "@1159",
-        "@1166"
+        "@1165",
+        "@1172"
       ]
     },
     {
@@ -70,8 +70,8 @@
       "linked_offset": 0,
       "linked_size": 192,
       "stripped_objects": [
-        "@1160",
-        "@1167"
+        "@1166",
+        "@1173"
       ]
     },
     {

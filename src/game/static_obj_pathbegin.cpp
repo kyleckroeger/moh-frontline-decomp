@@ -33,15 +33,8 @@ public:
     float w;
 } __attribute__((aligned(8)));
 
-class CShellMenu {
-public:
-    unsigned int Get_currentMission();
-    unsigned int Get_currentStage();
+#include "game/CShellMenu.h"
 
-    unsigned char unknown0000[6620];
-};
-
-extern CShellMenu g_Shell;
 extern bool g_bInMultiplayerMode;
 
 class BSObject;

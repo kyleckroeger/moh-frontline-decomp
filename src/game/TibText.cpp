@@ -116,15 +116,8 @@ public:
 
 extern CMatrixStack* g_matStack;
 
-class CShellMenu {
-public:
-    unsigned char unknown0000[6555];
-    unsigned char m_value199b;
-    unsigned char unknown199c[11];
-    unsigned char m_value19a7;
-};
+#include "game/CShellMenu.h"
 
-extern CShellMenu g_Shell;
 
 extern "C" {
 float* UISGetColorMultipler(void);
@@ -173,7 +166,7 @@ static inline void DrawLines(CFont* font, const char* chars, float px, float py,
 }
 
 void TibTextDraw(TibTextGraphicDataT* text) {
-    if (g_Shell.m_value19a7 && !g_Shell.m_value199b)
+    if (g_Shell.m_noController && !g_Shell.m_paused)
         return;
     float* add = UISGetColorAdditive();
     float* mul = UISGetColorMultipler();

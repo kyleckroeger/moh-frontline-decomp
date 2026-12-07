@@ -4,13 +4,7 @@
 // and its meaning are inferred. The rest of the file is not part of this unit.
 float GetGameTime();
 
-class CShellMenu {
-public:
-    void SetMoviePlaytime();
-
-    unsigned char unknown0000[6548];
-    float m_moviePlaytime;
-};
+#include "game/CShellMenu.h"
 
 void CShellMenu::SetMoviePlaytime() {
     m_moviePlaytime = 30.0f + GetGameTime();

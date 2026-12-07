@@ -16,15 +16,7 @@ void MohDVDErrorTask(int, int);
 extern CScreenFieldMode g_screen;
 extern CInputManager g_inputMgr;
 #include "game/CMemoryCard.h"
-class CShellMenu {
-public:
-    void MemoryCardBootUpCheck();
-    bool MemoryCardBootUpPortCheck(int);
-    unsigned char unknown0000[6412];
-    CMemoryCard* m_card;
-    unsigned char unknown1910[180];
-    CUserMessageTable m_messages;
-};
+#include "game/CShellMenu.h"
 
 void CShellMenu::MemoryCardBootUpCheck() {
     bool done0;

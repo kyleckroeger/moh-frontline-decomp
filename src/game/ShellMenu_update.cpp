@@ -78,25 +78,11 @@ struct _spritepolyvert {
 #include "game/CFont.h"
 
 
-class CShellMenu {
-public:
-    void ShellUpdate(unsigned long);
-
-    unsigned char unknown0000[6384];
-    IStudio m_studio;
-    bool m_studioActive;
-    unsigned char unknown1909[146];
-    bool m_paused;
-    unsigned char unknown199c[11];
-    bool m_noController;
-    unsigned char unknown19a8[44];
-    CSprite* m_sprite;
-    CFont* m_font;
-};
+#include "game/CShellMenu.h"
 
 void CShellMenu::ShellUpdate(unsigned long time) {
     m_noController = false;
-    if (m_studioActive) {
+    if (m_shellOn) {
         m_studio.iSirenUpdate(time);
         if (g_ControllerConfig.m_active)
             g_ControllerConfig.RunNewConfigRendererer();

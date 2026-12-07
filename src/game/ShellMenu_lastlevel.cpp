@@ -4,15 +4,7 @@
 // named by the mangled symbols; the members (as in ShellMenu.cpp) and the
 // result type are inferred. PlayGalleryMovie after this uses the file's
 // string pool and is not part of this unit, nor is the rest of the file.
-class CShellMenu {
-public:
-    unsigned char CheckIfThisIsTheLastLevelForTheMission();
-    void PlayRewardMovie(int);
-
-    unsigned char unknown00[4];
-    unsigned int m_currentMission;
-    unsigned int m_currentStage;
-};
+#include "game/CShellMenu.h"
 
 unsigned char CShellMenu::CheckIfThisIsTheLastLevelForTheMission() {
     unsigned char lastLevel[7];

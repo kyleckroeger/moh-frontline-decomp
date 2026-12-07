@@ -5,40 +5,8 @@
 // function and StarLevelsInBits are named by the symbols; the bits follow
 // ShellMenu_stars.cpp and the menu view is inferred. The rest of the file is
 // in other units.
-struct StarLevelsInBits {
-    unsigned int level11 : 2;
-    unsigned int level12 : 2;
-    unsigned int level13 : 2;
-    unsigned int level14 : 2;
-    unsigned int level21 : 2;
-    unsigned int level22 : 2;
-    unsigned int level23 : 2;
-    unsigned int level24 : 2;
-    unsigned int level31 : 2;
-    unsigned int level32 : 2;
-    unsigned int level33 : 2;
-    unsigned int level34 : 2;
-    unsigned int level41 : 2;
-    unsigned int level42 : 2;
-    unsigned int level43 : 2;
-    unsigned int level44 : 2;
-    unsigned int level51 : 2;
-    unsigned int level52 : 2;
-    unsigned int level53 : 2;
-    unsigned int level54 : 2;
-    unsigned int level61 : 2;
-    unsigned int level62 : 2;
-    unsigned int level63 : 2;
-    unsigned int level64 : 2;
-};
 
-class CShellMenu {
-public:
-    void GetAllLevelsStarStatus(int*);
-
-    unsigned char unknown00[28];
-    StarLevelsInBits m_stars;
-};
+#include "game/CShellMenu.h"
 
 void CShellMenu::GetAllLevelsStarStatus(int* status) {
     int rating = 0;

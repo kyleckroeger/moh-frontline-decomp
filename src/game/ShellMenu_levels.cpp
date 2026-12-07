@@ -26,26 +26,7 @@
 extern CScene g_scene;
 extern int g_bMPEndLevel;
 
-struct FinishedLevelView {
-    float health;
-    unsigned int ammo[45];
-    bool successful;
-    unsigned char unknownb9[3];
-};
 
-struct MPPlayerStatsView {
-    unsigned char unknown000[32];
-    int weaponKills[45];
-    int victims[4];
-    int kills;
-    int teamKills;
-    int score;
-    int teamScore;
-    int deaths;
-    unsigned char unknown0f8[4];
-    bool winner;
-    unsigned char unknown0fd[3];
-};
 
 static inline void AddStat(int& value) {
     value++;
@@ -55,44 +36,18 @@ static inline void AddStat(int& value) {
 
 void iDebugMsg(const char*, ...);
 
-class CShellMenu {
-public:
-    void UpdateLevelTimer(CPlayerObject*, unsigned int);
-    void ResetLevelTimer();
-    bool ShouldIUsePlayersFinishedLevelData(int, int);
-    unsigned int GetPlayersFinishedLevelAmmo(int, int, EWeaponTypes);
-    float GetPlayersFinishedLevelHealth(int, int);
-    void SetPlayersFinishedLevelAmmo(int, int, EWeaponTypes, unsigned int);
-    void SetPlayersFinishedLevelHealth(int, int, float);
-    void SetPlayersFinishedLevelSuccessfully(int, int);
-    MPPlayerStatsView* GetMPPlayerStats(int);
-    int Get_MPPlayerScore(int);
-    void Add_MPPlayerKilled(int, int);
-
-    unsigned char unknown0000[336];
-    unsigned int m_levelTimer;
-    unsigned char unknown0154[260];
-    FinishedLevelView m_finished[6][4];
-    unsigned char unknown13f8[28];
-    int m_activeWindowCount;
-    unsigned char unknown1418[16];
-    int m_scoreLimit;
-    unsigned char unknown142c[4];
-    int m_scoreLimitOn;
-    unsigned char unknown1434[152];
-    MPPlayerStatsView m_mpStats[8];
-};
+#include "game/CShellMenu.h"
 
 __declspec(weak) void iDebugMsg(const char*, ...) {
 }
 
 void CShellMenu::UpdateLevelTimer(CPlayerObject* player, unsigned int elapsed) {
     if (!player->m_weaponHidden)
-        m_levelTimer += elapsed;
+        m_levelStats.m_levelTimer += elapsed;
 }
 
 void CShellMenu::ResetLevelTimer() {
-    m_levelTimer = 0;
+    m_levelStats.m_levelTimer = 0;
 }
 
 bool CShellMenu::ShouldIUsePlayersFinishedLevelData(int mission, int level) {
@@ -173,7 +128,7 @@ void CShellMenu::Add_MPPlayerKilled(int killer, int victim) {
         if (team == g_scene.GetPlayer(i)->GetTeam())
             m_mpStats[i].teamScore = total;
     }
-    if (m_scoreLimitOn && m_scoreLimit <= total)
+    if (m_useScoreLimit && m_scoreLimit <= total)
         g_bMPEndLevel = 1;
     int best = -32767;
     for (int i = 0; i < m_activeWindowCount; i++) {

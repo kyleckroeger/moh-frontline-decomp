@@ -82,18 +82,7 @@ public:
     unsigned long m_reg;
 };
 
-class CShellMenu {
-public:
-    void LoadData();
-    void SaveData();
-    bool CheckDataCRC(unsigned char*, int, unsigned long) const;
-    inline unsigned long DataCRC(unsigned char*, unsigned long) const;
-
-    unsigned char m_savedData[6364];
-    unsigned long m_crc;
-    unsigned char m_afterSaved[12]; /* first member after the saved data */
-    bool m_dataLoaded;
-};
+#include "game/CShellMenu.h"
 
 void CShellMenu::LoadData() {
     LoadElf* elf = LoadElf::Get();

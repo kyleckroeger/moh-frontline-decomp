@@ -22,15 +22,6 @@ public:
 
 extern CInputMgr g_inputMgr;
 
-struct ControllerOptionsView {
-    signed char m_settings[4];
-
-    signed char Get(int index) { return this == 0 ? -1 : m_settings[index]; }
-    void Set(int index, unsigned char value) {
-        if (this)
-            m_settings[index] = value;
-    }
-};
 
 void AEMS_SendEvent(void*);
 
@@ -39,33 +30,10 @@ struct ShellSoundEvent {
     int sound;
 };
 
-class CShellMenu {
-public:
-    void PlayShellSound(int);
-    void CompletedAnotherObjective();
-    void ChangeNewGameSignStatus();
-    unsigned char GetCrosshairStatus();
-    void InitControllerFromOptions();
-    int PassControllerOptionsSettingToIStudio(int*);
-    void SetupControllerOptionsSettings(int*);
-
-    unsigned char unknown0000[14];
-    unsigned char m_objectivesCompleted;
-    unsigned char unknown000f[517];
-    ControllerOptionsView m_options;
-    unsigned char m_flag536_0 : 1;
-    unsigned char m_flag536_1 : 1;
-    unsigned char m_flag536_2 : 1;
-    unsigned char m_flag536_3 : 1;
-    unsigned char unknown536 : 4;
-    unsigned char unknown0219[59];
-    bool m_newGameSign;
-    unsigned char unknown0255[5811];
-    bool m_soundEnabled;
-};
+#include "game/CShellMenu.h"
 
 void CShellMenu::PlayShellSound(int sound) {
-    if (m_soundEnabled) {
+    if (m_shellOn) {
         ShellSoundEvent event = {11, 0};
         event.sound = sound;
         AEMS_SendEvent(&event);
@@ -113,5 +81,5 @@ void CShellMenu::SetupControllerOptionsSettings(int* settings) {
     m_options.Set(1, settings[1]);
     m_options.Set(2, settings[2]);
     m_options.Set(3, settings[3]);
-    m_flag536_3 = 1;
+    m_difficultyLocked = 1;
 }

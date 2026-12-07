@@ -58,21 +58,8 @@ class BPDLightVolume;
 
 
 
-enum EShotLocations {};
 
-class CShellMenu {
-public:
-    void Set_shotsFired(unsigned int, bool);
-    void Set_hits(unsigned int, bool);
-    void Set_hitsTaken(unsigned int, bool);
-    void Set_enemiesKilled(unsigned int, bool);
-    void Set_shotLocation(unsigned int, EShotLocations, bool);
-    void Add_MPShotFired(int, int);
-
-    unsigned char unknown0000[15];
-    bool levelWon;
-    unsigned char unknown0010[6608];
-};
+#include "game/CShellMenu.h"
 
 struct StringTableEntryView {
     const char* text;
@@ -85,7 +72,6 @@ struct StringTableView {
     int count;
 };
 
-extern CShellMenu g_Shell;
 extern unsigned int g_uiGameState;
 extern StringTableView umTable;
 extern const char* g_HintTextArray[][3];
@@ -115,7 +101,7 @@ void BIFunc_ScaleRel(int** stack, void* object) {
 }
 
 void BIFunc_EndLevel(int** stack, void*) {
-    g_Shell.levelWon = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1)) != 0;
+    g_Shell.m_complete = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1)) != 0;
     DestroyBuddyDataStructures();
     g_uiGameState |= 1;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;

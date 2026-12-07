@@ -79,15 +79,7 @@ extern BSObjectView* g_pBSObject;
 extern TriggerObject_struct g_pTriggerObjects[2000];
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
-class CShellMenu {
-public:
-    int Get_currentMission();
-    int Get_currentStage();
-
-    unsigned char unknown0000[5148];
-    int m_mpMission;
-    int m_mpLevel;
-};
+#include "game/CShellMenu.h"
 
 #include "game/CPlayerObject.h"
 
@@ -105,7 +97,6 @@ extern SoundSchedule g_SoundSchedule;
 #include "game/CScene.h"
 
 
-extern CShellMenu g_Shell;
 extern CScene g_scene;
 extern bool g_bInMultiplayerMode;
 extern int g_CurrentMission;
@@ -141,7 +132,7 @@ void BIFunc_LoadOneShotSoundBank(int** stack, void*) {
     int level;
     if (g_bInMultiplayerMode) {
         mission = g_Shell.m_mpMission;
-        level = g_Shell.m_mpLevel;
+        level = g_Shell.m_mpStage;
     } else {
         mission = g_Shell.Get_currentMission();
         level = g_Shell.Get_currentStage();

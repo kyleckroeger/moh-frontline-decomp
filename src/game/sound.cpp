@@ -182,17 +182,8 @@ public:
 extern SoundSchedule g_SoundSchedule;
 
 /* inferred: the shell's subtitle flag (+536) and multiplayer music track (+5176) */
-class CShellMenu {
-public:
-    unsigned int Get_LanguageSubtitleIndex();
+#include "game/CShellMenu.h"
 
-    unsigned char unknown0000[536];
-    bool m_subtitles : 1;
-    unsigned char unknown0219[4639];
-    int m_musicTrack;
-};
-
-extern CShellMenu g_Shell;
 extern bool g_bInMultiplayerMode;
 
 class CScreen {

@@ -39,23 +39,8 @@ void DebugMsg(const char*, ...);
 #include "game/CPlayerObject.h"
 
 
-class CShellMenu {
-public:
-    int Get_currentMission();
-    int Get_currentStage();
-    unsigned char Get_currentDifficulty();
-    bool ShouldIUsePlayersFinishedLevelData(int, int);
-    float GetPlayersFinishedLevelHealth(int, int);
+#include "game/CShellMenu.h"
 
-    unsigned char unknown0000[5148];
-    int mpMission;
-    int mpStage;
-    unsigned char unknown1424[24];
-    int mpHealth[4];
-    unsigned char unknown144c[400];
-};
-
-extern CShellMenu g_Shell;
 extern CPlayerObject* g_pPlayers[4];
 extern bool g_bInMultiplayerMode;
 
@@ -85,8 +70,8 @@ BSGO_Player* CreatePlayer(TriggerObject_struct* trigger, int index) {
     script->m_proximityData[3] = 0;
     script->m_proximityData[2] = 0;
     if (g_bInMultiplayerMode) {
-        mission = g_Shell.mpMission;
-        stage = g_Shell.mpStage;
+        mission = g_Shell.m_mpMission;
+        stage = g_Shell.m_mpStage;
     } else {
         mission = g_Shell.Get_currentMission();
         stage = g_Shell.Get_currentStage();
@@ -110,7 +95,7 @@ BSGO_Player* CreatePlayer(TriggerObject_struct* trigger, int index) {
             break;
         }
     } else if (g_bInMultiplayerMode) {
-        health = g_Shell.mpHealth[player->m_controller];
+        health = g_Shell.m_handicaps[player->m_controller];
     } else {
         health = record->health;
     }

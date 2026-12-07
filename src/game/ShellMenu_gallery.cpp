@@ -14,16 +14,7 @@ extern "C" void* memcpy(void*, const void*, unsigned long);
 #include "game/Cheats.h"
 
 
-class CShellMenu {
-public:
-    int GetSecretsStatus(int*);
-    void SetGlobalCheatStructure();
-    int GetGalleryMoviesUnlocked(int*, int*);
-
-    unsigned char unknown0000[5116];
-    unsigned char m_moviesUnlocked[12];
-    unsigned char m_extrasUnlocked[5];
-};
+#include "game/CShellMenu.h"
 
 void CShellMenu::SetGlobalCheatStructure() {
     int status[10];

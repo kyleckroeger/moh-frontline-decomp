@@ -185,17 +185,7 @@ struct KeyMapView {
 };
 extern KeyMapView g_config_keymap[4];
 
-class CShellMenu {
-public:
-    void Set_currentControllerSetting(unsigned char);
-    void RetrieveShellControllerButtons(char*, int);
-    unsigned char Get_currentControllerSetting();
-    void CopyControllerButtons(char*, int);
-    void PlayShellSound(int);
-
-    unsigned char unknown0000[0x19dc];
-};
-extern CShellMenu g_Shell;
+#include "game/CShellMenu.h"
 
 #include "game/CInputManager.h"
 

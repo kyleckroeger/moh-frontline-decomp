@@ -28,24 +28,8 @@ struct LibraryInfoView {
 
 extern LibraryInfoView* LibraryInfo;
 
-struct AudioOptionsView {
-    signed char m_settings[3];
 
-    signed char Get(int index) { return this == 0 ? -1 : m_settings[index]; }
-};
-
-class CShellMenu {
-public:
-    void NullOutJournalSpritesFromLibrary();
-    int PassAudioSettingToIStudio(int*);
-
-    unsigned char unknown0000[40];
-    AudioOptionsView m_audio;
-    unsigned char unknown002b[6527];
-    signed char m_journalPage;
-    signed char m_journalEntry;
-    signed char m_journalSpriteCounts[24];
-};
+#include "game/CShellMenu.h"
 
 void CShellMenu::NullOutJournalSpritesFromLibrary() {
     signed char count;

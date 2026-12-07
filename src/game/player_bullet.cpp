@@ -41,17 +41,9 @@ inline float ScaleDamage(float damage, float scale) { return scale * damage; }
 #include "game/Cheats.h"
 
 
-enum EShotLocations {};
 
-class CShellMenu {
-public:
-    void Add_MPShotLocation(int, int, int, EShotLocations);
+#include "game/CShellMenu.h"
 
-    unsigned char unknown0000[5172];
-    int m_friendlyFire;
-};
-
-extern CShellMenu g_Shell;
 
 #include "game/CInputManager.h"
 

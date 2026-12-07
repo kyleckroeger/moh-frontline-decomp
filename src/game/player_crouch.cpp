@@ -49,16 +49,9 @@ struct PlayerSoundEvent {
 
 
 class CShellMenu;
-enum EShotLocations {};
 
-class CShellMenu {
-public:
-    void Add_MPShotLocation(int, int, int, EShotLocations);
+#include "game/CShellMenu.h"
 
-    unsigned char unknown0000[0x19dc];
-};
-
-extern CShellMenu g_Shell;
 
 
 class CPlayerObject;

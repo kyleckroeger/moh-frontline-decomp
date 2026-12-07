@@ -3165,3 +3165,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hC3] AIObject_visionseek; CPlane.h ctor/Dist, cdbobject_intersect, cdbobject_trigroups moved
 2026-12-07 [port hA12] project_build file-duplicate stripped objects (au, with test); AIFilter_soldier_dtor onto CAIFilterObject.h
 2026-12-07 [port hA12] scene_visit onto the shared headers (FindExclusion/Matches z3; CStaticObject::IsMoving)
+2026-12-07 [port hB9] CShellMenu.h: 39 of 75 own views moved

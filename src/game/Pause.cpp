@@ -67,14 +67,7 @@ struct _spritepolyvert {
 
 #include "game/IStudio.h"
 
-class CShellMenu {
-public:
-    void CompletedAnotherObjective();
-    unsigned int Get_currentMission();
-    unsigned int Get_currentStage();
-
-    unsigned char data[6620];
-};
+#include "game/CShellMenu.h"
 
 class CDeviceManager {
 public:
@@ -129,7 +122,6 @@ struct ObjectiveTextTableView {
     int count;
 };
 
-extern CShellMenu g_Shell;
 extern bool g_bInMultiplayerMode;
 extern int g_NumPlayers;
 extern CScene g_scene;

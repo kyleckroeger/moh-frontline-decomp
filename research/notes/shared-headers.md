@@ -2745,3 +2745,31 @@ fiber, box_testtriangle, cdbgeom_volbox need their own CVector3/CLine3/CVolBox v
   scene_visit's ExcludeCollision; the state/flag view was CStaticObject's own +0x104/+0x1e0). ISceneNode's inline
   GetPosition now emits a weak copy whose 0.0f enters the .sdata2 pool first: pool reference re-based
   (scratch/port1/hA12/repool.py). header_change: 123 CStaticObject.h/CScene.h users unchanged.
+- hB9 batch 6: new include/game/CShellMenu.h (6620 bytes = g_Shell; the 133 member functions from the mangled names,
+  result types from their defining fragments; no virtuals). Layout from ShellMenu_ctor/_cardquery (the complete
+  views) with the save data up to m_crc (+0x18dc); member names from the defining fragments or the majority of views
+  (decision (c)), the accessors' names deciding m_currentMission/Stage/Difficulty/ControllerSetting and
+  m_language/m_languageSuffix/m_languageSubtitleIndex (ctor's "SetGameType" sets the language suffix "", "s", "i").
+  Nested record types: StarLevelsInBits and UnlockedLevelsInBits (mangled; ShellMenu_stars/_unlock's bit-fields),
+  ShellSecretsInBits/ShellMedalsInBits (+0x14/+0x18), AudioOptionsView, ControllerOptionsView, ShellStatsView
+  (m_totalStats +0x2c, m_levelStats +0x120), FinishedLevelView m_finished[6][4], MPPlayerView m_players[4],
+  MPPlayerStatsView m_mpStats[4] (all "View" names inferred). 39 of 75 own views moved (scratchpad mover: view members
+  renamed to header paths by offset/bit/size; 10 relabelled, decision (p)). DataCRC (the save data's CRC-32, no
+  symbol) is declared inline in the header and defined with the same body by ShellMenu_load and _fade (as (z3)). The rest need header inlines (the
+  card-slot helper IsSlotOpen/SelectCardPort, DataCRC, SetFlag, Store, DeleteGame, ShowFormatting, the ctor's
+  InitButtons/ResetPlayer(s)/SetGameType), or have views of a nested record that group bits/types differently
+  (StarLevelsInBits/UnlockedLevelsInBits as bytes, MPPlayerStatsView fields, m_controllers at +0x145f/+0x1460), or
+  Moh2's static InitControllerFromOptions (the defining body uses this): list in scratch/port1/hB9/notes.md.
+
+### Where hB9 stopped (2026-12-07)
+Landed (details scratch/port1/hB9/notes.md): 2c2f100c (ar) player_weapon_object_head owns __vt__19CPlayerWeaponObject;
+aa6616fa (as) CLightVolumeManager 24 bytes; c409a8d8 bsbifunc_mood, CSoundTable.h; IStudio.h, CUserMessageTable.h,
+CMemoryCard.h; CShellMenu.h with 39 of 75 own views. Left, in order of value:
+- CShellMenu's other 37 views (list and reasons in scratch/port1/hB9/notes.md). The tool: scratch/port1/hB9/sm/mover.py
+  UNIT (moves a view by offset/bit/size onto the header paths; regenerate sm/lay.txt with clang -fdump-record-layouts
+  after a header change). Most need the views' in-class helpers as header inlines (ruling 11), some of which use
+  DebugMsg/strncmp, so the header would need those declared; StarLevelsInBits/UnlockedLevelsInBits byte views
+  (cheatall, buttons, shellinit, unlock) group the bits differently from the defining unsigned-int records.
+- CMemoryCard: ShellMenu_card, _cardsize, _cardquery (callers' result types), MemoryCardGC (SDK CARDFileInfo).
+- CWeapon's 7 own views and the thrownbullet/projectilebullet/Moh2 views still wait on their own CVector3/ISceneNode
+  views (try_header CWeapon: no_compile in the other classes' headers).

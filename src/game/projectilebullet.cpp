@@ -421,15 +421,8 @@ enum EProjectileBulletTypes {};
    +52, tracer width at +56) */
 #include "game/BulletProperties.h"
 
-class CShellMenu {
-public:
-    unsigned int Get_currentMission();
-    unsigned int Get_currentStage();
+#include "game/CShellMenu.h"
 
-    unsigned char unknown0000[0x19dc];
-};
-
-extern CShellMenu g_Shell;
 
 #include "game/Cheats.h"
 

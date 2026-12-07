@@ -62,15 +62,8 @@ public:
 
 extern CScene g_scene;
 
-class CShellMenu {
-public:
-    unsigned int Get_currentMission();
-    unsigned int Get_currentStage();
+#include "game/CShellMenu.h"
 
-    unsigned char unknown0000[6624];
-};
-
-extern CShellMenu g_Shell;
 extern bool g_bInMultiplayerMode;
 
 unsigned short GetAzimuth(CVector3, const CPlayerObject*);

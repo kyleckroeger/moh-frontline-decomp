@@ -101,14 +101,8 @@ public:
 
 
 /* inferred: the shell's team-play flag */
-class CShellMenu {
-public:
-    unsigned char unknown0000[5172];
-    int m_teamPlay;
-    unsigned char unknown1438[1444];
-};
+#include "game/CShellMenu.h"
 
-extern CShellMenu g_Shell;
 extern bool g_bInMultiplayerMode;
 
 #include "game/CScene.h"
@@ -294,7 +288,7 @@ bool CImpact::Visit(ISceneNode& node) {
             int team = node.GetScriptObject()->m_user->m_data->m_team;
             if (node.AsSoldierObject() && team == 0)
                 return false;
-            if (node.AsPlayerObject() && g_Shell.m_teamPlay == 0) {
+            if (node.AsPlayerObject() && g_Shell.m_friendlyFire == 0) {
                 if (m_owner->AsPlayerObject()->m_team == node.AsPlayerObject()->m_team)
                     return false;
             }

@@ -191,12 +191,7 @@ extern BSObject* g_pBSObject;
 enum EScriptBulletType {};
 int GetMPWeaponPrompt(EScriptBulletType);
 /* inferred: g_Shell's size (addressed absolutely, not through r13) */
-class CShellMenu {
-public:
-    void Add_MPPlayerKilled(int, int);
-    unsigned char unknown[0x19dc];
-};
-extern CShellMenu g_Shell;
+#include "game/CShellMenu.h"
 
 void BIFunc_UpdateFragCount(int** sp, void*) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].m_numArgs;

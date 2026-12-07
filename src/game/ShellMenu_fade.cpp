@@ -86,15 +86,7 @@ public:
     unsigned long m_reg;
 };
 
-class CShellMenu {
-public:
-    int FadeTheVolume(int);
-    bool CheckDataCRC(unsigned char*, int, unsigned long) const;
-    inline unsigned long DataCRC(unsigned char*, unsigned long) const;
-
-    unsigned char m_savedData[6364];
-    unsigned long m_crc;
-};
+#include "game/CShellMenu.h"
 
 int CShellMenu::FadeTheVolume(int volume) {
     int previous = 0;

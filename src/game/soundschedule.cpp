@@ -67,16 +67,9 @@ static inline float ObjectVelocityLength(const CStaticObject* o) {
 
 #include "game/CScene.h"
 
-class CShellMenu {
-public:
-    unsigned char unknown0000[16];
-
-    unsigned int Get_currentStage();
-    unsigned int Get_currentMission();
-};
+#include "game/CShellMenu.h"
 
 extern CScene g_scene;
-extern CShellMenu g_Shell;
 extern bool g_bInMultiplayerMode;
 unsigned short GetAzimuth(CVector3, const CPlayerObject*);
 int AEMS_UpdateEvent(void*, int);

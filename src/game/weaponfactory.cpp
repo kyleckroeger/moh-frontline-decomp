@@ -42,14 +42,8 @@ void TLT_CloseFile(void*);
 
 void* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
-class CShellMenu {
-public:
-    unsigned char Get_currentDifficulty();
+#include "game/CShellMenu.h"
 
-    unsigned char unknown0000[0x19dc];
-};
-
-extern CShellMenu g_Shell;
 extern bool g_bInMultiplayerMode;
 
 inline void ChangeEndian(short& value) {

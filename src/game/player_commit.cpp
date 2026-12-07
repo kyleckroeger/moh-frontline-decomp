@@ -80,14 +80,8 @@ float MathFunRandomReal(float, float);
 #include "game/CParticleSystem.h"
 
 
-class CShellMenu {
-public:
-    void Set_shotsFired(unsigned int, bool);
+#include "game/CShellMenu.h"
 
-    unsigned char unknown0000[6620];
-};
-
-extern CShellMenu g_Shell;
 
 #include "game/CScene.h"
 

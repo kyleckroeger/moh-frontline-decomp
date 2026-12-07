@@ -118,14 +118,8 @@ public:
     unsigned char unknown00[100];
 };
 
-class CShellMenu {
-public:
-    unsigned char Get_currentDifficulty();
+#include "game/CShellMenu.h"
 
-    unsigned char unknown0000[6620];
-};
-
-extern CShellMenu g_Shell;
 
 #include "game/Cheats.h"
 
