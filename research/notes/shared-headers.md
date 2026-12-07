@@ -3714,3 +3714,17 @@ UserInterface_* units (their FONT view: m_font, FONT_getrecta), CScreen's UserIn
 viewport (view-only members to resolve against CScreen.h), CParticleSystem's 5 particlesystem_* units (map their
 placeholder slots to CParticleSystem.h's names), CPublisher's setsubject/publisher (ISceneNode.h's IObserver/ISubject,
 hA header, (be)). Details: scratch/port1/hB13/notes.md.
+
+### viewport onto CScreen.h (hB13, 2026-12-07)
+viewport drops its CScreen view: slots vf28/vf24 are the header's GetWidth/GetHeight, its CScreenMode view's +0x18 is
+GXRenderModeObj::field_rendering (the header's m_mode). Byte-exact.
+rcmp_main drops its CScreen/_GXRenderModeObj views: g_screen is the header's CScreenFieldMode, the mode's +4/+8 are
+GXRenderModeObj::fbWidth/xfbHeight, and its "front buffer" at +0xf8 is the header's m_copyBuffer (decision (c)).
+
+### UserInterface_score, _bulletstats, _weaponname onto CFont.h (hB13, 2026-12-07)
+Their CFont views held the FONT handle as `int m_font`; on the header it is `FONT* m_font`, and their FONT_getrecta
+declarations take `struct FONT*` (as font.cpp's definition does; extern "C", so no symbol change). Byte-exact. Left
+for CFont: TibText (its FONT view), font_centeredf (dependencies).
+Addendum to "Where hB13 stopped": viewport and rcmp_main (CScreen) and the three UserInterface CFont units above landed
+after it. CScreen left: UserInterface_init (calls GetDepthBufferMax statically), scene_draw (GetTMViewToScreen and
+CDrawContext's constructor signature, CMatrix), sprite (labels), Moh2 (Q17).

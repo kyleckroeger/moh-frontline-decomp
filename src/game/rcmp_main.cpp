@@ -44,7 +44,6 @@ public:
     int m_state;
 };
 
-
 FRAMEWORK g_fw;
 class OPTION_PARSING_PLAYER;
 // The player RCMP_PlayMovie is showing (the .sbss word after g_fw).
@@ -67,24 +66,9 @@ extern int TIMERhz;
 void PRINT_string(const char*, ...);
 #define OS_BUS_CLOCK (*(unsigned int*)0x800000fc)
 
-struct _GXRenderModeObj {
-    unsigned char unknown00[4];
-    unsigned short m_width;
-    unsigned char unknown06[2];
-    unsigned short m_height;
-};
-class CScreen {
-public:
-    int GetWidth();
-    int GetHeight();
-    void Wait();
-    void Flip();
-    unsigned char unknown00[0xb0];
-    _GXRenderModeObj* m_mode;   // +0xb0
-    unsigned char unknownB4[0x44];
-    void* m_frontBuffer;        // +0xf8
-};
-extern CScreen g_screen;
+#include "game/CScreen.h"
+
+extern CScreenFieldMode g_screen;
 
 namespace RCMP {
 class DECODER;
@@ -324,12 +308,12 @@ void OPTION_PARSING_PLAYER::Play(bool readInput) {
     if (frame) {
         if (m_software) {
             _GXRenderModeObj* mode = g_screen.m_mode;
-            void* frontBuffer = g_screen.m_frontBuffer;
+            void* frontBuffer = g_screen.m_copyBuffer;
             m_display = RCMP::GCSW_VD_create(m_player->m_decoder, frame, mode, frontBuffer);
             static int FirstTime = 1;
             if (FirstTime) {
-                MEM_fill(frontBuffer, 0, mode->m_height * mode->m_width * 2);
-                DCStoreRange(frontBuffer, mode->m_height * mode->m_width * 2);
+                MEM_fill(frontBuffer, 0, mode->xfbHeight * mode->fbWidth * 2);
+                DCStoreRange(frontBuffer, mode->xfbHeight * mode->fbWidth * 2);
                 VISetBlack(0);
                 VIFlush();
                 FirstTime = 0;
@@ -424,7 +408,6 @@ void OPTION_PARSING_PLAYER::Play(bool readInput) {
 
 #include "game/CInputManager.h"
 
-
 extern CInputManager g_inputMgr;
 
 void OPTION_PARSING_PLAYER::ReadInput() {
@@ -470,7 +453,6 @@ void RCMP_PlayMovie(char* name, bool loop) {
         CurentOPPlayer->m_playing = false;
     }
 }
-
 
 void RCMP_Shutdown() {
     g_fw.Restore();

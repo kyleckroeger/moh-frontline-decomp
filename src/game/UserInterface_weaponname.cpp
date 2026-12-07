@@ -15,22 +15,9 @@
 // units.
 #include "game/CScreen.h"
 
+extern "C" void FONT_getrecta(struct FONT*, const char*, float*, float*, float*, float*);
 
-extern "C" void FONT_getrecta(int, const char*, float*, float*, float*, float*);
-
-class CFont {
-public:
-    CColor GetColor();
-    void SetColor(CColor);
-    void GetScale(float&, float&);
-    void SetScale(float, float);
-    void DrawText(float, float, const char*);
-
-    unsigned char unknown00[32];
-    int m_font;
-};
-
-
+#include "game/CFont.h"
 
 struct ViewportView {
     float scaleX;
@@ -48,12 +35,9 @@ struct PopUpMessageHandlerView {
 
 #include "game/CPlayerObject.h"
 
-
 #include "game/CScene.h"
 
-
 #include "game/UserInterface.h"
-
 
 extern bool g_bInMultiplayerMode;
 extern CScene g_scene;

@@ -3228,3 +3228,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hB13] dmesh, dmesh_bins onto CUcodeRenderBin.h
 2026-12-07 [port hB13] GameMessage, Pause, ShellMenu_mp, input_init onto CDeviceManager.h; anim_obj, impact_dtor, weapon onto CVolFiber.h; thrownbullet onto IVolume.h; AnimObjFactory onto CSprite.h
 2026-12-07 [port hB13] particlesystem, particlesystem_manager_dtor onto CUcodeRenderBin.h
+2026-12-07 [port hB13] viewport, rcmp_main onto CScreen.h; UserInterface_score/_bulletstats/_weaponname onto CFont.h

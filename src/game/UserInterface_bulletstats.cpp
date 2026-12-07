@@ -15,27 +15,15 @@ extern "C" {
 
 #include "game/CColor.h"
 
+extern "C" void FONT_getrecta(struct FONT*, const char*, float*, float*, float*, float*);
 
-extern "C" void FONT_getrecta(int, const char*, float*, float*, float*, float*);
-
-class CFont {
-public:
-    void SetColor(CColor);
-    void GetScale(float&, float&);
-    void SetScale(float, float);
-    void DrawText(float, float, const char*);
-
-    unsigned char unknown00[32];
-    int m_font;
-};
+#include "game/CFont.h"
 
 #include "game/_spritepolyvert.h"
 
 #include "game/CSprite.h"
 
-
 #include "game/CScreen.h"
-
 
 struct ViewportView {
     float scaleX;
@@ -48,12 +36,9 @@ struct ViewportView {
 
 #include "game/CWeapon.h"
 
-
 #include "game/CPlayerObject.h"
 
-
 #include "game/CScene.h"
-
 
 extern bool g_bInMultiplayerMode;
 extern int g_NumPlayers;
@@ -64,7 +49,6 @@ extern _spritepolyvert TempVerts[4];
 extern _spritepolyvert AmmoSpriteVerts[4];
 
 #include "game/UserInterface.h"
-
 
 static inline float AddScaled(float b, float e, float s) { return b + e * s; }
 static inline float Scaled(float e, float s) { return e * s; }

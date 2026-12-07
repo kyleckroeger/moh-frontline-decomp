@@ -14,33 +14,11 @@ unsigned long VIGetNextField(void);
 // aligned (16 bytes with padding); the original declaration is not known.
 #include "game/CVector3.h"
 
-
 #include "game/CMatrix.h"
 
-
-struct CScreenMode {
-    char field0[24];
-    unsigned char field18;
-};
-
-class CScreen {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual int vf24();
-    virtual int vf28();
-
-    char field4[0xAC];
-    CScreenMode* m_mode;
-};
+#include "game/CScreen.h"
 
 #include "game/CViewport.h"
-
 
 const CMatrix& CViewport::GetTMClipToView() const {
     if (!m_TMClipToViewValid) {
@@ -55,14 +33,14 @@ const CMatrix& CViewport::GetTMClipToView() const {
 }
 
 void CViewport::SetViewport(CScreen& screen) const {
-    int width = screen.vf28();
-    int height = screen.vf24();
+    int width = screen.GetWidth();
+    int height = screen.GetHeight();
     float left = width * m_left;
     float top = height * m_top;
     float wd = width * m_width;
     float ht = height * m_height;
 
-    if (screen.m_mode->field18)
+    if (screen.m_mode->field_rendering)
         GXSetViewportJitter(left, top, wd, ht, 0.0f, 1.0f, VIGetNextField());
     else
         GXSetViewport(left, top, wd, ht, 0.0f, 1.0f);

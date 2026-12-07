@@ -18,30 +18,16 @@
 // rest of the file is in other units.
 #include "game/CScreen.h"
 
-
 extern "C" void* memcpy(void*, const void*, unsigned long);
 extern "C" int sprintf(char*, const char*, ...);
 extern "C" double floor(double);
-extern "C" void FONT_getrecta(int, const char*, float*, float*, float*, float*);
+extern "C" void FONT_getrecta(struct FONT*, const char*, float*, float*, float*, float*);
 
-class CFont {
-public:
-    void SetColor(CColor);
-    void GetScale(float&, float&);
-    void SetScale(float, float);
-    void DrawText(float, float, const char*);
-    void DrawTextCentered(float, const char*);
-
-    unsigned char unknown00[32];
-    int m_font;
-};
+#include "game/CFont.h"
 
 #include "game/_spritepolyvert.h"
 
 #include "game/CSprite.h"
-
-
-
 
 struct ViewportView {
     float left;
@@ -56,12 +42,9 @@ struct ViewportView {
 
 #include "game/CPlayerObject.h"
 
-
 #include "game/CScene.h"
 
-
 #include "game/UserInterface.h"
-
 
 extern int g_NumPlayers;
 extern CScene g_scene;

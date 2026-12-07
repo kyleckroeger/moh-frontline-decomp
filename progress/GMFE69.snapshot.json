@@ -488,7 +488,7 @@
     "src/game/UIStudio.c": "086ed4264066839e4a0ddf4211bca9fa4ebb0974555a0e6484aed93df53f95c5",
     "src/game/UserInterface.cpp": "62fb1dd575da12ebb00a43a10f615cbff863d70efc6120e5eb35085a4f9308ec",
     "src/game/UserInterface_block.h": "cfbcaf708db1fa9c84cb3998f81769b32aa7bc218affbffdb533f98ec1fbfcb6",
-    "src/game/UserInterface_bulletstats.cpp": "5b210d98a46881bb7803c2af5c2ce1fe532e5375913e493236c842a816e88bc9",
+    "src/game/UserInterface_bulletstats.cpp": "f213c09694ca1c6b3564019541a395cd0a3937b3ea9a1557132423e063203119",
     "src/game/UserInterface_compass.cpp": "70be39687a78559cee66b50329751818c8a5134988099feabb3c9a921882213c",
     "src/game/UserInterface_draw.cpp": "4be4580d879d939d507222d2efa171c0c2f85217df85662cde695ead7eb2e5d0",
     "src/game/UserInterface_drawcompass.cpp": "4dd12c619c1eab1e200c3d934b959e64fdbaa1fa3f0277d05849a5adc094d622",
@@ -496,10 +496,10 @@
     "src/game/UserInterface_hitstatus.cpp": "54e08acd0c404c6f727a8bc82cb910215829cc2555427f353a912acae0c7bd0b",
     "src/game/UserInterface_init.cpp": "baf93c7fb0c65857b2211d1cdc3af837d08be45f986cef478cae54f116a6e3f6",
     "src/game/UserInterface_radar.cpp": "73f768b1a440681f26da5e976d2f47cef5e1dc311576693b50157d512e48858e",
-    "src/game/UserInterface_score.cpp": "103838f26172ce38abd4d970aa3a922571c16f34454f364ad4c47fb19992964b",
+    "src/game/UserInterface_score.cpp": "2ccb2826043226ade0ababbc926d1530e825d9ba98c703d81ceedd28086dc914",
     "src/game/UserInterface_timestamp.cpp": "b47f36289eaff81241a599971d4247049be78f307853f591723243b232ee5c45",
     "src/game/UserInterface_update.cpp": "1e2545d93868b70c91c79a9be75aed607aa7c39b45b78fdccd867fac5c3c6415",
-    "src/game/UserInterface_weaponname.cpp": "35654529bc42fe012d11559771365372212aa008a98ed0128272636d38f37ae3",
+    "src/game/UserInterface_weaponname.cpp": "e91e5ab3a39d296247d9064ba94864e54732a4c9fcabd1533582b215d62f6939",
     "src/game/UserInterface_xfilestime.cpp": "63a2c7d259d369125ed387d1c9bf57f36ba76acae62f1460fb8bc8e829de9fab",
     "src/game/alarm.cpp": "c50cb1889bf7311d1b917558eed4784f527d39e85e62e37b5b1d3627d0998df3",
     "src/game/anim.cpp": "dd1a6a96e132f14b548d6a9fb5852f86ae552c0e23adbb9fb36d688120b695ed",
@@ -855,7 +855,7 @@
     "src/game/pumhandler.cpp": "03ff915384fbf83824fd04285759097f9432a5f86d8ceff624e47958dbac73a8",
     "src/game/quaternion.cpp": "79204251dd154b19828eca35d5d11c0d0c9ff30a4f003f9f6fafb3525c63bc6f",
     "src/game/quaternion_matrix.cpp": "1454a02f873acb3cefd920cd0c15d37a2e92e1efab2b9b588bb54f38fd6f9383",
-    "src/game/rcmp_main.cpp": "df3ca3ef32a5f1da1affae445e7952d78093a0b78ff1d83dedeb693633943f14",
+    "src/game/rcmp_main.cpp": "5b4801566ab0d56633553c6df513b8751b7e8245f204157dcdc01c141e8f3643",
     "src/game/rcmp_main_block.h": "86b0d7bad76a670b3e5800c5b2d9d2f351eca22e90a5347476fb4698cbb7c7d7",
     "src/game/rcmp_mpc_codec.cpp": "6636f5f5d0455a3d9327a692673b716e432f57b53336bd1ff52ff4b7c6ff07b8",
     "src/game/rcmpbase.cpp": "d75a630700ed5e2b3258ee3ab65fa2195d4644072141c9ca7a8856bb57db44bf",
@@ -930,7 +930,7 @@
     "src/game/toilet_hashmap.cpp": "72018d6bdef6dc6c9c8678545711107cd8c2ed9a1357d5a4237e62b90f42a4a0",
     "src/game/trig.cpp": "d1a822fa510ed8a71d640bd7ae13dd8648de829126e077e09d336089f0c3bf0b",
     "src/game/vector.cpp": "b60ecd61ac37fe51f2208ce3b7c92736a96cb9980f4bd3008ff7ac02570ffb57",
-    "src/game/viewport.cpp": "bc3e4caba6b38237bfea18667cbba1ae29b62dc0061d31153cf4da8e7792e999",
+    "src/game/viewport.cpp": "d69f9988a04de4292d4811d62a1921b26165dbb50f080b1a2210990774265b4d",
     "src/game/volume_query_test.cpp": "2551984cebb62f249ca162d0dfff7ac8c63be3616b4f93ea621c35d35784c2b1",
     "src/game/weapon.cpp": "b369dd44d198d16e3e1183d808310e7efdd1288979f7cfb4cc76fbeaa0640132",
     "src/game/weaponfactory.cpp": "789bd44b4849bf45460c077ae479d53a2ceb46f29f4f4c22223ef141aef1030f",
@@ -20076,8 +20076,8 @@
       "discarded_functions": [
         "RcmpMainBlockStrings__Fv"
       ],
-      "object_sha256": "f055d8c1101bb9047ee32a1a29510c09beb6c1e746a1678955be97849df46e3f",
-      "linked_sha256": "8419b73f852e79d67ca5a09ef8062825c4227b3d04a960d8f0f0a3b403bad265"
+      "object_sha256": "12561e56f05877e1021947ca1ce6086fdd807aa7d7f0f489fa7f7c60107fc21f",
+      "linked_sha256": "13b1cb1186508b4f46fba9e7414181c52f2b769c528ce106824cc3bd4058d09b"
     },
     {
       "id": "IStudio",
@@ -38037,8 +38037,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "f14a1b688ece35d6f56120dcb334cbc71676c7f70bea036c50a77e1b64d8bf23",
-      "linked_sha256": "7d867c7b4b400d9b27f46e17e2ecd2b075e6ffa5e19e72d6a3aab2682fca0213"
+      "object_sha256": "2e08311809069469299f8c8bb5f987817679739947650a260339e4a449b9e7d2",
+      "linked_sha256": "38f6aae099f44d24a38a8fc1203f38a08ab71efdb725df3d4cd77a6e8b37841f"
     },
     {
       "id": "spat2hdr",
