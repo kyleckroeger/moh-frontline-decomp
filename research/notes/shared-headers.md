@@ -3777,3 +3777,11 @@ Dot in d.v, box_sphere needs Set in d.c). A new inline in CVector3.h gets its sp
 (one_unit), not chosen by taste; includers spell d.v[i] and use d.c only where a unit is shown to need it (turn_cb's
 reference local). try_header.py's `_cvector3_view` re-spelling still writes x/y/z and needs the d.v form before
 CVector3 own views can be retried with it.
+
+### plane_ctor, AnimObjFactory, box_sphere, particlesystem dtor off their own CVector3 views (hC6, 2026-12-07)
+Unblocked by Q17 (B); hC4's moves (scratch/port1/hC4/unionB.patch) re-applied on a590eb3c, each VERIFIED with one_unit.
+- plane_ctor: own CVector3/CMatrix/CLine3/CPlane views replaced by the shared headers (GetDir -> GetDirection);
+  `include` added to its include_dirs.
+- AnimObjFactory: CVector3 view replaced; `CVector3::EndianSwap` (declared inline in CVector3.h) defined in the unit (z3).
+- box_sphere: CVector3 view replaced (Negate -> SetNegative, its void Normalize -> Unitize); its own CLine3 view stays.
+- particlesystem_cpropertyparticlesystem_dtor: CVector3 view replaced; its own CMatrix view stays.

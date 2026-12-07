@@ -15,20 +15,7 @@
 // manager views and the helper names are inferred.
 extern "C" int rand(void);
 
-union CVector3Pair {
-    double pair[2];
-    float v[4];
-};
-
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(float ax, float ay, float az) { d.v[0] = ax; d.v[1] = ay; d.v[2] = az; }
-    void Set(float ax, float ay, float az) { d.v[0] = ax; d.v[1] = ay; d.v[2] = az; }
-    CVector3(const CVector3& other) { d.pair[0] = other.d.pair[0]; d.pair[1] = other.d.pair[1]; }
-
-    CVector3Pair d;
-} __attribute__((aligned(8)));
+#include "game/CVector3.h"
 
 class CMatrix {
 public:

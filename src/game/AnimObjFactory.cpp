@@ -59,32 +59,13 @@ long long MathFunRandomI64(long long, long long);
 void DebugMsg(const char*, ...);
 void* DWI_alloc(const char*, int, int);
 
-class CVector3 {
-public:
-    CVector3() {}
-    void Set(float ax, float ay, float az) {
-        d.v[0] = ax;
-        d.v[1] = ay;
-        d.v[2] = az;
-    }
-    CVector3(float ax, float ay, float az) {
-        d.v[0] = ax;
-        d.v[1] = ay;
-        d.v[2] = az;
-    }
-    float& operator[](int i) { return d.v[i]; }
-    // inferred: always inlined in the original (no symbol)
-    void EndianSwap() {
-        ::EndianSwap(d.v[0], true);
-        ::EndianSwap(d.v[1], true);
-        ::EndianSwap(d.v[2], true);
-    }
-
-    union {
-        double pair[2];
-        float v[4];
-    } d;
-} __attribute__((aligned(8)));
+#include "game/CVector3.h"
+// inferred: always inlined in the original (no symbol); declared in CVector3.h (decision (z3))
+inline void CVector3::EndianSwap() {
+    ::EndianSwap(d.v[0], true);
+    ::EndianSwap(d.v[1], true);
+    ::EndianSwap(d.v[2], true);
+}
 
 #include "game/CVolBox.h"
 

@@ -403,7 +403,7 @@
     "src/game/AIStatus.cpp": "348735ada0aae6ea0d84cad06cfd798fcc8a7b6bfa03312b7289a5b7dcafbd0b",
     "src/game/AITankDoodad.cpp": "75dc222822aaf59e3f41e246e6492b917f8e49488026d0ac0db7d8d7e91c685a",
     "src/game/AITankObject.cpp": "167824622e209894235210895949423edbc6dddfca7ab977bd42f2d0657b3466",
-    "src/game/AnimObjFactory.cpp": "afd8887ccc62b417dbd74f311e3a5cce29e50efd57513ffda13fde13fe7e2ce7",
+    "src/game/AnimObjFactory.cpp": "9da2731ea68e39ed4fd7c9bf359c098fa3085aacb595067b791a145612e3deb9",
     "src/game/ConfigGC.cpp": "65624c633d4753ea72c5ae340fe0800741b1c15fd4b44ab9f8d8dd050007d0c8",
     "src/game/CoverPoint.cpp": "6543df862a43d1cff97aa960f9575641c6df1378c548eb06b7ffd5f33a201706",
     "src/game/CoverPoint_collision.cpp": "f062eee76f0a4ef31b82d0958d03a2289adf5017d9c407a241c2ee33ce643c47",
@@ -538,7 +538,7 @@
     "src/game/box_linedist.cpp": "4ab9ca8cb85d3c82356893fa320305910a626fcb8cc1b475c50597974f58ba69",
     "src/game/box_pointdist.cpp": "9a05bb8ac0e9bbd5d961a4cd25c52d315d4a613b0f6ff37bdad89508c08c681a",
     "src/game/box_setters.cpp": "2cb94b715f31f7df92615a836df0e9f982949e008dce5e39448cfc660edb38e6",
-    "src/game/box_sphere.cpp": "291ed26c24d41022249a07cf1c3815b5eda934dadd4ebd8f809d31844d6dcf78",
+    "src/game/box_sphere.cpp": "788a045fdf45cba8c87acd7815b8f5fcabde3056a270ad8849defbc69d093bea",
     "src/game/box_testtriangle.cpp": "6e53b407bc96bf60d28ba61e697fc4b4f8fa1d52f82d32262df1f4aea0671a46",
     "src/game/box_visibility.cpp": "58cb9b5aa09c71c2d78b18e9da914bccee982555f89c000e23e6652771685212",
     "src/game/bsbifunc.cpp": "0e1b35e41b242f8c212a2b506ba4d94a5c07ce1e7160bbe9cba7ac66b1ca7ce2",
@@ -787,7 +787,7 @@
     "src/game/particlesystem_cinstancedparticlesystem_dtor.cpp": "389b1fbc313aaaf9cacdcf6a93f16d43de2a189ffcf50144672f5d04c5d324e2",
     "src/game/particlesystem_color.cpp": "be4e0407ddab250ea9c3d1ce389ebe64534b90773e0e2933538acb9fab1ff1c8",
     "src/game/particlesystem_cparticlesystem_dtor.cpp": "183b5d2520fc31e191427f280c360791836a253d602259a04aa621a29e1b4e1a",
-    "src/game/particlesystem_cpropertyparticlesystem_dtor.cpp": "2726292d8a77850bd1ecaadf32703ba897fa241e9361957cad507a40799c8831",
+    "src/game/particlesystem_cpropertyparticlesystem_dtor.cpp": "73f49196e136343910492fc78744eb3511a24d39ca4e30d22322cdaa1d7a6d1a",
     "src/game/particlesystem_create.cpp": "8376c4ef6846f136ee4e7406bece4e09d68b03633d336a0f022a3564a81e6060",
     "src/game/particlesystem_emit.cpp": "9e854c2171c6bc1ca1baf3ff17f6396cffe47aa0474ecfbd80cde32bcc2259a0",
     "src/game/particlesystem_link.cpp": "4bafaaec9ae841dec30babf8f43dfb6e2de12d46f06143bc6761baaf594ab1ec",
@@ -802,7 +802,7 @@
     "src/game/particlesystem_texture.cpp": "73b604514db370d44cf6949388d9296b2c1c20642eb80895a267c86e366e2f32",
     "src/game/particlesystem_texturebin_dtor.cpp": "a14666ef47fae14bbc730de3b169c5847cb40bdbfc4b440d6ecf23db8507f9e6",
     "src/game/particlesystem_visible.cpp": "7da851b00b602f6652b055dfb3a8578d2c6c328536891fad92e1a1f7cf41b468",
-    "src/game/plane_ctor.cpp": "7aee56bff805ef1115a9d56238266d91276c2956dc8d2d7b2befaea40b58a263",
+    "src/game/plane_ctor.cpp": "e3347ec6e44fcb27ddd7d14278465bcffd42318c33ee7e26fabdc1291f5edb5a",
     "src/game/player.cpp": "883769235ec8595c8caab97cf26eb853d030d0aa82c5bb0ef730345cc7cad592",
     "src/game/player_begincrouch.cpp": "8a457a151d52feee9f1e71441a4793c35a5ae26eccd728c6cf4ba89cadce1413",
     "src/game/player_beginupdate.cpp": "c0ac9529b17e2d5b05d2be4cd9e5a2d43ad49d57fa2d48e4943ad1f9b152aa77",
@@ -2270,7 +2270,7 @@
     "config/GMFE69/path_sort.json": "6eecac91d887c0111611cbd2ac214eb115076fb20fb06438c9f44a5014fa461e",
     "config/GMFE69/path_stop.json": "4e029fd940b132d446cb765e806b7f480990b5e7e5cabf44a88e84c1a67ac6f0",
     "config/GMFE69/pathxSND.json": "af4ca96f5dfd16ae1aaf493a06f8516f7b4b00ca45f7fbbcf4823b8b48dab0dc",
-    "config/GMFE69/plane_ctor.json": "79715ed7dd0f6d88fc002492492c922439a221eb717ce21c170d42fc57946502",
+    "config/GMFE69/plane_ctor.json": "1c24c20931e5a623a7537432a56b84c1e2e86720da82e42ed7de7c3767b94ea1",
     "config/GMFE69/player.json": "d2c12a723095a5a9c84776d05f2362fce063b2dde6b3d746313f8071cf005eb1",
     "config/GMFE69/player_begincrouch.json": "b0a57d7d4d422a0d6ec884943318bcd082f76be444aab8f219c78c0cc0cd20c5",
     "config/GMFE69/player_beginupdate.json": "8d63e9fa19210fa6f3b34d5d008a1973781ade1f239be731173ff9b27d01ec8c",
@@ -20989,7 +20989,7 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "a8d349c497510a5ea99f2b0e5ebb2080d23c52a1da3611f68cc451c3efe5d20c",
+      "object_sha256": "6bc7163f05a8273c47f4146f536aaa683214efff339e2d8759cdf27d3efa1fa7",
       "extab_patches": [
         {
           "unit": "AnimObjFactory",
@@ -21000,7 +21000,7 @@
           "original": "2500"
         }
       ],
-      "linked_sha256": "324f3068d5a2b5cf932fdd13750bb8761a9f5145ced55dce24342810ae00b127"
+      "linked_sha256": "5e1d26aa69e81826b18a88ab005ec8f8c96c78398edc015978aeec522f30ca7b"
     },
     {
       "id": "anim_callback",
@@ -30819,8 +30819,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "5bcb67bc2540afc95f4dca1fad5f619daa727ba7037b593085d5c11dfdecea95",
-      "linked_sha256": "ed40af1ae55198c4e4f770643e7fc3c422d66e506d8c794b87c72e9b908e2cd4"
+      "object_sha256": "84790fe37f05b345ab35d01079fc2ea1f1850a1b3024b99234dd253a5b59ce03",
+      "linked_sha256": "314041bed51b2063b797de9f34467392e1b0c93236653f51b00d89cc4e7c7175"
     },
     {
       "id": "particlesystem_cinstancedparticlesystem_dtor",
@@ -33213,8 +33213,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "1848228acd28db7560bb142db6c87e62067c34ab8d5249b72783cb0519f10880",
-      "linked_sha256": "d51cca62a3e81767b5637cc42a1e180cd774ba11adfa8cf9556169883415ea08"
+      "object_sha256": "9572a7285b0761936b42a1943b589b1f9961d94e5b22f10b28e1f48ab69fb852",
+      "linked_sha256": "93b29ec2e0a1b1e71706185ae1653e44350c0a5cc5c52b52d381949a640a5581"
     },
     {
       "id": "AIFilter_soldier_ctor",
@@ -42915,8 +42915,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "b3f08131d2e3c35b939c54b75b1ab673cb13396239752657f33d88e86bc073df",
-      "linked_sha256": "84bbad27ffae66662132064898266d1e0cd1bd6189b378de4b6ba7409059867c"
+      "object_sha256": "e85cbc1c3dc0a594123d1c41b876f67234359d7caf401e1bd8fade3844a4ab62",
+      "linked_sha256": "0ee8774965ef3dc7c1484f5242913a3d1b657e48ab64f8e79f208dc30f8755b3"
     },
     {
       "id": "gcscratchpad",

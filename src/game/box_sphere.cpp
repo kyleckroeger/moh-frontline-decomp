@@ -26,44 +26,7 @@ class CCDBObject;
 class CWorldVolume;
 class CAnimatedVolume;
 
-union CVector3Data {
-    double pair[2];
-    struct { float x, y, z, w; } c;
-};
-
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(float x, float y, float z) {
-        d.c.x = x;
-        d.c.y = y;
-        d.c.z = z;
-    }
-    void Normalize() {
-        float length = sqrtf(LengthSq());
-        if (length != 0.0f) {
-            d.c.x *= 1.0f / length;
-            d.c.y *= 1.0f / length;
-            d.c.z *= 1.0f / length;
-        }
-    }
-    void Scale(const CVector3& v, float k) {
-        d.c.x = k * v.d.c.x;
-        d.c.y = k * v.d.c.y;
-        d.c.z = k * v.d.c.z;
-    }
-    void Sub(const CVector3& a, const CVector3& b) { d.c.x = a.d.c.x - b.d.c.x; d.c.y = a.d.c.y - b.d.c.y; d.c.z = a.d.c.z - b.d.c.z; }
-    void Add(const CVector3& o) { d.c.x += o.d.c.x; d.c.y += o.d.c.y; d.c.z += o.d.c.z; }
-    void Negate(const CVector3& v) {
-        d.c.x = -v.d.c.x;
-        d.c.y = -v.d.c.y;
-        d.c.z = -v.d.c.z;
-    }
-    float Dot(const CVector3& o) const { return d.c.x * o.d.c.x + d.c.y * o.d.c.y + d.c.z * o.d.c.z; }
-    float LengthSq() const { return d.c.x * d.c.x + d.c.y * d.c.y + d.c.z * d.c.z; }
-
-    CVector3Data d;
-} __attribute__((aligned(8)));
+#include "game/CVector3.h"
 
 class CLine3 {
 public:
@@ -213,7 +176,7 @@ int CVolBox::TestCollision(const CVolSphere& sphere, CCollision& collision, bool
             contact.m_normal.d.c.x = xx * normal.d.c.x + yx * normal.d.c.y + zx * normal.d.c.z;
             contact.m_normal.d.c.y = xy * normal.d.c.x + yy * normal.d.c.y + zy * normal.d.c.z;
             contact.m_normal.d.c.z = xz * normal.d.c.x + yz * normal.d.c.y + zz * normal.d.c.z;
-            contact.m_normal.Normalize();
+            contact.m_normal.Unitize();
             contact.m_position.d.c.z = xz * closest.d.c.x + yz * closest.d.c.y + zz * closest.d.c.z;
             contact.m_position.d.c.x = xx * closest.d.c.x + yx * closest.d.c.y + zx * closest.d.c.z;
             contact.m_position.d.c.y = xy * closest.d.c.x + yy * closest.d.c.y + zy * closest.d.c.z;
