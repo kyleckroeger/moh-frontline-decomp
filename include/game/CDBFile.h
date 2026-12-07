@@ -30,10 +30,10 @@ struct CDBVector {
     float x, y, z;
 };
 
-// The triangle's info word (+12), as a word: bits 31..21, the texture-swap index (bits 20..10,
-// negative = none), bits 9..0.
+// The triangle's info word (+12), as a word: bits 31..21, the surface type (a CSurfaceType index in every
+// reader, decision (cv)), bits 20..10, the texture-swap index (negative = none), bits 9..0.
 struct CDBTriTexIndex {
-    int m_other : 11;
+    int m_surface : 11;
     int m_index : 11;
     int m_rest : 10;
 };

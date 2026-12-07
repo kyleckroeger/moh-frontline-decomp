@@ -50,7 +50,7 @@ public:
     CAIObject* m_target;
     unsigned char unknown0c8[40];
     CAIFilterRealPosition m_unknown0f0;
-    unsigned char unknown0fc[84];
+    unsigned char unknown100[80];
     CAIFilterRealPosition m_unknown150;
 };
 

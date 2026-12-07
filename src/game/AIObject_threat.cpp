@@ -43,7 +43,7 @@ public:
     CAIFilterObject* m_filterObject;
     unsigned char unknown00c[12];
     CAIFilterRealPosition m_position;
-    unsigned char unknown024[396];
+    unsigned char unknown028[392];
     unsigned int m_flags1b0;
     unsigned char unknown1b4[12];
     int m_unknown1c0;

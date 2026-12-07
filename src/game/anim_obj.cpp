@@ -496,8 +496,8 @@ float CAnimObject::DetectGround() {
             m_falling = false;
         }
         m_surfaceSound = 1;
-        if (collision.m_contacts && collision.m_contacts->m_tri && collision.m_contacts->m_tri->m_info.m_word.m_other >= 0)
-            m_surfaceSound = CSurfaceType::GetSoundIndex(collision.m_contacts->m_tri->m_info.m_word.m_other);
+        if (collision.m_contacts && collision.m_contacts->m_tri && collision.m_contacts->m_tri->m_info.m_word.m_surface >= 0)
+            m_surfaceSound = CSurfaceType::GetSoundIndex(collision.m_contacts->m_tri->m_info.m_word.m_surface);
     }
     return ground;
 }

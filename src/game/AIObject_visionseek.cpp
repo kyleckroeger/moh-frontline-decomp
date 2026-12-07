@@ -94,9 +94,17 @@ static inline bool IsOpen(const CSearchNode* node) {
 }
 class CPathNode;
 
+/* A path node's position is three floats: m_searchNode follows at +0xc, so it is not a 16-byte
+   CAIFilterRealPosition (decision (ct)); SearchNode.cpp has the same 12-byte view. */
+struct CPathNodePosition {
+    float x;
+    float y;
+    float z;
+};
+
 class CPathNode {
 public:
-    CAIFilterRealPosition m_position;
+    CPathNodePosition m_position;
     CSearchNode* m_searchNode;
     unsigned char m_childCount;
     unsigned char m_enabled : 1;
@@ -143,7 +151,7 @@ public:
 
     unsigned char unknown000[872];
     CAIFilterRealPosition m_unknown368;
-    unsigned char unknown374[20];
+    unsigned char unknown378[16];
 };
 
 /* inferred: a position set from three components (a path node's position) */
@@ -304,7 +312,7 @@ public:
     CAIObject* m_threat;
     unsigned char unknown0c8[136];
     CAIFilterRealPosition m_unknown150;
-    unsigned char unknown15c[76];
+    unsigned char unknown160[72];
     unsigned long m_flags1a8;
     int m_unknown1ac;
     unsigned long m_flags;
@@ -329,7 +337,6 @@ public:
     CAIObject* m_followObject;
     unsigned char unknown274[4];
     CAIFilterRealPosition m_walkDestination;
-    unsigned char unknown284[4];
     float m_nextRepath;
     bool m_walkArrived;
     unsigned char unknown28d[3];
@@ -340,7 +347,6 @@ public:
     bool m_checkCover;
     unsigned char unknown2ad[3];
     CAIFilterRealPosition m_peekLocation;
-    unsigned char unknown2bc[4];
     bool m_atCoverPoint;
     unsigned char unknown2c1[3];
     float m_nextCoverCheck;
@@ -356,14 +362,11 @@ public:
     float m_unknown67c;
     unsigned char unknown680[8];
     CAIFilterRealPosition m_unknown688;
-    unsigned char unknown694[4];
     CAIObject* m_listObject;
     CAIObject* m_seekObject;
     unsigned char unknown6a0[16];
     CAIFilterRealPosition m_seekPosition;
-    unsigned char unknown6bc[4];
     CAIFilterRealPosition m_seekDirection;
-    unsigned char unknown6cc[4];
     float m_seekSideways;
     float m_seekUp;
     bool m_unknown6d8;

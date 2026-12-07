@@ -34,9 +34,9 @@ public:
     CAIFilterObject* m_filterObject;
     unsigned char unknown00c[12];
     CAIFilterRealPosition m_position;
-    unsigned char unknown024[44];
+    unsigned char unknown028[40];
     CAIFilterRealPosition m_moveTarget;
-    unsigned char unknown05c[444];
+    unsigned char unknown060[440];
     int m_unknown218;
     float m_nextCheck;
     float m_unknown220;

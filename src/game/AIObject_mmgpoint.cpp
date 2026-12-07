@@ -147,7 +147,7 @@ public:
     unsigned char m_team;
     unsigned char unknown015[3];
     CAIFilterRealPosition m_position;
-    unsigned char unknown024[160];
+    unsigned char unknown028[156];
     CAIObject* m_target;
     unsigned char unknown0c8[328];
     float m_hearing;

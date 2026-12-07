@@ -77,7 +77,7 @@ public:
     float m_targetTime;
     unsigned char unknown14[4];
     CAIFilterRealPosition m_position;
-    unsigned char unknown24[76];
+    unsigned char unknown28[72];
     CAIFilterRealVector3 m_axis70;
     CAIFilterRealVector3 m_axis80;
     unsigned char unknown90[24];
@@ -86,7 +86,6 @@ public:
     CAIObject* m_threat;
     CAIFilterTrackView m_positionFilter;
     CAIFilterRealPosition m_aimPoint;
-    unsigned char unknownfc[4];
     CAIFilterTrackView m_offsetFilter;
     CAIFilterTrackView m_velocityFilter;
     unsigned char unknown150[168];

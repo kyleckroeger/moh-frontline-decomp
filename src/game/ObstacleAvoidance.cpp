@@ -70,7 +70,7 @@ public:
     CAIFilterObject* m_filter;
     unsigned char unknown00c[12];
     CAIFilterRealPosition m_position;
-    unsigned char unknown024[60];
+    unsigned char unknown028[56];
     CAIFilterRealEulerDirection m_direction;
     unsigned char unknown06c[324];
     unsigned long m_flags;
@@ -131,7 +131,6 @@ public:
     bool m_blocked[3];
     unsigned char unknown0f[1];
     CAIFilterRealPosition m_position;
-    unsigned char unknown1c[4];
 } __attribute__((aligned(8)));
 
 class CObstacleAvoidance {
@@ -188,9 +187,7 @@ public:
     float m_unknown360;
     int m_unknown364;
     CAIFilterRealPosition m_position;
-    unsigned char unknown374[4];
     CAIFilterRealPosition m_avoidPosition;
-    unsigned char unknown384[4];
     CAIObject* m_owner;
     float m_unknown38c[3];
     int m_unknown398;

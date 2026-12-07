@@ -93,7 +93,7 @@ public:
     unsigned char m_team;
     unsigned char unknown015[3];
     CAIFilterRealPosition m_position;
-    unsigned char unknown024[620];
+    unsigned char unknown028[616];
     CCoverPoint* m_coverPoint;
 };
 

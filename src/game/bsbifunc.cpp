@@ -132,13 +132,13 @@ public:
     CAIFilterObject* m_filter;              // +0x008
     unsigned char unknown00c[12];
     CAIFilterRealPosition m_position;       // +0x018
-    unsigned char unknown024[20];
+    unsigned char unknown028[16];
     CAIFilterRealVector3 m_coverTarget;     // +0x038: also the snap position
     float m_coverValue;                     // +0x048: also the snap angle
     bool m_coverOption;                     // +0x04c: also "snap to angle"
     unsigned char unknown04d[3];
     CAIFilterRealPosition m_moveTarget;     // +0x050
-    unsigned char unknown05c[100];
+    unsigned char unknown060[96];
     bool m_targetStored;                    // +0x0c0
     unsigned char unknown0c1[3];
     CAIObject* m_target;                    // +0x0c4
@@ -167,7 +167,7 @@ public:
     bool m_coverFlag;                       // +0x2c0
     unsigned char unknown2c1[7];
     CAIFilterRealPosition m_storedPosition; // +0x2c8
-    unsigned char unknown2d4[1116];
+    unsigned char unknown2d8[1112];
     bool m_inShadow;                        // +0x730
 };
 

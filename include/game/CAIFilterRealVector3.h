@@ -1,8 +1,9 @@
 // CAIFilterRealVector3: an AI filter direction or offset (x, y, z), shared by every file that uses it
 // (PortReadiness step 3.3).
 //
-// From the original: RotateAboutZ is out of line (AIFilter.cpp). 16 bytes, 8-byte aligned: CAIObject keeps
-// three of them 16 bytes apart (+0x70, +0x80, +0x90) and GetCoordinateAxisDirection/SetCoordinateAxisDirection
+// From the original: RotateAboutZ is out of line (AIFilter.cpp). 16 bytes (the base's size; its fourth word is w
+// here), 8-byte aligned: CAIObject keeps three of them 16 bytes apart (+0x70, +0x80, +0x90) and
+// GetCoordinateAxisDirection/SetCoordinateAxisDirection
 // copy each as two doubles (lfd, lfd, stfd, stfd), as the copy constructor and operator= below do (one
 // CVector3Data copy; a CVector3Pair cast pairs them lfd/stfd instead).
 //
@@ -45,8 +46,6 @@ public:
     }
     float Dot(const CAIFilterRealVector3& v) const { return x * v.x + y * v.y + z * v.z; } // AIObject_visionseek
     void RotateAboutZ(float);
-
-    float w;
 } __attribute__((aligned(8)));
 
 // CAIFilterRealPosition's view-only inlines that need CVector3 or CAIFilterRealVector3 (declared in its header).

@@ -3,7 +3,9 @@
 //
 // From the original: the four distance members are out of line (AIFilter.cpp); the default
 // constructor is a weak empty copy (__ct__21CAIFilterRealPositionFv, 4 bytes), so it is inline here.
-// 12 bytes in 35 matched views. 12 views make it 16 by deriving from CVector3, which no symbol shows.
+// 16 bytes (decision (ct)): AITankObject's constructor builds `m_positions[3]` through __construct_array with
+// element size 16 and this class's own constructor, and every holder's members after a position start 16 bytes
+// on (the views that padded from +0xc were re-checked byte-exact). The fourth word is never read.
 //
 // Inferred, not in any mangled name: the member names (x, y, z, as 33 matched views spell them).
 // CAIFilterRealVector3 (CAIFilterRealVector3.h) derives from it; that header defines the inlines below that need it.
@@ -51,6 +53,7 @@ public:
     float x;
     float y;
     float z;
+    float w;                                                                 // unused fourth word (decision (ct))
 };
 
 #endif

@@ -53,7 +53,7 @@ public:
 
     unsigned char unknown000[24];
     CAIFilterRealPosition m_position;
-    unsigned char unknown024[60];
+    unsigned char unknown028[56];
     float m_angle060;
     float m_value064;
     float m_angle068;
@@ -64,11 +64,11 @@ public:
     unsigned char unknown0c1[3];
     CAIObject* m_target;
     CAIFilterRealPosition m_nonAITarget;
-    unsigned char unknown0d4[28];
+    unsigned char unknown0d8[24];
     CAIFilterRealPosition m_targetPosition;
-    unsigned char unknown0fc[84];
+    unsigned char unknown100[80];
     CAIFilterRealPosition m_unknown150;
-    unsigned char unknown15c[120];
+    unsigned char unknown160[116];
     int m_unknown1d4;
     unsigned char unknown1d8[20];
     int m_unknown1ec;

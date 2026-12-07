@@ -782,10 +782,10 @@ void CWorldObject::HandleBulletCollision(CBullet* bullet, const CCollision& coll
         matrix.SetUp(up);
         matrix.SetPos(contact->m_position);
         bool projectile = bullet->AsProjectile() != 0;
-        if (surface->m_info.m_word.m_other >= 0) {
-            bool shootThru = CSurfaceType::IsShootThru(surface->m_info.m_word.m_other);
+        if (surface->m_info.m_word.m_surface >= 0) {
+            bool shootThru = CSurfaceType::IsShootThru(surface->m_info.m_word.m_surface);
             if (projectile || shootThru) {
-                int crc = CSurfaceType::GetParticleCRC(surface->m_info.m_word.m_other);
+                int crc = CSurfaceType::GetParticleCRC(surface->m_info.m_word.m_surface);
                 if (crc) {
                     ParticleSystemView* system = (ParticleSystemView*)(CParticleSystem::Create(crc));
                     if (system)
@@ -793,10 +793,10 @@ void CWorldObject::HandleBulletCollision(CBullet* bullet, const CCollision& coll
                 }
             }
             if (projectile) {
-                if (CSurfaceType::GetDecalIndex(surface->m_info.m_word.m_other) != -1)
+                if (CSurfaceType::GetDecalIndex(surface->m_info.m_word.m_surface) != -1)
                     g_BulletDecalManager.AddBulletDecal(collision, decal);
             }
-            int sound = CSurfaceType::GetSoundIndex(surface->m_info.m_word.m_other);
+            int sound = CSurfaceType::GetSoundIndex(surface->m_info.m_word.m_surface);
             if (sound) {
                 PlayBackgroundImpactSound(bullet, sound);
                 CAIFilterObject* filter = 0;

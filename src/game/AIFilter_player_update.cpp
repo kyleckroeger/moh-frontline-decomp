@@ -67,7 +67,6 @@ class CAIPlayerObject : public CAIObject {
 public:
     CAIPlayerObject(void*);
 
-    unsigned char unknown024[4];
     float m_previousLocation[4];
     unsigned char unknown038[104];
     float m_speed;

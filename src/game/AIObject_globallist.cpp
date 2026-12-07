@@ -33,9 +33,9 @@ public:
     CAIFilterObject* m_filterObject;
     unsigned char unknown00c[12];
     CAIFilterRealPosition m_position;
-    unsigned char unknown024[44];
+    unsigned char unknown028[40];
     CAIFilterRealPosition m_moveTarget;
-    unsigned char unknown05c[100];
+    unsigned char unknown060[96];
     bool m_unknown0c0;
     unsigned char unknown0c1[3];
     CAIObject* m_target;
@@ -59,7 +59,6 @@ public:
     CAIObject* m_pathTarget;
     unsigned char unknown274[84];
     CAIFilterRealPosition m_arbitraryPoint;
-    unsigned char unknown2d4[4];
     int m_unknown2d8;
     unsigned char unknown2dc[956];
     CAIObject* m_unknown698;

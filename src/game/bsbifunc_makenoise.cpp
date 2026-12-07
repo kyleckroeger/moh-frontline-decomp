@@ -151,7 +151,6 @@ struct CAIFilterSoundInfo {
     void* m_source;
     CAIFilterObject* m_filter;
     CAIFilterRealPosition m_position;
-    unsigned char unknown14[4];
     short m_type;
     unsigned char unknown1a[2];
     void* m_object;

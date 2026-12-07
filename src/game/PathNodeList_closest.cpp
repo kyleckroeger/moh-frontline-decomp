@@ -40,7 +40,6 @@ class CAIFilterObject;
 class CPathNode {
 public:
     CAIFilterRealPosition m_position;
-    unsigned char unknown0c[4];
     unsigned char m_neighbourCount;
     unsigned char m_enabled : 1;
     unsigned char m_flags : 7;

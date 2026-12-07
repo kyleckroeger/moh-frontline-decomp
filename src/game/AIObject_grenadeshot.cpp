@@ -32,11 +32,11 @@ public:
     CAIFilterObject* m_filter;
     unsigned char unknown00c[12];
     CAIFilterRealPosition m_position;
-    unsigned char unknown024[68];
+    unsigned char unknown028[64];
     float m_facing;
     unsigned char unknown06c[132];
     CAIFilterRealPosition m_target;
-    unsigned char unknown0fc[256];
+    unsigned char unknown100[252];
     float m_spread;
 };
 

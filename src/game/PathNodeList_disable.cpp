@@ -31,7 +31,7 @@ public:
     CAIFilterRealPosition GetPosition() const { return m_position; }
 
     CAIFilterRealPosition m_position;
-    unsigned char unknown0c[5];
+    unsigned char unknown10[1];
     unsigned char m_enabled : 1;
     unsigned char m_flags : 7;
     unsigned char unknown12[6];

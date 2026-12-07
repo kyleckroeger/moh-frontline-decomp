@@ -62,7 +62,7 @@ public:
     unsigned char data015;
     unsigned char unknown0016[2];
     CAIFilterRealPosition m_position;
-    unsigned char unknown0024[160];
+    unsigned char unknown0028[156];
     CAIObject* m_target;
     unsigned char unknown00c8[236];
     int data1b4;
@@ -84,7 +84,6 @@ public:
     bool m_unknown730;
     unsigned char unknown0731[23];
     CAIFilterRealPosition m_upperLocation;
-    unsigned char unknown0754[4];
     float data758;
     float data75c;
     float data760;

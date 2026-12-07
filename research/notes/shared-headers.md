@@ -4095,3 +4095,18 @@ Left, with the reason:
   thrown_obj's CStaticObject/IMovingSceneNode views, world_volume (its dwi::list has a two-argument push_back
   DwiContainers.h lacks), player_weapon_object_init (CAnimObject member at +0xce4), font_driver (a 72-byte font
   texture, not CTexture).
+
+### CAIFilterRealPosition is 16 bytes (hA17, 2026-12-07, decision (ct))
+The class gains an unused fourth word `w` (CAIFilterRealVector3 loses its own `w`; both stay 16 bytes). Evidence:
+AITankObject's __construct_array (element size 16, the class's own weak constructor). header_change over the 32
+includers: 19 failed, every one because a view padded the holder's next member from +0xc after a position. With
+the padding shifted by 4 (scratch/port1/hA17/pad16.py; AIObject*, AISoldierObject, CoverPoint_invalidate,
+ObstacleAvoidance, PathNodeList_closest/_disable, anim_callback_init, bsbifunc, bsbifunc_makenoise/_bi, and
+CAIPlayerObject's `unknown024[4]` dropped in AIFilter_player/_ctor/_update) all 32 are VERIFIED, frames included.
+CPathNode's position is NOT a CAIFilterRealPosition: m_searchNode is at +0xc (AIObject_visionseek, SearchNode), so
+visionseek's view types it as three floats (CPathNodePosition, SearchNode's CPathNodePositionView). The
+PathNodeList_closest/_disable and AIFilter_runaway views still type it CAIFilterRealPosition (they read only
++0..+0xb and +0x10 on); a shared CPathNode.h settles it.
+
+### CDBTriTexIndex m_other -> m_surface (hA17, 2026-12-07, decision (cv))
+Byte-neutral rename (anim_obj, world_object VERIFIED).
