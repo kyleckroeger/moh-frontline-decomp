@@ -655,6 +655,29 @@ scratch/loop11/mH2/fixcfg.py), which goes to tA. The (ap) global-budget step is 
 (1) the global inline budget as a project flag/prefix with gbud.py, (2) a survey ranking the remaining unmatched
 functions by what blocks them, and which whole-file merges would change their code the way player.cpp did.
 
+Usage limit 12-07 ~13:00; agents wrapped up, and the maintainer resumed the run.
+tA landed a11e377a ((ca) zero_fills.json, (br) placed pool runs, so bsbifunc now owns 540 B of .rodata; (bf) alignment;
+(ce) fixtures). Its port_unit foreign-type-records change is ready, not landed (scratch/loop11/tA/foreign_rtti.patch).
+hA15 landed c56e8a8c, 44fda40f, 289e88df, 25f4cfd4 ((bz) checked: begincrouch's copy is correctly a weak duplicate);
+batch 5 (9 units) is verified, not landed. mI: the global budget is ready, not landed (C++ window [6217, 6503];
+UISStack.c, a C unit, needs >= 6634); research/notes/merge-candidates.md written. dR: 11 drafts re-spelled with scores
+unchanged and 13 marks re-proved, not landed; 3 runs left.
+Coordinator decisions (reversible):
+(cf) bsbifunc placing the 340 B of strings its own source emits (0x8016eaa8-0x8016ebfc) is ownership, not a device.
+     Accepted.
+(cg) The global budget `-pragma "inline_max_total_size(6300)"` applies to the GC 1.3.2 game C++ units only. The C units
+     evidently weren't compiled under it (UISStack.c).
+(ch) A unit may compile a real function it does not place (its draft body, stripped like a file duplicate under
+     (au)/(bs)) when that is needed to reproduce the file's table/.data order. The original bytes stay unmatched and
+     unclaimed: progress counts only placed, verified code. First use: compartment.cpp row 4 without row 60.
+     FLAGGED for the maintainer.
+(ci) Proof marks follow the marking rule as written (no-hash comparison), so DoTargetCheck keeps route_1_2. The
+     player-hash difference from update 3870 goes into the draft's notes for a later bisect.
+(cj) particlesystem_texturebin_dtor's vtable/RTTI (0x801849f0) is particlesystem.cpp's data; the unit keeps its own
+     view until the particlesystem.cpp merge places it (as (bl)/(bc)).
+Run 4: hA16 (land hA15's batch 5, layout tables, header_moves, parked units), tA2 (land foreign_rtti), mI2 (land the
+budget and the survey, then compartment.cpp row 4 under (ch)), dR2 (finish the proof runs and land the drafts).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
