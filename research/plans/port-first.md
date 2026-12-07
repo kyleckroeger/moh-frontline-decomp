@@ -448,6 +448,20 @@ CPlane gains GetDistance/Dist; own views CAIFilterRealVector3 18 -> 3, CAIFilter
    decides the player.cpp merge, because player.cpp's own copy needs the union form. Interim: (A). hC4 measures
    (B) in a worktree (no landing) so the maintainer can decide with numbers.
 
+hB9 done 12-07 (2c2f100c..9bc218d3: CPlayerWeaponObject vtable placed in player_weapon_object_head; CLightVolumeManager
+24 bytes; CSoundTable.h, IStudio.h, CUserMessageTable.h, CMemoryCard.h; CShellMenu.h, 6620 bytes, 52 of 75 views).
+Relaunched as hB10.
+Coordinator decisions on hB9's questions (reversible):
+(aw) ShellMenu bit-field containers: one original header can't give both, so first check whether the byte-container
+     units (ctor, cheatall, buttons, shellinit, unlock, specialmedals, levelstats) read different records from the
+     defining ShellMenu_stars/_unlock. If they do, model both records in the header. If it's one record, the 7 keep
+     their own views until the ShellMenu.cpp merge forces one form.
+(ax) CMemoryCard result types: the defining file's type goes in the header (decision (c)); callers whose bytes need
+     the other type keep their own views for now, noted in shared-headers.md.
+(ay) InitControllerFromOptions: the defining body uses `this`, so it's a non-static member. Moh2 calls it through its
+     object if that stays byte-exact (check what Moh2 puts in r3); if Moh2's call sets no `this`, Moh2 keeps its own
+     view and the mismatch goes into shared-headers.md.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
