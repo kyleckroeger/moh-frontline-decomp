@@ -72,6 +72,7 @@ struct CollisionDamageEvent {
 #include "game/IVolume.h"
 
 #include "game/CStaticObject.h"
+#include "game/CPlayerObject.h"
 
 // view-only helper (ruling 11; inline in the original): the transform's position row, by value
 static inline CVector3 PositionRow(const CStaticObject* o) { return o->m_matrix.pos; }
@@ -122,7 +123,7 @@ void CStaticObject::OnCollision(const CCollision& collision) {
     } else if (m_scriptMove || m_scriptTurn || m_scriptValue) {
         ISceneNode* other = collision.GetOther(this);
         bool stop = true;
-        ISceneNode* player = (ISceneNode*)(other->AsPlayerObject());
+        ISceneNode* player = other->AsPlayerObject();
         if (player && collision.m_contacts && !m_scriptValue) {
             CMatrix tm;
             CVector3 local;

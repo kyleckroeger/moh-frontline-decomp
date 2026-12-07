@@ -37,6 +37,7 @@ public:
 
 
 #include "game/CAIPlayerDoodad.h"
+#include "game/CPlayerObject.h"
 
 
 __declspec(weak) ISceneNode* CAIPlayerDoodad::GetSceneNode() const {

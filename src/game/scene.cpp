@@ -14,6 +14,8 @@ class CPlayerObject;
 #include "game/DwiContainers.h"
 
 #include "game/CScene.h"
+#include "game/CPlayerObject.h"
+#include "game/CCamera.h"
 
 
 void CScene::AddPlayer(CPlayerObject* player) {

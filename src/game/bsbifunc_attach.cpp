@@ -26,6 +26,7 @@
 // (four floats, 8-byte aligned) and the boolean argument helper are inferred.
 #include "game/CSoldierObject.h"
 #include "game/CPlayerObject.h"
+#include "game/CStaticObject.h"
 
 
 class CAttachableObject {

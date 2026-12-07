@@ -2556,3 +2556,19 @@ Left for the next hA agent (details: scratch/port1/hA10/notes.md):
 - hB8 batch 17: include/game/CProjectileBullet.h from projectilebullet.cpp's class (+0xa0 m_next, the factory's list
   link as in CThrownBullet). bulletfactory's view moved. projectilebullet itself and Moh2 (a one-line InitClass view)
   keep their own: both have their own CVector3 view (hC2) first.
+- hA11 batch 4: AIFilter_tank_dtor and AIFilter_player onto CAIFilterObject.h. Their derived destructors auto-inline
+  AIFilter.cpp's ~CAIFilterObject, so each defines it before use as a file duplicate (hA10's fdmove.sh). The "0x24-byte
+  .data object" hA10 saw is CAIFilterObject's table, which that definition emits (it is the key function); it is a
+  file duplicate too (original 0x80183800, in AIFilter_caifilterobject_dtor), and the unit's .data goes into
+  stripped_sections. strip_unused is on; GetLookDirection/SetMoveTarget are weak duplicates; weak layout via
+  move_header. AIFilter_soldier_dtor is left: it has .data of its own, so the table copy would be a stripped_object,
+  and project_build only lets a stripped object that is in the target be a weak duplicate, not a file duplicate
+  (a tools/ change, outside this agent's paths).
+- hA11 batch 5 (decision (ao)): base-at-offset-0 casts between scene-node classes, found with clang's AST
+  (scratch/port1/hA11/casts.py: CStyleCastExpr <BitCast> between class pointers, every C++ unit). Where the class has a
+  shared header, the unit now includes it, so the C-style cast is a static_cast (same bytes): scene (CPlayerObject.h,
+  CCamera.h), propdat, AIPlayerDoodad, static_obj_commit (CPlayerObject.h; its cast is now the implicit upcast),
+  particlesystem_visible (CCamera.h; relabelled), bsbifunc_attach, bsbifunc_floatingbone, bsbifunc_mountedmg,
+  bsbifunc_obstacle (CStaticObject.h). The rest (CLight, CTankObject, CHierObject, CWorldObject, CAttachableObject
+  without shared headers; hB-line units forward-declaring CWeapon/CAnimObject/CPlayerObject) are listed in
+  research/notes/pc-hazards.md "Casts that assume a base class at offset 0".

@@ -11,7 +11,13 @@ extern "C" {
 #include <math.h>
 }
 
-enum aifilter_target_mode {};
+#include "game/CAIFilterObject.h"
+
+// AIFilter.cpp's base destructor (placed by AIFilter_caifilterobject_dtor): the original's derived destructors in
+// this file auto-inline it, so this fragment compiles it too, before its use (a file duplicate, as is the
+// CAIFilterObject table its definition emits here; the compiled copies are stripped).
+CAIFilterObject::~CAIFilterObject() {
+}
 struct aistatus_match;
 #include "game/CAIFilterRealPosition.h"
 
@@ -28,7 +34,7 @@ struct ScriptDataView {
     MOH_core_Struct* core;  // the object's trigger record
 };
 
-struct ScriptObjectView {
+struct BSObject {
     unsigned char unknown00[8];
     ScriptDataView* data;
     void* unknown0c;
@@ -65,7 +71,7 @@ public:
     virtual void unknown054();
     virtual void unknown058();
     virtual void unknown05c();
-    virtual ScriptObjectView* GetScriptObject() const;
+    virtual BSObject* GetScriptObject() const;
 };
 
 /* Inferred: the player game object. */
@@ -155,15 +161,7 @@ public:
 
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
-class CAIFilterObject {
-public:
-    virtual void* ChooseTarget(float); /* result type inferred */
-    virtual ~CAIFilterObject() {}
 
-    CPlayerDoodadView* m_gameObject;
-    CAIObject* m_aiObject;
-    ScriptObjectView* m_script;
-};
 
 class CAIFilterPlayerObject : public CAIFilterObject {
 public:
@@ -176,7 +174,6 @@ public:
     void UpdateManualUpdateVars();
     void SetOneTimeVars();
 
-    FilterRecordView* m_scriptData;
     float m_nextCheck;
 };
 
@@ -189,10 +186,10 @@ void CAIFilterPlayerObject::UpdateManualUpdateVars() {
 }
 
 void CAIFilterPlayerObject::SetOneTimeVars() {
-    CPlayerDoodadView* doodad = m_gameObject;
+    CPlayerDoodadView* doodad = ((CPlayerDoodadView*)m_gameObject);
     CAIPlayerObject* ai = (CAIPlayerObject*)m_aiObject;
     m_script = doodad->unknown00c()->GetScriptObject();
-    m_scriptData = (FilterRecordView*)m_script->unknown0c;
+    m_user = (BSGO_Basic*)((FilterRecordView*)m_script->unknown0c);
     MOH_mechanic_Struct* props = (MOH_mechanic_Struct*)doodad->m_player->GetScriptObject()->data->core;
     ai->m_unknown214 = 10;
     ai->m_unknown014 = props->core.state.team;

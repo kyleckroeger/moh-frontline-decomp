@@ -53,6 +53,7 @@ static bool IsBoxVisible(const CVolBox&, CDrawContext&);
 
 
 #include "game/CParticleSystem.h"
+#include "game/CCamera.h"
 
 
 bool CParticleSystem::IsVisible(CDrawContext& context) {

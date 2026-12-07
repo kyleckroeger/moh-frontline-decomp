@@ -39,6 +39,34 @@ rulings 8).
 |---|---|---|---|
 | anim_callback_weapon | src/game/anim_callback_weapon.cpp:273 | weapon_cb compares its `void* weapon` argument to the plug-in record's `unsigned int weapon` with `(unsigned int)weapon`. | The callback's user argument carries a weapon value through a `void*` (the AnimFile.h plug-in field is 32 bits). Harmless if it is an id; wrong if a pointer reaches it. |
 
+## Casts that assume a base class at offset 0
+
+Decision (ao), hA11 2026-12-07. A C-style cast between class pointers is a static_cast (correct on the PC) only when
+both classes are complete and related; through an incomplete type or a file's own view it reinterprets the pointer,
+which is right only while the base really sits at offset 0. The RTTI records show single-inheritance chains with every
+base at offset 0 (__RTTI__6CLight: IMovingSceneNode, ISceneNode, ...; __RTTI__11CTankObject: CHierObject,
+CStaticObject, IMovingSceneNode, ISceneNode, ...), and clang puts a primary base at 0 too, so these work on the PC as
+long as no class in the chain gains a second polymorphic base. Each becomes a static_cast when the class gets a shared
+header (or the unit moves onto it). Found with clang's AST (CStyleCastExpr <BitCast> between class pointers over every
+C++ unit; scratch/port1/hA11/casts.py); scene-node classes only, at the commit that adds this section.
+
+Fixed in the same commit by including the real header (the casts are now static_casts, bytes unchanged): scene
+(CPlayerObject, CCamera), propdat and AIPlayerDoodad (CPlayerObject), particlesystem_visible (CCamera),
+static_obj_commit (CPlayerObject; its cast is now the implicit upcast), bsbifunc_attach, bsbifunc_floatingbone,
+bsbifunc_mountedmg, bsbifunc_obstacle (CStaticObject).
+
+| Unit | Line | Cast | Why it is kept / what the port needs |
+|---|---|---|---|
+| static_obj_commit, static_obj_setlight | src/game/static_obj_commit.cpp:201; src/game/static_obj_setlight.cpp:207 | `(IMovingSceneNode*)m_attachedLight` (CLight) | No shared CLight.h yet (its own views live in light.cpp and ~10 bsbifunc units). |
+| static_obj_setlight, AITankDoodad, bsbifunc_hierfire | src/game/static_obj_setlight.cpp:252-253; src/game/AITankDoodad.cpp:54; src/game/bsbifunc_hierfire.cpp:120 | `(ISceneNode*)AsHierTankObject()`, `(CHierObject*)tank` (CTankObject) | No shared CTankObject.h/CHierObject.h (views in Tank_object, hierobject, weapon). |
+| objcreate_swap | src/game/objcreate_swap.cpp:403-408, 491-499 | `(CStaticObject*)` / `(ISceneNode*)` of a CHierObject* | Same: CHierObject is forward-declared only. |
+| scene | src/game/scene.cpp:32, 35 | `(ISceneNode*)` of a CWorldObject* | No shared CWorldObject.h. |
+| staticobjfactory | src/game/staticobjfactory.cpp:586-613, 639 | `(CStaticObject*)new (slot) CTankObject/CHierObject/CAttachableObject(...)`, `(CStaticObject*)` of a CThrownObject* | The file's own byte-array views of the derived classes (no base declared); the pool slot views (StaticObjectSlotView etc.) read `m_link` at +0x24 the same way. |
+| bsbifunc_attach | src/game/bsbifunc_attach.cpp:131, 142, 159, 213 | `(CAttachableObject*)node` (ISceneNode*) | Its CAttachableObject is a file-local view (attachobject.cpp defines the class; no shared header). |
+| Soldier_object_cleanup, Soldier_object_draw | src/game/Soldier_object_cleanup.cpp:305-306; src/game/Soldier_object_draw.cpp:58-59, 91, 93 | `(ISceneNode*)` / `(CStaticObject*)` of a CWeapon* and back | CWeapon.h exists; these units only forward-declare it (hB line's units). |
+| bsbifunc_aistatus, hierobject, player_weapon_object_head | src/game/bsbifunc_aistatus.cpp:132; src/game/hierobject.cpp:824; src/game/player_weapon_object_head.cpp:268, 284, 295 | `(ISceneNode*)` of a CAnimObject*; `(CAnimObject*)this` in CPlayerWeaponObject | CAnimObject.h exists; the first two forward-declare it, the head unit's CPlayerWeaponObject view isn't derived yet (hB line). |
+| thrownbullet, weapon | src/game/thrownbullet.cpp:1148, 1197; src/game/weapon.cpp:468, 519 | `(ISceneNode*)` of a CPlayerObject* | thrownbullet keeps its own ISceneNode view; weapon forward-declares CPlayerObject (hB line's units). |
+
 ## Functions whose result is read but which return nothing
 
 None open. CAnimObject::SetAnimationState (decision (af)) is declared `long` and anim_obj's body returns the value the

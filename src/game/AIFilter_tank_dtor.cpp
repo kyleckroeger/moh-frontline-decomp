@@ -23,7 +23,13 @@ extern "C" {
 #include <math.h>
 }
 
-enum aifilter_target_mode {};
+#include "game/CAIFilterObject.h"
+
+// AIFilter.cpp's base destructor (placed by AIFilter_caifilterobject_dtor): the original's derived destructors in
+// this file auto-inline it, so this fragment compiles it too, before its use (a file duplicate, as is the
+// CAIFilterObject table its definition emits here; the compiled copies are stripped).
+CAIFilterObject::~CAIFilterObject() {
+}
 struct aistatus_match;
 class CAIFilterRealPosition;
 class CAIFilterRealVector3;
@@ -172,14 +178,7 @@ public:
 
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
-class CAIFilterObject {
-public:
-    virtual void* ChooseTarget(float); /* result type inferred */
-    virtual ~CAIFilterObject() {}
 
-    CTankDoodadView* m_gameObject;
-    CAIObject* m_aiObject;
-};
 
 class CAIFilterTankObject : public CAIFilterObject {
 public:
@@ -198,8 +197,6 @@ public:
 
     static void operator delete(void*) {}
 
-    ScriptObjectView* m_script;
-    FilterRecordView* m_scriptData;
 };
 
 /* Inferred: whether the target's move goal applies (a target and flag 2). */
@@ -236,10 +233,10 @@ void CAIFilterTankObject::UpdateManualUpdateVars() {
 }
 
 void CAIFilterTankObject::SetOneTimeVars() {
-    CTankDoodadView* doodad = m_gameObject;
+    CTankDoodadView* doodad = ((CTankDoodadView*)m_gameObject);
     CAITankObject* ai = (CAITankObject*)m_aiObject;
-    m_script = doodad->unknown00c()->GetScriptObject();
-    m_scriptData = (FilterRecordView*)m_script->unknown0c;
+    m_script = (BSObject*)(doodad->unknown00c()->GetScriptObject());
+    m_user = (BSGO_Basic*)((FilterRecordView*)((ScriptObjectView*)m_script)->unknown0c);
     MOH_tank_Struct* props = (MOH_tank_Struct*)doodad->m_tank->GetScriptObject()->data->core;
     if (props->searchScale == 0)
         ai->m_unknown1f0 = 0.1f;

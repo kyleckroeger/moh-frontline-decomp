@@ -43,6 +43,7 @@ extern BSGO_Basic* g_pBoxList;
 extern BSGO_Basic* g_pTankList;
 
 #include "game/BIFFile.h"
+#include "game/CStaticObject.h"
 
 extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
