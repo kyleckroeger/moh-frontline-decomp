@@ -93,17 +93,7 @@ class CCSGVolume;
 
 #include "game/IVolume.h"
 
-class CVolFiber : public IVolume {
-public:
-    CVolFiber() {}
-    virtual IVolume* Create() const;
-    virtual ~CVolFiber();
-    virtual bool TestVisibility(CDrawContext&) const;
-    virtual void GetExtents(CVector3&, CVector3&) const;
-    void Set(CVector3, CVector3);
-
-    unsigned char unknown04[76];
-} __attribute__((aligned(8)));
+#include "game/CVolFiber.h"
 
 #include "game/CLightVolumeManager.h"
 

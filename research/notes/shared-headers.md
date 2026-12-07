@@ -4170,3 +4170,26 @@ CAIFilterRealPosition written with the header's (fff) constructor, `CAIFilterRea
 `p->Set(o.x, o.y, o.z)` for the assignment: same code, decision (f)/(cz)), PathNodeList_disable (its view-only inline
 GetPosition() becomes `const CAIFilterRealPosition& position = CAIFilterRealPosition(n.x, n.y, n.z);`),
 AIFilter_runaway. No CPathNode own views are left in src/ (the CPathNodeList ctor draft keeps its own).
+
+### thrownbullet onto CVolFiber.h; getobjinfo, makenoise (hA18, 2026-12-07)
+- player (the merged player.cpp) onto CThrownBullet.h is VERIFIED but NOT landed: its CBullet/CThrownBullet views
+  become the headers (GetDamageType is GetScriptBulletType); the six inline CBullet virtuals it then emits
+  (GetForward, GetDamage, GetScriptBulletType, GetFiredBy, AsThrown, AsProjectile; originals 0x800950a4..0x800950e8)
+  are weak duplicates under (ab), GetForward's extab/extabindex entries stripped, the rest relabelled by fixweak. The
+  relabel renumbers CFadeOut's RTTI base list @5448 -> @5466, which tests/test_data_strip.py ForeignTypeRecords
+  names literally, so the landing needs that test line changed too (scratch/port1/hA18/player_tests.patch; commit
+  192dff12 in hA18's worktree, branch hA18-player). scratch/port1/hA18/wd.py does the weak-duplicate bookkeeping
+  (weak_duplicates, externals, the copy's extab labels, linked_size).
+- thrownbullet onto CVolFiber.h: the weak ~CLine3 it now emits (original 0x8001c5d0) is a weak duplicate, extab entries
+  stripped. VERIFIED. CPublisher.h is NOT used: it includes DwiHashMap.h, whose file-static dwi_prime_list (108 B
+  .rodata) the original thrownbullet.cpp doesn't have, so the original's CPublisher declaration came without the map;
+  thrownbullet keeps its two-function CPublisher view.
+- bsbifunc_getobjinfo onto CAIFilterRealVector3.h: `-=` written out on x/y/z; `pos = targetPos` is the header's
+  implicit CAIFilterRealPosition(CVector3) conversion (the by-value temporaries the original has). VERIFIED.
+- bsbifunc_makenoise onto CVector3.h, ISceneNode.h, CAIDoodad.h, CPlayerObject.h: the position copy goes through
+  CAIFilterRealPosition's operator= (the original's float-by-float order, inlined at two depths; no CVector3
+  spelling gives both; pc-hazards.md); ISceneNode's GetPosition/GetAIDoodad weak copies are weak duplicates.
+  VERIFIED. bsbifunc_makenoise_bi NOT moved: its BIFunc_MakeNoise* keep the trigger position's three floats in
+  f29-f31 until the inlined copy, the shared CVector3 (union storage) is stored at once (-24 B each).
+- alarm stays: it calls CAIFilterRealPosition's constructor out of line (AITankObject's weak copy), which the header's
+  inline constructor can't give, and passes the object as a CVector3&.

@@ -25,15 +25,7 @@ struct BSObject;
 #include "game/CVector3.h"
 
 
-class CAIFilterRealPosition : public CVector3 {
-public:
-    CAIFilterRealPosition& operator=(CVector3 v) {
-        d.v[0] = v.d.v[0];
-        d.v[1] = v.d.v[1];
-        d.v[2] = v.d.v[2];
-        return *this;
-    }
-};
+#include "game/CAIFilterRealVector3.h"
 
 #include "game/CPlayerObject.h"
 #include "game/CScene.h"
@@ -270,10 +262,10 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         CAIFilterRealPosition guess;
         self->GetAIDoodad()->m_filter->GetTargetGuessPosition(guess);
         self->GetPosition(selfPos);
-        guess -= selfPos;
+        guess.x -= selfPos.d.v[0]; guess.y -= selfPos.d.v[1]; guess.z -= selfPos.d.v[2];
         self->GetRightward(right);
         float facing = MathFunAtan2F(-right.d.v[1], right.d.v[0]);
-        fresult = MathFunNormalizeAngleNegativePiToPi(MathFunAtan2F(guess.d.v[0], guess.d.v[1]) - facing);
+        fresult = MathFunNormalizeAngleNegativePiToPi(MathFunAtan2F(guess.x, guess.y) - facing);
         isFloat = true;
         break;
     }
@@ -287,10 +279,10 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         float facing = MathFunAtan2F(-right.d.v[1], right.d.v[0]);
         self->GetForward(forward);
         MathFunRotateAboutZ(&forward.d.v[0], &forward.d.v[1], -facing);
-        guess -= selfPos;
-        MathFunRotateAboutZ(&guess.d.v[0], &guess.d.v[1], -MathFunAtan2F(guess.d.v[0], guess.d.v[1]));
+        guess.x -= selfPos.d.v[0]; guess.y -= selfPos.d.v[1]; guess.z -= selfPos.d.v[2];
+        MathFunRotateAboutZ(&guess.x, &guess.y, -MathFunAtan2F(guess.x, guess.y));
         float pitch = MathFunAtan2F(-forward.d.v[2], forward.d.v[1]);
-        fresult = MathFunNormalizeAngleNegativePiToPi(MathFunAtan2F(-guess.d.v[2], guess.d.v[1]) - pitch);
+        fresult = MathFunNormalizeAngleNegativePiToPi(MathFunAtan2F(-guess.z, guess.y) - pitch);
         isFloat = true;
         break;
     }
@@ -315,10 +307,10 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         CAIObject* ai = filter->m_aiObject;
         { float z = ai->position.d.v[2]; float y = ai->position.d.v[1]; float x = ai->position.d.v[0]; pos.Set(x, y, z); }
         self->GetPosition(selfPos);
-        pos -= selfPos;
+        pos.x -= selfPos.d.v[0]; pos.y -= selfPos.d.v[1]; pos.z -= selfPos.d.v[2];
         self->GetRightward(right);
         float facing = MathFunAtan2F(-right.d.v[1], right.d.v[0]);
-        fresult = MathFunNormalizeAngleNegativePiToPi(MathFunAtan2F(pos.d.v[0], pos.d.v[1]) - facing);
+        fresult = MathFunNormalizeAngleNegativePiToPi(MathFunAtan2F(pos.x, pos.y) - facing);
         isFloat = true;
         break;
     }
@@ -334,8 +326,8 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             start = targetPos;
             node->GetPosition(targetPos);
             pos = targetPos;
-            start.d.v[2] += value;
-            pos.d.v[2] += 0.8f;
+            start.z += value;
+            pos.z += 0.8f;
             iresult = !CheckVisionLine(start, pos, 0);
         }
         break;
@@ -352,7 +344,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
                 if (node) {
                     CAIObject* ai = f->m_aiObject;
                     { float z = ai->lookPoint.d.v[2]; float y = ai->lookPoint.d.v[1]; float x = ai->lookPoint.d.v[0]; pos.Set(x, y, z); }
-                    selfPos.Set(pos.d.v[0], pos.d.v[1], pos.d.v[2]);
+                    selfPos.Set(pos.x, pos.y, pos.z);
                     node->GetPosition(targetPos);
                     selfPos -= targetPos;
                     fresult = sqrtf(selfPos.d.v[0] * selfPos.d.v[0] + selfPos.d.v[1] * selfPos.d.v[1] + selfPos.d.v[2] * selfPos.d.v[2]);

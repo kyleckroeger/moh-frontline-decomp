@@ -12,24 +12,7 @@
 // info layout, the script data view and the parameter meanings are inferred.
 // The ISceneNode slot names and the doodad view are inferred. The rest of the
 // file is in other units.
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(const CVector3& o) {
-        float y_;
-        float z_ = o.z;
-        y_ = o.y;
-        float x_ = o.x;
-        x = x_;
-        y = y_;
-        z = z_;
-    }
-
-    float x;
-    float y;
-    float z;
-    float w;
-} __attribute__((aligned(8)));
+#include "game/CVector3.h"
 
 #include "game/CAIFilterRealPosition.h"
 
@@ -48,95 +31,9 @@ struct ScriptDataView {
 
 class CAIFilterObject;
 
-/* inferred: an AI doodad's filter object at +4 */
-class CAIDoodadView {
-public:
-    unsigned char unknown00[4];
-    CAIFilterObject* filter;
-};
-
-/* inferred: the scene node's position getter (slot +64) and AI doodad (slot +204) */
-class ISceneNode {
-public:
-    virtual void unknown008();
-    virtual void unknown00c();
-    virtual void unknown010();
-    virtual void unknown014();
-    virtual void unknown018();
-    virtual void unknown01c();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual void unknown028();
-    virtual void unknown02c();
-    virtual void unknown030();
-    virtual void unknown034();
-    virtual void unknown038();
-    virtual void unknown03c();
-    virtual void GetPosition(CVector3&);
-    virtual void unknown044();
-    virtual void unknown048();
-    virtual void unknown04c();
-    virtual void unknown050();
-    virtual void unknown054();
-    virtual void unknown058();
-    virtual void unknown05c();
-    virtual void unknown060();
-    virtual void unknown064();
-    virtual void unknown068();
-    virtual void unknown06c();
-    virtual void unknown070();
-    virtual void unknown074();
-    virtual void unknown078();
-    virtual void unknown07c();
-    virtual void unknown080();
-    virtual void unknown084();
-    virtual void unknown088();
-    virtual void unknown08c();
-    virtual void unknown090();
-    virtual void unknown094();
-    virtual void unknown098();
-    virtual void unknown09c();
-    virtual void unknown0a0();
-    virtual void unknown0a4();
-    virtual void unknown0a8();
-    virtual void unknown0ac();
-    virtual void unknown0b0();
-    virtual void unknown0b4();
-    virtual void unknown0b8();
-    virtual void unknown0bc();
-    virtual void unknown0c0();
-    virtual void unknown0c4();
-    virtual void unknown0c8();
-    virtual CAIDoodadView* GetAIDoodad();
-};
-
-class CPlayerObject {
-public:
-    virtual void unknown008();
-    virtual void unknown00c();
-    virtual void unknown010();
-    virtual void unknown014();
-    virtual void unknown018();
-    virtual void unknown01c();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual void unknown028();
-    virtual void unknown02c();
-    virtual void unknown030();
-    virtual void unknown034();
-    virtual void unknown038();
-    virtual void unknown03c();
-    virtual void unknown040();
-    virtual void unknown044();
-    virtual void unknown048();
-    virtual void unknown04c();
-    virtual void unknown050();
-    virtual void unknown054();
-    virtual void unknown058();
-    virtual void unknown05c();
-    virtual BSObject* GetScriptObject() const;
-};
-
+#include "game/ISceneNode.h"
+#include "game/CAIDoodad.h"
+#include "game/CPlayerObject.h"
 #include "game/CScene.h"
 
 
@@ -178,7 +75,11 @@ void MakeNoise(void* source, CAIFilterObject* filter, const CVector3& position, 
     info.m_source = source;
     info.m_filter = filter;
     info.m_type = type;
-    CVector3 p(position);
+    // the copy with the header's (fff) constructor, z and y read first (decision (cz))
+    // copied through CAIFilterRealPosition's operator= (the original's float-by-float copy order; the shared
+    // CVector3 copies its union): x, y, z at the same offsets in both classes (pc-hazards.md)
+    CVector3 p;
+    *(CAIFilterRealPosition*)&p = *(const CAIFilterRealPosition*)&position;
     info.m_position = *(CAIFilterRealPosition*)&p;
     if (filter && filter->m_script)
         info.m_object = filter->m_script;
@@ -194,7 +95,7 @@ void MakeNoise(void* source, CAIFilterObject* filter, const CVector3& position, 
 void MakeNoise(ISceneNode* node, int type, float loudness, int value) {
     CAIFilterObject* filter = 0;
     if (node && node->GetAIDoodad())
-        filter = node->GetAIDoodad()->filter;
+        filter = node->GetAIDoodad()->m_filter;
     CVector3 position;
     if (node)
         node->GetPosition(position);
