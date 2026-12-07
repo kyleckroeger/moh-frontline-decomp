@@ -2764,12 +2764,14 @@ fiber, box_testtriangle, cdbgeom_volbox need their own CVector3/CLine3/CVolBox v
 ### Where hB9 stopped (2026-12-07)
 Landed (details scratch/port1/hB9/notes.md): 2c2f100c (ar) player_weapon_object_head owns __vt__19CPlayerWeaponObject;
 aa6616fa (as) CLightVolumeManager 24 bytes; c409a8d8 bsbifunc_mood, CSoundTable.h; IStudio.h, CUserMessageTable.h,
-CMemoryCard.h; CShellMenu.h with 39 of 75 own views. Left, in order of value:
-- CShellMenu's other 37 views (list and reasons in scratch/port1/hB9/notes.md). The tool: scratch/port1/hB9/sm/mover.py
-  UNIT (moves a view by offset/bit/size onto the header paths; regenerate sm/lay.txt with clang -fdump-record-layouts
-  after a header change). Most need the views' in-class helpers as header inlines (ruling 11), some of which use
-  DebugMsg/strncmp, so the header would need those declared; StarLevelsInBits/UnlockedLevelsInBits byte views
-  (cheatall, buttons, shellinit, unlock) group the bits differently from the defining unsigned-int records.
+CMemoryCard.h; CShellMenu.h with 52 of 75 own views (batches 7 and 8 below). Left, in order of value:
+- CShellMenu's other 23 views (list and reasons in scratch/port1/hB9/notes.md). The tool: scratch/port1/hB9/sm/mover.py
+  UNIT (moves a view by offset/bit/size onto the header paths; sm/lay.txt is the 32-bit clang record layout). The
+  largest group (ctor, cheatall, buttons, shellinit, unlock, specialmedals, levelstats) writes the star/unlock/flag
+  records through byte-container bit-fields where the defining ShellMenu_stars/_unlock use unsigned-int records; a CW
+  bit-field's container changes the loads and stores, so it needs a decision (policy question in hB9's reply).
+  mainloop_game and Moh2 read +0x1410.. as one MPShellView record; player_draw/_beginupdate read controller bytes
+  inside m_players with another stride; sku/cardquery inline an out-of-line member (wait for the ShellMenu.cpp merge).
 - CMemoryCard: ShellMenu_card, _cardsize, _cardquery (callers' result types), MemoryCardGC (SDK CARDFileInfo).
 - CWeapon's 7 own views and the thrownbullet/projectilebullet/Moh2 views still wait on their own CVector3/ISceneNode
   views (try_header CWeapon: no_compile in the other classes' headers).
