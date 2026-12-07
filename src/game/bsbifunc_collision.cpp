@@ -25,11 +25,8 @@ struct CAIDoodad;
 #include "game/ISceneNode.h"
 
 
-class CAnimObject : public ISceneNode {
-public:
-    unsigned char unknown0024[9261];
-    bool m_canBePushed;
-};
+#include "game/CAnimObject.h"
+
 
 struct CAIObject {
     unsigned char unknown000[1840];
@@ -48,7 +45,7 @@ extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
 
 void BIFunc_DisableCollision(int** stack, void* object) {
-    ((ISceneNode*)object)->AsAnimObject()->SetCollisionId((EClsnId)-1);
+    ((ISceneNode*)((ISceneNode*)object)->AsAnimObject())->SetCollisionId((EClsnId)-1);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
@@ -67,7 +64,7 @@ void BIFunc_SetCanBePushed(int** stack, void* object) {
     if (object) {
         CAnimObject* anim = ((ISceneNode*)object)->AsAnimObject();
         if (anim)
-            anim->m_canBePushed = canBePushed;
+            anim->m_flag2451 = canBePushed;
     }
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
@@ -76,20 +73,20 @@ void BIFunc_SetCollisionToPlayer(int** stack, void* object) {
     bool player = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1)) != 0;
     CAnimObject* anim = ((ISceneNode*)object)->AsAnimObject();
     if (player)
-        anim->SetCollisionId((EClsnId)2);
+        ((ISceneNode*)anim)->SetCollisionId((EClsnId)2);
     else
-        anim->SetCollisionId((EClsnId)25);
+        ((ISceneNode*)anim)->SetCollisionId((EClsnId)25);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
 void BIFunc_SetHDCollision(int** stack, void* object) {
     bool enable = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1)) != 0;
     CAnimObject* anim = ((ISceneNode*)object)->AsAnimObject();
-    if (anim->GetCollisionId() == 13 || anim->GetCollisionId() == 2) {
+    if (((ISceneNode*)anim)->GetCollisionId() == 13 || ((ISceneNode*)anim)->GetCollisionId() == 2) {
         if (enable)
-            anim->SetCollisionId((EClsnId)13);
+            ((ISceneNode*)anim)->SetCollisionId((EClsnId)13);
         else
-            anim->SetCollisionId((EClsnId)2);
+            ((ISceneNode*)anim)->SetCollisionId((EClsnId)2);
     }
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }

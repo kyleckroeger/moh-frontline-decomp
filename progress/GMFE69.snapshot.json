@@ -513,7 +513,7 @@
     "src/game/animchan.cpp": "be8bebc811562b383fc84b66f623044fe46d79e3bb7fc26d40d7368ea6738ccf",
     "src/game/animdb.cpp": "c217ab34520dfe1f3d676593a4013bb345c67dbf2a3fb52dd1a65af04b617cee",
     "src/game/animemot.cpp": "18e85c5289566d60a367e4b1caf9a781a06c2fea1a237b12199212882994fd2c",
-    "src/game/animintf.cpp": "744bcb16c7ac2e65c88cae97347078a543028b70d7ce14d20ba9337db0ffd578",
+    "src/game/animintf.cpp": "c60e980ed54e6e2fce3d2348637223bc29f095f05b88e7119dc07c24d87ded14",
     "src/game/animmorph.cpp": "2c740056f5c93162838be44ec2a6e4873b116deb6affe392162a2826be4d7c84",
     "src/game/animmorph_as.cpp": "34d671d6f3e3c918326fa77ebb86c044ea15692bc23caddaa2401883f5952138",
     "src/game/animmot.cpp": "72412d63716ea0bf0026d81980098634353665f9355981d1a0466c194c91afa9",
@@ -557,7 +557,7 @@
     "src/game/bsbifunc_block.h": "362eabed9e206b97d17ae19c745937226db25cdb3cd0e691d6c1e56ab4d532f7",
     "src/game/bsbifunc_cheats.cpp": "a3b5f427c43e4d3778e177f50aa814f890b05cab58249220c99ab9d4e3ffc03c",
     "src/game/bsbifunc_choosetarget.cpp": "1376a45d8ef20dbf7497b708cc127fb70240e6cd98eaa22b8621f8431094ea57",
-    "src/game/bsbifunc_collision.cpp": "a460791d04a26447d7de111b6d360e966156c7f482a31197b90e6b9650d347d8",
+    "src/game/bsbifunc_collision.cpp": "479aa8be5711b2895392f60eb25bde865245b10180be40cd5529fc1e4f77cfc1",
     "src/game/bsbifunc_cook.cpp": "996ae5df7c8c0595e4619eb6d81afa6c3ba7b1c1f870099a9d398bdcf0325cfc",
     "src/game/bsbifunc_corpse.cpp": "41bb05941acd400d28aa15b9244665e87a6f8f7f53feb2784c0fa5355b48a139",
     "src/game/bsbifunc_corpsesearch.cpp": "d73e709a5dc56a35970dd58e1af9bb16f493e11069ed3acb3b28c474f5fd391c",
@@ -17371,8 +17371,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "fc18b7335cba690972cc13c58cf2253945e2836a19b8bdd5f48b3e16ed3eb223",
-      "linked_sha256": "d6f9ba13cea41ad2d6da50dfdd738462cb39b2ba628a7bc066766a556da92d12"
+      "object_sha256": "32f982c1da8b90104de501885073164b71b6b47e65d1b9dfc4b016942c412640",
+      "linked_sha256": "e112982533a13be3855dbd0fed339e8db1019a234624432409181cb6e035963d"
     },
     {
       "id": "bsschedule",
@@ -24269,8 +24269,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "94b76c57e58cc0ceb0cabc71fb76c95815329e0fd490952058fe519e31846edd",
-      "linked_sha256": "6b78a23ef0557dc77ce5b4b0e4b4cdbca30b5458cee171ddc256f6e6be33f2aa"
+      "object_sha256": "e488e3f46efc3e4d2b7d90e321c4a963b6556f864570a203f607538fd044d0bd",
+      "linked_sha256": "ff183e6849dce825af1249e12c66f72f8bd1e4bce76af048fd6a35b31756a588"
     },
     {
       "id": "bsbifunc_mmg",

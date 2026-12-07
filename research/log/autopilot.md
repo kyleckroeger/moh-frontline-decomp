@@ -3134,3 +3134,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hA10] static_obj_commit/_attempt/_setlight onto CStaticObject.h
 2026-12-07 [port hB8] box_dtor, cdbobject_intersect onto CVolBox.h
 2026-12-07 [port hC2] CMatrix GetFront(CVector3&) inline; 5 units onto CMatrix.h (visionseek, 3 CoverPoint, matrix_ps)
+2026-12-07 [port hB8] bsbifunc_collision, animintf onto shared headers

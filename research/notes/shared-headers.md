@@ -2432,3 +2432,7 @@ Left for the next hA agent (details: scratch/port1/hA9/notes.md):
   rows renamed (Orthonormalize rightRow/upRow, FastInverse r/u/f/p, Inverse's sums positive/negative), Transpose
   indexes a local `float (*m)[4] = (float (*)[4])&right` (CVector3::operator[] changes the loop's unrolling).
   header_change on CMatrix.h: 246 users, 45 relabelled (decision (u)/(p)), all verified.
+- hB8 batch 11 (decision (n)): bsbifunc_collision onto CAnimObject.h and animintf onto CSoldierObject.h (their empty
+  or one-method CAnimObject/CSoldierObject views gone). The originals emitted
+  ISceneNode's weak SetCollisionId / TriggerScriptEvent copies, so those calls go through `(ISceneNode*)` (on the
+  header CAnimObject's/CStaticObject's would be called and emitted instead).

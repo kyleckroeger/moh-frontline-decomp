@@ -110,15 +110,13 @@ struct AIDoodadView;
 #include "game/ISceneNode.h"
 
 
-class CAnimObject : public ISceneNode {};
+#include "game/CSoldierObject.h"
+
 
 #include "game/CPlayerObject.h"
 
 
-class CSoldierObject {
-public:
-    void SetHeadTrackPlayer(bool, int);
-};
+
 
 class CPlayerWeaponObject {
 public:
@@ -197,15 +195,15 @@ int CAnimCallbacks::_AnimIntfOpcodeProcess(void* data, unsigned short opcode, un
             }
             break;
         case 0xC804:
-            object->TriggerScriptEvent(125, 0, false);
+            ((ISceneNode*)object)->TriggerScriptEvent(125, 0, false);
             result = 1;
             break;
         case 0xC803:
-            object->TriggerScriptEvent(126, (void*)AnimSeqGetOpcodeParameter(), false);
+            ((ISceneNode*)object)->TriggerScriptEvent(126, (void*)AnimSeqGetOpcodeParameter(), false);
             result = 1;
             break;
         case 0xC805:
-            object->TriggerScriptEvent(127, 0, false);
+            ((ISceneNode*)object)->TriggerScriptEvent(127, 0, false);
             result = 1;
             break;
         case 0xC806:
@@ -213,27 +211,27 @@ int CAnimCallbacks::_AnimIntfOpcodeProcess(void* data, unsigned short opcode, un
             result = 1;
             break;
         case 0xC807:
-            object->TriggerScriptEvent(129, 0, false);
+            ((ISceneNode*)object)->TriggerScriptEvent(129, 0, false);
             result = 1;
             break;
         case 0xC808:
-            object->TriggerScriptEvent(226, 0, false);
+            ((ISceneNode*)object)->TriggerScriptEvent(226, 0, false);
             result = 1;
             break;
         case 0xC809:
-            object->TriggerScriptEvent(227, 0, false);
+            ((ISceneNode*)object)->TriggerScriptEvent(227, 0, false);
             result = 1;
             break;
         case 0xC80A:
-            object->TriggerScriptEvent(167, 0, false);
+            ((ISceneNode*)object)->TriggerScriptEvent(167, 0, false);
             result = 1;
             break;
         case 0xC810:
-            object->TriggerScriptEvent(252, 0, false);
+            ((ISceneNode*)object)->TriggerScriptEvent(252, 0, false);
             result = 1;
             break;
         case 0xC811:
-            object->TriggerScriptEvent(255, (void*)(AnimSeqGetOpcodeParameter() - 1), false);
+            ((ISceneNode*)object)->TriggerScriptEvent(255, (void*)(AnimSeqGetOpcodeParameter() - 1), false);
             result = 1;
             break;
         case 0xC812: {
@@ -255,7 +253,7 @@ int CAnimCallbacks::_AnimIntfOpcodeProcess(void* data, unsigned short opcode, un
         }
         case 0xC80C:
             if (!g_bInMultiplayerMode || playerWeapon)
-                object->TriggerScriptEvent(179, 0, false);
+                ((ISceneNode*)object)->TriggerScriptEvent(179, 0, false);
             result = 1;
             break;
         case 0xC80D:
