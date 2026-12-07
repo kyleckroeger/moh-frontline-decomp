@@ -340,10 +340,10 @@ In each of these the original keeps a variable, copy or instruction that our sou
 - **Sources:** research/notes/pure-link.md, research/notes/undefined-survey-2026-11-13.md, scratch/loop7/dG/notes.md.
 
 ### 91 CPlayerObject::InitMultiplayer (player.cpp, 1,220 B)
-- **Score:** 0 in a harness with a padding array (form accepted, D2). It reaches its strings at +0x274 from player.cpp's shared .rodata base, so it needs the 18-unit player.cpp merge. The merge's best is 140 (scratch/loop7/mA/pm/).
-- **Why:** In one translation unit, BeginUpdate inlines eight CVector3/CLine3 helpers that the original calls out of line. The functions before it inline them too. inline_max_size, inline_max_total_size, dont_inline and auto_inline were tried, and so were deferred inlining and other compiler versions. The merge also has 74 class views to unify.
-- **Reopens on:** a model of CW's per-caller inline budget, or rewriting the earlier fragments so the eight helpers can be defined after BeginUpdate. mA's two questions are answered (pragma and GelziabarStone stub accepted).
-- **Sources:** scratch/loop7/mA/notes.md, research/plans/last-five.md.
+- **Score:** 0 in a harness with a padding array (form accepted, D2). It reaches its strings at +0x274 from player.cpp's shared .rodata base, so it needs the player.cpp merge (30 fragment units, every other function of the file matched; measured 2026-12-07, scratch/loop10/mD).
+- **Why (updated 2026-12-07, mD):** the merge's inlining blocker is now explained: player.cpp was compiled with deferred inlining and BeginUpdate is cut by the per-caller inline budget (research/notes/matching-rules.md "Loop 10", deferred budget rule). research/probes/player_beginupdate_budget.cpp (the beginupdate fragment with every helper body in class, `-inline auto,deferred`, `#pragma inline_max_total_size(6000)`) scores 0. It needs inline costs the shared headers don't give yet: CMatrix() and its copy <= 32 (CMatrix.h: 47/40, because each CVector3 row's user default ctor costs ~7.5; POD rows give 9/10), CVector3(x,y,z) > 32 (CVector3.h: 28; `{ Set(x, y, z); }` 38) and CVector3::operator= > 32 (22 by reference; player.cpp's weak `__as__` is by value, 34). All other player fragments stay exact under auto,deferred + RTTI on + that budget; InitMultiplayer's own code too (only its .rodata offsets move with the pool order).
+- **Reopens on:** a CVector3/CMatrix header decision giving those costs (header owner, trial over every includer), then the merge itself: 8 units still on own views (begincrouch, beginupdate, ctor, draw, vec_add, vec_sub, fastvec, player), RTTI on, reverse image order (ruling 13), weak copies (y)/(ab), the file's .rodata/.data/.sbss/.bss and the GelziabarStone stub.
+- **Sources:** scratch/loop10/mD/notes.md, scratch/loop7/mA/notes.md, research/plans/last-five.md.
 
 (86 RenderSystem also lands only with the whole particlesystem.cpp, together with row 27.)
 

@@ -599,3 +599,15 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   m_halfWidth);` (the header's original Scale, k * o.x) per axis took it to 4 and a statement-order climb to 0. A
   copy-returning `half * axis` (free operator*) adds stack copies. The same Scale-in-place form gives row 45's
   projection its 86.
+- **Deferred inlining has a per-caller budget that halves the max callee size** (mD, player.cpp BeginUpdate,
+  2026-12-07): under `-inline auto,deferred` (or `#pragma inline_bottom_up on`) `#pragma inline_max_total_size(N)`
+  makes a big caller keep calls to its larger inline callees: callees flip in power-of-two size buckets (every site
+  of a callee together), sizes being the `inline_max_size` flip points (an empty member ctor ~7.5 per member,
+  CVector3 copy 11, CLine3::GetEnd 19, CVector3(x,y,z) 28 (via an inline Set 38), operator= 22 by reference / 34 by
+  value, Add 33, Scale 42, Sub 49, CMatrix(int=0) 47 and copy 40 with CVector3 rows (9/10 with POD rows), CLine3(V,V)
+  183, Normalize 172, Length 124). Plain top-down `-inline auto` ignores the total budget. In deferred mode the pragma
+  state at the end of the file applies (push/pop around one function has no effect). With the budget at 6000 the
+  32-bucket cut gives BeginUpdate's original out-of-line set exactly (fragment probe
+  research/probes/player_beginupdate_budget.cpp scores 0) when CMatrix's constructors cost <= 32 and CVector3(x,y,z)
+  and operator= cost > 32; on today's CVector3.h/CMatrix.h they don't (see research/notes/known-unmatched.md row 91).
+  Every other player.cpp fragment stays exact under auto,deferred, RTTI on and the 6000 budget.

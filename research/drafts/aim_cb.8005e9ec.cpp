@@ -1,12 +1,12 @@
-// aim_cb (CAnimCallbacks): 8 real lines ON THE SHARED CVector3.h (mA, loop10 2026-12-06; was 18 on its own view).
+// aim_cb (CAnimCallbacks): 2 real lines ON THE SHARED CVector3.h (mD, loop10 2026-12-07; Q14 form, was 8).
 // On the header: `su` via the header's original Scale (`s * up` returning a named r adds a stack copy per use
 // once CVector3 has a user copy ctor), CMatrix view's GetPos returns the member directly, and both `diff`s are
 // copy-initialised (`CVector3 diff = target;`), which gives the original's dot-block load numbering.
-// Target stores in Y,Z,X order fix the target block's colours. Left (8): (a) the target block's store order in
-// both branches (6) and (b) the addi r24/r30 IV pair at the index loop (2).
-// LEAD (a): the original needs `target` address-exposed but the diffs not: with the header copy ctor spelled
-// `CVector3(const CVector3& other) : CVector3Base(*(const CVector3Base*)&other) {}` (source exposed through the
-// cast) and the x,z,y / X,Y,Z target form this draft scores 2 (only (b) left): a shared-header question.
+// Was 8: (a) the target block's store order in both branches (6) and (b) the addi r24/r30 IV pair (2).
+// LEAD (a) taken with the accepted Q14 form (maintainer 2026-12-07): a reference local `CVector3& tr = target;`
+// carries the branch writes, so target is address-exposed (as the original) while the diffs are not; the
+// target stores go X,Y,Z. Left (2): (b) below. mD 12-07: the preheader block (LI i, ADDI index, MR slot,
+// ADDI weights) is scheduled pre-RA only; no source edit found that the allocator deletes there (loop10/mD).
 // (b): weights' IV must be created first: dropping the slot pointer does that, but recolours (11); 24 body forms
 // and the index type / loop variable are inert at 2 on the lead base (scratch/loop10/mA/notes.md).
 // Accepted forms used (rulings 2026-12-06): broadcast-then-componentwise cf (ruling 3).
@@ -254,21 +254,22 @@ int CAnimCallbacks::aim_cb(AnimFileStateAnimList_t* list, unsigned short state, 
     filter = soldier->GetAIDoodad()->filter;
     filter->m_object->m_flags |= 0x10;
     CVector3 target;
+    CVector3& tr = target;
     if (!filter->m_object->m_target) {
         float x = filter->m_object->m_unknown150.x;
         float z = filter->m_object->m_unknown150.z;
         float y = filter->m_object->m_unknown150.y;
-        Y(target) = y;
-        Z(target) = z;
-        X(target) = x;
-        Z(target) += 1.0f;
+        X(tr) = x;
+        Y(tr) = y;
+        Z(tr) = z;
+        Z(tr) += 1.0f;
     } else {
         float x = filter->m_object->m_unknown0f0.x;
         float z = filter->m_object->m_unknown0f0.z;
         float y = filter->m_object->m_unknown0f0.y;
-        Y(target) = y;
-        Z(target) = z;
-        X(target) = x;
+        X(tr) = x;
+        Y(tr) = y;
+        Z(tr) = z;
     }
     float tanHalf = tan(0.5235987901687622);
     AimStateView* memory = (AimStateView*)AnimStGetStateUserMemory(&animated->m_machine, state);
