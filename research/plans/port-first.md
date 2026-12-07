@@ -649,6 +649,12 @@ so (bv) wasn't needed). It's blocked only by tests/test_data_strip.py, which rea
      rejection half on the merged player unit). Three test checks lose their only live unit and now skip: the
      byte-only .sbss acceptance, LeadingFiller and PoolReferences. Agent tA adds synthetic fixtures so they run again.
 
+mH2 LANDED 12-07 d78e63a7: player.cpp merged whole (30 units -> one), InitMultiplayer +1,220 B, 95.89% -> 95.981%.
+Left: a port_unit gap (dropped weak tables' RTTI records between kept .sdata objects; worked around with
+scratch/loop11/mH2/fixcfg.py), which goes to tA. The (ap) global-budget step is now unblocked. The slot goes to mI:
+(1) the global inline budget as a project flag/prefix with gbud.py, (2) a survey ranking the remaining unmatched
+functions by what blocks them, and which whole-file merges would change their code the way player.cpp did.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
