@@ -61,7 +61,8 @@
     "src/tww/PowerPC_EABI_Support/MSL/MSL_C/PPC_EABI/Include",
     "src/tww/PowerPC_EABI_Support/MSL/MSL_C++/MSL_Common/Include",
     "src/tww/PowerPC_EABI_Support/Runtime/Inc",
-    "src/tww/PowerPC_EABI_Support/MetroTRK"
+    "src/tww/PowerPC_EABI_Support/MetroTRK",
+    "include"
   ],
   "strip_unused": false,
   "source_root": "src/tww",

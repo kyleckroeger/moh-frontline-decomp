@@ -72,11 +72,8 @@ bool AnimMotCalcAnimPos(AnimObjHdr_t*, void*, AnimDataView*, CVector3*, unsigned
 bool AnimMotCalcFloatingBone(AnimObjHdr_t*, void*, AnimDataView*, void*, void*, unsigned long, int);
 }
 
-class CMatrixStack {
-public:
-    void PushUnit();
-    void Pop();
-};
+#include "game/CMatrixStack.h"
+
 
 extern CMatrixStack* g_matStack;
 

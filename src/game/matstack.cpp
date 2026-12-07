@@ -10,29 +10,8 @@ void* DWI_allocalign(const char*, int, int, int);
 #include "game/CMatrix.h"
 
 
-class CMatrixStack {
-public:
-    CMatrixStack();
-    ~CMatrixStack();
-    static void InitClass();
-    static void EndClass();
-    void Allocate(unsigned long);
-    void SetCurrent();
-    void Reset();
-    void Push();
-    void PushUnit();
-    void Pop();
-    void Ident();
-    void Load(const CMatrix*);
-    void Store(CMatrix*);
-    void ScaleRow(CVector3);
+#include "game/CMatrixStack.h"
 
-    unsigned long m_size;
-    int m_index;
-    CMatrix* m_stack;
-
-    static CMatrixStack* s_currentStack;
-};
 
 CMatrixStack* g_matStack;
 CMatrixStack* CMatrixStack::s_currentStack;

@@ -25,14 +25,7 @@ struct BSObject;
 
 struct BSScheduleRegistrationRecord_struct;
 
-class BSSchedule {
-public:
-    int Register(BSObject*, unsigned short, bool, int, int, int);
-    void Unregister(BSScheduleRegistrationRecord_struct*);
-    void Unregister(BSObject*);
-
-    unsigned char unknown00[16];
-};
+#include "game/BSSchedule.h"
 
 extern BSSchedule g_BuddyPlayerCheckSchedule;
 extern BSSchedule g_DistanceToTargetSchedule;
@@ -99,7 +92,7 @@ inline float BSArgFloat(int** stack, int index) {
 
 void BIFunc_RegisterBuddyPlayerCheck(int** stack, void* object) {
     ((ISceneNode*)object)->GetAIDoodad();
-    int result = g_BuddyPlayerCheckSchedule.Register(g_pBSObject, BSArgInt(stack, 4), BSArgBool(stack, 5), BSArgBool(stack, 1), BSArgFloat(stack, 2), BSArgInt(stack, 3));
+    int result = (int)g_BuddyPlayerCheckSchedule.Register(g_pBSObject, BSArgInt(stack, 4), BSArgBool(stack, 5), BSArgBool(stack, 1), BSArgFloat(stack, 2), BSArgInt(stack, 3));
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     **stack = result;
 }

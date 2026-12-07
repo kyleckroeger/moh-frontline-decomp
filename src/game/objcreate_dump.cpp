@@ -17,10 +17,8 @@ class IVolume;
 
 
 
-class CStaticObjectFactory {
-public:
-    static void DeallocateStaticObject(CStaticObject*);
-};
+#include "game/CStaticObjectFactory.h"
+
 
 #include "game/BSUtilObjectInstanceMemoryAllocator.h"
 

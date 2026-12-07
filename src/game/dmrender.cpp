@@ -13,14 +13,11 @@ extern "C" void* memset(void*, int, unsigned long);
 #include "game/CMatrix.h"
 
 
-class CMatrixStack {
-public:
-    unsigned long m_size;
-    int m_index;
-    CMatrix* m_stack;
+#include "game/CMatrixStack.h"
 
-    CMatrix& Current() { return m_stack[m_index]; }
-};
+inline CMatrix& CMatrixStack::Current() {
+    return m_stack[m_index];
+}
 
 extern CMatrixStack* g_matStack;
 

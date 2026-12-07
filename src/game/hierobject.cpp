@@ -137,10 +137,8 @@ public:
     int m_attachScriptId[10];
 };
 
-class CStaticObjectFactory {
-public:
-    static void DeallocateStaticObject(CStaticObject*);
-};
+#include "game/CStaticObjectFactory.h"
+
 
 /* an entry of the attached list */
 struct AttachedEntry {

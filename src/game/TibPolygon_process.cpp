@@ -30,14 +30,11 @@
 #include "game/CMatrix.h"
 
 
-class CMatrixStack {
-public:
-    CMatrix& Current() { return m_stack[m_index]; }
+#include "game/CMatrixStack.h"
 
-    unsigned long m_size;
-    int m_index;
-    CMatrix* m_stack;
-};
+inline CMatrix& CMatrixStack::Current() {
+    return m_stack[m_index];
+}
 
 extern CMatrixStack* g_matStack;
 

@@ -221,11 +221,8 @@ extern Pause g_Pause;
 #include "game/CAIFilterGlobal.h"
 
 
-class CStaticObjectFactory {
-public:
-    static void Init();
-    static void Reset();
-};
+#include "game/CStaticObjectFactory.h"
+
 
 class CTankObject {
 public:
@@ -243,11 +240,8 @@ CWeaponFactory* g_pWeaponFactory;
 int g_mpTimeLimit;
 int g_bMPEndLevel;
 
-class SoundSchedule {
-public:
-    void Init();
-    void Shutdown();
-};
+#include "game/SoundSchedule.h"
+
 extern SoundSchedule g_SoundSchedule;
 
 void DebugProfTimerDumpAll();
@@ -270,12 +264,8 @@ public:
 
 
 /* inferred: one bin of the debug profiler */
-struct SProfileBin {
-    int m_id;
-    int m_values[5];
-};
+#include "game/SProfileBin.h"
 
-extern SProfileBin g_ProfileBins[31];
 extern CCamera g_camera;
 
 extern "C" unsigned long OSGetTick();
@@ -344,10 +334,10 @@ void Gameloop_Restart() {
 void Gameloop_Loop(float delta) {
     DebugProfTimerResume(4);
     DebugProfTimerPause(4);
-    g_ProfileBins[11].m_values[1] -= OSGetTick();
+    g_ProfileBins[11].m_time -= OSGetTick();
     BSUtilUpdate(delta);
-    g_ProfileBins[11].m_values[1] += OSGetTick();
-    g_ProfileBins[11].m_values[4]++;
+    g_ProfileBins[11].m_time += OSGetTick();
+    g_ProfileBins[11].m_count++;
     CCamera* camera;
     const CMatrix* matrix;
     int i;

@@ -1,0 +1,14 @@
+unit	source	status	detail
+Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	kept	
+Soldier_object_cleanup	scratch/try/Soldier_object_cleanup/src/Soldier_object_cleanup.cpp	kept	
+hierobject	scratch/try/hierobject/src/hierobject.cpp	kept	
+mainloop_game	scratch/try/mainloop_game/src/mainloop.cpp	kept	
+objcreate_destroy	scratch/try/objcreate_destroy/src/objcreate_destroy.cpp	kept	
+objcreate_dump	scratch/try/objcreate_dump/src/objcreate_dump.cpp	kept	
+objcreate_swap	scratch/try/objcreate_swap/src/objcreate_swap.cpp	lost	Unexpected compiler function set
+objcreate_thrown	scratch/try/objcreate_thrown/src/objcreate_thrown.cpp	kept	
+static_obj_type	scratch/try/static_obj_type/src/static_obj_type.cpp	kept	
+staticobjfactory	scratch/try/staticobjfactory/src/staticobjfactory.cpp	kept	
+staticobjfactory_helmet	scratch/try/staticobjfactory_helmet/src/staticobjfactory_helmet.cpp	kept	
+staticobjfactory_patchmvd	scratch/try/staticobjfactory_patchmvd/src/staticobjfactory_patchmvd.cpp	kept	
+weaponfactory	scratch/try/weaponfactory/src/weaponfactory.cpp	kept	

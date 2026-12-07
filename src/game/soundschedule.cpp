@@ -112,30 +112,15 @@ static inline void LinkFreeRecords() {
     g_FreeRecordList = g_AllRecords;
 }
 
-class SoundSchedule {
-public:
-    enum ESoundScheduleObjectType {};
+#include "game/SoundSchedule.h"
 
-    SoundScheduleRegistrationRecord* Find(int handle) {
-        for (SoundScheduleRegistrationRecord* record = m_records; record; record = record->next) {
-            if (record->aemsHandle == handle)
-                return record;
-        }
-        return 0;
+inline SoundScheduleRegistrationRecord* SoundSchedule::Find(int handle) {
+    for (SoundScheduleRegistrationRecord* record = m_records; record; record = record->next) {
+        if (record->aemsHandle == handle)
+            return record;
     }
-    SoundSchedule();
-    ~SoundSchedule();
-    void Init();
-    void Update(int);
-    void Shutdown();
-    void UpdateSound(int, void*, int);
-    void RemoveSound(int, bool);
-    void AddSound(ESoundScheduleObjectType, ISceneNode*, CVector3*, void*, int, int, int, int, int,
-                  BSObject*, EBSEventEnum, float, bool, int);
-
-    int m_count;
-    SoundScheduleRegistrationRecord* m_records;
-};
+    return 0;
+}
 
 static inline int NodeAzimuth(SoundScheduleRegistrationRecord* record) {
     CVector3 position;

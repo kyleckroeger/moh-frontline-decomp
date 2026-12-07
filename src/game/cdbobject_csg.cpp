@@ -74,18 +74,8 @@ struct CDBDataView {
 };
 
 // The profiler bins (24 bytes each; time at +8 and count at +20 inferred).
-struct SProfileBin {
-    SProfileBin();
+#include "game/SProfileBin.h"
 
-    int unknown00;
-    int unknown04;
-    int m_time;
-    int unknown0c;
-    int unknown10;
-    int m_count;
-};
-
-extern SProfileBin g_ProfileBins[31];
 
 template <class T>
 int TestCollisionWithTriGroups(const dwi::fast_vec<CDBTriGroup*>&, const T&, CCollision&, bool);

@@ -10,10 +10,8 @@
 // around it are not reconstructed. The functions and globals are named by
 // the mangled symbols; the built-in record, script object and vector views
 // are inferred.
-class SoundSchedule {
-public:
-    void RemoveSound(int, bool);
-};
+#include "game/SoundSchedule.h"
+
 
 extern SoundSchedule g_SoundSchedule;
 

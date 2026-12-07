@@ -77,21 +77,13 @@ public:
     virtual ~CProfHistRenderBin();
 };
 
-struct SProfileBin {
-    SProfileBin();
-    void Set(const char* name, int parent) {
-        m_name = name;
-        m_parent = parent;
-        m_field08 = m_field0c = m_field10 = 0;
-    }
+#include "game/SProfileBin.h"
 
-    int m_parent;
-    const char* m_name;
-    unsigned int m_field08;
-    unsigned int m_field0c;
-    unsigned int m_field10;
-    unsigned int m_count;
-};
+inline void SProfileBin::Set(const char* name, int parent) {
+    m_name = name;
+    m_parent = parent;
+    m_time = m_field0c = m_field10 = 0;
+}
 
 struct SProfHistBin {
     SProfHistBin();
@@ -105,7 +97,6 @@ public:
     static int m_ModeCounter1;
 };
 
-extern SProfileBin g_ProfileBins[31];
 
 class CProfileInitClass {
 public:

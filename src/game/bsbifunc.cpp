@@ -32,29 +32,14 @@ public:
     CScreenFlash() : CFaderControl(CColor(128, 128, 128, 255), CColor(128, 128, 128, 0), 10.0f) {}
 };
 
-class BSSchedule {
-public:
-    BSSchedule();
-    ~BSSchedule();
+#include "game/BSSchedule.h"
 
-    unsigned char unknown00[28];
-};
 
-class SoundSchedule {
-public:
-    SoundSchedule();
-    ~SoundSchedule();
+#include "game/SoundSchedule.h"
 
-    unsigned char unknown00[8];
-};
 
-class PopUpMessage {
-public:
-    PopUpMessage();
-    ~PopUpMessage();
+#include "game/PopUpMessage.h"
 
-    unsigned char unknown00[76];
-};
 
 class PopUpMessageHandler;
 struct BIFEntry;

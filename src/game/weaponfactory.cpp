@@ -104,10 +104,8 @@ public:
 
 #include "game/CWeapon.h"
 
-class CStaticObjectFactory {
-public:
-    static CStaticObject* AllocateStaticObject(int, int);
-};
+#include "game/CStaticObjectFactory.h"
+
 
 // The file's globals in the original's section order.
 CStaticObject* g_pStaticObjectMuzzleFlashNPC;

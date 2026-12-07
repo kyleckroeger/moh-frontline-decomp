@@ -38,11 +38,8 @@ public:
     virtual void CleanUp();
 };
 
-class CStaticObjectFactory {
-public:
-    static CStaticObject* AllocateStaticObject(int, int);
-    static void DeallocateStaticObject(CStaticObject*);
-};
+#include "game/CStaticObjectFactory.h"
+
 
 #include "game/CScene.h"
 

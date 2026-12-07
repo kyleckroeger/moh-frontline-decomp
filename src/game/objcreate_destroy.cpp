@@ -110,10 +110,8 @@ public:
 };
 
 class CStaticObject;
-class CStaticObjectFactory {
-public:
-    static void DeallocateStaticObject(CStaticObject*);
-};
+#include "game/CStaticObjectFactory.h"
+
 
 /* inferred: the script class's info record (type at +12) */
 #include "game/BPDRecords.h"

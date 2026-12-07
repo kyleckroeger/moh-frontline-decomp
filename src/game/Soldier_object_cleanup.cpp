@@ -66,10 +66,8 @@ static inline void UpCross(CVector3& up, const CVector3& right, const CVector3& 
 #include "game/CWeaponFactory.h"
 
 
-class CStaticObjectFactory {
-public:
-    static void DeallocateStaticObject(CStaticObject*);
-};
+#include "game/CStaticObjectFactory.h"
+
 
 /* inferred: a joint's target (the address a skeleton joint holds); its parent's index at +2 of
    the info */

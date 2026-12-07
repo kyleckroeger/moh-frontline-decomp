@@ -25,53 +25,8 @@ struct CScreenView {
 
 extern CScreenView g_screen;
 
-class PopUpMessage {
-public:
-    PopUpMessage();
-    ~PopUpMessage();
-    void Reset();
-    void Set_placement(unsigned char);
-    void Set_screenLocs(unsigned short, unsigned short);
-    void Set_property(unsigned char);
-    void Set_onScreenTime(float);
-    void Set_textSize(unsigned char);
-    void Set_rgba(unsigned char, unsigned char, unsigned char, unsigned char);
-    void Set_top(unsigned short);
-    void Set_bottom(unsigned short);
-    void ChangeAvailability(unsigned char);
-    void SetString(const char*);
-    unsigned char Available();
-    unsigned char Get_placement();
-    unsigned short Get_screenLocX();
-    unsigned short Get_screenLocY();
-    unsigned char Get_property();
-    float Get_onScreenTime();
-    unsigned char Get_r();
-    unsigned char Get_g();
-    unsigned char Get_b();
-    unsigned char Get_a();
-    unsigned short Get_top();
-    char* GetString();
-    void MoveTop();
-    void Scroll();
-    void UpdateDisplayTime(float);
+#include "game/PopUpMessage.h"
 
-    unsigned char placement;
-    unsigned short screenLocX;
-    unsigned short screenLocY;
-    unsigned char property;
-    float onScreenTime;
-    unsigned short textSize;
-    unsigned char r;
-    unsigned char g;
-    unsigned char b;
-    unsigned char a;
-    unsigned short top;
-    unsigned short bottom;
-    unsigned short field16;
-    unsigned char available;
-    char string[50];
-};
 
 PopUpMessage::PopUpMessage() {
     Reset();

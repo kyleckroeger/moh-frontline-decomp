@@ -170,14 +170,9 @@ class CProjectileBullet;
 extern unsigned long g_pGenericSoundMemory[20];
 long long MathFunRandomI64(long long, long long);
 
-enum EBSEventEnum {};
 
-class SoundSchedule {
-public:
-    enum ESoundScheduleObjectType {};
-    int AddSound(ESoundScheduleObjectType, ISceneNode*, CVector3*, void*, int, int, int, int, int, BSObject*,
-                 EBSEventEnum, float, bool, int);
-};
+#include "game/SoundSchedule.h"
+
 
 extern SoundSchedule g_SoundSchedule;
 

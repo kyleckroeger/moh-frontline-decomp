@@ -17,15 +17,8 @@
 // copy constructor (assignment, no class set-up) are inferred.
 class CMatrix;
 
-class CMatrixStack {
-public:
-    CMatrixStack();
-    ~CMatrixStack();
-    void Allocate(unsigned long);
-    void Store(CMatrix*);
+#include "game/CMatrixStack.h"
 
-    unsigned char unknown00[12];
-};
 
 #include "game/CVector3.h"
 

@@ -16,7 +16,6 @@ struct BSScheduleRegistrationRecord_struct {
     unsigned short field1E;
 };
 
-typedef bool (*BSScheduleCallback)(BSObject*, int, int, int, int*, int*);
 
 void* BSUtilGetMemory(int, int);
 enum ETimerReplaceMethod {};
@@ -26,38 +25,18 @@ bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 static BSScheduleRegistrationRecord_struct* g_AllRecords;
 static BSScheduleRegistrationRecord_struct* g_FreeRecordList;
 
-class BSSchedule {
-public:
-    BSSchedule();
-    ~BSSchedule();
-    void Init(BSScheduleCallback, int, int);
-    void Reset(BSScheduleCallback, int, int);
-    void Shutdown();
-    BSScheduleRegistrationRecord_struct* Register(BSObject*, unsigned short, bool, int, int, int);
-    void Unregister(BSScheduleRegistrationRecord_struct*);
-    void Unregister(BSObject*);
-    void Update();
+#include "game/BSSchedule.h"
 
-private:
-    BSScheduleRegistrationRecord_struct* Find(BSObject* object) {
-        BSScheduleRegistrationRecord_struct* record = m_head;
+inline BSScheduleRegistrationRecord_struct* BSSchedule::Find(BSObject* object) {
+    BSScheduleRegistrationRecord_struct* record = m_head;
 
-        for (int i = 0; i < m_count; i++) {
-            if (record->object == object)
-                return record;
-            record = record->next;
-        }
-        return 0;
+    for (int i = 0; i < m_count; i++) {
+        if (record->object == object)
+            return record;
+        record = record->next;
     }
-
-    bool m_active;
-    int m_count;
-    BSScheduleRegistrationRecord_struct* m_head;
-    BSScheduleCallback m_callback;
-    int m_field10;
-    int m_field14;
-    int m_field18;
-};
+    return 0;
+}
 
 // The file is compiled with deferred inlining, which emits functions in
 // reverse source order (Unregister(BSObject*) inlines the record version

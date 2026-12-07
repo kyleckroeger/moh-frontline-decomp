@@ -37,10 +37,8 @@ inline void EndianSwap(CVector3& v) {
 
 #include "game/MotionData.h"
 
-class CStaticObjectFactory {
-public:
-    static void PatchUpMVDFile(MotionData*);
-};
+#include "game/CStaticObjectFactory.h"
+
 
 void CStaticObjectFactory::PatchUpMVDFile(MotionData* data) {
     ChangeEndian(data->count);

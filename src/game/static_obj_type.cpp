@@ -91,10 +91,8 @@ public:
 
 void DestroyDumpObject(CStaticObject*);
 
-class CStaticObjectFactory {
-public:
-    static void DeallocateStaticObject(CStaticObject*);
-};
+#include "game/CStaticObjectFactory.h"
+
 
 __declspec(weak) int CStaticObject::GetObjectType() const {
     return 0;

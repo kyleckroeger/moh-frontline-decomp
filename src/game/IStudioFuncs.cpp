@@ -25,21 +25,27 @@
 #include "game/CMatrix.h"
 
 
-class CMatrixStack {
-public:
-    void Push();
-    void Pop();
-    void ScaleRow(CVector3);
-    CMatrix& Current() { return m_stack[m_index]; }
-    void PreTranslate(CVector3 v) { Current().PreTranslate(v); }
-    void RotateX(float angle) { Current().RotateX(angle); }
-    void RotateY(float angle) { Current().RotateY(angle); }
-    void RotateZ(float angle) { Current().RotateZ(angle); }
+#include "game/CMatrixStack.h"
 
-    unsigned long m_size;
-    int m_index;
-    CMatrix* m_stack;
-};
+inline CMatrix& CMatrixStack::Current() {
+    return m_stack[m_index];
+}
+
+inline void CMatrixStack::PreTranslate(CVector3 v) {
+    Current().PreTranslate(v);
+}
+
+inline void CMatrixStack::RotateX(float angle) {
+    Current().RotateX(angle);
+}
+
+inline void CMatrixStack::RotateY(float angle) {
+    Current().RotateY(angle);
+}
+
+inline void CMatrixStack::RotateZ(float angle) {
+    Current().RotateZ(angle);
+}
 
 extern CMatrixStack* g_matStack;
 // The file's globals in the original's section order.

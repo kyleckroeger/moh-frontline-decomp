@@ -26,14 +26,8 @@ struct CAIDoodad;
 
 struct BSScheduleRegistrationRecord_struct;
 
-class BSSchedule {
-public:
-    void Unregister(BSScheduleRegistrationRecord_struct*);
-    void Unregister(BSObject*);
-    BSScheduleRegistrationRecord_struct* Register(BSObject*, unsigned short, bool, int, int, int);
+#include "game/BSSchedule.h"
 
-    unsigned char unknown00[16];
-};
 
 #include "game/CAIFilterObject.h"
 

@@ -16,12 +16,8 @@
 // scene_vecconst_dtor.cpp. The rest of the file is not part of this unit.
 extern "C" unsigned long OSGetTick();
 
-struct SProfileBin {
-    int m_id;
-    int m_values[5];
-};
+#include "game/SProfileBin.h"
 
-extern SProfileBin g_ProfileBins[31];
 extern long g_updateTime;
 
 class CDrawContext;
@@ -59,7 +55,7 @@ inline void CScene::ProcessCommands() {
 }
 
 void CScene::Update(float dt) {
-    g_ProfileBins[2].m_values[1] -= OSGetTick();
+    g_ProfileBins[2].m_time -= OSGetTick();
     static bool isCSFWarningEnabled = true;
     if (dt == 0.0f)
         return;
@@ -87,32 +83,32 @@ void CScene::Update(float dt) {
     float time;
     ISceneNode* node;
     m_updating = true;
-    g_ProfileBins[3].m_values[1] -= OSGetTick();
+    g_ProfileBins[3].m_time -= OSGetTick();
     for (node = m_head; node; node = node->m_sceneNext)
         node->BeginUpdate(dt);
-    g_ProfileBins[3].m_values[1] += OSGetTick();
-    g_ProfileBins[3].m_values[4]++;
-    g_ProfileBins[4].m_values[1] -= OSGetTick();
+    g_ProfileBins[3].m_time += OSGetTick();
+    g_ProfileBins[3].m_count++;
+    g_ProfileBins[4].m_time -= OSGetTick();
     for (node = m_head; node; node = node->m_sceneNext)
         node->ConstrainVelocity();
-    g_ProfileBins[4].m_values[1] += OSGetTick();
-    g_ProfileBins[4].m_values[4]++;
-    g_ProfileBins[5].m_values[1] -= OSGetTick();
-    g_ProfileBins[6].m_values[1] -= OSGetTick();
+    g_ProfileBins[4].m_time += OSGetTick();
+    g_ProfileBins[4].m_count++;
+    g_ProfileBins[5].m_time -= OSGetTick();
+    g_ProfileBins[6].m_time -= OSGetTick();
     for (node = m_head; node; node = node->m_sceneNext)
         node->UpdateAI(dt);
-    g_ProfileBins[6].m_values[1] += OSGetTick();
-    g_ProfileBins[6].m_values[4]++;
-    g_ProfileBins[7].m_values[1] -= OSGetTick();
+    g_ProfileBins[6].m_time += OSGetTick();
+    g_ProfileBins[6].m_count++;
+    g_ProfileBins[7].m_time -= OSGetTick();
     for (node = m_head; node; node = node->m_sceneNext)
         node->CommitAI();
     ProcessCommands();
-    g_ProfileBins[5].m_values[1] += OSGetTick();
-    g_ProfileBins[5].m_values[4]++;
-    g_ProfileBins[7].m_values[1] += OSGetTick();
-    g_ProfileBins[7].m_values[4]++;
-    g_ProfileBins[8].m_values[1] -= OSGetTick();
-    g_ProfileBins[9].m_values[1] -= OSGetTick();
+    g_ProfileBins[5].m_time += OSGetTick();
+    g_ProfileBins[5].m_count++;
+    g_ProfileBins[7].m_time += OSGetTick();
+    g_ProfileBins[7].m_count++;
+    g_ProfileBins[8].m_time -= OSGetTick();
+    g_ProfileBins[9].m_time -= OSGetTick();
     g_updateTime -= OSGetTick();
     float step = dwi::min(dt, MAX_TIME_STEP);
     int count = (int)(dt / (1.0f / 64.0f)) + 1;
@@ -157,9 +153,9 @@ void CScene::Update(float dt) {
         }
         ProcessCommands();
     }
-    g_ProfileBins[9].m_values[1] += OSGetTick();
-    g_ProfileBins[9].m_values[4]++;
-    g_ProfileBins[10].m_values[1] -= OSGetTick();
+    g_ProfileBins[9].m_time += OSGetTick();
+    g_ProfileBins[9].m_count++;
+    g_ProfileBins[10].m_time -= OSGetTick();
     time = dt;
     isCSFWarningEnabled = true;
     m_updating = true;
@@ -184,8 +180,8 @@ void CScene::Update(float dt) {
             node->CommitUpdate();
     }
     ProcessCommands();
-    g_ProfileBins[10].m_values[1] += OSGetTick();
-    g_ProfileBins[10].m_values[4]++;
+    g_ProfileBins[10].m_time += OSGetTick();
+    g_ProfileBins[10].m_count++;
     goto done;
 tooSmall:
     if (isCSFWarningEnabled)
@@ -201,8 +197,8 @@ tooSmall:
     ProcessCommands();
 done:
     g_updateTime += OSGetTick();
-    g_ProfileBins[2].m_values[1] += OSGetTick();
-    g_ProfileBins[2].m_values[4]++;
-    g_ProfileBins[8].m_values[1] += OSGetTick();
-    g_ProfileBins[8].m_values[4]++;
+    g_ProfileBins[2].m_time += OSGetTick();
+    g_ProfileBins[2].m_count++;
+    g_ProfileBins[8].m_time += OSGetTick();
+    g_ProfileBins[8].m_count++;
 }

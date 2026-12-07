@@ -46,11 +46,7 @@ void DMRenderInit();
 class CMatrix;
 class CFog;
 class CViewport;
-struct SProfileBin {
-    int m_id;
-    int m_values[5];
-};
-extern SProfileBin g_ProfileBins[31];
+#include "game/SProfileBin.h"
 
 #include "game/CColor.h"
 
@@ -377,7 +373,8 @@ extern KEYMAP g_config_keymap[4];
 extern CInputManager g_inputMgr;
 
 #include "game/CFont.h"
-class CMatrixStack { public: static void InitClass(); static void EndClass(); };
+#include "game/CMatrixStack.h"
+
 class CDestructorQueue { public: static void Init(int); static void Execute(); static void Shutdown(); };
 class CPublisher { public: static void Init(int); static void Shutdown(); };
 void SoundInit(ESoundMode);
@@ -623,45 +620,45 @@ static void InitCORE(int mode) {
 }
 
 void WaitRenderList() {
-    g_ProfileBins[18].m_values[1] -= OSGetTick();
+    g_ProfileBins[18].m_time -= OSGetTick();
     g_prevListDraw = g_listDraw;
     g_listDraw = 0;
     g_listDraw -= OSGetTick();
     theRenderList.Draw();
     g_listDraw += OSGetTick();
-    g_ProfileBins[18].m_values[1] += OSGetTick();
-    g_ProfileBins[18].m_values[4]++;
-    g_ProfileBins[20].m_values[1] -= OSGetTick();
-    g_ProfileBins[21].m_values[1] -= OSGetTick();
+    g_ProfileBins[18].m_time += OSGetTick();
+    g_ProfileBins[18].m_count++;
+    g_ProfileBins[20].m_time -= OSGetTick();
+    g_ProfileBins[21].m_time -= OSGetTick();
     g_listWait = 0;
     g_listWait -= OSGetTick();
     theRenderList.Wait();
     g_listWait += OSGetTick();
-    g_ProfileBins[20].m_values[1] += OSGetTick();
-    g_ProfileBins[20].m_values[4]++;
-    g_ProfileBins[21].m_values[1] += OSGetTick();
-    g_ProfileBins[21].m_values[4]++;
+    g_ProfileBins[20].m_time += OSGetTick();
+    g_ProfileBins[20].m_count++;
+    g_ProfileBins[21].m_time += OSGetTick();
+    g_ProfileBins[21].m_count++;
 }
 
 void WaitScreen() {
-    g_ProfileBins[20].m_values[1] -= OSGetTick();
-    g_ProfileBins[22].m_values[1] -= OSGetTick();
+    g_ProfileBins[20].m_time -= OSGetTick();
+    g_ProfileBins[22].m_time -= OSGetTick();
     g_flipWait = 0;
     g_flipWait -= OSGetTick();
     g_screen.Flip();
     g_frameDel = g_screen.Wait();
     g_flipWait += OSGetTick();
-    g_ProfileBins[20].m_values[1] += OSGetTick();
-    g_ProfileBins[20].m_values[4]++;
-    g_ProfileBins[22].m_values[1] += OSGetTick();
-    g_ProfileBins[22].m_values[4]++;
+    g_ProfileBins[20].m_time += OSGetTick();
+    g_ProfileBins[20].m_count++;
+    g_ProfileBins[22].m_time += OSGetTick();
+    g_ProfileBins[22].m_count++;
 }
 
 void SendRenderList() {
-    g_ProfileBins[19].m_values[1] -= OSGetTick();
+    g_ProfileBins[19].m_time -= OSGetTick();
     theRenderList.Kick();
-    g_ProfileBins[19].m_values[1] += OSGetTick();
-    g_ProfileBins[19].m_values[4]++;
+    g_ProfileBins[19].m_time += OSGetTick();
+    g_ProfileBins[19].m_count++;
 }
 
 #pragma dont_inline on
@@ -792,8 +789,8 @@ static void GameLoop() {
     g_prevMainTime = g_mainTime;
     g_mainTime = 0;
     g_mainTime -= OSGetTick();
-    g_ProfileBins[0].m_values[1] -= OSGetTick();
-    g_ProfileBins[1].m_values[1] -= OSGetTick();
+    g_ProfileBins[0].m_time -= OSGetTick();
+    g_ProfileBins[1].m_time -= OSGetTick();
     DebugProfTimerStart(0);
     DebugProfTimerStart(1);
     DebugProfTimerStart(2);
@@ -872,7 +869,7 @@ static void GameLoop() {
     g_Pause.PauseUpdate(ticks);
     if (!g_bInMultiplayerMode)
         g_Pause.PauseDraw(ticks);
-    g_ProfileBins[12].m_values[1] -= OSGetTick();
+    g_ProfileBins[12].m_time -= OSGetTick();
     DebugProfTimerResume(2);
     g_prevDrawTime = g_drawTime;
     g_drawTime = 0;
@@ -911,8 +908,8 @@ static void GameLoop() {
     }
     g_drawTime += OSGetTick();
     DebugProfTimerPause(2);
-    g_ProfileBins[12].m_values[1] += OSGetTick();
-    g_ProfileBins[12].m_values[4]++;
+    g_ProfileBins[12].m_time += OSGetTick();
+    g_ProfileBins[12].m_count++;
     DebugProfTimerResume(4);
     DebugStats_Draw(g_prevListDraw, g_prevMainTime - g_prevUpdateTime - g_prevDrawTime, g_prevUpdateTime, g_prevDrawTime,
                     g_listWait > 0 ? g_listWait : 0);
@@ -952,8 +949,8 @@ static void GameLoop() {
         }
     }
     g_mainTime += OSGetTick();
-    g_ProfileBins[1].m_values[1] += OSGetTick();
-    g_ProfileBins[1].m_values[4]++;
+    g_ProfileBins[1].m_time += OSGetTick();
+    g_ProfileBins[1].m_count++;
     DebugProfTimerResume(1);
     DebugProfTimerResume(2);
     DebugProfTimerResume(3);
@@ -1037,8 +1034,8 @@ int main() {
             WaitRenderList();
             WaitScreen();
             SendRenderList();
-            g_ProfileBins[0].m_values[1] += OSGetTick();
-            g_ProfileBins[0].m_values[4]++;
+            g_ProfileBins[0].m_time += OSGetTick();
+            g_ProfileBins[0].m_count++;
             PROFILE_UPDATE();
         }
         g_uiGameState &= ~4;

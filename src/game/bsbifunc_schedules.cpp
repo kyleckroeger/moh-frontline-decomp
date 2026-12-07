@@ -30,13 +30,8 @@ public:
     void Reset(ScheduleFn, int, int);
     unsigned char unknown[28];
 };
-class SoundSchedule {
-public:
-    void Init();
-    void Update(int);
-    void Shutdown();
-    unsigned char unknown[8];
-};
+#include "game/SoundSchedule.h"
+
 class PopUpMessageHandler {
 public:
     PopUpMessageHandler(char*, char*);

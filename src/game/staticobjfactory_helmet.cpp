@@ -52,12 +52,8 @@ struct StaticObjectTemplate {
     int m_variant;
 };
 
-class CStaticObjectFactory {
-public:
-    static bool DoesHelmetTypeStopBullets(int);
-    static MotionData* GetMotionData(int, int);
-    static CStaticMesh* GetStaticMesh(int, int);
-};
+#include "game/CStaticObjectFactory.h"
+
 
 extern int g_numTemplates;
 extern StaticObjectTemplate* g_pStaticObjectTemplates;

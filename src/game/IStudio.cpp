@@ -55,10 +55,8 @@ int UISProcessEvent(UISInfo_t*, unsigned long, int, int, float*, int);
 extern CInputManager g_inputMgr;
 extern int g_PauseScreenLockedController;
 
-class CMatrixStack {
-public:
-    void Ident();
-};
+#include "game/CMatrixStack.h"
+
 
 extern CMatrixStack* g_matStack;
 

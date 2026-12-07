@@ -60,12 +60,8 @@ public:
 
 #include "game/CDMesh.h"
 
-class CMatrixStack {
-public:
-    void Push();
-    void Pop();
-    void Load(const CMatrix*);
-};
+#include "game/CMatrixStack.h"
+
 extern CMatrixStack* g_matStack;
 
 struct CharOrient3_t;

@@ -74,10 +74,8 @@ public:
 #include "game/CSoldierObject.h"
 
 
-class SoundSchedule {
-public:
-    void RemoveSound(int, bool);
-};
+#include "game/SoundSchedule.h"
+
 
 extern SoundSchedule g_SoundSchedule;
 

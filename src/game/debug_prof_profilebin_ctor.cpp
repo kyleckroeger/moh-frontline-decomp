@@ -5,12 +5,7 @@
 // mangled symbols; their members are inferred. The SProfileBin constructor is a
 // weak copy of a header inline emitted in this file, so it is defined
 // __declspec(weak). The rest of the file is not part of this unit.
-struct SProfileBin {
-    SProfileBin();
-
-    int m_id;
-    int m_values[5];
-};
+#include "game/SProfileBin.h"
 
 struct SProfHistBin {
     SProfHistBin();
@@ -28,10 +23,10 @@ SProfHistBin::SProfHistBin()
     : m_value0(-1), m_value2(-1), m_value4(-1), m_value6(-1), m_value8(-1), m_valueA(-1) {
 }
 
-__declspec(weak) SProfileBin::SProfileBin() : m_id(-1) {
-    m_values[0] = 0;
-    m_values[1] = 0;
-    m_values[2] = 0;
-    m_values[3] = 0;
-    m_values[4] = 0;
+__declspec(weak) SProfileBin::SProfileBin() : m_parent(-1) {
+    m_name = 0;
+    m_time = 0;
+    m_field0c = 0;
+    m_field10 = 0;
+    m_count = 0;
 }

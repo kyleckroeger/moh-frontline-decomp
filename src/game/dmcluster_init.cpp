@@ -40,16 +40,11 @@ struct CharOrient3_t;
 #include "game/CMatrix.h"
 
 
-class CMatrixStack {
-public:
-    void SetCurrent();
-    void Reset();
-    CMatrix& Top() { return m_matrices[m_top]; }
+#include "game/CMatrixStack.h"
 
-    unsigned char unknown00[4];
-    int m_top;
-    CMatrix* m_matrices;
-};
+inline CMatrix& CMatrixStack::Current() {
+    return m_stack[m_index];
+}
 
 extern CMatrixStack* _dmeshStack; // file-local in the original
 extern CMatrixStack* g_matStack;
@@ -70,11 +65,11 @@ void DMClusterSkelTraverse(CharFrame_t* frame, CharSkel_t* skeleton, CMatrix* ma
     _dmeshStack->SetCurrent();
     _dmeshStack->Reset();
     int turn = frame->turn >> 8;
-    _dmeshStack->Top().PreTranslate(frame->position);
-    _dmeshStack->Top().RotateY(0.0f);
+    _dmeshStack->Current().PreTranslate(frame->position);
+    _dmeshStack->Current().RotateY(0.0f);
     CMatrixStack* stack = _dmeshStack;
-    stack->Top().RotateZ(6.2831855f * turn / 65536.0f);
-    _dmeshStack->Top().RotateX(0.0f);
+    stack->Current().RotateZ(6.2831855f * turn / 65536.0f);
+    _dmeshStack->Current().RotateX(0.0f);
     DMClusterSkelTraverseHeirarchy(frame->orients, skeleton, matrices, a, b);
     g_matStack->SetCurrent();
 }

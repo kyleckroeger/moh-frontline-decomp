@@ -3176,3 +3176,41 @@ with the real class their statics change (a weak constructor copy, pool item siz
   iterator (166 users unchanged), and AddNodeExtents is `node.m_extentMinX = &*m_extentsX.insert(m_extentsX.end(),
   extent);` (its own push_back view had the same code). RemoveExtent keeps erase()'s body written out (calling
   erase() changes the code). CScene own views: none left.
+
+### CStaticObjectFactory.h (hB10, 2026-12-07)
+New include/game/CStaticObjectFactory.h: the static-only factory (8 functions from the mangled names; result types
+from staticobjfactory.cpp, _helmet and _patchmvd). 12 units moved by try_header/move_header. Left: objcreate_swap
+(its view returns CHierObject* from AllocateStaticObject and calls AsHierObject on that view; with CStaticObject* the
+function set changed).
+
+### BSSchedule.h (hB10, 2026-12-07)
+New include/game/BSSchedule.h: 28 bytes (the g_*Schedule symbols), bsschedule.cpp's members and its callback typedef
+BSScheduleCallback (the mangled Init/Reset parameter); Register returns the registration record (bsschedule), so
+bsbifunc_corpse, _distance and _stop store `(int)` of it as their script result. Find, the definer's inferred inline,
+is declared inline and defined by bsschedule (z3). 8 units moved. Left: bsbifunc_schedules, which defines the six
+schedules with a constructor-less view (the original has no __sinit for them although BSSchedule has a constructor).
+
+### PopUpMessage.h (hB10, 2026-12-07)
+New include/game/PopUpMessage.h: 76 bytes, popup.cpp's class as it stands (functions, result types, members).
+Moved: popup, bsbifunc, pumhandler. Left: the 7 bsbifunc prompt units (fragcount, hinttext, mphealth, playerammo,
+promptbuffer, promptinteger, prompttext) each define a `static PopUpMessage g_popUpMessage` with a constructor-less
+view; the original has no __sinit there, so with the real class (constructor and destructor) their function set
+changes. Same pattern as bsbifunc_schedules' BSSchedule globals: what the original declared there is open.
+
+### SoundSchedule.h (hB10, 2026-12-07)
+New include/game/SoundSchedule.h: 8 bytes (g_SoundSchedule), soundschedule.cpp's members (m_count, m_records) and
+functions; AddSound returns void (the definer; sound.cpp's view said int but does not use it); EBSEventEnum behind
+CStaticObject.h's guard (try_header.py PROVIDES entry); Find, the definer's inferred inline, declared inline and
+defined by soundschedule (z3). All 8 units moved.
+
+### SProfileBin.h (hB10, 2026-12-07)
+New include/game/SProfileBin.h: the debug profiler bin (24 bytes; g_ProfileBins[31] declared there): m_parent (-1 from
+the weak constructor), m_name (debug_prof's Set), m_time and m_count (the timers' -=/+= OSGetTick and ++),
+m_field0c, m_field10. debug_prof's inferred inline Set is declared inline and defined there (z3). All 9 units moved;
+Moh2, mainloop and scene_update read m_values[1]/[4], now m_time/m_count.
+
+### CMatrixStack.h (hB10, 2026-12-07)
+New include/game/CMatrixStack.h: matstack.cpp's class (m_size, m_index, m_stack; the static s_currentStack); CMatrix
+and CVector3 only forward-declared (no change to the question-17 headers). The views' inferred inlines (Current,
+dmcluster_init's Top is the same, PreTranslate, RotateX/Y/Z) are declared inline and defined by the files that use
+them (z3). All 11 units moved (try_header.py knows the class: OFFSET_NAMES, VIEW_PATH, VIEW_REWRITES).

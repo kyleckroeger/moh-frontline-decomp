@@ -592,10 +592,8 @@ public:
 };
 CThrownObject* CreateSpecialThrownObject(TriggerObject_struct*, int, int);
 
-class CStaticObjectFactory {
-public:
-    static bool DoesHelmetTypeStopBullets(int);
-};
+#include "game/CStaticObjectFactory.h"
+
 
 /* inferred: the script object's chain to the soldier's data: the class
    record (name at +8) and the trigger's data (position at +16, kind at +53,

@@ -83,12 +83,7 @@ public:
 #include "game/CAIDoodad.h"
 
 
-class BSSchedule {
-public:
-    int Register(BSObject*, unsigned short, bool, int, int, int);
-
-    unsigned char unknown00[40];
-};
+#include "game/BSSchedule.h"
 
 extern BSSchedule g_TargetCheckSchedule;
 extern BSSchedule g_CorpseSearchSchedule;
@@ -188,7 +183,7 @@ void BIFunc_RegisterTargetCheck(int** stack, void* object) {
             filter->m_aiObject->SetupLineOfSightModeObject(GetScriptAIObject((BSObject*)target), range);
             break;
         }
-        result = g_TargetCheckSchedule.Register(g_pBSObject, time, (bool)flag, mode, (int)range, target);
+        result = (int)g_TargetCheckSchedule.Register(g_pBSObject, time, (bool)flag, mode, (int)range, target);
     } else {
         BSObjectTriggerEvent(g_pBSObject, 69, 0, g_pBSObject, true);
     }
@@ -200,7 +195,7 @@ void BIFunc_RegisterCorpseSearch(int** stack, void* object) {
     CAIDoodad* doodad = ((ISceneNode*)object)->GetAIDoodad();
     unsigned short time = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 3));
     doodad->m_filter->m_aiObject->SetupFieldOfViewCorpse(*(float*)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1)), *(float*)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 2)));
-    int result = g_CorpseSearchSchedule.Register(g_pBSObject, time, true, 0, 0, 0);
+    int result = (int)g_CorpseSearchSchedule.Register(g_pBSObject, time, true, 0, 0, 0);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     **stack = result;
 }
@@ -233,7 +228,7 @@ void BIFunc_RegisterTargetSearch(int** stack, void* object) {
         filter->m_aiObject->SetupLineOfSightModeList(list->list, count, range);
         break;
     }
-    int result = g_TargetSearchSchedule.Register(g_pBSObject, time, repeat, mode, 0, 0);
+    int result = (int)g_TargetSearchSchedule.Register(g_pBSObject, time, repeat, mode, 0, 0);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     **stack = result;
 }

@@ -19,7 +19,6 @@
 void MUSIC_SendEvent(int);
 void MUSIC_SetLevel(int);
 
-enum EBSEventEnum {};
 class CCollision;
 class CDrawContext;
 class CMatrix;
@@ -40,14 +39,8 @@ class CSoldierObject;
 
 
 
-class SoundSchedule {
-public:
-    enum ESoundScheduleObjectType {};
-    void AddSound(ESoundScheduleObjectType, ISceneNode*, CVector3*, void*, int, int, int, int, int, BSObject*,
-                  EBSEventEnum, float, bool, int);
-    void UpdateSound(int, void*, int);
-    void RemoveSound(int, bool);
-};
+#include "game/SoundSchedule.h"
+
 
 extern SoundSchedule g_SoundSchedule;
 typedef SoundSchedule::ESoundScheduleObjectType SoundObjectType;

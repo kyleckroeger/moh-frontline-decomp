@@ -90,12 +90,7 @@ struct CAIDoodad {
     CAIFilterObject* filter;
 };
 
-class BSSchedule {
-public:
-    int Register(BSObject*, unsigned short, bool, int, int, int);
-
-    unsigned char unknown00[40];
-};
+#include "game/BSSchedule.h"
 
 extern BSSchedule g_CorpseSearchSchedule;
 extern BSSchedule g_TargetSearchSchedule;
@@ -132,7 +127,7 @@ void BIFunc_RegisterDistanceToTarget(int** stack, void* object) {
     int repeat = *(*stack - (count - 4));
     CAIObject* ai = ((ISceneNode*)object)->GetAIDoodad()->filter->m_aiObject;
     if (HasTarget(ai))
-        result = g_DistanceToTargetSchedule.Register(g_pBSObject, time, (bool)repeat, nearSquared, farSquared, 0);
+        result = (int)g_DistanceToTargetSchedule.Register(g_pBSObject, time, (bool)repeat, nearSquared, farSquared, 0);
     else
         BSObjectTriggerEvent(g_pBSObject, 69, 0, g_pBSObject, true);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;

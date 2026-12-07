@@ -226,17 +226,8 @@ extern CStaticObject* g_pStaticObjectKnife;
 extern CStaticObject* g_pStaticObjectWrench;
 extern CStaticObject* g_pStaticObjectBazooka;
 
-class CStaticObjectFactory {
-public:
-    static void Init();
-    static void PatchUpMVDFile(MotionData*);
-    static void Reset();
-    static void DeallocateStaticObject(CStaticObject*);
-    static CStaticObject* AllocateStaticObject(int, int);
-    static bool DoesHelmetTypeStopBullets(int);
-    static MotionData* GetMotionData(int, int);
-    static CStaticMesh* GetStaticMesh(int, int);
-};
+#include "game/CStaticObjectFactory.h"
+
 
 static int g_iStaticAIObjectPoolSize;
 static int g_iStaticObjectPoolSize;

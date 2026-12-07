@@ -31,13 +31,8 @@ class BSObject;
 
 struct BSScheduleRegistrationRecord_struct;
 
-class BSSchedule {
-public:
-    void Unregister(BSScheduleRegistrationRecord_struct*);
-    void Unregister(BSObject*);
+#include "game/BSSchedule.h"
 
-    unsigned char unknown00[40];
-};
 
 extern BSSchedule g_CorpseSearchSchedule;
 

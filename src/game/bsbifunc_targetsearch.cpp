@@ -80,12 +80,8 @@ inline BSObject* GetScript(CAIObject* ai) {
 
 long long MathFunRandomI64(long long, long long);
 
-class BSSchedule {
-public:
-    void Unregister(BSObject*);
+#include "game/BSSchedule.h"
 
-    unsigned char unknown00[28];
-};
 
 extern BSSchedule g_DistanceToTargetSchedule;
 
