@@ -539,6 +539,19 @@ Coordinator decisions on hB11's questions (reversible):
      header; a fragment where the original places that weak copy (compartment_bins, compartment_renderbin) keeps its
      own view until its file is merged, as in (bc).
 
+hB12 done 12-07 (293377b3, d5938b07, 15ea3853, 08be8da1, c352cc41: CTankObject.h (0x1000) and CAITankDoodad.h with 8
+units; CThrownObject.h (0x300, BSGO_Dummy at +0x2d0) with 5 units; (bk): 25 file-local dwi_prime_list copies in the
+original, so the table stays static and fragments pool theirs at the file copy; PlacementNew.h with GAME_HOST_LIBC
+guard (removes 11 PC redefinitions of placement new); staticobjfactory and objcreate_swap moved). Relaunched as hB13.
+Coordinator decisions on hB12's questions (reversible):
+(bm) CRenderBin: the original's weak Init/IsUsed symbols and its type-name order are evidence for declared-only
+     virtuals defined weak in one file, so (y) applies here. (bl) protects only bodies that includers actually inline:
+     check that none does, then Init/IsUsed become declared-only, with fixweak for decal's 6 units.
+(bn) fast_vec::begin()/end() become non-const, following the original's mangled names (as in (an)), checked over all 188
+     includers.
+(bo) Pooling a fragment's compiled dwi_prime_list at its file's copy is file-duplicate bookkeeping, like (ab)/(p).
+     Accepted.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
