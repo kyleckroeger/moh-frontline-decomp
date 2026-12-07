@@ -3655,3 +3655,11 @@ cdbobject_trigroups walks a `const fast_vec&` (TestCollisionWithTriGroups's mang
 so the header also keeps a const pair returning `const T*`, and trigroups iterates with `CDBTriGroup* const*`.
 All 190 includers byte-exact (header_change), no relabels. compartment_weak (places fast_vec<CLight*>'s weak copies)
 still keeps its view until the compartment.cpp merge: an explicit instantiation would emit members the original lacks.
+
+### compartment_init onto CRenderBin.h (hB13, 2026-12-07)
+compartment_init drops its CRenderBinData/CRenderBin view (its m_head is the header's m_children) and the unused
+CUcodeRenderBin/CCptSimpleBin/CCptShadowCleanUpBin/CCptShadowBin class views (only CCPTMatBin is built here). With
+the header's inline destructor, CCPTMatBin's constructor's exception record makes the unit compile CRenderBin's
+weak destructor (its original copy is compartment_renderbin_dtor's, 0x80074290): a weak duplicate (ab), which needs
+strip_unused on (its extab/extabindex records stripped; __dl__FPv external for the stripped copy). The file's .bss
+block keeps its constructor-less views ((bg): the compartment.cpp merge).

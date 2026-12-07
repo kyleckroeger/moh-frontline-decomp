@@ -23,29 +23,8 @@ template <class T> void offsetPtr(T*&, int);
 class CDmaPacket;
 class CDmaTag;
 
-// CRenderBin's non-polymorphic base, so the virtual table pointer is at +0x1c (see
-// renderlist_finish.cpp, which reads it there).
-struct CRenderBinData {
-    CRenderBinData() : m_prev(0), m_next(0), m_head(0), m_lastTag(0), m_firstTag(0), m_priority(3) {}
-    class CRenderBin* m_prev;
-    class CRenderBin* m_next;
-    class CRenderBin* m_head;
-    class CRenderBin* m_lastTag;
-    int m_firstTag;
-    int m_priority;
-    int data18;
-};
+#include "game/CRenderBin.h"
 
-class CRenderBin : public CRenderBinData {
-public:
-    CRenderBin() {}
-    CRenderBin(int priority) { m_priority = priority; }
-    virtual ~CRenderBin();
-    virtual int Render(CDmaPacket&, void*);
-    virtual void Init();
-    virtual void Link(CDmaTag*, CDmaPacket&);
-    virtual bool IsUsed();
-};
 class CPTMaterial : public CRenderBin {
 public:
     CPTMaterial() {}
@@ -193,38 +172,6 @@ public:
     bool m_field61;
 };
 
-class CUcodeRenderBin : public CRenderBin {
-public:
-    CUcodeRenderBin(int priority) : CRenderBin(priority) {}
-    virtual ~CUcodeRenderBin();
-};
-class CCptSimpleBin : public CUcodeRenderBin {
-public:
-    CCptSimpleBin(int priority) : CUcodeRenderBin(priority), m_field20(0) {}
-    virtual ~CCptSimpleBin();
-    virtual void Init();
-    virtual void Link(CDmaTag*, CDmaPacket&);
-    virtual bool IsUsed();
-    bool m_field20;
-    unsigned char unknown21[15];
-};
-class CCptShadowCleanUpBin : public CRenderBin {
-public:
-    CCptShadowCleanUpBin() : CRenderBin(3) {}
-    virtual ~CCptShadowCleanUpBin();
-    virtual void Link(CDmaTag*, CDmaPacket&);
-    virtual bool IsUsed();
-    unsigned char unknown[0xc];
-};
-class CCptShadowBin : public CUcodeRenderBin {
-public:
-    CCptShadowBin(CCptShadowCleanUpBin* cleanUp) : CUcodeRenderBin(5), m_field20(0) { m_head = cleanUp; }
-    virtual ~CCptShadowBin();
-    virtual int Render(CDmaPacket&, void*);
-    virtual void Link(CDmaTag*, CDmaPacket&);
-    int m_field20;
-    unsigned char unknown24[12];
-};
 #include "game/CTextureSwapCache.h"
 
 /* view (inferred): the file's .bss block in original order up to the

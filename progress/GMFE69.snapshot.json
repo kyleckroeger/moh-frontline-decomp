@@ -680,7 +680,7 @@
     "src/game/compartment_draw.cpp": "35314964b177c6d9a0a665b8d118aca7a988a23ecd3907a677cf87e235d5a582",
     "src/game/compartment_fastvec.cpp": "b67fa66488486aa480bb256f6ce890c1659c38fd1ed0706c56064105ff4d9bb5",
     "src/game/compartment_fastvec_tri.cpp": "515dde3da1c96c6b55fbc4141ef5d53cc4f76e2243575462b21ceacb20254da0",
-    "src/game/compartment_init.cpp": "d9bb40497731a993f8877b03f75b23b2a8c236d5bfd154272d93105baf87c460",
+    "src/game/compartment_init.cpp": "4dc003506aa5f03b1f574ffec4026f529c3fcdca0d888a1fc2ce1979676822d0",
     "src/game/compartment_initclass.cpp": "3d8440f9995257c0b7c421290367db6572e23c51cfef1da1992e1308d21215c2",
     "src/game/compartment_intersect.cpp": "a83c97f98442a93e1748ac392e0067fa1b074beadea4b5eb8938a7245cd58534",
     "src/game/compartment_nodeshadows.cpp": "d03aa3b669243785c2fb177c5c19cc96a033e1fedc536c21c9dbfb11449beab6",
@@ -2036,7 +2036,7 @@
     "config/GMFE69/compartment_draw.json": "249684e90039b0886229894c7969d87e031b382832e068595c22bf504f99b8e5",
     "config/GMFE69/compartment_fastvec.json": "7713e637d0fc612620e8a649b85e20f06ae17e77a1b007db110fda38c192d73c",
     "config/GMFE69/compartment_fastvec_tri.json": "f73c33210fa562713e153a2d4f022a5279d2fbe05b9e741bae1fc030dca9ec3b",
-    "config/GMFE69/compartment_init.json": "7486d0345b94d7315bf5eea7a49f220f2c17ab748cbbd801fa7352faa603f5a4",
+    "config/GMFE69/compartment_init.json": "24f1b6f709315610ace9fb177f7033197dd5e29dcdd163d3f841df4b1c075624",
     "config/GMFE69/compartment_initclass.json": "644b4ed5bf4c058ba40f086daec42d7c7e8a17917fcb3180f223a80047b6b3c1",
     "config/GMFE69/compartment_intersect.json": "210cb5982e5a8e09cb039420030f84348d9f38e3193202ae77566c0382c8321b",
     "config/GMFE69/compartment_nodeshadows.json": "484d25f78b5dfc3ae2b50340b79e2123e2dcf01ccd6a2507d811b6078ab5915f",
@@ -41939,10 +41939,10 @@
         "-fp_contract",
         "on"
       ],
-      "strip_unused": false,
+      "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "9f14271d3971d1bea6379a61c8e7e6d2efc60212b4a4b35f89442827e9121a44",
-      "linked_sha256": "0a7576f906221b62de26b26dc8c80ed7320768ed582f056a0243ccd82ff7d109"
+      "object_sha256": "53bb2b55d8db4deded6fe056e431181da78b5cb51337e58d695e32f6338eb9fc",
+      "linked_sha256": "bdb1e16ec4f928be010f6f392fb24c429a22c9b095134040d33204571e636974"
     },
     {
       "id": "objcreate_collvol",

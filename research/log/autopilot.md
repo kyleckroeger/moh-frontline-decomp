@@ -3222,3 +3222,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hB12] staticobjfactory, objcreate_swap off their CHierObject/CTankObject/CThrownObject views
 2026-12-07 [port hB13] CRenderBin IsUsed declared only (bm); 8 units onto CRenderBin.h
 2026-12-07 [port hB13] fast_vec begin()/end() non-const (bn); 190 includers exact
+2026-12-07 [port hB13] compartment_init onto CRenderBin.h
