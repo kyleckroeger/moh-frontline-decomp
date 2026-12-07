@@ -4172,14 +4172,14 @@ GetPosition() becomes `const CAIFilterRealPosition& position = CAIFilterRealPosi
 AIFilter_runaway. No CPathNode own views are left in src/ (the CPathNodeList ctor draft keeps its own).
 
 ### thrownbullet onto CVolFiber.h; getobjinfo, makenoise (hA18, 2026-12-07)
-- player (the merged player.cpp) onto CThrownBullet.h is VERIFIED but NOT landed: its CBullet/CThrownBullet views
-  become the headers (GetDamageType is GetScriptBulletType); the six inline CBullet virtuals it then emits
+- player (the merged player.cpp) onto CThrownBullet.h, LANDED by hA19 (re-verified on main): its CBullet/CThrownBullet
+  views become the headers (GetDamageType is GetScriptBulletType); the six inline CBullet virtuals it then emits
   (GetForward, GetDamage, GetScriptBulletType, GetFiredBy, AsThrown, AsProjectile; originals 0x800950a4..0x800950e8)
   are weak duplicates under (ab), GetForward's extab/extabindex entries stripped, the rest relabelled by fixweak. The
-  relabel renumbers CFadeOut's RTTI base list @5448 -> @5466, which tests/test_data_strip.py ForeignTypeRecords
-  names literally, so the landing needs that test line changed too (scratch/port1/hA18/player_tests.patch; commit
-  192dff12 in hA18's worktree, branch hA18-player). scratch/port1/hA18/wd.py does the weak-duplicate bookkeeping
-  (weak_duplicates, externals, the copy's extab labels, linked_size).
+  relabel renumbers CFadeOut's RTTI base list (@5448 -> @5466); per decision (di) tests/test_data_strip.py
+  ForeignTypeRecords now looks the label up from the object (rtti_base_lists on __RTTI__8CFadeOut) instead of naming
+  it. scratch/port1/hA18/wd.py does the weak-duplicate bookkeeping (weak_duplicates, externals, the copy's extab
+  labels, linked_size).
 - thrownbullet onto CVolFiber.h: the weak ~CLine3 it now emits (original 0x8001c5d0) is a weak duplicate, extab entries
   stripped. VERIFIED. CPublisher.h is NOT used: it includes DwiHashMap.h, whose file-static dwi_prime_list (108 B
   .rodata) the original thrownbullet.cpp doesn't have, so the original's CPublisher declaration came without the map;

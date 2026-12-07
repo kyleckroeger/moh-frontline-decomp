@@ -785,7 +785,7 @@
     "src/game/particlesystem_texturebin_dtor.cpp": "a14666ef47fae14bbc730de3b169c5847cb40bdbfc4b440d6ecf23db8507f9e6",
     "src/game/particlesystem_visible.cpp": "9edcf8b6cece916f55b11aef11c7fada0a60495a3acc21ce08d5c59bc47c230c",
     "src/game/plane_ctor.cpp": "e3347ec6e44fcb27ddd7d14278465bcffd42318c33ee7e26fabdc1291f5edb5a",
-    "src/game/player.cpp": "bf8aea50bb142c1596fdd2e39edd25dde098e7c411b38fe901e311e5090dffcd",
+    "src/game/player.cpp": "bf5e9e54fde25932580d04b4912cf0528e004ddecb3c04161592f405fd3299d2",
     "src/game/player_weapon_donereload.cpp": "32010255c7eb3846e6e7ccc9b2cfd21f94145ff825690432c5ea800a588e2bf8",
     "src/game/player_weapon_draw.cpp": "78f5e6470b60a9d299b64fd38f43a140a9fdf1375b238ce540a66da097ac630c",
     "src/game/player_weapon_drawenabled.cpp": "527bd86ae485c12afbec35472aef5b2e2d47426fcb2434bea4291472eb8f17f3",
@@ -2209,7 +2209,7 @@
     "config/GMFE69/path_stop.json": "4e029fd940b132d446cb765e806b7f480990b5e7e5cabf44a88e84c1a67ac6f0",
     "config/GMFE69/pathxSND.json": "af4ca96f5dfd16ae1aaf493a06f8516f7b4b00ca45f7fbbcf4823b8b48dab0dc",
     "config/GMFE69/plane_ctor.json": "3d9bcb2bd4f0927bbb9f0809fd00f5f5785f242a63681cec87f8e729ece8a9c6",
-    "config/GMFE69/player.json": "6bc48843c3f034adf4fda866a71d33da245632b4caf85293ed9820680847da28",
+    "config/GMFE69/player.json": "a17e141ef885eba02f682be6d5e9c18513363c14b341a3dc3091f0362acf03de",
     "config/GMFE69/player_weapon_donereload.json": "26b03b39dd97fdeac4b5f2c3dde563bc9a435aa3d8eb0e5fcd970570ff3c8634",
     "config/GMFE69/player_weapon_draw.json": "4f46c16afb0afe8d5321def027a8d7ce4260697ea9fdb1a2d33ec5826ee23005",
     "config/GMFE69/player_weapon_drawenabled.json": "ee1c6df96c28ad43a8fded5013bd67dd657db3e6aa8ca8085db83155d9323b7f",
@@ -20002,8 +20002,8 @@
         "__dt__14GelziabarStoneFv",
         "Visit__14GelziabarStoneFR10ISceneNode"
       ],
-      "object_sha256": "4a0136fd59c2ed7aaeb73256b70ab6275050b37b981ef3147bb6c6e47c75876f",
-      "linked_sha256": "077ff52161d61b7a6b1c372bac6d2c40bb0ffad54c356f11496c4e8fe3f2896e"
+      "object_sha256": "9f12c016937a9b5ed5040d65a82d970a5392eb29d482abddeeaab779996560d1",
+      "linked_sha256": "7eb9180db4dbb4e07d2da57b9db055cedcbaad3444ebb57d962708b58bb03d78"
     },
     {
       "id": "UIStudio",

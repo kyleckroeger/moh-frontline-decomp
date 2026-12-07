@@ -196,44 +196,7 @@ void PlayImpactSound(unsigned short, unsigned short, CVector3, bool);
 /* inferred: a damage multiplier applied through an inline (a plain 1.0f
    factor would be folded away) */
 inline float ScaleDamage(float damage, float scale) { return scale * damage; }
-class CThrownBullet : public ISceneNode {
-public:
-    virtual ~CThrownBullet();
-    void Explode();
-
-    unsigned char unknown024[128];
-    int m_type;
-};
-class CBullet : public ISceneNode {
-public:
-    virtual ~CBullet();
-    virtual void vf0e0();
-    virtual void vf0e4();
-    virtual void vf0e8();
-    virtual void vf0ec();
-    virtual void vf0f0();
-    virtual void vf0f4();
-    virtual void vf0f8();
-    virtual void vf0fc();
-    virtual void vf100();
-    virtual void vf104();
-    virtual void vf108();
-    virtual void vf10c();
-    virtual void vf110();
-    virtual void vf114();
-    virtual void vf118();
-    virtual void vf11c();
-    virtual void vf120();
-    virtual void vf124();
-    virtual void vf128();
-    virtual void vf12c();
-    virtual void vf130();
-    virtual float GetDamage();
-    virtual int GetDamageType();
-    virtual ISceneNode* GetFiredBy();
-    virtual CThrownBullet* AsThrown();
-    virtual void* AsProjectile();
-};
+#include "game/CThrownBullet.h"
 // ---- player_health
 long long MathFunRandomI64(long long, long long);
 enum EDumpType {};
@@ -2288,7 +2251,7 @@ void CPlayerObject::HandleBulletCollision(CBullet* bullet, const CCollision& col
     if (projectile || grenade) {
         ISceneNode* firer = bullet->GetFiredBy();
         BS_STRUCT_HitByBulletInfo_struct* event = (BS_STRUCT_HitByBulletInfo_struct*)BSEventGetEventMemoryBlock(24);
-        event->m_type = bullet->GetDamageType();
+        event->m_type = bullet->GetScriptBulletType();
         event->m_damage = bullet->GetDamage();
         if (firer)
             event->m_shooter = firer->GetScriptObject();

@@ -462,9 +462,12 @@ class ForeignTypeRecords(unittest.TestCase):
         stripped = {s['name']: set(s.get('stripped_objects', [])) for s in unit['sections']}
         self.assertEqual(records, stripped['.sdata'])
         self.assertNotIn('__RTTI__13CPlayerObject', records)
-        # CFadeOut's base list goes with its record, out of .data.
-        self.assertEqual(rtti_base_lists(obj, records), {'@5448'})
-        self.assertIn('@5448', stripped['.data'])
+        # CFadeOut's base list goes with its record, out of .data. Its compiler number (@N) moves whenever the
+        # unit's headers change, so the label is looked up from the object rather than written here.
+        base_list = rtti_base_lists(obj, {'__RTTI__8CFadeOut'})
+        self.assertEqual(len(base_list), 1)
+        self.assertEqual(rtti_base_lists(obj, records), base_list)
+        self.assertLessEqual(base_list, stripped['.data'])
         self.assertEqual(foreign_type_records(obj, Original(elf), None), set())
 
 
