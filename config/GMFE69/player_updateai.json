@@ -48,13 +48,21 @@
       "name": "extab",
       "address": "0x8000cf2c",
       "size": 16,
-      "type": 1
+      "type": 1,
+      "linked_size": 24,
+      "stripped_objects": [
+        "@155"
+      ]
     },
     {
       "name": "extabindex",
       "address": "0x8001409c",
       "size": 24,
-      "type": 1
+      "type": 1,
+      "linked_size": 36,
+      "stripped_objects": [
+        "@156"
+      ]
     }
   ],
   "functions": [
@@ -80,7 +88,9 @@
     "__as__7CMatrixFRC7CMatrix": "0x80090b34",
     "g_MPAnimMeshZOffset": "0x8034df10",
     "g_bInMultiplayerMode": "0x8034eca5",
-    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix": "0x8001c0c8"
+    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix": "0x8001c0c8",
+    "__dt__6CLine3Fv": "0x8001c5d0",
+    "__dl__FPv": "0x8001ca2c"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -120,6 +130,7 @@
     }
   ],
   "weak_duplicates": [
-    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix"
+    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix",
+    "__dt__6CLine3Fv"
   ]
 }

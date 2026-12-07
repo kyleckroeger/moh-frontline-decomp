@@ -20,39 +20,6 @@
 
 
 
-class CLine3 {
-public:
-    CLine3(CVector3 start, CVector3 end) { SetSE(start, end); }
-    CLine3& operator=(const CLine3& other) {
-        if (&other != this) {
-            *(CVector3Data*)&m_start = *(const CVector3Data*)&other.m_start;
-            *(CVector3Data*)&m_end = *(const CVector3Data*)&other.m_end;
-            *(CVector3Data*)&m_dir = *(const CVector3Data*)&other.m_dir;
-            m_value30 = other.m_value30;
-            m_value34 = other.m_value34;
-            m_flag38 = other.m_flag38;
-            m_flag39 = other.m_flag39;
-        }
-        return *this;
-    }
-    void SetSE(CVector3 start, CVector3 end) {
-        *(CVector3Data*)&m_start = *(const CVector3Data*)&start;
-        *(CVector3Data*)&m_end = *(const CVector3Data*)&end;
-        m_dir.x = m_end.x - m_start.x;
-        m_dir.y = m_end.y - m_start.y;
-        m_dir.z = m_end.z - m_start.z;
-        m_flag38 = 0;
-        m_flag39 = 0;
-    }
-
-    CVector3 m_start;
-    CVector3 m_end;
-    CVector3 m_dir;
-    float m_value30;
-    float m_value34;
-    unsigned char m_flag38;
-    unsigned char m_flag39;
-} __attribute__((aligned(16)));
 
 #include "game/CMatrix.h"
 
@@ -60,27 +27,6 @@ public:
 #include "game/IVolume.h"
 
 
-class CVolCapsule : public IVolume {
-public:
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void GetExtents(CVector3&, CVector3&) const;
-
-    unsigned char unknown04[8];
-    float m_radius;
-    CLine3 m_axis;
-};
 
 /* inferred: the animated mesh the multiplayer player drives */
 class CAnimMeshView {
@@ -99,10 +45,9 @@ struct SweepEndpoint {
     float m_value;
 };
 
-class CAIPlayerDoodad {
-public:
-    void Update(float);
-};
+#include "game/CPlayerObject.h"
+#include "game/CSoldierObject.h"
+
 
 extern bool g_bInMultiplayerMode;
 extern float g_MPAnimMeshZOffset;
@@ -110,54 +55,7 @@ extern const float CONTACT_EPSILON;
 
 class CPlayerMeshView;
 
-class CPlayerObject {
-public:
-    void AttemptUpdate(float);
-    void UpdateAI(float);
 
-    unsigned char unknown000[12];
-    SweepEndpoint* m_minX;
-    SweepEndpoint* m_maxX;
-    SweepEndpoint* m_minY;
-    SweepEndpoint* m_maxY;
-    unsigned char unknown01c[8];
-    CAIPlayerDoodad m_doodad;
-    unsigned char unknown025[91];
-    CMatrix m_tm;
-    unsigned char unknown0c0[240];
-    CVolCapsule m_localCapsule;
-    CVolCapsule m_worldCapsule;
-    unsigned char unknown250[8];
-    CVector3 m_velocity;
-    unsigned char unknown268[32];
-    CVector3 m_position;
-    float m_crouchHeight;
-    float m_rotation;
-    unsigned char unknown2a0[4];
-    float m_heightSpeed;
-    unsigned char unknown2a8[8];
-    int m_value2b0;
-    unsigned char unknown2b4[220];
-    float m_value390;
-    unsigned char m_flag394a : 1;
-    unsigned char m_flag394b : 1;
-    unsigned char m_flag394c : 1;
-    unsigned char m_flags394 : 5;
-    unsigned char m_flag395a : 1;
-    unsigned char m_flag395b : 1;
-    unsigned char m_flags395 : 6;
-    unsigned char m_flag396a : 1;
-    unsigned char m_flags396 : 5;
-    unsigned char m_flag396g : 1;
-    unsigned char m_flag396h : 1;
-    unsigned char m_flag397a : 1;
-    unsigned char m_flag397b : 1;
-    unsigned char m_flags397 : 6;
-    unsigned char unknown398[960];
-    float m_delta;
-    unsigned char unknown75c[108];
-    class CMeshNode* m_mesh;
-};
 
 class CMeshNode {
 public:
@@ -230,50 +128,51 @@ public:
 
 void CPlayerObject::AttemptUpdate(float delta) {
     if (g_bInMultiplayerMode) {
-        if (m_flag397b) {
+        if (m_dead) {
             CVector3 position = m_tm.GetPos();
             position.z += g_MPAnimMeshZOffset;
-            m_mesh->SetPosition(position);
+            m_soldier->SetPosition(position);
         } else {
             CMatrix tm(m_tm);
             tm.Translate(CVector3(0.0f, 0.0f, g_MPAnimMeshZOffset));
-            m_mesh->SetTMLocalToWorld(tm);
+            m_soldier->SetTMLocalToWorld(tm);
         }
     }
     m_delta = delta;
     CVector3 move(delta * m_velocity.x, delta * m_velocity.y, delta * m_velocity.z);
-    if (!m_flag396a && !m_flag396g) {
-        m_tm.BuildRotZ(m_rotation);
+    if (!m_usingMountedWeapon && !m_noExplosionPush) {
+        m_tm.BuildRotZ(m_yaw);
         m_tm.SetPos(m_position);
         m_tm.Translate(move);
     }
     float height = m_heightSpeed * delta + m_crouchHeight;
     float low = g_bInMultiplayerMode ? 0.7f : 0.0f;
     if (height > 1.1f) {
-        m_flag395b = 0;
+        m_crouchStarted = 0;
         height = 1.1f;
     } else if (height < low) {
-        m_flag395b = 0;
+        m_crouchStarted = 0;
         height = low;
     }
     CVector3 start;
     start.x = start.y = start.z = 0.0f;
     CVector3 end(0.0f, 0.0f, height);
-    m_localCapsule.m_axis = CLine3(start, end);
-    m_worldCapsule.TransformedCopy(m_localCapsule, m_tm);
+    m_localCapsule.m_line = CLine3(start, end);
+    // through IVolume&: the original emitted IVolume's weak TransformedCopy here (decision (n))
+    ((IVolume&)m_worldCapsule).TransformedCopy(m_localCapsule, m_tm);
     CVector3 low3;
     CVector3 high3;
     m_worldCapsule.GetExtents(low3, high3);
-    m_minX->m_value = low3.x - CONTACT_EPSILON;
-    m_minY->m_value = low3.y - CONTACT_EPSILON;
-    m_maxX->m_value = CONTACT_EPSILON + high3.x;
-    m_maxY->m_value = CONTACT_EPSILON + high3.y;
-    m_flag394b = 0;
-    m_flag394c = 0;
-    m_flag394a = 0;
-    if (!m_flag396a)
-        m_value2b0 = 0;
-    m_value390 = 0.0f;
+    ((SweepEndpoint*)m_extentMinX)->m_value = low3.x - CONTACT_EPSILON;
+    ((SweepEndpoint*)m_extentMinY)->m_value = low3.y - CONTACT_EPSILON;
+    ((SweepEndpoint*)m_extentMaxX)->m_value = CONTACT_EPSILON + high3.x;
+    ((SweepEndpoint*)m_extentMaxY)->m_value = CONTACT_EPSILON + high3.y;
+    m_onFloor = 0;
+    m_onGround = 0;
+    m_landed = 0;
+    if (!m_usingMountedWeapon)
+        m_collisions.clear();
+    m_highestContact = 0.0f;
 }
 
 void CPlayerObject::UpdateAI(float delta) {

@@ -48,13 +48,21 @@
       "name": "extab",
       "address": "0x8000cfd4",
       "size": 32,
-      "type": 1
+      "type": 1,
+      "linked_size": 40,
+      "stripped_objects": [
+        "@149"
+      ]
     },
     {
       "name": "extabindex",
       "address": "0x80014138",
       "size": 24,
-      "type": 1
+      "type": 1,
+      "linked_size": 36,
+      "stripped_objects": [
+        "@150"
+      ]
     },
     {
       "name": ".sbss",
@@ -117,7 +125,9 @@
     "g_inputMgr": "0x801ec80c",
     "g_pMGCrossHair": "0x8034eae0",
     "g_pMGCrossHairMem": "0x801ef020",
-    "g_pScreen": "0x8034eae8"
+    "g_pScreen": "0x8034eae8",
+    "GetScriptObject__13CPlayerObjectCFv": "0x80040294",
+    "__dt__6CLine3Fv": "0x8001c5d0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -143,7 +153,9 @@
   "original_file": "player.cpp",
   "original_file_index": 6101,
   "weak_duplicates": [
-    "GetScriptData__10BSGO_BasicFv"
+    "GetScriptData__10BSGO_BasicFv",
+    "GetScriptObject__13CPlayerObjectCFv",
+    "__dt__6CLine3Fv"
   ],
   "pooled_sections": [
     ".sdata2",

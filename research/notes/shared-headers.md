@@ -1769,3 +1769,13 @@ ready, ISceneNode needs a hand rewrite); player_dtor, player_draw, Moh2 and the 
   __declspec(weak) definition order, which the class's inline order did not give); CAnimated/CAnimSkinned
   ExtractRotation/ExtractTranslation return bool (anim_obj tests the result as a byte; animskinned.cpp's bodies
   are the same). anim_obj's drawer view was IVolume (m_worldVolume3->TransformedCopy/TestVisibility).
+- player_updateai onto CPlayerObject.h/CSoldierObject.h (hA6's park draft; on hB4's CLine3 operator=; its stripped
+  extab labels are the weak CLine3 destructor's records).
+- player_respawn onto CPlayerObject.h, CLine3.h, CSprite.h, CScreen.h, CPlayerWeaponObject.h (own CLine3, CSprite,
+  CScreen, CAnimObject/CPlayerWeaponObject, CHearingVolume, UserInterface and CPlayerObject views gone). CSprite.h gets
+  the inline placement `operator new` (decision (b); 21 users unchanged). Its capsule radius/line are
+  m_localCapsule.m_radius/m_line; `(EClsnId)1` and `(EWeaponTypes)GetWeaponInfoByCRC(...)` casts (ruling 10; the
+  defining player_weapon returns int). Note: CPlayerObject.h calls +0x454 m_fireDelay (float) and +0x12b8 m_jumpTimer
+  (int), but Respawn stores RESPAWN_FIRE_DELAY at +0x12b8; the names may be swapped (not renamed yet).
+- try_header.py hazard: its by-name field rewrite mapped player_respawn's m_shellIndex/m_controller (+0x764/+0x768)
+  and m_value454 onto the header names of other offsets (m_viewport, m_jumpTimer). one_unit caught it; hand-fixed.

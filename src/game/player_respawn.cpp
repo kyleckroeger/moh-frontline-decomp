@@ -34,39 +34,7 @@
 #include "game/CVector3.h"
 
 
-class CLine3 {
-public:
-    CLine3(CVector3 start, CVector3 end) { SetSE(start, end); }
-    CLine3& operator=(const CLine3& other) {
-        if (&other != this) {
-            m_start = other.m_start;
-            m_end = other.m_end;
-            m_dir = other.m_dir;
-            m_value30 = other.m_value30;
-            m_value34 = other.m_value34;
-            m_flag38 = other.m_flag38;
-            m_flag39 = other.m_flag39;
-        }
-        return *this;
-    }
-    void SetSE(CVector3 start, CVector3 end) {
-        *(CVector3Data*)&m_start = *(const CVector3Data*)&start;
-        *(CVector3Data*)&m_end = *(const CVector3Data*)&end;
-        m_dir.x = m_end.x - m_start.x;
-        m_dir.y = m_end.y - m_start.y;
-        m_dir.z = m_end.z - m_start.z;
-        m_flag38 = 0;
-        m_flag39 = 0;
-    }
-
-    CVector3 m_start;
-    CVector3 m_end;
-    CVector3 m_dir;
-    float m_value30;
-    float m_value34;
-    unsigned char m_flag38;
-    unsigned char m_flag39;
-} __attribute__((aligned(16)));
+#include "game/CLine3.h"
 
 
 
@@ -83,7 +51,7 @@ struct TriggerObject_struct {
 #include "game/BSGO_Basic.h"
 
 
-struct BSObjectView {
+struct BSObject {
     unsigned char unknown00[8];
     TriggerObject_struct* trigger;
     BSGO_Basic* user;
@@ -139,56 +107,10 @@ struct Float3 {
 class IMovingSceneNode;
 class CBullet;
 enum EObjectClass {};
-enum ERenderPriority {};
 
-void* DWI_alloc(const char*, int, int);
-
-inline void* operator new(unsigned long, void* p) {
-    return p;
-}
-
-class CSprite {
-public:
-    enum ESpriteLoadType {};
-
-    static void* operator new(unsigned long size) { return DWI_alloc(0, size, 1024); }
-    static void* operator new(unsigned long, void* p) { return p; }
-    CSprite(const char*, ESpriteLoadType, ERenderPriority);
-
-    unsigned char unknown00[100];
-};
-
-class CScreen {
-public:
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual int GetHeight();
-    virtual int GetWidth();
-};
-
-class CAnimObject {
-public:
-    void SetLocalBoundingVolume(ISceneNode::EVolumeType, IVolume*);
-    void SetWorldBoundingVolume(ISceneNode::EVolumeType, IVolume*);
-};
-
-class CPlayerObject;
-
-class CPlayerWeaponObject : public CAnimObject {
-public:
-    void Init(EWeaponTypes, int, CPlayerObject*);
-    void AddAmo(int);
-
-    unsigned char unknown0000[12754];
-    unsigned char m_flag31d2a : 2;
-    unsigned char m_visible : 1;
-    unsigned char m_flag31d2b : 5;
-};
+#include "game/CSprite.h"
+#include "game/CScreen.h"
+#include "game/CPlayerWeaponObject.h"
 
 class CAnimObjectFactory {
 public:
@@ -210,19 +132,9 @@ public:
 
 extern CWeaponFactory g_WeaponFactory;
 
-class CHearingVolume {
-public:
-    void Init(IMovingSceneNode*, EClsnId, float, float, void (*)(IMovingSceneNode*, CBullet*));
 
-    unsigned char unknown00[4];
-};
+#include "game/CPlayerObject.h"
 
-class UserInterface {
-public:
-    void Init();
-
-    unsigned char unknown00[1];
-};
 
 void PlayBulletWhizBys(IMovingSceneNode*, CBullet*);
 
@@ -235,306 +147,122 @@ extern unsigned char g_pMGCrossHairMem[100];
 float g_fScriptExplosionVelocityScaleOnPlayer;
 float g_fScriptExplosionHeightScaleOnPlayer;
 
-class CPlayerObject {
-public:
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4c();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5c();
-    virtual BSObjectView* GetScriptObject() const;
-    virtual void vf64();
-    virtual void vf68();
-    virtual void vf6c();
-    virtual void vf70();
-    virtual void vf74();
-    virtual void vf78();
-    virtual void vf7c();
-    virtual void vf80();
-    virtual void vf84();
-    virtual void vf88();
-    virtual void vf8c();
-    virtual void vf90();
-    virtual void vf94();
-    virtual void vf98();
-    virtual void vf9c();
-    virtual void vfa0();
-    virtual void vfa4();
-    virtual void vfa8();
-    virtual void vfac();
-    virtual void vfb0();
-    virtual void vfb4();
-    virtual void vfb8();
-    virtual void vfbc();
-    virtual void vfc0();
-    virtual void vfc4();
-    virtual void vfc8();
-    virtual void vfcc();
-    virtual void vfd0();
-    virtual void vfd4();
-    virtual void vfd8();
-    virtual void Reset();
 
-    void Respawn();
-    void Init();
-    void InitMultiplayer(MPPlayerData*, bool);
-    void StartPlayerCrouched();
-    static EWeaponTypes GetWeaponInfoByCRC(int, int*, int*);
-
-    unsigned char unknown0004[116];
-    float m_value078;
-    float m_value07c;
-    unsigned char unknown0080[128];
-    int m_value100;
-    int m_value104;
-    unsigned char unknown0108[8];
-    CVolBox m_box;
-    CVolBox m_worldBox;
-    unsigned char unknown01b0[12];
-    float m_value1bc;
-    CLine3 m_line;
-    unsigned char unknown0200[80];
-    int m_value250;
-    unsigned char unknown0254[68];
-    float m_height;
-    unsigned char unknown029c[4];
-    float m_value2a0;
-    unsigned char unknown02a4[28];
-    CHearingVolume m_hearing;
-    unsigned char unknown02c4[208];
-    unsigned char m_flag394_80 : 1;
-    unsigned char m_flag394_40 : 1;
-    unsigned char m_flag394_20 : 1;
-    unsigned char m_flag394_10 : 1;
-    unsigned char m_flag394_08 : 1;
-    unsigned char m_flag394_04 : 1;
-    unsigned char m_flag394_02 : 1;
-    unsigned char m_flag394_01 : 1;
-    unsigned char m_flag395_80 : 1;
-    unsigned char m_flag395_40 : 1;
-    unsigned char m_flag395_20 : 1;
-    unsigned char m_flag395_10 : 1;
-    unsigned char m_flag395_08 : 1;
-    unsigned char m_flag395_04 : 1;
-    unsigned char m_flag395_02 : 1;
-    unsigned char m_flag395_01 : 1;
-    unsigned char m_flag396_80 : 1;
-    unsigned char m_flag396_40 : 1;
-    unsigned char m_flag396_20 : 1;
-    unsigned char m_flag396_10 : 1;
-    unsigned char m_flag396_08 : 1;
-    unsigned char m_flag396_04 : 1;
-    unsigned char m_flag396_02 : 1;
-    unsigned char m_flag396_01 : 1;
-    unsigned char m_flag397_80 : 1;
-    unsigned char m_flag397_40 : 1;
-    unsigned char m_flag397_20 : 1;
-    unsigned char m_flag397_10 : 1;
-    unsigned char m_flag397_08 : 1;
-    unsigned char m_flag397_04 : 1;
-    unsigned char m_flag397_02 : 1;
-    unsigned char m_flag397_01 : 1;
-    unsigned char m_flag398_80 : 1;
-    unsigned char m_flag398_40 : 1;
-    unsigned char m_flag398_20 : 1;
-    unsigned char m_flag398_10 : 1;
-    unsigned char m_flag398_08 : 1;
-    unsigned char m_flag398_04 : 1;
-    unsigned char m_flag398_02 : 1;
-    unsigned char m_flag398_01 : 1;
-    unsigned char unknown0399[3];
-    float m_value39c;
-    unsigned char unknown03a0[64];
-    CVector3 m_vector3e0;
-    unsigned char unknown03f0[32];
-    float m_value410;
-    unsigned char unknown0414[24];
-    float m_value42c;
-    float m_value430;
-    unsigned char unknown0434[4];
-    float m_value438;
-    CSprite* m_muzzleFlash;
-    float m_value440;
-    float m_value444;
-    unsigned char unknown0448[4];
-    float m_value44c;
-    float m_value450;
-    float m_value454;
-    float m_value458;
-    int m_value45c;
-    CPlayerWeaponObject* m_weaponObjects[45];
-    unsigned char unknown0514[188];
-    int m_value5d0;
-    CWeapon* m_weapon5d4;
-    CWeapon* m_weapon5d8;
-    CWeapon* m_weapon5dc;
-    int m_value5e0;
-    unsigned char unknown05e4[232];
-    int m_value6cc;
-    Float3 m_value6d0;
-    unsigned char unknown06dc[20];
-    int m_value6f0;
-    CSprite* m_crossHair;
-    unsigned char unknown06f8[88];
-    short m_value750;
-    short m_value752;
-    float m_value754;
-    float m_value758;
-    unsigned char unknown075c[4];
-    int m_value760;
-    int m_shellIndex;
-    int m_controller;
-    int m_restartIndex;
-    unsigned char unknown0770[64];
-    int m_value7b0;
-    float m_value7b4;
-    float m_value7b8;
-    float m_value7bc;
-    float m_value7c0;
-    unsigned char m_value7c4;
-    unsigned char unknown07c5[3];
-    IMovingSceneNode* m_meshNode;
-    unsigned char unknown07cc[676];
-    UserInterface m_interface;
-    unsigned char unknown0a71[2087];
-    short m_value1298;
-    unsigned char unknown129a[26];
-    unsigned char m_value12b4;
-    unsigned char unknown12b5[3];
-    int m_fireDelay;
-};
 
 void CPlayerObject::Respawn() {
     if (!g_bMPEndLevel) {
-        BSObjectView* script = GetScriptObject();
+        BSObject* script = (BSObject*)(GetScriptObject());
         if (script) {
             MOH_mechanic_Struct* core = (MOH_mechanic_Struct*)script->trigger->core; // the player's record
             unsigned int* data = (unsigned int*)script->user->GetScriptData();
             if (g_bInMultiplayerMode)
-                *data = g_Shell.m_handicaps[m_shellIndex];
+                *data = g_Shell.m_handicaps[m_controller];
             else if (core)
                 *data = core->health;
             else
                 *data = 255;
         }
-        m_value6f0 = -1;
-        m_value6cc = 1;
-        m_value100 = 0;
-        m_value104 = 0;
-        m_value1bc = 0.4f;
-        m_height = 1.1f;
-        m_line = CLine3(CVector3(0.0f, 0.0f, 0.0f), CVector3(0.0f, 0.0f, m_height));
-        m_box.SetBasis(CVector3(1.0f, 0.0f, 0.0f), CVector3(0.0f, 1.0f, 0.0f), CVector3(0.0f, 0.0f, 1.0f));
-        m_box.SetWidth(0.75f);
-        m_box.SetHeight(1.5f);
-        m_box.SetDepth(0.6f);
-        m_box.SetCenter(CVector3(0.25f, 0.7f, -0.1f));
-        m_value5d0 = 0;
-        m_value45c = -1;
-        m_value454 = -1.0f;
-        m_value458 = -1.0f;
-        m_fireDelay = RESPAWN_FIRE_DELAY;
+        m_mgIndex = -1;
+        m_collisionId = (EClsnId)1;
+        m_localVolume3 = 0;
+        m_worldVolume3 = 0;
+        m_localCapsule.m_radius = 0.4f;
+        m_crouchHeight = 1.1f;
+        m_localCapsule.m_line = CLine3(CVector3(0.0f, 0.0f, 0.0f), CVector3(0.0f, 0.0f, m_crouchHeight));
+        m_boxA.SetBasis(CVector3(1.0f, 0.0f, 0.0f), CVector3(0.0f, 1.0f, 0.0f), CVector3(0.0f, 0.0f, 1.0f));
+        m_boxA.SetWidth(0.75f);
+        m_boxA.SetHeight(1.5f);
+        m_boxA.SetDepth(0.6f);
+        m_boxA.SetCenter(CVector3(0.25f, 0.7f, -0.1f));
+        m_lastMG = 0;
+        m_currentWeapon = -1;
+        m_fireDelay = -1.0f;
+        m_grenadeHoldTime = -1.0f;
+        m_jumpTimer = RESPAWN_FIRE_DELAY;
         m_flag394_04 = 0;
         m_flag397_02 = 0;
-        m_flag395_80 = 0;
-        m_flag395_40 = 0;
-        m_flag397_08 = 1;
-        m_flag397_04 = 0;
-        m_flag395_20 = 0;
-        m_flag395_08 = 0;
-        m_flag394_01 = 0;
+        m_crouched = 0;
+        m_crouchStarted = 0;
+        m_canCrouch = 1;
+        m_motionShaking = 0;
+        m_cameraShaking = 0;
+        m_onPath = 0;
+        m_climbing = 0;
         m_flag395_01 = 0;
-        m_value410 = 0.0f;
-        m_flag396_80 = 0;
-        m_flag396_08 = 0;
-        m_flag394_10 = 1;
+        m_fallStartZ = 0.0f;
+        m_usingMountedWeapon = 0;
+        m_mountingMG = 0;
+        m_collided = 1;
         m_flag396_01 = 1;
-        m_flag396_02 = 0;
-        m_flag397_80 = 0;
-        m_flag397_01 = 0;
-        m_flag397_20 = 1;
+        m_noExplosionPush = 0;
+        m_weaponHidden = 0;
+        m_wielding = 0;
+        m_fallingDamage = 1;
         m_flag397_10 = 1;
-        m_value758 = 1.0f;
-        m_value39c = 0.0f;
-        m_value5e0 = 0;
-        m_flag398_80 = 1;
-        m_flag398_40 = 0;
-        m_value7b0 = 0;
-        m_value7b4 = 0.0f;
-        m_value7b8 = 0.0f;
-        m_value7bc = 0.0f;
+        m_delta = 1.0f;
+        m_footstepTimer = 0.0f;
+        m_mountedWeapon = 0;
+        m_triggerChecks = 1;
+        m_superAim = 0;
+        m_speedState = 0;
+        m_recoil = 0.0f;
+        m_lastPitch = 0.0f;
+        m_recoilStep = 0.0f;
         m_value7c0 = 0.0f;
         m_value7c4 = 0;
-        m_value42c = 35.0f;
-        m_value430 = 35.0f;
-        m_flag396_40 = 0;
-        m_value438 = 0.0f;
-        m_vector3e0 = CVector3(0.0f, 0.0f, 0.0f);
-        m_value44c = 0.0f;
-        m_value450 = 0.0f;
+        m_fov = 35.0f;
+        m_zoomFov = 35.0f;
+        m_noShells = 0;
+        m_fovSpeed = 0.0f;
+        m_lastGroundPosition = CVector3(0.0f, 0.0f, 0.0f);
+        m_peek = 0.0f;
+        m_duck = 0.0f;
         m_value078 = 0.0f;
         m_value07c = 0.0f;
-        m_value440 = 0.0f;
-        m_value444 = 0.0f;
-        m_value750 = 1;
-        m_value752 = 0;
-        m_flag395_10 = 0;
-        m_flag395_04 = 0;
-        m_value754 = 0.0f;
-        m_flag397_40 = 0;
+        m_recoilYaw = 0.0f;
+        m_recoilPitch = 0.0f;
+        m_soundHandle = 1;
+        m_landTimer = 0;
+        m_peeking = 0;
+        m_forceApplied = 0;
+        m_fireValue = 0.0f;
+        m_dead = 0;
         m_value760 = -1;
-        m_value2a0 = 0.0f;
-        g_inputMgr.m_rumble[m_controller] = 0;
-        InitMultiplayer((MPPlayerData*)g_Shell.m_players[m_shellIndex], true);
-        RestartPlayer(m_restartIndex);
+        m_pitch = 0.0f;
+        g_inputMgr.m_rumble[m_viewport] = 0;
+        InitMultiplayer((MPPlayerData*)g_Shell.m_players[m_controller], true);
+        RestartPlayer(m_playerIndex);
     }
 }
 
 void CPlayerObject::Init() {
-    m_interface.Init();
-    m_value6f0 = -1;
-    m_value6cc = 1;
-    m_value100 = 0;
-    m_value104 = 0;
-    m_meshNode = 0;
-    m_value1bc = 0.4f;
-    m_height = 1.1f;
-    m_line = CLine3(CVector3(0.0f, 0.0f, 0.0f), CVector3(0.0f, 0.0f, m_height));
+    m_ui.Init();
+    m_mgIndex = -1;
+    m_collisionId = (EClsnId)1;
+    m_localVolume3 = 0;
+    m_worldVolume3 = 0;
+    m_soldier = 0;
+    m_localCapsule.m_radius = 0.4f;
+    m_crouchHeight = 1.1f;
+    m_localCapsule.m_line = CLine3(CVector3(0.0f, 0.0f, 0.0f), CVector3(0.0f, 0.0f, m_crouchHeight));
     Reset();
-    m_box.SetBasis(CVector3(1.0f, 0.0f, 0.0f), CVector3(0.0f, 1.0f, 0.0f), CVector3(0.0f, 0.0f, 1.0f));
-    m_box.SetWidth(0.75f);
-    m_box.SetHeight(1.5f);
-    m_box.SetDepth(0.6f);
-    m_box.SetCenter(CVector3(0.25f, 0.7f, -0.1f));
+    m_boxA.SetBasis(CVector3(1.0f, 0.0f, 0.0f), CVector3(0.0f, 1.0f, 0.0f), CVector3(0.0f, 0.0f, 1.0f));
+    m_boxA.SetWidth(0.75f);
+    m_boxA.SetHeight(1.5f);
+    m_boxA.SetDepth(0.6f);
+    m_boxA.SetCenter(CVector3(0.25f, 0.7f, -0.1f));
     if (!g_bInMultiplayerMode) {
         LevelFileContentsStruct_* resource;
         for (resource = TLT_FindNextResourceByType((TLTResourceID)19, 0); resource;
              resource = TLT_FindNextResourceByType((TLTResourceID)19, resource)) {
             unsigned long crc = TLT_RESOURCE_DATA(TLTPlayerWeaponResource, resource)->id.value;
-            EWeaponTypes type = GetWeaponInfoByCRC(crc, 0, 0);
-            if (!m_weaponObjects[type]) {
-                m_weaponObjects[type] = (CPlayerWeaponObject*)g_AnimObjFactory.AllocateObject(crc, (EObjectClass)3);
-                m_weaponObjects[type]->Init(type, 0, this);
-                m_weaponObjects[type]->m_visible = 0;
-                m_weaponObjects[type]->SetLocalBoundingVolume((ISceneNode::EVolumeType)3, &m_box);
-                m_weaponObjects[type]->SetWorldBoundingVolume((ISceneNode::EVolumeType)3, &m_worldBox);
+            EWeaponTypes type = (EWeaponTypes)GetWeaponInfoByCRC(crc, 0, 0);
+            if (!m_weapons[type]) {
+                m_weapons[type] = (CPlayerWeaponObject*)g_AnimObjFactory.AllocateObject(crc, (EObjectClass)3);
+                m_weapons[type]->Init(type, 0, this);
+                m_weapons[type]->m_selectable = 0;
+                m_weapons[type]->SetLocalBoundingVolume((ISceneNode::EVolumeType)3, &m_boxA);
+                m_weapons[type]->SetWorldBoundingVolume((ISceneNode::EVolumeType)3, &m_boxB);
             }
         }
         int mission;
@@ -548,85 +276,85 @@ void CPlayerObject::Init() {
         }
         if (g_Shell.ShouldIUsePlayersFinishedLevelData(mission, stage)) {
             for (int i = 0; i < 45; i++) {
-                if (m_weaponObjects[i]) {
+                if (m_weapons[i]) {
                     int ammo = g_Shell.GetPlayersFinishedLevelAmmo(mission, stage - 1, (EWeaponTypes)i);
-                    m_weaponObjects[i]->AddAmo(ammo);
+                    m_weapons[i]->AddAmo(ammo);
                 }
             }
         }
     }
-    m_weapon5d4 = g_WeaponFactory.CreateWeapon((EWeaponTypes)27, (ISceneNode*)this, 999);
-    m_weapon5d4->SetInfiniteAmo(true);
-    m_weapon5d8 = g_WeaponFactory.CreateWeapon((EWeaponTypes)43, (ISceneNode*)this, 999);
-    m_weapon5d8->SetInfiniteAmo(true);
-    m_weapon5dc = g_WeaponFactory.CreateWeapon((EWeaponTypes)39, (ISceneNode*)this, 999);
-    m_weapon5dc->SetInfiniteAmo(true);
+    m_mgWeaponA = g_WeaponFactory.CreateWeapon((EWeaponTypes)27, (ISceneNode*)this, 999);
+    m_mgWeaponA->SetInfiniteAmo(true);
+    m_mgWeaponB = g_WeaponFactory.CreateWeapon((EWeaponTypes)43, (ISceneNode*)this, 999);
+    m_mgWeaponB->SetInfiniteAmo(true);
+    m_lastWeapon = g_WeaponFactory.CreateWeapon((EWeaponTypes)39, (ISceneNode*)this, 999);
+    m_lastWeapon->SetInfiniteAmo(true);
     LevelFileContentsStruct_* level = TLT_FindNextResourceByType((TLTResourceID)11, 0);
-    m_value6d0.Set(TLT_RESOURCE_DATA(TLTSettingsResource, level)->playerValues[0].value, TLT_RESOURCE_DATA(TLTSettingsResource, level)->playerValues[1].value, TLT_RESOURCE_DATA(TLTSettingsResource, level)->playerValues[2].value);
+    m_flashScale.Set(TLT_RESOURCE_DATA(TLTSettingsResource, level)->playerValues[0].value, TLT_RESOURCE_DATA(TLTSettingsResource, level)->playerValues[1].value, TLT_RESOURCE_DATA(TLTSettingsResource, level)->playerValues[2].value);
     g_fScriptExplosionVelocityScaleOnPlayer = TLT_RESOURCE_DATA(TLTSettingsResource, level)->explosionVelocityScale.value;
     g_fScriptExplosionHeightScaleOnPlayer = TLT_RESOURCE_DATA(TLTSettingsResource, level)->explosionHeightScale.value;
-    m_value5d0 = 0;
-    m_value45c = -1;
-    m_value454 = -1.0f;
-    m_value458 = -1.0f;
+    m_lastMG = 0;
+    m_currentWeapon = -1;
+    m_fireDelay = -1.0f;
+    m_grenadeHoldTime = -1.0f;
     m_flag394_04 = 0;
     m_flag397_02 = 0;
     m_hearing.Init((IMovingSceneNode*)this, (EClsnId)8, 3.0f, 0.5f, PlayBulletWhizBys);
     g_cScreenWidth = g_pScreen->GetWidth();
     g_cScreenHeight = g_pScreen->GetHeight();
-    m_value250 = 0;
-    m_flag395_80 = 0;
-    m_value12b4 = 0;
-    m_flag397_08 = 1;
-    m_flag397_04 = 0;
-    m_flag395_20 = 0;
-    m_flag395_08 = 0;
-    m_flag394_01 = 0;
+    m_script = 0;
+    m_crouched = 0;
+    m_jumping = 0;
+    m_canCrouch = 1;
+    m_motionShaking = 0;
+    m_cameraShaking = 0;
+    m_onPath = 0;
+    m_climbing = 0;
     m_flag395_01 = 0;
-    m_value410 = 0.0f;
-    m_flag396_80 = 0;
-    m_flag396_08 = 0;
-    m_flag394_10 = 1;
+    m_fallStartZ = 0.0f;
+    m_usingMountedWeapon = 0;
+    m_mountingMG = 0;
+    m_collided = 1;
     m_flag396_01 = 1;
-    m_flag396_02 = 0;
-    m_flag397_80 = 0;
-    m_flag397_01 = 0;
-    m_flag397_20 = 1;
+    m_noExplosionPush = 0;
+    m_weaponHidden = 0;
+    m_wielding = 0;
+    m_fallingDamage = 1;
     m_flag397_10 = 1;
-    m_value758 = 1.0f;
-    m_value39c = 0.0f;
-    m_value5e0 = 0;
-    m_flag398_80 = 1;
-    m_flag398_40 = 0;
-    m_fireDelay = 0;
-    m_value7b0 = 0;
-    m_value7b4 = 0.0f;
-    m_value7b8 = 0.0f;
-    m_value7bc = 0.0f;
+    m_delta = 1.0f;
+    m_footstepTimer = 0.0f;
+    m_mountedWeapon = 0;
+    m_triggerChecks = 1;
+    m_superAim = 0;
+    m_jumpTimer = 0;
+    m_speedState = 0;
+    m_recoil = 0.0f;
+    m_lastPitch = 0.0f;
+    m_recoilStep = 0.0f;
     m_value7c0 = 0.0f;
     m_value7c4 = 0;
-    m_value42c = 35.0f;
-    m_value430 = 35.0f;
-    m_flag396_40 = 0;
-    m_value438 = 0.0f;
-    m_vector3e0 = CVector3(0.0f, 0.0f, 0.0f);
-    m_value44c = 0.0f;
-    m_value450 = 0.0f;
+    m_fov = 35.0f;
+    m_zoomFov = 35.0f;
+    m_noShells = 0;
+    m_fovSpeed = 0.0f;
+    m_lastGroundPosition = CVector3(0.0f, 0.0f, 0.0f);
+    m_peek = 0.0f;
+    m_duck = 0.0f;
     m_value078 = 0.0f;
     m_value07c = 0.0f;
-    m_value440 = 0.0f;
-    m_value444 = 0.0f;
-    m_value750 = 1;
-    m_value752 = 0;
-    m_flag395_10 = 0;
+    m_recoilYaw = 0.0f;
+    m_recoilPitch = 0.0f;
+    m_soundHandle = 1;
+    m_landTimer = 0;
+    m_peeking = 0;
     LevelFileContentsStruct_* player = TLT_FindNextResourceByType((TLTResourceID)13, 0);
     if (TLT_RESOURCE_DATA(TLTLevelResource, player)->startCrouched.value)
         StartPlayerCrouched();
-    if (TLT_RESOURCE_DATA(TLTLevelResource, player)->weaponSpeedScale.value > 0.0f && m_weapon5dc)
-        m_weapon5dc->m_weaponSpeedScale = TLT_RESOURCE_DATA(TLTLevelResource, player)->weaponSpeedScale.value;
-    m_flag395_04 = 0;
-    m_value754 = 0.0f;
-    m_flag397_40 = 0;
+    if (TLT_RESOURCE_DATA(TLTLevelResource, player)->weaponSpeedScale.value > 0.0f && m_lastWeapon)
+        m_lastWeapon->m_weaponSpeedScale = TLT_RESOURCE_DATA(TLTLevelResource, player)->weaponSpeedScale.value;
+    m_forceApplied = 0;
+    m_fireValue = 0.0f;
+    m_dead = 0;
     if (!g_pMGCrossHair) {
         LevelFileContentsStruct_* hud = TLT_FindNextResourceByType((TLTResourceID)11, 0);
         g_pMGCrossHair = new (g_pMGCrossHairMem) CSprite(TLT_RESOURCE_DATA(TLTSettingsResource, hud)->crossHair.value, (CSprite::ESpriteLoadType)1, (ERenderPriority)10);
@@ -635,7 +363,7 @@ void CPlayerObject::Init() {
     if (!m_muzzleFlash)
         m_muzzleFlash = new CSprite("data\\bitmaps\\MuzzleFlash.gsh", (CSprite::ESpriteLoadType)1, (ERenderPriority)7);
     m_value760 = -1;
-    m_restartIndex = 0;
-    m_controller = 0;
+    m_playerIndex = 0;
+    m_viewport = 0;
     m_value1298 = 0;
 }

@@ -34,6 +34,9 @@ public:
     enum EPolyPrimType {};
 
     static void* operator new(unsigned long size) { return DWI_alloc(0, size, 1024); }
+    // inline placement form (no symbol; decision (b)): inferred from player_respawn (the mounted-gun crosshair
+    // built in its static memory)
+    static void* operator new(unsigned long, void* p) { return p; }
     static void InitClass(CRenderList*, CScreen*);
     CSprite(const char*, ESpriteLoadType, ERenderPriority);
     virtual ~CSprite();
