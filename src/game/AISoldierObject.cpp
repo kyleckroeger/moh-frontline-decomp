@@ -29,22 +29,8 @@ enum aifilter_target_mode {};
 
 #include "game/CAIStatus.h"
 
-class CAIFilterRealPosition {
-public:
-    CAIFilterRealPosition& operator=(const CAIFilterRealPosition& o) {
-        float z = o.z;
-        float y = o.y;
-        float x = o.x;
-        this->x = x;
-        this->y = y;
-        this->z = z;
-        return *this;
-    }
+#include "game/CAIFilterRealPosition.h"
 
-    float x;
-    float y;
-    float z;
-};
 
 class CAIObject {
 public:
@@ -344,5 +330,12 @@ CAIObject* CAISoldierObject::ChooseTarget(CAIObject* list, float range) {
 }
 
 void CAISoldierObject::SetUpperLocation(CAIFilterRealPosition& location) {
-    m_upperLocation = location;
+    // the copy written out (decision (k)): the header's inline operator= numbers its registers differently here
+    float y;
+    float z = location.z;
+    y = location.y;
+    float x = location.x;
+    m_upperLocation.x = x;
+    m_upperLocation.y = y;
+    m_upperLocation.z = z;
 }

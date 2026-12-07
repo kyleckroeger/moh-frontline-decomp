@@ -363,7 +363,7 @@
     "src/game/AIFilter_player_ctor.cpp": "992e75046cf49d0ed3cfc995ca5c65ffb32ba8ad121a7565b6e5e837d70a3ce9",
     "src/game/AIFilter_player_update.cpp": "5bbcb5d46e2271f4418c34f772aabacd37f4b12c04c4f7189275844a5da6b02b",
     "src/game/AIFilter_queries.cpp": "a99dc71145e64939544c2dcf8ea08c2ebbaef2b53fd1caa1d7678ea04e67d711",
-    "src/game/AIFilter_runaway.cpp": "2227cd5f7e0ca58c82bae75739a561a08f0fb8f5a0c81d99ecb6942bf30f5fcb",
+    "src/game/AIFilter_runaway.cpp": "0cdd3f2aafa221a57a443228040d8fa11ac0fe0e0fefd8d91d322307742e07a9",
     "src/game/AIFilter_soldier_ctor.cpp": "6377cffbef2618ec3ad0ee193cbfb3c1a1c3a76e975d8f0ad352d7b08e4919ea",
     "src/game/AIFilter_soldier_dtor.cpp": "d1b2bd70103cca1e343c001d755def1b5c0db246dd0de8626120cd6de4cb003d",
     "src/game/AIFilter_soldier_movetarget.cpp": "4e14c583cfb042bf3244377015d0f19bf0062733c5463aedcdf02245ba2d613b",
@@ -389,7 +389,7 @@
     "src/game/AIPlayerDoodad.cpp": "e8397f1df4530dbb5422d7175d358f0eee759aa043a8ba58f9c33ebe5822e4f5",
     "src/game/AIPlayerObject.cpp": "a3e5acbbedeb213c89604903e8b2dd8848efc04ff3982d9264f34c60707f7e00",
     "src/game/AISoldierDoodad.cpp": "984e67b7cd5cc46b16126e551ab3f364aa4610bfc0b9230397469706856bbf16",
-    "src/game/AISoldierObject.cpp": "0b0bbeefc5d09f50564cf13106680b7912b937ac429de0da5f3435ce1004bb8c",
+    "src/game/AISoldierObject.cpp": "c6cdfd3a2ef81b5ffb7ee630ad2c45962811e7265d39739f7058c6c777a27711",
     "src/game/AISplinePath.cpp": "1b45674ed8f6dfee857cd526b41b99087c3c8b0bd3e1bec00ebcc2c754ea318a",
     "src/game/AISplinePath_astar.cpp": "7931f29a1628bd5d5cebd4d9a0b1660a87da8b9f7dd08f5b7675ed22157a9c02",
     "src/game/AISplinePath_ctor.cpp": "2b347ad44736a1c6f9893342c50533676b3f8b0cb2dfa1ecf80ab8cffb42a976",
@@ -18640,8 +18640,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "e7d4a937e9b2c12b69f58d8ec011a88f70dee06f1a5da94db134ed4ec9f6d358",
-      "linked_sha256": "8da2f5691bd3c671c1d0ba372aae9251d95ce26028a69cd565dc87e8d64c883f"
+      "object_sha256": "ee1403073c2b529626015b82881d979c9948ceb73556e0c4598ca80044577ab9",
+      "linked_sha256": "2eb3c25bc0b27aa7e07b0b540ad38a93c87ff562ee3eba9ea74b1efce4589894"
     },
     {
       "id": "bsobject",
@@ -35129,8 +35129,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "8085ab0519737f5d8a3da92ed4d52e78d1fa632963c9aa446c85342e977a2548",
-      "linked_sha256": "cd260065d0348fc5523a8209b03de8d9bdf07d35d77db843990aed165b53ba76"
+      "object_sha256": "75bd9bc524237643f4ebed2d288281bfe184822b7e506ddce777a8fb106a98c7",
+      "linked_sha256": "9118ec1fecfb43592afb5b7f1473d1cbf8a0198ab2475be19996897074e6b8a0"
     },
     {
       "id": "AIObject_visionseek",

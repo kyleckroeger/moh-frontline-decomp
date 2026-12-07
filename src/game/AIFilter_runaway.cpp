@@ -17,21 +17,8 @@ class CCollision;
 #include "game/ISceneNode.h"
 
 
-class CAIFilterRealPosition {
-public:
-    CAIFilterRealPosition& operator=(const CAIFilterRealPosition& other) {
-        float z_ = other.z;
-        float y_ = other.y;
-        x = other.x;
-        y = y_;
-        z = z_;
-        return *this;
-    }
+#include "game/CAIFilterRealPosition.h"
 
-    float x;
-    float y;
-    float z;
-};
 
 /* inferred: a path node, its position first */
 class CPathNode {
@@ -67,7 +54,14 @@ bool CAIFilterObject::FindRunAwayPoint(const ISceneNode* node, float distance, C
     away.z = position.d.v[2];
     CPathNode* found = g_aigAIFilterGlobalObject.m_pathNodes->GreedySearchAwayFromPoint(object->m_position, away, distance);
     if (found) {
-        *point = found->m_position;
+        // the copy written out at the call site (decision (k)): the header's inline operator= numbers its
+        // registers differently here
+        float y;
+        float z = found->m_position.z;
+        y = found->m_position.y;
+        point->x = found->m_position.x;
+        point->y = y;
+        point->z = z;
         return true;
     }
     return false;

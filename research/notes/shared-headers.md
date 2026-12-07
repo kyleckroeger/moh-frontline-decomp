@@ -4010,3 +4010,15 @@ with the view's member-initialiser constructor and a field-by-field copy; on CVe
 tried the (fff) CAIFilterRealPosition copy, a 12-byte CAIFilterRealPosition temp, the float-array constructor);
 projectilebullet CMatrix (code: its view's matrix offsets) and static_obj_pathbegin CAIFilterRealPosition (code
 differs, -12 B).
+
+### AIFilter_runaway, AISoldierObject onto CAIFilterRealPosition.h (hA16, 2026-12-07)
+Both views had their own operator= body (z, y loaded first; the header's has y declared first). Through the
+header's inline operator= the two floats swap registers; written out at the call site in the header's own order
+(`float y; float z = o.z; y = o.y; ...`, decision (k)) both are VERIFIED. Other CAIFilterRealPosition views:
+- AITankObject: its view is 16 bytes (a `w` member), and the constructor's __construct_array passes element size 16
+  with CAIFilterRealPosition's own (weak, empty) constructor for `m_positions[3]` at +1912. So either the original
+  CAIFilterRealPosition is 16 bytes or the element is a 16-byte type that reuses the base's constructor. Parked:
+  a size question for the class (the header has 12, from 35 matched views).
+- bsbifunc_corpse: its view's (fff) constructor takes (x, z, y) (MWCC evaluates arguments right to left, so the
+  loads come y, z, x); neither the header constructor nor default + Set gives that order (10 lines). Parked.
+- SearchNode (53 lines, three functions), static_obj_pathbegin (-12 B): code differs; parked.
