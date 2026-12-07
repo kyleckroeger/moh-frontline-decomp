@@ -729,6 +729,11 @@ Coordinator decisions (reversible):
      doesn't change the SHA-1 and force a new proof run. tA4 sets up the place; existing in-file comments stay.
 The slot goes to tA4: (cr), (cq), (cs).
 
+mJ2 done 12-07 (723ecb12 notes only): the near rows are not copy-order cases (aim_cb and death_cb: preheader IV
+order; 90: frame slots; 18: GPR degree; 23 Rotate: a multi-node index order, flat after 2 climbs; 60 DrawNode: STUCK).
+The near rows are dry again, so the slot stays free. Its respelled drafts in scratch/loop11/mJ2/ go into research/drafts
+with the next drafts landing.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
