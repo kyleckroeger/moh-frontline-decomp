@@ -216,19 +216,8 @@ public:
     ~CSearchNodeList();
 };
 
-class CMatrix {
-public:
-    CMatrix() {
-        if (!s_ClassInit)
-            InitClass();
-    }
-    static void InitClass();
-    CAIFilterRealVector3 GetRow(int i) const { return *(const CAIFilterRealVector3*)m[i]; }
-    void GetFront(CAIFilterRealVector3& v) const { v = GetRow(1); }
+#include "game/CMatrix.h"
 
-    float m[4][4];
-    static bool s_ClassInit;
-} __attribute__((aligned(16)));
 
 #include "game/CQuaternion.h"
 
@@ -1518,7 +1507,7 @@ bool CAIObject::StartCoverPointWalk(bool commit) {
     CMatrix matrix;
     object->orientation.GetMatrix(matrix);
     CAIFilterRealVector3 direction;
-    matrix.GetFront(direction);
+    matrix.GetFront((CVector3&)direction);
     direction.x *= -1.0f;
     direction.y *= -1.0f;
     direction.z *= -1.0f;
@@ -1603,7 +1592,7 @@ void CAIObject::WalkToCoverPoint() {
     CMatrix matrix;
     object->orientation.GetMatrix(matrix);
     CAIFilterRealVector3 front;
-    matrix.GetFront(front);
+    matrix.GetFront((CVector3&)front);
     CAIFilterRealVector3 facing = m_facing;
     float dx = m_coverPosition.x - m_position.x;
     float dy = m_coverPosition.y - m_position.y;

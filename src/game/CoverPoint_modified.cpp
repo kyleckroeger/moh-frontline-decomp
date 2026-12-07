@@ -8,15 +8,13 @@
 // types it offers (1, 2 and 4), keeps those not flagged occupied in the cover
 // point's low byte and returns them, reduced to 'avail & (1 - avail)' when
 // more than one bit is left. The class, the type and the functions are named
-// by the symbols; the object view, the vector and matrix views (as in
-// AIObject_visionseek.cpp), the type meanings, the type-set helper (its
+// by the symbols; the object view, the vector view (as in
+// AIObject_visionseek.cpp; the matrix is game/CMatrix.h), the type meanings, the type-set helper (its
 // operands bound to 'const int&', so the original's small-data literals are
 // emitted) and the inline helpers are inferred. The rest of the file is in
 // other units.
-union CVector3Pair {
-    double pair[2];
-    float v[4];
-};
+#include "game/CMatrix.h"
+
 
 class CAIFilterRealPosition {
 public:
@@ -43,19 +41,7 @@ public:
     float w;
 } __attribute__((aligned(8)));
 
-class CMatrix {
-public:
-    CMatrix() {
-        if (!s_ClassInit)
-            InitClass();
-    }
-    static void InitClass();
-    CAIFilterRealVector3 GetRow(int i) const { return *(const CAIFilterRealVector3*)m[i]; }
-    void GetFront(CAIFilterRealVector3& v) const { v = GetRow(1); }
 
-    float m[4][4];
-    static bool s_ClassInit;
-} __attribute__((aligned(16)));
 
 #include "game/CQuaternion.h"
 
@@ -130,7 +116,7 @@ void CCoverPoint::GetModifiedPosition(CAIFilterRealVector3& position, COVERPOINT
     CMatrix matrix;
     object->orientation.GetMatrix(matrix);
     CAIFilterRealVector3 front;
-    matrix.GetFront(front);
+    matrix.GetFront((CVector3&)front);
     switch (type) {
     case 1: {
         front *= 0.275f;

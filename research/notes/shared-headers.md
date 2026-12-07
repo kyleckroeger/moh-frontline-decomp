@@ -2418,3 +2418,17 @@ Left for the next hA agent (details: scratch/port1/hA9/notes.md):
   CAnimObject: bsbifunc_collision, player_weapon_object_head; CParticleSystem: its 5 particlesystem_*/bsbifunc
   units; CPlayerWeaponObject: player_init, player_weapon_object_init, player_weapon_selectable; CVolBox:
   box_dispatch, cdbgeom_volbox). Details in scratch/port1/hB8/notes.md.
+
+### hC2 (2026-12-07): CVector3/CMatrix own views
+- Baseline at b48ba0e3 (try_header): CVector3 39 own views (7 no_compile, 32 lost), CMatrix 24 (21 no_compile, most of
+  them the unit's own CVector3 view, 3 lost). Ranked list: scratch/port1/hC2/notes.md.
+- hC2 batch 1: CMatrix.h gets `void GetFront(CVector3& v) const { v = GetRow(1); }` (view-only, ruling 11; name and
+  form inferred from AIObject_visionseek and the CCoverPoint units, whose views all had it with their
+  CAIFilterRealVector3). AIObject_visionseek, CoverPoint_collision, CoverPoint_modified and CoverPoint_peek drop their
+  CMatrix views and call `matrix.GetFront((CVector3&)v)` (ruling 5: CAIFilterRealVector3 has no shared header yet and
+  its views copy 16 bytes as CVector3 does). `(CVector3&)v = matrix.GetFront()` keeps three of them but swaps
+  visionseek's two stack temporaries: the inline's own GetRow temporary is what the original had. matrix_ps (matrix.cpp,
+  CMatrix's own file) onto CMatrix.h: m[i][j] become the rows (right/front/up/pos .x..w), locals that shadowed the
+  rows renamed (Orthonormalize rightRow/upRow, FastInverse r/u/f/p, Inverse's sums positive/negative), Transpose
+  indexes a local `float (*m)[4] = (float (*)[4])&right` (CVector3::operator[] changes the loop's unrolling).
+  header_change on CMatrix.h: 246 users, 45 relabelled (decision (u)/(p)), all verified.

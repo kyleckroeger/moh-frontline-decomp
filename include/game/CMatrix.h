@@ -90,6 +90,9 @@ public:
     CVector3 GetUp() const { return up; }
     CVector3 GetPos() const { return pos; }
     CVector3 GetRow(int i) const { return (&right)[i]; }
+    // View-only (no symbol; ruling 11): the front row into an out-parameter, through GetRow's temporary.
+    // Name inferred from AIObject_visionseek and the CCoverPoint units.
+    void GetFront(CVector3& v) const { v = GetRow(1); }
     // Inferred: inverse in place through the class's scratch matrix (box_pointdist.cpp).
     void Inverse() {
         s_TempMat = *this;

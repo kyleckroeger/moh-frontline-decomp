@@ -35,10 +35,8 @@ struct CoverPointTypes {
 };
 inline CoverPointTypes Mask(unsigned int v) { CoverPointTypes t; t.m_bits = v; return t; }
 
-union CVector3Pair {
-    double pair[2];
-    float v[4];
-};
+#include "game/CMatrix.h"
+
 
 class CAIFilterRealPosition {
 public:
@@ -65,19 +63,7 @@ public:
     float w;
 } __attribute__((aligned(8)));
 
-class CMatrix {
-public:
-    CMatrix() {
-        if (!s_ClassInit)
-            InitClass();
-    }
-    static void InitClass();
-    CAIFilterRealVector3 GetRow(int i) const { return *(const CAIFilterRealVector3*)m[i]; }
-    void GetFront(CAIFilterRealVector3& v) const { v = GetRow(1); }
 
-    float m[4][4];
-    static bool s_ClassInit;
-} __attribute__((aligned(16)));
 
 #include "game/CQuaternion.h"
 
@@ -92,7 +78,7 @@ struct CoverPointObjectView {
     void GetFront(CAIFilterRealVector3& v) const {
         CMatrix m;
         orientation.GetMatrix(m);
-        m.GetFront(v);
+        m.GetFront((CVector3&)v);
     }
     int m_flags;
 };
@@ -107,7 +93,7 @@ public:
         CoverPointObjectView* object = m_object;
         CMatrix matrix;
         object->orientation.GetMatrix(matrix);
-        matrix.GetFront(v);
+        matrix.GetFront((CVector3&)v);
     }
 
     void GetTypes(CoverPointTypes& out) const {
