@@ -878,6 +878,14 @@ sound, staticobjfactory_patchmvd (motion data), weaponfactory. The delegating wr
 nothing. Tool: research/tools/leguard.py. This settles the byte order for every "LE,
 swapped" row above (question 2 still asks whether the PC reads the GameCube files unchanged).
 
+## Item 3 status (2026-12-06, dB5)
+
+Every disc-format view outside item 1 is on a shared header. What is left waits on run-time headers
+(item 1): Soldier_object_attach/_bounds' MSHAttachNode (own CMatrix views); stpparse's int tag tables
+and SNDIPATCHHEADER's data-plus-value ints, which the voice record (SNDVOICEVIEW) copies;
+anim_callback_weapon's FlocoStateInfoView, animseq's AnimSeqFrameList_t, animchan's
+AnimFrameListHeaderView (dB4 notes). Run-time EA views (sndgs, SNDVOICEVIEW, SNDSAMPLEATTR) are item 1.
+
 ## What blocks the other formats (found while measuring)
 
 - Script built-ins (BIF file, bsbifunc_schedules.cpp): each 16-byte `BIFEntry` starts with a slot
