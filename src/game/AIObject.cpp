@@ -13,39 +13,14 @@
 // scene-node view are inferred from offsets, the other members SetTarget uses
 // are named by offset, and CAIObject is a non-virtual view. The rest of the
 // file is not part of this unit.
-class CAIFilterRealPosition {
-public:
-    float GetDistanceSquaredXYReal(const CAIFilterRealPosition&) const;
-    float GetDistanceSquaredXYZReal(const CAIFilterRealPosition&) const;
-    float GetDistanceXYZReal(const CAIFilterRealPosition&) const;
-
-    CAIFilterRealPosition& operator=(const CAIFilterRealPosition& other) {
-        float x_, y_, z_;
-        z_ = other.z;
-        y_ = other.y;
-        x_ = other.x;
-        x = x_;
-        y = y_;
-        z = z_;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
+#include "game/CAIFilterRealPosition.h"
 
 // The axis members' 16-byte stride and doubleword copies show an 8-byte
 // aligned vector inside CAIFilterRealVector3 (inferred).
 #include "game/CVector3.h"
 
 
-class CAIFilterRealVector3 {
-public:
-    void RotateAboutZ(float);
-
-    CVector3 v;
-};
+#include "game/CAIFilterRealVector3.h"
 
 float MathFunAtan2F(float, float);
 
@@ -198,27 +173,27 @@ void CAIObject::SetCoordinateAxisDirection(CAIFilterRealVector3& forward, CAIFil
     m_axis[0] = forward;
     m_axis[1] = left;
     m_axis[2] = up;
-    m_angle068 = MathFunAtan2F(-m_axis[0].v.y, m_axis[0].v.x);
+    m_angle068 = MathFunAtan2F(-m_axis[0].y, m_axis[0].x);
     CAIFilterRealVector3 rotated = m_axis[1];
     rotated.RotateAboutZ(-m_angle068);
     m_value064 = 0.0f;
-    m_angle060 = MathFunAtan2F(-rotated.v.z, rotated.v.y);
+    m_angle060 = MathFunAtan2F(-rotated.z, rotated.y);
 }
 
 void CAIObject::SetCoordinateAxisDirection(float forwardX, float forwardY, float forwardZ, float leftX, float leftY,
                                            float leftZ, float upX, float upY, float upZ) {
-    m_axis[0].v.x = forwardX;
-    m_axis[0].v.y = forwardY;
-    m_axis[0].v.z = forwardZ;
-    m_axis[1].v.x = leftX;
-    m_axis[1].v.y = leftY;
-    m_axis[1].v.z = leftZ;
-    m_axis[2].v.x = upX;
-    m_axis[2].v.y = upY;
-    m_axis[2].v.z = upZ;
-    m_angle068 = MathFunAtan2F(-m_axis[0].v.y, m_axis[0].v.x);
+    m_axis[0].x = forwardX;
+    m_axis[0].y = forwardY;
+    m_axis[0].z = forwardZ;
+    m_axis[1].x = leftX;
+    m_axis[1].y = leftY;
+    m_axis[1].z = leftZ;
+    m_axis[2].x = upX;
+    m_axis[2].y = upY;
+    m_axis[2].z = upZ;
+    m_angle068 = MathFunAtan2F(-m_axis[0].y, m_axis[0].x);
     CAIFilterRealVector3 rotated = m_axis[1];
     rotated.RotateAboutZ(-m_angle068);
     m_value064 = 0.0f;
-    m_angle060 = MathFunAtan2F(-rotated.v.z, rotated.v.y);
+    m_angle060 = MathFunAtan2F(-rotated.z, rotated.y);
 }

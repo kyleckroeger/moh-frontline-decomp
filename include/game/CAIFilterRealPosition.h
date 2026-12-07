@@ -17,7 +17,8 @@ class CAIFilterRealPosition {
 public:
     CAIFilterRealPosition() {}
     // View-only inlines (no symbol; ruling 11), each in the form of the units named. The copies load z, y, x
-    // and store x, y, z, as five matched views write them (the implicit copy schedules differently there).
+    // and store x, y, z, as five matched views write them (the implicit copy schedules differently there);
+    // operator= declares y first, the form that keeps both AIObject and AIObject_setlocation's Assign.
     CAIFilterRealPosition(const CAIFilterRealPosition& o) {                   // inferred from PathNodeList_closest
         float z_ = o.z;
         float y_ = o.y;
@@ -28,9 +29,10 @@ public:
     }
     CAIFilterRealPosition(float ax, float ay, float az) { x = ax; y = ay; z = az; } // inferred from ObstacleAvoidance
     CAIFilterRealPosition(CVector3 v);                                       // AIFilter_queries; CAIFilterRealVector3.h
-    CAIFilterRealPosition& operator=(const CAIFilterRealPosition& o) {      // inferred from AIObject, AIObject_*
+    CAIFilterRealPosition& operator=(const CAIFilterRealPosition& o) {      // inferred from AIObject, PathNodeList_closest
+        float y_;
         float z_ = o.z;
-        float y_ = o.y;
+        y_ = o.y;
         float x_ = o.x;
         x = x_;
         y = y_;

@@ -17,21 +17,8 @@
 #include "game/CAIFilterObject.h"
 struct aistatus_match;
 
-class CAIFilterRealPosition {
-public:
-    float GetDistanceXYZReal(const CAIFilterRealPosition&) const;
-    float GetDistanceXYReal(const CAIFilterRealPosition&) const;
-
-    float x;
-    float y;
-    float z;
-    unsigned char unknown0c[4];
-};
-
-class CAIFilterRealVector3 : public CAIFilterRealPosition {
-};
-
-
+#include "game/CAIFilterRealPosition.h"
+#include "game/CAIFilterRealVector3.h"
 
 class CAIFilterGlobal {
 public:
@@ -58,7 +45,7 @@ public:
     CAIFilterObject* m_filterObject;
     unsigned char unknown00c[12];
     CAIFilterRealPosition m_position;
-    unsigned char unknown028[392];
+    unsigned char unknown024[396];
     unsigned int m_flags1b0;
     unsigned char unknown1b4[12];
     int m_unknown1c0;

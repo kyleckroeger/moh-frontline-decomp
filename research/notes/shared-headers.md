@@ -2702,3 +2702,11 @@ Left (details and WIP paths: scratch/port1/hA11/notes.md):
   project_build to accept a file duplicate as a stripped_object: a tools/ change), CCamera users (CPlane API),
   hierobject, bsbifunc_mmg (z5). thrown_obj/thrownbullet #define GAME_ISCENENODE_H over their own views, so shared
   headers can't put ISceneNode-member inline bodies behind `#ifdef GAME_ISCENENODE_H` until they move.
+Batch 3 (hC3): CAIFilterRealVector3's copy constructor and operator= copy one CVector3Data (lfd, lfd, stfd, stfd, as
+CAIObject::GetCoordinateAxisDirection; the CVector3Pair cast gave lfd/stfd pairs); CAIFilterRealPosition::operator= in
+the y-declared-first form (the form AIObject and Assign share). header_change: 27 includers unchanged. AIObject (its
+CVector3 `v` member view gone) and AIObject_threat (its 16-byte Position view's padding re-based: CAIObject +0x24)
+moved. Left on these headers (WIP scratch/port1/hC3/wip/): AIObject_setlocation (Assign on a CAIFilterRealVector3
+schedules x,y,z loads; its old view reinterpreted a plain struct), AIObject_visionseek, AIObject_updatetarget,
+AIFilter_queries, ObstacleAvoidance, AIFilter_soldier_movetarget, AISplinePath_segment and CoverPoint_invalidate
+(own CVector3 views).

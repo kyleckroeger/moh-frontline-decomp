@@ -3,7 +3,8 @@
 //
 // From the original: RotateAboutZ is out of line (AIFilter.cpp). 16 bytes, 8-byte aligned: CAIObject keeps
 // three of them 16 bytes apart (+0x70, +0x80, +0x90) and GetCoordinateAxisDirection/SetCoordinateAxisDirection
-// copy each as two doubles (lfd/stfd), as the copy constructor and operator= below do.
+// copy each as two doubles (lfd, lfd, stfd, stfd), as the copy constructor and operator= below do (one
+// CVector3Data copy; a CVector3Pair cast pairs them lfd/stfd instead).
 //
 // The base CAIFilterRealPosition (x, y, z) is inferred: no symbol shows it, but matched code passes these vectors
 // where a const CAIFilterRealPosition& is expected (bsbifunc_coverpoint, AIObject_grenadeshot, CoverPoint_collision,
@@ -19,10 +20,10 @@
 class CAIFilterRealVector3 : public CAIFilterRealPosition {
 public:
     CAIFilterRealVector3() {}
-    CAIFilterRealVector3(const CAIFilterRealVector3& o) { *(CVector3Pair*)this = *(const CVector3Pair*)&o; }
+    CAIFilterRealVector3(const CAIFilterRealVector3& o) { *(CVector3Data*)this = *(const CVector3Data*)&o; }
     CAIFilterRealVector3(CVector3 v) { x = v.x; y = v.y; z = v.z; }     // inferred from AIFilter_queries
     CAIFilterRealVector3& operator=(const CAIFilterRealVector3& o) {
-        *(CVector3Pair*)this = *(const CVector3Pair*)&o;
+        *(CVector3Data*)this = *(const CVector3Data*)&o;
         return *this;
     }
     CAIFilterRealVector3& operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
