@@ -17,25 +17,7 @@
    the ping-pong direction, the swap kind and the frame count). */
 #include "game/CPTFile.h"
 
-/* Inferred: the cache entry's current frame in its top three bits. */
-struct STextureSwapBits {
-    unsigned char m_frame : 3;
-    unsigned char m_rest : 5;
-};
-
-struct STextureSwapEntry {
-    union {
-        unsigned char m_flags;
-        STextureSwapBits m_bits;
-    } m_state;
-    unsigned char m_data;
-};
-
-class CTextureSwapCache {
-public:
-    STextureSwapEntry m_entries[32][512];
-    unsigned char unknown8000[32];
-};
+#include "game/CTextureSwapCache.h"
 
 extern CTextureSwapCache g_TextureSwapCache;
 
@@ -45,7 +27,7 @@ extern CTextureSwapCache g_TextureSwapCache;
 bool CCompartment::TextureSwapCollisionDisabled(int index) {
     const CPTTexSwap* tri = m_header->m_swaps[index];
     if (((tri->m_swap.m_flags >> 3) & 3) == 0)
-        return ((g_TextureSwapCache.m_entries[m_index][index].m_state.m_flags >> 5) & 7) == (tri->m_swap.m_flags & 7) - 1;
+        return g_TextureSwapCache.m_entries[m_index][index].m_frame == (tri->m_swap.m_flags & 7) - 1;
     return false;
 }
 
@@ -54,7 +36,7 @@ void CCompartment::TextureSwap(int index) {
     if (tri->m_countdown-- != 0)
         return;
     tri->m_countdown = tri->m_delay;
-    int frame = g_TextureSwapCache.m_entries[m_index][index].m_state.m_bits.m_frame;
+    int frame = g_TextureSwapCache.m_entries[m_index][index].m_frame;
     int count = tri->m_swap.m_bits.m_count;
     switch (tri->m_swap.m_bits.m_kind) {
     case 0:
@@ -78,5 +60,5 @@ void CCompartment::TextureSwap(int index) {
         break;
     }
     tri->m_bin = tri->m_alternate[frame];
-    g_TextureSwapCache.m_entries[m_index][index].m_state.m_bits.m_frame = frame;
+    g_TextureSwapCache.m_entries[m_index][index].m_frame = frame;
 }

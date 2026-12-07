@@ -39,14 +39,7 @@ enum EScriptBulletType {};
 
 void MakeNoise(void*, CAIFilterObject*, const CVector3&, int, float, bool, int);
 
-namespace dwi {
-template <class T>
-class IVisitor {
-public:
-    virtual ~IVisitor() {}
-    virtual bool Visit(T&) = 0;
-};
-}
+#include "game/IVisitor.h"
 
 #include "game/CVolSphere.h"
 

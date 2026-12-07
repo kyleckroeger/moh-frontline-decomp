@@ -225,27 +225,7 @@ public:
     int m_field20;
     unsigned char unknown24[12];
 };
-struct TextureSwapEntry {
-    unsigned short m_frames : 3;
-    unsigned short m_active : 1;
-    unsigned short m_index : 12;
-};
-class CTextureSwapCache {
-public:
-    CTextureSwapCache() {
-        for (int i = 0; i < 32; i++) {
-            m_enabled[i] = 0;
-            for (int j = 0; j < 512; j++) {
-                m_entries[i][j].m_frames = 0;
-                m_entries[i][j].m_index = 0;
-                m_entries[i][j].m_active = 0;
-            }
-        }
-    }
-    ~CTextureSwapCache();
-    TextureSwapEntry m_entries[32][512];
-    unsigned char m_enabled[32];
-};
+#include "game/CTextureSwapCache.h"
 
 /* view (inferred): the file's .bss block in original order up to the
    texture-swap cache, with exact sizes; the objects are viewed without
@@ -276,8 +256,8 @@ struct ShadowCleanUpBinView {
     unsigned char unknown00[0x20];
 };
 struct TextureSwapCacheView {
-    TextureSwapEntry m_entries[32][512];
-    unsigned char m_enabled[32];
+    STextureSwapEntry m_entries[32][512];
+    unsigned char m_rows[32];
 };
 static MatrixView g_ModelToScreenMatrix;
 static MatrixView g_ModelToClipMatrix;
@@ -438,7 +418,7 @@ void CCompartment::Init() {
         offsetPtr(m_data->m_swaps[n], base);
 
     // Restore cached texture swap state.
-    if (m_field50 >= 0 && g_TextureSwapCache.m_enabled[m_field50]) {
+    if (m_field50 >= 0 && g_TextureSwapCache.m_rows[m_field50]) {
         for (int m = 0; m < m_data->m_numSwaps;  m++) {
             CPTTexSwap* swap = m_data->m_swaps[m];
             swap->m_countdown = g_TextureSwapCache.m_entries[m_field50][m].m_active;

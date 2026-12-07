@@ -67,14 +67,7 @@ struct ExclusionEventView {
 #include "game/ISceneNode.h"
 
 
-namespace dwi {
-template <class T>
-class IVisitor {
-public:
-    virtual ~IVisitor();
-    virtual bool Visit(T&) = 0;
-};
-}
+#include "game/IVisitor.h"
 
 /* inferred view: static objects are chained through +44 */
 #include "game/CStaticObject.h"

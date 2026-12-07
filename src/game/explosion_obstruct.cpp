@@ -56,18 +56,11 @@ extern CScene g_scene;
 
 enum EScriptBulletType {};
 
-namespace dwi {
-template <class T>
-class IVisitor {
-public:
-    virtual ~IVisitor() {}
-    virtual void Visit(T&) = 0;
-};
-}
+#include "game/IVisitor.h"
 
 class CExplosion : public dwi::IVisitor<ISceneNode> {
 public:
-    virtual void Visit(ISceneNode&);
+    virtual bool Visit(ISceneNode&);
     virtual ~CExplosion();
     bool CheckForObstructions(ISceneNode&);
 

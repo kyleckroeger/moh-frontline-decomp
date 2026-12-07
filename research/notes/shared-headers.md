@@ -3493,3 +3493,25 @@ needed; placeholder names data50.., m_swapSet, m_geometry, m_collision, m_name r
 Left: compartment_draw (defines the file-.bss static g_GlobalCpt; with the header's constructor it compiles a __sinit,
 the (bg) pattern), compartment_sharedsize, _fastvec_tri, _init, _weak (their own CCDBObject, dwi::fast_vec and
 CTextureSwapCache views come first), Moh2 (question 17).
+
+### IVisitor.h, CTextureSwapCache.h; CWorldObject's compartment list; two more CCompartment units (hB11, 2026-12-07)
+IVisitor settled: new include/game/IVisitor.h, `dwi::IVisitor<T>` with an inline destructor and `bool Visit(T&) = 0`.
+bool from the evidence: the caller tests the result (scene_visit's VisitAllStaticObjects/VisitAllNodesInVolume) and
+the defined override returns one (AIFilter_visit's MechanicCollisionChecker::Visit); the void views
+(AIFilter_mechchecker_dtor, explosion_obstruct) only declare it, and the result type isn't mangled. 9 units moved
+(AIFilter_collisiondist, _linechecks, _visit, _mechchecker_dtor, bsbifunc_explosion (its weak IVisitor destructor copy
+as a weak duplicate, exception record parked), explosion_dtor, explosion_obstruct, impact_dtor, scene_visit).
+volume_query_test keeps its view: it places the weak destructor (0x8001c030, decision (y)) and an explicit
+specialisation of the header's in-class body is not emitted.
+CTextureSwapCache settled: new include/game/CTextureSwapCache.h with one 16-bit entry record (m_frame:3, m_active:1,
+m_index:12), m_rows at +0x8000, the inline constructor and Clear, the out-of-line destructor. The byte-union units
+(compartment_texswap, _fastvec_tri) read `m_frame` directly and stay byte-exact (CW narrows the bit-field access to the
+byte, as hB10 saw for ShellMenu). 7 units moved (compartment_ctor, _fastvec_tri, _init (its ctor-less .bss stand-in
+TextureSwapCacheView now holds STextureSwapEntry), _renderbin, _reset, _sharedsize, _texswap).
+CWorldObject.h (decision (be)): m_compartments typed as dwi::list<CCompartment> (0x88 as before; 5 includers exact).
+compartment_sharedsize moved onto CCompartment.h/CCDBObject.h (GlobalReset defined inline before LoadShared, the
+same-file auto-inline convention); compartment_fastvec_tri onto CCompartment.h, CCDBObject.h and DwiContainers.h:
+its fast_vec view's constructor stored m_size twice, which the shared constructor can't (adding the store breaks 4
+cdbobject units), so the unit calls clear() right after constructing each vector (the store is the original's).
+Left of CCompartment's views: compartment_draw (.bss static, the (bg) pattern), compartment_init (its own render-bin
+and ctor-less .bss views), compartment_weak (own fast_vec instantiation), Moh2 (question 17).

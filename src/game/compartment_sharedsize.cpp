@@ -19,55 +19,19 @@ void* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
 class CPTHeader;
 
-struct STextureSwapEntry {
-    unsigned short m_kind : 3;
-    unsigned short m_flag : 1;
-    unsigned short m_index : 12;
-};
-
-class CTextureSwapCache {
-public:
-    STextureSwapEntry m_entries[32][512];
-    unsigned char m_rows[32];
-
-    void Clear() {
-        for (int i = 0; i < 32; i++) {
-            m_rows[i] = 0;
-            for (int j = 0; j < 512; j++) {
-                m_entries[i][j].m_kind = 0;
-                m_entries[i][j].m_index = 0;
-                m_entries[i][j].m_flag = 0;
-            }
-        }
-    }
-};
+#include "game/CTextureSwapCache.h"
 
 extern CTextureSwapCache g_TextureSwapCache;
 
-class CCDBObject {
-public:
-    void Init(CDB*);
-
-    unsigned char unknown00[40];
-};
 
 #include "game/CSurfaceType.h"
 
 
-class CCompartment {
-public:
-    static int GetSharedSize();
-    static void LoadShared();
-    static void GlobalReset() { g_TextureSwapCache.Clear(); }
-    void Init();
+#include "game/CVector3.h"
+#include "game/CCompartment.h"
 
-    unsigned char unknown00[40];
-    CCDBObject m_collision;
-    int m_swapSet;
-    char* m_name;
-    CPTHeader* m_header;
-    CDB* m_database;
-};
+// GlobalReset (out of line in compartment_reset.cpp) is auto-inlined into LoadShared in the original file.
+inline void CCompartment::GlobalReset() { g_TextureSwapCache.Clear(); }
 
 extern int g_SharedCompartmentSize; // file-local in the original
 extern CCompartment g_GlobalCpt;
@@ -88,7 +52,7 @@ void CCompartment::LoadShared() {
     g_GlobalCpt.m_header = (CPTHeader*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTFileResource, header)->file.value, &g_SharedCompartmentSize);
     g_GlobalCpt.m_database = (CDB*)TLT_LoadFileFromLevelBigFile(databaseName, 0);
     g_GlobalCpt.Init();
-    g_GlobalCpt.m_collision.Init(g_GlobalCpt.m_database);
+    g_GlobalCpt.m_cdb.Init(g_GlobalCpt.m_database);
     CSurfaceType::InitClass(g_GlobalCpt.m_database);
     GlobalReset();
 }

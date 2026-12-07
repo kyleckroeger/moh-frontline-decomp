@@ -3212,3 +3212,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hB11] CWorldVolume.h (new, 3 units); CWorldObject m_volume typed; box_dispatch, cdbobject_csg onto IVolume/CCDBObject/CCSGVolume
 2026-12-07 [port hB11] decal + 6 units onto CRenderBin.h (weak copies as weak duplicates)
 2026-12-07 [port hB11] CCompartment.h (new): 9 units onto it (compartment, _ctor, _initclass, _nodeshadows, _reset, _texswap, mainloop_game, shadow, world_object)
+2026-12-07 [port hB11] IVisitor.h (9 units), CTextureSwapCache.h (7 units), CWorldObject m_compartments typed, compartment_sharedsize/_fastvec_tri on CCompartment.h

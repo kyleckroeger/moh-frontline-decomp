@@ -33,10 +33,7 @@ public:
 };
 
 /* Only the destructor is part of this view (0x8020 bytes of members). */
-class CTextureSwapCache {
-public:
-    ~CTextureSwapCache();
-};
+#include "game/CTextureSwapCache.h"
 
 __declspec(weak) void CRenderBin::Init() {
     m_lastTag = 0;

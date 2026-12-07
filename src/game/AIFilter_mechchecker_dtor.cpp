@@ -11,14 +11,7 @@
 // weak duplicates, linked to the original copies.
 class ISceneNode;
 
-namespace dwi {
-template <class T>
-class IVisitor {
-public:
-    virtual ~IVisitor() {}
-    virtual void Visit(T&) = 0;
-};
-}
+#include "game/IVisitor.h"
 
 #include "game/CVector3.h"
 #include "game/IVolume.h"
@@ -29,7 +22,7 @@ public:
 
 class MechanicCollisionChecker : public dwi::IVisitor<ISceneNode> {
 public:
-    virtual void Visit(ISceneNode&);
+    virtual bool Visit(ISceneNode&);
     virtual ~MechanicCollisionChecker();
 
     unsigned char unknown04[12];

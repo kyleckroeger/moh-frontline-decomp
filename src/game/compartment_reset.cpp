@@ -13,31 +13,7 @@ class CDB;
 
 #include "game/CPTFile.h"
 
-/* inferred: a cache entry's fields */
-struct STextureSwapEntry {
-    unsigned short m_kind : 3;
-    unsigned short m_flag : 1;
-    unsigned short m_index : 12;
-};
-
-class CTextureSwapCache {
-public:
-    STextureSwapEntry m_entries[32][512];
-    unsigned char m_rows[32];
-
-    /* inferred inline member: the clear compiles to the original's register
-       use only as one */
-    void Clear() {
-        for (int i = 0; i < 32; i++) {
-            m_rows[i] = 0;
-            for (int j = 0; j < 512; j++) {
-                m_entries[i][j].m_kind = 0;
-                m_entries[i][j].m_index = 0;
-                m_entries[i][j].m_flag = 0;
-            }
-        }
-    }
-};
+#include "game/CTextureSwapCache.h"
 
 extern CTextureSwapCache g_TextureSwapCache;
 

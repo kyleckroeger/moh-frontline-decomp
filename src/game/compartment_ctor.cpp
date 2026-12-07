@@ -65,11 +65,7 @@ struct CCptBinList {
 extern CCptBinList g_CptSimpleBin;
 extern CCptBinList g_CptSimpleAlphaBin;
 /* inferred: the texture swap cache (layout as in compartment_texswap.cpp) */
-class CTextureSwapCache {
-public:
-    unsigned short m_entries[32][512];
-    unsigned char m_rows[32];
-};
+#include "game/CTextureSwapCache.h"
 
 extern CTextureSwapCache g_TextureSwapCache;
 

@@ -29,15 +29,7 @@ struct CAIDoodad;
 
 class IVolume;
 
-namespace dwi {
-template <class T>
-class IVisitor {
-public:
-    IVisitor() {}
-    virtual ~IVisitor();
-    virtual bool Visit(T&) = 0;
-};
-}
+#include "game/IVisitor.h"
 
 #include "game/CScene.h"
 

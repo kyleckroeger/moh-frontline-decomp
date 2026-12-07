@@ -56,14 +56,7 @@ class CWorldVolume;
 #include "game/CCollision.h"
 
 
-namespace dwi {
-template <class T>
-class IVisitor {
-public:
-    virtual ~IVisitor() {}
-    virtual bool Visit(T&) = 0;
-};
-}
+#include "game/IVisitor.h"
 
 class MechanicCollisionChecker : public dwi::IVisitor<ISceneNode> {
 public:
