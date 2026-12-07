@@ -179,18 +179,8 @@ extern CInputManager g_inputMgr;
 #include "game/_spritepolyvert.h"
 
 
-class CSprite {
-public:
-    enum EPolyPrimType {};
-    enum ESpriteLoadType {};
-    void DrawPoly(_spritepolyvert*, int, EPolyPrimType);
-    static void* operator new(unsigned long size) { return DWI_alloc(0, size, 1024); }
-    CSprite(const char*, ESpriteLoadType, ERenderPriority);
+#include "game/CSprite.h"
 
-    unsigned char unknown00[96];
-    signed int m_width : 10;
-    signed int m_height : 10;
-};
 
 
 struct FONT;
@@ -401,8 +391,8 @@ void CDualConfig::RunNewConfigRendererer() {
     short* x = hotSpotXLoc;
     short* y = hotSpotYLoc;
     for (i = 0; i < 17; i++, x++, y++) {
-        float halfHeight = 0.5f * m_sprite->m_height;
-        float halfWidth = 0.5f * m_sprite->m_width;
+        float halfHeight = 0.5f * m_sprite->m_texture.m_height;
+        float halfWidth = 0.5f * m_sprite->m_texture.m_width;
         verts[0].x = *x - halfWidth;
         verts[1].x = halfWidth + *x;
         verts[2].x = halfWidth + *x;

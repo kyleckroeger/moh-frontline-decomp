@@ -4031,3 +4031,10 @@ byte copy of a CColor with constructors swaps registers, 16 lines), UserInterfac
 (its vertex has a CColor member; through the shared word-colour vertex DrawCompass differs by 704 lines),
 Soldier_object_bounds CAISoldierDoodad (its own CSoldierObject view sizes the doodad 0xe80; waits for the unit's
 CSoldierObject move), Moh2 CViewport (GameLoop/__sinit, 348 lines).
+
+### ConfigGC onto CSprite.h; dmesh_bins onto CDmaTag.h; AIObject_updatetarget onto CAIFilterRealPosition.h (hA16, 2026-12-07)
+- ConfigGC: its CSprite view put the size bit-fields at +0x60; they are CSprite.h's `m_texture.m_width/m_height`
+  (CTexture at +0x24, bit-fields at +0x3c); the placement operator new is the header's (decision (b)). Relabelled.
+- dmesh_bins: CDmaTag's +4 is `void* m_data`; the unit reads it as `(CDMeshLinkView*)tag->m_data`.
+- AIObject_updatetarget: its view had two copy bodies, operator= (z first) and Assign (y first). Assign's body is
+  the header's operator=, so `position.Assign(p)` becomes `position = p`; VERIFIED.

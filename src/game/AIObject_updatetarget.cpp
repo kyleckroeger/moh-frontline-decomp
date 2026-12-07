@@ -7,34 +7,8 @@
 // filter step, inlined here; CalculateTargetPosition's unit defines only the setup) are
 // inferred. The inline filter step is the duplicate-inline form accepted by the maintainer
 // on 2026-11-16 (docs/Remaining.md). The rest of the file is in other units.
-class CAIFilterRealPosition {
-public:
-    CAIFilterRealPosition& operator=(const CAIFilterRealPosition& o) {
-        float z = o.z;
-        float y = o.y;
-        float x = o.x;
-        this->x = x;
-        this->y = y;
-        this->z = z;
-        return *this;
-    }
+#include "game/CAIFilterRealPosition.h"
 
-    void Assign(const CAIFilterRealPosition& o) {
-        float y;
-        float z = o.z;
-        y = o.y;
-        float x = o.x;
-        this->x = x;
-        this->y = y;
-        this->z = z;
-    }
-
-    float GetDistanceXYZReal(const CAIFilterRealPosition&) const;
-
-    float x;
-    float y;
-    float z;
-};
 
 extern inline float sqrtf(float x)
 {
@@ -240,9 +214,9 @@ void CAIObject::UpdateTargetPosition() {
     CAIFilterRealPosition position;
     CAIObject* target = m_threat;
     if (m_unknown6d8)
-        position.Assign(target->m_position);
+        position = target->m_position;
     else
-        position.Assign(m_unknown150);
+        position = m_unknown150;
     CAIFilterRealVector3 relative = target->m_velocity;
     dt = g_aigAIFilterGlobalObject.m_time - m_targetTime;
     relative.x -= m_velocity.x;
@@ -280,7 +254,7 @@ void CAIObject::UpdateTargetPosition() {
         m_trackFlags &= ~1;
         m_trackFlags &= ~0x10;
     }
-    m_aimPoint.Assign(X_POSF);
+    m_aimPoint = X_POSF;
     switch (m_aimMode) {
     case 0:
     case 1:

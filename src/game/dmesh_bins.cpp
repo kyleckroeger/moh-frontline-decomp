@@ -27,11 +27,8 @@ extern "C" void PPCSync(void);
 class CDmaPacket;
 
 /* Inferred: a render tag: the next tag and the tagged object. */
-class CDmaTag {
-public:
-    CDmaTag* m_next;
-    struct CDMeshLinkView* m_mesh;
-};
+#include "game/CDmaTag.h"
+
 
 class CRenderList;
 
@@ -201,7 +198,7 @@ void CPartBin::Link(CDmaTag* tag, CDmaPacket& packet) {
         GXLightObj lights[3];
         Mtx normal;
         GXGetProjectionv(projection);
-        mesh = tag->m_mesh;
+        mesh = (CDMeshLinkView*)tag->m_data;
         lighting = &mesh->m_lighting;
         DMeshGeometryView* geometry = mesh->m_geometry;
         int* count = mesh->m_matrixCount;

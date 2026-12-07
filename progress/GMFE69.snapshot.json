@@ -383,7 +383,7 @@
     "src/game/AIObject_setlocation.cpp": "61b90d182078e4dfe7bd9d0e203e2c3a171e7be8d28a485198836f529788a20c",
     "src/game/AIObject_spline.cpp": "0e71af79938f1364c67ee9d4725c608f1ca82bfbcf0a58e9ecb48dc58d12d5e8",
     "src/game/AIObject_threat.cpp": "4ac1d2da9b5e48669b06a64fdb20e2ff98fbf9a0b85249b220f29b3d12d48174",
-    "src/game/AIObject_updatetarget.cpp": "c664d726949d473f4fb448314adcd2a8333c544ec2c82c8d9ff5e05393dc4979",
+    "src/game/AIObject_updatetarget.cpp": "8023f5510611d59026c1079741e18cf900143661e99ca4ebf5d35b9318ba2e50",
     "src/game/AIObject_visionseek.cpp": "e4cce2fdd08597563c2c0c63dd6605e20ff04af65f930dcee72b18123b9a1316",
     "src/game/AIObject_weak.cpp": "6049718da7e2df852a423c6b60b084046ea74ba02de9549a9dc48b505f7521f4",
     "src/game/AIPlayerDoodad.cpp": "e8397f1df4530dbb5422d7175d358f0eee759aa043a8ba58f9c33ebe5822e4f5",
@@ -404,7 +404,7 @@
     "src/game/AITankDoodad.cpp": "75dc222822aaf59e3f41e246e6492b917f8e49488026d0ac0db7d8d7e91c685a",
     "src/game/AITankObject.cpp": "167824622e209894235210895949423edbc6dddfca7ab977bd42f2d0657b3466",
     "src/game/AnimObjFactory.cpp": "3b21100c4404943e0e21a914c45ce3c91d0d82d796dc3474d3bf32b1ad9cde2a",
-    "src/game/ConfigGC.cpp": "65624c633d4753ea72c5ae340fe0800741b1c15fd4b44ab9f8d8dd050007d0c8",
+    "src/game/ConfigGC.cpp": "8483a30b57f43f2c1a2a43b615326ba7e801a2430665caf153154055cbd15d05",
     "src/game/CoverPoint.cpp": "6543df862a43d1cff97aa960f9575641c6df1378c548eb06b7ffd5f33a201706",
     "src/game/CoverPoint_collision.cpp": "f062eee76f0a4ef31b82d0958d03a2289adf5017d9c407a241c2ee33ce643c47",
     "src/game/CoverPoint_invalidate.cpp": "e4360135b02315f51bb86d1b17722e4d0587e725f3429a8e40470895f489864a",
@@ -691,7 +691,7 @@
     "src/game/dmcluster.cpp": "f46f69308f38f84e5f490347311bde5542d6b87badc94490d3023903fecb99cf",
     "src/game/dmcluster_init.cpp": "485dffdccabd8d0912d489a10c1261200a6db25b7cbb6fd1bd688adceddb1948",
     "src/game/dmesh.cpp": "4d8ee309f51f60ce45bc97c02854518398b07a8df34e3f894fa4b0cb03e64c6e",
-    "src/game/dmesh_bins.cpp": "e7da49ce07ef531abbd1d230994bcf3fd8ce36e1b5b3b526554f61893c92143d",
+    "src/game/dmesh_bins.cpp": "9cac8ef3efa0b4eb687dfce5f49e4166a20e4314e43ce8b6ff4f1bd9de5cd79b",
     "src/game/dmesh_cdmrenderbin_dtor.cpp": "6e15bb6934ae79572873db785ab832bf2c6d62e16985acab6f6f1c242cde1b1c",
     "src/game/dmesh_cremapbin_ctor.cpp": "e8f1e6032b36d1afb6e2e062a35369a706a5dcaf36702ed409c9c27dafdd002d",
     "src/game/dmesh_partbin_render.cpp": "c7ef0d6f239be7e9f83c760a936d56b395f5d855f070a1451faa224a447ba53c",
@@ -1639,7 +1639,7 @@
     "config/GMFE69/CARDUnlock.json": "7716542ea7b19b3b01b0afaf41869f75a4772afefa61129b459ba5b420bc3285",
     "config/GMFE69/CARDWrite.json": "281660a172ac3b60419b0fb73f382239d55a0c22e81768890c98b0e0ca2bb817",
     "config/GMFE69/CPlusLibPPC.json": "7130e3e0ed13640ac092a923a5e6e634569f91e7222d5e00b557489223254e1d",
-    "config/GMFE69/ConfigGC.json": "9f586aff8b2f0eb366158790ff7992ec474a883154c73740fb54e6d775298487",
+    "config/GMFE69/ConfigGC.json": "ba1f9f604b4eab69c8fbfdd7a50775af4da8597b1609bc1558acf2085a8877e8",
     "config/GMFE69/CoverPoint.json": "8859862d5e1496588de6647795eeac8d49ff3cfa7a216ed3ae3093e36c3675f1",
     "config/GMFE69/CoverPoint_collision.json": "6ca802c38fb98dc85b962e1ac684a320f9e4ad34483135fba7c72402760385e5",
     "config/GMFE69/CoverPoint_invalidate.json": "b045eb9b3055494a3843cb8e9c08f70bde80c9e6394e439dbdab438ff5367da7",
@@ -21379,8 +21379,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "79394ec659c08d42b30d06ad4c145bf313bc12864879fbee3b92b303733ba327",
-      "linked_sha256": "ef199d44c630e4eee3f87a9b5dc7edaeaaed53b556a2523b393fe6c4827e09d8"
+      "object_sha256": "96f9706ea98a5259206538c8e38f82741c6b856f83c252b252746e30997b34f1",
+      "linked_sha256": "86995bfab6a76fd7acb01a0fa050d7b9e761d637a30bfb878e8115cf852a6fa7"
     },
     {
       "id": "pumhandler",
@@ -41460,8 +41460,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "f2176d2455458150182825530fdaf9f7845edf48e8ab71bb3a0b9810b40f3882",
-      "linked_sha256": "91f509cab173752bea9452e3be5584ea73f76f3c0b1564af613f9ced123d4ca4"
+      "object_sha256": "d185e04b642d1eafebcdb6fce10a51fd5eb20e0f9862234883aa74344ae081f6",
+      "linked_sha256": "5acba2169ec1307ef5896e8540bb10e6e510ade801f0b3bd925582d67ae96b93"
     },
     {
       "id": "Soldier_object_draw",
