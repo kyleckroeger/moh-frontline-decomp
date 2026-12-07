@@ -59,14 +59,8 @@ struct CAIDoodad;
 
 
 
-class IMovingSceneNode : public ISceneNode {
-public:
-    virtual ~IMovingSceneNode();
-    virtual void Reset();
-    virtual void Halt();
-    virtual void ApplyForceTo(CVector3, float);
-    virtual void SetTMLocalToWorld(const CMatrix&);
-};
+#include "game/IMovingSceneNode.h"
+
 
 struct IVolume {
     unsigned char unknown00[64];
@@ -75,36 +69,9 @@ struct IVolume {
 
 class BSObject;
 class BPDLightVolume;
-enum EBSEventEnum {};
 
-class CStaticObject : public IMovingSceneNode {
-public:
-    virtual ~CStaticObject();
-    virtual void PreTransform(const CMatrix&);
-    virtual void Transform(const CMatrix&);
-    virtual void Move(CVector3);
-    virtual void Rotate(CVector3, float);
-    virtual void Pitch(float);
-    virtual void Roll(float);
-    virtual void Yaw(float);
-    virtual void SetPosition(CVector3);
-    virtual void SetBasis(CVector3, CVector3, CVector3);
-    virtual void Orthonormalize();
-    virtual int GetWorldLinearVelocity() const;
-    virtual void EnterLightVolume(BPDLightVolume*);
-    virtual void ExitLightVolume(BPDLightVolume*);
-    virtual int GetLightVolume();
-    virtual void Init();
-    virtual void SetScript(BSObject*);
-    virtual void unknown12c();
-    virtual void TranslateFromScript(CVector3&, CVector3&, EBSEventEnum);
-    virtual void RotateFromScript(CVector3&, CVector3&, EBSEventEnum);
-    virtual void ScaleFromScript(float, float, EBSEventEnum);
-    virtual void StartMotionPlayback(int, int, EBSEventEnum);
-    virtual void* AsThrownObject();
-    virtual void* AsWeaponObject();
-    virtual void* AsHierTankObject();
-};
+
+#include "game/CStaticObject.h"
 
 class CLight : public IMovingSceneNode {
 public:
@@ -264,7 +231,7 @@ void BIFunc_CreateParticleSystemByType(int** stack, void* object) {
 __declspec(weak) void CParticleSystem::SetLocalToWorld(const CMatrix&) {
 }
 
-__declspec(weak) void* CStaticObject::AsThrownObject() {
+__declspec(weak) CThrownObject* CStaticObject::AsThrownObject() {
     return 0;
 }
 

@@ -6,9 +6,11 @@
 // IDestructible) and __vt__13CStaticObject: IMovingSceneNode's 71 slots with the overrides
 // declared below, then 16 new slots (Init .. CommitPathMotionUpdate), in order. Weak copies in the
 // original, so inline here: SetCollisionId, GetScriptObject, TriggerScriptEvent, both
-// AsStaticObject, IsDrawEnabled, GetAttachedLight, SetScript, GetObjectType, AsThrownObject,
+// AsStaticObject, IsDrawEnabled, GetAttachedLight, SetScript, GetObjectType,
 // AsWeaponObject, AsHierTankObject, IsFollowingPath (bodies as the placing fragments have them:
 // static_obj_type, objcreate_setscript_static, bsbifunc_mmg, bsbifunc_asweapon, soundschedule).
+// AsThrownObject's one weak copy is placed by bsbifunc_particle (after CParticleSystem::SetLocalToWorld):
+// declared here, defined __declspec(weak) there (decision (y)).
 // Everything else is out of line in static_obj.cpp (0x800ae80c..0x800b2024); the parameter types
 // are the mangled names'. 0x280 bytes (the hierobject.cpp family's view).
 // Inferred: the result types of the As* slots, the data members' names and types (the hierobject.cpp
@@ -83,7 +85,7 @@ public:
     virtual void RotateFromScript(CVector3&, CVector3&, EBSEventEnum);
     virtual void ScaleFromScript(float, float, EBSEventEnum);
     virtual void StartMotionPlayback(int, int, EBSEventEnum);
-    virtual CThrownObject* AsThrownObject() { return 0; }
+    virtual CThrownObject* AsThrownObject(); // weak, returns 0: defined in bsbifunc_particle, which places it (decision (y))
     virtual CWeapon* AsWeaponObject() { return 0; }
     virtual CTankObject* AsHierTankObject() { return 0; }
     virtual void AttemptScriptMotionUpdate(float);

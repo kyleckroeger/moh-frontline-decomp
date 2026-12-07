@@ -51,7 +51,7 @@
       "type": 1,
       "linked_size": 48,
       "stripped_objects": [
-        "@102"
+        "@101"
       ]
     },
     {
@@ -61,7 +61,7 @@
       "type": 1,
       "linked_size": 72,
       "stripped_objects": [
-        "@103"
+        "@102"
       ]
     },
     {
@@ -123,7 +123,6 @@
     "g_pBuiltInFunctions": "0x8034e778",
     "s_ClassInit__7CMatrix": "0x8034eab0",
     "AsStaticObject__10ISceneNodeFv": "0x8001af90",
-    "AsThrownObject__13CStaticObjectFv": "0x80029734",
     "GetAIDoodad__10ISceneNodeFv": "0x8001b040",
     "GetTMLocalToWorld__10ISceneNodeCFR7CMatrix": "0x8001aedc",
     "Ident__7CMatrixFv": "0x8008f1b0"
@@ -174,7 +173,6 @@
   ],
   "weak_duplicates": [
     "AsStaticObject__10ISceneNodeFv",
-    "AsThrownObject__13CStaticObjectFv",
     "GetAIDoodad__10ISceneNodeFv",
     "GetTMLocalToWorld__10ISceneNodeCFR7CMatrix"
   ]

@@ -2024,3 +2024,17 @@ library run-time records; 6 library units, CAnimated.h, anim_callback_weapon). L
   m_aimOffset (+0x3fa0) and the 16 bytes after it (pitch low/high, yaw low/high; candidates SetAimDirection/
   SetAimPitchLimits/SetAimYawLimits under ruling 11), but SwitchWeapon needs CWeapon.h, whose BSGO_Dummy.h brings
   BSGO_Basic.h, and german still has its own BSGO_Basic/BSGO_Player views (hA8's classes).
+- scene_update: its IMovingSceneNode (placeholder slots), CBullet and CPlayerObject views gone (IMovingSceneNode.h,
+  CBullet.h, CPlayerObject.h). Slot +0xe0 is IMovingSceneNode::Halt (its inline's weak copy listed as a weak
+  duplicate); the pair flag at +0x394 bit 0x10 is m_collided.
+- bsbifunc_particle onto IMovingSceneNode.h and CStaticObject.h (its two views gone; their placeholder virtuals had
+  kept CStaticObject's slot numbers). CStaticObject::AsThrownObject's one weak copy in the image is the one this
+  fragment places (after CParticleSystem::SetLocalToWorld), so CStaticObject.h now declares it and bsbifunc_particle
+  defines it __declspec(weak) (decision (y)); every other CStaticObject.h user had it only as a weak duplicate. The
+  inline weak copies the calls now emit (IMovingSceneNode::SetTMLocalToWorld, CStaticObject::AsHierTankObject) are
+  weak duplicates.
+- Parked: player_fastvec (the weak ~fast_vec<CClsnInfo>: CW rejects an explicit instantiation of the destructor
+  alone, and instantiating the whole DwiContainers.h fast_vec needs CClsnInfo::operator== for find()); player_begincrouch
+  on CVector3.h (code moves to CLine3/CVolCapsule copies: its own CLine3 view's copy forms; needs CLine3.h/CVolCapsule.h
+  together); bsbifunc_hiermap (its CHierObject view derives IMovingSceneNode with placeholder slots: needs a
+  CHierObject header first).
