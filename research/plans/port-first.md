@@ -838,6 +838,15 @@ mO3 works row 85's last 19 lines (InheritLists j/base index tie; lead V1.cpp at 
 hA19 done 12-07 (16906eb4): player onto CThrownBullet.h; test_data_strip looks the RTTI label up (di). The dedicated
 header line has ENDED. What is left is in research/notes/shared-headers.md and waits for file merges.
 
+mO3 done 12-07: row 85 BSFileReadClass LANDED (7ca063ea, +3,768 B, 96.54%). The closing form passes the function's reused
+loop counter into the inline as an out-reference ((cy) family).
+Coordinator decisions (reversible):
+(dn) A byte-exact landing (one_unit VERIFIED plus an identical full reconstruct) needs no Dolphin route run. Proof marks
+     are for drafts, whose bytes are not yet exact. (dc) applies only to drafts.
+(do) When a row lands, its draft notes move to research/notes/ (as mO3 did) or are deleted; test_draft_notes stays strict.
+The slot goes to mP: try today's new rules (out-reference loop counter, copy-temp index, (cy), preorder.py) on the near
+rows 59 aim_cb, 6 and 18, then rows 92 and 79.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
