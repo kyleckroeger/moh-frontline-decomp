@@ -2050,3 +2050,12 @@ library run-time records; 6 library units, CAnimated.h, anim_callback_weapon). L
   m_fieldDC is gone; the screen extent is four floats (m_screenMinX/Y, m_screenMaxX/Y: the copy moves them with
   lfs/stfs, an array would be copied as words). sphere's own view still has the arrays. header_change: 22 users
   verified.
+- objcreate_bsgoplayer onto BSGO_Player.h: BSGO_Player's GetScriptData/GetSceneNode/GetProximityData are weak copies
+  this fragment places, so the header declares them and the unit defines them __declspec(weak) (decision (y));
+  GetSceneNode returns m_player (CPlayerObject.h included for the upcast; no code). BSGO_Player::Destroy is
+  objcreate_volumes' (out of line).
+- objcreate_nonvis onto BSGO_Player.h (its view gone): with the real overrides its BSGO_Player table no longer pulls
+  BSGO_Basic's GetScriptData/GetProximityData copies, so those two leave its weak duplicates.
+- Still own views of BSGO_Player: player_ctor (the CPlayerObject constructor: needs CPlayerObject +0x770 typed
+  BSGO_Player, which waits on objcreate_collvol/_german/_volumes and bsbifunc_random moving off their BSGO_Basic
+  views), objcreate_createplayer/_collvol/_german/_volumes.

@@ -38,17 +38,7 @@ class CCollision;
 
 void DestroyBSObject(BSObject*);
 
-/* inferred: the player script object (see player_ctor.cpp), its player at +44 */
-class BSGO_Player : public BSGO_Basic {
-public:
-    virtual void Destroy();
-    virtual int GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-    virtual void* GetProximityData();
-
-    unsigned char unknown10[28];
-    CPlayerObject* m_player;
-};
+#include "game/BSGO_Player.h"
 
 #include "game/CScene.h"
 

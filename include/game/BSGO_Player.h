@@ -1,8 +1,9 @@
 // BSGO_Player: the player's script game object (CPlayerObject +0x770, 0x40 bytes), shared by every file that uses
 // it (PortReadiness step 3.3).
 //
-// From the original: BSGO_Player derives BSGO_Basic and defines Destroy, GetScriptData, GetSceneNode and
-// GetProximityData out of line (objcreate_bsgoplayer, player_ctor).
+// From the original: BSGO_Player derives BSGO_Basic (__vt__11BSGO_Player) and overrides Destroy (out of line,
+// objcreate_volumes), GetScriptData, GetSceneNode and GetProximityData (weak copies, placed by
+// objcreate_bsgoplayer: declared here, defined __declspec(weak) there, decision (y)).
 //
 // Inferred: the data members, as the matched views use them: the script data at +0x10 (objcreate_bsgoplayer
 // m_scriptData), the player at +0x2c (CPlayerObject* m_player in 4 views; GetSceneNode returns it, the constructor

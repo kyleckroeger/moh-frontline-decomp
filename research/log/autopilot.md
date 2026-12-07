@@ -3098,3 +3098,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-06 hB6: Soldier_object, sound, player_weapon, objcreate_collvol, bsbifunc_attach onto CSoldierObject.h (key function AttachObject; CSoldierObjectWeapons.h).
 - 2026-12-06 [port hA8] scene_update, bsbifunc_particle onto IMovingSceneNode.h/CStaticObject.h; AsThrownObject placed by bsbifunc_particle (y); image identical
 - 2026-12-06 hB6: anim_callback_init onto CSoldierObject.h/AnimRuntime.h; Soldier_object_draw onto CDrawContext.h (padding at +0xdc, screen floats).
+- 2026-12-06 [port hA8] objcreate_bsgoplayer, objcreate_nonvis onto BSGO_Player.h; image identical
