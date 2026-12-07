@@ -699,6 +699,18 @@ image order with RTTI on; the merge can't change the rows' code, and row 86 (543
      named copy sits between them is covered by Q3 (Sec/Kin/MulV inline forms), since it adds no storage, slots or code.
 Relaunched as mJ2: apply the copy-temp index rule across the near rows.
 
+mK LANDED 12-07 649d6cca: row 4 __sinit_compartment_cpp (1,128 B), 96.189% -> 96.269%. Rule found: a base's weak
+destructor placed right after a derived class's member comes from that class's out-of-line, linker-stripped
+constructor (its exception clean-up references the base destructors). Defining the two bins' constructors out of line,
+where the original had them, orders the tables with real code. (cc) holds: no invented code.
+Coordinator decisions on mK's questions (reversible):
+(cm) Renaming the old 192-byte `compartment` unit to `compartment_shadows`, so the sinit's TU can be called
+     compartment.cpp, is accepted (bsbifunc precedent).
+(cn) port_unit gets the fix: statics and static functions used only by file-duplicate code are drafted as externals +
+     local_externals (sda_externals for SDA) at the file record's addresses, not undefined_in_discarded_code. Agent tA3,
+     with a test; compartment.json is re-ported with it.
+(co) research/data/bss/compartment.cpp is trimmed of the statics the new unit owns (tidy; tA3).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
