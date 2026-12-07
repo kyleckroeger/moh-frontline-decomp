@@ -720,6 +720,15 @@ Coordinator decisions (reversible):
 The slot goes to mL: the other colouring/temp-order rows not claimed by mJ2 (18, 76, 22, 29, 73, 44, 5, 67, 26, 92 ...),
 applying mJ's copy-temp index rule.
 
+dR2 done 12-07 85182652 (10 drafts re-spelled with scores unchanged; 15 proof marks renewed; 33 of 35 drafts proven).
+Coordinator decisions (reversible):
+(cr) land.sh must stage only the agent's own paths plus the files the landing regenerates, never `git add -A` over
+     shared trees. Until tA4 fixes it, commit_paths.sh plus the regenerated docs is the accepted route for
+     research-only landings.
+(cs) Notes about a draft live outside the draft file (a notes column or research/drafts/notes/), so a comment edit
+     doesn't change the SHA-1 and force a new proof run. tA4 sets up the place; existing in-file comments stay.
+The slot goes to tA4: (cr), (cq), (cs).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
