@@ -622,6 +622,19 @@ Coordinator decisions (reversible):
 (bz) player_begincrouch's weak copy swap (TransformedCopy -> GetWorldBoundingVolume at 0x8001aed4) stays as landed.
      hA15 checks under (ab) whether it is a stripped weak duplicate or a placed copy, and fixes it if placement is wrong.
 
+mF2 done 12-07 (no landing; 79502e95 research/drafts/compartment_tail.cpp): the tail TU compiles exact and the sinit
+is exact except its .data offsets. The original .data order needs table requests from head code. Evidence: IVolume's
+table was emitted in compartment.cpp, and the original linker zero-filled two duplicate tables in place (0x128 zero
+bytes at 0x80183b04 = ISceneNode's 0xdc + IVolume's 0x4c). Row 4 waits for the whole-file merge, which waits on row 60.
+Coordinator decisions (reversible):
+(ca) data_strip may learn "zero-filled weak duplicates" (kept in place as zeros, as the original linker did), as a
+     tools/ change with a test, like (au)/(ag). Agent tA does it, together with the (br) pooled-section tail and the (bf)
+     alignment backlog items.
+(cb) Key functions follow the evidence (x)/(aj): since compartment.cpp emitted IVolume's table, IVolume.h's inference
+     may change (e.g. Create defined inline), provided every includer stays byte-exact or is relabelled under (p).
+(cc) The probe function (an invented function only there to order .data) is NOT accepted: it's the "invented dead
+     function" device the maintainer declined on 10-29.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
