@@ -38,28 +38,7 @@ class CDmaPacket;
 #include "game/CMatrix.h"
 #include "game/CharSkel.h"
 
-
-class CRenderBinData {
-public:
-    CRenderBinData() : m_prev(0), m_next(0), m_children(0), m_lastTag(0), m_firstTag(0), m_priority(3) {}
-
-    int m_prev;
-    int m_next;
-    int m_children;
-    int m_lastTag;
-    int m_firstTag;
-    int m_priority;
-    int data18;
-};
-
-class CRenderBin : public CRenderBinData {
-public:
-    virtual ~CRenderBin() {}
-    virtual int Render(CDmaPacket&, void*);
-    virtual void Init();
-    virtual void Link(CDmaTag*, CDmaPacket&);
-    virtual bool IsUsed();
-};
+#include "game/CRenderBin.h"
 
 class CUcodeRenderBin : public CRenderBin {
 public:
@@ -118,7 +97,6 @@ public:
 
 #include "game/CRenderList.h"
 
-
 #include "game/CTexturePack.h"
 
 /* the joint record a skeleton joint's relocated offset points to */
@@ -127,10 +105,8 @@ struct CharJointView {
     GAME_PTR32(unsigned char) data;
 };
 
-
 #include "game/CDrawContext.h"
 #include "game/CCamera.h"
-
 
 struct DMRenderPartView {
     unsigned short part;
@@ -205,9 +181,9 @@ void CDMesh::Draw(CDrawContext& context, DMRenderObject_T* object) {
                 remap->m_remapData = part->m_texture;
                 remap->m_prev = 0;
                 remap->m_next = part->m_children;
-                if ((CRemapBin*)part->m_children)
-                    ((CRemapBin*)part->m_children)->m_prev = (int)remap;
-                part->m_children = (int)remap;
+                if (part->m_children)
+                    part->m_children->m_prev = remap;
+                part->m_children = remap;
             }
             _renderList->Render(*remap, object);
         } else {
@@ -323,8 +299,8 @@ void CDMesh::Init(bool weapon) {
             }
             if (!(m_flags & 8)) {
                 if (previous)
-                    previous->m_next = (int)part;
-                part->m_prev = (int)previous;
+                    previous->m_next = part;
+                part->m_prev = previous;
                 previous = part;
             }
             if (m_flags & 0x10)
@@ -334,19 +310,19 @@ void CDMesh::Init(bool weapon) {
             CPartBin* old;
             if (weapon) {
                 old = (CPartBin*)_DMRenderBinWeapon.m_children;
-                _DMRenderBinWeapon.m_children = GAME_ADDR32(m_parts);
+                _DMRenderBinWeapon.m_children = m_parts;
             } else {
                 old = (CPartBin*)_DMRenderBin.m_children;
-                _DMRenderBin.m_children = GAME_ADDR32(m_parts);
+                _DMRenderBin.m_children = m_parts;
             }
             if (m_flags & 8) {
-                m_parts[0].m_next = (int)old;
+                m_parts[0].m_next = old;
                 if (old)
-                    old->m_prev = GAME_ADDR32(m_parts);
+                    old->m_prev = m_parts;
             } else {
-                m_parts[m_partCount - 1].m_next = (int)old;
+                m_parts[m_partCount - 1].m_next = old;
                 if (old)
-                    old->m_prev = (int)&m_parts[m_partCount - 1];
+                    old->m_prev = &m_parts[m_partCount - 1];
             }
         }
         m_flags |= 1;
@@ -360,8 +336,8 @@ void CDMesh::InitClass(CRenderList* list) {
     _renderList = list;
     _renderList->Register(_DMRenderBin);
     _renderList->Register(_DMRenderBinWeapon);
-    _DMRenderBin.m_children = (int)&_finish_bin;
-    _DMRenderBinWeapon.m_children = (int)&_finish_bin_weapon;
+    _DMRenderBin.m_children = &_finish_bin;
+    _DMRenderBinWeapon.m_children = &_finish_bin_weapon;
     _remap_next = 0;
 }
 

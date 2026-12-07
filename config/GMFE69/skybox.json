@@ -57,12 +57,13 @@
       "size": 136,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 168,
+      "linked_size": 176,
       "stripped_objects": [
-        "@400",
-        "@404",
-        "@441",
-        "@569"
+        "@405",
+        "@409",
+        "@446",
+        "@575",
+        "@579"
       ]
     },
     {
@@ -71,12 +72,13 @@
       "size": 132,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 180,
+      "linked_size": 192,
       "stripped_objects": [
-        "@401",
-        "@405",
-        "@442",
-        "@570"
+        "@406",
+        "@410",
+        "@447",
+        "@576",
+        "@580"
       ]
     },
     {
@@ -250,6 +252,7 @@
     "ConstrainVelocity__10ISceneNodeFv": "0x8001aeb8",
     "DebugMsg__FPCce": "0x80018c88",
     "Destroy__13IDestructibleFv": "0x8001b054",
+    "Draw__10ISceneNodeFR12CDrawContext": "0x8001aec8",
     "GXBegin": "0x8012c3c8",
     "GXClearVtxDesc": "0x8012b554",
     "GXLoadPosMtxImm": "0x80130238",
@@ -283,8 +286,11 @@
     "GetUpward__10ISceneNodeCFR8CVector3": "0x8001af44",
     "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType": "0x8001aed4",
     "HandleBulletCollision__10ISceneNodeFP7CBulletRC10CCollision": "0x8001af84",
+    "Ident__7CMatrixFv": "0x8008f1b0",
     "InitClass__7CMatrixFv": "0x80090b78",
     "Init__10CRenderBinFv": "0x80073b2c",
+    "IsDrawEnabled__10ISceneNodeCFv": "0x8001af64",
+    "IsVisible__10ISceneNodeCFR12CDrawContext": "0x8001af5c",
     "Load__8CTextureFR10CDmaPacketP11CRenderList": "0x80082a60",
     "MarkForDestruction__8ISubjectFi": "0x800d8148",
     "Multiply__7CMatrixFRC7CMatrixRC7CMatrix": "0x8008fc50",
@@ -307,6 +313,7 @@
     "__dl__FPv": "0x8001ca2c",
     "__dt__10CRenderBinFv": "0x80074290",
     "__dt__10ISceneNodeFv": "0x8001ada0",
+    "__dt__13IDestructibleFv": "0x8001ae00",
     "__dt__9IObserverFv": "0x800d80e0",
     "__nw__FUl": "0x8001cb60",
     "__register_global_object": "0x801381bc",
@@ -316,12 +323,7 @@
     "__vt__8ISubject": "0x8018a1d4",
     "__vt__9IObserver": "0x8018a1c0",
     "g_config": "0x80196a80",
-    "s_ClassInit__7CMatrix": "0x8034eab0",
-    "Draw__10ISceneNodeFR12CDrawContext": "0x8001aec8",
-    "IsDrawEnabled__10ISceneNodeCFv": "0x8001af64",
-    "IsVisible__10ISceneNodeCFR12CDrawContext": "0x8001af5c",
-    "__dt__13IDestructibleFv": "0x8001ae00",
-    "Ident__7CMatrixFv": "0x8008f1b0"
+    "s_ClassInit__7CMatrix": "0x8034eab0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -378,6 +380,7 @@
     "GetUpward__10ISceneNodeCFR8CVector3",
     "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",
     "HandleBulletCollision__10ISceneNodeFP7CBulletRC10CCollision",
+    "Init__10CRenderBinFv",
     "IsDrawEnabled__10ISceneNodeCFv",
     "IsVisible__10ISceneNodeCFR12CDrawContext",
     "OnCollision__10ISceneNodeFRC10CCollision",

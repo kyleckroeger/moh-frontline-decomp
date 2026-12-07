@@ -48,25 +48,13 @@
       "name": "extab",
       "address": "0x8000f740",
       "size": 8,
-      "type": 1,
-      "linked_offset": 0,
-      "linked_size": 24,
-      "stripped_objects": [
-        "@20",
-        "@26"
-      ]
+      "type": 1
     },
     {
       "name": "extabindex",
       "address": "0x800163a0",
       "size": 12,
-      "type": 1,
-      "linked_offset": 0,
-      "linked_size": 36,
-      "stripped_objects": [
-        "@21",
-        "@27"
-      ]
+      "type": 1
     }
   ],
   "functions": [
@@ -79,13 +67,8 @@
   ],
   "externals": {
     "__dl__FPv": "0x8001ca2c",
-    "__dt__10CRenderBinFv": "0x80074290",
     "__vt__10CRenderBin": "0x80183c5c",
-    "__vt__18CProfHistRenderBin": "0x8018b530",
-    "Init__10CRenderBinFv": "0x80073b2c",
-    "IsUsed__10CRenderBinFv": "0x80073b84",
-    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket": "0x80076e20",
-    "Render__10CRenderBinFR10CDmaPacketPv": "0x80076e18"
+    "__vt__18CProfHistRenderBin": "0x8018b530"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -94,16 +77,5 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "debug_prof.cpp",
-  "original_file_index": 9478,
-  "stripped_sections": [
-    ".data"
-  ],
-  "weak_duplicates": [
-    "Init__10CRenderBinFv",
-    "IsUsed__10CRenderBinFv",
-    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket",
-    "Render__10CRenderBinFR10CDmaPacketPv",
-    "__dt__10CRenderBinFv",
-    "__vt__10CRenderBin"
-  ]
+  "original_file_index": 9478
 }

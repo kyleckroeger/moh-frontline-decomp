@@ -40,10 +40,7 @@ void DebugMsg(const char*, ...);
 void* TLT_LoadFileFromLevelBigFile(const char*, int*);
 void TLT_CloseFile(void*);
 
-
-
 #include "game/CVector3.h"
-
 
 class CVector4 {
 public:
@@ -51,7 +48,6 @@ public:
 };
 
 #include "game/CMatrix.h"
-
 
 /* Inferred: the packet's write cursor at +8. */
 #include "game/CDmaPacket.h"
@@ -67,11 +63,9 @@ public:
 
 #include "game/CScreen.h"
 
-
 /* inferred: the draw context's view matrices and camera */
 #include "game/CDrawContext.h"
 #include "game/CCamera.h"
-
 
 /* inferred: the configuration flag at +7 that turns the sky box off */
 struct ConfigView {
@@ -129,37 +123,10 @@ CRenderList* CSkyBox::sm_pRenderList;
 CScreen* CSkyBox::sm_pScreen;
 CSkyBox* CSkyBox::sm_pSingleton;
 
-/* CRenderBin's non-polymorphic base, named by CRenderBin's RTTI record; the
-   members are inferred (CRenderBin::Init walks children from +8 through the
-   siblings at +4, IsUsed tests +16, +20 is the render priority, 3 by
-   default). */
-struct CRenderBinData {
-    CRenderBinData() : m_prev(0), m_next(0), m_children(0), data0c(0), data10(0), m_priority(3) {}
-
-    int m_prev;
-    CRenderBin* m_next;
-    CRenderBin* m_children;
-    int data0c;
-    int data10;
-    int m_priority;
-    int data18;
-};
-
-/* CRenderBin's virtuals in table order; all are weak (inline) in the
-   original. */
-class CRenderBin : public CRenderBinData {
-public:
-    CRenderBin() {}
-    virtual ~CRenderBin() {}
-    virtual int Render(CDmaPacket&, void*) { return 0; }
-    virtual void Init();
-    virtual void Link(CDmaTag*, CDmaPacket&) {}
-    virtual bool IsUsed();
-};
+#include "game/CRenderBin.h"
 
 /* The face bins (44 bytes): the kept sky box, the face and the enabled flag. */
 #include "game/CRenderList.h"
-
 
 /* Inferred: a render tag's link and its data: the sky box and a face. */
 struct SSkyFace {

@@ -15,9 +15,11 @@ class CDmaTag;
 class CDmaPacket;
 class CRenderBin;
 
-
 #include "game/CRenderBin.h"
 
+/* CRenderBin's IsUsed, defined inline earlier in compartment.cpp (its weak copy lies in compartment_renderbin's
+   span), so the shadow clean-up bin's IsUsed inlines it. */
+inline bool CRenderBin::IsUsed() { return m_firstTag != 0; }
 
 class CPTMaterial : public CRenderBin {
 public:

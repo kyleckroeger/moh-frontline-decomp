@@ -29,41 +29,9 @@ struct FONT;
 extern "C" FONT* FONT_create(const char*);
 enum ERenderPriority {};
 
-class CRenderBin;
-
-/* CRenderBin's non-polymorphic base, named by CRenderBin's RTTI record; the
-   members are inferred (CRenderBin::Init walks children from +8 through the
-   siblings at +4, IsUsed tests +16, +20 is the render priority, 3 by
-   default). */
-struct CRenderBinData {
-    CRenderBinData() : m_prev(0), m_next(0), m_children(0), m_lastTag(0), m_firstTag(0), m_priority(3) {}
-
-    int m_prev;
-    CRenderBin* m_next;
-    CRenderBin* m_children;
-    int m_lastTag;
-    int m_firstTag;
-    int m_priority;
-    int data18;
-};
-
-/* CRenderBin's virtuals in table order; all are weak (inline) in the
-   original. Init's and IsUsed's bodies are not part of this view, so they
-   are declared without one, which also keeps CRenderBin's table out of this
-   unit. */
-class CRenderBin : public CRenderBinData {
-public:
-    CRenderBin() {}
-    virtual ~CRenderBin() {}
-    virtual int Render(CDmaPacket&, void*) { return 0; }
-    virtual void Init();
-    virtual void Link(CDmaTag*, CDmaPacket&) {}
-    virtual bool IsUsed();
-};
-
+#include "game/CRenderBin.h"
 
 #include "game/CRenderList.h"
-
 
 class CFont;
 extern CRenderList* g_pRenderList;
@@ -79,7 +47,6 @@ extern "C" void FONT_init();
 
 /* Inferred: the screen's size queries (virtual slots +36 and +40). */
 #include "game/CScreen.h"
-
 
 extern CScreen* g_pScreen;
 extern float g_ScreenXOffset;
@@ -145,7 +112,6 @@ CFont::CFont(const char* name, ERenderPriority priority) {
 struct FONT;
 struct FONTCHAR;
 
-
 struct StringPacketView {
     StringPacketView() : m_color(0, 0, 0, 128) {}
 
@@ -155,7 +121,6 @@ struct StringPacketView {
 };
 
 #include "game/CFontDriver.h"
-
 
 static StringPacketView stringPacket;
 static CFontDriver g_FontDriver;

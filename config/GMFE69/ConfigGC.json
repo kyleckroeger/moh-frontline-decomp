@@ -56,10 +56,9 @@
       "size": 160,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 176,
+      "linked_size": 168,
       "stripped_objects": [
-        "@1179",
-        "@1186"
+        "@1179"
       ]
     },
     {
@@ -68,19 +67,16 @@
       "size": 168,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 192,
+      "linked_size": 180,
       "stripped_objects": [
-        "@1180",
-        "@1187"
+        "@1180"
       ]
     },
     {
       "name": ".data",
       "address": "0x8018b6b8",
       "size": 575,
-      "type": 1,
-      "linked_offset": 0,
-      "linked_size": 604
+      "type": 1
     },
     {
       "name": ".bss",
@@ -216,11 +212,7 @@
     "GetDepthBufferMax__7CScreenFv": "0x8001b840",
     "GetValue__13CInputManagerFUlUl": "0x80084c14",
     "Get_currentControllerSetting__10CShellMenuFv": "0x800e6ecc",
-    "Init__10CRenderBinFv": "0x80073b2c",
-    "IsUsed__10CRenderBinFv": "0x80073b84",
-    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket": "0x80076e20",
     "PlayShellSound__10CShellMenuFi": "0x800df1cc",
-    "Render__10CRenderBinFR10CDmaPacketPv": "0x80076e18",
     "RetrieveShellControllerButtons__10CShellMenuFPci": "0x800e1508",
     "SetColor__5CFontF6CColor": "0x8007cba0",
     "SetDepth__5CFontFUl": "0x8007cb4c",
@@ -252,12 +244,7 @@
   "original_file": "ConfigGC.cpp",
   "original_file_index": 9826,
   "weak_duplicates": [
-    "Init__10CRenderBinFv",
-    "IsUsed__10CRenderBinFv",
-    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket",
-    "Render__10CRenderBinFR10CDmaPacketPv",
-    "__dt__10CRenderBinFv",
-    "__vt__10CRenderBin"
+    "__dt__10CRenderBinFv"
   ],
   "pooled_sections": [
     ".sdata2",

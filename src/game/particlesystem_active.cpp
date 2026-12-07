@@ -89,25 +89,13 @@ public:
     void* m_fog;
 };
 
-/* inferred: a render bin in the manager's depth-sorted draw list */
-class CRenderBin {
-public:
-    CRenderBin* m_prev;
-    CRenderBin* m_next;
-    unsigned char unknown08[20];
-};
+#include "game/CRenderBin.h"
 
 #include "game/CRenderList.h"
-
 
 /* inferred: a drawable system (a render bin with its virtual table at +28) */
 class DrawableView : public CRenderBin {
 public:
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
     virtual void vf1c();
     virtual void vf20();
     virtual void vf24();

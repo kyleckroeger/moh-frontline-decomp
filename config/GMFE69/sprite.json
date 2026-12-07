@@ -59,8 +59,8 @@
       "linked_offset": 0,
       "linked_size": 124,
       "stripped_objects": [
-        "@305",
-        "@518"
+        "@304",
+        "@517"
       ]
     },
     {
@@ -71,8 +71,8 @@
       "linked_offset": 0,
       "linked_size": 156,
       "stripped_objects": [
-        "@306",
-        "@519"
+        "@305",
+        "@518"
       ]
     },
     {
@@ -85,11 +85,7 @@
       "name": ".data",
       "address": "0x80184cf8",
       "size": 108,
-      "type": 1,
-      "linked_size": 136,
-      "stripped_objects": [
-        "__vt__10CRenderBin"
-      ]
+      "type": 1
     },
     {
       "name": ".bss",
@@ -247,9 +243,7 @@
     "__vt__10CRenderBin": "0x80183c5c",
     "g_config": "0x80196a80",
     "g_screen": "0x80196ac0",
-    "g_viewport": "0x80194ca0",
-    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket": "0x80076e20",
-    "Render__10CRenderBinFR10CDmaPacketPv": "0x80076e18"
+    "g_viewport": "0x80194ca0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -261,10 +255,6 @@
   "original_file_index": 4237,
   "weak_duplicates": [
     "Init__10CRenderBinFv",
-    "IsUsed__10CRenderBinFv",
-    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket",
-    "Render__10CRenderBinFR10CDmaPacketPv",
-    "__dt__10CRenderBinFv",
-    "__vt__10CRenderBin"
+    "__dt__10CRenderBinFv"
   ]
 }

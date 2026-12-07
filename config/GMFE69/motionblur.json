@@ -56,7 +56,11 @@
       "size": 24,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 32
+      "linked_size": 40,
+      "stripped_objects": [
+        "@47",
+        "@61"
+      ]
     },
     {
       "name": "extabindex",
@@ -64,7 +68,11 @@
       "size": 36,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 48
+      "linked_size": 60,
+      "stripped_objects": [
+        "@48",
+        "@62"
+      ]
     },
     {
       "name": ".rodata",
@@ -159,6 +167,8 @@
   "original_file": "motionblur.cpp",
   "original_file_index": 4025,
   "weak_duplicates": [
+    "Init__10CRenderBinFv",
+    "Render__10CRenderBinFR10CDmaPacketPv",
     "__dt__10CRenderBinFv"
   ]
 }

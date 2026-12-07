@@ -51,10 +51,9 @@
       "size": 40,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 56,
+      "linked_size": 48,
       "stripped_objects": [
-        "@220",
-        "@236"
+        "@220"
       ]
     },
     {
@@ -63,10 +62,9 @@
       "size": 36,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 60,
+      "linked_size": 48,
       "stripped_objects": [
-        "@221",
-        "@237"
+        "@221"
       ]
     }
   ],
@@ -120,10 +118,7 @@
     "_finish_draw": "0x8034e390",
     "_finish_draw_weapon": "0x8034e391",
     "_remap_next": "0x8034ed8c",
-    "g_screen": "0x80196ac0",
-    "Init__10CRenderBinFv": "0x80073b2c",
-    "IsUsed__10CRenderBinFv": "0x80073b84",
-    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket": "0x80076e20"
+    "g_screen": "0x80196ac0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -142,12 +137,8 @@
   "original_file": "dmesh.cpp",
   "original_file_index": 9689,
   "weak_duplicates": [
-    "Init__10CRenderBinFv",
-    "IsUsed__10CRenderBinFv",
-    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket",
     "Render__10CRenderBinFR10CDmaPacketPv",
-    "__dt__10CRenderBinFv",
-    "__vt__10CRenderBin"
+    "__dt__10CRenderBinFv"
   ],
   "pooled_sections": [
     ".sbss2"
@@ -159,8 +150,5 @@
       "size": 4,
       "address": "0x80351cc8"
     }
-  ],
-  "stripped_sections": [
-    ".data"
   ]
 }

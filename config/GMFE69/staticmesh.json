@@ -96,10 +96,9 @@
       "size": 272,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 328,
+      "linked_size": 300,
       "stripped_objects": [
-        "__vt__15CUcodeRenderBin",
-        "__vt__10CRenderBin"
+        "__vt__15CUcodeRenderBin"
       ]
     },
     {
@@ -412,13 +411,11 @@
     "EnableLighting__11CStaticMeshFb",
     "Init__10CRenderBinFv",
     "IsLightingEnabled__11CStaticMeshFv",
-    "IsUsed__10CRenderBinFv",
     "Link__10CRenderBinFP7CDmaTagR10CDmaPacket",
     "Link__15CUcodeRenderBinFP7CDmaTagR10CDmaPacket",
     "Render__10CRenderBinFR10CDmaPacketPv",
     "__dt__10CRenderBinFv",
     "__dt__15CUcodeRenderBinFv",
-    "__vt__10CRenderBin",
     "__vt__15CUcodeRenderBin",
     "offsetPtr<9ShapeFile>__FRP9ShapeFilei",
     "offsetPtr<Ul>__FRPUli",

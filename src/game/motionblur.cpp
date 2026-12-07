@@ -5,35 +5,13 @@
 // CRenderBin, CBlurBin and CMotionBlur are named by the mangled symbols and
 // the RTTI; members, the 113 bin priority and the base layout are inferred.
 // CBlurBin's destructor is its key function, so its table and type
-// information are emitted here; CRenderBin's weak table and inline destructor
-// are weak duplicates, linked to the original copies.
-class CDmaTag;
-class CDmaPacket;
-
-class CRenderBinData {
-public:
-    CRenderBinData() : m_prev(0), m_next(0), m_children(0), m_lastTag(0), m_firstTag(0), m_priority(3) {}
-
-    int m_prev;
-    int m_next;
-    int m_children;
-    int m_lastTag;
-    int m_firstTag;
-    int m_priority;
-    int data18;
-};
-
-class CRenderBin : public CRenderBinData {
-public:
-    virtual ~CRenderBin() {}
-    virtual void Render(CDmaPacket&, void*);
-    virtual void Init();
-    virtual void Link(CDmaTag*, CDmaPacket&);
-    virtual bool IsUsed();
-};
+// information are emitted here; the weak copies of CRenderBin's inline
+// destructor, Render and Init it references are weak duplicates, linked to
+// the original copies (IsUsed, declared only, is CRenderBin's key function,
+// so its table is not emitted here).
+#include "game/CRenderBin.h"
 
 #include "game/CRenderList.h"
-
 
 class CBlurBin : public CRenderBin {
 public:

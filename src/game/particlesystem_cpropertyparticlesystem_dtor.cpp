@@ -47,7 +47,6 @@ public:
 
 #include "game/CQuaternion.h"
 
-
 #include "game/GamePtr32.h"
 
 #include "game/BPDFile.h"
@@ -60,24 +59,7 @@ struct CVelocity {
     float x, y, z;
 };
 
-class CRenderBin;
-
-struct CRenderBinData {
-    CRenderBinData() : m_prev(0), m_next(0), m_children(0), m_lastTag(0), m_firstTag(0), m_priority(3) {}
-
-    CRenderBin* m_prev;
-    CRenderBin* m_next;
-    CRenderBin* m_children;
-    int m_lastTag;
-    int m_firstTag;
-    int m_priority;
-    int data18;
-};
-
-class CRenderBin : public CRenderBinData {
-public:
-    virtual ~CRenderBin() {}
-};
+#include "game/CRenderBin.h"
 
 struct CTextureBinView {
     CRenderBin* m_prev;
@@ -152,11 +134,8 @@ public:
 class CPropertyParticleSystem : public CParticleSystem {
 public:
     CPropertyParticleSystem(MOH_particle_Struct*);
-    virtual void Render(CDmaPacket&, void*);
+    virtual int Render(CDmaPacket&, void*);
     virtual ~CPropertyParticleSystem();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1c();
     virtual void v20();
     virtual void v24();
     virtual void v28();
@@ -215,7 +194,6 @@ static inline void Setup(CPropertyParticleSystem* ps) {
     ps->m_props->params.values.velocity[1] = velocity.d.v[1];
     ps->m_props->params.values.velocity[2] = velocity.d.v[2];
 }
-
 
 CPropertyParticleSystem::~CPropertyParticleSystem() {
 }

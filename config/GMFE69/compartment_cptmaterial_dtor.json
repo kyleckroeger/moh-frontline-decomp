@@ -49,10 +49,9 @@
       "address": "0x8000bafc",
       "size": 8,
       "type": 1,
-      "linked_size": 24,
+      "linked_size": 16,
       "stripped_objects": [
-        "@20",
-        "@26"
+        "@22"
       ]
     },
     {
@@ -60,10 +59,9 @@
       "address": "0x80012a88",
       "size": 12,
       "type": 1,
-      "linked_size": 36,
+      "linked_size": 24,
       "stripped_objects": [
-        "@21",
-        "@27"
+        "@23"
       ]
     }
   ],
@@ -82,8 +80,7 @@
     "Render__10CRenderBinFR10CDmaPacketPv": "0x80076e18",
     "__dl__FPv": "0x8001ca2c",
     "__vt__10CRenderBin": "0x80183c5c",
-    "__vt__11CPTMaterial": "0x80183c78",
-    "__dt__10CRenderBinFv": "0x80074290"
+    "__vt__11CPTMaterial": "0x80183c78"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -98,11 +95,8 @@
   ],
   "weak_duplicates": [
     "Init__10CRenderBinFv",
-    "IsUsed__10CRenderBinFv",
     "Link__10CRenderBinFP7CDmaTagR10CDmaPacket",
     "Render__10CRenderBinFR10CDmaPacketPv",
-    "__dt__10CRenderBinFv",
-    "__vt__10CRenderBin",
     "__vt__11CPTMaterial"
   ]
 }

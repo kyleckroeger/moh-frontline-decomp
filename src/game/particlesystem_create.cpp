@@ -13,15 +13,11 @@
 // the pool and manager views and the helper names are inferred.
 extern "C" int rand(void);
 
-
-
 #include "game/CVector3.h"
 
 #include "game/CMatrix.h"
 
-
 #include "game/CQuaternion.h"
-
 
 #include "game/BPDFile.h"
 
@@ -33,12 +29,7 @@ struct CVelocity {
     float x, y, z;
 };
 
-class CRenderBin {
-    unsigned char unknown00[28];
-
-public:
-    virtual ~CRenderBin() {}
-};
+#include "game/CRenderBin.h"
 
 template <class T> class CObjectPool {
 public:
@@ -86,11 +77,8 @@ public:
 class CPropertyParticleSystem : public CParticleSystem {
 public:
     CPropertyParticleSystem(MOH_particle_Struct*);
-    virtual void Render(CDmaPacket&, void*);
+    virtual int Render(CDmaPacket&, void*);
     virtual ~CPropertyParticleSystem();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1c();
     virtual void v20();
     virtual void v24();
     virtual void v28();

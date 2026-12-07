@@ -56,13 +56,12 @@
       "size": 8,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 56,
+      "linked_size": 48,
       "stripped_objects": [
         "@183",
         "@187",
         "@193",
         "@197",
-        "@202",
         "@99"
       ]
     },
@@ -72,14 +71,13 @@
       "size": 12,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 84,
+      "linked_size": 72,
       "stripped_objects": [
         "@100",
         "@184",
         "@188",
         "@194",
-        "@198",
-        "@203"
+        "@198"
       ]
     },
     {
@@ -285,9 +283,6 @@
     "__vt__8ISubject": "0x8018a1d4",
     "__vt__9IObserver": "0x8018a1c0",
     "s_ClassInit__7CMatrix": "0x8034eab0",
-    "Init__10CRenderBinFv": "0x80073b2c",
-    "IsUsed__10CRenderBinFv": "0x80073b84",
-    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket": "0x80076e20",
     "BeginUpdate__10ISceneNodeFf": "0x8001aeac",
     "Draw__10ISceneNodeFR12CDrawContext": "0x8001aec8",
     "IsDrawEnabled__10ISceneNodeCFv": "0x8001af64",
@@ -352,11 +347,8 @@
     "GetUpward__10ISceneNodeCFR8CVector3",
     "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",
     "HandleBulletCollision__10ISceneNodeFP7CBulletRC10CCollision",
-    "Init__10CRenderBinFv",
     "IsDrawEnabled__10ISceneNodeCFv",
-    "IsUsed__10CRenderBinFv",
     "IsVisible__10ISceneNodeCFR12CDrawContext",
-    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket",
     "OnCollision__10ISceneNodeFRC10CCollision",
     "Render__10CRenderBinFR10CDmaPacketPv",
     "SetAttachedLight__10ISceneNodeFP6CLight8CVector3",
@@ -367,7 +359,6 @@
     "__dt__10ISceneNodeFv",
     "__dt__13IDestructibleFv",
     "__dt__15CUcodeRenderBinFv",
-    "__vt__10CRenderBin",
     "__vt__10ISceneNode"
   ],
   "file_duplicates": [

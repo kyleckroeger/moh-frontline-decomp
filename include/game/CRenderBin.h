@@ -7,6 +7,11 @@
 // destructor, Render, Init, Link, IsUsed, all inline in the original. Their weak copies are placed
 // by compartment_renderbin.cpp (Init, IsUsed), compartment_bins.cpp (Render returns 0, Link does
 // nothing) and compartment_renderbin_dtor.cpp (the destructor), whose bodies these follow.
+// IsUsed is declared only (decision (bm)): it is defined inline in compartment.cpp, the one file
+// whose code inlines it (compartment_shadowbins), so it is CRenderBin's key function and includers
+// that build a derived bin don't emit CRenderBin's table and type information (font, motionblur:
+// the original's RTTI names have CRenderBinData first). Init keeps its body: staticmesh.cpp's
+// CMshSimpleBin::Init inlines it (decision (bl)).
 //
 // Inferred, not in any mangled name: the data members. The list links and the tag chain are named as
 // renderlist.cpp names them (Register/UnRegister link bins through +0x00 and +0x04; a bin's DMA tag
@@ -47,7 +52,7 @@ public:
             child->Init();
     }
     virtual void Link(CDmaTag*, CDmaPacket&) {}
-    virtual bool IsUsed() { return m_firstTag != 0; }
+    virtual bool IsUsed(); // defined inline in compartment.cpp (compartment_renderbin, compartment_shadowbins)
 };
 
 #endif

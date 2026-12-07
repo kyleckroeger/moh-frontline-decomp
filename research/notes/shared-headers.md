@@ -3627,3 +3627,23 @@ New headers: CTankObject, CAITankDoodad, CThrownObject, PlacementNew; CWeapon m_
    views (their original files have no prime table).
 3. DwiContainers.h fast_vec begin()/end() are const; the original's are non-const (compartment_weak).
 4. thrown_obj, Soldier_object_attach, Moh2, light: question 17.
+
+### CRenderBin::IsUsed declared only; 8 units onto CRenderBin.h (hB13, 2026-12-07, decision (bm))
+(bm)'s check, measured with header_change over all 79 includers: Init is inlined by staticmesh.cpp
+(CMshSimpleBin::Init calls CRenderBin::Init directly; 92 bytes inlined vs 40 with a call), so Init keeps its in-class
+body ((bl)). IsUsed is inlined only by compartment_shadowbins (CCptShadowCleanUpBin::IsUsed, 28 bytes), a fragment of
+compartment.cpp, the file whose span holds IsUsed's weak copy (0x80073b84, before the fragment). So IsUsed is declared
+only in the header and defined inline in compartment.cpp: compartment_shadowbins carries the inline definition (as
+the earlier part of its file would). IsUsed is then CRenderBin's key function, so includers that build a derived bin
+no longer emit CRenderBin's weak table, Init/IsUsed/Link/Render copies or RTTI: 19 configs drop those weak duplicates
+and relabel (fixweak, decision (ab)/(p)); ConfigGC's .data linked_size goes (its table was the only extra object).
+Moved off their own CRenderBin views: font, motionblur, skybox (Init now a weak duplicate: their derived tables
+reference it), dmesh (the `(int)`/GAME_ADDR32 casts on the bin links gone: the header's links are CRenderBin*),
+particlesystem_active, particlesystem_create, particlesystem_cpropertyparticlesystem_dtor (their placeholder slot
+lists had assumed a CRenderBin with no virtuals or a void Render: Render is now the int override, the shifted
+placeholders dropped, so the remaining names match their slot offsets), particlesystem_register (its InsertAfter
+view member is a file-local static inline, like its FindBin; no evidence it is a member).
+Left with their own views: compartment_bins, compartment_renderbin (place the weak Init/Render/Link copies: Init's
+in-class body, (bl)), compartment_renderbin_dtor (the destructor's, (bl)), compartment_draw, compartment_initclass
+(file statics with no constructor; with the header they emit __sinit, (bg): the compartment.cpp merge),
+compartment_init (next).

@@ -50,13 +50,12 @@
       "size": 8,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 48,
+      "linked_size": 40,
       "stripped_objects": [
-        "@44",
-        "@50",
-        "@58",
-        "@62",
-        "@75"
+        "@52",
+        "@46",
+        "@57",
+        "@70"
       ]
     },
     {
@@ -65,13 +64,12 @@
       "size": 12,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 72,
+      "linked_size": 60,
       "stripped_objects": [
-        "@45",
-        "@51",
-        "@59",
-        "@63",
-        "@76"
+        "@53",
+        "@47",
+        "@58",
+        "@71"
       ]
     }
   ],
@@ -148,8 +146,7 @@
     "__vt__10CRenderBin": "0x80183c5c",
     "__vt__10ISceneNode": "0x80181c78",
     "__vt__15CUcodeRenderBin": "0x80183c40",
-    "__vt__22CParticleSystemManager": "0x801848d4",
-    "__dt__10CRenderBinFv": "0x80074290"
+    "__vt__22CParticleSystemManager": "0x801848d4"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -210,7 +207,6 @@
     "HandleBulletCollision__10ISceneNodeFP7CBulletRC10CCollision",
     "Init__10CRenderBinFv",
     "IsDrawEnabled__10ISceneNodeCFv",
-    "IsUsed__10CRenderBinFv",
     "IsVisible__10ISceneNodeCFR12CDrawContext",
     "Link__10CRenderBinFP7CDmaTagR10CDmaPacket",
     "OnCollision__10ISceneNodeFRC10CCollision",
@@ -219,10 +215,8 @@
     "SetCollisionId__10ISceneNodeF7EClsnId",
     "TriggerScriptEvent__10ISceneNodeFiPvb",
     "UpdateAI__10ISceneNodeFf",
-    "__dt__10CRenderBinFv",
     "__dt__10ISceneNodeFv",
     "__dt__15CUcodeRenderBinFv",
-    "__vt__10CRenderBin",
     "__vt__10ISceneNode",
     "__vt__15CUcodeRenderBin"
   ]

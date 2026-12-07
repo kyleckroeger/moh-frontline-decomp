@@ -15,39 +15,8 @@ struct ShapeFile;
 
 void DebugMsg(const char*, ...);
 
-class CRenderBin;
-
-struct CRenderBinData {
-    CRenderBinData() : m_prev(0), m_next(0), m_children(0), m_lastTag(0), m_firstTag(0), m_priority(3) {}
-
-    CRenderBin* m_prev;
-    CRenderBin* m_next;
-    CRenderBin* m_children;
-    int m_lastTag;
-    int m_firstTag;
-    int m_priority;
-    int data18;
-};
-
-class CRenderBin : public CRenderBinData {
-public:
-    virtual ~CRenderBin() {}
-    virtual int Render(CDmaPacket&, void*);
-    virtual void Init();
-    virtual void Link(CDmaTag*, CDmaPacket&);
-    virtual bool IsUsed();
-
-    void InsertAfter(CRenderBin* bin) {
-        bin->m_next = m_next;
-        if (m_next)
-            m_next->m_prev = bin;
-        bin->m_prev = this;
-        m_next = bin;
-    }
-};
-
+#include "game/CRenderBin.h"
 #include "game/CTexture.h"
-
 
 class CParticleSystemTextureBin : public CRenderBin {
 public:
@@ -76,6 +45,15 @@ static inline CParticleSystemTextureBin* FindBin(ShapeFile* shape) {
     return 0;
 }
 
+/* Links bin into the list after first. */
+static inline void InsertAfter(CRenderBin* first, CRenderBin* bin) {
+    bin->m_next = first->m_next;
+    if (first->m_next)
+        first->m_next->m_prev = bin;
+    bin->m_prev = first;
+    first->m_next = bin;
+}
+
 class CParticleSystem {
 public:
     static void Register(ShapeFile*);
@@ -88,7 +66,7 @@ void CParticleSystem::Register(ShapeFile* shape) {
     }
     CParticleSystemTextureBin* bin = new CParticleSystemTextureBin(shape);
     if (g_ParticleSystemManager.m_bins)
-        g_ParticleSystemManager.m_bins->InsertAfter(bin);
+        InsertAfter(g_ParticleSystemManager.m_bins, bin);
     else
         g_ParticleSystemManager.m_bins = bin;
 }
