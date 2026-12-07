@@ -492,6 +492,14 @@ Coordinator decisions on hA12's questions (reversible):
      implicit trivial one emits nothing). If player_ctor stays byte-exact that way, it lands; otherwise
      `CPlane m_planes[10]` stays, with a comment naming CFrustum.
 
+hA13 done 12-07 (e2b71b71, 28dfa066, 3aec8876, 739da137, 052b3788: CWorldObject.h; BSGO_Destructable/Soldier/Tank.h;
+scene_reset, scene_draw, proxtrig_messages, explosion_dtor, mainloop, bsbifunc_getobjinfo moved; 91 unused forward
+declarations dropped; layout tables 79 -> 64 conflicts). (bb) does not work: ~CPlane is user-declared, so CFrustum's
+implicit destructor is non-trivial; CCamera keeps CPlane m_planes[10]. Relaunched as hA14.
+(bc) Coordinator decision (reversible): a class with a weak vtable and no key function (BSGO_Dummy) keeps its in-class
+     inline bodies in the header. A fragment where the original placed those weak copies (objcreate) keeps its own
+     view until the objcreate.cpp merge places them, rather than (y), which would create a key function.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
