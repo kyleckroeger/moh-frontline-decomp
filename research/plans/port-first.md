@@ -426,6 +426,16 @@ Coordinator decisions on hB8's questions (reversible):
      (CStaticObject unknown264, CAnimObject unknown24bc, CThrownBullet unknown0d8) in ONE landing with header_change.
      hB9 makes it and coordinates the CStaticObject part with hA11 through its notes.md before landing.
 
+hA11 done 12-07 (3578eb4e, 03a86e19, 1b4fe57f, e1047c05, b5898e8e, 09ba67a3: CStaticObject is 0x280 (new[] element
+size 640); MotionFrame nested; collision, attachobject, AIFilter_tank_dtor/_player, player, player_ctor, player_draw,
+scene_now moved; casts scan with 9 units made static_cast, the rest in pc-hazards.md). Relaunched as hA12.
+Coordinator decisions on hA11's questions (reversible):
+(at) Extends (ap): a fragment whose function the original compiled under the global budget may carry
+     `#pragma inline_max_total_size(N)` (N in 6220-6380, 6300 preferred) when that is what keeps it byte-exact on the
+     shared headers. First user: player_beginupdate.
+(au) project_build may accept a file duplicate as a stripped_object (tools/ change with a test, like (ag)). The hA line
+     may make it. It unblocks AIFilter_soldier_dtor.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
