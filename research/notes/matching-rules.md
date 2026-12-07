@@ -663,3 +663,15 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   had requested ISceneNode's table first), so only the whole-file merge (row 60 DrawNode) reproduces the order
   without a probe; the weak fast_vec<CLight*> copies of the tail span are likewise instantiated only by head code
   (`template class` emits none of a class's in-class inline members).
+- **Deferred mode: the order of the end-of-TU tables and RTTI records** (mH/mH2, player.cpp 0x8009c6fc-0x800a7970,
+  30 units -> 1). Weak (on-demand) virtual tables are emitted after all code, in REVERSE order of their first
+  reference during code generation (which runs in image order): moving the constructor to first codegen moved
+  BSGO_Basic/ISceneNode/IMovingSceneNode/CPlayerObject ahead of CFadeOut, and the stub GelziabarStone (first codegen)
+  puts dwi::IVisitor's table last. A class whose key function is defined in the TU (CPlayerObject, key = its
+  destructor) gets a GLOBAL table emitted after those weak ones, so its type-name string comes last, as in the
+  original. Making the class's tables weak instead (declaring an inline-defined override first, mH's trial) gives
+  a weak table at its first-reference position (wrong order, and the original's `__vt__13CPlayerObject` is global).
+  Check the table's binding in the original before changing a class's key function.
+- **A template's weak attribute must be on its first declaration**: a fragment's plain `template <class T> T
+  MathFunClamp(T, T, T);` before the `__declspec(weak)` definition made the explicit instance global (the binding
+  check in one_unit caught it; the code compare doesn't).

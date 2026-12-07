@@ -138,11 +138,10 @@ class DataStripping(unittest.TestCase):
             strip_objects(compiled, unit)
 
     def test_odd_input_alignment_needs_byte_objects(self):
-        compiled = (self.build / 'units/player_death/compiled.o').read_bytes()
-        unit = json.loads((CONFIG / 'player_death.json').read_text())
-        section = Elf32(strip_objects(compiled, unit)).sections
-        self.assertEqual([s['alignment'] for s in section if s['name'] == '.sbss'], [1])
-        # The fade object itself (20 bytes) may not sit at an odd address.
+        # Since the player.cpp merge (loop11 mH2) no unit has a byte-only .sbss (player_death had one), so only the
+        # rejection is tested: the fade object (fadeOut$, 20 bytes) may not sit at an odd address.
+        compiled = (self.build / 'units/player/compiled.o').read_bytes()
+        unit = json.loads((CONFIG / 'player.json').read_text())
         next(s for s in unit['sections'] if s['name'] == '.bss')['input_alignment'] = 1
         with self.assertRaisesRegex(ValueError, 'natural alignment'):
             strip_objects(compiled, unit)

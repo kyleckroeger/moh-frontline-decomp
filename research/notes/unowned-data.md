@@ -162,12 +162,25 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   because it reads the next item (the file-local g_ConfigFilename). Alternatives: the ShellMenu
   unit, or whichever fragment a ShellMenu merge produces. unowned_data.py: .sdata 549 -> 545 B.
 
+- 2026-12-07 loop11 mH2 merge: player.cpp whole (30 units -> `player`, 45,684 B code, InitMultiplayer landed).
+  Compiled RTTI on, `-inline on,deferred` (bu), source in reverse image order. The unit owns .rodata 882 B (dwi
+  primes, Draw's tables, the file's strings and type names), .data 684 B (3 jump tables, 5 base lists,
+  `__vt__13CPlayerObject`; the weak BSGO_Basic/ISceneNode/IMovingSceneNode/CFadeOut/IVisitor tables stripped),
+  .sdata 60 B (RESPAWN_FIRE_DELAY, MMG_TURNSPEED, g_MPAnimMeshZOffset, 6 RTTI records; the records of the dropped weak
+  tables are `stripped_objects`), .bss 272 B (camera offsets, g_pMGCrossHairMem, fadeOut$, standingAxis$), .sbss 65 B
+  (g_fScriptExplosion*OnPlayer, the crosshair/overlay/screen/camera statics, the function statics and guards); .sdata2
+  stays pooled. The statics are `static` again (file-local in the original). research/data/bss/player.cpp and
+  research/data/init/player.cpp removed. Tool note: port_unit cannot anchor .data/.sdata when a dropped weak table's
+  RTTI record (a local name other files also define) sits between kept objects; the draft was made with
+  `--pool .sdata` plus `--linker-stripped=@N` (CFadeOut's base list) and then hand-moved to `stripped_objects`
+  (scratch/loop11/mH2/fixcfg.py); one_unit verifies the result.
+
 ## What is left (after uA3 batch 2, 2026-12-06) and why
 - File statics shared by several fragment units (local in the original: only a unit holding every
   user can define them), so they wait for merges, which wait for unmatched code:
   compartment (36.5 KB .bss, 2 gaps), dmesh (1,492 B gap), anim_callback (2 gaps;
   _AnimObj_StateSelFuncArray, _AnimObj_StateDef), matrix (Rotate unmatched; its data is owned now),
-  bsbifunc's prompt statics, objcreate's queue/destroy statics, player's camera/crosshair statics,
+  bsbifunc's prompt statics, objcreate's queue/destroy statics, (player.cpp: merged and owned, mH2 2026-12-07),
   debug_prof's none left. AIObject.cpp's g_paioAIObjectListStart: users span the whole file with
   mixed -inline/RTTI flags. (staticmesh.cpp: merged and owned, hC 2026-12-06.)
 - ShellMenu.cpp's .sdata after g_NumPlayers: the file-local g_ConfigFilename (shellinit) and
