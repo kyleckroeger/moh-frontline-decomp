@@ -2121,3 +2121,13 @@ library run-time records; 6 library units, CAnimated.h, anim_callback_weapon). L
   declares `void BSObjectTriggerEvent(...)` while bsobject.cpp defines it `bool` and german tests the result (left to
   hA8, the header's owner). Its move is ready: SelectFirstWeapon = SwitchWeapon(0); the aim view = 
   m_doodad.m_soldier with SetAimDirection/SetAimPitchLimits/SetAimYawLimits over m_aimOffset and +0x3fb0 float[4].
+- objcreate_destroy onto BSGO_Basic.h: its view's Unlink inline becomes a file-local helper (ruling 11). Putting
+  Unlink in BSGO_Basic.h instead (an unused non-virtual inline) relabelled 21 of its 124 includers (CPlayerObject.h
+  now brings BSGO_Basic.h into every player unit), so it stays local. Its BSGO_Tank/Soldier views override
+  GetProximityData with the header's `_ProximityData*` result (with `void*` CW made a new slot, growing each table).
+- BSGO_Basic own views left: bsbifunc_fog (it is the fragment that places BSGO_Basic::GetScriptData's weak copy,
+  while the header keeps it inline for its many emitting users: (y) would need that inline turned into a declaration
+  across ~10 weak-duplicate users; not attempted) and bsbifunc_grenade (hB line).
+- objcreate_createplayer/_german/_collvol still cast &player->m_scriptObject to a BSGO_PlayerView with health
+  (+0x10), the script data pointer (+0x1c) and four words from +0x30. Folding those into BSGO_Player.h means
+  splitting its m_scriptData[28] (objcreate_bsgoplayer returns its address); left for a later pass.

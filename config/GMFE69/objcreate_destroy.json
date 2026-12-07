@@ -167,5 +167,8 @@
       "size": 13,
       "address": "0x8016f27c"
     }
+  ],
+  "weak_duplicates": [
+    "GetEmbeddedHitReactionInfo__10BSGO_BasicFv"
   ]
 }

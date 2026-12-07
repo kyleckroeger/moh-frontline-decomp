@@ -95,34 +95,24 @@ public:
 
 extern CAnimObjectFactory g_AnimObjFactory;
 
-class BSGO_Basic {
-public:
-    BSObject* m_object;
-    BSGO_Basic* m_next;
-    BSGO_Basic* m_prev;
+#include "game/BSGO_Basic.h"
 
-    virtual void Destroy();
-    virtual void* GetScriptData(); /* result type not known */
-    virtual ISceneNode* GetSceneNode();
-    virtual void* GetProximityData(); /* result type not known */
-    virtual void* GetEmbeddedHitReactionInfo(); /* result type not known */
-
-    void Unlink(BSGO_Basic*& head) {
-        if (m_prev)
-            m_prev->m_next = m_next;
-        if (m_next)
-            m_next->m_prev = m_prev;
-        if (head == this)
-            head = m_next;
-    }
-};
+// view-only helper (ruling 11; inline in the original): takes the object out of its doubly linked list
+static inline void Unlink(BSGO_Basic* object, BSGO_Basic*& head) {
+    if (object->m_prev)
+        object->m_prev->m_next = object->m_next;
+    if (object->m_next)
+        object->m_next->m_prev = object->m_prev;
+    if (head == object)
+        head = object->m_next;
+}
 
 class BSGO_Tank : public BSGO_Basic {
 public:
     virtual void Destroy();
     virtual void* GetScriptData();
     virtual ISceneNode* GetSceneNode();
-    virtual void* GetProximityData();
+    virtual _ProximityData* GetProximityData();
 
     unsigned char m_script[212];
     TankNodeView* m_tank;
@@ -134,7 +124,7 @@ public:
     virtual void Destroy();
     virtual void* GetScriptData();
     virtual ISceneNode* GetSceneNode();
-    virtual void* GetProximityData();
+    virtual _ProximityData* GetProximityData();
     virtual void* GetEmbeddedHitReactionInfo();
 
     unsigned char m_script[136];
@@ -176,7 +166,7 @@ public:
     virtual void Destroy();
     virtual void* GetScriptData();
     virtual ISceneNode* GetSceneNode();
-    virtual void* GetProximityData();
+    virtual _ProximityData* GetProximityData();
 
     unsigned char unknown10[12];
     DestructableNodeView* m_node;
@@ -223,7 +213,7 @@ static DelayDestroyListView g_pDelayDestroyList;
 
 void BSGO_Soldier::Destroy() {
     g_numActiveSoldiers--;
-    Unlink(g_pGermanList);
+    Unlink(this, g_pGermanList);
     m_soldier->CleanUp();
     g_AnimObjFactory.ReleaseObject((CAnimObject*)m_soldier);
     DestroyBSObject(m_object);
@@ -233,7 +223,7 @@ void BSGO_Soldier::Destroy() {
 }
 
 void BSGO_Tank::Destroy() {
-    Unlink(g_pTankList);
+    Unlink(this, g_pTankList);
     g_scene.Remove(*m_tank);
     m_tank->CleanUp();
     DestroyBSObject(m_object);
@@ -243,7 +233,7 @@ void BSGO_Tank::Destroy() {
 }
 
 void BSGO_Destructable::Destroy() {
-    Unlink(g_pBoxList);
+    Unlink(this, g_pBoxList);
     g_scene.Remove(*m_node);
     void* local = m_node->GetLocalBoundingVolume((ISceneNode::EVolumeType)3);
     if (local)

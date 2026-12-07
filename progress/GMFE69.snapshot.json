@@ -769,7 +769,7 @@
     "src/game/objcreate_collvol.cpp": "f1f3a7e46d85eef1ca98885017e7415682a99d166c59b96fab480195e6ba460a",
     "src/game/objcreate_create.cpp": "f27d5119e52dcb01b303f013975953e36a487927f9f48ce851be1ea3cbc22500",
     "src/game/objcreate_createplayer.cpp": "0d9f03c26746cbe9475a8dd3f3b68c23e4a86be1d527f36d903b1559947cb7f8",
-    "src/game/objcreate_destroy.cpp": "8d7b84c9e83c3da05d0ad753b51f250c446a58f781fce2dbacea310e239301d0",
+    "src/game/objcreate_destroy.cpp": "032643d2cae7fe3e2c4c8d9a638c411a403bef2f3273637b1903f10741ea316b",
     "src/game/objcreate_dump.cpp": "a243da1802dbeac6c4215f3509df5f3fbb3cbfa9a00d6e2db1085548519004c8",
     "src/game/objcreate_german.cpp": "a3f497924edfbfac3c6ed5305ee54629be58b0b10ced91939bded08c04d62e1c",
     "src/game/objcreate_nonvis.cpp": "f4372dcd7ff818d4143d4b98b3a690f68e6fe46efb9c44bd9963bc52fab2deaf",
@@ -2136,7 +2136,7 @@
     "config/GMFE69/objcreate_collvol.json": "68b36ab47ced82aa7cc576f5fee48a9a65fdecf6dd1160f64cd216e1ff019904",
     "config/GMFE69/objcreate_create.json": "0120ccc84859b780fc938dbaf85d57e7b382d5058ef10f29e0daa29acbfa218e",
     "config/GMFE69/objcreate_createplayer.json": "7f5fab468cb4d1903b433c9553fbaa9c0d14f5d3b44aceb7a175c21d44c30da3",
-    "config/GMFE69/objcreate_destroy.json": "b77241f2b99a9cc56d34122977a2aeb4b1a845cba93eb921887bb5550f7cc0a2",
+    "config/GMFE69/objcreate_destroy.json": "678e6eccc7bed6957e4d4b217e3f62c339d43a3dad7db243cc12c905aa6c87f2",
     "config/GMFE69/objcreate_dump.json": "078b19cf51b87f20d1dd668e6185817a0ba9e7f939dabc26136340dcb62aae56",
     "config/GMFE69/objcreate_german.json": "7bb5a4a3b5c98d565c7ae33bb483bdff0ca14298ca3c9ec80bfe192b63386b2b",
     "config/GMFE69/objcreate_nonvis.json": "b52957e65ce3c9358c7dd879e4744a75b0bae330d0cd22a1306acc515e2ba23f",
@@ -39172,8 +39172,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "45ec205a8905cec4701099eadbacb780cc483bf27ca1e19e92813c747e700c19",
-      "linked_sha256": "5b274aa4a98bc5f00893aabd24b7335810e4876e7e69b1cf8444c8ae6aca57e1"
+      "object_sha256": "6631b6a2cd01a6b53614b87f495ba50bf0f0633335a4f7b94b8b4276650058e0",
+      "linked_sha256": "98a11a835f1a829cc3c32e3470fe73d6ae60c3a05dfd70ad94c80cf87fc25c91"
     },
     {
       "id": "player_death",
