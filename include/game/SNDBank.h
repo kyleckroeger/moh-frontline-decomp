@@ -13,6 +13,8 @@
 #ifndef GAME_SNDBANK_H
 #define GAME_SNDBANK_H
 
+#include "game/GamePtr32.h"
+
 /* a bank file's header (version 5) */
 struct BANKVER5 {
     unsigned char unknown00[6];
@@ -31,6 +33,66 @@ struct SNDBANKSLOT {
     BANKVER5* header;
     char* samples;
     signed char loading;
+};
+
+/* a timbre's parsed header (name from the mangled symbols, e.g. SNDI_parsetimbre__FPPvP15SNDIPATCHHEADER;
+   the fields are inferred). SNDI_parsetimbre (stpparse.c) fills it from the timbre's tag stream in a
+   bank's patch, so it is run-time memory (callers keep it on the stack), but its pointers point into
+   the loaded patch. Field names follow the readers (stagpat, snddrv, sbadd, susercb); fields only the
+   parser touches keep offset names, with the tag that fills them. The parser leaves `channels` voice
+   numbers in `links` (per-channel offsets from sndgs+0x200). */
+struct SNDIPATCHHEADER {
+    short detuneRange;              /* tag 36 */
+    unsigned char field02;          /* tag 128 */
+    signed char channels;           /* tag 130 (1..4); voices per timbre */
+    short pitch;                    /* tag 16 */
+    short pitchRandom;              /* tag 17 */
+    signed char lowVolume;          /* tags 1, 2, 3, 4: the volume and key ranges */
+    signed char highVolume;
+    signed char lowKey;
+    signed char highKey;
+    signed char priority;           /* tag 6 */
+    signed char rootKey;            /* tag 7 */
+    unsigned char field0e;          /* tag 8 */
+    unsigned char field0f;          /* tag 9 */
+    signed char fineTune;           /* tag 10 */
+    signed char pan;                /* tag 12 */
+    signed char panRandom;          /* tag 13 */
+    unsigned char mixmode;          /* tag 160 */
+    signed char volume;             /* tag 14 */
+    signed char volumeRandom;       /* tag 15 */
+    unsigned char field16;          /* tag 19 */
+    signed char userdatacount;      /* tag 20 count */
+    unsigned short rendermode;      /* tag 140: the render-mode flags SNDI_validrendermode checks */
+    signed char envelopeLevel;      /* tag 28 */
+    unsigned char field1b;          /* tag 30 */
+    signed char field1c;            /* tag 31 */
+    unsigned char field1d;          /* tag 33 */
+    unsigned char field1e;          /* tag 35 */
+    unsigned char field1f;          /* tag 37 */
+    int field20;                    /* tag 18 (data + value) */
+    int field24;                    /* tag 23 (data + value) */
+    int* envelope;                  /* tag 25 (data + value; default snddefaultenvelope) */
+    int field2c;                    /* tag 29 (data + value) */
+    int field30;                    /* tag 32 (data + value) */
+    unsigned char* userdata[4];     /* tag 20: data and length, up to four (sbadd's callback) */
+    int userdatasize[4];
+    short field54;                  /* tag 34 */
+    unsigned short rate;            /* tag 132 */
+    unsigned int length;            /* tag 133 */
+    unsigned int loopStart;         /* tag 134 */
+    int loopEnd;                    /* tag 135 */
+    GAME_PTR32(unsigned char)* data; /* tag 138's data: the patch's 32-bit sample address slot, which
+                                       SNDPLATFORM_asyncresolvetimbre sets once the samples are in
+                                       sound memory */
+    int offsets[4];                 /* tags 136, 137, 148, 149: each channel's sample offset */
+    int field78;                    /* tag 26 */
+    int extra[4];                   /* tags 152..155 data (passed on to MIX_playinit) */
+    short extraLength[4];           /* tags 152..155 length */
+    unsigned short links[4];        /* voice numbers, one per channel */
+    unsigned char* coefs[4];        /* tags 143, 144, 145 data: each channel's ADPCM coefficients */
+    unsigned short* loopContext[4]; /* tags 141, 142, 139 data: each channel's loop context */
+    unsigned char* start;           /* the timbre's first tag */
 };
 
 #endif

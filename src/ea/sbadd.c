@@ -17,19 +17,11 @@ struct SNDGSVIEW {
     struct SNDBANKSLOT* slots;
 };
 
-struct SNDIPATCHHEADER {
-    char field0[23];
-    signed char userdatacount;
-    char field18[28];
-    int userdata[4];
-    int userdatasize[4];
-};
-
 // Passed to the user-data clients. Only the first three members are set
 // here; its size is not known (20 to 32 bytes give the original frame).
 struct SNDUSERDATAINFO {
     int event;
-    int data;
+    unsigned char* data;
     int size;
     int field0C[2];
 };

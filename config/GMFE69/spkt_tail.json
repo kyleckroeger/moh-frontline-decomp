@@ -31,7 +31,9 @@
     "-lang",
     "c++"
   ],
-  "include_dirs": [],
+  "include_dirs": [
+    "include"
+  ],
   "strip_unused": false,
   "source_root": "src/ea",
   "sections": [

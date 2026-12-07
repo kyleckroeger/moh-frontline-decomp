@@ -4,61 +4,16 @@
 // 152..155 set four (data, length) pairs, tag 254 ends the timbre (the
 // result is 1). The header is then filled from the tags; the channel
 // table at sndgs+512 gives the per-channel offsets. SNDIPATCHHEADER and
-// SNDTAGINFO are named by the mangled symbols; the header view and the tag
-// meanings are inferred.
+// SNDTAGINFO are named by the mangled symbols; the header (game/SNDBank.h) and
+// the tag meanings are inferred.
+#include "game/SNDBank.h"
+
 struct SNDTAGINFO {
     unsigned char* p;
     int tag;
     int value;
     unsigned char* data;
     unsigned int length;
-};
-
-struct SNDIPATCHHEADER {
-    short field00;
-    unsigned char field02;
-    signed char channels;
-    short field04;
-    short field06;
-    unsigned char field08[9];
-    unsigned char field11;
-    unsigned char field12;
-    unsigned char field13;
-    unsigned char field14;
-    unsigned char field15;
-    unsigned char field16;
-    signed char count;
-    short field18;
-    unsigned char field1a;
-    unsigned char field1b;
-    unsigned char field1c;
-    unsigned char field1d;
-    unsigned char field1e;
-    unsigned char field1f;
-    int field20;
-    int field24;
-    int field28;
-    int field2c;
-    int field30;
-    int data34[4];
-    int length44[4];
-    short field54;
-    short field56;
-    int field58;
-    int field5c;
-    int field60;
-    int field64;
-    int field68;
-    int field6c;
-    int field70;
-    int field74;
-    int field78;
-    int data7c[4];
-    short length8c[4];
-    unsigned short channel94[4];
-    int field9c[4];
-    int fieldac[4];
-    unsigned char* start;
 };
 
 extern "C" char sndgs[];
@@ -82,12 +37,12 @@ int SNDI_parsetimbre(void** stream, SNDIPATCHHEADER* header) {
     for (i = 0; i < 40; i++)
         extdata[i] = 0;
     for (i = 0; i < 4; i++) {
-        header->data7c[i] = 0;
-        header->length8c[i] = 0;
+        header->extra[i] = 0;
+        header->extraLength[i] = 0;
     }
     for (i = 0; i < 4; i++) {
-        header->field9c[i] = 0;
-        header->fieldac[i] = 0;
+        header->coefs[i] = 0;
+        header->loopContext[i] = 0;
     }
     tagvalue[1] = 0;
     tagvalue[2] = 127;
@@ -106,7 +61,7 @@ int SNDI_parsetimbre(void** stream, SNDIPATCHHEADER* header) {
     tagvalue[17] = 0;
     tagvalue[18] = 0;
     tagvalue[19] = 0;
-    header->count = 0;
+    header->userdatacount = 0;
     tagvalue[23] = 0;
     tagvalue[25] = (int)snddefaultenvelope;
     tagvalue[26] = -1;
@@ -142,52 +97,52 @@ int SNDI_parsetimbre(void** stream, SNDIPATCHHEADER* header) {
             tagvalue[info.tag] = info.value;
             tagdata[info.tag] = (int)info.data;
             if (info.tag == 20) {
-                header->data34[header->count] = (int)info.data;
-                header->length44[header->count] = info.length;
-                header->count++;
+                header->userdata[header->userdatacount] = info.data;
+                header->userdatasize[header->userdatacount] = info.length;
+                header->userdatacount++;
             }
         } else if (info.tag >= 128 && info.tag < 168) {
             extvalue[info.tag - 128] = info.value;
             extdata[info.tag - 128] = (int)info.data;
             if (info.tag == 152) {
-                header->data7c[0] = (int)info.data;
-                header->length8c[0] = info.length;
+                header->extra[0] = (int)info.data;
+                header->extraLength[0] = info.length;
             } else if (info.tag == 153) {
-                header->data7c[1] = (int)info.data;
-                header->length8c[1] = info.length;
+                header->extra[1] = (int)info.data;
+                header->extraLength[1] = info.length;
             } else if (info.tag == 154) {
-                header->data7c[2] = (int)info.data;
-                header->length8c[2] = info.length;
+                header->extra[2] = (int)info.data;
+                header->extraLength[2] = info.length;
             } else if (info.tag == 155) {
-                header->data7c[3] = (int)info.data;
-                header->length8c[3] = info.length;
+                header->extra[3] = (int)info.data;
+                header->extraLength[3] = info.length;
             }
         } else if (info.tag == 254) {
             result = 1;
             break;
         }
     }
-    header->field08[0] = tagvalue[1];
-    header->field08[1] = tagvalue[2];
-    header->field08[2] = tagvalue[3];
-    header->field08[3] = tagvalue[4];
-    header->field08[4] = tagvalue[6];
-    header->field08[5] = tagvalue[7];
-    header->field08[6] = tagvalue[8];
-    header->field08[7] = tagvalue[9];
-    header->field08[8] = tagvalue[10];
-    header->field11 = tagvalue[12];
-    header->field12 = tagvalue[13];
-    header->field14 = tagvalue[14];
-    header->field15 = tagvalue[15];
-    header->field04 = tagvalue[16];
-    header->field06 = tagvalue[17];
+    header->lowVolume = tagvalue[1];
+    header->highVolume = tagvalue[2];
+    header->lowKey = tagvalue[3];
+    header->highKey = tagvalue[4];
+    header->priority = tagvalue[6];
+    header->rootKey = tagvalue[7];
+    header->field0e = tagvalue[8];
+    header->field0f = tagvalue[9];
+    header->fineTune = tagvalue[10];
+    header->pan = tagvalue[12];
+    header->panRandom = tagvalue[13];
+    header->volume = tagvalue[14];
+    header->volumeRandom = tagvalue[15];
+    header->pitch = tagvalue[16];
+    header->pitchRandom = tagvalue[17];
     header->field20 = tagdata[18] + tagvalue[18];
     header->field16 = tagvalue[19];
     header->field24 = tagdata[23] + tagvalue[23];
-    header->field28 = tagdata[25] + tagvalue[25];
+    header->envelope = (int*)(tagdata[25] + tagvalue[25]);
     header->field78 = tagvalue[26];
-    header->field1a = tagvalue[28];
+    header->envelopeLevel = tagvalue[28];
     header->field2c = tagdata[29] + tagvalue[29];
     header->field1b = tagvalue[30];
     header->field1c = tagvalue[31];
@@ -195,37 +150,37 @@ int SNDI_parsetimbre(void** stream, SNDIPATCHHEADER* header) {
     header->field1d = tagvalue[33];
     header->field54 = tagvalue[34];
     header->field1e = tagvalue[35];
-    header->field00 = tagvalue[36];
+    header->detuneRange = tagvalue[36];
     header->field1f = tagvalue[37];
     header->field02 = extvalue[0];
     header->channels = extvalue[2];
-    header->field13 = extvalue[32];
-    header->field56 = extvalue[4];
-    header->field58 = extvalue[5];
-    header->field5c = extvalue[6];
-    header->field60 = extvalue[7];
-    header->field18 = extvalue[12];
-    header->field64 = extdata[10];
-    header->field68 = extvalue[8];
-    header->field6c = extvalue[9];
-    header->field70 = extvalue[20];
-    header->field74 = extvalue[21];
-    header->field9c[0] = extdata[15];
-    header->field9c[1] = extdata[16];
+    header->mixmode = extvalue[32];
+    header->rate = extvalue[4];
+    header->length = extvalue[5];
+    header->loopStart = extvalue[6];
+    header->loopEnd = extvalue[7];
+    header->rendermode = extvalue[12];
+    header->data = (GAME_PTR32(unsigned char)*)extdata[10];
+    header->offsets[0] = extvalue[8];
+    header->offsets[1] = extvalue[9];
+    header->offsets[2] = extvalue[20];
+    header->offsets[3] = extvalue[21];
+    header->coefs[0] = (unsigned char*)extdata[15];
+    header->coefs[1] = (unsigned char*)extdata[16];
     chan[0] = extvalue[28];
     chan[1] = extvalue[29];
     chan[2] = extvalue[30];
     chan[3] = extvalue[31];
     if (header->channels == 3)
-        header->field9c[2] = extdata[17];
-    header->fieldac[0] = extdata[13];
-    header->fieldac[1] = extdata[14];
+        header->coefs[2] = (unsigned char*)extdata[17];
+    header->loopContext[0] = (unsigned short*)extdata[13];
+    header->loopContext[1] = (unsigned short*)extdata[14];
     if (header->channels == 3)
-        header->fieldac[2] = extdata[11];
+        header->loopContext[2] = (unsigned short*)extdata[11];
     for (i = 0; i < header->channels; i++) {
         if ((unsigned char)sndgs[72] == 2 && header->channels == 2)
             chan[i] = 0;
-        header->channel94[i] = *(unsigned short*)(sndgs + 512 + header->channels * 8 + i * 2) + chan[i];
+        header->links[i] = *(unsigned short*)(sndgs + 512 + header->channels * 8 + i * 2) + chan[i];
     }
     *stream = info.p;
     return result;

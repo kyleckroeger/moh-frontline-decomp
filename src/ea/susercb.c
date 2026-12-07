@@ -1,10 +1,12 @@
 // User-data clients of the sound system: a callback list in sndgs; and
 // SNDI_validrendermode, which advances an index over the system's render
 // modes to the next one compatible with a patch's wanted mode flags (the
-// 0x71c and 0xe0 groups, and flag 0x80 only for headers whose byte at +3 is
-// 1). sndgs's layout is not known; the members used here are an inferred
+// 0x71c and 0xe0 groups, and flag 0x80 only for one-channel headers). The
+// patch header is game/SNDBank.h's. sndgs's layout is not known; the members used here are an inferred
 // view. The first group's else branch re-assigns the value already held: the
 // original keeps that (empty) block, giving its 'bne; b' branch pair.
+#include "game/SNDBank.h"
+
 struct SNDGSVIEW {
     char field0[77];
     unsigned char rendermodes;
@@ -45,15 +47,8 @@ void SNDSYS_removeuserdataclient(void* client) {
 }
 }
 
-// Inferred: the patch header's render-mode flags (+24) and a byte at +3 that
-// must be 1 for modes with flag 0x80.
-struct SNDIPATCHHEADER {
-    unsigned char unknown00[3];
-    signed char unknown03;
-    unsigned char unknown04[20];
-    unsigned short rendermode;
-};
-
+// The patch header (game/SNDBank.h): its render-mode flags, and its channel
+// count, which must be 1 for modes with flag 0x80.
 int SNDI_validrendermode(int* index, SNDIPATCHHEADER* header) {
     int valid = 0;
 
@@ -83,7 +78,7 @@ int SNDI_validrendermode(int* index, SNDIPATCHHEADER* header) {
                 continue;
             }
         }
-        if (header->unknown03 != 1 && (valid & 0x80)) {
+        if (header->channels != 1 && (valid & 0x80)) {
             valid = 0;
             continue;
         }

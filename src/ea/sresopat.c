@@ -1,14 +1,10 @@
 // SNDBANKI_asyncresolvepatch: walk a patch's timbres and, for each one whose
 // flags at offset 24 of the parsed header match the mask, resolve its sample
 // asynchronously and run the user-data callback. The struct names come from
-// the mangled symbols; the header's layout is not known, so the flag field is
-// read through an inferred offset.
-struct TAGGEDPATCH;
+// the mangled symbols; the header is game/SNDBank.h's.
+#include "game/SNDBank.h"
 
-// The size of SNDIPATCHHEADER is not known; it only sets the stack frame.
-struct SNDIPATCHHEADER {
-    char data[196];
-};
+struct TAGGEDPATCH;
 
 int SNDI_parsetimbre(void**, SNDIPATCHHEADER*);
 void SNDPLATFORM_asyncresolvetimbre(SNDIPATCHHEADER*, char*, int*);
@@ -22,7 +18,7 @@ int SNDBANKI_asyncresolvepatch(int mask, TAGGEDPATCH* patch, char* buffer, int* 
     p = (char*)p + 4;
     do {
         more = SNDI_parsetimbre(&p, &header);
-        if (*(unsigned short*)(header.data + 24) & mask) {
+        if (header.rendermode & mask) {
             SNDPLATFORM_asyncresolvetimbre(&header, buffer, status);
             SNDBANKI_userdatacallback(&header, 0);
         }

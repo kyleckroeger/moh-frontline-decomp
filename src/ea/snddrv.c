@@ -11,6 +11,7 @@
    driver reads a voice's user context (the driver voice), its state and its current address. */
 #define GAME_SDK_NO_LIBC
 #include "game/GameAddr.h"
+#include "game/SNDBank.h"
 #include <dolphin/os.h>
 #include <dolphin/ar.h>
 #include <dolphin/arq.h>
@@ -23,7 +24,6 @@ extern char sndgs[];
 }
 
 struct CHANPUB;
-struct SNDIPATCHHEADER;
 struct SNDSAMPLEFORMAT;
 struct SNDFILTERDEF;
 
@@ -1084,25 +1084,6 @@ void SNDI_memcpy(void*, const void*, int);
 extern "C" {
 }
 
-/* inferred: the patch header's sample fields */
-struct SNDIPATCHHEADER {
-    unsigned char unknown00[3];
-    signed char channels;
-    unsigned char unknown04[15];
-    unsigned char mixmode;
-    unsigned char unknown14[66];
-    unsigned short rate;
-    unsigned int length;
-    unsigned int loopStart;
-    int loopEnd;
-    unsigned char** data;
-    int offset;
-    int offsets[4];
-    int extra[8];
-    unsigned char* coefs[4];
-    unsigned short* loopContext[4];
-};
-
 void SNDPKTPLAYI_freeframes(int, int, int);
 void SNDPKTPLAYI_flushcallbackdata();
 
@@ -1192,8 +1173,8 @@ void SNDPLATFORM_getvoicerange(int mode, int* low, int* high) {
 
 int SNDPLATFORM_asyncresolvetimbre(SNDIPATCHHEADER* header, char* buffer, int* offset) {
     if (*offset == 0)
-        *offset = header->offset;
-    *header->data = (unsigned char*)(buffer + (header->offset - *offset));
+        *offset = header->offsets[0];
+    *header->data = (unsigned char*)(buffer + (header->offsets[0] - *offset));
     return 0;
 }
 void SNDPLATFORM_setfxlevel(int, int);
@@ -1245,14 +1226,14 @@ int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* header, void* data, int index, int t
             adpcm.yn1 = 0;
             adpcm.yn2 = 0;
             step = ((header->length + 13) / 14 * 14 << 3) / 7;
-            offset = (unsigned int)*header->data << 1;
+            offset = (unsigned int)GAME_ADDR32(*header->data) << 1;
             start = start * 8 / 7;
             end = end * 8 / 7;
         } else if (voice->format == 7) {
             addr.format = 10;
             adpcm.gain = 0x800;
             step = header->length;
-            offset = (unsigned int)*header->data >> 1;
+            offset = (unsigned int)GAME_ADDR32(*header->data) >> 1;
         }
         drv->offset = offset;
         if (!SNDDRV_allocateaxvoice(index))
@@ -1301,7 +1282,7 @@ int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* header, void* data, int index, int t
         }
     } else {
         for (i = 0; i < voice->channelCount; i++)
-            MIX_playinit(voice->channels[i] - SNDGS.firstVoice, header->mixmode, 1, (char*)data + (&header->offset)[i], -1,
+            MIX_playinit(voice->channels[i] - SNDGS.firstVoice, header->mixmode, 1, (char*)data + header->offsets[i], -1,
                          header->extra[i], voice->channelCount, voice->length, header->loopStart, header->loopEnd, 0, 0, i);
         SNDPLATFORM_setpitch(voice->channels[0]);
         SNDPLATFORM_set3dpos(voice->channels[0]);

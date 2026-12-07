@@ -18,52 +18,10 @@
    registers; in SNDBANKI_playpatch one function-level 'i' serves the key
    search, the voice tagging and the stop loops (the tagging loop's 'i = 0'
    re-assigns it, so the compiler shares that zero with the stored 0, as in
-   the original). */
-struct TAGGEDPATCH;
+   the original). The patch header is game/SNDBank.h's. */
+#include "game/SNDBank.h"
 
-struct SNDIPATCHHEADER {
-    short detuneRange;
-    unsigned char unknown0002[1];
-    signed char voiceCount;
-    short pitch;
-    short pitchRandom;
-    signed char lowVolume;
-    signed char highVolume;
-    signed char lowKey;
-    signed char highKey;
-    signed char priority;
-    signed char rootKey;
-    unsigned char field0e;
-    unsigned char field0f;
-    signed char fineTune;
-    signed char pan;
-    signed char panRandom;
-    unsigned char field13;
-    signed char volume;
-    signed char volumeRandom;
-    unsigned char field16;
-    unsigned char unknown0017[3];
-    signed char field1a;
-    unsigned char field1b;
-    signed char field1c;
-    unsigned char field1d;
-    unsigned char field1e;
-    unsigned char unknown001f[1];
-    int field20;
-    int field24;
-    int* envelope;
-    int field2c;
-    int field30;
-    unsigned char unknown0034[32];
-    short field54;
-    unsigned short field56;
-    int field58;
-    unsigned char unknown005c[4];
-    int field60;
-    unsigned char unknown0064[48];
-    unsigned short links[8];
-    unsigned char unknown00a4[32];
-};
+struct TAGGEDPATCH;
 
 struct SNDVOICEVIEW {
     unsigned char unknown0000[4];
@@ -183,7 +141,7 @@ int SNDBANKI_playtimbre(int handle, int bank, void* data, SNDPLAYOPTS* options, 
         if (!mode)
             break;
         SNDPLATFORM_getvoicerange(mode, &low, &high);
-        voice = SNDVOICEI_alloc(header->voiceCount, header->priority, &result, low, high);
+        voice = SNDVOICEI_alloc(header->channels, header->priority, &result, low, high);
         if (voice >= 0) {
             v = &sndgs.voices[voice];
             pan = header->pan;
@@ -216,7 +174,7 @@ int SNDBANKI_playtimbre(int handle, int bank, void* data, SNDPLAYOPTS* options, 
             v->fineTune = header->fineTune * 100;
             v->field58 = field01;
             v->envelope = header->envelope;
-            v->envelopeLevel = header->field1a << 16;
+            v->envelopeLevel = header->envelopeLevel << 16;
             v->field51 = 0;
             v->field50 = header->field0f;
             v->field52 = header->field0e;
@@ -245,13 +203,13 @@ int SNDBANKI_playtimbre(int handle, int bank, void* data, SNDPLAYOPTS* options, 
             v->field0c = bank;
             v->field18 = v->azimuth + options->field08;
             v->field1a = options->field0a;
-            v->field14 = header->field60;
-            v->field10 = header->field58;
-            v->field1c = header->field56;
-            v->field1e = header->field13;
-            v->field1f = header->voiceCount;
+            v->field14 = header->loopEnd;
+            v->field10 = header->length;
+            v->field1c = header->rate;
+            v->field1e = header->mixmode;
+            v->field1f = header->channels;
             v->mode = mode;
-            for (i = 0; i < header->voiceCount; i++)
+            for (i = 0; i < header->channels; i++)
                 v->links2[i] = header->links[i];
             v->field53 = options->field04;
             v->field54 = header->field16;
@@ -260,7 +218,7 @@ int SNDBANKI_playtimbre(int handle, int bank, void* data, SNDPLAYOPTS* options, 
             iSNDcalcvol(voice);
             if (SNDPLATFORM_playtimbre(header, data, voice, options->field0e, options->field12, options->field14,
                                        options->field16) < 0) {
-                for (i = 0; i < header->voiceCount; i++)
+                for (i = 0; i < header->channels; i++)
                     SNDVOICEI_free(sndgs.voices[voice].links[i]);
                 result = -9;
             } else

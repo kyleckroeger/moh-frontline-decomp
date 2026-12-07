@@ -21,7 +21,7 @@ Ranked by units.
 | static mesh | staticmesh_init.cpp, staticmesh.cpp | StaticMesh, mesh nodes | 28 / 5 | **game/StaticMeshFile.h (done; material image CMSHMatBinRecord in CMSHMatBin.h, ruling 8)** | 17 offsetPtr fields (staticmesh_init) | BE, raw |
 | UIStudio screens | IStudioFuncs.cpp, UIStudio.c | screen data, controls, maps, events, objects | 20 / 3 | **game/UISScrData.h (done, dB3)**; GAME_PTR32 in place | 17 in UIStudio.c (PatchScrData) | BE, raw |
 | AEMS sound banks | sound.cpp, saems*.c, snddrv.c | system, bank (MODULEBANK), module and component records | 19 / 5 | **game/AEMSModuleBank.h (MODULEBANK dB3; stream table, player definitions dB4)**; GAME_PTR32 in place (done) | 21 relocations in saems.c | BE, raw (EA) |
-| EA sound banks (patches, samples) | sbadd.c SNDbankadd, sbasync.c | BANKVER5 header, self-relative patch table; SNDBANKSLOT (run time) | 11 / 10 | **game/SNDBank.h (dB5)** | none (patch offsets self-relative, added on use) | BE, raw (EA) |
+| EA sound banks (patches, samples) | sbadd.c SNDbankadd, sbasync.c | BANKVER5 header, self-relative patch table; SNDBANKSLOT (run time); SNDIPATCHHEADER (parsed timbre) | 17 / 16 | **game/SNDBank.h (dB5)** | none (patch offsets self-relative, added on use) | BE, raw (EA) |
 | weapon parameters | weaponfactory.cpp | weapon property records | 18 / 14 | **game/WeaponProperties.h (done)** | +0x28 mesh, +0x40 sprite (run-time pointers the game writes) | LE, swapped (27 ChangeEndian) |
 | shape files (decal, skybox, particles) | texture_load.cpp, decal, skybox | ShapeFile | 17 / 4 | **game/ShapeFile.h (done; texture image CTextureRecord, ruling 8)** | first shape at +0x14, added on use | BE, raw |
 | collision database (CDB) | compartment_sharedsize.cpp, cdbobject_init.cpp, cdbobject_offsetptr.cpp | CDB, groups, leaves, branches, tris | 11 / 11 | **game/CDBFile.h (done)** | 12+7 offsetPtr | BE, raw |
@@ -518,6 +518,36 @@ passed to SNDPLATFORM_memfree as `(unsigned long)`), signed `loading`) is run-ti
 keeps native pointers. ssysinit sizes the slot table as `count * sizeof(SNDBANKSLOT)` (was `* 12`,
 a heap overflow on the PC). sbasync_done's read-buffer alignment goes through `unsigned long`.
 All 11 VERIFIED; PC errors 0 everywhere except sbasync_done 4 -> 0.
+
+### EA sound banks: the parsed patch header (SNDIPATCHHEADER), 2026-12-06 [port dB5]
+
+SNDI_parsetimbre (stpparse.c) fills a SNDIPATCHHEADER (name from the mangled symbols) from a
+timbre's tag stream inside a loaded bank's patch; callers keep it on the stack. Eight units had
+their own view (stpparse's full set of offset names, stagpat's play fields, snddrv's sample
+fields, susercb/spkt_tail's render-mode check, sbadd's user data, sbremove/sresopat's opaque
+blocks of 200/196 bytes); now one struct in `include/game/SNDBank.h`, 0xc0 bytes (stpparse
+writes `start` at +0xbc), with the tag that fills each field. Reconciled (decision (l): the
+parser only copies tags, so the readers name the fields):
+- +3 `channels` (stagpat `voiceCount`, susercb `unknown03`; spkt_tail had it unsigned): signed char.
+- +0x18 `rendermode` (susercb; sresopat read it as `*(unsigned short*)(data + 24)`).
+- +0x1a `envelopeLevel` (stagpat shifts it as the envelope's start level).
+- +0x64 `data`: snddrv's `unsigned char**`, the tag-138 data, i.e. the 32-bit sample-address slot
+  inside the loaded patch that SNDPLATFORM_asyncresolvetimbre fills: `GAME_PTR32(unsigned char)*`,
+  read back as `(unsigned int)GAME_ADDR32(*header->data)`.
+- +0x68 `offsets[4]`: snddrv had `offset` and `offsets[4]` from +0x6c, read as `(&offset)[i]`; the
+  parser fills +0x68..+0x74 from tags 136, 137, 148, 149, so it is one array of four (+0x78 is tag
+  26's value).
+- +0x7c `extra[4]` and +0x8c `extraLength[4]` (snddrv's `extra[8]` ran over both and `links`).
+- +0x94 `links[4]`: stagpat had `links[8]`; it reads `channels` (at most 4) of them.
+- +0x9c `coefs[4]`, +0xac `loopContext[4]` (snddrv's types; the parser casts its int tag data).
+- +0x34 `userdata[4]` is `unsigned char*` (sbadd's callback info `data` too), so the parser no
+  longer stores a pointer in an int.
+No per-kind difference (decision (g)) turned up: every disagreement was a partial or wrong view.
+The size change (stagpat 0xc4, spkt_tail 0xbc, sbremove 200, sresopat 196 -> 0xc0) keeps every
+frame. All 8 VERIFIED. PC errors: stpparse 8 -> 7, snddrv 9 -> 7, the others 0/1 unchanged. Left
+in stpparse: the parser's tag tables are `int` arrays holding tag data pointers, and the
+data-plus-value fields (+0x20, +0x24, +0x2c, +0x30, and `extra`) are ints the voice record copies
+(stagpat's SNDVOICEVIEW, run time): typing them as pointers needs the voice record first (item 1).
 
 ### Shape files (ShapeFile header), 2026-12-06 [port dA2]
 

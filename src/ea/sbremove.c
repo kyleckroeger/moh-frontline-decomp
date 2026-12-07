@@ -6,12 +6,6 @@
 
 extern "C" char sndgs[];
 
-// The size of SNDIPATCHHEADER is not known; it only sets the stack frame,
-// and sizes from 192 to 204 bytes give the original 240-byte frame.
-struct SNDIPATCHHEADER {
-    char data[200];
-};
-
 extern "C" {
 void SNDSYS_entercritical(void);
 void SNDSYS_leavecritical(void);

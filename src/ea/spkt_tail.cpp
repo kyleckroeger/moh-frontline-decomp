@@ -13,7 +13,8 @@
 // functions compile the same with 1.3.2. Player records and sndpps
 // are inferred views; the sequence number, queued counts, packet count and
 // released-packet index are volatile (the original rereads them, or loads
-// them in source order).
+// them in source order). The patch header is game/SNDBank.h's.
+#include "game/SNDBank.h"
 /* inferred: a packet as queued in a player */
 struct SNDPKTPLAYPACKET {
     int sequence;
@@ -116,15 +117,6 @@ struct SNDPLAYOPTS {
     unsigned short unknown16;
 };
 
-/* inferred: the header SNDI_validrendermode checks */
-struct SNDIPATCHHEADER {
-    unsigned char unknown00[3];
-    unsigned char channels;
-    unsigned char unknown04[20];
-    unsigned short unknown18;
-    unsigned char unknown1a[162];
-};
-
 /* inferred: a voice record */
 struct SNDVOICEVIEW {
     unsigned char unknown00[4];
@@ -217,7 +209,7 @@ extern "C" int SNDPKTPLAY_start(int index, SNDSAMPLEFORMAT* format, SNDSAMPLEATT
     mode = 0;
     player = sndpps.players[index];
     header.channels = format->channels;
-    header.unknown18 = attr->unknown08;
+    header.rendermode = attr->unknown08;
     player->rate = format->rate;
     player->channels = format->channels;
     player->type = format->type;
