@@ -3886,3 +3886,14 @@ Not moved: thrownbullet (CVector3: 8 lines in one function after the relabel), c
 changes), fiber (CLine3: the copy redefines CVector3Data under one_unit).
 - sphere's CMatrix, CLine3 and CPlane views also go (chained try_header copies, relabelled under (p)): sphere is now
   wholly on the shared vector headers.
+
+### Where hB14 stopped (2026-12-07)
+Done: the five CParticleSystem placeholder units (all but the texture-bin dtor), CScreen's UserInterface_init and
+scene_draw, CFont's TibText and font_centeredf, CPublisher's IObserver::SetSubject / ISubject::NotifyObservers on
+ISceneNode.h (publisher, publisher_setsubject, publisher_secb), and a post-hC6 sweep (try_header over 37 classes): about
+50 units moved in 7 landings (7003911a 5b54b840 db6376c2 4a61d412 5e828733 3043a1b7 7fcdb2c7). Left outside the
+CVector3/CLine3 own-view units (the hC6 line) and the merges ((bg)/(bl)/(bc)): particlesystem_texturebin_dtor (RTTI
+table placement), sprite's CScreen/CColor (CColor aggregate), cdbgeom_volbox_line (needs a CCDBVolBox header,
+CCDBVolBox : CVolBox), projectilebullet/static_obj_setlight/bsbifunc_mmg/Soldier_object_bounds (weak-copy placement),
+bsbifunc_aim/_movewalk (CAIFilterObject members), AnimObjFactory (CAnimMorph SetSkeleton/BindMesh), bsbifunc_soundinfo
+(a SoundInfo record over CSoldierObject +0x3140..+0x315c). Recipes and details: scratch/port1/hB14/notes.md.
