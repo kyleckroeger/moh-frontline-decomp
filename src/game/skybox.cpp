@@ -54,16 +54,7 @@ public:
 
 
 /* Inferred: the packet's write cursor at +8. */
-class CDmaPacket {
-public:
-    void Add(unsigned int word) {
-        *m_cur = word;
-        m_cur++;
-    }
-
-    unsigned char unknown00[8];
-    unsigned int* m_cur;
-};
+#include "game/CDmaPacket.h"
 
 class CTexture {
 public:
@@ -176,11 +167,7 @@ struct SSkyFace {
     int m_face;
 };
 
-class CDmaTag {
-public:
-    CDmaTag* m_next;
-    SSkyFace* m_data;
-};
+#include "game/CDmaTag.h"
 
 static CMatrix g_ProjectionMatrix;
 
@@ -225,8 +212,8 @@ public:
                 GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_RASA, GX_CA_ZERO);
                 GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
                 for (; t; t = t->m_next) {
-                    CSkyBox* sky = t->m_data->m_sky;
-                    int face = t->m_data->m_face;
+                    CSkyBox* sky = ((SSkyFace*)t->m_data)->m_sky;
+                    int face = ((SSkyFace*)t->m_data)->m_face;
                     float matrix[3][4];
                     sky->m_matrix.GetGAMECUBEMatrix34(matrix);
                     GXLoadPosMtxImm(matrix, 3);

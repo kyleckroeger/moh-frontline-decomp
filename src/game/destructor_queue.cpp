@@ -22,51 +22,33 @@ public:
     virtual void Destroy() {}
 };
 
-struct DestructorQueueEntryView {
-    IDestructible* object;
-    int delay;
-};
+#include "game/CDestructorQueue.h"
 
-class CDestructorQueue {
-public:
-    CDestructorQueue(int capacity) {
-        m_entries = (DestructorQueueEntryView*)DWI_allocalign(0, capacity * sizeof(DestructorQueueEntryView), 16, 1024);
-        m_capacity = capacity;
-        m_count = 0;
-    }
-    ~CDestructorQueue() {
-        MEM_free(m_entries);
-        m_entries = 0;
-        m_capacity = 0;
-        m_count = 0;
-    }
+inline CDestructorQueue::CDestructorQueue(int capacity) {
+    m_entries = (Entry*)DWI_allocalign(0, capacity * sizeof(Entry), 16, 1024);
+    m_capacity = capacity;
+    m_count = 0;
+}
 
-    DestructorQueueEntryView* begin() { return m_entries; }
-    DestructorQueueEntryView* end() { return m_entries + m_count; }
-    void push_back(IDestructible* object, int delay) {
-        DestructorQueueEntryView* entry = &sm_pSingleton->m_entries[m_count++];
-        entry->object = object;
-        entry->delay = delay;
-    }
+inline CDestructorQueue::~CDestructorQueue() {
+    MEM_free(m_entries);
+    m_entries = 0;
+    m_capacity = 0;
+    m_count = 0;
+}
 
-    static void Execute();
-    static void Shutdown();
-    static void Reset();
-    static void Init(int);
-
-    DestructorQueueEntryView* m_entries;
-    int m_capacity;
-    int m_count;
-
-    static CDestructorQueue* sm_pSingleton;
-};
+inline void CDestructorQueue::push_back(IDestructible* object, int delay) {
+    Entry* entry = &sm_pSingleton->m_entries[m_count++];
+    entry->object = object;
+    entry->delay = delay;
+}
 
 CDestructorQueue* CDestructorQueue::sm_pSingleton;
 
 void CDestructorQueue::Execute() {
-    DestructorQueueEntryView* dst = sm_pSingleton->m_entries;
-    DestructorQueueEntryView* src = sm_pSingleton->m_entries;
-    DestructorQueueEntryView* end = sm_pSingleton->m_entries + sm_pSingleton->m_count;
+    CDestructorQueue::Entry* dst = sm_pSingleton->m_entries;
+    CDestructorQueue::Entry* src = sm_pSingleton->m_entries;
+    CDestructorQueue::Entry* end = sm_pSingleton->m_entries + sm_pSingleton->m_count;
 
     for (; src != end; src++) {
         if (src->delay-- <= 0) {
@@ -93,7 +75,7 @@ void CDestructorQueue::Init(int capacity) {
 
 void IDestructible::MarkForDestruction(int delay) {
     CDestructorQueue* queue = CDestructorQueue::sm_pSingleton;
-    for (DestructorQueueEntryView* it = queue->begin(); it != queue->end(); it++) {
+    for (CDestructorQueue::Entry* it = queue->begin(); it != queue->end(); it++) {
         if (it->object == this) {
             DebugMsg("Object already added to destructor queue. Ignoring duplicate request\n");
             return;

@@ -53,12 +53,8 @@ class CProjectileBullet;
 
 
 /* inferred: the bullet event block (24 bytes) passed with script event 43 */
-struct BulletHitEvent {
-    BSObject* m_shooter;
-    int m_damage;
-    int m_side;
-    int m_type;
-};
+#include "game/BulletHitEvent.h"
+
 
 /* inferred: the volume's extents slot (+72) */
 class IVolumeView {

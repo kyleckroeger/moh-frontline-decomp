@@ -26,10 +26,8 @@
 #include "game/CVolBox.h"
 
 
-class CAnimatedVolume {
-public:
-    CAnimatedVolume();
-};
+#include "game/CAnimatedVolume.h"
+
 
 #include "game/ISceneNode.h"
 

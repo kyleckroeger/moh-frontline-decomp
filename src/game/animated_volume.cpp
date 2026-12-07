@@ -110,53 +110,28 @@ public:
     CMatrix m_bones[1];
 };
 
-class CAnimatedVolume : public CVolSphere {
-public:
-    CAnimatedVolume();
-    virtual ~CAnimatedVolume();
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolBox&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolSphere&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolCapsule&, CCollision&, bool) const;
-    virtual int TestCollision(const CCDBObject&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolFiber&, CCollision&, bool) const;
-    virtual int TestCollision(const CAnimatedVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CWorldVolume&, CCollision&, bool) const;
-    virtual int TestCollision(CVector3, CCollision&, bool) const;
-    virtual int TestCollision(const CLine3&, CCollision&, bool) const;
-    virtual int TestCollision(const CPlane&, CCollision&, bool) const;
-    virtual int TestCollision(const CTriangle&, CCollision&, bool) const;
-    virtual int TestCollision(const CCSGVolume&, CCollision&, bool) const;
-    void Set(CObjLocationCollisionData*, CObjLocationCollisionMap*);
-    void UpdateBox(int i, CMatrix* bones, const CMatrix& tm) {
-        CMatrix bone(bones[m_data->boxes[i].bone]);
-        bone.TibToMOHFL();
-        CVolBox box;
-        box.TransformedCopy((const IVolume&)m_data->boxes[i].box, bone);
-        m_boxes[i].TransformedCopy(box, tm);
-    }
-    void UpdateBoxes() {
-        if (!m_valid) {
-            CMatrix tm;
-            m_object->GetTM(tm);
-            CMatrix* bones = m_object->m_bones;
-            if (m_data) {
-                for (int i = 0; i < m_data->count; i++)
-                    UpdateBox(i, bones, tm);
-            }
-            m_valid = true;
-        }
-    }
+#include "game/CAnimatedVolume.h"
 
-    bool m_valid;
-    CObjLocationCollisionData* m_data;
-    CObjLocationCollisionMap* m_map;
-    CVolBox m_boxes[24];
-    CAnimObjectView* m_object;
-    unsigned char unknown7b4[12];
-};
+inline void CAnimatedVolume::UpdateBox(int i, CMatrix* bones, const CMatrix& tm) {
+    CMatrix bone(bones[m_data->boxes[i].bone]);
+    bone.TibToMOHFL();
+    CVolBox box;
+    box.TransformedCopy((const IVolume&)m_data->boxes[i].box, bone);
+    m_boxes[i].TransformedCopy(box, tm);
+}
+
+inline void CAnimatedVolume::UpdateBoxes() {
+    if (!m_valid) {
+        CMatrix tm;
+        ((CAnimObjectView*)m_object)->GetTM(tm);
+        CMatrix* bones = ((CAnimObjectView*)m_object)->m_bones;
+        if (m_data) {
+            for (int i = 0; i < m_data->count; i++)
+                UpdateBox(i, bones, tm);
+        }
+        m_valid = true;
+    }
+}
 
 CAnimatedVolume::CAnimatedVolume() {
     m_data = 0;

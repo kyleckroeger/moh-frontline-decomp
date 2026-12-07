@@ -27,11 +27,7 @@
 // new. The empty operator delete and the 0.0 constants are inferred.
 enum aifilter_target_mode {};
 
-struct aistatus_match {
-    int field0;
-    int field4;
-    int field8;
-};
+#include "game/CAIStatus.h"
 
 class CAIFilterRealPosition {
 public:
@@ -199,66 +195,66 @@ void CAISoldierObject::Init() {
 void CAISoldierObject::ResetTargetMatchList(aifilter_target_mode) {
     switch (m_targetMode) {
     case 2:
-        m_matches[0].field0 = 0;
-        m_matches[0].field4 = 9;
-        m_matches[0].field8 = 3;
-        m_matches[1].field0 = 3;
-        m_matches[1].field4 = 5;
-        m_matches[1].field8 = 3;
-        m_matches[2].field0 = 1;
-        m_matches[2].field4 = 5;
-        m_matches[2].field8 = 3;
-        m_matches[3].field0 = 2;
-        m_matches[3].field4 = 5;
-        m_matches[3].field8 = 3;
+        m_matches[0].var = (aistatus_var)0;
+        m_matches[0].value = 9;
+        m_matches[0].comparison = 3;
+        m_matches[1].var = (aistatus_var)3;
+        m_matches[1].value = 5;
+        m_matches[1].comparison = 3;
+        m_matches[2].var = (aistatus_var)1;
+        m_matches[2].value = 5;
+        m_matches[2].comparison = 3;
+        m_matches[3].var = (aistatus_var)2;
+        m_matches[3].value = 5;
+        m_matches[3].comparison = 3;
         m_matchCount = 4;
         break;
     case 3:
-        m_matches[0].field0 = 0;
-        m_matches[0].field4 = 9;
-        m_matches[0].field8 = 3;
-        m_matches[1].field0 = 3;
-        m_matches[1].field4 = 5;
-        m_matches[1].field8 = 3;
-        m_matches[2].field0 = 1;
-        m_matches[2].field4 = 5;
-        m_matches[2].field8 = 3;
-        m_matches[3].field0 = 2;
-        m_matches[3].field4 = 5;
-        m_matches[3].field8 = 3;
+        m_matches[0].var = (aistatus_var)0;
+        m_matches[0].value = 9;
+        m_matches[0].comparison = 3;
+        m_matches[1].var = (aistatus_var)3;
+        m_matches[1].value = 5;
+        m_matches[1].comparison = 3;
+        m_matches[2].var = (aistatus_var)1;
+        m_matches[2].value = 5;
+        m_matches[2].comparison = 3;
+        m_matches[3].var = (aistatus_var)2;
+        m_matches[3].value = 5;
+        m_matches[3].comparison = 3;
         m_matchCount = 4;
         break;
     case 4:
-        m_matches[0].field0 = 0;
-        m_matches[0].field4 = 4;
-        m_matches[0].field8 = 2;
-        m_matches[1].field0 = 1;
-        m_matches[1].field4 = 5;
-        m_matches[1].field8 = 2;
+        m_matches[0].var = (aistatus_var)0;
+        m_matches[0].value = 4;
+        m_matches[0].comparison = 2;
+        m_matches[1].var = (aistatus_var)1;
+        m_matches[1].value = 5;
+        m_matches[1].comparison = 2;
         m_matchCount = 2;
         break;
     case 5:
-        m_matches[0].field0 = 4;
-        m_matches[0].field4 = 5;
-        m_matches[0].field8 = 3;
-        m_matches[1].field0 = 4;
-        m_matches[1].field4 = 11;
-        m_matches[1].field8 = 2;
-        m_matches[2].field0 = 3;
-        m_matches[2].field4 = 4;
-        m_matches[2].field8 = 3;
-        m_matches[3].field0 = 1;
-        m_matches[3].field4 = 4;
-        m_matches[3].field8 = 3;
+        m_matches[0].var = (aistatus_var)4;
+        m_matches[0].value = 5;
+        m_matches[0].comparison = 3;
+        m_matches[1].var = (aistatus_var)4;
+        m_matches[1].value = 11;
+        m_matches[1].comparison = 2;
+        m_matches[2].var = (aistatus_var)3;
+        m_matches[2].value = 4;
+        m_matches[2].comparison = 3;
+        m_matches[3].var = (aistatus_var)1;
+        m_matches[3].value = 4;
+        m_matches[3].comparison = 3;
         m_matchCount = 4;
         break;
     case 6:
-        m_matches[0].field0 = 0;
-        m_matches[0].field4 = 4;
-        m_matches[0].field8 = 2;
-        m_matches[1].field0 = 1;
-        m_matches[1].field4 = 5;
-        m_matches[1].field8 = 2;
+        m_matches[0].var = (aistatus_var)0;
+        m_matches[0].value = 4;
+        m_matches[0].comparison = 2;
+        m_matches[1].var = (aistatus_var)1;
+        m_matches[1].value = 5;
+        m_matches[1].comparison = 2;
         m_matchCount = 2;
         break;
     }

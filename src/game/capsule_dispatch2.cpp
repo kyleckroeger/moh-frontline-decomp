@@ -115,9 +115,8 @@ public:
     CLine3 m_axis;
 };
 
-class CAnimatedVolume : public CVolSphere {
-public:
-};
+#include "game/CAnimatedVolume.h"
+
 
 /* inferred: the sphere centre returned through an inline, whose returned
    copy is the dead copy at the bottom of the original frame */

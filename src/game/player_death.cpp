@@ -33,10 +33,8 @@ public:
     CFadeOut() : CFaderControl(CColor(0, 0, 0, 0), CColor(0, 0, 0, 128), 180.0f) {}
 };
 
-class CFader {
-public:
-    static void SetControl(CFaderControl*);
-};
+#include "game/CFader.h"
+
 
 enum PauseState {};
 

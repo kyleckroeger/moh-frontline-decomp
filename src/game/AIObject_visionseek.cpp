@@ -83,10 +83,6 @@ bool MathFunCloseToZero(float, float);
 #include "game/CAIFilterRealPosition.h"
 #include "game/CAIFilterRealVector3.h"
 
-struct aistatus_match {
-    int value[3];
-};
-
 
 
 #include "game/CAIFilterGlobal.h"
@@ -124,10 +120,8 @@ public:
 #include "game/ISceneNode.h"
 
 
-struct _ProximityData {
-    unsigned char unknown00[12];
-    _PropBSPLeaf* leaf;
-};
+#include "game/_ProximityData.h"
+
 
 #include "game/BSGO_Basic.h"
 

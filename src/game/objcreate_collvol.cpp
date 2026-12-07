@@ -131,12 +131,8 @@ extern bool g_bInMultiplayerMode;
 
 #include "game/CSoldierObject.h"
 
-enum EObjectClass {};
-class CAnimObjectFactory {
-public:
-    CSoldierObject* AllocateObject(unsigned long, EObjectClass);
-    unsigned char unknown[0x1c];
-};
+#include "game/CAnimObjectFactory.h"
+
 extern CAnimObjectFactory g_AnimObjFactory;
 
 extern BSGO_Basic* g_pGermanList;

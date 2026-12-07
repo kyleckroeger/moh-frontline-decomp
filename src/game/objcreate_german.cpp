@@ -133,12 +133,8 @@ extern bool g_bInMultiplayerMode;
 #include "game/CSoldierObject.h"
 #include "game/CWeapon.h"
 
-enum EObjectClass {};
-class CAnimObjectFactory {
-public:
-    CSoldierObject* AllocateObject(unsigned long, EObjectClass);
-    unsigned char unknown[0x1c];
-};
+#include "game/CAnimObjectFactory.h"
+
 extern CAnimObjectFactory g_AnimObjFactory;
 
 extern BSGO_Basic* g_pGermanList;
@@ -188,7 +184,7 @@ BSGO_Soldier* CreateGerman(TriggerObject_struct* trigger, int param, bool queueI
     object->m_prev = 0;
     g_pGermanList = object;
 
-    CSoldierObject* soldier = g_AnimObjFactory.AllocateObject(trigger->core->crc, (EObjectClass)1);
+    CSoldierObject* soldier = (CSoldierObject*)(g_AnimObjFactory.AllocateObject(trigger->core->crc, (EObjectClass)1));
     int team;
     switch (record->core.state.team) {
     case 1:

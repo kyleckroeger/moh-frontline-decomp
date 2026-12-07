@@ -77,6 +77,7 @@ PROVIDES = {
                           "CVector3Base", "CVector3XYZW", "CVector3Data", "CVector3Pair"],
                 "enums": ["EScreenWidth", "EFrameFormat", "EDepthFormat"]},
     "SoundSchedule": {"enums": ["EBSEventEnum"]},
+    "CAnimObjectFactory": {"enums": ["EObjectClass"]},
     "CAIFilterGlobal": {"enums": ["COVERPOINT_WALK_MODE", "COVERPOINT_TYPE", "ECoverPointSelectionType", "DWI_OBJECT_CRC_ENUM"]},
 }
 

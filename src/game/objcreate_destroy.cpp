@@ -86,12 +86,8 @@ class CAnimObject;
 #include "game/CSoldierObject.h"
 
 
-class CAnimObjectFactory {
-public:
-    void ReleaseObject(CAnimObject*);
+#include "game/CAnimObjectFactory.h"
 
-    unsigned char unknown00[28];
-};
 
 extern CAnimObjectFactory g_AnimObjFactory;
 

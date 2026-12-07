@@ -9,12 +9,7 @@ enum ESoundMode {};
 /* Inferred: the stream play settings (filled by SNDplaysetdef; the volume
    byte and a short at +8 are set for the music track) and the sound system
    options (output mode byte at +72, flags at +82). */
-struct SoundPlayOptsView {
-    signed char volume;
-    unsigned char unknown01[7];
-    short m_unknown08;
-    unsigned char unknown0a[14];
-};
+#include "game/CSoundStream.h"
 
 struct SoundSysOptsView {
     unsigned char unknown00[32];
@@ -50,7 +45,7 @@ int PATH_jump(unsigned int, int, int);
 void* PATH_destroy(int);
 int PATH_addmapfile(void*);
 int PATH_overheadtrack(int, int);
-int PATH_createtrack(unsigned int, int, char*, int, SoundPlayOptsView*, int, int, void*, int);
+int PATH_createtrack(unsigned int, int, char*, int, CSoundStream::PlayOpts*, int, int, void*, int);
 extern int (*SNDAEMS_beginevent)(int*);
 extern int (*SNDAEMS_endevent)(int, int*);
 extern int (*SNDAEMS_setglobal)(int, int);
@@ -80,9 +75,9 @@ int SNDSTRM_status(int, SSndStreamStatus*);
 int SNDSTRM_vol(int, int);
 int SNDSTRM_purge(int);
 int SNDSTRM_queuefile(int, int, const char*, int);
-void SNDplaysetdef(SoundPlayOptsView*);
+void SNDplaysetdef(CSoundStream::PlayOpts*);
 int SNDSTRM_overhead(int, int);
-int SNDSTRM_create(SoundPlayOptsView*, int, int, void*, int);
+int SNDSTRM_create(CSoundStream::PlayOpts*, int, int, void*, int);
 void SNDSTRM_destroy(int);
 int SNDmastervol(int);
 void MEM_free(void*);
@@ -208,30 +203,8 @@ struct SNDUSERDATACBINFO {
 };
 
 /* inferred: the level resource's sound record (system, banks, music names) */
-class CSoundSysLock {
-public:
-    ~CSoundSysLock();
-    CSoundSysLock();
-};
+#include "game/CSoundSysLock.h"
 
-class CSoundStream {
-public:
-    void Unpause();
-    void Pause();
-    void FadeVolume(int, int);
-    int GetVolume() const;
-    int GetRequestStatus(int, SSndStrmRequestStatus&) const;
-    int GetStatus(SSndStreamStatus&) const;
-    void SetVolume(int);
-    void PurgeQueue();
-    int QueueFile(const char*, int, int);
-    ~CSoundStream();
-    CSoundStream(int, int);
-
-    int m_stream;
-    void* m_overhead;
-    SoundPlayOptsView m_play;
-};
 
 void EndianSwap(SOUND_MULTISUBTITLEDATA&);
 void DisplaySubtitle(const char*, float, CColor);
@@ -283,7 +256,7 @@ static void* gAEMSBank[8];
 static char gAEMSStreamBuf[0x32000];
 static char g_AEMSOneShotStreamBuf[0xc800];
 static char g_AEMSOneShotMem[0x70800];
-SoundPlayOptsView gMusicOpts;
+CSoundStream::PlayOpts gMusicOpts;
 
 void EndianSwap(SOUND_MULTISUBTITLEDATA& data) {
     ChangeEndian(data.id);
@@ -461,7 +434,7 @@ void SoundSetMode(ESoundMode mode) {
 CSoundStream::CSoundStream(int channels, int buffers) {
     m_stream = -1;
     m_overhead = 0;
-    SoundPlayOptsView* play = &m_play;
+    CSoundStream::PlayOpts* play = &m_play;
     SNDplaysetdef(play);
     int size = SNDSTRM_overhead(channels, buffers);
     m_overhead = DWI_alloc("SoundStream overhead", size + 0x19000, 1024);

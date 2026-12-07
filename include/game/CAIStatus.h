@@ -11,7 +11,12 @@
 enum aistatus_var {};
 #endif
 
-struct aistatus_match;
+// One status test of a match list (MatchStatusList): the variable, the value and how they compare.
+struct aistatus_match {
+    aistatus_var var;
+    int value;
+    int comparison;
+};
 class CAIObject;
 
 class CAIStatus {

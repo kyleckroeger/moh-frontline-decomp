@@ -363,9 +363,8 @@ struct ConfigView {
 };
 #include "game/Cheats.h"
 
-struct KEYMAP {
-    unsigned char unknown000[260];
-};
+#include "game/KEYMAP.h"
+
 extern KEYMAP g_config_keymap[4];
 
 #include "game/CInputManager.h"
@@ -375,7 +374,8 @@ extern CInputManager g_inputMgr;
 #include "game/CFont.h"
 #include "game/CMatrixStack.h"
 
-class CDestructorQueue { public: static void Init(int); static void Execute(); static void Shutdown(); };
+#include "game/CDestructorQueue.h"
+
 class CPublisher { public: static void Init(int); static void Shutdown(); };
 void SoundInit(ESoundMode);
 class CCompartment { public: static void InitClass(CRenderList*, CScreen*); };
@@ -449,23 +449,11 @@ public:
     CFadeIn() : CFaderControl(CColor(0, 0, 0, 128), CColor(0, 0, 0, 0), 30.0f) {}
 };
 
-class CFader {
-public:
-    static void Init(CRenderList*);
-    static void SetControl(CFaderControl*);
-    static void SetColor(CColor);
-};
+#include "game/CFader.h"
+
 void DebugStats_Init(CScreen*, CRenderList*);
 
-class LoadElf {
-public:
-    static LoadElf* Get();
-    void RunModule(const char*);
-    unsigned char unknown0000[12288];
-    int m_reason;
-    int m_mission;
-    int m_stage;
-};
+#include "game/LoadElf.h"
 
 extern "C" int sprintf(char*, const char*, ...);
 void TLT_UnLoadShellBriefingLogBigFile();
@@ -483,11 +471,7 @@ public:
     const CMatrix* m_world;
     unsigned char unknownc4[92];
 };
-struct PopUpMessageHandler {
-    unsigned char unknown000[1540];
-    float m_delta;
-};
-extern PopUpMessageHandler* g_pPopUpMessageHandler[4];
+#include "game/PopUpMessageHandler.h"
 void DebugProfTimerStart(int);
 void DebugProfTimerPause(int);
 void DebugProfTimerResume(int);
@@ -685,7 +669,7 @@ static void RestartGame() {
     } else {
         if (paused) reason = 3; else reason = 1;
     }
-    elf->m_reason = reason;
+    elf->m_state = reason;
     int stage = g_Shell.Get_currentStage();
     elf->m_mission = g_Shell.Get_currentMission();
     elf->m_stage = stage;
@@ -860,10 +844,10 @@ static void GameLoop() {
     if (g_bInMultiplayerMode)
         lastVSync = vsyncs;
     DebugProfTimerPause(1);
-    g_pPopUpMessageHandler[0]->m_delta = delta;
-    g_pPopUpMessageHandler[1]->m_delta = delta;
-    g_pPopUpMessageHandler[2]->m_delta = delta;
-    g_pPopUpMessageHandler[3]->m_delta = delta;
+    g_pPopUpMessageHandler[0]->m_speed = delta;
+    g_pPopUpMessageHandler[1]->m_speed = delta;
+    g_pPopUpMessageHandler[2]->m_speed = delta;
+    g_pPopUpMessageHandler[3]->m_speed = delta;
     UpdateSubtitles(delta);
     unsigned int ticks = delta;
     g_Pause.PauseUpdate(ticks);

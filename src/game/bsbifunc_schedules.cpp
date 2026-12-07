@@ -32,12 +32,8 @@ public:
 };
 #include "game/SoundSchedule.h"
 
-class PopUpMessageHandler {
-public:
-    PopUpMessageHandler(char*, char*);
-    ~PopUpMessageHandler();
-    unsigned char unknown[0x60c];
-};
+#include "game/PopUpMessageHandler.h"
+
 extern SoundSchedule g_SoundSchedule;
 
 bool DoDistanceToTarget(BSObject*, int, int, int, int*, int*);

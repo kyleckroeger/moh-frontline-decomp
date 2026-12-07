@@ -50,13 +50,8 @@ extern int g_promptMaxSize;
 extern int g_promptLineWidth;
 
 /* inferred: a built-in table entry (argument count at +12, words popped at +10) */
-struct BuiltInFunction {
-    unsigned char unknown00[10];
-    short m_pop;
-    short m_numArgs;
-    unsigned char unknown0e[2];
-};
-extern BuiltInFunction* g_pBuiltInFunctions;
+#include "game/BIFFile.h"
+extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
 
 /* inferred: the user message table (entries, count at +12) */
@@ -190,7 +185,7 @@ int GetMPWeaponPrompt(EScriptBulletType);
 #include "game/CShellMenu.h"
 
 void BIFunc_UpdateFragCount(int** sp, void*) {
-    int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].m_numArgs;
+    int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
     BSObject* attackerObject = (BSObject*)*(*sp - (count - 1));
     EScriptBulletType bullet = (EScriptBulletType)*(*sp - (count - 2));
     if (g_bInMultiplayerMode) {
@@ -235,5 +230,5 @@ void BIFunc_UpdateFragCount(int** sp, void*) {
             displayPromptBuffer(victim->m_viewport);
         }
     }
-    *sp -= g_pBuiltInFunctions[g_iCurrentBIFIndex].m_pop;
+    *sp -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }

@@ -59,9 +59,8 @@ public:
     int TestCollision(const CCSGVolume&, CCollision&, bool) const;
 };
 
-class CAnimatedVolume : public CVolSphere {
-public:
-};
+#include "game/CAnimatedVolume.h"
+
 
 int CCDBVolBox::TestCollision(const CVolFiber& fiber, CCollision& collision, bool flag) const {
     collision.m_scaleTime = 1;

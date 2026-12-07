@@ -24,11 +24,7 @@ extern "C" {
 extern "C" int CheckDVDError(void);
 extern "C" int gGxIsInit;
 
-class LoadElf {
-public:
-    void* Get();
-    void RunModule(const char* path);
-};
+#include "game/LoadElf.h"
 
 struct ElfHeader {
     unsigned char ident[16];
@@ -86,8 +82,8 @@ inline int ReadWithRetry(DVDFileInfo* file, void* addr, int length, int offset) 
     return length;
 }
 
-void* LoadElf::Get() {
-    return (void*)0x80003100;
+LoadElf* LoadElf::Get() {
+    return (LoadElf*)0x80003100;
 }
 
 void LoadElf::RunModule(const char* path) {

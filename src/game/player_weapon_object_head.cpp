@@ -153,12 +153,8 @@ struct BSObject;
 #include "game/CPlayerWeaponObject.h"
 
 
-class CAnimObjectFactory {
-public:
-    void ReleaseObject(CAnimObject*);
+#include "game/CAnimObjectFactory.h"
 
-    unsigned char data[16];
-};
 
 extern CAnimObjectFactory g_AnimObjFactory;
 

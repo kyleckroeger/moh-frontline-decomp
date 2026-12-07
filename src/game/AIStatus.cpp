@@ -7,12 +7,6 @@
 // the value array and the comparison helper are inferred.
 #include "game/CAIStatus.h"
 
-struct aistatus_match {
-    aistatus_var var;
-    int value;
-    int comparison;
-};
-
 class CAIObject {
 public:
     int ComputeStatusIsEnemy(CAIObject*);

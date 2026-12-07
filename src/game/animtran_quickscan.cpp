@@ -16,12 +16,8 @@
 #include "game/AnimFile.h"
 
 
-class CAnimDatabase {
-public:
-    void GetTransList(unsigned long, unsigned long, AnimTranTransListArray_t*);
+#include "game/CAnimDatabase.h"
 
-    unsigned char unknown00[176];
-};
 
 extern CAnimDatabase g_AnimDB;
 AnimTranTransListArray_t AnimTran_TransListArray;

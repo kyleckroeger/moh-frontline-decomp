@@ -80,7 +80,8 @@ struct CVolBoxFrame {
 #include "game/CVolSphere.h"
 
 class CVolCapsule : public IVolume {};
-class CAnimatedVolume : public CVolSphere {};
+#include "game/CAnimatedVolume.h"
+
 
 #include "game/DwiContainers.h"
 namespace dwi {
@@ -92,17 +93,8 @@ namespace dwi {
 #include "game/CDBFile.h"
 
 
-class CCDBTriangle {
-public:
-    CCDBTriangle(const CDBTri&);
-    int TestCollision(const CVolCapsule&, CCollision&, const CDBTri*, bool) const;
-    int TestCollision(const CAnimatedVolume&, CCollision&, const CDBTri*, bool) const;
-    int TestCollision(const CVolSphere&, CCollision&, const CDBTri*, bool) const;
-    int TestCollision(const CVolBox&, CCollision&, const CDBTri*, bool) const;
-    int TestCollision(const CLine3&, CCollision&, const CDBTri*, bool) const;
+#include "game/CCDBTriangle.h"
 
-    unsigned char unknown00[48];
-};
 
 // File-local in the original; declared extern to link to it.
 extern bool g_bDisablePassThru;

@@ -56,14 +56,7 @@ InputEvent masterEventTable[189] __attribute__((aligned(32))) = {
     /* 186 */ {0x020000}, {0x020000}, {0x020000},
 };
 
-struct KeyMapEntry {
-    unsigned short button;
-    unsigned short action;
-};
-struct KEYMAP {
-    int unknown00;
-    KeyMapEntry entries[64];
-};
+#include "game/KEYMAP.h"
 
 KEYMAP g_config_keymap[4] = {
     {0, {

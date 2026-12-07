@@ -103,9 +103,7 @@ public:
     CLine3 m_axis;
 };
 
-class CAnimatedVolume : public CVolSphere {
-public:
-};
+#include "game/CAnimatedVolume.h"
 
 void CVolCapsule::GetExtents(CVector3& min, CVector3& max) const {
     float radius = m_radius + CONTACT_EPSILON;

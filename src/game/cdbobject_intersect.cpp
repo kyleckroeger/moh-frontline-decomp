@@ -71,7 +71,8 @@ public:
 
 #include "game/CVolCapsule.h"
 
-class CAnimatedVolume : public CVolSphere {};
+#include "game/CAnimatedVolume.h"
+
 
 #include "game/DwiContainers.h"
 namespace dwi {
@@ -83,13 +84,8 @@ namespace dwi {
 #include "game/CDBFile.h"
 
 
-class CCDBTriangle {
-public:
-    CCDBTriangle(const CDBTri&);
-    int TestCollision(const CVolSphere&, CCollision&, const CDBTri*, bool) const;
+#include "game/CCDBTriangle.h"
 
-    unsigned char unknown00[48];
-};
 
 inline CPlane::CPlane(const CDBPlane& p) : m_normal((const float(&)[3])p.m_normal), m_d(p.m_d) {}
 

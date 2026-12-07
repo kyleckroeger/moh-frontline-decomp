@@ -1,0 +1,6 @@
+unit	source	status	detail
+Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	kept	
+anim_obj	scratch/try/anim_obj/src/anim_obj.cpp	kept	
+collisionvolume	scratch/try/collisionvolume/src/collisionvolume.cpp	kept	
+player_bullet	src/game/player_bullet.cpp	control_fail	### mwcceppc.exe Compiler: #    File: ..\..\..\..\src\game\player_bullet.cpp # ----------------------------------------------- #     132: event->m_type = bullet->GetDamageType();
+static_obj_setlight	scratch/try/static_obj_setlight/src/static_obj_setlight.cpp	kept	

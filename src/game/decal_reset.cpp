@@ -71,10 +71,8 @@ struct SurfaceInfo {
 #include "game/CCollision.h"
 
 
-class CSurfaceType {
-public:
-    static int GetDecalIndex(int);
-};
+#include "game/CSurfaceType.h"
+
 
 /* Only Load and the 64-byte size are part of this view. */
 #include "game/CTexture.h"

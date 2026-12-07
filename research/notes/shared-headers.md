@@ -3253,3 +3253,68 @@ Left, with the reason:
 - Tool limit (not a header question): data_strip's stripped_objects closes up without keeping the following objects'
   alignment, so a stripped 4-byte constant before an 8-aligned double can't be emulated (found on AIFilter_queries,
   which then moved another way).
+
+### CAnimatedVolume.h (hB10, 2026-12-07)
+New include/game/CAnimatedVolume.h: animated_volume.cpp's class (CVolSphere base, the dispatch virtuals, Set; m_valid
+at +0x20, m_data, m_map, m_boxes[24], m_object). m_object is CAnimObject* (forward-declared); animated_volume casts it
+to its CAnimObjectView for GetTM and the bones (ruling 5; mapping that view onto CAnimObject.h is left). Its inferred
+inlines UpdateBox/UpdateBoxes are declared inline and defined there (z3). 12 units moved (animated_volume and
+capsule_plane relabelled; anim_obj's m_flag20 is m_valid). Left: cdbgeom_volbox, cdbobject_leaf and sphere, which
+have their own CVolBox/CVolSphere views that clash with the header's includes.
+
+### CSoundSysLock.h, CDmaTag.h, CDmaPacket.h (hB10, 2026-12-07)
+New include/game/CSoundSysLock.h (the data-less scoped sound lock: constructor and destructor): its 8 users moved.
+New include/game/CDmaTag.h (m_next, m_data as void*: each bin's tag data is its own record, so compartment_render
+and staticmesh index it as `(unsigned long*)`, skybox reads it as its SSkyFace, projectilebullet as its STracer) and
+include/game/CDmaPacket.h (the write position m_cur at +8 and the bins' inline template Add; sprite's Write and
+skybox's word Add are that Add). All 7 + 7 own views moved (skybox and projectilebullet relabelled).
+
+### CSoundStream.h (hB10, 2026-12-07)
+New include/game/CSoundStream.h: sound.cpp's class (32 bytes: m_stream, m_overhead, m_play; GetStatus and
+GetRequestStatus return the library's int); sound.cpp's play-options view is the nested CSoundStream::PlayOpts (the
+library functions taking it have C linkage, so no symbol changes). All 8 own views moved (sound and 7 ShellMenu units).
+
+### CAnimDatabase.h (hB10, 2026-12-07)
+New include/game/CAnimDatabase.h: animdb.cpp's class (176 bytes, g_AnimDB declared there; two AnimDatabaseGroup records
+of an object type, a count and 20 files); GetStateInfo returns void* (anim_callback_weapon casts to its state-info
+view); FindGroup, the definer's inferred inline, declared inline and defined by animdb (z3). All 7 units moved.
+
+### CAnimObjectFactory.h (hB10, 2026-12-07)
+New include/game/CAnimObjectFactory.h: AnimObjFactory.cpp's class (28 bytes, g_AnimObjFactory declared there;
+EObjectClass behind a guard, try_header.py PROVIDES entry). The definer's anonymous unions (+0x0c m_textures /
+m_texturePack, +0x14 m_count / m_numDefs) keep one name each: anonymous unions get @-numbered names that renumber every
+includer's labels; AnimObjFactory casts the loaded pack once. AllocateObject returns CAnimObject* (the definer);
+objcreate_german/_collvol cast to CSoldierObject* (ruling 5). All 8 units moved.
+
+### CSurfaceType.h, CCDBTriangle.h (hB10, 2026-12-07)
+New include/game/CSurfaceType.h (static only; surfacetype's result types): all 8 units moved. New
+include/game/CCDBTriangle.h (48 bytes: the three vertices; the six functions): 3 units moved; cdbgeom,
+cdbgeom_triangle_ctor, cdbgeom_triangle_line and cdbobject_leaf are left because their own CVector3 views clash with
+CVector3.h (question 17).
+
+### BIFEntry views, CAnimCallbacks.h, _ProximityData.h, BulletHitEvent.h (hB10, 2026-12-07)
+Five bsbifunc units' BuiltInFunction view is BIFFile.h's BIFEntry (m_pop = argumentCount, m_numArgs = parameterCount).
+New include/game/CAnimCallbacks.h (static only: the state callbacks, animfinish_cb, _TurnFindTurnAnimInfo, the
+interface opcodes): all 5 units moved. New include/game/_ProximityData.h (the trigger masks and leafs, proxtrig_leafs'
+names; proxtrig_point's `mask` is `triggers`): all 5 moved. New include/game/BulletHitEvent.h (the 24-byte script
+event block; player_bullet's m_direction/m_damageType/m_location are m_side/m_type/m_part): all 5 moved.
+
+### CSoundStream status records, CFader.h, CDestructorQueue.h (hB10, 2026-12-07)
+CSoundStream.h now defines the library's SSndStreamStatus and SSndStrmRequestStatus (the 3 ShellMenu views gone).
+New include/game/CFader.h (static only): 4 units moved; CFaderControl stays in its 4 files because its colour members
+need a CColor, which has no shared header (its views differ: with and without a constructor). New
+include/game/CDestructorQueue.h (its Entry record nested; the inline constructor, destructor and push_back declared
+inline and defined by destructor_queue, z3): all 3 units moved.
+
+### PopUpMessageHandler.h, KEYMAP.h, aistatus_match (hB10, 2026-12-07)
+New include/game/PopUpMessageHandler.h (pumhandler's class on PopUpMessage.h; g_pPopUpMessageHandler is the per-player
+array [4]; Moh2's m_delta is m_speed): all 4 units moved. New include/game/KEYMAP.h (the 64 KeyMapEntry pairs,
+g_config_keymap[4]; input_manager's key/input are button/action): all 4 moved. CAIStatus.h now defines aistatus_match
+(var, value, comparison): the AIStatus, AIObject_visionseek, AITankObject and AISoldierObject views gone (the AI
+objects' field0/4/8 are var/value/comparison).
+
+### CoverPointTypes.h, LoadElf.h (hB10, 2026-12-07)
+New include/game/CoverPointTypes.h (the cover-type mask wrapper; both operator| overloads the views had): all 4
+CoverPoint units moved. New include/game/LoadElf.h (the module loader and its hand-off block at 0x80003100; Get is
+static and returns LoadElf*, which loadelf now casts to; m_state, m_mission, m_stage, m_hasData, m_marker as the shell
+views use them; Moh2's m_reason and shellinit's m_currentMission/m_currentStage renamed): all 4 moved.

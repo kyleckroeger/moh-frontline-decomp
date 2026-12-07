@@ -94,16 +94,8 @@ extern MessageTableView umTable;
 
 extern const float DEFAULT_FOV;
 
-class CAnimObjectFactory {
-public:
-    CAnimObjectFactory();
-    void SetLargestObjectSize(int);
-    void Init(unsigned long, char*);
-    void Shutdown();
-    void Reset();
+#include "game/CAnimObjectFactory.h"
 
-    unsigned char unknown00[28];
-};
 
 #include "game/CBulletFactory.h"
 
@@ -154,12 +146,8 @@ void UpdateREAL();
 void DebugProfTimerInitAll();
 void DebugProfTimerRegister(int, char*, int);
 
-class CAnimDatabase {
-public:
-    void AddFile(AnimFileFormat_t*, CAnimDebugFile*);
+#include "game/CAnimDatabase.h"
 
-    unsigned char unknown00[176];
-};
 extern CAnimDatabase g_AnimDB;
 
 /* IDestructible's and ISceneNode's first virtuals (table order) */
@@ -187,9 +175,8 @@ public:
 
 extern CScene g_scene;
 
-struct KEYMAP {
-    unsigned char unknown000[260];
-};
+#include "game/KEYMAP.h"
+
 extern KEYMAP g_config_keymap[4];
 
 #include "game/CInputManager.h"
@@ -255,10 +242,8 @@ public:
     static void Reset();
 };
 
-class CDestructorQueue {
-public:
-    static void Reset();
-};
+#include "game/CDestructorQueue.h"
+
 
 #include "game/CParticleSystem.h"
 

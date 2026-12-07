@@ -155,13 +155,8 @@ public:
 
 
 /* inferred: the bullet event block (24 bytes) passed with script event 43 */
-struct BulletHitEvent {
-    BSObject* m_shooter;
-    int m_damage;
-    int m_side;
-    int m_type;
-    int m_part;
-};
+#include "game/BulletHitEvent.h"
+
 
 
 

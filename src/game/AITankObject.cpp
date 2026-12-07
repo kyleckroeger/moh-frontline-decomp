@@ -17,11 +17,7 @@
 // here in reverse of their order in the original.
 enum aifilter_target_mode {};
 
-struct aistatus_match {
-    int unknown00;
-    int unknown04;
-    int unknown08;
-};
+#include "game/CAIStatus.h"
 
 void DebugMsg(const char*, ...);
 
@@ -168,66 +164,66 @@ void CAITankObject::ResetTargetMatchList(aifilter_target_mode) {
         DebugMsg("WARNING: ResetTargetMatchList called on special target mode.  This is okay for now, but not if multiple mode override is implemented");
         break;
     case 2:
-        m_matches[0].unknown00 = 0;
-        m_matches[0].unknown04 = 9;
-        m_matches[0].unknown08 = 3;
-        m_matches[1].unknown00 = 3;
-        m_matches[1].unknown04 = 5;
-        m_matches[1].unknown08 = 3;
-        m_matches[2].unknown00 = 1;
-        m_matches[2].unknown04 = 5;
-        m_matches[2].unknown08 = 3;
-        m_matches[3].unknown00 = 2;
-        m_matches[3].unknown04 = 5;
-        m_matches[3].unknown08 = 3;
+        m_matches[0].var = (aistatus_var)0;
+        m_matches[0].value = 9;
+        m_matches[0].comparison = 3;
+        m_matches[1].var = (aistatus_var)3;
+        m_matches[1].value = 5;
+        m_matches[1].comparison = 3;
+        m_matches[2].var = (aistatus_var)1;
+        m_matches[2].value = 5;
+        m_matches[2].comparison = 3;
+        m_matches[3].var = (aistatus_var)2;
+        m_matches[3].value = 5;
+        m_matches[3].comparison = 3;
         m_matchCount = 4;
         break;
     case 3:
-        m_matches[0].unknown00 = 0;
-        m_matches[0].unknown04 = 9;
-        m_matches[0].unknown08 = 3;
-        m_matches[1].unknown00 = 3;
-        m_matches[1].unknown04 = 5;
-        m_matches[1].unknown08 = 3;
-        m_matches[2].unknown00 = 1;
-        m_matches[2].unknown04 = 5;
-        m_matches[2].unknown08 = 3;
-        m_matches[3].unknown00 = 2;
-        m_matches[3].unknown04 = 5;
-        m_matches[3].unknown08 = 3;
+        m_matches[0].var = (aistatus_var)0;
+        m_matches[0].value = 9;
+        m_matches[0].comparison = 3;
+        m_matches[1].var = (aistatus_var)3;
+        m_matches[1].value = 5;
+        m_matches[1].comparison = 3;
+        m_matches[2].var = (aistatus_var)1;
+        m_matches[2].value = 5;
+        m_matches[2].comparison = 3;
+        m_matches[3].var = (aistatus_var)2;
+        m_matches[3].value = 5;
+        m_matches[3].comparison = 3;
         m_matchCount = 4;
         break;
     case 4:
-        m_matches[0].unknown00 = 0;
-        m_matches[0].unknown04 = 4;
-        m_matches[0].unknown08 = 2;
-        m_matches[1].unknown00 = 1;
-        m_matches[1].unknown04 = 5;
-        m_matches[1].unknown08 = 2;
+        m_matches[0].var = (aistatus_var)0;
+        m_matches[0].value = 4;
+        m_matches[0].comparison = 2;
+        m_matches[1].var = (aistatus_var)1;
+        m_matches[1].value = 5;
+        m_matches[1].comparison = 2;
         m_matchCount = 2;
         break;
     case 5:
-        m_matches[0].unknown00 = 4;
-        m_matches[0].unknown04 = 5;
-        m_matches[0].unknown08 = 3;
-        m_matches[1].unknown00 = 4;
-        m_matches[1].unknown04 = 11;
-        m_matches[1].unknown08 = 2;
-        m_matches[2].unknown00 = 3;
-        m_matches[2].unknown04 = 4;
-        m_matches[2].unknown08 = 3;
-        m_matches[3].unknown00 = 1;
-        m_matches[3].unknown04 = 4;
-        m_matches[3].unknown08 = 3;
+        m_matches[0].var = (aistatus_var)4;
+        m_matches[0].value = 5;
+        m_matches[0].comparison = 3;
+        m_matches[1].var = (aistatus_var)4;
+        m_matches[1].value = 11;
+        m_matches[1].comparison = 2;
+        m_matches[2].var = (aistatus_var)3;
+        m_matches[2].value = 4;
+        m_matches[2].comparison = 3;
+        m_matches[3].var = (aistatus_var)1;
+        m_matches[3].value = 4;
+        m_matches[3].comparison = 3;
         m_matchCount = 4;
         break;
     case 6:
-        m_matches[0].unknown00 = 0;
-        m_matches[0].unknown04 = 4;
-        m_matches[0].unknown08 = 2;
-        m_matches[1].unknown00 = 1;
-        m_matches[1].unknown04 = 5;
-        m_matches[1].unknown08 = 2;
+        m_matches[0].var = (aistatus_var)0;
+        m_matches[0].value = 4;
+        m_matches[0].comparison = 2;
+        m_matches[1].var = (aistatus_var)1;
+        m_matches[1].value = 5;
+        m_matches[1].comparison = 2;
         m_matchCount = 2;
         break;
     }

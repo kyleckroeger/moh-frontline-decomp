@@ -90,10 +90,8 @@ class ISceneNode;
 void* HitDumpObject(CStaticObject*, int*, int*, EDumpType*, int*);
 void DebugMsg(const char*, ...);
 
-class CSurfaceType {
-public:
-    static short GetSoundIndex(int);
-};
+#include "game/CSurfaceType.h"
+
 
 struct SurfaceView {
     unsigned char unknown00[12];

@@ -13,15 +13,8 @@ void* memcpy(void*, const void*, unsigned long);
 void* memset(void*, int, unsigned long);
 }
 
-class LoadElf {
-public:
-    static LoadElf* Get();
+#include "game/LoadElf.h"
 
-    unsigned char unknown0000[12300];
-    bool m_hasData;
-    unsigned char unknown300d[3];
-    unsigned int m_marker;
-};
 
 // Inferred view of the heap CRC model CheckDataCRC builds (only inlined code
 // survives; no symbols): the fields and steps follow the table-less CRC

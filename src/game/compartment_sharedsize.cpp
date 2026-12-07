@@ -51,10 +51,8 @@ public:
     unsigned char unknown00[40];
 };
 
-class CSurfaceType {
-public:
-    static void InitClass(CDB*);
-};
+#include "game/CSurfaceType.h"
+
 
 class CCompartment {
 public:

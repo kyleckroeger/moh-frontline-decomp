@@ -45,10 +45,8 @@ struct RenderEntryView {
 };
 
 /* Inferred: a render tag's link and data. */
-struct CDmaTag {
-    CDmaTag* m_next;
-    void* m_data;
-};
+#include "game/CDmaTag.h"
+
 
 /* CRenderBin's non-polymorphic base (see dmesh_cremapbin_ctor.cpp): the
    tag chain's last and first tags at +12 and +16. */

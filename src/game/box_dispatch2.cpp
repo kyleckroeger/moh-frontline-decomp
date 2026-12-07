@@ -50,9 +50,8 @@ public:
 
 extern const float CONTACT_EPSILON;
 
-class CAnimatedVolume : public CVolSphere {
-public:
-};
+#include "game/CAnimatedVolume.h"
+
 
 int CVolBox::TestCollision(const CAnimatedVolume& other, CCollision& collision, bool flag) const {
     collision.SwapOrder();

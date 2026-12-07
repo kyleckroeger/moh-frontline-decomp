@@ -88,13 +88,8 @@ struct SClsnContact {
 #include "game/CCollision.h"
 
 
-class CSurfaceType {
-public:
-    static bool IsShootThru(int);
-    static int GetParticleCRC(int);
-    static int GetDecalIndex(int);
-    static int GetSoundIndex(int);
-};
+#include "game/CSurfaceType.h"
+
 
 /* inferred: a particle system's placement (slot +140 of the table at +28) */
 class ParticleSystemView {

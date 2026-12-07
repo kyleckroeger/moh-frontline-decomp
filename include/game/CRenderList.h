@@ -7,7 +7,7 @@
 #define GAME_CRENDERLIST_H
 
 class CRenderBin;
-struct CDmaTag;
+class CDmaTag;
 
 class CRenderList {
 public:

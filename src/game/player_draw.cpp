@@ -59,10 +59,8 @@ public:
 
 extern Pause g_Pause;
 
-class PopUpMessageHandler {
-public:
-    void PopUpMessageHandler_Loop();
-};
+#include "game/PopUpMessageHandler.h"
+
 
 extern PopUpMessageHandler* g_pPopUpMessageHandler[];
 

@@ -12,30 +12,12 @@
 // the sprite texture size bit-fields (as in sprite_draw.cpp) are inferred.
 // The first GetWidth result is unused in the original too. The rest of the
 // file is not part of this unit.
-class CSoundSysLock {
-public:
-    CSoundSysLock();
-    ~CSoundSysLock();
-};
+#include "game/CSoundSysLock.h"
+
 
 /* inferred: the stream and request status records */
-struct SSndStreamStatus {
-    unsigned char unknown00[12];
-};
+#include "game/CSoundStream.h"
 
-struct SSndStrmRequestStatus {
-    int m_state;
-    unsigned char unknown04[12];
-};
-
-class CSoundStream {
-public:
-    int QueueFile(const char*, int, int);
-    void GetStatus(SSndStreamStatus&) const;
-    void GetRequestStatus(int, SSndStrmRequestStatus&) const;
-
-    unsigned char unknown00[32];
-};
 
 // ShellMenu.cpp's first .sbss globals, defined ahead of Update's function static.
 CSoundStream* pSoundStream;

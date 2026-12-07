@@ -136,12 +136,8 @@ void DMRenderBindModel(DMRenderObject_T*, CDMesh*);
 void DMGeomSetNodeState(DMGeometryState_T*, long, long);
 extern "C" void AnimChanSetSpeed(AnimChannel_t*, float);
 
-class CAnimDatabase {
-public:
-    int GetStateCallbackID(unsigned long, unsigned short);
+#include "game/CAnimDatabase.h"
 
-    unsigned char unknown0000[176];
-};
 
 extern CAnimDatabase g_AnimDB;
 

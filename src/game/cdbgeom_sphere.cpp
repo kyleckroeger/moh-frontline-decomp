@@ -40,16 +40,11 @@ class IVolume;
 
 extern const float CONTACT_EPSILON;
 
-class CAnimatedVolume : public CVolSphere {};
+#include "game/CAnimatedVolume.h"
 
-class CCDBTriangle {
-public:
-    CVector3 GetNearestPoint(CVector3, float*, float*) const;
-    int TestCollision(const CAnimatedVolume&, CCollision&, const CDBTri*, bool) const;
-    int TestCollision(const CVolSphere&, CCollision&, const CDBTri*, bool) const;
 
-    CVector3 m_vertices[3];
-};
+#include "game/CCDBTriangle.h"
+
 
 inline int TestSphere(const CCDBTriangle* t, const CVolSphere& sphere, CCollision& collision, const CDBTri* tri, bool flag) {
     CVector3 nearest = t->GetNearestPoint(sphere.GetCenter(), 0, 0);

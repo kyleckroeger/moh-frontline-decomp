@@ -9,15 +9,7 @@
 // GetValue, which follows it in the image, so the functions are listed in reverse image order.
 /* inferred: a keymap entry maps a pad input (button bit, analog byte or
    button pair) to a key; 0xffff ends the list or leaves the key unmapped */
-struct KEYMAPENTRYVIEW {
-    unsigned short key;
-    unsigned short input;
-};
-
-struct KEYMAP {
-    int unknown0;
-    KEYMAPENTRYVIEW entries[1];
-};
+#include "game/KEYMAP.h"
 
 /* inferred: the pad state's button word and analog bytes */
 struct InputPadView {
@@ -99,10 +91,10 @@ void CInputManager::Update(float dt) {
         if (!m_keymap)
             continue;
         for (int i = 0;; i++) {
-            unsigned long index = m_keymap->entries[i].key;
+            unsigned long index = m_keymap->entries[i].button;
             if (index == 0xffff)
                 break;
-            unsigned short input = m_keymap->entries[i].input;
+            unsigned short input = m_keymap->entries[i].action;
             if (input == 0xffff) {
                 table->keys[index].value = 0;
                 continue;

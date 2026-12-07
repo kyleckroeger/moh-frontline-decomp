@@ -15,16 +15,11 @@
 // by-value setter. The rest of the file is not part of this unit.
 extern "C" void* memcpy(void*, const void*, unsigned long);
 
-class CSoundSysLock {
-public:
-    CSoundSysLock();
-    ~CSoundSysLock();
-};
+#include "game/CSoundSysLock.h"
 
-class CSoundStream {
-public:
-    void SetVolume(int);
-};
+
+#include "game/CSoundStream.h"
+
 
 extern CSoundStream* pSoundStream;
 

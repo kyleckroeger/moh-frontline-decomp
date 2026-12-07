@@ -46,13 +46,8 @@ extern int g_promptMaxSize;
 extern int g_promptLineWidth;
 
 /* inferred: a built-in table entry (argument count at +12, words popped at +10) */
-struct BuiltInFunction {
-    unsigned char unknown00[10];
-    short m_pop;
-    short m_numArgs;
-    unsigned char unknown0e[2];
-};
-extern BuiltInFunction* g_pBuiltInFunctions;
+#include "game/BIFFile.h"
+extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
 
 /* inferred: the user message table (entries, count at +12) */
@@ -157,7 +152,7 @@ void displayPromptBuffer(int port) {
 }
 
 void BIFunc_DisplayPromptText(int** sp, void*) {
-    int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].m_numArgs;
+    int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
     int id = *(*sp - (count - 1));
     bool show = *(*sp - (count - 2));
     const char* text = umTable.GetText(id);
@@ -166,5 +161,5 @@ void BIFunc_DisplayPromptText(int** sp, void*) {
         if (show && g_promptCursor != g_promptBuffer[g_prompt])
             displayPromptBuffer(-1);
     }
-    *sp -= g_pBuiltInFunctions[g_iCurrentBIFIndex].m_pop;
+    *sp -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }

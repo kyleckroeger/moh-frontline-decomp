@@ -50,16 +50,8 @@ class CCPTMatBin;
 extern CCPTMatBin* g_CurrMaterial;
 
 /* Inferred: the packet's write cursor at +8 and its word append. */
-class CDmaPacket {
-public:
-    template <class T> void Add(const T& value) {
-        *(T*)m_cur = value;
-        m_cur += sizeof(T);
-    }
+#include "game/CDmaPacket.h"
 
-    unsigned char unknown00[8];
-    unsigned char* m_cur;
-};
 
 /* Inferred: a queued node and its link at +4. */
 struct SPTNode {
@@ -70,11 +62,7 @@ struct SPTNode {
 extern int g_CurrState;
 
 /* Inferred: a render tag: the next tag and its command words. */
-class CDmaTag {
-public:
-    CDmaTag* m_next;
-    unsigned long* m_data;
-};
+#include "game/CDmaTag.h"
 
 class CMatrix;
 class CDrawContext;
@@ -139,7 +127,7 @@ void CCPTMatBin::Link(CDmaTag* tag, CDmaPacket&) {
     int index = 0;
     CDmaTag* t = tag;
     while (t) {
-        unsigned long next = t->m_data[0];
+        unsigned long next = ((unsigned long*)t->m_data)[0];
         index++;
         while (next) {
             int command = next;
@@ -179,7 +167,7 @@ void CCPTMatBin::Link(CDmaTag* tag, CDmaPacket&) {
                     GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
                 }
                 g_CurrMaterial = 0;
-                next = t->m_data[index++];
+                next = ((unsigned long*)t->m_data)[index++];
             }
             CPTChunk* node = (CPTChunk*)next;
             int i = 0;
@@ -256,7 +244,7 @@ void CCPTMatBin::Link(CDmaTag* tag, CDmaPacket&) {
             PSMTXIdentity(identity);
             for (int j = 0; j < i * 3; j += 3)
                 GXLoadNrmMtxImm(identity, j);
-            next = t->m_data[index++];
+            next = ((unsigned long*)t->m_data)[index++];
         }
         t = t->m_next;
         index = 0;

@@ -21,11 +21,8 @@ int sprintf(char*, const char*, ...);
 }
 void AnimCallback_Init();
 
-class CAnimCallbacks {
-public:
-    static int _AnimIntfOpcodeSkip(void*, unsigned short, unsigned long);
-    static int _AnimIntfOpcodeProcess(void*, unsigned short, unsigned long);
-};
+#include "game/CAnimCallbacks.h"
+
 
 extern "C" void AnimSetUserOpcodeCallbacks(int (*)(void*, unsigned short, unsigned long),
                                            int (*)(void*, unsigned short, unsigned long));

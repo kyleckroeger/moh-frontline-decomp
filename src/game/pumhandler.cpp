@@ -122,23 +122,8 @@ public:
 #include "game/PopUpMessage.h"
 
 
-class PopUpMessageHandler {
-public:
-    PopUpMessageHandler(char*, char*);
-    ~PopUpMessageHandler();
-    void AddPopUpMessage(char*, unsigned char, unsigned short, unsigned short, unsigned char, unsigned char,
-                         unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
-    void PopUpMessageHandler_Loop();
+#include "game/PopUpMessageHandler.h"
 
-    PopUpMessage m_messages[5][4];
-    unsigned char unknown5f0[4];
-    CFont* m_font;
-    CFont* m_subtitleFont;
-    CSprite* m_background;
-    CSprite* m_background2;
-    float m_speed;
-    unsigned char m_showBackground;
-};
 
 extern CScreenFieldMode g_screen;
 extern ViewportView g_viewport;

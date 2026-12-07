@@ -95,10 +95,8 @@ public:
 #include "game/CVolSphere.h"
 
 
-class CSurfaceType {
-public:
-    static short GetSoundIndex(int);
-};
+#include "game/CSurfaceType.h"
+
 
 struct SurfaceView {
     unsigned char unknown00[12];
@@ -124,13 +122,8 @@ struct SClsnContact {
 
 
 /* inferred: the bullet event block (24 bytes) passed with script event 43 */
-struct BulletHitEvent {
-    BSObject* m_shooter;
-    int m_damage;
-    int m_side;
-    int m_type;
-    int m_part;
-};
+#include "game/BulletHitEvent.h"
+
 
 #include "game/CBullet.h"
 
@@ -143,14 +136,7 @@ struct BulletHitEvent {
 
 
 /* inferred: the animated volume's flag at +32 */
-class CAnimatedVolume {
-public:
-    virtual ~CAnimatedVolume();
-    void Set(CObjLocationCollisionData*, CObjLocationCollisionMap*);
-
-    unsigned char unknown04[28];
-    bool m_flag20;
-};
+#include "game/CAnimatedVolume.h"
 
 #include "game/CCharacterShadow.h"
 
@@ -330,7 +316,7 @@ void CAnimObject::UpdateAnimation(float dt) {
     }
     m_turn *= inv;
     if (m_volume)
-        m_volume->m_flag20 = false;
+        m_volume->m_valid = false;
 }
 
 void CAnimObject::SetMoveTarget(const CVector3& target) {

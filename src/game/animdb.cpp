@@ -22,40 +22,20 @@ void* g_ARAM_poolman;
 void* g_ARAM_pool;
 unsigned long g_ARAM_stack[2];
 
-struct AnimDatabaseGroup {
-    unsigned short objecttype;
-    unsigned long count;
-    AnimFileFormat_t* files[20];
-};
+#include "game/CAnimDatabase.h"
 
-class CAnimDatabase {
-public:
-    CAnimDatabase();
-    ~CAnimDatabase();
-    void Init();
-    void AddFile(AnimFileFormat_t*, CAnimDebugFile*);
-    int GetStateCallbackID(unsigned long, unsigned short);
-    void* GetStateInfo(unsigned long, unsigned short);
-    void GetStateAnimList(unsigned long, unsigned long, AnimFileStateAnimList_t*);
-    void GetTransList(unsigned long, unsigned long, AnimTranTransListArray_t*);
-    AnimFileFormat_t* GetFileFromFileNum(unsigned long, unsigned short);
+inline AnimDatabaseGroup* CAnimDatabase::FindGroup(unsigned long objecttype) {
+    int i;
+    AnimDatabaseGroup* group = 0;
 
-private:
-    AnimDatabaseGroup* FindGroup(unsigned long objecttype) {
-        int i;
-        AnimDatabaseGroup* group = 0;
-
-        for (i = 0; i < 2; i++) {
-            if (objecttype == m_groups[i].objecttype) {
-                group = &m_groups[i];
-                break;
-            }
+    for (i = 0; i < 2; i++) {
+        if (objecttype == m_groups[i].objecttype) {
+            group = &m_groups[i];
+            break;
         }
-        return group;
     }
-
-    AnimDatabaseGroup m_groups[2];
-};
+    return group;
+}
 
 AnimFileFormat_t* CAnimDatabase::GetFileFromFileNum(unsigned long objecttype, unsigned short filenum) {
     AnimDatabaseGroup* group = FindGroup(objecttype);

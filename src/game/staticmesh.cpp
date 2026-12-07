@@ -46,23 +46,11 @@
 extern "C" void* memset(void*, int, unsigned long);
 
 /* Inferred: a render tag: the next tag and its command words. */
-class CDmaTag {
-public:
-    CDmaTag* m_next;
-    unsigned long* m_data;
-};
+#include "game/CDmaTag.h"
 
 /* Inferred: the packet's write cursor at +8 and its templated append. */
-class CDmaPacket {
-public:
-    template <class T> void Add(const T& value) {
-        *(T*)m_cur = value;
-        m_cur += sizeof(T);
-    }
+#include "game/CDmaPacket.h"
 
-    unsigned char unknown00[8];
-    unsigned char* m_cur;
-};
 
 #include "game/CRenderList.h"
 
@@ -719,7 +707,7 @@ void CMSHMatBin::Link(CDmaTag* tag, CDmaPacket&) {
     int index = 0;
     CDmaTag* t = tag;
     while (t) {
-        unsigned long next = t->m_data[0];
+        unsigned long next = ((unsigned long*)t->m_data)[0];
         while (next) {
             int command = next;
             if (command == 1 || command == 2) {
@@ -755,8 +743,8 @@ void CMSHMatBin::Link(CDmaTag* tag, CDmaPacket&) {
                 g_CurrMaterial = 0;
                 CurIndexType = 0;
             }
-            GXLoadPosMtxImm((float(*)[4])&t->m_data[index], GX_PNMTX0);
-            MSHLightingView* lighting = (MSHLightingView*)&t->m_data[index + 12];
+            GXLoadPosMtxImm((float(*)[4])&((unsigned long*)t->m_data)[index], GX_PNMTX0);
+            MSHLightingView* lighting = (MSHLightingView*)&((unsigned long*)t->m_data)[index + 12];
             if (!(m_flags & 0x10)) {
                 int mask = 0;
                 for (int i = 0; i < 3; i++) {
@@ -796,7 +784,7 @@ void CMSHMatBin::Link(CDmaTag* tag, CDmaPacket&) {
                 GXSetChanAmbColor(GX_COLOR0A0, ambient);
                 GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
             }
-            MSHChunk* chunk = *(MSHChunk**)&t->m_data[index + 36];
+            MSHChunk* chunk = *(MSHChunk**)&((unsigned long*)t->m_data)[index + 36];
             CMSHMatBin* mat = chunk->material;
             MSHDisplayList* list = chunk->list;
             if (list) {
@@ -824,7 +812,7 @@ void CMSHMatBin::Link(CDmaTag* tag, CDmaPacket&) {
                 }
                 GXCallDisplayList(list->commands, list->count);
             }
-            next = *(unsigned long*)&t->m_data[index + 37];
+            next = *(unsigned long*)&((unsigned long*)t->m_data)[index + 37];
             index += 38;
         }
         t = t->m_next;

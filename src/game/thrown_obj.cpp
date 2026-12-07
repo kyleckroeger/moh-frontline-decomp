@@ -439,10 +439,8 @@ struct BOUNDVIEW {
     float key;
 };
 
-class CSurfaceType {
-public:
-    static int GetSoundIndex(int);
-};
+#include "game/CSurfaceType.h"
+
 
 extern const float CONTACT_EPSILON;
 void PlayImpactSound(unsigned short, unsigned short, CVector3, bool);

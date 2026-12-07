@@ -11,17 +11,11 @@
 // code with the default buffer); the original does not inline CheckDataCRC
 // into LoadData, which is kept in another fragment. The rest of the file is
 // not part of this unit.
-class CSoundSysLock {
-public:
-    CSoundSysLock();
-    ~CSoundSysLock();
-};
+#include "game/CSoundSysLock.h"
 
-class CSoundStream {
-public:
-    int GetVolume() const;
-    void FadeVolume(int, int);
-};
+
+#include "game/CSoundStream.h"
+
 
 extern CSoundStream* pSoundStream;
 

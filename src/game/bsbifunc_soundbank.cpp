@@ -39,10 +39,8 @@ class CSoldierObject;
 class CAIFilterRealPosition;
 struct _PropBSPLeaf;
 
-struct _ProximityData {
-    unsigned char unknown00[12];
-    _PropBSPLeaf* leaf;
-};
+#include "game/_ProximityData.h"
+
 
 #include "game/BSGO_Basic.h"
 

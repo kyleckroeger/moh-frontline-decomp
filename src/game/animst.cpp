@@ -21,13 +21,8 @@ struct AnimStCallbackTableView {
 
 #include "game/AnimFile.h"
 
-class CAnimDatabase {
-public:
-    void GetStateAnimList(unsigned long, unsigned long, AnimFileStateAnimList_t*);
-    int GetStateCallbackID(unsigned long, unsigned short);
+#include "game/CAnimDatabase.h"
 
-    unsigned char unknown00[176];
-};
 
 extern CAnimDatabase g_AnimDB;
 static AnimFileStateAnimList_t _AnimSt_pStatAnimList;

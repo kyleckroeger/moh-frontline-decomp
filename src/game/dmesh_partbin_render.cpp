@@ -15,11 +15,8 @@ class CDmaTag;
 
 
 /* Inferred: the packet's write cursor at +8. */
-class CDmaPacket {
-public:
-    unsigned char unknown00[8];
-    unsigned char* m_cur;
-};
+#include "game/CDmaPacket.h"
+
 
 #include "game/CRenderBin.h"
 

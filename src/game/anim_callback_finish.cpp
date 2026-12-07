@@ -28,11 +28,8 @@ void DebugMsg(const char*, ...);
 #include "game/CAnimated.h"
 
 
-class CAnimCallbacks {
-public:
-    static int animfinish_cb(unsigned short, void*);
-    static unsigned short _TurnFindTurnAnimInfo(AnimFileStateAnimList_t*, CAnimObject*, unsigned short, long*, float*, float*, float*, float*, float);
-};
+#include "game/CAnimCallbacks.h"
+
 
 unsigned short CAnimCallbacks::_TurnFindTurnAnimInfo(AnimFileStateAnimList_t* list, CAnimObject* object, unsigned short state, long* frames, float* duration, float* speed, float* value1, float* value2, float angle) {
     *frames = 0;

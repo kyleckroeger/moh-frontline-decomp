@@ -1,16 +1,8 @@
 // The animation module's start-up, user-opcode callbacks and the global
 // animation database. Callback signatures are inferred from the calls; their
 // return values are passed through.
-class CAnimDatabase {
-public:
-    CAnimDatabase();
-    ~CAnimDatabase();
-    void Init();
+#include "game/CAnimDatabase.h"
 
-private:
-    // Only the size (176 bytes, from the g_AnimDB symbol) is established.
-    unsigned char unknown00[176];
-};
 
 struct AnimHeaderView {
     short field00;

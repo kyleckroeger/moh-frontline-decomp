@@ -13,24 +13,11 @@
 // by the mangled symbols; the members are inferred (the owned objects are the shell's sprite and font,
 // the volumes are the audio options). FadeTheVolume itself is in ShellMenu_fade.cpp; the
 // rest of the file is not part of this unit.
-class CSoundSysLock {
-public:
-    CSoundSysLock();
-    ~CSoundSysLock();
-};
+#include "game/CSoundSysLock.h"
 
-class CSoundStream {
-public:
-    CSoundStream(int, int);
-    int QueueFile(const char*, int, int);
-    void SetVolume(int);
-    ~CSoundStream();
-    int GetVolume() const;
-    void FadeVolume(int, int);
-    void PurgeQueue();
 
-    unsigned char unknown00[32];
-};
+#include "game/CSoundStream.h"
+
 
 extern CSoundStream* pSoundStream;
 extern int g_soundStreamRequest;

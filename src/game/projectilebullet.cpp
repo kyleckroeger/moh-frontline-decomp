@@ -439,18 +439,10 @@ class ShapeFile;
 ShapeFile* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
 /* Inferred: a render tag's link and its tracer. */
-class CDmaTag {
-public:
-    CDmaTag* m_next;
-    STracer* m_tracer;
-};
+#include "game/CDmaTag.h"
 
 /* Inferred: the packet's write cursor at +8. */
-class CDmaPacket {
-public:
-    unsigned char unknown00[8];
-    unsigned char* m_cur;
-};
+#include "game/CDmaPacket.h"
 
 /* Inferred: a tracer's segment and width (40 bytes, added to the packet). */
 struct STracer {
@@ -975,7 +967,7 @@ void CProjectileBulletRenderBin::Link(CDmaTag* tag, CDmaPacket& packet) {
     for (CDmaTag* t = tag; t; t = t->m_next) {
         CVector3 verts[4];
         float matrix[3][4];
-        t->m_tracer->GetVerts(verts);
+        ((STracer*)t->m_data)->GetVerts(verts);
         g_WorldToCamera.GetGAMECUBEMatrix34(matrix);
         GXLoadPosMtxImm(matrix, GX_PNMTX0);
         GXSetCurrentMtx(GX_PNMTX0);

@@ -123,12 +123,7 @@ bool IsPointInTrigger(const CVector3& point, const TriggerObject_struct* trigger
 
 #include "game/PropBSP.h"
 
-struct _ProximityData {
-    unsigned char unknown00[4];
-    unsigned int mask;
-    unsigned char unknown08[4];
-    _PropBSPLeaf* leaf;
-};
+#include "game/_ProximityData.h"
 
 #include "game/BSGO_Basic.h"
 
@@ -163,7 +158,7 @@ void TriggerActivateMessages(BSGO_Basic* object, bool activate) {
     unsigned int bit;
     proximity = object->GetProximityData();
     bit = 1;
-    mask = proximity->mask;
+    mask = proximity->triggers;
     end = proximity->leaf->triggers + proximity->leaf->triggerCount;
     for (trigger = proximity->leaf->triggers; trigger != end; trigger++, bit <<= 1) {
         if (mask & bit)

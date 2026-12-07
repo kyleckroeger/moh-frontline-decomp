@@ -77,10 +77,8 @@ int File_Seek(int, int, ESeekOrigin);
 int File_Write(int, void*, int);
 int File_Close(int);
 
-class CFader {
-public:
-    static void Update(float);
-};
+#include "game/CFader.h"
+
 
 
 #include "game/CVector3.h"

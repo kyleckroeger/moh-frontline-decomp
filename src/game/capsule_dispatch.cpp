@@ -118,9 +118,8 @@ public:
     CLine3 m_axis;
 };
 
-class CAnimatedVolume : public CVolSphere {
-public:
-};
+#include "game/CAnimatedVolume.h"
+
 
 int CVolCapsule::TestCollision(CVector3 point, CCollision& collision, bool flag) const {
     float t;

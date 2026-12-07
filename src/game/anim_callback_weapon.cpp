@@ -39,11 +39,8 @@
 #include "game/AnimFile.h"
 #include "game/AnimRuntime.h"
 
-class CAnimCallbacks {
-public:
-    static int floco_cb(AnimFileStateAnimList_t*, unsigned short, AnimObjHdr_t*, AnimChannel_t*, void*, unsigned long, void*, float);
-    static int weapon_cb(AnimFileStateAnimList_t*, unsigned short, AnimObjHdr_t*, AnimChannel_t*, void*, unsigned long, void*, float);
-};
+#include "game/CAnimCallbacks.h"
+
 
 extern "C" int AnimChanStartAnim(AnimObjHdr_t*, AnimChannel_t*, void*, unsigned short, unsigned short, void*, float);
 extern "C" void AnimChanSwitchAnimByDuration(AnimObjHdr_t*, AnimChannel_t*, int, void*, int, unsigned short, void*);
@@ -68,12 +65,8 @@ struct FlocoStateInfoView {
     FlocoStepView steps[1];
 };
 
-class CAnimDatabase {
-public:
-    FlocoStateInfoView* GetStateInfo(unsigned long, unsigned short);
+#include "game/CAnimDatabase.h"
 
-    unsigned char unknown00[64];
-};
 
 extern CAnimDatabase g_AnimDB;
 extern const signed char _floco_anim_ranges[];
@@ -125,7 +118,7 @@ static inline void SelectFlocoStep(FlocoStateView* memory, FlocoStateInfoView* i
 
 int CAnimCallbacks::floco_cb(AnimFileStateAnimList_t* list, unsigned short state, AnimObjHdr_t* header,
                              AnimChannel_t* channel, void* user, unsigned long event, void* extra, float time) {
-    FlocoStateInfoView* info = g_AnimDB.GetStateInfo(state, header->kind);
+    FlocoStateInfoView* info = (FlocoStateInfoView*)(g_AnimDB.GetStateInfo(state, header->kind));
     FlocoStateView* memory = (FlocoStateView*)AnimStGetStateUserMemory(&((CAnimated*)user)->m_stateMachine, state);
     float durations[6];
     long type;

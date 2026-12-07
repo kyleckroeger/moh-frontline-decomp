@@ -53,13 +53,8 @@ public:
     float m_time;
 };
 
-class CFader {
-public:
-    static void Init(CRenderList*);
-    static void Update(float);
-    static void SetControl(CFaderControl*);
-    static void SetColor(CColor);
-};
+#include "game/CFader.h"
+
 
 static CFaderControl* g_pFaderControl;
 static CRenderList* g_pRenderList;

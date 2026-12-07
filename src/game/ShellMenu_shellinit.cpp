@@ -29,14 +29,7 @@ void LoadShellSoundModules();
 #include "game/CFont.h"
 #include "game/CScreen.h"
 
-class LoadElf {
-public:
-    static LoadElf* Get();
-    unsigned char unknown0000[12288];
-    int m_state;
-    int m_currentMission;
-    int m_currentStage;
-};
+#include "game/LoadElf.h"
 
 #include "game/CSprite.h"
 
@@ -82,8 +75,8 @@ static inline const char* StartScreen(char* name) {
     case 3:
         return "data/return.gsh";
     case 4: {
-        int stage = LoadElf::Get()->m_currentStage;
-        sprintf(name, "data/vict%d_%d.gsh", LoadElf::Get()->m_currentMission, stage);
+        int stage = LoadElf::Get()->m_stage;
+        sprintf(name, "data/vict%d_%d.gsh", LoadElf::Get()->m_mission, stage);
         return name;
     }
     }

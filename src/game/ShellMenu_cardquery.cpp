@@ -23,16 +23,11 @@ extern CSoundStream* pSoundStream;
 
 extern "C" unsigned long OSGetSoundMode(void);
 
-class CSoundSysLock {
-public:
-    CSoundSysLock();
-    ~CSoundSysLock();
-};
+#include "game/CSoundSysLock.h"
 
-class CSoundStream {
-public:
-    void SetVolume(int);
-};
+
+#include "game/CSoundStream.h"
+
 
 enum ESoundMode {};
 

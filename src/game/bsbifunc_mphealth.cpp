@@ -52,13 +52,8 @@ extern int g_promptMaxSize;
 extern int g_promptLineWidth;
 
 /* inferred: a built-in table entry (argument count at +12, words popped at +10) */
-struct BuiltInFunction {
-    unsigned char unknown00[10];
-    short m_pop;
-    short m_numArgs;
-    unsigned char unknown0e[2];
-};
-extern BuiltInFunction* g_pBuiltInFunctions;
+#include "game/BIFFile.h"
+extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
 
 /* inferred: the user message table (entries, count at +12) */
@@ -187,7 +182,7 @@ struct ScriptDataView {
 #include "game/TriggerObject_struct.h"
 
 void BIFunc_MPAddPlayerHealth(int** sp, void*) {
-    int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].m_numArgs;
+    int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
     BSObject* object = (BSObject*)*(*sp - (count - 1));
     int amount = *(*sp - (count - 2));
     CPlayerObject* player = object->basic->GetSceneNode()->AsPlayerObject();
@@ -211,6 +206,6 @@ void BIFunc_MPAddPlayerHealth(int** sp, void*) {
             displayPromptBuffer(player->m_viewport);
         }
     }
-    *sp -= g_pBuiltInFunctions[g_iCurrentBIFIndex].m_pop;
+    *sp -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     **sp = *(int*)&added;
 }

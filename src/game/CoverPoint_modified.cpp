@@ -48,18 +48,8 @@ inline void ChangeEndian(int& value) {
 #endif
 }
 
-struct CoverPointTypes {
-    int m_bits;
-    CoverPointTypes() {}
-    CoverPointTypes(const int& bits) : m_bits(bits) {}
-    CoverPointTypes& operator&=(const int& bits) { m_bits &= bits; return *this; }
-    CoverPointTypes& operator&=(const CoverPointTypes& o) { m_bits &= o.m_bits; return *this; }
-    CoverPointTypes operator&(const int& bits) const { return CoverPointTypes(m_bits & bits); }
-    CoverPointTypes operator&(const CoverPointTypes& o) const { return CoverPointTypes(m_bits & o.m_bits); }
-    CoverPointTypes& operator|=(const int& bits) { m_bits |= bits; return *this; }
-    CoverPointTypes& operator=(const CoverPointTypes& o) { m_bits = o.m_bits; return *this; }
-    CoverPointTypes operator|(const int& bits) const { CoverPointTypes t; t.m_bits = m_bits | bits; return t; }
-};
+#include "game/CoverPointTypes.h"
+
 
 class CCoverPoint {
 public:

@@ -43,12 +43,8 @@ extern CScene g_scene;
 
 #include "game/PropBSP.h"
 
-struct _ProximityData {
-    unsigned int previousTriggers;
-    unsigned int triggers;
-    _PropBSPLeaf* previousLeaf;
-    _PropBSPLeaf* leaf;
-};
+#include "game/_ProximityData.h"
+
 
 #include "game/BSGO_Basic.h"
 

@@ -10,33 +10,10 @@ void WaitScreen();
 void SendRenderList();
 void SoundSetVolumes(float, float);
 #include "game/CSprite.h"
-struct SSndStreamStatus {
-    unsigned char unknown00[12];
-};
-struct SSndStrmRequestStatus {
-    int m_state;
-    unsigned char unknown04[12];
-};
-class CSoundSysLock {
-public:
-    CSoundSysLock();
-    ~CSoundSysLock();
-};
-class CSoundStream {
-public:
-    CSoundStream(int, int);
-    ~CSoundStream();
-    int GetVolume() const;
-    void FadeVolume(int, int);
-    void SetVolume(int);
-    void Pause();
-    void Unpause();
-    void PurgeQueue();
-    int QueueFile(const char*, int, int);
-    void GetStatus(SSndStreamStatus&) const;
-    void GetRequestStatus(int, SSndStrmRequestStatus&) const;
-    unsigned char unknown00[32];
-};
+#include "game/CSoundSysLock.h"
+
+#include "game/CSoundStream.h"
+
 extern CSoundStream* pSoundStream;
 extern int g_soundStreamRequest;
 

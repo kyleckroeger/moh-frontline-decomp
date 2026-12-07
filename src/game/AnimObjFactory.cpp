@@ -50,7 +50,6 @@ extern "C" int stricmp(const char*, const char*);
 extern "C" int printf(const char*, ...);
 int CompareObjectDefinitions(const void*, const void*);
 
-enum EObjectClass {};
 enum ERenderPriority {};
 struct CharSkel_t;
 struct StaticMesh;
@@ -276,32 +275,7 @@ public:
     void SetWeaponName(const char*);
 };
 
-class CAnimObjectFactory {
-public:
-    CAnimObjectFactory();
-    void Init(unsigned long, char*);
-    void Shutdown();
-    void Reset();
-    void SetLargestObjectSize(int size);
-    void ReleaseObject(CAnimObject* object);
-    CAnimObject* AllocateObject(unsigned long, EObjectClass);
-    void InitPlayerWeaponFromLevelContentsStruct(LevelFileContentsStruct_*, int);
-    void InitAnimObjectFromLevelContentsStruct(LevelFileContentsStruct_*, int);
-
-    CAnimObjDef* m_entries;
-    char* m_pool;
-    CAnimObject* m_free;
-    union {
-        void* m_textures;
-        CTexturePack* m_texturePack;
-    };
-    int m_objectSize;
-    union {
-        int m_count;
-        unsigned int m_numDefs;
-    };
-    int m_maxObjects;
-};
+#include "game/CAnimObjectFactory.h"
 
 inline void* operator new(unsigned long, void* place) {
     return place;
@@ -345,7 +319,7 @@ CAnimObject* CAnimObjectFactory::AllocateObject(unsigned long id, EObjectClass t
     object = memory;
     CAnimObjDef key;
     key.m_id = id;
-    CAnimObjDef* entry = (CAnimObjDef*)bsearch(&key, m_entries, m_count, sizeof(CAnimObjDef), CompareObjectDefinitions);
+    CAnimObjDef* entry = (CAnimObjDef*)bsearch(&key, m_entries, m_numDefs, sizeof(CAnimObjDef), CompareObjectDefinitions);
     switch (type) {
     case 0:
         object = new (memory) CAnimObject;
@@ -656,8 +630,8 @@ void CAnimObjectFactory::Init(unsigned long maxObjects, char*) {
     bool cached;
     m_maxObjects = maxObjects;
     entry = TLT_FindNextResourceByType((TLTResourceID)13, 0);
-    m_textures = TLT_LoadFromRepository(TLT_RESOURCE_DATA(TLTLevelResource, entry)->texturePack.value, &size, &cached);
-    m_textures = new (m_textures) CTexturePack;
+    m_texturePack = (CTexturePack*)TLT_LoadFromRepository(TLT_RESOURCE_DATA(TLTLevelResource, entry)->texturePack.value, &size, &cached);
+    m_texturePack = new (m_texturePack) CTexturePack;
     count = 0;
     for (entry = TLT_FindNextResourceByType((TLTResourceID)9, 0); entry; entry = TLT_FindNextResourceByType((TLTResourceID)9, entry))
         count++;

@@ -25,11 +25,7 @@
 template <class T> T MathFunClamp(T, T, T);
 
 /* Inferred: a render tag: the next tag and the packet data. */
-class CDmaTag {
-public:
-    CDmaTag* m_next;
-    void* m_data;
-};
+#include "game/CDmaTag.h"
 
 /* Inferred: the viewport's normalised edges (the rest is not used here). */
 struct ViewportView {
@@ -63,16 +59,8 @@ struct CColor {
 };
 
 /* Inferred: the packet's write cursor at +8 and its templated append. */
-class CDmaPacket {
-public:
-    template <class T> void Add(const T& value) {
-        *(T*)m_cur = value;
-        m_cur += sizeof(T);
-    }
+#include "game/CDmaPacket.h"
 
-    unsigned char unknown00[8];
-    unsigned char* m_cur;
-};
 
 #include "game/FontFile.h"
 

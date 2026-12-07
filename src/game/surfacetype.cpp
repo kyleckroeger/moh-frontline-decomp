@@ -15,14 +15,8 @@ public:
     int particleCRC;
 };
 
-class CSurfaceType {
-public:
-    static bool IsShootThru(int);
-    static int GetSoundIndex(int);
-    static int GetParticleCRC(int);
-    static int GetDecalIndex(int);
-    static void InitClass(CDB*);
-};
+#include "game/CSurfaceType.h"
+
 
 static CDB* g_pCDB;
 

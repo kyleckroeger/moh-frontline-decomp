@@ -101,13 +101,7 @@ public:
 };
 
 /* inferred: the bullet-hit script event (24 bytes) */
-struct BulletHitEvent {
-    BSObject* m_shooter;
-    int m_damage;
-    int m_direction;
-    int m_damageType;
-    int m_location;
-};
+#include "game/BulletHitEvent.h"
 
 /* inferred: a collision contact's hit location (+36) */
 struct SClsnContact {
@@ -129,7 +123,7 @@ void CPlayerObject::HandleBulletCollision(CBullet* bullet, const CCollision& col
     if (projectile || grenade) {
         ISceneNode* firer = bullet->GetFiredBy();
         BulletHitEvent* event = (BulletHitEvent*)BSEventGetEventMemoryBlock(24);
-        event->m_damageType = bullet->GetDamageType();
+        event->m_type = bullet->GetDamageType();
         event->m_damage = bullet->GetDamage();
         if (firer)
             event->m_shooter = firer->GetScriptObject();
@@ -146,16 +140,16 @@ void CPlayerObject::HandleBulletCollision(CBullet* bullet, const CCollision& col
         float side = right.x * direction.x + right.y * direction.y + right.z * direction.z;
         if (side < -0.7071f) {
             m_ui.AddHitDirection(2);
-            event->m_direction = 3;
+            event->m_side = 3;
         } else if (side > 0.7071f) {
             m_ui.AddHitDirection(4);
-            event->m_direction = 2;
+            event->m_side = 2;
         } else if (front < 0.0f) {
             m_ui.AddHitDirection(1);
-            event->m_direction = 0;
+            event->m_side = 0;
         } else {
             m_ui.AddHitDirection(3);
-            event->m_direction = 1;
+            event->m_side = 1;
         }
         if (g_cheats.m_invincible)
             event->m_damage = 0;
@@ -165,8 +159,8 @@ void CPlayerObject::HandleBulletCollision(CBullet* bullet, const CCollision& col
             CPlayerObject* shooter = firer->AsPlayerObject();
             if (g_Shell.m_mp.friendlyFire == 0 && shooter->m_team == m_team)
                 event->m_damage = 0;
-            event->m_location = collision.m_contacts->m_location;
-            switch (event->m_location) {
+            event->m_part = collision.m_contacts->m_location;
+            switch (event->m_part) {
             case 3:
             case 4:
             case 5:
@@ -198,7 +192,7 @@ void CPlayerObject::HandleBulletCollision(CBullet* bullet, const CCollision& col
             CPlayerObject* attacker = event->m_shooter->basic->GetSceneNode()->AsPlayerObject();
             if (event->m_damage != 0 && *(int*)m_script->basic->GetScriptData() > 0) {
                 int location;
-                switch (event->m_location) {
+                switch (event->m_part) {
                 case 3:
                 case 4:
                 case 5:

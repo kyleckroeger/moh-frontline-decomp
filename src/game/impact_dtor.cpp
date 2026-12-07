@@ -133,10 +133,8 @@ struct SurfaceView {
 #include "game/SClsnContact.h"
 
 
-class CSurfaceType {
-public:
-    static bool IsShootThru(int);
-};
+#include "game/CSurfaceType.h"
+
 
 #include "game/CLine3.h"
 

@@ -47,11 +47,7 @@ template <class T> T MathFunClamp(T, T, T);
 enum ERenderPriority {};
 
 /* Inferred: a render tag: the next tag and the packet data. */
-class CDmaTag {
-public:
-    CDmaTag* m_next;
-    void* m_data;
-};
+#include "game/CDmaTag.h"
 
 /* Inferred: the viewport's normalised edges (the rest is not used here). */
 struct ViewportView {
@@ -97,16 +93,7 @@ struct PolyVertWords {
 };
 
 /* inferred: the packet's write cursor at +8 */
-class CDmaPacket {
-public:
-    template <class T> void Write(const T& value) {
-        *(T*)m_cursor = value;
-        m_cursor += sizeof(T);
-    }
-
-    unsigned char unknown00[8];
-    char* m_cursor;
-};
+#include "game/CDmaPacket.h"
 
 class CRenderList;
 
@@ -308,19 +295,19 @@ void CSprite::DrawPolyNoTex(_spritepolyvert* verts, int count, EPolyPrimType typ
 
 static inline void WriteVerts(CDmaPacket& packet, PolyVertWords* verts, int count) {
     for (int i = 0; i < count; i++)
-        packet.Write(verts[i]);
+        packet.Add(verts[i]);
 }
 
 int CSprite::Render(CDmaPacket& packet, void* data) {
     DrawContextView* context = (DrawContextView*)data;
     switch (context->m_polygon) {
     case 0:
-        packet.Write(*context);
+        packet.Add(*context);
         break;
     case 1: {
         int count = context->m_count;
         PolyVertWords* verts = (PolyVertWords*)context->m_verts;
-        packet.Write(*context);
+        packet.Add(*context);
         WriteVerts(packet, verts, count);
         break;
     }

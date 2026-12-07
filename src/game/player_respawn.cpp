@@ -86,18 +86,13 @@ struct Float3 {
 
 class IMovingSceneNode;
 class CBullet;
-enum EObjectClass {};
 
 #include "game/CSprite.h"
 #include "game/CScreen.h"
 #include "game/CPlayerWeaponObject.h"
 
-class CAnimObjectFactory {
-public:
-    CAnimObject* AllocateObject(unsigned long, EObjectClass);
+#include "game/CAnimObjectFactory.h"
 
-    unsigned char unknown00[16];
-};
 
 extern CAnimObjectFactory g_AnimObjFactory;
 

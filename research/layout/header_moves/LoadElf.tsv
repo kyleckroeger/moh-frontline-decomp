@@ -1,0 +1,4 @@
+unit	source	status	detail
+Moh2	scratch/try/Moh2/src/Moh2.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Moh2.cpp # ------------------------ #     673: elf->m_reason = reason;
+ShellMenu_load	scratch/try/ShellMenu_load/src/ShellMenu_load.cpp	kept	
+ShellMenu_shellinit	scratch/try/ShellMenu_shellinit/src/ShellMenu_shellinit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\ShellMenu_shellinit.cpp # --------------------------------------- #      79: int stage = LoadElf::Get()->m_currentStage;
