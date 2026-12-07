@@ -2773,3 +2773,11 @@ CMemoryCard.h; CShellMenu.h with 39 of 75 own views. Left, in order of value:
 - CMemoryCard: ShellMenu_card, _cardsize, _cardquery (callers' result types), MemoryCardGC (SDK CARDFileInfo).
 - CWeapon's 7 own views and the thrownbullet/projectilebullet/Moh2 views still wait on their own CVector3/ISceneNode
   views (try_header CWeapon: no_compile in the other classes' headers).
+- hA12 batch 1: player_beginupdate onto CVector3.h, CLine3.h, CMatrix.h, CPlayerObject.h, CPlayerWeaponObject.h and the
+  other shared headers (all own class views gone except the script/hier views CHierObjectView, ScriptNodeView,
+  PlayerScriptView). Carries `#pragma inline_max_total_size(6300)` under decision (at): without it BeginUpdate inlines
+  the CVector3 Add/Sub/Scale/Length the original calls. Config: 14 more weak duplicates (CVector3/CLine3/ISceneNode/
+  IMovingSceneNode/CStaticObject inlines, all weak elsewhere in the original), 4 more extab/extabindex stripped
+  objects; the two extra .sdata2 doubles (0.5, 3.0) from the weak copies sit after the pooled items, so the
+  pool references keep their offsets (scratch/port1/hA12/repool.py remaps them when they don't). hA11's WIP had
+  renamed the zoom turn scale (+0x3188) to m_flashScale; it is m_zoomTurnScale.

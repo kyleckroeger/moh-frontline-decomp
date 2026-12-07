@@ -805,7 +805,7 @@
     "src/game/plane_ctor.cpp": "7aee56bff805ef1115a9d56238266d91276c2956dc8d2d7b2befaea40b58a263",
     "src/game/player.cpp": "883769235ec8595c8caab97cf26eb853d030d0aa82c5bb0ef730345cc7cad592",
     "src/game/player_begincrouch.cpp": "2cdaaf49786276719e9a5dd7435421f66013878f548712479cb0f04b56c224e4",
-    "src/game/player_beginupdate.cpp": "55200752e1ee4298c9ba8e76f20e3fb07ede2aecb279de14b02454419864bf89",
+    "src/game/player_beginupdate.cpp": "1d899349171e0c1fa76f48edb0f0773993d94f9e64dd906d6a610373787d529e",
     "src/game/player_bounds.cpp": "aff52bd3464a966de3d4380ff701d52a72c6d738f52bcf69208c9f7e3f6232ca",
     "src/game/player_bullet.cpp": "520548c4c18b411739e52c33b5c22e683e9455e0ef36e347750ff729836f4597",
     "src/game/player_commit.cpp": "ccb865863d8d8e43b0990293d41f236bd8f0e4353f3ec6294612a05b098006c1",
@@ -2198,7 +2198,7 @@
     "config/GMFE69/plane_ctor.json": "79715ed7dd0f6d88fc002492492c922439a221eb717ce21c170d42fc57946502",
     "config/GMFE69/player.json": "d2c12a723095a5a9c84776d05f2362fce063b2dde6b3d746313f8071cf005eb1",
     "config/GMFE69/player_begincrouch.json": "18c5c65607a2e615b02495bf93a817fded61142d9b09a7fa27f9c226c3a90b4b",
-    "config/GMFE69/player_beginupdate.json": "0148e48a553e7646378a904beac98a944dda07cc8603303f45ca58a87103b7c6",
+    "config/GMFE69/player_beginupdate.json": "1a0341e68c74ef88f7c61d4d93412fff61c81a5033bd8ee3abb6e9fe8b099cb1",
     "config/GMFE69/player_bounds.json": "670b43a88c0f3aef640be5a21dea567f210618b1659277302c02266e98c10cfb",
     "config/GMFE69/player_bullet.json": "2f7506c86f8b130734ef21eba38021164191f08c9b868ae820d96a25dc92696c",
     "config/GMFE69/player_commit.json": "d5cfb2b057f3989a8bd3629dfbedb5dbdda37a8a53c011d47314c9bed303c364",
@@ -40594,8 +40594,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "a3c853c3bea585fd0f56d221f7caee9528a00f42daa280a98a91fa40a436125f",
-      "linked_sha256": "0fccb4bcc1e527637f8189e802a0111dc7e595c6986f371a411096e4153867d3"
+      "object_sha256": "b19f544f9b50164e7ed84950f87703560f28f161f0fc0b5ad50814c8e6bfaa18",
+      "linked_sha256": "18f31f24946e43d3b115b092736d0247ee73adb03d954042579d0d302b5be332"
     },
     {
       "id": "ShellMenu_update",

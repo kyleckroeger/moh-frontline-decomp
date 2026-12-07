@@ -50,7 +50,13 @@
       "size": 72,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 80
+      "linked_size": 104,
+      "stripped_objects": [
+        "@785",
+        "@811",
+        "@824",
+        "@843"
+      ]
     },
     {
       "name": "extabindex",
@@ -58,7 +64,13 @@
       "size": 12,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 24
+      "linked_size": 60,
+      "stripped_objects": [
+        "@786",
+        "@812",
+        "@825",
+        "@844"
+      ]
     },
     {
       "name": ".sbss",
@@ -152,7 +164,12 @@
     "pow": "0x80143960",
     "s_ClassInit__7CMatrix": "0x8034eab0",
     "sqrtf__3stdFf": "0x800a4d48",
-    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb": "0x8001c0fc"
+    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb": "0x8001c0fc",
+    "AsHierObject__10ISceneNodeFv": "0x8001afa0",
+    "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00",
+    "GetScriptObject__13CStaticObjectCFv": "0x8001f824",
+    "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType": "0x8001aed4",
+    "SetTMLocalToWorld__16IMovingSceneNodeFRC7CMatrix": "0x8001ae54"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -173,7 +190,20 @@
   "original_file": "player.cpp",
   "original_file_index": 6101,
   "weak_duplicates": [
+    "Add__8CVector3FRC8CVector3",
+    "AsHierObject__10ISceneNodeFv",
+    "GetPosition__10ISceneNodeCFR8CVector3",
+    "GetScriptObject__13CStaticObjectCFv",
+    "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",
+    "Length__8CVector3CFv",
+    "Normalize__8CVector3Fv",
+    "Scale__8CVector3FRC8CVector3f",
+    "SetTMLocalToWorld__16IMovingSceneNodeFRC7CMatrix",
+    "Sub__8CVector3FRC8CVector3RC8CVector3",
     "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb",
+    "__as__8CVector3FRC8CVector3",
+    "__ct__6CLine3F8CVector38CVector3",
+    "__ct__8CVector3Ffff",
     "__dt__6CLine3Fv"
   ],
   "pooled_sections": [
