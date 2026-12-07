@@ -96,31 +96,7 @@ void* DWI_alloc(const char*, int, int);
 #include "game/CVector3.h"
 
 
-class CMatrix {
-public:
-    /* The default argument is not known; it does not change this code. */
-    CMatrix(int unknown = 0) {
-        if (!s_ClassInit)
-            InitClass();
-    }
-    static void InitClass();
-    static bool s_ClassInit;
-
-    CMatrix& operator=(const CMatrix&);
-    void SetPos(CVector3);
-    void BuildTrans(CVector3);
-    void SetFront(CVector3);
-    void SetRight(CVector3);
-    void SetUp(CVector3);
-    CVector3 GetPos() const { return pos; }
-    CVector3 GetFront() const { return front; }
-    void GetGAMECUBEMatrix34(float (&)[3][4]) const;
-
-    CVector3 right;
-    CVector3 front;
-    CVector3 up;
-    CVector3 pos;
-};
+#include "game/CMatrix.h"
 
 class CLine3 {
 public:
@@ -504,7 +480,7 @@ public:
               ISceneNode*);
     void SetPosition(const CVector3& p) { m_matrix.SetPos(p); }
 
-    unsigned char unknown098[12];
+    unsigned char unknown0a0[4];                // CBullet is 0xa0 (CMatrix's 16-byte alignment)
     EProjectileBulletTypes m_type;
     ProjectileBulletProperties_struct* m_properties;
     ISceneNode* m_owner;

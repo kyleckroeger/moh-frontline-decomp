@@ -4,30 +4,14 @@
 // named by the mangled symbols; the members are inferred from offsets. The
 // object's position is the game's CVector3 (copied as a doubleword pair) and
 // is converted through an inferred inline constructor (as in
-// AIFilter_queries.cpp); the position class's member-wise copy constructor
-// and its 8-byte alignment (16-byte stack slots) are inferred. The rest of
-// the file is in other units.
+// AIFilter_queries.cpp, now CAIFilterRealVector3.h's); the target's copy is
+// written out through the (fff) constructor, z and y read first (decision
+// (cu)). The rest of the file is in other units.
 
 
 #include "game/CVector3.h"
 
-class CAIFilterRealPosition {
-public:
-    CAIFilterRealPosition() {}
-    CAIFilterRealPosition(CVector3 v) : x(v.d.v[0]), y(v.d.v[1]), z(v.d.v[2]) {}
-    CAIFilterRealPosition(const CAIFilterRealPosition& o) {
-        float x = o.x;
-        float y = o.y;
-        float z = o.z;
-        this->x = x;
-        this->y = y;
-        this->z = z;
-    }
-
-    float x;
-    float y;
-    float z;
-} __attribute__((aligned(8)));
+#include "game/CAIFilterRealVector3.h"
 
 class CAIFilterObject;
 
@@ -47,7 +31,9 @@ public:
 bool CAIObject::IsObjectReachable(const CAIFilterRealPosition& target) {
     CAIFilterRealPosition from(m_position);
     from.z += 0.4f;
-    CAIFilterRealPosition to = target;
+    float z = target.z;                         // the copy in the original's load order (decision (cu))
+    float y = target.y;
+    CAIFilterRealPosition to(target.x, y, z);
     to.z += 0.4f;
     return !CAIFilterGlobal::CheckCollisionLineToEnvironment(from, to, m_filter);
 }

@@ -50,14 +50,7 @@ struct MatchListView {
     aistatus_match* list;
 };
 
-class CAIFilterRealPosition {
-public:
-    CAIFilterRealPosition() {}
-    CAIFilterRealPosition(float ax, float az, float ay) { x = ax; y = ay; z = az; }
-    float x;
-    float y;
-    float z;
-};
+#include "game/CAIFilterRealPosition.h"
 
 class CAIObject {
 public:
@@ -164,7 +157,10 @@ void BIFunc_RegisterTargetCheck(int** stack, void* object) {
             if (other == self->m_target) {
                 self->SetupVisionSeekingMode(other, *(CAIFilterRealPosition*)((char*)self + 336), range);
             } else {
-                CAIFilterRealPosition point(((CAIFilterRealPosition*)((char*)other + 24))->x, ((CAIFilterRealPosition*)((char*)other + 24))->z, ((CAIFilterRealPosition*)((char*)other + 24))->y);
+                // the header's (fff) constructor; z and y are read first, as the original loads them (decision (cu))
+                float z = ((CAIFilterRealPosition*)((char*)other + 24))->z;
+                float y = ((CAIFilterRealPosition*)((char*)other + 24))->y;
+                CAIFilterRealPosition point(((CAIFilterRealPosition*)((char*)other + 24))->x, y, z);
                 point.z += 0.8f;
                 self->SetupVisionSeekingMode(other, point, range);
             }

@@ -8,7 +8,7 @@
 // font data accessors GetHeight, SetHeight, SetScale, GetScale, SetDepth (the
 // depth's bits stored as a float, as the image does through the stack),
 // GetColor and SetColor (the colour word copied, the result byte by byte
-// through the copy constructor). The file name is this project's; the
+// through the four-byte constructor). The file name is this project's; the
 // original record is font.cpp. CFont and its functions are named by the
 // mangled symbols; the records, members and viewport view are inferred, and
 // the hoisted declarations in Link follow the original's register use. CFont
@@ -36,25 +36,9 @@ struct ViewportView {
 
 extern ViewportView g_viewport;
 
-/* Inferred: a colour with a member-wise copy constructor (as in fader.cpp). */
-struct CColor {
-    CColor() {}
-    CColor(const CColor& c) {
-        unsigned char cr = c.r;
-        unsigned char cg = c.g;
-        unsigned char ca = c.a;
-        unsigned char cb = c.b;
-        r = cr;
-        g = cg;
-        b = cb;
-        a = ca;
-    }
+/* the shared colour (GetColor returns it byte by byte) */
+#include "game/CColor.h"
 
-    unsigned char r;
-    unsigned char g;
-    unsigned char b;
-    unsigned char a;
-};
 
 /* Inferred: the packet's write cursor at +8 and its templated append. */
 #include "game/CDmaPacket.h"
@@ -221,7 +205,7 @@ void CFont::SetDepth(unsigned long depth) {
 CColor CFont::GetColor() {
     CColor color;
     *(unsigned int*)&color = *(unsigned int*)&m_font->m_color;
-    return color;
+    return CColor(color.r, color.g, color.b, color.a);  // the original returns it byte by byte (decision (cu))
 }
 
 void CFont::SetColor(CColor color) {

@@ -4119,6 +4119,16 @@ Byte-neutral rename (anim_obj, world_object VERIFIED).
 - AIFilter_linechecks, AIFilter_collisiondist: their views derived the position from CVector3 so `CLine3 line(start,
   end)` sliced it; now `CLine3 line(*(const CVector3*)&start, *(const CVector3*)&end)` (ruling 5; pc-hazards.md).
 Still own views: alarm (calls the default constructor out of line: `CAIFilterRealPosition();` declared, not inline),
-bsbifunc_getobjinfo (CVector3-derived view with an operator= from CVector3 and `-=`), AIObject_reachable (its
-copy constructor loads x, y, z; through the header's, or written out at the call site in four spellings, two float
-registers swap), bsbifunc_corpse ((x, z, y) constructor). The other files only forward-declare the class.
+bsbifunc_getobjinfo (CVector3-derived view with an operator= from CVector3 and `-=`). The other files only
+forward-declare the class.
+
+### bsbifunc_corpse, AIObject_reachable, font_render, projectilebullet (hA17, 2026-12-07)
+- bsbifunc_corpse and AIObject_reachable onto CAIFilterRealPosition.h (reachable through CAIFilterRealVector3.h):
+  both copies are written out with the header's (fff) constructor, z and y read into locals first
+  (`float z = p.z; float y = p.y; CAIFilterRealPosition to(p.x, y, z);`, decision (cu)). corpse's view had an
+  (x, z, y) constructor, reachable's a copy constructor loading x, y, z; declaring y before z swaps two registers.
+- font_render onto CColor.h: GetColor returns `CColor(color.r, color.g, color.b, color.a)` (the original's byte by
+  byte return copy; its view had a member-wise copy constructor).
+- projectilebullet onto CMatrix.h: CMatrix's 16-byte alignment makes the unit's CBullet view 0xa0 bytes, so its
+  CProjectileBullet view's leading padding becomes `unknown0a0[4]` (as CBullet.h says: derived members from +0xa4);
+  stripped labels renumbered (fixweak).
