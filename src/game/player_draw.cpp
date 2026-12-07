@@ -69,19 +69,7 @@ extern PopUpMessageHandler* g_pPopUpMessageHandler[];
 #include "game/UserInterface.h"
 
 
-class CShellMenu {
-public:
-    unsigned char GetCrosshairStatus();
-
-    unsigned char unknown0000[5216];
-    struct {
-        unsigned char m_crosshair;
-        unsigned char unknown01[27];
-    } m_controllers[4];
-    unsigned char unknown1530[1196];
-};
-
-extern CShellMenu g_Shell;
+#include "game/CShellMenu.h"
 
 #include "game/Cheats.h"
 
@@ -142,7 +130,7 @@ void CPlayerObject::Draw(CDrawContext& context) {
         else if (m_usingMountedWeapon)
             crosshair = 0;
         if (g_bInMultiplayerMode)
-            showCrosshair = g_Shell.m_controllers[m_controller].m_crosshair != 0;
+            showCrosshair = g_Shell.m_mp.players[m_controller].crosshair != 0;
         else
             showCrosshair = g_Shell.GetCrosshairStatus() != 0;
         if (crosshair && !IsDisabled() && !weapon->reloading && !m_weaponHidden && (m_aiming || showCrosshair)) {

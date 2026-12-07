@@ -67,7 +67,7 @@ void UserInterface::DrawRadar() {
     CPlayerObject* other;
     CPlayerObject* player = g_scene.GetPlayer(m_player);
     int i;
-    if (g_bInMultiplayerMode && !g_Shell.m_mp.players[player->m_controller].advanced[4])
+    if (g_bInMultiplayerMode && !g_Shell.m_mp.players[player->m_controller].radar)
         return;
     CScreen* screen = CScreen::GetCurrent();
     int width = screen->GetWidth();

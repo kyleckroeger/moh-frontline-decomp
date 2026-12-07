@@ -141,7 +141,7 @@ void BIFunc_PlayerCanCookGrenades(int** stack, void* object) {
     bool canCook;
     if (g_bInMultiplayerMode) {
         int player = ((ISceneNode*)object)->AsPlayerObject()->m_controller;
-        canCook = g_Shell.m_mp.players[player].advanced[2] != 0;
+        canCook = g_Shell.m_mp.players[player].cookGrenades != 0;
     }
     else
         canCook = (unsigned char)g_Shell.m_options.m_settings[3] != 0;

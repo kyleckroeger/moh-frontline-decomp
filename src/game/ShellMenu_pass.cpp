@@ -7,17 +7,7 @@
 // file is not part of this unit.
 extern "C" void* memcpy(void*, const void*, unsigned long);
 
-class CShellMenu {
-public:
-    int PassSecretsToIStudio(int*);
-    int PassMedalStatusToIStudio(int*);
-    int PassLevelsRatingsToIStudio(int*);
-    int PassLevelsCompletedToIStudio(int*);
-    void GetSecretsStatus(int*);
-    void GetMedalStatus(int*);
-    void GetAllLevelsStarStatus(int*);
-    void GetLevelUnlockedStatus(int*);
-};
+#include "game/CShellMenu.h"
 
 int CShellMenu::PassSecretsToIStudio(int* out) {
     int status[10];

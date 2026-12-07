@@ -181,8 +181,12 @@ struct MPPlayerData {
     int id;
     int character;
     char name[11];
-    unsigned char advanced[5];              // +0x13: [2] grenade cooking (bsbifunc_random), [3] rumble
-                                            // (input_manager), [4] radar (UserInterface_radar)
+    // The "advanced" settings (ShellMenu_mp passes and sets them as one block of five), named by their readers:
+    unsigned char invertLook;               // +0x13 (player_beginupdate)
+    unsigned char crosshair;                // (player_draw)
+    unsigned char cookGrenades;             // (bsbifunc_random)
+    unsigned char rumble;                   // (input_manager)
+    unsigned char radar;                    // (UserInterface_radar)
     unsigned char controller;               // +0x18
 };
 

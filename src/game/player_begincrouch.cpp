@@ -126,25 +126,8 @@ extern CScene g_scene;
 #include "game/CCDBObject.h"
 
 
-enum EWeaponTypes {};
 
-class CShellMenu {
-public:
-    unsigned int Get_currentMission();
-    unsigned int Get_currentStage();
-    void SetPlayersFinishedLevelSuccessfully(int, int);
-    void SetPlayersFinishedLevelHealth(int, int, float);
-    void SetPlayersFinishedLevelAmmo(int, int, EWeaponTypes, unsigned int);
-
-    unsigned char unknown0000[15];
-    bool m_levelFinished;
-    unsigned char unknown0010[5132];
-    int m_mpMission;
-    int m_mpStage;
-    unsigned char unknown1424[1464];
-};
-
-extern CShellMenu g_Shell;
+#include "game/CShellMenu.h"
 
 class ShotCountView {
     unsigned char unknown00[12];
@@ -243,13 +226,13 @@ inline void SaveWeaponEntry(CWeapon* weapon, int i, int mission, int stage) {
 }
 
 void CPlayerObject::SetFinishedLevelData() {
-    if (!g_Shell.m_levelFinished)
+    if (!g_Shell.m_complete)
         return;
     int mission;
     int stage;
     if (g_bInMultiplayerMode) {
-        mission = g_Shell.m_mpMission;
-        stage = g_Shell.m_mpStage;
+        mission = g_Shell.m_mp.mission;
+        stage = g_Shell.m_mp.stage;
     } else {
         mission = g_Shell.Get_currentMission();
         stage = g_Shell.Get_currentStage();

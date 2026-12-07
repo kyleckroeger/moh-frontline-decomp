@@ -140,19 +140,7 @@ struct CHierObjectView {
 
 extern CInputManager g_inputMgr;
 
-class CShellMenu {
-public:
-    unsigned char Get_currentControllerSetting();
-    int PassPlayersMultiPlayerControllerValue(int);
-
-    unsigned char unknown0000[5215];
-    struct {
-        bool m_inverted;
-        unsigned char unknown01[27];
-    } m_controllers[4];
-};
-
-extern CShellMenu g_Shell;
+#include "game/CShellMenu.h"
 
 #include "game/Cheats.h"
 
@@ -343,7 +331,7 @@ void CPlayerObject::BeginUpdate(float dt) {
     if (m_aiming) {
         if (m_flag396_01) {
             if (g_bInMultiplayerMode) {
-                float invert = g_Shell.m_controllers[m_controller].m_inverted ? -1.0f : 1.0f;
+                float invert = g_Shell.m_mp.players[m_controller].invertLook ? -1.0f : 1.0f;
                 if (g_Shell.PassPlayersMultiPlayerControllerValue(m_controller) == 2)
                     pitchRate = 0.00035156251f * (invert * (float)g_inputMgr.GetValue(m_controller, 138));
                 else
@@ -562,7 +550,7 @@ void CPlayerObject::BeginUpdate(float dt) {
         if (m_flag396_01) {
             float invert;
             if (g_bInMultiplayerMode)
-                invert = g_Shell.m_controllers[m_controller].m_inverted ? -1.0f : 1.0f;
+                invert = g_Shell.m_mp.players[m_controller].invertLook ? -1.0f : 1.0f;
             else
                 invert = g_inputMgr.m_inverted ? -1.0f : 1.0f;
             pitchRate = 0.00035156251f * (invert * (float)g_inputMgr.GetValue(m_controller, 10));

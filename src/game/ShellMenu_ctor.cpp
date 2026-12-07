@@ -78,11 +78,11 @@ inline void CShellMenu::ResetPlayers() {
 
 inline void CShellMenu::ResetPlayer(int player) {
     unsigned short index = player;
-    m_mp.players[index].advanced[0] = 0;
-    m_mp.players[index].advanced[1] = 1;
-    m_mp.players[index].advanced[2] = 0;
-    m_mp.players[index].advanced[3] = 1;
-    m_mp.players[index].advanced[4] = 1;
+    m_mp.players[index].invertLook = 0;
+    m_mp.players[index].crosshair = 1;
+    m_mp.players[index].cookGrenades = 0;
+    m_mp.players[index].rumble = 1;
+    m_mp.players[index].radar = 1;
     m_mp.players[index].id = index;
     m_mp.players[index].character = index;
     m_mp.players[index].controller = 1;

@@ -2981,3 +2981,10 @@ scratch/port1/hC4/unionB.patch.
   its own fragment). briefing/credits had it as a file-local static instead; now the member. cardquery also defines
   SetLanguage (z3, same body as the ctor's). ShellMenu_sku: MPStatsView targets[] is MPPlayerStatsView victims[].
   header_change: 67 other CShellMenu.h/CMemoryCard.h users unchanged.
+- hB10 batch 5: MPPlayerData's five "advanced" bytes (+0x13..+0x17, which ShellMenu_mp passes and sets as one block)
+  are named by their readers: invertLook (player_beginupdate), crosshair (player_draw), cookGrenades (bsbifunc_random),
+  rumble (input_manager), radar (UserInterface_radar). player_draw, player_beginupdate (its m_controllers view was the
+  same records read at +0x145f with a 28-byte stride) and player_begincrouch (m_levelFinished is m_complete) onto
+  CShellMenu.h, their CPlayerObject side untouched (@N relabelled in beginupdate/begincrouch, (p)). header_change: 71
+  CShellMenu.h users unchanged. CShellMenu own views left: none in src/game (the 75 views, the 9 g_Shell views under
+  other names and ShellMenu_pass/_gallerymovie's method-only views are on the header); drafts keep theirs.

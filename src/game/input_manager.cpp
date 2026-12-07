@@ -206,7 +206,7 @@ void CInputManager::SetFeedback(unsigned long player, long a, long b, float c, f
     bool enabled = false;
 
     if (g_bInMultiplayerMode) {
-        if (g_Shell.m_mp.players[player].advanced[3])
+        if (g_Shell.m_mp.players[player].rumble)
             enabled = true;
     } else {
         enabled = m_feedback;

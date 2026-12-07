@@ -167,22 +167,22 @@ void CShellMenu::SetupPlayersMultiPlayerName(int player, char* name) {
 
 int CShellMenu::PassPlayersAdvancedMultiPlayerSettingToIStudio(int player, int* out) {
     int values[6];
-    values[0] = m_mp.players[player].advanced[0];
-    values[1] = m_mp.players[player].advanced[1];
-    values[2] = m_mp.players[player].advanced[2];
-    values[3] = m_mp.players[player].advanced[3];
-    values[4] = m_mp.players[player].advanced[4];
+    values[0] = m_mp.players[player].invertLook;
+    values[1] = m_mp.players[player].crosshair;
+    values[2] = m_mp.players[player].cookGrenades;
+    values[3] = m_mp.players[player].rumble;
+    values[4] = m_mp.players[player].radar;
     values[5] = m_mp.handicaps[player];
     memcpy(out, values, sizeof(values));
     return 6;
 }
 
 void CShellMenu::SetupPlayersAdvancedMultiPlayerSettings(int player, int* in) {
-    m_mp.players[player].advanced[0] = in[0];
-    m_mp.players[player].advanced[1] = in[1];
-    m_mp.players[player].advanced[2] = in[2];
-    m_mp.players[player].advanced[3] = in[3];
-    m_mp.players[player].advanced[4] = in[4];
+    m_mp.players[player].invertLook = in[0];
+    m_mp.players[player].crosshair = in[1];
+    m_mp.players[player].cookGrenades = in[2];
+    m_mp.players[player].rumble = in[3];
+    m_mp.players[player].radar = in[4];
     m_mp.handicaps[player] = in[5];
 }
 

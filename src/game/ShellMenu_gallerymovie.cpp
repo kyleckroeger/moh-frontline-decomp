@@ -3,11 +3,7 @@
 #include "ShellMenu_block.h"
 
 extern "C" int sprintf(char*, const char*, ...);
-class CShellMenu {
-public:
-    void PlayGalleryMovie(int, int, int, int);
-    void PlayCreditsSlideShow();
-};
+#include "game/CShellMenu.h"
 void CShellMenu::PlayGalleryMovie(int index, int type, int credits, int extras) {
     char name[64];
     if (credits) {
