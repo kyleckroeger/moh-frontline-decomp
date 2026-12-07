@@ -2687,3 +2687,18 @@ m_point, no user reads it), CoverPoint_modified, CoverPoint_peek, PathNodeList_c
   for PlayScriptedSound's bit-fields (sound.cpp's view added 2 bytes, unknown0e, that the records don't have). The
   nested EndianSwap helpers are declared inline and defined in soundtable.cpp (decision (z3)). All 4 own views gone:
   soundtable, sound (relabelled), weapon (relabelled), bsbifunc_soundoffset.
+
+### Where hA11 stopped (2026-12-07)
+Landed (image identical; hashes in research/log/autopilot.md): (am) CStaticObject is 0x280 (allocation evidence) and
+(an) the nested MotionFrame; collision (slot +0xe0 is Halt) and attachobject; AIFilter_tank_dtor/_player (the base
+table is a file duplicate too); (ao) base-at-0 casts (9 units on the real header, the rest in
+research/notes/pc-hazards.md); player, player_ctor, player_draw (player.cpp merge prerequisites); scene_now.
+Left (details and WIP paths: scratch/port1/hA11/notes.md):
+- player.cpp merge units: player_fastvec (CW can't explicitly instantiate only ~fast_vec; goes away with the merge),
+  player_begincrouch (WIP; its CLine3/CVector3 assignment addressing is hC's side), player_beginupdate (WIP; on the
+  headers it needs `#pragma inline_max_total_size(6300)`, which (ap) allows only in merged units, plus config
+  bookkeeping), player_vec_sub/_add (weak CVector3/CLine3 copies, z5).
+- scene_visit (CScene FindExclusion/SExclusionEntry::Matches as z3 inlines), AIFilter_soldier_dtor (needs
+  project_build to accept a file duplicate as a stripped_object: a tools/ change), CCamera users (CPlane API),
+  hierobject, bsbifunc_mmg (z5). thrown_obj/thrownbullet #define GAME_ISCENENODE_H over their own views, so shared
+  headers can't put ISceneNode-member inline bodies behind `#ifdef GAME_ISCENENODE_H` until they move.
