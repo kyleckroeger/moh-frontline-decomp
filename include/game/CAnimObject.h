@@ -188,7 +188,6 @@ public:
     bool m_stopped;
     unsigned char unknown24b6[2];
     CLightVolumeManager m_lightVolumes;     // +0x24b8
-    unsigned char unknown24bc[20];
     short m_surfaceSound;                   // +0x24d0
     unsigned char unknown24d2[6];
     CClsnInfo m_collisionStorage[128];      // +0x24d8

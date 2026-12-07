@@ -83,7 +83,7 @@ public:
     int m_value0cc;
     int m_value0d0;
     CLightVolumeManager m_lightVolumes;     // +0xd4
-    unsigned char unknown0d8[24];           // thrownbullet's view gives m_lightVolumes all 0x1c bytes
+    unsigned char unknown0ec[4];            // thrownbullet's view gives m_lightVolumes all 0x1c bytes
     CVector3 m_velocity;
     CVector3 m_launchVelocity;
     CVector3 m_normal;

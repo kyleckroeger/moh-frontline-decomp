@@ -11,9 +11,11 @@
 // over 10 time units (a fade already under way back to the new first volume
 // is reversed); Update runs the fade down; Reset, the destructor and the
 // constructor clear it. CLightVolumeManager, BPDLightVolume, BPDLight and the
-// blend globals are named by the symbols; the members, the layouts and the
-// direction-blend helper are inferred.
+// blend globals are named by the symbols; the members (the class is the
+// shared CLightVolumeManager.h), the layouts and the direction-blend helper
+// are inferred.
 #include "game/BPDRecords.h"
+#include "game/CLightVolumeManager.h"
 
 extern inline float sqrtf(float x)
 {
@@ -45,21 +47,6 @@ static BPDLightVolume g_BlendLightVolume = {{0.0f, 0.0f, 0.0f}, 0.0f, 0.0f, 0.0f
 class CLight {
 public:
     static BPDLightVolume* GetDefaultLightVolume();
-};
-
-class CLightVolumeManager {
-public:
-    BPDLightVolume* GetVolume();
-    void RemoveVolume(BPDLightVolume*);
-    void AddVolume(BPDLightVolume*);
-    void Update(float);
-    void Reset();
-    ~CLightVolumeManager();
-    CLightVolumeManager();
-
-    BPDLightVolume* m_volumes[4];
-    BPDLightVolume* m_previous;
-    float m_fade;
 };
 
 static inline void BlendDirection(float* dst, const float* src, float t) {

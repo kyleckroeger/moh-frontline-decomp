@@ -210,8 +210,8 @@ public:
     MotionFrame* m_keys;
     CLight* m_attachedLight;
     CVector3 m_attachOffset;
-    CLightVolumeManager m_lightVolumes;
-    unsigned char unknown264[28];
+    CLightVolumeManager m_lightVolumes;     // +0x260
+    unsigned char unknown278[8];
 };
 
 #endif

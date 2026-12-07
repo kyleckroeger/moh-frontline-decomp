@@ -3,12 +3,12 @@
 //
 // Evidence: the mangled names GetVolume__19CLightVolumeManagerFv, Update__19CLightVolumeManagerFf,
 // AddVolume/RemoveVolume__19CLightVolumeManagerFP14BPDLightVolume, Reset, and the out-of-line constructor and
-// destructor (__ct__/__dt__19CLightVolumeManagerFv; CAnimObject's constructor and destructor call them). Inferred: the size (4 bytes, the
-// space the CStaticObject views leave for it) and the member, not named by any view.
-// Open (hB8, 2026-12-07): the defining file, lightvolman_volumes.cpp, gives the class 24 bytes (m_volumes[4],
-// m_previous, m_fade) and thrownbullet's view 0x1c. The containers here keep the rest as padding right after it
-// (CStaticObject unknown264, CAnimObject unknown24bc, CThrownBullet unknown0d8); growing this class means shrinking
-// those in the same change.
+// destructor (__ct__/__dt__19CLightVolumeManagerFv; CAnimObject's constructor and destructor call them).
+// Inferred, not in any mangled name: the members and the size, 24 bytes, as the defining file
+// (lightvolman_volumes.cpp, decisions (c) and (as)) uses them: the four volumes the object is inside, the volume it
+// was lit by before, and the blend fraction between the two. Its containers: CStaticObject +0x260, CAnimObject
+// +0x24b8, CThrownBullet +0xd4 (thrownbullet's own view gives it 0x1c; the 4 bytes after it stay CThrownBullet
+// padding).
 #ifndef GAME_CLIGHTVOLUMEMANAGER_H
 #define GAME_CLIGHTVOLUMEMANAGER_H
 
@@ -24,7 +24,9 @@ public:
     void RemoveVolume(BPDLightVolume*);
     void Reset();
 
-    unsigned char unknown00[4];
+    BPDLightVolume* m_volumes[4];       // +0x00
+    BPDLightVolume* m_previous;         // +0x10
+    float m_fade;                       // +0x14
 };
 
 #endif

@@ -2662,3 +2662,9 @@ code passes the vectors as const CAIFilterRealPosition&; 8 of 18 views derive). 
 copies through CVector3Pair and the operators are view-only inlines. The three 0xc views (AIFilter_queries,
 AIFilter_soldier_movetarget, AISplinePath_astar) are not moved yet.
 Batch 1: bsbifunc_coverpoint, AISplinePath_prepare, AIObject_grenadeshot, CoverPoint_collision (18 -> 14 own views).
+- hB9 batch 2 (decision (as)): CLightVolumeManager is 24 bytes, as its defining file lightvolman_volumes.cpp uses it
+  (m_volumes[4], m_previous, m_fade); that unit now uses CLightVolumeManager.h instead of its own view. The three
+  containers' paddings shrink in the same change: CStaticObject unknown264[28] -> unknown278[8] (size stays 0x280,
+  (am); coordinated with hA11 in scratch/port1/hA11/notes.md), CAnimObject unknown24bc[20] removed (m_surfaceSound
+  stays +0x24d0), CThrownBullet unknown0d8[24] -> unknown0ec[4] (thrownbullet's own view gives the manager 0x1c; the
+  last 4 bytes stay CThrownBullet padding). header_change over the 110 includers of the four headers: unchanged.
