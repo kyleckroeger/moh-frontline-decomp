@@ -275,10 +275,10 @@ public:
         m_range = range;
         GXInitLightDistAttn(&m_light, 0.5f * range, 0.15f, 2);
     }
-    CVector3 UpRow() const { return m_tm.up; }
-    CVector3 ForwardRow() const { return m_tm.front; }
-    CVector3 RightRow() const { return m_tm.right; }
-    CVector3 PositionRow() const { return m_tm.pos; }
+    CVector3 UpRow() const { return *(const CVector3*)&m_tm.up; }
+    CVector3 ForwardRow() const { return *(const CVector3*)&m_tm.front; }
+    CVector3 RightRow() const { return *(const CVector3*)&m_tm.right; }
+    CVector3 PositionRow() const { return *(const CVector3*)&m_tm.pos; }
 
     int data24;
     int data28;

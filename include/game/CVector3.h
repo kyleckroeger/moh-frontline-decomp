@@ -49,24 +49,33 @@ public:
     // __as__, both constructors, Length, Normalize, Scale, Add, Sub, Abs, Cross and
     // DotDotDot of CVector3.
     CVector3() {}
-    CVector3(float ax, float ay, float az) { x = ax; y = ay; z = az; }          // original
+    CVector3(float ax, float ay, float az) { Set(ax, ay, az); }                 // original (cost: see above)
     // A record's 3-float position (BPD core `position`); inferred from bsbifunc_dump and bsbifunc_mpprompt
     // (decision (i), 2026-12-06). View-only (no symbol).
     CVector3(const float (&v)[3]) { x = v[0]; y = v[1]; z = v[2]; }
-    // operator= returns a reference: with a by-value return the inlined assignment keeps
-    // a dead copy on the stack that matched code doesn't have (e.g. CCamera::GetPosition).
-    // The original's one out-of-line __as__ does return by value; the unit that emits it
-    // keeps its own view (see research/layout/header_moves/CVector3.tsv).
+    // Inline costs (decision (al), 2026-12-07): under `-inline auto,deferred` with an inline budget CW
+    // inlines a function only when its cost is at most 32; player.cpp (BeginUpdate) shows the (fff)
+    // constructor and operator= out of line and the copies inlined. The (fff) constructor's body through
+    // Set (cost 38; the direct stores cost 28) and operator= returning by value, as the original's one
+    // out-of-line __as__ (player.cpp) does (cost 34; by reference 22), give exactly that set. Every
+    // includer compiles the same code either way (header_change: 322 users, 53 relabelled).
     // The copy constructor copies the plain base: the compiler moves it as two doubles (lfd/stfd
     // pairs, as the weak __ct__ at 80074bd8 does) but schedules and colours the inlined copy
     // like an implicit one. A cast copy through CVector3Pair (the earlier form) or no copy constructor at all
     // each break a different group of matched units (research/notes/cvector3-header-variants.md).
     CVector3(const CVector3& other) : CVector3Base(other) {}                     // original
+    // A CMatrix row (CMatrix.h, decision (al)): the same copy as the copy constructor.
+    CVector3(const CVector3Base& other) : CVector3Base(other) {}
     // operator= copies the whole union as one object, as the original's __as__ does
     // (`d = other.d`: lfd, lfd, stfd, stfd where nothing else is scheduled between). The
     // earlier pair cast (`*(CVector3Pair*)this = ...`) gave lfd/stfd/lfd/stfd heap-to-heap
     // (GenerateTestSplinePath); every unit on this header compiles the same code either way.
-    CVector3& operator=(const CVector3& other) {
+    CVector3 operator=(const CVector3& other) {
+        *(CVector3Data*)this = *(const CVector3Data*)&other;
+        return *this;
+    }
+    // Assignment from a CMatrix row; the same copy as operator= (decision (al)).
+    CVector3 operator=(const CVector3Base& other) {
         *(CVector3Data*)this = *(const CVector3Data*)&other;
         return *this;
     }

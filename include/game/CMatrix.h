@@ -1,6 +1,6 @@
 // CMatrix: the game's 4x4 matrix, shared by every file that uses it (PortReadiness step 3.3).
 //
-// Layout: four CVector3 rows, 64 bytes, 16-byte aligned (91 of the 148 matched views say
+// Layout: four rows (CVector3Base, see below), 64 bytes, 16-byte aligned (91 of the 148 matched views say
 // so, and 13 matched units lose their match without it: the original realigns the stack
 // for local matrices; s_TempMat is 16-aligned). player_ctor.cpp's CPlayerObject view puts
 // matrices at 8-aligned offsets (m_matrix518...) and loses its match with it: that view's
@@ -85,11 +85,11 @@ public:
 
     // Inferred: the original inlines these everywhere (no weak copies). By-value returns,
     // the most common form among the matched views.
-    CVector3 GetRight() const { return right; }
-    CVector3 GetFront() const { return front; }
-    CVector3 GetUp() const { return up; }
-    CVector3 GetPos() const { return pos; }
-    CVector3 GetRow(int i) const { return (&right)[i]; }
+    CVector3 GetRight() const { return (const CVector3&)right; }
+    CVector3 GetFront() const { return (const CVector3&)front; }
+    CVector3 GetUp() const { return (const CVector3&)up; }
+    CVector3 GetPos() const { return (const CVector3&)pos; }
+    CVector3 GetRow(int i) const { return ((const CVector3*)&right)[i]; }
     // View-only (no symbol; ruling 11): the front row into an out-parameter, through GetRow's temporary.
     // Name inferred from AIObject_visionseek and the CCoverPoint units.
     void GetFront(CVector3& v) const { v = GetRow(1); }
@@ -99,10 +99,15 @@ public:
         FastInverse(s_TempMat);
     }
 
-    CVector3 right;
-    CVector3 front;
-    CVector3 up;
-    CVector3 pos;
+    // The rows are CVector3's plain base (decision (al), 2026-12-07): with CVector3 rows each row's
+    // user default constructor makes CMatrix() cost 47 and the copy 40 in CW's inline budget, and
+    // player.cpp (-inline auto,deferred) shows both inlined, i.e. at most 32; plain rows cost 17/10.
+    // A row reads as a CVector3 through the getters or CVector3's converting constructor and
+    // assignment from CVector3Base (same code as a CVector3 copy; header_change: 322 users verified).
+    CVector3Base right;
+    CVector3Base front;
+    CVector3Base up;
+    CVector3Base pos;
 
     static bool s_ClassInit;                                             // original (.sbss)
     static CMatrix s_TempMat;                                            // original (.bss)

@@ -2572,3 +2572,14 @@ Left for the next hA agent (details: scratch/port1/hA10/notes.md):
   bsbifunc_obstacle (CStaticObject.h). The rest (CLight, CTankObject, CHierObject, CWorldObject, CAttachableObject
   without shared headers; hB-line units forward-declaring CWeapon/CAnimObject/CPlayerObject) are listed in
   research/notes/pc-hazards.md "Casts that assume a base class at offset 0".
+- hC2, decision (al) (mD's player.cpp merge request): the shared headers now have the inline costs the original
+  shows under `-inline auto,deferred` with an inline budget (inlined at cost <= 32; measured as
+  `#pragma inline_max_size(N)` flip points on a synthetic probe): CVector3's (fff) constructor writes through Set
+  (cost 28 -> 38), operator= returns by value as the original's one out-of-line __as__ (player.cpp) does (22 -> 36);
+  CMatrix's rows are `CVector3Base` (the plain base) instead of CVector3, so CMatrix() costs 17 (was 47) and its copy
+  10 (was 40). CVector3 gains `CVector3(const CVector3Base&)` and `operator=(const CVector3Base&)` (the same copies as
+  the copy constructor/operator=) so rows read as vectors as before. CBullet.h's row accessors go through the CMatrix
+  getters (thrown_obj, which keeps its own CVector3 view, includes CBullet.h); light and thrown_obj read rows with a
+  `*(const CVector3*)&m.row` cast (ruling 5), quaternion_matrix indexes `(const float (*)[4])&mtx.right`.
+  header_change on CMatrix.h + CVector3.h + CBullet.h: 325 users, 54 relabelled, 0 failed. The by-value operator=
+  no longer leaves a dead copy anywhere (the earlier note against it predates the whole-union copy).

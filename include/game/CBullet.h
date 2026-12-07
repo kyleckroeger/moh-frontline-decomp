@@ -46,10 +46,10 @@ public:
     virtual void Penetrate(const CCollision&);
     CBullet();
 
-    CVector3 UpRow() const { return m_tm.up; }
-    CVector3 RightRow() const { return m_tm.right; }
-    CVector3 FrontRow() const { return m_tm.front; }
-    CVector3 PositionRow() const { return m_tm.pos; }
+    CVector3 UpRow() const { return m_tm.GetUp(); }
+    CVector3 RightRow() const { return m_tm.GetRight(); }
+    CVector3 FrontRow() const { return m_tm.GetFront(); }
+    CVector3 PositionRow() const { return m_tm.GetPos(); }
 
     int data24;
     int data28;

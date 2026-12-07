@@ -8,7 +8,7 @@
 // sqrtf of game/msl_sqrtf.h) and Set stores the vector part then
 // the scalar. CQuaternion and CMatrix are named by the mangled symbols; the
 // member layout (scalar first) follows quaternion.cpp; the matrix is game/CMatrix.h,
-// indexed by row and column through its rows where the index is a variable. SetFromMatrix inlines Normalize, which is emitted after
+// indexed as a 4x4 float array where the index is a variable. SetFromMatrix inlines Normalize, which is emitted after
 // it, so this file is compiled with deferred inlining and the functions are
 // defined in reverse image order. Multiply, before this range, is not part of
 // this unit.
@@ -79,18 +79,18 @@ void CQuaternion::SetFromMatrix(const CMatrix& mtx) {
         if (mtx.front.y > mtx.right.x) {
             i = 1;
         }
-        if (mtx.up.z > (&mtx.right)[i][i]) {
+        if (mtx.up.z > ((const float (*)[4])&mtx.right)[i][i]) {
             i = 2;
         }
         int j = next[i];
         int k = next[j];
-        float s = sqrtf((&mtx.right)[i][i] - (&mtx.right)[j][j] - (&mtx.right)[k][k] + 1.0f);
+        float s = sqrtf(((const float (*)[4])&mtx.right)[i][i] - ((const float (*)[4])&mtx.right)[j][j] - ((const float (*)[4])&mtx.right)[k][k] + 1.0f);
         float* q[3] = {&x, &y, &z};
         *q[i] = s * 0.5f;
         s = 0.5f / s;
-        *q[j] = s * ((&mtx.right)[j][i] + (&mtx.right)[i][j]);
-        *q[k] = s * ((&mtx.right)[k][i] + (&mtx.right)[i][k]);
-        w = s * ((&mtx.right)[k][j] - (&mtx.right)[j][k]);
+        *q[j] = s * (((const float (*)[4])&mtx.right)[j][i] + ((const float (*)[4])&mtx.right)[i][j]);
+        *q[k] = s * (((const float (*)[4])&mtx.right)[k][i] + ((const float (*)[4])&mtx.right)[i][k]);
+        w = s * (((const float (*)[4])&mtx.right)[k][j] - ((const float (*)[4])&mtx.right)[j][k]);
     }
     Normalize();
 }

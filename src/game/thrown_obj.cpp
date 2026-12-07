@@ -30,6 +30,11 @@
 #define GAME_IMOVINGSCENENODE_H
 #include "game/msl_sqrtf.h"
 
+/* the shared CMatrix rows (game/CVector3.h is guarded out above) */
+struct CVector3Base {
+    float x, y, z, w;
+} __attribute__((aligned(8)));
+
 struct VECTOR3VIEW {
     float x;
     float y;
@@ -484,7 +489,7 @@ public:
         ((BOUNDVIEW*)data10)->key = high.v.x;
         ((BOUNDVIEW*)data18)->key = high.v.y;
     }
-    CVector3 PositionRow() const { return m_matrix.pos; }
+    CVector3 PositionRow() const { return *(const CVector3*)&m_matrix.pos; }
     void SaveState() {
         m_position = PositionRow();
         m_lastVelocity = m_velocity;
