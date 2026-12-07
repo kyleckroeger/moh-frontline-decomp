@@ -108,15 +108,8 @@ enum EScriptBulletType {};
 #include "game/IVolume.h"
 
 
-class CVolSphere : public IVolume {
-public:
-    CVolSphere(const CVector3& center, float radius) : m_radius(radius), m_center(center) {}
-    virtual ~CVolSphere();
+#include "game/CVolSphere.h"
 
-    unsigned char unknown04[8];
-    float m_radius;
-    CVector3 m_center;
-} __attribute__((aligned(8)));
 
 class CImpact : public dwi::IVisitor<ISceneNode> {
 public:

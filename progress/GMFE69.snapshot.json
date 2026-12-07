@@ -570,7 +570,7 @@
     "src/game/bsbifunc_dump.cpp": "267497be970ed5b312131700174ade74f8dfd79f6a2ae4dc2536966342bcd585",
     "src/game/bsbifunc_endsound.cpp": "5c556494073eafdb428d72939744da0e3378d634ace912aa36212527fe082d5d",
     "src/game/bsbifunc_events.cpp": "21d66f3984702eb9baa6f507cce0ecade4ab197566795179d70e77892d374eac",
-    "src/game/bsbifunc_explosion.cpp": "9bb6c6a60ac0e092b61c803ff76303218eca25a9ae671ae945028a2278d2ea1d",
+    "src/game/bsbifunc_explosion.cpp": "4df8cc85a75f9c6c8680993eec12d8a2a127fb659374b3d184e17fae53cabb86",
     "src/game/bsbifunc_floatingbone.cpp": "460f7afb5bf2ddff809146a81a5692337eadf8b8b2154c69fbcc7c98d3dd4de1",
     "src/game/bsbifunc_fog.cpp": "2f61569e70e65742924a7633f35be34b4048bdd4a4392d3ae59cd5f0db727029",
     "src/game/bsbifunc_fragcount.cpp": "454fa54b75a1b0486600c37e306f7d96357465695a2c55dbc24cb97024c000dc",
@@ -1831,7 +1831,7 @@
     "config/GMFE69/bsbifunc_dump.json": "b3954f1e7cdc0ee5b2976cbd9ba893895fa4eb3d9058031091a9100e60cfdab7",
     "config/GMFE69/bsbifunc_endsound.json": "e771da1d90cee00a28e086bd867f248b607536efed6ecb956e0e5e4ab5638751",
     "config/GMFE69/bsbifunc_events.json": "9b103c145369c392d459fd8f5568531cf52de1be54f87d893d2a96b97c45068d",
-    "config/GMFE69/bsbifunc_explosion.json": "9bb04d1d52b64d8985189827bbe143f2baf022c76c5a689fa6f01141ba369c83",
+    "config/GMFE69/bsbifunc_explosion.json": "be3be01a89a8b2b7e6401fc4ff62f55b49037c8c1721ac8960cf1b9cd07fff41",
     "config/GMFE69/bsbifunc_floatingbone.json": "eff1c70fe34021c37f5fa82ca79151c94f55ece463dbad7aa8c8bcf213163e4f",
     "config/GMFE69/bsbifunc_fog.json": "33af6e9ddf748ea1ecca380556c275dae60774dc994f2d3c2e632348a5196f32",
     "config/GMFE69/bsbifunc_fragcount.json": "9d47bb7d3de5befc5eb54d3d048c15b66af512c9ab47380326196a055b738e0e",
@@ -24921,8 +24921,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "5c27232c09c52bfe963986bcf1b14822aefde8c420d9ff8184ed7b6fd616d5a0",
-      "linked_sha256": "6c9fe03c0f026e5f0785f83c53f0ba74bec3b511d3b2e2c67e0de6e9164468e6"
+      "object_sha256": "4ea7f8dce7f639aa207252ff1b99ab1ac29d2d95f4e87de96af1a411ae3ee468",
+      "linked_sha256": "f208e92016e95415e72aa66b5b76b8efa394b7511c2a0b99a6a4e5a1b5c18de2"
     },
     {
       "id": "bsbifunc_translate",

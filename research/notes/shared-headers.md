@@ -1789,3 +1789,22 @@ ready, ISceneNode needs a hand rewrite); player_dtor, player_draw, Moh2 and the 
   Soldier_object_draw uses it too. bsbifunc_mpprompt, explosion_dtor (relabel), bsbifunc_obstacle onto
   CSoldierObject.h: the non-const GetAIDoodad is only declared in the header, bsbifunc_obstacle places its weak
   copy (as the original, 0x80032b00); animplayer links to it.
+- hB4 batch 5: bsbifunc_explosion onto CVolSphere.h (move_header).
+
+### Where hB4 stopped (2026-12-06)
+
+Own views left (files with a `class|struct X` definition that has a body, hB4's count; hB3's method may differ by a
+few): IVolume 16, CVolBox 10, CCDBObject 12, CVolSphere 9, CVolCapsule 15, CVolFiber 14, CParticleSystem 10,
+SClsnContact 6, CAIDoodad 3, CCharacterShadow 4, CAnimated 3, CAnimSkinned 1, CAnimMorph 1,
+CAIFilterSoldierObject 1, CAnimObject 19, CSoldierObject 16, CPlayerWeaponObject 13, CWeapon 21, CBullet 12,
+CLightVolumeManager 10. Header changes are cheap now: research/tools/header_change.py. Next, by expected yield:
+an anim-library header (AnimObjHdr_t, AnimChannel_t, AnimStInfo_t from animst/animchan/animwgt and the
+anim_callback views) plus CAnimatedPlayer.h from animplayer.cpp, which unblock anim_callback_init/_weapon; the
+key-function choice for CParticleSystem (particlesystem_cparticlesystem_dtor emits the unowned
+__vt__15CParticleSystem on the header); the CVolBox/CVolSphere "Linked source sections differ" units
+(compartment_intersect, fiber, cdbgeom_volbox_ctor, PathNodeList_disable, box_dispatch2, capsule_plane), which
+pass every move_header step but one; CSoldierObject's no_compile views (Soldier_object, _attach, _bounds, ...).
+Conventions used: a header declares an override first to choose the fragment that emits the class's table
+(CSoldierObject: Destroy, where its weak copies lie); members whose weak copy one fragment places in the
+original are declared only and defined __declspec(weak) there (CAnimObject's 14 by anim_obj, CSoldierObject's
+non-const GetAIDoodad by bsbifunc_obstacle, SetMood).
