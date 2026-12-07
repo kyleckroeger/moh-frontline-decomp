@@ -209,6 +209,14 @@ Coordinator decisions on dB3's questions (reversible):
 (r) A header's `GAME_PTR32(void)` slots stay where they belong; the temporary PC error per includer is accepted until
     the port adds `Ptr32<void>` (hand-off). No splitting headers only for that.
 
+hB3 done 12-06 19:25 (19454916..62be18b6: CAIFilterSoldierObject.h, CAnimated.h, DMRender.h, CAnimSkinned.h,
+CAnimMorph.h, CVector4.h; CCollision 2 -> 0 own views; CVolBox m_basis[3] -> m_basisX/Y/Z). Relaunched as hB4.
+Finding: inline additions to a shared header renumber `@N` labels in includers; fixable in config only with
+scratch/port1/hB3/relabel.py against a saved control object (decision (p) covers it).
+(s) Coordinator decision (reversible): units whose holder class embeds CAnimated/CAnimSkinned/CAnimMorph move together
+    with the holder class (CAnimObject, CSoldierObject) as combined moves in one landing. Owner: the hB line (hB4),
+    which made those headers; hA6 keeps its list.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
