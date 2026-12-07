@@ -195,7 +195,11 @@
   "original_file_index": 1440,
   "weak_duplicates": [
     "Create__7IVolumeCFv",
+    "GetEmbeddedHitReactionInfo__10BSGO_BasicFv",
     "GetExtents__7IVolumeCFR8CVector3R8CVector3",
+    "GetProximityData__10BSGO_BasicFv",
+    "GetSceneNode__10BSGO_BasicFv",
+    "GetScriptData__10BSGO_BasicFv",
     "TestCollision__7IVolumeCF8CVector3R10CCollisionb",
     "TestCollision__7IVolumeCFRC10CCDBObjectR10CCollisionb",
     "TestCollision__7IVolumeCFRC10CVolSphereR10CCollisionb",

@@ -39,41 +39,18 @@ public:
 #include "game/ISceneNode.h"
 
 
-struct BSObjectView {
+// the script object's queue identity at +16 (inferred)
+struct BSObject {
     unsigned char unknown00[16];
     int queueIdentity;
 };
 
-class BSGO_Basic {
-public:
-    BSObjectView* m_object;
-    unsigned char unknown04[8];
-
-    virtual void Destroy();
-    virtual int GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-    virtual void* GetProximityData(); /* result type not known */
-    virtual void* GetEmbeddedHitReactionInfo(); /* result type not known */
-
-};
-
+#include "game/BSGO_Player.h"
 #include "game/CPlayerObject.h"
 
 
-class BSObject;
 void DestroyBSObject(BSObject*);
 
-/* inferred: the player script object (see player_ctor.cpp), its player at +44 */
-class BSGO_Player : public BSGO_Basic {
-public:
-    virtual void Destroy();
-    virtual int GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-    virtual void* GetProximityData();
-
-    unsigned char unknown10[28];
-    CPlayerObject* m_player;
-};
 
 extern BSUtilObjectInstanceMemoryAllocator g_pVolumeAllocator;
 extern BSUtilObjectInstanceMemoryAllocator g_pAnimatedVolumeAllocator;
@@ -114,7 +91,7 @@ void DelayDestroyObject(BSGO_Basic* object) {
 
 void BSGO_Player::Destroy() {
     m_player->CleanUp();
-    DestroyBSObject((BSObject*)m_object);
+    DestroyBSObject(m_object);
     m_object = 0;
     m_player = 0;
 }

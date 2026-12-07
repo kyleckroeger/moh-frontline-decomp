@@ -2059,3 +2059,8 @@ library run-time records; 6 library units, CAnimated.h, anim_callback_weapon). L
 - Still own views of BSGO_Player: player_ctor (the CPlayerObject constructor: needs CPlayerObject +0x770 typed
   BSGO_Player, which waits on objcreate_collvol/_german/_volumes and bsbifunc_random moving off their BSGO_Basic
   views), objcreate_createplayer/_collvol/_german/_volumes.
+- objcreate_volumes onto BSGO_Player.h/BSGO_Basic.h (its BSGO_Basic, BSGO_Player and BSObjectView views gone; the
+  script object's queue identity at +16 is a local BSObject view, as other units define BSObject). BSGO_Basic::Destroy's
+  one weak copy, and with it __vt__10BSGO_Basic, sit after this fragment's volume pools, so BSGO_Basic.h declares
+  Destroy and objcreate_volumes defines it __declspec(weak) (decision (y)); every other BSGO_Basic.h user (64) is
+  unchanged. Its table now pulls BSGO_Basic's other four inline copies, listed as weak duplicates.

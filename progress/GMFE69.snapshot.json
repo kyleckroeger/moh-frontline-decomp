@@ -779,7 +779,7 @@
     "src/game/objcreate_setscript_volume.cpp": "12a3843e480d1d2090ce101d2718f0dc5195ec1cb8fe1af313a94a05700784d6",
     "src/game/objcreate_swap.cpp": "9061786dbac32c2721ff53e9f65294b6728639b8adb68ec3cb1e153941b19ff6",
     "src/game/objcreate_thrown.cpp": "b4c0f4a15ecfb37baf545449ae84907ce92d1d1b2a110856751f93b1517ce0bc",
-    "src/game/objcreate_volumes.cpp": "7e8e20c459b869931ded59c0feeca8918650310bb3a2d07aa9b37ddc0a57ba51",
+    "src/game/objcreate_volumes.cpp": "c1bba1ed76bef2b21f4e5b53cc620390a34b8de2c4b95eb252e5e575b1446823",
     "src/game/orient.cpp": "031b0d870db82013b99a554649dfe99038d03705b3309d14909ed0094ee43304",
     "src/game/particlesystem.cpp": "bfaf3334c320eb0cf4f054cab8c8c8d084969119f9ee57ba40ecb771a574e306",
     "src/game/particlesystem_active.cpp": "c6900100e25bc2343e8bc91544bd038ce33e62b4f8ee35b613f0ec891cd22913",
@@ -1282,7 +1282,7 @@
     "include/game/BIFFile.h": "2d2e5c9cd2e8d6aa48235116c20998ab04563e63604f765bd3a9ff18f2461745",
     "include/game/BPDFile.h": "3e9147bfd8cb9cec15fb611b4a859b41c6dafdb15507f7ae634364053eb32d7d",
     "include/game/BPDRecords.h": "44955b288d8248df3dc58e54e24ed7e3b3d5ae1e8a34a58923f326b7ca95030a",
-    "include/game/BSGO_Basic.h": "fd5e342c9143386947b256dae733f2f5cb13d2ec737fdb81f87ba4875722ed9e",
+    "include/game/BSGO_Basic.h": "2b7e8d8cffa9362ee4261af1617326a3a5016ce33722621b36465142ea62ba8f",
     "include/game/BSGO_Dummy.h": "d91a5f936342bf63655b68cafee9311a903cd7abc27b6d2f76f4ba33ddf7b5fe",
     "include/game/BSGO_Player.h": "3604e2d064970e2b14b01c801645418ccfcded270672ea79a7da99e7150b19d9",
     "include/game/CAIDoodad.h": "c1a7ee60691103bff6019de5b141ba067b101d4099176b4b86b74459f75dac85",
@@ -2146,7 +2146,7 @@
     "config/GMFE69/objcreate_setscript_volume.json": "571b30b8077c9731ccee7bc9e0b29f726b868a3cca8b3db50655c4a37f1fd10a",
     "config/GMFE69/objcreate_swap.json": "33bf2a8f55dda2bf5f77885624fb90d627ccf230122a5bc35f8a11557de92093",
     "config/GMFE69/objcreate_thrown.json": "5ab24a3d5f417377615ba33bfa1c6d542f4e99c70d877ef0b6ee34efe1225743",
-    "config/GMFE69/objcreate_volumes.json": "76c5753d89de14cb95b6c0abae45a4cc05ca980f7808e36f9dfe800a4fd454ed",
+    "config/GMFE69/objcreate_volumes.json": "79d63407da147e4683a2e5653b031992fb2e9efa8ef3904fb248b1a7d4d7783b",
     "config/GMFE69/odenotstub.json": "cde02d0bad08735240dc149deb947f684b59c706dfabe1fb3f4af2f61ebd0dd5",
     "config/GMFE69/orient.json": "72f98d12bf7b19da6ff9a44a8ce663105d3d9487243682393bb08cac62bb16bd",
     "config/GMFE69/pad.json": "076b7efcece6d1a3efc8eb45512acfb0d2b461306af9e3ee8cb7911de5f6af63",
@@ -22978,8 +22978,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "63d1a719ed0caa01ccb195793e34a7147b0867b27c717bdacd75ce710580647f",
-      "linked_sha256": "1257abccd9f8f9947249e2c06a0c75535d52035d0517d52e1d02419bd250b064"
+      "object_sha256": "a1f4058a43be3268c349ae686e60514f0ab8aadcab021497408c7d5dd7195c8d",
+      "linked_sha256": "6bb51c993ed2b7de64fbf707136b39e6b7f26f8f88ab4666dca3943e6015892f"
     },
     {
       "id": "particlesystem_emit",
