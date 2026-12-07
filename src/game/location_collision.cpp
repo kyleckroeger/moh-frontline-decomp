@@ -57,21 +57,7 @@ static ClsnMapEntry g_ClsnMap[21] = {
     ClsnMapEntry("co_HipFShape", 20, 4, true),
 };
 
-class CObjLocationCollisionMap {
-public:
-    struct LocationInfo {
-        LocationInfo() {}
-
-        int m_location;
-        int m_value;
-        bool m_flag;
-    };
-
-    CObjLocationCollisionMap(const CObjLocationCollisionData& data);
-
-    LocationInfo m_info[24];
-    int m_count;
-};
+#include "game/CObjLocationCollisionMap.h"
 
 static inline ClsnMapEntry* FindClsnMapEntry(const char* name) {
     ClsnMapEntry* entry = g_ClsnMap;
@@ -90,7 +76,7 @@ CObjLocationCollisionMap::CObjLocationCollisionMap(const CObjLocationCollisionDa
         strncpy(name, data.boxes[i].name, 31);
         ClsnMapEntry* entry = FindClsnMapEntry(name);
         m_info[i].m_location = entry->m_location;
-        m_info[i].m_value = entry->m_value;
-        m_info[i].m_flag = entry->m_flag;
+        m_info[i].m_priority = entry->m_value;
+        m_info[i].m_enabled = entry->m_flag;
     }
 }

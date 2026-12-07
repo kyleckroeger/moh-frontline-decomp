@@ -7,17 +7,8 @@
 // __declspec(weak). The rest of the file is not part of this unit.
 #include "game/SProfileBin.h"
 
-struct SProfHistBin {
-    SProfHistBin();
+#include "game/SProfHistBin.h"
 
-    short m_value0;
-    short m_value2;
-    short m_value4;
-    short m_value6;
-    short m_value8;
-    short m_valueA;
-    SProfileBin m_bins[300];
-};
 
 SProfHistBin::SProfHistBin()
     : m_value0(-1), m_value2(-1), m_value4(-1), m_value6(-1), m_value8(-1), m_valueA(-1) {

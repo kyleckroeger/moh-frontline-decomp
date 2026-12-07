@@ -80,9 +80,8 @@ struct UISScreen_t {
     };
 };
 
-struct UISParam_t {
-    unsigned long value;
-};
+#include "game/UISParam_t.h"
+
 
 /* inferred: a word stack's state (the stack pointer at +12) */
 struct UISStackInfo_t {

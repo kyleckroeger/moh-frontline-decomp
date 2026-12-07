@@ -84,12 +84,7 @@ void CreateDumpObject(const CVector3&, const CQuaternion&, int, int);
 // shooter's node, its GetScriptData the shot counter.
 #include "game/BSObject.h"
 
-struct BS_STRUCT_HitByBulletInfo_struct {
-    BSObject* source;
-    int hit;
-    unsigned char unknown08[8];
-    unsigned int location;
-};
+#include "game/BS_STRUCT_HitByBulletInfo_struct.h"
 
 void CPlayerObject::DropMPDumpObject() {
     CPlayerWeaponObject* weapon = m_weapons[m_currentWeapon];
@@ -104,10 +99,10 @@ void CPlayerObject::DropMPDumpObject() {
 }
 
 void CPlayerObject::SetMPShotLocation(BS_STRUCT_HitByBulletInfo_struct* info) {
-    CPlayerObject* shooter = info->source->basic->GetSceneNode()->AsPlayerObject();
-    if (info->hit && *(int*)m_script->basic->GetScriptData() > 0) {
+    CPlayerObject* shooter = info->m_shooter->basic->GetSceneNode()->AsPlayerObject();
+    if (info->m_damage && *(int*)m_script->basic->GetScriptData() > 0) {
         int location;
-        switch (info->location) {
+        switch (info->m_part) {
         case 3:
         case 4:
         case 5:

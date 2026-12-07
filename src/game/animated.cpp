@@ -162,42 +162,8 @@ void DebugMsg(const char*, ...);
 void* DWI_alloc(const char*, int, int);
 
 // Inferred views of the cache's buffers: 16-byte and 48-byte elements.
-struct AnimCacheVectorView {
-    unsigned char unknown00[16];
-};
-struct AnimCacheMatrixView {
-    unsigned char unknown00[48];
-};
-struct AnimCacheEntryView {
-    void* key;
-    int age;
-};
-struct AnimCacheSlotView {
-    AnimCacheSlotView(AnimCacheVectorView* v, AnimCacheMatrixView* m) : vectors(v), matrices(m) {}
+#include "game/CAnimMatrixCache.h"
 
-    AnimCacheVectorView* vectors;
-    AnimCacheMatrixView* matrices;
-};
-
-class CAnimMatrixCache {
-public:
-    CAnimMatrixCache(int, int, int);
-    AnimCacheSlotView GetEntry(void*, bool&);
-    void Update();
-
-    AnimCacheSlotView Slot(int index) {
-        return AnimCacheSlotView(m_vectors[m_buffer] + index * m_vectorCount,
-                                 m_matrices[m_buffer] + index * m_matrixCount);
-    }
-
-    int m_count;
-    int m_vectorCount;
-    int m_matrixCount;
-    int m_buffer;
-    AnimCacheEntryView* m_entries;
-    AnimCacheVectorView* m_vectors[2];
-    AnimCacheMatrixView* m_matrices[2];
-};
 
 static inline float LengthSq(const CVector3& v) { return v.x * v.x + v.y * v.y + v.z * v.z; }
 
@@ -413,14 +379,14 @@ CAnimMatrixCache::CAnimMatrixCache(int count, int vectorCount, int matrixCount) 
     m_vectorCount = vectorCount;
     m_matrixCount = matrixCount;
     m_buffer = 0;
-    m_entries = (AnimCacheEntryView*)DWI_alloc("Animation Matrix Cache", m_count * sizeof(AnimCacheEntryView), 1024);
+    m_entries = (AnimCacheEntry*)DWI_alloc("Animation Matrix Cache", m_count * sizeof(AnimCacheEntry), 1024);
     for (int i = 0; i < m_count; i++) {
         m_entries[i].key = 0;
         m_entries[i].age = 0;
     }
     m_vectors[0] = 0;
     m_vectors[1] = 0;
-    m_matrices[0] = (AnimCacheMatrixView*)DWI_alloc("Animation Matrix buffer 0", m_matrixCount * (m_count * sizeof(AnimCacheMatrixView)), 1024);
+    m_matrices[0] = (AnimCacheMatrix*)DWI_alloc("Animation Matrix buffer 0", m_matrixCount * (m_count * sizeof(AnimCacheMatrix)), 1024);
     m_matrices[1] = 0;
 }
 
@@ -432,7 +398,7 @@ void CAnimMatrixCache::Update() {
     }
 }
 
-AnimCacheSlotView CAnimMatrixCache::GetEntry(void* key, bool& created) {
+AnimCacheSlot CAnimMatrixCache::GetEntry(void* key, bool& created) {
     int oldest = 0;
     int oldestAge = 0;
 

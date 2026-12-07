@@ -65,9 +65,8 @@ float* UISGetColorAdditive(void);
 char* strstr(const char*, const char*);
 }
 
-struct UISParam_t {
-    long value;
-};
+#include "game/UISParam_t.h"
+
 
 struct TibVertex_t {
     float x0;

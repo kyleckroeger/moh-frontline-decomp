@@ -15,16 +15,11 @@ unsigned long strlen(const char*);
 // The header's prime table (unused here; this file's .rodata starts with it).
 #include "game/DwiHashMap.h"
 
-struct UISParam_t {
-    long value;
-};
+#include "game/UISParam_t.h"
+
 
 // A string argument: its length and text.
-struct UISString_t {
-    int unknown0;
-    int length;
-    char* text;
-};
+#include "game/UISString_t.h"
 
 void DebugMsg(const char*, ...);
 void AEMS_SendEvent(void*);
@@ -241,18 +236,18 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
     case 270: {
         unsigned int unused;
         DebugMsg("Memory Card Get Next Save Game %d %d\n", in[0].value, in[1].value);
-        out->value = g_Shell.MemoryCardGetNextSaveGame(in[0].value - 1, (unsigned int*)in[1].value, &unused, PARAM_STRING(2)->text);
-        PARAM_STRING(2)->length = strlen(PARAM_STRING(2)->text);
+        out->value = g_Shell.MemoryCardGetNextSaveGame(in[0].value - 1, (unsigned int*)in[1].value, &unused, PARAM_STRING(2)->chars);
+        PARAM_STRING(2)->length = strlen(PARAM_STRING(2)->chars);
         if (out->value == 1)
-            DebugMsg("Memory Card Get Next Save Game returning %s\n", PARAM_STRING(2)->text);
+            DebugMsg("Memory Card Get Next Save Game returning %s\n", PARAM_STRING(2)->chars);
         else
             DebugMsg("Memory Card Get Next Save Game returning no more games\n");
         break;
     }
     case 280:
-        DebugMsg("Memory Card Save Game %d %d %s\n", in[0].value, in[1].value, PARAM_STRING(2)->text);
+        DebugMsg("Memory Card Save Game %d %d %s\n", in[0].value, in[1].value, PARAM_STRING(2)->chars);
         DisableReset = 1;
-        out->value = g_Shell.MemoryCardSaveGame(in[0].value - 1, in[1].value, PARAM_STRING(2)->text);
+        out->value = g_Shell.MemoryCardSaveGame(in[0].value - 1, in[1].value, PARAM_STRING(2)->chars);
         DisableReset = 0;
         break;
     case 285:
@@ -298,8 +293,8 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
         break;
     case 165:
         DebugMsg("Getting Evaluation messages\n");
-        strcpy(PARAM_STRING(0)->text, g_Shell.GetWeaponMessage());
-        strcpy(PARAM_STRING(1)->text, g_Shell.GetEvalMessage());
+        strcpy(PARAM_STRING(0)->chars, g_Shell.GetWeaponMessage());
+        strcpy(PARAM_STRING(1)->chars, g_Shell.GetEvalMessage());
         break;
     case 190:
         out->value = g_Shell.PassLevelsCompletedToIStudio((int*)in[0].value);
@@ -392,12 +387,12 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
             g_Shell.m_flag218_20 = 1;
         break;
     case 10:
-        out->value = g_Shell.CheckIfValidPassword(PARAM_STRING(0)->text);
+        out->value = g_Shell.CheckIfValidPassword(PARAM_STRING(0)->chars);
         break;
     case 155:
         DebugMsg("Getting total player stat in the suitcase\n");
-        strcpy(PARAM_STRING(0)->text, g_Shell.GetWeaponMessageForTotalStats());
-        strcpy(PARAM_STRING(1)->text, g_Shell.GetEvalMessageForTotalStats());
+        strcpy(PARAM_STRING(0)->chars, g_Shell.GetWeaponMessageForTotalStats());
+        strcpy(PARAM_STRING(1)->chars, g_Shell.GetEvalMessageForTotalStats());
         break;
     case 330: {
         DebugMsg("Getting level to retry again\n");
@@ -541,8 +536,8 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
         out->value = g_Shell.MemoryCardNumFilesFree(in[0].value - 1);
         break;
     case 603:
-        g_Shell.MemoryCardGetCorruptFileName(PARAM_STRING(0)->text, in[1].value - 1);
-        PARAM_STRING(0)->length = strlen(PARAM_STRING(0)->text);
+        g_Shell.MemoryCardGetCorruptFileName(PARAM_STRING(0)->chars, in[1].value - 1);
+        PARAM_STRING(0)->length = strlen(PARAM_STRING(0)->chars);
         break;
     case 367:
         g_Shell.SetupPlayersAdvancedMultiPlayerSettings(in[0].value - 1, (int*)in[1].value);
@@ -551,10 +546,10 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
         g_Shell.PassPlayersAdvancedMultiPlayerSettingToIStudio(in[0].value - 1, (int*)in[1].value);
         break;
     case 382:
-        g_Shell.PassPlayersMultiPlayerName(in[0].value - 1, PARAM_STRING(1)->text);
+        g_Shell.PassPlayersMultiPlayerName(in[0].value - 1, PARAM_STRING(1)->chars);
         break;
     case 384:
-        g_Shell.SetupPlayersMultiPlayerName(in[0].value - 1, PARAM_STRING(1)->text);
+        g_Shell.SetupPlayersMultiPlayerName(in[0].value - 1, PARAM_STRING(1)->chars);
         break;
     case 386:
         g_Shell.PassPlayersModelAndTeamColorSettingForMultiplayer(in[0].value - 1, (int*)in[1].value);
@@ -599,14 +594,14 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
         g_Shell.PassMP_StatsToIStudio(in[0].value - 1, (int*)in[1].value);
         break;
     case 404:
-        g_Shell.PassMP_PrefWeaponNameToIStudio(in[0].value - 1, PARAM_STRING(1)->text);
+        g_Shell.PassMP_PrefWeaponNameToIStudio(in[0].value - 1, PARAM_STRING(1)->chars);
         break;
     case 406:
-        g_Shell.PassMP_PrefTargetToIStudio(in[0].value - 1, PARAM_STRING(1)->text);
+        g_Shell.PassMP_PrefTargetToIStudio(in[0].value - 1, PARAM_STRING(1)->chars);
         out->value = 1;
         break;
     case 408:
-        g_Shell.PassMP_PrefHitLocationToIStudio(in[0].value - 1, PARAM_STRING(1)->text);
+        g_Shell.PassMP_PrefHitLocationToIStudio(in[0].value - 1, PARAM_STRING(1)->chars);
         break;
     case 414:
         DebugMsg("GM_MULTI_RESTART_GAME \n");

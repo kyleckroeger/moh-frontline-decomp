@@ -66,36 +66,18 @@ class CRenderBin;
 
 /* Inferred: a decal's four vertices (position, colour, texture coordinates)
    and the next decal of its bin. */
-struct SDecalVertex {
-    float x, y, z;
-    unsigned char r, g, b, a;
-    float u, v;
-};
+#include "game/BulletDecal.h"
 
 /* Inferred inline helper (the name is this project's). */
 inline void SendVertex(const SDecalVertex& v) {
     GXPosition3f32(v.x, v.y, v.z);
-    GXColor4u8(v.r, v.g, v.b, v.a);
+    GXColor4u8(v.color.r, v.color.g, v.color.b, v.color.a);
     GXTexCoord2f32(v.u, v.v);
 }
 
-struct BulletDecal {
-    SDecalVertex m_vertices[4];
-    BulletDecal* m_next;
-};
 
-class CBulletDecalTextureBin : public CUcodeRenderBin {
-public:
-    virtual ~CBulletDecalTextureBin();
-    virtual int Render(CDmaPacket&, void*);
-    virtual void Link(CDmaTag*, CDmaPacket&);
-    virtual bool IsUsed();
+#include "game/CBulletDecalTextureBin.h"
 
-    int m_count;
-    BulletDecal* m_decals;
-    CTexture m_texture;
-    int unknown68;
-};
 
 class CBulletDecalManager : public ISceneNode, public CUcodeRenderBin {
 public:

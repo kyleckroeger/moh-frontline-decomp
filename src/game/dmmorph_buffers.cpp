@@ -7,33 +7,8 @@
 // of this unit.
 extern "C" void MEM_free(void*);
 
-class CMemBuffer {
-public:
-    CMemBuffer();
-    ~CMemBuffer();
+#include "game/CBlendBufferCache.h"
 
-    void* m_data;
-    int m_size;
-    int m_used;
-    bool m_owned;
-};
-
-class CBlendBufferCache {
-public:
-    class BufferCacheData {
-    public:
-        BufferCacheData();
-
-        void* m_owner;
-        int m_frame;
-        CMemBuffer m_buffers[2];
-    };
-
-    ~CBlendBufferCache();
-
-    unsigned char unknown00[12];
-    BufferCacheData* m_entries;
-};
 
 CMemBuffer::~CMemBuffer() {
     if (m_owned)

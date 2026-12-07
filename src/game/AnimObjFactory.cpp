@@ -95,12 +95,7 @@ public:
 void EndianSwap(CObjLocationCollisionData&);
 void EndianSwap(CObjLocationCollisionBox&);
 
-class CObjLocationCollisionMap {
-public:
-    CObjLocationCollisionMap(const CObjLocationCollisionData&);
-
-    unsigned char unknown000[0x124];
-};
+#include "game/CObjLocationCollisionMap.h"
 
 #include "game/CTexturePack.h"
 

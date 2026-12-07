@@ -46,33 +46,8 @@ bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 
 
-class CAttachableObject : public CStaticObject {
-public:
-    virtual ~CAttachableObject() {}
-    CAttachableObject(CStaticMesh*, int, int, int, int, int, CStaticObject::MotionFrame*);
-    CAttachableObject();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void AttemptUpdate(float);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual bool IsVisible(CDrawContext&) const;
-    virtual int GetObjectType() const { return 1; }
+#include "game/CAttachableObject.h"
 
-    void UpdateAttachedObjects();
-    bool DetachObject(ISceneNode*);
-    int AttachObject(CAnimObject*, int);
-    int AttachObject(CPlayerObject*, int, bool);
-    int AttachObject(CStaticObject*, int);
-    void UpdateAttachedObject(int);
-
-    ISceneNode* m_attached[10];
-    unsigned char unknown2a8[8];
-    CMatrix m_attachMatrix[10];
-    int m_attachFlag[10];
-    int m_attachScriptId[10];
-};
 
 /* inferred views */
 class CAnimObject : public IMovingSceneNode {

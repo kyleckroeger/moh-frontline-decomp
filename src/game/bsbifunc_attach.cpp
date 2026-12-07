@@ -29,13 +29,8 @@
 #include "game/CStaticObject.h"
 
 
-class CAttachableObject {
-public:
-    void DetachObject(ISceneNode*);
-    void AttachObject(CPlayerObject*, int, bool);
-    void AttachObject(CAnimObject*, int);
-    void AttachObject(CStaticObject*, int);
-};
+#include "game/CAttachableObject.h"
+
 
 #include "game/BSGO_Basic.h"
 

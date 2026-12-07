@@ -1,0 +1,4 @@
+unit	source	status	detail
+decal	scratch/try/decal/src/decal.cpp	no_compile	### mwcceppc.exe Usage Warning: #   Specified directory '/home/kyle/workspace/moh-frontline/scratch/port1/hB10/ #   wt/scratch/game' not found ### mwcceppc.exe Compiler:
+decal_link	scratch/try/decal_link/src/decal_link.cpp	kept	
+decal_reset	scratch/try/decal_reset/src/decal_reset.cpp	kept	

@@ -630,7 +630,7 @@ struct ScriptOwnerView {
 
 
 /* inferred: the bullet event block (24 bytes) passed with script event 43 */
-#include "game/BulletHitEvent.h"
+#include "game/BS_STRUCT_HitByBulletInfo_struct.h"
 
 
 
@@ -923,7 +923,7 @@ void CSoldierObject::HandleBulletCollision(CBullet* bullet, const CCollision& co
     CProjectileBullet* projectile = bullet->AsProjectile();
     CThrownBullet* thrown = bullet->AsThrown();
     if (projectile) {
-        BulletHitEvent* event = (BulletHitEvent*)BSEventGetEventMemoryBlock(24);
+        BS_STRUCT_HitByBulletInfo_struct* event = (BS_STRUCT_HitByBulletInfo_struct*)BSEventGetEventMemoryBlock(24);
         event->m_type = bullet->GetScriptBulletType();
         event->m_damage = (int)bullet->GetDamage();
         if (event->m_type == 1 && m_hitTimer == 0.0f)

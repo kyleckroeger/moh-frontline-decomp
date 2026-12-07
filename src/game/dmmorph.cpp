@@ -28,49 +28,25 @@ void DMMorphInitObject(DMMorphObject_T* object, unsigned long count) {
         object->weights[i] = 0.0f;
 }
 
-class CMemBuffer {
-public:
-    CMemBuffer();
-    ~CMemBuffer();
-    void Allocate(int size) {
-        if (m_owned)
-            MEM_free(m_data);
-        m_data = DWI_alloc("Animation memory buffer", size, 1024);
-        m_size = size;
-        m_used = 0;
-        m_owned = true;
+#include "game/CMemBuffer.h"
+
+inline void CMemBuffer::Allocate(int size) {
+    if (m_owned)
+        MEM_free(m_data);
+    m_data = DWI_alloc("Animation memory buffer", size, 1024);
+    m_size = size;
+    m_used = 0;
+    m_owned = true;
+}
+
+#include "game/CBlendBufferCache.h"
+
+inline CBlendBufferCache::CBlendBufferCache(int count, int size) : m_count(count), m_bufferSize(size), m_unknown08(0) {
+    m_entries = new BufferCacheData[count];
+    for (int i = 0; i < count; i++) {
+        m_entries[i].m_buffers[0].Allocate(size);
+        m_entries[i].m_buffers[1].Allocate(size);
     }
-
-    void* m_data;
-    int m_size;
-    int m_used;
-    bool m_owned;
-};
-
-class CBlendBufferCache {
-public:
-    class BufferCacheData {
-    public:
-        BufferCacheData();
-
-        void* m_owner;
-        int m_frame;
-        CMemBuffer m_buffers[2];
-    };
-
-    CBlendBufferCache(int count, int size) : m_count(count), m_bufferSize(size), m_unknown08(0) {
-        m_entries = new BufferCacheData[count];
-        for (int i = 0; i < count; i++) {
-            m_entries[i].m_buffers[0].Allocate(size);
-            m_entries[i].m_buffers[1].Allocate(size);
-        }
-    }
-    ~CBlendBufferCache();
-
-    int m_count;
-    int m_bufferSize;
-    int m_unknown08;
-    BufferCacheData* m_entries;
-};
+}
 
 CBlendBufferCache _blendCache(16, 19456);

@@ -13,9 +13,8 @@ struct UISControlInfo_t;
 struct UISControlList_t;
 struct UISStackInfo_t;
 
-struct UISParam_t {
-    unsigned long value;
-};
+#include "game/UISParam_t.h"
+
 
 // The action values are the case numbers of _UISDoThreadAction; their names
 // are not known.

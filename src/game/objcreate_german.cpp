@@ -66,11 +66,7 @@ struct DtorChainView {
 struct DumpObjectContainerView {
     unsigned char data[0x10];
 };
-struct GermanQueueEntry {
-    TriggerObject_struct* trigger;
-    int param;
-    int unknown08;
-};
+#include "game/GermanCreationEntry.h"
 struct DelayDestroyListView {
     unsigned char data[0x50];
 };
@@ -84,7 +80,7 @@ static DtorChainView s_chain864;
 static BSUtilObjectInstanceMemoryAllocator g_pEnvModMechAllocator;
 static DtorChainView s_chain865;
 static DumpObjectContainerView g_DumpObjectContainer;
-static GermanQueueEntry g_pGermanCreationQueue[15];
+static GermanCreationEntry g_pGermanCreationQueue[15];
 static DelayDestroyListView g_pDelayDestroyList;
 
 
@@ -153,10 +149,10 @@ BSGO_Soldier* CreateGerman(TriggerObject_struct* trigger, int param, bool queueI
         if (queueIfFull) {
             int tail = g_iGermanCreationQueueTailIndex;
             g_iNumGermansQueuedThisFrame++;
-            g_pGermanCreationQueue[tail].trigger = trigger;
-            g_pGermanCreationQueue[tail].param = param;
+            g_pGermanCreationQueue[tail].m_trigger = trigger;
+            g_pGermanCreationQueue[tail].m_index = param;
             g_iGermanCreationQueueTailIndex = tail + 1;
-            g_pGermanCreationQueue[tail].unknown08 = 0;
+            g_pGermanCreationQueue[tail].m_wait = 0;
             g_iGermanCreationQueueTailIndex = g_iGermanCreationQueueTailIndex >= 15 ? 0 : g_iGermanCreationQueueTailIndex;
             static int guysLostCount = 0;
             if (g_iGermanCreationQueueTailIndex == g_iGermanCreationQueueHeadIndex) {
@@ -164,9 +160,9 @@ BSGO_Soldier* CreateGerman(TriggerObject_struct* trigger, int param, bool queueI
                 g_iNumberOfEnemiesSpawned--;
                 g_iGermanCreationQueueTailIndex--;
                 g_iGermanCreationQueueTailIndex = g_iGermanCreationQueueTailIndex < 0 ? 14 : g_iGermanCreationQueueTailIndex;
-                g_pGermanCreationQueue[g_iGermanCreationQueueTailIndex].trigger = 0;
-                g_pGermanCreationQueue[g_iGermanCreationQueueTailIndex].param = -1;
-                g_pGermanCreationQueue[g_iGermanCreationQueueTailIndex].unknown08 = 0;
+                g_pGermanCreationQueue[g_iGermanCreationQueueTailIndex].m_trigger = 0;
+                g_pGermanCreationQueue[g_iGermanCreationQueueTailIndex].m_index = -1;
+                g_pGermanCreationQueue[g_iGermanCreationQueueTailIndex].m_wait = 0;
             } else {
                 guysLostCount = 0;
             }

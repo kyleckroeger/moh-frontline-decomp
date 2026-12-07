@@ -80,11 +80,7 @@ struct SurfaceInfo {
 
 /* Inferred: a decal's four vertices (position, colour, texture coordinates)
    and the next decal of its bin. */
-struct SDecalVertex {
-    float x, y, z;
-    unsigned char r, g, b, a;
-    float u, v;
-};
+#include "game/BulletDecal.h"
 
 inline void SetXYZ(SDecalVertex& v, float x, float y, float z) {
     v.x = x;
@@ -92,24 +88,9 @@ inline void SetXYZ(SDecalVertex& v, float x, float y, float z) {
     v.z = z;
 }
 
-struct BulletDecal {
-    SDecalVertex m_vertices[4];
-    BulletDecal* m_next;
-    int m_bin;
-};
 
-class CBulletDecalTextureBin : public CUcodeRenderBin {
-public:
-    virtual ~CBulletDecalTextureBin();
-    virtual int Render(CDmaPacket&, void*);
-    virtual void Link(CDmaTag*, CDmaPacket&);
-    virtual bool IsUsed();
+#include "game/CBulletDecalTextureBin.h"
 
-    int m_count;
-    BulletDecal* m_decals;
-    CTexture m_texture;
-    int unknown68;
-};
 
 class CBulletDecalManager : public ISceneNode, public CUcodeRenderBin {
 public:

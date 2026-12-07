@@ -78,15 +78,7 @@ public:
 
 #include "game/ObjLocationCollision.h"
 
-struct CObjLocationCollisionMapEntry {
-    int m_value;
-    int m_priority;
-    bool m_enabled;
-};
-
-struct CObjLocationCollisionMap {
-    CObjLocationCollisionMapEntry m_entries[24];
-};
+#include "game/CObjLocationCollisionMap.h"
 
 // Inferred: the animated object view (the matrix getter at slot +60).
 class CAnimObjectView {
@@ -178,7 +170,7 @@ int CAnimatedVolume::TestCollision(const CLine3& line, CCollision& collision, bo
     float bestTime = 1e30f;
     for (int j = 0; j < count; j++) {
         index = indices[j];
-        CObjLocationCollisionMapEntry* entry = &volume->m_map->m_entries[index];
+        CObjLocationCollisionMap::LocationInfo* entry = &volume->m_map->m_info[index];
         if (entry->m_enabled) {
             bool better = false;
             if (entry->m_priority > priority)
@@ -186,7 +178,7 @@ int CAnimatedVolume::TestCollision(const CLine3& line, CCollision& collision, bo
             else if (entry->m_priority == priority && (float)fabs(times[j]) < bestTime)
                 better = true;
             if (better) {
-                value = entry->m_value;
+                value = entry->m_location;
                 best = index;
                 bestTime = times[j];
                 priority = entry->m_priority;

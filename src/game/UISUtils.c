@@ -125,9 +125,8 @@ struct UISInfo_t {
     char stack[4];
 };
 
-struct UISParam_t {
-    unsigned long value;
-};
+#include "game/UISParam_t.h"
+
 
 /* inferred: the stack state (stack pointer at +12, code pointer at +16) */
 struct UISStackInfo_t {

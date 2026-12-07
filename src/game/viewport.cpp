@@ -39,22 +39,8 @@ public:
     CScreenMode* m_mode;
 };
 
-class CViewport {
-public:
-    const CMatrix& GetTMClipToView() const;
-    void SetViewport(CScreen&) const;
-    void SetRect(float, float, float, float);
+#include "game/CViewport.h"
 
-    float m_left;
-    float m_top;
-    float m_right;
-    float m_bottom;
-    float m_width;
-    float m_height;
-    float field18[2];
-    mutable CMatrix m_TMClipToView;
-    mutable bool m_TMClipToViewValid;
-};
 
 const CMatrix& CViewport::GetTMClipToView() const {
     if (!m_TMClipToViewValid) {

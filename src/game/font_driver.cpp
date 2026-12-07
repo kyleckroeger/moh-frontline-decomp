@@ -66,12 +66,8 @@ extern FontPacketView stringPacket;
 extern CRenderList* g_pRenderList;
 extern CFont* g_pCurrentFont;
 
-class CFontDriver {
-public:
-    static void DestroyFont(FONT*);
-    static void CreateFont(FONT*);
-    static void EndDraw(FONT*);
-};
+#include "game/CFontDriver.h"
+
 
 void CFontDriver::DestroyFont(FONT*) {
 }

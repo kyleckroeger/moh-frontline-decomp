@@ -62,11 +62,7 @@ struct DtorChainView {
 struct DumpObjectContainerView {
     unsigned char data[0x10];
 };
-struct GermanQueueEntry {
-    TriggerObject_struct* trigger;
-    int param;
-    int unknown08;
-};
+#include "game/GermanCreationEntry.h"
 struct DelayDestroyListView {
     unsigned char data[0x50];
 };
@@ -80,7 +76,7 @@ static DtorChainView s_chain864;
 static BSUtilObjectInstanceMemoryAllocator g_pEnvModMechAllocator;
 static DtorChainView s_chain865;
 static DumpObjectContainerView g_DumpObjectContainer;
-static GermanQueueEntry g_pGermanCreationQueue[15];
+static GermanCreationEntry g_pGermanCreationQueue[15];
 static DelayDestroyListView g_pDelayDestroyList;
 
 

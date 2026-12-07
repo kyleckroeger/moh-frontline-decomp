@@ -41,7 +41,6 @@ class CAnimSkinned;
 
 
 
-struct AnimCacheMatrixView;
 
 
 
@@ -142,22 +141,8 @@ inline void Assign(CVector3& d, const CVector3& s) { CVector3 t = s; d = t; }
 #include "game/CDrawContext.h"
 
 
-struct AnimCacheVectorView;
-struct AnimCacheSlotView {
-    AnimCacheSlotView(AnimCacheVectorView* v, AnimCacheMatrixView* m) : vectors(v), matrices(m) {}
+#include "game/CAnimMatrixCache.h"
 
-    AnimCacheVectorView* vectors;
-    AnimCacheMatrixView* matrices;
-};
-
-class CAnimMatrixCache {
-public:
-    CAnimMatrixCache(int, int, int);
-    AnimCacheSlotView GetEntry(void*, bool&);
-    void Update();
-
-    unsigned char unknown00[36];
-};
 
 extern CAnimMatrixCache g_animMorphCache;
 
@@ -202,7 +187,7 @@ void CAnimMorph::Draw(CDrawContext& context) {
     if (m_mesh) {
         g_animMorphCache.Update();
         bool fresh;
-        AnimCacheSlotView slot = g_animMorphCache.GetEntry(this, fresh);
+        AnimCacheSlot slot = g_animMorphCache.GetEntry(this, fresh);
         m_cluster.matrices[0] = (float (*)[3][4])slot.matrices;
         m_cluster.count = 8;
         if (fresh)

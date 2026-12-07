@@ -36,15 +36,8 @@ void LoadShellSoundModules();
 #include "game/CInputManager.h"
 
 #include "game/CMemoryCard.h"
-class CConfigFile {
-public:
-    CConfigFile(const char*);
-    ~CConfigFile();
-    bool SetSection(const char*);
-    bool GetBool(const char*, bool);
-    bool GetString(const char*, char*, int);
-    unsigned char unknown[788];
-};
+#include "game/CConfigFile.h"
+
 #include "game/CUserMessageTable.h"
 #include "game/IStudio.h"
 class CDualConfig {

@@ -53,7 +53,7 @@ class CProjectileBullet;
 
 
 /* inferred: the bullet event block (24 bytes) passed with script event 43 */
-#include "game/BulletHitEvent.h"
+#include "game/BS_STRUCT_HitByBulletInfo_struct.h"
 
 
 /* inferred: the volume's extents slot (+72) */
@@ -186,7 +186,7 @@ void CCollisionVolume::BeginUpdate(float) {
 void CCollisionVolume::HandleBulletCollision(CBullet* bullet, const CCollision&) {
     if (!bullet->AsProjectile())
         return;
-    BulletHitEvent* event = (BulletHitEvent*)BSEventGetEventMemoryBlock(24);
+    BS_STRUCT_HitByBulletInfo_struct* event = (BS_STRUCT_HitByBulletInfo_struct*)BSEventGetEventMemoryBlock(24);
     event->m_type = bullet->GetScriptBulletType();
     event->m_damage = (int)bullet->GetDamage();
     ISceneNode* shooter = bullet->GetFiredBy();

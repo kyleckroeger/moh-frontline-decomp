@@ -33,14 +33,8 @@
 
 
 
-class CVector2 {
-public:
-    CVector2() {}
-    void Rotate(const CVector2&, long);
+#include "game/CVector2.h"
 
-    float x;
-    float y;
-};
 
 /* inferred: a 136-byte channel */
 struct AnimMotChannelDataView {

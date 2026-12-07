@@ -27,18 +27,7 @@ extern RCMP_SYSTEM rcmp_sys;
 extern "C" void* MEM_alloc(const char*, int, int);
 extern "C" void MEM_free(void*);
 
-struct tBigSwizzler {
-    unsigned int tileWidth;
-    unsigned int tileHeight;
-    unsigned int mapWidth;
-    unsigned int mapHeight;
-    void* tileMap;
-    GXTexObj tileTexture;
-    unsigned int pixWidth;
-    unsigned int pixHeight;
-    void* pixMap;
-    GXTexObj pixTexture;
-};
+#include "game/tBigSwizzler.h"
 
 /* Inferred: the byte offset of texel (x, y) in a 16-bit 4x4-tiled texture. */
 inline int TexelOffset16(int x, int y, int width) {

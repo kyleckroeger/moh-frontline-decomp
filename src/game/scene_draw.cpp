@@ -48,13 +48,8 @@ public:
     virtual const CMatrix& GetTMViewToScreen();
 };
 
-class CViewport {
-public:
-    const CMatrix& GetTMClipToView() const;
+#include "game/CViewport.h"
 
-    unsigned char unknown00[24];
-    int m_mode;
-};
 
 class CRenderList;
 
@@ -71,11 +66,7 @@ public:
 
 class CCamera;
 
-class CFrustum {
-public:
-    void Set(const CCamera&, CScreen&, CViewport&);
-    void Transform(const CMatrix&);
-};
+#include "game/CFrustum.h"
 
 class CCamera : public ISceneNode {
 public:

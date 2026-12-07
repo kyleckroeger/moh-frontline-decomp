@@ -82,29 +82,7 @@ public:
 
 /* The file's local light pool (g_LightPool, 0xc14 bytes): 256 entries of 12
    bytes linked through +8, then the pointers and counts Init resets. */
-struct CLightPoolEntry {
-    int data00;
-    int data04;
-    CLightPoolEntry* m_next;
-};
-
-struct CLightPool {
-    void Reset() {
-        m_used = 0;
-        m_free = m_data;
-        m_count = 0;
-        m_data[m_capacity - 1].m_next = 0;
-        for (int i = 0; i < m_capacity - 1; i++)
-            m_free[i].m_next = &m_free[i + 1];
-    }
-
-    CLightPoolEntry m_storage[256];
-    CLightPoolEntry* m_data;
-    CLightPoolEntry* m_used;
-    CLightPoolEntry* m_free;
-    int m_capacity;
-    int m_count;
-};
+#include "game/CLightPool.h"
 
 extern CCptShadowBin g_CptShadowBin;
 extern CLightPool g_LightPool;

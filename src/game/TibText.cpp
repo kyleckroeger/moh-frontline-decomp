@@ -56,15 +56,10 @@ public:
 
 extern CScreen g_screen;
 
-struct UISString_t {
-    unsigned char unknown00[4];
-    unsigned long length;
-    char* chars;
-};
+#include "game/UISString_t.h"
 
-struct UISParam_t {
-    long value;
-};
+#include "game/UISParam_t.h"
+
 
 struct TibTextGraphicDataT {
     long text;

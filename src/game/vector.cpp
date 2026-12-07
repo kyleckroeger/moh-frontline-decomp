@@ -12,13 +12,8 @@ void MathSinCos(long, float*, float*);
 
 #include "game/CVector3.h"
 
-class CVector2 {
-public:
-    float x;
-    float y;
+#include "game/CVector2.h"
 
-    void Rotate(const CVector2& source, long angle);
-};
 
 void CVector3::Constrain(const CVector3& target, float cosLimit) {
     float cosAngle = x * target.x + y * target.y + z * target.z;

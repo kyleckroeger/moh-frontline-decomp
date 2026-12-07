@@ -22,49 +22,28 @@ void DebugMsg(const char*, ...);
 
 const char* eolString = "\r\n";
 
-class CConfigSection {
-public:
-    CConfigSection() : m_name(0), m_end(0) {}
+#include "game/CConfigFile.h"
 
-    char* m_name;
-    char* m_start;
-    char* m_end;
-};
-
-class CConfigFile {
-public:
-    CConfigFile(const char*);
-    ~CConfigFile();
-    bool SetSection(const char*);
-    bool GetBool(const char*, bool);
-    bool GetString(const char*, char*, int);
-
-    char* FindValue(const char* key) {
-        if (m_current < 0)
-            return 0;
-        char* entry = strstr(m_sections[m_current].m_start, key);
-        char* eol;
-        if (entry) {
-            char* found = strstr(entry, eolString);
-            eol = found;
-            if (found == 0)
-                eol = m_sections[m_current].m_end;
-            char* equals = strchr(entry, '=');
-            if (equals && equals < eol) {
-                char* value;
-                for (value = equals + 1; isspace(*value); value++)
-                    ;
-                return value;
-            }
-        }
+inline char* CConfigFile::FindValue(const char* key) {
+    if (m_current < 0)
         return 0;
+    char* entry = strstr(m_sections[m_current].m_start, key);
+    char* eol;
+    if (entry) {
+        char* found = strstr(entry, eolString);
+        eol = found;
+        if (found == 0)
+            eol = m_sections[m_current].m_end;
+        char* equals = strchr(entry, '=');
+        if (equals && equals < eol) {
+            char* value;
+            for (value = equals + 1; isspace(*value); value++)
+                ;
+            return value;
+        }
     }
-
-    CConfigSection m_sections[64];
-    int m_count;
-    int m_current;
-    char* m_data;
-};
+    return 0;
+}
 
 bool CConfigFile::GetString(const char* key, char* buffer, int size) {
     char* value = FindValue(key);

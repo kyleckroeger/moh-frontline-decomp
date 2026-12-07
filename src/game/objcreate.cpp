@@ -56,12 +56,7 @@ static BSUtilObjectInstanceMemoryAllocator g_pAnimatedVolumeAllocator;
 static BSUtilObjectInstanceMemoryAllocator g_pEnvModMechAllocator;
 static CDumpObjectContainer g_DumpObjectContainer;
 
-/* inferred: a queued soldier creation (the creator, its index, a word) */
-struct GermanCreationEntry {
-    void* data00;
-    int index;
-    int data08;
-};
+#include "game/GermanCreationEntry.h"
 
 /* inferred: an object waiting to be destroyed (two words) */
 struct DelayDestroyEntry {
@@ -203,9 +198,9 @@ void InitObjectCreators() {
     g_iGermanCreationQueueHeadIndex = 0;
     g_iGermanCreationQueueTailIndex = 0;
     for (int j = 0; j < 15; j++) {
-        g_pGermanCreationQueue[j].data00 = 0;
-        g_pGermanCreationQueue[j].index = -1;
-        g_pGermanCreationQueue[j].data08 = 0;
+        g_pGermanCreationQueue[j].m_trigger = 0;
+        g_pGermanCreationQueue[j].m_index = -1;
+        g_pGermanCreationQueue[j].m_wait = 0;
     }
     g_fDumpObjectCollisionRadius = TLT_RESOURCE_DATA(TLTSettingsResource, TLT_FindNextResourceByType((TLTResourceID)11, 0))->dumpCollisionRadius.value;
     g_DumpObjectContainer.Clear();

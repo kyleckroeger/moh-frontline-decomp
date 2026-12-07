@@ -34,18 +34,7 @@ public:
 extern RCMP_SYSTEM rcmp_sys;
 }
 
-struct tBigSwizzler {
-    unsigned int tileWidth;
-    unsigned int tileHeight;
-    unsigned int mapWidth;
-    unsigned int mapHeight;
-    void* tileMap;
-    GXTexObj tileTexture;
-    unsigned int pixWidth;
-    unsigned int pixHeight;
-    void* pixMap;
-    GXTexObj pixTexture;
-};
+#include "game/tBigSwizzler.h"
 
 struct tBigYUVSwizzler {
     unsigned char lut[3][256][2];

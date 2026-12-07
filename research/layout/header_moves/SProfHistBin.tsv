@@ -1,0 +1,3 @@
+unit	source	status	detail
+debug_prof	scratch/try/debug_prof/src/debug_prof.cpp	kept	
+debug_prof_profilebin_ctor	scratch/try/debug_prof_profilebin_ctor/src/debug_prof_profilebin_ctor.cpp	kept	

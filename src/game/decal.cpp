@@ -126,41 +126,11 @@ void* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
 extern CScene g_scene;
 
-struct ColorView {
-    unsigned char r;
-    unsigned char g;
-    unsigned char b;
-    unsigned char a;
-
-    void Set(unsigned char ar, unsigned char ag, unsigned char ab, unsigned char aa) {
-        r = ar;
-        g = ag;
-        b = ab;
-        a = aa;
-    }
-};
+#include "game/BulletDecal.h"
 
 #include "game/CMatrix.h"
 
-struct SDecalVertex {
-    float x, y, z;
-    ColorView color;
-    float u, v;
-};
 
-class BulletDecal {
-public:
-    BulletDecal() {
-        m_vertices[0].color.Set(0, 0, 0, 128);
-        m_vertices[1].color.Set(0, 0, 0, 128);
-        m_vertices[2].color.Set(0, 0, 0, 128);
-        m_vertices[3].color.Set(0, 0, 0, 128);
-    }
-
-    SDecalVertex m_vertices[4];
-    BulletDecal* m_next;
-    int m_bin;
-};
 
 class CBulletDecalTextureBin : public CUcodeRenderBin {
 public:

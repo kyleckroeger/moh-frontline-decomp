@@ -77,24 +77,9 @@ bool AnimMotCalcFloatingBone(AnimObjHdr_t*, void*, AnimDataView*, void*, void*, 
 
 extern CMatrixStack* g_matStack;
 
-struct AnimCacheVectorView;
-struct AnimCacheMatrixView;
 
-struct AnimCacheSlotView {
-    AnimCacheSlotView(AnimCacheVectorView* v, AnimCacheMatrixView* m) : vectors(v), matrices(m) {}
+#include "game/CAnimMatrixCache.h"
 
-    AnimCacheVectorView* vectors;
-    AnimCacheMatrixView* matrices;
-};
-
-class CAnimMatrixCache {
-public:
-    CAnimMatrixCache(int, int, int);
-    AnimCacheSlotView GetEntry(void*, bool&);
-    void Update();
-
-    unsigned char unknown00[36];
-};
 
 
 extern class CAnimMatrixCache g_animSkinnedCache;
@@ -193,7 +178,7 @@ void CAnimSkinned::Init(CAnimObject* object, unsigned short count, CharFrame_t* 
 void CAnimSkinned::Draw(CDrawContext& context) {
     g_animSkinnedCache.Update();
     bool created;
-    AnimCacheSlotView slot = g_animSkinnedCache.GetEntry(this, created);
+    AnimCacheSlot slot = g_animSkinnedCache.GetEntry(this, created);
     m_cluster.matrices[0] = (float (*)[3][4])slot.matrices;
     m_cluster.count = 192;
     if (created)

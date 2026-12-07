@@ -154,24 +154,8 @@ struct StringPacketView {
     unsigned char unknown010[4096];
 };
 
-class CFontDriver {
-public:
-    CFontDriver()
-        : m_draw(Draw), m_startDraw(StartDraw), m_endDraw(EndDraw), m_createFont(CreateFont),
-          m_destroyFont(DestroyFont) {}
-    ~CFontDriver();
-    static void Draw(FONT*, const FONTCHAR*, float, float);
-    static void StartDraw(FONT*);
-    static void EndDraw(FONT*);
-    static void CreateFont(FONT*);
-    static void DestroyFont(FONT*);
+#include "game/CFontDriver.h"
 
-    void (*m_draw)(FONT*, const FONTCHAR*, float, float);
-    void (*m_startDraw)(FONT*);
-    void (*m_endDraw)(FONT*);
-    void (*m_createFont)(FONT*);
-    void (*m_destroyFont)(FONT*);
-};
 
 static StringPacketView stringPacket;
 static CFontDriver g_FontDriver;

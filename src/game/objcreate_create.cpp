@@ -44,12 +44,7 @@ struct DelayDestroyEntry {
     unsigned int m_frame;
 };
 
-/* inferred: a queued German creation and the frames it has waited */
-struct GermanCreationEntry {
-    TriggerObject_struct* m_trigger;
-    int m_index;
-    int m_wait;
-};
+#include "game/GermanCreationEntry.h"
 
 extern DelayDestroyEntry g_pDelayDestroyList[10];
 extern int g_delayDestroyHead;

@@ -101,7 +101,7 @@ public:
 };
 
 /* inferred: the bullet-hit script event (24 bytes) */
-#include "game/BulletHitEvent.h"
+#include "game/BS_STRUCT_HitByBulletInfo_struct.h"
 
 /* inferred: a collision contact's hit location (+36) */
 struct SClsnContact {
@@ -122,7 +122,7 @@ void CPlayerObject::HandleBulletCollision(CBullet* bullet, const CCollision& col
         grenade = thrown->m_type == 5 || thrown->m_type == 9;
     if (projectile || grenade) {
         ISceneNode* firer = bullet->GetFiredBy();
-        BulletHitEvent* event = (BulletHitEvent*)BSEventGetEventMemoryBlock(24);
+        BS_STRUCT_HitByBulletInfo_struct* event = (BS_STRUCT_HitByBulletInfo_struct*)BSEventGetEventMemoryBlock(24);
         event->m_type = bullet->GetDamageType();
         event->m_damage = bullet->GetDamage();
         if (firer)

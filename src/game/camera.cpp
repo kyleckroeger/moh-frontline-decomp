@@ -38,14 +38,8 @@ class CViewport;
 class CCamera;
 
 /* Inferred: the frustum's ten planes. */
-class CFrustum {
-public:
-    ~CFrustum() {}
-    void Transform(const CMatrix&);
-    void Set(const CCamera&, CScreen&, CViewport&);
+#include "game/CFrustum.h"
 
-    CPlane m_planes[10];
-};
 
 // CCamera as include/game/CCamera.h declares it, but the ten planes are a CFrustum member
 // (inferred: the destructor checks the planes' address before their array destructor, as

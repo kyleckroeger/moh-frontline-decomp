@@ -3318,3 +3318,43 @@ New include/game/CoverPointTypes.h (the cover-type mask wrapper; both operator| 
 CoverPoint units moved. New include/game/LoadElf.h (the module loader and its hand-off block at 0x80003100; Get is
 static and returns LoadElf*, which loadelf now casts to; m_state, m_mission, m_stage, m_hasData, m_marker as the shell
 views use them; Moh2's m_reason and shellinit's m_currentMission/m_currentStage renamed): all 4 moved.
+
+### CViewport.h, CFontDriver.h, CAnimMatrixCache.h (hB10, 2026-12-07)
+New include/game/CViewport.h (viewport's class with Moh2's inline constructor; +0x18 is m_mode, the id scene_draw
+draws by): viewport and scene_draw moved; Moh2 is left (its own CVector3 view clashes with CVector3.h, question 17).
+New include/game/CFontDriver.h (the driver's static callbacks and their pointer table): all 3 moved. New
+include/game/CAnimMatrixCache.h (with its records AnimCacheVector/Matrix/Entry/Slot, the files' *View records
+renamed): all 3 moved.
+
+### CObjLocationCollisionMap.h, UISParam_t.h, BulletDecal.h (hB10, 2026-12-07)
+New include/game/CObjLocationCollisionMap.h (24 LocationInfo records and a count, 0x124; LocationInfo's fields are
+m_location, m_priority, m_enabled: animated_volume's entry view and location_collision's m_value/m_flag renamed): all 3
+units moved. New include/game/UISParam_t.h (the UI plug-ins' parameter word): 6 units moved. New
+include/game/BulletDecal.h (with SDecalVertex and its colour bytes SDecalColor; decal_link reads v.color.r etc.): all 3
+moved.
+
+### CBulletDecalTextureBin.h (hB10, 2026-12-07)
+New include/game/CBulletDecalTextureBin.h (on CUcodeRenderBin.h and CTexture.h; decal.cpp's inline Init; +0x68 is
+m_shape): decal_link and decal_reset moved; decal is left (its own CRenderBin/CUcodeRenderBin views come first, as
+CUcodeRenderBin's notes say). The compartment bins (CCptSimpleBin, CCptShadowBin, CCptShadowCleanUpBin, CPTMaterial,
+CCPTMatBin) wait on the compartment units' own CRenderBin views (compartment_init, _shadowbins, _draw).
+
+### BS_STRUCT_HitByBulletInfo_struct.h, CConfigFile.h, CVector2.h, CMemBuffer.h, CBlendBufferCache.h (hB10, 2026-12-07)
+BulletHitEvent.h was the hit event block with an inferred name; the original's name is BS_STRUCT_HitByBulletInfo_struct
+(SetMPShotLocation__13CPlayerObjectFP32BS_STRUCT_HitByBulletInfo_struct), so the header is now
+include/game/BS_STRUCT_HitByBulletInfo_struct.h and explosion_dtor and player_crouch moved onto it too (7 units).
+New include/game/CConfigFile.h (with CConfigSection; FindValue inline, z3 in configfile): 2 units. New
+include/game/CVector2.h: 2 units. New include/game/CMemBuffer.h and include/game/CBlendBufferCache.h (Allocate and the
+cache constructor inline, z3 in dmmorph): dmmorph and dmmorph_buffers.
+
+### SProfHistBin.h, UISString_t.h, CFrustum.h, GermanCreationEntry.h, CLightPool.h, CAttachableObject.h, tBigSwizzler.h (hB10, 2026-12-07)
+New include/game/SProfHistBin.h (on SProfileBin.h; 7212 bytes): debug_prof and its constructor's unit. New
+include/game/UISString_t.h (length, chars; GameMessage's ->text is ->chars): TibText, GameMessage. New
+include/game/CFrustum.h (ten CPlanes, on CPlane.h, which is only included): camera, scene_draw (relabelled). New
+include/game/GermanCreationEntry.h (trigger, index, wait; the queue g_pGermanCreationQueue): objcreate,
+objcreate_create, objcreate_german, objcreate_collvol (the last two's GermanQueueEntry is it). New
+include/game/CLightPool.h (with CLightPoolEntry; inline Init and Reset): compartment_initclass, compartment_shadowbins.
+New include/game/CAttachableObject.h (on CStaticObject.h; attachobject's class): attachobject, bsbifunc_attach,
+hierobject; Tank_object (code differs) and staticobjfactory (its ctor-less view: the function set changes with the
+real class's weak destructor) are left. New include/game/tBigSwizzler.h (GXTexObj typed only when the includer has the
+SDK, as CMSHMatBin.h): bigswizzler, bigyuvswizzler.

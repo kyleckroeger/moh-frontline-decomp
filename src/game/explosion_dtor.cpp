@@ -54,14 +54,7 @@ public:
 #include "game/CScene.h"
 
 /* inferred: the hit event's block (BS_STRUCT_HitByBulletInfo_struct) */
-struct BS_STRUCT_HitByBulletInfo_struct {
-    BSObject* m_source;
-    int m_damage;
-    int m_front;
-    int m_type;
-    int m_location;
-    int m_unknown14;
-};
+#include "game/BS_STRUCT_HitByBulletInfo_struct.h"
 
 #include "game/UserInterface.h"
 
@@ -144,23 +137,23 @@ bool CExplosion::Visit(ISceneNode& node) {
         info->m_damage = data34 * falloff;
         info->m_type = m_type;
         if (m_source)
-            info->m_source = m_source->GetScriptObject();
+            info->m_shooter = m_source->GetScriptObject();
         else
-            info->m_source = 0;
+            info->m_shooter = 0;
         if (forward.x * delta.x + forward.y * delta.y + forward.z * delta.z <= 0.0f)
-            info->m_front = 0;
+            info->m_side = 0;
         else
-            info->m_front = 1;
+            info->m_side = 1;
         if (node.AsPlayerObject()) {
             if (g_cheats.m_invincible)
                 info->m_damage = 0;
             else if (g_cheats.m_oneHitKills)
                 info->m_damage = 1000;
-            if (g_bInMultiplayerMode && info->m_source) {
-                if (info->m_front == 1)
-                    info->m_location = 10;
+            if (g_bInMultiplayerMode && info->m_shooter) {
+                if (info->m_side == 1)
+                    info->m_part = 10;
                 else
-                    info->m_location = 9;
+                    info->m_part = 9;
                 node.AsPlayerObject()->SetMPShotLocation(info);
             }
         }
@@ -188,22 +181,22 @@ bool CExplosion::Visit(ISceneNode& node) {
                     *copy = *info;
                     if (!g_bInMultiplayerMode)
                         copy->m_type = 5;
-                    if (info->m_front == 1)
-                        copy->m_location = 10;
+                    if (info->m_side == 1)
+                        copy->m_part = 10;
                     else
-                        copy->m_location = 9;
+                        copy->m_part = 9;
                     BSObjectTriggerEvent(node.GetScriptObject(), 43, copy, 0, false);
                 }
             }
         } else if (node.AsHierObject()) {
-            info->m_location = 0;
+            info->m_part = 0;
             BSObjectTriggerEvent(node.GetScriptObject(), 176, info, 0, false);
         } else if (node.AsCollisionVolume()) {
             BSObjectTriggerEvent(node.GetScriptObject(), 43, info, 0, false);
         } else {
             if (!g_bInMultiplayerMode)
                 info->m_type = 5;
-            info->m_location = rand() % 21;
+            info->m_part = rand() % 21;
             BSObjectTriggerEvent(node.GetScriptObject(), 43, info, 0, false);
         }
         CPlayerObject* player = node.AsPlayerObject();

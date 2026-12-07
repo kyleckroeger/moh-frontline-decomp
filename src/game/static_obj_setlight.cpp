@@ -155,7 +155,7 @@ public:
 
 
 /* inferred: the bullet event block (24 bytes) passed with script event 43 */
-#include "game/BulletHitEvent.h"
+#include "game/BS_STRUCT_HitByBulletInfo_struct.h"
 
 
 
@@ -194,7 +194,7 @@ void CStaticObject::HandleBulletCollision(CBullet* bullet, const CCollision& col
             } else {
                 if (m_mechFlags & 1)
                     bullet->Deflect(collision);
-                BulletHitEvent* event = (BulletHitEvent*)BSEventGetEventMemoryBlock(24);
+                BS_STRUCT_HitByBulletInfo_struct* event = (BS_STRUCT_HitByBulletInfo_struct*)BSEventGetEventMemoryBlock(24);
                 event->m_type = bullet->GetScriptBulletType();
                 event->m_damage = (int)bullet->GetDamage();
                 if (shooter)

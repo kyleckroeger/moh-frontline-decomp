@@ -85,11 +85,8 @@ inline void SProfileBin::Set(const char* name, int parent) {
     m_time = m_field0c = m_field10 = 0;
 }
 
-struct SProfHistBin {
-    SProfHistBin();
+#include "game/SProfHistBin.h"
 
-    unsigned char unknown00[7212];
-};
 
 class CPerformanceCount {
 public:
