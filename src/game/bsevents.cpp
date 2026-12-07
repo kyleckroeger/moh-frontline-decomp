@@ -26,18 +26,9 @@
 // original and declared extern here. The unit is compiled with deferred
 // inlining (the reference-count release is inlined into earlier functions), so
 // the functions are written last to first.
-class BSUtilObjectInstanceMemoryAllocator {
-public:
-    BSUtilObjectInstanceMemoryAllocator() {}
-    ~BSUtilObjectInstanceMemoryAllocator() {}
-    int ComputeNeededSize(int, int, int);
-    void Init(void*, int, int, int);
-    bool DoWeOwnThisMemory(void*);
-    void FreeElement(void*);
-    void* GetFreeElement(bool);
+#include "game/BSUtilObjectInstanceMemoryAllocator.h"
 
-    unsigned char unknown00[28];
-};
+inline BSUtilObjectInstanceMemoryAllocator::~BSUtilObjectInstanceMemoryAllocator() {}
 
 BSUtilObjectInstanceMemoryAllocator g_pMemBlockAllocator;
 

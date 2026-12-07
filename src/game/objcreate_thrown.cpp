@@ -49,11 +49,8 @@ public:
 
 extern CScene g_scene;
 
-class BSUtilObjectInstanceMemoryAllocator {
-public:
-    void* GetFreeElement(bool);
-    void FreeElement(void*);
-};
+#include "game/BSUtilObjectInstanceMemoryAllocator.h"
+
 
 extern BSUtilObjectInstanceMemoryAllocator g_pObjectAllocators[];
 

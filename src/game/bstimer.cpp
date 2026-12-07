@@ -28,13 +28,8 @@ enum ETimerReplaceMethod {
 
 // Only the size (28 bytes, from the g_pMemBlockAllocator symbol) and this
 // method are established.
-class BSUtilObjectInstanceMemoryAllocator {
-public:
-    bool DoWeOwnThisMemory(void*);
+#include "game/BSUtilObjectInstanceMemoryAllocator.h"
 
-private:
-    unsigned char unknown00[28];
-};
 
 extern BSUtilObjectInstanceMemoryAllocator g_pMemBlockAllocator;
 void BSEventDecrimentReferenceCount(void*);

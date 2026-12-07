@@ -61,45 +61,30 @@ extern "C" char* strcpy(char*, const char*);
 extern "C" unsigned long strlen(const char*);
 void BSFileGetClass(const char*, BSClass_struct**);
 
-class BSUtilObjectInstanceMemoryAllocator {
-public:
-    BSUtilObjectInstanceMemoryAllocator() {}
-    ~BSUtilObjectInstanceMemoryAllocator();
-    int ComputeNeededSize(int, int, int);
-    void Init(void*, int, int, int);
-    void* GetFreeElement(bool);
-    void FreeElement(void*);
-    bool DoWeOwnThisMemory(void*);
-    // Inferred inline: the original's DoWeOwnThisMemory and its copy inlined into
-    // BSUtilFreeObjectInstanceMemory colour alike only when both expand an inline (an inline's
-    // locals are numbered in reverse declaration order; research/notes/loop3-tricks-2026-11-12.md).
-    bool OwnsElement(void* element) {
-        int offset;
-        unsigned long* base = m_base;
-        bool owned = false;
-        offset = (char*)element - (char*)base;
-        if ((unsigned long*)element >= base && (unsigned long*)element < base + m_totalWords &&
-            offset % (m_strideWords * 4) == 0)
-            owned = true;
-        return owned;
-    }
-    void LinkElements(int elementWords, int strideWords) {
-        unsigned long* link = m_base + elementWords;
-        for (int i = 0; i < m_maxCount - 1; i++) {
-            *link = (unsigned long)(link + (strideWords - elementWords));
-            link += m_strideWords;
-        }
-        *link = 0;
-    }
+#include "game/BSUtilObjectInstanceMemoryAllocator.h"
 
-    int m_elementWords;
-    int m_strideWords;
-    int m_maxCount;
-    int m_count;
-    int m_totalWords;
-    unsigned long* m_base;
-    unsigned long* m_free;
-};
+// Inferred inline: the original's DoWeOwnThisMemory and its copy inlined into
+// BSUtilFreeObjectInstanceMemory colour alike only when both expand an inline (an inline's
+// locals are numbered in reverse declaration order; research/notes/loop3-tricks-2026-11-12.md).
+inline bool BSUtilObjectInstanceMemoryAllocator::OwnsElement(void* element) {
+    int offset;
+    unsigned long* base = m_base;
+    bool owned = false;
+    offset = (char*)element - (char*)base;
+    if ((unsigned long*)element >= base && (unsigned long*)element < base + m_totalWords &&
+        offset % (m_strideWords * 4) == 0)
+        owned = true;
+    return owned;
+}
+
+inline void BSUtilObjectInstanceMemoryAllocator::LinkElements(int elementWords, int strideWords) {
+    unsigned long* link = m_base + elementWords;
+    for (int i = 0; i < m_maxCount - 1; i++) {
+        *link = (unsigned long)(link + (strideWords - elementWords));
+        link += m_strideWords;
+    }
+    *link = 0;
+}
 
 static BSUtilObjectInstanceMemoryAllocator g_pMemAllocators[3];
 

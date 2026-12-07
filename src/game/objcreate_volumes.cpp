@@ -17,13 +17,8 @@
 // store the IVolume and then the derived vtable), and their virtual tables
 // are defined elsewhere.
 
-class BSUtilObjectInstanceMemoryAllocator {
-public:
-    void FreeElement(void*);
-    void* GetFreeElement(bool);
+#include "game/BSUtilObjectInstanceMemoryAllocator.h"
 
-    unsigned char unknown00[40];
-};
 
 #include "game/CVector3.h"
 #include "game/CVolSphere.h"

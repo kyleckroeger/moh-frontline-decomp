@@ -26,17 +26,8 @@ struct TriggerObject_struct;
 #include "game/BSObject.h"
 
 
-class BSUtilObjectInstanceMemoryAllocator {
-public:
-    ~BSUtilObjectInstanceMemoryAllocator();
-    void FreeElement(void*);
-    void* GetFreeElement(bool);
-    int ComputeNeededSize(int, int, int);
-    void Init(void*, int, int, int);
+#include "game/BSUtilObjectInstanceMemoryAllocator.h"
 
-private:
-    unsigned char unknown00[28];
-};
 
 unsigned short BSEventFindDeclaredState(unsigned short, BSMachineThread_struct*, BSCode_EventHandlerEntry_struct**);
 void BSEventQueueImmediateEvent(BSObject*, BSMachineThread_struct*, BSCode_EventHandlerEntry_struct*, unsigned short,

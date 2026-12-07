@@ -3162,3 +3162,13 @@ includers; renderlist's constructor casts instead (relabelled). All 21 own views
   defines them in-class, and an explicit instantiation of in-class inline members emits nothing in CW (checked:
   scene_list_reserve compiles to an empty object). Moving them needs reserve/~list declared in the header and
   defined weak per fragment (decision (y)), which would change buddy/pumhandler/world_object's in-class copies.
+
+### BSUtilObjectInstanceMemoryAllocator.h (hB10, 2026-12-07)
+New include/game/BSUtilObjectInstanceMemoryAllocator.h: 28 bytes, bsutil.cpp's members (m_elementWords, m_strideWords,
+m_maxCount, m_count, m_totalWords, m_base, m_free); the empty inline constructor as bsutil has it; the destructor
+declared only: bsevents defines it `inline` out of class, which emits its one weak copy after __sinit as in the
+original (a __declspec(weak) definition came before __sinit). bsutil's inferred inlines OwnsElement/LinkElements are
+declared inline and defined by bsutil (z3). 9 units moved (bsutil, bsevents, bsobject, bstimer, objcreate,
+objcreate_dump, objcreate_swap, objcreate_thrown, objcreate_volumes). Left with own views: objcreate_collvol,
+objcreate_destroy, objcreate_german: they define the file's .bss block of allocators with byte-array views (pooled);
+with the real class their statics change (a weak constructor copy, pool item sizes).

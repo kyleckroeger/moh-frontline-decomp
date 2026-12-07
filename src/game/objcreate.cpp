@@ -47,15 +47,8 @@ public:
     int data0c;
 };
 
-class BSUtilObjectInstanceMemoryAllocator {
-public:
-    BSUtilObjectInstanceMemoryAllocator() {}
-    ~BSUtilObjectInstanceMemoryAllocator();
-    int ComputeNeededSize(int, int, int);
-    void Init(void*, int, int, int);
+#include "game/BSUtilObjectInstanceMemoryAllocator.h"
 
-    unsigned char unknown00[28];
-};
 
 static BSUtilObjectInstanceMemoryAllocator g_pObjectAllocators[2];
 static BSUtilObjectInstanceMemoryAllocator g_pVolumeAllocator;

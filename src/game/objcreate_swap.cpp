@@ -49,12 +49,8 @@ inline void* operator new(unsigned long, void* place) {
 #include "game/CVector3.h"
 
 
-class BSUtilObjectInstanceMemoryAllocator {
-public:
-    void* GetFreeElement(bool);
+#include "game/BSUtilObjectInstanceMemoryAllocator.h"
 
-    unsigned char unknown00[28];
-};
 
 extern BSUtilObjectInstanceMemoryAllocator g_pVolumeAllocator;
 extern BSUtilObjectInstanceMemoryAllocator g_pObjectAllocators[2];

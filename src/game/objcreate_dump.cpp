@@ -22,12 +22,8 @@ public:
     static void DeallocateStaticObject(CStaticObject*);
 };
 
-class BSUtilObjectInstanceMemoryAllocator {
-public:
-    void FreeElement(void*);
+#include "game/BSUtilObjectInstanceMemoryAllocator.h"
 
-    unsigned char unknown00[28];
-};
 
 extern BSUtilObjectInstanceMemoryAllocator g_pVolumeAllocator;
 
