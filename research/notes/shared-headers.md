@@ -2198,3 +2198,8 @@ Left for the next hA agent:
   from player_weapon_drawenabled: maxReserve > m_reserve as unsigned); header_change: 25 users verified.
   player_weapon_drawenabled onto CWeapon.h (its CWeapon view gone; every WeaponProperties_struct user already used
   dB2's shared header). animplayer onto CWeapon.h (its view's +0x1e0 bit is m_drawEnabled, +0x288 m_fireTimer).
+
+### hA9 (2026-12-06)
+- Decision (ai): research/notes/pc-hazards.md is the one list of PC hazards (pointer in an int, index in a pointer
+  slot, missing return values), collected from this file, disc-formats.md and ptr32.md with unit, line and reason.
+  New hazards go there in the landing commit; this file only points to it.
