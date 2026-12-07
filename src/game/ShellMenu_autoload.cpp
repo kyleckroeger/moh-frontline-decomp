@@ -46,11 +46,11 @@ inline bool CShellMenu::LoadPrefsNow() {
     return true;
 }
 
-int CShellMenu::MemoryCardAutoLoad(int slot) {
+bool CShellMenu::MemoryCardAutoLoad(int slot) {
     if (!IsSlotOpen(slot))
-        return 0;
+        return false;
     if (!IsFormated(slot))
-        return 0;
+        return false;
     if (ArePrefsPresent(slot)) {
         if (!LoadPrefs(slot)) {
             char message[128];
@@ -61,15 +61,15 @@ int CShellMenu::MemoryCardAutoLoad(int slot) {
                 letter = 'B';
             sprintf(message, m_messages.GetMessage(829), letter);
             CorruptFileDialog(message, letter, name, slot, false, 0, 0, 0);
-            return 0;
+            return false;
         }
     } else {
-        return 0;
+        return false;
     }
     DebugMsg("Memory Card Prefs point to slot %d for auto-load\n", m_prefsFile);
     if (!m_card->IsSaveGamePresent(m_prefsFile)) {
         DebugMsg("Memory Card Prefs auto-load game is not present!\n");
-        return 0;
+        return false;
     }
     if (MemoryCardLoadGame(slot, m_prefsFile) < 1) {
         char text[128];
@@ -81,7 +81,7 @@ int CShellMenu::MemoryCardAutoLoad(int slot) {
         sprintf(name, "%sx%02d", "MOHFL", m_prefsFile);
         const char* corrupt = m_card->m_name;
         CorruptFileDialog((char*)m_messages.GetMessage(830), letter, name, slot, true, m_prefsFile, corrupt, text);
-        return 0;
+        return false;
     }
     const char* data = (const char*)TLT_LoadFileNormal("data\\objFont.gfn", 0, 0);
     CFont font(data, (ERenderPriority)111);
@@ -98,5 +98,5 @@ int CShellMenu::MemoryCardAutoLoad(int slot) {
         SendRenderList();
     }
     TLT_CloseFile((void*)data);
-    return 1;
+    return true;
 }

@@ -34,13 +34,11 @@ public:
     static LoadElf* Get();
     unsigned char unknown0000[12288];
     int m_state;
-    int m_mission;
-    int m_stage;
+    int m_currentMission;
+    int m_currentStage;
 };
 
 #include "game/CSprite.h"
-
-
 
 #include "game/CInputManager.h"
 
@@ -56,8 +54,6 @@ public:
 };
 #include "game/CUserMessageTable.h"
 #include "game/IStudio.h"
-struct StarLevelsInBits;
-void SetStarRatingStatus(StarLevelsInBits*, unsigned int, unsigned int);
 class CDualConfig {
 public:
     void Init();
@@ -73,45 +69,7 @@ int g_NumPlayers = 1;
 extern const char* g_ConfigFilename;
 extern CDualConfig g_ControllerConfig;
 
-class CShellMenu {
-public:
-    void ShellInit(unsigned long);
-    void MoveStatsIntoProperAreaForIstudio();
-    void MemoryCardBootUpCheck();
-    bool MemoryCardAutoLoad(int);
-    void GetLevelUnlockedStatus(int*);
-    void GetNextLevel();
-
-    unsigned char unknown0000[4];
-    unsigned int m_mission;
-    unsigned int m_stage;
-    unsigned char unknown000c[3];
-    unsigned char m_complete;
-    unsigned char unknown0010[12];
-    StarLevelsInBits* starsDummy;
-    unsigned char unknown0020[0x1410 - 0x20];
-    int m_statsReady;
-    unsigned char unknown1414[0x143c - 0x1414];
-    int m_volume[4];
-    unsigned char unknown144c[0x14cc - 0x144c];
-    unsigned char m_mpStats[0x400];
-    unsigned char unknown18cc[0x18ec - 0x18cc];
-    bool m_returning;
-    unsigned char unknown18ed[3];
-    IStudio m_studio;
-    unsigned char unknown1908[0x190c - 0x1908];
-    CMemoryCard* m_card;
-    unsigned char unknown1910[0x19a2 - 0x1910];
-    signed char m_a2;
-    signed char m_a3;
-    unsigned char m_a4;
-    unsigned char unknown19a5;
-    bool m_promptsOn;
-    unsigned char unknown19a7[0x19c4 - 0x19a7];
-    CUserMessageTable m_messages;
-    CSprite* m_sprite;
-    CFont* m_font;
-};
+#include "game/CShellMenu.h"
 
 static inline const char* StartScreen(char* name) {
     switch (LoadElf::Get()->m_state) {
@@ -124,8 +82,8 @@ static inline const char* StartScreen(char* name) {
     case 3:
         return "data/return.gsh";
     case 4: {
-        int stage = LoadElf::Get()->m_stage;
-        sprintf(name, "data/vict%d_%d.gsh", LoadElf::Get()->m_mission, stage);
+        int stage = LoadElf::Get()->m_currentStage;
+        sprintf(name, "data/vict%d_%d.gsh", LoadElf::Get()->m_currentMission, stage);
         return name;
     }
     }
@@ -153,9 +111,9 @@ void CShellMenu::ShellInit(unsigned long time) {
     SMBQuad quad = s_unusedQuad;
     BootPolys(sprite, quad.v);
     delete sprite;
-    m_a2 = -1;
-    m_a3 = -1;
-    m_a4 = 0;
+    m_value19a2 = -1;
+    m_value19a3 = -1;
+    m_logLoaded = 0;
     m_card = new CMemoryCard;
     g_soundStreamFilename[0] = 0;
     CConfigFile config(g_ConfigFilename);
@@ -168,9 +126,9 @@ void CShellMenu::ShellInit(unsigned long time) {
     LoadShellBigFile();
     m_studio.ISirenStartup(50, 8, 30, 200, 16);
     unsigned long screen = 0;
-    if (m_returning) {
+    if (m_dataLoaded) {
         m_messages.Load("data\\chars.bum", "data\\binum.bum");
-        if (!m_statsReady) {
+        if (!m_multiplayer) {
             screen = m_complete ? 14 : 15;
             if (m_complete) {
                 unsigned char last[7];
@@ -181,10 +139,10 @@ void CShellMenu::ShellInit(unsigned long time) {
                 last[4] = 3;
                 last[5] = 4;
                 last[6] = 2;
-                screen = IsZero(last[m_mission] - m_stage) ? 35 : 14;
-                if (m_mission == 6 && m_stage == 1) {
+                screen = IsZero(last[m_currentMission] - m_currentStage) ? 35 : 14;
+                if (m_currentMission == 6 && m_currentStage == 1) {
                     screen = 15;
-                    SetStarRatingStatus((StarLevelsInBits*)((char*)this + 28), m_mission * 10 + m_stage, 3);
+                    SetStarRatingStatus(&m_stars, m_currentMission * 10 + m_currentStage, 3);
                 }
             }
         } else {
@@ -194,7 +152,7 @@ void CShellMenu::ShellInit(unsigned long time) {
     }
     LoadShellSoundModules();
     m_card->Initialize();
-    if (!m_returning) {
+    if (!m_dataLoaded) {
         m_messages.Load("data\\chars.bum", "data\\binum.bum");
         MemoryCardBootUpCheck();
         if (!MemoryCardAutoLoad(0))
@@ -213,20 +171,20 @@ void CShellMenu::ShellInit(unsigned long time) {
     int unlocked[24];
     memset(unlocked, 0, sizeof(unlocked));
     GetLevelUnlockedStatus(unlocked);
-    if (m_returning && m_complete)
+    if (m_dataLoaded && m_complete)
         GetNextLevel();
     g_ControllerConfig.m_messages = &m_messages;
     g_ControllerConfig.Init();
-    m_statsReady = 0;
-    if (!m_returning) {
-        m_volume[0] = 100;
-        m_volume[1] = 100;
-        m_volume[2] = 100;
-        m_volume[3] = 100;
+    m_multiplayer = 0;
+    if (!m_dataLoaded) {
+        m_handicaps[0] = 100;
+        m_handicaps[1] = 100;
+        m_handicaps[2] = 100;
+        m_handicaps[3] = 100;
     }
-    memset(m_mpStats, 0, 0x400);
-    *(int*)(m_mpStats + 0xf8) = -1;
-    *(int*)(m_mpStats + 0x1f8) = -1;
-    *(int*)(m_mpStats + 0x2f8) = -1;
-    *(int*)(m_mpStats + 0x3f8) = -1;
+    memset(m_mpStats, 0, sizeof(m_mpStats));
+    m_mpStats[0].lastShooter = -1;
+    m_mpStats[1].lastShooter = -1;
+    m_mpStats[2].lastShooter = -1;
+    m_mpStats[3].lastShooter = -1;
 }

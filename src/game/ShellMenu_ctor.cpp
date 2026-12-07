@@ -17,28 +17,6 @@ void* memset(void*, int, unsigned long);
 int sprintf(char*, const char*, ...);
 }
 
-
-
-// Inferred: a multiplayer player's setup record (28 bytes).
-struct MPPlayerView {
-    int id;
-    int character;
-    char name[11];
-    unsigned char flag13;
-    unsigned char flag14;
-    unsigned char flag15;
-    unsigned char flag16;
-    unsigned char flag17;
-    unsigned char flag18;
-};
-
-// Inferred: a 256-byte multiplayer record ending in an id.
-struct MPRecordView {
-    unsigned char data[248];
-    int id;
-    unsigned char unknownfc[4];
-};
-
 class CMemoryCard;
 
 class CSoundStream;
@@ -56,287 +34,177 @@ public:
 
 extern CDualConfig g_ControllerConfig;
 
-struct AudioOptionsView {
-    unsigned char m_settings[3];
+#include "game/CShellMenu.h"
 
-    void Set(int index, unsigned char value) {
-        if (this)
-            m_settings[index] = value;
+// The inline helpers CShellMenu.h declares (inferred, no symbols; ResetShell repeats them).
+inline void CShellMenu::SetLanguage(int language) {
+    switch (m_language = language) {
+    case 1:
+        m_languageSuffix = "";
+        m_languageSubtitleIndex = 0;
+        break;
+    case 2:
+        m_languageSuffix = "s";
+        m_languageSubtitleIndex = 1;
+        break;
+    case 3:
+        m_languageSuffix = "i";
+        m_languageSubtitleIndex = 2;
+        break;
+    case 4:
+        m_languageSuffix = "";
+        m_languageSubtitleIndex = 0;
+        break;
+    case 5:
+        m_languageSuffix = "";
+        m_languageSubtitleIndex = 3;
+        break;
+    default:
+        m_languageSuffix = "";
+        m_languageSubtitleIndex = 0;
+        break;
     }
-};
+}
 
-#include "game/IStudio.h"
+inline void CShellMenu::InitButtons() {
+    for (int i = 0; i < 4; i++)
+        g_ControllerConfig.GetDefaultCustomControllerValues(m_buttons[i]);
+}
 
-#include "game/CUserMessageTable.h"
+inline void CShellMenu::ResetPlayers() {
+    for (int i = 0; i < 4; i++)
+        ResetPlayer(i);
+}
 
-class CShellMenu {
-public:
-    CShellMenu();
-
-    inline void InitButtons() {
-        for (int i = 0; i < 4; i++)
-            g_ControllerConfig.GetDefaultCustomControllerValues(m_buttons[i]);
-    }
-    inline void ResetPlayers() {
-        for (int i = 0; i < 4; i++)
-            ResetPlayer(i);
-    }
-    inline void SetGameType(int type) {
-        switch (m_gameType = type) {
-        case 1:
-            m_gameTypeSuffix = "";
-            m_gameTypeIndex = 0;
-            break;
-        case 2:
-            m_gameTypeSuffix = "s";
-            m_gameTypeIndex = 1;
-            break;
-        case 3:
-            m_gameTypeSuffix = "i";
-            m_gameTypeIndex = 2;
-            break;
-        case 4:
-            m_gameTypeSuffix = "";
-            m_gameTypeIndex = 0;
-            break;
-        case 5:
-            m_gameTypeSuffix = "";
-            m_gameTypeIndex = 3;
-            break;
-        default:
-            m_gameTypeSuffix = "";
-            m_gameTypeIndex = 0;
-            break;
-        }
-    }
-
-    inline void ResetPlayer(int player) {
-        unsigned short index = player;
-        m_players[index].flag13 = 0;
-        m_players[index].flag14 = 1;
-        m_players[index].flag15 = 0;
-        m_players[index].flag16 = 1;
-        m_players[index].flag17 = 1;
-        m_players[index].id = index;
-        m_players[index].character = index;
-        m_players[index].flag18 = 1;
-        m_handicaps[index] = 100;
-        m_teams[0] = -1;
-        m_teams[1] = -1;
-        m_teams[2] = -1;
-        m_teams[3] = -1;
-        sprintf(m_players[index].name, "PLAYER %d", index + 1);
-    }
-
-    unsigned char m_value000;
-    unsigned char m_value001;
-    unsigned char m_value002;
-    unsigned char m_value003;
-    int m_value004;
-    int m_value008;
-    unsigned char m_value00c;
-    unsigned char m_value00d;
-    unsigned char m_value00e;
-    unsigned char m_value00f;
-    unsigned char m_value010;
-    unsigned char unknown0011[3];
-    unsigned char m_block014[4];
-    struct {
-        unsigned char unknown0 : 5;
-        unsigned char flag04 : 1;
-        unsigned char unknown1 : 2;
-        unsigned char unknown019[3];
-    } m_block018;
-    struct {
-        unsigned char unknown01c[5];
-        unsigned char bits : 2;
-        unsigned char unknown021 : 6;
-        unsigned char unknown022[2];
-    } m_block01c;
-    struct {
-        unsigned char unknown024[2];
-        unsigned char unknown0 : 4;
-        unsigned char flag08 : 1;
-        unsigned char unknown1 : 3;
-        unsigned char unknown027;
-    } m_block024;
-    AudioOptionsView m_audio;
-    unsigned char unknown002b;
-    unsigned char m_block02c[244];
-    unsigned char m_block120[244];
-    unsigned char m_options[4];
-    unsigned char m_flag218_80 : 1;
-    unsigned char m_flag218_40 : 1;
-    unsigned char m_flag218_20 : 1;
-    unsigned char m_flag218_10 : 1;
-    unsigned char m_flag218_08 : 1;
-    unsigned char m_flag218_04 : 1;
-    unsigned char unknown0218_2 : 2;
-    unsigned char unknown0219[3];
-    int m_gameType;
-    char m_buttons[4][13];
-    unsigned char m_value254;
-    unsigned char unknown0255[4515];
-    int m_value13f8;
-    unsigned char m_block13fc[12];
-    unsigned char m_block1408[5];
-    unsigned char unknown140d[3];
-    int m_value1410;
-    int m_value1414;
-    int m_value1418;
-    int m_value141c;
-    int m_value1420;
-    int m_value1424;
-    int m_value1428;
-    int m_value142c;
-    int m_value1430;
-    int m_value1434;
-    int m_value1438;
-    int m_handicaps[4];
-    MPPlayerView m_players[4];
-    int m_teams[4];
-    MPRecordView m_records[4];
-    unsigned char unknown18cc[24];
-    const char* m_gameTypeSuffix;
-    int m_gameTypeIndex;
-    unsigned char m_value18ec;
-    unsigned char unknown18ed[3];
-    IStudio m_studio;
-    unsigned char m_value1908;
-    unsigned char unknown1909[3];
-    CMemoryCard* m_card;
-    unsigned char unknown1910[132];
-    float m_value1994;
-    unsigned char m_value1998;
-    unsigned char m_value1999;
-    unsigned char m_value199a;
-    unsigned char m_value199b;
-    unsigned char unknown199c[6];
-    signed char m_value19a2;
-    signed char m_value19a3;
-    unsigned char m_value19a4;
-    unsigned char m_value19a5;
-    unsigned char m_value19a6;
-    unsigned char unknown19a7;
-    unsigned char m_value19a8;
-    unsigned char m_value19a9;
-    unsigned char m_value19aa;
-    unsigned char m_value19ab;
-    unsigned char m_table19ac[24];
-    CUserMessageTable m_messages;
-};
+inline void CShellMenu::ResetPlayer(int player) {
+    unsigned short index = player;
+    m_players[index].advanced[0] = 0;
+    m_players[index].advanced[1] = 1;
+    m_players[index].advanced[2] = 0;
+    m_players[index].advanced[3] = 1;
+    m_players[index].advanced[4] = 1;
+    m_players[index].id = index;
+    m_players[index].character = index;
+    m_players[index].controller = 1;
+    m_handicaps[index] = 100;
+    m_teams[0] = -1;
+    m_teams[1] = -1;
+    m_teams[2] = -1;
+    m_teams[3] = -1;
+    sprintf(m_players[index].name, "PLAYER %d", index + 1);
+}
 
 CShellMenu::CShellMenu() {
-    m_value1908 = 0;
-    m_value254 = 0;
-    m_value000 = 1;
-    m_value001 = 1;
+    m_shellOn = 0;
+    m_newGameSign = 0;
+    m_currentControllerSetting = 1;
+    m_currentDifficulty = 1;
     m_value002 = 1;
     m_value003 = 1;
-    m_value00e = 0;
-    memset(&m_block014, 0, sizeof(m_block014));
-    memset(&m_block018, 0, sizeof(m_block018));
-    memset(&m_block01c, 0, sizeof(m_block01c));
-    memset(&m_block024, 0, sizeof(m_block024));
+    m_objectivesCompleted = 0;
+    memset(&m_secrets, 0, sizeof(m_secrets));
+    memset(&m_medals, 0, sizeof(m_medals));
+    memset(&m_stars, 0, sizeof(m_stars));
+    memset(&m_unlocked, 0, sizeof(m_unlocked));
     m_audio.Set(0, 7);
     m_audio.Set(1, 7);
     if (OSGetSoundMode() == 0)
         m_audio.Set(2, 2);
     else
         m_audio.Set(2, 0);
-    memset(m_block120, 0, sizeof(m_block120));
-    memset(m_block02c, 0, sizeof(m_block02c));
-    m_options[0] = 0;
-    m_options[1] = 0;
-    m_options[2] = 1;
-    m_options[3] = 0;
-    m_flag218_80 = 0;
+    memset(&m_levelStats, 0, sizeof(m_levelStats));
+    memset(&m_totalStats, 0, sizeof(m_totalStats));
+    m_options.m_settings[0] = 0;
+    m_options.m_settings[1] = 0;
+    m_options.m_settings[2] = 1;
+    m_options.m_settings[3] = 0;
+    m_subtitles = 0;
     m_flag218_40 = 0;
     m_flag218_20 = 0;
-    m_flag218_10 = 0;
-    SetGameType(1);
-    m_gameTypeSuffix = "";
+    m_difficultyLocked = 0;
+    SetLanguage(1);
+    m_languageSuffix = "";
     g_ControllerConfig.SetUpDefaultConfig(1);
-    m_value18ec = 0;
+    m_dataLoaded = 0;
     pSoundStream = 0;
-    m_value1994 = 0.0f;
+    m_moviePlaytime = 0.0f;
     m_value1998 = 0;
     m_value1999 = 0;
-    m_value199a = 0;
-    m_value199b = 0;
+    m_moviePlaying = 0;
+    m_paused = 0;
     m_value19a2 = -1;
     m_value19a3 = -1;
-    m_value19a4 = 0;
+    m_logLoaded = 0;
     m_value19a5 = 0;
-    m_value19a6 = 1;
-    m_value00f = 0;
-    m_value010 = 0;
-    m_table19ac[0] = 3;
-    m_table19ac[1] = 4;
-    m_table19ac[2] = 3;
-    m_table19ac[3] = 2;
-    m_table19ac[4] = 4;
-    m_table19ac[5] = 4;
-    m_table19ac[6] = 3;
-    m_table19ac[7] = 0;
-    m_table19ac[8] = 3;
-    m_table19ac[9] = 3;
-    m_table19ac[10] = 3;
-    m_table19ac[11] = 0;
-    m_table19ac[12] = 3;
-    m_table19ac[13] = 3;
-    m_table19ac[14] = 3;
-    m_table19ac[15] = 0;
-    m_table19ac[16] = 3;
-    m_table19ac[17] = 3;
-    m_table19ac[18] = 3;
-    m_table19ac[19] = 3;
-    m_table19ac[20] = 0;
-    m_table19ac[21] = 0;
-    m_table19ac[22] = 0;
-    m_table19ac[23] = 0;
-    m_value19aa = 1;
-    m_value19ab = 1;
-    m_value004 = 6;
-    m_value008 = 1;
-    m_value00c = 6;
-    m_value00d = 1;
-    m_block01c.bits = 0;
-    m_block024.flag08 = 1;
-    m_block018.flag04 = 0;
-    m_value13f8 = 0;
-    m_value19a8 = 0;
-    m_value19a9 = 0;
+    m_promptsOn = 1;
+    m_complete = 0;
+    m_enemyCount = 0;
+    m_journalSpriteCounts[0] = 3;
+    m_journalSpriteCounts[1] = 4;
+    m_journalSpriteCounts[2] = 3;
+    m_journalSpriteCounts[3] = 2;
+    m_journalSpriteCounts[4] = 4;
+    m_journalSpriteCounts[5] = 4;
+    m_journalSpriteCounts[6] = 3;
+    m_journalSpriteCounts[7] = 0;
+    m_journalSpriteCounts[8] = 3;
+    m_journalSpriteCounts[9] = 3;
+    m_journalSpriteCounts[10] = 3;
+    m_journalSpriteCounts[11] = 0;
+    m_journalSpriteCounts[12] = 3;
+    m_journalSpriteCounts[13] = 3;
+    m_journalSpriteCounts[14] = 3;
+    m_journalSpriteCounts[15] = 0;
+    m_journalSpriteCounts[16] = 3;
+    m_journalSpriteCounts[17] = 3;
+    m_journalSpriteCounts[18] = 3;
+    m_journalSpriteCounts[19] = 3;
+    m_journalSpriteCounts[20] = 0;
+    m_journalSpriteCounts[21] = 0;
+    m_journalSpriteCounts[22] = 0;
+    m_journalSpriteCounts[23] = 0;
+    m_journalPage = 1;
+    m_journalEntry = 1;
+    m_currentMission = 6;
+    m_currentStage = 1;
+    m_nextMission = 6;
+    m_nextLevel = 1;
+    m_stars.level61 = 0;
+    m_unlocked.level61 = 1;
+    m_medals.m_medal6 = 0;
+    m_lastShotsFired = 0;
+    m_flag6568 = 0;
+    m_flag6569 = 0;
     m_flag218_08 = 0;
-    m_flag218_04 = 0;
-    memset(m_block13fc, 0, sizeof(m_block13fc));
-    memset(m_block1408, 0, sizeof(m_block1408));
+    m_finalMission = 0;
+    memset(m_moviesUnlocked, 0, sizeof(m_moviesUnlocked));
+    memset(m_extrasUnlocked, 0, sizeof(m_extrasUnlocked));
     InitButtons();
-    m_records[0].id = -1;
-    m_records[1].id = -1;
-    m_records[2].id = -1;
-    m_records[3].id = -1;
+    m_mpStats[0].lastShooter = -1;
+    m_mpStats[1].lastShooter = -1;
+    m_mpStats[2].lastShooter = -1;
+    m_mpStats[3].lastShooter = -1;
     ResetPlayers();
-    m_value1418 = 1;
-    m_value1420 = 1;
-    m_value1424 = 0;
-    m_value1428 = 10;
-    m_value1434 = 1;
-    m_value1438 = 1;
-    m_value1410 = 0;
-    m_value1414 = 0;
-    m_value141c = 7;
-    if (m_value1424 > 0)
-        m_value142c = 1;
+    m_weaponSetID = 1;
+    m_mpStage = 1;
+    m_timeLimit = 0;
+    m_scoreLimit = 10;
+    m_friendlyFire = 1;
+    m_musicTrack = 1;
+    m_multiplayer = 0;
+    m_activeWindowCount = 0;
+    m_mpMission = 7;
+    if (m_timeLimit > 0)
+        m_timeLimitOn = 1;
     else
-        m_value142c = 0;
-    if (m_value1428 > 0)
-        m_value1430 = 1;
+        m_timeLimitOn = 0;
+    if (m_scoreLimit > 0)
+        m_useScoreLimit = 1;
     else
-        m_value1430 = 0;
-    memset(m_records, 0, sizeof(m_records));
-    m_records[0].id = -1;
-    m_records[1].id = -1;
-    m_records[2].id = -1;
-    m_records[3].id = -1;
+        m_useScoreLimit = 0;
+    memset(m_mpStats, 0, sizeof(m_mpStats));
+    m_mpStats[0].lastShooter = -1;
+    m_mpStats[1].lastShooter = -1;
+    m_mpStats[2].lastShooter = -1;
+    m_mpStats[3].lastShooter = -1;
 }

@@ -16,34 +16,7 @@
 // the file is in other units.
 void DebugMsg(const char*, ...);
 
-struct UnlockedLevelsInBits {
-    unsigned int level11 : 1;
-    unsigned int level12 : 1;
-    unsigned int level13 : 1;
-    unsigned int level14 : 1;
-    unsigned int level21 : 1;
-    unsigned int level22 : 1;
-    unsigned int level23 : 1;
-    unsigned int level24 : 1;
-    unsigned int level31 : 1;
-    unsigned int level32 : 1;
-    unsigned int level33 : 1;
-    unsigned int level34 : 1;
-    unsigned int level41 : 1;
-    unsigned int level42 : 1;
-    unsigned int level43 : 1;
-    unsigned int level44 : 1;
-    unsigned int level51 : 1;
-    unsigned int level52 : 1;
-    unsigned int level53 : 1;
-    unsigned int level54 : 1;
-    unsigned int level61 : 1;
-    unsigned int level62 : 1;
-    unsigned int level63 : 1;
-    unsigned int level64 : 1;
-};
-
-void SetUnlockedLevelStatus(UnlockedLevelsInBits*, unsigned int, unsigned int);
+#include "game/CShellMenu.h"
 
 void* operator new(unsigned long);
 
@@ -99,35 +72,6 @@ public:
     unsigned long m_register;
 };
 
-class CShellMenu {
-public:
-    bool CheckIfValidPassword(char*);
-    void ActivateCheatNamed_All();
-    void GetNextLevelCheat();
-
-    unsigned char unknown0000[4];
-    int m_mission;
-    int m_level;
-    unsigned char m_nextMission;
-    unsigned char m_nextLevel;
-    unsigned char unknown000e[6];
-    unsigned char m_cheat20_0 : 2;
-    unsigned char m_cheat20_1 : 2;
-    unsigned char m_cheat20_2 : 2;
-    unsigned char m_cheat20_3 : 2;
-    unsigned char m_cheat21_0 : 2;
-    unsigned char m_cheat21_1 : 2;
-    unsigned char m_cheat21_2 : 2;
-    unsigned char m_cheat21_3 : 2;
-    unsigned char m_cheat22_0 : 2;
-    unsigned char m_cheat22_1 : 2;
-    unsigned char m_cheat22_2 : 2;
-    unsigned char m_cheat22_3 : 2;
-    unsigned char unknown0017[13];
-    UnlockedLevelsInBits* unlocked() { return (UnlockedLevelsInBits*)m_unlockedLevels; }
-    unsigned char m_unlockedLevels[8];
-};
-
 bool CShellMenu::CheckIfValidPassword(char* password) {
     bool found = false;
     CCrcModel* crc = new CCrcModel(32, 0x04c11db7, 0xffffffff, true, 0xffffffff);
@@ -139,79 +83,79 @@ bool CShellMenu::CheckIfValidPassword(char* password) {
         return true;
     }
     if (value == 0x0412fe17) {
-        m_cheat20_2 = 1;
+        m_secrets.m_secret3 = 1;
         found = true;
     }
     if (value == 0x72c433df) {
-        m_cheat21_2 = 1;
+        m_secrets.m_secret7 = 1;
         found = true;
     }
     if (value == 0x3d8e0f1e) {
-        m_cheat21_3 = 1;
+        m_secrets.m_secret8 = 1;
         found = true;
     }
     if (value == 0x8a7e1481) {
-        m_cheat20_0 = 1;
+        m_secrets.m_secret1 = 1;
         found = true;
     }
     if (value == 0x5c3f5629) {
-        m_cheat20_1 = 1;
+        m_secrets.m_secret2 = 1;
         found = true;
     }
     if (value == 0x832b676b) {
-        m_cheat20_3 = 1;
+        m_secrets.m_secret4 = 1;
         found = true;
     }
     if (value == 0x06a5a920) {
-        m_cheat21_1 = 1;
+        m_secrets.m_secret6 = 1;
         found = true;
     }
     if (value == 0x7e6a8cd5) {
-        m_cheat21_0 = 1;
+        m_secrets.m_secret5 = 1;
         found = true;
     }
     if (value == 0x3255c06f) {
-        m_cheat22_1 = 1;
+        m_secrets.m_secret10 = 1;
         found = true;
     }
     if (value == 0x5a36312f) {
-        m_mission = 1;
-        m_level = 1;
+        m_currentMission = 1;
+        m_currentStage = 1;
         m_nextMission = 1;
         m_nextLevel = 1;
-        SetUnlockedLevelStatus(unlocked(), m_mission * 10 + m_level, 1);
+        SetUnlockedLevelStatus(&m_unlocked, m_currentMission * 10 + m_currentStage, 1);
         return true;
     }
     if (value == 0x1a481bb2) {
-        m_mission = 2;
-        m_level = 1;
+        m_currentMission = 2;
+        m_currentStage = 1;
         m_nextMission = 2;
         m_nextLevel = 1;
-        SetUnlockedLevelStatus(unlocked(), m_mission * 10 + m_level, 1);
+        SetUnlockedLevelStatus(&m_unlocked, m_currentMission * 10 + m_currentStage, 1);
         return true;
     }
     if (value == 0xcd04237d) {
-        m_mission = 3;
-        m_level = 1;
+        m_currentMission = 3;
+        m_currentStage = 1;
         m_nextMission = 3;
         m_nextLevel = 1;
-        SetUnlockedLevelStatus(unlocked(), m_mission * 10 + m_level, 1);
+        SetUnlockedLevelStatus(&m_unlocked, m_currentMission * 10 + m_currentStage, 1);
         return true;
     }
     if (value == 0xa4a39546) {
-        m_mission = 4;
-        m_level = 1;
+        m_currentMission = 4;
+        m_currentStage = 1;
         m_nextMission = 4;
         m_nextLevel = 1;
-        SetUnlockedLevelStatus(unlocked(), m_mission * 10 + m_level, 1);
+        SetUnlockedLevelStatus(&m_unlocked, m_currentMission * 10 + m_currentStage, 1);
         return true;
     }
     if (value == 0x0a77fa00) {
-        m_mission = 5;
-        m_level = 1;
+        m_currentMission = 5;
+        m_currentStage = 1;
         m_nextMission = 5;
         m_nextLevel = 1;
-        SetUnlockedLevelStatus(unlocked(), m_mission * 10 + m_level, 1);
+        SetUnlockedLevelStatus(&m_unlocked, m_currentMission * 10 + m_currentStage, 1);
         return true;
     }
     if (value == 0xfa45471f) {

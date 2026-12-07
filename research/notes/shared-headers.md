@@ -2898,3 +2898,22 @@ Left (details: scratch/port1/hA12/notes.md):
   scene_list_reserve (SExtent), bsbifunc_getobjinfo (CAIDoodad view).
 - bsbifunc_mmg (z5); player_fastvec, player_vec_sub/_add (player.cpp merge, z5).
 - Layout tables (views.json, classes.tsv, conflicts.tsv) not regenerated this run.
+
+### hB10 (2026-12-07): decision (aw), the star/unlock/medal bit-field users
+- (aw) checked: the byte-container units read the same record as the defining ShellMenu_stars/_unlock (cheatall's
+  clears are levels 24, 34, 44, 63, 64 at the same bits SetStarRatingStatus/SetUnlockedLevelStatus clear), and CW
+  narrows an `unsigned int` bit-field store to a byte access, so the header's unsigned-int records give the same
+  lbz/rlwimi/stb. hB9's "container changes the code" does not hold for these units. One record, no second model.
+  Moved onto CShellMenu.h (8 units): ShellMenu_cheatall (`m_stars.level24 = 0` ...; m_movies[17] -> m_moviesUnlocked
+  and m_extrasUnlocked), _buttons, _levelstats, _shellinit (`&m_stars` for the `(char*)this + 28` casts), _unlock
+  (`&m_unlocked`), _specialmedals (the SUnlockFlags pairs are m_moviesUnlocked[2i], [2i+1]), _ctor (m_block01c.bits =
+  level61, m_block024.flag08 = m_unlocked.level61, m_block018.flag04 = m_medal6; MPRecordView.id = lastShooter),
+  _autoload.
+- Header: SetStarRatingStatus/SetUnlockedLevelStatus declared after their records. AdvanceLevel (buttons), SetLanguage
+  (the ctor's "SetGameType": it sets m_language and its suffix/subtitle index), InitButtons, ResetPlayers, ResetPlayer
+  declared inline and defined by the fragment that has them (z3); as in-class bodies they renumbered @N labels in 11
+  unrelated includers. Get_LanguageSuffix returns `const char*` (was int: the member is the string pointer; same bytes;
+  Moh2 reads it as char*). MemoryCardAutoLoad returns bool (shellinit tests the low byte; autoload's bytes are the same
+  with true/false). m_objectivesCompleted is `signed char` (levelstats sign-extends it). The level record's float is
+  health (levelstats' view called it time; ShellMenu_levels defines Get/SetPlayersFinishedLevelHealth).
+  header_change: every other CShellMenu.h user unchanged.

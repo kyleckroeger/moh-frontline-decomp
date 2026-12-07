@@ -85,6 +85,10 @@ struct UnlockedLevelsInBits {
     unsigned int level64 : 1;
 };
 
+// Defined by ShellMenu_stars and ShellMenu_unlock; called by the ctor, buttons, cheatall, shellinit and levelstats.
+void SetStarRatingStatus(StarLevelsInBits*, unsigned int, unsigned int);
+void SetUnlockedLevelStatus(UnlockedLevelsInBits*, unsigned int, unsigned int);
+
 // The ten secrets, two bits each (ShellMenu_stats, _cheatall).
 struct ShellSecretsInBits {
     unsigned char m_secret1 : 2;
@@ -243,7 +247,7 @@ public:
     void PlayBriefingMovie(int);
     void PlayCreditsSlideShow();
     int Get_LanguageSubtitleIndex();
-    int Get_LanguageSuffix();
+    const char* Get_LanguageSuffix();
     void RetrieveShellControllerButtons(char*, int);
     void CopyControllerButtons(char*, int);
     void GetNextLevelCheat();
@@ -273,7 +277,7 @@ public:
     int MemoryCardFreeSpace(int);
     int MemoryCardSavePrefsSize();
     int MemoryCardSaveGameSize();
-    int MemoryCardAutoLoad(int);
+    bool MemoryCardAutoLoad(int);              // bool: ShellMenu_shellinit tests the low byte
     int MemoryCardLoadGame(int, unsigned int);
     void MemoryCardGetCorruptFileName(char*, int);
     int MemoryCardNumFilesFree(int);
@@ -341,6 +345,21 @@ public:
     void GetLevelUnlockedStatus(int*);
     void GetAllLevelsStarStatus(int*);
 
+    // Inferred (ruling 11; ShellMenu_ctor's view named it SetGameType, but it sets the language and its subtitle
+    // and movie-name suffix): no symbol. Declared inline here, defined by ShellMenu_ctor (decision (z3)); ResetShell
+    // repeats it.
+    inline void SetLanguage(int);
+    // Inferred (no symbols): the default custom buttons of the four controllers and the four multiplayer players'
+    // default setups ("PLAYER n"); declared inline here, defined by ShellMenu_ctor (decision (z3)).
+    inline void InitButtons();
+    inline void ResetPlayers();
+    inline void ResetPlayer(int);
+
+    // Inferred (ruling 11; name inferred from ShellMenu_buttons): no symbol. Steps m_nextMission/m_nextLevel to the
+    // level after the current one (GetNextLevel, GetNextLevelCheat). Declared inline here, defined by ShellMenu_buttons
+    // (decision (z3)).
+    inline void AdvanceLevel();
+
     // Inferred (ruling 11; name inferred from ShellMenu_autoload): no symbol. Opens the memory card slot unless it is
     // the open one. The card helpers below (inferred names) are the in-class inlines the card screens share.
     bool IsSlotOpen(int slot) {
@@ -399,7 +418,7 @@ public:
     unsigned int m_currentStage;
     unsigned char m_nextMission;                // +0x000c
     unsigned char m_nextLevel;
-    unsigned char m_objectivesCompleted;
+    signed char m_objectivesCompleted;          // signed: ShellMenu_levelstats sign-extends it
     unsigned char m_complete;
     unsigned char m_enemyCount;                 // +0x0010
     unsigned char unknown0011[3];

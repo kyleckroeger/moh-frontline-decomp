@@ -13,45 +13,11 @@
 // the second grade, with four the second grade, with one to three the first
 // grade. It returns whether a medal was newly awarded. The class and
 // functions are named by the mangled symbols; the members (bit-fields at
-// their offsets, the unlock flag pairs), the result types and the row
+// their offsets), the result types and the row
 // pointer of the star copy are inferred.
 extern "C" void* memset(void*, int, unsigned long);
 
-/* inferred: the per-mission unlock pair (movie, medal) */
-struct SUnlockFlags {
-    bool m_movie;
-    bool m_medal;
-};
-
-class CShellMenu {
-public:
-    bool CheckIfMovieAndMedalNeedsToBeUnlocked();
-    bool CheckIfSpecialMedalsNeedToBeUnlocked();
-    void GetMedalStatus(int*);
-    void GetAllLevelsStarStatus(int*);
-
-    unsigned char unknown0000[4];
-    unsigned int m_mission;
-    unsigned int m_stage;
-    unsigned char unknown000c[12];
-    unsigned char m_medal1 : 1;
-    unsigned char m_medal2 : 1;
-    unsigned char m_medal3 : 1;
-    unsigned char m_medal4 : 1;
-    unsigned char m_medal5 : 1;
-    unsigned char m_medal6 : 1;
-    unsigned char m_medal7 : 2;
-    unsigned char m_medal8 : 1;
-    unsigned char m_medal9 : 1;
-    unsigned char m_medal10 : 1;
-    unsigned char unknown0019 : 5;
-    unsigned char unknown001a[510];
-    unsigned char m_flags218_7 : 5;
-    unsigned char m_finalMission : 1;
-    unsigned char m_flags218_1 : 2;
-    unsigned char unknown0219[4579];
-    SUnlockFlags m_unlocked[11];
-};
+#include "game/CShellMenu.h"
 
 bool CShellMenu::CheckIfMovieAndMedalNeedsToBeUnlocked() {
     int* row;
@@ -66,11 +32,11 @@ bool CShellMenu::CheckIfMovieAndMedalNeedsToBeUnlocked() {
     stages[4] = 3;
     stages[5] = 4;
     stages[6] = 2;
-    int count = stages[(unsigned char)m_mission];
+    int count = stages[(unsigned char)m_currentMission];
     int missionStars[4];
     row = missionStars;
     for (int k = 0; k < 4; k++)
-        row[k] = stars[(m_mission - 1) * 4 + k];
+        row[k] = stars[(m_currentMission - 1) * 4 + k];
     bool complete[4];
     for (int j = 0; j < 4; j++)
         complete[3 - j] = false;
@@ -101,45 +67,45 @@ bool CShellMenu::CheckIfMovieAndMedalNeedsToBeUnlocked() {
     int medals[9];
     GetMedalStatus(medals);
     if (unlock) {
-        if (medals[m_mission - 1] != 1) {
-            switch (m_mission) {
+        if (medals[m_currentMission - 1] != 1) {
+            switch (m_currentMission) {
             case 1:
-                m_medal1 = 1;
+                m_medals.m_medal1 = 1;
                 break;
             case 2:
-                m_medal2 = 1;
+                m_medals.m_medal2 = 1;
                 break;
             case 3:
-                m_medal3 = 1;
+                m_medals.m_medal3 = 1;
                 break;
             case 4:
-                m_medal4 = 1;
+                m_medals.m_medal4 = 1;
                 break;
             case 5:
-                m_medal5 = 1;
+                m_medals.m_medal5 = 1;
                 break;
             case 6:
-                m_medal6 = 1;
+                m_medals.m_medal6 = 1;
                 break;
             case 7:
-                m_medal7 = 1;
+                m_medals.m_medal7 = 1;
                 break;
             case 8:
-                m_medal8 = 1;
+                m_medals.m_medal8 = 1;
                 break;
             case 9:
-                m_medal9 = 1;
+                m_medals.m_medal9 = 1;
                 break;
             case 10:
-                m_medal10 = 1;
+                m_medals.m_medal10 = 1;
                 break;
             }
         } else {
             unlock = false;
         }
-        int index = m_mission - 1;
-        m_unlocked[index].m_movie = true;
-        m_unlocked[index].m_medal = true;
+        int index = m_currentMission - 1;
+        m_moviesUnlocked[index * 2] = true;
+        m_moviesUnlocked[index * 2 + 1] = true;
     }
     return unlock;
 }
@@ -153,11 +119,11 @@ bool CShellMenu::CheckIfSpecialMedalsNeedToBeUnlocked() {
     stages[4] = 3;
     stages[5] = 4;
     stages[6] = 2;
-    bool lastStage = m_stage == stages[m_mission];
+    bool lastStage = m_currentStage == stages[m_currentMission];
     if (!m_finalMission) {
         if (!lastStage)
             return false;
-        if (m_mission != 5)
+        if (m_currentMission != 5)
             return false;
         m_finalMission = 1;
     }
@@ -176,17 +142,17 @@ bool CShellMenu::CheckIfSpecialMedalsNeedToBeUnlocked() {
     switch (count) {
     case 6:
         if (medals[7] != 1) {
-            m_medal8 = 1;
+            m_medals.m_medal8 = 1;
             unlocked = true;
         }
     case 5:
         if (medals[8] != 1) {
-            m_medal9 = 1;
+            m_medals.m_medal9 = 1;
             unlocked = true;
         }
     case 4:
         if (medals[6] != 2) {
-            m_medal7 = 2;
+            m_medals.m_medal7 = 2;
             unlocked = true;
         }
         break;
@@ -194,7 +160,7 @@ bool CShellMenu::CheckIfSpecialMedalsNeedToBeUnlocked() {
     case 2:
     case 3:
         if (medals[6] != 1) {
-            m_medal7 = 1;
+            m_medals.m_medal7 = 1;
             unlocked = true;
         }
         break;
