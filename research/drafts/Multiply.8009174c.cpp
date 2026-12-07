@@ -1,3 +1,4 @@
+// mB 2026-12-06 (2): statement order by line climb (scratch/loop9/bB/lclimb.py): 27 -> 26.
 // mB 2026-12-06: onto CQuaternion.h: 27 unchanged.
 // forms1 (2026-11-12): 28 -> 27 real lines with the compound-copy Mul on the three x*rtd terms
 // (sweep2's grid; small value-returning inline, accepted 2026-11-12).
@@ -74,17 +75,17 @@ void CQuaternion::EndianSwap() {
 inline float Mul(float a, float b) { float r = a; r *= b; return r; }
 void CQuaternion::Multiply(CQuaternion q) {
     float const rtc = q.z;
-    float const rtd = q.w;
-    float nw = w * rtd - (x * q.x + y * q.y + z * rtc);
     float ny = z * q.x - x * rtc;
     float nx = y * rtc - z * q.y;
     float nz = x * q.y - y * q.x;
-    float ax = Mul(x, rtd);
-    float ay = Mul(y, rtd);
+    float const rtd = q.w;
+    float bz = rtc * w;
     float az = Mul(z, rtd);
+    float nw = w * rtd - (x * q.x + y * q.y + z * rtc);
     float by = q.y * w;
     float bx = q.x * w;
-    float bz = rtc * w;
+    float ay = Mul(y, rtd);
+    float ax = Mul(x, rtd);
     w = nw;
     x = nx + ax + bx;
     y = ny + ay + by;
