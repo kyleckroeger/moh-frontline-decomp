@@ -51,6 +51,13 @@ entry it names) and the listed objects, with the base list each listed RTTI
 record names, are moved to the end of their sections like stripped objects,
 so the trimmed-tail checks keep them out of the compared and credited bytes.
 
+A unit may list `rooted_locals`: file-local functions that nothing in the unit
+calls (the original's callers lie in another fragment, or none survive) but that
+the original keeps. SN's unused-code stripping can only be rooted by global
+names, so each listed function gets a global size-0 label `<name>$root` at its
+start, which the link roots like any global label in kept code; the function
+keeps its local binding.
+
 The rewrite permutes bytes and keeps the file size (apart from the symbol
 tables that weak duplicates and pool references move); the original compiler
 output is still what the build report hashes.
@@ -65,6 +72,7 @@ R_PPC_ADDR32 = 1
 SECTION_HEADER_SIZE, ALIGNMENT_FIELD = 40, 32
 STB_GLOBAL, STB_WEAK, STT_FUNC = 1, 2, 2
 DUPLICATE_SUFFIX = "$duplicate"
+ROOT_SUFFIX = "$root"
 
 
 def append_symbols(data, obj, renames, additions):
@@ -99,6 +107,35 @@ def append_symbols(data, obj, renames, additions):
         struct.pack_into(">II", out, header + 16, len(out), len(contents))
         out += contents
     return out, indices
+
+
+def root_local_functions(data, unit):
+    """Add a global label `<name>$root` at each listed local function (`rooted_locals`)."""
+    names = unit.get("rooted_locals", [])
+    if not names:
+        return data
+    obj = Elf32(data)
+    symbols = list(obj.symbols())
+    symtab = next(s for s in obj.sections if s["type"] == 2)
+    strtab = obj.sections[symtab["link"]]
+    table = bytearray(obj.contents(symtab))
+    strings = bytearray(obj.contents(strtab))
+    for name in names:
+        matches = [s for s in symbols if s["name"] == name and s["section"]]
+        if (len(matches) != 1 or matches[0]["type"] != STT_FUNC or matches[0]["binding"] != 0
+                or obj.sections[matches[0]["section"]]["name"] not in (".text", ".init")):
+            raise ValueError(f"Rooted local is not one compiled local function: {name}")
+        table += struct.pack(">IIIBBH", len(strings), matches[0]["address"], 0, STB_GLOBAL << 4, 0,
+                             matches[0]["section"])
+        strings += (name + ROOT_SUFFIX).encode() + b"\0"
+    out = bytearray(data)
+    section_headers = struct.unpack_from(">I", data, 32)[0]
+    for section, contents in ((symtab, table), (strtab, strings)):
+        out += bytes(-len(out) % 4)
+        header = section_headers + section["index"] * SECTION_HEADER_SIZE
+        struct.pack_into(">II", out, header + 16, len(out), len(contents))
+        out += contents
+    return bytes(out)
 
 
 def redirect_relocations(data, obj, out, target):

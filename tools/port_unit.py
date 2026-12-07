@@ -581,6 +581,8 @@ def draft(args):
         unit["weak_duplicates"] = sorted(args.weak_duplicate)
     if args.file_duplicate:
         unit["file_duplicates"] = sorted(args.file_duplicate)
+    if args.rooted_local:
+        unit["rooted_locals"] = sorted(args.rooted_local)
     weak_locals = sorted(f["name"] for f, _ in kept if f["binding"] == 2 and f["type"] == 2
                          and not original.globals(f["name"]))
     if weak_locals:
@@ -616,6 +618,8 @@ if __name__ == "__main__":
                         help="A weak function or data object (a vtable) this unit compiles whose original copy came from another file")
     parser.add_argument("--file-duplicate", action="append", default=[],
                         help="A function this unit compiles whose original copy another unit of the same file places")
+    parser.add_argument("--rooted-local", action="append", default=[],
+                        help="A file-local function this unit places that nothing in it calls (kept through stripping)")
     parser.add_argument("--pool", action="append", default=[],
                         help="A compiler data section whose items link at their original pool addresses")
     parser.add_argument("--linker-stripped", action="append", default=[],

@@ -3108,3 +3108,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-06 [port hA8] objcreate_destroy onto BSGO_Basic.h; image identical
 - 2026-12-06 hB6: bsbifunc_random onto CWeapon.h, compartment_intersect onto CCharacterShadow.h; hB6 stops (notes in shared-headers.md).
 2026-12-06 [port hB7] SetAnimationState long (af), bsbifunc_anim onto CAnimObject.h
+2026-12-06 [port hB7] rooted_locals (ag); cdbgeom_volbox_ctor onto CVolBox.h

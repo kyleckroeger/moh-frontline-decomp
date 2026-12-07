@@ -9,7 +9,7 @@ from setup import CONFIG, ROOT, setup
 from setup_compiler import setup_compiler
 from sdk_build import compile_sdk, sdk_link_script
 from tool_runner import run
-from data_strip import strip_objects
+from data_strip import root_local_functions, strip_objects
 from extab_patch import apply_patches, load_patches
 
 uid = sys.argv[1]
@@ -27,7 +27,7 @@ compile_sdk(unit, compiler, wrapper, work, execute)
 pb.check_pool(original, Elf32((work / "compiled.o").read_bytes()), unit)
 units = [json.loads((CONFIG / n).read_text()) for n in json.loads((CONFIG / "project.json").read_text())["units"]]
 patches = load_patches([u for u in units if u["id"] != uid] + [unit]).get(uid, [])
-(work / "input.o").write_bytes(strip_objects(apply_patches((work / "compiled.o").read_bytes(), patches), unit))
+(work / "input.o").write_bytes(root_local_functions(strip_objects(apply_patches((work / "compiled.o").read_bytes(), patches), unit), unit))
 obj = Elf32((work / "input.o").read_bytes())
 pb.validate_object(obj, unit)
 (work / "source.ld").write_text(sdk_link_script(unit, obj, original, tools, work, execute))

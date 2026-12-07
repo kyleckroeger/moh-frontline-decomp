@@ -2162,3 +2162,10 @@ Left (details and helpers in scratch/port1/hB6/notes.md):
   so the `return` is byte-identical (anim_obj relabelled; header_change on CAnimObject.h: 61 users verified). No PC
   hazard left. bsbifunc_anim onto CAnimObject.h (its +0x2458/+0x2459 flags are m_movePending/m_useTranslation; the
   weak GetScriptObject comes from the header's inline).
+- hB7 batch 2 (decision (ag)): unit manifests may list `rooted_locals`, file-local functions the unit places that
+  nothing in it calls. SN's --strip-unused can only be rooted by global names, so data_strip.root_local_functions
+  gives each a global size-0 label `<name>$root` in the link input (the function stays local, the bytes unchanged);
+  the existing "global labels in kept code are roots" rule then keeps it. validate_units requires a stripping,
+  file-scoped unit and a local function the unit places; port_unit takes `--rooted-local`, one_unit/try_header
+  apply it; tests/test_rooted_locals.py. With it, cdbgeom_volbox_ctor onto CVolBox.h (IVolume's inline virtuals
+  weak duplicates; its VECTOR3VIEW gone; the three-float `separate` overload rooted).

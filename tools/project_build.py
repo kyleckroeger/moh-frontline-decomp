@@ -14,7 +14,7 @@ from tool_runner import run, sha256
 from setup import CONFIG, ROOT, setup
 from setup_compiler import setup_compiler
 from extab_patch import apply_patches, load_patches
-from data_strip import DUPLICATE_SUFFIX, c_identifier, pool_item, pool_symbol, strip_objects
+from data_strip import DUPLICATE_SUFFIX, c_identifier, pool_item, pool_symbol, root_local_functions, strip_objects
 from sdk_build import LEADING_FILLER, compile_sdk, resolve_external, sdk_link_script, stripped_address
 
 
@@ -284,6 +284,14 @@ def validate_units(original, units):
                     or any(s["name"] == name and s["binding"] and s["section"] for s in symbols)
                     or not unit.get("original_file")):
                 raise ValueError(f"Weak local is not a file-local original function: {name}")
+        # A file-local function the unit places but nothing in it calls: the
+        # link roots it through a global label (data_strip.root_local_functions).
+        rooted = unit.get("rooted_locals", [])
+        if rooted and (not unit["strip_unused"] or not unit.get("original_file") or len(set(rooted)) != len(rooted)):
+            raise ValueError("Rooted locals need a stripping, file-scoped unit")
+        for name in rooted:
+            if not any(f["name"] == name and f["binding"] == 0 for f in unit["functions"]):
+                raise ValueError(f"Rooted local is not a file-local function the unit places: {name}")
         # Classes the original linker removed whole, kept in the source as
         # minimal stubs (their type-name strings survive in a pooled block):
         # an explicit list of their functions (discarded) and data objects.
@@ -741,7 +749,7 @@ def build_project():
         # after the listed extab padding patches (docs/Progress.md).
         check_pool(original, Elf32((work / "compiled.o").read_bytes()), unit)
         patched = apply_patches((work / "compiled.o").read_bytes(), patches.get(unit["id"], []))
-        (work / "input.o").write_bytes(strip_objects(patched, unit))
+        (work / "input.o").write_bytes(root_local_functions(strip_objects(patched, unit), unit))
         obj = Elf32((work / "input.o").read_bytes())
         validate_object(obj, unit)
         use_small_data = family == "GC" or "sda_externals" in unit
@@ -752,7 +760,8 @@ def build_project():
             script += "".join(f"{name} = {address};\n" for name, address in unit["externals"].items()) + "}\n"
         (work / "source.ld").write_text(script)
         # Global labels inside kept code (asm entry points such as _savegpr_14)
-        # are roots too: other files reach the code only through them.
+        # are roots too: other files reach the code only through them. So are
+        # the `$root` labels of rooted locals (data_strip.root_local_functions).
         kept_text = [(f["section"], f["address"], f["address"] + f["size"]) for f in obj.symbols()
                      if f["type"] == 2 and f["name"] not in unit["discarded_functions"]
                      and obj.sections[f["section"]]["name"] in CODE_SECTIONS] if unit["strip_unused"] else []

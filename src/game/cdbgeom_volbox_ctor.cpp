@@ -3,9 +3,10 @@
 // the record's floats, the basis and centre are set, then the width, depth
 // and height. The file name is this project's; the original record is
 // cdbgeom.cpp. The classes and functions are named by the mangled symbols;
-// the record layout (three extents, a 3x3 basis, the centre) and the vector
-// view (built from three floats, passed by value as two doubles) are inferred. CCDBVolBox declares its
-// destructor (defined elsewhere) first so its table stays elsewhere.
+// the record layout (three extents, a 3x3 basis, the centre) is inferred.
+// CVolBox is the shared game/CVolBox.h (IVolume's inline virtuals are weak
+// duplicates); CCDBVolBox declares its destructor (defined elsewhere) first so
+// its table stays elsewhere.
 //
 // Then the two file-local separate overloads of the box-triangle separating
 // axis test: the distance of the projected interval beyond the box's radius
@@ -14,18 +15,13 @@
 // recorded with its axis when it is the smallest penetration so far. The
 // names and parameter types come from the symbols; CONTACT_EPSILON is
 // defined in another file; the parameter meanings, the side classification
-// and min/max helpers and the axis enumeration's members are inferred.
+// and min/max helpers and the axis enumeration's members are inferred. The
+// three-float overload has no caller in this fragment, so the unit lists it
+// in rooted_locals to keep it through the link's unused-code stripping.
 #include <math.h>
 #include "game/DwiContainers.h"
 
-struct VECTOR3VIEW {
-    float x;
-    float y;
-    float z;
-} __attribute__((aligned(8)));
-
 #include "game/CVector3.h"
-
 
 /* Inferred: the database box record. */
 struct CDBBox {
@@ -36,27 +32,7 @@ struct CDBBox {
     float center[3];
 };
 
-class IVolume {
-public:
-    virtual ~IVolume();
-};
-
-class CVolBox : public IVolume {
-public:
-    CVolBox() {}
-    virtual ~CVolBox();
-    void SetBasis(CVector3, CVector3, CVector3);
-    void SetCenter(CVector3);
-    void SetWidth(float);
-    void SetDepth(float);
-    void SetHeight(float);
-
-    float m_halfWidth;
-    float m_halfDepth;
-    float m_halfHeight;
-    VECTOR3VIEW m_basis[3];
-    VECTOR3VIEW m_center;
-};
+#include "game/CVolBox.h"
 
 class CCDBVolBox : public CVolBox {
 public:
