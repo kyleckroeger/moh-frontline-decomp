@@ -500,6 +500,19 @@ implicit destructor is non-trivial; CCamera keeps CPlane m_planes[10]. Relaunche
      inline bodies in the header. A fragment where the original placed those weak copies (objcreate) keeps its own
      view until the objcreate.cpp merge places them, rather than (y), which would create a key function.
 
+hA14 done 12-07 07:20 (bb01eb4a, 4bceadf4, 3767fdeb, 0130c592, b550e33c, 865c9635: SExtent as a POD SExtentData plus an
+empty constructor; skybox and weapon's all-inline weak tables placed; CCamera in 7 more units; AIFilter_queries through
+CPlayerObject; DwiContainers.h list unified with world_object's (removes a second dwi::list template); CScene and
+BSGO_Basic have no own views left). The hA line is DRY until question 17: nearly every remaining view is gated on
+CVector3, (z5), (bb), (bc) or hB-line headers. Not relaunched.
+Coordinator decisions on hA14's questions (reversible):
+(bd) SExtentData (a project-invented name for the POD base, not attested) is accepted, like CVector3Base (aq), with a
+     header comment saying so.
+(be) DwiContainers.h and other headers shared by both lines: either line may make byte-exact consistency changes,
+     verified over every includer with header_change, with a line in the other line's notes.md.
+(bf) data_strip's stripped_objects doesn't keep the alignment of the objects after it. It's noted as a tools backlog item
+     in research/notes/shared-headers.md; it gets fixed (tools/ plus a test) the first time a unit needs it.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
