@@ -934,7 +934,7 @@
     "src/game/volume_query_test.cpp": "2551984cebb62f249ca162d0dfff7ac8c63be3616b4f93ea621c35d35784c2b1",
     "src/game/weapon.cpp": "3628784dd0aed03ed3c2b305436e06102489376f07fb07faf653ad07c8f271fe",
     "src/game/weaponfactory.cpp": "1289e77260dd01ed9c28c01e56a295800f7003b6a7b978cee396791fb5027ee5",
-    "src/game/world_object.cpp": "b146a145e1d34681e3af70b495bf67118966ca4934ecd98a1247cf81e9644d0b",
+    "src/game/world_object.cpp": "13ea0a94fd697e90b0acb6a2dd69d4e82dd45426916637b061611955b847e549",
     "src/game/world_volume.cpp": "19f85210c58e40fe2f73d9b00cccf6df0f21f5b051ddba73b35f5d7182a644b1",
     "src/msl/Gecko_ExceptionPPC_endcatch.cp": "9ab9d39fdc8e4ffb3b959f2909cf239d6d5621144e05648495775b2ab5e0fde5",
     "src/msl/Gecko_ExceptionPPC_find.cp": "2b6933b536967b6e772ba87f14759adeeea17a5af8531f9a0d5c70338c0f0017",
@@ -1365,7 +1365,7 @@
     "include/game/CharSkel.h": "9e9c967bf546f968761753f083f958383dce6bb5fbe86f2ce654fcf25acf24ec",
     "include/game/Cheats.h": "7bbe867717c6ed9ce5b59f299df23913638214e498588ebedae3f9a8853c54b1",
     "include/game/DMRender.h": "8f716c0e316faa32e8d330e381bd4b7e119480e0a9266e535ce082a42bb3bff6",
-    "include/game/DwiContainers.h": "5f08cb49aef164e60312b35e435c2f618fde47eb955f82468a4dd3b1b57131fa",
+    "include/game/DwiContainers.h": "f4498b76fd29fd38d354e461ddeb808ab532c70b4f4a5bb1142508e07d306dc7",
     "include/game/DwiHashMap.h": "360f72604080a4f1e2067658a7bae62626395deccfdc5cd6f0863ec892407cb2",
     "include/game/FontFile.h": "04af3fd21aa0a58e28df13cf74e38e0eaeb06f90774129d0653b28ee369a69e3",
     "include/game/GameAddr.h": "ae80091641e996fa11f333d54e3aa6107f993e2eb6900dcd7d8d10bacd2b274b",
@@ -2532,7 +2532,7 @@
     "config/GMFE69/wchar_io.json": "ee564e1aaa5348b7e3cb91d1b7ac0dcbd1a22c55f06404f16e5fd322e84baf3e",
     "config/GMFE69/weapon.json": "4397367bfc6dbb95faab9f071b6630686475f00aee5995f817ce08193681618e",
     "config/GMFE69/weaponfactory.json": "587658ebf000bb0312c7aad30905d2c74f041549d21351cb8ec67838fce511f9",
-    "config/GMFE69/world_object.json": "208ce3c653111f14d81484332f2ace82cd6055c3eb2abecdbca8b1bcfaa878c9",
+    "config/GMFE69/world_object.json": "521f3ed73815ec0c72d3ba0d9fb23444817a4bd92396ca35b4a69cfff480e30b",
     "config/GMFE69/world_volume.json": "7d5e4cbdc9fb7e8a9f50b9f1d036947c22a8d5c86e19a8bfcdceb62bf3906dd5",
     "tools/audit.py": "9385332d49fb5899572afed342e75614ffc12596b8deda9f8cac2fff4424e928",
     "tools/code_map.py": "490931c2e507fee2b084d9d27accf6c27494ec4289c9ebd0dd00c9f9f08ca443",
@@ -18717,8 +18717,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "5513fd50267fe74326163ee81988036fe5b229a174323420048f1d4490d34ebc",
-      "linked_sha256": "1cc0718411509f465287b436420acdce17e7f094a34b753e7611f24200c76274"
+      "object_sha256": "26a8812154931150a9cadff797fc27ce711b765e9d8557455505a27aebaf0665",
+      "linked_sha256": "acbfdd4bb796fd2387d9e3b8f2276bcc4b647dbda7606176e799b2af01ba341c"
     },
     {
       "id": "font_driver",
@@ -29760,8 +29760,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "398bd6437c29024c1ce9404dafb644ae94dfac47320d88ee87e93f39482ad506",
-      "linked_sha256": "b8ca8d0ac136d1baafa99a676435c12b4e1baa2fd7f08eeaa92990938a7eca73"
+      "object_sha256": "9f710608311670c0701f5aa1217d0b239a4a9d0603d876b7ab1f665fb3424fe1",
+      "linked_sha256": "ee76a44a29cbbfeac6ebe8fb530392741a78cf223f3c50851dfdcb2c5a570bee"
     },
     {
       "id": "toilet_hashmap",

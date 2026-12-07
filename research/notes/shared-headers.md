@@ -3148,3 +3148,17 @@ New include/game/CRenderList.h: 36 bytes (theRenderList), members from renderlis
 m_tag, m_count, m_maxUsed, m_bins. renderlist.cpp's anonymous unions (its second view of the buffer words as
 16-byte entries) are not in the header: anonymous unions get @-numbered names and renumbered the labels of 9 other
 includers; renderlist's constructor casts instead (relabelled). All 21 own views moved (20 by try_header/move_header).
+- hA14, DwiContainers.h list (consistency with world_object, which had its own dwi::list template): three changes,
+  165 DwiContainers.h users unchanged (header_change; pumhandler and scene_cmppairs fail if end() itself becomes the
+  byte-offset form, so only the range constructor spells it): clear() destroys each node (`node->~list_node<T>()`,
+  nothing for PODs; world_object's ~CWorldObject calls ~CCompartment there); the range constructor passes the
+  sentinel as `iterator((list_node<T>*)((char*)this + 16))` (the original recomputes the address there:
+  world_object's reserve<SRequest> keeps it in its own register); link_range takes the tail from the sentinel and
+  binds `const T& value = *it`. world_object now uses the shared template (its own list template and placement new
+  gone; @N relabelled, (p)); its CWorldObject view stays until CCompartment/CWorldVolume/CMemFactory have headers
+  (CWorldObject.h holds them as byte ranges, decision (b)).
+  Not done: scene_list_reserve/scene_list_extent (and alarm, world_volume) keep their own list views. Their weak
+  reserve/~list are defined out of line and explicitly instantiated (`template class dwi::list<...>`); DwiContainers.h
+  defines them in-class, and an explicit instantiation of in-class inline members emits nothing in CW (checked:
+  scene_list_reserve compiles to an empty object). Moving them needs reserve/~list declared in the header and
+  defined weak per fragment (decision (y)), which would change buddy/pumhandler/world_object's in-class copies.

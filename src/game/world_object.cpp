@@ -26,13 +26,10 @@
 // last to first (the compiler emits them in reverse; the original numbers the destructor-chain
 // records and RTTI records before every function's extab label). Every list member is defined
 // in the class, so the weak reserve and destructor copies come out right after the constructor,
-// their first user. The range constructor of dwi::list is split into the inline helpers
-// init_free() and link_range() (as in pumhandler.cpp and alarm.cpp), takes the sentinel from
-// the end iterator and the tail from the sentinel ('head->m_prev'), and end() computes the
-// sentinel's address from 'this' (+16): with that, reserve<SRequest> keeps the sentinel in its
-// own register and reserve<CCompartment> loads the tail through 'this', as in the original.
-// The list empties itself through clear(), which destroys each node with the node's destructor
-// (a direct ~CCompartment call). SRequest keeps its reuse flag as a 4-byte array (Acquire builds
+// their first user. The dwi::list template is the shared game/DwiContainers.h (its range
+// constructor passes the sentinel computed from 'this' (+16) to link_range, which takes the tail
+// from the sentinel; clear() destroys each node with the node's destructor, here
+// a direct ~CCompartment call). SRequest keeps its reuse flag as a 4-byte array (Acquire builds
 // the request on the stack and copies it word by word).
 #include "game/CVector3.h"
 #include "game/CMatrix.h"
@@ -72,9 +69,6 @@ int ASYNCFILE_getstatus(int);
 int ASYNCFILE_release(int, int*, int*);
 }
 
-inline void* operator new(unsigned long, void* place) {
-    return place;
-}
 struct SurfaceView {
     unsigned char unknown00[12];
     signed int m_surface : 11;
@@ -354,158 +348,9 @@ struct LoadedHeaderView {
     int size;
 };
 
+#include "game/DwiContainers.h"
+
 namespace dwi {
-template <class T>
-struct list_node {
-    list_node(const T& data) : m_prev(this), m_next(this), m_data(data) {}
-    list_node(list_node* prev, list_node* next, const T& data) : m_prev(prev), m_next(next), m_data(data) {}
-
-    list_node* m_prev;
-    list_node* m_next;
-    T m_data;
-};
-
-template <class T>
-class list_iter {
-public:
-    list_iter(list_node<T>* node) : m_node(node) {}
-    list_iter(const list_iter& other) : m_node(other.m_node) {}
-    T& operator*() const { return m_node->m_data; }
-    list_iter& operator++() {
-        m_node = m_node->m_next;
-        return *this;
-    }
-    bool operator!=(const list_iter& other) const { return m_node != other.m_node; }
-
-    list_node<T>* m_node;
-};
-
-template <class T>
-class list {
-public:
-    list() : m_count(0), m_capacity(0), m_pool(0), m_free(0), m_head(T()) { m_owned = true; }
-    template <class I>
-    list(int capacity, I first, I last, char* name)
-        : m_count(0), m_capacity(capacity),
-          m_pool((list_node<T>*)DWI_allocalign(name, capacity * sizeof(list_node<T>), 16, 1024)), m_free(0),
-          m_head(&m_head, &m_head, T()) {
-        m_owned = true;
-        init_free();
-        link_range(end(), first, last);
-    }
-    template <class I2> void link_range(I2 end, I2 first, I2 last) {
-        list_node<T>* head = end.m_node;
-        list_node<T>* stop = last.m_node;
-        list_node<T>* tail = head->m_prev;
-        for (I2 it = first; it.m_node != stop; ++it) {
-            const T& value = *it;
-            list_node<T>* added = new (alloc_node()) list_node<T>(0, 0, value);
-            tail->m_next = added;
-            added->m_prev = tail;
-            tail = added;
-            m_count++;
-        }
-        tail->m_next = head;
-        head->m_prev = tail;
-    }
-    void init_free() {
-        list_node<T>* next = 0;
-        list_node<T>* node = m_pool + (m_capacity - 1);
-        while (node != m_pool) {
-            node->m_next = next;
-            next = node;
-            node--;
-        }
-        node->m_next = next;
-        m_free = node;
-    }
-    list_node<T>* alloc_node() {
-        list_node<T>* node = m_free;
-        m_free = node->m_next;
-        return node;
-    }
-    list_iter<T> begin() { return list_iter<T>(m_head.m_next); }
-    list_iter<T> end() { return list_iter<T>((list_node<T>*)((char*)this + 16)); }
-    void clear() {
-        list_node<T>* node = m_head.m_next;
-        list_node<T>* next;
-
-        while (node != &m_head) {
-            next = node->m_next;
-            node->~list_node<T>();
-            node->m_prev = 0;
-            node->m_next = m_free;
-            m_free = node;
-            node = next;
-        }
-        m_head.m_next = &m_head;
-        m_head.m_prev = &m_head;
-        m_count = 0;
-    }
-    ~list() {
-        clear();
-        if (m_owned)
-            MEM_free(m_pool);
-        m_pool = 0;
-    }
-
-    void swap(list& other) {
-        int count = m_count;
-        m_count = other.m_count;
-        other.m_count = count;
-        int capacity = m_capacity;
-        m_capacity = other.m_capacity;
-        other.m_capacity = capacity;
-        list_node<T>* pool = m_pool;
-        m_pool = other.m_pool;
-        other.m_pool = pool;
-        list_node<T>* free = m_free;
-        m_free = other.m_free;
-        other.m_free = free;
-        bool owned = m_owned;
-        m_owned = other.m_owned;
-        other.m_owned = owned;
-        if (m_count != 0) {
-            if (other.m_count != 0) {
-                list_node<T>* prev = m_head.m_prev;
-                m_head.m_prev = other.m_head.m_prev;
-                other.m_head.m_prev = prev;
-                list_node<T>* next = m_head.m_next;
-                m_head.m_next = other.m_head.m_next;
-                other.m_head.m_next = next;
-                m_head.m_prev->m_next = &m_head;
-                other.m_head.m_prev->m_next = &other.m_head;
-            } else {
-                other.m_head.m_prev = m_head.m_prev;
-                other.m_head.m_next = m_head.m_next;
-                other.m_head.m_prev->m_next = &other.m_head;
-                m_head.m_next = &m_head;
-                m_head.m_prev = &m_head;
-            }
-        } else if (other.m_count != 0) {
-            m_head.m_prev = other.m_head.m_prev;
-            m_head.m_next = other.m_head.m_next;
-            m_head.m_prev->m_next = &m_head;
-            other.m_head.m_next = &other.m_head;
-            other.m_head.m_prev = &other.m_head;
-        }
-    }
-
-    void reserve(int capacity, char* name) {
-        if (capacity > m_capacity) {
-            list<T> grown(capacity, begin(), end(), name);
-            swap(grown);
-        }
-    }
-
-    int m_count;
-    int m_capacity;
-    list_node<T>* m_pool;
-    list_node<T>* m_free;
-    list_node<T> m_head;
-    bool m_owned;
-};
-
 class CMemFactory {
 public:
     CMemFactory() : m_data(0), m_free(0), m_size(0), m_count(0), m_used(0), m_owned(false) {}

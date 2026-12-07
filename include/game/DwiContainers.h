@@ -76,21 +76,24 @@ public:
     list() : m_count(0), m_capacity(0), m_pool(0), m_free(0), m_head(&m_head, &m_head, T()), m_owned(true) {}
     // The range constructor's body is two members, the free-list setup and the range link (its
     // iterators by value): buddy.cpp's weak list<BuddyInfo> and pumhandler.cpp's
-    // list<QueuedSubtitle> instances.
+    // list<QueuedSubtitle> instances. The sentinel passed to link_range is computed from `this`
+    // (+16, m_head) and link_range takes the tail from it: the original recomputes that address
+    // there (world_object's reserve<SRequest> keeps it in its own register; scene_list_reserve).
     template <class I>
     list(int capacity, I first, I last, char* name)
         : m_count(0), m_capacity(capacity),
           m_pool((list_node<T>*)DWI_allocalign(name, m_capacity * sizeof(list_node<T>), 16, 1024)), m_free(0),
           m_head(&m_head, &m_head, T()), m_owned(true) {
         init_free();
-        link_range(end(), first, last);
+        link_range(iterator((list_node<T>*)((char*)this + 16)), first, last);
     }
     void link_range(list_iter<T> end, list_iter<T> first, list_iter<T> last) {
         list_node<T>* head = end.m_node;
         list_node<T>* stop = last.m_node;
-        list_node<T>* tail = m_head.m_prev;
+        list_node<T>* tail = head->m_prev;
         for (list_iter<T> it = first; it.m_node != stop; ++it) {
-            list_node<T>* added = new (alloc_node()) list_node<T>(0, 0, *it);
+            const T& value = *it;
+            list_node<T>* added = new (alloc_node()) list_node<T>(0, 0, value);
             tail->m_next = added;
             added->m_prev = tail;
             tail = added;
@@ -171,6 +174,7 @@ public:
         list_node<T>* node = m_head.m_next;
         while (node != &m_head) {
             list_node<T>* next = node->m_next;
+            node->~list_node<T>();  // destroys the element (world_object: ~CCompartment); nothing for PODs
             node->m_prev = 0;
             node->m_next = m_free;
             m_free = node;
