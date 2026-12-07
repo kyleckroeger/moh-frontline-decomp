@@ -33,14 +33,8 @@ struct BPDLightVolume;
 
 extern CScene g_scene;
 
-class CWeaponFactory {
-public:
-    void DestroyWeapon(CWeapon*);
+#include "game/CWeaponFactory.h"
 
-    unsigned char unknown00[28];
-};
-
-extern CWeaponFactory g_WeaponFactory;
 
 struct ConfigView {
     unsigned char unknown00[3];

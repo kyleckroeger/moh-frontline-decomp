@@ -93,10 +93,7 @@ struct CAIObject {
 
 #include "game/WeaponProperties.h"
 
-class CWeaponFactory {
-public:
-    WeaponProperties_struct* GetWeaponPropertiesByCRC(int, int*);
-};
+#include "game/CWeaponFactory.h"
 
 class CBullet;
 class CBulletFactory {
@@ -104,7 +101,6 @@ public:
     CBullet* CreateBullet(int, bool, CVector3, CVector3, float, EClsnId, float, ISceneNode*);
 };
 
-extern CWeaponFactory* g_pWeaponFactory;
 extern CBulletFactory* g_pBulletFactory;
 
 static void AdjustAim(CVector3& dir, float accuracy);

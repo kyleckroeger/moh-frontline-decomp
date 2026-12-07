@@ -92,13 +92,7 @@ struct AttachMeshView {
 
 extern int g_pStaticObjectMuzzleFlashPlayer;
 
-class CWeaponFactory {
-public:
-    CWeapon* CreateWeapon(EWeaponTypes, ISceneNode*, int);
-    void DestroyWeapon(CWeapon*);
-
-    unsigned char unknown00[28];
-};
+#include "game/CWeaponFactory.h"
 
 #include "game/CScene.h"
 
@@ -114,7 +108,6 @@ void EnableDumpCollisionsByType(EDumpType, int, bool);
 float MathFunRandomReal(float, float);
 
 extern bool g_bInMultiplayerMode;
-extern CWeaponFactory g_WeaponFactory;
 extern CScene g_scene;
 
 class CPlayerWeaponObject : public ISceneNode {

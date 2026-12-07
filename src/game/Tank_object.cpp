@@ -207,13 +207,7 @@ public:
     CStaticObject* m_muzzleFlash;
 };
 
-class CWeaponFactory {
-public:
-    CWeapon* CreateWeaponByCRC(int, ISceneNode*, int);
-    void DestroyWeapon(CWeapon*);
-
-    unsigned char unknown00[28];
-};
+#include "game/CWeaponFactory.h"
 
 class CAIFilterGlobal {
 public:
@@ -247,7 +241,6 @@ public:
     unsigned char unknown00[84];
 };
 
-extern CWeaponFactory g_WeaponFactory;
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
 extern "C" void* memset(void*, int, unsigned long);

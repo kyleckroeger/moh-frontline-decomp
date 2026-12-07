@@ -92,7 +92,10 @@ unsigned long strlen(const char*);
 
 void* DWI_alloc(const char*, int, int);
 
+#ifndef GAME_EWEAPONTYPES
+#define GAME_EWEAPONTYPES
 enum EWeaponTypes {};
+#endif
 class ISceneNode;
 class CStaticMesh;
 class CStaticObject;
@@ -134,72 +137,52 @@ CStaticObject* g_pStaticObjectMuzzleFlashPlayer;
 extern CStaticObject* g_pStaticObjectMuzzleFlashNPC;
 extern CStaticObject* g_pStaticObjectMuzzleFlashPlayer;
 
-class CWeaponFactory {
-public:
-    WeaponProperties_struct* GetWeaponPropertiesByCRC(int, int*);
-    CWeapon* CreateWeapon(EWeaponTypes, ISceneNode*, int);
-    void Shutdown();
-    void Reset();
-    void Init();
-    CWeaponFactory();
-    ~CWeaponFactory();
-    void LoadWeaponParameters();
-    void LoadWeaponObjects();
-    void DestroyWeapon(CWeapon*);
-    CWeapon* CreateWeaponByCRC(int, ISceneNode*, int);
-    /* inferred inline helper */
-    void LoadMeshes() {
-        for (int i = 0; i < m_count; i++) {
-            int j;
-            m_properties[i].sprite = 0;
-            char* name = m_properties[i].spriteName;
-            if (*name) {
-                for (j = 0; j < i; j++) {
-                    if (strcmp(name, m_properties[j].spriteName) == 0) {
-                        m_properties[i].sprite = m_properties[j].sprite;
-                        break;
-                    }
-                }
-                if (!m_properties[i].sprite) {
-                    char path[64];
-                    strcpy(path, "data\\");
-                    strcpy(path + strlen("data\\"), name);
-                    m_properties[i].sprite = new CSprite(name, (CSprite::ESpriteLoadType)1, (ERenderPriority)111);
-                }
-            }
-        }
-    }
-    /* inferred inline helper: the register numbering needs the loop as one */
-    void ReleaseMeshes() {
-        for (int i = 0; i < m_count; i++) {
-            int j;
-            char* name = m_properties[i].spriteName;
-            if (*name) {
-                for (j = 0; j < i; j++) {
-                    if (strcmp(name, m_properties[j].spriteName) == 0) {
-                        m_properties[i].sprite = 0;
-                        break;
-                    }
-                }
-                if (m_properties[i].sprite) {
-                    delete m_properties[i].sprite;
-                    m_properties[i].sprite = 0;
-                }
-            }
-        }
-    }
-
-    WeaponProperties_struct* m_properties;
-    CStaticMesh* m_meshes;
-    CWeapon* m_weapons;
-    CWeapon* m_free;
-    CWeapon* m_active;
-    bool m_loaded;
-    unsigned char unknown15[3];
-    int m_count;
-};
+#include "game/CWeaponFactory.h"
 
 #include "game/CStaticMesh.h"
+
+/* inferred inline helper */
+inline void LoadMeshes(CWeaponFactory* factory) {
+    for (int i = 0; i < factory->m_count; i++) {
+        int j;
+        factory->m_properties[i].sprite = 0;
+        char* name = factory->m_properties[i].spriteName;
+        if (*name) {
+            for (j = 0; j < i; j++) {
+                if (strcmp(name, factory->m_properties[j].spriteName) == 0) {
+                    factory->m_properties[i].sprite = factory->m_properties[j].sprite;
+                    break;
+                }
+            }
+            if (!factory->m_properties[i].sprite) {
+                char path[64];
+                strcpy(path, "data\\");
+                strcpy(path + strlen("data\\"), name);
+                factory->m_properties[i].sprite = new CSprite(name, (CSprite::ESpriteLoadType)1, (ERenderPriority)111);
+            }
+        }
+    }
+}
+
+/* inferred inline helper: the register numbering needs the loop as one */
+inline void ReleaseMeshes(CWeaponFactory* factory) {
+    for (int i = 0; i < factory->m_count; i++) {
+        int j;
+        char* name = factory->m_properties[i].spriteName;
+        if (*name) {
+            for (j = 0; j < i; j++) {
+                if (strcmp(name, factory->m_properties[j].spriteName) == 0) {
+                    factory->m_properties[i].sprite = 0;
+                    break;
+                }
+            }
+            if (factory->m_properties[i].sprite) {
+                delete factory->m_properties[i].sprite;
+                factory->m_properties[i].sprite = 0;
+            }
+        }
+    }
+}
 
 
 void EndianSwap(WeaponProperties_struct&);
@@ -217,7 +200,7 @@ CWeaponFactory::~CWeaponFactory() {
 
 void CWeaponFactory::Init() {
     LoadWeaponParameters();
-    LoadMeshes();
+    LoadMeshes(this);
     LoadWeaponObjects();
     m_weapons = new ("Weapon factory") CWeapon[150];
     m_free = m_weapons;
@@ -243,7 +226,7 @@ void CWeaponFactory::Reset() {
 }
 
 void CWeaponFactory::Shutdown() {
-    ReleaseMeshes();
+    ReleaseMeshes(this);
     if (m_meshes)
         delete[] m_meshes;
     delete[] m_properties;

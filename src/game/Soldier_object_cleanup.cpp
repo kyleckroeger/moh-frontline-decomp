@@ -63,15 +63,8 @@ static inline void UpCross(CVector3& up, const CVector3& right, const CVector3& 
 
 
 
-class CWeaponFactory {
-public:
-    void DestroyWeapon(CWeapon*);
-    CWeapon* CreateWeapon(EWeaponTypes, ISceneNode*, int);
+#include "game/CWeaponFactory.h"
 
-    unsigned char unknown00[28];
-};
-
-extern CWeaponFactory g_WeaponFactory;
 
 class CStaticObjectFactory {
 public:

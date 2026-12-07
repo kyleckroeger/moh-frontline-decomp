@@ -356,15 +356,8 @@ public:
     unsigned char m_scriptFired : 1;
 };
 
-class CWeaponFactory {
-public:
-    void DestroyWeapon(CWeapon*);
-    CWeapon* CreateWeaponByCRC(int, ISceneNode*, int);
+#include "game/CWeaponFactory.h"
 
-    unsigned char unknown00[28];
-};
-
-extern CWeaponFactory g_WeaponFactory;
 
 /* inferred: the light's SetTMLocalToWorld at +232 */
 class CLight {

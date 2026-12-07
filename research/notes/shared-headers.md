@@ -2340,3 +2340,8 @@ Left for the next hA agent (details: scratch/port1/hA9/notes.md):
   SetPosition, SetTMLocalToWorld): its +0x180 is m_animRotation, +0x150 m_rotation, +0x140 m_keyRotation, +0x130
   m_keyOffset; the by-value position row is a file-local helper over m_matrix (ruling 11, as static_obj_rows). The
   EBSEventEnum parameters go into the header's int members unchanged. 46 CStaticObject.h users verified.
+- hB8 batch 6: include/game/CWeaponFactory.h (the declarations and data members of weaponfactory.cpp's view, 0x1c
+  bytes; g_WeaponFactory and g_pWeaponFactory, both defined in mainloop.cpp). All 10 units with their own view moved:
+  weaponfactory (defining file; its inline LoadMeshes/ReleaseMeshes helpers are file-local functions taking the
+  factory, decision (ah): nothing shows they are members; same bytes), mainloop, Soldier_object_attach/_cleanup/
+  _draw, Tank_object, player_respawn, player_weapon_object_init, bsbifunc_dump, bsbifunc_mpprompt. All verified.

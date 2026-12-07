@@ -123,14 +123,8 @@ extern CAnimObjectFactory g_AnimObjFactory;
 
 
 
-class CWeaponFactory {
-public:
-    CWeapon* CreateWeapon(EWeaponTypes, ISceneNode*, int);
+#include "game/CWeaponFactory.h"
 
-    unsigned char unknown00[16];
-};
-
-extern CWeaponFactory g_WeaponFactory;
 
 
 #include "game/CPlayerObject.h"
