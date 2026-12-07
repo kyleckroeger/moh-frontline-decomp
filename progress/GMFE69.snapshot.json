@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1357720,
+    "matching_code_bytes": 1360668,
     "total_executable_code_bytes": 1414572,
-    "percent": 95.98097516421929,
+    "percent": 96.18937742299437,
     "categories": {
-      "reconstructed_game": 1120960,
+      "reconstructed_game": 1123908,
       "restored_library": 236760
     },
-    "matching_functions": 4972
+    "matching_functions": 4973
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -782,7 +782,7 @@
     "src/game/particlesystem_rotation.cpp": "3570ec4a09dec411a1016b7f6428d40253f7a2f8a35255fabdd1db1805ad6744",
     "src/game/particlesystem_texture.cpp": "73b604514db370d44cf6949388d9296b2c1c20642eb80895a267c86e366e2f32",
     "src/game/particlesystem_texturebin_dtor.cpp": "a14666ef47fae14bbc730de3b169c5847cb40bdbfc4b440d6ecf23db8507f9e6",
-    "src/game/particlesystem_visible.cpp": "7da851b00b602f6652b055dfb3a8578d2c6c328536891fad92e1a1f7cf41b468",
+    "src/game/particlesystem_visible.cpp": "9edcf8b6cece916f55b11aef11c7fada0a60495a3acc21ce08d5c59bc47c230c",
     "src/game/plane_ctor.cpp": "e3347ec6e44fcb27ddd7d14278465bcffd42318c33ee7e26fabdc1291f5edb5a",
     "src/game/player.cpp": "bf8aea50bb142c1596fdd2e39edd25dde098e7c411b38fe901e311e5090dffcd",
     "src/game/player_weapon_donereload.cpp": "32010255c7eb3846e6e7ccc9b2cfd21f94145ff825690432c5ea800a588e2bf8",
@@ -2192,7 +2192,7 @@
     "config/GMFE69/particlesystem_rotation.json": "5f4141098e9c781631c7fb43dd2748b2b697646108102b0faeffa20783a1538c",
     "config/GMFE69/particlesystem_texture.json": "29d9a13e0cc6817f236472b03c7a25dcdf4f48de10c6ebe50d67348a3264d974",
     "config/GMFE69/particlesystem_texturebin_dtor.json": "cc19610f5a21deae74af73bb6bd093a94423719fb91f647012889ea7e1037516",
-    "config/GMFE69/particlesystem_visible.json": "bb413c1347db38ddee3e6a75e039ec9a8a7f6410e35da54a87125143eff8bab2",
+    "config/GMFE69/particlesystem_visible.json": "4f4100e4b6f23e2eeb1b4370f4e45a112890979147a335efeb3bc2eb4fd13ded",
     "config/GMFE69/path.json": "55b140a06224348581dfd1adf65003e7f94698d3d789507c1b9ee680d6de5cd7",
     "config/GMFE69/path_choosebeat.json": "7185f328b9ab81c7bb265fa6ce6959732e35e48a44abd8fe6ae8b16e620c5789",
     "config/GMFE69/path_createtrack.json": "dbb9b5d264e63ad0153f175fb27a0e4c93e66f92abaaf90e2b3dcdce334bf11a",
@@ -32057,8 +32057,8 @@
     {
       "id": "particlesystem_visible",
       "category": "reconstructed_game",
-      "functions": 2,
-      "code_bytes": 1020,
+      "functions": 3,
+      "code_bytes": 3968,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -32092,8 +32092,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "faba560e4ca592c98fed42e46ee9ed0ee5fcb8803c7d5e3198acf76b8e36d37e",
-      "linked_sha256": "69b3fcd023122f8e6f1934402beabe9e6bfd1aca11e4d744a189f433d2a0594f"
+      "object_sha256": "c217a4b1e8696b2119b6b25c9d0de20705b860524a034b61019d4a8cd90184ba",
+      "linked_sha256": "81a5379b4df0629b09b2bdf5626117e8276dd2c39c1457dfa6d42447207a675c"
     },
     {
       "id": "objcreate_thrown",
@@ -42942,13 +42942,6 @@
             "size": 4532,
             "kind": "function",
             "name": "RenderSystem__15CParticleSystemFR10CDmaPacket",
-            "evidence": "exception-index"
-          },
-          {
-            "address": "0x8007fbe8",
-            "size": 2948,
-            "kind": "function",
-            "name": "UpdateBoundingBox__15CParticleSystemFv",
             "evidence": "exception-index"
           }
         ]

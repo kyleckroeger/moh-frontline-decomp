@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 940,
- "function_bytes_by_status": {"consistent": 56680, "verified": 1348876},
+ "function_bytes_by_status": {"consistent": 53732, "verified": 1351824},
  "data_bytes_owned": 1918854,
  "data_bytes_total": 1976252,
  "functions": [
@@ -1577,7 +1577,7 @@
  [2148004816, 1052, "__ct__23CPropertyParticleSystemFP19MOH_particle_Struct", "verified", "src/game/particlesystem_cpropertyparticlesystem_dtor.cpp"],
  [2148005868, 440, "IsVisible__15CParticleSystemFR12CDrawContext", "verified", "src/game/particlesystem_visible.cpp"],
  [2148006308, 580, "IsBoxVisible__FRC7CVolBoxR12CDrawContext", "verified", "src/game/particlesystem_visible.cpp"],
- [2148006888, 2948, "UpdateBoundingBox__15CParticleSystemFv", "consistent", "research/drafts/UpdateBoundingBox.8007fbe8.cpp"],
+ [2148006888, 2948, "UpdateBoundingBox__15CParticleSystemFv", "verified", "src/game/particlesystem_visible.cpp"],
  [2148009836, 24, "IsMoving__15CParticleSystemCFv", "verified", "src/game/particlesystem_moving.cpp"],
  [2148009860, 24, "IsBoundingBoxValid__15CParticleSystemCFv", "verified", "src/game/particlesystem_moving.cpp"],
  [2148009884, 32, "Terminate__15CParticleSystemFv", "verified", "src/game/particlesystem_moving.cpp"],

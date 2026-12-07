@@ -43,15 +43,16 @@
     {
       "name": ".text",
       "address": "0x8007f7ec",
-      "size": 1020,
+      "size": 3968,
       "type": 1
     },
     {
       "name": "extab",
       "address": "0x8000c118",
-      "size": 32,
+      "size": 40,
       "type": 1,
-      "linked_size": 40,
+      "linked_offset": 0,
+      "linked_size": 48,
       "stripped_objects": [
         "@86"
       ]
@@ -59,9 +60,10 @@
     {
       "name": "extabindex",
       "address": "0x800130dc",
-      "size": 24,
+      "size": 36,
       "type": 1,
-      "linked_size": 36,
+      "linked_offset": 0,
+      "linked_size": 48,
       "stripped_objects": [
         "@87"
       ]
@@ -79,6 +81,12 @@
       "address": "0x8007f7ec",
       "size": 440,
       "binding": 1
+    },
+    {
+      "name": "UpdateBoundingBox__15CParticleSystemFv",
+      "address": "0x8007fbe8",
+      "size": 2948,
+      "binding": 1
     }
   ],
   "externals": {
@@ -88,23 +96,30 @@
     "SetCorners__7CVolBoxF8CVector38CVector3": "0x800c516c",
     "TransformPoint__7CMatrixCFR8CVector38CVector3": "0x8008fab0",
     "TransformedCopy__7CVolBoxFRC7IVolumeRC7CMatrix": "0x800c52d0",
+    "__dl__FPv": "0x8001ca2c",
     "__dt__7CVolBoxFv": "0x800c5458",
+    "__dt__7IVolumeFv": "0x8001c078",
     "__vt__7CVolBox": "0x801894f4",
     "__vt__7IVolume": "0x80181e28",
-    "s_ClassInit__7CMatrix": "0x8034eab0",
-    "__dt__7IVolumeFv": "0x8001c078",
-    "__dl__FPv": "0x8001ca2c"
+    "g_ParticleSystemManager": "0x801df69c",
+    "s_ClassInit__7CMatrix": "0x8034eab0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [],
+  "local_externals": [
+    "g_ParticleSystemManager"
+  ],
   "discarded_local_functions": [],
   "sda_externals": [
     "s_ClassInit__7CMatrix"
   ],
   "original_file": "particlesystem.cpp",
   "original_file_index": 4057,
+  "weak_duplicates": [
+    "GetPosition__10ISceneNodeCFR8CVector3",
+    "__dt__7IVolumeFv"
+  ],
   "pooled_sections": [
     ".sdata2"
   ],
@@ -120,10 +135,48 @@
       "offset": 4,
       "size": 4,
       "address": "0x8034fffc"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 8,
+      "size": 4,
+      "address": "0x8035003c"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 12,
+      "size": 4,
+      "address": "0x80350040"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 16,
+      "size": 4,
+      "address": "0x80350044"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 20,
+      "size": 4,
+      "address": "0x80350048"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 24,
+      "size": 4,
+      "address": "0x8035001c"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 28,
+      "size": 4,
+      "address": "0x80350000"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 32,
+      "size": 4,
+      "address": "0x80350008"
     }
-  ],
-  "weak_duplicates": [
-    "GetPosition__10ISceneNodeCFR8CVector3",
-    "__dt__7IVolumeFv"
   ]
 }
