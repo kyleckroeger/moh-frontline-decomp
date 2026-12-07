@@ -356,7 +356,12 @@ Slots and queue, in order:
 5. When a line runs dry: a third header line (hC2) on the classes with the most own views left (re-run layout_lint and
    rank), then more matching (mE) only if mD found new levers.
 
-Questions waiting for the maintainer: Q14 (aim_cb reference local), Q15 (DoTargetCheck reference-to-temporary).
+Q14 and Q15: accepted 12-07 (see Rulings 2026-12-07).
+
+Rulings (maintainer, 2026-12-07): Q14 ACCEPTED (aim_cb reference local `CVector3& tr = target;`: no code or storage,
+makes target address-taken as in the original; under the 10-30 named-copy rule). Q15 ACCEPTED (DoTargetCheck
+`const CAIFilterRealPosition& t = CAIFilterRealPosition(otherPosition);`, a reference to a temporary built with the
+class's landed constructor). Both drafts may use these forms; each still needs its last 2 lines before it lands.
 
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
