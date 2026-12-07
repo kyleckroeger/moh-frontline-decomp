@@ -1,0 +1,37 @@
+# BSFileReadClass (row 85): notes
+
+## loop12 mO, 2026-12-07: 209 (draft) / 187 (scratch/loop7/dC/BEST187.cpp) -> 110, blind 4
+
+Probes: scratch/loop12/mO/ (b161, b130, b116, b110 = the draft).
+
+What changed, in order:
+1. Final loop back in BSFileReadClass (no ReadLists inline): `s` and `s*28` get their own `li` (named `s`), the
+   return is a straight `li r3,0` / `li r3,5`, and the count is read as
+   `const int& count = Swapped(*(int*)(data + 100));` with
+   `inline const int& Swapped(int v) { SwapInPlace(v); return v; }`: `v` is the third depth-1 inline slot (100),
+   the loop test reads it from memory and the hoisted load lands in r11 as in the original. The compiler warns
+   (reference to a local returned). Every form that reads a register count (`int count = ...; ChangeEndian(count)`,
+   `int count = Swapped(..)`) still gives r0 (293 on this base); a reference to a returned value temp adds a store.
+   Pointer / `int&` spellings of the same thing are identical (167 at that step).
+2. The two ChangeEndian calls in the final loop back to the template forms (`ChangeEndian(lists)`,
+   `ChangeEndian(list[k])`): with the loop in BSFileReadClass they are depth 2 and take slots 76/72 as in the
+   original (the direct `ChangeEndian(int&)` spelling was only right while the loop sat in an inline). 307 -> 167.
+3. The "+4 byte local" behind frame 544 vs 528 is message[]: the original's buffer is 4+ bytes shorter. Every
+   visible slot already matched; message[264] or [256] gives frame 528 (167 -> 161). [256] kept.
+4. The list swap loop in an inline `SwapList(long* list, int n)` calling `ChangeEndian(*reinterpret_cast<int*>(&list[k]))`
+   (fit.py: k wanted an inline-temp index): 161 -> 130. The template call inside the inline is depth 3 and moves
+   the slot (350).
+5. InheritLists called with a caller local `BSState* base = parent->m_states;` (keeps the `mr` IV copy of the
+   original, which the hand-written loop loses): 130 -> 116.
+6. Final loop head: `unsigned int index = (*result)->m_states[s].m_numLists;` before `BSState* state = ...`: 116 -> 110.
+
+Left (110): cls r3 vs r4 over the header swaps (fit: cls wants an index among the header's pcode temps, 280-304;
+a SwapHeader(cls) inline gives cls r4 but moves the m_numStates short slot to the end of the short region:
+c4 163 / c3 291); arg loop arg.p r10 vs r9; param loop (opcode reload, count, param permuted; fit: param to index
+~425); InheritLists j (r3 vs r5) / base (r5 vs r3); the `li r7,104` scheduled before `li r8,0; li r6,0`.
+Inert: InheritLists parameter orders, reference params, counter as a param, base declaration position;
+param/count declaration orders and `BSOpcode* op` copy; arg loop for/while/struct variants; offset as a new
+variable at four positions. Worse: arg or param loop in an inline (649-707), struct-field param (564),
+indexed `param[k]` forms (564-627), no `state` local (124).
+Policy: step 1's Swapped returns a reference to its own by-value parameter (dangling in standard C++, no code or
+storage added). Question raised in the mO report.

@@ -1,9 +1,8 @@
-// mid2 2026-11-24: 234 (draft 414). = BEST324 + loop 2 reads state->m_opcodes[j] in the -1/-2 test and binds
-// 'BSOpcode* opcode' inside the if (fit.py: opcode needed a frontend-temp index). See mid/notes.md row 85.
-// best WIP (harvest1, 2026-11-12): 414 real lines (was 708; index said 708), from
-// scratch/loop3/scripting/s11/bsf/BEST414.cpp: 'while (count-- > 0)' for the state copy loop (branch
-// offsets now all match). Left: final loop colouring, the hoisted count load (orig lwz r11,100(r1);
-// ours r0).
+// loop12 mO 2026-12-07: 110 real lines (blind 4: two string relocs + the li order before the final loop), from
+// BEST187 (scratch/loop7/dC). Final loop back in BSFileReadClass with the count read through a reference to an
+// inline's swapped by-value parameter (memory at the third depth-1 inline slot, loop test hoisted into r11),
+// message[256] (frame 528), the list swap loop in a SwapList inline, InheritLists given a caller `base` local.
+// Notes: research/drafts/notes/BSFileReadClass.80035aa8.md
 extern "C" int sprintf(char*, const char*, ...);
 extern "C" unsigned long strlen(const char*);
 extern "C" int stricmp(const char*, const char*);
@@ -114,12 +113,18 @@ inline void InheritLists(BSClass_struct** result, BSState* base, int s, unsigned
     for (unsigned int j = 0; j < index; j++)
         (*result)->m_states[s].m_lists[j] = base[s].m_lists[j];
 }
-int BSUtilComputeClassMemoryRequirements(BSClass_struct*);
 
+int BSUtilComputeClassMemoryRequirements(BSClass_struct*);
+inline const int& Swapped(int v) { SwapInPlace(v); return v; }
+
+inline void SwapList(long* list, int n) {
+    for (int k = 0; k < n; k++)
+        ChangeEndian(*reinterpret_cast<int*>(&list[k]));
+}
 int BSFileReadClass(const char* name, bool, bool, BSClass_struct** result) {
     char path[100];
     int size;
-    char message[268];
+    char message[256];
     unsigned int j;
     sprintf(path, "%s.sin", name);
     char* code = (char*)TLT_LoadFileFromLevelBigFile(path, &size);
@@ -183,12 +188,13 @@ int BSFileReadClass(const char* name, bool, bool, BSClass_struct** result) {
                 if (state->m_opcodes[j]->m_numArgs) {
                     state->m_opcodes[j]->m_args = (BSArg*)(code + offset);
                     int count = state->m_opcodes[j]->m_numArgs;
-                    BSArg* arg = state->m_opcodes[j]->m_args;
+                    struct { BSArg* p; } arg;
+                    arg.p = state->m_opcodes[j]->m_args;
                     offset += count * sizeof(BSArg);
                     while (count-- > 0) {
-                        ChangeEndian(arg->m_value);
-                        ChangeEndian(arg->m_type);
-                        arg++;
+                        ChangeEndian(arg.p->m_value);
+                        ChangeEndian(arg.p->m_type);
+                        arg.p++;
                     }
                 } else {
                     state->m_opcodes[j]->m_args = 0;
@@ -219,6 +225,7 @@ int BSFileReadClass(const char* name, bool, bool, BSClass_struct** result) {
     char* data = (char*)TLT_LoadFileFromLevelBigFile(path, &size);
     ChangeEndian(*(int*)(data + 0x20));
     BSClass_struct* parent = 0;
+    unsigned long lists;
     if (data[0x24]) {
         parent = BSFileFindClass(data + 0x24);
         int error;
@@ -250,30 +257,27 @@ int BSFileReadClass(const char* name, bool, bool, BSClass_struct** result) {
         }
     }
     (*result)->classFile = data;
-    unsigned long lists;
-    int count = *(int*)(data + 100);
     offset = 0x68;
-    SwapInPlace(count);
+    const int& count = Swapped(*(int*)(data + 100));
     for (int s = 0; s < (int)count; s++) {
         lists = *(unsigned long*)(data + offset);
         offset += 4;
+        unsigned int index = (*result)->m_states[s].m_numLists;
         BSState* state = &(*result)->m_states[s];
-        unsigned int index = state->m_numLists;
         ChangeEndian(lists);
         if (lists != 0) {
             state->m_lists[index] = (int)(data + offset);
             offset += lists * 4;
             long* list = (long*)(*result)->m_states[s].m_lists[index];
-            int n = lists;
-            for (int k = 0; k < n; k++)
-                ChangeEndian(list[k]);
+            SwapList(list, lists);
         } else {
             state->m_lists[index] = 0;
         }
         if (index) {
             if (!parent)
                 return 5;
-            InheritLists(result, parent->m_states, s, index);
+            BSState* base = parent->m_states;
+            InheritLists(result, base, s, index);
         }
     }
     (*result)->m_memory = BSUtilComputeClassMemoryRequirements(*result);
