@@ -513,6 +513,19 @@ Coordinator decisions on hA14's questions (reversible):
 (bf) data_strip's stripped_objects doesn't keep the alignment of the objects after it. It's noted as a tools backlog item
      in research/notes/shared-headers.md; it gets fixed (tools/ plus a test) the first time a unit needs it.
 
+hB10 done 12-07 07:41 (2e636961..c4074908: about 60 new small class headers (BSObjectView, CRenderList, CMatrixStack,
+CAnimatedVolume, CSoundStream, CDualConfig, BS_STRUCT_HitByBulletInfo_struct and others, named from mangled names where
+attested); tidies of redundant externs and unused types). Relaunched as hB11.
+Coordinator decisions on hB10's questions (reversible):
+(bg) Statics of classes with constructors but no __sinit in the original: first test whether an inline empty (or
+     member-less) constructor in the header makes CW emit no __sinit for them. If so, that is the form. If not, the
+     8 units keep their stand-in views, listed in shared-headers.md.
+(bh) _spritepolyvert's colour as `unsigned long`, read as bytes through casts, is accepted (the aggregate initialisers
+     are evidence). It stays in pc-hazards.md.
+(bi) CFrustum.h with camera.cpp's user-declared ~CFrustum() is fine; (bb) is unchanged.
+(bj) hB10's conventions are adopted for both lines: an inline used by only one fragment is declared inline in the
+     header and defined there (z3); no anonymous unions in headers (one name per slot, the others reached by casts).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
