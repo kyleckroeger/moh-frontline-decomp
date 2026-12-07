@@ -2194,3 +2194,7 @@ Left for the next hA agent:
   CSoldierObject, plus its BSGO_Basic view) are the hB line's.
 - PC hazards recorded: bsbifunc_mpplayer `(int)player->m_soldier` and bsbifunc_random `(int)GetScriptData()` store
   pointers in 32-bit script stack slots (ruling 9).
+- hB7 batch 3: CWeapon.h includes game/WeaponProperties.h and gains the view-only inline CanAddAmo (ruling 11, name
+  from player_weapon_drawenabled: maxReserve > m_reserve as unsigned); header_change: 25 users verified.
+  player_weapon_drawenabled onto CWeapon.h (its CWeapon view gone; every WeaponProperties_struct user already used
+  dB2's shared header). animplayer onto CWeapon.h (its view's +0x1e0 bit is m_drawEnabled, +0x288 m_fireTimer).

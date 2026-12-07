@@ -10,7 +10,7 @@
 // Inferred, not in any mangled name: GetType and ClearReloading (view-only inline accessors, ruling 11; no
 // symbol), the data members (weapon.cpp's names; offsets from weapon.cpp and the
 // 41 matched views), the result types, the bitfields at +0x2c0. m_properties is the WeaponProperties_struct
-// that Init takes (its layout is not shared yet: each file keeps its view). The script object at +0x2d8 is
+// that Init takes (game/WeaponProperties.h). CanAddAmo is a view-only inline too (ruling 11). The script object at +0x2d8 is
 // a BSGO_Dummy (game/BSGO_Dummy.h; Init points its scene node at the weapon); the words after it
 // (+0x2f0..+0x2f8) are zeroed by Init and may belong to its proximity record. 0x2fc bytes of members, 0x300
 // with the 16-byte alignment of its matrices.
@@ -19,10 +19,10 @@
 
 #include "game/CStaticObject.h"
 #include "game/BSGO_Dummy.h"
+#include "game/WeaponProperties.h"
 
 class ISceneNode;
 class CDrawContext;
-struct WeaponProperties_struct;
 class CSprite;
 
 #ifndef GAME_EWEAPONTYPES
@@ -62,6 +62,7 @@ public:
     void Shutdown();
     void Init(EWeaponTypes, WeaponProperties_struct*, ISceneNode*, short);
     int GetType() { return m_type; }               // name inferred from player_weapon_drawenabled
+    bool CanAddAmo() { return (unsigned int)m_properties->maxReserve > (unsigned int)m_reserve; } // name inferred from player_weapon_drawenabled
     void ClearReloading() { reloading = 0; }        // name inferred from bsbifunc_reload
 
     WeaponProperties_struct* m_properties;  // +0x280

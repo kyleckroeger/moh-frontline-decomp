@@ -6,35 +6,17 @@
 // (flag first, type through the GetType accessor): CW computes value-returning
 // inline arguments as temporaries, last argument first, so the type is loaded
 // before the flag's compare as in the original.
-// CPlayerWeaponObject, CWeapon, CPlayerObject and EDumpType are named by the
-// mangled symbols; the members, the weapon property record and the flag bits
-// are inferred views. The rest of the file is not part of this unit.
+// CPlayerWeaponObject, CWeapon and CPlayerObject are the shared headers
+// (CWeapon's CanAddAmo and GetType are view-only inlines inferred from this
+// unit); EDumpType is named by the mangled symbol. The rest of the file is not
+// part of this unit.
 enum EDumpType {};
 
 void EnableDumpCollisionsByType(EDumpType, int, bool);
 
-#include "game/WeaponProperties.h"
-
-class CWeapon {
-public:
-    void AddAmo(short);
-    bool CanAddAmo() { return (unsigned int)m_properties->maxReserve > (unsigned int)m_reserve; }
-    int GetType() { return m_type; }
-    void DoneReloading();
-
-    unsigned char unknown000[640];
-    WeaponProperties_struct* m_properties;
-    short m_reserve;
-    short m_loaded;
-    unsigned char unknown288[16];
-    int m_type;
-};
-
+#include "game/CWeapon.h"
 #include "game/CPlayerObject.h"
-
-
 #include "game/CPlayerWeaponObject.h"
-
 
 bool CPlayerWeaponObject::IsDrawEnabled() const {
     bool enabled = false;

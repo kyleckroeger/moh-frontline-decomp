@@ -9,11 +9,11 @@
 // slots from the shared headers, CAnimObject's from +0x124 and CSoldierObject's InitAI at
 // +0x148, as __vt__11CAnimObject and __vt__14CSoldierObject).
 //
-// CAnimObject and CSoldierObject are the shared game/CAnimObject.h and game/CSoldierObject.h
-// (decision (s)); the weak copies of their inline members the table brings link to the
+// CAnimObject, CSoldierObject and CWeapon are the shared game/CAnimObject.h, game/CSoldierObject.h
+// (decision (s)) and game/CWeapon.h; the weak copies of their inline members the table brings link to the
 // original's. Inferred, not in any mangled name: CAnimatedPlayer's reset helpers (its own members
 // start at +0x44b0 since its constructor sets only that word), the result types, and the views of
-// the weapon, the animated sphere volume and the draw context; the extent nodes are
+// the animated sphere volume and the draw context; the extent nodes are
 // ISceneNode's data words at +0x0c..+0x18. CVector3 is the shared header with the assignment
 // through the double-pair union (both doublewords loaded before either is stored). The unit is
 // compiled -inline auto,deferred, which emits the functions in reverse source order, so they
@@ -87,24 +87,7 @@ struct ExtentNodeView {
     float m_value;
 };
 
-class CWeapon {
-public:
-    unsigned char GetMuzzleFlashStatus();
-
-    unsigned char unknown000[480];
-    unsigned char m_flag1e0 : 1;
-    unsigned char unknown1e0 : 7;
-    unsigned char unknown1e1[167];
-    float m_value288;
-    unsigned char unknown28c[12];
-    int m_type;
-    unsigned char unknown29c[36];
-    unsigned char unknown2c0a : 5;
-    unsigned char muzzleFlash : 1;
-    unsigned char unknown2c0b : 2;
-};
-
-
+#include "game/CWeapon.h"
 
 /* the draw context's value at +0x114 */
 #include "game/CDrawContext.h"
@@ -414,14 +397,14 @@ void CAnimatedPlayer::AttemptUpdate(float dt) {
     CWeapon* weapon = m_player->GetCurrentWeapon();
     if (m_player->m_dead) {
         m_weapons[m_currentWeapon]->muzzleFlash = 0;
-        m_weapons[m_currentWeapon]->m_flag1e0 = 0;
+        m_weapons[m_currentWeapon]->m_drawEnabled = 0;
     } else {
         m_weapons[m_currentWeapon]->muzzleFlash = weapon->GetMuzzleFlashStatus();
-        if (weapon->m_value288 > 60.0f &&
+        if (weapon->m_fireTimer > 60.0f &&
             (m_weapons[m_currentWeapon]->m_type == 33 || m_weapons[m_currentWeapon]->m_type == 34))
-            m_weapons[m_currentWeapon]->m_flag1e0 = 0;
+            m_weapons[m_currentWeapon]->m_drawEnabled = 0;
         else
-            m_weapons[m_currentWeapon]->m_flag1e0 = 1;
+            m_weapons[m_currentWeapon]->m_drawEnabled = 1;
     }
 }
 

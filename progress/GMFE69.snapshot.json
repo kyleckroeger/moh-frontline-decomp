@@ -517,7 +517,7 @@
     "src/game/animmorph.cpp": "2c740056f5c93162838be44ec2a6e4873b116deb6affe392162a2826be4d7c84",
     "src/game/animmorph_as.cpp": "34d671d6f3e3c918326fa77ebb86c044ea15692bc23caddaa2401883f5952138",
     "src/game/animmot.cpp": "72412d63716ea0bf0026d81980098634353665f9355981d1a0466c194c91afa9",
-    "src/game/animplayer.cpp": "4862ba71257c78e53f88a3d92687428744173a2e15c757e94749d203b3fadbc8",
+    "src/game/animplayer.cpp": "f9d74bcdb989b7fb183fa0a95e35b50b4628d2b7f1b9f3c44b7e0f6a7b50c215",
     "src/game/animseq.cpp": "72dcff13c2de64e17e1f806ce69e30aeebd886ecd564ed2517c440e3c84ae7b4",
     "src/game/animskinned.cpp": "3c80959e85cb7af4765b7b944f86079983a5935786704af00875a5674b30b3be",
     "src/game/animst.cpp": "d236fcf3456a4a2a9d7e6e186925c5a0b17b45dcdd388858db74d1fae6e1fa3e",
@@ -835,7 +835,7 @@
     "src/game/player_weapon.cpp": "edc04e55dc7a532fb4bcb30cfbdb86222027ab495df0c5c858feb1e7d884f7d4",
     "src/game/player_weapon_donereload.cpp": "32010255c7eb3846e6e7ccc9b2cfd21f94145ff825690432c5ea800a588e2bf8",
     "src/game/player_weapon_draw.cpp": "8cc0409f7cd60b693556009c63d987b26069556d585c1aad4cf52609d64b362c",
-    "src/game/player_weapon_drawenabled.cpp": "6bb519c765a7930ba236a80f284c6557ae2c48b0280dacbde87d520130a9d782",
+    "src/game/player_weapon_drawenabled.cpp": "527bd86ae485c12afbec35472aef5b2e2d47426fcb2434bea4291472eb8f17f3",
     "src/game/player_weapon_object.cpp": "cff3359912910c7ad8ddd59b668481cbc2fd5bc075f6b6800bc1cc724cc1ba4e",
     "src/game/player_weapon_object_head.cpp": "9f7bef52236970dd596a282ff33f58efafde51a777667c90f1b7e9053c7aa2b3",
     "src/game/player_weapon_object_init.cpp": "5469e63fd46b755884cd505ac5ae4a0c9028b0a8aa27f7d9827b4056f88876e6",
@@ -1339,7 +1339,7 @@
     "include/game/CVolCapsule.h": "e0cb0d328dbfbaddc34167eedc3e1b37f0ad4fcf1f373a5c8052917d1cefe25e",
     "include/game/CVolFiber.h": "5eefa4380db236e28560f6d4e74bc08743c0a0da6b7ae29864378b6c84e4fb05",
     "include/game/CVolSphere.h": "1c212e0657f0063e73c2492b0a379fb68b3699f531bedaa285def0dd071332b5",
-    "include/game/CWeapon.h": "d738b5d93ce4699877d083075cf3427a3a7cb4b528f302b385e2e7d88549a9b1",
+    "include/game/CWeapon.h": "4f0c006f3d2b3146913caf6d51e9820c850b54e997260c257ff00d3077e56de6",
     "include/game/CharSkel.h": "9e9c967bf546f968761753f083f958383dce6bb5fbe86f2ce654fcf25acf24ec",
     "include/game/DMRender.h": "8f716c0e316faa32e8d330e381bd4b7e119480e0a9266e535ce082a42bb3bff6",
     "include/game/DwiContainers.h": "5f08cb49aef164e60312b35e435c2f618fde47eb955f82468a4dd3b1b57131fa",
@@ -21460,8 +21460,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "b91f0d55c9141a8dbb0073e11532e17e4b9387f145e597e9e7e5e1b2c9934977",
-      "linked_sha256": "d547bc456aac70203698027b4cfc447ee99c1d91c6b3e4457ec23f27e28bc98e"
+      "object_sha256": "d29305b54e5a94b6f6a0ffabaa9b564493370491db0cc8f9f9c261d6bfdac248",
+      "linked_sha256": "9d5b0b7443f64be16157cca3b74070b726adc0c11a3b9e0618fa19d87fc15940"
     },
     {
       "id": "msghndlr",
@@ -27978,8 +27978,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "172daecec1a6313ba82fd95fc005ed6a44dcef1079b9c016331d40c06fe53f66",
-      "linked_sha256": "504d1127e874d256b044c0f7af2ec17fdd610c691a3b7014535272651f5f4c0d"
+      "object_sha256": "1d3a854dff5585261a112e9e57157a84add70b9f3021a0b4167761a131349b61",
+      "linked_sha256": "e499615b115498d1774dfb38fe781a31957221fd3eaf1d45fc57e90eb9c28fa1"
     },
     {
       "id": "player_weapon_donereload",
