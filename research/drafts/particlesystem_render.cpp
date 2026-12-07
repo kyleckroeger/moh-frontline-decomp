@@ -1,171 +1,105 @@
-// Research draft for CParticleSystem::RenderSystem (0x8007d704), real 543 lines off
-// (854 before the 2026-11-30 deep dive, agents dB/dB2; notes in scratch/loop7/dB/notes.md
-// and scratch/loop7/dB2/notes.md). It is the whole particlesystem.cpp fragment around it
-// (the function can land only with the whole file: rodata/bss block base). Same length as
-// the original (1133), check_draft consistent with every field offset matched; the fog
-// block and the frame layout are exact. What closed lines: spawnRange in memory
-// (`spawnRange[1]`), the shared-header CVector3 copy constructor (`: CVector3Base(o)`), the
-// texcoord constants as named locals (`zero`, `one`, kept in callee FPRs as the original),
-// the inner loop's statements in the original's store order, `r *= K` in RandomFloat and
-// `z *= -1.0f` in the fog test (operand order), `seconds`/`secondsStep` declared ahead of
-// `age`/`emitTime`, Random returning `short` with the seed store as its own statement
-// (551 -> 543 with the setup order of a hill climb, scratch/loop7/dB/srch). fprclob: no
-// f14-f19 value across CMatrix::Multiply (spawnRange is a memory object), only the
-// virtual-call risks the original shares. Still open: the setup block's schedule and the
-// inner loop's pre-RA block split: CW starts a new block before an IR statement when the
-// current block already has more than 100 pcodes at generation time (0x433695); the
-// original's first loop block ends after the 5th Random's seed store (gen count 101-106),
-// ours (93 there) one statement later; a compiler patched to split at 92 gives 522.
-// A fragment of particlesystem.cpp (0x8007d438): CParticleSystemManager::Link
-// (the GX state shared by the particle systems: position, colour and
-// texture coordinates in direct format, one textured stage modulating the
-// vertex colour, depth test without update and an unlit channel; the render
-// type cache and particle counter are reset, every child bin is linked, the
-// count is reported every tenth call through DebugMsg and its maximum kept,
-// and the children are cleared), CPropertyParticleSystem::Link (the system's
-// texture is loaded unless the previous system used the same shape file,
-// then the system is rendered through its virtual RenderSystem) and
-// CPropertyParticleSystem::Render (nothing to add; returns 0). The file name
-// is this project's; the original record is particlesystem.cpp. The classes,
-// functions and globals are named by the mangled symbols; the members are
-// inferred, and the virtual functions are declared in the order of
-// __vt__23CPropertyParticleSystem (result types not known). The counter and
-// maximum are file-local in the original and declared extern to link to
-// them. Each class declares its destructor (defined elsewhere) first so its
-// table is not emitted here. The report's string links to its pool entry.
-#include <dolphin/gx.h>
-
-extern "C" double sin(double);
-extern "C" double cos(double);
-
-struct CVector3Base {
-    float x, y, z, w;
-} __attribute__((aligned(8)));
-
-class CVector3 : public CVector3Base {
-public:
-    CVector3() {}
-    CVector3(float ax, float ay, float az) { x = ax; y = ay; z = az; }
-    CVector3(const CVector3& o) : CVector3Base(o) {}
-    float& operator[](int i) { return ((float*)this)[i]; }
-    void Scale(const CVector3& o, float k) { x = k * o.x; y = k * o.y; z = k * o.z; }
-    void Sub(const CVector3& a, const CVector3& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
-    CVector3& operator+=(const CVector3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-} __attribute__((aligned(8)));
-
-/* inferred: a 3x3 matrix view (no 3x3 matrix type or name in the symbols or Rising Sun) */
-struct CMatrix33 {
-    float* operator[](int i) { return ((float*)this) + 3 * i; }
-    float e[3][3];
-};
-
-class CColor {
-public:
-    CColor() : r(0), g(0), b(0), a(0x80) {}
-    unsigned char r, g, b, a;
-};
-
-class CMatrix {
-public:
-    CMatrix() {
-        if (!s_ClassInit)
-            InitClass();
-    }
-    CMatrix(const CMatrix& other) { *this = other; }
-    static void InitClass();
-    void Multiply(const CMatrix&, const CMatrix&);
-    void GetGAMECUBEMatrix34(float (&)[3][4]) const;
-    CMatrix& operator=(const CMatrix&);
-    float m[4][4];
-    static bool s_ClassInit;
-} __attribute__((aligned(16)));
-
-class CDmaTag;
-class CDrawContext;
-class CRenderList;
+// Research draft for CParticleSystem::RenderSystem (0x8007d704), real 455 lines off (543 before loop12 mM,
+// 854 before the 2026-11-30 deep dive). On the shared headers (CVector3 d.v[i], CMatrix rows, CColor,
+// CRenderBin/CUcodeRenderBin) with src/game/particlesystem.cpp's declarations and statics; only
+// CParticleSystem is a local copy of include/game/CParticleSystem.h with two result types changed (see the
+// comment there; a policy question). Notes: research/drafts/notes/particlesystem_render.md.
+// The end of particlesystem.cpp (0x8008128c): weak copies of header inlines
+// emitted in this file: CParticleSystem::IsEmitting (a flag bit at +136) and
+// the empty default setters (render type, texture, emission rate and delay,
+// lifetimes, particle colour, size, position, velocity and acceleration, fog
+// and system acceleration), then the static initialisation of the file's
+// matrices (each inline constructor initialises the matrix class once; the
+// model-to-screen matrix is set to the identity), the particle system manager
+// (a CUcodeRenderBin with ISceneNode as a second base at +32: base tables,
+// members cleared, priority 7, destructor registered) and the camera forward
+// vector (0, 0, -1; its constants are entries of the file's .sdata2 pool).
+// CParticleSystem, ShapeFile, CColor, CVector3, ERenderType and the globals
+// are named by the mangled symbols; CParticleSystem is a non-virtual view and
+// its flag bit-field, the manager's members, the vector constructor and the
+// identity-matrix constructor are inferred. The weak this-adjusting thunks
+// after the initialiser (for the ISceneNode base at +32: IsDrawEnabled,
+// IsVisible, Draw, BeginUpdate and the destructor) belong to the manager's
+// table, which is emitted with its key function IsUsed; IsUsed is defined here
+// only for that and is placed by particlesystem_manager_init.cpp (a file
+// duplicate, like the table). ISceneNode's virtual functions are named by its table.
 struct ShapeFile;
 
-void DebugMsg(const char*, ...);
+#include "game/CColor.h"
 
-/* Inferred: the packet's interface is not used directly here. */
+#include "game/CVector3.h"
+
+// CParticleSystem: the base of every particle system (CPropertyParticleSystem, CInstancedParticleSystem), a render
+// bin the particle system manager links per texture; shared by every file that uses it (PortReadiness step 3.3).
+//
+// From the original: __vt__15CParticleSystem holds CRenderBin's five slots (destructor overridden), then DeActivate
+// .. ValidateBoundingBox below in the table's order; the slots of GetRenderType .. SetSeed are empty (pure: the
+// derived classes define them; names and parameter types from __vt__23CPropertyParticleSystem). Out of line:
+// the destructor, DeActivate, Terminate, GetTexture, UpdateSystem, RenderSystem, UpdateBoundingBox, IsVisible and
+// the statics (particlesystem*.cpp). Weak in the original (inline there), only declared here: IsActive, IsEmitting,
+// IsBoundingBoxValid, IsMoving, HasRotation, the empty setters, SetLocalToWorld, SetSystemInitialVelocity and
+// ValidateBoundingBox; their placing fragments define them __declspec(weak) (as CSoldierObject::SetMood). There is
+// no constructor symbol: the constructor is inline in the original (CPropertyParticleSystem's inlines it); the
+// files that need it keep their view until a header carries it.
+//
+// Inferred, not in any mangled name: the result types (from the defining fragments; CPropertyParticleSystem's
+// getters for the pure slots; GetEmmisionRate/GetEmmisionDelay are int: UpdateSystem uses their results without
+// sign-extending them, and the getters' lha of a short field is the same code either way), and the data members:
+// the bounding boxes and centre (particlesystem_visible, particlesystem_emit), the texture bin (+0x74,
+// CParticleSystemTextureBin.h; GetTexture returns its shape file, the ShapeFile that SetTexture takes), the tick
+// counters (particlesystem_texture) and the flag bits (particlesystem.cpp). 0x8c bytes of members; sizeof is 0x90
+// (CVector3 is 8-aligned), so the derived classes' members start at +0x90 (particlesystem_emit). The table is
+// emitted with the destructor (the first declared out-of-line virtual): particlesystem_cparticlesystem_dtor; units
+// that define the destructor again to inline it, as the original file did, list it and the table as file duplicates.
+/* include/game/CParticleSystem.h with two result types this function shows (GetRenderType: int, no clrlwi
+   after the call; RenderSystem: bool, li r3,1 on both returns); the header says unsigned char and void. */
+#ifndef GAME_CPARTICLESYSTEM_H
+#define GAME_CPARTICLESYSTEM_H
+
+#include "game/CRenderBin.h"
+
+// CVector3 must be complete before this header (the shared game/CVector3.h, or a file's own view).
+class CMatrix;
+class CColor;
+class ShapeFile;
 class CDmaPacket;
-
-/* Only Load and the 64-byte layout are part of this view. */
-class CTexture {
-public:
-    void Load(CDmaPacket&, CRenderList*);
-};
-
-/* Inferred: the shape file's texture at +32. */
-struct ShapeFile {
-    unsigned char unknown00[32];
-    CTexture m_texture;
-};
-
-class CRenderBin;
-
-/* CRenderBin's non-polymorphic base (see dmesh_cremapbin_ctor.cpp). */
-struct CRenderBinData {
-    CRenderBin* data00;
-    CRenderBin* m_next;
-    CRenderBin* m_children;
-    int data0c;
-    int data10;
-    int m_priority;
-    int data18;
-};
-
-/* CRenderBin's virtuals in table order. */
-class CRenderBin : public CRenderBinData {
-public:
-    virtual ~CRenderBin();
-    virtual int Render(CDmaPacket&, void*);
-    virtual void Init();
-    virtual void Link(CDmaTag*, CDmaPacket&);
-    virtual bool IsUsed();
-};
-
-class CUcodeRenderBin : public CRenderBin {
-public:
-    virtual ~CUcodeRenderBin();
-};
-
-class CParticleSystemManager : public CUcodeRenderBin {
-public:
-    virtual ~CParticleSystemManager();
-    virtual void Link(CDmaTag*, CDmaPacket&);
-};
+class CDrawContext;
+class CRenderList;
+class CScreen;
+class CScene;
+class CParticleSystemTextureBin;
 
 class CParticleSystem : public CRenderBin {
 public:
+    enum ERenderType {};
+
     virtual ~CParticleSystem();
     virtual void DeActivate();
     virtual void Terminate();
-    virtual void IsActive() const;
-    virtual void IsEmitting() const;
-    virtual void IsBoundingBoxValid() const;
-    virtual void IsMoving() const;
+    virtual bool IsActive() const;
+    virtual bool IsEmitting() const;
+    virtual bool IsBoundingBoxValid() const;
+    virtual bool IsMoving() const;
     virtual bool HasRotation() const;
-    virtual void GetTexture() const;
-    virtual int GetRenderType() const;
-    virtual int GetSeed() const;
-    virtual int GetEmmisionRate() const;
-    virtual int GetEmmisionDelay() const;
-    virtual void GetSystemLifetime() const;
-    virtual float GetParticleLifetime() const;
-    virtual void GetLocalToWorld(CMatrix&) const;
-    virtual void GetSystemInitialVelocity(CVector3&) const;
-    virtual void GetSystemAcceleration(CVector3&) const;
-    virtual void GetParticleColor(CColor&, CColor&, CColor&, CColor&) const;
-    virtual void GetParticleSize(CVector3&, CVector3&, float&) const;
-    virtual void GetParticlePosition(CVector3&, CVector3&) const;
-    virtual void GetParticleVelocity(CVector3&, CVector3&) const;
-    virtual void GetParticleAcceleration(CVector3&) const;
-    virtual void GetParticleRotation(float&, float&) const;
-    virtual void GetParticleAlpha(float&, float&, float&) const;
-    virtual void GetFogEnable() const;
-    virtual void SetSeed(int);
-    virtual void SetRenderType(int);
+    virtual ShapeFile* GetTexture() const;
+    virtual int GetRenderType() const = 0;
+    virtual int GetSeed() const = 0;
+    virtual int GetEmmisionRate() const = 0;
+    virtual int GetEmmisionDelay() const = 0;
+    virtual float GetSystemLifetime() const = 0;
+    virtual float GetParticleLifetime() const = 0;
+    virtual void GetLocalToWorld(CMatrix&) const = 0;
+    virtual void GetSystemInitialVelocity(CVector3&) const = 0;
+    virtual void GetSystemAcceleration(CVector3&) const = 0;
+    virtual void GetParticleColor(CColor&, CColor&, CColor&, CColor&) const = 0;
+    virtual void GetParticleSize(CVector3&, CVector3&, float&) const = 0;
+    virtual void GetParticlePosition(CVector3&, CVector3&) const = 0;
+    virtual void GetParticleVelocity(CVector3&, CVector3&) const = 0;
+    virtual void GetParticleAcceleration(CVector3&) const = 0;
+    virtual void GetParticleRotation(float&, float&) const = 0;
+    virtual void GetParticleAlpha(float&, float&, float&) const = 0;
+    virtual bool GetFogEnable() const = 0;
+    virtual void SetSeed(int) = 0;
+    virtual void SetRenderType(ERenderType);
     virtual void SetTexture(ShapeFile*);
     virtual void SetLocalToWorld(const CMatrix&);
     virtual void SetEmmisionRate(float);
@@ -182,54 +116,153 @@ public:
     virtual void SetFogEnable(bool);
     virtual void UpdateSystem(float);
     virtual bool RenderSystem(CDmaPacket&);
+    virtual void UpdateBoundingBox();
+    virtual bool IsVisible(CDrawContext&);
+    virtual void ValidateBoundingBox(bool);
 
-    unsigned char unknown20[84];
-    ShapeFile* m_shape;
-    float m_startTime;
-    float m_maxTime;
-    float m_time;
-    float m_endTime;
-    unsigned char m_active : 1;
+    static CParticleSystem* Create(void*);
+    static CParticleSystem* Create(unsigned long);
+    static void Register(void*, int);
+    static void Register(ShapeFile*);
+    static void Reset();
+    static void InitClass(CRenderList*, CScreen*, CScene*);
+
+    CVector3 m_boundsMin;                       // +0x20
+    CVector3 m_boundsMax;
+    CVector3 m_localMin;
+    CVector3 m_localMax;
+    CVector3 m_center;
+    float m_cameraDistSq;                       // +0x70
+    CParticleSystemTextureBin* m_textureBin;
+    float m_activationTicks;
+    float m_deactivationTicks;
+    float m_emitTicks;                          // +0x80
+    float m_ticks;
+    unsigned char m_active : 1;                 // +0x88
     unsigned char m_emitting : 1;
-    unsigned char m_flags : 6;
+    unsigned char m_boundingBoxValid : 1;
+    unsigned char m_moving : 1;
+    unsigned char m_hasRotation : 1;
+    unsigned char m_flags : 3;
 };
 
-class CPropertyParticleSystem : public CParticleSystem {
+#endif
+
+
+__declspec(weak) bool CParticleSystem::IsEmitting() const {
+    return m_emitting;
+}
+
+__declspec(weak) void CParticleSystem::SetRenderType(ERenderType) {
+}
+
+__declspec(weak) void CParticleSystem::SetTexture(ShapeFile*) {
+}
+
+__declspec(weak) void CParticleSystem::SetEmmisionRate(float) {
+}
+
+__declspec(weak) void CParticleSystem::SetEmmisionDelay(float) {
+}
+
+__declspec(weak) void CParticleSystem::SetSystemLifetime(float) {
+}
+
+__declspec(weak) void CParticleSystem::SetParticleLifetime(float) {
+}
+
+__declspec(weak) void CParticleSystem::SetParticleColor(CColor, CColor) {
+}
+
+__declspec(weak) void CParticleSystem::SetParticleSize(CVector3, CVector3, float) {
+}
+
+__declspec(weak) void CParticleSystem::SetParticlePosition(CVector3, CVector3) {
+}
+
+__declspec(weak) void CParticleSystem::SetParticleVelocity(CVector3, CVector3) {
+}
+
+__declspec(weak) void CParticleSystem::SetParticleAcceleration(CVector3) {
+}
+
+__declspec(weak) void CParticleSystem::SetFogEnable(bool) {
+}
+
+__declspec(weak) void CParticleSystem::SetSystemAcceleration(CVector3) {
+}
+
+class CDmaTag;
+class CDmaPacket;
+class CDrawContext;
+class CCollision;
+class CBullet;
+class CLight;
+struct BSObject;
+
+#include "game/CMatrix.h"
+
+#include "game/ISceneNode.h"
+
+#include "game/CRenderBin.h"
+
+// No Render of its own: the manager's table (0x801848d4) lists CRenderBin::Render.
+// Link is declared (its weak default is in compartment_bins.cpp) so that this class's
+// weak table is not emitted here.
+#include "game/CUcodeRenderBin.h"
+
+class CParticleSystemManager : public CUcodeRenderBin, public ISceneNode {
 public:
-    virtual ~CPropertyParticleSystem();
-    virtual int Render(CDmaPacket&, void*);
+    virtual bool IsUsed();
+    virtual void Init();
+    CParticleSystemManager()
+        : data54(0), data58(0), data5c(0), data60(0), data64(0), data68(0), data6c(0), data70(0), data74(0),
+          data78(0) {
+        m_priority = 7;
+    }
+    virtual ~CParticleSystemManager();
     virtual void Link(CDmaTag*, CDmaPacket&);
+    virtual void Draw(CDrawContext&);
+    virtual bool IsVisible(CDrawContext&) const;
+    virtual bool IsDrawEnabled() const;
+    virtual void BeginUpdate(float);
+
+    float GetCurrentTicks() const { return *(const float*)unknown44; }
+    int unknown44[4];
+    int data54;
+    int data58;
+    int data5c;
+    int data60;
+    int data64;
+    int data68;
+    int data6c;
+    int data70;
+    int data74;
+    int data78;
 };
 
+/* The manager's key function (declared first: inferred); its matched copy
+   is placed by particlesystem_manager_init.cpp. Defining it here emits the
+   table and the this-adjusting thunks after the initialiser. */
+bool CParticleSystemManager::IsUsed() {
+    return m_children != 0;
+}
+
+static CMatrix g_ModelToScreenMatrix(true);
+static CVector3 g_XAxis;
+static CVector3 g_YAxis;
+static CVector3 g_ZAxis;
+static CMatrix g_WorldToCamera;
+static CParticleSystemManager g_ParticleSystemManager;
+static CVector3 vCameraForward(0.0f, 0.0f, -1.0f);
+
+
+#include <dolphin/gx.h>
+extern "C" double sin(double);
+extern "C" double cos(double);
 extern int g_RenderTypeCache;
 extern int g_ParticleCounter;
 extern int g_ParticleCounterMax;
-
-/* the file's .bss block, in original order (size views: no constructors) */
-struct MatrixView {
-    float m[4][4];
-} __attribute__((aligned(16)));
-struct VectorView {
-    float x, y, z, w;
-} __attribute__((aligned(8)));
-struct DestructorChainView {
-    int data[3];
-};
-class CPSManager {
-public:
-    float GetCurrentTicks() const { return m_currentTicks; }
-    unsigned char unknown00[68];
-    float m_currentTicks;
-    unsigned char unknown48[0x7c - 0x48];
-};
-static MatrixView g_ModelToScreenMatrix;
-static VectorView g_XAxis;
-static VectorView g_YAxis;
-static VectorView g_ZAxis;
-static MatrixView g_WorldToCamera;
-static DestructorChainView g_chain503;
-static CPSManager g_ParticleSystemManager;
-
 struct FogView {
     unsigned char unknown00[0x48];
     float m_end;
@@ -246,59 +279,19 @@ public:
 };
 extern CShellMenu g_Shell;
 
+/* inferred: a 3x3 matrix view */
+struct CMatrix33 {
+    float* operator[](int i) { return ((float*)this) + 3 * i; }
+    float e[3][3];
+};
+
 static inline short Random() { g_CurrentSeed = g_CurrentSeed * 1103515245 + 12345; return g_CurrentSeed & 0x7fff; }
 static inline float RandomFloat() { float r = Random(); r *= 1.0f / 32767.0f; return r; }
 
-void CParticleSystemManager::Link(CDmaTag*, CDmaPacket& packet) {
-    GXClearVtxDesc();
-    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
-    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
-    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
-    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
-    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
-    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
-    GXSetNumChans(1);
-    GXSetNumTexGens(1);
-    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, 60, GX_FALSE, 125);
-    GXSetNumTevStages(1);
-    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
-    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
-    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_TEXC, GX_CC_RASC, GX_CC_ZERO);
-    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_2, GX_TRUE, GX_TEVPREV);
-    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_RASA, GX_CA_ZERO);
-    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_4, GX_TRUE, GX_TEVPREV);
-    GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
-    g_RenderTypeCache = -1;
-    g_ParticleCounter = 0;
-    for (CRenderBin* child = m_children; child; child = child->m_next)
-        child->Link(0, packet);
-    static int counter = 10;
-    if (counter-- <= 0) {
-        counter = 10;
-        DebugMsg("# Particles = %d (MAX %d)\n", g_ParticleCounter, g_ParticleCounterMax);
-    }
-    if (g_ParticleCounter > g_ParticleCounterMax)
-        g_ParticleCounterMax = g_ParticleCounter;
-    m_children = 0;
-}
-
-void CPropertyParticleSystem::Link(CDmaTag*, CDmaPacket& packet) {
-    bool load = true;
-    if (data00 && m_shape == ((CPropertyParticleSystem*)data00)->m_shape)
-        load = false;
-    if (load)
-        m_shape->m_texture.Load(packet, 0);
-    RenderSystem(packet);
-}
-
-int CPropertyParticleSystem::Render(CDmaPacket&, void*) {
-    return 0;
-}
-
 static inline void RotateByRows(CVector3& r, const CMatrix& t, CVector3 v) {
-    r.x = v.x * t.m[0][0] + v.y * t.m[0][1] + v.z * t.m[0][2];
-    r.y = v.x * t.m[1][0] + v.y * t.m[1][1] + v.z * t.m[1][2];
-    r.z = v.x * t.m[2][0] + v.y * t.m[2][1] + v.z * t.m[2][2];
+    r.d.v[0] = v.d.v[0] * t.right.d.v[0] + v.d.v[1] * t.right.d.v[1] + v.d.v[2] * t.right.d.v[2];
+    r.d.v[1] = v.d.v[0] * t.front.d.v[0] + v.d.v[1] * t.front.d.v[1] + v.d.v[2] * t.front.d.v[2];
+    r.d.v[2] = v.d.v[0] * t.up.d.v[0] + v.d.v[1] * t.up.d.v[1] + v.d.v[2] * t.up.d.v[2];
 }
 
 bool CParticleSystem::RenderSystem(CDmaPacket&) {
@@ -335,12 +328,12 @@ bool CParticleSystem::RenderSystem(CDmaPacket&) {
     int count = GetEmmisionRate();
     float lifetime = GetParticleLifetime();
     float life = 60.0f * lifetime;
-    float endTime = m_endTime;
-    if (!m_emitting && m_endTime > m_maxTime)
-        endTime = m_maxTime;
+    float endTime = m_ticks;
+    if (!m_emitting && m_ticks > m_deactivationTicks)
+        endTime = m_deactivationTicks;
     if (g_Shell.Get_currentMission() == 6 && !g_bInMultiplayerMode)
         count >>= 1;
-    CColor c0, c1, c2, c3;
+    CColor c0(0, 0, 0, 0x80), c1(0, 0, 0, 0x80), c2(0, 0, 0, 0x80), c3(0, 0, 0, 0x80);
 
     int seed = GetSeed();
     GetParticleSize(sizeLow, sizeHigh, growth);
@@ -356,11 +349,9 @@ bool CParticleSystem::RenderSystem(CDmaPacket&) {
     GetParticleAlpha(a0, a1, a2);
 
     if (g_pFog->m_type) {
-        const float (*w)[4] = g_WorldToCamera.m;
-        const float (*t)[4] = toWorld.m;
-        float z = w[3][2] + (t[3][0] * w[0][2] + t[3][1] * w[1][2] + t[3][2] * w[2][2]);
+        float z = g_WorldToCamera.pos.d.v[2] + (toWorld.pos.d.v[0] * g_WorldToCamera.right.d.v[2] + toWorld.pos.d.v[1] * g_WorldToCamera.front.d.v[2] + toWorld.pos.d.v[2] * g_WorldToCamera.up.d.v[2]);
         z *= -1.0f;
-        float x = w[3][0] + (t[3][0] * w[0][0] + t[3][1] * w[1][0] + t[3][2] * w[2][0]);
+        float x = g_WorldToCamera.pos.d.v[0] + (toWorld.pos.d.v[0] * g_WorldToCamera.right.d.v[0] + toWorld.pos.d.v[1] * g_WorldToCamera.front.d.v[0] + toWorld.pos.d.v[2] * g_WorldToCamera.up.d.v[0]);
         x *= -1.0f;
         float fadeEnd = 2.0f * g_pFog->m_end;
         float fadeStart = (9.0f * fadeEnd) / 10.0f;
@@ -383,49 +374,49 @@ bool CParticleSystem::RenderSystem(CDmaPacket&) {
 
     float seconds;
     float spin = 3.1415927f * (2.0f * lifetime);
-    rotLow *= spin;
-    sizeLow.y *= 0.7f;
-    rotHigh *= spin;
-    sizeHigh.y *= 0.7f;
-    sizeRange.Sub(sizeHigh, sizeLow);
-    birth[3] = a0;
-    spawnRange.Sub(spawnHigh, spawnLow);
-    float rotRange = rotHigh - rotLow;
-    birth[0] = c0.r;
-    velRange.Sub(velHigh, velLow);
-    deathBase[0] = c2.r;
-    birth[1] = c0.g;
-    birth[2] = c0.b;
-    birthRange.Sub(CVector3(c1.r, c1.g, c1.b), birth);
-    deathBase[1] = c2.g;
-    float elapsed = now - m_time;
-    float age = elapsed / life;
-    deathBase[2] = c2.b;
-    deathBase[3] = a2;
-    deathRange.Sub(CVector3(c3.r, c3.g, c3.b), deathBase);
-    float secondsStep = -(float)delay / 60.0f;
-    deathRange[3] = a2 - a2;
-    birthRange[3] = a1 - a0;
-    float emitStep = (float)delay / 60.0f;
-    float emitTime = (m_time - m_startTime) / 60.0f;
-    seconds = elapsed / 60.0f;
-    float ageStep = -(float)delay / life;
     growth -= 1.0f;
-    CMatrix toCamera(*(CMatrix*)&g_WorldToCamera);
+    sizeLow.d.c.y *= 0.7f;
+    sizeHigh.d.c.y *= 0.7f;
+    sizeRange.Sub(sizeHigh, sizeLow);
+    spawnRange.Sub(spawnHigh, spawnLow);
+    velRange.Sub(velHigh, velLow);
+    rotLow *= spin;
+    rotHigh *= spin;
+    float rotRange = rotHigh - rotLow;
+    ((float*)&birth)[0] = c0.r;
+    ((float*)&birth)[1] = c0.g;
+    ((float*)&birth)[2] = c0.b;
+    ((float*)&birth)[3] = a0;
+    birthRange.Sub(CVector3(c1.r, c1.g, c1.b), birth);
+    ((float*)&deathBase)[1] = c2.g;
+    ((float*)&deathBase)[0] = c2.r;
+    ((float*)&birthRange)[3] = a1 - a0;
+    ((float*)&deathBase)[2] = c2.b;
+    ((float*)&deathRange)[3] = a2 - a2;
+    ((float*)&deathBase)[3] = a2;
+    deathRange.Sub(CVector3(c3.r, c3.g, c3.b), deathBase);
+    float elapsed = now - m_emitTicks;
+    float age = elapsed / life;
+    seconds = elapsed / 60.0f;
+    float secondsStep = -(float)delay / 60.0f;
+    float ageStep = -(float)delay / life;
+    float emitTime = (m_emitTicks - m_activationTicks) / 60.0f;
+    float emitStep = (float)delay / 60.0f;
+    CMatrix toCamera(g_WorldToCamera);
     toCamera.Multiply(toWorld, toCamera);
     float gc[3][4];
     toCamera.GetGAMECUBEMatrix34(gc);
     GXLoadPosMtxImm(gc, 3);
     GXSetCurrentMtx(3);
 
-    RotateByRows(right, toWorld, *(CVector3*)&g_XAxis);
-    RotateByRows(up, toWorld, *(CVector3*)&g_YAxis);
+    RotateByRows(right, toWorld, g_XAxis);
+    RotateByRows(up, toWorld, g_YAxis);
     CVector3 axis;
-    RotateByRows(axis, toWorld, *(CVector3*)&g_ZAxis);
+    RotateByRows(axis, toWorld, g_ZAxis);
 
     g_CurrentSeed = seed;
     float zero = 0.0f, one = 1.0f;
-    for (int gen = (int)m_time; (float)gen <= endTime; gen += delay) {
+    for (int gen = (int)m_emitTicks; (float)gen <= endTime; gen += delay) {
         float emit2 = emitTime * emitTime;
         float seconds2 = seconds * seconds;
         offset.Scale(pull, emitTime);
@@ -437,67 +428,67 @@ bool CParticleSystem::RenderSystem(CDmaPacket&) {
         GXBegin(GX_QUADS, GX_VTXFMT0, count * 4);
         float youth = 1.0f - age;
         for (int i = 0; i < count; i++) {
-            spawn.x = spawnLow.x + spawnRange.x * RandomFloat();
-            spawn.y = spawnLow.y + spawnRange[1] * RandomFloat();
-            spawn.z = spawnLow.z + spawnRange.z * RandomFloat();
-            vel[0] = velLow.x + velRange[0] * RandomFloat();
-            vel[1] = velLow[1] + velRange[1] * RandomFloat();
-            vel[2] = velLow.z + velRange.z * RandomFloat();
+            spawn.d.v[0] = spawnLow.d.v[0] + spawnRange.d.v[0] * RandomFloat();
+            spawn.d.v[1] = spawnLow.d.v[1] + ((float*)&spawnRange)[1] * RandomFloat();
+            spawn.d.v[2] = spawnLow.d.v[2] + spawnRange.d.v[2] * RandomFloat();
+            ((float*)&vel)[0] = velLow.d.v[0] + ((float*)&velRange)[0] * RandomFloat();
+            ((float*)&vel)[1] = ((float*)&velLow)[1] + ((float*)&velRange)[1] * RandomFloat();
+            ((float*)&vel)[2] = ((float*)&velLow)[2] + velRange.d.v[2] * RandomFloat();
             float mixA = RandomFloat();
             float mixB = RandomFloat();
-            color[0] = youth * (birth[0] + birthRange.x * mixA) + age * (deathBase[0] + deathRange[0] * mixB);
-            color[1] = youth * (birth.y + birthRange.y * mixA) + age * (deathBase[1] + deathRange[1] * mixB);
-            color[2] = youth * (birth.z + birthRange[2] * mixA) + age * (deathBase[2] + deathRange.z * mixB);
-            color[3] = youth * (birth.w + birthRange[3] * mixA) + age * (deathBase[3] + deathRange[3] * mixB);
-            size.x = sizeLow.x + sizeRange[0] * RandomFloat();
-            size.y = sizeLow.y + sizeRange.y * RandomFloat();
-            centre[0] = offset[0] + (spawn[0] + (vel.x * seconds + force.x));
-            centre[1] = offset[1] + (spawn[1] + (vel.y * seconds + force.y));
-            centre[2] = offset.z + (spawn.z + (vel[2] * seconds + force[2]));
+            ((float*)&color)[0] = youth * (((float*)&birth)[0] + birthRange.d.v[0] * mixA) + age * (((float*)&deathBase)[0] + ((float*)&deathRange)[0] * mixB);
+            ((float*)&color)[1] = youth * (birth.d.v[1] + birthRange.d.v[1] * mixA) + age * (((float*)&deathBase)[1] + ((float*)&deathRange)[1] * mixB);
+            ((float*)&color)[2] = youth * (birth.d.v[2] + ((float*)&birthRange)[2] * mixA) + age * (((float*)&deathBase)[2] + deathRange.d.v[2] * mixB);
+            ((float*)&color)[3] = youth * (birth.d.v[3] + ((float*)&birthRange)[3] * mixA) + age * (((float*)&deathBase)[3] + ((float*)&deathRange)[3] * mixB);
+            size.d.v[0] = sizeLow.d.v[0] + ((float*)&sizeRange)[0] * RandomFloat();
+            size.d.v[1] = sizeLow.d.v[1] + sizeRange.d.v[1] * RandomFloat();
+            ((float*)&centre)[0] = ((float*)&offset)[0] + (((float*)&spawn)[0] + (vel.d.v[0] * seconds + force.d.v[0]));
+            ((float*)&centre)[1] = ((float*)&offset)[1] + (((float*)&spawn)[1] + (vel.d.v[1] * seconds + force.d.v[1]));
+            ((float*)&centre)[2] = offset.d.v[2] + (spawn.d.v[2] + (((float*)&vel)[2] * seconds + ((float*)&force)[2]));
             float angle = age * (rotLow + rotRange * RandomFloat());
             if (!rotate) {
-                float w = scale * size[0];
-                a[0] = right[0] * w;
-                a[1] = right[1] * w;
-                a[2] = right[2] * w;
-                float h = scale * size[1];
-                b[0] = up[0] * h;
-                b[1] = up[1] * h;
-                b[2] = up[2] * h;
+                float w = scale * ((float*)&size)[0];
+                ((float*)&a)[0] = ((float*)&right)[0] * w;
+                ((float*)&a)[1] = ((float*)&right)[1] * w;
+                ((float*)&a)[2] = ((float*)&right)[2] * w;
+                float h = scale * ((float*)&size)[1];
+                ((float*)&b)[0] = ((float*)&up)[0] * h;
+                ((float*)&b)[1] = ((float*)&up)[1] * h;
+                ((float*)&b)[2] = ((float*)&up)[2] * h;
             } else {
                 float s = sin(angle);
                 float c = cos(angle);
                 float k = 1.0f - c;
                 CMatrix33 m;
-                m[0][0] = k * axis.x * axis.x + c;
-                m[0][1] = k * axis.x * axis.y - s * axis.z;
-                m[0][2] = s * axis.y + k * axis.x * axis.z;
-                m[1][0] = s * axis.z + k * axis.x * axis.y;
-                m[1][1] = axis.y * (k * axis.y) + c;
-                m[1][2] = axis.z * (k * axis.y) - s * axis.x;
-                m[2][0] = k * axis.x * axis.z - s * axis.y;
-                m[2][1] = s * axis.x + axis.z * (k * axis.y);
-                m[2][2] = axis.z * (k * axis.z) + c;
-                float w = scale * size[0];
-                a[0] = w * (right[0] * m[0][0] + right[1] * m[0][1] + right[2] * m[0][2]);
-                a[1] = w * (right[0] * m[1][0] + right[1] * m[1][1] + right[2] * m[1][2]);
-                a[2] = w * (right[0] * m[2][0] + right[1] * m[2][1] + right[2] * m[2][2]);
-                float h = scale * size[1];
-                b[0] = h * (up[0] * m[0][0] + up[1] * m[0][1] + up[2] * m[0][2]);
-                b[1] = h * (up[0] * m[1][0] + up[1] * m[1][1] + up[2] * m[1][2]);
-                b[2] = h * (up[0] * m[2][0] + up[1] * m[2][1] + up[2] * m[2][2]);
+                m[0][0] = k * axis.d.v[0] * axis.d.v[0] + c;
+                m[0][1] = k * axis.d.v[0] * axis.d.v[1] - s * axis.d.v[2];
+                m[0][2] = s * axis.d.v[1] + k * axis.d.v[0] * axis.d.v[2];
+                m[1][0] = s * axis.d.v[2] + k * axis.d.v[0] * axis.d.v[1];
+                m[1][1] = axis.d.v[1] * (k * axis.d.v[1]) + c;
+                m[1][2] = axis.d.v[2] * (k * axis.d.v[1]) - s * axis.d.v[0];
+                m[2][0] = k * axis.d.v[0] * axis.d.v[2] - s * axis.d.v[1];
+                m[2][1] = s * axis.d.v[0] + axis.d.v[2] * (k * axis.d.v[1]);
+                m[2][2] = axis.d.v[2] * (k * axis.d.v[2]) + c;
+                float w = scale * ((float*)&size)[0];
+                ((float*)&a)[0] = w * (((float*)&right)[0] * m[0][0] + ((float*)&right)[1] * m[0][1] + ((float*)&right)[2] * m[0][2]);
+                ((float*)&a)[1] = w * (((float*)&right)[0] * m[1][0] + ((float*)&right)[1] * m[1][1] + ((float*)&right)[2] * m[1][2]);
+                ((float*)&a)[2] = w * (((float*)&right)[0] * m[2][0] + ((float*)&right)[1] * m[2][1] + ((float*)&right)[2] * m[2][2]);
+                float h = scale * ((float*)&size)[1];
+                ((float*)&b)[0] = h * (((float*)&up)[0] * m[0][0] + ((float*)&up)[1] * m[0][1] + ((float*)&up)[2] * m[0][2]);
+                ((float*)&b)[1] = h * (((float*)&up)[0] * m[1][0] + ((float*)&up)[1] * m[1][1] + ((float*)&up)[2] * m[1][2]);
+                ((float*)&b)[2] = h * (((float*)&up)[0] * m[2][0] + ((float*)&up)[1] * m[2][1] + ((float*)&up)[2] * m[2][2]);
             }
-            GXPosition3f32(centre[0] - a[0] + b[0], centre[1] - a[1] + b[1], centre[2] - a[2] + b[2]);
-            GXColor4u8(color[0], color.y, color[2], color[3]);
+            GXPosition3f32(((float*)&centre)[0] - ((float*)&a)[0] + ((float*)&b)[0], ((float*)&centre)[1] - ((float*)&a)[1] + ((float*)&b)[1], ((float*)&centre)[2] - ((float*)&a)[2] + ((float*)&b)[2]);
+            GXColor4u8(color.d.v[0], color.d.v[1], color.d.v[2], color.d.v[3]);
             GXTexCoord2f32(zero, zero);
-            GXPosition3f32(centre[0] + a[0] + b[0], centre[1] + a[1] + b[1], centre[2] + a[2] + b[2]);
-            GXColor4u8(color[0], color[1], color[2], color.w);
+            GXPosition3f32(((float*)&centre)[0] + ((float*)&a)[0] + ((float*)&b)[0], ((float*)&centre)[1] + ((float*)&a)[1] + ((float*)&b)[1], ((float*)&centre)[2] + ((float*)&a)[2] + ((float*)&b)[2]);
+            GXColor4u8(color.d.v[0], color.d.v[1], color.d.v[2], color.d.v[3]);
             GXTexCoord2f32(one, zero);
-            GXPosition3f32(centre[0] + a[0] - b[0], centre[1] + a[1] - b[1], centre[2] + a[2] - b[2]);
-            GXColor4u8(color[0], color[1], color[2], color[3]);
+            GXPosition3f32(((float*)&centre)[0] + ((float*)&a)[0] - ((float*)&b)[0], ((float*)&centre)[1] + ((float*)&a)[1] - ((float*)&b)[1], ((float*)&centre)[2] + ((float*)&a)[2] - ((float*)&b)[2]);
+            GXColor4u8(color.d.v[0], color.d.v[1], color.d.v[2], color.d.v[3]);
             GXTexCoord2f32(one, one);
-            GXPosition3f32(centre[0] - a[0] - b[0], centre[1] - a[1] - b[1], centre[2] - a[2] - b[2]);
-            GXColor4u8(color[0], color[1], color[2], color.w);
+            GXPosition3f32(((float*)&centre)[0] - ((float*)&a)[0] - ((float*)&b)[0], ((float*)&centre)[1] - ((float*)&a)[1] - ((float*)&b)[1], ((float*)&centre)[2] - ((float*)&a)[2] - ((float*)&b)[2]);
+            GXColor4u8(color.d.v[0], color.d.v[1], color.d.v[2], color.d.v[3]);
             GXTexCoord2f32(zero, one);
             g_ParticleCounter++;
         }
