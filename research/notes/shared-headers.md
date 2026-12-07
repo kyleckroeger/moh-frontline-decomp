@@ -2503,3 +2503,19 @@ Left for the next hA agent (details: scratch/port1/hA9/notes.md):
   same code comes from declaring the vectors and assigning the rows (`CVector3 right; right = m_aimMatrix.GetRight();`,
   the T1 assignment form of cvector3-header-variants.md). Its own MSHAttachNode goes too (StaticMeshFile.h's, defined
   once CMatrix.h is in; `m_nameCrc` -> the header's `m_crc`, same compare).
+
+### Where hA10 stopped (2026-12-07)
+Landed (all image identical; hashes in research/log/autopilot.md): MotionKey from MotionData.h with m_reverse/m_animFrame
+and static_obj_setpos; static_obj_scale/_pathbegin (m_pathLeader typed); hearingvolume; static_obj_type/_dtor
+(GetObjectType placed weak); static_obj_commit/_attempt/_setlight (file duplicates for same-file auto-inlining);
+objcreate_swap/_thrown/_setscript_static, Tank_object, soundschedule (SetScript placed weak); CPlayerObject::
+GetScriptObject placed weak in objcreate_playerscript; AIFilter_caifilterobject_dtor onto CAIFilterObject.h (2ac103ae); the
+regenerated layout tables (decision (ak): 79 conflicts, 77 member + 2 width, down from 90 at ca8c627f).
+Left for the next hA agent (details: scratch/port1/hA10/notes.md):
+- CStaticObject own views: attachobject (moves, but its weak copies' order changes; (y)/(ab) placement), bsbifunc_mmg
+  (z5), hierobject, scene_now/scene_visit (ISceneNode/CScene link views), bsbifunc_mpprompt and Soldier_object_attach
+  and thrown_obj (CVector3: hC2's), and the question of CStaticObject's real size (0x250 vs 0x280; Tank_object).
+- CAIFilterObject: tank_dtor/soldier_dtor/player need AIFilter.cpp's ~CAIFilterObject as a file duplicate (a .data
+  object appears; not chased); AIFilter_queries (.sdata2).
+- collision onto ISceneNode/IMovingSceneNode/CPlayerObject: two registers swap (WIP in scratch/port1/hA10).
+- CCamera views need CPlane's API (box_visibility's FrustumPlane::GetDistance) and CVector3 (hC2).
