@@ -137,7 +137,7 @@ int TestCollisionWithTriGroup(const CDBTriGroup& group, const CLine3& line, CCol
 template <class T>
 __declspec(weak) int TestCollisionWithTriGroups(const dwi::fast_vec<CDBTriGroup*>& groups, const T& volume, CCollision& collision, bool flag) {
     int result = 1;
-    for (CDBTriGroup** it = groups.begin(); it != groups.end(); it++) {
+    for (CDBTriGroup* const* it = groups.begin(); it != groups.end(); it++) {
         CDBTriGroup* group = *it;
         CVector3 normal((const float(&)[3])group->m_normal);
         CPlane plane(normal, group->m_d);

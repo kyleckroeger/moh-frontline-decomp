@@ -331,8 +331,12 @@ public:
         m_capacity = count;
         m_owned = true;
     }
-    T* begin() const { return m_data; }
-    T* end() const { return m_data + m_size; }
+    // Non-const as the original's mangled names show (begin__Q23dwi18fast_vec<P6CLight>Fv); the const pair serves
+    // cdbobject_trigroups, which walks a const fast_vec&.
+    T* begin() { return m_data; }
+    T* end() { return m_data + m_size; }
+    const T* begin() const { return m_data; }
+    const T* end() const { return m_data + m_size; }
     int size() const { return m_size; }
     int capacity() const { return m_capacity; }
     T& back() { return m_data[m_size - 1]; }

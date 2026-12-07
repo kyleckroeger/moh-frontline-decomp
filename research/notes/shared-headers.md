@@ -3647,3 +3647,11 @@ Left with their own views: compartment_bins, compartment_renderbin (place the we
 in-class body, (bl)), compartment_renderbin_dtor (the destructor's, (bl)), compartment_draw, compartment_initclass
 (file statics with no constructor; with the header they emit __sinit, (bg): the compartment.cpp merge),
 compartment_init (next).
+
+### fast_vec begin()/end() non-const (hB13, 2026-12-07, decision (bn))
+The original's only fast_vec begin/end symbols are non-const (begin__Q23dwi18fast_vec<P6CLight>Fv,
+end__Q23dwi18fast_vec<P6CLight>Fv; size is const, size__...CFv), so DwiContainers.h's begin()/end() are non-const.
+cdbobject_trigroups walks a `const fast_vec&` (TestCollisionWithTriGroups's mangled parameter is RCQ23dwi24fast_vec),
+so the header also keeps a const pair returning `const T*`, and trigroups iterates with `CDBTriGroup* const*`.
+All 190 includers byte-exact (header_change), no relabels. compartment_weak (places fast_vec<CLight*>'s weak copies)
+still keeps its view until the compartment.cpp merge: an explicit instantiation would emit members the original lacks.
