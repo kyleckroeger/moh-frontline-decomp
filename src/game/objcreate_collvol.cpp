@@ -93,11 +93,8 @@ inline void* BSGO_Soldier::operator new(unsigned long) { return g_pObjectAllocat
 
 #include "game/BPDRecords.h"
 
-struct TriggerObject_struct {
-    unsigned int flags;
-    MOH_core_Struct* core;
-    MOH_core_Struct* GetCore() { return core; }
-};
+#include "game/TriggerObject_struct.h"
+
 
 #include "game/BSGO_Destructable.h"
 

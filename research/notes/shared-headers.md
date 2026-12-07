@@ -3000,3 +3000,11 @@ CAISplinePathManager/CAISplinePath with the same inline lookup bsbifunc_mpprompt
 CAISplinePath*), bsbifunc_coverleave (the header's enums replace its own), bsbifunc_mpprompt (m_splinePaths ->
 m_splines), bsbifunc_death (its CAIFilterGlobal inline FindSplinePath is the manager's GetPath, as in mpprompt).
 CAISplinePathManager/CAISplinePath/CPathNodeList/CCoverPoint keep per-unit views (no headers yet).
+
+### TriggerObject_struct.h (hB10, 2026-12-07)
+New include/game/TriggerObject_struct.h: the 12-byte entry of g_pTriggerObjects (0x5dc0 bytes = 2000 entries), flags,
+core (MOH_core_Struct*, the BPD core record), bsObject (BSObject*), names by majority (decision (c)); g_pNumTriggers and
+g_pTriggerObjects declared there. Runtime memory, not a disc image (the PC's pointers are native). All 38 own views
+moved (34 by move_header; bsbifunc_events, bsmessage (object -> bsObject), objcreate_create (m_core -> core, m_script
+-> bsObject) and bsmachin by hand: bsmachin reads the core as its generic xyzProperty_Struct view
+(`(xyzProperty_Struct*)...->core`), the same record LoadPropertyData already reinterprets per kind).

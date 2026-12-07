@@ -53,10 +53,8 @@ public:
 
 #include "game/BPDRecords.h"
 
-struct TriggerObject_struct {
-    unsigned char unknown00[4];
-    MOH_core_Struct* core;
-};
+#include "game/TriggerObject_struct.h"
+
 
 struct SharedDataView {
     unsigned char unknown00[52];

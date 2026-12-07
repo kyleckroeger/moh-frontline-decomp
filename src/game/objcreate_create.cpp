@@ -22,11 +22,7 @@ void NonVisDestructFarthestSoldiers(int);
 
 #include "game/BPDFile.h"
 
-struct TriggerObject_struct {
-    unsigned char unknown00[4];
-    MOH_core_Struct* m_core;
-    BSObject* m_script;
-};
+#include "game/TriggerObject_struct.h"
 
 struct ScriptObjectView {
     unsigned char unknown00[8];
@@ -95,7 +91,7 @@ public:
 
 /* inferred: the player creation types by CRC */
 inline void* CreateUnique(TriggerObject_struct* trigger, int index, void* data) {
-    switch (trigger->m_core->crc) {
+    switch (trigger->core->crc) {
     case 0x271bd574:
     case (int)0xfd092133:
         return CreatePlayer(trigger, (int)data);
@@ -105,7 +101,7 @@ inline void* CreateUnique(TriggerObject_struct* trigger, int index, void* data) 
 
 void* CreateObject(TriggerObject_struct* trigger, int index, void* data) {
     void* object = 0;
-    MOH_core_Struct* core = trigger->m_core;
+    MOH_core_Struct* core = trigger->core;
     switch (core->type) {
     case 2:
         object = CreateUnique(trigger, index, data);
@@ -121,12 +117,12 @@ void* CreateObject(TriggerObject_struct* trigger, int index, void* data) {
         break;
     case 9:
         object = CParticleSystem::Create(core);
-        if (((MOH_particle_Struct*)trigger->m_core)->params.values.field88 != 0.0f)
+        if (((MOH_particle_Struct*)trigger->core)->params.values.field88 != 0.0f)
             object = 0;
         break;
     case 14:
         object = CLight::Create(core);
-        if (!((MOH_animatedLight_Struct*)trigger->m_core)->mode)
+        if (!((MOH_animatedLight_Struct*)trigger->core)->mode)
             object = 0;
         break;
     case 0:
@@ -151,7 +147,7 @@ void UpdateObjectCreation() {
         void* german = CreateGerman(g_pGermanCreationQueue[g_iGermanCreationQueueHeadIndex].m_trigger, g_pGermanCreationQueue[g_iGermanCreationQueueHeadIndex].m_index, false);
         if (!german)
             break;
-        BSObjectTriggerEvent(g_pGermanCreationQueue[g_iGermanCreationQueueHeadIndex].m_trigger->m_script, 243, german, 0, false);
+        BSObjectTriggerEvent(g_pGermanCreationQueue[g_iGermanCreationQueueHeadIndex].m_trigger->bsObject, 243, german, 0, false);
         g_pGermanCreationQueue[g_iGermanCreationQueueHeadIndex].m_trigger = 0;
         g_pGermanCreationQueue[g_iGermanCreationQueueHeadIndex].m_index = -1;
         g_pGermanCreationQueue[g_iGermanCreationQueueHeadIndex].m_wait = 0;

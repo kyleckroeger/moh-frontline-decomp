@@ -77,10 +77,8 @@ struct ScriptDataView {
 
 #include "game/BPDRecords.h"
 
-struct TriggerObject_struct {
-    unsigned int flags;
-    MOH_core_Struct* core;
-};
+#include "game/TriggerObject_struct.h"
+
 
 struct BSObject {
     unsigned char unknown00[8];

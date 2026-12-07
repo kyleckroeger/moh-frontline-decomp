@@ -32,10 +32,7 @@ int _LoadPropertyData(MOH_core_Struct* object, int field);
 int LoadPropertyData(xyzProperty_Struct* properties, int field);
 
 // Only the accessed members are established.
-struct TriggerObject_struct {
-    unsigned char unknown00[4];
-    xyzProperty_Struct* properties;
-};
+#include "game/TriggerObject_struct.h"
 
 struct BSScriptClassView {
     unsigned char unknown00[96];
@@ -325,9 +322,9 @@ void BSOpCodeFunc_GP() {
     int field = (instruction >> 16) & 0xff;
     xyzProperty_Struct* properties;
     if (instruction >> 24)
-        properties = reinterpret_cast<TriggerObject_struct*>(g_piFrame[3])->properties;
+        properties = (xyzProperty_Struct*)reinterpret_cast<TriggerObject_struct*>(g_piFrame[3])->core;
     else
-        properties = g_pBSObject->nativeObject->properties;
+        properties = (xyzProperty_Struct*)g_pBSObject->nativeObject->core;
     ++g_piStackTop;
     *g_piStackTop = LoadPropertyData(properties, field);
     ++g_piIP;

@@ -55,11 +55,7 @@ struct BSObject {
 
 #include "game/BPDRecords.h"
 
-struct TriggerObject_struct {
-    unsigned char unknown00[4];
-    MOH_core_Struct* core;
-    BSObject* object;
-};
+#include "game/TriggerObject_struct.h"
 
 struct BSCode_struct {
     int** codeBases;
@@ -345,11 +341,11 @@ int BSSendMessage(unsigned short message, BSObject* sender, TriggerObject_struct
                     send = true;
                 break;
             case 2:
-                if (object->trigger->object == sender)
+                if (object->trigger->bsObject == sender)
                     send = true;
                 break;
             case 3:
-                if (source && source->object == object && source->object != sender)
+                if (source && source->bsObject == object && source->bsObject != sender)
                     send = true;
                 break;
             }
@@ -363,7 +359,7 @@ int BSSendMessage(unsigned short message, BSObject* sender, TriggerObject_struct
             case 2:
                 break;
             case 3:
-                if (target && target->trigger->object == object)
+                if (target && target->trigger->bsObject == object)
                     send = true;
                 break;
             }

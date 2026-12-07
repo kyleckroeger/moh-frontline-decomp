@@ -25,10 +25,7 @@ class CPlayerObject;
 struct BSObject;
 enum ETimerReplaceMethod {};
 
-struct TriggerObject_struct {
-    unsigned char unknown00[8];
-    BSObject* object;
-};
+#include "game/TriggerObject_struct.h"
 
 struct BSObjectView {
     unsigned char unknown00[8];
@@ -102,7 +99,7 @@ void BIFunc_SendEvent(int** stack, void*) {
 }
 
 void BIFunc_SendEventParent(int** stack, void*) {
-    BSObjectTriggerEvent(g_pBSObject->trigger->object, (*stack)[-1], (void*)(*stack)[0], (BSObject*)g_pBSObject, false);
+    BSObjectTriggerEvent(g_pBSObject->trigger->bsObject, (*stack)[-1], (void*)(*stack)[0], (BSObject*)g_pBSObject, false);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 

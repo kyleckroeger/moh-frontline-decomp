@@ -23,10 +23,8 @@
 /* inferred: the trigger's position, three floats */
 #include "game/BPDRecords.h"
 
-struct TriggerObject_struct {
-    unsigned int flags;
-    MOH_core_Struct* core;
-};
+#include "game/TriggerObject_struct.h"
+
 
 class BSObject;
 class BSGO_Basic;

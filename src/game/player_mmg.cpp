@@ -49,11 +49,8 @@ extern CVector3 CAMERA_STAND_OFFSET;
 #include "game/CStaticMesh.h"
 #include "game/BPDRecords.h"
 
-struct TriggerObject_struct {
-    unsigned int flags;
-    MOH_core_Struct* core;
-    class BSObject* bsObject;
-};
+#include "game/TriggerObject_struct.h"
+
 
 struct MGTriggerObjectView {
     TriggerObject_struct* waypoint;

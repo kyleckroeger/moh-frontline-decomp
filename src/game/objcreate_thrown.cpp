@@ -27,10 +27,8 @@ class CThrownObject;
 
 #include "game/BPDRecords.h"
 
-struct TriggerObject_struct {
-    int unknown00;
-    MOH_core_Struct* core;
-};
+#include "game/TriggerObject_struct.h"
+
 
 #include "game/CStaticObject.h"
 

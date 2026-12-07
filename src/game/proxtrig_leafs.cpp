@@ -32,11 +32,8 @@
 
 struct BSObject;
 
-struct TriggerObject_struct {
-    unsigned int flags;
-    MOH_core_Struct* core;
-    BSObject* bsObject;
-};
+#include "game/TriggerObject_struct.h"
+
 
 #include "game/PropBSP.h"
 

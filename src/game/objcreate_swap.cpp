@@ -70,10 +70,8 @@ extern BSUtilObjectInstanceMemoryAllocator g_pObjectAllocators[2];
 /* inferred: the trigger's core record */
 #include "game/BPDRecords.h"
 
-struct TriggerObject_struct {
-    unsigned int flags;
-    MOH_core_Struct* core;
-};
+#include "game/TriggerObject_struct.h"
+
 
 #include "game/BSGO_Basic.h"
 

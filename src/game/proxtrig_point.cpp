@@ -35,11 +35,8 @@
 
 struct BSObject;
 
-struct TriggerObject_struct {
-    unsigned int flags;
-    MOH_core_Struct* core;
-    BSObject* bsObject;
-};
+#include "game/TriggerObject_struct.h"
+
 
 static inline void Set3(float& a, float& b, float& c, float x, float y, float z) { a = x; b = y; c = z; }
 

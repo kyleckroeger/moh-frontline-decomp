@@ -52,9 +52,8 @@ struct BSObjectView {
     BSGO_Basic* user;
 };
 
-struct TriggerObject_struct {
-    unsigned char unknown00[12];
-};
+#include "game/TriggerObject_struct.h"
+
 
 struct WaypointView {
     unsigned char unknown00[8];

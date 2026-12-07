@@ -62,11 +62,8 @@ struct CAIObject {
 
 #include "game/BPDRecords.h"
 
-struct TriggerObject_struct {
-    unsigned char unknown00[4];
-    MOH_core_Struct* core;
-    unsigned char unknown08[4];
-};
+#include "game/TriggerObject_struct.h"
+
 
 #include "game/BSGO_Basic.h"
 

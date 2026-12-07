@@ -83,11 +83,8 @@ extern RecentSoundsView recent_sounds;
 
 #include "game/BPDRecords.h"
 
-struct TriggerObject_struct {
-    unsigned int flags;
-    MOH_core_Struct* core;
-    void* bsObject;
-};
+#include "game/TriggerObject_struct.h"
+
 
 extern unsigned int g_pNumTriggers;
 extern TriggerObject_struct g_pTriggerObjects[2000];

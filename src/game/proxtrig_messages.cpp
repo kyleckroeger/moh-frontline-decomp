@@ -55,11 +55,8 @@ struct _ProximityData {
 
 #include "game/BPDRecords.h"
 
-struct TriggerObject_struct {
-    unsigned int flags;
-    MOH_core_Struct* core;
-    BSObject* bsObject;
-};
+#include "game/TriggerObject_struct.h"
+
 
 extern BPDLightVolume* g_pLightVolumes;
 extern TriggerObject_struct g_pTriggerObjects[2000];
