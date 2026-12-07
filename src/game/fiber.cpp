@@ -71,8 +71,10 @@ public:
 
 #include "game/CCDBObject.h"
 
-class CVolCapsule : public IVolume {};
-class CWorldVolume : public IVolume {};
+#include "game/CVolCapsule.h"
+
+#include "game/CWorldVolume.h"
+
 #include "game/CCSGVolume.h"
 
 #include "game/CVolSphere.h"

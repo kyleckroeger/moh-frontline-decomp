@@ -3962,3 +3962,17 @@ cdbgeom's: the destructor and TestCollision(const CVolBox&) keep in-class bodies
   `leaf.m_box` without the byte-array cast. 11 CDBFile.h includers byte-exact.
 - thrownbullet onto CMatrix.h and ISceneNode.h (its data0c/10/14/18 are m_extentMinX/MaxX/MinY/MaxY; relabelled, (p)).
   Its IMovingSceneNode, CAIFilterObject and BSGO_Dummy ((bc)) views stay.
+
+### Collision-volume units onto CVolFiber/CVolCapsule/CWorldVolume/ISceneNode.h (hA15, landed by hA16, 2026-12-07)
+try_header sweep after the vector-family moves (research/layout/header_moves rows for CVolFiber, CVolCapsule,
+CWorldVolume, CAIFilterRealPosition, ISceneNode); each unit VERIFIED with one_unit:
+- capsule_dispatch, capsule_dispatch2, sphere onto CVolFiber.h; fiber, sphere onto CVolCapsule.h; capsule_dispatch,
+  capsule_dispatch2, fiber, sphere onto CWorldVolume.h (fiber/sphere relabelled, (p); capsule_dispatch's
+  IVolume::TestCollision(CVolCapsule) weak duplicate is no longer compiled and leaves the list, fixweak).
+- PathNodeList_disable onto CAIFilterRealPosition.h.
+- AIFilter_linechecks, AIFilter_collisiondist onto ISceneNode.h: they now compile ISceneNode::GetWorldBoundingVolume
+  weak (original copy Moh2's, 0x8001aed4: weak duplicate, (ab)); the dwi::IVisitor<ISceneNode> table duplicate is no
+  longer compiled (fixweak); relabelled.
+Not moved (reasons in scratch/port1/hA15/notes.md): light (IVolume: extab differs), static_obj_setlight (CBullet: code),
+static_obj_pathbegin (CAIFilterRealPosition: code), Soldier_object_attach (ISceneNode: 30 weak ISceneNode copies with
+no single retained original), the other CAIFilterRealPosition views (code differs).

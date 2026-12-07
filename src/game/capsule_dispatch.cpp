@@ -62,14 +62,11 @@ class CAnimatedVolume;
 #include "game/CCDBObject.h"
 
 
-class CVolFiber : public IVolume {
-public:
-    const CLine3& GetLine() const;
-};
+#include "game/CVolFiber.h"
 
-class CWorldVolume : public IVolume {
-public:
-};
+
+#include "game/CWorldVolume.h"
+
 
 class CVolCapsule : public IVolume {
 public:

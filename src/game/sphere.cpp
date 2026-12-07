@@ -121,15 +121,15 @@ inline int CompareSqrd(float distSq) {
 
 #include "game/CCDBObject.h"
 
-class CVolCapsule : public IVolume {};
-class CWorldVolume : public IVolume {};
+#include "game/CVolCapsule.h"
+
+#include "game/CWorldVolume.h"
+
 #include "game/CCSGVolume.h"
 
 
-class CVolFiber : public IVolume {
-public:
-    const CLine3& GetLine() const;
-};
+#include "game/CVolFiber.h"
+
 
 #include "game/CVolSphere.h"
 

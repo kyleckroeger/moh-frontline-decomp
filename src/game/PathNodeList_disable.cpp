@@ -23,21 +23,8 @@ class CMatrix;
 #include "game/CVolSphere.h"
 
 
-class CAIFilterRealPosition {
-public:
-    CAIFilterRealPosition(const CAIFilterRealPosition& o) {
-        float z_ = o.z;
-        float y_ = o.y;
-        float x_ = o.x;
-        x = x_;
-        y = y_;
-        z = z_;
-    }
+#include "game/CAIFilterRealPosition.h"
 
-    float x;
-    float y;
-    float z;
-};
 
 class CPathNode {
 public:
