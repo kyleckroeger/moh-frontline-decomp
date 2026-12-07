@@ -74,7 +74,7 @@ public:
     void Init(EThrownBulletTypes, ThrownBulletProperties_struct*, const CVector3&, const CVector3&, float, EClsnId, float,
               ISceneNode*);
 
-    unsigned char unknown0a0[4];
+    CThrownBullet* m_next;                  // +0xa0 CBulletFactory's free/used list link (bulletfactory)
     int m_type;                             // +0xa4 (thrownbullet: unsigned; sound and player_bullet compare it signed)
     ThrownBulletProperties_struct* m_properties;
     ISceneNode* m_firedBy;                  // +0xac

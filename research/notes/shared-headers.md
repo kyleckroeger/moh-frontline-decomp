@@ -2529,3 +2529,7 @@ Left for the next hA agent (details: scratch/port1/hA10/notes.md):
   CVector3/ISceneNode/CBullet views), anim_obj, Soldier_object_attach, player_bullet, static_obj_setlight, weapon
   (their own CVolFiber/CBullet/ISceneNode views), bulletfactory (its pool view links bullets through +0xa0,
   named next; see scratch/port1/hB8/notes.md).
+- hB8 batch 16: CThrownBullet +0xa0 is m_next, CBulletFactory's free/used list link; bulletfactory's CThrownBullet
+  view goes (onto CThrownBullet.h). Its CBulletFactoryHelper::DestroyBullet called slot +0x128 as `unknown128`:
+  that is Shutdown in both bullet tables, so the call is `bullet->Shutdown()` and bulletfactory's CProjectileBullet
+  view names that slot Shutdown. All CThrownBullet.h users verified.
