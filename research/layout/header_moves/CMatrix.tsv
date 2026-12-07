@@ -1,4 +1,3 @@
 unit	source	status	detail
-box_ivolume	scratch/try/box_ivolume/src/box_ivolume.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\box_ivolume.cpp # ------------------------------- #      32: class CVector3 {
-particlesystem_active	scratch/try/particlesystem_active/src/particlesystem_active.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\particlesystem_active.cpp # -----------------------------------------
-projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	lost	Stripped object is not one compiler object: @430
+box_ivolume	scratch/port1/hA17/try/box_ivolume/src/box_ivolume.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\box_ivolume.cpp # ------------------------------- #      32: class CVector3 {
+particlesystem_active	scratch/port1/hA17/try/particlesystem_active/src/particlesystem_active.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\..\..\include\game\CVector3.h #    From: ..\src\particlesystem_active.cpp # -----------------------------------------

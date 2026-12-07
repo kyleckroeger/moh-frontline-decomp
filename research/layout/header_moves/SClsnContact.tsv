@@ -1,6 +1,2 @@
 unit	source	status	detail
-anim_obj	scratch/try/anim_obj/src/anim_obj.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\anim_obj.cpp # ---------------------------- #     504: lision.m_contacts && collision.m_contacts->m_tri && collision.m_contacts->m_tri->m_type >= 0)
-csg_volume	scratch/try/csg_volume/src/csg_volume.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\csg_volume.cpp # ------------------------------ #     134: contact.m_tri = other;
-hierobject	scratch/try/hierobject/src/hierobject.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\hierobject.cpp # ------------------------------ #     485: SetHierCollisionState(contact->m_tri);
-thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	lost	Stripped object is not one compiler object: @567
-world_object	scratch/try/world_object/src/world_object.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\world_object.cpp # -------------------------------- #     790: if (surface->m_tri >= 0) {
+csg_volume	scratch/port1/hA17/try/csg_volume/src/csg_volume.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\csg_volume.cpp # ------------------------------ #     134: contact.m_tri = other;

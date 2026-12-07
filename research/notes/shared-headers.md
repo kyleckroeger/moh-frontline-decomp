@@ -4153,3 +4153,10 @@ a weak duplicate under (ab)) whose extab entries fixweak can't map; not landed.
   head through a `self` copy). Both would be new header members; not tried further.
 - box_testtriangle onto CVector3.h: CVolBox::TestCollision(CPlane) 842 lines, -16 B. alarm, bsbifunc_getobjinfo:
   CAIFilterRealPosition views derived from CVector3 (alarm calls the default constructor out of line).
+
+### Layout tables and header_moves after hA17 (2026-12-07)
+layout_lint on a clean tree at b9a516c3: 796 files compiled, 0 failed; 1126 classes; 53 conflicts (51 member, 2 width);
+the one new row is a draft's (CharSkel_t `bones`, DMClusterSkelTraverseHeirarchy). header_moves re-run for the classes
+hA17 touched: CAIFilterRealPosition 2 own views left (alarm, bsbifunc_getobjinfo: no_compile), CColor 0, CMatrix 2
+(box_ivolume, particlesystem_active: no_compile), IMovingSceneNode 3 (Soldier_object_attach, projectilebullet:
+no_compile; thrown_obj: lost), SClsnContact 1 (csg_volume, parked under (bl)).
