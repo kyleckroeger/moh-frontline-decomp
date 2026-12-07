@@ -41,20 +41,26 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x80036960",
-      "size": 280,
+      "address": "0x80035aa8",
+      "size": 4048,
       "type": 1
     },
     {
       "name": "extab",
-      "address": "0x8000a24c",
-      "size": 16,
+      "address": "0x8000a244",
+      "size": 24,
       "type": 1
     },
     {
       "name": "extabindex",
-      "address": "0x80011120",
-      "size": 24,
+      "address": "0x80011114",
+      "size": 36,
+      "type": 1
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8016ec38",
+      "size": 78,
       "type": 1
     },
     {
@@ -62,9 +68,21 @@
       "address": "0x8034e7d0",
       "size": 4,
       "type": 8
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x8034f720",
+      "size": 15,
+      "type": 1
     }
   ],
   "functions": [
+    {
+      "name": "BSFileReadClass__FPCcbbPP14BSClass_struct",
+      "address": "0x80035aa8",
+      "size": 3768,
+      "binding": 1
+    },
     {
       "name": "BSFileGetClass__FPCcPP14BSClass_struct",
       "address": "0x80036960",
@@ -91,9 +109,12 @@
     }
   ],
   "externals": {
-    "BSFileReadClass__FPCcbbPP14BSClass_struct": "0x80035aa8",
+    "BSUtilComputeClassMemoryRequirements__FP14BSClass_struct": "0x8003b5a4",
     "TLT_CloseFile__FPv": "0x8001d820",
-    "stricmp": "0x80151ab8"
+    "TLT_LoadFileFromLevelBigFile__FPCcPi": "0x8001dcb4",
+    "sprintf": "0x8013dab4",
+    "stricmp": "0x80151ab8",
+    "strlen": "0x801400f8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],

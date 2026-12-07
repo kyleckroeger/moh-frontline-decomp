@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1361796,
+    "matching_code_bytes": 1365564,
     "total_executable_code_bytes": 1414572,
-    "percent": 96.26911885715255,
+    "percent": 96.53548917976603,
     "categories": {
-      "reconstructed_game": 1125036,
+      "reconstructed_game": 1128804,
       "restored_library": 236760
     },
-    "matching_functions": 4974
+    "matching_functions": 4975
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -610,7 +610,7 @@
     "src/game/bsbifunc_vibration.cpp": "f72baf2a60537defae4dba25e1dccb41a0c83662ef6eb73b82f4327900d7e69d",
     "src/game/bsbifunc_waypointinfo.cpp": "24440c9d3d0e6c4773c56a07783cbcfd541741e650adf85a230d599906398c17",
     "src/game/bsevents.cpp": "afde0b614ab02de6f02e9c76ea31df7f4cb3ecb094dcdafc8398076ea03c756a",
-    "src/game/bsfile.cpp": "4a5423ec0853b8c1b7b1d44c5fbe04a1a7a5cf50b1c9c403e93a4a8c163e18f5",
+    "src/game/bsfile.cpp": "b705aa2a55bb67264d9d05b0efe0421948508917b32e2a8341ac1596f6ce7fee",
     "src/game/bsmachin.cpp": "22825ad393f12e5ec900e335841e4f4900c1d192e220b9f9b763596400e542a3",
     "src/game/bsmessage.cpp": "a2395b422ea256ab92c7a7d893ec7099218a6cd6a2bc04cc73ccb19bad890035",
     "src/game/bsobject.cpp": "ebf220f201390ad02b7205e0da1bcff7ed8e278aafe184d58d399ff3dd743e4e",
@@ -1921,7 +1921,7 @@
     "config/GMFE69/bsbifunc_waypointinfo.json": "02f81d55e0c9fd87fe21f0a2c110098fa8dc9bb84fc9969e522f9f968090ab1c",
     "config/GMFE69/bsearch.json": "dd287b9523a5f289e22dc32f273d0f9756b610c9280ec41b84aac1d7ea50912b",
     "config/GMFE69/bsevents.json": "dd743720890ea64b5851c45019d0b2414965aa4305b0ec2c0e44f7ea0ed85067",
-    "config/GMFE69/bsfile.json": "74c3fd5b66096cde4b75bc650db789dcc7af4339d356b5e88965fc2dd83ca7fd",
+    "config/GMFE69/bsfile.json": "3693410cc38719190dd4771e0db05aa2a2c43733eb058b9903a2235ab7eeb776",
     "config/GMFE69/bsmachin.json": "4012926d790d74d59203dc6cc148433f7a060fa907ca6770bce6cc352f504452",
     "config/GMFE69/bsmessage.json": "b879c3b2064192382203f86637067ccc143b65e4e4e6ce49e79bf8a01d149490",
     "config/GMFE69/bsobject.json": "06297216f9ba56d2e9a5be000132e29077ccaefbdacef0aa7045d11deff04ed7",
@@ -20925,8 +20925,8 @@
     {
       "id": "bsfile",
       "category": "reconstructed_game",
-      "functions": 4,
-      "code_bytes": 280,
+      "functions": 5,
+      "code_bytes": 4048,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -20960,8 +20960,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "13af4f8bf12f509c80eb2d63d246c33e6cd0a0fbb820b87a7da0bee0b32e0e64",
-      "linked_sha256": "65777e24374fb0d62d281527e131a32c5907bdd91fefb13383e51e728841e8c9"
+      "object_sha256": "628fc7063c768fba054de87c8f6592eacec4f2b00bc9333fedf1f01b3ac07383",
+      "linked_sha256": "7bbf6943db9908d382497064ad01fcd7ac2347b44d150dd5c1244cc9b852a930"
     },
     {
       "id": "dmmorph_buffers",
@@ -42810,20 +42810,6 @@
             "size": 388,
             "kind": "function",
             "name": "BIFunc_PlayerScreenFlash__FPPiPv",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/bsfile.cpp [symbol evidence]",
-        "file_record": 14,
-        "file_name": "bsfile.cpp",
-        "ranges": [
-          {
-            "address": "0x80035aa8",
-            "size": 3768,
-            "kind": "function",
-            "name": "BSFileReadClass__FPCcbbPP14BSClass_struct",
             "evidence": "exception-index"
           }
         ]

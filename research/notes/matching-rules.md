@@ -750,3 +750,8 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   the by-value copy of a live local is kept (`mr`, +1 instruction). User addressed locals (SwapInPlace on a local)
   take slots from the top of the user region in DECLARATION order, so the order of all of them (here parent, lists,
   two version temps, count) can place a user local below others; this replaced a dangling-reference form (question 18).
+- **An inline's loop counter as an out-reference to the caller's reused variable** (mO3, BSFileReadClass 19 -> 0,
+  landed). When fit.py wants an inline's loop variable numbered below the IR loop IVs (an "IR-phase temp" index),
+  pass a function-level variable that earlier loops already use as `T& j` and write `for (j = 0; ...)` inside the
+  inline: that web is a later web of a reused variable, so it becomes a late '@' temp (rule bA) with no added code
+  or storage. Keep the inline's other locals (here `base = parent->m_states`) inside the inline as before.

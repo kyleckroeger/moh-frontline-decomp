@@ -295,6 +295,7 @@ In each of these the original keeps a variable, copy or instruction that our sou
 - **Sources:** scratch/loop6/one/notes.md, scratch/loop8/tB/notes.md.
 
 ### 85 BSFileReadClass (bsfile, 3,768 B)
+- **LANDED 2026-12-07 (loop12 mO3)** into unit bsfile; how it closed: research/notes/bsfilereadclass-row85.md. The text below is history.
 - **Score:** 187 (blind 1, rescored 12-05), scratch/loop7/dC/BEST187.cpp. It uses the final loop in an inline helper, accepted as an interim draft form only. research/drafts/BSFileReadClass.80035aa8.cpp is still the 209 form, and its header says 234 (stale).
 - **Why:** The original's `count` is a memory object read in the final loop's test.
   - It sits at the third depth-1 inline-region slot (100, after ChangeEndian's two byte slots), so LICM hoists its load late.

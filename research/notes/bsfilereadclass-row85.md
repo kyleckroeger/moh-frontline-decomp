@@ -1,4 +1,17 @@
-# BSFileReadClass (row 85): notes
+# BSFileReadClass (row 85, landed 2026-12-07 into unit bsfile): notes
+
+## loop12 mO3, 2026-12-07: 19 -> 0, LANDED into unit bsfile (draft removed)
+
+Probes: scratch/loop12/mO3/ (re.cpp = the landed form; sc.py scorer).
+InheritLists takes the function's own top-level `unsigned int j` (already reused by the three opcode loops) as an
+out-reference and owns the base load:
+`inline void InheritLists(BSClass_struct** result, BSClass_struct* parent, int s, unsigned int index, unsigned int& j)
+{ BSState* base = parent->m_states; for (j = 0; j < index; j++) ...; }`. j's web there is a later web of a reused
+variable, so it is a late '@' temp numbered below the loop IVs (Tier B rule bA), which is what fit.py asked for
+(index below the IV copy 145): base r3, IV copy r4, j r5 as the original. `j = 0;` before the base load (rb) scores
+the same. The 2 blind lines were the "%s.sin"/"%s.cbs" .sdata2 relocations; one_unit.py bsfile VERIFIED and the full
+reconstruct is identical, so no Dolphin re-proof was needed. Inert/worse here: j by reference with base still a
+caller local (33), the loop written in the caller on the function's j (33), j declared before base without init (23).
 
 ## loop12 mO2, 2026-12-07: 110 -> 19, blind 2, no undefined behaviour
 
