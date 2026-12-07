@@ -598,7 +598,7 @@
     "src/game/bsbifunc_movewalk.cpp": "4505f4bc4c0dbc459f20764187f92898a758af7411bf71f7e15d19ad7f56369e",
     "src/game/bsbifunc_mphealth.cpp": "ab0ab367675b6205ba30fcf2f7a23719efb3bbb6d5cd2758bce08e95b9f20bbc",
     "src/game/bsbifunc_mpplayer.cpp": "4ae6f268b595be3be1f769e3711b8a0020afbb655d4ab93f773d2915494eb896",
-    "src/game/bsbifunc_mpprompt.cpp": "17cf57d5c7ea4481ca960d945afc3c4bd227fc68911d0d9e837c2f66fc532313",
+    "src/game/bsbifunc_mpprompt.cpp": "690f080e90b1364a5cc0eda33acc4b77758a770c5c919de1f64a6a78d23ce087",
     "src/game/bsbifunc_mpweapons.cpp": "86444e4b122e34196e658c0a96b0ce33201fd287f1f3baf28410fae4335eb09a",
     "src/game/bsbifunc_objective.cpp": "d0ac501c9a2625ddbb51bfe58a4ea5521b8684fad6eb251a00d32bb3a401a225",
     "src/game/bsbifunc_objectives.cpp": "e0bb898a90d482267af94224430a7f0fb904a52799ebc1e5bab498bbb08a0ce5",
@@ -1877,7 +1877,7 @@
     "config/GMFE69/bsbifunc_movewalk.json": "242e99127d1f68691cd01c4b709044646dd52cfdae2d8a50696a9b40d5b6b33b",
     "config/GMFE69/bsbifunc_mphealth.json": "d0aaa7784f05c2dcabd36ebcacb3df4bb718b69e90446cc1f6b7fc0d81eb223f",
     "config/GMFE69/bsbifunc_mpplayer.json": "edda91e24de46545594cf1730f6bfb4a5f1d2b490f39f0f8f719f632f98a6904",
-    "config/GMFE69/bsbifunc_mpprompt.json": "36d333e170b1a0ed5f33f7b2458f2f93f462694f52316fef015cfecb4f32918d",
+    "config/GMFE69/bsbifunc_mpprompt.json": "43c8d40407fccb2691f769cf5a35d0af026336ead950c59d4f93dca242fb105b",
     "config/GMFE69/bsbifunc_mpweapons.json": "dce1c8ff8b609f7327fcc6025d4f5ddce4e50a15481256de9f84500702612147",
     "config/GMFE69/bsbifunc_objective.json": "4abeeb58c700d33f378c9377ebbc23a362742584e2827e9c6d219f19dc553ab7",
     "config/GMFE69/bsbifunc_objectives.json": "726c7d61ed1aedee72d9391a4a6e209fe962fc99150546d26deafe1b0f54e22d",
@@ -25057,8 +25057,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "4bc2f83f4e45ddd09faa9e84809734234b0eda4ef20ed397f49988cd7720bb2c",
-      "linked_sha256": "b4990010bff9eaea99216f23b7df7457a4d91b61cda13b9244aaf619660a66d3"
+      "object_sha256": "1e52047896d84dfb1a96ab1a547e0ed3349369d6f244e5817de209aacb6c53dc",
+      "linked_sha256": "1a77224dc4477fd51c4be9701e74b9fe480e5b23b75f90856e980eeff3545c92"
     },
     {
       "id": "bsbifunc_floatingbone",

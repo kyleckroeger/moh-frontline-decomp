@@ -2787,3 +2787,5 @@ CMemoryCard.h; CShellMenu.h with 39 of 75 own views. Left, in order of value:
   objcreate_collvol, objcreate_german (@N relabelled, (p)) and bsbifunc_setobjinfo (CPlayerObject.h; its view's
   GetPlayer returned ISceneNode*, so the script object is read through `static_cast<ISceneNode*>(...)`, decision (n):
   the original made a virtual call) onto CScene.h. header_change: 79 CScene.h users unchanged.
+- hA12 batch 10: bsbifunc_mpprompt onto CStaticObject.h and CStaticMesh.h (its 284-byte CStaticObject view and its
+  MeshView gone: the attach nodes are read through CStaticMesh::m_mesh; @N relabelled (p)).

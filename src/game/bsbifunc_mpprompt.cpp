@@ -136,16 +136,9 @@ extern int g_iCurrentBIFIndex;
 
 #include "game/StaticMeshFile.h"
 
-struct MeshView {
-    unsigned char unknown00[4];
-    StaticMesh* data;
-};
+#include "game/CStaticMesh.h"
+#include "game/CStaticObject.h"
 
-class CStaticObject {
-public:
-    unsigned char unknown00[48];
-    MeshView* mesh;
-};
 
 struct CAIObject {
     unsigned char unknown00[168];
@@ -233,7 +226,7 @@ void BIFunc_FireProjectileAtPath(int** stack, void* object) {
     CVector3 start;
     if (from && from->user && from->user->GetSceneNode()) {
         if (boneId) {
-            StaticMesh* data = from->user->GetSceneNode()->AsStaticObject()->mesh->data;
+            StaticMesh* data = from->user->GetSceneNode()->AsStaticObject()->m_mesh->m_mesh;
             MSHAttachNode* bone = data->attachNodes;
             for (int i = 0; i < data->attachNodeCount; i++) {
                 if (bone->m_crc == boneId)
