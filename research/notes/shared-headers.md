@@ -1975,3 +1975,14 @@ library run-time records; 6 library units, CAnimated.h, anim_callback_weapon). L
 - CDrawContext views left: Moh2, Soldier_object_bounds, particlesystem_active, projectilebullet, sphere (own CVector3),
   Soldier_object_draw (linked sections differ).
 - Naming conflict noted: AnimObjHdr_t +2 is `set` (quickscan) and animst used it as the database id; kept `set`.
+- camera onto CMatrix.h: UpdateWorldToCamera's local matrix is copy-constructed (`CMatrix m(m_tm);`, the header's
+  copy constructor is `*this = other`), which has no class-init check, so the file-private CMatrix view (whose only
+  difference was a do-nothing default constructor) is gone.
+- Parked: bsbifunc_explosion (and likely particlesystem, scene_visit): on ISceneNode.h the virtual GetPosition call
+  emits ISceneNode's inline GetPosition as a weak copy, and its 0.0f enters the unit's .sdata2 pool ahead of the
+  original's 1000.0f; the original fragment emitted no such copy, so its call went through a class whose GetPosition
+  is out of line (which one is not evidenced). scene_list_reserve/scene_rmextents (SExtent): AddNodeExtents' original
+  copies an extent as four words (no user constructor: a ctor-less SExtent with `float key` at +8 makes rmextents
+  exact), while reserve's sentinel copies an uninitialised temporary (`T()` with a user constructor; without one CW
+  copies a zeroed .bss object). One SExtent can't give both in the current forms; the +8 float key is right
+  (anim_obj/animplayer's ExtentNodeView writes it).

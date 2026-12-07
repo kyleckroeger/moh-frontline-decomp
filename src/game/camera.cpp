@@ -9,7 +9,8 @@
 // BeginUpdate and the destructor; CCamera::ASPECT_4x3. Merged from the fragments
 // camera_frustum, camera_rows and camera_dtor; it defines __vt__7CCamera.
 //
-// Names from the mangled symbols and the vtable. Inferred: the file-private CMatrix (below),
+// Names from the mangled symbols and the vtable. UpdateWorldToCamera's local matrix is copy-constructed
+// from m_tm (the original has no class-init check there, so no default construction). Inferred:
 // CCamera's planes as a CFrustum member (below), NormalizeNormal, the draw-context and
 // sweep-extent views. The file compiles with RTTI on and '-inline deferred' (no auto): the
 // original numbers the RTTI records before every function's, and AttemptUpdate keeps its call
@@ -20,100 +21,7 @@ extern "C" double tan(double);
 
 #include "game/CVector3.h"
 
-// File-private CMatrix (inferred): the shared header's, except that the default constructor
-// does nothing. UpdateWorldToCamera's local matrix has no constructor call in the original
-// (the shared default constructor runs the class initialisation check).
-#define GAME_CMATRIX_H
-
-
-#include "game/CVector3.h"
-
-class CVector4;
-
-class CMatrix {
-public:
-    // The original has a weak __defctor__7CMatrixFv (0x80095b40): the default constructor
-    // takes a defaulted argument, and with it the body is only the class-init check.
-    // Inferred: the argument asks for the identity (a non-zero argument calls Ident() in
-    // the matched constructors that pass one); its type is not in any mangled name (int,
-    // as in 13 of the 16 matched views that declare one).
-    CMatrix() {}
-    CMatrix(int identity) {
-        if (!s_ClassInit)
-            InitClass();
-        if (identity)
-            Ident();
-    }
-    // Inferred: the original keeps no copy constructor, and matched code copies a matrix
-    // through a call to the out-of-line operator= (matching-tricks.md, "lines").
-    CMatrix(const CMatrix& other) { *this = other; }
-    CMatrix& operator=(const CMatrix&);                                  // original, out of line
-
-    // Out-of-line members of the original (matrix.cpp, 0x8008ebf0..0x80090bb0), in order.
-    void EndianSwap();
-    void GetGAMECUBEMatrix34(float (&)[3][4]) const;
-    void TibToMOHFL();
-    void ToEulerXZY(float&, float&, float&) const;
-    void ToEulerXYZ(float&, float&, float&) const;
-    void Ident();
-    void Orthonormalize();
-    void Transpose();
-    void Inverse(const CMatrix&);
-    void FastInverse(const CMatrix&);
-    CVector3 TransformToLocal(CVector3) const;
-    void TransformVector(CVector3&, CVector3) const;
-    void TransformPoint(CVector3&, CVector3) const;
-    void Transform(CVector4&, CVector3) const;
-    void Orthographic(float, float, float, float);
-    void Perspective(float, float, float, float);
-    void Multiply(const CMatrix&, const CMatrix&);
-    void Scale(float);
-    void Scale(CVector3);
-    void RotateZ(long);
-    void RotateY(long);
-    void RotateX(long);
-    void RotateZ(float);
-    void RotateY(float);
-    void RotateX(float);
-    void Rotate(CVector3, float);
-    void Translate(CVector3);
-    void PreTranslate(CVector3);
-    void SetPos(CVector3);
-    void SetUp(CVector3);
-    void SetFront(CVector3);
-    void SetRight(CVector3);
-    void BuildTrans(CVector3);
-    void BuildRotZ(float);
-    void BuildRotX(float);
-    void BuildRot(CVector3, float);
-    void BuildScale(CVector3);
-    void BuildScale(float);
-    static void InitClass();
-
-    // original: weak copy at 0x8009b91c, Multiply(*this, m).
-    void PostMultiply(const CMatrix& m) { Multiply(*this, m); }
-
-    // Inferred: the original inlines these everywhere (no weak copies). By-value returns,
-    // the most common form among the matched views.
-    CVector3 GetRight() const { return right; }
-    CVector3 GetFront() const { return front; }
-    CVector3 GetUp() const { return up; }
-    CVector3 GetPos() const { return pos; }
-    CVector3 GetRow(int i) const { return (&right)[i]; }
-    // Inferred: inverse in place through the class's scratch matrix (box_pointdist.cpp).
-    void Inverse() {
-        s_TempMat = *this;
-        FastInverse(s_TempMat);
-    }
-
-    CVector3 right;
-    CVector3 front;
-    CVector3 up;
-    CVector3 pos;
-
-    static bool s_ClassInit;                                             // original (.sbss)
-    static CMatrix s_TempMat;                                            // original (.bss)
-} __attribute__((aligned(16)));
+#include "game/CMatrix.h"
 
 
 #include "game/CDrawContext.h"
@@ -383,8 +291,7 @@ bool CCamera::IsPointVisible(CVector3, CDrawContext& context) const {
 }
 
 void CCamera::UpdateWorldToCamera() {
-    CMatrix m;
-    m = m_tm;
+    CMatrix m(m_tm);
     m.RotateZ(3.1415927f);
     CVector3 right = m.right;
     right *= -1.0f;

@@ -639,7 +639,7 @@
     "src/game/buddy.cpp": "e687a6a4acf32ae3d8540411b2bc74150fed3e0e753fa18b50c15a51e190e5a8",
     "src/game/bullet.cpp": "c3eb698a1399d3b003d008766386250234c7cb64b5a59c6284a11212075dc708",
     "src/game/bulletfactory.cpp": "b8f11f16f52ca208bbbd2fffd30897a5748739c8ad4cfabf9fd0972a63f97243",
-    "src/game/camera.cpp": "1f76257a7df1909884aa302fdf34195b127e57397f1ef61a07187b08b1b1e9ab",
+    "src/game/camera.cpp": "6fb517e2e5f5cb85d64fe688eba0a98565444266b0a765952e2d4e95320311a2",
     "src/game/capsule_capsule.cpp": "f5c2c0fc62bb9dac0a0a44e6d1bdaddca894d89cd381ceef109f97106b90cc89",
     "src/game/capsule_create.cpp": "c42e5369fa44415a337a2b99ce89c15f500906535a9d8660c20e4830be45a389",
     "src/game/capsule_dispatch.cpp": "39275ceec190c9126133c337fd3502144b6bc9b4b0e78c45f5c558a563bde550",
