@@ -847,6 +847,14 @@ Coordinator decisions (reversible):
 The slot goes to mP: try today's new rules (out-reference loop counter, copy-temp index, (cy), preorder.py) on the near
 rows 59 aim_cb, 6 and 18, then rows 92 and 79.
 
+mN2 done 12-07 (59186b85, b019f53a, dcc8c1b4): row 45 84 -> 46, row 32 445 -> 438 (proof mark dropped).
+Coordinator decisions (reversible):
+(dp) BoxPoint's two sets of out-references (corner and point) are in the (cy)/(db) out-reference inline family.
+(dq) mN2's "open" dead-initialiser question is already settled by the maintainer's Q4 (row 71 DrawNode): a dead
+     initialiser is accepted when it emits no code and no pool constant. Row 45's q1 lead may use one as the separation's
+     carrier on those terms.
+mN3 takes row 45 (the dead-initialiser carrier for the q1 form), then row 66 FindIntersection (2,092 B, 194).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
