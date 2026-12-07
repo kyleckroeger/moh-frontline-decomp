@@ -16,11 +16,8 @@ void* DWI_alloc(const char*, int, int);
 #include "game/CVector3.h"
 
 
-class CMatrix {
-public:
-    void TransformVector(CVector3&, CVector3) const;
-    void TransformPoint(CVector3&, CVector3) const;
-};
+#include "game/CMatrix.h"
+
 class CTriangle;
 class CPlane;
 class CLine3;

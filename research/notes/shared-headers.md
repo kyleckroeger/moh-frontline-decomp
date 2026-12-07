@@ -2436,3 +2436,10 @@ Left for the next hA agent (details: scratch/port1/hA9/notes.md):
   or one-method CAnimObject/CSoldierObject views gone). The originals emitted
   ISceneNode's weak SetCollisionId / TriggerScriptEvent copies, so those calls go through `(ISceneNode*)` (on the
   header CAnimObject's/CStaticObject's would be called and emitted instead).
+- hC2 batch 2: quaternion_matrix onto CMatrix.h (its own sqrtf was msl_sqrtf.h's; constant-index elements become
+  the rows, the variable-index ones in SetFromMatrix `(&mtx.right)[i][j]` through CVector3::operator[], same code);
+  box_create onto CMatrix.h (stripped extab labels renumbered only). bsbifunc_getpropbyid and bsbifunc_getobjinfo onto
+  CVector3.h: their views' member-wise operator= was the only difference; the header's copy is the original's
+  block copy, so the member-wise stores are written as `Set` (getpropbyid: the trigger position, in place of
+  `position = CVector3(...)`; getobjinfo case 24: `selfPos.Set(pos.x, pos.y, pos.z)`). Not moved: player_ctor (its
+  own CPlayerObject view puts matrices at 8-aligned offsets; hA line's CPlayerObject question, not CMatrix's).

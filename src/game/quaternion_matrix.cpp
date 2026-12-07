@@ -5,34 +5,14 @@
 // component pointers) and normalises, GetMatrix builds the rotation matrix
 // (products written as 2*a*b, which the compiler shares as doubled factors),
 // Normalize divides the four components by the length (the MSL-style inline
-// sqrtf, as in bsbifunc_targetsearch.cpp) and Set stores the vector part then
+// sqrtf of game/msl_sqrtf.h) and Set stores the vector part then
 // the scalar. CQuaternion and CMatrix are named by the mangled symbols; the
-// member layout (scalar first) follows quaternion.cpp and the matrix element
-// layout is inferred. SetFromMatrix inlines Normalize, which is emitted after
+// member layout (scalar first) follows quaternion.cpp; the matrix is game/CMatrix.h,
+// indexed by row and column through its rows where the index is a variable. SetFromMatrix inlines Normalize, which is emitted after
 // it, so this file is compiled with deferred inlining and the functions are
 // defined in reverse image order. Multiply, before this range, is not part of
 // this unit.
-extern inline float sqrtf(float x)
-{
-    const double _half = .5;
-    const double _three = 3.0;
-    volatile float y;
-    if (x > 0.0f)
-    {
-        double guess = __frsqrte((double)x);
-        guess = _half*guess*(_three - guess*guess*x);
-        guess = _half*guess*(_three - guess*guess*x);
-        guess = _half*guess*(_three - guess*guess*x);
-        y = (float)(x*guess);
-        return y ;
-    }
-    return x;
-}
-
-class CMatrix {
-public:
-    float m[4][4];
-};
+#include "game/CMatrix.h"
 
 extern "C" double acos(double);
 extern "C" double sin(double);
@@ -66,51 +46,51 @@ void CQuaternion::GetMatrix(CMatrix& mtx) const {
     float wx = 2.0f * w * x;
     float wy = 2.0f * w * y;
     float wz = 2.0f * w * z;
-    mtx.m[0][0] = 1.0f - (yy + zz);
-    mtx.m[0][1] = xy - wz;
-    mtx.m[0][2] = xz + wy;
-    mtx.m[0][3] = 0.0f;
-    mtx.m[1][0] = xy + wz;
-    mtx.m[1][1] = 1.0f - (xx + zz);
-    mtx.m[1][2] = yz - wx;
-    mtx.m[1][3] = 0.0f;
-    mtx.m[2][0] = xz - wy;
-    mtx.m[2][1] = yz + wx;
-    mtx.m[2][2] = 1.0f - (xx + yy);
-    mtx.m[2][3] = 0.0f;
-    mtx.m[3][0] = 0.0f;
-    mtx.m[3][1] = 0.0f;
-    mtx.m[3][2] = 0.0f;
-    mtx.m[3][3] = 1.0f;
+    mtx.right.x = 1.0f - (yy + zz);
+    mtx.right.y = xy - wz;
+    mtx.right.z = xz + wy;
+    mtx.right.w = 0.0f;
+    mtx.front.x = xy + wz;
+    mtx.front.y = 1.0f - (xx + zz);
+    mtx.front.z = yz - wx;
+    mtx.front.w = 0.0f;
+    mtx.up.x = xz - wy;
+    mtx.up.y = yz + wx;
+    mtx.up.z = 1.0f - (xx + yy);
+    mtx.up.w = 0.0f;
+    mtx.pos.x = 0.0f;
+    mtx.pos.y = 0.0f;
+    mtx.pos.z = 0.0f;
+    mtx.pos.w = 1.0f;
 }
 
 void CQuaternion::SetFromMatrix(const CMatrix& mtx) {
-    float tr = mtx.m[0][0] + mtx.m[1][1] + mtx.m[2][2];
+    float tr = mtx.right.x + mtx.front.y + mtx.up.z;
     if (tr > 0.0f) {
         float s = sqrtf(tr + 1.0f);
         w = s * 0.5f;
         s = 0.5f / s;
-        x = s * (mtx.m[2][1] - mtx.m[1][2]);
-        y = s * (mtx.m[0][2] - mtx.m[2][0]);
-        z = s * (mtx.m[1][0] - mtx.m[0][1]);
+        x = s * (mtx.up.y - mtx.front.z);
+        y = s * (mtx.right.z - mtx.up.x);
+        z = s * (mtx.front.x - mtx.right.y);
     } else {
         static const int next[3] = {1, 2, 0};
         int i = 0;
-        if (mtx.m[1][1] > mtx.m[0][0]) {
+        if (mtx.front.y > mtx.right.x) {
             i = 1;
         }
-        if (mtx.m[2][2] > mtx.m[i][i]) {
+        if (mtx.up.z > (&mtx.right)[i][i]) {
             i = 2;
         }
         int j = next[i];
         int k = next[j];
-        float s = sqrtf(mtx.m[i][i] - mtx.m[j][j] - mtx.m[k][k] + 1.0f);
+        float s = sqrtf((&mtx.right)[i][i] - (&mtx.right)[j][j] - (&mtx.right)[k][k] + 1.0f);
         float* q[3] = {&x, &y, &z};
         *q[i] = s * 0.5f;
         s = 0.5f / s;
-        *q[j] = s * (mtx.m[j][i] + mtx.m[i][j]);
-        *q[k] = s * (mtx.m[k][i] + mtx.m[i][k]);
-        w = s * (mtx.m[k][j] - mtx.m[j][k]);
+        *q[j] = s * ((&mtx.right)[j][i] + (&mtx.right)[i][j]);
+        *q[k] = s * ((&mtx.right)[k][i] + (&mtx.right)[i][k]);
+        w = s * ((&mtx.right)[k][j] - (&mtx.right)[j][k]);
     }
     Normalize();
 }

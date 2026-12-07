@@ -10,22 +10,7 @@
 // the byte offset of the target argument is kept in a named local that cases
 // 29 and 30 reuse when they re-read the argument slot; both reproduce the
 // original's register use. The rest of the file is in other units.
-extern inline float sqrtf(float x)
-{
-    const double _half = .5;
-    const double _three = 3.0;
-    volatile float y;
-    if (x > 0.0f)
-    {
-        double guess = __frsqrte((double)x);
-        guess = _half*guess*(_three - guess*guess*x);
-        guess = _half*guess*(_three - guess*guess*x);
-        guess = _half*guess*(_three - guess*guess*x);
-        y = (float)(x*guess);
-        return y ;
-    }
-    return x;
-}
+
 
 enum EClsnId {};
 class CCollision;
@@ -39,33 +24,8 @@ class CAIObject;
 class CAIFilterObject;
 struct BSObjectView;
 
-class CVector3 {
-public:
-    void Set(float ax, float ay, float az) {
-        x = ax;
-        y = ay;
-        z = az;
-    }
-    CVector3& operator=(const CVector3& v) {
-        x = v.x;
-        y = v.y;
-        z = v.z;
-        return *this;
-    }
-    CVector3& operator-=(const CVector3& v) {
-        x -= v.x;
-        y -= v.y;
-        z -= v.z;
-        return *this;
-    }
-    float LengthSq() const { return x * x + y * y + z * z; }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
+#include "game/CVector3.h"
 
-    float x;
-    float y;
-    float z;
-    float w;
-} __attribute__((aligned(8)));
 
 class CAIFilterRealPosition : public CVector3 {
 public:
@@ -468,7 +428,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
                 if (node) {
                     CAIObject* ai = f->m_aiObject;
                     { float z = ai->lookPoint.z; float y = ai->lookPoint.y; float x = ai->lookPoint.x; pos.Set(x, y, z); }
-                    selfPos = pos;
+                    selfPos.Set(pos.x, pos.y, pos.z);
                     node->GetPosition(targetPos);
                     selfPos -= targetPos;
                     fresult = sqrtf(selfPos.x * selfPos.x + selfPos.y * selfPos.y + selfPos.z * selfPos.z);

@@ -11,36 +11,15 @@
 // the file is in other units. The functions, classes and globals are named
 // by the mangled symbols; ISceneNode is declared with its virtual functions
 // in the order of __vt__10ISceneNode (GetPosition at +64, GetScriptObject at
-// +96); the vector view (four floats, 8-byte aligned, member-wise
-// assignment, an inline length through sqrtf), the trigger (the id at +0x38),
+// +96); CVector3 is game/CVector3.h (the trigger's position is stored with
+// Set, as a member-wise copy), the trigger (the id at +0x38),
 // script-object, game-object and built-in record views are inferred (members
 // at their offsets, names not original). The result is stored through its
 // address, which keeps it on the stack as in the original.
 #include <math.h>
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    CVector3& operator=(const CVector3& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-    CVector3& operator-=(const CVector3& o) {
-        x -= o.x;
-        y -= o.y;
-        z -= o.z;
-        return *this;
-    }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
+#include "game/CVector3.h"
 
-    float x;
-    float y;
-    float z;
-    float w;
-} __attribute__((aligned(8)));
 
 enum EClsnId {};
 class CCollision;
@@ -147,7 +126,7 @@ void BIFunc_GetPropById(int** stack, void*) {
         self->user->GetSceneNode()->GetPosition(position);
     } else {
         MOH_core_Struct* core = self->trigger->core;
-        position = CVector3(core->position[0], core->position[1], core->position[2]);
+        position.Set(core->position[0], core->position[1], core->position[2]);
     }
     BSObjectView* closest = 0;
     BSGO_Basic* user = g_pBoxList;
