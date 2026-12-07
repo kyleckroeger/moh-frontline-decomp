@@ -284,105 +284,14 @@ public:
 
 void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
-class CPlayerObject {
-public:
-    int GetCurrentWeaponReserveAmoCount() const;
-    int GetCurrentWeaponClipAmoCount() const;
-    CSprite* GetCurrentBulletSprite() const;
-    CPlayerWeaponObject* GetWeaponByCRC(int) const;
-    static int GetWeaponInfoByCRC(int, int*, int*);
-    CPlayerWeaponObject* GetWeapon(int) const;
-    CWeapon* GetCurrentWeapon() const;
-    CPlayerWeaponObject* GetCurrentPlayerWeapon() const;
-    CWeapon* CurrentWeapon() const {
-        if (m_usingMountedWeapon)
-            return m_mountedWeapon;
-        if (m_currentWeapon >= 0)
-            return m_weapons[m_currentWeapon]->m_weapon;
-        return 0;
-    }
-    CPlayerWeaponObject* CurrentPlayerWeapon() const {
-        if (m_usingMountedWeapon)
-            return 0;
-        if (m_currentWeapon >= 0)
-            return m_weapons[m_currentWeapon];
-        return 0;
-    }
-    bool CycleWeapon(int, int);
-    void ApplyForceTo(CVector3, float);
-    void StartGrenadeCook();
-    void FireMyWeapon(float);
-    void SetFallingDamageState(bool);
-    void SetClimbingState(bool);
-    void TriggerScriptEvent(int, void*, bool);
-    void SetScript(BSObject*);
-    void UpdateMovePath(float);
-    void StopPath();
-    void MoveOnPath(CAISplinePath*, CAISplinePath*, float);
-    void ShakeCamera(float&, float&, float);
-    void DoMotionShake(float, float);
-    void StopCameraShake(float);
-    void StartCameraShake(float, float);
+#include "game/CPlayerObject.h"
 
-    unsigned char unknown000[592];
-    BSObject* m_script;
-    unsigned char unknown254[4];
-    CVector3 m_velocity;
-    unsigned char unknown268[16];
-    CVector3 m_force;
-    CVector3 m_position;
-    unsigned char unknown298[4];
-    float m_angle29c;
-    float m_angle2a0;
-    unsigned char unknown2a4[240];
-    unsigned char unknown394 : 7;
-    unsigned char m_climbing : 1;
-    unsigned char unknown395a : 2;
-    unsigned char m_cameraShaking : 1;
-    unsigned char unknown395b : 1;
-    unsigned char m_onPath : 1;
-    unsigned char m_forceApplied : 1;
-    unsigned char unknown395c : 1;
-    unsigned char m_flag395 : 1;
-    unsigned char m_usingMountedWeapon : 1;
-    unsigned char unknown396b : 7;
-    unsigned char unknown397a : 2;
-    unsigned char m_fallingDamage : 1;
-    unsigned char unknown397c : 2;
-    unsigned char m_motionShaking : 1;
-    unsigned char unknown397b : 2;
-    unsigned char unknown398[8];
-    float m_cameraShakeStrength;
-    float m_cameraShakeRate;
-    float m_cameraShakeTime;
-    float m_motionShakeStrength;
-    float m_motionShakeTime;
-    float m_motionShakeElapsed;
-    unsigned char unknown3b8[72];
-    CAISplinePath* m_path;
-    CAISplinePath* m_nextPath;
-    float m_pathTime;
-    float m_pathRate;
-    unsigned char unknown410[48];
-    float m_value440;
-    float m_value444;
-    unsigned char unknown448[12];
-    float m_cookTime;
-    unsigned char unknown458[4];
-    int m_currentWeapon;
-    CPlayerWeaponObject* m_weapons[45];
-    int m_soldierWeapons[45];
-    unsigned char unknown5c8[24];
-    CWeapon* m_mountedWeapon;
-    unsigned char unknown5e4[484];
-    CSoldierObject* m_soldier;
-};
 
 extern "C" double sin(double);
 
 void CPlayerObject::StartGrenadeCook() {
     if (CurrentWeapon()->CanCook())
-        m_cookTime = 240.0f;
+        m_fireDelay = 240.0f;
 }
 
 void CPlayerObject::FireMyWeapon(float power) {
@@ -390,8 +299,8 @@ void CPlayerObject::FireMyWeapon(float power) {
         CPlayerWeaponObject* weapon = CurrentPlayerWeapon();
         float value3190 = weapon->m_value3190;
         float value318c = weapon->m_value318c;
-        m_value444 += value3190;
-        m_value440 += value318c;
+        m_recoilPitch += value3190;
+        m_recoilYaw += value318c;
     }
     int type = CurrentWeapon()->m_type;
     if (type == 33 || type == 34) {
@@ -399,8 +308,8 @@ void CPlayerObject::FireMyWeapon(float power) {
             power = 0.0f;
         power = 220.0f * (float)sin(1.5707964f * (power / 255.0f));
     }
-    CurrentWeapon()->Shoot((EWeaponShootType)0, power, m_cookTime);
-    m_cookTime = -1.0f;
+    CurrentWeapon()->Shoot((EWeaponShootType)0, power, m_fireDelay);
+    m_fireDelay = -1.0f;
 }
 
 void CPlayerObject::SetFallingDamageState(bool state) {
@@ -410,7 +319,7 @@ void CPlayerObject::SetFallingDamageState(bool state) {
 void CPlayerObject::SetClimbingState(bool state) {
     m_climbing = state;
     if (m_climbing)
-        m_flag395 = 0;
+        m_flag395_01 = 0;
 }
 
 void CPlayerObject::TriggerScriptEvent(int event, void* data, bool flag) {
@@ -471,7 +380,7 @@ void CPlayerObject::UpdateMovePath(float dt) {
         matrix.SetUp(up);
         matrix.SetFront(front);
         float unused;
-        matrix.ToEulerXYZ(m_angle2a0, unused, m_angle29c);
+        matrix.ToEulerXYZ(m_pitch, unused, m_yaw);
     }
 }
 

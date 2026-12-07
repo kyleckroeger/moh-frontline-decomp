@@ -105,6 +105,9 @@ public:
     void Scale(const CVector3& o, float k) { x = k * o.x; y = k * o.y; z = k * o.z; } // original
     void Sub(const CVector3& a, const CVector3& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; } // original
     void Add(const CVector3& o) { x += o.x; y += o.y; z += o.z; }              // original
+    // Not in the original's weak copies; impact_dtor's form (its constants keep the pool order only as arguments).
+    void Add(float ax, float ay, float az) { x += ax; y += ay; z += az; }
+    void Sub(float ax, float ay, float az) { x -= ax; y -= ay; z -= az; }
     // Not in the original's weak copies; Soldier_object_cleanup's (UpdateAnimation) form.
     void SetNegative(const CVector3& o) { x = -o.x; y = -o.y; z = -o.z; }
     // Not in the original's weak copies; cdbgeom_triangle_line's form.

@@ -33,61 +33,13 @@
 // assignment. The visitor's destructor is inline and its table weak in the
 // original, so the compiler's copies are weak duplicates, linked to the
 // original copies.
-extern inline float sqrtf(float x)
-{
-    const double _half = .5;
-    const double _three = 3.0;
-    volatile float y;
-    if (x > 0.0f)
-    {
-        double guess = __frsqrte((double)x);
-        guess = _half*guess*(_three - guess*guess*x);
-        guess = _half*guess*(_three - guess*guess*x);
-        guess = _half*guess*(_three - guess*guess*x);
-        y = (float)(x*guess);
-        return y;
-    }
-    return x;
-}
 
-union CVector3Pair {
-    double pair[2];
-    float v[4];
-};
 
-class CVector3 {
-public:
-    CVector3& operator=(const CVector3& other) {
-        *(CVector3Pair*)this = *(const CVector3Pair*)&other;
-        return *this;
-    }
-    void Sub(float ax, float ay, float az) {
-        x -= ax;
-        y -= ay;
-        z -= az;
-    }
-    void Add(float ax, float ay, float az) {
-        x += ax;
-        y += ay;
-        z += az;
-    }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
-    void Normalize() {
-        float length = Length();
-        if (length != 0.0f) {
-            x *= 1.0f / length;
-            y *= 1.0f / length;
-            z *= 1.0f / length;
-        }
-    }
+#include "game/CVector3.h"
 
-    float x;
-    float y;
-    float z;
-    float w;
-} __attribute__((aligned(8)));
 
-enum EClsnId {};
+
+
 class CCollision;
 class CDrawContext;
 class CMatrix;
@@ -122,68 +74,11 @@ inline CVector3 Lerp(const CVector3& a, const CVector3& b, float t) {
     return r;
 }
 
-class ISceneNode {
-public:
-    enum EVolumeType {};
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual int GetLocalBoundingVolume(EVolumeType) const;
-    virtual int GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual int IsVisible(CDrawContext&) const;
-    virtual int IsDrawEnabled() const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId);
-    virtual BSObject* GetScriptObject() const;
-    virtual void TriggerScriptEvent(int, void*, bool);
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual void* AsMovingNode();
-    virtual const void* AsMovingNode() const;
-    virtual void* AsStaticObject();
-    virtual const void* AsStaticObject() const;
-    virtual void* AsHierObject();
-    virtual const void* AsHierObject() const;
-    virtual void* AsWorldObject();
-    virtual const void* AsWorldObject() const;
-    virtual void* AsAnimObject();
-    virtual const void* AsAnimObject() const;
-    virtual void* AsSoldierObject();
-    virtual const void* AsSoldierObject() const;
-    virtual CPlayerObject* AsPlayerObject();
-    virtual const void* AsPlayerObject() const;
-    virtual void* AsPlayerWeaponObject();
-    virtual const void* AsPlayerWeaponObject() const;
-    virtual void* AsAnimatedPlayerObject();
-    virtual const void* AsAnimatedPlayerObject() const;
-    virtual CLight* AsLight();
-    virtual const CLight* AsLight() const;
-    virtual CBullet* AsBullet();
-    virtual const CBullet* AsBullet() const;
-    virtual void* AsCollisionVolume();
-    virtual const void* AsCollisionVolume() const;
-    virtual void* GetAIDoodad();
-    virtual const void* GetAIDoodad() const;
-    virtual void SetAttachedLight(CLight*, CVector3);
-    virtual CLight* GetAttachedLight() const;
-};
+#include "game/ISceneNode.h"
 
-class UserInterface {
-public:
-    void AddHitDirection(unsigned int);
-};
+
+#include "game/CPlayerObject.h"
+
 
 class CCameraView {
 public:
@@ -206,17 +101,7 @@ public:
     virtual void GetForward(CVector3&) const;
 };
 
-class CPlayerObject {
-public:
-    unsigned char unknown0000[1892];
-    unsigned long m_controller;
-    unsigned char unknown0768[104];
-    CCameraView m_camera;
-    unsigned char unknown07d4[668];
-    UserInterface m_ui;
-    unsigned char unknown0a71[2111];
-    int m_team;
-};
+
 
 /* inferred: the shell's team-play flag */
 class CShellMenu {
@@ -420,7 +305,7 @@ bool CImpact::Visit(ISceneNode& node) {
                 if (m_owner->AsPlayerObject()->m_team == node.AsPlayerObject()->m_team)
                     return false;
             }
-            camera = &m_owner->AsPlayerObject()->m_camera;
+            camera = (CCameraView*)(&m_owner->AsPlayerObject()->m_camera);
             camera->GetForward(forward);
             camera->GetPosition(origin);
         } else {
@@ -446,13 +331,13 @@ bool CImpact::Visit(ISceneNode& node) {
             delta.y = target.y - origin.y;
             delta.z = target.z - origin.z;
             CVector3 direction = delta;
-            direction.Normalize();
+            direction.Unitize();
             if (direction.x * forward.x + direction.y * forward.y + direction.z * forward.z < 0.85f)
                 return false;
         } else {
             const CVector3 start = origin;
             CVector3 end = forward;
-            end.Normalize();
+            end.Unitize();
             end.x *= 1.275f;
             end.y *= 1.275f;
             end.z *= 1.275f;

@@ -159,6 +159,10 @@ public:
     CVector3 ForwardRow() const { return m_tm.front; }
     CVector3 RightRow() const { return m_tm.right; }
     CVector3 PositionRow() const { return m_tm.pos; }
+    // Inline helpers with GetCurrentPlayerWeapon's/GetCurrentWeapon's bodies, names inferred from player_weapon
+    // (ruling 11); defined at the end, with CPlayerWeaponObject complete.
+    inline CPlayerWeaponObject* CurrentPlayerWeapon() const;
+    inline CWeapon* CurrentWeapon() const;
 
     CAIPlayerDoodad m_doodad;              // +0x24 the player's AI doodad
     float m_value078;
@@ -322,5 +326,25 @@ public:
     float m_startPitch;                    // +0x12c0
     unsigned char unknown12c4[12];
 };
+
+// CPlayerObject::CurrentWeapon reads CPlayerWeaponObject::m_weapon, so the two helpers need both classes complete:
+// defined by whichever of CPlayerObject.h and CPlayerWeaponObject.h is included second.
+#if defined(GAME_CPLAYEROBJECT_H) && defined(GAME_CPLAYERWEAPONOBJECT_H) && !defined(GAME_CPLAYEROBJECT_CURRENTWEAPON)
+#define GAME_CPLAYEROBJECT_CURRENTWEAPON
+inline CPlayerWeaponObject* CPlayerObject::CurrentPlayerWeapon() const {
+    if (m_usingMountedWeapon)
+        return 0;
+    if (m_currentWeapon >= 0)
+        return m_weapons[m_currentWeapon];
+    return 0;
+}
+inline CWeapon* CPlayerObject::CurrentWeapon() const {
+    if (m_usingMountedWeapon)
+        return m_mountedWeapon;
+    if (m_currentWeapon >= 0)
+        return m_weapons[m_currentWeapon]->m_weapon;
+    return 0;
+}
+#endif
 
 #endif

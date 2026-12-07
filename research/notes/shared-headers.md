@@ -1619,3 +1619,23 @@ qualified `p->ISceneNode::F()` would be a direct call). **5 moved** onto CPlayer
   `__dt__17CHierObjectBufferFv`; its setup is fast_vec::reserve(m_inline, 32), its ISceneNodeView is ISceneNode (the
   ConstrainVelocity call emits ISceneNode's weak copy, listed). The three keep their own CVolBox views.
   player_weapon_object_init relabelled. All 141 users of CPlayerObject.h/CVolSphere.h/IVolume.h/CVolCapsule.h verify.
+
+### CPlayerObject::CurrentWeapon/CurrentPlayerWeapon (2026-12-06, hA6)
+
+hA5's parked two-header inline: CPlayerObject.h declares `CurrentPlayerWeapon()` and `CurrentWeapon()` (names
+inferred from player_weapon, ruling 11; their bodies are GetCurrentPlayerWeapon's/GetCurrentWeapon's), and both
+bodies sit in a block guarded by GAME_CPLAYEROBJECT_CURRENTWEAPON at the end of CPlayerObject.h and of
+CPlayerWeaponObject.h, so whichever of the two is included second defines them (CurrentWeapon reads
+CPlayerWeaponObject::m_weapon). In-class bodies would renumber the stripped `@` labels of six units that include only
+CPlayerObject.h (an inline body takes label numbers even when unused); outside the class, only units that include both
+see them. **1 moved**: player_weapon. All 76 users of the two headers verify. player_draw stops on its own ISceneNode
+view first.
+
+### impact_dtor onto CVector3.h, ISceneNode.h and CPlayerObject.h (2026-12-06, hA6)
+
+Its CVector3 view's `Add(float, float, float)`/`Sub(float, float, float)` go into CVector3.h as view-only inlines
+(ruling 11; "not in the original's weak copies; impact_dtor's form"): written out at the call sites
+(`origin.z += 0.75f`) the compiler folds the `+= 0.0f` components and the .sdata2 pool loses the original's order
+(0.0f first), while as inline arguments they stay. All 293 CVector3.h users verify. Then ISceneNode.h and CPlayerObject.h
+via move_header (relabelled; the camera through a Q5 cast to its CCameraView): **1 moved** through the whole chain.
+Moh2 stays: its CVector3 view is 16-aligned without w (data layout), as cdbobject_leaf's.

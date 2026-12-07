@@ -97,4 +97,24 @@ public:
     unsigned char unknown31dc[4];
 };
 
+// CPlayerObject::CurrentWeapon reads CPlayerWeaponObject::m_weapon, so the two helpers need both classes complete:
+// defined by whichever of CPlayerObject.h and CPlayerWeaponObject.h is included second.
+#if defined(GAME_CPLAYEROBJECT_H) && defined(GAME_CPLAYERWEAPONOBJECT_H) && !defined(GAME_CPLAYEROBJECT_CURRENTWEAPON)
+#define GAME_CPLAYEROBJECT_CURRENTWEAPON
+inline CPlayerWeaponObject* CPlayerObject::CurrentPlayerWeapon() const {
+    if (m_usingMountedWeapon)
+        return 0;
+    if (m_currentWeapon >= 0)
+        return m_weapons[m_currentWeapon];
+    return 0;
+}
+inline CWeapon* CPlayerObject::CurrentWeapon() const {
+    if (m_usingMountedWeapon)
+        return m_mountedWeapon;
+    if (m_currentWeapon >= 0)
+        return m_weapons[m_currentWeapon]->m_weapon;
+    return 0;
+}
+#endif
+
 #endif
