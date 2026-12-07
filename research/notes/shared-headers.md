@@ -4201,3 +4201,20 @@ long& index)` called on `m_skinned.m_skeleton` (GetSkeleton() there swaps two re
 CVector3; m_flag2452 is m_singleAnimEndsEvent; m_firePoint is m_attachNode. Header: m_unknown30f4 becomes `unsigned
 int` (BeginUpdate's cmplwi) and m_attachNode `unsigned long` (the search's index type); header_change over the 16 other
 includers VERIFIED, the unit VERIFIED (labels renumbered by fixweak).
+
+### Moh2 onto CViewport.h (hA18, 2026-12-07)
+Moh2's g_mpViewports[6] initialiser copies each temporary with CViewport's implicit copy assignment, and the original
+copies no word at +0x1c: the header's `unknown1c[4]` becomes implicit padding (a comment), so the copy matches.
+header_change: scene_draw, viewport VERIFIED; Moh2 VERIFIED (its view's `field18` is the header's m_mode).
+
+### font_driver onto CTexture.h (hA18, 2026-12-07)
+font_driver's "CTexture" view was 0x48 bytes with the font at +0x40 and the FONT record at +0x44 and a memset
+constructor: the shared CTexture is 0x40 (no members there), so the font texture is a class derived from it. Declared in
+the unit as `CFontTexture : public CTexture` (project name, not attested; its constructor zeroes all 0x48 bytes; the
+base's empty inline constructor emits nothing). VERIFIED.
+
+### UserInterface_drawcompass onto CViewport.h (hA18, 2026-12-07)
+Its ViewportView is g_viewport's CViewport (scaleX/scaleY = m_left/m_top, width/height = m_width/m_height). VERIFIED.
+Its _spritepolyvert view (CColor colour, bytes at +0x10) stays: on _spritepolyvert.h (unsigned long colour, float z) the
+function grows 72 B whether the colour bytes are written through CColor* or unsigned char* casts (the loop is
+scheduled differently), so the header's types are not the original's view for this file.

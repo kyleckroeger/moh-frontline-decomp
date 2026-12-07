@@ -88,26 +88,8 @@ public:
 
 #include "game/CMatrix.h"
 
-class CViewport {
-public:
-    CViewport(float l = 0.0f, float t = 0.0f, float r = 1.0f, float b = 1.0f, int id = 0)
-        : m_left(l), m_top(t), m_right(r), m_bottom(b), m_width(r - l), m_height(b - t), field18(id) {
-        m_TMClipToViewValid = false;
-    }
-    const CMatrix& GetTMClipToView() const;
-    void SetViewport(CScreen&) const;
-    void SetRect(float, float, float, float);
+#include "game/CViewport.h"
 
-    float m_left;
-    float m_top;
-    float m_right;
-    float m_bottom;
-    float m_width;
-    float m_height;
-    int field18;
-    CMatrix m_TMClipToView;
-    bool m_TMClipToViewValid;
-};
 
 class CCollision;
 class CDrawContext;

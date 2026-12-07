@@ -4,7 +4,7 @@
 // (with the font's colour and scale) to the CFont render bin; StartDraw and
 // Draw follow in font_draw.cpp. The class and structure names come
 // from the mangled symbols; the members, the FONT, FONTCHAR, packet and
-// font-data views and CTexture's zeroing constructor are inferred from
+// font-data views and the font texture's zeroing constructor are inferred from
 // offsets. CFont is a non-virtual view here. EndDraw's colour goes through a
 // word on the stack: the inferred inline GetColor copies the
 // colour word into a local and returns it viewed as a CColor (the shared
@@ -14,14 +14,16 @@ extern "C" void* memset(void*, int, unsigned long);
 struct Shape;
 #include "game/CColor.h"
 
-class CTexture {
-public:
-    CTexture() { memset(this, 0, sizeof(CTexture)); }
-    void Set(Shape*, bool);
+#include "game/CTexture.h"
 
-    unsigned char unknown00[64];
-    void* m_font;
-    struct FONT* m_owner;
+/* inferred: the font's texture, a CTexture followed by its font and font record (0x48 bytes, zeroed by its inline
+   constructor); the class name is this project's, not attested */
+class CFontTexture : public CTexture {
+public:
+    CFontTexture() { memset(this, 0, sizeof(CFontTexture)); }
+
+    void* m_font;                           // +0x40
+    struct FONT* m_owner;                   // +0x44
 };
 
 class CRenderBin;
@@ -66,7 +68,7 @@ void CFontDriver::DestroyFont(FONT*) {
 void CFontDriver::CreateFont(FONT* font) {
     if (g_pCurrentFont) {
         Shape* shape = (Shape*)((char*)font + font->shapeOffset);
-        CTexture* texture = new CTexture;
+        CFontTexture* texture = new CFontTexture;
         texture->Set(shape, false);
         texture->m_owner = font;
         g_pCurrentFont->m_texture = texture;

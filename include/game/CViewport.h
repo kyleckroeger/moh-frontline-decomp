@@ -27,7 +27,7 @@ public:
     float m_width;                          // +0x10
     float m_height;
     int m_mode;                             // +0x18: the constructor's id (the scene draws by it)
-    unsigned char unknown1c[4];
+                                            // +0x1c: padding (no member: Moh2's array initialiser copies don't copy it)
     mutable CMatrix m_TMClipToView;         // +0x20
     mutable bool m_TMClipToViewValid;
 };

@@ -33,14 +33,7 @@ struct _spritepolyvert {
 
 
 
-struct ViewportView {
-    float scaleX;
-    float scaleY;
-    float offsetX;
-    unsigned char unknown0c[4];
-    float width;
-    float height;
-};
+#include "game/CViewport.h"
 
 class CInventoryItem {
 public:
@@ -67,7 +60,7 @@ extern bool g_bInMultiplayerMode;
 extern int g_NumPlayers;
 extern CScene g_scene;
 extern CScreenFieldMode g_screen;
-extern ViewportView g_viewport;
+extern CViewport g_viewport;
 extern _spritepolyvert TempVerts[24];
 extern _spritepolyvert CompassVerts[24];
 
@@ -81,8 +74,8 @@ void UserInterface::DrawCompass() {
     CScreen* screen = CScreen::GetCurrent();
     int width = screen->GetWidth();
     int height = screen->GetHeight();
-    float viewWidth = g_viewport.width;
-    float viewHeight = g_viewport.height;
+    float viewWidth = g_viewport.m_width;
+    float viewHeight = g_viewport.m_height;
     float scale = 1.0f;
     if (g_bInMultiplayerMode && g_NumPlayers > 2)
         scale = 0.75f;
@@ -103,9 +96,9 @@ void UserInterface::DrawCompass() {
         memcpy(TempVerts, CompassVerts, sizeof(TempVerts));
         for (int i = 0; i < 24; i++) {
             float x = TempVerts[i].x - 92.0f;
-            TempVerts[i].x = 92.0f * viewWidth + (0.95f * (scale * x) + width * g_viewport.scaleX);
+            TempVerts[i].x = 92.0f * viewWidth + (0.95f * (scale * x) + width * g_viewport.m_left);
             float y = TempVerts[i].y - 384.0f;
-            TempVerts[i].y = 384.0f * viewHeight + (0.95f * (scale * y) + height * g_viewport.scaleY) - 16.0f;
+            TempVerts[i].y = 384.0f * viewHeight + (0.95f * (scale * y) + height * g_viewport.m_top) - 16.0f;
             TempVerts[i].color.a = 64;
         }
         circleSprite->DrawPoly(TempVerts, 24, (CSprite::EPolyPrimType)3);
@@ -138,8 +131,8 @@ void UserInterface::DrawCompass() {
     } else if (!player->m_dead) {
         memcpy(TempVerts, CompassVerts, sizeof(TempVerts));
         for (int i = 0; i < 24; i++) {
-            TempVerts[i].x = 92.0f * viewWidth + (scale * (TempVerts[i].x - 92.0f) + width * g_viewport.scaleX);
-            TempVerts[i].y = 384.0f * viewHeight + (scale * (TempVerts[i].y - 384.0f) + height * g_viewport.scaleY) - 16.0f;
+            TempVerts[i].x = 92.0f * viewWidth + (scale * (TempVerts[i].x - 92.0f) + width * g_viewport.m_left);
+            TempVerts[i].y = 384.0f * viewHeight + (scale * (TempVerts[i].y - 384.0f) + height * g_viewport.m_top) - 16.0f;
             TempVerts[i].color.a = 128.0f * m_healthFade * m_alpha;
         }
         healthSprite->DrawPoly(TempVerts, 24, (CSprite::EPolyPrimType)3);
@@ -166,8 +159,8 @@ void UserInterface::DrawCompass() {
             TempVerts[i].x *= g_screen.m_widthScale;
             TempVerts[i].y *= g_screen.m_heightScale;
         } else {
-            TempVerts[i].x = 92.0f * viewWidth + (scale * (TempVerts[i].x - 92.0f) + width * g_viewport.scaleX);
-            TempVerts[i].y = 384.0f * viewHeight + (scale * (TempVerts[i].y - 384.0f) + height * g_viewport.scaleY) - 16.0f;
+            TempVerts[i].x = 92.0f * viewWidth + (scale * (TempVerts[i].x - 92.0f) + width * g_viewport.m_left);
+            TempVerts[i].y = 384.0f * viewHeight + (scale * (TempVerts[i].y - 384.0f) + height * g_viewport.m_top) - 16.0f;
         }
         TempVerts[i].color.r = r;
         TempVerts[i].color.g = g;
