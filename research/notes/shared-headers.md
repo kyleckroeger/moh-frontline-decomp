@@ -3078,3 +3078,12 @@ Left, with the reason:
   bsbifunc_level's LevelScriptObjectView/LevelTriggerView (the script object and trigger entry under other names) are
   BSObject/TriggerObject_struct. Left: propdat/player_mmg's MGTriggerObjectView is its own record (the 32-entry
   g_pMGTriggerObject table), not a trigger view.
+
+### CAISplinePath.h, CAISplinePathManager.h (hB10, 2026-12-07)
+New include/game/CAISplinePath.h (12 bytes: m_segments, m_lastIndex, m_id; names from GenerateTestSplinePath, which
+sets them) and include/game/CAISplinePathManager.h (24 bytes: m_count, m_paths and the four generation buffers,
+AISplinePath_generate's names). Their inferred inlines (CAISplinePath::Expand/ExpandDerivative,
+CAISplinePathManager::GetPath) are declared `inline` in the headers and defined by the files that use them (z3);
+bsbifunc_mpprompt's GetPoint is Expand. All 11 units with own views moved (AISplinePath, _ctor, _dtor, _finalpoint,
+_generate, _prepare, AIFilter_astar, AIFilter_global, bsbifunc_death, bsbifunc_mpprompt, player_weapon). AISplinePath
+casts DWI_alloc's void* to the buffers' types.

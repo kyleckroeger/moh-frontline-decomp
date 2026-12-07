@@ -25,15 +25,7 @@ struct _aifilter_simple_v3 {
 
 #include "game/BPDRecords.h"
 
-class CAISplinePathManager {
-public:
-    CAISplinePathManager(unsigned long);
-    void AllocateGenerateBuffers();
-    void FreeGenerateBuffers();
-    void GenerateSplinePath(unsigned long, unsigned long, unsigned long, const _aifilter_simple_v3*);
-
-    unsigned char unknown00[24];
-};
+#include "game/CAISplinePathManager.h"
 
 /* Inferred: a sound's source and priority. */
 struct CAIFilterSoundInfo {

@@ -51,27 +51,19 @@ public:
     static void ResetGlobalList();
 };
 
-// Views of the spline path manager and its paths (no headers yet; bsbifunc_mpprompt has the same lookup inline).
-class CAISplinePath {
-public:
-    unsigned char unknown00[8];
-    unsigned long m_id;
-};
+// The manager's id lookup, an inferred inline (bsbifunc_death and bsbifunc_mpprompt define it the same way).
+#include "game/CAISplinePath.h"
+#include "game/CAISplinePathManager.h"
 
-class CAISplinePathManager {
-public:
-    CAISplinePath* GetPath(unsigned long id) {
-        unsigned long i;
-        for (i = 0; i < m_count; i++) {
-            if (id == m_paths[i].m_id)
-                break;
-        }
-        return &m_paths[i];
+inline CAISplinePath* CAISplinePathManager::GetPath(unsigned long id) {
+    unsigned long i;
+    for (i = 0; i < m_count; i++) {
+        if (id == m_paths[i].m_id)
+            break;
     }
+    return &m_paths[i];
+}
 
-    unsigned long m_count;
-    CAISplinePath* m_paths;
-};
 
 struct RecentSoundsView {
     unsigned char unknown00[8];

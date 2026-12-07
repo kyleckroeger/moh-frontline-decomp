@@ -163,32 +163,25 @@ public:
     unsigned char unknown00[72];
 };
 
-class CAISplinePath {
-public:
-    void GetPoint(float position, CVector3& point) {
-        float t = position * m_count;
-        int segment = (int)t;
-        t -= segment;
-        m_segments[segment].Expand(t, point);
-    }
-    CAISplinePathSegment* m_segments;
-    unsigned long m_count;
-    unsigned long m_id;
-};
+#include "game/CAISplinePath.h"
+#include "game/CAISplinePathManager.h"
 
-class CAISplinePathManager {
-public:
-    CAISplinePath* GetPath(unsigned long id) {
-        unsigned long i;
-        for (i = 0; i < m_count; i++) {
-            if (id == m_paths[i].m_id)
-                break;
-        }
-        return &m_paths[i];
+inline void CAISplinePath::Expand(float position, CVector3& point) {
+    float t = position * m_lastIndex;
+    int segment = (int)t;
+    t -= segment;
+    m_segments[segment].Expand(t, point);
+}
+
+inline CAISplinePath* CAISplinePathManager::GetPath(unsigned long id) {
+    unsigned long i;
+    for (i = 0; i < m_count; i++) {
+        if (id == m_paths[i].m_id)
+            break;
     }
-    unsigned long m_count;
-    CAISplinePath* m_paths;
-};
+    return &m_paths[i];
+}
+
 
 #include "game/CAIFilterGlobal.h"
 
@@ -233,7 +226,7 @@ void BIFunc_FireProjectileAtPath(int** stack, void* object) {
     }
     CAISplinePath* path = g_aigAIFilterGlobalObject.m_splines->GetPath(pathId);
     CVector3 end;
-    path->GetPoint(position, end);
+    path->Expand(position, end);
     end -= start;
     AdjustAim(end, accuracy);
     g_pBulletFactory->CreateBullet(type, projectile, start, end, speed, (EClsnId)4, 1.0f, (ISceneNode*)object);

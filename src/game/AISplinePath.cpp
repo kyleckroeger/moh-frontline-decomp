@@ -12,27 +12,9 @@ void* DWI_alloc(const char*, int, int);
 struct _aifilter_simple_v3;
 class CAISplinePathManager;
 
-class CAISplinePath {
-public:
-    void GenerateTestSplinePath(const CAISplinePathManager&, unsigned long, const _aifilter_simple_v3*, bool);
+#include "game/CAISplinePath.h"
+#include "game/CAISplinePathManager.h"
 
-    unsigned char unknown00[8];
-    unsigned long m_id;
-};
-
-class CAISplinePathManager {
-public:
-    void GenerateSplinePath(unsigned long, unsigned long, unsigned long, const _aifilter_simple_v3*);
-    void FreeGenerateBuffers();
-    void AllocateGenerateBuffers();
-
-    unsigned long m_count;
-    CAISplinePath* m_paths;
-    void* m_points;
-    void* m_diagonals;
-    void* m_deltas;
-    void* m_derivatives;
-};
 
 void CAISplinePathManager::GenerateSplinePath(unsigned long index, unsigned long id, unsigned long count,
                                               const _aifilter_simple_v3* points) {
@@ -55,8 +37,8 @@ void CAISplinePathManager::FreeGenerateBuffers() {
 }
 
 void CAISplinePathManager::AllocateGenerateBuffers() {
-    m_points = DWI_alloc("AI Spline Path Points", 16384, 256);
-    m_diagonals = DWI_alloc("AI Spline Path Diagonals", 4096, 256);
-    m_deltas = DWI_alloc("AI Spline Path Deltas", 16384, 256);
-    m_derivatives = DWI_alloc("AI Spline Path Derivatives", 16384, 256);
+    m_points = (CVector3*)DWI_alloc("AI Spline Path Points", 16384, 256);
+    m_diagonals = (float*)DWI_alloc("AI Spline Path Diagonals", 4096, 256);
+    m_deltas = (CVector3*)DWI_alloc("AI Spline Path Deltas", 16384, 256);
+    m_derivatives = (CVector3*)DWI_alloc("AI Spline Path Derivatives", 16384, 256);
 }

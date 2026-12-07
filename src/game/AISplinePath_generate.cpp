@@ -38,22 +38,9 @@ class CAISplinePath;
 
 // Work buffers shared by every path built at level load (names from AISplinePath.cpp,
 // whose AllocateGenerateBuffers names them).
-class CAISplinePathManager {
-public:
-    unsigned long m_count;
-    CAISplinePath* m_paths;
-    CVector3* m_points;
-    float* m_diagonals;
-    CVector3* m_deltas;
-    CVector3* m_derivatives;
-};
+#include "game/CAISplinePath.h"
+#include "game/CAISplinePathManager.h"
 
-class CAISplinePath {
-public:
-    void GenerateTestSplinePath(const CAISplinePathManager&, unsigned long, const _aifilter_simple_v3*, bool);
-    CAISplinePathSegment* m_segments;
-    unsigned long m_lastIndex;
-};
 
 void CAISplinePath::GenerateTestSplinePath(const CAISplinePathManager& manager, unsigned long count,
                                            const _aifilter_simple_v3* source, bool reversed) {

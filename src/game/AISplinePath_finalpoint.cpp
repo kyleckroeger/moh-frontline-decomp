@@ -61,16 +61,8 @@ inline void CAISplinePathSegment::Expand(float t, CVector3& out) {
     out += m_coefficients[3];
 }
 
-/* inferred: the path's segments and the final segment's index */
-class CAISplinePath {
-public:
-    CAISplinePath();
-    ~CAISplinePath();
-
-    CAISplinePathSegment* m_segments;
-    int m_last;
-    unsigned char unknown08[4];
-};
+#include "game/CAISplinePath.h"
+#include "game/CAISplinePathManager.h"
 
 class CAISplinePathTraversal {
 public:
@@ -97,29 +89,18 @@ public:
     CVector3 m_point;
 };
 
-class CAISplinePathManager {
-public:
-    CAISplinePathManager(unsigned long);
-
-    unsigned long m_count;
-    CAISplinePath* m_paths;
-    int m_unknown08;
-    int m_unknown0c;
-    int m_unknown10;
-    int m_unknown14;
-};
 
 CAISplinePathManager::CAISplinePathManager(unsigned long count) {
     m_count = count * 2;
     m_paths = new CAISplinePath[m_count];
-    m_unknown08 = 0;
-    m_unknown0c = 0;
-    m_unknown10 = 0;
-    m_unknown14 = 0;
+    m_points = 0;
+    m_diagonals = 0;
+    m_deltas = 0;
+    m_derivatives = 0;
 }
 
 void CAISplinePathTraversal::GetFinalPointForward(CAIFilterRealPosition* point) {
-    m_path->m_segments[m_path->m_last].Expand(0.0f, *(CVector3*)point);
+    m_path->m_segments[m_path->m_lastIndex].Expand(0.0f, *(CVector3*)point);
 }
 
 void CAISplinePathTraversal::GetNextPointForward(const CAIFilterRealPosition& position, CAIFilterRealPosition* out,
@@ -142,7 +123,7 @@ void CAISplinePathTraversal::GetNextPointForward(const CAIFilterRealPosition& po
             if (t >= 0.0f)
                 m_t = t;
             if (m_t >= 1.0f) {
-                if (m_index == m_path->m_last - 1) {
+                if (m_index == m_path->m_lastIndex - 1) {
                     m_distance = 0.0f;
                     if (m_state == 2 || m_state == 4)
                         m_state = 6;

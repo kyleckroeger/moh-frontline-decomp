@@ -68,10 +68,7 @@ public:
 
 
 /* inferred: the path's segments */
-class CAISplinePath {
-public:
-    CAISplinePathSegment* m_segments;
-};
+#include "game/CAISplinePath.h"
 
 class CAISplinePathTraversal {
 public:

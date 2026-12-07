@@ -2,10 +2,7 @@
 // object freed when asked). The class is named by the mangled symbol; it is
 // declared only as far as its destructor. The rest of the file is in other
 // units.
-class CAISplinePath {
-public:
-    ~CAISplinePath();
-};
+#include "game/CAISplinePath.h"
 
 CAISplinePath::~CAISplinePath() {
 }

@@ -73,24 +73,21 @@ public:
     unsigned char unknown00[72];
 };
 
-class CAISplinePath {
-public:
-    void Expand(float t, CVector3& out) {
-        float position = t * m_count;
-        int index = position;
-        position -= index;
-        m_segments[index].Expand(position, out);
-    }
-    void ExpandDerivative(float t, CVector3& out) {
-        float position = t * m_count;
-        int index = position;
-        position -= index;
-        m_segments[index].ExpandDerivative(position, out);
-    }
+#include "game/CAISplinePath.h"
 
-    CAISplinePathSegment* m_segments;
-    unsigned int m_count;
-};
+inline void CAISplinePath::Expand(float t, CVector3& out) {
+    float position = t * m_lastIndex;
+    int index = position;
+    position -= index;
+    m_segments[index].Expand(position, out);
+}
+
+inline void CAISplinePath::ExpandDerivative(float t, CVector3& out) {
+    float position = t * m_lastIndex;
+    int index = position;
+    position -= index;
+    m_segments[index].ExpandDerivative(position, out);
+}
 
 
 void DebugMsg(const char*, ...);

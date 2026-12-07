@@ -53,27 +53,18 @@ struct DisguiseView {
 #include "game/CPlayerObject.h"
 
 
-class CAISplinePath {
-public:
-    unsigned char unknown00[8];
-    unsigned int m_id;
-};
+#include "game/CAISplinePath.h"
+#include "game/CAISplinePathManager.h"
 
-// A view of the spline path manager (no header yet); the lookup is inline, as in bsbifunc_mpprompt.
-class CAISplinePathManager {
-public:
-    CAISplinePath* GetPath(int id) {
-        unsigned int i;
-        for (i = 0; i < m_count; i++) {
-            if (id == m_paths[i].m_id)
-                break;
-        }
-        return &m_paths[i];
+inline CAISplinePath* CAISplinePathManager::GetPath(unsigned long id) {
+    unsigned int i;
+    for (i = 0; i < m_count; i++) {
+        if (id == m_paths[i].m_id)
+            break;
     }
+    return &m_paths[i];
+}
 
-    unsigned int m_count;
-    CAISplinePath* m_paths;
-};
 
 #include "game/CAIFilterGlobal.h"
 
