@@ -23,7 +23,7 @@
 #include "game/CDrawContext.h"
 
 
-#include "game/CSoldierObject.h"
+#include "game/CAnimatedPlayer.h"
 
 
 class CPlayerWeaponObject;

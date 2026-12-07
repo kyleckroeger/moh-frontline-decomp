@@ -1916,3 +1916,12 @@ Agent notes: scratch/port1/hA7/notes.md (helpers, incident, full left-over list)
   objcreate_collvol/_german/_nonvis/_volumes and bsbifunc_random, which include CPlayerObject.h and still define their
   own BSGO_Basic/BSGO_Player views (BSGO_Basic's weak-table leftovers). mainloop_game reaches it through
   `(BSGO_Player*)player->m_scriptObject` (ruling 5), as createplayer/collvol/german already do.
+- Decision (z1): CPlayerObject +0x7c8 is `CAnimatedPlayer* m_soldier` (forward-declared; hB5's CAnimatedPlayer.h).
+  player_commit and bsbifunc_mpplayer call Get/SetFlocoParams without casts; player_fov, player_transform,
+  player_updateai include CAnimatedPlayer.h in place of CSoldierObject.h (they call CSoldierObject members on it);
+  player_weapon, which keeps its own CSoldierObject view (SelectWeapon inline, hB line), casts
+  `(CSoldierObject*)m_soldier` at its one use until it moves.
+- Decision (z2): bsbifunc_mpplayer's BIFunc_MPGetPlayerBody keeps `value.i = (int)player->m_soldier`: the value goes
+  into a 32-bit script stack slot (BSValueView), so a pointer-typed variable cannot hold it on the stack.
+  PC TRUNCATION HAZARD for the port: the script stack stores a CAnimatedPlayer* in 32 bits (needs a handle table or
+  Ptr32-style mapping, like the BIF function side table).

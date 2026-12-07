@@ -168,8 +168,8 @@ void CPlayerObject::CommitUpdate() {
         }
         float offset;
         long current;
-        ((CAnimatedPlayer*)m_soldier)->GetFlocoParams(offset, current);
-        ((CAnimatedPlayer*)m_soldier)->SetFlocoParams(speed + offset, type);
+        m_soldier->GetFlocoParams(offset, current);
+        m_soldier->SetFlocoParams(speed + offset, type);
     }
     if (!m_noExplosionPush) {
         IVolume* world = g_scene.m_world->GetWorldBoundingVolume((ISceneNode::EVolumeType)0);

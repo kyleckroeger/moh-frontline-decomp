@@ -66,7 +66,7 @@ void BIFunc_MPGetPlayerVelocity(int** stack, void*) {
     float velocity;
     CPlayerObject* player = g_pBSObject->user->GetSceneNode()->AsPlayerObject();
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
-    ((CAnimatedPlayer*)player->m_soldier)->GetFlocoParams(velocity, frame);
+    player->m_soldier->GetFlocoParams(velocity, frame);
     **stack = *(int*)&velocity;
 }
 

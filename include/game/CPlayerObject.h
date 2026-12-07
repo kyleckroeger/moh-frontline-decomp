@@ -36,6 +36,7 @@ class CHierObject;
 class CPlayerWeaponObject;
 class CScreen;
 class CSoldierObject;
+class CAnimatedPlayer;
 class CSprite;
 class CWeapon;
 struct MPPlayerData;
@@ -320,7 +321,7 @@ public:
     float m_value7c0;                      // +0x7c0
     unsigned char m_value7c4;
     unsigned char unknown7c5[3];
-    CSoldierObject* m_soldier;             // +0x7c8
+    CAnimatedPlayer* m_soldier;            // +0x7c8 the multiplayer body (decision (z1): player_commit, bsbifunc_mpplayer call CAnimatedPlayer::Get/SetFlocoParams on it)
     unsigned char unknown7cc[4];
     CCamera m_camera;                      // +0x7d0
     UserInterface m_ui;                    // +0xa70

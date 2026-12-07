@@ -664,7 +664,7 @@ bool CPlayerObject::CycleWeapon(int direction, int only) {
             else
                 data->weaponType = -1;
             if (g_bInMultiplayerMode)
-                m_soldier->SelectWeapon(m_soldierWeapons[m_currentWeapon]);
+                ((CSoldierObject*)m_soldier)->SelectWeapon(m_soldierWeapons[m_currentWeapon]); // own CSoldierObject view (SelectWeapon)
             int sound = m_weapons[m_currentWeapon]->m_weapon->GetWeaponSoundType();
             WeaponSoundEvent event;
             event.event = 10;

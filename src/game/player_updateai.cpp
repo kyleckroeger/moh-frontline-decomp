@@ -46,7 +46,7 @@ struct SweepEndpoint {
 };
 
 #include "game/CPlayerObject.h"
-#include "game/CSoldierObject.h"
+#include "game/CAnimatedPlayer.h"
 
 
 extern bool g_bInMultiplayerMode;

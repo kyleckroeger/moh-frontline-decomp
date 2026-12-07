@@ -23,7 +23,7 @@ double atan2(double, double);
 #include "game/CMatrix.h"
 
 
-#include "game/CSoldierObject.h"
+#include "game/CAnimatedPlayer.h"
 
 
 extern bool g_bInMultiplayerMode;
