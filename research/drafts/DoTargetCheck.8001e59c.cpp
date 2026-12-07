@@ -1,3 +1,10 @@
+// mC 2026-12-06 (decision (ad)): 96 -> 2 without the declined identity Copy(): the other node's position is
+// converted to the AI filter's position type as a reference bound to a temporary,
+// `const CAIFilterRealPosition& targetPosition = CAIFilterRealPosition(otherPosition);`, using the landed
+// mem-init constructor of AIFilter_queries / AIObject_reachable / static_obj_pathbegin (one body), and the
+// distance reads targetPosition. Left (2 lines): the original reads otherPosition (40/44) for dx/dy while still
+// keeping the temporary's stores; only a write through a cast of `this` (pending ctorcast form, not one body) does
+// both. bool result and `result = GetScript(..)` as the pending drafts.
 // A fragment of bsbifunc.cpp (0x8001e7b8): the scheduled target-search check:
 // by mode (2 field of view, 3 line of sight) the script object's AI checks its
 // match list; on a hit it stores the target's script object and a random 1 to 9
@@ -88,21 +95,33 @@ inline BSObject* GetScript(CAIObject* ai) {
     return 0;
 }
 
-int DoTargetCheck(BSObject* object, int mode, int distance, int target, int*, int* extra) {
-    int result = 1;
-    ISceneNode* node = object->user->GetSceneNode();
+class CAIFilterRealPosition {
+public:
+    CAIFilterRealPosition() {}
+    CAIFilterRealPosition(CVector3 v) : x(v.x), y(v.y), z(v.z) {}
+
+    float x;
+    float y;
+    float z;
+};
+
+bool DoTargetCheck(BSObject* object, int mode, int distance, int target, int*, int* extra) {
+    ISceneNode* node;
+    bool result;
+    result = 1;
+    node = object->user->GetSceneNode();
     CAIFilterView* filter = node->GetAIDoodad()->filter;
     switch (mode) {
     case 1: {
         ISceneNode* other = ((BSObject*)target)->user->GetSceneNode();
         if (other) {
+            CVector3 position;
             CVector3 otherPosition;
             other->GetPosition(otherPosition);
-            CVector3 copy(otherPosition);
-            CVector3 position;
+            const CAIFilterRealPosition& targetPosition = CAIFilterRealPosition(otherPosition);
             node->GetPosition(position);
-            float dx = position.x - otherPosition.x;
-            float dy = position.y - otherPosition.y;
+            float dx = position.x - targetPosition.x;
+            float dy = position.y - targetPosition.y;
             result = dx * dx + dy * dy > distance * distance;
         }
         break;
@@ -116,7 +135,7 @@ int DoTargetCheck(BSObject* object, int mode, int distance, int target, int*, in
             result = 0;
         break;
     case 4:
-        result = GetScript(filter->object->CheckVisionSeekingMode()) != 0;
+        result = GetScript(filter->object->CheckVisionSeekingMode());
         break;
     case 5:
         if (!GetScript(filter->object->CheckLineOfSightModeObject()))

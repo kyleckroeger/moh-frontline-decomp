@@ -1,4 +1,4 @@
-// mB 2026-12-06: 102 -> 86. Projection terms as fabs(Dot3(MulS(h, axis), n)) with a local CVector3 n (small value-returning helpers; the declined identity Val() gave 96 the same way); BoxPoint computes the three b0 products first, x = centre + p per component, then the b1/b2 products and x = x + q + r. Left: first-block c8 pick, projection colours, the cmpwi on the result copy, contact-tail colours. Notes: scratch/loop10/mB/notes.md.
+// mC 2026-12-06 (decision (ae)): projection terms as the header's own methods, `CVector3 sK; sK.Scale(m_axes[K], hK); aK = fabs(sK.Dot(n));` in place of the file-local MulS/Dot3 helpers: same 86. mB 2026-12-06: 102 -> 86. Projection terms as fabs(Dot3(MulS(h, axis), n)) with a local CVector3 n (small value-returning helpers; the declined identity Val() gave 96 the same way); BoxPoint computes the three b0 products first, x = centre + p per component, then the b1/b2 products and x = x + q + r. Left: first-block c8 pick, projection colours, the cmpwi on the result copy, contact-tail colours. Notes: scratch/loop10/mB/notes.md.
 // real2 (2026-11-12): 102 real lines, unchanged: diff.Sub and o.Scale (the original's CVector3 members) replace per-component code; n as a CVector3 with Sub/Scale costs 25-458 lines.
 #include <math.h>
 #undef fabs
@@ -118,7 +118,6 @@ public:
     float GetRadius() const;
 };
 
-inline CVector3 MulS(float k, const CVector3& v) { return CVector3(k * v.d.c.x, k * v.d.c.y, k * v.d.c.z); }
 
 class CVolBox : public IVolume {
 public:
@@ -233,7 +232,6 @@ inline int Compare(float separation) {
 }
 
 
-inline float Dot3(const CVector3& a, const CVector3& b) { return a.d.c.x * b.d.c.x + a.d.c.y * b.d.c.y + a.d.c.z * b.d.c.z; }
 inline CVector3 MakeV(float x, float y, float z) { return CVector3(x, y, z); }
 
 int CVolBox::TestCollision(const CVolCapsule& capsule, CCollision& collision, bool flag) const {
@@ -285,10 +283,16 @@ int CVolBox::TestCollision(const CVolCapsule& capsule, CCollision& collision, bo
             CVector3 n(nx, ny, nz);
         h0 = m_half[0];
             h2 = m_half[2];
-            a2 = (float)fabs(Dot3(MulS(h2, m_axes[2]), n));
+            CVector3 s2;
+            s2.Scale(m_axes[2], h2);
+            a2 = (float)fabs(s2.Dot(n));
             h1 = m_half[1];
-            a1 = (float)fabs(Dot3(MulS(h1, m_axes[1]), n));
-            a0 = (float)fabs(Dot3(MulS(h0, m_axes[0]), n));
+            CVector3 s1;
+            s1.Scale(m_axes[1], h1);
+            a1 = (float)fabs(s1.Dot(n));
+            CVector3 s0;
+            s0.Scale(m_axes[0], h0);
+            a0 = (float)fabs(s0.Dot(n));
             float proj = a0 + a1 + a2;
             if (len - proj > r) {
                 if (flag && collision.m_result < 1)

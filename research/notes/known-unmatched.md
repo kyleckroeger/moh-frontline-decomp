@@ -56,7 +56,9 @@ These rows are code-exact or nearly so with a form the maintainer declined, or t
 - **Sources:** scratch/loop7/dD/notes.md, scratch/loop3/slots1/notes.md.
 
 ### 90 DoTargetCheck (bsbifunc.cpp, 540 B)
-- **Score:** 96 (blind 90), research/drafts/DoTargetCheck.8001e59c.cpp. Pending forms:
+- **Score:** 2 (12-06 mC; was 96), research/drafts/DoTargetCheck.8001e59c.cpp: a reference bound to a temporary
+  (`const CAIFilterRealPosition& targetPosition = CAIFilterRealPosition(otherPosition);`, landed mem-init ctor) read
+  for dx/dy keeps the temporary's stores; the 2 lines are those reads (original reads otherPosition). Pending forms:
   - **0 (rescored 12-05):** research/drafts/pending/DoTargetCheck.DISC0_ctorcast.cpp. A CVector3 constructor writes through a cast of `this`. Ruled 12-05: acceptable only if one body serves every user; re-checked 12-05, it makes the landed AIFilter_queries lose, so not landable.
   - 2: research/drafts/pending/DoTargetCheck.copy_bool.cpp, which uses the declined identity `Copy()`.
 - **Why:** In case 1 the original keeps two dead stack copies of the other node's position (slots 40/44).
