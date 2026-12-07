@@ -621,3 +621,21 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   original build plausibly set one project-wide budget in that window (scratch/loop10/mE/gbud.py re-checks it).
   No draft's call set depends on it: the 40 drafts call only global functions (and weak DebugMsg), and their scores
   do not move under any budget or inline mode.
+
+## Loop 11 (2026-12-07, scratch/loop11)
+
+- **Whole-file tails: one TU compiles its fragments' code unchanged once the views agree** (mG, bsbifunc.cpp
+  0x800307dc-0x80034d2c, 20 units -> 1, 17,744 B). Each fragment's own CAIObject/BSValueView/CCoverPoint/CAIDoodad
+  views became one file-local view (members at their offsets, one name per slot, the header classes where they
+  exist); the same inline helper written in several fragments is kept once (the bodies were identical). One
+  rename was not free: an overlay cast `((View*)ai)->m_status[var]` for a member array changed AISetStatusVar's
+  code (separate base, `stwx` instead of `addi`+`stw`), the member array itself (`int m_status[23]` at +0x1b4,
+  ending where the next named member starts) compiles as the fragment did. An array's declared bound doesn't
+  matter to the code.
+- **A function compiled early that uses only .rodata swaps a later function's .rodata/.bss base registers**
+  (bsbifunc.cpp's block header). BsbifuncBlockStrings (string uses only) placed before the built-ins made
+  BSInitBIFuncs take the .bss base in r29 and the .rodata base in r30 (original: the reverse); placed just before
+  BSInitBIFuncs it didn't. The same strings as unreferenced `static const char[]` objects at the top keep the
+  registers and keep the .rodata order (objects are laid out in definition order with the literals; string
+  literals pool with an identical earlier literal under `-str reuse`, arrays don't, so a string that a merged
+  function compiles is dropped from the header).

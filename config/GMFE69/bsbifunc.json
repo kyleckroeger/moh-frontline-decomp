@@ -40,8 +40,8 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x80034be4",
-      "size": 328,
+      "address": "0x800307dc",
+      "size": 17744,
       "type": 1
     },
     {
@@ -52,30 +52,23 @@
     },
     {
       "name": "extab",
-      "address": "0x8000a1dc",
-      "size": 8,
+      "address": "0x80009f44",
+      "size": 672,
       "type": 1
     },
     {
       "name": "extabindex",
-      "address": "0x80011078",
-      "size": 12,
-      "type": 1
-    },
-    {
-      "name": ".rodata",
-      "address": "0x8016ec18",
-      "size": 30,
+      "address": "0x80010cac",
+      "size": 984,
       "type": 1
     },
     {
       "name": ".data",
-      "address": "0x80182b1c",
-      "size": 12,
+      "address": "0x80182ac0",
+      "size": 104,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 24,
-      "input_alignment": 4
+      "linked_size": 116
     },
     {
       "name": ".bss",
@@ -102,38 +95,804 @@
       "address": "0x80034be4",
       "size": 328,
       "binding": 0
+    },
+    {
+      "name": "BIFunc_SetInShadow__FPPiPv",
+      "address": "0x800316b0",
+      "size": 184,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_SetupGrenadeShot__FPPiPv",
+      "address": "0x80031bc4",
+      "size": 396,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AISetStatusVar__FPPiPv",
+      "address": "0x80031d50",
+      "size": 344,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AISendFlag__FPPiPv",
+      "address": "0x80031ea8",
+      "size": 376,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_PlayerMotionShake__FPPiPv",
+      "address": "0x800307dc",
+      "size": 200,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_PlayerCanCrouch__FPPiPv",
+      "address": "0x800308a4",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_PlayerStopCameraShake__FPPiPv",
+      "address": "0x80030950",
+      "size": 332,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_PlayerStartCameraShake__FPPiPv",
+      "address": "0x80030a9c",
+      "size": 368,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_DoSomethingInteresting__FPPiPv",
+      "address": "0x800342b8",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_SetPlayerWielding__FPPiPv",
+      "address": "0x80030e44",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_PlayerFinishedReloading__FPPiPv",
+      "address": "0x80030c0c",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_PlayerClearReloading__FPPiPv",
+      "address": "0x80030c74",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_PlayerReloadSingle__FPPiPv",
+      "address": "0x80030ce8",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_PlayerStartReloading__FPPiPv",
+      "address": "0x80030d50",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_PlayerFireMyWeapon__FPPiPv",
+      "address": "0x80030db8",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_PlayerIsMyWeaponAProjectile__FPPiPv",
+      "address": "0x80030ee0",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_SetPlayerCollision__FPPiPv",
+      "address": "0x800312e0",
+      "size": 220,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_SendMessage__FPPiPv",
+      "address": "0x80030f60",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_SendEventDelayed__FPPiPv",
+      "address": "0x80030ff8",
+      "size": 176,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_SendEventImmediate__FPPiPv",
+      "address": "0x800310a8",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_SendEventParent__FPPiPv",
+      "address": "0x80031204",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_SendEventSelf__FPPiPv",
+      "address": "0x80031274",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_SendEvent__FPPiPv",
+      "address": "0x8003114c",
+      "size": 184,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_SetCollisionToPlayer__FPPiPv",
+      "address": "0x80031818",
+      "size": 208,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_SetHeadAsRoot__FPPiPv",
+      "address": "0x800313c4",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_PathMechAllowCollisionDamage__FPPiPv",
+      "address": "0x8003144c",
+      "size": 168,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_SetCanBePushed__FPPiPv",
+      "address": "0x80031768",
+      "size": 176,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_SetMechanicCollision__FPPiPv",
+      "address": "0x800314f4",
+      "size": 328,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_DisableCollision__FPPiPv",
+      "address": "0x8003163c",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_SetHDCollision__FPPiPv",
+      "address": "0x800318e8",
+      "size": 280,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_InduceGroundCheck__FPPiPv",
+      "address": "0x80031a00",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_SetGroundCheck__FPPiPv",
+      "address": "0x80031a84",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_SetGravity__FPPiPv",
+      "address": "0x80031b24",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AICollisionTest__FPPiPv",
+      "address": "0x80032894",
+      "size": 200,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AISetRunAwayMovepoint__FPPiPv",
+      "address": "0x80032bb8",
+      "size": 316,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AISetCoverPoint__FPPiPv",
+      "address": "0x80032cf4",
+      "size": 204,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIChooseCoverPoint__FPPiPv",
+      "address": "0x80032dc0",
+      "size": 416,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIStartAStarPathWalkToMovePoint__FPPiPv",
+      "address": "0x80033728",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIGetDistanceToMovePoint__FPPiPv",
+      "address": "0x80032020",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AISnapToMovePointAndAngle__FPPiPv",
+      "address": "0x800320a4",
+      "size": 208,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AISnapToMovePoint__FPPiPv",
+      "address": "0x80032174",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIContinueMovePointWalk__FPPiPv",
+      "address": "0x80032208",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIStopMovePointWalk__FPPiPv",
+      "address": "0x80032278",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIStartMovePointWalk__FPPiPv",
+      "address": "0x800322e8",
+      "size": 196,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AISetMovePoint__FPPiPv",
+      "address": "0x800323ac",
+      "size": 972,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIInvalidateCoverPointByID__FPPiPv",
+      "address": "0x8003325c",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AISnapToCoverPointPosition__FPPiPv",
+      "address": "0x800332e4",
+      "size": 264,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIContinueOrientTowardsCoverPoint__FPPiPv",
+      "address": "0x800330c0",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIStopOrientTowardsCoverPoint__FPPiPv",
+      "address": "0x80033098",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIStartOrientTowardsCoverPoint__FPPiPv",
+      "address": "0x800330e8",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AILeaveCoverPoint__FPPiPv",
+      "address": "0x80032f60",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIArrivedAtCoverpoint__FPPiPv",
+      "address": "0x80033110",
+      "size": 220,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIContinueCoverPointWalk__FPPiPv",
+      "address": "0x800331ec",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIStopCoverPointWalk__FPPiPv",
+      "address": "0x800333ec",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AICommitCoverPointWalkToStored__FPPiPv",
+      "address": "0x80033474",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIStartCoverPointWalkToStored__FPPiPv",
+      "address": "0x800334e0",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIStartCoverPointWalk__FPPiPv",
+      "address": "0x8003357c",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIStoreBestCoverPoint__FPPiPv",
+      "address": "0x80033000",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIEngageObstacleAvoidance__FPPiPv",
+      "address": "0x80032778",
+      "size": 284,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIContinueAStarPathWalk__FPPiPv",
+      "address": "0x800335f8",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIStopAStarPathWalk__FPPiPv",
+      "address": "0x80033668",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIStartAStarPathWalkWithCurrentTarget__FPPiPv",
+      "address": "0x800337a0",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIStartAStarPathWalk__FPPiPv",
+      "address": "0x8003381c",
+      "size": 304,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIContinueSplinePathWalk__FPPiPv",
+      "address": "0x80033af4",
+      "size": 196,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIStopSplinePathWalk__FPPiPv",
+      "address": "0x80033bb8",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIStartSplinePathWalk__FPPiPv",
+      "address": "0x80033c28",
+      "size": 224,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIFireMMGAtCurrentTarget__FPPiPv",
+      "address": "0x8003295c",
+      "size": 416,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIFireAtCurrentTarget__FPPiPv",
+      "address": "0x80032b08",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIIsItAGoodTimeToFire__FPPiPv",
+      "address": "0x8003394c",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIEnableTargetAim__FPPiPv",
+      "address": "0x800339b8",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIGetDistanceToTargetXYZ__FPPiPv",
+      "address": "0x800339e0",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIGetDistanceToTargetXY__FPPiPv",
+      "address": "0x80033a74",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AISetHearingRadius__FPPiPv",
+      "address": "0x80033de4",
+      "size": 252,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIChooseTargetByID__FPPiPv",
+      "address": "0x80033ee0",
+      "size": 356,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIChooseTarget__FPPiPv",
+      "address": "0x80034044",
+      "size": 188,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AISetTargetMode__FPPiPv",
+      "address": "0x8003423c",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIResetTargetMatchList__FPPiPv",
+      "address": "0x800341c0",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AISetupTargetMatchList__FPPiPv",
+      "address": "0x80034100",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIGetSoldierPointer__FPPiPv",
+      "address": "0x80033d08",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "BIFunc_AIGetSoldierMatchListStruct__FPPiPv",
+      "address": "0x80033d74",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "SetCollisionId__13CPlayerObjectF7EClsnId",
+      "address": "0x800313bc",
+      "size": 8,
+      "binding": 2
+    },
+    {
+      "name": "FireMMGAtCurrentTarget__9CAIDoodadFP13CStaticObject",
+      "address": "0x80032afc",
+      "size": 4,
+      "binding": 2
+    },
+    {
+      "name": "GetAIDoodad__14CSoldierObjectFv",
+      "address": "0x80032b00",
+      "size": 8,
+      "binding": 2
+    },
+    {
+      "name": "FireAtCurrentTarget__9CAIDoodadFf",
+      "address": "0x80032bb4",
+      "size": 4,
+      "binding": 2
+    },
+    {
+      "name": "BSBifuncInvalid__FPPiPv",
+      "address": "0x80034330",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "BSUpdateBIFuncs__Fv",
+      "address": "0x800343b4",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "BSCleanUpBIFuncs__Fv",
+      "address": "0x80034420",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "BSResetBIFuncs__Fv",
+      "address": "0x800344bc",
+      "size": 604,
+      "binding": 1
+    },
+    {
+      "name": "BSInitBIFuncs__Fv",
+      "address": "0x80034718",
+      "size": 1228,
+      "binding": 1
     }
   ],
   "externals": {
+    "AsAnimObject__10ISceneNodeFv": "0x8001afc0",
+    "AsHierObject__10ISceneNodeFv": "0x8001afa0",
+    "AsPlayerObject__10ISceneNodeFv": "0x8001afe0",
+    "AsSoldierObject__10ISceneNodeFv": "0x8001afd0",
+    "AsStaticObject__10ISceneNodeFv": "0x8001af90",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvP8BSObjectb": "0x8003a46c",
+    "BSRegisterTimerEvent__FiUsP8BSObjectPv19ETimerReplaceMethod": "0x8003ae40",
+    "BSSendMessage__FUsP8BSObjectP20TriggerObject_structP8BSObjectPv": "0x80039f10",
+    "ChooseCoverPoint__9CAIObjectF24ECoverPointSelectionTypePC10ISceneNodeff": "0x8004b000",
+    "CleanupAStarPathWalk__9CAIObjectFv": "0x8004b728",
+    "CommitCoverPointWalkToStored__9CAIObjectFv": "0x8004ab24",
+    "ContinueTraversalForwardAStar__22CAISplinePathTraversalFP15CAIFilterObject": "0x8005039c",
+    "DebugMsg__FPCce": "0x80018c88",
+    "DoBuddyPlayerCheck__FP8BSObjectiiiPiPi": "0x8001e3ec",
+    "DoCorpseSearch__FP8BSObjectiiiPiPi": "0x8001e500",
+    "DoDistanceToTarget__FP8BSObjectiiiPiPi": "0x8001e8b4",
+    "DoMMGPointCheck__FP8BSObjectiiiPiPi": "0x8001ea6c",
+    "DoMotionShake__13CPlayerObjectFff": "0x8009f394",
+    "DoTargetCheck__FP8BSObjectiiiPiPi": "0x8001e59c",
+    "DoTargetSearch__FP8BSObjectiiiPiPi": "0x8001e7b8",
+    "DoneReloading__7CWeaponFv": "0x800d611c",
+    "EngageObstacleAvoidance__9CAIObjectFbfff": "0x80049e28",
+    "FindRunAwayPoint__15CAIFilterObjectFPC10ISceneNodefP21CAIFilterRealPosition": "0x8005c9c8",
+    "FireMyWeapon__13CPlayerObjectFf": "0x8009e888",
+    "FlagAsUnoccupied__11CCoverPointF15COVERPOINT_TYPE": "0x80052f5c",
+    "GetAIDoodad__10ISceneNodeFv": "0x8001b040",
+    "GetClosestNode__13CPathNodeListCFRC21CAIFilterRealPositionb": "0x800552e8",
+    "GetCollisionId__10ISceneNodeCFv": "0x8001af6c",
+    "GetCoverPointByIndex__15CAIFilterGlobalCFi": "0x8005d498",
+    "GetCoverPointIndex__15CAIFilterGlobalCFP11CCoverPoint": "0x8005d470",
+    "GetCurrentWeapon__13CPlayerObjectCFv": "0x8009fb78",
+    "GetDistanceSquaredXYReal__9CAIObjectFP9CAIObject": "0x8004d53c",
+    "GetDistanceSquaredXYZReal__21CAIFilterRealPositionCFRC21CAIFilterRealPosition": "0x8005a6f4",
+    "GetDistanceSquaredXYZReal__9CAIObjectFP9CAIObject": "0x8004d590",
+    "GetDistanceSquaredXYZReal__9CAIObjectFv": "0x8004d564",
+    "GetDistanceXYReal__21CAIFilterRealPositionCFRC21CAIFilterRealPosition": "0x8005a728",
+    "GetMatrix__11CQuaternionCFR7CMatrix": "0x80091c9c",
+    "GetModifiedPosition__11CCoverPointCFR20CAIFilterRealVector315COVERPOINT_TYPE": "0x8005314c",
+    "GetPlayer__6CSceneCFi": "0x800d8274",
+    "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00",
+    "GetPosition__7CCameraCFR8CVector3": "0x8007a2e0",
+    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8",
+    "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
+    "GetSplinePath__15CAIFilterGlobalCFUlb": "0x8005d6d4",
+    "GetTargetGuessPosition__15CAIFilterObjectFR21CAIFilterRealPosition": "0x8005a530",
+    "InitClass__7CMatrixFv": "0x80090b78",
+    "Init__10BSScheduleFPFP8BSObjectiiiPiPi_bii": "0x8003ac84",
+    "Init__13SoundScheduleFv": "0x80047798",
+    "InvalidateCoverPointByID__15CAIFilterGlobalFi": "0x8005d4ac",
+    "PerformCollisionTest__9CAIObjectF23ECollisionTestDirectionf": "0x8004d788",
+    "ReloadSingle__7CWeaponFv": "0x800d618c",
+    "Reset__10BSScheduleFPFP8BSObjectiiiPiPi_bii": "0x8003ac5c",
+    "Rotate__11CQuaternionFR8CVector3": "0x800914ec",
+    "SetCollisionId__10ISceneNodeF7EClsnId": "0x8001af74",
+    "SetCoverPoint__9CAIObjectFib": "0x8004aec4",
+    "SetHeadTrans__14CSoldierObjectFb": "0x800a9b80",
+    "SetMoveTarget__11CAnimObjectFRC8CVector3": "0x800952c8",
+    "SetNonAITarget__9CAIObjectFP8BSObject": "0x8004d318",
+    "SetTarget__9CAIObjectFP9CAIObject": "0x8004d41c",
+    "SetupArbitraryPointUpdate__9CAIObjectF14EMovePointTypeP23BS_STRUCT_Vector_structf": "0x8004a0dc",
+    "Shutdown__10BSScheduleFv": "0x8003ac2c",
+    "Shutdown__13SoundScheduleFv": "0x800476e8",
+    "StartAStarPathWalk__9CAIObjectFP9CAIObject": "0x8004c9a4",
+    "StartAStarPathWalk__9CAIObjectFv": "0x8004c218",
+    "StartCameraShake__13CPlayerObjectFff": "0x8009f41c",
+    "StartCoverPointWalkToStored__9CAIObjectFb": "0x8004ab04",
+    "StartReloading__7CWeaponFv": "0x800d61c4",
+    "StartSplinePathWalkForward__9CAIObjectFP13CAISplinePath": "0x8004cd80",
+    "StartWalkToArbitraryPoint__9CAIObjectFR21CAIFilterRealPosition": "0x80049fd4",
+    "StopCameraShake__13CPlayerObjectFf": "0x8009f3d4",
+    "StoreClosestCoverPoint__9CAIObjectFv": "0x8004b170",
+    "TLT_FindNextResourceByTypeAndVal__F13TLTResourceIDiiP24LevelFileContentsStruct_": "0x8001d878",
+    "TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_": "0x8001d910",
+    "TLT_LoadFileFromLevelBigFile__FPCcPi": "0x8001dcb4",
+    "TestGrenadeShot__9CAIObjectFf": "0x8004e9f8",
+    "Update__10BSScheduleFv": "0x8003a844",
     "Update__13CFaderControlFf": "0x8007bd00",
+    "Update__13SoundScheduleFi": "0x80046bc8",
     "__ct__10BSScheduleFv": "0x8003ace8",
     "__ct__12PopUpMessageFv": "0x800bf954",
     "__ct__13CFaderControlF6CColor6CColorf": "0x8007bedc",
     "__ct__13SoundScheduleFv": "0x80047858",
+    "__ct__19PopUpMessageHandlerFPcPc": "0x800ba3d0",
+    "__dl__FPv": "0x8001ca2c",
     "__dt__10BSScheduleFv": "0x8003acac",
     "__dt__12PopUpMessageFv": "0x800bf918",
     "__dt__13SoundScheduleFv": "0x8004781c",
+    "__dt__19PopUpMessageHandlerFv": "0x800ba304",
+    "__nw__FUl": "0x8001cb60",
     "__register_global_object": "0x801381bc",
-    "__vt__12CScreenFlash": "0x80182b28"
+    "__vt__12CScreenFlash": "0x80182b28",
+    "g_BIFCRCArray": "0x80181e88",
+    "g_NumPlayers": "0x8034e2d0",
+    "g_aigAIFilterGlobalObject": "0x801c6cd4",
+    "g_bInMultiplayerMode": "0x8034eca5",
+    "g_camera": "0x801949a0",
+    "g_pBSObject": "0x8034e7e0",
+    "g_pBoxList": "0x8034e890",
+    "g_pTankList": "0x8034e898",
+    "g_promptLineWidth": "0x8034d9f8",
+    "g_promptMaxSize": "0x8034d9fc",
+    "g_scene": "0x8019484c",
+    "printf": "0x8013dc88",
+    "s_ClassInit__7CMatrix": "0x8034eab0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [],
+  "local_externals": [
+    "g_promptLineWidth",
+    "g_promptMaxSize"
+  ],
   "discarded_local_functions": [],
-  "sda_externals": [],
+  "sda_externals": [
+    "g_NumPlayers",
+    "g_bInMultiplayerMode",
+    "g_pBSObject",
+    "g_pBoxList",
+    "g_pTankList",
+    "g_promptLineWidth",
+    "g_promptMaxSize",
+    "s_ClassInit__7CMatrix"
+  ],
   "original_file": "bsbifunc.cpp",
   "original_file_index": 443,
   "weak_duplicates": [
+    "AsAnimObject__10ISceneNodeFv",
+    "AsHierObject__10ISceneNodeFv",
+    "AsPlayerObject__10ISceneNodeFv",
+    "AsSoldierObject__10ISceneNodeFv",
+    "AsStaticObject__10ISceneNodeFv",
+    "GetAIDoodad__10ISceneNodeFv",
+    "GetCollisionId__10ISceneNodeCFv",
+    "GetPosition__10ISceneNodeCFR8CVector3",
+    "GetSceneNode__10BSGO_BasicFv",
+    "GetScriptObject__10ISceneNodeCFv",
+    "SetCollisionId__10ISceneNodeF7EClsnId",
     "__vt__12CScreenFlash"
   ],
   "pooled_sections": [
-    ".sdata2"
+    ".sdata2",
+    ".rodata"
   ],
   "pool_references": [
     {
+      "section": ".rodata",
+      "offset": 0,
+      "size": 108,
+      "address": "0x8016e820"
+    },
+    {
+      "section": ".rodata",
+      "offset": 448,
+      "size": 54,
+      "address": "0x8016e9e0"
+    },
+    {
+      "section": ".rodata",
+      "offset": 504,
+      "size": 73,
+      "address": "0x8016ea18"
+    },
+    {
+      "section": ".rodata",
+      "offset": 580,
+      "size": 66,
+      "address": "0x8016ea64"
+    },
+    {
+      "section": ".rodata",
+      "offset": 988,
+      "size": 13,
+      "address": "0x8016ec18"
+    },
+    {
+      "section": ".rodata",
+      "offset": 1004,
+      "size": 14,
+      "address": "0x8016ec28"
+    },
+    {
       "section": ".sdata2",
       "offset": 0,
+      "size": 4,
+      "address": "0x8034f6d4"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 4,
+      "size": 4,
+      "address": "0x8034f704"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 8,
+      "size": 4,
+      "address": "0x8034f708"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 12,
+      "size": 4,
+      "address": "0x8034f70c"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 16,
+      "size": 4,
+      "address": "0x8034f620"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 20,
+      "size": 4,
+      "address": "0x8034f6b8"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 24,
+      "size": 4,
+      "address": "0x8034f6cc"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 28,
+      "size": 4,
+      "address": "0x8034f710"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 32,
+      "size": 4,
+      "address": "0x8034f648"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 36,
+      "size": 4,
+      "address": "0x8034f714"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 40,
+      "size": 4,
+      "address": "0x8034f718"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 44,
+      "size": 4,
+      "address": "0x8034f71c"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 48,
+      "size": 8,
+      "address": "0x8034f618"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 56,
       "size": 4,
       "address": "0x8034f700"
     }

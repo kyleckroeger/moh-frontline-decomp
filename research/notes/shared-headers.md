@@ -3846,3 +3846,17 @@ Left for CAnimObject: AnimObjFactory (its CAnimMorph view's SetSkeleton/BindMesh
 Soldier_object_bounds (30 weak copies incl. ~CSoldierObject, whose original copy is not retained), Moh2 and
 Soldier_object_attach (own CVector3 views). CSoldierObject: bsbifunc_soundinfo copies a 0x20-byte record over
 +0x3140..+0x315c, which the header has as eight m_value31xx fields.
+
+### (bg) bsbifunc.cpp: the tail merged (mG, 2026-12-07)
+The bsbifunc unit now compiles the whole tail of bsbifunc.cpp (0x800307dc-0x80034d2c, 90 functions, 17,744 B, 20
+units -> 1: shake, reload, events, playercoll, collision, ground, aistatus, movewalk, obstacle, coverleave, orient,
+coverpoint, cover, coverstart, astar, aim, choosetarget, ai, schedules and the old __sinit unit). bsbifunc_schedules'
+statics are now the real objects (BSSchedule, PopUpMessage, CScreenFlash, the hint and prompt buffers) defined once
+with their constructors, so its DtorChainView/size views are gone: 1 of the 8 (bg) units done. The other 7
+(fragcount, hinttext, mphealth, playerammo, promptbuffer, promptinteger, prompttext) lie before
+BIFunc_PlayerScreenFlash (0x80030658, row 89, 39 lines, declined by-value operator=), which splits the file's code;
+they join when that function matches (or when run B, 0x8001e7b8-0x80030658, 64 units, is merged as its own stage,
+which still needs the .bss views because __sinit is in this unit). DoTargetCheck (row 90, 2 lines) splits run A
+(aemsvalues, corpsesearch) from run B. The tail's .rodata is pooled (the block header's head items are other units'
+data), so ai's 142 B and the PopUpMessageHandler file names (27 B) are now pool references, not placed: unowned
+.rodata 8,541 -> 8,707 B. Placing a pooled section's tail needs a port_unit/data_strip change (backlog).

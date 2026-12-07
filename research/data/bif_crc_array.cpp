@@ -5,7 +5,7 @@
 // upper case, without the "BIFunc_" prefix: 0x12f32503 = crc32("AIGETSOLDIERMATCHLISTSTRUCT").
 // That holds for all 288 entries, so a script's import list names its built-ins.
 // Generated from the original's .rela.data; checked by research/tools/check_data.py.
-// settings: config/GMFE69/bsbifunc_ai.json
+// settings: config/GMFE69/bsbifunc_death.json
 
 void BIFunc_AEMSEvent(int**, void*);
 void BIFunc_AEMSSetMasterVolume(int**, void*);
