@@ -20,17 +20,8 @@
 // the configuration fields and the message table are inferred; the names are .sdata2 (and .rodata) pool entries
 // and the switch's jump table is this unit's .data. The rest of the file is
 // not part of this unit.
-class CDualConfig {
-public:
-    void SetupButtonsForMultiplayerGame();
+#include "game/CDualConfig.h"
 
-    unsigned char unknown00[56];
-    int m_player;
-    unsigned char unknown3c[4];
-    int m_controller;
-};
-
-extern CDualConfig g_ControllerConfig;
 
 extern "C" char* strcpy(char*, const char*);
 extern "C" char* strstr(const char*, const char*);
@@ -83,7 +74,7 @@ void CShellMenu::SetupAllPlayersButtonsForMultiplayerGame() {
 
     for (i = 0; i < 4; i++) {
         if (m_activeWindows[i] != 0) {
-            g_ControllerConfig.m_controller = m_mp.players[i].controller;
+            g_ControllerConfig.m_config = m_mp.players[i].controller;
             g_ControllerConfig.m_player = i;
             g_ControllerConfig.SetupButtonsForMultiplayerGame();
         }

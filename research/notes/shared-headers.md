@@ -3405,3 +3405,11 @@ its own CColor) is left. pc-hazards.md's colour-word row lists the four.
 Units that include Pause.h, KEYMAP.h, CAnimDatabase.h, CAnimObjectFactory.h or PopUpMessageHandler.h no longer
 repeat the header's extern of g_Pause, g_config_keymap, g_AnimDB, g_AnimObjFactory or g_pPopUpMessageHandler
 (16 units, 35 lines).
+
+### CDualConfig.h (hB10, 2026-12-07)
+New include/game/CDualConfig.h (0x44, g_ControllerConfig declared there; ConfigGC's class with its inline constructor).
+ConfigGC's anonymous unions are gone: +0x00 m_sprite, +0x04 m_buttonFont, +0x08 m_rowFont keep one name each and the
+destructor deletes them as `(CRenderBin*)` (the original's virtual deletes); its labels relabelled (decision (p)).
++0x0d is m_active (ShellMenu_update's name; GameMessage's m_flag0d), +0x3c m_texts is a CUserMessageTable* (shellinit's
+m_messages; ConfigGC's TextTableView was that class: CopyText reads m_messages[id].m_text and m_count), +0x40 m_config
+(GameMessage's m_setting, ShellMenu_sku's m_controller). ConfigGC's KeyMapView is KEYMAP.h's KEYMAP. All 7 units moved.

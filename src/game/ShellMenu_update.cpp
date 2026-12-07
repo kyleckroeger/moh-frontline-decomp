@@ -28,16 +28,9 @@ extern char g_soundStreamFilename[];
 
 #include "game/IStudio.h"
 
-class CDualConfig {
-public:
-    void RunNewConfigRendererer();
+#include "game/CDualConfig.h"
 
-    unsigned char unknown00[13];
-    bool m_active;
-    unsigned char unknown0e[54];
-};
 
-extern CDualConfig g_ControllerConfig;
 
 #include "game/CScreen.h"
 

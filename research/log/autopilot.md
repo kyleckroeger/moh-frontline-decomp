@@ -3206,3 +3206,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hB10] CCSGVolume.h, CFaderControl.h (new): 14 + 4 units; _spritepolyvert.h, Pause.h (new): 7 + 7 units; tidy: 7 unused type definitions dropped (AIFilter_player/_ctor/_update, bsbifunc_mpprompt); CAISplinePathSegment.h (new): 5 units; TibPolygon_process onto _spritepolyvert.h; pc-hazards.md: _spritepolyvert colour words
 2026-12-07 [port hB10] _spritepolyvert.h: UserInterface_bulletstats/_draw/_radar/_score
 2026-12-07 [port hB10] tidy: 35 redundant externs (g_Pause, g_config_keymap, g_AnimDB, g_AnimObjFactory, g_pPopUpMessageHandler)
+2026-12-07 [port hB10] CDualConfig.h (new): 7 units onto it; ConfigGC on KEYMAP.h and CUserMessageTable

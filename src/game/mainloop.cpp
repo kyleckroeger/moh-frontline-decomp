@@ -179,15 +179,8 @@ extern CScene g_scene;
 
 extern CInputManager g_inputMgr;
 
-class CDualConfig {
-public:
-    void SetupButtonsForGame();
+#include "game/CDualConfig.h"
 
-    unsigned char unknown00[56];
-    int m_player;
-    unsigned char unknown3c[8];
-};
-extern CDualConfig g_ControllerConfig;
 
 
 #include "game/Pause.h"

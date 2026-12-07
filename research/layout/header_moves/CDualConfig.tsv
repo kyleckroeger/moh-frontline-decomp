@@ -1,0 +1,7 @@
+unit	source	status	detail
+GameMessage	scratch/try/GameMessage/src/GameMessage.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\GameMessage.cpp # ------------------------------- #     132: g_ControllerConfig.m_setting = setting;
+ShellMenu_ctor	scratch/try/ShellMenu_ctor/src/ShellMenu_ctor.cpp	kept	
+ShellMenu_shellinit	scratch/try/ShellMenu_shellinit/src/ShellMenu_shellinit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\ShellMenu_shellinit.cpp # --------------------------------------- #     158: g_ControllerConfig.m_messages = &m_messages;
+ShellMenu_sku	scratch/try/ShellMenu_sku/src/ShellMenu_sku.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\ShellMenu_sku.cpp # --------------------------------- #      79: g_ControllerConfig.m_controller = m_mp.players[i].controller;
+ShellMenu_update	scratch/try/ShellMenu_update/src/ShellMenu_update.cpp	kept	
+mainloop_game	scratch/try/mainloop_game/src/mainloop.cpp	kept	

@@ -156,34 +156,14 @@ char ButtonHotBoxLoc[15] = { 10, 11, 12, 13, 14, 15, 16, 17, 4, 5, 123, 123, 123
 extern char movementText[14][24];
 extern char MovementText[15][24];
 
-/* inferred: a text table (8-byte entries, text first; count at +12) */
-struct TextTableView {
-    struct Entry {
-        char* text;
-        int unknown04;
-    };
+#include "game/CUserMessageTable.h"
 
-    Entry* entries;
-    unsigned char unknown04[8];
-    int count;
-
-    char* GetText(int id) { return id < count ? entries[id].text : 0; }
-};
-
-inline void CopyText(char* dest, TextTableView* table, int id) {
-    strcpy(dest, id < table->count ? table->entries[id].text : 0);
+inline void CopyText(char* dest, CUserMessageTable* table, int id) {
+    strcpy(dest, id < table->m_count ? table->m_messages[id].m_text : 0);
 }
 
 
-struct KeyMapEntry {
-    unsigned short button;
-    unsigned short action;
-};
-struct KeyMapView {
-    int unknown00;
-    KeyMapEntry entries[64];
-};
-extern KeyMapView g_config_keymap[4];
+#include "game/KEYMAP.h"
 
 #include "game/CShellMenu.h"
 
@@ -232,76 +212,7 @@ extern CScreenView g_screen;
 #include "game/CRenderBin.h"
 
 
-class CDualConfig {
-public:
-    CDualConfig() {
-        data10 = 1;
-        m_selected = 0;
-        data18 = 0;
-        m_applied = false;
-        m_bin4 = 0;
-        unknown0d = false;
-        m_flag0e = false;
-        m_bin0 = 0;
-        m_horzAccum = 0.0f;
-        m_vertAccum = 0.0f;
-        m_player = 0;
-        m_config = 1;
-    }
-    ~CDualConfig();
-    void Init();
-    void SetupButtonsForMultiplayerGame();
-    void CopyDefaultConfig(int, char*);
-    void GetDefaultCustomControllerValues(char*);
-    void InitializeButtonMovementArray();
-    void RunNewConfigRendererer();
-    void DrawControl(char index);
-    void DrawCurrentControl(char index);
-    bool IsTriggerSelected();
-    bool ConflictsWithTrigger(int i);
-    bool HiddenByTrigger(int i);
-    void DisplayControlsForNewConfigRendererer();
-    void OnEnter();
-    void SetUpDefaultConfig(int);
-    bool GetAppliedState();
-    void SetAppliedState(bool);
-    void SetupButtonsForGame();
-    void ApplyChanges();
-    int WillBeUnassigned();
-    void UnassignPreviousAssignedButton();
-    void HandleButtonPress();
-    void HandleAnalogButtonPress();
-
-    union {
-        CSprite* m_sprite;
-        CRenderBin* m_bin0;
-    };
-    union {
-        CFont* m_buttonFont;
-        CFont* m_font;
-        CRenderBin* m_bin4;
-    };
-    union {
-        CFont* m_rowFont;
-        CFont* m_font2;
-        CRenderBin* m_bin8;
-    };
-    bool m_applied;
-    bool unknown0d;
-    bool m_flag0e;
-    unsigned char unknown0f;
-    int data10;
-    int m_selected;
-    int data18;
-    char m_rows[13];
-    unsigned char unknown29[3];
-    float m_horzAccum; /* inferred: analog value-change accumulator */
-    float m_vertAccum; /* inferred: analog selection accumulator */
-    int m_controllerSetting;
-    int m_player;
-    TextTableView* m_texts;
-    int m_config;
-};
+#include "game/CDualConfig.h"
 
 void CDualConfig::SetupButtonsForMultiplayerGame() {
     unsigned short keys[13];
@@ -1199,19 +1110,19 @@ void CDualConfig::HandleAnalogButtonPress() {
 
 void CDualConfig::Init() {
     char* file = TLT_LoadFileNormal("data/objFont.gfn", 0, 0);
-    m_font = new CFont(file, (ERenderPriority)62);
-    m_font->SetColor(CColor(64, 64, 64, 64));
-    m_font->SetHeight(12.0f);
-    m_font->SetScale(1.0f, 1.0f);
+    m_buttonFont = new CFont(file, (ERenderPriority)62);
+    m_buttonFont->SetColor(CColor(64, 64, 64, 64));
+    m_buttonFont->SetHeight(12.0f);
+    m_buttonFont->SetScale(1.0f, 1.0f);
     CScreen* screen = CScreen::GetCurrent();
     if (screen)
-        m_font->SetDepth(screen->GetDepthBufferMax());
+        m_buttonFont->SetDepth(screen->GetDepthBufferMax());
     char* file2 = TLT_LoadFileNormal("data/objFont.gfn", 0, 0);
-    m_font2 = new CFont(file2, (ERenderPriority)62);
-    m_font2->SetColor(CColor(64, 64, 64, 64));
-    m_font2->SetHeight(12.0f);
+    m_rowFont = new CFont(file2, (ERenderPriority)62);
+    m_rowFont->SetColor(CColor(64, 64, 64, 64));
+    m_rowFont->SetHeight(12.0f);
     if (screen)
-        m_font2->SetDepth(screen->GetDepthBufferMax());
+        m_rowFont->SetDepth(screen->GetDepthBufferMax());
     m_sprite = new CSprite("data\\MOHFL_exports\\hotbox.gsh", (CSprite::ESpriteLoadType)2, (ERenderPriority)52);
     char buttons[13];
     if (m_config > 5)
@@ -1229,12 +1140,12 @@ void CDualConfig::Init() {
 }
 
 CDualConfig::~CDualConfig() {
-    if (m_bin0)
-        delete m_bin0;
-    if (m_bin8)
-        delete m_bin8;
-    if (m_bin4)
-        delete m_bin4;
+    if (m_sprite)
+        delete (CRenderBin*)m_sprite;
+    if (m_rowFont)
+        delete (CRenderBin*)m_rowFont;
+    if (m_buttonFont)
+        delete (CRenderBin*)m_buttonFont;
 }
 
 CDualConfig g_ControllerConfig;

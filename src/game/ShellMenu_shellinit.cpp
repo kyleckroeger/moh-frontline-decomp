@@ -40,12 +40,7 @@ void LoadShellSoundModules();
 
 #include "game/CUserMessageTable.h"
 #include "game/IStudio.h"
-class CDualConfig {
-public:
-    void Init();
-    unsigned char unknown[60];
-    CUserMessageTable* m_messages;
-};
+#include "game/CDualConfig.h"
 extern CInputManager g_inputMgr;
 extern CScreenFieldMode g_screen;
 extern char g_soundStreamFilename[];
@@ -53,7 +48,6 @@ extern char g_soundStreamFilename[];
 // fragment that defines it is inferred (research/notes/unowned-data.md, "owner inferred").
 int g_NumPlayers = 1;
 extern const char* g_ConfigFilename;
-extern CDualConfig g_ControllerConfig;
 
 #include "game/CShellMenu.h"
 
@@ -159,7 +153,7 @@ void CShellMenu::ShellInit(unsigned long time) {
     GetLevelUnlockedStatus(unlocked);
     if (m_dataLoaded && m_complete)
         GetNextLevel();
-    g_ControllerConfig.m_messages = &m_messages;
+    g_ControllerConfig.m_texts = &m_messages;
     g_ControllerConfig.Init();
     m_mp.multiplayer = 0;
     if (!m_dataLoaded) {

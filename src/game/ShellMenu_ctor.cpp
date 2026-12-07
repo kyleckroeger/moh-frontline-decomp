@@ -24,15 +24,9 @@ extern CSoundStream* pSoundStream;
 
 extern "C" unsigned long OSGetSoundMode(void);
 
-class CDualConfig {
-public:
-    void SetUpDefaultConfig(int);
-    void GetDefaultCustomControllerValues(char*);
+#include "game/CDualConfig.h"
 
-    unsigned char data[72];
-};
 
-extern CDualConfig g_ControllerConfig;
 
 #include "game/CShellMenu.h"
 

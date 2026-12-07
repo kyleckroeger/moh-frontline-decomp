@@ -49,22 +49,7 @@ struct PauseSoundEvent {
 
 #include "game/CShellMenu.h"
 
-class CDualConfig {
-public:
-    void SetUpDefaultConfig(int);
-    void OnEnter();
-    void SetAppliedState(bool);
-    bool GetAppliedState();
-    void SetupButtonsForMultiplayerGame();
-
-    unsigned char unknown00[13];
-    bool m_flag0d;
-    unsigned char unknown0e[42];
-    int m_player;
-    unsigned char unknown3c[4];
-    int m_setting;
-    unsigned char unknown44[4];
-};
+#include "game/CDualConfig.h"
 
 class CDeviceManager {
 public:
@@ -82,7 +67,6 @@ struct SecretStatus {
     int found;
 };
 
-extern CDualConfig g_ControllerConfig;
 extern CDeviceManager g_inputMgr;
 extern CScene g_scene;
 extern unsigned int g_uiGameState;
@@ -143,7 +127,7 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
         break;
     case 40: {
         int setting = in[0].value;
-        g_ControllerConfig.m_setting = setting;
+        g_ControllerConfig.m_config = setting;
         if (setting < 6) {
             g_ControllerConfig.SetUpDefaultConfig(setting);
             g_Shell.Set_currentControllerSetting(setting);
@@ -329,15 +313,15 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
         g_Shell.PlayGalleryMovie(in[0].value, in[1].value, in[2].value, in[3].value);
         break;
     case 35:
-        g_ControllerConfig.m_setting = in[0].value;
+        g_ControllerConfig.m_config = in[0].value;
         g_ControllerConfig.OnEnter();
         g_ControllerConfig.SetAppliedState(false);
-        g_ControllerConfig.m_flag0d = true;
+        g_ControllerConfig.m_active = true;
         break;
     case 45:
         if (g_ControllerConfig.GetAppliedState()) {
             out->value = 1;
-            g_ControllerConfig.m_flag0d = false;
+            g_ControllerConfig.m_active = false;
             g_Shell.m_flag218_40 = 1;
         } else {
             out->value = 0;
@@ -552,7 +536,7 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
         int player = in[0].value;
         int value = in[1].value;
         g_Shell.SetupPlayersMultiPlayerControllerValue(player - 1, value);
-        g_ControllerConfig.m_setting = value;
+        g_ControllerConfig.m_config = value;
         g_ControllerConfig.m_player = player - 1;
         g_ControllerConfig.SetupButtonsForMultiplayerGame();
         break;
