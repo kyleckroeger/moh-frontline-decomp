@@ -2384,3 +2384,10 @@ Left for the next hA agent (details: scratch/port1/hA9/notes.md):
   `CStaticObject::MotionFrame*` argument goes into m_keys through a pointer cast (ruling 5). Note: the mangled
   constructor name suggests the original type of +0x248 was `CStaticObject::MotionFrame*` (so MotionData.h's MotionKey
   may be that nested type); not renamed (MotionData.h is a disc header; a policy call). Stripped @labels relabelled.
+- hB8 batch 9 (item 3 record, done under item 1's view cleanup): include/game/BulletProperties.h holds
+  ProjectileBulletProperties_struct (64 bytes) and ThrownBulletProperties_struct (76 bytes), the bullet parameter
+  file's records (the struct names are CBulletFactoryHelper's template arguments), merged from bulletfactory (the
+  loader: weight, spriteName, sprite, canCook), projectilebullet (damage, life, width) and thrownbullet (friction,
+  bounce, damage, explosionRadius, fuse, bounces). +0 keeps bulletfactory's name `weight` (GetBulletWeight; the
+  bullets scale their speed by it: decision (c)); the sprite slot is GAME_PTR32(CSprite) as in WeaponProperties.h.
+  All three units off their own views, verified; disc-formats.md row updated.

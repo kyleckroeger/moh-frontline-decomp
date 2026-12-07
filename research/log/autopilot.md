@@ -3130,3 +3130,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hA10] hearingvolume onto CHearingVolume.h
 2026-12-07 [port hB8] weaponfactory onto CWeapon.h
 2026-12-07 [port hA10] static_obj_type/_dtor onto CStaticObject.h; GetObjectType weak in static_obj_type
+2026-12-07 [port hB8] BulletProperties.h: 4 record views moved

@@ -419,14 +419,7 @@ enum EProjectileBulletTypes {};
 
 /* inferred: the bullet type's properties (speed at +0, damage at +48, life at
    +52, tracer width at +56) */
-struct ProjectileBulletProperties_struct {
-    float speed;
-    unsigned char unknown04[44];
-    float damage;
-    short life;
-    unsigned char unknown36[2];
-    float width;
-};
+#include "game/BulletProperties.h"
 
 class CShellMenu {
 public:
@@ -652,7 +645,7 @@ void CProjectileBullet::Init(EProjectileBulletTypes type, ProjectileBulletProper
     m_type = type;
     m_properties = properties;
     m_life = properties->life;
-    m_speed = speed * m_properties->speed;
+    m_speed = speed * m_properties->weight;
     if (g_bInMultiplayerMode)
         m_offset = MathFunRandomReal(0.2f, 0.5f);
     else

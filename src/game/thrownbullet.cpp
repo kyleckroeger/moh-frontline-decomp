@@ -464,16 +464,7 @@ inline bool AreEnemies(unsigned char team, unsigned char other) {
 
 
 /* the thrown bullet's properties */
-struct ThrownBulletProperties_struct {
-    float m_speed;
-    unsigned char unknown04[52];
-    float m_friction;
-    float m_bounce;
-    float m_damage;
-    float m_explosionRadius;
-    short m_fuse;
-    signed char m_bounces;
-};
+#include "game/BulletProperties.h"
 
 /* a contact of the collision: normal first, chained at +44 */
 struct SClsnContact {
@@ -575,7 +566,7 @@ public:
     virtual IVolume* GetWorldBoundingVolume(EVolumeType) const { return (IVolume*)&m_worldVolume; }
     virtual bool IsCollisionEnabled() const { return true; }
     virtual CLight* GetAttachedLight() const { return (CLight*)m_light; }
-    virtual float GetDamage() const { return m_properties->m_damage; }
+    virtual float GetDamage() const { return m_properties->damage; }
     virtual CThrownBullet* AsThrown() { return this; }
     virtual void GetVelocity(CVector3& v) { v = m_velocity; }
     virtual ISceneNode* GetFiredBy() const { return m_firedBy; }
@@ -658,7 +649,7 @@ void CThrownBullet::Init(EThrownBulletTypes type, ThrownBulletProperties_struct*
     CBullet::Init();
     m_type = type;
     m_properties = properties;
-    m_detonationTime = properties->m_fuse;
+    m_detonationTime = properties->fuse;
     m_position = position;
     m_collisionId = clsnId;
     m_resting = false;
@@ -667,7 +658,7 @@ void CThrownBullet::Init(EThrownBulletTypes type, ThrownBulletProperties_struct*
     m_flag04 = false;
     m_warned = false;
     m_halted = false;
-    m_flag08 = !properties->m_bounces;
+    m_flag08 = !properties->bounces;
     SetSubject(&m_light, 0, SECB_NullifyPointerOnMarked);
     m_effect = 0;
     m_value1fc = 0;
@@ -694,7 +685,7 @@ void CThrownBullet::Init(EThrownBulletTypes type, ThrownBulletProperties_struct*
     }
     m_velocity = direction;
     m_velocity.Normalize();
-    m_velocity *= power * (speed * m_properties->m_speed);
+    m_velocity *= power * (speed * m_properties->weight);
     m_launchVelocity = m_velocity;
     m_tm.BuildTrans(position);
     CVector3 front = direction;
@@ -810,8 +801,8 @@ void CThrownBullet::Init(EThrownBulletTypes type, ThrownBulletProperties_struct*
         }
     }
     if (g_bIsRubberGrenadeCheatEnabled || g_cheats.m_keepGrenadeSpeed) {
-        m_properties->m_friction = 0.0f;
-        m_properties->m_bounce = 1.0f;
+        m_properties->friction = 0.0f;
+        m_properties->bounce = 1.0f;
     }
 }
 
@@ -954,9 +945,9 @@ void CThrownBullet::ConstrainVelocity() {
         tangentX = m_velocity.d.v[0] - normalPart.d.v[0];
         tangentY = m_velocity.d.v[1] - normalPart.d.v[1];
         tangentZ = m_velocity.d.v[2] - normalPart.d.v[2];
-        normalPart.d.v[0] *= m_properties->m_bounce;
-        normalPart.d.v[1] *= m_properties->m_bounce;
-        normalPart.d.v[2] *= m_properties->m_bounce;
+        normalPart.d.v[0] *= m_properties->bounce;
+        normalPart.d.v[1] *= m_properties->bounce;
+        normalPart.d.v[2] *= m_properties->bounce;
         if (normalPart.LengthSquared() < 0.0001f && m_resting) {
             normalPart.d.v[2] = 0.0f;
             normalPart.d.v[1] = 0.0f;
@@ -967,7 +958,7 @@ void CThrownBullet::ConstrainVelocity() {
             steep = 0.0f;
         else
             steep = up * (up * up);
-        keep = 1.0f - steep * m_properties->m_friction;
+        keep = 1.0f - steep * m_properties->friction;
         tangentX *= keep;
         tangentY *= keep;
         tangentZ *= keep;
@@ -1143,7 +1134,7 @@ void CThrownBullet::CommitUpdate() {
         } else {
             if (!m_flag08) {
                 CVector3 position = m_tm.GetRow(3);
-                CExplosion explosion(g_scene, position, m_properties->m_explosionRadius, 1.0f, GetDamage(),
+                CExplosion explosion(g_scene, position, m_properties->explosionRadius, 1.0f, GetDamage(),
                                      GetScriptBulletType(), GetFiredBy(), false);
                 CMatrix tm;
                 tm.BuildTrans(position);
@@ -1196,7 +1187,7 @@ void CThrownBullet::CommitUpdate() {
                 position.d.v[1] = position.d.v[1] + backY;
                 position.d.v[2] = position.d.v[2] + backZ;
             }
-            CExplosion explosion(g_scene, position, m_properties->m_explosionRadius, 1.0f, GetDamage(),
+            CExplosion explosion(g_scene, position, m_properties->explosionRadius, 1.0f, GetDamage(),
                                  GetScriptBulletType(), GetFiredBy(), false);
             CMatrix tm;
             tm.BuildTrans(position);
@@ -1240,7 +1231,7 @@ EClsnId CThrownBullet::GetCollisionId() const {
 
 void CThrownBullet::Draw(CDrawContext& context) {
     if (g_bInMultiplayerMode && m_firedBy && m_firedBy->AsPlayerObject()) {
-        if (m_detonationTime > (float)m_properties->m_fuse - MP_THROWNBULLET_DRAW_DELAY)
+        if (m_detonationTime > (float)m_properties->fuse - MP_THROWNBULLET_DRAW_DELAY)
             return;
     }
     StaticObjectView* object = 0;
@@ -1320,7 +1311,7 @@ void CThrownBullet::Explode() {
 }
 
 void CThrownBullet::SetDetonationTime(float time) {
-    if (m_properties->m_bounces)
+    if (m_properties->bounces)
         m_detonationTime = time;
 }
 
@@ -1338,7 +1329,7 @@ void CThrownBullet::ApplyForceTo(CVector3 force, float scale) {
     float strength = scale / 512.0f;
     m_velocity = force;
     m_velocity.Normalize();
-    m_velocity *= m_properties->m_speed * strength;
+    m_velocity *= m_properties->weight * strength;
     m_launchVelocity = m_velocity;
 }
 

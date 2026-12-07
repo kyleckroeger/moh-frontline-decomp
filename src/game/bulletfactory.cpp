@@ -101,22 +101,8 @@ class CBullet;
 
 /* inferred: a property record's weight, GUI sprite name and sprite (the
    thrown record's cook flag last) */
-struct ProjectileBulletProperties_struct {
-    float weight;
-    unsigned char unknown04[20];
-    char spriteName[20];
-    CSprite* sprite;
-    unsigned char unknown30[16];
-};
+#include "game/BulletProperties.h"
 
-struct ThrownBulletProperties_struct {
-    float weight;
-    unsigned char unknown04[20];
-    char spriteName[20];
-    CSprite* sprite;
-    unsigned char unknown30[27];
-    signed char canCook;
-};
 
 typedef ProjectileBulletProperties_struct ProjectilePropertiesView;
 typedef ThrownBulletProperties_struct ThrownPropertiesView;

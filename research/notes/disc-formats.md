@@ -34,7 +34,7 @@ Ranked by units.
 | property data (BPD) | propdat.cpp PatchUpAllPropertyData | BPDHeader and ~12 record types | ~41 units view a record | **game/BPDRecords.h + BPDFile.h (19 units; the rest keep views that disagree in type, see the dB sections)**; every pointer field in a view of the core GAME_PTR32 | 23 offsetPtr instantiations | LE, swapped (291 ChangeEndian) |
 | texture pack | texpack.cpp | CTexturePack | 4 / 4 | **game/CTexturePack.h (done; CTexture image as CTextureRecord, ruling 8)** | 5 offsetPtr | BE, raw |
 | object collision data | AnimObjFactory.cpp | CObjLocationCollisionData, boxes | 4 / 3 | **game/ObjLocationCollision.h (done; CVolBox image as the plain CVolBoxRecord, ruling 8)** | none | LE, swapped |
-| bullet parameters | bulletfactory.cpp | bullet property records | 3 / 0 | no | none | LE, swapped |
+| bullet parameters | bulletfactory.cpp | bullet property records | 3 / 0 | **game/BulletProperties.h (done, hB8: projectile 64 B, thrown 76 B)** | +0x2c sprite (GAME_PTR32, written at load) | LE, swapped |
 | animation (.emt) | mainloop.cpp, animemot.cpp | AnimFileFormat_t, state/animation lists, plug-in records | 10 / 1 | **game/AnimFile.h (done, dB4)** | 12 relocations | LE, swapped |
 | BIG archives | locatbig.cpp | BIG header, entries | 3 / 0 | no | none (offsets used as numbers) | BE, read by helper |
 | animation plug-ins | anim_callback.cpp | plug-in layouts | 5 / 1 | **game/AnimFile.h (per-kind records, dB4)** | none | either (swapped when the version shows the other order) |
