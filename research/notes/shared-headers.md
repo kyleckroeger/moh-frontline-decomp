@@ -2296,3 +2296,16 @@ Left (details in scratch/port1/hB7/notes.md):
   soldier script data at +0x80 keeps its ScriptDataView through a cast of GetScriptData's void*). header_change on
   CSoldierObject.h: 37 users, 7 relabelled (bsbifunc_dump, bsbifunc_mpprompt, explosion_dtor, objcreate_collvol,
   player_commit, player_updateai, sound), all verified.
+
+### Where hA9 stopped (2026-12-07, ~01:15)
+Landed (all image identical): 47f6bb5e research/notes/pc-hazards.md (decision (ai)); 3bd9613b BSGO_Basic::Unlink member
+(ah); ed30b155 BSGO_Player script-data split (createplayer/german/collvol off BSGO_PlayerView); d85304da
+BSObjectTriggerEvent bool everywhere (hB8 told); d8aad9a3 GetScriptData placed weak in bsbifunc_fog (y); 4a2cb74a
+static_obj_collisionid/_rows/_bounds onto CStaticObject.h.
+Left for the next hA agent (details: scratch/port1/hA9/notes.md):
+- Item 5, the rest of the static_obj_* family: first give CStaticObject.h one `MotionKey` definition (setpos, anim,
+  attempt and thrown_obj each define it; setpos's is CVector3 position + CQuaternion rotation), rename the placeholder
+  m_flag1e0_02 to setpos's m_reverse, then setpos, scale, pathbegin, setlight (few member mismatches), then
+  commit/attempt/dtor (10-14 each) and static_obj_type (lost: weak-copy placement).
+- hearingvolume: IVolume is out of line now; waits on hB8's CBullet SetExclusionPair/Penetrate placement.
+- BSGO own views: bsbifunc_grenade only (hB line). BSGO_Player is complete for the known users.
