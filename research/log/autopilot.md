@@ -3132,3 +3132,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hA10] static_obj_type/_dtor onto CStaticObject.h; GetObjectType weak in static_obj_type
 2026-12-07 [port hB8] BulletProperties.h: 4 record views moved
 2026-12-07 [port hA10] static_obj_commit/_attempt/_setlight onto CStaticObject.h
+2026-12-07 [port hB8] box_dtor, cdbobject_intersect onto CVolBox.h

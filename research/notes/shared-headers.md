@@ -2412,3 +2412,9 @@ Left for the next hA agent (details: scratch/port1/hA9/notes.md):
   a pointer cast (CTankObject has no header). +0x1e4 is m_mechFlags; the light's transform goes through
   IMovingSceneNode's SetTMLocalToWorld slot (its CLight view is gone). AsHierTankObject's and SetTMLocalToWorld's
   inline copies are weak duplicates (0x800201ec, 0x8001ae54). Its CBullet/CThrownBullet views are the hB line's.
+- hB8 batch 10: box_dtor (its IVolume and CVolBox views) and cdbobject_intersect (its CVolBox view) onto CVolBox.h
+  (try_header "kept"; move_header). try_header on the other hB-class units without hA-class views: lost/no_compile
+  (CSoldierObject: alarm, animintf, bsbifunc_mood, bsbifunc_soundinfo; CBullet: bullet, player_bullet, world_object;
+  CAnimObject: bsbifunc_collision, player_weapon_object_head; CParticleSystem: its 5 particlesystem_*/bsbifunc
+  units; CPlayerWeaponObject: player_init, player_weapon_object_init, player_weapon_selectable; CVolBox:
+  box_dispatch, cdbgeom_volbox). Details in scratch/port1/hB8/notes.md.

@@ -531,7 +531,7 @@
     "src/game/box_create.cpp": "7eb2cffb8ab438eb4dd9db6d4f5258568e3367ea7962f707b38e5d86a94974ed",
     "src/game/box_dispatch.cpp": "530b77039e0a59863723836611d2908e68013946223b66992725516ad1f43c4d",
     "src/game/box_dispatch2.cpp": "540d2459d18485479a2725a1407dba88ac8b9e8f61d5bf809688fe485f05b602",
-    "src/game/box_dtor.cpp": "a18b8f4bb5a30a9d404b9cae04c98bc4b1ad924ad85f676bf5a44f957c5d13a3",
+    "src/game/box_dtor.cpp": "76af6ab1740a69245a8a08c22185e4cc6676f024202a345ce1064e88b0ffc645",
     "src/game/box_extents.cpp": "b014ac84b45d634d92b15a247fb035d3d8c1e5e47b6b6cdce0fc8fc145a0a4a6",
     "src/game/box_ivolume.cpp": "5748159ce9046c6e85840e1c1bbd715b529192b4c04cd7605a9a0307dfb6c378",
     "src/game/box_line.cpp": "479b7e7c7ae3c66a3673b9f4a853aa263f156169279f23e664d9e45a868fda71",
@@ -663,7 +663,7 @@
     "src/game/cdbobject_fastvec_frame.cpp": "4911a1014e891f329d92412b2689792f1f9fa8ffcd1674fa8bcfe8c73f8aa043",
     "src/game/cdbobject_fastvec_push.cpp": "81ee1383f8e88025c86cb86e0d9bea2d32a9e69f19e645f48ab25f4d7844eb3a",
     "src/game/cdbobject_init.cpp": "b852c1f85ff74d556acc9bc9a59ea02ded4275c5884391f0bea8e1ad0aa80585",
-    "src/game/cdbobject_intersect.cpp": "eeba259620e9c50626759ebc1baf6b8c1965aef709df0d3093a86e1f3dba27b0",
+    "src/game/cdbobject_intersect.cpp": "280c3fa1600db8b0680d066547b506d2f916c3495ee83557658fa95d364f7ad7",
     "src/game/cdbobject_leaf.cpp": "85976838ee7326764b61fff586fe946db3214b9298a35f43e2a99bad1c612de3",
     "src/game/cdbobject_line.cpp": "8ad431630a06ddbf9a8201920c10e7bdb8f2547cd390eb356d42a55a6ef70bc9",
     "src/game/cdbobject_offsetptr.cpp": "b831e6c40bb81155ab6093448376e9422241b1aca684aa69ec7eb53facf52376",
@@ -30268,8 +30268,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "deb8d0101c9408f4e7da702c2fe52a251e4ee0118dc75f6635029bb9d3dbcaeb",
-      "linked_sha256": "64bdecba5b7094ef6f41bac6560f6447e05b1d27a28b00812022b6a85e3b4be6"
+      "object_sha256": "a10a249acb1c63421d1cc5ea96013684b26ba4aa647deeeca2238e09d088aae1",
+      "linked_sha256": "7e031ca63ce60d59f08ff6cec01ac063f593862ba4288b04de657e14750e556f"
     },
     {
       "id": "capsule_dtor",
@@ -31555,8 +31555,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "6b7a9c40bee46c37fb028784d0c12a4aa52f61139953fd16afadb6a6e47d729c",
-      "linked_sha256": "a7cd80ff5c09c16ff7dd028ed5aad99805bd492b2db9b051729f32e940cac08a"
+      "object_sha256": "d35e588d5e92f5ed79d09aff66851229ef8db07a2cf7eed74690a1553f592c85",
+      "linked_sha256": "52003ee0f087df5b535a61129c99e26aa25536e52b66d49e622a2703d450631b"
     },
     {
       "id": "cdbobject_fastvec_push",

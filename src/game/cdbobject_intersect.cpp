@@ -16,9 +16,6 @@ class CMatrix;
    move doubleword pairs). */
 #include "game/CVector3.h"
 
-
-
-
 /* CPlane: the normal and the distance (inferred layout; 16-aligned, as the
    frames holding planes are). Its destructor is
    inline (weak in the original, which keeps a local plane in memory); Dist,
@@ -66,13 +63,8 @@ public:
     float m[4][4];
 } __attribute__((aligned(16)));
 
-class CVolBox : public IVolume {
-public:
-    virtual ~CVolBox();
+#include "game/CVolBox.h"
 
-    float m_values[3];
-    CMatrixView m_transform;
-};
 
 struct CDBBox;
 
