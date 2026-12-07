@@ -10,9 +10,8 @@
 // clearing the stream request), whether the shell is on, and drawing the
 // shell's interface studio while it is on. CShellMenu, IStudio, CSoundStream,
 // CSoundSysLock, CMemoryCard, CUserMessageTable and the functions are named
-// by the mangled symbols; the members, the owned objects' view (its virtual
-// table after 28 bytes) and the options view (as in ShellMenu_options.cpp)
-// are inferred. FadeTheVolume itself is in ShellMenu_fade.cpp; the
+// by the mangled symbols; the members are inferred (the owned objects are the shell's sprite and font,
+// the volumes are the audio options). FadeTheVolume itself is in ShellMenu_fade.cpp; the
 // rest of the file is not part of this unit.
 class CSoundSysLock {
 public:
@@ -41,51 +40,12 @@ void SoundSetVolumes(float, float);
 void UnloadShellSoundModules();
 void UnloadShellBigFile();
 
-#include "game/CMemoryCard.h"
-
-#include "game/CUserMessageTable.h"
-
-// Inferred: an object owned by the shell, its virtual table after 28 bytes.
-class ShellOwnedView {
-    unsigned char unknown00[28];
-
-public:
-    virtual ~ShellOwnedView();
-};
-
-struct ControllerOptionsView {
-    signed char m_settings[4];
-
-    signed char Get(int index) { return this == 0 ? -1 : m_settings[index]; }
-};
 
 void UpdateREAL();
 
-#include "game/IStudio.h"
-
-class CShellMenu {
-public:
-    int FadeTheVolume(int);
-    void ShutdownShell();
-    void TurnShellOn();
-    void TurnShellOff();
-    bool bIsShellOn();
-    void ShellDraw(unsigned long);
-
-    unsigned char unknown0000[40];
-    ControllerOptionsView m_options;
-    unsigned char unknown002c[6340];
-    IStudio m_studio;
-    bool m_shellOn;
-    unsigned char unknown1909[3];
-    CMemoryCard* m_memoryCard;
-    unsigned char unknown1910[153];
-    bool m_flag6569;
-    unsigned char unknown19aa[26];
-    CUserMessageTable m_messageTable;
-    ShellOwnedView* m_unknown19d4;
-    ShellOwnedView* m_unknown19d8;
-};
+#include "game/CShellMenu.h"
+#include "game/CSprite.h"
+#include "game/CFont.h"
 
 inline int CShellMenu::FadeTheVolume(int volume) {
     int previous = 0;
@@ -107,13 +67,13 @@ inline int CShellMenu::FadeTheVolume(int volume) {
 }
 
 void CShellMenu::ShutdownShell() {
-    delete m_unknown19d8;
-    delete m_unknown19d4;
+    delete m_font;
+    delete m_sprite;
     UnloadShellSoundModules();
     m_studio.iSirenShutDown();
-    delete m_memoryCard;
-    m_memoryCard = 0;
-    m_messageTable.Unload();
+    delete m_card;
+    m_card = 0;
+    m_messages.Unload();
     UnloadShellBigFile();
 }
 
@@ -123,10 +83,10 @@ void CShellMenu::TurnShellOn() {
     if (g_soundStreamFilename[0]) {
         g_soundStreamRequest = pSoundStream->QueueFile(g_soundStreamFilename, 50, 0);
         CSoundSysLock lock;
-        pSoundStream->SetVolume(127.0f * (m_options.Get(1) - 1) / 6.0f);
+        pSoundStream->SetVolume(127.0f * (m_audio.Get(1) - 1) / 6.0f);
     }
-    float first = (m_options.Get(0) - 1) / 6.0f;
-    float second = (m_options.Get(1) - 1) / 6.0f;
+    float first = (m_audio.Get(0) - 1) / 6.0f;
+    float second = (m_audio.Get(1) - 1) / 6.0f;
     SoundSetVolumes(first, second);
 }
 

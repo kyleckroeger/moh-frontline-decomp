@@ -165,7 +165,7 @@ void CPlayerObject::HandleBulletCollision(CBullet* bullet, const CCollision& col
             event->m_damage = 1000;
         if (g_bInMultiplayerMode) {
             CPlayerObject* shooter = firer->AsPlayerObject();
-            if (g_Shell.m_friendlyFire == 0 && shooter->m_team == m_team)
+            if (g_Shell.m_mp.friendlyFire == 0 && shooter->m_team == m_team)
                 event->m_damage = 0;
             event->m_location = collision.m_contacts->m_location;
             switch (event->m_location) {

@@ -288,7 +288,7 @@ bool CImpact::Visit(ISceneNode& node) {
             int team = node.GetScriptObject()->m_user->m_data->m_team;
             if (node.AsSoldierObject() && team == 0)
                 return false;
-            if (node.AsPlayerObject() && g_Shell.m_friendlyFire == 0) {
+            if (node.AsPlayerObject() && g_Shell.m_mp.friendlyFire == 0) {
                 if (m_owner->AsPlayerObject()->m_team == node.AsPlayerObject()->m_team)
                     return false;
             }

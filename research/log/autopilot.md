@@ -3175,3 +3175,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hA12] 10 units onto ISceneNode/CStaticObject/CScene/CAIFilterObject.h (hierobject, scene_update, scene_cmppairs, particlesystem, bsbifunc_explosion, ...)
 2026-12-07 [port hA12] box_visibility onto CCamera.h; where hA12 stopped
 2026-12-07 [port hB10] (aw) 8 ShellMenu units onto CShellMenu.h (cheatall, buttons, levelstats, shellinit, unlock, specialmedals, ctor, autoload); one bit-field record
+2026-12-07 [port hB10] CShellMenu MPSettingsView m_mp (+0x1410) and MPPlayerData; Moh2, mainloop_game, ShellMenu_shelloff onto CShellMenu.h; (ay) member call

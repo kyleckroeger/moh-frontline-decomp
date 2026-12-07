@@ -367,7 +367,7 @@ void LoadLevelSoundModules(int level, int stage) {
         err("SNDAEMS_setglobal failed %d", result);
     if (level != 6 || stage != 1) {
         if (g_bInMultiplayerMode) {
-            int track = g_Shell.m_musicTrack;
+            int track = g_Shell.m_mp.musicTrack;
             printf("Music track = %d \n", track);
             if (track == 0)
                 track = rand() % 8 + 1;

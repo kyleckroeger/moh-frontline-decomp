@@ -174,13 +174,34 @@ struct FinishedLevelView {
     unsigned char unknownb9[3];
 };
 
-// A multiplayer player's settings (ShellMenu_ctor, _mp, _sku).
-struct MPPlayerView {
+// A multiplayer player's settings (ShellMenu_ctor, _mp, _sku); the name is from CPlayerObject::InitMultiplayer's
+// mangled name (InitMultiplayer__13CPlayerObjectFP12MPPlayerDatab).
+struct MPPlayerData {
     int id;
     int character;
     char name[11];
     unsigned char advanced[5];              // +0x13
     unsigned char controller;               // +0x18
+};
+
+// The multiplayer game's settings, one 188-byte record: Moh2 and mainloop_game take its address and read it through
+// the pointer (players[i] is what CPlayerObject::InitMultiplayer gets). Field names from the ShellMenu fragments that
+// set them (ShellMenu_mp, _ctor); activePlayers[i] is player i's controller or -1 (SetActivePlayers).
+struct MPSettingsView {
+    int multiplayer;                        // +0x00
+    int activeWindowCount;
+    int weaponSetID;
+    int mission;
+    int stage;                              // +0x10
+    int timeLimit;
+    int scoreLimit;
+    int timeLimitOn;
+    int useScoreLimit;                      // +0x20
+    int friendlyFire;
+    int musicTrack;
+    int handicaps[4];                       // +0x2c
+    MPPlayerData players[4];                // +0x3c
+    int activePlayers[4];                   // +0xac
 };
 
 // A multiplayer player's stats (ShellMenu_levels, _mp, _sku, _stats).
@@ -448,20 +469,7 @@ public:
     bool m_moviesUnlocked[12];                  // +0x13fc
     bool m_extrasUnlocked[5];                   // +0x1408
     unsigned char unknown140d[3];
-    int m_multiplayer;                          // +0x1410
-    int m_activeWindowCount;
-    int m_weaponSetID;
-    int m_mpMission;
-    int m_mpStage;                              // +0x1420
-    int m_timeLimit;
-    int m_scoreLimit;
-    int m_timeLimitOn;
-    int m_useScoreLimit;                        // +0x1430
-    int m_friendlyFire;
-    int m_musicTrack;
-    int m_handicaps[4];                         // +0x143c
-    MPPlayerView m_players[4];                  // +0x144c
-    int m_teams[4];                             // +0x14bc
+    MPSettingsView m_mp;                        // +0x1410
     MPPlayerStatsView m_mpStats[4];             // +0x14cc
     int m_activeWindows[4];                     // +0x18cc
     unsigned long m_crc;                        // +0x18dc: the CRC of the save data before it
@@ -471,7 +479,7 @@ public:
     unsigned char m_dataLoaded;                 // +0x18ec
     unsigned char unknown18ed[3];
     IStudio m_studio;                           // +0x18f0
-    unsigned char m_shellOn;                    // +0x1908
+    bool m_shellOn;                             // +0x1908
     unsigned char unknown1909[3];
     CMemoryCard* m_card;                        // +0x190c
     unsigned char m_prefsFile;                  // +0x1910

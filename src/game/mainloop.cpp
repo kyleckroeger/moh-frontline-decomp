@@ -67,41 +67,8 @@ extern CScreenFieldMode g_screen;
 
 enum ESoundMode {};
 
-/* inferred: the shell's multiplayer setup */
-struct MPPlayerData {
-    unsigned char unknown00[28];
-};
+#include "game/CShellMenu.h"
 
-struct MPShellView {
-    int active;
-    int numPlayers;
-    int weaponSetID;
-    int mission;
-    int stage;
-    int timeLimit;
-    unsigned char unknown18[4];
-    int timeLimitOn;
-    unsigned char unknown20[28];
-    MPPlayerData players[4];
-    int controllers[4];
-};
-
-class CShellMenu {
-public:
-    int Get_currentMission();
-    int Get_currentStage();
-    ESoundMode GetSoundModeValue();
-    void SetGlobalCheatStructure();
-    void SetupAllPlayersButtonsForMultiplayerGame();
-
-    unsigned char unknown0000[16];
-    unsigned char m_value10;
-    unsigned char unknown0011[5119];
-    MPShellView m_mp;
-    unsigned char unknown14cc[1296];
-};
-
-extern CShellMenu g_Shell;
 extern bool g_bInMultiplayerMode;
 extern int g_NumPlayers;
 
@@ -477,20 +444,20 @@ void Gameloop_Init(void (*progress)(CSprite*, CSprite*, float), CSprite* backgro
         mission = g_Shell.Get_currentMission();
         stage = g_Shell.Get_currentStage();
     }
-    MPShellView* mp;
-    MPShellView* info;
+    MPSettingsView* mp;
+    MPSettingsView* info;
     info = mp = &g_Shell.m_mp;
-    g_bInMultiplayerMode = mp->active != 0;
+    g_bInMultiplayerMode = mp->multiplayer != 0;
     if (g_bInMultiplayerMode) {
         mission = g_Shell.m_mp.mission = mp->mission;
         stage = g_Shell.m_mp.stage = mp->stage;
-        g_NumPlayers = mp->numPlayers;
+        g_NumPlayers = mp->activeWindowCount;
         g_levelWeaponSetID = mp->weaponSetID;
     } else {
         g_NumPlayers = 1;
     }
     SoundClose();
-    SoundInit(g_Shell.GetSoundModeValue());
+    SoundInit((ESoundMode)g_Shell.GetSoundModeValue());
     progress(0, bar, 0.1f);
     progress(0, bar, 0.1f);
     g_Shell.SetGlobalCheatStructure();
@@ -514,7 +481,7 @@ void Gameloop_Init(void (*progress)(CSprite*, CSprite*, float), CSprite* backgro
     progress(0, bar, 0.4f);
     progress(0, bar, 0.4f);
     g_inputMgr.SetKeymap(0, g_config_keymap);
-    if (mp->active == 0) {
+    if (mp->multiplayer == 0) {
         g_ControllerConfig.m_player = 0;
         g_ControllerConfig.SetupButtonsForGame();
     } else {
@@ -548,7 +515,7 @@ void Gameloop_Init(void (*progress)(CSprite*, CSprite*, float), CSprite* backgro
         int i;
         int count;
         for (i = 0, count = 0; i < 4; i++) {
-            if (info->controllers[i] != -1) {
+            if (info->activePlayers[i] != -1) {
                 g_pPlayers[count] = new CPlayerObject;
                 g_pPlayers[count]->Init();
                 g_pPlayers[count]->m_playerIndex = count;
@@ -556,8 +523,8 @@ void Gameloop_Init(void (*progress)(CSprite*, CSprite*, float), CSprite* backgro
                     g_pPlayers[count]->SetViewports(count, count);
                 else
                     g_pPlayers[count]->SetViewports(i, count);
-                g_pPlayers[count]->m_controller = info->controllers[i];
-                g_inputMgr.SetKeymap(info->controllers[i], &g_config_keymap[info->controllers[i]]);
+                g_pPlayers[count]->m_controller = info->activePlayers[i];
+                g_inputMgr.SetKeymap(info->activePlayers[i], &g_config_keymap[info->activePlayers[i]]);
                 FindPlayerStartTriggerAndCreatePlayer(false, count);
                 g_pPlayers[count]->InitMultiplayer(&info->players[i], false);
                 g_scene.AddPlayer(g_pPlayers[count]);
@@ -625,7 +592,7 @@ void LoadLevelSettings() {
     char* time = umTable.GetText(index + 476);
     SetLandmarkStampString(landmark);
     SetTimeStampString(time);
-    g_Shell.m_value10 = TLT_RESOURCE_DATA(TLTLevelResource, level)->pair258.value;
+    g_Shell.m_enemyCount = TLT_RESOURCE_DATA(TLTLevelResource, level)->pair258.value;
     for (i = 0; i < g_NumPlayers; i++) {
         CPlayerObject* player = g_pPlayers[i];
         player->m_camera.SetNear(valueA);

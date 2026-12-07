@@ -62,7 +62,7 @@ int CShellMenu::Get_NumPlayers() {
         count++;
     if (m_activeWindows[3] != 0)
         count++;
-    m_activeWindowCount = count;
+    m_mp.activeWindowCount = count;
     return count;
 }
 
@@ -95,95 +95,95 @@ void CShellMenu::Save_ActiveWindowsFromIStudio(int* windows) {
         count++;
     if (m_activeWindows[3] != 0)
         count++;
-    m_activeWindowCount = count;
+    m_mp.activeWindowCount = count;
 }
 
 void CShellMenu::SetActivePlayers(int* windows) {
     for (int i = 0; i < 4; i++) {
         if (g_inputMgr.IsReady(i) && windows[i] != 0)
-            m_teams[i] = i;
+            m_mp.activePlayers[i] = i;
         else
-            m_teams[i] = -1;
+            m_mp.activePlayers[i] = -1;
     }
 }
 
 void CShellMenu::PassMultiPlayerLevelSettingsToIStudio(int* out) {
     int values[6];
-    values[0] = m_weaponSetID;
-    values[1] = m_mpStage;
-    values[2] = m_timeLimit;
-    values[3] = m_scoreLimit;
-    values[4] = m_friendlyFire;
-    values[5] = m_musicTrack;
+    values[0] = m_mp.weaponSetID;
+    values[1] = m_mp.stage;
+    values[2] = m_mp.timeLimit;
+    values[3] = m_mp.scoreLimit;
+    values[4] = m_mp.friendlyFire;
+    values[5] = m_mp.musicTrack;
     memcpy(out, values, sizeof(values));
 }
 
 void CShellMenu::SetupMultiPlayerLevelSettings(int* in) {
-    m_weaponSetID = in[0];
-    m_mpStage = in[1];
-    m_timeLimit = in[2];
-    m_scoreLimit = in[3];
-    m_friendlyFire = in[4];
-    m_musicTrack = in[5];
-    if (m_timeLimit > 0)
-        m_timeLimitOn = 1;
+    m_mp.weaponSetID = in[0];
+    m_mp.stage = in[1];
+    m_mp.timeLimit = in[2];
+    m_mp.scoreLimit = in[3];
+    m_mp.friendlyFire = in[4];
+    m_mp.musicTrack = in[5];
+    if (m_mp.timeLimit > 0)
+        m_mp.timeLimitOn = 1;
     else
-        m_timeLimitOn = 0;
-    if (m_scoreLimit > 0)
-        m_useScoreLimit = 1;
+        m_mp.timeLimitOn = 0;
+    if (m_mp.scoreLimit > 0)
+        m_mp.useScoreLimit = 1;
     else
-        m_useScoreLimit = 0;
+        m_mp.useScoreLimit = 0;
 }
 
 int CShellMenu::PassPlayersMultiPlayerControllerValue(int player) {
-    return m_players[player].controller;
+    return m_mp.players[player].controller;
 }
 
 void CShellMenu::SetupPlayersMultiPlayerControllerValue(int player, int value) {
-    m_players[player].controller = value;
+    m_mp.players[player].controller = value;
 }
 
 int CShellMenu::PassPlayersModelAndTeamColorSettingForMultiplayer(int player, int* out) {
     int values[2];
-    values[0] = m_players[player].character;
-    values[1] = m_players[player].id;
+    values[0] = m_mp.players[player].character;
+    values[1] = m_mp.players[player].id;
     memcpy(out, values, sizeof(values));
     return 2;
 }
 
 void CShellMenu::SetupPlayersModelAndTeamColorSettingForMultiplayer(int player, int* in) {
-    m_players[player].character = in[0];
-    m_players[player].id = in[1];
+    m_mp.players[player].character = in[0];
+    m_mp.players[player].id = in[1];
 }
 
 void CShellMenu::PassPlayersMultiPlayerName(int player, char* out) {
-    strcpy(out, m_players[player].name);
+    strcpy(out, m_mp.players[player].name);
 }
 
 void CShellMenu::SetupPlayersMultiPlayerName(int player, char* name) {
     name[10] = 0;
-    strcpy(m_players[player].name, name);
+    strcpy(m_mp.players[player].name, name);
 }
 
 int CShellMenu::PassPlayersAdvancedMultiPlayerSettingToIStudio(int player, int* out) {
     int values[6];
-    values[0] = m_players[player].advanced[0];
-    values[1] = m_players[player].advanced[1];
-    values[2] = m_players[player].advanced[2];
-    values[3] = m_players[player].advanced[3];
-    values[4] = m_players[player].advanced[4];
-    values[5] = m_handicaps[player];
+    values[0] = m_mp.players[player].advanced[0];
+    values[1] = m_mp.players[player].advanced[1];
+    values[2] = m_mp.players[player].advanced[2];
+    values[3] = m_mp.players[player].advanced[3];
+    values[4] = m_mp.players[player].advanced[4];
+    values[5] = m_mp.handicaps[player];
     memcpy(out, values, sizeof(values));
     return 6;
 }
 
 void CShellMenu::SetupPlayersAdvancedMultiPlayerSettings(int player, int* in) {
-    m_players[player].advanced[0] = in[0];
-    m_players[player].advanced[1] = in[1];
-    m_players[player].advanced[2] = in[2];
-    m_players[player].advanced[3] = in[3];
-    m_players[player].advanced[4] = in[4];
-    m_handicaps[player] = in[5];
+    m_mp.players[player].advanced[0] = in[0];
+    m_mp.players[player].advanced[1] = in[1];
+    m_mp.players[player].advanced[2] = in[2];
+    m_mp.players[player].advanced[3] = in[3];
+    m_mp.players[player].advanced[4] = in[4];
+    m_mp.handicaps[player] = in[5];
 }
 
 int CShellMenu::GetSoundModeValue() {

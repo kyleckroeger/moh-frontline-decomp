@@ -78,20 +78,20 @@ inline void CShellMenu::ResetPlayers() {
 
 inline void CShellMenu::ResetPlayer(int player) {
     unsigned short index = player;
-    m_players[index].advanced[0] = 0;
-    m_players[index].advanced[1] = 1;
-    m_players[index].advanced[2] = 0;
-    m_players[index].advanced[3] = 1;
-    m_players[index].advanced[4] = 1;
-    m_players[index].id = index;
-    m_players[index].character = index;
-    m_players[index].controller = 1;
-    m_handicaps[index] = 100;
-    m_teams[0] = -1;
-    m_teams[1] = -1;
-    m_teams[2] = -1;
-    m_teams[3] = -1;
-    sprintf(m_players[index].name, "PLAYER %d", index + 1);
+    m_mp.players[index].advanced[0] = 0;
+    m_mp.players[index].advanced[1] = 1;
+    m_mp.players[index].advanced[2] = 0;
+    m_mp.players[index].advanced[3] = 1;
+    m_mp.players[index].advanced[4] = 1;
+    m_mp.players[index].id = index;
+    m_mp.players[index].character = index;
+    m_mp.players[index].controller = 1;
+    m_mp.handicaps[index] = 100;
+    m_mp.activePlayers[0] = -1;
+    m_mp.activePlayers[1] = -1;
+    m_mp.activePlayers[2] = -1;
+    m_mp.activePlayers[3] = -1;
+    sprintf(m_mp.players[index].name, "PLAYER %d", index + 1);
 }
 
 CShellMenu::CShellMenu() {
@@ -185,23 +185,23 @@ CShellMenu::CShellMenu() {
     m_mpStats[2].lastShooter = -1;
     m_mpStats[3].lastShooter = -1;
     ResetPlayers();
-    m_weaponSetID = 1;
-    m_mpStage = 1;
-    m_timeLimit = 0;
-    m_scoreLimit = 10;
-    m_friendlyFire = 1;
-    m_musicTrack = 1;
-    m_multiplayer = 0;
-    m_activeWindowCount = 0;
-    m_mpMission = 7;
-    if (m_timeLimit > 0)
-        m_timeLimitOn = 1;
+    m_mp.weaponSetID = 1;
+    m_mp.stage = 1;
+    m_mp.timeLimit = 0;
+    m_mp.scoreLimit = 10;
+    m_mp.friendlyFire = 1;
+    m_mp.musicTrack = 1;
+    m_mp.multiplayer = 0;
+    m_mp.activeWindowCount = 0;
+    m_mp.mission = 7;
+    if (m_mp.timeLimit > 0)
+        m_mp.timeLimitOn = 1;
     else
-        m_timeLimitOn = 0;
-    if (m_scoreLimit > 0)
-        m_useScoreLimit = 1;
+        m_mp.timeLimitOn = 0;
+    if (m_mp.scoreLimit > 0)
+        m_mp.useScoreLimit = 1;
     else
-        m_useScoreLimit = 0;
+        m_mp.useScoreLimit = 0;
     memset(m_mpStats, 0, sizeof(m_mpStats));
     m_mpStats[0].lastShooter = -1;
     m_mpStats[1].lastShooter = -1;

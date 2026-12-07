@@ -116,7 +116,7 @@ int PlaySoundFromTriggerOrObject(TriggerObject_struct* trigger, BSObject* script
     if (type == -1 && sound == 82 && node && node->AsPlayerObject()) {
         if (g_bInMultiplayerMode) {
             int index = node->AsPlayerObject()->m_viewport;
-            switch (g_Shell.m_players[index].character) {
+            switch (g_Shell.m_mp.players[index].character) {
             case 5:
             case 7:
             case 8:

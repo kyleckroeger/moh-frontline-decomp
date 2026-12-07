@@ -120,22 +120,22 @@ void CShellMenu::Add_MPPlayerKilled(int killer, int victim) {
     }
     m_mpStats[killer].score = m_mpStats[killer].kills - m_mpStats[killer].teamKills;
     total = 0;
-    for (int i = 0; i < m_activeWindowCount; i++) {
+    for (int i = 0; i < m_mp.activeWindowCount; i++) {
         if (team == g_scene.GetPlayer(i)->GetTeam())
             total += m_mpStats[i].score;
     }
-    for (int i = 0; i < m_activeWindowCount; i++) {
+    for (int i = 0; i < m_mp.activeWindowCount; i++) {
         if (team == g_scene.GetPlayer(i)->GetTeam())
             m_mpStats[i].teamScore = total;
     }
-    if (m_useScoreLimit && m_scoreLimit <= total)
+    if (m_mp.useScoreLimit && m_mp.scoreLimit <= total)
         g_bMPEndLevel = 1;
     int best = -32767;
-    for (int i = 0; i < m_activeWindowCount; i++) {
+    for (int i = 0; i < m_mp.activeWindowCount; i++) {
         if (m_mpStats[i].teamScore > best)
             best = m_mpStats[i].teamScore;
     }
-    for (int i = 0; i < m_activeWindowCount; i++) {
+    for (int i = 0; i < m_mp.activeWindowCount; i++) {
         if (m_mpStats[i].teamScore == best)
             m_mpStats[i].winner = true;
         else

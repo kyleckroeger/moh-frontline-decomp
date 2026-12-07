@@ -131,8 +131,8 @@ void BIFunc_LoadOneShotSoundBank(int** stack, void*) {
     int mission;
     int level;
     if (g_bInMultiplayerMode) {
-        mission = g_Shell.m_mpMission;
-        level = g_Shell.m_mpStage;
+        mission = g_Shell.m_mp.mission;
+        level = g_Shell.m_mp.stage;
     } else {
         mission = g_Shell.Get_currentMission();
         level = g_Shell.Get_currentStage();

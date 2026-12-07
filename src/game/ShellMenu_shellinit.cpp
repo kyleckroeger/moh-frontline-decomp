@@ -128,7 +128,7 @@ void CShellMenu::ShellInit(unsigned long time) {
     unsigned long screen = 0;
     if (m_dataLoaded) {
         m_messages.Load("data\\chars.bum", "data\\binum.bum");
-        if (!m_multiplayer) {
+        if (!m_mp.multiplayer) {
             screen = m_complete ? 14 : 15;
             if (m_complete) {
                 unsigned char last[7];
@@ -175,12 +175,12 @@ void CShellMenu::ShellInit(unsigned long time) {
         GetNextLevel();
     g_ControllerConfig.m_messages = &m_messages;
     g_ControllerConfig.Init();
-    m_multiplayer = 0;
+    m_mp.multiplayer = 0;
     if (!m_dataLoaded) {
-        m_handicaps[0] = 100;
-        m_handicaps[1] = 100;
-        m_handicaps[2] = 100;
-        m_handicaps[3] = 100;
+        m_mp.handicaps[0] = 100;
+        m_mp.handicaps[1] = 100;
+        m_mp.handicaps[2] = 100;
+        m_mp.handicaps[3] = 100;
     }
     memset(m_mpStats, 0, sizeof(m_mpStats));
     m_mpStats[0].lastShooter = -1;

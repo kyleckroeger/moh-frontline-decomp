@@ -136,7 +136,7 @@ void CPlayerObject::Respawn() {
             MOH_mechanic_Struct* core = (MOH_mechanic_Struct*)script->trigger->core; // the player's record
             unsigned int* data = (unsigned int*)script->user->GetScriptData();
             if (g_bInMultiplayerMode)
-                *data = g_Shell.m_handicaps[m_controller];
+                *data = g_Shell.m_mp.handicaps[m_controller];
             else if (core)
                 *data = core->health;
             else
@@ -210,7 +210,7 @@ void CPlayerObject::Respawn() {
         m_value760 = -1;
         m_pitch = 0.0f;
         g_inputMgr.m_rumble[m_viewport] = 0;
-        InitMultiplayer((MPPlayerData*)&g_Shell.m_players[m_controller], true);
+        InitMultiplayer(&g_Shell.m_mp.players[m_controller], true);
         RestartPlayer(m_playerIndex);
     }
 }
@@ -248,8 +248,8 @@ void CPlayerObject::Init() {
         int mission;
         int stage;
         if (g_bInMultiplayerMode) {
-            mission = g_Shell.m_mpMission;
-            stage = g_Shell.m_mpStage;
+            mission = g_Shell.m_mp.mission;
+            stage = g_Shell.m_mp.stage;
         } else {
             mission = g_Shell.Get_currentMission();
             stage = g_Shell.Get_currentStage();

@@ -227,7 +227,7 @@ bool CPlayerObject::AddHealth(int crc, int amount, void* dump) {
         if (properties && data) {
             int maximum;
             if (g_bInMultiplayerMode)
-                maximum = g_Shell.m_handicaps[m_controller];
+                maximum = g_Shell.m_mp.handicaps[m_controller];
             else
                 maximum = properties->health;
             int health = data->m_health + amount;

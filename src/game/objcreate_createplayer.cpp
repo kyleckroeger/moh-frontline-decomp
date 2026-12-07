@@ -70,8 +70,8 @@ BSGO_Player* CreatePlayer(TriggerObject_struct* trigger, int index) {
     script->m_proximityData[3] = 0;
     script->m_proximityData[2] = 0;
     if (g_bInMultiplayerMode) {
-        mission = g_Shell.m_mpMission;
-        stage = g_Shell.m_mpStage;
+        mission = g_Shell.m_mp.mission;
+        stage = g_Shell.m_mp.stage;
     } else {
         mission = g_Shell.Get_currentMission();
         stage = g_Shell.Get_currentStage();
@@ -95,7 +95,7 @@ BSGO_Player* CreatePlayer(TriggerObject_struct* trigger, int index) {
             break;
         }
     } else if (g_bInMultiplayerMode) {
-        health = g_Shell.m_handicaps[player->m_controller];
+        health = g_Shell.m_mp.handicaps[player->m_controller];
     } else {
         health = record->health;
     }

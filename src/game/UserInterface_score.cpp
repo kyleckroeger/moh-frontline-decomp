@@ -283,8 +283,8 @@ void UserInterface::DrawScore() {
     int top = (int)(height * g_viewport.top);
     int left = (int)(width * g_viewport.left);
     MPPlayerStatsView* stats = g_Shell.GetMPPlayerStats(m_player);
-    if (g_Shell.m_useScoreLimit)
-        sprintf(buffer, "%d / %d", stats->teamScore, g_Shell.m_scoreLimit);
+    if (g_Shell.m_mp.useScoreLimit)
+        sprintf(buffer, "%d / %d", stats->teamScore, g_Shell.m_mp.scoreLimit);
     else
         sprintf(buffer, "%d", stats->teamScore);
     float scaleX;

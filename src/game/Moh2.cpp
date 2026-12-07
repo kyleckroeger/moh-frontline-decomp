@@ -366,56 +366,7 @@ public:
 };
 
 enum ESoundMode {};
-struct MPPlayerData {
-    unsigned char unknown00[28];
-};
-
-struct MPShellView {
-    int active;
-    int numPlayers;
-    int weaponSetID;
-    int mission;
-    int stage;
-    int timeLimit;
-    unsigned char unknown18[4];
-    int timeLimitOn;
-    unsigned char unknown20[28];
-    MPPlayerData players[4];
-    int controllers[4];
-};
-class CShellMenu {
-public:
-    CShellMenu();
-    ~CShellMenu();
-    unsigned int Get_currentMission();
-    unsigned int Get_currentStage();
-    ESoundMode GetSoundModeValue();
-    bool CheckIfThisIsTheLastLevelForTheMission();
-    void ShutdownShell();
-    void ResetCurrentLevelStats();
-    void ResetLevelTimer();
-    static void InitControllerFromOptions();
-    void UpdateLevelTimer(CPlayerObject*, unsigned int);
-    void LoadData();
-    void ShellInit(unsigned long);
-    void ShellUpdate(unsigned long);
-    void ShellDraw(unsigned long);
-    bool bIsShellOn();
-    void TurnShellOn();
-    char* Get_LanguageSuffix();
-    void CalculateLevelStats();
-    void SaveData();
-
-    unsigned char unknown0000[15];
-    unsigned char m_value0f;
-    unsigned char unknown0010[5120];
-    MPShellView m_mp;
-    unsigned char unknown14cc[1056];
-    unsigned char m_skipMovies;
-    unsigned char unknown18ed[183];
-    unsigned char m_briefingLoaded;
-    unsigned char unknown19a5[55];
-};
+#include "game/CShellMenu.h"
 
 struct ConfigView {
     ConfigView() { value0c = 0; flag00 = 0; flag01 = 0; flag02 = 1; flag03 = 0; flag04 = 0; flag05 = 0; flag06 = 0; flag07 = 0; flag08 = 0; flag09 = 0; flag0a = 0; }
@@ -662,7 +613,7 @@ static void InitCORE(int mode) {
     CPublisher::Init(100);
     g_inputMgr.Init();
     g_inputMgr.SetKeymap(0, g_config_keymap);
-    SoundInit(g_Shell.GetSoundModeValue());
+    SoundInit((ESoundMode)g_Shell.GetSoundModeValue());
     g_screen.SetCurrent();
     g_screen.SetClearColor(CColor(0, 0, 0, 0x80));
     AnimSystem_Init();
@@ -733,7 +684,7 @@ static void RestartGame() {
     const char* name;
     LoadElf* elf;
     int flag;
-    bool last;
+    unsigned char last;
     WaitRenderList();
     WaitScreen();
     GXDrawDone();
@@ -742,7 +693,7 @@ static void RestartGame() {
     VIWaitForRetrace();
     name = "Moh2StubRelGC.elf";
     elf = LoadElf::Get();
-    flag = g_Shell.m_value0f != 0;
+    flag = g_Shell.m_complete != 0;
     paused = g_Pause.m_flag95;
     last = g_Shell.CheckIfThisIsTheLastLevelForTheMission();
     int reason;
@@ -808,7 +759,7 @@ static void DrawStatusScreen(CSprite* background, CSprite* bar, float progress) 
 
 inline int GetLevel(int& stage) {
     int mission;
-    if (g_Shell.m_mp.active) {
+    if (g_Shell.m_mp.multiplayer) {
         mission = g_Shell.m_mp.mission;
         stage = g_Shell.m_mp.stage;
     } else {
@@ -832,11 +783,11 @@ static void LoadTheGame() {
     MohDVDErrorTask(0, 0);
     screen.Unload();
     g_Shell.ShutdownShell();
-    if (g_Shell.m_briefingLoaded) TLT_UnLoadShellBriefingLogBigFile();
+    if (g_Shell.m_logLoaded) TLT_UnLoadShellBriefingLogBigFile();
     g_Shell.ResetCurrentLevelStats();
     g_Shell.ResetLevelTimer();
-    g_Shell.m_value0f = 0;
-    CShellMenu::InitControllerFromOptions();
+    g_Shell.m_complete = 0;
+    g_Shell.InitControllerFromOptions();
     Gameloop_Init(DrawStatusScreen, 0, &bar);
     WaitRenderList();
     SendRenderList();
@@ -941,16 +892,16 @@ static void GameLoop() {
     g_drawTime = 0;
     g_drawTime -= OSGetTick();
     if (g_bInMultiplayerMode) {
-        MPShellView* mp = &g_Shell.m_mp;
+        MPSettingsView* mp = &g_Shell.m_mp;
         int base = g_NumPlayers > 2 ? 2 : 0;
         int j = 0;
         for (int i = 0; i < g_NumPlayers; i++) {
-            while (mp->controllers[j++] == -1)
+            while (mp->activePlayers[j++] == -1)
                 ;
             if (g_NumPlayers < 3)
                 g_viewport = g_mpViewports[base + i];
             else
-                g_viewport = g_mpViewports[base + mp->controllers[j - 1]];
+                g_viewport = g_mpViewports[base + mp->activePlayers[j - 1]];
             g_viewport.SetViewport(g_screen);
             g_scene.SetCamera(&g_scene.GetPlayer(i)->m_camera);
             g_scene.Draw(g_viewport, g_screen, theRenderList, g_fog);
@@ -959,7 +910,7 @@ static void GameLoop() {
         }
         if (g_NumPlayers == 3 && !g_bMPEndLevel) {
             int k = 0;
-            while (mp->controllers[k++] != -1)
+            while (mp->activePlayers[k++] != -1)
                 ;
             g_viewport = g_mpViewports[base + k - 1];
             g_viewport.SetViewport(g_screen);
@@ -1010,7 +961,7 @@ static void GameLoop() {
         if (multiPlayerEndGameFadeOut.IsFading()) {
             SoundSetMasterVolume(127.0f * (1.0f - multiPlayerEndGameFadeOut.m_time / multiPlayerEndGameFadeOut.m_duration));
         } else {
-            g_Shell.m_value0f = 0;
+            g_Shell.m_complete = 0;
             g_uiGameState |= 1;
         }
     }
@@ -1043,7 +994,7 @@ int main() {
     g_Shell.LoadData();
     g_Shell.ShellInit(delta);
     g_inputMgr.SetKeymap(0, g_config_keymap);
-    if (!g_Shell.m_skipMovies) {
+    if (!g_Shell.m_dataLoaded) {
         RCMP_Initialize();
         sprintf(name, "data\\Movies\\ealogo%s.mpc", g_Shell.Get_LanguageSuffix());
         RCMP_PlayMovie(name, false);
@@ -1107,7 +1058,7 @@ int main() {
         g_uiGameState &= ~4;
         g_inputMgr.ResetActuatorState(0);
         g_inputMgr.Update(1.0f);
-        bool quit = g_Shell.m_value0f;
+        bool quit = g_Shell.m_complete;
         g_Shell.CalculateLevelStats();
         if (quit || (g_uiGameState & 8) || g_bInMultiplayerMode)
             break;

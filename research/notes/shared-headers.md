@@ -2917,3 +2917,20 @@ Left (details: scratch/port1/hA12/notes.md):
   with true/false). m_objectivesCompleted is `signed char` (levelstats sign-extends it). The level record's float is
   health (levelstats' view called it time; ShellMenu_levels defines Get/SetPlayersFinishedLevelHealth).
   header_change: every other CShellMenu.h user unchanged.
+- hB10 batch 2: CShellMenu's multiplayer settings (+0x1410..+0x14cc) are one 188-byte record, `MPSettingsView m_mp`:
+  Moh2 and mainloop_game take its address and read it through the pointer (mainloop_game passes &info->players[i] to
+  CPlayerObject::InitMultiplayer). Field names are the header's (multiplayer, activeWindowCount, weaponSetID, mission,
+  stage, timeLimit, scoreLimit, timeLimitOn, useScoreLimit, friendlyFire, musicTrack, handicaps, players);
+  +0x14bc was `m_teams` (the ctor's view) and is `activePlayers` (SetActivePlayers stores player i's controller or
+  -1; Moh2/mainloop called it controllers). MPPlayerView is renamed MPPlayerData, the name InitMultiplayer's mangled
+  name gives (player_respawn's `(MPPlayerData*)` cast is gone). m_shellOn is bool (bIsShellOn returns it unconverted).
+  Users respelled (one line each, image identical): ShellMenu_ctor/_levels/_mp/_shellinit, UserInterface_score,
+  bsbifunc_soundbank/_soundoffset, impact_dtor, objcreate_collvol/_createplayer/_german, player_bullet, player_health,
+  player_respawn, sound.
+  Moved onto CShellMenu.h: Moh2 and mainloop_game (their MPShellView views gone; GetSoundModeValue stays int, the
+  callers write `(ESoundMode)` (ruling 10); Moh2's `last` local is unsigned char, as the definer's result:
+  ShellMenu_lastlevel's `rlwinm` truncation shows it returns unsigned char, not bool), ShellMenu_shelloff (its +0x28
+  options view is m_audio; its owned objects with a virtual destructor are m_sprite/m_font, deleted through
+  CSprite.h/CFont.h).
+  (ay) answered: Moh2 calls InitControllerFromOptions through g_Shell (`g_Shell.InitControllerFromOptions()`): r3 is
+  &g_Shell already (the preceding `m_complete = 0` store uses it), so the member call keeps the bytes; no mismatch.
