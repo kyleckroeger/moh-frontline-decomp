@@ -24,6 +24,24 @@
 //     tools change (or the unit pools .data and only the immediates must match).
 // Not in this TU: the weak fast_vec<CLight*> copies of the tail span (ctor, push_back, begin, end,
 // size, reserve, dtor), which only head code (Draw/DrawNode) instantiates; `template class` emits none.
+// mI2 2026-12-07 (decision (ch), scratch/loop11/mI2/x): with the real head code compiled in as unplaced
+// file duplicates at the end of this TU (row 60's DrawNode draft on file-local node views, IntersectNode and
+// DrawNodeShadows on the shared headers, the shadow bins' IsUsed/Link/Render/Init) plus a TU-local
+// `inline IVolume* IVolume::Create() const { return 0; }` (cb), the .data order is the original's except
+// one thing: CUcodeRenderBin's table (with its [CRenderBinData, CRenderBin] base list) comes after
+// CCptShadowBin's instead of between IVolume's and CRenderBin's, so the sinit's four immediates stay off.
+// Any function that constructs a CUcodeRenderBin compiled in the head fixes it (`{ CUcodeRenderBin u; }`
+// anywhere after DrawNode in this file's source order), but that is the declined probe (cc), and no real
+// head function constructs one. Tried without effect: the static objects defined at the shadow bins'
+// position; ~CUcodeRenderBin defined out of class (inline or __declspec(weak)) there. In the original the
+// weak ~CUcodeRenderBin is emitted right after CCptShadowBin::Render (0x80074304) and ~CPTMaterial /
+// ~CRenderBin right after CCPTMatBin::Render, i.e. the original compiler generated the bases' weak tables
+// when the bins' key functions were compiled; this TU (and every probe-free variant) generates them only
+// where an inlined constructor needs their destructors for clean-up (CCompartment::Init, the sinit).
+// Also: on DwiContainers.h's fast_vec, DrawNode inlines every fast_vec<CLight*> member (the original calls
+// ctor/size/reserve/begin/push_back/end/dtor out of line), so DrawNode doesn't supply the tail's weak
+// fast_vec copies either; a row-4 unit would place only the sinit and ~CSPRStack (0x80077178..0x8007761c)
+// with every other tail function a file duplicate.
 #define GAME_SDK_NO_LIBC
 #include <dolphin/os.h>
 #include <dolphin/gx.h>
