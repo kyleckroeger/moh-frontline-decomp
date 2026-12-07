@@ -69,21 +69,11 @@ int ASYNCFILE_getstatus(int);
 int ASYNCFILE_release(int, int*, int*);
 }
 
-struct SurfaceView {
-    unsigned char unknown00[12];
-    signed int m_surface : 11;
-    signed int m_texSwap : 11;
-    unsigned int m_rest : 10;
-};
 
 /* inferred: a collision contact (normal, position, surface, object) */
-struct SClsnContact {
-    CVector3 m_normal;
-    CVector3 m_position;
-    unsigned char unknown20[4];
-    SurfaceView* m_surface;
-    CCDBObject* m_object;
-};
+#include "game/CDBFile.h"
+#include "game/SClsnContact.h"
+
 
 #include "game/CCollision.h"
 
@@ -747,17 +737,17 @@ void CWorldObject::HandleBulletCollision(CBullet* bullet, const CCollision& coll
     CompartmentNode* node;
     CompartmentNode* end;
     bool enabled;
-    SurfaceView* surface;
+    const CDBTri* surface;
     enabled = true;
     contact = collision.m_contacts;
-    surface = contact->m_surface;
-    if (surface->m_texSwap >= 0) {
+    surface = contact->m_tri;
+    if (surface->m_info.m_word.m_index >= 0) {
         end = &m_compartments.m_head;
         for (node = m_compartments.m_head.m_next; node != end; node = node->m_next) {
             if (contact->m_object == node->m_data.GetCDBObject()) {
-                enabled = !node->m_data.TextureSwapCollisionDisabled(surface->m_texSwap);
+                enabled = !node->m_data.TextureSwapCollisionDisabled(surface->m_info.m_word.m_index);
                 if (enabled)
-                    node->m_data.TextureSwap(surface->m_texSwap);
+                    node->m_data.TextureSwap(surface->m_info.m_word.m_index);
                 break;
             }
         }
@@ -792,10 +782,10 @@ void CWorldObject::HandleBulletCollision(CBullet* bullet, const CCollision& coll
         matrix.SetUp(up);
         matrix.SetPos(contact->m_position);
         bool projectile = bullet->AsProjectile() != 0;
-        if (surface->m_surface >= 0) {
-            bool shootThru = CSurfaceType::IsShootThru(surface->m_surface);
+        if (surface->m_info.m_word.m_other >= 0) {
+            bool shootThru = CSurfaceType::IsShootThru(surface->m_info.m_word.m_other);
             if (projectile || shootThru) {
-                int crc = CSurfaceType::GetParticleCRC(surface->m_surface);
+                int crc = CSurfaceType::GetParticleCRC(surface->m_info.m_word.m_other);
                 if (crc) {
                     ParticleSystemView* system = (ParticleSystemView*)(CParticleSystem::Create(crc));
                     if (system)
@@ -803,10 +793,10 @@ void CWorldObject::HandleBulletCollision(CBullet* bullet, const CCollision& coll
                 }
             }
             if (projectile) {
-                if (CSurfaceType::GetDecalIndex(surface->m_surface) != -1)
+                if (CSurfaceType::GetDecalIndex(surface->m_info.m_word.m_other) != -1)
                     g_BulletDecalManager.AddBulletDecal(collision, decal);
             }
-            int sound = CSurfaceType::GetSoundIndex(surface->m_surface);
+            int sound = CSurfaceType::GetSoundIndex(surface->m_info.m_word.m_other);
             if (sound) {
                 PlayBackgroundImpactSound(bullet, sound);
                 CAIFilterObject* filter = 0;

@@ -34,7 +34,8 @@
     "on"
   ],
   "include_dirs": [
-    "include/dolphin-sdk/libc"
+    "include/dolphin-sdk/libc",
+    "include"
   ],
   "strip_unused": true,
   "source_root": "src/game",
@@ -87,11 +88,9 @@
   "original_file_index": 3304,
   "stripped_sections": [
     "extab",
-    "extabindex",
-    ".data"
+    "extabindex"
   ],
   "weak_duplicates": [
-    "__dt__7IVolumeFv",
-    "__vt__7IVolume"
+    "__dt__7IVolumeFv"
   ]
 }

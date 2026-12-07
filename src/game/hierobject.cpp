@@ -90,14 +90,8 @@ struct ExtentNodeView {
 
 
 /* a collision contact: position, collision state, next contact */
-struct SClsnContact {
-    unsigned char unknown00[16];
-    CVector3 m_position;
-    unsigned char unknown20[4];
-    int m_state;
-    unsigned char unknown28[4];
-    SClsnContact* m_next;
-};
+#include "game/SClsnContact.h"
+
 
 #include "game/CCollision.h"
 
@@ -488,7 +482,7 @@ void CHierObject::OnCollision(const CCollision& collision) {
         return;
     if (m_isRoot) {
         for (SClsnContact* contact = collision.m_contacts; contact; contact = contact->m_next)
-            SetHierCollisionState(contact->m_state);
+            SetHierCollisionState(contact->m_part);
         AttemptCollisionDamage(collision);
     }
     if (m_active) {

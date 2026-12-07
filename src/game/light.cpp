@@ -81,19 +81,8 @@ class CAnimatedVolume;
 
 
 /* the sphere volume, built on the stack for the visibility test */
-class CVolSphere : public IVolume {
-public:
-    virtual ~CVolSphere();
-    bool TestVisibility(CDrawContext&) const;
-    CVolSphere(const CVector3& center, float radius) {
-        m_radius = radius;
-        m_center = center;
-    }
+#include "game/CVolSphere.h"
 
-    unsigned char unknown04[8];
-    float m_radius;
-    CVector3 m_center;
-} __attribute__((aligned(16)));
 
 class CLight : public IMovingSceneNode {
 public:

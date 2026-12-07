@@ -23,7 +23,7 @@
 // IMovingSceneNode with its virtual functions in the order of
 // __vt__13CStaticObject up to AsHierTankObject at +328 (the unnamed entry at
 // +300 as a placeholder), CLight is the shared header's (its own SetTMLocalToWorld), the world
-// bounding volume view (its centre at +64) is inferred, the trigger and
+// bounding volume of type 3 is read as a CVolBox (its centre at +64; the type is inferred), the trigger and
 // script-object views are inferred, CMatrix's constructor is an inline view
 // (initialising the class once); CParticleSystem comes from the shared
 // game/CParticleSystem.h (the rotation is read through its GetLocalToWorld),
@@ -58,10 +58,9 @@ struct CAIDoodad;
 #include "game/IMovingSceneNode.h"
 
 
-struct IVolume {
-    unsigned char unknown00[64];
-    CVector3 center;
-};
+#include "game/IVolume.h"
+#include "game/CVolBox.h"
+
 
 class BPDLightVolume;
 
@@ -156,7 +155,7 @@ void BIFunc_CreateParticleSystemByType(int** stack, void* object) {
         if (node->AsStaticObject() && !node->AsStaticObject()->AsThrownObject() && !node->AsStaticObject()->AsHierTankObject()) {
             const IVolume* volume = node->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
             if (volume)
-                matrix.SetPos(volume->center);
+                matrix.SetPos(static_cast<const CVolBox*>(volume)->m_center);
         }
     } else {
         MOH_core_Struct* core = g_pBSObject->triggerObject->core;

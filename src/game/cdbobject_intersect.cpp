@@ -103,17 +103,8 @@ float GetDistanceFromPlane(const CPlane&, const CVolCapsule&);
 
 /* CCDBObject's destructor (defined elsewhere) is declared first so its table
    is not emitted here. */
-class CCDBObject : public IVolume {
-public:
-    virtual ~CCDBObject();
-    void GetIntersectingTris(dwi::fast_vec<const CDBTri*>&, const CVolSphere&) const;
+#include "game/CCDBObject.h"
 
-    // Inferred: the database's root branch node at +48.
-    struct CDBView {
-        unsigned char unknown00[48];
-        const CDBBranchNode* m_root;
-    }* m_data;
-};
 
 namespace dwi {
 // Inferred: dwi's linear search (the library has find_if and copy).
@@ -153,7 +144,7 @@ void CCDBObject::GetIntersectingTris(dwi::fast_vec<const CDBTri*>& tris, const C
     OSGetTick();
     const CDBBranchNode* storage[20];
     dwi::fast_vec<const CDBBranchNode*> stack(storage, 20, 11);
-    stack.push_back(m_data->m_root);
+    stack.push_back(m_db->m_branches);  // the root branch node (+0x30)
     while (stack.size() != 0) {
         const CDBBranchNode* node = stack.back();
         stack.pop_back();

@@ -79,24 +79,10 @@ extern ConfigView g_config;
 
 #include "game/CSurfaceType.h"
 
-struct SurfaceView {
-    unsigned char unknown00[12];
-    short m_type : 11;
-};
+/* the contact's triangle: its surface type is the info word's top 11 bits */
+#include "game/CDBFile.h"
+#include "game/SClsnContact.h"
 
-/* inferred: a contact of a collision: its normal, position, body part or surface, and the
-   next contact */
-struct SClsnContact {
-    CVector3 m_normal;
-    CVector3 m_position;
-    unsigned char unknown20[4];
-    union {
-        int m_part;
-        SurfaceView* m_surface;
-    };
-    unsigned char unknown28[4];
-    SClsnContact* m_next;
-};
 
 /* inferred: the collision's two objects, its time and its contact list */
 #include "game/CCollision.h"
@@ -510,8 +496,8 @@ float CAnimObject::DetectGround() {
             m_falling = false;
         }
         m_surfaceSound = 1;
-        if (collision.m_contacts && collision.m_contacts->m_surface && collision.m_contacts->m_surface->m_type >= 0)
-            m_surfaceSound = CSurfaceType::GetSoundIndex(collision.m_contacts->m_surface->m_type);
+        if (collision.m_contacts && collision.m_contacts->m_tri && collision.m_contacts->m_tri->m_info.m_word.m_other >= 0)
+            m_surfaceSound = CSurfaceType::GetSoundIndex(collision.m_contacts->m_tri->m_info.m_word.m_other);
     }
     return ground;
 }

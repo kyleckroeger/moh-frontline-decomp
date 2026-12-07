@@ -4052,3 +4052,23 @@ has its own m_position).
 - fiber (CVolFiber's defining file) onto CVolFiber.h. The header gains what fiber.cpp defines or uses: the
   out-of-line copy constructor (__ct__9CVolFiberFRC9CVolFiber) and Set (Set__9CVolFiberF8CVector38CVector3), and
   the inline empty default constructor Create uses (no symbol). header_change: all 22 other includers VERIFIED.
+
+### scene_query, cdbobject_ctor, cdbobject_intersect onto CCDBObject.h; hierobject, anim_obj, world_object onto SClsnContact.h; bsbifunc_particle, light (hA16, 2026-12-07)
+- scene_query: CCDBObject.h needs CVector3 complete, so CVector3.h is included before it. VERIFIED.
+- cdbobject_ctor: its config gains the `include` directory (it had only the libc one); the members are the header's
+  m_min/m_max (its view called them data08/data18, 16-byte doubleword-pair vectors: the CVector3 union copy is the
+  same code); IVolume's table is no longer compiled (IVolume's key function, (aj)), so it leaves weak_duplicates
+  (fixweak). VERIFIED.
+- bsbifunc_particle onto IVolume.h: its bounding-volume view (centre at +64) is the type-3 world volume read as a
+  CVolBox (`static_cast<const CVolBox*>(volume)->m_center`, a real downcast, decision (ao)); relabelled.
+- hierobject, anim_obj, world_object onto SClsnContact.h. The contact's +0x24 is the triangle (`const CDBTri*
+  m_tri`) or the body part (`int m_part`): hierobject passes `contact->m_part` (its view's m_state); anim_obj and
+  world_object read the triangle's info word through CDBFile.h (`m_tri->m_info.m_word.m_other`, the surface type,
+  and `.m_index`, the texture-swap index) instead of their SurfaceView records (anim_obj's `short m_type : 11`
+  compiles the same as the header's int bit-field). anim_obj and world_object relabelled. CDBTriTexIndex's
+  `m_other` is the surface type in every reader; a rename to m_surface is a byte-neutral follow-up.
+- cdbobject_intersect onto CCDBObject.h: its view's database record put "the root branch node" at +48; that is
+  CDBFile.h's CDB::m_branches (the first branch is the root), read through the header's m_db.
+Parked under (bl): csg_volume SClsnContact (the header's AddContact(contact, index) inline is its code exactly,
+but the original places SClsnContact's weak constructor in this fragment and the header's in-class `{}` is inlined).
+- light onto CVolSphere.h too (its view's (const CVector3&, float) constructor is the header's (CVector3, float) one at the call site; relabelled).
