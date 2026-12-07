@@ -332,6 +332,32 @@ hA9 done 12-07 (47f6bb5e pc-hazards.md, 3bd9613b Unlink, ed30b155 BSGO_Player sp
      regenerated layout tables (views.json, classes.tsv, conflicts.tsv) are rebuilt on a clean tree and landed by the
      next header agent (decision (a)).
 
+## Overnight queue (2026-12-07, maintainer asleep ~8 h)
+
+Same rules as "Unattended run" below: up to 4 agents; an agent that lands something is relaunched fresh on its line (it
+reads its predecessor's notes.md); one that stops with nothing landed and no new lead is not relaunched, and its slot
+goes to the next queue entry. Agents killed by a usage limit are resumed (SendMessage) after the reset. Reversible
+choices: the coordinator decides and records them here as lettered decisions; policy questions are queued as numbered
+questions. Nothing is pushed. Wait loops never use `pgrep -f PATTERN`.
+
+Slots and queue, in order:
+1. hA line (hA10 running): CStaticObject's own methods (static_obj_*), hearingvolume, layout tables, then the per-unit
+   CVector3/CMatrix/ISceneNode losses.
+2. hB line (hB8 running): fixweak.py as a tool, cheats header, GetSlotWeapon, CBullet weak copies, objcreate_german, the
+   13 CWeapon views, CParticleSystem/CDrawContext/volume leftovers.
+3. mD (matching, whole-file merges): player.cpp first (it lands InitMultiplayer, row 91, 1,220 B at score 0, and owns
+   player's file statics); measure which player fragments are still unmatched, land the merge if all are, otherwise
+   rank the blockers and work them. Then the compartment, dmesh, anim_callback merges in the same way.
+4. pD (port hand-off, docs only): bring docs/PortReadiness.md up to date with 12-05..12-07 (items 2 and 3 complete,
+   headers, data-only units, rooted_locals, pc-hazards.md) and write research/plans/port-handoff-2026-12-07.md: the list
+   for the port session (Ptr32<void>, GAME_BIF_FUNCTION side table, load-time conversion of the *Record structs, CDMesh
+   vertex offsets, WeaponProperties +0x28, pc-hazards.md, disc-formats.md Q1-Q5 still open). One agent, then the slot
+   goes to entry 5.
+5. When a line runs dry: a third header line (hC2) on the classes with the most own views left (re-run layout_lint and
+   rank), then more matching (mE) only if mD found new levers.
+
+Questions waiting for the maintainer: Q14 (aim_cb reference local), Q15 (DoTargetCheck reference-to-temporary).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
