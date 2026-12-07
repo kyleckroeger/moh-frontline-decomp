@@ -74,7 +74,8 @@ struct CVolBoxFrame {
 
 #include "game/CVolSphere.h"
 
-class CVolCapsule : public IVolume {};
+#include "game/CVolCapsule.h"
+
 #include "game/CAnimatedVolume.h"
 
 

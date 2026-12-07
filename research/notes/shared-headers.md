@@ -4230,3 +4230,9 @@ the class's constructor grows, the default CVector3 ctor becomes a weak copy); b
 copy goes missing); skybox (CTexture: an __arraydtor goes missing); fiber (CPlane: TestCollision(CPlane) +16 B);
 Soldier_object_bounds (CAnimObject: the CSoldierObject bounding-volume getters change, and an ISceneNode weak copy has
 no retained original); light, sprite, static_obj_setlight: no own view of the class left.
+- cdbobject_trigroups onto CVolCapsule.h (its empty CVolCapsule view): IVolume's TestCollision(CPlane) weak copy is no
+  longer emitted, so its weak-duplicate entry goes (fixweak). VERIFIED.
+- Also measured, not landed: thrown_obj (IMovingSceneNode: data layout), animmorph_as (CAnimMorph: AsAnimMorph's placed
+  copy goes missing), Soldier_object_lit (CStaticMesh: IsLightingEnabled missing), cdbobject/_line (CCDBObject: the
+  TestCollision overloads they define go missing), cdbobject_leaf (CVolSphere: +16 B), Soldier_object_bounds
+  (CAISoldierDoodad: register differences), mainloop_game (CPublisher: dwi_prime_list again).

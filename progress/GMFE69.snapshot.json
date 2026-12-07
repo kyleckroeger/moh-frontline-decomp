@@ -648,7 +648,7 @@
     "src/game/cdbobject_leaf.cpp": "66c14ef2c30123ce95eb9335c0792bad702672d4398a6943354c75cf8b34625e",
     "src/game/cdbobject_line.cpp": "34afbc445de96afba2d6021bfb38b93c0a8c8af310495749919be5f7bc72f3f3",
     "src/game/cdbobject_offsetptr.cpp": "b831e6c40bb81155ab6093448376e9422241b1aca684aa69ec7eb53facf52376",
-    "src/game/cdbobject_trigroups.cpp": "d2a0752330d895a42f41d0fc332304d3d70517ec76ccad6764e483143fe8583e",
+    "src/game/cdbobject_trigroups.cpp": "70b18d4e3622758d38fc90c552f1545e5d8901c0ad27859876d1ed88972eee52",
     "src/game/clsn_table.cpp": "201e51887dd523461bec1e480c727c144a4b67d6869a9b1baffe5f533a55362f",
     "src/game/collision.cpp": "b610d1c76886648c10708f76139d71e5e945c39332481512608508980c363c2b",
     "src/game/collisionvolume.cpp": "deab5ea5e6788fb2eea315722c498302c42cea4b518ccea4ec90bef6facff21f",
@@ -1960,7 +1960,7 @@
     "config/GMFE69/cdbobject_leaf.json": "a600a6b40526899eb083a01c63d4a27cbd56af6ad3f72acad51ec9f856305180",
     "config/GMFE69/cdbobject_line.json": "9bb20cf3cfdc644288581da9671b86f8f6ba3e84c7be49def3f0f75de7915991",
     "config/GMFE69/cdbobject_offsetptr.json": "956bd169f69d8ca16d66e740d24a48743daf3e4d22618a2d5956a362827f9545",
-    "config/GMFE69/cdbobject_trigroups.json": "59b3d1f9cac1c073f17c81571424b963d6784be8110a0bde1da4a6ac48bc3261",
+    "config/GMFE69/cdbobject_trigroups.json": "e9e58fe285b29b0d878748d7ab1725153ac0857376f20e211a758e46b19421e8",
     "config/GMFE69/clsn_table.json": "d0d90e709fe9a93b24ddfc6c4d77e26c270ede917a5d2c4222c4117b45fcc5c5",
     "config/GMFE69/coda.json": "d2c42ce32d8ad66a5cef3d99f20c0232b40ba880db3efd90b1fc980d3827b7b7",
     "config/GMFE69/collision.json": "7c776a92b625c155d9f4a7d63c08744f105bf3b016040fe045b8bf87cac168c0",
@@ -30982,8 +30982,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "76c33618c5bdd8317301e9ac9dfcee30af9170c363b9b4fd4f78d1c6a7632c37",
-      "linked_sha256": "30dd68722748a6b4e5440de36ba431b5ce9b185df94bb1f8d444ee19563b8214"
+      "object_sha256": "2febdf3de73a219f531feb04f544d3d93072f6bdca6223e76416c3a627cd1ed2",
+      "linked_sha256": "3ca2d69cde0ad05daf3b79dc0d76c481db3fa785a608d8a6571e3cbb4f953e35"
     },
     {
       "id": "cdbobject_leaf",
