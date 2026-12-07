@@ -10,7 +10,7 @@
 // script name, attached to the player, sent event 44 (with the multiplayer
 // flag) and the player's AI is initialised; the script object is returned.
 // The functions, classes and globals are named by the symbols; the trigger
-// core, script-object, player and shell views are inferred; the core's
+// core, player and shell views are inferred; the core's
 // position is a plain three-float record, converted with CVector3's float
 // constructor (its arguments are evaluated before the stores), and the half
 // goes through a local. The constants are entries of the file's .sdata2 pool
@@ -36,21 +36,6 @@ int CreateBSObject(const char*, BSObject**, BSGO_Basic*, TriggerObject_struct*, 
 int BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 void DebugMsg(const char*, ...);
 
-/* inferred: the player's script object, embedded in the player at +0x770 */
-struct BSGO_PlayerView {
-    BSObject* object;
-    unsigned char unknown04[12];
-    int health;
-    unsigned char unknown14[8];
-    void* data;
-    unsigned char unknown20[12];
-    CPlayerObject* owner;
-    int field30;
-    int field34;
-    int field38;
-    int field3c;
-};
-
 #include "game/CPlayerObject.h"
 
 
@@ -74,10 +59,10 @@ extern CShellMenu g_Shell;
 extern CPlayerObject* g_pPlayers[4];
 extern bool g_bInMultiplayerMode;
 
-BSGO_PlayerView* CreatePlayer(TriggerObject_struct* trigger, int index) {
+BSGO_Player* CreatePlayer(TriggerObject_struct* trigger, int index) {
     int health;
     int mission;
-    BSGO_PlayerView* script;
+    BSGO_Player* script;
     CPlayerObject* player;
     MOH_mechanic_Struct* record;
     int stage;
@@ -86,7 +71,7 @@ BSGO_PlayerView* CreatePlayer(TriggerObject_struct* trigger, int index) {
     player = g_pPlayers[index];
 
     record->core.state.created = true;
-    script = (BSGO_PlayerView*)(&player->m_scriptObject);
+    script = &player->m_scriptObject;
     {
         CMatrix matrix;
 
@@ -94,11 +79,11 @@ BSGO_PlayerView* CreatePlayer(TriggerObject_struct* trigger, int index) {
         matrix.SetPos(CVector3(record->core.position[0], record->core.position[1], record->core.position[2]));
         player->SetTMLocalToWorld(matrix);
     }
-    script->owner = player;
-    script->field34 = 0;
-    script->field30 = 0;
-    script->field3c = 0;
-    script->field38 = 0;
+    script->m_player = player;
+    script->m_proximityData[1] = 0;
+    script->m_proximityData[0] = 0;
+    script->m_proximityData[3] = 0;
+    script->m_proximityData[2] = 0;
     if (g_bInMultiplayerMode) {
         mission = g_Shell.mpMission;
         stage = g_Shell.mpStage;
@@ -129,13 +114,13 @@ BSGO_PlayerView* CreatePlayer(TriggerObject_struct* trigger, int index) {
     } else {
         health = record->health;
     }
-    script->health = health;
-    CreateBSObject(record->core.scriptName, &script->object, (BSGO_Basic*)script, trigger, &script->data);
-    player->SetScript(script->object);
+    script->m_health = health;
+    CreateBSObject(record->core.scriptName, &script->m_object, script, trigger, &script->m_handle);
+    player->SetScript(script->m_object);
     if (g_bInMultiplayerMode)
-        BSObjectTriggerEvent(script->object, 44, 0, 0, true);
+        BSObjectTriggerEvent(script->m_object, 44, 0, 0, true);
     else
-        BSObjectTriggerEvent(script->object, 44, 0, 0, false);
+        BSObjectTriggerEvent(script->m_object, 44, 0, 0, false);
     player->InitAI();
     return script;
 }

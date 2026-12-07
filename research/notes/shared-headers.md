@@ -2217,3 +2217,8 @@ Left for the next hA agent:
   (objcreate_destroy: BSGO_Soldier/Tank/Destructable::Destroy) unlinks `this` through BSGO_Basic's own m_prev/m_next
   from a member function; bytes cannot tell a member from a free inline, the name is inferred. objcreate_destroy drops
   its file-local helper; 21 includers relabelled (decision (p)), 123 users verified.
+- hA9: BSGO_Player.h splits m_scriptData[28]: +0x10 `int m_health` (first word of the script data; GetScriptData returns
+  `&m_health`, the same addi as BSGO_Soldier's), +0x1c `void* m_handle` (CreateBSObject's `void** handle`, which it
+  fills with the script object: bsobject.cpp's name), +0x30 `unsigned int m_proximityData[4]`. objcreate_createplayer,
+  _german and _collvol drop their BSGO_PlayerView: CreatePlayer returns BSGO_Player* and works on
+  &player->m_scriptObject with no casts. 86 BSGO_Player.h users unchanged; the 4 edited units verified.

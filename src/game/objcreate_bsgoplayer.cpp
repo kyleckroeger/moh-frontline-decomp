@@ -8,7 +8,7 @@
 #include "game/CPlayerObject.h"
 
 __declspec(weak) void* BSGO_Player::GetScriptData() {
-    return m_scriptData;
+    return &m_health;
 }
 
 __declspec(weak) ISceneNode* BSGO_Player::GetSceneNode() {
