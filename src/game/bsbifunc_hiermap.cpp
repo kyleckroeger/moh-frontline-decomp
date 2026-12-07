@@ -40,14 +40,8 @@ class BPDLightVolume;
 // slot +0x148).
 #include "game/CHierObject.h"
 
-class CTankObject {
-public:
-    void FireSubObject(int);
-    void MapWeaponSlot(int, int);
+#include "game/CTankObject.h"
 
-    unsigned char unknown000[1940];
-    int m_lookObject;
-};
 
 #include "game/BPDRecords.h"
 
@@ -94,7 +88,7 @@ void BIFunc_HierObjectMapWeapon(int** stack, void* object) {
 void BIFunc_HierObjectSetLookObject(int** stack, void* object) {
     int look = BSArgInt(stack, 1);
     CTankObject* tank = ((ISceneNode*)object)->AsHierObject()->AsHierTankObject();
-    tank->m_lookObject = look;
+    tank->m_lookSubObject = look;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 

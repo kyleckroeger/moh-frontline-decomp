@@ -24,73 +24,9 @@ class CAIFilterRealVector3;
 #include "game/CVector3.h"
 
 
-#include "game/BPDRecords.h"
+#include "game/BSGO_Tank.h"
 
-struct ScriptDataView {
-    unsigned char unknown00[4];
-    MOH_core_Struct* core;  // the object's trigger record
-};
-
-struct ScriptObjectView {
-    unsigned char unknown00[8];
-    ScriptDataView* data;
-    void* unknown0c;
-};
-
-/* Inferred: the record at +16 of the filter; its word at +16. */
-struct FilterRecordView {
-    unsigned char unknown00[16];
-    int m_value;
-};
-
-/* Inferred: scene-node views with the table slots used here. */
-class CSceneObjectView {
-public:
-    virtual void unknown008();
-    virtual void unknown00c();
-    virtual void unknown010();
-    virtual void unknown014();
-    virtual void unknown018();
-    virtual void unknown01c();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual void unknown028();
-    virtual void unknown02c();
-    virtual void unknown030();
-    virtual void unknown034();
-    virtual void unknown038();
-    virtual void unknown03c();
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual void unknown050();
-    virtual void unknown054();
-    virtual void unknown058();
-    virtual void unknown05c();
-    virtual ScriptObjectView* GetScriptObject() const;
-};
-
-/* Inferred: the tank game object (members by offset). */
-class CTankView : public CSceneObjectView {
-public:
-    unsigned char unknown0004[2060];
-    CVector3 m_unknown810;
-    CVector3 m_unknown820;
-};
-
-/* Inferred: the filter's game object (members by offset). */
-class CTankDoodadView {
-public:
-    virtual void unknown008();
-    virtual CSceneObjectView* unknown00c();
-
-    unsigned char unknown004[4];
-    unsigned int m_flags;
-    unsigned int m_previousFlags;
-    unsigned char unknown010[64];
-    CTankView* m_tank;
-};
+#include "game/CTankObject.h"
 
 class CAIObject {
 public:
@@ -193,7 +129,7 @@ void CAIFilterTankObject::UpdateFromGameObject() {
         ai->m_previousFlags = ai->m_flags;
         ai->m_flags &= 3;
     }
-    CTankDoodadView* game = ((CTankDoodadView*)m_gameObject);
+    CAITankDoodad* game = ((CAITankDoodad*)m_gameObject);
     CAITankObject* ai = (CAITankObject*)m_aiObject;
     CVector3 rightward;
     CVector3 forward;
@@ -215,23 +151,23 @@ void CAIFilterTankObject::UpdateFromGameObject() {
     ai->m_previousLocation[1] = y;
     ai->m_previousLocation[2] = z;
     ai->m_speed = sqrtf(ai->m_velocity[0] * ai->m_velocity[0] + ai->m_velocity[1] * ai->m_velocity[1] + ai->m_velocity[2] * ai->m_velocity[2]);
-    ai->m_unknown738 = ((FilterRecordView*)m_user)->m_value;
+    ai->m_unknown738 = static_cast<BSGO_Tank*>(m_user)->m_health;
 }
 
 void CAIFilterTankObject::Update(float time) {
     CAIObject* object = m_aiObject;
     object->Update(time);
     {
-        CTankDoodadView* game = ((CTankDoodadView*)m_gameObject);
+        CAITankDoodad* game = ((CAITankDoodad*)m_gameObject);
         CAITankObject* ai = (CAITankObject*)m_aiObject;
         game->m_flags = ai->m_flags;
         game->m_previousFlags = ai->m_previousFlags;
     }
-    CTankDoodadView* game = ((CTankDoodadView*)m_gameObject);
+    CAITankDoodad* game = ((CAITankDoodad*)m_gameObject);
     CAITankObject* ai = (CAITankObject*)m_aiObject;
     if (HasMoveGoal(ai)) {
-        game->m_tank->m_unknown810 = ai->m_unknown0c8;
-        game->m_tank->m_unknown820 = ai->m_unknown0f0;
+        game->m_tank->m_aimTarget = ai->m_unknown0c8;
+        game->m_tank->m_altAimTarget = ai->m_unknown0f0;
     }
     object->m_unknown00c = g_aigAIFilterGlobalObject.m_time;
 }

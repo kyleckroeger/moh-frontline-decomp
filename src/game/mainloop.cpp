@@ -183,10 +183,7 @@ extern CInputManager g_inputMgr;
 #include "game/CStaticObjectFactory.h"
 
 
-class CTankObject {
-public:
-    static void VerifyAIDataSize();
-};
+#include "game/CTankObject.h"
 
 #include "game/Cheats.h"
 

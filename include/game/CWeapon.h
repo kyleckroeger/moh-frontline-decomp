@@ -64,6 +64,7 @@ public:
     int GetType() { return m_type; }               // name inferred from player_weapon_drawenabled
     bool CanAddAmo() { return (unsigned int)m_properties->maxReserve > (unsigned int)m_reserve; } // name inferred from player_weapon_drawenabled
     void ClearReloading() { reloading = 0; }        // name inferred from bsbifunc_reload
+    CStaticObject* GetMuzzleFlash() { return m_muzzleFlash; }   // name inferred from Tank_object
 
     WeaponProperties_struct* m_properties;  // +0x280
     short m_reserve;
@@ -86,7 +87,7 @@ public:
     unsigned char unknown2c1[3];
     float m_flashTime;                      // +0x2c4
     float m_flashDuration;
-    void* m_muzzleFlash;
+    CStaticObject* m_muzzleFlash;           // +0x2cc: weaponfactory's g_pStaticObjectMuzzleFlashNPC
     float m_weaponSpeedScale;               // +0x2d0
     ISceneNode* m_owner;
     BSGO_Dummy m_scriptObject;              // +0x2d8

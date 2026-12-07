@@ -50,7 +50,10 @@
       "size": 240,
       "type": 1,
       "linked_offset": 16,
-      "linked_size": 256
+      "linked_size": 264,
+      "stripped_objects": [
+        "@424"
+      ]
     },
     {
       "name": "extabindex",
@@ -58,7 +61,10 @@
       "size": 168,
       "type": 1,
       "linked_offset": 24,
-      "linked_size": 192
+      "linked_size": 204,
+      "stripped_objects": [
+        "@425"
+      ]
     },
     {
       "name": ".rodata",
@@ -221,6 +227,7 @@
     "AsPlayerObject__10ISceneNodeFv": "0x8001afe0",
     "AsPlayerWeaponObject__10ISceneNodeCFv": "0x8001afe8",
     "AsPlayerWeaponObject__10ISceneNodeFv": "0x8001aff0",
+    "AsProjectile__7CBulletFv": "0x800950e8",
     "AsSoldierObject__10ISceneNodeCFv": "0x8001afc8",
     "AsSoldierObject__10ISceneNodeFv": "0x8001afd0",
     "AsStaticObject__13CStaticObjectCFv": "0x80097290",
@@ -320,13 +327,13 @@
     "__dt__10CVolSphereFv": "0x800cbb24",
     "__dt__11CHierObjectFv": "0x8009bf84",
     "__dt__13CAITankDoodadFv": "0x800598ac",
+    "__dt__7IVolumeFv": "0x8001c078",
     "__vt__10CVolSphere": "0x801896b4",
     "__vt__7IVolume": "0x80181e28",
     "g_WeaponFactory": "0x801dde58",
     "g_aigAIFilterGlobalObject": "0x801c6cd4",
     "memset": "0x80009410",
-    "s_ClassInit__7CMatrix": "0x8034eab0",
-    "AsProjectile__7CBulletFv": "0x800950e8"
+    "s_ClassInit__7CMatrix": "0x8034eab0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -382,6 +389,7 @@
     "SetCollisionId__13CStaticObjectF7EClsnId",
     "Transform__16IMovingSceneNodeFRC7CMatrix",
     "TriggerScriptEvent__13CStaticObjectFiPvb",
-    "Yaw__16IMovingSceneNodeFf"
+    "Yaw__16IMovingSceneNodeFf",
+    "__dt__7IVolumeFv"
   ]
 }

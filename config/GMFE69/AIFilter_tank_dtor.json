@@ -123,20 +123,22 @@
   ],
   "externals": {
     "ChooseTarget__13CAITankObjectFP9CAIObjectf": "0x80051e8c",
-    "GetGlobalListStart__9CAIObjectFv": "0x8004ec70",
-    "ResetTargetMatchList__13CAITankObjectF20aifilter_target_mode": "0x80051fb0",
-    "SetupTargetMatchList__13CAITankObjectF20aifilter_target_modeP14aistatus_matchi": "0x80051ef8",
-    "UpdateFromGameObject__19CAIFilterTankObjectFv": "0x8005add4",
-    "__vt__15CAIFilterObject": "0x80183800",
-    "__vt__19CAIFilterTankObject": "0x801837ac",
-    "__dt__15CAIFilterObjectFv": "0x8005be5c",
-    "GetLookDirection__15CAIFilterObjectFR20CAIFilterRealVector3R20CAIFilterRealVector3": "0x80048560",
-    "SetMoveTarget__15CAIFilterObjectFRC21CAIFilterRealPosition": "0x8004a0d8",
     "ChooseTarget__15CAIFilterObjectFf": "0x8005be54",
+    "GetGlobalListStart__9CAIObjectFv": "0x8004ec70",
+    "GetLookDirection__15CAIFilterObjectFR20CAIFilterRealVector3R20CAIFilterRealVector3": "0x80048560",
+    "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
+    "GetScriptObject__13CStaticObjectCFv": "0x8001f824",
+    "ResetTargetMatchList__13CAITankObjectF20aifilter_target_mode": "0x80051fb0",
     "ResetTargetMatchList__15CAIFilterObjectF20aifilter_target_mode": "0x8005be4c",
+    "SetMoveTarget__15CAIFilterObjectFRC21CAIFilterRealPosition": "0x8004a0d8",
     "SetTargetMode__15CAIFilterObjectF20aifilter_target_mode": "0x8005be50",
+    "SetupTargetMatchList__13CAITankObjectF20aifilter_target_modeP14aistatus_matchi": "0x80051ef8",
     "SetupTargetMatchList__15CAIFilterObjectF20aifilter_target_modeP14aistatus_matchi": "0x8005be48",
-    "__dl__FPv": "0x8001ca2c"
+    "UpdateFromGameObject__19CAIFilterTankObjectFv": "0x8005add4",
+    "__dl__FPv": "0x8001ca2c",
+    "__dt__15CAIFilterObjectFv": "0x8005be5c",
+    "__vt__15CAIFilterObject": "0x80183800",
+    "__vt__19CAIFilterTankObject": "0x801837ac"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -235,6 +237,8 @@
   ],
   "weak_duplicates": [
     "GetLookDirection__15CAIFilterObjectFR20CAIFilterRealVector3R20CAIFilterRealVector3",
+    "GetScriptObject__10ISceneNodeCFv",
+    "GetScriptObject__13CStaticObjectCFv",
     "SetMoveTarget__15CAIFilterObjectFRC21CAIFilterRealPosition"
   ],
   "stripped_sections": [

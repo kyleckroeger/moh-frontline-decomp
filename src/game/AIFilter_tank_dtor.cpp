@@ -39,72 +39,10 @@ class CAIFilterRealVector3;
 #include "game/CVector3.h"
 
 #include "game/BPDRecords.h"
+#include "game/BSObject.h"
+#include "game/TriggerObject_struct.h"
 
-struct ScriptDataView {
-    unsigned char unknown00[4];
-    MOH_core_Struct* core;  // the object's trigger record
-};
-
-struct ScriptObjectView {
-    unsigned char unknown00[8];
-    ScriptDataView* data;
-    void* unknown0c;
-};
-
-/* Inferred: the record at +16 of the filter; its word at +16. */
-struct FilterRecordView {
-    unsigned char unknown00[16];
-    int m_value;
-};
-
-/* Inferred: scene-node views with the table slots used here. */
-class CSceneObjectView {
-public:
-    virtual void unknown008();
-    virtual void unknown00c();
-    virtual void unknown010();
-    virtual void unknown014();
-    virtual void unknown018();
-    virtual void unknown01c();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual void unknown028();
-    virtual void unknown02c();
-    virtual void unknown030();
-    virtual void unknown034();
-    virtual void unknown038();
-    virtual void unknown03c();
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual void unknown050();
-    virtual void unknown054();
-    virtual void unknown058();
-    virtual void unknown05c();
-    virtual ScriptObjectView* GetScriptObject() const;
-};
-
-/* Inferred: the tank game object (members by offset). */
-class CTankView : public CSceneObjectView {
-public:
-    unsigned char unknown0004[2060];
-    CVector3 m_unknown810;
-    CVector3 m_unknown820;
-};
-
-/* Inferred: the filter's game object (members by offset). */
-class CTankDoodadView {
-public:
-    virtual void unknown008();
-    virtual CSceneObjectView* unknown00c();
-
-    unsigned char unknown004[4];
-    unsigned int m_flags;
-    unsigned int m_previousFlags;
-    unsigned char unknown010[64];
-    CTankView* m_tank;
-};
+#include "game/CTankObject.h"
 
 class CAIObject {
 public:
@@ -228,11 +166,11 @@ void CAIFilterTankObject::UpdateManualUpdateVars() {
 }
 
 void CAIFilterTankObject::SetOneTimeVars() {
-    CTankDoodadView* doodad = ((CTankDoodadView*)m_gameObject);
+    CAITankDoodad* doodad = ((CAITankDoodad*)m_gameObject);
     CAITankObject* ai = (CAITankObject*)m_aiObject;
-    m_script = (BSObject*)(doodad->unknown00c()->GetScriptObject());
-    m_user = (BSGO_Basic*)((FilterRecordView*)((ScriptObjectView*)m_script)->unknown0c);
-    MOH_tank_Struct* props = (MOH_tank_Struct*)doodad->m_tank->GetScriptObject()->data->core;
+    m_script = doodad->GetSceneNode()->GetScriptObject();
+    m_user = m_script->basic;
+    MOH_tank_Struct* props = (MOH_tank_Struct*)doodad->m_tank->GetScriptObject()->triggerObject->core;
     if (props->searchScale == 0)
         ai->m_unknown1f0 = 0.1f;
     else

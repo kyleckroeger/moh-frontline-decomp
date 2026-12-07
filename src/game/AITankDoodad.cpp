@@ -10,9 +10,6 @@
 // declared, at their offsets. GetSceneNode is inline in the original (a weak
 // symbol), so it is defined __declspec(weak) where the original places it;
 // the destructor is the key function.
-class ISceneNode;
-class CTankObject;
-class CStaticObject;
 
 class CAITankObject {
 public:
@@ -34,24 +31,10 @@ public:
 
 };
 
-#include "game/CAIDoodad.h"
-
-
-class CAITankDoodad : public CAIDoodad {
-public:
-    virtual ~CAITankDoodad();
-    virtual ISceneNode* GetSceneNode() const;
-    CAITankDoodad();
-    void Update(float);
-    void PreUpdate();
-    void CleanUp();
-    void Init(CTankObject*);
-
-    CTankObject* m_tank;                        // +0x50
-};
+#include "game/CTankObject.h"
 
 __declspec(weak) ISceneNode* CAITankDoodad::GetSceneNode() const {
-    return (ISceneNode*)m_tank;
+    return m_tank;
 }
 
 void CAITankDoodad::Update(float time) {
@@ -68,7 +51,7 @@ void CAITankDoodad::CleanUp() {
 }
 
 void CAITankDoodad::Init(CTankObject* tank) {
-    m_filter = new ((char*)tank + 2096) CAIFilterTankObject;
+    m_filter = new (tank->m_aiFilterStorage) CAIFilterTankObject;
     m_filter->LinkGameObject(this);
     m_tank = tank;
     CAIDoodad::Init();

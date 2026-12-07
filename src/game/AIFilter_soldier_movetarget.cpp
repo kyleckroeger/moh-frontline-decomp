@@ -20,10 +20,8 @@
 
 class CAIFilterRealPosition;
 
-class CTankObject {
-public:
-    void GetLookMatrix(CMatrix&);
-};
+#include "game/CTankObject.h"
+
 
 #include "game/CSoldierObject.h"
 

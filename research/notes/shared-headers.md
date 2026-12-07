@@ -3551,3 +3551,20 @@ CLight (CWorldObject's m_volume and compartment list now typed, (be)). Next, in 
 3. The CRenderBin and CCompartment leftovers listed in scratch/port1/hB11/notes.md (compartment_draw's __sinit,
    compartment_bins/_renderbin decision (y) vs the header's in-class bodies).
 4. volume_query_test: the IVisitor explicit-specialisation weak destructor isn't emitted from the header.
+
+### CTankObject.h, CAITankDoodad.h (hB12, 2026-12-07)
+New include/game/CTankObject.h: Tank_object.cpp's class on CHierObject.h (0x1000 bytes: staticobjfactory's new[]
+element size), with the doodad +0x740, m_lookSubObject +0x794 (bsbifunc_hierfire/_hiermap's m_lookObject, decision
+(c)), the slot map, the three weapons, two CVolSpheres, m_aimTarget/m_altAimTarget +0x810/+0x820 (hierfire's names;
+AIFilter_tank_update writes them) and m_aiFilterStorage +0x830, where CAITankDoodad::Init places its
+CAIFilterTankObject. VerifyAIDataSize is static (mainloop calls it with no object). New include/game/CAITankDoodad.h
+(AITankDoodad.cpp's class, GetSceneNode declared only, (y)).
+CWeapon.h (34 includers exact): m_muzzleFlash typed CStaticObject* (weaponfactory's g_pStaticObjectMuzzleFlashNPC,
+decision (w)) and GetMuzzleFlash() added, name inferred from Tank_object (its Draw needs the inline for its registers).
+Moved: Tank_object (off its CAttachableObject, CHierObject, CWeapon, IVolume/CVolSphere, CAITankDoodad and collision
+views; its CWeapon m_mode/m_fromTank are the header's m_clsnId/muzzleFlash; ~IVolume a weak duplicate, (ab)),
+AITankDoodad (`return m_tank;`, `new (tank->m_aiFilterStorage)`), bsbifunc_hierfire, bsbifunc_hiermap,
+AIFilter_soldier_movetarget, mainloop, AIFilter_tank_dtor and AIFilter_tank_update (CTankView/CTankDoodadView and the
+script views gone: BSObject::basic, TriggerObject_struct::core, BSGO_Tank::m_health; the two GetScriptObject weak
+copies are weak duplicates). Left: staticobjfactory and objcreate_swap (their own placement new), the tank units'
+CAIObject/CAITankObject/CAIFilterTankObject views (CAIObject embeds CAIFilterRealPosition, question 17).

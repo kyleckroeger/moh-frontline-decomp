@@ -42,17 +42,8 @@ class BPDLightVolume;
 
 
 
-class CTankObject {
-public:
-    void FireSubObject(int);
-    void MapWeaponSlot(int, int);
+#include "game/CTankObject.h"
 
-    unsigned char unknown000[1940];
-    int m_lookObject;
-    unsigned char unknown798[120];
-    CVector3 m_aimTarget;
-    CVector3 m_altAimTarget;
-};
 
 // CHierObject derives from CStaticObject (its destructor declared and defined
 // elsewhere).

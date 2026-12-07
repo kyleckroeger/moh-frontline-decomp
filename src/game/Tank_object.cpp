@@ -23,190 +23,27 @@
 // first (the key function). The unit is compiled -inline auto,deferred, which emits the
 // functions in reverse source order, so they are written last to first; the weak copies of
 // the header inlines that the vtable references are weak duplicates of the original's.
-#include "game/ISceneNode.h"
-#include "game/IMovingSceneNode.h"
+#include "game/CTankObject.h"
+#include "game/CCollision.h"
+#include "game/SClsnContact.h"
+#include "game/CBullet.h"
+#include "game/CRenderBin.h"
+#include "game/CParticleSystem.h"
+#include "game/CWeapon.h"
+#include "game/WeaponProperties.h"
+#include "game/CWeaponFactory.h"
+#include "game/CAIFilterGlobal.h"
 
 class CProjectileBullet;
-class CStaticMesh;
 class CThrownObject;
-class CWeapon;
-class CTankObject;
-#include "game/CStaticObject.h"
 
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
-
-/* inferred views */
-struct HITVIEW {
-    unsigned char unknown00[16];
-    CVector3 point;
-};
-
-struct COLLISIONVIEW {
-    unsigned char unknown00[24];
-    HITVIEW* hit;
-};
-
-#include "game/CBullet.h"
-
-
-#include "game/CRenderBin.h"
-
-
-#include "game/CParticleSystem.h"
-
 
 unsigned char MathFunTestPercent(long long, long long);
 long long MathFunGetRandomPercent();
 float MathFunRandomReal(float, float);
 
-
-
-class CAttachableObject : public CStaticObject {
-public:
-    virtual ~CAttachableObject();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void AttemptUpdate(float);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual bool IsVisible(CDrawContext&) const;
-    virtual int GetObjectType() const { return 1; }
-};
-
-class CHierObject : public CAttachableObject {
-public:
-    CHierObject(CStaticMesh*, int, int, int, int, int, CStaticObject::MotionFrame*);
-    CHierObject();
-    virtual ~CHierObject();
-    virtual void BeginUpdate(float);
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual IVolume* GetWorldBoundingVolume(EVolumeType) const;
-    virtual CHierObject* AsHierObject() { return this; }
-    virtual const CHierObject* AsHierObject() const { return this; }
-    virtual CVector3 GetWorldLinearVelocity() const;
-    virtual BPDLightVolume* GetLightVolume();
-    virtual void Init() { CStaticObject::Init(); }
-    virtual int GetObjectType() const { return 8; }
-    virtual void StartMotionPlayback(int, int, EBSEventEnum);
-    virtual void AttemptScriptMotionUpdate(float);
-    virtual void AttemptAnimMotionUpdate(float);
-    virtual void CommitScriptMotionUpdate();
-    virtual void CommitAnimMotionUpdate();
-    virtual void CleanUp();
-    virtual void BeginScriptMotionUpdate(float);
-    virtual void BeginAnimMotionUpdate(float);
-
-    CHierObject* GetSubObject(int);
-    void GetAttachPointMatrix(int, CMatrix&);
-
-    unsigned char unknown280[1216];  // CHierObject's own members start after CStaticObject.h's 0x280 bytes
-};
-
-/* inferred views */
-struct WEAPONPROPSVIEW {
-    unsigned char unknown00[14];
-    short field0E;
-};
-
-enum EWeaponShootType {};
-
-class CWeapon {
-public:
-    void Shoot(EWeaponShootType, float, float);
-    void Update(float, bool);
-    bool GetMuzzleFlashStatus();
-    CStaticObject* GetMuzzleFlash() { return m_muzzleFlash; }
-
-    unsigned char unknown000[640];
-    WEAPONPROPSVIEW* m_properties;
-    unsigned char unknown284[16];
-    int m_mode;
-    int m_type;
-    unsigned char unknown29C[4];
-    CVector3 m_direction;
-    CVector3 m_position;
-    unsigned char m_flag80 : 1;
-    unsigned char m_flag40 : 1;
-    unsigned char m_flag20 : 1;
-    unsigned char m_flag10 : 1;
-    unsigned char m_flag08 : 1;
-    unsigned char m_fromTank : 1;
-    unsigned char unknown2C1[3];
-    float m_flashTime;
-    unsigned char unknown2C8[4];
-    CStaticObject* m_muzzleFlash;
-};
-
-#include "game/CWeaponFactory.h"
-
-#include "game/CAIFilterGlobal.h"
-
-
-class IVolume {
-public:
-    virtual void Unknown08();
-};
-
-class CVolSphere : public IVolume {
-public:
-    virtual ~CVolSphere();
-
-    unsigned char unknown04[28];
-};
-
-class CAITankDoodad {
-public:
-    CAITankDoodad();
-    ~CAITankDoodad();
-    void Update(float);
-    void PreUpdate();
-    void CleanUp();
-    void Init(CTankObject*);
-
-    unsigned char unknown00[84];
-};
-
-
 extern "C" void* memset(void*, int, unsigned long);
-
-class CTankObject : public CHierObject {
-public:
-    virtual ~CTankObject();
-    CTankObject(CStaticMesh*, int, int, int, int, int, CStaticObject::MotionFrame*);
-    CTankObject();
-
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void AttemptUpdate(float);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual CAIDoodad* GetAIDoodad() { return (CAIDoodad*)&m_aiDoodad; }
-    virtual const CAIDoodad* GetAIDoodad() const { return (const CAIDoodad*)&m_aiDoodad; }
-    virtual CTankObject* AsHierTankObject() { return this; }
-    virtual void CleanUp();
-    virtual void InitAI();
-
-    void FireSubObject(int);
-    void MapWeaponSlot(int, int);
-    bool AddWeapon(int, int);
-    void GetLookMatrix(CMatrix&);
-    void VerifyAIDataSize();
-
-    CAITankDoodad m_aiDoodad;
-    int m_lookSubObject;
-    int m_pathNodeTimer;
-    int m_weaponSlot[8];
-    CWeapon* m_weapons[3];
-    unsigned char unknown7C8[8];
-    CVolSphere m_sphere0;
-    CVolSphere m_sphere1;
-};
 
 void CTankObject::VerifyAIDataSize() {
 }
@@ -280,12 +117,12 @@ void CTankObject::CommitUpdate() {
 void CTankObject::HandleBulletCollision(CBullet* bullet, const CCollision& collision) {
     if (bullet->AsProjectile()) {
         CMatrix tm;
-        HITVIEW* hit = ((const COLLISIONVIEW&)collision).hit;
+        SClsnContact* hit = collision.m_contacts;
         CParticleSystem* system;
         int i;
 
         tm.Ident();
-        tm.SetPos(hit->point);
+        tm.SetPos(hit->m_position);
         if (MathFunTestPercent(MathFunGetRandomPercent(), 30)) {
             system = CParticleSystem::Create(0xe9ac3f2e);
             if (system)
@@ -363,10 +200,10 @@ bool CTankObject::AddWeapon(int slot, int crc) {
     }
     m_weapons[slot] = g_WeaponFactory.CreateWeaponByCRC(crc, (ISceneNode*)this, 999);
     if (m_weapons[slot]) {
-        if (m_weapons[slot]->m_properties->field0E)
-            m_weapons[slot]->m_mode = 4;
+        if (m_weapons[slot]->m_properties->projectile)
+            m_weapons[slot]->m_clsnId = 4;
         else
-            m_weapons[slot]->m_mode = 10;
+            m_weapons[slot]->m_clsnId = 10;
         return true;
     }
     return false;
@@ -385,12 +222,12 @@ void CTankObject::FireSubObject(int subObject) {
     if (slot >= 0 && slot < 3) {
         sub = GetSubObject(subObject);
 
-        m_weapons[slot]->m_fromTank = 1;
+        m_weapons[slot]->muzzleFlash = 1;
         tm = sub->m_matrix;
         sub->GetAttachPointMatrix(0xe6e804d5, attach);
         tm.Multiply(attach, tm);
         m_weapons[slot]->m_direction = tm.GetFront();
-        m_weapons[slot]->m_position = tm.GetPos();
+        m_weapons[slot]->m_weaponPosition = tm.GetPos();
         m_weapons[slot]->Shoot((EWeaponShootType)2, 1.0f, -1.0f);
     }
 }
