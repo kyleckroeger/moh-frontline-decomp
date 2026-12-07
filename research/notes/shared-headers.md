@@ -2234,3 +2234,20 @@ Left for the next hA agent:
   now unreferenced externals, the stripped table/extab objects and any stripped section left empty
   (scratch/port1/hB7/fixweak.py does it from the control object; remaining stripped @labels renumbered by
   function). All 167 verified. hearingvolume's IVolume obstacle is gone; see "Where hB7 stopped".
+
+### Where hB7 stopped (2026-12-07)
+
+Landed (all image identical): 674f2653 (SetAnimationState returns long with a byte-identical `return`, decision
+(af), no PC hazard left; bsbifunc_anim), 2f1e3be5 (`rooted_locals` build support, decision (ag), with
+tests/test_rooted_locals.py; cdbgeom_volbox_ctor onto CVolBox.h), 81cf08e6 (CWeapon::CanAddAmo on the shared
+WeaponProperties.h; player_weapon_drawenabled, animplayer), 207bfe7a (CBullet::GetPosition placed weak in
+bsbifunc_debug, sound cleaned; cdbobject_dtor onto CCDBObject.h), 02925830 (IVolume key function Create; 27 configs
+drop IVolume's weak table copies).
+
+Left (details in scratch/port1/hB7/notes.md):
+- objcreate_german: waits on CStaticObject.h's BSObjectTriggerEvent result type (hA line; bsobject.cpp defines bool).
+- hearingvolume: IVolume no longer blocks it; CBullet's SetExclusionPair/Penetrate need (y) placement there (CBullet.h
+  declares only), m_owner cast to CStaticObject at its one use, file-local row/extent helpers.
+- player_draw (shared cheats header for GetZoomType; hearingvolume's CheatsView is the same global) and
+  bsbifunc_grenade (GetSlotWeapon inline on CSoldierObject), from hA8.
+- The other CWeapon views (13 units) fail on their own hA-class views first.
