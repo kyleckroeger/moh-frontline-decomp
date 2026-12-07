@@ -875,7 +875,7 @@
     "src/game/scene_findif.cpp": "15c4d6ca0fe7677f8cf1a6dbc993b1feef00f6e605252012b685e0d422b32dc1",
     "src/game/scene_list_extent.cpp": "b328dd044cbcb334ec7fdedca1908acee8153b297853e2c3ffdeeba2ef8806f0",
     "src/game/scene_list_reserve.cpp": "aefc418f34ba47d2b1289bb9ed1d39ab14518cec1966afd7265acb5e265fa4bd",
-    "src/game/scene_now.cpp": "6cbab99269a0dbc55f7d4e1c98eda3bf6dd6eecd4760911a42274ac88bad8692",
+    "src/game/scene_now.cpp": "3c4d099c254d042a91e0ef33340acc8c51b0788bb823dc5f424a666862426de8",
     "src/game/scene_query.cpp": "a69b5cc84cda032beb8f8c7b65b92b09112bb863e93c1aca8472cc3ba55d6bb0",
     "src/game/scene_quicksort.cpp": "e5a84a1d4b3a70c96c4851db62cda8a886d37b52bc35f72a32ac9777022fe2e3",
     "src/game/scene_reset.cpp": "912a6c3b06ed7e7b00778413383c415dd0fb07bb0295aa08081dd88f90c48c30",
@@ -1326,7 +1326,7 @@
     "include/game/CQuaternion.h": "003887b92959984e9ac7cbf60b0f6664b8deccbd80c4dbae2bfc2cf124ec99e2",
     "include/game/CRect.h": "bd79c7f913dd835c13df9ee6e911b38fa548ee4878e1840489a4bdf47c68a64d",
     "include/game/CRenderBin.h": "28e4ad13baa8d407eccb32f79092b597ae26231207711b6399185ada17f67b49",
-    "include/game/CScene.h": "7cbf50f03acb5e0341eacd56fa49c425404d9b89345a4aaf022cd2297ab3b378",
+    "include/game/CScene.h": "58a08b5fcbfbdd3e534049daa9932ce3d4f0913e52bdfc60d9c8f3043e0d8fc2",
     "include/game/CScreen.h": "081a035fc730c4da9a451e5c01c6ff38a9f5fbd8431951b5037d3986c474654a",
     "include/game/CSoldierObject.h": "c4b5d9c42f04e59d2005319044db563c318ac1dea16b66668de02b1c33773947",
     "include/game/CSoldierObjectWeapons.h": "21c8160eae24692814ef3c97119c13c66dadd095648a999fc92676a54ce08f9f",
@@ -2307,7 +2307,7 @@
     "config/GMFE69/scene_findif.json": "e67e752b010199a1b1494de96019a4f7355ab82ff7f0c5243b107403e5012a25",
     "config/GMFE69/scene_list_extent.json": "a53ce6ff0c6508e54485c27366ff87f95c1390397c90c755d55c48090f9a2ed0",
     "config/GMFE69/scene_list_reserve.json": "e61cf1d0ec89e85bf1009e1cd7421e145e37e74336d2b301f5d92b04cd47ce97",
-    "config/GMFE69/scene_now.json": "d227b5c62e7a4d644e7a49805bbdc013f6bbc1e2c17541af47e02a81c395e5ab",
+    "config/GMFE69/scene_now.json": "43d6063abd4d39a8f7f47f7bfb9f2d5d8e8c0cfc7566455e84888d4ecc206ea2",
     "config/GMFE69/scene_query.json": "757e99aaaae845375f3e9ae027e11ce0a0ec4b8f94bdd90052203c3bef86723b",
     "config/GMFE69/scene_quicksort.json": "cc8b3c2f9d20e7e90c5ac08e3f581de83a16c49620292d226d1f9c467bd47ec9",
     "config/GMFE69/scene_reset.json": "ff1bfd57f2a69cb9e0177ae3abc19063d9209c2e617ffe9efa0b110d210bf1bb",
@@ -35045,10 +35045,10 @@
         "-fp_contract",
         "on"
       ],
-      "strip_unused": false,
+      "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "605b3aa1722925fd4b4a77713b24b9cfb23728b2002e473d75b4e2e49660cbe0",
-      "linked_sha256": "a4d3d654ff6e584d5631896251c3d25a450d695a75eb63c8a98cb5c2db391c56"
+      "object_sha256": "0a931e92561859b6700c3849c76e4fc1d3e0a3d5b17b32e06a93f3c2bb5789f9",
+      "linked_sha256": "8040a8bc395492a86d38f8d8c6f0d393a35e0291835db81619c12ffecfaf4abf"
     },
     {
       "id": "Soldier_object_cleanup",

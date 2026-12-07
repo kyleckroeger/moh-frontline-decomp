@@ -2636,3 +2636,10 @@ Left, in order of value:
   CPlayerWeaponObject::GetZoomType (declared inline in CPlayerWeaponObject.h, defined in player_draw, decision (z3);
   hB line's header, declaration only). ISceneNode::Draw is a weak duplicate (strip_unused on). header_change over the
   102 includers of both headers: unchanged.
+- hA11 batch 9: scene_now onto CScene.h, ISceneNode.h, CPlayerObject.h, CStaticObject.h. CScene gains the node-list
+  helpers Link/Unlink, declared inline in CScene.h and defined in scene_now (decision (z3); names inferred; header
+  bodies would need ISceneNode's members, and thrown_obj/thrownbullet still define GAME_ISCENENODE_H over their own
+  view). IsNodeInScene (scene.cpp's, placed by scene_query at 0x800d8214) is a file duplicate defined before use,
+  since the original's *_now functions inline it. The exclusion pair's nodes are const in CScene.h; the original calls
+  the const AsPlayerObject slot (+0xa0; the view had named it the non-const one), cast to non-const for m_collided.
+  ISceneNode's As* inlines are weak duplicates. header_change: 75 CScene.h users unchanged.

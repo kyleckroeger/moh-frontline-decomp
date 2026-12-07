@@ -93,6 +93,10 @@ public:
     void ExcludeCollision(const ISceneNode&, const ISceneNode&, int);
     void IncludeCollision(const ISceneNode&, const ISceneNode&);
     bool IsNodeInScene(const ISceneNode*) const;
+    // The node list's inline link helpers: append at the tail / take out, counting the nodes. No symbol; names
+    // inferred from scene_now, whose *_now functions inline them and which defines them (decision (z3)).
+    inline void Link(ISceneNode*);
+    inline void Unlink(ISceneNode*);
     CPlayerObject* GetPlayer(int) const;
     CPlayerObject* FindClosestPlayer(CVector3);
     bool VisitAllStaticObjects(dwi::IVisitor<ISceneNode>&);
