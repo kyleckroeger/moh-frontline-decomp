@@ -90,7 +90,6 @@ public:
 #include "game/CAIFilterGlobal.h"
 
 
-extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
 extern CAIObject* g_paioAIObjectListStart; // file-local in the original
 extern int g_iAIObjectCount;

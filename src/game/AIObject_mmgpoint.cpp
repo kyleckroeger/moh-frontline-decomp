@@ -57,8 +57,6 @@ inline void SqrtInPlace(float& x)
 #include "game/TriggerObject_struct.h"
 
 
-extern unsigned int g_pNumTriggers;
-extern TriggerObject_struct g_pTriggerObjects[2000];
 
 class CAIObject;
 class BSObject;

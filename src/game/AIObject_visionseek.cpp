@@ -92,7 +92,6 @@ struct aistatus_match {
 #include "game/CAIFilterGlobal.h"
 
 
-extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 extern CAIObject* g_paioAIObjectListStart; // file-local in the original
 
 class CLinkedListElement {

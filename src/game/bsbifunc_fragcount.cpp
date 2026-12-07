@@ -183,7 +183,6 @@ struct ScriptDataView {
 };
 #include "game/BSObject.h"
 
-extern BSObject* g_pBSObject;
 
 enum EScriptBulletType {};
 int GetMPWeaponPrompt(EScriptBulletType);

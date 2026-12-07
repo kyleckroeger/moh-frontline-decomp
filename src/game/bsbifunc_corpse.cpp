@@ -94,7 +94,6 @@ extern BSSchedule g_TargetCheckSchedule;
 extern BSSchedule g_CorpseSearchSchedule;
 extern BSSchedule g_TargetSearchSchedule;
 extern BSSchedule g_DistanceToTargetSchedule;
-extern BSObject* g_pBSObject;
 
 
 #include "game/BIFFile.h"

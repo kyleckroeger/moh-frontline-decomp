@@ -47,7 +47,6 @@ public:
 #include "game/CAIFilterGlobal.h"
 
 
-extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
 /* inferred: the AI object, its position at +24 */
 struct CAIObject {

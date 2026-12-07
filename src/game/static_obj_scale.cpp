@@ -24,7 +24,6 @@ class CAISplinePath;
 #include "game/CAIFilterGlobal.h"
 
 
-extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 // The bool reaches GetSplinePath through a reference, so it is re-masked
 // (clrlwi) before the call.
 static inline CAISplinePath* FindSplinePath(unsigned long id, const bool& reverse) {

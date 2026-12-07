@@ -182,7 +182,6 @@ class CAIFilterObject;
 #include "game/CAIFilterGlobal.h"
 
 
-extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
 float MathFunRandomRealSigned(float, float);
 long long MathFunGetRandomPercent();

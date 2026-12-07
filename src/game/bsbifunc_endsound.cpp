@@ -30,7 +30,6 @@ struct TriggerObject_struct;
 
 #include "game/CVector3.h"
 
-extern BSObject* g_pBSObject;
 
 int PlaySoundFromTriggerOrObject(TriggerObject_struct*, BSObject*, void*, int, int, CVector3&);
 

@@ -171,7 +171,6 @@ public:
     unsigned char unknown00[84];
 };
 
-extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
 extern "C" void* memset(void*, int, unsigned long);
 

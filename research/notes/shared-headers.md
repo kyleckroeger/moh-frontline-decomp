@@ -3073,3 +3073,8 @@ Left, with the reason:
 - Everything else is CVector3/CMatrix/CLine3/CAIFilterReal*-gated (question 17): Moh2, makenoise(_bi),
   Soldier_object_attach, projectilebullet, AIFilter_collisiondist/_linechecks, player_begincrouch, player_vec_sub,
   thrown_obj, thrownbullet; bsbifunc_mmg and player_fastvec are (z5).
+- hB10 tidy: 39 units that include CAIFilterGlobal.h, BSObject.h or TriggerObject_struct.h lose their now-redundant
+  extern declarations of g_aigAIFilterGlobalObject, g_pBSObject, g_pTriggerObjects and g_pNumTriggers.
+  bsbifunc_level's LevelScriptObjectView/LevelTriggerView (the script object and trigger entry under other names) are
+  BSObject/TriggerObject_struct. Left: propdat/player_mmg's MGTriggerObjectView is its own record (the 32-entry
+  g_pMGTriggerObject table), not a trigger view.

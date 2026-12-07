@@ -79,7 +79,6 @@ struct CAIDoodad {
 
 extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
-extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
 inline CAIObject* GetAIObject(void* object) {
     return ((ISceneNode*)object)->GetAIDoodad()->filter->object;

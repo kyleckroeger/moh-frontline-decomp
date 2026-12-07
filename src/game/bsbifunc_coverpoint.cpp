@@ -77,7 +77,6 @@ public:
 #include "game/CAIDoodad.h"
 
 
-extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
 #include "game/BIFFile.h"
 

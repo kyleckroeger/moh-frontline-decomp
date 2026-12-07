@@ -74,7 +74,6 @@ struct CAIObject {
 
 extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
-extern TriggerObject_struct g_pTriggerObjects[];
 
 bool IsMGUsed(TriggerObject_struct*);
 float MathFunAtan2F(float, float);

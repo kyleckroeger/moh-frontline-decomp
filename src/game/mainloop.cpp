@@ -220,7 +220,6 @@ extern Pause g_Pause;
 
 #include "game/CAIFilterGlobal.h"
 
-extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
 class CStaticObjectFactory {
 public:

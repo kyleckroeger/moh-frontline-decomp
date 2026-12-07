@@ -59,7 +59,6 @@ struct NoiseInfo {
 #include "game/CAIFilterGlobal.h"
 
 
-extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
 // The class static's definition (AIFilter.cpp's .sbss starts with it).
 float CAIFilterGlobal::s_rNextSoundPropagateTime;

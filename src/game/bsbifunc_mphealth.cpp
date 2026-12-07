@@ -185,7 +185,6 @@ struct ScriptDataView {
 };
 #include "game/BSObject.h"
 #include "game/TriggerObject_struct.h"
-extern BSObject* g_pBSObject;
 
 void BIFunc_MPAddPlayerHealth(int** sp, void*) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].m_numArgs;

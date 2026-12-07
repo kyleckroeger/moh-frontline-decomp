@@ -174,7 +174,6 @@ public:
 #include "game/CAIFilterGlobal.h"
 
 
-extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
 void* g_pRawPropertyData;
 unsigned int g_pNumTriggers;
@@ -190,14 +189,12 @@ int g_playerStartIndices[15];
 bool g_takenPlayerStarts[15];
 
 extern void* g_pRawPropertyData;
-extern unsigned int g_pNumTriggers;
 extern BPDHeader* g_pBPDHeader;
 extern PBSPHeader* g_pPBSPHeader;
 extern _PropBSPNode* g_pPBSPHead;
 extern BPDLightVolume* g_pLightVolumes;
 extern int g_numPlayerStarts;
 
-extern TriggerObject_struct g_pTriggerObjects[2000];
 extern MGTriggerObjectView g_pMGTriggerObject[32];
 extern int g_playerStartIndices[15];
 extern bool g_takenPlayerStarts[15];

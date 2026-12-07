@@ -51,7 +51,6 @@ public:
 #include "game/CAIFilterGlobal.h"
 
 
-extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
 class CAIObject {
 public:

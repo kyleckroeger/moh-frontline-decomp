@@ -50,7 +50,6 @@ union BSValueView {
 #include "game/CSoldierObject.h"
 
 
-extern BSObject* g_pBSObject;
 
 #include "game/BIFFile.h"
 

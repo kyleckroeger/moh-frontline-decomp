@@ -65,8 +65,6 @@ public:
 #include "game/CAIFilterGlobal.h"
 
 
-extern TriggerObject_struct g_pTriggerObjects[2000];
-extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
 #include "game/CShellMenu.h"
 

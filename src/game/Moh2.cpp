@@ -486,7 +486,6 @@ void Gameloop_Init(void (*)(CSprite*, CSprite*, float), CSprite*, CSprite*);
 
 #include "game/CAIFilterGlobal.h"
 
-extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 class CDrawContext {
 public:
     CDrawContext(const CMatrix&, const CMatrix&, const CMatrix&, const CMatrix&, int);

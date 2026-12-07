@@ -39,7 +39,6 @@ class CSoldierObject;
 #include "game/BSObject.h"
 
 
-extern BSObject* g_pBSObject;
 
 class SoundSchedule {
 public:

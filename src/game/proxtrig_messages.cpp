@@ -59,7 +59,6 @@ struct _ProximityData {
 
 
 extern BPDLightVolume* g_pLightVolumes;
-extern TriggerObject_struct g_pTriggerObjects[2000];
 
 void BSSendMessage(unsigned short, BSObject*, TriggerObject_struct*, BSObject*, void*);
 

@@ -95,7 +95,6 @@ extern BSGO_Basic* g_pTankList;
 int* CreateObject(TriggerObject_struct*, int, void*);
 
 extern MPWeaponSetView* g_pMPWeaponSet;
-extern BSObject* g_pBSObject;
 
 #include "game/BIFFile.h"
 

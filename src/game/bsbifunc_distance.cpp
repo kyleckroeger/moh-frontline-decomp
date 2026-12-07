@@ -100,7 +100,6 @@ public:
 extern BSSchedule g_CorpseSearchSchedule;
 extern BSSchedule g_TargetSearchSchedule;
 extern BSSchedule g_DistanceToTargetSchedule;
-extern BSObject* g_pBSObject;
 
 CThrownObject* CreateSpecialThrownObject(TriggerObject_struct*, int, int);
 

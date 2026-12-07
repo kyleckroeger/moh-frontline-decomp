@@ -45,7 +45,6 @@ struct _ProximityData {
 };
 
 extern BPDLightVolume* g_pLightVolumes;
-extern TriggerObject_struct g_pTriggerObjects[2000];
 
 bool IsPointInTrigger(const CVector3&, const TriggerObject_struct*);
 

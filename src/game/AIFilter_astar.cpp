@@ -86,8 +86,6 @@ extern RecentSoundsView recent_sounds;
 #include "game/TriggerObject_struct.h"
 
 
-extern unsigned int g_pNumTriggers;
-extern TriggerObject_struct g_pTriggerObjects[2000];
 
 #include "game/CAIFilterGlobal.h"
 

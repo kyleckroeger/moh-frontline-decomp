@@ -47,7 +47,6 @@ struct BSObject;
 
 extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
-extern BSObject* g_pBSObject;
 extern BSGO_Basic* g_pBoxList;
 extern BSGO_Basic* g_pTankList;
 

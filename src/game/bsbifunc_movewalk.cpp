@@ -174,7 +174,6 @@ public:
 #include "game/CAIFilterGlobal.h"
 
 
-extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
 #include "game/CAIFilterObject.h"
 

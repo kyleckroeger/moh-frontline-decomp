@@ -142,32 +142,20 @@ void BIFunc_ChangePlayersTeam(int** stack, void* object) {
 
 // Inferred views for BIFunc_ModifyTotalKillableEnemyCount: the current script
 // object's trigger and core record (type at +12, the creation mode at +53).
-// g_pBSObject is declared through this view; the original symbol is the
-// script machine's current BSObject.
 #include "game/BPDRecords.h"
 
-struct LevelTriggerView {
-    unsigned char unknown00[4];
-    MOH_core_Struct* core;
-};
-
+#include "game/TriggerObject_struct.h"
 #include "game/BSGO_Basic.h"
 
 
-struct LevelScriptObjectView {
-    unsigned char unknown00[8];
-    LevelTriggerView* trigger;
-    BSGO_Basic* user;
-};
-
-extern LevelScriptObjectView* g_pBSObject;
+#include "game/BSObject.h"
 extern int g_iNumberOfEnemiesSpawned;
 extern bool g_bInMultiplayerMode;
 void DebugMsg(const char*, ...);
 
 void BIFunc_ModifyTotalKillableEnemyCount(int** stack, void*) {
     int count = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
-    MOH_core_Struct* core = g_pBSObject->trigger->core;
+    MOH_core_Struct* core = g_pBSObject->triggerObject->core;
     if (core->type == 3 && core->state.team == 2) {
         DebugMsg("-------------- Duplicate Creation:  Ignoring for total enemy count\n");
         g_iNumberOfEnemiesSpawned += count;
@@ -186,7 +174,7 @@ void BIFunc_UpdatePlayerStats(int** stack, void*) {
     case 0:
         g_Shell.Set_shotsFired(value, false);
         if (g_bInMultiplayerMode)
-            g_Shell.Add_MPShotFired(g_pBSObject->user->GetSceneNode()->AsPlayerObject()->m_playerIndex, value);
+            g_Shell.Add_MPShotFired(g_pBSObject->basic->GetSceneNode()->AsPlayerObject()->m_playerIndex, value);
         break;
     case 1:
         g_Shell.Set_hits(value, false);
