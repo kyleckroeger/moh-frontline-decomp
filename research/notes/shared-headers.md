@@ -3801,3 +3801,12 @@ verified). Redo with header_change on the current tree.
 UserInterface_update, UserInterface_draw onto Pause.h (their g_Pause views; m_state is the header's PauseState).
 animintf onto CPlayerWeaponObject.h (m_player +0x30e0). Soldier_object_bounds onto CDrawContext.h (its view of
 reference members was a copy-only view; try_header kept).
+
+### player_begincrouch onto CPlayerObject.h, CVolCapsule.h, CShellMenu.h (hC6, 2026-12-07)
+Unblocked by Q17 (B) (BeginStand's SetAxis copies now store as the original). hA11's WIP (scratch/port1/hC4/bc_wip.cpp)
+with hA11's capsule patch: CVolCapsule.h gains view-only accessors GetAxis/SetAxis/GetRadius (names inferred, ruling 11;
+115 CVolCapsule.h includers stay exact). Rebased onto HEAD: g_Shell from CShellMenu.h (m_complete, m_mp.mission/stage);
+the health is read as static_obj_setlight does, `*(int*)m_script->basic->GetScriptData()` (BSObject.h, BSGO_Basic.h),
+replacing the WIP's BSClassView/BSObject views. Config: the unit now emits ISceneNode::GetWorldBoundingVolume weak
+(0x8001aed4) instead of IVolume::TransformedCopy (now out of line in the header): weak_duplicates/externals swapped
+as hC4 did (decision (ab)); extab labels @116/@117 -> @209/@210 under (p). VERIFIED.

@@ -35,6 +35,11 @@ public:
     virtual void GetExtents(CVector3&, CVector3&) const;
     virtual int TestCollision(const CCSGVolume&, CCollision&, bool) const;
 
+    // view-only accessors, names inferred from player_begincrouch (ruling 11): BeginStand keeps the axis by reference
+    CLine3& GetAxis() { return m_line; }
+    void SetAxis(const CLine3& axis) { m_line = axis; }
+    float GetRadius() const { return m_radius; }
+
     unsigned char unknown04[8];
     float m_radius;
     CLine3 m_line;

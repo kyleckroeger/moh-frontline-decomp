@@ -804,7 +804,7 @@
     "src/game/particlesystem_visible.cpp": "7da851b00b602f6652b055dfb3a8578d2c6c328536891fad92e1a1f7cf41b468",
     "src/game/plane_ctor.cpp": "e3347ec6e44fcb27ddd7d14278465bcffd42318c33ee7e26fabdc1291f5edb5a",
     "src/game/player.cpp": "883769235ec8595c8caab97cf26eb853d030d0aa82c5bb0ef730345cc7cad592",
-    "src/game/player_begincrouch.cpp": "8a457a151d52feee9f1e71441a4793c35a5ae26eccd728c6cf4ba89cadce1413",
+    "src/game/player_begincrouch.cpp": "24bb3d99d98dcc41b77515adb94151cce10954273df4a6aba7aa1f1076c40523",
     "src/game/player_beginupdate.cpp": "c0ac9529b17e2d5b05d2be4cd9e5a2d43ad49d57fa2d48e4943ad1f9b152aa77",
     "src/game/player_bounds.cpp": "aff52bd3464a966de3d4380ff701d52a72c6d738f52bcf69208c9f7e3f6232ca",
     "src/game/player_bullet.cpp": "13c822d78c787f1d56e3db334283a12c876c524fca50420726fc1e8b50eeb011",
@@ -1400,7 +1400,7 @@
     "include/game/CVector4.h": "11212cfa2f2a6e1b6271ee5cedeb9e099d92ff77d0002e1fd853d60885c2af2b",
     "include/game/CViewport.h": "d8c6b284e6392c98e68c1ec101cfeae776d2b41882c58a568332b17bba58f95d",
     "include/game/CVolBox.h": "cf1d5764f49fb5a670cdf9418c7d860206def0bff234f7be540080d02b51cf65",
-    "include/game/CVolCapsule.h": "e0cb0d328dbfbaddc34167eedc3e1b37f0ad4fcf1f373a5c8052917d1cefe25e",
+    "include/game/CVolCapsule.h": "4490383fa26ada254c18fc47377fa38deb63f82d47e7eebcd044b3940c368fa8",
     "include/game/CVolFiber.h": "5eefa4380db236e28560f6d4e74bc08743c0a0da6b7ae29864378b6c84e4fb05",
     "include/game/CVolSphere.h": "1c212e0657f0063e73c2492b0a379fb68b3699f531bedaa285def0dd071332b5",
     "include/game/CWeapon.h": "a8e7a8914c7eb18a4e44823163631b4def054f6f0f7173a9bee6d52401b47f00",
@@ -2273,7 +2273,7 @@
     "config/GMFE69/pathxSND.json": "af4ca96f5dfd16ae1aaf493a06f8516f7b4b00ca45f7fbbcf4823b8b48dab0dc",
     "config/GMFE69/plane_ctor.json": "1c24c20931e5a623a7537432a56b84c1e2e86720da82e42ed7de7c3767b94ea1",
     "config/GMFE69/player.json": "d2c12a723095a5a9c84776d05f2362fce063b2dde6b3d746313f8071cf005eb1",
-    "config/GMFE69/player_begincrouch.json": "b0a57d7d4d422a0d6ec884943318bcd082f76be444aab8f219c78c0cc0cd20c5",
+    "config/GMFE69/player_begincrouch.json": "db35241635c289fde936bcb122ed41ffb9f992b8d66e394a9def1ad3502c3012",
     "config/GMFE69/player_beginupdate.json": "8d63e9fa19210fa6f3b34d5d008a1973781ade1f239be731173ff9b27d01ec8c",
     "config/GMFE69/player_bounds.json": "670b43a88c0f3aef640be5a21dea567f210618b1659277302c02266e98c10cfb",
     "config/GMFE69/player_bullet.json": "2f7506c86f8b130734ef21eba38021164191f08c9b868ae820d96a25dc92696c",
@@ -35090,8 +35090,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "039712145a0a012a3ae3bdad50a24e0f04375388b7915501e8ae8da22163693e",
-      "linked_sha256": "d493c5ddd6b60f68d91910bf0bd5f46b828fd6714b39baa29652b285a703535f"
+      "object_sha256": "4ccb0cc36082d43f374f2736cbd9db90745d0487576b542b32a5c4c2245cf550",
+      "linked_sha256": "fea87570635fca31cbb94b759820147f252d785b88396d06962975581bc6b349"
     },
     {
       "id": "scene_now",
