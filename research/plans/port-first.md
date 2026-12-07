@@ -526,6 +526,19 @@ Coordinator decisions on hB10's questions (reversible):
 (bj) hB10's conventions are adopted for both lines: an inline used by only one fragment is declared inline in the
      header and defined there (z3); no anonymous unions in headers (one name per slot, the others reached by casts).
 
+hB11 done 12-07 (4bced7c5, 0c9d26c7, a9d3d04e, e3926454, feb78e32, c13ec49f, d494b8f6, 7b9be654:
+research/tools/commit_paths.sh with a test (land fix); new CAIFilterPlayerObject.h, CWorldVolume.h, CCompartment.h,
+IVisitor.h (Visit returns bool), CTextureSwapCache.h, CHierObject.h (10 units), CPublisher.h, CLight.h (8 units)).
+(bg) answered no: an inline empty ctor still emits __sinit; the 8 units are bsbifunc.cpp fragments and wait for
+that merge. Relaunched as hB12.
+Coordinator decisions on hB11's questions (reversible):
+(bk) dwi_prime_list: the original decides. If the image has ONE copy, it becomes extern in DwiHashMap.h and is defined
+     in the fragment whose span holds it. If each publisher file has its own file-static copy, the table moves to a
+     small header that only those units include. Either way it's verified over all 23 includers before landing.
+(bl) Decision (y) does NOT override in-class inline bodies that other includers inline. Those bodies stay in the
+     header; a fragment where the original places that weak copy (compartment_bins, compartment_renderbin) keeps its
+     own view until its file is merged, as in (bc).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
