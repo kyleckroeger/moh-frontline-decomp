@@ -90,9 +90,12 @@ public:
 #include "game/CVector3.h"
 
 class ISceneNode;
-enum EClsnId {};
+#include "game/ISceneNode.h"
+#ifndef GAME_EBULLETTYPES
+#define GAME_EBULLETTYPES
 enum EThrownBulletTypes {};
 enum EProjectileBulletTypes {};
+#endif
 
 class CBullet;
 
@@ -296,46 +299,8 @@ public:
     unsigned char padding0a4[204];
 };
 
-template <class Bullet, class Properties, class Types>
-class CBulletFactoryHelper {
-public:
-    CBulletFactoryHelper();
-    ~CBulletFactoryHelper();
-    void Init(Properties*);
-    void Reset();
-    void Shutdown();
-    Bullet* CreateBullet(Types, CVector3, CVector3, float, EClsnId, float, ISceneNode*);
-    void DestroyBullet(Bullet*);
 
-    Bullet* m_bullets;
-    Bullet* m_free;
-    Bullet* m_used;
-    Properties* m_properties;
-    bool m_initialised;
-};
-
-class CBulletFactory {
-public:
-    CBulletFactory();
-    ~CBulletFactory();
-    float GetBulletWeight(bool, int);
-    void DeleteBulletGUISprites();
-    void LoadBulletGUISprites();
-    void LoadBulletParameters();
-    bool CanBulletTypeCook(bool, int);
-    void* GetBulletSprite(bool, int);
-    void DestroyBullet(CBullet*);
-    CBullet* CreateBullet(int, bool, CVector3, CVector3, float, EClsnId, float, ISceneNode*);
-    void Shutdown();
-    void Reset();
-    void Init();
-
-    ProjectileBulletProperties_struct* m_projectileProperties;
-    ThrownBulletProperties_struct* m_thrownProperties;
-    CBulletFactoryHelper<CProjectileBullet, ProjectileBulletProperties_struct, EProjectileBulletTypes> m_projectiles;
-    CBulletFactoryHelper<CThrownBullet, ThrownBulletProperties_struct, EThrownBulletTypes> m_thrown;
-    bool m_initialised;
-};
+#include "game/CBulletFactory.h"
 
 float CBulletFactory::GetBulletWeight(bool projectile, int type) {
     if (projectile)

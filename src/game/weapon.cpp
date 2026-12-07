@@ -135,15 +135,8 @@ struct WeaponSoundEvent {
 /* the weapon properties record */
 #include "game/WeaponProperties.h"
 
-class CBulletFactory {
-public:
-    bool CanBulletTypeCook(bool, int);
-    float GetBulletWeight(bool, int);
-    CBullet* CreateBullet(int, bool, CVector3, CVector3, float, EClsnId, float, ISceneNode*);
-    void* GetBulletSprite(bool, int);
-};
+#include "game/CBulletFactory.h"
 
-extern CBulletFactory* g_pBulletFactory;
 
 #include "game/BSGO_Basic.h"
 

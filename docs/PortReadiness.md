@@ -16,6 +16,15 @@ collision, scripting, AI and animation first, multiplayer last.
 The figures in this section are a 2026-11-09 snapshot. On 2026-11-17 the verified figure
 is 1,285,620 / 1,414,572 code bytes (90.88%), with 94 functions (about 129 KB) left.
 
+On 2026-12-07 (port-first work, research/plans/port-first.md): 1,355,008 code bytes verified
+(95.79%), 39 functions (about 59.4 KB) left. All 27 levels have a Dolphin route (step 1).
+Unowned data (`unowned_data.py`): `.data` 8,122 B, `.rodata` 8,634 B, `.bss` 36,672 B, `.sbss`
+206 B, `.sdata` 545 B, `.sdata2` 5,275 B (mostly pooled literals); 32 vtables are among the
+unowned `.data` (step 2). 234 of 988 units still declare their own view of at least one class
+that has a shared header (step 3). Every loaded file format has its on-disc structs in shared
+headers (step 5), and the source the port must treat specially is listed in
+`research/notes/pc-hazards.md`.
+
 A PC build compiles source only. It can't use the original image's bytes, and it can't
 trust code that has never run. Four things decide whether it can be built, and the match
 figure measures none of them directly.
@@ -103,7 +112,9 @@ Routes for the menu and for levels 1_2, 2_1, 3_1, 4_1, 5_1 and 6_1 (dol2) found 
 `__sinit_compartment_cpp` (fixed), and prove 29 more drafts: 79 of the 100 are proven.
 Routes 1_4, 2_2, 2_3, 3_2, 3_3, 4_3, 5_2, 5_3, 6_2 and multiplayer 7_1 (rA/rA2, 12-05/06) play
 identically to their controls, and so do multiplayer 7_2..7_8 (rA2): all 27 levels have a route
-(`docs/Dolphin.md`).
+(`docs/Dolphin.md`). Route coverage (port-first item 2) is complete as of 2026-12-06. The only
+drafts without a current proof are `YUV_WriteRow` (no route reaches it) and
+`CParticleSystem::RenderSystem` (proven by GX capture, not by frame hashes).
 
 Exit: every non-multiplayer draft is proven, or bisected and fixed. Multiplayer drafts
 are recorded as unproven.
@@ -448,6 +459,27 @@ globals, the built-in font, EA sound tables) gives `.bss` 59,340 B, `.data` 20,2
 9,185 B, `.sbss` 768 B, `.sdata` 714 B unowned. A third batch (23 units' small globals) gives `.sbss` 575 B and `.sdata` 664 B; a fourth (smixer, staticobjfactory, toilet) `.sbss` 491 B. What is left needs data-only units, whole-file
 merges (file statics shared by fragments) or an owner the evidence doesn't settle.
 
+Data-only units and inferred owners, 2026-12-06 (agents uA2 and uA3, maintainer rulings 6 and 7
+in research/plans/port-first.md). uA2's merges (animst.cpp whole; stream.cpp's greedy and kill
+parts) let one unit own the file statics their fragments had shared, and 22 more units took the
+globals that only they use. hC's staticmesh.cpp merge (15 units into one)
+owns that file's tables, RTTI and statics. A unit may now contain data only (`"data_only": true`
+in its config, written by `tools/port_unit.py`; `tools/project_build.py` accepts one only with a
+file record, data sections and no code; `tests/test_data_only.py`). The original's file records
+(STT_FILE followed by one section marker per section the file contributes) decide which file owns
+which data, and they corrected several owners the file map had wrong. New data-only units:
+gcscratchpad, keymap (`masterEventTable`, `g_config_keymap`), clsn_table
+(`g_theCollisionTable`), UISError, memvars, filesysopts, systemvars, mbdefault, DSPCode
+(`axDspSlave`, `axDspSlaveLength`; restored_library) and MSL errno/float. Where the evidence names
+the file but not which fragment owns the data (`alpha`, `g_NumPlayers`), one owner is picked, with
+the evidence and the alternative written in `research/notes/unowned-data.md` ("owner inferred").
+Their `research/data/` definitions are removed. Figures after uA3: `.bss` 53,872 -> 36,672 B,
+`.data` 18,410 -> 8,122 B unowned. What is left
+(`research/notes/unowned-data.md` "What is left") waits on whole-file merges, which wait on
+unmatched code: compartment, dmesh, anim_callback, player, bsbifunc, objcreate and AIObject
+file statics; pooled named `.sdata2` constants; and the vtables and RTTI records of files still
+split into fragments.
+
 Exit: the pure-source link has no undefined symbols, then boots, then passes the step 1
 routes.
 
@@ -609,6 +641,39 @@ CScene's containers are now typed (with DwiContainers.h included first; ISceneNo
 SExtent for the extent lists): scene and objcreate_nonvis moved; the other scene units use
 invented helpers in their CScene views (Matches, FindExclusion, ProcessCommands, InvolvesBullet).
 
+Port-first item 1, 2026-12-05..12-07 (agents hA..hA10, hB..hB8, hC; per-class status and every
+"Where ... stopped" list in `research/notes/shared-headers.md`; rulings and decisions (a)-(ak) in
+`research/plans/port-first.md`). New shared headers for the game's object classes: CStaticObject,
+CWeapon, CWeaponFactory, CPlayerWeaponObject, CSoldierObject (with CSoldierObjectWeapons.h),
+CAnimObject, CAnimated, CAnimatedPlayer, CAnimSkinned, CAnimMorph, AnimRuntime, DMRender, CBullet,
+CVolBox, CCDBObject, CCollision, CHearingVolume, CParticleSystem, CDrawContext, CCharacterShadow,
+CAIDoodad, CAISoldierDoodad, CAIPlayerDoodad, CAIFilterSoldierObject, SClsnContact, CVector4,
+CJawController, BSGO_Dummy, BSGO_Player, UserInterface and Cheats, plus the disc-format headers
+of step 5. CCollision's own views went from 71 to 0, and BSGO_Basic's to one. Every move is
+byte-checked. The tools: `research/tools/header_change.py` edits a header with control compiles
+and relabels the includers, and `research/tools/fixweak.py` drops the weak copies a unit stops
+compiling. Units may list `rooted_locals` (decision (ag); `tests/test_rooted_locals.py`). These
+are file-local functions the unit places but nothing in it calls, kept by a global size-0 label
+in the link input, so that a file-local helper survives SN's strip.
+Conventions that matter for the port: a member whose weak copy one fragment places is declared
+in the header and defined `__declspec(weak)` in that fragment (decision (y)). Inline accessors
+whose names are inferred are commented "name inferred from <unit>" (ruling 11). IVolume's key
+function is `Create` (decision (aj)).
+
+Own views left, 2026-12-07 (HEAD b596d2d4). Counted as source units whose file declares a
+`class`/`struct` with the name of a class that `include/game/` defines. The layout tables in
+`research/layout/` date from 2026-12-06 17:57 and are not current (decision (ak): the next header
+agent regenerates them). 234 of 988 units keep at least one such view. Per class: CVector3 39,
+ISceneNode 29, CMatrix 24, CLine3 24, CAIFilterRealPosition 24, CStaticObject 21, CRenderBin 21,
+CScene 18, CPlayerObject 15, CRenderBinData 15, CVolFiber 13, IObserver 13, dwi::fast_vec 13,
+IDestructible 12, ISubject 12, IVolume 12, CVolCapsule 12, CAISplinePathTraversal 12, CPlane 11,
+CCDBObject 11, CPlayerWeaponObject 10, CWeapon 10, CAnimObject 9, IMovingSceneNode 9,
+CLightVolumeManager 9, CScreen 8, CSoldierObject 8, CBullet 8, CFont 8, dwi::hash_map 8,
+CUcodeRenderBin 8, dwi::vector 8; 7 or fewer for each of 44 others. Some are deliberate (merged
+units may keep a file-private CVector3/CMatrix, 2026-11-13 ruling), and generic names such as
+`list`/`vector` may also match unrelated local structs. This count is not comparable with the
+2026-11-09 "794 files" figure, which counted every class, drafts included.
+
 Exit: every class the pure-source link compiles has one header, and the lint is clean.
 
 ## Step 4. Exact matching, re-ranked for the port
@@ -637,10 +702,29 @@ The port's source-list generator needs one generated file, not a crawl of the re
   TARGET_PC hooks, lives in `moh-frontline-pc`. See research/plans/endgame.md.
 - Format knowledge goes in `docs/` as it's recovered from loaders: scripts
   (`research/tools/bs_disasm.py`), `.lfc`, `.mvd`, `.skl`, `.dmf`, `.emt`.
+- Disc-file structs (port-first item 3, complete 2026-12-06; `research/notes/disc-formats.md`,
+  `research/notes/ptr32.md`). Every loaded format's on-disc structs are in shared headers, with
+  pointer fields as `GAME_PTR32` (`include/game/GamePtr32.h`), byte order documented, and each
+  game-side byte swap inside `#ifndef GAME_LITTLE_ENDIAN`. The headers: level contents, skeleton,
+  static mesh, collision database, compartment, motion data, texture pack, .emt animation, prop
+  BSP, dynamic mesh, UIStudio, AEMS and EA sound banks, shape files, fonts, BPD property data,
+  weapon parameters and the BIF table. Records that hold a runtime class image get a plain record
+  struct for the port to convert at load (`CVolBoxRecord`, `CTextureRecord`, `CMSHMatBinRecord`,
+  `CCPTMatBinRecord`, `CPartBinRecord`, `CDMeshVertexRecord`). The BIF function slot is reached
+  only through `GAME_BIF_FUNCTION`/`GAME_SET_BIF_FUNCTION`. Some views are left; they wait on
+  run-time headers (disc-formats.md "Item 3 status").
+- PC hazards: `research/notes/pc-hazards.md` (decision (ai), 2026-12-06) is the one list of
+  matched source that must stay as it is for the GameCube but behaves differently on a 64-bit PC:
+  pointers in 32-bit ints, an index stored in a pointer slot, and the like. Agents add entries in
+  the landing commit.
+- The current hand-off list for the port session is
+  `research/plans/port-handoff-2026-12-07.md`.
 
 ## Order of work
 
-Historical (2026-11-09); the current order is in research/plans/endgame.md.
+Historical (2026-11-09). From 2026-11-16 the order was research/plans/endgame.md; since
+2026-12-05 it is research/plans/port-first.md (shared headers, routes, disc-file structs, unowned
+data; routes and disc-file structs are complete).
 
 1. Input movies and frame comparison (step 1.1-1.2). This finds bad drafts, and nothing
    else does.

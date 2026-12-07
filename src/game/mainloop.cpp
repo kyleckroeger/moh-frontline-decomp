@@ -138,16 +138,7 @@ public:
     unsigned char unknown00[28];
 };
 
-class CBulletFactory {
-public:
-    CBulletFactory();
-    ~CBulletFactory();
-    void Init();
-    void Shutdown();
-    void Reset();
-
-    unsigned char unknown00[52];
-};
+#include "game/CBulletFactory.h"
 
 #include "game/CWeaponFactory.h"
 

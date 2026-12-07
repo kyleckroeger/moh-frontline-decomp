@@ -2359,3 +2359,9 @@ Left for the next hA agent (details: scratch/port1/hA9/notes.md):
   attachobject's copies (strip_unused, move_header's weak_layout parks their exception records). It keeps its 16-byte
   CAIFilterRealPosition view (built from a CVector3; the shared header's is 12 bytes) and reads the leader's position
   through a `CVector3&` cast. 48 CStaticObject.h/CAISplinePathTraversal.h users verified.
+- hB8 batch 7: include/game/CBulletFactory.h (bulletfactory.cpp's CBulletFactory and its CBulletFactoryHelper
+  template, declarations only; g_BulletFactory and g_pBulletFactory from mainloop.cpp). Moved: bulletfactory (defining
+  file; includes ISceneNode.h for EClsnId instead of its own empty enum; the bullet-type enums are guarded
+  GAME_EBULLETTYPES as in the header), mainloop, weapon, bsbifunc_dump, bsbifunc_mpprompt. All verified.
+  projectilebullet and thrownbullet keep their one-method CBulletFactory views: they have their own CVector3/
+  ISceneNode views, which the header needs (hA classes first).
