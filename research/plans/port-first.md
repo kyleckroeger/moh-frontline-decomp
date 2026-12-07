@@ -791,6 +791,7 @@ big momentum); mN2 (row 45's q1 lead, row 32) takes the next free slot.
    behaviour, so a modern PC compiler could miscompile the port. Coordinator's suggestion: allow it only behind a
    port-safe spelling (e.g. a GAME_* macro that returns by value when the port builds), with a pc-hazards.md entry.
    Waiting for the maintainer; it only matters if row 85 reaches 0.
+   MOOT 12-07: mO2 found a defined-behaviour form (6f8c5581).
 
 mM done 12-07 (2d6a5a69): row 86 RenderSystem draft 543 -> 455; left: setup block 2 order, the inner loop
 (block-split constraints), quad emission (corners computed before emitting). Notes research/drafts/notes/particlesystem_render.md.
@@ -825,6 +826,14 @@ Coordinator decisions on hA18's questions (reversible):
      both targets; pc-hazards.md row kept).
 hA19 lands only the player move. After that the dedicated header line ends, as agreed with the maintainer; the rest
 waits for file merges (shared-headers.md lists it).
+
+mO2 done 12-07 (6f8c5581, 6e90ad63, 79408a85): row 85 BSFileReadClass draft 110 -> 19 with defined behaviour only.
+Question 18 is MOOT: the dangling `Swapped` form is gone. Row 30 stays STUCK (160).
+Coordinator decisions (reversible):
+(dl) The CHANGE_ENDIAN_SHORT macro (writes out ChangeEndian(short&)'s body to keep the swap at inline depth 1) is
+     accepted like the getnode #define: no storage, slots or code are added.
+(dm) User locals v1/v2/count and the top-of-function declarations of parent/lists are in the Q3 / 10-30 named-copy family.
+mO3 works row 85's last 19 lines (InheritLists j/base index tie; lead V1.cpp at 23).
 
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
