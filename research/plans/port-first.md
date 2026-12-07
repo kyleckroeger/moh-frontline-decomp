@@ -371,6 +371,21 @@ CMatrix 24, CStaticObject 21, CPlayerObject 15).
 Slot -> hC2 (queue entry 5): CVector3 and CMatrix move from the hA line to hC2 (their per-unit code losses); hA10 keeps
 ISceneNode, CStaticObject, CPlayerObject and the rest of its list.
 
+mD done 12-07 02:12 (6ec6fef0: aim_cb 8 -> 2 with the Q14 form; new rule: deferred inlining has a per-caller budget,
+`#pragma inline_max_total_size`, that halves the largest inlinable callee; research/probes/player_beginupdate_budget.cpp
+scores 0). player.cpp: all 30 fragments matched, only InitMultiplayer left; the merge needs header inline costs
+(CMatrix ctors <= 32, CVector3(fff) > 32, operator= > 32), 8 units onto the shared headers, RTTI on, reverse order.
+Matching continues as mE on the budget lead.
+(al) Coordinator decision (reversible): CVector3.h/CMatrix.h may change to give the inline costs the original shows
+     (rows as a plain struct or other form with ctor cost <= 32, CVector3(fff) through Set, operator= by value as
+     player.cpp's weak __as__ shows), as a header_change.py trial over every includer; it lands only if every
+     includer stays byte-exact. hC2 owns it.
+16. (mD, row 50 CPartBin::Link) The named temp chain (`CVector3 t = lighting->GetLightPos(i); CVector3 lightPos;
+   lightPos = t; ... position = lightPos;`, scratch/loop10/mD/lk/M5.cpp) scores 0. The 12-05 ruling declined temp
+   chains for this row, but all three copies' stores (72, 56, 88) exist in the original, so it adds no storage or
+   code. Reopen it for row 50? Coordinator's suggestion: yes. This reverses a maintainer ruling, so it waits for
+   the maintainer.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
