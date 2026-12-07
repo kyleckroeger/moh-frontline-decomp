@@ -6,7 +6,8 @@
 // volume getters, HandleBulletCollision, AsSoldierObject, GetAIDoodad, SetAttachedLight, Init,
 // UpdateAnimation, UpdateLocalBoundingVolume, AttachObject, DetachObject, GetAttachPointMatrix and the
 // floating-bone pair overridden, and one more slot (InitAI). AsSoldierObject, GetAIDoodad and SetMood are
-// weak in the original (inline here; SetMood declared only: its weak copy is placed by its own fragment);
+// weak in the original (inline here; SetMood and the non-const GetAIDoodad declared only: their weak copies are
+// placed by their own fragment and by bsbifunc_obstacle);
 // every other member is out of line (Soldier_object*.cpp). Member functions and parameter types from the
 // mangled names; result types from the defining fragments.
 //
@@ -57,7 +58,7 @@ public:
     virtual void HandleBulletCollision(CBullet*, const CCollision&);
     virtual CSoldierObject* AsSoldierObject() { return this; }
     virtual const CSoldierObject* AsSoldierObject() const { return this; }
-    virtual CAIDoodad* GetAIDoodad() { return &m_doodad; }
+    virtual CAIDoodad* GetAIDoodad();     // weak in the original: placed __declspec(weak) by bsbifunc_obstacle
     virtual const CAIDoodad* GetAIDoodad() const { return &m_doodad; }
     virtual void SetAttachedLight(CLight*, CVector3);
     virtual void Init();
@@ -89,6 +90,10 @@ public:
     int SetFaceAnimationState(unsigned short, long);
     void RemoveWeapons();
     void CleanUp();
+
+    // View-only inline accessor (no symbol; ruling 11), name inferred from Soldier_object_draw (Soldier_object_bone
+    // calls it GetEmitterTable): the skinned animation's skeleton, read once into a register before a search.
+    CharSkel_t* GetSkeleton() const { return m_skinned.m_skeleton; }
 
     // Inferred (bsbifunc_givegrenade, bsbifunc_setobjinfo; decision (k)): no symbol, inlined at each use; defined
     // below once CWeapon.h is included too.

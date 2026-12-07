@@ -122,14 +122,8 @@ public:
     unsigned char unknown1e0 : 7;
 };
 
-class CSoldierObject {
-public:
-    CWeapon* GetCurrentWeapon() const;
+#include "game/CSoldierObject.h"
 
-    unsigned char unknown0000[16400];
-    CWeapon* m_weapons[25];
-    int m_currentWeapon;
-};
 
 #include "game/BIFFile.h"
 

@@ -30,7 +30,10 @@
 // local: that makes the object, the tank and the game object compiler
 // temporaries, so the box (the new-expression's own temporary, its constructor
 // stores through r3 as in the original) ranks below them as in the original.
-// The rest of the file is not part of this unit.
+// The box is the shared game/CVolBox.h: IVolume's weak table and inline
+// members its construction brings, and the deleting destructor's operator
+// delete, link to the original's. The rest of the file is not part of this
+// unit.
 class CStaticMesh;
 class CTankObject;
 class MotionData;
@@ -200,25 +203,7 @@ public:
     void AddWeapon(int, int);
 };
 
-class IVolume {
-public:
-    IVolume() {}
-    virtual ~IVolume();
-};
-
-class CVolBox : public IVolume {
-public:
-    CVolBox() {}
-    virtual ~CVolBox();
-    CVolBox& operator=(const CVolBox&);
-    void SetWidth(float);
-    void SetHeight(float);
-    void SetDepth(float);
-    void SetBasis(CVector3, CVector3, CVector3);
-    void SetCenter(CVector3);
-
-    unsigned char unknown04[76];
-};
+#include "game/CVolBox.h"
 
 #include "game/StaticMeshFile.h"  // the root node's box: axes (+0x10) and centre (+0x40)
 

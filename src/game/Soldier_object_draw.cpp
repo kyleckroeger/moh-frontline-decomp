@@ -14,7 +14,7 @@
 // context. The classes, functions and globals are named by the mangled
 // symbols; the classes are the shared game/CSoldierObject.h (decision (s)).
 // The draw-context layout (its implicit copy uses CMatrix's copy
-// constructor), the alpha-override and skeleton helpers are inferred. The
+// constructor) and the alpha-override helper are inferred. The
 // strings and constants are .sdata2 pool references. The rest of the file is
 // in other units. Matching note: the static-object attachment case is the
 // inline DrawAttached, so its mesh is an inline local, numbered above the
@@ -127,8 +127,6 @@ inline void DrawAttached(CSoldierObject* self, CDrawContext& local, CMatrix& mat
         self->DrawMuzzleFlash(local, (CWeapon*)weapon, false);
 }
 
-inline CharSkel_t* GetSkeleton(const CSoldierObject* o) { return o->m_skinned.m_skeleton; }
-
 void CSoldierObject::Draw(CDrawContext& context) {
     CDrawContext local = context;
     if (g_config.m_flag3 || g_config.m_flag4)
@@ -155,7 +153,7 @@ void CSoldierObject::Draw(CDrawContext& context) {
     }
     DrawAnimObject(this, local);
     m_head.Draw(local);
-    CharSkel_t* skeleton = GetSkeleton(this);
+    CharSkel_t* skeleton = GetSkeleton();
     CMatrix matrix;
     for (unsigned int i = 0; i < skeleton->bonecount; i++) {
         if (m_attachTypes[i])

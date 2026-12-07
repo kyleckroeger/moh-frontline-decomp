@@ -387,10 +387,8 @@ public:
     virtual void SetVelocity(CVector3);
 };
 
-class CParticleSystem {
-public:
-    static AttachedEffectView* Create(unsigned long);
-};
+#include "game/CParticleSystem.h"
+
 
 /* inferred: a player object's body node at +704 and its viewport at +1896 */
 class CPlayerObject {
@@ -492,27 +490,9 @@ struct TracerData {
     float width;
 };
 
-class CRenderBinData {
-public:
-    CRenderBinData() : m_prev(0), m_next(0), m_children(0), m_lastTag(0), m_firstTag(0), m_priority(3) {}
 
-    int m_prev;
-    int m_next;
-    int m_children;
-    int m_lastTag;
-    int m_firstTag;
-    int m_priority;
-    int data18;
-};
 
-class CRenderBin : public CRenderBinData {
-public:
-    virtual ~CRenderBin() {}
-    virtual int Render(CDmaPacket&, void*);
-    virtual void Init();
-    virtual void Link(CDmaTag*, CDmaPacket&);
-    virtual bool IsUsed();
-};
+
 
 class CProjectileBulletRenderBin : public CRenderBin {
 public:
@@ -729,7 +709,7 @@ void CProjectileBullet::Init(EProjectileBulletTypes type, ProjectileBulletProper
             factor = 0.85f;
         else
             factor = 0.3f;
-        m_effect = CParticleSystem::Create(0x6cdc8936);
+        m_effect = (AttachedEffectView*)(CParticleSystem::Create(0x6cdc8936));
         if (m_effect) {
             m_speed *= factor;
             CVector3 velocity = m_matrix.front;

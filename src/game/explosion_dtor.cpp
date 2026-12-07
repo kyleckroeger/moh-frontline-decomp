@@ -80,11 +80,8 @@ struct BS_STRUCT_HitByBulletInfo_struct {
 #include "game/CPlayerObject.h"
 
 
-class CSoldierObject {
-public:
-    unsigned char unknown0000[12641];
-    bool m_noExplosionPush;
-};
+#include "game/CSoldierObject.h"
+
 
 #include "game/IMovingSceneNode.h"
 

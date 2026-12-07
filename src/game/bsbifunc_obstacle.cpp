@@ -63,14 +63,8 @@ public:
 #include "game/CAIDoodad.h"
 
 
-class CSoldierObject : public ISceneNode {
-public:
-    virtual ~CSoldierObject();
-    virtual CAIDoodad* GetAIDoodad();
+#include "game/CSoldierObject.h"
 
-    unsigned char unknown0024[12476];
-    CAIDoodad m_doodad;
-};
 
 struct TriggerObject_struct;
 
@@ -171,6 +165,8 @@ __declspec(weak) void CAIDoodad::FireMMGAtCurrentTarget(CStaticObject*) {
 __declspec(weak) CAIDoodad* CSoldierObject::GetAIDoodad() {
     return &m_doodad;
 }
+
+
 
 void BIFunc_AIFireAtCurrentTarget(int** stack, void* object) {
     float time = BSArgFloat(stack, 1);

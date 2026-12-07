@@ -6,19 +6,12 @@
 // or, given an attachment id, the inverse of the object's matching
 // attachment point) and GetAttachPointMatrix (copies the named emitter's
 // matrix; both return whether the emitter was found). The emitter table is
-// read through an inferred inline accessor, which keeps it in one register
-// across the search, as in Soldier_object_attach.cpp. The
-// file name is this project's; the original record is Soldier_object.cpp and
-// the functions around these are not reconstructed. CSoldierObject is named
-// by the mangled symbols; its members are inferred.
-// CSoldierObject, the functions at the start of the file: the AI doodad
-// accessor and identity casts, script destruction, head tracking, fading,
-// the bullet-emitter attach point and the floating bone. The class names come
-// from the mangled symbols. This is an inferred, non-virtual view: only the
-// members these functions touch are declared, at their offsets (their names
-// are not original), and the virtual table is not reproduced. The accessor
-// and casts are inline in the original (weak symbols), so they are defined
-// __declspec(weak).
+// the skinned animation's skeleton (CharSkel_t), read through the inline
+// GetSkeleton accessor, which keeps it in one register across the search, as
+// in Soldier_object_attach.cpp. The file name is this project's; the original
+// record is Soldier_object.cpp and the functions around these are not
+// reconstructed. CSoldierObject is the shared game/CSoldierObject.h (decision
+// (s)); the static mesh's model view is inferred.
 extern "C" int stricmp(const char*, const char*);
 
 class CStaticObject;
@@ -27,34 +20,11 @@ class CAIDoodad;
 #include "game/CMatrix.h"
 
 
-// The object at BSObject+12; only its first virtual slot is called here, and
-// its name is unknown (as in bsmachin.cpp).
-class BSObjectUserView {
-    unsigned char unknown00[12];
+#include "game/CSoldierObject.h"
+#include "game/CStaticMesh.h"
+#include "game/CStaticObject.h"
 
-public:
-    virtual void unknownVirtual0();
-};
-
-struct BSObject {
-    unsigned char unknown00[12];
-    BSObjectUserView* user;
-};
-
-#include "game/CWeapon.h"
-
-
-struct SoldierEmitterNameView {
-    char name[20];
-    CMatrix* matrix;
-};
-
-struct SoldierEmitterTableView {
-    unsigned char unknown00[16];
-    unsigned int count;
-    SoldierEmitterNameView* names;
-};
-
+// inferred: a static mesh's model (its attach points at +0x28)
 struct SoldierAttachPointView {
     CMatrix matrix;
     int id;
@@ -71,83 +41,6 @@ struct SoldierMeshView {
     unsigned char unknown00[4];
     SoldierModelView* model;
 };
-
-struct SoldierStaticObjectView {
-    unsigned char unknown00[48];
-    SoldierMeshView* mesh;
-};
-
-class CSoldierObject {
-public:
-    const CAIDoodad* GetAIDoodad() const;
-    const CSoldierObject* AsSoldierObject() const;
-    CSoldierObject* AsSoldierObject();
-    void Destroy();
-    void SetHeadTrans(bool);
-    void SetHeadTrackPlayer(bool, int);
-    void FadeOut(float);
-    void SetBulletEmitter(CStaticObject*, char*);
-    void DetachFloatingBone();
-    void AttachFloatingBone();
-    void DetachObjectFromFloatingBone();
-    bool AttachObjectToFloatingBone(CStaticObject*, char*, int);
-    bool GetAttachPointMatrix(char*, CMatrix*);
-
-    unsigned char unknown0000[3300];
-    SoldierEmitterTableView* m_emitterTable;
-    SoldierEmitterTableView* GetEmitterTable() const { return m_emitterTable; }
-    unsigned char unknown0ce8[5800];
-    BSObject* m_script;
-    unsigned char unknown2394[52];
-    float m_headTurn0;
-    float m_headTurn1;
-    float m_headTurn2;
-    unsigned char unknown23d4[3340];
-    unsigned char m_aiDoodad[4];
-    unsigned char unknown30e4[3804];
-    bool m_floatingBoneAttached;
-    unsigned char unknown3fc1[3];
-    CStaticObject* m_floatingObject;
-    unsigned char unknown3fc8[8];
-    CMatrix m_floatingMatrix;
-    CWeapon* m_weapons[25];
-    int m_currentWeapon;
-    unsigned char unknown4078[520];
-    bool m_emitterValid;
-    unsigned char unknown4281[3];
-    int m_emitterIndex;
-    unsigned char unknown4288[8];
-    CMatrix m_emitterMatrix;
-    unsigned char unknown42d0[224];
-    bool m_fading;
-    unsigned char unknown43b1[3];
-    float m_fadeTime;
-    float m_fadeDuration;
-    unsigned char unknown43bc[4];
-    bool m_fadeFlag;
-    bool m_headTrackPlayer;
-    unsigned char unknown43c2[2];
-    int m_headTrackTarget;
-    int m_headTrackChanged;
-    unsigned char unknown43cc[204];
-    signed char m_headTransState;
-};
-
-__declspec(weak) const CAIDoodad* CSoldierObject::GetAIDoodad() const;
-
-__declspec(weak) const CSoldierObject* CSoldierObject::AsSoldierObject() const;
-
-__declspec(weak) CSoldierObject* CSoldierObject::AsSoldierObject();
-
-void CSoldierObject::Destroy();
-
-void CSoldierObject::SetHeadTrans(bool trans);
-
-void CSoldierObject::SetHeadTrackPlayer(bool track, int target);
-
-void CSoldierObject::FadeOut(float duration);
-
-void CSoldierObject::SetBulletEmitter(CStaticObject* object, char* name);
 
 void CSoldierObject::DetachFloatingBone() {
     if (m_floatingObject)
@@ -167,23 +60,23 @@ void CSoldierObject::DetachObjectFromFloatingBone() {
 
 
 bool CSoldierObject::AttachObjectToFloatingBone(CStaticObject* object, char* name, int id) {
-    SoldierEmitterTableView* table = GetEmitterTable();
+    CharSkel_t* table = GetSkeleton();
     unsigned int i;
 
     if (!object)
         return false;
-    for (i = 0; i < table->count; i++) {
-        if (!stricmp(table->names[i].name, name))
+    for (i = 0; i < table->bonecount; i++) {
+        if (!stricmp(table->bones[i].name, name))
             break;
     }
-    if (i == table->count)
+    if (i == table->bonecount)
         return false;
     if (m_floatingObject)
         return false;
     m_floatingObject = object;
     CMatrix matrix;
     if (id) {
-        SoldierModelView* model = ((SoldierStaticObjectView*)object)->mesh->model;
+        SoldierModelView* model = ((SoldierMeshView*)object->m_mesh)->model;
         int j;
         int count = model->attachPointCount;
         SoldierAttachPointView* point = model->attachPoints;
@@ -195,21 +88,21 @@ bool CSoldierObject::AttachObjectToFloatingBone(CStaticObject* object, char* nam
         }
         m_floatingMatrix = matrix;
     } else {
-        m_floatingMatrix = *table->names[i].matrix;
+        m_floatingMatrix = *table->bones[i].matrix;
     }
     return true;
 }
 
 bool CSoldierObject::GetAttachPointMatrix(char* name, CMatrix* matrix) {
-    SoldierEmitterTableView* table = GetEmitterTable();
+    CharSkel_t* table = GetSkeleton();
     unsigned int i;
 
-    for (i = 0; i < table->count; i++) {
-        if (!stricmp(table->names[i].name, name))
+    for (i = 0; i < table->bonecount; i++) {
+        if (!stricmp(table->bones[i].name, name))
             break;
     }
-    if (i == table->count)
+    if (i == table->bonecount)
         return false;
-    *matrix = *table->names[i].matrix;
+    *matrix = *table->bones[i].matrix;
     return true;
 }

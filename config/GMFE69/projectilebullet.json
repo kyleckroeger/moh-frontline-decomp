@@ -57,9 +57,11 @@
       "size": 208,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 224,
+      "linked_size": 232,
       "stripped_objects": [
-        "@808"
+        "@394",
+        "@819",
+        "@838"
       ]
     },
     {
@@ -68,9 +70,11 @@
       "size": 288,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 312,
+      "linked_size": 324,
       "stripped_objects": [
-        "@809"
+        "@395",
+        "@820",
+        "@839"
       ]
     },
     {
@@ -83,7 +87,11 @@
       "name": ".data",
       "address": "0x80189988",
       "size": 708,
-      "type": 1
+      "type": 1,
+      "linked_size": 736,
+      "stripped_objects": [
+        "__vt__10CRenderBin"
+      ]
     },
     {
       "name": ".bss",
@@ -418,7 +426,9 @@
     "g_cheats": "0x80196a94",
     "g_pBulletFactory": "0x8034e9e0",
     "g_scene": "0x8019484c",
-    "s_ClassInit__7CMatrix": "0x8034eab0"
+    "s_ClassInit__7CMatrix": "0x8034eab0",
+    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket": "0x80076e20",
+    "Render__10CRenderBinFR10CDmaPacketPv": "0x80076e18"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -434,8 +444,13 @@
   "original_file": "projectilebullet.cpp",
   "original_file_index": 8014,
   "weak_duplicates": [
+    "Init__10CRenderBinFv",
+    "IsUsed__10CRenderBinFv",
+    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket",
+    "Render__10CRenderBinFR10CDmaPacketPv",
     "__dt__10CRenderBinFv",
-    "__dt__7IVolumeFv"
+    "__dt__7IVolumeFv",
+    "__vt__10CRenderBin"
   ],
   "pooled_sections": [
     ".sdata2"

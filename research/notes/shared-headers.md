@@ -1779,3 +1779,13 @@ ready, ISceneNode needs a hand rewrite); player_dtor, player_draw, Moh2 and the 
   (int), but Respawn stores RESPAWN_FIRE_DELAY at +0x12b8; the names may be swapped (not renamed yet).
 - try_header.py hazard: its by-name field rewrite mapped player_respawn's m_shellIndex/m_controller (+0x764/+0x768)
   and m_value454 onto the header names of other offsets (m_viewport, m_jumpTimer). one_unit caught it; hand-fixed.
+- hB4 batch 4: animplayer (CAnimatedPlayer's whole file; decision (s)) onto CSoldierObject.h: its face-blend arrays
+  are the header's m_expression/m_weight... pairs ((&m_weight)[i], as Soldier_object_cleanup), its attachment
+  memsets name m_attachments/m_attachTypes (was &m_weapons[9]/[17], a PC layout hazard). objcreate_swap onto
+  CVolBox.h (IVolume's weak table and inline members as weak duplicates, operator delete external;
+  objcreate_collvol/_german were landed by hA7 meanwhile). projectilebullet onto CParticleSystem.h (CRenderBin's
+  inline members as weak duplicates, their extab records stripped). Soldier_object_bone onto CSoldierObject.h with
+  a view-only GetSkeleton() accessor (ruling 11; the emitter table is CharSkel_t, no register swap left);
+  Soldier_object_draw uses it too. bsbifunc_mpprompt, explosion_dtor (relabel), bsbifunc_obstacle onto
+  CSoldierObject.h: the non-const GetAIDoodad is only declared in the header, bsbifunc_obstacle places its weak
+  copy (as the original, 0x80032b00); animplayer links to it.

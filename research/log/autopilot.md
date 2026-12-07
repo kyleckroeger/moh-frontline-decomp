@@ -3075,3 +3075,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-06 [port hA7] CHearingVolume.h; CPlayerObject boxes/hearing typed; player_dtor, bsbifunc_dump, hierobject, objcreate_collvol/_german/_volumes, animplayer onto shared headers; image identical
 - 2026-12-06 [port hB4] anim_obj onto CAnimObject.h (CLightVolumeManager ctor/dtor, weak members placed by anim_obj, Extract* bool); image identical
 - 2026-12-06 [port hA7] player_updateai, player_respawn onto CPlayerObject.h; CSprite.h placement operator new; image identical
+- 2026-12-06 [port hB4] animplayer, Soldier_object_bone, bsbifunc_mpprompt, explosion_dtor, bsbifunc_obstacle onto CSoldierObject.h; objcreate_swap onto CVolBox.h; projectilebullet onto CParticleSystem.h; image identical
