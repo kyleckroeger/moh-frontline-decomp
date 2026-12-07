@@ -9,10 +9,8 @@
 // pool's layout is inferred (as matched in compartment_shadowbins.cpp).
 class CRenderBin;
 
-class CRenderList {
-public:
-    void Register(CRenderBin&);
-};
+#include "game/CRenderList.h"
+
 
 class CScreen;
 

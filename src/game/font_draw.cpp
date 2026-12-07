@@ -20,10 +20,8 @@ struct Shape;
 
 class CRenderBin;
 
-class CRenderList {
-public:
-    void Render(CRenderBin&, void*);
-};
+#include "game/CRenderList.h"
+
 
 #include "game/CFont.h"
 

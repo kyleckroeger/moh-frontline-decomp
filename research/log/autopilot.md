@@ -3194,3 +3194,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hA14] SExtent POD base (union idea fails: T() scalarised); scene_rmextents/_list_reserve/_dtor, skybox (ISceneNode table stripped), weapon (BSGO_Dummy.h, tail objects stripped)
 2026-12-07 [port hB10] CLinkedList.h, CSearchNode.h (new): 8 units onto them
 2026-12-07 [port hA14] camera views -> CCamera (7 units); AIFilter_queries via CAIPlayerDoodad/CPlayerObject; proxtrig_leafs CPlayerObject; static_obj_type tidy
+2026-12-07 [port hB10] CRenderList.h (new): 21 units onto it

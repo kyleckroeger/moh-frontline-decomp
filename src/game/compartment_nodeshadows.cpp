@@ -43,10 +43,8 @@ static bool IntersectNode(CPTNode& node, CCharacterShadow* shadow) {
 
 
 class CRenderBin;
-class CRenderList {
-public:
-    void Render(CRenderBin&, void*);
-};
+#include "game/CRenderList.h"
+
 extern CRenderList* g_pRenderList;
 extern CRenderBin g_CptShadowBin;
 

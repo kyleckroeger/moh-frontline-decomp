@@ -116,11 +116,8 @@ public:
     unsigned long m_remapData;
 };
 
-class CRenderList {
-public:
-    void Register(CRenderBin&);
-    void Render(CRenderBin&, void*);
-};
+#include "game/CRenderList.h"
+
 
 #include "game/CTexturePack.h"
 

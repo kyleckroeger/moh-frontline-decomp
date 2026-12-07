@@ -147,11 +147,8 @@ public:
     }
 };
 
-class CRenderList {
-public:
-    void Register(CRenderBin&);
-    void Render(CRenderBin&, void*);
-};
+#include "game/CRenderList.h"
+
 
 /* inferred: a profile timer record (52 bytes): parent, name, then the start count, the
    ticks, the billions of ticks and the running count */

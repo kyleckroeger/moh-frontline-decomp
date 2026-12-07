@@ -61,10 +61,8 @@ class CRenderBin;
 #include "game/CTexture.h"
 
 
-class CRenderList {
-public:
-    void Render(CRenderBin&, void*);
-};
+#include "game/CRenderList.h"
+
 
 /* Inferred: a decal's four vertices (position, colour, texture coordinates)
    and the next decal of its bin. */

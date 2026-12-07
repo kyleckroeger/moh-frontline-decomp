@@ -167,11 +167,8 @@ public:
 };
 
 /* The face bins (44 bytes): the kept sky box, the face and the enabled flag. */
-class CRenderList {
-public:
-    void Register(CRenderBin&);
-    void Render(CRenderBin&, void*);
-};
+#include "game/CRenderList.h"
+
 
 /* Inferred: a render tag's link and its data: the sky box and a face. */
 struct SSkyFace {

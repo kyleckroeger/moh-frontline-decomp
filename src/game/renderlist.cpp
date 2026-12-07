@@ -57,43 +57,7 @@ struct CDmaTag {
 #include "game/CRenderBin.h"
 
 
-class CRenderList {
-public:
-    CRenderList(unsigned long, unsigned long);
-    ~CRenderList();
-    bool Finish();
-    void FinishBin(CRenderBin*);
-    void Wait();
-    void Kick();
-    void Restart();
-    void Draw();
-    void Render(CRenderBin&, void*);
-    void UnRegister(CRenderBin&);
-    void Register(CRenderBin&);
-
-    union {
-        unsigned int* m_buffer;
-        RenderEntryView* m_entries;
-    };
-    union {
-        void* m_end;
-        RenderEntryView* m_entryEnd;
-    };
-    union {
-        unsigned char* m_current;
-        RenderEntryView* m_entryCurrent;
-    };
-    union {
-        CDmaTag* m_tag;
-        void* m_last;
-    };
-    unsigned int m_count;
-    union {
-        unsigned int m_maxUsed;
-        int unknown14;
-    };
-    CRenderBin* m_bins;
-};
+#include "game/CRenderList.h"
 
 bool CRenderList::Finish() {
     for (CRenderBin* bin = m_bins; bin; bin = bin->m_next)
@@ -216,20 +180,20 @@ void CRenderList::Register(CRenderBin& bin) {
 }
 
 CRenderList::~CRenderList() {
-    MEM_free(m_entries);
+    MEM_free(m_buffer);
 }
 
 CRenderList::CRenderList(unsigned long count, unsigned long) {
-    m_entries = 0;
-    m_entryEnd = 0;
-    m_entryCurrent = 0;
+    m_buffer = 0;
+    m_end = 0;
+    m_current = 0;
     m_count = count;
-    unknown14 = 0;
+    m_maxUsed = 0;
     m_bins = 0;
-    m_last = 0;
-    m_entries = (RenderEntryView*)DWI_allocalign("Renderlist", m_count * 16, 128, 1024);
-    m_entryEnd = m_entries + m_count;
+    m_tag = 0;
+    m_buffer = (unsigned int*)DWI_allocalign("Renderlist", m_count * 16, 128, 1024);
+    m_end = (RenderEntryView*)m_buffer + m_count;
     if (g_bClearRenderList)
-        ClearList(m_count, (unsigned int*)m_entries);
-    m_entryCurrent = m_entries;
+        ClearList(m_count, m_buffer);
+    m_current = (unsigned char*)m_buffer;
 }

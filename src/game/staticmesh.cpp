@@ -64,11 +64,8 @@ public:
     unsigned char* m_cur;
 };
 
-class CRenderList {
-public:
-    void Register(CRenderBin&);
-    void Render(CRenderBin&, void*);
-};
+#include "game/CRenderList.h"
+
 
 class CScreen;
 

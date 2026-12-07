@@ -482,11 +482,8 @@ public:
     CTexture m_texture;
 };
 
-class CRenderList {
-public:
-    void Register(CRenderBin&);
-    void Render(CRenderBin&, void*);
-};
+#include "game/CRenderList.h"
+
 
 class CProjectileBullet;
 

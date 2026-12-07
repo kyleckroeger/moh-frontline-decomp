@@ -31,10 +31,8 @@ class CDmaPacket;
 #include "game/CRenderBin.h"
 
 
-class CRenderList {
-public:
-    void Register(CRenderBin&);
-};
+#include "game/CRenderList.h"
+
 
 class CFaderBin : public CRenderBin {
 public:

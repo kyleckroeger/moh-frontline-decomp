@@ -108,10 +108,8 @@ public:
     virtual void Link(CDmaTag*, CDmaPacket&);
 };
 
-class CRenderList {
-public:
-    void Register(CRenderBin&);
-};
+#include "game/CRenderList.h"
+
 
 class CScreen;
 struct ShapeFile;

@@ -116,12 +116,8 @@ class CRenderList;
 
 class CRenderBin;
 
-class CRenderList {
-public:
-    void Render(CRenderBin&, void*);
-    void Register(CRenderBin&);
-    void UnRegister(CRenderBin&);
-};
+#include "game/CRenderList.h"
+
 
 class CScreen {
 public:

@@ -36,11 +36,8 @@ public:
     bool m_used; // +0x20, a byte: the original writes it with stb
     unsigned char unknown21[3];
 };
-class CRenderList {
-public:
-    void Register(CRenderBin&);
-    void Render(CRenderBin&, void*);
-};
+#include "game/CRenderList.h"
+
 #include "game/CPTFile.h"
 
 struct CProfileBin {

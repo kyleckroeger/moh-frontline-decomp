@@ -55,17 +55,8 @@ extern SProfileBin g_ProfileBins[31];
 #include "game/CColor.h"
 
 
-class CRenderList {
-public:
-    CRenderList(unsigned long, unsigned long);
-    ~CRenderList();
-    void Kick();
-    void Draw();
-    void Wait();
-    void Restart();
+#include "game/CRenderList.h"
 
-    unsigned char unknown00[36];
-};
 
 class CScreen {
 public:

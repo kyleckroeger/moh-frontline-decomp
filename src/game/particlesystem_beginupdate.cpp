@@ -34,10 +34,8 @@ struct CRect;
 #include "game/CScene.h"
 
 
-class CRenderList {
-public:
-    void Register(CRenderBin&);
-};
+#include "game/CRenderList.h"
+
 
 /* Inferred: a pool node, a particle record with the next link after it. */
 template <int N>

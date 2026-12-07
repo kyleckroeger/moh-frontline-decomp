@@ -97,10 +97,8 @@ public:
     unsigned char unknown08[20];
 };
 
-class CRenderList {
-public:
-    void Render(CRenderBin&, void*);
-};
+#include "game/CRenderList.h"
+
 
 /* inferred: a drawable system (a render bin with its virtual table at +28) */
 class DrawableView : public CRenderBin {

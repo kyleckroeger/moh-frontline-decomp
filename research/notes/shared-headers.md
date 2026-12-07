@@ -3142,3 +3142,9 @@ an int (`*(int*)&node->next`).
   Labels renumbered in staticmesh, shadow, dmesh, skybox ((p)). particlesystem_active's CameraView stays (own CVector3,
   question 17). proxtrig_leafs' CPlayerView is CPlayerObject (+0x398 bit 7 is m_triggerChecks, +0x770 the BSGO_Player
   m_scriptObject, upcast to BSGO_Basic*). static_obj_type's unused StaticOwnerView dropped.
+
+### CRenderList.h (hB10, 2026-12-07)
+New include/game/CRenderList.h: 36 bytes (theRenderList), members from renderlist.cpp: m_buffer, m_end, m_current,
+m_tag, m_count, m_maxUsed, m_bins. renderlist.cpp's anonymous unions (its second view of the buffer words as
+16-byte entries) are not in the header: anonymous unions get @-numbered names and renumbered the labels of 9 other
+includers; renderlist's constructor casts instead (relabelled). All 21 own views moved (20 by try_header/move_header).

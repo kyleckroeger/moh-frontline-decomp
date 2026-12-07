@@ -32,10 +32,8 @@ public:
     virtual bool IsUsed();
 };
 
-class CRenderList {
-public:
-    void Register(CRenderBin&);
-};
+#include "game/CRenderList.h"
+
 
 class CBlurBin : public CRenderBin {
 public:

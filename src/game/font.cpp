@@ -62,11 +62,8 @@ public:
 };
 
 
-class CRenderList {
-public:
-    void Register(CRenderBin&);
-    void UnRegister(CRenderBin&);
-};
+#include "game/CRenderList.h"
+
 
 class CFont;
 extern CRenderList* g_pRenderList;
