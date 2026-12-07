@@ -221,6 +221,7 @@
     "SetAttachedLight__10ISceneNodeFP6CLight8CVector3": "0x8001b048",
     "SetBasis__11CAnimObjectF8CVector38CVector38CVector3": "0x8009365c",
     "SetCollisionId__11CAnimObjectF7EClsnId": "0x80025ec0",
+    "SetCollisionId__13CStaticObjectF7EClsnId": "0x8002ecd8",
     "SetFromMatrix__11CQuaternionFRC7CMatrix": "0x80091990",
     "SetPosition__11CAnimObjectF8CVector3": "0x80093934",
     "SetScript__11CAnimObjectFP8BSObject": "0x8003f8b0",
@@ -382,6 +383,7 @@
     "GetAttachedLight__10ISceneNodeCFv",
     "SetAttachedLight__10ISceneNodeFP6CLight8CVector3",
     "SetCollisionId__11CAnimObjectF7EClsnId",
+    "SetCollisionId__13CStaticObjectF7EClsnId",
     "UpdateAI__10ISceneNodeFf"
   ]
 }

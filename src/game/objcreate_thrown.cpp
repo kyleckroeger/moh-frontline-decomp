@@ -33,10 +33,8 @@ class CThrownObject;
 
 
 // CThrownObject (no shared header yet): CleanUp is its first slot after CStaticObject's (+0x164)
-class CThrownObject : public CStaticObject {
-public:
-    virtual void CleanUp();
-};
+#include "game/CThrownObject.h"
+
 
 #include "game/CStaticObjectFactory.h"
 

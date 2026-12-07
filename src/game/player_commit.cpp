@@ -62,13 +62,8 @@ class CVolFiber;
 
 
 
-class CThrownObject : public IMovingSceneNode {
-public:
-    void SetVelocity(CVector3&);
+#include "game/CThrownObject.h"
 
-    unsigned char unknown024[660];
-    CQuaternion m_rotation;
-};
 
 struct TriggerObject_struct;
 CThrownObject* CreateSpecialThrownObject(TriggerObject_struct*, int, int);
@@ -104,7 +99,8 @@ extern ISceneNode* g_pStaticObjectMuzzleFlashPlayer;
 inline void CPlayerObject::EjectCasing() {
     CThrownObject* thrown = CreateSpecialThrownObject(0, 0x9ab689e6, -1);
     if (thrown) {
-        thrown->SetCollisionId((EClsnId)-1);
+        // SetCollisionId, SetPosition, BeginUpdate through the base: the original emits those weak copies (decision (n))
+        static_cast<IMovingSceneNode*>(thrown)->SetCollisionId((EClsnId)-1);
         CMatrix matrix;
         m_weaponNode->GetTMLocalToWorld(matrix);
         matrix.Multiply(m_handMatrix, matrix);
@@ -113,14 +109,14 @@ inline void CPlayerObject::EjectCasing() {
         float rz = MathFunRandomReal(-0.5f, 0.5f);
         CVector3 velocity(0.016683351f * MathFunRandomReal(2.0f, 2.5f), 0.016683351f * MathFunRandomReal(0.0f, 0.5f), 0.016683351f * MathFunRandomReal(1.0f, 2.0f));
         matrix.TransformVector(velocity, velocity);
-        thrown->SetPosition(matrix.GetPos());
+        static_cast<IMovingSceneNode*>(thrown)->SetPosition(matrix.GetPos());
         thrown->SetVelocity(velocity);
         CMatrix rotation(matrix);
         rotation.RotateX(rx);
         rotation.RotateY(ry);
         rotation.RotateZ(rz);
-        thrown->m_rotation.SetFromMatrix(rotation);
-        thrown->BeginUpdate(1.0f);
+        thrown->m_orientation.SetFromMatrix(rotation);
+        static_cast<IMovingSceneNode*>(thrown)->BeginUpdate(1.0f);
     }
 }
 

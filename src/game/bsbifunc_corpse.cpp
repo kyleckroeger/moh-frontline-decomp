@@ -41,11 +41,8 @@ class BPDLightVolume;
 
 
 
-class CThrownObject : public ISceneNode {
-public:
-    unsigned char unknown004[756];
-    int m_drop;
-};
+#include "game/CThrownObject.h"
+
 
 struct aistatus_match;
 

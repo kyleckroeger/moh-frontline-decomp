@@ -3568,3 +3568,14 @@ AIFilter_soldier_movetarget, mainloop, AIFilter_tank_dtor and AIFilter_tank_upda
 script views gone: BSObject::basic, TriggerObject_struct::core, BSGO_Tank::m_health; the two GetScriptObject weak
 copies are weak duplicates). Left: staticobjfactory and objcreate_swap (their own placement new), the tank units'
 CAIObject/CAITankObject/CAIFilterTankObject views (CAIObject embeds CAIFilterRealPosition, question 17).
+
+### CThrownObject.h (hB12, 2026-12-07)
+New include/game/CThrownObject.h: thrown_obj.cpp's class on CStaticObject.h (0x300 bytes), its in-class virtual bodies,
+its inline helpers declared only (thrown_obj defines them, (z3)). +0x2d0 is a whole BSGO_Dummy (0x18): thrown_obj's
+view of BSGO_Dummy had no members, so its m_self/m_value2e4 are the dummy's scene node and proximity word. +0x2b8
+m_orientation (player_weapon_object_head/player_commit's m_rotation), +0x2f8 m_drop (bsbifunc_distance/_corpse's name;
+the definer only sets it to -1, decision (l)). Moved: bsbifunc_corpse, bsbifunc_distance (relabelled),
+objcreate_thrown, player_weapon_object_head (CStaticObject::SetCollisionId's weak copy a weak duplicate, (ab)),
+player_commit (SetCollisionId, SetPosition and BeginUpdate called through IMovingSceneNode, decision (n): the original
+emits ISceneNode/IMovingSceneNode's weak copies there). Left: thrown_obj and Soldier_object_attach (own CVector3,
+question 17), staticobjfactory (own placement new, with CHierObject's leftovers).

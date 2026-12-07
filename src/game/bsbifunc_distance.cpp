@@ -56,13 +56,8 @@ struct CAIDoodad;
 class BPDLightVolume;
 
 #include "game/CStaticObject.h"
-class CThrownObject : public CStaticObject {
-public:
-    void SetVelocity(CVector3&);
+#include "game/CThrownObject.h"
 
-    unsigned char unknown280[120];
-    int m_drop;
-};
 
 struct aistatus_match;
 
