@@ -3810,3 +3810,15 @@ the health is read as static_obj_setlight does, `*(int*)m_script->basic->GetScri
 replacing the WIP's BSClassView/BSObject views. Config: the unit now emits ISceneNode::GetWorldBoundingVolume weak
 (0x8001aed4) instead of IVolume::TransformedCopy (now out of line in the header): weak_duplicates/externals swapped
 as hC4 did (decision (ab)); extab labels @116/@117 -> @209/@210 under (p). VERIFIED.
+
+### Five units whose header move only renumbers labels (hB14, 2026-12-07)
+try_header lost these on "Stripped object is not one compiler object" only; relabelled against a control compile
+(decision (p)), all byte-exact: box_dispatch2 onto CVolFiber.h, bsbifunc_mpprompt onto CWeapon.h (its
+EWeaponShootType from the header), compartment_init onto CCDBObject.h, sprite onto CSprite.h (the definer; Init is
+the header's in-class body, whose weak copy sprite.cpp places), weapon onto CBullet.h (its slot view `AsThrown` at
++0x13c; the compiled weak AsThrown copy is a weak duplicate of the original's at 0x800950e0, decision (ab)).
+Also: weapon and anim_obj onto CThrownBullet.h, skybox and sphere onto CVector4.h (same relabel step); thrownbullet onto
+CLight.h and CLightVolumeManager.h (its 28-byte view: the header's 24 bytes, decision (as)), thrown_obj onto
+CLightVolumeManager.h, sphere onto CVolSphere.h (try_header kept). thrownbullet's two stale view comments dropped.
+Bookkeeping: db6376c2 also carried try_header's regenerated research/layout/header_moves rows for ten classes (a
+`commit -a` in the work tree swept them in); they are try_header output from 12-07 before hC6's landing.

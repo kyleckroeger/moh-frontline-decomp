@@ -61,7 +61,6 @@ class CCDBObject;
 #include "game/IVolume.h"
 
 #include "game/CVolFiber.h"
-
 #include "game/CCollision.h"
 
 class CStaticMesh;
@@ -71,21 +70,9 @@ struct MotionKey;
 #include "game/CHierObject.h"
 
 /* the bullet: AsThrown at +0x13c */
-class CBullet : public IMovingSceneNode {
-public:
-    virtual void unknown124();
-    virtual void unknown128();
-    virtual void unknown12c();
-    virtual void unknown130();
-    virtual void unknown134();
-    virtual void unknown138();
-    virtual CThrownBullet* AsThrown();
-};
+#include "game/CBullet.h"
 
-class CThrownBullet {
-public:
-    void SetDetonationTime(float);
-};
+#include "game/CThrownBullet.h"
 
 #include "game/CSoundTable.h"
 void PlayScriptedSound(ISceneNode*, CVector3, const CSoundTable::SSoundParms&, int, BSObject*);

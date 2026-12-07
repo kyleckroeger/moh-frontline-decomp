@@ -147,11 +147,7 @@ static inline void BuildDL(CPTDisplayList* list, int stride) {
 }
 
 class CDB;
-class CCDBObject {
-public:
-    CCDBObject(CDB*);
-    unsigned char unknown[0x28];
-};
+#include "game/CCDBObject.h"
 
 
 

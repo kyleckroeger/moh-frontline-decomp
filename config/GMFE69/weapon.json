@@ -52,8 +52,8 @@
       "linked_offset": 0,
       "linked_size": 168,
       "stripped_objects": [
-        "@348",
-        "@778"
+        "@351",
+        "@782"
       ]
     },
     {
@@ -64,8 +64,8 @@
       "linked_offset": 0,
       "linked_size": 168,
       "stripped_objects": [
-        "@349",
-        "@779"
+        "@352",
+        "@783"
       ]
     },
     {
@@ -74,8 +74,8 @@
       "size": 86,
       "type": 1,
       "stripped_objects": [
-        "@875",
-        "@877"
+        "@879",
+        "@881"
       ],
       "linked_size": 111
     },
@@ -86,7 +86,7 @@
       "type": 1,
       "linked_size": 684,
       "stripped_objects": [
-        "@876",
+        "@880",
         "__vt__10BSGO_Dummy"
       ]
     },
@@ -281,6 +281,7 @@
     "AsStaticObject__13CStaticObjectCFv": "0x80097290",
     "AsStaticObject__13CStaticObjectFv": "0x80097294",
     "AsThrownObject__13CStaticObjectFv": "0x80029734",
+    "AsThrown__7CBulletFv": "0x800950e0",
     "AsWorldObject__10ISceneNodeCFv": "0x8001afa8",
     "AsWorldObject__10ISceneNodeFv": "0x8001afb0",
     "AttemptAnimMotionUpdate__13CStaticObjectFf": "0x800b0d20",
@@ -299,6 +300,7 @@
     "ConstrainVelocity__10ISceneNodeFv": "0x8001aeb8",
     "CreateBullet__14CBulletFactoryFib8CVector38CVector3f7EClsnIdfP10ISceneNode": "0x800cd84c",
     "DWI_alloc__FPCcii": "0x8001c974",
+    "Destroy__10BSGO_BasicFv": "0x8003c30c",
     "Destroy__13CStaticObjectFv": "0x800ae80c",
     "Draw__13CStaticObjectFR12CDrawContext": "0x800b013c",
     "EnterLightVolume__13CStaticObjectFP14BPDLightVolume": "0x800af9f8",
@@ -312,13 +314,17 @@
     "GetBulletWeight__14CBulletFactoryFbi": "0x800ccda8",
     "GetCollisionId__10ISceneNodeCFv": "0x8001af6c",
     "GetCollisionId__13CStaticObjectCFv": "0x800afbf8",
+    "GetEmbeddedHitReactionInfo__10BSGO_BasicFv": "0x800290a8",
     "GetForward__13CStaticObjectCFR8CVector3": "0x800afb60",
     "GetLightVolume__13CStaticObjectFv": "0x800af9b0",
     "GetLocalBoundingVolume__13CStaticObjectCFQ210ISceneNode11EVolumeType": "0x800b1c14",
     "GetObjectType__13CStaticObjectCFv": "0x800ae804",
     "GetPlayer__6CSceneCFi": "0x800d8274",
     "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00",
+    "GetProximityData__10BSGO_DummyFv": "0x80040b04",
     "GetRightward__13CStaticObjectCFR8CVector3": "0x800afb84",
+    "GetSceneNode__10BSGO_DummyFv": "0x80040afc",
+    "GetScriptData__10BSGO_BasicFv": "0x800206bc",
     "GetScriptObject__13CStaticObjectCFv": "0x8001f824",
     "GetSoundEvent__11CSoundTableCFiiiPQ211CSoundTable11SSoundParms": "0x800edf78",
     "GetTMLocalToWorld__13CStaticObjectCFR7CMatrix": "0x800afbcc",
@@ -358,6 +364,7 @@
     "SetTMLocalToWorld__13CStaticObjectFRC7CMatrix": "0x800afaf4",
     "SetUp__7CMatrixF8CVector3": "0x80090744",
     "StartMotionPlayback__13CStaticObjectFii12EBSEventEnum": "0x800af7d4",
+    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb": "0x8001c0fc",
     "TransformVector__7CMatrixCFR8CVector38CVector3": "0x8008fa84",
     "Transform__16IMovingSceneNodeFRC7CMatrix": "0x8001ae5c",
     "TranslateFromScript__13CStaticObjectFR8CVector3R8CVector312EBSEventEnum": "0x800af68c",
@@ -381,13 +388,7 @@
     "g_pStaticObjectMuzzleFlashNPC": "0x8034ec78",
     "g_scene": "0x8019484c",
     "g_soundMapSingleton": "0x8034ece8",
-    "s_ClassInit__7CMatrix": "0x8034eab0",
-    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb": "0x8001c0fc",
-    "GetEmbeddedHitReactionInfo__10BSGO_BasicFv": "0x800290a8",
-    "GetProximityData__10BSGO_DummyFv": "0x80040b04",
-    "GetSceneNode__10BSGO_DummyFv": "0x80040afc",
-    "Destroy__10BSGO_BasicFv": "0x8003c30c",
-    "GetScriptData__10BSGO_BasicFv": "0x800206bc"
+    "s_ClassInit__7CMatrix": "0x8034eab0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -427,6 +428,7 @@
     "AsSoldierObject__10ISceneNodeFv",
     "AsStaticObject__13CStaticObjectCFv",
     "AsStaticObject__13CStaticObjectFv",
+    "AsThrown__7CBulletFv",
     "AsWorldObject__10ISceneNodeCFv",
     "AsWorldObject__10ISceneNodeFv",
     "CommitAI__10ISceneNodeFv",

@@ -268,13 +268,7 @@ struct MotionKey {
     CQuaternion m_rotation;
 };
 
-class CLightVolumeManager {
-public:
-    void Update(float);
-    BPDLightVolume* GetVolume();
-
-    unsigned char unknown00[32];
-};
+#include "game/CLightVolumeManager.h"
 
 /* a surface record, its impact sound index in the top 11 bits of the halfword at +12 */
 struct SurfaceView {
@@ -414,7 +408,6 @@ public:
 };
 
 #include "game/CVolSphere.h"
-
 
 void* AllocateSphereVolume();
 void FreeSphereVolume(void*);

@@ -41,10 +41,7 @@ class CAnimatedVolume;
 #include "game/CVolSphere.h"
 
 
-class CVolFiber : public IVolume {
-public:
-    const CLine3& GetLine() const;
-};
+#include "game/CVolFiber.h"
 
 #include "game/CVolBox.h"
 

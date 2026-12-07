@@ -31,10 +31,7 @@ extern "C" {
 
 struct BSObject;
 class CStaticObject;
-class CThrownBullet {
-public:
-    void Explode();
-};
+#include "game/CThrownBullet.h"
 class CProjectileBullet;
 struct CharFrame_t;
 class CObjLocationCollisionData;

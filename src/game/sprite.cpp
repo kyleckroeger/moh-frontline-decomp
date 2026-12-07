@@ -44,7 +44,7 @@ void DebugMsg(const char*, ...);
 
 template <class T> T MathFunClamp(T, T, T);
 
-enum ERenderPriority {};
+#include "game/CSprite.h"
 
 /* Inferred: a render tag: the next tag and the packet data. */
 #include "game/CDmaTag.h"
@@ -132,26 +132,7 @@ extern ConfigView g_config;
 #include "game/CRenderBin.h"
 
 
-class CSprite : public CRenderBin {
-public:
-    enum ESpriteLoadType {};
-    enum EPolyPrimType {};
 
-    CSprite(const char*, ESpriteLoadType, ERenderPriority);
-    virtual ~CSprite();
-    virtual int Render(CDmaPacket&, void*);
-    virtual void Init();
-    virtual void Link(CDmaTag*, CDmaPacket&);
-    void Unload();
-
-    static void DrawPolyNoTex(_spritepolyvert*, int, EPolyPrimType);
-    void DrawPoly(_spritepolyvert*, int, EPolyPrimType);
-    void Draw(float, float, CColor);
-    static void InitClass(CRenderList*, CScreen*);
-
-    void* m_file;
-    CTexture m_texture;
-};
 
 class CSpriteNoTextureBin : public CRenderBin {
 public:
@@ -386,9 +367,4 @@ void CSprite::Unload() {
     }
 }
 
-__declspec(weak) void CSprite::Init() {
-    m_lastTag = 0;
-    m_firstTag = 0;
-    for (CRenderBin* bin = m_children; bin; bin = bin->m_next)
-        bin->Init();
-}
+

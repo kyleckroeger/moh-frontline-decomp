@@ -42,10 +42,7 @@ void TLT_CloseFile(void*);
 
 #include "game/CVector3.h"
 
-class CVector4 {
-public:
-    float x, y, z, w;
-};
+#include "game/CVector4.h"
 
 #include "game/CMatrix.h"
 

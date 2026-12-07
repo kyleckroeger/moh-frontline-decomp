@@ -105,16 +105,9 @@ struct BSObject;
 
 #include "game/BSObject.h"
 
-enum EWeaponShootType {};
+#include "game/CWeapon.h"
 
-class CWeapon {
-public:
-    void Shoot(EWeaponShootType, float, float);
 
-    unsigned char unknown000[480];
-    unsigned char m_drawn : 1;
-    unsigned char unknown1e0 : 7;
-};
 
 #include "game/CSoldierObject.h"
 

@@ -78,13 +78,7 @@ public:
     }
 } __attribute__((aligned(8)));
 
-class CVector4 {
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-};
+#include "game/CVector4.h"
 
 class CMatrix {
 public:
@@ -197,39 +191,7 @@ public:
     const CLine3& GetLine() const;
 };
 
-class CVolSphere : public IVolume {
-public:
-    virtual ~CVolSphere();
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolBox&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolSphere&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolCapsule&, CCollision&, bool) const;
-    virtual int TestCollision(const CCDBObject&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolFiber&, CCollision&, bool) const;
-    virtual int TestCollision(const CAnimatedVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CWorldVolume&, CCollision&, bool) const;
-    virtual int TestCollision(CVector3, CCollision&, bool) const;
-    virtual int TestCollision(const CLine3&, CCollision&, bool) const;
-    virtual int TestCollision(const CPlane&, CCollision&, bool) const;
-    virtual int TestCollision(const CTriangle&, CCollision&, bool) const;
-    virtual bool TestVisibility(CDrawContext&) const;
-    virtual void GetExtents(CVector3&, CVector3&) const;
-    virtual int TestCollision(const CCSGVolume&, CCollision&, bool) const;
-
-    static void* operator new(unsigned long size) { return DWI_alloc(0, size, 1024); }
-
-    CVolSphere& operator=(const CVolSphere&);
-    float GetRadius() const;
-    CVector3 GetCenter() const;
-    void SetRadius(float);
-    void SetCenter(CVector3);
-
-    unsigned char unknown04[8];
-    float m_radius;
-    CVector3 m_center;
-};
+#include "game/CVolSphere.h"
 
 class CAnimatedVolume : public CVolSphere {};
 

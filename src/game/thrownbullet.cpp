@@ -288,29 +288,12 @@ public:
     unsigned char unknown04[76];
 } __attribute__((aligned(8)));
 
-class CLightVolumeManager {
-public:
-    CLightVolumeManager();
-    ~CLightVolumeManager();
-    void Update(float);
-    void Reset();
-    BPDLightVolume* GetVolume();
-    void RemoveVolume(BPDLightVolume*);
-    void AddVolume(BPDLightVolume*);
+#include "game/CLightVolumeManager.h"
 
-    unsigned char unknown00[28];
-};
+#include "game/CLight.h"
 
-class CLight : public IMovingSceneNode {
-public:
-    static CLight* Create(unsigned long);
-};
-
-/* the particle system: 28 bytes of members before its table pointer; slots +0x1c (the
-   release used here), +0x8c and +0xa0 */
 #include "game/CParticleSystem.h"
 
-/* the draw context's matrix pointer at +192 */
 #include "game/CDrawContext.h"
 
 class CStaticMesh {
