@@ -11,9 +11,8 @@
 // (CalculateMovementTime, an inline member as in Rising Sun's
 // StaticObjectTranslate.cpp; FLT_MAX when every rate is zero), and the
 // rotation target as a quaternion / the velocity. The rest of the file is in
-// other units.
-/* Inferred view: copied as two doubles through a union (the velocity
-   store loads both halves before storing). */
+// other units. CStaticObject is the shared header's; CalculateMovementTime is declared
+// inline there and defined here.
 
 
 #include "game/CVector3.h"
@@ -21,8 +20,6 @@
 
 class BSObject;
 class CAISplinePath;
-class CAIFilterObject;
-class CPlayerObject;
 
 class CAIFilterGlobal {
 public:
@@ -43,67 +40,13 @@ static inline CAISplinePath* FindSplinePath(unsigned long id, const bool& revers
 
 extern CScene g_scene;
 
-class CAISplinePathTraversal {
-public:
-    void PrepareForTraversalForward(CAISplinePath*, bool, CAIFilterObject*);
-
-    int m_state;
-    unsigned char unknown04[12];
-    CAISplinePath* m_path;
-    unsigned char unknown14[20];
-};
-
-enum EBSEventEnum {};
-
 #include "game/CMatrix.h"
 
 
 #include "game/CQuaternion.h"
 
 
-class CStaticObject {
-public:
-    void SetMovementPath(int, bool, bool, float, float, float, float, BSObject*, float, bool);
-    void ScaleFromScript(float, float, EBSEventEnum);
-    void RotateFromScript(CVector3&, CVector3&, EBSEventEnum);
-    void TranslateFromScript(CVector3&, CVector3&, EBSEventEnum);
-    float CalculateMovementTime(const CVector3&, const CVector3&);
-
-    unsigned char unknown000[136];
-    CAISplinePathTraversal m_lookTraversal;
-    CAISplinePathTraversal m_traversal;
-    float m_speed;
-    float m_maxSpeed;
-    float m_acceleration;
-    float m_deceleration;
-    unsigned char unknown0e8[4];
-    CPlayerObject* m_followPlayer;
-    float m_followDistanceSquared;
-    float m_unknownf4;
-    float m_unknownf8;
-    float m_unknownfc;
-    float m_unknown100;
-    int m_movementState;
-    unsigned char unknown108[88];
-    CVector3 m_translateVelocity;
-    unsigned char unknown170[32];
-    CQuaternion m_scriptTurn;
-    unsigned char unknown1a0[16];
-    float m_value1b0;
-    unsigned char unknown1b4[4];
-    float m_translateTime;
-    float m_rotateTime;
-    float m_time1c0;
-    int m_translateEvent;
-    int m_turnEvent;
-    int m_valueEvent;
-    unsigned char unknown1d0[16];
-    unsigned char m_flag80 : 1;
-    unsigned char m_scriptMove : 1;
-    unsigned char m_scriptRotate : 1;
-    unsigned char m_scriptValue : 1;
-    unsigned char m_flags1e0 : 4;
-};
+#include "game/CStaticObject.h"
 
 void CStaticObject::SetMovementPath(int path, bool flag, bool follow, float maxSpeed, float acceleration,
                                     float f3, float f4, BSObject*, float followDistance, bool keepSpeed) {
@@ -115,40 +58,40 @@ void CStaticObject::SetMovementPath(int path, bool flag, bool follow, float maxS
                 m_lookTraversal.PrepareForTraversalForward(spline, false, 0);
                 m_lookTraversal.m_state = 3;
             }
-        } else if (m_traversal.m_state == 0 || m_movementState == 0) {
+        } else if (m_traversal.m_state == 0 || m_pathState == 0) {
             return;
         }
         if (!keepSpeed)
             m_speed = 0.0f;
-        m_maxSpeed = maxSpeed;
+        m_pathMaxSpeed = maxSpeed;
         m_acceleration = maxSpeed;
         m_deceleration = acceleration;
-        m_unknownf4 = 0.0f;
-        m_unknownf8 = 0.0f;
-        m_unknownfc = f3;
-        m_unknown100 = f4;
+        m_yawRate = 0.0f;
+        m_pitchRate = 0.0f;
+        m_maxTurnRate = f3;
+        m_turnAccel = f4;
         if (follow) {
-            m_movementState = 3;
-            m_followPlayer = g_scene.GetPlayer(0);
-            m_followDistanceSquared = followDistance * followDistance;
+            m_pathState = 3;
+            m_pathLeader = g_scene.GetPlayer(0);
+            m_pathGap = followDistance * followDistance;
         } else {
-            m_movementState = 2;
+            m_pathState = 2;
         }
     } else if (path == -1) {
-        if (m_movementState == 0)
+        if (m_pathState == 0)
             m_traversal.m_state = 0;
         else
-            m_movementState = 6;
+            m_pathState = 6;
     } else if (path == -2) {
         m_speed = 0.0f;
         m_acceleration = 0.0f;
-        m_movementState = 0;
+        m_pathState = 0;
         m_traversal.m_state = 0;
     } else {
-        if (m_movementState == 0)
+        if (m_pathState == 0)
             m_traversal.m_state = 0;
         else
-            m_movementState = 5;
+            m_pathState = 5;
     }
 }
 
@@ -156,7 +99,7 @@ void CStaticObject::ScaleFromScript(float value, float time, EBSEventEnum event)
     m_scriptValue = true;
     m_valueEvent = event;
     m_value1b0 = value;
-    m_time1c0 = time / value;
+    m_valueTime = time / value;
 }
 
 // Seconds until the first axis with a non-zero rate and distance arrives
@@ -184,27 +127,27 @@ void CStaticObject::RotateFromScript(CVector3& angles, CVector3& rates, EBSEvent
     b.x = -b.x;
     b.y = -b.y;
     b.z = -b.z;
-    m_scriptRotate = true;
+    m_scriptTurn = true;
     m_turnEvent = event;
     if (b.x == 0.0f && b.y == 0.0f && b.z == 0.0f) {
-        m_rotateTime = 3.4028235e38f;
+        m_turnTime = 3.4028235e38f;
     } else {
-        m_rotateTime = CalculateMovementTime(a, b);
+        m_turnTime = CalculateMovementTime(a, b);
     }
     CMatrix m;
     m.BuildRotX(a.x);
     m.RotateY(a.y);
     m.RotateZ(a.z);
-    m_scriptTurn.SetFromMatrix(m);
+    m_scriptRotation.SetFromMatrix(m);
 }
 
 void CStaticObject::TranslateFromScript(CVector3& velocity, CVector3& distance, EBSEventEnum event) {
     m_scriptMove = 1;
-    m_translateEvent = event;
+    m_moveEvent = event;
     if (distance.x == 0.0f && distance.y == 0.0f && distance.z == 0.0f) {
-        m_translateTime = 3.4028235e38f;
+        m_moveTime = 3.4028235e38f;
     } else {
-        m_translateTime = CalculateMovementTime(velocity, distance);
+        m_moveTime = CalculateMovementTime(velocity, distance);
     }
-    m_translateVelocity = velocity;
+    m_velocity = velocity;
 }

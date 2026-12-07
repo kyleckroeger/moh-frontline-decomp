@@ -23,6 +23,8 @@ public:
     void SetupNextSegmentForward(const CAIFilterRealPosition&);
     void MakeModifiedNextPoint();
     void ContinueTraversalForwardAStar(CAIFilterObject*);
+    void GetFinalPointForward(CAIFilterRealPosition*);
+    void GetNextPointForward(const CAIFilterRealPosition&, CAIFilterRealPosition*, CAIFilterObject*);
 
     int m_state;
     float m_t;

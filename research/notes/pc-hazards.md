@@ -47,6 +47,8 @@ original leaves in r3 (hB7, 674f2653).
 ## Fixed (no longer hazards)
 
 - CStaticObject +0x24 is `CStaticObject* m_link` (was `int data24`; decision (a), hA4).
+- CStaticObject +0xec is `CPlayerObject* m_pathLeader` (was `int`; static_obj_scale stores g_scene.GetPlayer(0) there,
+  static_obj_pathbegin reads the leader's position through it; hA10).
 - CAIFilterObject ChooseTarget/ChooseMMGPoint keep `void*`; bsbifunc_choosetarget and bsbifunc_mmg store into pointer
   variables with no `(int)` cast (ruling 9, hA3).
 - CSoldierObject attachment memsets name `m_attachments`/`m_attachTypes` (were `&m_weapons[9]`/`[17]`, a layout

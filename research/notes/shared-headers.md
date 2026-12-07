@@ -2345,3 +2345,17 @@ Left for the next hA agent (details: scratch/port1/hA9/notes.md):
   weaponfactory (defining file; its inline LoadMeshes/ReleaseMeshes helpers are file-local functions taking the
   factory, decision (ah): nothing shows they are members; same bytes), mainloop, Soldier_object_attach/_cleanup/
   _draw, Tank_object, player_respawn, player_weapon_object_init, bsbifunc_dump, bsbifunc_mpprompt. All verified.
+- static_obj_scale onto CStaticObject.h (SetMovementPath, Scale/Rotate/TranslateFromScript): CalculateMovementTime is
+  declared `inline` in the header and defined in static_obj_scale (decision (z3); name as in Rising Sun). +0xec is
+  `CPlayerObject* m_pathLeader` (was `int`, a pointer-in-int: pc-hazards.md "Fixed"); scale's own names map to the
+  header's (+0xf4..+0x100 m_yawRate/m_pitchRate/m_maxTurnRate/m_turnAccel, +0x160 m_velocity, +0x190
+  m_scriptRotation, bit 2 m_scriptTurn).
+- static_obj_pathbegin onto CStaticObject.h, CPlayerObject.h (the leader's GetPosition) and CAISplinePathTraversal.h
+  (gains GetFinalPointForward/GetNextPointForward, out of line in AISplinePath_finalpoint): its own ISceneNode,
+  CStaticObject, traversal, owner and script-object views are gone. The collision event's first word is the object's
+  script object (`BSObject*`, the header's m_script); +0x70 is m_matrix.pos (a file-local row helper); +0x170
+  m_pathPosition, +0x1e8 m_pathDest, +0x1f8 m_pathSpeed; bit 1 m_scriptMove. It now compiles the inline
+  ISceneNode::AsPlayerObject/GetScriptObject and CStaticObject::TriggerScriptEvent: weak duplicates of Moh2's and
+  attachobject's copies (strip_unused, move_header's weak_layout parks their exception records). It keeps its 16-byte
+  CAIFilterRealPosition view (built from a CVector3; the shared header's is 12 bytes) and reads the leader's position
+  through a `CVector3&` cast. 48 CStaticObject.h/CAISplinePathTraversal.h users verified.

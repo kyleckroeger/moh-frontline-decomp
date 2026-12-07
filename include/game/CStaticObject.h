@@ -110,6 +110,8 @@ public:
     void SetLocalBoundingVolume(EVolumeType, IVolume*);
     void SetWorldBoundingVolume(EVolumeType, IVolume*);
     void SetMovementPath(int, bool, bool, float, float, float, float, BSObject*, float, bool);
+    // inline member, defined by static_obj_scale (decision (z3); name as in Rising Sun's StaticObjectTranslate.cpp)
+    inline float CalculateMovementTime(const CVector3&, const CVector3&);
     void PlayAnimation(int, int, int, EBSEventEnum);
     void StopMotionPlayback();
 
@@ -128,7 +130,7 @@ public:
     float m_acceleration;
     float m_deceleration;
     float m_turnSlowdown;
-    int m_pathLeader;
+    CPlayerObject* m_pathLeader;   // the player a path follows (SetMovementPath: g_scene.GetPlayer(0))
     float m_pathGap;
     float m_yawRate;
     float m_pitchRate;
