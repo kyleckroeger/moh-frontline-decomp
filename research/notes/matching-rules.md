@@ -740,3 +740,13 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   constructor, by-value operator=): `CVector3 v; v = f();` from a temporary keeps an extra 16-byte stack copy;
   copy-init has none. A vector passed BY VALUE as an inline parameter is copied at the call, before the body's own
   copies (Evaluate(line, line.GetDirection(), t, ..): direction loaded first, start keeps the lower slot).
+
+- **Inline depth sets slot order; a callee spelled out as a macro keeps its temps at the caller-inline's depth**
+  (mO2, loop12, row 85 BSFileReadClass 110 -> 19, 6f8c5581). Moving a run of swaps into a helper inline
+  (SwapHeader/SwapArgs/SwapParams) fixes GPR colours, but every ChangeEndian called inside drops one depth level and its
+  bytes[] slot moves. Keep the depths: call the next-lower overload explicitly (`ChangeEndian(*reinterpret_cast<long*>(&p))`
+  for a pointer field) and write the depth-1 short swap out as a macro (its bytes[] is then the helper's own local).
+  Pass a helper's count as the EXPRESSION (`SwapParams(p, op->m_numParams)`), not a caller local also used elsewhere:
+  the by-value copy of a live local is kept (`mr`, +1 instruction). User addressed locals (SwapInPlace on a local)
+  take slots from the top of the user region in DECLARATION order, so the order of all of them (here parent, lists,
+  two version temps, count) can place a user local below others; this replaced a dangling-reference form (question 18).
