@@ -126,6 +126,11 @@ public:
     CVector3 RightRow() const { return m_tm.right; }
     CVector3 PositionRow() const { return m_tm.pos; }
 
+    // View-only inline accessor (no symbol; ruling 11), name inferred from Soldier_object_draw (Soldier_object_bone
+    // calls it GetEmitterTable): the skinned animation's skeleton, read once into a register before a search. Used by
+    // CSoldierObject and CPlayerWeaponObject code, so it sits on their common base.
+    CharSkel_t* GetSkeleton() const { return m_skinned.m_skeleton; }
+
     int data24;
     int data28;
     int data2c;

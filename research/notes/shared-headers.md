@@ -2643,3 +2643,14 @@ Left, in order of value:
   since the original's *_now functions inline it. The exclusion pair's nodes are const in CScene.h; the original calls
   the const AsPlayerObject slot (+0xa0; the view had named it the non-const one), cast to non-const for m_collided.
   ISceneNode's As* inlines are weak duplicates. header_change: 75 CScene.h users unchanged.
+- hB9 batch 1 (decision (ar)): __vt__19CPlayerWeaponObject (0x80187ee8) lies in player_weapon_object.cpp's .data
+  (the file record's .data starts at 0x80187e28; player_weapon_object_init's starts at 0x80188030, right after the
+  table), so IsVisible stays the key function and player_weapon_object_head, the file's first fragment, now owns the
+  file's leading data: .rodata 0x80176dd8 (RTTI names), .data 0x80187e28 (the RTTI base lists and the table), .sdata
+  0x8034df48 (g_fNearMultiplier, then the __RTTI__ records). It is compiled with RTTI on (the table points at
+  __RTTI__19CPlayerWeaponObject), strip_unused on, the inline virtuals the table names as weak duplicates.
+  g_fNearMultiplier (0.05f, read by player_weapon_draw) is defined here as the file static it is, so the .sdata span
+  starts where the file's does. The unit is on CPlayerWeaponObject.h (hB8's recipe, scratch/port1/hB8/pwo/apply.py).
+  GetSkeleton moves from CSoldierObject.h to CAnimObject.h (it reads CAnimObject's m_skinned): head's
+  CreateEjectedShell needs it as an inline (reading m_skinned.m_skeleton directly colours r28-r31 differently).
+  header_change over CAnimObject.h, CSoldierObject.h, CPlayerWeaponObject.h: 71 users unchanged.

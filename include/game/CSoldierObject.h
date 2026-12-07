@@ -93,10 +93,6 @@ public:
     void RemoveWeapons();
     void CleanUp();
 
-    // View-only inline accessor (no symbol; ruling 11), name inferred from Soldier_object_draw (Soldier_object_bone
-    // calls it GetEmitterTable): the skinned animation's skeleton, read once into a register before a search.
-    CharSkel_t* GetSkeleton() const { return m_skinned.m_skeleton; }
-
     // Inferred (bsbifunc_givegrenade, bsbifunc_setobjinfo; decision (k)): no symbol, inlined at each use; defined
     // below once CWeapon.h is included too.
     inline void SwitchWeapon(int slot);

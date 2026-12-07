@@ -1,13 +1,12 @@
 // A fragment of player_weapon_object.cpp; the file name is this project's. CPlayerWeaponObject, the functions at the start of the file: initialisation,
 // identity casts, visibility (the draw-enabled virtual), the sleeve texture
 // from the level's texture pack, destruction through the animated-object
-// factory, the player's muzzle flag and the weapon name. The class names come
-// from the mangled symbols. CPlayerWeaponObject is an inferred, non-virtual
-// view whose CAnimObject base (at the start of the object) is reached through
-// casts; CAnimObject is declared with the ISceneNode virtual functions in the
-// order of __vt__10ISceneNode, flattened. Only the members these functions
-// touch are declared, at their offsets (their names are not original). The
-// weapon's flag byte is an inferred bit-field view. CreateEjectedShell, the
+// factory, the player's muzzle flag and the weapon name. The classes are the
+// shared headers (CPlayerWeaponObject.h on CAnimObject.h). IsVisible is the
+// class's key function, so this fragment emits __vt__19CPlayerWeaponObject and
+// the RTTI records before it (compiled with RTTI on, as the original file was:
+// its table points at __RTTI__19CPlayerWeaponObject); the file's .data and
+// .sdata start here, with g_fNearMultiplier. CreateEjectedShell, the
 // last of them, throws a spent casing of the given type from the weapon's
 // "Casing" node (else its "Fire" node; neither: nothing): the casing starts
 // at the node's world position (the node's matrix scaled by the weapon's
@@ -25,7 +24,6 @@ extern "C" int stricmp(const char*, const char*);
 float MathFunRandomReal(float, float);
 
 
-
 #include "game/CVector3.h"
 
 
@@ -34,6 +32,10 @@ float MathFunRandomReal(float, float);
 
 #include "game/CQuaternion.h"
 
+
+// The file's first .sdata object (player_weapon_draw reads it: the near-plane factor of the weapon's projection).
+// Placed here, the file's first fragment, so this unit's .sdata starts where the file's does (decision (ar)).
+static float g_fNearMultiplier = 0.05f;
 
 struct TriggerObject_struct;
 
@@ -114,78 +116,6 @@ CThrownObject* CreateSpecialThrownObject(TriggerObject_struct*, int, int);
 
 #include "game/CharSkel.h"
 
-/* inferred: the weapon's owner, its velocity through slot +276 */
-class WeaponOwnerView {
-public:
-    virtual void vf008();
-    virtual void vf00c();
-    virtual void vf010();
-    virtual void vf014();
-    virtual void vf018();
-    virtual void vf01c();
-    virtual void vf020();
-    virtual void vf024();
-    virtual void vf028();
-    virtual void vf02c();
-    virtual void vf030();
-    virtual void vf034();
-    virtual void vf038();
-    virtual void vf03c();
-    virtual void vf040();
-    virtual void vf044();
-    virtual void vf048();
-    virtual void vf04c();
-    virtual void vf050();
-    virtual void vf054();
-    virtual void vf058();
-    virtual void vf05c();
-    virtual void vf060();
-    virtual void vf064();
-    virtual void vf068();
-    virtual void vf06c();
-    virtual void vf070();
-    virtual void vf074();
-    virtual void vf078();
-    virtual void vf07c();
-    virtual void vf080();
-    virtual void vf084();
-    virtual void vf088();
-    virtual void vf08c();
-    virtual void vf090();
-    virtual void vf094();
-    virtual void vf098();
-    virtual void vf09c();
-    virtual void vf0a0();
-    virtual void vf0a4();
-    virtual void vf0a8();
-    virtual void vf0ac();
-    virtual void vf0b0();
-    virtual void vf0b4();
-    virtual void vf0b8();
-    virtual void vf0bc();
-    virtual void vf0c0();
-    virtual void vf0c4();
-    virtual void vf0c8();
-    virtual void vf0cc();
-    virtual void vf0d0();
-    virtual void vf0d4();
-    virtual void vf0d8();
-    virtual void vf0dc();
-    virtual void vf0e0();
-    virtual void vf0e4();
-    virtual void vf0e8();
-    virtual void vf0ec();
-    virtual void vf0f0();
-    virtual void vf0f4();
-    virtual void vf0f8();
-    virtual void vf0fc();
-    virtual void vf100();
-    virtual void vf104();
-    virtual void vf108();
-    virtual void vf10c();
-    virtual void vf110();
-    virtual CVector3 GetVelocity() const;
-};
 
 class CDrawContext;
 class CCollision;
@@ -220,6 +150,7 @@ extern CScene g_scene;
 struct BSObject;
 
 #include "game/CAnimObject.h"
+#include "game/CPlayerWeaponObject.h"
 
 
 class CAnimObjectFactory {
@@ -231,41 +162,10 @@ public:
 
 extern CAnimObjectFactory g_AnimObjFactory;
 
-class CPlayerWeaponObject {
-public:
-    void Init();
-    const CPlayerWeaponObject* AsPlayerWeaponObject() const;
-    CPlayerWeaponObject* AsPlayerWeaponObject();
-    BSObject* GetScriptObject() const;
-    bool IsVisible(CDrawContext&) const;
-    void SetSleeveTexture(char*);
-    void Destroy();
-    static void InitClass();
-    void SetWeaponName(const char*);
-    void CreateEjectedShell(int);
-
-    unsigned char unknown0000[3300];
-    CharSkel_t* m_skeleton;
-    CharSkel_t* GetSkeleton() const { return m_skeleton; }
-    unsigned char unknown0ce8[600];
-    CMatrix m_bones[80];
-    CMatrix m_matrix;
-    unsigned char unknown2380[3424];
-    WeaponOwnerView* m_owner;
-    unsigned char unknown30e4[52];
-    float m_scaleX;
-    float m_scaleY;
-    float m_scaleZ;
-    unsigned char unknown3124[132];
-    int m_attachNode;
-    unsigned char unknown31ac[8];
-    char m_weaponName[36];
-    CTexture* m_sleeveTexture;
-};
 
 __declspec(weak) void CPlayerWeaponObject::Init() {
     // The CAnimObject base is at the start of the object.
-    ((CAnimObject*)this)->CAnimObject::Init();
+    CAnimObject::Init();
 }
 
 __declspec(weak) const CPlayerWeaponObject* CPlayerWeaponObject::AsPlayerWeaponObject() const {
@@ -330,12 +230,12 @@ void CPlayerWeaponObject::CreateEjectedShell(int type) {
     }
     CMatrix local(*skeleton->bones[node].matrix);
     CMatrix world;
-    world.BuildScale(CVector3(m_scaleX, m_scaleY, m_scaleZ));
+    world.BuildScale(CVector3(m_scale.x, m_scale.y, m_scale.z));
     world.Multiply(world, local);
-    world.Multiply(world, m_bones[skeleton->bones[m_attachNode].boneIndex]);
+    world.Multiply(world, m_matrices[skeleton->bones[m_attachNode].boneIndex]);
     CVector3 position;
     CVector3 point;
-    m_matrix.TransformPoint(point, world.pos);
+    m_tm.TransformPoint(point, world.pos);
     position = point;
     float vx;
     float vy;
@@ -370,14 +270,14 @@ void CPlayerWeaponObject::CreateEjectedShell(int type) {
         break;
     }
     CVector3 velocity(vx, vy, vz);
-    m_matrix.TransformVector(velocity, velocity);
+    m_tm.TransformVector(velocity, velocity);
     shell->SetPosition(position);
     CVector3 scaled;
-    scaled.Scale(m_owner->GetVelocity(), 0.5f);
+    scaled.Scale(m_player->GetWorldLinearVelocity(), 0.5f);
     velocity += scaled;
     shell->SetCollisionId(-1);
     shell->SetVelocity(velocity);
-    CMatrix spin(m_matrix);
+    CMatrix spin(m_tm);
     spin.RotateX(rx);
     spin.RotateY(ry);
     spin.RotateZ(rz);
