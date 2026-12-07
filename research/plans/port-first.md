@@ -306,6 +306,17 @@ Coordinator decisions on hB6's questions (reversible):
 (ag) A build-tool change in tools/ (project_build.py / port_unit.py) to keep a file-local function that strip_unused
      drops is allowed, with a test in tests/, like uA3's data-only change. That unblocks cdbgeom_volbox_ctor.
 
+hA8 done 12-06 (a16a766f..0f716630: BSGO_Player.h, m_soldier as CAnimatedPlayer*, m_scriptObject as BSGO_Player,
+BSGO_Basic inline ctor and 8 units off their BSGO views, camera, mainloop_game, player_crouch, attachobject). Relaunched as
+hA9.
+Coordinator decisions on hA8's questions (reversible):
+(ah) An inline that only one unit uses goes in the header when the evidence shows it is a member of the class (decision
+     (u)); relabel churn is bookkeeping under (p). So BSGO_Basic::Unlink moves into BSGO_Basic.h if it is a member in
+     the original; a file-local helper stays only for a function that isn't one.
+(ai) PC hazards get one list the port reads: research/notes/pc-hazards.md (pointer stored in an int, missing return
+     value, index-then-pointer fields, ...), each entry with unit, line and why. Agents add to it in the same commit
+     as the landing. hA9 creates it from the hazards already in shared-headers.md, disc-formats.md and ptr32.md.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
