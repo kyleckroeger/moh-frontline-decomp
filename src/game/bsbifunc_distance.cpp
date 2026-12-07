@@ -39,7 +39,7 @@ class CBullet;
 class CLight;
 class CStaticObject;
 class CThrownObject;
-struct CAIDoodad;
+class CAIDoodad;
 
 #include "game/ISceneNode.h"
 
@@ -80,10 +80,7 @@ public:
 #include "game/CAIFilterObject.h"
 
 
-struct CAIDoodad {
-    void* unknown00;
-    CAIFilterObject* filter;
-};
+#include "game/CAIDoodad.h"
 
 #include "game/BSSchedule.h"
 
@@ -104,7 +101,7 @@ inline int BSArgBool(int** stack, int index) {
 }
 
 inline CAIObject* GetAIObject(void* object) {
-    return ((ISceneNode*)object)->GetAIDoodad()->filter->m_aiObject;
+    return ((ISceneNode*)object)->GetAIDoodad()->m_filter->m_aiObject;
 }
 
 inline bool HasTarget(CAIObject* ai) {
@@ -120,7 +117,7 @@ void BIFunc_RegisterDistanceToTarget(int** stack, void* object) {
     int farDistance = *(*stack - (count - 3));
     int farSquared = farDistance * farDistance;
     int repeat = *(*stack - (count - 4));
-    CAIObject* ai = ((ISceneNode*)object)->GetAIDoodad()->filter->m_aiObject;
+    CAIObject* ai = ((ISceneNode*)object)->GetAIDoodad()->m_filter->m_aiObject;
     if (HasTarget(ai))
         result = (int)g_DistanceToTargetSchedule.Register(g_pBSObject, time, (bool)repeat, nearSquared, farSquared, 0);
     else

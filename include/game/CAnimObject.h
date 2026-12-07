@@ -131,9 +131,9 @@ public:
     // CSoldierObject and CPlayerWeaponObject code, so it sits on their common base.
     CharSkel_t* GetSkeleton() const { return m_skinned.m_skeleton; }
 
-    int data24;
-    int data28;
-    int data2c;
+    CAnimObject* m_prev;                    // +0x24: the scene's animated-object list (CScene m_animHead/m_animTail;
+    CAnimObject* m_next;                    //        names from scene_now)
+    CAnimObject* m_freeNext;                // +0x2c: CAnimObjectFactory's free list (AnimObjFactory's view: m_next)
     CAnimSkinned m_skinned;                 // +0x30
     CMatrix m_matrices[80];                 // +0xf40
     CMatrix m_tm;                           // +0x2340

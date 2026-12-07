@@ -251,16 +251,7 @@ bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 #include "game/StaticMeshFile.h"
 
-class CStaticMesh {
-public:
-    virtual ~CStaticMesh();
-    virtual void Draw(CDrawContext&, int);
-    virtual void EnableLighting(bool);
-    virtual bool IsLightingEnabled();
-    static void SetLightVolume(BPDLightVolume*);
-
-    StaticMesh* data;
-};
+#include "game/CStaticMesh.h"
 
 /* a motion key (32 bytes): position and rotation */
 struct MotionKey {
@@ -568,7 +559,7 @@ void CThrownObject::Init() {
     m_impactSound = 0;
     markedForDestruction = 0;
     m_state = -1;
-    MSHNode* root = m_mesh->data->nodes;
+    MSHNode* root = m_mesh->m_mesh->nodes;
     CVector3 right = root->axis0;
     CVector3 front = root->axis1;
     CVector3 up = root->axis2;
@@ -579,7 +570,7 @@ void CThrownObject::Init() {
     radius = radius > c ? radius : c;
     CVolSphere* local = (CVolSphere*)AllocateSphereVolume();
     local->SetRadius(radius);
-    local->SetCenter(m_mesh->data->nodes->center);
+    local->SetCenter(m_mesh->m_mesh->nodes->center);
     SetLocalBoundingVolume((EVolumeType)3, (IVolume*)local);
     SetLocalBoundingVolume((EVolumeType)0, (IVolume*)local);
     CVolSphere* world = (CVolSphere*)AllocateSphereVolume();

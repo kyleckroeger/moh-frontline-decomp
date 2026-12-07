@@ -52,7 +52,7 @@
       "linked_offset": 0,
       "linked_size": 160,
       "stripped_objects": [
-        "@432"
+        "@444"
       ]
     },
     {
@@ -63,7 +63,7 @@
       "linked_offset": 0,
       "linked_size": 180,
       "stripped_objects": [
-        "@433"
+        "@445"
       ]
     },
     {
@@ -266,6 +266,7 @@
     "GetPosition__13CStaticObjectCFR8CVector3": "0x800afba8",
     "GetRightward__13CStaticObjectCFR8CVector3": "0x800afb84",
     "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
+    "GetScriptObject__11CAnimObjectCFv": "0x8002fcec",
     "GetScriptObject__13CStaticObjectCFv": "0x8001f824",
     "GetTMLocalToWorld__13CStaticObjectCFR7CMatrix": "0x800afbcc",
     "GetUpward__13CStaticObjectCFR8CVector3": "0x800afb3c",
@@ -297,7 +298,6 @@
     "SetPosition__13CStaticObjectF8CVector3": "0x800afabc",
     "SetScript__13CStaticObjectFP8BSObject": "0x8003d128",
     "SetTMLocalToWorld__13CStaticObjectFRC7CMatrix": "0x800afaf4",
-    "SetTMLocalToWorld__16IMovingSceneNodeFRC7CMatrix": "0x8001ae54",
     "StartMotionPlayback__13CStaticObjectFii12EBSEventEnum": "0x800af7d4",
     "Transform__16IMovingSceneNodeFRC7CMatrix": "0x8001ae5c",
     "TranslateFromScript__13CStaticObjectFR8CVector3R8CVector312EBSEventEnum": "0x800af68c",
@@ -356,6 +356,7 @@
     "GetAIDoodad__10ISceneNodeCFv",
     "GetAIDoodad__10ISceneNodeFv",
     "GetScriptObject__10ISceneNodeCFv",
+    "GetScriptObject__11CAnimObjectCFv",
     "GetScriptObject__13CStaticObjectCFv",
     "GetWorldLinearVelocity__16IMovingSceneNodeCFv",
     "Halt__16IMovingSceneNodeFv",
@@ -367,7 +368,6 @@
     "Roll__16IMovingSceneNodeFf",
     "Rotate__16IMovingSceneNodeF8CVector3f",
     "SetCollisionId__13CStaticObjectF7EClsnId",
-    "SetTMLocalToWorld__16IMovingSceneNodeFRC7CMatrix",
     "Transform__16IMovingSceneNodeFRC7CMatrix",
     "Yaw__16IMovingSceneNodeFf",
     "__defctor__7CMatrixFv"

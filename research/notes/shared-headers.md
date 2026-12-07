@@ -3831,3 +3831,18 @@ a member template renumbers the compiler's `@N` labels: 52 includers relabelled 
 IObserver/ESubjectEvent views (their CPublisher/hash_map views stay: CPublisher.h would bring dwi_prime_list).
 animintf onto CAnimatedPlayer.h; bsbifunc_particle onto CLight.h (CLight declares its own SetTMLocalToWorld, so
 IMovingSceneNode's weak copy is no longer compiled there and leaves weak_duplicates, (ab)).
+
+### More moves after hC6 (hB14, 2026-12-07)
+sphere onto CAnimatedVolume.h (try_header kept). bsbifunc_distance, bsbifunc_targetsearch onto CAIDoodad.h (their
+`filter` is the header's m_filter). attachobject, hierobject, thrown_obj onto CStaticMesh.h (their `data` is the header's
+`StaticMesh* m_mesh`; thrown_obj's compiled IsLightingEnabled copy is a weak duplicate of 0x800acfac, (ab)).
+attachobject onto CAnimObject.h (+0x24b4 is m_moved, +0xf40 m_matrices[0]; GetScriptObject's weak copy a weak
+duplicate, IMovingSceneNode::SetTMLocalToWorld's no longer compiled, (ab)).
+CAnimObject.h: the placeholders data24/data28/data2c are now `CAnimObject* m_prev, m_next` (the scene's animated-object
+list, CScene m_animHead/m_animTail; names from scene_now's view) and `CAnimObject* m_freeNext` (CAnimObjectFactory's
+free list; AnimObjFactory's view calls it m_next), decision (c). anim_obj and player_weapon_object's constructors
+spell them so; 77 includers byte-exact (header_change). scene_now onto CAnimObject.h.
+Left for CAnimObject: AnimObjFactory (its CAnimMorph view's SetSkeleton/BindMesh are not in CAnimMorph.h),
+Soldier_object_bounds (30 weak copies incl. ~CSoldierObject, whose original copy is not retained), Moh2 and
+Soldier_object_attach (own CVector3 views). CSoldierObject: bsbifunc_soundinfo copies a 0x20-byte record over
++0x3140..+0x315c, which the header has as eight m_value31xx fields.

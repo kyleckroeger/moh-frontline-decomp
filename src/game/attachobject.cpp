@@ -36,11 +36,7 @@ class CTankObject;
 // the object's mesh (+48) and its data (+4).
 #include "game/StaticMeshFile.h"
 
-class CStaticMesh {
-public:
-    unsigned char unknown00[4];
-    StaticMesh* data;
-};
+#include "game/CStaticMesh.h"
 
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
@@ -50,15 +46,7 @@ bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 
 /* inferred views */
-class CAnimObject : public IMovingSceneNode {
-public:
-    void SetAttached(bool);
-
-    unsigned char unknown024[3868];
-    CMatrix m_unknownF40;
-    unsigned char unknown0f80[5428];
-    bool m_unknown24b4;
-};
+#include "game/CAnimObject.h"
 
 #include "game/CPlayerObject.h"
 
@@ -80,9 +68,9 @@ inline void CAttachableObject::UpdateAttachedObject(int i) {
             break;
         case 2: {
             CAnimObject* anim = m_attached[i]->AsAnimObject();
-            if (anim->m_unknown24b4) {
+            if (anim->m_moved) {
                 CMatrix inverse;
-                inverse.Inverse(anim->m_unknownF40);
+                inverse.Inverse(anim->m_matrices[0]);
                 tm.Multiply(inverse, tm);
             }
             anim->SetTMLocalToWorld(tm);
@@ -114,7 +102,7 @@ int CAttachableObject::AttachObject(CStaticObject* object, int id) {
     int index = 0;
     if (!object)
         return 0;
-    StaticMesh* data = m_mesh->data;
+    StaticMesh* data = m_mesh->m_mesh;
     MSHAttachNode* point = data->attachNodes;
     for (int i = 0; i < data->attachNodeCount; i++, point++) {
         if (point->m_crc == id) {
@@ -134,7 +122,7 @@ int CAttachableObject::AttachObject(CPlayerObject* player, int id, bool hideWeap
     int index = 0;
     if (!player)
         return 0;
-    StaticMesh* data = m_mesh->data;
+    StaticMesh* data = m_mesh->m_mesh;
     MSHAttachNode* point = data->attachNodes;
     for (int i = 0; i < data->attachNodeCount; i++, point++) {
         if (point->m_crc == id) {
@@ -158,7 +146,7 @@ int CAttachableObject::AttachObject(CAnimObject* object, int id) {
     int index = 0;
     if (!object)
         return 0;
-    StaticMesh* data = m_mesh->data;
+    StaticMesh* data = m_mesh->m_mesh;
     MSHAttachNode* point = data->attachNodes;
     for (int i = 0; i < data->attachNodeCount; i++, point++) {
         if (point->m_crc == id) {

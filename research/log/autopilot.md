@@ -3236,3 +3236,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hB14] IObserver::SetSubject on ISceneNode.h (52 relabelled); publisher_setsubject, publisher_secb, animintf (CAnimatedPlayer.h), bsbifunc_particle (CLight.h)
 2026-12-07 [loop11 mF] row 50 CPartBin::Link (1,492 B) into dmesh_bins (Q16 named temp chain; U4 form: GetLightPos by const ref, lightPos assigned, t copy-initialised, position = t)
 2026-12-07 [loop11 mF] compartment_intersect onto nodeshadows' IntersectNode body (one body, merge prep); code unchanged
+2026-12-07 [port hB14] sphere (CAnimatedVolume.h), bsbifunc_distance/_targetsearch (CAIDoodad.h), attachobject/hierobject/thrown_obj (CStaticMesh.h), attachobject/scene_now (CAnimObject.h); CAnimObject m_prev/m_next/m_freeNext

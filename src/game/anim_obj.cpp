@@ -161,9 +161,9 @@ CAnimObject::CAnimObject() {
 
 void CAnimObject::Init() {
     m_skinned.Init(this, 0, 0);
-    data24 = 0;
-    data28 = 0;
-    data2c = 0;
+    m_prev = 0;
+    m_next = 0;
+    m_freeNext = 0;
     m_tm.Ident();
     SetZYX(m_velocity, 0.0f, 0.0f, 0.0f);
     SetZYX(m_lastPosition, 0.0f, 0.0f, 0.0f);

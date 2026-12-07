@@ -193,7 +193,7 @@ public:
 
 #include "game/CVolSphere.h"
 
-class CAnimatedVolume : public CVolSphere {};
+#include "game/CAnimatedVolume.h"
 
 CVolSphere::~CVolSphere() {
 }

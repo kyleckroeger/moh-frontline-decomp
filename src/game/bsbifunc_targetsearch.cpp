@@ -24,7 +24,7 @@ class CMatrix;
 class CVector3;
 class CBullet;
 class CLight;
-struct CAIDoodad;
+class CAIDoodad;
 
 #include "game/ISceneNode.h"
 
@@ -56,10 +56,7 @@ public:
 #include "game/CAIFilterObject.h"
 
 
-struct CAIDoodad {
-    void* unknown00;
-    CAIFilterObject* filter;
-};
+#include "game/CAIDoodad.h"
 
 #include "game/BSGO_Basic.h"
 
@@ -92,7 +89,7 @@ bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 int DoTargetSearch(BSObject* object, int mode, int, int, int* found, int* extra) {
     BSObject* script = 0;
-    CAIFilterObject* filter = object->basic->GetSceneNode()->GetAIDoodad()->filter;
+    CAIFilterObject* filter = object->basic->GetSceneNode()->GetAIDoodad()->m_filter;
     switch (mode) {
     case 2:
         script = GetScript(filter->m_aiObject->CheckFieldOfViewModeList());
@@ -110,7 +107,7 @@ int DoTargetSearch(BSObject* object, int mode, int, int, int* found, int* extra)
 
 int DoDistanceToTarget(BSObject* object, int minimum, int maximum, int, int* found, int* extra) {
     float distance = 0.0f;
-    CAIObject* ai = object->basic->GetSceneNode()->GetAIDoodad()->filter->m_aiObject;
+    CAIObject* ai = object->basic->GetSceneNode()->GetAIDoodad()->m_filter->m_aiObject;
     bool hasTarget = false;
     if (ai && (ai->m_targetIsPlayer || ai->m_target))
         hasTarget = true;
@@ -132,7 +129,7 @@ int DoMMGPointCheck(BSObject* object, int point, int, int, int*, int* extra) {
     BSObject* mmg = (BSObject*)point;
     if (!mmg)
         return 0;
-    CAIFilterObject* filter = object->basic->GetSceneNode()->GetAIDoodad()->filter;
+    CAIFilterObject* filter = object->basic->GetSceneNode()->GetAIDoodad()->m_filter;
     *extra = 0;
     return filter->ShouldILeaveMMG(mmg);
 }

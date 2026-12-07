@@ -71,11 +71,7 @@ class CHierObject;
 
 #include "game/StaticMeshFile.h"
 
-class CStaticMesh {
-public:
-    unsigned char unknown00[4];
-    StaticMesh* data;
-};
+#include "game/CStaticMesh.h"
 
 class CStaticAnimMesh {
 public:
@@ -172,7 +168,7 @@ CHierObject* CHierObject::GetSubObject(int index) {
 }
 
 void CHierObject::GetAttachPointMatrix(int id, CMatrix& matrix) {
-    StaticMesh* table = m_mesh->data;
+    StaticMesh* table = m_mesh->m_mesh;
     MSHAttachNode* point = table->attachNodes;
     for (int i = 0; i < table->attachNodeCount; i++, point++) {
         if (point->m_crc == id) {
@@ -637,7 +633,7 @@ void CHierObject::SwapOut(CStaticMesh* mesh, MotionData* motion) {
         m_transformDelta = 0;
         m_keys = 0;
     }
-    MSHNode* source = m_mesh->data->nodes;
+    MSHNode* source = m_mesh->m_mesh->nodes;
     CVector3 a(source->axis0);
     CVector3 b(source->axis1);
     CVector3 c(source->axis2);

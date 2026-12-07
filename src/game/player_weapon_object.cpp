@@ -19,9 +19,9 @@ CPlayerWeaponObject::~CPlayerWeaponObject() {
 }
 
 CPlayerWeaponObject::CPlayerWeaponObject() {
-    data24 = 0;
-    data28 = 0;
-    data2c = 0;
+    m_prev = 0;
+    m_next = 0;
+    m_freeNext = 0;
     m_weapon = 0;
     m_localVolume3 = 0;
     m_localVolume = 0;

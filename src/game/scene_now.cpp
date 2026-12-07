@@ -41,12 +41,7 @@ struct SExclusionEntry {
 
 #include "game/DwiContainers.h"
 
-class CAnimObject {
-public:
-    unsigned char unknown00[36];
-    CAnimObject* m_prev;
-    CAnimObject* m_next;
-};
+#include "game/CAnimObject.h"
 
 #include "game/CStaticObject.h"
 
