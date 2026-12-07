@@ -2486,3 +2486,9 @@ Left for the next hA agent (details: scratch/port1/hA9/notes.md):
   CPlayerWeaponObject::Init calls the base as `((CAnimObject*)this)->CAnimObject::Init()` (its own
   CPlayerWeaponObject view isn't derived yet; on the header CAnimObject::Init is virtual and the original's call is
   direct). Both verified.
+- hC2 batch 3: TibText onto CVector3.h and CMatrix.h: its view's (fff) constructor stored z, y, x; the two zeroed
+  vectors are `CVector3 v; v.Zero();` (the header's inferred Zero, `x = y = z = 0.0f`, stores z first), same code.
+  vector (vector.cpp, CVector3::Constrain, the class's own file) onto CVector3.h (config gains `include`): the
+  target's share `*this += targetWeight * target` with its own member-wise operator* becomes the original's
+  weak-copied members, `CVector3 t; t.Scale(target, targetWeight); Add(t);` (the header's operator* through the
+  (fff) constructor swaps y/z loads).

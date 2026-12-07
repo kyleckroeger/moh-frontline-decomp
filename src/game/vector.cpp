@@ -1,5 +1,6 @@
-// CVector3::Constrain and CVector2::Rotate (the class members and inline
-// operators are a minimal inferred view). Constrain turns this vector toward
+// CVector3::Constrain and CVector2::Rotate (CVector3 is game/CVector3.h; the
+// target's share is built with the original's Scale and Add; CVector2 is a
+// minimal inferred view). Constrain turns this vector toward
 // target (both unit length) until the cosine of the angle between them reaches
 // cosLimit, by spherical interpolation; Rotate turns a 2D vector by a 24-bit
 // fixed-point angle.
@@ -9,35 +10,7 @@ double sin(double);
 }
 void MathSinCos(long, float*, float*);
 
-class CVector3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    CVector3() {}
-    CVector3& operator*=(float s) {
-        x *= s;
-        y *= s;
-        z *= s;
-        return *this;
-    }
-    CVector3& operator+=(const CVector3& v) {
-        x += v.x;
-        y += v.y;
-        z += v.z;
-        return *this;
-    }
-    void Constrain(const CVector3& target, float cosLimit);
-};
-
-inline CVector3 operator*(float s, const CVector3& v) {
-    CVector3 r;
-    r.x = s * v.x;
-    r.y = s * v.y;
-    r.z = s * v.z;
-    return r;
-}
+#include "game/CVector3.h"
 
 class CVector2 {
 public:
@@ -58,7 +31,9 @@ void CVector3::Constrain(const CVector3& target, float cosLimit) {
         float selfWeight = (float)sin(limit) / sinAngle;
 
         *this *= selfWeight;
-        *this += targetWeight * target;
+        CVector3 t;
+        t.Scale(target, targetWeight);
+        Add(t);
     }
 }
 

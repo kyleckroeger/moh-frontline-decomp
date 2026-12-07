@@ -99,32 +99,11 @@ extern LibraryInfoView* LibraryInfo;
 
 const char* TLT_LoadFileFromShellBigFile(const char*, int*);
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(float x, float y, float z) {
-        d.v[2] = z;
-        d.v[1] = y;
-        d.v[0] = x;
-    }
-    void Set(float x, float y, float z) {
-        d.v[0] = x;
-        d.v[1] = y;
-        d.v[2] = z;
-    }
+#include "game/CVector3.h"
 
-    union {
-        double pair[2];
-        float v[4];
-    } d;
-} __attribute__((aligned(8)));
 
-class CMatrix {
-public:
-    void TransformPoint(CVector3&, CVector3) const;
+#include "game/CMatrix.h"
 
-    float m[4][4];
-};
 
 class CMatrixStack {
 public:
@@ -204,43 +183,45 @@ void TibTextDraw(TibTextGraphicDataT* text) {
     font->SetColor(CColor(mul[0] * (text->color0[0] + add[0]), mul[1] * (text->color0[1] + add[1]),
                           mul[2] * (text->color0[2] + add[2]), 0.5f * (mul[3] * (text->color0[3] + add[3]))));
     font->SetScale(1.0f, 1.0f);
-    CVector3 screen(0.0f, 0.0f, 0.0f);
-    CVector3 point(0.0f, 0.0f, 0.0f);
+    CVector3 screen;
+    screen.Zero();
+    CVector3 point;
+    point.Zero();
     point.Set(text->value34, text->value38, 0.0f);
     g_matStack->Current().TransformPoint(screen, point);
     if (text->align == 16) {
         float left, top, width, height;
         FONT_getrecta(font->m_handle, ((UISString_t*)text->text)->chars, &left, &top, &width, &height);
-        screen.d.v[0] -= 0.5f * width;
-        screen.d.v[0] -= 0.5f * height;
-        screen.d.v[0] *= g_screen.m_scaleX;
-        screen.d.v[1] *= g_screen.m_scaleY;
+        screen.x -= 0.5f * width;
+        screen.x -= 0.5f * height;
+        screen.x *= g_screen.m_scaleX;
+        screen.y *= g_screen.m_scaleY;
         if (IsMultiLine(((UISString_t*)text->text)->chars))
-            DrawLines(font, ((UISString_t*)text->text)->chars, screen.d.v[0], screen.d.v[1], height);
+            DrawLines(font, ((UISString_t*)text->text)->chars, screen.x, screen.y, height);
         else
-            font->DrawText(screen.d.v[0], screen.d.v[1], ((UISString_t*)text->text)->chars);
+            font->DrawText(screen.x, screen.y, ((UISString_t*)text->text)->chars);
     } else if (text->align == 32) {
         bool multi = IsMultiLine(((UISString_t*)text->text)->chars);
         float left, top, width, height;
         FONT_getrecta(font->m_handle, ((UISString_t*)text->text)->chars, &left, &top, &width, &height);
-        screen.d.v[0] -= width;
-        screen.d.v[0] -= height;
-        screen.d.v[0] *= g_screen.m_scaleX;
-        screen.d.v[1] *= g_screen.m_scaleY;
+        screen.x -= width;
+        screen.x -= height;
+        screen.x *= g_screen.m_scaleX;
+        screen.y *= g_screen.m_scaleY;
         if (multi)
-            DrawLines(font, ((UISString_t*)text->text)->chars, screen.d.v[0], screen.d.v[1], height);
+            DrawLines(font, ((UISString_t*)text->text)->chars, screen.x, screen.y, height);
         else
-            font->DrawText(screen.d.v[0], screen.d.v[1], ((UISString_t*)text->text)->chars);
+            font->DrawText(screen.x, screen.y, ((UISString_t*)text->text)->chars);
     } else {
         bool multi = IsMultiLine(((UISString_t*)text->text)->chars);
         float left, top, width, height;
         FONT_getrecta(font->m_handle, ((UISString_t*)text->text)->chars, &left, &top, &width, &height);
-        screen.d.v[0] *= g_screen.m_scaleX;
-        screen.d.v[1] *= g_screen.m_scaleY;
+        screen.x *= g_screen.m_scaleX;
+        screen.y *= g_screen.m_scaleY;
         if (multi)
-            DrawLines(font, ((UISString_t*)text->text)->chars, screen.d.v[0], screen.d.v[1], height);
+            DrawLines(font, ((UISString_t*)text->text)->chars, screen.x, screen.y, height);
         else
-            font->DrawText(screen.d.v[0], screen.d.v[1], ((UISString_t*)text->text)->chars);
+            font->DrawText(screen.x, screen.y, ((UISString_t*)text->text)->chars);
     }
 }
 void TibTextDraw(TibTextGraphicDataT*);

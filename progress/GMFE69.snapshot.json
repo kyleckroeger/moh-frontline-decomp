@@ -479,7 +479,7 @@
     "src/game/Soldier_object_lit.cpp": "b63d2bad3f99e97e066f78aaf298c3ee2d980e0fda7c7d1b333952eab494ba03",
     "src/game/Tank_object.cpp": "55b2164029db5274553f9b8e280e129bd7bb253c72e1313793efde9d643b00c0",
     "src/game/TibPolygon_process.cpp": "d5ca08283e5a31fd00dc03840a240e198c26257174a5f51e5efab8b85a6ac547",
-    "src/game/TibText.cpp": "2702bcf2b8a5850ee8de30712ac25e3cbe9bcc1bea30c330fc3d220150c35725",
+    "src/game/TibText.cpp": "dbaff7cd0cbf962a88f39692be6c7c0295e42e03b41d07d6b0bef60983f14e9f",
     "src/game/UISActionProcess.c": "44daeb6ea9023d81a1fd3876b6d1f87956ebc0d18d32845908ca7ab8dbc1b8a2",
     "src/game/UISError.c": "900f2c6bf976b9f14bace99b323f41c8c8157b187404e52b85c06c6768261163",
     "src/game/UISEvent.c": "a9b324a04b57cdf40fbb819827d2073be6fa1b9fa1be2f1c0757e46dd3747a82",
@@ -929,7 +929,7 @@
     "src/game/toilet.cpp": "2b2a5b21a68cbf4ad8d7804ce0c3ec431a71d59904d0e810ec8fee3e554836cc",
     "src/game/toilet_hashmap.cpp": "72018d6bdef6dc6c9c8678545711107cd8c2ed9a1357d5a4237e62b90f42a4a0",
     "src/game/trig.cpp": "d1a822fa510ed8a71d640bd7ae13dd8648de829126e077e09d336089f0c3bf0b",
-    "src/game/vector.cpp": "418a16a82127cea03fd102a27d28bf20ccd7f83caafb1ff1425f09bd38ed113d",
+    "src/game/vector.cpp": "2df3215c07c3aff34885984b5c881e64efdffaac550340ade6fb03442a537ec5",
     "src/game/viewport.cpp": "ae8c27814383dbca3ca9f09d1b5bae5a0c163dfcf22c314e2a0309454d93a905",
     "src/game/volume_query_test.cpp": "2551984cebb62f249ca162d0dfff7ac8c63be3616b4f93ea621c35d35784c2b1",
     "src/game/weapon.cpp": "a858ab1dc0a61e41c8ebe8376447806ad491373793b293b30e2499c6316ed88d",
@@ -2499,7 +2499,7 @@
     "config/GMFE69/trig.json": "df9e8c7a54f81b723e11f0f91cac6120eee3791d17299f80ef6201f94d028c5f",
     "config/GMFE69/uart_console_io.json": "c12ad27f08ae82aef8dffc7980694bcb0a18c94f53658fab67915a668275a538",
     "config/GMFE69/usr_put.json": "fc210d4609484140e85306a13eed93ea270caf0897407db3637436d79074440e",
-    "config/GMFE69/vector.json": "ed0c381a8941389959ee9a5125f981d7d8d997be92b8b26fd01ae6f758938e5c",
+    "config/GMFE69/vector.json": "ae1222975f303e9a7bb998c0896ea6d5dd962cd398ce95024ae116ad17f6143f",
     "config/GMFE69/vi.json": "3341dbca41fdd83ec556de88bdc9cedb4cbd6a7c397486637cd9b6ed88713655",
     "config/GMFE69/viewport.json": "714bc59e8db668b5e2d60abbe997f456b5f423917358f03276f796d01a9444ba",
     "config/GMFE69/volume_query_test.json": "a39b707570c000f97c7ee107ac0e09c2db2d2b8f21df20dc599130161e923864",
@@ -15652,8 +15652,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "584968affeba8bc040b22d4bc7f887c54b84e992c538457f22c7375207b074a8",
-      "linked_sha256": "d704a3dc029c01c16c86423c5880b9fd7e0252391dbd52d6e5af8a727fb09e33"
+      "object_sha256": "68954b852a3bb833a270ed2e1346fa9f765ca67268c162057254a6a8131c56d2",
+      "linked_sha256": "a4a6c86d35144fa72c017feb5732b29d275c94ddf8911843713cafa155f3a102"
     },
     {
       "id": "smixc",
@@ -38739,8 +38739,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "c8a3544c2765bf403e7e1fd2f92e5c7a18deccc19274a647bcfaaadecb450b40",
-      "linked_sha256": "09e7f53050714f1f8f8c4d5d3eb984d64693c916ddd37a278606f501dfe7a07b"
+      "object_sha256": "227a42f3a12f5f8c1843a69640b5db1314249e5d4ac2d12596f1428527b6882d",
+      "linked_sha256": "309f11c449cb756b83296a58ba173d34f5d49ffcb4a7ac2855fc973c21d62b71"
     },
     {
       "id": "Gecko_ExceptionPPC_find",
