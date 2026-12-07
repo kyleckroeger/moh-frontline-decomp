@@ -835,6 +835,9 @@ Coordinator decisions (reversible):
 (dm) User locals v1/v2/count and the top-of-function declarations of parent/lists are in the Q3 / 10-30 named-copy family.
 mO3 works row 85's last 19 lines (InheritLists j/base index tie; lead V1.cpp at 23).
 
+hA19 done 12-07 (16906eb4): player onto CThrownBullet.h; test_data_strip looks the RTTI label up (di). The dedicated
+header line has ENDED. What is left is in research/notes/shared-headers.md and waits for file merges.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
