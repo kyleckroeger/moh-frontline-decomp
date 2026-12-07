@@ -2942,3 +2942,27 @@ Left (details: scratch/port1/hA12/notes.md):
   it m_subtitles), bsbifunc_ambselect (+0x28 is m_audio.m_settings[0], the sound effects volume, read unsigned),
   static_obj_setlight (an empty 6620-byte view). The header's comments now say what AudioOptionsView's three bytes and
   MPPlayerData's advanced[2..4] are.
+
+### Q17 measurement (hC4, 2026-12-07): option (B), CVector3 union storage
+Measured in a worktree only; nothing landed. Details, tools and the full trial patch: scratch/port1/hC4/notes.md,
+scratch/port1/hC4/unionB.patch.
+- Design tried (U4, recommended): `struct CVector3Base { CVector3Data d; }` (aligned 8; CMatrix rows unchanged),
+  CVector3Data = `union { double pair[2]; float v[4]; CVector3XYZW c; }`, operator= `d = other.d` by value (exactly
+  player.cpp's weak __as__), copy constructor still `: CVector3Base(other)`, members spelled `d.v[i]` except Set
+  (`d.c.x/y/z`). Spelling is not cosmetic: plane_ctor needs Dot in d.v, box_sphere needs Set in d.c; every other
+  method was swept and changes nothing. A member copy constructor `{ d = other.d; }` breaks 61 includers (rejected);
+  accessors, member references, macros and anonymous structs/unions were ruled out (inline costs, storage, MWCC).
+- Rewrite: type-exact, from clang's AST (scratch/port1/hC4/extract.py + apply.py): 3012 sites in 121 files, seconds.
+- CVector3.h includers (335): 332 still exact (331 unchanged + light, whose own views now go), 3 changed
+  (anim_callback_init turn_cb 28 lines, AIFilter_soldier_update 90 lines/2 functions, animmorph UpdateAnimation 83
+  lines: temporaries kept/elided or store order), 0 fail to compile.
+- Blocked units (7): 6 newly match on the shared headers: player_begincrouch (hA11's WIP + capsule patch), plane_ctor
+  (all four views gone), AnimObjFactory (EndianSwap z3), light, box_sphere, the particlesystem dtor. cdbgeom stays
+  parked (inline Length/Normalize and the pooled-constant feature, not storage).
+- player.cpp merge: the header's operator= is the original's __as__, begincrouch's r31 stores are gone and
+  BeginUpdate's WIP differs only by a stale CPlayerObject offset: (B) unblocks the merge's CVector3 side; (A) doesn't.
+- PC port: every member access changes spelling (v.x -> v.d.v[0]); layout and mangled names don't. The port pins
+  the decomp and builds no game code yet.
+- Effort: header + rewrite minutes; full one_unit pass ~1.5 min; the 3 changed units need re-matching before (B) can
+  land under "every includer byte-exact" (unknown, ~0.5-2 h each); the 6 moves ~1 h with bookkeeping; one landing at
+  a quiet moment (8 of the 121 files had other agents' uncommitted edits during this run).
