@@ -3091,3 +3091,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-06 [match mB] box_extents (new unit) = CVolBox::GetExtents 0x800c13b4 (280 B, queue row 43; 35 -> 0). On the shared CVector3.h/CVolBox.h: the half-extent-scaled basis rows as header-original Scale calls into locals (35 -> 4, the hand-written h*axis products were the knot), then a line climb (scratch/loop9/bB/lclimb.py, 1,719 steps) on statement/declaration order fixed the last f0/f2 colour pair. Notes: scratch/loop10/mB/notes.md.
 - 2026-12-06 [port hA8] CPlayerObject m_soldier -> CAnimatedPlayer* (z1), casts dropped; z2 hazard noted; image identical
 - 2026-12-06 [port hB5] new AnimRuntime.h; 6 anim library units onto it; image identical
+- 2026-12-06 [port hA8] player_crouch onto CPlayerObject.h; m_weaponHidden bool:1, IsPlayerJumping unsigned char; image identical

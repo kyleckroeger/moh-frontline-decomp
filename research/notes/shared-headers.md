@@ -1936,3 +1936,14 @@ Agent notes: scratch/port1/hA7/notes.md (helpers, incident, full left-over list)
   animmot (its object/header views are AnimObjHdr_t), animtran_quickscan. Next: CAnimated.h's m_header..m_rotation as
   one AnimObjHdr_t, m_stateMachine as AnimStInfo_t and the anim API prototypes in the header (every CAnimated.h user
   that declares them with its own view types changes with it); then anim_callback_init/_weapon.
+- player_crouch onto CPlayerObject.h (+ CPlayerWeaponObject.h, CWeapon.h, WeaponProperties.h, BSGO_Basic.h): its
+  CPlayerObject, CWeapon, weapon-dump and shot views gone. The shooter/counter chains are the script object's game
+  object (`BSObject +0xc`, bsbifunc_death's/mpplayer's local BSObject view): `info->source->user->GetSceneNode()->
+  AsPlayerObject()` and `*(int*)m_script->user->GetScriptData()` (ruling 5 cast); the three inline virtuals' weak
+  copies are weak duplicates. The dump object's type/flag are the weapon's m_properties->crc and m_reserve + m_loaded
+  (player weapon +0x30e4 is its CWeapon). Renames from the view: m_flag394 = m_climbing, m_flag395 = m_onPath, m_flag396
+  = m_usingMountedWeapon, m_flag397 = m_flag397_10, m_flag397b = m_canCrouch, m_height = m_crouchHeight, m_inputPort =
+  m_controller. (hA7's try_header rename of unknown010 to Destroy was the BSGO_Basic slot +0x10, GetSceneNode.)
+- CPlayerObject.h: m_weaponHidden is `bool : 1` (SetHideWeapon stores a bool); IsPlayerJumping returns `unsigned
+  char` (the flag byte unconverted; with a bool result or a bool m_jumping either player_crouch or
+  anim_callback_weapon's `m_jumping = offset = 0` changes).

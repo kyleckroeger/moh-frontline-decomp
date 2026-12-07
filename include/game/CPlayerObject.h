@@ -117,7 +117,7 @@ public:
     void BeginStand();
     void StartPlayerCrouched();
     bool IsPlayerCrouching() const;
-    bool IsPlayerJumping() const;
+    unsigned char IsPlayerJumping() const; // returns the flag byte unconverted (player_crouch); result type inferred
     bool CanPlayerSwitchWeapon();
     bool CycleWeapon(int, int);                                             // result: player_weapon.cpp (defining file)
     void FireMyWeapon(float);
@@ -225,7 +225,7 @@ public:
     unsigned char m_mgHasWeapon : 1;
     unsigned char m_noExplosionPush : 1;
     unsigned char m_flag396_01 : 1;
-    unsigned char m_weaponHidden : 1;                 // +0x397
+    bool m_weaponHidden : 1;                          // +0x397 bool: player_crouch SetHideWeapon stores a bool
     unsigned char m_dead : 1;
     unsigned char m_fallingDamage : 1;
     unsigned char m_flag397_10 : 1;
