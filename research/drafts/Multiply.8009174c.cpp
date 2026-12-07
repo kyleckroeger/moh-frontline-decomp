@@ -1,3 +1,4 @@
+// mB 2026-12-06: onto CQuaternion.h: 27 unchanged.
 // forms1 (2026-11-12): 28 -> 27 real lines with the compound-copy Mul on the three x*rtd terms
 // (sweep2's grid; small value-returning inline, accepted 2026-11-12).
 // The start of quaternion.cpp (0x80091420): CQuaternion::EndianSwap
@@ -31,18 +32,7 @@ inline void EndianSwap(float& value, bool) {
 #include "game/CVector3.h"
 
 
-class CQuaternion {
-public:
-    void EndianSwap();
-    void Rotate(CVector3&);
-    void Rotate(CVector3&, CVector3);
-    void Multiply(CQuaternion);
-
-    float w;
-    float x;
-    float y;
-    float z;
-};
+#include "game/CQuaternion.h"
 
 void CQuaternion::Rotate(CVector3& out, CVector3 v) {
     float xx = 2.0f * x * x;

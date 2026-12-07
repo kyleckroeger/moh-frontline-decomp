@@ -1,97 +1,34 @@
+// mB 2026-12-06: moved onto the unit's shared headers (cdbobject_line preamble, CLine3.h, CVolBox.h, CDBFile.h, DwiContainers.h fast_vec; CPlane view as the landed cdbobject_trigroups): score 1 unchanged.
 // real2 (2026-11-12): 1 real line, unchanged: the split point is mid.Scale(GetDirection(), t); mid.Add(GetStart()) and SetSE uses m_dir.Sub (the original's CVector3 members), replacing an invented scaling constructor, operator* and operator+= (direct field arguments: 590-607).
+// A fragment of cdbobject.cpp (0x8006ff68): CCDBObject's line test (the root
+// branch node's test of the line, gathering tri groups into a vector over
+// 2048 entries of stack storage, whose marks are negated again; timed in
+// profiler bin 24 with the second OSGetTick call of each pair unused, as in
+// the image), the weak dwi::fast_vec<CDBTriGroup*> destructor (emitted after
+// its first use, which inlines it), the fiber test (sets the collision's line
+// flag, tests the fiber's line through the line-test virtual and records
+// this object in the contact on a result of 2; profiler bin 28) and
+// GetExtents (the stored minimum and maximum). The file name is this
+// project's; the original record is cdbobject.cpp and the functions around
+// these are not part of this unit. The classes come from the mangled
+// symbols; IVolume's virtual functions are declared in the order of
+// __vt__7IVolume and CCDBObject redeclares them with its destructor first
+// (defined elsewhere, so its virtual table is not emitted here). The
+// collision flag, the contact's object at +40, the vector's storage
+// constructor, the tri group's mark, the data's root node, the extents at +8
+// and +24 and the profiler bin fields are inferred views; the templates are
+// declared only, and the tests return int-sized results (inferred).
 class CMatrix;
 // Inferred: CVector3 as four floats overlaid with two doubles (its copies
 // move doubleword pairs).
-union CVector3Data {
-    double pair[2];
-    float v[4];
-};
-
-struct CDBVector;
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(const CDBVector& v);
-    CVector3(float x, float y, float z) {
-        d.v[0] = x;
-        d.v[1] = y;
-        d.v[2] = z;
-    }
-    void Scale(const CVector3& o, float k) { d.v[0] = k * o.d.v[0]; d.v[1] = k * o.d.v[1]; d.v[2] = k * o.d.v[2]; }
-    void Sub(const CVector3& a, const CVector3& b) { d.v[0] = a.d.v[0] - b.d.v[0]; d.v[1] = a.d.v[1] - b.d.v[1]; d.v[2] = a.d.v[2] - b.d.v[2]; }
-    void Add(const CVector3& o) { d.v[0] += o.d.v[0]; d.v[1] += o.d.v[1]; d.v[2] += o.d.v[2]; }
-    CVector3Data d;
-} __attribute__((aligned(8)));
 
 
+#include "game/CVector3.h"
 
 class CTriangle;
 class CPlane;
+class CLine3;
 class CVolBox;
-
-class CLine3 {
-public:
-    CLine3() {}
-    ~CLine3() {}
-    CLine3(CVector3 start, CVector3 end) { SetSE(start, end); }
-    void SetSE(CVector3 start, CVector3 end) {
-        m_start = start;
-        m_end = end;
-        m_dir.Sub(m_end, m_start);
-        m_flag38 = 0;
-        m_flag39 = 0;
-    }
-    CLine3& operator=(const CLine3& other) {
-        if (&other != this) {
-            m_start = other.m_start;
-            m_end = other.m_end;
-            m_dir = other.m_dir;
-            m_value30 = other.m_value30;
-            m_value34 = other.m_value34;
-            m_flag38 = other.m_flag38;
-            m_flag39 = other.m_flag39;
-        }
-        return *this;
-    }
-    CVector3 GetStart() const { return m_start; }
-    CVector3 GetEnd() const { return m_end; }
-    CVector3 GetDirection() const { return m_dir; }
-    CVector3 GetDir() const { return m_dir; }
-
-    CVector3 m_start;
-    CVector3 m_end;
-    CVector3 m_dir;
-    float m_value30;
-    float m_value34;
-    unsigned char m_flag38;
-    unsigned char m_flag39;
-} __attribute__((aligned(16)));
-
-struct CDBVector {
-    float x, y, z;
-};
-
-inline CVector3::CVector3(const CDBVector& v) {
-    d.v[0] = v.x;
-    d.v[1] = v.y;
-    d.v[2] = v.z;
-}
-
-struct CDBPlane {
-    CDBVector m_normal;
-    float m_d;
-};
-
-class CPlane {
-public:
-    CPlane(const CDBPlane& p) : m_normal(p.m_normal), m_d(p.m_d) {}
-    ~CPlane() {}
-    float Dist(const CVector3& v) const {
-        return m_normal.d.v[0] * v.d.v[0] + m_normal.d.v[1] * v.d.v[1] + m_normal.d.v[2] * v.d.v[2] - m_d;
-    }
-    CVector3 m_normal;
-    float m_d;
-} __attribute__((aligned(16)));
 class CVolSphere;
 class CVolCapsule;
 class CCDBObject;
@@ -102,126 +39,33 @@ class IVolume;
 class CVolFiber;
 
 // Inferred: the contact's colliding object at +40.
-struct SClsnContactView {
-    unsigned char unknown00[40];
-    const IVolume* m_object;
-};
+#include "game/SClsnContact.h"
 
-class CCollision {
-public:
-    void SwapOrder();
 
-    unsigned char unknown00[16];
-    unsigned char m_line : 1;
-    unsigned char unknown10 : 7;
-    unsigned char unknown11[7];
-    SClsnContactView* m_contact;
-};
+#include "game/CCollision.h"
 
-class IVolume {
-public:
-    virtual ~IVolume();
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolBox&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolSphere&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolCapsule&, CCollision&, bool) const;
-    virtual int TestCollision(const CCDBObject&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolFiber&, CCollision&, bool) const;
-    virtual int TestCollision(const CAnimatedVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CWorldVolume&, CCollision&, bool) const;
-    virtual int TestCollision(CVector3, CCollision&, bool) const;
-    virtual int TestCollision(const CLine3&, CCollision&, bool) const;
-    virtual int TestCollision(const CPlane&, CCollision&, bool) const;
-    virtual int TestCollision(const CTriangle&, CCollision&, bool) const;
-};
+
+#include "game/IVolume.h"
+
 
 class CCSGVolume : public IVolume {};
 
-class CVolFiber : public IVolume {
-public:
-    const CLine3& GetLine() const;
-};
+#include "game/CVolFiber.h"
+
 
 extern "C" void MEM_free(void*);
 extern "C" unsigned int OSGetTick();
 
+#include "game/DwiContainers.h"
 namespace dwi {
 // Inferred: the vector over caller storage (inline constructor; the
 // destructor frees the storage only when the vector owns it).
-template <class T>
-class fast_vec {
-public:
-    fast_vec(T* storage, int capacity, int growth = 12)
-        : m_data(storage), m_unknown4(0), m_size(0), m_capacity(capacity), m_owned(false), m_growth(growth) {}
-    void push_back(T);
-    void push(const T& x) { m_data[m_size++] = x; }
-    int size() const { return m_size; }
-    T& back() { return m_data[m_size - 1]; }
-    void pop_back() { m_size--; }
-    ~fast_vec() {
-        if (m_owned && m_data)
-            MEM_free(m_data);
-    }
 
-    T* m_data;
-    int m_unknown4;
-    int m_size;
-    int m_capacity;
-    bool m_owned;
-    int m_growth;
-};
 }
 
-// Inferred: a tri group's mark at +16, negated after each test.
-struct CDBTriGroup {
-    unsigned char unknown00[16];
-    int m_mark;
-};
+#include "game/CDBFile.h"
 
-struct CDBNode {
-    int m_type;
-};
-
-struct CDBBox;
-
-struct CDBLeafNode : CDBNode {
-    unsigned char m_box[60];
-    int m_groupCount;
-    CDBTriGroup* m_groups[1];
-};
-
-struct CDBBranchNode : CDBNode {
-    CDBNode* m_front;
-    CDBNode* m_back;
-    CDBPlane m_plane;
-};
-
-struct SLocalFrame {
-    SLocalFrame() {}
-    ~SLocalFrame() {}
-
-    const CDBBranchNode* m_node;
-    CLine3 m_line;
-};
-
-class CVolBox : public IVolume {
-public:
-    virtual ~CVolBox();
-
-    float m_values[3];
-    CVector3 m_vectors[4];
-};
-
-class CCDBVolBox : public CVolBox {
-public:
-    CCDBVolBox(const CDBBox&);
-    virtual ~CCDBVolBox() {}
-    virtual int TestCollision(const CLine3&, CCollision&, bool) const;
-};
-
-int TestCollisionWithTriGroup(const CDBTriGroup&, const CLine3&, CCollision&, bool);
+struct CDBBranchNode;
 
 // Inferred: the collision data's root branch node at +48.
 struct CDBDataView {
@@ -241,6 +85,34 @@ struct SProfileBin {
     int m_count;
 };
 
+class CPlane {
+public:
+    CPlane(CVector3, float);
+    CPlane(const struct CDBPlane& p);
+    ~CPlane() {}
+    float Dist(const CVector3& v) const {
+        return m_normal.x * v.x + m_normal.y * v.y + m_normal.z * v.z - m_d;
+    }
+    CVector3 m_normal;
+    float m_d;
+} __attribute__((aligned(16)));
+inline CPlane::CPlane(const CDBPlane& p) : m_normal((const float(&)[3])p.m_normal), m_d(p.m_d) {}
+#include "game/CVolBox.h"
+struct CDBBox;
+class CCDBVolBox : public CVolBox {
+public:
+    CCDBVolBox(const CDBBox&);
+    virtual ~CCDBVolBox() {}
+    virtual int TestCollision(const CLine3&, CCollision&, bool) const;
+};
+struct SLocalFrame {
+    SLocalFrame() {}
+    ~SLocalFrame() {}
+
+    const CDBBranchNode* m_node;
+    CLine3 m_line;
+};
+int TestCollisionWithTriGroup(const CDBTriGroup&, const CLine3&, CCollision&, bool);
 extern SProfileBin g_ProfileBins[31];
 
 template <class T>
@@ -264,9 +136,9 @@ public:
     virtual int TestCollision(const CPlane&, CCollision&, bool) const;
     virtual int TestCollision(const CTriangle&, CCollision&, bool) const;
     template <class T>
-    int TestCDBLeafNodeCollision(const CDBLeafNode&, const T&, CCollision&, bool, dwi::fast_vec<CDBTriGroup*>&) const;
-    template <class T>
     int TestCDBBranchNodeCollision(const CDBBranchNode&, const T&, CCollision&, bool, dwi::fast_vec<CDBTriGroup*>&) const;
+    template <class T>
+    int TestCDBLeafNodeCollision(const CDBLeafNode&, const T&, CCollision&, bool, dwi::fast_vec<CDBTriGroup*>&) const;
 
     void GetExtents(CVector3&, CVector3&) const;
 
@@ -275,7 +147,6 @@ public:
     CVector3 m_max;
 };
 
-
 int CCDBObject::TestCollision(const CLine3& other, CCollision& collision, bool flag) const {
     g_ProfileBins[24].m_time -= OSGetTick();
     OSGetTick();
@@ -283,7 +154,7 @@ int CCDBObject::TestCollision(const CLine3& other, CCollision& collision, bool f
     dwi::fast_vec<CDBTriGroup*> groups(storage, 2048);
     int result = TestCDBBranchNodeCollision(*m_data->m_root, other, collision, flag, groups);
     for (CDBTriGroup** group = groups.m_data; group != groups.m_data + groups.m_size; group++)
-        (*group)->m_mark = -(*group)->m_mark;
+        (*group)->m_count = -(*group)->m_count;
     OSGetTick();
     g_ProfileBins[24].m_time += OSGetTick();
     g_ProfileBins[24].m_count++;
@@ -292,10 +163,10 @@ int CCDBObject::TestCollision(const CLine3& other, CCollision& collision, bool f
 
 int CCDBObject::TestCollision(const CVolFiber& other, CCollision& collision, bool flag) const {
     g_ProfileBins[28].m_time -= OSGetTick();
-    collision.m_line = 1;
+    collision.m_scaleTime = 1;
     int result = TestCollision(other.GetLine(), collision, flag);
-    if (result == 2 && collision.m_contact)
-        collision.m_contact->m_object = this;
+    if (result == 2 && collision.m_contacts)
+        collision.m_contacts->m_object = this;
     g_ProfileBins[28].m_time += OSGetTick();
     g_ProfileBins[28].m_count++;
     return result;
@@ -316,9 +187,9 @@ inline int CCDBObject::TestCDBLeafNodeCollision<CLine3>(const CDBLeafNode& leaf,
     if (box.TestCollision(line, collision, false) != 1) {
         for (int i = 0; i < leaf.m_groupCount; i++) {
             CDBTriGroup* group = leaf.m_groups[i];
-            if (group->m_mark > 0) {
-                group->m_mark = -group->m_mark;
-                groups.push(group);
+            if (group->m_count > 0) {
+                group->m_count = -group->m_count;
+                groups.push_back(group);
                 int r = TestCollisionWithTriGroup(*group, line, collision, flag);
                 if (r > result && (result = r) == 3)
                     break;

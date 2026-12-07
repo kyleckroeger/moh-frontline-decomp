@@ -1,3 +1,4 @@
+// mB 2026-12-06: repaired at HEAD (CPlayerObject.h now brings IVolume/DwiContainers): own operator new/IVolume/CVolBox views -> CVolBox.h, trigger view -> BPDRecords MOH_core_Struct (+ MOH_mechanic_Struct health), CQuaternion.h, the unit's landed CreatePlayer: 2 (the cd2 form).
 // best WIP (harvest1, 2026-11-12): 11 real lines (was 33; index said 33), from
 // scratch/loop3/scripting/cd/a1.cpp: x/y/z declared at the top. Left: the placement-new knot (State
 // question 7: CW null-checks placement new; systems5 cd_i6/cd_o4 reach 3/1 only with cast copies or a
@@ -26,42 +27,14 @@
 #include "game/CVector3.h"
 
 
-/* inferred: three floats */
-struct Float3 {
-    float x;
-    float y;
-    float z;
-};
-
 #include "game/CMatrix.h"
-
-
-class CQuaternion {
-public:
-    void GetMatrix(CMatrix&) const;
-
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-struct TriggerCoreView {
-    unsigned char unknown00[16];
-    Float3 position;
-    CQuaternion rotation;
-    unsigned char unknown2c[9];
-    bool created;
-    unsigned char unknown36[18];
-    int objectType;
-    char* scriptName;
-    unsigned char unknown50[32];
-    unsigned char health;
-};
+#include "game/CQuaternion.h"
+#include "game/GamePtr32.h"
+#include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
     unsigned int flags;
-    TriggerCoreView* core;
+    MOH_core_Struct* core;
 };
 
 class BSObject;
@@ -121,29 +94,7 @@ public:
 extern BSUtilObjectInstanceMemoryAllocator g_pObjectAllocators[2];
 extern BSUtilObjectInstanceMemoryAllocator g_pVolumeAllocator;
 
-inline void* operator new(unsigned long, void* p) {
-    return p;
-}
-
-class IVolume {
-public:
-    IVolume() {}
-    virtual ~IVolume();
-};
-
-class CVolBox : public IVolume {
-public:
-    CVolBox() {}
-    virtual ~CVolBox();
-    CVolBox& operator=(const CVolBox&);
-    void SetBasis(CVector3, CVector3, CVector3);
-    void SetWidth(float);
-    void SetHeight(float);
-    void SetDepth(float);
-    void SetCenter(CVector3);
-
-    unsigned char unknown04[76];
-};
+#include "game/CVolBox.h"
 
 #include "game/ISceneNode.h"
 
@@ -295,19 +246,19 @@ BSGO_PlayerView* CreatePlayer(TriggerObject_struct* trigger, int index) {
     int mission;
     BSGO_PlayerView* script;
     CPlayerObject* player;
-    TriggerCoreView* core;
+    MOH_mechanic_Struct* record;
     int stage;
 
-    core = trigger->core;
+    record = (MOH_mechanic_Struct*)trigger->core;
     player = g_pPlayers[index];
 
-    core->created = true;
-    script = (BSGO_PlayerView*)player->m_scriptObject;
+    record->core.state.created = true;
+    script = (BSGO_PlayerView*)(&player->m_scriptObject);
     {
         CMatrix matrix;
 
-        core->rotation.GetMatrix(matrix);
-        matrix.SetPos(CVector3(core->position.x, core->position.y, core->position.z));
+        record->core.rotation.GetMatrix(matrix);
+        matrix.SetPos(CVector3(record->core.position[0], record->core.position[1], record->core.position[2]));
         player->SetTMLocalToWorld(matrix);
     }
     script->owner = player;
@@ -326,27 +277,27 @@ BSGO_PlayerView* CreatePlayer(TriggerObject_struct* trigger, int index) {
         health = (int)g_Shell.GetPlayersFinishedLevelHealth(mission, stage - 1);
         switch (g_Shell.Get_currentDifficulty()) {
         case 1:
-            health = core->health;
+            health = record->health;
             break;
         case 2: {
             float scale = 0.5f;
-            health = (float)health < core->health * scale ? (int)(core->health * scale) : health;
+            health = (float)health < record->health * scale ? (int)(record->health * scale) : health;
             break;
         }
         case 3:
             break;
         default:
             DebugMsg("Unknown difficulty level.  Assuming Level TE\n");
-            health = core->health;
+            health = record->health;
             break;
         }
     } else if (g_bInMultiplayerMode) {
         health = g_Shell.mpHealth[player->m_controller];
     } else {
-        health = core->health;
+        health = record->health;
     }
     script->health = health;
-    CreateBSObject(core->scriptName, &script->object, (BSGO_Basic*)script, trigger, &script->data);
+    CreateBSObject(record->core.scriptName, &script->object, (BSGO_Basic*)script, trigger, &script->data);
     player->SetScript(script->object);
     if (g_bInMultiplayerMode)
         BSObjectTriggerEvent(script->object, 44, 0, 0, true);
@@ -364,16 +315,16 @@ BSGO_Destructable* CreateDestructable(TriggerObject_struct* trigger, int param) 
     int y;
     int x;
 
-    TriggerCoreView* core = c_trigger->core;
+    MOH_core_Struct* core = c_trigger->core;
     BSGO_Destructable* script = new BSGO_Destructable;
     if (g_pBoxList)
         g_pBoxList->m_prev = script;
     script->m_next = g_pBoxList;
     script->m_prev = 0;
     g_pBoxList = script;
-    CStaticObject* object = CStaticObjectFactory::AllocateStaticObject(core->objectType, -1);
+    CStaticObject* object = CStaticObjectFactory::AllocateStaticObject(core->crc, -1);
     CMatrix matrix;
-    CVector3 position(core->position.x, core->position.y, core->position.z);
+    CVector3 position(core->position[0], core->position[1], core->position[2]);
     core->rotation.GetMatrix(matrix);
     matrix.SetPos(position);
     object->SetTMLocalToWorld(matrix);
@@ -404,7 +355,7 @@ BSGO_Destructable* CreateDestructable(TriggerObject_struct* trigger, int param) 
     script->m_value2c = 0;
     script->m_value38 = 0;
     script->m_value34 = 0;
-    script->m_health = core->health;
+    script->m_health = ((MOH_mechanic_Struct*)core)->health;
     if (core->scriptName) {
         CreateBSObject(core->scriptName, &script->m_object, script, c_trigger, &script->m_data);
         object->SetScriptObject(script->m_object);

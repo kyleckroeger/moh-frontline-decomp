@@ -1,8 +1,6 @@
+// mB 2026-12-06: repaired at HEAD (own operator new/IVolume/CVolSphere views -> CVolSphere.h): 30.
 enum EDumpType {};
 
-inline void* operator new(unsigned long, void* place) {
-    return place;
-}
 
 void DebugMsg(const char*, ...);
 
@@ -23,20 +21,7 @@ public:
     float z;
 };
 
-class IVolume {
-public:
-    IVolume() {}
-    virtual ~IVolume();
-};
-
-class CVolSphere : public IVolume {
-public:
-    CVolSphere() {}
-    virtual ~CVolSphere();
-    CVolSphere& operator=(const CVolSphere&);
-    void SetCenter(CVector3);
-    void SetRadius(float);
-};
+#include "game/CVolSphere.h"
 
 #include "game/ISceneNode.h"
 
