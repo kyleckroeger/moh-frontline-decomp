@@ -463,7 +463,9 @@ CPlane gains GetDistance/Dist; own views CAIFilterRealVector3 18 -> 3, CAIFilter
    - animmorph drops the 11-12 Assign helper for `CVector3 left = view;`, with extab labels relabelled under (p).
    (B) is landable on the byte-exact rule. The landing re-runs the rewrite on the then-current tree, redoes the 6
    unit moves and lands at a quiet moment under the lock (about 1-2 h for one agent). Coordinator suggestion: (B).
-   Waiting for the maintainer.
+   RULED 12-07 by the maintainer: (B), as suggested. hC6 lands it (rewrite on the then-current tree, the 3 fixes,
+   the 6 moves); the CVector3-family headers stay frozen for everyone else until hC6's landing. After it: the hA line
+   resumes, and the player.cpp merge (InitMultiplayer) starts.
 
 hB9 done 12-07 (2c2f100c..9bc218d3: CPlayerWeaponObject vtable placed in player_weapon_object_head; CLightVolumeManager
 24 bytes; CSoundTable.h, IStudio.h, CUserMessageTable.h, CMemoryCard.h; CShellMenu.h, 6620 bytes, 52 of 75 views).
@@ -560,6 +562,11 @@ units wait on question 17. Relaunched as hB14 for the non-gated leftovers.
 (bp) Coordinator decision (reversible): hB13's partial (bm) is accepted. Init keeps its in-class body under (bl),
      because staticmesh inlines it. IsUsed is declared-only and defined inline in compartment_shadowbins, the original's
      file for that weak copy. Switching strip_unused on to take a weak duplicate is bookkeeping under (ab).
+
+Run 3 (12-07 morning, maintainer awake, Q17 = (B)): hB14 (non-gated header leftovers), hC6 (lands (B)), mF
+(compartment.cpp whole-file merge), mG (bsbifunc.cpp whole-file merge). mF and mG work in their own worktrees and land
+only after hC6's (B) landing, rebased onto it. When hC6 ends, its slot goes to mH (player.cpp merge); when hB14 ends, its
+slot goes to hA15 (the hA line's question-17-gated units).
 
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
