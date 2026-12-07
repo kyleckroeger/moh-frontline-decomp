@@ -814,6 +814,18 @@ tA5 done 12-07 (53629a23): land.sh stops when src/, config/ or include/ hold oth
      agents work in their worktrees and apply only while holding the lock. No exemption.
 The slot is left free (re-proving changed drafts waits until a row is close to landing).
 
+hA18 done 12-07 (2831370d, 453253ba, b8b7dc2b, 133a6e00, 00188c7a, ccb0bc1d, 969c2367): CPathNode.h, about 14 units moved,
+tables at 53 conflicts. Verified but not landed: player onto CThrownBullet.h (branch hA18-player, 192dff12).
+Coordinator decisions on hA18's questions (reversible):
+(di) The player landing may change tests/test_data_strip.py, as in (ce), but make the test look up CFadeOut's RTTI label
+     instead of hard-coding '@5448'/'@5466', so relabels don't break it again.
+(dj) Invented names `CFontTexture : CTexture` (font_driver) and `CPathNodePosition` (CPathNode.h) are accepted under
+     (aq)/(bd), commented as not attested.
+(dk) bsbifunc_makenoise's casts between CVector3 and CAIFilterRealPosition are accepted under ruling 5 (same layout on
+     both targets; pc-hazards.md row kept).
+hA19 lands only the player move. After that the dedicated header line ends, as agreed with the maintainer; the rest
+waits for file merges (shared-headers.md lists it).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
