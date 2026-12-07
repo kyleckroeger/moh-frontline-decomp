@@ -1986,3 +1986,16 @@ library run-time records; 6 library units, CAnimated.h, anim_callback_weapon). L
   exact), while reserve's sentinel copies an uninitialised temporary (`T()` with a user constructor; without one CW
   copies a zeroed .bss object). One SExtent can't give both in the current forms; the +8 float key is right
   (anim_obj/animplayer's ExtentNodeView writes it).
+- attachobject onto CPlayerObject.h (its CPlayerObject view gone): its placeholder flags are +0x396's m_noExplosionPush
+  (0x02) and m_flag396_01 (0x01), m_position is m_scriptPosition (+0x740). DetachObject keeps the original's
+  register use only through setters, so CPlayerObject.h gets SetNoExplosionPush/SetFlag396_01 (ruling 11, inferred
+  from attachobject; named after the fields since the view's names were placeholders); m_flag396_01 is `bool : 1`
+  (AttachObject stores !hideWeapon). AttachObject(CPlayerObject*) reads the script object through the base
+  (`((ISceneNode*)player)->GetScriptObject()`, decision (n)): the original placed ISceneNode's weak copy, not
+  CPlayerObject's.
+- Parked: bsbifunc_makenoise on CVector3.h (its view's copy constructor loads z, y, x; an explicit ordered copy fixes
+  the out-of-line MakeNoise but the inlined instance in MakeNoise(ISceneNode*, ...) then swaps f1/f2); box_ivolume
+  (CW's inline budget: on CVector3.h TestCollision inlines Cross/Abs and leaves Normalize out of line, the original the
+  other way round); player_vec_sub (its fragment is the one that emits the by-value __as__, which the header's
+  operator= deliberately doesn't); compartment_volbox (weak-copy-only fragment whose callers aren't reconstructed,
+  decision (z5)).

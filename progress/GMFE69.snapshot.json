@@ -523,7 +523,7 @@
     "src/game/animst.cpp": "d236fcf3456a4a2a9d7e6e186925c5a0b17b45dcdd388858db74d1fae6e1fa3e",
     "src/game/animtran_quickscan.cpp": "82f874e28ad3eb7c9f4f5c08ab7d6c197e0abaa85c666ebbbec694b0465fe137",
     "src/game/animwgt.cpp": "bf0b89b51ee5f8d3770ccdc89a2782d7b381124e6099fbc566029cfe710ee213",
-    "src/game/attachobject.cpp": "180a3896595d2f5f08e88deca167863ba2ec20c3c0832f3a9432eefbd4c45ed3",
+    "src/game/attachobject.cpp": "4e221e62d7584d17c87b54872f3df9402e381c817b319a525ee9bc237d28585a",
     "src/game/audioplayer.cpp": "a2e2f459fef6730ca450a002f0477bd921b671f94c1d81818cf1602d21b1d414",
     "src/game/avplayer.cpp": "f6a87e2eda181317ce0f35df24b8a6722ed3988080edf2be0f240a663ab4d6fb",
     "src/game/bigswizzler.cpp": "dc2c49e6154009380c2fe35d15ab352bcb62c1136b88c0647b9cbc9248179e79",
@@ -1318,7 +1318,7 @@
     "include/game/CPTFile.h": "6f8276a556d17a981fddc712b9565dc2165ba55f9340d024351381a9ab2267b5",
     "include/game/CParticleSystem.h": "0185aeb416bafc071b8df844488c77a8781f89f31ac2036310eb6eb3020da5e7",
     "include/game/CPlane.h": "bfa5787eb37ff996e9cf2b9ca6c97606d8adda80311bc863c4f75e3d5de45aa6",
-    "include/game/CPlayerObject.h": "04976ed9b3331d865743abd9dfb8b665aa8f812e584ac9042760fa269b65f64c",
+    "include/game/CPlayerObject.h": "72e136e764463f6500a70d6e51a39c65c087aac983bfd673ee6a904eb7184ca2",
     "include/game/CPlayerWeaponObject.h": "e53834d9004019bf54c167896a08191f8c06e386d68e65fce8ee7711af35bf2c",
     "include/game/CQuaternion.h": "003887b92959984e9ac7cbf60b0f6664b8deccbd80c4dbae2bfc2cf124ec99e2",
     "include/game/CRect.h": "bd79c7f913dd835c13df9ee6e911b38fa548ee4878e1840489a4bdf47c68a64d",
@@ -1788,7 +1788,7 @@
     "config/GMFE69/aramalloc.json": "c126b56b9672d1b194c707e6114512e01109bed9af438c84babc77fd64f52057",
     "config/GMFE69/aramalloc_alloc.json": "ce8fb7bffa9d906bafb1f3f02e8e2c7e03033ed9c353f75ba5af9cb0aad75b42",
     "config/GMFE69/arq.json": "53c9d956d7cd2b69c858816128443494613f46b3ad680d5056ae00227df49900",
-    "config/GMFE69/attachobject.json": "f6f7cb5dbef57328346627240ae22fccfba4c09ea18dd3388eb79e6b97354e14",
+    "config/GMFE69/attachobject.json": "a81ba064e5c9f264cc5f4821bc94323e9f80ae583755d0ed92eb77ce1dc062e6",
     "config/GMFE69/audioplayer.json": "b6e4257cba8554cee346f4ad5d959fc3e42b9db956ce091211d58d446fe021bd",
     "config/GMFE69/avplayer.json": "fa02b7a095317e210a53ba4a56c0ff640f888e2809385e22eddb9c8e2777c050",
     "config/GMFE69/baseline.json": "36a2b85cf4193e53afac79bdd2a8fdbf8dfb1880cae89e119463f2c81461b42f",
@@ -19595,8 +19595,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "e0341c75b03049576c6852370c9396b9a86407cdca929ed7d187b36add343b28",
-      "linked_sha256": "da7fcc1f92d44d920524f419fc0cf169f042d78bd5f4dc7dd87032e8a143346b"
+      "object_sha256": "bebd9ec6512c140212e33347f8c5be91019c0c7c57bffa5b419471c9df56c85b",
+      "linked_sha256": "2550775d98d46723d9f7de84b19f64ff762b49621b8a6e4206eb9b0d9104d121"
     },
     {
       "id": "animated",

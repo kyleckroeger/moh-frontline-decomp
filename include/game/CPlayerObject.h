@@ -161,6 +161,9 @@ public:
     CVector3 ForwardRow() const { return m_tm.front; }
     CVector3 RightRow() const { return m_tm.right; }
     CVector3 PositionRow() const { return m_tm.pos; }
+    // setters inferred from attachobject (DetachObject; its names were placeholders, these follow the fields)
+    void SetNoExplosionPush(bool on) { m_noExplosionPush = on; }
+    void SetFlag396_01(bool on) { m_flag396_01 = on; }
     // name inferred from mainloop_game (InitGameLoop): the controller's viewport for the player, its camera and UI
     void SetViewports(int viewport, int uiPlayer) {
         m_viewport = viewport;
@@ -224,7 +227,7 @@ public:
     unsigned char m_mountingMG : 1;
     unsigned char m_mgHasWeapon : 1;
     unsigned char m_noExplosionPush : 1;
-    unsigned char m_flag396_01 : 1;
+    bool m_flag396_01 : 1;                      // bool: attachobject stores !hideWeapon
     bool m_weaponHidden : 1;                          // +0x397 bool: player_crouch SetHideWeapon stores a bool
     unsigned char m_dead : 1;
     unsigned char m_fallingDamage : 1;

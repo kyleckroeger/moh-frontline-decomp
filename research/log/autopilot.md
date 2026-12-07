@@ -3094,3 +3094,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-06 [port hA8] player_crouch onto CPlayerObject.h; m_weaponHidden bool:1, IsPlayerJumping unsigned char; image identical
 - 2026-12-06 [port hB5] CAnimated.h on AnimRuntime.h; anim_callback_weapon moved; image identical
 - 2026-12-06 [port hA8] camera onto CMatrix.h (copy-constructed local); image identical
+- 2026-12-06 [port hA8] attachobject onto CPlayerObject.h; SetNoExplosionPush/SetFlag396_01 inlines, m_flag396_01 bool:1; image identical

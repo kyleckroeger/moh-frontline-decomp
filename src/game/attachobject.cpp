@@ -158,25 +158,7 @@ public:
     bool m_unknown24b4;
 };
 
-class CPlayerObject : public IMovingSceneNode {
-public:
-    void SetHideWeapon(bool);
-    /* Inferred inline setters (names not original). */
-    void SetFlag02(bool on) { m_flag02 = on; }
-    void SetFlag01(bool on) { m_flag01 = on; }
-
-    unsigned char unknown024[882];
-    bool m_flag80 : 1;
-    bool m_flag40 : 1;
-    bool m_flag20 : 1;
-    bool m_flag10 : 1;
-    bool m_flag08 : 1;
-    bool m_flag04 : 1;
-    bool m_flag02 : 1;
-    bool m_flag01 : 1;
-    unsigned char unknown397[937];
-    CVector3 m_position;
-};
+#include "game/CPlayerObject.h"
 
 #include "game/CScene.h"
 
@@ -205,8 +187,8 @@ inline void CAttachableObject::UpdateAttachedObject(int i) {
             break;
         }
         case 3:
-            if (m_attached[i]->AsPlayerObject()->m_flag01)
-                m_attached[i]->AsPlayerObject()->m_position = tm.GetPos();
+            if (m_attached[i]->AsPlayerObject()->m_flag396_01)
+                m_attached[i]->AsPlayerObject()->m_scriptPosition = tm.GetPos();
             else
                 m_attached[i]->AsPlayerObject()->SetTMLocalToWorld(tm);
             break;
@@ -260,10 +242,10 @@ int CAttachableObject::AttachObject(CPlayerObject* player, int id, bool hideWeap
         }
     }
     m_attached[index] = player;
-    m_attachScriptId[index] = player->GetScriptObject()->id;
+    m_attachScriptId[index] = ((ISceneNode*)player)->GetScriptObject()->id;
     m_attachFlag[index] = 3;
-    player->m_flag02 = 1;
-    player->m_flag01 = !hideWeapon;
+    player->m_noExplosionPush = 1;
+    player->m_flag396_01 = !hideWeapon;
     player->SetHideWeapon(hideWeapon);
     g_scene.ExcludeCollision(*this, *player, -1);
     UpdateAttachedObject(index);
@@ -299,8 +281,8 @@ bool CAttachableObject::DetachObject(ISceneNode* object) {
             if (m_attachFlag[i] == 2) {
                 m_attached[i]->AsAnimObject()->SetAttached(false);
             } else if (m_attachFlag[i] == 3) {
-                m_attached[i]->AsPlayerObject()->SetFlag02(false);
-                m_attached[i]->AsPlayerObject()->SetFlag01(true);
+                m_attached[i]->AsPlayerObject()->SetNoExplosionPush(false);
+                m_attached[i]->AsPlayerObject()->SetFlag396_01(true);
                 m_attached[i]->AsPlayerObject()->SetHideWeapon(false);
             }
             m_attached[i] = 0;
