@@ -174,12 +174,8 @@ public:
     PathNodeView* GetClosestNode(const CAIFilterRealPosition&, bool) const;
 };
 
-class CAIFilterGlobal {
-public:
-    unsigned char unknown00[16];
-    CPathNodeList* m_pathNodes;
-    unsigned char unknown14[4];
-};
+#include "game/CAIFilterGlobal.h"
+
 
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 

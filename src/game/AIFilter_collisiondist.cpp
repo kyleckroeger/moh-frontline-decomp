@@ -219,11 +219,8 @@ struct BSObject {
 #include "game/CAIFilterObject.h"
 
 
-class CAIFilterGlobal {
-public:
-    static float GetCollisionDistLineToEnvironment(const CAIFilterRealPosition&, const CAIFilterRealPosition&,
-                                                   CAIFilterObject*, float);
-};
+#include "game/CAIFilterGlobal.h"
+
 
 float CAIFilterGlobal::GetCollisionDistLineToEnvironment(const CAIFilterRealPosition& start,
                                                          const CAIFilterRealPosition& end, CAIFilterObject* filter,

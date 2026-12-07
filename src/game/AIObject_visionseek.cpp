@@ -67,9 +67,6 @@ class CMatrix;
 class BSGO_Basic;
 struct _ProximityData;
 
-enum COVERPOINT_TYPE {};
-enum ECoverPointSelectionType {};
-enum COVERPOINT_WALK_MODE {};
 #include "game/CAIFilterObject.h"
 enum EMovePointType {};
 enum aistatus_var {};
@@ -92,26 +89,8 @@ struct aistatus_match {
 
 
 
-class CAIFilterGlobal {
-public:
-    static bool CheckVisionLineToEnvironment(const CAIFilterRealPosition&, const CAIFilterRealPosition&,
-                                             CAIFilterObject*);
-    static bool CheckCollisionLineToEnvironment(const CAIFilterRealPosition&, const CAIFilterRealPosition&,
-                                                CAIFilterObject*);
-    class CCoverPoint* GetCoverPointByIndex(int) const;
-    class CCoverPoint* ChooseCoverPointByType(const _PropBSPLeaf*, const CAIFilterRealPosition&,
-                                        const CAIFilterRealPosition*, ECoverPointSelectionType, float, float,
-                                        CAIObject*) const;
-    class CCoverPoint* GetClosestUsableCoverPoint(const _PropBSPLeaf*, const CAIFilterRealPosition&,
-                                            const CAIFilterRealPosition*, COVERPOINT_WALK_MODE*, COVERPOINT_TYPE*,
-                                            CAIFilterRealPosition*, float, CAIObject*) const;
-    class CPathNode* GetAStarPathNodeByIndex(int) const;
-    class CPathNode* GetClosestAStarPathNode(const CAIFilterRealPosition&, const CAIFilterRealVector3&) const;
+#include "game/CAIFilterGlobal.h"
 
-    unsigned char unknown00[4];
-    float m_time;
-    unsigned char unknown08[16];
-};
 
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 extern CAIObject* g_paioAIObjectListStart; // file-local in the original

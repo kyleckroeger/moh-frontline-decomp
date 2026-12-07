@@ -33,11 +33,8 @@ class CAIFilterObject;
 
 #include "game/CAIFilterRealVector3.h"
 
-class CAIFilterGlobal {
-public:
-    static bool CheckCollisionLineToEnvironment(const CAIFilterRealPosition&, const CAIFilterRealPosition&,
-                                                CAIFilterObject*);
-};
+#include "game/CAIFilterGlobal.h"
+
 
 /* inferred: a path node (24 bytes) */
 class CPathNode {

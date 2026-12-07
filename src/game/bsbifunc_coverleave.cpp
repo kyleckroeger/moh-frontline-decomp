@@ -27,14 +27,12 @@ struct CAIDoodad;
 
 
 
-enum COVERPOINT_TYPE {};
+#include "game/CAIFilterGlobal.h"
 
 class CCoverPoint {
 public:
     void FlagAsUnoccupied(COVERPOINT_TYPE);
 };
-
-enum ECoverPointSelectionType {};
 
 class CAIObject {
 public:
@@ -58,15 +56,6 @@ public:
 
 #include "game/CAIDoodad.h"
 
-
-class CAIFilterGlobal {
-public:
-    int GetCoverPointIndex(CCoverPoint*) const;
-
-    unsigned char unknown00[24];
-};
-
-extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
 #include "game/BIFFile.h"
 

@@ -20,10 +20,8 @@ struct aistatus_match;
 #include "game/CAIFilterRealPosition.h"
 #include "game/CAIFilterRealVector3.h"
 
-class CAIFilterGlobal {
-public:
-    static bool CheckVisionLineToEnvironment(const CAIFilterRealPosition&, const CAIFilterRealPosition&, CAIFilterObject*);
-};
+#include "game/CAIFilterGlobal.h"
+
 
 extern "C" int printf(const char*, ...);
 

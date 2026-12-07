@@ -57,10 +57,8 @@ public:
 #include "game/CAIFilterObject.h"
 
 
-class CAIFilterGlobal {
-public:
-    static float GetCollisionDistLineToEnvironment(const CAIFilterRealPosition&, const CAIFilterRealPosition&, CAIFilterObject*, float);
-};
+#include "game/CAIFilterGlobal.h"
+
 
 /* Only the members used here are part of this view. */
 class CAIObject {

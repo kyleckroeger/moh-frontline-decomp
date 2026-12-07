@@ -218,11 +218,8 @@ public:
 };
 extern Pause g_Pause;
 
-class CAIFilterGlobal {
-public:
-    unsigned char unknown00[20];
-    int m_largestObjectSize;
-};
+#include "game/CAIFilterGlobal.h"
+
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
 class CStaticObjectFactory {

@@ -174,16 +174,8 @@ public:
     static void Create(void*);
 };
 
-class CAIFilterGlobal {
-public:
-    void CreateSplinePathManager(void*, BPDPolyPath*, int);
-    void ResetSplinePathManager(void*, BPDPolyPath*, int);
-    void CreateAStarPathNodeList(void*, BPDPathFindingNode*, int);
+#include "game/CAIFilterGlobal.h"
 
-private:
-    // Only the size (24 bytes, from the g_aigAIFilterGlobalObject symbol) is established.
-    unsigned char unknown00[24];
-};
 
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 

@@ -196,14 +196,8 @@ public:
     CAISplinePath* m_paths;
 };
 
-class CAIFilterGlobal {
-public:
-    unsigned char unknown00[12];
-    CAISplinePathManager* m_splinePaths;
-    unsigned char unknown10[8];
-};
+#include "game/CAIFilterGlobal.h"
 
-extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
 void BIFunc_FireProjectileAtPath(int** stack, void* object) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
@@ -243,7 +237,7 @@ void BIFunc_FireProjectileAtPath(int** stack, void* object) {
     } else if (from && from->trigger && from->trigger->core) {
         start = CVector3(from->trigger->core->position);
     }
-    CAISplinePath* path = g_aigAIFilterGlobalObject.m_splinePaths->GetPath(pathId);
+    CAISplinePath* path = g_aigAIFilterGlobalObject.m_splines->GetPath(pathId);
     CVector3 end;
     path->GetPoint(position, end);
     end -= start;

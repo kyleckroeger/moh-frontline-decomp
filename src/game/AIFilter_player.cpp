@@ -152,12 +152,8 @@ struct AIVisionView {
 struct BSObject;
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
-class CAIFilterGlobal {
-public:
-    unsigned char unknown00[4];
-    float m_time;
-    unsigned char unknown08[16];
-};
+#include "game/CAIFilterGlobal.h"
+
 
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 

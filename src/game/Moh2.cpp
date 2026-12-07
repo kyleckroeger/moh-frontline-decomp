@@ -484,12 +484,8 @@ void TLT_UnLoadShellBriefingLogBigFile();
 int MohDVDErrorTask(int, int);
 void Gameloop_Init(void (*)(CSprite*, CSprite*, float), CSprite*, CSprite*);
 
-class CAIFilterGlobal {
-public:
-    unsigned char unknown00[64];
-    void UpdateFromGlobals(float);
-    void UpdateToGlobals();
-};
+#include "game/CAIFilterGlobal.h"
+
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 class CDrawContext {
 public:

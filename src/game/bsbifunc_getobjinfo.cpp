@@ -79,10 +79,8 @@ public:
 #include "game/CAIFilterObject.h"
 
 
-class CAIFilterGlobal {
-public:
-    static bool CheckVisionLineToEnvironment(const CAIFilterRealPosition&, const CAIFilterRealPosition&, CAIFilterObject*);
-};
+#include "game/CAIFilterGlobal.h"
+
 
 extern CScene g_scene;
 extern BSObjectView* g_pBSObject;

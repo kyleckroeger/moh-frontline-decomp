@@ -21,12 +21,8 @@
 class BSObject;
 class CAISplinePath;
 
-class CAIFilterGlobal {
-public:
-    CAISplinePath* GetSplinePath(unsigned long, bool) const;
+#include "game/CAIFilterGlobal.h"
 
-    unsigned char unknown00[16];
-};
 
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 // The bool reaches GetSplinePath through a reference, so it is re-masked

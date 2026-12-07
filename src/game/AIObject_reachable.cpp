@@ -31,11 +31,8 @@ public:
 
 class CAIFilterObject;
 
-class CAIFilterGlobal {
-public:
-    static bool CheckCollisionLineToEnvironment(const CAIFilterRealPosition&, const CAIFilterRealPosition&,
-                                                CAIFilterObject*);
-};
+#include "game/CAIFilterGlobal.h"
+
 
 class CAIObject {
 public:

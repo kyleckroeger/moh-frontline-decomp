@@ -2988,3 +2988,15 @@ scratch/port1/hC4/unionB.patch.
   CShellMenu.h, their CPlayerObject side untouched (@N relabelled in beginupdate/begincrouch, (p)). header_change: 71
   CShellMenu.h users unchanged. CShellMenu own views left: none in src/game (the 75 views, the 9 g_Shell views under
   other names and ShellMenu_pass/_gallerymovie's method-only views are on the header); drafts keep theirs.
+
+### CAIFilterGlobal.h (hB10, 2026-12-07)
+New include/game/CAIFilterGlobal.h (24 bytes, the g_aigAIFilterGlobalObject symbol): every member function from the
+mangled names; m_frame, m_time, m_splines (CAISplinePathManager*), m_pathNodes (CPathNodeList*), m_largestObjectSize
+(+0x14: mainloop_game passes it to SetLargestObjectSize; AIFilter's static initialiser stores 0x44b0, 0x44d0, 0x4ca0
+into it, kept as the header's inline constructor, ruling 11). The cover-point enums and DWI_OBJECT_CRC_ENUM are
+declared behind guards (try_header.py PROVIDES/OFFSET_NAMES entries added). All 38 own views moved (34 by
+try_header/move_header; 4 by hand): AIFilter_astar (its SplinePathManagerView/SplinePathEntryView are views of
+CAISplinePathManager/CAISplinePath with the same inline lookup bsbifunc_mpprompt has; GetSplinePath returns
+CAISplinePath*), bsbifunc_coverleave (the header's enums replace its own), bsbifunc_mpprompt (m_splinePaths ->
+m_splines), bsbifunc_death (its CAIFilterGlobal inline FindSplinePath is the manager's GetPath, as in mpprompt).
+CAISplinePathManager/CAISplinePath/CPathNodeList/CCoverPoint keep per-unit views (no headers yet).

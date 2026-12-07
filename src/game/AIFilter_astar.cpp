@@ -51,23 +51,26 @@ public:
     static void ResetGlobalList();
 };
 
-struct SplinePathEntryView {
+// Views of the spline path manager and its paths (no headers yet; bsbifunc_mpprompt has the same lookup inline).
+class CAISplinePath {
+public:
     unsigned char unknown00[8];
-    unsigned long id;
+    unsigned long m_id;
 };
 
-struct SplinePathManagerView {
-    SplinePathEntryView* Find(unsigned long id) {
+class CAISplinePathManager {
+public:
+    CAISplinePath* GetPath(unsigned long id) {
         unsigned long i;
-        for (i = 0; i < count; i++) {
-            if (id == paths[i].id)
+        for (i = 0; i < m_count; i++) {
+            if (id == m_paths[i].m_id)
                 break;
         }
-        return &paths[i];
+        return &m_paths[i];
     }
 
-    unsigned long count;
-    SplinePathEntryView* paths;
+    unsigned long m_count;
+    CAISplinePath* m_paths;
 };
 
 struct RecentSoundsView {
@@ -89,8 +92,7 @@ struct TriggerObject_struct {
 extern unsigned int g_pNumTriggers;
 extern TriggerObject_struct g_pTriggerObjects[2000];
 
-enum COVERPOINT_WALK_MODE {};
-enum COVERPOINT_TYPE {};
+#include "game/CAIFilterGlobal.h"
 
 class CAIFilterRealPositionView {
 public:
@@ -113,27 +115,6 @@ public:
 struct AIObjectView {
     unsigned char unknown00[20];
     unsigned char team;
-};
-
-class CAIFilterGlobal {
-public:
-    CCoverPoint* GetClosestUsableCoverPoint(const _PropBSPLeaf*, const CAIFilterRealPosition&,
-                                            const CAIFilterRealPosition*, COVERPOINT_WALK_MODE*, COVERPOINT_TYPE*,
-                                            CAIFilterRealPosition*, float, CAIObject*) const;
-    int GetCoverPointIndex(CCoverPoint*) const;
-    CCoverPoint* GetCoverPointByIndex(int) const;
-    void InvalidateCoverPointByID(int);
-    void DisableCollidingAStarPathNodes(const IVolume*);
-    void EnableAllAStarPathNodes();
-    CPathNode* GetClosestAStarPathNode(const CAIFilterRealPosition&, const CAIFilterRealVector3&) const;
-    CPathNode* GetAStarPathNodeByIndex(int) const;
-    void CreateAStarPathNodeList(void*, BPDPathFindingNode*, int);
-    SplinePathEntryView* GetSplinePath(unsigned long, bool) const;
-    void ResetSplinePathManager(void*, BPDPolyPath*, int);
-
-    unsigned char unknown00[12];
-    SplinePathManagerView* m_splines;
-    CPathNodeList* m_pathNodes;
 };
 
 // Inferred inline: the next cover-point waypoint (type 5, CRC 0x9101c906)
@@ -264,10 +245,10 @@ void CAIFilterGlobal::CreateAStarPathNodeList(void* memory, BPDPathFindingNode* 
         m_pathNodes = new CPathNodeList(memory, nodes, count);
 }
 
-SplinePathEntryView* CAIFilterGlobal::GetSplinePath(unsigned long id, bool alternate) const {
+CAISplinePath* CAIFilterGlobal::GetSplinePath(unsigned long id, bool alternate) const {
     if (alternate)
         id += 0x1000000;
-    return m_splines->Find(id);
+    return m_splines->GetPath(id);
 }
 
 void CAIFilterGlobal::ResetSplinePathManager(void*, BPDPolyPath*, int) {

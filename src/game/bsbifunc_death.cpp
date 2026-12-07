@@ -61,29 +61,23 @@ public:
     unsigned int m_id;
 };
 
-struct SplinePathListView {
-    unsigned int count;
-    CAISplinePath* paths;
-};
-
-class CAIFilterGlobal {
+// A view of the spline path manager (no header yet); the lookup is inline, as in bsbifunc_mpprompt.
+class CAISplinePathManager {
 public:
-    CAISplinePath* FindSplinePath(int id) {
-        SplinePathListView* list = m_splinePaths;
+    CAISplinePath* GetPath(int id) {
         unsigned int i;
-        for (i = 0; i < list->count; i++) {
-            if (id == list->paths[i].m_id)
+        for (i = 0; i < m_count; i++) {
+            if (id == m_paths[i].m_id)
                 break;
         }
-        return &list->paths[i];
+        return &m_paths[i];
     }
 
-    unsigned char unknown00[12];
-    SplinePathListView* m_splinePaths;
-    unsigned char unknown10[8];
+    unsigned int m_count;
+    CAISplinePath* m_paths;
 };
 
-extern CAIFilterGlobal g_aigAIFilterGlobalObject;
+#include "game/CAIFilterGlobal.h"
 
 #include "game/CScene.h"
 
@@ -174,11 +168,11 @@ void BIFunc_PlayerStartPath(int** stack, void*) {
     CAISplinePath* firstPath;
     CAISplinePath* secondPath;
     if (first)
-        firstPath = g_aigAIFilterGlobalObject.FindSplinePath(first);
+        firstPath = g_aigAIFilterGlobalObject.m_splines->GetPath(first);
     else
         firstPath = 0;
     if (second)
-        secondPath = g_aigAIFilterGlobalObject.FindSplinePath(second);
+        secondPath = g_aigAIFilterGlobalObject.m_splines->GetPath(second);
     else
         secondPath = 0;
     g_scene.GetPlayer(0)->MoveOnPath(firstPath, secondPath, speed);

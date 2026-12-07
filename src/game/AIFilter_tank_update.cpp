@@ -155,12 +155,8 @@ public:
     aifilter_target_mode m_targetMode;
 };
 
-class CAIFilterGlobal {
-public:
-    unsigned char unknown00[4];
-    float m_time;
-    unsigned char unknown08[16];
-};
+#include "game/CAIFilterGlobal.h"
+
 
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 

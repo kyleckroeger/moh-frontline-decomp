@@ -27,13 +27,8 @@ struct CAIDoodad;
 
 class CCoverPoint;
 
-class CAIFilterGlobal {
-public:
-    CCoverPoint* GetCoverPointByIndex(int) const;
-    void InvalidateCoverPointByID(int);
+#include "game/CAIFilterGlobal.h"
 
-    unsigned char unknown00[24];
-};
 
 class BSObject;
 
@@ -44,7 +39,6 @@ bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 #include "game/CAIFilterRealVector3.h"
 
-enum COVERPOINT_TYPE {};
 
 class CCoverPoint {
 public:

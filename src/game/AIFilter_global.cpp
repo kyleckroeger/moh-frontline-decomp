@@ -56,21 +56,8 @@ struct NoiseInfo {
 
 #include "game/DwiContainers.h"
 
-class CAIFilterGlobal {
-public:
-    void CreateSplinePathManager(void*, BPDPolyPath*, int);
-    static void PropagateSoundToAllObjects(const CAIFilterSoundInfo&);
-    void UpdateToGlobals();
-    void UpdateFromGlobals(float);
-    ~CAIFilterGlobal();
+#include "game/CAIFilterGlobal.h"
 
-    static float s_rNextSoundPropagateTime;
-
-    int m_frame;
-    float m_time;
-    unsigned char unknown08[4];
-    CAISplinePathManager* m_splines;
-};
 
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 

@@ -144,13 +144,8 @@ public:
 
 #include "game/CWeaponFactory.h"
 
-class CAIFilterGlobal {
-public:
-    void EnableAllAStarPathNodes();
-    void DisableCollidingAStarPathNodes(const IVolume*);
+#include "game/CAIFilterGlobal.h"
 
-    unsigned char unknown00[24];
-};
 
 class IVolume {
 public:

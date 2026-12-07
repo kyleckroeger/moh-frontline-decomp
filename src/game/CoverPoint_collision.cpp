@@ -37,13 +37,10 @@ struct CoverPointObjectView {
 
 class CAIFilterObject;
 
-class CAIFilterGlobal {
-public:
-    static bool CheckCollisionLineToEnvironment(const CAIFilterRealPosition&, const CAIFilterRealPosition&, CAIFilterObject*);
-};
+#include "game/CAIFilterGlobal.h"
 
 
-enum COVERPOINT_TYPE {};
+
 
 inline void ChangeEndian(int& value) {
 #ifndef GAME_LITTLE_ENDIAN

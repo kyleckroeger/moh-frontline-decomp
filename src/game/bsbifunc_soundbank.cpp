@@ -38,7 +38,6 @@ class CSoldierObject;
 
 class CAIFilterRealPosition;
 struct _PropBSPLeaf;
-enum DWI_OBJECT_CRC_ENUM {};
 
 struct _ProximityData {
     unsigned char unknown00[12];
@@ -67,12 +66,8 @@ public:
     int GetAvailablePeekPosition() const;
 };
 
-class CAIFilterGlobal {
-public:
-    CCoverPoint* GetClosestWaypointByType(const _PropBSPLeaf*, const CAIFilterRealPosition&, DWI_OBJECT_CRC_ENUM, bool, float) const;
+#include "game/CAIFilterGlobal.h"
 
-    unsigned char unknown00[24];
-};
 
 extern BSObjectView* g_pBSObject;
 extern TriggerObject_struct g_pTriggerObjects[2000];

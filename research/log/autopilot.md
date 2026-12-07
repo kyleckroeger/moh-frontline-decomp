@@ -3182,3 +3182,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hA13] BSGO_Destructable.h/BSGO_Soldier.h/BSGO_Tank.h with objcreate, objcreate_destroy/_collvol/_german/_thrown/_swap; bsbifunc_getobjinfo onto ISceneNode.h/CPlayerObject.h/CScene.h; scene SetWorld upcasts
 2026-12-07 [port hB10] MPPlayerData advanced settings named; player_draw, player_beginupdate, player_begincrouch, ShellMenu_pass, ShellMenu_gallerymovie onto CShellMenu.h (CShellMenu own views 0)
 2026-12-07 [port hA13] tidy: 91 unused forward declarations (80 units); AIFilter_queries onto CAIFilterObject.h
+2026-12-07 [port hB10] CAIFilterGlobal.h (new): 38 units onto it (own views 38 -> 0)

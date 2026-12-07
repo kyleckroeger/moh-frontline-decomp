@@ -217,13 +217,8 @@ struct BSObject {
 #include "game/CAIFilterObject.h"
 
 
-class CAIFilterGlobal {
-public:
-    static bool CheckCollisionLineToEnvironment(const CAIFilterRealPosition&, const CAIFilterRealPosition&,
-                                                CAIFilterObject*);
-    static bool CheckVisionLineToEnvironment(const CAIFilterRealPosition&, const CAIFilterRealPosition&,
-                                             CAIFilterObject*);
-};
+#include "game/CAIFilterGlobal.h"
+
 
 bool CAIFilterGlobal::CheckCollisionLineToEnvironment(const CAIFilterRealPosition& start,
                                                       const CAIFilterRealPosition& end, CAIFilterObject* filter) {

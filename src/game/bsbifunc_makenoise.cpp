@@ -164,10 +164,8 @@ struct CAIFilterSoundInfo {
     int m_value;
 };
 
-class CAIFilterGlobal {
-public:
-    static void PropagateSoundToAllObjects(const CAIFilterSoundInfo&);
-};
+#include "game/CAIFilterGlobal.h"
+
 
 void MakeNoise(void* source, CAIFilterObject* filter, const CVector3& position, int type, float loudness, bool flag,
                int value) {

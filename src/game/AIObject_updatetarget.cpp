@@ -179,14 +179,8 @@ struct CAIFilterTrackView {
 
 class CAIFilterObject;
 
-class CAIFilterGlobal {
-public:
-    static float GetCollisionDistLineToEnvironment(const CAIFilterRealPosition&, const CAIFilterRealPosition&, CAIFilterObject*, float);
+#include "game/CAIFilterGlobal.h"
 
-    unsigned char unknown00[4];
-    float m_time;
-    unsigned char unknown08[16];
-};
 
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 

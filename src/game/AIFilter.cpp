@@ -39,26 +39,8 @@ template <class T> __declspec(weak) fast_vec<T>::~fast_vec() {
 }
 }
 
-class CAIFilterGlobal {
-public:
-    CAIFilterGlobal() {
-        m_flags = 0x44b0;
-        m_flags = 0x44d0;
-        m_unknown00 = 0;
-        m_time = 0.0f;
-        m_splines = 0;
-        m_pathNodes = 0;
-        m_flags = 0x4ca0;
-    }
-    ~CAIFilterGlobal();
+#include "game/CAIFilterGlobal.h"
 
-    int m_unknown00;
-    float m_time;
-    unsigned char unknown08[4];
-    void* m_splines;
-    void* m_pathNodes;
-    int m_flags;
-};
 
 CAIFilterGlobal g_aigAIFilterGlobalObject;
 static NoiseInfo recent_sounds_mem[16];

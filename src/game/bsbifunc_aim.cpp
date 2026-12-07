@@ -28,12 +28,8 @@ struct CAIDoodad;
 class CAIFilterObject;
 class CAISplinePath;
 
-class CAIFilterGlobal {
-public:
-    CAISplinePath* GetSplinePath(unsigned long, bool) const;
+#include "game/CAIFilterGlobal.h"
 
-    unsigned char unknown00[24];
-};
 
 union BSValueView {
     int i;

@@ -76,6 +76,7 @@ PROVIDES = {
     "CScreen": {"types": ["CColor", "CRect", "GXRenderModeObj", "_GXRenderModeObj", "CScreenFieldMode",
                           "CVector3Base", "CVector3XYZW", "CVector3Data", "CVector3Pair"],
                 "enums": ["EScreenWidth", "EFrameFormat", "EDepthFormat"]},
+    "CAIFilterGlobal": {"enums": ["COVERPOINT_WALK_MODE", "COVERPOINT_TYPE", "ECoverPointSelectionType", "DWI_OBJECT_CRC_ENUM"]},
 }
 
 
@@ -310,6 +311,7 @@ OFFSET_NAMES = {
                 0x80: "m_worldToCamera", 0xc0: "m_projection", 0x100: "m_worldToScreen",
                 0x140: "m_perspective", 0x141: "m_flag141", 0x142: "m_projectionValid",
                 0x143: "m_flag143", 0x150: "m_planes", 0x290: "m_script", 0x294: "data294"},
+    "CAIFilterGlobal": {0x0: "m_frame", 0x4: "m_time", 0xc: "m_splines", 0x10: "m_pathNodes", 0x14: "m_largestObjectSize"},
 }
 
 
