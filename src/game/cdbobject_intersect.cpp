@@ -60,13 +60,8 @@ struct CDBBox;
 
 /* CCDBVolBox declares an override defined elsewhere first so its table is not
    emitted here. */
-class CCDBVolBox : public CVolBox {
-public:
-    virtual int TestCollision(const CTriangle&, CCollision&, bool) const;
-    CCDBVolBox(const CDBBox&);
-    virtual ~CCDBVolBox() {}
-    virtual int TestCollision(const CVolSphere&, CCollision&, bool) const;
-};
+#include "game/CCDBVolBox.h"
+
 #include "game/CVolSphere.h"
 
 #include "game/CVolCapsule.h"

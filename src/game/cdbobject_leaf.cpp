@@ -95,18 +95,8 @@ extern "C" void MEM_free(void*);
 
 struct CDBBox;
 
-class CCDBVolBox : public CVolBox {
-public:
-    virtual int TestCollision(const CTriangle&, CCollision&, bool) const;
-    CCDBVolBox(const CDBBox&);
-    virtual ~CCDBVolBox() {}
-    virtual int TestCollision(const CVolBox& other, CCollision& collision, bool flag) const {
-        return CVolBox::TestCollision(other, collision, flag);
-    }
-    virtual int TestCollision(const CVolSphere&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolCapsule&, CCollision&, bool) const;
-    virtual int TestCollision(const CAnimatedVolume&, CCollision&, bool) const;
-};
+#include "game/CCDBVolBox.h"
+
 class CVolSphere : public IVolume {
 public:
     CVolSphere(const CVector3& center, float radius) : m_radius(radius), m_center(center) {}

@@ -16,9 +16,9 @@
 // weak in the original), so this unit compiles with RTTI on and owns
 // cdbgeom.cpp's CCDBVolBox virtual table and RTTI records (the start of the
 // file's .data), without merging its neighbours (a stepping stone, accepted
-// 2026-11-13: docs/Remaining.md). The view declares the sphere test first and
-// the inline overrides out of line, which keeps the slots (all are overrides). The vector view (x, y, z over two
-// doubles), the plane view and the result codes are inferred; fabs is the
+// 2026-11-13: docs/Remaining.md). game/CCDBVolBox.h declares the sphere test first
+// (the key function); its in-class destructor and CVolBox test are weak duplicates
+// of cdbgeom's copies. The result codes are inferred; fabs is the
 // inline double function of the MSL math header. Constants are the file's
 // .sdata2 pool entries.
 #include <math.h>
@@ -60,62 +60,22 @@ class CAnimatedVolume;
 #include "game/CVolCapsule.h"
 
 
-class CVolBox : public IVolume {
-public:
-    virtual ~CVolBox();
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolBox&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolSphere&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolCapsule&, CCollision&, bool) const;
-    virtual int TestCollision(const CCDBObject&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolFiber&, CCollision&, bool) const;
-    virtual int TestCollision(const CAnimatedVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CWorldVolume&, CCollision&, bool) const;
-    virtual int TestCollision(CVector3, CCollision&, bool) const;
-    virtual int TestCollision(const CLine3&, CCollision&, bool) const;
-    virtual int TestCollision(const CPlane&, CCollision&, bool) const;
-    virtual int TestCollision(const CTriangle&, CCollision&, bool) const;
-    virtual bool TestVisibility(CDrawContext&) const;
-    virtual void GetExtents(CVector3&, CVector3&) const;
-    virtual int TestCollision(const CCSGVolume&, CCollision&, bool) const;
-};
+#include "game/CVolBox.h"
 
 extern const float CONTACT_EPSILON;
 
-class CCDBVolBox : public CVolBox {
-public:
-    virtual int TestCollision(const CVolSphere&, CCollision&, bool) const;
-    virtual ~CCDBVolBox();
-    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolBox&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolCapsule&, CCollision&, bool) const;
-    virtual int TestCollision(const CCDBObject&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolFiber&, CCollision&, bool) const;
-    virtual int TestCollision(const CAnimatedVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CWorldVolume&, CCollision&, bool) const;
-    virtual int TestCollision(CVector3, CCollision&, bool) const;
-    virtual int TestCollision(const CLine3&, CCollision&, bool) const;
-    virtual int TestCollision(const CPlane&, CCollision&, bool) const;
-    virtual int TestCollision(const CTriangle&, CCollision&, bool) const;
-    virtual int TestCollision(const CCSGVolume&, CCollision&, bool) const;
-
-    float m_half[3];
-    CVector3 m_axes[3];
-    CVector3 m_center;
-};
+#include "game/CCDBVolBox.h"
 
 class CAnimatedVolume : public CVolSphere {
 public:
 };
 
 int CCDBVolBox::TestCollision(const CPlane& plane, CCollision&, bool) const {
-    CVector3 proj(m_axes[0].Dot(plane.m_normal), m_axes[1].Dot(plane.m_normal), m_axes[2].Dot(plane.m_normal));
+    CVector3 proj(m_basisX.Dot(plane.m_normal), m_basisY.Dot(plane.m_normal), m_basisZ.Dot(plane.m_normal));
     float width = (float)fabs(proj.d.v[0]);
     float depth = (float)fabs(proj.d.v[1]);
     float height = (float)fabs(proj.d.v[2]);
-    float separation = plane.GetDistance(m_center) - (width * m_half[0] + depth * m_half[1] + height * m_half[2]);
+    float separation = plane.GetDistance(m_center) - (width * m_halfWidth + depth * m_halfDepth + height * m_halfHeight);
     if (separation > CONTACT_EPSILON)
         return 1;
     if (separation < -CONTACT_EPSILON)
@@ -141,23 +101,23 @@ int CCDBVolBox::TestCollision(const CVolSphere& sphere, CCollision&, bool) const
     diff.d.v[0] = center.d.v[0] - m_center.d.v[0];
     diff.d.v[1] = center.d.v[1] - m_center.d.v[1];
     diff.d.v[2] = center.d.v[2] - m_center.d.v[2];
-    CVector3 local(m_axes[0].Dot(diff), m_axes[1].Dot(diff), m_axes[2].Dot(diff));
+    CVector3 local(m_basisX.Dot(diff), m_basisY.Dot(diff), m_basisZ.Dot(diff));
     float a0 = (float)fabs(local.d.v[0]);
     float a1 = (float)fabs(local.d.v[1]);
     float a2 = (float)fabs(local.d.v[2]);
     float distSq;
     float separation;
     distSq = 0.0f;
-    if (a0 > m_half[0]) {
-        float d = a0 - m_half[0];
+    if (a0 > m_halfWidth) {
+        float d = a0 - m_halfWidth;
         distSq += d * d;
     }
-    if (a1 > m_half[1]) {
-        float d = a1 - m_half[1];
+    if (a1 > m_halfDepth) {
+        float d = a1 - m_halfDepth;
         distSq += d * d;
     }
-    if (a2 > m_half[2]) {
-        float d = a2 - m_half[2];
+    if (a2 > m_halfHeight) {
+        float d = a2 - m_halfHeight;
         distSq += d * d;
     }
     separation = sqrtf(distSq) - sphere.GetRadius();

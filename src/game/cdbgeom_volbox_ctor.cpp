@@ -34,11 +34,8 @@ struct CDBBox {
 
 #include "game/CVolBox.h"
 
-class CCDBVolBox : public CVolBox {
-public:
-    virtual ~CCDBVolBox();
-    CCDBVolBox(const CDBBox&);
-};
+#include "game/CCDBVolBox.h"
+
 
 CCDBVolBox::CCDBVolBox(const CDBBox& box) {
     CVector3 right(box.basis[0]);

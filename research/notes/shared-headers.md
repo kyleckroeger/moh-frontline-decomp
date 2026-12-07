@@ -3925,3 +3925,20 @@ bsbifunc_aim/_movewalk (CAIFilterObject members), AnimObjFactory (CAnimMorph Set
   its own CLine3 view: it places the weak ~CLine3, whose in-class body the header keeps ((bl)).
 - capsule_create, fiber onto CLine3.h: the header's ~CLine3 is a weak duplicate of debug_picker's copy ((ab)); fiber
   also onto CVector3.h and CMatrix.h (relabelled, (p)); fiber's CPlane move changes its sections (kept).
+
+### CCDBVolBox.h; six cdbgeom/cdbobject units onto it (hA15, 2026-12-07)
+New include/game/CCDBVolBox.h (cdbgeom.cpp's box volume built from a CDBBox; derives from CVolBox, no data of its own).
+Its table __vt__10CCDBVolBox (0x80183978) lies in cdbgeom_volbox's .data, so TestCollision(const CVolSphere&) (defined
+there) is declared first as the key function (decision (x)); the other overrides follow the table's slot order. The
+original's weak copies (destructor; TestCollision for IVolume, CVolBox, CCDBObject, CVector3, CWorldVolume) are all
+cdbgeom's: the destructor and TestCollision(const CVolBox&) keep in-class bodies because includers inline them
+(cdbobject_leaf calls CVolBox::TestCollision directly), the other four are declared only ((y), (bl)).
+- cdbgeom_fiber, cdbobject_intersect, cdbgeom_volbox_ctor, cdbobject_leaf: views replaced (the last two relabelled, (p)).
+- cdbgeom_volbox: also onto CVolBox.h (m_half[i]/m_axes[i] are m_halfWidth/Depth/Height, m_basisX/Y/Z); it emits the
+  table, so the in-class destructor and CVolBox test are weak duplicates of cdbgeom's (strip_unused on, their callees
+  in externals; (ab)/(bp)).
+- cdbgeom_volbox_line: its CCDBVolBox-on-IVolume and IVolume views replaced by CVolBox.h/CCDBVolBox.h.
+- Left: cdbgeom places the weak copies and keeps its own view until cdbgeom.cpp is merged ((bl)); CDBBox is still
+  defined in cdbgeom_volbox_ctor (CDBFile.h's CDBLeafNode m_box[60] is the same 60-byte record).
+- try_header gotcha: for a unit that defines a header class's members out of line, try_header's moved copy can drop
+  those definitions (cdbgeom_volbox lost its five TestCollision bodies); check the moved copy's diff.

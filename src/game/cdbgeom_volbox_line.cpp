@@ -6,9 +6,9 @@
 // otherwise 3 (the collision is not written). The file name is this
 // project's; the original record is cdbgeom.cpp. The classes and functions
 // are named by the mangled symbols; the members, the inline clip helper with
-// by-value vectors and the result codes are inferred. // The vector helpers use the x, y, z view of CVector3 (its copies move
-// doubleword pairs) and fabs is the inline double function of the MSL math
-// header (the SDK macro form gives other register numbers). 
+// by-value vectors and the result codes are inferred. fabs is the inline
+// double function of the MSL math header (the SDK macro form gives other
+// register numbers).
 // Constants are the file's .sdata2 pool entries. The rest of the file is in
 // other units.
 #include <math.h>
@@ -69,20 +69,9 @@ inline bool Clip(CVector3 axis, CVector3 offset, CVector3 dir, float half, float
     return true;
 }
 
-class IVolume {
-public:
-    virtual ~IVolume();
-};
 
-class CCDBVolBox : public IVolume {
-public:
-    int TestCollision(const CLine3&, CCollision&, bool) const;
-    CVector3 GetAxis(int i) const { return m_axes[i]; }
-
-    float m_half[3];
-    CVector3 m_axes[3];
-    CVector3 m_center;
-};
+#include "game/CVolBox.h"
+#include "game/CCDBVolBox.h"
 
 int CCDBVolBox::TestCollision(const CLine3& line, CCollision&, bool) const {
     CVector3 dir;
@@ -96,11 +85,11 @@ int CCDBVolBox::TestCollision(const CLine3& line, CCollision&, bool) const {
     offset.d.v[2] = m_center.d.v[2] - start.d.v[2];
     const CVector3* rdir = &dir;
     const CVector3* roff = &offset;
-    if (!Clip(GetAxis(0), *roff, *rdir, m_half[0], tNear, tFar))
+    if (!Clip(GetAxis(0), *roff, *rdir, m_halfWidth, tNear, tFar))
         return 1;
-    if (!Clip(GetAxis(1), *roff, *rdir, m_half[1], tNear, tFar))
+    if (!Clip(GetAxis(1), *roff, *rdir, m_halfDepth, tNear, tFar))
         return 1;
-    if (!Clip(GetAxis(2), *roff, *rdir, m_half[2], tNear, tFar))
+    if (!Clip(GetAxis(2), *roff, *rdir, m_halfHeight, tNear, tFar))
         return 1;
     if (tNear > 1.0f || tFar < 0.0f)
         return 1;
