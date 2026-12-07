@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1354728,
+    "matching_code_bytes": 1355008,
     "total_executable_code_bytes": 1414572,
-    "percent": 95.76946242396994,
+    "percent": 95.78925639698792,
     "categories": {
-      "reconstructed_game": 1117968,
+      "reconstructed_game": 1118248,
       "restored_library": 236760
     },
-    "matching_functions": 4969
+    "matching_functions": 4970
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -532,6 +532,7 @@
     "src/game/box_dispatch.cpp": "530b77039e0a59863723836611d2908e68013946223b66992725516ad1f43c4d",
     "src/game/box_dispatch2.cpp": "540d2459d18485479a2725a1407dba88ac8b9e8f61d5bf809688fe485f05b602",
     "src/game/box_dtor.cpp": "a18b8f4bb5a30a9d404b9cae04c98bc4b1ad924ad85f676bf5a44f957c5d13a3",
+    "src/game/box_extents.cpp": "b014ac84b45d634d92b15a247fb035d3d8c1e5e47b6b6cdce0fc8fc145a0a4a6",
     "src/game/box_ivolume.cpp": "5748159ce9046c6e85840e1c1bbd715b529192b4c04cd7605a9a0307dfb6c378",
     "src/game/box_line.cpp": "479b7e7c7ae3c66a3673b9f4a853aa263f156169279f23e664d9e45a868fda71",
     "src/game/box_linedist.cpp": "4ab9ca8cb85d3c82356893fa320305910a626fcb8cc1b475c50597974f58ba69",
@@ -1797,6 +1798,7 @@
     "config/GMFE69/box_dispatch.json": "0fa7605514fe54c571c6f45d9cec8f3d2599ab7cb85c4eb76af6bb6c015ea284",
     "config/GMFE69/box_dispatch2.json": "9fbc4b864a2a37eabc2207245ecd117ed0c3bb62948dd7c72971e17cb0c5304e",
     "config/GMFE69/box_dtor.json": "f606affda1437c0f07134abde740caf6dbadf3275c986f7c01d13e81f91c8dc3",
+    "config/GMFE69/box_extents.json": "620a18a333dc51dc98b03d8d62289678b096b6f4d284b2a62001b5445f1facda",
     "config/GMFE69/box_ivolume.json": "e497ff522dbdcca46efa51baf178cfc38ab6ed1dd0cabad6dd5bcf0a73b6aaf0",
     "config/GMFE69/box_line.json": "88f929f074dc9df763a07d6fa3a602d86fbc1017b61ea462a14c9cd420e99816",
     "config/GMFE69/box_linedist.json": "a060e4e52946988f4a3295c903b04a9e3507c1ada446efbea32d251f154abd8a",
@@ -2222,7 +2224,7 @@
     "config/GMFE69/printf.json": "99130232b41dba4e0aa3f60aeb58e6020463cc30757edc204a72c608f46a890d",
     "config/GMFE69/printn3.json": "1b059db9124e39533bcc03c1a998aba35679bdfacb741be624a406fc37db7524",
     "config/GMFE69/printstr.json": "9c64a06970cb50b27f9738548b3157281a13fd990a3eb1f407ae9141479556f4",
-    "config/GMFE69/project.json": "8f6fd70e5588d4ef7484d7a32d0643c20556424712def8036792c4417c0f5b07",
+    "config/GMFE69/project.json": "651e3382de2ae058940c2441df05d2c960c4965b54ac7589c36682ee3e40ed9b",
     "config/GMFE69/projectilebullet.json": "e4cba866fc74f541c13b4d27c697ac4606ece934acb363d9d73d4e7a1deef455",
     "config/GMFE69/propdat.json": "ce931bde11e8e719ababc4e68de3e9611c2fc5bf84aa172a484d1e6022a24fdf",
     "config/GMFE69/proxtrig_leafs.json": "882391c73477ca8570b60736d7acc0618f0716f6c567b434923f82bd6348043c",
@@ -43329,6 +43331,45 @@
       "discarded_functions": [],
       "object_sha256": "98ad441462201f0c009f401cf8ba5d97cad007c577345f55fca16e89a5f4b4a8",
       "linked_sha256": "b3ff95046a9f1a41691e9b1779b499fb95faeed66fc913b880d55d8ddda19b64"
+    },
+    {
+      "id": "box_extents",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 280,
+      "compiler_family": "GC",
+      "compiler_version": "1.3.2",
+      "compiler_flags": [
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "on",
+        "-O4,p",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-str",
+        "reuse,readonly",
+        "-use_lmw_stmw",
+        "on",
+        "-fp_contract",
+        "on"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "874ab604c5b6c1a77e5e6a5145f8e8625d8cc5f66d52ce854bc5928027fb2849",
+      "linked_sha256": "707b9a67fdc1d493c2221c3e7b4a207191d958fc3925f3eb8b6226b7f9058b9c"
     }
   ],
   "code_map": {
@@ -43638,13 +43679,6 @@
         "file_record": 128,
         "file_name": "box.cpp",
         "ranges": [
-          {
-            "address": "0x800c13b4",
-            "size": 280,
-            "kind": "function",
-            "name": "GetExtents__7CVolBoxCFR8CVector3R8CVector3",
-            "evidence": "between-same-file"
-          },
           {
             "address": "0x800c290c",
             "size": 2308,

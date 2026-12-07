@@ -594,3 +594,8 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   2026-12-06, 102 -> 96): the original's `(h*ax) * n` puts n where only a call result goes (leaf < tree < call
   result). `fabs(Dot3(MulS(h, axis), n))` with `CVector3 n(nx, ny, nz)` (MulS returns a fresh CVector3) gives the
   same code as the declined identity `Val(nx)`; n itself from a returning inline is much worse (329).
+- **Scaled vectors through Scale, not hand-written products** (mB, CVolBox::GetExtents, 2026-12-06, landed): the
+  nine `half * axis.c` terms written out sat at 35 lines for every order; `CVector3 hx; hx.Scale(m_basisX,
+  m_halfWidth);` (the header's original Scale, k * o.x) per axis took it to 4 and a statement-order climb to 0. A
+  copy-returning `half * axis` (free operator*) adds stack copies. The same Scale-in-place form gives row 45's
+  projection its 86.

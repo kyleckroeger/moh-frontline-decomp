@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
  "target": "GMFE69",
- "verified_units": 987,
- "function_bytes_by_status": {"consistent": 58452, "exact": 1220, "verified": 1345884},
+ "verified_units": 988,
+ "function_bytes_by_status": {"consistent": 58172, "exact": 1220, "verified": 1346164},
  "data_bytes_owned": 1916794,
  "data_bytes_total": 1976252,
  "functions": [
@@ -2463,7 +2463,7 @@
  [2148272632, 604, "Case0__FiiiR8CVector3RC8CVector3RC7CVolBoxPfRf", "verified", "src/game/box_linedist.cpp"],
  [2148273236, 1412, "Face__FiiiR8CVector3RC8CVector3RC7CVolBoxRC8CVector3PfRf", "verified", "src/game/box_linedist.cpp"],
  [2148274648, 476, "BoxPointSqrDistance__FRC8CVector3RC7CVolBoxPfPfPf", "verified", "src/game/box_pointdist.cpp"],
- [2148275124, 280, "GetExtents__7CVolBoxCFR8CVector3R8CVector3", "consistent", "research/drafts/GetExtents.800c13b4.cpp"],
+ [2148275124, 280, "GetExtents__7CVolBoxCFR8CVector3R8CVector3", "verified", "src/game/box_extents.cpp"],
  [2148275404, 280, "TestVisibility__7CVolBoxCFR12CDrawContext", "verified", "src/game/box_visibility.cpp"],
  [2148275684, 8, "TestCollision__7CVolBoxCFRC9CTriangleR10CCollisionb", "verified", "src/game/box_testtriangle.cpp"],
  [2148275692, 2292, "TestCollision__7CVolBoxCFRC6CPlaneR10CCollisionb", "verified", "src/game/box_testtriangle.cpp"],

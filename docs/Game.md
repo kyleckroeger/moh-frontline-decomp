@@ -683,6 +683,7 @@ the notes are views inferred from the code unless the source says otherwise.
 | `keymap.cpp` | 0 | 0 | — | `0x80184fe0`: Keymap.cpp (data only): the input tables. The file record keymap.cpp opens the original's .data at 0x80184fe0 (masterEventTable, then g_config_keymap) and has no code (link order input.cpp < keymap.cpp < UISActionProcess.c). |
 | `gcscratchpad.cpp` | 0 | 0 | — | `0x801f30e0`: Gcscratchpad.cpp (data only): the 16 KB scratch pad and its bounds. The file record gcscratchpad.cpp opens the original's .bss at 0x801f30e0 (g_scratch_pad) and its .sdata at 0x8034e2c0 (SPR_BEGIN, SPR_END), and has no code. Users take SPR_BEGIN as a work buffer (AIObject_visionseek's A* queue, scene_cmppairs' active list). The scratch pad's element type is not known; bytes. |
 | `UISError.c` | 0 | 0 | — | `0x8034ea88`: UISError.c (data only): the UI script runtime's error hook. The file record UISError.c opens the original's .sbss at 0x8034ea88 (RuntimeErrorFnc) and has no code; UIStudio.c clears it. The hook's signature is not known. |
+| `box_extents.cpp` (fragment of `box.cpp`) | 1 | 280 | — | `0x800c13b4`: CVolBox::GetExtents, the box's axis-aligned bounds: each basis row scaled by its half extent (CVector3's Scale), the absolute values of the nine components summed per axis, and the centre minus / plus those sums. The file name is this project's; the original record is box.cpp. The class and function are named by the mangled symbols; the statement order is the one that gives the original schedule. |
 
 ## Endian conversions
 

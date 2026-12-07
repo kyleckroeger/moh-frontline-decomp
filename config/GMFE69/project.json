@@ -987,7 +987,8 @@
     "errno.json",
     "float.json",
     "mbdefault.json",
-    "random.json"
+    "random.json",
+    "box_extents.json"
   ],
   "progress": {
     "code_bytes": 1414572,
