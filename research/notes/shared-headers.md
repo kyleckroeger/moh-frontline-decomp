@@ -3695,3 +3695,22 @@ AnimObjFactory off its CSprite view. Left (from the same runs): devicemgr (no_co
 (CVector3/CLine3 spellings, question 17); IVolume's bsbifunc_particle, cdbobject_ctor, volume_query_test (no_compile),
 cdbgeom_volbox_line, light, projectilebullet (lost); CCDBObject's 7, CWorldVolume's 5, CStaticMesh's 5, CAIDoodad's
 4, CCDBTriangle's 4, SClsnContact's 6 are all no_compile or lost (mostly CVector3.h spelling errors, question 17).
+
+### particlesystem, particlesystem_manager_dtor onto CUcodeRenderBin.h (hB13, 2026-12-07)
+Their CUcodeRenderBin views declared Link without a body or no Link (the original's Link is weak, 0x80076e14). With
+the header both compile CUcodeRenderBin's Link copy (weak duplicate) and particlesystem its weak table
+(.data stripped object, weak duplicate) and CRenderBin's Init copy; IsUsed__10CRenderBinFv external; particlesystem_
+manager_dtor no longer compiles CRenderBin::Link (dropped by fixweak). CUcodeRenderBin's own views now: only
+compartment_bins, compartment_init's file statics and compartment_shadowbins (weak-copy placers, (bl)).
+
+### Where hB13 stopped (2026-12-07)
+(bm) and (bn) done; compartment_init on CRenderBin.h; about 30 more units moved (CFont, CScreen, CAISplinePathTraversal,
+CParticleSystem, CUcodeRenderBin, CDeviceManager, CVolFiber, IVolume, CSprite). Own-view ranking at the end (grep of
+`class X {` for X with a header): CVector3 33, CLine3 23, CAIFilterRealPosition 14, CMatrix 13 (all question 17),
+CVolFiber 9, ISceneNode 11, CVolCapsule 11, PopUpMessage 7 ((bg)), CBullet/CPlayerObject/CPlane/CCDBObject 7. What is
+left is almost all gated: question 17 (CVector3/CLine3/CPlane/CAIFilterReal* spellings in the no_compile units),
+(bg)/(bc)/(bl) (compartment.cpp, bsbifunc.cpp, objcreate.cpp merges), (z5). Not gated and not done: CFont's
+UserInterface_* units (their FONT view: m_font, FONT_getrecta), CScreen's UserInterface_init/rcmp_main/scene_draw/
+viewport (view-only members to resolve against CScreen.h), CParticleSystem's 5 particlesystem_* units (map their
+placeholder slots to CParticleSystem.h's names), CPublisher's setsubject/publisher (ISceneNode.h's IObserver/ISubject,
+hA header, (be)). Details: scratch/port1/hB13/notes.md.

@@ -13,13 +13,7 @@
 // their tables weak in the original, so the compiler's copies are weak
 // duplicates, linked to the original copies.
 
-
-
-
-
-
 #include "game/ISceneNode.h"
-
 
 class CDmaTag;
 class CDmaPacket;
@@ -30,11 +24,7 @@ class CDmaPacket;
    also keeps CRenderBin's table out of this unit. */
 #include "game/CRenderBin.h"
 
-
-class CUcodeRenderBin : public CRenderBin {
-public:
-    virtual ~CUcodeRenderBin() {}
-};
+#include "game/CUcodeRenderBin.h"
 
 class CParticleSystemManager : public CUcodeRenderBin, public ISceneNode {
 public:

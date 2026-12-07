@@ -21,11 +21,9 @@ struct ShapeFile;
 
 #include "game/CColor.h"
 
-
 #include "game/CVector3.h"
 
 #include "game/CParticleSystem.h"
-
 
 __declspec(weak) bool CParticleSystem::IsEmitting() const {
     return m_emitting;
@@ -80,29 +78,14 @@ struct BSObject;
 
 #include "game/CMatrix.h"
 
-
-
-
-
-
-
-
 #include "game/ISceneNode.h"
 
-
-
-
 #include "game/CRenderBin.h"
-
 
 // No Render of its own: the manager's table (0x801848d4) lists CRenderBin::Render.
 // Link is declared (its weak default is in compartment_bins.cpp) so that this class's
 // weak table is not emitted here.
-class CUcodeRenderBin : public CRenderBin {
-public:
-    virtual void Link(CDmaTag*, CDmaPacket&);
-    virtual ~CUcodeRenderBin() {}
-};
+#include "game/CUcodeRenderBin.h"
 
 class CParticleSystemManager : public CUcodeRenderBin, public ISceneNode {
 public:
