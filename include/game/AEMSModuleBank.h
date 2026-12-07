@@ -1,14 +1,14 @@
 // AEMS module banks (EA's sound library: a module bank file, loaded by the game and installed by
 // SNDAEMSI_addmodulebank, saemsamb.c / saemsmbf.c; relocated by SNDAEMSI_resolvemodulebank, saems.c):
-// the bank header and the records it points at, as the three files read them
+// the bank header, the records it points at and the player definitions, as the files read them
 // (research/notes/disc-formats.md).
 //
 // Byte order: big-endian on the disc; nothing swaps it.
 //
 // Stored offsets: `modules` and `globalLinks` are file offsets made pointers by the resolver;
 // `info` is allocated at load (SNDMEMI_allocz) and its address stored in the file's 32-bit slot;
-// `extra` (version 5+) is relocated too, and kind 4 stores the bank there (GAME_PTR32(void),
-// ruling 8 Q8). The patch and MIDI sound banks stay offsets used on the fly.
+// `streams` (version 5+) is relocated too. A player definition's `bank` (kind 4) is filled in
+// at load with the bank's address. The patch and MIDI sound banks stay offsets used on the fly.
 //
 // Names: MODULEBANK from the mangled symbols; the fields and the *VIEW records are inferred.
 #ifndef GAME_AEMSMODULEBANK_H
@@ -16,12 +16,23 @@
 
 #include "game/GamePtr32.h"
 
-/* inferred: a loaded bank's sound bank handles, name and user value */
+/* inferred: a loaded bank's sound bank handles, then the stream file name and the offset of the
+   bank's streams in it (SNDAEMSI_resolvemodulebank's arguments; saemsstr queues them) */
 struct AEMSBANKINFOVIEW {
     int soundBank;
     int soundBank2;
     char* name;
     int user;
+};
+
+/* inferred: a stream definition in a module bank (id, priority, flags, start and loop offsets in
+   the stream file, from the info record's `user`) */
+struct AEMSSTREAMDEFVIEW {
+    unsigned short id;
+    unsigned char priority;
+    unsigned char flags;
+    int start;
+    int loop;
 };
 
 /* inferred: a global link (cleared, then an offset made a pointer) */
@@ -49,7 +60,27 @@ struct MODULEBANK {
     int soundBankSize;
     GAME_PTR32(AEMSGLOBALLINKVIEW) globalLinks; // +0x2c
     GAME_PTR32(AEMSBANKINFOVIEW) info;         // +0x30
-    GAME_PTR32(void) extra;                    // +0x34 version 5+
+    GAME_PTR32(AEMSSTREAMDEFVIEW) streams;     // +0x34 version 5+ (saemsstr is the only reader)
+};
+
+/* inferred: a player definition (component kind 4) as the bank and stream players read it */
+struct AEMSPLAYEROUTPUTSVIEW {
+    unsigned char unknown00[12];
+    short timeUsed;
+    unsigned char unknown0e[6];
+    short frameUsed;
+};
+
+struct AEMSPLAYERTABLEVIEW {
+    GAME_PTR32(int) sounds;
+    short count;
+};
+
+struct AEMSPLAYERDEFVIEW {
+    unsigned char unknown00[8];
+    GAME_PTR32(AEMSPLAYEROUTPUTSVIEW) outputs;
+    GAME_PTR32(AEMSPLAYERTABLEVIEW) table;
+    GAME_PTR32(MODULEBANK) bank;
 };
 
 #endif

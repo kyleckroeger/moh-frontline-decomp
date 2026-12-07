@@ -14,16 +14,6 @@ void* ARAM_NEW_pool(void*, int, int, const char*);
 
 #include "game/AnimFile.h"
 
-struct AnimTranTransListArray_t {
-    unsigned short count;
-    unsigned short max;
-    unsigned short state;
-};
-
-struct AnimFileStateAnimList_t {
-    unsigned short count;
-    unsigned short max;
-};
 
 class CAnimDebugFile;
 

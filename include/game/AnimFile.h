@@ -27,6 +27,56 @@ struct AnimFilePluginData_t {
     float words[9];
 };
 
+// The per-callback plug-in records (decision (h): the head plus one record per
+// state selection callback; EndianSwapAnimPlugIn swaps each kind's words).
+// death_cb's record is AnimFilePluginData_t's nine floats; pathing_cb and
+// face_cb have none.
+struct AnimRandomPlugin_t {  // random_cb (anim_callback_init.cpp)
+    unsigned short version;
+    unsigned short length;
+    unsigned int weight;
+    unsigned int totalWeight;
+};
+
+struct AnimTurnPlugin_t {  // turn_cb (anim_callback_finish.cpp): angles in 24-bit units
+    unsigned short version;
+    unsigned short length;
+    unsigned char unknown04[8];
+    long centre;
+    long minimum;
+    long maximum;
+    float duration;
+    float value1c;
+    float value20;
+};
+
+struct AnimWeaponPlugin_t {  // weapon_cb (anim_callback_weapon.cpp): the weapon it applies to
+    unsigned short version;
+    unsigned short length;
+    unsigned int weapon;
+};
+
+struct AnimAimPlugin_t {  // aim_cb
+    unsigned short version;
+    unsigned short length;
+    unsigned char unknown04[4];
+    int words[2];
+};
+
+struct AnimFlocoEntry_t {
+    float a;
+    float b;
+    float c;
+};
+
+struct AnimFlocoPlugin_t {  // floco_cb
+    unsigned short version;
+    unsigned short length;
+    unsigned int count;
+    float words[3];
+    AnimFlocoEntry_t entries[1];
+};
+
 // A transition's data: the same head (the copier copies length + 4 bytes).
 struct AnimTransBlob_t {
     unsigned short version;
@@ -92,9 +142,15 @@ struct AnimStateAnimList_t {
     AnimStateAnim_t entries[1];
 };
 
-// A state's transition list (+16): five shorts and the transition's data.
+// A state's transition list (+16): from and to states (0x8000 marks a
+// wildcard from), the state the transition applies in (0xFFFF any) and its
+// frame range (animtran.cpp), and the transition's data.
 struct AnimTransition_t {
-    unsigned short values[5];
+    unsigned short from;
+    unsigned short to;
+    unsigned short state;
+    unsigned short low;
+    unsigned short high;
     GAME_PTR32(AnimTransBlob_t) blob;
 };
 
@@ -131,10 +187,38 @@ struct AnimFileFormat_t {
     GAME_PTR32(unsigned int) frames;
 };
 
-// The query results (run-time lists filled across the loaded files; declared
-// by their users).
-struct AnimTranTransListArray_t;
-struct AnimFileStateAnimList_t;
+// The query results: run-time lists the animation database fills from every
+// loaded file of an object type (CAnimDatabase::GetTransList, GetStateAnimList;
+// AnimFileGetStateTransList, AnimFileGetStateAnimList append to them). Native
+// pointers: these live only in game memory. Sizes from the instances
+// (animtran.cpp AnimTran_TransListArray, animst.cpp's state list: max 8, 250).
+struct AnimTranTransListEntry_t {
+    AnimFileFormat_t* file;
+    unsigned short filenum;
+    unsigned short pad;
+    AnimTransList_t* transitions;
+};
+
+struct AnimTranTransListArray_t {
+    unsigned short count;
+    unsigned short max;
+    unsigned short state;
+    unsigned short pad;
+    AnimTranTransListEntry_t entries[8];
+};
+
+struct AnimFileStateAnimEntry_t {
+    AnimFileFormat_t* file;
+    unsigned short id;
+    unsigned short pad;
+    AnimFilePluginData_t* data;
+};
+
+struct AnimFileStateAnimList_t {
+    unsigned short count;
+    unsigned short max;
+    AnimFileStateAnimEntry_t entries[250];
+};
 
 // animemot.cpp
 extern "C" {

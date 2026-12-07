@@ -245,16 +245,6 @@ struct AEMSOSCDEFVIEW {
     short polarity;
 };
 
-struct AEMSPLAYERTABLEVIEW {
-    int* sounds;
-    short count;
-};
-
-struct AEMSPLAYERDEFVIEW {
-    unsigned char unknown00[12];
-    AEMSPLAYERTABLEVIEW* table;
-};
-
 struct AEMSRANGETRIGDEFVIEW {
     unsigned char unknown00[12];
     int onMin;
@@ -524,8 +514,8 @@ void SNDAEMSI_resolvemodulebank(MODULEBANK* bank, char* name, int user) {
             bank->globalLinks[i].value = 0;
         }
     }
-    if (bank->version >= 5 && bank->extra)
-        bank->extra = GAME_FROM_ADDR32(void, GAME_ADDR32(bank->extra) + GAME_ADDR32(bank));
+    if (bank->version >= 5 && bank->streams)
+        bank->streams = GAME_FROM_ADDR32(AEMSSTREAMDEFVIEW, GAME_ADDR32(bank->streams) + GAME_ADDR32(bank));
     bank->modules = GAME_FROM_ADDR32(char, GAME_ADDR32(bank->modules) + GAME_ADDR32(bank));
     for (i = 0; i < bank->moduleCount; i++) {
         AEMSMODULERECVIEW* module = bank->version >= 8 ? (AEMSMODULERECVIEW*)(bank->modules + i * 28)

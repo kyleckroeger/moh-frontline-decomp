@@ -35,21 +35,7 @@
 // inline accessor, the database view is sized only so that g_AnimDB is not
 // small data, and _floco_anim_ranges is declared const (its loads are not
 // ordered after stores). The constants are .sdata2 pool entries.
-struct AnimRecordView {
-    unsigned char unknown00[4];
-    unsigned int value;
-};
-
-struct AnimListEntryView {
-    int anim;
-    unsigned short flags;
-    AnimRecordView* record;
-};
-
-struct AnimFileStateAnimList_t {
-    unsigned short count;
-    AnimListEntryView entries[1];
-};
+#include "game/AnimFile.h"
 
 struct AnimObjHdr_t {
     unsigned short type;
@@ -66,8 +52,8 @@ public:
     static int weapon_cb(AnimFileStateAnimList_t*, unsigned short, AnimObjHdr_t*, AnimChannel_t*, void*, unsigned long, void*, float);
 };
 
-extern "C" int AnimChanStartAnim(AnimObjHdr_t*, AnimChannel_t*, int, unsigned short, unsigned short, void*, float);
-extern "C" void AnimChanSwitchAnimByDuration(AnimObjHdr_t*, AnimChannel_t*, int, int, int, unsigned short, void*);
+extern "C" int AnimChanStartAnim(AnimObjHdr_t*, AnimChannel_t*, void*, unsigned short, unsigned short, void*, float);
+extern "C" void AnimChanSwitchAnimByDuration(AnimObjHdr_t*, AnimChannel_t*, int, void*, int, unsigned short, void*);
 extern "C" void* AnimStGetStateUserMemory(struct AnimStateMachineView*, unsigned short);
 extern "C" void AnimStSetStateFlags(struct AnimStateMachineView*, unsigned short, int);
 extern "C" void AnimWgtSet(void*, int, int, float, float);
@@ -187,7 +173,7 @@ int CAnimCallbacks::floco_cb(AnimFileStateAnimList_t* list, unsigned short state
             if (speed > 0.1f)
                 offset = type + 1;
             int index = jump + offset;
-            AnimChanStartAnim(header, channel, list->entries[index].anim, list->entries[index].flags, state, user, 1.0f);
+            AnimChanStartAnim(header, channel, list->entries[index].file, list->entries[index].id, state, user, 1.0f);
             break;
         }
         int first;
@@ -215,8 +201,8 @@ int CAnimCallbacks::floco_cb(AnimFileStateAnimList_t* list, unsigned short state
             w1 = (speed - low) / (high - low);
             w0 = 1.0f - w1;
         }
-        memory->channel0 = AnimChanStartAnim(header, channel, list->entries[k - 1].anim, list->entries[k - 1].flags, state, user, w0);
-        memory->channel1 = AnimChanStartAnim(header, channel, list->entries[k].anim, list->entries[k].flags, state, user, w1);
+        memory->channel0 = AnimChanStartAnim(header, channel, list->entries[k - 1].file, list->entries[k - 1].id, state, user, w0);
+        memory->channel1 = AnimChanStartAnim(header, channel, list->entries[k].file, list->entries[k].id, state, user, w1);
         memory->speed0 = 1.0f + w0;
         memory->speed1 = 0.5f * w1 + 0.5f;
         animated->SetAnimSpeed(memory->channel0, memory->speed0);
@@ -249,8 +235,8 @@ int CAnimCallbacks::floco_cb(AnimFileStateAnimList_t* list, unsigned short state
             SelectFlocoStep(memory, info, first, last, type, time, speed, durations, k, i);
             low = memory->low * time;
             high = memory->high * time;
-            AnimChanSwitchAnimByDuration(header, channel, memory->channel0, list->entries[memory->index0].anim, list->entries[memory->index0].flags, state, user);
-            AnimChanSwitchAnimByDuration(header, channel, memory->channel1, list->entries[memory->index1].anim, list->entries[memory->index1].flags, state, user);
+            AnimChanSwitchAnimByDuration(header, channel, memory->channel0, list->entries[memory->index0].file, list->entries[memory->index0].id, state, user);
+            AnimChanSwitchAnimByDuration(header, channel, memory->channel1, list->entries[memory->index1].file, list->entries[memory->index1].id, state, user);
                 } else {
             if (speed < low) {
                 if (memory->index0 == memory->first) {
@@ -264,8 +250,8 @@ int CAnimCallbacks::floco_cb(AnimFileStateAnimList_t* list, unsigned short state
                     high = memory->high * time;
                     if (speed < low)
                         speed = low;
-                    AnimChanSwitchAnimByDuration(header, channel, memory->channel0, list->entries[memory->index0].anim, list->entries[memory->index0].flags, state, user);
-                    AnimChanSwitchAnimByDuration(header, channel, memory->channel1, list->entries[memory->index1].anim, list->entries[memory->index1].flags, state, user);
+                    AnimChanSwitchAnimByDuration(header, channel, memory->channel0, list->entries[memory->index0].file, list->entries[memory->index0].id, state, user);
+                    AnimChanSwitchAnimByDuration(header, channel, memory->channel1, list->entries[memory->index1].file, list->entries[memory->index1].id, state, user);
                 }
             } else if (speed > high) {
                 if (memory->index1 == memory->last - 1) {
@@ -279,8 +265,8 @@ int CAnimCallbacks::floco_cb(AnimFileStateAnimList_t* list, unsigned short state
                     low = memory->low * time;
                     if (speed > high)
                         speed = high;
-                    AnimChanSwitchAnimByDuration(header, channel, memory->channel0, list->entries[memory->index0].anim, list->entries[memory->index0].flags, state, user);
-                    AnimChanSwitchAnimByDuration(header, channel, memory->channel1, list->entries[memory->index1].anim, list->entries[memory->index1].flags, state, user);
+                    AnimChanSwitchAnimByDuration(header, channel, memory->channel0, list->entries[memory->index0].file, list->entries[memory->index0].id, state, user);
+                    AnimChanSwitchAnimByDuration(header, channel, memory->channel1, list->entries[memory->index1].file, list->entries[memory->index1].id, state, user);
                 }
             }
         }
@@ -311,12 +297,12 @@ int CAnimCallbacks::weapon_cb(AnimFileStateAnimList_t* list, unsigned short stat
     case 0: {
         unsigned int i;
         for (i = 0; i < list->count; i++) {
-            if ((unsigned int)weapon == list->entries[i].record->value)
+            if ((unsigned int)weapon == ((AnimWeaponPlugin_t*)list->entries[i].data)->weapon)
                 break;
         }
         if (i >= list->count)
             i = 0;
-        AnimChanStartAnim(header, channel, list->entries[i].anim, list->entries[i].flags, state, user, 1.0f);
+        AnimChanStartAnim(header, channel, list->entries[i].file, list->entries[i].id, state, user, 1.0f);
         break;
     }
     case 1:

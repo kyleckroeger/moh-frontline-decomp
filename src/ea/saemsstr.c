@@ -48,47 +48,14 @@ struct AEMSCOMPDYNAMICPLAYER {
     unsigned short dry;
 };
 
-/* inferred: a stream definition in a module bank (id, priority, flags,
-   start and loop offsets) and the bank fields the player reads */
-struct AEMSSTREAMDEFVIEW {
-    unsigned short id;
-    unsigned char priority;
-    unsigned char flags;
-    int start;
-    int loop;
-};
-
-struct AEMSSTREAMFILEVIEW {
-    unsigned char unknown00[8];
-    int file;
-    int base;
-};
-
-struct AEMSPLAYERBANKVIEW {
-    unsigned char unknown00[2];
-    unsigned char version;
-    unsigned char unknown03[45];
-    GAME_PTR32(AEMSSTREAMFILEVIEW) file;
-    GAME_PTR32(AEMSSTREAMDEFVIEW) streams;
-};
-
-struct AEMSPLAYERTABLEVIEW {
-    GAME_PTR32(int) sounds;
-    short count;
-};
-
-struct AEMSPLAYERDEFVIEW {
-    unsigned char unknown00[12];
-    GAME_PTR32(AEMSPLAYERTABLEVIEW) table;
-    GAME_PTR32(AEMSPLAYERBANKVIEW) bank;
-};
+#include "game/AEMSModuleBank.h"
 
 /* inferred: the request a stream status record carries (player, stream id,
    file, start and loop offsets, state) */
 struct AEMSSTREAMREQUESTVIEW {
     AEMSCOMPDYNAMICPLAYER* player;
     int id;
-    int file;
+    char* file;  // the stream file name
     int start;
     int loop;
     unsigned char state;
@@ -149,7 +116,7 @@ void SNDSTRM_lowpass(int, int);
 void SNDSTRM_highpass(int, int);
 void SNDSTRM_timemult(int, int);
 void SNDSTRM_drylevel(int, int);
-int SNDSTRM_queuefile(int, int, int, int);
+int SNDSTRM_queuefile(int, int, char*, int);
 }
 void SNDMEMI_free(void*);
 void iSNDserverremoveclient(void (*)());
@@ -377,11 +344,11 @@ void SNDAEMSI_updateplayerstream(AEMSCOMPDYNAMICPLAYER* player) {
                     }
                     request->player = player;
                     request->id = stream->id;
-                    request->file = def->bank->file->file;
-                    request->start = def->bank->file->base + stream->start;
+                    request->file = def->bank->info->name;
+                    request->start = def->bank->info->user + stream->start;
                     if (stream->flags & 1) {
                         request->state = 2;
-                        request->loop = def->bank->file->base + stream->loop;
+                        request->loop = def->bank->info->user + stream->loop;
                         player->request = request;
                     } else {
                         request->state = 1;

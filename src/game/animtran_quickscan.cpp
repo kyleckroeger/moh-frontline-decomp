@@ -16,33 +16,8 @@ struct AnimObjHdr_t {
     unsigned short set;
 };
 
-struct AnimTranEntry_t {
-    unsigned short from;
-    unsigned short to;
-    unsigned short state;
-    unsigned short low;
-    unsigned short high;
-    unsigned short pad;
-    void* transition;
-};
+#include "game/AnimFile.h"
 
-struct AnimTranList_t {
-    int count;
-    AnimTranEntry_t entries[1];
-};
-
-struct AnimTranListRef_t {
-    int unknown00;
-    int unknown04;
-    AnimTranList_t* list;
-};
-
-struct AnimTranTransListArray_t {
-    unsigned short count;
-    unsigned short pad;
-    int unknown04;
-    AnimTranListRef_t lists[8];
-};
 
 class CAnimDatabase {
 public:
@@ -69,16 +44,16 @@ static inline void* FindTransition(AnimTranTransListArray_t* array, unsigned sho
         key = 0xffff;
     }
     for (i = 0; i < array->count; i++) {
-        AnimTranList_t* list = array->lists[i].list;
+        AnimTransList_t* list = array->entries[i].transitions;
         for (int j = 0; j < list->count; j++) {
-            AnimTranEntry_t* entry = &list->entries[j];
+            AnimTransition_t* entry = &list->entries[j];
             if (entry->from == key || (key == 0xffff && !(entry->from & 0x8000))) {
                 if (entry->to == target && entry->state == state) {
                     if (state != 0xffff) {
                         if (entry->low <= frame && entry->high >= frame)
-                            found = entry->transition;
+                            found = entry->blob;
                     } else {
-                        found = entry->transition;
+                        found = entry->blob;
                     }
                 }
             }
@@ -105,9 +80,9 @@ int _AnimTranQuickScan(AnimObjHdr_t* object, unsigned short to, unsigned short f
         if (FindTransition(array, 0xffff, to, 0xffff, 0))
             return -1;
         for (i = 0, count = 0; i < array->count; i++) {
-            AnimTranList_t* list = array->lists[i].list;
+            AnimTransList_t* list = array->entries[i].transitions;
             for (int j = 0; j < list->count; j++) {
-                AnimTranEntry_t* entry = &list->entries[j];
+                AnimTransition_t* entry = &list->entries[j];
                 if (entry->from == 0xffff || !(entry->from & 0x8000)) {
                     unsigned short id = entry->to;
                     if (id >= 14250 && id <= 14299)

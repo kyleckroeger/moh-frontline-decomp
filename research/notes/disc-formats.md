@@ -20,7 +20,7 @@ Ranked by units.
 | level contents (levelfile.lfc) | toilet.cpp TLT_LoadLevelContentsFile | header, entry (LevelFileContentsStruct_), pair; per-type records (all read types shared, dB3) | 25 / 25 | **game/LevelFileContents.h (done)** | header.entries, entry.data, pair value of types 0/4 (names); record views' name fields | LE, swapped |
 | static mesh | staticmesh_init.cpp, staticmesh.cpp | StaticMesh, mesh nodes | 28 / 5 | **game/StaticMeshFile.h (done; material image CMSHMatBinRecord in CMSHMatBin.h, ruling 8)** | 17 offsetPtr fields (staticmesh_init) | BE, raw |
 | UIStudio screens | IStudioFuncs.cpp, UIStudio.c | screen data, controls, maps, events, objects | 20 / 3 | **game/UISScrData.h (done, dB3)**; GAME_PTR32 in place | 17 in UIStudio.c (PatchScrData) | BE, raw |
-| AEMS sound banks | sound.cpp, saems*.c, snddrv.c | system, bank (MODULEBANK), module and component records | 19 / 5 | **game/AEMSModuleBank.h (MODULEBANK, dB3)**; GAME_PTR32 in place (done) | 21 relocations in saems.c | BE, raw (EA) |
+| AEMS sound banks | sound.cpp, saems*.c, snddrv.c | system, bank (MODULEBANK), module and component records | 19 / 5 | **game/AEMSModuleBank.h (MODULEBANK dB3; stream table, player definitions dB4)**; GAME_PTR32 in place (done) | 21 relocations in saems.c | BE, raw (EA) |
 | weapon parameters | weaponfactory.cpp | weapon property records | 18 / 14 | **game/WeaponProperties.h (done)** | +0x28 mesh, +0x40 sprite (run-time pointers the game writes) | LE, swapped (27 ChangeEndian) |
 | shape files (decal, skybox, particles) | texture_load.cpp, decal, skybox | ShapeFile | 17 / 4 | **game/ShapeFile.h (done; texture image CTextureRecord, ruling 8)** | first shape at +0x14, added on use | BE, raw |
 | collision database (CDB) | compartment_sharedsize.cpp, cdbobject_init.cpp, cdbobject_offsetptr.cpp | CDB, groups, leaves, branches, tris | 11 / 11 | **game/CDBFile.h (done)** | 12+7 offsetPtr | BE, raw |
@@ -34,9 +34,9 @@ Ranked by units.
 | texture pack | texpack.cpp | CTexturePack | 4 / 4 | **game/CTexturePack.h (done; CTexture image as CTextureRecord, ruling 8)** | 5 offsetPtr | BE, raw |
 | object collision data | AnimObjFactory.cpp | CObjLocationCollisionData, boxes | 4 / 3 | **game/ObjLocationCollision.h (done; CVolBox image as the plain CVolBoxRecord, ruling 8)** | none | LE, swapped |
 | bullet parameters | bulletfactory.cpp | bullet property records | 3 / 0 | no | none | LE, swapped |
-| animation (.emt) | mainloop.cpp, animemot.cpp | AnimFileFormat_t, state/animation lists, plug-in head | 4 / 2 | **game/AnimFile.h (done, dB4)** | 12 relocations | LE, swapped |
+| animation (.emt) | mainloop.cpp, animemot.cpp | AnimFileFormat_t, state/animation lists, plug-in records | 10 / 1 | **game/AnimFile.h (done, dB4)** | 12 relocations | LE, swapped |
 | BIG archives | locatbig.cpp | BIG header, entries | 3 / 0 | no | none (offsets used as numbers) | BE, read by helper |
-| animation plug-ins | anim_callback.cpp | plug-in layouts | 2 / 0 | no | none | either (swapped when the version shows the other order) |
+| animation plug-ins | anim_callback.cpp | plug-in layouts | 5 / 1 | **game/AnimFile.h (per-kind records, dB4)** | none | either (swapped when the version shows the other order) |
 | sound table event/anim files | soundtable.cpp | key, parameter, entry tables | 1 / 1 | in-file, GAME_PTR32 (2026-11-17) | keys, parms, entries | LE, swapped |
 | script schedules (BIF) | bsbifunc_schedules.cpp | BIFFile, BIFEntry | 77 / 1 | **game/BIFFile.h (done; function slot behind GAME_BIF_FUNCTION, ruling 8)** | 1 relocation, GAME_PTR32 | LE, swapped |
 | text (pumhandler text/index, config, TibText) | pumhandler.cpp, configfile.cpp, TibText.cpp | bytes / index | - | n/a | none | n/a |
@@ -325,6 +325,24 @@ into game memory (DWI_alloc), so 32 bits is right for them too.
   opcodes at +8) and animchan's AnimFrameListHeaderView (+2 flags), both reached through
   AnimFileGetAnimation's result. animemot, animdb, mainloop_game, anim_callback VERIFIED; PC errors
   0/0/0/0 -> 0/0/0/0.
+- More views on AnimFile.h, 2026-12-06 [port dB4] (decision (h)): animtran_quickscan's transition
+  list was a fourth view of the file's AnimTransList_t (its entry names give the five shorts:
+  `from`, `to`, `state`, `low`, `high`; `int` count with signed loops, as chosen). The plug-in
+  records are the head plus one record per selection callback: AnimRandomPlugin_t (random_cb),
+  AnimTurnPlugin_t (turn_cb), AnimWeaponPlugin_t (weapon_cb), AnimAimPlugin_t, AnimFlocoPlugin_t
+  (EndianSwapAnimPlugIn's casts); the callbacks cast the list entry's `AnimFilePluginData_t*` to
+  their kind (ruling 5; byte-identical). The query results are on the header too:
+  AnimTranTransListArray_t (8 entries, the size of animtran's AnimTran_TransListArray) and
+  AnimFileStateAnimList_t (250 entries, animst's 0xbbc-byte static), replacing the views in
+  animemot, animdb, animtran_quickscan, animst and anim_callback_finish/_init/_weapon. The
+  callbacks' "anim"/"flags" entry fields were the file and the animation id; their
+  AnimChanStartAnim/AnimChanSwitchAnimByDuration declarations now take the file as `void*` (was
+  `int`, a PC truncation; animchan defines `void*`). animst's `value08` is the state's first
+  animation id (`entries[0].id`). 10 units VERIFIED; PC errors unchanged (anim_callback_weapon's 1
+  is its own `(unsigned int)weapon` compare). Not merged: anim_callback_weapon's
+  FlocoStateInfoView (reads the floco record's steps through a second framing at +0x10 that its
+  header comment says the code needs) and the drafts' own views (_AnimTranDoTransition, aim_cb,
+  death_cb).
 
 ### Prop BSP tree (PBSPHeader, _PropBSPNode, _PropBSPLeaf), 2026-12-06 [port dA2]
 
@@ -447,6 +465,19 @@ component definitions, each definition's input links and its kind-specific data 
   saemsstr's AEMSPLAYERBANKVIEW reads the same +0x30 info record as a stream file record (+8
   file, +0xc base, where saems.c's has name and user) and +0x34 as its stream table: a per-kind
   union of the info record (decision (g)) or its own view; kept.
+- saemsstr merged, 2026-12-06 [port dB4]: no union was needed. SNDAEMSI_resolvemodulebank is called
+  with the stream file name and offset (saemsmbf: `SNDAEMSalmbstreamfilename`,
+  `SNDAEMSalmbstreamfileoffset`), which become the info record's `name` and `user`; saemsstr's "+8
+  file, +0xc base" are those two (SNDSTRM_queuefile, sst.c, takes the name as `char*`). So
+  saemsstr reads `def->bank->info->name` / `->user`, and its stream request's `file` is `char*`
+  (was `int`, a PC truncation). The bank's +0x34 block is typed `GAME_PTR32(AEMSSTREAMDEFVIEW)
+  streams` (saemsstr is its only reader; saems.c only relocates it), so MODULEBANK no longer has
+  a `GAME_PTR32(void)`. The player definition (component kind 4: outputs +8, sound table +0xc,
+  bank +0x10) and its table are on the header too; saems.c's own copy (plain pointers), saemsbnk's
+  and saemsstr's are gone. saems, saemsamb, saemsmbf, saemsbnk, saemsstr VERIFIED; PC errors
+  5/1/1/2/2 -> 5/0/0/0/0 (saems.c's 5 are the instance buffers' arithmetic and its component
+  definitions' own `GAME_PTR32(void)` slots). Left (run-time, item 1): AEMSCOMPDYNAMICPLAYER (3
+  copies) and SNDAEMSVIEW (5 views of `sndaems`, which disagree at +0x10 and +0x24).
 
 ### Shape files (ShapeFile header), 2026-12-06 [port dA2]
 

@@ -71,27 +71,6 @@ struct AnimStateSelView {
 extern AnimStateSelView _AnimObj_StateSelFuncArray[];
 
 
-struct AimPluginView {
-    unsigned short version;
-    unsigned short length;
-    unsigned char unknown04[4];
-    int words[2];
-};
-
-struct FlocoEntryView {
-    float a;
-    float b;
-    float c;
-};
-
-struct FlocoPluginView {
-    unsigned short version;
-    unsigned short length;
-    unsigned int count;
-    float words[3];
-    FlocoEntryView entries[1];
-};
-
 void EndianSwapAnimPlugIn(AnimFilePluginData_t& data, int state) {
     if (data.version < 256)
         return;
@@ -125,13 +104,13 @@ void EndianSwapAnimPlugIn(AnimFilePluginData_t& data, int state) {
     } else if (callback == CAnimCallbacks::weapon_cb) {
         ChangeEndian(data.words[0]);
     } else if (callback == CAnimCallbacks::aim_cb) {
-        AimPluginView& aim = (AimPluginView&)data;
+        AnimAimPlugin_t& aim = (AnimAimPlugin_t&)data;
         ChangeEndian(aim.words[0]);
         ChangeEndian(aim.words[1]);
     } else if (callback == CAnimCallbacks::face_cb) {
         return;
     } else if (callback == CAnimCallbacks::floco_cb) {
-        FlocoPluginView& floco = (FlocoPluginView&)data;
+        AnimFlocoPlugin_t& floco = (AnimFlocoPlugin_t&)data;
         ChangeEndian(floco.count);
         ChangeEndian(floco.words[0]);
         ChangeEndian(floco.words[1]);

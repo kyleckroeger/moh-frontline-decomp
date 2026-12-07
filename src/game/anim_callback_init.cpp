@@ -187,22 +187,7 @@ public:
 };
 
 
-struct AnimRandomInfoView {
-    unsigned char unknown00[4];
-    unsigned int weight;
-    unsigned int totalWeight;
-};
-
-struct AnimListEntryView {
-    int anim;
-    unsigned short flags;
-    AnimRandomInfoView* info;
-};
-
-struct AnimFileStateAnimList_t {
-    unsigned short count;
-    AnimListEntryView entries[1];
-};
+#include "game/AnimFile.h"
 
 struct AnimObjHdr_t;
 struct AnimChannel_t;
@@ -242,7 +227,7 @@ extern "C" void AnimStSetCallbackTable(AnimStateDefView*);
 extern "C" void AnimStRegisterFinishCallback(int (*)(unsigned short, void*));
 
 extern "C" int rand();
-extern "C" int AnimChanStartAnim(AnimObjHdr_t*, AnimChannel_t*, int, unsigned short, unsigned short, void*, float);
+extern "C" int AnimChanStartAnim(AnimObjHdr_t*, AnimChannel_t*, void*, unsigned short, unsigned short, void*, float);
 extern "C" void* AnimStGetStateUserMemory(AnimStateMachineView*, unsigned short);
 extern "C" void AnimStSetStateFlags(AnimStateMachineView*, unsigned short, int);
 extern "C" unsigned short AnimStGetCurrentState(AnimStateMachineView*);
@@ -287,7 +272,7 @@ int CAnimCallbacks::turn_cb(AnimFileStateAnimList_t* list, unsigned short state,
     case 0: {
         AnimStSetStateFlags(&animated->m_machine, state, 1);
         unsigned short index = _TurnFindTurnAnimInfo(list, (CAnimObject*)owner, state, &frames, &duration, &speed, &unknownA, &unknownB, *(float*)&extra);
-        memory->channel = AnimChanStartAnim(header, channel, list->entries[index].anim, list->entries[index].flags, state, user, 1.0f);
+        memory->channel = AnimChanStartAnim(header, channel, list->entries[index].file, list->entries[index].id, state, user, 1.0f);
         AnimSeqScaleDuration(skinned->m_channels[memory->channel].m_sequence, 1.0f / speed);
         memory->step = frames / duration;
         animated->m_flags &= ~0x10;
@@ -422,7 +407,7 @@ int CAnimCallbacks::pathing_cb(AnimFileStateAnimList_t* list, unsigned short sta
     case 0:
         if (owner)
             AnimStSetStateFlags(&animated->m_machine, state, 1);
-        memory->channel = AnimChanStartAnim(header, channel, list->entries[0].anim, list->entries[0].flags, state, user, 1.0f);
+        memory->channel = AnimChanStartAnim(header, channel, list->entries[0].file, list->entries[0].id, state, user, 1.0f);
         break;
     case 1:
         break;
@@ -458,15 +443,15 @@ int CAnimCallbacks::random_cb(AnimFileStateAnimList_t* list, unsigned short stat
                               AnimChannel_t* channel, void* user, unsigned long event, void*, float) {
     switch (event) {
     case 0: {
-        AnimRandomInfoView* info = list->entries[0].info;
+        AnimRandomPlugin_t* info = (AnimRandomPlugin_t*)list->entries[0].data;
         unsigned int pick = rand() % info->totalWeight;
         int i = 0;
         unsigned int sum = 0;
         while (i < list->count - 1 && info->weight + sum <= pick) {
             sum += info->weight;
-            info = list->entries[++i].info;
+            info = (AnimRandomPlugin_t*)list->entries[++i].data;
         }
-        AnimChanStartAnim(header, channel, list->entries[i].anim, list->entries[i].flags, state, user, 1.0f);
+        AnimChanStartAnim(header, channel, list->entries[i].file, list->entries[i].id, state, user, 1.0f);
         break;
     }
     case 1:
@@ -480,7 +465,7 @@ int CAnimCallbacks::face_cb(AnimFileStateAnimList_t* list, unsigned short state,
                             AnimChannel_t* channel, void* user, unsigned long event, void*, float) {
     switch (event) {
     case 0:
-        AnimChanStartAnim(header, channel, list->entries[0].anim, list->entries[0].flags, state, user, 1.0f);
+        AnimChanStartAnim(header, channel, list->entries[0].file, list->entries[0].id, state, user, 1.0f);
         break;
     case 1:
     case 2:

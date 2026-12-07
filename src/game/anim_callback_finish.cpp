@@ -20,28 +20,7 @@
 long MathArcTan2(float, float);
 void DebugMsg(const char*, ...);
 
-/* inferred: an entry's turn info: centre, minimum and maximum angle (24-bit
-   units) and three values */
-struct AnimTurnInfoView {
-    unsigned char unknown00[12];
-    long centre;
-    long minimum;
-    long maximum;
-    float duration;
-    float value1c;
-    float value20;
-};
-
-struct AnimListEntryView {
-    int anim;
-    unsigned short flags;
-    AnimTurnInfoView* info;
-};
-
-struct AnimFileStateAnimList_t {
-    unsigned short count;
-    AnimListEntryView entries[1];
-};
+#include "game/AnimFile.h"
 
 class CAnimObject {
 public:
@@ -69,11 +48,11 @@ unsigned short CAnimCallbacks::_TurnFindTurnAnimInfo(AnimFileStateAnimList_t* li
     *speed = 1.0f;
     long minimum;
     long wrapped;
-    AnimTurnInfoView* found = 0;
+    AnimTurnPlugin_t* found = 0;
     unsigned int index = 0;
     long turn;
     long maximum;
-    AnimTurnInfoView* info;
+    AnimTurnPlugin_t* info;
     unsigned int i;
     if (angle == 0.0) {
         CVector3 target = object->m_target;
@@ -86,7 +65,7 @@ unsigned short CAnimCallbacks::_TurnFindTurnAnimInfo(AnimFileStateAnimList_t* li
         turn = 2670176.75f * angle;
     }
     for (i = 0; i < list->count; i++) {
-        info = list->entries[i].info;
+        info = (AnimTurnPlugin_t*)list->entries[i].data;
         wrapped = turn;
         minimum = info->minimum;
         maximum = info->maximum;
@@ -103,7 +82,7 @@ unsigned short CAnimCallbacks::_TurnFindTurnAnimInfo(AnimFileStateAnimList_t* li
     if (!found) {
         DebugMsg("Can't find turn Animation for %f!!\n", 360.0f * turn / 16777216.0f);
         for (int i = 0; i < list->count; i++) {
-            AnimTurnInfoView* info = list->entries[i].info;
+            AnimTurnPlugin_t* info = (AnimTurnPlugin_t*)list->entries[i].data;
             DebugMsg("Anim %d (%x) min %f max %f\n", i, info, 360.0f * info->minimum / 16777216.0f, 360.0f * info->maximum / 16777216.0f);
         }
     }

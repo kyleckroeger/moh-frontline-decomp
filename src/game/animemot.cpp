@@ -226,11 +226,11 @@ inline AnimStateAnimList_t* CopyStateAnimList(AnimStateAnimList_t* from) {
 }
 
 inline void CopyTransEntry(AnimTransition_t* from, AnimTransition_t* to) {
-    to->values[0] = from->values[0];
-    to->values[1] = from->values[1];
-    to->values[2] = from->values[2];
-    to->values[3] = from->values[3];
-    to->values[4] = from->values[4];
+    to->from = from->from;
+    to->to = from->to;
+    to->state = from->state;
+    to->low = from->low;
+    to->high = from->high;
     to->blob = CopyBlob(from->blob);
 }
 inline AnimTransList_t* CopyTransList(AnimTransList_t* from) {
@@ -330,33 +330,6 @@ void DMAFromARAMCallback(unsigned long) {
     end = OSGetTick();
     g_bDMAToMRAM = false;
 }
-
-struct AnimFileTransEntry_t {
-    AnimFileFormat_t* file;
-    unsigned short filenum;
-    unsigned short pad;
-    AnimTransList_t* transitions;
-};
-
-struct AnimTranTransListArray_t {
-    unsigned short count;
-    unsigned short max;
-    unsigned char field04[4];
-    AnimFileTransEntry_t entries[1];
-};
-
-struct AnimFileAnimEntry_t {
-    AnimFileFormat_t* file;
-    unsigned short id;
-    unsigned short pad;
-    AnimFilePluginData_t* data;
-};
-
-struct AnimFileStateAnimList_t {
-    unsigned short count;
-    unsigned short max;
-    AnimFileAnimEntry_t entries[1];
-};
 
 extern "C" {
 
@@ -496,11 +469,11 @@ inline void EndianSwap(AnimStateAnimList_t& list) {
         EndianSwap(list.entries[i]);
 }
 inline void EndianSwap(AnimTransition_t& item) {
-    ChangeEndian(item.values[0]);
-    ChangeEndian(item.values[1]);
-    ChangeEndian(item.values[2]);
-    ChangeEndian(item.values[3]);
-    ChangeEndian(item.values[4]);
+    ChangeEndian(item.from);
+    ChangeEndian(item.to);
+    ChangeEndian(item.state);
+    ChangeEndian(item.low);
+    ChangeEndian(item.high);
     ChangeEndian(*(unsigned int*)&item.blob);
 }
 inline void EndianSwap(AnimTransList_t& list) {

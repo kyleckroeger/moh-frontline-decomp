@@ -49,12 +49,7 @@ struct AnimChannel_t {
     unsigned char field10[120];
 };
 
-/* inferred: the list's value read at +8 */
-struct AnimFileStateAnimList_t {
-    unsigned char field00[8];
-    unsigned short value08;
-    unsigned char field0A[0xbbc - 10];
-};
+#include "game/AnimFile.h"
 
 class CAnimDatabase {
 public:
@@ -311,9 +306,9 @@ extern "C" int AnimStTransPreCheck(AnimStateOwnerView* owner, AnimObjHdr_t* obje
     if (current == 0xFFFF || current == target)
         return -1;
     g_AnimDB.GetStateAnimList(object->id, current, &_AnimSt_pStatAnimList);
-    unsigned short currentCount = _AnimSt_pStatAnimList.value08;
+    unsigned short currentAnim = _AnimSt_pStatAnimList.entries[0].id;  // the state's first animation
     g_AnimDB.GetStateAnimList(object->id, target, &_AnimSt_pStatAnimList);
-    return _AnimTranQuickScan(object, target, _AnimSt_pStatAnimList.value08, current, currentCount);
+    return _AnimTranQuickScan(object, target, _AnimSt_pStatAnimList.entries[0].id, current, currentAnim);
 }
 
 extern "C" void AnimStInitStructure(AnimStateOwnerView* owner) {

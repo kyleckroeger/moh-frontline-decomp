@@ -3056,3 +3056,4 @@ Caveats told to the user: 100% may be unreachable (declined forms, unreproducibl
 - 2026-12-06 [port hA6] shared headers: CPlayerObject m_collisions as dwi::fast_vec<CClsnInfo>; DwiContainers list::insert, link_range by value (pumhandler onto DwiContainers.h); player_constrain, player_health onto CPlayerObject.h. Image identical.
 2026-12-06 [port dB4] AnimFile.h: .emt records on one shared header (animemot x3 views, animdb, mainloop, anim_callback); image identical
 - 2026-12-06 [port hB3] CCollision own views 2 -> 0 (animated_volume via a CCollision.h/SClsnContact.h AddContact inline; projectilebullet); image identical
+2026-12-06 [port dB4] AEMS saemsstr + player defs on AEMSModuleBank.h; AnimFile.h plug-in records, transition list, query lists (14 units); image identical

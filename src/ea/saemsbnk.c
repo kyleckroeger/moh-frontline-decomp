@@ -55,26 +55,7 @@ struct SINT64 {
     unsigned int lo;
 };
 
-struct AEMSPLAYEROUTPUTSVIEW {
-    unsigned char unknown00[12];
-    short timeUsed;
-    unsigned char unknown0e[6];
-    short frameUsed;
-};
-
-struct AEMSPLAYERTABLEVIEW {
-    GAME_PTR32(int) sounds;
-    short count;
-};
-
 #include "game/AEMSModuleBank.h"
-
-struct AEMSPLAYERDEFVIEW {
-    unsigned char unknown00[8];
-    GAME_PTR32(AEMSPLAYEROUTPUTSVIEW) outputs;
-    GAME_PTR32(AEMSPLAYERTABLEVIEW) table;
-    GAME_PTR32(MODULEBANK) bank;
-};
 
 struct SNDVOICEVIEW {
     unsigned char unknown00[24];
