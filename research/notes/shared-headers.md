@@ -2583,3 +2583,19 @@ Left for the next hA agent (details: scratch/port1/hA10/notes.md):
   `*(const CVector3*)&m.row` cast (ruling 5), quaternion_matrix indexes `(const float (*)[4])&mtx.right`.
   header_change on CMatrix.h + CVector3.h + CBullet.h: 325 users, 54 relabelled, 0 failed. The by-value operator=
   no longer leaves a dead copy anywhere (the earlier note against it predates the whole-union copy).
+
+### Where hC2 stopped (2026-12-07)
+Landed (all image identical): c77c2575 (CMatrix::GetFront(CVector3&); visionseek, 3 CoverPoint units, matrix_ps),
+78ff4a0d (quaternion_matrix, box_create; bsbifunc_getpropbyid, bsbifunc_getobjinfo), 423848b2 (TibText, vector),
+Soldier_object_bounds, 8dca2ed6 (decision (al): inline costs). Own views: CVector3 39 -> 32, CMatrix 24 -> 15.
+Left (details and tried forms: scratch/port1/hC2/notes.md), all code-level on their own views:
+- CVector3: thrown_obj/thrownbullet (ConstrainVelocity FPR saves), CoverPoint_invalidate and capsule_dispatch/_2,
+  AIFilter_collisiondist (constructor-less views: FPR saves), box_sphere, box_line, box_testtriangle, plane_ctor,
+  particlesystem_cpropertyparticlesystem_dtor, AIFilter_linechecks (register colouring), bsbifunc_makenoise(_bi) (z,y,x
+  copy order), projectilebullet (a free operator+ compiles, one function's scheduling differs), AnimObjFactory (needs
+  a CVector3::EndianSwap inline), cdbgeom (own by-value operators), light (Normalize form), cdbobject_leaf (CPlane),
+  weak-copy fragments under (z5) (cdbgeom_vector, compartment_volbox, player_vec_add/_sub, box_ivolume,
+  cdbgeom_triangle_ctor/_line, particlesystem_active, AISplinePath_segment), Moh2/fiber/sphere/player_begincrouch/
+  player_beginupdate (CLine3 copy inside an inline: stores through the inline's `this`), Soldier_object_attach (hB).
+- CMatrix: the units above that also have a CMatrix view, and player_ctor (its own CPlayerObject view's 8-aligned
+  matrices: hA line). CAIFilterRealVector3 (28 own views, sizes 0xc/0x10) has no header yet.
