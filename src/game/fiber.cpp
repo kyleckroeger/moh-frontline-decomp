@@ -161,20 +161,8 @@ public:
 #include "game/IVolume.h"
 
 
-class CVolBox : public IVolume {
-public:
-    CVolBox() {}
-    virtual ~CVolBox();
-    virtual bool TestVisibility(CDrawContext&) const;
-    void SetCorners(CVector3, CVector3);
+#include "game/CVolBox.h"
 
-    float m_halfWidth;
-    float m_halfDepth;
-    float m_halfHeight;
-    /* plain vector records, 16-byte aligned (the box is a 16-aligned stack object) */
-    CVector3Base m_basis[3] __attribute__((aligned(16)));
-    CVector3Base m_center;
-};
 
 #include "game/CCDBObject.h"
 

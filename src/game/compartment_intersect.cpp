@@ -19,32 +19,11 @@ struct CVector3View {
 #include "game/CVector3.h"
 
 
-struct VECTOR3VIEW {
-    float x;
-    float y;
-    float z;
-} __attribute__((aligned(16)));
-
 #include "game/IVolume.h"
 
 
-class CVolBox : public IVolume {
-public:
-    CVolBox() {}
-    virtual ~CVolBox();
-    int TestCollision(const CVolBox&, CCollision&, bool) const;
-    void SetBasis(CVector3, CVector3, CVector3);
-    void SetCenter(CVector3);
-    void SetWidth(float);
-    void SetDepth(float);
-    void SetHeight(float);
+#include "game/CVolBox.h"
 
-    float m_halfWidth;
-    float m_halfDepth;
-    float m_halfHeight;
-    VECTOR3VIEW m_basis[3];
-    VECTOR3VIEW m_center;
-};
 
 #include "game/CPTFile.h"
 

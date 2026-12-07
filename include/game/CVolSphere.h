@@ -47,7 +47,8 @@ public:
 
     unsigned char unknown04[8];
     float m_radius;
-    CVector3 m_center;
+    // 16-aligned in the original: a stack CVolSphere realigns the frame to 16 (PathNodeList_disable, box_dispatch2)
+    CVector3 m_center __attribute__((aligned(16)));  // +0x10
 };
 
 #endif

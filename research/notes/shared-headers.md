@@ -1832,3 +1832,10 @@ non-const GetAIDoodad by bsbifunc_obstacle, SetMood).
   "SetBlend" slot (+0x24) is CCamera's AttemptUpdate; contacts are iterated over m_collisions.m_data/m_size; the
   weapon's +0x288 is CWeapon::m_fireTimer. CHierObject stays a local view on CStaticObject (no header yet).
 - scene_cmppairs onto ISceneNode.h (move_header; GetCollisionId weak copy as a weak duplicate).
+- hB5 batch 2: CVolBox.h `m_basisX` and CVolSphere.h `m_center` are `__attribute__((aligned(16)))` (offsets and
+  sizes unchanged; the classes become 16-aligned): the "Linked source sections differ" units had a stack box/sphere
+  whose frame the original realigns to 16, as their own views said. header_change: all 118 CVolBox.h and 105
+  CVolSphere.h users verify unchanged. Moved: fiber, compartment_intersect (CVolBox), PathNodeList_disable,
+  box_dispatch2, capsule_plane (CVolSphere). Left: cdbgeom_volbox_ctor: on the header the inline IVolume copies need
+  weak duplicates, so strip_unused, which then drops the file-local `separate(float, float, float, ...)` (no caller in
+  the fragment; retain_function_symbols does not keep it). Needs a build-tool way to root a local function.

@@ -94,7 +94,8 @@ public:
     float m_halfHeight;
     // three members, not an array: `new (p) CVolBox` would construct an array (a weak CVector3 constructor copy and
     // its cleanup record) where the original's AllocateBoxVolume has none (hA6, objcreate_volumes)
-    CVector3 m_basisX;                      // +0x10
+    // 16-aligned in the original: a stack CVolBox realigns the frame to 16 (fiber, compartment_intersect)
+    CVector3 m_basisX __attribute__((aligned(16)));  // +0x10
     CVector3 m_basisY;
     CVector3 m_basisZ;
     CVector3 m_center;                      // +0x40

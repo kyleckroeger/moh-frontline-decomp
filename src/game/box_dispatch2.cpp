@@ -37,29 +37,8 @@ class CAnimatedVolume;
 
 class CCSGVolume : public IVolume {};
 
-class CVolSphere : public IVolume {
-public:
-    CVolSphere(CVector3 center, float radius) : m_radius(radius), m_center(center) {}
-    virtual ~CVolSphere();
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolBox&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolSphere&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolCapsule&, CCollision&, bool) const;
-    virtual int TestCollision(const CCDBObject&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolFiber&, CCollision&, bool) const;
-    virtual int TestCollision(const CAnimatedVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CWorldVolume&, CCollision&, bool) const;
-    virtual int TestCollision(CVector3, CCollision&, bool) const;
-    virtual int TestCollision(const CLine3&, CCollision&, bool) const;
-    virtual int TestCollision(const CPlane&, CCollision&, bool) const;
-    virtual int TestCollision(const CTriangle&, CCollision&, bool) const;
+#include "game/CVolSphere.h"
 
-    unsigned char unknown04[8];
-    float m_radius;
-    CVector3 m_center;
-} __attribute__((aligned(16)));
 
 class CVolFiber : public IVolume {
 public:

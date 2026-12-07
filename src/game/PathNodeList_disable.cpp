@@ -20,17 +20,8 @@ class CMatrix;
 #include "game/IVolume.h"
 
 
-class CVolSphere : public IVolume {
-public:
-    CVolSphere() {}
-    virtual IVolume* Create() const;
-    virtual ~CVolSphere();
-    int TestCollision(const IVolume&, CCollision&, bool) const;
-    void SetCenter(CVector3);
-    void SetRadius(float);
+#include "game/CVolSphere.h"
 
-    unsigned char unknown04[28];
-} __attribute__((aligned(16)));
 
 class CAIFilterRealPosition {
 public:
