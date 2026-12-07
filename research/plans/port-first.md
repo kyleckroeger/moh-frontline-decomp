@@ -414,6 +414,18 @@ waits only on the 8 player own-view units (hA11) and the merge itself.
 (aq) Coordinator decision (reversible): CVector3's converting constructor and operator= from CVector3Base are accepted
      as this project's spelling (same code as the copies), commented in the header as not attested by the original.
 
+hB8 done 12-07 02:50 (78c3213e..6e69b3e8, 18 batches: research/tools/fixweak.py, Cheats.h (23 units), CWeaponFactory.h,
+CBulletFactory.h, BulletProperties.h, CThrownBullet.h, CProjectileBullet.h; GetSlotWeapon; objcreate_german; bullet.cpp
+onto CBullet.h). land.sh now commits only its own paths. Relaunched as hB9.
+Coordinator decisions on hB8's questions (reversible):
+(ar) __vt__19CPlayerWeaponObject (0x80187ee8): the original decides. If that address lies in the data span of the file
+     whose fragment defines IsVisible, the table goes into player_weapon_object_head's config (as item 4 placed data,
+     decision (x)). If it lies elsewhere, IsVisible is not the key function, and the header's declaration order follows
+     the owner's span.
+(as) CLightVolumeManager's size is the defining file's (24 bytes, decision (c)). Grow it and shrink the three paddings
+     (CStaticObject unknown264, CAnimObject unknown24bc, CThrownBullet unknown0d8) in ONE landing with header_change.
+     hB9 makes it and coordinates the CStaticObject part with hA11 through its notes.md before landing.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
