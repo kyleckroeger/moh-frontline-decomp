@@ -80,9 +80,9 @@ int CVolBox::TestCollision(const CPlane& plane, CCollision& collision, bool flag
     CVector3 c;
     SClsnContact contact;
     CVector3 point;
-    a.Scale(m_basis[0], m_halfWidth);
-    b.Scale(m_basis[1], m_halfDepth);
-    c.Scale(m_basis[2], m_halfHeight);
+    a.Scale(m_basisX, m_halfWidth);
+    b.Scale(m_basisY, m_halfDepth);
+    c.Scale(m_basisZ, m_halfHeight);
     contact.m_normal.Negate(plane.m_normal);
     CVector3 corner = m_center;
     corner.Sub(corner, a);

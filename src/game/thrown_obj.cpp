@@ -600,9 +600,9 @@ void CThrownObject::Init() {
     markedForDestruction = 0;
     m_state = -1;
     CVolBox* frame = m_mesh->data->box;
-    CVector3 right = frame->m_basis[0];
-    CVector3 front = frame->m_basis[1];
-    CVector3 up = frame->m_basis[2];
+    CVector3 right = frame->m_basisX;
+    CVector3 front = frame->m_basisY;
+    CVector3 up = frame->m_basisZ;
     float a = right.Length();
     float b = front.Length();
     float c = up.Length();

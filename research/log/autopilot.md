@@ -3062,3 +3062,4 @@ Caveats told to the user: 100% may be unreachable (declined forms, unreproducibl
 2026-12-06 [port dB4] FontFile.h: font views merged (font_driver, font_render, fontdraw, fontkern; 7 units); image identical
 - 2026-12-06 [port hA6] shared headers: CPlayerObject::CurrentWeapon/CurrentPlayerWeapon (guarded two-header inlines); player_weapon onto CPlayerObject.h. Image identical.
 - 2026-12-06 [port hA6] shared headers: impact_dtor onto CVector3.h/ISceneNode.h/CPlayerObject.h (CVector3 float Add/Sub inlines). Image identical.
+- 2026-12-06 [port hB3] CVolBox basis as three members; bsbifunc_asweapon, objcreate_destroy, player_transform onto CSoldierObject.h; animated_volume, player_ctor onto CVolBox.h; try_header fixes; image identical

@@ -55,9 +55,9 @@ void CVolBox::TransformedCopy(const IVolume& volume, const CMatrix& matrix) {
     m_halfWidth = other.m_halfWidth;
     m_halfDepth = other.m_halfDepth;
     m_halfHeight = other.m_halfHeight;
-    matrix.TransformVector(m_basis[0], other.m_basis[0]);
-    matrix.TransformVector(m_basis[1], other.m_basis[1]);
-    matrix.TransformVector(m_basis[2], other.m_basis[2]);
+    matrix.TransformVector(m_basisX, other.m_basisX);
+    matrix.TransformVector(m_basisY, other.m_basisY);
+    matrix.TransformVector(m_basisZ, other.m_basisZ);
     matrix.TransformPoint(m_center, other.m_center);
 }
 
@@ -70,9 +70,9 @@ CVolBox& CVolBox::operator=(const CVolBox& other) {
         m_halfWidth = other.m_halfWidth;
         m_halfDepth = other.m_halfDepth;
         m_halfHeight = other.m_halfHeight;
-        m_basis[0] = other.m_basis[0];
-        m_basis[1] = other.m_basis[1];
-        m_basis[2] = other.m_basis[2];
+        m_basisX = other.m_basisX;
+        m_basisY = other.m_basisY;
+        m_basisZ = other.m_basisZ;
         m_center = other.m_center;
     }
     return *this;

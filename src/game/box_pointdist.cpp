@@ -53,9 +53,9 @@ public:
 
 float BoxPointSqrDistance(const CVector3& rkPoint, const CVolBox& rkBox, float* pfBParam0, float* pfBParam1, float* pfBParam2) {
     CMatrix kMat;
-    kMat.SetRight(rkBox.m_basis[0]);
-    kMat.SetFront(rkBox.m_basis[1]);
-    kMat.SetUp(rkBox.m_basis[2]);
+    kMat.SetRight(rkBox.m_basisX);
+    kMat.SetFront(rkBox.m_basisY);
+    kMat.SetUp(rkBox.m_basisZ);
     kMat.SetPos(rkBox.m_center);
     kMat.Inverse();
     CVector3 kClosest;

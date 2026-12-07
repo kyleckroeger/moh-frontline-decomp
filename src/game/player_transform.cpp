@@ -26,10 +26,8 @@ public:
     int m_value100;
 };
 
-class CSoldierObject {
-public:
-    void RemoveWeapons();
-};
+#include "game/CSoldierObject.h"
+
 
 class CPlayerWeaponObject;
 

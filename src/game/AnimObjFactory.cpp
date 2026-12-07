@@ -627,9 +627,9 @@ __declspec(weak) void CVolBox::EndianSwap() {
     ::EndianSwap(m_halfWidth, true);
     ::EndianSwap(m_halfDepth, true);
     ::EndianSwap(m_halfHeight, true);
-    m_basis[0].EndianSwap();
-    m_basis[1].EndianSwap();
-    m_basis[2].EndianSwap();
+    m_basisX.EndianSwap();
+    m_basisY.EndianSwap();
+    m_basisZ.EndianSwap();
     m_center.EndianSwap();
 }
 

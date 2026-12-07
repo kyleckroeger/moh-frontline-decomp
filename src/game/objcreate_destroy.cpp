@@ -83,10 +83,8 @@ extern CScene g_scene;
 
 class CAnimObject;
 
-class CSoldierObject {
-public:
-    void CleanUp();
-};
+#include "game/CSoldierObject.h"
+
 
 class CAnimObjectFactory {
 public:

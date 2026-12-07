@@ -134,14 +134,8 @@ public:
 #include "game/IVolume.h"
 
 
-class CVolBox : public IVolume {
-public:
-    CVolBox() {}
-    virtual IVolume* Create() const;
-    virtual ~CVolBox();
+#include "game/CVolBox.h"
 
-    unsigned char unknown04[76];
-} __attribute__((aligned(8)));
 
 #include "game/CVolCapsule.h"
 

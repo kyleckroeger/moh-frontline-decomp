@@ -1,19 +1,17 @@
 unit	source	status	detail
-animated_volume	scratch/try/animated_volume/src/animated_volume.cpp	lost	Stripped object is not one compiler object: @164
-box_create	scratch/try/box_create/src/box_create.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\box_create.cpp # ------------------------------ #      73: m_vectors[0] = other.m_basis[0];
+animated_volume	scratch/try/animated_volume/src/animated_volume.cpp	lost	Stripped object is not one compiler object: @165
 box_dispatch	scratch/try/box_dispatch/src/box_dispatch.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\box_dispatch.cpp # --------------------------------
 box_dtor	scratch/try/box_dtor/src/box_dtor.cpp	lost	Pool item differs from the original: box_dtor .sdata2+0x0
-box_ivolume	scratch/try/box_ivolume/src/box_ivolume.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\box_ivolume.cpp # ------------------------------- #     130: const CMatrix& ma = m_basis;
+box_ivolume	scratch/try/box_ivolume/src/box_ivolume.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\box_ivolume.cpp # ------------------------------- #     126: const CMatrix& ma = m_basisX;
 box_linedist	scratch/try/box_linedist/src/box_linedist.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\box_linedist.cpp # -------------------------------- #      80: CVector3 kPmE(rkPnt[0] - rkBox.Extent(0), rkPnt[1] - rkBox.Extent(1), rkPnt[2] - rkBox.Extent(2));
 cdbgeom_volbox	scratch/try/cdbgeom_volbox/src/cdbgeom_volbox.cpp	lost	Compiled source bytes differ: cdbgeom_volbox .text
 cdbgeom_volbox_ctor	scratch/try/cdbgeom_volbox_ctor/src/cdbgeom_volbox_ctor.cpp	lost	Unexpected compiler function set
 cdbobject_intersect	scratch/try/cdbobject_intersect/src/cdbobject_intersect.cpp	lost	Compiled source bytes differ: cdbobject_intersect .text
-cdbobject_trigroups	scratch/try/cdbobject_trigroups/src/cdbobject_trigroups.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\cdbobject_trigroups.cpp # --------------------------------------- #     239: r2 = box.m_basis.m_row[2];
-compartment_intersect	scratch/try/compartment_intersect/src/compartment_intersect.cpp	lost	Stripped object is not one compiler object: @39
+compartment_intersect	scratch/try/compartment_intersect/src/compartment_intersect.cpp	lost	Trimmed data cuts through a compiler object
 compartment_nodeshadows	scratch/try/compartment_nodeshadows/src/compartment_nodeshadows.cpp	lost	Unexpected compiler function set
 compartment_volbox	scratch/try/compartment_volbox/src/compartment_volbox.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVolBox.h #    From: ..\src\compartment_volbox.cpp # --------------------------------------
-fiber	scratch/try/fiber/src/fiber.cpp	lost	Stripped object is not one compiler object: @298
-hierobject	scratch/try/hierobject/src/hierobject.cpp	lost	Stripped object is not one compiler object: @516
+fiber	scratch/try/fiber/src/fiber.cpp	lost	Trimmed data cuts through a compiler object
+hierobject	scratch/try/hierobject/src/hierobject.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\hierobject.cpp # ------------------------------ #     960: CVector3 a(source->m_basisX[0]);
 objcreate_collvol	scratch/try/objcreate_collvol/src/objcreate_collvol.cpp	lost	Unexpected compiler function set
 objcreate_german	scratch/try/objcreate_german/src/objcreate_german.cpp	lost	Unexpected compiler function set
 objcreate_swap	scratch/try/objcreate_swap/src/objcreate_swap.cpp	lost	Unexpected compiler function set

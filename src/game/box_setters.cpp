@@ -40,9 +40,9 @@ void CVolBox::SetCorners(CVector3 a, CVector3 b) {
     float dx = m_center.x - a.x;
     float dy = m_center.y - a.y;
     float dz = m_center.z - a.z;
-    float t = m_basis[2].x * dx + m_basis[2].y * dy + m_basis[2].z * dz;
-    float h = m_basis[1].x * dx + m_basis[1].y * dy + m_basis[1].z * dz;
-    float w = m_basis[0].x * dx + m_basis[0].y * dy + m_basis[0].z * dz;
+    float t = m_basisZ.x * dx + m_basisZ.y * dy + m_basisZ.z * dz;
+    float h = m_basisY.x * dx + m_basisY.y * dy + m_basisY.z * dz;
+    float w = m_basisX.x * dx + m_basisX.y * dy + m_basisX.z * dz;
     double fw = __fabs(w);
     double fh = __fabs(h);
     double ft = __fabs(t);
@@ -64,9 +64,9 @@ void CVolBox::SetWidth(float width) {
 }
 
 void CVolBox::SetBasis(CVector3 x, CVector3 y, CVector3 z) {
-    m_basis[0] = x;
-    m_basis[1] = y;
-    m_basis[2] = z;
+    m_basisX = x;
+    m_basisY = y;
+    m_basisZ = z;
 }
 
 void CVolBox::SetCenter(CVector3 center) {

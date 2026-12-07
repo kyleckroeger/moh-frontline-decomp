@@ -1639,3 +1639,23 @@ Its CVector3 view's `Add(float, float, float)`/`Sub(float, float, float)` go int
 (0.0f first), while as inline arguments they stay. All 293 CVector3.h users verify. Then ISceneNode.h and CPlayerObject.h
 via move_header (relabelled; the camera through a Q5 cast to its CCameraView): **1 moved** through the whole chain.
 Moh2 stays: its CVector3 view is 16-aligned without w (data layout), as cdbobject_leaf's.
+
+### CSoldierObject and CVolBox moves, try_header fixes (2026-12-06, hB3)
+
+- **With m_skinned/m_head typed, 3 more units onto CSoldierObject.h:** bsbifunc_asweapon, objcreate_destroy,
+  player_transform. Still failing on CSoldierObject.h: Soldier_object/Soldier_object_bone (their GetEmitterTable is
+  `m_skinned.m_skeleton`: the table's count/names are CharSkel_t's bonecount/bones, a bone's name its 16 leading
+  bytes), bsbifunc_mood (pooled .sdata2), bsbifunc_obstacle (the original emits CSoldierObject::GetAIDoodad's weak
+  copy here), animintf (weak TriggerScriptEvent).
+- try_header.py: the pointee-type rename (a view member typed as its own view where the header has another type)
+  no longer renames a type that is a shared class (it turned projectilebullet's whole CVector3 view into
+  SClsnContact); such a member is read through a cast instead (tested: the pre-move projectilebullet now moves
+  automatically with `*((CVector3*)collision.m_contacts)`).
+- **CVolBox's basis is three members** (`m_basisX/Y/Z` at +0x10/+0x20/+0x30; GetAxis reads `(&m_basisX)[i]`): hA6
+  found that the `CVector3 m_basis[3]` array makes `new (p) CVolBox` construct an array (a weak CVector3 constructor
+  copy and its cleanup record) the original doesn't have. Every CVolBox.h user's `m_basis[k]` renamed (42 users
+  verified); try_header renames a view's constant `m_basis[k]` the same way. **2 more moved:** animated_volume,
+  player_ctor. objcreate_collvol/_german/_swap still differ: with the header, `new (p) CVolBox` (the class's
+  placement new) gets a cleanup that calls the global operator delete (`__dl__FPv`) and stops referencing
+  `__vt__7IVolume` (their views: `IVolume() {}` and a non-inline `virtual ~IVolume()`, global placement new); an
+  explicit `IVolume() {}` in IVolume.h alone doesn't change that. Left for the next agent.

@@ -222,9 +222,9 @@ float GetDistanceFromPlane(const CPlane&, const CVolCapsule&);
    (arguments evaluated right to left), and the centre row is copied last. */
 inline float GetDistanceFromPlane(const CPlane& plane, const CVolBox& box) {
     CVector3 r0, r1, r2;
-    r2 = box.m_basis[2];
-    r1 = box.m_basis[1];
-    r0 = box.m_basis[0];
+    r2 = box.m_basisZ;
+    r1 = box.m_basisY;
+    r0 = box.m_basisX;
     CVector3 proj(r0.Dot(plane.m_normal), r1.Dot(plane.m_normal), r2.Dot(plane.m_normal));
     float width = (float)fabs(proj.x);
     float depth = (float)fabs(proj.y);

@@ -96,15 +96,8 @@ public:
     unsigned char unknown04[28];
 };
 
-class CVolBox : public IVolume {
-public:
-    CVolBox() {}
-    virtual ~CVolBox();
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-
-    unsigned char unknown04[76];
-} __attribute__((aligned(8))); /* it holds 8-aligned vectors */
+#include "game/CVolBox.h"
+ /* it holds 8-aligned vectors */
 
 #include "game/ObjLocationCollision.h"
 

@@ -112,7 +112,7 @@ int CVolBox::TestCollision(const CVolSphere& sphere, CCollision& collision, bool
     const CVector3& center = sphere.GetCenter();
     CVector3 diff;
     diff.Sub(center, m_center);
-    CVector3 local(m_basis[0].Dot(diff), m_basis[1].Dot(diff), m_basis[2].Dot(diff));
+    CVector3 local(m_basisX.Dot(diff), m_basisY.Dot(diff), m_basisZ.Dot(diff));
     CVector3 normal;
     bool outside;
     float maxDist;
@@ -201,15 +201,15 @@ int CVolBox::TestCollision(const CVolSphere& sphere, CCollision& collision, bool
         if (result == 2) {
             SClsnContact contact;
             contact.m_depth = separation;
-            float zx = m_basis[2].d.c.x;
-            float yx = m_basis[1].d.c.x;
-            float xx = m_basis[0].d.c.x;
-            float zy = m_basis[2].d.c.y;
-            float yy = m_basis[1].d.c.y;
-            float xy = m_basis[0].d.c.y;
-            float zz = m_basis[2].d.c.z;
-            float yz = m_basis[1].d.c.z;
-            float xz = m_basis[0].d.c.z;
+            float zx = m_basisZ.d.c.x;
+            float yx = m_basisY.d.c.x;
+            float xx = m_basisX.d.c.x;
+            float zy = m_basisZ.d.c.y;
+            float yy = m_basisY.d.c.y;
+            float xy = m_basisX.d.c.y;
+            float zz = m_basisZ.d.c.z;
+            float yz = m_basisY.d.c.z;
+            float xz = m_basisX.d.c.z;
             contact.m_normal.d.c.x = xx * normal.d.c.x + yx * normal.d.c.y + zx * normal.d.c.z;
             contact.m_normal.d.c.y = xy * normal.d.c.x + yy * normal.d.c.y + zy * normal.d.c.z;
             contact.m_normal.d.c.z = xz * normal.d.c.x + yz * normal.d.c.y + zz * normal.d.c.z;

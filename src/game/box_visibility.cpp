@@ -61,7 +61,7 @@ bool CVolBox::TestVisibility(CDrawContext& context) const {
         float nx = plane->m_normal.x;
         float ny = plane->m_normal.y;
         float nz = plane->m_normal.z;
-        CVector3 proj(m_basis[0].x * nx + m_basis[0].y * ny + m_basis[0].z * nz, m_basis[1].x * nx + m_basis[1].y * ny + m_basis[1].z * nz, m_basis[2].x * nx + m_basis[2].y * ny + m_basis[2].z * nz);
+        CVector3 proj(m_basisX.x * nx + m_basisX.y * ny + m_basisX.z * nz, m_basisY.x * nx + m_basisY.y * ny + m_basisY.z * nz, m_basisZ.x * nx + m_basisZ.y * ny + m_basisZ.z * nz);
         float a0 = (float)fabs(proj.x);
         float a1 = (float)fabs(proj.y);
         float a2 = (float)fabs(proj.z);

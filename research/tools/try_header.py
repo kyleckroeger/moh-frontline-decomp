@@ -953,7 +953,8 @@ VECTOR_MEMBERS["CBullet"] = {0x30: "m_position", 0x40: "m_prevPosition"}
 VIEW_REWRITES["CBullet"] = _canim_view("CBullet")
 
 # CVolBox (2026-12-06, hB)
-OFFSET_NAMES["CVolBox"] = {0x4: "m_halfWidth", 0x8: "m_halfDepth", 0xc: "m_halfHeight", 0x10: "m_basis", 0x40: "m_center"}
+OFFSET_NAMES["CVolBox"] = {0x4: "m_halfWidth", 0x8: "m_halfDepth", 0xc: "m_halfHeight", 0x10: "m_basisX", 0x20: "m_basisY",
+                           0x30: "m_basisZ", 0x40: "m_center"}
 VECTOR_MEMBERS["CVolBox"] = {0x40: "m_center"}
 
 
@@ -975,6 +976,8 @@ def _volbox_half(out, view):
 
 def _volbox_view(out, view, path=None):
     out = _volbox_half(out, view)
+    # the basis is three members (hB3): a view's basis array's constant elements take their names
+    out = re.sub(r"\bm_basis\[([012])\]", lambda m: "m_basis" + "XYZ"[int(m.group(1))], out)
     return _canim_view("CVolBox")(out, view, path)
 
 
@@ -1003,7 +1006,10 @@ def _ptr_members(out, cls, path):
         t = typ.rstrip("*").strip()
         if t == want or t in ("void", "char", "int"):
             continue
+        # rename the view's own pointee type to the header's, unless it is a shared class (a file's CVector3
+        # view at that offset is not a view of the contact: hB3, projectilebullet)
         if re.search(r"^\s*(?:class|struct)\s+" + t + r"\b[^;]*\{", out, re.M) \
+                and not (HEADER_DIR / "game" / f"{t}.h").exists() \
                 and not re.search(r"^\s*(?:class|struct)\s+" + want + r"\b[^;{]*\{", out, re.M):
             out = re.sub(r"\b" + t + r"\b", want, out)
             seen = set()

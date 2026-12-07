@@ -50,7 +50,7 @@ public:
     float GetDepth() const;
     // View-only inline accessors (no symbol in the original; ruling 11): names inferred from box_line,
     // box_sphere, box_testtriangle, box_visibility (GetAxis) and cdbgeom_triangle_line, box_linedist (GetCenter)
-    CVector3 GetAxis(int i) const { return m_basis[i]; }
+    CVector3 GetAxis(int i) const { return (&m_basisX)[i]; }
     CVector3 GetCenter() const { return m_center; }
     void SetWidth(float);
     void SetDepth(float);
@@ -63,7 +63,11 @@ public:
     float m_halfWidth;                      // +0x4
     float m_halfDepth;
     float m_halfHeight;
-    CVector3 m_basis[3];                    // +0x10
+    // three members, not an array: `new (p) CVolBox` would construct an array (a weak CVector3 constructor copy and
+    // its cleanup record) where the original's AllocateBoxVolume has none (hA6, objcreate_volumes)
+    CVector3 m_basisX;                      // +0x10
+    CVector3 m_basisY;
+    CVector3 m_basisZ;
     CVector3 m_center;                      // +0x40
 };
 
