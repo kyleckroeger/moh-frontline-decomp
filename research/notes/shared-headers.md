@@ -3594,3 +3594,9 @@ before. Left: publisher_setsubject (IObserver::SetSubject is a member template t
 lacks), publisher (defines ISubject/IObserver; ISceneNode.h's ISubject lacks NotifyObservers and declares
 IDestructible::Destroy inline), static_obj_setlight, thrownbullet, mainloop: their original files have no table, so
 they can't include DwiHashMap.h; their CPublisher views declare only the static functions (no layout).
+
+### PlacementNew.h (hB12, 2026-12-07)
+New include/game/PlacementNew.h: the global inline placement operator new, with DwiContainers.h's GAME_HOST_LIBC guard
+(on PC it comes from <new>). DwiContainers.h includes it (188 includers exact). The 11 units that defined their own
+copy without the guard (a PC redefinition against <new>) include it instead: alarm, AnimObjFactory, compartment_init,
+dmesh, light, objcreate_swap, scene_list_reserve, staticmesh, staticobjfactory, UserInterface_init, world_volume.

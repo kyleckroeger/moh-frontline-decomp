@@ -10,7 +10,7 @@
 // the +108 item.
 #include "game/LevelFileContents.h"
 extern "C" int sprintf(char*, const char*, ...);
-inline void* operator new(unsigned long, void* p) { return p; }
+#include "game/PlacementNew.h"
 
 void* DWI_alloc(const char*, int, int);
 #include "game/CFont.h"

@@ -15,7 +15,7 @@
 // scene_list_extent. The rest of the file is not part of this unit.
 extern "C" void MEM_free(void*);
 void* DWI_allocalign(const char*, int, int, int);
-inline void* operator new(unsigned long, void* p) { return p; }
+#include "game/PlacementNew.h"
 
 #include "game/ISceneNode.h"
 

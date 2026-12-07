@@ -272,9 +272,7 @@ public:
 
 #include "game/CAnimObjectFactory.h"
 
-inline void* operator new(unsigned long, void* place) {
-    return place;
-}
+#include "game/PlacementNew.h"
 
 #define AT(type, o, off) (*(type*)((char*)(o) + (off)))
 

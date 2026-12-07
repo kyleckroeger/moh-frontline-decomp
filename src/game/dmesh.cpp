@@ -145,7 +145,7 @@ struct DMRenderObject_T {
 
 #include "game/CDMesh.h"
 
-inline void* operator new(unsigned long, void* place) { return place; }
+#include "game/PlacementNew.h"
 
 extern "C" int stricmp(const char*, const char*);
 extern "C" void* memcpy(void*, const void*, unsigned long);

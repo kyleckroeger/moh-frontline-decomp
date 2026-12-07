@@ -110,7 +110,7 @@ public:
 #include "game/CScene.h"
 
 extern CScene g_scene;
-inline void* operator new(unsigned long, void* p) { return p; }
+#include "game/PlacementNew.h"
 void* DWI_alloc(const char*, int, int);
 
 /* inferred: the GX light object and colour */

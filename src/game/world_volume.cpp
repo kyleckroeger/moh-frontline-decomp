@@ -28,7 +28,7 @@
 // (empty the list by swapping it with an empty one); it is stripped at link, as in the original.
 extern "C" void MEM_free(void*);
 void* DWI_allocalign(const char*, int, int, int);
-inline void* operator new(unsigned long, void* p) { return p; }
+#include "game/PlacementNew.h"
 
 class CCollision;
 class CTriangle;

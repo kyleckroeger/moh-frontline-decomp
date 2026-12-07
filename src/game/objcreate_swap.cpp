@@ -41,9 +41,7 @@ class CStaticObject;
 class CHierObject;
 class BSObject;
 
-inline void* operator new(unsigned long, void* place) {
-    return place;
-}
+#include "game/PlacementNew.h"
 
 
 #include "game/CVector3.h"

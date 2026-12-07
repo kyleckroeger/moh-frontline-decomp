@@ -40,7 +40,7 @@
 #include "game/LevelFileContents.h"
 extern "C" void* bsearch(const void*, const void*, unsigned long, unsigned long, int (*)(const void*, const void*));
 
-inline void* operator new(unsigned long, void* p) { return p; }
+#include "game/PlacementNew.h"
 class CDrawContext;
 #include "game/CStaticMesh.h"
 

@@ -251,7 +251,7 @@ static inline unsigned char* GetPalette(Shape* shape) {
     return 0;
 }
 
-inline void* operator new(unsigned long, void* p) { return p; }
+#include "game/PlacementNew.h"
 
 static inline int IsWrapped(unsigned int f) { unsigned int x = f & 8; return (-x | x) >> 31; }
 static inline void WriteCP(char* p, char reg, unsigned long v) {

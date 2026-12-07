@@ -12,7 +12,7 @@
 // out-of-line constructor; deriving it from CVector3 (16 bytes, 8-aligned) is inferred.
 extern "C" void MEM_free(void*);
 void* DWI_allocalign(const char*, int, int, int);
-inline void* operator new(unsigned long, void* p) { return p; }
+#include "game/PlacementNew.h"
 
 struct BSObject;
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);

@@ -15,7 +15,7 @@ void GXInitTexObj(void*, void*, unsigned short, unsigned short, GXTexFmt, GXTexW
 void GXInitTexObjCI(void*, void*, unsigned short, unsigned short, GXCITexFmt, GXTexWrapMode, GXTexWrapMode, unsigned char, unsigned long);
 void GXInitTlutObj(void*, void*, GXTlutFmt, unsigned short);
 }
-inline void* operator new(unsigned long, void* p) { return p; }
+#include "game/PlacementNew.h"
 template <class T> void offsetPtr(T*&, int);
 
 #include "game/ShapeFile.h"
