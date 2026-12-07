@@ -85,6 +85,10 @@ public:
     bool m_projectionValid;
     bool m_flag143;
     unsigned char unknown144[12];
+    // +0x150 the ten clipping planes. In the original these are a CFrustum member (Transform__8CFrustumFRC7CMatrix,
+    // Set__8CFrustumFRC7CCameraR7CScreenR9CViewport are camera.cpp symbols; camera.cpp's view holds them so). Declared
+    // as a plain array here because a CFrustum member, with or without a user-declared destructor, makes player_ctor
+    // emit a weak __dt__8CFrustumFv the original lacks (decision (bb), tried by hA12 and hA13).
     CPlane m_planes[10];
     BSObject* m_script;
     int m_viewport;                        // +0x294 the viewport index (mainloop_game SetViewports)

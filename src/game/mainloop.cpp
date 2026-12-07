@@ -169,27 +169,8 @@ public:
     void Reset();
 };
 
-class CWorldObject {
-public:
-    struct SAcquireSet {
-        int ids[4];
-    };
-    CWorldObject();
-    virtual void MarkForDestruction(int);
-    virtual ~CWorldObject();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    void Acquire(const SAcquireSet&, bool);
-    CCompartment* GetCompartment(int);
+#include "game/CWorldObject.h"
 
-    ISceneNode* m_node04;
-    ISceneNode* m_node08;
-    unsigned char unknown00c[188];
-    int m_pending;
-    unsigned char unknown0cc[156];
-    float m_loaded;
-    int m_total;
-};
 CWorldObject::SAcquireSet g_idSet = {{0, 1, 2, 3}};
 
 #include "game/ISceneNode.h"
@@ -350,13 +331,13 @@ void Gameloop_Restart() {
     BSUtilInitScriptingSystem(true);
     FindPlayerStartTriggerAndCreatePlayer(true, 0);
     LoadLevelSettings();
-    while (g_pWorld->m_pending > 0) {
+    while (g_pWorld->m_requests.m_count > 0) {
         UpdateREAL();
         SoundSync();
         g_pWorld->BeginUpdate(1.0f);
     }
-    g_pWorld->m_node08 = 0;
-    g_pWorld->m_node04 = 0;
+    g_pWorld->m_sceneNext = 0;
+    g_pWorld->m_scenePrev = 0;
     g_scene.SetWorld(g_pWorld);
     MUSIC_Start(0, 500, 0);
     g_SoundSchedule.Init();
@@ -428,8 +409,8 @@ static inline void SetupCamera(CCamera* camera, float fov) {
 }
 
 static inline float LoadFraction(CWorldObject* world) {
-    if (world->m_total != 0)
-        return world->m_loaded / (float)(world->m_total * 2);
+    if (world->m_pending != 0)
+        return world->m_progress / (float)(world->m_pending * 2);
     return 0.0f;
 }
 
@@ -550,7 +531,7 @@ void Gameloop_Init(void (*progress)(CSprite*, CSprite*, float), CSprite* backgro
     progress(0, bar, 0.8f);
     progress(0, bar, 0.8f);
     g_scene.SetWorld(g_pWorld);
-    while (g_pWorld->m_pending > 0) {
+    while (g_pWorld->m_requests.m_count > 0) {
         UpdateREAL();
         g_pWorld->BeginUpdate(1.0f);
         progress(0, bar, 0.2f * LoadFraction(g_pWorld) + 0.8f);

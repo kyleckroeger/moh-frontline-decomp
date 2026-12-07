@@ -29,7 +29,6 @@ class CBullet;
 #include "game/ISceneNode.h"
 
 class CAIFilterObject;
-class CWorldObject;
 class CExplosion;
 enum EScriptBulletType {};
 
@@ -51,18 +50,8 @@ public:
 
 #include "game/CVolSphere.h"
 
-class CWorldObject {
-public:
-    void HandleExplosion(const CExplosion&);
-};
-
-class CScene {
-public:
-    void VisitAllNodesInVolume(dwi::IVisitor<ISceneNode>&, const IVolume&, ISceneNode::EVolumeType, bool);
-
-    unsigned char unknown000[24];
-    CWorldObject* m_worldObject;
-};
+#include "game/CWorldObject.h"
+#include "game/CScene.h"
 
 /* inferred: the hit event's block (BS_STRUCT_HitByBulletInfo_struct) */
 struct BS_STRUCT_HitByBulletInfo_struct {
@@ -128,8 +117,8 @@ CExplosion::CExplosion(CScene& scene, CVector3 position, float radius, float str
       data40(flag) {
     MakeNoise(0, 0, position, 52, strength * 6.0, true, 5);
     scene.VisitAllNodesInVolume(*this, m_sphere, (ISceneNode::EVolumeType)0, true);
-    if (scene.m_worldObject)
-        scene.m_worldObject->HandleExplosion(*this);
+    if (scene.m_world)
+        static_cast<CWorldObject*>(scene.m_world)->HandleExplosion(*this);
 }
 
 CExplosion::~CExplosion() {

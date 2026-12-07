@@ -39,25 +39,8 @@ class IMovingSceneNode;
 
 
 
-class CWorldObject {
-public:
-    struct SAcquireSet {
-        int a;
-        int b;
-        int c;
-        int d;
-    };
-    void Acquire(const SAcquireSet&, bool);
-};
-
-class CScene {
-public:
-    unsigned char unknown00[24];
-    CWorldObject* m_world;
-    unsigned char unknown1c[4];
-
-    void Acquire(const CWorldObject::SAcquireSet& set) { m_world->Acquire(set, true); }
-};
+#include "game/CWorldObject.h"
+#include "game/CScene.h"
 
 extern CScene g_scene;
 
@@ -117,7 +100,7 @@ inline void EnterTrigger(BSGO_Basic* object, unsigned short entry, bool restore)
         case 0x4d078f23:
             if (!restore) {
                 const CWorldObject::SAcquireSet set = {((BPDAcquireRecord*)g_pTriggerObjects[index].core)->acquire[0], ((BPDAcquireRecord*)g_pTriggerObjects[index].core)->acquire[1], ((BPDAcquireRecord*)g_pTriggerObjects[index].core)->acquire[2], ((BPDAcquireRecord*)g_pTriggerObjects[index].core)->acquire[3]};
-                g_scene.Acquire(set);
+                static_cast<CWorldObject*>(g_scene.m_world)->Acquire(set, true);
             }
             break;
         }

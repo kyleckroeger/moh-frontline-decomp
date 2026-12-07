@@ -73,6 +73,12 @@ docs/PortReadiness.md.
      offset). CDMesh::Init rebases it in place with `*vertex += (unsigned long)this`
      (src/game/dmesh.cpp:324-329), which is a pointer-in-int on the PC. Convert the vertices
      from this record at load, so that the rebase never runs on a 64-bit pointer.
+   - `MotionKey`, include/game/MotionData.h:24 (32 bytes: a 16-byte CVector3 and a CQuaternion;
+     `count` of them follow the 16-byte MotionData header). CHierObject::SwapOut
+     (src/game/hierobject.cpp:769) points `m_keys` at them in place as CStaticObject's nested
+     runtime `MotionFrame` (include/game/CStaticObject.h:48, same layout), through a cast between
+     unrelated types (pc-hazards.md, hierobject). Convert the keys into native MotionFrames at load
+     (byte order included) and point m_keys at those (decision (az)).
 4. **WeaponProperties +0x28** (include/game/WeaponProperties.h:34, `GAME_PTR32(CStaticMesh) mesh`).
    LoadWeaponObjects (src/game/weaponfactory.cpp:408, 414, 417) first stores a record index or -1
    there through `(CStaticMesh*)j`. It reads the value back with `(int)props[i].mesh` (line 423)
