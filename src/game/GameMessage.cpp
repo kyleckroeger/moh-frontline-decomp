@@ -63,118 +63,7 @@ public:
     unsigned char unknown96[2];
 };
 
-class CShellMenu {
-public:
-    bool bIsShellOn();
-    void TurnShellOff();
-    void ChangeNewGameSignStatus();
-    void Set_currentMission(unsigned int);
-    void Set_currentStage(unsigned int);
-    unsigned int Get_currentMission();
-    unsigned int Get_currentStage();
-    unsigned char Get_currentControllerSetting();
-    void Set_currentControllerSetting(unsigned char);
-    unsigned char Get_currentDifficulty();
-    void Set_currentDifficulty(unsigned char);
-    bool MemoryCardQueryPort(int);
-    int MemoryCardIsFormated(int);
-    int FadeTheVolume(int);
-    bool MemoryCardFormat(int);
-    bool MemoryCardArePrefsPresent(int);
-    int MemoryCardSaveGameSize();
-    int MemoryCardSavePrefsSize();
-    int MemoryCardFreeSpace(int);
-    void MemoryCardRewindSaveGameList(int);
-    int MemoryCardGetNextSaveGame(int, unsigned int*, unsigned int*, char*);
-    int MemoryCardSaveGame(int, int, char*);
-    int MemoryCardLoadGame(int, unsigned int);
-    void* GetCumulativeStats();
-    void* GetLevelStats();
-    void SetMoviePlaytime();
-    int PassMedalStatusToIStudio(int*);
-    char* GetWeaponMessage();
-    char* GetEvalMessage();
-    int PassLevelsCompletedToIStudio(int*);
-    int PassLevelsRatingsToIStudio(int*);
-    void PlayBriefingMovie(int);
-    void PlayRewardMovie(int);
-    int PassSecretsToIStudio(int*);
-    void SetIndividualSecretsStatus(int, int);
-    bool GetGalleryMoviesUnlocked(int*, int*);
-    void PlayGalleryMovie(int, int, int, int);
-    void ResetShell();
-    int PassAudioSettingToIStudio(int*);
-    void SetupAudioSettings(int*);
-    bool CheckIfValidPassword(char*);
-    char* GetWeaponMessageForTotalStats();
-    char* GetEvalMessageForTotalStats();
-    void NullOutJournalSpritesFromLibrary();
-    int PassControllerOptionsSettingToIStudio(int*);
-    void SetupControllerOptionsSettings(int*);
-    void SetSoundFXValue(int);
-    void SetMusicValue(int);
-    void ResetAudio();
-    void PlayShellSound(int);
-    bool GetSKUMode();
-    int MemoryCardGetMaxBlocks(int);
-    bool MemoryCardDeleteSaveGame(int, unsigned int);
-    bool MemoryCardIs8KSectorSize(int);
-    bool MemoryCardIsEncodingCorrect(int);
-    bool MemoryCardIsAnyObjectInSlot(int);
-    int MemoryCardNumFilesFree(int);
-    void MemoryCardGetCorruptFileName(char*, int);
-    void SetupPlayersAdvancedMultiPlayerSettings(int, int*);
-    void PassPlayersAdvancedMultiPlayerSettingToIStudio(int, int*);
-    void PassPlayersMultiPlayerName(int, char*);
-    void SetupPlayersMultiPlayerName(int, char*);
-    void PassPlayersModelAndTeamColorSettingForMultiplayer(int, int*);
-    void SetupPlayersModelAndTeamColorSettingForMultiplayer(int, int*);
-    int PassPlayersMultiPlayerControllerValue(int);
-    void SetupPlayersMultiPlayerControllerValue(int, int);
-    int PassMultiPlayerLevelSettingsToIStudio(int*);
-    void SetupMultiPlayerLevelSettings(int*);
-    void Pass_ActiveWindowsToIStudio(int*);
-    void SetActivePlayers(int*);
-    void Save_ActiveWindowsFromIStudio(int*);
-    void PassMP_StatsToIStudio(int, int*);
-    void PassMP_PrefWeaponNameToIStudio(int, char*);
-    void PassMP_PrefTargetToIStudio(int, char*);
-    void PassMP_PrefHitLocationToIStudio(int, char*);
-    void ResetMPPlayersStats();
-    int Get_NumPlayers();
-
-    unsigned char unknown0000[12];
-    unsigned char m_lastMission;
-    unsigned char m_lastStage;
-    unsigned char unknown000e;
-    unsigned char m_retryAvailable;
-    unsigned char unknown0010[520];
-    unsigned char m_flag536_0 : 1;
-    unsigned char m_flag536_1 : 1;
-    unsigned char m_flag536_2 : 1;
-    unsigned char m_flag536_3 : 1;
-    unsigned char unknown536 : 4;
-    unsigned char unknown0219[3];
-    int m_language;
-    unsigned char unknown0220[52];
-    unsigned char m_value596;
-    unsigned char unknown0255[4539];
-    int m_multiplayer;
-    unsigned char unknown1414[8];
-    int m_value5148;
-    int m_value5152;
-    unsigned char unknown1424[1398];
-    bool m_moviePlaying;
-    bool m_rewardMovie;
-    unsigned char unknown199c[8];
-    bool m_logLoaded;
-    unsigned char unknown19a5[3];
-    bool m_flag6568;
-    bool m_flag6569;
-    unsigned char m_logMission;
-    unsigned char m_logStage;
-    unsigned char unknown19ac[48];
-};
+#include "game/CShellMenu.h"
 
 class CDualConfig {
 public:
@@ -210,7 +99,6 @@ struct SecretStatus {
 };
 
 extern Pause g_Pause;
-extern CShellMenu g_Shell;
 extern CDualConfig g_ControllerConfig;
 extern CDeviceManager g_inputMgr;
 extern CScene g_scene;
@@ -250,7 +138,7 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
     case 130:
         DebugMsg("GM_LOAD_MISSION\n");
         g_Shell.ChangeNewGameSignStatus();
-        g_Shell.m_multiplayer = 0;
+        g_Shell.m_mp.multiplayer = 0;
         if (in[0].value == 0) {
             g_Shell.Set_currentMission(1);
             g_Shell.Set_currentStage(1);
@@ -258,12 +146,12 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
             g_Shell.Set_currentMission(in[0].value);
             g_Shell.Set_currentStage(in[1].value);
         }
-        if (!g_Shell.m_flag536_2)
-            g_Shell.m_flag536_2 = 1;
-        if (!g_Shell.m_flag536_1)
-            g_Shell.m_flag536_1 = 1;
-        if (!g_Shell.m_flag536_3)
-            g_Shell.m_flag536_3 = 1;
+        if (!g_Shell.m_flag218_20)
+            g_Shell.m_flag218_20 = 1;
+        if (!g_Shell.m_flag218_40)
+            g_Shell.m_flag218_40 = 1;
+        if (!g_Shell.m_difficultyLocked)
+            g_Shell.m_difficultyLocked = 1;
         g_FinalSinglePlayerController = in[2].value - 1;
         out->value = 0;
         break;
@@ -277,8 +165,8 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
             g_ControllerConfig.SetUpDefaultConfig(setting);
             g_Shell.Set_currentControllerSetting(setting);
         }
-        if (!g_Shell.m_flag536_1 && g_Shell.m_flag6568)
-            g_Shell.m_flag536_1 = 1;
+        if (!g_Shell.m_flag218_40 && g_Shell.m_flag6568)
+            g_Shell.m_flag218_40 = 1;
         break;
     }
     case 500: {
@@ -392,7 +280,7 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
         break;
     case 400:
         g_Shell.m_moviePlaying = true;
-        g_Shell.m_rewardMovie = false;
+        g_Shell.m_paused = false;
         g_Shell.SetMoviePlaytime();
         g_Shell.m_flag6568 = false;
         DebugMsg("ENTERING MAIN SCREEN: Resetting Movie Timer\n");
@@ -467,14 +355,14 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
         if (g_ControllerConfig.GetAppliedState()) {
             out->value = 1;
             g_ControllerConfig.m_flag0d = false;
-            g_Shell.m_flag536_1 = 1;
+            g_Shell.m_flag218_40 = 1;
         } else {
             out->value = 0;
         }
         break;
     case 310: {
-        unsigned int mission = g_Shell.m_lastMission;
-        unsigned int stage = g_Shell.m_lastStage;
+        unsigned int mission = g_Shell.m_nextMission;
+        unsigned int stage = g_Shell.m_nextLevel;
         g_Shell.Set_currentMission(mission);
         g_Shell.Set_currentStage(stage);
         memcpy((void*)in[0].value, &mission, 4);
@@ -483,7 +371,7 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
         break;
     }
     case 430:
-        out->value = g_Shell.m_value596;
+        out->value = g_Shell.m_newGameSign;
         break;
     case 340:
         g_Shell.ResetShell();
@@ -500,8 +388,8 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
         break;
     case 110:
         g_Shell.Set_currentDifficulty(in[0].value);
-        if (!g_Shell.m_flag536_2 && g_Shell.m_flag6568)
-            g_Shell.m_flag536_2 = 1;
+        if (!g_Shell.m_flag218_20 && g_Shell.m_flag6568)
+            g_Shell.m_flag218_20 = 1;
         break;
     case 10:
         out->value = g_Shell.CheckIfValidPassword(PARAM_STRING(0)->text);
@@ -517,7 +405,7 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
         unsigned int stage = g_Shell.Get_currentStage();
         memcpy((void*)in[0].value, &mission, 4);
         memcpy((void*)in[1].value, &stage, 4);
-        out->value = g_Shell.m_retryAvailable != 0;
+        out->value = g_Shell.m_complete != 0;
         break;
     }
     case 816:
@@ -533,8 +421,8 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
         int mission = in[0].value;
         int stage = in[1].value;
         if (mission != 6) {
-            g_Shell.m_logMission = mission;
-            g_Shell.m_logStage = stage;
+            g_Shell.m_journalPage = mission;
+            g_Shell.m_journalEntry = stage;
             DebugMsg("Look at me, I'm trying to load a  Mission Log!\n");
             TLT_LoadShellBriefingLogBigFile(mission, stage);
             g_Shell.m_logLoaded = true;
@@ -563,10 +451,10 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
             out->value = 1;
         break;
     case 60:
-        out->value = g_Shell.m_flag536_0;
+        out->value = g_Shell.m_subtitles;
         break;
     case 65:
-        g_Shell.m_flag536_0 = in[0].value != 0;
+        g_Shell.m_subtitles = in[0].value != 0;
         break;
     case 546:
         g_Shell.SetSoundFXValue(in[0].value);
@@ -577,10 +465,10 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
         g_Shell.ResetAudio();
         break;
     case 435:
-        out->value = g_Shell.m_flag536_2;
+        out->value = g_Shell.m_flag218_20;
         break;
     case 437:
-        out->value = g_Shell.m_flag536_1;
+        out->value = g_Shell.m_flag218_40;
         break;
     case 530: {
         int sound = in[0].value;
@@ -693,9 +581,9 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
         g_Shell.SetupMultiPlayerLevelSettings((int*)in[0].value);
         break;
     case 422:
-        g_Shell.m_value5148 = in[0].value;
-        g_Shell.m_value5152 = in[1].value;
-        g_Shell.m_multiplayer = 1;
+        g_Shell.m_mp.mission = in[0].value;
+        g_Shell.m_mp.stage = in[1].value;
+        g_Shell.m_mp.multiplayer = 1;
         break;
     case 412:
     case 418:
@@ -723,13 +611,13 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
     case 414:
         DebugMsg("GM_MULTI_RESTART_GAME \n");
         g_Shell.ResetMPPlayersStats();
-        g_Shell.m_multiplayer = 1;
+        g_Shell.m_mp.multiplayer = 1;
         g_Shell.Get_NumPlayers();
         if (g_Shell.bIsShellOn())
             g_Shell.TurnShellOff();
         break;
     case 124:
-        if (g_Shell.m_multiplayer)
+        if (g_Shell.m_mp.multiplayer)
             out->value = g_Shell.Get_NumPlayers();
         else
             out->value = 1;
@@ -749,10 +637,10 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
         break;
     }
     case 501:
-        g_Shell.m_rewardMovie = true;
+        g_Shell.m_paused = true;
         break;
     case 503:
-        g_Shell.m_rewardMovie = false;
+        g_Shell.m_paused = false;
         break;
     case 375:
     case 377:

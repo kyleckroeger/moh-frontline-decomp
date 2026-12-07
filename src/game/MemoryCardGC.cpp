@@ -161,8 +161,8 @@ public:
     int MountPortIfRequired(int);
     int GetMaxBlocksOnCard(int);
     int IsFormated();
-    unsigned long GetAvailableMemory();
-    long GetFilesFree(int);
+    int GetAvailableMemory();
+    unsigned long GetFilesFree(int);
     long GetCheckCardStatus();
     int GetNumSaveGames();
     bool CreateNewSaveGame(unsigned int*, char*);
@@ -381,7 +381,7 @@ int CMemoryCard::IsFormated() {
     return 1;
 }
 
-unsigned long CMemoryCard::GetAvailableMemory() {
+int CMemoryCard::GetAvailableMemory() {
     u32 bytesNotUsed;
     s32 filesNotUsed;
     u32 sectorSize;
@@ -408,7 +408,7 @@ unsigned long CMemoryCard::GetAvailableMemory() {
     return bytesNotUsed / sectorSize;
 }
 
-long CMemoryCard::GetFilesFree(int slot) {
+unsigned long CMemoryCard::GetFilesFree(int slot) {
     s32 bytesNotUsed;
     s32 filesNotUsed;
     s32 result;

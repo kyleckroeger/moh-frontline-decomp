@@ -44,18 +44,11 @@ extern int g_soundStreamRequest;
 #include "game/CInputManager.h"
 
 extern CInputManager g_inputMgr;
-struct AudioOptionsView {
-    signed char m_settings[3];
-    signed char Get(int index) { return this == 0 ? -1 : m_settings[index]; }
-};
-class CShellMenu {
-public:
-    void PlayCreditsSlideShow();
-    unsigned char unknown00[40];
-    AudioOptionsView m_audio;
-};
+#include "game/CShellMenu.h"
 
-static inline int FadeTheVolume(int target) {
+// CShellMenu::FadeTheVolume (ShellMenu_fade) is inlined here, as ShellMenu_shelloff does: the original file defined it
+// before this function.
+inline int CShellMenu::FadeTheVolume(int target) {
     int old = 0;
     if (pSoundStream) {
         CSoundSysLock lock;

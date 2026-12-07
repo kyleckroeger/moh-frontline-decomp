@@ -22,8 +22,9 @@ public:
     int MountPortIfRequired(int);
     int GetMaxBlocksOnCard(int);
     int IsFormated();
-    unsigned long GetAvailableMemory();
-    long GetFilesFree(int);
+    int GetAvailableMemory();               // int and unsigned long as ShellMenu_cardsize compares them (the definer's
+                                            // bytes are the same either way)
+    unsigned long GetFilesFree(int);
     long GetCheckCardStatus();
     int GetNumSaveGames();
     bool CreateNewSaveGame(unsigned int*, char*);

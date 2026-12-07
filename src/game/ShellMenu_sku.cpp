@@ -32,78 +32,41 @@ public:
 
 extern CDualConfig g_ControllerConfig;
 
-struct MPPlayerButtonsView {
-    unsigned char unknown00[8];
-    char name[11];
-    unsigned char unknown13[5];
-    unsigned char controller;
-    unsigned char unknown19[3];
-};
-
 extern "C" char* strcpy(char*, const char*);
 extern "C" char* strstr(const char*, const char*);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 extern "C" void* memset(void*, int, unsigned long);
 
-/* inferred view of the user message table (8-byte entries, text first) */
-#include "game/CUserMessageTable.h"
+#include "game/CShellMenu.h"
 
-
-/* inferred view of a player's 256-byte multiplayer statistics record */
-struct MPStatsView {
-    unsigned char unknown00[4];
-    int hitLocations[7];
-    int weaponKills[45];
-    int targets[4];
-    unsigned char unknowne4[28];
-};
-
-class CShellMenu {
-public:
-    /* counts the open windows, one per player */
-    int Get_NumPlayers() {
-        int count = 0;
-        if (m_activeWindows[0] != 0)
-            count++;
-        if (m_activeWindows[1] != 0)
-            count++;
-        if (m_activeWindows[2] != 0)
-            count++;
-        if (m_activeWindows[3] != 0)
-            count++;
-        m_activeWindowCount = count;
-        return count;
-    }
-    void MoveStatsIntoProperAreaForIstudio();
-    int GetSKUMode();
-    void PassMP_PrefHitLocationToIStudio(int, char*);
-    int PassMP_PrefTargetToIStudio(int, char*);
-    void PassMP_PrefWeaponNameToIStudio(int, char*);
-    void SetupAllPlayersButtonsForMultiplayerGame();
-
-    unsigned char unknown0000[5140];
-    int m_activeWindowCount;
-    unsigned char unknown1418[52];
-    MPPlayerButtonsView m_players[4];
-    unsigned char unknown14bc[16];
-    MPStatsView m_mpStats[4];
-    int m_activeWindows[4];
-    unsigned char unknown18dc[232];
-    CUserMessageTable m_messages;
-};
+// CShellMenu::Get_NumPlayers (ShellMenu_mp) is inlined here, as ShellMenu_shelloff does with FadeTheVolume: the original
+// file defined it before these functions.
+inline int CShellMenu::Get_NumPlayers() {
+    int count = 0;
+    if (m_activeWindows[0] != 0)
+        count++;
+    if (m_activeWindows[1] != 0)
+        count++;
+    if (m_activeWindows[2] != 0)
+        count++;
+    if (m_activeWindows[3] != 0)
+        count++;
+    m_mp.activeWindowCount = count;
+    return count;
+}
 
 void CShellMenu::MoveStatsIntoProperAreaForIstudio() {
     int count = Get_NumPlayers();
     if (count < 2 || count > 3)
         return;
     {
-        MPStatsView stats[4];
+        MPPlayerStatsView stats[4];
         memset(stats, 0, sizeof(stats));
-        MPStatsView* dest = stats;
+        MPPlayerStatsView* dest = stats;
         int window = 0;
         for (int i = 0; i < count; window++, dest++) {
             if (m_activeWindows[window]) {
-                memcpy(dest, &m_mpStats[i], sizeof(MPStatsView));
+                memcpy(dest, &m_mpStats[i], sizeof(MPPlayerStatsView));
                 i++;
             }
         }
@@ -111,8 +74,8 @@ void CShellMenu::MoveStatsIntoProperAreaForIstudio() {
     }
 }
 
-int CShellMenu::GetSKUMode() {
-    return 1;
+bool CShellMenu::GetSKUMode() {
+    return true;
 }
 
 void CShellMenu::SetupAllPlayersButtonsForMultiplayerGame() {
@@ -120,7 +83,7 @@ void CShellMenu::SetupAllPlayersButtonsForMultiplayerGame() {
 
     for (i = 0; i < 4; i++) {
         if (m_activeWindows[i] != 0) {
-            g_ControllerConfig.m_controller = m_players[i].controller;
+            g_ControllerConfig.m_controller = m_mp.players[i].controller;
             g_ControllerConfig.m_player = i;
             g_ControllerConfig.SetupButtonsForMultiplayerGame();
         }
@@ -168,14 +131,14 @@ int CShellMenu::PassMP_PrefTargetToIStudio(int player, char* name) {
     int most = 0;
     int target = -1;
     for (int i = 0; i < 4; i++) {
-        int count = m_mpStats[player].targets[i];
+        int count = m_mpStats[player].victims[i];
         if (count > most) {
             most = count;
             target = i;
         }
     }
     if (target >= 0)
-        strcpy(name, m_players[target].name);
+        strcpy(name, m_mp.players[target].name);
     else
         strcpy(name, "None");
     return target;

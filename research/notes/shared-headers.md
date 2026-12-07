@@ -2966,3 +2966,18 @@ scratch/port1/hC4/unionB.patch.
 - Effort: header + rewrite minutes; full one_unit pass ~1.5 min; the 3 changed units need re-matching before (B) can
   land under "every includer byte-exact" (unknown, ~0.5-2 h each); the 6 moves ~1 h with bookkeeping; one landing at
   a quiet moment (8 of the 121 files had other agents' uncommitted edits during this run).
+- hB10 batch 4, CMemoryCard and the card wrappers (decision (ax)): the callers' "other types" were wrong inferences of
+  CShellMenu's own wrapper types, not real disagreements. GameMessage's view settles them: it stores
+  MemoryCardIsFormated/MemoryCardGetNextSaveGame unconverted (int: they pass CMemoryCard's int through, and
+  ShellMenu_card's wrappers then need no normalisation), and zero-extends MemoryCardIsAnyObjectInSlot/
+  IsEncodingCorrect/Is8KSectorSize and GetSKUMode (bool) and GetGalleryMoviesUnlocked (unsigned char: it returns 12).
+  CMemoryCard::GetAvailableMemory is int and GetFilesFree unsigned long, as ShellMenu_cardsize compares them (the
+  definer MemoryCardGC returns the same bytes either way; its view changed with the header). With those types
+  ShellMenu_card, ShellMenu_cardsize, ShellMenu_cardquery and GameMessage move onto CShellMenu.h with no casts.
+  CMemoryCard own views left: MemoryCardGC only (SDK CARDFileInfo, unchanged).
+- Same-file auto-inlining of an out-of-line member (cardquery's ResetAudio, sku's Get_NumPlayers, briefing's and
+  credits' FadeTheVolume): the fragment defines the member `inline` before its caller, as the already-landed
+  ShellMenu_shelloff does with FadeTheVolume (the original file defined it earlier, so CW inlined it; the symbol stays in
+  its own fragment). briefing/credits had it as a file-local static instead; now the member. cardquery also defines
+  SetLanguage (z3, same body as the ctor's). ShellMenu_sku: MPStatsView targets[] is MPPlayerStatsView victims[].
+  header_change: 67 other CShellMenu.h/CMemoryCard.h users unchanged.

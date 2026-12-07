@@ -225,7 +225,7 @@ struct MPPlayerStatsView {
 class CShellMenu {
 public:
     void MoveStatsIntoProperAreaForIstudio();
-    int GetSKUMode();
+    bool GetSKUMode();
     void SetupAllPlayersButtonsForMultiplayerGame();
     void PassMP_PrefHitLocationToIStudio(int, char*);
     int PassMP_PrefTargetToIStudio(int, char*);
@@ -247,7 +247,7 @@ public:
     void SetupPlayersAdvancedMultiPlayerSettings(int, int*);
     int GetSoundModeValue();
     void SetGlobalCheatStructure();
-    int GetGalleryMoviesUnlocked(int*, int*);
+    unsigned char GetGalleryMoviesUnlocked(int*, int*);     // returns 12 (gallery); GameMessage zero-extends it
     void PlayShellSound(int);
     void CompletedAnotherObjective();
     void ChangeNewGameSignStatus();
@@ -304,17 +304,17 @@ public:
     int MemoryCardLoadGame(int, unsigned int);
     void MemoryCardGetCorruptFileName(char*, int);
     int MemoryCardNumFilesFree(int);
-    int MemoryCardIsAnyObjectInSlot(int);
+    bool MemoryCardIsAnyObjectInSlot(int);
     int MemoryCardGetMaxBlocks(int);
-    int MemoryCardIsEncodingCorrect(int);
-    int MemoryCardIs8KSectorSize(int);
+    bool MemoryCardIsEncodingCorrect(int);
+    bool MemoryCardIs8KSectorSize(int);
     int MemoryCardSaveGame(int, int, char*);
     bool MemoryCardDeleteSaveGame(int, unsigned int);
-    bool MemoryCardGetNextSaveGame(int, unsigned int*, unsigned int*, char*);
+    int MemoryCardGetNextSaveGame(int, unsigned int*, unsigned int*, char*);
     void MemoryCardRewindSaveGameList(int);
     bool MemoryCardArePrefsPresent(int);
     bool MemoryCardFormat(int);
-    bool MemoryCardIsFormated(int);
+    int MemoryCardIsFormated(int);
     bool MemoryCardQueryPort(int);
     char* GetWeaponMessageForTotalStats();
     char* GetEvalMessageForTotalStats();

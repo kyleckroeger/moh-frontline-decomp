@@ -92,7 +92,7 @@ void CShellMenu::SetGlobalCheatStructure() {
     }
 }
 
-int CShellMenu::GetGalleryMoviesUnlocked(int* movies, int* extras) {
+unsigned char CShellMenu::GetGalleryMoviesUnlocked(int* movies, int* extras) {
     int movieFlags[12];
     int extraFlags[5];
 
