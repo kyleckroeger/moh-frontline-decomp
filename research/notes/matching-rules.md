@@ -716,3 +716,16 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   C files were not compiled under the same budget (no C unit is in scope; they keep the compiler default). The
   window is consistent with a C++-only project setting in the original build (a C++ prefix or C++ build flags).
   New C++ units get the flag through port_unit's reference flags; drafts through compile_settings_from.
+- **A struct copy's lfd/stfd temps are numbered at the copy statement; move the copy to reorder colouring** (mJ,
+  UpdateBoundingBox row 27, 47 -> 0, 630ce7b2). FPR graphs here stay below K, so simplify pushes in ascending index
+  and pops highest index first: the last-numbered temps get the lowest colours. A value computed AFTER a named copy
+  gets higher indices than the copy's temps (coloured first); computed before, lower. nmap's index order shows which
+  temps must move: UpdateBoundingBox's lo/hi copies had popped early; `Kin(start, vel); <copies>; End(end)` (one
+  single-purpose inline split in two around the copies, decision (cl)) put them in place, then uniform forms for the
+  repeated updates (`CVector3 at(t * t, t * t, t * t)`; all six min/max as plain conditionals) took it to 0. No
+  storage, slots or code are added. Check with nmap whether only index order differs (feasible) before searching.
+  mJ2 (same day) tried it on the other near rows: none of them is a copy-order case. aim_cb (2) and death_cb (5)
+  are loop preheader IV order (pre-RA scheduling, colours exact), DoTargetCheck (2) needs the kept temporary (R),
+  CreateDestructable (2) is GPR degree (dF), and Rotate (21) needs four or more index moves including two codegen
+  temps (the 1.0f constant and the substituted axis.x); a 3,000-step climb over BuildRot's decl/statement/product
+  forms (BuildRot kept exact) stays on a flat 21 (scratch/loop11/mJ2/notes.md).
