@@ -52,6 +52,35 @@ public:
     // box_sphere, box_testtriangle, box_visibility (GetAxis) and cdbgeom_triangle_line, box_linedist (GetCenter)
     CVector3 GetAxis(int i) const { return (&m_basisX)[i]; }
     CVector3 GetCenter() const { return m_center; }
+    // names inferred from box_linedist: the half-extent along axis i (both forms; a switch, not an index)
+    float Extent(int i) const {
+        float extent;
+        switch (i) {
+        case 0:
+            extent = m_halfWidth;
+            break;
+        case 1:
+            extent = m_halfDepth;
+            break;
+        case 2:
+            extent = m_halfHeight;
+            break;
+        }
+        return extent;
+    }
+    void Extent(int i, float& extent) const {
+        switch (i) {
+        case 0:
+            extent = m_halfWidth;
+            break;
+        case 1:
+            extent = m_halfDepth;
+            break;
+        case 2:
+            extent = m_halfHeight;
+            break;
+        }
+    }
     void SetWidth(float);
     void SetDepth(float);
     void SetHeight(float);

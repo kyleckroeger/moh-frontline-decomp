@@ -401,7 +401,7 @@
     "src/game/AISplinePath_traversal_ctor.cpp": "1bea30b7390eb51ee337eeb9e944c1afc97abce9a6476cb35650c09b285460d7",
     "src/game/AISplinePath_traversal_dtor.cpp": "f250b39475b31abb1040f1b050a9246d890a3d50204b8b9cc724122cf573b897",
     "src/game/AIStatus.cpp": "00baf6421a992e8c03ec7b213d9c92cf231b9df951770b3b9c273110957f715e",
-    "src/game/AITankDoodad.cpp": "d7b5e31c12c002f80733706475b18cb2891ff240490952a4b64113554dc6d421",
+    "src/game/AITankDoodad.cpp": "a8d11fb572186b7f9205a4bcb269b1dc0430b3622ea137ea02eaf937239001db",
     "src/game/AITankObject.cpp": "f9ea509a81906ab7c377f59668f289ae08a566b7ac3d8bc23db11e74f1a70000",
     "src/game/AnimObjFactory.cpp": "34ad06589c34593eb445d8bc8f8575df4eb12efb9c404df41a5806c5690edc41",
     "src/game/ConfigGC.cpp": "12be27c8722e682d7edfb379e583d01730501f3e8bbcb8d023d6a30cfb337c0a",
@@ -532,9 +532,9 @@
     "src/game/box_dispatch.cpp": "530b77039e0a59863723836611d2908e68013946223b66992725516ad1f43c4d",
     "src/game/box_dispatch2.cpp": "3e382f2dde34ac842098107f99eee9fd70caf60aea469aeb8d47e39bca1cbbee",
     "src/game/box_dtor.cpp": "a18b8f4bb5a30a9d404b9cae04c98bc4b1ad924ad85f676bf5a44f957c5d13a3",
-    "src/game/box_ivolume.cpp": "141fe623383dfbc42daad8bd33fe02caa2902262e75d0ffa16230bdac93acc37",
+    "src/game/box_ivolume.cpp": "5748159ce9046c6e85840e1c1bbd715b529192b4c04cd7605a9a0307dfb6c378",
     "src/game/box_line.cpp": "479b7e7c7ae3c66a3673b9f4a853aa263f156169279f23e664d9e45a868fda71",
-    "src/game/box_linedist.cpp": "eac78cc4eb62df90a732f222785fad1539abf078a58a1be9bc58a9751d6cd630",
+    "src/game/box_linedist.cpp": "0cd1c70a7de2998c29f0fd9703c9bd7c63bc554a7173411cfd754abee8dff43d",
     "src/game/box_pointdist.cpp": "6548ade9ce94daab786cba941801bc406387c9c53c8502b6455e98f0b94c777e",
     "src/game/box_setters.cpp": "d0449043663611ca53a5dfc527cda94358a8093e8285738d285d4b3b4b35c48c",
     "src/game/box_sphere.cpp": "291ed26c24d41022249a07cf1c3815b5eda934dadd4ebd8f809d31844d6dcf78",
@@ -662,7 +662,7 @@
     "src/game/cdbobject_fastvec_frame.cpp": "4911a1014e891f329d92412b2689792f1f9fa8ffcd1674fa8bcfe8c73f8aa043",
     "src/game/cdbobject_fastvec_push.cpp": "81ee1383f8e88025c86cb86e0d9bea2d32a9e69f19e645f48ab25f4d7844eb3a",
     "src/game/cdbobject_init.cpp": "b852c1f85ff74d556acc9bc9a59ea02ded4275c5884391f0bea8e1ad0aa80585",
-    "src/game/cdbobject_intersect.cpp": "4c0f2d322177cb9edf37d6ed29d91ff54c760953d48bece3a6a101ce49389fb6",
+    "src/game/cdbobject_intersect.cpp": "eeba259620e9c50626759ebc1baf6b8c1965aef709df0d3093a86e1f3dba27b0",
     "src/game/cdbobject_leaf.cpp": "85976838ee7326764b61fff586fe946db3214b9298a35f43e2a99bad1c612de3",
     "src/game/cdbobject_line.cpp": "8ad431630a06ddbf9a8201920c10e7bdb8f2547cd390eb356d42a55a6ef70bc9",
     "src/game/cdbobject_offsetptr.cpp": "b831e6c40bb81155ab6093448376e9422241b1aca684aa69ec7eb53facf52376",
@@ -800,7 +800,7 @@
     "src/game/particlesystem_rotation.cpp": "3570ec4a09dec411a1016b7f6428d40253f7a2f8a35255fabdd1db1805ad6744",
     "src/game/particlesystem_texture.cpp": "7bad990fa32156064c574d6c094d0b5c24b6c36095c2a4601ef31357e4d6c5c4",
     "src/game/particlesystem_texturebin_dtor.cpp": "ad58bd323f8e542b6fa966f7631b1c2a05fdb14a4decc366e4d5359108201bb1",
-    "src/game/particlesystem_visible.cpp": "0fcdccdd625bd2badbb50b3e1f098331aa53c53e2ed7e361ffde40815c836932",
+    "src/game/particlesystem_visible.cpp": "9b9464f76fc4eb49a9fe6b465435073ab31ae9cd79f1f8cbac482caa02169ff7",
     "src/game/plane_ctor.cpp": "7aee56bff805ef1115a9d56238266d91276c2956dc8d2d7b2befaea40b58a263",
     "src/game/player.cpp": "68929cf79fe628386c90e66e662f39ab538c6f19f1e400cb161c319870e16112",
     "src/game/player_begincrouch.cpp": "2cdaaf49786276719e9a5dd7435421f66013878f548712479cb0f04b56c224e4",
@@ -866,7 +866,7 @@
     "src/game/scene_copy.cpp": "2be8b09ab9dfcb39676cd5c91f3f94283aa7ee16d9e7000b47483df9ae7625d8",
     "src/game/scene_draw.cpp": "2383c1198f4d49edd5446427c296b67c68c5af44351a5a2923e7dffca7263c1e",
     "src/game/scene_dtor.cpp": "4e92bd383eb73eedf23ccb4d84b93b0ffb4b3e91e78899aa8515508c07f4194d",
-    "src/game/scene_fast.cpp": "0ba3d6e0361ab9b24bdf9ae36f6a6526674750706f01e65bfbd0148ba3636e11",
+    "src/game/scene_fast.cpp": "8eb5166c6678c4d60f896b51278733d1294297b95dd430c200338cbc4bf51aff",
     "src/game/scene_fastvec_commands.cpp": "8e60072d01521f10ead2e51cea2e332d3b0ffaed6f7a1c95ce7e9fbd39cc17a6",
     "src/game/scene_fastvec_node.cpp": "fe9f51c5d82e80699d3b888ee95de513905e8e89353212610b8927963ed6d00c",
     "src/game/scene_fastvec_pairs.cpp": "bd933b5f38a8ac0ebaed148533550f9fb05519faa0c95e761346ae067a77640f",
@@ -904,7 +904,7 @@
     "src/game/static_obj_attempt.cpp": "c2d7696f484c1c40ff80ec047fd3b5715e1ad4ba6276acd53f76402b5a8706ca",
     "src/game/static_obj_bounds.cpp": "1b30a56f5ef07b5dc3336dbd2a25c934c01343e1b92bc516e670deea55668178",
     "src/game/static_obj_collisionid.cpp": "02c11739dec30c25c3c675a8bfd79795ef668a1544b75220af004bf1bbc9a8f1",
-    "src/game/static_obj_commit.cpp": "98a12f03adfafad1a179ae4ea7d6b041abb512f77a6393876ae50374133a5feb",
+    "src/game/static_obj_commit.cpp": "e63305d84833fafec7052ddbfe136abdfb4e9e0b5b61e3343140c26ccf6ce757",
     "src/game/static_obj_dtor.cpp": "250312bb22205a2f5b9d2d810e264c70bef71a49a939e3630bc224c2be4f6e67",
     "src/game/static_obj_firedby.cpp": "b3ea90061b1402a4b960f44cc59058cd0ccfef3213fd5f62e07d849a14037271",
     "src/game/static_obj_pathbegin.cpp": "deeb53079d07412acd7132d25dbd3c7a446ccd83c5c517f29ca8d1b76b6e2b5c",
@@ -1328,7 +1328,7 @@
     "include/game/CUcodeRenderBin.h": "b0260bd71cf0a7cdf7c5d8bad4d697b4fc5e2129035c03778f1eb93a62cc2dbe",
     "include/game/CVector3.h": "65caf93596144e7d073a3a5ca457b57e0556d9aa886937ba66f36f196a1e6ff3",
     "include/game/CVector4.h": "11212cfa2f2a6e1b6271ee5cedeb9e099d92ff77d0002e1fd853d60885c2af2b",
-    "include/game/CVolBox.h": "a0945d2bd3dde789dec73ee80b57e25fb5e3f22858965e1f593d897d2108a784",
+    "include/game/CVolBox.h": "c6f1097f6d4ab3457b2105abed1350d99de1785d147499c7825b87763cec0937",
     "include/game/CVolCapsule.h": "e0cb0d328dbfbaddc34167eedc3e1b37f0ad4fcf1f373a5c8052917d1cefe25e",
     "include/game/CVolFiber.h": "7b4b3010720893bdd61f10df7c741d94bdc1fccf742535ccd018e6964d1f0a0b",
     "include/game/CVolSphere.h": "56c52b300e084a98de6b27d7a35585d9fcf04dfeb0b5c8b81d7277f82014150b",
@@ -1759,9 +1759,9 @@
     "config/GMFE69/anim_callback_finish.json": "2a60e453e8652d67460a4f573dd12f51af3f512960636b30dd5ecd047fa28d04",
     "config/GMFE69/anim_callback_init.json": "241512086ec9ce26975b11d27544d97e869293be10fdafc1f830717b925667f3",
     "config/GMFE69/anim_callback_weapon.json": "9ddad1234b8df0eece96e0de19ae45fea90b19d946f76afe6cb959a1c8d9ef85",
-    "config/GMFE69/anim_obj.json": "3a4d87fc03a90a49a81b269bafe2020c515c7e3f8fb6f8090a3219c1c5ddfb34",
+    "config/GMFE69/anim_obj.json": "52dcd863ece0f64aba0bfb02d6f9cccd1aa6eb310b47c759c1707a6f76c4b0d8",
     "config/GMFE69/animated.json": "4f942453b5cbeb0c2f2eb139660c3bf9632baf3b5c9e6ac27680eb75c17ae43f",
-    "config/GMFE69/animated_volume.json": "3b68af371d2a3684948705238fc923f11f599f2fa7b5d3b9e46433275d5360e2",
+    "config/GMFE69/animated_volume.json": "aaaf93cd32d915163dd15f05894c06d4f59d212e68bafea226610922ab7626ea",
     "config/GMFE69/animchan.json": "0c19a61420fafd679cc8474cf7bb5fac6fdf208aebedca8edd39954c2040c7c6",
     "config/GMFE69/animdb.json": "f4799ffc0c15637a48dafcc355623c8e5705b7a1bc8d48202bffb58c2627574d",
     "config/GMFE69/animemot.json": "4ebc681e55891ef636a2f47d853135529f40907e903c8060aea2ab9691f7d749",
@@ -1788,9 +1788,9 @@
     "config/GMFE69/bigswizzler.json": "d226b6d35adaf4bdcda587d4ef9e35be68c3a53ef38187eb37e57ff8066aefdc",
     "config/GMFE69/bigyuvswizzler.json": "4461f1096750b3f940b7a5d660e1edb499a013183a14b1ac3366970249f012b8",
     "config/GMFE69/bmem.json": "6f2cc24cb578401f28e36031abc716a23a3beb45bf6c43c10ede6c273e9070b2",
-    "config/GMFE69/box_create.json": "76ae0ee6e0fe2efd0648feb2c681a5182071b3dd94a0d9331bc35d0cf40a98fa",
+    "config/GMFE69/box_create.json": "68ca4fcb755dc760a607d9a1e8336cb8ef568e71186ee7dea6f541f15b63e612",
     "config/GMFE69/box_dispatch.json": "0fa7605514fe54c571c6f45d9cec8f3d2599ab7cb85c4eb76af6bb6c015ea284",
-    "config/GMFE69/box_dispatch2.json": "2815e4e82549697fd76aae274769099bb7276ebc9e198cfd78092dd86a010070",
+    "config/GMFE69/box_dispatch2.json": "9fbc4b864a2a37eabc2207245ecd117ed0c3bb62948dd7c72971e17cb0c5304e",
     "config/GMFE69/box_dtor.json": "f606affda1437c0f07134abde740caf6dbadf3275c986f7c01d13e81f91c8dc3",
     "config/GMFE69/box_ivolume.json": "e497ff522dbdcca46efa51baf178cfc38ab6ed1dd0cabad6dd5bcf0a73b6aaf0",
     "config/GMFE69/box_line.json": "88f929f074dc9df763a07d6fa3a602d86fbc1017b61ea462a14c9cd420e99816",
@@ -1924,10 +1924,10 @@
     "config/GMFE69/cdbobject_fastvec_push.json": "3f9fc34d6d7645fb17523658cc73bf8b081a6b52fb21047249acba1df22256c2",
     "config/GMFE69/cdbobject_init.json": "32a76e8d4c5879ebf59636c14c766990b1a0006ffe0f8f9a6cbb4949efc2854c",
     "config/GMFE69/cdbobject_intersect.json": "d7ef36a64f988a661eee929882d293821ccfcd26ea7960fcb750a17ee571b0db",
-    "config/GMFE69/cdbobject_leaf.json": "9d66c72a7bd1f77da7fc1c4d30fd25ee20afc4f1589cb883dac723daa1e31047",
+    "config/GMFE69/cdbobject_leaf.json": "5ac7bb29e666223673c179f93f0c0740fc876795e6e959225fbe30082f8e1a35",
     "config/GMFE69/cdbobject_line.json": "80fb89ff077229c490c30c540d42c21061688e5aabd1f74b34d4f4795da17d78",
     "config/GMFE69/cdbobject_offsetptr.json": "2711961cc80b646967e3c83737d26b0979221a6d112a3cd8f323c5907c761a1c",
-    "config/GMFE69/cdbobject_trigroups.json": "b8ea37276511aa94d7c6653b730c77b3509e09c91c31c2c0685b54ef37b74269",
+    "config/GMFE69/cdbobject_trigroups.json": "f9160c931c322f3f47242cc6ea0ebbc69366f0b3d4db78cd0f9551886b9c2343",
     "config/GMFE69/clsn_table.json": "a980b400a1aafd0bbeb14092644c2fb478d3fa3d529629e3ae1cee1a00ae8d56",
     "config/GMFE69/coda.json": "940e94a896f9982a2c5adae18c2f370e7552f2e8ee204de2f764f77887de1740",
     "config/GMFE69/collision.json": "77c89727842449394b7d063aae3c977f41d9b90991c4192bca588257b8f858f0",
@@ -2161,7 +2161,7 @@
     "config/GMFE69/particlesystem_rotation.json": "93d9e08870eae44f749c1c6df6081637ee58e66899e992ccc8d8c0b55cf7534e",
     "config/GMFE69/particlesystem_texture.json": "b25922fccbd61152871c9aea7e27ecc58c5549aaf3a70d1b08b1021efdd8b8e4",
     "config/GMFE69/particlesystem_texturebin_dtor.json": "f30da08bdb250e436bcc3910a3a0a77dde6e0aaaf82e83f78dc2771c74f215f2",
-    "config/GMFE69/particlesystem_visible.json": "7386a497e4b791b3635e2cd4d7de8badb6fdca8323e296e36215948eec163df6",
+    "config/GMFE69/particlesystem_visible.json": "21f90e65f0a06062efcf265af70bed97f5141d8c84f56eac8df60c7d0c94b6ad",
     "config/GMFE69/path.json": "55b140a06224348581dfd1adf65003e7f94698d3d789507c1b9ee680d6de5cd7",
     "config/GMFE69/path_choosebeat.json": "35dda38239fa0304a04495686b4c594c9396d0b2e46799372495fbf23f8fa6b3",
     "config/GMFE69/path_createtrack.json": "dbb9b5d264e63ad0153f175fb27a0e4c93e66f92abaaf90e2b3dcdce334bf11a",
@@ -2183,7 +2183,7 @@
     "config/GMFE69/player_commit.json": "a7f054d7917844f6c9c4fe12fdbb71ba536bddbc5cebf8a1f5ab68b753f493f4",
     "config/GMFE69/player_constrain.json": "78636cf5ccfa2de994603c67c2696704b64093c4628d4eca77803d3068fc948a",
     "config/GMFE69/player_crouch.json": "2673384af34290f5a8cb054f662694c425fa10c01d8df47bd77ba9251ff71fd1",
-    "config/GMFE69/player_ctor.json": "d052df93afa519d848e2f091733a9ae78da7738cbfd2549aae0b900761727e4a",
+    "config/GMFE69/player_ctor.json": "ab1c67d64d7d379e42417aaccfd0029979aa89188a996d39fc4a00c688b1c8a0",
     "config/GMFE69/player_death.json": "92b90aaa41f68ccd7969ee6397882c4b297c54377b71bbaf950b1ac75ab06523",
     "config/GMFE69/player_draw.json": "c9f30ac05a5fddd3f3886a8c45c9732cc2e6196ba8bc9dd314b0556de87bdf06",
     "config/GMFE69/player_dtor.json": "7bbaf2e8441cb236c70a9afbb65878e59fb51a505c67e1790e41de51e1d691ba",
@@ -2384,7 +2384,7 @@
     "config/GMFE69/spantoaz.json": "0e3c799ee99a0820131c59ca50dbae62300eb93899d8495888384884db8c42db",
     "config/GMFE69/spat2hdr.json": "cd2c8561fdfa279086a1bdf52422c5c31e1068fa43e5e96ec692a0866101b944",
     "config/GMFE69/spatkey.json": "bff5557b5581c610bdbc37b7db14e72fd656663c3acd429102ca9df7415d39f4",
-    "config/GMFE69/sphere.json": "429f05692cf93f287ebd1bdd618e3d67b26bffee915eacd43fa1a90e563e6903",
+    "config/GMFE69/sphere.json": "9a486f0dfe6e483cf9e0a317ed38d90daac7248c0a49704cb0f69c30a800a500",
     "config/GMFE69/spitch.json": "cb62e278b14f38415e8e5c27bbf52bcb5b5b0ac7ab471e9b1f556e22165a42ff",
     "config/GMFE69/spkt_tail.json": "52cd8ab5b2ee10702c36f19b5172138ee4cf6553b324d8dc7fc2d964b759db10",
     "config/GMFE69/spktctoh.json": "32d07778d065bdc4f91fa7df1767303ac49ef857665a89458d479dc436b49e8e",
@@ -17776,8 +17776,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "6f3599ef45df8d0a9ab7e74013225f7226e0add90a30a9d1e06049924e5ffbeb",
-      "linked_sha256": "79c609ba001bdd806444eeabcda8344a184edf3f821d1326cd0c9bb9bf0355de"
+      "object_sha256": "a43fd350ea1d02c0e08716cba1bba3bd810269d96c8941effef39cf1cf03cda6",
+      "linked_sha256": "4eae1f1797b17ca432a54e29f5a90add67b9383390da2a9f7d48cd6857b924cb"
     },
     {
       "id": "dmrender",
@@ -19346,8 +19346,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "bf29e2e2193c1e9e4657ffe0f3ea49d5e31d238c9fd6dc6ba8265db01387b0ed",
-      "linked_sha256": "042e579803b5ec9983b9a94e88a90bcd70a7717d2ca6903215c81aebeee58c7b"
+      "object_sha256": "a353f19d7c968162e705a5a338241218427e1fe2f42b4e7fad58a3e4b4a83cea",
+      "linked_sha256": "d65fff059bab32ae05c4043bf268335a9dce729c28e5dd674a2ff6755a7e2766"
     },
     {
       "id": "thrownbullet",
@@ -20257,8 +20257,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "c57a07da014f5d4929bd43b5f13a26329d41d12402333a15630ad188f4186ab7",
-      "linked_sha256": "b797b66dd434f1e7184005ae480dc21adb7cd6db92fa68d9d2f7b182088d9553"
+      "object_sha256": "483fbce1057b8984c0359a208157719621075958c6680bb7aab4eddfc900b94e",
+      "linked_sha256": "143256cfd0016f24cd0e96bfa324d4d71f7dc0b74c07a5d0a4a0f2185b5c1592"
     },
     {
       "id": "cdbgeom",
@@ -20296,8 +20296,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "ed845560ab77d16d255e243d6f82300bf1f70047cff2a38ed0fce4f133a882c5",
-      "linked_sha256": "1211d10595d9f68e9a05fed0c032251287b18bded1d9698932b5235c919d287d"
+      "object_sha256": "e5d5f989bf991e70d13ff768cfd729b1100740bbf16b7444f7ef4f2f16fbfc66",
+      "linked_sha256": "7e65c6057ad1a1447c9589b7c0bc5b9c31dfcc5c710a7fe831f07316ef975a00"
     },
     {
       "id": "bulletfactory",
@@ -20893,7 +20893,7 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "0fb4b63b72cda932f8dbba1e3ec1db751f2dec0f7267b5c1e5db4be3fcba0780",
+      "object_sha256": "d5225a262cb335408aa8974975db1f705591338bf0bba6d086aa320f9309ecb7",
       "extab_patches": [
         {
           "unit": "AnimObjFactory",
@@ -20904,7 +20904,7 @@
           "original": "2500"
         }
       ],
-      "linked_sha256": "7a9ccad34a1c39b59fd24ce48725c923f42590b14079f03b3870993cb9dad1d2"
+      "linked_sha256": "0e7c958cd0a5688a550d97cac5ec95c349b460b62a9a41868d0b934af4c975ae"
     },
     {
       "id": "anim_callback",
@@ -21020,8 +21020,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "0cdea31386022b44361dc7a61d67987c1e713a73bf4c5b88b8fdee934b163808",
-      "linked_sha256": "55dba9b9a199d59a6405728d441329f785d15343d5c4366c0aa773c1092d8f9a"
+      "object_sha256": "db5cc426d79cc2b5ee4ef95b2f59e9ebac1d4401d8ac9db9d2d0a4c34b6ccc5a",
+      "linked_sha256": "b8fbab18754093de094e49297dcc1f348086a683e6099ba6233d457100ffc39f"
     },
     {
       "id": "UserInterface",
@@ -21451,8 +21451,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "4cdef0baeb1017b93e2f68f5d0b8f4e36486fd3ce562c09f7a5dbcd073423882",
-      "linked_sha256": "fe91e5a63870a6d932d0a92aa5589bb8993f656692d6b9a790c0c878ad2f5b43"
+      "object_sha256": "d9fdbaf7fd995683b186031451fe5775184fbd12c089baf36732ba644c1d009a",
+      "linked_sha256": "20c789bb71d2937f126dc1fa5d122c47d519e116c2944ced775bf67b216140b9"
     },
     {
       "id": "msghndlr",
@@ -21949,8 +21949,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "f4d8027941126ab91c14493450806ffed3f496cc17123a03fa24de4649a85f6f",
-      "linked_sha256": "85b4c577df371f1d2c2bc5be43ed1b40b8d93a11d76ef67f583362a77d4a7c4d"
+      "object_sha256": "5e8867532e1cce82ffddaf08411b72360ce769cdce81e35bbfb5c0f5b82f859b",
+      "linked_sha256": "ab8c39b7b8e6027b7e7e9d292133f948cc018a81c1daa24ded7bdc6953935ec7"
     },
     {
       "id": "AIStatus",
@@ -22813,8 +22813,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "ae2438e8f10c18d59360c7b87edfdfaf851f686b34f49496937fedd9d7365229",
-      "linked_sha256": "959a38dabac163d9255edb5f29275bcb41decf23fe6ed8b05a3a5942e895fc60"
+      "object_sha256": "75faa86d0ed843c903da1cbe5b7ffdc9466bfa40a9401fcf608641cbe8f0d708",
+      "linked_sha256": "ac5b7b4289dcb88101f16c3263cfde771f2ef6afb6403ea1cb10d026afc9a50e"
     },
     {
       "id": "static_obj_setpos",
@@ -23242,8 +23242,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "0c689cfbba46c8226d0cd19112bf44b20eb82b0503be9b4984f7222f6cbc0ae6",
-      "linked_sha256": "dabc5c758789755b9dfa2b284e4f42f04dd6f2b6bee848d3c2f279d5a89a269c"
+      "object_sha256": "fb3ba0b01590ffc29c2ee653c3fc20900344a3366bf0f0d2356d769a0f207dbd",
+      "linked_sha256": "a34b42135d8eeaab44ed7932eeb257efac2dea85060fef9b2af6cbaf066a0d90"
     },
     {
       "id": "capsule_dispatch2",
@@ -23281,8 +23281,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "da0a1d225db16f082a15a2285a2e94541d3bd59b481d489927c8c4618d4d381e",
-      "linked_sha256": "4b439a78ee63e898c214f2037ce0de1a7e492eaa6a5fed867a8726bb0b07fa3c"
+      "object_sha256": "3c83aa29c9c1a5fe6aed5223313f93b3da400bfa2ca26a5a56aee71abf084821",
+      "linked_sha256": "a071e80d49c4e67012c61828f4d93e2bea94d57f00957f384b51a314622e529a"
     },
     {
       "id": "box_ivolume",
@@ -23320,8 +23320,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "ffa322b20444950ff38dae22e7705ac49e7b909da3c0de9dfd46b8f87adda4e9",
-      "linked_sha256": "ac7125876ee146a66159a0355d33c3194259b57cbd381d8316bfdca2757a70b8"
+      "object_sha256": "7e1b129d132861c35e715fad78aecb49b25a82584ef81d5fe3f9678f25c4b94b",
+      "linked_sha256": "a36e267521c8ae63e8297b15a8b837f9425a272be3cdf1a3aadd95273e9d681a"
     },
     {
       "id": "cdbobject_csg",
@@ -23749,8 +23749,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "fb0dfb61d642cd9ea8b66b1da8d9080ddba93c17b1ed86a41cfcf25f7194a182",
-      "linked_sha256": "b72cf13938d4fffa97e9d7be7113587f8cef2387a33036cee2c82a20bfc24e18"
+      "object_sha256": "624bfbc7c1cdf7c0a4208bbc85a667ba5a907e4fbe8498ca57eb966bee7d3a8f",
+      "linked_sha256": "dc135f0467919dfe714f490479a6894039b253db89cd07e31af2114bc4b641f8"
     },
     {
       "id": "bsbifunc_melee",
@@ -23788,8 +23788,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "debe7ad2d60035b15c70c746ba4e0c0ab0a8e75e1b861857221bcb8b64f80b00",
-      "linked_sha256": "8b82cd94e4a67b3ab5868e2678b3b6b64c820ec23255c91f06b04711d699fc71"
+      "object_sha256": "a1feb946b3de905245807a21e2f9ca6ee817cbb87df32dadc400d4341bed38c2",
+      "linked_sha256": "468f9596bb92069499d3275a7360cb3743e7d00bd693b38fe16ca698f17b83d7"
     },
     {
       "id": "bsbifunc_events",
@@ -24334,8 +24334,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "4ad1cce1a47d44a7d0ec923ea4dc32eeb1f549528e01a8d2c2e281fb2dab389f",
-      "linked_sha256": "27cea1bc82b222f9e69d4bda753277d367d3f87584f706562ed57aaafb11060f"
+      "object_sha256": "8a2f25fd1c3c28add7b35a12376c66ef07ee20d41f1b26f961d4ab46c82a9e5b",
+      "linked_sha256": "533d8e1e40826ca3701827144e83530d764b200d062d8d9b00bf0bf428010d4c"
     },
     {
       "id": "bsbifunc_respawn",
@@ -24568,8 +24568,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "544325b01a12fe2879d63fc45d55d10d9b13d942634b62c5603abfe74f964359",
-      "linked_sha256": "d8f5eba695c5fe1e8872168d1f6343944d0b487fd7ff463f86cf8acefeebd2da"
+      "object_sha256": "ac2d79082d4531973c66fe2e3738cd8426105493410c08198a4ade6d83ad9682",
+      "linked_sha256": "b92d3e5a48e82c89a662e178a014c2be799ea87d69beb4e65faead64e54b577c"
     },
     {
       "id": "bsbifunc_coverpoint",
@@ -24646,8 +24646,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "b29487eabb01aed21856571a7915802749ec6ae88ab1d05e11b3c1c45c4a866f",
-      "linked_sha256": "9c67f9d5d6dd2f44b5f95e52a6539e167d74eb3d9f1918d82b0e9b5b7c303824"
+      "object_sha256": "50321debe62479ca286abd6515d76e4ecc8dc76fdc09831f408f66f6b6f1f4fc",
+      "linked_sha256": "95651b906be36a60b41a45f99a2ba19cd008bd7347459a2aeb1ab4dfce1b8da3"
     },
     {
       "id": "bsbifunc_shake",
@@ -24841,8 +24841,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "26e48af815bfd4c732c987bc43be8cab97180a1b5735bec644e61d17af1b41b5",
-      "linked_sha256": "6a6641c9781b1d44b5d14b473fcc094718c2348f316e08e7abfe3c1cb13c8b5f"
+      "object_sha256": "fcfb39b0991d94a840c280fcfd2e8a868cd55943800f0eb163cb08109cc604c5",
+      "linked_sha256": "257ced39b5183a506ea92cbc46373db68b9b8c386f858ee49fe36c07cf47f6f4"
     },
     {
       "id": "bsbifunc_ammo",
@@ -25075,8 +25075,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "80bbc5fd0a9591f555bf3ea9d5ed513b6fcfbee718ce228757eab5170c4b3ec2",
-      "linked_sha256": "b152c555019f0e92e766f694b6c164b60e363b79cb4a6620908c9ecd225e1e05"
+      "object_sha256": "47e7acbb73d3161ed9e205b273c5d41cf7f0be085de9959d066ea0e67db2e7f6",
+      "linked_sha256": "b2b71ccf0b56246ed7bb63caa3c9d3345c9ae224d7bb8a609d420ea7e11e2ff3"
     },
     {
       "id": "bsbifunc_objectives",
@@ -25270,8 +25270,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "afae030f61d207e477aaf31801070d97f4353df2609f920e1c69ea00c5f51f7b",
-      "linked_sha256": "d7f6fe476efeb556236ea1e1fc9fb90813b11e0880b0f8e4c121bb35003636bc"
+      "object_sha256": "f5e726e94e71dd27e88d686515faa74b3a676f267678aa20417c24b1143d5f9d",
+      "linked_sha256": "a2eafe2d52bf92485f012657b7af3c8b62c0780bf8e0ad0d35077c34b9653471"
     },
     {
       "id": "bsbifunc_mood",
@@ -26128,8 +26128,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "f1e9c6756c9dbdfe7ef3a8297e811b77f3b64606aaac99561d6d71b60245e0ff",
-      "linked_sha256": "6fbd315f689d8e992dc5eb1776b13fa596b25b72c3fd35e324ec36db92bde1d8"
+      "object_sha256": "725adb84a31dc51b6304a0840f3eb18c93f5fe3f5b9af948b44b579d3c298be9",
+      "linked_sha256": "768339efa5fe6cc6202667da2acb85e9518c41d80cebc5372550266a31d7ed16"
     },
     {
       "id": "recon",
@@ -26557,8 +26557,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "a210a6eabf7cd2053fdfa235e0f5866b85e8e16f45d0d57bd521faeccdc145bc",
-      "linked_sha256": "95617f62d144a93284df268e1ef3724a78fa093ec1dccfddf52d28516e2a9f9e"
+      "object_sha256": "6668f3f83f867b859b63fb77bec021bb726a343a79e8ad4e493e7416b97e15dc",
+      "linked_sha256": "a648a35d8817c11003cc72f9224b0aa1142ab692350fc189fef7489e5521d6a5"
     },
     {
       "id": "AISplinePath_segment",
@@ -26832,8 +26832,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "58cc223d0bc4868a37207612dfd24ecca136d9cc1228a4f789b80e5316ff1636",
-      "linked_sha256": "c5642836d1f334a705a710a6b8426c87e8a15772c4d51f6ea9586e8d5a6d7d62"
+      "object_sha256": "817cca01ec905137f544a9ed1b0d2bfec120cf00c2b836b6eabda242e7e5f7ac",
+      "linked_sha256": "f5e63e06fd9bb22da33e24327fbfd18cf6383857631d204ffca698b8ac3e29ae"
     },
     {
       "id": "smemman",
@@ -28086,8 +28086,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "ab2e726a13e3730d470640e1b2ae3123a8d4df15d48c10f8847fc51fbe93c963",
-      "linked_sha256": "343a6c9ba71b48d8fe78a05f08f1065fedb168e8ad12fb62fe182ba0c28b31f4"
+      "object_sha256": "735c54177fda1716ed49a203806abccf586b71a3dd7083ff8b765e2f8ee3650d",
+      "linked_sha256": "86111a808191e7524c9df10d1f752836d13962ed9e348f3a1b2f4a24c6af1035"
     },
     {
       "id": "static_obj_bounds",
@@ -28164,8 +28164,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "faf1adb1c8e01a53782d15e909700fe8a5155b3be873e8db58c449a19fd7945d",
-      "linked_sha256": "fd2223089e6c29db03c13d7d8e4bed664e3051452dfaaf12f5d44660e6a9a2bc"
+      "object_sha256": "132a7906dfc862b75607880f5f0b0e722a69e78d503f5fdc2ec26113aa1e5eb6",
+      "linked_sha256": "705e69f13891a15ffa0df490bd11a1423b3f838a88e1187ef19e0096bba3a91b"
     },
     {
       "id": "player_bounds",
@@ -28281,8 +28281,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "7c485e3c1aeed0e8880c5c8ce6692055ec77f2b510e7e5b920439fdebec5a62e",
-      "linked_sha256": "8ac4af7788c013e417ecf2e53a2c1f96cac5d239c07b492559f188d21a325d5b"
+      "object_sha256": "241f0963f9fd659bc854e6395c9075db1dce66a9732d031b5bae37d53d7e32f7",
+      "linked_sha256": "0cf0d569ac3557318563415deefee5d022866a89cc1dd59e528a554c12bdd8e3"
     },
     {
       "id": "matrix_ps",
@@ -28866,8 +28866,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "3065a0f18033c70d56c1c3737c627dc368e3e762b12b54617c67e0fbaad9c2aa",
-      "linked_sha256": "e2a13ea3e70d18935a74e9bf57a23b8dbe104a349d44f2fbc6d0186cd39f4ea3"
+      "object_sha256": "676e0e2ca2f220e1444232a234eb29bf6d207d76fa523cf2085d0fb57612d2e4",
+      "linked_sha256": "007b4b98fef7e38cdf82900d71b7eb00b0046039b76588b13e7229bbc4f41e99"
     },
     {
       "id": "static_obj_firedby",
@@ -30879,8 +30879,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "a1072a788af50fbb4d77dd9ff0fc2ab19c6bdd64e57ce43e33c7f0642af01a64",
-      "linked_sha256": "7ddef6fd676a1d7cd44ab21154d49eae0172ffe429175cf16479022bde6e92a8"
+      "object_sha256": "33633b6f31aa07b5970f38c5ebf98e846ad8aba18b761c9396454686cfbd0d3c",
+      "linked_sha256": "60eb7eaeb43523e23ef9bbad54f3cd85c8a4b34251d13ad8eb2e0d8f75e4d526"
     },
     {
       "id": "compartment_ctor",
@@ -31152,8 +31152,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "2d255707bdbef74c937deb2f83daec675d47b77def49d650241516f54a4fb8bf",
-      "linked_sha256": "33c5ee4874f668b7c11fd75429cfc7f2d8997a05cb0510474e7ee661b1041fc0"
+      "object_sha256": "ac81631c5a9723bc42d22546125ff5b7e77965b01c409d853b39a2b06c2b625b",
+      "linked_sha256": "b710503dd302e2dc4559b9bb99b8c9fa463d56dce81f9c81c796bf51cf9e6a51"
     },
     {
       "id": "player_ctor",
@@ -31191,8 +31191,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "eae68cbc29173cb295fcb69af5613ba4b8d6f7f8033be2c30f0174d488963d47",
-      "linked_sha256": "829eed602201803c112a096f6b188c105827e0bfdf5e5e64af2dbcf640b9b4fb"
+      "object_sha256": "cded879f107064c165291b0193608e42b38bbf2d5698e89fd3efa7be1100f085",
+      "linked_sha256": "d8aaa84484c7780c83c2c6e5946d1facb582454dd4068c0c4265290526b6d01a"
     },
     {
       "id": "dmesh_cremapbin_ctor",
@@ -31464,8 +31464,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "a89cfae849217df4da428e0b2ccd326ffca782cde8570f1117e9c38f8dac33c9",
-      "linked_sha256": "0b1ebc6fb0a760b936146244449159130f41f3cffffa3545fbe6bc3daaf9e4a8"
+      "object_sha256": "328ec37dc966ef9048930132099fbb5217c64bf51964bbf430a33302585167a1",
+      "linked_sha256": "ac7da998e816c3dd82d43f645924e3bc49c16d805e7436aecf27fd323db7bcbe"
     },
     {
       "id": "cdbobject_leaf",
@@ -31503,8 +31503,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "bf7cb6ff7a0694f7136280cc2892ab48166bd9a78c99af8dcbf07933a0ec77f4",
-      "linked_sha256": "b820d63d9ab3c5e0096c1109897303828e1edb65328b206ea45b377dc7301069"
+      "object_sha256": "d1cdede0081586915e8aa21610a29eb168711116bf6701e9dd304895500907b0",
+      "linked_sha256": "aa40d4e9fa17b474ec6d0787c41a61c24f254a08c8c65d562f3028a4fd1210c2"
     },
     {
       "id": "cdbobject_intersect",
@@ -31542,8 +31542,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "34c83d78f086576657824f4aaa2e3df56c3be74fc42e2105da4c23b2f4fc6f6d",
-      "linked_sha256": "069ebae2276df44a7f51fd67a91457154f60e729647d391b15210a05e55d419e"
+      "object_sha256": "0d6ba979916aee99698377074c926943617a2f779a9b0117b0561a0c1be5ae3b",
+      "linked_sha256": "e29aff0c9be04a62da7bb7570113f3d961d51467b905bf1b2736c4e4524b54b7"
     },
     {
       "id": "cdbobject_fastvec_push",
@@ -32523,8 +32523,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "9aee0ea03e6e1f9e602ef76fdf07b5c8f503328983bcb626da0a774b7b344391",
-      "linked_sha256": "8ca9c00420507ec33891235933f6ab1503ae45543c9bd7aefbf60dec41c58020"
+      "object_sha256": "c8ca0fb922a4c4cebeea95a5eec7b1c52d71a381c555a676812ba228e514de27",
+      "linked_sha256": "becc91572fb97e60370f07b46808e32dab49763320deb3691bea156aeb983ad3"
     },
     {
       "id": "objcreate_thrown",
@@ -33394,8 +33394,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "0fa6840520d1544b9ec2b12e3bc30095b5559f43d29ac9d8fc8837c271220c68",
-      "linked_sha256": "09a0388e511d2ce6c689e14c215e4c425c2e90935f7002bf7dcd6425567ec7a4"
+      "object_sha256": "96576725dfde6a07ba505fc014cf90da92ba87be6777856162d8ffc0b5efc843",
+      "linked_sha256": "c17309f4a04f0178f905fee4ba4f864da4d2c20cd14d225e44bbe66e9534dad4"
     },
     {
       "id": "box_linedist",
@@ -34564,8 +34564,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "540fa71e1d4d385725b808aa5ac205b680f50194a6fd09ffe53b9d28e60e177f",
-      "linked_sha256": "7c55ebbed66cec9ff8ab6452b23a1b96d9ddff6e01fee10db3c5d5e7f352cb2e"
+      "object_sha256": "ca46f28aee5372e96e13e22b3bbc709f9b25661ae23ee797e8c3c5fd68671f27",
+      "linked_sha256": "0ae8d5a6c50763b4a7eebebdc26ec0312bb89e3dd114aa4e7e607e11b19203b9"
     },
     {
       "id": "compartment_sprstack_dtor",
@@ -35071,8 +35071,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "d3f2f6a52b22dc4b8e1d4676dabb79b23c4257bdb7607f1c1850b8d951f6d839",
-      "linked_sha256": "11a30c93508e7b68256ebaff8b22401198adef2cc160959e326609de25542f86"
+      "object_sha256": "6e9144f4ec6deafb6e9b67455b5d5da30d20a0230e0a1e7b94e029305eb86b3f",
+      "linked_sha256": "a78e1037f890047fa1a6ae97e418ba766ed31c4e954a8db8bb7e2b9cbd34d304"
     },
     {
       "id": "Soldier_object_attach",
@@ -36433,8 +36433,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "66f9e0d501108168ca9439640cc8d1a7e28cd9df32855b99d114d5e1ceed604b",
-      "linked_sha256": "3d182e9c9d4acdc131dd5e4caafaa3cc34e5aab204763e8b866a88ab908ea13f"
+      "object_sha256": "ba06354f6332e8c70979e05aff7c1195756cec9f095302c9a69c31f998cfe8c5",
+      "linked_sha256": "d31683bd1059be5f4a86093410b8eb860cad0d7fe253f840a2868be61f16d791"
     },
     {
       "id": "static_obj_scale",
@@ -37342,8 +37342,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "104da64c2e30b7f721f7007d785af4f15640de2d0c80b05a5fd344a87f01cb7a",
-      "linked_sha256": "3549c254c276f179f872604e2c2131be39e6fbc14fbb99c2f3db2d3b78b5fb41"
+      "object_sha256": "48077aaa35795ab83f04f0693526b345399a5efa3e254e86d3605031609b0105",
+      "linked_sha256": "6b4af4c4692fc49dfc2ccaa8d275e6eabe8e42d55dbc4a139289b471e534dce9"
     },
     {
       "id": "bsbifunc_sedevent",
@@ -37786,8 +37786,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "ab64d5d72c298d01ee84f569b7970e2a53fa265e029672305f58ccdd9e2b7226",
-      "linked_sha256": "c6efeb5c6ef4e96c6b4b92e9c3eec95f0350f369b67004e3fbdb544ac8666cad"
+      "object_sha256": "8f0742957c3adf3b6f031c0271b8a9ec0a80042690fe169c5d688c181eee5ec0",
+      "linked_sha256": "b6f0be2f8a191edd8b662cfddec18aea47dee73d3f149d6c1423d9cad0d337f6"
     },
     {
       "id": "bsbifunc_setobjinfo",
@@ -37825,8 +37825,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "7bf9422b72287d761321b2f82be702af02d2bddbe66242ada87d25bc779980d1",
-      "linked_sha256": "5f91157a42e67c27a200c5b89199c6abc6a2e37dda238478fe0d4045322ea4f4"
+      "object_sha256": "01952ba3f64489c15e1f381e29798b506b053208730ea198a633c020b42053c2",
+      "linked_sha256": "73e697381b324d30ed451b11df43949b01eacf273496c76425cc2e42d84bc9ac"
     },
     {
       "id": "stricmp",
@@ -38609,8 +38609,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "686405ceb6d4f240195473d53096727276d64d88d2c67213bf3e53b590427f45",
-      "linked_sha256": "8a08cd4a4ee660a0cfd5b4f02b6b94b4cd88510fcef5a50966f3f3f5309a2d21"
+      "object_sha256": "d3402d0c1db713b5d6bec7209673ff61ebbbad75b2fb31f5f1614b0b37ce9178",
+      "linked_sha256": "e4d680470a10f1928116f39f5e9704d17a8e5d390ed8dfa141d5a5c08a2d7fea"
     },
     {
       "id": "scene_fast",
@@ -38648,8 +38648,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "b67a74de995c8527820eb8588f5e53cf8c5e7396c306919707737d90d7bd8a4d",
-      "linked_sha256": "f716e47db994a15d3c8d3649cfd3bb7c8d9bc55284d9f8b87e1f158e357ceeb2"
+      "object_sha256": "48206d5a0bbba812a888989df99c2aac59928c405837b9eefbda863e8e7e108d",
+      "linked_sha256": "b1c2d3eb0f9d3464662410bcc91991462b7c334b8c862fa4b9e5e71de85157aa"
     },
     {
       "id": "objcreate_createplayer",
@@ -39163,8 +39163,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "833fce7735f21fb5e30ce72a52fd7053aed182541554cce4290aa86d33bc583e",
-      "linked_sha256": "2bae8562a0ea0355775c2bd9ad57fab78d8d63524f6dabd81b9b1f4acd587051"
+      "object_sha256": "22b34264f4474c813d8ab2ae3a78a7f8b42175f168cd6ef1de45b05ac9ce02fa",
+      "linked_sha256": "35fd97caaa7caaf30e3b83934433328b9c01ab994bec6f9e59eddd66f3dd3b5d"
     },
     {
       "id": "player_death",
@@ -39592,8 +39592,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "389e0e2669162050dd069fc0e2cd2a53f7cb425f8533d24034cf25ad54bcaaec",
-      "linked_sha256": "d72dc7a4c21d81995a5d998c8e1aa7111447038a97563c3fad181d18d1856a97"
+      "object_sha256": "ea8412c8beb88120ff559bc2035a3e12411a0da78fa5083a34008d8fc37f1582",
+      "linked_sha256": "1d10dbf0143544f0b6333cd2f0ef3c711ff79a79dd60b2e058b626871baec5a9"
     },
     {
       "id": "smemcpy",
@@ -39709,8 +39709,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "2eeb797326dfdbf8f4dfc590066983ab74609edb45483d4b0642e59a2c3abd33",
-      "linked_sha256": "253c62f8b57e8594640b4a5bf24b39544faf7ab1441323907ebd0dec8b7bd8aa"
+      "object_sha256": "ca9cfde0b81c915e944aaef8378909e37454f42114d9715b75a07708ba5d29de",
+      "linked_sha256": "5f7a11dda3dc18aaa72197f170b8fa7fd546656c91d7a82cc331b5cd3dfb2c13"
     },
     {
       "id": "cdbgeom_triangle_line",
@@ -39748,8 +39748,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "ea80edd176484f9b9c1643a1cea1488dfea9d1a879710ded8cd55f2de833e812",
-      "linked_sha256": "98ebc614ac2b1ce6fd152ca928a82d3e0d565a108bfe97b0f682588d008f5cf3"
+      "object_sha256": "72cb637f256f7106461e92f4d2ee5937f334e426c07b9356daeda84f8e17bdbf",
+      "linked_sha256": "646b20ad8e4a50ec7e6ab16f8d2f2dc890730ad45405cc8e8df77c7bf41d11fa"
     },
     {
       "id": "capsule_capsule",
@@ -42316,8 +42316,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "01713d460d8007fc75f6b8d60be99044f43915a25b4a2492d7a60ace5ec3c0d4",
-      "linked_sha256": "a71bd1dcbc04eba3ee0bb9f21f06f85e4f5e1ffa4294031a5e02aaa485cd656e"
+      "object_sha256": "1b9f5708238d1fb06beeac032ee13e71a65d30ba9d004389c96811052cd825cc",
+      "linked_sha256": "0f9d4848f67889c1d27e79653e311dd0ba6acc8127192c025aa6d37b43d54d47"
     },
     {
       "id": "ShellMenu_shellinit",
@@ -42819,8 +42819,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "497a47b22aa9a4771e3af3e509e60a9067c4c2670174f2a87f42e0beba1d6f5e",
-      "linked_sha256": "f3a9858addebbbb1017c0273369409b18ff1ab045caaa8a2869cb9cbe4016fbf"
+      "object_sha256": "b3f08131d2e3c35b939c54b75b1ab673cb13396239752657f33d88e86bc073df",
+      "linked_sha256": "84bbad27ffae66662132064898266d1e0cd1bd6189b378de4b6ba7409059867c"
     },
     {
       "id": "gcscratchpad",

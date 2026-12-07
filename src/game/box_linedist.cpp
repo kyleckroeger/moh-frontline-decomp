@@ -62,44 +62,8 @@ public:
 #include "game/IVolume.h"
 
 
-class CVolBox : public IVolume {
-public:
-    virtual ~CVolBox();
-    float Extent(int i) const {
-        float extent;
-        switch (i) {
-        case 0:
-            extent = m_halfWidth;
-            break;
-        case 1:
-            extent = m_halfDepth;
-            break;
-        case 2:
-            extent = m_halfHeight;
-            break;
-        }
-        return extent;
-    }
-    void Extent(int i, float& extent) const {
-        switch (i) {
-        case 0:
-            extent = m_halfWidth;
-            break;
-        case 1:
-            extent = m_halfDepth;
-            break;
-        case 2:
-            extent = m_halfHeight;
-            break;
-        }
-    }
+#include "game/CVolBox.h"
 
-    float m_halfWidth;
-    float m_halfDepth;
-    float m_halfHeight;
-    CVector3 m_basis[3];
-    CVector3 m_center;
-};
 
 class CLine3 {
 public:
@@ -172,9 +136,9 @@ static inline void Case000(CVector3& rkPnt, const CVolBox& rkBox, float& rfSqrDi
 
 float BoxLineSqrDistance(const CLine3& rkLine, const CVolBox& rkBox, float* pfLParam, float* pfBParam0, float* pfBParam1, float* pfBParam2) {
     CMatrix kMat;
-    kMat.SetRight(rkBox.m_basis[0]);
-    kMat.SetFront(rkBox.m_basis[1]);
-    kMat.SetUp(rkBox.m_basis[2]);
+    kMat.SetRight(rkBox.m_basisX);
+    kMat.SetFront(rkBox.m_basisY);
+    kMat.SetUp(rkBox.m_basisZ);
     kMat.SetPos(rkBox.m_center);
     kMat.Inverse();
     CVector3 kPnt;

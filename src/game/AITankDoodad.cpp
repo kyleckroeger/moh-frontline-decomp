@@ -34,15 +34,8 @@ public:
 
 };
 
-class CAIDoodad {
-public:
-    CAIDoodad();
-    virtual ~CAIDoodad();
-    virtual ISceneNode* GetSceneNode() const;
-    virtual void FireAtCurrentTarget(float);
-    virtual void FireMMGAtCurrentTarget(CStaticObject*);
-    void Init();
-};
+#include "game/CAIDoodad.h"
+
 
 class CAITankDoodad : public CAIDoodad {
 public:
@@ -54,9 +47,7 @@ public:
     void CleanUp();
     void Init(CTankObject*);
 
-    CAIFilterTankObject* m_filter;
-    unsigned char unknown08[72];
-    CTankObject* m_tank;
+    CTankObject* m_tank;                        // +0x50
 };
 
 __declspec(weak) ISceneNode* CAITankDoodad::GetSceneNode() const {
@@ -64,15 +55,15 @@ __declspec(weak) ISceneNode* CAITankDoodad::GetSceneNode() const {
 }
 
 void CAITankDoodad::Update(float time) {
-    m_filter->Update(time);
+    ((CAIFilterTankObject*)m_filter)->Update(time);
 }
 
 void CAITankDoodad::PreUpdate() {
-    m_filter->PreUpdate();
+    ((CAIFilterTankObject*)m_filter)->PreUpdate();
 }
 
 void CAITankDoodad::CleanUp() {
-    delete m_filter;
+    delete (CAIFilterTankObject*)m_filter;
     m_filter = 0;
 }
 
@@ -81,14 +72,14 @@ void CAITankDoodad::Init(CTankObject* tank) {
     m_filter->LinkGameObject(this);
     m_tank = tank;
     CAIDoodad::Init();
-    CAIFilterTankObject* filter = m_filter;
+    CAIFilterTankObject* filter = (CAIFilterTankObject*)m_filter;
     filter->SetOneTimeVars();
     filter->UpdateManualUpdateVars();
     ((CAITankObject*)filter->m_aiObject)->Init();
 }
 
 CAITankDoodad::~CAITankDoodad() {
-    delete m_filter;
+    delete (CAIFilterTankObject*)m_filter;
     m_filter = 0;
 }
 

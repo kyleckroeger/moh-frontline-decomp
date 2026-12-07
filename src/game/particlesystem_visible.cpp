@@ -36,20 +36,8 @@ struct VECTOR3VIEW {
 #include "game/IVolume.h"
 
 
-class CVolBox : public IVolume {
-public:
-    CVolBox() {}
-    virtual ~CVolBox();
-    void SetBasis(CVector3, CVector3, CVector3);
-    void SetCorners(CVector3, CVector3);
-    void TransformedCopy(const IVolume&, const CMatrix&);
+#include "game/CVolBox.h"
 
-    float m_halfWidth;
-    float m_halfDepth;
-    float m_halfHeight;
-    VECTOR3VIEW m_basis[3];
-    VECTOR3VIEW m_center;
-};
 
 /* Only GetPosition (table offset 64) of the camera node is used. */
 #include "game/ISceneNode.h"
@@ -103,9 +91,9 @@ struct FrustumPlaneView {
 
 static bool IsBoxVisible(const CVolBox& box, CDrawContext& context) {
     CVector3 c = *(const CVector3*)&box.m_center;
-    CVector3 b0 = *(const CVector3*)&box.m_basis[0];
-    CVector3 b1 = *(const CVector3*)&box.m_basis[1];
-    CVector3 b2 = *(const CVector3*)&box.m_basis[2];
+    CVector3 b0 = box.m_basisX;
+    CVector3 b1 = box.m_basisY;
+    CVector3 b2 = box.m_basisZ;
     const FrustumPlaneView* plane = (const FrustumPlaneView*)((char*)context.m_camera + 0x150);
     CVector3 a0;
     a0.x = box.m_halfWidth * b0.x;

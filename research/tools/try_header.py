@@ -978,7 +978,9 @@ def _volbox_view(out, view, path=None):
     out = _volbox_half(out, view)
     # the basis is three members (hB3): a view's basis array's constant elements take their names
     out = re.sub(r"\bm_basis\[([012])\]", lambda m: "m_basis" + "XYZ"[int(m.group(1))], out)
-    return _canim_view("CVolBox")(out, view, path)
+    out = _canim_view("CVolBox")(out, view, path)
+    # a basis array under another name, renamed by offset to m_basisX: its elements
+    return re.sub(r"\bm_basisX\s*\[([012])\]", lambda m: "m_basis" + "XYZ"[int(m.group(1))], out)
 
 
 VIEW_REWRITES["CVolBox"] = _volbox_view

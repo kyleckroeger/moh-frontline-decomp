@@ -10,8 +10,8 @@ cdbobject_csg	scratch/try/cdbobject_csg/src/cdbobject_csg.cpp	no_compile	### mwc
 cdbobject_ctor	scratch/try/cdbobject_ctor/src/cdbobject_ctor.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\cdbobject_ctor.cpp # ----------------------------------
 compartment_nodeshadows	scratch/try/compartment_nodeshadows/src/compartment_nodeshadows.cpp	lost	Unexpected compiler function set
 explosion_dtor	scratch/try/explosion_dtor/src/explosion_dtor.cpp	lost	Unexpected compiler function set
-hearingvolume	scratch/try/hearingvolume/src/hearingvolume.cpp	lost	Stripped object is not one compiler object: @347
-hierobject	scratch/try/hierobject/src/hierobject.cpp	lost	Stripped object is not one compiler object: @516
+hearingvolume	scratch/try/hearingvolume/src/hearingvolume.cpp	lost	Stripped object is not one compiler object: @348
+hierobject	scratch/try/hierobject/src/hierobject.cpp	lost	Stripped object is not one compiler object: @519
 light	scratch/try/light/src/light.cpp	lost	Stripped object is not one compiler object: @500
 objcreate_collvol	scratch/try/objcreate_collvol/src/objcreate_collvol.cpp	lost	Unexpected compiler function set
 objcreate_german	scratch/try/objcreate_german/src/objcreate_german.cpp	lost	Unexpected compiler function set

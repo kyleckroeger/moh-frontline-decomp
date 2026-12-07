@@ -2,11 +2,10 @@ unit	source	status	detail
 PathNodeList_disable	scratch/try/PathNodeList_disable/src/PathNodeList_disable.cpp	lost	Linked source sections differ from manifest
 Tank_object	scratch/try/Tank_object/src/Tank_object.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\Tank_object.cpp # -------------------------------
 animated_volume	scratch/try/animated_volume/src/animated_volume.cpp	lost	Unexpected compiler dependencies
-animplayer	scratch/try/animplayer/src/animplayer.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\animplayer.cpp # ------------------------------ #     462: sphere->m_owner = this;
+animplayer	scratch/try/animplayer/src/animplayer.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\animplayer.cpp # ------------------------------ #     460: sphere->m_owner = this;
 box_dispatch2	scratch/try/box_dispatch2/src/box_dispatch2.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\box_dispatch2.cpp # --------------------------------- #      68: CVolSphere sphere(point, CONTACT_EPSILON);
-box_sphere	scratch/try/box_sphere/src/box_sphere.cpp	kept	
 bsbifunc_explosion	scratch/try/bsbifunc_explosion/src/bsbifunc_explosion.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_explosion.cpp # -------------------------------------- #     118: : m_sphere(center, radius), m_damage(damage), m_unknown34(unknown34), m_unknown38(unknown38), m_type(type),
-capsule_plane	scratch/try/capsule_plane/src/capsule_plane.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\capsule_plane.cpp # --------------------------------- #     173: CVolSphere sphere(start, m_radius);
+capsule_plane	scratch/try/capsule_plane/src/capsule_plane.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\capsule_plane.cpp # --------------------------------- #     168: CVolSphere sphere(start, m_radius);
 cdbobject_leaf	scratch/try/cdbobject_leaf/src/cdbobject_leaf.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\cdbobject_leaf.cpp # ---------------------------------- #     194: CVolSphere sphere(start, capsule.m_radius);
 explosion_dtor	scratch/try/explosion_dtor/src/explosion_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\explosion_dtor.cpp # ----------------------------------
 hearingvolume	scratch/try/hearingvolume/src/hearingvolume.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\hearingvolume.cpp # ---------------------------------
@@ -14,4 +13,4 @@ light	scratch/try/light/src/light.cpp	no_compile	### mwcceppc.exe Compiler: #   
 objcreate_collvol	scratch/try/objcreate_collvol/src/objcreate_collvol.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\objcreate_collvol.cpp # -------------------------------------
 objcreate_german	scratch/try/objcreate_german/src/objcreate_german.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\objcreate_german.cpp # ------------------------------------
 objcreate_volumes	scratch/try/objcreate_volumes/src/objcreate_volumes.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\objcreate_volumes.cpp # -------------------------------------
-sphere	scratch/try/sphere/src/sphere.cpp	lost	Stripped object is not one compiler object: @616
+sphere	scratch/try/sphere/src/sphere.cpp	lost	Stripped object is not one compiler object: @617

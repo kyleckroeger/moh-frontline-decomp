@@ -87,7 +87,8 @@ public:
 };
 #include "game/CVolSphere.h"
 
-class CVolCapsule : public IVolume {};
+#include "game/CVolCapsule.h"
+
 class CAnimatedVolume : public CVolSphere {};
 
 #include "game/DwiContainers.h"

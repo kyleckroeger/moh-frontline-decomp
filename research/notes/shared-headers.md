@@ -1659,3 +1659,33 @@ Moh2 stays: its CVector3 view is 16-aligned without w (data layout), as cdbobjec
   placement new) gets a cleanup that calls the global operator delete (`__dl__FPv`) and stops referencing
   `__vt__7IVolume` (their views: `IVolume() {}` and a non-inline `virtual ~IVolume()`, global placement new); an
   explicit `IVolume() {}` in IVolume.h alone doesn't change that. Left for the next agent.
+
+### More IVolume-family moves, CVolBox Extent, AITankDoodad (2026-12-06, hB3)
+
+- **2 more onto CVolBox.h:** particlesystem_visible (its basis copies through casts are now plain member copies),
+  box_ivolume (its view had the basis and centre as one CMatrix at +0x10: read as `*(const CMatrix*)&m_basisX`, a
+  Q5 reference cast). try_header: a basis array renamed by offset to m_basisX has its elements renamed too.
+  **box_linedist onto CVolBox.h** with its two view-only `Extent(i)` switch inlines added to the header (ruling 11,
+  names from box_linedist). They renumber the compiler labels (@N) of 9 other CVolBox.h users, whose stripped
+  objects were relabelled (configs only; image identical). Workflow for such header additions: verify every user
+  first and keep its scratch/one/UNIT/compiled.o as the control, change the header, compile, then
+  `relabel.py UNIT CONTROL.o` (move_header's relabel; scratch/port1/hB3/relabel.py) on each "Stripped object" failure.
+  This would also land hA6's CLine3 operator= (13 users to relabel).
+  hierobject (function set: inline derived destructors) stays.
+- Re-tried the IVolume family and the others: **3 more moved** (each its last stub view of the class):
+  cdbobject_intersect onto CVolCapsule.h, scene_fast onto CCDBObject.h, static_obj_commit onto SClsnContact.h (its
+  +0x10 m_point is the header's m_position).
+- **AITankDoodad onto CAIDoodad.h** by hand: its view laid its filter (+4) and tank (+0x50) over an empty CAIDoodad;
+  the filter is the base's m_filter, read as `(CAIFilterTankObject*)m_filter` where a tank-filter member is called or
+  deleted (Q5 casts, as AISoldierDoodad); m_tank stays at +0x50.
+
+### Where hB3 stopped (2026-12-06)
+
+Own views left (counted by `^(class|struct) X` definitions in src, one-line stubs not counted): IVolume 22, CVolBox 15,
+CCDBObject 11, CVolSphere 15, CVolCapsule 12, CVolFiber 14, CCollision 0, CParticleSystem 11, SClsnContact 6,
+CAIDoodad 3, CCharacterShadow 5, CAnimated 8, CAnimSkinned 4, CAnimMorph 4, CAIFilterSoldierObject 1; CAnimObject 21,
+CSoldierObject 24, CPlayerWeaponObject 13, CWeapon 22, CBullet 12. Next, by expected yield: the CAnimated family's
+holder views (anim_obj, animplayer, Soldier_object_ctor/_draw/_cleanup, player_weapon_draw) moved together with
+their holder class; objcreate_collvol/_german/_swap onto CVolBox.h (the placement-new cleanup difference above);
+Soldier_object/_bone (a GetSkeleton accessor alone leaves a two-register swap); the anim library records
+(AnimObjHdr_t, AnimStInfo_t: animst.cpp) for anim_callback_init/_weapon.

@@ -34,10 +34,8 @@ class ISceneNode;
 #include "game/CCollision.h"
 
 
-class CCDBObject {
-public:
-    static void DisablePassThru(bool);
-};
+#include "game/CCDBObject.h"
+
 
 #include "game/DwiContainers.h"
 

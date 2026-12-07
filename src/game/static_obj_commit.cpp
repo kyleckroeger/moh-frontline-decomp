@@ -185,10 +185,8 @@ public:
 };
 
 /* inferred: a contact (point at +16) */
-struct SClsnContact {
-    unsigned char unknown00[16];
-    CVector3 m_point;
-};
+#include "game/SClsnContact.h"
+
 
 #include "game/CCollision.h"
 
@@ -414,7 +412,7 @@ void CStaticObject::OnCollision(const CCollision& collision) {
         if (player && collision.m_contacts && !m_scriptValue) {
             CMatrix tm;
             CVector3 local;
-            CVector3 point = collision.m_contacts->m_point;
+            CVector3 point = collision.m_contacts->m_position;
             tm.FastInverse(m_tm);
             tm.TransformPoint(local, point);
             m_scriptRotation.GetMatrix(tm);

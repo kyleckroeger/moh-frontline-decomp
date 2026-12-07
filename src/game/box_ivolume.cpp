@@ -84,30 +84,8 @@ class IVolume;
 #include "game/IVolume.h"
 
 
-class CVolBox : public IVolume {
-public:
-    virtual ~CVolBox();
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolBox&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolSphere&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolCapsule&, CCollision&, bool) const;
-    virtual int TestCollision(const CCDBObject&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolFiber&, CCollision&, bool) const;
-    virtual int TestCollision(const CAnimatedVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CWorldVolume&, CCollision&, bool) const;
-    virtual int TestCollision(CVector3, CCollision&, bool) const;
-    virtual int TestCollision(const CLine3&, CCollision&, bool) const;
-    virtual int TestCollision(const CPlane&, CCollision&, bool) const;
-    virtual int TestCollision(const CTriangle&, CCollision&, bool) const;
+#include "game/CVolBox.h"
 
-    CVector3 GetCenter() const { return *(const CVector3*)&m_matrix.m_rows[3]; }
-    CVector3 GetAxis(int i) const { return *(const CVector3*)&m_matrix.m_rows[i]; }
-
-    float m_half[3];
-    CMatrix m_matrix;
-};
 
 enum EAxis {};
 
@@ -145,8 +123,8 @@ static bool BoxBoxTest(float extent, float projection, EAxis axis, float& depth,
         FAIL();
 
 int CVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool flag) const {
-    const CMatrix& ma = m_matrix;
-    const CMatrix& mb = other.m_matrix;
+    const CMatrix& ma = *(const CMatrix*)&m_basisX;  // the basis rows and centre read as a matrix (Q5 cast)
+    const CMatrix& mb = *(const CMatrix*)&other.m_basisX;
     SClsnContact contact;
     CVector3 d;
     CVector3 r;
@@ -206,22 +184,22 @@ int CVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool fla
     float A21 = r.d.c.y;
     float A22 = r.d.c.z;
 
-    TEST(m_half[0], other.m_half[0] * A00 + other.m_half[1] * A01 + other.m_half[2] * A02, tx, 1);
-    TEST(m_half[1], other.m_half[0] * A10 + other.m_half[1] * A11 + other.m_half[2] * A12, ty, 2);
-    TEST(m_half[2], other.m_half[0] * A20 + other.m_half[1] * A21 + other.m_half[2] * A22, tz, 3);
-    TEST(m_half[0] * A00 + m_half[1] * A10 + m_half[2] * A20, other.m_half[0], ux, 4);
-    TEST(m_half[0] * A01 + m_half[1] * A11 + m_half[2] * A21, other.m_half[1], uy, 5);
-    TEST(m_half[0] * A02 + m_half[1] * A12 + m_half[2] * A22, other.m_half[2], uz, 6);
+    TEST(m_halfWidth, other.m_halfWidth * A00 + other.m_halfDepth * A01 + other.m_halfHeight * A02, tx, 1);
+    TEST(m_halfDepth, other.m_halfWidth * A10 + other.m_halfDepth * A11 + other.m_halfHeight * A12, ty, 2);
+    TEST(m_halfHeight, other.m_halfWidth * A20 + other.m_halfDepth * A21 + other.m_halfHeight * A22, tz, 3);
+    TEST(m_halfWidth * A00 + m_halfDepth * A10 + m_halfHeight * A20, other.m_halfWidth, ux, 4);
+    TEST(m_halfWidth * A01 + m_halfDepth * A11 + m_halfHeight * A21, other.m_halfDepth, uy, 5);
+    TEST(m_halfWidth * A02 + m_halfDepth * A12 + m_halfHeight * A22, other.m_halfHeight, uz, 6);
 
-    ETEST(m_half[1] * A20 + m_half[2] * A10, other.m_half[1] * A02 + other.m_half[2] * A01, R10 * tz - R20 * ty, 7);
-    ETEST(m_half[1] * A21 + m_half[2] * A11, other.m_half[0] * A02 + other.m_half[2] * A00, R11 * tz - R21 * ty, 8);
-    ETEST(m_half[1] * A22 + m_half[2] * A12, other.m_half[0] * A01 + other.m_half[1] * A00, R12 * tz - R22 * ty, 9);
-    ETEST(m_half[0] * A20 + m_half[2] * A00, other.m_half[1] * A12 + other.m_half[2] * A11, R20 * tx - R00 * tz, 10);
-    ETEST(m_half[0] * A21 + m_half[2] * A01, other.m_half[0] * A12 + other.m_half[2] * A10, R21 * tx - R01 * tz, 11);
-    ETEST(m_half[0] * A22 + m_half[2] * A02, other.m_half[0] * A11 + other.m_half[1] * A10, R22 * tx - R02 * tz, 12);
-    ETEST(m_half[0] * A10 + m_half[1] * A00, other.m_half[1] * A22 + other.m_half[2] * A21, R00 * ty - R10 * tx, 13);
-    ETEST(m_half[0] * A11 + m_half[1] * A01, other.m_half[0] * A22 + other.m_half[2] * A20, R01 * ty - R11 * tx, 14);
-    ETEST(m_half[0] * A12 + m_half[1] * A02, other.m_half[0] * A21 + other.m_half[1] * A20, R02 * ty - R12 * tx, 15);
+    ETEST(m_halfDepth * A20 + m_halfHeight * A10, other.m_halfDepth * A02 + other.m_halfHeight * A01, R10 * tz - R20 * ty, 7);
+    ETEST(m_halfDepth * A21 + m_halfHeight * A11, other.m_halfWidth * A02 + other.m_halfHeight * A00, R11 * tz - R21 * ty, 8);
+    ETEST(m_halfDepth * A22 + m_halfHeight * A12, other.m_halfWidth * A01 + other.m_halfDepth * A00, R12 * tz - R22 * ty, 9);
+    ETEST(m_halfWidth * A20 + m_halfHeight * A00, other.m_halfDepth * A12 + other.m_halfHeight * A11, R20 * tx - R00 * tz, 10);
+    ETEST(m_halfWidth * A21 + m_halfHeight * A01, other.m_halfWidth * A12 + other.m_halfHeight * A10, R21 * tx - R01 * tz, 11);
+    ETEST(m_halfWidth * A22 + m_halfHeight * A02, other.m_halfWidth * A11 + other.m_halfDepth * A10, R22 * tx - R02 * tz, 12);
+    ETEST(m_halfWidth * A10 + m_halfDepth * A00, other.m_halfDepth * A22 + other.m_halfHeight * A21, R00 * ty - R10 * tx, 13);
+    ETEST(m_halfWidth * A11 + m_halfDepth * A01, other.m_halfWidth * A22 + other.m_halfHeight * A20, R01 * ty - R11 * tx, 14);
+    ETEST(m_halfWidth * A12 + m_halfDepth * A02, other.m_halfWidth * A21 + other.m_halfDepth * A20, R02 * ty - R12 * tx, 15);
 
     code = Compare(depth);
     if (flag) {
@@ -233,54 +211,54 @@ int CVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool fla
             case 1:
                 {
                 contact.m_normal.Scale(a0, sign);
-                p.d.c.x = other.m_half[0] * (-sign * Sign(R00));
-                p.d.c.y = other.m_half[1] * (-sign * Sign(R01));
-                p.d.c.z = other.m_half[2] * (-sign * Sign(R02));
+                p.d.c.x = other.m_halfWidth * (-sign * Sign(R00));
+                p.d.c.y = other.m_halfDepth * (-sign * Sign(R01));
+                p.d.c.z = other.m_halfHeight * (-sign * Sign(R02));
                 mb.TransformPoint(contact.m_position, p);
                 }
                 break;
             case 2:
                 {
                 contact.m_normal.Scale(a1, sign);
-                p.d.c.x = other.m_half[0] * (-sign * Sign(R10));
-                p.d.c.y = other.m_half[1] * (-sign * Sign(R11));
-                p.d.c.z = other.m_half[2] * (-sign * Sign(R12));
+                p.d.c.x = other.m_halfWidth * (-sign * Sign(R10));
+                p.d.c.y = other.m_halfDepth * (-sign * Sign(R11));
+                p.d.c.z = other.m_halfHeight * (-sign * Sign(R12));
                 mb.TransformPoint(contact.m_position, p);
                 }
                 break;
             case 3:
                 {
                 contact.m_normal.Scale(a2, sign);
-                p.d.c.x = other.m_half[0] * (-sign * Sign(R20));
-                p.d.c.y = other.m_half[1] * (-sign * Sign(R21));
-                p.d.c.z = other.m_half[2] * (-sign * Sign(R22));
+                p.d.c.x = other.m_halfWidth * (-sign * Sign(R20));
+                p.d.c.y = other.m_halfDepth * (-sign * Sign(R21));
+                p.d.c.z = other.m_halfHeight * (-sign * Sign(R22));
                 mb.TransformPoint(contact.m_position, p);
                 }
                 break;
             case 4:
                 {
                 contact.m_normal.Scale(b0, sign);
-                p.d.c.x = m_half[0] * (sign * Sign(R00));
-                p.d.c.y = m_half[1] * (sign * Sign(R10));
-                p.d.c.z = m_half[2] * (sign * Sign(R20));
+                p.d.c.x = m_halfWidth * (sign * Sign(R00));
+                p.d.c.y = m_halfDepth * (sign * Sign(R10));
+                p.d.c.z = m_halfHeight * (sign * Sign(R20));
                 ma.TransformPoint(contact.m_position, p);
                 }
                 break;
             case 5:
                 {
                 contact.m_normal.Scale(b1, sign);
-                p.d.c.x = m_half[0] * (sign * Sign(R01));
-                p.d.c.y = m_half[1] * (sign * Sign(R11));
-                p.d.c.z = m_half[2] * (sign * Sign(R21));
+                p.d.c.x = m_halfWidth * (sign * Sign(R01));
+                p.d.c.y = m_halfDepth * (sign * Sign(R11));
+                p.d.c.z = m_halfHeight * (sign * Sign(R21));
                 ma.TransformPoint(contact.m_position, p);
                 }
                 break;
             case 6:
                 {
                 contact.m_normal.Scale(b2, sign);
-                p.d.c.x = m_half[0] * (sign * Sign(R02));
-                p.d.c.y = m_half[1] * (sign * Sign(R12));
-                p.d.c.z = m_half[2] * (sign * Sign(R22));
+                p.d.c.x = m_halfWidth * (sign * Sign(R02));
+                p.d.c.y = m_halfDepth * (sign * Sign(R12));
+                p.d.c.z = m_halfHeight * (sign * Sign(R22));
                 ma.TransformPoint(contact.m_position, p);
                 }
                 break;
@@ -289,10 +267,10 @@ int CVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool fla
                 contact.m_normal.Cross(a0, b0);
                 contact.m_normal.Normalize();
                 contact.m_normal *= sign;
-                p.d.c.y = m_half[1] * (-sign * Sign(R20));
-                p.d.c.z = m_half[2] * (sign * Sign(R10));
-                float qy = other.m_half[1] * (-sign * Sign(R02));
-                float qz = other.m_half[2] * (sign * Sign(R01));
+                p.d.c.y = m_halfDepth * (-sign * Sign(R20));
+                p.d.c.z = m_halfHeight * (sign * Sign(R10));
+                float qy = other.m_halfDepth * (-sign * Sign(R02));
+                float qz = other.m_halfHeight * (sign * Sign(R01));
                 float den = 1.0f - R00 * R00;
                 if ((float)fabs(den) > 1e-5f)
                     p.d.c.x = (tx + R00 * (R10 * p.d.c.y + R20 * p.d.c.z - ux) + R01 * qy + R02 * qz) / den;
@@ -306,10 +284,10 @@ int CVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool fla
                 contact.m_normal.Cross(a0, b1);
                 contact.m_normal.Normalize();
                 contact.m_normal *= sign;
-                p.d.c.y = m_half[1] * (-sign * Sign(R21));
-                p.d.c.z = m_half[2] * (sign * Sign(R11));
-                float qx = other.m_half[0] * (sign * Sign(R02));
-                float qz = other.m_half[2] * (-sign * Sign(R00));
+                p.d.c.y = m_halfDepth * (-sign * Sign(R21));
+                p.d.c.z = m_halfHeight * (sign * Sign(R11));
+                float qx = other.m_halfWidth * (sign * Sign(R02));
+                float qz = other.m_halfHeight * (-sign * Sign(R00));
                 float den = 1.0f - R01 * R01;
                 if ((float)fabs(den) > 1e-5f)
                     p.d.c.x = (tx + R01 * (R11 * p.d.c.y + R21 * p.d.c.z - uy) + R00 * qx + R02 * qz) / den;
@@ -323,10 +301,10 @@ int CVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool fla
                 contact.m_normal.Cross(a0, b2);
                 contact.m_normal.Normalize();
                 contact.m_normal *= sign;
-                p.d.c.y = m_half[1] * (-sign * Sign(R22));
-                p.d.c.z = m_half[2] * (sign * Sign(R12));
-                float qx = other.m_half[0] * (-sign * Sign(R01));
-                float qy = other.m_half[1] * (sign * Sign(R00));
+                p.d.c.y = m_halfDepth * (-sign * Sign(R22));
+                p.d.c.z = m_halfHeight * (sign * Sign(R12));
+                float qx = other.m_halfWidth * (-sign * Sign(R01));
+                float qy = other.m_halfDepth * (sign * Sign(R00));
                 float den = 1.0f - R02 * R02;
                 if ((float)fabs(den) > 1e-5f)
                     p.d.c.x = (tx + R02 * (R12 * p.d.c.y + R22 * p.d.c.z - uz) + R00 * qx + R01 * qy) / den;
@@ -340,10 +318,10 @@ int CVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool fla
                 contact.m_normal.Cross(a1, b0);
                 contact.m_normal.Normalize();
                 contact.m_normal *= sign;
-                p.d.c.x = m_half[0] * (sign * Sign(R20));
-                p.d.c.z = m_half[2] * (-sign * Sign(R00));
-                float qy = other.m_half[1] * (-sign * Sign(R12));
-                float qz = other.m_half[2] * (sign * Sign(R11));
+                p.d.c.x = m_halfWidth * (sign * Sign(R20));
+                p.d.c.z = m_halfHeight * (-sign * Sign(R00));
+                float qy = other.m_halfDepth * (-sign * Sign(R12));
+                float qz = other.m_halfHeight * (sign * Sign(R11));
                 float den = 1.0f - R10 * R10;
                 if ((float)fabs(den) > 1e-5f)
                     p.d.c.y = (ty + R10 * (R00 * p.d.c.x + R20 * p.d.c.z - ux) + R11 * qy + R12 * qz) / den;
@@ -357,10 +335,10 @@ int CVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool fla
                 contact.m_normal.Cross(a1, b1);
                 contact.m_normal.Normalize();
                 contact.m_normal *= sign;
-                p.d.c.x = m_half[0] * (sign * Sign(R21));
-                p.d.c.z = m_half[2] * (-sign * Sign(R01));
-                float qx = other.m_half[0] * (sign * Sign(R12));
-                float qz = other.m_half[2] * (-sign * Sign(R10));
+                p.d.c.x = m_halfWidth * (sign * Sign(R21));
+                p.d.c.z = m_halfHeight * (-sign * Sign(R01));
+                float qx = other.m_halfWidth * (sign * Sign(R12));
+                float qz = other.m_halfHeight * (-sign * Sign(R10));
                 float den = 1.0f - R11 * R11;
                 if ((float)fabs(den) > 1e-5f)
                     p.d.c.y = (ty + R11 * (R01 * p.d.c.x + R21 * p.d.c.z - uy) + R10 * qx + R12 * qz) / den;
@@ -374,10 +352,10 @@ int CVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool fla
                 contact.m_normal.Cross(a1, b2);
                 contact.m_normal.Normalize();
                 contact.m_normal *= sign;
-                p.d.c.x = m_half[0] * (sign * Sign(R22));
-                p.d.c.z = m_half[2] * (-sign * Sign(R02));
-                float qx = other.m_half[0] * (-sign * Sign(R11));
-                float qy = other.m_half[1] * (sign * Sign(R10));
+                p.d.c.x = m_halfWidth * (sign * Sign(R22));
+                p.d.c.z = m_halfHeight * (-sign * Sign(R02));
+                float qx = other.m_halfWidth * (-sign * Sign(R11));
+                float qy = other.m_halfDepth * (sign * Sign(R10));
                 float den = 1.0f - R12 * R12;
                 if ((float)fabs(den) > 1e-5f)
                     p.d.c.y = (ty + R12 * (R02 * p.d.c.x + R22 * p.d.c.z - uz) + R10 * qx + R11 * qy) / den;
@@ -391,10 +369,10 @@ int CVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool fla
                 contact.m_normal.Cross(a2, b0);
                 contact.m_normal.Normalize();
                 contact.m_normal *= sign;
-                p.d.c.x = m_half[0] * (-sign * Sign(R10));
-                p.d.c.y = m_half[1] * (sign * Sign(R00));
-                float qy = other.m_half[1] * (-sign * Sign(R22));
-                float qz = other.m_half[2] * (sign * Sign(R21));
+                p.d.c.x = m_halfWidth * (-sign * Sign(R10));
+                p.d.c.y = m_halfDepth * (sign * Sign(R00));
+                float qy = other.m_halfDepth * (-sign * Sign(R22));
+                float qz = other.m_halfHeight * (sign * Sign(R21));
                 float den = 1.0f - R10 * R10;
                 if ((float)fabs(den) > 1e-5f)
                     p.d.c.z = (tz + R20 * (R00 * p.d.c.x + R10 * p.d.c.y - ux) + R21 * qy + R22 * qz) / den;
@@ -408,10 +386,10 @@ int CVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool fla
                 contact.m_normal.Cross(a2, b1);
                 contact.m_normal.Normalize();
                 contact.m_normal *= sign;
-                p.d.c.x = m_half[0] * (-sign * Sign(R11));
-                p.d.c.y = m_half[1] * (sign * Sign(R01));
-                float qx = other.m_half[0] * (sign * Sign(R22));
-                float qz = other.m_half[2] * (-sign * Sign(R20));
+                p.d.c.x = m_halfWidth * (-sign * Sign(R11));
+                p.d.c.y = m_halfDepth * (sign * Sign(R01));
+                float qx = other.m_halfWidth * (sign * Sign(R22));
+                float qz = other.m_halfHeight * (-sign * Sign(R20));
                 float den = 1.0f - R21 * R21;
                 if ((float)fabs(den) > 1e-5f)
                     p.d.c.z = (tz + R21 * (R01 * p.d.c.x + R11 * p.d.c.y - uy) + R20 * qx + R22 * qz) / den;
@@ -425,10 +403,10 @@ int CVolBox::TestCollision(const CVolBox& other, CCollision& collision, bool fla
                 contact.m_normal.Cross(a2, b2);
                 contact.m_normal.Normalize();
                 contact.m_normal *= sign;
-                p.d.c.x = m_half[0] * (-sign * Sign(R12));
-                p.d.c.y = m_half[1] * (sign * Sign(R02));
-                float qx = other.m_half[0] * (-sign * Sign(R21));
-                float qy = other.m_half[1] * (sign * Sign(R20));
+                p.d.c.x = m_halfWidth * (-sign * Sign(R12));
+                p.d.c.y = m_halfDepth * (sign * Sign(R02));
+                float qx = other.m_halfWidth * (-sign * Sign(R21));
+                float qy = other.m_halfDepth * (sign * Sign(R20));
                 float den = 1.0f - R22 * R22;
                 if ((float)fabs(den) > 1e-5f)
                     p.d.c.z = (tz + R22 * (R02 * p.d.c.x + R12 * p.d.c.y - uz) + R20 * qx + R21 * qy) / den;

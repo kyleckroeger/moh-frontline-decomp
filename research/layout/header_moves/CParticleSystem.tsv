@@ -1,17 +1,12 @@
 unit	source	status	detail
 bsbifunc_particle	scratch/try/bsbifunc_particle/src/bsbifunc_particle.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_particle.cpp # ------------------------------------- #     236: system->unknown54(matrix);
-objcreate_create	scratch/try/objcreate_create/src/objcreate_create.cpp	kept	
 particlesystem_active	scratch/try/particlesystem_active/src/particlesystem_active.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CParticleSystem.h #    From: ..\src\particlesystem_active.cpp # -----------------------------------------
-particlesystem_beginupdate	scratch/try/particlesystem_beginupdate/src/particlesystem_beginupdate.cpp	kept	
 particlesystem_cinstancedparticlesystem_dtor	scratch/try/particlesystem_cinstancedparticlesystem_dtor/src/particlesystem_cinstancedparticlesystem_dtor.cpp	lost	Weak duplicate is not one compiled weak function or data object: Init__10CRenderBinFv
 particlesystem_cparticlesystem_dtor	scratch/try/particlesystem_cparticlesystem_dtor/src/particlesystem_cparticlesystem_dtor.cpp	lost	Stripped object is not one compiler object: @20
 particlesystem_cpropertyparticlesystem_dtor	scratch/try/particlesystem_cpropertyparticlesystem_dtor/src/particlesystem_cpropertyparticlesystem_dtor.cpp	lost	File duplicate is not one compiled function or data object: __dt__15CParticleSystemFv
 particlesystem_create	scratch/try/particlesystem_create/src/particlesystem_create.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\particlesystem_create.cpp # ----------------------------------------- #     145: ps = new (ps) CPropertyParticleSystem((MOH_particle_Struct*)data);
 particlesystem_emit	scratch/try/particlesystem_emit/src/particlesystem_emit.cpp	lost	Unexpected compiler function set
-particlesystem_link	scratch/try/particlesystem_link/src/particlesystem_link.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\particlesystem_link.cpp # --------------------------------------- #     111: if (m_prev && m_shape == ((CPropertyParticleSystem*)m_prev)->m_textureBin)
-particlesystem_moving	scratch/try/particlesystem_moving/src/particlesystem_moving.cpp	kept	
+particlesystem_link	scratch/try/particlesystem_link/src/particlesystem_link.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\particlesystem_link.cpp # --------------------------------------- #     107: if (m_prev && m_shape == ((CPropertyParticleSystem*)m_prev)->m_textureBin)
 particlesystem_register	scratch/try/particlesystem_register/src/particlesystem_register.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\particlesystem_register.cpp # ------------------------------------------- #      65: g_ParticleSystemManager.m_bins->InsertAfter(bin);
-particlesystem_registerfn	scratch/try/particlesystem_registerfn/src/particlesystem_registerfn.cpp	kept	
-particlesystem_rotation	scratch/try/particlesystem_rotation/src/particlesystem_rotation.cpp	kept	
 particlesystem_texture	scratch/try/particlesystem_texture/src/particlesystem_texture.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\particlesystem_texture.cpp # ------------------------------------------ #      80: CTexture* CParticleSystem::GetTexture() const {
 projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	lost	Stripped object is not one compiler object: @808

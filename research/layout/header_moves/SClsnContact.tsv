@@ -1,24 +1,8 @@
 unit	source	status	detail
-anim_obj	scratch/try/anim_obj/src/anim_obj.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\anim_obj.cpp # ---------------------------- #     795: if (collision.m_contacts && collision.m_contacts->m_surface && collision.m_contacts->m_surface->m_type >= 0)
-animated_volume	scratch/try/animated_volume/src/animated_volume.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\animated_volume.cpp # ----------------------------------- #      64: contact.m_tri = index;
-box_ivolume	scratch/try/box_ivolume/src/box_ivolume.cpp	kept	
-box_line	scratch/try/box_line/src/box_line.cpp	kept	
-box_sphere	scratch/try/box_sphere/src/box_sphere.cpp	kept	
-box_testtriangle	scratch/try/box_testtriangle/src/box_testtriangle.cpp	kept	
-capsule_capsule	scratch/try/capsule_capsule/src/capsule_capsule.cpp	kept	
-capsule_dispatch	scratch/try/capsule_dispatch/src/capsule_dispatch.cpp	kept	
-capsule_dispatch2	scratch/try/capsule_dispatch2/src/capsule_dispatch2.cpp	kept	
-cdbgeom	scratch/try/cdbgeom/src/cdbgeom.cpp	kept	
-cdbgeom_sphere	scratch/try/cdbgeom_sphere/src/cdbgeom_sphere.cpp	kept	
-cdbgeom_triangle_line	scratch/try/cdbgeom_triangle_line/src/cdbgeom_triangle_line.cpp	kept	
+anim_obj	scratch/try/anim_obj/src/anim_obj.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\anim_obj.cpp # ---------------------------- #     795: lision.m_contacts && collision.m_contacts->m_tri && collision.m_contacts->m_tri->m_type >= 0)
 csg_volume	scratch/try/csg_volume/src/csg_volume.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\csg_volume.cpp # ------------------------------ #     161: contact.m_tri = other;
-decal_reset	scratch/try/decal_reset/src/decal_reset.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\decal_reset.cpp # ------------------------------- #     168: decal->m_bin = CSurfaceType::GetDecalIndex(contact->m_tri->m_type);
-fiber	scratch/try/fiber/src/fiber.cpp	lost	Stripped object is not one compiler object: @298
 hierobject	scratch/try/hierobject/src/hierobject.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\hierobject.cpp # ------------------------------ #     837: SetHierCollisionState(contact->m_tri);
-impact_dtor	scratch/try/impact_dtor/src/impact_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\impact_dtor.cpp # ------------------------------- #     489: orld->TestCollision(fiber, collision, true) == 2 && collision.m_contacts->m_tri->m_tri >= 0 &&
-player_bullet	scratch/try/player_bullet/src/player_bullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_bullet.cpp # --------------------------------- #     204: event->m_tri = collision.m_contacts->m_tri;
-sphere	scratch/try/sphere/src/sphere.cpp	lost	Stripped object is not one compiler object: @616
-static_obj_commit	scratch/try/static_obj_commit/src/static_obj_commit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\static_obj_commit.cpp # ------------------------------------- #     415: CVector3 point = collision.m_contacts->m_point;
-thrown_obj	scratch/try/thrown_obj/src/thrown_obj.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\thrown_obj.cpp # ------------------------------ #     549: if (contact->m_tri && contact->m_tri->m_sound >= 0)
+player_bullet	scratch/try/player_bullet/src/player_bullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_bullet.cpp # --------------------------------- #     184: event->m_tri = collision.m_contacts->m_tri;
+static_obj_commit	scratch/try/static_obj_commit/src/static_obj_commit.cpp	kept	
 thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\thrownbullet.cpp # -------------------------------- #     872: if (contact->m_normal.z > 0.7f && contact->m_normal.x * m_velocity.d.v[0] + contact->m_normal.y * m_velocity.d.v[1] + contact-
 world_object	scratch/try/world_object/src/world_object.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\world_object.cpp # -------------------------------- #     942: if (contact->m_object == node->m_data.GetCDBObject()) {
