@@ -46,17 +46,15 @@ public:
     void CalculateAngleDiff(const CAIFilterRealPosition&, const CAIFilterRealPosition&, float*, float*) const;
 };
 
-struct AIFilterView {
+struct CAIObject {
     unsigned char unknown000[24];
     unsigned char position[72];
     unsigned char direction[568];
     unsigned char target[4];
 };
 
-struct CAIFilterObject {
-    unsigned char unknown00[8];
-    AIFilterView* filter;
-};
+#include "game/CAIFilterObject.h"
+
 
 #include "game/CAIDoodad.h"
 
@@ -93,7 +91,7 @@ float MathFunAtan2F(float, float);
 float MathFunNormalizeAngleNegativePiToPi(float);
 extern "C" int printf(const char*, ...);
 
-static inline float GetAngleDiff(AIFilterView* filter) {
+static inline float GetAngleDiff(CAIObject* filter) {
     float diff;
     float unused;
     ((CAIFilterRealEulerDirection*)filter->direction)->CalculateAngleDiff(*(CAIFilterRealPosition*)filter->position, *(CAIFilterRealPosition*)filter->target, &diff, &unused);
@@ -172,7 +170,7 @@ void BIFunc_GetWayPointInfo(int** stack, void* object) {
         break;
     }
     case 3: {
-        float angle = GetAngleDiff(((ISceneNode*)object)->GetAIDoodad()->m_filter->filter);
+        float angle = GetAngleDiff(((ISceneNode*)object)->GetAIDoodad()->m_filter->m_aiObject);
         result = *(int*)&angle;
         break;
     }

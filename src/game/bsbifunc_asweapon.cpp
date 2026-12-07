@@ -35,36 +35,8 @@ public:
     unsigned char m_flags2c0b : 5;
 };
 
-class CStaticObject : public ISceneNode {
-public:
-    virtual void unknown0dc();
-    virtual void unknown0e0();
-    virtual void unknown0e4();
-    virtual void unknown0e8();
-    virtual void unknown0ec();
-    virtual void unknown0f0();
-    virtual void unknown0f4();
-    virtual void unknown0f8();
-    virtual void unknown0fc();
-    virtual void unknown100();
-    virtual void unknown104();
-    virtual void unknown108();
-    virtual void unknown10c();
-    virtual void unknown110();
-    virtual void unknown114();
-    virtual void unknown118();
-    virtual void unknown11c();
-    virtual void unknown120();
-    virtual void unknown124();
-    virtual void unknown128();
-    virtual void unknown12c();
-    virtual void unknown130();
-    virtual void unknown134();
-    virtual void unknown138();
-    virtual void unknown13c();
-    virtual void unknown140();
-    virtual CWeaponView* AsWeaponObject();
-};
+#include "game/CStaticObject.h"
+
 
 #include "game/CSoldierObject.h"
 
@@ -104,12 +76,13 @@ void BIFunc_DetachFromSoldier(int** stack, void* node) {
     }
     if (object && keep) {
         g_scene.Add(*object);
-        CWeaponView* weapon = object->AsWeaponObject();
+        CWeaponView* weapon = (CWeaponView*)(object->AsWeaponObject());
         if (weapon)
             weapon->m_dropped = 1;
     } else if (object) {
-        if (object->GetScriptObject()) {
-            BSGO_Basic* user = ((ScriptObjectView*)object->GetScriptObject())->user;
+        // through ISceneNode*: the original emitted ISceneNode's weak copy here (decision (n))
+        if (((ISceneNode*)object)->GetScriptObject()) {
+            BSGO_Basic* user = ((ScriptObjectView*)((ISceneNode*)object)->GetScriptObject())->user;
             if (user)
                 DelayDestroyObject(user);
         }
@@ -117,6 +90,4 @@ void BIFunc_DetachFromSoldier(int** stack, void* node) {
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
-__declspec(weak) CWeaponView* CStaticObject::AsWeaponObject() {
-    return 0;
-}
+

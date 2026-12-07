@@ -58,10 +58,8 @@ public:
     float m_storedZ;
 };
 
-struct CAIFilterObject {
-    unsigned char unknown00[8];
-    CAIObject* object;
-};
+#include "game/CAIFilterObject.h"
+
 
 #include "game/CAIDoodad.h"
 
@@ -72,7 +70,7 @@ extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
 
 inline CAIObject* GetAIObject(void* object) {
-    return ((ISceneNode*)object)->GetAIDoodad()->m_filter->object;
+    return ((ISceneNode*)object)->GetAIDoodad()->m_filter->m_aiObject;
 }
 
 void BIFunc_AIStopCoverPointWalk(int** stack, void* object);
@@ -88,7 +86,7 @@ inline int BSTopBool(int** stack) {
 void BIFunc_AIStartCoverPointWalkToStored(int** stack, void* object) {
     bool flag = **stack;
     object = ((ISceneNode*)object)->GetAIDoodad();
-    bool result = ((CAIDoodad*)object)->m_filter->object->StartCoverPointWalkToStored(flag);
+    bool result = ((CAIDoodad*)object)->m_filter->m_aiObject->StartCoverPointWalkToStored(flag);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     **stack = result;
 }

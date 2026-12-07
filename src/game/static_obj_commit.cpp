@@ -134,55 +134,8 @@ public:
 };
 
 /* inferred: the other node of a collision (slots +64, +96, +156, +188) */
-class ISceneNode {
-public:
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void GetPosition(CVector3&) const;
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4c();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5c();
-    virtual BSObject* GetScriptObject() const;
-    virtual void vf64();
-    virtual void vf68();
-    virtual void vf6c();
-    virtual void vf70();
-    virtual void vf74();
-    virtual void vf78();
-    virtual void vf7c();
-    virtual void vf80();
-    virtual void vf84();
-    virtual void vf88();
-    virtual void vf8c();
-    virtual void vf90();
-    virtual void vf94();
-    virtual void vf98();
-    virtual ISceneNode* AsPlayerObject();
-    virtual void vfa0();
-    virtual void vfa4();
-    virtual void vfa8();
-    virtual void vfac();
-    virtual void vfb0();
-    virtual void vfb4();
-    virtual void vfb8();
-    virtual void* AsBullet();
-};
+#include "game/ISceneNode.h"
+
 
 /* inferred: a contact (point at +16) */
 #include "game/SClsnContact.h"
@@ -408,7 +361,7 @@ void CStaticObject::OnCollision(const CCollision& collision) {
     } else if (m_scriptMove || m_scriptRotate || m_scriptValue) {
         ISceneNode* other = collision.GetOther(this);
         bool stop = true;
-        ISceneNode* player = other->AsPlayerObject();
+        ISceneNode* player = (ISceneNode*)(other->AsPlayerObject());
         if (player && collision.m_contacts && !m_scriptValue) {
             CMatrix tm;
             CVector3 local;

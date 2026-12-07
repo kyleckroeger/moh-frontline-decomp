@@ -58,10 +58,8 @@ public:
     CAIFilterRealPosition m_moveTarget;
 };
 
-struct CAIFilterObject {
-    unsigned char unknown00[8];
-    CAIObject* object;
-};
+#include "game/CAIFilterObject.h"
+
 
 #include "game/CAIDoodad.h"
 
@@ -98,7 +96,7 @@ inline float BSArgFloat(int** stack, int index) {
 }
 
 inline CAIObject* GetAIObject(void* object) {
-    return ((ISceneNode*)object)->GetAIDoodad()->m_filter->object;
+    return ((ISceneNode*)object)->GetAIDoodad()->m_filter->m_aiObject;
 }
 
 inline int ChooseGrenadeShot(CAIObject* ai, int flags, float& angle) {
@@ -149,13 +147,13 @@ void BIFunc_AISendFlag(int** stack, void* object) {
     flag = *(top - (count - 1));
     switch (flag) {
     default:
-        filter->object->m_flags432 |= flag;
+        filter->m_aiObject->m_flags432 |= flag;
         break;
     case 1:
-        filter->object->m_flags432 |= 1;
+        filter->m_aiObject->m_flags432 |= 1;
         break;
     case 2: {
-        CAIObject* ai = filter->object;
+        CAIObject* ai = filter->m_aiObject;
         if (*(top - (count - 2))) {
             ai->m_flags432 |= 2;
         } else {
@@ -165,13 +163,13 @@ void BIFunc_AISendFlag(int** stack, void* object) {
         break;
     }
     case 4:
-        filter->object->m_flags432 |= 4;
+        filter->m_aiObject->m_flags432 |= 4;
         break;
     case 8:
         if (*(top - (count - 2)))
-            filter->object->m_flags432 |= 8;
+            filter->m_aiObject->m_flags432 |= 8;
         else
-            filter->object->m_flags432 &= ~8;
+            filter->m_aiObject->m_flags432 &= ~8;
         break;
     }
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;

@@ -31,15 +31,13 @@ public:
     bool m_canBePushed;
 };
 
-struct AIShadowView {
+struct CAIObject {
     unsigned char unknown000[1840];
     bool inShadow;
 };
 
-struct CAIFilterObject {
-    unsigned char unknown00[8];
-    AIShadowView* object;
-};
+#include "game/CAIFilterObject.h"
+
 
 #include "game/CAIDoodad.h"
 
@@ -59,7 +57,7 @@ void BIFunc_SetInShadow(int** stack, void* object) {
     if (object) {
         CAIFilterObject* filter = ((ISceneNode*)object)->GetAIDoodad()->m_filter;
         if (filter)
-            filter->object->inShadow = inShadow;
+            filter->m_aiObject->inShadow = inShadow;
     }
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }

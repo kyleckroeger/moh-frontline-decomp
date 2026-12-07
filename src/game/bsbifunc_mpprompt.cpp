@@ -163,16 +163,14 @@ public:
     MeshView* mesh;
 };
 
-struct AITargetView {
+struct CAIObject {
     unsigned char unknown00[168];
     CVector3 velocity;
     CVector3 GetVelocity() const { return velocity; }
 };
 
-struct CAIFilterObject {
-    unsigned char unknown00[8];
-    AITargetView* target;
-};
+#include "game/CAIFilterObject.h"
+
 
 #include "game/CAIDoodad.h"
 

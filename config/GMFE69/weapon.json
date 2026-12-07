@@ -52,8 +52,8 @@
       "linked_offset": 0,
       "linked_size": 168,
       "stripped_objects": [
-        "@291",
-        "@716"
+        "@296",
+        "@720"
       ]
     },
     {
@@ -64,8 +64,8 @@
       "linked_offset": 0,
       "linked_size": 168,
       "stripped_objects": [
-        "@292",
-        "@717"
+        "@297",
+        "@721"
       ]
     },
     {
@@ -416,6 +416,7 @@
     "GetAIDoodad__10ISceneNodeFv",
     "GetAttachedLight__13CStaticObjectCFv",
     "GetCollisionId__10ISceneNodeCFv",
+    "GetObjectType__13CStaticObjectCFv",
     "GetPosition__10ISceneNodeCFR8CVector3",
     "GetScriptObject__13CStaticObjectCFv",
     "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",

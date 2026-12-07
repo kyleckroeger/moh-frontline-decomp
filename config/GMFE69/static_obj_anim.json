@@ -35,7 +35,7 @@
     "include/dolphin-sdk/libc",
     "include"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "src/game",
   "sections": [
     {
@@ -48,13 +48,21 @@
       "name": "extab",
       "address": "0x8000d488",
       "size": 16,
-      "type": 1
+      "type": 1,
+      "linked_size": 24,
+      "stripped_objects": [
+        "@72"
+      ]
     },
     {
       "name": "extabindex",
       "address": "0x800145dc",
       "size": 24,
-      "type": 1
+      "type": 1,
+      "linked_size": 36,
+      "stripped_objects": [
+        "@73"
+      ]
     }
   ],
   "functions": [
@@ -72,7 +80,9 @@
     }
   ],
   "externals": {
-    "SetFromMatrix__11CQuaternionFRC7CMatrix": "0x80091990"
+    "SetFromMatrix__11CQuaternionFRC7CMatrix": "0x80091990",
+    "TriggerScriptEvent__13CStaticObjectFiPvb": "0x80097260",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvP8BSObjectb": "0x8003a46c"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -110,5 +120,8 @@
       "size": 4,
       "address": "0x80350908"
     }
+  ],
+  "weak_duplicates": [
+    "TriggerScriptEvent__13CStaticObjectFiPvb"
   ]
 }

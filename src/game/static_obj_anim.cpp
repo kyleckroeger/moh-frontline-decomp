@@ -24,13 +24,8 @@
 
 class BPDLightVolume;
 
-class CLightVolumeManager {
-public:
-    BPDLightVolume* GetVolume();
-    void Update(float);
+#include "game/CStaticObject.h"
 
-    unsigned char unknown00[4];
-};
 
 /* inferred: the draw context's transform pointer at +192 */
 class CDrawContext {
@@ -82,228 +77,55 @@ struct ExtentNodeView {
     float m_value;
 };
 
-class CStaticObject {
-public:
-    virtual void MarkForDestruction(int);
-    virtual ~CStaticObject();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const void*);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual void GetLocalBoundingVolume(int) const;
-    virtual void GetWorldBoundingVolume(int) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void vf044();
-    virtual void vf048();
-    virtual void vf04c();
-    virtual void vf050();
-    virtual void vf054();
-    virtual void vf058();
-    virtual void vf05c();
-    virtual void vf060();
-    virtual void TriggerScriptEvent(int, void*, bool);
-    virtual void vf068();
-    virtual void vf06c();
-    virtual void vf070();
-    virtual void vf074();
-    virtual void vf078();
-    virtual void vf07c();
-    virtual void vf080();
-    virtual void vf084();
-    virtual void vf088();
-    virtual void vf08c();
-    virtual void vf090();
-    virtual void vf094();
-    virtual void vf098();
-    virtual void vf09c();
-    virtual void vf0a0();
-    virtual void vf0a4();
-    virtual void vf0a8();
-    virtual void vf0ac();
-    virtual void vf0b0();
-    virtual void vf0b4();
-    virtual void vf0b8();
-    virtual void vf0bc();
-    virtual void vf0c0();
-    virtual void vf0c4();
-    virtual void vf0c8();
-    virtual void vf0cc();
-    virtual void vf0d0();
-    virtual void vf0d4();
-    virtual void vf0d8();
-    virtual void vf0dc();
-    virtual void vf0e0();
-    virtual void vf0e4();
-    virtual void vf0e8();
-    virtual void vf0ec();
-    virtual void vf0f0();
-    virtual void vf0f4();
-    virtual void vf0f8();
-    virtual void vf0fc();
-    virtual void vf100();
-    virtual void vf104();
-    virtual void vf108();
-    virtual void vf10c();
-    virtual void vf110();
-    virtual void vf114();
-    virtual void vf118();
-    virtual void vf11c();
-    virtual void vf120();
-    virtual void vf124();
-    virtual void vf128();
-    virtual void vf12c();
-    virtual void vf130();
-    virtual void vf134();
-    virtual void vf138();
-    virtual void vf13c();
-    virtual void vf140();
-    virtual void vf144();
-    virtual void vf148();
-    virtual void AttemptScriptMotionUpdate(float);
-    virtual void AttemptAnimMotionUpdate(float);
-    virtual void AttemptPathMotionUpdate(float);
-    virtual void CommitScriptMotionUpdate();
-    virtual void CommitAnimMotionUpdate();
-    virtual void CommitPathMotionUpdate();
 
-    bool IsFollowingPath() const { return m_pathState != 0 && m_pathState != 1; }
-    CVector3 PositionRow() const { return m_tm.pos; }
-    void AnimUpdate(float);
-    void Init();
-    void BeginAnimMotionUpdate(float);
-    void UpdatePathMotionDestAndSpeed();
-
-
-    unsigned char unknown004[8];
-    ExtentNodeView* m_extentMinX;
-    ExtentNodeView* m_extentMaxX;
-    ExtentNodeView* m_extentMinY;
-    ExtentNodeView* m_extentMaxY;
-    unsigned char unknown01c[20];
-    MeshView* m_mesh;
-    unsigned char unknown034[12];
-    CMatrix m_tm;
-    unsigned char unknown080[88];
-    float m_speed216;
-    unsigned char unknown0dc[12];
-    float m_valueE8;
-    unsigned char unknown0ec[24];
-    int m_pathState;
-    unsigned char unknown108[4];
-    void* m_listenerData;
-    MatrixListenerView* m_matrixListener;
-    MatrixListenerView* m_listener;
-    unsigned char unknown118[8];
-    CVector3 m_animPosition;
-    CVector3 m_keyOffset;
-    CQuaternion m_keyRotation;
-    CQuaternion m_animRotation;
-    CVector3 m_velocity;
-    CVector3 m_pathPosition;
-    CQuaternion m_scriptRotation;
-    CQuaternion m_scriptTurn;
-    CQuaternion m_scriptTargetRotation;
-    float m_value1b0;
-    float m_value1b4;
-    float m_time1b8;
-    float m_time1bc;
-    float m_time1c0;
-    int m_moveEvent;
-    int m_turnEvent;
-    int m_valueEvent;
-    float m_step1d0;
-    float m_step1d4;
-    float m_step1d8;
-    unsigned char unknown1dc[4];
-    unsigned char m_flag80 : 1;
-    unsigned char m_scriptMove : 1;
-    unsigned char m_scriptRotate : 1;
-    unsigned char m_scriptValue : 1;
-    unsigned char m_transformDelta : 1;
-    unsigned char m_animMove : 1;
-    unsigned char m_reverse : 1;
-    unsigned char m_flag01 : 1;
-    unsigned char m_flag1e1 : 1;
-    unsigned char m_flags1e1a : 1;
-    unsigned char m_scriptHold : 1;
-    unsigned char m_flags1e1b : 5;
-    unsigned char unknown1e2[22];
-    float m_pathSpeed;
-    int m_animEvent;
-    unsigned char unknown200[4];
-    int m_animLast;
-    int m_animCount;
-    float m_animTime;
-    int m_animFrames;
-    int m_frame;
-    int m_keyEvent;
-    unsigned char unknown21c[4];
-    int m_lastKey;
-    int m_keyCount;
-    float m_keyTime;
-    int m_keyFrames;
-    int m_key;
-    float m_rotationRate;
-    CQuaternion m_targetRotation;
-    MotionKey* m_keys;
-    void* m_attached;
-    CVector3 m_attachOffset;
-    CLightVolumeManager m_lightVolumes;
-};
 
 
 void CStaticObject::AnimUpdate(float dt) {
-    if (m_animCount && m_animFrames) {
+    if (m_frameCount && m_ticksPerFrame) {
         m_animTime += dt;
-        while (m_animTime >= (float)m_animFrames) {
-            m_animTime -= (float)m_animFrames;
-            if (m_reverse)
-                m_frame--;
+        while (m_animTime >= (float)m_ticksPerFrame) {
+            m_animTime -= (float)m_ticksPerFrame;
+            if (m_flag1e0_02)
+                m_drawMode--;
             else
-                m_frame++;
+                m_drawMode++;
         }
         if (m_animLast) {
-            if (m_frame >= m_animLast && !m_reverse) {
+            if (m_drawMode >= m_animLast && !m_flag1e0_02) {
                 if (m_animEvent != -1) {
                     TriggerScriptEvent(m_animEvent, 0, false);
                     m_animEvent = -1;
                 }
-                m_frame = m_animLast - 1;
-                m_animFrames = 0;
-            } else if (m_frame <= m_animLast && m_reverse) {
+                m_drawMode = m_animLast - 1;
+                m_ticksPerFrame = 0;
+            } else if (m_drawMode <= m_animLast && m_flag1e0_02) {
                 if (m_animEvent != -1) {
                     TriggerScriptEvent(m_animEvent, 0, false);
                     m_animEvent = -1;
                 }
-                m_frame = m_animLast;
-                m_animFrames = 0;
+                m_drawMode = m_animLast;
+                m_ticksPerFrame = 0;
             }
-        } else if (m_reverse) {
-            while (m_frame < 0)
-                m_frame += m_animCount;
+        } else if (m_flag1e0_02) {
+            while (m_drawMode < 0)
+                m_drawMode += m_frameCount;
         } else {
-            while (m_frame >= m_animCount)
-                m_frame -= m_animCount;
+            while (m_drawMode >= m_frameCount)
+                m_drawMode -= m_frameCount;
         }
     }
 }
 
 void CStaticObject::Init() {
-    m_scriptRotation.SetFromMatrix(m_tm);
+    m_animRotation.SetFromMatrix(m_matrix);
     m_value1b4 = 1.0f;
-    m_flag80 = true;
+    m_drawEnabled = true;
     m_scriptValue = false;
     m_scriptMove = false;
-    m_scriptRotate = false;
+    m_scriptTurn = false;
     m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
     m_pathState = 0;
-    m_flag01 = false;
-    m_valueE8 = 0.5f;
-    m_flag1e1 = false;
+    m_damageable = false;
+    m_turnSlowdown = 0.5f;
+    m_noSteer = false;
 }

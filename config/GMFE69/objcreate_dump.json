@@ -32,9 +32,10 @@
     "on"
   ],
   "include_dirs": [
-    "include/dolphin-sdk/libc"
+    "include/dolphin-sdk/libc",
+    "include"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "src/game",
   "sections": [
     {
@@ -92,7 +93,8 @@
     "DeallocateStaticObject__20CStaticObjectFactoryFP13CStaticObject": "0x800b36a4",
     "FreeElement__35BSUtilObjectInstanceMemoryAllocatorFPv": "0x8003bd6c",
     "g_DumpObjectContainer": "0x801a11e8",
-    "g_pVolumeAllocator": "0x801a1170"
+    "g_pVolumeAllocator": "0x801a1170",
+    "SetCollisionId__13CStaticObjectF7EClsnId": "0x8002ecd8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -104,5 +106,8 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "objcreate.cpp",
-  "original_file_index": 1440
+  "original_file_index": 1440,
+  "weak_duplicates": [
+    "SetCollisionId__13CStaticObjectF7EClsnId"
+  ]
 }

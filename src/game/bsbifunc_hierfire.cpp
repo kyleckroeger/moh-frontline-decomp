@@ -35,47 +35,13 @@ struct AIDoodadView;
 
 
 
-class IMovingSceneNode : public ISceneNode {
-public:
-    virtual ~IMovingSceneNode();
-    virtual void Reset();
-    virtual void Halt();
-    virtual void ApplyForceTo(CVector3, float);
-    virtual void SetTMLocalToWorld(const CMatrix&);
-};
+#include "game/CStaticObject.h"
+
 
 class BSObject;
 class BPDLightVolume;
-enum EBSEventEnum {};
 
-class CStaticObject : public IMovingSceneNode {
-public:
-    virtual ~CStaticObject();
-    virtual void PreTransform(const CMatrix&);
-    virtual void Transform(const CMatrix&);
-    virtual void Move(CVector3);
-    virtual void Rotate(CVector3, float);
-    virtual void Pitch(float);
-    virtual void Roll(float);
-    virtual void Yaw(float);
-    virtual void SetPosition(CVector3);
-    virtual void SetBasis(CVector3, CVector3, CVector3);
-    virtual void Orthonormalize();
-    virtual int GetWorldLinearVelocity() const;
-    virtual void EnterLightVolume(BPDLightVolume*);
-    virtual void ExitLightVolume(BPDLightVolume*);
-    virtual int GetLightVolume();
-    virtual void Init();
-    virtual void SetScript(BSObject*);
-    virtual void unknown12c();
-    virtual void TranslateFromScript(CVector3&, CVector3&, EBSEventEnum);
-    virtual void RotateFromScript(CVector3&, CVector3&, EBSEventEnum);
-    virtual void ScaleFromScript(float, float, EBSEventEnum);
-    virtual void StartMotionPlayback(int, int, EBSEventEnum);
-    virtual void* AsThrownObject();
-    virtual void* AsWeaponObject();
-    virtual CTankObject* AsHierTankObject();
-};
+
 
 class CTankObject {
 public:
@@ -128,9 +94,7 @@ void BIFunc_HierObjectFire(int** stack, void* object) {
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
-__declspec(weak) CTankObject* CStaticObject::AsHierTankObject() {
-    return 0;
-}
+
 
 float MathFunGetTiltAngleDiffNoRoll(CVector3*, CVector3*, CVector3*, CVector3*);
 float MathFunGetPanAngleDiffNoRoll(CVector3*, CVector3*, CVector3*);
@@ -152,7 +116,8 @@ void BIFunc_HierObjectGetAimAngle(int** stack, void* object) {
     CVector3 rightward;
     CVector3 forward;
     CTankObject* tank = ((ISceneNode*)object)->AsHierObject()->AsHierTankObject();
-    CStaticObject* sub = ((CHierObject*)tank)->GetSubObject(index);
+    // an ISceneNode*: the original emitted ISceneNode's weak copies for these calls (decision (n))
+    ISceneNode* sub = ((CHierObject*)tank)->GetSubObject(index);
     sub->GetPosition(position);
     if (alternate)
         aim = tank->m_altAimTarget;

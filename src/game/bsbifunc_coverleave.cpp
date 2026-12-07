@@ -54,10 +54,8 @@ public:
     bool m_coverFlag;
 };
 
-struct CAIFilterObject {
-    unsigned char unknown00[8];
-    CAIObject* object;
-};
+#include "game/CAIFilterObject.h"
+
 
 #include "game/CAIDoodad.h"
 
@@ -89,7 +87,7 @@ inline float BSArgFloat(int** stack, int index) {
 }
 
 inline CAIObject* GetAIObject(void* object) {
-    return ((ISceneNode*)object)->GetAIDoodad()->m_filter->object;
+    return ((ISceneNode*)object)->GetAIDoodad()->m_filter->m_aiObject;
 }
 
 inline int GetCoverPointIndex(CCoverPoint* point) {
@@ -114,15 +112,15 @@ void BIFunc_AIChooseCoverPoint(int** stack, void* object) {
     float b = BSArgFloat(stack, 5);
     CAIFilterObject* filter = ((ISceneNode*)object)->GetAIDoodad()->m_filter;
     if (useNode)
-        value = GetCoverPointIndex(filter->object->ChooseCoverPoint(type, *(const ISceneNode**)(*stack - (count - 3)), a, b));
+        value = GetCoverPointIndex(filter->m_aiObject->ChooseCoverPoint(type, *(const ISceneNode**)(*stack - (count - 3)), a, b));
     else
-        value = GetCoverPointIndex(filter->object->ChooseCoverPoint(type, 0, a, b));
+        value = GetCoverPointIndex(filter->m_aiObject->ChooseCoverPoint(type, 0, a, b));
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     **stack = *(int*)&value;
 }
 
 void BIFunc_AILeaveCoverPoint(int** stack, void* object) {
-    CAIObject* ai = ((ISceneNode*)object)->GetAIDoodad()->m_filter->object;
+    CAIObject* ai = ((ISceneNode*)object)->GetAIDoodad()->m_filter->m_aiObject;
     ai->m_flags &= ~2;
     if (ai->m_coverPoint) {
         ai->m_coverPoint->FlagAsUnoccupied(ai->m_coverType);
@@ -134,7 +132,7 @@ void BIFunc_AILeaveCoverPoint(int** stack, void* object) {
 }
 
 void BIFunc_AIStoreBestCoverPoint(int** stack, void* object) {
-    int value = GetCoverPointIndex(((ISceneNode*)object)->GetAIDoodad()->m_filter->object->StoreClosestCoverPoint());
+    int value = GetCoverPointIndex(((ISceneNode*)object)->GetAIDoodad()->m_filter->m_aiObject->StoreClosestCoverPoint());
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     **stack = *(int*)&value;
 }

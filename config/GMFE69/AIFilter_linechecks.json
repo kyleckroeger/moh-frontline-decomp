@@ -54,7 +54,7 @@
       "stripped_objects": [
         "@56",
         "@60",
-        "@65"
+        "@66"
       ]
     },
     {
@@ -67,7 +67,7 @@
       "stripped_objects": [
         "@57",
         "@61",
-        "@66"
+        "@67"
       ]
     }
   ],
@@ -100,7 +100,8 @@
     "__vt__Q23dwi22IVisitor<10ISceneNode>": "0x80181e74",
     "g_scene": "0x8019484c",
     "TestCollision__7IVolumeCFRC6CLine3R10CCollisionb": "0x8001c0dc",
-    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb": "0x8001c0fc"
+    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb": "0x8001c0fc",
+    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -114,6 +115,7 @@
     ".data"
   ],
   "weak_duplicates": [
+    "GetSceneNode__10BSGO_BasicFv",
     "TestCollision__7IVolumeCFRC6CLine3R10CCollisionb",
     "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb",
     "__dt__24MechanicCollisionCheckerFv",

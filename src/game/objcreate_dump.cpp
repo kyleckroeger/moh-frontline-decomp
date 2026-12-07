@@ -12,34 +12,10 @@
 // the unlink helper are inferred. The rest of the file is not part of this
 // unit.
 enum EDumpType {};
-enum EClsnId {};
+#include "game/CStaticObject.h"
 class IVolume;
 
-class CStaticObject {
-public:
-    virtual void MarkForDestruction(int);
-    virtual void unknown00c();
-    virtual void unknown010();
-    virtual void unknown014();
-    virtual void unknown018();
-    virtual void unknown01c();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual void unknown028();
-    virtual void unknown02c();
-    virtual void unknown030();
-    virtual IVolume* GetLocalBoundingVolume(int) const;
-    virtual IVolume* GetWorldBoundingVolume(int) const;
-    virtual void unknown03c();
-    virtual void unknown040();
-    virtual void unknown044();
-    virtual void unknown048();
-    virtual void unknown04c();
-    virtual void unknown050();
-    virtual void unknown054();
-    virtual void unknown058();
-    virtual void SetCollisionId(EClsnId);
-};
+
 
 class CStaticObjectFactory {
 public:
@@ -119,10 +95,10 @@ void DestroyOldestDumpObject() {
 
 void DestroyDumpObject(CStaticObject* object) {
     CStaticObjectFactory::DeallocateStaticObject(object);
-    if (object->GetLocalBoundingVolume(3))
-        g_pVolumeAllocator.FreeElement(object->GetLocalBoundingVolume(3));
-    if (object->GetWorldBoundingVolume(3))
-        g_pVolumeAllocator.FreeElement(object->GetWorldBoundingVolume(3));
+    if (object->GetLocalBoundingVolume((ISceneNode::EVolumeType)3))
+        g_pVolumeAllocator.FreeElement(object->GetLocalBoundingVolume((ISceneNode::EVolumeType)3));
+    if (object->GetWorldBoundingVolume((ISceneNode::EVolumeType)3))
+        g_pVolumeAllocator.FreeElement(object->GetWorldBoundingVolume((ISceneNode::EVolumeType)3));
 }
 
 void MarkDumpObjectForDestruction(void* p) {

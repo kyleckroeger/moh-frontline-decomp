@@ -55,7 +55,7 @@
         "@1460",
         "@1620",
         "@1655",
-        "@2525"
+        "@2526"
       ]
     },
     {
@@ -69,7 +69,7 @@
         "@1461",
         "@1621",
         "@1656",
-        "@2526"
+        "@2527"
       ]
     },
     {
@@ -424,7 +424,8 @@
     "printf": "0x8013dc88",
     "s_ClassInit__7CMatrix": "0x8034eab0",
     "s_paioAttacker__9CAIStatus": "0x8034e8f0",
-    "s_paioTarget__9CAIStatus": "0x8034e8f4"
+    "s_paioTarget__9CAIStatus": "0x8034e8f4",
+    "GetProximityData__10BSGO_BasicFv": "0x8002b36c"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -700,5 +701,8 @@
       "size": 4,
       "address": "0x8034f8fc"
     }
+  ],
+  "weak_duplicates": [
+    "GetProximityData__10BSGO_BasicFv"
   ]
 }

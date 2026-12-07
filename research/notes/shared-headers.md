@@ -1689,3 +1689,37 @@ holder views (anim_obj, animplayer, Soldier_object_ctor/_draw/_cleanup, player_w
 their holder class; objcreate_collvol/_german/_swap onto CVolBox.h (the placement-new cleanup difference above);
 Soldier_object/_bone (a GetSkeleton accessor alone leaves a two-register swap); the anim library records
 (AnimObjHdr_t, AnimStInfo_t: animst.cpp) for anim_callback_init/_weapon.
+### CStaticObject re-run (2026-12-06, hA6)
+
+try_header CStaticObject over its 35 own views (23 no_compile, 12 lost), then move_header on the lost: **5 moved**
+onto CStaticObject.h: objcreate_dump, static_obj_anim, weapon (weak copies of the header's inlines listed), and with
+decision (n) bsbifunc_asweapon (the detached object's GetScriptObject through `(ISceneNode*)`) and bsbifunc_hierfire
+(its sub-object local is an `ISceneNode*`: the original emitted ISceneNode's GetPosition/GetRightward/GetForward
+copies). Not moved: bsbifunc_mmg (the image places a weak CStaticObject::GetScriptObject at the start of this
+fragment, but its caller is in the unreconstructed part of bsbifunc.cpp, so the header's inline is never emitted
+here; same shape as player_fastvec), bsbifunc_particle/static_obj_type (linked functions differ), hearingvolume
+(trimmed data), objcreate_thrown (code), objcreate_setscript_static (move_header KeyError '.text', not looked at),
+staticobjfactory (code, also on ISceneNode).
+
+### Re-runs of the owned headers after today's landings (2026-12-06, hA6)
+
+try_header + move_header per class (counts: own views tried -> moved):
+- CAIFilterObject 18 -> **10 moved** (the "kept" ones: bsbifunc_aistatus, _astar, _collision, _corpsesearch, _cover,
+  _coverleave, _coverpoint, _coverstart, _mpprompt, _waypointinfo; their partial views only reached m_aiObject;
+  bsbifunc_dump was kept too but not landed, redo it with move_header CAIFilterObject bsbifunc_dump). Lost: AIFilter_caifilterobject_dtor (allocated output), AIFilter_player/_soldier_dtor/_tank_dtor
+  (dependencies), AIFilter_queries (function set, then .sdata2).
+- BSGO_Basic 15 -> **2 moved** (AIFilter_linechecks, AIObject_visionseek: ProximityDataView is the header's
+  _ProximityData). Lost: objcreate_* and thrown units (sections/data layout), bsbifunc_fog (function set), weapon.
+- ISceneNode 38 -> **1 moved** (static_obj_commit; Q5 cast of AsPlayerObject's result). bsbifunc_dump stops on its
+  own "CPlayerObject" view, which it uses for both the player and the soldier (the Q5 loop casts to CSoldierObject*
+  and the call goes to CSoldierObject::GetCurrentWeapon): it needs a hand rewrite with the two real classes.
+- CMatrix (5 lost, 25 no_compile) and CVector3 (33 lost, 7 no_compile): nothing kept.
+
+### Where hA6 stopped (2026-12-06)
+Landed: decision (n) 5 units; m_collisions as fast_vec<CClsnInfo> (+pumhandler, player_constrain, player_health);
+capsules as CVolCapsule (+5 units off their own IVolume/CVolBox views); CurrentWeapon/CurrentPlayerWeapon (+player_weapon,
+impact_dtor); 5 units on CStaticObject.h, 10 on CAIFilterObject.h, 2 on BSGO_Basic.h, 1 on ISceneNode.h. Left (details in
+scratch/port1/hA6/notes.md): player_updateai is a finished draft in scratch/port1/hA6/park/ that verifies only with an
+explicit self-checking CLine3::operator= (hB3's header; 13 users need relabels); player_respawn needs that plus m_boxA as
+CVolBox; player_fastvec, bsbifunc_mmg (weak copy whose caller is unreconstructed); bsbifunc_dump (CAIFilterObject move
+ready, ISceneNode needs a hand rewrite); player_dtor, player_draw, Moh2 and the ISceneNode/CVector3 losses listed above.
