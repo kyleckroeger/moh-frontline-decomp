@@ -4218,3 +4218,15 @@ Its ViewportView is g_viewport's CViewport (scaleX/scaleY = m_left/m_top, width/
 Its _spritepolyvert view (CColor colour, bytes at +0x10) stays: on _spritepolyvert.h (unsigned long colour, float z) the
 function grows 72 B whether the colour bytes are written through CColor* or unsigned char* casts (the loop is
 scheduled differently), so the header's types are not the original's view for this file.
+
+### projectilebullet onto IVolume.h and CLine3.h; AIFilter_collisiondist/_linechecks onto CVolFiber.h (hA18, 2026-12-07)
+projectilebullet's IVolume and CLine3 views are the headers; the weak copies it then emits (IVolume's GetExtents,
+TestCollision(CVolFiber), TestVisibility, TransformedCopy; ~CLine3) have their original copies in other files, so they
+are weak duplicates under (ab) (strip_unused on, extab entries stripped; scratch/port1/hA18/wd.py, auto2.sh).
+AIFilter_collisiondist and _linechecks drop their CVolFiber views. All VERIFIED.
+Measured, not landed (auto2.sh, "lost" rows of header_moves): AISplinePath_segment, cdbgeom_triangle_ctor (CVector3.h:
+the class's constructor grows, the default CVector3 ctor becomes a weak copy); box_ivolume (CVolBox::TestCollision
++304 B, Abs inlined); particlesystem_active (function set); bsbifunc_mmg (CStaticObject: GetScriptObject's placed
+copy goes missing); skybox (CTexture: an __arraydtor goes missing); fiber (CPlane: TestCollision(CPlane) +16 B);
+Soldier_object_bounds (CAnimObject: the CSoldierObject bounding-volume getters change, and an ISceneNode weak copy has
+no retained original); light, sprite, static_obj_setlight: no own view of the class left.

@@ -59,15 +59,8 @@ class CWorldVolume;
 #include "game/IVolume.h"
 
 
-class CVolFiber : public IVolume {
-public:
-    CVolFiber(const CLine3&);
-    CVolFiber(const CVolFiber&);
-    virtual ~CVolFiber();
+#include "game/CVolFiber.h"
 
-    unsigned char unknown04[12];
-    CLine3 m_line;
-};
 
 #include "game/CCollision.h"
 

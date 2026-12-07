@@ -59,11 +59,12 @@
       "size": 208,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 232,
+      "linked_size": 240,
       "stripped_objects": [
-        "@434",
-        "@876",
-        "@924"
+        "@451",
+        "@897",
+        "@901",
+        "@949"
       ]
     },
     {
@@ -72,11 +73,12 @@
       "size": 288,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 324,
+      "linked_size": 336,
       "stripped_objects": [
-        "@435",
-        "@877",
-        "@925"
+        "@452",
+        "@898",
+        "@902",
+        "@950"
       ]
     },
     {
@@ -424,7 +426,12 @@
     "g_cheats": "0x80196a94",
     "g_pBulletFactory": "0x8034e9e0",
     "g_scene": "0x8019484c",
-    "s_ClassInit__7CMatrix": "0x8034eab0"
+    "s_ClassInit__7CMatrix": "0x8034eab0",
+    "GetExtents__7IVolumeCFR8CVector3R8CVector3": "0x8001c134",
+    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb": "0x8001c0fc",
+    "TestVisibility__7IVolumeCFR12CDrawContext": "0x8001c12c",
+    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix": "0x8001c0c8",
+    "__dt__6CLine3Fv": "0x8001c5d0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -440,8 +447,13 @@
   "original_file": "projectilebullet.cpp",
   "original_file_index": 8014,
   "weak_duplicates": [
+    "GetExtents__7IVolumeCFR8CVector3R8CVector3",
     "Init__10CRenderBinFv",
+    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb",
+    "TestVisibility__7IVolumeCFR12CDrawContext",
+    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix",
     "__dt__10CRenderBinFv",
+    "__dt__6CLine3Fv",
     "__dt__7IVolumeFv"
   ],
   "pooled_sections": [

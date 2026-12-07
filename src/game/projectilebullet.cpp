@@ -98,18 +98,8 @@ void* DWI_alloc(const char*, int, int);
 
 #include "game/CMatrix.h"
 
-class CLine3 {
-public:
-    CVector3 GetDirection() const { return m_dir; }
+#include "game/CLine3.h"
 
-    CVector3 m_start;
-    CVector3 m_end;
-    CVector3 m_dir;
-    float m_value30;
-    float m_value34;
-    unsigned char m_flag38;
-    unsigned char m_flag39;
-};
 
 class ISceneNode;
 
@@ -233,27 +223,8 @@ public:
 
 #include "game/CCollision.h"
 
-class IVolume {
-public:
-    IVolume() {}
-    virtual ~IVolume() {}
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    virtual void unknown014();
-    virtual void unknown018();
-    virtual void unknown01c();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual int TestCollision(const class CVolFiber&, CCollision&, bool) const;
-    virtual void unknown02c();
-    virtual void unknown030();
-    virtual void unknown034();
-    virtual void unknown038();
-    virtual void unknown03c();
-    virtual void unknown040();
-    virtual bool TestVisibility(CDrawContext&) const;
-    virtual void GetExtents(CVector3&, CVector3&) const;
-};
+#include "game/IVolume.h"
+
 
 class CVolFiber : public IVolume {
 public:
