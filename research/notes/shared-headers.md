@@ -4236,3 +4236,7 @@ no retained original); light, sprite, static_obj_setlight: no own view of the cl
   copy goes missing), Soldier_object_lit (CStaticMesh: IsLightingEnabled missing), cdbobject/_line (CCDBObject: the
   TestCollision overloads they define go missing), cdbobject_leaf (CVolSphere: +16 B), Soldier_object_bounds
   (CAISoldierDoodad: register differences), mainloop_game (CPublisher: dwi_prime_list again).
+
+### Layout tables after hA18 (2026-12-07)
+layout_lint on a clean tree at ccb0bc1d: 796 files compiled, 0 failed; 1121 classes; 53 conflicts (51 member, 2 width).
+CPathNode has one layout in every view; only the CPathNodeList ctor draft names +0x10/+0x14 m_linkCount/m_links.
