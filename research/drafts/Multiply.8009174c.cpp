@@ -54,9 +54,9 @@ void CQuaternion::Rotate(CVector3& out, CVector3 v) {
     float m20 = xz - wy;
     float m21 = yz + wx;
     float m22 = 1.0f - (xx + yy);
-    out.x = m00 * v.x + m10 * v.y + m20 * v.z;
-    out.y = m01 * v.x + m11 * v.y + m21 * v.z;
-    out.z = m02 * v.x + m12 * v.y + m22 * v.z;
+    out.d.v[0] = m00 * v.d.v[0] + m10 * v.d.v[1] + m20 * v.d.v[2];
+    out.d.v[1] = m01 * v.d.v[0] + m11 * v.d.v[1] + m21 * v.d.v[2];
+    out.d.v[2] = m02 * v.d.v[0] + m12 * v.d.v[1] + m22 * v.d.v[2];
 }
 
 void CQuaternion::Rotate(CVector3& v) {

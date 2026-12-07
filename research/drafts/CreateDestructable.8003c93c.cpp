@@ -353,9 +353,9 @@ BSGO_Destructable* CreateDestructable(TriggerObject_struct* trigger, int param) 
         object->SetScriptObject(script->m_object);
         BSObjectTriggerEvent(script->m_object, 44, (void*)c_param, 0, false);
     } else {
-        x = position.x;
-        y = position.y;
-        z = position.z;
+        x = position.d.v[0];
+        y = position.d.v[1];
+        z = position.d.v[2];
         DebugMsg("SOON TO BE ERROR! Mechanic at x: %d  y: %d  z: %d  has no child script.  Thats bad\n", x, y, z);
         DebugMsg("(repeated for importance)! Mechanic at x: %d  y: %d  z: %d  has no child script.  Thats bad\n", x, y, z);
         DebugMsg("(repeated for importance)! Mechanic at x: %d  y: %d  z: %d  has no child script.  Thats bad\n", x, y, z);

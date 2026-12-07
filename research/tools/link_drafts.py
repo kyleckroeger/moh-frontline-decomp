@@ -410,7 +410,7 @@ def write_elf(original, elf, patches, arena, blob, output="build/linked/Moh2RelG
     out = ROOT / output
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(data)
-    print(f"wrote {out.relative_to(ROOT)}: {len(patches)} patches, arena now starts at {end:#x}")
+    print(f"wrote {os.path.relpath(out, ROOT)}:{len(patches)} patches, arena now starts at {end:#x}")
 
 
 if __name__ == "__main__":

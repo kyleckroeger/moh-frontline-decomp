@@ -163,12 +163,12 @@ static inline bool Touches(CPTNode& node, CLight* light) {
     CVector3 p;
     light->GetPosition(p);
     dist = 0.0f;
-    p.x -= node.m_center.x;
-    p.y -= node.m_center.y;
-    p.z -= node.m_center.z;
-    ax = node.m_axes[0][0] * p.x + node.m_axes[0][1] * p.y + node.m_axes[0][2] * p.z;
-    az = node.m_axes[2][0] * p.x + node.m_axes[2][1] * p.y + node.m_axes[2][2] * p.z;
-    ay = node.m_axes[1][0] * p.x + node.m_axes[1][1] * p.y + node.m_axes[1][2] * p.z;
+    p.d.v[0] -= node.m_center.d.v[0];
+    p.d.v[1] -= node.m_center.d.v[1];
+    p.d.v[2] -= node.m_center.d.v[2];
+    ax = node.m_axes[0][0] * p.d.v[0] + node.m_axes[0][1] * p.d.v[1] + node.m_axes[0][2] * p.d.v[2];
+    az = node.m_axes[2][0] * p.d.v[0] + node.m_axes[2][1] * p.d.v[1] + node.m_axes[2][2] * p.d.v[2];
+    ay = node.m_axes[1][0] * p.d.v[0] + node.m_axes[1][1] * p.d.v[1] + node.m_axes[1][2] * p.d.v[2];
     dx = (float)fabs(ax);
     dz = (float)fabs(az);
     dy = (float)fabs(ay);
@@ -248,7 +248,7 @@ static inline bool IsOutside(CPTNode& node, unsigned long planes, unsigned long&
                           (float)fabs(node.m_axes[1][0] * nx + node.m_axes[1][1] * ny + node.m_axes[1][2] * nz) * e1 +
                           (float)fabs(node.m_axes[2][0] * nx + node.m_axes[2][1] * ny + node.m_axes[2][2] * nz) * e2;
                 CVector3 center = node.m_center;
-                d = nx * center.x + ny * center.y + nz * center.z - plane->d;
+                d = nx * center.d.v[0] + ny * center.d.v[1] + nz * center.d.v[2] - plane->d;
                 if (d > r)
                     return true;
                 if (d >= -r)

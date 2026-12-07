@@ -12,9 +12,9 @@
 // Accepted forms used (rulings 2026-12-06): broadcast-then-componentwise cf (ruling 3).
 #include "game/CVector3.h"
 
-#define X(a) (a).x
-#define Y(a) (a).y
-#define Z(a) (a).z
+#define X(a) (a).d.v[0]
+#define Y(a) (a).d.v[1]
+#define Z(a) (a).d.v[2]
 
 class CMatrix {
 public:
@@ -210,17 +210,17 @@ static inline unsigned short FindCentre(AnimFileStateAnimList_t* list) {
 // argument gives the original's earlier colour for t (61 -> 59).
 static inline void PitchRotate(CVector3& forward, CVector3& up, float c, float s, float t) {
     CVector3 cf;
-    cf.x = c;
-    cf.y = c;
-    cf.z = c;
-    cf.x *= forward.x;
-    cf.y *= forward.y;
-    cf.z *= forward.z;
+    cf.d.v[0] = c;
+    cf.d.v[1] = c;
+    cf.d.v[2] = c;
+    cf.d.v[0] *= forward.d.v[0];
+    cf.d.v[1] *= forward.d.v[1];
+    cf.d.v[2] *= forward.d.v[2];
     CVector3 su;
     su.Scale(up, s);
-    forward.x = cf.x + su.x;
-    forward.y = cf.y + su.y;
-    forward.z = cf.z + su.z;
+    forward.d.v[0] = cf.d.v[0] + su.d.v[0];
+    forward.d.v[1] = cf.d.v[1] + su.d.v[1];
+    forward.d.v[2] = cf.d.v[2] + su.d.v[2];
     up *= c;
     CVector3 b;
     b.Sub(forward, su);

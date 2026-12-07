@@ -5,6 +5,9 @@
 // distance reads targetPosition. Left (2 lines): the original reads otherPosition (40/44) for dx/dy while still
 // keeping the temporary's stores; only a write through a cast of `this` (pending ctorcast form, not one body) does
 // both. bool result and `result = GetScript(..)` as the pending drafts.
+// Proof (decision (ci)): route_1_2 matches the control --no-hash (the marking rule), but with the player-object
+// hash compared the trace differs from update 3870 on (dR 12-07, not bisected). Lead: the 2 lines left above, the
+// dx/dy read of the temporary's slots instead of 40/44, may leave a different stale stack value; bisect later.
 // A fragment of bsbifunc.cpp (0x8001e7b8): the scheduled target-search check:
 // by mode (2 field of view, 3 line of sight) the script object's AI checks its
 // match list; on a hit it stores the target's script object and a random 1 to 9
@@ -98,7 +101,7 @@ inline BSObject* GetScript(CAIObject* ai) {
 class CAIFilterRealPosition {
 public:
     CAIFilterRealPosition() {}
-    CAIFilterRealPosition(CVector3 v) : x(v.x), y(v.y), z(v.z) {}
+    CAIFilterRealPosition(CVector3 v) : x(v.d.v[0]), y(v.d.v[1]), z(v.d.v[2]) {}
 
     float x;
     float y;
@@ -120,8 +123,8 @@ bool DoTargetCheck(BSObject* object, int mode, int distance, int target, int*, i
             other->GetPosition(otherPosition);
             const CAIFilterRealPosition& targetPosition = CAIFilterRealPosition(otherPosition);
             node->GetPosition(position);
-            float dx = position.x - targetPosition.x;
-            float dy = position.y - targetPosition.y;
+            float dx = position.d.v[0] - targetPosition.x;
+            float dy = position.d.v[1] - targetPosition.y;
             result = dx * dx + dy * dy > distance * distance;
         }
         break;

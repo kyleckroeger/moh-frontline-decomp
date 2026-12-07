@@ -76,11 +76,11 @@ void DMClusterSkelTraverseHeirarchy(CharOrient3_t* orient, CharSkel_t* skeleton,
     _dmeshStack->Store(scratch);
     scratch++;
     depth = -1;
-    low.w = 3.4028235e38f;
-    low.z = 3.4028235e38f;
-    low.y = 3.4028235e38f;
-    low.x = 3.4028235e38f;
-    high.x = high.y = high.z = high.w = -3.4028235e38f;
+    low.d.v[3] = 3.4028235e38f;
+    low.d.v[2] = 3.4028235e38f;
+    low.d.v[1] = 3.4028235e38f;
+    low.d.v[0] = 3.4028235e38f;
+    high.d.v[0] = high.d.v[1] = high.d.v[2] = high.d.v[3] = -3.4028235e38f;
     while (count--) {
         a = orient->a;
         b = orient->b;
@@ -112,13 +112,13 @@ void DMClusterSkelTraverseHeirarchy(CharOrient3_t* orient, CharSkel_t* skeleton,
         scratch++;
     }
     if (minimum) {
-        minimum->x = low.x;
-        minimum->y = low.y;
-        minimum->z = low.z;
+        minimum->d.v[0] = low.d.v[0];
+        minimum->d.v[1] = low.d.v[1];
+        minimum->d.v[2] = low.d.v[2];
     }
     if (maximum) {
-        maximum->x = high.x;
-        maximum->y = high.y;
-        maximum->z = high.z;
+        maximum->d.v[0] = high.d.v[0];
+        maximum->d.v[1] = high.d.v[1];
+        maximum->d.v[2] = high.d.v[2];
     }
 }

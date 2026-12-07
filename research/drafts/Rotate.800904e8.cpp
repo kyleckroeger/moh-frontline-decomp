@@ -35,7 +35,7 @@ inline void CMatrix::InitClass() {
 }
 
 inline void CMatrix::Multiply(const CMatrix& a, const CMatrix& b) {
-    PSMultMatrix(&right.x, &a.right.x, &b.right.x);
+    PSMultMatrix(&right.d.v[0], &a.right.d.v[0], &b.right.d.v[0]);
 }
 
 inline float MulV(float a, float b) { return a * b; }
@@ -49,42 +49,42 @@ inline void CMatrix::BuildRot(CVector3 axis, float angle) {
     float sy;
     MathSinCos(2670176.8f * angle, &s, &c);
     float t = 1.0f - c;
-    float tx = t * axis.x;
-    float ty = t * axis.y;
-    float txy = t * axis.x;
-    txy *= axis.y;
+    float tx = t * axis.d.v[0];
+    float ty = t * axis.d.v[1];
+    float txy = t * axis.d.v[0];
+    txy *= axis.d.v[1];
     txz = tx;
-    txz *= axis.z;
+    txz *= axis.d.v[2];
     tyy = ty;
-    tyy *= axis.y;
-    tyz = t * axis.y;
-    tyz *= axis.z;
-    float tz = MulV(t, axis.z);
+    tyy *= axis.d.v[1];
+    tyz = t * axis.d.v[1];
+    tyz *= axis.d.v[2];
+    float tz = MulV(t, axis.d.v[2]);
     sy = s;
-    sy *= axis.y;
-    float txx = tx * axis.x;
-    float sx = s * axis.x;
-    float tzz = tz * axis.z;
+    sy *= axis.d.v[1];
+    float txx = tx * axis.d.v[0];
+    float sx = s * axis.d.v[0];
+    float tzz = tz * axis.d.v[2];
     float sz = s;
-    sz *= axis.z;
+    sz *= axis.d.v[2];
 
 
-    right.x = txx + c;
-    right.y = txy + sz;
-    right.z = txz - sy;
-    right.w = 0.0f;
-    front.x = txy - sz;
-    front.y = tyy + c;
-    front.z = tyz + sx;
-    front.w = 0.0f;
-    up.x = txz + sy;
-    up.y = tyz - sx;
-    up.z = tzz + c;
-    up.w = 0.0f;
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
-    pos.w = 1.0f;
+    right.d.v[0] = txx + c;
+    right.d.v[1] = txy + sz;
+    right.d.v[2] = txz - sy;
+    right.d.v[3] = 0.0f;
+    front.d.v[0] = txy - sz;
+    front.d.v[1] = tyy + c;
+    front.d.v[2] = tyz + sx;
+    front.d.v[3] = 0.0f;
+    up.d.v[0] = txz + sy;
+    up.d.v[1] = tyz - sx;
+    up.d.v[2] = tzz + c;
+    up.d.v[3] = 0.0f;
+    pos.d.v[0] = 0.0f;
+    pos.d.v[1] = 0.0f;
+    pos.d.v[2] = 0.0f;
+    pos.d.v[3] = 1.0f;
 }
 
 void CMatrix::Rotate(CVector3 axis, float angle) {
@@ -97,66 +97,66 @@ void CMatrix::RotateX(float angle) {
     float s;
     float c;
     MathSinCos((long)(2670176.8f * -angle), &s, &c);
-    float a0 = front.x;
-    float b0 = up.x;
-    front.x = c * a0 + s * b0;
-    float a1 = front.y;
-    float b1 = up.y;
-    front.y = c * a1 + s * b1;
-    float a2 = front.z;
-    float b2 = up.z;
-    front.z = c * a2 + s * b2;
-    float a3 = front.w;
-    float b3 = up.w;
-    front.w = c * a3 + s * b3;
-    up.x = -s * a0 + c * b0;
-    up.y = -s * a1 + c * b1;
-    up.z = -s * a2 + c * b2;
-    up.w = -s * a3 + c * b3;
+    float a0 = front.d.v[0];
+    float b0 = up.d.v[0];
+    front.d.v[0] = c * a0 + s * b0;
+    float a1 = front.d.v[1];
+    float b1 = up.d.v[1];
+    front.d.v[1] = c * a1 + s * b1;
+    float a2 = front.d.v[2];
+    float b2 = up.d.v[2];
+    front.d.v[2] = c * a2 + s * b2;
+    float a3 = front.d.v[3];
+    float b3 = up.d.v[3];
+    front.d.v[3] = c * a3 + s * b3;
+    up.d.v[0] = -s * a0 + c * b0;
+    up.d.v[1] = -s * a1 + c * b1;
+    up.d.v[2] = -s * a2 + c * b2;
+    up.d.v[3] = -s * a3 + c * b3;
 }
 
 void CMatrix::RotateY(float angle) {
     float s;
     float c;
     MathSinCos((long)(2670176.8f * -angle), &s, &c);
-    float a0 = right.x;
-    float b0 = up.x;
-    right.x = c * a0 + -s * b0;
-    float a1 = right.y;
-    float b1 = up.y;
-    right.y = c * a1 + -s * b1;
-    float a2 = right.z;
-    float b2 = up.z;
-    right.z = c * a2 + -s * b2;
-    float a3 = right.w;
-    float b3 = up.w;
-    right.w = c * a3 + -s * b3;
-    up.x = s * a0 + c * b0;
-    up.y = s * a1 + c * b1;
-    up.z = s * a2 + c * b2;
-    up.w = s * a3 + c * b3;
+    float a0 = right.d.v[0];
+    float b0 = up.d.v[0];
+    right.d.v[0] = c * a0 + -s * b0;
+    float a1 = right.d.v[1];
+    float b1 = up.d.v[1];
+    right.d.v[1] = c * a1 + -s * b1;
+    float a2 = right.d.v[2];
+    float b2 = up.d.v[2];
+    right.d.v[2] = c * a2 + -s * b2;
+    float a3 = right.d.v[3];
+    float b3 = up.d.v[3];
+    right.d.v[3] = c * a3 + -s * b3;
+    up.d.v[0] = s * a0 + c * b0;
+    up.d.v[1] = s * a1 + c * b1;
+    up.d.v[2] = s * a2 + c * b2;
+    up.d.v[3] = s * a3 + c * b3;
 }
 
 void CMatrix::RotateZ(float angle) {
     float s;
     float c;
     MathSinCos((long)(2670176.8f * -angle), &s, &c);
-    float a0 = right.x;
-    float b0 = front.x;
-    right.x = c * a0 + s * b0;
-    float a1 = right.y;
-    float b1 = front.y;
-    right.y = c * a1 + s * b1;
-    float a2 = right.z;
-    float b2 = front.z;
-    right.z = c * a2 + s * b2;
-    float a3 = right.w;
-    float b3 = front.w;
-    right.w = c * a3 + s * b3;
-    front.x = -s * a0 + c * b0;
-    front.y = -s * a1 + c * b1;
-    front.z = -s * a2 + c * b2;
-    front.w = -s * a3 + c * b3;
+    float a0 = right.d.v[0];
+    float b0 = front.d.v[0];
+    right.d.v[0] = c * a0 + s * b0;
+    float a1 = right.d.v[1];
+    float b1 = front.d.v[1];
+    right.d.v[1] = c * a1 + s * b1;
+    float a2 = right.d.v[2];
+    float b2 = front.d.v[2];
+    right.d.v[2] = c * a2 + s * b2;
+    float a3 = right.d.v[3];
+    float b3 = front.d.v[3];
+    right.d.v[3] = c * a3 + s * b3;
+    front.d.v[0] = -s * a0 + c * b0;
+    front.d.v[1] = -s * a1 + c * b1;
+    front.d.v[2] = -s * a2 + c * b2;
+    front.d.v[3] = -s * a3 + c * b3;
 }
 
 void CMatrix::RotateX(long angle) {

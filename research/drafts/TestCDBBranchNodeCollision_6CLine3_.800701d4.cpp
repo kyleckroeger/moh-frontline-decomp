@@ -91,7 +91,7 @@ public:
     CPlane(const struct CDBPlane& p);
     ~CPlane() {}
     float Dist(const CVector3& v) const {
-        return m_normal.x * v.x + m_normal.y * v.y + m_normal.z * v.z - m_d;
+        return m_normal.d.v[0] * v.d.v[0] + m_normal.d.v[1] * v.d.v[1] + m_normal.d.v[2] * v.d.v[2] - m_d;
     }
     CVector3 m_normal;
     float m_d;
@@ -182,7 +182,7 @@ inline int CCDBObject::TestCDBLeafNodeCollision<CLine3>(const CDBLeafNode& leaf,
                                                        dwi::fast_vec<CDBTriGroup*>& groups) const {
     OSGetTick();
     g_ProfileBins[25].m_time -= OSGetTick();
-    CCDBVolBox box(*(const CDBBox*)leaf.m_box);
+    CCDBVolBox box(leaf.m_box);
     int result = 1;
     if (box.TestCollision(line, collision, false) != 1) {
         for (int i = 0; i < leaf.m_groupCount; i++) {
