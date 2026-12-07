@@ -268,6 +268,17 @@ Coordinator decisions on hA7's questions (reversible):
 (z5) A weak copy whose caller is not reconstructed: the unit keeps its own view until the caller exists; don't invent a
      caller.
 
+hB5 done 12-06 (254e017c..1974102e: CParticleSystem table from its dtor; aligned(16) CVolBox/CVolSphere members;
+CDrawContext.h (22 of 28 views); CAnimatedPlayer.h (enabled (z1), landed by hA8 a1719881); AnimRuntime.h). Relaunched as
+hB6.
+Coordinator decisions on hB5's questions (reversible):
+(aa) AnimObjHdr_t keeps `kind` (+0) and `set` (+2); the header comments the other readers' names (`type`, database id).
+(ab) Weak copies a moved unit starts emitting: the original decides. If the original's copy lies in this fragment's
+     span, the member is declared only and the fragment defines it weak (decision (y)); if the original's copy is
+     elsewhere and this unit's was a stripped duplicate, it goes to weak_duplicates.
+(ac) SelectWeapon/SelectFirstWeapon may be added to CSoldierObject.h as view-only inlines under ruling 11
+     ("name inferred from <unit>").
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
