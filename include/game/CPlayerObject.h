@@ -17,7 +17,7 @@
 //
 // Inferred, not in any mangled name: the return types (the matched views'), every field name
 // and scalar type, and the unknown ranges. Layout only: embedded objects with no shared header
-// (the volumes, the hearing volume, the script object) are
+// (the two boxes, the hearing volume, the script object) are
 // byte ranges named by what they hold. The user interface is a UserInterface (UserInterface.h).
 #ifndef GAME_CPLAYEROBJECT_H
 #define GAME_CPLAYEROBJECT_H
@@ -26,6 +26,7 @@
 #include "game/UserInterface.h"
 #include "game/CAIPlayerDoodad.h"
 #include "game/DwiContainers.h"
+#include "game/CVolCapsule.h"
 
 class CAIDoodad;
 class CAnimObject;
@@ -152,7 +153,7 @@ public:
     int GetCurrentWeaponReserveAmoCount() const;
     // View-only inline accessors (no symbol; ruling 11, 2026-12-06), each named as the unit that uses it names it.
     int GetTeam() const { return m_team; }                                  // name inferred from ShellMenu_levels
-    float GetEyeHeight() const { return *(const float*)(m_localCapsule + 0xc); } // name inferred from explosion_obstruct (+0x1bc)
+    float GetEyeHeight() const { return m_localCapsule.m_radius; } // name inferred from explosion_obstruct (+0x1bc)
     unsigned char IsNoExplosionPush() const { return m_noExplosionPush; }   // name inferred from explosion_dtor
     CVector3 UpRow() const { return m_tm.up; }                              // names inferred from player_rows
     CVector3 ForwardRow() const { return m_tm.front; }
@@ -169,8 +170,8 @@ public:
     unsigned char unknown108[8];
     unsigned char m_boxA[0x50];            // +0x110 a CVolBox
     unsigned char m_boxB[0x50];            // +0x160 a CVolBox
-    unsigned char m_localCapsule[0x50];    // +0x1b0 a CVolCapsule
-    unsigned char m_worldCapsule[0x50];    // +0x200 a CVolCapsule
+    CVolCapsule m_localCapsule;            // +0x1b0
+    CVolCapsule m_worldCapsule;            // +0x200
     BSObject* m_script;                    // +0x250
     unsigned char unknown254[4];
     CVector3 m_velocity;                   // +0x258

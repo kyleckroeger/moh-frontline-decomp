@@ -49,24 +49,7 @@ public:
 };
 }
 
-class IVolume {
-public:
-    IVolume() {}
-    virtual ~IVolume();
-};
-
-class CVolSphere : public IVolume {
-public:
-    float GetRadius() const;
-    CVector3 GetCenter() const;
-    CVolSphere(CVector3 center, float radius) : m_radius(radius), m_center(center) {}
-    virtual IVolume* Create() const;
-    virtual ~CVolSphere();
-
-    unsigned char unknown04[8];
-    float m_radius;
-    CVector3 m_center;
-};
+#include "game/CVolSphere.h"
 
 class CWorldObject {
 public:

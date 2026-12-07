@@ -61,26 +61,7 @@ struct BSObject {
 
 
 /* inferred: the volumes' virtual slots used here (TransformedCopy +0x10, GetExtents +0x48) */
-class IVolume {
-public:
-    virtual ~IVolume();
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    virtual void unknown014();
-    virtual void unknown018();
-    virtual void unknown01c();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual void unknown028();
-    virtual void unknown02c();
-    virtual void unknown030();
-    virtual void unknown034();
-    virtual void unknown038();
-    virtual void unknown03c();
-    virtual void unknown040();
-    virtual void unknown044();
-    virtual void GetExtents(CVector3&, CVector3&) const;
-};
+#include "game/IVolume.h"
 
 class CVolBox {
 public:
@@ -323,46 +304,18 @@ public:
     static void DeallocateStaticObject(CStaticObject*);
 };
 
-/* an attached scene node, constrained through its slot +32 */
-class ISceneNodeView {
-public:
-    virtual void unknown008();
-    virtual void unknown00c();
-    virtual void unknown010();
-    virtual void unknown014();
-    virtual void unknown018();
-    virtual void unknown01c();
-    virtual void ConstrainVelocity();
-};
-
 /* an entry of the attached list */
 struct AttachedEntry {
-    AttachedEntry(ISceneNodeView* node) : m_node(node) {}
+    AttachedEntry(ISceneNode* node) : m_node(node) {}
     AttachedEntry& operator=(AttachedEntry other) {
         m_node = other.m_node;
         return *this;
     }
 
-    ISceneNodeView* m_node;
+    ISceneNode* m_node;
 };
 
 /* the attached list at +1680 (pointer, count, capacity), with 32-entry inline storage */
-class CHierObjectBuffer {
-public:
-    CHierObjectBuffer() : m_data(0), m_unknown04(0), m_count(0), m_capacity(0), m_owned(true), m_unknown14(-1) {}
-    ~CHierObjectBuffer() {
-        if (m_owned && m_data)
-            MEM_free(m_data);
-    }
-
-    ISceneNodeView** m_data;
-    int m_unknown04;
-    int m_count;
-    int m_capacity;
-    bool m_owned;
-    int m_unknown14;
-    unsigned char m_inline[128];
-};
 
 class CHierObject : public CAttachableObject {
 public:
@@ -417,8 +370,8 @@ public:
     }
 
     /* inferred: adds a node to the attached list while there is room */
-    bool AttachedFull() const { return m_buffer.m_count >= m_buffer.m_capacity; }
-    void StoreAttached(AttachedEntry entry) { ((AttachedEntry*)m_buffer.m_data)[m_buffer.m_count++] = entry; }
+    bool AttachedFull() const { return m_buffer.m_size >= m_buffer.m_capacity; }
+    void StoreAttached(AttachedEntry entry) { ((AttachedEntry*)m_buffer.m_data)[m_buffer.m_size++] = entry; }
     void AddAttached(AttachedEntry entry) {
         if (!AttachedFull())
             StoreAttached(entry);
@@ -458,7 +411,8 @@ public:
     CMatrix m_matrix630;
     CVector3 m_animPosition;
     CVector3 m_animDelta;
-    CHierObjectBuffer m_buffer;
+    dwi::fast_vec<ISceneNode*> m_buffer;   // the attached nodes (the weak fast_vec<ISceneNode*> destructor)
+    ISceneNode* m_inline[32];              // m_buffer's storage (reserve(m_inline, 32))
     DamageRange m_damageRanges[2];
 };
 CHierObject::CHierObject() {
@@ -502,11 +456,7 @@ void CHierObject::Init(CHierObject* root, int index, int parentIndex, int attach
         m_subObjects[0] = this;
         m_volume.Init(20, this);
     }
-    if (m_buffer.m_owned && m_buffer.m_data)
-        MEM_free(m_buffer.m_data);
-    m_buffer.m_data = (ISceneNodeView**)m_buffer.m_inline;
-    m_buffer.m_capacity = 32;
-    m_buffer.m_owned = false;
+    m_buffer.reserve(m_inline, 32);
     m_damageRanges[0].minimum = -1;
     m_damageRanges[1].minimum = -1;
 }
@@ -895,7 +845,7 @@ void CHierObject::OnCollision(const CCollision& collision) {
             return;
         }
         for (SClsnContact* contact = collision.m_contacts; contact; contact = contact->m_next)
-            AddAttached(AttachedEntry((ISceneNodeView*)other->AsAnimObject()));
+            AddAttached(AttachedEntry((ISceneNode*)other->AsAnimObject()));
     }
     for (CHierObject* child = m_firstChild; child; child = child->m_nextSibling)
         child->OnCollision(collision);
@@ -903,8 +853,8 @@ void CHierObject::OnCollision(const CCollision& collision) {
 
 void CHierObject::ConstrainVelocity() {
     if (m_active) {
-        ISceneNodeView** end = m_buffer.m_data + m_buffer.m_count;
-        for (ISceneNodeView** it = m_buffer.m_data; it != end; ++it) {
+        ISceneNode** end = m_buffer.m_data + m_buffer.m_size;
+        for (ISceneNode** it = m_buffer.m_data; it != end; ++it) {
             if (*it)
                 (*it)->ConstrainVelocity();
         }

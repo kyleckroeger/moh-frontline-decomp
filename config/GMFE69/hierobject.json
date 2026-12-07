@@ -52,9 +52,9 @@
       "linked_offset": 0,
       "linked_size": 312,
       "stripped_objects": [
-        "@519",
-        "@1582",
-        "@1586"
+        "@525",
+        "@1590",
+        "@1594"
       ]
     },
     {
@@ -65,9 +65,9 @@
       "linked_offset": 0,
       "linked_size": 348,
       "stripped_objects": [
-        "@520",
-        "@1583",
-        "@1587"
+        "@526",
+        "@1591",
+        "@1595"
       ]
     },
     {
@@ -442,12 +442,14 @@
     "g_scene": "0x8019484c",
     "numFrames__15CStaticAnimMeshCFv": "0x800f1510",
     "s_ClassInit__7CMatrix": "0x8034eab0",
-    "ticksPerFrame__15CStaticAnimMeshCFv": "0x800f1504"
+    "ticksPerFrame__15CStaticAnimMeshCFv": "0x800f1504",
+    "__dt__Q23dwi23fast_vec<P10ISceneNode>Fv": "0x800da110",
+    "GetExtents__7IVolumeCFR8CVector3R8CVector3": "0x8001c134",
+    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix": "0x8001c0c8",
+    "ConstrainVelocity__10ISceneNodeFv": "0x8001aeb8"
   },
   "undefined_in_discarded_code": [],
-  "discarded_functions": [
-    "__dt__17CHierObjectBufferFv"
-  ],
+  "discarded_functions": [],
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
@@ -483,9 +485,11 @@
     "AsWeaponObject__13CStaticObjectFv",
     "AsWorldObject__10ISceneNodeCFv",
     "AsWorldObject__10ISceneNodeFv",
+    "ConstrainVelocity__10ISceneNodeFv",
     "GetAIDoodad__10ISceneNodeCFv",
     "GetAIDoodad__10ISceneNodeFv",
     "GetAttachedLight__13CStaticObjectCFv",
+    "GetExtents__7IVolumeCFR8CVector3R8CVector3",
     "GetPosition__10ISceneNodeCFR8CVector3",
     "GetScriptObject__13CStaticObjectCFv",
     "Halt__16IMovingSceneNodeFv",
@@ -500,9 +504,11 @@
     "SetCollisionId__13CStaticObjectF7EClsnId",
     "SetScript__13CStaticObjectFP8BSObject",
     "Transform__16IMovingSceneNodeFRC7CMatrix",
+    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix",
     "TriggerScriptEvent__13CStaticObjectFiPvb",
     "Yaw__16IMovingSceneNodeFf",
     "__ct__8CVector3FRC8CVector3",
-    "__dt__17CAttachableObjectFv"
+    "__dt__17CAttachableObjectFv",
+    "__dt__Q23dwi23fast_vec<P10ISceneNode>Fv"
   ]
 }

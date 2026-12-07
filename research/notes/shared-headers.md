@@ -1602,3 +1602,20 @@ qualified `p->ISceneNode::F()` would be a direct call). **5 moved** onto CPlayer
   CPlayerWeaponObject laid out over an empty CAnimated, so the typed base shifts them by 0xcd0 or 0xee0: they move
   with their holder class), anim_callback_init/_weapon (AnimObjHdr_t/AnimStInfo_t views, the skinned owner view),
   AnimObjFactory (own CVector3), animmorph_as (its weak AsAnimMorph copy).
+### CPlayerObject's capsules typed; five units onto IVolume.h/CVolSphere.h (2026-12-06, hA6)
+
+- CPlayerObject.h includes CVolCapsule.h: `CVolCapsule m_localCapsule` (+0x1b0) and `m_worldCapsule` (+0x200) (were
+  0x50-byte ranges); GetEyeHeight returns `m_localCapsule.m_radius`. m_boxA/m_boxB stay byte ranges: with CVolBox.h's
+  `CVector3 m_basis[3]` a `new (p) CVolBox` compiles an array construction (weak CVector3 ctor, extab cleanup) that the
+  original's 76-byte AllocateBoxVolume doesn't have; three separate basis members (or box_ivolume's CMatrix) verify
+  objcreate_volumes (left to hB3, who owns CVolBox.h; scratch/port1/hB3/notes.md).
+- The units that include CPlayerObject.h and kept their own IVolume views, now on IVolume.h (with move_header's
+  weak-duplicate steps; IVolume's RTTI record parked in .sdata and its name string's .sdata2 as a stripped section):
+  objcreate_volumes (also CVolSphere.h), objcreate_collvol and objcreate_german (CVolSphere.h; `__dl__FPv`, the weak
+  IVolume destructor's call, listed as an external), explosion_dtor (CVolSphere.h, which gains two view-only inline
+  constructors, `CVolSphere()` and `CVolSphere(CVector3 center, float radius)`, from its CExplosion::m_sphere), and
+  hierobject. hierobject's "CHierObjectBuffer" is `dwi::fast_vec<ISceneNode*>` plus 32 slots of storage: the original
+  has the weak `__dt__Q23dwi23fast_vec<P10ISceneNode>Fv` (0x800da110), which the old config listed as a discarded
+  `__dt__17CHierObjectBufferFv`; its setup is fast_vec::reserve(m_inline, 32), its ISceneNodeView is ISceneNode (the
+  ConstrainVelocity call emits ISceneNode's weak copy, listed). The three keep their own CVolBox views.
+  player_weapon_object_init relabelled. All 141 users of CPlayerObject.h/CVolSphere.h/IVolume.h/CVolCapsule.h verify.

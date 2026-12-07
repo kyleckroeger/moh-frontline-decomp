@@ -184,21 +184,7 @@ public:
     class CCollisionVolume* m_node;
 };
 
-class IVolume {
-public:
-    IVolume() {}
-    virtual ~IVolume();
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-};
-class CVolSphere : public IVolume {
-public:
-    CVolSphere() {}
-    virtual ~CVolSphere();
-    void SetRadius(float);
-    void SetCenter(CVector3);
-    unsigned char unknown04[20];
-};
+#include "game/CVolSphere.h"
 class CVolBox : public IVolume {
 public:
     CVolBox() {}

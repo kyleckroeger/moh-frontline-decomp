@@ -17,6 +17,9 @@ class CCSGVolume;
 
 class CVolSphere : public IVolume {
 public:
+    // View-only inline constructor (no symbol; ruling 11): inferred from explosion_dtor (CExplosion's m_sphere)
+    CVolSphere() {}
+    CVolSphere(CVector3 center, float radius) : m_radius(radius), m_center(center) {}
     virtual ~CVolSphere();
     virtual IVolume* Create() const;
     virtual void TransformedCopy(const IVolume&, const CMatrix&);

@@ -25,17 +25,8 @@ public:
     unsigned char unknown00[40];
 };
 
-class IVolume {
-public:
-    IVolume() {}
-    virtual ~IVolume();
-};
-
-class CVolSphere : public IVolume {
-public:
-    CVolSphere() {}
-    virtual ~CVolSphere();
-};
+#include "game/CVector3.h"
+#include "game/CVolSphere.h"
 
 class CVolBox : public IVolume {
 public:
