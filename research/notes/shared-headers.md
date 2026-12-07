@@ -1550,3 +1550,12 @@ qualified `p->ISceneNode::F()` would be a direct call). **5 moved** onto CPlayer
 - player_fastvec stays: it is only the weak `fast_vec<CClsnInfo>` destructor, and CW accepts neither an explicit
   instantiation of a destructor nor of the whole class (fast_vec::find needs CClsnInfo's operator==), so the
   header's inline destructor can't be emitted alone. Its view is an incomplete CPlayerObject plus fast_vec's layout.
+
+### CCollision last views (2026-12-06, hB3)
+
+- **CCollision: last 2 own views moved (0 left).** animated_volume: its view-only `AddContact(const SClsnContact&,
+  int)` (copy of depth/normal/position with the part index) is a CCollision inline (ruling 11) defined by a guarded
+  block at the end of both CCollision.h and SClsnContact.h (CCollision.h can't include SClsnContact.h: 32 of its 69
+  users keep their own CVector3 views). projectilebullet: by hand (try_header's pointee rename turned its CVector3
+  view into SClsnContact): m_nodeA/m_nodeB are m_first/m_second, and its `CVector3* m_normal` at +0x18 is the first
+  contact's m_normal, read as `*(const CVector3*)collision.m_contacts` (Q5 cast; it keeps its own CVector3 view).

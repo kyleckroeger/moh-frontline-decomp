@@ -1,7 +1,7 @@
 unit	source	status	detail
 Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	kept	
 anim_obj	scratch/try/anim_obj/src/anim_obj.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\anim_obj.cpp # ---------------------------- #     267: m_object = o.m_first;
-animated_volume	scratch/try/animated_volume/src/animated_volume.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\animated_volume.cpp # ----------------------------------- #     271: collision.AddContact(*hit.m_contacts, value);
+animated_volume	scratch/try/animated_volume/src/animated_volume.cpp	kept	
 collision	scratch/try/collision/src/collision.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\collision.cpp # ----------------------------- #     317: data14 = 0;
 fiber	scratch/try/fiber/src/fiber.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\fiber.cpp # ------------------------- #     225: CVolFiber::CVolFiber(const CVolFiber& other) : m_line(other.m_scaleTime) {
 projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	lost	Unexpected compiler function set

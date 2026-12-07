@@ -48,32 +48,8 @@ class IVolume;
 #include "game/SClsnContact.h"
 
 
-class CCollision {
-public:
-    CCollision();
-    CCollision(const CCollision&);
-    ~CCollision();
-    CCollision& operator=(const CCollision&);
-    void SwapOrder();
-    void AddContact(const SClsnContact&);
-    void AddContact(const SClsnContact& source, int index) {
-        SClsnContact contact;
-        contact.m_depth = source.m_depth;
-        contact.m_normal = source.m_normal;
-        contact.m_position = source.m_position;
-        contact.m_part = index;
-        AddContact(contact);
-    }
+#include "game/CCollision.h"
 
-    unsigned char unknown00[12];
-    float m_time;
-    unsigned char m_line : 1;
-    unsigned char unknown10 : 7;
-    unsigned char unknown11[3];
-    int m_result;
-    SClsnContact* m_contact;
-    unsigned char unknown1c[4];
-};
 
 #include "game/IVolume.h"
 
@@ -246,7 +222,7 @@ int CAnimatedVolume::TestCollision(const CLine3& line, CCollision& collision, bo
         collisions[i] = collision;
         if (volume->m_boxes[i].TestCollision(line, collisions[i], true) != 1) {
             indices[count] = i;
-            times[count] = collisions[i].m_time;
+            times[count] = collisions[i].m_scale;
             count++;
         }
     }
@@ -279,15 +255,15 @@ int CAnimatedVolume::TestCollision(const CLine3& line, CCollision& collision, bo
         result = 1;
     } else {
         CCollision& hit = collisions[best];
-        collision.m_time = hit.m_time;
-        collision.m_line = hit.m_line;
+        collision.m_scale = hit.m_scale;
+        collision.m_scaleTime = hit.m_scaleTime;
         int code;
         result = code = hit.m_result;
         if (flag) {
             if (code > collision.m_result)
                 collision.m_result = code;
             if (result == 2)
-                collision.AddContact(*hit.m_contact, value);
+                collision.AddContact(*hit.m_contacts, value);
         }
     }
     return result;
@@ -328,7 +304,7 @@ int CAnimatedVolume::TestCollision(const CTriangle& other, CCollision& collision
 }
 
 int CAnimatedVolume::TestCollision(const CVolFiber& other, CCollision& collision, bool flag) const {
-    collision.m_line = 1;
+    collision.m_scaleTime = 1;
     return TestCollision(other.GetLine(), collision, flag);
 }
 

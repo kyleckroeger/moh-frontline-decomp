@@ -509,7 +509,7 @@
     "src/game/anim_callback_weapon.cpp": "350e1dc160f48919f12532e26b308db7e0d01217cbab3a53bd8d9ef6f3d3a2b1",
     "src/game/anim_obj.cpp": "8efa5fd3b58d394b0dd88ca8e0e5af5afb4298cb8f0bd15e901c4397fefe3878",
     "src/game/animated.cpp": "878c24e06e09f3372e1cfd5407e4984a025f03c061291c53e8cd213fbe00df4f",
-    "src/game/animated_volume.cpp": "98df6b815f3a68dd7b138102eeb96b02b62cc0eb7125f21f12638e85296332cd",
+    "src/game/animated_volume.cpp": "ef710a5d87c60ece79d5a24f9e191eb642a43fd83c8c0c8948eeb7f3f83f18a1",
     "src/game/animchan.cpp": "b9c39502f45d939cb542ccf5fc1b020f2b9ac9900d6a55b1ed57f2ebe7349b82",
     "src/game/animdb.cpp": "210048d3f0c2b77417b530b7c1e00a2869d2cab6bdaf682385a18bcfd35db9b7",
     "src/game/animemot.cpp": "199fef58c89c37c155f7dd8ca3a9a75a675c7c89131dd3dd046b9c133d771bfc",
@@ -841,7 +841,7 @@
     "src/game/player_weapon_object_update.cpp": "1407f48a20958c7332c9bd3f1ee67da57d7d54f51f1a043bf3cf8921c951fd2d",
     "src/game/player_weapon_selectable.cpp": "14005ff560bf89763224cac1f40b9a7440fdc3064d1070801bbcdb0a2f1621e4",
     "src/game/popup.cpp": "3a3a0ca2e7f7c4b4cfdab2be3020c09bc687903000ad3690b2eae732ca8f705a",
-    "src/game/projectilebullet.cpp": "e4513c49646e3f6cf1a370ac11c5a41f807f3fcd15faac5a190f0da5bea11c58",
+    "src/game/projectilebullet.cpp": "75211f841826fa24b02f6fddcbfb6f84837926bde5ab1663cadd78bb9058fe78",
     "src/game/propdat.cpp": "112f91b2eb4536abdf1f850b9fa5d16fcd524f6e41171475637db27fff361389",
     "src/game/proxtrig_leafs.cpp": "7e963d761a0725a2c3a938642496baeb82404496bb9d218d667f1f60251bc090",
     "src/game/proxtrig_messages.cpp": "27f40f87b9ff97f0057feb710b2d063947a7d90b65395917e722ca2cabcfd47d",
@@ -1294,7 +1294,7 @@
     "include/game/CCDBObject.h": "ea8aa3599a9a499bf092510736a96b2430e8196ae34c554a09f7fd31e23d37d9",
     "include/game/CCamera.h": "c10e0d15e8cab433f0e35ca3feea1d498ef4b3f68379479c17579216fc314d0c",
     "include/game/CCharacterShadow.h": "05b40160dd26380da5ca1c0d2e17816ddd63162cfec5627293d881c3c8ce2fb4",
-    "include/game/CCollision.h": "7eb021c557d3a2451b7daa2ca9d9c6351ed12f7879aaa144e7feaf3e4e7aa5ea",
+    "include/game/CCollision.h": "0fe9e49b7d625b47165f0ce4dc18ea21b3ac7a27557a4e6f598c60bb49ee3648",
     "include/game/CColor.h": "60dd559509558a598f205da2cdcd55880f7c900fed869a63736a732f2810748d",
     "include/game/CDBFile.h": "c52acac74c0a0f2fe00bb49e8f2941df21c97df901f7c187a7f0f087d8f0e697",
     "include/game/CDMesh.h": "cf591c9b1500b2e13d96c525e32bdeaaa2ac5751b39696e8204de907d14a0379",
@@ -1343,7 +1343,7 @@
     "include/game/MotionData.h": "9509bb07670b4141625efc02e6ebe2ad446be196f88d656793ffe94a44f2397e",
     "include/game/ObjLocationCollision.h": "47fb062885b196b08047154c1654d8e7d6c6618ea511f81f4a2159b11a02e79f",
     "include/game/PropBSP.h": "389f4197f7abe3d73e92ff3c273fec31e4dc39f03d939fc25f74ffb81ebc7b49",
-    "include/game/SClsnContact.h": "3dae0c9861f9279cd4611e535b5013c1350254381afa216bc7a32975cde705d9",
+    "include/game/SClsnContact.h": "c758295e3b6724d25cdcabddef70946cb1698308c256a7a56f7bfb2a626ef941",
     "include/game/ShapeFile.h": "8724f100e2b0c95c8949aa152233baa4e49a3664c994f2945b3e3110594eae15",
     "include/game/StaticMeshFile.h": "6a4d38a873831270af1b220b31f9f9b755b6f08a09e019e61e09ca14a85ff9c1",
     "include/game/UISScrData.h": "b4c24d7f6faf019df2a9840ddf1bd08df638ab82de073f40f3d2a4c2c1a1702d",
@@ -20291,8 +20291,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "7d94870a89f38fdd8f06002d8773d7a0f84722f0dbacb59694ca86b487cd8f3c",
-      "linked_sha256": "93260f294ae8ac7d62d4fcd355dcfdf779c8576974a3d541d35215dbbe611874"
+      "object_sha256": "ed845560ab77d16d255e243d6f82300bf1f70047cff2a38ed0fce4f133a882c5",
+      "linked_sha256": "1211d10595d9f68e9a05fed0c032251287b18bded1d9698932b5235c919d287d"
     },
     {
       "id": "bulletfactory",
@@ -39745,8 +39745,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "fb7fc1e7811103a430da6d16afdd5fb41d3dad25d171acf31d17bff6d702abd5",
-      "linked_sha256": "831e699caeb92ae36cd1950d435720ad7a4f76dff281363b23f0f45b1407b66b"
+      "object_sha256": "ea80edd176484f9b9c1643a1cea1488dfea9d1a879710ded8cd55f2de833e812",
+      "linked_sha256": "98ebc614ac2b1ce6fd152ca928a82d3e0d565a108bfe97b0f682588d008f5cf3"
     },
     {
       "id": "capsule_capsule",

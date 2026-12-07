@@ -40,4 +40,19 @@ struct SClsnContact {
     SClsnContact* m_next;                       // +0x2c
 } __attribute__((aligned(16)));
 
+// CCollision::AddContact(const SClsnContact&, int) needs SClsnContact complete: defined by whichever of CCollision.h
+// and SClsnContact.h is included second (the same block is in both). View-only inline (no symbol; ruling 11), name
+// and body inferred from animated_volume: a copy of the contact's depth, normal and position with the part index.
+#if defined(GAME_CCOLLISION_H) && defined(GAME_SCLSNCONTACT_H) && !defined(GAME_CCOLLISION_ADDCONTACT_PART)
+#define GAME_CCOLLISION_ADDCONTACT_PART
+inline void CCollision::AddContact(const SClsnContact& source, int index) {
+    SClsnContact contact;
+    contact.m_depth = source.m_depth;
+    contact.m_normal = source.m_normal;
+    contact.m_position = source.m_position;
+    contact.m_part = index;
+    AddContact(contact);
+}
+#endif
+
 #endif

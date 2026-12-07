@@ -299,16 +299,7 @@ public:
     virtual BPDLightVolume* GetLightVolume();
 };
 
-class CCollision {
-public:
-    CCollision();
-    ~CCollision();
-
-    ISceneNode* m_nodeA;
-    ISceneNode* m_nodeB;
-    unsigned char unknown08[16];
-    CVector3* m_normal;
-};
+#include "game/CCollision.h"
 
 class IVolume {
 public:
@@ -775,9 +766,9 @@ void CProjectileBullet::Shutdown() {
 }
 
 void CProjectileBullet::OnCollision(const CCollision& collision) {
-    ISceneNode* other = collision.m_nodeA;
+    ISceneNode* other = collision.m_first;
     if (other == this)
-        other = collision.m_nodeB;
+        other = collision.m_second;
     m_dead = true;
     other->HandleBulletCollision(this, collision);
 }
@@ -825,7 +816,8 @@ void CProjectileBullet::CommitUpdate() {
 }
 
 void CProjectileBullet::Penetrate(const CCollision& collision) {
-    const CVector3& normal = *collision.m_normal;
+    // the first contact's m_normal (+0), read through this file's CVector3 view (Q5 cast)
+    const CVector3& normal = *(const CVector3*)collision.m_contacts;
     CVector3 dir;
     GetForward(dir);
     float d = dir.Dot(normal);

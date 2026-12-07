@@ -9,7 +9,7 @@
 // the two nodes, the bisected time (+8) and its scale (+0xc; ten other views call +0xc the time, but Test
 // bisects +8), the test flags at +0x10 (bit 0 m_scaleTime, which 26 views call m_line; bit 1 m_single; two
 // bits m_volume), the test result at +0x14 (16 views' m_result; collision.cpp's data14), the contact list and
-// its count. SClsnContact is collision.cpp's contact record (no shared header yet). 0x20 bytes.
+// its count. SClsnContact is game/SClsnContact.h. 0x20 bytes.
 #ifndef GAME_CCOLLISION_H
 #define GAME_CCOLLISION_H
 
@@ -26,6 +26,7 @@ public:
     int Test(float&);
     void SwapOrder();
     void AddContact(const SClsnContact& contact);
+    inline void AddContact(const SClsnContact& source, int index);   // defined below
     // View-only inline accessors (no symbol in the original; ruling 11):
     // name inferred from static_obj_commit and static_obj_pathbegin: the node that isn't `node`
     ISceneNode* GetOther(const void* node) const { return m_first == node ? m_second : m_first; }
@@ -43,5 +44,20 @@ public:
     SClsnContact* m_contacts;               // +0x18
     int m_numContacts;
 };
+
+// CCollision::AddContact(const SClsnContact&, int) needs SClsnContact complete: defined by whichever of CCollision.h
+// and SClsnContact.h is included second (the same block is in both). View-only inline (no symbol; ruling 11), name
+// and body inferred from animated_volume: a copy of the contact's depth, normal and position with the part index.
+#if defined(GAME_CCOLLISION_H) && defined(GAME_SCLSNCONTACT_H) && !defined(GAME_CCOLLISION_ADDCONTACT_PART)
+#define GAME_CCOLLISION_ADDCONTACT_PART
+inline void CCollision::AddContact(const SClsnContact& source, int index) {
+    SClsnContact contact;
+    contact.m_depth = source.m_depth;
+    contact.m_normal = source.m_normal;
+    contact.m_position = source.m_position;
+    contact.m_part = index;
+    AddContact(contact);
+}
+#endif
 
 #endif
