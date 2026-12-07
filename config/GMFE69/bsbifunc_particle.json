@@ -131,7 +131,6 @@
     "GetTMLocalToWorld__10ISceneNodeCFR7CMatrix": "0x8001aedc",
     "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType": "0x8001aed4",
     "SetAttachedLight__10ISceneNodeFP6CLight8CVector3": "0x8001b048",
-    "SetTMLocalToWorld__16IMovingSceneNodeFRC7CMatrix": "0x8001ae54",
     "AsHierTankObject__13CStaticObjectFv": "0x800201ec"
   },
   "undefined_in_discarded_code": [],
@@ -152,7 +151,6 @@
     "AsStaticObject__10ISceneNodeFv",
     "GetTMLocalToWorld__10ISceneNodeCFR7CMatrix",
     "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",
-    "SetAttachedLight__10ISceneNodeFP6CLight8CVector3",
-    "SetTMLocalToWorld__16IMovingSceneNodeFRC7CMatrix"
+    "SetAttachedLight__10ISceneNodeFP6CLight8CVector3"
   ]
 }

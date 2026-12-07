@@ -3233,3 +3233,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hB14] UserInterface_init, scene_draw onto CScreen.h; TibText, font_centeredf onto CFont.h
 2026-12-07 [port hB14] NotifyObservers on ISceneNode.h, SubjectEvent.h; publisher, static_obj_setlight, UserInterface_update/_draw (Pause.h), animintf (CPlayerWeaponObject.h), Soldier_object_bounds (CDrawContext.h)
 2026-12-07 [port hB14] box_dispatch2, bsbifunc_mpprompt, compartment_init, sprite, weapon, anim_obj, skybox, sphere, thrownbullet, thrown_obj onto shared headers (relabelled)
+2026-12-07 [port hB14] IObserver::SetSubject on ISceneNode.h (52 relabelled); publisher_setsubject, publisher_secb, animintf (CAnimatedPlayer.h), bsbifunc_particle (CLight.h)

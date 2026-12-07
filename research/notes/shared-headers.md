@@ -3822,3 +3822,12 @@ CLight.h and CLightVolumeManager.h (its 28-byte view: the header's 24 bytes, dec
 CLightVolumeManager.h, sphere onto CVolSphere.h (try_header kept). thrownbullet's two stale view comments dropped.
 Bookkeeping: db6376c2 also carried try_header's regenerated research/layout/header_moves rows for ten classes (a
 `commit -a` in the work tree swept them in); they are try_header output from 12-07 before hC6's landing.
+
+### IObserver::SetSubject on ISceneNode.h; publisher_setsubject, publisher_secb; animintf, bsbifunc_particle (hB14, 2026-12-07)
+ISceneNode.h's IObserver declares the member template `template <class T> void SetSubject(T**, T*, SubjectCallback)`
+(its one instance SetSubject<ISubject> is publisher.cpp's file-local copy, placed by publisher_setsubject). Declaring
+a member template renumbers the compiler's `@N` labels: 52 includers relabelled in their configs (decision (p)), all
+242 includers byte-exact (header_change; line in hA14's notes, (be)). publisher_setsubject and publisher_secb drop their
+IObserver/ESubjectEvent views (their CPublisher/hash_map views stay: CPublisher.h would bring dwi_prime_list).
+animintf onto CAnimatedPlayer.h; bsbifunc_particle onto CLight.h (CLight declares its own SetTMLocalToWorld, so
+IMovingSceneNode's weak copy is no longer compiled there and leaves weak_duplicates, (ab)).

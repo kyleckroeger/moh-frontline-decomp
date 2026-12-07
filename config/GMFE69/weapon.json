@@ -52,8 +52,8 @@
       "linked_offset": 0,
       "linked_size": 168,
       "stripped_objects": [
-        "@351",
-        "@782"
+        "@352",
+        "@783"
       ]
     },
     {
@@ -64,8 +64,8 @@
       "linked_offset": 0,
       "linked_size": 168,
       "stripped_objects": [
-        "@352",
-        "@783"
+        "@353",
+        "@784"
       ]
     },
     {
@@ -74,8 +74,8 @@
       "size": 86,
       "type": 1,
       "stripped_objects": [
-        "@879",
-        "@881"
+        "@880",
+        "@882"
       ],
       "linked_size": 111
     },
@@ -86,7 +86,7 @@
       "type": 1,
       "linked_size": 684,
       "stripped_objects": [
-        "@880",
+        "@881",
         "__vt__10BSGO_Dummy"
       ]
     },

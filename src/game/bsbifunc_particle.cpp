@@ -22,7 +22,7 @@
 // __vt__13CStaticObject (SetTMLocalToWorld at +232), CStaticObject derives from
 // IMovingSceneNode with its virtual functions in the order of
 // __vt__13CStaticObject up to AsHierTankObject at +328 (the unnamed entry at
-// +300 as a placeholder), CLight derives from IMovingSceneNode, the world
+// +300 as a placeholder), CLight is the shared header's (its own SetTMLocalToWorld), the world
 // bounding volume view (its centre at +64) is inferred, the trigger and
 // script-object views are inferred, CMatrix's constructor is an inline view
 // (initialising the class once); CParticleSystem comes from the shared
@@ -68,11 +68,7 @@ class BPDLightVolume;
 
 #include "game/CStaticObject.h"
 
-class CLight : public IMovingSceneNode {
-public:
-    virtual ~CLight();
-    static CLight* Create(unsigned long);
-};
+#include "game/CLight.h"
 
 #include "game/BPDRecords.h"
 

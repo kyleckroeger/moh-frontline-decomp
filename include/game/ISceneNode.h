@@ -63,6 +63,8 @@ class IObserver : public ISubject {
 public:
     IObserver() {}
     virtual ~IObserver();
+    // A member template; its one instance SetSubject<ISubject> is a file-local copy placed by publisher_setsubject.
+    template <class T> void SetSubject(T** slot, T* subject, SubjectCallback callback);
 };
 
 class ISceneNode : public IObserver {

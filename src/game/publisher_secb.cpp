@@ -3,19 +3,10 @@
 // subscription) when the subject is marked for destruction (event 2). The file
 // name is this project's; the original record is publisher.cpp. The function,
 // IObserver::SetSubject<ISubject> and the types are named by the mangled
-// symbols; the event value is inferred. SetSubject's instance is local to the
+// symbols (IObserver and ESubjectEvent from the shared game/ISceneNode.h); the
+// event value is inferred. SetSubject's instance is local to the
 // original file and comes before this function; it is not part of this unit.
-class ISubject;
-enum ESubjectEvent {};
-
-class IObserver;
-typedef void (*SubjectCallback)(IObserver&, ISubject**, ESubjectEvent);
-
-class IObserver {
-public:
-    template <class T>
-    void SetSubject(T**, T*, SubjectCallback);
-};
+#include "game/ISceneNode.h"
 
 template <>
 void IObserver::SetSubject<ISubject>(ISubject**, ISubject*, SubjectCallback);

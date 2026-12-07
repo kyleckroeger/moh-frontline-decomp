@@ -115,11 +115,7 @@ class CPlayerObject;
 
 #include "game/CPlayerWeaponObject.h"
 
-class CAnimatedPlayer {
-public:
-    unsigned char unknown0000[17584];
-    CPlayerObject* m_player;
-};
+#include "game/CAnimatedPlayer.h"
 
 #include "game/CInputManager.h"
 

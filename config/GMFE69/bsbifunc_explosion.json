@@ -51,8 +51,8 @@
       "type": 1,
       "linked_size": 88,
       "stripped_objects": [
-        "@60",
-        "@64"
+        "@61",
+        "@65"
       ]
     },
     {
@@ -62,8 +62,8 @@
       "type": 1,
       "linked_size": 84,
       "stripped_objects": [
-        "@61",
-        "@65"
+        "@62",
+        "@66"
       ]
     }
   ],

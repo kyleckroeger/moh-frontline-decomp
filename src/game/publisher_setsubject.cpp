@@ -4,15 +4,14 @@
 // (when there is a slot), stores the subject and, for a subject, subscribes
 // the observer with the callback (CPublisher::AddSubscription, inlined: the
 // map insert at the first free bucket from the key's hash, wrapping at the
-// end). IObserver, CPublisher, its SItem and the dwi::hash_map template are
-// named by the mangled symbols; the views follow publisher_reset.cpp (the
+// end). IObserver (declaring the member template) is the shared
+// game/ISceneNode.h's; CPublisher, its SItem and the dwi::hash_map template are
+// named by the mangled symbols; their views follow publisher_reset.cpp (the
 // map's insert and SItem's constructor are inferred inlines). The template is
 // defined out of line and explicitly instantiated so that its weak copy is
 // emitted here; CancelSubscription and the rest of the file are in other
 // units.
-class ISubject;
-class IObserver;
-enum ESubjectEvent {};
+#include "game/ISceneNode.h"
 
 extern "C" void MEM_free(void*);
 void* DWI_allocalign(const char*, int, int, int);
@@ -95,7 +94,6 @@ public:
 };
 }
 
-typedef void (*SubjectCallback)(IObserver&, ISubject**, ESubjectEvent);
 
 class CPublisher {
 public:
@@ -126,12 +124,6 @@ public:
 inline void CPublisher::AddSubscription(IObserver& observer, ISubject** slot, SubjectCallback callback) {
     sm_pThePublisher->m_map.insert(*slot, SItem(observer, slot, callback));
 }
-class IObserver {
-public:
-    template <class T>
-    void SetSubject(T** slot, T* subject, SubjectCallback callback);
-};
-
 template <class T>
 __declspec(weak) void IObserver::SetSubject(T** slot, T* subject, SubjectCallback callback) {
     if (subject == *slot)
