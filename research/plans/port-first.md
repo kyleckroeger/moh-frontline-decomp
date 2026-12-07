@@ -287,6 +287,15 @@ Coordinator decisions on mB's questions (reversible):
 (ae) Where two forms score the same, prefer the shared header's own methods (e.g. Scale in place) over new file-local
      helpers (MulS, Dot3): fewer invented helpers.
 
+mC done 12-06 21:40 (no landing; 09fdb4fb: row 90 DoTargetCheck 96 -> 2 without Copy(), row 45 on the header's
+methods at 86). The near matching rows are dry after mA, mB and mC; no new matching agent until a new lever or a
+ruling (Q14, Q15, decision rows) opens one.
+(ae) clarified: it applies only when the forms score the same; a header-only form that scores worse doesn't replace
+     the better draft (row 41 keeps its Mul() helper at 26).
+15. (mC, row 90 DoTargetCheck) `const CAIFilterRealPosition& t = CAIFilterRealPosition(otherPosition);`, a reference
+   bound to a temporary of an existing class built with its landed constructor: acceptable? No added code; the
+   original kept that temporary on the stack. Coordinator's suggestion: accept. Moot until the row reaches 0 (now 2).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
