@@ -2,18 +2,9 @@
 // the user-data callbacks for each timbre of each patch, and free its sample
 // memory. sndgs's layout is not known; the slot and voice tables are accessed
 // through inferred offsets. The struct names come from the mangled symbols.
+#include "game/SNDBank.h"
+
 extern "C" char sndgs[];
-
-struct BANKVER5 {
-    char field0[6];
-    unsigned short patchcount;
-};
-
-struct SNDBANKSLOT {
-    BANKVER5* header;
-    unsigned int samples;
-    unsigned char loading;
-};
 
 // The size of SNDIPATCHHEADER is not known; it only sets the stack frame,
 // and sizes from 192 to 204 bytes give the original 240-byte frame.
@@ -66,7 +57,7 @@ extern "C" int SNDbankremove(int bank) {
         }
     }
     if ((*(SNDBANKSLOT**)(sndgs + 472))[bank].samples)
-        SNDPLATFORM_memfree(8, (*(SNDBANKSLOT**)(sndgs + 472))[bank].samples);
+        SNDPLATFORM_memfree(8, (unsigned long)(*(SNDBANKSLOT**)(sndgs + 472))[bank].samples);
     (*(SNDBANKSLOT**)(sndgs + 472))[bank].header = 0;
     (*(SNDBANKSLOT**)(sndgs + 472))[bank].loading = 0;
     SNDSYS_leavecritical();

@@ -8,7 +8,9 @@
    when the load already ended); SNDBANK_asyncdone reports whether the load
    has finished - 0 while it is in progress, else 1 or the load's error code.
    sndbas and sndgs are named by their symbols; their views follow sbasync.c
-   and are inferred. */
+   and are inferred; the bank slot is game/SNDBank.h's. */
+#include "game/SNDBank.h"
+
 struct SndBankReadView {
     int op;
     int download;
@@ -49,20 +51,12 @@ struct SndBankAsyncView {
 
 extern SndBankAsyncView sndbas;
 
-/* Inferred: a bank slot (12 bytes): the header, its destination and a busy flag. */
-struct SndBankSlotView {
-    void* header;
-    char* dest;
-    unsigned char loading;
-    unsigned char unknown09[3];
-};
-
 /* Inferred: the sound globals' bank count at +0x28 and slots at +0x1d8. */
 struct SndGlobalsView {
     unsigned char unknown000[0x28];
     unsigned short bankCount;
     unsigned char unknown02a[0x1d8 - 0x2a];
-    SndBankSlotView* banks;
+    SNDBANKSLOT* banks;
     unsigned char unknown1dc[0x238 - 0x1dc];
 };
 
@@ -73,7 +67,7 @@ void iSNDserveraddclient(void (*)(void));
 void SNDBANKI_asyncservice(void);
 
 extern "C" int SNDBANK_asyncload(const char* name, int offset, void* memory, int size, int value) {
-    SndBankSlotView* slot;
+    SNDBANKSLOT* slot;
     SndBankLoadView* load;
     short index;
     int count;
@@ -103,31 +97,31 @@ extern "C" int SNDBANK_asyncload(const char* name, int offset, void* memory, int
     load->reads[0].state = 0;
     load->reads[0].buffer = (char*)memory + 0xc0;
     load->reads[0].buffer += 0x40;
-    load->reads[0].buffer = (char*)((unsigned int)load->reads[0].buffer & ~0x3f);
+    load->reads[0].buffer = (char*)((unsigned long)load->reads[0].buffer & ~0x3f);
     load = sndbas.load;
     load->reads[1].download = -1;
     load->reads[1].state = 0;
     load->reads[1].buffer = (char*)memory + (sndbas.load->chunkSize + 0x40) * 1 + 0xc0;
     load->reads[1].buffer += 0x40;
-    load->reads[1].buffer = (char*)((unsigned int)load->reads[1].buffer & ~0x3f);
+    load->reads[1].buffer = (char*)((unsigned long)load->reads[1].buffer & ~0x3f);
     load = sndbas.load;
     load->reads[2].download = -1;
     load->reads[2].state = 0;
     load->reads[2].buffer = (char*)memory + (sndbas.load->chunkSize + 0x40) * 2 + 0xc0;
     load->reads[2].buffer += 0x40;
-    load->reads[2].buffer = (char*)((unsigned int)load->reads[2].buffer & ~0x3f);
+    load->reads[2].buffer = (char*)((unsigned long)load->reads[2].buffer & ~0x3f);
     load = sndbas.load;
     load->reads[3].download = -1;
     load->reads[3].state = 0;
     load->reads[3].buffer = (char*)memory + (sndbas.load->chunkSize + 0x40) * 3 + 0xc0;
     load->reads[3].buffer += 0x40;
-    load->reads[3].buffer = (char*)((unsigned int)load->reads[3].buffer & ~0x3f);
+    load->reads[3].buffer = (char*)((unsigned long)load->reads[3].buffer & ~0x3f);
     count = sndgs.bankCount;
     slot = sndgs.banks;
     for (; count > 0; count--, slot++, index++) {
         if (!slot->header) {
             slot->loading = 1;
-            slot->header = (void*)1;
+            slot->header = (BANKVER5*)1;
             sndbas.load->bank = index;
             break;
         }

@@ -9,7 +9,7 @@
 // library author string, does nothing when the system is already initialised,
 // clears and hands the memory block to the sound allocator, fetches and
 // applies the default options when no voice count is set, seeds the random
-// generator, allocates the voice (128 bytes each) and bank (12 bytes each)
+// generator, allocates the voice (128 bytes each) and bank (SNDBANKSLOT, game/SNDBank.h)
 // tables under the critical section, resets the state, starts the platform
 // (undoing it on failure), marks the system initialised and sets the default
 // output volume pairs; SNDSYS_inited and SNDSYS_restore follow. sndgs's layout
@@ -22,6 +22,8 @@
 // voice and bank tables, the initialised flag and the volume tables) are
 // accessed through inferred offsets. The options functions emit in reverse
 // source order, so SNDSYS_setopts is defined first.
+#include "game/SNDBank.h"
+
 extern "C" char sndgs[];
 
 int SNDPLATFORM_outputcaps(void);
@@ -340,7 +342,7 @@ extern "C" int SNDSYSI_init(void* memory, int size) {
     SNDI_mutexalloc();
     SNDSYS_entercritical();
     *(void**)(sndgs + 468) = SNDMEMI_allocz(*(short*)(sndgs + 368) << 7);
-    *(void**)(sndgs + 472) = SNDMEMI_allocz(*(unsigned short*)(sndgs + 40) * 12);
+    *(void**)(sndgs + 472) = SNDMEMI_allocz(*(unsigned short*)(sndgs + 40) * sizeof(SNDBANKSLOT));
     SNDSYS_leavecritical();
     *(int*)(sndgs + 372) = 0;
     sndgs[361] = 127;

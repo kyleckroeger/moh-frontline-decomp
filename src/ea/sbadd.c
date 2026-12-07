@@ -3,6 +3,8 @@
 // user-data callback run for each timbre of a patch. sndgs's layout is not
 // known; the members used here are inferred views. The struct names come
 // from the mangled symbols.
+#include "game/SNDBank.h"
+
 struct TAGGEDPATCH;
 
 struct SNDGSVIEW {
@@ -13,21 +15,6 @@ struct SNDGSVIEW {
     int (*removebank)(int);
     char field1C8[16];
     struct SNDBANKSLOT* slots;
-};
-
-struct SNDBANKSLOT {
-    struct BANKVER5* header;
-    char* samples;
-    unsigned char loading;
-};
-
-struct BANKVER5 {
-    char field0[6];
-    unsigned short patchcount;
-    int sampleoffset;
-    int samplesize;
-    char field10[4];
-    unsigned int patches[1];
 };
 
 struct SNDIPATCHHEADER {
@@ -97,7 +84,7 @@ extern "C" int SNDbankadd(int* bank, void* data) {
 
             if (size > 4096)
                 size = 4096;
-            request = SNDPLATFORM_download(512, (char*)header + header->sampleoffset + offset, slot->samples + offset, size);
+            request = SNDPLATFORM_download(512, (char*)header + header->headersize + offset, slot->samples + offset, size);
             while (!SNDPLATFORM_downloadcomplete(request))
                 ;
         }

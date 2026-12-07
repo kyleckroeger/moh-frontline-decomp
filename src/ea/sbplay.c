@@ -1,21 +1,12 @@
 // SNDBANK_play: play a patch of a loaded bank. sndgs's layout is not known;
 // the slot table is read through inferred offsets. BANKVER5, TAGGEDPATCH and
-// SNDPLAYOPTS are named by the mangled symbols.
+// SNDPLAYOPTS are named by the mangled symbols (game/SNDBank.h).
+#include "game/SNDBank.h"
+
 extern "C" char sndgs[];
 
 struct TAGGEDPATCH;
 struct SNDPLAYOPTS;
-
-struct BANKVER5 {
-    char field0[6];
-    unsigned short patchcount;
-};
-
-struct SNDBANKSLOT {
-    BANKVER5* header;
-    int field4;
-    int field8;
-};
 
 int SNDBANKI_valid(int);
 TAGGEDPATCH* SNDBANKI_getppatch(BANKVER5*, int);

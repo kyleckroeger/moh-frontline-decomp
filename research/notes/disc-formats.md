@@ -21,6 +21,7 @@ Ranked by units.
 | static mesh | staticmesh_init.cpp, staticmesh.cpp | StaticMesh, mesh nodes | 28 / 5 | **game/StaticMeshFile.h (done; material image CMSHMatBinRecord in CMSHMatBin.h, ruling 8)** | 17 offsetPtr fields (staticmesh_init) | BE, raw |
 | UIStudio screens | IStudioFuncs.cpp, UIStudio.c | screen data, controls, maps, events, objects | 20 / 3 | **game/UISScrData.h (done, dB3)**; GAME_PTR32 in place | 17 in UIStudio.c (PatchScrData) | BE, raw |
 | AEMS sound banks | sound.cpp, saems*.c, snddrv.c | system, bank (MODULEBANK), module and component records | 19 / 5 | **game/AEMSModuleBank.h (MODULEBANK dB3; stream table, player definitions dB4)**; GAME_PTR32 in place (done) | 21 relocations in saems.c | BE, raw (EA) |
+| EA sound banks (patches, samples) | sbadd.c SNDbankadd, sbasync.c | BANKVER5 header, self-relative patch table; SNDBANKSLOT (run time) | 11 / 10 | **game/SNDBank.h (dB5)** | none (patch offsets self-relative, added on use) | BE, raw (EA) |
 | weapon parameters | weaponfactory.cpp | weapon property records | 18 / 14 | **game/WeaponProperties.h (done)** | +0x28 mesh, +0x40 sprite (run-time pointers the game writes) | LE, swapped (27 ChangeEndian) |
 | shape files (decal, skybox, particles) | texture_load.cpp, decal, skybox | ShapeFile | 17 / 4 | **game/ShapeFile.h (done; texture image CTextureRecord, ruling 8)** | first shape at +0x14, added on use | BE, raw |
 | collision database (CDB) | compartment_sharedsize.cpp, cdbobject_init.cpp, cdbobject_offsetptr.cpp | CDB, groups, leaves, branches, tris | 11 / 11 | **game/CDBFile.h (done)** | 12+7 offsetPtr | BE, raw |
@@ -501,6 +502,22 @@ component definitions, each definition's input links and its kind-specific data 
   5/1/1/2/2 -> 5/0/0/0/0 (saems.c's 5 are the instance buffers' arithmetic and its component
   definitions' own `GAME_PTR32(void)` slots). Left (run-time, item 1): AEMSCOMPDYNAMICPLAYER (3
   copies) and SNDAEMSVIEW (5 views of `sndaems`, which disagree at +0x10 and +0x24).
+
+### EA sound banks (BANKVER5, SNDBANKSLOT), 2026-12-06 [port dB5]
+
+`include/game/SNDBank.h` holds the bank file header BANKVER5 (name from the mangled
+`SNDBANKI_getppatch__FP8BANKVER5i`) and the run-time bank slot SNDBANKSLOT, which ten units each
+declared (sballoc, sbhdrsze, sbvalid, sbhdrcpy, sbplay, sbpatinf, sbremove, sbadd; sbasync's
+SndBankHeaderView/SndBankSlotView/SndBankFileHeaderView and sbasync_done's SndBankSlotView). No
+offset disagreed. Header: patch count +6, `headersize` +8 (sbhdrsze returns it, the asynchronous
+loader copies that much, and sbadd downloads the samples from there: the views called it
+`sampleoffset`/`headerSize`/`header[2]`), `samplesize` +0xc (`dataSize`, `unknown0c`), the
+self-relative patch table from +0x14. The file has no stored pointers. The slot (header, the
+sample data in sound memory as `char* samples` (sbasync's `dest`; sbremove's `unsigned int`, now
+passed to SNDPLATFORM_memfree as `(unsigned long)`), signed `loading`) is run-time memory; it
+keeps native pointers. ssysinit sizes the slot table as `count * sizeof(SNDBANKSLOT)` (was `* 12`,
+a heap overflow on the PC). sbasync_done's read-buffer alignment goes through `unsigned long`.
+All 11 VERIFIED; PC errors 0 everywhere except sbasync_done 4 -> 0.
 
 ### Shape files (ShapeFile header), 2026-12-06 [port dA2]
 

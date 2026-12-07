@@ -19,7 +19,10 @@
    +0x3c/+0x3e serve the header copy and the downloads, so they are unions).
    SNDPLATFORM_download and sndbas are named by the symbols. The unit is
    compiled -inline noauto (the server functions call the read helpers out of
-   line). The public load functions that follow are in other units. */
+   line). The public load functions that follow are in other units. The bank
+   header and slot are game/SNDBank.h's. */
+#include "game/SNDBank.h"
+
 extern "C" {
 void SNDI_memcpy(void*, void*, int);
 int FILESYS_completeop(int);
@@ -179,29 +182,10 @@ int FILESYS_completeop(int);
 void SNDSYS_remove100hzclient(void (*)(void));
 void SNDSYS_add100hzclient(void (*)(void));
 }
-/* Inferred: a loaded bank's header (patch count at +6, a word at +12, then
-   self-relative patch offsets from +20, word 5). */
-struct SndBankHeaderView {
-    unsigned char unknown00[6];
-    unsigned short patches;
-    unsigned char unknown08[4];
-    int unknown0c;
-    unsigned char unknown10[4];
-    unsigned int offsets[1];
-};
-
-/* Inferred: a bank slot (12 bytes): the header, its destination and a busy flag. */
-struct SndBankSlotView {
-    SndBankHeaderView* header;
-    char* dest;
-    unsigned char loading;
-    unsigned char unknown09[3];
-};
-
 /* Inferred: the sound globals' bank slots at +0x1d8. */
 struct SndGlobalsView {
     unsigned char unknown000[0x1d8];
-    SndBankSlotView* banks;
+    SNDBANKSLOT* banks;
     unsigned char unknown1dc[0x238 - 0x1dc];
 };
 
@@ -265,33 +249,33 @@ static inline void retiredownloads(void) {
    its patches). Its own locals keep 'resolved = i' a register copy. */
 static inline void finishload(void) {
     int resolved;
-    SndBankSlotView* slot;
+    SNDBANKSLOT* slot;
     int i;
-    SndBankHeaderView* header;
+    BANKVER5* header;
     unsigned int* p;
 
     resolved = i = 0;
     slot = &sndgs.banks[sndbas.load->bank];
-    slot->header = (SndBankHeaderView*)sndbas.load->header;
+    slot->header = (BANKVER5*)sndbas.load->header;
     header = slot->header;
-    slot->dest = sndbas.load->dest;
-    if (header->unknown0c) {
+    slot->samples = sndbas.load->dest;
+    if (header->samplesize) {
         resolved = i; /* stored again */
         /* the patch offsets (words 5..) are walked with a word pointer from the header */
-        for (p = (unsigned int*)header; i < header->patches; p++, i++) {
+        for (p = (unsigned int*)header; i < header->patchcount; p++, i++) {
             if (p[5])
-                SNDBANKI_asyncresolvepatch(0x200, (TAGGEDPATCH*)((char*)&p[5] + p[5]), slot->dest, &resolved);
+                SNDBANKI_asyncresolvepatch(0x200, (TAGGEDPATCH*)((char*)&p[5] + p[5]), slot->samples, &resolved);
         }
     }
     slot->loading = 0;
 }
 
 void SNDBANKI_asyncserver(void) {
-    SndBankHeaderView* header;
+    BANKVER5* header;
     int i;
     SndBankReadView* read;
     int resolved;
-    SndBankSlotView* slot;
+    SNDBANKSLOT* slot;
 
     SNDBANKI_asynccompletereads();
     SNDBANKI_asyncxferhdr();
@@ -309,13 +293,6 @@ void SNDBANKI_asyncserver(void) {
         }
     }
 }
-
-/* Inferred: the bank file's header (header and data sizes at +8 and +12). */
-struct SndBankFileHeaderView {
-    unsigned char unknown00[8];
-    int headerSize;
-    int dataSize;
-};
 
 void SNDBANKI_asyncservice(void) {
     SndBankReadView* read;
@@ -348,11 +325,11 @@ void SNDBANKI_asyncservice(void) {
         iSNDserverremoveclient(SNDBANKI_asyncservice);
         sndbas.load->active = 0;
         sndbas.load->header = read->buffer;
-        sndbas.load->headerRemaining = ((SndBankFileHeaderView*)sndbas.load->header)->headerSize;
-        sndbas.load->size = ((SndBankFileHeaderView*)sndbas.load->header)->headerSize;
-        sndbas.load->remaining = ((SndBankFileHeaderView*)sndbas.load->header)->dataSize;
-        sndbas.load->size += ((SndBankFileHeaderView*)sndbas.load->header)->dataSize;
-        sndbas.load->header = (char*)sndbas.load->alloc(((SndBankFileHeaderView*)sndbas.load->header)->headerSize);
+        sndbas.load->headerRemaining = ((BANKVER5*)sndbas.load->header)->headersize;
+        sndbas.load->size = ((BANKVER5*)sndbas.load->header)->headersize;
+        sndbas.load->remaining = ((BANKVER5*)sndbas.load->header)->samplesize;
+        sndbas.load->size += ((BANKVER5*)sndbas.load->header)->samplesize;
+        sndbas.load->header = (char*)sndbas.load->alloc(((BANKVER5*)sndbas.load->header)->headersize);
         if (sndbas.load->remaining)
             sndbas.load->dest = (char*)SNDPLATFORM_memalloc(0x200, sndbas.load->remaining + 0x40);
         else

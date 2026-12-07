@@ -3069,3 +3069,4 @@ Caveats told to the user: 100% may be unreachable (declined forms, unreproducibl
 - 2026-12-06 [port hA6] shared headers: 10 bsbifunc units onto CAIFilterObject.h, AIFilter_linechecks/AIObject_visionseek onto BSGO_Basic.h, static_obj_commit onto ISceneNode.h. Image identical.
 dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, StaticMeshFile.h, BPDFile.h
 - 2026-12-06 [port hB4] header_change.py; CLine3 operator= (13 relabelled); Soldier_object_ctor onto CSoldierObject.h; image identical
+- 2026-12-06 [port dB5] SNDBank.h: BANKVER5/SNDBANKSLOT shared by 10 sb* units + ssysinit sizeof; image identical

@@ -3,6 +3,8 @@
 // allocates. sndgs's layout is not known; the slot table and the attribute
 // record are accessed through inferred offsets. The struct names come from
 // the mangled symbols.
+#include "game/SNDBank.h"
+
 extern "C" char sndgs[];
 
 struct TAGGEDPATCH;
@@ -17,14 +19,6 @@ struct SNDSAMPLEATTR {
     char field0[20];
     void* buffer[4];
     int size[4];
-};
-
-struct BANKVER5;
-
-struct SNDBANKSLOT {
-    BANKVER5* header;
-    int field4;
-    int field8;
 };
 
 extern "C" {
