@@ -88,7 +88,7 @@ public:
     char m_weaponName[30];
     unsigned char m_flag0 : 1;              // +0x31d2
     unsigned char m_drawEnabled : 1;
-    unsigned char m_selectable : 1;
+    bool m_selectable : 1;
     unsigned char m_flag3 : 1;
     unsigned char unknown31d2 : 4;
     unsigned char unknown31d3;

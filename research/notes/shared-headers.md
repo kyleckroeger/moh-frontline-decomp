@@ -2480,3 +2480,9 @@ Left for the next hA agent (details: scratch/port1/hA9/notes.md):
   collision onto ISceneNode/IMovingSceneNode/CPlayerObject (its GetAnimController/GetPlayerObject view slots are
   AsMovingNode (+0x6c, then IMovingSceneNode::Reset) and AsPlayerObject (+0x9c); compiles with six weak duplicates but
   two registers swap; WIP at scratch/port1/hA10/coll_moved_wip.cpp/.json).
+- hB8 batch 13: player_weapon_object_head's CAnimObject view and player_weapon_selectable's CPlayerWeaponObject view
+  go. CPlayerWeaponObject.h's m_selectable (+0x31d2 bit 2) is `bool : 1` (IsSelectable returns it; as unsigned char
+  the return normalised it, which the original doesn't): header_change 20 users unchanged. The head unit's
+  CPlayerWeaponObject::Init calls the base as `((CAnimObject*)this)->CAnimObject::Init()` (its own
+  CPlayerWeaponObject view isn't derived yet; on the header CAnimObject::Init is virtual and the original's call is
+  direct). Both verified.

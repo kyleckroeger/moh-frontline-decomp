@@ -219,33 +219,8 @@ extern CScene g_scene;
 
 struct BSObject;
 
-class CAnimObject {
-public:
-    enum EVolumeType {};
+#include "game/CAnimObject.h"
 
-    virtual void MarkForDestruction(int);
-    virtual ~CAnimObject();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual const void* GetLocalBoundingVolume(EVolumeType) const;
-    virtual const void* GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual bool IsVisible(CDrawContext&) const;
-    virtual bool IsDrawEnabled() const;
-
-    void Init();
-};
 
 class CAnimObjectFactory {
 public:
@@ -290,7 +265,7 @@ public:
 
 __declspec(weak) void CPlayerWeaponObject::Init() {
     // The CAnimObject base is at the start of the object.
-    ((CAnimObject*)this)->Init();
+    ((CAnimObject*)this)->CAnimObject::Init();
 }
 
 __declspec(weak) const CPlayerWeaponObject* CPlayerWeaponObject::AsPlayerWeaponObject() const {

@@ -837,10 +837,10 @@
     "src/game/player_weapon_draw.cpp": "e4ad895418790759603c3d012fcd71cc5640b77885dae9ae623fa0bd7f4fecec",
     "src/game/player_weapon_drawenabled.cpp": "527bd86ae485c12afbec35472aef5b2e2d47426fcb2434bea4291472eb8f17f3",
     "src/game/player_weapon_object.cpp": "cff3359912910c7ad8ddd59b668481cbc2fd5bc075f6b6800bc1cc724cc1ba4e",
-    "src/game/player_weapon_object_head.cpp": "9f7bef52236970dd596a282ff33f58efafde51a777667c90f1b7e9053c7aa2b3",
+    "src/game/player_weapon_object_head.cpp": "c3029b3090b252f49ff0acef27d30ca1749e3f22bcf0105e4aff237210e58daa",
     "src/game/player_weapon_object_init.cpp": "3671d9079eab56097fddb2ad2adee8a551979d5661df3703eb0eeb8db04f2e1c",
     "src/game/player_weapon_object_update.cpp": "1407f48a20958c7332c9bd3f1ee67da57d7d54f51f1a043bf3cf8921c951fd2d",
-    "src/game/player_weapon_selectable.cpp": "14005ff560bf89763224cac1f40b9a7440fdc3064d1070801bbcdb0a2f1621e4",
+    "src/game/player_weapon_selectable.cpp": "0b29a10a879348173a5ecb51fcbb1ed5b94cde4643561bb24903400ee948079a",
     "src/game/popup.cpp": "3a3a0ca2e7f7c4b4cfdab2be3020c09bc687903000ad3690b2eae732ca8f705a",
     "src/game/projectilebullet.cpp": "60c2bd697764cc1ab8619cc49ab8ff0d519ac12a0eccab5edee3b696274a67f9",
     "src/game/propdat.cpp": "2378aac99f1d8df3c4202148e5ff37c62078aede18cab6beb14e050f1dcda0cd",
@@ -1321,7 +1321,7 @@
     "include/game/CParticleSystem.h": "0185aeb416bafc071b8df844488c77a8781f89f31ac2036310eb6eb3020da5e7",
     "include/game/CPlane.h": "bfa5787eb37ff996e9cf2b9ca6c97606d8adda80311bc863c4f75e3d5de45aa6",
     "include/game/CPlayerObject.h": "f6956d0360cd017a305ba1bf9784c355899b0e470cc3c0e546a6c00d639c34b2",
-    "include/game/CPlayerWeaponObject.h": "e53834d9004019bf54c167896a08191f8c06e386d68e65fce8ee7711af35bf2c",
+    "include/game/CPlayerWeaponObject.h": "782ae5734d6d208a9073ddc648dcb34a29b61903e95a47428e7552994859603e",
     "include/game/CQuaternion.h": "003887b92959984e9ac7cbf60b0f6664b8deccbd80c4dbae2bfc2cf124ec99e2",
     "include/game/CRect.h": "bd79c7f913dd835c13df9ee6e911b38fa548ee4878e1840489a4bdf47c68a64d",
     "include/game/CRenderBin.h": "28e4ad13baa8d407eccb32f79092b597ae26231207711b6399185ada17f67b49",
@@ -19047,8 +19047,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "13b84332fe2d8ff728f99450df2f0842c82414e801e6e330590b5041cfbeda49",
-      "linked_sha256": "7ab21965a5dd8e68b3e5fe9fb3dac2e8a5d35f9818f19cac44c37a4f3e3a668d"
+      "object_sha256": "87f985f8c842d6a77cb2f04c31239f2f5387b624c2ca1382e4dd0f797086366c",
+      "linked_sha256": "aa16cdf0d479ac5559e2c6d0bcc330acc40f510386939f7f0b2a4472bbb40e86"
     },
     {
       "id": "Pause",
