@@ -16,15 +16,7 @@
 #include "game/CMatrix.h"
 
 
-class CAIFilterRealVector3 {
-public:
-    CAIFilterRealVector3() {}
-    CAIFilterRealVector3(CVector3 v) : x(v.x), y(v.y), z(v.z) {}
-
-    float x;
-    float y;
-    float z;
-};
+#include "game/CAIFilterRealVector3.h"
 
 class CAIFilterRealPosition;
 
@@ -56,8 +48,8 @@ public:
 /* Inferred: copies the look matrix's forward row and position into the two
    results (each through a by-value vector temporary). */
 inline void SetLookVectors(const CMatrix& look, CAIFilterRealVector3& forward, CAIFilterRealVector3& up) {
-    forward = CAIFilterRealVector3(look.front);
-    up = CAIFilterRealVector3(look.pos);
+    forward = look.front;
+    up = look.pos;
 }
 
 __declspec(weak) void CAIFilterTankObject::GetLookDirection(CAIFilterRealVector3& forward, CAIFilterRealVector3& up) {

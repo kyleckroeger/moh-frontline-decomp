@@ -27,6 +27,8 @@ public:
     inline CPlane(const struct CDBPlane&);
     // View-only (ruling 11): signed distance of v from the plane; inferred from cdbobject_intersect/_leaf.
     float Dist(const CVector3& v) const { return m_normal.x * v.x + m_normal.y * v.y + m_normal.z * v.z - m_d; }
+    // View-only (ruling 11): the same distance through Dot on a copy of p; name and form inferred from box_visibility.
+    float GetDistance(CVector3 p) const { return m_normal.Dot(p) - m_d; }
 
     CVector3 m_normal;
     float m_d;

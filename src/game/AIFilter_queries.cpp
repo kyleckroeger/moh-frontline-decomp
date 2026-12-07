@@ -4,7 +4,8 @@
 // distances (sqrtf is the SDK's inline; the XY distance squares a zero z). The
 // class names come from the mangled symbols; the members are inferred from
 // offsets, and the conversion from the game's CVector3 (a by-value copy, then
-// the three coordinates) is written as an inferred inline constructor.
+// the three coordinates) is the shared headers' inferred by-value assignment
+// and constructor.
 // CAIFilterPlayerObject::GetLookDirection comes first in the file: a weak copy
 // of a header inline (defined __declspec(weak)) returning the owner's scene
 // node forward vector and position through the inferred inline GetLookVectors
@@ -18,30 +19,9 @@ struct TriggerObject_struct;
 
 #include "game/CVector3.h"
 
-class CAIFilterRealVector3 {
-public:
-    CAIFilterRealVector3() {}
-    CAIFilterRealVector3(CVector3 v) : x(v.x), y(v.y), z(v.z) {}
-    void RotateAboutZ(float);
+#include "game/CAIFilterRealVector3.h"
 
-    float x;
-    float y;
-    float z;
-};
-
-class CAIFilterRealPosition {
-public:
-    CAIFilterRealPosition() {}
-    CAIFilterRealPosition(CVector3 v) : x(v.x), y(v.y), z(v.z) {}
-    float GetDistanceSquaredXYReal(const CAIFilterRealPosition&) const;
-    float GetDistanceSquaredXYZReal(const CAIFilterRealPosition&) const;
-    float GetDistanceXYReal(const CAIFilterRealPosition&) const;
-    float GetDistanceXYZReal(const CAIFilterRealPosition&) const;
-
-    float x;
-    float y;
-    float z;
-};
+#include "game/CAIFilterRealPosition.h"
 
 class CAIFilterRealEulerDirection {
 public:
@@ -130,8 +110,8 @@ inline void GetLookVectors(AIFilterGameObjectView* object, CAIFilterRealVector3&
 
     object->sceneNode->GetForward(forward);
     object->sceneNode->GetPosition(location);
-    direction = CAIFilterRealVector3(forward);
-    position = CAIFilterRealVector3(location);
+    direction = forward;
+    position = location;
 }
 
 __declspec(weak) void CAIFilterPlayerObject::GetLookDirection(CAIFilterRealVector3& direction, CAIFilterRealVector3& position) {

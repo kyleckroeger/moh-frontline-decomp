@@ -17,18 +17,12 @@ inline double fabs(double x) { return __fabs(x); }
 
 #include "game/CVector3.h"
 
-struct FrustumPlane {
-    CVector3 m_normal;
-    float m_distance;
-    unsigned char unknown14[12];
-
-    float GetDistance(CVector3 p) const { return m_normal.Dot(p) - m_distance; }
-};
+#include "game/CPlane.h"
 
 class CCamera {
 public:
     unsigned char unknown00[336];
-    FrustumPlane m_planes[6];
+    CPlane m_planes[6];
 };
 
 #include "game/CDrawContext.h"
@@ -44,7 +38,7 @@ inline float Radius(float a0, float a1, float a2, float h0, float h1, float h2) 
 bool CVolBox::TestVisibility(CDrawContext& context) const {
     static unsigned int remapCodes[6] = {0x20, 0x10, 0x2, 0x1, 0x4, 0x8};
     const unsigned int* code = remapCodes;
-    const FrustumPlane* plane = context.m_camera->m_planes;
+    const CPlane* plane = context.m_camera->m_planes;
     float h0;
     float h1;
     float h2;

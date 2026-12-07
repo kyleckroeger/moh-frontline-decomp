@@ -55,14 +55,7 @@ public:
 
 class CRenderList;
 
-class CPlane {
-public:
-    void Transform(const CMatrix&);
-
-    float m_normal[4];
-    float m_d;
-    unsigned char unknown14[12];
-};
+#include "game/CPlane.h"
 
 class CFog {
 public:
@@ -125,14 +118,14 @@ public:
         CCamera* camera = m_camera;
         CMatrix tm;
         camera->GetTMLocalToWorld(tm);
-        fog.m_near.m_normal[0] = 0.0f;
-        fog.m_near.m_normal[1] = 1.0f;
-        fog.m_near.m_normal[2] = 0.0f;
+        fog.m_near.m_normal.x = 0.0f;
+        fog.m_near.m_normal.y = 1.0f;
+        fog.m_near.m_normal.z = 0.0f;
         fog.m_near.m_d = fog.m_nearDistance;
         fog.m_near.Transform(tm);
-        fog.m_far.m_normal[0] = 0.0f;
-        fog.m_far.m_normal[1] = -1.0f;
-        fog.m_far.m_normal[2] = 0.0f;
+        fog.m_far.m_normal.x = 0.0f;
+        fog.m_far.m_normal.y = -1.0f;
+        fog.m_far.m_normal.z = 0.0f;
         fog.m_far.m_d = fog.m_farDistance;
         fog.m_far.Transform(tm);
     }

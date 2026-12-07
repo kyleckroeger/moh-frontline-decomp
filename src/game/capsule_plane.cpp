@@ -46,15 +46,8 @@ extern const float CONTACT_EPSILON;
 extern const float CONTACT_EPSILON_SQRD;
 class CTriangle;
 
-class CPlane {
-public:
-    float Dist(const CVector3& v) const {
-        return v.x * m_normal.x + v.y * m_normal.y + v.z * m_normal.z - m_d;
-    }
+#include "game/CPlane.h"
 
-    CVector3 m_normal;
-    float m_d;
-};
 class CVolBox;
 class CVolSphere;
 class CVolCapsule;
@@ -159,8 +152,8 @@ int CVolCapsule::TestCollision(const CTriangle&, CCollision&, bool) const {
 int CVolCapsule::TestCollision(const CPlane& plane, CCollision& collision, bool flag) const {
     CVector3 start = m_axis.m_start;
     CVector3 end = m_axis.m_end;
-    float startDist = plane.Dist(start);
-    float endDist = plane.Dist(end);
+    float startDist = start.x * plane.m_normal.x + start.y * plane.m_normal.y + start.z * plane.m_normal.z - plane.m_d;
+    float endDist = end.x * plane.m_normal.x + end.y * plane.m_normal.y + end.z * plane.m_normal.z - plane.m_d;
     if (startDist * endDist > m_radius * m_radius) {
         float absEnd = fabs(endDist);
         float absStart = fabs(startDist);

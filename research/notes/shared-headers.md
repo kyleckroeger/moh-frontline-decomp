@@ -2789,3 +2789,12 @@ CMemoryCard.h; CShellMenu.h with 39 of 75 own views. Left, in order of value:
   the original made a virtual call) onto CScene.h. header_change: 79 CScene.h users unchanged.
 - hA12 batch 10: bsbifunc_mpprompt onto CStaticObject.h and CStaticMesh.h (its 284-byte CStaticObject view and its
   MeshView gone: the attach nodes are read through CStaticMesh::m_mesh; @N relabelled (p)).
+Batch 5 (hC3): capsule_plane onto CPlane.h (its plane distances take the point first, so they are written out at the
+call site on the header's fields, as decision (k)); scene_draw onto CPlane.h (m_normal[i] -> m_normal.x/y/z,
+relabelled (p)).
+box_visibility's frustum planes onto CPlane.h with the view-only GetDistance(CVector3 p) (Dot on a copy, its form;
+header_change: 107 includers unchanged); its 6-plane CCamera view stays (hA line's class).
+CAIFilterRealVector3 gets a view-only by-value assignment from a CVector3 (`operator=(CVector3 v)`: a by-value copy,
+then x, y, z, as the GetLookDirection weak copies do); AIFilter_queries and AIFilter_soldier_movetarget (the two 0xc
+views) moved with `direction = forward;` instead of a converting constructor (the unused constructor dropped).
+header_change: 11 includers unchanged. CAIFilterRealVector3 own views 18 -> 5.
