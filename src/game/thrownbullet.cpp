@@ -460,15 +460,8 @@ inline bool AreEnemies(unsigned char team, unsigned char other) {
     return false;
 }
 
-/* the cheat flags read here */
-struct CheatsView {
-    unsigned char unknown00[10];
-    unsigned char m_keepGrenadeSpeed;
-    bool m_bigExplosions;
-    unsigned char unknown0c[8];
-};
+#include "game/Cheats.h"
 
-extern CheatsView g_cheats;
 
 /* the thrown bullet's properties */
 struct ThrownBulletProperties_struct {
@@ -1154,7 +1147,7 @@ void CThrownBullet::CommitUpdate() {
                                      GetScriptBulletType(), GetFiredBy(), false);
                 CMatrix tm;
                 tm.BuildTrans(position);
-                CreateExplosionEffect(tm, m_resting, g_cheats.m_bigExplosions);
+                CreateExplosionEffect(tm, m_resting, g_cheats.m_noMuzzleFlash);
                 CPlayerObject* player;
                 if (g_bInMultiplayerMode)
                     player = g_scene.FindClosestPlayer(position);
@@ -1207,7 +1200,7 @@ void CThrownBullet::CommitUpdate() {
                                  GetScriptBulletType(), GetFiredBy(), false);
             CMatrix tm;
             tm.BuildTrans(position);
-            CreateExplosionEffect(tm, m_detonationTime > 0.0f, g_cheats.m_bigExplosions);
+            CreateExplosionEffect(tm, m_detonationTime > 0.0f, g_cheats.m_noMuzzleFlash);
             CPlayerObject* player = g_scene.GetPlayer(0);
             CVector3 delta;
             ((ISceneNode*)player)->GetPosition(delta);

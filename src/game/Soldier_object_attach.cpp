@@ -444,13 +444,8 @@ public:
 
 extern CShellMenu g_Shell;
 
-struct CheatsView {
-    unsigned char unknown00[12];
-    bool m_bigDamage;
-    bool m_headShotsOnly;
-};
+#include "game/Cheats.h"
 
-extern CheatsView g_cheats;
 
 #include "game/CRenderBin.h"
 

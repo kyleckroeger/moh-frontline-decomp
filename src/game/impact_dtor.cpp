@@ -38,8 +38,6 @@
 #include "game/CVector3.h"
 
 
-
-
 class CCollision;
 class CDrawContext;
 class CMatrix;
@@ -102,7 +100,6 @@ public:
 };
 
 
-
 /* inferred: the shell's team-play flag */
 class CShellMenu {
 public:
@@ -120,14 +117,10 @@ extern bool g_bInMultiplayerMode;
 #include "game/CInputManager.h"
 
 
-struct CheatsView {
-    bool enabled;
-    unsigned char unknown01[15];
-};
+#include "game/Cheats.h"
 
 extern CScene g_scene;
 extern CInputManager g_inputMgr;
-extern CheatsView g_cheats;
 
 void* BSEventGetEventMemoryBlock(unsigned int);
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
@@ -235,7 +228,7 @@ bool CImpact::DamageClosestObject() {
         event->damage = 2.0f * m_damage;
         event->fromBehind = 1;
     }
-    if (g_cheats.enabled && m_target->AsPlayerObject())
+    if (g_cheats.m_invincible && m_target->AsPlayerObject())
         event->damage = 0;
     if (m_target->AsPlayerObject()) {
         CPlayerObject* player = m_target->AsPlayerObject();

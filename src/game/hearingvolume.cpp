@@ -114,15 +114,8 @@ public:
 #include "game/CParticleSystem.h"
 
 
-/* inferred: the cheat flag read here */
-struct CheatsView {
-    bool immortality;
-    unsigned char unknown01[7];
-    bool bulletShield;
-    unsigned char unknown09[11];
-};
+#include "game/Cheats.h"
 
-extern CheatsView g_cheats;
 
 #include "game/CScene.h"
 
@@ -275,7 +268,7 @@ inline void Reflect(CVector3& r, const CVector3& d, const CVector3& n) {
     r.z += d.z;
 }
 void CHearingVolume::HandleBulletCollision(CBullet* bullet, const CCollision& collision) {
-    if (!g_cheats.bulletShield) {
+    if (!g_cheats.m_bulletShield) {
         if (bullet->AsProjectile()) {
             m_onBullet((IMovingSceneNode*)m_owner, bullet);
             bullet->SetExclusionPair((ISceneNode*)this);

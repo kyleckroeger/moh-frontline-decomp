@@ -127,14 +127,8 @@ public:
 
 extern CShellMenu g_Shell;
 
-/* Inferred: the cheat flags (the one at +9 picks random static meshes). */
-struct CheatsView {
-    unsigned char unknown00[9];
-    unsigned char m_randomStaticMeshes;
-    unsigned char unknown0a[10];
-};
+#include "game/Cheats.h"
 
-extern CheatsView g_cheats;
 
 static int g_staticObjCount;
 

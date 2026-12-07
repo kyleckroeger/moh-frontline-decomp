@@ -46,8 +46,6 @@
 #include "game/AnimFile.h"
 
 
-
-
 #include "game/CVector3.h"
 
 #include "game/CScreen.h"
@@ -63,7 +61,6 @@ public:
 void SetFog(CColor&, float, float);
 void SetLandmarkStampString(char*);
 void SetTimeStampString(char*);
-
 
 
 extern CScreenFieldMode g_screen;
@@ -309,24 +306,7 @@ public:
     static void VerifyAIDataSize();
 };
 
-/* inferred: the cheat flags (bytes and one float) */
-struct CheatsView {
-    unsigned char flag00;
-    unsigned char flag01;
-    unsigned char flag02;
-    unsigned char flag03;
-    float value04;
-    unsigned char flag08;
-    unsigned char flag09;
-    unsigned char flag0a;
-    unsigned char flag0b;
-    unsigned char flag0c;
-    unsigned char flag0d;
-    unsigned char flag0e;
-    unsigned char flag0f;
-    unsigned char flag10;
-};
-extern CheatsView g_cheats;
+#include "game/Cheats.h"
 
 extern int g_levelWeaponSetID;
 extern int g_FinalSinglePlayerController;
@@ -533,20 +513,7 @@ void Gameloop_Init(void (*progress)(CSprite*, CSprite*, float), CSprite* backgro
     progress(0, bar, 0.1f);
     g_Shell.SetGlobalCheatStructure();
     if (g_bInMultiplayerMode) {
-        g_cheats.flag00 = 0;
-        g_cheats.flag01 = 0;
-        g_cheats.flag02 = 0;
-        g_cheats.flag03 = 0;
-        g_cheats.value04 = 0.0f;
-        g_cheats.flag08 = 0;
-        g_cheats.flag09 = 0;
-        g_cheats.flag0a = 0;
-        g_cheats.flag0b = 0;
-        g_cheats.flag0d = 0;
-        g_cheats.flag0e = 0;
-        g_cheats.flag0c = 0;
-        g_cheats.flag0f = 0;
-        g_cheats.flag10 = 0;
+        g_cheats.Reset();
     }
     sprintf(name, "data/emt_%d_%d.emt", mission, stage);
     g_pLevelEMT = (AnimFileFormat_t*)TLT_LoadFileNormal(name, 0, 256);

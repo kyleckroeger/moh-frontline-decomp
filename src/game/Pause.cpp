@@ -53,8 +53,6 @@ void* TLT_LoadFileFromLevelBigFile(const char*, int*);
 #include "game/CRenderBin.h"
 
 
-
-
 struct _spritepolyvert {
     float u;
     float v;
@@ -107,12 +105,7 @@ public:
 
 #include "game/CScene.h"
 
-struct CheatsView {
-    bool immortality;
-    unsigned char unknown01[7];
-    bool bulletShield;
-    unsigned char unknown09[11];
-};
+#include "game/Cheats.h"
 
 struct ObjectiveView {
     unsigned int text;
@@ -157,7 +150,6 @@ extern CInputManager g_inputMgr;
 int g_PauseScreenLockedController = -1;
 int g_FinalSinglePlayerController = -1; // used by the shell; the original places it in this file
 extern int g_PauseScreenLockedController;
-extern CheatsView g_cheats;
 extern ObjectiveTextTableView umTable;
 
 // The file's globals in the original's .bss and .sbss order. g_unplugged is set by
@@ -314,11 +306,11 @@ void Pause::PauseUpdate(unsigned long time) {
         bool entered = false;
         if (!strncmp(g_cheatSequence, BLTSHIELD_CHEAT, 6)) {
             entered = true;
-            g_cheats.bulletShield = !g_cheats.bulletShield;
+            g_cheats.m_bulletShield = !g_cheats.m_bulletShield;
         }
         if (!strncmp(g_cheatSequence, IMMORTAILITY_CHEAT, 8)) {
             entered = true;
-            g_cheats.immortality = !g_cheats.immortality;
+            g_cheats.m_invincible = !g_cheats.m_invincible;
         }
         if (entered) {
             g_cheatSequenceIndex = 0;

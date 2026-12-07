@@ -29,14 +29,7 @@ public:
 
 extern CScene g_scene;
 
-/* inferred: the first byte of g_cheats (20 bytes) */
-struct CheatsView {
-    bool m_invincible;
-    unsigned char unknown01[19];
-};
-
-extern CheatsView g_cheats;
-
+#include "game/Cheats.h"
 
 
 /* inferred: CVector3 assignments move it as a doubleword pair */

@@ -17,42 +17,7 @@ void* memset(void*, int, unsigned long);
 int sprintf(char*, const char*, ...);
 }
 
-// Inferred: the cheat settings (bytes and a float) reset with the shell.
-struct CheatsView {
-    unsigned char flag00;
-    unsigned char flag01;
-    unsigned char flag02;
-    unsigned char flag03;
-    float value04;
-    unsigned char flag08;
-    unsigned char flag09;
-    unsigned char flag0a;
-    unsigned char flag0b;
-    unsigned char flag0c;
-    unsigned char flag0d;
-    unsigned char flag0e;
-    unsigned char flag0f;
-    unsigned char flag10;
 
-    void Reset() {
-        flag00 = 0;
-        flag01 = 0;
-        flag02 = 0;
-        flag03 = 0;
-        value04 = 0.0f;
-        flag08 = 0;
-        flag09 = 0;
-        flag0a = 0;
-        flag0b = 0;
-        flag0d = 0;
-        flag0e = 0;
-        flag0c = 0;
-        flag0f = 0;
-        flag10 = 0;
-    }
-};
-
-extern CheatsView g_cheats;
 
 // Inferred: a multiplayer player's setup record (28 bytes).
 struct MPPlayerView {

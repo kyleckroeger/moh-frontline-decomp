@@ -99,15 +99,8 @@ public:
 
 extern CInputManager g_inputMgr;
 
-/* inferred: the cheat flags read here */
-struct CheatsView {
-    unsigned char m_invulnerable;
-    unsigned char unknown01[13];
-    unsigned char m_oneHitKills;
-    unsigned char unknown0f[5];
-};
+#include "game/Cheats.h"
 
-extern CheatsView g_cheats;
 extern bool g_bInMultiplayerMode;
 extern float g_fScriptExplosionHeightScaleOnPlayer;
 extern float g_fScriptExplosionVelocityScaleOnPlayer;
@@ -172,7 +165,7 @@ bool CExplosion::Visit(ISceneNode& node) {
         else
             info->m_front = 1;
         if (node.AsPlayerObject()) {
-            if (g_cheats.m_invulnerable)
+            if (g_cheats.m_invincible)
                 info->m_damage = 0;
             else if (g_cheats.m_oneHitKills)
                 info->m_damage = 1000;

@@ -26,10 +26,6 @@
 #include "game/CVector3.h"
 
 
-
-
-
-
 #include "game/CMatrix.h"
 
 
@@ -87,10 +83,6 @@ class CStaticMesh;
 struct MotionKey;
 
 
-
-
-
-
 /* the hierarchy object: only its AsHierTankObject slot is used here */
 class CHierObject : public CStaticObject {
 };
@@ -125,13 +117,8 @@ public:
 extern CSoundTable g_soundMapSingleton;
 void PlayScriptedSound(ISceneNode*, CVector3, const CSoundTable::SSoundParms&, int, BSObject*);
 
-struct CheatsView {
-    unsigned char unknown00;
-    unsigned char m_infiniteAmmo;
-    unsigned char unknown02[18];
-};
+#include "game/Cheats.h"
 
-extern CheatsView g_cheats;
 
 /* the sound event */
 struct WeaponSoundEvent {

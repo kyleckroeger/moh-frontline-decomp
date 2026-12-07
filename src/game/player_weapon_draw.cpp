@@ -7,7 +7,6 @@
 extern "C" double tan(double);
 
 
-
 #include "game/CVector3.h"
 
 
@@ -64,13 +63,7 @@ struct ConfigView {
     unsigned char unknown06[14];
 };
 
-struct CheatsView {
-    unsigned char unknown00[2];
-    bool m_cheat2;
-    unsigned char unknown03[8];
-    bool m_noFlash;
-    unsigned char unknown0c[8];
-};
+#include "game/Cheats.h"
 
 #include "game/CScene.h"
 
@@ -80,7 +73,6 @@ void MathFunRotateAboutY(float*, float*, float);
 extern bool g_bInMultiplayerMode;
 extern int g_NumPlayers;
 extern ConfigView g_config;
-extern CheatsView g_cheats;
 extern CScreenFieldMode g_screen;
 extern ViewportView g_viewport;
 extern CScene g_scene;
@@ -116,7 +108,7 @@ void CPlayerWeaponObject::Draw(CDrawContext& context) {
         fov = m_zoom * (0.017453292f * m_player->m_fov);
     else
         fov = m_zoom * (0.017453292f * DEFAULT_FOV);
-    if (m_weapon->GetMuzzleFlashStatus() && !m_player->m_noShells && !g_cheats.m_noFlash) {
+    if (m_weapon->GetMuzzleFlashStatus() && !m_player->m_noShells && !g_cheats.m_noMuzzleFlash) {
         float width = g_screen.GetWidth();
         float height = g_screen.GetHeight();
         float x = width * g_viewport.scaleX;
@@ -180,7 +172,7 @@ void CPlayerWeaponObject::Draw(CDrawContext& context) {
     context.m_scale.Set(m_scale.x, m_scale.y, m_scale.z);
     if (m_player->m_aiming) {
         int mode;
-        if (g_cheats.m_cheat2)
+        if (g_cheats.m_zoomCheat)
             mode = 3;
         else
             mode = m_zoomType;

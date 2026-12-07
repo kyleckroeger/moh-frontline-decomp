@@ -78,16 +78,8 @@ public:
 
 extern CShellMenu g_Shell;
 
-/* inferred: the cheat flags */
-struct CheatsView {
-    unsigned char unknown00[2];
-    bool m_zoomCheat;
-    unsigned char unknown03[8];
-    bool m_noMuzzleFlash;
-    unsigned char unknown0c[8];
-};
+#include "game/Cheats.h"
 
-extern CheatsView g_cheats;
 extern bool g_bInMultiplayerMode;
 extern int g_bMPEndLevel;
 extern int g_NumPlayers;

@@ -45,13 +45,8 @@ enum EClsnId {};
 void* BSEventGetEventMemoryBlock(unsigned int);
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
-/* inferred view: the first byte of g_cheats (20 bytes) */
-struct CheatsView {
-    bool m_invincible;
-    unsigned char unknown01[19];
-};
+#include "game/Cheats.h"
 
-extern CheatsView g_cheats;
 
 /* inferred view: the event block sent with event 43 */
 struct ExclusionEventView {

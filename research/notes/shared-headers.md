@@ -2269,3 +2269,15 @@ Left (details in scratch/port1/hB7/notes.md):
   fragment that places its one weak copy, defines it __declspec(weak) and drops its BSGO_Basic view. The 17 units
   that listed the copy as a weak duplicate stop compiling it (entries dropped with hB7's fixweak.py); 124 users
   verified. BSGO_Basic own views left: bsbifunc_grenade only (hB line).
+- hB8 batch 2: include/game/Cheats.h, struct Cheats (g_cheats, 0x14 bytes, defined in Moh2.cpp; every name inferred).
+  All 23 units with their own CheatsView moved onto it: Moh2 (defines it; its inline constructor is `Cheats() {
+  Reset(); }`, Reset's store order +0x0d, +0x0e, +0x0c being the one Moh2's initialiser and mainloop both have, so
+  mainloop's 14 stores became `g_cheats.Reset()`), ShellMenu_gallery (SetGlobalCheatStructure; config gains the
+  include dir), AnimObjFactory, Pause, Soldier_object_attach/_draw, bsbifunc_cheats, explosion_dtor, hearingvolume,
+  impact_dtor, player_beginupdate/_bullet/_draw/_weapon_draw, projectilebullet, scene_visit, static_obj_commit/
+  _pathbegin, thrownbullet, weapon. ShellMenu_ctor and _cardquery declared a view they never used: dropped. Flags are
+  bool (most views; Pause's `x = !x` toggles and thrownbullet's bool argument need it). Names by the readers
+  (decision (c)): +0 m_invincible, +1 m_infiniteAmmo, +2 m_zoomCheat, +3 m_slowmoOnJump, +4 m_slowmo (Moh2's name),
+  +8 m_bulletShield, +9 m_randomStaticMeshes, +0xa m_keepGrenadeSpeed, +0xb m_noMuzzleFlash (also big grenade
+  explosions and undrawn projectile bullets), +0xc m_bigDamage (hits on soldiers), +0xd m_headShotsOnly, +0xe
+  m_oneHitKills (hits on the player), +0xf m_invisibleSoldiers, +0x10 m_flag10 (only cleared). All 23 verified.

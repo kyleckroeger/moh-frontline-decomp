@@ -150,12 +150,8 @@ struct CollisionDamageEvent {
     int m_value10;
 };
 
-struct CheatsView {
-    bool m_invincible;
-    unsigned char unknown01[19];
-};
+#include "game/Cheats.h"
 
-extern CheatsView g_cheats;
 
 class CStaticObject {
 public:

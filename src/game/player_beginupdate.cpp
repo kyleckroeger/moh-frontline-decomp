@@ -312,17 +312,8 @@ public:
 
 extern CShellMenu g_Shell;
 
-/* inferred: the cheat flags */
-struct CheatsView {
-    bool m_invincible;
-    unsigned char unknown01;
-    bool m_zoomCheat;
-    bool m_zoomFlag;
-    float m_zoomTimer;
-    unsigned char unknown08[12];
-};
+#include "game/Cheats.h"
 
-extern CheatsView g_cheats;
 
 #include "game/CScene.h"
 
@@ -526,13 +517,13 @@ void CPlayerObject::BeginUpdate(float dt) {
         BSObjectTriggerEvent(m_script, 276, 0, 0, false);
         m_jumpEventSent = true;
     }
-    if (g_cheats.m_zoomFlag) {
-        if (g_cheats.m_zoomTimer > 0.0f)
-            g_cheats.m_zoomTimer -= dt;
+    if (g_cheats.m_slowmoOnJump) {
+        if (g_cheats.m_slowmo > 0.0f)
+            g_cheats.m_slowmo -= dt;
         if (jump)
-            g_cheats.m_zoomTimer = 45.0f;
-        else if (g_cheats.m_zoomTimer <= 0.0f)
-            g_cheats.m_zoomTimer = 0.0f;
+            g_cheats.m_slowmo = 45.0f;
+        else if (g_cheats.m_slowmo <= 0.0f)
+            g_cheats.m_slowmo = 0.0f;
     }
     if (fabs(m_fovSpeed) > 0.0) {
         m_fov = 0.016683351f * (m_fovSpeed * dt) + m_fov;

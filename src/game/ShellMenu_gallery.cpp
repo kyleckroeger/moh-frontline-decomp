@@ -11,25 +11,8 @@
 // rest of the file is not part of this unit.
 extern "C" void* memcpy(void*, const void*, unsigned long);
 
-// Inferred: the cheat switches (20 bytes, the size of g_cheats).
-struct CheatsView {
-    bool data00;
-    bool data01;
-    bool data02;
-    bool data03;
-    float data04;
-    bool data08;
-    bool data09;
-    bool data0a;
-    bool data0b;
-    bool data0c;
-    bool data0d;
-    bool data0e;
-    bool data0f;
-    unsigned char unknown10[4];
-};
+#include "game/Cheats.h"
 
-extern CheatsView g_cheats;
 
 class CShellMenu {
 public:
@@ -46,73 +29,73 @@ void CShellMenu::SetGlobalCheatStructure() {
     int status[10];
 
     GetSecretsStatus(status);
-    g_cheats.data00 = false;
-    g_cheats.data01 = false;
+    g_cheats.m_invincible = false;
+    g_cheats.m_infiniteAmmo = false;
     for (int i = 1; i <= 10; i++) {
         int state = status[i - 1];
         switch (i) {
         case 10:
             if (state == 2)
-                g_cheats.data02 = true;
+                g_cheats.m_zoomCheat = true;
             else
-                g_cheats.data02 = false;
+                g_cheats.m_zoomCheat = false;
             break;
         case 9:
             if (state == 2) {
-                g_cheats.data03 = true;
-                g_cheats.data04 = 0.0f;
+                g_cheats.m_slowmoOnJump = true;
+                g_cheats.m_slowmo = 0.0f;
             } else {
-                g_cheats.data03 = false;
-                g_cheats.data04 = 0.0f;
+                g_cheats.m_slowmoOnJump = false;
+                g_cheats.m_slowmo = 0.0f;
             }
             break;
         case 3:
             if (state == 2)
-                g_cheats.data08 = true;
+                g_cheats.m_bulletShield = true;
             else
-                g_cheats.data08 = false;
+                g_cheats.m_bulletShield = false;
             break;
         case 8:
             if (state == 2)
-                g_cheats.data09 = true;
+                g_cheats.m_randomStaticMeshes = true;
             else
-                g_cheats.data09 = false;
+                g_cheats.m_randomStaticMeshes = false;
             break;
         case 7:
             if (state == 2)
-                g_cheats.data0a = true;
+                g_cheats.m_keepGrenadeSpeed = true;
             else
-                g_cheats.data0a = false;
+                g_cheats.m_keepGrenadeSpeed = false;
             break;
         case 1:
             if (state == 2)
-                g_cheats.data0b = true;
+                g_cheats.m_noMuzzleFlash = true;
             else
-                g_cheats.data0b = false;
+                g_cheats.m_noMuzzleFlash = false;
             break;
         case 2:
             if (state == 2)
-                g_cheats.data0c = true;
+                g_cheats.m_bigDamage = true;
             else
-                g_cheats.data0c = false;
+                g_cheats.m_bigDamage = false;
             break;
         case 6:
             if (state == 2)
-                g_cheats.data0d = true;
+                g_cheats.m_headShotsOnly = true;
             else
-                g_cheats.data0d = false;
+                g_cheats.m_headShotsOnly = false;
             break;
         case 4:
             if (state == 2)
-                g_cheats.data0e = true;
+                g_cheats.m_oneHitKills = true;
             else
-                g_cheats.data0e = false;
+                g_cheats.m_oneHitKills = false;
             break;
         case 5:
             if (state == 2)
-                g_cheats.data0f = true;
+                g_cheats.m_invisibleSoldiers = true;
             else
-                g_cheats.data0f = false;
+                g_cheats.m_invisibleSoldiers = false;
             break;
         }
     }

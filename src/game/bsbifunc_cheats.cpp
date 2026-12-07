@@ -23,11 +23,7 @@ struct AIDoodadView;
 #include "game/ISceneNode.h"
 
 
-
-struct CheatsView {
-    bool invincible;
-    unsigned char unknown01[19];
-};
+#include "game/Cheats.h"
 
 #include "game/CPlayerWeaponObject.h"
 
@@ -38,7 +34,6 @@ struct CheatsView {
 #include "game/CScene.h"
 
 
-extern CheatsView g_cheats;
 extern CScene g_scene;
 
 #include "game/BIFFile.h"
@@ -78,7 +73,7 @@ void BIFunc_PlayerEjectShell(int** stack, void* object) {
 
 void BIFunc_IsPlayerInvincible(int** stack, void*) {
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
-    **stack = g_cheats.invincible;
+    **stack = g_cheats.m_invincible;
 }
 
 void BIFunc_PlayerSuperAimMode(int** stack, void*) {

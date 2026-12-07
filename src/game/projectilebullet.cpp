@@ -438,14 +438,8 @@ public:
 
 extern CShellMenu g_Shell;
 
-/* inferred: the cheat flags */
-struct CheatsView {
-    unsigned char unknown00[11];
-    bool flag0b;
-    unsigned char unknown0c[8];
-};
+#include "game/Cheats.h"
 
-extern CheatsView g_cheats;
 extern bool g_bInMultiplayerMode;
 // The file's globals in the original's section order.
 float MP_PROJBULLET_DRAW_DELAY = 1.0f;
@@ -489,9 +483,6 @@ struct TracerData {
     CVector3 unknown30;
     float width;
 };
-
-
-
 
 
 class CProjectileBulletRenderBin : public CRenderBin {
@@ -703,7 +694,7 @@ void CProjectileBullet::Init(EProjectileBulletTypes type, ProjectileBulletProper
     CCollision collision;
     if (volume->TestCollision(m_fiberB, collision, false) != 1)
         g_scene.ExcludeCollision(*this, *body, -1);
-    if (g_cheats.flag0b) {
+    if (g_cheats.m_noMuzzleFlash) {
         float factor;
         if (g_Shell.Get_currentMission() == 6 && g_Shell.Get_currentStage() == 1 && !g_bInMultiplayerMode)
             factor = 0.85f;
@@ -821,7 +812,7 @@ EClsnId CProjectileBullet::GetCollisionId() const {
 }
 
 void CProjectileBullet::Draw(CDrawContext& context) {
-    if (g_cheats.flag0b)
+    if (g_cheats.m_noMuzzleFlash)
         return;
     if (g_bInMultiplayerMode && m_owner && m_owner->AsPlayerObject() &&
         context.GetViewport() != m_owner->AsPlayerObject()->GetViewport() &&

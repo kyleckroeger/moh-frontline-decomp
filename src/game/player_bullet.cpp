@@ -38,14 +38,8 @@ extern bool g_bInMultiplayerMode;
    factor would be folded away) */
 inline float ScaleDamage(float damage, float scale) { return scale * damage; }
 
-struct CheatsView {
-    bool m_noDamage;
-    unsigned char unknown01[13];
-    bool m_bigDamage;
-    unsigned char unknown0f[1];
-};
+#include "game/Cheats.h"
 
-extern CheatsView g_cheats;
 
 enum EShotLocations {};
 
@@ -134,8 +128,6 @@ struct SClsnContact {
 #include "game/CCollision.h"
 
 
-
-
 void CPlayerObject::HandleBulletCollision(CBullet* bullet, const CCollision& collision) {
     if (m_dead)
         return;
@@ -175,9 +167,9 @@ void CPlayerObject::HandleBulletCollision(CBullet* bullet, const CCollision& col
             m_ui.AddHitDirection(3);
             event->m_direction = 1;
         }
-        if (g_cheats.m_noDamage)
+        if (g_cheats.m_invincible)
             event->m_damage = 0;
-        else if (g_cheats.m_bigDamage)
+        else if (g_cheats.m_oneHitKills)
             event->m_damage = 1000;
         if (g_bInMultiplayerMode) {
             CPlayerObject* shooter = firer->AsPlayerObject();

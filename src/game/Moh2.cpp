@@ -423,12 +423,7 @@ struct ConfigView {
     int value0c;
     unsigned char unknown10[4];
 };
-struct CheatsView {
-    CheatsView() { flag00 = 0; flag01 = 0; flag02 = 0; flag03 = 0; slowmo = 0.0f; flag08 = 0; flag09 = 0; flag0a = 0; flag0b = 0; flag0d = 0; flag0e = 0; flag0c = 0; flag0f = 0; flag10 = 0; }
-    unsigned char flag00, flag01, flag02, flag03;
-    float slowmo;
-    unsigned char flag08, flag09, flag0a, flag0b, flag0c, flag0d, flag0e, flag0f, flag10;
-};
+#include "game/Cheats.h"
 
 struct KEYMAP {
     unsigned char unknown000[260];
@@ -628,7 +623,7 @@ Pause g_Pause;
 CShellMenu g_Shell;
 CFadeIn g_FadeIn;
 ConfigView g_config;
-CheatsView g_cheats;
+Cheats g_cheats;
 CScreenFieldMode g_screen((EScreenWidth)640, (EFrameFormat)2, (EDepthFormat)0);
 
 unsigned int g_uiGameState;
@@ -649,7 +644,7 @@ static float g_frameDel = 1.0f;
 
 inline float GetFrameDelta() {
     float delta = g_frameDel;
-    if (g_cheats.slowmo > 0.0f)
+    if (g_cheats.m_slowmo > 0.0f)
         delta *= 0.1f;
     return delta;
 }
@@ -854,7 +849,7 @@ static float g_MPShowScoreTimer = 360.0f;
 
 static void GameLoop() {
     float delta = g_frameDel;
-    if (g_cheats.slowmo > 0.0f)
+    if (g_cheats.m_slowmo > 0.0f)
         delta *= 0.1f;
     g_frameNum++;
     g_prevMainTime = g_mainTime;
@@ -877,7 +872,7 @@ static void GameLoop() {
         CMotionBlur::SetAmount(0.0f);
     } else {
         CMotionBlur::SetAmount(g_DefaultMotionBlur);
-        if (g_cheats.slowmo > 0.0f)
+        if (g_cheats.m_slowmo > 0.0f)
             CMotionBlur::SetAmount(g_SlowMOHMotionBlur);
     }
     int vsyncs = g_screen.GetVSyncs();

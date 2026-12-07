@@ -51,12 +51,8 @@ struct ConfigView {
 
 extern ConfigView g_config;
 
-struct CheatsView {
-    unsigned char unknown00[15];
-    bool m_flag15;
-};
+#include "game/Cheats.h"
 
-extern CheatsView g_cheats;
 
 /* RemoveWeapons' body (inlined here) */
 inline void CSoldierObject::RemoveWeapons() {
@@ -123,7 +119,7 @@ void CSoldierObject::Draw(CDrawContext& context) {
         SetAlphaOverride(m_head, value);
         m_shadow.m_alpha = alpha;
     }
-    if (g_cheats.m_flag15) {
+    if (g_cheats.m_invisibleSoldiers) {
         SetAlphaOverride(m_skinned, 0);
         SetAlphaOverride(m_head, 0);
     }
