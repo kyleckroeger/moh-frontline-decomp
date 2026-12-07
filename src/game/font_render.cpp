@@ -20,8 +20,6 @@
 #include <cstring>  // memcpy: on the GameCube the 2001 SDK's types.h includes string.h
 #endif
 
-
-
 template <class T> T MathFunClamp(T, T, T);
 
 /* Inferred: a render tag: the next tag and the packet data. */
@@ -61,7 +59,6 @@ struct CColor {
 /* Inferred: the packet's write cursor at +8 and its templated append. */
 #include "game/CDmaPacket.h"
 
-
 #include "game/FontFile.h"
 
 /* Inferred: a text run's render record: the character count, position,
@@ -79,7 +76,6 @@ class CRenderList;
 /* Inferred: the texture's packed size at +60 (as in sprite_draw.cpp). */
 #include "game/CTexture.h"
 
-
 /* Inferred: a character of a text run as written into the packet. */
 struct SFontChar {
     unsigned char m_width;
@@ -93,23 +89,7 @@ struct SFontChar {
 
 #include "game/CRenderBin.h"
 
-
-class CFont : public CRenderBin {
-public:
-    virtual ~CFont();
-    virtual int Render(CDmaPacket&, void*);
-    virtual void Link(CDmaTag*, CDmaPacket&);
-    float GetHeight();
-    void SetHeight(float);
-    void SetScale(float, float);
-    void GetScale(float&, float&);
-    void SetDepth(unsigned long);
-    CColor GetColor();
-    void SetColor(CColor);
-
-    FONT* m_font;
-    CTexture* m_texture;
-};
+#include "game/CFont.h"
 
 void CFont::Link(CDmaTag* tag, CDmaPacket& packet) {
     unsigned char r;

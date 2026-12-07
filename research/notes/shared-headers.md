@@ -3663,3 +3663,10 @@ the header's inline destructor, CCPTMatBin's constructor's exception record make
 weak destructor (its original copy is compartment_renderbin_dtor's, 0x80074290): a weak duplicate (ab), which needs
 strip_unused on (its extab/extabindex records stripped; __dl__FPv external for the stripped copy). The file's .bss
 block keeps its constructor-less views ((bg): the compartment.cpp merge).
+
+### CFont.h, CScreen.h users (hB13, 2026-12-07)
+try_header kept: font, font_driver, font_render (off their CFont views), TibText and sound (off their CScreen views;
+TibText's g_screen is the header's CScreenFieldMode, its m_scaleX/m_scaleY the header's m_widthScale/m_heightScale).
+Left: CFont's TibText, UserInterface_bulletstats/_score/_weaponname (no_compile: their FONT view's m_font/FONT_getrecta
+spelling), font_centeredf (dependencies); CScreen's Moh2 (Q17), UserInterface_init, rcmp_main, scene_draw, viewport
+(no_compile: view-only members) and sprite (labels).

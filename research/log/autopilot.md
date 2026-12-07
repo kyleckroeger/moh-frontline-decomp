@@ -3223,3 +3223,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hB13] CRenderBin IsUsed declared only (bm); 8 units onto CRenderBin.h
 2026-12-07 [port hB13] fast_vec begin()/end() non-const (bn); 190 includers exact
 2026-12-07 [port hB13] compartment_init onto CRenderBin.h
+2026-12-07 [port hB13] font, font_driver, font_render onto CFont.h; TibText, sound onto CScreen.h

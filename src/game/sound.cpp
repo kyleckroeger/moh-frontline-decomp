@@ -129,18 +129,14 @@ template <class T> inline void ChangeEndian(T& value) {
 
 #include "game/CColor.h"
 
-
 #include "game/CVector3.h"
 
-
 #include "game/CMatrix.h"
-
 
 struct BSObject;
 class CSoldierObject;
 
 #include "game/ISceneNode.h"
-
 
 #include "game/CPlayerObject.h"
 
@@ -150,24 +146,19 @@ extern CScene g_scene;
 
 #include "game/CSoldierObject.h"
 
-
 class CProjectileBullet;
 
 /* Inferred view: the thrown bullet's type (+164) and impact count (+508). */
 #include "game/CThrownBullet.h"
 
-
 #include "game/CBullet.h"
 
 #include "game/CSoundTable.h"
 
-
 extern unsigned long g_pGenericSoundMemory[20];
 long long MathFunRandomI64(long long, long long);
 
-
 #include "game/SoundSchedule.h"
-
 
 extern SoundSchedule g_SoundSchedule;
 
@@ -176,14 +167,9 @@ extern SoundSchedule g_SoundSchedule;
 
 extern bool g_bInMultiplayerMode;
 
-class CScreen {
-public:
-    unsigned long GetVSyncs();
+#include "game/CScreen.h"
 
-    unsigned char unknown000[0x110];
-};
-
-extern CScreen g_screen;
+extern CScreenFieldMode g_screen;
 
 /* inferred: the 'SMUL' chunk header (40 bytes) followed by its strings */
 struct SOUND_MULTISUBTITLEDATA {
@@ -204,7 +190,6 @@ struct SNDUSERDATACBINFO {
 
 /* inferred: the level resource's sound record (system, banks, music names) */
 #include "game/CSoundSysLock.h"
-
 
 void EndianSwap(SOUND_MULTISUBTITLEDATA&);
 void DisplaySubtitle(const char*, float, CColor);

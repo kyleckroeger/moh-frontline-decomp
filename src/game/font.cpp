@@ -27,7 +27,7 @@ class CDmaPacket;
 extern "C" void FONT_destroy(void*);
 struct FONT;
 extern "C" FONT* FONT_create(const char*);
-enum ERenderPriority {};
+#include "game/CFont.h"
 
 #include "game/CRenderBin.h"
 
@@ -54,18 +54,6 @@ extern float g_ScreenYOffset;
 extern bool g_bReady;
 class CFontDriver;
 extern CFontDriver g_FontDriver;
-
-class CFont : public CRenderBin {
-public:
-    virtual ~CFont();
-    virtual int Render(CDmaPacket&, void*); /* overrides CRenderBin::Render (the table's slot) */
-    virtual void Link(CDmaTag*, CDmaPacket&);
-    CFont(const char*, ERenderPriority);
-    void DrawText(float, float, const char*);
-    static void InitClass(CRenderList*, CScreen*);
-
-    FONT* m_font;
-};
 
 void CFont::DrawText(float x, float y, const char* text) {
     float scaleX = m_font->m_scaleX;

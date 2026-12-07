@@ -14,7 +14,6 @@ extern "C" void* memset(void*, int, unsigned long);
 struct Shape;
 #include "game/CColor.h"
 
-
 class CTexture {
 public:
     CTexture() { memset(this, 0, sizeof(CTexture)); }
@@ -29,19 +28,12 @@ class CRenderBin;
 
 #include "game/CRenderList.h"
 
-
 #include "game/FontFile.h"
 
 /* inferred: copies the font's colour as one word through a local (the original's stack word) */
 static inline CColor GetColor(const FONT* font) { unsigned int w = *(unsigned int*)&font->m_color; return *(CColor*)&w; }
 
-class CFont {
-public:
-    unsigned char unknown00[32];
-    FONT* m_font;
-    CTexture* m_texture;
-};
-
+#include "game/CFont.h"
 
 struct FontPacketCharView {
     unsigned char width;
@@ -67,7 +59,6 @@ extern CRenderList* g_pRenderList;
 extern CFont* g_pCurrentFont;
 
 #include "game/CFontDriver.h"
-
 
 void CFontDriver::DestroyFont(FONT*) {
 }
