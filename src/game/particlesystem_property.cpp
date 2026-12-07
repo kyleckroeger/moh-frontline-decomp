@@ -16,20 +16,7 @@
 #include "game/CMatrix.h"
 
 
-struct ParticlePropertiesView {
-    unsigned char unknown00[121];
-    unsigned char renderType;
-    unsigned char unknown7a[8];
-    short emissionRate;
-    short emissionDelay;
-    unsigned char unknown86[2];
-    float systemLifetime;
-    int seed;
-    unsigned char unknown90[80];
-    float particleLifetime;
-    float rotation;
-    float rotationRate;
-};
+#include "game/BPDFile.h"  // MOH_particle_Struct
 
 class CPropertyParticleSystem {
 public:
@@ -48,12 +35,12 @@ public:
     CMatrix m_localToWorld;
     CVector3 m_initialVelocity;
     CVector3 m_acceleration;
-    ParticlePropertiesView* m_properties;
+    MOH_particle_Struct* m_properties;
 };
 
 void CPropertyParticleSystem::GetParticleRotation(float& rotation, float& rate) const {
-    rotation = m_properties->rotation;
-    rate = m_properties->rotationRate;
+    rotation = m_properties->params.system.rotation;
+    rate = m_properties->params.system.rotationRate;
 }
 
 void CPropertyParticleSystem::GetSystemAcceleration(CVector3& v) const {
@@ -69,11 +56,11 @@ void CPropertyParticleSystem::GetLocalToWorld(CMatrix& m) const {
 }
 
 float CPropertyParticleSystem::GetParticleLifetime() const {
-    return m_properties->particleLifetime;
+    return m_properties->params.system.particleLifetime;
 }
 
 float CPropertyParticleSystem::GetSystemLifetime() const {
-    return m_properties->systemLifetime;
+    return m_properties->params.system.systemLifetime;
 }
 
 short CPropertyParticleSystem::GetEmmisionDelay() const {
@@ -89,5 +76,5 @@ unsigned char CPropertyParticleSystem::GetRenderType() const {
 }
 
 int CPropertyParticleSystem::GetSeed() const {
-    return m_properties->seed;
+    return m_properties->params.system.seed;
 }

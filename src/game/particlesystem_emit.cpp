@@ -33,32 +33,7 @@
 #include "game/CColor.h"
 
 
-struct ParticleVectorView {
-    float x;
-    float y;
-    float z;
-};
-
-struct ParticlePropertiesView {
-    unsigned char unknown00[112];
-    unsigned char fogFlags;
-    CColor color71;
-    CColor color75;
-    unsigned char unknown79;
-    CColor color7a;
-    unsigned char unknown7e[14];
-    int seed;
-    ParticleVectorView position;
-    ParticleVectorView positionRange;
-    ParticleVectorView velocity;
-    ParticleVectorView velocityRange;
-    ParticleVectorView acceleration;
-    float size0cc;
-    float size0d0;
-    float size0d4;
-    float size0d8;
-    float size0dc;
-};
+#include "game/BPDFile.h"  // MOH_particle_Struct
 
 // Inferred: two doubles, CVector3's copies move it as a doubleword pair.
 
@@ -143,7 +118,7 @@ public:
     unsigned char data08c[68];
     CVector3 m_velocity;
     CVector3 m_acceleration;
-    ParticlePropertiesView* m_properties;
+    MOH_particle_Struct* m_properties;
 };
 
 class CInstancedParticleSystem : public CParticleSystem {
@@ -210,25 +185,25 @@ void CPropertyParticleSystem::SetLocalToWorld(const CMatrix&) {
 }
 
 void CPropertyParticleSystem::SetSeed(int seed) {
-    m_properties->seed = seed;
+    m_properties->params.system.seed = seed;
 }
 
 void CPropertyParticleSystem::GetParticleAcceleration(CVector3& acceleration) const {
-    acceleration.Set(m_properties->acceleration.x, m_properties->acceleration.y, m_properties->acceleration.z);
+    acceleration.Set(m_properties->params.system.acceleration.x, m_properties->params.system.acceleration.y, m_properties->params.system.acceleration.z);
 }
 
 void CPropertyParticleSystem::GetParticleVelocity(CVector3& velocity, CVector3& range) const {
-    velocity.Set(m_properties->velocity.x, m_properties->velocity.y, m_properties->velocity.z);
-    range.Set(m_properties->velocityRange.x, m_properties->velocityRange.y, m_properties->velocityRange.z);
+    velocity.Set(m_properties->params.system.velocity.x, m_properties->params.system.velocity.y, m_properties->params.system.velocity.z);
+    range.Set(m_properties->params.system.velocityRange.x, m_properties->params.system.velocityRange.y, m_properties->params.system.velocityRange.z);
 }
 
 void CPropertyParticleSystem::GetParticlePosition(CVector3& position, CVector3& range) const {
-    position.Set(m_properties->position.x, m_properties->position.y, m_properties->position.z);
-    range.Set(m_properties->positionRange.x, m_properties->positionRange.y, m_properties->positionRange.z);
+    position.Set(m_properties->params.system.position.x, m_properties->params.system.position.y, m_properties->params.system.position.z);
+    range.Set(m_properties->params.system.positionRange.x, m_properties->params.system.positionRange.y, m_properties->params.system.positionRange.z);
 }
 
 void CPropertyParticleSystem::GetParticleSize(CVector3& size, CVector3& range, float& value) const {
-    size.Set(m_properties->size0cc, m_properties->size0d4, 0.0f);
-    range.Set(m_properties->size0d0, m_properties->size0d8, 0.0f);
-    value = m_properties->size0dc;
+    size.Set(m_properties->params.system.size0cc, m_properties->params.system.size0d4, 0.0f);
+    range.Set(m_properties->params.system.size0d0, m_properties->params.system.size0d8, 0.0f);
+    value = m_properties->params.system.size0dc;
 }

@@ -142,14 +142,10 @@ class CSoldierObject;
 #include "game/CAISoldierDoodad.h"
 
 
-/* inferred: a skeleton node (24 bytes), its name first */
-struct SkeletonNodeView {
-    char m_name[16];
-    int m_bone;
-    unsigned char unknown14[4];
-};
+#include "game/CharSkel.h"
 
-/* inferred: a bone's data; its parent's index at +2 of the info */
+/* inferred: a joint's target (the address a skeleton joint holds); its parent's index at +2 of
+   the info */
 struct BoneInfoView {
     unsigned char unknown0[2];
     unsigned char m_parent;
@@ -160,26 +156,14 @@ struct BoneDataView {
     BoneInfoView* m_info;
 };
 
-struct BoneView {
-    BoneDataView* m_data;
-    unsigned char unknown04[16];
-};
-
-struct SkeletonView {
-    unsigned char unknown00[12];
-    BoneView* m_bones;
-    unsigned int m_count;
-    SkeletonNodeView* m_nodes;
-
-    /* inferred: the index of the node with the given name, or -1 */
-    unsigned int Find(const char* name) const {
-        for (unsigned int i = 0; i < m_count; i++) {
-            if (stricmp(m_nodes[i].m_name, name) == 0)
-                return i;
-        }
-        return (unsigned int)-1;
+/* inferred: the index of the named bone node, or -1 */
+static inline unsigned int FindBone(const CharSkel_t* skeleton, const char* name) {
+    for (unsigned int i = 0; i < skeleton->bonecount; i++) {
+        if (stricmp(skeleton->bones[i].name, name) == 0)
+            return i;
     }
-};
+    return (unsigned int)-1;
+}
 
 class CAnimObject;
 
@@ -293,7 +277,7 @@ public:
     unsigned char unknown0004[44];
     CAnimated m_model;
     unsigned char unknown0034[3252 - sizeof(CAnimated)];
-    SkeletonView* m_skeleton;
+    CharSkel_t* m_skeleton;
     unsigned char unknown0ce8[24];
     unsigned char m_frame[56];
     short (*m_boneAngles)[3];
@@ -432,8 +416,8 @@ void CSoldierObject::UpdateAnimation(float dt) {
     CMatrix boneWorld;
     BaseUpdateAnimation(dt);
     if (m_value43c1 || m_value43c4 > m_value43c8 || m_flag4498) {
-        SkeletonView* skeleton = m_skeleton;
-        unsigned int node = skeleton->Find("VisionCone");
+        CharSkel_t* skeleton = m_skeleton;
+        unsigned int node = FindBone(skeleton, "VisionCone");
         if (node != (unsigned int)-1) {
             if (m_flag4498) {
                 CVector3 offset;
@@ -441,7 +425,7 @@ void CSoldierObject::UpdateAnimation(float dt) {
                 CVector3 velocity;
                 CVector3 previous;
                 previous = m_rootMotion;
-                offset = m_bones[skeleton->m_nodes[node].m_bone].GetPos();
+                offset = m_bones[skeleton->bones[node].boneIndex].GetPos();
                 offset -= m_bones[0].GetPos();
                 offset.z = 0.0f;
                 m_matrix.TransformVector(velocity, offset);
@@ -475,8 +459,8 @@ void CSoldierObject::UpdateAnimation(float dt) {
                 float t = (float)m_value43c8 / (float)m_value43c4;
                 if (!m_value43c1)
                     t = 1.0f - t;
-                int bone = skeleton->m_nodes[node].m_bone;
-                int parentBone = skeleton->m_bones[bone].m_data->m_info->m_parent;
+                int bone = skeleton->bones[node].boneIndex;
+                int parentBone = GAME_FROM_ADDR32(BoneDataView, skeleton->joints[bone].offset)->m_info->m_parent;
                 boneWorld.Multiply(m_bones[bone], m_matrix);
                 CVector3 dir;
                 CVector3 right;
@@ -649,7 +633,7 @@ void CSoldierObject::CleanUp() {
     if (m_worldBox)
         FreeBoxVolume(m_worldBox);
     RemoveWeapons();
-    unsigned int head = m_skeleton->Find("head");
+    unsigned int head = FindBone(m_skeleton, "head");
     if (head != (unsigned int)-1 && m_attachTypes[head]) {
         switch (m_attachTypes[head]) {
         case 2:

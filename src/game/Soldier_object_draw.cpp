@@ -119,18 +119,7 @@ extern CheatsView g_cheats;
 
 extern "C" int stricmp(const char*, const char*);
 
-/* inferred: a skeleton node (24 bytes): name, bone, own matrix */
-struct SkeletonNodeView {
-    char m_name[16];
-    int m_bone;
-    CMatrix* m_matrix;
-};
-
-struct SkeletonView {
-    unsigned char unknown00[16];
-    unsigned int m_count;
-    SkeletonNodeView* m_nodes;
-};
+#include "game/CharSkel.h"
 
 class CAnimObject {
 public:
@@ -226,7 +215,7 @@ public:
     void Draw(CDrawContext&);
     void DrawMuzzleFlash(CDrawContext&, CWeapon*, bool);
     /* RemoveWeapons' body (inlined here) */
-    void DrawAttached(CDrawContext& local, CMatrix& matrix, SkeletonView* skeleton, unsigned int i);
+    void DrawAttached(CDrawContext& local, CMatrix& matrix, CharSkel_t* skeleton, unsigned int i);
     void RemoveWeapons() {
         DetachObject("lt_hand");
         DetachObject("rt_hand");
@@ -244,14 +233,14 @@ public:
             m_mmgWeapon = 0;
         }
     }
-    SkeletonView* GetSkeleton() const { return m_skeleton; }
+    CharSkel_t* GetSkeleton() const { return m_skeleton; }
 
     unsigned char unknown0004[44];
     CAnimated m_model;
     unsigned char unknown0034[2612];
     MaterialView m_modelMaterial;
     unsigned char unknown0a70[628];
-    SkeletonView* m_skeleton;
+    CharSkel_t* m_skeleton;
     unsigned char unknown0ce8[48];
     CVector3 m_headOffset;
     unsigned char unknown0d28[4];
@@ -302,8 +291,8 @@ public:
 inline void SetMeshLight(BPDLightVolume* v) { CStaticMesh::SetLightVolume(v); }
 inline void DrawAnimObject(CSoldierObject* o, CDrawContext& c) { o->CAnimObject::Draw(c); }
 
-inline void CSoldierObject::DrawAttached(CDrawContext& local, CMatrix& matrix, SkeletonView* skeleton, unsigned int i) {
-    matrix.Multiply(m_bones[skeleton->m_nodes[i].m_bone], m_matrix);
+inline void CSoldierObject::DrawAttached(CDrawContext& local, CMatrix& matrix, CharSkel_t* skeleton, unsigned int i) {
+    matrix.Multiply(m_bones[skeleton->bones[i].boneIndex], m_matrix);
     matrix.Multiply(m_handMatrices[i], matrix);
     CStaticObject* object = (CStaticObject*)m_attachments[i];
     object->SetTMLocalToWorld(matrix);
@@ -348,16 +337,16 @@ void CSoldierObject::Draw(CDrawContext& context) {
     }
     DrawAnimObject(this, local);
     m_head.Draw(local);
-    SkeletonView* skeleton = GetSkeleton();
+    CharSkel_t* skeleton = GetSkeleton();
     CMatrix matrix;
-    for (unsigned int i = 0; i < skeleton->m_count; i++) {
+    for (unsigned int i = 0; i < skeleton->bonecount; i++) {
         if (m_attachTypes[i])
         switch (m_attachTypes[i]) {
         case 1:
             DrawAttached(local, matrix, skeleton, i);
             break;
         case 2:
-            matrix.Multiply(m_bones[skeleton->m_nodes[i].m_bone], m_matrix);
+            matrix.Multiply(m_bones[skeleton->bones[i].boneIndex], m_matrix);
             matrix.Multiply(m_handMatrices[i], matrix);
             local.m_object = &matrix;
             if (((CStaticMesh*)m_attachments[i])->IsLightingEnabled())

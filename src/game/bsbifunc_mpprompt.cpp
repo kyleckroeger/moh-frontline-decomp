@@ -140,21 +140,20 @@ extern int g_iCurrentBIFIndex;
 #include "game/CMatrix.h"
 
 
-struct BoneView {
-    CMatrix matrix;
-    int id;
+#include "game/StaticMeshFile.h"
+
+/* inferred: a mesh attachment point (80 bytes: matrix, name CRC); StaticMeshFile.h only declares
+   it (its other readers still have their own CMatrix views) */
+struct MSHAttachNode {
+    CMatrix m_matrix;
+    int m_crc;
     unsigned char unknown44[12];
 };
 
-struct SkeletonView {
-    unsigned char unknown00[40];
-    BoneView* bones;
-    int count;
-};
 
 struct MeshView {
     unsigned char unknown00[4];
-    SkeletonView* skeleton;
+    StaticMesh* data;
 };
 
 class CStaticObject {
@@ -257,16 +256,16 @@ void BIFunc_FireProjectileAtPath(int** stack, void* object) {
     CVector3 start;
     if (from && from->user && from->user->GetSceneNode()) {
         if (boneId) {
-            SkeletonView* skeleton = from->user->GetSceneNode()->AsStaticObject()->mesh->skeleton;
-            BoneView* bone = skeleton->bones;
-            for (int i = 0; i < skeleton->count; i++) {
-                if (bone->id == boneId)
+            StaticMesh* data = from->user->GetSceneNode()->AsStaticObject()->mesh->data;
+            MSHAttachNode* bone = data->attachNodes;
+            for (int i = 0; i < data->attachNodeCount; i++) {
+                if (bone->m_crc == boneId)
                     break;
                 bone++;
             }
             CMatrix matrix;
             from->user->GetSceneNode()->GetTMLocalToWorld(matrix);
-            matrix.Multiply(bone->matrix, matrix);
+            matrix.Multiply(bone->m_matrix, matrix);
             start = matrix.GetPos();
         } else {
             from->user->GetSceneNode()->GetPosition(start);

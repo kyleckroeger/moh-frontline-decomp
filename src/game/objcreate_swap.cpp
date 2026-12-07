@@ -220,22 +220,11 @@ public:
     unsigned char unknown04[76];
 };
 
-/* inferred: the box's axes (+16) and centre (+64) */
-struct BoxAxesView {
-    unsigned char unknown00[16];
-    CVector3 m_axes[3];
-    CVector3 m_center;
-};
-
-/* inferred: the mesh's data record and its box (+32) */
-struct MeshDataView {
-    unsigned char unknown00[32];
-    BoxAxesView* m_box;
-};
+#include "game/StaticMeshFile.h"  // the root node's box: axes (+0x10) and centre (+0x40)
 
 struct StaticMeshView {
     unsigned char unknown00[4];
-    MeshDataView* m_data;
+    StaticMesh* m_data;
 };
 
 #include "game/ISceneNode.h"
@@ -407,11 +396,11 @@ void CreateSubHierObject(CHierObject* parent, int sub, int index, DWI_ATTACHMENT
     CHierObject* object = CStaticObjectFactory::AllocateStaticObject(type, sub)->AsHierObject();
     CTankObject* tank = parent->AsHierTankObject();
     CVolBox* box = new (g_pVolumeAllocator.GetFreeElement(true)) CVolBox;
-    BoxAxesView* source = object->m_mesh->m_data->m_box;
-    CVector3 a(source->m_axes[0]);
-    CVector3 b(source->m_axes[1]);
-    CVector3 c(source->m_axes[2]);
-    CVector3 center(source->m_center);
+    MSHNode* source = object->m_mesh->m_data->nodes;
+    CVector3 a(source->axis0);
+    CVector3 b(source->axis1);
+    CVector3 c(source->axis2);
+    CVector3 center(source->center);
     if (tank) {
         if (g_Shell.Get_currentMission() == 4 && g_Shell.Get_currentStage() == 2 && !g_bInMultiplayerMode) {
             center.x += 0.0f * a.Length();
@@ -495,11 +484,11 @@ BSGO_Basic* CreateRootHierObject(TriggerObject_struct* trigger, int flag) {
     matrix.SetPos(position);
     object->SetTMLocalToWorld(matrix);
     box = new (g_pVolumeAllocator.GetFreeElement(true)) CVolBox;
-    BoxAxesView* source = object->m_mesh->m_data->m_box;
-    CVector3 a(source->m_axes[0]);
-    CVector3 b(source->m_axes[1]);
-    CVector3 c(source->m_axes[2]);
-    CVector3 center(source->m_center);
+    MSHNode* source = object->m_mesh->m_data->nodes;
+    CVector3 a(source->axis0);
+    CVector3 b(source->axis1);
+    CVector3 c(source->axis2);
+    CVector3 center(source->center);
     if (tank) {
         if (g_Shell.Get_currentMission() == 4 && g_Shell.Get_currentStage() == 2 && !g_bInMultiplayerMode) {
             center.x += 0.0f * a.Length();

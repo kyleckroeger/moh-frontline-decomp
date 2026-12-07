@@ -209,16 +209,7 @@ struct AttachedObjectView {
     CMatrix m_matrix;
 };
 
-struct SkeletonNodeView {
-    unsigned char unknown00[16];
-    int m_bone;
-    unsigned char unknown14[4];
-};
-
-struct SkeletonView {
-    unsigned char unknown00[20];
-    SkeletonNodeView* m_nodes;
-};
+#include "game/CharSkel.h"
 
 float MathFunRandomReal(float, float);
 
@@ -277,7 +268,7 @@ public:
     void DrawMuzzleFlash(CDrawContext&, CWeapon*, bool);
 
     unsigned char unknown0004[3296];
-    SkeletonView* m_skeleton;
+    CharSkel_t* m_skeleton;
     unsigned char unknown0ce8[600];
     CMatrix m_bones[80];
     CMatrix m_matrix;
@@ -424,7 +415,7 @@ void CSoldierObject::DrawMuzzleFlash(CDrawContext& context, CWeapon* weapon, boo
         return;
     CMatrix matrix;
     if (!force) {
-        CMatrix bone = m_bones[m_skeleton->m_nodes[m_handNode].m_bone];
+        CMatrix bone = m_bones[m_skeleton->bones[m_handNode].boneIndex];
         matrix.Multiply(bone, m_matrix);
         CMatrix hand = m_handMatrices[m_handNode];
         matrix.Multiply(hand, matrix);

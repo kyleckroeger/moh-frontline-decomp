@@ -112,28 +112,7 @@ public:
 
 CThrownObject* CreateSpecialThrownObject(TriggerObject_struct*, int, int);
 
-/* inferred: a skeleton node (24 bytes): name, bone, own matrix */
-struct SkeletonNodeView {
-    char m_name[16];
-    int m_bone;
-    CMatrix* m_matrix;
-};
-
-struct SkeletonView {
-    unsigned char unknown00[16];
-    unsigned int m_count;
-    SkeletonNodeView* m_nodes;
-
-    /* inferred: the index of the named node, or the count */
-    unsigned int Find(const char* name) const {
-        unsigned int i;
-        for (i = 0; i < m_count; i++) {
-            if (stricmp(m_nodes[i].m_name, name) == 0)
-                break;
-        }
-        return i;
-    }
-};
+#include "game/CharSkel.h"
 
 /* inferred: the weapon's owner, its velocity through slot +276 */
 class WeaponOwnerView {
@@ -291,8 +270,8 @@ public:
     void CreateEjectedShell(int);
 
     unsigned char unknown0000[3300];
-    SkeletonView* m_skeleton;
-    SkeletonView* GetSkeleton() const { return m_skeleton; }
+    CharSkel_t* m_skeleton;
+    CharSkel_t* GetSkeleton() const { return m_skeleton; }
     unsigned char unknown0ce8[600];
     CMatrix m_bones[80];
     CMatrix m_matrix;
@@ -357,28 +336,28 @@ void CPlayerWeaponObject::SetWeaponName(const char* name) {
 }
 
 void CPlayerWeaponObject::CreateEjectedShell(int type) {
-    SkeletonView* skeleton = GetSkeleton();
+    CharSkel_t* skeleton = GetSkeleton();
     CThrownObject* shell = CreateSpecialThrownObject(0, type, -1);
     if (!shell)
         return;
     unsigned int node;
-    for (node = 0; node < skeleton->m_count; node++) {
-        if (stricmp(skeleton->m_nodes[node].m_name, "Casing") == 0)
+    for (node = 0; node < skeleton->bonecount; node++) {
+        if (stricmp(skeleton->bones[node].name, "Casing") == 0)
             break;
     }
-    if (node == skeleton->m_count) {
-        for (node = 0; node < skeleton->m_count; node++) {
-            if (stricmp(skeleton->m_nodes[node].m_name, "Fire") == 0)
+    if (node == skeleton->bonecount) {
+        for (node = 0; node < skeleton->bonecount; node++) {
+            if (stricmp(skeleton->bones[node].name, "Fire") == 0)
                 break;
         }
-        if (node == skeleton->m_count)
+        if (node == skeleton->bonecount)
             return;
     }
-    CMatrix local(*skeleton->m_nodes[node].m_matrix);
+    CMatrix local(*skeleton->bones[node].matrix);
     CMatrix world;
     world.BuildScale(CVector3(m_scaleX, m_scaleY, m_scaleZ));
     world.Multiply(world, local);
-    world.Multiply(world, m_bones[skeleton->m_nodes[m_attachNode].m_bone]);
+    world.Multiply(world, m_bones[skeleton->bones[m_attachNode].boneIndex]);
     CVector3 position;
     CVector3 point;
     m_matrix.TransformPoint(point, world.pos);

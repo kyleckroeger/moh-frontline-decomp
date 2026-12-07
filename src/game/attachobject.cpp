@@ -36,22 +36,21 @@ struct BSObject {
 
 // The mesh's attach points, 80 bytes each (a matrix, then the id at +64), reached through
 // the object's mesh (+48) and its data (+4).
-struct AttachPointView {
-    CMatrix matrix;
-    int id;
+#include "game/StaticMeshFile.h"
+
+/* inferred: a mesh attachment point (80 bytes: matrix, name CRC); StaticMeshFile.h only declares
+   it (its other readers still have their own CMatrix views) */
+struct MSHAttachNode {
+    CMatrix m_matrix;
+    int m_crc;  // compared signed here (as Soldier_object_attach)
     unsigned char unknown44[12];
 };
 
-struct MeshDataView {
-    unsigned char unknown00[40];
-    AttachPointView* points;
-    int count;
-};
 
 class CStaticMesh {
 public:
     unsigned char unknown00[4];
-    MeshDataView* data;
+    StaticMesh* data;
 };
 
 void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
@@ -240,12 +239,12 @@ int CAttachableObject::AttachObject(CStaticObject* object, int id) {
     int index = 0;
     if (!object)
         return 0;
-    MeshDataView* data = m_mesh->data;
-    AttachPointView* point = data->points;
-    for (int i = 0; i < data->count; i++, point++) {
-        if (point->id == id) {
+    StaticMesh* data = m_mesh->data;
+    MSHAttachNode* point = data->attachNodes;
+    for (int i = 0; i < data->attachNodeCount; i++, point++) {
+        if (point->m_crc == id) {
             index = i;
-            m_attachMatrix[i] = point->matrix;
+            m_attachMatrix[i] = point->m_matrix;
             break;
         }
     }
@@ -260,12 +259,12 @@ int CAttachableObject::AttachObject(CPlayerObject* player, int id, bool hideWeap
     int index = 0;
     if (!player)
         return 0;
-    MeshDataView* data = m_mesh->data;
-    AttachPointView* point = data->points;
-    for (int i = 0; i < data->count; i++, point++) {
-        if (point->id == id) {
+    StaticMesh* data = m_mesh->data;
+    MSHAttachNode* point = data->attachNodes;
+    for (int i = 0; i < data->attachNodeCount; i++, point++) {
+        if (point->m_crc == id) {
             index = i;
-            m_attachMatrix[i] = point->matrix;
+            m_attachMatrix[i] = point->m_matrix;
             break;
         }
     }
@@ -284,12 +283,12 @@ int CAttachableObject::AttachObject(CAnimObject* object, int id) {
     int index = 0;
     if (!object)
         return 0;
-    MeshDataView* data = m_mesh->data;
-    AttachPointView* point = data->points;
-    for (int i = 0; i < data->count; i++, point++) {
-        if (point->id == id) {
+    StaticMesh* data = m_mesh->data;
+    MSHAttachNode* point = data->attachNodes;
+    for (int i = 0; i < data->attachNodeCount; i++, point++) {
+        if (point->m_crc == id) {
             index = i;
-            m_attachMatrix[i] = point->matrix;
+            m_attachMatrix[i] = point->m_matrix;
             break;
         }
     }

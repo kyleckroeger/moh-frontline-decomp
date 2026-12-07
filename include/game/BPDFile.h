@@ -8,6 +8,7 @@
 #define GAME_BPDFILE_H
 
 #include "game/BPDRecords.h"
+#include "game/CColor.h"
 
 // A particle record's +0x88..+0xeb: propdat swaps the words one by one, the particle
 // system reads them as floats.
@@ -53,33 +54,50 @@ struct BPDParticleValues {
     float rotationSpeed[2];            // +0xe4
 };
 
+// The same words as the particle system reads them (particlesystem_property, _emit).
+struct BPDParticleVector {
+    float x;
+    float y;
+    float z;
+};
+
+struct BPDParticleSystemParams {
+    float systemLifetime;              // +0x88
+    int seed;
+    BPDParticleVector position;        // +0x90
+    BPDParticleVector positionRange;
+    BPDParticleVector velocity;
+    BPDParticleVector velocityRange;
+    BPDParticleVector acceleration;    // +0xc0
+    float size0cc;
+    float size0d0;
+    float size0d4;
+    float size0d8;
+    float size0dc;
+    float particleLifetime;            // +0xe0
+    float rotation;
+    float rotationRate;
+};
+
 union BPDParticleParams {
     BPDParticleWords words;
     BPDParticleValues values;
+    BPDParticleSystemParams system;
 };
 
 struct MOH_particle_Struct {
     MOH_core_Struct core;
-    unsigned char field70;
-    unsigned char field71;
-    unsigned char field72;
-    unsigned char field73;
-    unsigned char field74;
-    unsigned char field75;
-    unsigned char field76;
-    unsigned char field77;
-    unsigned char field78;
-    unsigned char field79;
-    unsigned char field7a;
-    unsigned char field7b;
-    unsigned char field7c;
-    unsigned char field7d;
+    unsigned char fogFlags;            // +0x70 (particlesystem_color)
+    CColor color71;                    // +0x71 the particle colours (GetParticleColor)
+    CColor color75;
+    unsigned char renderType;          // +0x79
+    CColor color7a;
     unsigned char field7e;
     unsigned char field7f;
     unsigned char field80;
     unsigned char unknown81[1];
-    short field82;
-    short field84;
+    short emissionRate;                // +0x82
+    short emissionDelay;
     unsigned char unknown86[2];
     BPDParticleParams params;          // +0x88
     GAME_PTR32(void) shape;            // +0xec, relocated by propdat

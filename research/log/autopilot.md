@@ -3067,3 +3067,4 @@ Caveats told to the user: 100% may be unreachable (declined forms, unreproducibl
 - 2026-12-06 [port hB3] box_ivolume, particlesystem_visible, box_linedist onto CVolBox.h (Extent inlines); cdbobject_intersect, scene_fast, static_obj_commit, AITankDoodad onto their headers; image identical
 - 2026-12-06 [port hA6] shared headers: objcreate_dump, static_obj_anim, weapon, bsbifunc_asweapon, bsbifunc_hierfire onto CStaticObject.h (decision (n) for the last two). Image identical.
 - 2026-12-06 [port hA6] shared headers: 10 bsbifunc units onto CAIFilterObject.h, AIFilter_linechecks/AIObject_visionseek onto BSGO_Basic.h, static_obj_commit onto ISceneNode.h. Image identical.
+dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, StaticMeshFile.h, BPDFile.h

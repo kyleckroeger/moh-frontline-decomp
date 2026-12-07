@@ -12,7 +12,8 @@
 // address, GAME_FROM_ADDR32 to read it).
 //
 // Layout: CharSkel_t is 1792 bytes (0x20 header, 80 x 16-byte entries at 0x20, 80 x 6-byte
-// orientations at 0x520); a joint is 20 bytes (offset, then its 16-byte name); a bone 24 bytes;
+// orientations at 0x520); a joint is 20 bytes (offset, then its 16-byte name); a bone (a named
+// node: name, bone matrix index, own matrix; the Soldier_object and weapon readers) 24 bytes;
 // a hierarchy node 8 bytes plus 4 per child.
 //
 // Names from the symbols: CharSkel_t, CharJointHierarchy_t (CharTraverseSkeleton). The other
@@ -38,8 +39,8 @@ struct CharJointHierarchy_t {
 };
 
 struct CharBone_t {
-    unsigned char field00[16];
-    int field10;
+    char name[16];
+    int boneIndex;  // the object's bone matrix the node follows
     GAME_PTR32(CMatrix) matrix;
 };
 

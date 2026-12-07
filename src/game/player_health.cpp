@@ -77,15 +77,12 @@ struct ScriptDataView {
 #include "game/BSGO_Basic.h"
 
 
-/* inferred: the pickup's properties (maximum health at +112) */
-struct PickupPropertiesView {
-    unsigned char unknown00[112];
-    unsigned char m_maxHealth;
-};
+#include "game/BPDRecords.h"
 
+/* inferred: the script object's trigger (TriggerObject_struct): the player's trigger record */
 struct ScriptOwnerView {
     unsigned char unknown00[4];
-    PickupPropertiesView* m_properties;
+    MOH_core_Struct* core;
 };
 
 struct BSObject {
@@ -230,14 +227,14 @@ bool CPlayerObject::AddHealth(int crc, int amount, void* dump) {
     }
     BSObject* script = GetScriptObject();
     if (script) {
-        PickupPropertiesView* properties = script->m_owner->m_properties;
+        MOH_mechanic_Struct* properties = (MOH_mechanic_Struct*)script->m_owner->core;
         ScriptDataView* data = (ScriptDataView*)script->m_user->GetScriptData();
         if (properties && data) {
             int maximum;
             if (g_bInMultiplayerMode)
                 maximum = g_Shell.m_maxHealth[m_controller];
             else
-                maximum = properties->m_maxHealth;
+                maximum = properties->health;
             int health = data->m_health + amount;
             if (maximum != data->m_health) {
                 if (sound != -1) {

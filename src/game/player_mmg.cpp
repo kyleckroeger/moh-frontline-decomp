@@ -44,22 +44,20 @@ extern const float CONTACT_EPSILON;
 extern CVector3 g_CameraOffset;
 extern CVector3 CAMERA_STAND_OFFSET;
 
-/* inferred: a mesh node: its matrix and name CRC */
-struct MeshNodeView {
+#include "game/StaticMeshFile.h"
+
+/* inferred: a mesh attachment point (80 bytes: matrix, name CRC); StaticMeshFile.h only declares
+   it (its other readers still have their own CMatrix views) */
+struct MSHAttachNode {
     CMatrix m_matrix;
     unsigned int m_crc;
     unsigned char unknown44[12];
 };
 
-struct MeshDataView {
-    unsigned char unknown00[40];
-    MeshNodeView* m_nodes;
-    int m_count;
-};
 
 struct MeshView {
     unsigned char unknown00[4];
-    MeshDataView* m_data;
+    StaticMesh* m_data;
 };
 
 #include "game/BPDRecords.h"
@@ -329,9 +327,9 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject* mg) {
             for (int i = 0; i < 20 && !found; i++) {
                 sub = hier->GetSubObject(i);
                 if (sub) {
-                    MeshDataView* data = sub->m_mesh->m_data;
-                    MeshNodeView* node = data->m_nodes;
-                    int count = data->m_count;
+                    StaticMesh* data = sub->m_mesh->m_data;
+                    MSHAttachNode* node = data->attachNodes;
+                    int count = data->attachNodeCount;
                     for (int j = 0; j < count; j++, node++) {
                         if (node->m_crc == 0x48c00881) {
                             found = true;
@@ -373,9 +371,9 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject* mg) {
         if (clip > 1)
             m_weapon->m_properties->fireDelay = clip;
         m_mountingMG = 1;
-        MeshDataView* data = mesh->m_data;
-        int count = data->m_count;
-        MeshNodeView* node = data->m_nodes;
+        StaticMesh* data = mesh->m_data;
+        int count = data->attachNodeCount;
+        MSHAttachNode* node = data->attachNodes;
         m_hasMuzzle = false;
         for (int i = 0; i < count; i++, node++) {
             unsigned int crc = node->m_crc;

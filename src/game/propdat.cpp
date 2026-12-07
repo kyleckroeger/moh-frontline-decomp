@@ -435,8 +435,8 @@ void EndianSwap(MOH_projectileGenerator_Struct& value) {
 
 void EndianSwap(MOH_particle_Struct& value) {
     EndianSwap(value.core);
-    ChangeEndian(value.field82);
-    ChangeEndian(value.field84);
+    ChangeEndian(value.emissionRate);
+    ChangeEndian(value.emissionDelay);
     ChangeEndian(value.params.words.field88);
     ChangeEndian(value.params.words.field8c);
     ChangeEndian(value.params.words.field90);

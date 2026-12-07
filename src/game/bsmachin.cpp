@@ -1232,9 +1232,9 @@ int _LoadPropertyData(MOH_particle_Struct* object, int field) {
     case 21:
         return object->core.field3c;
     case 23:
-        return object->field82;
+        return object->emissionRate;
     case 24:
-        return object->field84;
+        return object->emissionDelay;
     case 25:
         return object->params.words.field88;
     case 26:
@@ -1270,23 +1270,23 @@ int _LoadPropertyData(MOH_particle_Struct* object, int field) {
     case 41:
         return object->params.words.fieldc8;
     case 42:
-        return object->field71;
+        return object->color71.r;
     case 43:
-        return object->field72;
+        return object->color71.g;
     case 44:
-        return object->field73;
+        return object->color71.b;
     case 45:
-        return object->field74;
+        return object->color71.a;
     case 46:
-        return object->field75;
+        return object->color75.r;
     case 47:
-        return object->field76;
+        return object->color75.g;
     case 48:
-        return object->field77;
+        return object->color75.b;
     case 49:
-        return object->field78;
+        return object->color75.a;
     case 50:
-        return object->field79;
+        return object->renderType;
     case 51:
         return object->params.words.fieldcc;
     case 52:
@@ -1304,13 +1304,13 @@ int _LoadPropertyData(MOH_particle_Struct* object, int field) {
     case 58:
         return object->params.words.fielde8;
     case 59:
-        return object->field7a;
+        return object->color7a.r;
     case 60:
-        return object->field7b;
+        return object->color7a.g;
     case 61:
-        return object->field7c;
+        return object->color7a.b;
     case 62:
-        return object->field7d;
+        return object->color7a.a;
     case 63:
         return object->field7e;
     case 64:
@@ -1318,7 +1318,7 @@ int _LoadPropertyData(MOH_particle_Struct* object, int field) {
     case 65:
         return object->field80;
     case 66:
-        return object->field70 & 1;
+        return object->fogFlags & 1;
     }
     return 0;
 }

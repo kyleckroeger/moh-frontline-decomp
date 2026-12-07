@@ -15,27 +15,7 @@ class CMatrix;
 #include "game/CColor.h"
 
 
-struct ParticleVectorView {
-    float x;
-    float y;
-    float z;
-};
-
-struct ParticlePropertiesView {
-    unsigned char unknown00[112];
-    unsigned char fogFlags;
-    CColor color71;
-    CColor color75;
-    unsigned char unknown79;
-    CColor color7a;
-    unsigned char unknown7e[14];
-    int seed;
-    ParticleVectorView position;
-    ParticleVectorView positionRange;
-    ParticleVectorView velocity;
-    ParticleVectorView velocityRange;
-    ParticleVectorView acceleration;
-};
+#include "game/BPDFile.h"  // MOH_particle_Struct
 
 class CPropertyParticleSystem {
 public:
@@ -49,7 +29,7 @@ public:
     void GetParticleAlpha(float&, float&, float&) const;
 
     unsigned char unknown000[240];
-    ParticlePropertiesView* m_properties;
+    MOH_particle_Struct* m_properties;
 };
 
 void CPropertyParticleSystem::GetParticleColor(CColor& color0, CColor& color1, CColor& color2, CColor& color3) const {

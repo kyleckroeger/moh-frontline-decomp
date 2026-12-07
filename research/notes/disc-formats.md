@@ -152,6 +152,15 @@ on the disc, swapped once by CharRelocateSkeleton, flag 0x8000).
   removed view had an anonymous struct, so its two stripped `@` labels in config/GMFE69/dmesh.json
   are renumbered (@291/@292 -> @290/@291). All five units VERIFIED.
 - The other units only name `CharSkel_t` (pointer parameters, forward declarations).
+- Bone readers, 2026-12-06 [port dB4]: Soldier_object_draw, _bounds, _cleanup and
+  player_weapon_object_head had a `SkeletonView`/`SkeletonNodeView` (count +0x10, 24-byte nodes
+  at +0x14: name, bone matrix index, matrix): CharSkel_t's bones. CharBone_t's fields are named
+  from them (`name`, `boneIndex`; `matrix` was already). Soldier_object_cleanup's +0xc list is
+  the joints: its parent lookup reads the joint's 32-bit address as
+  `GAME_FROM_ADDR32(BoneDataView, skeleton->joints[bone].offset)` (the dmesh form), and its
+  view's `Find` is a static inline `FindBone(const CharSkel_t*, const char*)` (-1 when absent;
+  player_weapon_object_head's `Find`, returning the count, was unused). 40 CharSkel.h users
+  VERIFIED; PC errors 0 -> 0.
 
 ### Static mesh (StaticMesh), 2026-12-05 [port dA]
 
@@ -174,7 +183,21 @@ view) stay in the units (questions 7, 8).
   errors unchanged except staticmesh_init (one `(int)m_mesh` error gone, the deliberate
   `Ptr32<void>` one added).
 - Left: staticmesh_mshnode_copy.cpp keeps its `MSHNode` (copy constructor, `CVector3` members; all
-  32-bit fields, so its layout is already right on the PC).
+  32-bit fields, so its layout is already right on the PC). (Gone since: hC merged that unit into
+  staticmesh.cpp, which uses the header's MSHNode.)
+- More readers, 2026-12-06 [port dB4]: views that never named StaticMesh. player_mmg
+  (`MeshDataView`), attachobject (`MeshDataView`), bsbifunc_mpprompt and bsbifunc_dump (their
+  "SkeletonView" was the mesh: attach nodes at +0x28, count +0x2c) read the attach nodes; now
+  `StaticMesh` (`attachNodes`, `attachNodeCount`; native pointers before, wrong on a 64-bit
+  host). Their node views are local `MSHAttachNode` definitions (matrix, CRC) like
+  Soldier_object_attach's: the header can't define it until every reader is on CMatrix.h (the
+  two Soldier_object units still have their own CMatrix). attachobject and the two bsbifunc
+  units compare the CRC signed (`int`; `unsigned` changes cmpw to cmplw), player_mmg and
+  Soldier_object_bounds unsigned. objcreate_swap's `MeshDataView`/`BoxAxesView` (+0x20, the
+  box's axes and centre) is the root `MSHNode` (`nodes`, axis0..2, center). static_obj_type's
+  two views were unused (removed). thrown_obj keeps its view (its root-node box is read as a
+  CVolBox, and the unit has its own CVector3, so MSHNode's CVector3 members are not visible).
+  7 units VERIFIED; PC errors 0 -> 0.
 
 ### Collision database (CDB), 2026-12-05 [port dA]
 
@@ -713,7 +736,7 @@ move, decision (f)). All includers VERIFIED.
   kind with a byte at +0x70 that reaches a destructable calls it health.
 All BPDRecords.h/BPDFile.h users VERIFIED; PC errors in both sources 0 -> 0.
 
-### Property data (BPD): the AI filters' and the light volumes' views, 2026-12-06 [port dB4]
+### Property data (BPD): the AI filters', light volumes', particle and player-health views, 2026-12-06 [port dB4]
 
 Two BPD views the token grep missed (they never name a MOH_ type):
 - The AI filters read their object's trigger record through the script object (`GetScriptObject()
@@ -729,6 +752,21 @@ Two BPD views the token grep missed (they never name a MOH_ type):
 - animated.cpp's `CLightVolume`/`LightRecordView` were BPDLightVolume/BPDLight (count +0x20,
   lights +0x24; type, direction +0x10, colour +0x1c, intensity +0x28): now the BPD records
   (`intensity.value`). VERIFIED; PC errors 0 -> 0.
+- The particle record (MOH_particle_Struct, BPDFile.h) had three more views: the
+  CPropertyParticleSystem readers' `ParticlePropertiesView` (particlesystem_property, _color,
+  _emit). Its fields are named from them: `fogFlags` (+0x70), the colours `color71`, `color75`,
+  `color7a` (CColor; BPDFile.h now includes CColor.h), `renderType` (+0x79), `emissionRate`,
+  `emissionDelay` (+0x82, +0x84), and a third member of the params union (decision (g)),
+  `system`: lifetime, seed, position/velocity/acceleration vectors and ranges, five sizes,
+  particle lifetime, rotation and its rate. bsmachin's property getters (cases 23, 24, 42-50,
+  59-62, 66) read the same bytes through the new names (`color71.r` etc.), and propdat's swap
+  uses them. particlesystem_property/_color/_emit, bsmachin, propdat, objcreate_create,
+  particlesystem_create, particlesystem_cpropertyparticlesystem_dtor VERIFIED. PC errors: the
+  three particlesystem units 0 -> 1 each, BPDFile.h's `GAME_PTR32(void) shape` (decision (r),
+  gone with the port's `Ptr32<void>`); the others unchanged.
+- player_health's `PickupPropertiesView` was the player's own record (+0x70: the maximum health,
+  read through the player's script trigger): MOH_mechanic_Struct `health`, through
+  `MOH_core_Struct* core` as in the AI filters. VERIFIED; PC errors 0 -> 0.
 
 ### Weapon parameters (WeaponProperties_struct), 2026-12-06 [port dB2]
 

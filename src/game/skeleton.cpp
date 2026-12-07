@@ -59,7 +59,7 @@ inline void EndianSwap(CharJoint_t& joint) {
 }
 
 inline void EndianSwap(CharBone_t& bone) {
-    ChangeEndian(bone.field10);
+    ChangeEndian(bone.boneIndex);
     ChangeEndian(*reinterpret_cast<int*>(&bone.matrix));
 }
 

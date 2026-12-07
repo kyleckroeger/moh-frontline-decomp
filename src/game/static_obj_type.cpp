@@ -85,22 +85,6 @@ public:
     unsigned char unknown00[12];
 };
 
-/* the mesh's attach points, 80 bytes each (a matrix, then the id at +64) */
-struct AttachPoint {
-    CMatrix matrix;
-    int id;
-    unsigned char unknown44[12];
-};
-
-/* the mesh data: its box (+32), attach points (+40) and their count */
-struct MeshDataView {
-    unsigned char unknown00[32];
-    CVolBox* box;
-    unsigned char unknown24[4];
-    AttachPoint* points;
-    int count;
-};
-
 #include "game/CStaticMesh.h"
 
 
