@@ -78,14 +78,14 @@ inline void CScene::SetupFog(CFog& fog) {
     CCamera* camera = static_cast<CCamera*>(m_camera);
     CMatrix tm;
     camera->GetTMLocalToWorld(tm);
-    fog.m_near.m_normal.x = 0.0f;
-    fog.m_near.m_normal.y = 1.0f;
-    fog.m_near.m_normal.z = 0.0f;
+    fog.m_near.m_normal.d.v[0] = 0.0f;
+    fog.m_near.m_normal.d.v[1] = 1.0f;
+    fog.m_near.m_normal.d.v[2] = 0.0f;
     fog.m_near.m_d = fog.m_nearDistance;
     fog.m_near.Transform(tm);
-    fog.m_far.m_normal.x = 0.0f;
-    fog.m_far.m_normal.y = -1.0f;
-    fog.m_far.m_normal.z = 0.0f;
+    fog.m_far.m_normal.d.v[0] = 0.0f;
+    fog.m_far.m_normal.d.v[1] = -1.0f;
+    fog.m_far.m_normal.d.v[2] = 0.0f;
     fog.m_far.m_d = fog.m_farDistance;
     fog.m_far.Transform(tm);
 }

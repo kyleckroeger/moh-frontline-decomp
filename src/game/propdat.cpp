@@ -524,9 +524,9 @@ int SearchForClosestMachineGun(ISceneNode* node, float maxDistance) {
         if (mechanic) {
             CVector3 position;
             node->GetPosition(position);
-            float dx = position.x - mechanic->core->position[0];
-            float dy = position.y - mechanic->core->position[1];
-            float dz = position.z - mechanic->core->position[2];
+            float dx = position.d.v[0] - mechanic->core->position[0];
+            float dy = position.d.v[1] - mechanic->core->position[1];
+            float dz = position.d.v[2] - mechanic->core->position[2];
             float distance = sqrtf(dx * dx + dy * dy + dz * dz);
             if (distance < closest && distance < maxDistance) {
                 closest = distance;

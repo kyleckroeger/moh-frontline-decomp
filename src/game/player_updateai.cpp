@@ -129,7 +129,7 @@ void CPlayerObject::AttemptUpdate(float delta) {
     if (g_bInMultiplayerMode) {
         if (m_dead) {
             CVector3 position = m_tm.GetPos();
-            position.z += g_MPAnimMeshZOffset;
+            position.d.v[2] += g_MPAnimMeshZOffset;
             m_soldier->SetPosition(position);
         } else {
             CMatrix tm(m_tm);
@@ -138,7 +138,7 @@ void CPlayerObject::AttemptUpdate(float delta) {
         }
     }
     m_delta = delta;
-    CVector3 move(delta * m_velocity.x, delta * m_velocity.y, delta * m_velocity.z);
+    CVector3 move(delta * m_velocity.d.v[0], delta * m_velocity.d.v[1], delta * m_velocity.d.v[2]);
     if (!m_usingMountedWeapon && !m_noExplosionPush) {
         m_tm.BuildRotZ(m_yaw);
         m_tm.SetPos(m_position);
@@ -154,7 +154,7 @@ void CPlayerObject::AttemptUpdate(float delta) {
         height = low;
     }
     CVector3 start;
-    start.x = start.y = start.z = 0.0f;
+    start.d.v[0] = start.d.v[1] = start.d.v[2] = 0.0f;
     CVector3 end(0.0f, 0.0f, height);
     m_localCapsule.m_line = CLine3(start, end);
     // through IVolume&: the original emitted IVolume's weak TransformedCopy here (decision (n))
@@ -162,10 +162,10 @@ void CPlayerObject::AttemptUpdate(float delta) {
     CVector3 low3;
     CVector3 high3;
     m_worldCapsule.GetExtents(low3, high3);
-    ((SweepEndpoint*)m_extentMinX)->m_value = low3.x - CONTACT_EPSILON;
-    ((SweepEndpoint*)m_extentMinY)->m_value = low3.y - CONTACT_EPSILON;
-    ((SweepEndpoint*)m_extentMaxX)->m_value = CONTACT_EPSILON + high3.x;
-    ((SweepEndpoint*)m_extentMaxY)->m_value = CONTACT_EPSILON + high3.y;
+    ((SweepEndpoint*)m_extentMinX)->m_value = low3.d.v[0] - CONTACT_EPSILON;
+    ((SweepEndpoint*)m_extentMinY)->m_value = low3.d.v[1] - CONTACT_EPSILON;
+    ((SweepEndpoint*)m_extentMaxX)->m_value = CONTACT_EPSILON + high3.d.v[0];
+    ((SweepEndpoint*)m_extentMaxY)->m_value = CONTACT_EPSILON + high3.d.v[1];
     m_onFloor = 0;
     m_onGround = 0;
     m_landed = 0;

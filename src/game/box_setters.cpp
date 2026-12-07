@@ -31,18 +31,18 @@ float CVolBox::GetWidth() const {
 }
 
 void CVolBox::SetCorners(CVector3 a, CVector3 b) {
-    m_center.x = b.x + a.x;
-    m_center.y = b.y + a.y;
-    m_center.z = b.z + a.z;
-    m_center.x *= 0.5f;
-    m_center.y *= 0.5f;
-    m_center.z *= 0.5f;
-    float dx = m_center.x - a.x;
-    float dy = m_center.y - a.y;
-    float dz = m_center.z - a.z;
-    float t = m_basisZ.x * dx + m_basisZ.y * dy + m_basisZ.z * dz;
-    float h = m_basisY.x * dx + m_basisY.y * dy + m_basisY.z * dz;
-    float w = m_basisX.x * dx + m_basisX.y * dy + m_basisX.z * dz;
+    m_center.d.v[0] = b.d.v[0] + a.d.v[0];
+    m_center.d.v[1] = b.d.v[1] + a.d.v[1];
+    m_center.d.v[2] = b.d.v[2] + a.d.v[2];
+    m_center.d.v[0] *= 0.5f;
+    m_center.d.v[1] *= 0.5f;
+    m_center.d.v[2] *= 0.5f;
+    float dx = m_center.d.v[0] - a.d.v[0];
+    float dy = m_center.d.v[1] - a.d.v[1];
+    float dz = m_center.d.v[2] - a.d.v[2];
+    float t = m_basisZ.d.v[0] * dx + m_basisZ.d.v[1] * dy + m_basisZ.d.v[2] * dz;
+    float h = m_basisY.d.v[0] * dx + m_basisY.d.v[1] * dy + m_basisY.d.v[2] * dz;
+    float w = m_basisX.d.v[0] * dx + m_basisX.d.v[1] * dy + m_basisX.d.v[2] * dz;
     double fw = __fabs(w);
     double fh = __fabs(h);
     double ft = __fabs(t);

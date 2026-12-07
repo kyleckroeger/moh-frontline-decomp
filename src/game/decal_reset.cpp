@@ -133,7 +133,7 @@ void CBulletDecalManager::InitBulletDecalFromCollision(BulletDecal* decal, const
     CVector3 front;
     CVector3 p;
     CVector3 out;
-    if (fabs(normal.z) < fabs(normal.x)) {
+    if (fabs(normal.d.v[2]) < fabs(normal.d.v[0])) {
         front.Cross(normal, CVector3(0.0f, 0.0f, -1.0f));
         right.Cross(front, normal);
     } else {
@@ -164,26 +164,26 @@ void CBulletDecalManager::InitBulletDecalFromCollision(BulletDecal* decal, const
     v[3].x = -x;
     v[3].y = -y;
     v[3].z = 0.005f;
-    p.x = v[0].x;
-    p.y = v[0].y;
-    p.z = v[0].z;
+    p.d.v[0] = v[0].x;
+    p.d.v[1] = v[0].y;
+    p.d.v[2] = v[0].z;
     matrix.TransformPoint(out, p);
-    SetXYZ(v[0], out.x, out.y, out.z);
-    p.x = v[1].x;
-    p.y = v[1].y;
-    p.z = v[1].z;
+    SetXYZ(v[0], out.d.v[0], out.d.v[1], out.d.v[2]);
+    p.d.v[0] = v[1].x;
+    p.d.v[1] = v[1].y;
+    p.d.v[2] = v[1].z;
     matrix.TransformPoint(out, p);
-    SetXYZ(v[1], out.x, out.y, out.z);
-    p.x = v[2].x;
-    p.y = v[2].y;
-    p.z = v[2].z;
+    SetXYZ(v[1], out.d.v[0], out.d.v[1], out.d.v[2]);
+    p.d.v[0] = v[2].x;
+    p.d.v[1] = v[2].y;
+    p.d.v[2] = v[2].z;
     matrix.TransformPoint(out, p);
-    SetXYZ(v[2], out.x, out.y, out.z);
-    p.x = v[3].x;
-    p.y = v[3].y;
-    p.z = v[3].z;
+    SetXYZ(v[2], out.d.v[0], out.d.v[1], out.d.v[2]);
+    p.d.v[0] = v[3].x;
+    p.d.v[1] = v[3].y;
+    p.d.v[2] = v[3].z;
     matrix.TransformPoint(out, p);
-    SetXYZ(v[3], out.x, out.y, out.z);
+    SetXYZ(v[3], out.d.v[0], out.d.v[1], out.d.v[2]);
 }
 
 void CBulletDecalManager::AddBulletDecal(const CCollision& collision, bool flag) {

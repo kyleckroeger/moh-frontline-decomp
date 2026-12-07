@@ -46,40 +46,40 @@ void CQuaternion::GetMatrix(CMatrix& mtx) const {
     float wx = 2.0f * w * x;
     float wy = 2.0f * w * y;
     float wz = 2.0f * w * z;
-    mtx.right.x = 1.0f - (yy + zz);
-    mtx.right.y = xy - wz;
-    mtx.right.z = xz + wy;
-    mtx.right.w = 0.0f;
-    mtx.front.x = xy + wz;
-    mtx.front.y = 1.0f - (xx + zz);
-    mtx.front.z = yz - wx;
-    mtx.front.w = 0.0f;
-    mtx.up.x = xz - wy;
-    mtx.up.y = yz + wx;
-    mtx.up.z = 1.0f - (xx + yy);
-    mtx.up.w = 0.0f;
-    mtx.pos.x = 0.0f;
-    mtx.pos.y = 0.0f;
-    mtx.pos.z = 0.0f;
-    mtx.pos.w = 1.0f;
+    mtx.right.d.v[0] = 1.0f - (yy + zz);
+    mtx.right.d.v[1] = xy - wz;
+    mtx.right.d.v[2] = xz + wy;
+    mtx.right.d.v[3] = 0.0f;
+    mtx.front.d.v[0] = xy + wz;
+    mtx.front.d.v[1] = 1.0f - (xx + zz);
+    mtx.front.d.v[2] = yz - wx;
+    mtx.front.d.v[3] = 0.0f;
+    mtx.up.d.v[0] = xz - wy;
+    mtx.up.d.v[1] = yz + wx;
+    mtx.up.d.v[2] = 1.0f - (xx + yy);
+    mtx.up.d.v[3] = 0.0f;
+    mtx.pos.d.v[0] = 0.0f;
+    mtx.pos.d.v[1] = 0.0f;
+    mtx.pos.d.v[2] = 0.0f;
+    mtx.pos.d.v[3] = 1.0f;
 }
 
 void CQuaternion::SetFromMatrix(const CMatrix& mtx) {
-    float tr = mtx.right.x + mtx.front.y + mtx.up.z;
+    float tr = mtx.right.d.v[0] + mtx.front.d.v[1] + mtx.up.d.v[2];
     if (tr > 0.0f) {
         float s = sqrtf(tr + 1.0f);
         w = s * 0.5f;
         s = 0.5f / s;
-        x = s * (mtx.up.y - mtx.front.z);
-        y = s * (mtx.right.z - mtx.up.x);
-        z = s * (mtx.front.x - mtx.right.y);
+        x = s * (mtx.up.d.v[1] - mtx.front.d.v[2]);
+        y = s * (mtx.right.d.v[2] - mtx.up.d.v[0]);
+        z = s * (mtx.front.d.v[0] - mtx.right.d.v[1]);
     } else {
         static const int next[3] = {1, 2, 0};
         int i = 0;
-        if (mtx.front.y > mtx.right.x) {
+        if (mtx.front.d.v[1] > mtx.right.d.v[0]) {
             i = 1;
         }
-        if (mtx.up.z > ((const float (*)[4])&mtx.right)[i][i]) {
+        if (mtx.up.d.v[2] > ((const float (*)[4])&mtx.right)[i][i]) {
             i = 2;
         }
         int j = next[i];

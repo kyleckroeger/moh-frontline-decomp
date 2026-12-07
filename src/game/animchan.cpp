@@ -162,9 +162,9 @@ static inline void StartChannel(AnimObjHdr_t* owner, AnimChannel_t* channel, voi
     channel->state = state;
     channel->angle = owner->angle;
     channel->rot = 0;
-    channel->pos.z = 0.0f;
-    channel->pos.y = 0.0f;
-    channel->pos.x = 0.0f;
+    channel->pos.d.v[2] = 0.0f;
+    channel->pos.d.v[1] = 0.0f;
+    channel->pos.d.v[0] = 0.0f;
     channel->scale = 1.0f;
     channel->rotScale = 0x1000000;
     channel->delay = 0.0f;

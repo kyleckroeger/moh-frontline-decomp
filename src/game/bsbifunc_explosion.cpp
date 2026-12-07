@@ -121,9 +121,9 @@ void BIFunc_CreateImpact(int** stack, void* object) {
         MOH_core_Struct* core = g_pBSObject->triggerObject->core;
         position.Set(core->position[0], core->position[1], core->position[2]);
     }
-    position.x += dx;
-    position.y += dy;
-    position.z += dz;
+    position.d.v[0] += dx;
+    position.d.v[1] += dy;
+    position.d.v[2] += dz;
     CImpact impact(position, radius, damage, unknown6, unknown7, (EScriptBulletType)21, node);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
@@ -143,9 +143,9 @@ void BIFunc_CreateExplosion(int** stack, void* object) {
         MOH_core_Struct* core = g_pBSObject->triggerObject->core;
         position.Set(core->position[0], core->position[1], core->position[2]);
     }
-    position.x += dx;
-    position.y += dy;
-    position.z += dz;
+    position.d.v[0] += dx;
+    position.d.v[1] += dy;
+    position.d.v[2] += dz;
     CExplosion explosion(g_scene, position, radius, damage, force, (EScriptBulletType)21, 0, true);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }

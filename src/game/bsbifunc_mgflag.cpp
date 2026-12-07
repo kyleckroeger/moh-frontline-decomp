@@ -63,14 +63,14 @@ void BIFunc_ApplyForceToObject(int** stack, void* object) {
         break;
     case 4:
         direction.Normalize();
-        direction.z += 0.5f + (rand() % 100) / 500.0f;
+        direction.d.v[2] += 0.5f + (rand() % 100) / 500.0f;
         target->ApplyForceTo(direction, force);
         break;
     case 0:
         if (!target)
             target = (IMovingSceneNode*)g_scene.GetPlayer(0);
         direction.Normalize();
-        direction.z += MathFunRandomReal(0.5f, 0.65f);
+        direction.d.v[2] += MathFunRandomReal(0.5f, 0.65f);
         target->ApplyForceTo(direction, force);
         break;
     }

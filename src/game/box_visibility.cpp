@@ -43,13 +43,13 @@ bool CVolBox::TestVisibility(CDrawContext& context) const {
     h0 = m_halfWidth;
     for (int i = 0; i < 6; i++) {
         unsigned int mask = *code;
-        float nx = plane->m_normal.x;
-        float ny = plane->m_normal.y;
-        float nz = plane->m_normal.z;
-        CVector3 proj(m_basisX.x * nx + m_basisX.y * ny + m_basisX.z * nz, m_basisY.x * nx + m_basisY.y * ny + m_basisY.z * nz, m_basisZ.x * nx + m_basisZ.y * ny + m_basisZ.z * nz);
-        float a0 = (float)fabs(proj.x);
-        float a1 = (float)fabs(proj.y);
-        float a2 = (float)fabs(proj.z);
+        float nx = plane->m_normal.d.v[0];
+        float ny = plane->m_normal.d.v[1];
+        float nz = plane->m_normal.d.v[2];
+        CVector3 proj(m_basisX.d.v[0] * nx + m_basisX.d.v[1] * ny + m_basisX.d.v[2] * nz, m_basisY.d.v[0] * nx + m_basisY.d.v[1] * ny + m_basisY.d.v[2] * nz, m_basisZ.d.v[0] * nx + m_basisZ.d.v[1] * ny + m_basisZ.d.v[2] * nz);
+        float a0 = (float)fabs(proj.d.v[0]);
+        float a1 = (float)fabs(proj.d.v[1]);
+        float a2 = (float)fabs(proj.d.v[2]);
         float radius = Radius(a0, a1, a2, h0, h1, h2);
         float distance = plane->GetDistance(m_center);
         if (distance > radius)

@@ -91,9 +91,9 @@ void UserInterface::DrawRadar() {
                 TempVerts[j].y += y;
             } else {
                 other->GetPosition(offset);
-                offset.x -= position.x;
-                offset.y -= position.y;
-                offset.z -= position.z;
+                offset.d.v[0] -= position.d.v[0];
+                offset.d.v[1] -= position.d.v[1];
+                offset.d.v[2] -= position.d.v[2];
                 float distance = offset.Length();
                 offset.Normalize();
                 float radius;
@@ -106,17 +106,17 @@ void UserInterface::DrawRadar() {
                 float angle = MathFunAtan2F(fd, rd);
                 if (g_NumPlayers > 2) {
                     float c = cos(angle);
-                    offset.x = 0.6666f * (radius * c);
+                    offset.d.v[0] = 0.6666f * (radius * c);
                     float s = sin(angle);
-                    offset.y = 0.6666f * (radius * s);
+                    offset.d.v[1] = 0.6666f * (radius * s);
                 } else {
                     float c = cos(angle);
-                    offset.x = radius * c;
+                    offset.d.v[0] = radius * c;
                     float s = sin(angle);
-                    offset.y = radius * s;
+                    offset.d.v[1] = radius * s;
                 }
-                TempVerts[j].x += x + offset.x;
-                TempVerts[j].y += y + offset.y;
+                TempVerts[j].x += x + offset.d.v[0];
+                TempVerts[j].y += y + offset.d.v[1];
             }
             ((CColor*)&TempVerts[j].color)->r = teamColors[team].r;
             ((CColor*)&TempVerts[j].color)->g = teamColors[team].g;

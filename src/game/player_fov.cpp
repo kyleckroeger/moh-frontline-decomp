@@ -59,9 +59,9 @@ void CPlayerObject::UpdateDeathSequence(float dt) {
         CMatrix look;
         m_soldier->GetLookMatrix(look);
         CVector3 front = look.front;
-        float angle = atan2(front.x, front.y);
+        float angle = atan2(front.d.v[0], front.d.v[1]);
         m_yaw = Lerp(m_startYaw, angle, left);
-        m_pitch = Lerp(m_startPitch, -3.1415927f * front.z, left);
+        m_pitch = Lerp(m_startPitch, -3.1415927f * front.d.v[2], left);
     }
     if (m_deathTime <= 0.0f) {
         m_deathTime = 0.0f;

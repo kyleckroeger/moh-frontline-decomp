@@ -115,13 +115,13 @@ void TibPolyDraw(TibPolyData_t* poly) {
     for (int i = 0; i < 4; i++) {
         CVector3 screen;
         CVector3 point;
-        point.x = poly->vertices[i].x1;
-        point.y = poly->vertices[i].y1;
-        point.z = poly->vertices[i].z;
+        point.d.v[0] = poly->vertices[i].x1;
+        point.d.v[1] = poly->vertices[i].y1;
+        point.d.v[2] = poly->vertices[i].z;
         g_matStack->Current().TransformPoint(screen, point);
-        out->x = screen.x * g_screen.m_widthScale;
-        out->y = screen.y * g_screen.m_heightScale;
-        out->z = screen.z;
+        out->x = screen.d.v[0] * g_screen.m_widthScale;
+        out->y = screen.d.v[1] * g_screen.m_heightScale;
+        out->z = screen.d.v[2];
         if ((poly->flags & 1) || !(poly->flags & 2)) {
             ((unsigned char*)&out->color)[0] = (int)(0.5f * (mul[0] * ((float)poly->vertices[i].r + add[0])));
             if (((unsigned char*)&out->color)[0] > 127)

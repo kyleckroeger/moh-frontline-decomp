@@ -161,9 +161,9 @@ BSGO_Destructable* CreateCollisionVolume(TriggerObject_struct* trigger, int para
 
     CMatrix matrix;
     CVector3 position;
-    position.x = record->core.position[0];
-    position.y = record->core.position[1];
-    position.z = record->core.position[2];
+    position.d.v[0] = record->core.position[0];
+    position.d.v[1] = record->core.position[1];
+    position.d.v[2] = record->core.position[2];
     record->core.rotation.GetMatrix(matrix);
     matrix.SetPos(position);
 
@@ -194,9 +194,9 @@ BSGO_Destructable* CreateCollisionVolume(TriggerObject_struct* trigger, int para
         node->SetScript(object->m_object);
         BSObjectTriggerEvent(object->m_object, 44, (void*)c_param, 0, false);
     } else {
-        x = (int)position.x;
-        y = (int)position.y;
-        z = (int)position.z;
+        x = (int)position.d.v[0];
+        y = (int)position.d.v[1];
+        z = (int)position.d.v[2];
         DebugMsg("SOON TO BE ERROR! Mechanic at x: %d  y: %d  z: %d  has no child script.  Thats bad\n", x, y, z);
         DebugMsg("(repeated for importance)! Mechanic at x: %d  y: %d  z: %d  has no child script.  Thats bad\n", x, y, z);
         DebugMsg("(repeated for importance)! Mechanic at x: %d  y: %d  z: %d  has no child script.  Thats bad\n", x, y, z);

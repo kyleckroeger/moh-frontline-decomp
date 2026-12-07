@@ -50,10 +50,10 @@ inline int TestSphere(const CCDBTriangle* t, const CVolSphere& sphere, CCollisio
     CVector3 nearest = t->GetNearestPoint(sphere.GetCenter(), 0, 0);
     const CVector3& center = sphere.GetCenter();
     CVector3 diff;
-    diff.x = center.x - nearest.x;
-    diff.y = center.y - nearest.y;
-    diff.z = center.z - nearest.z;
-    float distance = sqrtf(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
+    diff.d.v[0] = center.d.v[0] - nearest.d.v[0];
+    diff.d.v[1] = center.d.v[1] - nearest.d.v[1];
+    diff.d.v[2] = center.d.v[2] - nearest.d.v[2];
+    float distance = sqrtf(diff.d.v[0] * diff.d.v[0] + diff.d.v[1] * diff.d.v[1] + diff.d.v[2] * diff.d.v[2]);
     float separation = distance - sphere.GetRadius();
     int result;
     if (separation > CONTACT_EPSILON)
@@ -68,9 +68,9 @@ inline int TestSphere(const CCDBTriangle* t, const CVolSphere& sphere, CCollisio
         if (result == 2) {
             float scale = 1.0f / distance;
             SClsnContact contact;
-            contact.m_normal.x = scale * diff.x;
-            contact.m_normal.y = scale * diff.y;
-            contact.m_normal.z = scale * diff.z;
+            contact.m_normal.d.v[0] = scale * diff.d.v[0];
+            contact.m_normal.d.v[1] = scale * diff.d.v[1];
+            contact.m_normal.d.v[2] = scale * diff.d.v[2];
             contact.m_position = nearest;
             contact.m_depth = separation;
             contact.m_tri = tri;
@@ -88,10 +88,10 @@ int CCDBTriangle::TestCollision(const CVolSphere& sphere, CCollision& collision,
     CVector3 nearest = GetNearestPoint(sphere.GetCenter(), 0, 0);
     const CVector3& center = sphere.GetCenter();
     CVector3 diff;
-    diff.x = center.x - nearest.x;
-    diff.y = center.y - nearest.y;
-    diff.z = center.z - nearest.z;
-    float distance = sqrtf(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
+    diff.d.v[0] = center.d.v[0] - nearest.d.v[0];
+    diff.d.v[1] = center.d.v[1] - nearest.d.v[1];
+    diff.d.v[2] = center.d.v[2] - nearest.d.v[2];
+    float distance = sqrtf(diff.d.v[0] * diff.d.v[0] + diff.d.v[1] * diff.d.v[1] + diff.d.v[2] * diff.d.v[2]);
     float separation = distance - sphere.GetRadius();
     int result;
     if (separation > CONTACT_EPSILON)
@@ -106,9 +106,9 @@ int CCDBTriangle::TestCollision(const CVolSphere& sphere, CCollision& collision,
         if (result == 2) {
             float scale = 1.0f / distance;
             SClsnContact contact;
-            contact.m_normal.x = scale * diff.x;
-            contact.m_normal.y = scale * diff.y;
-            contact.m_normal.z = scale * diff.z;
+            contact.m_normal.d.v[0] = scale * diff.d.v[0];
+            contact.m_normal.d.v[1] = scale * diff.d.v[1];
+            contact.m_normal.d.v[2] = scale * diff.d.v[2];
             contact.m_position = nearest;
             contact.m_depth = separation;
             contact.m_tri = tri;
@@ -123,15 +123,15 @@ CVector3 CCDBTriangle::GetNearestPoint(CVector3 point, float* outS, float* outT)
     CVector3 e1;
     CVector3 diff;
     float a01, a00, b1, b0, a11;
-    e0.x = m_vertices[1].x - m_vertices[0].x;
-    e0.y = m_vertices[1].y - m_vertices[0].y;
-    e0.z = m_vertices[1].z - m_vertices[0].z;
-    e1.x = m_vertices[2].x - m_vertices[0].x;
-    e1.y = m_vertices[2].y - m_vertices[0].y;
-    e1.z = m_vertices[2].z - m_vertices[0].z;
-    diff.y = m_vertices[0].y - point.y;
-    diff.x = m_vertices[0].x - point.x;
-    diff.z = m_vertices[0].z - point.z;
+    e0.d.v[0] = m_vertices[1].d.v[0] - m_vertices[0].d.v[0];
+    e0.d.v[1] = m_vertices[1].d.v[1] - m_vertices[0].d.v[1];
+    e0.d.v[2] = m_vertices[1].d.v[2] - m_vertices[0].d.v[2];
+    e1.d.v[0] = m_vertices[2].d.v[0] - m_vertices[0].d.v[0];
+    e1.d.v[1] = m_vertices[2].d.v[1] - m_vertices[0].d.v[1];
+    e1.d.v[2] = m_vertices[2].d.v[2] - m_vertices[0].d.v[2];
+    diff.d.v[1] = m_vertices[0].d.v[1] - point.d.v[1];
+    diff.d.v[0] = m_vertices[0].d.v[0] - point.d.v[0];
+    diff.d.v[2] = m_vertices[0].d.v[2] - point.d.v[2];
     b0 = diff.Dot(e0);
     a01 = e1.Dot(e0);
     a00 = e0.Dot(e0);
@@ -245,18 +245,18 @@ CVector3 CCDBTriangle::GetNearestPoint(CVector3 point, float* outS, float* outT)
     }
 
     CVector3 result;
-    float sx = s * e0.x;
-    float sy = s * e0.y;
-    float sz = s * e0.z;
-    result.x = m_vertices[0].x + sx;
-    result.y = m_vertices[0].y + sy;
-    result.z = m_vertices[0].z + sz;
-    float tx = t * e1.x;
-    float ty = t * e1.y;
-    float tz = t * e1.z;
-    result.x = result.x + tx;
-    result.y = result.y + ty;
-    result.z = result.z + tz;
+    float sx = s * e0.d.v[0];
+    float sy = s * e0.d.v[1];
+    float sz = s * e0.d.v[2];
+    result.d.v[0] = m_vertices[0].d.v[0] + sx;
+    result.d.v[1] = m_vertices[0].d.v[1] + sy;
+    result.d.v[2] = m_vertices[0].d.v[2] + sz;
+    float tx = t * e1.d.v[0];
+    float ty = t * e1.d.v[1];
+    float tz = t * e1.d.v[2];
+    result.d.v[0] = result.d.v[0] + tx;
+    result.d.v[1] = result.d.v[1] + ty;
+    result.d.v[2] = result.d.v[2] + tz;
     if (outS)
         *outS = s;
     if (outT)

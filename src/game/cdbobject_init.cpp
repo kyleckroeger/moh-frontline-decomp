@@ -75,24 +75,24 @@ void CCDBObject::Init(CDB* db) {
         x = d->m_size.x * (0.5f * (float)fabs(d->m_rows[0].x)) + d->m_size.y * (0.5f * (float)fabs(d->m_rows[1].x)) + d->m_size.z * (0.5 * fabs(d->m_rows[2].x));
         y = d->m_size.x * (0.5f * (float)fabs(d->m_rows[0].y)) + d->m_size.y * (0.5f * (float)fabs(d->m_rows[1].y)) + d->m_size.z * (0.5 * fabs(d->m_rows[2].y));
         z = d->m_size.x * (0.5f * (float)fabs(d->m_rows[0].z)) + d->m_size.y * (0.5f * (float)fabs(d->m_rows[1].z)) + d->m_size.z * (0.5 * fabs(d->m_rows[2].z));
-        m_min.x = px - x;
-        m_min.y = py - y;
-        m_min.z = pz - z;
+        m_min.d.v[0] = px - x;
+        m_min.d.v[1] = py - y;
+        m_min.d.v[2] = pz - z;
         qx = d->m_position.x;
         qy = d->m_position.y;
         qz = d->m_position.z;
         qx += x;
         qy += y;
         qz += z;
-        m_max.x = qx;
-        m_max.y = qy;
-        m_max.z = qz;
+        m_max.d.v[0] = qx;
+        m_max.d.v[1] = qy;
+        m_max.d.v[2] = qz;
     } else {
-        m_min.z = 0.0f;
-        m_min.y = 0.0f;
-        m_min.x = 0.0f;
-        m_max.z = 0.0f;
-        m_max.y = 0.0f;
-        m_max.x = 0.0f;
+        m_min.d.v[2] = 0.0f;
+        m_min.d.v[1] = 0.0f;
+        m_min.d.v[0] = 0.0f;
+        m_max.d.v[2] = 0.0f;
+        m_max.d.v[1] = 0.0f;
+        m_max.d.v[0] = 0.0f;
     }
 }

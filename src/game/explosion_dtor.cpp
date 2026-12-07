@@ -121,9 +121,9 @@ bool CExplosion::Visit(ISceneNode& node) {
         node.GetForward(forward);
         node.GetPosition(delta);
         const CVector3& center = m_sphere.GetCenter();
-        delta.x = delta.x - center.x;
-        delta.y = delta.y - center.y;
-        delta.z = delta.z - center.z;
+        delta.d.v[0] = delta.d.v[0] - center.d.v[0];
+        delta.d.v[1] = delta.d.v[1] - center.d.v[1];
+        delta.d.v[2] = delta.d.v[2] - center.d.v[2];
         float falloff = 1.0f - delta.Length() / m_sphere.GetRadius();
         if (falloff < 0.5f)
             falloff = 0.5f;
@@ -133,7 +133,7 @@ bool CExplosion::Visit(ISceneNode& node) {
             info->m_shooter = m_source->GetScriptObject();
         else
             info->m_shooter = 0;
-        if (forward.x * delta.x + forward.y * delta.y + forward.z * delta.z <= 0.0f)
+        if (forward.d.v[0] * delta.d.v[0] + forward.d.v[1] * delta.d.v[1] + forward.d.v[2] * delta.d.v[2] <= 0.0f)
             info->m_side = 0;
         else
             info->m_side = 1;
@@ -160,10 +160,10 @@ bool CExplosion::Visit(ISceneNode& node) {
                 IMovingSceneNode* moving = node.AsMovingNode();
                 delta.Normalize();
                 if (player && data40) {
-                    delta.z = g_fScriptExplosionHeightScaleOnPlayer * (0.5f * falloff + 0.5f);
+                    delta.d.v[2] = g_fScriptExplosionHeightScaleOnPlayer * (0.5f * falloff + 0.5f);
                     moving->ApplyForceTo(delta, g_fScriptExplosionVelocityScaleOnPlayer * (30.0f * falloff + 20.0f));
                 } else {
-                    delta.z = 0.5f * falloff + 0.5f;
+                    delta.d.v[2] = 0.5f * falloff + 0.5f;
                     moving->ApplyForceTo(delta, 30.0f * falloff + 20.0f);
                 }
             }
@@ -199,8 +199,8 @@ bool CExplosion::Visit(ISceneNode& node) {
             ((ISceneNode*)player)->GetForward(playerForward);
             CVector3 playerRight;
             ((ISceneNode*)player)->GetRightward(playerRight);
-            float ahead = playerForward.x * delta.x + playerForward.y * delta.y + playerForward.z * delta.z;
-            float side = playerRight.x * delta.x + playerRight.y * delta.y + playerRight.z * delta.z;
+            float ahead = playerForward.d.v[0] * delta.d.v[0] + playerForward.d.v[1] * delta.d.v[1] + playerForward.d.v[2] * delta.d.v[2];
+            float side = playerRight.d.v[0] * delta.d.v[0] + playerRight.d.v[1] * delta.d.v[1] + playerRight.d.v[2] * delta.d.v[2];
             if (side < -0.7071f)
                 player->m_ui.AddHitDirection(2);
             else if (side > 0.7071f)

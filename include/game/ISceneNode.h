@@ -96,7 +96,7 @@ public:
     virtual IVolume* GetLocalBoundingVolume(EVolumeType) const { return 0; }
     virtual IVolume* GetWorldBoundingVolume(EVolumeType) const { return 0; }
     virtual void GetTMLocalToWorld(CMatrix& matrix) const { matrix.Ident(); }
-    virtual void GetPosition(CVector3& position) const { position.x = position.y = position.z = 0.0f; }
+    virtual void GetPosition(CVector3& position) const { position.d.v[0] = position.d.v[1] = position.d.v[2] = 0.0f; }
     virtual void GetRightward(CVector3& direction) const { direction.Set(1.0f, 0.0f, 0.0f); }
     virtual void GetForward(CVector3& direction) const { direction.Set(0.0f, 1.0f, 0.0f); }
     virtual void GetUpward(CVector3& direction) const { direction.Set(0.0f, 0.0f, 1.0f); }

@@ -71,9 +71,9 @@ bool CParticleSystem::IsVisible(CDrawContext& context) {
     localToWorld.TransformPoint(center, m_center);
     CVector3 camera;
     ((ISceneNode*)context.m_camera)->GetPosition(camera);
-    float dx = center.x - camera.x;
-    float dy = center.y - camera.y;
-    float dz = center.z - camera.z;
+    float dx = center.d.v[0] - camera.d.v[0];
+    float dy = center.d.v[1] - camera.d.v[1];
+    float dz = center.d.v[2] - camera.d.v[2];
     m_cameraDistSq = dx * dx + dy * dy + dz * dz;
     return visible;
 }
@@ -94,17 +94,17 @@ static bool IsBoxVisible(const CVolBox& box, CDrawContext& context) {
     CVector3 b2 = box.m_basisZ;
     const FrustumPlaneView* plane = (const FrustumPlaneView*)((char*)((ISceneNode*)context.m_camera) + 0x150);
     CVector3 a0;
-    a0.x = box.m_halfWidth * b0.x;
-    a0.y = box.m_halfWidth * b0.y;
-    a0.z = box.m_halfWidth * b0.z;
+    a0.d.v[0] = box.m_halfWidth * b0.d.v[0];
+    a0.d.v[1] = box.m_halfWidth * b0.d.v[1];
+    a0.d.v[2] = box.m_halfWidth * b0.d.v[2];
     CVector3 a1;
-    a1.x = box.m_halfDepth * b1.x;
-    a1.y = box.m_halfDepth * b1.y;
-    a1.z = box.m_halfDepth * b1.z;
+    a1.d.v[0] = box.m_halfDepth * b1.d.v[0];
+    a1.d.v[1] = box.m_halfDepth * b1.d.v[1];
+    a1.d.v[2] = box.m_halfDepth * b1.d.v[2];
     CVector3 a2;
-    a2.x = box.m_halfHeight * b2.x;
-    a2.y = box.m_halfHeight * b2.y;
-    a2.z = box.m_halfHeight * b2.z;
+    a2.d.v[0] = box.m_halfHeight * b2.d.v[0];
+    a2.d.v[1] = box.m_halfHeight * b2.d.v[1];
+    a2.d.v[2] = box.m_halfHeight * b2.d.v[2];
     for (int i = 0; i < 6; i++) {
         float r = (float)fabs(a0.Dot(plane->normal)) + (float)fabs(a1.Dot(plane->normal)) + (float)fabs(a2.Dot(plane->normal));
         if (plane->Distance(c) > r)

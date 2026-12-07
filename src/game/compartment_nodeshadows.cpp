@@ -31,9 +31,9 @@ static bool IntersectNode(CPTNode& node, CCharacterShadow* shadow) {
     CVolBox box;
     box.SetBasis(node.right, node.forward, node.up);
     box.SetCenter(node.center);
-    box.SetWidth(2.0f * node.right.w);
-    box.SetDepth(2.0f * node.forward.w);
-    box.SetHeight(2.0f * node.up.w);
+    box.SetWidth(2.0f * node.right.d.v[3]);
+    box.SetDepth(2.0f * node.forward.d.v[3]);
+    box.SetHeight(2.0f * node.up.d.v[3]);
     const CVolBox& other = shadow->GetBox(); /* read before the collision is built */
     CCollision collision;
     if (box.TestCollision(other, collision, false) == 1)

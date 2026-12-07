@@ -43,9 +43,9 @@ void BIFunc_PlaySound(int** stack, void* object) {
     int flags = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 2));
     int handle = -1;
     CVector3 offset;
-    offset.x = 0.0f;
-    offset.y = 0.0f;
-    offset.z = 0.0f;
+    offset.d.v[0] = 0.0f;
+    offset.d.v[1] = 0.0f;
+    offset.d.v[2] = 0.0f;
     if (sound != -1)
         handle = PlaySoundFromTriggerOrObject(g_pBSObject->triggerObject, g_pBSObject, object, sound, flags, offset);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;

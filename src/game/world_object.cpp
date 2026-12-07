@@ -770,10 +770,10 @@ void CWorldObject::HandleBulletCollision(CBullet* bullet, const CCollision& coll
         CVector3 velocity;
         bullet->GetForward(velocity);
         float d = contact->m_normal.Dot(velocity);
-        CVector3 up(-2.0f * d * contact->m_normal.x, -2.0f * d * contact->m_normal.y, -2.0f * d * contact->m_normal.z);
-        up.x += velocity.x;
-        up.y += velocity.y;
-        up.z += velocity.z;
+        CVector3 up(-2.0f * d * contact->m_normal.d.v[0], -2.0f * d * contact->m_normal.d.v[1], -2.0f * d * contact->m_normal.d.v[2]);
+        up.d.v[0] += velocity.d.v[0];
+        up.d.v[1] += velocity.d.v[1];
+        up.d.v[2] += velocity.d.v[2];
         up.Normalize();
         bool decal = false;
         if (d > 0.0001f)
@@ -841,10 +841,10 @@ void CWorldObject::BeginUpdate(float dt) {
     if (m_requests.m_count)
         ServiceDataStreamer(dt);
     m_volume.GetExtents(low, high);
-    ((WorldBoundView*)m_extentMinX)->key = low.x;
-    ((WorldBoundView*)m_extentMinY)->key = low.y;
-    ((WorldBoundView*)m_extentMaxX)->key = high.x;
-    ((WorldBoundView*)m_extentMaxY)->key = high.y;
+    ((WorldBoundView*)m_extentMinX)->key = low.d.v[0];
+    ((WorldBoundView*)m_extentMinY)->key = low.d.v[1];
+    ((WorldBoundView*)m_extentMaxX)->key = high.d.v[0];
+    ((WorldBoundView*)m_extentMaxY)->key = high.d.v[1];
 }
 
 // Draw

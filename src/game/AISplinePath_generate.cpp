@@ -51,22 +51,22 @@ void CAISplinePath::GenerateTestSplinePath(const CAISplinePathManager& manager, 
     if (reversed) {
         for (i = 0; i < count; i++) {
             CVector3 v;
-            v.x = source[count - i - 1].x;
-            points[i].x = v.x;
-            v.y = source[count - i - 1].y;
-            points[i].y = v.y;
-            v.z = source[count - i - 1].z;
-            points[i].z = v.z;
+            v.d.v[0] = source[count - i - 1].x;
+            points[i].d.v[0] = v.d.v[0];
+            v.d.v[1] = source[count - i - 1].y;
+            points[i].d.v[1] = v.d.v[1];
+            v.d.v[2] = source[count - i - 1].z;
+            points[i].d.v[2] = v.d.v[2];
         }
     } else {
         for (i = 0; i < count; i++) {
             CVector3 v;
-            v.x = source[i].x;
-            points[i].x = v.x;
-            v.y = source[i].y;
-            points[i].y = v.y;
-            v.z = source[i].z;
-            points[i].z = v.z;
+            v.d.v[0] = source[i].x;
+            points[i].d.v[0] = v.d.v[0];
+            v.d.v[1] = source[i].y;
+            points[i].d.v[1] = v.d.v[1];
+            v.d.v[2] = source[i].z;
+            points[i].d.v[2] = v.d.v[2];
         }
     }
 
@@ -102,7 +102,7 @@ void CAISplinePath::GenerateTestSplinePath(const CAISplinePathManager& manager, 
     CVector3 b;
     CVector3 a;
     CVector3 zero;
-    zero.x = zero.y = zero.z = 0.0f;
+    zero.d.v[0] = zero.d.v[1] = zero.d.v[2] = 0.0f;
     for (i = 0; i < last; i++) {
         CVector3& p0 = points[i];
         CVector3& p1 = (&p0)[1];

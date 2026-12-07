@@ -197,22 +197,22 @@ template <class T> inline void ChangeEndian(T& value) {
 
 
 void CMatrix::EndianSwap() {
-    ChangeEndian(right.x);
-    ChangeEndian(front.x);
-    ChangeEndian(up.x);
-    ChangeEndian(pos.x);
-    ChangeEndian(right.y);
-    ChangeEndian(front.y);
-    ChangeEndian(up.y);
-    ChangeEndian(pos.y);
-    ChangeEndian(right.z);
-    ChangeEndian(front.z);
-    ChangeEndian(up.z);
-    ChangeEndian(pos.z);
-    ChangeEndian(right.w);
-    ChangeEndian(front.w);
-    ChangeEndian(up.w);
-    ChangeEndian(pos.w);
+    ChangeEndian(right.d.v[0]);
+    ChangeEndian(front.d.v[0]);
+    ChangeEndian(up.d.v[0]);
+    ChangeEndian(pos.d.v[0]);
+    ChangeEndian(right.d.v[1]);
+    ChangeEndian(front.d.v[1]);
+    ChangeEndian(up.d.v[1]);
+    ChangeEndian(pos.d.v[1]);
+    ChangeEndian(right.d.v[2]);
+    ChangeEndian(front.d.v[2]);
+    ChangeEndian(up.d.v[2]);
+    ChangeEndian(pos.d.v[2]);
+    ChangeEndian(right.d.v[3]);
+    ChangeEndian(front.d.v[3]);
+    ChangeEndian(up.d.v[3]);
+    ChangeEndian(pos.d.v[3]);
 }
 
 void CMatrix::GetGAMECUBEMatrix34(float (&out)[3][4]) const {
@@ -223,9 +223,9 @@ void CMatrix::GetGAMECUBEMatrix34(float (&out)[3][4]) const {
 }
 
 void CMatrix::TibToMOHFL() {
-    right.x = -right.x;
-    right.y = -right.y;
-    right.z = -right.z;
+    right.d.v[0] = -right.d.v[0];
+    right.d.v[1] = -right.d.v[1];
+    right.d.v[2] = -right.d.v[2];
     for (int i = 0; i < 3; i++) {
         float t = ((float(*)[4])&right)[1][i];
         ((float(*)[4])&right)[1][i] = ((float(*)[4])&right)[2][i];
@@ -234,37 +234,37 @@ void CMatrix::TibToMOHFL() {
 }
 
 void CMatrix::ToEulerXZY(float& x, float& y, float& z) const {
-    if (right.y < 1.0f) {
-        if (right.y > -1.0f) {
-            y = atan2(-right.z, right.x);
-            z = asin(right.y);
-            x = atan2(-up.y, front.y);
+    if (right.d.v[1] < 1.0f) {
+        if (right.d.v[1] > -1.0f) {
+            y = atan2(-right.d.v[2], right.d.v[0]);
+            z = asin(right.d.v[1]);
+            x = atan2(-up.d.v[1], front.d.v[1]);
         } else {
-            x = -(float)atan2(front.z, up.z);
+            x = -(float)atan2(front.d.v[2], up.d.v[2]);
             z = -1.5707964f;
             y = 0.0f;
         }
     } else {
-        x = atan2(front.z, up.z);
+        x = atan2(front.d.v[2], up.d.v[2]);
         z = 1.5707964f;
         y = 0.0f;
     }
 }
 
 void CMatrix::ToEulerXYZ(float& x, float& y, float& z) const {
-    if (right.z < 1.0f) {
-        if (right.z > -1.0f) {
-            x = asin(-front.z);
-            y = atan2(-right.z, up.z);
-            z = atan2(right.y, right.x);
+    if (right.d.v[2] < 1.0f) {
+        if (right.d.v[2] > -1.0f) {
+            x = asin(-front.d.v[2]);
+            y = atan2(-right.d.v[2], up.d.v[2]);
+            z = atan2(right.d.v[1], right.d.v[0]);
         } else {
             x = -1.5707964f;
-            y = -(float)atan2(front.x, front.y);
+            y = -(float)atan2(front.d.v[0], front.d.v[1]);
             z = 0.0f;
         }
     } else {
         x = 1.5707964f;
-        y = atan2(front.x, front.y);
+        y = atan2(front.d.v[0], front.d.v[1]);
         z = 0.0f;
     }
 }

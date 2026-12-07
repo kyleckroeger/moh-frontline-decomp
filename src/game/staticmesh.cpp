@@ -331,9 +331,9 @@ void UpdateLightingParams(CDmaPacket& packet) {
                     CVector3 out;
                     inverse.TransformVector(out, in);
                     count++;
-                    dir[0] = out.x;
-                    dir[1] = out.y;
-                    dir[2] = out.z;
+                    dir[0] = out.d.v[0];
+                    dir[1] = out.d.v[1];
+                    dir[2] = out.d.v[2];
                     dir[9] = 255.0f * light->color[0] * light->intensity.value;
                     dir[10] = 255.0f * light->color[1] * light->intensity.value;
                     dir[11] = 255.0f * light->color[2] * light->intensity.value;
@@ -351,9 +351,9 @@ void UpdateLightingParams(CDmaPacket& packet) {
                 for (it = lights->begin; it != ((DynamicLightListView*)g_pContext->m_lights)->begin + ((DynamicLightListView*)g_pContext->m_lights)->count; it++) {
                     CVector3 p;
                     (*it)->GetPosition(p);
-                    p.x -= eye.x;
-                    p.y -= eye.y;
-                    p.z -= eye.z;
+                    p.d.v[0] -= eye.d.v[0];
+                    p.d.v[1] -= eye.d.v[1];
+                    p.d.v[2] -= eye.d.v[2];
                     float distance = p.LengthSquared();
                     float radius = (*it)->radius * (*it)->radius;
                     if (distance < radius) {
@@ -369,22 +369,22 @@ void UpdateLightingParams(CDmaPacket& packet) {
                         count = 2;
                     CVector3 d;
                     best->GetPosition(d);
-                    d.x -= eye.x;
-                    d.y -= eye.y;
-                    d.z -= eye.z;
-                    float length = sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
+                    d.d.v[0] -= eye.d.v[0];
+                    d.d.v[1] -= eye.d.v[1];
+                    d.d.v[2] -= eye.d.v[2];
+                    float length = sqrtf(d.d.v[0] * d.d.v[0] + d.d.v[1] * d.d.v[1] + d.d.v[2] * d.d.v[2]);
                     if (length != 0.0f) {
                         float scale = 1.0f / length;
-                        d.x *= scale;
-                        d.y *= scale;
-                        d.z *= scale;
+                        d.d.v[0] *= scale;
+                        d.d.v[1] *= scale;
+                        d.d.v[2] *= scale;
                     }
                     float r = best->r;
                     float g = best->g;
                     float b = best->b;
-                    g_LightParam.dir[count][0] = d.x;
-                    g_LightParam.dir[count][1] = d.y;
-                    g_LightParam.dir[count][2] = d.z;
+                    g_LightParam.dir[count][0] = d.d.v[0];
+                    g_LightParam.dir[count][1] = d.d.v[1];
+                    g_LightParam.dir[count][2] = d.d.v[2];
                     g_LightParam.color[count][0] = bestValue * r;
                     g_LightParam.color[count][1] = bestValue * g;
                     g_LightParam.color[count][2] = bestValue * b;
@@ -588,7 +588,7 @@ void CStaticMesh::Draw(CDrawContext& context, int) {
     g_bAllowLighting = m_lighting;
     context.m_camera->GetPosition(g_CamPos);
     CVector3 local = context.m_localToWorld->TransformToLocal(g_CamPos);
-    g_CamPos.Set(local.x, local.y, local.z); // x, y and z only: g_CamPos's w is left alone
+    g_CamPos.Set(local.d.v[0], local.d.v[1], local.d.v[2]); // x, y and z only: g_CamPos's w is left alone
     g_NearPlane = context.m_camera->m_near;
     g_FarPlane = context.m_camera->m_far;
     g_pModelToWorld = (CMatrix*)(context.m_localToWorld);
@@ -759,7 +759,7 @@ void CMSHMatBin::Link(CDmaTag* tag, CDmaPacket&) {
                         CVector3 position;
                         position = lightPos;
                         GXInitLightColor(&light[i], color);
-                        GXInitLightPos(&light[i], position.x, position.y, position.z);
+                        GXInitLightPos(&light[i], position.d.v[0], position.d.v[1], position.d.v[2]);
                         GXLightID id = (GXLightID)(1 << i);
                         GXLoadLightObjImm(&light[i], id);
                         mask |= id;

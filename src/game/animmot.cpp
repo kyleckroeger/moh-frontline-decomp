@@ -101,9 +101,9 @@ extern "C" bool AnimMotCalcFloatingBone(void* object, AnimChannel_t* channels, A
     int i;
     AnimMotWeightFrame_t* frame;
     bool changed;
-    result.z = 0.0f;
-    result.y = 0.0f;
-    result.x = 0.0f;
+    result.d.v[2] = 0.0f;
+    result.d.v[1] = 0.0f;
+    result.d.v[0] = 0.0f;
     float total = 0.0f;
     changed = false;
     for (i = 0; i < list->m_count; i++) {
@@ -158,9 +158,9 @@ extern "C" bool AnimMotCalcAnimPos(void* object, AnimChannel_t* channels, AnimMo
     int i;
     AnimMotWeightFrame_t* frame;
     bool changed;
-    result.z = 0.0f;
-    result.y = 0.0f;
-    result.x = 0.0f;
+    result.d.v[2] = 0.0f;
+    result.d.v[1] = 0.0f;
+    result.d.v[0] = 0.0f;
     float total = 0.0f;
     changed = false;
     for (i = 0; i < list->m_count; i++) {
@@ -177,9 +177,9 @@ extern "C" bool AnimMotCalcAnimPos(void* object, AnimChannel_t* channels, AnimMo
         if (use != true)
             continue;
         if (channel->seq.flag1E & 1) {
-            channel->pos.z = 0.0f;
-            channel->pos.y = 0.0f;
-            channel->pos.x = 0.0f;
+            channel->pos.d.v[2] = 0.0f;
+            channel->pos.d.v[1] = 0.0f;
+            channel->pos.d.v[0] = 0.0f;
             channel->seq.flag1E &= ~1;
             channel->seq.flag1E |= 2;
         }
@@ -191,32 +191,32 @@ extern "C" bool AnimMotCalcAnimPos(void* object, AnimChannel_t* channels, AnimMo
             if (!(channel->seq.flag1E & 2)) {
                 pos.Lerp(other->m_pos, frame->m_pos, channel->seq.lerp);
             } else {
-                pos.x = channel->seq.lerp * frame->m_pos.x;
-                pos.y = channel->seq.lerp * frame->m_pos.y;
-                pos.z = channel->seq.lerp * frame->m_pos.z;
+                pos.d.v[0] = channel->seq.lerp * frame->m_pos.d.v[0];
+                pos.d.v[1] = channel->seq.lerp * frame->m_pos.d.v[1];
+                pos.d.v[2] = channel->seq.lerp * frame->m_pos.d.v[2];
             }
             i++;
         } else {
             pos = frame->m_pos;
         }
         if (!(frame->m_flags & 4)) {
-            pos.x = 0.0f;
-            pos.y = 0.0f;
+            pos.d.v[0] = 0.0f;
+            pos.d.v[1] = 0.0f;
         }
         if (!(frame->m_flags & 8))
-            pos.z = 0.0f;
+            pos.d.v[2] = 0.0f;
         delta = pos;
         delta -= channel->pos;
         channel->pos += delta;
         delta *= channel->scale;
         CVector2 flat;
-        flat.x = delta.x;
-        flat.y = delta.y;
+        flat.x = delta.d.v[0];
+        flat.y = delta.d.v[1];
         flat.Rotate(flat, channel->angle);
         total += frame->m_weight;
         float t = frame->m_weight / total;
-        delta.x = flat.x;
-        delta.y = flat.y;
+        delta.d.v[0] = flat.x;
+        delta.d.v[1] = flat.y;
         result.Lerp(result, delta, t);
     }
     if (changed)

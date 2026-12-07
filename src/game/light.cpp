@@ -28,82 +28,7 @@
 // yet the original emits that weak table (and the weak ~CAnimLightManager/Destroy) where a
 // function of the file that deletes a manager would put it. Its name and body are this
 // project's; the linker strips it, as the original's was.
-/* inferred: this file's CVector3 is the shared game/CVector3.h with the assignment through the
-   double-pair union */
-#define GAME_CVECTOR3_H
-#include "game/msl_sqrtf.h"
-
-struct CVector3XYZW {
-    float x, y, z, w;
-};
-
-union CVector3Data {
-    double pair[2];
-    float v[4];
-    CVector3XYZW c;
-};
-
-struct CVector3Pair {
-    double a;
-    double b;
-};
-
-struct CVector3Base {
-    float x, y, z, w;
-} __attribute__((aligned(8)));
-
-class CVector3 : public CVector3Base {
-public:
-    CVector3() {}
-    CVector3(float ax, float ay, float az) { x = ax; y = ay; z = az; }
-    CVector3(const CVector3& other) : CVector3Base(other) {}
-    CVector3& operator=(const CVector3& other) {
-        *(CVector3Data*)this = *(const CVector3Data*)&other;
-        return *this;
-    }
-
-    void Set(float ax, float ay, float az) { x = ax; y = ay; z = az; }
-    float LengthSq() const { return x * x + y * y + z * z; }
-    float LengthSquared() const { return x * x + y * y + z * z; }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
-    float Normalize() {
-        float length = Length();
-        if (length != 0.0f) {
-            float scale = 1.0f / length;
-            x *= scale;
-            y *= scale;
-            z *= scale;
-        }
-        return length;
-    }
-    float Dot(const CVector3& o) const { return x * o.x + y * o.y + z * o.z; }
-    void Cross(const CVector3& a, const CVector3& b) {
-        x = a.y * b.z - a.z * b.y;
-        y = a.z * b.x - a.x * b.z;
-        z = a.x * b.y - a.y * b.x;
-    }
-    void DotDotDot(const CVector3& a, const CVector3& b, const CVector3& c, const CVector3& v) {
-        x = a.x * v.x + a.y * v.y + a.z * v.z;
-        y = b.x * v.x + b.y * v.y + b.z * v.z;
-        z = c.x * v.x + c.y * v.y + c.z * v.z;
-    }
-    void Abs(const CVector3& o) { x = __fabs(o.x); y = __fabs(o.y); z = __fabs(o.z); }
-    CVector3& operator+=(const CVector3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    CVector3& operator-=(const CVector3& o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
-    CVector3& operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-    void Scale(const CVector3& o, float k) { x = k * o.x; y = k * o.y; z = k * o.z; }
-    void Sub(const CVector3& a, const CVector3& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
-    void Add(const CVector3& o) { x += o.x; y += o.y; z += o.z; }
-    void Unitize() {
-        float length = sqrtf(LengthSq());
-        if (length != 0.0f) {
-            x *= 1.0f / length;
-            y *= 1.0f / length;
-            z *= 1.0f / length;
-        }
-    }
-    void Constrain(const CVector3&, float);
-} __attribute__((aligned(8)));
+#include "game/CVector3.h"
 
 
 #include "game/IMovingSceneNode.h"
@@ -126,24 +51,6 @@ extern "C" void GXInitLightColor(GXLightObj*, GXColor);
 extern "C" void GXInitLightDir(GXLightObj*, float, float, float);
 extern "C" void GXInitLightDistAttn(GXLightObj*, float, float, int);
 extern "C" void GXInitLightSpot(GXLightObj*, float, int);
-
-/* inferred: SetDefaultLight's working copy of the direction, a double-pair/float union */
-struct LightDirectionView {
-    float Length() const { return sqrtf(d.v[0] * d.v[0] + d.v[1] * d.v[1] + d.v[2] * d.v[2]); }
-    void Normalize() {
-        float length = Length();
-        if (length != 0.0f) {
-            d.v[0] *= 1.0f / length;
-            d.v[1] *= 1.0f / length;
-            d.v[2] *= 1.0f / length;
-        }
-    }
-
-    union {
-        double pair[2];
-        float v[4];
-    } d;
-} __attribute__((aligned(8)));
 
 #include "game/CColor.h"
 
@@ -267,7 +174,7 @@ public:
     void UpdateDirection() {
         CVector3 dir;
         dir = m_tm.GetRow(1);
-        GXInitLightDir(&m_light, dir.x, dir.y, dir.z);
+        GXInitLightDir(&m_light, dir.d.v[0], dir.d.v[1], dir.d.v[2]);
     }
     void UpdateAttenuation() { GXInitLightDistAttn(&m_light, 0.5f * m_range, 0.15f, 2); }
     void UpdateSpot() { GXInitLightSpot(&m_light, (180.0f / 3.1415927f) * m_spotAngle, 2); }
@@ -439,7 +346,7 @@ void CLight::SetDefaultLight(EDefaultLights light, CVector3 direction, CColor co
     float r;
     float g;
     float b;
-    LightDirectionView dir;
+    CVector3 dir;
     red = color.r;
     green = color.g;
     blue = color.b;
@@ -453,8 +360,8 @@ void CLight::SetDefaultLight(EDefaultLights light, CVector3 direction, CColor co
     r /= 255.0f;
     g /= 255.0f;
     b /= 255.0f;
-    dir = *(const LightDirectionView*)&direction;
-    dir.Normalize();
+    dir = direction;
+    dir.Unitize();
     g_DefaultLights[light].direction[0] = dir.d.v[0];
     g_DefaultLights[light].direction[1] = dir.d.v[1];
     g_DefaultLights[light].direction[2] = dir.d.v[2];

@@ -26,7 +26,7 @@ public:
         return *this;
     }
     // From a game vector (by value, then x, y, z); inferred from AIFilter_soldier_movetarget, AIFilter_queries.
-    CAIFilterRealVector3& operator=(CVector3 v) { x = v.x; y = v.y; z = v.z; return *this; }
+    CAIFilterRealVector3& operator=(CVector3 v) { x = v.d.v[0]; y = v.d.v[1]; z = v.d.v[2]; return *this; }
     CAIFilterRealVector3& operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
     CAIFilterRealVector3& operator+=(const CAIFilterRealVector3& o) { x += o.x; y += o.y; z += o.z; return *this; }
     CAIFilterRealVector3& operator-=(const CAIFilterRealVector3& o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
@@ -50,7 +50,7 @@ public:
 } __attribute__((aligned(8)));
 
 // CAIFilterRealPosition's view-only inlines that need CVector3 or CAIFilterRealVector3 (declared in its header).
-inline CAIFilterRealPosition::CAIFilterRealPosition(CVector3 v) : x(v.x), y(v.y), z(v.z) {}
+inline CAIFilterRealPosition::CAIFilterRealPosition(CVector3 v) : x(v.d.v[0]), y(v.d.v[1]), z(v.d.v[2]) {}
 inline CAIFilterRealPosition& CAIFilterRealPosition::operator+=(const CAIFilterRealVector3& v) {
     x += v.x;
     y += v.y;

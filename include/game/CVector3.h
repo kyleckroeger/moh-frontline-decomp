@@ -4,10 +4,15 @@
 // rest don't state an alignment). Copies move it as two doubles (lfd/stfd pairs), as the
 // copy constructor and assignment of most matched views do.
 //
-// The fields are plain x, y, z, w. Matched views also spell them d.v[i], d.c.x or c.x
-// (a union around them); the original can't have: MWCC 1.3.2 can't reach the members of
-// an anonymous struct at all, inside the class or outside, even with gcc_extensions on.
-// Moving a file to this header rewrites those spellings.
+// Storage (question 17, ruled (B) 2026-12-07): the components live in a union member d
+// (CVector3Data: double pair[2] / float v[4] / CVector3XYZW c), because the original's one
+// out-of-line operator= (player.cpp's weak __as__) copies `d = other.d`. MWCC 1.3.2 can't
+// reach the members of an anonymous struct, so plain x/y/z names can't sit beside the union.
+// SPELLING RULE: members are spelled d.v[i] (x = d.v[0], y = d.v[1], z = d.v[2], w = d.v[3]),
+// except Set, which stores through d.c.x/y/z. The spelling is not cosmetic under MWCC: element
+// d.v[i] and member d.c.x schedule differently (plane_ctor needs Dot in d.v, box_sphere needs
+// Set in d.c). A NEW inline here must have its spelling tested over every includer
+// (one_unit), not picked by taste. Includers spell d.v[i]; d.c only where a unit needs it.
 //
 // Method bodies follow the original's weak copies where it has them, otherwise the most
 // common form among the matched views. A fragment whose own
@@ -39,7 +44,7 @@ struct CVector3Pair {
 // the original may have used a member or a typedef'd C struct to the same effect; it
 // changes neither the layout nor any mangled name.
 struct CVector3Base {
-    float x, y, z, w;
+    CVector3Data d;
 } __attribute__((aligned(8)));
 
 class CVector3 : public CVector3Base {
@@ -52,7 +57,7 @@ public:
     CVector3(float ax, float ay, float az) { Set(ax, ay, az); }                 // original (cost: see above)
     // A record's 3-float position (BPD core `position`); inferred from bsbifunc_dump and bsbifunc_mpprompt
     // (decision (i), 2026-12-06). View-only (no symbol).
-    CVector3(const float (&v)[3]) { x = v[0]; y = v[1]; z = v[2]; }
+    CVector3(const float (&v)[3]) { d.v[0] = v[0]; d.v[1] = v[1]; d.v[2] = v[2]; }
     // Inline costs (decision (al), 2026-12-07): under `-inline auto,deferred` with an inline budget CW
     // inlines a function only when its cost is at most 32; player.cpp (BeginUpdate) shows the (fff)
     // constructor and operator= out of line and the copies inlined. The (fff) constructor's body through
@@ -71,84 +76,86 @@ public:
     // earlier pair cast (`*(CVector3Pair*)this = ...`) gave lfd/stfd/lfd/stfd heap-to-heap
     // (GenerateTestSplinePath); every unit on this header compiles the same code either way.
     CVector3 operator=(const CVector3& other) {
-        *(CVector3Data*)this = *(const CVector3Data*)&other;
+        d = other.d;
         return *this;
     }
     // Assignment from a CMatrix row; the same copy as operator= (decision (al)).
     CVector3 operator=(const CVector3Base& other) {
-        *(CVector3Data*)this = *(const CVector3Data*)&other;
+        d = other.d;
         return *this;
     }
 
-    void Set(float ax, float ay, float az) { x = ax; y = ay; z = az; }
-    float LengthSq() const { return x * x + y * y + z * z; }
-    float LengthSquared() const { return x * x + y * y + z * z; }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }               // original
+    void Set(float ax, float ay, float az) { d.c.x = ax; d.c.y = ay; d.c.z = az; }
+    float LengthSq() const { return d.v[0] * d.v[0] + d.v[1] * d.v[1] + d.v[2] * d.v[2]; }
+    float LengthSquared() const { return d.v[0] * d.v[0] + d.v[1] * d.v[1] + d.v[2] * d.v[2]; }
+    float Length() const { return sqrtf(d.v[0] * d.v[0] + d.v[1] * d.v[1] + d.v[2] * d.v[2]); }               // original
     // original: returns the length; one divide, then three multiplies.
     float Normalize() {
         float length = Length();
         if (length != 0.0f) {
             float scale = 1.0f / length;
-            x *= scale;
-            y *= scale;
-            z *= scale;
+            d.v[0] *= scale;
+            d.v[1] *= scale;
+            d.v[2] *= scale;
         }
         return length;
     }
-    float Dot(const CVector3& o) const { return x * o.x + y * o.y + z * o.z; }
+    float Dot(const CVector3& o) const { return d.v[0] * o.d.v[0] + d.v[1] * o.d.v[1] + d.v[2] * o.d.v[2]; }
     void Cross(const CVector3& a, const CVector3& b) {                         // original
-        x = a.y * b.z - a.z * b.y;
-        y = a.z * b.x - a.x * b.z;
-        z = a.x * b.y - a.y * b.x;
+        d.v[0] = a.d.v[1] * b.d.v[2] - a.d.v[2] * b.d.v[1];
+        d.v[1] = a.d.v[2] * b.d.v[0] - a.d.v[0] * b.d.v[2];
+        d.v[2] = a.d.v[0] * b.d.v[1] - a.d.v[1] * b.d.v[0];
     }
     // original: each component of this is one vector's dot product with v.
     void DotDotDot(const CVector3& a, const CVector3& b, const CVector3& c, const CVector3& v) {
-        x = a.x * v.x + a.y * v.y + a.z * v.z;
-        y = b.x * v.x + b.y * v.y + b.z * v.z;
-        z = c.x * v.x + c.y * v.y + c.z * v.z;
+        d.v[0] = a.d.v[0] * v.d.v[0] + a.d.v[1] * v.d.v[1] + a.d.v[2] * v.d.v[2];
+        d.v[1] = b.d.v[0] * v.d.v[0] + b.d.v[1] * v.d.v[1] + b.d.v[2] * v.d.v[2];
+        d.v[2] = c.d.v[0] * v.d.v[0] + c.d.v[1] * v.d.v[1] + c.d.v[2] * v.d.v[2];
     }
-    void Abs(const CVector3& o) { x = __fabs(o.x); y = __fabs(o.y); z = __fabs(o.z); } // original
-    CVector3& operator+=(const CVector3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    CVector3& operator-=(const CVector3& o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
-    CVector3& operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-    void Scale(const CVector3& o, float k) { x = k * o.x; y = k * o.y; z = k * o.z; } // original
-    void Sub(const CVector3& a, const CVector3& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; } // original
-    void Add(const CVector3& o) { x += o.x; y += o.y; z += o.z; }              // original
+    void Abs(const CVector3& o) { d.v[0] = __fabs(o.d.v[0]); d.v[1] = __fabs(o.d.v[1]); d.v[2] = __fabs(o.d.v[2]); } // original
+    CVector3& operator+=(const CVector3& o) { d.v[0] += o.d.v[0]; d.v[1] += o.d.v[1]; d.v[2] += o.d.v[2]; return *this; }
+    CVector3& operator-=(const CVector3& o) { d.v[0] -= o.d.v[0]; d.v[1] -= o.d.v[1]; d.v[2] -= o.d.v[2]; return *this; }
+    CVector3& operator*=(float f) { d.v[0] *= f; d.v[1] *= f; d.v[2] *= f; return *this; }
+    void Scale(const CVector3& o, float k) { d.v[0] = k * o.d.v[0]; d.v[1] = k * o.d.v[1]; d.v[2] = k * o.d.v[2]; } // original
+    void Sub(const CVector3& a, const CVector3& b) { d.v[0] = a.d.v[0] - b.d.v[0]; d.v[1] = a.d.v[1] - b.d.v[1]; d.v[2] = a.d.v[2] - b.d.v[2]; } // original
+    void Add(const CVector3& o) { d.v[0] += o.d.v[0]; d.v[1] += o.d.v[1]; d.v[2] += o.d.v[2]; }              // original
     // Not in the original's weak copies; impact_dtor's form (its constants keep the pool order only as arguments).
-    void Add(float ax, float ay, float az) { x += ax; y += ay; z += az; }
-    void Sub(float ax, float ay, float az) { x -= ax; y -= ay; z -= az; }
+    void Add(float ax, float ay, float az) { d.v[0] += ax; d.v[1] += ay; d.v[2] += az; }
+    void Sub(float ax, float ay, float az) { d.v[0] -= ax; d.v[1] -= ay; d.v[2] -= az; }
     // Not in the original's weak copies; Soldier_object_cleanup's (UpdateAnimation) form.
-    void SetNegative(const CVector3& o) { x = -o.x; y = -o.y; z = -o.z; }
+    void SetNegative(const CVector3& o) { d.v[0] = -o.d.v[0]; d.v[1] = -o.d.v[1]; d.v[2] = -o.d.v[2]; }
     // Not in the original's weak copies; cdbgeom_triangle_line's form.
     void Unitize() {
         float length = sqrtf(LengthSq());
         if (length != 0.0f) {
-            x *= 1.0f / length;
-            y *= 1.0f / length;
-            z *= 1.0f / length;
+            d.v[0] *= 1.0f / length;
+            d.v[1] *= 1.0f / length;
+            d.v[2] *= 1.0f / length;
         }
     }
+    // View-only, declared inline and defined by AnimObjFactory (decision (z3); hC3's form).
+    inline void EndianSwap();
     void Constrain(const CVector3&, float); // a real function (Constrain__8CVector3FRC8CVector3f)
     // View-only inlines (no symbol; ruling 11, 2026-12-06), each in the form and name of the unit that uses it.
-    void Zero() { x = y = z = 0.0f; }                                        // name inferred from player_transform
-    float Dot(float ax, float ay, float az) const { return x * ax + y * ay + z * az; } // name inferred from proxtrig_point
+    void Zero() { d.v[0] = d.v[1] = d.v[2] = 0.0f; }                                        // name inferred from player_transform
+    float Dot(float ax, float ay, float az) const { return d.v[0] * ax + d.v[1] * ay + d.v[2] * az; } // name inferred from proxtrig_point
     bool IsZero() const {                                                    // name inferred from particlesystem_emit
         bool zero = (float)__fabs(LengthSq()) < 1e-6f;
         return zero;
     }
     void Lerp(const CVector3& a, const CVector3& b, float t) {              // name inferred from animmot
-        float ax = a.x;
-        x = t * (b.x - ax) + ax;
-        float ay = a.y;
-        y = t * (b.y - ay) + ay;
-        float az = a.z;
-        z = t * (b.z - az) + az;
+        float ax = a.d.v[0];
+        d.v[0] = t * (b.d.v[0] - ax) + ax;
+        float ay = a.d.v[1];
+        d.v[1] = t * (b.d.v[1] - ay) + ay;
+        float az = a.d.v[2];
+        d.v[2] = t * (b.d.v[2] - az) + az;
     }
-    float& operator[](int i) { return (&x)[i]; }                            // inferred from box_pointdist, box_linedist
-    const float& operator[](int i) const { return (&x)[i]; }
+    float& operator[](int i) { return d.v[i]; }                            // inferred from box_pointdist, box_linedist
+    const float& operator[](int i) const { return d.v[i]; }
 } __attribute__((aligned(8)));
 
 // Not in the original's weak copies; the form of every matched unit on this header that uses it.
-inline CVector3 operator*(float k, const CVector3& v) { return CVector3(k * v.x, k * v.y, k * v.z); }
+inline CVector3 operator*(float k, const CVector3& v) { return CVector3(k * v.d.v[0], k * v.d.v[1], k * v.d.v[2]); }
 
 #endif

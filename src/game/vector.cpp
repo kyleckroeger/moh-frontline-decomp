@@ -16,7 +16,7 @@ void MathSinCos(long, float*, float*);
 
 
 void CVector3::Constrain(const CVector3& target, float cosLimit) {
-    float cosAngle = x * target.x + y * target.y + z * target.z;
+    float cosAngle = d.v[0] * target.d.v[0] + d.v[1] * target.d.v[1] + d.v[2] * target.d.v[2];
 
     if (cosAngle < cosLimit) {
         float limit = acos(cosLimit);

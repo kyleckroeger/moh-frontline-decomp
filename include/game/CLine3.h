@@ -36,18 +36,18 @@ public:
     void SetSE(CVector3 start, CVector3 end) {
         m_start = start;
         m_end = end;
-        m_dir.x = m_end.x - m_start.x;
-        m_dir.y = m_end.y - m_start.y;
-        m_dir.z = m_end.z - m_start.z;
+        m_dir.d.v[0] = m_end.d.v[0] - m_start.d.v[0];
+        m_dir.d.v[1] = m_end.d.v[1] - m_start.d.v[1];
+        m_dir.d.v[2] = m_end.d.v[2] - m_start.d.v[2];
         m_lengthValid = 0;
         m_lengthSqValid = 0;
     }
     void SetSD(CVector3 start, CVector3 dir) {
         m_start = start;
         m_dir = dir;
-        m_end.x = start.x + dir.x;
-        m_end.y = start.y + dir.y;
-        m_end.z = start.z + dir.z;
+        m_end.d.v[0] = start.d.v[0] + dir.d.v[0];
+        m_end.d.v[1] = start.d.v[1] + dir.d.v[1];
+        m_end.d.v[2] = start.d.v[2] + dir.d.v[2];
         m_lengthValid = 0;
         m_lengthSqValid = 0;
     }

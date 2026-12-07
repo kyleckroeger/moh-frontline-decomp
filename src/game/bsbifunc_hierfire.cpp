@@ -109,7 +109,7 @@ void BIFunc_HierObjectGetAimAngle(int** stack, void* object) {
     else
         aim = tank->m_aimTarget;
     target = aim;
-    target.z += height;
+    target.d.v[2] += height;
     sub->GetRightward(rightward);
     if (tilt) {
         sub->GetForward(forward);

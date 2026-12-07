@@ -129,12 +129,6 @@ static void LLCharObjCompositeMorph(float* weights, AnimMotFrameList_t* list) {
         CompositeFrame(weights, &list->frames[i]);
 }
 
-/* inferred: a single-use assigning inline (name and body inferred). The original's last
-   stack slot holds a dead copy of the view position below the argument copies, so
-   'left = view' ran inside an inline that copied the vector through a local (the
-   second-level Assign form accepted 2026-11-12, with the shared header's reference
-   operator=). */
-inline void Assign(CVector3& d, const CVector3& s) { CVector3 t = s; d = t; }
 
 
 
@@ -194,16 +188,15 @@ void CAnimMorph::Draw(CDrawContext& context) {
             DMRenderSetFlags(&m_render, 1);
         CMatrix* world = (CMatrix*)(context.m_localToWorld);
         CVector3 position;
-        position.x = world->pos.x;
-        position.y = world->pos.y;
-        position.z = world->pos.z;
+        position.d.v[0] = world->pos.d.v[0];
+        position.d.v[1] = world->pos.d.v[1];
+        position.d.v[2] = world->pos.d.v[2];
         CVector3 view;
         context.m_worldToCamera->TransformPoint(view, position);
-        CVector3 left;
-        Assign(left, view);
-        left.x -= 1.0f;
+        CVector3 left = view;
+        left.d.v[0] -= 1.0f;
         CVector3 right = view;
-        right.x += 1.0f;
+        right.d.v[0] += 1.0f;
         CVector4 a;
         context.m_cameraToClip->Transform(a, left);
         CVector4 b;

@@ -77,7 +77,7 @@ inline void CStaticObject::BeginScriptMotionUpdate(float) {
         TriggerScriptEvent(m_moveEvent, 0, false);
         m_moveTime = 0.0f;
         m_scriptMove = false;
-        m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
+        m_velocity.d.v[0] = m_velocity.d.v[1] = m_velocity.d.v[2] = 0.0f;
     }
     if (m_scriptTurn) {
         m_animRotation.Normalize();
@@ -109,28 +109,28 @@ void CStaticObject::BeginPathMotionUpdate(float) {
 
 void CStaticObject::AttemptPathMotionUpdate(float dt) {
     CVector3 dir;
-    dir.x = m_pathDest.x - m_pathPosition.x;
-    dir.y = m_pathDest.y - m_pathPosition.y;
-    dir.z = m_pathDest.z - m_pathPosition.z;
-    float length = sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
+    dir.d.v[0] = m_pathDest.d.v[0] - m_pathPosition.d.v[0];
+    dir.d.v[1] = m_pathDest.d.v[1] - m_pathPosition.d.v[1];
+    dir.d.v[2] = m_pathDest.d.v[2] - m_pathPosition.d.v[2];
+    float length = sqrtf(dir.d.v[0] * dir.d.v[0] + dir.d.v[1] * dir.d.v[1] + dir.d.v[2] * dir.d.v[2]);
     if (length != 0.0f) {
         float inv = 1.0f / length;
-        dir.x *= inv;
-        dir.y *= inv;
-        dir.z *= inv;
+        dir.d.v[0] *= inv;
+        dir.d.v[1] *= inv;
+        dir.d.v[2] *= inv;
     }
     if (!m_noSteer) {
         CVector3 right;
         CVector3 v;
         CVector3 up;
         v = m_matrix.GetFront();
-        float yaw = MathFunAtan2F(v.x, v.y);
-        MathFunRotateAboutZ(&v.x, &v.y, -yaw);
-        float pitch = MathFunAtan2F(-v.z, v.y);
+        float yaw = MathFunAtan2F(v.d.v[0], v.d.v[1]);
+        MathFunRotateAboutZ(&v.d.v[0], &v.d.v[1], -yaw);
+        float pitch = MathFunAtan2F(-v.d.v[2], v.d.v[1]);
         v = dir;
-        float targetYaw = MathFunAtan2F(v.x, v.y);
-        MathFunRotateAboutZ(&v.x, &v.y, -targetYaw);
-        float targetPitch = MathFunAtan2F(-v.z, v.y);
+        float targetYaw = MathFunAtan2F(v.d.v[0], v.d.v[1]);
+        MathFunRotateAboutZ(&v.d.v[0], &v.d.v[1], -targetYaw);
+        float targetPitch = MathFunAtan2F(-v.d.v[2], v.d.v[1]);
         float turn = MathFunNormalizeAngleNegativePiToPi(targetYaw - yaw);
         if (turn < -0.008726646f) {
             if (m_yawRate > 0.0f) {
@@ -199,9 +199,9 @@ void CStaticObject::AttemptPathMotionUpdate(float dt) {
         right = m_matrix.GetRight();
         v = m_matrix.GetFront();
         up = m_matrix.GetUp();
-        MathFunRotateAboutZ(&right.x, &right.y, -m_yawRate);
-        MathFunRotateAboutZ(&v.x, &v.y, -m_yawRate);
-        MathFunRotateAboutZ(&up.x, &up.y, -m_yawRate);
+        MathFunRotateAboutZ(&right.d.v[0], &right.d.v[1], -m_yawRate);
+        MathFunRotateAboutZ(&v.d.v[0], &v.d.v[1], -m_yawRate);
+        MathFunRotateAboutZ(&up.d.v[0], &up.d.v[1], -m_yawRate);
         m_matrix.SetRight(right);
         m_matrix.SetFront(v);
         m_matrix.SetUp(up);
@@ -225,15 +225,15 @@ void CStaticObject::AttemptPathMotionUpdate(float dt) {
     }
     if (m_noSteer) {
         float step = m_speed * dt;
-        dir.x *= step;
-        dir.y *= step;
-        dir.z *= step;
+        dir.d.v[0] *= step;
+        dir.d.v[1] *= step;
+        dir.d.v[2] *= step;
     } else {
         float step = m_speed * dt;
         const CVector3& front = m_matrix.GetFront();
-        dir.x = step * front.x;
-        dir.y = step * front.y;
-        dir.z = step * front.z;
+        dir.d.v[0] = step * front.d.v[0];
+        dir.d.v[1] = step * front.d.v[1];
+        dir.d.v[2] = step * front.d.v[2];
     }
     dir += m_pathPosition;
     m_matrix.SetPos(dir);
@@ -242,26 +242,26 @@ void CStaticObject::AttemptPathMotionUpdate(float dt) {
         CVector3 min;
         CVector3 max;
         m_worldVolume->GetExtents(min, max);
-        MinX(this)->m_value = min.x;
-        MinY(this)->m_value = min.y;
-        MaxX(this)->m_value = max.x;
-        MaxY(this)->m_value = max.y;
+        MinX(this)->m_value = min.d.v[0];
+        MinY(this)->m_value = min.d.v[1];
+        MaxX(this)->m_value = max.d.v[0];
+        MaxY(this)->m_value = max.d.v[1];
     } else {
         CVector3 position;
         GetPosition(position);
-        MinX(this)->m_value = position.x;
-        MinY(this)->m_value = position.y;
-        MaxX(this)->m_value = position.x;
-        MaxY(this)->m_value = position.y;
+        MinX(this)->m_value = position.d.v[0];
+        MinY(this)->m_value = position.d.v[1];
+        MaxX(this)->m_value = position.d.v[0];
+        MaxY(this)->m_value = position.d.v[1];
     }
 }
 
 void CStaticObject::AttemptAnimMotionUpdate(float dt) {
     if (m_keyCount && m_keyFrames) {
         CVector3 delta;
-        delta.x = dt * m_velocity.x;
-        delta.y = dt * m_velocity.y;
-        delta.z = dt * m_velocity.z;
+        delta.d.v[0] = dt * m_velocity.d.v[0];
+        delta.d.v[1] = dt * m_velocity.d.v[1];
+        delta.d.v[2] = dt * m_velocity.d.v[2];
         CQuaternion rotation;
         rotation.Slerp(m_targetRotation, m_rotation, dt * m_rotationRate);
         rotation.GetMatrix(m_matrix);
@@ -273,17 +273,17 @@ void CStaticObject::AttemptAnimMotionUpdate(float dt) {
         CVector3 min;
         CVector3 max;
         m_worldVolume->GetExtents(min, max);
-        MinX(this)->m_value = min.x;
-        MinY(this)->m_value = min.y;
-        MaxX(this)->m_value = max.x;
-        MaxY(this)->m_value = max.y;
+        MinX(this)->m_value = min.d.v[0];
+        MinY(this)->m_value = min.d.v[1];
+        MaxX(this)->m_value = max.d.v[0];
+        MaxY(this)->m_value = max.d.v[1];
     } else {
         CVector3 position;
         GetPosition(position);
-        MinX(this)->m_value = position.x;
-        MinY(this)->m_value = position.y;
-        MaxX(this)->m_value = position.x;
-        MaxY(this)->m_value = position.y;
+        MinX(this)->m_value = position.d.v[0];
+        MinY(this)->m_value = position.d.v[1];
+        MaxX(this)->m_value = position.d.v[0];
+        MaxY(this)->m_value = position.d.v[1];
     }
 }
 
@@ -293,12 +293,12 @@ void CStaticObject::AttemptScriptMotionUpdate(float dt) {
     float valueStep = dt;
     float value = m_value1b4;
     CVector3 delta;
-    delta.x = delta.y = delta.z = 0.0f;
+    delta.d.v[0] = delta.d.v[1] = delta.d.v[2] = 0.0f;
     if (m_scriptMove) {
         moveStep = m_moveTime < dt ? m_moveTime : dt;
-        delta.x = moveStep * m_velocity.x;
-        delta.y = moveStep * m_velocity.y;
-        delta.z = moveStep * m_velocity.z;
+        delta.d.v[0] = moveStep * m_velocity.d.v[0];
+        delta.d.v[1] = moveStep * m_velocity.d.v[1];
+        delta.d.v[2] = moveStep * m_velocity.d.v[2];
     }
     if (m_scriptTurn) {
         turnStep = m_turnTime < dt ? m_turnTime : dt;
@@ -331,17 +331,17 @@ void CStaticObject::AttemptScriptMotionUpdate(float dt) {
         CVector3 min;
         CVector3 max;
         m_worldVolume->GetExtents(min, max);
-        MinX(this)->m_value = min.x;
-        MinY(this)->m_value = min.y;
-        MaxX(this)->m_value = max.x;
-        MaxY(this)->m_value = max.y;
+        MinX(this)->m_value = min.d.v[0];
+        MinY(this)->m_value = min.d.v[1];
+        MaxX(this)->m_value = max.d.v[0];
+        MaxY(this)->m_value = max.d.v[1];
     } else {
         CVector3 position;
         GetPosition(position);
-        MinX(this)->m_value = position.x;
-        MinY(this)->m_value = position.y;
-        MaxX(this)->m_value = position.x;
-        MaxY(this)->m_value = position.y;
+        MinX(this)->m_value = position.d.v[0];
+        MinY(this)->m_value = position.d.v[1];
+        MaxX(this)->m_value = position.d.v[0];
+        MaxY(this)->m_value = position.d.v[1];
     }
 }
 
@@ -358,29 +358,29 @@ void CStaticObject::BeginUpdate(float dt) {
         CVector3 min;
         CVector3 max;
         m_worldVolume->GetExtents(min, max);
-        MinX(this)->m_value = min.x - 0.015625f;
-        MinY(this)->m_value = min.y - 0.015625f;
-        MaxX(this)->m_value = 0.015625f + max.x;
-        MaxY(this)->m_value = 0.015625f + max.y;
+        MinX(this)->m_value = min.d.v[0] - 0.015625f;
+        MinY(this)->m_value = min.d.v[1] - 0.015625f;
+        MaxX(this)->m_value = 0.015625f + max.d.v[0];
+        MaxY(this)->m_value = 0.015625f + max.d.v[1];
     } else {
         CVector3 position;
         GetPosition(position);
-        MinX(this)->m_value = position.x - 0.015625f;
-        MinY(this)->m_value = position.y - 0.015625f;
-        MaxX(this)->m_value = 0.015625f + position.x;
-        MaxY(this)->m_value = 0.015625f + position.y;
+        MinX(this)->m_value = position.d.v[0] - 0.015625f;
+        MinY(this)->m_value = position.d.v[1] - 0.015625f;
+        MaxX(this)->m_value = 0.015625f + position.d.v[0];
+        MaxY(this)->m_value = 0.015625f + position.d.v[1];
     }
 }
 
 /* inferred inline helper */
 inline void LerpTo(CVector3& r, const CVector3& a, const CVector3& b, float t) {
     float fx, fy, fz;
-    fx = a.x;
-    fy = a.y;
-    fz = a.z;
-    r.x = fx + t * (b.x - fx);
-    r.y = fy + t * (b.y - fy);
-    r.z = fz + t * (b.z - fz);
+    fx = a.d.v[0];
+    fy = a.d.v[1];
+    fz = a.d.v[2];
+    r.d.v[0] = fx + t * (b.d.v[0] - fx);
+    r.d.v[1] = fy + t * (b.d.v[1] - fy);
+    r.d.v[2] = fz + t * (b.d.v[2] - fz);
 }
 
 void CStaticObject::BeginAnimMotionUpdate(float dt) {
@@ -425,19 +425,19 @@ void CStaticObject::BeginAnimMotionUpdate(float dt) {
         rotation.Slerp(target, current, t);
         if (m_transformDelta) {
             m_keyRotation.Rotate(pos, pos);
-            pos.x += m_keyOffset.x;
-            pos.y += m_keyOffset.y;
-            pos.z += m_keyOffset.z;
+            pos.d.v[0] += m_keyOffset.d.v[0];
+            pos.d.v[1] += m_keyOffset.d.v[1];
+            pos.d.v[2] += m_keyOffset.d.v[2];
             rotation.Multiply(m_keyRotation);
         }
-        m_velocity.x = pos.x - m_position.x;
+        m_velocity.d.v[0] = pos.d.v[0] - m_position.d.v[0];
         float rate = 1.0f / dt;
-        m_velocity.y = pos.y - m_position.y;
-        m_velocity.z = pos.z - m_position.z;
+        m_velocity.d.v[1] = pos.d.v[1] - m_position.d.v[1];
+        m_velocity.d.v[2] = pos.d.v[2] - m_position.d.v[2];
         m_targetRotation = rotation;
-        m_velocity.x *= rate;
-        m_velocity.y *= rate;
-        m_velocity.z *= rate;
+        m_velocity.d.v[0] *= rate;
+        m_velocity.d.v[1] *= rate;
+        m_velocity.d.v[2] *= rate;
         m_rotationRate = rate;
     }
 }

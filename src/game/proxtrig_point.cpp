@@ -47,9 +47,9 @@ static inline void Dots(float& d0, float& d1, float& d2, const CVector3& r0, con
 static inline void ToLocal(const CMatrix& m, const CVector3& point, float& d0, float& d1, float& d2) {
     CVector3 pos;
     pos = m.GetRow(3);
-    float dy = point.y - pos.y;
-    float dx = point.x - pos.x;
-    float dz = point.z - pos.z;
+    float dy = point.d.v[1] - pos.d.v[1];
+    float dx = point.d.v[0] - pos.d.v[0];
+    float dz = point.d.v[2] - pos.d.v[2];
     Dots(d0, d1, d2, m.GetRow(0), m.GetRow(1), m.GetRow(2), dx, dy, dz);
 }
 
@@ -65,9 +65,9 @@ bool IsPointInTrigger(const CVector3& point, const TriggerObject_struct* trigger
     float top;
     switch (core->shape) {
     case 0: {
-        dx = point.x - center.x;
-        dy = point.y - center.y;
-        dz = point.z - center.z;
+        dx = point.d.v[0] - center.d.v[0];
+        dy = point.d.v[1] - center.d.v[1];
+        dz = point.d.v[2] - center.d.v[2];
         radius = core->size[0] / 16.0f;
         if (dx * dx + dy * dy + dz * dz > radius * radius)
             result = false;
@@ -77,10 +77,10 @@ bool IsPointInTrigger(const CVector3& point, const TriggerObject_struct* trigger
     }
     case 1: {
         radius = core->size[0] / 16.0f;
-        dy = point.y - center.y;
-        dx = point.x - center.x;
+        dy = point.d.v[1] - center.d.v[1];
+        dx = point.d.v[0] - center.d.v[0];
         bottom = core->size[2] / 16.0f;
-        dz = point.z - center.z;
+        dz = point.d.v[2] - center.d.v[2];
         top = core->size[1] / 16.0f;
         if (dx * dx + dy * dy > radius * radius)
             result = false;

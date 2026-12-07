@@ -81,9 +81,9 @@ void CAISoldierDoodad::FireAtCurrentTarget(float spread) {
     CVector3 origin;
     origin = emitter.GetPos();
     CVector3 direction;
-    direction.x = target.x - origin.x;
-    direction.y = target.y - origin.y;
-    direction.z = target.z - origin.z;
+    direction.d.v[0] = target.x - origin.d.v[0];
+    direction.d.v[1] = target.y - origin.d.v[1];
+    direction.d.v[2] = target.z - origin.d.v[2];
     if (m_soldier->FireWeapon(m_soldier->m_currentWeapon, origin, direction, spread))
         ((CAISoldierObject*)filter->m_aiObject)->m_flags |= 1;
 }

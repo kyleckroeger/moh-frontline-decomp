@@ -28,9 +28,9 @@ struct BSObject;
 class CAIFilterRealPosition : public CVector3 {
 public:
     CAIFilterRealPosition& operator=(CVector3 v) {
-        x = v.x;
-        y = v.y;
-        z = v.z;
+        d.v[0] = v.d.v[0];
+        d.v[1] = v.d.v[1];
+        d.v[2] = v.d.v[2];
         return *this;
     }
 };
@@ -161,8 +161,8 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             }
             node->GetPosition(targetPos);
             isFloat = true;
-            float dx = selfPos.x - targetPos.x;
-            float dy = selfPos.y - targetPos.y;
+            float dx = selfPos.d.v[0] - targetPos.d.v[0];
+            float dy = selfPos.d.v[1] - targetPos.d.v[1];
             fresult = sqrtf(dx * dx + dy * dy);
         }
         break;
@@ -181,7 +181,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             node->GetPosition(targetPos);
             isFloat = true;
             selfPos -= targetPos;
-            fresult = sqrtf(selfPos.x * selfPos.x + selfPos.y * selfPos.y + selfPos.z * selfPos.z);
+            fresult = sqrtf(selfPos.d.v[0] * selfPos.d.v[0] + selfPos.d.v[1] * selfPos.d.v[1] + selfPos.d.v[2] * selfPos.d.v[2]);
         }
         break;
     case 12:
@@ -198,8 +198,8 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             }
             node->GetPosition(targetPos);
             isFloat = true;
-            float dx = selfPos.x - targetPos.x;
-            float dy = selfPos.y - targetPos.y;
+            float dx = selfPos.d.v[0] - targetPos.d.v[0];
+            float dy = selfPos.d.v[1] - targetPos.d.v[1];
             fresult = dx * dx + dy * dy;
         }
         break;
@@ -217,9 +217,9 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             }
             node->GetPosition(targetPos);
             isFloat = true;
-            float dx = selfPos.x - targetPos.x;
-            float dy = selfPos.y - targetPos.y;
-            float dz = selfPos.z - targetPos.z;
+            float dx = selfPos.d.v[0] - targetPos.d.v[0];
+            float dy = selfPos.d.v[1] - targetPos.d.v[1];
+            float dz = selfPos.d.v[2] - targetPos.d.v[2];
             fresult = dx * dx + dy * dy + dz * dz;
         }
         break;
@@ -262,7 +262,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             self->GetPosition(selfPos);
             node->GetPosition(targetPos);
             isFloat = true;
-            fresult = targetPos.z - selfPos.z;
+            fresult = targetPos.d.v[2] - selfPos.d.v[2];
         }
         break;
     case 17: {
@@ -272,8 +272,8 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         self->GetPosition(selfPos);
         guess -= selfPos;
         self->GetRightward(right);
-        float facing = MathFunAtan2F(-right.y, right.x);
-        fresult = MathFunNormalizeAngleNegativePiToPi(MathFunAtan2F(guess.x, guess.y) - facing);
+        float facing = MathFunAtan2F(-right.d.v[1], right.d.v[0]);
+        fresult = MathFunNormalizeAngleNegativePiToPi(MathFunAtan2F(guess.d.v[0], guess.d.v[1]) - facing);
         isFloat = true;
         break;
     }
@@ -284,13 +284,13 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         self->GetAIDoodad()->m_filter->GetTargetGuessPosition(guess);
         self->GetPosition(selfPos);
         self->GetRightward(right);
-        float facing = MathFunAtan2F(-right.y, right.x);
+        float facing = MathFunAtan2F(-right.d.v[1], right.d.v[0]);
         self->GetForward(forward);
-        MathFunRotateAboutZ(&forward.x, &forward.y, -facing);
+        MathFunRotateAboutZ(&forward.d.v[0], &forward.d.v[1], -facing);
         guess -= selfPos;
-        MathFunRotateAboutZ(&guess.x, &guess.y, -MathFunAtan2F(guess.x, guess.y));
-        float pitch = MathFunAtan2F(-forward.z, forward.y);
-        fresult = MathFunNormalizeAngleNegativePiToPi(MathFunAtan2F(-guess.z, guess.y) - pitch);
+        MathFunRotateAboutZ(&guess.d.v[0], &guess.d.v[1], -MathFunAtan2F(guess.d.v[0], guess.d.v[1]));
+        float pitch = MathFunAtan2F(-forward.d.v[2], forward.d.v[1]);
+        fresult = MathFunNormalizeAngleNegativePiToPi(MathFunAtan2F(-guess.d.v[2], guess.d.v[1]) - pitch);
         isFloat = true;
         break;
     }
@@ -298,13 +298,13 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         CVector3 right;
         ScriptDataView* data = (ScriptDataView*)((BSObject*)self->GetScriptObject())->basic->GetScriptData();
         self->GetPosition(selfPos);
-        targetPos.x = data->x;
-        targetPos.y = data->y;
-        targetPos.z = data->z;
+        targetPos.d.v[0] = data->x;
+        targetPos.d.v[1] = data->y;
+        targetPos.d.v[2] = data->z;
         targetPos -= selfPos;
         self->GetRightward(right);
-        float facing = MathFunAtan2F(-right.y, right.x);
-        fresult = MathFunNormalizeAngleNegativePiToPi(MathFunAtan2F(targetPos.x, targetPos.y) - facing);
+        float facing = MathFunAtan2F(-right.d.v[1], right.d.v[0]);
+        fresult = MathFunNormalizeAngleNegativePiToPi(MathFunAtan2F(targetPos.d.v[0], targetPos.d.v[1]) - facing);
         isFloat = true;
         break;
     }
@@ -313,12 +313,12 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         if (self)
             filter = self->GetAIDoodad()->m_filter;
         CAIObject* ai = filter->m_aiObject;
-        { float z = ai->position.z; float y = ai->position.y; float x = ai->position.x; pos.Set(x, y, z); }
+        { float z = ai->position.d.v[2]; float y = ai->position.d.v[1]; float x = ai->position.d.v[0]; pos.Set(x, y, z); }
         self->GetPosition(selfPos);
         pos -= selfPos;
         self->GetRightward(right);
-        float facing = MathFunAtan2F(-right.y, right.x);
-        fresult = MathFunNormalizeAngleNegativePiToPi(MathFunAtan2F(pos.x, pos.y) - facing);
+        float facing = MathFunAtan2F(-right.d.v[1], right.d.v[0]);
+        fresult = MathFunNormalizeAngleNegativePiToPi(MathFunAtan2F(pos.d.v[0], pos.d.v[1]) - facing);
         isFloat = true;
         break;
     }
@@ -334,8 +334,8 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             start = targetPos;
             node->GetPosition(targetPos);
             pos = targetPos;
-            start.z += value;
-            pos.z += 0.8f;
+            start.d.v[2] += value;
+            pos.d.v[2] += 0.8f;
             iresult = !CheckVisionLine(start, pos, 0);
         }
         break;
@@ -351,11 +351,11 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
                     node = basic->GetSceneNode();
                 if (node) {
                     CAIObject* ai = f->m_aiObject;
-                    { float z = ai->lookPoint.z; float y = ai->lookPoint.y; float x = ai->lookPoint.x; pos.Set(x, y, z); }
-                    selfPos.Set(pos.x, pos.y, pos.z);
+                    { float z = ai->lookPoint.d.v[2]; float y = ai->lookPoint.d.v[1]; float x = ai->lookPoint.d.v[0]; pos.Set(x, y, z); }
+                    selfPos.Set(pos.d.v[0], pos.d.v[1], pos.d.v[2]);
                     node->GetPosition(targetPos);
                     selfPos -= targetPos;
-                    fresult = sqrtf(selfPos.x * selfPos.x + selfPos.y * selfPos.y + selfPos.z * selfPos.z);
+                    fresult = sqrtf(selfPos.d.v[0] * selfPos.d.v[0] + selfPos.d.v[1] * selfPos.d.v[1] + selfPos.d.v[2] * selfPos.d.v[2]);
                 }
             }
         }
@@ -365,7 +365,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         if (self->AsSoldierObject()) {
             CAIObject* ai = GetFilter(self)->m_aiObject;
             if (ai->lookPointSet) {
-                { float z = ai->lookPoint.z; float y = ai->lookPoint.y; float x = ai->lookPoint.x; pos.Set(x, y, z); }
+                { float z = ai->lookPoint.d.v[2]; float y = ai->lookPoint.d.v[1]; float x = ai->lookPoint.d.v[0]; pos.Set(x, y, z); }
                 iresult = ai->IsObjectInLineOfSight(pos, value, false);
             }
         }
@@ -437,19 +437,19 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             node->GetForward(forward);
             node->GetPosition(other);
             CVector3 d;
-            d.x = selfPos.x - other.x;
-            d.y = selfPos.y - other.y;
-            d.z = selfPos.z - other.z;
-            float length = sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
+            d.d.v[0] = selfPos.d.v[0] - other.d.v[0];
+            d.d.v[1] = selfPos.d.v[1] - other.d.v[1];
+            d.d.v[2] = selfPos.d.v[2] - other.d.v[2];
+            float length = sqrtf(d.d.v[0] * d.d.v[0] + d.d.v[1] * d.d.v[1] + d.d.v[2] * d.d.v[2]);
             if (length != 0.0f) {
                 float scale = 1.0f / length;
-                d.x *= scale;
-                d.y *= scale;
+                d.d.v[0] *= scale;
+                d.d.v[1] *= scale;
             }
             isFloat = true;
-            float dot = d.x;
-            dot *= forward.x;
-            dot += d.y * forward.y;
+            float dot = d.d.v[0];
+            dot *= forward.d.v[0];
+            dot += d.d.v[1] * forward.d.v[1];
             fresult = dot;
         } else {
             isFloat = true;
@@ -467,10 +467,10 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             self->GetForward(forward);
             self->GetPosition(selfPos);
             node->GetPosition(other);
-            float dot = other.x - selfPos.x;
-            dot *= forward.x;
-            float dy = other.y - selfPos.y;
-            dot += dy * forward.y;
+            float dot = other.d.v[0] - selfPos.d.v[0];
+            dot *= forward.d.v[0];
+            float dy = other.d.v[1] - selfPos.d.v[1];
+            dot += dy * forward.d.v[1];
             iresult = dot < 0.0f;
         }
         break;
@@ -486,19 +486,19 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             self->GetPosition(selfPos);
             node->GetPosition(other);
             CVector3 d;
-            d.x = selfPos.x - other.x;
-            d.y = selfPos.y - other.y;
-            d.z = selfPos.z - other.z;
-            float length = sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
+            d.d.v[0] = selfPos.d.v[0] - other.d.v[0];
+            d.d.v[1] = selfPos.d.v[1] - other.d.v[1];
+            d.d.v[2] = selfPos.d.v[2] - other.d.v[2];
+            float length = sqrtf(d.d.v[0] * d.d.v[0] + d.d.v[1] * d.d.v[1] + d.d.v[2] * d.d.v[2]);
             if (length != 0.0f) {
                 float scale = 1.0f / length;
-                d.x *= scale;
-                d.y *= scale;
+                d.d.v[0] *= scale;
+                d.d.v[1] *= scale;
             }
             isFloat = true;
-            float dot = d.x;
-            dot *= right.x;
-            dot += d.y * right.y;
+            float dot = d.d.v[0];
+            dot *= right.d.v[0];
+            dot += d.d.v[1] * right.d.v[1];
             fresult = dot;
         } else {
             isFloat = true;

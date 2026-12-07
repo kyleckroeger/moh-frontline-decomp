@@ -326,9 +326,9 @@ void CSoldierObject::UpdateAI(float dt) {
     up = m_aimMatrix.GetUp();
     CVector3 pos;
     GetPosition(pos);
-    right *= m_aimOffset.x;
-    front *= m_aimOffset.y;
-    up *= m_aimOffset.z;
+    right *= m_aimOffset.d.v[0];
+    front *= m_aimOffset.d.v[1];
+    up *= m_aimOffset.d.v[2];
     pos += right;
     pos += front;
     pos += up;

@@ -123,13 +123,13 @@ void BIFunc_SetObjInfo(int** stack, void* object) {
                     AIObjectView* ai;
 
                     node->GetPosition(position);
-                    float z = position.z += 0.5f;
-                    float y = position.y;
-                    float x = position.x;
+                    float z = position.d.v[2] += 0.5f;
+                    float y = position.d.v[1];
+                    float x = position.d.v[0];
                     ai = (AIObjectView*)holder->m_aiObject;
-                    ai->lookPoint.x = x;
-                    ai->lookPoint.y = y;
-                    ai->lookPoint.z = z;
+                    ai->lookPoint.d.v[0] = x;
+                    ai->lookPoint.d.v[1] = y;
+                    ai->lookPoint.d.v[2] = z;
                     ai->lookPointSet = true;
                 }
             }

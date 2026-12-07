@@ -221,9 +221,9 @@ void BIFunc_GetSoundInfo(int** stack, void*) {
         y = core->position[1];
         x = core->position[0];
 
-        position.x = x;
-        position.y = y;
-        position.z = z;
+        position.d.v[0] = x;
+        position.d.v[1] = y;
+        position.d.v[2] = z;
         break;
     }
     }
@@ -241,7 +241,7 @@ void BIFunc_GetSoundInfo(int** stack, void*) {
         if (player) {
             player->GetPosition(listener);
         } else {
-            listener.x = listener.y = listener.z = 0.0f;
+            listener.d.v[0] = listener.d.v[1] = listener.d.v[2] = 0.0f;
         }
         position -= listener;
         result = 256.0f * sqrtf(position.LengthSq());

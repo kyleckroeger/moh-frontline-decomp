@@ -59,16 +59,16 @@ static CMatrix _Mat_Unit(true);
 
 void CMatrix::BuildScale(CVector3 scale) {
     Ident();
-    right.x = scale.x;
-    front.y = scale.y;
-    up.z = scale.z;
+    right.d.v[0] = scale.d.v[0];
+    front.d.v[1] = scale.d.v[1];
+    up.d.v[2] = scale.d.v[2];
 }
 
 void CMatrix::BuildScale(float scale) {
     Ident();
-    up.z = scale;
-    front.y = scale;
-    right.x = scale;
+    up.d.v[2] = scale;
+    front.d.v[1] = scale;
+    right.d.v[0] = scale;
 }
 
 asm CMatrix& CMatrix::operator=(const CMatrix& m) {

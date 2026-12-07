@@ -55,10 +55,10 @@ extern CScene g_scene;
    local after the x component (its load is then numbered as an inline
    local and coloured first, as in the original) */
 static inline void UpCross(CVector3& up, const CVector3& right, const CVector3& dir) {
-    up.x = right.y * dir.z - right.z * dir.y;
-    float rx = right.x;
-    up.y = right.z * dir.x - rx * dir.z;
-    up.z = rx * dir.y - right.y * dir.x;
+    up.d.v[0] = right.d.v[1] * dir.d.v[2] - right.d.v[2] * dir.d.v[1];
+    float rx = right.d.v[0];
+    up.d.v[1] = right.d.v[2] * dir.d.v[0] - rx * dir.d.v[2];
+    up.d.v[2] = rx * dir.d.v[1] - right.d.v[1] * dir.d.v[0];
 }
 
 
@@ -116,7 +116,7 @@ void CSoldierObject::UpdateAnimation(float dt) {
                 previous = m_rootMotion;
                 offset = m_matrices[skeleton->bones[node].boneIndex].GetPos();
                 offset -= m_matrices[0].GetPos();
-                offset.z = 0.0f;
+                offset.d.v[2] = 0.0f;
                 m_tm.TransformVector(velocity, offset);
                 m_rootMotion = velocity;
                 if (m_headTransState == 1) {
@@ -170,8 +170,8 @@ void CSoldierObject::UpdateAnimation(float dt) {
                     CVector3 front;
                     front = body.GetFront();
                     flat = dir;
-                    flat.z = 0.0f;
-                    front.z = 0.0f;
+                    flat.d.v[2] = 0.0f;
+                    front.d.v[2] = 0.0f;
                     front.Normalize();
                     flat.Normalize();
                     /* the reflection of flat off the body's front: the dot product is
@@ -179,29 +179,29 @@ void CSoldierObject::UpdateAnimation(float dt) {
                        sum, as in the original) and front.x is kept in fx from the test */
                     const CVector3& cf = flat;
                     float fx;
-                    if (cf.x * (fx = front.x) + cf.y * front.y + cf.z * front.z < 0.0f) {
-                        flat += ((cf.x * fx + cf.y * front.y + cf.z * front.z) * -2.0f) * CVector3(fx, front.y, front.z);
-                        scale = dir.x * dir.x + dir.y * dir.y;
+                    if (cf.d.v[0] * (fx = front.d.v[0]) + cf.d.v[1] * front.d.v[1] + cf.d.v[2] * front.d.v[2] < 0.0f) {
+                        flat += ((cf.d.v[0] * fx + cf.d.v[1] * front.d.v[1] + cf.d.v[2] * front.d.v[2]) * -2.0f) * CVector3(fx, front.d.v[1], front.d.v[2]);
+                        scale = dir.d.v[0] * dir.d.v[0] + dir.d.v[1] * dir.d.v[1];
                     }
                     front = body.GetUp();
                     side = dir;
-                    side.x = 0.0f;
+                    side.d.v[0] = 0.0f;
                     float e = front.Dot(side);
                     if (e > 0.8660254f) {
                         scale = 0.8660254f;
-                        dir.z = 0.5f;
+                        dir.d.v[2] = 0.5f;
                     } else if (e < -0.8660254f) {
                         scale = 0.8660254f;
-                        dir.z = -0.5f;
+                        dir.d.v[2] = -0.5f;
                     }
                     if (scale > -1.0f) {
-                        dir.x = scale * flat.x;
-                        dir.y = scale * flat.y;
+                        dir.d.v[0] = scale * flat.d.v[0];
+                        dir.d.v[1] = scale * flat.d.v[1];
                     }
                 }
-                up.x = 0.0f;
-                up.y = 0.0f;
-                up.z = 1.0f;
+                up.d.v[0] = 0.0f;
+                up.d.v[1] = 0.0f;
+                up.d.v[2] = 1.0f;
                 right.Cross(dir, up);
                 right.Normalize();
                 UpCross(up, right, dir);
@@ -395,9 +395,9 @@ void CSoldierObject::Init() {
     SetAxes(m_aimMatrix, right, front, up);
     CVector3 pos;
     GetPosition(pos);
-    right *= m_aimOffset.x;
-    front *= m_aimOffset.y;
-    up *= m_aimOffset.z;
+    right *= m_aimOffset.d.v[0];
+    front *= m_aimOffset.d.v[1];
+    up *= m_aimOffset.d.v[2];
     pos += right;
     pos += front;
     pos += up;
@@ -430,5 +430,5 @@ void CSoldierObject::Init() {
     m_hitTimer = 0.0f;
     m_hitCount = 0;
     m_headTransState = false;
-    m_rootMotion.x = m_rootMotion.y = m_rootMotion.z = 0.0f;
+    m_rootMotion.d.v[0] = m_rootMotion.d.v[1] = m_rootMotion.d.v[2] = 0.0f;
 }

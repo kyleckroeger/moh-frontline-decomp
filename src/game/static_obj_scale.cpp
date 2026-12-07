@@ -103,12 +103,12 @@ inline float CStaticObject::CalculateMovementTime(const CVector3& rate, const CV
     float tx = 0.0f;
     float ty = 0.0f;
     float tz = 0.0f;
-    if (rate.x != 0.0f && distance.x != 0.0f)
-        tx = distance.x / rate.x;
-    if (rate.y != 0.0f && distance.y != 0.0f)
-        ty = distance.y / rate.y;
-    if (rate.z != 0.0f && distance.z != 0.0f)
-        tz = distance.z / rate.z;
+    if (rate.d.v[0] != 0.0f && distance.d.v[0] != 0.0f)
+        tx = distance.d.v[0] / rate.d.v[0];
+    if (rate.d.v[1] != 0.0f && distance.d.v[1] != 0.0f)
+        ty = distance.d.v[1] / rate.d.v[1];
+    if (rate.d.v[2] != 0.0f && distance.d.v[2] != 0.0f)
+        tz = distance.d.v[2] / rate.d.v[2];
     float t = ((tx < ty && tx > 0.0f) || ty == 0.0f) ? tx : ty;
     return ((t < tz && t > 0.0f) || tz == 0.0f) ? t : tz;
 }
@@ -116,30 +116,30 @@ inline float CStaticObject::CalculateMovementTime(const CVector3& rate, const CV
 void CStaticObject::RotateFromScript(CVector3& angles, CVector3& rates, EBSEventEnum event) {
     CVector3 a = angles;
     CVector3 b = rates;
-    a.x = -a.x;
-    a.y = -a.y;
-    a.z = -a.z;
-    b.x = -b.x;
-    b.y = -b.y;
-    b.z = -b.z;
+    a.d.v[0] = -a.d.v[0];
+    a.d.v[1] = -a.d.v[1];
+    a.d.v[2] = -a.d.v[2];
+    b.d.v[0] = -b.d.v[0];
+    b.d.v[1] = -b.d.v[1];
+    b.d.v[2] = -b.d.v[2];
     m_scriptTurn = true;
     m_turnEvent = event;
-    if (b.x == 0.0f && b.y == 0.0f && b.z == 0.0f) {
+    if (b.d.v[0] == 0.0f && b.d.v[1] == 0.0f && b.d.v[2] == 0.0f) {
         m_turnTime = 3.4028235e38f;
     } else {
         m_turnTime = CalculateMovementTime(a, b);
     }
     CMatrix m;
-    m.BuildRotX(a.x);
-    m.RotateY(a.y);
-    m.RotateZ(a.z);
+    m.BuildRotX(a.d.v[0]);
+    m.RotateY(a.d.v[1]);
+    m.RotateZ(a.d.v[2]);
     m_scriptRotation.SetFromMatrix(m);
 }
 
 void CStaticObject::TranslateFromScript(CVector3& velocity, CVector3& distance, EBSEventEnum event) {
     m_scriptMove = 1;
     m_moveEvent = event;
-    if (distance.x == 0.0f && distance.y == 0.0f && distance.z == 0.0f) {
+    if (distance.d.v[0] == 0.0f && distance.d.v[1] == 0.0f && distance.d.v[2] == 0.0f) {
         m_moveTime = 3.4028235e38f;
     } else {
         m_moveTime = CalculateMovementTime(velocity, distance);

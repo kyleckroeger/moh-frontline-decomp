@@ -153,7 +153,7 @@ void CPlayerWeaponObject::CreateEjectedShell(int type) {
     }
     CMatrix local(*skeleton->bones[node].matrix);
     CMatrix world;
-    world.BuildScale(CVector3(m_scale.x, m_scale.y, m_scale.z));
+    world.BuildScale(CVector3(m_scale.d.v[0], m_scale.d.v[1], m_scale.d.v[2]));
     world.Multiply(world, local);
     world.Multiply(world, m_matrices[skeleton->bones[m_attachNode].boneIndex]);
     CVector3 position;

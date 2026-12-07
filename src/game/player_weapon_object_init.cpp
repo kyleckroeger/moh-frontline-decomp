@@ -227,7 +227,7 @@ void CPlayerWeaponObject::UpdateWeaponTransforms() {
     m_matrix2340.Multiply(head, m_matrix2340);
     CMatrix local;
     CVector3 offset = m_offset;
-    offset.y += 1.0f;
+    offset.d.v[1] += 1.0f;
     local.BuildTrans(offset);
     local.RotateX(m_rotation[0] + m_player->m_peek);
     local.RotateY(m_rotation[1]);

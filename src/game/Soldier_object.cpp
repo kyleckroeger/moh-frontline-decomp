@@ -87,7 +87,7 @@ void CSoldierObject::FadeOut(float duration) {
     m_fading = true;
     m_fadeTime = 0.0f;
     m_fadeDuration = duration;
-    m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
+    m_velocity.d.v[0] = m_velocity.d.v[1] = m_velocity.d.v[2] = 0.0f;
     m_weaponsRemoved = false;
 }
 

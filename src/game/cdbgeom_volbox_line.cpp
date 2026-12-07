@@ -91,9 +91,9 @@ int CCDBVolBox::TestCollision(const CLine3& line, CCollision&, bool) const {
     float tFar = 3.4028235e+38f;
     dir = line.GetDirection();
     const CVector3& start = line.GetStart();
-    offset.x = m_center.x - start.x;
-    offset.y = m_center.y - start.y;
-    offset.z = m_center.z - start.z;
+    offset.d.v[0] = m_center.d.v[0] - start.d.v[0];
+    offset.d.v[1] = m_center.d.v[1] - start.d.v[1];
+    offset.d.v[2] = m_center.d.v[2] - start.d.v[2];
     const CVector3* rdir = &dir;
     const CVector3* roff = &offset;
     if (!Clip(GetAxis(0), *roff, *rdir, m_half[0], tNear, tFar))

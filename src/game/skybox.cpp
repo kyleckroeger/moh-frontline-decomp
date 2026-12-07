@@ -253,15 +253,15 @@ void CSkyBox::Draw(CDrawContext& context) {
         context.m_camera->GetForward(forward);
         for (int face = 0; face < 6; face++) {
             CVector3& n = g_skyBoxNormals[face];
-            if (forward.x * n.x + forward.y * n.y + forward.z * n.z > 0.0f) {
+            if (forward.d.v[0] * n.d.v[0] + forward.d.v[1] * n.d.v[1] + forward.d.v[2] * n.d.v[2] > 0.0f) {
                 g_skyBoxRenderBin[face].m_enabled = true;
                 for (int j = 0; j < 4; j++) {
                     SVertex& vert = m_vertices[face][j];
                     int index = g_skyBoxVertIndices[face][j];
                     float v = g_skyBoxUV[j][1];
-                    vert.x = g_skyBoxVertices[index].x;
-                    vert.y = g_skyBoxVertices[index].y;
-                    vert.z = g_skyBoxVertices[index].z;
+                    vert.x = g_skyBoxVertices[index].d.v[0];
+                    vert.y = g_skyBoxVertices[index].d.v[1];
+                    vert.z = g_skyBoxVertices[index].d.v[2];
                     vert.u = g_skyBoxUV[j][0];
                     vert.v = v;
                     vert.unknown18[0] = 0.0f;

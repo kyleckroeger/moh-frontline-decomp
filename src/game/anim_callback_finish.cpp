@@ -46,10 +46,10 @@ unsigned short CAnimCallbacks::_TurnFindTurnAnimInfo(AnimFileStateAnimList_t* li
     if (angle == 0.0) {
         CVector3 target = object->m_moveTarget;
         CVector3 position = object->m_tm.pos;
-        target.x -= position.x;
-        target.y -= position.y;
-        target.z -= position.z;
-        turn = ((MathArcTan2(-target.x, target.y) & 0xffffff) - (object->m_yaw & 0xffffff)) & 0xffffff;
+        target.d.v[0] -= position.d.v[0];
+        target.d.v[1] -= position.d.v[1];
+        target.d.v[2] -= position.d.v[2];
+        turn = ((MathArcTan2(-target.d.v[0], target.d.v[1]) & 0xffffff) - (object->m_yaw & 0xffffff)) & 0xffffff;
     } else {
         turn = 2670176.75f * angle;
     }

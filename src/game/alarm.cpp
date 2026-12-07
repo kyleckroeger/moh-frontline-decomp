@@ -262,9 +262,9 @@ static inline float NodeDistance(ISceneNode* a, ISceneNode* b) {
     CAIFilterRealPosition pb;
     a->GetPosition(pa);
     b->GetPosition(pb);
-    float dx = pa.x - pb.x;
-    float dy = pa.y - pb.y;
-    float dz = pa.z - pb.z;
+    float dx = pa.d.v[0] - pb.d.v[0];
+    float dy = pa.d.v[1] - pb.d.v[1];
+    float dz = pa.d.v[2] - pb.d.v[2];
     return sqrtf(dx * dx + dy * dy + dz * dz);
 }
 

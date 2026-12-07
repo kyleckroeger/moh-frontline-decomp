@@ -188,7 +188,7 @@ void CTankObject::GetLookMatrix(CMatrix& matrix) {
 
         matrix = m_matrix;
         pos = matrix.GetPos();
-        pos.z += 1.0f;
+        pos.d.v[2] += 1.0f;
         matrix.SetPos(pos);
     }
 }

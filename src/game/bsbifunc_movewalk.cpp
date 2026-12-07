@@ -217,9 +217,9 @@ void BIFunc_AISetMovePoint(int** stack, void* m_aiObject) {
         placement->orientation.GetMatrix(matrix);
         found = true;
         pos = matrix.GetFront();
-        pos.x -= placement->x;
-        pos.y -= placement->y;
-        pos.z -= placement->z;
+        pos.d.v[0] -= placement->x;
+        pos.d.v[1] -= placement->y;
+        pos.d.v[2] -= placement->z;
         break;
     }
     case 7:
@@ -229,9 +229,9 @@ void BIFunc_AISetMovePoint(int** stack, void* m_aiObject) {
     case 8: {
         BSVectorView* vector = (BSVectorView*)*(*stack - (count - 2));
         PathNodeView* node;
-        pos.x = vector->x;
-        pos.y = vector->y;
-        pos.z = vector->z;
+        pos.d.v[0] = vector->x;
+        pos.d.v[1] = vector->y;
+        pos.d.v[2] = vector->z;
         node = g_aigAIFilterGlobalObject.m_pathNodes->GetClosestNode((CAIFilterRealPosition&)pos, true);
         if (node) {
             found = true;
@@ -252,21 +252,21 @@ void BIFunc_AISetMovePoint(int** stack, void* m_aiObject) {
             direction.Set(0.0f, -1.0f, 0.0f);
             orientation.Rotate(direction);
             found = true;
-            direction.x *= 1.5f;
-            direction.y *= 1.5f;
-            direction.z *= 1.5f;
-            pos.x += direction.x;
-            pos.y += direction.y;
-            pos.z += direction.z;
+            direction.d.v[0] *= 1.5f;
+            direction.d.v[1] *= 1.5f;
+            direction.d.v[2] *= 1.5f;
+            pos.d.v[0] += direction.d.v[0];
+            pos.d.v[1] += direction.d.v[1];
+            pos.d.v[2] += direction.d.v[2];
         }
         break;
     }
     }
     float speed = *(float*)(*stack - (count - 3));
     MovePointInstanceView* data = (MovePointInstanceView*)((ISceneNode*)m_aiObject)->GetScriptObject()->basic->GetScriptData();
-    data->x = pos.x;
-    data->y = pos.y;
-    data->z = pos.z;
+    data->x = pos.d.v[0];
+    data->y = pos.d.v[1];
+    data->z = pos.d.v[2];
     filter->m_aiObject->SetupArbitraryPointUpdate(type, (BS_STRUCT_Vector_struct*)&data->x, speed);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     **stack = found;

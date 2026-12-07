@@ -140,15 +140,15 @@ int CAnimCallbacks::turn_cb(AnimFileStateAnimList_t* list, unsigned short state,
         if (owner->m_movePending) {
             memory->moving = 1;
             owner->m_movePending = 0;
-            memory->destination.x = owner->m_moveTarget.x;
-            memory->destination.y = owner->m_moveTarget.y;
-            memory->destination.z = owner->m_moveTarget.z;
+            memory->destination.x = owner->m_moveTarget.d.v[0];
+            memory->destination.y = owner->m_moveTarget.d.v[1];
+            memory->destination.z = owner->m_moveTarget.d.v[2];
             float dx = memory->destination.x;
             float dy = memory->destination.y;
             float dz = memory->destination.z;
-            dx -= owner->m_lastPosition.x;
-            dy -= owner->m_lastPosition.y;
-            dz -= owner->m_lastPosition.z;
+            dx -= owner->m_lastPosition.d.v[0];
+            dy -= owner->m_lastPosition.d.v[1];
+            dz -= owner->m_lastPosition.d.v[2];
             memory->total = duration;
             memory->remaining = duration;
             float step = time;
@@ -159,9 +159,9 @@ int CAnimCallbacks::turn_cb(AnimFileStateAnimList_t* list, unsigned short state,
             float progress = memory->remaining / memory->total;
             owner->m_animScale = progress;
             float scale = (1.0f - progress) * ratio;
-            owner->m_animDelta.x = scale * dx;
-            owner->m_animDelta.y = scale * dy;
-            owner->m_animDelta.z = scale * dz;
+            owner->m_animDelta.d.v[0] = scale * dx;
+            owner->m_animDelta.d.v[1] = scale * dy;
+            owner->m_animDelta.d.v[2] = scale * dz;
         } else {
             memory->moving = 0;
         }
@@ -183,23 +183,26 @@ int CAnimCallbacks::turn_cb(AnimFileStateAnimList_t* list, unsigned short state,
                         float x = ai->m_unknown150.x;
                         float z = ai->m_unknown150.z;
                         float y = ai->m_unknown150.y;
-                        target.x = x;
-                        target.y = y;
-                        target.z = z;
-                        target.z += 1.0f;
+                        target.d.v[0] = x;
+                        target.d.v[1] = y;
+                        target.d.v[2] = z;
+                        target.d.v[2] += 1.0f;
                     } else {
                         float x = ai->m_unknown0f0.x;
                         float z = ai->m_unknown0f0.z;
                         float y = ai->m_unknown0f0.y;
-                        target.x = x;
-                        target.y = y;
-                        target.z = z;
+                        // The union's members through a reference: written directly (target.d.v[0] = x or
+                        // target.d.c.x = x), the stores keep source order and both branches schedule differently.
+                        CVector3XYZW& t = target.d.c;
+                        t.x = x;
+                        t.y = y;
+                        t.z = z;
                     }
                     owner->m_moveTarget = target;
                     delta = owner->m_moveTarget;
                     position = owner->m_tm.pos;
                     delta -= position;
-                    int yaw = MathArcTan2(-delta.x, delta.y);
+                    int yaw = MathArcTan2(-delta.d.v[0], delta.d.v[1]);
                     float angle = 360.0f * (int)(((yaw & 0xffffff) - owner->m_yaw) & 0xffffff) / 16777216.0f;
                     if (angle > 180.0f)
                         angle -= 360.0f;
@@ -216,12 +219,12 @@ int CAnimCallbacks::turn_cb(AnimFileStateAnimList_t* list, unsigned short state,
                 skinned->m_channels[memory->channel].angle =
                     (skinned->m_channels[memory->channel].angle + (int)(memory->step * time)) & 0xffffff;
                 if (memory->moving) {
-                    move.x = memory->destination.x;
-                    move.y = memory->destination.y;
-                    move.z = memory->destination.z;
-                    move.x = move.x - owner->m_lastPosition.x;
-                    move.y = move.y - owner->m_lastPosition.y;
-                    move.z = move.z - owner->m_lastPosition.z;
+                    move.d.v[0] = memory->destination.x;
+                    move.d.v[1] = memory->destination.y;
+                    move.d.v[2] = memory->destination.z;
+                    move.d.v[0] = move.d.v[0] - owner->m_lastPosition.d.v[0];
+                    move.d.v[1] = move.d.v[1] - owner->m_lastPosition.d.v[1];
+                    move.d.v[2] = move.d.v[2] - owner->m_lastPosition.d.v[2];
                     if (memory->remaining > 0.0f) {
                         float step = time;
                         if (time > memory->remaining)
@@ -231,9 +234,9 @@ int CAnimCallbacks::turn_cb(AnimFileStateAnimList_t* list, unsigned short state,
                         float progress = memory->remaining / memory->total;
                         owner->m_animScale = progress;
                         float scale = (1.0f - progress) * ratio;
-                        owner->m_animDelta.x = scale * move.x;
-                        owner->m_animDelta.y = scale * move.y;
-                        owner->m_animDelta.z = scale * move.z;
+                        owner->m_animDelta.d.v[0] = scale * move.d.v[0];
+                        owner->m_animDelta.d.v[1] = scale * move.d.v[1];
+                        owner->m_animDelta.d.v[2] = scale * move.d.v[2];
                     } else {
                         owner->m_animScale = 0.0f;
                         owner->m_animDelta = move;
@@ -278,7 +281,7 @@ int CAnimCallbacks::pathing_cb(AnimFileStateAnimList_t* list, unsigned short sta
                 delta = owner->m_moveTarget;
                 position = owner->m_tm.pos;
                 delta -= position;
-                int yaw = MathArcTan2(-delta.x, delta.y);
+                int yaw = MathArcTan2(-delta.d.v[0], delta.d.v[1]);
                 float angle = 360.0f * (int)(((yaw & 0xffffff) - owner->m_yaw) & 0xffffff) / 16777216.0f;
                 if (angle > 180.0f)
                     angle -= 360.0f;

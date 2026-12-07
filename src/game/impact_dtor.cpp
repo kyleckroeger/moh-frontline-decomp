@@ -58,13 +58,13 @@ struct BSUserView {
 #include "game/TriggerObject_struct.h"
 
 inline CVector3 Lerp(const CVector3& a, const CVector3& b, float t) {
-    float dx = (b.x - a.x) * t;
-    float dy = (b.y - a.y) * t;
-    float dz = (b.z - a.z) * t;
+    float dx = (b.d.v[0] - a.d.v[0]) * t;
+    float dy = (b.d.v[1] - a.d.v[1]) * t;
+    float dz = (b.d.v[2] - a.d.v[2]) * t;
     CVector3 r;
-    r.x = a.x + dx;
-    r.y = a.y + dy;
-    r.z = a.z + dz;
+    r.d.v[0] = a.d.v[0] + dx;
+    r.d.v[1] = a.d.v[1] + dy;
+    r.d.v[2] = a.d.v[2] + dz;
     return r;
 }
 
@@ -154,15 +154,15 @@ bool CImpact::DamageClosestObject() {
     m_target->GetForward(forward);
     m_target->GetPosition(delta);
     const CVector3& center = m_sphere.GetCenter();
-    delta.x -= center.x;
-    delta.y -= center.y;
-    delta.z -= center.z;
+    delta.d.v[0] -= center.d.v[0];
+    delta.d.v[1] -= center.d.v[1];
+    delta.d.v[2] -= center.d.v[2];
     event->type = 25;
     if (m_owner)
         event->source = m_owner->GetScriptObject();
     else
         event->source = 0;
-    if (forward.x * delta.x + forward.y * delta.y + forward.z * delta.z <= 0.0f) {
+    if (forward.d.v[0] * delta.d.v[0] + forward.d.v[1] * delta.d.v[1] + forward.d.v[2] * delta.d.v[2] <= 0.0f) {
         event->damage = m_damage;
         event->fromBehind = 0;
     } else {
@@ -175,8 +175,8 @@ bool CImpact::DamageClosestObject() {
         CPlayerObject* player = m_target->AsPlayerObject();
         CVector3 right;
         m_target->GetRightward(right);
-        float ahead = forward.x * delta.x + forward.y * delta.y + forward.z * delta.z;
-        float side = right.x * delta.x + right.y * delta.y + right.z * delta.z;
+        float ahead = forward.d.v[0] * delta.d.v[0] + forward.d.v[1] * delta.d.v[1] + forward.d.v[2] * delta.d.v[2];
+        float side = right.d.v[0] * delta.d.v[0] + right.d.v[1] * delta.d.v[1] + right.d.v[2] * delta.d.v[2];
         if (side < -0.7071f)
             player->m_ui.AddHitDirection(2);
         else if (side > 0.7071f)
@@ -260,41 +260,41 @@ bool CImpact::Visit(ISceneNode& node) {
                 node.GetPosition(target);
                 target.Add(0.0f, 0.0f, 0.75f);
             }
-            delta.x = target.x - origin.x;
-            delta.y = target.y - origin.y;
-            delta.z = target.z - origin.z;
+            delta.d.v[0] = target.d.v[0] - origin.d.v[0];
+            delta.d.v[1] = target.d.v[1] - origin.d.v[1];
+            delta.d.v[2] = target.d.v[2] - origin.d.v[2];
             CVector3 direction = delta;
             direction.Unitize();
-            if (direction.x * forward.x + direction.y * forward.y + direction.z * forward.z < 0.85f)
+            if (direction.d.v[0] * forward.d.v[0] + direction.d.v[1] * forward.d.v[1] + direction.d.v[2] * forward.d.v[2] < 0.85f)
                 return false;
         } else {
             const CVector3 start = origin;
             CVector3 end = forward;
             end.Unitize();
-            end.x *= 1.275f;
-            end.y *= 1.275f;
-            end.z *= 1.275f;
-            end.x += start.x;
-            end.y += start.y;
-            end.z += start.z;
+            end.d.v[0] *= 1.275f;
+            end.d.v[1] *= 1.275f;
+            end.d.v[2] *= 1.275f;
+            end.d.v[0] += start.d.v[0];
+            end.d.v[1] += start.d.v[1];
+            end.d.v[2] += start.d.v[2];
             CVolFiber fiber(start, end);
             IVolume* volume = (IVolume*)node.GetWorldBoundingVolume((ISceneNode::EVolumeType)0);
             CCollision collision;
             if (volume->TestCollision(fiber, collision, false) == 2) {
                 CVector3 hit;
-                float dx = end.x - start.x;
-                float dy = end.y - start.y;
-                float dz = end.z - start.z;
+                float dx = end.d.v[0] - start.d.v[0];
+                float dy = end.d.v[1] - start.d.v[1];
+                float dz = end.d.v[2] - start.d.v[2];
                 dx *= collision.m_scale;
                 dy *= collision.m_scale;
                 dz *= collision.m_scale;
-                hit.x = start.x + dx;
-                hit.y = start.y + dy;
-                hit.z = start.z + dz;
+                hit.d.v[0] = start.d.v[0] + dx;
+                hit.d.v[1] = start.d.v[1] + dy;
+                hit.d.v[2] = start.d.v[2] + dz;
                 target = hit;
-                delta.x = target.x - origin.x;
-                delta.y = target.y - origin.y;
-                delta.z = target.z - origin.z;
+                delta.d.v[0] = target.d.v[0] - origin.d.v[0];
+                delta.d.v[1] = target.d.v[1] - origin.d.v[1];
+                delta.d.v[2] = target.d.v[2] - origin.d.v[2];
             } else {
                 return false;
             }
@@ -308,8 +308,8 @@ bool CImpact::Visit(ISceneNode& node) {
                 !CSurfaceType::IsShootThru(((SurfaceView*)collision.m_contacts->m_tri)->m_surface))
                 return false;
         }
-        if (sqrtf(delta.z * delta.z + (delta.x * delta.x + delta.y * delta.y)) < m_closest) {
-            m_closest = sqrtf(delta.z * delta.z + (delta.x * delta.x + delta.y * delta.y));
+        if (sqrtf(delta.d.v[2] * delta.d.v[2] + (delta.d.v[0] * delta.d.v[0] + delta.d.v[1] * delta.d.v[1])) < m_closest) {
+            m_closest = sqrtf(delta.d.v[2] * delta.d.v[2] + (delta.d.v[0] * delta.d.v[0] + delta.d.v[1] * delta.d.v[1]));
             m_target = &node;
             m_position = target;
         }

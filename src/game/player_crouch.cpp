@@ -228,7 +228,7 @@ void CPlayerObject::PlaySounds(bool moving, bool start, float landSpeed, float d
             m_landTimer = 0;
         }
     }
-    float speed = m_velocity.x * m_velocity.x + m_velocity.y * m_velocity.y + m_velocity.z * m_velocity.z;
+    float speed = m_velocity.d.v[0] * m_velocity.d.v[0] + m_velocity.d.v[1] * m_velocity.d.v[1] + m_velocity.d.v[2] * m_velocity.d.v[2];
     if (m_onPath || speed < 1e-05f) {
         if (m_footstepTimer > 0.0f && (moving || m_climbing)) {
             PlayerSoundEvent event;
@@ -310,17 +310,17 @@ void CPlayerObject::PeekLeftRight() {
     ((double*)&m_peekRight)[0] = ((double*)&right)[0];
     ((double*)&m_peekRight)[1] = ((double*)&right)[1];
     m_field448 = m_yaw;
-    ox = peek * m_peekRight.x;
-    oy = peek * m_peekRight.y;
-    peek *= m_peekRight.z;
-    ox += m_lastGroundPosition.x;
-    oy += m_lastGroundPosition.y;
-    peek += m_lastGroundPosition.z;
+    ox = peek * m_peekRight.d.v[0];
+    oy = peek * m_peekRight.d.v[1];
+    peek *= m_peekRight.d.v[2];
+    ox += m_lastGroundPosition.d.v[0];
+    oy += m_lastGroundPosition.d.v[1];
+    peek += m_lastGroundPosition.d.v[2];
     CVector3 pos = m_tm.pos;
-    dir.x = ox - pos.x;
-    dir.y = oy - pos.y;
-    dir.z = peek - pos.z;
-    dir.z = 0.0f;
+    dir.d.v[0] = ox - pos.d.v[0];
+    dir.d.v[1] = oy - pos.d.v[1];
+    dir.d.v[2] = peek - pos.d.v[2];
+    dir.d.v[2] = 0.0f;
     len = dir.Length();
     if (len > 0.1f)
         dir *= 0.04170838f / len;
@@ -329,6 +329,6 @@ void CPlayerObject::PeekLeftRight() {
     CMatrix inverse;
     inverse.FastInverse(m_tm);
     inverse.TransformVector(local, dir);
-    m_localVelocity.x = local.x;
-    m_localVelocity.y = local.y;
+    m_localVelocity.d.v[0] = local.d.v[0];
+    m_localVelocity.d.v[1] = local.d.v[1];
 }

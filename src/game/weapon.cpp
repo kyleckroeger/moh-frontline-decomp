@@ -204,9 +204,9 @@ void CWeapon::Init(EWeaponTypes type, WeaponProperties_struct* properties, IScen
     m_speedScale = 1.0f;
     m_reserve = reserve > m_properties->maxReserve ? m_properties->maxReserve : reserve;
     DoneReloading();
-    m_position.z = 0.0f;
-    m_position.y = 0.0f;
-    m_position.x = 0.0f;
+    m_position.d.v[2] = 0.0f;
+    m_position.d.v[1] = 0.0f;
+    m_position.d.v[0] = 0.0f;
     if (m_owner) {
         switch (m_owner->GetCollisionId()) {
         case 2:
@@ -364,16 +364,16 @@ void CWeapon::Update(float elapsed, bool paused) {
         CCollision collision;
         IVolume* world = g_scene.m_world->GetWorldBoundingVolume((ISceneNode::EVolumeType)0);
         CVector3 bottom = m_matrix.GetPos();
-        bottom.z -= 0.05f;
-        CLine3 line(CVector3(bottom.x, bottom.y, 1.0f + bottom.z), bottom);
+        bottom.d.v[2] -= 0.05f;
+        CLine3 line(CVector3(bottom.d.v[0], bottom.d.v[1], 1.0f + bottom.d.v[2]), bottom);
         CVolFiber fiber(line);
         if (world->TestCollision(fiber, collision, true) == 1) {
             m_matrix.Translate(m_velocity);
-            m_velocity.z += -0.005455351f * elapsed;
+            m_velocity.d.v[2] += -0.005455351f * elapsed;
         } else {
-            m_velocity.z = 0.99f - collision.m_scale;
+            m_velocity.d.v[2] = 0.99f - collision.m_scale;
             m_matrix.Translate(m_velocity);
-            m_velocity.z = 0.0f;
+            m_velocity.d.v[2] = 0.0f;
             CVector3 right = *((CVector3*)collision.m_contacts);
             CVector3 front = m_matrix.GetRow(1);
             CVector3 up;
@@ -405,8 +405,8 @@ void CWeapon::FireBullet() {
     for (i = 0; i < m_properties->bulletsPerShot; i++) {
         start = m_position;
         direction = m_direction;
-        double ax = __fabs(direction.x);
-        double az = __fabs(direction.z);
+        double ax = __fabs(direction.d.v[0]);
+        double az = __fabs(direction.d.v[2]);
         if (az < ax)
             axis.Cross(direction, CVector3(0.0f, 0.0f, 1.0f));
         else
@@ -431,8 +431,8 @@ void CWeapon::FireBullet() {
         rotation.TransformVector(direction, m_direction);
         if (m_owner != (ISceneNode*)player && m_properties->projectile == 0 &&
             (m_properties->bulletType == 4 || m_properties->bulletType == 3)) {
-            direction.z = 0.0f;
-            direction.z = 0.577f * direction.Length();
+            direction.d.v[2] = 0.0f;
+            direction.d.v[2] = 0.577f * direction.Length();
         }
         bullet = g_pBulletFactory->CreateBullet(m_properties->bulletType, m_properties->projectile != 0, start,
                                                          direction, m_properties->speed * m_speedScale, (EClsnId)m_clsnId,
@@ -481,18 +481,18 @@ void CWeapon::FireBullet() {
         m_owner->GetPosition(position);
         event.azimuth = GetAzimuth(position, listener);
         ((ISceneNode*)listener)->GetPosition(listenerPosition);
-        position.x = position.x - listenerPosition.x;
-        position.y = position.y - listenerPosition.y;
-        position.z = position.z - listenerPosition.z;
+        position.d.v[0] = position.d.v[0] - listenerPosition.d.v[0];
+        position.d.v[1] = position.d.v[1] - listenerPosition.d.v[1];
+        position.d.v[2] = position.d.v[2] - listenerPosition.d.v[2];
         distance = (int)position.Length() << 8;
         if (distance > 32765)
             distance = 32765;
         event.distance = distance;
         bullet->GetPosition(position);
         event.azimuth2 = GetAzimuth(position, listener);
-        position.x = position.x - listenerPosition.x;
-        position.y = position.y - listenerPosition.y;
-        position.z = position.z - listenerPosition.z;
+        position.d.v[0] = position.d.v[0] - listenerPosition.d.v[0];
+        position.d.v[1] = position.d.v[1] - listenerPosition.d.v[1];
+        position.d.v[2] = position.d.v[2] - listenerPosition.d.v[2];
         distance = (int)position.Length() << 8;
         if (distance > 32765)
             distance = 32765;

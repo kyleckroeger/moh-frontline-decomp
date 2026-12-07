@@ -129,9 +129,9 @@ void CHearingVolume::AttemptUpdate(float dt) {
     if (m_owner) {
         const CVector3& velocity = m_owner->GetWorldLinearVelocity();
         CVector3 step;
-        step.x = dt * velocity.x;
-        step.y = dt * velocity.y;
-        step.z = dt * velocity.z;
+        step.d.v[0] = dt * velocity.d.v[0];
+        step.d.v[1] = dt * velocity.d.v[1];
+        step.d.v[2] = dt * velocity.d.v[2];
         m_tm.SetPos(m_lastPosition);
         m_tm.Translate(step);
     }
@@ -139,10 +139,10 @@ void CHearingVolume::AttemptUpdate(float dt) {
     CVector3 minimum;
     CVector3 maximum;
     m_worldVolume.GetExtents(minimum, maximum);
-    MinX(this)->m_key = minimum.x;
-    MinY(this)->m_key = minimum.y;
-    MaxX(this)->m_key = maximum.x;
-    MaxY(this)->m_key = maximum.y;
+    MinX(this)->m_key = minimum.d.v[0];
+    MinY(this)->m_key = minimum.d.v[1];
+    MaxX(this)->m_key = maximum.d.v[0];
+    MaxY(this)->m_key = maximum.d.v[1];
 }
 
 void CHearingVolume::CommitUpdate() {
@@ -155,20 +155,20 @@ __declspec(weak) void CBullet::SetExclusionPair(ISceneNode*) {
 __declspec(weak) void CBullet::Penetrate(const CCollision&) {
 }
 
-inline float Dot3(float x, float y, float z, const CVector3& v) { return x * v.x + y * v.y + z * v.z; }
+inline float Dot3(float x, float y, float z, const CVector3& v) { return x * v.d.v[0] + y * v.d.v[1] + z * v.d.v[2]; }
 inline void Reflect(CVector3& r, const CVector3& d, const CVector3& n) {
     float nz, scale, ny, nx, dot;
-    nx = n.x;
-    ny = n.y;
-    nz = n.z;
+    nx = n.d.v[0];
+    ny = n.d.v[1];
+    nz = n.d.v[2];
     dot = Dot3(nx, ny, nz, d);
     scale = -2.0f * dot;
-    r.x = scale * nx;
-    r.y = scale * ny;
-    r.z = scale * nz;
-    r.x += d.x;
-    r.y += d.y;
-    r.z += d.z;
+    r.d.v[0] = scale * nx;
+    r.d.v[1] = scale * ny;
+    r.d.v[2] = scale * nz;
+    r.d.v[0] += d.d.v[0];
+    r.d.v[1] += d.d.v[1];
+    r.d.v[2] += d.d.v[2];
 }
 void CHearingVolume::HandleBulletCollision(CBullet* bullet, const CCollision& collision) {
     if (!g_cheats.m_bulletShield) {

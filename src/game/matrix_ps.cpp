@@ -46,9 +46,9 @@ void CMatrix::Orthonormalize() {
     t.Scale(f, upRow.Dot(f));
     u.Sub(u, t);
     u.Normalize();
-    right.x = rightRow.x; right.y = rightRow.y; right.z = rightRow.z;
-    front.x = f.x; front.y = f.y; front.z = f.z;
-    up.x = u.x; up.y = u.y; up.z = u.z;
+    right.d.v[0] = rightRow.d.v[0]; right.d.v[1] = rightRow.d.v[1]; right.d.v[2] = rightRow.d.v[2];
+    front.d.v[0] = f.d.v[0]; front.d.v[1] = f.d.v[1]; front.d.v[2] = f.d.v[2];
+    up.d.v[0] = u.d.v[0]; up.d.v[1] = u.d.v[1]; up.d.v[2] = u.d.v[2];
 }
 
 void CMatrix::Transpose() {
@@ -66,32 +66,32 @@ void CMatrix::Inverse(const CMatrix& in) {
     float positive = 0.0f;
     float negative = 0.0f;
     float temp;
-    temp = in.right.x * in.front.y * in.up.z;
+    temp = in.right.d.v[0] * in.front.d.v[1] * in.up.d.v[2];
     if (temp > 0.0f)
         positive += temp;
     else
         negative += temp;
-    temp = in.right.y * in.front.z * in.up.x;
+    temp = in.right.d.v[1] * in.front.d.v[2] * in.up.d.v[0];
     if (temp > 0.0f)
         positive += temp;
     else
         negative += temp;
-    temp = in.right.z * in.front.x * in.up.y;
+    temp = in.right.d.v[2] * in.front.d.v[0] * in.up.d.v[1];
     if (temp > 0.0f)
         positive += temp;
     else
         negative += temp;
-    temp = -in.right.z * in.front.y * in.up.x;
+    temp = -in.right.d.v[2] * in.front.d.v[1] * in.up.d.v[0];
     if (temp > 0.0f)
         positive += temp;
     else
         negative += temp;
-    temp = -in.right.y * in.front.x * in.up.z;
+    temp = -in.right.d.v[1] * in.front.d.v[0] * in.up.d.v[2];
     if (temp > 0.0f)
         positive += temp;
     else
         negative += temp;
-    temp = -in.right.x * in.front.z * in.up.y;
+    temp = -in.right.d.v[0] * in.front.d.v[2] * in.up.d.v[1];
     if (temp > 0.0f)
         positive += temp;
     else
@@ -101,22 +101,22 @@ void CMatrix::Inverse(const CMatrix& in) {
         return;
     {
         det = 1.0f / det;
-        right.x = det * (in.front.y * in.up.z - in.front.z * in.up.y);
-        right.y = det * -(in.right.y * in.up.z - in.right.z * in.up.y);
-        right.z = det * (in.right.y * in.front.z - in.right.z * in.front.y);
-        right.w = 0.0f;
-        front.x = det * -(in.front.x * in.up.z - in.front.z * in.up.x);
-        front.y = det * (in.right.x * in.up.z - in.right.z * in.up.x);
-        front.z = det * -(in.right.x * in.front.z - in.right.z * in.front.x);
-        front.w = 0.0f;
-        up.x = det * (in.front.x * in.up.y - in.front.y * in.up.x);
-        up.y = det * -(in.right.x * in.up.y - in.right.y * in.up.x);
-        up.z = det * (in.right.x * in.front.y - in.right.y * in.front.x);
-        up.w = 0.0f;
-        pos.x = -(in.pos.x * right.x + in.pos.y * front.x + in.pos.z * up.x);
-        pos.y = -(in.pos.x * right.y + in.pos.y * front.y + in.pos.z * up.y);
-        pos.z = -(in.pos.x * right.z + in.pos.y * front.z + in.pos.z * up.z);
-        pos.w = 1.0f;
+        right.d.v[0] = det * (in.front.d.v[1] * in.up.d.v[2] - in.front.d.v[2] * in.up.d.v[1]);
+        right.d.v[1] = det * -(in.right.d.v[1] * in.up.d.v[2] - in.right.d.v[2] * in.up.d.v[1]);
+        right.d.v[2] = det * (in.right.d.v[1] * in.front.d.v[2] - in.right.d.v[2] * in.front.d.v[1]);
+        right.d.v[3] = 0.0f;
+        front.d.v[0] = det * -(in.front.d.v[0] * in.up.d.v[2] - in.front.d.v[2] * in.up.d.v[0]);
+        front.d.v[1] = det * (in.right.d.v[0] * in.up.d.v[2] - in.right.d.v[2] * in.up.d.v[0]);
+        front.d.v[2] = det * -(in.right.d.v[0] * in.front.d.v[2] - in.right.d.v[2] * in.front.d.v[0]);
+        front.d.v[3] = 0.0f;
+        up.d.v[0] = det * (in.front.d.v[0] * in.up.d.v[1] - in.front.d.v[1] * in.up.d.v[0]);
+        up.d.v[1] = det * -(in.right.d.v[0] * in.up.d.v[1] - in.right.d.v[1] * in.up.d.v[0]);
+        up.d.v[2] = det * (in.right.d.v[0] * in.front.d.v[1] - in.right.d.v[1] * in.front.d.v[0]);
+        up.d.v[3] = 0.0f;
+        pos.d.v[0] = -(in.pos.d.v[0] * right.d.v[0] + in.pos.d.v[1] * front.d.v[0] + in.pos.d.v[2] * up.d.v[0]);
+        pos.d.v[1] = -(in.pos.d.v[0] * right.d.v[1] + in.pos.d.v[1] * front.d.v[1] + in.pos.d.v[2] * up.d.v[1]);
+        pos.d.v[2] = -(in.pos.d.v[0] * right.d.v[2] + in.pos.d.v[1] * front.d.v[2] + in.pos.d.v[2] * up.d.v[2]);
+        pos.d.v[3] = 1.0f;
     }
 }
 
@@ -125,46 +125,46 @@ void CMatrix::FastInverse(const CMatrix& src) {
     CVector3 u = src.front;
     CVector3 f = src.up;
     CVector3 p = src.pos;
-    right.x = src.right.x;
-    right.y = src.front.x;
-    right.z = src.up.x;
-    right.w = 0.0f;
-    front.x = src.right.y;
-    front.y = src.front.y;
-    front.z = src.up.y;
-    front.w = 0.0f;
-    up.x = src.right.z;
-    up.y = src.front.z;
-    up.z = src.up.z;
-    up.w = 0.0f;
-    pos.x = -(p.x * r.x + p.y * r.y + p.z * r.z);
-    pos.y = -(p.x * u.x + p.y * u.y + p.z * u.z);
-    pos.z = -(p.x * f.x + p.y * f.y + p.z * f.z);
-    pos.w = 1.0f;
+    right.d.v[0] = src.right.d.v[0];
+    right.d.v[1] = src.front.d.v[0];
+    right.d.v[2] = src.up.d.v[0];
+    right.d.v[3] = 0.0f;
+    front.d.v[0] = src.right.d.v[1];
+    front.d.v[1] = src.front.d.v[1];
+    front.d.v[2] = src.up.d.v[1];
+    front.d.v[3] = 0.0f;
+    up.d.v[0] = src.right.d.v[2];
+    up.d.v[1] = src.front.d.v[2];
+    up.d.v[2] = src.up.d.v[2];
+    up.d.v[3] = 0.0f;
+    pos.d.v[0] = -(p.d.v[0] * r.d.v[0] + p.d.v[1] * r.d.v[1] + p.d.v[2] * r.d.v[2]);
+    pos.d.v[1] = -(p.d.v[0] * u.d.v[0] + p.d.v[1] * u.d.v[1] + p.d.v[2] * u.d.v[2]);
+    pos.d.v[2] = -(p.d.v[0] * f.d.v[0] + p.d.v[1] * f.d.v[1] + p.d.v[2] * f.d.v[2]);
+    pos.d.v[3] = 1.0f;
 }
 
 CVector3 CMatrix::TransformToLocal(CVector3 v) const {
     CVector3 result;
     CVector3 delta;
-    delta.z = v.z - pos.z;
-    delta.y = v.y - pos.y;
-    delta.x = v.x - pos.x;
-    PSTransformToLocal(&result.x, &right.x, &delta.x);
-    result.w = 1.0f;
+    delta.d.v[2] = v.d.v[2] - pos.d.v[2];
+    delta.d.v[1] = v.d.v[1] - pos.d.v[1];
+    delta.d.v[0] = v.d.v[0] - pos.d.v[0];
+    PSTransformToLocal(&result.d.v[0], &right.d.v[0], &delta.d.v[0]);
+    result.d.v[3] = 1.0f;
     return result;
 }
 
 void CMatrix::TransformVector(CVector3& result, CVector3 v) const {
-    PSTransformVector(&result.x, &right.x, &v.x);
+    PSTransformVector(&result.d.v[0], &right.d.v[0], &v.d.v[0]);
 }
 
 void CMatrix::TransformPoint(CVector3& result, CVector3 v) const {
-    PSTransformPoint(&result.x, &right.x, &v.x);
+    PSTransformPoint(&result.d.v[0], &right.d.v[0], &v.d.v[0]);
 }
 
 void CMatrix::Transform(CVector4& result, CVector3 v) const {
-    result.x = v.x * right.x + v.y * front.x + v.z * up.x + pos.x;
-    result.y = v.x * right.y + v.y * front.y + v.z * up.y + pos.y;
-    result.z = v.x * right.z + v.y * front.z + v.z * up.z + pos.z;
-    result.w = v.x * right.w + v.y * front.w + v.z * up.w + pos.w;
+    result.x = v.d.v[0] * right.d.v[0] + v.d.v[1] * front.d.v[0] + v.d.v[2] * up.d.v[0] + pos.d.v[0];
+    result.y = v.d.v[0] * right.d.v[1] + v.d.v[1] * front.d.v[1] + v.d.v[2] * up.d.v[1] + pos.d.v[1];
+    result.z = v.d.v[0] * right.d.v[2] + v.d.v[1] * front.d.v[2] + v.d.v[2] * up.d.v[2] + pos.d.v[2];
+    result.w = v.d.v[0] * right.d.v[3] + v.d.v[1] * front.d.v[3] + v.d.v[2] * up.d.v[3] + pos.d.v[3];
 }

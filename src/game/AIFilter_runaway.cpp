@@ -62,9 +62,9 @@ bool CAIFilterObject::FindRunAwayPoint(const ISceneNode* node, float distance, C
     CAIFilterRealPosition away;
     CVector3 position;
     node->GetPosition(position);
-    away.x = position.x;
-    away.y = position.y;
-    away.z = position.z;
+    away.x = position.d.v[0];
+    away.y = position.d.v[1];
+    away.z = position.d.v[2];
     CPathNode* found = g_aigAIFilterGlobalObject.m_pathNodes->GreedySearchAwayFromPoint(object->m_position, away, distance);
     if (found) {
         *point = found->m_position;

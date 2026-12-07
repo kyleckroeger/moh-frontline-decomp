@@ -140,7 +140,7 @@ void* DWI_alloc(const char*, int, int);
 #include "game/CAnimMatrixCache.h"
 
 
-static inline float LengthSq(const CVector3& v) { return v.x * v.x + v.y * v.y + v.z * v.z; }
+static inline float LengthSq(const CVector3& v) { return v.d.v[0] * v.d.v[0] + v.d.v[1] * v.d.v[1] + v.d.v[2] * v.d.v[2]; }
 
 void CAnimated::InitClass() {
     CAnimSkinned::InitClass();
@@ -209,7 +209,7 @@ void CAnimated::Draw(CDrawContext& context) {
     DMRenderSetViewProj(&m_render, &viewProj);
     DMRenderSet2dReject(&m_render, context.m_clipFlags);
     DMRenderSetLocalToCamera(&m_render, &localToCamera, 0);
-    DMRenderSetScale(&m_render, context.m_scale.x, context.m_scale.y, context.m_scale.z);
+    DMRenderSetScale(&m_render, context.m_scale.d.v[0], context.m_scale.d.v[1], context.m_scale.d.v[2]);
     DMRenderSetClusterMatrices(&m_render, m_cluster.matrices[0]);
     g_matStack->Push();
     g_matStack->Load(context.m_worldToCamera);
@@ -252,14 +252,14 @@ void CAnimated::Draw(CDrawContext& context) {
         CLight* best = 0;
         bestWeight = 0.0f;
         CVector3 pos = context.m_localToWorld->pos;
-        py = pos.y;
-        pz = pos.z;
+        py = pos.d.v[1];
+        pz = pos.d.v[2];
         for (CLight** it = lights->m_data; it != context.m_lights->m_data + context.m_lights->m_size; it++) {
             CVector3 d;
             (*it)->GetPosition(d);
-            d.x -= pos.x;
-            d.y -= py;
-            d.z -= pz;
+            d.d.v[0] -= pos.d.v[0];
+            d.d.v[1] -= py;
+            d.d.v[2] -= pz;
             dist = LengthSq(d);
             radius = (*it)->m_range * (*it)->m_range;
             if (dist < radius) {
@@ -275,22 +275,22 @@ void CAnimated::Draw(CDrawContext& context) {
                 count = 2;
             CVector3 d;
             best->GetPosition(d);
-            d.x -= pos.x;
-            d.y -= py;
-            d.z -= pz;
-            float length = sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
+            d.d.v[0] -= pos.d.v[0];
+            d.d.v[1] -= py;
+            d.d.v[2] -= pz;
+            float length = sqrtf(d.d.v[0] * d.d.v[0] + d.d.v[1] * d.d.v[1] + d.d.v[2] * d.d.v[2]);
             if (length != 0.0f) {
                 float scale = 1.0f / length;
-                d.x *= scale;
-                d.y *= scale;
-                d.z *= scale;
+                d.d.v[0] *= scale;
+                d.d.v[1] *= scale;
+                d.d.v[2] *= scale;
             }
             float r = best->m_color[0];
             float g = best->m_color[1];
             float b = best->m_color[2];
-            lighting.dirs[count][0] = d.x;
-            lighting.dirs[count][1] = d.y;
-            lighting.dirs[count][2] = d.z;
+            lighting.dirs[count][0] = d.d.v[0];
+            lighting.dirs[count][1] = d.d.v[1];
+            lighting.dirs[count][2] = d.d.v[2];
             lighting.colors[count][0] = bestWeight * r;
             lighting.colors[count][1] = bestWeight * g;
             lighting.colors[count][2] = bestWeight * b;
@@ -335,9 +335,9 @@ void CAnimated::SetGeomNodeState(long node, long state) {
 
 void CAnimated::AdjustRootTrans(CVector3 delta) {
     AnimRootView* root = m_root;
-    root->x += delta.x;
-    root->y += delta.y;
-    root->z += delta.z;
+    root->x += delta.d.v[0];
+    root->y += delta.d.v[1];
+    root->z += delta.d.v[2];
 }
 
 void CAnimated::SetAnimSpeed(unsigned char channel, float speed) {

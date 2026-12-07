@@ -124,7 +124,7 @@ void CPlayerObject::CommitUpdate() {
     if (g_bInMultiplayerMode) {
         if (m_dead) {
             CVector3 position = m_tm.GetPos();
-            position.z += g_MPAnimMeshZOffset;
+            position.d.v[2] += g_MPAnimMeshZOffset;
             m_soldier->SetPosition(position);
         } else {
             CMatrix tm(m_tm);
@@ -132,25 +132,25 @@ void CPlayerObject::CommitUpdate() {
             m_soldier->SetTMLocalToWorld(tm);
         }
         CVector3 direction = m_tm.GetPos();
-        direction.x -= m_position.x;
-        direction.y -= m_position.y;
-        direction.z -= m_position.z;
-        direction.z = 0.0f;
+        direction.d.v[0] -= m_position.d.v[0];
+        direction.d.v[1] -= m_position.d.v[1];
+        direction.d.v[2] -= m_position.d.v[2];
+        direction.d.v[2] = 0.0f;
         float speed = direction.Normalize();
         long type = 0;
         if (speed > 1.1920929e-07f) {
             CVector3 front = m_tm.GetFront();
             front.Normalize();
-            float dot = front.x * direction.x + front.y * direction.y + front.z * direction.z;
+            float dot = front.d.v[0] * direction.d.v[0] + front.d.v[1] * direction.d.v[1] + front.d.v[2] * direction.d.v[2];
             if (dot < -0.7071f) {
                 type = 3;
             } else if (dot < 0.7071f) {
-                front.z = 0.0f;
-                direction.z = 0.0f;
-                front.x = front.y * direction.z - front.z * direction.y;
-                front.y = front.z * direction.x - front.x * direction.z;
-                front.z = front.x * direction.y - front.y * direction.x;
-                if (front.z > 0.0f)
+                front.d.v[2] = 0.0f;
+                direction.d.v[2] = 0.0f;
+                front.d.v[0] = front.d.v[1] * direction.d.v[2] - front.d.v[2] * direction.d.v[1];
+                front.d.v[1] = front.d.v[2] * direction.d.v[0] - front.d.v[0] * direction.d.v[2];
+                front.d.v[2] = front.d.v[0] * direction.d.v[1] - front.d.v[1] * direction.d.v[0];
+                if (front.d.v[2] > 0.0f)
                     type = 2;
                 else
                     type = 1;
@@ -164,8 +164,8 @@ void CPlayerObject::CommitUpdate() {
     if (!m_noExplosionPush) {
         IVolume* world = g_scene.m_world->GetWorldBoundingVolume((ISceneNode::EVolumeType)0);
         CVector3 start = m_tm.GetPos();
-        start.z += 0.4f;
-        CLine3 line(start, CVector3(start.x, start.y, -1e30f));
+        start.d.v[2] += 0.4f;
+        CLine3 line(start, CVector3(start.d.v[0], start.d.v[1], -1e30f));
         CVolFiber fiber(line);
         CCollision collision;
         CCDBObject::DisablePassThru(true);
@@ -175,8 +175,8 @@ void CPlayerObject::CommitUpdate() {
         if (result == 1) {
             if (toggle)
                 toggle = false;
-            m_localVelocity.x = m_localVelocity.y = m_localVelocity.z = 0.0f;
-            m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
+            m_localVelocity.d.v[0] = m_localVelocity.d.v[1] = m_localVelocity.d.v[2] = 0.0f;
+            m_velocity.d.v[0] = m_velocity.d.v[1] = m_velocity.d.v[2] = 0.0f;
             m_onFloor = 1;
             AttemptUpdate(0.0f);
             return;
@@ -201,7 +201,7 @@ void CPlayerObject::CommitUpdate() {
     }
     ConstrainVelocity();
     m_position = CVector3(m_tm.GetPos());
-    m_crouchHeight = m_localCapsule.m_line.GetEnd().z;
+    m_crouchHeight = m_localCapsule.m_line.GetEnd().d.v[2];
     if (m_mountedWeapon) {
         m_mountedWeapon->Update(m_delta, !m_usingMountedWeapon);
         if (m_mountedWeapon->fired) {

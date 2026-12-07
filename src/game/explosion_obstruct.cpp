@@ -86,12 +86,12 @@ inline int TestLine(const CMatrix& frame, const CVector3& start, const CVector3&
     frame.TransformPoint(target, start);
     CVector3 source;
     frame.TransformPoint(source, end);
-    target.x += position.x;
-    target.y += position.y;
-    target.z += position.z;
-    source.x += center.x;
-    source.y += center.y;
-    source.z += center.z;
+    target.d.v[0] += position.d.v[0];
+    target.d.v[1] += position.d.v[1];
+    target.d.v[2] += position.d.v[2];
+    source.d.v[0] += center.d.v[0];
+    source.d.v[1] += center.d.v[1];
+    source.d.v[2] += center.d.v[2];
     CLine3 line(source, target);
     CCollision collision;
     collision.m_scaleTime = 0;
@@ -109,7 +109,7 @@ inline bool IsAbove(const CExplosion& explosion, ISceneNode& node) {
         CVector3 nodePosition;
         node.GetPosition(nodePosition);
         CVector3 center = explosion.m_sphere.GetCenter();
-        if (center.z - nodePosition.z > 2.0f)
+        if (center.d.v[2] - nodePosition.d.v[2] > 2.0f)
             return true;
         above = false;
         break;
@@ -126,7 +126,7 @@ bool CExplosion::CheckForObstructions(ISceneNode& node) {
     CVector3 position;
     node.GetPosition(position);
     front.Sub(position, center);
-    front.z = 0.0f;
+    front.d.v[2] = 0.0f;
     float distance = front.Normalize();
     if (distance < 0.001f)
         return false;
@@ -145,13 +145,13 @@ bool CExplosion::CheckForObstructions(ISceneNode& node) {
     if (node.AsPlayerObject()) {
         if (node.AsPlayerObject()->IsPlayerCrouching())
             scale = 0.33f;
-        position.z = position.z - node.AsPlayerObject()->GetEyeHeight();
+        position.d.v[2] = position.d.v[2] - node.AsPlayerObject()->GetEyeHeight();
     } else if (node.AsSoldierObject()) {
         CMatrix look;
         node.AsSoldierObject()->GetLookMatrix(look);
         CVector3 eye;
         eye = look.GetPos();
-        float height = eye.z - position.z;
+        float height = eye.d.v[2] - position.d.v[2];
         if (height < 0.0f)
             height = 0.0f;
         scale = height / 1.6f;
@@ -163,28 +163,28 @@ bool CExplosion::CheckForObstructions(ISceneNode& node) {
         sign = -1;
     float offset = 0.25f;
     float height = 1.6f * scale;
-    end.x = 0.0f;
-    end.y = 0.0f;
-    end.z = sign * height;
-    start.x = offset;
-    start.y = 0.0f;
-    start.z = height;
+    end.d.v[0] = 0.0f;
+    end.d.v[1] = 0.0f;
+    end.d.v[2] = sign * height;
+    start.d.v[0] = offset;
+    start.d.v[1] = 0.0f;
+    start.d.v[2] = height;
     if (TestLine(frame, start, end, position, m_sphere) != 1) {
         float height2 = 0.5f * height;
-        end.x = 0.0f;
-        end.y = 0.0f;
-        end.z = sign * height2;
-        start.x = -offset;
-        start.y = 0.0f;
-        start.z = height2;
+        end.d.v[0] = 0.0f;
+        end.d.v[1] = 0.0f;
+        end.d.v[2] = sign * height2;
+        start.d.v[0] = -offset;
+        start.d.v[1] = 0.0f;
+        start.d.v[2] = height2;
         if (TestLine(frame, start, end, position, m_sphere) != 1) {
             float height3 = 0.01f * height;
-            end.x = 0.0f;
-            end.y = 0.0f;
-            start.x = 0.0f;
-            end.z = sign * (0.01f * height);
-            start.y = 0.0f;
-            start.z = height3;
+            end.d.v[0] = 0.0f;
+            end.d.v[1] = 0.0f;
+            start.d.v[0] = 0.0f;
+            end.d.v[2] = sign * (0.01f * height);
+            start.d.v[1] = 0.0f;
+            start.d.v[2] = height3;
             if (TestLine(frame, start, end, position, m_sphere) != 1)
                 return true;
         }

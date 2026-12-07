@@ -198,9 +198,9 @@ inline float GetDistanceFromPlane(const CPlane& plane, const CVolBox& box) {
     r1 = box.m_basisY;
     r0 = box.m_basisX;
     CVector3 proj(r0.Dot(plane.m_normal), r1.Dot(plane.m_normal), r2.Dot(plane.m_normal));
-    float width = (float)fabs(proj.x);
-    float depth = (float)fabs(proj.y);
-    float height = (float)fabs(proj.z);
+    float width = (float)fabs(proj.d.v[0]);
+    float depth = (float)fabs(proj.d.v[1]);
+    float height = (float)fabs(proj.d.v[2]);
     float radius = width * box.m_halfWidth + depth * box.m_halfDepth + height * box.m_halfHeight;
     CVector3 r3 = box.m_center;
     float distance = plane.Dist(r3);

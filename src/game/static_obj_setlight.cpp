@@ -207,8 +207,8 @@ void CStaticObject::HandleBulletCollision(CBullet* bullet, const CCollision& col
                 GetForward(forward);
                 CVector3 right;
                 GetRightward(right);
-                float front = forward.x * direction.x + forward.y * direction.y + forward.z * direction.z;
-                float side = right.x * direction.x + right.y * direction.y + right.z * direction.z;
+                float front = forward.d.v[0] * direction.d.v[0] + forward.d.v[1] * direction.d.v[1] + forward.d.v[2] * direction.d.v[2];
+                float side = right.d.v[0] * direction.d.v[0] + right.d.v[1] * direction.d.v[1] + right.d.v[2] * direction.d.v[2];
                 if (side < -0.7071f)
                     event->m_side = 3;
                 else if (side > 0.7071f)

@@ -23,7 +23,7 @@ public:
     void GetProjection(CVector3, CVector3&, float&) const;
     float GetLengthSquared() const {
         if (!m_flag39) {
-            m_value34 = m_dir.x * m_dir.x + m_dir.y * m_dir.y + m_dir.z * m_dir.z;
+            m_value34 = m_dir.d.v[0] * m_dir.d.v[0] + m_dir.d.v[1] * m_dir.d.v[1] + m_dir.d.v[2] * m_dir.d.v[2];
             m_flag39 = 1;
         }
         return m_value34;
@@ -48,9 +48,9 @@ bool CLine3::IsDegenerate() const {
 
 bool CLine3::GetSquaredDistanceBetweenSegments(const CLine3& other, float& fS, float& fT, float* pfSqrDist) const {
     CVector3 kDiff;
-    kDiff.x = m_start.x - other.m_start.x;
-    kDiff.y = m_start.y - other.m_start.y;
-    kDiff.z = m_start.z - other.m_start.z;
+    kDiff.d.v[0] = m_start.d.v[0] - other.m_start.d.v[0];
+    kDiff.d.v[1] = m_start.d.v[1] - other.m_start.d.v[1];
+    kDiff.d.v[2] = m_start.d.v[2] - other.m_start.d.v[2];
     float fA00 = GetLengthSquared();
     float fA01 = -m_dir.Dot(other.m_dir);
     float fA11 = other.GetLengthSquared();
@@ -284,17 +284,17 @@ bool CLine3::GetSquaredDistanceBetweenSegments(const CLine3& other, float& fS, f
 void CLine3::GetProjection(CVector3 point, CVector3& projection, float& t) const {
     if (!IsDegenerate()) {
         CVector3 diff;
-        diff.x = point.x - m_start.x;
-        diff.y = point.y - m_start.y;
-        diff.z = point.z - m_start.z;
+        diff.d.v[0] = point.d.v[0] - m_start.d.v[0];
+        diff.d.v[1] = point.d.v[1] - m_start.d.v[1];
+        diff.d.v[2] = point.d.v[2] - m_start.d.v[2];
         t = m_dir.Dot(diff) / GetLengthSquared();
         float s = t;
-        projection.x = s * m_dir.x;
-        projection.y = s * m_dir.y;
-        projection.z = s * m_dir.z;
-        projection.x += m_start.x;
-        projection.y += m_start.y;
-        projection.z += m_start.z;
+        projection.d.v[0] = s * m_dir.d.v[0];
+        projection.d.v[1] = s * m_dir.d.v[1];
+        projection.d.v[2] = s * m_dir.d.v[2];
+        projection.d.v[0] += m_start.d.v[0];
+        projection.d.v[1] += m_start.d.v[1];
+        projection.d.v[2] += m_start.d.v[2];
     } else {
         projection = m_start;
         t = 0.5f;

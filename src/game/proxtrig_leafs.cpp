@@ -47,7 +47,7 @@ bool IsPointInTrigger(const CVector3&, const TriggerObject_struct*);
 inline bool IsPointInLightVolume(const BPDLightVolume& volume, const CVector3& point) {
     PropPlane4* plane = volume.planes;
     for (int i = 0; i < volume.planeCount; i++, plane++) {
-        if (plane->x * point.x + plane->y * point.y + plane->z * point.z + plane->d < 0.0)
+        if (plane->x * point.d.v[0] + plane->y * point.d.v[1] + plane->z * point.d.v[2] + plane->d < 0.0)
             return false;
     }
     return true;
@@ -101,7 +101,7 @@ extern _PropBSPNode* g_pPBSPHead;
 void TriggerEnterAndLeaveMessages(BSGO_Basic*, bool);
 
 inline bool IsInLeaf(const _PropBSPLeaf* leaf, const CVector3& pos) {
-    if (leaf && pos.x <= leaf->maxX && pos.x >= leaf->minX && pos.y <= leaf->maxY && pos.y >= leaf->minY)
+    if (leaf && pos.d.v[0] <= leaf->maxX && pos.d.v[0] >= leaf->minX && pos.d.v[1] <= leaf->maxY && pos.d.v[1] >= leaf->minY)
         return true;
     return false;
 }
@@ -131,10 +131,10 @@ void ForceUpdateProximityTriggerStatus(BSGO_Basic* object, bool flag) {
         return;
     }
     float x;
-    float y = pos.y;
+    float y = pos.d.v[1];
     _PropBSPNode* node;
     bool axis = true;
-    x = pos.x;
+    x = pos.d.v[0];
     node = g_pPBSPHead;
     for (;;) {
         if (IsInFront(node, y, x, axis)) {
@@ -185,9 +185,9 @@ inline void UpdateStatus(BSGO_Basic* object, bool a, bool b) {
         TriggerEnterAndLeaveMessages(object, a);
         return;
     }
-    float y = pos.y;
+    float y = pos.d.v[1];
     bool axis = true;
-    float x = pos.x;
+    float x = pos.d.v[0];
     _PropBSPNode* node = g_pPBSPHead;
     for (;;) {
         if (IsInFront(node, y, x, axis)) {
@@ -235,9 +235,9 @@ inline void UpdatePlayerStatus(CPlayerObject* player, bool a, bool b) {
         TriggerEnterAndLeaveMessages(object, a);
         return;
     }
-    float y = pos.y;
+    float y = pos.d.v[1];
     bool axis = true;
-    float x = pos.x;
+    float x = pos.d.v[0];
     _PropBSPNode* node = g_pPBSPHead;
     for (;;) {
         if (IsInFront(node, y, x, axis)) {

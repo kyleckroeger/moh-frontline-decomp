@@ -103,8 +103,8 @@ void CPlayerWeaponObject::Draw(CDrawContext& context) {
         float y = height * g_viewport.scaleY;
         CVector4 clip;
         g_Cam2clip.Transform(clip, m_flashPosition);
-        clip.x /= m_flashPosition.z;
-        clip.y /= m_flashPosition.z;
+        clip.x /= m_flashPosition.d.v[2];
+        clip.y /= m_flashPosition.d.v[2];
         clip.x *= -320.0f;
         clip.y *= 224.0f;
         clip.y = g_NumPlayers == 2 ? 0.5f * clip.y : clip.y;
@@ -157,7 +157,7 @@ void CPlayerWeaponObject::Draw(CDrawContext& context) {
     m_skinned.UpdateSkeletonMatrices(m_matrices, 0, 0);
     CVector3 scale = context.m_scale;
     bool draw = true;
-    context.m_scale.Set(m_scale.x, m_scale.y, m_scale.z);
+    context.m_scale.Set(m_scale.d.v[0], m_scale.d.v[1], m_scale.d.v[2]);
     if (m_player->m_aiming) {
         int mode;
         if (g_cheats.m_zoomCheat)

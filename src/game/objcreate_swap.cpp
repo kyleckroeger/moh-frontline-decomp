@@ -136,16 +136,16 @@ void CreateSubHierObject(CHierObject* parent, int sub, int index, DWI_ATTACHMENT
     CVector3 center(source->center);
     if (tank) {
         if (g_Shell.Get_currentMission() == 4 && g_Shell.Get_currentStage() == 2 && !g_bInMultiplayerMode) {
-            center.x += 0.0f * a.Length();
-            center.y += 0.0f * c.Length();
-            center.z += 0.0f * b.Length();
+            center.d.v[0] += 0.0f * a.Length();
+            center.d.v[1] += 0.0f * c.Length();
+            center.d.v[2] += 0.0f * b.Length();
             box->SetWidth(2.4f * a.Length());
             box->SetHeight(2.4f * c.Length());
             box->SetDepth(2.4f * b.Length());
         } else {
-            center.x += 0.0f * a.Length();
-            center.y += 0.1f * c.Length();
-            center.z += -0.1f * b.Length();
+            center.d.v[0] += 0.0f * a.Length();
+            center.d.v[1] += 0.1f * c.Length();
+            center.d.v[2] += -0.1f * b.Length();
             box->SetWidth(1.8f * a.Length());
             box->SetHeight(1.9f * c.Length());
             box->SetDepth(1.6f * b.Length());
@@ -224,16 +224,16 @@ BSGO_Basic* CreateRootHierObject(TriggerObject_struct* trigger, int flag) {
     CVector3 center(source->center);
     if (tank) {
         if (g_Shell.Get_currentMission() == 4 && g_Shell.Get_currentStage() == 2 && !g_bInMultiplayerMode) {
-            center.x += 0.0f * a.Length();
-            center.y += 0.0f * c.Length();
-            center.z += 0.0f * b.Length();
+            center.d.v[0] += 0.0f * a.Length();
+            center.d.v[1] += 0.0f * c.Length();
+            center.d.v[2] += 0.0f * b.Length();
             box->SetWidth(2.4f * a.Length());
             box->SetHeight(2.4f * c.Length());
             box->SetDepth(2.4f * b.Length());
         } else {
-            center.x += 0.0f * a.Length();
-            center.y += 0.1f * c.Length();
-            center.z += -0.1f * b.Length();
+            center.d.v[0] += 0.0f * a.Length();
+            center.d.v[1] += 0.1f * c.Length();
+            center.d.v[2] += -0.1f * b.Length();
             box->SetWidth(1.8f * a.Length());
             box->SetHeight(1.9f * c.Length());
             box->SetDepth(1.6f * b.Length());

@@ -186,8 +186,8 @@ void CPlayerObject::BeginUpdate(float dt) {
         IVolume* world = g_scene.m_world->GetWorldBoundingVolume((ISceneNode::EVolumeType)0);
         CVector3 position(m_tm.pos);
         float radius = m_localCapsule.m_radius;
-        float z = position.z;
-        CLine3 line(position, CVector3(position.x, position.y, z - radius - 0.05f));
+        float z = position.d.v[2];
+        CLine3 line(position, CVector3(position.d.v[0], position.d.v[1], z - radius - 0.05f));
         CVolFiber fiber(line);
         CCollision collision;
         CCDBObject::DisablePassThru(true);
@@ -323,7 +323,7 @@ void CPlayerObject::BeginUpdate(float dt) {
         }
         m_heightSpeed = m_heightSpeed / dt;
     }
-    g_CameraOffset.z = 0.1f + m_localCapsule.m_line.GetEnd().z;
+    g_CameraOffset.d.v[2] = 0.1f + m_localCapsule.m_line.GetEnd().d.v[2];
     if (m_aiming) {
         if (m_flag396_01) {
             if (g_bInMultiplayerMode) {
@@ -357,8 +357,8 @@ void CPlayerObject::BeginUpdate(float dt) {
             yawRate = 0.0f;
         }
         if (!m_flag395_02) {
-            m_localVelocity.x = 0.0f;
-            m_localVelocity.y = 0.0f;
+            m_localVelocity.d.v[0] = 0.0f;
+            m_localVelocity.d.v[1] = 0.0f;
             if (!m_noExplosionPush)
                 PeekLeftRight();
         } else {
@@ -366,7 +366,7 @@ void CPlayerObject::BeginUpdate(float dt) {
         }
         if (m_onFloor) {
             m_flag395_02 = 0;
-            m_localVelocity.z = 0.0f;
+            m_localVelocity.d.v[2] = 0.0f;
         }
         jump = false;
     } else if (m_mountingMG) {
@@ -380,9 +380,9 @@ void CPlayerObject::BeginUpdate(float dt) {
         front = matrix.GetFront();
         direction = m_tm.GetPos();
         direction.Sub(target, direction);
-        direction.z = 0.0f;
+        direction.d.v[2] = 0.0f;
         direction.Normalize();
-        float dot = direction.x * front.x + direction.y * front.y + direction.z * front.z;
+        float dot = direction.d.v[0] * front.d.v[0] + direction.d.v[1] * front.d.v[1] + direction.d.v[2] * front.d.v[2];
         if (dot < (float)cos(m_mgYawLimit) && m_mgYawLimit < 3.1415927f) {
             BSObjectTriggerEvent(m_script, 168, 0, 0, true);
         } else {
@@ -392,10 +392,10 @@ void CPlayerObject::BeginUpdate(float dt) {
                 m_weapons[m_currentWeapon]->m_drawEnabled = 0;
             m_mgYaw = 0.0f;
             m_mgPitch = 0.0f;
-            m_localVelocity.x = m_localVelocity.y = m_localVelocity.z = 0.0f;
+            m_localVelocity.d.v[0] = m_localVelocity.d.v[1] = m_localVelocity.d.v[2] = 0.0f;
             m_pitch = 0.0f;
             m_tm = matrix;
-            g_CameraOffset.z = g_CameraOffset.y = g_CameraOffset.x = 0.0f;
+            g_CameraOffset.d.v[2] = g_CameraOffset.d.v[1] = g_CameraOffset.d.v[0] = 0.0f;
         }
     } else if (m_usingMountedWeapon) {
         if (m_mgIsHier) {
@@ -406,8 +406,8 @@ void CPlayerObject::BeginUpdate(float dt) {
             matrix = mg->m_tm;
             view = matrix;
             CVector3 front(view.front);
-            float oldAngle = MathFunAtan2F(m_mgDirection.x, m_mgDirection.y);
-            float newAngle = MathFunAtan2F(front.x, front.y);
+            float oldAngle = MathFunAtan2F(m_mgDirection.d.v[0], m_mgDirection.d.v[1]);
+            float newAngle = MathFunAtan2F(front.d.v[0], front.d.v[1]);
             m_mgDirection = front;
             m_mgYaw -= newAngle - oldAngle;
             if (m_mgYaw > 3.1415927f)
@@ -456,9 +456,9 @@ void CPlayerObject::BeginUpdate(float dt) {
             axis.Multiply(m_mountMatrix, axis);
             mount.Rotate(axis.right, -m_mgPitch);
             CVector3 position;
-            position.x = node->m_position[0];
-            position.y = node->m_position[1];
-            position.z = node->m_position[2];
+            position.d.v[0] = node->m_position[0];
+            position.d.v[1] = node->m_position[1];
+            position.d.v[2] = node->m_position[2];
             mount.SetPos(position);
             m_weaponNode->SetTMLocalToWorld(mount);
             SetPlayersMountedMGPositions(&mount);
@@ -476,8 +476,8 @@ void CPlayerObject::BeginUpdate(float dt) {
             m_weaponNode->GetTMLocalToWorld(mount);
             SetPlayersMountedMGPositions(&mount);
         }
-        m_localVelocity.x = m_localVelocity.y = m_localVelocity.z = 0.0f;
-        g_CameraOffset.z = g_CameraOffset.y = g_CameraOffset.x = 0.0f;
+        m_localVelocity.d.v[0] = m_localVelocity.d.v[1] = m_localVelocity.d.v[2] = 0.0f;
+        g_CameraOffset.d.v[2] = g_CameraOffset.d.v[1] = g_CameraOffset.d.v[0] = 0.0f;
         if (m_mountedWeapon != m_lastWeapon) {
             float angle = MathFunRandomReal(0.0f, 6.2831855f);
             if (g_pStaticObjectMuzzleFlashPlayer) {
@@ -500,48 +500,48 @@ void CPlayerObject::BeginUpdate(float dt) {
             float strafe = 0.0078125f * (float)g_inputMgr.GetValue(m_controller, 8);
             float forward = 0.0078125f * (float)-g_inputMgr.GetValue(m_controller, 7);
             if (m_climbing) {
-                m_localVelocity.x = 0.1f * (0.09175843f * strafe);
-                m_localVelocity.y *= 0.5f;
-                m_localVelocity.z = m_pitch < 0.0f ? forward : -forward;
-                m_localVelocity.z *= m_localVelocity.z > 0.0f ? 0.04170838f : 0.025025027f;
+                m_localVelocity.d.v[0] = 0.1f * (0.09175843f * strafe);
+                m_localVelocity.d.v[1] *= 0.5f;
+                m_localVelocity.d.v[2] = m_pitch < 0.0f ? forward : -forward;
+                m_localVelocity.d.v[2] *= m_localVelocity.d.v[2] > 0.0f ? 0.04170838f : 0.025025027f;
             } else if (!m_flag395_02) {
                 if (onGround) {
-                    m_localVelocity.x = 0.09175843f * strafe;
-                    m_localVelocity.y = forward;
+                    m_localVelocity.d.v[0] = 0.09175843f * strafe;
+                    m_localVelocity.d.v[1] = forward;
                     if (g_bInMultiplayerMode)
-                        m_localVelocity.y *= 0.09175843f;
+                        m_localVelocity.d.v[1] *= 0.09175843f;
                     else
-                        m_localVelocity.y *= m_localVelocity.y > 0.0f ? 0.09175843f : 0.066733405f;
+                        m_localVelocity.d.v[1] *= m_localVelocity.d.v[1] > 0.0f ? 0.09175843f : 0.066733405f;
                     m_fallScale = 1.0f;
                 } else {
-                    m_localVelocity.x = 0.09175843f * (0.1f * strafe) + m_localVelocity.x;
-                    m_localVelocity.y = 0.09175843f * (0.1f * forward) + m_localVelocity.y;
-                    float lengthSq = m_localVelocity.x * m_localVelocity.x + m_localVelocity.y * m_localVelocity.y;
+                    m_localVelocity.d.v[0] = 0.09175843f * (0.1f * strafe) + m_localVelocity.d.v[0];
+                    m_localVelocity.d.v[1] = 0.09175843f * (0.1f * forward) + m_localVelocity.d.v[1];
+                    float lengthSq = m_localVelocity.d.v[0] * m_localVelocity.d.v[0] + m_localVelocity.d.v[1] * m_localVelocity.d.v[1];
                     if (lengthSq > 0.0084196096f) {
                         float scale = 0.09175843f / std::sqrtf(lengthSq);
-                        m_localVelocity.x *= scale;
-                        m_localVelocity.y *= scale;
+                        m_localVelocity.d.v[0] *= scale;
+                        m_localVelocity.d.v[1] *= scale;
                     }
                 }
                 if (m_onFloor)
-                    m_localVelocity.z = 0.0f;
+                    m_localVelocity.d.v[2] = 0.0f;
                 if (m_onGround) {
                     if (m_fallScale > 0.01f)
                         m_fallScale *= (float)pow(0.99f, dt);
                     if (m_fallScale < 0.01f)
                         m_fallScale = 0.01f;
-                    m_localVelocity.x *= m_fallScale;
-                    m_localVelocity.y *= m_fallScale;
+                    m_localVelocity.d.v[0] *= m_fallScale;
+                    m_localVelocity.d.v[1] *= m_fallScale;
                 }
             }
         } else {
-            m_localVelocity.x = m_localVelocity.y = m_localVelocity.z = 0.0f;
+            m_localVelocity.d.v[0] = m_localVelocity.d.v[1] = m_localVelocity.d.v[2] = 0.0f;
         }
         if (jump && m_climbing)
             m_climbing = 0;
         if (m_crouched && onGround) {
-            m_localVelocity.x *= 0.25f;
-            m_localVelocity.y *= 0.25f;
+            m_localVelocity.d.v[0] *= 0.25f;
+            m_localVelocity.d.v[1] *= 0.25f;
         }
         if (m_flag396_01) {
             float invert;
@@ -558,16 +558,16 @@ void CPlayerObject::BeginUpdate(float dt) {
     }
     if (!m_noExplosionPush && !m_onFloor && !m_mountingMG && !m_usingMountedWeapon && !m_climbing) {
         if (m_collided)
-            m_localVelocity.z = -0.005455351f * dt + m_localVelocity.z;
-        if (!m_flag395_01 && m_localVelocity.z <= 0.0f) {
-            m_fallStartZ = m_tm.GetPos().z;
+            m_localVelocity.d.v[2] = -0.005455351f * dt + m_localVelocity.d.v[2];
+        if (!m_flag395_01 && m_localVelocity.d.v[2] <= 0.0f) {
+            m_fallStartZ = m_tm.GetPos().d.v[2];
             m_flag395_01 = 1;
         }
     }
     float fall = 0.0f;
     if (m_flag395_01 && (onGround || m_onGround)) {
         m_flag395_01 = 0;
-        fall = m_fallStartZ - m_tm.GetPos().z;
+        fall = m_fallStartZ - m_tm.GetPos().d.v[2];
         if (fall > 4.0f) {
             if (g_cheats.m_invincible) {
                 TriggerScriptEvent(232, 0, false);
@@ -589,32 +589,32 @@ void CPlayerObject::BeginUpdate(float dt) {
         CVector3 force;
         inverse.TransformVector(force, m_force);
         m_localVelocity.Add(force);
-        if (m_localVelocity.z < 0.0f)
-            m_localVelocity.z = MathFunClamp<float>(m_localVelocity.z, -0.21f, 0.0f);
+        if (m_localVelocity.d.v[2] < 0.0f)
+            m_localVelocity.d.v[2] = MathFunClamp<float>(m_localVelocity.d.v[2], -0.21f, 0.0f);
         else
-            m_localVelocity.z = MathFunClamp<float>(m_localVelocity.z, 0.0f, 0.21f);
+            m_localVelocity.d.v[2] = MathFunClamp<float>(m_localVelocity.d.v[2], 0.0f, 0.21f);
     }
     if (onGround && jump && !m_noExplosionPush && !m_crouched && !m_crouchStarted) {
-        m_localVelocity.z += 0.09175843f;
+        m_localVelocity.d.v[2] += 0.09175843f;
         if (m_flag395_02) {
-            if (m_localVelocity.z < 0.0f)
-                m_localVelocity.z = MathFunClamp<float>(m_localVelocity.z, -0.21f, 0.0f);
+            if (m_localVelocity.d.v[2] < 0.0f)
+                m_localVelocity.d.v[2] = MathFunClamp<float>(m_localVelocity.d.v[2], -0.21f, 0.0f);
             else
-                m_localVelocity.z = MathFunClamp<float>(m_localVelocity.z, 0.0f, 0.21f);
+                m_localVelocity.d.v[2] = MathFunClamp<float>(m_localVelocity.d.v[2], 0.0f, 0.21f);
         }
     } else {
         jump = false;
     }
     if (m_crouchStarted && !m_noExplosionPush && m_heightSpeed > 0.0f) {
-        m_localVelocity.y = 0.0f;
-        m_localVelocity.x = 0.0f;
+        m_localVelocity.d.v[1] = 0.0f;
+        m_localVelocity.d.v[0] = 0.0f;
     }
     m_tm.TransformVector(m_velocity, m_localVelocity);
     if (m_deathTime > 0.0f || m_dead) {
-        m_velocity.x = 0.0f;
-        m_velocity.y = 0.0f;
-        m_localVelocity.x = 0.0f;
-        m_localVelocity.y = 0.0f;
+        m_velocity.d.v[0] = 0.0f;
+        m_velocity.d.v[1] = 0.0f;
+        m_localVelocity.d.v[0] = 0.0f;
+        m_localVelocity.d.v[1] = 0.0f;
         if (m_deathTime > 0.0f)
             UpdateDeathSequence(dt);
     }
@@ -770,7 +770,7 @@ void CPlayerObject::BeginUpdate(float dt) {
         }
     }
     m_position = m_tm.GetPos();
-    m_crouchHeight = m_localCapsule.m_line.GetEnd().z;
+    m_crouchHeight = m_localCapsule.m_line.GetEnd().d.v[2];
     m_doodad.PreUpdate();
     PlaySounds(onGround, jump, fall, dt);
     if (g_inputMgr.GetValue(m_controller, 126) && !g_bInMultiplayerMode)

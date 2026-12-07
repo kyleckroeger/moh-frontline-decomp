@@ -42,11 +42,11 @@ inline void CMatrix::Ident() {
 void CMatrix::Orthographic(float w, float h, float n, float f) {
     float depth = 1.0f / (f - n);
     Ident();
-    right.x = 1.0f / w;
-    front.y = 1.0f / h;
-    up.z = 2.0f * depth;
-    pos.z = depth * (f + n);
-    pos.w = 0.0f;
+    right.d.v[0] = 1.0f / w;
+    front.d.v[1] = 1.0f / h;
+    up.d.v[2] = 2.0f * depth;
+    pos.d.v[2] = depth * (f + n);
+    pos.d.v[3] = 0.0f;
 }
 
 void CMatrix::Perspective(float x, float y, float n, float) {

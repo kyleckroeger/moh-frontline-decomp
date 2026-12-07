@@ -74,19 +74,19 @@ float MathFunNormalizeAngleNegativePiToPi(float angle) {
 
 float MathFunGetPanAngleDiffNoRoll(CVector3* from, CVector3* to, CVector3* direction) {
     *to -= *from;
-    float facing = MathFunAtan2F(-direction->y, direction->x);
-    float target = MathFunAtan2F(to->x, to->y);
+    float facing = MathFunAtan2F(-direction->d.v[1], direction->d.v[0]);
+    float target = MathFunAtan2F(to->d.v[0], to->d.v[1]);
     return MathFunNormalizeAngleNegativePiToPi(target - facing);
 }
 
 float MathFunGetTiltAngleDiffNoRoll(CVector3* from, CVector3* to, CVector3* forward, CVector3* up) {
-    float pan = MathFunAtan2F(-forward->y, forward->x);
-    MathFunRotateAboutZ(&up->x, &up->y, -pan);
+    float pan = MathFunAtan2F(-forward->d.v[1], forward->d.v[0]);
+    MathFunRotateAboutZ(&up->d.v[0], &up->d.v[1], -pan);
     *to -= *from;
-    pan = MathFunAtan2F(to->x, to->y);
-    MathFunRotateAboutZ(&to->x, &to->y, -pan);
-    float facing = MathFunAtan2F(-up->z, up->y);
-    float target = MathFunAtan2F(-to->z, to->y);
+    pan = MathFunAtan2F(to->d.v[0], to->d.v[1]);
+    MathFunRotateAboutZ(&to->d.v[0], &to->d.v[1], -pan);
+    float facing = MathFunAtan2F(-up->d.v[2], up->d.v[1]);
+    float target = MathFunAtan2F(-to->d.v[2], to->d.v[1]);
     return MathFunNormalizeAngleNegativePiToPi(target - facing);
 }
 

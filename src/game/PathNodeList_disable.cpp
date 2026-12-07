@@ -63,8 +63,8 @@ public:
     };
 
     static unsigned int MakeKey(const CVector3& p) {
-        int cy = (int)((p.y + 2.5f) / 5.0f) + 16384;
-        int cx = (int)((p.x + 2.5f) / 5.0f) + 16384;
+        int cy = (int)((p.d.v[1] + 2.5f) / 5.0f) + 16384;
+        int cx = (int)((p.d.v[0] + 2.5f) / 5.0f) + 16384;
         return ((cy & 0x7fff) << 16) + ((cx & 0x7fff) << 1);
     }
 

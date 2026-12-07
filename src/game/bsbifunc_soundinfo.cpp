@@ -71,8 +71,8 @@ float MathFunGetPanAngleDiffNoRoll(CVector3*, CVector3*, CVector3*);
 void BIFunc_EjectHelmet(int** stack, void* object) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
     CVector3 direction;
-    direction.x = direction.y = direction.z = 0.0f;
-    direction.z = *(float*)(*stack - (count - 1));
+    direction.d.v[0] = direction.d.v[1] = direction.d.v[2] = 0.0f;
+    direction.d.v[2] = *(float*)(*stack - (count - 1));
     ((ISceneNode*)object)->AsSoldierObject()->EjectHelmet(&direction);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
@@ -89,7 +89,7 @@ void BIFunc_GetNoiseInfo(int** stack, void* object) {
         CVector3 position;
         node->GetPosition(position);
         node->GetRightward(rightward);
-        CVector3 target(point->x, point->y, point->z);
+        CVector3 target(point->d.v[0], point->d.v[1], point->d.v[2]);
         angle = MathFunGetPanAngleDiffNoRoll(&position, &target, &rightward);
         break;
     }

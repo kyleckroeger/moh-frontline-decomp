@@ -174,9 +174,9 @@ bool CAIObject::ShouldILeaveMMG(TriggerObject_struct* trigger) {
         forward = matrix.GetRow(1);
         forward.Normalize();
         CVector3 delta;
-        delta.x = m_target->m_position.x - position.x;
-        delta.y = m_target->m_position.y - position.y;
-        delta.z = m_target->m_position.z - position.z;
+        delta.d.v[0] = m_target->m_position.x - position.x;
+        delta.d.v[1] = m_target->m_position.y - position.y;
+        delta.d.v[2] = m_target->m_position.z - position.z;
         delta.Normalize();
         if (delta.Dot(forward) < 0.866f)
             return true;
@@ -207,9 +207,9 @@ TriggerObject_struct* CAIObject::ChooseMMGPoint() {
             forward.Normalize();
             if (m_target) {
                 CVector3 delta;
-                delta.x = m_target->m_position.x - position.x;
-                delta.y = m_target->m_position.y - position.y;
-                delta.z = m_target->m_position.z - position.z;
+                delta.d.v[0] = m_target->m_position.x - position.x;
+                delta.d.v[1] = m_target->m_position.y - position.y;
+                delta.d.v[2] = m_target->m_position.z - position.z;
                 delta.Normalize();
                 if (delta.Dot(forward) < 0.866f)
                     continue;

@@ -107,22 +107,22 @@ void CAnimSkinned::UpdateSkeletonMatrices(CMatrix* matrices, CVector3* min, CVec
     DMClusterSkelTraverse((CharFrame_t*)m_frame, m_skeleton, matrices, min, max);
     g_matStack->Pop();
     if (min) {
-        min->x -= 0.1f;
-        min->y -= 0.1f;
-        min->z -= 0.1f;
+        min->d.v[0] -= 0.1f;
+        min->d.v[1] -= 0.1f;
+        min->d.v[2] -= 0.1f;
     }
     if (max) {
-        max->x += 0.1f;
-        max->y += 0.1f;
-        max->z += 0.1f;
+        max->d.v[0] += 0.1f;
+        max->d.v[1] += 0.1f;
+        max->d.v[2] += 0.1f;
     }
 }
 
 void CAnimSkinned::BindSkeleton(CharSkel_t* skeleton) {
     m_value0cf8 = 0;
-    m_offset.x = 0.0f;
-    m_offset.y = 0.0f;
-    m_offset.z = 0.0f;
+    m_offset.d.v[0] = 0.0f;
+    m_offset.d.v[1] = 0.0f;
+    m_offset.d.v[2] = 0.0f;
     CopyOffsets(skeleton);
     DMClusterBindSkeleton(&m_cluster, skeleton);
     m_skeleton = skeleton;
@@ -157,7 +157,7 @@ void CAnimSkinned::UpdateAnimation(float time) {
     m_extractedRotation = 0;
     if (AnimMotCalcAnimRot(&m_header, m_channels, ((AnimDataView*)m_weightList), &m_extractedRotation, state, 0))
         m_extractFlags = 1;
-    m_extractedTranslation.x = m_extractedTranslation.y = m_extractedTranslation.z = 0.0f;
+    m_extractedTranslation.d.v[0] = m_extractedTranslation.d.v[1] = m_extractedTranslation.d.v[2] = 0.0f;
     if (AnimMotCalcAnimPos(&m_header, m_channels, ((AnimDataView*)m_weightList), &m_extractedTranslation, state, 0))
         m_extractFlags |= 2;
     AnimMotCalcFloatingBone(&m_header, m_channels, ((AnimDataView*)m_weightList), (char*)m_root + 24, (char*)m_root + 44,

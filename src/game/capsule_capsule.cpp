@@ -88,9 +88,9 @@ int CVolCapsule::TestCollision(const CVolCapsule& other, CCollision& collision, 
                 }
             } else {
                 normal = otherAxis.GetStart();
-                normal.x -= p0.x;
-                normal.y -= p0.y;
-                normal.z -= p0.z;
+                normal.d.v[0] -= p0.d.v[0];
+                normal.d.v[1] -= p0.d.v[1];
+                normal.d.v[2] -= p0.d.v[2];
                 normal.Normalize();
                 point.Scale(normal, m_radius);
                 point += p0;

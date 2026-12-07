@@ -19,15 +19,15 @@ CMatrixStack* CMatrixStack::s_currentStack;
 void CMatrixStack::ScaleRow(CVector3 scale) {
     CMatrix* matrix = &m_stack[m_index];
 
-    matrix->right.x *= scale.x;
-    matrix->right.y *= scale.x;
-    matrix->right.z *= scale.x;
-    matrix->front.x *= scale.y;
-    matrix->front.y *= scale.y;
-    matrix->front.z *= scale.y;
-    matrix->up.x *= scale.z;
-    matrix->up.y *= scale.z;
-    matrix->up.z *= scale.z;
+    matrix->right.d.v[0] *= scale.d.v[0];
+    matrix->right.d.v[1] *= scale.d.v[0];
+    matrix->right.d.v[2] *= scale.d.v[0];
+    matrix->front.d.v[0] *= scale.d.v[1];
+    matrix->front.d.v[1] *= scale.d.v[1];
+    matrix->front.d.v[2] *= scale.d.v[1];
+    matrix->up.d.v[0] *= scale.d.v[2];
+    matrix->up.d.v[1] *= scale.d.v[2];
+    matrix->up.d.v[2] *= scale.d.v[2];
 }
 
 void CMatrixStack::Store(CMatrix* matrix) {

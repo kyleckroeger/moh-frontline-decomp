@@ -37,8 +37,8 @@ void CPlayerObject::ConstrainVelocity() {
     if (m_collisions.m_size == 0)
         return;
     if ((float)__fabs(m_velocity.LengthSq()) < 1e-06f && m_heightSpeed <= 0.0f) {
-        m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
-        m_localVelocity.x = m_localVelocity.y = m_localVelocity.z = 0.0f;
+        m_velocity.d.v[0] = m_velocity.d.v[1] = m_velocity.d.v[2] = 0.0f;
+        m_localVelocity.d.v[0] = m_localVelocity.d.v[1] = m_localVelocity.d.v[2] = 0.0f;
         return;
     }
     if (m_usingMountedWeapon)
@@ -66,16 +66,16 @@ void CPlayerObject::ConstrainVelocity() {
         if (it->m_object)
             it->m_object->ConstrainVelocity();
         CVector3 normal = it->m_normal;
-        float d = velocity.x * normal.x + velocity.y * normal.y + velocity.z * normal.z;
+        float d = velocity.d.v[0] * normal.d.v[0] + velocity.d.v[1] * normal.d.v[1] + velocity.d.v[2] * normal.d.v[2];
         if (d < best) {
             best = d;
             first = it;
         }
         bool onFloor = false;
-        if (it->m_normal.z <= 0.642f && it->m_normal.z > 0.01f)
+        if (it->m_normal.d.v[2] <= 0.642f && it->m_normal.d.v[2] > 0.01f)
             onFloor = true;
         m_onGround &= onFloor;
-        if (m_heightSpeed > zero && it->m_normal.z < zero) {
+        if (m_heightSpeed > zero && it->m_normal.d.v[2] < zero) {
             if (m_crouchStarted && m_canCrouch) {
                 float depth = it->m_depth;
                 if (depth > zero)
@@ -83,17 +83,17 @@ void CPlayerObject::ConstrainVelocity() {
                 float scale = (CONTACT_EPSILON + depth) / CONTACT_EPSILON;
                 CVector3 dir = velocity;
                 dir.Normalize();
-                float limit = -0.28f * scale * (0.5f * (dir.x * it->m_normal.x + dir.y * it->m_normal.y + dir.z * it->m_normal.z) + 0.5f);
+                float limit = -0.28f * scale * (0.5f * (dir.d.v[0] * it->m_normal.d.v[0] + dir.d.v[1] * it->m_normal.d.v[1] + dir.d.v[2] * it->m_normal.d.v[2]) + 0.5f);
                 if (limit > -0.0f)
                     limit = -0.0f;
                 else if (limit < -0.28f)
                     limit = -0.28f;
-                if (it->m_normal.z < limit && m_canCrouch) {
+                if (it->m_normal.d.v[2] < limit && m_canCrouch) {
                     m_crouched = 1;
                     m_crouchStarted = 1;
                     m_heightSpeed = -(g_bInMultiplayerMode ? 0.02666667f : 0.07333334f);
                 }
-            } else if (it->m_normal.z < -0.0f) {
+            } else if (it->m_normal.d.v[2] < -0.0f) {
                 m_heightSpeed = 0.0f;
             }
         }
@@ -101,19 +101,19 @@ void CPlayerObject::ConstrainVelocity() {
     bool found = first != end;
     if (found) {
         float k = 1.00001f * best;
-        float bx = k * first->m_normal.x;
-        float by = k * first->m_normal.y;
-        float bz = k * first->m_normal.z;
-        m_velocity.x = velocity.x - bx;
-        m_velocity.y = velocity.y - by;
-        m_velocity.z = velocity.z - bz;
-        length = sqrtf(m_velocity.x * m_velocity.x + m_velocity.y * m_velocity.y + m_velocity.z * m_velocity.z);
+        float bx = k * first->m_normal.d.v[0];
+        float by = k * first->m_normal.d.v[1];
+        float bz = k * first->m_normal.d.v[2];
+        m_velocity.d.v[0] = velocity.d.v[0] - bx;
+        m_velocity.d.v[1] = velocity.d.v[1] - by;
+        m_velocity.d.v[2] = velocity.d.v[2] - bz;
+        length = sqrtf(m_velocity.d.v[0] * m_velocity.d.v[0] + m_velocity.d.v[1] * m_velocity.d.v[1] + m_velocity.d.v[2] * m_velocity.d.v[2]);
         changed = true;
         for (it = begin; it != end; ++it) {
             if (it == first)
                 continue;
             CVector3 normal = it->m_normal;
-            float d = m_velocity.x * normal.x + m_velocity.y * normal.y + m_velocity.z * normal.z;
+            float d = m_velocity.d.v[0] * normal.d.v[0] + m_velocity.d.v[1] * normal.d.v[1] + m_velocity.d.v[2] * normal.d.v[2];
             if (d < -0.0034906515f * length && d < best2) {
                 best2 = d;
                 second = it;
@@ -125,17 +125,17 @@ void CPlayerObject::ConstrainVelocity() {
         CVector3& n1 = first->m_normal;
         CVector3& n2 = second->m_normal;
         CVector3 axis;
-        axis.x = n1.y * n2.z - n1.z * n2.y;
-        axis.y = n1.z * n2.x - n1.x * n2.z;
-        axis.z = n1.x * n2.y - n1.y * n2.x;
+        axis.d.v[0] = n1.d.v[1] * n2.d.v[2] - n1.d.v[2] * n2.d.v[1];
+        axis.d.v[1] = n1.d.v[2] * n2.d.v[0] - n1.d.v[0] * n2.d.v[2];
+        axis.d.v[2] = n1.d.v[0] * n2.d.v[1] - n1.d.v[1] * n2.d.v[0];
         float len = axis.Normalize();
         found = len > 0.0034906515f;
         if (found) {
-            float d = axis.x * velocity.x + axis.y * velocity.y + axis.z * velocity.z;
-            m_velocity.x = d * axis.x;
-            m_velocity.y = d * axis.y;
-            m_velocity.z = d * axis.z;
-            length = sqrtf(m_velocity.x * m_velocity.x + m_velocity.y * m_velocity.y + m_velocity.z * m_velocity.z);
+            float d = axis.d.v[0] * velocity.d.v[0] + axis.d.v[1] * velocity.d.v[1] + axis.d.v[2] * velocity.d.v[2];
+            m_velocity.d.v[0] = d * axis.d.v[0];
+            m_velocity.d.v[1] = d * axis.d.v[1];
+            m_velocity.d.v[2] = d * axis.d.v[2];
+            length = sqrtf(m_velocity.d.v[0] * m_velocity.d.v[0] + m_velocity.d.v[1] * m_velocity.d.v[1] + m_velocity.d.v[2] * m_velocity.d.v[2]);
             changed = true;
         }
     }
@@ -144,10 +144,10 @@ void CPlayerObject::ConstrainVelocity() {
             if (begin == first || begin == second)
                 continue;
             CVector3 normal = begin->m_normal;
-            if (m_velocity.x * normal.x + m_velocity.y * normal.y + m_velocity.z * normal.z < -0.0034906515f * length) {
+            if (m_velocity.d.v[0] * normal.d.v[0] + m_velocity.d.v[1] * normal.d.v[1] + m_velocity.d.v[2] * normal.d.v[2] < -0.0034906515f * length) {
                 changed = true;
                 found = false;
-                m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
+                m_velocity.d.v[0] = m_velocity.d.v[1] = m_velocity.d.v[2] = 0.0f;
             }
         }
     }

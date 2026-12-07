@@ -110,32 +110,32 @@ void CVolCapsule::GetExtents(CVector3& min, CVector3& max) const {
     {
         CVector3 start = m_axis.m_start;
         CVector3 s;
-        s.x = start.x - radius;
-        s.y = start.y - radius;
-        s.z = start.z - radius;
+        s.d.v[0] = start.d.v[0] - radius;
+        s.d.v[1] = start.d.v[1] - radius;
+        s.d.v[2] = start.d.v[2] - radius;
         CVector3 end = m_axis.m_end;
         CVector3 e;
-        e.x = end.x - radius;
-        e.y = end.y - radius;
-        e.z = end.z - radius;
-        min.x = s.x < e.x ? s.x : e.x;
-        min.y = s.y < e.y ? s.y : e.y;
-        min.z = s.z < e.z ? s.z : e.z;
+        e.d.v[0] = end.d.v[0] - radius;
+        e.d.v[1] = end.d.v[1] - radius;
+        e.d.v[2] = end.d.v[2] - radius;
+        min.d.v[0] = s.d.v[0] < e.d.v[0] ? s.d.v[0] : e.d.v[0];
+        min.d.v[1] = s.d.v[1] < e.d.v[1] ? s.d.v[1] : e.d.v[1];
+        min.d.v[2] = s.d.v[2] < e.d.v[2] ? s.d.v[2] : e.d.v[2];
     }
     {
         CVector3 start = m_axis.m_start;
         CVector3 s;
-        s.x = start.x + radius;
-        s.y = start.y + radius;
-        s.z = start.z + radius;
+        s.d.v[0] = start.d.v[0] + radius;
+        s.d.v[1] = start.d.v[1] + radius;
+        s.d.v[2] = start.d.v[2] + radius;
         CVector3 end = m_axis.m_end;
         CVector3 e;
-        e.x = end.x + radius;
-        e.y = end.y + radius;
-        e.z = end.z + radius;
-        max.x = s.x > e.x ? s.x : e.x;
-        max.y = s.y > e.y ? s.y : e.y;
-        max.z = s.z > e.z ? s.z : e.z;
+        e.d.v[0] = end.d.v[0] + radius;
+        e.d.v[1] = end.d.v[1] + radius;
+        e.d.v[2] = end.d.v[2] + radius;
+        max.d.v[0] = s.d.v[0] > e.d.v[0] ? s.d.v[0] : e.d.v[0];
+        max.d.v[1] = s.d.v[1] > e.d.v[1] ? s.d.v[1] : e.d.v[1];
+        max.d.v[2] = s.d.v[2] > e.d.v[2] ? s.d.v[2] : e.d.v[2];
     }
 }
 
@@ -150,8 +150,8 @@ int CVolCapsule::TestCollision(const CTriangle&, CCollision&, bool) const {
 int CVolCapsule::TestCollision(const CPlane& plane, CCollision& collision, bool flag) const {
     CVector3 start = m_axis.m_start;
     CVector3 end = m_axis.m_end;
-    float startDist = start.x * plane.m_normal.x + start.y * plane.m_normal.y + start.z * plane.m_normal.z - plane.m_d;
-    float endDist = end.x * plane.m_normal.x + end.y * plane.m_normal.y + end.z * plane.m_normal.z - plane.m_d;
+    float startDist = start.d.v[0] * plane.m_normal.d.v[0] + start.d.v[1] * plane.m_normal.d.v[1] + start.d.v[2] * plane.m_normal.d.v[2] - plane.m_d;
+    float endDist = end.d.v[0] * plane.m_normal.d.v[0] + end.d.v[1] * plane.m_normal.d.v[1] + end.d.v[2] * plane.m_normal.d.v[2] - plane.m_d;
     if (startDist * endDist > m_radius * m_radius) {
         float absEnd = fabs(endDist);
         float absStart = fabs(startDist);
@@ -215,9 +215,9 @@ int CVolCapsule::TestCollision(const CLine3& line, CCollision& collision, bool f
         result = 2;
     } else {
         const CVector3& end = line.GetEnd();
-        delta.x = point.x - end.x;
-        delta.y = point.y - end.y;
-        delta.z = point.z - end.z;
+        delta.d.v[0] = point.d.v[0] - end.d.v[0];
+        delta.d.v[1] = point.d.v[1] - end.d.v[1];
+        delta.d.v[2] = point.d.v[2] - end.d.v[2];
         t = delta.LengthSq();
         result = CompareSqrd(t);
         if (result != 2)
@@ -233,9 +233,9 @@ int CVolCapsule::TestCollision(const CLine3& line, CCollision& collision, bool f
                 nearest = m_axis.GetStart();
             else if (s > 1.0f)
                 nearest = m_axis.GetEnd();
-            delta.x = point.x - nearest.x;
-            delta.y = point.y - nearest.y;
-            delta.z = point.z - nearest.z;
+            delta.d.v[0] = point.d.v[0] - nearest.d.v[0];
+            delta.d.v[1] = point.d.v[1] - nearest.d.v[1];
+            delta.d.v[2] = point.d.v[2] - nearest.d.v[2];
             delta.Normalize();
             SClsnContact contact;
             contact.m_depth = -sqrtf(t);

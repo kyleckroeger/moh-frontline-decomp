@@ -106,10 +106,10 @@ void CCharacterShadow::Draw(CDrawContext& context) {
     CVector3 centre = m_box.m_center;
     CVector3 camera;
     context.m_camera->GetPosition(camera);
-    float z = centre.z;
-    float dx = centre.x - camera.x;
-    float dy = centre.y - camera.y;
-    float dz = z - camera.z;
+    float z = centre.d.v[2];
+    float dx = centre.d.v[0] - camera.d.v[0];
+    float dy = centre.d.v[1] - camera.d.v[1];
+    float dz = z - camera.d.v[2];
     float distance = sqrtf(dx * dx + dy * dy + dz * dz);
     if (distance >= g_FadeDistance)
         return;
@@ -118,9 +118,9 @@ void CCharacterShadow::Draw(CDrawContext& context) {
     m_box.SetWidth(g_ShadowScale * m_box.GetWidth());
     m_box.SetDepth(g_ShadowScale * m_box.GetDepth());
     m_box.SetHeight(g_ProjectionDistance);
-    centre.z = g_ProjectionHeight + ((z - bottom) - 0.5f * g_ProjectionDistance);
+    centre.d.v[2] = g_ProjectionHeight + ((z - bottom) - 0.5f * g_ProjectionDistance);
     m_box.SetCenter(centre);
-    float delta = (centre.z - 0.5f * g_ProjectionDistance) - camera.z;
+    float delta = (centre.d.v[2] - 0.5f * g_ProjectionDistance) - camera.d.v[2];
     if (delta > g_zDeltaMax)
         return;
     if (delta > g_zDeltaMin)

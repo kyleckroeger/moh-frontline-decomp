@@ -112,11 +112,11 @@ extern bool g_bInMultiplayerMode;
 
 /* Inferred: scales a plane's normal to unit length. */
 inline void NormalizeNormal(CPlane& plane) {
-    float length = sqrtf(plane.m_normal.x * plane.m_normal.x + plane.m_normal.y * plane.m_normal.y + plane.m_normal.z * plane.m_normal.z);
+    float length = sqrtf(plane.m_normal.d.v[0] * plane.m_normal.d.v[0] + plane.m_normal.d.v[1] * plane.m_normal.d.v[1] + plane.m_normal.d.v[2] * plane.m_normal.d.v[2]);
     if (length != 0.0f) {
-        plane.m_normal.x *= 1.0f / length;
-        plane.m_normal.y *= 1.0f / length;
-        plane.m_normal.z *= 1.0f / length;
+        plane.m_normal.d.v[0] *= 1.0f / length;
+        plane.m_normal.d.v[1] *= 1.0f / length;
+        plane.m_normal.d.v[2] *= 1.0f / length;
     }
 }
 
@@ -157,10 +157,10 @@ void CCamera::AttemptUpdate(float) {
     if (!g_bInMultiplayerMode) {
         CVector3 position;
         GetPosition(position);
-        ((CameraFollowerView*)m_extentMinX)->value = position.x;
-        ((CameraFollowerView*)m_extentMinY)->value = position.y;
-        ((CameraFollowerView*)m_extentMaxX)->value = position.x;
-        ((CameraFollowerView*)m_extentMaxY)->value = position.y;
+        ((CameraFollowerView*)m_extentMinX)->value = position.d.v[0];
+        ((CameraFollowerView*)m_extentMinY)->value = position.d.v[1];
+        ((CameraFollowerView*)m_extentMaxX)->value = position.d.v[0];
+        ((CameraFollowerView*)m_extentMaxY)->value = position.d.v[1];
     }
 }
 
@@ -292,13 +292,13 @@ void CCamera::UpdateWorldToCamera() {
     CVector3 forward = m.front;
     CVector3 up = m.up;
     CVector3 position = m.pos;
-    m_worldToCamera.SetRight(CVector3(right.x, up.x, forward.x));
-    m_worldToCamera.SetFront(CVector3(right.y, up.y, forward.y));
-    m_worldToCamera.SetUp(CVector3(right.z, up.z, forward.z));
+    m_worldToCamera.SetRight(CVector3(right.d.v[0], up.d.v[0], forward.d.v[0]));
+    m_worldToCamera.SetFront(CVector3(right.d.v[1], up.d.v[1], forward.d.v[1]));
+    m_worldToCamera.SetUp(CVector3(right.d.v[2], up.d.v[2], forward.d.v[2]));
     CVector3 t(right.Dot(position), up.Dot(position), forward.Dot(position));
-    t.x = -t.x;
-    t.y = -t.y;
-    t.z = -t.z;
+    t.d.v[0] = -t.d.v[0];
+    t.d.v[1] = -t.d.v[1];
+    t.d.v[2] = -t.d.v[2];
     m_worldToCamera.SetPos(t);
     m_flag141 = true;
 }

@@ -139,15 +139,15 @@ void CStaticObject::OnCollision(const CCollision& collision) {
             away.Sub(point, position);
             away.Normalize();
             CVector3 motion;
-            motion.x = point.x - local.x;
-            motion.y = point.y - local.y;
-            motion.z = point.z - local.z;
+            motion.d.v[0] = point.d.v[0] - local.d.v[0];
+            motion.d.v[1] = point.d.v[1] - local.d.v[1];
+            motion.d.v[2] = point.d.v[2] - local.d.v[2];
             float length = MotionLength(motion);
             if (length != 0.0f) {
                 float scale = 1.0f / length;
-                motion.x *= scale;
-                motion.y *= scale;
-                motion.z *= scale;
+                motion.d.v[0] *= scale;
+                motion.d.v[1] *= scale;
+                motion.d.v[2] *= scale;
             }
             if (away.Dot(motion) > 0.0f)
                 stop = false;
@@ -169,9 +169,9 @@ void CStaticObject::OnCollision(const CCollision& collision) {
         m_turnStep = 0.0f;
         m_valueStep = 0.0f;
         m_nextRotation = m_animRotation;
-        m_velocity.z = 0.0f;
-        m_velocity.y = 0.0f;
-        m_velocity.x = 0.0f;
+        m_velocity.d.v[2] = 0.0f;
+        m_velocity.d.v[1] = 0.0f;
+        m_velocity.d.v[0] = 0.0f;
         m_targetRotation.SetFromMatrix(m_matrix);
     }
 }

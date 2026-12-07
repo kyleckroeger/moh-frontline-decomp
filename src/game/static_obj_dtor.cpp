@@ -57,9 +57,9 @@ CStaticObject::CStaticObject(CStaticMesh* mesh, int a, int b, int c, int d, int 
     m_damageable = 0;
     m_turnSlowdown = 0.5f;
     m_noSteer = 0;
-    m_velocity.z = 0.0f;
-    m_velocity.y = 0.0f;
-    m_velocity.x = 0.0f;
+    m_velocity.d.v[2] = 0.0f;
+    m_velocity.d.v[1] = 0.0f;
+    m_velocity.d.v[0] = 0.0f;
     m_mechFlags = 0;
     m_dumped = 0;
     m_scriptHold = 0;
@@ -83,9 +83,9 @@ CStaticObject::CStaticObject()
     m_damageable = 0;
     m_turnSlowdown = 0.5f;
     m_noSteer = 0;
-    m_velocity.z = 0.0f;
-    m_velocity.y = 0.0f;
-    m_velocity.x = 0.0f;
+    m_velocity.d.v[2] = 0.0f;
+    m_velocity.d.v[1] = 0.0f;
+    m_velocity.d.v[0] = 0.0f;
     m_mechFlags = 0;
     m_dumped = 0;
     m_scriptHold = 0;

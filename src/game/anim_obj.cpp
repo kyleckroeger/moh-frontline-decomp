@@ -138,18 +138,18 @@ inline void CopyWords(CVector3& to, const CVector3& from) {
 
 // inferred: the constructor's vector setter stores z first
 inline void SetZYX(CVector3& v, float x, float y, float z) {
-    v.z = z;
-    v.y = y;
-    v.x = x;
+    v.d.v[2] = z;
+    v.d.v[1] = y;
+    v.d.v[0] = x;
 }
 
 // inferred: the collision normal is normalised with one divide per component
 inline void NormalizeEach(CVector3& v) {
-    float length = sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
+    float length = sqrtf(v.d.v[0] * v.d.v[0] + v.d.v[1] * v.d.v[1] + v.d.v[2] * v.d.v[2]);
     if (length != 0.0f) {
-        v.x *= 1.0f / length;
-        v.y *= 1.0f / length;
-        v.z *= 1.0f / length;
+        v.d.v[0] *= 1.0f / length;
+        v.d.v[1] *= 1.0f / length;
+        v.d.v[2] *= 1.0f / length;
     }
 }
 
@@ -253,7 +253,7 @@ bool CAnimObject::FinishAnimationState(long event, bool keep) {
 void CAnimObject::UpdateAnimation(float dt) {
     m_turn = 0.0f;
     m_noRotation = false;
-    m_animDelta.x = m_animDelta.y = m_animDelta.z = 0.0f;
+    m_animDelta.d.v[0] = m_animDelta.d.v[1] = m_animDelta.d.v[2] = 0.0f;
     m_animScale = 1.0f;
     m_skinned.UpdateAnimation(dt);
     long rotation = 0;
@@ -273,19 +273,19 @@ void CAnimObject::UpdateAnimation(float dt) {
     m_moved = false;
     if (!m_forced && !m_stopped) {
         if (translated) {
-            m_velocity.x = inv * (m_animScale * translation.x + m_animDelta.x);
-            m_velocity.y = inv * (m_animScale * translation.y + m_animDelta.y);
+            m_velocity.d.v[0] = inv * (m_animScale * translation.d.v[0] + m_animDelta.d.v[0]);
+            m_velocity.d.v[1] = inv * (m_animScale * translation.d.v[1] + m_animDelta.d.v[1]);
             if (!m_keepZ)
-                m_velocity.z = inv * translation.z;
+                m_velocity.d.v[2] = inv * translation.d.v[2];
             m_moved = true;
         } else {
-            m_velocity.x = 0.0f;
-            m_velocity.y = 0.0f;
+            m_velocity.d.v[0] = 0.0f;
+            m_velocity.d.v[1] = 0.0f;
             if (!m_keepZ)
-                m_velocity.z = 0.0f;
+                m_velocity.d.v[2] = 0.0f;
         }
     } else if (m_stopped) {
-        m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
+        m_velocity.d.v[0] = m_velocity.d.v[1] = m_velocity.d.v[2] = 0.0f;
     }
     m_turn *= inv;
     if (m_volume)
@@ -392,8 +392,8 @@ void CAnimObject::HandleBulletCollision(CBullet* bullet, const CCollision& colli
         GetForward(forward);
         CVector3 right;
         GetRightward(right);
-        float front = forward.x * direction.x + forward.y * direction.y + forward.z * direction.z;
-        float side = right.x * direction.x + right.y * direction.y + right.z * direction.z;
+        float front = forward.d.v[0] * direction.d.v[0] + forward.d.v[1] * direction.d.v[1] + forward.d.v[2] * direction.d.v[2];
+        float side = right.d.v[0] * direction.d.v[0] + right.d.v[1] * direction.d.v[1] + right.d.v[2] * direction.d.v[2];
         if (side < -0.7071f)
             event->m_side = 3;
         else if (side > 0.7071f)
@@ -485,15 +485,15 @@ float CAnimObject::DetectGround() {
     CCollision collision;
     int hit = 1;
     m_stopped = false;
-    if (m_detectGround && (!m_forced || m_velocity.z < 0.0f)) {
+    if (m_detectGround && (!m_forced || m_velocity.d.v[2] < 0.0f)) {
         IVolume* world = g_scene.m_world->GetWorldBoundingVolume((ISceneNode::EVolumeType)0);
         CVector3 bottom = m_tm.GetPos();
-        bottom.z -= 0.05f;
-        CLine3 line(CVector3(bottom.x, bottom.y, 1.0f + bottom.z), bottom);
+        bottom.d.v[2] -= 0.05f;
+        CLine3 line(CVector3(bottom.d.v[0], bottom.d.v[1], 1.0f + bottom.d.v[2]), bottom);
         CVolFiber fiber(line);
         hit = world->TestCollision(fiber, collision, true);
         if (hit == 1) {
-            CLine3 up(CVector3(bottom.x, bottom.y, 100.0f + bottom.z), CVector3(bottom.x, bottom.y, bottom.z - 100.0f));
+            CLine3 up(CVector3(bottom.d.v[0], bottom.d.v[1], 100.0f + bottom.d.v[2]), CVector3(bottom.d.v[0], bottom.d.v[1], bottom.d.v[2] - 100.0f));
             CVolFiber fiber2(up);
             CCollision collision2;
             if (world->TestCollision(fiber2, collision2, true) == 1)
@@ -501,9 +501,9 @@ float CAnimObject::DetectGround() {
         }
     }
     if (m_stopped) {
-        m_velocity.x = 0.0f;
-        m_velocity.y = 0.0f;
-        m_velocity.z = 0.0f;
+        m_velocity.d.v[0] = 0.0f;
+        m_velocity.d.v[1] = 0.0f;
+        m_velocity.d.v[2] = 0.0f;
     } else if (hit != 1) {
         m_onGround = true;
         m_forced = false;
@@ -528,17 +528,17 @@ void CAnimObject::BeginUpdate(float dt) {
     m_bonePosition = bone.GetPos();
     UpdateAnimation(dt);
     if (m_attached || m_stopped) {
-        m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
+        m_velocity.d.v[0] = m_velocity.d.v[1] = m_velocity.d.v[2] = 0.0f;
     } else if (m_onGround && m_keepZ) {
-        m_velocity.z = 0.0f;
+        m_velocity.d.v[2] = 0.0f;
     } else if (m_keepZ) {
-        m_velocity.z += -0.005455351f * dt;
-        float vz = m_velocity.z;
+        m_velocity.d.v[2] += -0.005455351f * dt;
+        float vz = m_velocity.d.v[2];
         if ((float)fabs(vz) > 1.5f) {
             if (vz > 0.0f)
-                m_velocity.z = 1.5f;
+                m_velocity.d.v[2] = 1.5f;
             else
-                m_velocity.z = -1.5f;
+                m_velocity.d.v[2] = -1.5f;
         }
         m_falling = true;
     }
@@ -547,24 +547,24 @@ void CAnimObject::BeginUpdate(float dt) {
 
 void CAnimObject::AttemptUpdate(float dt) {
     CVector3 move;
-    move.x = dt * m_velocity.x;
-    move.y = dt * m_velocity.y;
-    move.z = dt * m_velocity.z;
+    move.d.v[0] = dt * m_velocity.d.v[0];
+    move.d.v[1] = dt * m_velocity.d.v[1];
+    move.d.v[2] = dt * m_velocity.d.v[2];
     float turn = m_turn * dt;
     CMatrix bone(m_matrices[1]);
     CQuaternion rotation;
     rotation.SetFromMatrix(bone);
     CVector3 position = bone.pos;
-    float pz = m_bonePosition.z;
-    float py = m_bonePosition.y;
-    float px = m_bonePosition.x;
-    m_nextBonePosition.x = px + dt * (position.x - px);
-    m_nextBonePosition.y = py + dt * (position.y - py);
-    m_nextBonePosition.z = pz + dt * (position.z - pz);
+    float pz = m_bonePosition.d.v[2];
+    float py = m_bonePosition.d.v[1];
+    float px = m_bonePosition.d.v[0];
+    m_nextBonePosition.d.v[0] = px + dt * (position.d.v[0] - px);
+    m_nextBonePosition.d.v[1] = py + dt * (position.d.v[1] - py);
+    m_nextBonePosition.d.v[2] = pz + dt * (position.d.v[2] - pz);
     m_nextBoneRotation.Slerp(rotation, m_boneRotation, dt);
     m_nextBoneRotation.GetMatrix(bone);
     bone.SetPos(m_nextBonePosition);
-    if (m_tm.pos.z < -250.0f)
+    if (m_tm.pos.d.v[2] < -250.0f)
         BSObjectTriggerEvent(m_script, 45, 0, 0, false);
     if (!m_attached) {
         m_yaw = (m_lastYaw + ((long)(2670176.8f * turn) & 0xffffff)) & 0xffffff;
@@ -582,17 +582,17 @@ void CAnimObject::AttemptUpdate(float dt) {
         CVector3 min;
         CVector3 max;
         m_worldVolume->GetExtents(min, max);
-        ((ExtentNodeView*)m_extentMinX)->m_value = min.x - CONTACT_EPSILON;
-        ((ExtentNodeView*)m_extentMinY)->m_value = min.y - CONTACT_EPSILON;
-        ((ExtentNodeView*)m_extentMaxX)->m_value = CONTACT_EPSILON + max.x;
-        ((ExtentNodeView*)m_extentMaxY)->m_value = CONTACT_EPSILON + max.y;
+        ((ExtentNodeView*)m_extentMinX)->m_value = min.d.v[0] - CONTACT_EPSILON;
+        ((ExtentNodeView*)m_extentMinY)->m_value = min.d.v[1] - CONTACT_EPSILON;
+        ((ExtentNodeView*)m_extentMaxX)->m_value = CONTACT_EPSILON + max.d.v[0];
+        ((ExtentNodeView*)m_extentMaxY)->m_value = CONTACT_EPSILON + max.d.v[1];
     } else {
         CVector3 p;
         GetPosition(p);
-        ((ExtentNodeView*)m_extentMinX)->m_value = p.x - CONTACT_EPSILON;
-        ((ExtentNodeView*)m_extentMinY)->m_value = p.y - CONTACT_EPSILON;
-        ((ExtentNodeView*)m_extentMaxX)->m_value = CONTACT_EPSILON + p.x;
-        ((ExtentNodeView*)m_extentMaxY)->m_value = CONTACT_EPSILON + p.y;
+        ((ExtentNodeView*)m_extentMinX)->m_value = p.d.v[0] - CONTACT_EPSILON;
+        ((ExtentNodeView*)m_extentMinY)->m_value = p.d.v[1] - CONTACT_EPSILON;
+        ((ExtentNodeView*)m_extentMaxX)->m_value = CONTACT_EPSILON + p.d.v[0];
+        ((ExtentNodeView*)m_extentMaxY)->m_value = CONTACT_EPSILON + p.d.v[1];
     }
     m_onGround = false;
     m_collisions.m_size = 0;
@@ -641,7 +641,7 @@ void CAnimObject::ConstrainVelocity() {
             CVector3 v = m_velocity;
             if (it->m_object)
                 v -= it->m_object->GetWorldLinearVelocity();
-            float d = v.x * normal.x + v.y * normal.y + v.z * normal.z;
+            float d = v.d.v[0] * normal.d.v[0] + v.d.v[1] * normal.d.v[1] + v.d.v[2] * normal.d.v[2];
             if (d < zero && d < best) {
                 best = d;
                 first = it;
@@ -658,7 +658,7 @@ void CAnimObject::ConstrainVelocity() {
                 CVector3 v = m_velocity;
                 if (it->m_object)
                     v -= it->m_object->GetWorldLinearVelocity();
-                float d = v.x * normal.x + v.y * normal.y + v.z * normal.z;
+                float d = v.d.v[0] * normal.d.v[0] + v.d.v[1] * normal.d.v[1] + v.d.v[2] * normal.d.v[2];
                 if (d < -1e-6f && d < best2) {
                     best2 = d;
                     second = it;
@@ -677,13 +677,13 @@ void CAnimObject::ConstrainVelocity() {
             float dc;
             float d2;
             float inv;
-            dc = best * (n1.x * n2.x + n1.y * n2.y + n1.z * n2.z);
+            dc = best * (n1.d.v[0] * n2.d.v[0] + n1.d.v[1] * n2.d.v[1] + n1.d.v[2] * n2.d.v[2]);
             d2 = best2 + dc;
-            px = d2 * n2.x;
+            px = d2 * n2.d.v[0];
             float pz;
-            py = d2 * n2.y;
-            pz = d2 * n2.z;
-            e = px * n1.x + py * n1.y + pz * n1.z;
+            py = d2 * n2.d.v[1];
+            pz = d2 * n2.d.v[2];
+            e = px * n1.d.v[0] + py * n1.d.v[1] + pz * n1.d.v[2];
             bd = best * d2;
             det = bd - e * dc;
             bool solved;
@@ -699,10 +699,10 @@ void CAnimObject::ConstrainVelocity() {
                 float ty;
                 float sx;
                 float sy;
-                sx = Mul(b, bv.x);
+                sx = Mul(b, bv.d.v[0]);
                 float dx;
                 float dz;
-                sy = Mul(b, bv.y);
+                sy = Mul(b, bv.d.v[1]);
                 float ux;
                 float tz;
                 float tx;
@@ -713,29 +713,29 @@ void CAnimObject::ConstrainVelocity() {
                 ty = Mul(py, a);
                 float sz;
                 float uy;
-                m_velocity.x = velocity.x - dx;
+                m_velocity.d.v[0] = velocity.d.v[0] - dx;
                 uy = sy + ty;
                 float dy;
                 dy = Mul(uy, 1.05f);
-                sz = Mul(b, bv.z);
+                sz = Mul(b, bv.d.v[2]);
                 tz = Mul(pz, a);
                 uz = sz + tz;
                 dz = Mul(uz, 1.05f);
-                m_velocity.y = velocity.y - dy;
-                m_velocity.z = velocity.z - dz;
+                m_velocity.d.v[1] = velocity.d.v[1] - dy;
+                m_velocity.d.v[2] = velocity.d.v[2] - dz;
             }
             for (it = begin; found && it != end; ++it) {
                 if (it == first || it == second)
                     continue;
                 CVector3 normal = it->m_normal;
-                if (m_velocity.x * normal.x + m_velocity.y * normal.y + m_velocity.z * normal.z < -1e-6f) {
-                    m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
+                if (m_velocity.d.v[0] * normal.d.v[0] + m_velocity.d.v[1] * normal.d.v[1] + m_velocity.d.v[2] * normal.d.v[2] < -1e-6f) {
+                    m_velocity.d.v[0] = m_velocity.d.v[1] = m_velocity.d.v[2] = 0.0f;
                     found = false;
                 }
             }
         }
-        if (sqrtf(m_velocity.x * m_velocity.x + m_velocity.y * m_velocity.y + m_velocity.z * m_velocity.z) > 0.5f)
-            m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
+        if (sqrtf(m_velocity.d.v[0] * m_velocity.d.v[0] + m_velocity.d.v[1] * m_velocity.d.v[1] + m_velocity.d.v[2] * m_velocity.d.v[2]) > 0.5f)
+            m_velocity.d.v[0] = m_velocity.d.v[1] = m_velocity.d.v[2] = 0.0f;
     }
 }
 
@@ -754,14 +754,14 @@ void CAnimObject::OnCollision(const CCollision& collision) {
                 info.m_object = other->AsMovingNode();
         }
         if (first) {
-            info.m_normal.x = -contact->m_normal.x;
-            info.m_normal.y = -contact->m_normal.y;
-            info.m_normal.z = -contact->m_normal.z;
+            info.m_normal.d.v[0] = -contact->m_normal.d.v[0];
+            info.m_normal.d.v[1] = -contact->m_normal.d.v[1];
+            info.m_normal.d.v[2] = -contact->m_normal.d.v[2];
         } else {
             info.m_normal = contact->m_normal;
         }
-        info.m_normal.z = 0.0f;
-        if (info.m_normal.x * info.m_normal.x + info.m_normal.y * info.m_normal.y + info.m_normal.z * info.m_normal.z > 0.001f) {
+        info.m_normal.d.v[2] = 0.0f;
+        if (info.m_normal.d.v[0] * info.m_normal.d.v[0] + info.m_normal.d.v[1] * info.m_normal.d.v[1] + info.m_normal.d.v[2] * info.m_normal.d.v[2] > 0.001f) {
             NormalizeEach(info.m_normal);
             m_collisions.push_back(info);
         }
@@ -769,7 +769,7 @@ void CAnimObject::OnCollision(const CCollision& collision) {
 }
 
 void CAnimObject::Halt() {
-    m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
+    m_velocity.d.v[0] = m_velocity.d.v[1] = m_velocity.d.v[2] = 0.0f;
     m_turn = 0.0f;
 }
 
@@ -777,9 +777,9 @@ void CAnimObject::ApplyForceTo(CVector3 force, float strength) {
     strength *= 0.001953125f;
     CopyWords(m_velocity, force);
     NormalizeEach(m_velocity);
-    m_velocity.x *= strength;
-    m_velocity.y *= strength;
-    m_velocity.z *= strength;
+    m_velocity.d.v[0] *= strength;
+    m_velocity.d.v[1] *= strength;
+    m_velocity.d.v[2] *= strength;
     m_forced = true;
     m_onGround = false;
 }

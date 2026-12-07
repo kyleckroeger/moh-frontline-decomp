@@ -148,16 +148,15 @@ void CAIFilterSoldierObject::UpdateToGameObject(float time) {
         ai->m_location[2] = z;
         CVector3 position;
         game->m_animObject->GetPosition(position);
-        ai->m_location[2] = position.z;
+        ai->m_location[2] = position.d.v[2];
         float scale = 1.0f / time;
-        position.x = ai->m_location[0] - position.x;
-        position.y = ai->m_location[1] - position.y;
-        position.z = ai->m_location[2] - position.z;
-        position.x *= scale;
-        position.y *= scale;
-        position.z *= scale;
-        CVector3 velocity;
-        velocity = position;
+        position.d.v[0] = ai->m_location[0] - position.d.v[0];
+        position.d.v[1] = ai->m_location[1] - position.d.v[1];
+        position.d.v[2] = ai->m_location[2] - position.d.v[2];
+        position.d.v[0] *= scale;
+        position.d.v[1] *= scale;
+        position.d.v[2] *= scale;
+        CVector3 velocity(position);
         game->m_animObject->m_velocity = velocity;
         if (ai->m_changeYaw)
             game->m_animObject->SetYaw(ai->m_yawChange + game->m_animObject->GetYaw());
@@ -185,7 +184,6 @@ void CAIFilterSoldierObject::UpdateFromGameObject() {
     CVector3 upward;
     CVector3 position;
     CVector3 other;
-    CVector3 upper;
     game->m_animObject->GetPosition(position);
     ai->SetLocation((CAIFilterRealPosition&)position);
     game->m_animObject->GetRightward(rightward);
@@ -202,7 +200,7 @@ void CAIFilterSoldierObject::UpdateFromGameObject() {
     ai->m_previousLocation[1] = y;
     ai->m_previousLocation[2] = z;
     ai->m_speed = sqrtf(ai->m_velocity[0] * ai->m_velocity[0] + ai->m_velocity[1] * ai->m_velocity[1] + ai->m_velocity[2] * ai->m_velocity[2]);
-    upper = ((CSoldierObject*)game->m_animObject)->m_aimMatrix.pos;
+    CVector3 upper(((CSoldierObject*)game->m_animObject)->m_aimMatrix.pos);
     position = upper;
     ai->SetUpperLocation((CAIFilterRealPosition&)position);
     game->m_animObject->GetRightward(rightward);
@@ -211,9 +209,9 @@ void CAIFilterSoldierObject::UpdateFromGameObject() {
     ai->m_unknown768 = ((FilterRecordView*)m_user)->m_value;
     other = ((CSoldierObject*)game->m_animObject)->m_aimOffset;
     position = other;
-    ai->m_unknown738[0] = other.x;
-    ai->m_unknown738[1] = other.y;
-    ai->m_unknown738[2] = other.z;
+    ai->m_unknown738[0] = other.d.v[0];
+    ai->m_unknown738[1] = other.d.v[1];
+    ai->m_unknown738[2] = other.d.v[2];
 }
 
 void CAIFilterSoldierObject::Update(float time) {

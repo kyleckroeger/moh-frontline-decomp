@@ -17,8 +17,8 @@ void CMatrix::Scale(float scale) {
 
 void CMatrix::Scale(CVector3 scale) {
     for (int i = 0; i < 4; i++) {
-        ((float(*)[4])&right)[i][0] *= scale.x;
-        ((float(*)[4])&right)[i][1] *= scale.y;
-        ((float(*)[4])&right)[i][2] *= scale.z;
+        ((float(*)[4])&right)[i][0] *= scale.d.v[0];
+        ((float(*)[4])&right)[i][1] *= scale.d.v[1];
+        ((float(*)[4])&right)[i][2] *= scale.d.v[2];
     }
 }

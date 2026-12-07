@@ -37,7 +37,7 @@ class CTriangle;
 class CPlane {
 public:
     float GetDistance(CVector3 point) const {
-        return m_normal.x * point.x + m_normal.y * point.y + m_normal.z * point.z - m_distance;
+        return m_normal.d.v[0] * point.d.v[0] + m_normal.d.v[1] * point.d.v[1] + m_normal.d.v[2] * point.d.v[2] - m_distance;
     }
 
     CVector3 m_normal;
@@ -119,9 +119,9 @@ public:
 
 int CCDBVolBox::TestCollision(const CPlane& plane, CCollision&, bool) const {
     CVector3 proj(m_axes[0].Dot(plane.m_normal), m_axes[1].Dot(plane.m_normal), m_axes[2].Dot(plane.m_normal));
-    float width = (float)fabs(proj.x);
-    float depth = (float)fabs(proj.y);
-    float height = (float)fabs(proj.z);
+    float width = (float)fabs(proj.d.v[0]);
+    float depth = (float)fabs(proj.d.v[1]);
+    float height = (float)fabs(proj.d.v[2]);
     float separation = plane.GetDistance(m_center) - (width * m_half[0] + depth * m_half[1] + height * m_half[2]);
     if (separation > CONTACT_EPSILON)
         return 1;
@@ -145,13 +145,13 @@ int CCDBVolBox::TestCollision(const CAnimatedVolume& other, CCollision& collisio
 int CCDBVolBox::TestCollision(const CVolSphere& sphere, CCollision&, bool) const {
     const CVector3& center = sphere.GetCenter();
     CVector3 diff;
-    diff.x = center.x - m_center.x;
-    diff.y = center.y - m_center.y;
-    diff.z = center.z - m_center.z;
+    diff.d.v[0] = center.d.v[0] - m_center.d.v[0];
+    diff.d.v[1] = center.d.v[1] - m_center.d.v[1];
+    diff.d.v[2] = center.d.v[2] - m_center.d.v[2];
     CVector3 local(m_axes[0].Dot(diff), m_axes[1].Dot(diff), m_axes[2].Dot(diff));
-    float a0 = (float)fabs(local.x);
-    float a1 = (float)fabs(local.y);
-    float a2 = (float)fabs(local.z);
+    float a0 = (float)fabs(local.d.v[0]);
+    float a1 = (float)fabs(local.d.v[1]);
+    float a2 = (float)fabs(local.d.v[2]);
     float distSq;
     float separation;
     distSq = 0.0f;

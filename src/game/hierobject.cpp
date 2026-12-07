@@ -277,10 +277,10 @@ void CHierObject::AttemptUpdate(float dt) {
         CVector3 min;
         CVector3 max;
         ((IVolume*)&m_volume)->GetExtents(min, max);
-        ((ExtentNodeView*)m_extentMinX)->m_value = min.x;
-        ((ExtentNodeView*)m_extentMinY)->m_value = min.y;
-        ((ExtentNodeView*)m_extentMaxX)->m_value = max.x;
-        ((ExtentNodeView*)m_extentMaxY)->m_value = max.y;
+        ((ExtentNodeView*)m_extentMinX)->m_value = min.d.v[0];
+        ((ExtentNodeView*)m_extentMinY)->m_value = min.d.v[1];
+        ((ExtentNodeView*)m_extentMaxX)->m_value = max.d.v[0];
+        ((ExtentNodeView*)m_extentMaxY)->m_value = max.d.v[1];
     }
 }
 
@@ -307,7 +307,7 @@ void CHierObject::BeginScriptMotionUpdate(float) {
         TriggerScriptEvent(m_moveEvent, (void*)m_index, false);
         m_moveTime = 0.0f;
         m_scriptMove = false;
-        m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
+        m_velocity.d.v[0] = m_velocity.d.v[1] = m_velocity.d.v[2] = 0.0f;
     }
     if (m_scriptTurn) {
         m_animRotation.Normalize();
@@ -338,12 +338,12 @@ void CHierObject::AttemptScriptMotionUpdate(float dt) {
     m_nextRotation.GetMatrix(m_matrix);
     if (m_scriptMove) {
         moveStep = m_moveTime < dt ? m_moveTime : dt;
-        m_animDelta.x = moveStep * m_velocity.x;
-        m_animDelta.y = moveStep * m_velocity.y;
-        m_animDelta.z = moveStep * m_velocity.z;
+        m_animDelta.d.v[0] = moveStep * m_velocity.d.v[0];
+        m_animDelta.d.v[1] = moveStep * m_velocity.d.v[1];
+        m_animDelta.d.v[2] = moveStep * m_velocity.d.v[2];
         m_matrix.TransformPoint(m_animDelta, m_animDelta);
     } else {
-        m_animDelta.x = m_animDelta.y = m_animDelta.z = 0.0f;
+        m_animDelta.d.v[0] = m_animDelta.d.v[1] = m_animDelta.d.v[2] = 0.0f;
     }
     m_matrix.SetPos(m_animDelta);
     m_matrix.Translate(m_animPosition);
@@ -372,12 +372,12 @@ void CHierObject::CommitScriptMotionUpdate() {
 
 inline void LerpTo(CVector3& r, const CVector3& a, const CVector3& b, float t) {
     float fx, fy, fz;
-    fx = a.x;
-    fy = a.y;
-    fz = a.z;
-    r.x = fx + t * (b.x - fx);
-    r.y = fy + t * (b.y - fy);
-    r.z = fz + t * (b.z - fz);
+    fx = a.d.v[0];
+    fy = a.d.v[1];
+    fz = a.d.v[2];
+    r.d.v[0] = fx + t * (b.d.v[0] - fx);
+    r.d.v[1] = fy + t * (b.d.v[1] - fy);
+    r.d.v[2] = fz + t * (b.d.v[2] - fz);
 }
 
 void CHierObject::BeginAnimMotionUpdate(float dt) {
@@ -422,28 +422,28 @@ void CHierObject::BeginAnimMotionUpdate(float dt) {
         rotation.Slerp(target, current, t);
         if (m_transformDelta) {
             m_keyRotation.Rotate(pos, pos);
-            pos.x += m_keyOffset.x;
-            pos.y += m_keyOffset.y;
-            pos.z += m_keyOffset.z;
+            pos.d.v[0] += m_keyOffset.d.v[0];
+            pos.d.v[1] += m_keyOffset.d.v[1];
+            pos.d.v[2] += m_keyOffset.d.v[2];
             rotation.Multiply(m_keyRotation);
         }
-        m_velocity.x = pos.x - m_position.x;
+        m_velocity.d.v[0] = pos.d.v[0] - m_position.d.v[0];
         float rate = 1.0f / dt;
-        m_velocity.y = pos.y - m_position.y;
-        m_velocity.z = pos.z - m_position.z;
+        m_velocity.d.v[1] = pos.d.v[1] - m_position.d.v[1];
+        m_velocity.d.v[2] = pos.d.v[2] - m_position.d.v[2];
         m_targetRotation = rotation;
-        m_velocity.x *= rate;
-        m_velocity.y *= rate;
-        m_velocity.z *= rate;
+        m_velocity.d.v[0] *= rate;
+        m_velocity.d.v[1] *= rate;
+        m_velocity.d.v[2] *= rate;
         m_rotationRate = rate;
     }
 }
 
 void CHierObject::AttemptAnimMotionUpdate(float dt) {
     if (m_keyCount && m_keyFrames) {
-        m_animDelta.x = dt * m_velocity.x;
-        m_animDelta.y = dt * m_velocity.y;
-        m_animDelta.z = dt * m_velocity.z;
+        m_animDelta.d.v[0] = dt * m_velocity.d.v[0];
+        m_animDelta.d.v[1] = dt * m_velocity.d.v[1];
+        m_animDelta.d.v[2] = dt * m_velocity.d.v[2];
         CQuaternion rotation;
         rotation.Slerp(m_targetRotation, m_rotation, dt * m_rotationRate);
         m_nextRotation = rotation;
@@ -500,14 +500,14 @@ void CHierObject::OnCollision(const CCollision& collision) {
             CVector3 contactPos = collision.m_contacts->m_position;
             CVector3 otherPos;
             other->GetPosition(otherPos);
-            CVector3 push(contactPos.x - otherPos.x, contactPos.y - otherPos.y, contactPos.z - otherPos.z);
+            CVector3 push(contactPos.d.v[0] - otherPos.d.v[0], contactPos.d.v[1] - otherPos.d.v[1], contactPos.d.v[2] - otherPos.d.v[2]);
             push.Normalize();
             CVector3 normal;
             if (IsFollowingPath()) {
                 const CVector3& pos = m_matrix.GetPos();
-                normal.x = pos.x - m_pathPosition.x;
-                normal.y = pos.y - m_pathPosition.y;
-                normal.z = pos.z - m_pathPosition.z;
+                normal.d.v[0] = pos.d.v[0] - m_pathPosition.d.v[0];
+                normal.d.v[1] = pos.d.v[1] - m_pathPosition.d.v[1];
+                normal.d.v[2] = pos.d.v[2] - m_pathPosition.d.v[2];
                 normal.Normalize();
             } else if (m_scriptMove || m_scriptTurn || m_scriptValue) {
                 CMatrix inverse;
@@ -517,16 +517,16 @@ void CHierObject::OnCollision(const CCollision& collision) {
                 m_animRotation.GetMatrix(inverse);
                 inverse.SetPos(m_pathPosition);
                 inverse.TransformPoint(local, local);
-                normal.x = contactPos.x - local.x;
-                normal.y = contactPos.y - local.y;
-                normal.z = contactPos.z - local.z;
+                normal.d.v[0] = contactPos.d.v[0] - local.d.v[0];
+                normal.d.v[1] = contactPos.d.v[1] - local.d.v[1];
+                normal.d.v[2] = contactPos.d.v[2] - local.d.v[2];
                 normal.Normalize();
             }
             if (push.Dot(normal) < 0.0f) {
                 m_moveStep = 0.0f;
                 m_turnStep = 0.0f;
                 m_nextRotation = m_animRotation;
-                m_animDelta.x = m_animDelta.y = m_animDelta.z = 0.0f;
+                m_animDelta.d.v[0] = m_animDelta.d.v[1] = m_animDelta.d.v[2] = 0.0f;
                 if (IsFollowingPath()) {
                     ResetPathMotion();
                 } else if (m_scriptMove || m_scriptTurn) {
@@ -535,7 +535,7 @@ void CHierObject::OnCollision(const CCollision& collision) {
                     m_matrix.Multiply(m_matrix, m_matrix630);
                     m_matrix.Multiply(m_matrix, m_mountMatrix);
                 } else if (m_animMove) {
-                    m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
+                    m_velocity.d.v[0] = m_velocity.d.v[1] = m_velocity.d.v[2] = 0.0f;
                     m_targetRotation = m_rotation;
                 }
                 for (CHierObject* child = m_firstChild; child; child = child->m_nextSibling) {
@@ -563,7 +563,7 @@ void CHierObject::ConstrainVelocity() {
         m_moveStep = 0.0f;
         m_turnStep = 0.0f;
         m_nextRotation = m_animRotation;
-        m_animDelta.x = m_animDelta.y = m_animDelta.z = 0.0f;
+        m_animDelta.d.v[0] = m_animDelta.d.v[1] = m_animDelta.d.v[2] = 0.0f;
         if (IsFollowingPath()) {
             ResetPathMotion();
         } else if (m_scriptMove || m_scriptTurn) {
@@ -572,7 +572,7 @@ void CHierObject::ConstrainVelocity() {
             m_matrix.Multiply(m_matrix, m_matrix630);
             m_matrix.Multiply(m_matrix, m_mountMatrix);
         } else if (m_animMove) {
-            m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
+            m_velocity.d.v[0] = m_velocity.d.v[1] = m_velocity.d.v[2] = 0.0f;
             m_targetRotation = m_rotation;
         }
     }
@@ -644,9 +644,9 @@ void CHierObject::SwapOut(CStaticMesh* mesh, MotionData* motion) {
     CVector3 center(source->center);
     CVolBox* box = (CVolBox*)m_localVolume;
     if (m_root->AsHierTankObject()) {
-        center.x += 0.0f * a.Length();
-        center.y += 0.1f * c.Length();
-        center.z += -0.1f * b.Length();
+        center.d.v[0] += 0.0f * a.Length();
+        center.d.v[1] += 0.1f * c.Length();
+        center.d.v[2] += -0.1f * b.Length();
         box->SetWidth(1.6f * a.Length());
         box->SetHeight(1.7f * c.Length());
         box->SetDepth(1.4f * b.Length());

@@ -103,9 +103,9 @@ int PlaySoundFromTriggerOrObject(TriggerObject_struct* trigger, BSObject* script
         node->GetPosition(position);
     else
         position.Set(core->position[0], core->position[1], core->position[2]);
-    position.x = position.x + offset.x;
-    position.y = position.y + offset.y;
-    position.z = position.z + offset.z;
+    position.d.v[0] = position.d.v[0] + offset.d.v[0];
+    position.d.v[1] = position.d.v[1] + offset.d.v[1];
+    position.d.v[2] = position.d.v[2] + offset.d.v[2];
     if (type == -1 && sound == 82 && node && node->AsPlayerObject()) {
         if (g_bInMultiplayerMode) {
             int index = node->AsPlayerObject()->m_viewport;

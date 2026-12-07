@@ -132,9 +132,9 @@ static inline void Setup(CPropertyParticleSystem* ps) {
     CVector3 acceleration;
     ps->GetParticleAcceleration(acceleration);
     inverse.TransformVector(acceleration, acceleration);
-    ps->m_props->params.system.acceleration.x = acceleration.x;
-    ps->m_props->params.system.acceleration.y = acceleration.y;
-    ps->m_props->params.system.acceleration.z = acceleration.z;
+    ps->m_props->params.system.acceleration.x = acceleration.d.v[0];
+    ps->m_props->params.system.acceleration.y = acceleration.d.v[1];
+    ps->m_props->params.system.acceleration.z = acceleration.d.v[2];
 }
 
 CParticleSystem* CParticleSystem::Create(void* data) {

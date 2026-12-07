@@ -336,30 +336,30 @@ void CAnimatedPlayer::BeginUpdate(float dt) {
     m_boneRotation.SetFromMatrix(bone);
     m_bonePosition = bone.GetPos();
     UpdateAnimation(dt);
-    m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
+    m_velocity.d.v[0] = m_velocity.d.v[1] = m_velocity.d.v[2] = 0.0f;
     m_flag2450 = false;
 }
 
 void CAnimatedPlayer::AttemptUpdate(float dt) {
     CVector3 move;
-    move.x = dt * m_velocity.x;
-    move.y = dt * m_velocity.y;
-    move.z = dt * m_velocity.z;
+    move.d.v[0] = dt * m_velocity.d.v[0];
+    move.d.v[1] = dt * m_velocity.d.v[1];
+    move.d.v[2] = dt * m_velocity.d.v[2];
     float turn = m_turn * dt;
     CMatrix bone(m_matrices[1]);
     CQuaternion rotation;
     rotation.SetFromMatrix(bone);
     CVector3 position = bone.pos;
-    float pz = m_bonePosition.z;
-    float py = m_bonePosition.y;
-    float px = m_bonePosition.x;
-    m_nextBonePosition.x = px + dt * (position.x - px);
-    m_nextBonePosition.y = py + dt * (position.y - py);
-    m_nextBonePosition.z = pz + dt * (position.z - pz);
+    float pz = m_bonePosition.d.v[2];
+    float py = m_bonePosition.d.v[1];
+    float px = m_bonePosition.d.v[0];
+    m_nextBonePosition.d.v[0] = px + dt * (position.d.v[0] - px);
+    m_nextBonePosition.d.v[1] = py + dt * (position.d.v[1] - py);
+    m_nextBonePosition.d.v[2] = pz + dt * (position.d.v[2] - pz);
     m_nextBoneRotation.Slerp(rotation, m_boneRotation, dt);
     m_nextBoneRotation.GetMatrix(bone);
     bone.SetPos(m_nextBonePosition);
-    if (m_tm.pos.z < -250.0f)
+    if (m_tm.pos.d.v[2] < -250.0f)
         BSObjectTriggerEvent(m_script, 45, 0, 0, false);
     if (!m_attached) {
         m_yaw = (m_lastYaw + ((long)(2670176.8f * turn) & 0xffffff)) & 0xffffff;
@@ -377,17 +377,17 @@ void CAnimatedPlayer::AttemptUpdate(float dt) {
         CVector3 min;
         CVector3 max;
         m_worldVolume->GetExtents(min, max);
-        ((ExtentNodeView*)m_extentMinX)->m_value = min.x - CONTACT_EPSILON;
-        ((ExtentNodeView*)m_extentMinY)->m_value = min.y - CONTACT_EPSILON;
-        ((ExtentNodeView*)m_extentMaxX)->m_value = CONTACT_EPSILON + max.x;
-        ((ExtentNodeView*)m_extentMaxY)->m_value = CONTACT_EPSILON + max.y;
+        ((ExtentNodeView*)m_extentMinX)->m_value = min.d.v[0] - CONTACT_EPSILON;
+        ((ExtentNodeView*)m_extentMinY)->m_value = min.d.v[1] - CONTACT_EPSILON;
+        ((ExtentNodeView*)m_extentMaxX)->m_value = CONTACT_EPSILON + max.d.v[0];
+        ((ExtentNodeView*)m_extentMaxY)->m_value = CONTACT_EPSILON + max.d.v[1];
     } else {
         CVector3 p;
         GetPosition(p);
-        ((ExtentNodeView*)m_extentMinX)->m_value = p.x - CONTACT_EPSILON;
-        ((ExtentNodeView*)m_extentMinY)->m_value = p.y - CONTACT_EPSILON;
-        ((ExtentNodeView*)m_extentMaxX)->m_value = CONTACT_EPSILON + p.x;
-        ((ExtentNodeView*)m_extentMaxY)->m_value = CONTACT_EPSILON + p.y;
+        ((ExtentNodeView*)m_extentMinX)->m_value = p.d.v[0] - CONTACT_EPSILON;
+        ((ExtentNodeView*)m_extentMinY)->m_value = p.d.v[1] - CONTACT_EPSILON;
+        ((ExtentNodeView*)m_extentMaxX)->m_value = CONTACT_EPSILON + p.d.v[0];
+        ((ExtentNodeView*)m_extentMaxY)->m_value = CONTACT_EPSILON + p.d.v[1];
     }
     m_onGround = false;
     m_collisions.m_size = 0;

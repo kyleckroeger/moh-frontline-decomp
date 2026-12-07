@@ -42,7 +42,7 @@ public:
     void SetFlocoParams(float, long);
     void ResetState4498() {
         m_headTransState = false;
-        m_rootMotion.x = m_rootMotion.y = m_rootMotion.z = 0.0f;
+        m_rootMotion.d.v[0] = m_rootMotion.d.v[1] = m_rootMotion.d.v[2] = 0.0f;
     }
     void ResetState() {
         m_floatingBoneAttached = false;

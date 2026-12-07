@@ -68,7 +68,7 @@ void CStaticObject::Init() {
     m_scriptValue = false;
     m_scriptMove = false;
     m_scriptTurn = false;
-    m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
+    m_velocity.d.v[0] = m_velocity.d.v[1] = m_velocity.d.v[2] = 0.0f;
     m_pathState = 0;
     m_damageable = false;
     m_turnSlowdown = 0.5f;

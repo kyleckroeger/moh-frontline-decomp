@@ -104,7 +104,7 @@ void DMLightingUpdate(DMRenderObject_T* object, DMLighting_T* lighting) {
     g_matStack->Current().TransformVector(camera[1], direction1);
     g_matStack->Current().TransformVector(camera[2], direction2);
     for (int i = 0; i < 3; i++) {
-        object->lights[i] = DMLightView(camera[i].x, camera[i].y, camera[i].z, 1.0f);
+        object->lights[i] = DMLightView(camera[i].d.v[0], camera[i].d.v[1], camera[i].d.v[2], 1.0f);
         object->lightColors[i] = lighting->colors[i];
     }
     object->ambient = lighting->ambient;

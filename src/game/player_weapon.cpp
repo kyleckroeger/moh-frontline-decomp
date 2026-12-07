@@ -194,12 +194,12 @@ void CPlayerObject::UpdateMovePath(float dt) {
         if (m_path)
             m_path->Expand(t, position);
         else {
-            float dx = dt * m_velocity.x;
-            float dy = dt * m_velocity.y;
-            float dz = dt * m_velocity.z;
-            position.x = m_position.x + dx;
-            position.y = m_position.y + dy;
-            position.z = m_position.z + dz;
+            float dx = dt * m_velocity.d.v[0];
+            float dy = dt * m_velocity.d.v[1];
+            float dz = dt * m_velocity.d.v[2];
+            position.d.v[0] = m_position.d.v[0] + dx;
+            position.d.v[1] = m_position.d.v[1] + dy;
+            position.d.v[2] = m_position.d.v[2] + dz;
         }
         m_velocity.Sub(position, m_position);
         m_velocity *= 1.0f / dt;
@@ -265,7 +265,7 @@ void CPlayerObject::ShakeCamera(float& yaw, float& pitch, float dt) {
     }
     if (m_motionShaking) {
         float step = m_motionShakeStrength / m_motionShakeTime;
-        float speed = (m_velocity.x * m_velocity.x + m_velocity.y * m_velocity.y + m_velocity.z * m_velocity.z) / 0.008419609628617764f;
+        float speed = (m_velocity.d.v[0] * m_velocity.d.v[0] + m_velocity.d.v[1] * m_velocity.d.v[1] + m_velocity.d.v[2] * m_velocity.d.v[2]) / 0.008419609628617764f;
         if (speed > 1.0f)
             speed = 1.0f;
         if (speed * m_motionShakeStrength >= m_motionShakeElapsed)

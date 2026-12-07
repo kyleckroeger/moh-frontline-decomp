@@ -45,9 +45,9 @@ public:
 
 
 inline void CAISplinePathSegment::Expand(float t, CVector3& out) {
-    out.x = t * m_coefficients[0].x;
-    out.y = t * m_coefficients[0].y;
-    out.z = t * m_coefficients[0].z;
+    out.d.v[0] = t * m_coefficients[0].d.v[0];
+    out.d.v[1] = t * m_coefficients[0].d.v[1];
+    out.d.v[2] = t * m_coefficients[0].d.v[2];
     out += m_coefficients[1];
     out *= t;
     out += m_coefficients[2];
@@ -150,9 +150,9 @@ void CAISplinePathTraversal::GetNextPointForward(const CAIFilterRealPosition& po
         filter->m_aiObject->UpdateAStarPathWalk();
     else {
         float y;
-        float z = m_point.z;
-        y = m_point.y;
-        float x = m_point.x;
+        float z = m_point.d.v[2];
+        y = m_point.d.v[1];
+        float x = m_point.d.v[0];
         out->x = x;
         out->y = y;
         out->z = z;

@@ -30,9 +30,9 @@ inline void EndianSwap(float& value, bool) {
 
 /* inferred: the vector's byte swap, inline (no CVector3::EndianSwap symbol) */
 inline void EndianSwap(CVector3& v) {
-    EndianSwap(v.x, true);
-    EndianSwap(v.y, true);
-    EndianSwap(v.z, true);
+    EndianSwap(v.d.v[0], true);
+    EndianSwap(v.d.v[1], true);
+    EndianSwap(v.d.v[2], true);
 }
 
 #include "game/MotionData.h"

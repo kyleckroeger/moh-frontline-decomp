@@ -62,7 +62,7 @@ extern "C" {
 
 // view-only helper (ruling 11; inline in the original): the object's speed, the length of its velocity
 static inline float ObjectVelocityLength(const CStaticObject* o) {
-    return sqrtf(o->m_velocity.x * o->m_velocity.x + o->m_velocity.y * o->m_velocity.y + o->m_velocity.z * o->m_velocity.z);
+    return sqrtf(o->m_velocity.d.v[0] * o->m_velocity.d.v[0] + o->m_velocity.d.v[1] * o->m_velocity.d.v[1] + o->m_velocity.d.v[2] * o->m_velocity.d.v[2]);
 }
 
 #include "game/CScene.h"
@@ -144,10 +144,10 @@ static inline float NodeDistance(SoundScheduleRegistrationRecord* record) {
     }
     else
         g_scene.GetPlayer(0)->GetPosition(listener);
-    delta.x -= listener.x;
-    delta.y -= listener.y;
-    delta.z -= listener.z;
-    return sqrtf(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z);
+    delta.d.v[0] -= listener.d.v[0];
+    delta.d.v[1] -= listener.d.v[1];
+    delta.d.v[2] -= listener.d.v[2];
+    return sqrtf(delta.d.v[0] * delta.d.v[0] + delta.d.v[1] * delta.d.v[1] + delta.d.v[2] * delta.d.v[2]);
 }
 static inline int PositionAzimuth(const CVector3& position) {
     if (g_bInMultiplayerMode)
@@ -160,10 +160,10 @@ static inline float PositionDistance(const CVector3& position) {
         g_scene.FindClosestPlayer(position)->GetPosition(listener);
     else
         g_scene.GetPlayer(0)->GetPosition(listener);
-    listener.x -= position.x;
-    listener.y -= position.y;
-    listener.z -= position.z;
-    return sqrtf(listener.x * listener.x + listener.y * listener.y + listener.z * listener.z);
+    listener.d.v[0] -= position.d.v[0];
+    listener.d.v[1] -= position.d.v[1];
+    listener.d.v[2] -= position.d.v[2];
+    return sqrtf(listener.d.v[0] * listener.d.v[0] + listener.d.v[1] * listener.d.v[1] + listener.d.v[2] * listener.d.v[2]);
 }
 static inline unsigned int ObjectSpeed(CStaticObject* object) {
     unsigned int speed;
@@ -293,9 +293,9 @@ void SoundSchedule::AddSound(ESoundScheduleObjectType type, ISceneNode* node, CV
     if (position) {
         record->position = *position;
     } else {
-        record->position.x = 0.0f;
-        record->position.y = 0.0f;
-        record->position.z = 0.0f;
+        record->position.d.v[0] = 0.0f;
+        record->position.d.v[1] = 0.0f;
+        record->position.d.v[2] = 0.0f;
     }
     memcpy(record->aemsEvent, data, size);
     record->size = size;

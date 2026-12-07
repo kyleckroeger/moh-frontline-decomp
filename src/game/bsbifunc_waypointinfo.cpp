@@ -133,9 +133,9 @@ void BIFunc_GetWayPointInfo(int** stack, void* object) {
         float z = waypoint->core.position[2];
         CVector3 position;
         g_pBSObject->basic->GetSceneNode()->GetPosition(position);
-        x -= position.x;
-        y -= position.y;
-        z -= position.z;
+        x -= position.d.v[0];
+        y -= position.d.v[1];
+        z -= position.d.v[2];
         float distance = sqrtf(x * x + y * y + z * z);
         result = *(int*)&distance;
         break;
@@ -149,12 +149,12 @@ void BIFunc_GetWayPointInfo(int** stack, void* object) {
         float z = 0.0f;
         x = waypoint->core.position[0];
         u = waypoint->core.position[1];
-        x -= position.x;
-        u -= position.y;
+        x -= position.d.v[0];
+        u -= position.d.v[1];
         g_pBSObject->basic->GetSceneNode()->GetForward(front);
         g_pBSObject->basic->GetSceneNode()->GetRightward(right);
-        float angle = MathFunAtan2F(x * right.x + u * right.y + z * right.z,
-                                    x * front.x + u * front.y + z * front.z);
+        float angle = MathFunAtan2F(x * right.d.v[0] + u * right.d.v[1] + z * right.d.v[2],
+                                    x * front.d.v[0] + u * front.d.v[1] + z * front.d.v[2]);
         result = *(int*)&angle;
         break;
     }
@@ -178,7 +178,7 @@ void BIFunc_GetWayPointInfo(int** stack, void* object) {
         CVector3 right;
         g_pBSObject->basic->GetSceneNode()->GetForward(front);
         g_pBSObject->basic->GetSceneNode()->GetRightward(right);
-        direction.z = 0.0f;
+        direction.d.v[2] = 0.0f;
         float x = direction.Dot(front);
         float y = direction.Dot(right);
         float angle = MathFunAtan2F(y, x);
@@ -208,14 +208,14 @@ void BIFunc_GetWayPointInfo(int** stack, void* object) {
         v = waypoint->core.position[1];
         u = waypoint->core.position[0];
         g_pBSObject->basic->GetSceneNode()->GetPosition(position);
-        position.z = 0.0f;
+        position.d.v[2] = 0.0f;
         position -= CVector3(u, v, 0.0f);
         inverse = matrix.GetFront();
-        inverse.x = -inverse.x;
-        inverse.y = -inverse.y;
-        inverse.z = 0.0f;
-        float coverAngle = MathFunAtan2F(inverse.x, inverse.y);
-        float targetAngle = MathFunAtan2F(position.x, position.y);
+        inverse.d.v[0] = -inverse.d.v[0];
+        inverse.d.v[1] = -inverse.d.v[1];
+        inverse.d.v[2] = 0.0f;
+        float coverAngle = MathFunAtan2F(inverse.d.v[0], inverse.d.v[1]);
+        float targetAngle = MathFunAtan2F(position.d.v[0], position.d.v[1]);
         float diff = MathFunNormalizeAngleNegativePiToPi(targetAngle - coverAngle);
         if (diff > 1.5707964f)
             diff = 1.5707964f;

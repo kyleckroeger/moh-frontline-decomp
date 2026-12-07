@@ -181,11 +181,11 @@ void CPlayerObject::OnCollision(const CCollision& collision) {
             else
                 c.m_normal = contact->m_normal;
             m_collisions.push_back(c);
-            if (contact->m_normal.z > 0.642f)
+            if (contact->m_normal.d.v[2] > 0.642f)
                 m_onFloor = 1;
             if (other->AsWorldObject()) {
-                if (contact->m_normal.z > m_highestContact) {
-                    m_highestContact = contact->m_normal.z;
+                if (contact->m_normal.d.v[2] > m_highestContact) {
+                    m_highestContact = contact->m_normal.d.v[2];
                     SurfaceView* surface = (SurfaceView*)(contact->m_tri);
                     if (surface && surface->m_type >= 0)
                         m_soundHandle = CSurfaceType::GetSoundIndex(surface->m_type);

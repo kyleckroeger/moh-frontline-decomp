@@ -26,18 +26,18 @@ void UserInterface::UpdateCompassRotation(CPlayerObject* player, float time) {
         m_compassVelocity *= 0.95f;
     CVector3 forward;
     player->GetForward(forward);
-    float length = sqrtf(forward.x * forward.x + forward.y * forward.y + forward.z * forward.z);
+    float length = sqrtf(forward.d.v[0] * forward.d.v[0] + forward.d.v[1] * forward.d.v[1] + forward.d.v[2] * forward.d.v[2]);
     if (length != 0.0f) {
         float scale = 1.0f / length;
-        forward.x *= scale;
-        forward.y *= scale;
-        forward.z *= scale;
+        forward.d.v[0] *= scale;
+        forward.d.v[1] *= scale;
+        forward.d.v[2] *= scale;
     }
-    float cosine = acos(m_referenceX * forward.x + m_referenceY * forward.y + m_referenceZ * forward.z);
+    float cosine = acos(m_referenceX * forward.d.v[0] + m_referenceY * forward.d.v[1] + m_referenceZ * forward.d.v[2]);
     float angle = cosine;
     if (m_compassFlipped)
         angle += 3.1415927f;
-    if (forward.y * m_referenceZ - forward.z * m_referenceY > forward.x)
+    if (forward.d.v[1] * m_referenceZ - forward.d.v[2] * m_referenceY > forward.d.v[0])
         angle *= -1.0f;
     float difference = 0.0f;
     if (angle > m_compassAngle) {

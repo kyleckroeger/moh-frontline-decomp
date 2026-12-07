@@ -3756,3 +3756,24 @@ TibText: its FONT handle `long m_handle` is CFont.h's `FONT* m_font`; FONT_getre
 font_centeredf: the original inlined CFont::DrawText (font.cpp, same file); the unit defines DrawText again before
 DrawTextCenteredF and lists it as a file duplicate (external 0x8007cf50), with its extab/extabindex entries as
 stripped objects (linked_size). CScreen left: sprite (labels), Moh2.
+
+### Question 17 (B) LANDED: CVector3 union storage U4 (hC6, 2026-12-07)
+Ruled (B) by the maintainer. One landing: include/game/CVector3.h takes design U4 (hC4's measurement above):
+`struct CVector3Base { CVector3Data d; }` (aligned 8), CVector3Data = `union { double pair[2]; float v[4];
+CVector3XYZW c; }`, operator= `d = other.d` by value (player.cpp's weak __as__), copy constructor `: CVector3Base(other)`.
+- Rewrite: clang-AST, type-exact (scratch/port1/hC4/extract.py + apply.py, SP=v), re-run on the landing's base:
+  3012 sites in 121 files (headers CAIFilterRealVector3, CAnimatedPlayer, CLine3, CPlane, ISceneNode; CVector3.h by hand).
+- Unit fixes (hC5's forms, scratch/port1/hC5/notes.md): anim_callback_init turn_cb stores through
+  `CVector3XYZW& t = target.d.c;`; AIFilter_soldier_update's two copy chains become copy constructions;
+  animmorph drops the 11-12 Assign helper (`CVector3 left = view;`), extab labels @237/@238 -> @230/@231 under (p).
+- light leaves its own CVector3 view and LightDirectionView in the same landing (it no longer compiles otherwise:
+  ISceneNode.h's inline spells d.v), relabelled under (p).
+- Every CVector3.h includer verified with one_unit on the landed tree (full pass + the units touched upstream re-run
+  after the rebase); scratch/port1/hC6/notes.md has the counts.
+
+**U4 spelling rule.** Members are spelled `d.v[i]` (x = d.v[0], y = d.v[1], z = d.v[2], w = d.v[3]); Set alone stores
+through `d.c.x/y/z`. Spelling is codegen under MWCC (element vs member access schedule differently: plane_ctor needs
+Dot in d.v, box_sphere needs Set in d.c). A new inline in CVector3.h gets its spelling tested over every includer
+(one_unit), not chosen by taste; includers spell d.v[i] and use d.c only where a unit is shown to need it (turn_cb's
+reference local). try_header.py's `_cvector3_view` re-spelling still writes x/y/z and needs the d.v form before
+CVector3 own views can be retried with it.

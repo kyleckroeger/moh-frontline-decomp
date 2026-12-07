@@ -188,7 +188,7 @@ void BIFunc_ResetParticleSystemRotation(int** stack, void*) {
     if (system) {
         CMatrix matrix;
         system->GetLocalToWorld(matrix);
-        CVector3 position = *(const CVector3*)&matrix.pos.x;
+        CVector3 position = *(const CVector3*)&matrix.pos.d.v[0];
         matrix.Ident();
         matrix.SetPos(position);
         system->SetLocalToWorld(matrix);

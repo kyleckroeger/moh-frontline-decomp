@@ -25,9 +25,9 @@ class CAIFilterRealVector3;
 #include "game/CAISplinePathSegment.h"
 
 inline void CAISplinePathSegment::Expand(float t, CVector3& out) {
-    out.x = t * m_coefficients[0].x;
-    out.y = t * m_coefficients[0].y;
-    out.z = t * m_coefficients[0].z;
+    out.d.v[0] = t * m_coefficients[0].d.v[0];
+    out.d.v[1] = t * m_coefficients[0].d.v[1];
+    out.d.v[2] = t * m_coefficients[0].d.v[2];
     out += m_coefficients[1];
     out *= t;
     out += m_coefficients[2];
@@ -36,9 +36,9 @@ inline void CAISplinePathSegment::Expand(float t, CVector3& out) {
 }
 
 inline void CAISplinePathSegment::ExpandDerivative(float t, CVector3& out) {
-    out.x = 1.5f * t * m_coefficients[0].x;
-    out.y = 1.5f * t * m_coefficients[0].y;
-    out.z = 1.5f * t * m_coefficients[0].z;
+    out.d.v[0] = 1.5f * t * m_coefficients[0].d.v[0];
+    out.d.v[1] = 1.5f * t * m_coefficients[0].d.v[1];
+    out.d.v[2] = 1.5f * t * m_coefficients[0].d.v[2];
     out += m_coefficients[1];
     out *= 2.0f * t;
     out += m_coefficients[2];

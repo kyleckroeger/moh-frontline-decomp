@@ -119,11 +119,11 @@ void CAIFilterPlayerObject::UpdateFromGameObject() {
     CVector3 forward;
     CVector3 upward;
     game->m_player->GetPosition(position);
-    ai->SetLocation(position.x, position.y, position.z);
+    ai->SetLocation(position.d.v[0], position.d.v[1], position.d.v[2]);
     game->m_player->GetRightward(rightward);
     game->m_player->GetForward(forward);
     game->m_player->GetUpward(upward);
-    ai->SetCoordinateAxisDirection(rightward.x, rightward.y, rightward.z, forward.x, forward.y, forward.z, upward.x, upward.y, upward.z);
+    ai->SetCoordinateAxisDirection(rightward.d.v[0], rightward.d.v[1], rightward.d.v[2], forward.d.v[0], forward.d.v[1], forward.d.v[2], upward.d.v[0], upward.d.v[1], upward.d.v[2]);
     ai->m_velocity[0] = ai->m_location.x - ai->m_previousLocation[0];
     ai->m_velocity[1] = ai->m_location.y - ai->m_previousLocation[1];
     ai->m_velocity[2] = ai->m_location.z - ai->m_previousLocation[2];

@@ -150,36 +150,36 @@ void TibTextDraw(TibTextGraphicDataT* text) {
     if (text->align == 16) {
         float left, top, width, height;
         FONT_getrecta(font->m_font, ((UISString_t*)text->text)->chars, &left, &top, &width, &height);
-        screen.x -= 0.5f * width;
-        screen.x -= 0.5f * height;
-        screen.x *= g_screen.m_widthScale;
-        screen.y *= g_screen.m_heightScale;
+        screen.d.v[0] -= 0.5f * width;
+        screen.d.v[0] -= 0.5f * height;
+        screen.d.v[0] *= g_screen.m_widthScale;
+        screen.d.v[1] *= g_screen.m_heightScale;
         if (IsMultiLine(((UISString_t*)text->text)->chars))
-            DrawLines(font, ((UISString_t*)text->text)->chars, screen.x, screen.y, height);
+            DrawLines(font, ((UISString_t*)text->text)->chars, screen.d.v[0], screen.d.v[1], height);
         else
-            font->DrawText(screen.x, screen.y, ((UISString_t*)text->text)->chars);
+            font->DrawText(screen.d.v[0], screen.d.v[1], ((UISString_t*)text->text)->chars);
     } else if (text->align == 32) {
         bool multi = IsMultiLine(((UISString_t*)text->text)->chars);
         float left, top, width, height;
         FONT_getrecta(font->m_font, ((UISString_t*)text->text)->chars, &left, &top, &width, &height);
-        screen.x -= width;
-        screen.x -= height;
-        screen.x *= g_screen.m_widthScale;
-        screen.y *= g_screen.m_heightScale;
+        screen.d.v[0] -= width;
+        screen.d.v[0] -= height;
+        screen.d.v[0] *= g_screen.m_widthScale;
+        screen.d.v[1] *= g_screen.m_heightScale;
         if (multi)
-            DrawLines(font, ((UISString_t*)text->text)->chars, screen.x, screen.y, height);
+            DrawLines(font, ((UISString_t*)text->text)->chars, screen.d.v[0], screen.d.v[1], height);
         else
-            font->DrawText(screen.x, screen.y, ((UISString_t*)text->text)->chars);
+            font->DrawText(screen.d.v[0], screen.d.v[1], ((UISString_t*)text->text)->chars);
     } else {
         bool multi = IsMultiLine(((UISString_t*)text->text)->chars);
         float left, top, width, height;
         FONT_getrecta(font->m_font, ((UISString_t*)text->text)->chars, &left, &top, &width, &height);
-        screen.x *= g_screen.m_widthScale;
-        screen.y *= g_screen.m_heightScale;
+        screen.d.v[0] *= g_screen.m_widthScale;
+        screen.d.v[1] *= g_screen.m_heightScale;
         if (multi)
-            DrawLines(font, ((UISString_t*)text->text)->chars, screen.x, screen.y, height);
+            DrawLines(font, ((UISString_t*)text->text)->chars, screen.d.v[0], screen.d.v[1], height);
         else
-            font->DrawText(screen.x, screen.y, ((UISString_t*)text->text)->chars);
+            font->DrawText(screen.d.v[0], screen.d.v[1], ((UISString_t*)text->text)->chars);
     }
 }
 void TibTextDraw(TibTextGraphicDataT*);

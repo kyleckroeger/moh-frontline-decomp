@@ -14,7 +14,7 @@
 class CAIFilterRealPosition {
 public:
     CAIFilterRealPosition() {}
-    CAIFilterRealPosition(CVector3 v) : x(v.x), y(v.y), z(v.z) {}
+    CAIFilterRealPosition(CVector3 v) : x(v.d.v[0]), y(v.d.v[1]), z(v.d.v[2]) {}
     CAIFilterRealPosition(const CAIFilterRealPosition& o) {
         float x = o.x;
         float y = o.y;
