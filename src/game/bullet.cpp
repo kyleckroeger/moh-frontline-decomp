@@ -32,40 +32,7 @@ class CProjectileBullet;
 
 #include "game/IMovingSceneNode.h"
 
-class CBullet : public IMovingSceneNode {
-public:
-    virtual ~CBullet();
-    virtual void Draw(CDrawContext&);
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual bool IsDrawEnabled() const;
-    virtual CBullet* AsBullet();
-    virtual const CBullet* AsBullet() const;
-    virtual void Init();
-    virtual void Shutdown();
-    virtual void GetUp(CVector3&) const;
-    virtual float GetDamage() const;
-    virtual int GetScriptBulletType() const;
-    virtual ISceneNode* GetFiredBy() const;
-    virtual CThrownBullet* AsThrown();
-    virtual CProjectileBullet* AsProjectile();
-    virtual void GetVelocity(CVector3&);
-    virtual void SetExclusionPair(ISceneNode*);
-    virtual void Penetrate(const CCollision&);
-    CBullet();
-
-    CVector3 UpRow() const { return m_tm.up; }
-    CVector3 RightRow() const { return m_tm.right; }
-
-    int data24;
-    int data28;
-    unsigned char unknown2c[36];
-    CMatrix m_tm;
-    float data90;
-    float data94;
-};
+#include "game/CBullet.h"
 
 CBullet::CBullet() {
     data28 = 0;

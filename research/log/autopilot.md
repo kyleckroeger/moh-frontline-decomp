@@ -3136,3 +3136,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hC2] CMatrix GetFront(CVector3&) inline; 5 units onto CMatrix.h (visionseek, 3 CoverPoint, matrix_ps)
 2026-12-07 [port hB8] bsbifunc_collision, animintf onto shared headers
 2026-12-07 [port hC2] quaternion_matrix, box_create onto CMatrix.h; getpropbyid, getobjinfo onto CVector3.h
+2026-12-07 [port hB8] bullet.cpp onto CBullet.h (y)

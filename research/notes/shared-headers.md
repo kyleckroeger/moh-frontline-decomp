@@ -2443,3 +2443,10 @@ Left for the next hA agent (details: scratch/port1/hA9/notes.md):
   block copy, so the member-wise stores are written as `Set` (getpropbyid: the trigger position, in place of
   `position = CVector3(...)`; getobjinfo case 24: `selfPos.Set(pos.x, pos.y, pos.z)`). Not moved: player_ctor (its
   own CPlayerObject view puts matrices at 8-aligned offsets; hA line's CPlayerObject question, not CMatrix's).
+- hB8 batch 12 (decision (y)): bullet.cpp (CBullet's defining file) onto CBullet.h. The weak copies bullet.cpp places
+  (IsDrawEnabled, GetRightward, GetUp, GetTMLocalToWorld, both AsBullet, in that order) are now only declared in
+  CBullet.h and defined __declspec(weak) in bullet.cpp (inline in the header, the compiler emitted them in another
+  order). On the header bullet.cpp also compiles the inline GetForward, GetDamage, GetScriptBulletType, GetFiredBy,
+  AsThrown, AsProjectile and GetVelocity: weak duplicates (anim_obj / Soldier_object_attach place them), GetForward's
+  exception record stripped (@75/@76). header_change on CBullet.h: 11 users, anim_obj, collisionvolume,
+  explosion_dtor, hearingvolume and sound relabelled, all verified.

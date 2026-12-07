@@ -4,12 +4,11 @@
 // From the original: __RTTI__7CBullet and __vt__7CBullet: IMovingSceneNode's 71 slots and 11 more (Init,
 // Shutdown, GetUp, GetDamage, GetScriptBulletType, GetFiredBy, AsThrown, AsProjectile, GetVelocity,
 // SetExclusionPair, Penetrate), in bullet.cpp's declaration order. Inline as the original's weak copies,
-// bodies as the placing fragments have them: AsBullet, GetTMLocalToWorld, GetUp, GetRightward,
-// IsDrawEnabled (bullet.cpp), GetForward, GetDamage, GetScriptBulletType,
-// GetFiredBy, AsThrown, AsProjectile (anim_obj.cpp), GetVelocity (Soldier_object_attach). Only declared, their
-// weak copies defined by the fragment that places them (decision (y)): GetPosition (bsbifunc_debug),
-// SetExclusionPair and Penetrate (hearingvolume). The destructor, Draw, Init, Shutdown and the constructor are out of line
-// (bullet.cpp).
+// bodies as the placing fragments have them: GetForward, GetDamage, GetScriptBulletType, GetFiredBy, AsThrown,
+// AsProjectile (anim_obj.cpp), GetVelocity (Soldier_object_attach). Only declared, their weak copies defined by
+// the fragment that places them (decision (y)): IsDrawEnabled, GetRightward, GetUp, GetTMLocalToWorld and both
+// AsBullet (bullet.cpp, in that order), GetPosition (bsbifunc_debug), SetExclusionPair and Penetrate
+// (hearingvolume). The destructor, Draw, Init, Shutdown and the constructor are out of line (bullet.cpp).
 //
 // Inferred, not in any mangled name: the data members (bullet.cpp's, with the two vectors other views name at
 // +0x30/+0x40), the row accessors (inline helpers of bullet.cpp and the placing fragments; GetForward reads the
@@ -27,16 +26,16 @@ class CBullet : public IMovingSceneNode {
 public:
     virtual ~CBullet();
     virtual void Draw(CDrawContext&);
-    virtual void GetTMLocalToWorld(CMatrix& matrix) const { matrix = m_tm; }
+    virtual void GetTMLocalToWorld(CMatrix&) const;
     virtual void GetPosition(CVector3&) const;      // weak: placed by bsbifunc_debug (decision (y))
-    virtual void GetRightward(CVector3& v) const { v = RightRow(); }
+    virtual void GetRightward(CVector3&) const;
     virtual void GetForward(CVector3& forward) const { forward = FrontRow(); }
-    virtual bool IsDrawEnabled() const { return true; }
-    virtual CBullet* AsBullet() { return this; }
-    virtual const CBullet* AsBullet() const { return this; }
+    virtual bool IsDrawEnabled() const;
+    virtual CBullet* AsBullet();
+    virtual const CBullet* AsBullet() const;
     virtual void Init();
     virtual void Shutdown();
-    virtual void GetUp(CVector3& v) const { v = UpRow(); }
+    virtual void GetUp(CVector3&) const;
     virtual float GetDamage() const { return 0.0f; }
     virtual int GetScriptBulletType() const { return -1; }
     virtual ISceneNode* GetFiredBy() const { return 0; }

@@ -50,7 +50,10 @@
       "size": 68,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 100
+      "linked_size": 108,
+      "stripped_objects": [
+        "@75"
+      ]
     },
     {
       "name": "extabindex",
@@ -58,7 +61,10 @@
       "size": 72,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 120
+      "linked_size": 132,
+      "stripped_objects": [
+        "@76"
+      ]
     },
     {
       "name": ".rodata",
@@ -279,10 +285,12 @@
     "AsPlayerObject__10ISceneNodeFv",
     "AsPlayerWeaponObject__10ISceneNodeCFv",
     "AsPlayerWeaponObject__10ISceneNodeFv",
+    "AsProjectile__7CBulletFv",
     "AsSoldierObject__10ISceneNodeCFv",
     "AsSoldierObject__10ISceneNodeFv",
     "AsStaticObject__10ISceneNodeCFv",
     "AsStaticObject__10ISceneNodeFv",
+    "AsThrown__7CBulletFv",
     "AsWorldObject__10ISceneNodeCFv",
     "AsWorldObject__10ISceneNodeFv",
     "AttemptUpdate__10ISceneNodeFf",
@@ -298,14 +306,19 @@
     "GetAIDoodad__10ISceneNodeFv",
     "GetAttachedLight__10ISceneNodeCFv",
     "GetCollisionId__10ISceneNodeCFv",
+    "GetDamage__7CBulletCFv",
+    "GetFiredBy__7CBulletCFv",
     "GetForward__10ISceneNodeCFR8CVector3",
+    "GetForward__7CBulletCFR8CVector3",
     "GetLightVolume__16IMovingSceneNodeFv",
     "GetLocalBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",
     "GetPosition__10ISceneNodeCFR8CVector3",
     "GetRightward__10ISceneNodeCFR8CVector3",
+    "GetScriptBulletType__7CBulletCFv",
     "GetScriptObject__10ISceneNodeCFv",
     "GetTMLocalToWorld__10ISceneNodeCFR7CMatrix",
     "GetUpward__10ISceneNodeCFR8CVector3",
+    "GetVelocity__7CBulletFR8CVector3",
     "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",
     "GetWorldLinearVelocity__16IMovingSceneNodeCFv",
     "Halt__16IMovingSceneNodeFv",
