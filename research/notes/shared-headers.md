@@ -2599,3 +2599,21 @@ Left (details and tried forms: scratch/port1/hC2/notes.md), all code-level on th
   player_beginupdate (CLine3 copy inside an inline: stores through the inline's `this`), Soldier_object_attach (hB).
 - CMatrix: the units above that also have a CMatrix view, and player_ctor (its own CPlayerObject view's 8-aligned
   matrices: hA line). CAIFilterRealVector3 (28 own views, sizes 0xc/0x10) has no header yet.
+
+### Where hB8 stopped (2026-12-07 ~02:45)
+Landed 18 batches (78c3213e .. this one; list and details in scratch/port1/hB8/notes.md): fixweak.py and extab pairing
+in move_header.relabel; new shared headers Cheats.h, CWeaponFactory.h, CBulletFactory.h, BulletProperties.h,
+CThrownBullet.h, CProjectileBullet.h; GetSlotWeapon and the aim/weapon inlines on CSoldierObject.h; CBullet's
+weak copies declared only, placed by hearingvolume/bullet.cpp (decision (y)); CBullet +0x90 m_life, +0x94 m_closest.
+Left, in order of value:
+- player_weapon_object_head onto CPlayerWeaponObject.h: it defines IsVisible, the header's first virtual, so on the
+  header it emits __vt__19CPlayerWeaponObject (0x80187ee8, global, in no unit's .data). Needs the table placed with
+  that fragment or a different key-function reading under (x). Source edits that compile: scratch/port1/hB8/pwo/apply.py.
+- CLightVolumeManager is 24 bytes in its defining file but 4 in the shared header (see its comment); a change for the
+  owner of CStaticObject/CAnimObject.
+- thrownbullet, projectilebullet, Moh2 and the CWeapon own-view units (player_begincrouch, player_draw, player_vec_sub,
+  player_beginupdate, Soldier_object_bounds/_attach, Tank_object, bsbifunc_mpprompt, weapon) wait on their own
+  CVector3/CMatrix (hC2) and ISceneNode/CStaticObject/CPlayerObject (hA10/hA11) views.
+- Not pursued: CSoundTable (SSoundParms byte view vs bitfields, decision (g)); CShellMenu (75 own views, no header);
+  bsbifunc_mood's inline helpers; cdbgeom_volbox (its CVolBox view sits 80 bytes lower: a different base object);
+  GetSkeleton belongs on CAnimObject.h.

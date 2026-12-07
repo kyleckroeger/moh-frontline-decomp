@@ -5,6 +5,10 @@
 // AddVolume/RemoveVolume__19CLightVolumeManagerFP14BPDLightVolume, Reset, and the out-of-line constructor and
 // destructor (__ct__/__dt__19CLightVolumeManagerFv; CAnimObject's constructor and destructor call them). Inferred: the size (4 bytes, the
 // space the CStaticObject views leave for it) and the member, not named by any view.
+// Open (hB8, 2026-12-07): the defining file, lightvolman_volumes.cpp, gives the class 24 bytes (m_volumes[4],
+// m_previous, m_fade) and thrownbullet's view 0x1c. The containers here keep the rest as padding right after it
+// (CStaticObject unknown264, CAnimObject unknown24bc, CThrownBullet unknown0d8); growing this class means shrinking
+// those in the same change.
 #ifndef GAME_CLIGHTVOLUMEMANAGER_H
 #define GAME_CLIGHTVOLUMEMANAGER_H
 

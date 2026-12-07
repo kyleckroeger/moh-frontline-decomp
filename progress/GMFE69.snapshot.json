@@ -1313,7 +1313,7 @@
     "include/game/CHearingVolume.h": "a5302361a9624ce15c3a52fde24f8184bafb60ee1b70f1c42c2963890bbaa301",
     "include/game/CInputManager.h": "51534a343593571687eb025d3b09aa2bc7dc2a3af41be3d9a55fc1b550a49c52",
     "include/game/CJawController.h": "65766bcac86e72920b722e9fbd9da758c2b15d4c75ddd9597834d6c65afb0506",
-    "include/game/CLightVolumeManager.h": "0e09ff32b12a434c56216e060b350bda23c46805fd8ead30182d59402f9ef424",
+    "include/game/CLightVolumeManager.h": "db55c108eef556f19bd2fe68d9918e00f4927d9d0a75f92fb2f8ca8e559b02fb",
     "include/game/CLine3.h": "6592f65e19047462caba4123e1f77b1e4df0c595a2bc379c00964fc0102bced4",
     "include/game/CMSHMatBin.h": "73450cfa909d7f55a72ff6ec57a5c9ff9bcc0053a3bc9c5687efeefd6dc9b8c4",
     "include/game/CMatrix.h": "73508bfa77d2aeffe5c4daa12cb4666959c304234c19803c7ce8b8531f97c241",
