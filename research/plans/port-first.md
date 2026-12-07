@@ -711,6 +711,15 @@ Coordinator decisions on mK's questions (reversible):
      with a test; compartment.json is re-ported with it.
 (co) research/data/bss/compartment.cpp is trimmed of the statics the new unit owns (tidy; tA3).
 
+tA3 done 12-07 742aed94 ((cn) port_unit resolve_externals with test; (co) bss trimmed; tools take work dirs under
+$SCRATCH_WORK, documented in research/notes/parallel-protocol.md).
+Coordinator decisions (reversible):
+(cp) Agent briefs from now on set SCRATCH_WORK=scratch/<loop>/<name> so the tools' work dirs don't collide.
+(cq) port_unit should not write `adapted_from` when --like points at a scratch manifest (agents remove it by hand);
+     queued for the next tools agent.
+The slot goes to mL: the other colouring/temp-order rows not claimed by mJ2 (18, 76, 22, 29, 73, 44, 5, 67, 26, 92 ...),
+applying mJ's copy-temp index rule.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
