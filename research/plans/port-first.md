@@ -746,6 +746,16 @@ Coordinator decisions on hA16's questions (reversible):
 (cv) Renaming CDBTriTexIndex::m_other to m_surface (every reader uses it as the surface type, no byte change) follows
      (c)/(l). Do it.
 
+tA4 done 12-07 a5cd0e8f: research/tools/land.sh --agent NAME [--patch] [--log] stages only the caller's paths plus the
+regenerated files (tests/test_land.py); port_unit no longer writes adapted_from for in-repo templates; draft notes go in
+research/drafts/notes/<draft>.md (pointer added to research/README.md by the coordinator).
+Coordinator decisions (reversible):
+(cw) land.sh should also refuse when src/, config/ or include/ hold modified files outside the caller's paths, because
+     the reconstruct builds the whole tree. That enforces the existing rule (edit in your worktree, or in the main
+     checkout only while holding the lock). Queued for the next tools agent.
+(cx) Agents use the shared research/tools/land.sh from now on; per-agent copies under scratch/ are retired. Extra notes
+     go in as PATH arguments.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:

@@ -3266,3 +3266,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-07 [port hA16] CWeapon's and CVolFiber's defining files onto their headers (weapon, fiber); 4 capsule units onto CVolCapsule.h Line added by the coordinator.
 - 2026-12-07 [port hA16] 8 units off their CCDBObject/SClsnContact/IVolume/CVolSphere views (contact triangle read through CDBFile.h) Line added by the coordinator.
 - 2026-12-07 [port hA16] thrown_obj off its ISceneNode view Line added by the coordinator.
+- 2026-12-07 [loop11 tA4] a5cd0e8f: (cr) land.sh stages only own paths (args/--patch/--log) + regenerated progress/ and synced docs via commit_paths.sh, stops on others' edits (tests/test_land.py); (cq) port_unit adds no adapted_from for in-repo --like templates; (cs) draft notes in research/drafts/notes/<draft>.md; usage in parallel-protocol.md. Line added by the coordinator.

@@ -60,6 +60,8 @@ These are working notes, kept as written:
 manifest to take compiler settings from, and its path. The line counts were measured
 when the drafts were collected. `drafts/status.tsv` holds the latest checker result for
 each, and [Remaining.md](../docs/Remaining.md#partial-source-sweep) explains the sweep.
+Notes about a draft go in `drafts/notes/<draft>.md`, not in the draft itself: editing a
+draft changes its SHA-1 and voids its proof mark (see `drafts/notes/README.md`).
 
 - **A low score isn't proof.** The scorer ignores small-data constants: three drafts
   that scored 0 had wrong floats. Only `one_unit.py` and `tools/reconstruct.py` prove
