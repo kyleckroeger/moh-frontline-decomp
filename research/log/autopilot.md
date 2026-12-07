@@ -3179,3 +3179,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hA13] (az) MotionKey hand-off; (bb) CFrustum stays a comment; scene_reset onto CScene.h; CWorldObject.h with proxtrig_messages, explosion_dtor, mainloop
 2026-12-07 [port hB10] UserInterface_radar, input_manager, bsbifunc_random/_melee/_ambselect, pumhandler, static_obj_setlight onto CShellMenu.h
 2026-12-07 [port hB10] CShellMenu/CMemoryCard result types; GameMessage, ShellMenu_card/_cardsize/_cardquery/_sku/_briefing/_credits onto CShellMenu.h (CMemoryCard own views: MemoryCardGC only)
+2026-12-07 [port hA13] BSGO_Destructable.h/BSGO_Soldier.h/BSGO_Tank.h with objcreate, objcreate_destroy/_collvol/_german/_thrown/_swap; bsbifunc_getobjinfo onto ISceneNode.h/CPlayerObject.h/CScene.h; scene SetWorld upcasts

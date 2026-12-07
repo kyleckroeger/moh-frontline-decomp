@@ -89,25 +89,9 @@ static DelayDestroyListView g_pDelayDestroyList;
 
 
 class CSoldierObject;
-class BSGO_Soldier : public BSGO_Basic {
-public:
-    static void* operator new(unsigned long) { return g_pObjectAllocators[1].GetFreeElement(true); }
-    BSGO_Soldier() {}
-    virtual void Destroy();
-    virtual void* GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-    virtual _ProximityData* GetProximityData();
-    virtual void* GetEmbeddedHitReactionInfo();
+#include "game/BSGO_Soldier.h"
 
-    int m_health;
-    void* m_scriptData;
-    unsigned char unknown18[204];
-    CSoldierObject* m_node;
-    int m_stateE8;
-    int m_stateEC;
-    int m_stateF0;
-    int m_stateF4;
-};
+inline void* BSGO_Soldier::operator new(unsigned long) { return g_pObjectAllocators[1].GetFreeElement(true); }
 
 #include "game/GamePtr32.h"
 
@@ -119,20 +103,9 @@ struct TriggerObject_struct {
     MOH_core_Struct* GetCore() { return core; }
 };
 
-class BSGO_Destructable : public BSGO_Basic {
-public:
-    static void* operator new(unsigned long) { return g_pObjectAllocators[0].GetFreeElement(true); }
-    BSGO_Destructable() {}
-    virtual void Destroy();
-    virtual void* GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-    virtual _ProximityData* GetProximityData();
+#include "game/BSGO_Destructable.h"
 
-    int m_health;
-    unsigned char unknown14[4];
-    void* m_scriptData;
-    class CCollisionVolume* m_node;
-};
+inline void* BSGO_Destructable::operator new(unsigned long) { return g_pObjectAllocators[0].GetFreeElement(true); }
 
 #include "game/CVolSphere.h"
 #include "game/CVolBox.h"
@@ -262,11 +235,11 @@ BSGO_Soldier* CreateGerman(TriggerObject_struct* trigger, int param, bool queueI
     }
 
     g_scene.Add(*soldier);
-    object->m_node = soldier;
-    object->m_stateEC = 0;
-    object->m_stateE8 = 0;
-    object->m_stateF4 = 0;
-    object->m_stateF0 = 0;
+    object->m_soldier = soldier;
+    object->m_proximity[1] = 0;
+    object->m_proximity[0] = 0;
+    object->m_proximity[3] = 0;
+    object->m_proximity[2] = 0;
     object->m_health = record->health;
 
     if (record->core.scriptName) {

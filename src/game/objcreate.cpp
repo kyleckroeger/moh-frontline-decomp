@@ -109,83 +109,49 @@ public:
     unsigned char m_proximity[4];
 };
 
-class BSGO_Destructable {
-public:
-    ScriptDataView* GetScriptData();
-    ISceneNode* GetSceneNode();
-    ProximityDataView* GetProximityData();
+#include "game/CSoldierObject.h"
+#include "game/BSGO_Destructable.h"
+#include "game/BSGO_Tank.h"
+#include "game/BSGO_Soldier.h"
 
-    unsigned char unknown00[16];
-    unsigned char m_script[12];
-    ISceneNode* m_sceneNode;
-    unsigned char m_proximity[4];
-};
-
-class BSGO_Tank {
-public:
-    ScriptDataView* GetScriptData();
-    ISceneNode* GetSceneNode();
-    ProximityDataView* GetProximityData();
-
-    unsigned char unknown00[16];
-    unsigned char m_script[212];
-    ISceneNode* m_sceneNode;
-    unsigned char m_proximity[4];
-};
-
-class BSGO_Soldier {
-public:
-    ScriptDataView* GetScriptData();
-    ISceneNode* GetSceneNode();
-    ProximityDataView* GetProximityData();
-    HitReactionInfoView* GetEmbeddedHitReactionInfo();
-
-    unsigned char unknown00[16];
-    unsigned char m_script[136];
-    unsigned char m_hitReaction[76];
-    ISceneNode* m_sceneNode;
-    unsigned char m_proximity[4];
-};
-
-
-__declspec(weak) HitReactionInfoView* BSGO_Soldier::GetEmbeddedHitReactionInfo() {
-    return (HitReactionInfoView*)m_hitReaction;
+__declspec(weak) void* BSGO_Soldier::GetEmbeddedHitReactionInfo() {
+    return m_hitReaction;
 }
 
-__declspec(weak) ProximityDataView* BSGO_Soldier::GetProximityData() {
-    return (ProximityDataView*)m_proximity;
+__declspec(weak) _ProximityData* BSGO_Soldier::GetProximityData() {
+    return (_ProximityData*)m_proximity;
 }
 
 __declspec(weak) ISceneNode* BSGO_Soldier::GetSceneNode() {
-    return m_sceneNode;
+    return m_soldier;
 }
 
-__declspec(weak) ScriptDataView* BSGO_Soldier::GetScriptData() {
-    return (ScriptDataView*)m_script;
+__declspec(weak) void* BSGO_Soldier::GetScriptData() {
+    return &m_health;
 }
 
-__declspec(weak) ProximityDataView* BSGO_Tank::GetProximityData() {
-    return (ProximityDataView*)m_proximity;
+__declspec(weak) _ProximityData* BSGO_Tank::GetProximityData() {
+    return (_ProximityData*)m_proximity;
 }
 
 __declspec(weak) ISceneNode* BSGO_Tank::GetSceneNode() {
-    return m_sceneNode;
+    return m_node;
 }
 
-__declspec(weak) ScriptDataView* BSGO_Tank::GetScriptData() {
-    return (ScriptDataView*)m_script;
+__declspec(weak) void* BSGO_Tank::GetScriptData() {
+    return &m_health;
 }
 
-__declspec(weak) ProximityDataView* BSGO_Destructable::GetProximityData() {
-    return (ProximityDataView*)m_proximity;
+__declspec(weak) _ProximityData* BSGO_Destructable::GetProximityData() {
+    return (_ProximityData*)m_proximity;
 }
 
 __declspec(weak) ISceneNode* BSGO_Destructable::GetSceneNode() {
-    return m_sceneNode;
+    return m_node;
 }
 
-__declspec(weak) ScriptDataView* BSGO_Destructable::GetScriptData() {
-    return (ScriptDataView*)m_script;
+__declspec(weak) void* BSGO_Destructable::GetScriptData() {
+    return &m_health;
 }
 
 __declspec(weak) ProximityDataView* BSGO_Dummy::GetProximityData() {

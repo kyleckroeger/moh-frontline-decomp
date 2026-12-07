@@ -97,31 +97,9 @@ extern CAnimObjectFactory g_AnimObjFactory;
 
 #include "game/BSGO_Basic.h"
 
-class BSGO_Tank : public BSGO_Basic {
-public:
-    virtual void Destroy();
-    virtual void* GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-    virtual _ProximityData* GetProximityData();
-
-    unsigned char m_script[212];
-    TankNodeView* m_tank;
-    unsigned char m_proximity[4];
-};
-
-class BSGO_Soldier : public BSGO_Basic {
-public:
-    virtual void Destroy();
-    virtual void* GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-    virtual _ProximityData* GetProximityData();
-    virtual void* GetEmbeddedHitReactionInfo();
-
-    unsigned char m_script[136];
-    unsigned char m_hitReaction[76];
-    CSoldierObject* m_soldier;
-    unsigned char m_proximity[4];
-};
+#include "game/BSGO_Tank.h"
+#include "game/BSGO_Soldier.h"
+#include "game/BSGO_Destructable.h"
 
 /* inferred: a destructable's scene object; its bounding-volume overrides (out of line elsewhere)
    return volumes from the volume allocator */
@@ -149,17 +127,6 @@ struct BSClassView {
 struct BSObjectView {
     unsigned char unknown00[8];
     BSClassView* m_class;
-};
-
-class BSGO_Destructable : public BSGO_Basic {
-public:
-    virtual void Destroy();
-    virtual void* GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-    virtual _ProximityData* GetProximityData();
-
-    unsigned char unknown10[12];
-    DestructableNodeView* m_node;
 };
 
 // Five of objcreate.cpp's .sbss globals, in the original's order (the object
@@ -214,21 +181,21 @@ void BSGO_Soldier::Destroy() {
 
 void BSGO_Tank::Destroy() {
     Unlink(g_pTankList);
-    g_scene.Remove(*m_tank);
-    m_tank->CleanUp();
+    g_scene.Remove(*m_node);
+    ((TankNodeView*)m_node)->CleanUp();
     DestroyBSObject(m_object);
     m_object = 0;
-    m_tank = 0;
+    m_node = 0;
     g_pObjectAllocators[1].FreeElement(this);
 }
 
 void BSGO_Destructable::Destroy() {
     Unlink(g_pBoxList);
     g_scene.Remove(*m_node);
-    void* local = m_node->GetLocalBoundingVolume((ISceneNode::EVolumeType)3);
+    void* local = ((DestructableNodeView*)m_node)->GetLocalBoundingVolume((ISceneNode::EVolumeType)3);
     if (local)
         g_pVolumeAllocator.FreeElement(local);
-    void* world = m_node->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
+    void* world = ((DestructableNodeView*)m_node)->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
     if (world && world != local)
         g_pVolumeAllocator.FreeElement(world);
     switch (((BSObjectView*)m_object)->m_class->m_info->m_type) {

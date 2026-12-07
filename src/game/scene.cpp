@@ -8,12 +8,12 @@
 // Compiled with deferred inlining, so the functions appear in reverse.
 class ISceneNode;
 class CCamera;
-class CWorldObject;
 class CPlayerObject;
 
 #include "game/DwiContainers.h"
 
 #include "game/CScene.h"
+#include "game/CWorldObject.h"
 #include "game/CPlayerObject.h"
 #include "game/CCamera.h"
 
@@ -33,10 +33,10 @@ void CScene::SetWorld(CWorldObject* world) {
     if (m_updating) {
         SModCommand command;
         command.function = &CScene::SetWorld_now;
-        command.node = (ISceneNode*)world;
+        command.node = world;
         m_commands.push_back(command);
     } else {
-        SetWorld_now((ISceneNode*)world);
+        SetWorld_now(world);
     }
 }
 

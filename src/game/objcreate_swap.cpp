@@ -77,20 +77,12 @@ struct TriggerObject_struct {
 
 #include "game/BSGO_Basic.h"
 
-class BSGO_Tank : public BSGO_Basic {
-public:
-    static void* operator new(unsigned long) {
-        void* memory = g_pObjectAllocators[1].GetFreeElement(true);
-        return memory;
-    }
-    BSGO_Tank() {}
-    virtual void Destroy();
+#include "game/BSGO_Tank.h"
 
-    int m_field10;
-    unsigned char m_script[208];
-    CHierObject* m_sceneNode;
-    int m_proximity[4];
-};
+inline void* BSGO_Tank::operator new(unsigned long) {
+    void* memory = g_pObjectAllocators[1].GetFreeElement(true);
+    return memory;
+}
 
 extern BSGO_Basic* g_pTankList;
 
@@ -405,7 +397,7 @@ void CreateSubHierObject(CHierObject* parent, int sub, int index, DWI_ATTACHMENT
 }
 
 static inline void AttachScript(TriggerObject_struct* trigger, int flag, MOH_tank_Struct* record, BSGO_Tank* go, CHierObject* object, CTankObject* tank) {
-    CreateBSObject(record->core.scriptName, &go->m_object, go, trigger, (void**)go->m_script);
+    CreateBSObject(record->core.scriptName, &go->m_object, go, trigger, &go->m_scriptData);
     object->SetScript(go->m_object);
     BSObjectTriggerEvent(go->m_object, 44, (void*)flag, 0, false);
     if (tank) {
@@ -490,12 +482,12 @@ BSGO_Basic* CreateRootHierObject(TriggerObject_struct* trigger, int flag) {
     matrix.Ident();
     object->Init(object, 0, 0, 0, position);
     g_scene.Add(*(ISceneNode*)object);
-    go->m_sceneNode = object;
+    go->m_node = (ISceneNode*)object;
     go->m_proximity[1] = 0;
     go->m_proximity[0] = 0;
     go->m_proximity[3] = 0;
     go->m_proximity[2] = 0;
-    go->m_field10 = record->health;
+    go->m_health = record->health;
     AttachScript(trigger, flag, record, go, object, tank);
     ForceUpdateProximityTriggerStatus(go, true);
     return go;

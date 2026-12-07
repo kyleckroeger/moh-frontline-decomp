@@ -62,18 +62,9 @@ extern BSUtilObjectInstanceMemoryAllocator g_pObjectAllocators[];
 
 #include "game/BSGO_Basic.h"
 
-class BSGO_Destructable : public BSGO_Basic {
-public:
-    static void* operator new(unsigned long) { return g_pObjectAllocators[0].GetFreeElement(true); }
-    BSGO_Destructable() {}
-    virtual void Destroy();
+#include "game/BSGO_Destructable.h"
 
-    int m_health;
-    unsigned char unknown14[4];
-    void* m_scriptData;
-    ISceneNode* m_sceneNode;
-    int m_proximity[4];
-};
+inline void* BSGO_Destructable::operator new(unsigned long) { return g_pObjectAllocators[0].GetFreeElement(true); }
 
 void CreateBSObject(const char*, BSObject**, BSGO_Basic*, TriggerObject_struct*, void**);
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
@@ -112,7 +103,7 @@ CThrownObject* CreateSpecialThrownObject(TriggerObject_struct* trigger, int type
         record = (MOH_mechanic_Struct*)trigger->core;
         if (record->core.scriptName) {
             go = new BSGO_Destructable;
-            go->m_sceneNode = (ISceneNode*)thrown;
+            go->m_node = thrown;
             go->m_proximity[1] = 0;
             go->m_proximity[0] = 0;
             go->m_proximity[3] = 0;

@@ -90,7 +90,14 @@
     "g_pBSObject": "0x8034e7e0",
     "g_pBuiltInFunctions": "0x8034e778",
     "g_scene": "0x8019484c",
-    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8"
+    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8",
+    "AsPlayerObject__10ISceneNodeFv": "0x8001afe0",
+    "AsSoldierObject__10ISceneNodeFv": "0x8001afd0",
+    "GetAIDoodad__10ISceneNodeFv": "0x8001b040",
+    "GetForward__10ISceneNodeCFR8CVector3": "0x8001af2c",
+    "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00",
+    "GetRightward__10ISceneNodeCFR8CVector3": "0x8001af14",
+    "GetScriptObject__10ISceneNodeCFv": "0x8001af78"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -147,6 +154,13 @@
     }
   ],
   "weak_duplicates": [
-    "GetSceneNode__10BSGO_BasicFv"
+    "AsPlayerObject__10ISceneNodeFv",
+    "AsSoldierObject__10ISceneNodeFv",
+    "GetAIDoodad__10ISceneNodeFv",
+    "GetForward__10ISceneNodeCFR8CVector3",
+    "GetPosition__10ISceneNodeCFR8CVector3",
+    "GetRightward__10ISceneNodeCFR8CVector3",
+    "GetSceneNode__10BSGO_BasicFv",
+    "GetScriptObject__10ISceneNodeCFv"
   ]
 }

@@ -12,7 +12,6 @@
 // original's register use. The rest of the file is in other units.
 
 
-enum EClsnId {};
 class CCollision;
 class CDrawContext;
 class CMatrix;
@@ -37,66 +36,8 @@ public:
     }
 };
 
-struct AIDoodadView {
-    unsigned char unknown00[4];
-    CAIFilterObject* filter;
-};
-
-class ISceneNode {
-public:
-    enum EVolumeType {};
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual int GetLocalBoundingVolume(EVolumeType) const;
-    virtual int GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual int IsVisible(CDrawContext&) const;
-    virtual int IsDrawEnabled() const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId);
-    virtual BSObjectView* GetScriptObject() const;
-    virtual void TriggerScriptEvent(int, void*, bool);
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual void* AsMovingNode();
-    virtual const void* AsMovingNode() const;
-    virtual CStaticObject* AsStaticObject();
-    virtual const void* AsStaticObject() const;
-    virtual void* AsHierObject();
-    virtual const void* AsHierObject() const;
-    virtual void* AsWorldObject();
-    virtual const void* AsWorldObject() const;
-    virtual void* AsAnimObject();
-    virtual const void* AsAnimObject() const;
-    virtual void* AsSoldierObject();
-    virtual const void* AsSoldierObject() const;
-    virtual CPlayerObject* AsPlayerObject();
-    virtual const void* AsPlayerObject() const;
-    virtual void* AsPlayerWeaponObject();
-    virtual const void* AsPlayerWeaponObject() const;
-    virtual void* AsAnimatedPlayerObject();
-    virtual const void* AsAnimatedPlayerObject() const;
-    virtual CLight* AsLight();
-    virtual const CLight* AsLight() const;
-    virtual CBullet* AsBullet();
-    virtual const CBullet* AsBullet() const;
-    virtual void* AsCollisionVolume();
-    virtual const void* AsCollisionVolume() const;
-    virtual AIDoodadView* GetAIDoodad();
-    virtual const void* GetAIDoodad() const;
-};
+#include "game/CPlayerObject.h"
+#include "game/CScene.h"
 
 struct ScriptDataView {
     int value;
@@ -144,13 +85,6 @@ public:
     static bool CheckVisionLineToEnvironment(const CAIFilterRealPosition&, const CAIFilterRealPosition&, CAIFilterObject*);
 };
 
-class CScene {
-public:
-    ISceneNode* GetPlayer(int) const;
-
-    unsigned char unknown000[328];
-};
-
 extern CScene g_scene;
 extern BSObjectView* g_pBSObject;
 extern bool g_bInMultiplayerMode;
@@ -169,7 +103,7 @@ extern int g_iCurrentBIFIndex;
 static inline CAIFilterObject* GetFilter(ISceneNode* node) {
     CAIFilterObject* filter = 0;
     if (node)
-        filter = node->GetAIDoodad()->filter;
+        filter = node->GetAIDoodad()->m_filter;
     return filter;
 }
 
@@ -217,7 +151,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
     case 3:
         if (target) {
             if (self)
-                filter = self->GetAIDoodad()->filter;
+                filter = self->GetAIDoodad()->m_filter;
             else
                 filter = 0;
             iresult = (int)filter->GetTargetScript();
@@ -344,7 +278,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
     case 17: {
         CVector3 right;
         CAIFilterRealPosition guess;
-        self->GetAIDoodad()->filter->GetTargetGuessPosition(guess);
+        self->GetAIDoodad()->m_filter->GetTargetGuessPosition(guess);
         self->GetPosition(selfPos);
         guess -= selfPos;
         self->GetRightward(right);
@@ -357,7 +291,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         CVector3 right;
         CVector3 forward;
         CAIFilterRealPosition guess;
-        self->GetAIDoodad()->filter->GetTargetGuessPosition(guess);
+        self->GetAIDoodad()->m_filter->GetTargetGuessPosition(guess);
         self->GetPosition(selfPos);
         self->GetRightward(right);
         float facing = MathFunAtan2F(-right.y, right.x);
@@ -372,7 +306,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
     }
     case 20: {
         CVector3 right;
-        ScriptDataView* data = (ScriptDataView*)self->GetScriptObject()->user->GetScriptData();
+        ScriptDataView* data = (ScriptDataView*)((BSObjectView*)self->GetScriptObject())->user->GetScriptData();
         self->GetPosition(selfPos);
         targetPos.x = data->x;
         targetPos.y = data->y;
@@ -387,7 +321,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
     case 21: {
         CVector3 right;
         if (self)
-            filter = self->GetAIDoodad()->filter;
+            filter = self->GetAIDoodad()->m_filter;
         CAIObject* ai = filter->m_aiObject;
         { float z = ai->position.z; float y = ai->position.y; float x = ai->position.x; pos.Set(x, y, z); }
         self->GetPosition(selfPos);
@@ -484,14 +418,14 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         break;
     case 29:
         if (self)
-            filter = self->GetAIDoodad()->filter;
+            filter = self->GetAIDoodad()->m_filter;
         (*(ISceneNode**)((char*)*stack - targetOffset))->GetPosition(targetPos);
         pos = targetPos;
         iresult = filter->m_aiObject->IsObjectInFieldOfView(pos, value, 50.0f, false);
         break;
     case 30:
         if (self)
-            filter = self->GetAIDoodad()->filter;
+            filter = self->GetAIDoodad()->m_filter;
         (*(ISceneNode**)((char*)*stack - targetOffset))->GetPosition(targetPos);
         pos = targetPos;
         iresult = filter->m_aiObject->IsObjectReachable(pos);
@@ -582,14 +516,14 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         }
         break;
     case 44: {
-        BSObjectView* script = g_scene.GetPlayer(0)->GetScriptObject();
+        BSObjectView* script = (BSObjectView*)g_scene.GetPlayer(0)->GetScriptObject();
         ScriptDataView* data;
         if (script && (data = (ScriptDataView*)script->user->GetScriptData()))
             iresult = data->value;
         break;
     }
     case 45: {
-        BSObjectView* script = g_scene.GetPlayer(0)->GetScriptObject();
+        BSObjectView* script = (BSObjectView*)g_scene.GetPlayer(0)->GetScriptObject();
         MOH_mechanic_Struct* record;     // the player's record
         if (script && (record = (MOH_mechanic_Struct*)script->trigger->core))
             iresult = record->health;
@@ -604,13 +538,13 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
                 else
                     iresult = 0;
             } else {
-                iresult = target == g_scene.GetPlayer(0)->GetScriptObject();
+                iresult = target == (BSObjectView*)g_scene.GetPlayer(0)->GetScriptObject();
             }
         }
         break;
     case 61:
         if (target) {
-            if (target == g_scene.GetPlayer(0)->GetScriptObject())
+            if (target == (BSObjectView*)g_scene.GetPlayer(0)->GetScriptObject())
                 iresult = 1;
             else
                 iresult = target->trigger->core->state.team == 1;
@@ -618,7 +552,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         break;
     case 62:
         if (target) {
-            if (target == g_scene.GetPlayer(0)->GetScriptObject())
+            if (target == (BSObjectView*)g_scene.GetPlayer(0)->GetScriptObject())
                 iresult = 0;
             else
                 iresult = target->trigger->core->state.team == 2;
@@ -626,7 +560,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         break;
     case 63:
         if (target) {
-            if (target == g_scene.GetPlayer(0)->GetScriptObject())
+            if (target == (BSObjectView*)g_scene.GetPlayer(0)->GetScriptObject())
                 iresult = 0;
             else
                 iresult = target->trigger->core->state.team == 0;
@@ -638,7 +572,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         break;
     case 65:
         if (target) {
-            if (target == g_scene.GetPlayer(0)->GetScriptObject())
+            if (target == (BSObjectView*)g_scene.GetPlayer(0)->GetScriptObject())
                 iresult = 1;
             else
                 iresult = target->trigger->core->state.team;

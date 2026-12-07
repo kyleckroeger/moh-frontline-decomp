@@ -54,13 +54,14 @@ Fixed in the same commit by including the real header (the casts are now static_
 (CPlayerObject, CCamera), propdat and AIPlayerDoodad (CPlayerObject), particlesystem_visible (CCamera),
 static_obj_commit (CPlayerObject; its cast is now the implicit upcast), bsbifunc_attach, bsbifunc_floatingbone,
 bsbifunc_mountedmg, bsbifunc_obstacle (CStaticObject).
+Later (hA13): scene's SetWorld (CWorldObject, now game/CWorldObject.h; implicit upcasts); objcreate_thrown's
+BSGO_Destructable store (CThrownObject derives from CStaticObject: implicit upcast).
 
 | Unit | Line | Cast | Why it is kept / what the port needs |
 |---|---|---|---|
 | static_obj_commit, static_obj_setlight | src/game/static_obj_commit.cpp:201; src/game/static_obj_setlight.cpp:207 | `(IMovingSceneNode*)m_attachedLight` (CLight) | No shared CLight.h yet (its own views live in light.cpp and ~10 bsbifunc units). |
 | static_obj_setlight, AITankDoodad, bsbifunc_hierfire | src/game/static_obj_setlight.cpp:252-253; src/game/AITankDoodad.cpp:54; src/game/bsbifunc_hierfire.cpp:120 | `(ISceneNode*)AsHierTankObject()`, `(CHierObject*)tank` (CTankObject) | No shared CTankObject.h/CHierObject.h (views in Tank_object, hierobject, weapon). |
-| objcreate_swap | src/game/objcreate_swap.cpp:403-408, 491-499 | `(CStaticObject*)` / `(ISceneNode*)` of a CHierObject* | Same: CHierObject is forward-declared only. |
-| scene | src/game/scene.cpp:32, 35 | `(ISceneNode*)` of a CWorldObject* | No shared CWorldObject.h. |
+| objcreate_swap | src/game/objcreate_swap.cpp:388-393, 476-485 | `(CStaticObject*)` / `(ISceneNode*)` of a CHierObject* (line 485 stores it as BSGO_Tank::m_node, hA13) | Same: CHierObject is forward-declared only. |
 | staticobjfactory | src/game/staticobjfactory.cpp:586-613, 639 | `(CStaticObject*)new (slot) CTankObject/CHierObject/CAttachableObject(...)`, `(CStaticObject*)` of a CThrownObject* | The file's own byte-array views of the derived classes (no base declared); the pool slot views (StaticObjectSlotView etc.) read `m_link` at +0x24 the same way. |
 | bsbifunc_attach | src/game/bsbifunc_attach.cpp:131, 142, 159, 213 | `(CAttachableObject*)node` (ISceneNode*) | Its CAttachableObject is a file-local view (attachobject.cpp defines the class; no shared header). |
 | Soldier_object_cleanup, Soldier_object_draw | src/game/Soldier_object_cleanup.cpp:305-306; src/game/Soldier_object_draw.cpp:58-59, 91, 93 | `(ISceneNode*)` / `(CStaticObject*)` of a CWeapon* and back | CWeapon.h exists; these units only forward-declare it (hB line's units). |
