@@ -129,7 +129,6 @@ struct NonVisDestructView {
 };
 
 extern bool g_bInMultiplayerMode;
-class CStaticObject;
 
 #include "game/CAIFilterSoldierObject.h"
 

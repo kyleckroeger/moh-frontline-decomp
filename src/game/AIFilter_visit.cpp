@@ -14,10 +14,7 @@ class CBullet;
 class CCollision;
 class CDrawContext;
 class CLight;
-class CPlayerObject;
-class CStaticObject;
 class CMatrix;
-struct AIDoodadView;
 
 
 

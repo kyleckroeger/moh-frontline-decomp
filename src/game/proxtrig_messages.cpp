@@ -23,9 +23,6 @@ class CDrawContext;
 class CLight;
 class CMatrix;
 class CPlayerObject;
-class CStaticObject;
-struct AIDoodadView;
-struct EClsnIdView;
 
 #include "game/CVector3.h"
 

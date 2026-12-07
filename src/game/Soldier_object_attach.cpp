@@ -172,7 +172,6 @@ class CCollision;
 class CDrawContext;
 class CBullet;
 class CLight;
-class CPlayerObject;
 class CStaticMesh;
 class CStaticObject;
 class CWeapon;

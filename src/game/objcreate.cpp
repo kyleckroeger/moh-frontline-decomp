@@ -23,8 +23,6 @@
 extern "C" void* memset(void*, int, unsigned long);
 class ISceneNode;
 struct ProximityDataView;
-struct ScriptDataView;
-struct HitReactionInfoView;
 
 class CDumpObjectContainer {
 public:

@@ -12,7 +12,6 @@
 // the original's register and stack-slot order (an inline's locals are
 // numbered before the locals of the inlines it calls). The rest of the file is
 // not part of this unit.
-class ISceneNode;
 
 #include "game/CScene.h"
 

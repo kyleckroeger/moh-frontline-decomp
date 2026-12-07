@@ -22,7 +22,6 @@ class CDrawContext;
 class CMatrix;
 class CVector3;
 class CBullet;
-class CPlayerObject;
 
 extern "C" long OSGetTick();
 

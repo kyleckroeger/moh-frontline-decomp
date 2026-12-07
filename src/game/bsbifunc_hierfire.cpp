@@ -29,7 +29,6 @@ class CPlayerObject;
 class CStaticObject;
 class CHierObject;
 class CTankObject;
-struct AIDoodadView;
 
 #include "game/ISceneNode.h"
 

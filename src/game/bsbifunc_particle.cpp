@@ -52,7 +52,6 @@ class CBullet;
 class CStaticObject;
 struct IVolume;
 class CLight;
-class CPlayerObject;
 struct CAIDoodad;
 
 #include "game/ISceneNode.h"

@@ -36,8 +36,6 @@ class CCollision;
 class CDrawContext;
 class CBullet;
 class CLight;
-class CPlayerObject;
-class CStaticObject;
 struct BSObjectView;
 
 class CAIFilterRealPosition;

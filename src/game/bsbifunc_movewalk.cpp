@@ -36,7 +36,6 @@ class CDrawContext;
 class CMatrix;
 class CBullet;
 class CLight;
-class CPlayerObject;
 struct CAIDoodad;
 struct BSObject;
 

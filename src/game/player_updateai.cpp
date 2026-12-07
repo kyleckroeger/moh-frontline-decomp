@@ -53,7 +53,6 @@ extern bool g_bInMultiplayerMode;
 extern float g_MPAnimMeshZOffset;
 extern const float CONTACT_EPSILON;
 
-class CPlayerMeshView;
 
 
 

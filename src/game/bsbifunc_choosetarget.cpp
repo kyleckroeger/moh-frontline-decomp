@@ -23,7 +23,6 @@ class CVector3;
 class CBullet;
 class CLight;
 struct BSObject;
-class CPlayerObject;
 struct CAIDoodad;
 
 #include "game/ISceneNode.h"

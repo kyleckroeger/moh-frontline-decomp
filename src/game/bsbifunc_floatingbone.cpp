@@ -21,7 +21,6 @@ class CCollision;
 class CDrawContext;
 class CBullet;
 class CLight;
-class CPlayerObject;
 struct CAIDoodad;
 struct BSObject;
 

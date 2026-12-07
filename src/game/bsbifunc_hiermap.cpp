@@ -22,7 +22,6 @@ class CDrawContext;
 class CMatrix;
 class CBullet;
 class CLight;
-class CPlayerObject;
 class CHierObject;
 class CTankObject;
 struct CAIDoodad;

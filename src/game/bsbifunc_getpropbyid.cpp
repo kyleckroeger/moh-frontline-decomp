@@ -27,7 +27,6 @@ class CMatrix;
 class CBullet;
 class CLight;
 class CSoldierObject;
-class CStaticObject;
 class CAIDoodad;
 struct BSObject;
 

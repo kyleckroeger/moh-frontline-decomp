@@ -12,7 +12,6 @@
 // original places it; the destructor is the key function.
 class ISceneNode;
 class CPlayerObject;
-class CStaticObject;
 
 class CAIPlayerObject {
 public:

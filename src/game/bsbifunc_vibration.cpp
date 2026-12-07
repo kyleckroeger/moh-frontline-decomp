@@ -24,7 +24,6 @@ class CBullet;
 class CLight;
 class CPlayerObject;
 class CStaticObject;
-struct AIDoodadView;
 
 #include "game/ISceneNode.h"
 

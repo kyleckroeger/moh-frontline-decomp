@@ -39,7 +39,6 @@
 
 class CThrownBullet;
 class CProjectileBullet;
-class CStaticObject;
 struct CharFrame_t;
 #include "game/CSoldierObject.h"
 enum EScriptBulletType {};

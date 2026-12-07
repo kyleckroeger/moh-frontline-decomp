@@ -26,10 +26,8 @@ class CDrawContext;
 class CMatrix;
 class CBullet;
 class CLight;
-class CPlayerObject;
 class CStaticObject;
 class CHierObject;
-struct AIDoodadView;
 
 #include "game/ISceneNode.h"
 

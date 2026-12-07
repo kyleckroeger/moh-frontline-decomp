@@ -86,20 +86,14 @@ struct BSObject {
     TriggerObject_struct* triggerObject;
 };
 
-class CAIFilterObject {
-public:
-    int ShouldILeaveMMG(BSObject*);
-    void* ChooseMMGPoint();
-    void GetTargetGuessPosition(CAIFilterRealPosition&);
+#include "game/CAIFilterObject.h"
 
-    unsigned char unknown00[4];
-    AIFilterGameObjectView* m_gameObject;
-    CAIObject* m_aiObject;
-};
-
+/* CAIFilterPlayerObject's view: its destructor (out of line, AIFilter_player.cpp) is declared first so that the
+   weak GetLookDirection defined here is not the table's key function (the table is not emitted here) */
 class CAIFilterPlayerObject : public CAIFilterObject {
 public:
-    void GetLookDirection(CAIFilterRealVector3&, CAIFilterRealVector3&);
+    virtual ~CAIFilterPlayerObject();
+    virtual void GetLookDirection(CAIFilterRealVector3&, CAIFilterRealVector3&);
 };
 
 /* Inferred: the scene node's forward vector and position as real vectors
@@ -115,7 +109,7 @@ inline void GetLookVectors(AIFilterGameObjectView* object, CAIFilterRealVector3&
 }
 
 __declspec(weak) void CAIFilterPlayerObject::GetLookDirection(CAIFilterRealVector3& direction, CAIFilterRealVector3& position) {
-    GetLookVectors(m_gameObject, direction, position);
+    GetLookVectors((AIFilterGameObjectView*)m_gameObject, direction, position);
 }
 
 int CAIFilterObject::ShouldILeaveMMG(BSObject* script) {

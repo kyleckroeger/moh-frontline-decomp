@@ -118,7 +118,6 @@ public:
     BSGO_Basic* user;
 };
 
-class CStaticObject;
 
 #include "game/CAIFilterSoldierObject.h"
 

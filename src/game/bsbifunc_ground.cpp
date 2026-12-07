@@ -15,10 +15,8 @@ class CVector3;
 class CBullet;
 class CLight;
 struct BSObject;
-class CPlayerObject;
 class CAnimObject;
 class CSoldierObject;
-struct AIDoodadView;
 
 #include "game/ISceneNode.h"
 

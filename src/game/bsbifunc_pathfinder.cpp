@@ -25,7 +25,6 @@ class CDrawContext;
 class CMatrix;
 class CBullet;
 class CLight;
-class CPlayerObject;
 class CSoldierObject;
 
 #include "game/CVector3.h"

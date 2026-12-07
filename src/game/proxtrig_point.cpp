@@ -123,7 +123,6 @@ bool IsPointInTrigger(const CVector3& point, const TriggerObject_struct* trigger
     return result;
 }
 
-class ISceneNode;
 
 #include "game/PropBSP.h"
 

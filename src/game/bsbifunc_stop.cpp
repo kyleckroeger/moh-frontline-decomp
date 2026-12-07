@@ -18,9 +18,7 @@ class CMatrix;
 class CVector3;
 class CBullet;
 class CLight;
-class CPlayerObject;
 struct BSObject;
-struct AIDoodadView;
 
 #include "game/ISceneNode.h"
 

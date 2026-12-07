@@ -133,7 +133,6 @@ struct NonVisDestructView {
 };
 
 extern bool g_bInMultiplayerMode;
-class CStaticObject;
 #include "game/CSoldierObject.h"
 #include "game/CWeapon.h"
 

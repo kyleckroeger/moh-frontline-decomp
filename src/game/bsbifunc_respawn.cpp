@@ -16,7 +16,6 @@ class CBullet;
 class CLight;
 struct BSObject;
 class CPlayerObject;
-struct AIDoodadView;
 
 #include "game/ISceneNode.h"
 

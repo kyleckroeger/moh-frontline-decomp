@@ -20,7 +20,6 @@ class CMatrix;
 class CVector3;
 class CBullet;
 class CLight;
-class CPlayerObject;
 struct CAIDoodad;
 
 #include "game/ISceneNode.h"

@@ -12,7 +12,6 @@
 // local symbols show, so they are static here and instantiated explicitly.
 // quick_sort and quick_sort_ before them and the rest of the file are not
 // part of this unit.
-class ISceneNode;
 
 #include "game/CScene.h"
 

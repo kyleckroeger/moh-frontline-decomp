@@ -20,9 +20,6 @@ class CBullet;
 class CCollision;
 class CDrawContext;
 class CLight;
-class CPlayerObject;
-class CStaticObject;
-struct AIDoodadView;
 
 #undef fabs
 inline double fabs(double x) { return __fabs(x); }

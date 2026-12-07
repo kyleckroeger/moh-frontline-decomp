@@ -37,7 +37,6 @@ class CDrawContext;
 class CMatrix;
 class CBullet;
 class CLight;
-class CPlayerObject;
 class CStaticObject;
 class CThrownObject;
 struct CAIDoodad;

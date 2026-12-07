@@ -5,7 +5,6 @@
 // are inferred, and the template is file-local (static) in the original, as
 // its local symbol shows, so it is static here and instantiated explicitly.
 // The rest of the file is not part of this unit.
-class ISceneNode;
 
 #include "game/CCollision.h"
 

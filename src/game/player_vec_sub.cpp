@@ -99,7 +99,6 @@ class CLight;
 class CHierObject;
 class CPlayerObject;
 class CTankObject;
-class CStaticObject;
 class CAnimObject;
 struct AIDoodadView;
 

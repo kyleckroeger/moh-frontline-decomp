@@ -18,7 +18,6 @@ class CDrawContext;
 class CMatrix;
 class CVector3;
 class CBullet;
-class CPlayerObject;
 
 extern "C" void MEM_free(void*);
 extern void* SPR_BEGIN;

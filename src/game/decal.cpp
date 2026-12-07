@@ -44,11 +44,8 @@ class CBullet;
 class CCollision;
 class CDrawContext;
 class CLight;
-class CPlayerObject;
-class CStaticObject;
 class CMatrix;
 class CVector3;
-struct AIDoodadView;
 
 /* ISceneNode's virtuals in table order (slots 20 to 216). They are the weak
    inline defaults of Moh2.cpp in the original; their bodies are not repeated

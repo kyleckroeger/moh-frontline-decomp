@@ -28,7 +28,6 @@ class CMatrix;
 class CVector3;
 class CBullet;
 class CLight;
-class CPlayerObject;
 class CAIDoodad;
 class CStaticObject;
 struct BSObject;
