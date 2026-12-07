@@ -436,6 +436,18 @@ Coordinator decisions on hA11's questions (reversible):
 (au) project_build may accept a file duplicate as a stripped_object (tools/ change with a test, like (ag)). The hA line
      may make it. It unblocks AIFilter_soldier_dtor.
 
+hC3 done 12-07 (1ee72b3b..1c2727b2: CAIFilterRealVector3.h, 16 bytes and 8-aligned, derived from CAIFilterRealPosition;
+CPlane gains GetDistance/Dist; own views CAIFilterRealVector3 18 -> 3, CAIFilterRealPosition 19 -> 12, CPlane 11 -> 7).
+(av) Coordinator decision (reversible): AIObject_setlocation's `start = *static_cast<const CAIFilterRealPosition*>(&end)`
+     is accepted. It is a real upcast (decision (ao)) and the same address-taken copy as before (spirit of Q14).
+17. (hC3) The original CVector3 keeps its components in a union member (player.cpp's out-of-line copy does
+   `d = other.d`). plane_ctor's view stops matching with plain floats (246 lines). MWCC has no anonymous structs, so
+   the shared header can't hold that union and still keep the x/y/z names. Options: (A) begincrouch, plane_ctor,
+   AnimObjFactory, light, cdbgeom, box_sphere and the particlesystem dtor keep their own views; (B) CVector3 changes
+   its storage project-wide, with every includer's spelling changed and ~325 matched units re-verified. This also
+   decides the player.cpp merge, because player.cpp's own copy needs the union form. Interim: (A). hC4 measures
+   (B) in a worktree (no landing) so the maintainer can decide with numbers.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
