@@ -173,10 +173,7 @@ public:
     virtual int* GetState();
 };
 
-struct BSObject {
-    unsigned char unknown00[12];
-    BSClassView* m_class;
-};
+#include "game/BSObject.h"
 
 
 #include "game/CStaticObject.h"
@@ -240,7 +237,7 @@ void CStaticObject::HandleBulletCollision(CBullet* bullet, const CCollision& col
         if (thrown->GetFiredBy() == (ISceneNode*)this) {
             thrown->Deflect(collision);
         } else if ((thrown->m_type != 3 && thrown->m_type != 4) || ((ISceneNode*)AsHierTankObject())) {
-            if (((ISceneNode*)AsHierTankObject()) && *((BSObject*)((ISceneNode*)AsHierTankObject())->GetScriptObject())->m_class->GetState() <= 0)
+            if (((ISceneNode*)AsHierTankObject()) && *((BSClassView*)((BSObject*)((ISceneNode*)AsHierTankObject())->GetScriptObject())->basic)->GetState() <= 0)
                 return;
             thrown->Explode();
         }

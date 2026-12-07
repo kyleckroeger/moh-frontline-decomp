@@ -55,11 +55,8 @@ public:
     virtual class BSOwnerView* GetOwner();
 };
 
-struct BSObject {
-    unsigned char unknown00[8];
-    BSNodeView* m_node;
-    BSClassView* m_class;
-};
+#include "game/BSObject.h"
+#include "game/TriggerObject_struct.h"
 
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 extern BSObject* g_pBSObject;
@@ -190,7 +187,7 @@ extern int g_player_checkpoint;
 
 /* inferred inline: a script object's placement (none without a node) */
 inline BSPlacementView* GetPlacement(BSObject* object) {
-    return object->m_node ? object->m_node->placement : 0;
+    return object->triggerObject ? (BSPlacementView*)object->triggerObject->core : 0;
 }
 
 /* inferred inline: start the buddy along its next path while the player is ahead */
@@ -210,8 +207,8 @@ inline void GiveBuddyOrders(BuddyInfo* const buddy) {
             y = x;
             z = x;
             int index = 0;
-            if (object->m_node) {
-                BSPlacementView* placement = object->m_node->placement;
+            if (object->triggerObject) {
+                BSPlacementView* placement = (BSPlacementView*)object->triggerObject->core;
                 if (placement) {
                     x = placement->x;
                     y = placement->y;
@@ -220,7 +217,7 @@ inline void GiveBuddyOrders(BuddyInfo* const buddy) {
                 if (placement)
                     index = placement->pathIndex;
             }
-            object->m_class->GetState();
+            ((BSClassView*)object->basic)->GetState();
             DebugMsg("BUDDY_DEBUG: GiveBuddyOrders advancing buddy %x[%3d @(%4d,%4d,%4d)] (current=%d player=%d) using path %d\n",
                      buddy->soldier, index, (int)x, (int)y, (int)z, buddy->progress, g_player_checkpoint,
                      buddy->state.path + path);
@@ -254,8 +251,8 @@ inline void DumpBuddyVector(dwi::vector<BuddyInfo>& buddies) {
             y = x;
             z = x;
             int index = 0;
-            if (object->m_node) {
-                BSPlacementView* placement = object->m_node->placement;
+            if (object->triggerObject) {
+                BSPlacementView* placement = (BSPlacementView*)object->triggerObject->core;
                 if (placement) {
                     x = placement->x;
                     y = placement->y;
@@ -264,7 +261,7 @@ inline void DumpBuddyVector(dwi::vector<BuddyInfo>& buddies) {
                 if (placement)
                     index = placement->pathIndex;
             }
-            BSStateView* state = object->m_class->GetState();
+            BSStateView* state = ((BSClassView*)object->basic)->GetState();
             DebugMsg("BUDDY_DEBUG:   Attached=%x[%3d @(%4d,%4d,%4d) %4d] In Slot %d\n", soldier, index, (int)x, (int)y,
                      (int)z, state->state, i);
         }
@@ -294,8 +291,8 @@ inline void DumpReadyBuddies() {
         y = x;
         z = x;
         index = 0;
-        if (object->m_node) {
-            BSPlacementView* placement = object->m_node->placement;
+        if (object->triggerObject) {
+            BSPlacementView* placement = (BSPlacementView*)object->triggerObject->core;
             if (placement) {
                 x = placement->x;
                 y = placement->y;
@@ -304,7 +301,7 @@ inline void DumpReadyBuddies() {
             if (placement)
                 index = placement->pathIndex;
         }
-        state = object->m_class->GetState();
+        state = ((BSClassView*)object->basic)->GetState();
         DebugMsg("BUDDY_DEBUG:   Ready=%x[%3d @(%4d,%4d,%4d) %4d] In Slot %d\n", soldier, index, (int)x, (int)y, (int)z,
                  state->state, i);
         i++;
@@ -340,7 +337,7 @@ void BIFunc_UpdateBuddyProgress(int** stack, void*) {
     short first = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
     BSObject* object = (BSObject*)*(*stack - (first - 1));
     int checkpoint = *(*stack - (first - 2));
-    CBuddySoldier* soldier = object->m_class->GetOwner()->GetSoldier();
+    CBuddySoldier* soldier = ((BSClassView*)object->basic)->GetOwner()->GetSoldier();
     bool found = false;
     bool result = true;
     DebugMsg("BUDDY_DEBUG: Attempting UpdateBuddyProgress\n");
@@ -351,8 +348,8 @@ void BIFunc_UpdateBuddyProgress(int** stack, void*) {
             y = x;
             z = x;
             int index = 0;
-            if (object->m_node) {
-                BSPlacementView* placement = object->m_node->placement;
+            if (object->triggerObject) {
+                BSPlacementView* placement = (BSPlacementView*)object->triggerObject->core;
                 if (placement) {
                     x = placement->x;
                     y = placement->y;
@@ -361,7 +358,7 @@ void BIFunc_UpdateBuddyProgress(int** stack, void*) {
                 if (placement)
                     index = placement->pathIndex;
             }
-            BSStateView* state = object->m_class->GetState();
+            BSStateView* state = ((BSClassView*)object->basic)->GetState();
             DebugMsg("BUDDY_DEBUG: UpdateBuddyProgress Buddy=%x[%3d @(%4d,%4d,%4d) %4d] Checkpoint=%d->%d\n", soldier,
                      index, (int)x, (int)y, (int)z, state->state, it->progress, checkpoint);
             if (it->progress >= checkpoint) {
@@ -382,8 +379,8 @@ void BIFunc_UpdateBuddyProgress(int** stack, void*) {
                 y = x;
                 z = x;
                 int index = 0;
-                if (object->m_node) {
-                    BSPlacementView* placement = object->m_node->placement;
+                if (object->triggerObject) {
+                    BSPlacementView* placement = (BSPlacementView*)object->triggerObject->core;
                     if (placement) {
                         x = placement->x;
                         y = placement->y;
@@ -392,7 +389,7 @@ void BIFunc_UpdateBuddyProgress(int** stack, void*) {
                     if (placement)
                         index = placement->pathIndex;
                 }
-                object->m_class->GetState();
+                ((BSClassView*)object->basic)->GetState();
                 DebugMsg("BUDDY_DEBUG: Update Potential Buddy Progress Buddy=%x Checkpoint=%d\n", soldier, index, (int)x,
                          (int)y, (int)z, checkpoint);
                 (*node).progress = checkpoint;
@@ -406,7 +403,7 @@ void BIFunc_UpdateBuddyProgress(int** stack, void*) {
 
 void BIFunc_BuddyDied(int** stack, void*) {
     BSObject* object = (BSObject*)*(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
-    CBuddySoldier* soldier = object->m_class->GetOwner()->GetSoldier();
+    CBuddySoldier* soldier = ((BSClassView*)object->basic)->GetOwner()->GetSoldier();
     if (soldier) {
         bool found = false;
         dwi::vec_iter<BuddyInfo> it;
@@ -420,8 +417,8 @@ void BIFunc_BuddyDied(int** stack, void*) {
                 y = x;
                 z = x;
                 int index = 0;
-                if (object->m_node) {
-                    BSPlacementView* placement = object->m_node->placement;
+                if (object->triggerObject) {
+                    BSPlacementView* placement = (BSPlacementView*)object->triggerObject->core;
                     if (placement) {
                         x = placement->x;
                         y = placement->y;
@@ -430,7 +427,7 @@ void BIFunc_BuddyDied(int** stack, void*) {
                     if (placement)
                         index = placement->pathIndex;
                 }
-                BSStateView* state = object->m_class->GetState();
+                BSStateView* state = ((BSClassView*)object->basic)->GetState();
                 DebugMsg("BUDDY_DEBUG: BuddyDied=%x[%3d @(%4d,%4d,%4d) %4d]\n", soldier, index, (int)x, (int)y, (int)z,
                          state->state);
                 if (g_ready_buddies.m_count > 0) {
@@ -473,8 +470,8 @@ inline void GiveAttachedBuddyOrders(BuddyInfo* buddy) {
             y = x;
             z = x;
             int index = 0;
-            if (object->m_node) {
-                BSPlacementView* placement = object->m_node->placement;
+            if (object->triggerObject) {
+                BSPlacementView* placement = (BSPlacementView*)object->triggerObject->core;
                 if (placement) {
                     x = placement->x;
                     y = placement->y;
@@ -483,7 +480,7 @@ inline void GiveAttachedBuddyOrders(BuddyInfo* buddy) {
                 if (placement)
                     index = placement->pathIndex;
             }
-            object->m_class->GetState();
+            ((BSClassView*)object->basic)->GetState();
             DebugMsg("BUDDY_DEBUG: GiveBuddyOrders advancing buddy %x[%3d @(%4d,%4d,%4d)] (current=%d player=%d) using path %d\n",
                      buddy->soldier, index, (int)x, (int)y, (int)z, buddy->progress, g_player_checkpoint,
                      buddy->state.path + path);
@@ -512,8 +509,8 @@ inline void GiveBuddyOrdersGI(BuddyInfo* const buddy) {
             y = x;
             z = x;
             int index = 0;
-            if (object->m_node) {
-                BSPlacementView* placement = object->m_node->placement;
+            if (object->triggerObject) {
+                BSPlacementView* placement = (BSPlacementView*)object->triggerObject->core;
                 if (placement) {
                     x = placement->x;
                     y = placement->y;
@@ -522,7 +519,7 @@ inline void GiveBuddyOrdersGI(BuddyInfo* const buddy) {
                 if (placement)
                     index = placement->pathIndex;
             }
-            object->m_class->GetState();
+            ((BSClassView*)object->basic)->GetState();
             DebugMsg("BUDDY_DEBUG: GiveBuddyOrders advancing buddy %x[%3d @(%4d,%4d,%4d)] (current=%d player=%d) using path %d\n",
                      buddy->soldier, index, (int)x, (int)y, (int)z, buddy->progress, g_player_checkpoint,
                      buddy->state.path + path);
@@ -550,8 +547,8 @@ inline void DumpReadyEntry(BuddyInfo& info, int i) {
     y = x;
     z = x;
     index = 0;
-    if (object->m_node) {
-        BSPlacementView* placement = object->m_node->placement;
+    if (object->triggerObject) {
+        BSPlacementView* placement = (BSPlacementView*)object->triggerObject->core;
         if (placement) {
             x = placement->x;
             y = placement->y;
@@ -560,7 +557,7 @@ inline void DumpReadyEntry(BuddyInfo& info, int i) {
         if (placement)
             index = placement->pathIndex;
     }
-    state = object->m_class->GetState();
+    state = ((BSClassView*)object->basic)->GetState();
     DebugMsg("BUDDY_DEBUG:   Ready=%x[%3d @(%4d,%4d,%4d) %4d] In Slot %d\n", soldier, index, (int)x, (int)y, (int)z,
              state->state, i);
 }
@@ -587,8 +584,8 @@ void BIFunc_GetInitialBuddyOrders(int** stack, void* caller) {
             y = x;
             z = x;
             int index = 0;
-            if (object->m_node) {
-                BSPlacementView* placement = object->m_node->placement;
+            if (object->triggerObject) {
+                BSPlacementView* placement = (BSPlacementView*)object->triggerObject->core;
                 if (placement) {
                     x = placement->x;
                     y = placement->y;
@@ -597,7 +594,7 @@ void BIFunc_GetInitialBuddyOrders(int** stack, void* caller) {
                 if (placement)
                     index = placement->pathIndex;
             }
-            BSStateView* state = object->m_class->GetState();
+            BSStateView* state = ((BSClassView*)object->basic)->GetState();
             DebugMsg("BUDDY_DEBUG: GetInitialBuddyOrders=%x[%3d @(%4d,%4d,%4d) %4d]\n", soldier, index, (int)x, (int)y,
                      (int)z, state->state);
             GiveBuddyOrdersGI(it);
@@ -630,8 +627,8 @@ inline void DumpBuddyVectorBA(dwi::vector<BuddyInfo>& buddies) {
             y = x;
             z = x;
             index = 0;
-            if (object->m_node) {
-                BSPlacementView* placement = object->m_node->placement;
+            if (object->triggerObject) {
+                BSPlacementView* placement = (BSPlacementView*)object->triggerObject->core;
                 if (placement) {
                     x = placement->x;
                     y = placement->y;
@@ -640,7 +637,7 @@ inline void DumpBuddyVectorBA(dwi::vector<BuddyInfo>& buddies) {
                 if (placement)
                     index = placement->pathIndex;
             }
-            state = object->m_class->GetState();
+            state = ((BSClassView*)object->basic)->GetState();
             DebugMsg("BUDDY_DEBUG:   Attached=%x[%3d @(%4d,%4d,%4d) %4d] In Slot %d\n", soldier, index, (int)x, (int)y,
                      (int)z, state->state, i);
         }
@@ -667,8 +664,8 @@ inline void DumpReadyBuddiesBA() {
         y = x;
         z = x;
         index = 0;
-        if (object->m_node) {
-            BSPlacementView* placement = object->m_node->placement;
+        if (object->triggerObject) {
+            BSPlacementView* placement = (BSPlacementView*)object->triggerObject->core;
             if (placement) {
                 x = placement->x;
                 y = placement->y;
@@ -677,7 +674,7 @@ inline void DumpReadyBuddiesBA() {
             if (placement)
                 index = placement->pathIndex;
         }
-        state = object->m_class->GetState();
+        state = ((BSClassView*)object->basic)->GetState();
         DebugMsg("BUDDY_DEBUG:   Ready=%x[%3d @(%4d,%4d,%4d) %4d] In Slot %d\n", soldier, index, (int)x, (int)y, (int)z,
                  state->state, i);
         i++;
@@ -698,8 +695,8 @@ void BIFunc_AddBuddy(int** stack, void* caller) {
         y = x;
         z = x;
         int index = 0;
-        if (object->m_node) {
-            BSPlacementView* placement = object->m_node->placement;
+        if (object->triggerObject) {
+            BSPlacementView* placement = (BSPlacementView*)object->triggerObject->core;
             if (placement) {
                 x = placement->x;
                 y = placement->y;
@@ -708,7 +705,7 @@ void BIFunc_AddBuddy(int** stack, void* caller) {
             if (placement)
                 index = placement->pathIndex;
         }
-        BSStateView* state = object->m_class->GetState();
+        BSStateView* state = ((BSClassView*)object->basic)->GetState();
         DebugMsg("BUDDY_DEBUG: AddBuddy buddy=%x[%3d @(%4d,%4d,%4d) %4d] progress=%d\n", info.soldier, index, (int)x,
                  (int)y, (int)z, state->state, info.progress);
     }
@@ -737,8 +734,8 @@ void AddBuddy(BuddyInfo info, bool giveOrders) {
             y = x;
             z = x;
             int index = 0;
-            if (object->m_node) {
-                BSPlacementView* placement = object->m_node->placement;
+            if (object->triggerObject) {
+                BSPlacementView* placement = (BSPlacementView*)object->triggerObject->core;
                 if (placement) {
                     x = placement->x;
                     y = placement->y;
@@ -747,7 +744,7 @@ void AddBuddy(BuddyInfo info, bool giveOrders) {
                 if (placement)
                     index = placement->pathIndex;
             }
-            BSStateView* state = object->m_class->GetState();
+            BSStateView* state = ((BSClassView*)object->basic)->GetState();
             DebugMsg("BUDDY_DEBUG: UsingBuddy=%x[%3d @(%4d,%4d,%4d) %4d] In Slot %d\n", info.soldier, index, (int)x, (int)y,
                      (int)z, state->state, i);
             g_attached_buddies[i] = info;

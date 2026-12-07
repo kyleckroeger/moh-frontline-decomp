@@ -39,15 +39,8 @@ struct BSScriptClassView {
     int* sharedValues;
 };
 
-class BSObjectUserView;
 
-struct BSObject {
-    BSScriptClassView* scriptClass;
-    unsigned char unknown04[4];
-    TriggerObject_struct* nativeObject;
-    BSObjectUserView* user;
-    int queueIdentity;
-};
+#include "game/BSObject.h"
 
 struct BSClass_struct;
 
@@ -324,14 +317,14 @@ void BSOpCodeFunc_GP() {
     if (instruction >> 24)
         properties = (xyzProperty_Struct*)reinterpret_cast<TriggerObject_struct*>(g_piFrame[3])->core;
     else
-        properties = (xyzProperty_Struct*)g_pBSObject->nativeObject->core;
+        properties = (xyzProperty_Struct*)g_pBSObject->triggerObject->core;
     ++g_piStackTop;
     *g_piStackTop = LoadPropertyData(properties, field);
     ++g_piIP;
 }
 
 void BSOpCodeFunc_LS() {
-    int value = g_pBSObject->scriptClass->sharedValues[BSInstructionArgument()];
+    int value = ((BSScriptClassView*)g_pBSObject->scriptClass)->sharedValues[BSInstructionArgument()];
     *++g_piStackTop = value;
     ++g_piIP;
 }
@@ -710,7 +703,7 @@ int BSExecuteThread(BSObject* object, BSMachineThread_struct* thread) {
     savedStates = g_ppsteStateEntries;
     g_piGlobals = reinterpret_cast<int*>(thread->context);
     g_ppsteStateEntries = thread->level->states;
-    g_pObj = object->user ? object->user->unknownVirtual2() : 0;
+    g_pObj = object->basic ? ((BSObjectUserView*)object->basic)->unknownVirtual2() : 0;
     g_iStopThread = 0;
     while (!g_iStopThread) {
         g_bocfOpCodeFuncs[*g_piIP & 0xff]();

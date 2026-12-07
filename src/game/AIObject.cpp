@@ -35,11 +35,8 @@ struct BSUserView {
     BSPositionView* node;
 };
 
-class BSObject {
-public:
-    unsigned char unknown00[8];
-    BSUserView* user;
-};
+#include "game/BSObject.h"
+#include "game/TriggerObject_struct.h"
 
 class CAIObject {
 public:
@@ -109,8 +106,8 @@ void CAIObject::SetNonAITarget(BSObject* object) {
             AdjustTargetedCount(old, -1);
     }
     m_unknown0c0 = true;
-    if (object && object->user && object->user->node) {
-        m_nonAITarget = object->user->node->position;
+    if (object && object->triggerObject && object->triggerObject->core) {
+        m_nonAITarget = ((BSPositionView*)object->triggerObject->core)->position;
         m_targetPosition = m_nonAITarget;
         m_unknown150 = m_nonAITarget;
         m_unknown150.z -= 1.0f;

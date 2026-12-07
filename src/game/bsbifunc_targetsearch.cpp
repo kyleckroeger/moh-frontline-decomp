@@ -69,12 +69,8 @@ struct CAIDoodad {
 #include "game/TriggerObject_struct.h"
 
 
-class BSObject {
-public:
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
+
 
 inline BSObject* GetScript(CAIObject* ai) {
     if (ai)
@@ -100,7 +96,7 @@ bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 int DoTargetSearch(BSObject* object, int mode, int, int, int* found, int* extra) {
     BSObject* script = 0;
-    CAIFilterObject* filter = object->user->GetSceneNode()->GetAIDoodad()->filter;
+    CAIFilterObject* filter = object->basic->GetSceneNode()->GetAIDoodad()->filter;
     switch (mode) {
     case 2:
         script = GetScript(filter->m_aiObject->CheckFieldOfViewModeList());
@@ -111,14 +107,14 @@ int DoTargetSearch(BSObject* object, int mode, int, int, int* found, int* extra)
     }
     if (!script)
         return 0;
-    *extra = MathFunRandomI64(1, 9) * ((MOH_enemy_Struct*)object->trigger->core)->searchScale;
+    *extra = MathFunRandomI64(1, 9) * ((MOH_enemy_Struct*)object->triggerObject->core)->searchScale;
     *found = (int)script;
     return 1;
 }
 
 int DoDistanceToTarget(BSObject* object, int minimum, int maximum, int, int* found, int* extra) {
     float distance = 0.0f;
-    CAIObject* ai = object->user->GetSceneNode()->GetAIDoodad()->filter->m_aiObject;
+    CAIObject* ai = object->basic->GetSceneNode()->GetAIDoodad()->filter->m_aiObject;
     bool hasTarget = false;
     if (ai && (ai->m_targetIsPlayer || ai->m_target))
         hasTarget = true;
@@ -140,7 +136,7 @@ int DoMMGPointCheck(BSObject* object, int point, int, int, int*, int* extra) {
     BSObject* mmg = (BSObject*)point;
     if (!mmg)
         return 0;
-    CAIFilterObject* filter = object->user->GetSceneNode()->GetAIDoodad()->filter;
+    CAIFilterObject* filter = object->basic->GetSceneNode()->GetAIDoodad()->filter;
     *extra = 0;
     return filter->ShouldILeaveMMG(mmg);
 }

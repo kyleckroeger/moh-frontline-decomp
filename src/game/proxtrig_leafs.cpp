@@ -97,10 +97,8 @@ extern _PropBSPNode* g_pPBSPHead;
 #include "game/ISceneNode.h"
 
 
-struct BSObject {
-    unsigned char unknown00[16];
-    int m_value10;
-};
+#include "game/BSObject.h"
+
 
 #include "game/BSGO_Basic.h"
 
@@ -128,7 +126,7 @@ void ForceUpdateProximityTriggerStatus(BSGO_Basic* object, bool flag) {
     _ProximityData* data = object->GetProximityData();
     if (!data)
         return;
-    if (object->m_object && object->m_object->m_value10 == -1)
+    if (object->m_object && object->m_object->uniqueID == -1)
         return;
     CVector3 pos;
     object->GetSceneNode()->GetPosition(pos);
@@ -183,7 +181,7 @@ inline void UpdateStatus(BSGO_Basic* object, bool a, bool b) {
     _ProximityData* data = object->GetProximityData();
     if (!data)
         return;
-    if (object->m_object && object->m_object->m_value10 == -1)
+    if (object->m_object && object->m_object->uniqueID == -1)
         return;
     CVector3 pos;
     object->GetSceneNode()->GetPosition(pos);
@@ -238,7 +236,7 @@ inline void UpdatePlayerStatus(CPlayerView* player, bool a, bool b) {
     _ProximityData* data = object->GetProximityData();
     if (!data)
         return;
-    if (object->m_object && object->m_object->m_value10 == -1)
+    if (object->m_object && object->m_object->uniqueID == -1)
         return;
     CVector3 pos;
     object->GetSceneNode()->GetPosition(pos);

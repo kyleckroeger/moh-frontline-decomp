@@ -103,11 +103,7 @@ struct BSObject;
 #include "game/BSGO_Basic.h"
 
 
-struct BSObject {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
 
 enum EWeaponShootType {};
 
@@ -216,9 +212,9 @@ void BIFunc_FireProjectileAtPath(int** stack, void* object) {
         projectile = props->projectile;
     }
     CVector3 start;
-    if (from && from->user && from->user->GetSceneNode()) {
+    if (from && from->basic && from->basic->GetSceneNode()) {
         if (boneId) {
-            StaticMesh* data = from->user->GetSceneNode()->AsStaticObject()->m_mesh->m_mesh;
+            StaticMesh* data = from->basic->GetSceneNode()->AsStaticObject()->m_mesh->m_mesh;
             MSHAttachNode* bone = data->attachNodes;
             for (int i = 0; i < data->attachNodeCount; i++) {
                 if (bone->m_crc == boneId)
@@ -226,14 +222,14 @@ void BIFunc_FireProjectileAtPath(int** stack, void* object) {
                 bone++;
             }
             CMatrix matrix;
-            from->user->GetSceneNode()->GetTMLocalToWorld(matrix);
+            from->basic->GetSceneNode()->GetTMLocalToWorld(matrix);
             matrix.Multiply(bone->m_matrix, matrix);
             start = matrix.GetPos();
         } else {
-            from->user->GetSceneNode()->GetPosition(start);
+            from->basic->GetSceneNode()->GetPosition(start);
         }
-    } else if (from && from->trigger && from->trigger->core) {
-        start = CVector3(from->trigger->core->position);
+    } else if (from && from->triggerObject && from->triggerObject->core) {
+        start = CVector3(from->triggerObject->core->position);
     }
     CAISplinePath* path = g_aigAIFilterGlobalObject.m_splines->GetPath(pathId);
     CVector3 end;

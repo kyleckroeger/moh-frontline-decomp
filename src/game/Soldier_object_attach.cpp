@@ -621,11 +621,8 @@ struct ScriptOwnerView {
     SoldierDataView* m_data;
 };
 
-struct BSObject {
-    SoldierClassView* m_class;
-    unsigned char unknown04[4];
-    ScriptOwnerView* m_owner;
-};
+#include "game/BSObject.h"
+#include "game/TriggerObject_struct.h"
 
 /* inferred: a collision contact (48 bytes): normal, position, body part */
 #include "game/SClsnContact.h"
@@ -764,7 +761,7 @@ public:
             return false;
         if (!m_attachTypes[node])
             return false;
-        int type = m_script->m_owner->m_data->m_helmetType;
+        int type = ((SoldierDataView*)m_script->triggerObject->core)->m_helmetType;
         CThrownObject* helmet = CreateSpecialThrownObject(0, type, -1);
         if (!helmet)
             return false;
@@ -1007,12 +1004,12 @@ void CSoldierObject::HandleBulletCollision(CBullet* bullet, const CCollision& co
             event->m_damage = (int)(1.0f * event->m_damage);
             break;
         }
-        if (g_cheats.m_bigDamage && m_script->m_owner->m_data->m_kind == 2)
+        if (g_cheats.m_bigDamage && ((SoldierDataView*)m_script->triggerObject->core)->m_kind == 2)
             event->m_damage = 1000;
         if (g_cheats.m_headShotsOnly && event->m_part != 0 && event->m_part != 1)
             event->m_damage = 0;
         BSObjectTriggerEvent(m_script, 43, event, 0, false);
-        if (shooter && shooter->AsPlayerObject() && m_script->m_owner->m_data->m_kind == 2 && event->m_hitCount < 2) {
+        if (shooter && shooter->AsPlayerObject() && ((SoldierDataView*)m_script->triggerObject->core)->m_kind == 2 && event->m_hitCount < 2) {
             g_Shell.Set_hits(1, false);
             switch (event->m_part) {
             case 3:
@@ -1095,7 +1092,7 @@ bool CSoldierObject::EjectHelmet(CVector3* direction) {
         return false;
     if (!m_attachTypes[node])
         return false;
-    int type = m_script->m_owner->m_data->m_helmetType;
+    int type = ((SoldierDataView*)m_script->triggerObject->core)->m_helmetType;
     CThrownObject* helmet = CreateSpecialThrownObject(0, type, -1);
     if (!helmet)
         return false;
@@ -1133,8 +1130,8 @@ bool CSoldierObject::FireWeapon(int weapon, CVector3&, CVector3& target, float s
         DebugMsg("WEAPON WARNING WEAPON WARNING WEAPON WARNING\n");
         DebugMsg("A person is trying to fire a weapon from script although the person's property\n");
         DebugMsg("data says that the person is not supposed to have a weapon!!\n");
-        DebugMsg("Persons Class: %s", m_script->m_class->m_name);
-        SoldierDataView* placement = m_script->m_owner->m_data;
+        DebugMsg("Persons Class: %s", ((SoldierClassView*)m_script->scriptClass)->m_name);
+        SoldierDataView* placement = ((SoldierDataView*)m_script->triggerObject->core);
         DebugMsg("Persons Trigger Location: x: %d, y: %d, z: %d\n", (int)placement->x, (int)placement->y, (int)placement->z);
         return false;
     }

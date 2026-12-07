@@ -29,10 +29,8 @@ class CTankObject;
 #include "game/CStaticObject.h"
 
 /* inferred views */
-struct BSObject {
-    unsigned char unknown00[16];
-    int id;
-};
+#include "game/BSObject.h"
+
 
 // The mesh's attach points, 80 bytes each (a matrix, then the id at +64), reached through
 // the object's mesh (+48) and its data (+4).
@@ -96,7 +94,7 @@ extern CScene g_scene;
 
 inline void CAttachableObject::UpdateAttachedObject(int i) {
     CMatrix tm;
-    if (m_attached[i]->GetScriptObject()->id != m_attachScriptId[i]) {
+    if (m_attached[i]->GetScriptObject()->uniqueID != m_attachScriptId[i]) {
         m_attached[i] = 0;
     } else {
         tm = m_matrix;
@@ -151,7 +149,7 @@ int CAttachableObject::AttachObject(CStaticObject* object, int id) {
         }
     }
     m_attached[index] = object;
-    m_attachScriptId[index] = object->GetScriptObject()->id;
+    m_attachScriptId[index] = object->GetScriptObject()->uniqueID;
     m_attachFlag[index] = 1;
     g_scene.ExcludeCollision(*this, *object, -1);
     return 1;
@@ -171,7 +169,7 @@ int CAttachableObject::AttachObject(CPlayerObject* player, int id, bool hideWeap
         }
     }
     m_attached[index] = player;
-    m_attachScriptId[index] = ((ISceneNode*)player)->GetScriptObject()->id;
+    m_attachScriptId[index] = ((ISceneNode*)player)->GetScriptObject()->uniqueID;
     m_attachFlag[index] = 3;
     player->m_noExplosionPush = 1;
     player->m_flag396_01 = !hideWeapon;
@@ -195,7 +193,7 @@ int CAttachableObject::AttachObject(CAnimObject* object, int id) {
         }
     }
     m_attached[index] = object;
-    m_attachScriptId[index] = object->GetScriptObject()->id;
+    m_attachScriptId[index] = object->GetScriptObject()->uniqueID;
     m_attachFlag[index] = 2;
     object->SetAttached(this);
     g_scene.ExcludeCollision(*this, *object, -1);

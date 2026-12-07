@@ -3,10 +3,8 @@
 // descriptive, and only the accessed fields and strides are established.
 
 // Only the accessed member is established; the rest of BSObject is unknown.
-struct BSObject {
-    unsigned char unknown00[16];
-    int queueIdentity;
-};
+#include "game/BSObject.h"
+
 
 struct BSTimerEvent_struct {
     int time;
@@ -200,7 +198,7 @@ void BSRegisterTimerEvent(int delay, unsigned short number, BSObject* object, vo
     if (ownsEventMemory) {
         BSEventIncrimentReferenceCount(context);
     }
-    if (object->queueIdentity == -1) {
+    if (object->uniqueID == -1) {
         if (ownsEventMemory) {
             BSEventDecrimentReferenceCount(context);
         }

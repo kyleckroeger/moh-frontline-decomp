@@ -2,10 +2,7 @@
 // pool of 128) for objects run by a schedule's callback. BSSchedule,
 // BSObject and BSScheduleRegistrationRecord_struct are named by the mangled
 // symbols; the members and the inline record search are inferred.
-struct BSObject {
-    unsigned char field00[16];
-    int field10;
-};
+#include "game/BSObject.h"
 
 struct BSScheduleRegistrationRecord_struct {
     BSObject* object;
@@ -148,7 +145,7 @@ BSScheduleRegistrationRecord_struct* BSSchedule::Register(BSObject* object, unsi
     record->field08 = field08;
     record->field0C = field0C;
     record->field10 = field10;
-    record->field04 = object->field10;
+    record->field04 = object->uniqueID;
     record->field1C = field1C;
     if (found)
         return record;
@@ -198,7 +195,7 @@ void BSSchedule::Update() {
     BSScheduleRegistrationRecord_struct* record = m_head;
     int processed = 0;
     while (processed < m_count) {
-        if (record->field04 == record->object->field10) {
+        if (record->field04 == record->object->uniqueID) {
             if (++processed <= m_field18) {
                 BSScheduleRegistrationRecord_struct* current = record;
                 record = record->next;

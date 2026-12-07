@@ -31,11 +31,8 @@ struct ScriptDataView {
     MOH_core_Struct* core;  // the object's trigger record
 };
 
-struct BSObject {
-    unsigned char unknown00[8];
-    ScriptDataView* data;
-    void* unknown0c;
-};
+#include "game/BSObject.h"
+
 
 /* Inferred: the record at +16 of the filter; its word at +16. */
 struct FilterRecordView {

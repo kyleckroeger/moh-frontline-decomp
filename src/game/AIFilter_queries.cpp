@@ -81,10 +81,8 @@ public:
     CVector3 m_targetGuess;
 };
 
-struct BSObject {
-    unsigned char unknown00[8];
-    TriggerObject_struct* triggerObject;
-};
+#include "game/BSObject.h"
+
 
 #include "game/CAIFilterObject.h"
 

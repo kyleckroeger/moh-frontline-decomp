@@ -20,11 +20,8 @@ struct PlayerScriptDataView {
 #include "game/BSGO_Basic.h"
 
 
-class BSObject {
-public:
-    unsigned char unknown00[12];
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
+
 
 #include "game/CAnimObject.h"
 
@@ -51,7 +48,7 @@ void BIFunc_PlayAnimationNoTranslation(int** stack, void* user) {
     ((CAnimObject*)user)->m_movePending = false;
     ((CAnimObject*)user)->m_useTranslation = false;
     if (((CAnimObject*)user)->SetAnimationState(state, 1.0f, value, data) == -65536 &&
-        ((PlayerScriptDataView*)((CAnimObject*)user)->GetScriptObject()->user->GetScriptData())->m_value00 <= 0)
+        ((PlayerScriptDataView*)((CAnimObject*)user)->GetScriptObject()->basic->GetScriptData())->m_value00 <= 0)
         ((CAnimObject*)user)->QueueAnimationState(state, 1.0f, value, data);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
@@ -64,7 +61,7 @@ void BIFunc_PlayLocomotion(int** stack, void* user) {
     ((CAnimObject*)user)->m_movePending = true;
     ((CAnimObject*)user)->m_useTranslation = true;
     if (((CAnimObject*)user)->SetAnimationState(state, 1.0f, value, data) == -65536 &&
-        ((PlayerScriptDataView*)((CAnimObject*)user)->GetScriptObject()->user->GetScriptData())->m_value00 <= 0)
+        ((PlayerScriptDataView*)((CAnimObject*)user)->GetScriptObject()->basic->GetScriptData())->m_value00 <= 0)
         ((CAnimObject*)user)->QueueAnimationState(state, 1.0f, value, data);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
@@ -79,7 +76,7 @@ void BIFunc_PlayAnimation(int** stack, void* user) {
     ((CAnimObject*)user)->m_useTranslation = true;
     object = (CAnimObject*)user;
     if (((CAnimObject*)user)->SetAnimationState(state, 1.0f, value, data) == -65536 &&
-        ((PlayerScriptDataView*)object->GetScriptObject()->user->GetScriptData())->m_value00 <= 0)
+        ((PlayerScriptDataView*)object->GetScriptObject()->basic->GetScriptData())->m_value00 <= 0)
         ((CAnimObject*)user)->QueueAnimationState(state, 1.0f, value, data);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }

@@ -112,11 +112,8 @@ extern int g_eProcessState;
 
 /* inferred: the object's value at +16 (-1 when not running) and a flag at
    +20 set by event 44 */
-struct BSObject {
-    unsigned char unknown00[16];
-    int m_value10;
-    bool m_flag14;
-};
+#include "game/BSObject.h"
+
 
 extern int* g_piStackTop;
 
@@ -173,7 +170,7 @@ int BSEventProcessImmediateEvents();
 
 inline void BSEventRun(EventRecordView* record, BSObject* object, BSMachineThread_struct* thread) {
     bool run = false;
-    if (object->m_value10 == record->m_value) {
+    if (object->uniqueID == record->m_value) {
         BSCode_EventHandlerEntry_struct* entry = record->m_handler;
         unsigned short stateId = BSEventFindDeclaredState(record->m_handler->eventNumber, thread, &entry);
         if (entry) {
@@ -183,7 +180,7 @@ inline void BSEventRun(EventRecordView* record, BSObject* object, BSMachineThrea
                 run = true;
         }
         if (record->m_handler->eventNumber == 44)
-            object->m_flag14 = true;
+            object->initialised = true;
         if (run) {
             unsigned int code = entry->code;
             thread->stackTop = g_piStackTop + 3;
@@ -252,7 +249,7 @@ int BSEventTriggerEvent(BSObject* object, BSMachineThread_struct* thread, BSCode
         owned = true;
     if (owned)
         ((EventMemoryBlockView*)memory)->m_references++;
-    if (object->m_value10 == -1) {
+    if (object->uniqueID == -1) {
         if (owned)
             BSEventDecrimentReferenceCount(memory);
         return 14;
@@ -266,7 +263,7 @@ int BSEventTriggerEvent(BSObject* object, BSMachineThread_struct* thread, BSCode
     record->m_handler = handler;
     record->m_memory = memory;
     record->m_sender = sender;
-    record->m_value = object->m_value10;
+    record->m_value = object->uniqueID;
     record->m_owned = owned;
     int bucket = handler->m_bucket;
     if (g_pEventHashTable[bucket].m_tail)
@@ -285,7 +282,7 @@ int BSEventQueueImmediateEvent(BSObject* object, BSMachineThread_struct* thread,
         owned = true;
     if (owned)
         ((EventMemoryBlockView*)memory)->m_references++;
-    if (object->m_value10 == -1) {
+    if (object->uniqueID == -1) {
         if (owned)
             BSEventDecrimentReferenceCount(memory);
         return 14;
@@ -299,7 +296,7 @@ int BSEventQueueImmediateEvent(BSObject* object, BSMachineThread_struct* thread,
     record->m_handler = handler;
     record->m_memory = memory;
     record->m_sender = sender;
-    record->m_value = object->m_value10;
+    record->m_value = object->uniqueID;
     record->m_owned = owned;
     if (g_pImmediateEventQueue) {
         g_pImmediateEventQueueTail->m_next = record;

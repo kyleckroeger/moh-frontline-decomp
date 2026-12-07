@@ -20,17 +20,9 @@ class CAIDoodad;
 
 // The object at BSObject+12; only its first virtual slot is called here, and
 // its name is unknown (as in bsmachin.cpp).
-class BSObjectUserView {
-    unsigned char unknown00[12];
+#include "game/BSGO_Basic.h"
 
-public:
-    virtual void unknownVirtual0();
-};
-
-struct BSObject {
-    unsigned char unknown00[12];
-    BSObjectUserView* user;
-};
+#include "game/BSObject.h"
 
 #include "game/CWeapon.h"
 
@@ -72,8 +64,8 @@ __declspec(weak) CSoldierObject* CSoldierObject::AsSoldierObject() {
 }
 
 void CSoldierObject::Destroy() {
-    if (m_script && m_script->user)
-        m_script->user->unknownVirtual0();
+    if (m_script && m_script->basic)
+        m_script->basic->Destroy();
 }
 
 void CSoldierObject::SetHeadTrans(bool trans) {

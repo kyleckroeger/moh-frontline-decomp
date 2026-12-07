@@ -69,11 +69,8 @@ struct TriggerObject_struct;
 
 class BSGO_Basic;
 
-struct BSObject {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
+
 
 // Inferred: the script data's move point at +172.
 struct ScriptMovePointView {
@@ -105,12 +102,12 @@ inline ISceneNode* FindMMGNode(TriggerObject_struct* trigger) {
     BSObject* script;
     for (user = g_pBoxList; user; user = user->m_next) {
         node = user->GetSceneNode();
-        if (node && node->AsStaticObject() && (script = node->GetScriptObject()) && script->trigger == trigger)
+        if (node && node->AsStaticObject() && (script = node->GetScriptObject()) && script->triggerObject == trigger)
             return node;
     }
     for (user = g_pTankList; user; user = user->m_next) {
         node = user->GetSceneNode();
-        if (node && node->AsHierObject() && (script = node->GetScriptObject()) && script->trigger == trigger)
+        if (node && node->AsHierObject() && (script = node->GetScriptObject()) && script->triggerObject == trigger)
             return node;
     }
     return 0;
@@ -151,7 +148,7 @@ void BIFunc_AIFireMMGAtCurrentTarget(int** stack, void* object) {
     if (gun) {
         TriggerObject_struct* trigger;
         ISceneNode* self = (ISceneNode*)object;
-        trigger = gun->trigger;
+        trigger = gun->triggerObject;
         ISceneNode* node = FindMMGNode(trigger);
         if (node)
             self->GetAIDoodad()->FireMMGAtCurrentTarget((CStaticObject*)node);
@@ -193,7 +190,7 @@ void BIFunc_AISetRunAwayMovepoint(int** stack, void* object) {
         CAIFilterRealPosition point;
         found = filter->FindRunAwayPoint(from, distance, &point);
         if (found) {
-            ScriptMovePointView* data = (ScriptMovePointView*)((ISceneNode*)object)->GetScriptObject()->user->GetScriptData();
+            ScriptMovePointView* data = (ScriptMovePointView*)((ISceneNode*)object)->GetScriptObject()->basic->GetScriptData();
             data->x = point.x;
             data->y = point.y;
             data->z = point.z;

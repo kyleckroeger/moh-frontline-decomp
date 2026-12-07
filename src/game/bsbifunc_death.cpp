@@ -47,10 +47,8 @@ struct DisguiseView {
 #include "game/BSGO_Basic.h"
 
 
-struct BSObject {
-    unsigned char unknown00[12];
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
+
 
 #include "game/CPlayerObject.h"
 
@@ -109,7 +107,7 @@ void BIFunc_IsPlayerDisguised(int** stack, void*) {
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     // through ISceneNode*: the original emitted ISceneNode's weak copy here (decision (n))
-    DisguiseView* disguise = (DisguiseView*)((ISceneNode*)g_scene.GetPlayer(0))->GetScriptObject()->user->GetScriptData();
+    DisguiseView* disguise = (DisguiseView*)((ISceneNode*)g_scene.GetPlayer(0))->GetScriptObject()->basic->GetScriptData();
     bool disguised = false;
     if (disguise->disguised && disguise->active && !HasArmedWeapon(g_scene.GetPlayer(0)))
         disguised = true;

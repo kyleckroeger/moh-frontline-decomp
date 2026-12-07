@@ -51,10 +51,8 @@ struct CAIDoodad;
 #include "game/TriggerObject_struct.h"
 
 
-struct BSObject {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-};
+#include "game/BSObject.h"
+
 class BPDLightVolume;
 
 #include "game/CStaticObject.h"
@@ -156,13 +154,13 @@ void BIFunc_CreateChildFallingObject(int** stack, void* object) {
     CThrownObject* thrown;
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
     int type = *(*stack - (count - 2));
-    thrown = CreateSpecialThrownObject(g_pBSObject->trigger, g_pBSObject->trigger->core->crc, *(*stack - (count - 1)));
+    thrown = CreateSpecialThrownObject(g_pBSObject->triggerObject, g_pBSObject->triggerObject->core->crc, *(*stack - (count - 1)));
     CMatrix matrix;
     if (object) {
         ((ISceneNode*)object)->GetTMLocalToWorld(matrix);
         thrown->SetTMLocalToWorld(matrix);
     } else {
-        MOH_core_Struct* core = g_pBSObject->trigger->core;
+        MOH_core_Struct* core = g_pBSObject->triggerObject->core;
         CVector3 position(core->position[0], core->position[1], core->position[2]);
         core->rotation.GetMatrix(matrix);
         matrix.SetPos(position);
@@ -224,13 +222,13 @@ void BIFunc_CreateChildThrownObject(int** stack, void* object) {
     float dy = *(float*)(*stack - (count - 4));
     float dz = *(float*)(*stack - (count - 5));
     int type = *(*stack - (count - 6));
-    thrown = CreateSpecialThrownObject(g_pBSObject->trigger, g_pBSObject->trigger->core->crc, *(*stack - (count - 1)));
+    thrown = CreateSpecialThrownObject(g_pBSObject->triggerObject, g_pBSObject->triggerObject->core->crc, *(*stack - (count - 1)));
     CMatrix matrix;
     if (object) {
         ((ISceneNode*)object)->GetTMLocalToWorld(matrix);
         thrown->SetTMLocalToWorld(matrix);
     } else {
-        MOH_core_Struct* core = g_pBSObject->trigger->core;
+        MOH_core_Struct* core = g_pBSObject->triggerObject->core;
         CVector3 position(core->position[0], core->position[1], core->position[2]);
         core->rotation.GetMatrix(matrix);
         matrix.SetPos(position);

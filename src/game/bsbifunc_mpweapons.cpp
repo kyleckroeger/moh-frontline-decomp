@@ -80,11 +80,8 @@ struct TriggerObject_struct;
 
 class BSGO_Basic;
 
-struct BSObject {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
+
 
 #include "game/BSGO_Basic.h"
 
@@ -112,8 +109,8 @@ inline int BSArgInt(int** stack, int index) {
 void BIFunc_MPAddPlayerAmmo(int** stack, void*) {
     BSObject* other = (BSObject*)BSArgInt(stack, 1);
     int amount = BSArgInt(stack, 2);
-    CPlayerObject* player = other->user->GetSceneNode()->AsPlayerObject();
-    int result = player->AddAmmoOrWeapon(g_pBSObject->trigger->core->crc, amount, 0);
+    CPlayerObject* player = other->basic->GetSceneNode()->AsPlayerObject();
+    int result = player->AddAmmoOrWeapon(g_pBSObject->triggerObject->core->crc, amount, 0);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     **stack = *(int*)&result;
 }
@@ -147,7 +144,7 @@ void BIFunc_MPGetWeaponPickupPromptFromWeaponSetID(int** stack, void*) {
 void BIFunc_MPCreateAmmoByType(int** stack, void*) {
     BSValueView value;
     int count = g_pMPWeaponSet->data->count;
-    TriggerObject_struct* trigger = g_pBSObject->trigger;
+    TriggerObject_struct* trigger = g_pBSObject->triggerObject;
     MOH_core_Struct* core = trigger->core;
     int crc = core->crc;
     value.i = 0;
@@ -164,7 +161,7 @@ void BIFunc_MPCreateAmmoByType(int** stack, void*) {
 void BIFunc_MPCreateWeaponByType(int** stack, void*) {
     BSValueView value;
     int count = g_pMPWeaponSet->data->count;
-    TriggerObject_struct* trigger = g_pBSObject->trigger;
+    TriggerObject_struct* trigger = g_pBSObject->triggerObject;
     MOH_core_Struct* core = trigger->core;
     int crc = core->crc;
     value.i = 0;
@@ -183,8 +180,8 @@ void BIFunc_MPCreateAmmoByWeaponSetID(int** stack, void*) {
     int slot = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
     value.i = 0;
     if (slot > 0 && slot <= g_pMPWeaponSet->data->count) {
-        g_pBSObject->trigger->core->crc = g_pMPWeaponSet->data->slots[slot + 18].crc;
-        value.i = *CreateObject(g_pBSObject->trigger, g_pBSObject->trigger->core->createArgument, 0);
+        g_pBSObject->triggerObject->core->crc = g_pMPWeaponSet->data->slots[slot + 18].crc;
+        value.i = *CreateObject(g_pBSObject->triggerObject, g_pBSObject->triggerObject->core->createArgument, 0);
     }
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     *(BSValueView*)*stack = value;
@@ -195,8 +192,8 @@ void BIFunc_MPCreateWeaponByWeaponSetID(int** stack, void*) {
     int slot = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
     value.i = 0;
     if (slot > 0 && slot <= g_pMPWeaponSet->data->count) {
-        g_pBSObject->trigger->core->crc = g_pMPWeaponSet->data->slots[slot].crc;
-        value.i = *CreateObject(g_pBSObject->trigger, g_pBSObject->trigger->core->createArgument, 0);
+        g_pBSObject->triggerObject->core->crc = g_pMPWeaponSet->data->slots[slot].crc;
+        value.i = *CreateObject(g_pBSObject->triggerObject, g_pBSObject->triggerObject->core->createArgument, 0);
     }
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     *(BSValueView*)*stack = value;
@@ -208,12 +205,12 @@ inline ISceneNode* FindMMGNode(TriggerObject_struct* trigger) {
     BSObject* script;
     for (user = g_pBoxList; user; user = user->m_next) {
         node = user->GetSceneNode();
-        if (node && node->AsStaticObject() && (script = node->GetScriptObject()) && script->trigger == trigger)
+        if (node && node->AsStaticObject() && (script = node->GetScriptObject()) && script->triggerObject == trigger)
             return node;
     }
     for (user = g_pTankList; user; user = user->m_next) {
         node = user->GetSceneNode();
-        if (node && node->AsHierObject() && (script = node->GetScriptObject()) && script->trigger == trigger)
+        if (node && node->AsHierObject() && (script = node->GetScriptObject()) && script->triggerObject == trigger)
             return node;
     }
     return 0;
@@ -223,10 +220,10 @@ void BIFunc_ResetMMG(int** stack, void*) {
     TriggerObject_struct* trigger;
     BSObject* object = *(BSObject**)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
     if (object) {
-        trigger = object->trigger;
+        trigger = object->triggerObject;
         ISceneNode* node = FindMMGNode(trigger);
         CMatrix matrix;
-        MOH_core_Struct* core = node->GetScriptObject()->trigger->core;
+        MOH_core_Struct* core = node->GetScriptObject()->triggerObject->core;
         core->rotation.GetMatrix(matrix);
         CVector3 position(core->position[0], core->position[1], core->position[2]);
         matrix.SetPos(position);

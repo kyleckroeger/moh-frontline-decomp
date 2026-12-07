@@ -40,10 +40,7 @@ public:
 
 
 // the script object's queue identity at +16 (inferred)
-struct BSObject {
-    unsigned char unknown00[16];
-    int queueIdentity;
-};
+#include "game/BSObject.h"
 
 #include "game/BSGO_Player.h"
 #include "game/CPlayerObject.h"
@@ -86,7 +83,7 @@ void DelayDestroyObject(BSGO_Basic* object) {
     if (object->GetSceneNode())
         object->GetSceneNode()->MarkForDestruction(2);
     if (object->m_object)
-        object->m_object->queueIdentity = -1;
+        object->m_object->uniqueID = -1;
 }
 
 void BSGO_Player::Destroy() {

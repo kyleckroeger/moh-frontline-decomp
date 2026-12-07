@@ -64,11 +64,8 @@ struct MovePointInstanceView {
 #include "game/BSGO_Basic.h"
 
 
-struct BSObject {
-    unsigned char unknown00[8];
-    struct BSObjectDataView* data;
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
+#include "game/TriggerObject_struct.h"
 
 class CAIObject {
 public:
@@ -122,7 +119,7 @@ void BIFunc_AIStopMovePointWalk(int** stack, void* m_aiObject) {
 
 void BIFunc_AIStartMovePointWalk(int** stack, void* m_aiObject) {
     CAIFilterView* filter = ((ISceneNode*)m_aiObject)->GetAIDoodad()->filter;
-    MovePointInstanceView* data = (MovePointInstanceView*)((ISceneNode*)m_aiObject)->GetScriptObject()->user->GetScriptData();
+    MovePointInstanceView* data = (MovePointInstanceView*)((ISceneNode*)m_aiObject)->GetScriptObject()->basic->GetScriptData();
     CAIFilterRealPosition point(data->x, data->y, data->z);
     filter->m_aiObject->StartWalkToArbitraryPoint(point);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
@@ -199,7 +196,7 @@ void BIFunc_AISetMovePoint(int** stack, void* m_aiObject) {
     case 3: {
         BSObject* target = (BSObject*)*(*stack - (count - 2));
         if (target) {
-            target->user->GetSceneNode()->GetPosition(pos);
+            target->basic->GetSceneNode()->GetPosition(pos);
             found = true;
         }
         break;
@@ -210,13 +207,13 @@ void BIFunc_AISetMovePoint(int** stack, void* m_aiObject) {
         if (target) {
             PlacementView* placement;
             found = true;
-            placement = target->data->placement;
+            placement = ((PlacementView*)target->triggerObject->core);
             pos.Set(placement->x, placement->y, placement->z);
         }
         break;
     }
     case 6: {
-        PlacementView* placement = ((BSObject*)*(*stack - (count - 2)))->data->placement;
+        PlacementView* placement = ((PlacementView*)((BSObject*)*(*stack - (count - 2)))->triggerObject->core);
         CMatrix matrix;
         placement->orientation.GetMatrix(matrix);
         found = true;
@@ -248,7 +245,7 @@ void BIFunc_AISetMovePoint(int** stack, void* m_aiObject) {
     case 10: {
         BSObject* target = (BSObject*)*(*stack - (count - 2));
         if (target) {
-            PlacementView* placement = target->data->placement;
+            PlacementView* placement = ((PlacementView*)target->triggerObject->core);
             pos.Set(placement->x, placement->y, placement->z);
             CQuaternion orientation(placement->orientation.w, placement->orientation.x, placement->orientation.y,
                                     placement->orientation.z);
@@ -267,7 +264,7 @@ void BIFunc_AISetMovePoint(int** stack, void* m_aiObject) {
     }
     }
     float speed = *(float*)(*stack - (count - 3));
-    MovePointInstanceView* data = (MovePointInstanceView*)((ISceneNode*)m_aiObject)->GetScriptObject()->user->GetScriptData();
+    MovePointInstanceView* data = (MovePointInstanceView*)((ISceneNode*)m_aiObject)->GetScriptObject()->basic->GetScriptData();
     data->x = pos.x;
     data->y = pos.y;
     data->z = pos.z;

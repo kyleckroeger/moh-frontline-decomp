@@ -56,10 +56,8 @@ struct BSUserView {
     BSDataView* m_data;
 };
 
-struct BSObject {
-    unsigned char unknown00[8];
-    BSUserView* m_user;
-};
+#include "game/BSObject.h"
+#include "game/TriggerObject_struct.h"
 
 inline CVector3 Lerp(const CVector3& a, const CVector3& b, float t) {
     float dx = (b.x - a.x) * t;
@@ -274,18 +272,18 @@ bool CImpact::Visit(ISceneNode& node) {
             unsigned char nodeTeam = 255;
             unsigned char ownerTeam = 255;
             BSObject* script = node.GetScriptObject();
-            if (script && script->m_user)
-                nodeTeam = script->m_user->m_data->m_team;
+            if (script && script->triggerObject)
+                nodeTeam = ((BSDataView*)script->triggerObject->core)->m_team;
             script = m_owner->GetScriptObject();
-            if (script && script->m_user)
-                ownerTeam = script->m_user->m_data->m_team;
+            if (script && script->triggerObject)
+                ownerTeam = ((BSDataView*)script->triggerObject->core)->m_team;
             if (nodeTeam != 255 && ownerTeam != 255 && (ownerTeam == nodeTeam || nodeTeam == 0))
                 return false;
         }
         CVector3 forward;
         CVector3 origin;
         if (m_owner->AsPlayerObject()) {
-            int team = node.GetScriptObject()->m_user->m_data->m_team;
+            int team = ((BSDataView*)node.GetScriptObject()->triggerObject->core)->m_team;
             if (node.AsSoldierObject() && team == 0)
                 return false;
             if (node.AsPlayerObject() && g_Shell.m_mp.friendlyFire == 0) {

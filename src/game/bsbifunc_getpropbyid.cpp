@@ -41,11 +41,7 @@ struct BSObject;
 #include "game/BSGO_Basic.h"
 
 
-struct BSObject {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
 
 #include "game/BIFFile.h"
 
@@ -63,10 +59,10 @@ void BIFunc_GetPropById(int** stack, void*) {
         self = g_pBSObject;
     CVector3 position;
     CVector3 delta;
-    if (self->user) {
-        self->user->GetSceneNode()->GetPosition(position);
+    if (self->basic) {
+        self->basic->GetSceneNode()->GetPosition(position);
     } else {
-        MOH_core_Struct* core = self->trigger->core;
+        MOH_core_Struct* core = self->triggerObject->core;
         position.Set(core->position[0], core->position[1], core->position[2]);
     }
     BSObject* closest = 0;
@@ -74,7 +70,7 @@ void BIFunc_GetPropById(int** stack, void*) {
     float best = 1000.0f;
     for (; user; user = user->m_next) {
         if (user->GetSceneNode() && user->GetSceneNode()->GetScriptObject() &&
-            id == user->GetSceneNode()->GetScriptObject()->trigger->core->field38) {
+            id == user->GetSceneNode()->GetScriptObject()->triggerObject->core->field38) {
             ISceneNode* node = user->GetSceneNode();
             BSObject* script = user->GetSceneNode()->GetScriptObject();
             if (script != self) {
@@ -90,7 +86,7 @@ void BIFunc_GetPropById(int** stack, void*) {
     if (!closest) {
         for (user = g_pTankList; user; user = user->m_next) {
             if (user->GetSceneNode() && user->GetSceneNode()->GetScriptObject() &&
-                id == user->GetSceneNode()->GetScriptObject()->trigger->core->field38) {
+                id == user->GetSceneNode()->GetScriptObject()->triggerObject->core->field38) {
                 ISceneNode* node = user->GetSceneNode();
                 BSObject* script = user->GetSceneNode()->GetScriptObject();
                 if (script != self) {

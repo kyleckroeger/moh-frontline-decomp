@@ -36,10 +36,8 @@ class CSoldierObject;
 
 #include "game/TriggerObject_struct.h"
 
-struct BSObject {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-};
+#include "game/BSObject.h"
+
 
 extern BSObject* g_pBSObject;
 
@@ -106,7 +104,7 @@ void BIFunc_AEMSEvent(int** stack, void* object) {
     positional = false;
     if (schedule && !node) {
         positional = true;
-        position.Set(g_pBSObject->trigger->core->position[0], g_pBSObject->trigger->core->position[1], g_pBSObject->trigger->core->position[2]);
+        position.Set(g_pBSObject->triggerObject->core->position[0], g_pBSObject->triggerObject->core->position[1], g_pBSObject->triggerObject->core->position[2]);
     }
     persistent = false;
     if (soldier) {

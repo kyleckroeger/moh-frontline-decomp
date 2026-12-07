@@ -30,10 +30,8 @@ struct BSObject;
 
 struct TriggerObject_struct;
 
-struct BSObject {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-};
+#include "game/BSObject.h"
+
 
 #include "game/BSGO_Basic.h"
 
@@ -57,12 +55,12 @@ inline ISceneNode* FindNode(TriggerObject_struct* trigger) {
     BSObject* script;
     for (user = g_pBoxList; user; user = user->m_next) {
         node = user->GetSceneNode();
-        if (node && node->AsStaticObject() && (script = node->GetScriptObject()) && script->trigger == trigger)
+        if (node && node->AsStaticObject() && (script = node->GetScriptObject()) && script->triggerObject == trigger)
             return node;
     }
     for (user = g_pTankList; user; user = user->m_next) {
         node = user->GetSceneNode();
-        if (node && node->AsHierObject() && (script = node->GetScriptObject()) && script->trigger == trigger)
+        if (node && node->AsHierObject() && (script = node->GetScriptObject()) && script->triggerObject == trigger)
             return node;
     }
     return 0;
@@ -90,7 +88,7 @@ void BIFunc_AttachObjectToFloatingBone(int** stack, void* object) {
     int mode = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 2));
     int arg = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 3));
     CSoldierObject* soldier = (CSoldierObject*)object;
-    trigger = target->trigger;
+    trigger = target->triggerObject;
     ISceneNode* node = FindNode(trigger);
     switch (mode) {
     case 0:

@@ -52,11 +52,7 @@ float MathFunRandomReal(float, float);
 #include "game/BSGO_Basic.h"
 
 
-struct BSObject {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
 
 #include "game/CPlayerObject.h"
 #include "game/CSoldierObject.h"
@@ -118,9 +114,9 @@ void BIFunc_FireProjectile(int** stack, void* object) {
     }
     CVector3 start;
     CVector3 end;
-    if (from && from->user && from->user->GetSceneNode()) {
+    if (from && from->basic && from->basic->GetSceneNode()) {
         if (boneId) {
-            StaticMesh* data = from->user->GetSceneNode()->AsStaticObject()->m_mesh->m_mesh;
+            StaticMesh* data = from->basic->GetSceneNode()->AsStaticObject()->m_mesh->m_mesh;
             MSHAttachNode* bone = data->attachNodes;
             for (int i = 0; i < data->attachNodeCount; i++) {
                 if (bone->m_crc == boneId)
@@ -128,23 +124,23 @@ void BIFunc_FireProjectile(int** stack, void* object) {
                 bone++;
             }
             CMatrix matrix;
-            from->user->GetSceneNode()->GetTMLocalToWorld(matrix);
+            from->basic->GetSceneNode()->GetTMLocalToWorld(matrix);
             matrix.Multiply(bone->m_matrix, matrix);
             start = matrix.GetPos();
         } else {
-            from->user->GetSceneNode()->GetPosition(start);
+            from->basic->GetSceneNode()->GetPosition(start);
         }
-    } else if (from && from->trigger && from->trigger->core) {
-        MOH_core_Struct* core = from->trigger->core;
+    } else if (from && from->triggerObject && from->triggerObject->core) {
+        MOH_core_Struct* core = from->triggerObject->core;
         start = CVector3(core->position);
     }
     CVector3 lead(0.0f, 0.0f, 0.0f);
-    if (to && to->user && to->user->GetSceneNode()) {
-        ISceneNode* node = to->user->GetSceneNode();
+    if (to && to->basic && to->basic->GetSceneNode()) {
+        ISceneNode* node = to->basic->GetSceneNode();
         node->GetPosition(end);
         lead = node->GetAIDoodad()->m_filter->m_aiObject->GetVelocity();
-    } else if (to && to->trigger && to->trigger->core) {
-        MOH_core_Struct* core = to->trigger->core;
+    } else if (to && to->triggerObject && to->triggerObject->core) {
+        MOH_core_Struct* core = to->triggerObject->core;
         end = CVector3(core->position);
     }
     end -= start;
@@ -176,7 +172,7 @@ static void AdjustAim(CVector3& dir, float accuracy) {
 
 void BIFunc_CreateDumpObject(int** stack, void* object) {
     ISceneNode* node = (ISceneNode*)object;
-    MOH_core_Struct* core = node->GetScriptObject()->trigger->core;
+    MOH_core_Struct* core = node->GetScriptObject()->triggerObject->core;
     int flag;
     int type;
     switch (core->type) {

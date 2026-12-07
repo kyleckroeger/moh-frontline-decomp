@@ -44,10 +44,8 @@ public:
 #include "game/BSGO_Basic.h"
 
 
-struct BSObject {
-    unsigned char unknown00[12];
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
+
 
 
 
@@ -71,8 +69,8 @@ inline float BSArgFloat(int** stack, int index) {
 extern "C" int printf(const char*, ...);
 
 inline CAIFilterObject* GetAIFilter(BSObject* script) {
-    if (script && script->user) {
-        ISceneNode* node = script->user->GetSceneNode();
+    if (script && script->basic) {
+        ISceneNode* node = script->basic->GetSceneNode();
         if (node) {
             CAIDoodad* doodad = node->GetAIDoodad();
             if (doodad)

@@ -57,10 +57,8 @@ extern CInputManager g_inputMgr;
 #include "game/BSGO_Basic.h"
 
 
-struct BSObject {
-    unsigned char unknown00[12];
-    BSGO_Basic* m_user;
-};
+#include "game/BSObject.h"
+
 
 class CThrownBullet : public ISceneNode {
 public:
@@ -197,8 +195,8 @@ void CPlayerObject::HandleBulletCollision(CBullet* bullet, const CCollision& col
                 event->m_damage = (float)event->m_damage;
                 break;
             }
-            CPlayerObject* attacker = event->m_shooter->m_user->GetSceneNode()->AsPlayerObject();
-            if (event->m_damage != 0 && *(int*)m_script->m_user->GetScriptData() > 0) {
+            CPlayerObject* attacker = event->m_shooter->basic->GetSceneNode()->AsPlayerObject();
+            if (event->m_damage != 0 && *(int*)m_script->basic->GetScriptData() > 0) {
                 int location;
                 switch (event->m_location) {
                 case 3:

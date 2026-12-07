@@ -80,11 +80,8 @@ struct ScriptDataView {
 #include "game/TriggerObject_struct.h"
 
 
-struct BSObject {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
+
 
 extern BSObject* g_pBSObject;
 
@@ -108,7 +105,7 @@ void BIFunc_CatchGrenade(int** stack, void*) {
 void BIFunc_SetGrenadeSlot(int** stack, void* object) {
     int slot = -1;
     for (int i = 0; i < 9; i++) {
-        CWeapon* weapon = ((CSoldierObject*)g_pBSObject->user->GetSceneNode())->GetSlotWeapon(i);
+        CWeapon* weapon = ((CSoldierObject*)g_pBSObject->basic->GetSceneNode())->GetSlotWeapon(i);
         if (weapon) {
             int type = weapon->m_type;
             if (type == 33 || type == 34 || type == 38 || type == 40) {
@@ -117,7 +114,7 @@ void BIFunc_SetGrenadeSlot(int** stack, void* object) {
             }
         }
     }
-    ((ScriptDataView*)((ISceneNode*)object)->GetScriptObject()->user->GetScriptData())->grenadeSlot = slot;
+    ((ScriptDataView*)((ISceneNode*)object)->GetScriptObject()->basic->GetScriptData())->grenadeSlot = slot;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
@@ -137,7 +134,7 @@ void BIFunc_GetWeaponInfo(int** stack, void*) {
     int info = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 2));
     switch (which) {
     case 2: {
-        CSoldierObject* soldier = (CSoldierObject*)g_pBSObject->user->GetSceneNode();
+        CSoldierObject* soldier = (CSoldierObject*)g_pBSObject->basic->GetSceneNode();
         if (info == 2)
             value = soldier->m_currentWeapon;
         else
@@ -159,7 +156,7 @@ void BIFunc_GetWeaponType(int** stack, void*) {
     selector = kind;
     switch (selector) {
     case 0: {
-        CPlayerObject* player = (CPlayerObject*)g_pBSObject->user->GetSceneNode();
+        CPlayerObject* player = (CPlayerObject*)g_pBSObject->basic->GetSceneNode();
         if (index < 0) {
             CWeapon* weapon = player->GetCurrentWeapon();
             if (weapon)
@@ -176,7 +173,7 @@ void BIFunc_GetWeaponType(int** stack, void*) {
         break;
     }
     case 2: {
-        CWeapon* weapon = ((CSoldierObject*)g_pBSObject->user->GetSceneNode())->GetSlotWeapon(index);
+        CWeapon* weapon = ((CSoldierObject*)g_pBSObject->basic->GetSceneNode())->GetSlotWeapon(index);
         if (weapon)
             value = weapon->m_type;
         else
@@ -202,22 +199,22 @@ void BIFunc_GetSoundInfo(int** stack, void*) {
 
     switch (source) {
     case 0: {
-        CPlayerObject* player = (CPlayerObject*)g_pBSObject->user->GetSceneNode();
+        CPlayerObject* player = (CPlayerObject*)g_pBSObject->basic->GetSceneNode();
         ((ISceneNode*)player)->GetPosition(position);
         weapon = player->GetCurrentWeapon();
         break;
     }
     case 2: {
-        CSoldierObject* soldier = (CSoldierObject*)g_pBSObject->user->GetSceneNode();
+        CSoldierObject* soldier = (CSoldierObject*)g_pBSObject->basic->GetSceneNode();
         soldier->GetPosition(position);
         weapon = soldier->m_weapons[soldier->m_currentWeapon];
         break;
     }
     case 5:
-        ((ISceneNode*)g_pBSObject->user->GetSceneNode())->GetPosition(position);
+        ((ISceneNode*)g_pBSObject->basic->GetSceneNode())->GetPosition(position);
         break;
     case 1: {
-        MOH_core_Struct* core = g_pBSObject->trigger->core;
+        MOH_core_Struct* core = g_pBSObject->triggerObject->core;
         float x;
         float y;
         float z;
@@ -255,7 +252,7 @@ void BIFunc_GetSoundInfo(int** stack, void*) {
         result = weapon->GetWeaponSoundType();
         break;
     case 3: {
-        CStaticObject* object = ((ISceneNode*)g_pBSObject->user->GetSceneNode())->AsStaticObject();
+        CStaticObject* object = ((ISceneNode*)g_pBSObject->basic->GetSceneNode())->AsStaticObject();
 
         if (g_Shell.Get_currentMission() == 4 && g_Shell.Get_currentStage() == 2 && !g_bInMultiplayerMode) {
             bool moving = false;

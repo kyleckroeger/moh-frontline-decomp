@@ -72,10 +72,8 @@ struct ScriptDataView {
 #include "game/BSGO_Basic.h"
 
 
-struct BSObject {
-    unsigned char unknown00[12];
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
+
 
 union BSValueView {
     int i;
@@ -116,7 +114,7 @@ void BIFunc_SetupGrenadeShot(int** stack, void* object) {
     float angle;
     int flags = BSArgInt(stack, 1);
     value.i = ChooseGrenadeShot(GetAIObject(object), flags, angle);
-((ScriptDataView*)    ((ISceneNode*)object)->GetScriptObject()->user->GetScriptData())->m_unknown0b8 = angle;
+((ScriptDataView*)    ((ISceneNode*)object)->GetScriptObject()->basic->GetScriptData())->m_unknown0b8 = angle;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     *(BSValueView*)*stack = value;
 }

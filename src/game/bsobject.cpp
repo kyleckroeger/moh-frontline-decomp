@@ -23,14 +23,8 @@ struct BSCode_EventHandlerEntry_struct;
 struct BSGO_Basic;
 struct TriggerObject_struct;
 
-struct BSObject {
-    BSClass_struct* scriptClass;
-    BSMachineThread_struct* threads;
-    TriggerObject_struct* triggerObject;
-    BSGO_Basic* basic;
-    int uniqueID;
-    bool initialised;
-};
+#include "game/BSObject.h"
+
 
 class BSUtilObjectInstanceMemoryAllocator {
 public:

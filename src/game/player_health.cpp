@@ -80,11 +80,9 @@ struct ScriptOwnerView {
     MOH_core_Struct* core;
 };
 
-struct BSObject {
-    unsigned char unknown00[8];
-    ScriptOwnerView* m_owner;
-    BSGO_Basic* m_user;
-};
+#include "game/BSObject.h"
+#include "game/TriggerObject_struct.h"
+
 
 class CCollision;
 class CStaticObject;
@@ -222,8 +220,8 @@ bool CPlayerObject::AddHealth(int crc, int amount, void* dump) {
     }
     BSObject* script = GetScriptObject();
     if (script) {
-        MOH_mechanic_Struct* properties = (MOH_mechanic_Struct*)script->m_owner->core;
-        ScriptDataView* data = (ScriptDataView*)script->m_user->GetScriptData();
+        MOH_mechanic_Struct* properties = (MOH_mechanic_Struct*)script->triggerObject->core;
+        ScriptDataView* data = (ScriptDataView*)script->basic->GetScriptData();
         if (properties && data) {
             int maximum;
             if (g_bInMultiplayerMode)

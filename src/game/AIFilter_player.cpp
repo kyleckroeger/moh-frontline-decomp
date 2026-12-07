@@ -34,11 +34,8 @@ struct ScriptDataView {
     MOH_core_Struct* core;  // the object's trigger record
 };
 
-struct BSObject {
-    unsigned char unknown00[8];
-    ScriptDataView* data;
-    void* unknown0c;
-};
+#include "game/BSObject.h"
+#include "game/TriggerObject_struct.h"
 
 /* Inferred: the record at +16 of the filter; its word at +16. */
 struct FilterRecordView {
@@ -185,8 +182,8 @@ void CAIFilterPlayerObject::SetOneTimeVars() {
     CPlayerDoodadView* doodad = ((CPlayerDoodadView*)m_gameObject);
     CAIPlayerObject* ai = (CAIPlayerObject*)m_aiObject;
     m_script = doodad->unknown00c()->GetScriptObject();
-    m_user = (BSGO_Basic*)((FilterRecordView*)m_script->unknown0c);
-    MOH_mechanic_Struct* props = (MOH_mechanic_Struct*)doodad->m_player->GetScriptObject()->data->core;
+    m_user = (BSGO_Basic*)((FilterRecordView*)m_script->basic);
+    MOH_mechanic_Struct* props = (MOH_mechanic_Struct*)doodad->m_player->GetScriptObject()->triggerObject->core;
     ai->m_unknown214 = 10;
     ai->m_unknown014 = props->core.state.team;
     ai->m_unknown015 = 5;

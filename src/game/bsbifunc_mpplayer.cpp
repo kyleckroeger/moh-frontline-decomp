@@ -27,10 +27,8 @@ struct AIDoodadView;
 #include "game/BSGO_Basic.h"
 
 
-struct BSObject {
-    unsigned char unknown00[12];
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
+
 #include "game/CAIFilterObject.h"
 struct aistatus_match;
 
@@ -64,7 +62,7 @@ int DoMMGPointCheck(BSObject* checker, int other, int, int, int*, int* result);
 void BIFunc_MPGetPlayerVelocity(int** stack, void*) {
     long frame;
     float velocity;
-    CPlayerObject* player = g_pBSObject->user->GetSceneNode()->AsPlayerObject();
+    CPlayerObject* player = g_pBSObject->basic->GetSceneNode()->AsPlayerObject();
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     player->m_soldier->GetFlocoParams(velocity, frame);
     **stack = *(int*)&velocity;
@@ -72,7 +70,7 @@ void BIFunc_MPGetPlayerVelocity(int** stack, void*) {
 
 void BIFunc_MPGetPlayerBody(int** stack, void*) {
     BSValueView value;
-    CPlayerObject* player = g_pBSObject->user->GetSceneNode()->AsPlayerObject();
+    CPlayerObject* player = g_pBSObject->basic->GetSceneNode()->AsPlayerObject();
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     value.i = (int)player->m_soldier;
     *(BSValueView*)*stack = value;

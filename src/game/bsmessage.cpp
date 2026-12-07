@@ -44,12 +44,7 @@ struct BSStateView;
 struct BSMachineThread_struct;
 struct TriggerObject_struct;
 
-struct BSObject {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-    unsigned char unknown0c[4];
-    int m_value10;
-};
+#include "game/BSObject.h"
 
 #include "game/GamePtr32.h"
 
@@ -253,7 +248,7 @@ int BSProcessMessages(int max) {
         MessageView* message = &g_MessageQueue[g_MessageQueueHead];
         processed++;
         g_MessageQueueHead = g_MessageQueueHead + 1 >= 1024 ? 0 : g_MessageQueueHead + 1;
-        if (message->value == message->object->m_value10) {
+        if (message->value == message->object->uniqueID) {
             MessageNodeView* node = FindMessageHandler(message->receiver->handlers, message->key);
             bool run = false;
             if (node) {
@@ -312,7 +307,7 @@ inline void QueueMessage(BSObject* sender, BSObject* target, TriggerObject_struc
     queued->thread = registration->thread;
     queued->data = data;
     queued->entry = registration->entry;
-    queued->value = registration->object->m_value10;
+    queued->value = registration->object->uniqueID;
     queued->registrationValue = registration->value;
     g_MessageQueueTail = g_MessageQueueTail + 1 >= 1024 ? 0 : g_MessageQueueTail + 1;
 }
@@ -320,13 +315,13 @@ inline void QueueMessage(BSObject* sender, BSObject* target, TriggerObject_struc
 int BSSendMessage(unsigned short message, BSObject* sender, TriggerObject_struct* trigger, BSObject* target, void* data) {
     TriggerObject_struct* source = trigger;
     if (sender)
-        source = sender->trigger;
+        source = sender->triggerObject;
     for (BSMessageRegistration_struct* registration = g_MessageRegistrationArray[message]; registration;
          registration = registration->next) {
         if (registration->flags & 2)
             continue;
         BSObject* object = registration->object;
-        if (object->m_value10 == -1)
+        if (object->uniqueID == -1)
             continue;
         BSCode_MessageHandlerEntry_struct* entry = registration->entry;
         bool send = false;
@@ -341,7 +336,7 @@ int BSSendMessage(unsigned short message, BSObject* sender, TriggerObject_struct
                     send = true;
                 break;
             case 2:
-                if (object->trigger->bsObject == sender)
+                if (object->triggerObject->bsObject == sender)
                     send = true;
                 break;
             case 3:
@@ -359,7 +354,7 @@ int BSSendMessage(unsigned short message, BSObject* sender, TriggerObject_struct
             case 2:
                 break;
             case 3:
-                if (target && target->trigger->bsObject == object)
+                if (target && target->triggerObject->bsObject == object)
                     send = true;
                 break;
             }
@@ -368,7 +363,7 @@ int BSSendMessage(unsigned short message, BSObject* sender, TriggerObject_struct
             send = IsGroupMember(source, entry->value04);
             break;
         case 3:
-            send = BSMessageIsGroupCategoryMember(source, object->trigger, entry->value04);
+            send = BSMessageIsGroupCategoryMember(source, object->triggerObject, entry->value04);
             break;
         }
         if (!send)

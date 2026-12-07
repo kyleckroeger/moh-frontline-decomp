@@ -53,11 +53,8 @@ public:
 };
 
 /* inferred: the script object as this file sees it: its owner at +12, the owner's index at +16 */
-struct BSObject {
-    unsigned char unknown00[12];
-    StaticOwnerView* m_owner;
-    int m_index;
-};
+#include "game/BSObject.h"
+
 
 #include "game/CQuaternion.h"
 
@@ -117,8 +114,8 @@ __declspec(weak) int CStaticObject::GetObjectType() const {
 }
 
 void CStaticObject::Destroy() {
-    if (m_script && m_script->m_owner)
-        m_script->m_owner->Destroy();
+    if (m_script && m_script->basic)
+        m_script->basic->Destroy();
     else if (m_dumped)
         DestroyDumpObject(this);
     else
@@ -129,5 +126,5 @@ void CStaticObject::MarkForDestruction(int flag) {
     ISubject::MarkForDestruction(flag);
     g_scene.Remove(*this);
     if (m_script)
-        m_script->m_index = -1;
+        m_script->uniqueID = -1;
 }

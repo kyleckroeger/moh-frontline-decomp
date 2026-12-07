@@ -25,10 +25,8 @@ extern int g_iCurrentBIFIndex;
 struct TriggerObject_struct;
 
 // Inferred: a script object's trigger at +8.
-struct BSObject {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-};
+#include "game/BSObject.h"
+
 
 #include "game/CVector3.h"
 
@@ -52,7 +50,7 @@ void BIFunc_PlaySound(int** stack, void* object) {
     offset.y = 0.0f;
     offset.z = 0.0f;
     if (sound != -1)
-        handle = PlaySoundFromTriggerOrObject(g_pBSObject->trigger, g_pBSObject, object, sound, flags, offset);
+        handle = PlaySoundFromTriggerOrObject(g_pBSObject->triggerObject, g_pBSObject, object, sound, flags, offset);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     **stack = *(int*)&handle;
 }

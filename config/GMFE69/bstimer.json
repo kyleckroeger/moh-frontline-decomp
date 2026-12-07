@@ -29,7 +29,9 @@
     "-use_lmw_stmw",
     "on"
   ],
-  "include_dirs": [],
+  "include_dirs": [
+    "include"
+  ],
   "strip_unused": true,
   "source_root": "src/game",
   "sections": [

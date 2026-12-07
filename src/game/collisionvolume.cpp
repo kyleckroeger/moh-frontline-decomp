@@ -50,10 +50,8 @@ public:
     virtual void unknownVirtual0();
 };
 
-struct BSObject {
-    unsigned char unknown00[12];
-    BSObjectUserView* user;
-};
+#include "game/BSObject.h"
+#include "game/TriggerObject_struct.h"
 
 class CProjectileBullet;
 
@@ -231,8 +229,8 @@ void CCollisionVolume::MarkForDestruction(int flag) {
 }
 
 void CCollisionVolume::Destroy() {
-    if (m_script && m_script->user)
-        m_script->user->unknownVirtual0();
+    if (m_script && m_script->basic)
+        ((BSObjectUserView*)m_script->basic)->unknownVirtual0();
 }
 
 __declspec(weak) void CCollisionVolume::SetCollisionId(EClsnId id) {

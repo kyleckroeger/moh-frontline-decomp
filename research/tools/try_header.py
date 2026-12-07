@@ -313,6 +313,7 @@ OFFSET_NAMES = {
                 0x143: "m_flag143", 0x150: "m_planes", 0x290: "m_script", 0x294: "data294"},
     "CAIFilterGlobal": {0x0: "m_frame", 0x4: "m_time", 0xc: "m_splines", 0x10: "m_pathNodes", 0x14: "m_largestObjectSize"},
     "TriggerObject_struct": {0x0: "flags", 0x4: "core", 0x8: "bsObject"},
+    "BSObject": {0x0: "scriptClass", 0x4: "threads", 0x8: "triggerObject", 0xc: "basic", 0x10: "uniqueID", 0x14: "initialised"},
 }
 
 
@@ -332,6 +333,7 @@ def _cinputmanager_view(out, view, path=None):
 VIEW_REWRITES = {"CMatrix": _cmatrix_view, "CScreen": _cscreen_view, "CCamera": _ccamera_view,
                  "CInputManager": _cinputmanager_view}
 VIEW_REWRITES["CScene"] = lambda out, view, path=None: _offset_names(out, view, "CScene", path) if path else out
+VIEW_REWRITES["BSObject"] = lambda out, view, path=None: _offset_names(out, view, "BSObject", path) if path else out
 def _cplayerobject_view(out, view, path=None):
     if path:
         out = _offset_names(out, view, "CPlayerObject", path)
@@ -1128,7 +1130,7 @@ def _cdrawcontext_view(out, view, path=None):
 
 VIEW_REWRITES["CDrawContext"] = _cdrawcontext_view
 NEEDS_CVECTOR3.add("CDrawContext")
-VIEW_PATH = {"CDrawContext", "SClsnContact", "CCharacterShadow", "CAIDoodad", "CAISoldierDoodad", "CAIPlayerDoodad", "CParticleSystem", "CCollision", "ISceneNode", "CCDBObject", "CVolBox", "CBullet", "CPlayerWeaponObject", "CAnimObject", "CSoldierObject", "CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
+VIEW_PATH = {"CDrawContext", "SClsnContact", "CCharacterShadow", "CAIDoodad", "CAISoldierDoodad", "CAIPlayerDoodad", "CParticleSystem", "CCollision", "ISceneNode", "CCDBObject", "CVolBox", "CBullet", "CPlayerWeaponObject", "CAnimObject", "CSoldierObject", "CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject", "BSObject"}
 
 
 def moved(text, cls, path=None):

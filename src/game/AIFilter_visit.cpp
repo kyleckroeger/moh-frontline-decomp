@@ -90,10 +90,8 @@ extern CScene g_scene;
 
 
 /* inferred: the filter's object (+12) and its script object (+12) */
-struct BSObject {
-    unsigned char unknown00[12];
-    BSGO_Basic* m_script;
-};
+#include "game/BSObject.h"
+
 
 #include "game/CAIFilterObject.h"
 

@@ -51,10 +51,8 @@ void FreeBoxVolume(void*);
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 /* inferred views */
-struct BSObject {
-    unsigned char unknown00[16];
-    int id;
-};
+#include "game/BSObject.h"
+
 
 #include "game/CQuaternion.h"
 

@@ -49,11 +49,7 @@
 #include "game/BSGO_Basic.h"
 
 
-struct BSObject {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
 
 struct MPPlayerData;
 
@@ -131,8 +127,8 @@ void CPlayerObject::Respawn() {
     if (!g_bMPEndLevel) {
         BSObject* script = (BSObject*)(GetScriptObject());
         if (script) {
-            MOH_mechanic_Struct* core = (MOH_mechanic_Struct*)script->trigger->core; // the player's record
-            unsigned int* data = (unsigned int*)script->user->GetScriptData();
+            MOH_mechanic_Struct* core = (MOH_mechanic_Struct*)script->triggerObject->core; // the player's record
+            unsigned int* data = (unsigned int*)script->basic->GetScriptData();
             if (g_bInMultiplayerMode)
                 *data = g_Shell.m_mp.handicaps[m_controller];
             else if (core)

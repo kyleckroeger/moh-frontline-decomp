@@ -31,10 +31,8 @@ class CStaticObject;
 
 struct TriggerObject_struct;
 
-struct BSObject {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-};
+#include "game/BSObject.h"
+
 
 #include "game/BSGO_Basic.h"
 
@@ -54,12 +52,12 @@ inline ISceneNode* FindMMGNode(TriggerObject_struct* trigger) {
     BSObject* script;
     for (user = g_pBoxList; user; user = user->m_next) {
         node = user->GetSceneNode();
-        if (node && node->AsStaticObject() && (script = node->GetScriptObject()) && script->trigger == trigger)
+        if (node && node->AsStaticObject() && (script = node->GetScriptObject()) && script->triggerObject == trigger)
             return node;
     }
     for (user = g_pTankList; user; user = user->m_next) {
         node = user->GetSceneNode();
-        if (node && node->AsHierObject() && (script = node->GetScriptObject()) && script->trigger == trigger)
+        if (node && node->AsHierObject() && (script = node->GetScriptObject()) && script->triggerObject == trigger)
             return node;
     }
     return 0;
@@ -69,7 +67,7 @@ void BIFunc_AttachPlayerToMountedMachineGun(int** stack, void* object) {
     TriggerObject_struct* trigger;
     BSObject* gun = *(BSObject**)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
     int attach = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 2));
-    trigger = gun->trigger;
+    trigger = gun->triggerObject;
     ((ISceneNode*)object)->AsPlayerObject()->SetUsingMountedMachineGun(attach != 0, (CStaticObject*)FindMMGNode(trigger));
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }

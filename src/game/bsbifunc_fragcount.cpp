@@ -181,11 +181,8 @@ struct ScriptDataView {
     unsigned char unknown00[4];
     ScriptClassView* m_class;
 };
-struct BSObject {
-    unsigned char unknown00[8];
-    ScriptDataView* m_data;
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
+
 extern BSObject* g_pBSObject;
 
 enum EScriptBulletType {};
@@ -200,8 +197,8 @@ void BIFunc_UpdateFragCount(int** sp, void*) {
     if (g_bInMultiplayerMode) {
         if (!attackerObject)
             attackerObject = g_pBSObject;
-        CPlayerObject* victim = g_pBSObject->user->GetSceneNode()->AsPlayerObject();
-        CPlayerObject* attacker = attackerObject->user->GetSceneNode()->AsPlayerObject();
+        CPlayerObject* victim = g_pBSObject->basic->GetSceneNode()->AsPlayerObject();
+        CPlayerObject* attacker = attackerObject->basic->GetSceneNode()->AsPlayerObject();
         g_Shell.Add_MPPlayerKilled(attacker->m_playerIndex, victim->m_playerIndex);
         int weapon = GetMPWeaponPrompt(bullet);
         if (attacker->m_team == victim->m_team) {

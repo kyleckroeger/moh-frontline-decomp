@@ -1,0 +1,55 @@
+unit	source	status	detail
+AIFilter_collisiondist	scratch/try/AIFilter_collisiondist/src/AIFilter_collisiondist.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIFilter_collisiondist.cpp # ------------------------------------------ #     239: skip = filter->basic->basic->GetSceneNode();
+AIFilter_linechecks	scratch/try/AIFilter_linechecks/src/AIFilter_linechecks.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIFilter_linechecks.cpp # --------------------------------------- #     235: skip = filter->basic->basic->GetSceneNode();
+AIFilter_player	scratch/try/AIFilter_player/src/AIFilter_player.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIFilter_player.cpp # ----------------------------------- #     185: m_user = (BSGO_Basic*)((FilterRecordView*)m_script->unknown0c);
+AIFilter_player_ctor	scratch/try/AIFilter_player_ctor/src/AIFilter_player_ctor.cpp	kept	
+AIFilter_player_update	scratch/try/AIFilter_player_update/src/AIFilter_player_update.cpp	kept	
+AIFilter_queries	scratch/try/AIFilter_queries/src/AIFilter_queries.cpp	kept	
+AIFilter_visit	scratch/try/AIFilter_visit/src/AIFilter_visit.cpp	kept	
+AIObject	scratch/try/AIObject/src/AIObject.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIObject.cpp # ---------------------------- #     110: if (object && object->triggerObject && object->triggerObject->node) {
+Soldier_object	scratch/try/Soldier_object/src/Soldier_object.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object.cpp # ---------------------------------- #      74: m_script->basic->unknownVirtual0();
+Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object_attach.cpp # ----------------------------------------- #     766: int type = m_script->triggerObject->m_data->m_helmetType;
+attachobject	scratch/try/attachobject/src/attachobject.cpp	kept	
+bsbifunc_aistatus	scratch/try/bsbifunc_aistatus/src/bsbifunc_aistatus.cpp	kept	
+bsbifunc_anim	scratch/try/bsbifunc_anim/src/bsbifunc_anim.cpp	kept	
+bsbifunc_choosetarget	scratch/try/bsbifunc_choosetarget/src/bsbifunc_choosetarget.cpp	kept	
+bsbifunc_corpsesearch	scratch/try/bsbifunc_corpsesearch/src/bsbifunc_corpsesearch.cpp	kept	
+bsbifunc_death	scratch/try/bsbifunc_death/src/bsbifunc_death.cpp	kept	
+bsbifunc_distance	scratch/try/bsbifunc_distance/src/bsbifunc_distance.cpp	kept	
+bsbifunc_dump	scratch/try/bsbifunc_dump/src/bsbifunc_dump.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_dump.cpp # --------------------------------- #     118: if (from && from->user && from->user->GetSceneNode()) {
+bsbifunc_endsound	scratch/try/bsbifunc_endsound/src/bsbifunc_endsound.cpp	kept	
+bsbifunc_floatingbone	scratch/try/bsbifunc_floatingbone/src/bsbifunc_floatingbone.cpp	kept	
+bsbifunc_fragcount	scratch/try/bsbifunc_fragcount/src/bsbifunc_fragcount.cpp	kept	
+bsbifunc_getpropbyid	scratch/try/bsbifunc_getpropbyid/src/bsbifunc_getpropbyid.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_getpropbyid.cpp # ---------------------------------------- #      64: if (self->user) {
+bsbifunc_grenade	scratch/try/bsbifunc_grenade/src/bsbifunc_grenade.cpp	kept	
+bsbifunc_mountedmg	scratch/try/bsbifunc_mountedmg/src/bsbifunc_mountedmg.cpp	kept	
+bsbifunc_movewalk	scratch/try/bsbifunc_movewalk/src/bsbifunc_movewalk.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_movewalk.cpp # ------------------------------------- #     211: placement = target->data->placement;
+bsbifunc_mphealth	scratch/try/bsbifunc_mphealth/src/bsbifunc_mphealth.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_mphealth.cpp # ------------------------------------- #     196: int added = player->AddHealth(g_pBSObject->triggerObject->m_class->m_crc, amount, 0);
+bsbifunc_mpplayer	scratch/try/bsbifunc_mpplayer/src/bsbifunc_mpplayer.cpp	kept	
+bsbifunc_mpprompt	scratch/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_mpprompt.cpp # ------------------------------------- #     216: if (from && from->user && from->user->GetSceneNode()) {
+bsbifunc_mpweapons	scratch/try/bsbifunc_mpweapons/src/bsbifunc_mpweapons.cpp	kept	
+bsbifunc_obstacle	scratch/try/bsbifunc_obstacle/src/bsbifunc_obstacle.cpp	kept	
+bsbifunc_pathfinder	scratch/try/bsbifunc_pathfinder/src/bsbifunc_pathfinder.cpp	kept	
+bsbifunc_setobjinfo	scratch/try/bsbifunc_setobjinfo/src/bsbifunc_setobjinfo.cpp	kept	
+bsbifunc_targetsearch	scratch/try/bsbifunc_targetsearch/src/bsbifunc_targetsearch.cpp	kept	
+bsevents	scratch/try/bsevents/src/bsevents.cpp	kept	
+bsmachin	scratch/try/bsmachin/src/bsmachin.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsmachin.cpp # ---------------------------- #     329: int value = g_pBSObject->scriptClass->sharedValues[BSInstructionArgument()];
+bsmessage	scratch/try/bsmessage/src/bsmessage.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsmessage.cpp # ----------------------------- #     306: queued->triggerObject = source;
+bsobject	scratch/try/bsobject/src/bsobject.cpp	kept	
+bsschedule	scratch/try/bsschedule/src/bsschedule.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsschedule.cpp # ------------------------------ #     149: record->field04 = object->field10;
+bstimer	scratch/try/bstimer/src/bstimer.cpp	kept	
+buddy	scratch/try/buddy/src/buddy.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\buddy.cpp # ------------------------- #     192: return object->triggerObject ? object->triggerObject->placement : 0;
+collisionvolume	scratch/try/collisionvolume/src/collisionvolume.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\collisionvolume.cpp # ----------------------------------- #     234: m_script->basic->unknownVirtual0();
+hierobject	scratch/try/hierobject/src/hierobject.cpp	kept	
+impact_dtor	scratch/try/impact_dtor/src/impact_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\impact_dtor.cpp # ------------------------------- #     277: nodeTeam = script->triggerObject->m_data->m_team;
+objcreate_volumes	scratch/try/objcreate_volumes/src/objcreate_volumes.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\objcreate_volumes.cpp # ------------------------------------- #      87: object->m_object->queueIdentity = -1;
+player_bullet	scratch/try/player_bullet/src/player_bullet.cpp	kept	
+player_crouch	scratch/try/player_crouch/src/player_crouch.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_crouch.cpp # --------------------------------- #     108: CPlayerObject* shooter = info->source->user->GetSceneNode()->AsPlayerObject();
+player_health	scratch/try/player_health/src/player_health.cpp	kept	
+player_mmg	scratch/try/player_mmg/src/player_mmg.cpp	kept	
+player_respawn	scratch/try/player_respawn/src/player_respawn.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_respawn.cpp # ---------------------------------- #     131: MOH_mechanic_Struct* core = (MOH_mechanic_Struct*)script->trigger->core; // the player's record
+player_weapon	scratch/try/player_weapon/src/player_weapon.cpp	kept	
+proxtrig_leafs	scratch/try/proxtrig_leafs/src/proxtrig_leafs.cpp	kept	
+static_obj_setlight	scratch/try/static_obj_setlight/src/static_obj_setlight.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\static_obj_setlight.cpp # --------------------------------------- #     252: && *((BSObject*)((ISceneNode*)AsHierTankObject())->GetScriptObject())->basic->GetState() <= 0)
+static_obj_type	scratch/try/static_obj_type/src/static_obj_type.cpp	kept	
+thrown_obj	scratch/try/thrown_obj/src/thrown_obj.cpp	kept	

@@ -65,11 +65,8 @@ int SearchForClosestMachineGun(ISceneNode*, float);
 bool IsMGUsed(TriggerObject_struct*);
 void MarkMGAsUsed(TriggerObject_struct*, bool);
 
-class BSObject {
-public:
-    unsigned char unknown00[8];
-    TriggerObject_struct* m_trigger;
-};
+#include "game/BSObject.h"
+
 
 
 class CHierObject;
@@ -134,7 +131,7 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject* mg) {
         }
         CStaticMesh* mesh = m_weaponNode->m_mesh;
         BSObject* script = m_weaponNode->GetScriptObject();
-        MOH_mechanicGun_Struct* record = (MOH_mechanicGun_Struct*)script->m_trigger->core;
+        MOH_mechanicGun_Struct* record = (MOH_mechanicGun_Struct*)script->triggerObject->core;
         m_mgPitchLimit = 3.1415927f * (float)record->core.field3c / 180.0f;
         m_mgYawLimit = 3.1415927f * (float)record->core.field3a / 180.0f;
         m_flag397_02 = 0;
@@ -191,7 +188,7 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject* mg) {
         m_lastMG = m_weaponNode;
         m_mgIndex = SearchForClosestMachineGun((ISceneNode*)this, 10.0f);
         if (m_mgIndex >= 0) {
-            if (g_pMGTriggerObject[m_mgIndex].mechanic == script->m_trigger) {
+            if (g_pMGTriggerObject[m_mgIndex].mechanic == script->triggerObject) {
                 if (IsMGUsed(g_pMGTriggerObject[m_mgIndex].waypoint)) {
                     m_mgIndex = -1;
                     BSObjectTriggerEvent(m_script, 168, 0, 0, true);
@@ -241,7 +238,7 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject* mg) {
             }
             m_weaponNode->SetCollisionId((EClsnId)m_mgCollisionId);
             CMatrix tm;
-            MOH_core_Struct* core = m_weaponNode->GetScriptObject()->m_trigger->core;
+            MOH_core_Struct* core = m_weaponNode->GetScriptObject()->triggerObject->core;
             core->rotation.GetMatrix(tm);
             CVector3 position(core->position[0], core->position[1], core->position[2]);
             tm.SetPos(position);

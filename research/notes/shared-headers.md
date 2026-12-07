@@ -3008,3 +3008,15 @@ g_pTriggerObjects declared there. Runtime memory, not a disc image (the PC's poi
 moved (34 by move_header; bsbifunc_events, bsmessage (object -> bsObject), objcreate_create (m_core -> core, m_script
 -> bsObject) and bsmachin by hand: bsmachin reads the core as its generic xyzProperty_Struct view
 (`(xyzProperty_Struct*)...->core`), the same record LoadPropertyData already reinterprets per kind).
+
+### BSObject.h (hB10, 2026-12-07)
+New include/game/BSObject.h: the 24-byte behaviour-script object (bsobject.cpp's allocator size), names from bsobject.cpp,
+which creates and destroys it (decision (c)): scriptClass (BSClass_struct*), threads, triggerObject
+(TriggerObject_struct*), basic (BSGO_Basic*), uniqueID (-1 once destroyed), initialised; g_pBSObject declared there.
+All 54 own views moved: 33 by try_header/move_header (try_header.py now renames BSObject members by offset: VIEW_PATH,
+VIEW_REWRITES, OFFSET_NAMES), 21 by hand. Views that read the trigger entry's +4 as their own record view
+(AIObject, buddy, impact_dtor, Soldier_object_attach, bsbifunc_movewalk, bsbifunc_mphealth) cast
+`triggerObject->core` to that view (ruling 5); Soldier_object_attach and bsmachin cast scriptClass to their class
+views. Soldier_object now calls `basic->Destroy()` through BSGO_Basic.h. collisionvolume, bsmachin, buddy and
+static_obj_setlight keep their own view of BSGO_Basic's table, cast from `basic`: including BSGO_Basic.h changed their
+label numbering (collisionvolume) or function set (bsmachin), so that move is left to BSGO_Basic's owner.

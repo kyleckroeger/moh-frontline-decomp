@@ -25,11 +25,8 @@ struct ScriptDataView {
 #include "game/TriggerObject_struct.h"
 
 
-struct BSObject {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
+
 
 #include "game/CVector3.h"
 
@@ -75,8 +72,8 @@ void BIFunc_SetObjInfo(int** stack, void* object) {
         BSObject* script = static_cast<ISceneNode*>(g_scene.GetPlayer(0))->GetScriptObject();
 
         if (script) {
-            MOH_mechanic_Struct* core = (MOH_mechanic_Struct*)script->trigger->core; // the player's record
-            ScriptDataView* data = (ScriptDataView*)script->user->GetScriptData();
+            MOH_mechanic_Struct* core = (MOH_mechanic_Struct*)script->triggerObject->core; // the player's record
+            ScriptDataView* data = (ScriptDataView*)script->basic->GetScriptData();
 
             if (core && data) {
                 int health = data->value + value;
@@ -118,7 +115,7 @@ void BIFunc_SetObjInfo(int** stack, void* object) {
                 BSGO_Basic* user = 0;
 
                 if (target)
-                    user = target->user;
+                    user = target->basic;
                 if (user)
                     node = user->GetSceneNode();
                 if (node) {

@@ -60,12 +60,8 @@ public:
 #include "game/TriggerObject_struct.h"
 
 
-class BSObject {
-public:
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
+
 
 inline BSObject* GetScript(CAIObject* ai) {
     if (ai)
@@ -74,9 +70,9 @@ inline BSObject* GetScript(CAIObject* ai) {
 }
 
 int DoBuddyPlayerCheck(BSObject* object, int mode, int distance, int target, int*, int* extra) {
-    CAIFilterObject* filter = object->user->GetSceneNode()->GetAIDoodad()->m_filter;
+    CAIFilterObject* filter = object->basic->GetSceneNode()->GetAIDoodad()->m_filter;
     CVector3 position;
-    ((BSObject*)target)->user->GetSceneNode()->GetPosition(position);
+    ((BSObject*)target)->basic->GetSceneNode()->GetPosition(position);
     *extra = 0;
     if (mode)
         return filter->m_aiObject->IsObjectInLineOfSight((CAIFilterRealPosition&)position, distance, false) ? 0 : 1;
@@ -86,7 +82,7 @@ int DoBuddyPlayerCheck(BSObject* object, int mode, int distance, int target, int
 
 
 int DoCorpseSearch(BSObject* object, int, int, int, int* found, int* extra) {
-    BSObject* script = GetScript(object->user->GetSceneNode()->GetAIDoodad()->m_filter->m_aiObject->CheckFieldOfViewCorpse());
+    BSObject* script = GetScript(object->basic->GetSceneNode()->GetAIDoodad()->m_filter->m_aiObject->CheckFieldOfViewCorpse());
     if (!script)
         return 0;
     *extra = 0;

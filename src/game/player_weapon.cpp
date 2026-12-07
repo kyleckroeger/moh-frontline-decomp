@@ -112,11 +112,8 @@ struct PlayerScriptDataView {
 #include "game/BSGO_Basic.h"
 
 
-class BSObject {
-public:
-    unsigned char unknown00[12];
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
+
 
 
 #include "game/CAIFilterSoldierObject.h"
@@ -513,7 +510,7 @@ bool CPlayerObject::CycleWeapon(int direction, int only) {
             }
             m_currentWeapon = slot;
             m_weapons[m_currentWeapon]->m_drawEnabled = 1;
-            PlayerScriptDataView* data = (PlayerScriptDataView*)m_script->user->GetScriptData();
+            PlayerScriptDataView* data = (PlayerScriptDataView*)m_script->basic->GetScriptData();
             data->weapon = m_weapons[m_currentWeapon];
             if (m_weapons[m_currentWeapon])
                 data->weaponType = m_weapons[m_currentWeapon]->m_weapon->m_type;

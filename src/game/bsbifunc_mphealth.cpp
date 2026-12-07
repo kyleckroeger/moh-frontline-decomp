@@ -183,22 +183,19 @@ struct ScriptDataView {
     unsigned char unknown00[4];
     ScriptClassView* m_class;
 };
-struct BSObject {
-    unsigned char unknown00[8];
-    ScriptDataView* m_data;
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
+#include "game/TriggerObject_struct.h"
 extern BSObject* g_pBSObject;
 
 void BIFunc_MPAddPlayerHealth(int** sp, void*) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].m_numArgs;
     BSObject* object = (BSObject*)*(*sp - (count - 1));
     int amount = *(*sp - (count - 2));
-    CPlayerObject* player = object->user->GetSceneNode()->AsPlayerObject();
-    int added = player->AddHealth(g_pBSObject->m_data->m_class->m_crc, amount, 0);
+    CPlayerObject* player = object->basic->GetSceneNode()->AsPlayerObject();
+    int added = player->AddHealth(((ScriptClassView*)g_pBSObject->triggerObject->core)->m_crc, amount, 0);
     if (added) {
         int message = -1;
-        switch (g_pBSObject->m_data->m_class->m_crc) {
+        switch (((ScriptClassView*)g_pBSObject->triggerObject->core)->m_crc) {
         case 0x598e4105:
         case 0x72441aa1:
             message = 266;
