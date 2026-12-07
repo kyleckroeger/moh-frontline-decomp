@@ -28,6 +28,7 @@
 #include "game/CVolCapsule.h"
 #include "game/CVolBox.h"
 #include "game/CHearingVolume.h"
+#include "game/BSGO_Player.h"
 
 class CAIDoodad;
 class CAnimObject;
@@ -316,7 +317,7 @@ public:
     int m_controller;
     int m_viewport;
     int m_playerIndex;                     // +0x76c
-    unsigned char m_scriptObject[0x40];    // +0x770 the player's script object (a BSGO_Player, BSGO_Player.h)
+    BSGO_Player m_scriptObject;            // +0x770 the player's script object
     int m_speedState;                      // +0x7b0
     float m_recoil;
     float m_lastPitch;

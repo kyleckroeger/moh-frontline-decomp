@@ -10,8 +10,6 @@
 // zeroes it (player_ctor), CreatePlayer stores the player there, Gameloop_Restart clears it), the proximity data from
 // +0x30.
 //
-// CPlayerObject.h keeps its member as 0x40 opaque bytes for now: objcreate_collvol/_german/_nonvis/_volumes and
-// bsbifunc_random still define their own BSGO_Basic/BSGO_Player views and include CPlayerObject.h.
 #ifndef GAME_BSGO_PLAYER_H
 #define GAME_BSGO_PLAYER_H
 

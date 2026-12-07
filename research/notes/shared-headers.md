@@ -2096,3 +2096,13 @@ library run-time records; 6 library units, CAnimated.h, anim_callback_weapon). L
   on the PC). cdbgeom_volbox_ctor: with strip_unused (needed for IVolume's weak copies) the linker drops the
   file-local separate(float x4) overload; `#pragma force_active on` does not keep it, so it needs a project_build
   change (a root for local functions listed in the unit), which is outside hB6's paths.
+- player_ctor onto BSGO_Player.h (its BSGO_Basic/BSGO_Player views gone; the view's Reset/ResetFields inlines become a
+  file-local ResetScriptObject helper, ruling 11, same store order; its CPlayerObject view's pad after the script
+  object shrinks to the header's 0x40 size, unknown7b0[32]). No own BSGO_Basic view includes CPlayerObject.h now
+  (bsbifunc_grenade, bsbifunc_fog, objcreate_destroy keep views but do not include it), so CPlayerObject.h types
+  +0x770 `BSGO_Player m_scriptObject` (includes BSGO_Player.h); mainloop_game drops its casts (Destroy called through
+  a BSGO_Basic pointer to keep the virtual call). All 88 other CPlayerObject.h users unchanged.
+- Parked: hearingvolume onto CHearingVolume.h. The source compiles and relabels, but CVolSphere.h's IVolume has every
+  virtual inline, so the unit emits __vt__7IVolume, its RTTI (.sdata) and an 8-byte .sdata2 constant the original
+  takes from elsewhere (IVolume's table is external there). Needs IVolume.h to declare one virtual out of line /
+  placed per (y) (IVolume is not an hA class), then hearingvolume can move with view-only row/extent helpers.

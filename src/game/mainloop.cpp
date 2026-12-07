@@ -417,7 +417,7 @@ void Gameloop_Restart() {
     g_pPlayers[0]->m_scenePrev = 0;
     g_pPlayers[0]->m_sceneNext = 0;
     g_scene.AddPlayer(g_pPlayers[0]);
-    ((BSGO_Player*)g_pPlayers[0]->m_scriptObject)->m_player = 0;
+    g_pPlayers[0]->m_scriptObject.m_player = 0;
     BSUtilInitScriptingSystem(true);
     FindPlayerStartTriggerAndCreatePlayer(true, 0);
     LoadLevelSettings();
@@ -474,7 +474,7 @@ void Gameloop_Shutdown() {
     CSkyBox::DestroyInstance();
     for (int i = 0; i < g_NumPlayers; i++) {
         if (g_pPlayers[i]) {
-            ((BSGO_Player*)g_pPlayers[i]->m_scriptObject)->Destroy();
+            ((BSGO_Basic*)&g_pPlayers[i]->m_scriptObject)->Destroy();
             delete g_pPlayers[i];
             g_pPlayers[i] = 0;
         }

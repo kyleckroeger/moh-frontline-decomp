@@ -181,35 +181,15 @@ public:
     unsigned char unknown298[8];
 };
 
-class BSGO_Basic {
-    int m_field0;
-    int m_field4;
-    int m_field8;
+#include "game/BSGO_Player.h"
 
-public:
-    BSGO_Basic() : m_field0(0), m_field4(0), m_field8(0) {}
-    virtual void Destroy();
-
-    void ResetFields() {
-        m_field0 = 0;
-        m_field4 = 0;
-        m_field8 = 0;
-    }
-};
-
-class BSGO_Player : public BSGO_Basic {
-public:
-    BSGO_Player() : data2c(0) {}
-    virtual void Destroy();
-
-    void Reset() {
-        data2c = 0;
-        ResetFields();
-    }
-
-    unsigned char unknown10[28];
-    int data2c;
-};
+// view-only helper (ruling 11): clears the player, then the base's three words
+static inline void ResetScriptObject(BSGO_Player& script) {
+    script.m_player = 0;
+    script.m_object = 0;
+    script.m_next = 0;
+    script.m_prev = 0;
+}
 
 #include "game/UserInterface.h"
 
@@ -247,12 +227,12 @@ public:
     CMatrix m_matrix6f8;
     unsigned char unknown738[56];
     BSGO_Player m_scriptObject;
-    unsigned char unknown7b0[48];
+    unsigned char unknown7b0[32];
     CCamera m_camera;
     UserInterface m_ui;
 };
 
 CPlayerObject::CPlayerObject() : data43c(0), data6f4(0) {
     m_collisions.Allocate(128);
-    m_scriptObject.Reset();
+    ResetScriptObject(m_scriptObject);
 }
