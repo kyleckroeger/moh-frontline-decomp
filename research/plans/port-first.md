@@ -217,6 +217,17 @@ scratch/port1/hB3/relabel.py against a saved control object (decision (p) covers
     with the holder class (CAnimObject, CSoldierObject) as combined moves in one landing. Owner: the hB line (hB4),
     which made those headers; hA6 keeps its list.
 
+hA6 done 12-06 (b44a2855..fc233a39: 33 moves; m_collisions as dwi::fast_vec<CClsnInfo>, capsules as CVolCapsule,
+CurrentWeapon helpers). Relaunched as hA7.
+Coordinator decisions on hA6's questions (reversible):
+(t) CurrentWeapon/CurrentPlayerWeapon stay header inlines under ruling 11: impact_dtor is not a player.cpp fragment, so
+    same-file auto-inlining can't explain its copy. If a player.cpp merge later shows the fragments there only
+    auto-inlined player.cpp's own functions, those fragments call GetCurrentWeapon instead.
+(u) Header inlines go where the evidence puts them (in-class or out-of-class); source is not bent to avoid label
+    renumbering. Relabel batches are bookkeeping under (p), done with hB4's wrapper script. So hB4 adds CLine3's
+    self-checking operator= (the original had it: player_updateai) and relabels its 13 users; hA7 then lands
+    player_updateai and player_respawn.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
