@@ -386,6 +386,18 @@ Matching continues as mE on the budget lead.
    code. Reopen it for row 50? Coordinator's suggestion: yes. This reverses a maintainer ruling, so it waits for
    the maintainer.
 
+hA10 done 12-07 (dd5b46c8..3f0dc3f1: one MotionKey; static_obj_setpos/scale/pathbegin/type/dtor/commit/attempt/
+setlight; hearingvolume on CHearingVolume.h; objcreate_* and Tank_object; layout tables regenerated, 90 -> 79 conflicts).
+Relaunched as hA11.
+Coordinator decisions on hA10's questions (reversible):
+(am) CStaticObject's size is settled by allocation evidence (the `new` size in staticobjfactory / the factories, and
+     where derived classes' first members start). Until that is checked, 0x280 stays; hA11 checks it first.
+(an) Mangled names are evidence of the original's names: m_keys points to a nested `CStaticObject::MotionFrame` (a real
+     nested struct with MotionKey's layout, since a typedef wouldn't mangle that way), if every user stays byte-exact.
+(ao) Base-at-offset-0 casts: between classes that really derive from each other, write static_cast (or the implicit
+     upcast), which is right on the PC too; a cast between unrelated types that assumes the layout goes into
+     pc-hazards.md.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
