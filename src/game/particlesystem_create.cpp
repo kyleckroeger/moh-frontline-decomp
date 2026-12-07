@@ -80,7 +80,7 @@ public:
     virtual int Render(CDmaPacket&, void*);
     virtual ~CPropertyParticleSystem();
     virtual void Link(CDmaTag*, CDmaPacket&);
-    virtual unsigned char GetRenderType() const;
+    virtual int GetRenderType() const;
     virtual int GetSeed() const;
     virtual int GetEmmisionRate() const;
     virtual int GetEmmisionDelay() const;

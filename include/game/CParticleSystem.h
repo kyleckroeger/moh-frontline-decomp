@@ -49,7 +49,7 @@ public:
     virtual bool IsMoving() const;
     virtual bool HasRotation() const;
     virtual ShapeFile* GetTexture() const;
-    virtual unsigned char GetRenderType() const = 0;
+    virtual int GetRenderType() const = 0;
     virtual int GetSeed() const = 0;
     virtual int GetEmmisionRate() const = 0;
     virtual int GetEmmisionDelay() const = 0;
@@ -83,7 +83,7 @@ public:
     virtual void SetParticleAcceleration(CVector3);
     virtual void SetFogEnable(bool);
     virtual void UpdateSystem(float);
-    virtual void RenderSystem(CDmaPacket&);
+    virtual bool RenderSystem(CDmaPacket&);
     virtual void UpdateBoundingBox();
     virtual bool IsVisible(CDrawContext&);
     virtual void ValidateBoundingBox(bool);
