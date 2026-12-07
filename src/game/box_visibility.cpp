@@ -19,11 +19,7 @@ inline double fabs(double x) { return __fabs(x); }
 
 #include "game/CPlane.h"
 
-class CCamera {
-public:
-    unsigned char unknown00[336];
-    CPlane m_planes[6];
-};
+#include "game/CCamera.h"
 
 #include "game/CDrawContext.h"
 

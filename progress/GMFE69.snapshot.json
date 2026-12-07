@@ -540,7 +540,7 @@
     "src/game/box_setters.cpp": "d0449043663611ca53a5dfc527cda94358a8093e8285738d285d4b3b4b35c48c",
     "src/game/box_sphere.cpp": "291ed26c24d41022249a07cf1c3815b5eda934dadd4ebd8f809d31844d6dcf78",
     "src/game/box_testtriangle.cpp": "6e53b407bc96bf60d28ba61e697fc4b4f8fa1d52f82d32262df1f4aea0671a46",
-    "src/game/box_visibility.cpp": "911a5517e4ede0f416bc7013c54952ceccb63e5ebbc0c80b42016693cc2c296d",
+    "src/game/box_visibility.cpp": "d70d8fb5c3abe46058c616ac15f0e67a3b6ef9faa178723bb2bbb5fe46dd2688",
     "src/game/bsbifunc.cpp": "6c8a49dfa9b726e9aeb6b902b29e9cb8fa6439835e7ad794982fe51cc7143063",
     "src/game/bsbifunc_aemsvalues.cpp": "383bf42ba27fc516db1f68e9af0272e233b8e413fa99ff431f860495a406355f",
     "src/game/bsbifunc_ai.cpp": "45492b3eaa907f329b32e04f33333e87ba1272dc11f8ca0a6e232209eedb6e47",
@@ -39730,8 +39730,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "6d475cd7a689d6e1ddcffe076de75695291c2daa28f5b7f96e6614385ba662ec",
-      "linked_sha256": "779bb820ae4782fcaa9faa820115ff651b391d027339c5cdc60ddea0bc084fc0"
+      "object_sha256": "c0ce24385b6b085fde86f264ae2ff34e79b82071f1be38a2e3dbe9bbf987d782",
+      "linked_sha256": "6f96f1cfdbff69bf19ae2bc22ec84a6358c884f91164c5e5ce1e1e65fbdc0940"
     },
     {
       "id": "cdbgeom_triangle_line",

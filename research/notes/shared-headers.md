@@ -2872,3 +2872,29 @@ copies that only the player.cpp merge places. Details: scratch/port1/hC3/notes.m
   now fills the command member by member (same bytes). DetectSlowCollisions returns bool (scene_update's caller tests
   the low byte; scene_query's result local becomes bool, same bytes), resolving the int/bool disagreement.
   header_change: 81 CScene.h users unchanged.
+- hA12 batch 14: box_visibility onto CCamera.h (its 6-plane CCamera view gone; hC3 had moved it onto CPlane.h).
+
+### Where hA12 stopped (2026-12-07)
+Landed (image identical; hashes in research/log/autopilot.md): player_beginupdate under (at); (au) project_build file
+duplicates as stripped objects (test) + AIFilter_soldier_dtor; scene_visit, scene_query, scene_fast, scene_cmppairs,
+scene_update, bsbifunc_grenade/_setobjinfo/_explosion, objcreate_collvol/_german onto CScene.h (FindExclusion,
+ProcessCommands z3; Matches, InvolvesBullet header inlines; SModCommand a plain struct; DetectSlowCollisions bool);
+hierobject, bsbifunc_mpprompt, bsbifunc_hiermap onto CStaticObject.h (IsMoving inline); Soldier_object_bounds,
+bsbifunc_getpropbyid, AIObject_visionseek, particlesystem onto ISceneNode.h; bsbifunc_movewalk onto CAIFilterObject.h;
+box_visibility onto CCamera.h. Own views now: CScene 7, ISceneNode 17, CStaticObject 3, CPlayerObject 7,
+CAIFilterObject 2, CCamera 3, IMovingSceneNode 6, UserInterface 1.
+Left (details: scratch/port1/hA12/notes.md):
+- Most remaining ISceneNode/IMovingSceneNode/CPlayerObject views sit in units with their own CVector3 view (Moh2,
+  bsbifunc_makenoise/_bi, Soldier_object_attach, projectilebullet, AIFilter_collisiondist/_linechecks, thrown_obj,
+  thrownbullet: item 5); listed for hC3. thrown_obj compiles with all three classes moved; only ConstrainVelocity's
+  CVector3 code differs.
+- player_begincrouch: SetAxis's inlined CLine3::operator= addresses the vectors through r31 instead of r30+0x1c0;
+  needs a CLine3/CVector3 copy form (hC3). CVolCapsule GetAxis/SetAxis/GetRadius patch saved.
+- CCamera/camera: CFrustum is a real class (Set/Transform symbols) and camera.cpp's view holds it as a member, but a
+  CFrustum member in CCamera.h makes player_ctor emit a weak __dt__8CFrustumFv the original lacks; CCamera.h keeps
+  CPlane m_planes[10]. scene_draw also waits on this.
+- CScene: proxtrig_messages/explosion_dtor (m_world as CWorldObject*: no CWorldObject.h), scene_reset (12-word zero
+  loop over +0x18..+0x48), scene_dtor/skybox (RTTI record order changes on ISceneNode.h), scene_rmextents/
+  scene_list_reserve (SExtent), bsbifunc_getobjinfo (CAIDoodad view).
+- bsbifunc_mmg (z5); player_fastvec, player_vec_sub/_add (player.cpp merge, z5).
+- Layout tables (views.json, classes.tsv, conflicts.tsv) not regenerated this run.
