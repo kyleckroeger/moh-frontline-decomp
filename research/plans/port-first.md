@@ -570,6 +570,19 @@ Run 3 (12-07 morning, maintainer awake, Q17 = (B)): hB14 (non-gated header lefto
 only after hC6's (B) landing, rebased onto it. When hC6 ends, its slot goes to mH (player.cpp merge); when hB14 ends, its
 slot goes to hA15 (the hA line's question-17-gated units).
 
+hC6 landed question 17 (B) in a590eb3c (U4, 121 files), then 7037e322 and af0f4351 (the 6 unblocked units incl.
+player_begincrouch).
+mG done 12-07 (no landing): bsbifunc.cpp is 86 units in 3 contiguous runs, split by row 90 DoTargetCheck and row 89
+BIFunc_PlayerScreenFlash. The staged merge of run C (20 units incl. __sinit, 17,744 B) is verified in its worktree
+(scratch/loop11/mG/merge.patch, land.sh). It couldn't land because test_data_tables needs research/data/bif_crc_array.cpp
+line 8 pointed at bsbifunc_death.json (an edit the agent was denied). That waits for the maintainer.
+Coordinator decisions on mG's questions (reversible):
+(bq) The block header's strings as unreferenced static const arrays (instead of the discarded BsbifuncBlockStrings
+     function) are accepted, the same family as dwi_prime_list/s_record. docs/Remaining.md gets updated at landing.
+(br) The +166 B of unowned .rodata from pooling the merged unit's .rodata is accepted for now. data_strip/port_unit
+     learning to place the tail of a pooled section is a tools backlog item, to be done before the run B stage.
+Slot passed to mH (player.cpp merge), since (B) has landed.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
