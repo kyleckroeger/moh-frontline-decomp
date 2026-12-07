@@ -1,0 +1,16 @@
+# CCDBVolBox::TestCollision(const CTriangle&, CCollision&, bool) (row 32, 0x8006e0b0)
+
+## mN2, loop12 2026-12-07: 445 -> 438 on the shared headers
+
+- Structure: already aligned with the original block by block (same length 964, blind diff 0); every differing line
+  is a register colour. nmap (FPR): STUCK, 271 mismatching nodes, no single conflicting edge.
+- Respelled onto CCDBVolBox.h (CVolBox.h members m_halfWidth/Depth/Height, m_basisX/Y/Z); CTriangle stays a local
+  class (no shared header defines its body yet). Same code: 445.
+- Callee-saved FPRs: the original holds dx..gz in f30..f22 in natural order (dx f30, dy f29, dz f28, fx f27, fy f26,
+  fz f25, gx f24, gy f23, gz f22), best in f19, a late fabs value (frsp at 461, likely a b-term) in f31, member
+  loads hoisted into f14-f17/f20/f21. Named float locals colour in declaration order (first declared -> f31).
+  Declaring dx..gz in natural order: 452-473; with best declared before dx (taking f31) and b1e1 last: 438, dx..gz
+  exact. best still f31 (orig f19); moving best after gz with a b-term before dx: 440-444. Single-move climb over the
+  39 declarations from 438 (scratch/loop12/mN2/climb32.py): no improvement.
+- Left: best's colour (f19) and the f31 b-term, the hoisted member-load temps (f14-f21), and the volatile colours
+  that follow them. Probes: scratch/loop12/mN2/r32/.
