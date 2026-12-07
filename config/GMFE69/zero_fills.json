@@ -1,3 +1,18 @@
 {
-  "zero_fills": []
+  "zero_fills": [
+    {
+      "unit": "compartment",
+      "section": ".data",
+      "object": "__vt__10ISceneNode",
+      "size": 220,
+      "compiled_sha256": "a57bc42310bf93f203c181a539464000c3c268abfd6befadab4df0c136fc15d4"
+    },
+    {
+      "unit": "compartment",
+      "section": ".data",
+      "object": "__vt__7IVolume",
+      "size": 76,
+      "compiled_sha256": "4f3d75fe692782b71ddd1b01fd948618ddad48c23b69649e5e438b0fb5f0a685"
+    }
+  ]
 }

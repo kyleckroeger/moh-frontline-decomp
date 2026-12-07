@@ -648,6 +648,27 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   key-function table's ones right before the key function. RTTI `@N` labels number in that same order. Probe: a
   function `{ CUcodeRenderBin u; CVolBox b; }` placed just before ~CCompartment requests IVolume's and then
   CUcodeRenderBin's table (destructors run in reverse) and reproduces compartment.cpp's .data object order exactly.
+- **A base's weak destructor right after a derived class's member = that class's OUT-OF-LINE constructor, stripped**
+  (mK, compartment.cpp; same form as staticmesh.cpp's CMSHMatBin(int) and hwvideodisplaylist.cpp above). Under
+  `-Cpp_exceptions on` a non-inline constructor defined in the TU gets an exception clean-up for each base it has
+  constructed, which references the bases' destructors AS FUNCTIONS, so the weak base destructors (nearest base
+  first: ~CPTMaterial, then ~CRenderBin) are emitted right after that constructor. Deferred mode still inlines the
+  constructor into its callers and the original linker strips the unused copy, so in the image the weak base
+  destructors follow the function compiled just before it (the one defined just after it in source). Nothing else
+  requests them early: neither the derived class's own weak destructor (which inlines the bases' and stores their
+  vtables), nor its keyed or weak table, nor an in-class inline constructor (that requests them only at its inlined
+  call sites, e.g. CCompartment::Init). Tell-tale: the base destructor sits apart from its table's other weak
+  functions (compartment.cpp's ~CUcodeRenderBin at 0x80074304, its Link__15CUcodeRenderBin with the end-of-TU
+  tables at 0x80076e14). The early request also orders the end-of-TU weak tables (reverse order of first reference),
+  so compartment.cpp's .data needs it: `CCPTMatBin::CCPTMatBin(int)` defined just above `CCPTMatBin::Render` and
+  `CCptShadowBin::CCptShadowBin(CRenderBin*)` just above `CCptShadowBin::Render` put ~CPTMaterial/~CRenderBin
+  and ~CUcodeRenderBin at the original positions, give the original .data object order (ISceneNode, IVolume,
+  CUcodeRenderBin, CRenderBin, CPTMaterial, then the keyed bins) and a byte-exact `__sinit_compartment_cpp` with
+  every other tail function unchanged (scratch/loop11/mK/k1.cpp = mI2's t4.cpp plus those two definitions; the
+  two constructors are linker-stripped functions of the unit). Probe scratch/loop11/mK/p/c1.cpp vs c2.cpp: `D(int)`
+  out of line puts ~M, ~B after `__ct__1DFi`; in class they come after the caller that inlines it. Image survey:
+  20 weak destructors sit right after another class's function; MSHMaterial after CMSHMatBin::Render is the
+  same case (landed), the fast_vec/list ones are ordinary first-reference copies.
 - **The original linker zero-filled two weak duplicate tables in place** in compartment.cpp's .data: 0x80183b04..
   0x80183c2c (0x128 bytes, no symbol) = __vt__10ISceneNode (0xdc) + __vt__7IVolume (0x4c), between ISceneNode's
   base lists and CUcodeRenderBin's. Elsewhere (staticmesh's CUcodeRenderBin) it removed them. data_strip can only
@@ -663,6 +684,15 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   had requested ISceneNode's table first), so only the whole-file merge (row 60 DrawNode) reproduces the order
   without a probe; the weak fast_vec<CLight*> copies of the tail span are likewise instantiated only by head code
   (`template class` emits none of a class's in-class inline members).
+  LANDED (mK, 2026-12-07): unit `compartment` (src/game/compartment.cpp; the old 192-byte `compartment` unit is now
+  `compartment_shadows`) places the sinit, the file's .data (ISceneNode's and IVolume's tables as zero_fills.json
+  entries) and its .bss; .rodata/.sbss/.sdata2 pooled. Every other compiled function is a file duplicate (the head
+  code: DrawNode draft, IntersectNode, DrawNodeShadows, the bins) or a weak duplicate; the two out-of-line bin
+  constructors and fast_vec<int>'s destructor are linker-stripped. port_unit left five things to fix by hand: the
+  file statics that only file-duplicate code uses (g_CurrState, g_SharedCompartmentSize, g_pRenderList, g_pScreen,
+  g_pFrustum and the static IntersectNode) go in externals + local_externals at the file record's addresses (and
+  the SDA ones in sda_externals), not undefined_in_discarded_code; a draft's invented global name in discarded code
+  (g_pFrustumDN) must become the original's name, since every SDA21 external needs an original definition.
 - **Deferred mode: the order of the end-of-TU tables and RTTI records** (mH/mH2, player.cpp 0x8009c6fc-0x800a7970,
   30 units -> 1). Weak (on-demand) virtual tables are emitted after all code, in REVERSE order of their first
   reference during code generation (which runs in image order): moving the constructor to first codegen moved

@@ -34,5 +34,4 @@ consistent	1.000	1.000	21	376	Rotate__7CMatrixF8CVector3f	True	0	0	research/draf
 consistent	1.000	1.000	35	280	GetExtents__7CVolBoxCFR8CVector3R8CVector3	True	0	0	research/drafts/GetExtents.800c13b4.cpp	m1_opening@8829b085
 consistent	0.986	1.000	44	1700	SNDVOICEI_alloc__FiiPiii	True	0	0	research/drafts/SNDVOICEI_alloc.8015d530.c	route_menu@0dbff464
 consistent	0.979	1.000	102	2308	TestCollision__7CVolBoxCFRC11CVolCapsuleR10CCollisionb	True	0	0	research/drafts/TestCollision.800c290c.cpp	m1_opening@d7c30d57
-consistent	0.866	0.975	None	1128	__sinit_compartment_cpp	True	0	0	research/drafts/compartment_init.cpp	route_menu@38caa3f4
 consistent	0.770	1.000	543	4532	RenderSystem__15CParticleSystemFR10CDmaPacket	True	0	0	research/drafts/particlesystem_render.cpp	

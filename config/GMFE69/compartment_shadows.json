@@ -1,0 +1,110 @@
+{
+  "id": "compartment_shadows",
+  "source": "src/game/compartment_shadows.cpp",
+  "category": "reconstructed_game",
+  "compiler_family": "GC",
+  "compiler_version": "1.3.2",
+  "compiler_flags": [
+    "-nodefaults",
+    "-proc",
+    "gekko",
+    "-align",
+    "powerpc",
+    "-enum",
+    "int",
+    "-fp",
+    "hardware",
+    "-Cpp_exceptions",
+    "on",
+    "-O4,p",
+    "-inline",
+    "auto",
+    "-pragma",
+    "cats off",
+    "-pragma",
+    "inline_max_total_size(6300)",
+    "-nosyspath",
+    "-RTTI",
+    "off",
+    "-str",
+    "reuse,readonly",
+    "-use_lmw_stmw",
+    "on",
+    "-fp_contract",
+    "on"
+  ],
+  "include_dirs": [
+    "include/dolphin-sdk/libc",
+    "include"
+  ],
+  "strip_unused": false,
+  "source_root": "src/game",
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80074c08",
+      "size": 192,
+      "type": 1
+    },
+    {
+      "name": "extab",
+      "address": "0x8000bbec",
+      "size": 8,
+      "type": 1
+    },
+    {
+      "name": "extabindex",
+      "address": "0x80012ad0",
+      "size": 12,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "IsVisible__12CCompartmentCFR12CDrawContext",
+      "address": "0x80074c08",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "IsDrawEnabled__12CCompartmentCFv",
+      "address": "0x80074c10",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SetShadowTexture__12CCompartmentFR8CTexture",
+      "address": "0x80074c18",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "DrawShadows__12CCompartmentFR12CDrawContext",
+      "address": "0x80074c28",
+      "size": 160,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "DrawNodeShadows__12CCompartmentFR7CPTNodeR16CCharacterShadow": "0x80074438",
+    "g_CptShadowBin": "0x801d50c4",
+    "g_bShadowSet": "0x8034e999",
+    "g_config": "0x80196a80",
+    "g_pCurrentShadow": "0x8034e99c"
+  },
+  "undefined_in_discarded_code": [],
+  "discarded_functions": [],
+  "upstream": {},
+  "local_externals": [
+    "g_CptShadowBin",
+    "g_bShadowSet",
+    "g_pCurrentShadow"
+  ],
+  "discarded_local_functions": [],
+  "sda_externals": [
+    "g_bShadowSet",
+    "g_pCurrentShadow"
+  ],
+  "original_file": "compartment.cpp",
+  "original_file_index": 3422
+}

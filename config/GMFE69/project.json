@@ -393,7 +393,7 @@
     "Screen.json",
     "attachobject.json",
     "animated.json",
-    "compartment.json",
+    "compartment_shadows.json",
     "Tank_object.json",
     "player.json",
     "UIStudio.json",
@@ -940,7 +940,8 @@
     "float.json",
     "mbdefault.json",
     "random.json",
-    "box_extents.json"
+    "box_extents.json",
+    "compartment.json"
   ],
   "progress": {
     "code_bytes": 1414572,

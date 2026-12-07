@@ -13,6 +13,7 @@ struct CLightPoolEntry {
 };
 
 struct CLightPool {
+    CLightPool() : m_data(0), m_used(0), m_free(0), m_capacity(0), m_count(0) {}
     void Init(int capacity) {
         m_capacity = capacity;
         m_data = m_storage;
