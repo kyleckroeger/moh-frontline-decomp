@@ -595,6 +595,22 @@ Coordinator decisions on mF's questions (reversible):
      matching once U4 landed, so it is covered by Q16.
 Relaunched as mF2 (row 4 via the tail unit).
 
+mH done 12-07 (no landing): the player.cpp merge (30 fragments + InitMultiplayer) compiles with every function's code,
+the .text order, .data and nearly all of .rodata exact. Left: three RTTI names come out in the order CPlayerObject,
+CFadeOut, CFaderControl instead of CFadeOut, CFaderControl, CPlayerObject; then port_unit/one_unit, .bss, and
+header_change on CPlayerObject.h. Relaunched as mH2.
+Coordinator decisions on mH's questions (reversible):
+(bu) Per-file inlining flags follow the file's evidence (ruling 13): player.cpp may use `-inline on,deferred` plus the
+     (ap) budget, because MathFunClamp is called out of line 11 times in the original.
+(bv) Declaration order of overrides in a shared header is free when the vtable layout is unchanged. CPlayerObject.h
+     may declare SetCollisionId first and define it inline after the class (in the header, so other units keep
+     inlining it; verify all includers). The merged player.cpp may define BSGO_Basic::Destroy/GetScriptData inline
+     where the original's emission shows them; (y) is about placing weak copies, and the merge is the placement.
+(bw) The GelziabarStone stub falls under the 10-29 approval of linker-stripped stub subclasses; the minimal
+     `return true;` body is accepted, with a comment that the body is unknown and the code is stripped.
+(bx) The merged unit owns the file's statics: mH2 may edit research/data/bss/player.cpp and research/data/init/player.cpp
+     (as mF2 may for compartment). If the permission check blocks that, it reports and doesn't work around it.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
