@@ -867,6 +867,16 @@ Coordinator decisions (reversible):
      ((de) cast family; no storage or code). Flagged to the maintainer because the choice comes from search, not meaning.
 Row 86 has ~417 lines left (quad adds' operand order, setup block 2, inner loop); the slot is left free for now.
 
+mN3 done 12-07 (276220a4): row 66 FindIntersection draft 194 -> 137 (proof mark dropped); row 45 stays 46.
+Coordinator decisions (reversible):
+(du) `sep = radius; sep = sqrtf(sq) - sep;` (reusing the out-reference as a first web, same operations) is in the
+     (cy)/(db) family, provided it adds no instructions.
+(dv) Row 66's dead kP.z constructor argument (all later reads use the named fPz) is accepted like Q4: it emits no code.
+Tool follow-up for the next tools agent: move scratch/loop12/mN3/fitFg.py's RI=<record> option and guarded check into
+research/tools/alloc/fitF_greedy.py.
+Run 5 ended 12-07 afternoon: row 85 landed (96.54%); drafts improved: 86 543 -> 417, 45 86 -> 46, 32 445 -> 438,
+66 194 -> 137. Near rows dry. No agents running; next run waits for the maintainer.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
