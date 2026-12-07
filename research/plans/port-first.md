@@ -456,6 +456,14 @@ CPlane gains GetDistance/Dist; own views CAIFilterRealVector3 18 -> 3, CAIFilter
    member access reads `v.d.v[0]` instead of `v.x`. (B) unblocks player.cpp's CVector3 side; under (A) player.cpp
    keeps its own CVector3 view. Landing (B) needs the 3 changed units re-matched first; hC5 tries that in a worktree
    (no landing). Coordinator suggestion: (B), if hC5 brings the 3 back.
+   hC5 DONE (worktree only, scratch/port1/hC5/: fix3.patch, unionB_fix3_full.patch, run2.txt): all 3 are exact again and
+   all 340 current CVector3.h includers pass one_unit on U4, with no added storage, slots or code. The forms:
+   - turn_cb stores through `CVector3XYZW& t = target.d.c;` (the Q14 reference-local form);
+   - the AIFilter_soldier_update copy chains become copy constructions;
+   - animmorph drops the 11-12 Assign helper for `CVector3 left = view;`, with extab labels relabelled under (p).
+   (B) is landable on the byte-exact rule. The landing re-runs the rewrite on the then-current tree, redoes the 6
+   unit moves and lands at a quiet moment under the lock (about 1-2 h for one agent). Coordinator suggestion: (B).
+   Waiting for the maintainer.
 
 hB9 done 12-07 (2c2f100c..9bc218d3: CPlayerWeaponObject vtable placed in player_weapon_object_head; CLightVolumeManager
 24 bytes; CSoundTable.h, IStudio.h, CUserMessageTable.h, CMemoryCard.h; CShellMenu.h, 6620 bytes, 52 of 75 views).
