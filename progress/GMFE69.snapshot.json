@@ -901,7 +901,7 @@
     "src/game/soundtable.cpp": "819113878f1a7ef9be644517ae8e80cd6ddb1fc7b2d969dd1e1ecd1c0dea8085",
     "src/game/sphere.cpp": "312ad56ddec81e9283e659ceb77f543a69ffd9fc6f7ed2d677887e8e237dac9a",
     "src/game/sprite.cpp": "eb64507584724c226f3e1fd42c8b8438b660ed0455aaf8b3f8730879f967e89c",
-    "src/game/static_obj_anim.cpp": "962dd5cb88f9a7c601b6414f53c9e84970fe372e658c91b403c76808f59ca53c",
+    "src/game/static_obj_anim.cpp": "57f765d181265402eaee88cd66e39733e06c29641b2c390b83c9667cf95a0281",
     "src/game/static_obj_attempt.cpp": "91a7c8fc70c5ab5af90abaa8f594c231d64acf92dcc98da910df7e35bcfb2182",
     "src/game/static_obj_bounds.cpp": "341644f75e86b6f5221f4bb5ab75d1ab9943beb81eea631ee2228f311006ad1e",
     "src/game/static_obj_collisionid.cpp": "40427a85188b0794374b7f57b76be33f9fe257ccbd3381dd4390e237935ab176",
@@ -912,7 +912,7 @@
     "src/game/static_obj_rows.cpp": "0267544d3e01ebf0a366436f4768b379760aab2e84b4ae6aeb04110a5aa4a141",
     "src/game/static_obj_scale.cpp": "5042672ac73328a474e76555f4f37c60ccedc87145ae71342d7b466015aa630d",
     "src/game/static_obj_setlight.cpp": "dd54754c12dbedd281fc4360fcc6f332dc46bfc8c476e854fe54e28c95c02127",
-    "src/game/static_obj_setpos.cpp": "db612981905f8b3253ef2dc761e17754c112d06e26abe5fea162227b3884ff02",
+    "src/game/static_obj_setpos.cpp": "6293a78d6b0fc06c721b243c06c9bf2c88c3cd3da29ae451a93d3807e8e358bb",
     "src/game/static_obj_type.cpp": "12d0159b126988ccda29a522e70b079128a226be454383009694637e1a6302be",
     "src/game/staticmesh.cpp": "cb2751f9f0ef6af02b640e1f6c7a1c6fa741e02f1f690ec6b8b4964f221742db",
     "src/game/staticobjfactory.cpp": "d064d20a7cae897bc668f6229b7ab5755a48390e7e5e9afc58a10a0b0730c735",
@@ -1329,7 +1329,7 @@
     "include/game/CSoldierObjectWeapons.h": "21c8160eae24692814ef3c97119c13c66dadd095648a999fc92676a54ce08f9f",
     "include/game/CSprite.h": "711b587390edc756ca930d6a9fc2b3647e38cd9510b15e6a8ccd0d4e13292695",
     "include/game/CStaticMesh.h": "fb27645c945c1562b558f79b3dfc07d3b34bf52e0d9e465ac2d4ad854e16f6c0",
-    "include/game/CStaticObject.h": "5d11fcc0cac3d3282f5be52d0476848a8f5698dda3ae64197123f8604bc6fb66",
+    "include/game/CStaticObject.h": "bf6653e1b9a2243bc3a7b8d8412cf1c2d2c1f439e1322d85a65af71646ed0fbb",
     "include/game/CTexture.h": "0643aad884c7d3ef02a2596c05e2a0cd8c78eb2759766b259d949b9a8db303e9",
     "include/game/CTexturePack.h": "27acefc24fbe77828e980b657e99cd46c30a55bc469dd629f8ed425af52cb831",
     "include/game/CUcodeRenderBin.h": "b0260bd71cf0a7cdf7c5d8bad4d697b4fc5e2129035c03778f1eb93a62cc2dbe",
@@ -22862,8 +22862,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "3a9c382b081cc4553a283789b4225e60f796409d1f2c7a35f6784bea8bcee9f9",
-      "linked_sha256": "95c8350848983d023181214783e425bbc69f3fb2350eab5770f14046575cbad9"
+      "object_sha256": "51a770047fa8cad63f04d836f610068db7dcb834cb206837e367d047e9582af3",
+      "linked_sha256": "3f01f0fd81388e650cd5be9c0e3df828742fdbb536f0bab07e594cba2d74f6e0"
     },
     {
       "id": "player_tm",

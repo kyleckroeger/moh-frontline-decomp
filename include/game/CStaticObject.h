@@ -28,7 +28,7 @@ class CStaticMesh;
 class CThrownObject;
 class CWeapon;
 class CTankObject;
-struct MotionKey;
+struct MotionKey;  // game/MotionData.h (32 bytes: CVector3 m_position, CQuaternion m_rotation)
 
 #ifndef GAME_EBSEVENTENUM
 #define GAME_EBSEVENTENUM
@@ -168,7 +168,7 @@ public:
     bool m_scriptValue : 1;
     bool m_transformDelta : 1;
     bool m_animMove : 1;
-    bool m_flag1e0_02 : 1;
+    bool m_reverse : 1;      // PlayAnimation: a negative speed over a descending range (static_obj_setpos)
     bool m_damageable : 1;
     bool m_noSteer : 1;
     bool m_dumped : 1;
@@ -183,7 +183,7 @@ public:
     int m_frameCount;
     float m_animTime;
     int m_ticksPerFrame;
-    int m_drawMode;
+    int m_animFrame;         // the current frame (PlayAnimation starts it at m_animStart; static_obj_anim steps it)
     int m_keyEvent;
     int m_startKey;
     int m_lastKey;

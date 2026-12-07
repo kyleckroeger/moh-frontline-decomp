@@ -9,143 +9,50 @@
 // (a CMatrix at +64). The animation fields and flag bits are inferred. The file
 // name is this project's; the original record is static_obj.cpp and the functions
 // around these are not reconstructed. CStaticObject and CMatrix's methods are named by
-// the mangled symbols; CStaticObject is an inferred non-virtual view with only the
-// transform declared, the bodies are inferred from the calls, and the by-value
-// row getters are inferred inline helpers.
-//
-// CVector3 view: four floats, 8-byte aligned, overlaid with two doubles. The
-// union is inferred from the code, not the original declaration: vectors are
-// copied as two lfd/stfd pairs, which an implicit copy through the double pair
-// reproduces.
+// the mangled symbols; CStaticObject is the shared header's and the motion keys are
+// MotionData.h's MotionKey; the bodies are inferred from the calls, and the by-value
+// row getter is an inferred inline helper.
 #include "game/CVector3.h"
 
-
-class CMatrix {
-public:
-    CMatrix& operator=(const CMatrix&);
-    void Orthonormalize();
-    void RotateX(float);
-    void RotateY(float);
-    void RotateZ(float);
-    void Rotate(CVector3, float);
-    void Translate(CVector3);
-    void SetRight(CVector3);
-    void SetFront(CVector3);
-    void SetUp(CVector3);
-    void SetPos(CVector3);
-    void Multiply(const CMatrix&, const CMatrix&);
-    void Ident();
-
-    CVector3 right;
-    CVector3 forward;
-    CVector3 up;
-    CVector3 position;
-};
-
-struct BPDLightVolume;
+#include "game/CMatrix.h"
 
 
-enum EBSEventEnum {};
-
-#include "game/CQuaternion.h"
+#include "game/MotionData.h"
 
 
-// A motion key (inferred): position, then rotation.
-struct StaticMotionKey {
-    CVector3 position;
-    CQuaternion rotation;
-};
+#include "game/CStaticObject.h"
 
-class CLightVolumeManager {
-public:
-    BPDLightVolume* GetVolume();
-    void RemoveVolume(BPDLightVolume*);
-    void AddVolume(BPDLightVolume*);
-};
-
-class CStaticObject {
-public:
-    void StopMotionPlayback();
-    void StartMotionPlayback(int, int, EBSEventEnum);
-    void PlayAnimation(int, int, int, EBSEventEnum);
-    BPDLightVolume* GetLightVolume();
-    void ExitLightVolume(BPDLightVolume*);
-    void EnterLightVolume(BPDLightVolume*);
-    void SetBasis(CVector3, CVector3, CVector3);
-    void SetPosition(CVector3);
-    void SetTMLocalToWorld(const CMatrix&);
-
-    CVector3 UpRow() const { return m_tm.up; }
-    CVector3 ForwardRow() const { return m_tm.forward; }
-    CVector3 RightRow() const { return m_tm.right; }
-    CVector3 PositionRow() const { return m_tm.position; }
-
-    unsigned char unknown00[64];
-    CMatrix m_tm;
-    unsigned char unknown080[160];
-    CVector3 m_motionPosition;
-    CVector3 m_savedPosition;
-    CQuaternion m_motionStart;
-    CQuaternion m_motionRotation;
-    unsigned char unknown160[32];
-    CQuaternion m_rotation;
-    unsigned char unknown190[80];
-    unsigned char m_flag80 : 1;
-    unsigned char m_flag40 : 1;
-    unsigned char m_flag20 : 1;
-    unsigned char m_flag10 : 1;
-    unsigned char m_flag08 : 1;
-    unsigned char m_flag04 : 1;
-    unsigned char m_reverse : 1;
-    unsigned char m_flag01 : 1;
-    unsigned char unknown1e1[27];
-    EBSEventEnum m_event;
-    int m_start;
-    int m_end;
-    int m_frameCount;
-    unsigned char unknown20c[4];
-    int m_speed;
-    int m_frame;
-    EBSEventEnum m_motionEvent;
-    int m_motionFrame;
-    int m_motionEnd;
-    int m_motionKeyCount;
-    unsigned char unknown228[8];
-    int m_motionKey;
-    unsigned char unknown234[20];
-    StaticMotionKey* m_motionKeys;
-    unsigned char unknown24c[20];
-    CLightVolumeManager m_lightVolumes;
-};
+// view-only helper (ruling 11; inline in the original): the transform's position row, by value
+static inline CVector3 PositionRow(const CStaticObject* o) { return o->m_matrix.pos; }
 
 void CStaticObject::StopMotionPlayback() {
-    m_flag04 = 0;
+    m_animMove = 0;
 }
 
 void CStaticObject::StartMotionPlayback(int frame, int end, EBSEventEnum event) {
-    if (!m_motionKeys)
+    if (!m_keys)
         return;
     if (frame < 0)
         frame = 0;
-    if (frame >= m_motionKeyCount)
-        frame = m_motionKeyCount - 1;
+    if (frame >= m_keyCount)
+        frame = m_keyCount - 1;
     if (end < 0)
         end = 0;
-    if (end >= m_motionKeyCount)
-        end = m_motionKeyCount;
-    m_motionFrame = frame;
-    m_motionKey = frame;
-    m_motionEnd = end;
-    m_motionEvent = event;
-    m_motionStart.SetFromMatrix(m_tm);
-    m_savedPosition = PositionRow();
-    if (!m_flag08) {
-        m_motionRotation = m_motionKeys[m_motionKey].rotation;
-        m_motionPosition = m_motionKeys[m_motionKey].position;
-        m_motionRotation.GetMatrix(m_tm);
-        m_tm.SetPos(m_motionPosition);
+    if (end >= m_keyCount)
+        end = m_keyCount;
+    m_startKey = frame;
+    m_key = frame;
+    m_lastKey = end;
+    m_keyEvent = event;
+    m_keyRotation.SetFromMatrix(m_matrix);
+    m_keyOffset = PositionRow(this);
+    if (!m_transformDelta) {
+        m_rotation = m_keys[m_key].m_rotation;
+        m_position = m_keys[m_key].m_position;
+        m_rotation.GetMatrix(m_matrix);
+        m_matrix.SetPos(m_position);
     }
-    m_flag04 = 1;
+    m_animMove = 1;
 }
 
 void CStaticObject::PlayAnimation(int speed, int start, int end, EBSEventEnum event) {
@@ -166,11 +73,11 @@ void CStaticObject::PlayAnimation(int speed, int start, int end, EBSEventEnum ev
         end = 0;
     if (end >= m_frameCount)
         end = m_frameCount;
-    m_speed = speed;
-    m_start = start;
-    m_frame = start;
-    m_end = end;
-    m_event = event;
+    m_ticksPerFrame = speed;
+    m_animStart = start;
+    m_animFrame = start;
+    m_animLast = end;
+    m_animEvent = event;
 }
 
 BPDLightVolume* CStaticObject::GetLightVolume() {
@@ -186,17 +93,17 @@ void CStaticObject::EnterLightVolume(BPDLightVolume* volume) {
 }
 
 void CStaticObject::SetBasis(CVector3 right, CVector3 front, CVector3 up) {
-    m_tm.SetRight(right);
-    m_tm.SetFront(front);
-    m_tm.SetUp(up);
-    m_rotation.SetFromMatrix(m_tm);
+    m_matrix.SetRight(right);
+    m_matrix.SetFront(front);
+    m_matrix.SetUp(up);
+    m_animRotation.SetFromMatrix(m_matrix);
 }
 
 void CStaticObject::SetPosition(CVector3 position) {
-    m_tm.SetPos(position);
+    m_matrix.SetPos(position);
 }
 
 void CStaticObject::SetTMLocalToWorld(const CMatrix& tm) {
-    m_tm = tm;
-    m_rotation.SetFromMatrix(tm);
+    m_matrix = tm;
+    m_animRotation.SetFromMatrix(tm);
 }

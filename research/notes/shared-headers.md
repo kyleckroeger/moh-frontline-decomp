@@ -2328,3 +2328,15 @@ Left for the next hA agent (details: scratch/port1/hA9/notes.md):
   gets view-only GetCurrentWeapon/GetWeapon(int) and IsReloading/FinishReloading (in CSoldierObjectWeapons.h; names
   inferred from AISoldierDoodad). Its CAISoldierObject view stays (no header yet). header_change on CSoldierObject.h
   + CSoldierObjectWeapons.h: 56 users, bsbifunc_dump and player_commit relabelled, all verified.
+
+### hA10 (2026-12-07)
+- Item 5, MotionKey: the one definition is MotionData.h's (`CVector3 m_position; CQuaternion m_rotation;`, 32 bytes);
+  setpos (StaticMotionKey position/rotation), anim, attempt and thrown_obj all agree on it. CStaticObject.h keeps the
+  forward declaration (m_keys is a pointer) with a comment naming MotionData.h; users that index keys include it.
+  static_obj_anim drops its own MotionKey. Placeholders renamed from the defining file (decision (c)): +0x1e0 bit 6
+  m_flag1e0_02 -> m_reverse (PlayAnimation's negative-speed flag, setpos's name), +0x214 m_drawMode -> m_animFrame
+  (the current frame: PlayAnimation starts it at m_animStart, static_obj_anim steps and wraps it; only anim used it).
+- static_obj_setpos onto CStaticObject.h (Stop/StartMotionPlayback, PlayAnimation, the light-volume forwards, SetBasis,
+  SetPosition, SetTMLocalToWorld): its +0x180 is m_animRotation, +0x150 m_rotation, +0x140 m_keyRotation, +0x130
+  m_keyOffset; the by-value position row is a file-local helper over m_matrix (ruling 11, as static_obj_rows). The
+  EBSEventEnum parameters go into the header's int members unchanged. 46 CStaticObject.h users verified.

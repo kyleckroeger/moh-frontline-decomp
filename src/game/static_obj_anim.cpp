@@ -26,6 +26,8 @@ class BPDLightVolume;
 
 #include "game/CStaticObject.h"
 
+#include "game/MotionData.h"
+
 
 /* inferred: the draw context's transform pointer at +192 */
 #include "game/CDrawContext.h"
@@ -38,12 +40,6 @@ public:
     virtual void Draw(CDrawContext&, int);
     virtual void unknown10();
     virtual bool IsLit();
-};
-
-/* inferred: a motion key (32 bytes): position and rotation */
-struct MotionKey {
-    CVector3 m_position;
-    CQuaternion m_rotation;
 };
 
 /* inferred: the other matrix listener, told through its slot +16 */
@@ -82,33 +78,33 @@ void CStaticObject::AnimUpdate(float dt) {
         m_animTime += dt;
         while (m_animTime >= (float)m_ticksPerFrame) {
             m_animTime -= (float)m_ticksPerFrame;
-            if (m_flag1e0_02)
-                m_drawMode--;
+            if (m_reverse)
+                m_animFrame--;
             else
-                m_drawMode++;
+                m_animFrame++;
         }
         if (m_animLast) {
-            if (m_drawMode >= m_animLast && !m_flag1e0_02) {
+            if (m_animFrame >= m_animLast && !m_reverse) {
                 if (m_animEvent != -1) {
                     TriggerScriptEvent(m_animEvent, 0, false);
                     m_animEvent = -1;
                 }
-                m_drawMode = m_animLast - 1;
+                m_animFrame = m_animLast - 1;
                 m_ticksPerFrame = 0;
-            } else if (m_drawMode <= m_animLast && m_flag1e0_02) {
+            } else if (m_animFrame <= m_animLast && m_reverse) {
                 if (m_animEvent != -1) {
                     TriggerScriptEvent(m_animEvent, 0, false);
                     m_animEvent = -1;
                 }
-                m_drawMode = m_animLast;
+                m_animFrame = m_animLast;
                 m_ticksPerFrame = 0;
             }
-        } else if (m_flag1e0_02) {
-            while (m_drawMode < 0)
-                m_drawMode += m_frameCount;
+        } else if (m_reverse) {
+            while (m_animFrame < 0)
+                m_animFrame += m_frameCount;
         } else {
-            while (m_drawMode >= m_frameCount)
-                m_drawMode -= m_frameCount;
+            while (m_animFrame >= m_frameCount)
+                m_animFrame -= m_frameCount;
         }
     }
 }

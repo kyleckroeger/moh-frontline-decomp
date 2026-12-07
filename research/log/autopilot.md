@@ -3123,3 +3123,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hB8] CSoldierObject::GetSlotWeapon; bsbifunc_grenade onto CWeapon/CPlayerObject/CSoldierObject/BSGO_Basic.h
 2026-12-07 [port hB8] CBullet SetExclusionPair/Penetrate declared only; hearingvolume onto CBullet.h
 2026-12-07 [port hB8] objcreate_german, AISoldierDoodad onto CSoldierObject.h/CWeapon.h
+2026-12-07 [port hA10] MotionKey (MotionData.h), m_reverse/m_animFrame; static_obj_setpos onto CStaticObject.h
