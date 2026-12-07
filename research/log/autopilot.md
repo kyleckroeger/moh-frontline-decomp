@@ -3207,3 +3207,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hB10] _spritepolyvert.h: UserInterface_bulletstats/_draw/_radar/_score
 2026-12-07 [port hB10] tidy: 35 redundant externs (g_Pause, g_config_keymap, g_AnimDB, g_AnimObjFactory, g_pPopUpMessageHandler)
 2026-12-07 [port hB10] CDualConfig.h (new): 7 units onto it; ConfigGC on KEYMAP.h and CUserMessageTable
+2026-12-07 [port hB11] research/tools/commit_paths.sh + tests/test_commit_paths.py (patch landings with deletes/renames)

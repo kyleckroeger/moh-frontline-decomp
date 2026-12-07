@@ -3413,3 +3413,10 @@ destructor deletes them as `(CRenderBin*)` (the original's virtual deletes); its
 +0x0d is m_active (ShellMenu_update's name; GameMessage's m_flag0d), +0x3c m_texts is a CUserMessageTable* (shellinit's
 m_messages; ConfigGC's TextTableView was that class: CopyText reads m_messages[id].m_text and m_count), +0x40 m_config
 (GameMessage's m_setting, ShellMenu_sku's m_controller). ConfigGC's KeyMapView is KEYMAP.h's KEYMAP. All 7 units moved.
+
+### Landing tool: research/tools/commit_paths.sh (hB11, 2026-12-07)
+The agents' patch-landing scripts (scratch/port1/*/land.sh) now share their commit step: research/tools/commit_paths.sh
+stages only the given paths that exist (a deletion or rename is already staged by `git apply --3way`, and `git add` of
+the vanished path failed: hB10's landDE.fail1.log) and commits exactly those paths. tests/test_commit_paths.py covers a
+rename plus a delete and checks that other staged changes are not swept in. research/tools/land.sh (whole-tree
+`git add -A` of directories) already handled deletions and is unchanged.
