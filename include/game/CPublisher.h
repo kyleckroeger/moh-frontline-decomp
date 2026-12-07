@@ -10,12 +10,7 @@
 
 #include "game/DwiHashMap.h"
 
-class ISubject;
-class IObserver;
-// A subject event (PublishEvent__10CPublisherFR8ISubject13ESubjectEvent); enumerators not known.
-enum ESubjectEvent {};
-
-typedef void (*SubjectCallback)(IObserver&, ISubject**, ESubjectEvent);
+#include "game/SubjectEvent.h"
 
 class CPublisher {
 public:

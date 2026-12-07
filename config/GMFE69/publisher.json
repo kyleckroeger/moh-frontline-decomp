@@ -32,9 +32,10 @@
     "on"
   ],
   "include_dirs": [
-    "include/dolphin-sdk/libc"
+    "include/dolphin-sdk/libc",
+    "include"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "src/game",
   "sections": [
     {
@@ -116,5 +117,8 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "publisher.cpp",
-  "original_file_index": 8359
+  "original_file_index": 8359,
+  "weak_duplicates": [
+    "Destroy__13IDestructibleFv"
+  ]
 }

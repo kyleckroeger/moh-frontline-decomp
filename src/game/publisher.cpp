@@ -9,40 +9,21 @@
 // inlining: the functions are emitted in reverse source order (so they are
 // written here in reverse image order, which also gives the original order
 // of the base lists and virtual tables), and none of the calls is inlined.
-// IObserver, ISubject, IDestructible, CPublisher and ESubjectEvent are named
-// by the mangled symbols; the virtual slots follow __vt__8ISubject and the
-// base lists (IObserver derives from ISubject). NotifyObservers is inline in
-// the original (a weak symbol), so it is defined __declspec(weak). The
+// IObserver, ISubject, IDestructible and ESubjectEvent come from the shared
+// game/ISceneNode.h (IDestructible::Destroy's weak copy, which the tables
+// reference, is a weak duplicate of Moh2's); CPublisher is named by the mangled
+// symbols. NotifyObservers is inline in the original (a weak symbol): the
+// header declares it and this fragment defines it __declspec(weak). The
 // publisher's own functions and the rest of the file are not part of this
 // unit.
-enum ESubjectEvent {};
+#include "game/ISceneNode.h"
 
-class ISubject;
-class IObserver;
-
+/* CPublisher.h is not included: its map header brings DwiHashMap.h's file-static prime table, which
+   this fragment of publisher.cpp does not hold. */
 class CPublisher {
 public:
     static void PublishEvent(ISubject&, ESubjectEvent);
     static void RemoveObserver(IObserver&);
-};
-
-class IDestructible {
-public:
-    virtual void MarkForDestruction(int);
-    virtual ~IDestructible() {}
-    virtual void Destroy();
-};
-
-class ISubject : public IDestructible {
-public:
-    virtual void MarkForDestruction(int);
-    virtual ~ISubject();
-    void NotifyObservers(ESubjectEvent);
-};
-
-class IObserver : public ISubject {
-public:
-    virtual ~IObserver();
 };
 
 ISubject::~ISubject() {

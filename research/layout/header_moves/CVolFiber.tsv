@@ -2,7 +2,7 @@ unit	source	status	detail
 AIFilter_collisiondist	scratch/try/AIFilter_collisiondist/src/AIFilter_collisiondist.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\AIFilter_collisiondist.cpp # ------------------------------------------
 AIFilter_linechecks	scratch/try/AIFilter_linechecks/src/AIFilter_linechecks.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\AIFilter_linechecks.cpp # ---------------------------------------
 anim_obj	scratch/try/anim_obj/src/anim_obj.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\anim_obj.cpp # ---------------------------- #     775: CVolFiber fiber(line);
-box_dispatch2	scratch/try/box_dispatch2/src/box_dispatch2.cpp	lost	Trimmed data cuts through a compiler object
+box_dispatch2	scratch/try/box_dispatch2/src/box_dispatch2.cpp	lost	Stripped object is not one compiler object: @52
 capsule_dispatch	scratch/try/capsule_dispatch/src/capsule_dispatch.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\capsule_dispatch.cpp # ------------------------------------
 capsule_dispatch2	scratch/try/capsule_dispatch2/src/capsule_dispatch2.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\capsule_dispatch2.cpp # -------------------------------------
 fiber	scratch/try/fiber/src/fiber.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\fiber.cpp # -------------------------

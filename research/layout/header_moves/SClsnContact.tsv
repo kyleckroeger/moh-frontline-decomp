@@ -1,8 +1,8 @@
 unit	source	status	detail
 anim_obj	scratch/try/anim_obj/src/anim_obj.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\anim_obj.cpp # ---------------------------- #     795: lision.m_contacts && collision.m_contacts->m_tri && collision.m_contacts->m_tri->m_type >= 0)
-csg_volume	scratch/try/csg_volume/src/csg_volume.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\csg_volume.cpp # ------------------------------ #     161: contact.m_tri = other;
-hierobject	scratch/try/hierobject/src/hierobject.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\hierobject.cpp # ------------------------------ #     837: SetHierCollisionState(contact->m_tri);
-player_bullet	scratch/try/player_bullet/src/player_bullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_bullet.cpp # --------------------------------- #     184: event->m_tri = collision.m_contacts->m_tri;
+csg_volume	scratch/try/csg_volume/src/csg_volume.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\csg_volume.cpp # ------------------------------ #     131: contact.m_separation = best.m_contacts->m_separation;
+hierobject	scratch/try/hierobject/src/hierobject.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\hierobject.cpp # ------------------------------ #     489: SetHierCollisionState(contact->m_state);
+player_bullet	scratch/try/player_bullet/src/player_bullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_bullet.cpp # --------------------------------- #     160: event->m_part = collision.m_contacts->m_location;
 static_obj_commit	scratch/try/static_obj_commit/src/static_obj_commit.cpp	kept	
 thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\thrownbullet.cpp # -------------------------------- #     872: if (contact->m_normal.z > 0.7f && contact->m_normal.x * m_velocity.d.v[0] + contact->m_normal.y * m_velocity.d.v[1] + contact-
-world_object	scratch/try/world_object/src/world_object.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\world_object.cpp # -------------------------------- #     942: if (contact->m_object == node->m_data.GetCDBObject()) {
+world_object	scratch/try/world_object/src/world_object.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\world_object.cpp # -------------------------------- #     748: surface = contact->m_surface;

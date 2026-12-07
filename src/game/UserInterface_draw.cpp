@@ -24,13 +24,7 @@ extern "C" void* memcpy(void*, const void*, unsigned long);
 #include "game/CScene.h"
 
 
-class Pause {
-public:
-    bool bIsGamePaused();
-
-    unsigned char unknown00[136];
-    int m_state;
-};
+#include "game/Pause.h"
 
 #include "game/CInputManager.h"
 
@@ -39,7 +33,6 @@ public:
 
 
 extern CScene g_scene;
-extern Pause g_Pause;
 extern CInputManager g_inputMgr;
 extern CScreenFieldMode g_screen;
 extern bool g_bInMultiplayerMode;

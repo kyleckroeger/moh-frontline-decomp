@@ -5,7 +5,7 @@ bsbifunc_animevent	scratch/try/bsbifunc_animevent/src/bsbifunc_animevent.cpp	kep
 bsbifunc_grenade	scratch/try/bsbifunc_grenade/src/bsbifunc_grenade.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_grenade.cpp # ------------------------------------ #     114: et**)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1)))->m_timer;
 bulletfactory	scratch/try/bulletfactory/src/bulletfactory.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bulletfactory.cpp # --------------------------------- #     445: m_bullets[i].m_next = &m_bullets[i + 1];
 explosion_dtor	scratch/try/explosion_dtor/src/explosion_dtor.cpp	kept	
-player_bullet	scratch/try/player_bullet/src/player_bullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_bullet.cpp # --------------------------------- #      76: class CBullet : public ISceneNode {
+player_bullet	scratch/try/player_bullet/src/player_bullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_bullet.cpp # --------------------------------- #      66: class CBullet : public ISceneNode {
 sound	scratch/try/sound/src/sound.cpp	kept	
 static_obj_firedby	scratch/try/static_obj_firedby/src/static_obj_firedby.cpp	kept	
 static_obj_setlight	scratch/try/static_obj_setlight/src/static_obj_setlight.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CBullet.h #    From: ..\src\static_obj_setlight.cpp # ---------------------------------------

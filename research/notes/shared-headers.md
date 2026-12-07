@@ -3785,3 +3785,19 @@ Unblocked by Q17 (B); hC4's moves (scratch/port1/hC4/unionB.patch) re-applied on
 - AnimObjFactory: CVector3 view replaced; `CVector3::EndianSwap` (declared inline in CVector3.h) defined in the unit (z3).
 - box_sphere: CVector3 view replaced (Negate -> SetNegative, its void Normalize -> Unitize); its own CLine3 view stays.
 - particlesystem_cpropertyparticlesystem_dtor: CVector3 view replaced; its own CMatrix view stays.
+
+### ISubject::NotifyObservers on ISceneNode.h; SubjectEvent.h; Pause, CPlayerWeaponObject, CDrawContext units (hB14, 2026-12-07)
+New include/game/SubjectEvent.h (ESubjectEvent and the SubjectCallback type, from the mangled names), included by
+CPublisher.h and ISceneNode.h. ISceneNode.h's ISubject declares NotifyObservers (weak in the original; publisher
+places the copy, decision (y)). 241 includers byte-exact, 0 relabelled (header_change; line in hA14's notes, (be)).
+publisher drops its IDestructible/ISubject/IObserver views (strip_unused on; IDestructible::Destroy's weak copy, which
+its RTTI tables reference, is a weak duplicate of Moh2's). It keeps a two-function CPublisher view: CPublisher.h
+brings DwiHashMap.h's file-static dwi_prime_list, which this fragment does not hold. static_obj_setlight takes its
+ESubjectEvent from SubjectEvent.h (its CPublisher view stays for the same reason).
+NOT landed: IObserver's member template `template <class T> void SetSubject(T**, T*, SubjectCallback)` on
+ISceneNode.h. Declaring it renumbers the `@N` labels of 51 includers (header_change RELABELLED, all then exact).
+Held back because hC6's CVector3 landing was due; with it, publisher_setsubject and publisher_secb move too (both
+verified). Redo with header_change on the current tree.
+UserInterface_update, UserInterface_draw onto Pause.h (their g_Pause views; m_state is the header's PauseState).
+animintf onto CPlayerWeaponObject.h (m_player +0x30e0). Soldier_object_bounds onto CDrawContext.h (its view of
+reference members was a copy-only view; try_header kept).

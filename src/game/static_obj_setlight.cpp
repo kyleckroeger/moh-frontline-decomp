@@ -18,16 +18,14 @@
 // IMovingSceneNode's SetTMLocalToWorld slot, as in static_obj_commit). The
 // bullet, script-object and event-block views are inferred. The rest of the
 // file is in other units.
-class ISubject;
-class IObserver;
-enum ESubjectEvent {};
+#include "game/SubjectEvent.h"
 
 void SECB_NullifyPointerOnMarked(IObserver&, ISubject**, ESubjectEvent);
 
 class CPublisher {
 public:
     static void CancelSubscription(IObserver&, ISubject**);
-    static void AddSubscription(IObserver&, ISubject**, void (*)(IObserver&, ISubject**, ESubjectEvent));
+    static void AddSubscription(IObserver&, ISubject**, SubjectCallback);
 };
 
 

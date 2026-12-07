@@ -16,8 +16,8 @@
 // is placed and drawn).
 // CSoldierObject, ISceneNode, IVolume, CVolBox, CAnimObject,
 // CAISoldierDoodad, CWeapon, CDrawContext, CMatrix and EVolumeType are named
-// by the mangled symbols; the members and their names are inferred (the
-// draw-context view follows draw_context.cpp, the skeleton, attachment and
+// by the mangled symbols; the members and their names are inferred (CDrawContext
+// is the shared header's, copied whole; the skeleton, attachment and
 // muzzle-flash views are inferred; the flash node's slots +48 Draw and +232
 // SetTMLocalToWorld follow the node tables), CAnimObject declares
 // placeholder virtuals up to GetPosition (+64, named by the node table),
@@ -119,30 +119,7 @@ public:
 };
 
 /* inferred: the draw context copied by value (the view of draw_context.cpp) */
-class CDrawContext {
-public:
-    CMatrix m_matrix0;
-    CMatrix m_matrix40;
-    CMatrix m_matrix80;
-    int m_fieldC0;
-    const CMatrix& m_source0;
-    const CMatrix& m_source1;
-    const CMatrix& m_source2;
-    const CMatrix& m_source3;
-    int m_fieldD4;
-    int m_fieldD8;
-    CVector3 m_fieldE0;
-    int m_fieldF0;
-    int m_fieldF4;
-    int m_fieldF8;
-    int m_fieldFC;
-    int m_field100;
-    float m_field104;
-    float m_field108;
-    float m_field10C;
-    float m_field110;
-    int m_field114;
-};
+#include "game/CDrawContext.h"
 
 /* the attached mesh's attachment points: StaticMeshFile.h's MSHAttachNode */
 #include "game/StaticMeshFile.h"

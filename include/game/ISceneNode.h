@@ -20,6 +20,7 @@
 #define GAME_ISCENENODE_H
 
 #include "game/CMatrix.h"
+#include "game/SubjectEvent.h"
 
 class CCollision;
 class CDrawContext;
@@ -55,6 +56,7 @@ public:
     ISubject() {}
     virtual void MarkForDestruction(int);
     virtual ~ISubject();
+    void NotifyObservers(ESubjectEvent);    // inline in the original: its weak copy is placed by publisher (decision (y))
 };
 
 class IObserver : public ISubject {

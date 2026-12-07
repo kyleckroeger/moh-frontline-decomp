@@ -7,8 +7,8 @@ cdbobject_dtor	scratch/try/cdbobject_dtor/src/cdbobject_dtor.cpp	lost	Unexpected
 cdbobject_intersect	scratch/try/cdbobject_intersect/src/cdbobject_intersect.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\cdbobject_intersect.cpp # --------------------------------------- #     174: stack.push_back(m_db->m_root);
 cdbobject_line	scratch/try/cdbobject_line/src/cdbobject_line.cpp	lost	'extab'
 compartment_fastvec_tri	scratch/try/compartment_fastvec_tri/src/compartment_fastvec_tri.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\compartment_fastvec_tri.cpp # -------------------------------------------
-compartment_init	scratch/try/compartment_init/src/compartment_init.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\DwiContainers.h #    From: ..\src\compartment_init.cpp # ------------------------------------
+compartment_init	scratch/try/compartment_init/src/compartment_init.cpp	lost	Stripped object is not one compiler object: @370
 compartment_sharedsize	scratch/try/compartment_sharedsize/src/compartment_sharedsize.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\compartment_sharedsize.cpp # ------------------------------------------
 scene_fast	scratch/try/scene_fast/src/scene_fast.cpp	kept	
 scene_query	scratch/try/scene_query/src/scene_query.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\scene_query.cpp # -------------------------------
-world_volume	scratch/try/world_volume/src/world_volume.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\DwiContainers.h #    From: ..\src\world_volume.cpp # --------------------------------
+world_volume	scratch/try/world_volume/src/world_volume.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\world_volume.cpp # -------------------------------- #      68: struct list_node {
