@@ -279,6 +279,14 @@ Coordinator decisions on hB5's questions (reversible):
 (ac) SelectWeapon/SelectFirstWeapon may be added to CSoldierObject.h as view-only inlines under ruling 11
      ("name inferred from <unit>").
 
+mB done 12-06 21:10 (bdafe1c3: CVolBox::GetExtents, row 43, 280 B, 95.789%; 9 drafts improved, incl. row 18
+CreateDestructable repaired to 2). Next matching agent: mC.
+Coordinator decisions on mB's questions (reversible):
+(ad) Row 90 DoTargetCheck: test whether an inline-returned value (mB rule 2) replaces the declined identity `Copy()`.
+     That's a new form, not the declined one, so testing it is in bounds; landing it follows the usual checks.
+(ae) Where two forms score the same, prefer the shared header's own methods (e.g. Scale in place) over new file-local
+     helpers (MulS, Dot3): fewer invented helpers.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
