@@ -56,16 +56,15 @@
       "size": 472,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 536,
+      "linked_size": 528,
       "stripped_objects": [
-        "@1155",
-        "@1459",
+        "@1450",
+        "@1528",
         "@1537",
-        "@1546",
-        "@686",
-        "@736",
-        "@744",
-        "@909"
+        "@685",
+        "@735",
+        "@743",
+        "@908"
       ]
     },
     {
@@ -74,16 +73,15 @@
       "size": 684,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 780,
+      "linked_size": 768,
       "stripped_objects": [
-        "@1156",
-        "@1460",
+        "@1451",
+        "@1529",
         "@1538",
-        "@1547",
-        "@687",
-        "@737",
-        "@745",
-        "@910"
+        "@686",
+        "@736",
+        "@744",
+        "@909"
       ]
     },
     {
@@ -579,7 +577,6 @@
     "AsSoldierObject__10ISceneNodeFv": "0x8001afd0",
     "AsThrown__7CBulletFv": "0x800950e0",
     "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00",
-    "GetPosition__7CBulletCFR8CVector3": "0x8002daa8",
     "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
     "GetTMLocalToWorld__10ISceneNodeCFR7CMatrix": "0x8001aedc",
     "GetVelocity__7CBulletFR8CVector3": "0x800aae9c",
@@ -757,7 +754,6 @@
     "AsSoldierObject__10ISceneNodeFv",
     "AsThrown__7CBulletFv",
     "GetPosition__10ISceneNodeCFR8CVector3",
-    "GetPosition__7CBulletCFR8CVector3",
     "GetScriptObject__10ISceneNodeCFv",
     "GetTMLocalToWorld__10ISceneNodeCFR7CMatrix",
     "GetVelocity__7CBulletFR8CVector3"

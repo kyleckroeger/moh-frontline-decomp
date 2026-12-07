@@ -5,45 +5,12 @@
 // node's player (returning the result). Each pops the built-in's arguments. The
 // file name is this project's; the original record is bsbifunc.cpp and the
 // built-ins around these are not reconstructed. The functions, classes and
-// globals are named by the mangled symbols; ISceneNode is declared with its
-// virtual functions in the order of __vt__10ISceneNode (AsPlayerObject at
-// +156); CBullet is an inferred non-virtual view with its transform at +80 and
-// the by-value row getter inferred, and the built-in record view and argument
+// globals are named by the mangled symbols; CBullet, ISceneNode and
+// CPlayerObject are the shared headers (CBullet's GetPosition is declared there
+// and placed weak here, decision (y)); the built-in record view and argument
 // helpers are inferred.
-//
-// CVector3 view: four floats, 8-byte aligned, overlaid with two doubles. The
-// union is inferred from the code, not the original declaration: vectors are
-// copied as two lfd/stfd pairs, which an implicit copy through the double pair
-// reproduces.
-#include "game/CVector3.h"
-
-#include "game/CMatrix.h"
-
-
-class CBullet {
-public:
-    void GetPosition(CVector3&) const;
-
-    CVector3 PositionRow() const { return m_tm.pos; }
-
-    unsigned char unknown00[80];
-    CMatrix m_tm;
-};
-
-class CCollision;
-class CDrawContext;
-class CMatrix;
-class CLight;
-class CPlayerObject;
-struct AIDoodadView;
-
-#include "game/ISceneNode.h"
-
-
-
+#include "game/CBullet.h"
 #include "game/CPlayerObject.h"
-
-
 
 extern "C" int printf(const char*, ...);
 

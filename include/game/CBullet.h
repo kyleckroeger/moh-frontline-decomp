@@ -5,9 +5,10 @@
 // Shutdown, GetUp, GetDamage, GetScriptBulletType, GetFiredBy, AsThrown, AsProjectile, GetVelocity,
 // SetExclusionPair, Penetrate), in bullet.cpp's declaration order. Inline as the original's weak copies,
 // bodies as the placing fragments have them: AsBullet, GetTMLocalToWorld, GetUp, GetRightward,
-// IsDrawEnabled (bullet.cpp), GetPosition (bsbifunc_debug), GetForward, GetDamage, GetScriptBulletType,
+// IsDrawEnabled (bullet.cpp), GetForward, GetDamage, GetScriptBulletType,
 // GetFiredBy, AsThrown, AsProjectile (anim_obj.cpp), GetVelocity (Soldier_object_attach), SetExclusionPair and
-// Penetrate (hearingvolume). The destructor, Draw, Init, Shutdown and the constructor are out of line
+// Penetrate (hearingvolume). GetPosition is only declared: bsbifunc_debug defines its weak copy (decision
+// (y)). The destructor, Draw, Init, Shutdown and the constructor are out of line
 // (bullet.cpp).
 //
 // Inferred, not in any mangled name: the data members (bullet.cpp's, with the two vectors other views name at
@@ -27,7 +28,7 @@ public:
     virtual ~CBullet();
     virtual void Draw(CDrawContext&);
     virtual void GetTMLocalToWorld(CMatrix& matrix) const { matrix = m_tm; }
-    virtual void GetPosition(CVector3& v) const { v = PositionRow(); }
+    virtual void GetPosition(CVector3&) const;      // weak: placed by bsbifunc_debug (decision (y))
     virtual void GetRightward(CVector3& v) const { v = RightRow(); }
     virtual void GetForward(CVector3& forward) const { forward = FrontRow(); }
     virtual bool IsDrawEnabled() const { return true; }

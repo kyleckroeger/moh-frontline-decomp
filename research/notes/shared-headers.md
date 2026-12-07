@@ -2203,3 +2203,13 @@ Left for the next hA agent:
 - Decision (ai): research/notes/pc-hazards.md is the one list of PC hazards (pointer in an int, index in a pointer
   slot, missing return values), collected from this file, disc-formats.md and ptr32.md with unit, line and reason.
   New hazards go there in the landing commit; this file only points to it.
+- hB7 batch 4: CBullet::GetPosition is only declared in CBullet.h; bsbifunc_debug (whose span holds the original's
+  weak copy) defines it `__declspec(weak)` (decision (y)) and moves onto CBullet.h/CPlayerObject.h. Users: anim_obj,
+  collisionvolume, explosion_dtor relabelled; sound no longer compiles the copy, so its weak-duplicate entry, the
+  copy's stripped extab/extabindex pair (@1155/@1156) and the now unreferenced external go, and its other stripped
+  extab labels are renumbered by function (relabel.py's signature match pairs extab entries wrongly here:
+  scratch/port1/hB7/exmap2.py maps each extabindex label to its function). Pool references are keyed by .sdata2
+  offset and did not move. All 10 CBullet.h users verified.
+- hB7 batch 4: cdbobject_dtor onto CCDBObject.h: CCDBObject's five inline TestCollision copies are weak duplicates
+  (another cdbobject.cpp fragment places them at 0x8006fa2c..); the stripped extab pair is now IVolume's
+  destructor's @29/@30.
