@@ -462,6 +462,19 @@ Coordinator decisions on hB9's questions (reversible):
      object if that stays byte-exact (check what Moh2 puts in r3); if Moh2's call sets no `this`, Moh2 keeps its own
      view and the mismatch goes into shared-headers.md.
 
+hA12 done 12-07 (757a71ca, 9e2efbf4, df301b79, 5f7d8e91, 513b899f, 09cb2829, 8fde202a: player_beginupdate on the headers under
+(at); project_build accepts a file duplicate as stripped_object (with test) and AIFilter_soldier_dtor moved; scene_visit,
+scene_query/fast/cmppairs/update, hierobject, bsbifunc_* and box_visibility moved). player_begincrouch now differs only
+in SetAxis's CLine3 copy (r30+0x1c0 vs r31), which hangs on question 17. Relaunched as hA13.
+Coordinator decisions on hA12's questions (reversible):
+(az) hierobject's `m_keys = (CStaticObject::MotionFrame*)motion->keys` reads disc records in place: it stays in
+     pc-hazards.md AND joins the port hand-off's load-time *Record conversion list (port-handoff-2026-12-07.md).
+(ba) Re-basing pool references when a dropped weak copy's constant goes unreferenced is accepted under (ab) and (p),
+     as long as the image stays byte-exact. hA7's pool-order objection is answered by that check.
+(bb) CCamera: CFrustum is a real class (its symbols exist). Try it as a member with no user-declared destructor (an
+     implicit trivial one emits nothing). If player_ctor stays byte-exact that way, it lands; otherwise
+     `CPlane m_planes[10]` stays, with a comment naming CFrustum.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
