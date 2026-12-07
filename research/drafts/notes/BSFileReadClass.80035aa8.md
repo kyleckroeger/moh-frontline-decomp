@@ -26,8 +26,14 @@ What changed, in order:
 5. `offset = 100; int count = *(int*)(data + offset); offset += 4; SwapInPlace(count);`: the 104 constant is now
    made late, so `li r6,0` (s*28 IV) precedes `li r7,104` as in the original: 21 -> 19.
 
-Left (19): InheritLists j (orig r5, ours r3) and base (orig r3, ours r5); fit.py wants j (@285) at index ~546-560, a
-late pcode temp. Inert/worse: j as a 5th param passed 0 (19), param order (19), `int j` (22-24), `!=` (179),
+Left (19): InheritLists j (orig r5, ours r3) and base (orig r3, ours r5). j and base have IDENTICAL neighbour sets
+(degree 67 each), so the tie goes by index; fit.py on the draft finds no single index or degree change that gains.
+Lead (scratch/loop12/mO2/V1.cpp, 23): pass `parent` and define `unsigned int j = 0;` BEFORE
+`BSState* base = parent->m_states;` inside the inline: j now interferes with the parent load, base becomes r3 as in
+the original, and only j (r4 vs r5) and its j*4 IV copy `mr` (@452, r5 vs r4) are swapped. fit.py on V1: all 4 nodes
+fixed with j at index 136.5-144.5 (just after the IV-strength-reduction temps @452-@461) or >= 570.5 (unroller
+temps), i.e. j would have to be an IR-phase temp, not a frontend/inline variable. V1 loop-body variants (while, ++j,
+named value, `to`/`from` pointers, base + s): all 23. Inert/worse: j as a 5th param passed 0 (19), param order (19), `int j` (22-24), `!=` (179),
 do-while (178), `++j`, `index > j`, dst/val locals (19), the function's own `j` (33), parent passed (33),
 `parent->m_states` argument (33), hand-written loop (27), `&parent->m_states[s]` (23).
 
