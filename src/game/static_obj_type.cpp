@@ -42,7 +42,7 @@ extern CScene g_scene;
 void DebugMsg(const char*, ...);
 extern "C" void MEM_free(void*);
 void FreeBoxVolume(void*);
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 /* inferred views */
 /* inferred: the object's script owner, its table at +12 */

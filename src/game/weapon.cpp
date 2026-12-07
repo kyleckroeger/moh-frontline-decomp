@@ -44,7 +44,6 @@ class CThrownBullet;
 #include "game/CStaticObject.h"
 
 extern CScene g_scene;
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 float MathFunRandomReal(float, float);
 unsigned short GetAzimuth(CVector3, const CPlayerObject*);
 void MakeNoise(ISceneNode*, int, float, int);

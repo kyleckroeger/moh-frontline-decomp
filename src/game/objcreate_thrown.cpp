@@ -162,7 +162,7 @@ public:
 };
 
 void CreateBSObject(const char*, BSObject**, BSGO_Basic*, TriggerObject_struct*, void**);
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 /* Inferred: the script object's game object at +12. */
 struct BSObjectView {

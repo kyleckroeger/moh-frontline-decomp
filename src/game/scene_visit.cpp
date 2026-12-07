@@ -43,7 +43,7 @@ class BSObject;
 enum EClsnId {};
 
 void* BSEventGetEventMemoryBlock(unsigned int);
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 /* inferred view: the first byte of g_cheats (20 bytes) */
 struct CheatsView {

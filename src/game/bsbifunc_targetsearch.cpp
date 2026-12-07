@@ -96,7 +96,7 @@ public:
 
 extern BSSchedule g_DistanceToTargetSchedule;
 
-int BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 #include "game/msl_sqrtf.h"
 

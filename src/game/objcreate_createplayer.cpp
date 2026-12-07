@@ -33,7 +33,7 @@ class BSGO_Basic;
 class CPlayerObject;
 
 int CreateBSObject(const char*, BSObject**, BSGO_Basic*, TriggerObject_struct*, void**);
-int BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 void DebugMsg(const char*, ...);
 
 #include "game/CPlayerObject.h"

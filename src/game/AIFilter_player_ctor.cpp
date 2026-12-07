@@ -144,7 +144,7 @@ struct AIVisionView {
 };
 
 struct BSObject;
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 class CAIFilterGlobal {
 public:

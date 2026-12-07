@@ -429,7 +429,7 @@ public:
 };
 
 void* BSEventGetEventMemoryBlock(unsigned int);
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 void PlayImpactSound(unsigned short, unsigned short, CVector3, bool);
 
 enum EShotLocations {};

@@ -15,7 +15,7 @@ void* DWI_allocalign(const char*, int, int, int);
 inline void* operator new(unsigned long, void* p) { return p; }
 
 struct BSObject;
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 class CCollision;
 class CDrawContext;

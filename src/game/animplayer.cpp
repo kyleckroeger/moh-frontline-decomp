@@ -50,7 +50,6 @@ extern const float CONTACT_EPSILON;
 extern "C" void* memset(void*, int, unsigned long);
 extern "C" int rand();
 float MathFunRandomReal(float, float);
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 void* AllocateBoxVolume();
 void* AllocateAnimatedVolume();
 

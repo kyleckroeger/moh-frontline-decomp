@@ -44,7 +44,7 @@ public:
     StaticMesh* data;
 };
 
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 class CStaticObject : public IMovingSceneNode {
 public:

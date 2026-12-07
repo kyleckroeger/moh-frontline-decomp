@@ -17,7 +17,7 @@ class BSObject;
 struct TriggerObject_struct;
 
 void BSSendMessage(unsigned short, BSObject*, TriggerObject_struct*, BSObject*, void*);
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 void NonVisDestructFarthestSoldiers(int);
 
 #include "game/BPDFile.h"

@@ -336,7 +336,7 @@ template <class T> T MathFunClamp(T, T, T);
 float MathFunAtan2F(float, float);
 float MathFunRandomReal(float, float);
 float MathFunRandomRealSigned(float, float);
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 void TriggerActivateMessages(BSGO_Basic*, bool);
 void DisplayHint();
 

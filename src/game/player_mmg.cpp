@@ -74,7 +74,6 @@ public:
     TriggerObject_struct* m_trigger;
 };
 
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 class CHierObject;
 

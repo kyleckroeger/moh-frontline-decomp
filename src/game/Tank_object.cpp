@@ -33,7 +33,7 @@ class CWeapon;
 class CTankObject;
 enum EBSEventEnum {};
 
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 /* inferred views */
 struct HITVIEW {

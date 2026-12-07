@@ -77,7 +77,7 @@ public:
 };
 
 
-int BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 class CAISoldierObject {
 public:

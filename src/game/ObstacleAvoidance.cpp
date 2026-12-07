@@ -38,7 +38,7 @@
 extern "C" void* memcpy(void*, const void*, unsigned long);
 
 struct BSObject;
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 #include "game/CVector3.h"
 

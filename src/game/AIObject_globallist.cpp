@@ -9,7 +9,7 @@
 // original and is declared extern here; the members are inferred from offsets
 // in a non-virtual view and named by offset where their use is unclear.
 struct BSObject;
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 #include "game/CAIFilterRealPosition.h"
 

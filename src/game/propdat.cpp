@@ -161,7 +161,7 @@ struct MGTriggerObjectView {
 };
 
 int CreateBSObject(const char*, BSObject**, BSGO_Basic*, TriggerObject_struct*, void**);
-int BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 void CreateObject(TriggerObject_struct*, int, void*);
 
 #include "game/CParticleSystem.h"

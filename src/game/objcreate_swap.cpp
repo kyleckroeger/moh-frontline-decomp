@@ -95,7 +95,7 @@ public:
 extern BSGO_Basic* g_pTankList;
 
 int CreateBSObject(const char*, BSObject**, BSGO_Basic*, TriggerObject_struct*, void**);
-int BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 void ForceUpdateProximityTriggerStatus(BSGO_Basic*, bool);
 
 class CTankObject {

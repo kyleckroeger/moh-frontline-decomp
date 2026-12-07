@@ -140,7 +140,6 @@ struct WeaponSoundEvent {
 
 #include "game/CAnimatedPlayer.h"
 
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 #include "game/CPlayerObject.h"
 

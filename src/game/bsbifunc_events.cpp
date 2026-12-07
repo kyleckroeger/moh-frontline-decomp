@@ -48,7 +48,6 @@ extern BSObjectView* g_pBSObject;
 
 void BSSendMessage(unsigned short, BSObject*, TriggerObject_struct*, BSObject*, void*);
 void BSRegisterTimerEvent(int, unsigned short, BSObject*, void*, ETimerReplaceMethod);
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 #include "game/BIFFile.h"
 

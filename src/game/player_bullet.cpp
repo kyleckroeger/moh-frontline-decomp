@@ -29,7 +29,7 @@ struct BSObject;
 #include "game/ISceneNode.h"
 
 void* BSEventGetEventMemoryBlock(unsigned int);
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 void PlayImpactSound(unsigned short, unsigned short, CVector3, bool);
 template <class T> T MathFunClamp(T, T, T);
 

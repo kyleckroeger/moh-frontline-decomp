@@ -74,7 +74,7 @@ enum COVERPOINT_WALK_MODE {};
 enum EMovePointType {};
 enum aistatus_var {};
 
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 void DebugMsg(const char*, ...);
 float MathFunRandomRealSigned(float, float);
 long long MathFunRandomI64(long long, long long);

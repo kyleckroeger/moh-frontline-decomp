@@ -61,7 +61,7 @@ struct BSObject {
     BSClassView* m_class;
 };
 
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 extern BSObject* g_pBSObject;
 
 /* inferred: the buddy soldier as seen here (its script object, virtual slot +96) */

@@ -24,7 +24,7 @@ typedef bool (*BSScheduleCallback)(BSObject*, int, int, int, int*, int*);
 void* BSUtilGetMemory(int, int);
 enum ETimerReplaceMethod {};
 void BSRegisterTimerEvent(int, unsigned short, BSObject*, void*, ETimerReplaceMethod);
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 static BSScheduleRegistrationRecord_struct* g_AllRecords;
 static BSScheduleRegistrationRecord_struct* g_FreeRecordList;

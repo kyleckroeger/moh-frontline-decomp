@@ -109,7 +109,6 @@ extern BSObject* g_pBSObject;
 
 CThrownObject* CreateSpecialThrownObject(TriggerObject_struct*, int, int);
 
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 #include "game/BIFFile.h"
 

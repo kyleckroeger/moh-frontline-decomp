@@ -32,7 +32,7 @@
 class BSObject;
 enum EBSEventEnum {};
 
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 void AEMS_EndEvent(void*, int);
 void DebugMsg(const char*, ...);
 extern "C" void* memcpy(void*, const void*, unsigned long);

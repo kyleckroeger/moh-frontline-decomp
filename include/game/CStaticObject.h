@@ -36,7 +36,8 @@ struct MotionKey;
 enum EBSEventEnum {};
 #endif
 
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+// bool, as bsobject.cpp defines it (decision (c); no user tests the result through this declaration)
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 class CStaticObject : public IMovingSceneNode {
 public:

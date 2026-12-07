@@ -42,7 +42,7 @@ extern BSUtilObjectInstanceMemoryAllocator g_pMemBlockAllocator;
 void BSEventDecrimentReferenceCount(void*);
 void BSEventIncrimentReferenceCount(void*);
 void* BSUtilGetMemory(int, int);
-int BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 static BSTimerBucketView* g_pTimerHashTable;
 static BSTimerEvent_struct* g_pTimerEventArray;

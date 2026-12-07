@@ -39,7 +39,7 @@ class IVolume;
 extern CScene g_scene;
 
 void* BSEventGetEventMemoryBlock(unsigned int);
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 // The object at BSObject+12; only its first virtual slot is called here, and
 // its name is unknown (as in bsmachin.cpp).

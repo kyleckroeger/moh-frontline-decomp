@@ -25,7 +25,7 @@
 // getter is as in static_obj_setpos.cpp (CVector3 is game/CVector3.h). The rest of the
 // file is not part of this unit.
 struct BSObject;
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 #include "game/CVector3.h"
 

@@ -130,7 +130,7 @@ extern CInputManager g_inputMgr;
 extern CheatsView g_cheats;
 
 void* BSEventGetEventMemoryBlock(unsigned int);
-void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
+bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 unsigned short GetAzimuth(CVector3, const CPlayerObject*);
 void AEMS_BeginEvent(void*);
 

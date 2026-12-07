@@ -2251,3 +2251,7 @@ Left (details in scratch/port1/hB7/notes.md):
 - player_draw (shared cheats header for GetZoomType; hearingvolume's CheatsView is the same global) and
   bsbifunc_grenade (GetSlotWeapon inline on CSoldierObject), from hA8.
 - The other CWeapon views (13 units) fail on their own hA-class views first.
+- hA9: BSObjectTriggerEvent is declared `bool` (bsobject.cpp, the defining file, decision (c)) in CStaticObject.h and in
+  every unit that declares it itself (was 38 void, 6 int, 6 bool); the 7 units that include CStaticObject.h and
+  declared it void drop their copy. No caller tests the result through a void/int declaration, so the bytes are the
+  same: 44 CStaticObject.h users + 37 other declarers verified.
