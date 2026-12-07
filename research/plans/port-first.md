@@ -385,6 +385,8 @@ Matching continues as mE on the budget lead.
    chains for this row, but all three copies' stores (72, 56, 88) exist in the original, so it adds no storage or
    code. Reopen it for row 50? Coordinator's suggestion: yes. This reverses a maintainer ruling, so it waits for
    the maintainer.
+   RULED 12-07 by the maintainer: YES. Row 50 lands with the M5 chain form, after hC6's (B) landing (re-spelled
+   per U4). Assigned to mF as its first landing.
 
 hA10 done 12-07 (dd5b46c8..3f0dc3f1: one MotionKey; static_obj_setpos/scale/pathbegin/type/dtor/commit/attempt/
 setlight; hearingvolume on CHearingVolume.h; objcreate_* and Tank_object; layout tables regenerated, 90 -> 79 conflicts).
