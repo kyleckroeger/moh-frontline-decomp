@@ -22,13 +22,17 @@ Your paths are PATH... (files you edited in place, deletions included) plus ever
 applies it with `git apply --3way`) plus research/log/autopilot.md when `--log` appends your line. land.sh adds the
 regenerated progress/GMFE69.snapshot.json, progress/GMFE69.port_manifest.json, README.md, docs/Roadmap.md,
 docs/Remaining.md and docs/Game.md, and commits through commit_paths.sh, so other agents' modified, staged or
-untracked files stay out. It stops without committing if the lock is not held by NAME, if no paths are given, if the
-patch or the log touches a file someone else has modified, if one of the four regenerated documents is already
+untracked files stay out. It stops without committing if the lock is not held by NAME, if no paths are given, if
+src/, config/ or include/ hold any modified, staged or untracked file that is not one of your paths (decision (cw):
+the reconstruct builds the whole tree, so another agent's edit there would be counted in "image identical" without
+being in your commit; this check runs before the patch or log line is applied, prints the offending paths, and you
+wait until they are landed or reverted, or ask the coordinator; scratch/ and git-ignored build output don't count), if
+the patch or the log touches a file someone else has modified, if one of the four regenerated documents is already
 modified and not among your paths, or if an untracked unit manifest among your paths is not in project.json; then
 it runs the full reconstruct (identical), progress capture, port_manifest, sync_docs and the unit tests. On failure
 revert what you applied (`git checkout -- <your files>`, remove your new files) before releasing the lock.
-Caveat: reconstruct builds the working tree, so other agents' uncommitted src/config edits are in the checked
-image; keep the tree free of in-place edits outside the lock. tests/test_land.py covers the path rules. Notes about a
+Keep the main checkout's src/, config/ and include/ free of in-place edits outside the lock (work in your
+worktree or scratch/), or every other agent's landing stops on them. tests/test_land.py covers the path rules. Notes about a
 draft go in research/drafts/notes/ (decision (cs); research/drafts/notes/README.md).
 
 Several agents share the main checkout <repo> at the same time. Follow these rules exactly.

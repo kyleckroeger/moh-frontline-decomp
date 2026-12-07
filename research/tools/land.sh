@@ -6,7 +6,8 @@
 # (progress_report --capture, port_manifest) and README.md, docs/Roadmap.md, docs/Remaining.md, docs/Game.md
 # (sync_docs). Other agents' modified, staged or untracked files in the shared checkout are never committed
 # (decision (cr); research/notes/parallel-protocol.md). Checks: the lock is held by NAME; FILE applies to paths
-# nobody else has edited; untracked unit manifests among the paths are registered in project.json; a regenerated
+# nobody else has edited; src/, config/ and include/ hold no modified, staged or untracked files outside the
+# caller's paths (decision (cw)); untracked unit manifests among the paths are registered in project.json; a regenerated
 # document that someone else left modified stops the landing; full reconstruct identical; progress capture;
 # port_manifest; sync_docs; unit tests. Commit trailers: $LAND_TRAILERS (default: the Co-Authored-By line).
 # The lock directory is $LANDLOCK (default scratch/loop3/LANDLOCK). On failure nothing is committed; the caller
@@ -33,9 +34,23 @@ DOCS="README.md docs/Roadmap.md docs/Remaining.md docs/Game.md"
 GEN="progress/GMFE69.snapshot.json progress/GMFE69.port_manifest.json $DOCS"
 own=$(printf '%s\n' "$@")
 dirty() { [ -n "$(git status --porcelain -- "$1")" ]; }
+pp=
 if [ -n "$patch" ]; then
   pp=$(grep '^diff --git ' "$patch" | awk '{print substr($3,3); print substr($4,3)}' | sort -u)
   [ -n "$pp" ] || { echo "PATCH NAMES NO FILES: $patch"; exit 2; }
+fi
+# Decision (cw): the reconstruct builds the whole working tree, so nobody else may have edits in the build inputs.
+# Modified, staged or untracked files under src/, config/ or include/ must all be the caller's paths (git-ignored
+# build output does not show up in git status).
+foreign=$(git -c core.quotePath=false status --porcelain -uall -- src config include |
+  cut -c4- | sed 's/ -> /\n/' | sort -u | grep -vxF "$(printf '%s\n' $own $pp)" || true)
+if [ -n "$foreign" ]; then
+  echo "OTHER EDITS IN src/ config/ include/ (not among your paths; the reconstruct would count them):"
+  printf '  %s\n' $foreign
+  echo "Nothing applied. Wait until they are landed or reverted, or ask the coordinator."
+  exit 2
+fi
+if [ -n "$patch" ]; then
   for p in $pp; do
     if dirty "$p"; then echo "PATCH PATH ALREADY MODIFIED (someone else's edit?): $p"; exit 2; fi
   done

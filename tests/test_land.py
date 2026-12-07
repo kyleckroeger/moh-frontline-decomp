@@ -24,7 +24,7 @@ STUBS = {
 }
 FILES = ["README.md", "docs/Roadmap.md", "docs/Remaining.md", "docs/Game.md", "progress/GMFE69.snapshot.json",
          "progress/GMFE69.port_manifest.json", "config/GMFE69/project.json", "src/mine.cpp", "src/theirs.cpp",
-         "research/log/autopilot.md", "research/notes/theirs.md"]
+         "research/log/autopilot.md", "research/notes/theirs.md", "research/tools/theirs.py"]
 
 
 def git(repo, *args):
@@ -42,7 +42,7 @@ class Land(unittest.TestCase):
             (self.repo / name).parent.mkdir(parents=True, exist_ok=True)
             (self.repo / name).write_text(text)
         tools = self.repo / "research/tools"
-        tools.mkdir(parents=True)
+        tools.mkdir(parents=True, exist_ok=True)
         for name in ("land.sh", "commit_paths.sh"):
             shutil.copy(ROOT / "research/tools" / name, tools / name)
         git(self.repo, "init", "-q")
@@ -51,12 +51,14 @@ class Land(unittest.TestCase):
         self.lock = self.repo / "lock"
         self.lock.mkdir()
         (self.lock / "owner").write_text("tX 2026-12-07\n")
-        # someone else's work in progress, in the shared checkout
-        (self.repo / "src/theirs.cpp").write_text("their edit\n")
+        # someone else's work in progress in the shared checkout, outside the build inputs (decision (cw) stops a
+        # landing while src/, config/ or include/ hold other edits; see the Foreign* tests)
+        (self.repo / "research/tools/theirs.py").write_text("their edit\n")
         (self.repo / "research/notes/theirs.md").write_text("staged by them\n")
         git(self.repo, "add", "research/notes/theirs.md")
-        (self.repo / "src/untracked.cpp").write_text("their new file\n")
-        (self.repo / "config/GMFE69/probe_theirs.json").write_text("{}\n")
+        (self.repo / "research/notes/untracked.md").write_text("their new file\n")
+        (self.repo / "scratch/loop12/theirs/probe.cpp").parent.mkdir(parents=True)
+        (self.repo / "scratch/loop12/theirs/probe.cpp").write_text("probe\n")
 
     def tearDown(self):
         shutil.rmtree(self.repo)
@@ -71,8 +73,8 @@ class Land(unittest.TestCase):
 
     def assert_theirs_untouched(self):
         status = git(self.repo, "status", "--porcelain")
-        for path in ("src/theirs.cpp", "research/notes/theirs.md", "src/untracked.cpp",
-                     "config/GMFE69/probe_theirs.json"):
+        for path in ("research/tools/theirs.py", "research/notes/theirs.md", "research/notes/untracked.md",
+                     "scratch/"):
             self.assertIn(path, status)
 
     def test_only_own_and_regenerated_paths(self):
@@ -102,10 +104,64 @@ class Land(unittest.TestCase):
 
     def test_patch_over_someone_elses_edit_stops(self):
         patch = self.repo / "lock" / "p.patch"
-        patch.write_text("diff --git a/src/theirs.cpp b/src/theirs.cpp\n")
+        patch.write_text("diff --git a/research/tools/theirs.py b/research/tools/theirs.py\n")
         r = self.land("--agent", "tX", "--patch", str(patch), "subject", "body")
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("ALREADY MODIFIED", r.stdout)
+
+    def assert_foreign_stop(self, r, path):
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertIn("OTHER EDITS IN src/ config/ include/", r.stdout)
+        self.assertIn("  " + path + "\n", r.stdout)
+        self.assertEqual(git(self.repo, "log", "--format=%s"), "base\n")
+
+    def test_foreign_modified_src_stops(self):
+        (self.repo / "src/theirs.cpp").write_text("their edit\n")
+        (self.repo / "src/mine.cpp").write_text("my edit\n")
+        r = self.land("--agent", "tX", "--log", "log line", "subject", "body", "src/mine.cpp")
+        self.assert_foreign_stop(r, "src/theirs.cpp")
+        self.assertNotIn("src/mine.cpp\n", r.stdout)
+        self.assertEqual((self.repo / "research/log/autopilot.md").read_text(), "research/log/autopilot.md\n")
+
+    def test_foreign_check_stops_before_patch_applies(self):
+        (self.repo / "include/theirs.h").parent.mkdir()
+        (self.repo / "include/theirs.h").write_text("staged by them\n")
+        git(self.repo, "add", "include/theirs.h")
+        (self.repo / "src/mine.cpp").write_text("patched\n")
+        patch = self.repo / "lock" / "p.patch"
+        patch.write_text(git(self.repo, "diff", "--", "src/mine.cpp"))
+        git(self.repo, "checkout", "--", "src/mine.cpp")
+        r = self.land("--agent", "tX", "--patch", str(patch), "subject", "body")
+        self.assert_foreign_stop(r, "include/theirs.h")
+        self.assertEqual((self.repo / "src/mine.cpp").read_text(), "src/mine.cpp\n")
+
+    def test_own_src_paths_proceed(self):
+        (self.repo / "src/mine.cpp").write_text("my edit\n")
+        (self.repo / "src/theirs.cpp").unlink()
+        (self.repo / "src/newdir").mkdir()
+        (self.repo / "src/newdir/new.cpp").write_text("new\n")  # an untracked directory is listed file by file
+        r = self.land("--agent", "tX", "subject", "body", "src/mine.cpp", "src/theirs.cpp", "src/newdir/new.cpp")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(self.committed(), ["README.md", "progress/GMFE69.port_manifest.json",
+                                            "progress/GMFE69.snapshot.json", "src/mine.cpp", "src/newdir/new.cpp",
+                                            "src/theirs.cpp"])
+        self.assert_theirs_untouched()
+
+    def test_foreign_untracked_manifest_stops(self):
+        (self.repo / "config/GMFE69/probe_theirs.json").write_text("{}\n")
+        (self.repo / "src/mine.cpp").write_text("my edit\n")
+        r = self.land("--agent", "tX", "subject", "body", "src/mine.cpp")
+        self.assert_foreign_stop(r, "config/GMFE69/probe_theirs.json")
+
+    def test_ignored_build_output_is_not_foreign(self):
+        (self.repo / ".gitignore").write_text("build/\n")
+        git(self.repo, "add", ".gitignore")
+        git(self.repo, "commit", "-q", "-m", "base")
+        (self.repo / "src/build").mkdir()
+        (self.repo / "src/build/out.o").write_text("obj\n")
+        (self.repo / "src/mine.cpp").write_text("my edit\n")
+        r = self.land("--agent", "tX", "subject", "body", "src/mine.cpp")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_regenerated_doc_with_their_edit_stops(self):
         (self.repo / "docs/Game.md").write_text("their table edit\n")
