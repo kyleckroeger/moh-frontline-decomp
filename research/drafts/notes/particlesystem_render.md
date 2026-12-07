@@ -32,7 +32,7 @@ generated pcode). Probes and logs: scratch/loop12/mM/.
 - 462 -> 455: hill climb of the second setup block's order (scratch/loop12/mM/hc_s.py):
   d1, d0, br3, d2, dr3, d3, dr, el, age, sec, sst, ast, emt, ems (a search result, not a principled order).
 
-## What is left (455)
+## What was left after mM (455)
 
 - Setup block 2 (375-460, ~50 lines): store order differs (orig 324, 312, 296..308, 292, 316, 320, 288, 280, 284).
 - Inner loop (600-870, ~230): dB2's block-split constraints still hold: the first loop block needs +8..13 gen pcodes
@@ -45,3 +45,34 @@ generated pcode). Probes and logs: scratch/loop12/mM/.
   (c +- a) - b corners into their uses in every spelling tried (float locals, CVector3 locals, vertex- or
   component-major); in-place `CVector3 p(centre); p -= a; ...` adds stack copies (1182 instructions). Operand order:
   `CVector3 l(c - a ...)` then `l.x + b.x` gives the original's (c-a)-first fadds (scratch/loop12/mM/v/qD.cpp).
+
+## loop12 mM2, 2026-12-07: 455 -> 417
+
+Tools in scratch/loop12/mM2/: ev.sh NAME (build p/NAME.cpp from a quad variant p/NAME.txt with gq.py, score, and
+print the quad block split: index of the first WGPIPE store in the second block, original 15), sched.py (research's
+sched.py with an `INC` include override), blk.sh (compact pre-RA block dump), hc_q.py (spelling climb), perm.py.
+The `INC` override is no longer needed: decision (dd) landed (0305b9c8), and the draft includes the header.
+
+- (dd) landed: CParticleSystem.h GetRenderType returns int, RenderSystem bool (header_change: 29 VERIFIED, plus
+  particlesystem_create with its override; particlesystem_property declares its own class and is unchanged).
+  The draft's local copy of the header is gone.
+- 455 -> 449: quad emission through two inlines, `Vert(x, y, z, const CVector3& c, s, t)` (GXPosition3f32,
+  GXColor4u8, GXTexCoord2f32) and `Quad(x0, y0, z0, .. z3, c, zero, one)` (four Verts). Inline arguments are
+  evaluated right to left into temporaries before the body, so v4's and v3's corners are computed ahead of the first
+  GX write (v1's and v2's are substituted at their uses), all in the first join block, as in the original. Float
+  locals, CVector3 locals and component orders all had CW sink the corners (mM).
+- 449 -> 434 -> 417: the block split. The original's second block starts at v2's c3 lwz (store index 15); ours
+  started at 17. Spelling v1's corner with `.d.v[i]` while the others use `((float*)&v)[i]` defeats the front end's
+  common-subexpression merge for those loads, which adds gen-time pcodes (removed again later) ahead of the split:
+  split 15, 434. A bit-flip climb over each operand's spelling (hc_q.py) then gave 417 (final spellings in the draft).
+- Tried, worse or equal: Quad params component-major or reversed (perm.py over 24 x 6 x 2 orders: the vertex-major
+  order is best), colour as four float or u8 params, CVector3 corners by value (1074 lines) or by const reference
+  (450), `l`/`r` CVector3 locals for c -+ a (operand order of the fadds becomes the original's (c-a)+b, but 439 after
+  the same climb), Quad(l, r, b) computing corners inside (456).
+
+## What is left (417)
+
+- Quad block A (961-1032, ~45 lines): the fadds take b first (`fadds d, b, c-a`; the original has c-a first) and
+  the input order differs (preorder.py: 25 positions, no single move fixes it). l/r locals fix the operand order but
+  lose elsewhere.
+- Setup block 2 (375-460) and the inner loop (600-870) as mM left them.

@@ -1,8 +1,7 @@
-// Research draft for CParticleSystem::RenderSystem (0x8007d704), real 455 lines off (543 before loop12 mM,
-// 854 before the 2026-11-30 deep dive). On the shared headers (CVector3 d.v[i], CMatrix rows, CColor,
-// CRenderBin/CUcodeRenderBin) with src/game/particlesystem.cpp's declarations and statics; only
-// CParticleSystem is a local copy of include/game/CParticleSystem.h with two result types changed (see the
-// comment there; a policy question). Notes: research/drafts/notes/particlesystem_render.md.
+// Research draft for CParticleSystem::RenderSystem (0x8007d704), real 417 lines off (455 before loop12 mM2,
+// 543 before loop12 mM, 854 before the 2026-11-30 deep dive). On the shared headers (CVector3 d.v[i], CMatrix
+// rows, CColor, CRenderBin/CUcodeRenderBin, CParticleSystem) with src/game/particlesystem.cpp's declarations and
+// statics. Notes: research/drafts/notes/particlesystem_render.md.
 // The end of particlesystem.cpp (0x8008128c): weak copies of header inlines
 // emitted in this file: CParticleSystem::IsEmitting (a flag bit at +136) and
 // the empty default setters (render type, texture, emission rate and delay,
@@ -28,125 +27,7 @@ struct ShapeFile;
 
 #include "game/CVector3.h"
 
-// CParticleSystem: the base of every particle system (CPropertyParticleSystem, CInstancedParticleSystem), a render
-// bin the particle system manager links per texture; shared by every file that uses it (PortReadiness step 3.3).
-//
-// From the original: __vt__15CParticleSystem holds CRenderBin's five slots (destructor overridden), then DeActivate
-// .. ValidateBoundingBox below in the table's order; the slots of GetRenderType .. SetSeed are empty (pure: the
-// derived classes define them; names and parameter types from __vt__23CPropertyParticleSystem). Out of line:
-// the destructor, DeActivate, Terminate, GetTexture, UpdateSystem, RenderSystem, UpdateBoundingBox, IsVisible and
-// the statics (particlesystem*.cpp). Weak in the original (inline there), only declared here: IsActive, IsEmitting,
-// IsBoundingBoxValid, IsMoving, HasRotation, the empty setters, SetLocalToWorld, SetSystemInitialVelocity and
-// ValidateBoundingBox; their placing fragments define them __declspec(weak) (as CSoldierObject::SetMood). There is
-// no constructor symbol: the constructor is inline in the original (CPropertyParticleSystem's inlines it); the
-// files that need it keep their view until a header carries it.
-//
-// Inferred, not in any mangled name: the result types (from the defining fragments; CPropertyParticleSystem's
-// getters for the pure slots; GetEmmisionRate/GetEmmisionDelay are int: UpdateSystem uses their results without
-// sign-extending them, and the getters' lha of a short field is the same code either way), and the data members:
-// the bounding boxes and centre (particlesystem_visible, particlesystem_emit), the texture bin (+0x74,
-// CParticleSystemTextureBin.h; GetTexture returns its shape file, the ShapeFile that SetTexture takes), the tick
-// counters (particlesystem_texture) and the flag bits (particlesystem.cpp). 0x8c bytes of members; sizeof is 0x90
-// (CVector3 is 8-aligned), so the derived classes' members start at +0x90 (particlesystem_emit). The table is
-// emitted with the destructor (the first declared out-of-line virtual): particlesystem_cparticlesystem_dtor; units
-// that define the destructor again to inline it, as the original file did, list it and the table as file duplicates.
-/* include/game/CParticleSystem.h with two result types this function shows (GetRenderType: int, no clrlwi
-   after the call; RenderSystem: bool, li r3,1 on both returns); the header says unsigned char and void. */
-#ifndef GAME_CPARTICLESYSTEM_H
-#define GAME_CPARTICLESYSTEM_H
-
-#include "game/CRenderBin.h"
-
-// CVector3 must be complete before this header (the shared game/CVector3.h, or a file's own view).
-class CMatrix;
-class CColor;
-class ShapeFile;
-class CDmaPacket;
-class CDrawContext;
-class CRenderList;
-class CScreen;
-class CScene;
-class CParticleSystemTextureBin;
-
-class CParticleSystem : public CRenderBin {
-public:
-    enum ERenderType {};
-
-    virtual ~CParticleSystem();
-    virtual void DeActivate();
-    virtual void Terminate();
-    virtual bool IsActive() const;
-    virtual bool IsEmitting() const;
-    virtual bool IsBoundingBoxValid() const;
-    virtual bool IsMoving() const;
-    virtual bool HasRotation() const;
-    virtual ShapeFile* GetTexture() const;
-    virtual int GetRenderType() const = 0;
-    virtual int GetSeed() const = 0;
-    virtual int GetEmmisionRate() const = 0;
-    virtual int GetEmmisionDelay() const = 0;
-    virtual float GetSystemLifetime() const = 0;
-    virtual float GetParticleLifetime() const = 0;
-    virtual void GetLocalToWorld(CMatrix&) const = 0;
-    virtual void GetSystemInitialVelocity(CVector3&) const = 0;
-    virtual void GetSystemAcceleration(CVector3&) const = 0;
-    virtual void GetParticleColor(CColor&, CColor&, CColor&, CColor&) const = 0;
-    virtual void GetParticleSize(CVector3&, CVector3&, float&) const = 0;
-    virtual void GetParticlePosition(CVector3&, CVector3&) const = 0;
-    virtual void GetParticleVelocity(CVector3&, CVector3&) const = 0;
-    virtual void GetParticleAcceleration(CVector3&) const = 0;
-    virtual void GetParticleRotation(float&, float&) const = 0;
-    virtual void GetParticleAlpha(float&, float&, float&) const = 0;
-    virtual bool GetFogEnable() const = 0;
-    virtual void SetSeed(int) = 0;
-    virtual void SetRenderType(ERenderType);
-    virtual void SetTexture(ShapeFile*);
-    virtual void SetLocalToWorld(const CMatrix&);
-    virtual void SetEmmisionRate(float);
-    virtual void SetEmmisionDelay(float);
-    virtual void SetSystemLifetime(float);
-    virtual void SetParticleLifetime(float);
-    virtual void SetSystemInitialVelocity(CVector3);
-    virtual void SetSystemAcceleration(CVector3);
-    virtual void SetParticleColor(CColor, CColor);
-    virtual void SetParticleSize(CVector3, CVector3, float);
-    virtual void SetParticlePosition(CVector3, CVector3);
-    virtual void SetParticleVelocity(CVector3, CVector3);
-    virtual void SetParticleAcceleration(CVector3);
-    virtual void SetFogEnable(bool);
-    virtual void UpdateSystem(float);
-    virtual bool RenderSystem(CDmaPacket&);
-    virtual void UpdateBoundingBox();
-    virtual bool IsVisible(CDrawContext&);
-    virtual void ValidateBoundingBox(bool);
-
-    static CParticleSystem* Create(void*);
-    static CParticleSystem* Create(unsigned long);
-    static void Register(void*, int);
-    static void Register(ShapeFile*);
-    static void Reset();
-    static void InitClass(CRenderList*, CScreen*, CScene*);
-
-    CVector3 m_boundsMin;                       // +0x20
-    CVector3 m_boundsMax;
-    CVector3 m_localMin;
-    CVector3 m_localMax;
-    CVector3 m_center;
-    float m_cameraDistSq;                       // +0x70
-    CParticleSystemTextureBin* m_textureBin;
-    float m_activationTicks;
-    float m_deactivationTicks;
-    float m_emitTicks;                          // +0x80
-    float m_ticks;
-    unsigned char m_active : 1;                 // +0x88
-    unsigned char m_emitting : 1;
-    unsigned char m_boundingBoxValid : 1;
-    unsigned char m_moving : 1;
-    unsigned char m_hasRotation : 1;
-    unsigned char m_flags : 3;
-};
-
-#endif
+#include "game/CParticleSystem.h"
 
 
 __declspec(weak) bool CParticleSystem::IsEmitting() const {
@@ -292,6 +173,21 @@ static inline void RotateByRows(CVector3& r, const CMatrix& t, CVector3 v) {
     r.d.v[0] = v.d.v[0] * t.right.d.v[0] + v.d.v[1] * t.right.d.v[1] + v.d.v[2] * t.right.d.v[2];
     r.d.v[1] = v.d.v[0] * t.front.d.v[0] + v.d.v[1] * t.front.d.v[1] + v.d.v[2] * t.front.d.v[2];
     r.d.v[2] = v.d.v[0] * t.up.d.v[0] + v.d.v[1] * t.up.d.v[1] + v.d.v[2] * t.up.d.v[2];
+}
+
+/* One textured, coloured vertex, and a quad of four: the corners are the inline's arguments, so all twelve are
+   computed before the first GX write, as in the original (its first join block holds every corner add). */
+static inline void Vert(float x, float y, float z, const CVector3& c, float s, float t) {
+    GXPosition3f32(x, y, z);
+    GXColor4u8(c.d.v[0], c.d.v[1], c.d.v[2], c.d.v[3]);
+    GXTexCoord2f32(s, t);
+}
+static inline void Quad(float x0, float y0, float z0, float x1, float y1, float z1, float x2, float y2, float z2,
+                        float x3, float y3, float z3, const CVector3& c, float zero, float one) {
+    Vert(x0, y0, z0, c, zero, zero);
+    Vert(x1, y1, z1, c, one, zero);
+    Vert(x2, y2, z2, c, one, one);
+    Vert(x3, y3, z3, c, zero, one);
 }
 
 bool CParticleSystem::RenderSystem(CDmaPacket&) {
@@ -478,18 +374,12 @@ bool CParticleSystem::RenderSystem(CDmaPacket&) {
                 ((float*)&b)[1] = h * (((float*)&up)[0] * m[1][0] + ((float*)&up)[1] * m[1][1] + ((float*)&up)[2] * m[1][2]);
                 ((float*)&b)[2] = h * (((float*)&up)[0] * m[2][0] + ((float*)&up)[1] * m[2][1] + ((float*)&up)[2] * m[2][2]);
             }
-            GXPosition3f32(((float*)&centre)[0] - ((float*)&a)[0] + ((float*)&b)[0], ((float*)&centre)[1] - ((float*)&a)[1] + ((float*)&b)[1], ((float*)&centre)[2] - ((float*)&a)[2] + ((float*)&b)[2]);
-            GXColor4u8(color.d.v[0], color.d.v[1], color.d.v[2], color.d.v[3]);
-            GXTexCoord2f32(zero, zero);
-            GXPosition3f32(((float*)&centre)[0] + ((float*)&a)[0] + ((float*)&b)[0], ((float*)&centre)[1] + ((float*)&a)[1] + ((float*)&b)[1], ((float*)&centre)[2] + ((float*)&a)[2] + ((float*)&b)[2]);
-            GXColor4u8(color.d.v[0], color.d.v[1], color.d.v[2], color.d.v[3]);
-            GXTexCoord2f32(one, zero);
-            GXPosition3f32(((float*)&centre)[0] + ((float*)&a)[0] - ((float*)&b)[0], ((float*)&centre)[1] + ((float*)&a)[1] - ((float*)&b)[1], ((float*)&centre)[2] + ((float*)&a)[2] - ((float*)&b)[2]);
-            GXColor4u8(color.d.v[0], color.d.v[1], color.d.v[2], color.d.v[3]);
-            GXTexCoord2f32(one, one);
-            GXPosition3f32(((float*)&centre)[0] - ((float*)&a)[0] - ((float*)&b)[0], ((float*)&centre)[1] - ((float*)&a)[1] - ((float*)&b)[1], ((float*)&centre)[2] - ((float*)&a)[2] - ((float*)&b)[2]);
-            GXColor4u8(color.d.v[0], color.d.v[1], color.d.v[2], color.d.v[3]);
-            GXTexCoord2f32(zero, one);
+            Quad(centre.d.v[0] - a.d.v[0] + b.d.v[0], centre.d.v[1] - a.d.v[1] + b.d.v[1], centre.d.v[2] - a.d.v[2] + b.d.v[2],
+                 ((float*)&centre)[0] + ((float*)&a)[0] + b.d.v[0], ((float*)&centre)[1] + ((float*)&a)[1] + ((float*)&b)[1], ((float*)&centre)[2] + ((float*)&a)[2] + ((float*)&b)[2],
+                 ((float*)&centre)[0] + ((float*)&a)[0] - ((float*)&b)[0], ((float*)&centre)[1] + ((float*)&a)[1] - ((float*)&b)[1], ((float*)&centre)[2] + ((float*)&a)[2] - b.d.v[2],
+                 ((float*)&centre)[0] - ((float*)&a)[0] - ((float*)&b)[0], ((float*)&centre)[1] - ((float*)&a)[1] - ((float*)&b)[1], ((float*)&centre)[2] - ((float*)&a)[2] - ((float*)&b)[2],
+                 color, zero, one);
+
             g_ParticleCounter++;
         }
         seconds += secondsStep;
