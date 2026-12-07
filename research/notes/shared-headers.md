@@ -2365,3 +2365,8 @@ Left for the next hA agent (details: scratch/port1/hA9/notes.md):
   GAME_EBULLETTYPES as in the header), mainloop, weapon, bsbifunc_dump, bsbifunc_mpprompt. All verified.
   projectilebullet and thrownbullet keep their one-method CBulletFactory views: they have their own CVector3/
   ISceneNode views, which the header needs (hA classes first).
+- hearingvolume onto CHearingVolume.h (with IVolume.h/CVolSphere.h through it; hB8 had placed CBullet's
+  SetExclusionPair/Penetrate): its own CStaticObject, IVolume, CVolSphere and CHearingVolume views are gone. The owner
+  stays the header's `IMovingSceneNode*` with no cast at all (GetWorldLinearVelocity is a virtual call either way; the
+  unit now compiles IMovingSceneNode's inline copy, a weak duplicate of Moh2's 0x8001ae80). Row and sweep-extent
+  accessors are file-local helpers (ruling 11); SortKeyView stays a file-local record view. Stripped @labels relabelled.

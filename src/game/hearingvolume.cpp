@@ -9,11 +9,10 @@
 // hearingvolume_ctor; it defines __vt__14CHearingVolume.
 //
 // Names from the mangled symbols and the vtables (__vt__14CHearingVolume, __vt__7CBullet,
-// __vt__10CVolSphere). Inferred: the members past ISceneNode (owner +0x24, the matrix +0x30,
-// the last position +0x70, the local and world spheres +0x80/+0xa0, the collision id +0xc0
-// and the bullet handler +0xc4), the sweep-extent records that ISceneNode's words +0x0c..+0x18
-// point at (SortKeyView), the contact, cheat and particle-system views and the reflection
-// helpers.
+// __vt__10CVolSphere). CHearingVolume, IVolume, CVolSphere, CBullet are the shared headers'
+// (the members are inferred in CHearingVolume.h). Inferred here: the sweep-extent records that
+// ISceneNode's words +0x0c..+0x18 point at (SortKeyView), the row and extent helpers and the
+// reflection helpers.
 //
 // The file compiles with RTTI on and deferred inlining, so the definitions below are written
 // last to first (the compiler emits them in reverse; the original numbers CHearingVolume's RTTI
@@ -30,55 +29,6 @@ inline double fabs(double x) { return __fabs(x); }
 #include "game/CVector3.h"
 #include "game/CMatrix.h"
 #include "game/IMovingSceneNode.h"
-
-class CStaticObject : public IMovingSceneNode {
-public:
-    virtual ~CStaticObject();
-    virtual CVector3 GetWorldLinearVelocity() const;
-};
-
-class CTriangle;
-class CPlane;
-class CLine3;
-class CVolBox;
-class CVolSphere;
-class CVolCapsule;
-class CVolFiber;
-class CCDBObject;
-class CWorldVolume;
-class CAnimatedVolume;
-
-class IVolume {
-public:
-    IVolume() {}
-    virtual ~IVolume() {}
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolBox&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolSphere&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolCapsule&, CCollision&, bool) const;
-    virtual int TestCollision(const CCDBObject&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolFiber&, CCollision&, bool) const;
-    virtual int TestCollision(const CAnimatedVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CWorldVolume&, CCollision&, bool) const;
-    virtual int TestCollision(CVector3, CCollision&, bool) const;
-    virtual int TestCollision(const CLine3&, CCollision&, bool) const;
-    virtual int TestCollision(const CPlane&, CCollision&, bool) const;
-    virtual int TestCollision(const CTriangle&, CCollision&, bool) const;
-    virtual bool TestVisibility(CDrawContext&) const;
-    virtual void GetExtents(CVector3&, CVector3&) const;
-};
-
-class CVolSphere : public IVolume {
-public:
-    CVolSphere() {}
-    virtual ~CVolSphere();
-    void SetCenter(CVector3);
-    void SetRadius(float);
-
-    unsigned char unknown04[28];
-};
 
 #include "game/CBullet.h"
 
@@ -107,43 +57,18 @@ struct SortKeyView {
     float m_key;
 };
 
-class CHearingVolume : public ISceneNode {
-public:
-    virtual ~CHearingVolume();
-    virtual void BeginUpdate(float);
-    virtual void AttemptUpdate(float);
-    virtual void CommitUpdate();
-    virtual IVolume* GetLocalBoundingVolume(EVolumeType) const;
-    virtual IVolume* GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId);
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    CHearingVolume();
-    void Init(IMovingSceneNode*, EClsnId, float, float, void (*)(IMovingSceneNode*, CBullet*));
+#include "game/CHearingVolume.h"
 
-    CVector3 UpRow() const { return m_tm.up; }
-    CVector3 ForwardRow() const { return m_tm.front; }
-    CVector3 RightRow() const { return m_tm.right; }
-    CVector3 PositionRow() const { return m_tm.pos; }
-    SortKeyView* MinX() const { return (SortKeyView*)m_extentMinX; }
-    SortKeyView* MaxX() const { return (SortKeyView*)m_extentMaxX; }
-    SortKeyView* MinY() const { return (SortKeyView*)m_extentMinY; }
-    SortKeyView* MaxY() const { return (SortKeyView*)m_extentMaxY; }
-
-    CStaticObject* m_owner;
-    unsigned char unknown28[8];
-    CMatrix m_tm;
-    CVector3 m_lastPosition;
-    CVolSphere m_localVolume;
-    CVolSphere m_worldVolume;
-    EClsnId m_collisionId;
-    void (*m_onBullet)(IMovingSceneNode*, CBullet*);
-};
+// view-only helpers (ruling 11; inline in the original): the transform's rows by value, and the sweep-extent
+// records ISceneNode's words +0x0c..+0x18 point at
+static inline CVector3 UpRow(const CHearingVolume* v) { return v->m_tm.up; }
+static inline CVector3 ForwardRow(const CHearingVolume* v) { return v->m_tm.front; }
+static inline CVector3 RightRow(const CHearingVolume* v) { return v->m_tm.right; }
+static inline CVector3 PositionRow(const CHearingVolume* v) { return v->m_tm.pos; }
+static inline SortKeyView* MinX(const CHearingVolume* v) { return (SortKeyView*)v->m_extentMinX; }
+static inline SortKeyView* MaxX(const CHearingVolume* v) { return (SortKeyView*)v->m_extentMaxX; }
+static inline SortKeyView* MinY(const CHearingVolume* v) { return (SortKeyView*)v->m_extentMinY; }
+static inline SortKeyView* MaxY(const CHearingVolume* v) { return (SortKeyView*)v->m_extentMaxY; }
 
 CHearingVolume::CHearingVolume() {
     m_owner = 0;
@@ -157,7 +82,7 @@ void CHearingVolume::Init(IMovingSceneNode* owner, EClsnId id, float radius, flo
     m_tm.Ident();
     m_localVolume.SetCenter(CVector3(0.0f, 0.0f, height));
     m_localVolume.SetRadius(radius);
-    m_owner = (CStaticObject*)owner;
+    m_owner = owner;
     m_collisionId = id;
     m_onBullet = callback;
     m_sceneNext = 0;
@@ -170,19 +95,19 @@ void CHearingVolume::GetTMLocalToWorld(CMatrix& matrix) const {
 }
 
 void CHearingVolume::GetPosition(CVector3& v) const {
-    v = PositionRow();
+    v = PositionRow(this);
 }
 
 void CHearingVolume::GetRightward(CVector3& v) const {
-    v = RightRow();
+    v = RightRow(this);
 }
 
 void CHearingVolume::GetForward(CVector3& v) const {
-    v = ForwardRow();
+    v = ForwardRow(this);
 }
 
 void CHearingVolume::GetUpward(CVector3& v) const {
-    v = UpRow();
+    v = UpRow(this);
 }
 
 IVolume* CHearingVolume::GetLocalBoundingVolume(EVolumeType) const {
@@ -196,7 +121,7 @@ IVolume* CHearingVolume::GetWorldBoundingVolume(EVolumeType) const {
 void CHearingVolume::BeginUpdate(float) {
     if (m_owner) {
         m_owner->GetTMLocalToWorld(m_tm);
-        m_lastPosition = PositionRow();
+        m_lastPosition = PositionRow(this);
     }
 }
 
@@ -214,14 +139,14 @@ void CHearingVolume::AttemptUpdate(float dt) {
     CVector3 minimum;
     CVector3 maximum;
     m_worldVolume.GetExtents(minimum, maximum);
-    MinX()->m_key = minimum.x;
-    MinY()->m_key = minimum.y;
-    MaxX()->m_key = maximum.x;
-    MaxY()->m_key = maximum.y;
+    MinX(this)->m_key = minimum.x;
+    MinY(this)->m_key = minimum.y;
+    MaxX(this)->m_key = maximum.x;
+    MaxY(this)->m_key = maximum.y;
 }
 
 void CHearingVolume::CommitUpdate() {
-    m_lastPosition = PositionRow();
+    m_lastPosition = PositionRow(this);
 }
 
 __declspec(weak) void CBullet::SetExclusionPair(ISceneNode*) {
@@ -248,7 +173,7 @@ inline void Reflect(CVector3& r, const CVector3& d, const CVector3& n) {
 void CHearingVolume::HandleBulletCollision(CBullet* bullet, const CCollision& collision) {
     if (!g_cheats.m_bulletShield) {
         if (bullet->AsProjectile()) {
-            m_onBullet((IMovingSceneNode*)m_owner, bullet);
+            m_onBullet(m_owner, bullet);
             bullet->SetExclusionPair((ISceneNode*)this);
             bullet->Penetrate(collision);
             g_scene.ExcludeCollision(*collision.m_first, *collision.m_second, -1);
@@ -284,7 +209,7 @@ void CHearingVolume::HandleBulletCollision(CBullet* bullet, const CCollision& co
         matrix.Orthonormalize();
         sparks->SetLocalToWorld(matrix);
     }
-    m_onBullet((IMovingSceneNode*)m_owner, bullet);
+    m_onBullet(m_owner, bullet);
 }
 
 void PlayBulletWhizBys(IMovingSceneNode*, CBullet* bullet) {

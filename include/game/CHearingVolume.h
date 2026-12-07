@@ -8,8 +8,8 @@
 //
 // Inferred, not in any mangled name: the member names and offsets (hearingvolume.cpp's view: owner
 // +0x24, matrix +0x30, last position +0x70, local and world spheres +0x80/+0xa0, collision id +0xc0,
-// bullet handler +0xc4). hearingvolume.cpp types the owner through its own CStaticObject view; it is
-// the IMovingSceneNode that Init receives.
+// bullet handler +0xc4). The owner is the IMovingSceneNode that Init receives (hearingvolume.cpp reads its
+// GetWorldLinearVelocity through it).
 #ifndef GAME_CHEARINGVOLUME_H
 #define GAME_CHEARINGVOLUME_H
 

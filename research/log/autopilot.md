@@ -3127,3 +3127,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hB8] CWeaponFactory.h: 10 views moved
 2026-12-07 [port hA10] static_obj_scale/_pathbegin onto CStaticObject.h; m_pathLeader CPlayerObject*
 2026-12-07 [port hB8] CBulletFactory.h: 5 views moved
+2026-12-07 [port hA10] hearingvolume onto CHearingVolume.h

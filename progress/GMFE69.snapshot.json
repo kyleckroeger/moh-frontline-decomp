@@ -732,7 +732,7 @@
     "src/game/framework.cpp": "8cebad26aba8fe4a9a9ece0492c0bf7bb34882a1eec7dd48a1b3b93d0830914f",
     "src/game/gcSystem.cpp": "e97d4933fe4ba1c46e72d853db6ff53b0c8136020bef2237c66ad38a0d1e1068",
     "src/game/gcscratchpad.cpp": "74e2311b9ea680bf7bd7875b24d88db079153c521ae2ea0817b01fe1c21bac9e",
-    "src/game/hearingvolume.cpp": "1531a771eaffcf07092efafcce4af1256fa7908b47d2eb3f1038536f0a591ab6",
+    "src/game/hearingvolume.cpp": "922f04ac2bc3b1ee84839e42a205f774ee4bb5c7f27b752f4decf47eab27ba40",
     "src/game/hierobject.cpp": "96d9e5380c7684eb1366ff626139e18957508998d82f028df4514229b6ba8af5",
     "src/game/hwvideodisplaylist.cpp": "a9e3acd645c9b4044ae3511829c66bc57639a76d4f7e8a27e5274041b89e34ec",
     "src/game/hwvideodisplaylist_delete.cpp": "11e0674544c95de8b475112b7bcc1035d44799374d67b43b623749b2784d9e25",
@@ -1309,7 +1309,7 @@
     "include/game/CDeviceManager.h": "507adcbeca4dd4c62dc495daa8d85358d8d72f2b00dee9e3dbed2b9dbfeeecbf",
     "include/game/CDrawContext.h": "badf3b14750531f1f5a724684652c7b9dcd16d311dcad27970207994e552be7b",
     "include/game/CFont.h": "5b3ce7ac3dcfc993181bcc0f8a33dab0672693e58ec2858f9a972aef68a8fd8a",
-    "include/game/CHearingVolume.h": "296f052804d7d7980a445ba875ccff8c6bd46fda443a6d49c75c7efe13e6eff4",
+    "include/game/CHearingVolume.h": "a5302361a9624ce15c3a52fde24f8184bafb60ee1b70f1c42c2963890bbaa301",
     "include/game/CInputManager.h": "51534a343593571687eb025d3b09aa2bc7dc2a3af41be3d9a55fc1b550a49c52",
     "include/game/CJawController.h": "65766bcac86e72920b722e9fbd9da758c2b15d4c75ddd9597834d6c65afb0506",
     "include/game/CLightVolumeManager.h": "0e09ff32b12a434c56216e060b350bda23c46805fd8ead30182d59402f9ef424",
@@ -2052,7 +2052,7 @@
     "config/GMFE69/getpic.json": "8cec4bccd0e0ba3560a276bfa7ba673e46e3cef412fb3fd0b02aa7ee9b8ff2f4",
     "config/GMFE69/getvlc.json": "77db77821435a705cc4cac966fc3a2f4ebbd4327e55395878628760177a47341",
     "config/GMFE69/global_destructor_chain.json": "0fe0a3698440cd1f1bff61944bd62409272132d09eb6b5c82b9745b82413e6fa",
-    "config/GMFE69/hearingvolume.json": "39389b7d0ab3579f2362f939d6f4756481053f1e925eaaf4d3d2ca78ad8872fa",
+    "config/GMFE69/hearingvolume.json": "f072301324507d36755e43a188d63dade5a2ec23764b27d1b994a897c4a2a327",
     "config/GMFE69/hierobject.json": "e07ae1d804cdf963fa7e20cb148eccdec1bb2b5d1b2676d557d5ff5c779f7f29",
     "config/GMFE69/hlafile.json": "4dd5569956bba06214857666bc2db7b13119b144b002f9b018da1f3e15b851b2",
     "config/GMFE69/hlsfile.json": "949cb6bbf006231f6e840512648466c8cc1f095827bbb723bf5ff1c4a55603e5",
@@ -19007,8 +19007,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "2f44dfbeb56df97498a1a356f7a43b9c6e2e014ec89e0bc418f0dd531030b574",
-      "linked_sha256": "3fbd8f83d6351bba82a981a4a702cf0c268339cc8bfbc60ef824ce5dbb9ca3f3"
+      "object_sha256": "b054b5cec38535598fc0e5983414d5a304307df58f7467f912697f53d9c29584",
+      "linked_sha256": "801c96c449aec67439e0cc97967c75aac8bad34cd4a7b77f9e9b47c77199b2da"
     },
     {
       "id": "player_weapon_object_head",
