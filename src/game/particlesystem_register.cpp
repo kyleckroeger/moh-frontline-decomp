@@ -7,8 +7,8 @@
 // this project's; the original record is particlesystem.cpp. The classes,
 // functions and globals are named by the mangled symbols; the members, the
 // manager view (its bin list at +80) and the search and insertion helpers
-// (inline here, their names are this project's) are inferred. CParticleSystemTextureBin declares
-// its destructor (defined elsewhere) first so its table stays elsewhere.
+// (inline here, their names are this project's) are inferred. CParticleSystemTextureBin comes
+// from its shared header (its destructor, the key function, is defined elsewhere).
 class CDmaTag;
 class CDmaPacket;
 struct ShapeFile;
@@ -18,14 +18,7 @@ void DebugMsg(const char*, ...);
 #include "game/CRenderBin.h"
 #include "game/CTexture.h"
 
-class CParticleSystemTextureBin : public CRenderBin {
-public:
-    virtual ~CParticleSystemTextureBin();
-    CParticleSystemTextureBin(ShapeFile* shape) : m_shape(shape) { m_texture.Set(m_shape, false); }
-
-    CTexture m_texture;
-    ShapeFile* m_shape;
-};
+#include "game/CParticleSystemTextureBin.h"
 
 /* Inferred: only the texture-bin list of the manager is part of this view. */
 class CParticleSystemManager {

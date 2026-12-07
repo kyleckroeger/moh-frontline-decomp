@@ -4,34 +4,13 @@
 // camera axes, world-to-camera matrix and fog of the draw context, inserts
 // every visible system of the manager's two lists into its depth-sorted bin
 // list, renders the bins and sets the paused flag.
-// CParticleSystem is named by the mangled symbols; it is a non-virtual view
-// and its flag bits at +136 are inferred (named after the accessors). The
-// function is a weak copy of a header inline emitted in this file, so it is
-// defined __declspec(weak). The configuration view, the draw-context, camera
-// and bin views and the manager's members are inferred from offsets. The
+// CParticleSystem comes from the shared game/CParticleSystem.h (the systems'
+// IsVisible slot and its m_cameraDistSq sort key). IsActive is a weak copy of a
+// header inline emitted in this file, so it is defined __declspec(weak). The
+// configuration view, the draw-context and camera views, the derived systems'
+// link fields and the manager's members are inferred from offsets. The
 // file's .bss globals are defined here so Draw addresses them from the
 // section base. The rest of the file is not part of this unit.
-class CParticleSystem {
-public:
-    bool HasRotation() const;
-    bool IsActive() const;
-    void ValidateBoundingBox(bool);
-    bool IsMoving() const;
-    bool IsBoundingBoxValid() const;
-
-    unsigned char unknown000[136];
-    unsigned char m_active : 1;
-    unsigned char m_emitting : 1;
-    unsigned char m_boundingBoxValid : 1;
-    unsigned char m_moving : 1;
-    unsigned char m_hasRotation : 1;
-    unsigned char m_flags : 3;
-};
-
-__declspec(weak) bool CParticleSystem::IsActive() const {
-    return m_active;
-}
-
 class CDrawContext;
 
 /* inferred: the configuration flag at +6 that turns particles off */
@@ -92,67 +71,21 @@ public:
 #include "game/CRenderBin.h"
 
 #include "game/CRenderList.h"
+#include "game/CParticleSystem.h"
 
-/* inferred: a drawable system (a render bin with its virtual table at +28) */
-class DrawableView : public CRenderBin {
-public:
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4c();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5c();
-    virtual void vf60();
-    virtual void vf64();
-    virtual void vf68();
-    virtual void vf6c();
-    virtual void vf70();
-    virtual void vf74();
-    virtual void vf78();
-    virtual void vf7c();
-    virtual void vf80();
-    virtual void vf84();
-    virtual void vf88();
-    virtual void vf8c();
-    virtual void vf90();
-    virtual void vf94();
-    virtual void vf98();
-    virtual void vf9c();
-    virtual void vfa0();
-    virtual void vfa4();
-    virtual void vfa8();
-    virtual void vfac();
-    virtual void vfb0();
-    virtual void vfb4();
-    virtual void vfb8();
-    virtual void vfbc();
-    virtual void vfc0();
-    virtual void vfc4();
-    virtual void vfc8();
-    virtual bool IsVisible(CDrawContext&);
+__declspec(weak) bool CParticleSystem::IsActive() const {
+    return m_active;
+}
 
-    unsigned char unknown020[80];
-    float m_depth;
-};
-
-struct SystemView : public DrawableView {
-    unsigned char unknown074[172];
+/* inferred: the two derived system kinds the manager lists, linked through +0x120 and +0x100 (sizeof the base
+   depends on the CVector3 view: 0x8c with this file's, 0x90 with the shared header's) */
+struct SystemView : public CParticleSystem {
+    unsigned char unknown[0x120 - sizeof(CParticleSystem)];
     SystemView* m_next;
 };
 
-struct OtherView : public DrawableView {
-    unsigned char unknown074[140];
+struct OtherView : public CParticleSystem {
+    unsigned char unknown[0x100 - sizeof(CParticleSystem)];
     OtherView* m_next;
 };
 
@@ -172,12 +105,12 @@ public:
     bool IsDrawEnabled() const;
     bool IsVisible(CDrawContext&) const;
     void Draw(CDrawContext&);
-    void AddBin(DrawableView* bin) {
+    void AddBin(CParticleSystem* bin) {
         bin->m_next = 0;
         bin->m_prev = 0;
-        DrawableView* head = m_head;
+        CParticleSystem* head = m_head;
         if (head) {
-            if (head->m_depth < bin->m_depth) {
+            if (head->m_cameraDistSq < bin->m_cameraDistSq) {
                 bin->m_prev = head->m_prev;
                 if (head->m_prev)
                     head->m_prev->m_next = bin;
@@ -186,9 +119,9 @@ public:
                 m_head = bin;
             } else {
                 while (head->m_next) {
-                    if (bin->m_depth > ((DrawableView*)head->m_next)->m_depth)
+                    if (bin->m_cameraDistSq > ((CParticleSystem*)head->m_next)->m_cameraDistSq)
                         break;
-                    head = (DrawableView*)head->m_next;
+                    head = (CParticleSystem*)head->m_next;
                 }
                 bin->m_next = head->m_next;
                 if (head->m_next)
@@ -202,7 +135,7 @@ public:
     }
 
     unsigned char unknown00[8];
-    DrawableView* m_head;
+    CParticleSystem* m_head;
     unsigned char unknown0c[76];
     SystemView* m_systems;
     unsigned char unknown5c[16];

@@ -12,13 +12,14 @@
 // files that need it keep their view until a header carries it.
 //
 // Inferred, not in any mangled name: the result types (from the defining fragments; CPropertyParticleSystem's
-// getters for the pure slots), and the data members: the bounding boxes and centre (particlesystem_visible,
-// particlesystem_emit), the texture bin (+0x74; GetTexture returns its word at +0x60, the ShapeFile that
-// SetTexture takes, so its result is ShapeFile*), the tick counters (particlesystem_texture) and the flag bits
-// (particlesystem.cpp). 0x8c bytes of members; sizeof is 0x90 (CVector3 is 8-aligned), so the derived classes'
-// members start at +0x90 (particlesystem_emit). The table is emitted with the destructor (the first declared
-// out-of-line virtual): particlesystem_cparticlesystem_dtor; units that define the destructor again to inline it, as
-// the original file did, list it and the table as file duplicates.
+// getters for the pure slots; GetEmmisionRate/GetEmmisionDelay are int: UpdateSystem uses their results without
+// sign-extending them, and the getters' lha of a short field is the same code either way), and the data members:
+// the bounding boxes and centre (particlesystem_visible, particlesystem_emit), the texture bin (+0x74,
+// CParticleSystemTextureBin.h; GetTexture returns its shape file, the ShapeFile that SetTexture takes), the tick
+// counters (particlesystem_texture) and the flag bits (particlesystem.cpp). 0x8c bytes of members; sizeof is 0x90
+// (CVector3 is 8-aligned), so the derived classes' members start at +0x90 (particlesystem_emit). The table is
+// emitted with the destructor (the first declared out-of-line virtual): particlesystem_cparticlesystem_dtor; units
+// that define the destructor again to inline it, as the original file did, list it and the table as file duplicates.
 #ifndef GAME_CPARTICLESYSTEM_H
 #define GAME_CPARTICLESYSTEM_H
 
@@ -50,8 +51,8 @@ public:
     virtual ShapeFile* GetTexture() const;
     virtual unsigned char GetRenderType() const = 0;
     virtual int GetSeed() const = 0;
-    virtual short GetEmmisionRate() const = 0;
-    virtual short GetEmmisionDelay() const = 0;
+    virtual int GetEmmisionRate() const = 0;
+    virtual int GetEmmisionDelay() const = 0;
     virtual float GetSystemLifetime() const = 0;
     virtual float GetParticleLifetime() const = 0;
     virtual void GetLocalToWorld(CMatrix&) const = 0;

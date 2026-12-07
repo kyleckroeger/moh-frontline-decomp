@@ -9,100 +9,29 @@
 // then the system is rendered through its virtual RenderSystem) and
 // CPropertyParticleSystem::Render (nothing to add; returns 0). The file name
 // is this project's; the original record is particlesystem.cpp. The classes,
-// functions and globals are named by the mangled symbols; the members are
-// inferred, and the virtual functions are declared in the order of
-// __vt__23CPropertyParticleSystem (result types not known). The counter and
-// maximum are file-local in the original and declared extern to link to
-// them. Each class declares its destructor (defined elsewhere) first so its
-// table is not emitted here. The report's string links to its pool entry.
+// functions and globals are named by the mangled symbols; CParticleSystem
+// and its texture bin (whose texture each system loads) come from the shared
+// headers. The counter and maximum are file-local in the original and
+// declared extern to link to them. Each class declares its destructor
+// (defined elsewhere) first so its table is not emitted here. The report's
+// string links to its pool entry.
 #include <dolphin/gx.h>
 
 class CDmaTag;
-class CMatrix;
-class CVector3;
-class CColor;
-class CDrawContext;
-class CRenderList;
-struct ShapeFile;
+class CDmaPacket;
 
 void DebugMsg(const char*, ...);
 
-/* Inferred: the packet's interface is not used directly here. */
-class CDmaPacket;
-
-/* Only Load and the 64-byte layout are part of this view. */
-#include "game/CTexture.h"
-
-
-#include "game/ShapeFile.h"
-
-class CRenderBin;
-
-/* CRenderBin's non-polymorphic base (see dmesh_cremapbin_ctor.cpp). */
-
-
-/* CRenderBin's virtuals in table order. */
+#include "game/CVector3.h"
 #include "game/CRenderBin.h"
-
-
 #include "game/CUcodeRenderBin.h"
-
+#include "game/CParticleSystem.h"
+#include "game/CParticleSystemTextureBin.h"
 
 class CParticleSystemManager : public CUcodeRenderBin {
 public:
     virtual ~CParticleSystemManager();
     virtual void Link(CDmaTag*, CDmaPacket&);
-};
-
-class CParticleSystem : public CRenderBin {
-public:
-    virtual ~CParticleSystem();
-    virtual void DeActivate();
-    virtual void Terminate();
-    virtual void IsActive() const;
-    virtual void IsEmitting() const;
-    virtual void IsBoundingBoxValid() const;
-    virtual void IsMoving() const;
-    virtual void HasRotation() const;
-    virtual void GetTexture() const;
-    virtual void GetRenderType() const;
-    virtual void GetSeed() const;
-    virtual void GetEmmisionRate() const;
-    virtual void GetEmmisionDelay() const;
-    virtual void GetSystemLifetime() const;
-    virtual void GetParticleLifetime() const;
-    virtual void GetLocalToWorld(CMatrix&) const;
-    virtual void GetSystemInitialVelocity(CVector3&) const;
-    virtual void GetSystemAcceleration(CVector3&) const;
-    virtual void GetParticleColor(CColor&, CColor&, CColor&, CColor&) const;
-    virtual void GetParticleSize(CVector3&, CVector3&, float&) const;
-    virtual void GetParticlePosition(CVector3&, CVector3&) const;
-    virtual void GetParticleVelocity(CVector3&, CVector3&) const;
-    virtual void GetParticleAcceleration(CVector3&) const;
-    virtual void GetParticleRotation(float&, float&) const;
-    virtual void GetParticleAlpha(float&, float&, float&) const;
-    virtual void GetFogEnable() const;
-    virtual void SetSeed(int);
-    virtual void SetRenderType(int);
-    virtual void SetTexture(ShapeFile*);
-    virtual void SetLocalToWorld(const CMatrix&);
-    virtual void SetEmmisionRate(float);
-    virtual void SetEmmisionDelay(float);
-    virtual void SetSystemLifetime(float);
-    virtual void SetParticleLifetime(float);
-    virtual void SetSystemInitialVelocity(CVector3);
-    virtual void SetSystemAcceleration(CVector3);
-    virtual void SetParticleColor(CColor, CColor);
-    virtual void SetParticleSize(CVector3, CVector3, float);
-    virtual void SetParticlePosition(CVector3, CVector3);
-    virtual void SetParticleVelocity(CVector3, CVector3);
-    virtual void SetParticleAcceleration(CVector3);
-    virtual void SetFogEnable(bool);
-    virtual void UpdateSystem(float);
-    virtual void RenderSystem(CDmaPacket&);
-
-    unsigned char unknown20[84];
-    ShapeFile* m_shape;
 };
 
 class CPropertyParticleSystem : public CParticleSystem {
@@ -151,10 +80,10 @@ void CParticleSystemManager::Link(CDmaTag*, CDmaPacket& packet) {
 
 void CPropertyParticleSystem::Link(CDmaTag*, CDmaPacket& packet) {
     bool load = true;
-    if (m_prev && m_shape == ((CPropertyParticleSystem*)m_prev)->m_shape)
+    if (m_prev && m_textureBin == ((CPropertyParticleSystem*)m_prev)->m_textureBin)
         load = false;
     if (load)
-        reinterpret_cast<CTexture&>(m_shape->texture).Load(packet, 0);
+        m_textureBin->m_texture.Load(packet, 0);
     RenderSystem(packet);
 }
 

@@ -3728,3 +3728,20 @@ for CFont: TibText (its FONT view), font_centeredf (dependencies).
 Addendum to "Where hB13 stopped": viewport and rcmp_main (CScreen) and the three UserInterface CFont units above landed
 after it. CScreen left: UserInterface_init (calls GetDepthBufferMax statically), scene_draw (GetTMViewToScreen and
 CDrawContext's constructor signature, CMatrix), sprite (labels), Moh2 (Q17).
+
+### CParticleSystem placeholder units; CParticleSystemTextureBin.h (hB14, 2026-12-07)
+The placeholder slots map to CParticleSystem.h by __vt__23CPropertyParticleSystem: particlesystem_active's vf1c..vfc8
+view is the header (IsVisible at +0xcc, its sort key m_depth = m_cameraDistSq); particlesystem_create's GetVelocity at
++0x70 is GetParticleAcceleration (the record field it rewrites, params.values.velocity, is the same +0xc0 as
+params.system.acceleration, now spelled that way); bsbifunc_particle's unknown54 is GetLocalToWorld. The derived-system
+views in particlesystem_active pad with `0x120 - sizeof(CParticleSystem)` because sizeof is 0x8c with its own
+(4-aligned) CVector3 view and 0x90 with the shared one.
+GetEmmisionRate/GetEmmisionDelay now return int (were short): UpdateSystem (particlesystem_texture) uses the results
+without extsh; the getters' `lha` reads a short field the same way for either type. 26 includers byte-exact.
+New include/game/CParticleSystemTextureBin.h (vtable: only the destructor overridden, so the destructor is the key
+function): CTexture m_texture +0x20, ShapeFile* m_shape +0x60. CParticleSystem::m_textureBin (+0x74) points to it:
+GetTexture returns m_textureBin->m_shape (particlesystem_texture), and particlesystem_link's "ShapeFile at +0x74 whose
+texture is loaded" was the bin's m_texture. particlesystem_register moved onto it.
+Left: particlesystem_texturebin_dtor (on the header it would emit the table, which the original has in
+particlesystem.cpp's data with RTTI while the unit compiles -RTTI off; it keeps its Render-first view);
+particlesystem_cpropertyparticlesystem_dtor (union CVector3 and the inline constructor, question 17).

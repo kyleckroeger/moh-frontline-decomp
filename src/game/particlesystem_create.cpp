@@ -2,14 +2,16 @@
 // functions. Create(void*) takes an object from the manager's property pool
 // (the free list's link is stored just past the object), constructs it in
 // place, sets its matrix from the data's rotation and position and turns the
-// data's velocity into local space through the matrix's fast inverse (one
+// data's particle acceleration (the virtual GetParticleAcceleration) into
+// local space through the matrix's fast inverse (one
 // inline setup helper; that gives the original's stack slots). Create(unsigned
 // long) rejects one id, then finds the registered definition with that id and
 // builds an instanced system for it from the instanced pool (inline
 // constructor: random seed, velocity copied from the definition; the search
 // sits in an inline helper, so every result goes through one register). The
 // file name is this project's; the original record is particlesystem.cpp. The
-// classes, functions and globals are named by the mangled symbols; the members,
+// classes, functions and globals are named by the mangled symbols;
+// CParticleSystem comes from the shared header; the derived classes' members,
 // the pool and manager views and the helper names are inferred.
 extern "C" int rand(void);
 
@@ -22,6 +24,7 @@ extern "C" int rand(void);
 #include "game/BPDFile.h"
 
 class CDmaPacket;
+class CDmaTag;
 
 struct CVelocity {
     CVelocity() {}
@@ -66,44 +69,41 @@ struct CParticleSystemManager {
 
 extern CParticleSystemManager g_ParticleSystemManager;
 
-class CParticleSystem : public CRenderBin {
-public:
-    virtual void DeActivate();
-    virtual ~CParticleSystem() {}
-    static CParticleSystem* Create(void*);
-    static CParticleSystem* Create(unsigned long);
-};
+#include "game/CParticleSystem.h"
 
+class CColor;
+
+/* the overrides from __vt__23CPropertyParticleSystem (declared so the class can be constructed here) */
 class CPropertyParticleSystem : public CParticleSystem {
 public:
     CPropertyParticleSystem(MOH_particle_Struct*);
     virtual int Render(CDmaPacket&, void*);
     virtual ~CPropertyParticleSystem();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2c();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3c();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4c();
-    virtual void v50();
-    virtual void v54();
-    virtual void v58();
-    virtual void v5c();
-    virtual void v60();
-    virtual void v64();
-    virtual void v68();
-    virtual void v6c();
-    virtual void GetVelocity(CVector3&);
+    virtual void Link(CDmaTag*, CDmaPacket&);
+    virtual unsigned char GetRenderType() const;
+    virtual int GetSeed() const;
+    virtual int GetEmmisionRate() const;
+    virtual int GetEmmisionDelay() const;
+    virtual float GetSystemLifetime() const;
+    virtual float GetParticleLifetime() const;
+    virtual void GetLocalToWorld(CMatrix&) const;
+    virtual void GetSystemInitialVelocity(CVector3&) const;
+    virtual void GetSystemAcceleration(CVector3&) const;
+    virtual void GetParticleColor(CColor&, CColor&, CColor&, CColor&) const;
+    virtual void GetParticleSize(CVector3&, CVector3&, float&) const;
+    virtual void GetParticlePosition(CVector3&, CVector3&) const;
+    virtual void GetParticleVelocity(CVector3&, CVector3&) const;
+    virtual void GetParticleAcceleration(CVector3&) const;
+    virtual void GetParticleRotation(float&, float&) const;
+    virtual void GetParticleAlpha(float&, float&, float&) const;
+    virtual bool GetFogEnable() const;
+    virtual void SetSeed(int);
+    virtual void SetLocalToWorld(const CMatrix&);
+    virtual void SetSystemInitialVelocity(CVector3);
+    virtual void SetSystemAcceleration(CVector3);
     void* operator new(unsigned long, void* p) { return p; }
 
-    unsigned char unknown20[112];
-    CMatrix m_matrix;
+    CMatrix m_matrix;                           // +0x90
     unsigned char unknownD0[32];
     MOH_particle_Struct* m_props;
     unsigned char unknownF4[12];
@@ -129,12 +129,12 @@ static inline void Setup(CPropertyParticleSystem* ps) {
     ps->m_matrix.SetPos(CVector3(ps->m_props->core.position[0], ps->m_props->core.position[1], ps->m_props->core.position[2]));
     CMatrix inverse;
     inverse.FastInverse(ps->m_matrix);
-    CVector3 velocity;
-    ps->GetVelocity(velocity);
-    inverse.TransformVector(velocity, velocity);
-    ps->m_props->params.values.velocity[0] = velocity.x;
-    ps->m_props->params.values.velocity[1] = velocity.y;
-    ps->m_props->params.values.velocity[2] = velocity.z;
+    CVector3 acceleration;
+    ps->GetParticleAcceleration(acceleration);
+    inverse.TransformVector(acceleration, acceleration);
+    ps->m_props->params.system.acceleration.x = acceleration.x;
+    ps->m_props->params.system.acceleration.y = acceleration.y;
+    ps->m_props->params.system.acceleration.z = acceleration.z;
 }
 
 CParticleSystem* CParticleSystem::Create(void* data) {

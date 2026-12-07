@@ -10,7 +10,7 @@
 // offset) and return it, followed by the weak, empty
 // CParticleSystem::SetLocalToWorld and the weak CStaticObject::AsThrownObject
 // (0), then reset a particle system's rotation (its matrix from the virtual
-// function at +84, kept position only). Each reads its arguments below the
+// GetLocalToWorld, kept position only). Each reads its arguments below the
 // script stack top (the system first) and pops the built-in's arguments; a
 // null system is skipped. CVector3 is a view with its components and a double
 // pair overlaid in a named union, which gives the position's doubleword copy.
@@ -25,12 +25,9 @@
 // +300 as a placeholder), CLight derives from IMovingSceneNode, the world
 // bounding volume view (its centre at +64) is inferred, the trigger and
 // script-object views are inferred, CMatrix's constructor is an inline view
-// (initialising the class once); CRenderBin and CParticleSystem are declared
-// with their virtual functions in the order of __vt__15CParticleSystem (the
-// pointer at +28 after 28 bytes of members; the destructors declared and
-// defined elsewhere), the 18 null entries at +60 to +128 as pure virtual
-// functions whose names are unknown; return types not visible in the code are
-// left as int or void, and the built-in record view is inferred.
+// (initialising the class once); CParticleSystem comes from the shared
+// game/CParticleSystem.h (the rotation is read through its GetLocalToWorld),
+// and the built-in record view is inferred.
 //
 // CVector3 is the shared game/CVector3.h (the copy to the by-value argument is
 // two lfd/stfd pairs).
@@ -95,48 +92,7 @@ class CDrawContext;
 #include "game/CRenderBin.h"
 
 
-class CParticleSystem : public CRenderBin {
-public:
-    enum ERenderType {};
-
-    virtual ~CParticleSystem();
-    virtual void DeActivate();
-    virtual void Terminate();
-    virtual int IsActive() const;
-    virtual int IsEmitting() const;
-    virtual int IsBoundingBoxValid() const;
-    virtual int IsMoving() const;
-    virtual int HasRotation() const;
-    virtual int GetTexture() const;
-    virtual void unknown3c() = 0;
-    virtual void unknown40() = 0;
-    virtual void unknown44() = 0;
-    virtual void unknown48() = 0;
-    virtual void unknown4c() = 0;
-    virtual void unknown50() = 0;
-    virtual void unknown54(CMatrix&) const = 0;
-    virtual void unknown58() = 0;
-    virtual void unknown5c() = 0;
-    virtual void unknown60() = 0;
-    virtual void unknown64() = 0;
-    virtual void unknown68() = 0;
-    virtual void unknown6c() = 0;
-    virtual void unknown70() = 0;
-    virtual void unknown74() = 0;
-    virtual void unknown78() = 0;
-    virtual void unknown7c() = 0;
-    virtual void unknown80() = 0;
-    virtual void SetRenderType(ERenderType);
-    virtual void SetTexture(ShapeFile*);
-    virtual void SetLocalToWorld(const CMatrix&);
-    virtual void SetEmmisionRate(float);
-    virtual void SetEmmisionDelay(float);
-    virtual void SetSystemLifetime(float);
-    virtual void SetParticleLifetime(float);
-    virtual void SetSystemInitialVelocity(CVector3);
-    static CParticleSystem* Create(unsigned long);
-};
-
+#include "game/CParticleSystem.h"
 #include "game/BIFFile.h"
 
 extern BIFEntry* g_pBuiltInFunctions;
@@ -231,7 +187,7 @@ void BIFunc_ResetParticleSystemRotation(int** stack, void*) {
     CParticleSystem* system = *(CParticleSystem**)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
     if (system) {
         CMatrix matrix;
-        system->unknown54(matrix);
+        system->GetLocalToWorld(matrix);
         CVector3 position = *(const CVector3*)&matrix.pos.x;
         matrix.Ident();
         matrix.SetPos(position);
