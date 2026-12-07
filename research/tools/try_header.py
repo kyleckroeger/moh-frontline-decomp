@@ -63,12 +63,16 @@ PROVIDES = {
     "CAnimMorph": {"types": ["CAnimated", "DMRenderObject_T", "DMGeometryState_T", "DMClusterObject_T", "DMGeomPartData_T",
                              "DMMorphObject_T", "CVector4", "AnimChannel_t", "AnimChannelView", "AnimRootView"]},
     # CSoldierObject.h has its base (CAnimObject.h) and the mood enum
-    "CSoldierObject": {"types": ["CAnimObject", "CJawController"], "enums": ["EMoodType", "EJawType"]},
+    # decision (s): the holder classes bring the CAnimated family and their other member classes with them
+    "CSoldierObject": {"types": ["CAnimObject", "CJawController", "CAnimated", "CAnimSkinned", "CAnimMorph", "DMRenderObject_T", "DMGeometryState_T", "DMClusterObject_T", "DMGeomPartData_T", "DMMorphObject_T", "CVector4", "AnimChannel_t", "AnimChannelView", "AnimRootView", "CLightVolumeManager", "CCharacterShadow", "CAISoldierDoodad", "CAIDoodad"], "enums": ["EMoodType", "EJawType"]},
+    "CAnimObject": {"types": ["CAnimated", "CAnimSkinned", "DMRenderObject_T", "DMGeometryState_T", "DMClusterObject_T",
+                              "DMGeomPartData_T", "DMMorphObject_T", "CVector4", "AnimChannel_t", "AnimChannelView",
+                              "AnimRootView", "CLightVolumeManager"]},
     "CJawController": {"enums": ["EJawType"]},
     # CVolBox.h includes IVolume.h: a box file's own IVolume view goes with it
     "CVolBox": {"types": ["IVolume"]},
     "CCDBObject": {"types": ["IVolume"]},
-    "CPlayerWeaponObject": {"types": ["CAnimObject"], "enums": ["EWeaponTypes", "EWeaponShootType"]},
+    "CPlayerWeaponObject": {"types": ["CAnimObject", "CAnimated", "CAnimSkinned", "CAnimMorph", "DMRenderObject_T", "DMGeometryState_T", "DMClusterObject_T", "DMGeomPartData_T", "DMMorphObject_T", "CVector4", "AnimChannel_t", "AnimChannelView", "AnimRootView", "CLightVolumeManager", "CCharacterShadow", "CAISoldierDoodad", "CAIDoodad"], "enums": ["EWeaponTypes", "EWeaponShootType"]},
     "CScreen": {"types": ["CColor", "CRect", "GXRenderModeObj", "_GXRenderModeObj", "CScreenFieldMode",
                           "CVector3Base", "CVector3XYZW", "CVector3Data", "CVector3Pair"],
                 "enums": ["EScreenWidth", "EFrameFormat", "EDepthFormat"]},

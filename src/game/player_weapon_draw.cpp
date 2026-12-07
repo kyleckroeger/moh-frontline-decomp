@@ -11,13 +11,7 @@ extern "C" double tan(double);
 #include "game/CVector3.h"
 
 
-class CVector4 {
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-};
+#include "game/CVector4.h"
 
 #include "game/CMatrix.h"
 
@@ -55,21 +49,6 @@ struct _spritepolyvert {
 
 #include "game/CSprite.h"
 
-
-class CTexture;
-
-class CAnimated {
-public:
-    virtual void unknown08();
-    virtual void unknown0c();
-    virtual void Draw(CDrawContext&);
-    void BindSleeveTexture(CTexture*);
-};
-
-class CAnimSkinned : public CAnimated {
-public:
-    void UpdateSkeletonMatrices(CMatrix*, CVector3*, CVector3*);
-};
 
 #include "game/CPlayerObject.h"
 
@@ -125,43 +104,17 @@ extern float g_fNearMultiplier;
 #include "game/CCamera.h"
 
 
-class CPlayerWeaponObject {
-public:
-    void Draw(CDrawContext&);
-
-    unsigned char unknown0000[48];
-    CAnimSkinned m_animated;
-    unsigned char unknown0034[3852];
-    CMatrix m_matrices[80];
-    CMatrix m_matrix2340;
-    unsigned char unknown2380[3424];
-    CPlayerObject* m_player;
-    CWeapon* m_weapon;
-    void* m_unknown30e8;
-    unsigned char unknown30ec[44];
-    CVector3 m_scale;
-    CVector3 m_flashPosition;
-    unsigned char unknown3138[72];
-    float m_zoom;
-    unsigned char unknown3184[20];
-    float m_flashScale;
-    float m_flashAngle;
-    unsigned char unknown31a0[12];
-    int m_mode;
-    int m_delay;
-    unsigned char unknown31b4[36];
-    CTexture* m_sleeve;
-};
+#include "game/CPlayerWeaponObject.h"
 
 void CPlayerWeaponObject::Draw(CDrawContext& context) {
     if (context.m_viewport != m_player->m_viewport)
         return;
-    if (m_delay > 0) {
-        m_delay--;
+    if (m_state > 0) {
+        m_state--;
         return;
     }
-    if (g_bInMultiplayerMode && m_sleeve)
-        m_animated.BindSleeveTexture(m_sleeve);
+    if (g_bInMultiplayerMode && m_sleeveTexture)
+        m_skinned.BindSleeveTexture(m_sleeveTexture);
     if (g_config.m_noWeapon || g_config.m_noWeapon2)
         return;
     float far; float near; float aspect;
@@ -232,8 +185,8 @@ void CPlayerWeaponObject::Draw(CDrawContext& context) {
     }
     context.m_viewToScreen = &proj;
     context.Multiply(*context.m_worldToView, *context.m_viewToScreen);
-    context.m_localToWorld = &m_matrix2340;
-    m_animated.UpdateSkeletonMatrices(m_matrices, 0, 0);
+    context.m_localToWorld = &m_tm;
+    m_skinned.UpdateSkeletonMatrices(m_matrices, 0, 0);
     CVector3 scale = context.m_scale;
     bool draw = true;
     context.m_scale.Set(m_scale.x, m_scale.y, m_scale.z);
@@ -242,17 +195,17 @@ void CPlayerWeaponObject::Draw(CDrawContext& context) {
         if (g_cheats.m_cheat2)
             mode = 3;
         else
-            mode = m_mode;
+            mode = m_zoomType;
         if (mode == 3) {
             if (!m_weapon->reloading || (unsigned int)m_weapon->m_reserve == 0)
                 draw = false;
-        } else if (m_unknown30e8) {
+        } else if (m_scopeSprite) {
             if (!m_weapon->reloading || (unsigned int)m_weapon->m_reserve == 0)
                 draw = false;
         }
     }
     if (!g_scene.GetPlayer(0)->m_ui.m_letterBox && draw)
-        m_animated.Draw(context);
+        m_skinned.Draw(context);
     context.m_viewToScreen = viewToScreen;
     (CMatrix&)context = saved;
     context.m_scale = scale;

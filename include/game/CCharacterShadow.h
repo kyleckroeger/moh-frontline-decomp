@@ -32,7 +32,7 @@ public:
     bool m_drawEnabled;                         // +0x60
     unsigned char unknown61[3];
     ISceneNode* m_owner;                        // +0x64
-    float m_value68;
+    float m_alpha;                              // +0x68 the owner's fade (Soldier_object_draw)
     float m_value6C;
 };
 

@@ -14,100 +14,41 @@
 // bounding spheres, the head morph and the AI doodad destroyed in reverse,
 // then CAnimObject's), InitAI (initialises the AI doodad for this soldier)
 // and Init (the soldier's state, volumes, aim matrix and defaults; see the
-// function). The classes, functions and globals are named by the mangled
-// symbols; the members, the attachment, skeleton and node-search views are
-// inferred, the base view declares placeholder virtuals up to DetachObject
-// (+312, named by __vt__14CSoldierObject), and CSoldierObject declares
-// DetachObject (defined elsewhere) first so its table is not emitted here.
-// The search loop and the matrix's SetAxes and SetTranslation are inferred
+// function). The classes are the shared game/CSoldierObject.h (decision
+// (s)): its table and weak copies are placed by the Soldier_object fragment
+// (Destroy, declared first); this fragment's weak copy of CAnimObject's
+// SetCollisionId links to the original's. The joint data view, the node
+// search (FindBone) and the matrix's SetAxes and SetTranslation are inferred
 // inline helpers (their by-value argument copies take the original's stack
 // slots: an inline's temporaries are placed by inline depth). The rest of
 // the file is not part of this unit.
+#include "game/CVector3.h"
+#include "game/CSoldierObject.h"
+#include "game/CVolBox.h"
+#include "game/CPlayerObject.h"
+#include "game/CScene.h"
+
 class ISceneNode;
 class CWeapon;
+class CStaticObject;
 struct CharFrame_t;
-enum EMoodType {};
-enum EClsnId {};
-enum EWeaponTypes {};
-
-/* inferred: CVector3 copies move it as a doubleword pair (player_weapon.cpp) */
-#include "game/CVector3.h"
 
 float MathFunRandomReal(float, float);
-
-
-class CMatrix {
-public:
-    CMatrix() {
-        if (!s_ClassInit)
-            InitClass();
-    }
-    static void InitClass();
-    static bool s_ClassInit;
-    void Ident();
-    void Transpose();
-    void Multiply(const CMatrix&, const CMatrix&);
-    void TransformVector(CVector3&, CVector3) const;
-    void ToEulerXZY(float&, float&, float&) const;
-    CVector3 GetFront() const { return *(const CVector3*)m[1]; }
-    CVector3 GetUp() const { return *(const CVector3*)m[2]; }
-    CVector3 GetPos() const { return *(const CVector3*)m[3]; }
-    void SetRight(CVector3);
-    void SetFront(CVector3);
-    void SetUp(CVector3);
-    void SetPos(CVector3);
-    /* inferred helper */
-    void SetAxes(const CVector3& right, CVector3 front, CVector3 up) {
-        SetRight(right);
-        SetFront(front);
-        SetUp(up);
-    }
-    void SetTranslation(const CVector3& p) { SetPos(p); }
-
-    float m[4][4];
-} __attribute__((aligned(16)));
-
-class CVolSphere;
-#include "game/CVolBox.h"
-
-
 void* AllocateAnimatedVolume();
 void* AllocateBoxVolume();
 extern "C" int rand();
 extern "C" void* memset(void*, int, unsigned long);
-class CStaticObject;
-
 extern "C" int stricmp(const char*, const char*);
 void FreeAnimatedVolume(void*);
 void FreeBoxVolume(void*);
 
-class CCameraView {
-public:
-    virtual void unknown008();
-    virtual void unknown00c();
-    virtual void unknown010();
-    virtual void unknown014();
-    virtual void unknown018();
-    virtual void unknown01c();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual void unknown028();
-    virtual void unknown02c();
-    virtual void unknown030();
-    virtual void unknown034();
-    virtual void unknown038();
-    virtual void unknown03c();
-    virtual void GetPosition(CVector3&) const;
-};
-
-class CPlayerObject {
-public:
-    unsigned char unknown0000[2000];
-    CCameraView m_camera;
-};
-
-#include "game/CScene.h"
-
+/* inferred helpers: the matrix's axes and translation set through by-value copies */
+inline void SetAxes(CMatrix& m, const CVector3& right, CVector3 front, CVector3 up) {
+    m.SetRight(right);
+    m.SetFront(front);
+    m.SetUp(up);
+}
+inline void SetTranslation(CMatrix& m, const CVector3& p) { m.SetPos(p); }
 
 extern CScene g_scene;
 /* inferred: CVector3::Cross written out with right.x read once into a
@@ -137,13 +78,6 @@ public:
     static void DeallocateStaticObject(CStaticObject*);
 };
 
-class CSoldierObject;
-
-#include "game/CAISoldierDoodad.h"
-
-
-#include "game/CharSkel.h"
-
 /* inferred: a joint's target (the address a skeleton joint holds); its parent's index at +2 of
    the info */
 struct BoneInfoView {
@@ -165,26 +99,8 @@ static inline unsigned int FindBone(const CharSkel_t* skeleton, const char* name
     return (unsigned int)-1;
 }
 
-class CAnimObject;
-
-class CAnimated {
-public:
-    virtual void unknown008();
-    virtual void Update(float);
-    bool ValidState(unsigned short);
-    bool SetAnimationState(unsigned short, float, unsigned short&, long, void*);
-    void AdjustRootTrans(CVector3);
-
-    unsigned char unknown0004[2608];
-    unsigned short* m_rootFlag;
-};
-
-#include "game/CJawController.h"
-
-
 // Soldier_object.cpp's first .sdata item (a file static only this part reads; on).
 static bool g_bConstraint = true;
-
 /* inferred: the soldier's animated sphere volume, its owner at +1968 */
 class CAnimatedSphereView {
 public:
@@ -192,289 +108,71 @@ public:
     CAnimObject* m_owner;
 };
 
-class CAnimObject {
-public:
-    void Init();
-    void UpdateAnimation(float);
-    virtual void unknown008();
-    virtual ~CAnimObject();
-    virtual void unknown010();
-    virtual void unknown014();
-    virtual void unknown018();
-    virtual void unknown01c();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual void unknown028();
-    virtual void unknown02c();
-    virtual void unknown030();
-    virtual void unknown034();
-    virtual void unknown038();
-    virtual void unknown03c();
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual void unknown050();
-    virtual void unknown054();
-    virtual void unknown058();
-    virtual void SetCollisionId(EClsnId);
-    virtual void unknown060();
-    virtual void unknown064();
-    virtual void unknown068();
-    virtual void unknown06c();
-    virtual void unknown070();
-    virtual void unknown074();
-    virtual void unknown078();
-    virtual void unknown07c();
-    virtual void unknown080();
-    virtual void unknown084();
-    virtual void unknown088();
-    virtual void unknown08c();
-    virtual void unknown090();
-    virtual void unknown094();
-    virtual void unknown098();
-    virtual void unknown09c();
-    virtual void unknown0a0();
-    virtual void unknown0a4();
-    virtual void unknown0a8();
-    virtual void unknown0ac();
-    virtual void unknown0b0();
-    virtual void unknown0b4();
-    virtual void unknown0b8();
-    virtual void unknown0bc();
-    virtual void unknown0c0();
-    virtual void unknown0c4();
-    virtual void unknown0c8();
-    virtual void unknown0cc();
-    virtual void unknown0d0();
-    virtual void unknown0d4();
-    virtual void unknown0d8();
-    virtual void unknown0dc();
-    virtual void unknown0e0();
-    virtual void unknown0e4();
-    virtual void unknown0e8();
-    virtual void unknown0ec();
-    virtual void unknown0f0();
-    virtual void unknown0f4();
-    virtual void unknown0f8();
-    virtual void unknown0fc();
-    virtual void unknown100();
-    virtual void unknown104();
-    virtual void unknown108();
-    virtual void unknown10c();
-    virtual void unknown110();
-    virtual void unknown114();
-    virtual void unknown118();
-    virtual void unknown11c();
-    virtual void unknown120();
-    virtual void unknown124();
-    virtual void unknown128();
-    virtual void unknown12c();
-    virtual void unknown130();
-    virtual void unknown134();
-    virtual void DetachObject(char*);
-
-    unsigned char unknown0004[44];
-    CAnimated m_model;
-    unsigned char unknown0034[3252 - sizeof(CAnimated)];
-    CharSkel_t* m_skeleton;
-    unsigned char unknown0ce8[24];
-    unsigned char m_frame[56];
-    short (*m_boneAngles)[3];
-    unsigned char unknown0d3c[516];
-    CMatrix m_bones[80];
-    CMatrix m_matrix;
-    void* m_localBox;
-    void* m_localAnimated;
-    void* m_worldBox;
-    void* m_worldAnimated;
-    unsigned char unknown2390[8];
-    void* m_animatedVolume;
-    unsigned char unknown239c[44];
-    CVector3 m_velocity;
-    unsigned char unknown23d8[3336];
-};
-
-class CAnimMorph : public CAnimated {
-public:
-    void SetBlendTargetWeight(unsigned long, float);
-    ~CAnimMorph();
-    void Init(CAnimObject*, unsigned short, CharFrame_t*);
-
-    unsigned char unknown0a38[3568 - sizeof(CAnimated)];
-};
-
-#include "game/CVolSphere.h"
-
-
-class CCharacterShadow {
-public:
-    ~CCharacterShadow();
-
-    unsigned char unknown00[16];
-};
-
-class CSoldierObject : public CAnimObject {
-public:
-    virtual void DetachObject(char*); /* defined elsewhere; keeps the table out */
-    virtual ~CSoldierObject();
-    void UpdateAnimation(float);
-    void BaseUpdateAnimation(float dt) { CAnimObject::UpdateAnimation(dt); }
-    int SetFaceAnimationState(unsigned short, long);
-    void RemoveWeapons();
-    void CleanUp();
-    void InitAI();
-    void Init();
-    void SetMood(EMoodType);
-
-    CAISoldierDoodad m_doodad;
-    unsigned char unknown3134[12];
-    float m_value3140;
-    float m_value3144;
-    float m_value3148;
-    int m_value314c;
-    float m_value3150;
-    int m_value3154;
-    unsigned char unknown3158[4];
-    int m_value315c;
-    bool m_flag3160;
-    bool m_flag3161;
-    unsigned char unknown3162[14];
-    CAnimMorph m_head;
-    CMatrix m_aimMatrix;
-    CVector3 m_aimOffset;
-    unsigned char unknown3fb0[16];
-    bool m_helmetAttached;
-    void* m_helmet;
-    unsigned char unknown3fc8[72];
-    CWeapon* m_weapons[9];
-    CStaticObject* m_attachments[8];
-    unsigned int m_attachTypes[8];
-    int m_currentWeapon;
-    unsigned char unknown4078[520];
-    unsigned char m_value4280;
-    unsigned char unknown4281[79];
-    int m_value42d0;
-    int m_value42d4;
-    int m_value42d8;
-    float m_value42dc;
-    float m_value42e0;
-    float m_value42e4;
-    float m_value42e8;
-    float m_value42ec;
-    float m_value42f0;
-    float m_blinkTimer;
-    float m_blinkMin;
-    float m_blinkMax;
-    float m_blinkClose;
-    float m_blinkOpen;
-    float m_blinkDelay;
-    unsigned char unknown430c[4];
-    float m_blinkStart;
-    float m_blinkShut;
-    float m_blinkEnd;
-    bool m_faceStateSet;
-    unsigned char unknown431d;
-    unsigned short m_faceState;
-    CVolSphere m_localVolume1;
-    CVolSphere m_worldVolume1;
-    CVolSphere m_localVolume2;
-    CVolSphere m_worldVolume2;
-    int m_value43a0;
-    int m_value43a4;
-    int m_value43a8;
-    float m_value43ac;
-    bool m_crouchTimerOn;
-    unsigned char unknown43b1[11];
-    float m_value43bc;
-    unsigned char unknown43c0;
-    unsigned char m_value43c1;
-    unsigned char unknown43c2[2];
-    int m_value43c4;
-    int m_value43c8;
-    unsigned char unknown43cc[4];
-    CCharacterShadow m_shadow;
-    unsigned char unknown43e0[84];
-    CSoldierObject* m_self;
-    float m_fadeAmount;
-    unsigned char unknown443c[4];
-    CJawController m_jaw;
-    int m_mood;
-    bool m_drawFlash;
-    void* m_attached;
-    CWeapon* m_otherWeapon;
-    float m_timer;
-    int m_timerState;
-    char m_flag4498;
-    unsigned char unknown4499[7];
-    CVector3 m_rootMotion;
-};
-
 #define X_ZERO CVector3(0.0f, 0.0f, 0.0f)
 
 void CSoldierObject::UpdateAnimation(float dt) {
     CMatrix boneWorld;
-    BaseUpdateAnimation(dt);
-    if (m_value43c1 || m_value43c4 > m_value43c8 || m_flag4498) {
-        CharSkel_t* skeleton = m_skeleton;
+    CAnimObject::UpdateAnimation(dt);
+    if (m_headTrackPlayer || m_headTrackTarget > m_headTrackChanged || m_headTransState) {
+        CharSkel_t* skeleton = m_skinned.m_skeleton;
         unsigned int node = FindBone(skeleton, "VisionCone");
         if (node != (unsigned int)-1) {
-            if (m_flag4498) {
+            if (m_headTransState) {
                 CVector3 offset;
                 CVector3 back;
                 CVector3 velocity;
                 CVector3 previous;
                 previous = m_rootMotion;
-                offset = m_bones[skeleton->bones[node].boneIndex].GetPos();
-                offset -= m_bones[0].GetPos();
+                offset = m_matrices[skeleton->bones[node].boneIndex].GetPos();
+                offset -= m_matrices[0].GetPos();
                 offset.z = 0.0f;
-                m_matrix.TransformVector(velocity, offset);
+                m_tm.TransformVector(velocity, offset);
                 m_rootMotion = velocity;
-                if (m_flag4498 == 1) {
+                if (m_headTransState == 1) {
                     velocity *= 1.0f / dt;
                     m_velocity += velocity;
-                    if ((int)*m_model.m_rootFlag != 0) {
+                    if ((int)*(unsigned short*)m_skinned.m_weightList != 0) {
                         back.SetNegative(offset);
-                        m_model.AdjustRootTrans(back);
+                        m_skinned.AdjustRootTrans(back);
                     }
-                    m_flag4498 = 2;
-                } else if (m_flag4498 == 2) {
+                    m_headTransState = 2;
+                } else if (m_headTransState == 2) {
                     velocity -= previous;
                     velocity *= 1.0f / dt;
                     m_velocity += velocity;
-                    if ((int)*m_model.m_rootFlag != 0) {
+                    if ((int)*(unsigned short*)m_skinned.m_weightList != 0) {
                         back.SetNegative(offset);
-                        m_model.AdjustRootTrans(back);
+                        m_skinned.AdjustRootTrans(back);
                     }
-                } else if (m_flag4498 == 3) {
+                } else if (m_headTransState == 3) {
                     velocity *= 1.0f / dt;
                     back.SetNegative(velocity);
                     m_velocity += back;
-                    m_flag4498 = 0;
+                    m_headTransState = 0;
                 }
             }
-            if (m_value43c1 || m_value43c4 > m_value43c8) {
+            if (m_headTrackPlayer || m_headTrackTarget > m_headTrackChanged) {
                 CMatrix result;
                 CMatrix parent;
-                float t = (float)m_value43c8 / (float)m_value43c4;
-                if (!m_value43c1)
+                float t = (float)m_headTrackChanged / (float)m_headTrackTarget;
+                if (!m_headTrackPlayer)
                     t = 1.0f - t;
                 int bone = skeleton->bones[node].boneIndex;
                 int parentBone = GAME_FROM_ADDR32(BoneDataView, skeleton->joints[bone].offset)->m_info->m_parent;
-                boneWorld.Multiply(m_bones[bone], m_matrix);
+                boneWorld.Multiply(m_matrices[bone], m_tm);
                 CVector3 dir;
                 CVector3 right;
                 CVector3 up;
                 g_scene.GetPlayer(0)->m_camera.GetPosition(dir);
                 dir -= boneWorld.GetPos();
                 dir.Normalize();
-                parent.Multiply(m_bones[parentBone], m_matrix);
+                parent.Multiply(m_matrices[parentBone], m_tm);
                 parent.SetPos(X_ZERO);
                 parent.Transpose();
                 if (g_bConstraint) {
                     CMatrix body;
                     float scale = -1.0f;
-                    body.Multiply(m_bones[4], m_matrix);
+                    body.Multiply(m_matrices[4], m_tm);
                     body.SetPos(X_ZERO);
                     CVector3 side;
                     CVector3 flat;
@@ -529,7 +227,7 @@ void CSoldierObject::UpdateAnimation(float dt) {
                 short dx = (int)(2670176.8f * (ax - 0.34906584f)) >> 8;
                 short dy = (int)(2670176.8f * az) >> 8;
                 short dz = (int)(2670176.8f * ay) >> 8;
-                short* angles = m_boneAngles[bone];
+                short* angles = m_skinned.m_boneOffsets[bone];
                 int x = angles[0];
                 int y = angles[1];
                 int z = angles[2];
@@ -542,8 +240,8 @@ void CSoldierObject::UpdateAnimation(float dt) {
                 dz = dz - z;
                 short sz = dz * t;
                 angles[2] = sz + z;
-                if (m_value43c8 < m_value43c4)
-                    m_value43c8++;
+                if (m_headTrackChanged < m_headTrackTarget)
+                    m_headTrackChanged++;
             }
         }
     }
@@ -554,28 +252,28 @@ void CSoldierObject::UpdateAnimation(float dt) {
             m_head.SetAnimationState(m_faceState, 1.0f, next, -1, 0);
         }
     }
-    m_head.Update(dt);
-    if (m_value42d0 != -1)
-        m_head.SetBlendTargetWeight(m_value42d0 + 28, 1.0f);
-    if (m_value42d4 >= 0) {
-        m_head.SetBlendTargetWeight(m_value42d4 + 11, m_value42dc);
-        if (m_value42d8 >= 0)
-            m_head.SetBlendTargetWeight(m_value42d8 + 11, m_value42e0);
-        if (m_value42dc == 0.0f && m_value42d8 >= 0) {
-            m_value42d4 = m_value42d8;
-            m_value42dc = m_value42e0;
-            m_value42ec = 0.0f;
-            m_value42e4 = m_value42e8;
-            m_value42d8 = -1;
+    m_head.UpdateAnimation(dt);
+    if (m_morphTarget != -1)
+        m_head.SetBlendTargetWeight(m_morphTarget + 28, 1.0f);
+    if (m_expression >= 0) {
+        m_head.SetBlendTargetWeight(m_expression + 11, m_weight);
+        if (m_nextExpression >= 0)
+            m_head.SetBlendTargetWeight(m_nextExpression + 11, m_nextWeight);
+        if (m_weight == 0.0f && m_nextExpression >= 0) {
+            m_expression = m_nextExpression;
+            m_weight = m_nextWeight;
+            m_weightRate = 0.0f;
+            m_weightMax = m_nextWeightMax;
+            m_nextExpression = -1;
         }
         for (int i = 0; i < 2; i++) {
-            (&m_value42dc)[i] += (&m_value42ec)[i];
-            if ((&m_value42dc)[i] < 0.0f) {
-                (&m_value42dc)[i] = 0.0f;
-                (&m_value42ec)[i] = 0.0f;
-            } else if ((&m_value42dc)[i] > (&m_value42e4)[i]) {
-                (&m_value42dc)[i] = (&m_value42e4)[i];
-                (&m_value42ec)[i] = 0.0f;
+            (&m_weight)[i] += (&m_weightRate)[i];
+            if ((&m_weight)[i] < 0.0f) {
+                (&m_weight)[i] = 0.0f;
+                (&m_weightRate)[i] = 0.0f;
+            } else if ((&m_weight)[i] > (&m_weightMax)[i]) {
+                (&m_weight)[i] = (&m_weightMax)[i];
+                (&m_weightRate)[i] = 0.0f;
             }
         }
     }
@@ -617,29 +315,29 @@ void CSoldierObject::RemoveWeapons() {
             m_weapons[i] = 0;
         }
     }
-    if (m_otherWeapon) {
-        g_WeaponFactory.DestroyWeapon(m_otherWeapon);
-        m_otherWeapon = 0;
+    if (m_mmgWeapon) {
+        g_WeaponFactory.DestroyWeapon(m_mmgWeapon);
+        m_mmgWeapon = 0;
     }
 }
 
 void CSoldierObject::CleanUp() {
-    if (m_localAnimated)
-        FreeAnimatedVolume(m_localAnimated);
-    if (m_worldAnimated)
-        FreeAnimatedVolume(m_worldAnimated);
-    if (m_localBox)
-        FreeBoxVolume(m_localBox);
-    if (m_worldBox)
-        FreeBoxVolume(m_worldBox);
+    if (m_localVolume)
+        FreeAnimatedVolume(m_localVolume);
+    if (m_worldVolume)
+        FreeAnimatedVolume(m_worldVolume);
+    if (m_localVolume3)
+        FreeBoxVolume(m_localVolume3);
+    if (m_worldVolume3)
+        FreeBoxVolume(m_worldVolume3);
     RemoveWeapons();
-    unsigned int head = FindBone(m_skeleton, "head");
+    unsigned int head = FindBone(m_skinned.m_skeleton, "head");
     if (head != (unsigned int)-1 && m_attachTypes[head]) {
         switch (m_attachTypes[head]) {
         case 2:
             break;
         case 1:
-            CStaticObjectFactory::DeallocateStaticObject(m_attachments[head]);
+            CStaticObjectFactory::DeallocateStaticObject((CStaticObject*)m_attachments[head]);
             break;
         }
     }
@@ -654,14 +352,14 @@ void CSoldierObject::InitAI() {
 }
 
 void CSoldierObject::Init() {
-    m_helmet = 0;
+    m_floatingObject = 0;
     CAnimObject::Init();
-    m_head.Init(this, 0, (CharFrame_t*)m_frame);
-    m_value42d0 = -1;
-    m_value42d4 = m_value42d8 = -1;
-    m_value42dc = m_value42e0 = 0.0f;
-    m_value42e4 = m_value42e8 = 0.0f;
-    m_value42ec = m_value42f0 = 0.0f;
+    m_head.Init(this, 0, (CharFrame_t*)m_skinned.m_frame);
+    m_morphTarget = -1;
+    m_expression = m_nextExpression = -1;
+    m_weight = m_nextWeight = 0.0f;
+    m_weightMax = m_nextWeightMax = 0.0f;
+    m_weightRate = m_nextWeightRate = 0.0f;
     SetMood((EMoodType)0);
     int roll = rand() % 100;
     if (roll < 25)
@@ -682,9 +380,9 @@ void CSoldierObject::Init() {
     sphere->SetRadius(1.2f);
     sphere->SetCenter(CVector3(0.0f, 0.0f, 0.9f));
     ((CAnimatedSphereView*)sphere)->m_owner = this;
-    m_animatedVolume = sphere;
-    m_localAnimated = sphere;
-    m_worldAnimated = AllocateAnimatedVolume();
+    m_volume = (CAnimatedVolume*)sphere;
+    m_localVolume = sphere;
+    m_worldVolume = (IVolume*)AllocateAnimatedVolume();
     m_localVolume1.SetRadius(0.25f);
     m_localVolume1.SetCenter(CVector3(0.0f, 0.0f, 0.55f));
     m_localVolume2.SetRadius(1.0f);
@@ -695,15 +393,15 @@ void CSoldierObject::Init() {
     box->SetHeight(1.6f);
     box->SetDepth(0.6f);
     box->SetCenter(CVector3(0.0f, 0.0f, 0.8f));
-    m_localBox = box;
-    m_worldBox = AllocateBoxVolume();
+    m_localVolume3 = box;
+    m_worldVolume3 = (IVolume*)AllocateBoxVolume();
     CVector3 right;
     CVector3 front;
     CVector3 up;
     GetRightward(right);
     GetForward(front);
     GetUpward(up);
-    m_aimMatrix.SetAxes(right, front, up);
+    SetAxes(m_aimMatrix, right, front, up);
     CVector3 pos;
     GetPosition(pos);
     right *= m_aimOffset.x;
@@ -712,20 +410,20 @@ void CSoldierObject::Init() {
     pos += right;
     pos += front;
     pos += up;
-    m_aimMatrix.SetTranslation(pos);
-    m_helmetAttached = false;
-    m_value4280 = 0;
-    m_value43a0 = -1;
+    SetTranslation(m_aimMatrix, pos);
+    m_floatingBoneAttached = false;
+    m_emitterValid = 0;
+    m_voice = -1;
     m_value43a4 = 1;
-    m_value43a8 = 40;
-    m_value43ac = 0.75f;
-    m_crouchTimerOn = false;
+    m_helmetChance = 40;
+    m_helmetDamageScale = 0.75f;
+    m_fading = false;
     m_value43bc = 0.0f;
-    m_self = this;
-    m_fadeAmount = 1.0f;
-    m_value43c1 = 0;
-    m_value43c4 = 0;
-    m_value43c8 = 0;
+    m_shadow.m_owner = this;
+    m_shadow.m_alpha = 1.0f;
+    m_headTrackPlayer = 0;
+    m_headTrackTarget = 0;
+    m_headTrackChanged = 0;
     m_value315c = 1;
     m_value3150 = 0.0f;
     m_value3140 = 0.0f;
@@ -734,12 +432,12 @@ void CSoldierObject::Init() {
     m_value314c = 0;
     m_value3154 = 0;
     m_flag3160 = false;
-    m_flag3161 = false;
-    m_drawFlash = false;
-    m_attached = 0;
-    m_otherWeapon = g_WeaponFactory.CreateWeapon((EWeaponTypes)26, (ISceneNode*)this, 999);
-    m_timer = 0.0f;
-    m_timerState = 0;
-    m_flag4498 = false;
+    m_noExplosionPush = false;
+    m_firingMMG = false;
+    m_mmg = 0;
+    m_mmgWeapon = g_WeaponFactory.CreateWeapon((EWeaponTypes)26, (ISceneNode*)this, 999);
+    m_hitTimer = 0.0f;
+    m_hitCount = 0;
+    m_headTransState = false;
     m_rootMotion.x = m_rootMotion.y = m_rootMotion.z = 0.0f;
 }

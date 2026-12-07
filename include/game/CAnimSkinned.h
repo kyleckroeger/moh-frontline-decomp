@@ -49,9 +49,11 @@ public:
         int m_frameCount;
     };
     CVector3 m_offset;                      // +0xcd8
-    unsigned char unknown0ce8[16];
+    CVector3 m_headOffset;                  // +0xce8 (Soldier_object_draw: the floating bone's offset)
     int m_value0cf8;                        // +0xcf8
-    unsigned char unknown0cfc[12];
+    long m_headAngleX;                      // +0xcfc (Soldier_object_draw: the floating bone's rotation)
+    long m_headAngleY;
+    long m_headAngleZ;
     union {                                 // +0xd08
         short (*m_boneOffsets)[3];
         void* m_storagePtr;

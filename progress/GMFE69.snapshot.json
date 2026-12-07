@@ -473,9 +473,9 @@
     "src/game/Soldier_object_attach.cpp": "4d3e96d8da221877fb58d54fea541064682e695acde18398302467a130a86db1",
     "src/game/Soldier_object_bone.cpp": "8a019f4bdf4fec11a7e9ab0bc11e392835f2f61310a03fd4f0a06a7220e7de26",
     "src/game/Soldier_object_bounds.cpp": "38fa11562b68ebcfb71e6c4e942c0a3d6a00052fb7a14989d440e0c5a7d2af1c",
-    "src/game/Soldier_object_cleanup.cpp": "a2d3492b03ae0ab2d65fe5679d13c64272b7320edce28e614d3fde3c7676fbf1",
+    "src/game/Soldier_object_cleanup.cpp": "615167bf52400b0936db3d297f8c98ea27fea932dd4c9c263e50d94f88cdceb4",
     "src/game/Soldier_object_ctor.cpp": "0fafa0b932695ad7bf12e39c824c918f91a56f10d68587012cebbb4b77ef5833",
-    "src/game/Soldier_object_draw.cpp": "fdc4160050e834ca1e2801a16d17eec1916d23d92564cf2d66c92c8236891f9c",
+    "src/game/Soldier_object_draw.cpp": "296b6d183a0e8ada0b14a9b3f5a62a1ef79e588a3240431ab143a3e82807fe9f",
     "src/game/Soldier_object_lit.cpp": "b63d2bad3f99e97e066f78aaf298c3ee2d980e0fda7c7d1b333952eab494ba03",
     "src/game/Tank_object.cpp": "2d2d88a17aecfef43c935a11f2d912b7709a960eab24cb3af8ebf8bc119cd957",
     "src/game/TibPolygon_process.cpp": "d5ca08283e5a31fd00dc03840a240e198c26257174a5f51e5efab8b85a6ac547",
@@ -833,7 +833,7 @@
     "src/game/player_vec_sub.cpp": "77d270814ba0e647ac4c4635f78eb59e7ff5f1a12441f9915359693ae6aaabbb",
     "src/game/player_weapon.cpp": "f2aec8c1077a983f4ae1d7fe784fac0c8b91f57c2577e4401006b3cdd9e52e3f",
     "src/game/player_weapon_donereload.cpp": "32010255c7eb3846e6e7ccc9b2cfd21f94145ff825690432c5ea800a588e2bf8",
-    "src/game/player_weapon_draw.cpp": "d79253c29d87f1be3489fdd6e0bbac2dd6b1b1424958bcf2f76fb0a530d3f5f1",
+    "src/game/player_weapon_draw.cpp": "35694478276c74c55a302ed6afe0fd5d8779a11d83832791fb10474d229bf5d7",
     "src/game/player_weapon_drawenabled.cpp": "6bb519c765a7930ba236a80f284c6557ae2c48b0280dacbde87d520130a9d782",
     "src/game/player_weapon_object.cpp": "c5c93cb166b4041f25f6610abed163debe934a6cfd137c1716ab80add93f8442",
     "src/game/player_weapon_object_head.cpp": "9f7bef52236970dd596a282ff33f58efafde51a777667c90f1b7e9053c7aa2b3",
@@ -1291,12 +1291,12 @@
     "include/game/CAISplinePathTraversal.h": "f466cdfebec8f92dcf96106fb19763cefd4bb2449621e4ba4d0e6dd2587682c8",
     "include/game/CAnimMorph.h": "734fa1eb14a1c38901b027c46a5d20d56b3ea166a9dee01014ba59985c06716e",
     "include/game/CAnimObject.h": "ba9020f5d607945fcd9bf874fff24c8bfe98cdb71c71ab613cb6bdccadba52f5",
-    "include/game/CAnimSkinned.h": "37f1b3decc8a97b4e3fe946c06e1644db592e49c579253149f75e6fa590fc8ce",
+    "include/game/CAnimSkinned.h": "1a09bfd478dcfe998e228c801c67df295c2407020bf7cbf727acd98dd846a3be",
     "include/game/CAnimated.h": "da3a1e1ea278f622277923b45b1865070f9063db5f5a401ca9abf344644d8ede",
     "include/game/CBullet.h": "dfde0503b76ecf0c43ee58184c2fd42984716cb271721d45627f7112d0423e29",
     "include/game/CCDBObject.h": "ea8aa3599a9a499bf092510736a96b2430e8196ae34c554a09f7fd31e23d37d9",
     "include/game/CCamera.h": "c10e0d15e8cab433f0e35ca3feea1d498ef4b3f68379479c17579216fc314d0c",
-    "include/game/CCharacterShadow.h": "05b40160dd26380da5ca1c0d2e17816ddd63162cfec5627293d881c3c8ce2fb4",
+    "include/game/CCharacterShadow.h": "12b15294ef119586f4e03e64724a2ad8f5e805a79a245c4cd1fc728d33f9794d",
     "include/game/CCollision.h": "0fe9e49b7d625b47165f0ce4dc18ea21b3ac7a27557a4e6f598c60bb49ee3648",
     "include/game/CColor.h": "60dd559509558a598f205da2cdcd55880f7c900fed869a63736a732f2810748d",
     "include/game/CDBFile.h": "c52acac74c0a0f2fe00bb49e8f2941df21c97df901f7c187a7f0f087d8f0e697",
@@ -1319,7 +1319,7 @@
     "include/game/CRenderBin.h": "28e4ad13baa8d407eccb32f79092b597ae26231207711b6399185ada17f67b49",
     "include/game/CScene.h": "7cbf50f03acb5e0341eacd56fa49c425404d9b89345a4aaf022cd2297ab3b378",
     "include/game/CScreen.h": "081a035fc730c4da9a451e5c01c6ff38a9f5fbd8431951b5037d3986c474654a",
-    "include/game/CSoldierObject.h": "ca7c25c9c2f965c8822cccf7678a21d7e3cceed2d2e5c5db40963d37195f1f44",
+    "include/game/CSoldierObject.h": "9cfe813b389ddadd3f269109a3f560b92e6163a71860326b6a2e27c4376768e0",
     "include/game/CSprite.h": "10c815ad9bef157d5ac766e7aff1818dd3f2ec169bf533e5d3b86102e52e8a0b",
     "include/game/CStaticMesh.h": "fb27645c945c1562b558f79b3dfc07d3b34bf52e0d9e465ac2d4ad854e16f6c0",
     "include/game/CStaticObject.h": "8950900bda2d2c54ac09a9222dafe0fca5e1fe88d8820fef299e07e635d3e1a0",
@@ -1717,7 +1717,7 @@
     "config/GMFE69/Soldier_object_attach.json": "4533f19a8dbadecffe8a39a2ef083ee2aa64d09d88281131e726f452c81dd49b",
     "config/GMFE69/Soldier_object_bone.json": "38ce62183c7deb6c624b01eb076df8fa6fa2870f8efe2f294f30c6fb0945ce6d",
     "config/GMFE69/Soldier_object_bounds.json": "1413ce18a2848e1bb48bdb19546ce3c55316e972afdbc5a6177ec57f567e4701",
-    "config/GMFE69/Soldier_object_cleanup.json": "cf5c712debcbd2ace199537b234993aaac78fae20b4ef7027a20dbb70d5a2d7e",
+    "config/GMFE69/Soldier_object_cleanup.json": "9b8aec304e014f0e4e44b97c492bc143ee390ed8e49c60bee71ad009ba05c1da",
     "config/GMFE69/Soldier_object_ctor.json": "3762f16d06795a0c3fbf6bac141b8b6489fa4e9e352f49baabacd09617a6a9fe",
     "config/GMFE69/Soldier_object_draw.json": "ea67ab1c5dd8234e529980de95815be1704b6f3a4d10efb2f116f77e0cce6c71",
     "config/GMFE69/Soldier_object_lit.json": "717fb1ac9f3fc850cf5f8092fd6229e49652ec6b82f8a150cfae6786055df9bb",
@@ -1772,7 +1772,7 @@
     "config/GMFE69/animmot.json": "93a8ad548b4126b99f0b766992fa4eec6af88505a89f2970e4cce2b94b285e6e",
     "config/GMFE69/animplayer.json": "6ca543db55e3561bb22b00c65df588cdde61e5a4ff37043d0a049413a89be42d",
     "config/GMFE69/animseq.json": "49fdbdd8df026e951fe85c8b20582b6a9cde03c434c561c0192bbf1be6188ac6",
-    "config/GMFE69/animskinned.json": "10fa8fc5345fbde7967603d930e5f0f2d282e3f860bc9480a0681b4f62fcffb1",
+    "config/GMFE69/animskinned.json": "6dcbba1ab9be2a7793a71b5067e81f103e661ec3ad1e91d64d93aab0af5e32b4",
     "config/GMFE69/animst.json": "d88124ee77eac1f03eb5c7dfcd6868ded4b9284e5d0d406623c9d3424b95a423",
     "config/GMFE69/animtran_quickscan.json": "a138dc645ade8fca0785c8fa57686f07d8bfd08d5874056ca73963619ba191cb",
     "config/GMFE69/animwgt.json": "6752f49abd311539d80c2042212297e15578259526dd08924450d1f72306cb0f",
@@ -30685,8 +30685,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "8ddaae7ae039b342042fa19d661f54318b5521b729f0d6ff46ef9bfedc094f35",
-      "linked_sha256": "ffb12cc0c82290bf392bb13315da08533745af57bf65e5b02c3a4df0f3e35f93"
+      "object_sha256": "aeb8373be0fcac1ce0cacd6defc28b0419cba0354774d2a93605a2f9e6e3b28c",
+      "linked_sha256": "459774206ce42bc9cb4d89bebec018dfce84a1514c3b582a4c76556bffd7b7b3"
     },
     {
       "id": "particlesystem_cpropertyparticlesystem_dtor",
@@ -35070,10 +35070,10 @@
         "-fp_contract",
         "on"
       ],
-      "strip_unused": false,
+      "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "ea0d77c12a58f7ae79f9e3fc1257473c2194e6f39cd5a45d6a1932625ab46890",
-      "linked_sha256": "effdf8c6e6cad5ed529f8165299db82bdbe2a2e150a32832321bc9b98d73c599"
+      "object_sha256": "19d3692e83370408ce7e6388c8fc9896473376071cef8c5a013cf66f24098c49",
+      "linked_sha256": "f54ae227f2488e0258cd84313a4e202d10c13f6b8c63b24d02771fc573c3b645"
     },
     {
       "id": "Soldier_object_attach",
@@ -40262,8 +40262,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "5d8635380738cf23eeb15d2fc44bdb59fb8a3861b77de987f9a3f50b06f5c5fe",
-      "linked_sha256": "92930211682f6ab6ce11f70494ecd660e60737cf78228a7e2dedf4514799ae55"
+      "object_sha256": "26984dccc3fb53355ccb3532b480f3b09326ba6c9f965d4c2467f15662fda338",
+      "linked_sha256": "5a7eb97314f7839a0f71126a19f96c824159b069bf5f28a0ca1e0c035ff689ae"
     },
     {
       "id": "scene_update",
@@ -42200,8 +42200,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "bcf8cdc53573ef0ea1cc861cbc883c6a67680df357cd745ef0811e05cea8e5bf",
-      "linked_sha256": "7a6a073178f57fd1db9302781fa9aee3c362cb9e9bd2f43f66182b1bfc16b677"
+      "object_sha256": "038494ff025df2affb209d023a673eae9cd88532d13a7450e6e8dc8daf71b391",
+      "linked_sha256": "87fd14c86532179e4b23916ab4889852e942574d23abf563f11135ff883490eb"
     },
     {
       "id": "CoverPoint_peek",

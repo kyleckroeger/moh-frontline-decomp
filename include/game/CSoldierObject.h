@@ -40,8 +40,12 @@ enum EMoodType {};
 class CSoldierObject : public CAnimObject {
 public:
     CSoldierObject();
-    virtual ~CSoldierObject();
+    // Destroy is declared first (both override base slots, so the table's layout is the same): the class's first
+    // out-of-line virtual decides where its table is emitted, and the weak copies the table brings
+    // (AsSoldierObject__14CSoldierObjectFv at 0x800a9b38) lie in the Soldier_object fragment, which defines Destroy;
+    // the destructor's fragment (Soldier_object_cleanup) does not hold them.
     virtual void Destroy();
+    virtual ~CSoldierObject();
     virtual void BeginUpdate(float);
     virtual void UpdateAI(float);
     virtual void AttemptUpdate(float);
@@ -161,7 +165,7 @@ public:
     float m_fadeTime;
     float m_fadeDuration;
     float m_value43bc;
-    bool m_fadeFlag;                        // +0x43c0
+    bool m_weaponsRemoved;                  // +0x43c0 (once while fading: Soldier_object_draw)
     bool m_headTrackPlayer;
     unsigned char unknown43c2[2];
     int m_headTrackTarget;

@@ -1734,3 +1734,14 @@ ready, ISceneNode needs a hand rewrite); player_dtor, player_draw, Moh2 and the 
 - CLine3.h: the explicit self-checking `operator=` (inferred from player_updateai/player_respawn: with the implicit
   assignment their copies take another float register). 89 users: 76 unchanged, 13 relabelled.
 - Soldier_object_ctor onto CSoldierObject.h (decision (s): its CAISoldierDoodad/CAnimMorph/CSoldierObject views gone).
+- hB4 batch 2 (decision (s), holder moves): Soldier_object_draw, Soldier_object_cleanup onto CSoldierObject.h,
+  player_weapon_draw onto CPlayerWeaponObject.h (+CVector4.h). Header changes (header_change.py: all users verify):
+  CAnimSkinned +0xce8 m_headOffset and +0xcfc m_headAngleX/Y/Z (the floating bone's offset/rotation, from
+  Soldier_object_draw); CSoldierObject +0x43c0 m_fadeFlag -> m_weaponsRemoved (the draw fragment's use);
+  CCharacterShadow +0x68 m_value68 -> m_alpha (the owner's fade, set by Soldier_object_cleanup/_draw);
+  CSoldierObject declares Destroy before the destructor (both override base slots, layout unchanged), so its table
+  and the weak copies it brings belong to the Soldier_object fragment (Destroy's; AsSoldierObject's weak copy lies
+  there at 0x800a9b38), not the destructor's (Soldier_object_cleanup). Soldier_object_cleanup now strip_unused with
+  CAnimObject::SetCollisionId as a weak duplicate. Skeleton views in both soldier units became CharSkel_t reads
+  (bones[i].field10, joints[i].offset through GAME_FROM_ADDR32). try_header: CSoldierObject/CPlayerWeaponObject/
+  CAnimObject PROVIDES gain the CAnimated family and member classes (decision (s)).

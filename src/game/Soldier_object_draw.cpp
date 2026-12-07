@@ -12,25 +12,22 @@
 // head angles (with the mounted gun's muzzle flash while it fires, after
 // which the firing state is cleared), and the shadow with the original
 // context. The classes, functions and globals are named by the mangled
-// symbols; the members, the draw-context layout (its implicit copy uses
-// CMatrix's copy constructor), the material views and the virtual slots'
-// names are inferred. The strings and constants are .sdata2 pool
-// references. The rest of the file is in other units. Matching note: the
-// static-object attachment case is the inline member DrawAttached, so its
-// mesh is an inline local, numbered above the weapon pointer of the
-// inlined RemoveWeapons loop and coloured before it; the pointer then
-// shares mesh's r24 as in the original.
+// symbols; the classes are the shared game/CSoldierObject.h (decision (s)).
+// The draw-context layout (its implicit copy uses CMatrix's copy
+// constructor), the alpha-override and skeleton helpers are inferred. The
+// strings and constants are .sdata2 pool references. The rest of the file is
+// in other units. Matching note: the static-object attachment case is the
+// inline DrawAttached, so its mesh is an inline local, numbered above the
+// weapon pointer of the inlined RemoveWeapons loop and coloured before it;
+// the pointer then shares mesh's r24 as in the original.
+#include "game/CSoldierObject.h"
+#include "game/CStaticMesh.h"
+#include "game/CStaticObject.h"
+#include "game/CScene.h"
+
 class CTexture;
 class CWeapon;
 struct BPDLightVolume;
-
-
-
-#include "game/CVector3.h"
-
-
-#include "game/CMatrix.h"
-
 
 /* inferred layout */
 class CDrawContext {
@@ -57,38 +54,6 @@ public:
     float m_value110;
     int m_value114;
 };
-
-#include "game/CStaticMesh.h"
-
-
-#include "game/CStaticObject.h"
-
-
-class CAnimated {
-public:
-    virtual void vf008();
-    virtual void vf00c();
-    virtual void Draw(CDrawContext&);
-    void BindTexture(CTexture*, char);
-};
-
-class CShadow {
-public:
-    virtual void vf008();
-    virtual void Draw(CDrawContext&);
-};
-
-/* inferred: a material with an alpha override flag and value */
-struct MaterialView {
-    void SetAlphaOverride() { m_flags = (m_flags & ~0x100) | 0x100; }
-    unsigned int m_flags;
-    unsigned char m_alpha;
-};
-
-class ISceneNode;
-
-#include "game/CScene.h"
-
 
 extern CScene g_scene;
 
@@ -117,201 +82,58 @@ struct CheatsView {
 
 extern CheatsView g_cheats;
 
-extern "C" int stricmp(const char*, const char*);
-
-#include "game/CharSkel.h"
-
-class CAnimObject {
-public:
-    void Draw(CDrawContext&);
-};
-
-class CWeaponView {
-public:
-    unsigned char unknown00[48];
-    void* m_mesh;
-};
-
-class CSoldierObject : public CAnimObject {
-public:
-    virtual void vf008();
-    virtual void vf00c();
-    virtual void vf010();
-    virtual void vf014();
-    virtual void vf018();
-    virtual void vf01c();
-    virtual void vf020();
-    virtual void vf024();
-    virtual void vf028();
-    virtual void vf02c();
-    virtual void vf030();
-    virtual void vf034();
-    virtual void vf038();
-    virtual void vf03c();
-    virtual void vf040();
-    virtual void vf044();
-    virtual void vf048();
-    virtual void vf04c();
-    virtual void vf050();
-    virtual void vf054();
-    virtual void vf058();
-    virtual void vf05c();
-    virtual void vf060();
-    virtual void vf064();
-    virtual void vf068();
-    virtual void vf06c();
-    virtual void vf070();
-    virtual void vf074();
-    virtual void vf078();
-    virtual void vf07c();
-    virtual void vf080();
-    virtual void vf084();
-    virtual void vf088();
-    virtual void vf08c();
-    virtual void vf090();
-    virtual void vf094();
-    virtual void vf098();
-    virtual void vf09c();
-    virtual void vf0a0();
-    virtual void vf0a4();
-    virtual void vf0a8();
-    virtual void vf0ac();
-    virtual void vf0b0();
-    virtual void vf0b4();
-    virtual void vf0b8();
-    virtual void vf0bc();
-    virtual void vf0c0();
-    virtual void vf0c4();
-    virtual void vf0c8();
-    virtual void vf0cc();
-    virtual void vf0d0();
-    virtual void vf0d4();
-    virtual void vf0d8();
-    virtual void vf0dc();
-    virtual void vf0e0();
-    virtual void vf0e4();
-    virtual void vf0e8();
-    virtual void vf0ec();
-    virtual void vf0f0();
-    virtual void vf0f4();
-    virtual void vf0f8();
-    virtual void vf0fc();
-    virtual void vf100();
-    virtual void vf104();
-    virtual void vf108();
-    virtual void vf10c();
-    virtual void vf110();
-    virtual void vf114();
-    virtual void vf118();
-    virtual void vf11c();
-    virtual void vf120();
-    virtual void vf124();
-    virtual void vf128();
-    virtual void vf12c();
-    virtual void vf130();
-    virtual void vf134();
-    virtual void* DetachObject(char*);
-
-    void Draw(CDrawContext&);
-    void DrawMuzzleFlash(CDrawContext&, CWeapon*, bool);
-    /* RemoveWeapons' body (inlined here) */
-    void DrawAttached(CDrawContext& local, CMatrix& matrix, CharSkel_t* skeleton, unsigned int i);
-    void RemoveWeapons() {
-        DetachObject("lt_hand");
-        DetachObject("rt_hand");
-        int i;
-        for (i = 0; i < 9; i++) {
-            if (m_weapons[i]) {
-                if (g_scene.IsNodeInScene((ISceneNode*)m_weapons[i]))
-                    g_scene.Remove(*(ISceneNode*)m_weapons[i]);
-                g_WeaponFactory.DestroyWeapon(m_weapons[i]);
-                m_weapons[i] = 0;
-            }
-        }
-        if (m_mmgWeapon) {
-            g_WeaponFactory.DestroyWeapon(m_mmgWeapon);
-            m_mmgWeapon = 0;
+/* RemoveWeapons' body (inlined here) */
+inline void CSoldierObject::RemoveWeapons() {
+    DetachObject("lt_hand");
+    DetachObject("rt_hand");
+    int i;
+    for (i = 0; i < 9; i++) {
+        if (m_weapons[i]) {
+            if (g_scene.IsNodeInScene((ISceneNode*)m_weapons[i]))
+                g_scene.Remove(*(ISceneNode*)m_weapons[i]);
+            g_WeaponFactory.DestroyWeapon(m_weapons[i]);
+            m_weapons[i] = 0;
         }
     }
-    CharSkel_t* GetSkeleton() const { return m_skeleton; }
+    if (m_mmgWeapon) {
+        g_WeaponFactory.DestroyWeapon(m_mmgWeapon);
+        m_mmgWeapon = 0;
+    }
+}
 
-    unsigned char unknown0004[44];
-    CAnimated m_model;
-    unsigned char unknown0034[2612];
-    MaterialView m_modelMaterial;
-    unsigned char unknown0a70[628];
-    CharSkel_t* m_skeleton;
-    unsigned char unknown0ce8[48];
-    CVector3 m_headOffset;
-    unsigned char unknown0d28[4];
-    long m_headAngleX;
-    long m_headAngleY;
-    long m_headAngleZ;
-    unsigned char unknown0d38[520];
-    CMatrix m_bones[80];
-    CMatrix m_matrix;
-    unsigned char unknown2380[3508];
-    CTexture* m_modelTexture;
-    CTexture* m_headTexture;
-    char m_modelTextureFlag;
-    unsigned char unknown313d[51];
-    CAnimated m_head;
-    unsigned char unknown3174[2612];
-    MaterialView m_headMaterial;
-    unsigned char unknown3bb0[1040];
-    bool m_floatingBoneAttached;
-    unsigned char unknown3fc1[3];
-    CStaticObject* m_floatingObject;
-    unsigned char unknown3fc8[8];
-    CMatrix m_floatingMatrix;
-    CWeapon* m_weapons[9];
-    void* m_attachments[8];
-    unsigned int m_attachTypes[8];
-    int m_currentWeapon;
-    unsigned char unknown4078[8];
-    CMatrix m_handMatrices[8];
-    unsigned char unknown4280[304];
-    bool m_fading;
-    unsigned char unknown43b1[3];
-    float m_fadeTime;
-    float m_fadeDuration;
-    unsigned char unknown43bc[4];
-    bool m_weaponsRemoved;
-    unsigned char unknown43c1[15];
-    CShadow m_shadow;
-    unsigned char unknown43d4[100];
-    float m_alpha;
-    unsigned char unknown443c[72];
-    bool m_firingMMG;
-    unsigned char unknown4485[3];
-    CStaticObject* m_mmg;
-    CWeapon* m_mmgWeapon;
-};
+/* inferred: a material's alpha override (the animated mesh's flags and alpha) */
+inline void SetAlphaOverride(CAnimated& a, int value) {
+    a.m_flags = (a.m_flags & ~0x100) | 0x100;
+    a.m_alpha = value;
+}
 
 inline void SetMeshLight(BPDLightVolume* v) { CStaticMesh::SetLightVolume(v); }
 inline void DrawAnimObject(CSoldierObject* o, CDrawContext& c) { o->CAnimObject::Draw(c); }
 
-inline void CSoldierObject::DrawAttached(CDrawContext& local, CMatrix& matrix, CharSkel_t* skeleton, unsigned int i) {
-    matrix.Multiply(m_bones[skeleton->bones[i].boneIndex], m_matrix);
-    matrix.Multiply(m_handMatrices[i], matrix);
-    CStaticObject* object = (CStaticObject*)m_attachments[i];
+/* inferred: the static-object attachment case */
+inline void DrawAttached(CSoldierObject* self, CDrawContext& local, CMatrix& matrix, CharSkel_t* skeleton, unsigned int i) {
+    matrix.Multiply(self->m_matrices[skeleton->bones[i].boneIndex], self->m_tm);
+    matrix.Multiply(self->m_handMatrices[i], matrix);
+    CStaticObject* object = (CStaticObject*)self->m_attachments[i];
     object->SetTMLocalToWorld(matrix);
-    CStaticMesh* mesh = ((CStaticObject*)m_attachments[i])->m_mesh;
+    CStaticMesh* mesh = ((CStaticObject*)self->m_attachments[i])->m_mesh;
     if (mesh->IsLightingEnabled())
         SetMeshLight(local.m_lightVolume);
     local.m_object = &matrix;
-    if (((CStaticObject*)m_attachments[i])->IsDrawEnabled())
+    if (((CStaticObject*)self->m_attachments[i])->IsDrawEnabled())
         mesh->Draw(local, 0);
-    CWeaponView* weapon = (CWeaponView*)m_weapons[m_currentWeapon];
+    CStaticObject* weapon = (CStaticObject*)self->m_weapons[self->m_currentWeapon];
     if (weapon && mesh == weapon->m_mesh)
-        DrawMuzzleFlash(local, (CWeapon*)weapon, false);
+        self->DrawMuzzleFlash(local, (CWeapon*)weapon, false);
 }
+
+inline CharSkel_t* GetSkeleton(const CSoldierObject* o) { return o->m_skinned.m_skeleton; }
 
 void CSoldierObject::Draw(CDrawContext& context) {
     CDrawContext local = context;
     if (g_config.m_flag3 || g_config.m_flag4)
         return;
-    m_model.BindTexture(m_modelTexture, m_modelTextureFlag);
+    m_skinned.BindTexture(m_modelTexture, m_modelTextureFlag);
     m_head.BindTexture(m_headTexture, -1);
     if (m_fading && m_fadeTime > 0.5f * m_fadeDuration) {
         if (!m_weaponsRemoved && m_fadeTime > 0.75f * m_fadeDuration) {
@@ -323,30 +145,26 @@ void CSoldierObject::Draw(CDrawContext& context) {
             t = 1.0f;
         float alpha = 1.0f - t;
         int value = 128.0f * alpha;
-        m_modelMaterial.SetAlphaOverride();
-        m_modelMaterial.m_alpha = value;
-        m_headMaterial.SetAlphaOverride();
-        m_headMaterial.m_alpha = value;
-        m_alpha = alpha;
+        SetAlphaOverride(m_skinned, value);
+        SetAlphaOverride(m_head, value);
+        m_shadow.m_alpha = alpha;
     }
     if (g_cheats.m_flag15) {
-        m_modelMaterial.SetAlphaOverride();
-        m_modelMaterial.m_alpha = 0;
-        m_headMaterial.SetAlphaOverride();
-        m_headMaterial.m_alpha = 0;
+        SetAlphaOverride(m_skinned, 0);
+        SetAlphaOverride(m_head, 0);
     }
     DrawAnimObject(this, local);
     m_head.Draw(local);
-    CharSkel_t* skeleton = GetSkeleton();
+    CharSkel_t* skeleton = GetSkeleton(this);
     CMatrix matrix;
     for (unsigned int i = 0; i < skeleton->bonecount; i++) {
         if (m_attachTypes[i])
         switch (m_attachTypes[i]) {
         case 1:
-            DrawAttached(local, matrix, skeleton, i);
+            DrawAttached(this, local, matrix, skeleton, i);
             break;
         case 2:
-            matrix.Multiply(m_bones[skeleton->bones[i].boneIndex], m_matrix);
+            matrix.Multiply(m_matrices[skeleton->bones[i].boneIndex], m_tm);
             matrix.Multiply(m_handMatrices[i], matrix);
             local.m_object = &matrix;
             if (((CStaticMesh*)m_attachments[i])->IsLightingEnabled())
@@ -357,11 +175,11 @@ void CSoldierObject::Draw(CDrawContext& context) {
     }
     if (m_floatingBoneAttached && m_floatingObject) {
         CMatrix floating;
-        floating = m_matrix;
-        floating.PreTranslate(m_headOffset);
-        floating.RotateZ(-m_headAngleZ);
-        floating.RotateY(-m_headAngleY);
-        floating.RotateX(-m_headAngleX);
+        floating = m_tm;
+        floating.PreTranslate(m_skinned.m_headOffset);
+        floating.RotateZ(-m_skinned.m_headAngleZ);
+        floating.RotateY(-m_skinned.m_headAngleY);
+        floating.RotateX(-m_skinned.m_headAngleX);
         floating.Multiply(m_floatingMatrix, floating);
         m_floatingObject->SetTMLocalToWorld(floating);
         if (m_firingMMG)
