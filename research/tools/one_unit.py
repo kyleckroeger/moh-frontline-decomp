@@ -1,4 +1,7 @@
-"""one_unit.py <id>: compile, link and verify one manifest like build_project (research helper)."""
+"""one_unit.py <id>: compile, link and verify one manifest like build_project (research helper).
+
+Work goes to $SCRATCH_WORK/one/<id> (default scratch/one/<id>): agents sharing the checkout set SCRATCH_WORK to
+their own directory (e.g. scratch/loop11/NAME), and fixweak/header_change/move_header read the same place."""
 import json, os, shutil, sys
 from pathlib import Path
 sys.path.insert(0, "tools")
@@ -19,7 +22,7 @@ pb.validate_units(original, [unit])
 tools = setup()
 compiler, wrapper = setup_compiler(unit["compiler_version"], "GC")
 linker, _ = setup_compiler("3.8.1", "ProDG")
-work = ROOT / "scratch/one" / uid
+work = ROOT / os.environ.get("SCRATCH_WORK", "scratch") / "one" / uid
 shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
 env = os.environ.copy(); env["SN_NGC_PATH"] = "Z:" + str(compiler).replace("/", "\\")
 def execute(stage, *args): run(args, work, work / f"{stage}.log", env)

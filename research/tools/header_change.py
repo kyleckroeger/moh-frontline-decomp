@@ -20,7 +20,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CFG = ROOT / 'config/GMFE69'
-WORK = ROOT / 'scratch/hdrchg'
+SCRATCH = ROOT / os.environ.get('SCRATCH_WORK', 'scratch')  # per-agent work (one_unit.py reads it too)
+WORK = SCRATCH / 'hdrchg'
 
 args = sys.argv[1:]
 base, jobs, revert = 'HEAD', 3, False
@@ -98,7 +99,7 @@ finally:
         (ROOT / h).write_text(edited[h])
 good = [u for u in us if 'VERIFIED' in ctl[u]]
 for u in good:
-    shutil.copy(ROOT / f'scratch/one/{u}/compiled.o', WORK / f'ctl/{u}.o')
+    shutil.copy(SCRATCH / f'one/{u}/compiled.o', WORK / f'ctl/{u}.o')
 for u in sorted(set(us) - set(good)):
     print(f'{u}: FAILS AT {base} (not checked): {ctl[u]}')
 
@@ -108,16 +109,16 @@ for u in good:
     if 'VERIFIED' in res[u]:
         status[u] = 'VERIFIED'; continue
     cfgp = CFG / f'{u}.json'; before = cfgp.read_text(); cfg = json.loads(before)
-    if (ROOT / f'scratch/one/{u}/compiled.o').exists() and MH['relabel'](cfg, WORK / f'ctl/{u}.o', ROOT / f'scratch/one/{u}/compiled.o'):
+    if (SCRATCH / f'one/{u}/compiled.o').exists() and MH['relabel'](cfg, WORK / f'ctl/{u}.o', SCRATCH / f'one/{u}/compiled.o'):
         cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
         r = one(u)
         if 'VERIFIED' in r:
             status[u] = 'RELABELLED'; continue
         res[u] = r
     # the change stopped the unit compiling weak copies (e.g. a class got a key function): fixweak.py's step
-    if (ROOT / f'scratch/one/{u}/compiled.o').exists() and (cfg.get('weak_duplicates') or cfg.get('file_duplicates')):
+    if (SCRATCH / f'one/{u}/compiled.o').exists() and (cfg.get('weak_duplicates') or cfg.get('file_duplicates')):
         relabelled = cfgp.read_text(); cfg = json.loads(before)
-        if not FW['fixweak'](cfg, WORK / f'ctl/{u}.o', ROOT / f'scratch/one/{u}/compiled.o', log=lambda m: None):
+        if not FW['fixweak'](cfg, WORK / f'ctl/{u}.o', SCRATCH / f'one/{u}/compiled.o', log=lambda m: None):
             cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
             r = one(u)
             if 'VERIFIED' in r:

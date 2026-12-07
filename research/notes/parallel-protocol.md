@@ -2,6 +2,13 @@
 
 Retired workflow; scripts cited here may no longer exist.
 
+Current (2026-12-07, tA3): the tools with fixed work directories honour `SCRATCH_WORK` (a directory relative to the
+repository, default `scratch`). Set it to your own directory (`SCRATCH_WORK=scratch/loop11/NAME`) so parallel runs keep
+apart: one_unit.py works in `$SCRATCH_WORK/one/<unit>` (fixweak.py, header_change.py and move_header.py read it there),
+port_unit.py in `$SCRATCH_WORK/port/<id>`, try_header.py in `$SCRATCH_WORK/try` (TRY_HEADER_WORK still wins),
+header_change.py in `$SCRATCH_WORK/hdrchg`. port_unit.py still writes `config/GMFE69/<id>.json`, so probe ids must be
+per-agent too. The session's /tmp scratchpad is shared between agents: write probes under a per-agent subdirectory.
+
 Several agents share the main checkout <repo> at the same time. Follow these rules exactly.
 
 ## Workspace

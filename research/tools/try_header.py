@@ -29,7 +29,7 @@ OUT = ROOT / "research/layout/header_moves"
 # TRY_HEADER_DIR / TRY_HEADER_WORK let a header be tried before it is committed (a private
 # scratch directory holds the draft header, the copies and the builds).
 HEADER_DIR = Path(os.environ.get("TRY_HEADER_DIR", ROOT / "include"))
-WORK = Path(os.environ.get("TRY_HEADER_WORK", ROOT / "scratch/try"))
+WORK = Path(os.environ.get("TRY_HEADER_WORK", ROOT / os.environ.get("SCRATCH_WORK", "scratch") / "try"))
 
 # What a header provides besides its class, by class: removed from the moved copy too.
 PROVIDES = {

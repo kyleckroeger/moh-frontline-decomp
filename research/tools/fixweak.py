@@ -4,7 +4,7 @@
 Use when a shared-header edit (typically giving a class a key function, so its table and inline virtuals are no
 longer emitted by every includer) makes a unit fail one_unit with a smaller function set or missing stripped objects.
 CONTROL.o is the unit compiled before the change (header_change.py keeps it as scratch/hdrchg/ctl/UNIT.o); the new
-compile is read from scratch/one/UNIT/compiled.o, so run one_unit.py on the unit first. Configs only:
+compile is read from $SCRATCH_WORK/one/UNIT/compiled.o (default scratch/), so run one_unit.py on the unit first. Configs only:
 1. weak_duplicates / file_duplicates the new compile no longer defines are dropped, with their externals when
    nothing in the new compile refers to them;
 2. stripped objects the new compile doesn't have are dropped: named ones (the table, its RTTI) and the exception
@@ -15,10 +15,11 @@ compile is read from scratch/one/UNIT/compiled.o, so run one_unit.py on the unit
 Prints what it dropped and any UNMAPPED label (then the config needs a manual look). Run one_unit.py afterwards.
 Decisions (p) and (ab) in research/plans/port-first.md cover this bookkeeping.
 """
-import json, sys
+import json, os, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+ONE = ROOT / os.environ.get('SCRATCH_WORK', 'scratch') / 'one'  # one_unit.py's work (SCRATCH_WORK)
 _src = (ROOT / 'research/tools/move_header.py').read_text().split('\nfor u in sys.argv[2:]:')[0]
 _argv, sys.argv = sys.argv, ['move_header.py', 'X']
 MH = {'__file__': str(ROOT / 'research/tools/move_header.py'), '__name__': 'move_header'}
@@ -84,6 +85,6 @@ if __name__ == '__main__':
     if len(sys.argv) != 3: sys.exit(__doc__)
     u, control = sys.argv[1], Path(sys.argv[2])
     cfgp = ROOT / f'config/GMFE69/{u}.json'; cfg = json.loads(cfgp.read_text())
-    bad = fixweak(cfg, control, ROOT / f'scratch/one/{u}/compiled.o')
+    bad = fixweak(cfg, control, ONE / f'{u}/compiled.o')
     cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
     sys.exit(1 if bad else 0)

@@ -9,6 +9,7 @@ The draft earns nothing by itself: reconstruct.py must verify every byte.
 """
 import argparse
 import json
+import os
 import struct
 from pathlib import Path
 
@@ -539,6 +540,21 @@ def pool_run(obj, section, pool, elf, owned):
     return best
 
 
+def resolve_externals(undefined, externals, original, locals_):
+    """Give each undefined name the address it links to: a single original global, or else this file's own static.
+
+    A file static (or static function) that only file-duplicate code uses is not anchored by matching retained code;
+    its file record still names it, so it links there as a local external (decision (cn))."""
+    for name in undefined:
+        if name in externals:
+            continue
+        if len(original.globals(name)) == 1:
+            externals[name] = original.globals(name)[0]["address"]
+        elif not original.globals(name) and len(locals_.get(name, [])) == 1:
+            externals[name] = locals_[name][0]["address"]
+    return externals
+
+
 def draft(args):
     reference = json.loads(Path(args.like).read_text()) if args.like else {}
     unit = {"id": args.id, "source": args.source, "category": args.category,
@@ -556,7 +572,7 @@ def draft(args):
     _, elf = load_target()
     original = Original(elf)
     file_index = None if args.no_file_record else original.file_index(args.original_file or Path(args.source).name, args.file_index)
-    work = ROOT / "scratch/port" / args.id
+    work = ROOT / os.environ.get("SCRATCH_WORK", "scratch") / "port" / args.id  # per-agent with SCRATCH_WORK
     work.mkdir(parents=True, exist_ok=True)
     compiler, wrapper = setup_compiler(unit["compiler_version"], "GC")
     compile_sdk(unit, compiler, wrapper, work, lambda stage, *a: run(a, work, work / f"{stage}.log"))
@@ -677,11 +693,9 @@ def draft(args):
     obj_symbols = list(obj.symbols())
     undefined = sorted({s["name"] for s in obj_symbols if s["binding"] and not s["section"] and s["name"]}
                        | duplicates)
-    for name in undefined:
-        if name not in externals and len(original.globals(name)) == 1:
-            externals[name] = original.globals(name)[0]["address"]
-    unit["strip_unused"] = bool(dropped)
     locals_ = original.locals_of(file_index)
+    resolve_externals(undefined, externals, original, locals_)
+    unit["strip_unused"] = bool(dropped)
     sda = sorted({symbol["name"] for _, _, kind, symbol, _ in relocations(obj) if kind == SDA21 and not symbol["section"]})
     unit.update(
         sections=sections, functions=functions,

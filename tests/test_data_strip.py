@@ -468,6 +468,39 @@ class ForeignTypeRecords(unittest.TestCase):
         self.assertEqual(foreign_type_records(obj, Original(elf), None), set())
 
 
+class FileStatics(unittest.TestCase):
+    """Decision (cn): a file static or static function that only file-duplicate code uses links to its own file
+    record's local, so port_unit drafts it as an external + local external, not undefined_in_discarded_code."""
+
+    class Fake:
+        def __init__(self, globals_):
+            self.globals_ = globals_
+
+        def globals(self, name):
+            return [{'address': a} for a in self.globals_.get(name, [])]
+
+    def test_a_static_links_to_the_file_record(self):
+        from port_unit import resolve_externals
+        original = self.Fake({'g_Shared': [0x80001000], 'g_Twice': [0x80002000, 0x80003000]})
+        locals_ = {'g_Static': [{'address': 0x80004000}], 'g_Shared': [{'address': 0x80005000}],
+                   'g_Ambiguous': [{'address': 0x80006000}, {'address': 0x80007000}]}
+        externals = resolve_externals(['g_Shared', 'g_Static', 'g_Twice', 'g_Ambiguous', 'g_Matched', 'g_Missing'],
+                                      {'g_Matched': 0x80008000}, original, locals_)
+        self.assertEqual(externals, {'g_Matched': 0x80008000, 'g_Shared': 0x80001000, 'g_Static': 0x80004000})
+
+    def test_compartment_drafts_its_statics(self):
+        from port_unit import Original, resolve_externals
+        unit = json.loads((CONFIG / 'compartment.json').read_text())
+        _, elf = load_target()
+        original = Original(elf)
+        statics = unit['local_externals']
+        self.assertIn('IntersectNode__FR7CPTNodeP16CCharacterShadow', statics)
+        externals = resolve_externals(statics, {}, original, original.locals_of(unit['original_file_index']))
+        self.assertEqual({k: hex(v) for k, v in externals.items()}, {k: unit['externals'][k] for k in statics})
+        self.assertEqual(unit['undefined_in_discarded_code'], [])
+        self.assertLessEqual({'g_CurrState', 'g_pRenderList'}, set(unit['sda_externals']))
+
+
 class StrippedAlignment(unittest.TestCase):
     """Decision (bf): kept objects after a stripped one keep their alignment."""
 

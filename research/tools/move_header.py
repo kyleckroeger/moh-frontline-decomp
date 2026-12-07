@@ -3,9 +3,11 @@
 # object only adds weak copies of CLASS's members (and its table), list them as weak duplicates
 # with their original addresses, and park the data they bring (the weak table, the copies'
 # exception records) as stripped objects; keep the unit if one_unit.py verifies it, else revert.
-import json, re, shutil, struct, subprocess, sys
+import json, os, re, shutil, struct, subprocess, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
+ONE = ROOT / os.environ.get('SCRATCH_WORK', 'scratch') / 'one'  # one_unit.py's work
+TRY = ROOT / os.environ.get('TRY_HEADER_WORK', Path(os.environ.get('SCRATCH_WORK', 'scratch')) / 'try')  # try_header.py's
 sys.path.insert(0, str(ROOT / 'tools'))
 from formats import Elf32
 cls = sys.argv[1]; mangled = f"{len(cls)}{cls}"
@@ -164,7 +166,7 @@ def relabel(cfg, control, moved):
     return True
 for u in sys.argv[2:]:
     cfgp = ROOT / f'config/GMFE69/{u}.json'; cfg = json.loads(cfgp.read_text())
-    src = ROOT / cfg['source']; moved = ROOT / f'scratch/try/{u}/src/{src.name}'
+    src = ROOT / cfg['source']; moved = TRY / f'{u}/src/{src.name}'
     old_src, old_cfg = src.read_text(), cfgp.read_text()
     src.write_text(moved.read_text())
     if 'include' not in cfg['include_dirs']:
@@ -176,7 +178,7 @@ for u in sys.argv[2:]:
     for _round in range(3):
         before = (res, cfgp.read_text())
         if 'VERIFIED' not in res and 'function set' in res or 'dependencies' in res:
-            obj = Elf32((ROOT / f'scratch/one/{u}/compiled.o').read_bytes())
+            obj = Elf32((ONE / f'{u}/compiled.o').read_bytes())
             known = {f['name'] for f in cfg['functions']}
             extra = sorted({s['name'] for s in obj.symbols() if s['binding'] == 2 and 0 < s['section'] < 0xFF00
                             and s['type'] in (1, 2) and s['name'] not in known
@@ -189,7 +191,7 @@ for u in sys.argv[2:]:
                 res = one(u)
         if 'VERIFIED' not in res and 'dependencies' in res and cfg.get('weak_duplicates'):
             # the discarded weak copies' own calls (the destructor's operator delete) resolve to the original
-            obj = Elf32((ROOT / f'scratch/one/{u}/compiled.o').read_bytes())
+            obj = Elf32((ONE / f'{u}/compiled.o').read_bytes())
             und = {s['name'] for s in obj.symbols() if s['binding'] and not s['section'] and s['name']}
             pools = {n for n in cfg['externals'] if n.startswith('__pool_')}
             want = set(cfg['externals']) | set(cfg['undefined_in_discarded_code'])
@@ -208,14 +210,14 @@ for u in sys.argv[2:]:
                 k in res for k in ('data layout differs', 'sections differ', 'source bytes differ', 'Trimmed data', 'allocated compiler output')):
             # a weak table or exception records of the weak copies now sit in the data sections
             cfg['strip_unused'] = True
-            if weak_layout(cfg, Elf32((ROOT / f'scratch/one/{u}/compiled.o').read_bytes()), set(cfg['weak_duplicates'])):
+            if weak_layout(cfg, Elf32((ONE / f'{u}/compiled.o').read_bytes()), set(cfg['weak_duplicates'])):
                 cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
                 res = one(u)
-        control = ROOT / f'scratch/try/{u}/control/compiled.o'
+        control = TRY / f'{u}/control/compiled.o'
         if 'VERIFIED' not in res and 'not one compiler object' in res and control.exists():
             # the header's inline members add @N labels before the unit's own: rename the stripped ones
             try:
-                changed = relabel(cfg, control, ROOT / f'scratch/one/{u}/compiled.o')
+                changed = relabel(cfg, control, ONE / f'{u}/compiled.o')
             except Exception as e:  # keep going: the unit is reverted below
                 changed = False; res += f' (relabel: {e})'
             if changed:
@@ -223,7 +225,7 @@ for u in sys.argv[2:]:
                 res = one(u)
                 if 'VERIFIED' not in res and cfg.get('weak_duplicates') and any(
                         k in res for k in ('data layout differs', 'sections differ', 'source bytes differ', 'Trimmed data', 'allocated compiler output')):
-                    if weak_layout(cfg, Elf32((ROOT / f'scratch/one/{u}/compiled.o').read_bytes()), set(cfg['weak_duplicates'])):
+                    if weak_layout(cfg, Elf32((ONE / f'{u}/compiled.o').read_bytes()), set(cfg['weak_duplicates'])):
                         cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
                         res = one(u)
         if 'VERIFIED' in res or (res, cfgp.read_text()) == before:
