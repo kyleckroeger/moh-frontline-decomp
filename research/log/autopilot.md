@@ -3120,3 +3120,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hA9] GetScriptData weak in bsbifunc_fog (y); fog onto BSGO_Basic.h
 2026-12-07 [port hB8] Cheats.h: 23 g_cheats views moved
 2026-12-07 [port hA9] static_obj_collisionid/_rows/_bounds onto CStaticObject.h
+2026-12-07 [port hB8] CSoldierObject::GetSlotWeapon; bsbifunc_grenade onto CWeapon/CPlayerObject/CSoldierObject/BSGO_Basic.h

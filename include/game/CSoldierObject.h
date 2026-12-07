@@ -103,6 +103,13 @@ public:
     // Inferred (ruling 11, decision (ac); name inferred from player_weapon): no symbol. SwitchWeapon without the
     // hand bit in the slot; defined in game/CSoldierObjectWeapons.h with SwitchWeapon.
     inline void SelectWeapon(int index);
+    // Inferred (ruling 11; name inferred from bsbifunc_grenade): no symbol. The weapon in a slot, the current one
+    // for a negative index.
+    CWeapon* GetSlotWeapon(int index) {
+        if (index < 0)
+            return m_weapons[m_currentWeapon];
+        return m_weapons[index];
+    }
 
     CAISoldierDoodad m_doodad;              // +0x30e0
     CTexture* m_modelTexture;               // +0x3134

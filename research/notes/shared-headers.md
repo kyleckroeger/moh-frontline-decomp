@@ -2287,3 +2287,12 @@ Left (details in scratch/port1/hB7/notes.md):
   header's placeholder +0x110 m_volume110 is the type-3 world volume, renamed m_worldVolume3 from this unit; it now
   compiles CStaticObject::SetCollisionId's inline copy, a weak duplicate of objcreate_dump's 0x8002ecd8). 46
   CStaticObject.h users verified.
+- hB8 batch 3 (ruling 11): CSoldierObject::GetSlotWeapon(int), the weapon in a slot or the current one for a
+  negative index, is a view-only inline in CSoldierObject.h (name inferred from bsbifunc_grenade). bsbifunc_grenade's
+  mixed "CPlayerObject" view (m_weapons at +0x4010 is CSoldierObject's; GetCurrentWeapon/GetWeapon are the player's)
+  is gone: the soldier cases (SetGrenadeSlot, GetWeaponInfo 2, GetWeaponType 2, GetSoundInfo 2) cast GetSceneNode()
+  to CSoldierObject*, the player cases to CPlayerObject* (ruling 5); it is on CWeapon.h (+0x286 is m_loaded),
+  CPlayerObject.h, CPlayerWeaponObject.h and BSGO_Basic.h (GetSceneNode's inline copy is a weak duplicate; the
+  soldier script data at +0x80 keeps its ScriptDataView through a cast of GetScriptData's void*). header_change on
+  CSoldierObject.h: 37 users, 7 relabelled (bsbifunc_dump, bsbifunc_mpprompt, explosion_dtor, objcreate_collvol,
+  player_commit, player_updateai, sound), all verified.

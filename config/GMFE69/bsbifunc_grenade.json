@@ -112,7 +112,8 @@
     "g_scene": "0x8019484c",
     "AsStaticObject__10ISceneNodeFv": "0x8001af90",
     "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00",
-    "GetScriptObject__10ISceneNodeCFv": "0x8001af78"
+    "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
+    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -171,6 +172,7 @@
   "weak_duplicates": [
     "AsStaticObject__10ISceneNodeFv",
     "GetPosition__10ISceneNodeCFR8CVector3",
+    "GetSceneNode__10BSGO_BasicFv",
     "GetScriptObject__10ISceneNodeCFv"
   ]
 }
