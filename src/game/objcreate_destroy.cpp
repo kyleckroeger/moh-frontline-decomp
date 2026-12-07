@@ -89,8 +89,6 @@ class CAnimObject;
 #include "game/CAnimObjectFactory.h"
 
 
-extern CAnimObjectFactory g_AnimObjFactory;
-
 #include "game/BSGO_Basic.h"
 
 #include "game/BSGO_Tank.h"

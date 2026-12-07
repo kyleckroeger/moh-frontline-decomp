@@ -68,7 +68,6 @@ struct FlocoStateInfoView {
 #include "game/CAnimDatabase.h"
 
 
-extern CAnimDatabase g_AnimDB;
 extern const signed char _floco_anim_ranges[];
 
 struct FlocoStateView {

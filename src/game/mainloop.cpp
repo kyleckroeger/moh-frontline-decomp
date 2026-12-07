@@ -148,8 +148,6 @@ void DebugProfTimerRegister(int, char*, int);
 
 #include "game/CAnimDatabase.h"
 
-extern CAnimDatabase g_AnimDB;
-
 /* IDestructible's and ISceneNode's first virtuals (table order) */
 class CCompartment {
 public:
@@ -177,8 +175,6 @@ extern CScene g_scene;
 
 #include "game/KEYMAP.h"
 
-extern KEYMAP g_config_keymap[4];
-
 #include "game/CInputManager.h"
 
 extern CInputManager g_inputMgr;
@@ -195,8 +191,6 @@ extern CDualConfig g_ControllerConfig;
 
 
 #include "game/Pause.h"
-
-extern Pause g_Pause;
 
 #include "game/CAIFilterGlobal.h"
 

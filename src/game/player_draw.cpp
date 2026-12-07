@@ -47,8 +47,6 @@ extern ViewportView g_viewport;
 #include "game/Pause.h"
 
 
-extern Pause g_Pause;
-
 #include "game/PopUpMessageHandler.h"
 
 

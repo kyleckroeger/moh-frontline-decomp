@@ -156,9 +156,6 @@ struct BSObject;
 #include "game/CAnimObjectFactory.h"
 
 
-extern CAnimObjectFactory g_AnimObjFactory;
-
-
 __declspec(weak) void CPlayerWeaponObject::Init() {
     // The CAnimObject base is at the start of the object.
     CAnimObject::Init();

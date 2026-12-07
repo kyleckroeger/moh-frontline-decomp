@@ -63,7 +63,6 @@ static unsigned long g_connectedBits;
 #include "game/Pause.h"
 
 
-extern Pause g_Pause;
 extern bool g_bInMultiplayerMode;
 extern int g_bMPEndLevel;
 

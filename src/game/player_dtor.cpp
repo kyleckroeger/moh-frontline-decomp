@@ -27,8 +27,6 @@ class CAnimObject;
 #include "game/CAnimObjectFactory.h"
 
 
-extern CAnimObjectFactory g_AnimObjFactory;
-
 #include "game/CPlayerObject.h"
 
 CPlayerObject::~CPlayerObject() {

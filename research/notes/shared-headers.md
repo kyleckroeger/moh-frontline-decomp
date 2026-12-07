@@ -3400,3 +3400,8 @@ through `((CColor*)&v.color)->a` and `*(CColor*)&v.color = color` (ruling 5). Us
 _hitstatus are left: with the header their code differs beyond the casts (int-to-float conversions move; their views
 type +0x00..+0x14 differently). UserInterface and _timestamp change their function set with it. sprite (the definer,
 its own CColor) is left. pc-hazards.md's colour-word row lists the four.
+
+### tidy: redundant externs (hB10, 2026-12-07)
+Units that include Pause.h, KEYMAP.h, CAnimDatabase.h, CAnimObjectFactory.h or PopUpMessageHandler.h no longer
+repeat the header's extern of g_Pause, g_config_keymap, g_AnimDB, g_AnimObjFactory or g_pPopUpMessageHandler
+(16 units, 35 lines).

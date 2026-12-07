@@ -365,8 +365,6 @@ struct ConfigView {
 
 #include "game/KEYMAP.h"
 
-extern KEYMAP g_config_keymap[4];
-
 #include "game/CInputManager.h"
 
 extern CInputManager g_inputMgr;

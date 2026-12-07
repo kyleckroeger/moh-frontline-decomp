@@ -117,13 +117,10 @@ struct ViewportView {
 
 extern CScreenFieldMode g_screen;
 extern ViewportView g_viewport;
-extern Pause g_Pause;
 extern CScene g_scene;
 #include "game/CShellMenu.h"
 extern bool g_bInMultiplayerMode;
 extern int g_NumPlayers;
-extern PopUpMessageHandler* g_pPopUpMessageHandler[4];
-
 static int POPUPS_IN_SECTION = 4;
 static float MP_PUM_TEXT_SCALE_X_2P = 1.0f;
 static float MP_PUM_TEXT_SCALE_Y_2P = 1.0f;

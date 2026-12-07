@@ -131,8 +131,6 @@ extern bool g_bInMultiplayerMode;
 
 #include "game/CAnimObjectFactory.h"
 
-extern CAnimObjectFactory g_AnimObjFactory;
-
 extern BSGO_Basic* g_pGermanList;
 extern int g_maxActiveSoldiers;
 extern int g_numActiveSoldiers;

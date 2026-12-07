@@ -19,7 +19,6 @@
 #include "game/CAnimDatabase.h"
 
 
-extern CAnimDatabase g_AnimDB;
 AnimTranTransListArray_t AnimTran_TransListArray;
 
 static inline void* FindTransition(AnimTranTransListArray_t* array, unsigned short from, unsigned short to,

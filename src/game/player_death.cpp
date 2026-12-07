@@ -32,7 +32,6 @@ public:
 #include "game/Pause.h"
 
 
-extern Pause g_Pause;
 extern bool g_bInMultiplayerMode;
 
 #include "game/CPlayerWeaponObject.h"

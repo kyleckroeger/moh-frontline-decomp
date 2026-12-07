@@ -94,10 +94,6 @@ class CBullet;
 #include "game/CAnimObjectFactory.h"
 
 
-extern CAnimObjectFactory g_AnimObjFactory;
-
-
-
 #include "game/CWeaponFactory.h"
 
 

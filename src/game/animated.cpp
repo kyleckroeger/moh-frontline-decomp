@@ -139,8 +139,6 @@ extern "C" void AnimChanSetSpeed(AnimChannel_t*, float);
 #include "game/CAnimDatabase.h"
 
 
-extern CAnimDatabase g_AnimDB;
-
 /* the owner: its light-volume getter (table slot +288) and the flag at +9392 */
 #include "game/CAnimObject.h"
 

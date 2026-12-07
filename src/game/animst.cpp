@@ -24,7 +24,6 @@ struct AnimStCallbackTableView {
 #include "game/CAnimDatabase.h"
 
 
-extern CAnimDatabase g_AnimDB;
 static AnimFileStateAnimList_t _AnimSt_pStatAnimList;
 
 typedef int (*AnimStateSelFunc)(AnimFileStateAnimList_t*, unsigned short, AnimObjHdr_t*, AnimChannel_t*, void*, unsigned long, void*, float);
