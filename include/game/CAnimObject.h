@@ -161,7 +161,7 @@ public:
     bool m_falling;
     bool m_forced;
     bool m_noRotation;
-    unsigned char unknown2458;
+    bool m_movePending;                     // +0x2458: a move toward m_moveTarget is pending (anim_callback_init turn_cb)
     bool m_useTranslation;
     bool m_attached;
     bool m_attachedToLocation;

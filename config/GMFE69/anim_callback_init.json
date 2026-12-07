@@ -35,7 +35,7 @@
     "include/dolphin-sdk/libc",
     "include"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "src/game",
   "sections": [
     {
@@ -112,7 +112,8 @@
     "death_cb__14CAnimCallbacksFP23AnimFileStateAnimList_tUsP12AnimObjHdr_tP13AnimChannel_tPvUlPvf": "0x8005fb58",
     "floco_cb__14CAnimCallbacksFP23AnimFileStateAnimList_tUsP12AnimObjHdr_tP13AnimChannel_tPvUlPvf": "0x8005f2c4",
     "rand": "0x8013fc54",
-    "weapon_cb__14CAnimCallbacksFP23AnimFileStateAnimList_tUsP12AnimObjHdr_tP13AnimChannel_tPvUlPvf": "0x8005fab4"
+    "weapon_cb__14CAnimCallbacksFP23AnimFileStateAnimList_tUsP12AnimObjHdr_tP13AnimChannel_tPvUlPvf": "0x8005fab4",
+    "AsSoldierObject__10ISceneNodeFv": "0x8001afd0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -191,5 +192,8 @@
       "size": 8,
       "address": "0x8034fbf0"
     }
+  ],
+  "weak_duplicates": [
+    "AsSoldierObject__10ISceneNodeFv"
   ]
 }

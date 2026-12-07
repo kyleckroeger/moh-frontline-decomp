@@ -12,9 +12,9 @@
 // head angles (with the mounted gun's muzzle flash while it fires, after
 // which the firing state is cleared), and the shadow with the original
 // context. The classes, functions and globals are named by the mangled
-// symbols; the classes are the shared game/CSoldierObject.h (decision (s)).
-// The draw-context layout (its implicit copy uses CMatrix's copy
-// constructor) and the alpha-override helper are inferred. The
+// symbols; the classes are the shared game/CSoldierObject.h (decision (s))
+// and game/CDrawContext.h (its implicit copy uses CMatrix's assignment and
+// skips the padding at +0xdc). The alpha-override helper is inferred. The
 // strings and constants are .sdata2 pool references. The rest of the file is
 // in other units. Matching note: the static-object attachment case is the
 // inline DrawAttached, so its mesh is an inline local, numbered above the
@@ -29,31 +29,7 @@ class CTexture;
 class CWeapon;
 struct BPDLightVolume;
 
-/* inferred layout */
-class CDrawContext {
-public:
-    CMatrix m_matrix0;
-    CMatrix m_matrix1;
-    CMatrix m_matrix2;
-    CMatrix* m_object;
-    int m_value0c4;
-    int m_value0c8;
-    int m_value0cc;
-    int m_value0d0;
-    int m_value0d4;
-    int m_value0d8;
-    CVector3 m_vector;
-    int m_value0f0;
-    int m_value0f4;
-    BPDLightVolume* m_lightVolume;
-    int m_value0fc;
-    int m_value100;
-    float m_value104;
-    float m_value108;
-    float m_value10c;
-    float m_value110;
-    int m_value114;
-};
+#include "game/CDrawContext.h"
 
 extern CScene g_scene;
 
@@ -119,7 +95,7 @@ inline void DrawAttached(CSoldierObject* self, CDrawContext& local, CMatrix& mat
     CStaticMesh* mesh = ((CStaticObject*)self->m_attachments[i])->m_mesh;
     if (mesh->IsLightingEnabled())
         SetMeshLight(local.m_lightVolume);
-    local.m_object = &matrix;
+    local.m_localToWorld = &matrix;
     if (((CStaticObject*)self->m_attachments[i])->IsDrawEnabled())
         mesh->Draw(local, 0);
     CStaticObject* weapon = (CStaticObject*)self->m_weapons[self->m_currentWeapon];
@@ -164,7 +140,7 @@ void CSoldierObject::Draw(CDrawContext& context) {
         case 2:
             matrix.Multiply(m_matrices[skeleton->bones[i].boneIndex], m_tm);
             matrix.Multiply(m_handMatrices[i], matrix);
-            local.m_object = &matrix;
+            local.m_localToWorld = &matrix;
             if (((CStaticMesh*)m_attachments[i])->IsLightingEnabled())
                 SetMeshLight(local.m_lightVolume);
             ((CStaticMesh*)m_attachments[i])->Draw(local, 0);

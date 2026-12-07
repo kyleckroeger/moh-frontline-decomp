@@ -2038,3 +2038,15 @@ library run-time records; 6 library units, CAnimated.h, anim_callback_weapon). L
   on CVector3.h (code moves to CLine3/CVolCapsule copies: its own CLine3 view's copy forms; needs CLine3.h/CVolCapsule.h
   together); bsbifunc_hiermap (its CHierObject view derives IMovingSceneNode with placeholder slots: needs a
   CHierObject header first).
+- hB6 batch 3: anim_callback_init onto CSoldierObject.h/AnimRuntime.h (the combined move): the owner view is
+  CAnimSkinned's m_animObject (a CAnimObject: position m_tm.pos, m_moveTarget, m_yaw, m_lastPosition, m_animDelta,
+  m_animScale, m_turn, m_noRotation, m_hasMoveTarget), the channel views are AnimChannel_t (angle, seq), the state
+  machine m_stateMachine. CAnimObject +0x2458 is `bool m_movePending` (turn_cb starts the pending move toward
+  m_moveTarget and clears it). The turn step indexes the channel twice instead of through a pointer local (the local
+  folded the +0x10 channel base differently). ISceneNode's AsSoldierObject (called on the owner) is a weak duplicate
+  (copy in Moh2). Its CAIObject view stays (no shared header). header_change on CAnimObject.h: 55 users verified.
+- hB6 batch 3: Soldier_object_draw onto CDrawContext.h. Its implicit copy of the context shows two layout facts:
+  +0xdc is padding (m_scale, an 8-aligned CVector3, starts at +0xe0; the copy skips +0xdc), so the header's
+  m_fieldDC is gone; the screen extent is four floats (m_screenMinX/Y, m_screenMaxX/Y: the copy moves them with
+  lfs/stfs, an array would be copied as words). sphere's own view still has the arrays. header_change: 22 users
+  verified.

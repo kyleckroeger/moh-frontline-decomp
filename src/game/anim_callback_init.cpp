@@ -20,9 +20,11 @@
 // against the first entry's total) and face_cb (on event 0, starts the first
 // entry), each passing 1.0 as the last argument (its meaning is unknown) and
 // returning 0; the empty cases (1 and 2, or 1 and 3 in pathing_cb) are
-// inferred from the switches' comparison trees. CAnimated's virtuals are
-// declared in their table order; the owner, skinned-object and channel views
-// are inferred (member names by role or offset). Then AnimCallback_Init, which
+// inferred from the switches' comparison trees. The animated object, its
+// owner (CAnimObject), the soldier and the channels are the shared headers
+// (CSoldierObject.h, AnimRuntime.h); the owner's AsSoldierObject is ISceneNode's
+// inline, whose weak copy the original keeps in Moh2; the AI object is still
+// an inferred view. Then AnimCallback_Init, which
 // fills the file's state-selection table (nine state ids with their
 // CAnimCallbacks selection callbacks, pathing_cb serving two states), passes
 // the file's state definition to the animation system and registers the
@@ -35,71 +37,11 @@
 
 
 #include "game/CVector3.h"
-
-// Inferred: the object the skinned animation drives (members by offset).
-class CSoldierObject;
-
-/* Inferred: scene-node view with the table slots used here (ISceneNode). */
-class ISceneNode {
-public:
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void unknown010();
-    virtual void unknown014();
-    virtual void unknown018();
-    virtual void unknown01c();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual void unknown028();
-    virtual void unknown02c();
-    virtual void unknown030();
-    virtual void unknown034();
-    virtual void unknown038();
-    virtual void unknown03c();
-    virtual void unknown040();
-    virtual void unknown044();
-    virtual void unknown048();
-    virtual void unknown04c();
-    virtual void unknown050();
-    virtual void unknown054();
-    virtual void unknown058();
-    virtual void unknown05c();
-    virtual void unknown060();
-    virtual void unknown064();
-    virtual void unknown068();
-    virtual void unknown06c();
-    virtual void unknown070();
-    virtual void unknown074();
-    virtual void unknown078();
-    virtual void unknown07c();
-    virtual void unknown080();
-    virtual void unknown084();
-    virtual void unknown088();
-    virtual void unknown08c();
-    virtual void unknown090();
-    virtual CSoldierObject* AsSoldierObject();
-    virtual void unknown098();
-    virtual void unknown09c();
-    virtual void unknown0a0();
-    virtual void unknown0a4();
-    virtual void unknown0a8();
-    virtual void unknown0ac();
-    virtual void unknown0b0();
-    virtual void unknown0b4();
-    virtual void unknown0b8();
-    virtual void unknown0bc();
-    virtual void unknown0c0();
-    virtual void unknown0c4();
-    virtual void unknown0c8();
-    virtual struct AIDoodadView* GetAIDoodad();
-};
-
-class CSoldierObject : public ISceneNode {
-};
-
+#include "game/CSoldierObject.h"
 #include "game/CAIFilterRealPosition.h"
 
-
+// Inferred: the AI object the soldier's doodad filter points at (members by
+// offset; no shared header yet).
 class CAIObject {
 public:
     unsigned char unknown000[192];
@@ -114,84 +56,12 @@ public:
 
 #include "game/CAIFilterObject.h"
 
-
-struct AIDoodadView {
-    void* unknown00;
-    CAIFilterObject* filter;
-};
-
 inline bool HasTarget(CAIObject* ai) {
     return ai && (ai->m_targetStored || ai->m_target);
 }
 
-// Inferred: the object the skinned animation drives (members by offset).
-struct PathingOwnerView : ISceneNode {
-    unsigned char unknown0004[9068];
-    CVector3 m_position;
-    unsigned char unknown2380[32];
-    CVector3 m_target;
-    int m_yaw;
-    unsigned char unknown23b4[4];
-    CVector3 m_unknown23b8;
-    unsigned char unknown23c8[16];
-    CVector3 m_unknown23d8;
-    float m_unknown23e8;
-    unsigned char unknown23ec[4];
-    float m_turn;
-    unsigned char unknown2414[99];
-    bool m_unknown2457;
-    bool m_unknown2458;
-    unsigned char unknown2459[88];
-    bool m_turnPending;
-};
-
-// Inferred: 136-byte channel records from +0; the owner at +3256.
-struct SkinnedChannelView {
-    unsigned char unknown00[32];
-    int m_yaw;
-    unsigned char unknown24[68];
-    unsigned char m_sequence[32];
-};
-
-class CAnimSkinned {
-public:
-    SkinnedChannelView m_channels[23];
-    unsigned char unknown0c38[128];
-    PathingOwnerView* m_owner;
-};
-
-class CharSkel_t;
-class CDrawContext;
-class CAnimMorph;
-
-struct AnimStateMachineView {
-    unsigned char unknown00[4];
-};
-
-class CAnimated {
-public:
-    virtual ~CAnimated();
-    virtual void UpdateAnimation(float); /* result type not known */
-    virtual void Draw(CDrawContext&);
-    virtual void ExtractRotation(long*);
-    virtual void ExtractTranslation(CVector3*);
-    virtual void SetRotation(long);
-    virtual void BindSkeleton(CharSkel_t*);
-    virtual CAnimMorph* AsAnimMorph();
-    virtual CAnimSkinned* AsAnimSkinned() { return 0; }
-
-    unsigned char unknown004[2188];
-    AnimStateMachineView m_machine;
-    unsigned char unknown894[420];
-    unsigned int m_flags;
-};
-
-
 #include "game/AnimFile.h"
-
-struct AnimObjHdr_t;
-struct AnimChannel_t;
-class CAnimObject;
+#include "game/AnimRuntime.h"
 
 class CAnimCallbacks {
 public:
@@ -228,9 +98,9 @@ extern "C" void AnimStRegisterFinishCallback(int (*)(unsigned short, void*));
 
 extern "C" int rand();
 extern "C" int AnimChanStartAnim(AnimObjHdr_t*, AnimChannel_t*, void*, unsigned short, unsigned short, void*, float);
-extern "C" void* AnimStGetStateUserMemory(AnimStateMachineView*, unsigned short);
-extern "C" void AnimStSetStateFlags(AnimStateMachineView*, unsigned short, int);
-extern "C" unsigned short AnimStGetCurrentState(AnimStateMachineView*);
+extern "C" void* AnimStGetStateUserMemory(AnimStInfo_t*, unsigned short);
+extern "C" void AnimStSetStateFlags(AnimStInfo_t*, unsigned short, int);
+extern "C" unsigned short AnimStGetCurrentState(AnimStInfo_t*);
 int MathArcTan2(float, float);
 extern "C" void AnimSeqScaleDuration(void*, float);
 
@@ -239,8 +109,6 @@ struct PathingStateView {
     unsigned char unknown00[4];
     int channel;
 };
-
-// Inferred: the animated object's state machine at +2192.
 
 // Inferred: the turn state's memory (the started channel, the frame step,
 // the remaining and total move time, whether to face the target, whether a
@@ -261,37 +129,37 @@ int CAnimCallbacks::turn_cb(AnimFileStateAnimList_t* list, unsigned short state,
                             AnimChannel_t* channel, void* user, unsigned long event, void* extra, float time) {
     CAnimSkinned* skinned = (CAnimSkinned*)user;
     CAnimated* animated = (CAnimated*)user;
-    PathingOwnerView* owner = skinned->m_owner;
+    CAnimObject* owner = skinned->m_animObject;
     float duration;
     float speed;
     long frames;
     float unknownA = 0.0f;
     float unknownB = 0.0f;
-    TurnStateView* memory = (TurnStateView*)AnimStGetStateUserMemory(&animated->m_machine, state);
+    TurnStateView* memory = (TurnStateView*)AnimStGetStateUserMemory(&animated->m_stateMachine, state);
     switch (event) {
     case 0: {
-        AnimStSetStateFlags(&animated->m_machine, state, 1);
-        unsigned short index = _TurnFindTurnAnimInfo(list, (CAnimObject*)owner, state, &frames, &duration, &speed, &unknownA, &unknownB, *(float*)&extra);
+        AnimStSetStateFlags(&animated->m_stateMachine, state, 1);
+        unsigned short index = _TurnFindTurnAnimInfo(list, owner, state, &frames, &duration, &speed, &unknownA, &unknownB, *(float*)&extra);
         memory->channel = AnimChanStartAnim(header, channel, list->entries[index].file, list->entries[index].id, state, user, 1.0f);
-        AnimSeqScaleDuration(skinned->m_channels[memory->channel].m_sequence, 1.0f / speed);
+        AnimSeqScaleDuration(&skinned->m_channels[memory->channel].seq, 1.0f / speed);
         memory->step = frames / duration;
         animated->m_flags &= ~0x10;
         if (*(float*)&extra == 0.0f)
             memory->face = 1;
         else
             memory->face = 0;
-        if (owner->m_unknown2458) {
+        if (owner->m_movePending) {
             memory->moving = 1;
-            owner->m_unknown2458 = 0;
-            memory->destination.x = owner->m_target.x;
-            memory->destination.y = owner->m_target.y;
-            memory->destination.z = owner->m_target.z;
+            owner->m_movePending = 0;
+            memory->destination.x = owner->m_moveTarget.x;
+            memory->destination.y = owner->m_moveTarget.y;
+            memory->destination.z = owner->m_moveTarget.z;
             float dx = memory->destination.x;
             float dy = memory->destination.y;
             float dz = memory->destination.z;
-            dx -= owner->m_unknown23b8.x;
-            dy -= owner->m_unknown23b8.y;
-            dz -= owner->m_unknown23b8.z;
+            dx -= owner->m_lastPosition.x;
+            dy -= owner->m_lastPosition.y;
+            dz -= owner->m_lastPosition.z;
             memory->total = duration;
             memory->remaining = duration;
             float step = time;
@@ -300,18 +168,18 @@ int CAnimCallbacks::turn_cb(AnimFileStateAnimList_t* list, unsigned short state,
             float ratio = step / memory->remaining;
             memory->remaining -= step;
             float progress = memory->remaining / memory->total;
-            owner->m_unknown23e8 = progress;
+            owner->m_animScale = progress;
             float scale = (1.0f - progress) * ratio;
-            owner->m_unknown23d8.x = scale * dx;
-            owner->m_unknown23d8.y = scale * dy;
-            owner->m_unknown23d8.z = scale * dz;
+            owner->m_animDelta.x = scale * dx;
+            owner->m_animDelta.y = scale * dy;
+            owner->m_animDelta.z = scale * dz;
         } else {
             memory->moving = 0;
         }
         break;
     }
     case 2:
-        if (state == AnimStGetCurrentState(&animated->m_machine)) {
+        if (state == AnimStGetCurrentState(&animated->m_stateMachine)) {
             CVector3 target;
             CVector3 move;
             CVector3 position;
@@ -320,7 +188,7 @@ int CAnimCallbacks::turn_cb(AnimFileStateAnimList_t* list, unsigned short state,
                 CSoldierObject* soldier = owner->AsSoldierObject();
                 if (!soldier)
                     return 0;
-                CAIObject* ai = soldier->GetAIDoodad()->filter->m_aiObject;
+                CAIObject* ai = soldier->GetAIDoodad()->m_filter->m_aiObject;
                 if (HasTarget(ai)) {
                     if (!ai->m_target) {
                         float x = ai->m_unknown150.x;
@@ -338,9 +206,9 @@ int CAnimCallbacks::turn_cb(AnimFileStateAnimList_t* list, unsigned short state,
                         target.y = y;
                         target.z = z;
                     }
-                    owner->m_target = target;
-                    delta = owner->m_target;
-                    position = owner->m_position;
+                    owner->m_moveTarget = target;
+                    delta = owner->m_moveTarget;
+                    position = owner->m_tm.pos;
                     delta -= position;
                     int yaw = MathArcTan2(-delta.x, delta.y);
                     float angle = 360.0f * (int)(((yaw & 0xffffff) - owner->m_yaw) & 0xffffff) / 16777216.0f;
@@ -351,20 +219,20 @@ int CAnimCallbacks::turn_cb(AnimFileStateAnimList_t* list, unsigned short state,
                     else if (angle < -6.0f * time)
                         angle = -6.0f * time;
                     owner->m_turn += 0.017453292f * angle;
-                    skinned->m_channels[memory->channel].m_yaw = owner->m_yaw;
-                    owner->m_unknown2457 = 1;
+                    skinned->m_channels[memory->channel].angle = owner->m_yaw;
+                    owner->m_noRotation = 1;
                 }
             } else {
                 owner->m_turn += 6.2831855f * memory->step / 16777216.0f * time;
-                SkinnedChannelView* record = &skinned->m_channels[memory->channel];
-                record->m_yaw = (record->m_yaw + (int)(memory->step * time)) & 0xffffff;
+                skinned->m_channels[memory->channel].angle =
+                    (skinned->m_channels[memory->channel].angle + (int)(memory->step * time)) & 0xffffff;
                 if (memory->moving) {
                     move.x = memory->destination.x;
                     move.y = memory->destination.y;
                     move.z = memory->destination.z;
-                    move.x = move.x - owner->m_unknown23b8.x;
-                    move.y = move.y - owner->m_unknown23b8.y;
-                    move.z = move.z - owner->m_unknown23b8.z;
+                    move.x = move.x - owner->m_lastPosition.x;
+                    move.y = move.y - owner->m_lastPosition.y;
+                    move.z = move.z - owner->m_lastPosition.z;
                     if (memory->remaining > 0.0f) {
                         float step = time;
                         if (time > memory->remaining)
@@ -372,14 +240,14 @@ int CAnimCallbacks::turn_cb(AnimFileStateAnimList_t* list, unsigned short state,
                         float ratio = step / memory->remaining;
                         memory->remaining -= step;
                         float progress = memory->remaining / memory->total;
-                        owner->m_unknown23e8 = progress;
+                        owner->m_animScale = progress;
                         float scale = (1.0f - progress) * ratio;
-                        owner->m_unknown23d8.x = scale * move.x;
-                        owner->m_unknown23d8.y = scale * move.y;
-                        owner->m_unknown23d8.z = scale * move.z;
+                        owner->m_animDelta.x = scale * move.x;
+                        owner->m_animDelta.y = scale * move.y;
+                        owner->m_animDelta.z = scale * move.z;
                     } else {
-                        owner->m_unknown23e8 = 0.0f;
-                        owner->m_unknown23d8 = move;
+                        owner->m_animScale = 0.0f;
+                        owner->m_animDelta = move;
                     }
                 }
             }
@@ -390,7 +258,7 @@ int CAnimCallbacks::turn_cb(AnimFileStateAnimList_t* list, unsigned short state,
         }
         break;
     case 1:
-        if (state == AnimStGetCurrentState(&animated->m_machine))
+        if (state == AnimStGetCurrentState(&animated->m_stateMachine))
             memory->step = 0;
         break;
     }
@@ -401,12 +269,12 @@ int CAnimCallbacks::pathing_cb(AnimFileStateAnimList_t* list, unsigned short sta
                                AnimChannel_t* channel, void* user, unsigned long event, void*, float time) {
     CAnimated* animated = (CAnimated*)user;
     CAnimSkinned* skinned = animated->AsAnimSkinned();
-    PathingOwnerView* owner = skinned ? skinned->m_owner : 0;
-    PathingStateView* memory = (PathingStateView*)AnimStGetStateUserMemory(&animated->m_machine, state);
+    CAnimObject* owner = skinned ? skinned->m_animObject : 0;
+    PathingStateView* memory = (PathingStateView*)AnimStGetStateUserMemory(&animated->m_stateMachine, state);
     switch (event) {
     case 0:
         if (owner)
-            AnimStSetStateFlags(&animated->m_machine, state, 1);
+            AnimStSetStateFlags(&animated->m_stateMachine, state, 1);
         memory->channel = AnimChanStartAnim(header, channel, list->entries[0].file, list->entries[0].id, state, user, 1.0f);
         break;
     case 1:
@@ -414,12 +282,12 @@ int CAnimCallbacks::pathing_cb(AnimFileStateAnimList_t* list, unsigned short sta
     case 3:
         break;
     case 2:
-        if (owner && state == AnimStGetCurrentState(&animated->m_machine)) {
-            if (owner->m_turnPending && !owner->m_unknown2457 && !owner->m_turn) {
+        if (owner && state == AnimStGetCurrentState(&animated->m_stateMachine)) {
+            if (owner->m_hasMoveTarget && !owner->m_noRotation && !owner->m_turn) {
                 CVector3 position;
                 CVector3 delta;
-                delta = owner->m_target;
-                position = owner->m_position;
+                delta = owner->m_moveTarget;
+                position = owner->m_tm.pos;
                 delta -= position;
                 int yaw = MathArcTan2(-delta.x, delta.y);
                 float angle = 360.0f * (int)(((yaw & 0xffffff) - owner->m_yaw) & 0xffffff) / 16777216.0f;
@@ -430,9 +298,9 @@ int CAnimCallbacks::pathing_cb(AnimFileStateAnimList_t* list, unsigned short sta
                 else if (angle < -6.0f * time)
                     angle = -6.0f * time;
                 owner->m_turn += 0.017453292f * angle;
-                skinned->m_channels[memory->channel].m_yaw = owner->m_yaw;
+                skinned->m_channels[memory->channel].angle = owner->m_yaw;
             }
-            owner->m_turnPending = 0;
+            owner->m_hasMoveTarget = 0;
         }
         break;
     }
