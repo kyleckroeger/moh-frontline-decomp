@@ -3531,3 +3531,23 @@ dwi_prime_list, so a unit that includes it compiles that table; static_obj_setli
 have no such table in the original, and the publisher fragments' table/hash_map views would have to give way in the
 same move. A CPublisher.h whose m_map doesn't need DwiHashMap.h (or a DwiHashMap.h whose prime list is declared
 extern) would unblock them; both change other files' data, so they wait.
+
+### CLight.h (hB11, 2026-12-07)
+New include/game/CLight.h: light.cpp's class (on IMovingSceneNode.h, CMatrix.h; GXLightObj under the SDK guard as in
+tBigSwizzler.h). The inline constructor and Update*/SetRange helpers only light.cpp uses: declared inline, to be
+defined there (z3). +0x24/+0x28 are scene_now's m_prev/m_next (light.cpp's data24/data28 placeholders, decision
+(c)); animated's and compartment_render's m_radius is the definer's m_range, compartment_render's m_lightObj its
+m_light. 8 units moved: lightvolman_volumes (also onto msl_sqrtf.h, same body), propdat, objcreate_create, scene_now,
+scene_draw, animated, compartment_render, mainloop_game. Left: light.cpp itself, Soldier_object_attach,
+bsbifunc_particle, thrownbullet (each has its own CVector3, question 17).
+
+### Where hB11 stopped (2026-12-07)
+New headers: CAIFilterPlayerObject, CWorldVolume, CCompartment, IVisitor, CTextureSwapCache, CHierObject, CPublisher,
+CLight (CWorldObject's m_volume and compartment list now typed, (be)). Next, in order:
+1. CTankObject (7 views; unblocks Tank_object's CHierObject move, AIFilter_tank_dtor/_tank_update and a CAITankDoodad
+   header), then CThrownObject (8 views).
+2. CPublisher's other users: give DwiHashMap.h an extern prime list (the table defined in one fragment) or a map
+   view that doesn't define it; both change other files' data, so it needs a check over DwiHashMap.h's 23 includers.
+3. The CRenderBin and CCompartment leftovers listed in scratch/port1/hB11/notes.md (compartment_draw's __sinit,
+   compartment_bins/_renderbin decision (y) vs the header's in-class bodies).
+4. volume_query_test: the IVisitor explicit-specialisation weak destructor isn't emitted from the header.

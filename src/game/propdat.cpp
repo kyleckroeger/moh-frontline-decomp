@@ -165,11 +165,7 @@ void CreateObject(TriggerObject_struct*, int, void*);
 #include "game/CPlayerObject.h"
 
 
-class CLight {
-public:
-    static void Register(void*, int);
-    static void Create(void*);
-};
+#include "game/CLight.h"
 
 #include "game/CAIFilterGlobal.h"
 

@@ -74,15 +74,7 @@ class CCollision;
 
 
 /* Inferred: the light object, colour and radius of a light. */
-class CLight : public ISceneNode {
-public:
-    unsigned char unknown24[8];
-    GXLightObj m_lightObj;
-    unsigned char unknown6c[68];
-    float m_color[4];
-    unsigned char unknownc0[4];
-    float m_radius;
-};
+#include "game/CLight.h"
 
 /* Inferred: a light list node. */
 struct LightNode {
@@ -179,16 +171,16 @@ void CCPTMatBin::Link(CDmaTag* tag, CDmaPacket&) {
                 color.g = (u8)light->m_color[1];
                 color.b = (u8)light->m_color[2];
                 color.a = (u8)light->m_color[3];
-                GXInitLightColor(&light->m_lightObj, color);
+                GXInitLightColor(&light->m_light, color);
                 CVector3 position;
                 light->GetPosition(position);
                 CVector3 eye;
                 PSMTXMultVec(g_WorldToCameraGCMatrix, (Vec*)&position, (Vec*)&eye);
                 GXLoadNrmMtxImm(g_WorldToCameraGCMatrix, i * 3);
-                GXInitLightPos(&light->m_lightObj, eye.x, eye.y, eye.z);
-                GXInitLightDistAttn(&light->m_lightObj, 0.5f * light->m_radius, 0.4f, GX_DA_STEEP);
+                GXInitLightPos(&light->m_light, eye.x, eye.y, eye.z);
+                GXInitLightDistAttn(&light->m_light, 0.5f * light->m_range, 0.4f, GX_DA_STEEP);
                 GXLightID id = (GXLightID)(1 << i);
-                GXLoadLightObjImm(&light->m_lightObj, id);
+                GXLoadLightObjImm(&light->m_light, id);
                 mask |= id;
                 i++;
             }

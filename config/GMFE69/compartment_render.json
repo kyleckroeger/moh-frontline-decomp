@@ -116,8 +116,7 @@
     "g_GCFogType": "0x80183a60",
     "g_NearPlane": "0x8034e9b4",
     "g_WorldToCameraGCMatrix": "0x801d4fa0",
-    "g_pFog": "0x8034e990",
-    "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00"
+    "g_pFog": "0x8034e990"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -176,8 +175,5 @@
       "size": 4,
       "address": "0x8034fdbc"
     }
-  ],
-  "weak_duplicates": [
-    "GetPosition__10ISceneNodeCFR8CVector3"
   ]
 }

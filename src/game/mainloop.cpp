@@ -51,12 +51,7 @@
 #include "game/CScreen.h"
 
 
-class CLight {
-public:
-    enum EDefaultLights {};
-    static void SetDefaultLight(EDefaultLights, CVector3, CColor, float);
-    static void ResetClass();
-};
+#include "game/CLight.h"
 
 void SetFog(CColor&, float, float);
 void SetLandmarkStampString(char*);

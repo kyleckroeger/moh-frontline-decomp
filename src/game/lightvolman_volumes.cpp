@@ -17,22 +17,7 @@
 #include "game/BPDRecords.h"
 #include "game/CLightVolumeManager.h"
 
-extern inline float sqrtf(float x)
-{
-    const double _half = .5;
-    const double _three = 3.0;
-    volatile float y;
-    if (x > 0.0f)
-    {
-        double guess = __frsqrte((double)x);
-        guess = _half*guess*(_three - guess*guess*x);
-        guess = _half*guess*(_three - guess*guess*x);
-        guess = _half*guess*(_three - guess*guess*x);
-        y = (float)(x*guess);
-        return y ;
-    }
-    return x;
-}
+#include "game/msl_sqrtf.h"
 
 // The blend light set (the same four lights as compartment.cpp's default set) and the
 // light volume that holds it; the zero bytes are the lights' positions and the volume's bounds.
@@ -44,10 +29,7 @@ static BPDLight g_BlendLights[4] = {
 };
 static BPDLightVolume g_BlendLightVolume = {{0.0f, 0.0f, 0.0f}, 0.0f, 0.0f, 0.0f, 0, 0, 4, g_BlendLights, 0, 0};
 
-class CLight {
-public:
-    static BPDLightVolume* GetDefaultLightVolume();
-};
+#include "game/CLight.h"
 
 static inline void BlendDirection(float* dst, const float* src, float t) {
     float ox;

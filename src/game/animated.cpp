@@ -88,30 +88,7 @@ void DMLightingScaleAlpha(DMRenderObject_T*, float);
 
 #include "game/BPDRecords.h"  // the light volumes (BPDLightVolume, BPDLight)
 
-class CLight {
-public:
-    virtual void unknown08();
-    virtual void unknown0c();
-    virtual void unknown10();
-    virtual void unknown14();
-    virtual void unknown18();
-    virtual void unknown1c();
-    virtual void unknown20();
-    virtual void unknown24();
-    virtual void unknown28();
-    virtual void unknown2c();
-    virtual void unknown30();
-    virtual void unknown34();
-    virtual void unknown38();
-    virtual void unknown3c();
-    virtual void GetPosition(CVector3&) const;
-    static BPDLightVolume* GetDefaultLightVolume();
-
-    unsigned char unknown004[172];
-    float m_color[3];
-    unsigned char unknown0bc[8];
-    float m_radius;
-};
+#include "game/CLight.h"
 
 #include "game/CDrawContext.h"
 #include "game/DwiContainers.h"
@@ -284,7 +261,7 @@ void CAnimated::Draw(CDrawContext& context) {
             d.y -= py;
             d.z -= pz;
             dist = LengthSq(d);
-            radius = (*it)->m_radius * (*it)->m_radius;
+            radius = (*it)->m_range * (*it)->m_range;
             if (dist < radius) {
                 weight = 1.0f - dist / radius;
                 if (weight > bestWeight) {

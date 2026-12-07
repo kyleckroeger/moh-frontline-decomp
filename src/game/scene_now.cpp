@@ -51,12 +51,7 @@ public:
 #include "game/CStaticObject.h"
 
 
-class CLight {
-public:
-    unsigned char unknown00[36];
-    CLight* m_prev;
-    CLight* m_next;
-};
+#include "game/CLight.h"
 
 #include "game/CScene.h"
 

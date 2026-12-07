@@ -20,11 +20,7 @@ class IVolume;
 
 /* inferred: a light's link in the scene's visible-light list (+0x28, after a 0x24-byte base; light.cpp
    has data28 there) */
-class CLight : public ISceneNode {
-public:
-    int data24;
-    CLight* m_nextVisible;
-};
+#include "game/CLight.h"
 
 
 class CScreen {
@@ -133,7 +129,7 @@ void CScene::Draw(CViewport& viewport, CScreen& screen, CRenderList& list, CFog&
     SetupFog(fog);
     m_lights.clear();
     m_shadows.clear();
-    for (CLight* node = m_lightHead; node; node = node->m_nextVisible) {
+    for (CLight* node = m_lightHead; node; node = node->m_next) {
         if (node->IsVisible(context))
             m_lights.push_back(node);
     }

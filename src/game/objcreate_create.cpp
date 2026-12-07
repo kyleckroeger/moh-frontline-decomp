@@ -79,10 +79,7 @@ void* CreateGerman(TriggerObject_struct*, int, bool);
 #include "game/CParticleSystem.h"
 
 
-class CLight {
-public:
-    static void* Create(void*);
-};
+#include "game/CLight.h"
 
 /* inferred: the player creation types by CRC */
 inline void* CreateUnique(TriggerObject_struct* trigger, int index, void* data) {
