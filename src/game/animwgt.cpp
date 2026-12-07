@@ -1,43 +1,12 @@
 // Animation weights: a weight moving toward a target each frame, either held
 // constant, linearly over a number of frames, faded in and out, or dropped
-// when stopping. AnimWgtInfo_t is named by the mangled symbols; its members,
-// the per-type parameter records and the inline set-up helper are inferred.
+// when stopping. AnimWgtInfo_t is the shared game/AnimRuntime.h; the per-type parameter
+// records and the inline set-up helper are inferred.
 extern "C" void* memset(void*, int, unsigned long);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 
-struct AnimWgtInfo_t {
-    float weight;
-    float target;
-    int type;
-    union {
-        struct {
-            float start;
-            unsigned int frames;
-        } linear;
-        struct {
-            float start;
-            float end;
-            int hold;
-            signed char steps;
-            signed char remaining;
-            signed char state;
-        } inout;
-    } params;
-};
+#include "game/AnimRuntime.h"
 
-struct AnimWgtLinearParams_t {
-    float start;
-    unsigned int frames;
-};
-
-struct AnimWgtLinearInAndOutParams_t {
-    float start;
-    float end;
-    int hold;
-    signed char steps;
-    signed char remaining;
-    signed char state;
-};
 
 typedef void (*AnimWgtFunction)(AnimWgtInfo_t*);
 
@@ -64,7 +33,7 @@ static inline void SetWeight(AnimWgtInfo_t* info, float weight, float target, in
         info->target = target;
     info->type = type;
     if (params && _AnimWgt_TypeStructSize[info->type])
-        memcpy(&info->params, params, _AnimWgt_TypeStructSize[info->type]);
+        memcpy(info->params, params, _AnimWgt_TypeStructSize[info->type]);
 }
 
 extern "C" void AnimWgtSetLinearInAndOut(AnimWgtInfo_t* info, float weight, float target, signed char steps, unsigned char hold) {
@@ -113,17 +82,17 @@ extern "C" int AnimWgtInit(void) {
 static void _AnimWgtLinearInAndOutFunction(AnimWgtInfo_t* info) {
     bool step = false;
 
-    switch (info->params.inout.state) {
+    switch (((AnimWgtLinearInAndOutParams_t*)info->params)->state) {
     case 0:
         step = true;
-        if (--info->params.inout.remaining >= 0)
+        if (--((AnimWgtLinearInAndOutParams_t*)info->params)->remaining >= 0)
             break;
-        info->params.inout.state = 1;
+        ((AnimWgtLinearInAndOutParams_t*)info->params)->state = 1;
     case 1:
-        if (--info->params.inout.hold >= 0)
+        if (--((AnimWgtLinearInAndOutParams_t*)info->params)->hold >= 0)
             break;
-        info->params.inout.state = 2;
-        info->params.inout.remaining = info->params.inout.steps;
+        ((AnimWgtLinearInAndOutParams_t*)info->params)->state = 2;
+        ((AnimWgtLinearInAndOutParams_t*)info->params)->remaining = ((AnimWgtLinearInAndOutParams_t*)info->params)->steps;
     case 2:
         step = true;
         break;
@@ -132,14 +101,14 @@ static void _AnimWgtLinearInAndOutFunction(AnimWgtInfo_t* info) {
         float from;
         float to;
 
-        if (info->params.inout.state != 2) {
-            from = info->params.inout.start;
-            to = info->params.inout.end;
+        if (((AnimWgtLinearInAndOutParams_t*)info->params)->state != 2) {
+            from = ((AnimWgtLinearInAndOutParams_t*)info->params)->start;
+            to = ((AnimWgtLinearInAndOutParams_t*)info->params)->end;
         } else {
-            from = info->params.inout.end;
-            to = info->params.inout.start;
+            from = ((AnimWgtLinearInAndOutParams_t*)info->params)->end;
+            to = ((AnimWgtLinearInAndOutParams_t*)info->params)->start;
         }
-        info->weight += (to - from) / info->params.inout.steps;
+        info->weight += (to - from) / ((AnimWgtLinearInAndOutParams_t*)info->params)->steps;
         if (from < to) {
             if (info->weight >= to)
                 info->weight = to;
@@ -158,8 +127,8 @@ static void _AnimWgtWaitToStopFunction(AnimWgtInfo_t* info) {
 
 static void _AnimWgtLinearFunction(AnimWgtInfo_t* info) {
     if (info->weight != info->target) {
-        info->weight += (info->target - info->params.linear.start) / info->params.linear.frames;
-        if (info->params.linear.start < info->target) {
+        info->weight += (info->target - ((AnimWgtLinearParams_t*)info->params)->start) / ((AnimWgtLinearParams_t*)info->params)->frames;
+        if (((AnimWgtLinearParams_t*)info->params)->start < info->target) {
             if (info->weight > info->target)
                 info->weight = info->target;
         } else {

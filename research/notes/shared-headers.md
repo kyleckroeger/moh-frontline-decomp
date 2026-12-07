@@ -1925,3 +1925,14 @@ Agent notes: scratch/port1/hA7/notes.md (helpers, incident, full left-over list)
   into a 32-bit script stack slot (BSValueView), so a pointer-typed variable cannot hold it on the stack.
   PC TRUNCATION HAZARD for the port: the script stack stores a CAnimatedPlayer* in 32 bits (needs a handle table or
   Ptr32-style mapping, like the BIF function side table).
+- hB5 batch 6: new `include/game/AnimRuntime.h`, the anim library's run-time records (decision (c)/(l) names; the
+  disc records stay in dB4's AnimFile.h): AnimWgtInfo_t (24 bytes: the state slot's stride 0x68 less the weight's
+  +0x50; its parameter blocks AnimWgtLinearParams_t/AnimWgtLinearInAndOutParams_t are 8 and 16 bytes, as
+  _AnimWgt_TypeStructSize says, so the in-and-out block runs 4 bytes past the record into a word nothing else uses:
+  the next slot's first word, the channel's +0x4c), AnimSeqFrameList_t/AnimSeqAnimInfo_t (animseq), AnimChannel_t
+  (0x88; animchan's names, animmot's for angle/rot/rotScale/pos/scale; the weak empty constructor), AnimObjHdr_t (12
+  bytes: kind, set (the database's object type), count, angle (copied into each started channel; CAnimated's
+  "m_rotation" at +0xc)), AnimStState_t/AnimStInfo_t (4 x 104 + 4 = 420). Moved: animwgt, animseq, animchan, animst,
+  animmot (its object/header views are AnimObjHdr_t), animtran_quickscan. Next: CAnimated.h's m_header..m_rotation as
+  one AnimObjHdr_t, m_stateMachine as AnimStInfo_t and the anim API prototypes in the header (every CAnimated.h user
+  that declares them with its own view types changes with it); then anim_callback_init/_weapon.

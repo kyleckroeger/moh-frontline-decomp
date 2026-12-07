@@ -20,8 +20,9 @@
 // their weight is not zero, then turns the weights into running shares.
 // The functions and AnimMotWeightFrame_t, AnimChannel_t (136 bytes), CVector3,
 // CVector2, AnimStInfo_t, _AnimMot_FrameList, OrientLerpAngle and Orient3Lerp
-// are named by the symbols; the members, the frame list, header and object
-// views (the list's type name, AnimMotFrameListView, is this project's) and
+// are named by the symbols; the members, the frame list view (its type name,
+// AnimMotFrameListView, is this project's; the channels and their owner are
+// the shared game/AnimRuntime.h) and
 // the parameter meanings are inferred. The file ends with the static
 // initialisation of the frame list (its 24 weight frames built through their
 // constructor by __construct_array) and the weak, empty AnimMotWeightFrame_t
@@ -41,45 +42,13 @@ public:
     float y;
 };
 
-/* inferred: the object's angle at +8 */
-struct AnimMotObjectView {
-    unsigned char unknown00[8];
-    int m_angle;
-};
-
 /* inferred: a 136-byte channel */
 struct AnimMotChannelDataView {
     unsigned char unknown00[4];
     int m_value;
 };
 
-struct AnimChannel_t {
-    unsigned char unknown00;
-    unsigned char m_active;
-    unsigned char unknown02[6];
-    void* m_file;
-    unsigned char m_byte0c;
-    unsigned char unknown0d;
-    unsigned short m_state;
-    long m_angle;
-    int m_rot;
-    int m_rotScale;
-    unsigned char unknown1c[4];
-    CVector3 m_pos;
-    float m_scale;
-    float m_weight;
-    unsigned char unknown38[24];
-    float m_lerpTime;
-    unsigned char unknown54[4];
-    AnimMotChannelDataView* m_data;
-    unsigned char unknown5c[12];
-    unsigned short m_frameB;
-    unsigned short m_frameA;
-    float m_lerp;
-    unsigned char unknown70[6];
-    unsigned char m_flags;
-    unsigned char unknown77[17];
-};
+#include "game/AnimRuntime.h"
 
 /* inferred: a 12-byte orientation (three words, copied member-wise) */
 struct Orient3View {
@@ -116,13 +85,6 @@ struct AnimMotFrameListView {
     AnimMotWeightFrame_t frames[24];
 };
 
-/* inferred: the animation header (channel count at +4) */
-struct AnimMotHeaderView {
-    short unknown00;
-    short unknown02;
-    unsigned short m_channelCount;
-};
-
 struct AnimStInfo_t;
 
 extern "C" {
@@ -156,7 +118,7 @@ extern "C" bool AnimMotCalcFloatingBone(void* object, AnimChannel_t* channels, A
             continue;
         int index = frame->m_channel;
         bool use = force;
-        if (state == channels[index].m_state || channels[index].m_state == 0xffff || state == 0xffff) {
+        if (state == channels[index].state || channels[index].state == 0xffff || state == 0xffff) {
             changed = true;
             use = true;
         }
@@ -165,7 +127,7 @@ extern "C" bool AnimMotCalcFloatingBone(void* object, AnimChannel_t* channels, A
         int next = i + 1;
         if (next < list->m_count && list->frames[next].m_channel == index) {
             AnimMotWeightFrame_t* other = &list->frames[next];
-            float lerp = channels[index].m_lerp;
+            float lerp = channels[index].seq.lerp;
             pos.Lerp(other->m_floatPos, frame->m_floatPos, lerp);
             Orient3Lerp(&orient, &frame->m_orient, &other->m_orient, lerp);
             i++;
@@ -214,30 +176,30 @@ extern "C" bool AnimMotCalcAnimPos(void* object, AnimChannel_t* channels, AnimMo
         bool use = force;
         int index = frame->m_channel;
         channel = &channels[index];
-        if (channels[index].m_state == state || channel->m_state == 0xffff || state == 0xffff) {
+        if (channels[index].state == state || channel->state == 0xffff || state == 0xffff) {
             changed = true;
             use = true;
         }
         if (use != true)
             continue;
-        if (channel->m_flags & 1) {
-            channel->m_pos.z = 0.0f;
-            channel->m_pos.y = 0.0f;
-            channel->m_pos.x = 0.0f;
-            channel->m_flags &= ~1;
-            channel->m_flags |= 2;
+        if (channel->seq.flag1E & 1) {
+            channel->pos.z = 0.0f;
+            channel->pos.y = 0.0f;
+            channel->pos.x = 0.0f;
+            channel->seq.flag1E &= ~1;
+            channel->seq.flag1E |= 2;
         }
-        if (channel->m_flags & 4)
-            channel->m_flags &= ~7;
+        if (channel->seq.flag1E & 4)
+            channel->seq.flag1E &= ~7;
         int next = i + 1;
         if (next < list->m_count && list->frames[next].m_channel == index) {
             AnimMotWeightFrame_t* other = &list->frames[next];
-            if (!(channel->m_flags & 2)) {
-                pos.Lerp(other->m_pos, frame->m_pos, channel->m_lerp);
+            if (!(channel->seq.flag1E & 2)) {
+                pos.Lerp(other->m_pos, frame->m_pos, channel->seq.lerp);
             } else {
-                pos.x = channel->m_lerp * frame->m_pos.x;
-                pos.y = channel->m_lerp * frame->m_pos.y;
-                pos.z = channel->m_lerp * frame->m_pos.z;
+                pos.x = channel->seq.lerp * frame->m_pos.x;
+                pos.y = channel->seq.lerp * frame->m_pos.y;
+                pos.z = channel->seq.lerp * frame->m_pos.z;
             }
             i++;
         } else {
@@ -250,13 +212,13 @@ extern "C" bool AnimMotCalcAnimPos(void* object, AnimChannel_t* channels, AnimMo
         if (!(frame->m_flags & 8))
             pos.z = 0.0f;
         delta = pos;
-        delta -= channel->m_pos;
-        channel->m_pos += delta;
-        delta *= channel->m_scale;
+        delta -= channel->pos;
+        channel->pos += delta;
+        delta *= channel->scale;
         CVector2 flat;
         flat.x = delta.x;
         flat.y = delta.y;
-        flat.Rotate(flat, channel->m_angle);
+        flat.Rotate(flat, channel->angle);
         total += frame->m_weight;
         float t = frame->m_weight / total;
         delta.x = flat.x;
@@ -268,7 +230,7 @@ extern "C" bool AnimMotCalcAnimPos(void* object, AnimChannel_t* channels, AnimMo
     return changed;
 }
 
-extern "C" bool AnimMotCalcAnimRot(AnimMotObjectView* object, AnimChannel_t* channels, AnimMotFrameListView* list,
+extern "C" bool AnimMotCalcAnimRot(AnimObjHdr_t* object, AnimChannel_t* channels, AnimMotFrameListView* list,
                                    int* out, unsigned short state, bool force) {
     int rot;
     int angle = 0;
@@ -285,41 +247,41 @@ extern "C" bool AnimMotCalcAnimRot(AnimMotObjectView* object, AnimChannel_t* cha
         int index = frame->m_channel;
         channel = &channels[index];
         bool use = force;
-        if (channels[index].m_state == state || channel->m_state == 0xffff || state == 0xffff) {
+        if (channels[index].state == state || channel->state == 0xffff || state == 0xffff) {
             changed = true;
             use = true;
         }
         if (use != true)
             continue;
-        if (channel->m_flags & 8) {
-            channel->m_angle = object->m_angle;
-            channel->m_rot = 0;
-            channel->m_flags &= ~8;
-            channel->m_flags |= 16;
+        if (channel->seq.flag1E & 8) {
+            channel->angle = object->angle;
+            channel->rot = 0;
+            channel->seq.flag1E &= ~8;
+            channel->seq.flag1E |= 16;
         }
-        if (channel->m_flags & 32)
-            channel->m_flags &= ~0x38;
+        if (channel->seq.flag1E & 32)
+            channel->seq.flag1E &= ~0x38;
         int next = i + 1;
         if (next < list->m_count && list->frames[next].m_channel == index) {
-            if (!(channel->m_flags & 16))
-                OrientLerpAngle(&rot, frame->m_rot, list->frames[next].m_rot, channel->m_lerp);
+            if (!(channel->seq.flag1E & 16))
+                OrientLerpAngle(&rot, frame->m_rot, list->frames[next].m_rot, channel->seq.lerp);
             else
-                OrientLerpAngle(&rot, frame->m_rot, 0, channel->m_lerp);
+                OrientLerpAngle(&rot, frame->m_rot, 0, channel->seq.lerp);
             i++;
         } else {
             rot = frame->m_rot;
         }
-        int delta = rot - channel->m_rot;
-        channel->m_rot = channel->m_rot + delta;
+        int delta = rot - channel->rot;
+        channel->rot = channel->rot + delta;
         total += frame->m_weight;
-        OrientLerpAngle(&angle, FixedMul(delta, channel->m_rotScale), angle, frame->m_weight / total);
+        OrientLerpAngle(&angle, FixedMul(delta, channel->rotScale), angle, frame->m_weight / total);
     }
     if (changed)
         *out = angle;
     return changed;
 }
 
-extern "C" AnimMotFrameListView* AnimMotCreateWeightList(AnimMotHeaderView* header, AnimChannel_t* channels,
+extern "C" AnimMotFrameListView* AnimMotCreateWeightList(AnimObjHdr_t* header, AnimChannel_t* channels,
                                                        AnimStInfo_t* states) {
     int i;
     AnimMotFrameListView* list;
@@ -327,33 +289,33 @@ extern "C" AnimMotFrameListView* AnimMotCreateWeightList(AnimMotHeaderView* head
     list = &_AnimMot_FrameList;
     list->m_max = 24;
     count = 0;
-    for (i = 0; i < header->m_channelCount; i++) {
+    for (i = 0; i < header->count; i++) {
         AnimChannel_t* channel = &channels[i];
         if (count >= list->m_max)
             break;
-        if (channel->m_active && channel->m_lerpTime == 0.0f) {
-            float weight = AnimStGetStateWeight(states, channel->m_state);
-            weight *= channel->m_weight;
+        if (channel->status && channel->delay == 0.0f) {
+            float weight = AnimStGetStateWeight(states, channel->state);
+            weight *= channel->weight.weight;
             list->frames[count].m_weight = weight;
-            list->frames[count].m_blendWeight = weight * channel->m_lerp;
+            list->frames[count].m_blendWeight = weight * channel->seq.lerp;
             if (list->frames[count].m_blendWeight != 0.0f) {
-                list->frames[count].m_frame = AnimFileGetFrame(channel->m_file, channel->m_frameA);
-                list->frames[count].m_file = channel->m_file;
-                list->frames[count].m_frameIndex = channel->m_frameA;
-                list->frames[count].m_value44 = channel->m_data->m_value;
-                list->frames[count].m_flags = channel->m_byte0c;
+                list->frames[count].m_frame = AnimFileGetFrame(channel->file, channel->seq.frame1);
+                list->frames[count].m_file = channel->file;
+                list->frames[count].m_frameIndex = channel->seq.frame1;
+                list->frames[count].m_value44 = ((AnimMotChannelDataView*)channel->seq.list)->m_value;
+                list->frames[count].m_flags = channel->flags;
                 list->frames[count].m_channel = i;
                 count++;
             }
             if (count < list->m_max) {
                 list->frames[count].m_weight = weight;
-                list->frames[count].m_blendWeight = weight * (1.0f - channel->m_lerp);
+                list->frames[count].m_blendWeight = weight * (1.0f - channel->seq.lerp);
                 if (list->frames[count].m_blendWeight != 0.0f) {
-                    list->frames[count].m_frame = AnimFileGetFrame(channel->m_file, channel->m_frameB);
-                    list->frames[count].m_file = channel->m_file;
-                    list->frames[count].m_frameIndex = channel->m_frameB;
-                    list->frames[count].m_value44 = channel->m_data->m_value;
-                    list->frames[count].m_flags = channel->m_byte0c;
+                    list->frames[count].m_frame = AnimFileGetFrame(channel->file, channel->seq.frame0);
+                    list->frames[count].m_file = channel->file;
+                    list->frames[count].m_frameIndex = channel->seq.frame0;
+                    list->frames[count].m_value44 = ((AnimMotChannelDataView*)channel->seq.list)->m_value;
+                    list->frames[count].m_flags = channel->flags;
                     list->frames[count].m_channel = i;
                     count++;
                 }

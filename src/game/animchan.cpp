@@ -16,64 +16,10 @@
 // state (status 1 when the sequence ends). AnimChanInitChannels, last, resets
 // each of the owner's channels: the first byte is 1 when the owner's first
 // halfword is zero and 4 otherwise, the status is cleared, the sequence has no
-// frame list and the speed is 1. The record views (channel, owner, sequence
-// info and frame-list header) are inferred from offsets; their names are not
-// original. The weight record at +52 follows animwgt.cpp (its first three
-// members; the type is unsigned because the code compares it unsigned).
-struct AnimSeqFrameList_t;
-
-struct AnimSeqAnimInfo_t {
-    AnimSeqFrameList_t* list;
-    float rate;
-    float life;
-    float time;
-    unsigned short start;
-    unsigned short frame;
-    float progress;
-    unsigned short position;
-    unsigned short frames;
-    unsigned char field1C[20];
-};
-
-struct AnimWgtInfo_t {
-    float weight;
-    float target;
-    unsigned int type;
-};
-
-struct AnimChannelView {
-    unsigned char field00;
-    unsigned char status;
-    unsigned short anim;
-    unsigned short fileNum;
-    unsigned char field06[2];
-    void* file;
-    unsigned char flags;
-    unsigned char field0d;
-    unsigned short state;
-    void* field10;
-    int field14;
-    int field18;
-    unsigned char field1c[4];
-    float field20;
-    float field24;
-    float field28;
-    unsigned char field2c[4];
-    float field30;
-    AnimWgtInfo_t weight;
-    unsigned char field40[16];
-    float delay;
-    float speed;
-    AnimSeqAnimInfo_t seq;
-};
-
-struct AnimChannelOwnerView {
-    unsigned short kind;
-    unsigned char field02[2];
-    unsigned short count;
-    unsigned char field06[2];
-    void* field08;
-};
+// frame list and the speed is 1. The channel, owner (AnimObjHdr_t), sequence
+// and weight records are the shared game/AnimRuntime.h; the frame-list header
+// view is inferred from offsets. The weight type is compared unsigned.
+#include "game/AnimRuntime.h"
 
 struct AnimFrameListHeaderView {
     unsigned char field00[2];
@@ -100,18 +46,18 @@ void _AnimUserCallbackPopState();
 void _AnimUserCallbackPopInfo();
 
 
-extern "C" void AnimChanSetSpeed(AnimChannelView* channel, float speed) {
+extern "C" void AnimChanSetSpeed(AnimChannel_t* channel, float speed) {
     channel->speed = speed;
 }
 
-extern "C" void AnimChanSetDelayByState(AnimChannelOwnerView* owner, AnimChannelView* channel, unsigned short state, float delay) {
+extern "C" void AnimChanSetDelayByState(AnimObjHdr_t* owner, AnimChannel_t* channel, unsigned short state, float delay) {
     for (int i = 0; i < owner->count; channel++, i++) {
         if (channel->status == 2 && state == channel->state)
             channel->delay = delay;
     }
 }
 
-extern "C" unsigned short AnimChanGetStateChannelByIndex(AnimChannelOwnerView* owner, AnimChannelView* channel,
+extern "C" unsigned short AnimChanGetStateChannelByIndex(AnimObjHdr_t* owner, AnimChannel_t* channel,
                                                           unsigned short state, unsigned short index) {
     int found = 0;
 
@@ -125,7 +71,7 @@ extern "C" unsigned short AnimChanGetStateChannelByIndex(AnimChannelOwnerView* o
     return 0xFFFF;
 }
 
-extern "C" int AnimChanGetNumRunningOrDoneByState(AnimChannelOwnerView* owner, AnimChannelView* channel, unsigned short state) {
+extern "C" int AnimChanGetNumRunningOrDoneByState(AnimObjHdr_t* owner, AnimChannel_t* channel, unsigned short state) {
     int count = 0;
 
     for (int i = 0; i < owner->count; channel++, i++) {
@@ -135,7 +81,7 @@ extern "C" int AnimChanGetNumRunningOrDoneByState(AnimChannelOwnerView* owner, A
     return count;
 }
 
-extern "C" int AnimChanGetNumActiveByState(AnimChannelOwnerView* owner, AnimChannelView* channel, unsigned short state) {
+extern "C" int AnimChanGetNumActiveByState(AnimObjHdr_t* owner, AnimChannel_t* channel, unsigned short state) {
     int count = 0;
 
     for (int i = 0; i < owner->count; channel++, i++) {
@@ -145,7 +91,7 @@ extern "C" int AnimChanGetNumActiveByState(AnimChannelOwnerView* owner, AnimChan
     return count;
 }
 
-extern "C" void AnimChanSwitchAnimByDuration(AnimChannelOwnerView* owner, AnimChannelView* channels, int index,
+extern "C" void AnimChanSwitchAnimByDuration(AnimObjHdr_t* owner, AnimChannel_t* channels, int index,
                                              void* file, int anim, unsigned short state, void* info) {
     if (channels[index].status == 2) {
         float elapsed;
@@ -180,14 +126,14 @@ extern "C" void AnimChanSwitchAnimByDuration(AnimChannelOwnerView* owner, AnimCh
     }
 }
 
-extern "C" void AnimChanStopByStateIndex(AnimChannelOwnerView* owner, AnimChannelView* channels, unsigned short state) {
-    AnimChannelView* channel = channels;
+extern "C" void AnimChanStopByStateIndex(AnimObjHdr_t* owner, AnimChannel_t* channels, unsigned short state) {
+    AnimChannel_t* channel = channels;
 
     for (int i = 0; i < owner->count; channel++, i++) {
         if (channel->status && state == channel->state)
             /* the status byte cleared through a byte offset into the array
                (the original addresses it as base + i * 136 + 1) */
-            ((unsigned char*)channels)[i * sizeof(AnimChannelView) + 1] = 0;
+            ((unsigned char*)channels)[i * sizeof(AnimChannel_t) + 1] = 0;
     }
 }
 
@@ -207,20 +153,20 @@ void _AnimUserCallbackPushInfo(void*);
 void _AnimUserCallbackPopState();
 void _AnimUserCallbackPopInfo();
 
-static inline void StartChannel(AnimChannelOwnerView* owner, AnimChannelView* channel, void* file, int anim,
+static inline void StartChannel(AnimObjHdr_t* owner, AnimChannel_t* channel, void* file, int anim,
                                 unsigned short state, void* info, float weight) {
     AnimWgtSet(&channel->weight, weight, weight, 0, 0);
     channel->fileNum = AnimFileGetFileNum(file);
     channel->file = file;
     channel->anim = anim;
     channel->state = state;
-    channel->field10 = owner->field08;
-    channel->field14 = 0;
-    channel->field28 = 0.0f;
-    channel->field24 = 0.0f;
-    channel->field20 = 0.0f;
-    channel->field30 = 1.0f;
-    channel->field18 = 0x1000000;
+    channel->angle = owner->angle;
+    channel->rot = 0;
+    channel->pos.z = 0.0f;
+    channel->pos.y = 0.0f;
+    channel->pos.x = 0.0f;
+    channel->scale = 1.0f;
+    channel->rotScale = 0x1000000;
     channel->delay = 0.0f;
     channel->speed = 1.0f;
     AnimFrameListHeaderView* animation = AnimFileGetAnimation(file, anim);
@@ -234,7 +180,7 @@ static inline void StartChannel(AnimChannelOwnerView* owner, AnimChannelView* ch
         channel->status = 2;
 }
 
-static inline unsigned int FindChannel(AnimChannelOwnerView* owner, AnimChannelView* channels) {
+static inline unsigned int FindChannel(AnimObjHdr_t* owner, AnimChannel_t* channels) {
     int index;
     unsigned char status;
 
@@ -248,7 +194,7 @@ static inline unsigned int FindChannel(AnimChannelOwnerView* owner, AnimChannelV
         float lowest = 1.0f;
         index = -1;
         int i;
-        AnimChannelView* ch;
+        AnimChannel_t* ch;
         for (ch = channels, i = 0; i < owner->count; ch++, i++) {
             if ((ch->state & 0x8000) && ch->weight.weight <= lowest) {
                 lowest = ch->weight.weight;
@@ -263,7 +209,7 @@ static inline unsigned int FindChannel(AnimChannelOwnerView* owner, AnimChannelV
     return index;
 }
 
-extern "C" unsigned int AnimChanStartAnim(AnimChannelOwnerView* owner, AnimChannelView* channels, void* file, int anim,
+extern "C" unsigned int AnimChanStartAnim(AnimObjHdr_t* owner, AnimChannel_t* channels, void* file, int anim,
                                           unsigned short state, void* info, float weight) {
     int index = FindChannel(owner, channels);
     if ((unsigned int)index != 0xFFFFFFFF)
@@ -271,9 +217,9 @@ extern "C" unsigned int AnimChanStartAnim(AnimChannelOwnerView* owner, AnimChann
     return index;
 }
 
-extern "C" void AnimChanProcess(AnimChannelOwnerView* owner, AnimChannelView* channels, void* info, float elapsed) {
+extern "C" void AnimChanProcess(AnimObjHdr_t* owner, AnimChannel_t* channels, void* info, float elapsed) {
     for (int i = 0; i < owner->count; i++) {
-        AnimChannelView* channel = &channels[i];
+        AnimChannel_t* channel = &channels[i];
         float speed = channel->speed;
         if (channel->status == 1)
             channel->status = 0;
@@ -301,7 +247,7 @@ extern "C" void AnimChanProcess(AnimChannelOwnerView* owner, AnimChannelView* ch
     }
 }
 
-extern "C" void AnimChanInitChannels(AnimChannelOwnerView* owner, AnimChannelView* channels) {
+extern "C" void AnimChanInitChannels(AnimObjHdr_t* owner, AnimChannel_t* channels) {
     unsigned char mode = 4;
     if (owner->kind == 0)
         mode = 1;

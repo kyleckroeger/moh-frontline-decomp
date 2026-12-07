@@ -510,19 +510,19 @@
     "src/game/anim_obj.cpp": "776ce43d4b05a502db861415d54b8535886cd5ba5f8c260decf842dc881b93b6",
     "src/game/animated.cpp": "0bd183204bbfa9c5b1c8c79a22998e7abf832b680b1831263e3d7729b02788a1",
     "src/game/animated_volume.cpp": "7657ef45b80731fd7a0340f244207038ecf40e920db49ae53a611c92e089151f",
-    "src/game/animchan.cpp": "b9c39502f45d939cb542ccf5fc1b020f2b9ac9900d6a55b1ed57f2ebe7349b82",
+    "src/game/animchan.cpp": "be8bebc811562b383fc84b66f623044fe46d79e3bb7fc26d40d7368ea6738ccf",
     "src/game/animdb.cpp": "c217ab34520dfe1f3d676593a4013bb345c67dbf2a3fb52dd1a65af04b617cee",
     "src/game/animemot.cpp": "18e85c5289566d60a367e4b1caf9a781a06c2fea1a237b12199212882994fd2c",
     "src/game/animintf.cpp": "36735cc31dce929932283022db862c318e53348059a3397c99411cea18adabbd",
     "src/game/animmorph.cpp": "2ec8c9520536672ceeba05c3d3c6b4e80543d763ca6002f64ee5b5f6daeb6225",
     "src/game/animmorph_as.cpp": "34d671d6f3e3c918326fa77ebb86c044ea15692bc23caddaa2401883f5952138",
-    "src/game/animmot.cpp": "f3c1c1b1a7b140bfb8e68e039af8316cb3dd519e7f6151fc15549ddecbdf5300",
+    "src/game/animmot.cpp": "72412d63716ea0bf0026d81980098634353665f9355981d1a0466c194c91afa9",
     "src/game/animplayer.cpp": "4862ba71257c78e53f88a3d92687428744173a2e15c757e94749d203b3fadbc8",
-    "src/game/animseq.cpp": "7e6907ed802358e2670dc693704b6760e685792f5f54b27334c510fef277d4a3",
+    "src/game/animseq.cpp": "72dcff13c2de64e17e1f806ce69e30aeebd886ecd564ed2517c440e3c84ae7b4",
     "src/game/animskinned.cpp": "6181dab791bff05513713d58a2b562ec8b60aacc89840d98fb23c9bc46d534f1",
-    "src/game/animst.cpp": "d71a5a82a65abfd06f1f53f35151e0b978c7bdc5b9ad1e8a791bb33be35634de",
-    "src/game/animtran_quickscan.cpp": "811eb7bdb5afc275b655204f5b0be64667d515d562b4ad47b6d7c604d79ebc96",
-    "src/game/animwgt.cpp": "001c05d29d185c0a4f21712270ddb62c29fc3808bede837c4acdb3ad1c63af1c",
+    "src/game/animst.cpp": "d236fcf3456a4a2a9d7e6e186925c5a0b17b45dcdd388858db74d1fae6e1fa3e",
+    "src/game/animtran_quickscan.cpp": "82f874e28ad3eb7c9f4f5c08ab7d6c197e0abaa85c666ebbbec694b0465fe137",
+    "src/game/animwgt.cpp": "bf0b89b51ee5f8d3770ccdc89a2782d7b381124e6099fbc566029cfe710ee213",
     "src/game/attachobject.cpp": "180a3896595d2f5f08e88deca167863ba2ec20c3c0832f3a9432eefbd4c45ed3",
     "src/game/audioplayer.cpp": "a2e2f459fef6730ca450a002f0477bd921b671f94c1d81818cf1602d21b1d414",
     "src/game/avplayer.cpp": "f6a87e2eda181317ce0f35df24b8a6722ed3988080edf2be0f240a663ab4d6fb",
@@ -1278,6 +1278,7 @@
     "include/dolsdk2001/macros.h": "501c9c8160161354e35f291cb101a508877ab32d5e28450839be2b3d3da86a39",
     "include/game/AEMSModuleBank.h": "dbbbe1cb2034b53fba414db55ec8627cfab75b2db31c61d76f5d9da0ce452be9",
     "include/game/AnimFile.h": "308ff8b157b4626b7670bd841e52bb3ec440f0041f9362797af9833315ef9a57",
+    "include/game/AnimRuntime.h": "26162a94411fc5491e1f7006c37178a1885cda2cf9f127e490092ef7c7f6020e",
     "include/game/BIFFile.h": "2d2e5c9cd2e8d6aa48235116c20998ab04563e63604f765bd3a9ff18f2461745",
     "include/game/BPDFile.h": "3e9147bfd8cb9cec15fb611b4a859b41c6dafdb15507f7ae634364053eb32d7d",
     "include/game/BPDRecords.h": "44955b288d8248df3dc58e54e24ed7e3b3d5ae1e8a34a58923f326b7ca95030a",
@@ -1768,7 +1769,7 @@
     "config/GMFE69/anim_obj.json": "e4c225f0d07bf9186176f4640c2fa61ea6faeb5ae39cdf10450c80d680797728",
     "config/GMFE69/animated.json": "4f942453b5cbeb0c2f2eb139660c3bf9632baf3b5c9e6ac27680eb75c17ae43f",
     "config/GMFE69/animated_volume.json": "d67e38f61fae91325681df30c2cee4d3b8eef5b9eea722fa16206c24c83c860c",
-    "config/GMFE69/animchan.json": "0c19a61420fafd679cc8474cf7bb5fac6fdf208aebedca8edd39954c2040c7c6",
+    "config/GMFE69/animchan.json": "073fbf5c046715ae4a8f1ae061bb106f500ab736052a44f17e7436c55fa83836",
     "config/GMFE69/animdb.json": "f4799ffc0c15637a48dafcc355623c8e5705b7a1bc8d48202bffb58c2627574d",
     "config/GMFE69/animemot.json": "4ebc681e55891ef636a2f47d853135529f40907e903c8060aea2ab9691f7d749",
     "config/GMFE69/animintf.json": "3684c8b31d432313aa9478bc6079a7291dff2a8c7292cc3862733294aff48317",
@@ -1776,11 +1777,11 @@
     "config/GMFE69/animmorph_as.json": "24a859903323347f1a0174446ef22652fe986515f521e5e912db773e582d174a",
     "config/GMFE69/animmot.json": "93a8ad548b4126b99f0b766992fa4eec6af88505a89f2970e4cce2b94b285e6e",
     "config/GMFE69/animplayer.json": "8a648a8788db3663ddd4074d027c315bad77e6e72d30940ee7cc4aaf2ef7bb13",
-    "config/GMFE69/animseq.json": "49fdbdd8df026e951fe85c8b20582b6a9cde03c434c561c0192bbf1be6188ac6",
+    "config/GMFE69/animseq.json": "3c9c71de963b59dcf1bdf4e7b0107ec5293dd8d0e33bc80678eefab87564af59",
     "config/GMFE69/animskinned.json": "6dcbba1ab9be2a7793a71b5067e81f103e661ec3ad1e91d64d93aab0af5e32b4",
     "config/GMFE69/animst.json": "d88124ee77eac1f03eb5c7dfcd6868ded4b9284e5d0d406623c9d3424b95a423",
     "config/GMFE69/animtran_quickscan.json": "a138dc645ade8fca0785c8fa57686f07d8bfd08d5874056ca73963619ba191cb",
-    "config/GMFE69/animwgt.json": "6752f49abd311539d80c2042212297e15578259526dd08924450d1f72306cb0f",
+    "config/GMFE69/animwgt.json": "40d9b9645db996e924f914e9b2362593e8647c94d1c3ef7761ebb6da73eda632",
     "config/GMFE69/ansi_files.json": "fd2d4cda0d125e73920f67f3d75171b2abd9967c8c4e9fcc3f024baba54e119e",
     "config/GMFE69/ansi_fp.json": "a0ef64e95f9c4bdc4bb31bbfa57bd7af88bd31f24fec8fad5c9aef7cfcfc2427",
     "config/GMFE69/ar.json": "f7bf6b4079ed418edeb4c95ff15f08f4450ac1e184d58dd1af945665137df3c2",
@@ -17170,8 +17171,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "0983add44f2f9df8401bbc9f89b63359de9d3c3331d0d4c685c3d97476245756",
-      "linked_sha256": "4ff482ece81d9da5b946a60019a8d1c4c993cac4fe553461931e7c22e531eba5"
+      "object_sha256": "6b6a6439fc542945d97d373838b6106b79f4936a04a185878b0ebfd3c61479e6",
+      "linked_sha256": "2760e1d45a33be2d93f9723140805a67ed009c41cf98687455d8c7b06f683bb7"
     },
     {
       "id": "animchan",
@@ -17209,8 +17210,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "c03c1edef233dfc4feeead482e1d0df8769d45cf19ce63a2ef13405a28d7320e",
-      "linked_sha256": "300ee4137beb561ab27086576844e6da3bc4e0ce7a498cd6c5996e51926c9bfd"
+      "object_sha256": "80d5391a7d46f8b8b106b16be0da1210530eb4ad88ecbbc8fd6e41fbee89067b",
+      "linked_sha256": "286289220274f18ad091ae5a58ef88a6b049712bc4577d6519ca751b85e41433"
     },
     {
       "id": "animseq",
@@ -17248,8 +17249,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "13d4dc3e5045c146511e2246fdaa4990b81baa9557f5089cbe85ec5181a99550",
-      "linked_sha256": "6c78402c323cc6f4a3e0f27c6ad28675c73976135dcc0e02f90d36e2a92bca80"
+      "object_sha256": "3377e4d4bf359ab3a37e01e4d5b9bd23372faf3201781b15f05b14f8deeb4860",
+      "linked_sha256": "c335606a351344b1db5abd76bdcd1787595c0810e65b346d594d12e85bf5df8e"
     },
     {
       "id": "animdb",
@@ -18101,8 +18102,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "277b9bd4b7ff4bf6db4866ae69d7c1d400c8a53261343198951bae31e00cf0af",
-      "linked_sha256": "cf2f8d9d2dd22b08a53f2331b61b8ae6deb6ec403702d91c4621e1ef7e87c095"
+      "object_sha256": "7a45f2909d70549c964e73362ddeb599d1217bea79a7455ca641f3d7376fb6cf",
+      "linked_sha256": "3c2c3b9790933573a493b7e5962fdaa7cf5793a20b30b17025b4d228faa833e2"
     },
     {
       "id": "input_manager",
@@ -32764,8 +32765,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "08d2c99f9e41c416cbbdf03acbe0c131fe50ed47720b466000f246351234e182",
-      "linked_sha256": "261c4d78c2396d6c55c118d8efff040a215daabeb55feaf93a413d9258260d3e"
+      "object_sha256": "ba805138da46726a52f47d84b8f4bd795577047a257bd3b0c0b80d314d32c0d1",
+      "linked_sha256": "923f7fb9e983aa127deabde024442edfb3958066368a82ea275d4ac816513579"
     },
     {
       "id": "PathNodeList",
@@ -39092,8 +39093,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "127caf779dcdc0190b59bb5e2e815c5ca17281040153604586f105fc72709946",
-      "linked_sha256": "8f92c5cef642f1b03c868e6129001977cfcc1e56f2bc5aff8788fd74c8a2cd2f"
+      "object_sha256": "2879ad41c1f7f38e35388d3f44c66b8497e2ccb1e9bc60afedafbab49b0add2b",
+      "linked_sha256": "d4347651e664430b4084d9c2c185c650642d67af0b8668494db01273aef54ba9"
     },
     {
       "id": "memfree",

@@ -13,34 +13,10 @@
 // (returned; 0xffff at the end): loop push/count/jump-back opcodes keep a
 // two-level loop stack (+32), a step opcode adds to the time, two opcodes set
 // flag bits, user opcodes go to the user or skip callback; the life advances
-// by the time given. AnimSeqAnimInfo_t and AnimSeqFrameList_t are named by
-// the mangled symbols; their members (after +16 named by offset), the loop
-// stack view, the result's meaning and the inline rate helper are inferred.
-struct AnimSeqFrameList_t {
-    unsigned char framerate;
-    unsigned char field01[7];
-    unsigned short opcodes[1];
-};
-
-struct AnimSeqAnimInfo_t {
-    AnimSeqFrameList_t* list;
-    float rate;
-    float life;
-    float time;
-    unsigned short frame10;
-    unsigned short frame12;
-    float value14;
-    unsigned short position;
-    unsigned short frames;
-    unsigned short value1C;
-    unsigned char flag1E;
-    unsigned char flag1F;
-    struct {
-        unsigned short position;
-        unsigned short count;
-        float life;
-    } loops[2];
-};
+// by the time given. AnimSeqAnimInfo_t and AnimSeqFrameList_t are the shared
+// game/AnimRuntime.h; the result's meaning and the inline rate helper are
+// inferred.
+#include "game/AnimRuntime.h"
 
 static void _AnimSeqParseToEnd(AnimSeqAnimInfo_t*, AnimSeqFrameList_t*, unsigned short);
 static unsigned short _ParseForFrame(AnimSeqAnimInfo_t*, float, unsigned char);
@@ -112,11 +88,11 @@ extern "C" bool AnimSeqGrow(AnimSeqAnimInfo_t* info, float dt) {
     info->time -= dt;
     if (info->time < 0.0f) {
         while (info->time < 0.0f && !ended) {
-            info->frame10 = info->frame12;
-            info->frame12 = _ParseForFrame(info, step, 0);
-            if (info->frame12 == 0xFFFF) {
+            info->frame0 = info->frame1;
+            info->frame1 = _ParseForFrame(info, step, 0);
+            if (info->frame1 == 0xFFFF) {
                 ended = true;
-                info->frame12 = info->frame10;
+                info->frame1 = info->frame0;
             }
             info->time += info->rate;
             step = info->rate;
@@ -126,9 +102,9 @@ extern "C" bool AnimSeqGrow(AnimSeqAnimInfo_t* info, float dt) {
         info->life += dt;
     }
     if (!ended)
-        info->value14 = (info->rate - info->time) / info->rate;
+        info->lerp = (info->rate - info->time) / info->rate;
     else
-        info->value14 = 1.0f;
+        info->lerp = 1.0f;
     return ended;
 }
 
@@ -149,12 +125,12 @@ extern "C" int AnimSeqStart(AnimSeqAnimInfo_t* info, AnimSeqFrameList_t* list) {
     info->position = 0;
     info->flag1F = 0;
     info->flag1E = 0;
-    info->frame10 = _ParseForFrame(info, 0.0f, 0);
-    info->frame12 = _ParseForFrame(info, 0.0f, 0);
-    info->value14 = 0.0f;
-    if (info->frame12 == 0xffff) {
+    info->frame0 = _ParseForFrame(info, 0.0f, 0);
+    info->frame1 = _ParseForFrame(info, 0.0f, 0);
+    info->lerp = 0.0f;
+    if (info->frame1 == 0xffff) {
         ended = 1;
-        info->frame12 = info->frame10;
+        info->frame1 = info->frame0;
     }
     return ended;
 }
@@ -173,11 +149,11 @@ static void _AnimSeqParseToEnd(AnimSeqAnimInfo_t* info, AnimSeqFrameList_t* list
     info->position = 0;
     info->flag1F = 0;
     info->flag1E = 0;
-    info->frame10 = _ParseForFrame(info, 0.0f, 1);
-    info->frame12 = _ParseForFrame(info, 0.0f, 1);
-    info->value14 = 0.0f;
-    if (info->frame12 == 0xffff)
-        info->frame12 = info->frame10;
+    info->frame0 = _ParseForFrame(info, 0.0f, 1);
+    info->frame1 = _ParseForFrame(info, 0.0f, 1);
+    info->lerp = 0.0f;
+    if (info->frame1 == 0xffff)
+        info->frame1 = info->frame0;
     info->life += 2.0f * info->time;
     while (!done) {
         unsigned short op = info->list->opcodes[info->position];

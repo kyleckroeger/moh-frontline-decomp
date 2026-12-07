@@ -11,10 +11,7 @@
 // layouts, the search helper (inlined four times; its frame argument is 0
 // here) and the state range are inferred. The rest of the file is in other
 // units.
-struct AnimObjHdr_t {
-    unsigned short kind;
-    unsigned short set;
-};
+#include "game/AnimRuntime.h"
 
 #include "game/AnimFile.h"
 
