@@ -64,8 +64,15 @@ bsbifunc_mountedmg, bsbifunc_obstacle (CStaticObject).
 | staticobjfactory | src/game/staticobjfactory.cpp:586-613, 639 | `(CStaticObject*)new (slot) CTankObject/CHierObject/CAttachableObject(...)`, `(CStaticObject*)` of a CThrownObject* | The file's own byte-array views of the derived classes (no base declared); the pool slot views (StaticObjectSlotView etc.) read `m_link` at +0x24 the same way. |
 | bsbifunc_attach | src/game/bsbifunc_attach.cpp:131, 142, 159, 213 | `(CAttachableObject*)node` (ISceneNode*) | Its CAttachableObject is a file-local view (attachobject.cpp defines the class; no shared header). |
 | Soldier_object_cleanup, Soldier_object_draw | src/game/Soldier_object_cleanup.cpp:305-306; src/game/Soldier_object_draw.cpp:58-59, 91, 93 | `(ISceneNode*)` / `(CStaticObject*)` of a CWeapon* and back | CWeapon.h exists; these units only forward-declare it (hB line's units). |
-| bsbifunc_aistatus, hierobject, player_weapon_object_head | src/game/bsbifunc_aistatus.cpp:132; src/game/hierobject.cpp:824; src/game/player_weapon_object_head.cpp:268, 284, 295 | `(ISceneNode*)` of a CAnimObject*; `(CAnimObject*)this` in CPlayerWeaponObject | CAnimObject.h exists; the first two forward-declare it, the head unit's CPlayerWeaponObject view isn't derived yet (hB line). |
+| bsbifunc_aistatus, hierobject | src/game/bsbifunc_aistatus.cpp:132; src/game/hierobject.cpp:824 | `(ISceneNode*)` of a CAnimObject* | CAnimObject.h exists; these units forward-declare it (hB line). |
 | thrownbullet, weapon | src/game/thrownbullet.cpp:1148, 1197; src/game/weapon.cpp:468, 519 | `(ISceneNode*)` of a CPlayerObject* | thrownbullet keeps its own ISceneNode view; weapon forward-declares CPlayerObject (hB line's units). |
+
+## Saved or shared records whose layout the PC changes
+
+| Unit(s) | Where | What | Port needs |
+|---|---|---|---|
+| ShellMenu_savegame, ShellMenu_load, ShellMenu_fade, ShellMenu_cardquery | include/game/CShellMenu.h (everything before `m_crc`, +0x18dc) | The save data is CShellMenu's own bytes up to m_crc, written to and read from the memory card raw, with a CRC over them (DataCRC). It holds bit-field records (StarLevelsInBits, UnlockedLevelsInBits, ShellSecretsInBits, ShellMedalsInBits, the +0x218 flags) whose bit order follows the GameCube's big-endian allocation, and big-endian ints. | A PC save format: either keep PC saves PC-only (any layout, CRC over the PC bytes), or convert field by field to read GameCube saves. (hB9) |
+| MemoryCardGC vs CMemoryCard.h | src/game/MemoryCardGC.cpp (own view, `CARDFileInfo m_fileInfo`); include/game/CMemoryCard.h (`unsigned char m_fileInfo[20]`) | The defining file keeps its own view with the SDK's CARDFileInfo; the shared header declares the same 20 bytes. | If the port's CARDFileInfo is not 20 bytes, the two views disagree: give CMemoryCard.h the port's type (or move MemoryCardGC onto the header). (hB9) |
 
 ## Functions whose result is read but which return nothing
 
@@ -74,6 +81,8 @@ original leaves in r3 (hB7, 674f2653).
 
 ## Fixed (no longer hazards)
 
+- player_weapon_object_head's `(CAnimObject*)this` casts: the unit is on CPlayerWeaponObject.h (derived from
+  CAnimObject), so they are upcasts now (hB9, decision (ar)).
 - CStaticObject +0x24 is `CStaticObject* m_link` (was `int data24`; decision (a), hA4).
 - CStaticObject +0xec is `CPlayerObject* m_pathLeader` (was `int`; static_obj_scale stores g_scene.GetPlayer(0) there,
   static_obj_pathbegin reads the leader's position through it; hA10).
