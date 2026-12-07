@@ -860,6 +860,13 @@ mP done 12-07 (309aa0f0 notes only): today's levers don't move rows 59, 6, 18 or
      parked until a form that keeps &g_viewport in an unpropagated user local without extra code is found.
 The near rows are dry again; the slot is left free.
 
+mM2 done 12-07 (0305b9c8 (dd) header landed, all includers verified; 876e96a8 row 86 draft 455 -> 417; notes 81135f24).
+Coordinator decisions (reversible):
+(ds) The inferred inline helpers Vert and Quad are accepted (10-29 inline-helper ruling; no code or storage once inlined).
+(dt) Mixing `.d.v[i]` and `((float*)&v)[i]` per site to place a block boundary is accepted like declaration-order climbs
+     ((de) cast family; no storage or code). Flagged to the maintainer because the choice comes from search, not meaning.
+Row 86 has ~417 lines left (quad adds' operand order, setup block 2, inner loop); the slot is left free for now.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
