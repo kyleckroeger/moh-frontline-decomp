@@ -243,7 +243,6 @@ class CThrownBullet;
 class CProjectileBullet;
 class CAIDoodad;
 enum EScriptBulletType {};
-enum EThrownBulletTypes {};
 enum ESubjectEvent {};
 struct TriggerObject_struct;
 
@@ -452,10 +451,7 @@ public:
 static void SECB_NullifyPointer(IObserver&, ISubject**, ESubjectEvent);
 void SECB_NullifyPointerOnMarked(IObserver&, ISubject**, ESubjectEvent);
 
-class CBulletFactory {
-public:
-    void DestroyBullet(CBullet*);
-};
+#include "game/CBulletFactory.h"
 
 extern CBulletFactory* g_pBulletFactory;
 

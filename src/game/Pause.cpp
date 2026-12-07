@@ -61,12 +61,7 @@ void* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
 #include "game/CDeviceManager.h"
 
-class CInputManager : public CDeviceManager {
-public:
-    int GetValue(unsigned long, unsigned long);
-
-    unsigned char unknown00[64];
-};
+#include "game/CInputManager.h"
 
 #include "game/CPlayerObject.h"
 
@@ -192,11 +187,11 @@ void Pause::PauseUpdate(unsigned long time) {
         if (!g_scene.GetPlayer(0)->m_flag396_01)
             ready = true;
         else
-            ready = g_inputMgr.IsReady(g_scene.GetPlayer(0)->m_controller);
+            ready = g_inputMgr.m_deviceMgr.IsReady(g_scene.GetPlayer(0)->m_controller);
     } else {
         ready = true;
         for (int i = 0; i < g_NumPlayers; i++)
-            ready &= g_inputMgr.IsReady(g_scene.GetPlayer(i)->m_controller);
+            ready &= g_inputMgr.m_deviceMgr.IsReady(g_scene.GetPlayer(i)->m_controller);
     }
     if (ready) {
         if (m_state == 0 || m_state == 6) {
@@ -212,7 +207,7 @@ void Pause::PauseUpdate(unsigned long time) {
     } else if (m_state != 7 && (m_state == 0 || m_state == 6)) {
         paused = true;
         for (int i = 0; i < g_NumPlayers; i++) {
-            if (!g_inputMgr.IsReady(g_scene.GetPlayer(i)->m_controller)) {
+            if (!g_inputMgr.m_deviceMgr.IsReady(g_scene.GetPlayer(i)->m_controller)) {
                 m_controller = i;
                 g_PauseScreenLockedController = g_scene.GetPlayer(i)->m_controller;
             }

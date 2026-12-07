@@ -3860,3 +3860,11 @@ which still needs the .bss views because __sinit is in this unit). DoTargetCheck
 (aemsvalues, corpsesearch) from run B. The tail's .rodata is pooled (the block header's head items are other units'
 data), so ai's 142 B and the PopUpMessageHandler file names (27 B) are now pool references, not placed: unowned
 .rodata 8,541 -> 8,707 B. Placing a pooled section's tail needs a port_unit/data_strip change (backlog).
+
+### CInputManager, CBulletFactory units (hB14, 2026-12-07)
+Pause onto CInputManager.h: its view derived CInputManager from CDeviceManager and called `g_inputMgr.IsReady(i)`, which
+is CDeviceManager::IsReady(int) (CInputManager's own IsReady takes nothing); on the header the call is
+`g_inputMgr.m_deviceMgr.IsReady(i)` (member at +0, same code). input_init onto CInputManager.h the same way
+(`m_deviceMgr.Init()`; its field244a[0..4] are m_inverted and m_zooming[4]); the IsReady it inlines (input.cpp,
+deferred) is defined again before Init as a file duplicate of input_manager's (external 0x80084a0c, strip_unused on,
+its extab entries stripped). thrownbullet onto CBulletFactory.h (its own EThrownBulletTypes dropped).
