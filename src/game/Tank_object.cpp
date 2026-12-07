@@ -31,7 +31,7 @@ class CStaticMesh;
 class CThrownObject;
 class CWeapon;
 class CTankObject;
-enum EBSEventEnum {};
+#include "game/CStaticObject.h"
 
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
@@ -59,72 +59,7 @@ unsigned char MathFunTestPercent(long long, long long);
 long long MathFunGetRandomPercent();
 float MathFunRandomReal(float, float);
 
-class CStaticObject : public IMovingSceneNode {
-public:
-    struct MotionFrame;
 
-    virtual void MarkForDestruction(int);
-    virtual ~CStaticObject();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual IVolume* GetLocalBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual bool IsVisible(CDrawContext&) const;
-    virtual bool IsDrawEnabled() const { return m_drawEnabled; }
-    virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId id) { m_collisionId = id; }
-    virtual BSObject* GetScriptObject() const { return m_script; }
-    virtual void TriggerScriptEvent(int event, void* data, bool flag) {
-        BSObjectTriggerEvent(m_script, event, data, 0, flag);
-    }
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual CStaticObject* AsStaticObject() { return this; }
-    virtual const CStaticObject* AsStaticObject() const { return this; }
-    virtual void SetAttachedLight(CLight*, CVector3);
-    virtual CLight* GetAttachedLight() const { return m_attachedLight; }
-    virtual void SetTMLocalToWorld(const CMatrix&);
-    virtual void SetPosition(CVector3);
-    virtual void SetBasis(CVector3, CVector3, CVector3);
-    virtual void EnterLightVolume(BPDLightVolume*);
-    virtual void ExitLightVolume(BPDLightVolume*);
-    virtual BPDLightVolume* GetLightVolume();
-    virtual void Init();
-    virtual void SetScript(BSObject* script) { m_script = script; }
-    virtual int GetObjectType() const;
-    virtual void TranslateFromScript(CVector3&, CVector3&, EBSEventEnum);
-    virtual void RotateFromScript(CVector3&, CVector3&, EBSEventEnum);
-    virtual void ScaleFromScript(float, float, EBSEventEnum);
-    virtual void StartMotionPlayback(int, int, EBSEventEnum);
-    virtual CThrownObject* AsThrownObject() { return 0; }
-    virtual CWeapon* AsWeaponObject() { return 0; }
-    virtual CTankObject* AsHierTankObject() { return 0; }
-    virtual void AttemptScriptMotionUpdate(float);
-    virtual void AttemptAnimMotionUpdate(float);
-    virtual void AttemptPathMotionUpdate(float);
-    virtual void CommitScriptMotionUpdate();
-    virtual void CommitAnimMotionUpdate();
-    virtual void CommitPathMotionUpdate();
-
-    unsigned char unknown024[28];
-    CMatrix m_tm;
-    unsigned char unknown080[152];
-    BSObject* m_script;
-    unsigned char unknown11c[192];
-    EClsnId m_collisionId;
-    unsigned char m_drawEnabled : 1;
-    unsigned char unknown1E0b40 : 6;
-    unsigned char m_flag1E0 : 1;
-    unsigned char unknown1e1[107];
-    CLight* m_attachedLight;
-};
 
 class CAttachableObject : public CStaticObject {
 public:
@@ -169,7 +104,7 @@ public:
     CHierObject* GetSubObject(int);
     void GetAttachPointMatrix(int, CMatrix&);
 
-    unsigned char unknown250[1264];
+    unsigned char unknown280[1216];  // CHierObject's own members start after CStaticObject.h's 0x280 bytes
 };
 
 /* inferred views */
@@ -287,7 +222,7 @@ CTankObject::CTankObject() {
     memset(m_weapons, 0, sizeof(m_weapons));
     m_lookSubObject = 0;
     m_pathNodeTimer = 0;
-    m_flag1E0 = 1;
+    m_damageable = 1;
 }
 
 CTankObject::CTankObject(CStaticMesh* mesh, int a, int b, int c, int d, int e, CStaticObject::MotionFrame* frames)
@@ -296,7 +231,7 @@ CTankObject::CTankObject(CStaticMesh* mesh, int a, int b, int c, int d, int e, C
     memset(m_weapons, 0, sizeof(m_weapons));
     m_lookSubObject = 0;
     m_pathNodeTimer = 0;
-    m_flag1E0 = 1;
+    m_damageable = 1;
 }
 
 void CTankObject::InitAI() {
@@ -395,7 +330,7 @@ void CTankObject::Draw(CDrawContext& context) {
                 CHierObject* sub = GetSubObject(i);
 
                 if (sub) {
-                    tm = sub->m_tm;
+                    tm = sub->m_matrix;
                     sub->GetAttachPointMatrix(0xe6e804d5, attach);
                     tm.Multiply(attach, tm);
                     tm.RotateY(angle);
@@ -416,11 +351,11 @@ void CTankObject::Draw(CDrawContext& context) {
 
 void CTankObject::GetLookMatrix(CMatrix& matrix) {
     if (m_lookSubObject) {
-        matrix = GetSubObject(m_lookSubObject)->m_tm;
+        matrix = GetSubObject(m_lookSubObject)->m_matrix;
     } else {
         CVector3 pos;
 
-        matrix = m_tm;
+        matrix = m_matrix;
         pos = matrix.GetPos();
         pos.z += 1.0f;
         matrix.SetPos(pos);
@@ -457,7 +392,7 @@ void CTankObject::FireSubObject(int subObject) {
         sub = GetSubObject(subObject);
 
         m_weapons[slot]->m_fromTank = 1;
-        tm = sub->m_tm;
+        tm = sub->m_matrix;
         sub->GetAttachPointMatrix(0xe6e804d5, attach);
         tm.Multiply(attach, tm);
         m_weapons[slot]->m_direction = tm.GetFront();

@@ -3,15 +3,9 @@
 // member is inferred. The classes
 // and functions are named by the symbols. The rest of the file is in other
 // units.
-struct BSObject;
+class BSObject;
 
-class CStaticObject {
-public:
-    void SetScript(BSObject*);
-
-    unsigned char unknown000[280];
-    BSObject* m_script;
-};
+#include "game/CStaticObject.h"
 
 __declspec(weak) void CStaticObject::SetScript(BSObject* script) {
     m_script = script;

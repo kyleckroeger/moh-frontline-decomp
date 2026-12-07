@@ -30,7 +30,10 @@
 // the static object, scene and shell views are inferred; the helpers' grouping
 // follows the original's stack-slot layout; the free-list inline is inferred.
 class BSObject;
+#ifndef GAME_EBSEVENTENUM
+#define GAME_EBSEVENTENUM
 enum EBSEventEnum {};
+#endif
 
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 void AEMS_EndEvent(void*, int);
@@ -48,7 +51,6 @@ extern "C" {
 #include "game/CSoldierObject.h"
 
 
-class CStaticObject;
 
 #include "game/ISceneNode.h"
 
@@ -56,24 +58,12 @@ class CStaticObject;
 #include "game/CPlayerObject.h"
 
 
-class CStaticObject {
-public:
-    /* CStaticObject::IsFollowingPath (weak copy at 0x8009b944) */
-    bool IsFollowingPath() const { return m_state != 0 && m_state != 1; }
-    float GetSpeed() const {
-        return sqrtf(m_velocity[0] * m_velocity[0] + m_velocity[1] * m_velocity[1] + m_velocity[2] * m_velocity[2]);
-    }
+#include "game/CStaticObject.h"
 
-    unsigned char unknown000[128];
-    float m_scale;
-    unsigned char unknown084[84];
-    float m_speed;
-    float m_maxSpeed;
-    unsigned char unknown0e0[36];
-    int m_state;
-    unsigned char unknown108[88];
-    float m_velocity[3];
-};
+// view-only helper (ruling 11; inline in the original): the object's speed, the length of its velocity
+static inline float ObjectVelocityLength(const CStaticObject* o) {
+    return sqrtf(o->m_velocity.x * o->m_velocity.x + o->m_velocity.y * o->m_velocity.y + o->m_velocity.z * o->m_velocity.z);
+}
 
 #include "game/CScene.h"
 
@@ -201,17 +191,17 @@ static inline unsigned int ObjectSpeed(CStaticObject* object) {
     unsigned int speed;
     if (g_Shell.Get_currentMission() == 4 && g_Shell.Get_currentStage() == 2 && !g_bInMultiplayerMode) {
         if (object->IsFollowingPath()) {
-            speed = (0.16f + object->m_speed) * (220.0f / (0.16f + object->m_maxSpeed));
+            speed = (0.16f + object->m_speed) * (220.0f / (0.16f + object->m_pathMaxSpeed));
         } else {
-            float length = object->GetSpeed();
-            speed = length * (220.0f * object->m_scale);
+            float length = ObjectVelocityLength(object);
+            speed = length * (220.0f * object->m_speedScale);
         }
     } else {
         if (object->IsFollowingPath()) {
-            speed = object->m_speed * (220.0f / object->m_maxSpeed);
+            speed = object->m_speed * (220.0f / object->m_pathMaxSpeed);
         } else {
-            float length = object->GetSpeed();
-            speed = length * (220.0f * object->m_scale);
+            float length = ObjectVelocityLength(object);
+            speed = length * (220.0f * object->m_speedScale);
         }
     }
     return speed;

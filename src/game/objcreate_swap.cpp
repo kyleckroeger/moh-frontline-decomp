@@ -211,11 +211,8 @@ struct StaticMeshView {
 
 extern CScene g_scene;
 
-class CStaticObject {
-public:
-    void SetLocalBoundingVolume(ISceneNode::EVolumeType, IVolume*);
-    void SetWorldBoundingVolume(ISceneNode::EVolumeType, IVolume*);
-};
+#include "game/CStaticObject.h"
+
 
 class CStaticObjectFactory {
 public:

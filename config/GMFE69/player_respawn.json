@@ -125,7 +125,6 @@
     "g_pMGCrossHair": "0x8034eae0",
     "g_pMGCrossHairMem": "0x801ef020",
     "g_pScreen": "0x8034eae8",
-    "GetScriptObject__13CPlayerObjectCFv": "0x80040294",
     "__dt__6CLine3Fv": "0x8001c5d0"
   },
   "undefined_in_discarded_code": [],
@@ -152,7 +151,6 @@
   "original_file": "player.cpp",
   "original_file_index": 6101,
   "weak_duplicates": [
-    "GetScriptObject__13CPlayerObjectCFv",
     "__dt__6CLine3Fv"
   ],
   "pooled_sections": [

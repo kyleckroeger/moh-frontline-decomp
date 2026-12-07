@@ -247,7 +247,6 @@
     "Roll__16IMovingSceneNodeFf",
     "Rotate__16IMovingSceneNodeF8CVector3f",
     "SetCollisionId__13CStaticObjectF7EClsnId",
-    "SetScript__13CStaticObjectFP8BSObject",
     "Transform__16IMovingSceneNodeFRC7CMatrix",
     "TriggerScriptEvent__13CStaticObjectFiPvb",
     "UpdateAI__10ISceneNodeFf",

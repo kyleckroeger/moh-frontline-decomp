@@ -53,7 +53,7 @@
       "linked_size": 168,
       "stripped_objects": [
         "@309",
-        "@731"
+        "@730"
       ]
     },
     {
@@ -65,7 +65,7 @@
       "linked_size": 168,
       "stripped_objects": [
         "@310",
-        "@732"
+        "@731"
       ]
     },
     {
@@ -429,7 +429,6 @@
     "Roll__16IMovingSceneNodeFf",
     "Rotate__16IMovingSceneNodeF8CVector3f",
     "SetCollisionId__13CStaticObjectF7EClsnId",
-    "SetScript__13CStaticObjectFP8BSObject",
     "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb",
     "Transform__16IMovingSceneNodeFRC7CMatrix",
     "TriggerScriptEvent__10ISceneNodeFiPvb",

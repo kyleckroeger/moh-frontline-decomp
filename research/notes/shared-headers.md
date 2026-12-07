@@ -2450,3 +2450,33 @@ Left for the next hA agent (details: scratch/port1/hA9/notes.md):
   AsThrown, AsProjectile and GetVelocity: weak duplicates (anim_obj / Soldier_object_attach place them), GetForward's
   exception record stripped (@75/@76). header_change on CBullet.h: 11 users, anim_obj, collisionvolume,
   explosion_dtor, hearingvolume and sound relabelled, all verified.
+- objcreate_swap and objcreate_thrown onto CStaticObject.h (try_header moves): swap needed only a relabel; thrown
+  compiles CStaticObject's inline SetCollisionId/GetScriptObject (weak duplicates of 0x8002ecd8, 0x8001f824) and keeps a CThrownObject view whose CleanUp is the first slot after CStaticObject's (+0x164; the
+  view's eight placeholder slots overlaid the header's motion-update slots).
+- CStaticObject::SetScript declared only in the header; objcreate_setscript_static, which places the original's weak
+  copy, defines it __declspec(weak) on the header (decision (y); `include` added to its include dirs). static_obj_type,
+  weapon and objcreate_thrown drop their copies (fixweak via header_change, 59 users verified).
+- Tank_object onto CStaticObject.h (m_tm -> m_matrix, m_flag1E0 -> m_damageable; AsThrownObject/SetScript weak
+  duplicates dropped by fixweak). Its own CHierObject view's first padding becomes unknown280[1216]: the view had
+  placed CStaticObject's end at 0x250, the header's class is 0x280 (hierobject family). Open question for the header
+  line: CStaticObject's real size (0x250 vs 0x280; the 0x30 may be CAttachableObject's members, which hierobject's
+  view folds into CStaticObject). Absolute offsets in Tank are unchanged.
+- Left on CStaticObject views: attachobject (moves but its placed weak copies' order changes: IsDrawEnabled gets
+  emitted and placed first; needs (y)/(ab) placement work), bsbifunc_mmg (z5), hierobject, scene_now/visit (ISceneNode
+  pools), soundschedule, bsbifunc_mpprompt, Soldier_object_attach (msl_sqrtf clash), thrown_obj (own CVector3; hC2).
+- soundschedule onto CStaticObject.h: its view's GetSpeed is a file-local helper over m_velocity (ruling 11); +0x80
+  m_speedScale, +0xdc m_pathMaxSpeed, +0x104 m_pathState; the header's IsFollowingPath compiles to the same weak copy.
+  Its own `enum EBSEventEnum {}` gets the header's GAME_EBSEVENTENUM guard.
+- CPlayerObject::GetScriptObject declared only in CPlayerObject.h; objcreate_playerscript, which places the original's
+  weak copy, defines it __declspec(weak) on the header (decision (y); `include` added to its include dirs; its own
+  CPlayerObject view is gone). UserInterface_drawcompass, UserInterface_update, player_dtor, player_health and
+  player_respawn drop their copies (fixweak via header_change; 91 users verified).
+- AIFilter_caifilterobject_dtor onto CAIFilterObject.h: the destructor is the header's key function, so the fragment
+  compiles __vt__15CAIFilterObject: listed as a file duplicate of AIFilter.cpp's original table (0x80183800; data
+  section stripped), its four out-of-line slots as externals, SetMoveTarget/GetLookDirection as weak duplicates. Its
+  view's trick (declaring ChooseTarget first so no table is emitted) is gone.
+- Parked: AIFilter_tank_dtor/_soldier_dtor/_player (their dtors auto-inline AIFilter.cpp's ~CAIFilterObject; tried
+  the file-duplicate form on tank_dtor: verifies the function set but a 0x24-byte .data object appears; not chased);
+  collision onto ISceneNode/IMovingSceneNode/CPlayerObject (its GetAnimController/GetPlayerObject view slots are
+  AsMovingNode (+0x6c, then IMovingSceneNode::Reset) and AsPlayerObject (+0x9c); compiles with six weak duplicates but
+  two registers swap; WIP at scratch/port1/hA10/coll_moved_wip.cpp/.json).

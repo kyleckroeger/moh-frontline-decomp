@@ -8,7 +8,8 @@
 //   called SetScriptObject).
 // - Weak in the original, so inline here with the matched bodies: Destroy, both AsPlayerObject,
 //   GetWorldLinearVelocity, GetAIDoodad const (player.cpp), GetAIDoodad (bsbifunc_level.cpp),
-//   SetCollisionId (bsbifunc_playercoll.cpp), GetScriptObject (objcreate_playerscript.cpp).
+//   SetCollisionId (bsbifunc_playercoll.cpp). GetScriptObject's one weak copy is placed by
+//   objcreate_playerscript.cpp: declared here, defined __declspec(weak) there (decision (y), hA10).
 //   Every other member function is out of line (player*.cpp units).
 // - The table is emitted with the destructor, the first virtual declared here (player_dtor.cpp, a
 //   player.cpp fragment: the table and the virtuals it names are file duplicates/externals there).
@@ -78,7 +79,7 @@ public:
     virtual bool IsDrawEnabled() const;
     virtual EClsnId GetCollisionId() const;
     virtual void SetCollisionId(EClsnId id) { m_collisionId = id; }
-    virtual BSObject* GetScriptObject() const { return m_script; }
+    virtual BSObject* GetScriptObject() const;  // weak: defined in objcreate_playerscript, which places it (decision (y))
     virtual void TriggerScriptEvent(int, void*, bool);
     virtual void HandleBulletCollision(CBullet*, const CCollision&);
     virtual CPlayerObject* AsPlayerObject() { return this; }

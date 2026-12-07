@@ -101,8 +101,7 @@
     "AsBullet__10ISceneNodeFv": "0x8001b020",
     "AsWorldObject__10ISceneNodeFv": "0x8001afb0",
     "GetCollisionId__10ISceneNodeCFv": "0x8001af6c",
-    "SetCollisionId__10ISceneNodeF7EClsnId": "0x8001af74",
-    "GetScriptObject__13CPlayerObjectCFv": "0x80040294"
+    "SetCollisionId__10ISceneNodeF7EClsnId": "0x8001af74"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -143,7 +142,6 @@
     "AsBullet__10ISceneNodeFv",
     "AsWorldObject__10ISceneNodeFv",
     "GetCollisionId__10ISceneNodeCFv",
-    "GetScriptObject__13CPlayerObjectCFv",
     "SetCollisionId__10ISceneNodeF7EClsnId"
   ]
 }

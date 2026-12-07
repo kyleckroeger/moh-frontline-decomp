@@ -281,7 +281,6 @@
     "GetPosition__10ISceneNodeCFR8CVector3",
     "GetRightward__10ISceneNodeCFR8CVector3",
     "GetScriptObject__10ISceneNodeCFv",
-    "GetScriptObject__13CPlayerObjectCFv",
     "GetTMLocalToWorld__10ISceneNodeCFR7CMatrix",
     "GetUpward__10ISceneNodeCFR8CVector3",
     "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",

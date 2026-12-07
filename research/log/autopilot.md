@@ -3138,3 +3138,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hC2] quaternion_matrix, box_create onto CMatrix.h; getpropbyid, getobjinfo onto CVector3.h
 2026-12-07 [port hB8] bullet.cpp onto CBullet.h (y)
 - 2026-12-07 [match mD] aim_cb (row 59) draft 8 -> 2 with the accepted Q14 reference local; player.cpp merge measured (only InitMultiplayer unmatched) and its BeginUpdate inlining blocker explained: deferred inlining + inline_max_total_size halves the max callee size (probe research/probes/player_beginupdate_budget.cpp = 0); needs CMatrix ctor cost <= 32 and CVector3(fff)/operator= > 32 on the shared headers (known-unmatched row 91).
+2026-12-07 [port hA10] SetScript/GetScriptObject placed weak; 7 units onto CStaticObject.h/CPlayerObject.h/CAIFilterObject.h

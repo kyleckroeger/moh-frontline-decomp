@@ -363,7 +363,6 @@
     "AsSoldierObject__10ISceneNodeFv",
     "AsStaticObject__13CStaticObjectCFv",
     "AsStaticObject__13CStaticObjectFv",
-    "AsThrownObject__13CStaticObjectFv",
     "AsWeaponObject__13CStaticObjectFv",
     "AsWorldObject__10ISceneNodeCFv",
     "AsWorldObject__10ISceneNodeFv",
@@ -381,7 +380,6 @@
     "Roll__16IMovingSceneNodeFf",
     "Rotate__16IMovingSceneNodeF8CVector3f",
     "SetCollisionId__13CStaticObjectF7EClsnId",
-    "SetScript__13CStaticObjectFP8BSObject",
     "Transform__16IMovingSceneNodeFRC7CMatrix",
     "TriggerScriptEvent__13CStaticObjectFiPvb",
     "Yaw__16IMovingSceneNodeFf"

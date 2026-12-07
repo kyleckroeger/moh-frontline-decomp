@@ -32,9 +32,10 @@
     "on"
   ],
   "include_dirs": [
-    "include/dolphin-sdk/libc"
+    "include/dolphin-sdk/libc",
+    "include"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "src/game",
   "sections": [
     {
@@ -66,7 +67,13 @@
   ],
   "externals": {
     "__dl__FPv": "0x8001ca2c",
-    "__vt__15CAIFilterObject": "0x80183800"
+    "__vt__15CAIFilterObject": "0x80183800",
+    "GetLookDirection__15CAIFilterObjectFR20CAIFilterRealVector3R20CAIFilterRealVector3": "0x80048560",
+    "SetMoveTarget__15CAIFilterObjectFRC21CAIFilterRealPosition": "0x8004a0d8",
+    "ChooseTarget__15CAIFilterObjectFf": "0x8005be54",
+    "ResetTargetMatchList__15CAIFilterObjectF20aifilter_target_mode": "0x8005be4c",
+    "SetTargetMode__15CAIFilterObjectF20aifilter_target_mode": "0x8005be50",
+    "SetupTargetMatchList__15CAIFilterObjectF20aifilter_target_modeP14aistatus_matchi": "0x8005be48"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -75,5 +82,15 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "AIFilter.cpp",
-  "original_file_index": 2575
+  "original_file_index": 2575,
+  "file_duplicates": [
+    "__vt__15CAIFilterObject"
+  ],
+  "weak_duplicates": [
+    "GetLookDirection__15CAIFilterObjectFR20CAIFilterRealVector3R20CAIFilterRealVector3",
+    "SetMoveTarget__15CAIFilterObjectFRC21CAIFilterRealPosition"
+  ],
+  "stripped_sections": [
+    ".data"
+  ]
 }
