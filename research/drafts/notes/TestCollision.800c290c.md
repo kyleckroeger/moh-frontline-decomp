@@ -58,3 +58,9 @@ Probes in scratch/loop12/mN2/ (s/, pp/, t/, b/, k/, w/, x/; scorer d.py/sc.sh co
   instructions (271-553); a struct-field wrapper (`struct { float d; } sep`) 76/85; writing into contact.m_depth 157.
   Lead: a form whose variable's FIRST definition lies between Evaluate and BoxPoint and whose later web holds the
   separation (as DrawNode's dead initialiser, which still waits on its policy question).
+- 50 -> 46: BoxPoint takes two sets of out-references, the corner (`tx = b0 * X.x; ..; tx = c.x + tx;`, caller
+  locals tx/ty/tz) and the point (`x = tx + qx; x += rx;` per axis, scratch/loop12/mN2/z/T4.cpp): each chain in one
+  register with the original's `X + rx` operand order, separation colour kept (T1 interleaved 47; `x = tx + qx + rx`
+  53; corner accumulated with += then `x = tx + rx` 87; products as inline locals (Pi/Pc) 59-70, schedule moves).
+  nmap on T4: STUCK, 22 nodes: the corner's late webs (@317/@318, orig f9/f10) need f8 held by a neighbour our
+  graph lacks. Other probes: CompareR out-ref / result-code splits for `cmpwi r30` 50-170; fabs orders 50-88.

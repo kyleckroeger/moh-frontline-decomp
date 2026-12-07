@@ -4,7 +4,10 @@
 // inline's return temp: compare colours exact), BoxPoint in Evaluate's product-then-add form (mN's eRbR), and the
 // three projection dots assigned first and made absolute after (`aK = sK.Dot(n); ... a0 = fabs(a0); a1 = ..; a2 = ..;`,
 // later webs: projection colours exact). Left: first-block pair swaps (30-56), `cmpwi r30,2` on the result copy (431),
-// the BoxPoint X/Y/Z chain colours (442-492). Notes: research/drafts/notes/TestCollision.800c290c.md.
+// the BoxPoint X/Y/Z chain colours (442-492). 50 -> 46: BoxPoint writes the corner (centre + b0 * X axis) into
+// caller out-references tx/ty/tz and the point as `x = tx + qx; x += rx;` per axis: one register per chain and the
+// original's operand order; the chain colours are left (nmap STUCK on the corner's late webs needing f9/f10).
+// Notes: research/drafts/notes/TestCollision.800c290c.md.
 #include <math.h>
 #undef fabs
 inline double fabs(double x) { return __fabs(x); }
@@ -116,22 +119,25 @@ inline int Compare(float separation) {
 }
 
 
-inline void BoxPoint(const CVolBox& box, float b0, float b1, float b2, float& x, float& y, float& z) {
-    x = b0 * box.m_basisX.d.c.x;
-    y = b0 * box.m_basisX.d.c.y;
-    z = b0 * box.m_basisX.d.c.z;
-    x = box.m_center.d.c.x + x;
-    y = box.m_center.d.c.y + y;
-    z = box.m_center.d.c.z + z;
+inline void BoxPoint(const CVolBox& box, float b0, float b1, float b2, float& tx, float& ty, float& tz, float& x, float& y, float& z) {
+    tx = b0 * box.m_basisX.d.c.x;
+    ty = b0 * box.m_basisX.d.c.y;
+    tz = b0 * box.m_basisX.d.c.z;
+    tx = box.m_center.d.c.x + tx;
+    ty = box.m_center.d.c.y + ty;
+    tz = box.m_center.d.c.z + tz;
     float qx = b1 * box.m_basisY.d.c.x;
     float qy = b1 * box.m_basisY.d.c.y;
     float qz = b1 * box.m_basisY.d.c.z;
     float rx = b2 * box.m_basisZ.d.c.x;
     float ry = b2 * box.m_basisZ.d.c.y;
     float rz = b2 * box.m_basisZ.d.c.z;
-    x = x + qx + rx;
-    y = y + qy + ry;
-    z = z + qz + rz;
+    x = tx + qx;
+    x += rx;
+    y = ty + qy;
+    y += ry;
+    z = tz + qz;
+    z += rz;
 }
 
 int CVolBox::TestCollision(const CVolCapsule& capsule, CCollision& collision, bool flag) const {
@@ -214,8 +220,9 @@ int CVolBox::TestCollision(const CVolCapsule& capsule, CCollision& collision, bo
             if (code == 2) {
                 float cx, cy, cz;
                 Evaluate(line, line.GetDirection(), t, cx, cy, cz);
+                float tx, ty, tz;
                 float bx, by, bz;
-                BoxPoint(*this, b0, b1, b2, bx, by, bz);
+                BoxPoint(*this, b0, b1, b2, tx, ty, tz, bx, by, bz);
                 normal.d.c.x = cx - bx;
                 normal.d.c.y = cy - by;
                 normal.d.c.z = cz - bz;
