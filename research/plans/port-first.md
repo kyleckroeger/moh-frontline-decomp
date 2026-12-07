@@ -552,6 +552,15 @@ Coordinator decisions on hB12's questions (reversible):
 (bo) Pooling a fragment's compiled dwi_prime_list at its file's copy is file-duplicate bookkeeping, like (ab)/(p).
      Accepted.
 
+hB13 done 12-07 (2c97cbf9, d7f2ad9d, 6e6a564e, d5b83e1f, 67198084, 9ee57b9a, 75bcc06d, 0f40f2b5, 08d3c4e7: about 45 units
+moved; CRenderBin's IsUsed declared-only (key function, so no more weak tables in includers); fast_vec non-const
+begin/end plus a const pair; font, particlesystem, dmesh, AISplinePathTraversal, CDeviceManager, CVolFiber, CScreen
+users). The top remaining classes (CVector3 33, CLine3 23, CAIFilterRealPosition 14, CMatrix 13) and most no_compile
+units wait on question 17. Relaunched as hB14 for the non-gated leftovers.
+(bp) Coordinator decision (reversible): hB13's partial (bm) is accepted. Init keeps its in-class body under (bl),
+     because staticmesh inlines it. IsUsed is declared-only and defined inline in compartment_shadowbins, the original's
+     file for that weak copy. Switching strip_unused on to take a weak duplicate is bookkeeping under (ab).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
