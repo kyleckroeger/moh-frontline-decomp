@@ -100,7 +100,10 @@ struct MOH_particle_Struct {
     short emissionDelay;
     unsigned char unknown86[2];
     BPDParticleParams params;          // +0x88
-    GAME_PTR32(void) shape;            // +0xec, relocated by propdat
+    GAME_PTR32(void) shape;            // +0xec, relocated by propdat. Points at a ShapeFile (the particle
+                                       // system's texture bin is looked up by it; CParticleSystem::Register
+                                       // takes the BPD header's shape list as ShapeFile*), but void in the
+                                       // original: propdat instantiates only offsetPtr<void> for it
 };
 
 struct BPDPathFindingNode;

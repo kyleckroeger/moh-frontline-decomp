@@ -77,26 +77,12 @@ public:
     unsigned char unknown00[12];
 };
 
-/* the mesh's attach points, 80 bytes each (a matrix, then the id at +64) */
-struct AttachPoint {
-    CMatrix matrix;
-    int id;
-    unsigned char unknown44[12];
-};
-
-/* the mesh data: its box (+32), attach points (+40) and their count */
-struct MeshDataView {
-    unsigned char unknown00[32];
-    CVolBox* box;
-    unsigned char unknown24[4];
-    AttachPoint* points;
-    int count;
-};
+#include "game/StaticMeshFile.h"
 
 class CStaticMesh {
 public:
     unsigned char unknown00[4];
-    MeshDataView* data;
+    StaticMesh* data;
 };
 
 class CStaticAnimMesh {
@@ -460,11 +446,11 @@ CHierObject* CHierObject::GetSubObject(int index) {
 }
 
 void CHierObject::GetAttachPointMatrix(int id, CMatrix& matrix) {
-    MeshDataView* table = m_mesh->data;
-    AttachPoint* point = table->points;
-    for (int i = 0; i < table->count; i++, point++) {
-        if (point->id == id) {
-            matrix = point->matrix;
+    StaticMesh* table = m_mesh->data;
+    MSHAttachNode* point = table->attachNodes;
+    for (int i = 0; i < table->attachNodeCount; i++, point++) {
+        if (point->m_crc == id) {
+            matrix = point->m_matrix;
             return;
         }
     }
@@ -925,11 +911,11 @@ void CHierObject::SwapOut(CStaticMesh* mesh, MotionData* motion) {
         m_transformDelta = 0;
         m_keys = 0;
     }
-    CVolBox* source = m_mesh->data->box;
-    CVector3 a(source->m_basisX);
-    CVector3 b(source->m_basisY);
-    CVector3 c(source->m_basisZ);
-    CVector3 center(source->m_center);
+    MSHNode* source = m_mesh->data->nodes;
+    CVector3 a(source->axis0);
+    CVector3 b(source->axis1);
+    CVector3 c(source->axis2);
+    CVector3 center(source->center);
     CVolBox* box = (CVolBox*)m_localVolume;
     if (m_root->AsHierTankObject()) {
         center.x += 0.0f * a.Length();

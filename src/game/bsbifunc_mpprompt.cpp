@@ -136,15 +136,6 @@ extern int g_iCurrentBIFIndex;
 
 #include "game/StaticMeshFile.h"
 
-/* inferred: a mesh attachment point (80 bytes: matrix, name CRC); StaticMeshFile.h only declares
-   it (its other readers still have their own CMatrix views) */
-struct MSHAttachNode {
-    CMatrix m_matrix;
-    int m_crc;
-    unsigned char unknown44[12];
-};
-
-
 struct MeshView {
     unsigned char unknown00[4];
     StaticMesh* data;

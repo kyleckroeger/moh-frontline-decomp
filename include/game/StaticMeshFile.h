@@ -16,7 +16,8 @@
 // Layout: StaticMesh 48 bytes; MSHChunk 32 (+0x10: the next chunk of a material's draw queue,
 // set at run time); MSHNode 96 (chunks, their count, two children, then 80 bytes: four vectors
 // and four words, typed where the including file has CVector3.h; staticmesh.cpp); MSHDisplayList 36;
-// MSHAttachNode 80 (a matrix, a CRC; Soldier_object_attach.cpp).
+// MSHAttachNode 80 (a matrix, the attach point's name CRC, 12 bytes not read; declared where the
+// including file has CMatrix.h first: Soldier_object_attach/_bounds still have their own CMatrix).
 //
 // Names from the symbols: StaticMesh, MSHNode, MSHChunk, MSHAttachNode, MSHVertex_GC, CMSHMatBin
 // (the offsetPtr instantiations in staticmesh.cpp). Field names are inferred.
@@ -86,5 +87,13 @@ struct StaticMesh {
     GAME_PTR32(MSHAttachNode) attachNodes;
     int attachNodeCount;
 };
+
+#ifdef GAME_CMATRIX_H
+struct MSHAttachNode {
+    CMatrix m_matrix;
+    int m_crc;  // the attach point's name CRC (or the id hierobject looks up)
+    unsigned char unknown44[12];
+};
+#endif
 
 #endif

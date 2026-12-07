@@ -246,21 +246,7 @@ struct BSObject {
 #include "game/CVolBox.h"
 
 
-/* the mesh's attach points, 80 bytes each (a matrix, then the id at +64) */
-struct AttachPoint {
-    CMatrix matrix;
-    int id;
-    unsigned char unknown44[12];
-};
-
-/* the mesh data: its box (+32), attach points (+40) and their count */
-struct MeshDataView {
-    unsigned char unknown00[32];
-    CVolBox* box;
-    unsigned char unknown24[4];
-    AttachPoint* points;
-    int count;
-};
+#include "game/StaticMeshFile.h"
 
 class CStaticMesh {
 public:
@@ -270,7 +256,7 @@ public:
     virtual bool IsLightingEnabled();
     static void SetLightVolume(BPDLightVolume*);
 
-    MeshDataView* data;
+    StaticMesh* data;
 };
 
 /* a motion key (32 bytes): position and rotation */
@@ -599,10 +585,10 @@ void CThrownObject::Init() {
     m_impactSound = 0;
     markedForDestruction = 0;
     m_state = -1;
-    CVolBox* frame = m_mesh->data->box;
-    CVector3 right = frame->m_basisX;
-    CVector3 front = frame->m_basisY;
-    CVector3 up = frame->m_basisZ;
+    MSHNode* root = m_mesh->data->nodes;
+    CVector3 right = root->axis0;
+    CVector3 front = root->axis1;
+    CVector3 up = root->axis2;
     float a = right.Length();
     float b = front.Length();
     float c = up.Length();
@@ -610,7 +596,7 @@ void CThrownObject::Init() {
     radius = radius > c ? radius : c;
     CVolSphere* local = (CVolSphere*)AllocateSphereVolume();
     local->SetRadius(radius);
-    local->SetCenter(m_mesh->data->box->m_center);
+    local->SetCenter(m_mesh->data->nodes->center);
     SetLocalBoundingVolume((EVolumeType)3, (IVolume*)local);
     SetLocalBoundingVolume((EVolumeType)0, (IVolume*)local);
     CVolSphere* world = (CVolSphere*)AllocateSphereVolume();

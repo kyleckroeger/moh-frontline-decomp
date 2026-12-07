@@ -38,15 +38,6 @@ struct BSObject {
 // the object's mesh (+48) and its data (+4).
 #include "game/StaticMeshFile.h"
 
-/* inferred: a mesh attachment point (80 bytes: matrix, name CRC); StaticMeshFile.h only declares
-   it (its other readers still have their own CMatrix views) */
-struct MSHAttachNode {
-    CMatrix m_matrix;
-    int m_crc;  // compared signed here (as Soldier_object_attach)
-    unsigned char unknown44[12];
-};
-
-
 class CStaticMesh {
 public:
     unsigned char unknown00[4];

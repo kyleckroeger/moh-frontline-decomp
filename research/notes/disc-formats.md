@@ -200,6 +200,23 @@ view) stay in the units (questions 7, 8).
   CVolBox, and the unit has its own CVector3, so MSHNode's CVector3 members are not visible).
   7 units VERIFIED; PC errors 0 -> 0.
 
+- Attach nodes and the last mesh-data views, 2026-12-06 [port dB5]: StaticMeshFile.h now defines
+  MSHAttachNode (CMatrix `m_matrix`, `int m_crc`, 12 bytes) under `#ifdef GAME_CMATRIX_H` (as MSHNode's
+  vectors sit under GAME_CVECTOR3_H), so attachobject, player_mmg, bsbifunc_mpprompt and
+  bsbifunc_dump dropped their copies (player_mmg's `unsigned int` CRC compiled the same as `int`).
+  thrown_obj's and hierobject's `MeshDataView` (a "box" at +0x20 read as a CVolBox, attach points at
+  +0x28 as `AttachPoint`) was the StaticMesh header: +0x20 is `nodes`, and the box they read is the
+  root MSHNode's `axis0..2`/`center` (the CVolBox view only lined up because the node's box sits at
+  the same offsets as CVolBox's members); +0x28/+0x2c are `attachNodes`/`attachNodeCount` (hierobject
+  looks the id up in `m_crc`). Both now use `StaticMesh*` with no cast. Before this, both units'
+  views held native pointers inside the file image (wrong offsets on a 64-bit host). Soldier_object_
+  attach/_bounds keep their MSHAttachNode (own CMatrix view, item 1). 6 units + the other 4
+  StaticMeshFile.h users VERIFIED; PC errors unchanged (0; staticmesh 10).
+- BPDFile.h, decision (w): MOH_particle_Struct `shape` stays `GAME_PTR32(void)`. It points at a
+  ShapeFile, but its one reader (CPropertyParticleSystem's texture-bin lookup) compares it as void*,
+  and propdat's original instantiates only `offsetPtr<void>` for it, so the original declared it
+  void*; a ShapeFile type would need a punning cast at propdat's two offsetPtr calls. Commented.
+
 ### Collision database (CDB), 2026-12-05 [port dA]
 
 `include/game/CDBFile.h`: `CDB` (116-byte header), `CDBVector`, `CDBNode`, `CDBTriGroup`,
