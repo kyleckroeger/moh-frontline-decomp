@@ -41,74 +41,7 @@
 float MathFunRandomReal(float, float);
 
 
-enum EClsnId {};
-class CCollision;
-class CDrawContext;
-class CMatrix;
-class CBullet;
-class CLight;
-class CPlayerObject;
-class CStaticObject;
-class CAIDoodad;
-struct BSObjectView;
-
-class ISceneNode {
-public:
-    enum EVolumeType {};
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual int GetLocalBoundingVolume(EVolumeType) const;
-    virtual int GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual int IsVisible(CDrawContext&) const;
-    virtual int IsDrawEnabled() const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId);
-    virtual BSObjectView* GetScriptObject() const;
-    virtual void TriggerScriptEvent(int, void*, bool);
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual void* AsMovingNode();
-    virtual const void* AsMovingNode() const;
-    virtual CStaticObject* AsStaticObject();
-    virtual const void* AsStaticObject() const;
-    virtual void* AsHierObject();
-    virtual const void* AsHierObject() const;
-    virtual void* AsWorldObject();
-    virtual const void* AsWorldObject() const;
-    virtual void* AsAnimObject();
-    virtual const void* AsAnimObject() const;
-    virtual CPlayerObject* AsSoldierObject();
-    virtual const void* AsSoldierObject() const;
-    virtual CPlayerObject* AsPlayerObject();
-    virtual const void* AsPlayerObject() const;
-    virtual void* AsPlayerWeaponObject();
-    virtual const void* AsPlayerWeaponObject() const;
-    virtual void* AsAnimatedPlayerObject();
-    virtual const void* AsAnimatedPlayerObject() const;
-    virtual CLight* AsLight();
-    virtual const CLight* AsLight() const;
-    virtual CBullet* AsBullet();
-    virtual const CBullet* AsBullet() const;
-    virtual void* AsCollisionVolume();
-    virtual const void* AsCollisionVolume() const;
-    virtual CAIDoodad* GetAIDoodad();
-    virtual const void* GetAIDoodad() const;
-    virtual void SetAttachedLight(CLight*, CVector3);
-    virtual CLight* GetAttachedLight() const;
-};
+#include "game/ISceneNode.h"
 
 
 #include "game/BPDRecords.h"
@@ -121,31 +54,15 @@ struct TriggerObject_struct {
 #include "game/BSGO_Basic.h"
 
 
-struct BSObjectView {
+struct BSObject {
     unsigned char unknown00[8];
     TriggerObject_struct* trigger;
     BSGO_Basic* user;
 };
 
-enum EWeaponShootType {};
-
-class CWeapon {
-public:
-    void Shoot(EWeaponShootType, float, float);
-
-    unsigned char unknown000[480];
-    unsigned char m_drawn : 1;
-    unsigned char unknown1e0 : 7;
-};
-
-class CPlayerObject {
-public:
-    CWeapon* GetCurrentWeapon() const;
-
-    unsigned char unknown0000[16400];
-    CWeapon* m_weapons[25];
-    int m_currentWeapon;
-};
+#include "game/CPlayerObject.h"
+#include "game/CSoldierObject.h"
+#include "game/CWeapon.h"
 
 void CreateDumpObject(const CVector3&, const CQuaternion&, int, int);
 
@@ -169,27 +86,16 @@ struct MSHAttachNode {
 };
 
 
-struct MeshView {
-    unsigned char unknown00[4];
-    StaticMesh* data;
-};
+#include "game/CStaticMesh.h"
 
-class CStaticObject {
-public:
-    unsigned char unknown00[48];
-    MeshView* mesh;
-};
-
-struct AITargetView {
+struct CAIObject {
     unsigned char unknown00[168];
     CVector3 velocity;
     CVector3 GetVelocity() const { return velocity; }
 };
 
-struct CAIFilterObject {
-    unsigned char unknown00[8];
-    AITargetView* target;
-};
+#include "game/CAIFilterObject.h"
+
 
 #include "game/CAIDoodad.h"
 
@@ -216,8 +122,8 @@ void BIFunc_FireProjectile(int** stack, void* object) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
     int crc = *(*stack - (count - 1));
     float accuracy = *(float*)(*stack - (count - 2));
-    BSObjectView* from = *(BSObjectView**)(*stack - (count - 3));
-    BSObjectView* to = *(BSObjectView**)(*stack - (count - 4));
+    BSObject* from = *(BSObject**)(*stack - (count - 3));
+    BSObject* to = *(BSObject**)(*stack - (count - 4));
     int boneId = *(*stack - (count - 5));
     int index = 0;
     int type = 0;
@@ -233,7 +139,7 @@ void BIFunc_FireProjectile(int** stack, void* object) {
     CVector3 end;
     if (from && from->user && from->user->GetSceneNode()) {
         if (boneId) {
-            StaticMesh* data = from->user->GetSceneNode()->AsStaticObject()->mesh->data;
+            StaticMesh* data = from->user->GetSceneNode()->AsStaticObject()->m_mesh->m_mesh;
             MSHAttachNode* bone = data->attachNodes;
             for (int i = 0; i < data->attachNodeCount; i++) {
                 if (bone->m_crc == boneId)
@@ -255,7 +161,7 @@ void BIFunc_FireProjectile(int** stack, void* object) {
     if (to && to->user && to->user->GetSceneNode()) {
         ISceneNode* node = to->user->GetSceneNode();
         node->GetPosition(end);
-        lead = node->GetAIDoodad()->m_filter->target->GetVelocity();
+        lead = node->GetAIDoodad()->m_filter->m_aiObject->GetVelocity();
     } else if (to && to->trigger && to->trigger->core) {
         MOH_core_Struct* core = to->trigger->core;
         end = CVector3(core->position);
@@ -321,10 +227,10 @@ void BIFunc_CreateDumpObject(int** stack, void* object) {
 
 void BIFunc_SetWeaponDraw(int** stack, void* object) {
     bool draw = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1)) != 0;
-    CPlayerObject* soldier = ((ISceneNode*)object)->AsSoldierObject();
+    CSoldierObject* soldier = ((ISceneNode*)object)->AsSoldierObject();
     CWeapon* weapon = soldier->m_weapons[soldier->m_currentWeapon];
     if (weapon)
-        weapon->m_drawn = draw;
+        weapon->m_drawEnabled = draw;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 

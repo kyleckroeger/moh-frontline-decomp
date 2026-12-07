@@ -3072,3 +3072,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-06 [port dB5] SNDBank.h: BANKVER5/SNDBANKSLOT shared by 10 sb* units + ssysinit sizeof; image identical
 - 2026-12-06 [port hB4] Soldier_object_draw/_cleanup onto CSoldierObject.h, player_weapon_draw onto CPlayerWeaponObject.h (decision (s)); image identical
 - 2026-12-06 [port dB5] SNDBank.h: SNDIPATCHHEADER shared by 8 EA units (no per-kind differences); image identical
+- 2026-12-06 [port hA7] CHearingVolume.h; CPlayerObject boxes/hearing typed; player_dtor, bsbifunc_dump, hierobject, objcreate_collvol/_german/_volumes, animplayer onto shared headers; image identical

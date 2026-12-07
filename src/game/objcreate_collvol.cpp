@@ -185,17 +185,8 @@ public:
 };
 
 #include "game/CVolSphere.h"
-class CVolBox : public IVolume {
-public:
-    CVolBox() {}
-    virtual ~CVolBox();
-    void SetBasis(CVector3, CVector3, CVector3);
-    void SetWidth(float);
-    void SetHeight(float);
-    void SetDepth(float);
-    void SetCenter(CVector3);
-    unsigned char unknown04[76];
-};
+#include "game/CVolBox.h"
+
 
 class CCollisionVolume : public ISceneNode {
 public:

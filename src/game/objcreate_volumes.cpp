@@ -28,11 +28,8 @@ public:
 #include "game/CVector3.h"
 #include "game/CVolSphere.h"
 
-class CVolBox : public IVolume {
-public:
-    CVolBox() {}
-    virtual ~CVolBox();
-};
+#include "game/CVolBox.h"
+
 
 class CAnimatedVolume {
 public:

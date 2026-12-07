@@ -1745,3 +1745,19 @@ ready, ISceneNode needs a hand rewrite); player_dtor, player_draw, Moh2 and the 
   CAnimObject::SetCollisionId as a weak duplicate. Skeleton views in both soldier units became CharSkel_t reads
   (bones[i].field10, joints[i].offset through GAME_FROM_ADDR32). try_header: CSoldierObject/CPlayerWeaponObject/
   CAnimObject PROVIDES gain the CAnimated family and member classes (decision (s)).
+
+### hA7 batch 1 (2026-12-06): CPlayerObject boxes and hearing volume typed; player_dtor, bsbifunc_dump on the headers
+- New CHearingVolume.h (hearingvolume.cpp's class: ISceneNode base, the overrides in its order, owner +0x24 typed
+  IMovingSceneNode*, matrix, last position, two CVolSpheres, collision id, bullet handler; 0xd0 bytes as compiled).
+  hearingvolume.cpp itself still has its own view (merged file, RTTI on, deferred: not tried yet).
+- CPlayerObject.h: m_boxA/m_boxB are CVolBox, m_hearing a CHearingVolume (were byte ranges). 75 users: 72 unchanged,
+  3 relabelled (explosion_dtor, impact_dtor, player_weapon_object_init). Needed first: hierobject, objcreate_collvol,
+  objcreate_german, objcreate_volumes onto CVolBox.h (move_header CVolBox), animplayer onto CVolSphere.h (its
+  "CVolSphere" view was the animated volume it allocates: the owner word at +1968 is now an AnimatedVolumeView cast).
+- player_dtor onto CPlayerObject.h: the destructor is the key function, so the fragment emits __vt__13CPlayerObject;
+  it is listed as a file duplicate (the original's copy is in player.cpp's record) and the 36 overrides the table names
+  are externals. Same treatment works for any other class whose key function sits in a fragment.
+- bsbifunc_dump: CAIFilterObject (move_header) and, by hand, ISceneNode/CPlayerObject/CSoldierObject/CWeapon/
+  CStaticObject/CStaticMesh: SetWeaponDraw's object is a CSoldierObject (AsSoldierObject), its flag is CStaticObject's
+  m_drawEnabled; the script object is the unit's own `struct BSObject` view (as 42 other units); 8 ISceneNode weak
+  copies listed as weak duplicates.

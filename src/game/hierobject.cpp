@@ -63,18 +63,8 @@ struct BSObject {
 /* inferred: the volumes' virtual slots used here (TransformedCopy +0x10, GetExtents +0x48) */
 #include "game/IVolume.h"
 
-class CVolBox {
-public:
-    void SetWidth(float);
-    void SetHeight(float);
-    void SetDepth(float);
-    void SetBasis(CVector3, CVector3, CVector3);
-    void SetCenter(CVector3);
+#include "game/CVolBox.h"
 
-    unsigned char unknown00[16];
-    CVector3 m_axes[3];
-    CVector3 m_center;
-};
 
 class CHierObject;
 
@@ -936,9 +926,9 @@ void CHierObject::SwapOut(CStaticMesh* mesh, MotionData* motion) {
         m_keys = 0;
     }
     CVolBox* source = m_mesh->data->box;
-    CVector3 a(source->m_axes[0]);
-    CVector3 b(source->m_axes[1]);
-    CVector3 c(source->m_axes[2]);
+    CVector3 a(source->m_basisX);
+    CVector3 b(source->m_basisY);
+    CVector3 c(source->m_basisZ);
     CVector3 center(source->m_center);
     CVolBox* box = (CVolBox*)m_localVolume;
     if (m_root->AsHierTankObject()) {

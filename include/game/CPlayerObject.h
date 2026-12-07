@@ -10,15 +10,14 @@
 //   GetWorldLinearVelocity, GetAIDoodad const (player.cpp), GetAIDoodad (bsbifunc_level.cpp),
 //   SetCollisionId (bsbifunc_playercoll.cpp), GetScriptObject (objcreate_playerscript.cpp).
 //   Every other member function is out of line (player*.cpp units).
-// - The table is emitted with the destructor, the first virtual declared here; player_dtor.cpp,
-//   which defines it, keeps its own view so that its fragment doesn't emit the table.
+// - The table is emitted with the destructor, the first virtual declared here (player_dtor.cpp, a
+//   player.cpp fragment: the table and the virtuals it names are file duplicates/externals there).
 // - 0x12d0 bytes (mainloop.cpp: `new CPlayerObject`). Field offsets: the matched views and the
 //   layout lint (research/layout/classes.tsv); names are the most common matched ones.
 //
 // Inferred, not in any mangled name: the return types (the matched views'), every field name
-// and scalar type, and the unknown ranges. Layout only: embedded objects with no shared header
-// (the two boxes, the hearing volume, the script object) are
-// byte ranges named by what they hold. The user interface is a UserInterface (UserInterface.h).
+// and scalar type, and the unknown ranges. The two boxes are CVolBox and the hearing
+// volume a CHearingVolume (player_dtor destroys them as such). The user interface is a UserInterface (UserInterface.h).
 #ifndef GAME_CPLAYEROBJECT_H
 #define GAME_CPLAYEROBJECT_H
 
@@ -27,6 +26,8 @@
 #include "game/CAIPlayerDoodad.h"
 #include "game/DwiContainers.h"
 #include "game/CVolCapsule.h"
+#include "game/CVolBox.h"
+#include "game/CHearingVolume.h"
 
 class CAIDoodad;
 class CAnimObject;
@@ -172,8 +173,8 @@ public:
     IVolume* m_localVolume3;               // +0x100
     IVolume* m_worldVolume3;
     unsigned char unknown108[8];
-    unsigned char m_boxA[0x50];            // +0x110 a CVolBox
-    unsigned char m_boxB[0x50];            // +0x160 a CVolBox
+    CVolBox m_boxA;                        // +0x110
+    CVolBox m_boxB;                        // +0x160
     CVolCapsule m_localCapsule;            // +0x1b0
     CVolCapsule m_worldCapsule;            // +0x200
     BSObject* m_script;                    // +0x250
@@ -187,7 +188,7 @@ public:
     float m_pitch;
     float m_heightSpeed;
     dwi::fast_vec<CClsnInfo> m_collisions; // +0x2a8 this update's contacts
-    unsigned char m_hearing[0xd0];         // +0x2c0 a CHearingVolume
+    CHearingVolume m_hearing;              // +0x2c0
     float m_highestContact;                // +0x390 (player_health, the defining fragment)
     // +0x394..+0x398: flag bits, most significant first (names: the matched views')
     unsigned char m_landed : 1;                 // +0x394

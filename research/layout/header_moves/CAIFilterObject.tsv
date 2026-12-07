@@ -5,4 +5,5 @@ AIFilter_queries	scratch/try/AIFilter_queries/src/AIFilter_queries.cpp	lost	Unex
 AIFilter_soldier_dtor	scratch/try/AIFilter_soldier_dtor/src/AIFilter_soldier_dtor.cpp	lost	Unexpected compiler dependencies
 AIFilter_soldier_movetarget	scratch/try/AIFilter_soldier_movetarget/src/AIFilter_soldier_movetarget.cpp	lost	Unexpected compiler function set
 AIFilter_tank_dtor	scratch/try/AIFilter_tank_dtor/src/AIFilter_tank_dtor.cpp	lost	Unexpected compiler dependencies
+bsbifunc_dump	scratch/try/bsbifunc_dump/src/bsbifunc_dump.cpp	kept	
 bsbifunc_movewalk	scratch/try/bsbifunc_movewalk/src/bsbifunc_movewalk.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_movewalk.cpp # ------------------------------------- #     115: return ((ISceneNode*)object)->GetAIDoodad()->filter->m_aiObject;

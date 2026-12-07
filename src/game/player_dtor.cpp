@@ -8,11 +8,10 @@
 // ISceneNode destructors and IObserver's; the object freed when asked). The
 // file name is this project's; the original record is player.cpp, before
 // player_init.cpp. The classes and functions are named by the mangled symbols;
-// the member positions come from the code, while their names, the class sizes
-// and the space between members are inferred, and only the virtuals the
-// destructor needs are declared. CPlayerObject declares Destroy (its own
-// override, defined elsewhere) first so its global virtual table is not
-// emitted here. IMovingSceneNode's and ISceneNode's destructors are inline and
+// CPlayerObject comes from CPlayerObject.h. Its destructor is the key function, so
+// the class's global table is emitted here: the original placed it in another
+// part of player.cpp, so it is a file duplicate and the overrides it names are
+// externals. IMovingSceneNode's and ISceneNode's destructors are inline and
 // their tables weak in the original, so the compiler's copies are weak
 // duplicates, linked to the original copies.
 extern "C" void MEM_free(void*);
@@ -34,52 +33,7 @@ public:
 
 extern CAnimObjectFactory g_AnimObjFactory;
 
-class CAIPlayerDoodad {
-public:
-    ~CAIPlayerDoodad();
-
-    unsigned char unknown00[236];
-};
-
-#include "game/CVolBox.h"
-
-
-#include "game/CVolCapsule.h"
-
-
-class CHearingVolume {
-public:
-    virtual ~CHearingVolume();
-
-    unsigned char unknown004[188];
-} __attribute__((aligned(8)));
-
-#include "game/CCamera.h"
-
-#include "game/UserInterface.h"
-
-
-class CPlayerObject : public IMovingSceneNode {
-public:
-    struct CClsnInfo;
-
-    virtual void Destroy();
-    virtual ~CPlayerObject();
-
-    CAIPlayerDoodad m_doodad;
-    CVolBox m_boxA;
-    CVolBox m_boxB;
-    CVolCapsule m_capsuleA;
-    CVolCapsule m_capsuleB;
-    unsigned char unknown240[88];
-    dwi::fast_vec<CClsnInfo> m_collisions;
-    CHearingVolume m_hearing;
-    unsigned char unknown380[224];
-    CPlayerWeaponObject* m_weapons[45];
-    unsigned char unknown0514[700];
-    CCamera m_camera;
-    UserInterface m_ui;
-};
+#include "game/CPlayerObject.h"
 
 CPlayerObject::~CPlayerObject() {
     for (int i = 0; i < 45; i++) {
