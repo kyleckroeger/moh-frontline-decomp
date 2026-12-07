@@ -681,6 +681,16 @@ budget and the survey, then compartment.cpp row 4 under (ch)), dR2 (finish the p
 tA2 done 12-07 (628fe7bd foreign type records in port_unit; f1b64742 (ch) tested: no tool change needed). The slot goes
 to mJ: particlesystem.cpp rows 86 and 27 (7,480 B), merge candidate #2 in research/notes/merge-candidates.md.
 
+mI2 done 12-07: GLOBAL INLINE BUDGET LANDED fe3e9f18 ((cg): 605 game C++ configs; player.cpp's pragma dropped;
+merge-candidates.md committed). Row 4 under (ch) did not land (98ea36b3, notes): real head code orders every
+compartment.cpp table except CUcodeRenderBin's, which the original evidently requested when compiling the bins' key
+functions. Its weak ~CUcodeRenderBin follows CCptShadowBin::Render; our builds request it only where an inlined
+constructor needs it.
+(ck) Coordinator decision (reversible): row 4 is PARKED, option (c). (cc) stands: no invented construction. The slot goes
+     to mK, which researches when CW 1.3.2 generates base classes' weak tables/destructors while compiling a derived
+     class's key function. If a real-code form follows from that rule, row 4 is retried.
+Note: the session scratchpad is shared between agents; agents write probes under their own scratch/<loop>/<name>/.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
