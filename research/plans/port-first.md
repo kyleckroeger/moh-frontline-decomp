@@ -237,6 +237,16 @@ Coordinator decisions on dB4's questions (reversible):
     slot whose real type the evidence shows (e.g. MOH_particle_Struct `shape`, if its readers use it as a Shape) gets
     that type, as better information, when every user stays byte-exact.
 
+hB4 done 12-06 (0bbc0100..a93310eb, ~22 moves; research/tools/header_change.py does header edits with control
+compiles and relabels; CLine3 operator=; anim_obj on CAnimObject.h). Relaunched as hB5.
+Coordinator decisions on hB4's questions (reversible):
+(x) A shared header may order an override's declaration to choose which fragment emits the class's vtable when the
+    table layout is unchanged and the choice follows where the original's weak copies lie (CSoldierObject Destroy;
+    CParticleSystem next).
+(y) Convention: members whose weak copy one fragment places in the original are only declared in the header and
+    defined `__declspec(weak)` in that fragment, in the original's order (CAnimObject's 14 in anim_obj,
+    GetAIDoodad in bsbifunc_obstacle, SetMood).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
