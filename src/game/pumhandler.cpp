@@ -119,11 +119,6 @@ public:
 
 #include "game/CScene.h"
 
-struct ShellView {
-    unsigned char unknown[0x19a6];
-    unsigned char m_subtitles;
-};
-
 class PopUpMessage {
 public:
     PopUpMessage();
@@ -180,7 +175,7 @@ extern CScreenFieldMode g_screen;
 extern ViewportView g_viewport;
 extern Pause g_Pause;
 extern CScene g_scene;
-extern ShellView g_Shell;
+#include "game/CShellMenu.h"
 extern bool g_bInMultiplayerMode;
 extern int g_NumPlayers;
 extern PopUpMessageHandler* g_pPopUpMessageHandler[4];
@@ -294,7 +289,7 @@ PopUpMessageHandler::PopUpMessageHandler(char* stringFile, char* lengthFile) {
         m_background = new CSprite("data\\bitmaps\\popupBack.gsh", (CSprite::ESpriteLoadType)1, (ERenderPriority)0x6e);
     if (!m_background2)
         m_background2 = new CSprite("data\\bitmaps\\popupSubtitleBack.gsh", (CSprite::ESpriteLoadType)1, (ERenderPriority)10);
-    m_showBackground = g_Shell.m_subtitles;
+    m_showBackground = g_Shell.m_promptsOn;
 }
 
 PopUpMessageHandler::~PopUpMessageHandler() {

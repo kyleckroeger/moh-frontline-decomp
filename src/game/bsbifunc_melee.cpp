@@ -55,26 +55,12 @@ struct BSObjectView {
 #include "game/CSoldierObject.h"
 
 
-struct ShellMPPlayerView {
-    unsigned char unknown00[21];
-    unsigned char canCookGrenades;
-    unsigned char unknown16[6];
-};
-
-struct ShellView {
-    unsigned char unknown0000[535];
-    unsigned char canCookGrenades;
-    unsigned char unknown0218[4660];
-    ShellMPPlayerView players[4];
-};
-
 struct NonVisDestructView {
     unsigned char unknown0000[12640];
     bool nonVisDestruct;
 };
 
 extern BSObjectView* g_pBSObject;
-extern ShellView g_Shell;
 extern bool g_bInMultiplayerMode;
 
 int* CreateRootHierObject(TriggerObject_struct*, int);

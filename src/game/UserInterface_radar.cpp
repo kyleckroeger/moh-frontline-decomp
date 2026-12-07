@@ -49,23 +49,12 @@ struct ViewportView {
 #include "game/CScene.h"
 
 
-struct ShellPlayerOptions {
-    unsigned char unknown00[3];
-    bool radar;
-    unsigned char unknown04[24];
-};
-
-struct ShellView {
-    unsigned char unknown0000[5216];
-    ShellPlayerOptions options[4];
-};
-
 float MathFunAtan2F(float, float);
 
 extern bool g_bInMultiplayerMode;
 extern int g_NumPlayers;
 extern CScene g_scene;
-extern ShellView g_Shell;
+#include "game/CShellMenu.h"
 extern ViewportView g_viewport;
 extern CColor teamColors[4];
 extern _spritepolyvert TempVerts[4];
@@ -78,7 +67,7 @@ void UserInterface::DrawRadar() {
     CPlayerObject* other;
     CPlayerObject* player = g_scene.GetPlayer(m_player);
     int i;
-    if (g_bInMultiplayerMode && !g_Shell.options[player->m_controller].radar)
+    if (g_bInMultiplayerMode && !g_Shell.m_mp.players[player->m_controller].advanced[4])
         return;
     CScreen* screen = CScreen::GetCurrent();
     int width = screen->GetWidth();

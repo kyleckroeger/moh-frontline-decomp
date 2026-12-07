@@ -121,7 +121,8 @@ struct ShellMedalsInBits {
     unsigned char unknown01a[2];
 };
 
-// Music, sound effects and the sound mode (ShellMenu_audio, _audioset, _ctor).
+// The sound effects volume [0], the music volume [1] (SetSoundFXValue/SetMusicValue) and the sound mode [2]
+// (ShellMenu_audio, _audioset, _ctor). The volumes are 1-7; readers that scale them read the byte unsigned.
 struct AudioOptionsView {
     signed char m_settings[3];
 
@@ -180,7 +181,8 @@ struct MPPlayerData {
     int id;
     int character;
     char name[11];
-    unsigned char advanced[5];              // +0x13
+    unsigned char advanced[5];              // +0x13: [2] grenade cooking (bsbifunc_random), [3] rumble
+                                            // (input_manager), [4] radar (UserInterface_radar)
     unsigned char controller;               // +0x18
 };
 

@@ -52,26 +52,13 @@ struct BSObjectView {
 #include "game/CSoldierObject.h"
 
 
-struct ShellMPPlayerView {
-    unsigned char unknown00[21];
-    unsigned char canCookGrenades;
-    unsigned char unknown16[6];
-};
-
-struct ShellView {
-    unsigned char unknown0000[535];
-    unsigned char canCookGrenades;
-    unsigned char unknown0218[4660];
-    ShellMPPlayerView players[4];
-};
-
 struct NonVisDestructView {
     unsigned char unknown0000[12640];
     bool nonVisDestruct;
 };
 
 extern BSObjectView* g_pBSObject;
-extern ShellView g_Shell;
+#include "game/CShellMenu.h"
 extern bool g_bInMultiplayerMode;
 
 int* CreateRootHierObject(TriggerObject_struct*, int);
@@ -154,9 +141,9 @@ void BIFunc_PlayerCanCookGrenades(int** stack, void* object) {
     bool canCook;
     if (g_bInMultiplayerMode) {
         int player = ((ISceneNode*)object)->AsPlayerObject()->m_controller;
-        canCook = g_Shell.players[player].canCookGrenades != 0;
+        canCook = g_Shell.m_mp.players[player].advanced[2] != 0;
     }
     else
-        canCook = g_Shell.canCookGrenades != 0;
+        canCook = (unsigned char)g_Shell.m_options.m_settings[3] != 0;
     **stack = canCook;
 }

@@ -2934,3 +2934,11 @@ Left (details: scratch/port1/hA12/notes.md):
   CSprite.h/CFont.h).
   (ay) answered: Moh2 calls InitControllerFromOptions through g_Shell (`g_Shell.InitControllerFromOptions()`): r3 is
   &g_Shell already (the preceding `m_complete = 0` store uses it), so the member call keeps the bytes; no mismatch.
+- hB10 batch 3: the g_Shell views that were not named CShellMenu (layout_lint missed them: ShellView,
+  ShellAudioView) onto CShellMenu.h: UserInterface_radar (radar = m_mp.players[i].advanced[4]), input_manager (rumble =
+  advanced[3]), bsbifunc_random (grenade cooking = advanced[2], and the single-player switch +0x217 =
+  m_options.m_settings[3], read `(unsigned char)` as xfilestime does: the header's options are signed char),
+  bsbifunc_melee (declared g_Shell and never used it: view dropped), pumhandler (+0x19a6 is m_promptsOn; its view called
+  it m_subtitles), bsbifunc_ambselect (+0x28 is m_audio.m_settings[0], the sound effects volume, read unsigned),
+  static_obj_setlight (an empty 6620-byte view). The header's comments now say what AudioOptionsView's three bytes and
+  MPPlayerData's advanced[2..4] are.

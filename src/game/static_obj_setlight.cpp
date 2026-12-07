@@ -44,17 +44,7 @@ void* BSEventGetEventMemoryBlock(unsigned int);
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 void PlayImpactSound(unsigned short, unsigned short, CVector3, bool);
 
-enum EShotLocations {};
-
-class CShellMenu {
-public:
-    void Set_hits(unsigned int, bool);
-    void Set_shotLocation(unsigned int, EShotLocations, bool);
-
-    unsigned char unknown0000[6620];
-};
-
-extern CShellMenu g_Shell;
+#include "game/CShellMenu.h"
 
 #include "game/ISceneNode.h"
 

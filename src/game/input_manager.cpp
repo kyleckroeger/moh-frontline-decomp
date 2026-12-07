@@ -42,18 +42,7 @@ struct InputDeviceView {
     InputKeyTableView table;
 };
 
-struct ShellPlayerView {
-    unsigned char field00[2];
-    bool rumble;
-    unsigned char field03[25];
-};
-
-struct ShellView {
-    unsigned char field0000[5216];
-    ShellPlayerView players[4];
-};
-
-extern ShellView g_Shell;
+#include "game/CShellMenu.h"
 extern bool g_bInMultiplayerMode;
 extern bool g_unplugged;
 
@@ -217,7 +206,7 @@ void CInputManager::SetFeedback(unsigned long player, long a, long b, float c, f
     bool enabled = false;
 
     if (g_bInMultiplayerMode) {
-        if (g_Shell.players[player].rumble)
+        if (g_Shell.m_mp.players[player].advanced[3])
             enabled = true;
     } else {
         enabled = m_feedback;

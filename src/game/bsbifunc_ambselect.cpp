@@ -16,13 +16,7 @@ extern int g_iCurrentBIFIndex;
 void AEMS_SetVolume(float);
 
 // The shell menu's sound-effect volume setting (1-7) at +40 (inferred view).
-struct ShellAudioView {
-    unsigned char unknown00[40];
-    unsigned char m_sfxVolume;
-    unsigned char unknown29[6563];
-};
-
-extern ShellAudioView g_Shell;
+#include "game/CShellMenu.h"
 
 void BIFunc_AmbientTrack_Select(int** stack, void*) {
     AmbientTrack_Select(*(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1)));
@@ -31,6 +25,6 @@ void BIFunc_AmbientTrack_Select(int** stack, void*) {
 
 void BIFunc_AEMSSetMasterVolume(int** stack, void*) {
     float volume = *(float*)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
-    AEMS_SetVolume(volume * (g_Shell.m_sfxVolume - 1) / 6.0);
+    AEMS_SetVolume(volume * ((unsigned char)g_Shell.m_audio.m_settings[0] - 1) / 6.0);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
