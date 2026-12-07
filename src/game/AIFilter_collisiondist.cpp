@@ -10,8 +10,8 @@
 // AIFilter.cpp, between AIFilter_caifilterobject_dtor.cpp and
 // AIFilter_mechchecker_dtor.cpp. The classes, the template and the functions
 // are named by the mangled symbols; the scene-node and volume virtuals are
-// declared in table order; CAIFilterRealPosition is viewed as an 8-aligned
-// 16-byte vector (the positions are copied as double pairs), CLine3 as
+// declared in table order; the positions (the shared 16-byte CAIFilterRealPosition)
+// are read as CVector3s through reference casts (copied as double pairs), CLine3 as
 // 16-byte aligned (the function realigns its stack; see AIFilter_linechecks.cpp), and the members, the
 // checker's constructor and the owner chain from the filter are inferred.
 // BSGO_Basic's three words precede its table pointer, as in
@@ -33,8 +33,9 @@ struct CAIDoodad;
 #include "game/CVector3.h"
 
 
-/* inferred: a 16-byte, 8-aligned position (copied as two doubles) */
-class CAIFilterRealPosition : public CVector3 {};
+/* the shared 16-byte AI position; CLine3 takes it as a CVector3 through a reference cast (copied as two
+   doubles; pc-hazards.md) */
+#include "game/CAIFilterRealPosition.h"
 
 #include "game/CLine3.h"
 
@@ -111,7 +112,7 @@ extern CScene g_scene;
 float CAIFilterGlobal::GetCollisionDistLineToEnvironment(const CAIFilterRealPosition& start,
                                                          const CAIFilterRealPosition& end, CAIFilterObject* filter,
                                                          float distance) {
-    CLine3 line(start, end);
+    CLine3 line(*(const CVector3*)&start, *(const CVector3*)&end);
     CCollision collision;
     ISceneNode* worldObject = g_scene.m_world;
     int result = 1;

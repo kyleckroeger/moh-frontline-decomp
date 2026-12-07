@@ -4110,3 +4110,15 @@ PathNodeList_closest/_disable and AIFilter_runaway views still type it CAIFilter
 
 ### CDBTriTexIndex m_other -> m_surface (hA17, 2026-12-07, decision (cv))
 Byte-neutral rename (anim_obj, world_object VERIFIED).
+
+### Five units onto the 16-byte CAIFilterRealPosition.h (hA17, 2026-12-07)
+- SearchNode, AITankObject: their own views (SearchNode's 8-aligned (fff) class, AITankObject's 16-byte one with `w`)
+  are the header now; no other change. VERIFIED.
+- static_obj_pathbegin onto CAIFilterRealVector3.h (for the out-of-class (CVector3) constructor); its extab labels
+  renumbered by two (@226/@227 -> @228/@229, set by hand: fixweak mapped them to the wrong entries).
+- AIFilter_linechecks, AIFilter_collisiondist: their views derived the position from CVector3 so `CLine3 line(start,
+  end)` sliced it; now `CLine3 line(*(const CVector3*)&start, *(const CVector3*)&end)` (ruling 5; pc-hazards.md).
+Still own views: alarm (calls the default constructor out of line: `CAIFilterRealPosition();` declared, not inline),
+bsbifunc_getobjinfo (CVector3-derived view with an operator= from CVector3 and `-=`), AIObject_reachable (its
+copy constructor loads x, y, z; through the header's, or written out at the call site in four spellings, two float
+registers swap), bsbifunc_corpse ((x, z, y) constructor). The other files only forward-declare the class.

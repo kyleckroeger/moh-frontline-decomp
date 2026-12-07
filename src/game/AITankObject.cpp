@@ -21,15 +21,7 @@ enum aifilter_target_mode {};
 
 void DebugMsg(const char*, ...);
 
-class CAIFilterRealPosition {
-public:
-    CAIFilterRealPosition() {}
-
-    float x;
-    float y;
-    float z;
-    float w;
-};
+#include "game/CAIFilterRealPosition.h"
 
 class CAIObject {
 public:

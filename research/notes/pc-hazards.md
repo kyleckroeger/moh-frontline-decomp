@@ -68,6 +68,7 @@ BSGO_Destructable store (CThrownObject derives from CStaticObject: implicit upca
 | bsbifunc_aistatus, hierobject | src/game/bsbifunc_aistatus.cpp:132; src/game/hierobject.cpp:688 (hA12) | `(ISceneNode*)` of a CAnimObject* | CAnimObject.h exists; these units forward-declare it (hB line). |
 | hierobject | src/game/hierobject.cpp:769 (hA12) | `(CStaticObject::MotionFrame*)motion->keys` | SwapOut points m_keys at MotionData.h's on-disc MotionKey records, read in place as CStaticObject's nested runtime MotionFrame (same 32-byte layout: CVector3 + CQuaternion). Unrelated types; on the PC the keys must be byte-swapped/converted at load (disc-formats.md). |
 | thrownbullet, weapon | src/game/thrownbullet.cpp:1148, 1197; src/game/weapon.cpp:468, 519 | `(ISceneNode*)` of a CPlayerObject* | thrownbullet keeps its own ISceneNode view; weapon forward-declares CPlayerObject (hB line's units). |
+| AIFilter_linechecks, AIFilter_collisiondist, static_obj_pathbegin | src/game/AIFilter_linechecks.cpp:114, 135; src/game/AIFilter_collisiondist.cpp:115; src/game/static_obj_pathbegin.cpp:116, 129, 138 (hA17) | `*(const CVector3*)&position` / `*(CVector3*)&next` of a CAIFilterRealPosition | Unrelated types: the 16-byte AI position (x, y, z, unused w) read as a CVector3 (four floats in its union). Same layout on the PC as long as both stay four floats; the original's code copies it as two doubles, so the source can't use a converting constructor. |
 
 ## Saved or shared records whose layout the PC changes
 

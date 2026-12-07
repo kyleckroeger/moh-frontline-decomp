@@ -9,9 +9,9 @@
 // adjusts the speed by path state (state 3 keeps a gap to a leader node). The class and functions are named by
 // the mangled symbols; CStaticObject is the shared header's (members and flag
 // names inferred there). The event block carries the object's script object. The
-// AI position keeps this file's 16-byte view (built from a CVector3; the shared
-// CAIFilterRealPosition.h is 12 bytes), so the leader's position is read through
-// a reference cast. The rest of the file is not part of this unit.
+// AI position is the shared 16-byte CAIFilterRealPosition (built from a CVector3);
+// the leader's position is read through a reference cast. The rest of the file is
+// not part of this unit.
 
 #include "game/Cheats.h"
 
@@ -20,18 +20,8 @@
 #include "game/CVector3.h"
 
 
-/* inferred: an AI position (x, y, z) built from a vector */
-class CAIFilterRealPosition {
-public:
-    CAIFilterRealPosition() {}
-    CAIFilterRealPosition(CVector3 v) : x(v.d.v[0]), y(v.d.v[1]), z(v.d.v[2]) {}
-    float GetDistanceSquaredXYZReal(const CAIFilterRealPosition&) const;
-
-    float x;
-    float y;
-    float z;
-    float w;
-} __attribute__((aligned(8)));
+/* the AI position, with its constructor from a CVector3 */
+#include "game/CAIFilterRealVector3.h"
 
 #include "game/CShellMenu.h"
 

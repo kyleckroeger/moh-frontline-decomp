@@ -53,7 +53,7 @@
       "type": 1,
       "linked_size": 32,
       "stripped_objects": [
-        "@226"
+        "@228"
       ]
     },
     {
@@ -63,7 +63,7 @@
       "type": 1,
       "linked_size": 48,
       "stripped_objects": [
-        "@227"
+        "@229"
       ]
     }
   ],

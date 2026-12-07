@@ -15,9 +15,9 @@
 // (built by the static initialisation, with its array destructor registered)
 // and the free list, whose initialiser links the whole pool. CSearchNode,
 // CPathNode, CLinkedListElement and CAIFilterRealPosition are named by the
-// mangled symbols; the node and path-node layouts are inferred, and the
-// position class is built from three floats here (its constructors are
-// inline; this one is inferred).
+// mangled symbols; the node and path-node layouts are inferred. The path
+// node's position is three floats (its search node follows at +0xc); the
+// distance takes CAIFilterRealPosition's (fff) constructor (shared header).
 #include "game/CSearchNode.h"
 struct CPathNodePositionView {
     float x;
@@ -25,15 +25,7 @@ struct CPathNodePositionView {
     float z;
 };
 
-class CAIFilterRealPosition {
-public:
-    CAIFilterRealPosition(float px, float py, float pz) : x(px), y(py), z(pz) {}
-    float GetDistanceXYZReal(const CAIFilterRealPosition&) const;
-
-    float x;
-    float y;
-    float z;
-} __attribute__((aligned(8)));
+#include "game/CAIFilterRealPosition.h"
 
 class CSearchNode;
 

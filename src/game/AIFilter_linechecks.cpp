@@ -29,8 +29,9 @@ struct CAIDoodad;
 #include "game/CVector3.h"
 
 
-/* inferred: a 16-byte, 8-aligned position (copied as two doubles) */
-class CAIFilterRealPosition : public CVector3 {};
+/* the shared 16-byte AI position; CLine3 takes it as a CVector3 through a reference cast (copied as two
+   doubles; pc-hazards.md) */
+#include "game/CAIFilterRealPosition.h"
 
 #include "game/CLine3.h"
 
@@ -110,7 +111,7 @@ bool CAIFilterGlobal::CheckCollisionLineToEnvironment(const CAIFilterRealPositio
                                                       const CAIFilterRealPosition& end, CAIFilterObject* filter) {
     ISceneNode* worldObject = g_scene.m_world;
     int result = 1;
-    CLine3 line(start, end);
+    CLine3 line(*(const CVector3*)&start, *(const CVector3*)&end);
     CCollision collision;
     CVolFiber fiber(line);
     IVolume* world = (IVolume*)worldObject->GetWorldBoundingVolume((ISceneNode::EVolumeType)0);
@@ -131,7 +132,7 @@ bool CAIFilterGlobal::CheckVisionLineToEnvironment(const CAIFilterRealPosition& 
                                                    const CAIFilterRealPosition& end, CAIFilterObject* filter) {
     ISceneNode* worldObject = g_scene.m_world;
     int result = 1;
-    CLine3 line(start, end);
+    CLine3 line(*(const CVector3*)&start, *(const CVector3*)&end);
     CCollision collision;
     CVolFiber fiber(line);
     IVolume* world = (IVolume*)worldObject->GetWorldBoundingVolume((ISceneNode::EVolumeType)0);
