@@ -792,6 +792,19 @@ big momentum); mN2 (row 45's q1 lead, row 32) takes the next free slot.
    port-safe spelling (e.g. a GAME_* macro that returns by value when the port builds), with a pc-hazards.md entry.
    Waiting for the maintainer; it only matters if row 85 reaches 0.
 
+mM done 12-07 (2d6a5a69): row 86 RenderSystem draft 543 -> 455; left: setup block 2 order, the inner loop
+(block-split constraints), quad emission (corners computed before emitting). Notes research/drafts/notes/particlesystem_render.md.
+Coordinator decisions on mM's questions (reversible):
+(dd) CParticleSystem.h: GetRenderType returns int and RenderSystem returns bool, as the original's code shows (no zero
+     extension; li r3,1 on both returns). Change the header (and particlesystem_create.cpp's override) if header_change
+     verifies every includer; otherwise the draft keeps its local copy.
+(de) CVector3::operator[] stays d.v[i] project-wide (changing it would move matched units). A draft may spell
+     `((float*)&v)[i]` where the original keeps the vector in memory (ruling 5 cast family); add a pc-hazards.md note
+     when it lands.
+(df) CColor's default constructor changes to (0, 0, 0, 0x80) only if header_change verifies every includer;
+     otherwise drafts use the four-argument constructor.
+The slot goes to mN2 (row 45's q1 lead, then row 32).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
