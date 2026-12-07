@@ -9,6 +9,8 @@
 // Inferred, not in any mangled name: the member names (m_start, m_end, m_dir as 26 matched views
 // spell them; the cached length and squared length with their valid flags as cdbgeom_vector.cpp
 // names them), SetSE and the getters. CVector3 must be complete before this header.
+// The explicit self-checking operator= is inferred from player_updateai/player_respawn: with the implicit
+// assignment their copies take another float register, so the original declared one (no symbol: inline).
 #ifndef GAME_CLINE3_H
 #define GAME_CLINE3_H
 
@@ -17,6 +19,18 @@ public:
     CLine3() {}
     CLine3(CVector3 start, CVector3 end) { SetSE(start, end); }
     ~CLine3() {}
+    CLine3& operator=(const CLine3& other) {
+        if (&other != this) {
+            m_start = other.m_start;
+            m_end = other.m_end;
+            m_dir = other.m_dir;
+            m_length = other.m_length;
+            m_lengthSq = other.m_lengthSq;
+            m_lengthValid = other.m_lengthValid;
+            m_lengthSqValid = other.m_lengthSqValid;
+        }
+        return *this;
+    }
     void SetSE(CVector3 start, CVector3 end) {
         m_start = start;
         m_end = end;

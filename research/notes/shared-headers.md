@@ -1723,3 +1723,14 @@ scratch/port1/hA6/notes.md): player_updateai is a finished draft in scratch/port
 explicit self-checking CLine3::operator= (hB3's header; 13 users need relabels); player_respawn needs that plus m_boxA as
 CVolBox; player_fastvec, bsbifunc_mmg (weak copy whose caller is unreconstructed); bsbifunc_dump (CAIFilterObject move
 ready, ISceneNode needs a hand rewrite); player_dtor, player_draw, Moh2 and the ISceneNode/CVector3 losses listed above.
+
+### hB4 (2026-12-06): header_change.py, CLine3 operator=, Soldier_object_ctor
+
+- research/tools/header_change.py: checks an in-place edit of shared headers. For every unit including them
+  (transitively) it compiles a control with BASE's headers (default HEAD), puts the edit back, runs one_unit, and
+  relabels the stripped @N labels (move_header's relabel, configs only, decision (p)) of the units that fail, then
+  re-runs them. `python3 research/tools/header_change.py [--base REV] [--jobs 3] [--revert] include/game/X.h ...`.
+  Makes inline additions to widely included headers cheap (hB3's label-renumbering finding).
+- CLine3.h: the explicit self-checking `operator=` (inferred from player_updateai/player_respawn: with the implicit
+  assignment their copies take another float register). 89 users: 76 unchanged, 13 relabelled.
+- Soldier_object_ctor onto CSoldierObject.h (decision (s): its CAISoldierDoodad/CAnimMorph/CSoldierObject views gone).
