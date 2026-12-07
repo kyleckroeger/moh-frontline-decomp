@@ -36,3 +36,25 @@ Left in this draft: first-block pair swaps (rows 30-56, dF's c8 pick), projectio
 colours and the `cmpwi r30,2` on the result copy (412-431), tail colours. Next lever: the q1 form is
 colour-feasible; fitF_greedy.py on its tracer record (scratch/loop12/mN/q1_tr.json, q1.nmap) to name the index
 moves, then look for a source form that renumbers the separation temp below the Evaluate sums.
+
+## mN2, loop12 2026-12-07: 84 -> 50 (not landed)
+
+Probes in scratch/loop12/mN2/ (s/, pp/, t/, b/, k/, w/, x/; scorer d.py/sc.sh copied from mN).
+- Separation through an out-reference (`inline void SegmentBoxDistance(.., const float& radius, float& sep)`,
+  `float separation; SegmentBoxDistance(.., separation);`, family (cy)/(db)): the separation is a user local
+  (index 38) instead of SegmentBoxDistance's return temp (@202): fsubs/fcmpo/stfs colours exact. 84 -> 69; with
+  mN's eRbR BoxPoint (products into the out-references, then the centre adds): 60 (eAbR 64, eRbA 66, others 69-88).
+  Declaration placement of separation/cx/bx has no effect in any form.
+- Projection: the three dots first, the fabs after, in 0,1,2 order (`a2 = s2.Dot(n); a1 = ..; a0 = ..;
+  a0 = (float)fabs(a0); a1 = ..; a2 = ..;`): the fabs values become later webs and colour after the dot temps: the
+  projection block (311-321) is exact: 50. Other fabs orders 50-88; the six orders of the s2/s1/s0 blocks 60-88
+  (210 stays); fabs in the proj sum 71.
+- Left at 50: first-block pair swaps (c8 pick, unchanged), `cmpwi r30,2` (CompareR out-ref, result/code
+  splits: 50-170), the tail's X/Y/Z chains (nmap STUCK: 54@318/55@317 need one register; orig X + rx operand order).
+- The q1 compound adds on this base: 95 (feasible on our graph; the separation user local now colours too early).
+  fitF_greedy on that record (scratch/loop12/mN2/tq1_greedy.txt): the separation's index must sit at 51.5-52.5,
+  i.e. a late web numbered after the Evaluate sums (@314-316) and before BoxPoint's X web (@317): +29 nodes, then
+  all but ~20 colours. No natural carrier found: reusing len/lenSq/inv/a0/a2/h0 (declarations hoisted) adds 3-8
+  instructions (271-553); a struct-field wrapper (`struct { float d; } sep`) 76/85; writing into contact.m_depth 157.
+  Lead: a form whose variable's FIRST definition lies between Evaluate and BoxPoint and whose later web holds the
+  separation (as DrawNode's dead initialiser, which still waits on its policy question).

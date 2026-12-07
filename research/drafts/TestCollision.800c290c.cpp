@@ -1,17 +1,10 @@
-// mN loop12 2026-12-07: 86 -> 84, respelled onto the shared headers (CVector3.h, CLine3.h, SClsnContact.h,
-// CCollision.h, CVolBox.h, CVolCapsule.h; BoxPoint is a file-local inline taking the box). On the shared
-// CVector3 (base-copy ctor, by-value operator=) the old `CVector3 s, d; d = ..; s = ..;` in Evaluate costs 197
-// (extra stack copies); copy-init fixes that. Evaluate takes the direction BY VALUE as a parameter
-// (`Evaluate(line, line.GetDirection(), t, ..)`) and copies the start inside: the original's copy order (dir
-// loaded first) with its slots (start at 96, dir at 112) = 86. Evaluate writes the three products into its
-// out-references first and adds the start after (`x = t * d.x; ..; x = s.x + x;`): the redefinition keeps the
-// products out of the adds, so the tail's pre-RA input order matches: 84. With BoxPoint in the same form
-// (`x = b0 * ax.x; ..; x = c.x + x;`, scratch/loop12/mN/p/eRbR.cpp, 86) the tail's schedule equals the original
-// exactly (sched.py + scratch/loop12/mN/pre.py); with the q/r adds as compound `x += qx; .. x += rx;`
-// (scratch/loop12/mN/q/q1.cpp, 95) every FPR colour is feasible on our graph (nmap: no conflicting edge), only
-// index/degree order is left (separation must colour after the Evaluate sums; the X/Y/Z chains late).
-// Left in this draft: first-block pair swaps (30-56), projection colours (311-321), compare colours and the
-// cmpwi on the result copy (412-431), tail colours. Notes: research/drafts/notes/TestCollision.800c290c.md.
+// mN loop12 2026-12-07: 86 -> 84 on the shared headers (Evaluate takes the direction by value and writes its
+// products into the out-references before adding the start). mN2 loop12 2026-12-07: 84 -> 50:
+// SegmentBoxDistance writes the separation through an out-reference (separation becomes a user local, not the
+// inline's return temp: compare colours exact), BoxPoint in Evaluate's product-then-add form (mN's eRbR), and the
+// three projection dots assigned first and made absolute after (`aK = sK.Dot(n); ... a0 = fabs(a0); a1 = ..; a2 = ..;`,
+// later webs: projection colours exact). Left: first-block pair swaps (30-56), `cmpwi r30,2` on the result copy (431),
+// the BoxPoint X/Y/Z chain colours (442-492). Notes: research/drafts/notes/TestCollision.800c290c.md.
 #include <math.h>
 #undef fabs
 inline double fabs(double x) { return __fabs(x); }
@@ -108,10 +101,10 @@ inline void Evaluate(const CLine3& line, CVector3 d, float t, float& x, float& y
     z = s.d.c.z + z;
 }
 
-inline float SegmentBoxDistance(const CLine3& line, const CVolBox& box, float* t, float* b0, float* b1, float* b2, const float& radius) {
+inline void SegmentBoxDistance(const CLine3& line, const CVolBox& box, float* t, float* b0, float* b1, float* b2, const float& radius, float& sep) {
     float sq = SegmentBoxSqrDistance(line, box, t, b0, b1, b2);
     float rr = radius;
-    return sqrtf(sq) - rr;
+    sep = sqrtf(sq) - rr;
 }
 
 inline int Compare(float separation) {
@@ -124,12 +117,12 @@ inline int Compare(float separation) {
 
 
 inline void BoxPoint(const CVolBox& box, float b0, float b1, float b2, float& x, float& y, float& z) {
-    float px = b0 * box.m_basisX.d.c.x;
-    float py = b0 * box.m_basisX.d.c.y;
-    float pz = b0 * box.m_basisX.d.c.z;
-    x = box.m_center.d.c.x + px;
-    y = box.m_center.d.c.y + py;
-    z = box.m_center.d.c.z + pz;
+    x = b0 * box.m_basisX.d.c.x;
+    y = b0 * box.m_basisX.d.c.y;
+    z = b0 * box.m_basisX.d.c.z;
+    x = box.m_center.d.c.x + x;
+    y = box.m_center.d.c.y + y;
+    z = box.m_center.d.c.z + z;
     float qx = b1 * box.m_basisY.d.c.x;
     float qy = b1 * box.m_basisY.d.c.y;
     float qz = b1 * box.m_basisY.d.c.z;
@@ -192,14 +185,17 @@ int CVolBox::TestCollision(const CVolCapsule& capsule, CCollision& collision, bo
             h2 = m_halfHeight;
             CVector3 s2;
             s2.Scale(m_basisZ, h2);
-            a2 = (float)fabs(s2.Dot(n));
+            a2 = s2.Dot(n);
             h1 = m_halfDepth;
             CVector3 s1;
             s1.Scale(m_basisY, h1);
-            a1 = (float)fabs(s1.Dot(n));
+            a1 = s1.Dot(n);
             CVector3 s0;
             s0.Scale(m_basisX, h0);
-            a0 = (float)fabs(s0.Dot(n));
+            a0 = s0.Dot(n);
+            a0 = (float)fabs(a0);
+            a1 = (float)fabs(a1);
+            a2 = (float)fabs(a2);
             float proj = a0 + a1 + a2;
             if (len - proj > r) {
                 if (flag && collision.m_result < 1)
@@ -208,7 +204,8 @@ int CVolBox::TestCollision(const CVolCapsule& capsule, CCollision& collision, bo
                 goto done;
             }
         }
-        float separation = SegmentBoxDistance(line, *this, &t, &b0, &b1, &b2, capsule.m_radius);
+        float separation;
+        SegmentBoxDistance(line, *this, &t, &b0, &b1, &b2, capsule.m_radius, separation);
         int code = Compare(separation);
         result = code;
         if (flag) {
