@@ -7,8 +7,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
+sys.path.insert(0, str(ROOT / 'tests'))
+import elf_fixture
 from audit import load_target
-from data_strip import rtti_base_lists, strip_objects
+from data_strip import (SHN_ABS, ZERO_SYMBOL, chunk_alignments, load_zero_fills, offset_map, rtti_base_lists,
+                        section_chunks, strip_objects, zero_fill_fingerprint)
 from formats import Elf32
 from project_build import check_pool, validate_object, validate_units
 from setup import CONFIG
@@ -138,13 +141,18 @@ class DataStripping(unittest.TestCase):
             strip_objects(compiled, unit)
 
     def test_odd_input_alignment_needs_byte_objects(self):
-        # Since the player.cpp merge (loop11 mH2) no unit has a byte-only .sbss (player_death had one), so only the
-        # rejection is tested: the fade object (fadeOut$, 20 bytes) may not sit at an odd address.
-        compiled = (self.build / 'units/player/compiled.o').read_bytes()
-        unit = json.loads((CONFIG / 'player.json').read_text())
-        next(s for s in unit['sections'] if s['name'] == '.bss')['input_alignment'] = 1
-        with self.assertRaisesRegex(ValueError, 'natural alignment'):
-            strip_objects(compiled, unit)
+        # player_death (merged into player.cpp by loop11 mH2) had the only byte-only .sbss: its manifest and a
+        # hand-built object of its layout keep the acceptance half running.
+        unit, description = elf_fixture.load('player_death')
+        compiled = elf_fixture.build(description)
+        section = Elf32(strip_objects(compiled, unit)).sections
+        self.assertEqual([s['alignment'] for s in section if s['name'] == '.sbss'], [1])
+        # The fade object itself (20 bytes) may not sit at an odd address, in the fixture or the merged unit.
+        for compiled, unit in ((compiled, unit), ((self.build / 'units/player/compiled.o').read_bytes(),
+                                                  json.loads((CONFIG / 'player.json').read_text()))):
+            next(s for s in unit['sections'] if s['name'] == '.bss')['input_alignment'] = 1
+            with self.assertRaisesRegex(ValueError, 'natural alignment'):
+                strip_objects(compiled, unit)
 
     def test_file_duplicate_references_go_to_the_original_copy(self):
         compiled = (self.build / 'units/box_ivolume/compiled.o').read_bytes()
@@ -260,16 +268,23 @@ class DataStripping(unittest.TestCase):
 
 
 class PoolReferences(unittest.TestCase):
-    """player_sqrtf links its .sdata2 constants inside player.cpp's pool."""
+    """player_sqrtf linked its .sdata2 constants inside player.cpp's pool.
+
+    The unit was merged into player.cpp; its manifest and a hand-built object of
+    its layout (tests/fixtures) keep the checks running. The pool items' bytes
+    are read from the original at their addresses."""
 
     @classmethod
     def setUpClass(cls):
-        path = ROOT / 'build/reconstruction/units/player_sqrtf/compiled.o'
-        if not path.exists():
-            raise unittest.SkipTest('Run reconstruct.py first')
         cls.original_path, cls.original = load_target()
-        cls.unit = json.loads((CONFIG / 'player_sqrtf.json').read_text())
-        cls.compiled = path.read_bytes()
+        cls.unit, description = elf_fixture.load('player_sqrtf')
+        sdata2 = bytearray(24)
+        target = next(s for s in cls.original.sections if s['name'] == '.sdata2')
+        for reference in cls.unit['pool_references']:
+            at = int(reference['address'], 16) - target['address']
+            sdata2[reference['offset']:reference['offset'] + reference['size']] = \
+                cls.original.contents(target)[at:at + reference['size']]
+        cls.compiled = elf_fixture.build(description, {'.sdata2': bytes(sdata2)})
 
     def copy(self):
         return json.loads(json.dumps(self.unit))
@@ -353,6 +368,178 @@ class ZeroFillPoolReferences(unittest.TestCase):
         unit['pool_references'][0]['address'] = '0x80351cd0'  # past the 12-byte .sbss2
         with self.assertRaisesRegex(ValueError, 'outside the original section'):
             validate_units(self.original, [unit])
+
+
+class PlacedPoolRun(unittest.TestCase):
+    """bsbifunc places its own run of bsbifunc.cpp's .rodata pool (decision (br)).
+
+    The compiled section holds the whole block from 0x8016e820 except one string;
+    its head items are other fragments' (pool references) and its last two
+    strings follow that missing string, so they stay pool references too."""
+
+    @classmethod
+    def setUpClass(cls):
+        path = ROOT / 'build/reconstruction/units/bsbifunc/compiled.o'
+        if not path.exists():
+            raise unittest.SkipTest('Run reconstruct.py first')
+        cls.original_path, cls.original = load_target()
+        cls.unit = json.loads((CONFIG / 'bsbifunc.json').read_text())
+        cls.compiled = path.read_bytes()
+
+    def copy(self):
+        return json.loads(json.dumps(self.unit))
+
+    def test_the_run_is_placed_and_the_rest_are_pool_references(self):
+        rodata = next(s for s in self.unit['sections'] if s['name'] == '.rodata')
+        self.assertEqual((rodata['address'], rodata['linked_offset'], rodata['size']), ('0x8016e9e0', 0x1c0, 540))
+        self.assertNotIn('.rodata', self.unit['pooled_sections'])
+        validate_units(self.original, [self.unit])
+        check_pool(self.original, Elf32(self.compiled), self.unit)
+        obj = Elf32(strip_objects(self.compiled, self.unit))
+        # The prime list from code, the two class names from their .sdata type records.
+        self.assertIn('__pool_8016e820', {s['name'] for s in relocation_targets(obj, '.text')})
+        self.assertTrue({'__pool_8016ec18', '__pool_8016ec28'} <= {s['name'] for s in relocation_targets(obj, '.sdata')})
+        validate_object(obj, self.unit)
+
+    def test_a_reference_inside_the_kept_slice_fails(self):
+        unit = self.copy()
+        unit['pool_references'].append({'section': '.rodata', 'offset': 0x1c0, 'size': 54, 'address': '0x8016e9e0'})
+        with self.assertRaisesRegex(ValueError, "inside its section's kept slice"):
+            validate_units(self.original, [unit])
+
+    def test_an_unlisted_reference_outside_the_slice_fails(self):
+        unit = self.copy()
+        unit['pool_references'] = [r for r in unit['pool_references'] if r['address'] != '0x8016ec28']
+        with self.assertRaisesRegex(ValueError, 'Retained code or data references trimmed data'):
+            validate_object(Elf32(strip_objects(self.compiled, unit)), unit)
+
+    def test_port_unit_drafts_the_longest_own_run(self):
+        from port_unit import owned_elsewhere, pool_run
+        obj = Elf32(self.compiled)
+        section = next(s for s in obj.sections if s['name'] == '.rodata')
+        # The references of the section as a whole pool (before the run was placed).
+        pool = {('.rodata', 0, 108): 0x8016e820, ('.rodata', 448, 54): 0x8016e9e0, ('.rodata', 504, 73): 0x8016ea18,
+                ('.rodata', 580, 66): 0x8016ea64, ('.rodata', 988, 13): 0x8016ec18, ('.rodata', 1004, 14): 0x8016ec28}
+        owned = owned_elsewhere('bsbifunc')
+        self.assertEqual(pool_run(obj, section, pool, self.original, owned), (448, 988, 0x8016e820))
+        # Without other units' ownership the run would take their head items too.
+        self.assertEqual(pool_run(obj, section, pool, self.original, []), (0, 988, 0x8016e820))
+
+
+class StrippedAlignment(unittest.TestCase):
+    """Decision (bf): kept objects after a stripped one keep their alignment."""
+
+    def test_a_dropped_constant_leaves_the_hole_before_a_double(self):
+        # A 4-byte float, a dropped 4-byte constant, an 8-aligned double, a float.
+        bounds, stripped, alignments = [(0, 4), (4, 8), (8, 16), (16, 20)], [False, True, False, False], [4, 4, 8, 4]
+        starts, remap, size = offset_map(bounds, stripped, 20, alignments)
+        self.assertEqual([starts[i] for i in range(4)], [0, 20, 8, 16])
+        self.assertEqual((remap(12), remap(20), size), (12, 24, 24))
+        # Without the alignment the double would close up to +4.
+        self.assertEqual(offset_map(bounds, stripped, 20)[0][2], 4)
+
+    def test_alignment_is_that_of_size_and_compiled_offset(self):
+        class Fake:
+            def symbols(self):
+                return [dict(section=1, type=1, address=a, size=n) for a, n in ((0, 4), (4, 4), (8, 8), (16, 12))]
+        section = {'index': 1, 'alignment': 8}
+        self.assertEqual(chunk_alignments(Fake(), section, [(0, 4), (4, 8), (8, 16), (16, 28)]), [4, 4, 8, 4])
+        self.assertEqual(chunk_alignments(Fake(), dict(section, alignment=4), [(8, 16)]), [4])
+
+    def test_a_compiled_double_keeps_its_offset(self):
+        # alarm's .sdata2: @69 float, @70 float at +4, @71 and @72 doubles at +8 and +0x10.
+        path = ROOT / 'build/reconstruction/units/alarm/compiled.o'
+        if not path.exists():
+            self.skipTest('Run reconstruct.py first')
+        unit = json.loads((CONFIG / 'alarm.json').read_text())
+        sdata2 = next(s for s in unit['sections'] if s['name'] == '.sdata2')
+        sdata2.update(stripped_objects=['@70'], linked_offset=0, size=24, linked_size=28)
+        compiled = Elf32(path.read_bytes())
+        obj = Elf32(strip_objects(path.read_bytes(), unit))
+        before = next(s for s in compiled.sections if s['name'] == '.sdata2')
+        after = next(s for s in obj.sections if s['name'] == '.sdata2')
+        offsets = {s['name']: s['address'] for s in obj.symbols() if s['section'] == after['index'] and s['type'] == 1}
+        self.assertEqual(offsets, {'@69': 0, '@71': 8, '@72': 16, '@70': 24})
+        self.assertEqual(after['size'], 28)  # grown by the hole at +4
+        old, new = compiled.contents(before), obj.contents(after)
+        self.assertEqual(new, old[:4] + bytes(4) + old[8:24] + old[4:8])
+
+
+class ZeroFilledDuplicates(unittest.TestCase):
+    """skybox compiles ISceneNode's weak table between its own .data objects (decision (ca)).
+
+    The config strips it; zero-filling it instead keeps it in place as zeros, as
+    the original linker did with compartment.cpp's duplicate tables."""
+
+    @classmethod
+    def setUpClass(cls):
+        path = ROOT / 'build/reconstruction/units/skybox/compiled.o'
+        if not path.exists():
+            raise unittest.SkipTest('Run reconstruct.py first')
+        cls.unit = json.loads((CONFIG / 'skybox.json').read_text())
+        data = next(s for s in cls.unit['sections'] if s['name'] == '.data')
+        data['stripped_objects'].remove('__vt__10ISceneNode')
+        data['size'], data['linked_size'] = 596, 596
+        cls.compiled = path.read_bytes()
+        obj = Elf32(cls.compiled)
+        cls.table = next(s for s in obj.symbols() if s['name'] == '__vt__10ISceneNode')
+        cls.entry = {'unit': 'skybox', 'section': '.data', 'object': '__vt__10ISceneNode', 'size': 220,
+                     'compiled_sha256': zero_fill_fingerprint(obj, cls.table)}
+
+    def fill(self, **changes):
+        return strip_objects(self.compiled, self.unit, zero_fills=[dict(self.entry, **changes)])
+
+    def test_the_table_stays_in_place_as_zeros(self):
+        obj = Elf32(self.fill())
+        section = next(s for s in obj.sections if s['name'] == '.data')
+        start = self.table['address']
+        self.assertEqual(obj.contents(section)[start:start + 220], bytes(220))
+        copy = next(s for s in obj.symbols() if s['name'] == '__vt__10ISceneNode$duplicate')
+        self.assertEqual((copy['section'], copy['address']), (section['index'], start))
+        # Its relocations write 0 and keep no function alive.
+        symbols = list(obj.symbols())
+        inside = []
+        for rela in obj.sections:
+            if rela['type'] == 4 and rela['info'] == section['index']:
+                for offset in range(0, rela['size'], 12):
+                    where, info, addend = struct.unpack_from('>IIi', obj.contents(rela), offset)
+                    if start <= where < start + 220:
+                        inside.append((symbols[info >> 8]['name'], symbols[info >> 8]['section'],
+                                       symbols[info >> 8]['address'], addend))
+        self.assertTrue(inside)
+        self.assertEqual(set(inside), {(ZERO_SYMBOL, SHN_ABS, 0, 0)})
+        validate_object(obj, self.unit)
+
+    def test_other_compiler_output_fails(self):
+        with self.assertRaisesRegex(ValueError, 'not the listed compiler output'):
+            self.fill(compiled_sha256='0' * 64)
+        data = bytearray(self.compiled)
+        section = next(s for s in Elf32(self.compiled).sections if s['name'] == '.data')
+        data[section['offset'] + self.table['address'] + 4] ^= 1
+        with self.assertRaisesRegex(ValueError, 'not the listed compiler output'):
+            strip_objects(bytes(data), self.unit, zero_fills=[self.entry])
+
+    def test_only_a_listed_duplicate_of_its_size_in_kept_data(self):
+        unit = json.loads(json.dumps(self.unit))
+        unit['weak_duplicates'].remove('__vt__10ISceneNode')
+        with self.assertRaisesRegex(ValueError, 'not a duplicate in a placed data section'):
+            strip_objects(self.compiled, unit, zero_fills=[self.entry])
+        with self.assertRaisesRegex(ValueError, 'not one compiled data object of its size'):
+            self.fill(size=216)
+        stripped = json.loads((CONFIG / 'skybox.json').read_text())
+        with self.assertRaisesRegex(ValueError, 'not a duplicate in a placed data section'):
+            strip_objects(self.compiled, stripped, zero_fills=[self.entry])
+        trimmed = json.loads(json.dumps(self.unit))
+        data = next(s for s in trimmed['sections'] if s['name'] == '.data')
+        data['size'] = self.table['address']
+        with self.assertRaisesRegex(ValueError, 'outside the kept data'):
+            strip_objects(self.compiled, trimmed, zero_fills=[self.entry])
+
+    def test_the_checked_in_list_is_valid(self):
+        entries = load_zero_fills()
+        project = json.loads((CONFIG / 'project.json').read_text())
+        units = {json.loads((CONFIG / name).read_text())['id'] for name in project['units']}
+        self.assertTrue({e['unit'] for e in entries} <= units)
 
 
 if __name__ == '__main__':

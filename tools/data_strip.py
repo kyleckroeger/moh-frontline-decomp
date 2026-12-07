@@ -33,6 +33,26 @@ address of identical bytes. Its references are pointed at a new undefined
 symbol, `__pool_<address>`, which the unit resolves to that address, and the
 compiled section is parked like a stripped one. The build compares every
 listed object with the original bytes; pool bytes earn no credit.
+A placed data section may also have pool references, for objects outside its
+kept slice: the unit places one run of the pool's objects (its own, usually
+the section's tail) and refers to the other items at their original addresses.
+
+Stripped objects close up, but each kept object keeps its alignment: an
+object's alignment is the largest power of two up to the section's alignment
+that divides both its size and its compiled offset (a 4-byte constant dropped
+in front of an 8-aligned double leaves a 4-byte hole, as MW's linker did). The
+holes are zeros; when they make the section longer, the rewritten section
+grows (its manifest `linked_size` is the grown size).
+
+A placed data section may keep `zero-filled` objects: a weak or file duplicate
+(a base class's weak virtual table) that the original linker kept in place as
+zeros of its size instead of dropping it. Each one is listed, unit by unit, in
+config/GMFE69/zero_fills.json with the SHA-256 of its compiled bytes and
+relocations (`zero_fill_fingerprint`); the build fails unless the compiled
+object is exactly that compiler output. Its bytes become zeros and its
+relocations refer to a new absolute symbol `__zero_fill` at 0, so the linked
+bytes stay zeros and the table keeps no function alive. The zeros are compared
+with the original like every other kept byte.
 
 A manifest section may set `input_alignment` to 4 when the original linker
 placed an 8-aligned compiler data section at an address that is 4 mod 8 (MW's
@@ -59,13 +79,17 @@ start, which the link roots like any global label in kept code; the function
 keeps its local binding.
 
 The rewrite permutes bytes and keeps the file size (apart from the symbol
-tables that weak duplicates and pool references move); the original compiler
-output is still what the build report hashes.
+tables that weak duplicates, pool references and zero fills move, and a
+section grown by alignment holes); the original compiler output is still what
+the build report hashes.
 """
+import hashlib
+import json
 import re
 import struct
 
 from formats import Elf32
+from setup import CONFIG
 
 STT_OBJECT, STT_SECTION = 1, 3
 R_PPC_ADDR32 = 1
@@ -73,6 +97,9 @@ SECTION_HEADER_SIZE, ALIGNMENT_FIELD = 40, 32
 STB_GLOBAL, STB_WEAK, STT_FUNC = 1, 2, 2
 DUPLICATE_SUFFIX = "$duplicate"
 ROOT_SUFFIX = "$root"
+SHN_ABS = 0xFFF1
+ZERO_SYMBOL = "__zero_fill"
+ZERO_FILLS = CONFIG / "zero_fills.json"
 
 
 def append_symbols(data, obj, renames, additions):
@@ -81,7 +108,8 @@ def append_symbols(data, obj, renames, additions):
     The symbol and string tables are rewritten after the end of the file
     (section headers record where), so no other offset moves. `renames` maps
     a symbol index to a new name; `additions` lists (name, type) pairs, where
-    a name may be a string-table offset to reuse.
+    a name may be a string-table offset to reuse, and an optional third item
+    is a defined symbol's section index (an absolute symbol at 0).
     """
     symtab = next(s for s in obj.sections if s["type"] == 2)
     strtab = obj.sections[symtab["link"]]
@@ -91,14 +119,14 @@ def append_symbols(data, obj, renames, additions):
         struct.pack_into(">I", table, index * 16, len(strings))
         strings += name.encode() + b"\0"
     indices = []
-    for name, kind in additions:
+    for name, kind, *defined in additions:
         if isinstance(name, str):
             offset = len(strings)
             strings += name.encode() + b"\0"
         else:
             offset = name
         indices.append(len(table) // 16)
-        table += struct.pack(">IIIBBH", offset, 0, 0, 1 << 4 | kind, 0, 0)
+        table += struct.pack(">IIIBBH", offset, 0, 0, 1 << 4 | kind, 0, defined[0] if defined else 0)
     out = bytearray(data)
     section_headers = struct.unpack_from(">I", data, 32)[0]
     for section, contents in ((symtab, table), (strtab, strings)):
@@ -205,8 +233,10 @@ def pool_item(obj, section, offset):
 
 def redirect_pool_references(data, unit):
     """Refer to each listed pool item's original address instead of its compiled copy."""
-    pooled = unit.get("pooled_sections", [])
-    if not pooled:
+    # A placed data section's pool references lie outside its kept slice (validate_pool).
+    pooled = unit.get("pooled_sections", []) + [m["name"] for m in unit["sections"]
+                                                if m["name"] not in (".text", ".init")]
+    if not unit.get("pool_references"):
         return data
     obj = Elf32(data)
     symbols = list(obj.symbols())
@@ -232,6 +262,84 @@ def redirect_pool_references(data, unit):
                 return symbol_of[address], offset - start
         return None  # Discarded code's references stay with the parked section.
     redirect_relocations(data, obj, out, target)
+    return bytes(out)
+
+
+def load_zero_fills(unit_id=None):
+    """The checked-in zero-fill entries of one unit, or all (config/GMFE69/zero_fills.json)."""
+    entries = json.loads(ZERO_FILLS.read_text())["zero_fills"] if ZERO_FILLS.exists() else []
+    seen = set()
+    for entry in entries:
+        key = (entry["unit"], entry["object"])
+        if key in seen or set(entry) != {"unit", "section", "object", "size", "compiled_sha256"}:
+            raise ValueError(f"Invalid zero-fill entry: {key}")
+        seen.add(key)
+    return [e for e in entries if unit_id is None or e["unit"] == unit_id]
+
+
+def zero_fill_fingerprint(obj, symbol):
+    """SHA-256 of a compiled data object's bytes and the relocations located in it.
+
+    Each relocation is `offset type target addend`, the target being the symbol
+    name (a section symbol by its section's name), so the hash names the
+    compiler output independently of symbol-table order."""
+    symbols = list(obj.symbols())
+    section = obj.sections[symbol["section"]]
+    start, end = symbol["address"], symbol["address"] + symbol["size"]
+    lines = [obj.contents(section)[start:end].hex()]
+    for rela in obj.sections:
+        if rela["type"] != 4 or rela["info"] != section["index"]:
+            continue
+        for entry in range(0, rela["size"], 12):
+            where, info, addend = struct.unpack_from(">IIi", obj.contents(rela), entry)
+            if start <= where < end:
+                target = symbols[info >> 8]
+                name = (obj.sections[target["section"]]["name"] if target["type"] == STT_SECTION
+                        else target["name"])
+                lines.append(f"{where - start:#x} {info & 255} {name} {addend}")
+    lines[1:] = sorted(lines[1:], key=lambda line: int(line.split()[0], 16))
+    return hashlib.sha256("\n".join(lines).encode()).hexdigest()
+
+
+def zero_fill_objects(data, unit, entries):
+    """Keep each listed duplicate in place as zeros (see the module docstring)."""
+    if not entries:
+        return data
+    obj = Elf32(data)
+    symbols = list(obj.symbols())
+    duplicates = set(unit.get("weak_duplicates", [])) | set(unit.get("file_duplicates", []))
+    manifests = {m["name"]: m for m in unit["sections"]}
+    out, (zero,) = append_symbols(data, obj, {}, [(ZERO_SYMBOL, 0, SHN_ABS)])
+    spans = {}
+    for entry in entries:
+        name = entry["object"]
+        manifest = manifests.get(entry["section"])
+        if (name not in duplicates or manifest is None or entry["section"] in (".text", ".init")
+                or name in manifest.get("stripped_objects", [])):
+            raise ValueError(f"Zero-filled object is not a duplicate in a placed data section: {name}")
+        found = [s for s in symbols if s["name"] == name and s["type"] == STT_OBJECT
+                 and 0 < s["section"] < 0xFF00 and obj.sections[s["section"]]["name"] == entry["section"]]
+        if len(found) != 1 or found[0]["size"] != entry["size"]:
+            raise ValueError(f"Zero-filled object is not one compiled data object of its size: {name}")
+        symbol = found[0]
+        fingerprint = zero_fill_fingerprint(obj, symbol)
+        if fingerprint != entry["compiled_sha256"]:
+            raise ValueError(f"Zero-filled object is not the listed compiler output: {unit['id']} {name} "
+                             f"(compiled {fingerprint})")
+        section = obj.sections[symbol["section"]]
+        if section["type"] != 8:
+            at = section["offset"] + symbol["address"]
+            out[at:at + symbol["size"]] = bytes(symbol["size"])
+        spans.setdefault(section["index"], []).append((symbol["address"], symbol["address"] + symbol["size"]))
+    for rela in obj.sections:
+        if rela["type"] != 4 or rela["info"] not in spans:
+            continue
+        for entry in range(rela["offset"], rela["offset"] + rela["size"], 12):
+            where, info, _ = struct.unpack_from(">IIi", data, entry)
+            if any(a <= where < b for a, b in spans[rela["info"]]):
+                if info & 255 != R_PPC_ADDR32:
+                    raise ValueError("Unsupported relocation in a zero-filled object")
+                struct.pack_into(">Ii", out, entry + 4, zero << 8 | R_PPC_ADDR32, 0)
     return bytes(out)
 
 
@@ -369,32 +477,61 @@ def section_chunks(obj, section, names, offsets=()):
     return bounds, stripped
 
 
-def offset_map(bounds, stripped, size):
-    """Kept chunks keep their order; stripped chunks follow them at the end."""
+def chunk_alignments(obj, section, bounds):
+    """Each chunk's alignment: that of the object starting it (see the module docstring)."""
+    sizes = {s["address"]: s["size"] for s in obj.symbols()
+             if s["section"] == section["index"] and s["type"] == STT_OBJECT and s["size"]}
+    alignments = []
+    for start, _ in bounds:
+        alignment = min(max(section["alignment"], 1), natural_alignment(sizes[start])) if start in sizes else 1
+        while start % alignment:
+            alignment //= 2
+        alignments.append(alignment)
+    return alignments
+
+
+def offset_map(bounds, stripped, size, alignments=None):
+    """Kept chunks keep their order and alignment; stripped chunks follow them at the end.
+
+    Returns (new starts by chunk, remap, new section size)."""
     order = [i for i, s in enumerate(stripped) if not s] + [i for i, s in enumerate(stripped) if s]
     new_start, cursor = {}, 0
     for i in order:
+        if alignments and not stripped[i]:
+            cursor += -cursor % alignments[i]
         new_start[i] = cursor
         cursor += bounds[i][1] - bounds[i][0]
+    new_size = max(cursor, size)
 
     def remap(offset):
         if offset == size:
-            return size
+            return new_size
         for i, (start, end) in enumerate(bounds):
             if start <= offset < end:
                 return new_start[i] + offset - start
         raise ValueError("Offset lies outside its section")
-    return order, remap
+    return new_start, remap, new_size
 
 
-def strip_objects(data, unit, check_kept=True):
+def stripped_layout(obj, section, names, offsets=()):
+    """(remap, new size) of a section after its stripped objects move (it may grow by alignment holes)."""
+    bounds, stripped = section_chunks(obj, section, names, offsets)
+    return offset_map(bounds, stripped, section["size"], chunk_alignments(obj, section, bounds))[1:]
+
+
+def strip_objects(data, unit, check_kept=True, zero_fills=None):
     """Return a rewritten object for linking, or the input when nothing applies.
 
     `check_kept` requires every linker-stripped object to land outside its
-    section's kept slice (port_unit drafts the slices from the moved object)."""
+    section's kept slice (port_unit drafts the slices from the moved object).
+    `zero_fills` defaults to the unit's checked-in entries (zero_fills.json)."""
+    if zero_fills is None:
+        zero_fills = load_zero_fills(unit["id"]) if "id" in unit else []
+    data = zero_fill_objects(data, unit, zero_fills)
     data = redirect_pool_references(redirect_weak_duplicates(data, unit), unit)
     obj = Elf32(data)
     out = bytearray(data)
+    grown = {}  # section index -> rewritten contents longer than the compiled section
     by_name = {s["name"]: s for s in obj.sections}
     remaps, dead = {}, {}  # section index -> remap function / dead [start, end) ranges
     _, stubs = linker_stripped(obj, unit)
@@ -414,17 +551,32 @@ def strip_objects(data, unit, check_kept=True):
             if not unit["strip_unused"] or manifest["name"] in (".text", ".init"):
                 raise ValueError("Object stripping requires native unused-code stripping of data")
             bounds, stripped = section_chunks(obj, section, names, offsets)
-            order, remap = offset_map(bounds, stripped, section["size"])
+            new_start, remap, new_size = offset_map(bounds, stripped, section["size"],
+                                                    chunk_alignments(obj, section, bounds))
             remaps[section["index"]] = remap
+            contents = bytearray(new_size)
             if section["type"] != 8:
                 old = obj.contents(section)
-                out[section["offset"]:section["offset"] + section["size"]] = b"".join(
-                    old[bounds[i][0]:bounds[i][1]] for i in order)
+                for i, (a, b) in enumerate(bounds):
+                    contents[new_start[i]:new_start[i] + b - a] = old[a:b]
+                if new_size == section["size"]:
+                    out[section["offset"]:section["offset"] + section["size"]] = contents
+            if new_size != section["size"]:
+                grown[section["index"]] = bytes(contents)
         start = manifest.get("linked_offset", 0)
         if manifest["name"] not in (".text", ".init"):
-            dead[section["index"]] = [(0, start), (start + manifest["size"], section["size"])]
+            dead[section["index"]] = [(0, start), (start + manifest["size"], 1 << 32)]
     for name in unit.get("stripped_sections", []) + unit.get("pooled_sections", []):
         dead[by_name[name]["index"]] = [(0, by_name[name]["size"])]
+    for entry in zero_fills:
+        # The zero-filled copy (renamed as a duplicate) stays inside the kept bytes.
+        found = [s for s in obj.symbols() if s["name"] == entry["object"] + DUPLICATE_SUFFIX
+                 and s["type"] == STT_OBJECT and 0 < s["section"] < 0xFF00]
+        remap = remaps.get(found[0]["section"]) if found else None
+        offset = remap(found[0]["address"]) if remap else found[0]["address"] if found else None
+        if not found or any(a <= offset < b or a < offset + found[0]["size"] <= b
+                            for a, b in dead.get(found[0]["section"], [])):
+            raise ValueError(f"Zero-filled object is outside the kept data: {entry['object']}")
     if check_kept:
         for stub in stubs:
             remap = remaps.get(stub["section"])
@@ -476,4 +628,12 @@ def strip_objects(data, unit, check_kept=True):
                     raise ValueError("Unsupported relocation in stripped data")
                 info, addend = section_symbol[target] << 8 | R_PPC_ADDR32, 0
             struct.pack_into(">IIi", out, entry, location, info, addend)
+    for index, contents in grown.items():
+        # The alignment holes made the section longer: its contents move to the end of the file.
+        header = section_headers + index * SECTION_HEADER_SIZE
+        if obj.sections[index]["type"] != 8:
+            out += bytes(-len(out) % 32)
+            struct.pack_into(">I", out, header + 16, len(out))
+            out += contents
+        struct.pack_into(">I", out, header + 20, len(contents))
     return bytes(out)

@@ -1,0 +1,32 @@
+{
+  "sections": [
+    {"name": ".text", "type": 1, "flags": 6, "alignment": 4, "size": 100},
+    {"name": "extab", "type": 1, "flags": 2, "alignment": 4, "size": 8},
+    {"name": "extabindex", "type": 1, "flags": 2, "alignment": 4, "size": 12},
+    {"name": ".sdata2", "type": 1, "flags": 3, "alignment": 8, "size": 24}
+  ],
+  "symbols": [
+    ["player_sqrtf.cpp", 0, 0, 4, 0, 65521],
+    ["", 0, 0, 3, 0, 1],
+    ["", 0, 0, 3, 0, 2],
+    ["", 0, 0, 3, 0, 3],
+    ["", 0, 0, 3, 0, 4],
+    ["@12", 0, 4, 1, 0, 4],
+    ["@13", 8, 8, 1, 0, 4],
+    ["@14", 16, 8, 1, 0, 4],
+    ["@15", 0, 8, 1, 0, 2],
+    ["@16", 0, 12, 1, 0, 3],
+    ["sqrtf__3stdFf", 0, 100, 2, 2, 1]
+  ],
+  "relocations": {
+    ".text": [
+      [0, 109, 6, 0],
+      [20, 109, 7, 0],
+      [24, 109, 8, 0]
+    ],
+    "extabindex": [
+      [0, 1, 11, 0],
+      [8, 1, 9, 0]
+    ]
+  }
+}

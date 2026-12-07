@@ -13,7 +13,8 @@ import struct
 from pathlib import Path
 
 from audit import load_target
-from data_strip import linker_stripped, pool_item, rtti_base_lists, section_chunks, strip_objects
+from data_strip import (chunk_alignments, linker_stripped, offset_map, pool_item, rtti_base_lists, section_chunks,
+                        stripped_layout, strip_objects, zero_fill_fingerprint)
 from formats import Elf32
 from sdk_build import compile_sdk
 from setup import CONFIG, ROOT
@@ -148,12 +149,13 @@ def pool_reference(obj, section, offset, target, pool):
     anchor(pool, (section["name"], start, pool_item(obj, section, start)), target - (offset - start))
 
 
-def match(obj, original, file_index, duplicates=(), pooled=(), file_duplicates=(), dropped=()):
+def match(obj, original, file_index, duplicates=(), pooled=(), file_duplicates=(), dropped=(), zero_filled=()):
     """Return section addresses, external addresses and the stripped text layout.
 
     References into a pooled section are recorded per item in `pool` instead
     of placing the section. Relocations inside `dropped` objects (linker-
-    stripped definitions) pin nothing.
+    stripped definitions) pin nothing. Nor do those inside `zero_filled`
+    duplicates, which keep their place (the original linker zero-filled them).
     """
     symbols = list(obj.symbols())
     locals_ = original.locals_of(file_index)
@@ -177,6 +179,9 @@ def match(obj, original, file_index, duplicates=(), pooled=(), file_duplicates=(
 
     def in_dropped(section, where):
         return any(section == d and a <= where < b for d, a, b in dropped_spans)
+    zero_spans = {(s["section"], s["address"], s["address"] + s["size"]) for s in symbols
+                  if s["name"] in zero_filled and s["section"] and s["section"] < 0xFF00}
+    closing_spans = [span for span in dropped_spans if span not in zero_spans]
 
     # The section's address is that of its compiled start (a leading run of dropped
     # objects is trimmed later and adds to the address), so only the dropped spans
@@ -187,15 +192,27 @@ def match(obj, original, file_index, duplicates=(), pooled=(), file_duplicates=(
                 and not in_dropped(s["section"], s["address"])):
             first_placed[s["section"]] = min(first_placed.get(s["section"], s["address"]), s["address"])
 
+    closed = {}
+
+    def close_up(section):
+        """The data_strip layout of a data section whose dropped objects after its first placed one move away."""
+        if section not in closed:
+            data = obj.sections[section]
+            bounds, _ = section_chunks(obj, data, [])
+            first = first_placed.get(section)
+            flags = [first is not None and first <= a and any(d == section and s == a for d, s, _ in closing_spans)
+                     for a, _ in bounds]
+            closed[section] = offset_map(bounds, flags, data["size"], chunk_alignments(obj, data, bounds))[1]
+        return closed[section]
+
     def position(section, offset):
         """Offset after stripping: discarded code has no position, and the dropped
         records between placed objects of a data section (exception records of
-        discarded code) close up."""
+        discarded code) close up, the kept objects keeping their alignment."""
         if section not in layout:
             if in_dropped(section, offset):
                 return None
-            first = first_placed.get(section, offset)
-            return offset - sum(b - a for d, a, b in dropped_spans if d == section and first <= a and b <= offset)
+            return close_up(section)(offset)
         for function, packed in layout[section][0]:
             if function["address"] <= offset < function["address"] + function["size"]:
                 return packed + offset - function["address"]
@@ -449,6 +466,59 @@ def adapted_from(like, reference, unit_id, config=CONFIG):
     return None
 
 
+def owned_elsewhere(unit_id):
+    """[start, end) original ranges other configured units place or refer to as pool items."""
+    project = json.loads((CONFIG / "project.json").read_text())
+    ranges = []
+    for name in project["units"]:
+        unit = json.loads((CONFIG / name).read_text())
+        if unit["id"] == unit_id:
+            continue
+        ranges += [(int(s["address"], 16), int(s["address"], 16) + s["size"]) for s in unit["sections"]]
+        ranges += [(int(r["address"], 16), int(r["address"], 16) + r["size"]) for r in unit.get("pool_references", [])]
+    return ranges
+
+
+def pool_run(obj, section, pool, elf, owned):
+    """The longest run of a pooled section's own objects that equals the original: (start, end, base) or None.
+
+    Candidate bases come from the section's pool references (original address -
+    compiled offset). A run is whole compiler objects with their padding, equal
+    to the original bytes at base + offset, inside the original section of the
+    same name, outside ranges other units place or pool-reference, and holding
+    no pool reference whose original address is elsewhere."""
+    objects = sorted(s["address"] for s in obj.symbols() if s["section"] == section["index"] and s["type"] == 1
+                     and s["size"])
+    if not objects or section["type"] != 1:
+        return None
+    bounds = list(zip(objects, objects[1:] + [section["size"]]))
+    references = {start: address for (name, start, _), address in pool.items() if name == section["name"]}
+    compiled = obj.contents(section)
+    best = None
+    for base in sorted({address - start for start, address in references.items()}):
+        target = next((s for s in elf.sections if s["name"] == section["name"] and s["flags"] & 2
+                       and s["address"] <= base + objects[0] and base + section["size"] <= s["address"] + s["size"]),
+                      None)
+        if target is None:
+            continue
+        original = elf.contents(target)
+
+        def own(a, b):
+            at = base + a - target["address"]
+            return (compiled[a:b] == original[at:at + b - a]
+                    and not any(x < base + b and base + a < y for x, y in owned)
+                    and all(references[r] == base + r for r in references if a <= r < b))
+        run_start = None
+        for a, b in bounds + [(section["size"], None)]:
+            if b is not None and own(a, b):
+                run_start = a if run_start is None else run_start
+                continue
+            if run_start is not None and (best is None or a - run_start > best[1] - best[0]):
+                best = (run_start, a, base)
+            run_start = None
+    return best
+
+
 def draft(args):
     reference = json.loads(Path(args.like).read_text()) if args.like else {}
     unit = {"id": args.id, "source": args.source, "category": args.category,
@@ -491,8 +561,11 @@ def draft(args):
     # A duplicate RTTI record's base list goes with it (nothing else refers to it).
     stubs |= rtti_base_lists(obj, set(args.weak_duplicate) | set(args.file_duplicate))
     try:
+        if not set(args.zero_fill) <= set(args.weak_duplicate) | set(args.file_duplicate):
+            raise ValueError("A zero-filled object must be a weak or file duplicate")
         addresses, externals, layout, discarded, pool = match(obj, original, file_index, set(args.weak_duplicate),
-                                                             set(args.pool), set(args.file_duplicate), stubs)
+                                                             set(args.pool), set(args.file_duplicate), stubs,
+                                                             set(args.zero_fill))
         kept = [k for kept_, _ in layout.values() for k in kept_]
     except ValueError:
         compare_functions(obj, original, file_index)
@@ -502,7 +575,22 @@ def draft(args):
     duplicates = set(args.weak_duplicate) | set(args.file_duplicate)
     if stubs and not {f["name"] for f in discarded} >= set(unit.get("linker_stripped", {}).get("functions", [])):
         raise ValueError("A linker-stripped function is in the original")
+    owned = owned_elsewhere(args.id) if args.pool_run else []
     for section in obj.sections:
+        if section["name"] in args.pool_run and section["name"] in args.pool:
+            # Place the pool's own run of objects; the other items stay pool references.
+            run_ = pool_run(obj, section, pool, elf, owned)
+            if run_ is None:
+                raise ValueError(f"No run of own objects equals the original: {section['name']}")
+            start, end, base = run_
+            entry = {"name": section["name"], "address": hex(base + start), "size": end - start,
+                     "type": section["type"], "linked_offset": start, "linked_size": section["size"]}
+            if section["alignment"] == 8 and base % 8 == 4:
+                entry["input_alignment"] = 4
+            sections.append(entry)
+            pool = {key: address for key, address in pool.items()
+                    if key[0] != section["name"] or not start <= key[1] < end}
+            continue
         if not section["flags"] & 2 or not section["size"] or section["name"] in args.pool:
             continue
         if section["name"] not in addresses:
@@ -522,14 +610,13 @@ def draft(args):
             stripped.append(section["name"])
             continue
         start, end, inner = span if span and dropped else (0, section["size"], [])
-        inner_size = 0
-        if inner:
-            bounds, flags = section_chunks(obj, section, inner)
-            inner_size = sum(b - a for (a, b), f in zip(bounds, flags) if f)
+        inner = [name for name in inner if name not in args.zero_fill]  # kept in place as zeros
+        # Kept objects move down past stripped ones, keeping their alignment.
+        remap, linked_size = stripped_layout(obj, section, inner) if inner else (None, section["size"])
         entry = {"name": section["name"], "address": hex(addresses[section["name"]] + start),
-                 "size": end - start - inner_size, "type": section["type"]}
+                 "size": (remap(end - 1) + 1 if inner else end) - start, "type": section["type"]}
         if (start, end) != (0, section["size"]) or inner:
-            entry.update(linked_offset=start, linked_size=section["size"])
+            entry.update(linked_offset=start, linked_size=linked_size)
         if inner:
             entry["stripped_objects"] = inner
         if section["alignment"] == 8 and addresses[section["name"]] % 8 == 4:
@@ -587,8 +674,9 @@ def draft(args):
                          and not original.globals(f["name"]))
     if weak_locals:
         unit["weak_locals"] = weak_locals
-    if args.pool:
-        unit["pooled_sections"] = args.pool
+    if [name for name in args.pool if name not in args.pool_run]:
+        unit["pooled_sections"] = [name for name in args.pool if name not in args.pool_run]
+    if pool:
         unit["pool_references"] = [{"section": name, "offset": start, "size": size, "address": hex(address)}
                                    for (name, start, size), address in sorted(pool.items())]
     if args.like:
@@ -597,6 +685,13 @@ def draft(args):
             unit["adapted_from"] = adapted
     output = CONFIG / f"{args.id}.json"
     output.write_text(json.dumps(unit, indent=2) + "\n")
+    compiled = Elf32((work / "compiled.o").read_bytes())
+    symbols = {s["name"]: s for s in compiled.symbols() if s["type"] == 1 and s["section"] and s["section"] < 0xFF00}
+    for name in args.zero_fill:
+        # The checked-in list (data_strip.ZERO_FILLS) names the compiler output the build expects.
+        print("Zero fill entry for config/GMFE69/zero_fills.json: " + json.dumps(
+            {"unit": args.id, "section": compiled.sections[symbols[name]["section"]]["name"], "object": name,
+             "size": symbols[name]["size"], "compiled_sha256": zero_fill_fingerprint(compiled, symbols[name])}))
     placed = functions + label_functions
     print(f"Drafted {output.relative_to(ROOT)}: {len(placed)} functions, "
           f"{sum(f['size'] for f in placed)} code bytes at " + ", ".join(hex(a) for a, _ in code))
@@ -622,6 +717,10 @@ if __name__ == "__main__":
                         help="A file-local function this unit places that nothing in it calls (kept through stripping)")
     parser.add_argument("--pool", action="append", default=[],
                         help="A compiler data section whose items link at their original pool addresses")
+    parser.add_argument("--pool-run", action="append", default=[],
+                        help="A --pool section that places its longest run of own objects equal to the original")
+    parser.add_argument("--zero-fill", action="append", default=[],
+                        help="A weak or file duplicate the original linker kept in place as zeros")
     parser.add_argument("--linker-stripped", action="append", default=[],
                         help="A function or data object (vtable, RTTI record) of a class the original linker removed whole")
     parser.add_argument("--leading-filler", type=int,

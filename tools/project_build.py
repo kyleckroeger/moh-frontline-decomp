@@ -14,7 +14,8 @@ from tool_runner import run, sha256
 from setup import CONFIG, ROOT, setup
 from setup_compiler import setup_compiler
 from extab_patch import apply_patches, load_patches
-from data_strip import DUPLICATE_SUFFIX, c_identifier, pool_item, pool_symbol, root_local_functions, strip_objects
+from data_strip import (DUPLICATE_SUFFIX, c_identifier, load_zero_fills, pool_item, pool_symbol, root_local_functions,
+                        strip_objects)
 from sdk_build import LEADING_FILLER, compile_sdk, resolve_external, sdk_link_script, stripped_address
 
 
@@ -361,16 +362,25 @@ def validate_pool(original, unit):
     pooled = unit.get("pooled_sections", [])
     references = unit.get("pool_references", [])
     placed = {s["name"] for s in unit["sections"]} | set(unit.get("stripped_sections", []))
-    if (len(set(pooled)) != len(pooled) or set(pooled) & placed or bool(pooled) != bool(references)
+    if (len(set(pooled)) != len(pooled) or set(pooled) & placed or (pooled and not references)
             or any(name in CODE_SECTIONS for name in pooled)):
         raise ValueError("Pooled sections are not distinct compiler data sections")
+    # A placed data section places one run of its pool's objects (its kept
+    # slice); its other items may be pool references.
+    slices = {s["name"]: s for s in unit["sections"] if s["name"] not in CODE_SECTIONS}
+    for reference in references:
+        if reference["section"] in slices:
+            start, end = kept_slice(slices[reference["section"]])
+            if (slices[reference["section"]].get("stripped_objects")
+                    or start < reference["offset"] + reference["size"] and reference["offset"] < end):
+                raise ValueError("Pool reference is inside its section's kept slice, or the section strips objects")
     spans = sorted((r["section"], r["offset"], r["offset"] + r["size"]) for r in references)
     for a, b in zip(spans, spans[1:]):
         if a[0] == b[0] and b[1] < a[2]:
             raise ValueError("Pool references overlap")
     for reference in references:
         address, size = int(reference["address"], 16), reference["size"]
-        if (reference["section"] not in pooled or not isinstance(size, int) or size <= 0
+        if (reference["section"] not in set(pooled) | set(slices) or not isinstance(size, int) or size <= 0
                 or not isinstance(reference["offset"], int) or reference["offset"] < 0
                 or reference["address"] != f"{address:#x}"):
             raise ValueError("Invalid pool reference")
@@ -718,6 +728,9 @@ def build_project():
     units = [json.loads((project_path.parent / name).read_text()) for name in project["units"]]
     validate_units(original, units)
     patches = load_patches(units)
+    zero_fills = load_zero_fills()
+    if {e["unit"] for e in zero_fills} - {u["id"] for u in units}:
+        raise ValueError("Zero fill names no unit")
     tools = setup()
     compiler_keys = {(u.get("compiler_family", "GC"), u["compiler_version"]) for u in units}
     compiler_keys.add(("ProDG", "3.8.1"))
@@ -794,6 +807,8 @@ def build_project():
                             strip_unused=unit["strip_unused"], discarded_functions=unit["discarded_functions"],
                             object_sha256=sha256(work / "compiled.o"),
                             **({"extab_patches": patches[unit["id"]]} if unit["id"] in patches else {}),
+                            **({"zero_fills": fills} if (fills := [e for e in zero_fills if e["unit"] == unit["id"]])
+                               else {}),
                             linked_sha256=sha256(work / "compiled.elf")))
         print(f"Verified {unit['id']}: {reports[-1]['code_bytes']} code bytes", flush=True)
     write_context(original_path, original, blobs, directory)

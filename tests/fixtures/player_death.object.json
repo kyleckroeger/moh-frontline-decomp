@@ -1,0 +1,73 @@
+{
+  "sections": [
+    {"name": ".text", "type": 1, "flags": 6, "alignment": 4, "size": 452},
+    {"name": "extab", "type": 1, "flags": 2, "alignment": 4, "size": 8},
+    {"name": "extabindex", "type": 1, "flags": 2, "alignment": 4, "size": 12},
+    {"name": ".data", "type": 1, "flags": 3, "alignment": 8, "size": 12},
+    {"name": ".bss", "type": 8, "flags": 3, "alignment": 8, "size": 20},
+    {"name": ".sbss", "type": 8, "flags": 3, "alignment": 8, "size": 1},
+    {"name": ".sdata2", "type": 1, "flags": 3, "alignment": 8, "size": 16}
+  ],
+  "symbols": [
+    ["player_death.cpp", 0, 0, 4, 0, 65521],
+    ["", 0, 0, 3, 0, 1],
+    ["", 0, 0, 3, 0, 2],
+    ["", 0, 0, 3, 0, 3],
+    ["", 0, 0, 3, 0, 4],
+    ["", 0, 0, 3, 0, 5],
+    ["", 0, 0, 3, 0, 6],
+    ["", 0, 0, 3, 0, 7],
+    ["init$99", 0, 1, 1, 0, 6],
+    ["fadeOut$98", 0, 20, 1, 0, 5],
+    ["@115", 0, 4, 1, 0, 7],
+    ["@116", 4, 4, 1, 0, 7],
+    ["@117", 8, 4, 1, 0, 7],
+    ["@118", 12, 4, 1, 0, 7],
+    ["@119", 0, 8, 1, 0, 2],
+    ["@120", 0, 12, 1, 0, 3],
+    ["g_bInMultiplayerMode", 0, 0, 0, 1, 0],
+    ["__vt__8CFadeOut", 0, 12, 1, 2, 4],
+    ["g_Pause", 0, 0, 0, 1, 0],
+    ["Shoot__19CPlayerWeaponObjectF16EWeaponShootTypei", 0, 0, 0, 1, 0],
+    ["__ct__13CFaderControlF6CColor6CColorf", 0, 0, 0, 1, 0],
+    ["SetControl__6CFaderFP13CFaderControl", 0, 0, 0, 1, 0],
+    ["SetState__5PauseF10PauseState", 0, 0, 0, 1, 0],
+    ["StartDeathSequence__13CPlayerObjectFv", 0, 452, 2, 1, 1],
+    ["Update__13CFaderControlFf", 0, 0, 0, 1, 0]
+  ],
+  "relocations": {
+    ".text": [
+      [8, 109, 11, 0],
+      [124, 10, 20, 0],
+      [156, 109, 11, 0],
+      [164, 109, 12, 0],
+      [228, 109, 17, 0],
+      [240, 109, 13, 0],
+      [248, 109, 14, 0],
+      [260, 109, 17, 0],
+      [272, 109, 9, 0],
+      [298, 6, 10, 0],
+      [300, 109, 12, 0],
+      [306, 4, 10, 0],
+      [360, 10, 21, 0],
+      [366, 6, 18, 0],
+      [374, 6, 10, 0],
+      [376, 109, 9, 0],
+      [382, 4, 18, 0],
+      [386, 4, 10, 0],
+      [390, 6, 10, 0],
+      [394, 4, 10, 0],
+      [396, 10, 22, 0],
+      [402, 6, 19, 0],
+      [410, 4, 19, 0],
+      [412, 10, 23, 0]
+    ],
+    "extabindex": [
+      [0, 1, 24, 0],
+      [8, 1, 15, 0]
+    ],
+    ".data": [
+      [8, 1, 25, 0]
+    ]
+  }
+}

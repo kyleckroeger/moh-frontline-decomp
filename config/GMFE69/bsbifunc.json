@@ -63,6 +63,14 @@
       "type": 1
     },
     {
+      "name": ".rodata",
+      "address": "0x8016e9e0",
+      "size": 540,
+      "type": 1,
+      "linked_offset": 448,
+      "linked_size": 1018
+    },
+    {
       "name": ".data",
       "address": "0x80182ac0",
       "size": 104,
@@ -772,8 +780,7 @@
     "__vt__12CScreenFlash"
   ],
   "pooled_sections": [
-    ".sdata2",
-    ".rodata"
+    ".sdata2"
   ],
   "pool_references": [
     {
@@ -781,24 +788,6 @@
       "offset": 0,
       "size": 108,
       "address": "0x8016e820"
-    },
-    {
-      "section": ".rodata",
-      "offset": 448,
-      "size": 54,
-      "address": "0x8016e9e0"
-    },
-    {
-      "section": ".rodata",
-      "offset": 504,
-      "size": 73,
-      "address": "0x8016ea18"
-    },
-    {
-      "section": ".rodata",
-      "offset": 580,
-      "size": 66,
-      "address": "0x8016ea64"
     },
     {
       "section": ".rodata",

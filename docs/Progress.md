@@ -49,6 +49,16 @@ report. Anyone can reproduce that public export without a game image:
 python3 tools/progress_report.py
 ```
 
+## Zero-filled duplicates
+
+Where MW's linker kept a dropped weak duplicate in place as zeros (decision (ca),
+2026-12-07), the unit lists the object in `config/GMFE69/zero_fills.json` with the
+SHA-256 of its compiled bytes and relocations. `tools/data_strip.py` fails unless
+the compiled object is exactly that output, then links it as zeros; the zeros are
+verified like every other byte (no masks), `compiled.o` stays the hashed compiler
+output and the report lists each unit's entries. Rules in `docs/Dolphin.md`
+("Zero-filled duplicates").
+
 ## Extab padding patches
 
 MWCC leaves two alignment bytes uninitialized in some exception-table actions:

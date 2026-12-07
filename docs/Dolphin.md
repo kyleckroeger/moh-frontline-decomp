@@ -170,6 +170,12 @@ The original was linked by the MW linker, unlike Rising Sun's ProDG link:
   section's other bytes in a copy of the object (`input.o`; `compiled.o` stays
   the hashed compiler output). The trimmed-tail rules then apply. A listed name
   may not exist in the target, and retained code may not refer to it.
+  The kept objects close up but keep their alignment, as MW's linker left a
+  hole where it dropped a 4-byte constant in front of an 8-aligned double: an
+  object's alignment is the largest power of two, up to the section's, that
+  divides both its size and its compiled offset. The hole is zeros; when it
+  makes the section longer, the rewritten section grows and the manifest's
+  `linked_size` is the grown size (`port_unit.py` drafts it).
   `port_unit.py` drafts the exception records of code a unit drops (discarded
   statics, weak and file duplicates) as stripped objects, or trims them at a
   section's ends: an object whose first word points at dropped code (its
@@ -256,6 +262,22 @@ The original was linked by the MW linker, unlike Rising Sun's ProDG link:
   section that holds only such copies is a stripped section. Its bytes are
   never placed, compared or counted.
   `port_unit.py --weak-duplicate NAME` drafts all of this.
+- **Zero-filled duplicates.** MW's linker sometimes kept a dropped duplicate
+  in place as zeros of its size instead of closing up (`compartment.cpp`'s
+  `.data` holds 0x128 zero bytes at `0x80183b04`, `ISceneNode`'s and
+  `IVolume`'s weak tables). Such an object, a weak or file duplicate of the
+  unit in a placed data section, is listed in
+  `config/GMFE69/zero_fills.json` (unit, section, object, size and
+  `compiled_sha256`, the SHA-256 of its compiled bytes and the relocations in
+  it, `data_strip.zero_fill_fingerprint`). `data_strip.py` checks that the
+  compiled object is exactly that output, or the build fails, then makes its
+  bytes zeros and points its relocations at a new absolute symbol
+  `__zero_fill` at 0, so the linked bytes stay zeros and the table keeps no
+  function alive. The object must lie in the section's kept bytes, and the
+  zeros are compared with the original like every other byte; `compiled.o`
+  stays the hashed compiler output and the report lists each unit's entries.
+  `port_unit.py --zero-fill NAME` (with `--weak-duplicate NAME`) keeps the
+  object in place when it drafts and prints the entry.
 - **File duplicates.** A fragment may compile a function of its own source
   file that another fragment places: a static helper it inlines (and calls out
   of line at the deepest inline level of a recursion), or a global function of
@@ -288,6 +310,15 @@ The original was linked by the MW linker, unlike Rising Sun's ProDG link:
   does not help when code reaches several entries through one pool base plus
   immediate offsets (`PlayGalleryMovie`'s strings): those offsets need the
   whole original pool layout.
+  A unit that compiles most of a file's pool (a whole-file merge) may place
+  one run of its own objects and keep pool references for the rest: the
+  section is then an ordinary placed section whose kept slice is the run
+  (`linked_offset`, `size`), and its pool references must lie outside that
+  slice (a section with `stripped_objects` takes none). `port_unit.py --pool
+  .rodata --pool-run .rodata` drafts the longest run of whole objects that
+  equal the original at the base a pool reference gives, that no other unit
+  places or pool-references, and whose own references agree with the base
+  (`bsbifunc`'s 540 bytes at `0x8016e9e0`).
 - **Relocations in removed bytes.** Relocations located in stripped sections,
   trimmed slices or stripped objects are pointed at their own section before
   linking. Otherwise SN keeps a discarded function alive through dead data, such

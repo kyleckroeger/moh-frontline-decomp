@@ -11,7 +11,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
+sys.path.insert(0, str(ROOT / 'tests'))
+import elf_fixture
 from audit import load_target
+from data_strip import strip_objects
 from formats import Elf32
 from project_build import function_name, progress, validate_object, validate_units
 from setup import CONFIG
@@ -69,14 +72,15 @@ class CodeSectionCoverage(unittest.TestCase):
 
 
 class LeadingFiller(unittest.TestCase):
-    """player_begincrouch's .bss follows 24 bytes of earlier player.cpp data."""
+    """player_begincrouch's .bss followed 24 bytes of earlier player.cpp data.
+
+    The unit was merged into player.cpp; its manifest and a hand-built object
+    of its layout (tests/fixtures) keep the checks running."""
     @classmethod
     def setUpClass(cls):
-        cls.input = ROOT / 'build/reconstruction/units/player_begincrouch/input.o'
-        if not cls.input.exists():
-            raise unittest.SkipTest('Run reconstruct.py first')
         cls.original_path, cls.original = load_target()
-        cls.unit = json.loads((CONFIG / 'player_begincrouch.json').read_text())
+        cls.unit, description = elf_fixture.load('player_begincrouch')
+        cls.input_bytes = strip_objects(elf_fixture.build(description), cls.unit, zero_fills=[])
 
     def mutated(self, filler, offset=None):
         unit = json.loads(json.dumps(self.unit))
@@ -88,7 +92,7 @@ class LeadingFiller(unittest.TestCase):
 
     def test_unit_is_valid(self):
         validate_units(self.original, [self.unit])
-        validate_object(Elf32(self.input.read_bytes()), self.unit)
+        validate_object(Elf32(self.input_bytes), self.unit)
 
     def test_filler_must_be_the_trimmed_lead(self):
         with self.assertRaisesRegex(ValueError, 'Leading filler does not stand in'):
@@ -100,7 +104,7 @@ class LeadingFiller(unittest.TestCase):
 
     def test_filler_must_be_canonical(self):
         with self.assertRaisesRegex(ValueError, 'Leading filler is not the canonical'):
-            validate_object(Elf32(self.input.read_bytes()), self.mutated(40))
+            validate_object(Elf32(self.input_bytes), self.mutated(40))
 
 
 if __name__ == '__main__':
