@@ -2668,3 +2668,10 @@ Batch 1: bsbifunc_coverpoint, AISplinePath_prepare, AIObject_grenadeshot, CoverP
   (am); coordinated with hA11 in scratch/port1/hA11/notes.md), CAnimObject unknown24bc[20] removed (m_surfaceSound
   stays +0x24d0), CThrownBullet unknown0d8[24] -> unknown0ec[4] (thrownbullet's own view gives the manager 0x1c; the
   last 4 bytes stay CThrownBullet padding). header_change over the 110 includers of the four headers: unchanged.
+Batch 2 (hC3): CAIFilterRealPosition.h gets the view-only inlines its remaining views use (ruling 11): copy constructor
+and operator= loading z, y, x then storing x, y, z (five views; the implicit copy schedules differently), Assign
+(AIObject_setlocation), Set (CoverPoint_peek/_modified), the (x, y, z) constructor, and declarations of the CVector3
+constructor, operator+=/operator+ with a CAIFilterRealVector3 and GetDistance, which CAIFilterRealVector3.h defines.
+header_change over all 23 other includers: unchanged. AISplinePath_astar (the traversal's point at +0x18 is a
+CAIFilterRealVector3: compared as a position and passed as a vector; CAISplinePathTraversal.h still says CVector3
+m_point, no user reads it), CoverPoint_modified, CoverPoint_peek, PathNodeList_closest moved (Position and Vector3 views).

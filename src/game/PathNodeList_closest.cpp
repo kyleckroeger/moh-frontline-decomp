@@ -27,48 +27,11 @@ extern "C" {
 #include <math.h>
 }
 
-class CAIFilterRealPosition {
-public:
-    CAIFilterRealPosition& operator=(const CAIFilterRealPosition& o) {
-        float z_ = o.z;
-        float y_ = o.y;
-        float x_ = o.x;
-        x = x_;
-        y = y_;
-        z = z_;
-        return *this;
-    }
-    CAIFilterRealPosition(const CAIFilterRealPosition& o) {
-        float z_ = o.z;
-        float y_ = o.y;
-        float x_ = o.x;
-        x = x_;
-        y = y_;
-        z = z_;
-    }
-
-
-    float GetDistance(const CAIFilterRealPosition& other) const {
-        float dy;
-        float dz;
-        float dx;
-        dx = x - other.x;
-        dy = y - other.y;
-        dz = z - other.z;
-        return sqrtf(dx * dx + dy * dy + dz * dz);
-    }
-
-    float x;
-    float y;
-    float z;
-};
+#include "game/CAIFilterRealPosition.h"
 
 class CAIFilterObject;
 
-class CAIFilterRealVector3 : public CAIFilterRealPosition {
-public:
-    float w;
-} __attribute__((aligned(8)));
+#include "game/CAIFilterRealVector3.h"
 
 class CAIFilterGlobal {
 public:

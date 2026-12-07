@@ -47,4 +47,25 @@ public:
     float w;
 } __attribute__((aligned(8)));
 
+// CAIFilterRealPosition's view-only inlines that need CVector3 or CAIFilterRealVector3 (declared in its header).
+inline CAIFilterRealPosition::CAIFilterRealPosition(CVector3 v) : x(v.x), y(v.y), z(v.z) {}
+inline CAIFilterRealPosition& CAIFilterRealPosition::operator+=(const CAIFilterRealVector3& v) {
+    x += v.x;
+    y += v.y;
+    z += v.z;
+    return *this;
+}
+inline CAIFilterRealPosition CAIFilterRealPosition::operator+(const CAIFilterRealVector3& v) const {
+    return CAIFilterRealPosition(x + v.x, y + v.y, z + v.z);
+}
+inline float CAIFilterRealPosition::GetDistance(const CAIFilterRealPosition& other) const {
+    float dy;
+    float dz;
+    float dx;
+    dx = x - other.x;
+    dy = y - other.y;
+    dz = z - other.z;
+    return sqrtf(dx * dx + dy * dy + dz * dz);
+}
+
 #endif

@@ -4,17 +4,9 @@
 // to it (state 2 when that worked, else 1) and clears the value at +8. The
 // classes and functions are named by the mangled symbols; the members are
 // inferred from offsets. The rest of the file is in other units.
-class CAIFilterRealVector3 {
-public:
-    float x;
-    float y;
-    float z;
-};
+#include "game/CAIFilterRealVector3.h"
 
-class CAIFilterRealPosition : public CAIFilterRealVector3 {
-public:
-    float GetDistanceXYReal(const CAIFilterRealPosition&) const;
-};
+#include "game/CAIFilterRealPosition.h"
 
 class CAIObject {
 public:
@@ -35,7 +27,7 @@ public:
     unsigned char unknown04[4];
     float m_value08;
     unsigned char unknown0c[12];
-    CAIFilterRealPosition m_target;
+    CAIFilterRealVector3 m_target; // the point: compared as a position, passed as a vector
 };
 
 void CAISplinePathTraversal::ContinueTraversalForwardAStar(CAIFilterObject* object) {

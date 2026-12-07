@@ -391,7 +391,7 @@
     "src/game/AISoldierDoodad.cpp": "2f549345b52520262fe0fc66c3bc9266d096356f4a988dcacc5145bf7762110b",
     "src/game/AISoldierObject.cpp": "09a01e75751abf7ff78e9548a153c0eeee73eb0ea32170754f0f05860d594aeb",
     "src/game/AISplinePath.cpp": "8e6d4d6ebd566c7e4d22e9f943bbd85f9078a27919d4086f37510141f97ed61b",
-    "src/game/AISplinePath_astar.cpp": "a6c368d89202fa5ea224dccc0aa96cd2fde8947c663a73b0795a706a9ef0c94f",
+    "src/game/AISplinePath_astar.cpp": "7931f29a1628bd5d5cebd4d9a0b1660a87da8b9f7dd08f5b7675ed22157a9c02",
     "src/game/AISplinePath_ctor.cpp": "9197d89e945988e9d542e242021cbb5de91216598ef0b1a5443173340d65f504",
     "src/game/AISplinePath_dtor.cpp": "0c6b3021d20049aa523f238f211f279cc1afd3918507fc6a0a5b76ba2986a0c6",
     "src/game/AISplinePath_finalpoint.cpp": "df2b7d58e0eff74c9a4c2dbc78b5866647b2bb38cdae93d54af5f2751b28a646",
@@ -408,8 +408,8 @@
     "src/game/CoverPoint.cpp": "6543df862a43d1cff97aa960f9575641c6df1378c548eb06b7ffd5f33a201706",
     "src/game/CoverPoint_collision.cpp": "46162f8398aa8703356d0ce20f51a17bb58c930d129b2f3bba489ce3aed221f2",
     "src/game/CoverPoint_invalidate.cpp": "ddab2e1d5700e09aa483be6803c44b5b39ce1386a08df4a802af48b43a589126",
-    "src/game/CoverPoint_modified.cpp": "bb758e2bf48c2bd7c9635642e9f7ab542e5fca066a1a6d64ddfe465e681574fa",
-    "src/game/CoverPoint_peek.cpp": "d534d50ccc74199fb695a3687807d2fe8751443336e0bde9dea4ce91bcdd702f",
+    "src/game/CoverPoint_modified.cpp": "995f39d8da0b96c90fcc82e36497fc3575bdce65a3e69759ef4c39ae30640efd",
+    "src/game/CoverPoint_peek.cpp": "19eaf82909d0513d35ad56377002347378be6fab4ab6000310dae165f611390b",
     "src/game/CoverPoint_unoccupied.cpp": "b83ec1b737283f98b85652865540f2f776e46749e4e954e13f9495bebf02a5d6",
     "src/game/GameMessage.cpp": "abab0191bd25dc3dd5e5e88fc3ffbecfe7606e8419046a7eb1e9bd1b0f5ed50a",
     "src/game/IStudio.cpp": "d8248255ac4e268861960bef0deee7bc26de24e69971017c42dbe62587786ef8",
@@ -421,7 +421,7 @@
     "src/game/Moh2.cpp": "827221eadd44f0a22273c2a9cb65994d1d301ce518adab2a9a92367b05dcaf5a",
     "src/game/ObstacleAvoidance.cpp": "3d5777e58597af2fb535259f7576520dd8d414faa6202ff3deda6b459bf32c4e",
     "src/game/PathNodeList.cpp": "ecc87586009cc9c844b99d0ff806690a2b70d16bd585b17e9d376bb00ec0bdd7",
-    "src/game/PathNodeList_closest.cpp": "252b37aa833f3fd9d0ae9775f752e7a3b8c26933bf94ee10d5faff8da3783f07",
+    "src/game/PathNodeList_closest.cpp": "a92f82fdf42068a67a68250843e15c6eeee4a999c75e9c0afd0ed32b0bba4e94",
     "src/game/PathNodeList_disable.cpp": "0bbd9f186ea6d70d983c83708c695d8e891c291b18b4e21a6c256b1353e225df",
     "src/game/PathNodeList_erase.cpp": "c503ad8ba351769727ae5193bd70c7f5b22fcd3ead27e84c3daba472d09ffaac",
     "src/game/PathNodeList_hashmap.cpp": "522d28711d39f28e6493d57afc12e848b3a0dba2f4b8c6b8dc44b1c061813aeb",
@@ -1288,8 +1288,8 @@
     "include/game/BulletProperties.h": "ade1e218a21dcef796ec9ee12424ffb8e0f2cb76290178747c1cea127847f474",
     "include/game/CAIDoodad.h": "c1a7ee60691103bff6019de5b141ba067b101d4099176b4b86b74459f75dac85",
     "include/game/CAIFilterObject.h": "a1827503462c75b0f9b6001820944d8286b37835b1a4fe22b3d3c47fbdc6c2ba",
-    "include/game/CAIFilterRealPosition.h": "76f4765f6eca6ba5bd5373fce415a740642265dc8f971a5e580da35effe39f60",
-    "include/game/CAIFilterRealVector3.h": "a28eb8475e841ceb2ca032be302a4e094009050f006e0b9033d92ca392cadf3b",
+    "include/game/CAIFilterRealPosition.h": "974ceb64eaa62ba11a0a0dcfb87cdaa9f375b54d89a11424b76bec33f248b785",
+    "include/game/CAIFilterRealVector3.h": "45ab2c16088549803af98342ba7be408e0bcdd3461e6dc699edeceff893dacae",
     "include/game/CAIFilterSoldierObject.h": "9d3216872f9d729c1dc87222783e1014037480e05c30595bf8b177353b5545f9",
     "include/game/CAIPlayerDoodad.h": "ebdb6c3d1f9bb1587818212176503ac88e913aeb1ecd72bc757cd35dc894d4b6",
     "include/game/CAISoldierDoodad.h": "b46fb97e261277713b61af3361f437639abe0f6c62b04a25f2ab42538e99ce14",
@@ -1673,7 +1673,7 @@
     "config/GMFE69/Pad.json": "0b2c4b221832a5e352c0236d90c02e9938bb4a00392741832f1510da07a7770d",
     "config/GMFE69/Padclamp.json": "570f443e7a228e96a9e869248c68a59a1d9e68052c20523d1c9a482772bfe76b",
     "config/GMFE69/PathNodeList.json": "1bc56e5e72fce511b75139c63100219e5f29ace6d657f4e38087ad678c038c88",
-    "config/GMFE69/PathNodeList_closest.json": "f81c4df52dd7b32d1f30b8188b4ebf25191ac618fad87d6f1907b1320db3a118",
+    "config/GMFE69/PathNodeList_closest.json": "12e1a3f7f0e372bc15d81ef94520f867a6eae32d2b895cb825a6740e7b323504",
     "config/GMFE69/PathNodeList_disable.json": "debf58cc42e044aef867ed502d6a28247f7b441591da10778b37c100649e62c6",
     "config/GMFE69/PathNodeList_erase.json": "21acb94010706683cfc6afa5c5fd2647b78aa611ed868be53524fb9c03f6de56",
     "config/GMFE69/PathNodeList_hashmap.json": "f17589d19801d73c4a867563bb3fb3d236004a3f211c4c0edfc86fdc5c131207",
@@ -35516,8 +35516,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "04f0bf4babff2320b01688e70e498183c8296f7f3981a480ed698757a4e25fec",
-      "linked_sha256": "8165e0e2bdd155bd2f5d3c5f3ad77a83517c30ccb7df912287701600f135d69f"
+      "object_sha256": "f671ff41be90e80bcc31f90300e1c09d8bfde5a6f376201fe224ab9edee07145",
+      "linked_sha256": "18fed46f88a9bad9ec731a0a80a6b6f95f7ee502a05764d9c40fa008563db019"
     },
     {
       "id": "objcreate_swap",
@@ -36137,8 +36137,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "d1a4da824d6bf056fe97622f44ac7426a5af340548719d8bb15ecb168b7d8d42",
-      "linked_sha256": "b4eb715de60406163c76738c6f64b7152d55f64f97ca1c80c7d66f670e110a31"
+      "object_sha256": "0dcbeed84e5e08be2438552c6f73988d56d70e733a256a45bc7592e4414ebef4",
+      "linked_sha256": "2982abc119c896f39de6dd19c331b38710a979356caa7ab97b7ca454de15f035"
     },
     {
       "id": "CoverPoint_invalidate",
@@ -38508,8 +38508,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "114631f874aa037df33f187f82794458dfde63cad215e5b5e4e57bc45d719b4f",
-      "linked_sha256": "a777c3e5fabf4e2675e86f69d2b13ed1bdf1cbbeef928e8cce606bf7380e72e9"
+      "object_sha256": "1ad7a2e34c68f17f7f47e83938bbba2d5863ca69796f59dadf7ed9045bc2c948",
+      "linked_sha256": "d90591d05e79dc841c10d5b16a49fc2bfe1d8600507cf63e07c1cbd237610a1a"
     },
     {
       "id": "player_health",
@@ -39961,8 +39961,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "4a8acd329628e65c8c0a0b5461881cdbb283e9344ba81f068e608d386bba3d87",
-      "linked_sha256": "04cc56e06a2475e0287ac0867b4a8c8b5d9342eb3942b52a4f609a9029284182"
+      "object_sha256": "bd850ae660e32e054e8829bcafdc4ccd8e0cc3654781daac4b6d3bbcf1ffa2a4",
+      "linked_sha256": "0c250a256fc3717cbd1600e8cd6fb6c8d832c5d9eb90207e91ad455f6a855179"
     },
     {
       "id": "UserInterface_score",
@@ -40119,8 +40119,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "e7aff0ec08ddeab5c3814eefdf49a121c503cb624fa76a6548dfb30117164022",
-      "linked_sha256": "da2fc62f1d31a1fd4d7bb7573cf373e59cfc7410178b10a3d97b31316c2eaff0"
+      "object_sha256": "1e33a3d0f77d1ef7d76902fee129731d667ad0f1108a0960e470c578a58e9999",
+      "linked_sha256": "f9faea60f6b11ad338f68f2d4b16c4dae65ee7b6dd00e8c27966f3350b20d024"
     },
     {
       "id": "path_serviceproject",
@@ -42254,8 +42254,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "87e80d7c1401141199b37e5f15a4e92f8c830a123bb0607a1d83144715e5b831",
-      "linked_sha256": "e6fabdce94a6ac19eaed5068364c9a6f833c5a3485d095ec240aee5517b58674"
+      "object_sha256": "051d9054bb339ac10e212a75385042b950f922501d1404dfc190d54412a6200a",
+      "linked_sha256": "e838a3fba0cf7ef8cb0d9ae985be8dadcddf6c5db921e206c7773eb3332f1fd8"
     },
     {
       "id": "CoverPoint_collision",
