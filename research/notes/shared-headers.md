@@ -3600,3 +3600,30 @@ New include/game/PlacementNew.h: the global inline placement operator new, with 
 (on PC it comes from <new>). DwiContainers.h includes it (188 includers exact). The 11 units that defined their own
 copy without the guard (a PC redefinition against <new>) include it instead: alarm, AnimObjFactory, compartment_init,
 dmesh, light, objcreate_swap, scene_list_reserve, staticmesh, staticobjfactory, UserInterface_init, world_volume.
+
+### staticobjfactory onto the object headers (hB12, 2026-12-07)
+staticobjfactory moved off its CTankObject, CHierObject, CAttachableObject and CThrownObject views (CTankObject.h,
+CThrownObject.h). Its five pool slot views (the free-list link at +0x24) are the real classes, linked through
+CStaticObject::m_link (decision (a)); the recycled ring is a CThrownObject array (RecycledThrownView gone; its deleted
+bit and the flag at bit 3 are CThrownObject's deleted/flag3). new CAttachableObject[] now compiles the inline
+destructor: a weak duplicate (original 0x800971f8, (ab)), relabelled.
+
+### objcreate_swap onto CTankObject.h/CHierObject.h (hB12, 2026-12-07)
+objcreate_swap moved off its CTankObject, CHierObject, CStaticObjectFactory and mesh views. Its placeholders resolve
+to the headers: slot 0x60 is GetScriptObject (the chain +8/+4/+72 is BSObject::triggerObject, ::core, MOH_core::crc),
+slot 0x164 CleanUp, InitWeapons is CTankObject::InitAI (slot 0x170), the mesh view CStaticMesh::m_mesh;
+SetCollisionId takes (EClsnId)23 (ruling 10). The virtual calls compile four weak copies placed elsewhere in the
+original (ISceneNode::AsHierObject, CStaticObject's AsHierTankObject, GetScriptObject, SetCollisionId): weak
+duplicates, (ab); relabelled. CHierObject's view leftovers are done (Tank_object, staticobjfactory, objcreate_swap).
+
+### Where hB12 stopped (2026-12-07)
+New headers: CTankObject, CAITankDoodad, CThrownObject, PlacementNew; CWeapon m_muzzleFlash typed; (bk) settled
+(per-file prime tables, fragments pool). CHierObject's view leftovers done. Next, in order:
+1. CRenderBin (14 units): the all-inline CRenderBin makes includers emit its table/RTTI with the names in the wrong
+   order (font, motionblur: the original has CRenderBinData's name first); the old views declare Init/IsUsed out of
+   line. Needs a ruling on making Init/IsUsed declared-only (y) despite (bl) (scratch/port1/hB12/notes.md).
+2. CPublisher: publisher_setsubject and publisher need IObserver::SetSubject and ISubject::NotifyObservers on
+   ISceneNode.h's classes (hA header, ~340 includers); static_obj_setlight/thrownbullet/mainloop keep static-only
+   views (their original files have no prime table).
+3. DwiContainers.h fast_vec begin()/end() are const; the original's are non-const (compartment_weak).
+4. thrown_obj, Soldier_object_attach, Moh2, light: question 17.

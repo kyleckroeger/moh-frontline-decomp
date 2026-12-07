@@ -1,11 +1,10 @@
-// A fragment of objcreate.cpp (0x8003d130): DestroySubHierObject calls the
-// virtual function at slot 0x164 (a placeholder named by offset) of a
-// hierarchical object's sub-object; SwapHierObject swaps a
+// A fragment of objcreate.cpp (0x8003d130): DestroySubHierObject cleans up a
+// hierarchical object's sub-object (CleanUp, slot 0x164); SwapHierObject swaps a
 // sub-object of a hierarchical object to the static mesh and motion data
-// of another index of the object's type. The functions and classes are
-// named by the symbols; the virtual function at slot 0x60 (a placeholder
-// named by offset) and the chain from its result to the type (+8, +4,
-// +72) are inferred, and the parameter meanings are inferred from the calls.
+// of another index of the object's type (the script object's trigger core
+// crc). The functions and classes are named by the symbols and come from the
+// shared headers (CTankObject.h, CHierObject.h, CStaticObjectFactory.h); the
+// parameter meanings are inferred from the calls.
 // CreateSubHierObject follows: it allocates the sub-object for the parent's
 // type, builds its box volume in a pool element from the mesh's box (axis
 // lengths give width, height and depth: 2.4 for a tank part in mission 4
@@ -39,7 +38,6 @@ class CTankObject;
 class MotionData;
 class CStaticObject;
 class CHierObject;
-class BSObject;
 
 #include "game/PlacementNew.h"
 
@@ -82,110 +80,11 @@ int CreateBSObject(const char*, BSObject**, BSGO_Basic*, TriggerObject_struct*, 
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 void ForceUpdateProximityTriggerStatus(BSGO_Basic*, bool);
 
-class CTankObject {
-public:
-    virtual void v008();
-    virtual void v00c();
-    virtual void v010();
-    virtual void v014();
-    virtual void v018();
-    virtual void v01c();
-    virtual void v020();
-    virtual void v024();
-    virtual void v028();
-    virtual void v02c();
-    virtual void v030();
-    virtual void v034();
-    virtual void v038();
-    virtual void v03c();
-    virtual void v040();
-    virtual void v044();
-    virtual void v048();
-    virtual void v04c();
-    virtual void v050();
-    virtual void v054();
-    virtual void v058();
-    virtual void SetCollisionId(int);
-    virtual void v060();
-    virtual void v064();
-    virtual void v068();
-    virtual void v06c();
-    virtual void v070();
-    virtual void v074();
-    virtual void v078();
-    virtual void v07c();
-    virtual void v080();
-    virtual void v084();
-    virtual void v088();
-    virtual void v08c();
-    virtual void v090();
-    virtual void v094();
-    virtual void v098();
-    virtual void v09c();
-    virtual void v0a0();
-    virtual void v0a4();
-    virtual void v0a8();
-    virtual void v0ac();
-    virtual void v0b0();
-    virtual void v0b4();
-    virtual void v0b8();
-    virtual void v0bc();
-    virtual void v0c0();
-    virtual void v0c4();
-    virtual void v0c8();
-    virtual void v0cc();
-    virtual void v0d0();
-    virtual void v0d4();
-    virtual void v0d8();
-    virtual void v0dc();
-    virtual void v0e0();
-    virtual void v0e4();
-    virtual void v0e8();
-    virtual void v0ec();
-    virtual void v0f0();
-    virtual void v0f4();
-    virtual void v0f8();
-    virtual void v0fc();
-    virtual void v100();
-    virtual void v104();
-    virtual void v108();
-    virtual void v10c();
-    virtual void v110();
-    virtual void v114();
-    virtual void v118();
-    virtual void v11c();
-    virtual void v120();
-    virtual void v124();
-    virtual void v128();
-    virtual void v12c();
-    virtual void v130();
-    virtual void v134();
-    virtual void v138();
-    virtual void v13c();
-    virtual void v140();
-    virtual void v144();
-    virtual void v148();
-    virtual void v14c();
-    virtual void v150();
-    virtual void v154();
-    virtual void v158();
-    virtual void v15c();
-    virtual void v160();
-    virtual void v164();
-    virtual void v168();
-    virtual void v16c();
-    virtual void InitWeapons();
-    void AddWeapon(int, int);
-};
 
 #include "game/CVolBox.h"
 
 #include "game/StaticMeshFile.h"  // the root node's box: axes (+0x10) and centre (+0x40)
 
-struct StaticMeshView {
-    unsigned char unknown00[4];
-    StaticMesh* m_data;
-};
 
 #include "game/ISceneNode.h"
 
@@ -198,12 +97,7 @@ extern CScene g_scene;
 #include "game/CStaticObject.h"
 
 
-class CStaticObjectFactory {
-public:
-    static CStaticMesh* GetStaticMesh(int, int);
-    static MotionData* GetMotionData(int, int);
-    static CHierObject* AllocateStaticObject(int, int);
-};
+#include "game/CStaticObjectFactory.h"
 
 enum DWI_ATTACHMENT_CRC_ENUM {};
 
@@ -211,142 +105,31 @@ enum DWI_ATTACHMENT_CRC_ENUM {};
 
 extern bool g_bInMultiplayerMode;
 
-/* inferred: the views from the slot-0x60 result to the type */
-struct FactoryOwnerView {
-    unsigned char unknown00[72];
-    int m_type;
-};
-
-struct FactoryLinkView {
-    unsigned char unknown0[4];
-    FactoryOwnerView* m_owner;
-};
-
-struct FactoryRefView {
-    unsigned char unknown0[8];
-    FactoryLinkView* m_link;
-};
-
-class CHierObject {
-public:
-    virtual void unknown008();
-    virtual void unknown00c();
-    virtual void unknown010();
-    virtual void unknown014();
-    virtual void unknown018();
-    virtual void unknown01c();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual void unknown028();
-    virtual void unknown02c();
-    virtual void unknown030();
-    virtual void unknown034();
-    virtual void unknown038();
-    virtual void unknown03c();
-    virtual void unknown040();
-    virtual void unknown044();
-    virtual void unknown048();
-    virtual void unknown04c();
-    virtual void unknown050();
-    virtual void unknown054();
-    virtual void unknown058();
-    virtual void unknown05c();
-    virtual FactoryRefView* unknown060();
-    virtual void unknown064();
-    virtual void unknown068();
-    virtual void unknown06c();
-    virtual void unknown070();
-    virtual void unknown074();
-    virtual void unknown078();
-    virtual CHierObject* AsHierObject();
-    virtual void unknown080();
-    virtual void unknown084();
-    virtual void unknown088();
-    virtual void unknown08c();
-    virtual void unknown090();
-    virtual void unknown094();
-    virtual void unknown098();
-    virtual void unknown09c();
-    virtual void unknown0a0();
-    virtual void unknown0a4();
-    virtual void unknown0a8();
-    virtual void unknown0ac();
-    virtual void unknown0b0();
-    virtual void unknown0b4();
-    virtual void unknown0b8();
-    virtual void unknown0bc();
-    virtual void unknown0c0();
-    virtual void unknown0c4();
-    virtual void unknown0c8();
-    virtual void unknown0cc();
-    virtual void unknown0d0();
-    virtual void unknown0d4();
-    virtual void unknown0d8();
-    virtual void unknown0dc();
-    virtual void unknown0e0();
-    virtual void unknown0e4();
-    virtual void SetTMLocalToWorld(const CMatrix&);
-    virtual void unknown0ec();
-    virtual void unknown0f0();
-    virtual void unknown0f4();
-    virtual void unknown0f8();
-    virtual void unknown0fc();
-    virtual void unknown100();
-    virtual void unknown104();
-    virtual void unknown108();
-    virtual void unknown10c();
-    virtual void unknown110();
-    virtual void unknown114();
-    virtual void unknown118();
-    virtual void unknown11c();
-    virtual void unknown120();
-    virtual void unknown124();
-    virtual void SetScript(BSObject*);
-    virtual void unknown12c();
-    virtual void unknown130();
-    virtual void unknown134();
-    virtual void unknown138();
-    virtual void unknown13c();
-    virtual void unknown140();
-    virtual void unknown144();
-    virtual CTankObject* AsHierTankObject();
-    virtual void unknown14c();
-    virtual void unknown150();
-    virtual void unknown154();
-    virtual void unknown158();
-    virtual void unknown15c();
-    virtual void unknown160();
-    virtual void unknown164(); /* result type not known */
-
-    CHierObject* GetSubObject(int);
-    void SwapOut(CStaticMesh*, MotionData*);
-    void Init(CHierObject*, int, int, int, CVector3&);
-
-    unsigned char unknown004[44];
-    StaticMeshView* m_mesh;
-};
+#include "game/CTankObject.h"
+#include "game/CStaticMesh.h"
+#include "game/BSObject.h"
 
 void* AllocateBoxVolume() {
     return new (g_pVolumeAllocator.GetFreeElement(true)) CVolBox;
 }
 
 void DestroySubHierObject(CHierObject* object, int sub) {
-    object->GetSubObject(sub)->unknown164();
+    object->GetSubObject(sub)->CleanUp();
 }
 
 void SwapHierObject(CHierObject* object, int sub, int index) {
-    int type = object->unknown060()->m_link->m_owner->m_type;
+    int type = object->GetScriptObject()->triggerObject->core->crc;
     CStaticMesh* mesh = CStaticObjectFactory::GetStaticMesh(type, index);
     MotionData* motion = CStaticObjectFactory::GetMotionData(type, index);
     object->GetSubObject(sub)->SwapOut(mesh, motion);
 }
 
 void CreateSubHierObject(CHierObject* parent, int sub, int index, DWI_ATTACHMENT_CRC_ENUM attachment) {
-    int type = parent->unknown060()->m_link->m_owner->m_type;
+    int type = parent->GetScriptObject()->triggerObject->core->crc;
     CHierObject* object = CStaticObjectFactory::AllocateStaticObject(type, sub)->AsHierObject();
     CTankObject* tank = parent->AsHierTankObject();
     CVolBox* box = new (g_pVolumeAllocator.GetFreeElement(true)) CVolBox;
-    MSHNode* source = object->m_mesh->m_data->nodes;
+    MSHNode* source = object->m_mesh->m_mesh->nodes;
     CVector3 a(source->axis0);
     CVector3 b(source->axis1);
     CVector3 c(source->axis2);
@@ -383,7 +166,7 @@ void CreateSubHierObject(CHierObject* parent, int sub, int index, DWI_ATTACHMENT
     *world = *box;
     ((CStaticObject*)object)->SetWorldBoundingVolume((ISceneNode::EVolumeType)3, world);
     ((CStaticObject*)object)->SetWorldBoundingVolume((ISceneNode::EVolumeType)0, world);
-    object->SetScript((BSObject*)parent->unknown060());
+    object->SetScript(parent->GetScriptObject());
     CVector3 offset(0.0f, 0.0f, 0.0f);
     object->Init(parent, sub, index, attachment, offset);
 }
@@ -393,11 +176,11 @@ static inline void AttachScript(TriggerObject_struct* trigger, int flag, MOH_tan
     object->SetScript(go->m_object);
     BSObjectTriggerEvent(go->m_object, 44, (void*)flag, 0, false);
     if (tank) {
-        tank->SetCollisionId(23);
+        tank->SetCollisionId((EClsnId)23);
         tank->AddWeapon(0, record->weapons[0]);
         tank->AddWeapon(1, record->weapons[1]);
         tank->AddWeapon(2, record->weapons[2]);
-        tank->InitWeapons();
+        tank->InitAI();
     }
 }
 
@@ -434,7 +217,7 @@ BSGO_Basic* CreateRootHierObject(TriggerObject_struct* trigger, int flag) {
     matrix.SetPos(position);
     object->SetTMLocalToWorld(matrix);
     box = new (g_pVolumeAllocator.GetFreeElement(true)) CVolBox;
-    MSHNode* source = object->m_mesh->m_data->nodes;
+    MSHNode* source = object->m_mesh->m_mesh->nodes;
     CVector3 a(source->axis0);
     CVector3 b(source->axis1);
     CVector3 c(source->axis2);

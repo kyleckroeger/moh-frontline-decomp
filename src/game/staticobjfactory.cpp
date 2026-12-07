@@ -8,8 +8,8 @@
    asks), then reads the pool sizes and allocates the object pools and their
    free lists. The weak CStaticMesh::EnableFogging and StaticObjectTemplate
    constructor follow it. Reset links each object pool into its free list
-   (static, hierarchy, attachable, thrown and static AI objects; the next
-   pointer at +36 of each slot; the thrown and static AI loops run to the pool
+   (static, hierarchy, attachable, thrown and static AI objects; linked
+   through CStaticObject::m_link (+0x24); the thrown and static AI loops run to the pool
    size), clears the recycling and allocator indices, points the allocator
    free-list table at three of the free lists and allocates the shared grenade,
    stick grenade, knife, wrench and bazooka objects by id. GetMotionData and
@@ -113,36 +113,6 @@ struct StaticObjectTemplate {
     int m_variant;
 };
 
-struct StaticObjectSlotView {
-    unsigned char unknown000[36];
-    StaticObjectSlotView* m_next;
-    unsigned char unknown028[600];
-};
-
-struct HierObjectSlotView {
-    unsigned char unknown000[36];
-    HierObjectSlotView* m_next;
-    unsigned char unknown028[1816];
-};
-
-struct AttachableObjectSlotView {
-    unsigned char unknown000[36];
-    AttachableObjectSlotView* m_next;
-    unsigned char unknown028[1368];
-};
-
-struct ThrownObjectSlotView {
-    unsigned char unknown000[36];
-    ThrownObjectSlotView* m_next;
-    unsigned char unknown028[728];
-};
-
-struct StaticAIObjectSlotView {
-    unsigned char unknown000[36];
-    StaticAIObjectSlotView* m_next;
-    unsigned char unknown028[4056];
-};
-
 class CCollision;
 class CDrawContext;
 class CMatrix;
@@ -164,53 +134,9 @@ class CThrownObject;
 
 #include "game/IMovingSceneNode.h"
 #include "game/CStaticObject.h"
-class CThrownObject {
-public:
-    CThrownObject();
-    ~CThrownObject();
-    CThrownObject(CStaticMesh*, int, int, int, int, int, CStaticObject::MotionFrame*, LevelFileContentsStruct_*);
-    void SetDeleted(bool);
+#include "game/CThrownObject.h"
 
-    unsigned char unknown000[756];
-    unsigned char unknown2f4 : 3;
-    unsigned char m_flag2f4_3 : 1;
-    unsigned char m_deleted : 1;
-    unsigned char unknown2f5[11];
-};
-
-/* inferred: a recycled thrown object (768 bytes, the deleted flag at +756) */
-class RecycledThrownView {
-public:
-    virtual void MarkForDestruction(int);
-
-    unsigned char unknown004[752];
-    unsigned char unknown2f4 : 4;
-    unsigned char m_deleted : 1;
-    unsigned char unknown2f5[11];
-};
-
-class CStaticMesh;
-class CTankObject {
-public:
-    CTankObject();
-    ~CTankObject();
-    unsigned char unknown[4096];
-    CTankObject(CStaticMesh*, int, int, int, int, int, CStaticObject::MotionFrame*);
-};
-class CHierObject {
-public:
-    CHierObject();
-    ~CHierObject();
-    unsigned char unknown[1856];
-    CHierObject(CStaticMesh*, int, int, int, int, int, CStaticObject::MotionFrame*);
-};
-class CAttachableObject {
-public:
-    CAttachableObject();
-    ~CAttachableObject();
-    unsigned char unknown[1408];
-    CAttachableObject(CStaticMesh*, int, int, int, int, int, CStaticObject::MotionFrame*);
-};
+#include "game/CTankObject.h"
 
 void DestroyOldestDumpObject();
 
@@ -239,17 +165,17 @@ static int g_iMaxRecycledThrownObjects;
 static int g_iRecycledThrownObjectsIndex;
 static StaticObjectTemplate* g_pStaticObjectTemplates;
 static int g_currentAlternateAllocatorArrayIndex;
-static StaticObjectSlotView* g_pStaticObjectArray;
-static HierObjectSlotView* g_pHierObjectArray;
-static HierObjectSlotView* g_pHierObjectFreeList;
-static StaticAIObjectSlotView* g_pStaticAIObjectArray;
-static StaticAIObjectSlotView* g_pStaticAIObjectFreeList;
-static AttachableObjectSlotView* g_pAttachableObjectArray;
-static ThrownObjectSlotView* g_pThrownObjectArray;
-static RecycledThrownView* g_pRecycledThrownObjectArray;
-static StaticObjectSlotView* g_pStaticObjectFreeList;
-static AttachableObjectSlotView* g_pAttachableObjectFreeList;
-static ThrownObjectSlotView* g_pThrownObjectFreeList;
+static CStaticObject* g_pStaticObjectArray;
+static CHierObject* g_pHierObjectArray;
+static CHierObject* g_pHierObjectFreeList;
+static CTankObject* g_pStaticAIObjectArray;
+static CTankObject* g_pStaticAIObjectFreeList;
+static CAttachableObject* g_pAttachableObjectArray;
+static CThrownObject* g_pThrownObjectArray;
+static CThrownObject* g_pRecycledThrownObjectArray;
+static CStaticObject* g_pStaticObjectFreeList;
+static CAttachableObject* g_pAttachableObjectFreeList;
+static CThrownObject* g_pThrownObjectFreeList;
 static void** g_ppAllocatorFreeLists[3];
 
 int CompareStaticObjectDefinitions(const void*, const void*);
@@ -384,32 +310,32 @@ void CStaticObjectFactory::Init() {
     g_iHierObjectPoolSize = DEF(TLTLevelResource, pools)->hierPool.value;
     g_iStaticAIObjectPoolSize = DEF(TLTLevelResource, pools)->staticAIPool.value;
     g_iMaxThrownObjects = DEF(TLTLevelResource, pools)->thrownPool.value;
-    g_pStaticObjectArray = (StaticObjectSlotView*)new CStaticObject[g_iStaticObjectPoolSize];
-    g_pHierObjectArray = (HierObjectSlotView*)new CHierObject[g_iHierObjectPoolSize];
-    g_pStaticAIObjectArray = (StaticAIObjectSlotView*)new CTankObject[g_iStaticAIObjectPoolSize];
-    g_pAttachableObjectArray = (AttachableObjectSlotView*)new CAttachableObject[g_iAttachObjectPoolSize];
-    g_pThrownObjectArray = (ThrownObjectSlotView*)new CThrownObject[g_iMaxThrownObjects];
-    g_pRecycledThrownObjectArray = (RecycledThrownView*)new CThrownObject[g_iMaxRecycledThrownObjects];
+    g_pStaticObjectArray = new CStaticObject[g_iStaticObjectPoolSize];
+    g_pHierObjectArray = new CHierObject[g_iHierObjectPoolSize];
+    g_pStaticAIObjectArray = new CTankObject[g_iStaticAIObjectPoolSize];
+    g_pAttachableObjectArray = new CAttachableObject[g_iAttachObjectPoolSize];
+    g_pThrownObjectArray = new CThrownObject[g_iMaxThrownObjects];
+    g_pRecycledThrownObjectArray = new CThrownObject[g_iMaxRecycledThrownObjects];
     g_pStaticObjectFreeList = g_pStaticObjectArray;
     g_pHierObjectFreeList = g_pHierObjectArray;
     g_pStaticAIObjectFreeList = g_pStaticAIObjectArray;
     g_pAttachableObjectFreeList = g_pAttachableObjectArray;
     g_pThrownObjectFreeList = g_pThrownObjectArray;
     for (int i = 0; i < g_iStaticObjectPoolSize - 1; i++)
-        g_pStaticObjectArray[i].m_next = &g_pStaticObjectArray[i + 1];
-    g_pStaticObjectArray[g_iStaticObjectPoolSize - 1].m_next = 0;
+        g_pStaticObjectArray[i].m_link = &g_pStaticObjectArray[i + 1];
+    g_pStaticObjectArray[g_iStaticObjectPoolSize - 1].m_link = 0;
     for (int i = 0; i < g_iHierObjectPoolSize - 1; i++)
-        g_pHierObjectArray[i].m_next = &g_pHierObjectArray[i + 1];
-    g_pHierObjectArray[g_iHierObjectPoolSize - 1].m_next = 0;
+        g_pHierObjectArray[i].m_link = &g_pHierObjectArray[i + 1];
+    g_pHierObjectArray[g_iHierObjectPoolSize - 1].m_link = 0;
     for (int i = 0; i < g_iAttachObjectPoolSize - 1; i++)
-        g_pAttachableObjectArray[i].m_next = &g_pAttachableObjectArray[i + 1];
-    g_pAttachableObjectArray[g_iAttachObjectPoolSize - 1].m_next = 0;
+        g_pAttachableObjectArray[i].m_link = &g_pAttachableObjectArray[i + 1];
+    g_pAttachableObjectArray[g_iAttachObjectPoolSize - 1].m_link = 0;
     for (int i = 0; i < g_iMaxThrownObjects; i++)
-        g_pThrownObjectArray[i].m_next = &g_pThrownObjectArray[i + 1];
-    g_pThrownObjectArray[g_iMaxThrownObjects - 1].m_next = 0;
+        g_pThrownObjectArray[i].m_link = &g_pThrownObjectArray[i + 1];
+    g_pThrownObjectArray[g_iMaxThrownObjects - 1].m_link = 0;
     for (int i = 0; i < g_iStaticAIObjectPoolSize; i++)
-        g_pStaticAIObjectArray[i].m_next = &g_pStaticAIObjectArray[i + 1];
-    g_pStaticAIObjectArray[g_iStaticAIObjectPoolSize - 1].m_next = 0;
+        g_pStaticAIObjectArray[i].m_link = &g_pStaticAIObjectArray[i + 1];
+    g_pStaticAIObjectArray[g_iStaticAIObjectPoolSize - 1].m_link = 0;
     qsort(g_pStaticObjectTemplates, g_numTemplates, sizeof(StaticObjectTemplate), CompareStaticObjectDefinitions);
     g_currentAlternateAllocatorArrayIndex = 0;
     g_ppAllocatorFreeLists[0] = (void**)&g_pHierObjectFreeList;
@@ -429,20 +355,20 @@ void CStaticObjectFactory::Reset() {
     g_pAttachableObjectFreeList = g_pAttachableObjectArray;
     g_pThrownObjectFreeList = g_pThrownObjectArray;
     for (int i = 0; i < g_iStaticObjectPoolSize - 1; i++)
-        g_pStaticObjectArray[i].m_next = &g_pStaticObjectArray[i + 1];
-    g_pStaticObjectArray[g_iStaticObjectPoolSize - 1].m_next = 0;
+        g_pStaticObjectArray[i].m_link = &g_pStaticObjectArray[i + 1];
+    g_pStaticObjectArray[g_iStaticObjectPoolSize - 1].m_link = 0;
     for (int i = 0; i < g_iHierObjectPoolSize - 1; i++)
-        g_pHierObjectArray[i].m_next = &g_pHierObjectArray[i + 1];
-    g_pHierObjectArray[g_iHierObjectPoolSize - 1].m_next = 0;
+        g_pHierObjectArray[i].m_link = &g_pHierObjectArray[i + 1];
+    g_pHierObjectArray[g_iHierObjectPoolSize - 1].m_link = 0;
     for (int i = 0; i < g_iAttachObjectPoolSize - 1; i++)
-        g_pAttachableObjectArray[i].m_next = &g_pAttachableObjectArray[i + 1];
-    g_pAttachableObjectArray[g_iAttachObjectPoolSize - 1].m_next = 0;
+        g_pAttachableObjectArray[i].m_link = &g_pAttachableObjectArray[i + 1];
+    g_pAttachableObjectArray[g_iAttachObjectPoolSize - 1].m_link = 0;
     for (int i = 0; i < g_iMaxThrownObjects; i++)
-        g_pThrownObjectArray[i].m_next = &g_pThrownObjectArray[i + 1];
-    g_pThrownObjectArray[g_iMaxThrownObjects - 1].m_next = 0;
+        g_pThrownObjectArray[i].m_link = &g_pThrownObjectArray[i + 1];
+    g_pThrownObjectArray[g_iMaxThrownObjects - 1].m_link = 0;
     for (int i = 0; i < g_iStaticAIObjectPoolSize; i++)
-        g_pStaticAIObjectArray[i].m_next = &g_pStaticAIObjectArray[i + 1];
-    g_pStaticAIObjectArray[g_iStaticAIObjectPoolSize - 1].m_next = 0;
+        g_pStaticAIObjectArray[i].m_link = &g_pStaticAIObjectArray[i + 1];
+    g_pStaticAIObjectArray[g_iStaticAIObjectPoolSize - 1].m_link = 0;
     g_iRecycledThrownObjectsIndex = 0;
     g_currentAlternateAllocatorArrayIndex = 0;
     g_ppAllocatorFreeLists[0] = (void**)&g_pHierObjectFreeList;
@@ -485,61 +411,61 @@ void CStaticObjectFactory::DeallocateStaticObject(CStaticObject* object) {
     switch (object->GetObjectType()) {
     case 8:
         if (object->AsHierTankObject()) {
-            ((StaticAIObjectSlotView*)object)->m_next = g_pStaticAIObjectFreeList;
-            g_pStaticAIObjectFreeList = (StaticAIObjectSlotView*)object;
+            object->m_link = g_pStaticAIObjectFreeList;
+            g_pStaticAIObjectFreeList = static_cast<CTankObject*>(object);
         } else {
-            ((HierObjectSlotView*)object)->m_next = g_pHierObjectFreeList;
-            g_pHierObjectFreeList = (HierObjectSlotView*)object;
+            object->m_link = g_pHierObjectFreeList;
+            g_pHierObjectFreeList = static_cast<CHierObject*>(object);
         }
         break;
     case 0:
-        if ((StaticObjectSlotView*)object >= g_pStaticObjectArray &&
-            (StaticObjectSlotView*)object < g_pStaticObjectArray + g_iStaticObjectPoolSize) {
-            ((StaticObjectSlotView*)object)->m_next = g_pStaticObjectFreeList;
-            g_pStaticObjectFreeList = (StaticObjectSlotView*)object;
-        } else if ((AttachableObjectSlotView*)object >= g_pAttachableObjectArray &&
-                   (AttachableObjectSlotView*)object < g_pAttachableObjectArray + g_iAttachObjectPoolSize) {
-            ((AttachableObjectSlotView*)object)->m_next = g_pAttachableObjectFreeList;
-            g_pAttachableObjectFreeList = (AttachableObjectSlotView*)object;
-        } else if ((ThrownObjectSlotView*)object >= g_pThrownObjectArray &&
-                   (ThrownObjectSlotView*)object < g_pThrownObjectArray + g_iMaxThrownObjects) {
-            ((ThrownObjectSlotView*)object)->m_next = g_pThrownObjectFreeList;
-            g_pThrownObjectFreeList = (ThrownObjectSlotView*)object;
-        } else if ((HierObjectSlotView*)object >= g_pHierObjectArray &&
-                   (HierObjectSlotView*)object < g_pHierObjectArray + g_iHierObjectPoolSize) {
-            ((HierObjectSlotView*)object)->m_next = g_pHierObjectFreeList;
-            g_pHierObjectFreeList = (HierObjectSlotView*)object;
+        if (object >= g_pStaticObjectArray &&
+            object < g_pStaticObjectArray + g_iStaticObjectPoolSize) {
+            object->m_link = g_pStaticObjectFreeList;
+            g_pStaticObjectFreeList = object;
+        } else if ((CAttachableObject*)object >= g_pAttachableObjectArray &&
+                   (CAttachableObject*)object < g_pAttachableObjectArray + g_iAttachObjectPoolSize) {
+            object->m_link = g_pAttachableObjectFreeList;
+            g_pAttachableObjectFreeList = static_cast<CAttachableObject*>(object);
+        } else if ((CThrownObject*)object >= g_pThrownObjectArray &&
+                   (CThrownObject*)object < g_pThrownObjectArray + g_iMaxThrownObjects) {
+            object->m_link = g_pThrownObjectFreeList;
+            g_pThrownObjectFreeList = static_cast<CThrownObject*>(object);
+        } else if ((CHierObject*)object >= g_pHierObjectArray &&
+                   (CHierObject*)object < g_pHierObjectArray + g_iHierObjectPoolSize) {
+            object->m_link = g_pHierObjectFreeList;
+            g_pHierObjectFreeList = static_cast<CHierObject*>(object);
         }
         break;
     case 1:
-        ((AttachableObjectSlotView*)object)->m_next = g_pAttachableObjectFreeList;
-        g_pAttachableObjectFreeList = (AttachableObjectSlotView*)object;
+        object->m_link = g_pAttachableObjectFreeList;
+        g_pAttachableObjectFreeList = static_cast<CAttachableObject*>(object);
         break;
     case 4: {
         CThrownObject* thrown = object->AsThrownObject();
-        if (thrown->m_flag2f4_3) {
+        if (thrown->flag3) {
             thrown->SetDeleted(true);
         } else {
-            ((ThrownObjectSlotView*)object)->m_next = g_pThrownObjectFreeList;
-            g_pThrownObjectFreeList = (ThrownObjectSlotView*)object;
+            object->m_link = g_pThrownObjectFreeList;
+            g_pThrownObjectFreeList = static_cast<CThrownObject*>(object);
         }
         break;
     }
     }
 }
 
-static inline StaticObjectSlotView* PopFreeSlot() {
-    StaticObjectSlotView** list;
+static inline CStaticObject* PopFreeSlot() {
+    CStaticObject** list;
     if (g_pStaticObjectFreeList) {
         list = &g_pStaticObjectFreeList;
     } else {
         int index = g_currentAlternateAllocatorArrayIndex;
         if (*g_ppAllocatorFreeLists[index])
-            list = (StaticObjectSlotView**)g_ppAllocatorFreeLists[index];
+            list = (CStaticObject**)g_ppAllocatorFreeLists[index];
         else if (*g_ppAllocatorFreeLists[(index + 1) % 3])
-            list = (StaticObjectSlotView**)g_ppAllocatorFreeLists[(index + 1) % 3];
+            list = (CStaticObject**)g_ppAllocatorFreeLists[(index + 1) % 3];
         else if (*g_ppAllocatorFreeLists[(index + 2) % 3])
-            list = (StaticObjectSlotView**)g_ppAllocatorFreeLists[(index + 2) % 3];
+            list = (CStaticObject**)g_ppAllocatorFreeLists[(index + 2) % 3];
         else {
             DestroyOldestDumpObject();
             if (g_pStaticObjectFreeList)
@@ -548,8 +474,8 @@ static inline StaticObjectSlotView* PopFreeSlot() {
                 return 0;
         }
     }
-    StaticObjectSlotView* slot = *list;
-    *list = slot->m_next;
+    CStaticObject* slot = *list;
+    *list = slot->m_link;
     g_currentAlternateAllocatorArrayIndex++;
     g_currentAlternateAllocatorArrayIndex = g_currentAlternateAllocatorArrayIndex >= 3 ? 0 : g_currentAlternateAllocatorArrayIndex;
     return slot;
@@ -565,12 +491,12 @@ CStaticObject* CStaticObjectFactory::AllocateStaticObject(int id, int variant) {
     t = (StaticObjectTemplate*)bsearch(&key, g_pStaticObjectTemplates, g_numTemplates, sizeof(StaticObjectTemplate), CompareStaticObjectDefinitions);
     if (t->m_flags & 8) {
         if (variant == 0 && TLT_RESOURCE_DATA(TLTVariantObjectResource, t->m_contents)->hasAI.value != 0) {
-            StaticAIObjectSlotView* slot = g_pStaticAIObjectFreeList;
+            CTankObject* slot = g_pStaticAIObjectFreeList;
             if (!slot) {
                 DebugMsg("Static object factory memory is used up.  Unable to allocate hierobject with AI 0x%x\n", id);
                 return 0;
             }
-            g_pStaticAIObjectFreeList = slot->m_next;
+            g_pStaticAIObjectFreeList = (CTankObject*)slot->m_link;
             CTankObject* mem = (CTankObject*)slot;
             DebugMsg("Allocating static object CRC: %x, obj num %d, returned %x <<<a AIObj %x,%x>>>\n", id, variant, slot, id, slot);
             if (t->m_motionData)
@@ -582,8 +508,8 @@ CStaticObject* CStaticObjectFactory::AllocateStaticObject(int id, int variant) {
                 DebugMsg("Static object factory memory is used up.  Unable to allocate hierobject without AI 0x%x\n", id);
                 return 0;
             }
-            HierObjectSlotView* slot = g_pHierObjectFreeList;
-            g_pHierObjectFreeList = slot->m_next;
+            CHierObject* slot = g_pHierObjectFreeList;
+            g_pHierObjectFreeList = (CHierObject*)slot->m_link;
             DebugMsg("Allocating static object CRC: %x, obj num %d, returned %x <<<a Hier %x,%x>>>\n", id, variant, slot, id, slot);
             if (t->m_motionData)
                 object = (CStaticObject*)new (slot) CHierObject(t->GetMesh(), t->NumFrames(), t->TicksPerFrame(), t->m_motionData->count, t->m_motionData->ticks, t->m_motionData->transform, (CStaticObject::MotionFrame*)t->m_motionData->keys);
@@ -595,8 +521,8 @@ CStaticObject* CStaticObjectFactory::AllocateStaticObject(int id, int variant) {
             DebugMsg("Attachable static object factory memory is used up.  Unable to allocate object 0x%x\n", id);
             return 0;
         }
-        AttachableObjectSlotView* slot = g_pAttachableObjectFreeList;
-        g_pAttachableObjectFreeList = slot->m_next;
+        CAttachableObject* slot = g_pAttachableObjectFreeList;
+        g_pAttachableObjectFreeList = (CAttachableObject*)slot->m_link;
         DebugMsg("Allocating static object CRC: %x, obj num %d, returned %x <<<a Attach %x,%x>>>\n", id, variant, slot, id, slot);
         if (t->m_motionData)
             object = (CStaticObject*)new (slot) CAttachableObject(t->GetMesh(), t->NumFrames(), t->TicksPerFrame(), t->m_motionData->count, t->m_motionData->ticks, t->m_motionData->transform, (CStaticObject::MotionFrame*)t->m_motionData->keys);
@@ -609,7 +535,7 @@ CStaticObject* CStaticObjectFactory::AllocateStaticObject(int id, int variant) {
             if (g_iRecycledThrownObjectsIndex >= g_iMaxRecycledThrownObjects) {
                 int last = index > 0 ? index - 1 : g_iMaxRecycledThrownObjects - 1;
                 while (index != last) {
-                    if (g_pRecycledThrownObjectArray[index].m_deleted)
+                    if (g_pRecycledThrownObjectArray[index].deleted)
                         break;
                     index = index == g_iMaxRecycledThrownObjects - 1 ? 0 : index + 1;
                     g_iRecycledThrownObjectsIndex++;
@@ -624,12 +550,12 @@ CStaticObject* CStaticObjectFactory::AllocateStaticObject(int id, int variant) {
             slot = &g_pRecycledThrownObjectArray[index];
         } else {
             slot = g_pThrownObjectFreeList;
-            g_pThrownObjectFreeList = ((ThrownObjectSlotView*)slot)->m_next;
+            g_pThrownObjectFreeList = (CThrownObject*)((CThrownObject*)slot)->m_link;
         }
         DebugMsg("Allocating static object CRC: %x, obj num %d, returned %x <<<a Thrown %x,%x>>>\n", id, variant, slot, id, slot);
         object = (CStaticObject*)new (slot) CThrownObject(t->GetMesh(), t->NumFrames(), t->TicksPerFrame(), 0, 0, 0, 0, t->m_contents);
     } else {
-        StaticObjectSlotView* slot;
+        CStaticObject* slot;
         slot = PopFreeSlot();
         if (!slot) {
             DebugMsg("Static object factory memory is used up.  Unable to allocate object 0x%x\n", id);

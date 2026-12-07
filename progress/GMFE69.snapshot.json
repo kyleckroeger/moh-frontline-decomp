@@ -777,7 +777,7 @@
     "src/game/objcreate_setscript_anim.cpp": "ace41908a3beba7b5e8c650e2a9e2945dea2965930dc28415fd0a95449058f28",
     "src/game/objcreate_setscript_static.cpp": "6b00f96793b61876131038666b30f03adaf171a4d584d8c37e3ccc047179b331",
     "src/game/objcreate_setscript_volume.cpp": "12a3843e480d1d2090ce101d2718f0dc5195ec1cb8fe1af313a94a05700784d6",
-    "src/game/objcreate_swap.cpp": "cb00d45958b251a225eefabf7dc9d7c75a7c87e57e044c472774935ed413987a",
+    "src/game/objcreate_swap.cpp": "f2174cf03e4bd1005c4902d990cfba9e72c6235d2056e53f4ef36bd423624ad7",
     "src/game/objcreate_thrown.cpp": "91c3c5a1298ffbc3e268261abc69e9a0e8034d6f18b1e92121279d5850211e84",
     "src/game/objcreate_volumes.cpp": "625bfaa0f9a137812bf13c533bfbc279699b61db4a15aebca6e705be4d8500f1",
     "src/game/orient.cpp": "031b0d870db82013b99a554649dfe99038d03705b3309d14909ed0094ee43304",
@@ -915,7 +915,7 @@
     "src/game/static_obj_setpos.cpp": "f6fc26940bedcf548f6316e7920ccbcfd2626e210c694eb072372a01935ac5e2",
     "src/game/static_obj_type.cpp": "6b7278098f5702723d4b36876e5983e141ab208155fb56954cc639a9074551e8",
     "src/game/staticmesh.cpp": "520ccf4b88453a92c52e3097605ac46fe887c5f6cc495b03c516441616a884e1",
-    "src/game/staticobjfactory.cpp": "5570c8f85dc66f79700ce38471d58218666e71dbf5c47309e9acd422e66966bb",
+    "src/game/staticobjfactory.cpp": "ce75edbb7f0ab83adb8635bf70e38b64c86a1245b2e328b6d9b2b179958555f3",
     "src/game/staticobjfactory_helmet.cpp": "d15ec137e42962683dfcd7c1110745a18ef387a54509767a141fafae8fc1ff27",
     "src/game/staticobjfactory_patchmvd.cpp": "ddeca533ef08256cb1bca89d1436e05db2243fd40b8720b063ba319dfee4ffc7",
     "src/game/surfacetype.cpp": "0980ae612deffd493f127101341aacc673a4e9a3ebcc654a645c98710e5e2d61",
@@ -2230,7 +2230,7 @@
     "config/GMFE69/objcreate_setscript_anim.json": "98fa831afecabb1f604d6fd9127756aea9c0c1128eab78ece3b45f3d83e82f23",
     "config/GMFE69/objcreate_setscript_static.json": "7f6aa0a4dd09b665e2c8fea78b0032130ea88a1da82e4b7de172d2ddcb057dad",
     "config/GMFE69/objcreate_setscript_volume.json": "571b30b8077c9731ccee7bc9e0b29f726b868a3cca8b3db50655c4a37f1fd10a",
-    "config/GMFE69/objcreate_swap.json": "d5625098c14bd067f2ff1beb49972f19c3d17dd95c4b61841a8d9281e7e4a05d",
+    "config/GMFE69/objcreate_swap.json": "2b12f8fb808dc5e318c6708352fc78ed7286e5a84cc3316c5ca71bf3b806d8c3",
     "config/GMFE69/objcreate_thrown.json": "c17709f126e8d5a0282f71daaa7f5c3721543028371d911852396c7bf798726f",
     "config/GMFE69/objcreate_volumes.json": "6e7981bcef5447acf72ecd13d2cc96988fad2f19a271e740e65bc8e330112484",
     "config/GMFE69/odenotstub.json": "cde02d0bad08735240dc149deb947f684b59c706dfabe1fb3f4af2f61ebd0dd5",
@@ -2532,7 +2532,7 @@
     "config/GMFE69/static_obj_setpos.json": "da859465677c42b0edf114e43faec81aa074418367e3873bcc7e3d074bb6d13a",
     "config/GMFE69/static_obj_type.json": "3d1f950c45b8f945adb52fc2d1a0ec1fbaf277ad3a8d361d11bca85137e00949",
     "config/GMFE69/staticmesh.json": "1b637a1e6582534aaddf8b3bd922589474fc71aa2e68f030d57900fece2f2132",
-    "config/GMFE69/staticobjfactory.json": "ea6daa8b6aad3449662ed3981224adc69966f464830e150de43188599efb48b3",
+    "config/GMFE69/staticobjfactory.json": "8e718f98f38d94eee1a0e95f6805a4349cb082260ee05a82494e77a26ed12afc",
     "config/GMFE69/staticobjfactory_helmet.json": "dce819e16cb648b91246e20d62931d1df2ac1eaf72989befd8553540b0c79cff",
     "config/GMFE69/staticobjfactory_patchmvd.json": "12073d3ddf61e82637abfe72015695a36add93b82ddf48e9960f4f22295d63e8",
     "config/GMFE69/stimemul.json": "8daf6f44288a9589aaf8719ff8e636e2f4d7d00296603d9d8ce6bcbc2ff41088",
@@ -35634,8 +35634,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "d9eff8a046d2b4dc60e0b6e89983efb25cf8b5d57a1511e2441c3a51a7a98c19",
-      "linked_sha256": "e6a19f008a109a1c77af530d192cfbc59b9645ebe640e869242793d37ee6a0b9"
+      "object_sha256": "09b1bb0ecf9b9430db288265444c44c0574c3a208584bfb69366c6944158a40a",
+      "linked_sha256": "568fd2f8bc55f5bfcb732606ad4fee5303a252788308baf62fe9dc1483bce613"
     },
     {
       "id": "AIFilter_runaway",
@@ -42493,7 +42493,7 @@
       "discarded_functions": [
         "__dt__12MESHSLOTVIEWFv"
       ],
-      "object_sha256": "759ca35aee1ff1bb2bd71e3c4b2061488d6aa534eee18c91eac3c28b767507c8",
+      "object_sha256": "d04e467d50b5b1812ffff00e653f08d9518dbdf92b3c0137f9b8aa653816ff19",
       "extab_patches": [
         {
           "unit": "staticobjfactory",
@@ -42552,7 +42552,7 @@
           "original": "2500"
         }
       ],
-      "linked_sha256": "de073df31735497faa29c63320067f6747b02a7ac99f0d5a7a0559026496875e"
+      "linked_sha256": "c0b06a0b0ed72e6de33d16202c8bba6185b8133785d5e737d0b6cae511d2aa7e"
     },
     {
       "id": "smixer_slice",

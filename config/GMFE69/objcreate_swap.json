@@ -52,7 +52,7 @@
       "linked_offset": 8,
       "linked_size": 48,
       "stripped_objects": [
-        "@87"
+        "@114"
       ]
     },
     {
@@ -63,7 +63,7 @@
       "linked_offset": 12,
       "linked_size": 72,
       "stripped_objects": [
-        "@88"
+        "@115"
       ]
     }
   ],
@@ -98,12 +98,15 @@
     "Add__6CSceneFR10ISceneNode": "0x800dc21c",
     "AllocateBoxVolume__Fv": "0x8003c254",
     "AllocateStaticObject__20CStaticObjectFactoryFii": "0x800b386c",
+    "AsHierObject__10ISceneNodeFv": "0x8001afa0",
+    "AsHierTankObject__13CStaticObjectFv": "0x800201ec",
     "BSObjectTriggerEvent__FP8BSObjectUsPvP8BSObjectb": "0x8003a46c",
     "CreateBSObject__FPCcPP8BSObjectP10BSGO_BasicP20TriggerObject_structPPv": "0x8003a630",
     "ForceUpdateProximityTriggerStatus__FP10BSGO_Basicb": "0x8004618c",
     "GetFreeElement__35BSUtilObjectInstanceMemoryAllocatorFb": "0x8003bd90",
     "GetMatrix__11CQuaternionCFR7CMatrix": "0x80091c9c",
     "GetMotionData__20CStaticObjectFactoryFii": "0x800b34e0",
+    "GetScriptObject__13CStaticObjectCFv": "0x8001f824",
     "GetStaticMesh__20CStaticObjectFactoryFii": "0x800b35b8",
     "GetSubObject__11CHierObjectFi": "0x8009bd38",
     "Get_currentMission__10CShellMenuFv": "0x800e6ebc",
@@ -113,6 +116,7 @@
     "Init__11CHierObjectFP11CHierObjectiiiR8CVector3": "0x8009bd6c",
     "SetBasis__7CVolBoxF8CVector38CVector38CVector3": "0x800c5288",
     "SetCenter__7CVolBoxF8CVector3": "0x800c52bc",
+    "SetCollisionId__13CStaticObjectF7EClsnId": "0x8002ecd8",
     "SetDepth__7CVolBoxFf": "0x800c5258",
     "SetHeight__7CVolBoxFf": "0x800c5268",
     "SetLocalBoundingVolume__13CStaticObjectFQ210ISceneNode11EVolumeTypeP7IVolume": "0x800b1d38",
@@ -225,6 +229,10 @@
     }
   ],
   "weak_duplicates": [
+    "AsHierObject__10ISceneNodeFv",
+    "AsHierTankObject__13CStaticObjectFv",
+    "GetScriptObject__13CStaticObjectCFv",
+    "SetCollisionId__13CStaticObjectF7EClsnId",
     "__dt__7IVolumeFv"
   ]
 }
