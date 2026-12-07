@@ -808,6 +808,12 @@ The slot goes to mN2 (row 45's q1 lead, then row 32).
 pD2 done 12-07 (b711d8a0): port hand-off "Afternoon update", PortReadiness.md and pc-hazards.md refreshed. The slot goes
 to tA5: decision (cw), land.sh refuses when src/, config/ or include/ hold modified files outside the caller's paths.
 
+tA5 done 12-07 (53629a23): land.sh stops when src/, config/ or include/ hold other edits (cw).
+(dg) Paths with spaces: none exist in the repo; not fixed.
+(dh) The strictness is intended: in-place edits to src/config/include outside the lock block everyone's landings, so
+     agents work in their worktrees and apply only while holding the lock. No exemption.
+The slot is left free (re-proving changed drafts waits until a row is close to landing).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
