@@ -2370,3 +2370,7 @@ Left for the next hA agent (details: scratch/port1/hA9/notes.md):
   stays the header's `IMovingSceneNode*` with no cast at all (GetWorldLinearVelocity is a virtual call either way; the
   unit now compiles IMovingSceneNode's inline copy, a weak duplicate of Moh2's 0x8001ae80). Row and sweep-extent
   accessors are file-local helpers (ruling 11); SortKeyView stays a file-local record view. Stripped @labels relabelled.
+- hB8 batch 8: weaponfactory onto CWeapon.h (decision (a)): its CWeapon view's +0x24 m_next is CStaticObject's
+  m_link; the free/active lists store CWeapon* into it (implicit upcast) and read it back as `(CWeapon*)w->m_link`, the
+  DestroyWeapon walk takes `(CWeapon**)&current->m_link` (pointer casts, ruling 5; same bytes). Its own
+  EWeaponTypes went with the view. Verified.

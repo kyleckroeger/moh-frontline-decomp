@@ -92,10 +92,6 @@ unsigned long strlen(const char*);
 
 void* DWI_alloc(const char*, int, int);
 
-#ifndef GAME_EWEAPONTYPES
-#define GAME_EWEAPONTYPES
-enum EWeaponTypes {};
-#endif
 class ISceneNode;
 class CStaticMesh;
 class CStaticObject;
@@ -112,25 +108,13 @@ public:
 
 #include "game/WeaponProperties.h"
 
-class CWeapon {
-public:
-    void Shutdown();
-    CWeapon();
-    ~CWeapon();
-    void Init(EWeaponTypes, WeaponProperties_struct*, ISceneNode*, short);
-    static void* operator new[](unsigned long, char*);
-
-    unsigned char unknown000[36];
-    CWeapon* m_next;
-    unsigned char unknown028[728];
-};
+#include "game/CWeapon.h"
 
 class CStaticObjectFactory {
 public:
     static CStaticObject* AllocateStaticObject(int, int);
 };
 
-struct CStaticObject;
 // The file's globals in the original's section order.
 CStaticObject* g_pStaticObjectMuzzleFlashNPC;
 CStaticObject* g_pStaticObjectMuzzleFlashPlayer;
@@ -206,8 +190,8 @@ void CWeaponFactory::Init() {
     m_free = m_weapons;
     m_active = 0;
     for (int k = 0; k < 149; k++)
-        m_weapons[k].m_next = &m_weapons[k + 1];
-    m_weapons[149].m_next = 0;
+        m_weapons[k].m_link = &m_weapons[k + 1];
+    m_weapons[149].m_link = 0;
     m_loaded = true;
     g_pStaticObjectMuzzleFlashNPC = CStaticObjectFactory::AllocateStaticObject(-1332363775, -1);
     g_pStaticObjectMuzzleFlashPlayer = CStaticObjectFactory::AllocateStaticObject(-1372071268, -1);
@@ -219,8 +203,8 @@ void CWeaponFactory::Reset() {
     m_free = m_weapons;
     m_active = 0;
     for (int i = 0; i < 149; i++)
-        m_weapons[i].m_next = &m_weapons[i + 1];
-    m_weapons[149].m_next = 0;
+        m_weapons[i].m_link = &m_weapons[i + 1];
+    m_weapons[149].m_link = 0;
     g_pStaticObjectMuzzleFlashNPC = CStaticObjectFactory::AllocateStaticObject(-1332363775, -1);
     g_pStaticObjectMuzzleFlashPlayer = CStaticObjectFactory::AllocateStaticObject(-1372071268, -1);
 }
@@ -238,8 +222,8 @@ void CWeaponFactory::Shutdown() {
 
 CWeapon* CWeaponFactory::CreateWeapon(EWeaponTypes type, ISceneNode* owner, int index) {
     CWeapon* weapon = m_free;
-    m_free = weapon->m_next;
-    weapon->m_next = m_active;
+    m_free = (CWeapon*)weapon->m_link;
+    weapon->m_link = m_active;
     m_active = weapon;
     weapon->Init(type, &m_properties[type], owner, index);
     return weapon;
@@ -300,8 +284,8 @@ CWeapon* CWeaponFactory::CreateWeaponByCRC(int crc, ISceneNode* owner, int extra
         }
     }
     CWeapon* weapon = m_free;
-    m_free = weapon->m_next;
-    weapon->m_next = m_active;
+    m_free = (CWeapon*)weapon->m_link;
+    weapon->m_link = m_active;
     m_active = weapon;
     weapon->Init((EWeaponTypes)index, properties, owner, extra);
     return weapon;
@@ -312,11 +296,11 @@ void CWeaponFactory::DestroyWeapon(CWeapon* weapon) {
     CWeapon** link = &m_active;
     CWeapon* current = m_active;
     while (current != weapon) {
-        link = &current->m_next;
-        current = current->m_next;
+        link = (CWeapon**)&current->m_link;
+        current = (CWeapon*)current->m_link;
     }
-    *link = weapon->m_next;
-    weapon->m_next = m_free;
+    *link = (CWeapon*)weapon->m_link;
+    weapon->m_link = m_free;
     m_free = weapon;
 }
 

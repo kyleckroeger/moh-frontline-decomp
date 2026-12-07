@@ -933,7 +933,7 @@
     "src/game/viewport.cpp": "ae8c27814383dbca3ca9f09d1b5bae5a0c163dfcf22c314e2a0309454d93a905",
     "src/game/volume_query_test.cpp": "2551984cebb62f249ca162d0dfff7ac8c63be3616b4f93ea621c35d35784c2b1",
     "src/game/weapon.cpp": "a858ab1dc0a61e41c8ebe8376447806ad491373793b293b30e2499c6316ed88d",
-    "src/game/weaponfactory.cpp": "7f42e63f613e44948d2333f2555c7058914b5560c413027e0655925a8cf6fc76",
+    "src/game/weaponfactory.cpp": "d5bf7f2b0d8f9d45e06795a428ebd271bcdb0505c889ae38e52c112d8b1b62cf",
     "src/game/world_object.cpp": "b146a145e1d34681e3af70b495bf67118966ca4934ecd98a1247cf81e9644d0b",
     "src/game/world_volume.cpp": "19f85210c58e40fe2f73d9b00cccf6df0f21f5b051ddba73b35f5d7182a644b1",
     "src/msl/Gecko_ExceptionPPC_endcatch.cp": "9ab9d39fdc8e4ffb3b959f2909cf239d6d5621144e05648495775b2ab5e0fde5",
@@ -20466,7 +20466,7 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "c9d6920194167241b28d91604dea551b8c9fd6d18b670102b3d0de3ee310d85d",
+      "object_sha256": "bf73cec5197081c6aa7103530004ce2b02da45c38dc7a403e908007bb64da1ef",
       "extab_patches": [
         {
           "unit": "weaponfactory",
@@ -20477,7 +20477,7 @@
           "original": "2500"
         }
       ],
-      "linked_sha256": "80ac17ca6d2c35d963e3035e4fa0f445258f4988081324cb6df88ba68bf07594"
+      "linked_sha256": "585dcb8e3eed4560cd7f66f3fd569325f1679c20afe57ac98a52c6f21976a17a"
     },
     {
       "id": "weapon",
