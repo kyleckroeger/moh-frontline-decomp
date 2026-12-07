@@ -107,6 +107,9 @@ public:
     CPlayerObject* FindClosestPlayer(CVector3);
     bool VisitAllStaticObjects(dwi::IVisitor<ISceneNode>&);
 #ifdef GAME_ISCENENODE_H
+    // Whether either node of a pair is a bullet: no symbol, name inferred from scene_query and scene_fast, which
+    // inline it (ruling 11).
+    static bool InvolvesBullet(const UNodePair& p) { return p.nodes.first->AsBullet() || p.nodes.second->AsBullet(); }
     bool VisitAllNodesInVolume(dwi::IVisitor<ISceneNode>&, const IVolume&, ISceneNode::EVolumeType, bool);
 #endif
 

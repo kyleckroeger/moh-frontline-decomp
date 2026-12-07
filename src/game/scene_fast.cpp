@@ -54,33 +54,8 @@ namespace dwi {
 template <class I, class P> I find_if(I, I, P);
 }
 
-class CScene {
-public:
-    union UNodePair {
-        struct {
-            ISceneNode* first;
-            ISceneNode* second;
-            signed char order;
-        } nodes;
-        unsigned long long key;
-        unsigned char data[16];
-    };
+#include "game/CScene.h"
 
-    /* inferred inline helper */
-    static bool InvolvesBullet(const UNodePair& p) { return p.nodes.first->AsBullet() || p.nodes.second->AsBullet(); }
-    bool IsNodeInScene(const ISceneNode*) const;
-    CPlayerObject* GetPlayer(int) const;
-    bool DetectFastCollisions(float);
-    void SweepAllExtents();
-
-    ISceneNode* m_firstNode;
-    ISceneNode* m_node4;
-    CPlayerObject* m_players[4];
-    unsigned char unknown018[192];
-    dwi::fast_vec<UNodePair> m_pairs216;
-    dwi::fast_vec<UNodePair> m_pairs240;
-    dwi::vector<CCollision> m_collisions;
-};
 
 bool CScene::DetectFastCollisions(float dt) {
     UNodePair* aEnd;
@@ -93,10 +68,10 @@ bool CScene::DetectFastCollisions(float dt) {
     m_collisions.clear();
     SweepAllExtents();
     OSGetTick();
-    a = m_pairs216.m_data;
-    aEnd = m_pairs216.m_data + m_pairs216.m_size;
-    b = m_pairs240.m_data;
-    bEnd = m_pairs240.m_data + m_pairs240.m_size;
+    a = m_pairsX.m_data;
+    aEnd = m_pairsX.m_data + m_pairsX.m_size;
+    b = m_pairsY.m_data;
+    bEnd = m_pairsY.m_data + m_pairsY.m_size;
     while (a != aEnd && b != bEnd) {
         if (a->key == b->key) {
             if (InvolvesBullet(*a)) {

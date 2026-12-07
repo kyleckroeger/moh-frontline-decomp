@@ -2781,3 +2781,9 @@ CMemoryCard.h; CShellMenu.h with 39 of 75 own views. Left, in order of value:
   objects; the two extra .sdata2 doubles (0.5, 3.0) from the weak copies sit after the pooled items, so the
   pool references keep their offsets (scratch/port1/hA12/repool.py remaps them when they don't). hA11's WIP had
   renamed the zoom turn scale (+0x3188) to m_flashScale; it is m_zoomTurnScale.
+- hA12 batch 4: CScene own views 17 -> 11. scene_query and scene_fast onto CScene.h, which gains the static inline
+  InvolvesBullet (either node of a UNodePair is a bullet; ruling 11, name and body from both views; behind
+  GAME_ISCENENODE_H like VisitAllNodesInVolume, since it calls ISceneNode::AsBullet); bsbifunc_grenade,
+  objcreate_collvol, objcreate_german (@N relabelled, (p)) and bsbifunc_setobjinfo (CPlayerObject.h; its view's
+  GetPlayer returned ISceneNode*, so the script object is read through `static_cast<ISceneNode*>(...)`, decision (n):
+  the original made a virtual call) onto CScene.h. header_change: 79 CScene.h users unchanged.

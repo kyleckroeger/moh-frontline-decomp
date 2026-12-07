@@ -3167,3 +3167,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hA12] scene_visit onto the shared headers (FindExclusion/Matches z3; CStaticObject::IsMoving)
 2026-12-07 [port hB9] CShellMenu.h: 39 of 75 own views moved
 2026-12-07 [port hA12] player_beginupdate onto the shared headers (pragma under (at); 14 weak dups)
+2026-12-07 [port hA12] 6 units onto CScene.h (InvolvesBullet inline)

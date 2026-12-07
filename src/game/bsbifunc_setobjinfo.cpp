@@ -50,12 +50,9 @@ struct AIObjectView {
 
 class CPlayerObject;
 
-class CScene {
-public:
-    ISceneNode* GetPlayer(int) const;
+#include "game/CPlayerObject.h"
+#include "game/CScene.h"
 
-    unsigned char unknown000[328];
-};
 
 extern CScene g_scene;
 
@@ -77,7 +74,7 @@ void BIFunc_SetObjInfo(int** stack, void* object) {
 
     switch (which) {
     case 2: {
-        BSObject* script = g_scene.GetPlayer(0)->GetScriptObject();
+        BSObject* script = static_cast<ISceneNode*>(g_scene.GetPlayer(0))->GetScriptObject();
 
         if (script) {
             MOH_mechanic_Struct* core = (MOH_mechanic_Struct*)script->trigger->core; // the player's record

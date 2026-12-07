@@ -150,12 +150,8 @@ int CreateBSObject(const char*, BSObject**, BSGO_Basic*, TriggerObject_struct*, 
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 void ForceUpdateProximityTriggerStatus(BSGO_Basic*, bool);
 
-class CScene {
-public:
-    void Add(ISceneNode&);
-    ISceneNode* GetPlayer(int) const;
-    unsigned char unknown[0x4850];
-};
+#include "game/CScene.h"
+
 extern CScene g_scene;
 
 struct NonVisDestructView {
