@@ -23,8 +23,6 @@
 // written for this view; all four include guards predefined). The unit is compiled
 // -inline auto,deferred, which emits the functions in reverse source order, so they are
 // written last to first.
-#define GAME_CMATRIX_H
-#define GAME_ISCENENODE_H
 #define GAME_IMOVINGSCENENODE_H
 #include "game/msl_sqrtf.h"
 
@@ -32,29 +30,8 @@
 #include "game/CVector3.h"
 
 
-class CMatrix {
-public:
-    CMatrix() {
-        if (!s_ClassInit)
-            InitClass();
-    }
-    static void InitClass();
-    static bool s_ClassInit;
-    void Ident();
-    void BuildTrans(CVector3);
-    void BuildRotX(float);
-    void RotateY(float);
-    void RotateZ(float);
-    void Multiply(const CMatrix&, const CMatrix&);
-    const CVector3& GetRow(int i) const { return *(const CVector3*)m[i]; }
-    CVector3 GetPos() const { return *(const CVector3*)m[3]; }
-    void SetPos(CVector3);
-    void SetFront(CVector3);
-    void SetRight(CVector3);
-    void SetUp(CVector3);
+#include "game/CMatrix.h"
 
-    float m[4][4];
-} __attribute__((aligned(16)));
 
 class CCollision;
 class CDrawContext;
@@ -74,102 +51,15 @@ class IMovingSceneNode;
 class IVolume;
 struct BSObject;
 
-enum EClsnId {};
 
-class IDestructible {
-public:
-    IDestructible() {}
-    virtual void MarkForDestruction(int);
-    virtual ~IDestructible() {}
-    virtual void Destroy() {}
-};
 
-class ISubject : public IDestructible {
-public:
-    ISubject() {}
-    virtual void MarkForDestruction(int);
-    virtual ~ISubject();
-};
 
-class IObserver : public ISubject {
-public:
-    IObserver() {}
-    virtual ~IObserver();
-};
 
-class ISceneNode : public IObserver {
-public:
-    enum EVolumeType {};
-    struct SExtent {
-        SExtent() {}
 
-        ISceneNode* node;
-        bool start;
-        unsigned char unknown5[11];
-    };
 
-    ISceneNode() : data04(0), data08(0), data0c(0), data10(0), data14(0), data18(0), data1c(0), data20(0) {}
-    virtual ~ISceneNode() {}
-    virtual void BeginUpdate(float) {}
-    virtual void UpdateAI(float) {}
-    virtual void CommitAI() {}
-    virtual void ConstrainVelocity() {}
-    virtual void AttemptUpdate(float) {}
-    virtual void OnCollision(const CCollision&) {}
-    virtual void CommitUpdate() {}
-    virtual void Draw(CDrawContext&) {}
-    virtual IVolume* GetLocalBoundingVolume(EVolumeType) const { return 0; }
-    virtual IVolume* GetWorldBoundingVolume(EVolumeType) const { return 0; }
-    virtual void GetTMLocalToWorld(CMatrix& matrix) const { matrix.Ident(); }
-    virtual void GetPosition(CVector3& position) const { position.d.v[0] = position.d.v[1] = position.d.v[2] = 0.0f; }
-    virtual void GetRightward(CVector3& direction) const { direction.Set(1.0f, 0.0f, 0.0f); }
-    virtual void GetForward(CVector3& direction) const { direction.Set(0.0f, 1.0f, 0.0f); }
-    virtual void GetUpward(CVector3& direction) const { direction.Set(0.0f, 0.0f, 1.0f); }
-    virtual bool IsVisible(CDrawContext&) const { return false; }
-    virtual bool IsDrawEnabled() const { return false; }
-    virtual EClsnId GetCollisionId() const { return (EClsnId)-1; }
-    virtual void SetCollisionId(EClsnId) {}
-    virtual BSObject* GetScriptObject() const { return 0; }
-    virtual void TriggerScriptEvent(int, void*, bool) {}
-    virtual void HandleBulletCollision(CBullet*, const CCollision&) {}
-    virtual IMovingSceneNode* AsMovingNode() { return 0; }
-    virtual const IMovingSceneNode* AsMovingNode() const { return 0; }
-    virtual CStaticObject* AsStaticObject() { return 0; }
-    virtual const CStaticObject* AsStaticObject() const { return 0; }
-    virtual CHierObject* AsHierObject() { return 0; }
-    virtual const CHierObject* AsHierObject() const { return 0; }
-    virtual CWorldObject* AsWorldObject() { return 0; }
-    virtual const CWorldObject* AsWorldObject() const { return 0; }
-    virtual CAnimObject* AsAnimObject() { return 0; }
-    virtual const CAnimObject* AsAnimObject() const { return 0; }
-    virtual CSoldierObject* AsSoldierObject() { return 0; }
-    virtual const CSoldierObject* AsSoldierObject() const { return 0; }
-    virtual CPlayerObject* AsPlayerObject() { return 0; }
-    virtual const CPlayerObject* AsPlayerObject() const { return 0; }
-    virtual CPlayerWeaponObject* AsPlayerWeaponObject() { return 0; }
-    virtual const CPlayerWeaponObject* AsPlayerWeaponObject() const { return 0; }
-    virtual CAnimatedPlayerObject* AsAnimatedPlayerObject() { return 0; }
-    virtual const CAnimatedPlayerObject* AsAnimatedPlayerObject() const { return 0; }
-    virtual CLight* AsLight() { return 0; }
-    virtual const CLight* AsLight() const { return 0; }
-    virtual CBullet* AsBullet() { return 0; }
-    virtual const CBullet* AsBullet() const { return 0; }
-    virtual CCollisionVolume* AsCollisionVolume() { return 0; }
-    virtual const CCollisionVolume* AsCollisionVolume() const { return 0; }
-    virtual CAIDoodad* GetAIDoodad() { return 0; }
-    virtual const CAIDoodad* GetAIDoodad() const { return 0; }
-    virtual void SetAttachedLight(CLight*, CVector3) {}
-    virtual CLight* GetAttachedLight() const { return 0; }
 
-    int data04;
-    int data08;
-    int data0c;
-    int data10;
-    int data14;
-    int data18;
-    int data1c;
-    int data20;
-};
+#include "game/ISceneNode.h"
+
 
 struct BPDLightVolume;
 
@@ -209,7 +99,6 @@ class CThrownBullet;
 class CProjectileBullet;
 class CAIDoodad;
 enum EScriptBulletType {};
-enum ESubjectEvent {};
 struct TriggerObject_struct;
 
 extern CScene g_scene;
@@ -979,10 +868,10 @@ void CThrownBullet::AttemptUpdate(float elapsed) {
         CVector3 min;
         CVector3 max;
         m_worldVolume.GetExtents(min, max);
-        ((SExtentView*)data0c)->m_value = min.d.v[0] - CONTACT_EPSILON;
-        ((SExtentView*)data14)->m_value = min.d.v[1] - CONTACT_EPSILON;
-        ((SExtentView*)data10)->m_value = CONTACT_EPSILON + max.d.v[0];
-        ((SExtentView*)data18)->m_value = CONTACT_EPSILON + max.d.v[1];
+        ((SExtentView*)m_extentMinX)->m_value = min.d.v[0] - CONTACT_EPSILON;
+        ((SExtentView*)m_extentMinY)->m_value = min.d.v[1] - CONTACT_EPSILON;
+        ((SExtentView*)m_extentMaxX)->m_value = CONTACT_EPSILON + max.d.v[0];
+        ((SExtentView*)m_extentMaxY)->m_value = CONTACT_EPSILON + max.d.v[1];
     }
 }
 

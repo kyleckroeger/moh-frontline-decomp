@@ -23,14 +23,7 @@
 
 #include "game/CVector3.h"
 
-/* Inferred: the database box record. */
-struct CDBBox {
-    float width;
-    float depth;
-    float height;
-    float basis[3][3];
-    float center[3];
-};
+#include "game/CDBFile.h"
 
 #include "game/CVolBox.h"
 

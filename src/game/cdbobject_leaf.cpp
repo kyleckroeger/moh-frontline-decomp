@@ -93,7 +93,6 @@ extern "C" void MEM_free(void*);
 #include "game/CVolBox.h"
 
 
-struct CDBBox;
 
 #include "game/CCDBVolBox.h"
 
@@ -194,7 +193,7 @@ template <class T>
 __declspec(weak) int CCDBObject::TestCDBLeafNodeCollision(const CDBLeafNode& leaf, const T& volume, CCollision& collision, bool flag,
                                                          dwi::fast_vec<CDBTriGroup*>& groups) const {
     OSGetTick();
-    CCDBVolBox box(*(const CDBBox*)leaf.m_box);
+    CCDBVolBox box(leaf.m_box);
     int result = box.TestCollision(volume, collision, false);
     if (result != 1) {
         for (int i = 0; i < leaf.m_groupCount; i++) {

@@ -56,7 +56,6 @@ public:
 #include "game/CVolBox.h"
 
 
-struct CDBBox;
 
 /* CCDBVolBox declares an override defined elsewhere first so its table is not
    emitted here. */
@@ -131,7 +130,7 @@ inline I find(I first, I last, const T& value) {
    tested against the sphere, then each triangle of its tri groups; touching
    triangles not yet listed are appended, until the vector is full. */
 inline void GetLeafTris(const CDBLeafNode& leaf, dwi::fast_vec<const CDBTri*>& tris, const CVolSphere& sphere) {
-    CCDBVolBox box(*(const CDBBox*)leaf.m_box);
+    CCDBVolBox box(leaf.m_box);
     CCollision collision;
     if (box.TestCollision(sphere, collision, false) != 1) {
         for (int i = 0; i < leaf.m_groupCount; i++) {

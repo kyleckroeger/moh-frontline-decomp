@@ -74,8 +74,18 @@ struct CDBPlane {
     float m_d;
 };
 
+// A leaf's bounding box: half extents, the three axes and the centre (60 bytes; named by
+// __ct__10CCDBVolBoxFRC6CDBBox; the leaf walkers build a CCDBVolBox from it). Field names inferred.
+struct CDBBox {
+    float width;
+    float depth;
+    float height;
+    float basis[3][3];
+    float center[3];
+};
+
 struct CDBLeafNode : CDBNode {
-    unsigned char m_box[60];
+    CDBBox m_box;
     int m_groupCount;
     GAME_PTR32(CDBTriGroup) m_groups[1];
 };

@@ -103,10 +103,10 @@ public:
     CharSkel_t* m_skeleton;
     CDMesh* m_mesh;
     CDMesh* m_mesh2;
-    void* m_texture;
+    CTexture* m_texture;
     unsigned char m_bodyPart;
     unsigned char unknown11[3];
-    void* m_texture2;
+    CTexture* m_texture2;
     CStaticMesh* m_staticMesh;
     unsigned char unknown1c[4];
     CVector3 m_helmetOffset;
@@ -121,121 +121,16 @@ public:
     unsigned char unknown4c[4];
 };
 
-class CAnimated {
-public:
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void SetSkeleton(CharSkel_t*);
-    void BindMesh(CDMesh*);
-};
+#include "game/CAnimObject.h"
 
-class CAnimObject {
-public:
-    CAnimObject();
-    virtual void vf008();
-    virtual void vf00c();
-    virtual void vf010();
-    virtual void vf014();
-    virtual void vf018();
-    virtual void vf01c();
-    virtual void vf020();
-    virtual void vf024();
-    virtual void vf028();
-    virtual void vf02c();
-    virtual void vf030();
-    virtual void vf034();
-    virtual void vf038();
-    virtual void vf03c();
-    virtual void vf040();
-    virtual void vf044();
-    virtual void vf048();
-    virtual void vf04c();
-    virtual void vf050();
-    virtual void vf054();
-    virtual void vf058();
-    virtual void vf05c();
-    virtual void vf060();
-    virtual void vf064();
-    virtual void vf068();
-    virtual void vf06c();
-    virtual void vf070();
-    virtual void vf074();
-    virtual void vf078();
-    virtual void vf07c();
-    virtual void vf080();
-    virtual void vf084();
-    virtual void vf088();
-    virtual void vf08c();
-    virtual void vf090();
-    virtual void vf094();
-    virtual void vf098();
-    virtual void vf09c();
-    virtual void vf0a0();
-    virtual void vf0a4();
-    virtual void vf0a8();
-    virtual void vf0ac();
-    virtual void vf0b0();
-    virtual void vf0b4();
-    virtual void vf0b8();
-    virtual void vf0bc();
-    virtual void vf0c0();
-    virtual void vf0c4();
-    virtual void vf0c8();
-    virtual void vf0cc();
-    virtual void vf0d0();
-    virtual void vf0d4();
-    virtual void vf0d8();
-    virtual void vf0dc();
-    virtual void vf0e0();
-    virtual void vf0e4();
-    virtual void vf0e8();
-    virtual void vf0ec();
-    virtual void vf0f0();
-    virtual void vf0f4();
-    virtual void vf0f8();
-    virtual void vf0fc();
-    virtual void vf100();
-    virtual void vf104();
-    virtual void vf108();
-    virtual void vf10c();
-    virtual void vf110();
-    virtual void vf114();
-    virtual void vf118();
-    virtual void vf11c();
-    virtual void vf120();
-    virtual void Init();
-    void BindLocationCollision(CObjLocationCollisionData*, CObjLocationCollisionMap*);
-    void SetNodeState(long, long);
 
-    unsigned char unknown004[40];
-    CAnimObject* m_next;
-    CAnimated m_animated;
-};
 
-class CSoldierObject : public CAnimObject {
-public:
-    CSoldierObject();
-    void AttachMesh(CStaticMesh*, char*, int);
-    void SetHelmetOffset(CVector3&);
 
-    unsigned char unknown034[12656 - 52];
-    CAnimated m_head;
-};
+#include "game/CSoldierObject.h"
 
-class CAnimatedPlayer : public CSoldierObject {
-public:
-    CAnimatedPlayer();
-};
+#include "game/CAnimatedPlayer.h"
 
-class CPlayerWeaponObject : public CAnimObject {
-public:
-    CPlayerWeaponObject();
-    void SetWeaponName(const char*);
-};
+#include "game/CPlayerWeaponObject.h"
 
 #include "game/CAnimObjectFactory.h"
 
@@ -246,18 +141,18 @@ public:
 #define INIT_SOLDIER(object_, entry) \
     CSoldierObject* object = (CSoldierObject*)object_; \
     object->m_head.BindMesh(entry->m_mesh2); \
-    object->m_head.SetSkeleton(entry->m_skeleton); \
-    AT(int, object, 17104) = entry->m_value30; \
+    object->m_head.BindSkeleton(entry->m_skeleton); \
+    object->m_morphTarget = entry->m_value30; \
     object->SetNodeState(1, entry->m_value34); \
     object->AttachMesh(entry->m_staticMesh, "head", 0); \
     object->SetHelmetOffset(entry->m_helmetOffset); \
-    AT(void*, object, 12596) = entry->m_texture; \
-    AT(void*, object, 12600) = entry->m_texture2; \
-    AT(unsigned char, object, 12604) = entry->m_bodyPart; \
+    object->m_modelTexture = entry->m_texture; \
+    object->m_headTexture = entry->m_texture2; \
+    object->m_modelTextureFlag = entry->m_bodyPart; \
     if (TLT_RESOURCE_DATA(TLTAnimObjectResource, entry->m_contents)->helmet.value) { \
-        AT(float, object, 17324) = (float)TLT_RESOURCE_DATA(TLTAnimObjectResource, entry->m_contents)->helmetDamagePercent.value / 100.0f; \
-        AT(int, object, 17320) = TLT_RESOURCE_DATA(TLTAnimObjectResource, entry->m_contents)->helmetChance.value; \
-        AT(int, object, 17316) = TLT_RESOURCE_DATA(TLTAnimObjectResource, entry->m_contents)->helmetValue.value;
+        object->m_helmetDamageScale = (float)TLT_RESOURCE_DATA(TLTAnimObjectResource, entry->m_contents)->helmetDamagePercent.value / 100.0f; \
+        object->m_helmetChance = TLT_RESOURCE_DATA(TLTAnimObjectResource, entry->m_contents)->helmetChance.value; \
+        object->m_helmetValue = TLT_RESOURCE_DATA(TLTAnimObjectResource, entry->m_contents)->helmetValue.value;
 
 void CAnimObjectFactory::SetLargestObjectSize(int size) {
     if (size & 15)
@@ -266,7 +161,7 @@ void CAnimObjectFactory::SetLargestObjectSize(int size) {
 }
 
 void CAnimObjectFactory::ReleaseObject(CAnimObject* object) {
-    object->m_next = m_free;
+    object->m_freeNext = m_free;
     m_free = object;
 }
 
@@ -274,7 +169,7 @@ CAnimObject* CAnimObjectFactory::AllocateObject(unsigned long id, EObjectClass t
     CAnimObject* object = 0;
     if (m_free) {
     CAnimObject* memory = m_free;
-    m_free = m_free->m_next;
+    m_free = m_free->m_freeNext;
     object = memory;
     CAnimObjDef key;
     key.m_id = id;
@@ -345,8 +240,8 @@ CAnimObject* CAnimObjectFactory::AllocateObject(unsigned long id, EObjectClass t
     }
     CAnimObject* object0 = object;
     object->Init();
-    object->m_animated.SetSkeleton(entry->m_skeleton);
-    object->m_animated.BindMesh(entry->m_mesh);
+    object->m_skinned.BindSkeleton(entry->m_skeleton);
+    object->m_skinned.BindMesh(entry->m_mesh);
     object->BindLocationCollision(entry->m_collisionData, entry->m_collisionMap);
     if (type == 1) {
         INIT_SOLDIER(object0, entry)
@@ -571,10 +466,10 @@ void CAnimObjectFactory::Reset() {
     for (int i = 0; i < m_maxObjects - 1; i++) {
         cur = obj;
         obj = (CAnimObject*)((char*)obj + m_objectSize);
-        cur->m_next = obj;
+        cur->m_freeNext = obj;
         last = obj;
     }
-    last->m_next = 0;
+    last->m_freeNext = 0;
 }
 
 void CAnimObjectFactory::Init(unsigned long maxObjects, char*) {
@@ -626,10 +521,10 @@ void CAnimObjectFactory::Init(unsigned long maxObjects, char*) {
     for (int i = 0; i < m_maxObjects - 1; i++) {
         cur = obj;
         obj = (CAnimObject*)((char*)obj + m_objectSize);
-        cur->m_next = obj;
+        cur->m_freeNext = obj;
         last = obj;
     }
-    last->m_next = 0;
+    last->m_freeNext = 0;
 }
 
 CAnimObjectFactory::CAnimObjectFactory() {

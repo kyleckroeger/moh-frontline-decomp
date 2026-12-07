@@ -11,10 +11,8 @@
 // functions and classes are named by the mangled symbols; ISceneNode is
 // declared with its virtual functions in the order of __vt__10ISceneNode
 // (GetPosition at +64, GetRightward at +68, AsSoldierObject at +148); the
-// vector view (four floats with an inline constructor), the sound information
-// view (its first two words a pair, copied together), the soldier view (the
-// structure at +12608), the result union, the boolean argument helper and the
-// built-in record view are inferred.
+// sound information record (CSoldierObject.h's CSoldierSoundInfo at +0x3140),
+// the result union and the boolean argument helper are inferred.
 class CCollision;
 class CDrawContext;
 class CMatrix;
@@ -28,29 +26,7 @@ class CSoldierObject;
 
 
 
-struct SoundInfoPairView {
-    int unknown00;
-    int unknown04;
-};
-
-struct SoundInfoView {
-    SoundInfoPairView unknown00;
-    int unknown08;
-    int unknown0c;
-    float unknown10;
-    int unknown14;
-    int unknown18;
-    int unknown1c;
-};
-
-class CSoldierObject {
-public:
-    void EjectHelmet(CVector3*);
-    void SetHeadTrackPlayer(bool, int);
-
-    unsigned char unknown0000[12608];
-    SoundInfoView m_soundInfo;
-};
+#include "game/CSoldierObject.h"
 
 union BSValueView {
     int i;
@@ -99,7 +75,7 @@ void BIFunc_GetNoiseInfo(int** stack, void* object) {
 }
 
 void BIFunc_SetMySoundInfoStruct(int** stack, void* object) {
-    SoundInfoView* info = *(SoundInfoView**)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
+    CSoldierSoundInfo* info = *(CSoldierSoundInfo**)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
     ((ISceneNode*)object)->AsSoldierObject()->m_soundInfo = *info;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }

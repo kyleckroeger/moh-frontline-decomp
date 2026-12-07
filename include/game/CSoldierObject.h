@@ -38,6 +38,25 @@ class CLight;
 
 enum EMoodType {};
 
+// The 32-byte sound information record a script copies into a soldier and reads back by address
+// (bsbifunc_soundinfo: BIFunc_SetMySoundInfoStruct/GetMySoundInfoStruct). Inferred from that copy (memberwise: the
+// first 12 bytes as words, so a nested plain 3-float record; +0x10 as a float; the rest as words) and from
+// Soldier_object_cleanup, which zeroes the three floats and the words and sets +0x1c to 1. Names are placeholders.
+struct CSoldierSoundInfoVector {
+    float x;
+    float y;
+    float z;
+};
+
+struct CSoldierSoundInfo {
+    CSoldierSoundInfoVector m_vector;  // +0x00
+    int m_value0c;
+    float m_value10;
+    int m_value14;
+    int m_value18;                     // not written by any matched unit
+    int m_value1c;
+};
+
 class CSoldierObject : public CAnimObject {
 public:
     CSoldierObject();
@@ -156,14 +175,7 @@ public:
     CTexture* m_headTexture;
     char m_modelTextureFlag;
     unsigned char unknown313d[3];
-    float m_value3140;                      // +0x3140
-    float m_value3144;
-    float m_value3148;
-    int m_value314c;
-    float m_value3150;                      // +0x3150
-    int m_value3154;
-    unsigned char unknown3158[4];
-    int m_value315c;
+    CSoldierSoundInfo m_soundInfo;          // +0x3140
     bool m_flag3160;                        // +0x3160
     bool m_noExplosionPush;
     unsigned char unknown3162[14];
@@ -214,7 +226,7 @@ public:
     CVolSphere m_localVolume2;              // +0x4360
     CVolSphere m_worldVolume2;              // +0x4380
     int m_voice;                            // +0x43a0
-    int m_value43a4;
+    int m_helmetValue;                      // +0x43a4 (name from AnimObjFactory: the TLT helmetValue)
     int m_helmetChance;
     float m_helmetDamageScale;
     bool m_fading;                          // +0x43b0

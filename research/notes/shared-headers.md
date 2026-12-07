@@ -3942,3 +3942,23 @@ cdbgeom's: the destructor and TestCollision(const CVolBox&) keep in-class bodies
   defined in cdbgeom_volbox_ctor (CDBFile.h's CDBLeafNode m_box[60] is the same 60-byte record).
 - try_header gotcha: for a unit that defines a header class's members out of line, try_header's moved copy can drop
   those definitions (cdbgeom_volbox lost its five TestCollision bodies); check the moved copy's diff.
+
+### AnimObjFactory onto the soldier headers; CSoldierSoundInfo; bsbifunc_soundinfo (hA15, 2026-12-07)
+- AnimObjFactory: its CAnimated/CAnimObject/CSoldierObject/CAnimatedPlayer/CPlayerWeaponObject views go (CAnimObject.h,
+  CSoldierObject.h, CAnimatedPlayer.h, CPlayerWeaponObject.h). Its view names map to the headers': SetSkeleton is
+  CAnimated::BindSkeleton (table slot +0x20; the call stays virtual), m_animated is m_skinned (+0x30), the free-list
+  m_next is m_freeNext. The raw AT() offsets are now header fields (m_morphTarget, m_modelTexture, m_headTexture,
+  m_modelTextureFlag, m_helmetChance, m_helmetDamageScale); CAnimObjDef's textures are CTexture*. +0x4430 (inside
+  m_shadow) stays a raw offset.
+- CSoldierObject.h: m_value43a4 is m_helmetValue (AnimObjFactory writes the TLT helmetValue there, decision (c)).
+- CSoldierObject.h: the eight m_value3140..m_value315c fields are one 32-byte record, `CSoldierSoundInfo m_soundInfo`
+  (+0x3140), which the scripts copy in and read back by address (bsbifunc_soundinfo). Its copy is memberwise: the
+  first 12 bytes as words (a nested plain 3-float record, CSoldierSoundInfoVector, which Soldier_object_cleanup zeroes
+  as floats), +0x10 as a float, the rest as words. Type and member names are placeholders. Soldier_object_cleanup and
+  CAnimatedPlayer.h's inline constructor spell the fields through it; header_change: 45 includers byte-exact, 0
+  relabelled. bsbifunc_soundinfo drops its SoundInfoView/CSoldierObject views.
+- CDBFile.h: CDBBox (named by __ct__10CCDBVolBoxFRC6CDBBox) moves there from cdbgeom_volbox_ctor, and CDBLeafNode's
+  `unsigned char m_box[60]` is typed `CDBBox m_box`; cdbobject_leaf/_intersect build their CCDBVolBox from
+  `leaf.m_box` without the byte-array cast. 11 CDBFile.h includers byte-exact.
+- thrownbullet onto CMatrix.h and ISceneNode.h (its data0c/10/14/18 are m_extentMinX/MaxX/MinY/MaxY; relabelled, (p)).
+  Its IMovingSceneNode, CAIFilterObject and BSGO_Dummy ((bc)) views stay.
