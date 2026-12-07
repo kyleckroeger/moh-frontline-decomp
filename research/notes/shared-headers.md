@@ -3579,3 +3579,18 @@ objcreate_thrown, player_weapon_object_head (CStaticObject::SetCollisionId's wea
 player_commit (SetCollisionId, SetPosition and BeginUpdate called through IMovingSceneNode, decision (n): the original
 emits ISceneNode/IMovingSceneNode's weak copies there). Left: thrown_obj and Soldier_object_attach (own CVector3,
 question 17), staticobjfactory (own placement new, with CHierObject's leftovers).
+
+### CPublisher fragments, dwi_prime_list (hB12, 2026-12-07, decision (bk))
+Evidence: the original has 25 local copies of dwi_prime_list__3dwi, one per file (Moh2.cpp, publisher.cpp, ...), and
+none in static_obj.cpp, thrownbullet.cpp or mainloop.cpp; CW emits the header's static table even unreferenced, so
+the table stays a static in DwiHashMap.h. A fragment of a file that holds a copy, other than the one placing it,
+compiles the table too and pools it at the file's copy (`pooled_sections` .rodata with a pool reference, as
+publisher_reset already did). Moved: publisher_reset and publisher_publish onto CPublisher.h/DwiHashMap.h.
+DwiHashMap.h gains view-only inlines from publisher_publish (iterator(), iterator::Differs, find_next) and CPublisher.h
+an inline SItem() (the header's erase default-constructs its value; publisher_publish's own copy-constructing erase
+was the same code with it; PathNodeList_erase needs the default-then-assign form). Both headers' 23 other includers
+exact. publisher_publish no longer explicitly instantiates the map: the implicit instance lands at the unit's end as
+before. Left: publisher_setsubject (IObserver::SetSubject is a member template the shared IObserver in ISceneNode.h
+lacks), publisher (defines ISubject/IObserver; ISceneNode.h's ISubject lacks NotifyObservers and declares
+IDestructible::Destroy inline), static_obj_setlight, thrownbullet, mainloop: their original files have no table, so
+they can't include DwiHashMap.h; their CPublisher views declare only the static functions (no layout).

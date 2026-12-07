@@ -4,13 +4,14 @@
 // each matching subscription is called and erased and the search starts over.
 // It is followed by the weak instance of
 // dwi::hash_map<ISubject*, CPublisher::SItem>::erase (PublishEvent is its
-// first user; the explicit instantiation emits it at the end of the unit),
+// first user; CW instantiates the header's template at the end of the unit),
 // which closes the hole left by the erased bucket by pulling forward entries
 // of the same home bucket (open addressing with linear probing), then
 // re-inserts every entry of the rest of the cluster. CPublisher, its SItem,
 // ISubject, IObserver and the dwi::hash_map template and its iterator are
-// named by the mangled symbols (hash_map<ISubject*, CPublisher::SItem>); the
-// members are the views of publisher_reset.cpp, and the map's members, the
+// named by the mangled symbols (hash_map<ISubject*, CPublisher::SItem>); they
+// come from game/CPublisher.h and game/DwiHashMap.h (the file's prime table is
+// publisher_reset's, pooled here), and the map's members, the
 // iterator's members and SItem's constructor are inline (the names of find,
 // find_next, Hash, Next, insert, IsValid and Differs are inferred).
 // PublishEvent's second loop tests its end as 'end().Differs(it)' (end() as
@@ -18,140 +19,9 @@
 // colours that iterator after the subject and the event, which this order of
 // the inline temporaries gives ('it != end()' colours the iterator first).
 // The rest of the file is not part of this unit.
-class ISubject;
-class IObserver;
-enum ESubjectEvent {};
-
-namespace dwi {
-template <class K, class V>
-class hash_map {
-public:
-    struct value_type {
-        K first;
-        V second;
-    };
-
-    class iterator {
-    public:
-        iterator() {}
-        iterator(value_type* p) : m_p(p) {}
-        iterator(const iterator& o) : m_p(o.m_p) {}
-        bool IsValid() const { return !((int)m_p->first == -1 || (int)m_p->first == -2); }
-        iterator& operator++() {
-            while ((int)(++m_p)->first == -1)
-                ;
-            return *this;
-        }
-        bool operator!=(const iterator& other) const { return m_p != other.m_p; }
-        bool Differs(const iterator& other) const { return other.m_p != m_p; }
-        value_type* operator->() const { return m_p; }
-        value_type* m_p;
-    };
-
-    int Hash(K key) const { return (unsigned long)key % m_size; }
-    value_type* Next(value_type* p) const {
-        if (++p == m_data + m_size)
-            p = m_data;
-        return p;
-    }
-
-    iterator find(K key) {
-        if (m_count == 0)
-            return end();
-        value_type* p = m_data + (unsigned long)key % m_size;
-        while ((int)p->first != -1) {
-            if (p->first == key)
-                return iterator(p);
-            if (++p == m_data + m_size)
-                p = m_data;
-        }
-        return end();
-    }
-
-    iterator find_next(iterator it) {
-        if (m_count == 0)
-            return end();
-        K key = it->first;
-        value_type* p = it.m_p;
-        while ((int)p->first != -1) {
-            if (++p == m_data + m_size)
-                p = m_data;
-            if (p->first == key)
-                return iterator(p);
-        }
-        return end();
-    }
-
-    iterator find(K key, V value) {
-        if (m_count == 0)
-            return end();
-        value_type* p = m_data + (unsigned long)key % m_size;
-        while ((int)p->first != -1) {
-            if (p->first == key && p->second == value)
-                return iterator(p);
-            if (++p == m_data + m_size)
-                p = m_data;
-        }
-        return end();
-    }
-
-    void insert(K key, V value) {
-        value_type* p = m_data + (unsigned long)key % m_size;
-        while ((int)p->first != -1) {
-            if (++p == m_data + m_size)
-                p = m_data;
-        }
-        p->first = key;
-        p->second = value;
-        m_count++;
-    }
-
-    iterator begin() {
-        iterator it(m_data);
-        if (!it.IsValid())
-            ++it;
-        return it;
-    }
-    iterator end() { return iterator(m_data + m_size); }
-    __declspec(weak) void erase(iterator);
-
-    value_type* m_data;
-    int m_size;
-    int m_count;
-};
-}
-
-typedef void (*SubjectCallback)(IObserver&, ISubject**, ESubjectEvent);
-
-class CPublisher {
-public:
-    struct SItem {
-        SItem(IObserver& observer, ISubject** slot, SubjectCallback callback)
-            : m_observer(&observer), m_slot(slot), m_callback(callback) {}
-        bool operator==(const SItem& other) const {
-            return m_observer == other.m_observer && m_slot == other.m_slot;
-        }
-        IObserver* m_observer;
-        ISubject** m_slot;
-        SubjectCallback m_callback;
-    };
-
-    static void PublishEvent(ISubject&, ESubjectEvent);
-    static void CancelSubscription(IObserver&, ISubject**);
-    static void AddSubscription(IObserver&, ISubject**, SubjectCallback);
-    static void RemoveObserver(IObserver&);
-    static void Init(int);
-    static void Shutdown();
-    static void Reset();
-
-    dwi::hash_map<ISubject*, SItem> m_map;
-
-    static CPublisher* sm_pThePublisher;
-};
+#include "game/CPublisher.h"
 
 CPublisher* CPublisher::sm_pThePublisher;
-
-template class dwi::hash_map<ISubject*, CPublisher::SItem>;
 
 void CPublisher::PublishEvent(ISubject& subject, ESubjectEvent event) {
     if (sm_pThePublisher->m_map.m_count == 0)
@@ -179,41 +49,4 @@ void CPublisher::PublishEvent(ISubject& subject, ESubjectEvent event) {
             it = sm_pThePublisher->m_map.find_next(it);
         }
     }
-}
-
-namespace dwi {
-template <class K, class V>
-__declspec(weak) void hash_map<K, V>::erase(iterator it) {
-    if ((int)it.m_p->first == -1)
-        return;
-    value_type* hole = (value_type*)(void*)it.m_p;
-    value_type* p = Next(it.m_p);
-    int home = Hash(hole->first);
-    for (;;) {
-        bool used = (int)p->first != -1;
-        bool moved = Hash(p->first) != home;
-        while (used && moved) {
-            p = Next(p);
-            used = (int)p->first != -1;
-            moved = Hash(p->first) != home;
-        }
-        *hole = *p;
-        if (used) {
-            hole = Next(hole);
-            p = Next(p);
-            while (home != Hash(hole->first))
-                hole = Next(hole);
-        } else {
-            m_count--;
-            break;
-        }
-    }
-    while ((int)(hole = Next(hole))->first != -1) {
-        V value = hole->second;
-        K key = hole->first;
-        hole->first = (K)-1;
-        m_count--;
-        insert(key, value);
-    }
-}
 }

@@ -848,8 +848,8 @@
     "src/game/proxtrig_messages.cpp": "897be407ac436921b36da9812feaa107e90945cf0c7374ce70bca5f4ce448ee5",
     "src/game/proxtrig_point.cpp": "df38faee5f425e7f87cc75af247b037e81cc2a4e447bf47e196ada1e893b30a1",
     "src/game/publisher.cpp": "be8db65e325ce14946ab26154cef64008f577aaf7689b22bd3ac8b297ad78b23",
-    "src/game/publisher_publish.cpp": "386bdbcb23c3dc673bcdefbcb4778d05b58cc6a3c7bf497d97033a1a5f595b52",
-    "src/game/publisher_reset.cpp": "a1cfa9d08b42939f2e2475bc59be0c73655d1887d88f4cf095a59655c3b63c57",
+    "src/game/publisher_publish.cpp": "c0cf423d505a6243e35f7588afd26c60b2af0452d5dcbc0e078e8dffea29912d",
+    "src/game/publisher_reset.cpp": "ef8d021dbd602c2c00f86dc88cac45c4938361fd1160c52628faf9f4bc8e5625",
     "src/game/publisher_secb.cpp": "efddc822d5b7581b10a64f8b81886146c8b1c9c262bafd78be05714bf488952f",
     "src/game/publisher_setsubject.cpp": "b71af911609193ab664db4b18c3bd54c35b39b2682e97ffe74a9e3707e807afe",
     "src/game/pumhandler.cpp": "03ff915384fbf83824fd04285759097f9432a5f86d8ceff624e47958dbac73a8",
@@ -1367,7 +1367,7 @@
     "include/game/CPlayerObject.h": "27a0b02c7f9bebb2b79c21d9258ce00c01e158db6478be19e049cf499aabb7c7",
     "include/game/CPlayerWeaponObject.h": "1fd92f08aa193cfc62243a9b45d67e82f4e8a10f0884651ecfeff0008d422418",
     "include/game/CProjectileBullet.h": "cacfba124da7485316ab7f0846046f439fd5f4352f0897bf34ac092e75e7319a",
-    "include/game/CPublisher.h": "db9a06ac1c0b4ae6985f483c15c0b843a24b54f88ffe554e715870edde9f452e",
+    "include/game/CPublisher.h": "dae6f5054d876fd68dd3dc25b6d80cc30d49915714f72c05c179b4a2bd66d70f",
     "include/game/CQuaternion.h": "003887b92959984e9ac7cbf60b0f6664b8deccbd80c4dbae2bfc2cf124ec99e2",
     "include/game/CRect.h": "bd79c7f913dd835c13df9ee6e911b38fa548ee4878e1840489a4bdf47c68a64d",
     "include/game/CRenderBin.h": "a7c3b3ef1089b805e99e9a997e614c68e0005d26cce6e417ca0072a68c49c9e8",
@@ -1411,7 +1411,7 @@
     "include/game/CoverPointTypes.h": "4daa4322f5f2346a168caca29072d5e1ccff05a0723bbdc2da532b5417c436c9",
     "include/game/DMRender.h": "8f716c0e316faa32e8d330e381bd4b7e119480e0a9266e535ce082a42bb3bff6",
     "include/game/DwiContainers.h": "d448327cda290598c1207022103b739624a631eba61c2427581b79830a4f56ce",
-    "include/game/DwiHashMap.h": "360f72604080a4f1e2067658a7bae62626395deccfdc5cd6f0863ec892407cb2",
+    "include/game/DwiHashMap.h": "1f710534e1a17f46b29735bce07a41849c0a386055696f9c8a5229061d8cf55c",
     "include/game/FontFile.h": "04af3fd21aa0a58e28df13cf74e38e0eaeb06f90774129d0653b28ee369a69e3",
     "include/game/GameAddr.h": "ae80091641e996fa11f333d54e3aa6107f993e2eb6900dcd7d8d10bacd2b274b",
     "include/game/GamePtr32.h": "13df4144c956ce6cf04d613cfa9f23cda96a389a31e64dbdc7f6e1c8c643f6ab",
@@ -2319,8 +2319,8 @@
     "config/GMFE69/proxtrig_point.json": "d399484405e6f3afe313aa7509ec1def0333e5066f920a2099ee4f70a0242f17",
     "config/GMFE69/ptmf.json": "b261bfb2316a4aae28596c05a3ae448164b71e7fc35a597b7f09e1115a699973",
     "config/GMFE69/publisher.json": "a31413c1f5b6efb8f9357657c5bb00c10aec7b392999d148f0a0e8d69fac4639",
-    "config/GMFE69/publisher_publish.json": "845d0aca145d491b8d52699dfefee83dcf81a4a4404f596040fb05ebe61d88d1",
-    "config/GMFE69/publisher_reset.json": "141acd769ac3bb90714139ed8a28b1b7c5c3618857a481f05092cc2621f2bf1a",
+    "config/GMFE69/publisher_publish.json": "66e18ad3049f92a2e4ef7c700fd9ea531e1d5ef483239ec308a2fc00cb7964a2",
+    "config/GMFE69/publisher_reset.json": "71c56fa5ffd42b95f9d59dbc4fb6edc993454024f5c1a076bfbc1c538595cb8e",
     "config/GMFE69/publisher_secb.json": "003daadd96d8e88271f5a6f15c6d2e1534d14023b184728c4f0b1fb0067e0d73",
     "config/GMFE69/publisher_setsubject.json": "e07676cb0fbd649f1ce3eb79678bdb80211821ed91a4290bb96a0ad77d482940",
     "config/GMFE69/pumhandler.json": "fb7113a515c52f793bb036e75a70df9949e84645335e96c6456ffc08df87db4f",
@@ -27320,8 +27320,8 @@
       "discarded_functions": [
         "__dt__Q23dwi41hash_map<P8ISubject,Q210CPublisher5SItem>Fv"
       ],
-      "object_sha256": "7d3b99cfed58ad029bdddecf3b462039d7b303dd3017da2754f30404308ee022",
-      "linked_sha256": "290083263e3786c2f9a945278fcd3c380f0fb789be2b5aeaf9b240235117b6ee"
+      "object_sha256": "9a5b447b522ce065008692e81f4a85a482034915e1987ee5508320db8db299c3",
+      "linked_sha256": "02718bcaeed92087fa0fc158b1fb564632ce17179b78d16af97143ef9acbcca8"
     },
     {
       "id": "ShellMenu_stats",
@@ -40433,8 +40433,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "66a815d0e9701dc27a9d2d19368602f25a0120018e568f104eb3958cdf693af6",
-      "linked_sha256": "06bce91ec72ea82a0a2f66a9963867ea7ffc20ce1b6fb2cbbbb10b42e7650d8f"
+      "object_sha256": "d0e07ec546fda7a42f4495ecf159e1b4e6d77e3e80880439bade8a8cc59f7165",
+      "linked_sha256": "cf9096e540871dd10f51be71fc0a89e5927b8af2b3f4fdc4591ff2a175c6b5ac"
     },
     {
       "id": "sfir",

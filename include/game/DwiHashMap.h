@@ -33,6 +33,7 @@ public:
 
     class iterator {
     public:
+        iterator() {}                       // view-only (no symbol), inferred from publisher_publish
         iterator(value_type* p) : m_p(p) {}
         iterator(const iterator& o) : m_p(o.m_p) {}
         bool IsValid() const { return !((int)m_p->first == -1 || (int)m_p->first == -2); }
@@ -43,6 +44,8 @@ public:
         }
         bool operator==(const iterator& other) const { return m_p == other.m_p; }
         bool operator!=(const iterator& other) const { return m_p != other.m_p; }
+        // inferred from publisher_publish: its end test colours the iterator after the subject and the event
+        bool Differs(const iterator& other) const { return other.m_p != m_p; }
         value_type* operator->() const { return m_p; }
         value_type* m_p;
     };
@@ -109,6 +112,20 @@ public:
                 return iterator(p);
             if (++p == m_data + m_size)
                 p = m_data;
+        }
+        return end();
+    }
+    // inferred from publisher_publish: the next entry with the same key in the run after it
+    iterator find_next(iterator it) {
+        if (m_count == 0)
+            return end();
+        K key = it->first;
+        value_type* p = it.m_p;
+        while ((int)p->first != -1) {
+            if (++p == m_data + m_size)
+                p = m_data;
+            if (p->first == key)
+                return iterator(p);
         }
         return end();
     }

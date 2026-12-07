@@ -20,6 +20,7 @@ typedef void (*SubjectCallback)(IObserver&, ISubject**, ESubjectEvent);
 class CPublisher {
 public:
     struct SItem {
+        SItem() {}      // view-only (no symbol): the map's erase default-constructs its value (inferred from publisher_publish)
         SItem(IObserver& observer, ISubject** slot, SubjectCallback callback)
             : m_observer(&observer), m_slot(slot), m_callback(callback) {}
         bool operator==(const SItem& other) const {

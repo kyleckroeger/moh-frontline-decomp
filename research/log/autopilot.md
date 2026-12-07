@@ -3217,3 +3217,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hB11] CLight.h (new, 8 units); hB11 stop notes
 2026-12-07 [port hB12] CTankObject.h, CAITankDoodad.h; 8 units moved (Tank_object off its CHierObject/CWeapon/IVolume views)
 2026-12-07 [port hB12] CThrownObject.h; 5 units moved
+2026-12-07 [port hB12] (bk) dwi_prime_list: per-file copies, fragments pool; publisher_reset, publisher_publish moved
