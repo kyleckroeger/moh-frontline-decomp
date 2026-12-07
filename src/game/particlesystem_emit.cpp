@@ -18,92 +18,20 @@
 // file's .sdata2 pool, and a fifth value). The file name is this project's;
 // the original record is particlesystem.cpp. The class names come from the
 // mangled symbols; the members, the property-record view and the setter are
-// inferred (what the size values mean is unknown), and the class is declared
-// with its virtual functions up to ValidateBoundingBox (as in
-// __vt__23CPropertyParticleSystem, after 28 bytes of data as for CRenderBin;
-// earlier slots are placeholders named by offset); the vector's
-// doubleword-pair copy and its zero test are inferred inlines.
+// inferred (what the size values mean is unknown). CParticleSystem is the
+// shared game/CParticleSystem.h (0x90 bytes with its 8-byte alignment, so the
+// derived members start at +0x90); the derived classes declare their
+// destructors (defined in their own fragments, so no table is emitted here).
 
 #include "game/CVector3.h"
-
-
 #include "game/CMatrix.h"
-
-
 #include "game/CColor.h"
-
-
 #include "game/BPDFile.h"  // MOH_particle_Struct
-
-// Inferred: two doubles, CVector3's copies move it as a doubleword pair.
-
-
-class CParticleSystem {
-    unsigned char unknown000[28];
-
-public:
-    virtual void unknown008();
-    virtual void unknown00c();
-    virtual void unknown010();
-    virtual void unknown014();
-    virtual void unknown018();
-    virtual void unknown01c();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual void unknown028();
-    virtual void unknown02c();
-    virtual void unknown030();
-    virtual void unknown034();
-    virtual void unknown038();
-    virtual void unknown03c();
-    virtual void unknown040();
-    virtual void unknown044();
-    virtual void unknown048();
-    virtual void unknown04c();
-    virtual void unknown050();
-    virtual void unknown054();
-    virtual void unknown058();
-    virtual void unknown05c();
-    virtual void unknown060();
-    virtual void unknown064();
-    virtual void unknown068();
-    virtual void unknown06c();
-    virtual void unknown070();
-    virtual void unknown074();
-    virtual void unknown078();
-    virtual void unknown07c();
-    virtual void unknown080();
-    virtual void unknown084();
-    virtual void unknown088();
-    virtual void unknown08c();
-    virtual void unknown090();
-    virtual void unknown094();
-    virtual void unknown098();
-    virtual void unknown09c();
-    virtual void unknown0a0();
-    virtual void unknown0a4();
-    virtual void unknown0a8();
-    virtual void unknown0ac();
-    virtual void unknown0b0();
-    virtual void unknown0b4();
-    virtual void unknown0b8();
-    virtual void unknown0bc();
-    virtual void unknown0c0();
-    virtual void unknown0c4();
-    virtual void unknown0c8();
-    virtual void unknown0cc();
-    virtual void ValidateBoundingBox(bool);
-
-    unsigned char data020[104];
-    unsigned char m_active : 1;
-    unsigned char m_emitting : 1;
-    unsigned char m_boundingBoxValid : 1;
-    unsigned char m_moving : 1;
-    unsigned char m_flags : 4;
-};
+#include "game/CParticleSystem.h"
 
 class CPropertyParticleSystem : public CParticleSystem {
 public:
+    virtual ~CPropertyParticleSystem();
     void SetLocalToWorld(const CMatrix&);
     void SetSeed(int);
     void SetSystemAcceleration(CVector3);
@@ -115,7 +43,7 @@ public:
     void GetParticleColor(CColor&, CColor&, CColor&, CColor&) const;
     bool GetFogEnable() const;
 
-    unsigned char data08c[68];
+    unsigned char data090[64];
     CVector3 m_velocity;
     CVector3 m_acceleration;
     MOH_particle_Struct* m_properties;
@@ -123,12 +51,12 @@ public:
 
 class CInstancedParticleSystem : public CParticleSystem {
 public:
+    virtual ~CInstancedParticleSystem();
     void SetLocalToWorld(const CMatrix&);
     void SetSeed(int);
     void GetParticleAcceleration(CVector3&) const;
     int GetSeed() const;
 
-    unsigned char data08c[4];
     CMatrix m_localToWorld;
     CVector3 m_velocity;
     CVector3 m_acceleration;

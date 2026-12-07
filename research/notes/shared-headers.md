@@ -1808,3 +1808,17 @@ Conventions used: a header declares an override first to choose the fragment tha
 (CSoldierObject: Destroy, where its weak copies lie); members whose weak copy one fragment places in the
 original are declared only and defined __declspec(weak) there (CAnimObject's 14 by anim_obj, CSoldierObject's
 non-const GetAIDoodad by bsbifunc_obstacle, SetMood).
+
+## hB5 (2026-12-06, port-first item 1, run 2)
+
+- hB5 batch 1: CParticleSystem's table (decision (x)): the header already declares the destructor first, so
+  particlesystem_cparticlesystem_dtor (key function) emits __vt__15CParticleSystem. The original's copy lies in
+  particlesystem.cpp's .data, which no unit places, so the compiled table is a file duplicate and the 28 slot
+  targets are externals at their original addresses (player_dtor/__vt__13CPlayerObject precedent).
+  particlesystem_cinstancedparticlesystem_dtor defines `CParticleSystem::~CParticleSystem() {}` itself (the original
+  file had it before the derived destructors, which inline it): the destructor and the table are file duplicates,
+  their exception records stripped objects. particlesystem_emit: derived views declare their destructors (no derived
+  tables or implicit destructors here) and their members start at +0x90 (sizeof(CParticleSystem) is 0x90 with
+  CVector3's 8-byte alignment; the views' +0x8c padding word was that). Left: particlesystem_cpropertyparticlesystem_dtor
+  needs the inline CParticleSystem constructor (initialisers + CParticleSystemManager ticks) and its bit fields are
+  `unsigned int` (word read-modify-write) where the header has `unsigned char`.

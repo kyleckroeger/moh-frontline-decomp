@@ -15,7 +15,10 @@
 // getters for the pure slots), and the data members: the bounding boxes and centre (particlesystem_visible,
 // particlesystem_emit), the texture bin (+0x74; GetTexture returns its word at +0x60, the ShapeFile that
 // SetTexture takes, so its result is ShapeFile*), the tick counters (particlesystem_texture) and the flag bits
-// (particlesystem.cpp). 0x8c bytes.
+// (particlesystem.cpp). 0x8c bytes of members; sizeof is 0x90 (CVector3 is 8-aligned), so the derived classes'
+// members start at +0x90 (particlesystem_emit). The table is emitted with the destructor (the first declared
+// out-of-line virtual): particlesystem_cparticlesystem_dtor; units that define the destructor again to inline it, as
+// the original file did, list it and the table as file duplicates.
 #ifndef GAME_CPARTICLESYSTEM_H
 #define GAME_CPARTICLESYSTEM_H
 

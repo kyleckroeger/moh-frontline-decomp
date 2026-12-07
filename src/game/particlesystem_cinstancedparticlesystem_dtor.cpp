@@ -10,19 +10,16 @@
 // CRenderBin: weak table (no key function) and inline destructor, so
 // the compiler's copies are weak duplicates, linked to the original copies.
 // The destructors of CPropertyParticleSystem, CParticleSystem are global in the original (out of line,
-// elsewhere in the same file) yet inlined here; how the original made them available
-// inline is not known, so the view declares them inline, after another of
+// elsewhere in the same file) yet inlined here. CParticleSystem's is the shared game/CParticleSystem.h one, defined
+// below as in the original file; CPropertyParticleSystem's view declares its destructor inline, after another of
 // the class's own virtual functions so that its global table is not emitted.
-class CDmaPacket;
+#include "game/CVector3.h"
+#include "game/CParticleSystem.h"
 
-#include "game/CRenderBin.h"
-
-
-class CParticleSystem : public CRenderBin {
-public:
-    virtual void DeActivate(); /* result type not known */
-    virtual ~CParticleSystem() {}
-};
+// The original file defines this destructor out of line before its derived classes' destructors, which inline it;
+// its copy here is a file duplicate (particlesystem_cparticlesystem_dtor places it), and so is the table it emits.
+CParticleSystem::~CParticleSystem() {
+}
 
 class CPropertyParticleSystem : public CParticleSystem {
 public:

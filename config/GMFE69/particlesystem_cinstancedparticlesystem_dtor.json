@@ -50,10 +50,11 @@
       "size": 8,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 24,
+      "linked_size": 32,
       "stripped_objects": [
-        "@28",
-        "@34"
+        "@24",
+        "@44",
+        "@50"
       ]
     },
     {
@@ -62,10 +63,11 @@
       "size": 12,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 36,
+      "linked_size": 48,
       "stripped_objects": [
-        "@29",
-        "@35"
+        "@25",
+        "@45",
+        "@51"
       ]
     }
   ],
@@ -87,7 +89,36 @@
     "Init__10CRenderBinFv": "0x80073b2c",
     "IsUsed__10CRenderBinFv": "0x80073b84",
     "Link__10CRenderBinFP7CDmaTagR10CDmaPacket": "0x80076e20",
-    "Render__10CRenderBinFR10CDmaPacketPv": "0x80076e18"
+    "Render__10CRenderBinFR10CDmaPacketPv": "0x80076e18",
+    "__dt__15CParticleSystemFv": "0x800811b4",
+    "DeActivate__15CParticleSystemFv": "0x800807bc",
+    "GetTexture__15CParticleSystemCFv": "0x80080b24",
+    "HasRotation__15CParticleSystemCFv": "0x8007e8b8",
+    "IsActive__15CParticleSystemCFv": "0x8007ea84",
+    "IsBoundingBoxValid__15CParticleSystemCFv": "0x80080784",
+    "IsEmitting__15CParticleSystemCFv": "0x8008128c",
+    "IsMoving__15CParticleSystemCFv": "0x8008076c",
+    "IsVisible__15CParticleSystemFR12CDrawContext": "0x8007f7ec",
+    "RenderSystem__15CParticleSystemFR10CDmaPacket": "0x8007d704",
+    "SetEmmisionDelay__15CParticleSystemFf": "0x800812b0",
+    "SetEmmisionRate__15CParticleSystemFf": "0x800812ac",
+    "SetFogEnable__15CParticleSystemFb": "0x800812d0",
+    "SetLocalToWorld__15CParticleSystemFRC7CMatrix": "0x80029730",
+    "SetParticleAcceleration__15CParticleSystemF8CVector3": "0x800812cc",
+    "SetParticleColor__15CParticleSystemF6CColor6CColor": "0x800812bc",
+    "SetParticleLifetime__15CParticleSystemFf": "0x800812b8",
+    "SetParticlePosition__15CParticleSystemF8CVector38CVector3": "0x800812c4",
+    "SetParticleSize__15CParticleSystemF8CVector38CVector3f": "0x800812c0",
+    "SetParticleVelocity__15CParticleSystemF8CVector38CVector3": "0x800812c8",
+    "SetRenderType__15CParticleSystemFQ215CParticleSystem11ERenderType": "0x800812a4",
+    "SetSystemAcceleration__15CParticleSystemF8CVector3": "0x800812d4",
+    "SetSystemInitialVelocity__15CParticleSystemF8CVector3": "0x800294d8",
+    "SetSystemLifetime__15CParticleSystemFf": "0x800812b4",
+    "SetTexture__15CParticleSystemFP9ShapeFile": "0x800812a8",
+    "Terminate__15CParticleSystemFv": "0x8008079c",
+    "UpdateBoundingBox__15CParticleSystemFv": "0x8007fbe8",
+    "UpdateSystem__15CParticleSystemFf": "0x800807e0",
+    "ValidateBoundingBox__15CParticleSystemFb": "0x8007efc8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -107,5 +138,9 @@
     "Render__10CRenderBinFR10CDmaPacketPv",
     "__dt__10CRenderBinFv",
     "__vt__10CRenderBin"
+  ],
+  "file_duplicates": [
+    "__dt__15CParticleSystemFv",
+    "__vt__15CParticleSystem"
   ]
 }

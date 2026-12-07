@@ -1,22 +1,16 @@
 // A fragment of particlesystem.cpp (0x800811b4): the CParticleSystem destructor (its virtual table
-// pointer, which follows 28 bytes of members, then each base's through the
-// inline destructors of CRenderBin, and the object freed when asked). The file
-// name is this project's; the original record is particlesystem.cpp. The classes and
-// the destructor are named by the mangled symbols; the layout before the
-// table pointer is not known, and only the virtuals the destructor needs are
-// declared. CParticleSystem declares another of its virtual functions (defined
-// elsewhere; the result type is not known) before its destructor, so its own
-// global virtual table is not emitted here; the bases' tables are weak in the
-// original (no key function), so the compiler's copies of them and of the
-// inline base destructors are weak duplicates, linked to the original copies.
+// pointer, then CRenderBin's through its inline destructor, and the object freed when asked). The file
+// name is this project's; the original record is particlesystem.cpp. CParticleSystem is the shared
+// game/CParticleSystem.h, whose destructor is the first declared out-of-line virtual, so this unit emits
+// __vt__15CParticleSystem; the original's copy sits in particlesystem.cpp's data, which no unit places yet, so
+// the compiled table is a file duplicate. CRenderBin's table is weak in the original (no key function), so the
+// compiler's copies of it and of the inline base destructors are weak duplicates, linked to the original copies.
 #include "game/CRenderBin.h"
 
 
-class CParticleSystem : public CRenderBin {
-public:
-    virtual void DeActivate(); /* result type not known */
-    virtual ~CParticleSystem();
-};
+#include "game/CVector3.h"
+#include "game/CParticleSystem.h"
+
 
 CParticleSystem::~CParticleSystem() {
 }
