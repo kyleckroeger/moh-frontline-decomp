@@ -221,6 +221,9 @@
   "original_file": "animskinned.cpp",
   "original_file_index": 3069,
   "weak_duplicates": [
+    "AsAnimMorph__9CAnimatedFv",
+    "__ct__13AnimChannel_tFv",
+    "__ct__8CVector4Fv",
     "__dt__9CAnimatedFv"
   ],
   "pooled_sections": [

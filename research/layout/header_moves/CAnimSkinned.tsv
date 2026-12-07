@@ -1,0 +1,5 @@
+unit	source	status	detail
+anim_callback_init	scratch/try/anim_callback_init/src/anim_callback_init.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\anim_callback_init.cpp # -------------------------------------- #     259: PathingOwnerView* owner = skinned->m_owner;
+anim_obj	scratch/try/anim_obj/src/anim_obj.cpp	lost	Stripped object is not one compiler object: @1077
+animplayer	scratch/try/animplayer/src/animplayer.cpp	lost	Compiled source bytes differ: animplayer .text
+player_weapon_draw	scratch/try/player_weapon_draw/src/player_weapon_draw.cpp	lost	Compiled source bytes differ: player_weapon_draw .text

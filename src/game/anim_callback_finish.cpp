@@ -31,10 +31,8 @@ public:
     long m_yaw;
 };
 
-class CAnimated {
-public:
-    void FinishAnimationState(unsigned short); /* result type not known */
-};
+#include "game/CAnimated.h"
+
 
 class CAnimCallbacks {
 public:

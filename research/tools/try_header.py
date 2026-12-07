@@ -54,6 +54,14 @@ PROVIDES = {
                                 "CVector3Base", "CVector3XYZW", "CVector3Data", "CVector3Pair"], "enums": ["EClsnId", "EBSEventEnum"]},
     # CWeapon.h has the weapon enums (EWeaponTypes guarded, shared with CPlayerObject.h)
     "CWeapon": {"enums": ["EWeaponTypes", "EWeaponShootType"]},
+    # CAnimated.h has the DM render/cluster records (DMRender.h), the anim channel record and the root view
+    "CAnimated": {"types": ["DMRenderObject_T", "DMGeometryState_T", "DMClusterObject_T", "DMGeomPartData_T", "DMMorphObject_T",
+                            "CVector4", "AnimChannel_t", "AnimChannelView", "AnimRootView"]},
+    # CAnimSkinned.h/CAnimMorph.h have their base (CAnimated.h)
+    "CAnimSkinned": {"types": ["CAnimated", "DMRenderObject_T", "DMGeometryState_T", "DMClusterObject_T", "DMGeomPartData_T",
+                               "DMMorphObject_T", "CVector4", "AnimChannel_t", "AnimChannelView", "AnimRootView"]},
+    "CAnimMorph": {"types": ["CAnimated", "DMRenderObject_T", "DMGeometryState_T", "DMClusterObject_T", "DMGeomPartData_T",
+                             "DMMorphObject_T", "CVector4", "AnimChannel_t", "AnimChannelView", "AnimRootView"]},
     # CSoldierObject.h has its base (CAnimObject.h) and the mood enum
     "CSoldierObject": {"types": ["CAnimObject", "CJawController"], "enums": ["EMoodType", "EJawType"]},
     "CJawController": {"enums": ["EJawType"]},

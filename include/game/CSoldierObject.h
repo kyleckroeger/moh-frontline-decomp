@@ -11,15 +11,15 @@
 // mangled names; result types from the defining fragments.
 //
 // Inferred, not in any mangled name: the data members, named by offset or role as most matched views name
-// them (the views disagree on several; offsets are what they agree on), the result types. The member
-// object that has no shared header yet is kept as its byte range: the head (CAnimMorph, +0x3170; the views put
-// its end anywhere up to +0x3f60). The AI doodad (+0x30e0) is game/CAISoldierDoodad.h, the shadow (+0x43d0, 0x70
+// them (the views disagree on several; offsets are what they agree on), the result types. The head
+// (+0x3170) is game/CAnimMorph.h (0xdf0 bytes). The AI doodad (+0x30e0) is game/CAISoldierDoodad.h, the shadow (+0x43d0, 0x70
 // bytes; its owner at +0x4434 is what two views called the soldier's m_self) game/CCharacterShadow.h, the jaw
 // controller (+0x4440) game/CJawController.h. 0x44b0 bytes.
 #ifndef GAME_CSOLDIEROBJECT_H
 #define GAME_CSOLDIEROBJECT_H
 
 #include "game/CAnimObject.h"
+#include "game/CAnimMorph.h"
 #include "game/CVolSphere.h"
 #include "game/CJawController.h"
 #include "game/CAISoldierDoodad.h"
@@ -106,7 +106,7 @@ public:
     bool m_flag3160;                        // +0x3160
     bool m_noExplosionPush;
     unsigned char unknown3162[14];
-    unsigned char m_head[3568];             // +0x3170: CAnimMorph
+    CAnimMorph m_head;                      // +0x3170
     CMatrix m_aimMatrix;                    // +0x3f60
     CVector3 m_aimOffset;                   // +0x3fa0
     unsigned char unknown3fb0[16];

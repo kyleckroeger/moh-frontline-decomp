@@ -34,6 +34,7 @@
 // state machine, animation data, render and geometry objects).
 #include "game/CMatrix.h"
 #include "game/CharSkel.h"
+#include "game/CAnimSkinned.h"
 class CDrawContext;
 class CAnimObject;
 
@@ -41,15 +42,7 @@ class CAnimObject;
 struct CharFrame_t;
 
 
-struct AnimHeaderView {
-    short field00;
-    short field02;
-    short field04;
-};
 
-struct AnimStateMachineView {
-    unsigned char unknown00[4];
-};
 
 /* inferred: the animation data; its first flag bit is copied to +3264 */
 struct AnimDataView {
@@ -57,19 +50,8 @@ struct AnimDataView {
     unsigned char flag : 1;
 };
 
-struct DMRenderObject_T {
-    unsigned char unknown00[20];
-};
 
-struct DMGeometryState_T {
-    unsigned char unknown00[4];
-};
 
-struct DMClusterObject_T {
-    unsigned long flags;
-    void* matrices;
-    unsigned char unknown08[12];
-};
 
 struct TUInt128;
 
@@ -82,12 +64,12 @@ void DMClusterBindSkeleton(DMClusterObject_T*, CharSkel_t*);
 void DMClusterSkelTraverse(CharFrame_t*, CharSkel_t*, CMatrix*, CVector3*, CVector3*);
 
 extern "C" {
-void AnimInitHeader(AnimHeaderView*, short, unsigned short, short); /* the count is passed unextended */
-unsigned short AnimStGetCurrentState(AnimStateMachineView*);
+void AnimInitHeader(unsigned short*, short, unsigned short, short); /* the count is passed unextended */
+unsigned short AnimStGetCurrentState(void*);
 void BlendSkelFrames(void*, AnimDataView*);
-bool AnimMotCalcAnimRot(AnimHeaderView*, void*, AnimDataView*, long*, unsigned short, int);
-bool AnimMotCalcAnimPos(AnimHeaderView*, void*, AnimDataView*, CVector3*, unsigned short, int);
-bool AnimMotCalcFloatingBone(AnimHeaderView*, void*, AnimDataView*, void*, void*, unsigned long, int);
+bool AnimMotCalcAnimRot(unsigned short*, void*, AnimDataView*, long*, unsigned short, int);
+bool AnimMotCalcAnimPos(unsigned short*, void*, AnimDataView*, CVector3*, unsigned short, int);
+bool AnimMotCalcFloatingBone(unsigned short*, void*, AnimDataView*, void*, void*, unsigned long, int);
 }
 
 class CMatrixStack {
@@ -128,109 +110,11 @@ union CVector3PairView {
     float v[4];
 };
 
-class CVector4 {
-public:
-    CVector4();
 
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-struct AnimChannel_t {
-    AnimChannel_t();
-
-    unsigned char unknown00[136];
-};
 
 class CAnimMorph;
 class CAnimSkinned;
 
-class CAnimated {
-public:
-    virtual ~CAnimated() {}
-    virtual void UpdateAnimation(float);
-    virtual void Draw(CDrawContext&);
-    virtual bool ExtractRotation(long*);
-    virtual bool ExtractTranslation(CVector3*);
-    virtual void SetRotation(long);
-    virtual void BindSkeleton(CharSkel_t*);
-    virtual CAnimMorph* AsAnimMorph();
-    virtual CAnimSkinned* AsAnimSkinned();
-    void Init(CAnimObject*, unsigned short);
-
-    AnimHeaderView m_header;
-    unsigned char unknown00a[2];
-    long m_rotation;
-    AnimChannel_t m_channels[16]; /* the motion data */
-    AnimStateMachineView m_machine;
-    unsigned char unknown0894[12];
-    CMatrix m_matrix0;
-    CMatrix m_matrix1;
-    unsigned char unknown0920[276];
-    AnimDataView* m_animData;
-    unsigned char unknown0a38[8];
-    DMRenderObject_T m_render;
-    DMGeometryState_T m_geometry;
-    unsigned char unknown0a58[192];
-    CVector4 m_vectors0[3];
-    CVector4 m_vectors1[4];
-};
-
-class CAnimSkinned : public CAnimated {
-public:
-    virtual ~CAnimSkinned();
-    virtual void UpdateAnimation(float);
-    virtual void Draw(CDrawContext&);
-    virtual bool ExtractRotation(long*);
-    virtual bool ExtractTranslation(CVector3*);
-    virtual void SetRotation(long);
-    virtual void BindSkeleton(CharSkel_t*);
-    virtual CAnimSkinned* AsAnimSkinned();
-    CAnimSkinned();
-    void UpdateSkeletonMatrices(CMatrix*, CVector3*, CVector3*);
-    void Init(CAnimObject*, unsigned short, CharFrame_t*);
-    static void InitClass();
-    /* inferred inline helper: the register numbering of the copy needs one */
-    void CopyOffsets(CharSkel_t* skeleton) {
-        for (unsigned int i = 0; i < skeleton->jointcount; i++) {
-            m_boneOffsets[i][0] = skeleton->shorts[i].v[0] << 4;
-            m_boneOffsets[i][1] = skeleton->shorts[i].v[1] << 4;
-            m_boneOffsets[i][2] = skeleton->shorts[i].v[2] << 4;
-        }
-    }
-
-    unsigned char unknown0b90[272];
-    DMClusterObject_T m_cluster;
-    CharSkel_t* m_skeleton;
-    unsigned char unknown0cb8[4];
-    union {
-        CharFrame_t* m_frameSource;
-        int* m_countPtr;
-    };
-    unsigned char m_flag0cc0;
-    unsigned char m_flag0cc1;
-    unsigned char unknown0cc2[14];
-    union {
-        unsigned char m_frame[8];
-        int m_count;
-    };
-    CVector3 m_offset;
-    unsigned char unknown0ce4[16];
-    int m_unknown0cf8;
-    unsigned char unknown0cfc[12];
-    union {
-        short (*m_boneOffsets)[3];
-        void* m_storagePtr;
-    };
-    unsigned char unknown0d0c[4];
-    unsigned char m_storage[4];
-    unsigned char unknown0d14[476];
-    unsigned long m_extractFlags;
-    long m_extractedRotation;
-    CVector3 m_extractedTranslation __attribute__((aligned(8)));
-};
 
 __declspec(weak) CAnimSkinned* CAnimSkinned::AsAnimSkinned() {
     return this;
@@ -253,7 +137,7 @@ void CAnimSkinned::UpdateSkeletonMatrices(CMatrix* matrices, CVector3* min, CVec
 }
 
 void CAnimSkinned::BindSkeleton(CharSkel_t* skeleton) {
-    m_unknown0cf8 = 0;
+    m_value0cf8 = 0;
     m_offset.x = 0.0f;
     m_offset.y = 0.0f;
     m_offset.z = 0.0f;
@@ -266,35 +150,35 @@ void CAnimSkinned::SetRotation(long rotation) {
     m_rotation = rotation;
 }
 
-bool CAnimSkinned::ExtractTranslation(CVector3* translation) {
+int CAnimSkinned::ExtractTranslation(CVector3* translation) {
     if (m_extractFlags & 2) {
         *(CVector3PairView*)translation = *(CVector3PairView*)&m_extractedTranslation;
-        return true;
+        return 1;
     }
-    return false;
+    return 0;
 }
 
-bool CAnimSkinned::ExtractRotation(long* rotation) {
+int CAnimSkinned::ExtractRotation(long* rotation) {
     if (m_extractFlags & 1) {
         *rotation = m_extractedRotation;
-        return true;
+        return 1;
     }
-    return false;
+    return 0;
 }
 
 void CAnimSkinned::UpdateAnimation(float time) {
     CAnimated::UpdateAnimation(time);
-    BlendSkelFrames(m_frame, m_animData);
-    if (!m_flag0cc1)
-        m_flag0cc0 = m_animData->flag;
-    unsigned short state = AnimStGetCurrentState(&m_machine);
+    BlendSkelFrames(m_frame, ((AnimDataView*)m_weightList));
+    if (!m_stateFlag)
+        m_lipSyncLock = ((AnimDataView*)m_weightList)->flag;
+    unsigned short state = AnimStGetCurrentState(m_stateMachine);
     m_extractedRotation = 0;
-    if (AnimMotCalcAnimRot(&m_header, m_channels, m_animData, &m_extractedRotation, state, 0))
+    if (AnimMotCalcAnimRot(&m_header, m_channels, ((AnimDataView*)m_weightList), &m_extractedRotation, state, 0))
         m_extractFlags = 1;
     m_extractedTranslation.x = m_extractedTranslation.y = m_extractedTranslation.z = 0.0f;
-    if (AnimMotCalcAnimPos(&m_header, m_channels, m_animData, &m_extractedTranslation, state, 0))
+    if (AnimMotCalcAnimPos(&m_header, m_channels, ((AnimDataView*)m_weightList), &m_extractedTranslation, state, 0))
         m_extractFlags |= 2;
-    AnimMotCalcFloatingBone(&m_header, m_channels, m_animData, (char*)m_frameSource + 24, (char*)m_frameSource + 44,
+    AnimMotCalcFloatingBone(&m_header, m_channels, ((AnimDataView*)m_weightList), (char*)m_root + 24, (char*)m_root + 44,
                             0xffff, 1);
 }
 
@@ -304,17 +188,17 @@ void CAnimSkinned::Init(CAnimObject* object, unsigned short count, CharFrame_t* 
     DMRenderInitObject(&m_render, 0, 0, 0);
     DMClusterInitObject(&m_cluster, 0, 0, 0);
     DMRenderBindClusterObj(&m_render, &m_cluster);
-    DMGeomSetNodeState(&m_geometry, 0, 0);
+    DMGeomSetNodeState(&m_render.geometry, 0, 0);
     if (frame)
-        m_frameSource = frame;
+        m_root = (AnimRootView*)frame;
 }
 
 void CAnimSkinned::Draw(CDrawContext& context) {
     g_animSkinnedCache.Update();
     bool created;
     AnimCacheSlotView slot = g_animSkinnedCache.GetEntry(this, created);
-    m_cluster.matrices = slot.matrices;
-    m_cluster.flags = 192;
+    m_cluster.matrices[0] = (float (*)[3][4])slot.matrices;
+    m_cluster.count = 192;
     if (created)
         DMRenderSetFlags(&m_render, 1);
     CAnimated::Draw(context);
@@ -327,9 +211,9 @@ CAnimSkinned::~CAnimSkinned() {
 }
 
 CAnimSkinned::CAnimSkinned() {
-    m_count = 80;
+    m_frameCount = 80;
     m_storagePtr = m_storage;
-    m_countPtr = &m_count;
+    m_root = (AnimRootView*)&m_frameCount;
 }
 
 CAnimMatrixCache g_animSkinnedCache(16, 384, 192);

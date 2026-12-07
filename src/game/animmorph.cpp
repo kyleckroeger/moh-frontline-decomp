@@ -28,6 +28,7 @@
 // animated_bind.cpp, the header and its unextended count as in
 // animskinned_skeleton.cpp, the CAnimated part as in animskinned.cpp).
 #include "game/CMatrix.h"
+#include "game/CAnimMorph.h"
 
 class CDrawContext;
 class CAnimObject;
@@ -37,32 +38,12 @@ struct TUInt128;
 struct AnimMotFrameList_t;
 class CAnimSkinned;
 
-struct AnimHeaderView {
-    short field00;
-    short field02;
-    short field04;
-};
 
-struct DMRenderObject_T {
-    unsigned char unknown00[20];
-};
 
-struct DMGeometryState_T {
-    unsigned char unknown00[4];
-};
 
 struct AnimCacheMatrixView;
 
-/* inferred: the cluster's matrix count and matrices */
-struct DMClusterObject_T {
-    int m_count;
-    AnimCacheMatrixView* m_matrices;
-    unsigned char unknown08[8];
-};
 
-struct DMMorphObject_T {
-    float weights[64];
-};
 
 void DMRenderSetFlags(DMRenderObject_T*, unsigned long);
 void DMRenderInitObject(DMRenderObject_T*, TUInt128*, TUInt128*, unsigned long);
@@ -74,7 +55,7 @@ void DMMorphSetMaxActiveTargets(DMMorphObject_T*, unsigned long);
 void DMGeomSetNodeState(DMGeometryState_T*, long, long);
 void DMMorphBlendDisplayLists(DMRenderObject_T*);
 
-extern "C" void AnimInitHeader(AnimHeaderView*, short, unsigned short, short);
+extern "C" void AnimInitHeader(unsigned short*, short, unsigned short, short);
 
 /* inferred: an animation frame: its blend weight (+8) and morph data (+76: a byte-swapped
    count, then that many byte-swapped entries) */
@@ -156,21 +137,7 @@ static void LLCharObjCompositeMorph(float* weights, AnimMotFrameList_t* list) {
    operator=). */
 inline void Assign(CVector3& d, const CVector3& s) { CVector3 t = s; d = t; }
 
-class CVector4 {
-public:
-    CVector4() {}
 
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-struct AnimChannel_t {
-    AnimChannel_t() {}
-
-    unsigned char unknown00[136];
-};
 
 class CDrawContext {
 public:
@@ -201,59 +168,11 @@ extern CAnimMatrixCache g_animMorphCache;
 
 /* CAnimated's virtuals in table order (__vt__10CAnimMorph); its destructor is inline
    (weak in the original) and its table is keyed elsewhere (UpdateAnimation). */
-class CAnimated {
-public:
-    virtual ~CAnimated() {}
-    virtual void UpdateAnimation(float);
-    virtual void Draw(CDrawContext&);
-    virtual int ExtractRotation(long*);
-    virtual int ExtractTranslation(CVector3*);
-    virtual void SetRotation(long);
-    virtual void BindSkeleton(CharSkel_t*);
-    virtual class CAnimMorph* AsAnimMorph();
-    virtual CAnimSkinned* AsAnimSkinned() { return 0; }
-    void Init(CAnimObject*, unsigned short);
-
-    AnimHeaderView m_header;
-    unsigned char unknown000a[6];
-    AnimChannel_t m_channels[16];
-    unsigned char unknown890[16];
-    CMatrix m_matrix0;
-    CMatrix m_matrix1;
-    unsigned char unknown920[276];
-    AnimMotFrameList_t* m_frames;
-    unsigned char unknown0a38[8];
-    DMRenderObject_T m_render;
-    DMGeometryState_T m_geometry;
-    unsigned char unknown0a58[192];
-    CVector4 m_vectors0[3];
-    CVector4 m_vectors1[4];
-    unsigned char unknown0b88[280];
-    DMClusterObject_T m_cluster;
-    void* m_mesh;
-    unsigned char unknown0cb4[8];
-    CharFrame_t* m_frameSource;
-    unsigned char unknown0cc0[16];
-    DMMorphObject_T m_morph;
-    unsigned char unknown0dd0[16];
-    bool m_weightsSet;
-};
-
-class CAnimMorph : public CAnimated {
-public:
-    virtual ~CAnimMorph();
-    virtual void UpdateAnimation(float);
-    virtual void Draw(CDrawContext&);
-    virtual CAnimMorph* AsAnimMorph() { return this; }
-    CAnimMorph();
-    void SetBlendTargetWeight(unsigned long, float);
-    void Init(CAnimObject*, unsigned short, CharFrame_t*);
-};
 
 void CAnimMorph::UpdateAnimation(float time) {
     CAnimated::UpdateAnimation(time);
-    if (m_frames->count) {
-        LLCharObjCompositeMorph(m_morph.weights, m_frames);
+    if (((AnimMotFrameList_t*)m_weightList)->count) {
+        LLCharObjCompositeMorph(m_morph.weights, (AnimMotFrameList_t*)m_weightList);
         DMRenderSetFlags(&m_render, 1);
         m_weightsSet = true;
     } else if (m_weightsSet) {
@@ -273,14 +192,14 @@ void CAnimMorph::SetBlendTargetWeight(unsigned long target, float weight) {
 void CAnimMorph::Init(CAnimObject* object, unsigned short count, CharFrame_t* frame) {
     AnimInitHeader(&m_header, 2, count, 4);
     CAnimated::Init(object, count);
-    m_frameSource = frame;
+    m_root = (AnimRootView*)frame;
     DMRenderInitObject(&m_render, 0, 0, 0);
     DMClusterInitObject(&m_cluster, 0, 0, 0);
     DMRenderBindClusterObj(&m_render, &m_cluster);
     DMMorphInitObject(&m_morph, 64);
     DMRenderBindMorphObj(&m_render, &m_morph);
     DMMorphSetMaxActiveTargets(&m_morph, 12);
-    DMGeomSetNodeState(&m_geometry, 0, 0);
+    DMGeomSetNodeState(&m_render.geometry, 0, 0);
     m_weightsSet = true;
 }
 
@@ -289,8 +208,8 @@ void CAnimMorph::Draw(CDrawContext& context) {
         g_animMorphCache.Update();
         bool fresh;
         AnimCacheSlotView slot = g_animMorphCache.GetEntry(this, fresh);
-        m_cluster.m_matrices = slot.matrices;
-        m_cluster.m_count = 8;
+        m_cluster.matrices[0] = (float (*)[3][4])slot.matrices;
+        m_cluster.count = 8;
         if (fresh)
             DMRenderSetFlags(&m_render, 1);
         CMatrix* world = context.m_localToWorld;

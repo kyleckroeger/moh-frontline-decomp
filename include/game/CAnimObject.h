@@ -11,8 +11,8 @@
 //
 // Inferred, not in any mangled name: the data members (anim_obj.cpp's names, one name where it has a
 // union of two; offsets as anim_obj.cpp and the matched views agree), the row accessors (anim_obj.cpp's
-// inline helpers), the result types (the attach defaults' as CSoldierObject's overrides have them). The skinned animation at +0x30 is a CAnimSkinned (no shared header
-// yet: kept as its byte range up to the bone matrices at +0xf40). 0x30e0 bytes: Soldier_object_ctor's
+// inline helpers), the result types (the attach defaults' as CSoldierObject's overrides have them). The skinned animation at +0x30 is a CAnimSkinned
+// (game/CAnimSkinned.h, 0xf10 bytes, up to the bone matrices at +0xf40). 0x30e0 bytes: Soldier_object_ctor's
 // CAnimObject view and the members CSoldierObject (+0x30e0) and CPlayerWeaponObject place after it.
 #ifndef GAME_CANIMOBJECT_H
 #define GAME_CANIMOBJECT_H
@@ -21,6 +21,7 @@
 #include "game/CQuaternion.h"
 #include "game/CLightVolumeManager.h"
 #include "game/DwiContainers.h"
+#include "game/CAnimSkinned.h"
 
 struct BSObject;
 class CStaticObject;
@@ -125,7 +126,7 @@ public:
     int data24;
     int data28;
     int data2c;
-    unsigned char m_skinned[3856];          // +0x30: CAnimSkinned
+    CAnimSkinned m_skinned;                 // +0x30
     CMatrix m_matrices[80];                 // +0xf40
     CMatrix m_tm;                           // +0x2340
     IVolume* m_localVolume3;                // +0x2380

@@ -1559,3 +1559,46 @@ qualified `p->ISceneNode::F()` would be a direct call). **5 moved** onto CPlayer
   users keep their own CVector3 views). projectilebullet: by hand (try_header's pointee rename turned its CVector3
   view into SClsnContact): m_nodeA/m_nodeB are m_first/m_second, and its `CVector3* m_normal` at +0x18 is the first
   contact's m_normal, read as `*(const CVector3*)collision.m_contacts` (Q5 cast; it keeps its own CVector3 view).
+
+### CAnimated.h, DMRender.h, CAnimSkinned.h, CVector4.h (2026-12-06, hB3)
+
+- **New include/game/CAnimated.h and DMRender.h.** CAnimated as animated.cpp (its own file) lays it out, with the
+  anim library's AnimChannel_t (weak empty constructor: inline) and the DM records of the new DMRender.h, as their own files
+  lay them out: DMRenderObject_T (dmrender.cpp, 0x260 bytes, the geometry state at +0x14: animated.cpp's separate
+  m_render (20 bytes) + m_geometry views were its two halves, so `m_geometry.unknown13c` is `m_render.parts`),
+  DMGeometryState_T (dmgeom.cpp), DMClusterObject_T (dmcluster.cpp: `matrices[2]`). The render record's CMatrix
+  members make CAnimated 16-aligned, 0xcd0 bytes: consistent with CAnimSkinned's first own member at +0xcd0 and the
+  holders' 16-aligned byte ranges (CAnimObject +0x30, 0xf10; CSoldierObject +0x3170, 0xdf0). +0xcb4 is m_skeleton
+  (Soldier_object's "GetEmitterTable"). The six weak members are header inlines; animated.cpp's explicit weak
+  definitions are gone (CW emits them with the table, same order). **2 moved:** animated, anim_callback_finish.
+  Left (11): units whose CAnimSkinned/CAnimMorph or holder views pad an empty CAnimated base (Soldier_object_draw,
+  player_weapon_draw: offsets shift), anim_obj (a stripped literal), animplayer (function set), and the field
+  readers (animintf, anim_callback_init/_weapon: AnimObjHdr_t/AnimStInfo_t views; animskinned, animmorph; their
+  CVector3/CMatrix views: AnimObjFactory, Soldier_object_cleanup).
+- **New include/game/CAnimSkinned.h and CVector4.h; CAnimObject::m_skinned typed.** CAnimSkinned as animskinned.cpp
+  (its own file) lays it out from +0xcd0 (its frame, whose first word the constructor sets to 80 and at which it points
+  CAnimated's m_root; bone offsets, extraction flags/rotation/translation), 0xf10 bytes. Its constructor proves the
+  DM render record's types: after the 16 AnimChannel_t it builds two matrices and two arrays of 3 and 4 with
+  __ct__8CVector4Fv at +0xb18/+0xb48 (render +0xd8/+0x108), so DMRender.h has `CVector4 lights[3], colors[4]` (the
+  colours then the ambient) and CVector4.h (four floats, weak empty constructor: inline) is new. AnimChannel_t's
+  constructor is weak too (inline). CAnimated's +0xcc0/+0xcc1 are unsigned char (a bool adds a normalisation where
+  CAnimSkinned copies the animation data's flag bit). CAnimSkinned::AsAnimSkinned is declared only (animskinned.cpp
+  places its weak copy first). ExtractRotation/ExtractTranslation return int (CAnimated's; same code as
+  animskinned's bool). **animskinned moved** (its weak duplicates now also AsAnimMorph, the CVector4 and AnimChannel_t
+  constructors). CAnimObject.h's m_skinned byte range is now `CAnimSkinned m_skinned` (all 31 CAnimObject.h users
+  verified; animated.cpp's CAnimSkinned view dropped). Soldier_object/Soldier_object_bone's "GetEmitterTable" is
+  `m_skinned.m_skeleton`; they keep their own CSoldierObject views for now.
+- **New include/game/CAnimMorph.h; CSoldierObject::m_head typed.** CAnimMorph has no members of its own in
+  animmorph.cpp's view: its CAnimated view carries them past CAnimated's end, so they are the class's: the DM morph
+  record at +0xcd0 (DMRender.h's DMMorphObject_T, as dmmorph.cpp lays it out: 64 weights, count, most active; 0x108
+  bytes) and the weights-set flag at +0xde0; 0xdf0 bytes. **animmorph moved** (its frame list at +0xa34 is CAnimated's
+  m_weightList, read as `(AnimMotFrameList_t*)m_weightList`; the frame source is m_root). CSoldierObject.h's m_head
+  byte range is now `CAnimMorph m_head` (its 15 users verified). move_header.py fix: an extra weak copy the unit
+  already lists as a file duplicate (animmorph's AsAnimMorph__10CAnimMorphFv) is no longer added as a weak duplicate.
+- **animintf onto CAnimated.h** (its view had no table pointer: its fields renamed to the header's m_stateMachine,
+  m_animObject, m_lipSyncLock, m_stateFlag). try_header PROVIDES: CAnimSkinned/CAnimMorph provide CAnimated and its
+  records. Left on CAnimated/CAnimSkinned/CAnimMorph (10 views): anim_obj, animplayer, Soldier_object_draw,
+  player_weapon_draw, Soldier_object_ctor, Soldier_object_cleanup (their own holder views: CAnimObject/CSoldierObject/
+  CPlayerWeaponObject laid out over an empty CAnimated, so the typed base shifts them by 0xcd0 or 0xee0: they move
+  with their holder class), anim_callback_init/_weapon (AnimObjHdr_t/AnimStInfo_t views, the skinned owner view),
+  AnimObjFactory (own CVector3), animmorph_as (its weak AsAnimMorph copy).

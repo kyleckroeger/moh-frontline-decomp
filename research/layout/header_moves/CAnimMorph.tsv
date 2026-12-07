@@ -1,0 +1,5 @@
+unit	source	status	detail
+Soldier_object_cleanup	scratch/try/Soldier_object_cleanup/src/Soldier_object_cleanup.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object_cleanup.cpp # ------------------------------------------ #     284: CAnimated m_model;
+Soldier_object_ctor	scratch/try/Soldier_object_ctor/src/Soldier_object_ctor.cpp	lost	Compiled source bytes differ: Soldier_object_ctor .text
+animmorph_as	scratch/try/animmorph_as/src/animmorph_as.cpp	lost	'.text'
+animplayer	scratch/try/animplayer/src/animplayer.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\animplayer.cpp # ------------------------------ #      79: class CAnimSkinned : public CAnimated {

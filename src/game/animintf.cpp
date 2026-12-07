@@ -135,19 +135,8 @@ public:
 #include "game/CInputManager.h"
 
 
-class CAnimated {
-public:
-    void FinishAnimationState(unsigned short);
+#include "game/CAnimated.h"
 
-    unsigned char unknown000[2192];
-    unsigned char m_states[424];
-    unsigned int m_flags;
-    unsigned char unknownA3C[636];
-    CAnimObject* m_object;
-    unsigned char unknownCBC[4];
-    unsigned char m_flagCC0;
-    unsigned char m_flagCC1;
-};
 
 extern bool g_bInMultiplayerMode;
 extern CInputManager g_inputMgr;
@@ -168,12 +157,12 @@ int CAnimCallbacks::_AnimIntfOpcodeProcess(void* data, unsigned short opcode, un
     int result = 0;
     unsigned long controller = 0;
     CAnimated* animated = (CAnimated*)data;
-    object = animated->m_object;
+    object = animated->m_animObject;
     CSoldierObject* soldier = (CSoldierObject*)object->AsSoldierObject();
     CAnimatedPlayer* animatedPlayer = (CAnimatedPlayer*)object->AsAnimatedPlayerObject();
     CPlayerWeaponObject* playerWeapon = (CPlayerWeaponObject*)object->AsPlayerWeaponObject();
 
-    if (state == AnimStGetCurrentState(animated->m_states) || state == 0xFFFF) {
+    if (state == AnimStGetCurrentState(animated->m_stateMachine) || state == 0xFFFF) {
         switch (opcode) {
         case 0xC900:
             animated->m_flags |= 0x10;
@@ -249,8 +238,8 @@ int CAnimCallbacks::_AnimIntfOpcodeProcess(void* data, unsigned short opcode, un
             break;
         case 0xC812: {
             int value = AnimSeqGetOpcodeParameter();
-            animated->m_flagCC1 = 1;
-            animated->m_flagCC0 = value - 1 != 0;
+            animated->m_stateFlag = 1;
+            animated->m_lipSyncLock = value - 1 != 0;
             break;
         }
         case 0xC80B: {

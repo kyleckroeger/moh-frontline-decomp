@@ -23,8 +23,9 @@
 // pending transition, otherwise starts the state and records the animation
 // in the state's user memory), ValidState, Init and InitClass. The file owns
 // __vt__9CAnimated (slots in table order; AsAnimSkinned's weak copy is linked
-// from another file) and its RTTI record. Classes and functions are named by
-// the symbols; the members (names not original), the cache, mesh, material,
+// from another file) and its RTTI record; the weak members are CAnimated.h's
+// inlines, emitted here with the table. Classes and functions are named by
+// the symbols; the cache, mesh, material,
 // lighting, light and draw-context views, the owner's light-volume getter
 // (table slot +288) and the squared-length helper are inferred. The hoisted
 // float declarations in Draw follow the original's register use. Compiled with
@@ -45,22 +46,7 @@ struct CharSkel_t;
 struct CharOrient3_t;
 class CDrawContext;
 
-struct DMClusterObject_T {
-    unsigned char unknown00[4];
-    float (*m_matrices)[3][4];
-    unsigned char unknown08[8];
-};
-struct DMRenderObject_T {
-    unsigned char unknown00[20];
-};
-struct DMGeometryState_T {
-    unsigned char unknown000[316];
-    long unknown13c;
-    unsigned char unknown140[268];
-};
-struct AnimChannelView {
-    unsigned char unknown00[136];
-};
+#include "game/CAnimated.h"
 
 /* inferred: this file's view of a mesh part (CPartBin, 0x38 bytes, built in place over the
    CDMesh file; dmesh.cpp has the class): its flags and bound texture */
@@ -179,20 +165,11 @@ class CDrawContext;
 class CAnimMorph;
 class CAnimSkinned;
 
-/* inferred: the animation object's root (translation at +8, orientation at +56) */
-struct AnimRootView {
-    unsigned char unknown00[8];
-    float x;
-    float y;
-    float z;
-    unsigned char unknown14[36];
-    CharOrient3_t* m_orient;
-};
 
 void DMClusterBindSkeleton(DMClusterObject_T*, CharSkel_t*);
 void DMRenderBindModel(DMRenderObject_T*, CDMesh*);
 void DMGeomSetNodeState(DMGeometryState_T*, long, long);
-extern "C" void AnimChanSetSpeed(AnimChannelView*, float);
+extern "C" void AnimChanSetSpeed(AnimChannel_t*, float);
 
 class CAnimDatabase {
 public:
@@ -203,59 +180,10 @@ public:
 
 extern CAnimDatabase g_AnimDB;
 
-class CAnimSkinned {
-public:
-    static void InitClass();
-};
-
 /* the owner: its light-volume getter (table slot +288) and the flag at +9392 */
 #include "game/CAnimObject.h"
 
 
-class CAnimated {
-public:
-    virtual ~CAnimated();
-    virtual void UpdateAnimation(float);
-    virtual void Draw(CDrawContext&);
-    virtual int ExtractRotation(long*);
-    virtual int ExtractTranslation(CVector3*);
-    virtual void SetRotation(long);
-    virtual void BindSkeleton(CharSkel_t*);
-    virtual CAnimMorph* AsAnimMorph();
-    virtual CAnimSkinned* AsAnimSkinned() { return 0; }
-
-    void SetAnimSpeed(unsigned char, float);
-    void AdjustRootTrans(CVector3);
-    void SetGeomNodeState(long, long);
-    void BindSleeveTexture(CTexture*);
-    void BindTexture(CTexture*, char);
-    void BindMesh(CDMesh*);
-    int FinishAnimationState(unsigned short);
-    long SetAnimationState(unsigned short, float, unsigned short&, long, void*);
-    bool ValidState(unsigned short);
-    void Init(CAnimObject*, unsigned short);
-    static void InitClass();
-
-    unsigned short unknown0004;      /* start of the channel data at +4 */
-    unsigned short m_animSet;        /* passed to GetStateCallbackID */
-    unsigned char unknown0008[4];
-    long unknown000c;
-    AnimChannelView m_channels[16];  /* +16 */
-    unsigned char m_stateMachine[420];
-    void* m_weightList;
-    unsigned int m_flags;
-    unsigned char m_alpha;
-    unsigned char unknownA3D[3];
-    DMRenderObject_T m_render;
-    DMGeometryState_T m_geometry;
-    DMClusterObject_T m_cluster;
-    CDMesh* m_mesh;
-    CharSkel_t* m_skeleton;
-    CAnimObject* m_animObject;
-    AnimRootView* m_root;
-    bool unknown0cc0;
-    bool unknown0cc1;
-};
 
 extern "C" {
 void* AnimStGetStateUserMemory(void*, unsigned short);
@@ -318,14 +246,14 @@ void CAnimated::InitClass() {
 
 void CAnimated::Init(CAnimObject* object, unsigned short) {
     m_mesh = 0;
-    m_geometry.unknown13c = 0;
-    AnimChanInitChannels(&unknown0004, m_channels);
+    m_render.parts = 0;
+    AnimChanInitChannels(&m_header, m_channels);
     AnimStInitStructure(m_stateMachine);
     m_animObject = object;
-    unknown000c = 0;
+    m_rotation = 0;
     m_alpha = 128;
     m_flags = 0;
-    unknown0cc1 = false;
+    m_stateFlag = 0;
 }
 
 bool CAnimated::ValidState(unsigned short state) {
@@ -337,15 +265,15 @@ bool CAnimated::ValidState(unsigned short state) {
 }
 
 long CAnimated::SetAnimationState(unsigned short state, float blend, unsigned short& transition, long animation, void* data) {
-    if (unknown0cc0 && !m_animObject->m_finishing && g_AnimDB.GetStateCallbackID(state, m_animSet) == 3)
+    if (m_lipSyncLock && !m_animObject->m_finishing && g_AnimDB.GetStateCallbackID(state, m_animSet) == 3)
         return 0xFFFF0000;
-    int pending = AnimStTransPreCheck(m_stateMachine, &unknown0004, state);
+    int pending = AnimStTransPreCheck(m_stateMachine, &m_header, state);
     if (pending >= 0) {
         transition = pending;
         return 0xF0F0F0F0;
     }
-    unknown0cc1 = false;
-    long result = AnimStStartState(m_stateMachine, &unknown0004, m_channels, state, this, data, blend);
+    m_stateFlag = 0;
+    long result = AnimStStartState(m_stateMachine, &m_header, m_channels, state, this, data, blend);
     *(long*)AnimStGetStateUserMemory(m_stateMachine, state) = animation;
     return result;
 }
@@ -359,9 +287,9 @@ int CAnimated::FinishAnimationState(unsigned short state) {
 }
 
 void CAnimated::UpdateAnimation(float time) {
-    AnimStProcess(m_stateMachine, &unknown0004, m_channels, this);
-    AnimChanProcess(time, &unknown0004, m_channels, this);
-    m_weightList = AnimMotCreateWeightList(&unknown0004, m_channels, m_stateMachine);
+    AnimStProcess(m_stateMachine, &m_header, m_channels, this);
+    AnimChanProcess(time, &m_header, m_channels, this);
+    m_weightList = AnimMotCreateWeightList(&m_header, m_channels, m_stateMachine);
 }
 
 void CAnimated::Draw(CDrawContext& context) {
@@ -380,7 +308,7 @@ void CAnimated::Draw(CDrawContext& context) {
     DMRenderSet2dReject(&m_render, context.m_reject);
     DMRenderSetLocalToCamera(&m_render, &localToCamera, 0);
     DMRenderSetScale(&m_render, context.m_scale.x, context.m_scale.y, context.m_scale.z);
-    DMRenderSetClusterMatrices(&m_render, m_cluster.m_matrices);
+    DMRenderSetClusterMatrices(&m_render, m_cluster.matrices[0]);
     g_matStack->Push();
     g_matStack->Load(context.m_worldToView);
     CLightVolume* volume = (CLightVolume*)(m_animObject->GetLightVolume());
@@ -500,7 +428,7 @@ void CAnimated::BindSleeveTexture(CTexture* texture) {
 }
 
 void CAnimated::SetGeomNodeState(long node, long state) {
-    DMGeomSetNodeState(&m_geometry, node, state);
+    DMGeomSetNodeState(&m_render.geometry, node, state);
 }
 
 void CAnimated::AdjustRootTrans(CVector3 delta) {
@@ -567,20 +495,3 @@ AnimCacheSlotView CAnimMatrixCache::GetEntry(void* key, bool& created) {
     return Slot(oldest);
 }
 
-__declspec(weak) CAnimMorph* CAnimated::AsAnimMorph() {
-    return 0;
-}
-
-__declspec(weak) void CAnimated::SetRotation(long) {
-}
-
-__declspec(weak) int CAnimated::ExtractTranslation(CVector3*) {
-    return 0;
-}
-
-__declspec(weak) int CAnimated::ExtractRotation(long*) {
-    return 0;
-}
-
-__declspec(weak) CAnimated::~CAnimated() {
-}
