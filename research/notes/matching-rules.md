@@ -590,3 +590,7 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   none. `CVector3 diff = target;` (copy-init through the header's copy ctor) and `CVector3 diff; diff = target;`
   (operator=, a cast copy) give the same lfd/stfd pair but different CSE numbering of the later diff.x/y/z loads.
 
+- **An inline-returned vector takes the "call result" operand rank** (mB, row 45 CVolBox::TestCollision(CVolCapsule),
+  2026-12-06, 102 -> 96): the original's `(h*ax) * n` puts n where only a call result goes (leaf < tree < call
+  result). `fabs(Dot3(MulS(h, axis), n))` with `CVector3 n(nx, ny, nz)` (MulS returns a fresh CVector3) gives the
+  same code as the declined identity `Val(nx)`; n itself from a returning inline is much worse (329).

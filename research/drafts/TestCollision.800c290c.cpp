@@ -1,3 +1,4 @@
+// mB 2026-12-06: 102 -> 86. Projection terms as fabs(Dot3(MulS(h, axis), n)) with a local CVector3 n (small value-returning helpers; the declined identity Val() gave 96 the same way); BoxPoint computes the three b0 products first, x = centre + p per component, then the b1/b2 products and x = x + q + r. Left: first-block c8 pick, projection colours, the cmpwi on the result copy, contact-tail colours. Notes: scratch/loop10/mB/notes.md.
 // real2 (2026-11-12): 102 real lines, unchanged: diff.Sub and o.Scale (the original's CVector3 members) replace per-component code; n as a CVector3 with Sub/Scale costs 25-458 lines.
 #include <math.h>
 #undef fabs
@@ -117,6 +118,8 @@ public:
     float GetRadius() const;
 };
 
+inline CVector3 MulS(float k, const CVector3& v) { return CVector3(k * v.d.c.x, k * v.d.c.y, k * v.d.c.z); }
+
 class CVolBox : public IVolume {
 public:
     int TestCollision(const CVolCapsule&, CCollision&, bool) const;
@@ -131,15 +134,12 @@ public:
         float qx = b1 * m_axes[1].d.c.x;
         float qy = b1 * m_axes[1].d.c.y;
         float qz = b1 * m_axes[1].d.c.z;
-        x += qx;
-        y += qy;
-        z += qz;
         float rx = b2 * m_axes[2].d.c.x;
         float ry = b2 * m_axes[2].d.c.y;
         float rz = b2 * m_axes[2].d.c.z;
-        x += rx;
-        y += ry;
-        z += rz;
+        x = x + qx + rx;
+        y = y + qy + ry;
+        z = z + qz + rz;
     }
     void Rotate(CVector3& r, const CVector3& v) const {
         r.d.c.x = m_axes[0].d.c.x * v.d.c.x + m_axes[1].d.c.x * v.d.c.y + m_axes[2].d.c.x * v.d.c.z;
@@ -232,6 +232,10 @@ inline int Compare(float separation) {
     return 2;
 }
 
+
+inline float Dot3(const CVector3& a, const CVector3& b) { return a.d.c.x * b.d.c.x + a.d.c.y * b.d.c.y + a.d.c.z * b.d.c.z; }
+inline CVector3 MakeV(float x, float y, float z) { return CVector3(x, y, z); }
+
 int CVolBox::TestCollision(const CVolCapsule& capsule, CCollision& collision, bool flag) const {
     OSGetTick();
     CVector3 start = capsule.m_axis.GetStart();
@@ -278,12 +282,13 @@ int CVolBox::TestCollision(const CVolCapsule& capsule, CCollision& collision, bo
             nx *= inv;
             ny *= inv;
             nz *= inv;
+            CVector3 n(nx, ny, nz);
         h0 = m_half[0];
             h2 = m_half[2];
-            a2 = (float)fabs(h2 * m_axes[2].d.c.x * nx + h2 * m_axes[2].d.c.y * ny + h2 * m_axes[2].d.c.z * nz);
+            a2 = (float)fabs(Dot3(MulS(h2, m_axes[2]), n));
             h1 = m_half[1];
-            a1 = (float)fabs(h1 * m_axes[1].d.c.x * nx + h1 * m_axes[1].d.c.y * ny + h1 * m_axes[1].d.c.z * nz);
-            a0 = (float)fabs(h0 * m_axes[0].d.c.x * nx + h0 * m_axes[0].d.c.y * ny + h0 * m_axes[0].d.c.z * nz);
+            a1 = (float)fabs(Dot3(MulS(h1, m_axes[1]), n));
+            a0 = (float)fabs(Dot3(MulS(h0, m_axes[0]), n));
             float proj = a0 + a1 + a2;
             if (len - proj > r) {
                 if (flag && collision.m_result < 1)

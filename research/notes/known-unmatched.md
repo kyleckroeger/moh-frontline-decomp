@@ -389,7 +389,7 @@ Rows by primary section:
 | 66 FindIntersection | 266 | scratch/loop4/on4/fi/fi_best194.cpp | 194 | PROMOTED 12-06 (mB) |
 | 85 BSFileReadClass | 209 | scratch/loop7/dC/BEST187.cpp | 187 | interim form only |
 | 32 CCDBVolBox::TestCollision | 449 | scratch/loop4/sweep/hc/r32_best.cpp | 445 | PROMOTED 12-06 (mB) |
-| 45 CVolBox::TestCollision(capsule) | 102 | scratch/loop3/opswap/it/.../r1/...best.cpp | 100 | to check |
+| 45 CVolBox::TestCollision(capsule) | 102 | scratch/loop3/opswap/it/.../r1/...best.cpp | 100 | not promoted (statement split); research/drafts now 86 (12-06, mB) |
 | 65 _unpack_skel_frame | 155 | scratch/loop3/split2/dsr/_unpack_skel_frame__FP11CharFrame_tP20An.cpp | 154 | PROMOTED 12-06 (mB) |
 | 90 DoTargetCheck | 96 | research/drafts/pending/DoTargetCheck.DISC0_ctorcast.cpp | 0 | needs a ruling |
 
