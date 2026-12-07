@@ -3025,3 +3025,51 @@ label numbering (collisionvolume) or function set (bsmachin), so that move is le
   names (trigger -> triggerObject, user -> basic). bsbifunc_mgflag's TriggerFlagsView is TriggerObject_struct;
   objcreate_destroy reads the trigger's core type through BPDRecords.h (its two record views gone); bsbifunc_corpse
   keeps its view of BSGO_Basic's table (cast from `basic`: BSGO_Basic.h changed its function set).
+
+### Where hA13 stopped (2026-12-07)
+Landed (image identical; hashes in research/log/autopilot.md, tag [port hA13]):
+- (az): MotionKey joins port-handoff-2026-12-07.md's load-time conversion list.
+- (bb): a CFrustum member with NO user-declared destructor still makes player_ctor emit a weak __dt__8CFrustumFv (the
+  implicit destructor is non-trivial because ~CPlane is user-declared), so CCamera.h keeps `CPlane m_planes[10]`, with
+  a comment naming CFrustum. camera keeps its own view.
+- scene_reset onto CScene.h: the "12-word zero loop" is not a loop in the original; the stores are m_world ..
+  m_lightCount in member order (m_updating at +0x48 is left alone).
+- New CWorldObject.h (member objects without headers as byte ranges, decision (b); the request list typed under
+  GAME_DWICONTAINERS_H): proxtrig_messages, explosion_dtor (static_cast of g_scene.m_world, a real downcast), mainloop
+  and scene_draw on it; scene's SetWorld casts became implicit upcasts. world_object keeps its own view (its own
+  dwi::list inlines).
+- New BSGO_Destructable.h, BSGO_Soldier.h, BSGO_Tank.h: objcreate, objcreate_destroy/_collvol/_german/_thrown/_swap
+  have no BSGO_Destructable/Soldier/Tank views left. Destroy (objcreate_destroy) is each table's key function; the
+  accessors are declared and defined __declspec(weak) by objcreate (y); operator new is declared inline and defined by
+  the creating fragments (the pools are objcreate.cpp statics).
+- bsbifunc_getobjinfo onto ISceneNode.h/CPlayerObject.h/CScene.h (7 ISceneNode weak copies -> weak_duplicates, (ab));
+  its CAIFilterRealPosition view stays (frozen class).
+- AIFilter_queries onto CAIFilterObject.h (its CAIFilterPlayerObject view declares the destructor first, so the weak
+  GetLookDirection isn't the key function).
+- scene_draw onto CScene.h/CWorldObject.h: SetupView/SetupFog are CScene inlines declared in CScene.h, defined there (z3).
+- Layout tables regenerated (decision (ak)) by layout_lint.py --jobs 4 on a clean 739da137: 847 files, 64 conflicts (62
+  member, 2 width), down from 79 at hA10.
+- Tidy: 91 unused forward declarations dropped in 80 units (30 view structs, 61 of the hA classes); units whose lines
+  research/docs cite were skipped.
+Own views now: CScene 2 (scene_dtor, scene_rmextents), ISceneNode 16, IMovingSceneNode 6, CPlayerObject 7,
+CStaticObject 3, CCamera 2 (Moh2, camera), CAIFilterObject 1 (thrownbullet), UserInterface 1 (Moh2), CWorldObject 1
+(world_object), BSGO_Dummy 4 (objcreate, weapon, thrown_obj, thrownbullet).
+Left, with the reason:
+- SExtent (scene_rmextents, scene_list_reserve, scene_dtor): with a user constructor CW copies SExtent member by member
+  (both the copy constructor and the implicit operator=: unknown5[11] goes through __copy, scalars are propagated),
+  but AddNodeExtents' original stores the node then copies the other three words from the stack temporary; only a
+  ctor-less SExtent gives that. reserve and scene_dtor copy an uninitialised sentinel (needs the user ctor). Still a
+  conflict; a member layout with a word-sized union over `start` might satisfy both (untested; inventive).
+- skybox (and weapon onto BSGO_Dummy.h): on the headers the all-inline ISceneNode/BSGO_Dummy tables are emitted in
+  the unit, and weak tables go out in class-definition order, so ISceneNode's lands mid-.data before __vt__7CSkyBox
+  where the trim can't drop it; ISceneNode's RTTI name also comes first in .rodata. The original fragments emitted no
+  such table. Parked.
+- AIFilter_queries' ISceneNode view: on ISceneNode.h the two virtual calls emit GetPosition/GetForward weak copies
+  whose float constants change .sdata2 (not a pooled section there).
+- objcreate's BSGO_Dummy view: BSGO_Dummy.h defines GetSceneNode/GetProximityData in-class (its table is weak, no key
+  function), while objcreate places their weak copies; the header can't both keep the weak table and let objcreate
+  define them. Needs a decision like (y) for a class with a weak table.
+- camera, Moh2's CCamera: (bb). CFrustum stays a comment.
+- Everything else is CVector3/CMatrix/CLine3/CAIFilterReal*-gated (question 17): Moh2, makenoise(_bi),
+  Soldier_object_attach, projectilebullet, AIFilter_collisiondist/_linechecks, player_begincrouch, player_vec_sub,
+  thrown_obj, thrownbullet; bsbifunc_mmg and player_fastvec are (z5).
