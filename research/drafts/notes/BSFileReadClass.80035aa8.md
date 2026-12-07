@@ -1,5 +1,36 @@
 # BSFileReadClass (row 85): notes
 
+## loop12 mO2, 2026-12-07: 110 -> 19, blind 2, no undefined behaviour
+
+Probes: scratch/loop12/mO2/ (F19b.cpp = the draft; steps h1, P6, Afb, U4, O2).
+
+What changed, in order:
+1. Header swaps in an inline `SwapHeader(BSClass_struct* cls)` (int fields through `ChangeEndian(*reinterpret_cast<int*>(..))`,
+   m_strings through the long template), with the m_numStates short swap SPELLED OUT inside it (macro
+   CHANGE_ENDIAN_SHORT): its bytes[2] is then SwapHeader's own depth-1 local and keeps the short slot (32) that the
+   ChangeEndian(short&) call loses at depth 2 (mO's c3/c4). cls r4 as in the original: 110 -> 88.
+2. Param loop in `inline void SwapParams(BSParam* param, int count)` called with
+   `SwapParams(param, state->m_opcodes[j]->m_numParams)` (the count EXPRESSION, not the caller's `count`, which
+   adds `mr r6,r9`); m_value/m_extra via `ChangeEndian(*reinterpret_cast<long*>(..))` (depth 3 as before), m_type
+   by the macro (depth 1 local, as before): 88 -> 42. Passing `count` or `const int&`/`int&` count: len +1 (542).
+3. Arg loop the same way, `SwapArgs(state->m_opcodes[j]->m_args, state->m_opcodes[j]->m_numArgs)`; the caller's
+   `int count` stays for the offset: 42 -> 21. (`SwapArgs(arg, count)`: 621.)
+4. Question 18 resolved without the dangling reference: count is a plain user local
+   (`int count = *(int*)(data + offset); SwapInPlace(count);`) and the two version swaps become user locals too
+   (`int v1 = *(int*)(code + 0x20); SwapInPlace(v1); *(int*)(code + 0x20) = v1;`, same for v2/data), with
+   `BSClass_struct* parent; unsigned long lists;` declared at the top. User addressed locals take slots in
+   DECLARATION order from the top of the user region: parent 116, lists 112, v1 108, v2 104, count 100 = the
+   original. (With only count a user local it lands above the inline region's two ChangeEndian temps: 108 vs 100,
+   30 lines; every lifetime-extended temporary / struct / union / class-temp spelling also takes the user region;
+   the final loop in an inline taking count by value is defined but 181+.) 21 -> 21.
+5. `offset = 100; int count = *(int*)(data + offset); offset += 4; SwapInPlace(count);`: the 104 constant is now
+   made late, so `li r6,0` (s*28 IV) precedes `li r7,104` as in the original: 21 -> 19.
+
+Left (19): InheritLists j (orig r5, ours r3) and base (orig r3, ours r5); fit.py wants j (@285) at index ~546-560, a
+late pcode temp. Inert/worse: j as a 5th param passed 0 (19), param order (19), `int j` (22-24), `!=` (179),
+do-while (178), `++j`, `index > j`, dst/val locals (19), the function's own `j` (33), parent passed (33),
+`parent->m_states` argument (33), hand-written loop (27), `&parent->m_states[s]` (23).
+
 ## loop12 mO, 2026-12-07: 209 (draft) / 187 (scratch/loop7/dC/BEST187.cpp) -> 110, blind 4
 
 Probes: scratch/loop12/mO/ (b161, b130, b116, b110 = the draft).

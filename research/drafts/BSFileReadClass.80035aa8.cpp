@@ -1,8 +1,11 @@
-// loop12 mO 2026-12-07: 110 real lines (blind 4: two string relocs + the li order before the final loop), from
-// BEST187 (scratch/loop7/dC). Final loop back in BSFileReadClass with the count read through a reference to an
-// inline's swapped by-value parameter (memory at the third depth-1 inline slot, loop test hoisted into r11),
-// message[256] (frame 528), the list swap loop in a SwapList inline, InheritLists given a caller `base` local.
-// Notes: research/drafts/notes/BSFileReadClass.80035aa8.md
+// loop12 mO2 2026-12-07: 110 -> 19, blind 2, no undefined behaviour (the Swapped dangling reference is gone).
+// See research/drafts/notes/BSFileReadClass.80035aa8.md. Left: InheritLists j r3/r5 and base r5/r3 swapped.
+// mid2 2026-11-24: 234 (draft 414). = BEST324 + loop 2 reads state->m_opcodes[j] in the -1/-2 test and binds
+// 'BSOpcode* opcode' inside the if (fit.py: opcode needed a frontend-temp index). See mid/notes.md row 85.
+// best WIP (harvest1, 2026-11-12): 414 real lines (was 708; index said 708), from
+// scratch/loop3/scripting/s11/bsf/BEST414.cpp: 'while (count-- > 0)' for the state copy loop (branch
+// offsets now all match). Left: final loop colouring, the hoisted count load (orig lwz r11,100(r1);
+// ours r0).
 extern "C" int sprintf(char*, const char*, ...);
 extern "C" unsigned long strlen(const char*);
 extern "C" int stricmp(const char*, const char*);
@@ -115,28 +118,61 @@ inline void InheritLists(BSClass_struct** result, BSState* base, int s, unsigned
 }
 
 int BSUtilComputeClassMemoryRequirements(BSClass_struct*);
-inline const int& Swapped(int v) { SwapInPlace(v); return v; }
 
 inline void SwapList(long* list, int n) {
     for (int k = 0; k < n; k++)
         ChangeEndian(*reinterpret_cast<int*>(&list[k]));
 }
+// The short swap spelled out (a macro, not the ChangeEndian(short&) inline): its bytes[] is then a local of the
+// enclosing inline, at that inline's depth, as the original's slots need.
+#define CHANGE_ENDIAN_SHORT(value) \
+    { \
+        unsigned char bytes[2]; \
+        *reinterpret_cast<short*>(bytes) = (value); \
+        unsigned char c = bytes[0]; \
+        bytes[0] = bytes[1]; \
+        bytes[1] = c; \
+        (value) = *reinterpret_cast<short*>(bytes); \
+    }
+
+inline void SwapHeader(BSClass_struct* cls) {
+    ChangeEndian(*reinterpret_cast<int*>(&cls->m_value48));
+    ChangeEndian(*reinterpret_cast<int*>(&cls->m_memory));
+    CHANGE_ENDIAN_SHORT(*reinterpret_cast<short*>(&cls->m_numStates));
+    ChangeEndian(*reinterpret_cast<int*>(&cls->m_numStrings));
+    ChangeEndian(*reinterpret_cast<long*>(&cls->m_strings));
+}
+inline void SwapArgs(BSArg* arg, int count) {
+    for (int k = 0; k < count; k++) {
+        ChangeEndian(*reinterpret_cast<long*>(&arg->m_value));
+        CHANGE_ENDIAN_SHORT(arg->m_type);
+        arg++;
+    }
+}
+inline void SwapParams(BSParam* param, int count) {
+    for (int k = 0; k < count; k++) {
+        ChangeEndian(*reinterpret_cast<long*>(&param->m_value));
+        ChangeEndian(*reinterpret_cast<long*>(&param->m_extra));
+        CHANGE_ENDIAN_SHORT(param->m_type);
+        param++;
+    }
+}
 int BSFileReadClass(const char* name, bool, bool, BSClass_struct** result) {
     char path[100];
     int size;
     char message[256];
+    BSClass_struct* parent;
+    unsigned long lists;
     unsigned int j;
     sprintf(path, "%s.sin", name);
     char* code = (char*)TLT_LoadFileFromLevelBigFile(path, &size);
     int offset = 200;
-    ChangeEndian(*(int*)(code + 0x20));
+    int v1 = *(int*)(code + 0x20);
+    SwapInPlace(v1);
+    *(int*)(code + 0x20) = v1;
     *result = (BSClass_struct*)(code + 100);
-    BSClass_struct* cls = *result;
-    ChangeEndian(cls->m_value48);
-    ChangeEndian(cls->m_memory);
-    ChangeEndian(*reinterpret_cast<short*>(&cls->m_numStates));
-    ChangeEndian(cls->m_numStrings);
-    ChangeEndian(cls->m_strings);
+    SwapHeader(*result);
+    BSClass_struct* cls;
     if ((*result)->m_debug != -1)
         sprintf(message, "ERROR:  script %s is a debugging version.  Incompatible with nondebug engine\n", path);
     (*result)->loaded = true;
@@ -188,14 +224,8 @@ int BSFileReadClass(const char* name, bool, bool, BSClass_struct** result) {
                 if (state->m_opcodes[j]->m_numArgs) {
                     state->m_opcodes[j]->m_args = (BSArg*)(code + offset);
                     int count = state->m_opcodes[j]->m_numArgs;
-                    struct { BSArg* p; } arg;
-                    arg.p = state->m_opcodes[j]->m_args;
                     offset += count * sizeof(BSArg);
-                    while (count-- > 0) {
-                        ChangeEndian(arg.p->m_value);
-                        ChangeEndian(arg.p->m_type);
-                        arg.p++;
-                    }
+                    SwapArgs(state->m_opcodes[j]->m_args, state->m_opcodes[j]->m_numArgs);
                 } else {
                     state->m_opcodes[j]->m_args = 0;
                 }
@@ -209,12 +239,7 @@ int BSFileReadClass(const char* name, bool, bool, BSClass_struct** result) {
                     int count = state->m_opcodes[j]->m_numParams;
                     BSParam* param = state->m_opcodes[j]->m_params;
                     offset += count * sizeof(BSParam);
-                    for (int k = 0; k < count; k++) {
-                        ChangeEndian(param->m_value);
-                        ChangeEndian(param->m_extra);
-                        ChangeEndian(param->m_type);
-                        param++;
-                    }
+                    SwapParams(param, state->m_opcodes[j]->m_numParams);
                 } else {
                     opcode->m_params = 0;
                 }
@@ -223,9 +248,10 @@ int BSFileReadClass(const char* name, bool, bool, BSClass_struct** result) {
     }
     sprintf(path, "%s.cbs", name);
     char* data = (char*)TLT_LoadFileFromLevelBigFile(path, &size);
-    ChangeEndian(*(int*)(data + 0x20));
-    BSClass_struct* parent = 0;
-    unsigned long lists;
+    int v2 = *(int*)(data + 0x20);
+    SwapInPlace(v2);
+    *(int*)(data + 0x20) = v2;
+    parent = 0;
     if (data[0x24]) {
         parent = BSFileFindClass(data + 0x24);
         int error;
@@ -257,9 +283,12 @@ int BSFileReadClass(const char* name, bool, bool, BSClass_struct** result) {
         }
     }
     (*result)->classFile = data;
-    offset = 0x68;
-    const int& count = Swapped(*(int*)(data + 100));
-    for (int s = 0; s < (int)count; s++) {
+    int s = 0;
+    offset = 100;
+    int count = *(int*)(data + offset);
+    offset += 4;
+    SwapInPlace(count);
+    for (; s < count; s++) {
         lists = *(unsigned long*)(data + offset);
         offset += 4;
         unsigned int index = (*result)->m_states[s].m_numLists;
