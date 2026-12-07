@@ -65,19 +65,7 @@ struct _spritepolyvert {
 #include "game/CSprite.h"
 
 
-class IStudio {
-public:
-    IStudio();
-    ~IStudio();
-    void ISirenStartup(unsigned long, unsigned long, unsigned long, unsigned long, unsigned long);
-    void iSirenLoadScreen(unsigned short, unsigned short);
-    void iSirenUpdate(unsigned long);
-    void iSirenDrawProcessFnc(unsigned long);
-    void iSirenActivateScreen(unsigned short, unsigned short);
-    void iSirenShutDown();
-
-    unsigned char unknown00[24];
-};
+#include "game/IStudio.h"
 
 class CShellMenu {
 public:

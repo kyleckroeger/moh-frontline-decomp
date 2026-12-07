@@ -44,10 +44,7 @@ bool g_bInMultiplayerMode;
 extern int g_soundStreamRequest;
 extern char g_soundStreamFilename[];
 
-class IStudio {
-public:
-    void iSirenUpdate(unsigned long);
-};
+#include "game/IStudio.h"
 
 class CDualConfig {
 public:
@@ -87,7 +84,6 @@ public:
 
     unsigned char unknown0000[6384];
     IStudio m_studio;
-    unsigned char unknown18f1[23];
     bool m_studioActive;
     unsigned char unknown1909[146];
     bool m_paused;

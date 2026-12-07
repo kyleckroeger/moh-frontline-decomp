@@ -21,31 +21,10 @@ void* TLT_LoadFileNormal(const char*, int*, int);
 #include "game/CInputManager.h"
 
 
-class CMemoryCard {
-public:
-    int GetPort();
-    bool OpenSlot(int);
-    bool DeleteSaveGame(unsigned int);
-    bool DeletePrefFile(int);
-};
+#include "game/CMemoryCard.h"
 
-struct UserMessageView {
-    const char* text;
-    unsigned char unknown04[4];
-};
 
-class CUserMessageTable {
-public:
-    const char* GetText(int id) const {
-        if (id < m_count)
-            return m_entries[id].text;
-        return 0;
-    }
-
-    UserMessageView* m_entries;
-    unsigned char unknown04[8];
-    int m_count;
-};
+#include "game/CUserMessageTable.h"
 
 void WaitRenderList();
 void WaitScreen();
@@ -93,9 +72,9 @@ void CShellMenu::CorruptFileDialog(char* message, char, char*, int slot, bool ga
             font.DrawTextCentered(y, line2);
             y += 22.0f;
         }
-        font.DrawTextCentered(y, m_messages.GetText(838));
+        font.DrawTextCentered(y, m_messages.GetMessage(838));
         y += 22.0f;
-        font.DrawTextCentered(y, m_messages.GetText(839));
+        font.DrawTextCentered(y, m_messages.GetMessage(839));
         WaitRenderList();
         WaitScreen();
         SendRenderList();
@@ -114,8 +93,8 @@ void CShellMenu::CorruptFileDialog(char* message, char, char*, int slot, bool ga
         next = top;
         next += 22.0f;
         do {
-            font.DrawTextCentered(top, m_messages.GetText(840));
-            font.DrawTextCentered(next, m_messages.GetText(841));
+            font.DrawTextCentered(top, m_messages.GetMessage(840));
+            font.DrawTextCentered(next, m_messages.GetMessage(841));
             WaitRenderList();
             WaitScreen();
             SendRenderList();

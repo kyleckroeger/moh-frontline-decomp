@@ -71,31 +71,8 @@ inline void ChangeEndian(unsigned short& value) {
     ChangeEndian(*reinterpret_cast<short*>(&value));
 }
 
-struct SUserMessage {
-    char* m_text;
-    unsigned char m_length;
-    unsigned char m_extra;
-};
 
-class CUserMessageTable {
-public:
-    void Unload();
-    void CreateUMStructFromFile();
-    void Load(char*, char*);
-    ~CUserMessageTable();
-    CUserMessageTable();
-    /* inferred inline lookup */
-    char* GetMessage(unsigned int id) {
-        if ((int)id < m_count)
-            return m_messages[id].m_text;
-        return 0;
-    }
-
-    SUserMessage* m_messages;
-    char* m_text;
-    unsigned char* m_index;
-    int m_count;
-};
+#include "game/CUserMessageTable.h"
 
 #include "game/CFont.h"
 const char* TLT_LoadFileFromLevelBigFile(const char*, int*);

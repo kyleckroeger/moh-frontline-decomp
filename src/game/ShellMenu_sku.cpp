@@ -46,19 +46,7 @@ extern "C" void* memcpy(void*, const void*, unsigned long);
 extern "C" void* memset(void*, int, unsigned long);
 
 /* inferred view of the user message table (8-byte entries, text first) */
-struct UserMessageView {
-    char* text;
-    int id;
-};
-
-class CUserMessageTable {
-public:
-    char* GetMessage(int id) const { return id < m_count ? m_entries[id].text : 0; }
-
-    UserMessageView* m_entries;
-    unsigned char unknown04[8];
-    int m_count;
-};
+#include "game/CUserMessageTable.h"
 
 
 /* inferred view of a player's 256-byte multiplayer statistics record */
@@ -203,7 +191,7 @@ void CShellMenu::PassMP_PrefWeaponNameToIStudio(int player, char* name) {
         }
     }
     if (preferred >= 0) {
-        strcpy(name, preferred + 407 < m_messages.m_count ? m_messages.m_entries[preferred + 407].text : 0);
+        strcpy(name, preferred + 407 < m_messages.m_count ? m_messages.m_messages[preferred + 407].m_text : 0);
         if (strstr(name, "Walther"))
             strcpy(name, "P38");
         else if (strstr(name, "Stiel Gran"))

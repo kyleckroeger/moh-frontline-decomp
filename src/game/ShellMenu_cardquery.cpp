@@ -102,21 +102,9 @@ struct AudioOptionsView {
     }
 };
 
-class IStudio {
-public:
-    IStudio();
-    ~IStudio();
+#include "game/IStudio.h"
 
-    unsigned char data[24];
-};
-
-class CUserMessageTable {
-public:
-    CUserMessageTable();
-    ~CUserMessageTable();
-
-    unsigned char data[16];
-};
+#include "game/CUserMessageTable.h"
 
 class CShellMenu {
 public:

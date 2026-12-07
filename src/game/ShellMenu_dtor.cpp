@@ -4,24 +4,11 @@
 // CUserMessageTable and IStudio are named by the mangled symbols; the member
 // offsets are inferred (CShellMenu is a non-virtual view). The rest of the
 // file is not part of this unit.
-class CMemoryCard {
-public:
-    ~CMemoryCard();
-};
+#include "game/CMemoryCard.h"
 
-class IStudio {
-public:
-    ~IStudio();
+#include "game/IStudio.h"
 
-    unsigned char data[28];
-};
-
-class CUserMessageTable {
-public:
-    ~CUserMessageTable();
-
-    unsigned char data[16];
-};
+#include "game/CUserMessageTable.h"
 
 class CShellMenu {
 public:
@@ -29,6 +16,7 @@ public:
 
     unsigned char unknown0000[6384];
     IStudio m_studio;
+    unsigned char unknown1908[4];
     CMemoryCard* m_card;
     unsigned char unknown1910[180];
     CUserMessageTable m_messages;

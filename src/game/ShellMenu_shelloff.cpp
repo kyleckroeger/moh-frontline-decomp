@@ -41,15 +41,9 @@ void SoundSetVolumes(float, float);
 void UnloadShellSoundModules();
 void UnloadShellBigFile();
 
-class CMemoryCard {
-public:
-    ~CMemoryCard();
-};
+#include "game/CMemoryCard.h"
 
-class CUserMessageTable {
-public:
-    void Unload();
-};
+#include "game/CUserMessageTable.h"
 
 // Inferred: an object owned by the shell, its virtual table after 28 bytes.
 class ShellOwnedView {
@@ -67,13 +61,7 @@ struct ControllerOptionsView {
 
 void UpdateREAL();
 
-class IStudio {
-public:
-    void iSirenDrawProcessFnc(unsigned long);
-    void iSirenShutDown();
-
-    unsigned char data[24];
-};
+#include "game/IStudio.h"
 
 class CShellMenu {
 public:
@@ -95,7 +83,6 @@ public:
     bool m_flag6569;
     unsigned char unknown19aa[26];
     CUserMessageTable m_messageTable;
-    unsigned char unknown19c5[15];
     ShellOwnedView* m_unknown19d4;
     ShellOwnedView* m_unknown19d8;
 };

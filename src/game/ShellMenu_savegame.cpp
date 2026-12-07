@@ -62,23 +62,7 @@ public:
 };
 
 
-class CMemoryCard {
-public:
-    int GetPort();
-    bool OpenSlot(int);
-    int IsFormated();
-    bool ArePrefsPresent();
-    bool CreatePrefs();
-    bool SavePrefs(unsigned char*, unsigned int);
-    bool IsSaveGamePresent(int);
-    bool DeleteSaveGame(unsigned int);
-    bool CreateNewSaveGame(unsigned int*, char*);
-    bool Open(unsigned int, bool);
-    bool Write(unsigned char*, unsigned int);
-    bool Close();
-    int GetSaveGameOverheadSize(bool);
-    int GetAvailableMemory();
-};
+#include "game/CMemoryCard.h"
 
 class CShellMenu {
 public:

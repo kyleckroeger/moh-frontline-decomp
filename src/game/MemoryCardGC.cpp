@@ -154,7 +154,7 @@ public:
     ~CMemoryCard();
     void Initialize();
     bool QuerySlot(int);
-    int OpenSlot(int);
+    bool OpenSlot(int);
     bool IsEncodingCorrect(int);
     bool IsAnyDeviceInPort(int);
     bool Is8KCard(int);
@@ -235,7 +235,7 @@ bool CMemoryCard::QuerySlot(int slot) {
     }
 }
 
-int CMemoryCard::OpenSlot(int slot) {
+bool CMemoryCard::OpenSlot(int slot) {
     int result;
     m_slot = slot;
     while ((result = CARDProbe(slot)) == -1)

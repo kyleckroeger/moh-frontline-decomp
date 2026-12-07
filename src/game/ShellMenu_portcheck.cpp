@@ -28,21 +28,7 @@ public:
 };
 #include "game/CInputManager.h"
 
-struct UserMessageView {
-    const char* text;
-    unsigned char unknown04[4];
-};
-class CUserMessageTable {
-public:
-    const char* GetText(int id) const {
-        if (id < m_count)
-            return m_entries[id].text;
-        return 0;
-    }
-    UserMessageView* m_entries;
-    unsigned char unknown04[8];
-    int m_count;
-};
+#include "game/CUserMessageTable.h"
 void WaitRenderList();
 void WaitScreen();
 void SendRenderList();
@@ -58,13 +44,7 @@ void VIWaitForRetrace();
 void OSResetSystem(int, unsigned long, int);
 }
 void TLT_CloseFile(void*);
-class CMemoryCard {
-public:
-    int GetPort();
-    bool OpenSlot(int);
-    bool Format();
-    int GetSaveGameOverheadSize(bool);
-};
+#include "game/CMemoryCard.h"
 bool MemoryCardSlotOkForStartup(CMemoryCard*, int, int, int, int*, bool*, int*, bool*, bool*, bool*, bool*, int*, bool*, bool*);
 class CShellMenu {
 public:
@@ -97,13 +77,13 @@ inline void CShellMenu::ShowFormatting(CFont& font, int slot) {
     float line = 50.0f * s;
     do {
         i++;
-        sprintf(working, m_messages.GetText(842), (int)letter);
+        sprintf(working, m_messages.GetMessage(842), (int)letter);
         float y = line;
         font.DrawTextCentered(y, working);
         y += 22.0f;
-        font.DrawTextCentered(y, m_messages.GetText(843));
+        font.DrawTextCentered(y, m_messages.GetMessage(843));
         y += 22.0f;
-        font.DrawTextCentered(y, m_messages.GetText(844));
+        font.DrawTextCentered(y, m_messages.GetMessage(844));
         MohDVDErrorTask(0, 0);
         WaitRenderList();
         WaitScreen();
@@ -117,15 +97,15 @@ inline void CShellMenu::ShowFormatFailed(CFont& font, char letter) {
     float s = g_screen.m_scaleY;
     do {
         float failY = 50.0f * s;
-        font.DrawTextCentered(failY, m_messages.GetText(835));
+        font.DrawTextCentered(failY, m_messages.GetMessage(835));
         float next = failY;
         next += 22.0f;
-        sprintf(failed, m_messages.GetText(836), (int)letter);
+        sprintf(failed, m_messages.GetMessage(836), (int)letter);
         font.DrawTextCentered(next, failed);
         next += 44.0f;
-        font.DrawTextCentered(next, m_messages.GetText(832));
+        font.DrawTextCentered(next, m_messages.GetMessage(832));
         next += 22.0f;
-        font.DrawTextCentered(next, m_messages.GetText(833));
+        font.DrawTextCentered(next, m_messages.GetMessage(833));
         WaitRenderList();
         WaitScreen();
         SendRenderList();
@@ -176,41 +156,41 @@ bool CShellMenu::MemoryCardBootUpPortCheck(int slot) {
             MohDVDErrorTask(0, 0);
             mode = 0;
             if (!f5) {
-                sprintf(text, m_messages.GetText(798), (int)letter);
+                sprintf(text, m_messages.GetMessage(798), (int)letter);
                 font.DrawTextCentered(y, text);
                 y += 22.0f;
-                font.DrawTextCentered(y, m_messages.GetText(799));
+                font.DrawTextCentered(y, m_messages.GetMessage(799));
                 y += 22.0f;
-                sprintf(text, m_messages.GetText(800), (int)letter);
+                sprintf(text, m_messages.GetMessage(800), (int)letter);
                 font.DrawTextCentered(y, text);
                 y += 22.0f;
-                font.DrawTextCentered(y, m_messages.GetText(801));
+                font.DrawTextCentered(y, m_messages.GetMessage(801));
                 y += 22.0f;
-                font.DrawTextCentered(y, m_messages.GetText(802));
+                font.DrawTextCentered(y, m_messages.GetMessage(802));
             } else if (status != 0) {
                 if (status == 3) {
-                    sprintf(text, m_messages.GetText(845), (int)letter);
+                    sprintf(text, m_messages.GetMessage(845), (int)letter);
                     font.DrawTextCentered(y, text);
                     y += 22.0f;
-                    font.DrawTextCentered(y, m_messages.GetText(846));
+                    font.DrawTextCentered(y, m_messages.GetMessage(846));
                     y += 22.0f;
-                    font.DrawTextCentered(y, m_messages.GetText(847));
+                    font.DrawTextCentered(y, m_messages.GetMessage(847));
                 } else {
-                    sprintf(text, m_messages.GetText(803), (int)letter);
+                    sprintf(text, m_messages.GetMessage(803), (int)letter);
                     font.DrawTextCentered(y, text);
                     y += 22.0f;
-                    font.DrawTextCentered(y, m_messages.GetText(804));
+                    font.DrawTextCentered(y, m_messages.GetMessage(804));
                     y += 44.0f;
-                    font.DrawTextCentered(y, m_messages.GetText(805));
+                    font.DrawTextCentered(y, m_messages.GetMessage(805));
                     y += 22.0f;
-                    sprintf(text, m_messages.GetText(806), (int)letter);
+                    sprintf(text, m_messages.GetMessage(806), (int)letter);
                     font.DrawTextCentered(y, text);
                     y += 22.0f;
-                    font.DrawTextCentered(y, m_messages.GetText(807));
+                    font.DrawTextCentered(y, m_messages.GetMessage(807));
                     y += 22.0f;
-                    font.DrawTextCentered(y, m_messages.GetText(808));
+                    font.DrawTextCentered(y, m_messages.GetMessage(808));
                     y += 22.0f;
-                    sprintf(text, m_messages.GetText(809), (int)letter);
+                    sprintf(text, m_messages.GetMessage(809), (int)letter);
                     font.DrawTextCentered(y, text);
                     y += 22.0f;
                     fmt = "Formatting the Memory Card in Slot %c";
@@ -223,36 +203,36 @@ bool CShellMenu::MemoryCardBootUpPortCheck(int slot) {
                     mode = 2;
                 }
             } else if (!f3) {
-                sprintf(text, m_messages.GetText(812), (int)letter);
+                sprintf(text, m_messages.GetMessage(812), (int)letter);
                 font.DrawTextCentered(y, text);
                 y += 22.0f;
-                font.DrawTextCentered(y, m_messages.GetText(813));
+                font.DrawTextCentered(y, m_messages.GetMessage(813));
                 y += 22.0f;
-                font.DrawTextCentered(y, m_messages.GetText(814));
+                font.DrawTextCentered(y, m_messages.GetMessage(814));
                 y += 22.0f;
-                sprintf(text, m_messages.GetText(815), (int)letter);
+                sprintf(text, m_messages.GetMessage(815), (int)letter);
                 font.DrawTextCentered(y, text);
                 y += 22.0f;
-                font.DrawTextCentered(y, m_messages.GetText(816));
+                font.DrawTextCentered(y, m_messages.GetMessage(816));
                 y += 22.0f;
-                font.DrawTextCentered(y, m_messages.GetText(817));
+                font.DrawTextCentered(y, m_messages.GetMessage(817));
             } else if (!f2) {
-                sprintf(text, m_messages.GetText(820), (int)letter);
+                sprintf(text, m_messages.GetMessage(820), (int)letter);
                 font.DrawTextCentered(y, text);
                 y += 22.0f;
-                font.DrawTextCentered(y, m_messages.GetText(821));
+                font.DrawTextCentered(y, m_messages.GetMessage(821));
                 y += 22.0f;
-                font.DrawTextCentered(y, m_messages.GetText(822));
+                font.DrawTextCentered(y, m_messages.GetMessage(822));
                 y += 22.0f;
-                font.DrawTextCentered(y, m_messages.GetText(823));
+                font.DrawTextCentered(y, m_messages.GetMessage(823));
                 y += 22.0f;
-                sprintf(text, m_messages.GetText(824), (int)letter);
+                sprintf(text, m_messages.GetMessage(824), (int)letter);
                 font.DrawTextCentered(y, text);
                 y += 22.0f;
-                sprintf(text, m_messages.GetText(825), (int)letter);
+                sprintf(text, m_messages.GetMessage(825), (int)letter);
                 font.DrawTextCentered(y, text);
                 y += 22.0f;
-                sprintf(text, m_messages.GetText(826), (int)letter);
+                sprintf(text, m_messages.GetMessage(826), (int)letter);
                 font.DrawTextCentered(y, text);
                 y += 22.0f;
                 fmt = "Formatting the Memory Card in Slot %c";
@@ -264,19 +244,19 @@ bool CShellMenu::MemoryCardBootUpPortCheck(int slot) {
                 font.DrawTextCentered(y, erase);
                 mode = 2;
             } else if (f1) {
-                sprintf(text, m_messages.GetText(791), (int)letter);
+                sprintf(text, m_messages.GetMessage(791), (int)letter);
                 font.DrawTextCentered(y, text);
                 y += 22.0f;
-                font.DrawTextCentered(y, m_messages.GetText(792));
+                font.DrawTextCentered(y, m_messages.GetMessage(792));
                 y += 22.0f;
-                font.DrawTextCentered(y, m_messages.GetText(793));
+                font.DrawTextCentered(y, m_messages.GetMessage(793));
                 y += 22.0f;
-                sprintf(text, m_messages.GetText(794), (int)letter);
+                sprintf(text, m_messages.GetMessage(794), (int)letter);
                 font.DrawTextCentered(y, text);
                 y += 22.0f;
-                font.DrawTextCentered(y, m_messages.GetText(795));
+                font.DrawTextCentered(y, m_messages.GetMessage(795));
                 y += 22.0f;
-                sprintf(text, m_messages.GetText(796), (int)letter);
+                sprintf(text, m_messages.GetMessage(796), (int)letter);
                 font.DrawTextCentered(y, text);
                 y += 22.0f;
                 fmt = "Formatting the Memory Card in Slot %c";
@@ -317,7 +297,7 @@ bool CShellMenu::MemoryCardBootUpPortCheck(int slot) {
                         line += (int)spacing;
                         y = (float)line;
                     } else {
-                        sprintf(text, m_messages.GetText(788), (int)letter);
+                        sprintf(text, m_messages.GetMessage(788), (int)letter);
                         font.DrawTextCentered(y, text);
                         generic = true;
                     }
@@ -342,29 +322,29 @@ bool CShellMenu::MemoryCardBootUpPortCheck(int slot) {
                     line += (int)spacing;
                     y = (float)line;
                 } else {
-                    sprintf(text, m_messages.GetText(789), (int)letter);
+                    sprintf(text, m_messages.GetMessage(789), (int)letter);
                     font.DrawTextCentered(y, text);
                     generic = true;
                 }
                 if (generic) {
                     y += 22.0f;
-                    font.DrawTextCentered(y, m_messages.GetText(778));
+                    font.DrawTextCentered(y, m_messages.GetMessage(778));
                     y += 22.0f;
-                    font.DrawTextCentered(y, m_messages.GetText(779));
+                    font.DrawTextCentered(y, m_messages.GetMessage(779));
                     y += 22.0f;
-                    font.DrawTextCentered(y, m_messages.GetText(780));
+                    font.DrawTextCentered(y, m_messages.GetMessage(780));
                     y += 22.0f;
-                    font.DrawTextCentered(y, m_messages.GetText(781));
+                    font.DrawTextCentered(y, m_messages.GetMessage(781));
                     y += 22.0f;
-                    font.DrawTextCentered(y, m_messages.GetText(782));
+                    font.DrawTextCentered(y, m_messages.GetMessage(782));
                     y += 44.0f;
-                    font.DrawTextCentered(y, m_messages.GetText(784));
+                    font.DrawTextCentered(y, m_messages.GetMessage(784));
                     y += 22.0f;
-                    font.DrawTextCentered(y, m_messages.GetText(785));
+                    font.DrawTextCentered(y, m_messages.GetMessage(785));
                     y += 22.0f;
-                    font.DrawTextCentered(y, m_messages.GetText(786));
+                    font.DrawTextCentered(y, m_messages.GetMessage(786));
                     y += 22.0f;
-                    font.DrawTextCentered(y, m_messages.GetText(787));
+                    font.DrawTextCentered(y, m_messages.GetMessage(787));
                 }
                 mode = 1;
             }
@@ -385,7 +365,7 @@ bool CShellMenu::MemoryCardBootUpPortCheck(int slot) {
             } else if (mode == 2 && g_inputMgr.GetValueAnyPlayer(127)) {
                 ShowFormatting(font, slot);
                 if (!FormatCard(slot)) {
-                    sprintf(text, m_messages.GetText(836), (int)letter);
+                    sprintf(text, m_messages.GetMessage(836), (int)letter);
                     ShowFormatFailed(font, letter);
                     done = true;
                 }

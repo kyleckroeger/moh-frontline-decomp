@@ -56,17 +56,7 @@ extern BuiltInFunction* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
 
 /* inferred: the user message table (entries, count at +12) */
-class CUserMessageTable {
-public:
-    char* GetText(int id) const { return id < m_count ? m_entries[id].text : 0; }
-    struct Entry {
-        char* text;
-        int id;
-    };
-    Entry* m_entries;
-    unsigned char unknown04[8];
-    int m_count;
-};
+#include "game/CUserMessageTable.h"
 extern CUserMessageTable umTable;
 
 /* inferred: the file's .bss block (0x80197470, 2,936 bytes), in original order

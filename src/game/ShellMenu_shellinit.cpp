@@ -44,12 +44,7 @@ public:
 
 #include "game/CInputManager.h"
 
-class CMemoryCard {
-public:
-    CMemoryCard();
-    void Initialize();
-    unsigned char unknown[0x14160];
-};
+#include "game/CMemoryCard.h"
 class CConfigFile {
 public:
     CConfigFile(const char*);
@@ -59,18 +54,8 @@ public:
     bool GetString(const char*, char*, int);
     unsigned char unknown[788];
 };
-class CUserMessageTable {
-public:
-    void Load(char*, char*);
-    unsigned char unknown[16];
-};
-class IStudio {
-public:
-    void ISirenStartup(unsigned long, unsigned long, unsigned long, unsigned long, unsigned long);
-    void iSirenLoadScreen(unsigned short, unsigned short);
-    void iSirenUpdate(unsigned long);
-    void iSirenActivateScreen(unsigned short, unsigned short);
-};
+#include "game/CUserMessageTable.h"
+#include "game/IStudio.h"
 struct StarLevelsInBits;
 void SetStarRatingStatus(StarLevelsInBits*, unsigned int, unsigned int);
 class CDualConfig {
@@ -114,7 +99,7 @@ public:
     bool m_returning;
     unsigned char unknown18ed[3];
     IStudio m_studio;
-    unsigned char unknown18f1[0x190c - 0x18f1];
+    unsigned char unknown1908[0x190c - 0x1908];
     CMemoryCard* m_card;
     unsigned char unknown1910[0x19a2 - 0x1910];
     signed char m_a2;

@@ -62,25 +62,7 @@ public:
 
 extern CMatrixStack* g_matStack;
 
-class IStudio {
-public:
-    IStudio();
-    ~IStudio();
-    void iSirenUpdate(unsigned long);
-    void iSirenDrawProcessFnc(unsigned long);
-    void iSirenEventProcessFnc();
-    void iSirenActivateScreen(unsigned short, unsigned short);
-    void iSirenLoadScreen(unsigned short, unsigned short);
-    void iSirenShutDown();
-    void ISirenStartup(unsigned long, unsigned long, unsigned long, unsigned long, unsigned long);
-
-    UISInfo_t* m_info;
-    int m_memParam04;
-    int m_memParam08;
-    int m_memParam0c;
-    int m_memParam10;
-    int m_field14;
-};
+#include "game/IStudio.h"
 
 void IStudio::iSirenEventProcessFnc() {
     float value;

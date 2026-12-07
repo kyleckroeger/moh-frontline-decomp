@@ -8,31 +8,14 @@ void* TLT_LoadFileNormal(const char*, int*, int);
 
 #include "game/CInputManager.h"
 
-struct UserMessageView {
-    const char* text;
-    unsigned char unknown04[4];
-};
-class CUserMessageTable {
-public:
-    const char* GetText(int id) const {
-        if (id < m_count)
-            return m_entries[id].text;
-        return 0;
-    }
-    UserMessageView* m_entries;
-    unsigned char unknown04[8];
-    int m_count;
-};
+#include "game/CUserMessageTable.h"
 void WaitRenderList();
 void WaitScreen();
 void SendRenderList();
 void MohDVDErrorTask(int, int);
 extern CScreenFieldMode g_screen;
 extern CInputManager g_inputMgr;
-class CMemoryCard {
-public:
-    bool QuerySlot(int);
-};
+#include "game/CMemoryCard.h"
 class CShellMenu {
 public:
     void MemoryCardBootUpCheck();

@@ -2710,3 +2710,19 @@ moved. Left on these headers (WIP scratch/port1/hC3/wip/): AIObject_setlocation 
 schedules x,y,z loads; its old view reinterpreted a plain struct), AIObject_visionseek, AIObject_updatetarget,
 AIFilter_queries, ObstacleAvoidance, AIFilter_soldier_movetarget, AISplinePath_segment and CoverPoint_invalidate
 (own CVector3 views).
+- hB9 batch 5 (CShellMenu's member classes first): new include/game/IStudio.h (24 bytes, members as IStudio.cpp
+  uses them) and include/game/CUserMessageTable.h (16 bytes, pumhandler.cpp's members; SUserMessage record). All own
+  views gone: IStudio 8 (ShellMenu ctor/dtor/cardquery/shellinit/shelloff/update, Pause, IStudio), CUserMessageTable 15.
+  Views that sized the member wrongly (an empty IStudio/CUserMessageTable, a 28-byte IStudio) get the padding after it
+  corrected. Two inferred lookups (ruling 11), each the body its users compile: GetMessage(unsigned) with an if
+  (pumhandler, ShellMenu_sku's direct read, and the card-prompt units autoload/corrupt/portcheck, whose `GetText` if-form
+  compiles the same as it) and GetText(int) const as a conditional expression (bsbifunc_prompttext, _playerammo,
+  _fragcount, _mphealth, ShellMenu_bootcheck). Units newly including a game header get "include" in include_dirs.
+- hB9 batch 5 (cont.): new include/game/CMemoryCard.h (0x14160 bytes, MemoryCardGC.cpp's members and result types;
+  m_fileInfo, the SDK's CARDFileInfo, as its 20 bytes because a game header doesn't include the SDK). OpenSlot returns
+  bool: all nine callers test a bool, and MemoryCardGC's body (0/1 returns) compiles the same with bool, so its
+  definition changes too. 8 views gone (ShellMenu savegame, bootcheck, shellinit, dtor, autoload, shelloff, corrupt,
+  portcheck). Left on own views, by return type: ShellMenu_card (GetNextSaveGame and IsFormated as bool; they
+  return 0/1/2 and a mount result), ShellMenu_cardsize (GetAvailableMemory as int, GetFilesFree as unsigned long),
+  ShellMenu_cardquery (GetFilesFree, IsAnyDeviceInPort, IsEncodingCorrect, Is8KCard as int); MemoryCardGC itself
+  (the SDK type).
