@@ -1,3 +1,4 @@
+// mB 2026-12-06: promoted scratch/loop3/split2/dsr (155 -> 154): ref declared earlier, n++ right after the read.
 // Character skeletons: joint lookup by name, CharRelocateSkeleton (converts
 // the byte order once, relocates the joint, hierarchy and bone pointers,
 // converts each bone's matrix and walks the joint hierarchy to relocate its
@@ -290,6 +291,7 @@ static void _unpack_skel_frame(CharFrame_t* frame, AnimMotWeightFrame_t* weight)
     unsigned int n;
     unsigned int noposition;
     SkelFrameHeader_t* header;
+    SkelFrameRef_t* ref;
     unsigned int mirrored;
     SkelSwapShort_t height;
     unsigned int noangle;
@@ -298,7 +300,6 @@ static void _unpack_skel_frame(CharFrame_t* frame, AnimMotWeightFrame_t* weight)
     unsigned int i;
     unsigned int count;
     unsigned int hasbend;
-    SkelFrameRef_t* ref;
     unsigned char flags;
     unsigned int g;
     unsigned char* data;
@@ -377,11 +378,11 @@ static void _unpack_skel_frame(CharFrame_t* frame, AnimMotWeightFrame_t* weight)
 
         for (; j < end; j++) {
             delta = ((SkelShorts_t*)data)[n];
+            n++;
             delta.EndianSwap();
             frame->m_values[j * 3] += delta.v[0];
             frame->m_values[j * 3 + 1] += delta.v[1];
             frame->m_values[j * 3 + 2] += delta.v[2];
-            n++;
         }
     }
     if (noangle) {

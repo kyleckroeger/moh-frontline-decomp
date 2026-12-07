@@ -1,3 +1,4 @@
+// mB 2026-12-06: promoted scratch/loop4/on4/fi/fi_best194.cpp (266 -> 194, blind 0): named fx/fy, 1.0f / sqrtf in one expression, fInvLength-first products, recomputed sqrtf(fB * fB - fA * fC) argument. On the shared CVector3.h it is 208 (with a file-local NormalizeLength of this view's form; 513 with the header's Normalize): own view kept.
 // A fragment of capsule.cpp (0x800c568c): CVolCapsule's TestVisibility
 // (always visible) and triangle test (no collision), then its plane test.
 // When both axis end points lie on the same side of the plane beyond the
@@ -325,18 +326,18 @@ static int FindIntersection(const CLine3& line, const CVolCapsule& capsule, floa
 
     CVector3 kU;
     float fInvLength;
-    if (fabs(kW.d.c.x) >= fabs(kW.d.c.y)) {
-        fInvLength = 1.0f;
-        fInvLength /= sqrtf(kW.d.c.x * kW.d.c.x + kW.d.c.z * kW.d.c.z);
-        kU.d.v[0] = -kW.d.c.z * fInvLength;
+    float fy = fabs(kW.d.c.y);
+    float fx = fabs(kW.d.c.x);
+    if (fx >= fy) {
+        fInvLength = 1.0f / sqrtf(kW.d.c.x * kW.d.c.x + kW.d.c.z * kW.d.c.z);
+        kU.d.v[0] = fInvLength * -kW.d.c.z;
         kU.d.c.y = 0.0f;
-        kU.d.c.z = kW.d.c.x * fInvLength;
+        kU.d.c.z = fInvLength * kW.d.c.x;
     } else {
-        fInvLength = 1.0f;
-        fInvLength /= sqrtf(kW.d.c.y * kW.d.c.y + kW.d.c.z * kW.d.c.z);
+        fInvLength = 1.0f / sqrtf(kW.d.c.y * kW.d.c.y + kW.d.c.z * kW.d.c.z);
         kU.d.v[0] = 0.0f;
-        kU.d.c.y = kW.d.c.z * fInvLength;
-        kU.d.c.z = -kW.d.c.y * fInvLength;
+        kU.d.c.y = fInvLength * kW.d.c.z;
+        kU.d.c.z = fInvLength * -kW.d.c.y;
     }
     CVector3 kV;
     kV.d.c.x = kW.d.c.y * kU.d.v[2] - kW.d.v[2] * kU.d.c.y;
@@ -372,15 +373,14 @@ static int FindIntersection(const CLine3& line, const CVolCapsule& capsule, floa
     fB = kP.d.c.x * kD.d.c.x + kP.d.c.y * kD.d.c.y;
     fC = kP.d.c.x * kP.d.c.x + kP.d.c.y * kP.d.c.y;
     fC -= fRadiusSqr;
-    fDiscr = fB * fB;
-    fDiscr -= fA * fC;
+    fDiscr = fB * fB - fA * fC;
     if (fDiscr < 0.0f)
         return 0;
 
     int iQuantity = 0;
 
     if (fDiscr > 1e-05f) {
-        fRoot = sqrtf(fDiscr);
+        fRoot = sqrtf(fB * fB - fA * fC);
         fInv = 1.0f / fA;
         fT = (-fB - fRoot) * fInv;
         fTmp = kP.d.c.z + fT * kD.d.v[2];
