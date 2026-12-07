@@ -72,18 +72,7 @@ void MarkMGAsUsed(TriggerObject_struct*, bool);
 class CHierObject;
 
 #include "game/CStaticObject.h"
-class CHierObject : public CStaticObject {
-public:
-    CHierObject* GetSubObject(int);
-    void SetRotation(CQuaternion&);
-
-    unsigned char unknown280[776];
-    unsigned char m_attached : 1;
-    unsigned char m_turning : 1;
-    unsigned char m_flags588 : 6;
-    unsigned char unknown589[103];
-    CMatrix m_mountMatrix;
-};
+#include "game/CHierObject.h"
 
 #include "game/CPlayerWeaponObject.h"
 
@@ -121,8 +110,8 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject* mg) {
             }
             m_weaponNode = sub;
             m_mgObject = hier;
-            m_mgObject->m_attached = 1;
-            sub->m_turning = 1;
+            m_mgObject->m_paused = 1;
+            sub->m_independent = 1;
             CMatrix mount;
             mount = sub->m_mountMatrix;
             m_mgDirection = mount.GetFront();
@@ -270,9 +259,9 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject* mg) {
                 m_camera.AttemptUpdate(1.0f);
             }
             m_mgObject->SetCollisionId((EClsnId)m_mgCollisionId);
-            m_mgObject->m_attached = 0;
+            m_mgObject->m_paused = 0;
             CHierObject* hier = m_weaponNode->AsHierObject();
-            hier->m_turning = 0;
+            hier->m_independent = 0;
             CQuaternion rotation;
             rotation.Set(0.0f, 0.0f, 0.0f, 1.0f);
             hier->SetRotation(rotation);

@@ -374,7 +374,8 @@ extern CInputManager g_inputMgr;
 
 #include "game/CDestructorQueue.h"
 
-class CPublisher { public: static void Init(int); static void Shutdown(); };
+#include "game/CPublisher.h"
+
 void SoundInit(ESoundMode);
 class CCompartment { public: static void InitClass(CRenderList*, CScreen*); };
 #include "game/CStaticMesh.h"

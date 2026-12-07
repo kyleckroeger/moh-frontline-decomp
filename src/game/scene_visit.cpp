@@ -75,8 +75,7 @@ struct ExclusionEventView {
 
 // CHierObject has no shared header yet: a hierarchy object is a CStaticObject (its state +0x104 and flag bits
 // +0x1e0 are CStaticObject's; IsFollowingPath is CStaticObject's inline, weak copy at 0x8009b944).
-class CHierObject : public CStaticObject {
-};
+#include "game/CHierObject.h"
 
 #include "game/CPlayerObject.h"
 

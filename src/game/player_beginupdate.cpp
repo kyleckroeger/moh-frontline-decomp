@@ -88,11 +88,7 @@ struct BSGO_Basic;
 #include "game/IMovingSceneNode.h"
 
 
-class CHierObject {
-public:
-    void DoBeginUpdate(float, bool);
-    void SetRotation(CQuaternion&);
-};
+#include "game/CHierObject.h"
 
 /* inferred: a mounted gun's script node (position floats, rotation) */
 struct MountNodeView {

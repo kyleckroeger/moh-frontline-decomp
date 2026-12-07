@@ -56,12 +56,7 @@ public:
 
 // CHierObject derives from CStaticObject (its destructor declared and defined
 // elsewhere).
-class CHierObject : public CStaticObject {
-public:
-    virtual ~CHierObject();
-    CStaticObject* GetSubObject(int);
-    void RegisterBulletDamage(int, int, int, float);
-};
+#include "game/CHierObject.h"
 
 #include "game/BIFFile.h"
 

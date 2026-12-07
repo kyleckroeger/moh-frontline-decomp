@@ -84,8 +84,7 @@ struct MotionKey;
 
 
 /* the hierarchy object: only its AsHierTankObject slot is used here */
-class CHierObject : public CStaticObject {
-};
+#include "game/CHierObject.h"
 
 /* the bullet: AsThrown at +0x13c */
 class CBullet : public IMovingSceneNode {

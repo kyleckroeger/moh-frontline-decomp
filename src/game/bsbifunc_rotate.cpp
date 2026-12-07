@@ -27,10 +27,7 @@ class CHierObject;
 #include "game/ISceneNode.h"
 
 
-class CHierObject {
-public:
-    float GetBulletDamageMultiplierByClass(int, int);
-};
+#include "game/CHierObject.h"
 
 struct HitInfoView {
     unsigned char unknown00[4];

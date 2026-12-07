@@ -3515,3 +3515,19 @@ its fast_vec view's constructor stored m_size twice, which the shared constructo
 cdbobject units), so the unit calls clear() right after constructing each vector (the store is the original's).
 Left of CCompartment's views: compartment_draw (.bss static, the (bg) pattern), compartment_init (its own render-bin
 and ctor-less .bss views), compartment_weak (own fast_vec instantiation), Moh2 (question 17).
+
+### CHierObject.h, CPublisher.h (hB11, 2026-12-07)
+New include/game/CHierObject.h: hierobject.cpp's class as the definer has it (on CAttachableObject.h, CCSGVolume.h,
+CMatrix.h, CVector3.h, DwiContainers.h; the damage ranges, the attached list with its 32-entry storage, the inferred
+inline helpers; AttachedEntry, the list's entry, moved with it). +0x5f0 m_matrix5f0 (a placeholder) is m_mountMatrix
+(player_mmg's name, decision (c)); player_mmg's m_attached/m_turning bits are the definer's m_paused/m_independent.
+10 units moved: hierobject, bsbifunc_hierfire, _hiermap, _rotate, _translate, csg_volume, player_beginupdate,
+player_mmg, scene_visit, weapon (relabelled where needed). Left: Tank_object (its own CAttachableObject view, whose code
+differs with the header, hB10), objcreate_swap and staticobjfactory (their own placement operator new and
+CAttachableObject/CTankObject views; staticobjfactory's function set changes with the real classes).
+New include/game/CPublisher.h (on DwiHashMap.h; SItem, the callback type, ESubjectEvent): Moh2 moved. Parked: the
+publisher units and static_obj_setlight, thrownbullet, mainloop_game. DwiHashMap.h defines the file-static
+dwi_prime_list, so a unit that includes it compiles that table; static_obj_setlight, thrownbullet and mainloop_game
+have no such table in the original, and the publisher fragments' table/hash_map views would have to give way in the
+same move. A CPublisher.h whose m_map doesn't need DwiHashMap.h (or a DwiHashMap.h whose prime list is declared
+extern) would unblock them; both change other files' data, so they wait.

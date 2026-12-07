@@ -38,8 +38,7 @@ class BPDLightVolume;
 
 // CHierObject has no shared header yet: a hierarchy object is a CStaticObject (AsHierTankObject is CStaticObject's
 // slot +0x148).
-class CHierObject : public CStaticObject {
-};
+#include "game/CHierObject.h"
 
 class CTankObject {
 public:

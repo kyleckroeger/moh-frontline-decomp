@@ -1,0 +1,9 @@
+unit	source	status	detail
+Moh2	scratch/try/Moh2/src/Moh2.cpp	kept	
+mainloop_game	scratch/try/mainloop_game/src/mainloop.cpp	lost	Compiler data layout differs from manifest
+publisher	scratch/try/publisher/src/publisher.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CPublisher.h #    From: ..\src\publisher.cpp # -----------------------------
+publisher_publish	scratch/try/publisher_publish/src/publisher_publish.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\DwiHashMap.h #    From: ..\src\publisher_publish.cpp # -------------------------------------
+publisher_reset	scratch/try/publisher_reset/src/publisher_reset.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\DwiHashMap.h #    From: ..\src\publisher_reset.cpp # -----------------------------------
+publisher_setsubject	scratch/try/publisher_setsubject/src/publisher_setsubject.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\DwiHashMap.h #    From: ..\src\publisher_setsubject.cpp # ----------------------------------------
+static_obj_setlight	scratch/try/static_obj_setlight/src/static_obj_setlight.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CPublisher.h #    From: ..\src\static_obj_setlight.cpp # ---------------------------------------
+thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CPublisher.h #    From: ..\src\thrownbullet.cpp # --------------------------------

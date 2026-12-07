@@ -114,117 +114,9 @@ struct SClsnContact {
 #include "game/CStaticObjectFactory.h"
 
 
-/* an entry of the attached list */
-struct AttachedEntry {
-    AttachedEntry(ISceneNode* node) : m_node(node) {}
-    AttachedEntry& operator=(AttachedEntry other) {
-        m_node = other.m_node;
-        return *this;
-    }
 
-    ISceneNode* m_node;
-};
 
-/* the attached list at +1680 (pointer, count, capacity), with 32-entry inline storage */
-
-class CHierObject : public CAttachableObject {
-public:
-    CHierObject(CStaticMesh*, int, int, int, int, int, CStaticObject::MotionFrame*);
-    CHierObject();
-    virtual ~CHierObject();
-    virtual void Init() { CStaticObject::Init(); }
-    virtual int GetObjectType() const { return 8; }
-    virtual CHierObject* AsHierObject() { return this; }
-    virtual const CHierObject* AsHierObject() const { return this; }
-    virtual void BeginUpdate(float);
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual IVolume* GetWorldBoundingVolume(EVolumeType) const;
-    virtual CVector3 GetWorldLinearVelocity() const;
-    virtual BPDLightVolume* GetLightVolume();
-    virtual void StartMotionPlayback(int, int, EBSEventEnum);
-    virtual void AttemptScriptMotionUpdate(float);
-    virtual void AttemptAnimMotionUpdate(float);
-    virtual void CommitScriptMotionUpdate();
-    virtual void CommitAnimMotionUpdate();
-    virtual void CleanUp();
-    virtual void BeginScriptMotionUpdate(float);
-    virtual void BeginAnimMotionUpdate(float);
-
-    struct DamageRange {
-        int minimum;
-        int maximum;
-        float multiplier;
-    };
-
-    float DamageMultiplier(int bulletClass) const {
-        for (int i = 0; i < 2; i++) {
-            if (bulletClass >= m_damageRanges[i].minimum && bulletClass <= m_damageRanges[i].maximum)
-                return m_damageRanges[i].multiplier;
-        }
-        return 0.0f;
-    }
-
-    void AddDamageRange(int minimum, int maximum, float multiplier) {
-        for (int i = 0; i < 2; i++) {
-            if (m_damageRanges[i].minimum == -1) {
-                m_damageRanges[i].minimum = minimum;
-                m_damageRanges[i].maximum = maximum;
-                m_damageRanges[i].multiplier = multiplier;
-                return;
-            }
-        }
-    }
-
-    /* inferred: adds a node to the attached list while there is room */
-    bool AttachedFull() const { return m_buffer.m_size >= m_buffer.m_capacity; }
-    void StoreAttached(AttachedEntry entry) { ((AttachedEntry*)m_buffer.m_data)[m_buffer.m_size++] = entry; }
-    void AddAttached(AttachedEntry entry) {
-        if (!AttachedFull())
-            StoreAttached(entry);
-    }
-    /* inferred inline helper: its temporary's stack slot needs it */
-    void ResetPathMotion() {
-        m_matrix.SetPos(m_pathPosition);
-        m_speed = m_pathSpeed = 0.0f;
-    }
-
-    float GetBulletDamageMultiplierByClass(int, int);
-    void RegisterBulletDamage(int, int, int, float);
-    void SwapOut(CStaticMesh*, MotionData*);
-    void SetInheritedMatrix(CMatrix&);
-    IVolume* GetSubVolume(int) const;
-    bool SetHierCollisionState(int);
-    void DoBeginUpdate(float, bool);
-    bool RemoveObjectFromTree(CHierObject*, int);
-    void GetAttachPointMatrix(int, CMatrix&);
-    CHierObject* GetSubObject(int);
-    void SetRotation(CQuaternion&);
-    void Init(CHierObject*, int, int, int, CVector3&);
-
-    CHierObject* m_firstChild;
-    CHierObject* m_nextSibling;
-    bool m_paused : 1;
-    bool m_independent : 1;
-    bool m_isRoot : 1;
-    bool m_active : 1;
-    unsigned char m_flags588b : 4;
-    unsigned char unknown589[3];
-    int m_index;
-    CHierObject* m_root;
-    CCSGVolume m_volume;
-    CHierObject* m_subObjects[20];
-    CMatrix m_matrix5f0;
-    CMatrix m_matrix630;
-    CVector3 m_animPosition;
-    CVector3 m_animDelta;
-    dwi::fast_vec<ISceneNode*> m_buffer;   // the attached nodes (the weak fast_vec<ISceneNode*> destructor)
-    ISceneNode* m_inline[32];              // m_buffer's storage (reserve(m_inline, 32))
-    DamageRange m_damageRanges[2];
-};
+#include "game/CHierObject.h"
 CHierObject::CHierObject() {
 }
 
@@ -247,7 +139,7 @@ void CHierObject::Init(CHierObject* root, int index, int parentIndex, int attach
         for (int i = 0; i < 20; i++)
             m_subObjects[i] = 0;
     }
-    m_matrix5f0.Ident();
+    m_mountMatrix.Ident();
     m_index = index;
     if (!m_isRoot) {
         CMatrix attach;
@@ -345,7 +237,7 @@ void CHierObject::DoBeginUpdate(float time, bool child) {
         m_animRotation.GetMatrix(m_matrix);
         m_matrix.SetPos(m_animPosition);
         m_matrix.PostMultiply(m_matrix630);
-        m_matrix.PostMultiply(m_matrix5f0);
+        m_matrix.PostMultiply(m_mountMatrix);
         if (m_worldVolume && m_localVolume)
             m_worldVolume->TransformedCopy(*m_localVolume, m_matrix);
     }
@@ -373,10 +265,10 @@ void CHierObject::AttemptUpdate(float dt) {
         m_animRotation.GetMatrix(m_matrix);
         m_matrix.SetPos(m_animPosition);
         m_matrix.Multiply(m_matrix, m_matrix630);
-        m_matrix.Multiply(m_matrix, m_matrix5f0);
+        m_matrix.Multiply(m_matrix, m_mountMatrix);
     }
     for (CHierObject* child = m_firstChild; child; child = child->m_nextSibling) {
-        child->m_matrix5f0 = m_matrix;
+        child->m_mountMatrix = m_matrix;
         child->AttemptUpdate(dt);
     }
     if (m_independent)
@@ -456,7 +348,7 @@ void CHierObject::AttemptScriptMotionUpdate(float dt) {
     m_matrix.SetPos(m_animDelta);
     m_matrix.Translate(m_animPosition);
     m_matrix.Multiply(m_matrix, m_matrix630);
-    m_matrix.Multiply(m_matrix, m_matrix5f0);
+    m_matrix.Multiply(m_matrix, m_mountMatrix);
     m_moveStep = moveStep;
     m_turnStep = turnStep;
     if (m_worldVolume && m_localVolume)
@@ -561,7 +453,7 @@ void CHierObject::AttemptAnimMotionUpdate(float dt) {
         m_matrix.SetPos(m_position);
         m_matrix.Translate(m_animDelta);
         m_matrix.Multiply(m_matrix, m_matrix630);
-        m_matrix.Multiply(m_matrix, m_matrix5f0);
+        m_matrix.Multiply(m_matrix, m_mountMatrix);
     }
     if (m_worldVolume && m_localVolume)
         m_worldVolume->TransformedCopy(*m_localVolume, m_matrix);
@@ -641,13 +533,13 @@ void CHierObject::OnCollision(const CCollision& collision) {
                     m_animRotation.GetMatrix(m_matrix);
                     m_matrix.Translate(m_animPosition);
                     m_matrix.Multiply(m_matrix, m_matrix630);
-                    m_matrix.Multiply(m_matrix, m_matrix5f0);
+                    m_matrix.Multiply(m_matrix, m_mountMatrix);
                 } else if (m_animMove) {
                     m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
                     m_targetRotation = m_rotation;
                 }
                 for (CHierObject* child = m_firstChild; child; child = child->m_nextSibling) {
-                    child->m_matrix5f0 = m_matrix;
+                    child->m_mountMatrix = m_matrix;
                     child->OnCollision(collision);
                 }
             }
@@ -678,14 +570,14 @@ void CHierObject::ConstrainVelocity() {
             m_animRotation.GetMatrix(m_matrix);
             m_matrix.Translate(m_animPosition);
             m_matrix.Multiply(m_matrix, m_matrix630);
-            m_matrix.Multiply(m_matrix, m_matrix5f0);
+            m_matrix.Multiply(m_matrix, m_mountMatrix);
         } else if (m_animMove) {
             m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
             m_targetRotation = m_rotation;
         }
     }
     for (CHierObject* child = m_firstChild; child; child = child->m_nextSibling) {
-        child->m_matrix5f0 = m_matrix;
+        child->m_mountMatrix = m_matrix;
         child->ConstrainVelocity();
     }
 }
@@ -718,7 +610,7 @@ IVolume* CHierObject::GetWorldBoundingVolume(ISceneNode::EVolumeType type) const
 }
 
 void CHierObject::SetInheritedMatrix(CMatrix& matrix) {
-    m_matrix5f0 = matrix;
+    m_mountMatrix = matrix;
 }
 
 void CHierObject::Draw(CDrawContext& context) {

@@ -40,10 +40,7 @@ class BPDLightVolume;
 
 
 
-class CHierObject {
-public:
-    CStaticObject* GetSubObject(int);
-};
+#include "game/CHierObject.h"
 
 #include "game/BSGO_Basic.h"
 

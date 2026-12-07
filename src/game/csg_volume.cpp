@@ -70,10 +70,7 @@ struct SClsnContact {
 #include "game/IVolume.h"
 
 
-class CHierObject {
-public:
-    IVolume* GetSubVolume(int) const;
-};
+#include "game/CHierObject.h"
 
 #include "game/CCSGVolume.h"
 
