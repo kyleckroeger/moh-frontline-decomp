@@ -1016,6 +1016,7 @@ def _ptr_members(out, cls, path):
         # view at that offset is not a view of the contact: hB3, projectilebullet)
         if re.search(r"^\s*(?:class|struct)\s+" + t + r"\b[^;]*\{", out, re.M) \
                 and not (HEADER_DIR / "game" / f"{t}.h").exists() \
+                and not (HEADER_DIR / "game" / f"{want}.h").exists() and "<" not in want \
                 and not re.search(r"^\s*(?:class|struct)\s+" + want + r"\b[^;{]*\{", out, re.M):
             out = re.sub(r"\b" + t + r"\b", want, out)
             seen = set()
@@ -1103,7 +1104,28 @@ OFFSET_NAMES["SClsnContact"] = {0x0: "m_normal", 0x10: "m_position", 0x20: "m_de
 VECTOR_MEMBERS["SClsnContact"] = {0x0: "m_normal", 0x10: "m_position"}
 VIEW_REWRITES["SClsnContact"] = _canim_view("SClsnContact")
 NEEDS_CVECTOR3.add("SClsnContact")
-VIEW_PATH = {"SClsnContact", "CCharacterShadow", "CAIDoodad", "CAISoldierDoodad", "CAIPlayerDoodad", "CParticleSystem", "CCollision", "ISceneNode", "CCDBObject", "CVolBox", "CBullet", "CPlayerWeaponObject", "CAnimObject", "CSoldierObject", "CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
+# CDrawContext (2026-12-06, hB5): include/game/CDrawContext.h, names by the majority of the views.
+OFFSET_NAMES["CDrawContext"] = {0x0: "m_worldToClip", 0x40: "m_clipToScreen", 0x80: "m_worldToScreen",
+                                0xc0: "m_localToWorld", 0xc4: "m_worldToCamera", 0xc8: "m_cameraToClip",
+                                0xcc: "m_clipToNDC", 0xd0: "m_NDCToScreen", 0xd4: "m_camera", 0xd8: "m_fog",
+                                0xdc: "m_fieldDC", 0xe0: "m_scale", 0xf0: "m_lights", 0xf4: "m_shadows",
+                                0xf8: "m_lightVolume", 0xfc: "m_light", 0x100: "m_clipFlags", 0x104: "m_screenMin",
+                                0x10c: "m_screenMax", 0x114: "m_viewport"}
+VECTOR_MEMBERS["CDrawContext"] = {0xe0: "m_scale"}
+PTR_TYPES["CDrawContext"] = {0xd4: "CCamera", 0xd8: "CFog", 0xf0: "dwi::fast_vec<CLight*>",
+                             0xf4: "dwi::fast_vec<CCharacterShadow*>", 0xf8: "BPDLightVolume", 0xfc: "CLight"}
+
+
+def _cdrawcontext_view(out, view, path=None):
+    out = _canim_view("CDrawContext")(out, view, path)
+    if path:
+        out = _ptr_members(out, "CDrawContext", path)
+    return out
+
+
+VIEW_REWRITES["CDrawContext"] = _cdrawcontext_view
+NEEDS_CVECTOR3.add("CDrawContext")
+VIEW_PATH = {"CDrawContext", "SClsnContact", "CCharacterShadow", "CAIDoodad", "CAISoldierDoodad", "CAIPlayerDoodad", "CParticleSystem", "CCollision", "ISceneNode", "CCDBObject", "CVolBox", "CBullet", "CPlayerWeaponObject", "CAnimObject", "CSoldierObject", "CWeapon", "CStaticObject", "CCamera", "CInputManager", "CScene", "CPlayerObject"}
 
 
 def moved(text, cls, path=None):

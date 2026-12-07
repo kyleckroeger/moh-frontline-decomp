@@ -139,13 +139,8 @@ inline void Assign(CVector3& d, const CVector3& s) { CVector3 t = s; d = t; }
 
 
 
-class CDrawContext {
-public:
-    unsigned char unknown000[192];
-    CMatrix* m_localToWorld;
-    CMatrix* m_worldToView;
-    CMatrix* m_viewToScreen;
-};
+#include "game/CDrawContext.h"
+
 
 struct AnimCacheVectorView;
 struct AnimCacheSlotView {
@@ -212,22 +207,22 @@ void CAnimMorph::Draw(CDrawContext& context) {
         m_cluster.count = 8;
         if (fresh)
             DMRenderSetFlags(&m_render, 1);
-        CMatrix* world = context.m_localToWorld;
+        CMatrix* world = (CMatrix*)(context.m_localToWorld);
         CVector3 position;
         position.x = world->pos.x;
         position.y = world->pos.y;
         position.z = world->pos.z;
         CVector3 view;
-        context.m_worldToView->TransformPoint(view, position);
+        context.m_worldToCamera->TransformPoint(view, position);
         CVector3 left;
         Assign(left, view);
         left.x -= 1.0f;
         CVector3 right = view;
         right.x += 1.0f;
         CVector4 a;
-        context.m_viewToScreen->Transform(a, left);
+        context.m_cameraToClip->Transform(a, left);
         CVector4 b;
-        context.m_viewToScreen->Transform(b, right);
+        context.m_cameraToClip->Transform(b, right);
         a.x /= a.w;
         a.y /= a.w;
         b.x /= b.w;

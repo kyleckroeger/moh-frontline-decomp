@@ -1877,3 +1877,14 @@ Agent notes: scratch/port1/hA7/notes.md (helpers, incident, full left-over list)
   inlines do not emit); camera (local matrix has no constructor call); thrownbullet (CommitUpdate frame +16).
 - Landing patches must be `git diff BASE HEAD` from the exact commit the work was rebased onto, never against a
   moving main: a stale-base patch reverted another agent's port-first.md edit once (fixed in cbbc45e4).
+- hB5 batch 3: new `include/game/CDrawContext.h` (0x120 bytes, 16-aligned, no virtuals; the constructor is out of
+  line in draw_context). Names: the source matrices are staticmesh's/compartment_draw's (m_worldToCamera,
+  m_cameraToClip, m_clipToNDC, m_NDCToScreen; `const CMatrix*`, the constructor stores the addresses of its const
+  references), the three products m_worldToClip/m_clipToScreen/m_worldToScreen from what the constructor builds, the
+  rest by the views' majority (m_localToWorld, m_camera CCamera*, m_fog CFog*, m_scale, m_lights/m_shadows as CScene's
+  dwi::fast_vec<CLight*>/<CCharacterShadow*>, m_lightVolume, m_light, m_clipFlags, m_screenMin/Max, m_viewport).
+  draw_context plus 13 units moved (anim_obj, animplayer, box_visibility, camera, compartment_draw, player_draw,
+  player_transform, static_obj_attempt, static_obj_commit, animmorph, particlesystem_visible, skybox, thrownbullet);
+  compartment_draw/skybox keep their CameraView and cast m_camera at the reads (ruling 5). try_header knows
+  CDrawContext; _ptr_members no longer renames a file's view type to a class that has a shared header or to a
+  template (that made new CCamera own views).

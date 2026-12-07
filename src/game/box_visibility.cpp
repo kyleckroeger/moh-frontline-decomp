@@ -31,13 +31,8 @@ public:
     FrustumPlane m_planes[6];
 };
 
-class CDrawContext {
-public:
-    unsigned char unknown00[212];
-    CCamera* m_camera;
-    unsigned char unknownD8[40];
-    unsigned int m_clipFlags;
-};
+#include "game/CDrawContext.h"
+
 
 inline float Radius(float a0, float a1, float a2, float h0, float h1, float h2) { return a0 * h0 + a1 * h1 + a2 * h2; }
 

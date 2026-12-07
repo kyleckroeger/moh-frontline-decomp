@@ -48,11 +48,8 @@ public:
 
 
 /* inferred: the draw context's transform pointer at +192 */
-class CDrawContext {
-public:
-    unsigned char unknown000[192];
-    CMatrix* m_localToWorld;
-};
+#include "game/CDrawContext.h"
+
 
 /* inferred: the object's mesh (+48), drawn through its slot +12 */
 class MeshView {

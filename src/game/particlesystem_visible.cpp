@@ -44,11 +44,8 @@ struct VECTOR3VIEW {
 
 
 /* Inferred: the camera node at +212. */
-class CDrawContext {
-public:
-    unsigned char unknown000[212];
-    ISceneNode* m_camera;
-};
+#include "game/CDrawContext.h"
+
 
 static bool IsBoxVisible(const CVolBox&, CDrawContext&);
 
@@ -72,7 +69,7 @@ bool CParticleSystem::IsVisible(CDrawContext& context) {
     CVector3 center;
     localToWorld.TransformPoint(center, m_center);
     CVector3 camera;
-    context.m_camera->GetPosition(camera);
+    ((ISceneNode*)context.m_camera)->GetPosition(camera);
     float dx = center.x - camera.x;
     float dy = center.y - camera.y;
     float dz = center.z - camera.z;
@@ -94,7 +91,7 @@ static bool IsBoxVisible(const CVolBox& box, CDrawContext& context) {
     CVector3 b0 = box.m_basisX;
     CVector3 b1 = box.m_basisY;
     CVector3 b2 = box.m_basisZ;
-    const FrustumPlaneView* plane = (const FrustumPlaneView*)((char*)context.m_camera + 0x150);
+    const FrustumPlaneView* plane = (const FrustumPlaneView*)((char*)((ISceneNode*)context.m_camera) + 0x150);
     CVector3 a0;
     a0.x = box.m_halfWidth * b0.x;
     a0.y = box.m_halfWidth * b0.y;

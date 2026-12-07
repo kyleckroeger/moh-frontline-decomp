@@ -107,11 +107,8 @@ public:
 
 
 /* the draw context's value at +0x114 */
-class CDrawContext {
-public:
-    unsigned char unknown000[0x114];
-    int m_value114;
-};
+#include "game/CDrawContext.h"
+
 
 /* a collision contact: normal and position */
 #include "game/SClsnContact.h"
@@ -292,7 +289,7 @@ void CAnimatedPlayer::HandleBulletCollision(CBullet* bullet, const CCollision& c
 }
 
 void CAnimatedPlayer::Draw(CDrawContext& context) {
-    if (context.m_value114 != m_player->m_viewport)
+    if (context.m_viewport != m_player->m_viewport)
         CSoldierObject::Draw(context);
 }
 

@@ -20,11 +20,8 @@
 #include "game/CPlayerObject.h"
 #include "game/IVolume.h"
 
-class CDrawContext {
-public:
-    unsigned char unknown000[256];
-    int m_value100;
-};
+#include "game/CDrawContext.h"
+
 
 #include "game/CSoldierObject.h"
 
@@ -87,6 +84,6 @@ bool CPlayerObject::IsDrawEnabled() const {
 bool CPlayerObject::IsVisible(CDrawContext& context) const {
     if (m_localVolume3)
         m_worldVolume3->TransformedCopy(*m_localVolume3, m_tm);
-    context.m_value100 = 63;
+    context.m_clipFlags = 63;
     return true;
 }

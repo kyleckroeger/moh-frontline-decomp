@@ -79,13 +79,8 @@ extern ConfigView g_config;
 
 
 /* inferred: the draw context's transform pointer at +192 and camera at +212 */
-class CDrawContext {
-public:
-    unsigned char unknown000[192];
-    CMatrix* m_localToWorld;
-    unsigned char unknown0c4[16];
-    CCamera* m_camera;
-};
+#include "game/CDrawContext.h"
+
 
 #include "game/CQuaternion.h"
 

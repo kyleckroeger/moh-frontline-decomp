@@ -116,11 +116,8 @@ public:
 } __attribute__((aligned(16)));
 
 
-class CDrawContext {
-public:
-    unsigned char unknown000[256];
-    int m_value100;
-};
+#include "game/CDrawContext.h"
+
 
 struct BSObject;
 void DestroyBSObject(BSObject*);
@@ -382,7 +379,7 @@ void CCamera::SetPerspective(float horizontal, float vertical) {
 }
 
 bool CCamera::IsPointVisible(CVector3, CDrawContext& context) const {
-    return context.m_value100 == 0;
+    return context.m_clipFlags == 0;
 }
 
 void CCamera::UpdateWorldToCamera() {

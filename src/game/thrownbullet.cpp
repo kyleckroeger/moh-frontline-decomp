@@ -332,11 +332,8 @@ public:
 
 
 /* the draw context's matrix pointer at +192 */
-class CDrawContext {
-public:
-    unsigned char unknown000[192];
-    const CMatrix* m_matrix;
-};
+#include "game/CDrawContext.h"
+
 
 class CStaticMesh {
 public:
@@ -1297,7 +1294,7 @@ void CThrownBullet::Draw(CDrawContext& context) {
         world.Multiply(rotation, m_tm);
         CStaticMesh* mesh = object->m_mesh;
         if (mesh) {
-            context.m_matrix = &world;
+            context.m_localToWorld = &world;
             if (mesh->UsesLightVolume())
                 CStaticMesh::SetLightVolume(GetLightVolume());
             mesh->Draw(context, 0);

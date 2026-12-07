@@ -41,17 +41,8 @@ public:
     unsigned char unknownData30[0x120];
     unsigned char m_frustum[1]; // +0x150
 };
-struct CDrawContext {
-    unsigned char unknown00[0xc4];
-    CMatrix* m_worldToCamera;
-    CMatrix* m_cameraToClip;
-    CMatrix* m_clipToNDC;
-    CMatrix* m_NDCToScreen;
-    CameraView* m_camera;
-    void* m_fog;
-    unsigned char unknownDC[0x14];
-    void* m_lights;
-};
+#include "game/CDrawContext.h"
+
 
 class CRenderBin {
 public:
@@ -147,19 +138,19 @@ static DestructorChainView s_shadowBinChain;
 static CCptSimpleBin g_CptShadowBin;
 
 void CCompartment::Draw(CDrawContext& context) {
-    context.m_camera->GetPosition((CVector3&)g_CamPos);
-    g_NearClip = context.m_camera->m_near;
+    ((CameraView*)context.m_camera)->GetPosition((CVector3&)g_CamPos);
+    g_NearClip = ((CameraView*)context.m_camera)->m_near;
     context.m_worldToCamera->GetGAMECUBEMatrix34(g_WorldToCameraGCMatrix);
     ((CMatrix&)g_ModelToClipMatrix).Multiply(*context.m_worldToCamera, *context.m_cameraToClip);
     ((CMatrix&)g_ClipToScreenMatrix).Multiply(*context.m_clipToNDC, *context.m_NDCToScreen);
     ((CMatrix&)g_ModelToScreenMatrix).Multiply((CMatrix&)g_ModelToClipMatrix, (CMatrix&)g_ClipToScreenMatrix);
-    g_pFrustum = context.m_camera->m_frustum;
+    g_pFrustum = ((CameraView*)context.m_camera)->m_frustum;
     g_pFog = context.m_fog;
-    g_NearPlane = context.m_camera->m_near;
-    g_FarPlane = context.m_camera->m_far;
+    g_NearPlane = ((CameraView*)context.m_camera)->m_near;
+    g_FarPlane = ((CameraView*)context.m_camera)->m_far;
 
-    static float g_DefaultHW = context.m_camera->m_fovX;
-    g_bMipMapScale = context.m_camera->m_fovX != g_DefaultHW;
+    static float g_DefaultHW = ((CameraView*)context.m_camera)->m_fovX;
+    g_bMipMapScale = ((CameraView*)context.m_camera)->m_fovX != g_DefaultHW;
     g_MipMapBias = 1.0f;
     if (g_bDisableMipMapBias) {
         g_bMipMapScale = false;

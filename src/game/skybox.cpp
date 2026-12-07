@@ -107,14 +107,8 @@ public:
 };
 
 /* inferred: the draw context's view matrices and camera */
-class CDrawContext {
-public:
-    unsigned char unknown000[196];
-    CMatrix* m_worldToView;
-    CMatrix* m_viewToScreen;
-    unsigned char unknown0cc[8];
-    CameraView* m_camera;
-};
+#include "game/CDrawContext.h"
+
 
 /* inferred: the configuration flag at +7 that turns the sky box off */
 struct ConfigView {
@@ -404,21 +398,21 @@ __declspec(weak) CSkyBox::SVertex::SVertex() {
 }
 
 void CSkyBox::Draw(CDrawContext& context) {
-    g_ProjectionMatrix = *context.m_viewToScreen;
+    g_ProjectionMatrix = *context.m_cameraToClip;
     if (g_config.noSkyBox) {
         sm_pScreen->SetClear(true);
         for (int i = 0; i < 6; i++)
             g_skyBoxRenderBin[i].m_enabled = false;
     } else {
         sm_pScreen->SetClear(false);
-        m_matrix = *context.m_worldToView;
+        m_matrix = *context.m_worldToCamera;
         m_matrix.SetPos(CVector3(0.0f, 0.0f, 0.0f));
-        m_matrix2.Multiply(m_matrix, *context.m_viewToScreen);
+        m_matrix2.Multiply(m_matrix, *context.m_cameraToClip);
         CVector3 forward;
         CVector4 corners[8];
         for (int i = 0; i < 8; i++)
             m_matrix2.Transform(corners[i], g_skyBoxVertices[i]);
-        context.m_camera->GetForward(forward);
+        ((CameraView*)context.m_camera)->GetForward(forward);
         for (int face = 0; face < 6; face++) {
             CVector3& n = g_skyBoxNormals[face];
             if (forward.x * n.x + forward.y * n.y + forward.z * n.z > 0.0f) {

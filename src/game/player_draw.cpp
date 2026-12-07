@@ -26,11 +26,9 @@ struct _spritepolyvert {
 #include "game/CSprite.h"
 
 
-class CDrawContext {
-public:
-    unsigned char unknown000[276];
-    int m_player;
-};
+#include "game/CVector3.h"
+#include "game/CDrawContext.h"
+
 
 extern CScreen* g_pScreen;
 
@@ -201,7 +199,7 @@ void CPlayerObject::Draw(CDrawContext& context) {
     int right;
     int top;
     int bottom;
-    if (context.m_player != m_index)
+    if (context.m_viewport != m_index)
         return;
     if (!g_Pause.bIsGamePaused() && !g_bMPEndLevel)
         g_pPopUpMessageHandler[m_index]->PopUpMessageHandler_Loop();
