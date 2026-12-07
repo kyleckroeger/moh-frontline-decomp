@@ -48,78 +48,12 @@ struct BSStateView {
 
 #include "game/BSObject.h"
 #include "game/BSGO_Basic.h"
+#include "game/CSoldierObject.h"
 #include "game/TriggerObject_struct.h"
 
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
-/* inferred: the buddy soldier as seen here (its script object, virtual slot +96) */
-class CBuddySoldier {
-public:
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4c();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5c();
-    virtual BSObject* GetScriptObject() const;
-};
 
-/* inferred: the owner of a script object's class; its +148 slot gives the soldier */
-class BSOwnerView {
-public:
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4c();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5c();
-    virtual void vf60();
-    virtual void vf64();
-    virtual void vf68();
-    virtual void vf6c();
-    virtual void vf70();
-    virtual void vf74();
-    virtual void vf78();
-    virtual void vf7c();
-    virtual void vf80();
-    virtual void vf84();
-    virtual void vf88();
-    virtual void vf8c();
-    virtual void vf90();
-    virtual class CBuddySoldier* GetSoldier();
-};
 
 /* inferred: the state part of an attached buddy (path base, moving flag, in use). Its assignment
    copies the fields in layout order, as the original's element assignments do. */
@@ -156,7 +90,7 @@ struct BuddyInfo {
         state.path = other.state.path;
     }
 
-    CBuddySoldier* soldier;
+    CSoldierObject* soldier;
     int progress;
     BuddyState state;
 };
@@ -231,7 +165,7 @@ inline void SetBuddyProgress(dwi::vec_iter<BuddyInfo>& it, int checkpoint) {
    gives BuddyDied's dump blocks their original FPR colouring) */
 inline void DumpBuddyVector(dwi::vector<BuddyInfo>& buddies) {
     DebugMsg("BUDDY_DEBUG: Dumping attached list...\n");
-    CBuddySoldier* soldier;
+    CSoldierObject* soldier;
     for (int i = 0; i < buddies.m_size; i++) {
         if (buddies[i].state.active == true) {
             soldier = buddies[i].soldier;
@@ -265,7 +199,7 @@ inline void DumpAttachedBuddies() {
 
 inline void DumpReadyBuddies() {
     dwi::list_iter<BuddyInfo> node(0);
-    CBuddySoldier* soldier;
+    CSoldierObject* soldier;
     BSObject* object;
     float x;
     float y;
@@ -328,7 +262,7 @@ void BIFunc_UpdateBuddyProgress(int** stack, void*) {
     short first = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
     BSObject* object = (BSObject*)*(*stack - (first - 1));
     int checkpoint = *(*stack - (first - 2));
-    CBuddySoldier* soldier = ((BSOwnerView*)object->basic->GetSceneNode())->GetSoldier();
+    CSoldierObject* soldier = object->basic->GetSceneNode()->AsSoldierObject();
     bool found = false;
     bool result = true;
     DebugMsg("BUDDY_DEBUG: Attempting UpdateBuddyProgress\n");
@@ -394,7 +328,7 @@ void BIFunc_UpdateBuddyProgress(int** stack, void*) {
 
 void BIFunc_BuddyDied(int** stack, void*) {
     BSObject* object = (BSObject*)*(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
-    CBuddySoldier* soldier = ((BSOwnerView*)object->basic->GetSceneNode())->GetSoldier();
+    CSoldierObject* soldier = object->basic->GetSceneNode()->AsSoldierObject();
     if (soldier) {
         bool found = false;
         dwi::vec_iter<BuddyInfo> it;
@@ -531,7 +465,7 @@ inline void DumpReadyEntry(BuddyInfo& info, int i) {
     float x;
     int index;
     BSObject* object;
-    CBuddySoldier* soldier = info.soldier;
+    CSoldierObject* soldier = info.soldier;
     BSStateView* state;
     object = soldier->GetScriptObject();
     x = 0.0f;
@@ -564,7 +498,7 @@ inline void DumpReadyGI() {
 }
 
 void BIFunc_GetInitialBuddyOrders(int** stack, void* caller) {
-    CBuddySoldier* soldier = ((BSOwnerView*)caller)->GetSoldier();
+    CSoldierObject* soldier = ((ISceneNode*)caller)->AsSoldierObject();
     dwi::vec_iter<BuddyInfo> it;
     for (it = g_attached_buddies.begin(); it != g_attached_buddies.end(); ++it) {
         if (it->soldier == soldier) {
@@ -603,7 +537,7 @@ void BIFunc_GetInitialBuddyOrders(int** stack, void* caller) {
    soldier ranks below the caller's info fields (as in the original) while i and index keep their rank. */
 inline void DumpBuddyVectorBA(dwi::vector<BuddyInfo>& buddies) {
     BSObject* object;
-    CBuddySoldier* soldier;
+    CSoldierObject* soldier;
     int i;
     BSStateView* state;
     int index;
@@ -640,7 +574,7 @@ inline void DumpReadyBuddiesBA() {
     int index;
     int i;
     BSObject* object;
-    CBuddySoldier* soldier;
+    CSoldierObject* soldier;
     BSStateView* state;
     DebugMsg("BUDDY_DEBUG: Dumping ready list...\n");
     i = 0;
@@ -674,7 +608,7 @@ inline void DumpReadyBuddiesBA() {
 void BIFunc_AddBuddy(int** stack, void* caller) {
     BuddyInfo info;
     short first = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
-    info.soldier = ((BSOwnerView*)caller)->GetSoldier();
+    info.soldier = ((ISceneNode*)caller)->AsSoldierObject();
     info.progress = *(*stack - (first - 1));
     info.state.moving = 0;
     info.state.active = true;

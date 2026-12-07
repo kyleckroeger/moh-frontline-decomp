@@ -3220,3 +3220,36 @@ them (z3). All 11 units moved (try_header.py knows the class: OFFSET_NAMES, VIEW
   config change), buddy (GetState is GetScriptData, cast to its BSStateView record; GetOwner is GetSceneNode, still
   cast to its BSOwnerView, an ISceneNode view whose +0x94 slot is AsSoldierObject; CBuddySoldier is CSoldierObject:
   moving those two needs CSoldierObject.h in buddy.cpp, left for now).
+- hA14, buddy: CBuddySoldier is CSoldierObject and BSOwnerView is ISceneNode (`basic->GetSceneNode()->AsSoldierObject()`,
+  `((ISceneNode*)caller)->AsSoldierObject()`) on CSoldierObject.h; ISceneNode::AsSoldierObject and
+  CAnimObject::GetScriptObject weak copies -> weak_duplicates ((ab)).
+
+### Where hA14 stopped (2026-12-07)
+Landed (image identical; hashes in research/log/autopilot.md, tag [port hA14]): bb01eb4a (SExtent POD base;
+scene_rmextents/_list_reserve/_dtor, skybox, weapon), 4bceadf4 (camera views -> CCamera in 7 units; AIFilter_queries;
+proxtrig_leafs; static_obj_type tidy), 3767fdeb (DwiContainers.h list = world_object's; world_object on it),
+0130c592 (scene_rmextents on CScene.h; list::insert returns the node), b550e33c (BSGO_Basic table views, 5 units),
+then buddy's soldier/owner views.
+Own views now: ISceneNode 11, IMovingSceneNode 6, CPlayerObject 7, CStaticObject 3, CCamera 3 (Moh2, camera,
+scene_draw), CWorldObject 1 (world_object), UserInterface 1 (Moh2), CAIFilterObject 1 (thrownbullet), BSGO_Dummy 3
+(objcreate, thrown_obj, thrownbullet), CScene 0, BSGO_Basic 0.
+Left, with the reason:
+- Question 17 (own CVector3/CMatrix/CLine3 views): AIFilter_linechecks, AIFilter_collisiondist, Soldier_object_attach,
+  Moh2 (also UserInterface, CCamera), bsbifunc_makenoise(_bi), player_begincrouch, player_vec_sub, projectilebullet,
+  thrown_obj, thrownbullet, particlesystem_active's CameraView. (z5): player_fastvec, bsbifunc_mmg.
+- camera, scene_draw (and Moh2) CCamera: the planes are a CFrustum member with an inline destructor there; (bb) shows
+  the header can't have it (player_ctor would emit a weak __dt__8CFrustumFv the original lacks).
+- world_object's CWorldObject view: CWorldObject.h holds CMemFactory (dwi), list<CCompartment> and CWorldVolume as byte
+  ranges (decision (b)); typing them needs CCompartment.h (15 own views) and CWorldVolume.h (9), hB-line classes.
+- objcreate's BSGO_Dummy: decision (bc).
+- objcreate_destroy's DestructableNodeView (an ISceneNode subclass with out-of-line bounding-volume getters, so no
+  ISceneNode inline copy is emitted): the destructables' nodes are CCollisionVolume, CStaticObject or CThrownObject, so
+  no single real class is evidenced; kept.
+- scene_list_reserve/scene_list_extent (and alarm, world_volume): own dwi::list views; their weak reserve/~list are
+  out of line and explicitly instantiated, which DwiContainers.h's in-class members can't give (see above).
+- AIFilter_player/_ctor/_update, AIFilter_tank_dtor/_update, AIFilter_soldier_dtor: their CSceneObjectView
+  (= ISceneNode), CPlayerDoodadView (= CAIPlayerDoodad) and CPlayerView (= CPlayerObject) are left to hB10, whose
+  CAIFilter* units they are (noted in scratch/port1/hB10/notes.md).
+- Tool limit (not a header question): data_strip's stripped_objects closes up without keeping the following objects'
+  alignment, so a stripped 4-byte constant before an 8-aligned double can't be emulated (found on AIFilter_queries,
+  which then moved another way).

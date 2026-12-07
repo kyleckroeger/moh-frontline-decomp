@@ -249,7 +249,9 @@
     "g_iCurrentBIFIndex": "0x8034e77c",
     "g_pBSObject": "0x8034e7e0",
     "g_pBuiltInFunctions": "0x8034e778",
-    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8"
+    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8",
+    "AsSoldierObject__10ISceneNodeFv": "0x8001afd0",
+    "GetScriptObject__11CAnimObjectCFv": "0x8002fcec"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -264,6 +266,8 @@
   "original_file": "buddy.cpp",
   "original_file_index": 2366,
   "weak_duplicates": [
-    "GetSceneNode__10BSGO_BasicFv"
+    "AsSoldierObject__10ISceneNodeFv",
+    "GetSceneNode__10BSGO_BasicFv",
+    "GetScriptObject__11CAnimObjectCFv"
   ]
 }

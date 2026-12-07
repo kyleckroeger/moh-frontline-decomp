@@ -636,7 +636,7 @@
     "src/game/bsschedule.cpp": "0ba0d45c84db1611b7e0f5ecbd4632028e222eae9dd03534f8a446a3dc6c9f19",
     "src/game/bstimer.cpp": "ddd29f2c36bb154512acaaa3b5c7f9c84368f9005d2c9b2a913652a5883458c9",
     "src/game/bsutil.cpp": "632720abe8b78298ef278cc6eacafd5e94b3bca35f17fe5a590c522a4ea9ce6d",
-    "src/game/buddy.cpp": "261942ce2f437e540db859f41acc44c933478da1da85a5415a692f4a8877671b",
+    "src/game/buddy.cpp": "e26c98bdae7876c2e2801410cf41e82f0e403b0b7e3467c5a247f274a5d0e6f8",
     "src/game/bullet.cpp": "7826489132661d5815af53aab26e87fd72a613a170111b7ea44f54c04243a169",
     "src/game/bulletfactory.cpp": "318c4c6de0ddab060f86be79ff6f166c7e271bf04e9281298a38f0a41500ba2e",
     "src/game/camera.cpp": "6fb517e2e5f5cb85d64fe688eba0a98565444266b0a765952e2d4e95320311a2",
@@ -1936,7 +1936,7 @@
     "config/GMFE69/bsschedule.json": "f14d9ee18046b4950ea8c31ec223532169220ef5e4eb05fa7acef3674a87cbab",
     "config/GMFE69/bstimer.json": "532f8e8fe5a94200ed6c9a7a639c1857057081c7b699d2c1196e7a9a1d4646f8",
     "config/GMFE69/bsutil.json": "96dca74f8a9694fc9f3bcde47b6a7a170754f017d20ed6f55501ac8563510151",
-    "config/GMFE69/buddy.json": "8db442a481b7e70aa7d4cbd37b90812370c538cdcec5f03a867772f56cc3b44f",
+    "config/GMFE69/buddy.json": "3728438421dbc3370ab505d3528da3cd451306e03c0220396cbe0315b1bcb11e",
     "config/GMFE69/buffer_io.json": "9a997068c0c387e86e9609ec66493e7caa8d98ea675676441eb2ff729f5d4186",
     "config/GMFE69/bullet.json": "4ec9230dcb7a9ffe4e3234b9d3ff7be90d2cbf24d9e655043c7bd9e8c126ede6",
     "config/GMFE69/bulletfactory.json": "3ad6381aa385c8f758c1e723af1c563faaba6c2efea85eb0dafed9f123bc098f",
@@ -42162,8 +42162,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "01fbce00dd971f5a9a14b00baaf72581293b8d6fe5d4179773ef5b65891c5ed8",
-      "linked_sha256": "864ac70c0f9bb24fc339954d97d1b63572ad885fb3b0995d744dbe64c907f964"
+      "object_sha256": "cf5f989060e6468e235b357663109c5988f6a7c8bd2e141b3c723af6371bd639",
+      "linked_sha256": "77d27aafad0cc34052b8a6bcc4aec9f8a8b3e9292240065d9ee766606a8ada56"
     },
     {
       "id": "AIObject_updatetarget",
