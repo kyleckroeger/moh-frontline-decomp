@@ -3142,3 +3142,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hB8] player_weapon_object_head, player_weapon_selectable views moved
 2026-12-07 [port hC2] TibText onto CVector3.h/CMatrix.h; vector (CVector3::Constrain) onto CVector3.h
 2026-12-07 [port hB8] CBullet +0x90/+0x94 named
+2026-12-07 [port hC2] Soldier_object_bounds onto CVector3.h/CMatrix.h (+ shared MSHAttachNode)

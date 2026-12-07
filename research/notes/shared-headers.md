@@ -2498,3 +2498,8 @@ Left for the next hA agent (details: scratch/port1/hA9/notes.md):
   CBullet.h users unchanged. This also settles the apparent CThrownBullet layout clash: thrownbullet's view puts
   those two in the derived class, but they are CBullet's; CThrownBullet's own members start at +0xa0 (m_type +0xa4),
   as CProjectileBullet's do.
+- hC2 batch 4: Soldier_object_bounds onto CVector3.h and CMatrix.h. Its view's pair-cast copy constructor made the
+  aim matrix's three row copies keep their returned temporaries (frame 176 vs 128 on the header); with the header the
+  same code comes from declaring the vectors and assigning the rows (`CVector3 right; right = m_aimMatrix.GetRight();`,
+  the T1 assignment form of cvector3-header-variants.md). Its own MSHAttachNode goes too (StaticMeshFile.h's, defined
+  once CMatrix.h is in; `m_nameCrc` -> the header's `m_crc`, same compare).

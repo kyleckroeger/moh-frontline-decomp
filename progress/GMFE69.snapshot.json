@@ -472,7 +472,7 @@
     "src/game/Soldier_object.cpp": "f0d234e3d30392c262afd029eeba8ea34f2ddc43542e1c0f719ebfb6c4dfabbf",
     "src/game/Soldier_object_attach.cpp": "d83ff98f69dcbef71bd6b7a167a4e6ffbda6fa249764134c0767999eb9c5ceb3",
     "src/game/Soldier_object_bone.cpp": "1ff499d636980e91003aad68c139287d6b16825a3e03ed8a39802a39019fb79a",
-    "src/game/Soldier_object_bounds.cpp": "38fa11562b68ebcfb71e6c4e942c0a3d6a00052fb7a14989d440e0c5a7d2af1c",
+    "src/game/Soldier_object_bounds.cpp": "3bafd87a8db26c001b893373541bee9398759a6a85fc97c3904c6afd55c3181a",
     "src/game/Soldier_object_cleanup.cpp": "0fd0baba66ecb662fb315a8c1dbcc5485c40d2f7c5917d569495eb7a196b926f",
     "src/game/Soldier_object_ctor.cpp": "0fafa0b932695ad7bf12e39c824c918f91a56f10d68587012cebbb4b77ef5833",
     "src/game/Soldier_object_draw.cpp": "c54e2c9b16f5a93a24d824f2ad466df34f669f6ecba5161974b99e4b3737424a",
@@ -28177,8 +28177,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "132a7906dfc862b75607880f5f0b0e722a69e78d503f5fdc2ec26113aa1e5eb6",
-      "linked_sha256": "705e69f13891a15ffa0df490bd11a1423b3f838a88e1187ef19e0096bba3a91b"
+      "object_sha256": "2c0cd2d68224333345f5a2bd9fe902841dac8c3d1a67d8cdd41a6c0aaa5cc36b",
+      "linked_sha256": "1257c312bbbb4aaebce62ab03924b37d1a33b8c4d065d9e882457797b15afd9a"
     },
     {
       "id": "player_bounds",

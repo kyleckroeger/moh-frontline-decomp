@@ -20,40 +20,18 @@
 // draw-context view follows draw_context.cpp, the skeleton, attachment and
 // muzzle-flash views are inferred; the flash node's slots +48 Draw and +232
 // SetTMLocalToWorld follow the node tables), CAnimObject declares
-// placeholder virtuals up to GetPosition (+64, named by the node table), the
-// CVector3 view copies through a double pair as in player_weapon.cpp, and the
+// placeholder virtuals up to GetPosition (+64, named by the node table),
+// CVector3/CMatrix are the shared headers (the aim matrix's rows are assigned
+// to declared vectors, which keeps the returned temporaries), and the
 // empty cases reproduce the original's compare tree. The rest of the file is
 // not part of this unit.
 class CMatrix;
 
-union CVector3Pair {
-    double pair[2];
-    float v[4];
-};
+#include "game/CVector3.h"
+
 
 /* inferred: CVector3 copies move it as a doubleword pair */
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(const CVector3& other) { *(CVector3Pair*)this = *(const CVector3Pair*)&other; }
-    CVector3& operator*=(float f) {
-        x *= f;
-        y *= f;
-        z *= f;
-        return *this;
-    }
-    CVector3& operator+=(const CVector3& v) {
-        x += v.x;
-        y += v.y;
-        z += v.z;
-        return *this;
-    }
 
-    float x;
-    float y;
-    float z;
-    float w;
-} __attribute__((aligned(8)));
 
 #include "game/IVolume.h"
 
@@ -62,29 +40,8 @@ public:
 
 
 /* inferred: the matrix rows */
-class CMatrix {
-public:
-    CMatrix() {
-        if (!s_ClassInit)
-            InitClass();
-    }
-    CMatrix(const CMatrix& other) { *this = other; }
-    CMatrix& operator=(const CMatrix&);
-    void Multiply(const CMatrix&, const CMatrix&);
-    void RotateY(float);
-    static void InitClass();
-    static bool s_ClassInit;
+#include "game/CMatrix.h"
 
-    CVector3 GetRight() const { return right; }
-    CVector3 GetFront() const { return front; }
-    CVector3 GetUp() const { return up; }
-    void SetPos(CVector3);
-
-    CVector3 right;
-    CVector3 front;
-    CVector3 up;
-    CVector3 pos;
-} __attribute__((aligned(16)));
 
 class CDrawContext;
 
@@ -187,14 +144,9 @@ public:
     int m_field114;
 };
 
-/* inferred: an attachment point of the attached mesh (80 bytes) */
+/* the attached mesh's attachment points: StaticMeshFile.h's MSHAttachNode */
 #include "game/StaticMeshFile.h"
 
-struct MSHAttachNode {
-    CMatrix m_matrix;
-    unsigned int m_nameCrc;
-    unsigned char unknown44[12];
-};
 
 struct AttachHolderView {
     unsigned char unknown00[4];
@@ -368,9 +320,12 @@ void CSoldierObject::AttemptUpdate(float dt) {
 }
 
 void CSoldierObject::UpdateAI(float dt) {
-    CVector3 right = m_aimMatrix.GetRight();
-    CVector3 front = m_aimMatrix.GetFront();
-    CVector3 up = m_aimMatrix.GetUp();
+    CVector3 right;
+    right = m_aimMatrix.GetRight();
+    CVector3 front;
+    front = m_aimMatrix.GetFront();
+    CVector3 up;
+    up = m_aimMatrix.GetUp();
     CVector3 pos;
     GetPosition(pos);
     right *= m_aimOffset.x;
@@ -428,7 +383,7 @@ void CSoldierObject::DrawMuzzleFlash(CDrawContext& context, CWeapon* weapon, boo
         MSHAttachNode* point = list->attachNodes;
         matrix = m_attached->m_matrix;
         for (int i = 0; i < count; i++, point++) {
-            if (point->m_nameCrc == 0xe6e804d5) {
+            if (point->m_crc == 0xe6e804d5) {
                 matrix.Multiply(point->m_matrix, matrix);
                 break;
             }
