@@ -756,6 +756,13 @@ Coordinator decisions (reversible):
 (cx) Agents use the shared research/tools/land.sh from now on; per-agent copies under scratch/ are retired. Extra notes
      go in as PATH arguments.
 
+mL done 12-07 (7bc57180 notes only): row 22 goes from 20 to 8 with a single-use out-reference inline; rows 29 (param
+rank) and 74 are unchanged; the others aren't this lever. The matching rows are dry for the lever-based approaches.
+(cy) Coordinator decision (reversible): a single-use inline helper that writes its result through a reference
+     out-parameter (row 22's GetDistanceSquared(distance, a, b)) is in the Q3 inline-helper family: it adds no storage,
+     slots or code. Row 22's draft may move to the 8-line form (re-prove it) when someone next works the row.
+Only hA17 (headers) keeps running; matching slots are left free until a new lead appears.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
