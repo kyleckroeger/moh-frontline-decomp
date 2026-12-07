@@ -583,6 +583,18 @@ Coordinator decisions on mG's questions (reversible):
      learning to place the tail of a pooled section is a tools backlog item, to be done before the run B stage.
 Slot passed to mH (player.cpp merge), since (B) has landed.
 
+mF done 12-07: ROW 50 LANDED (7acaae25, CPartBin::Link +1,492 B, 95.79% -> 95.89%); bookkeeping 2cc8e2d9.
+compartment_intersect now shares IntersectNode's body (455055f7). The full compartment.cpp merge is gated on row 60
+DrawNode (still 34). The sinit (row 4) reaches the whole .data block through one base, so only a tail unit that owns
+the whole block can hold it.
+Coordinator decisions on mF's questions (reversible):
+(bs) Extends (au): a tail unit may compile a key function whose original copy another unit of the same file places
+     (CCPTMatBin's), as a stripped file duplicate, so that it can emit and own the file's .data block and the sinit.
+(bt) Row 50's landed spelling (GetLightPos returning const CVector3&; lightPos assigned, then `CVector3 t = lightPos;
+     position = t;`) is the same named-temp-chain family Q16 allowed for this row. M5's exact spelling stopped
+     matching once U4 landed, so it is covered by Q16.
+Relaunched as mF2 (row 4 via the tail unit).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
