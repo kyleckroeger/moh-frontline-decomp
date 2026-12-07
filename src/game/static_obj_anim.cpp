@@ -5,13 +5,9 @@
 // and Init (takes the script rotation from the transform, sets the scale
 // value to 1 and a value at +232 to 0.5, shows the object, clears the
 // script motions, velocity, path state and two flags). CStaticObject,
-// CMatrix, CQuaternion, CLightVolumeManager and CDrawContext are named by
-// the mangled symbols; CStaticObject declares its virtual functions in the
-// order of __vt__13CStaticObject (placeholders named by offset for the slots
-// not used here), its members, the flag names and the mesh, key, extent and
-// listener views are inferred, and the CVector3 view copies through a double
-// pair as in player_weapon.cpp. The rest of the file is not part of this
-// unit.
+// CMatrix and CQuaternion are named by the mangled symbols; CStaticObject is
+// the shared header's (its members and flag names are inferred there). The
+// rest of the file is not part of this unit.
 
 
 #include "game/CVector3.h"
@@ -27,50 +23,6 @@ class BPDLightVolume;
 #include "game/CStaticObject.h"
 
 #include "game/MotionData.h"
-
-
-/* inferred: the draw context's transform pointer at +192 */
-#include "game/CDrawContext.h"
-
-
-/* inferred: the object's mesh (+48), drawn through its slot +12 */
-class MeshView {
-public:
-    virtual void unknown08();
-    virtual void Draw(CDrawContext&, int);
-    virtual void unknown10();
-    virtual bool IsLit();
-};
-
-/* inferred: the other matrix listener, told through its slot +16 */
-class MatrixListenerView {
-public:
-    virtual void unknown08();
-    virtual void unknown0c();
-    virtual void Update(void*, const CMatrix&);
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void GetExtents(CVector3&, CVector3&) const;
-};
-
-/* inferred: a node of the scene's extent lists, its value at +8 */
-struct ExtentNodeView {
-    unsigned char unknown00[8];
-    float m_value;
-};
-
-
 
 
 void CStaticObject::AnimUpdate(float dt) {

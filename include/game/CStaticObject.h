@@ -106,6 +106,9 @@ public:
     void AnimUpdate(float);
     void BeginAnimMotionUpdate(float);
     void BeginPathMotionUpdate(float);
+    // inline member, defined by static_obj_attempt (decision (z3)); no symbol, BeginUpdate inlines it. Name inferred
+    // from BeginAnimMotionUpdate/BeginPathMotionUpdate.
+    inline void BeginScriptMotionUpdate(float);
     void UpdatePathMotionDestAndSpeed();
     void AttemptCollisionDamage(const CCollision&);
     void SetLocalBoundingVolume(EVolumeType, IVolume*);

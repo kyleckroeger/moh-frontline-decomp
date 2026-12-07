@@ -48,13 +48,21 @@
       "name": "extab",
       "address": "0x8000d428",
       "size": 56,
-      "type": 1
+      "type": 1,
+      "linked_size": 64,
+      "stripped_objects": [
+        "@50"
+      ]
     },
     {
       "name": "extabindex",
       "address": "0x8001454c",
       "size": 84,
-      "type": 1
+      "type": 1,
+      "linked_size": 96,
+      "stripped_objects": [
+        "@51"
+      ]
     }
   ],
   "functions": [
@@ -120,7 +128,11 @@
     "AsBullet__10ISceneNodeFv": "0x8001b020",
     "AsPlayerObject__10ISceneNodeFv": "0x8001afe0",
     "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00",
-    "GetScriptObject__10ISceneNodeCFv": "0x8001af78"
+    "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
+    "IsLightingEnabled__11CStaticMeshFv": "0x800acfac",
+    "SetTMLocalToWorld__16IMovingSceneNodeFRC7CMatrix": "0x8001ae54",
+    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix": "0x8001c0c8",
+    "AttemptCollisionDamage__13CStaticObjectFRC10CCollision": "0x800ae8c0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -165,6 +177,12 @@
     "AsBullet__10ISceneNodeFv",
     "AsPlayerObject__10ISceneNodeFv",
     "GetPosition__10ISceneNodeCFR8CVector3",
-    "GetScriptObject__10ISceneNodeCFv"
+    "GetScriptObject__10ISceneNodeCFv",
+    "IsLightingEnabled__11CStaticMeshFv",
+    "SetTMLocalToWorld__16IMovingSceneNodeFRC7CMatrix",
+    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix"
+  ],
+  "file_duplicates": [
+    "AttemptCollisionDamage__13CStaticObjectFRC10CCollision"
   ]
 }

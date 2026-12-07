@@ -2391,3 +2391,24 @@ Left for the next hA agent (details: scratch/port1/hA9/notes.md):
   bounce, damage, explosionRadius, fuse, bounces). +0 keeps bulletfactory's name `weight` (GetBulletWeight; the
   bullets scale their speed by it: decision (c)); the sprite slot is GAME_PTR32(CSprite) as in WeaponProperties.h.
   All three units off their own views, verified; disc-formats.md row updated.
+- static_obj_commit onto CStaticObject.h (OnCollision, Draw, CommitUpdate, Commit*MotionUpdate, AttemptUpdate): its
+  "matrix listener" view is the type-3 world volume (`m_worldVolume3->TransformedCopy(*m_localVolume, m_matrix)`, slot
+  +0x10), the mesh's IsLit is CStaticMesh::IsLightingEnabled (same slot), the attached light gets its transform through
+  `((IMovingSceneNode*)m_attachedLight)->SetTMLocalToWorld` (ruling 5; CLight has no shared header, a reinterpreting
+  cast that assumes CLight's IMovingSceneNode base is at offset 0). Those three inline copies are weak duplicates of the
+  original copies (0x800acfac, 0x8001ae54, 0x8001c0c8). AttemptCollisionDamage, which the original's OnCollision
+  auto-inlines from the same file, is compiled here before its use as a file duplicate of static_obj_pathbegin's copy
+  (was an in-class inline in the view).
+- static_obj_attempt onto CStaticObject.h (Attempt*MotionUpdate, BeginUpdate, BeginAnimMotionUpdate): the matrix
+  listener is the world volume (`m_worldVolume->TransformedCopy(*m_localVolume, m_matrix)`, GetExtents); extent nodes
+  through file-local helpers over ISceneNode's m_extent* words; MotionKey from MotionData.h. BeginScriptMotionUpdate
+  (no symbol; name inferred from its siblings) is declared `inline` in the header and defined here (z3);
+  BeginPathMotionUpdate, out of line in static_obj_pathbegin and auto-inlined by the original's BeginUpdate, is
+  compiled here as a file duplicate (as commit's AttemptCollisionDamage). IVolume's TransformedCopy/GetExtents and
+  CStaticObject::TriggerScriptEvent copies are weak duplicates (strip_unused; weak_layout).
+- static_obj_anim: its unused MeshView/MatrixListenerView/ExtentNodeView declarations dropped (tidying).
+- static_obj_setlight onto CStaticObject.h (SetAttachedLight, HandleBulletCollision): the view's "GetOwnerNode" at
+  slot +0x148 is AsHierTankObject (from __vt__13CStaticObject); its CTankObject result is read as a scene node through
+  a pointer cast (CTankObject has no header). +0x1e4 is m_mechFlags; the light's transform goes through
+  IMovingSceneNode's SetTMLocalToWorld slot (its CLight view is gone). AsHierTankObject's and SetTMLocalToWorld's
+  inline copies are weak duplicates (0x800201ec, 0x8001ae54). Its CBullet/CThrownBullet views are the hB line's.

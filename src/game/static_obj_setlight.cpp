@@ -10,11 +10,14 @@
 // part of the first contact) and fires script event 43, first deflecting the
 // bullet when the flag at +484 asks for it (a bullet the object fired itself
 // is only deflected); a thrown bullet is deflected when the object threw it,
-// otherwise it explodes unless it is of type 3 or 4 and the object has no
-// owner node, or the owner's script state is not positive. The classes and
-// functions are named by the symbols; the members, virtual slots, the event
-// block and the CMatrix and CVector3 views (as in Soldier_object_attach.cpp and
-// anim_obj_bullet.cpp) are inferred. The rest of the file is in other units.
+// otherwise it explodes unless it is of type 3 or 4 and the object is not a
+// hierarchical tank, or the tank's script state is not positive. The classes and
+// functions are named by the symbols; CStaticObject is the shared header's (the
+// "owner node" slot +0x148 is AsHierTankObject, whose result is read as a scene
+// node through a pointer cast; the light gets its transform through
+// IMovingSceneNode's SetTMLocalToWorld slot, as in static_obj_commit). The
+// bullet, script-object and event-block views are inferred. The rest of the
+// file is in other units.
 class ISubject;
 class IObserver;
 enum ESubjectEvent {};
@@ -26,7 +29,6 @@ public:
     static void CancelSubscription(IObserver&, ISubject**);
     static void AddSubscription(IObserver&, ISubject**, void (*)(IObserver&, ISubject**, ESubjectEvent));
 };
-
 
 
 #include "game/CVector3.h"
@@ -55,7 +57,6 @@ public:
 extern CShellMenu g_Shell;
 
 #include "game/ISceneNode.h"
-
 
 
 class CProjectileBullet;
@@ -172,67 +173,6 @@ struct BulletHitEvent {
     int m_part;
 };
 
-/* inferred: the light's transform setter (slot +232) */
-class CLight {
-public:
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4c();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5c();
-    virtual void vf60();
-    virtual void vf64();
-    virtual void vf68();
-    virtual void vf6c();
-    virtual void vf70();
-    virtual void vf74();
-    virtual void vf78();
-    virtual void vf7c();
-    virtual void vf80();
-    virtual void vf84();
-    virtual void vf88();
-    virtual void vf8c();
-    virtual void vf90();
-    virtual void vf94();
-    virtual void vf98();
-    virtual void vf9c();
-    virtual void vfa0();
-    virtual void vfa4();
-    virtual void vfa8();
-    virtual void vfac();
-    virtual void vfb0();
-    virtual void vfb4();
-    virtual void vfb8();
-    virtual void vfbc();
-    virtual void vfc0();
-    virtual void vfc4();
-    virtual void vfc8();
-    virtual void vfcc();
-    virtual void vfd0();
-    virtual void vfd4();
-    virtual void vfd8();
-    virtual void vfdc();
-    virtual void vfe0();
-    virtual void vfe4();
-    virtual void SetTMLocalToWorld(const CMatrix&);
-};
 
 /* inferred: a script object's class (table at +12; its second slot gives the state, an int first) */
 class BSClassView {
@@ -248,116 +188,23 @@ struct BSObject {
     BSClassView* m_class;
 };
 
-class CStaticObject {
-public:
-    virtual void MarkForDestruction(int);
-    virtual void vf00c();
-    virtual void vf010();
-    virtual void vf014();
-    virtual void vf018();
-    virtual void vf01c();
-    virtual void vf020();
-    virtual void vf024();
-    virtual void vf028();
-    virtual void vf02c();
-    virtual void vf030();
-    virtual void vf034();
-    virtual void vf038();
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void vf04c();
-    virtual void vf050();
-    virtual void vf054();
-    virtual void vf058();
-    virtual void vf05c();
-    virtual void vf060();
-    virtual void vf064();
-    virtual void vf068();
-    virtual void vf06c();
-    virtual void vf070();
-    virtual void vf074();
-    virtual void vf078();
-    virtual void vf07c();
-    virtual void vf080();
-    virtual void vf084();
-    virtual void vf088();
-    virtual void vf08c();
-    virtual void vf090();
-    virtual void vf094();
-    virtual void vf098();
-    virtual void vf09c();
-    virtual void vf0a0();
-    virtual void vf0a4();
-    virtual void vf0a8();
-    virtual void vf0ac();
-    virtual void vf0b0();
-    virtual void vf0b4();
-    virtual void vf0b8();
-    virtual void vf0bc();
-    virtual void vf0c0();
-    virtual void vf0c4();
-    virtual void vf0c8();
-    virtual void vf0cc();
-    virtual void vf0d0();
-    virtual void vf0d4();
-    virtual void vf0d8();
-    virtual void vf0dc();
-    virtual void vf0e0();
-    virtual void vf0e4();
-    virtual void vf0e8();
-    virtual void vf0ec();
-    virtual void vf0f0();
-    virtual void vf0f4();
-    virtual void vf0f8();
-    virtual void vf0fc();
-    virtual void vf100();
-    virtual void vf104();
-    virtual void vf108();
-    virtual void vf10c();
-    virtual void vf110();
-    virtual void vf114();
-    virtual void vf118();
-    virtual void vf11c();
-    virtual void vf120();
-    virtual void vf124();
-    virtual void vf128();
-    virtual void vf12c();
-    virtual void vf130();
-    virtual void vf134();
-    virtual void vf138();
-    virtual void vf13c();
-    virtual void vf140();
-    virtual void vf144();
-    virtual ISceneNode* GetOwnerNode();
 
-    void SetAttachedLight(CLight*, CVector3);
-    void HandleBulletCollision(CBullet*, const CCollision&);
-
-    unsigned char unknown004[276];
-    BSObject* m_script;
-    unsigned char unknown11c[200];
-    int m_flags;
-    unsigned char unknown1e8[100];
-    CLight* m_light;
-    CVector3 m_lightOffset;
-};
+#include "game/CStaticObject.h"
 
 void CStaticObject::SetAttachedLight(CLight* light, CVector3 offset) {
-    if (light != m_light) {
-        if (&m_light)
-            CPublisher::CancelSubscription(*(IObserver*)this, (ISubject**)&m_light);
-        m_light = light;
+    if (light != m_attachedLight) {
+        if (&m_attachedLight)
+            CPublisher::CancelSubscription(*(IObserver*)this, (ISubject**)&m_attachedLight);
+        m_attachedLight = light;
         if (light)
-            CPublisher::AddSubscription(*(IObserver*)this, (ISubject**)&m_light, SECB_NullifyPointerOnMarked);
+            CPublisher::AddSubscription(*(IObserver*)this, (ISubject**)&m_attachedLight, SECB_NullifyPointerOnMarked);
     }
-    if (m_light) {
-        m_lightOffset = offset;
+    if (m_attachedLight) {
+        m_attachOffset = offset;
         CMatrix matrix;
         GetTMLocalToWorld(matrix);
-        matrix.PreTranslate(m_lightOffset);
-        m_light->SetTMLocalToWorld(matrix);
+        matrix.PreTranslate(m_attachOffset);
+        ((IMovingSceneNode*)m_attachedLight)->SetTMLocalToWorld(matrix);
     }
 }
 
@@ -370,7 +217,7 @@ void CStaticObject::HandleBulletCollision(CBullet* bullet, const CCollision& col
             if (shooter == (ISceneNode*)this) {
                 bullet->Deflect(collision);
             } else {
-                if (m_flags & 1)
+                if (m_mechFlags & 1)
                     bullet->Deflect(collision);
                 BulletHitEvent* event = (BulletHitEvent*)BSEventGetEventMemoryBlock(24);
                 event->m_type = bullet->GetScriptBulletType();
@@ -402,8 +249,8 @@ void CStaticObject::HandleBulletCollision(CBullet* bullet, const CCollision& col
     } else if (thrown) {
         if (thrown->GetFiredBy() == (ISceneNode*)this) {
             thrown->Deflect(collision);
-        } else if ((thrown->m_type != 3 && thrown->m_type != 4) || GetOwnerNode()) {
-            if (GetOwnerNode() && *((BSObject*)GetOwnerNode()->GetScriptObject())->m_class->GetState() <= 0)
+        } else if ((thrown->m_type != 3 && thrown->m_type != 4) || ((ISceneNode*)AsHierTankObject())) {
+            if (((ISceneNode*)AsHierTankObject()) && *((BSObject*)((ISceneNode*)AsHierTankObject())->GetScriptObject())->m_class->GetState() <= 0)
                 return;
             thrown->Explode();
         }

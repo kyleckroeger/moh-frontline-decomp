@@ -17,10 +17,11 @@
 // motion, then sets the velocity and target rotation. CStaticObject,
 // CMatrix, CQuaternion, CLightVolumeManager and CDrawContext are named by
 // the mangled symbols;
-// CStaticObject declares its virtual functions in the order of
-// __vt__13CStaticObject (placeholders named by offset for the slots not used
-// here), its members, the flag names and the mesh, key, extent and listener
-// views are inferred, and CVector3 is the shared game/CVector3.h. The rest of the file is not part of this unit.
+// CStaticObject is the shared header's (members and flags inferred there) and the
+// keys MotionData.h's; the "matrix listener" is the world volume, told through
+// IVolume::TransformedCopy/GetExtents (their inline copies, and
+// TriggerScriptEvent's, are weak duplicates); the extent-node view is inferred.
+// The rest of the file is not part of this unit.
 extern "C" {
 #include <math.h>
 }
@@ -34,7 +35,6 @@ float MathFunRandomReal(float, float);
 unsigned long GetFrameCount();
 
 
-
 #include "game/CVector3.h"
 
 
@@ -46,54 +46,10 @@ unsigned long GetFrameCount();
 
 class BPDLightVolume;
 
-class CLightVolumeManager {
-public:
-    BPDLightVolume* GetVolume();
-    void Update(float);
-
-    unsigned char unknown00[4];
-};
 
 /* inferred: the draw context's transform pointer at +192 */
 #include "game/CDrawContext.h"
 
-
-/* inferred: the object's mesh (+48), drawn through its slot +12 */
-class MeshView {
-public:
-    virtual void unknown08();
-    virtual void Draw(CDrawContext&, int);
-    virtual void unknown10();
-    virtual bool IsLit();
-};
-
-/* inferred: a motion key (32 bytes): position and rotation */
-struct MotionKey {
-    CVector3 m_position;
-    CQuaternion m_rotation;
-};
-
-/* inferred: the other matrix listener, told through its slot +16 */
-class MatrixListenerView {
-public:
-    virtual void unknown08();
-    virtual void unknown0c();
-    virtual void Update(void*, const CMatrix&);
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void GetExtents(CVector3&, CVector3&) const;
-};
 
 /* inferred: a node of the scene's extent lists, its value at +8 */
 struct ExtentNodeView {
@@ -101,214 +57,55 @@ struct ExtentNodeView {
     float m_value;
 };
 
-class CStaticObject {
-public:
-    virtual void MarkForDestruction(int);
-    virtual ~CStaticObject();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const void*);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual void GetLocalBoundingVolume(int) const;
-    virtual void GetWorldBoundingVolume(int) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void vf044();
-    virtual void vf048();
-    virtual void vf04c();
-    virtual void vf050();
-    virtual void vf054();
-    virtual void vf058();
-    virtual void vf05c();
-    virtual void vf060();
-    virtual void TriggerScriptEvent(int, void*, bool);
-    virtual void vf068();
-    virtual void vf06c();
-    virtual void vf070();
-    virtual void vf074();
-    virtual void vf078();
-    virtual void vf07c();
-    virtual void vf080();
-    virtual void vf084();
-    virtual void vf088();
-    virtual void vf08c();
-    virtual void vf090();
-    virtual void vf094();
-    virtual void vf098();
-    virtual void vf09c();
-    virtual void vf0a0();
-    virtual void vf0a4();
-    virtual void vf0a8();
-    virtual void vf0ac();
-    virtual void vf0b0();
-    virtual void vf0b4();
-    virtual void vf0b8();
-    virtual void vf0bc();
-    virtual void vf0c0();
-    virtual void vf0c4();
-    virtual void vf0c8();
-    virtual void vf0cc();
-    virtual void vf0d0();
-    virtual void vf0d4();
-    virtual void vf0d8();
-    virtual void vf0dc();
-    virtual void vf0e0();
-    virtual void vf0e4();
-    virtual void vf0e8();
-    virtual void vf0ec();
-    virtual void vf0f0();
-    virtual void vf0f4();
-    virtual void vf0f8();
-    virtual void vf0fc();
-    virtual void vf100();
-    virtual void vf104();
-    virtual void vf108();
-    virtual void vf10c();
-    virtual void vf110();
-    virtual void vf114();
-    virtual void vf118();
-    virtual void vf11c();
-    virtual void vf120();
-    virtual void vf124();
-    virtual void vf128();
-    virtual void vf12c();
-    virtual void vf130();
-    virtual void vf134();
-    virtual void vf138();
-    virtual void vf13c();
-    virtual void vf140();
-    virtual void vf144();
-    virtual void vf148();
-    virtual void AttemptScriptMotionUpdate(float);
-    virtual void AttemptAnimMotionUpdate(float);
-    virtual void AttemptPathMotionUpdate(float);
-    virtual void CommitScriptMotionUpdate();
-    virtual void CommitAnimMotionUpdate();
-    virtual void CommitPathMotionUpdate();
+#include "game/IVolume.h"
 
-    bool IsFollowingPath() const { return m_pathState != 0 && m_pathState != 1; }
-    CVector3 PositionRow() const { return m_tm.pos; }
-    void AnimUpdate(float);
-    void BeginAnimMotionUpdate(float);
-    /* inferred: no out-of-line copy survives; BeginUpdate inlines it */
-    void BeginScriptMotionUpdate(float) {
-        m_pathPosition = PositionRow();
-        if (m_scriptMove && m_time1b8 <= 0.0f) {
-            TriggerScriptEvent(m_moveEvent, 0, false);
-            m_time1b8 = 0.0f;
-            m_scriptMove = false;
-            m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
-        }
-        if (m_scriptRotate) {
-            m_scriptRotation.Normalize();
-            if (m_time1bc <= 0.0f) {
-                TriggerScriptEvent(m_turnEvent, 0, false);
-                m_time1bc = 0.0f;
-                m_scriptRotate = false;
-                m_scriptTurn.Set(0.0f, 0.0f, 0.0f, 1.0f);
-            }
-        }
-        if (m_scriptValue && m_time1c0 <= 0.0f) {
-            TriggerScriptEvent(m_valueEvent, 0, false);
-            m_time1c0 = 0.0f;
-            m_scriptValue = false;
-            m_value1b0 = 0.0f;
-        }
-        m_scriptHold = false;
+#include "game/MotionData.h"
+
+#include "game/CStaticObject.h"
+
+// view-only helpers (ruling 11; inline in the original): the transform's position row, by value, and the
+// scene's extent-list nodes ISceneNode's words +0x0c..+0x18 point at
+static inline CVector3 PositionRow(const CStaticObject* o) { return o->m_matrix.pos; }
+static inline ExtentNodeView* MinX(const CStaticObject* o) { return (ExtentNodeView*)o->m_extentMinX; }
+static inline ExtentNodeView* MaxX(const CStaticObject* o) { return (ExtentNodeView*)o->m_extentMaxX; }
+static inline ExtentNodeView* MinY(const CStaticObject* o) { return (ExtentNodeView*)o->m_extentMinY; }
+static inline ExtentNodeView* MaxY(const CStaticObject* o) { return (ExtentNodeView*)o->m_extentMaxY; }
+
+// No out-of-line copy survives (declared inline in the header, decision (z3)); BeginUpdate inlines it.
+inline void CStaticObject::BeginScriptMotionUpdate(float) {
+    m_pathPosition = PositionRow(this);
+    if (m_scriptMove && m_moveTime <= 0.0f) {
+        TriggerScriptEvent(m_moveEvent, 0, false);
+        m_moveTime = 0.0f;
+        m_scriptMove = false;
+        m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
     }
-    /* defined out of line earlier in static_obj.cpp (static_obj_pathbegin.cpp);
-       BeginUpdate inlines it */
-    void BeginPathMotionUpdate(float) {
-        m_pathPosition = PositionRow();
-        m_pathSpeed = m_speed216;
-        m_scriptMove = true;
-        UpdatePathMotionDestAndSpeed();
+    if (m_scriptTurn) {
+        m_animRotation.Normalize();
+        if (m_turnTime <= 0.0f) {
+            TriggerScriptEvent(m_turnEvent, 0, false);
+            m_turnTime = 0.0f;
+            m_scriptTurn = false;
+            m_scriptRotation.Set(0.0f, 0.0f, 0.0f, 1.0f);
+        }
     }
-    void UpdatePathMotionDestAndSpeed();
+    if (m_scriptValue && m_valueTime <= 0.0f) {
+        TriggerScriptEvent(m_valueEvent, 0, false);
+        m_valueTime = 0.0f;
+        m_scriptValue = false;
+        m_value1b0 = 0.0f;
+    }
+    m_scriptHold = false;
+}
 
-
-    unsigned char unknown004[8];
-    ExtentNodeView* m_extentMinX;
-    ExtentNodeView* m_extentMaxX;
-    ExtentNodeView* m_extentMinY;
-    ExtentNodeView* m_extentMaxY;
-    unsigned char unknown01c[20];
-    MeshView* m_mesh;
-    unsigned char unknown034[12];
-    CMatrix m_tm;
-    unsigned char unknown080[88];
-    float m_speed216;
-    unsigned char unknown0dc[4];
-    float m_maxSpeed;
-    float m_accel;
-    float m_turnSlowdown;
-    unsigned char unknown0ec[8];
-    float m_yawRate;
-    float m_pitchRate;
-    float m_maxTurnRate;
-    float m_turnAccel;
-    int m_pathState;
-    unsigned char unknown108[4];
-    void* m_listenerData;
-    MatrixListenerView* m_matrixListener;
-    MatrixListenerView* m_listener;
-    unsigned char unknown118[8];
-    CVector3 m_animPosition;
-    CVector3 m_keyOffset;
-    CQuaternion m_keyRotation;
-    CQuaternion m_animRotation;
-    CVector3 m_velocity;
-    CVector3 m_pathPosition;
-    CQuaternion m_scriptRotation;
-    CQuaternion m_scriptTurn;
-    CQuaternion m_scriptTargetRotation;
-    float m_value1b0;
-    float m_value1b4;
-    float m_time1b8;
-    float m_time1bc;
-    float m_time1c0;
-    int m_moveEvent;
-    int m_turnEvent;
-    int m_valueEvent;
-    float m_step1d0;
-    float m_step1d4;
-    float m_step1d8;
-    unsigned char unknown1dc[4];
-    unsigned char m_flag80 : 1;
-    unsigned char m_scriptMove : 1;
-    unsigned char m_scriptRotate : 1;
-    unsigned char m_scriptValue : 1;
-    unsigned char m_transformDelta : 1;
-    unsigned char m_animMove : 1;
-    unsigned char m_flags03 : 2;
-    unsigned char m_noSteer : 1;
-    unsigned char m_flags1e1a : 1;
-    unsigned char m_scriptHold : 1;
-    unsigned char m_flags1e1b : 5;
-    unsigned char unknown1e2[6];
-    CVector3 m_pathDest;
-    float m_pathSpeed;
-    unsigned char unknown1fc[24];
-    int m_drawArg;
-    int m_keyEvent;
-    unsigned char unknown21c[4];
-    int m_lastKey;
-    int m_keyCount;
-    float m_keyTime;
-    int m_keyFrames;
-    int m_key;
-    float m_rotationRate;
-    CQuaternion m_targetRotation;
-    MotionKey* m_keys;
-    void* m_attached;
-    CVector3 m_attachOffset;
-    CLightVolumeManager m_lightVolumes;
-};
+// Placed by static_obj_pathbegin; the original's BeginUpdate auto-inlines it (same file), so this fragment
+// compiles it too, before its use: a file duplicate linked to pathbegin's copy.
+void CStaticObject::BeginPathMotionUpdate(float) {
+    m_pathPosition = PositionRow(this);
+    m_pathSpeed = m_speed;
+    m_scriptMove = true;
+    UpdatePathMotionDestAndSpeed();
+}
 
 
 void CStaticObject::AttemptPathMotionUpdate(float dt) {
@@ -327,7 +124,7 @@ void CStaticObject::AttemptPathMotionUpdate(float dt) {
         CVector3 right;
         CVector3 v;
         CVector3 up;
-        v = m_tm.GetFront();
+        v = m_matrix.GetFront();
         float yaw = MathFunAtan2F(v.x, v.y);
         MathFunRotateAboutZ(&v.x, &v.y, -yaw);
         float pitch = MathFunAtan2F(-v.z, v.y);
@@ -399,64 +196,64 @@ void CStaticObject::AttemptPathMotionUpdate(float dt) {
         } else {
             m_pitchRate = 0.6f * m_pitchRate;
         }
-        m_tm.RotateX(m_pitchRate);
-        right = m_tm.GetRight();
-        v = m_tm.GetFront();
-        up = m_tm.GetUp();
+        m_matrix.RotateX(m_pitchRate);
+        right = m_matrix.GetRight();
+        v = m_matrix.GetFront();
+        up = m_matrix.GetUp();
         MathFunRotateAboutZ(&right.x, &right.y, -m_yawRate);
         MathFunRotateAboutZ(&v.x, &v.y, -m_yawRate);
         MathFunRotateAboutZ(&up.x, &up.y, -m_yawRate);
-        m_tm.SetRight(right);
-        m_tm.SetFront(v);
-        m_tm.SetUp(up);
+        m_matrix.SetRight(right);
+        m_matrix.SetFront(v);
+        m_matrix.SetUp(up);
         if (GetFrameCount() & 0x20)
-            m_tm.Orthonormalize();
+            m_matrix.Orthonormalize();
     }
     float speed;
     if (m_turnSlowdown != 0.0f) {
-        speed = m_maxSpeed * (1.0 - m_turnSlowdown / m_maxTurnRate * fabs(m_yawRate));
+        speed = m_acceleration * (1.0 - m_turnSlowdown / m_maxTurnRate * fabs(m_yawRate));
     } else
-        speed = m_maxSpeed;
+        speed = m_acceleration;
     float limit = MathFunRandomReal(0.8f * speed, speed);
-    if (m_speed216 > limit) {
-        m_speed216 = m_pathSpeed - 2.0f * m_accel * dt;
-        if (m_speed216 < limit)
-            m_speed216 = limit;
+    if (m_speed > limit) {
+        m_speed = m_pathSpeed - 2.0f * m_deceleration * dt;
+        if (m_speed < limit)
+            m_speed = limit;
     } else {
-        m_speed216 = m_accel * dt + m_pathSpeed;
-        if (m_speed216 > limit)
-            m_speed216 = limit;
+        m_speed = m_deceleration * dt + m_pathSpeed;
+        if (m_speed > limit)
+            m_speed = limit;
     }
     if (m_noSteer) {
-        float step = m_speed216 * dt;
+        float step = m_speed * dt;
         dir.x *= step;
         dir.y *= step;
         dir.z *= step;
     } else {
-        float step = m_speed216 * dt;
-        const CVector3& front = m_tm.GetFront();
+        float step = m_speed * dt;
+        const CVector3& front = m_matrix.GetFront();
         dir.x = step * front.x;
         dir.y = step * front.y;
         dir.z = step * front.z;
     }
     dir += m_pathPosition;
-    m_tm.SetPos(dir);
-    if (m_listener) {
-        m_listener->Update(m_listenerData, m_tm);
+    m_matrix.SetPos(dir);
+    if (m_worldVolume) {
+        m_worldVolume->TransformedCopy(*m_localVolume, m_matrix);
         CVector3 min;
         CVector3 max;
-        m_listener->GetExtents(min, max);
-        m_extentMinX->m_value = min.x;
-        m_extentMinY->m_value = min.y;
-        m_extentMaxX->m_value = max.x;
-        m_extentMaxY->m_value = max.y;
+        m_worldVolume->GetExtents(min, max);
+        MinX(this)->m_value = min.x;
+        MinY(this)->m_value = min.y;
+        MaxX(this)->m_value = max.x;
+        MaxY(this)->m_value = max.y;
     } else {
         CVector3 position;
         GetPosition(position);
-        m_extentMinX->m_value = position.x;
-        m_extentMinY->m_value = position.y;
-        m_extentMaxX->m_value = position.x;
-        m_extentMaxY->m_value = position.y;
+        MinX(this)->m_value = position.x;
+        MinY(this)->m_value = position.y;
+        MaxX(this)->m_value = position.x;
+        MaxY(this)->m_value = position.y;
     }
 }
 
@@ -467,27 +264,27 @@ void CStaticObject::AttemptAnimMotionUpdate(float dt) {
         delta.y = dt * m_velocity.y;
         delta.z = dt * m_velocity.z;
         CQuaternion rotation;
-        rotation.Slerp(m_targetRotation, m_animRotation, dt * m_rotationRate);
-        rotation.GetMatrix(m_tm);
-        m_tm.SetPos(m_animPosition);
-        m_tm.Translate(delta);
+        rotation.Slerp(m_targetRotation, m_rotation, dt * m_rotationRate);
+        rotation.GetMatrix(m_matrix);
+        m_matrix.SetPos(m_position);
+        m_matrix.Translate(delta);
     }
-    if (m_listener) {
-        m_listener->Update(m_listenerData, m_tm);
+    if (m_worldVolume) {
+        m_worldVolume->TransformedCopy(*m_localVolume, m_matrix);
         CVector3 min;
         CVector3 max;
-        m_listener->GetExtents(min, max);
-        m_extentMinX->m_value = min.x;
-        m_extentMinY->m_value = min.y;
-        m_extentMaxX->m_value = max.x;
-        m_extentMaxY->m_value = max.y;
+        m_worldVolume->GetExtents(min, max);
+        MinX(this)->m_value = min.x;
+        MinY(this)->m_value = min.y;
+        MaxX(this)->m_value = max.x;
+        MaxY(this)->m_value = max.y;
     } else {
         CVector3 position;
         GetPosition(position);
-        m_extentMinX->m_value = position.x;
-        m_extentMinY->m_value = position.y;
-        m_extentMaxX->m_value = position.x;
-        m_extentMaxY->m_value = position.y;
+        MinX(this)->m_value = position.x;
+        MinY(this)->m_value = position.y;
+        MaxX(this)->m_value = position.x;
+        MaxY(this)->m_value = position.y;
     }
 }
 
@@ -499,53 +296,53 @@ void CStaticObject::AttemptScriptMotionUpdate(float dt) {
     CVector3 delta;
     delta.x = delta.y = delta.z = 0.0f;
     if (m_scriptMove) {
-        moveStep = m_time1b8 < dt ? m_time1b8 : dt;
+        moveStep = m_moveTime < dt ? m_moveTime : dt;
         delta.x = moveStep * m_velocity.x;
         delta.y = moveStep * m_velocity.y;
         delta.z = moveStep * m_velocity.z;
     }
-    if (m_scriptRotate) {
-        turnStep = m_time1bc < dt ? m_time1bc : dt;
+    if (m_scriptTurn) {
+        turnStep = m_turnTime < dt ? m_turnTime : dt;
         if (turnStep < 1.0f) {
             CQuaternion identity(0.0f, 0.0f, 0.0f, 1.0f);
-            m_scriptTargetRotation.Slerp(m_scriptTurn, identity, turnStep);
+            m_nextRotation.Slerp(m_scriptRotation, identity, turnStep);
         } else {
-            m_scriptTargetRotation = m_scriptTurn;
+            m_nextRotation = m_scriptRotation;
         }
-        m_scriptTargetRotation.Multiply(m_scriptRotation);
+        m_nextRotation.Multiply(m_animRotation);
     } else {
-        m_scriptTargetRotation = m_scriptRotation;
+        m_nextRotation = m_animRotation;
     }
     if (m_scriptValue) {
-        valueStep = m_time1c0 < dt ? m_time1c0 : dt;
+        valueStep = m_valueTime < dt ? m_valueTime : dt;
         value += m_value1b0 * valueStep;
     }
-    m_scriptTargetRotation.GetMatrix(m_tm);
-    m_tm.SetPos(m_pathPosition);
-    m_tm.TransformPoint(delta, delta);
-    m_tm.SetPos(delta);
+    m_nextRotation.GetMatrix(m_matrix);
+    m_matrix.SetPos(m_pathPosition);
+    m_matrix.TransformPoint(delta, delta);
+    m_matrix.SetPos(delta);
     CMatrix scale;
     scale.BuildScale(value);
-    m_tm.Multiply(scale, m_tm);
-    m_step1d0 = moveStep;
-    m_step1d4 = turnStep;
-    m_step1d8 = valueStep;
-    if (m_listener) {
-        m_listener->Update(m_listenerData, m_tm);
+    m_matrix.Multiply(scale, m_matrix);
+    m_moveStep = moveStep;
+    m_turnStep = turnStep;
+    m_valueStep = valueStep;
+    if (m_worldVolume) {
+        m_worldVolume->TransformedCopy(*m_localVolume, m_matrix);
         CVector3 min;
         CVector3 max;
-        m_listener->GetExtents(min, max);
-        m_extentMinX->m_value = min.x;
-        m_extentMinY->m_value = min.y;
-        m_extentMaxX->m_value = max.x;
-        m_extentMaxY->m_value = max.y;
+        m_worldVolume->GetExtents(min, max);
+        MinX(this)->m_value = min.x;
+        MinY(this)->m_value = min.y;
+        MaxX(this)->m_value = max.x;
+        MaxY(this)->m_value = max.y;
     } else {
         CVector3 position;
         GetPosition(position);
-        m_extentMinX->m_value = position.x;
-        m_extentMinY->m_value = position.y;
-        m_extentMaxX->m_value = position.x;
-        m_extentMaxY->m_value = position.y;
+        MinX(this)->m_value = position.x;
+        MinY(this)->m_value = position.y;
+        MaxX(this)->m_value = position.x;
+        MaxY(this)->m_value = position.y;
     }
 }
 
@@ -554,25 +351,25 @@ void CStaticObject::BeginUpdate(float dt) {
     AnimUpdate(dt);
     if (IsFollowingPath()) {
         BeginPathMotionUpdate(dt);
-    } else if (m_scriptMove || m_scriptRotate || m_scriptValue) {
+    } else if (m_scriptMove || m_scriptTurn || m_scriptValue) {
         BeginScriptMotionUpdate(dt);
     } else if (m_animMove) {
         BeginAnimMotionUpdate(dt);
-    } else if (m_listener) {
+    } else if (m_worldVolume) {
         CVector3 min;
         CVector3 max;
-        m_listener->GetExtents(min, max);
-        m_extentMinX->m_value = min.x - 0.015625f;
-        m_extentMinY->m_value = min.y - 0.015625f;
-        m_extentMaxX->m_value = 0.015625f + max.x;
-        m_extentMaxY->m_value = 0.015625f + max.y;
+        m_worldVolume->GetExtents(min, max);
+        MinX(this)->m_value = min.x - 0.015625f;
+        MinY(this)->m_value = min.y - 0.015625f;
+        MaxX(this)->m_value = 0.015625f + max.x;
+        MaxY(this)->m_value = 0.015625f + max.y;
     } else {
         CVector3 position;
         GetPosition(position);
-        m_extentMinX->m_value = position.x - 0.015625f;
-        m_extentMinY->m_value = position.y - 0.015625f;
-        m_extentMaxX->m_value = 0.015625f + position.x;
-        m_extentMaxY->m_value = 0.015625f + position.y;
+        MinX(this)->m_value = position.x - 0.015625f;
+        MinY(this)->m_value = position.y - 0.015625f;
+        MaxX(this)->m_value = 0.015625f + position.x;
+        MaxY(this)->m_value = 0.015625f + position.y;
     }
 }
 
@@ -589,8 +386,8 @@ inline void LerpTo(CVector3& r, const CVector3& a, const CVector3& b, float t) {
 
 void CStaticObject::BeginAnimMotionUpdate(float dt) {
     if (m_keyCount && m_keyFrames) {
-        m_animPosition = PositionRow();
-        m_animRotation.SetFromMatrix(m_tm);
+        m_position = PositionRow(this);
+        m_rotation.SetFromMatrix(m_matrix);
         m_keyTime += dt;
         while (m_keyTime >= (float)m_keyFrames) {
             m_keyTime -= (float)m_keyFrames;
@@ -634,10 +431,10 @@ void CStaticObject::BeginAnimMotionUpdate(float dt) {
             pos.z += m_keyOffset.z;
             rotation.Multiply(m_keyRotation);
         }
-        m_velocity.x = pos.x - m_animPosition.x;
+        m_velocity.x = pos.x - m_position.x;
         float rate = 1.0f / dt;
-        m_velocity.y = pos.y - m_animPosition.y;
-        m_velocity.z = pos.z - m_animPosition.z;
+        m_velocity.y = pos.y - m_position.y;
+        m_velocity.z = pos.z - m_position.z;
         m_targetRotation = rotation;
         m_velocity.x *= rate;
         m_velocity.y *= rate;

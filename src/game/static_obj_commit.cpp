@@ -18,13 +18,15 @@
 // AttemptUpdate (attempts the running motion; script motion only when the
 // hold flag at +481 is clear). CStaticObject, CMatrix, CQuaternion,
 // CStaticMesh, CLightVolumeManager and CDrawContext are named by the mangled
-// symbols; CStaticObject declares its virtual functions in the order of
-// __vt__13CStaticObject (placeholders named by offset for the slots not used
-// here), its members, the flag names and the mesh, attached-object,
-// listener and draw-context views are inferred, and the by-value position
-// getter is as in static_obj_setpos.cpp (CVector3 is game/CVector3.h). The rest of the
-// file is not part of this unit.
-struct BSObject;
+// symbols; CStaticObject is the shared header's (members and flag names
+// inferred there). The other matrix listener is the type-3 world volume
+// (IVolume::TransformedCopy from the local volume), the mesh's lit test is
+// CStaticMesh::IsLightingEnabled, and the attached light is given its transform
+// through IMovingSceneNode's SetTMLocalToWorld slot (a pointer cast, ruling 5:
+// CLight has no shared header yet); those inline copies are weak duplicates. The
+// by-value position getter is as in static_obj_setpos.cpp. The rest of the file
+// is not part of this unit.
+class BSObject;
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 #include "game/CVector3.h"
@@ -37,12 +39,6 @@ bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 class BPDLightVolume;
 
-class CLightVolumeManager {
-public:
-    BPDLightVolume* GetVolume();
-
-    unsigned char unknown00[4];
-};
 
 #include "game/CStaticMesh.h"
 
@@ -50,85 +46,6 @@ public:
 /* inferred: the draw context's transform pointer at +192 */
 #include "game/CDrawContext.h"
 
-
-/* inferred: the object's mesh (+48), drawn through its slot +12 */
-class MeshView {
-public:
-    virtual void unknown08();
-    virtual void Draw(CDrawContext&, int);
-    virtual void unknown10();
-    virtual bool IsLit();
-};
-
-/* inferred: the object at +588, given the object's transform through its slot +232 */
-class AttachedView {
-public:
-    virtual void vf008();
-    virtual void vf00c();
-    virtual void vf010();
-    virtual void vf014();
-    virtual void vf018();
-    virtual void vf01c();
-    virtual void vf020();
-    virtual void vf024();
-    virtual void vf028();
-    virtual void vf02c();
-    virtual void vf030();
-    virtual void vf034();
-    virtual void vf038();
-    virtual void vf03c();
-    virtual void vf040();
-    virtual void vf044();
-    virtual void vf048();
-    virtual void vf04c();
-    virtual void vf050();
-    virtual void vf054();
-    virtual void vf058();
-    virtual void vf05c();
-    virtual void vf060();
-    virtual void vf064();
-    virtual void vf068();
-    virtual void vf06c();
-    virtual void vf070();
-    virtual void vf074();
-    virtual void vf078();
-    virtual void vf07c();
-    virtual void vf080();
-    virtual void vf084();
-    virtual void vf088();
-    virtual void vf08c();
-    virtual void vf090();
-    virtual void vf094();
-    virtual void vf098();
-    virtual void vf09c();
-    virtual void vf0a0();
-    virtual void vf0a4();
-    virtual void vf0a8();
-    virtual void vf0ac();
-    virtual void vf0b0();
-    virtual void vf0b4();
-    virtual void vf0b8();
-    virtual void vf0bc();
-    virtual void vf0c0();
-    virtual void vf0c4();
-    virtual void vf0c8();
-    virtual void vf0cc();
-    virtual void vf0d0();
-    virtual void vf0d4();
-    virtual void vf0d8();
-    virtual void vf0dc();
-    virtual void vf0e0();
-    virtual void vf0e4();
-    virtual void SetTransform(CMatrix&);
-};
-
-/* inferred: the other matrix listener, told through its slot +16 */
-class MatrixListenerView {
-public:
-    virtual void unknown08();
-    virtual void unknown0c();
-    virtual void Update(void*, const CMatrix&);
-};
 
 /* inferred: the other node of a collision (slots +64, +96, +156, +188) */
 #include "game/ISceneNode.h"
@@ -143,7 +60,7 @@ public:
 
 /* inferred: the collision damage event block (script event 192) */
 struct CollisionDamageEvent {
-    void* m_owner;
+    BSObject* m_owner;  // the object's script object
     int m_value04;
     int m_value08;
     int m_value0c;
@@ -152,185 +69,36 @@ struct CollisionDamageEvent {
 
 #include "game/Cheats.h"
 
+#include "game/IVolume.h"
 
-class CStaticObject {
-public:
-    virtual void MarkForDestruction(int);
-    virtual ~CStaticObject();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual void GetLocalBoundingVolume(int) const;
-    virtual void GetWorldBoundingVolume(int) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void vf040();
-    virtual void vf044();
-    virtual void vf048();
-    virtual void vf04c();
-    virtual void vf050();
-    virtual void vf054();
-    virtual void vf058();
-    virtual void vf05c();
-    virtual void vf060();
-    virtual void vf064();
-    virtual void vf068();
-    virtual void vf06c();
-    virtual void vf070();
-    virtual void vf074();
-    virtual void vf078();
-    virtual void vf07c();
-    virtual void vf080();
-    virtual void vf084();
-    virtual void vf088();
-    virtual void vf08c();
-    virtual void vf090();
-    virtual void vf094();
-    virtual void vf098();
-    virtual void vf09c();
-    virtual void vf0a0();
-    virtual void vf0a4();
-    virtual void vf0a8();
-    virtual void vf0ac();
-    virtual void vf0b0();
-    virtual void vf0b4();
-    virtual void vf0b8();
-    virtual void vf0bc();
-    virtual void vf0c0();
-    virtual void vf0c4();
-    virtual void vf0c8();
-    virtual void vf0cc();
-    virtual void vf0d0();
-    virtual void vf0d4();
-    virtual void vf0d8();
-    virtual void vf0dc();
-    virtual void vf0e0();
-    virtual void vf0e4();
-    virtual void vf0e8();
-    virtual void vf0ec();
-    virtual void vf0f0();
-    virtual void vf0f4();
-    virtual void vf0f8();
-    virtual void vf0fc();
-    virtual void vf100();
-    virtual void vf104();
-    virtual void vf108();
-    virtual void vf10c();
-    virtual void vf110();
-    virtual void vf114();
-    virtual void vf118();
-    virtual void vf11c();
-    virtual void vf120();
-    virtual void vf124();
-    virtual void vf128();
-    virtual void vf12c();
-    virtual void vf130();
-    virtual void vf134();
-    virtual void vf138();
-    virtual void vf13c();
-    virtual void vf140();
-    virtual void vf144();
-    virtual void vf148();
-    virtual void AttemptScriptMotionUpdate(float);
-    virtual void AttemptAnimMotionUpdate(float);
-    virtual void AttemptPathMotionUpdate(float);
-    virtual void CommitScriptMotionUpdate();
-    virtual void CommitAnimMotionUpdate();
-    virtual void CommitPathMotionUpdate();
+#include "game/CStaticObject.h"
 
-    bool IsFollowingPath() const { return m_pathState != 0 && m_pathState != 1; }
-    void UpdatePathMotionDestAndSpeed();
-    void AttemptCollisionDamage(const CCollision& collision) {
-        if (!m_damageable)
-            return;
-        ISceneNode* other;
-        ISceneNode* node;
-        float zero = 0.0f;
-        if (m_value0e0 == zero && m_speed216 == zero)
-            return;
-        other = node = collision.GetOther(this);
-        CollisionDamageEvent event;
-        event.m_owner = m_ownerRef;
-        event.m_value04 = 1;
-        event.m_value10 = 9;
-        event.m_value08 = 1;
-        event.m_value0c = 5;
-        if (g_cheats.m_invincible && node->AsPlayerObject())
-            event.m_value04 = 0;
-        if (other->GetScriptObject())
-            BSObjectTriggerEvent(other->GetScriptObject(), 192, &event, 0, true);
-    }
+// view-only helper (ruling 11; inline in the original): the transform's position row, by value
+static inline CVector3 PositionRow(const CStaticObject* o) { return o->m_matrix.pos; }
 
-    CVector3 PositionRow() const { return m_tm.pos; }
+// Placed by static_obj_pathbegin; the original's OnCollision auto-inlines it (same file), so this
+// fragment compiles it too, before its use: a file duplicate linked to pathbegin's copy.
+void CStaticObject::AttemptCollisionDamage(const CCollision& collision) {
+    if (!m_damageable)
+        return;
+    ISceneNode* other;
+    ISceneNode* node;
+    float zero = 0.0f;
+    if (m_acceleration == zero && m_speed == zero)
+        return;
+    other = node = collision.GetOther(this);
+    CollisionDamageEvent event;
+    event.m_owner = m_script;
+    event.m_value04 = 1;
+    event.m_value10 = 9;
+    event.m_value08 = 1;
+    event.m_value0c = 5;
+    if (g_cheats.m_invincible && node->AsPlayerObject())
+        event.m_value04 = 0;
+    if (other->GetScriptObject())
+        BSObjectTriggerEvent(other->GetScriptObject(), 192, &event, 0, true);
+}
 
-    unsigned char unknown004[44];
-    MeshView* m_mesh;
-    unsigned char unknown034[12];
-    CMatrix m_tm;
-    unsigned char unknown080[88];
-    float m_speed216;
-    unsigned char unknown0dc[4];
-    float m_value0e0;
-    unsigned char unknown0e4[32];
-    int m_pathState;
-    unsigned char unknown108[4];
-    void* m_listenerData;
-    MatrixListenerView* m_matrixListener;
-    MatrixListenerView* m_listener;
-    void* m_ownerRef;
-    unsigned char unknown11c[4];
-    CVector3 m_animPosition;
-    unsigned char unknown130[32];
-    CQuaternion m_animRotation;
-    float m_velocityX;
-    float m_velocityY;
-    float m_velocityZ;
-    unsigned char unknown16c[4];
-    CVector3 m_pathPosition;
-    CQuaternion m_scriptRotation;
-    unsigned char unknown190[16];
-    CQuaternion m_scriptTargetRotation;
-    float m_value1b0;
-    float m_value1b4;
-    float m_time1b8;
-    float m_time1bc;
-    float m_time1c0;
-    unsigned char unknown1c4[12];
-    float m_step1d0;
-    float m_step1d4;
-    float m_step1d8;
-    unsigned char unknown1dc[4];
-    unsigned char m_flag80 : 1;
-    unsigned char m_scriptMove : 1;
-    unsigned char m_scriptRotate : 1;
-    unsigned char m_scriptValue : 1;
-    unsigned char m_flag08 : 1;
-    unsigned char m_animMove : 1;
-    unsigned char m_flag02 : 1;
-    bool m_damageable : 1;
-    unsigned char m_flags1e1a : 2;
-    unsigned char m_scriptHold : 1;
-    unsigned char m_flags1e1b : 5;
-    unsigned char unknown1e2[22];
-    float m_pathSpeed;
-    unsigned char unknown1fc[24];
-    int m_drawArg;
-    unsigned char unknown218[12];
-    int m_animMotion;
-    unsigned char unknown228[4];
-    int m_animMotionActive;
-    unsigned char unknown230[8];
-    CQuaternion m_rotation238;
-    unsigned char unknown248[4];
-    AttachedView* m_attached;
-    CVector3 m_attachOffset;
-    CLightVolumeManager m_lightVolumes;
-};
 
 // The motion vector is normalized by hand around a named length: with the member
 // Normalize the inlined sqrtf leaves a coalesced copy that the original does not
@@ -342,16 +110,16 @@ static inline float MotionLength(const CVector3& v) { return v.Length(); }
 void CStaticObject::OnCollision(const CCollision& collision) {
     AttemptCollisionDamage(collision);
     if (IsFollowingPath()) {
-        m_step1d0 = 0.0f;
-        m_step1d4 = 0.0f;
-        m_step1d8 = 0.0f;
-        m_scriptTargetRotation = m_scriptRotation;
+        m_moveStep = 0.0f;
+        m_turnStep = 0.0f;
+        m_valueStep = 0.0f;
+        m_nextRotation = m_animRotation;
         if (!collision.GetOther(this)->AsBullet()) {
-            m_tm.SetPos(m_pathPosition);
+            m_matrix.SetPos(m_pathPosition);
             m_pathSpeed = 0.0f;
-            m_speed216 = 0.0f;
+            m_speed = 0.0f;
         }
-    } else if (m_scriptMove || m_scriptRotate || m_scriptValue) {
+    } else if (m_scriptMove || m_scriptTurn || m_scriptValue) {
         ISceneNode* other = collision.GetOther(this);
         bool stop = true;
         ISceneNode* player = (ISceneNode*)(other->AsPlayerObject());
@@ -359,9 +127,9 @@ void CStaticObject::OnCollision(const CCollision& collision) {
             CMatrix tm;
             CVector3 local;
             CVector3 point = collision.m_contacts->m_position;
-            tm.FastInverse(m_tm);
+            tm.FastInverse(m_matrix);
             tm.TransformPoint(local, point);
-            m_scriptRotation.GetMatrix(tm);
+            m_animRotation.GetMatrix(tm);
             tm.SetPos(m_pathPosition);
             tm.TransformPoint(local, local);
             CVector3 position;
@@ -385,89 +153,89 @@ void CStaticObject::OnCollision(const CCollision& collision) {
         }
         if (stop) {
             m_scriptHold = 1;
-            m_step1d0 = 0.0f;
-            m_step1d4 = 0.0f;
-            m_step1d8 = 0.0f;
-            m_scriptTargetRotation = m_scriptRotation;
-            m_scriptRotation.GetMatrix(m_tm);
-            m_tm.SetPos(m_pathPosition);
+            m_moveStep = 0.0f;
+            m_turnStep = 0.0f;
+            m_valueStep = 0.0f;
+            m_nextRotation = m_animRotation;
+            m_animRotation.GetMatrix(m_matrix);
+            m_matrix.SetPos(m_pathPosition);
             CMatrix scale;
             scale.BuildScale(m_value1b4);
-            m_tm.Multiply(scale, m_tm);
+            m_matrix.Multiply(scale, m_matrix);
         }
     } else if (m_animMove) {
-        m_step1d0 = 0.0f;
-        m_step1d4 = 0.0f;
-        m_step1d8 = 0.0f;
-        m_scriptTargetRotation = m_scriptRotation;
-        m_velocityZ = 0.0f;
-        m_velocityY = 0.0f;
-        m_velocityX = 0.0f;
-        m_rotation238.SetFromMatrix(m_tm);
+        m_moveStep = 0.0f;
+        m_turnStep = 0.0f;
+        m_valueStep = 0.0f;
+        m_nextRotation = m_animRotation;
+        m_velocity.z = 0.0f;
+        m_velocity.y = 0.0f;
+        m_velocity.x = 0.0f;
+        m_targetRotation.SetFromMatrix(m_matrix);
     }
 }
 
 void CStaticObject::Draw(CDrawContext& context) {
-    if (m_flag80) {
-        context.m_localToWorld = &m_tm;
-        if (m_mesh->IsLit())
+    if (m_drawEnabled) {
+        context.m_localToWorld = &m_matrix;
+        if (m_mesh->IsLightingEnabled())
             CStaticMesh::SetLightVolume(m_lightVolumes.GetVolume());
-        m_mesh->Draw(context, m_drawArg);
+        m_mesh->Draw(context, m_animFrame);
     }
 }
 
 void CStaticObject::CommitUpdate() {
-    if (m_matrixListener != m_listener)
-        m_matrixListener->Update(m_listenerData, m_tm);
+    if (m_worldVolume3 != m_worldVolume)
+        m_worldVolume3->TransformedCopy(*m_localVolume, m_matrix);
     if (IsFollowingPath())
         CommitPathMotionUpdate();
-    else if (m_scriptMove || m_scriptRotate || m_scriptValue)
+    else if (m_scriptMove || m_scriptTurn || m_scriptValue)
         CommitScriptMotionUpdate();
     else if (m_animMove)
         CommitAnimMotionUpdate();
-    if (m_attached) {
+    if (m_attachedLight) {
         CMatrix tm;
         GetTMLocalToWorld(tm);
         tm.PreTranslate(m_attachOffset);
-        m_attached->SetTransform(tm);
+        ((IMovingSceneNode*)m_attachedLight)->SetTMLocalToWorld(tm);
     }
 }
 
 void CStaticObject::CommitPathMotionUpdate() {
-    m_pathPosition = PositionRow();
-    m_pathSpeed = m_speed216;
+    m_pathPosition = PositionRow(this);
+    m_pathSpeed = m_speed;
     UpdatePathMotionDestAndSpeed();
 }
 
 void CStaticObject::CommitAnimMotionUpdate() {
-    if (m_animMotion && m_animMotionActive) {
-        m_animPosition = PositionRow();
-        m_animRotation.SetFromMatrix(m_tm);
+    if (m_keyCount && m_keyFrames) {
+        m_position = PositionRow(this);
+        m_rotation.SetFromMatrix(m_matrix);
     }
 }
 
 void CStaticObject::CommitScriptMotionUpdate() {
-    m_pathPosition = PositionRow();
+    m_pathPosition = PositionRow(this);
     if (m_scriptMove) {
-        m_time1b8 -= m_step1d0;
-        m_time1b8 = m_time1b8 < 0.0f ? 0.0f : m_time1b8;
+        m_moveTime -= m_moveStep;
+        m_moveTime = m_moveTime < 0.0f ? 0.0f : m_moveTime;
     }
-    if (m_scriptRotate) {
-        m_scriptRotation = m_scriptTargetRotation;
-        m_time1bc -= m_step1d4;
-        m_time1bc = m_time1bc < 0.0f ? 0.0f : m_time1bc;
+    if (m_scriptTurn) {
+        m_animRotation = m_nextRotation;
+        m_turnTime -= m_turnStep;
+        m_turnTime = m_turnTime < 0.0f ? 0.0f : m_turnTime;
     }
     if (m_scriptValue) {
-        m_value1b4 += m_step1d8 * m_value1b0;
-        m_time1c0 -= m_step1d8;
-        m_time1c0 = m_time1c0 < 0.0f ? 0.0f : m_time1c0;
+        m_value1b4 += m_valueStep * m_value1b0;
+        m_valueTime -= m_valueStep;
+        m_valueTime = m_valueTime < 0.0f ? 0.0f : m_valueTime;
     }
 }
 
 void CStaticObject::AttemptUpdate(float dt) {
     if (IsFollowingPath()) {
         AttemptPathMotionUpdate(dt);
-    } else if (m_scriptMove || m_scriptRotate || m_scriptValue) {
+    } else if (m_scriptMove || m_scriptTurn || m_scriptValue) {
         if (!m_scriptHold)
             AttemptScriptMotionUpdate(dt);
     } else if (m_animMove) {

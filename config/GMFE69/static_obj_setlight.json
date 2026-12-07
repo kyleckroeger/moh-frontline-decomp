@@ -81,7 +81,9 @@
     "PreTranslate__7CMatrixF8CVector3": "0x80090694",
     "SECB_NullifyPointerOnMarked__FR9IObserverPP8ISubject13ESubjectEvent": "0x800d80b0",
     "s_ClassInit__7CMatrix": "0x8034eab0",
-    "GetScriptObject__10ISceneNodeCFv": "0x8001af78"
+    "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
+    "AsHierTankObject__13CStaticObjectFv": "0x800201ec",
+    "SetTMLocalToWorld__16IMovingSceneNodeFRC7CMatrix": "0x8001ae54"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -117,6 +119,8 @@
     }
   ],
   "weak_duplicates": [
-    "GetScriptObject__10ISceneNodeCFv"
+    "AsHierTankObject__13CStaticObjectFv",
+    "GetScriptObject__10ISceneNodeCFv",
+    "SetTMLocalToWorld__16IMovingSceneNodeFRC7CMatrix"
   ]
 }
