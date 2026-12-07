@@ -15,15 +15,16 @@ CONFIG = ROOT / "config" / "GMFE69"
 class PortUnitProvenance(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.config = Path(self.tmp.name) / "config"
-        self.config.mkdir()
+        self.root = Path(self.tmp.name) / "repo"
+        self.config = self.root / "config"
+        self.config.mkdir(parents=True)
 
     def tearDown(self):
         self.tmp.cleanup()
 
     def test_rising_sun_template_is_recorded(self):
         like = Path(self.tmp.name) / "rising-sun" / "unit.json"
-        result = adapted_from(like, {"id": "unit"}, "other", self.config)
+        result = adapted_from(like, {"id": "unit"}, "other", self.config, self.root)
         self.assertEqual(result, {"repository": RISING_SUN, "manifest": "unit.json"})
 
     def test_own_template_is_not_provenance(self):
@@ -35,6 +36,14 @@ class PortUnitProvenance(unittest.TestCase):
         recorded = {"repository": RISING_SUN, "paths": ["src/a.cpp"]}
         reference = {"id": "unit", "adapted_from": recorded}
         self.assertEqual(adapted_from(like, reference, "unit", self.config), recorded)
+
+    def test_scratch_template_is_not_provenance(self):
+        # (cq): an agent's manifest copy under scratch/ lends settings only
+        like = self.root / "scratch" / "loop11" / "mX" / "neighbour.json"
+        self.assertIsNone(adapted_from(like, {"id": "neighbour"}, "unit", self.config, self.root))
+        recorded = {"repository": RISING_SUN, "paths": ["src/a.cpp"]}
+        reference = {"id": "unit", "adapted_from": recorded}
+        self.assertEqual(adapted_from(like, reference, "unit", self.config, self.root), recorded)
 
     def test_reporting_a_unit_without_provenance_adds_none(self):
         like = self.config / "unit.json"

@@ -453,14 +453,16 @@ def compare_functions(obj, original, file_index):
         print(f"  +{symbol['address']:#06x} size {symbol['size']:5}  {symbol['name']:40} original: {where}{flag}")
 
 
-def adapted_from(like, reference, unit_id, config=CONFIG):
+def adapted_from(like, reference, unit_id, config=CONFIG, root=ROOT):
     """The provenance a --like template gives a drafted unit. Only a template
     from outside this project (a Rising Sun manifest) is a source the unit was
-    adapted from; a template from config/ only lends compiler settings, and
-    re-porting a unit keeps its own recorded provenance."""
+    adapted from; a template from config/ or from anywhere else in this
+    repository (an agent's copy under scratch/) only lends compiler settings,
+    and re-porting a unit keeps its own recorded provenance."""
     if "id" not in reference:
         return None
-    if not like.resolve().is_relative_to(config.resolve()):
+    path = like.resolve()
+    if not (path.is_relative_to(config.resolve()) or path.is_relative_to(root.resolve())):
         return {"repository": RISING_SUN, "manifest": like.name}
     if reference["id"] == unit_id:
         return reference.get("adapted_from")

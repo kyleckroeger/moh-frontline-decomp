@@ -15,6 +15,10 @@ linked and replayed identically to the control image (research/tools/dolphin_boo
 prove), with the first 8 hex digits of the draft file's SHA-1 when it was proven:
 `m1_opening@1a2b3c4d`. `--all` keeps the mark only while the draft file is unchanged.
 
+Notes about a draft (what was tried, why a line is spelled so, open questions) go in
+research/drafts/notes/<draft file name without .cpp/.c>.md, not in the draft: editing the
+draft changes its SHA-1 and drops the proven mark. The detail view prints the note's path.
+
 Statuses, for code that is not yet linked and verified:
     code_exact    every instruction matches; still needs one_unit.py and reconstruct.py
     consistent    calls, constants, strings and globals all agree; registers or layout differ
@@ -342,6 +346,14 @@ STATUS = "research/drafts/status.tsv"
 COLUMNS = ["status", "similarity", "offsets", "lines", "size", "function", "calls_same", "missing", "extra", "draft", "proven"]
 
 
+NOTES = Path("research/drafts/notes")
+
+
+def note_path(draft):
+    """research/drafts/notes/<draft stem>.md: where notes about a draft live, outside its hashed file."""
+    return NOTES / (Path(draft).stem + ".md")
+
+
 def draft_hash(path):
     return hashlib.sha1(Path(path).read_bytes()).hexdigest()[:8]
 
@@ -400,6 +412,8 @@ def main():
     for row in rows:
         if any(k in row["function"] for k in sys.argv[1:]):
             report(row, compare(open(row["draft"], errors="replace").read(), row["compile_settings_from"], row["function"], row["address"], row["size"]))
+            if note_path(row["draft"]).exists():
+                print("notes:", note_path(row["draft"]))
 
 
 if __name__ == "__main__":

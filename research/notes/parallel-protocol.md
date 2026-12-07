@@ -9,6 +9,28 @@ port_unit.py in `$SCRATCH_WORK/port/<id>`, try_header.py in `$SCRATCH_WORK/try` 
 header_change.py in `$SCRATCH_WORK/hdrchg`. port_unit.py still writes `config/GMFE69/<id>.json`, so probe ids must be
 per-agent too. The session's /tmp scratchpad is shared between agents: write probes under a per-agent subdirectory.
 
+Current (2026-12-07, tA4, decision (cr)): land with the shared `research/tools/land.sh`, which commits only your own
+paths and the files the landing regenerates, never `git add -A`:
+
+    sh research/tools/landlock.sh acquire NAME
+    LAND_TRAILERS="Co-Authored-By: ...
+    Claude-Session: ..." sh research/tools/land.sh --agent NAME [--patch FILE] [--log "LOG LINE"] \
+        "[loop11 NAME] subject" "body" [PATH...]
+    sh research/tools/landlock.sh release NAME
+
+Your paths are PATH... (files you edited in place, deletions included) plus every file FILE's diff names (land.sh
+applies it with `git apply --3way`) plus research/log/autopilot.md when `--log` appends your line. land.sh adds the
+regenerated progress/GMFE69.snapshot.json, progress/GMFE69.port_manifest.json, README.md, docs/Roadmap.md,
+docs/Remaining.md and docs/Game.md, and commits through commit_paths.sh, so other agents' modified, staged or
+untracked files stay out. It stops without committing if the lock is not held by NAME, if no paths are given, if the
+patch or the log touches a file someone else has modified, if one of the four regenerated documents is already
+modified and not among your paths, or if an untracked unit manifest among your paths is not in project.json; then
+it runs the full reconstruct (identical), progress capture, port_manifest, sync_docs and the unit tests. On failure
+revert what you applied (`git checkout -- <your files>`, remove your new files) before releasing the lock.
+Caveat: reconstruct builds the working tree, so other agents' uncommitted src/config edits are in the checked
+image; keep the tree free of in-place edits outside the lock. tests/test_land.py covers the path rules. Notes about a
+draft go in research/drafts/notes/ (decision (cs); research/drafts/notes/README.md).
+
 Several agents share the main checkout <repo> at the same time. Follow these rules exactly.
 
 ## Workspace
