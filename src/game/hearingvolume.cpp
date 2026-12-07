@@ -80,29 +80,7 @@ public:
     unsigned char unknown04[28];
 };
 
-class CBullet : public IMovingSceneNode {
-public:
-    virtual ~CBullet();
-    virtual void Draw(CDrawContext&);
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual bool IsDrawEnabled() const;
-    virtual CBullet* AsBullet();
-    virtual const CBullet* AsBullet() const;
-    virtual void Init();
-    virtual void Shutdown();
-    virtual void GetUp(CVector3&) const;
-    virtual float GetDamage() const;
-    virtual int GetScriptBulletType() const;
-    virtual ISceneNode* GetFiredBy() const;
-    virtual CThrownBullet* AsThrown();
-    virtual CProjectileBullet* AsProjectile();
-    virtual void GetVelocity(CVector3&);
-    virtual void SetExclusionPair(ISceneNode*);
-    virtual void Penetrate(const CCollision&);
-};
+#include "game/CBullet.h"
 
 /* inferred: a collision contact (normal, then position at +16) */
 #include "game/SClsnContact.h"

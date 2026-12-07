@@ -732,7 +732,7 @@
     "src/game/framework.cpp": "8cebad26aba8fe4a9a9ece0492c0bf7bb34882a1eec7dd48a1b3b93d0830914f",
     "src/game/gcSystem.cpp": "e97d4933fe4ba1c46e72d853db6ff53b0c8136020bef2237c66ad38a0d1e1068",
     "src/game/gcscratchpad.cpp": "74e2311b9ea680bf7bd7875b24d88db079153c521ae2ea0817b01fe1c21bac9e",
-    "src/game/hearingvolume.cpp": "f738f0d41a78b0b8b833f6802a334cb414dedc10b82995f4d722f4d0588340fd",
+    "src/game/hearingvolume.cpp": "1531a771eaffcf07092efafcce4af1256fa7908b47d2eb3f1038536f0a591ab6",
     "src/game/hierobject.cpp": "96d9e5380c7684eb1366ff626139e18957508998d82f028df4514229b6ba8af5",
     "src/game/hwvideodisplaylist.cpp": "a9e3acd645c9b4044ae3511829c66bc57639a76d4f7e8a27e5274041b89e34ec",
     "src/game/hwvideodisplaylist_delete.cpp": "11e0674544c95de8b475112b7bcc1035d44799374d67b43b623749b2784d9e25",
@@ -1297,7 +1297,7 @@
     "include/game/CAnimSkinned.h": "85bb704810d7b8808644cd6cfa6a56a421d2b570a78a6ba55b8db62ad2b8f440",
     "include/game/CAnimated.h": "f7464a789bba13eb121f4997b4b36bb4bd6f746eec7aa26e6435912ddba84888",
     "include/game/CAnimatedPlayer.h": "affce4c08a0f7bcaf5b6d6517f9443233fa5e21272a258dee6160333a52f8c8e",
-    "include/game/CBullet.h": "5ee281cc9e3b5df14824a0fac155ae8a1d0810d0f7634c08bbeab76a03fb06a1",
+    "include/game/CBullet.h": "80e823b161386c4461b55b3a5e191920c59fe8c2b0fe87f3aeca7ef339fe1b85",
     "include/game/CCDBObject.h": "ea8aa3599a9a499bf092510736a96b2430e8196ae34c554a09f7fd31e23d37d9",
     "include/game/CCamera.h": "127b72c549b0e4050c954b4457a85b8a0e60efd4bca6edde5c615b7496182118",
     "include/game/CCharacterShadow.h": "12b15294ef119586f4e03e64724a2ad8f5e805a79a245c4cd1fc728d33f9794d",
@@ -1778,7 +1778,7 @@
     "config/GMFE69/animmorph.json": "3d0b9cfb235e4d67cd8f25430285c7c18705a100d8117e874710c3611d2f75c0",
     "config/GMFE69/animmorph_as.json": "24a859903323347f1a0174446ef22652fe986515f521e5e912db773e582d174a",
     "config/GMFE69/animmot.json": "93a8ad548b4126b99f0b766992fa4eec6af88505a89f2970e4cce2b94b285e6e",
-    "config/GMFE69/animplayer.json": "f6db1f244e8d1f5e3a1d578762ff03e06e8619e0341573bf4a07dc48117261f5",
+    "config/GMFE69/animplayer.json": "3c4c2fe43c4bf7da8377294c0e1ada34ef128f9d9f9f661daef32d6f3edfc7d2",
     "config/GMFE69/animseq.json": "3c9c71de963b59dcf1bdf4e7b0107ec5293dd8d0e33bc80678eefab87564af59",
     "config/GMFE69/animskinned.json": "1eaea27e8b908641fc8cc195ea321ef0ebd4b4a10d0d93112b26a31d497d1579",
     "config/GMFE69/animst.json": "d88124ee77eac1f03eb5c7dfcd6868ded4b9284e5d0d406623c9d3424b95a423",
@@ -2050,7 +2050,7 @@
     "config/GMFE69/getpic.json": "8cec4bccd0e0ba3560a276bfa7ba673e46e3cef412fb3fd0b02aa7ee9b8ff2f4",
     "config/GMFE69/getvlc.json": "77db77821435a705cc4cac966fc3a2f4ebbd4327e55395878628760177a47341",
     "config/GMFE69/global_destructor_chain.json": "0fe0a3698440cd1f1bff61944bd62409272132d09eb6b5c82b9745b82413e6fa",
-    "config/GMFE69/hearingvolume.json": "bd692d88ab6e62dd79c12e19c102cd225416d8f3de9405c903b7f308dc590368",
+    "config/GMFE69/hearingvolume.json": "39389b7d0ab3579f2362f939d6f4756481053f1e925eaaf4d3d2ca78ad8872fa",
     "config/GMFE69/hierobject.json": "e07ae1d804cdf963fa7e20cb148eccdec1bb2b5d1b2676d557d5ff5c779f7f29",
     "config/GMFE69/hlafile.json": "4dd5569956bba06214857666bc2db7b13119b144b002f9b018da1f3e15b851b2",
     "config/GMFE69/hlsfile.json": "949cb6bbf006231f6e840512648466c8cc1f095827bbb723bf5ff1c4a55603e5",
@@ -19005,8 +19005,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "cbcadea7d9304f4cf3460d1b3e6a1a0837bba6942ea4dde187a2c71ccafe84e9",
-      "linked_sha256": "051729c4ac6d158d216da177b7a86406835db41674de7525c1877b567725fc59"
+      "object_sha256": "2f44dfbeb56df97498a1a356f7a43b9c6e2e014ec89e0bc418f0dd531030b574",
+      "linked_sha256": "3fbd8f83d6351bba82a981a4a702cf0c268339cc8bfbc60ef824ce5dbb9ca3f3"
     },
     {
       "id": "player_weapon_object_head",
@@ -21461,8 +21461,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "bc988290535c7bc050fc5f6692f7af2063d797542c18d826eb90e8ca5ac75303",
-      "linked_sha256": "02b396e1c6b7a18909a9ba3947bb6dfb72c851585808d905e83c26315b045161"
+      "object_sha256": "cedae40237174769b4b92a899fde4cd0255b412204fd44953c22a68163bb9048",
+      "linked_sha256": "2094c5ef8b0460b90c159849d358715ffc64071422032039ca92a5df7d775fa0"
     },
     {
       "id": "msghndlr",

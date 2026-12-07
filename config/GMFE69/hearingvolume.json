@@ -50,9 +50,10 @@
       "size": 124,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 156,
+      "linked_size": 164,
       "stripped_objects": [
-        "@348"
+        "@188",
+        "@360"
       ]
     },
     {
@@ -61,9 +62,10 @@
       "size": 156,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 204,
+      "linked_size": 216,
       "stripped_objects": [
-        "@349"
+        "@189",
+        "@361"
       ]
     },
     {
@@ -304,7 +306,9 @@
     "__vt__9IObserver": "0x8018a1c0",
     "g_cheats": "0x80196a94",
     "g_scene": "0x8019484c",
-    "s_ClassInit__7CMatrix": "0x8034eab0"
+    "s_ClassInit__7CMatrix": "0x8034eab0",
+    "GetForward__7CBulletCFR8CVector3": "0x800950a4",
+    "AsProjectile__7CBulletFv": "0x800950e8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -335,6 +339,7 @@
     "AsPlayerObject__10ISceneNodeFv",
     "AsPlayerWeaponObject__10ISceneNodeCFv",
     "AsPlayerWeaponObject__10ISceneNodeFv",
+    "AsProjectile__7CBulletFv",
     "AsSoldierObject__10ISceneNodeCFv",
     "AsSoldierObject__10ISceneNodeFv",
     "AsStaticObject__10ISceneNodeCFv",
@@ -353,6 +358,7 @@
     "GetAttachedLight__10ISceneNodeCFv",
     "GetCollisionId__10ISceneNodeCFv",
     "GetForward__10ISceneNodeCFR8CVector3",
+    "GetForward__7CBulletCFR8CVector3",
     "GetLocalBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",
     "GetPosition__10ISceneNodeCFR8CVector3",
     "GetRightward__10ISceneNodeCFR8CVector3",

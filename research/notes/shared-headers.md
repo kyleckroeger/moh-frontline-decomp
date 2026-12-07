@@ -2309,3 +2309,10 @@ Left for the next hA agent (details: scratch/port1/hA9/notes.md):
   commit/attempt/dtor (10-14 each) and static_obj_type (lost: weak-copy placement).
 - hearingvolume: IVolume is out of line now; waits on hB8's CBullet SetExclusionPair/Penetrate placement.
 - BSGO own views: bsbifunc_grenade only (hB line). BSGO_Player is complete for the known users.
+- hB8 batch 4 (decision (y)): CBullet.h only declares SetExclusionPair and Penetrate; hearingvolume (whose span holds
+  the original's weak copies) keeps its `__declspec(weak)` definitions and drops its own CBullet view for CBullet.h.
+  On the header, hearingvolume also compiles CBullet's inline GetForward and AsProjectile: weak duplicates (anim_obj
+  places them), GetForward's exception record stripped (@188/@189), the stripped ISceneNode::GetTMLocalToWorld
+  record renumbered @348/@349 -> @360/@361. header_change on CBullet.h: 10 users, animplayer FIXWEAK (it no longer
+  compiles Penetrate: weak duplicate and external dropped), the rest unchanged. hearingvolume's own CStaticObject,
+  IVolume, CVolSphere and CHearingVolume views are left for the hA line.

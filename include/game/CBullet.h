@@ -6,9 +6,9 @@
 // SetExclusionPair, Penetrate), in bullet.cpp's declaration order. Inline as the original's weak copies,
 // bodies as the placing fragments have them: AsBullet, GetTMLocalToWorld, GetUp, GetRightward,
 // IsDrawEnabled (bullet.cpp), GetForward, GetDamage, GetScriptBulletType,
-// GetFiredBy, AsThrown, AsProjectile (anim_obj.cpp), GetVelocity (Soldier_object_attach), SetExclusionPair and
-// Penetrate (hearingvolume). GetPosition is only declared: bsbifunc_debug defines its weak copy (decision
-// (y)). The destructor, Draw, Init, Shutdown and the constructor are out of line
+// GetFiredBy, AsThrown, AsProjectile (anim_obj.cpp), GetVelocity (Soldier_object_attach). Only declared, their
+// weak copies defined by the fragment that places them (decision (y)): GetPosition (bsbifunc_debug),
+// SetExclusionPair and Penetrate (hearingvolume). The destructor, Draw, Init, Shutdown and the constructor are out of line
 // (bullet.cpp).
 //
 // Inferred, not in any mangled name: the data members (bullet.cpp's, with the two vectors other views name at
@@ -43,8 +43,8 @@ public:
     virtual CThrownBullet* AsThrown() { return 0; }
     virtual CProjectileBullet* AsProjectile() { return 0; }
     virtual void GetVelocity(CVector3&) {}
-    virtual void SetExclusionPair(ISceneNode*) {}
-    virtual void Penetrate(const CCollision&) {}
+    virtual void SetExclusionPair(ISceneNode*);
+    virtual void Penetrate(const CCollision&);
     CBullet();
 
     CVector3 UpRow() const { return m_tm.up; }
