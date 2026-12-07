@@ -805,6 +805,9 @@ Coordinator decisions on mM's questions (reversible):
      otherwise drafts use the four-argument constructor.
 The slot goes to mN2 (row 45's q1 lead, then row 32).
 
+pD2 done 12-07 (b711d8a0): port hand-off "Afternoon update", PortReadiness.md and pc-hazards.md refreshed. The slot goes
+to tA5: decision (cw), land.sh refuses when src/, config/ or include/ hold modified files outside the caller's paths.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
