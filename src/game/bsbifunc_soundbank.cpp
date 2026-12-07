@@ -47,10 +47,7 @@ struct _ProximityData {
 #include "game/BSGO_Basic.h"
 
 
-struct BSObjectView {
-    unsigned char unknown00[12];
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
 
 #include "game/TriggerObject_struct.h"
 
@@ -68,7 +65,6 @@ public:
 #include "game/CAIFilterGlobal.h"
 
 
-extern BSObjectView* g_pBSObject;
 extern TriggerObject_struct g_pTriggerObjects[2000];
 extern CAIFilterGlobal g_aigAIFilterGlobalObject;
 
@@ -146,10 +142,10 @@ void BIFunc_DisplayLetterbox(int** stack, void*) {
 void BIFunc_AIGetClosestCoverPoint(int** stack, void*) {
     int index = -1;
     float radius = *(float*)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
-    _ProximityData* proximity = g_pBSObject->user->GetProximityData();
+    _ProximityData* proximity = g_pBSObject->basic->GetProximityData();
     if (proximity->leaf) {
         CVector3 position;
-        g_pBSObject->user->GetSceneNode()->GetPosition(position);
+        g_pBSObject->basic->GetSceneNode()->GetPosition(position);
         radius *= radius;
         CCoverPoint* point = g_aigAIFilterGlobalObject.GetClosestWaypointByType(proximity->leaf, (const CAIFilterRealPosition&)position, (DWI_OBJECT_CRC_ENUM)0x9101c906, true, radius);
         if (point && point->GetAvailablePeekPosition())
@@ -166,10 +162,10 @@ void BIFunc_GetClosestValidWaypoint(int** stack, void*) {
     DWI_OBJECT_CRC_ENUM type = (DWI_OBJECT_CRC_ENUM)BSArgInt(stack, 1);
     float radius = *(float*)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 3));
     bool any = BSArgBool(stack, 5);
-    _ProximityData* proximity = g_pBSObject->user->GetProximityData();
+    _ProximityData* proximity = g_pBSObject->basic->GetProximityData();
     if (proximity->leaf) {
         CVector3 position;
-        g_pBSObject->user->GetSceneNode()->GetPosition(position);
+        g_pBSObject->basic->GetSceneNode()->GetPosition(position);
         radius *= radius;
         WaypointView* waypoint = (WaypointView*)g_aigAIFilterGlobalObject.GetClosestWaypointByType(proximity->leaf, (const CAIFilterRealPosition&)position, type, !any, radius);
         if (waypoint)

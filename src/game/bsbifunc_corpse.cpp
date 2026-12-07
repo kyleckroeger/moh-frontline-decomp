@@ -36,7 +36,6 @@ struct CAIDoodad;
 #include "game/IMovingSceneNode.h"
 
 
-class BSObject;
 class BPDLightVolume;
 #include "game/CStaticObject.h"
 
@@ -120,20 +119,17 @@ struct BSUserView {
     virtual ISceneNode* GetSceneNode();
 };
 
-struct BSObjectView {
-    unsigned char unknown00[12];
-    BSUserView* user;
-};
+#include "game/BSObject.h"
 
-inline CAIFilterObject* GetScriptFilter(BSObjectView* script) {
+inline CAIFilterObject* GetScriptFilter(BSObject* script) {
     ISceneNode* node;
     CAIDoodad* doodad;
-    if (script && script->user && (node = script->user->GetSceneNode()) && (doodad = node->GetAIDoodad()))
+    if (script && script->basic && (node = ((BSUserView*)script->basic)->GetSceneNode()) && (doodad = node->GetAIDoodad()))
         return doodad->m_filter;
     return 0;
 }
 
-inline CAIObject* GetScriptAIObject(BSObjectView* script) {
+inline CAIObject* GetScriptAIObject(BSObject* script) {
     CAIObject* object = 0;
     CAIFilterObject* filter = GetScriptFilter(script);
     if (filter)
@@ -166,19 +162,19 @@ void BIFunc_RegisterTargetCheck(int** stack, void* object) {
     target = *(args - (count - 4));
     time = *(args - (count - 5));
     flag = *(args - (count - 6));
-    if (target && GetScriptFilter((BSObjectView*)target)) {
+    if (target && GetScriptFilter((BSObject*)target)) {
         filter->SetTargetMode((aifilter_target_mode)0);
         switch (mode) {
         case 1:
             break;
         case 2:
-            filter->m_aiObject->SetupFieldOfViewModeObject(GetScriptAIObject((BSObjectView*)target), range, angle);
+            filter->m_aiObject->SetupFieldOfViewModeObject(GetScriptAIObject((BSObject*)target), range, angle);
             break;
         case 3:
-            filter->m_aiObject->SetupLineOfSightModeObject(GetScriptAIObject((BSObjectView*)target), range);
+            filter->m_aiObject->SetupLineOfSightModeObject(GetScriptAIObject((BSObject*)target), range);
             break;
         case 4: {
-            CAIObject* other = GetScriptAIObject((BSObjectView*)target);
+            CAIObject* other = GetScriptAIObject((BSObject*)target);
             CAIObject* self = filter->m_aiObject;
             if (other == self->m_target) {
                 self->SetupVisionSeekingMode(other, *(CAIFilterRealPosition*)((char*)self + 336), range);
@@ -190,7 +186,7 @@ void BIFunc_RegisterTargetCheck(int** stack, void* object) {
             break;
         }
         case 5:
-            filter->m_aiObject->SetupLineOfSightModeObject(GetScriptAIObject((BSObjectView*)target), range);
+            filter->m_aiObject->SetupLineOfSightModeObject(GetScriptAIObject((BSObject*)target), range);
             break;
         }
         result = g_TargetCheckSchedule.Register(g_pBSObject, time, (bool)flag, mode, (int)range, target);

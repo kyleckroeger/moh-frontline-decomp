@@ -29,7 +29,6 @@ class CStaticObject;
 
 
 
-struct BSObject;
 
 #include "game/CStaticObject.h"
 
@@ -46,17 +45,13 @@ struct BSObject;
 #include "game/BSGO_Basic.h"
 
 
-struct BSObjectView {
-    unsigned char unknown00[12];
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
 
 #include "game/CScene.h"
 
 
 extern CScene g_scene;
 extern CInputManager g_inputMgr;
-extern BSObjectView* g_pBSObject;
 extern bool g_bInMultiplayerMode;
 
 void ForceUpdateProximityTriggerStatus(BSGO_Basic*, bool);
@@ -75,7 +70,7 @@ void BIFunc_BlockNewVibrations(int** stack, void*) {
     int port = 0;
     bool block = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1)) != 0;
     if (g_bInMultiplayerMode)
-        port = g_pBSObject->user->GetSceneNode()->AsPlayerObject()->m_playerIndex;
+        port = g_pBSObject->basic->GetSceneNode()->AsPlayerObject()->m_playerIndex;
     g_inputMgr.m_feedbackOff[port] = block;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
@@ -88,7 +83,7 @@ void BIFunc_PlayVibrationEvent(int** stack, void*) {
     long mode = *(*stack - (count - 4));
     unsigned long controller;
     if (g_bInMultiplayerMode)
-        controller = g_pBSObject->user->GetSceneNode()->AsPlayerObject()->m_controller;
+        controller = g_pBSObject->basic->GetSceneNode()->AsPlayerObject()->m_controller;
     else
         controller = g_scene.GetPlayer(0)->m_controller;
     g_inputMgr.SetFeedback(controller, motor, mode, time, strength);
@@ -108,7 +103,7 @@ void BIFunc_MechSetFlag(int** stack, void* object) {
 }
 
 void BIFunc_MovingMechForceUpdateTrigger(int** stack, void*) {
-    ForceUpdateProximityTriggerStatus(g_pBSObject->user, false);
+    ForceUpdateProximityTriggerStatus(g_pBSObject->basic, false);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 

@@ -19,14 +19,9 @@
 #include "game/CVector3.h"
 
 struct TriggerObject_struct;
-class BSObject;
 
-struct BSObjectView {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-};
+#include "game/BSObject.h"
 
-extern BSObjectView* g_pBSObject;
 
 int PlaySoundFromTriggerOrObject(TriggerObject_struct*, BSObject*, void*, int, int, CVector3&);
 
@@ -66,7 +61,7 @@ void BIFunc_PlaySoundAtOffset(int** stack, void* object) {
     float y = *(float*)(*stack - (count - 4));
     float z = *(float*)(*stack - (count - 5));
     offset.Set(x, y, z);
-    int value = PlaySoundFromTriggerOrObject(g_pBSObject->trigger, (BSObject*)g_pBSObject, object, sound, mode, offset);
+    int value = PlaySoundFromTriggerOrObject(g_pBSObject->triggerObject, (BSObject*)g_pBSObject, object, sound, mode, offset);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     **stack = *(int*)&value;
 }

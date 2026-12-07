@@ -44,10 +44,7 @@ struct ScriptDataView {
 #include "game/BSGO_Basic.h"
 
 
-struct BSObjectView {
-    unsigned char unknown00[12];
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
 
 class CAIFilterObject;
 
@@ -137,7 +134,7 @@ public:
     virtual void unknown054();
     virtual void unknown058();
     virtual void unknown05c();
-    virtual BSObjectView* GetScriptObject() const;
+    virtual BSObject* GetScriptObject() const;
 };
 
 #include "game/CScene.h"
@@ -170,7 +167,7 @@ struct CAIFilterSoundInfo {
 void MakeNoise(void* source, CAIFilterObject* filter, const CVector3& position, int type, float loudness, bool flag,
                int value) {
     if (type == 51) {
-        ScriptDataView* data = (ScriptDataView*)g_scene.GetPlayer(0)->GetScriptObject()->user->GetScriptData();
+        ScriptDataView* data = (ScriptDataView*)g_scene.GetPlayer(0)->GetScriptObject()->basic->GetScriptData();
         if (data->m_value10 != 0 && data->m_value14 != 0)
             return;
     }

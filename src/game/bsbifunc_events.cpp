@@ -22,15 +22,11 @@ class CPlayerObject;
 #include "game/ISceneNode.h"
 
 
-struct BSObject;
 enum ETimerReplaceMethod {};
 
 #include "game/TriggerObject_struct.h"
 
-struct BSObjectView {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-};
+#include "game/BSObject.h"
 
 #include "game/WeaponProperties.h"
 
@@ -40,7 +36,6 @@ struct BSObjectView {
 #include "game/CPlayerObject.h"
 
 
-extern BSObjectView* g_pBSObject;
 
 void BSSendMessage(unsigned short, BSObject*, TriggerObject_struct*, BSObject*, void*);
 void BSRegisterTimerEvent(int, unsigned short, BSObject*, void*, ETimerReplaceMethod);
@@ -69,7 +64,7 @@ void BIFunc_PlayerIsMyWeaponAProjectile(int** stack, void* object) {
 
 void BIFunc_SendMessage(int** stack, void*) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
-    BSSendMessage(*(*stack - (count - 1)), (BSObject*)g_pBSObject, g_pBSObject->trigger, (BSObject*)g_pBSObject,
+    BSSendMessage(*(*stack - (count - 1)), (BSObject*)g_pBSObject, g_pBSObject->triggerObject, (BSObject*)g_pBSObject,
                   (void*)*(*stack - (count - 2)));
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
@@ -99,7 +94,7 @@ void BIFunc_SendEvent(int** stack, void*) {
 }
 
 void BIFunc_SendEventParent(int** stack, void*) {
-    BSObjectTriggerEvent(g_pBSObject->trigger->bsObject, (*stack)[-1], (void*)(*stack)[0], (BSObject*)g_pBSObject, false);
+    BSObjectTriggerEvent(g_pBSObject->triggerObject->bsObject, (*stack)[-1], (void*)(*stack)[0], (BSObject*)g_pBSObject, false);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 

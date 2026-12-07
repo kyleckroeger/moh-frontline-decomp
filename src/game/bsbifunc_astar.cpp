@@ -65,10 +65,7 @@ public:
 #include "game/BSGO_Basic.h"
 
 
-struct BSObjectView {
-    unsigned char unknown00[12];
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
 
 #include "game/BIFFile.h"
 
@@ -105,9 +102,9 @@ void BIFunc_AIStartAStarPathWalkWithCurrentTarget(int** stack, void* object) {
 }
 
 
-inline CAIFilterObject* GetAIFilter(BSObjectView* script) {
-    if (script && script->user) {
-        ISceneNode* node = script->user->GetSceneNode();
+inline CAIFilterObject* GetAIFilter(BSObject* script) {
+    if (script && script->basic) {
+        ISceneNode* node = script->basic->GetSceneNode();
         if (node) {
             CAIDoodad* doodad = node->GetAIDoodad();
             if (doodad)
@@ -120,8 +117,8 @@ inline CAIFilterObject* GetAIFilter(BSObjectView* script) {
 void BIFunc_AIStartAStarPathWalk(int** stack, void* object) {
     CAIObject* ai;
     CAIObject* target;
-    BSObjectView* script;
-    script = *(BSObjectView**)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
+    BSObject* script;
+    script = *(BSObject**)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
     ai = GetAIObject(object);
     target = 0;
     CAIFilterObject* filter = GetAIFilter(script);

@@ -24,10 +24,7 @@ class CPlayerObject;
 #include "game/BSGO_Basic.h"
 
 
-struct BSObjectView {
-    unsigned char unknown00[12];
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
 
 #include "game/CPlayerObject.h"
 
@@ -36,7 +33,6 @@ struct BSObjectView {
 
 
 extern CScene g_scene;
-extern BSObjectView* g_pBSObject;
 extern bool g_bInMultiplayerMode;
 
 #include "game/BIFFile.h"
@@ -65,8 +61,8 @@ void BIFunc_PlayerCanCrouch(int** stack, void*) {
 void BIFunc_PlayerStopCameraShake(int** stack, void*) {
     float time = *(float*)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
     CPlayerObject* player = g_scene.GetPlayer(0);
-    if (g_bInMultiplayerMode && g_pBSObject && g_pBSObject->user && g_pBSObject->user->GetSceneNode() && g_pBSObject->user->GetSceneNode()->AsPlayerObject())
-        player = g_pBSObject->user->GetSceneNode()->AsPlayerObject();
+    if (g_bInMultiplayerMode && g_pBSObject && g_pBSObject->basic && g_pBSObject->basic->GetSceneNode() && g_pBSObject->basic->GetSceneNode()->AsPlayerObject())
+        player = g_pBSObject->basic->GetSceneNode()->AsPlayerObject();
     if (player)
         player->StopCameraShake(time);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
@@ -77,8 +73,8 @@ void BIFunc_PlayerStartCameraShake(int** stack, void*) {
     float strength = *(float*)(*stack - (count - 1));
     float time = *(float*)(*stack - (count - 2));
     CPlayerObject* player = g_scene.GetPlayer(0);
-    if (g_bInMultiplayerMode && g_pBSObject && g_pBSObject->user && g_pBSObject->user->GetSceneNode() && g_pBSObject->user->GetSceneNode()->AsPlayerObject())
-        player = g_pBSObject->user->GetSceneNode()->AsPlayerObject();
+    if (g_bInMultiplayerMode && g_pBSObject && g_pBSObject->basic && g_pBSObject->basic->GetSceneNode() && g_pBSObject->basic->GetSceneNode()->AsPlayerObject())
+        player = g_pBSObject->basic->GetSceneNode()->AsPlayerObject();
     if (player)
         player->StartCameraShake(strength, time);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;

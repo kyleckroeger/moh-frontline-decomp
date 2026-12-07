@@ -20,7 +20,7 @@ class CLight;
 class CPlayerObject;
 class CAIObject;
 class CAIFilterObject;
-struct BSObjectView;
+struct BSObject;
 
 #include "game/CVector3.h"
 
@@ -54,11 +54,7 @@ struct ScriptDataView {
 #include "game/TriggerObject_struct.h"
 
 
-struct BSObjectView {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
 
 class CAIObject {
 public:
@@ -81,7 +77,6 @@ public:
 
 
 extern CScene g_scene;
-extern BSObjectView* g_pBSObject;
 extern bool g_bInMultiplayerMode;
 
 float MathFunGetPanAngleDiffNoRoll(CVector3*, CVector3*, CVector3*);
@@ -105,8 +100,8 @@ static inline CAIFilterObject* GetFilter(ISceneNode* node) {
 #define ARG(n) (*stack - (count - (n)))
 #define CheckVisionLine CAIFilterGlobal::CheckVisionLineToEnvironment
 
-static inline BSObjectView* ReadObject(int* p) {
-    return *(BSObjectView**)p;
+static inline BSObject* ReadObject(int* p) {
+    return *(BSObject**)p;
 }
 
 void BIFunc_GetObjInfo(int** stack, void* object) {
@@ -118,7 +113,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
     ISceneNode* node;
     bool isFloat;
     int iresult;
-    BSObjectView* target;
+    BSObject* target;
     float fresult;
     float value;
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
@@ -154,14 +149,14 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         break;
     case 10:
         if (target)
-            basic = target->user;
+            basic = target->basic;
         if (basic)
             node = (0, basic->GetSceneNode());
         if (node) {
             if (self) {
                 self->GetPosition(selfPos);
-            } else if (g_pBSObject && g_pBSObject->trigger && g_pBSObject->trigger->core) {
-                MOH_core_Struct* core = g_pBSObject->trigger->core;
+            } else if (g_pBSObject && g_pBSObject->triggerObject && g_pBSObject->triggerObject->core) {
+                MOH_core_Struct* core = g_pBSObject->triggerObject->core;
                 selfPos.Set(core->position[0], core->position[1], core->position[2]);
             }
             node->GetPosition(targetPos);
@@ -173,14 +168,14 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         break;
     case 11:
         if (target)
-            basic = target->user;
+            basic = target->basic;
         if (basic)
             node = basic->GetSceneNode();
         if (node) {
             if (self) {
                 self->GetPosition(selfPos);
-            } else if (g_pBSObject && g_pBSObject->trigger && g_pBSObject->trigger->core) {
-                MOH_core_Struct* core = g_pBSObject->trigger->core;
+            } else if (g_pBSObject && g_pBSObject->triggerObject && g_pBSObject->triggerObject->core) {
+                MOH_core_Struct* core = g_pBSObject->triggerObject->core;
                 selfPos.Set(core->position[0], core->position[1], core->position[2]);
             }
             node->GetPosition(targetPos);
@@ -191,14 +186,14 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         break;
     case 12:
         if (target)
-            basic = target->user;
+            basic = target->basic;
         if (basic)
             node = basic->GetSceneNode();
         if (node) {
             if (self) {
                 self->GetPosition(selfPos);
-            } else if (g_pBSObject && g_pBSObject->trigger && g_pBSObject->trigger->core) {
-                MOH_core_Struct* core = g_pBSObject->trigger->core;
+            } else if (g_pBSObject && g_pBSObject->triggerObject && g_pBSObject->triggerObject->core) {
+                MOH_core_Struct* core = g_pBSObject->triggerObject->core;
                 selfPos.Set(core->position[0], core->position[1], core->position[2]);
             }
             node->GetPosition(targetPos);
@@ -210,14 +205,14 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         break;
     case 13:
         if (target)
-            basic = target->user;
+            basic = target->basic;
         if (basic)
             node = basic->GetSceneNode();
         if (node) {
             if (self) {
                 self->GetPosition(selfPos);
-            } else if (g_pBSObject && g_pBSObject->trigger && g_pBSObject->trigger->core) {
-                MOH_core_Struct* core = g_pBSObject->trigger->core;
+            } else if (g_pBSObject && g_pBSObject->triggerObject && g_pBSObject->triggerObject->core) {
+                MOH_core_Struct* core = g_pBSObject->triggerObject->core;
                 selfPos.Set(core->position[0], core->position[1], core->position[2]);
             }
             node->GetPosition(targetPos);
@@ -230,7 +225,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         break;
     case 14:
         if (target)
-            basic = target->user;
+            basic = target->basic;
         if (basic)
             node = basic->GetSceneNode();
         if (node) {
@@ -244,7 +239,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         break;
     case 15:
         if (target)
-            basic = target->user;
+            basic = target->basic;
         if (basic)
             node = basic->GetSceneNode();
         if (node) {
@@ -260,7 +255,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         break;
     case 16:
         if (target)
-            basic = target->user;
+            basic = target->basic;
         if (basic)
             node = basic->GetSceneNode();
         if (node) {
@@ -301,7 +296,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
     }
     case 20: {
         CVector3 right;
-        ScriptDataView* data = (ScriptDataView*)((BSObjectView*)self->GetScriptObject())->user->GetScriptData();
+        ScriptDataView* data = (ScriptDataView*)((BSObject*)self->GetScriptObject())->basic->GetScriptData();
         self->GetPosition(selfPos);
         targetPos.x = data->x;
         targetPos.y = data->y;
@@ -330,7 +325,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
     case 23:
         iresult = 0;
         if (target)
-            basic = target->user;
+            basic = target->basic;
         if (basic)
             node = basic->GetSceneNode();
         if (node) {
@@ -351,7 +346,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             CAIFilterObject* f = GetFilter(self);
             if (f && f->m_aiObject->lookPointSet) {
                 if (target)
-                    basic = target->user;
+                    basic = target->basic;
                 if (basic)
                     node = basic->GetSceneNode();
                 if (node) {
@@ -377,7 +372,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         break;
     case 26:
         if (target)
-            basic = target->user;
+            basic = target->basic;
         if (basic)
             node = basic->GetSceneNode();
         if (node) {
@@ -389,7 +384,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         break;
     case 27:
         if (target)
-            basic = target->user;
+            basic = target->basic;
         if (basic)
             node = basic->GetSceneNode();
         if (node) {
@@ -401,7 +396,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         break;
     case 28:
         if (target)
-            basic = target->user;
+            basic = target->basic;
         if (basic)
             node = basic->GetSceneNode();
         if (node) {
@@ -427,7 +422,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         break;
     case 35:
         if (target)
-            basic = target->user;
+            basic = target->basic;
         if (basic)
             node = basic->GetSceneNode();
         if (node) {
@@ -435,8 +430,8 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
             CVector3 forward;
             if (self) {
                 self->GetPosition(selfPos);
-            } else if (g_pBSObject && g_pBSObject->trigger && g_pBSObject->trigger->core) {
-                MOH_core_Struct* core = g_pBSObject->trigger->core;
+            } else if (g_pBSObject && g_pBSObject->triggerObject && g_pBSObject->triggerObject->core) {
+                MOH_core_Struct* core = g_pBSObject->triggerObject->core;
                 selfPos.Set(core->position[0], core->position[1], core->position[2]);
             }
             node->GetForward(forward);
@@ -463,7 +458,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         break;
     case 37:
         if (target)
-            basic = target->user;
+            basic = target->basic;
         if (basic)
             node = basic->GetSceneNode();
         if (node) {
@@ -481,7 +476,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         break;
     case 38:
         if (target)
-            basic = target->user;
+            basic = target->basic;
         if (basic)
             node = basic->GetSceneNode();
         if (node) {
@@ -511,95 +506,95 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         }
         break;
     case 44: {
-        BSObjectView* script = (BSObjectView*)g_scene.GetPlayer(0)->GetScriptObject();
+        BSObject* script = (BSObject*)g_scene.GetPlayer(0)->GetScriptObject();
         ScriptDataView* data;
-        if (script && (data = (ScriptDataView*)script->user->GetScriptData()))
+        if (script && (data = (ScriptDataView*)script->basic->GetScriptData()))
             iresult = data->value;
         break;
     }
     case 45: {
-        BSObjectView* script = (BSObjectView*)g_scene.GetPlayer(0)->GetScriptObject();
+        BSObject* script = (BSObject*)g_scene.GetPlayer(0)->GetScriptObject();
         MOH_mechanic_Struct* record;     // the player's record
-        if (script && (record = (MOH_mechanic_Struct*)script->trigger->core))
+        if (script && (record = (MOH_mechanic_Struct*)script->triggerObject->core))
             iresult = record->health;
         break;
     }
     case 60:
         if (target) {
             if (g_bInMultiplayerMode) {
-                if (target && target->user && target->user->GetSceneNode() &&
-                    target->user->GetSceneNode()->AsPlayerObject())
+                if (target && target->basic && target->basic->GetSceneNode() &&
+                    target->basic->GetSceneNode()->AsPlayerObject())
                     iresult = 1;
                 else
                     iresult = 0;
             } else {
-                iresult = target == (BSObjectView*)g_scene.GetPlayer(0)->GetScriptObject();
+                iresult = target == (BSObject*)g_scene.GetPlayer(0)->GetScriptObject();
             }
         }
         break;
     case 61:
         if (target) {
-            if (target == (BSObjectView*)g_scene.GetPlayer(0)->GetScriptObject())
+            if (target == (BSObject*)g_scene.GetPlayer(0)->GetScriptObject())
                 iresult = 1;
             else
-                iresult = target->trigger->core->state.team == 1;
+                iresult = target->triggerObject->core->state.team == 1;
         }
         break;
     case 62:
         if (target) {
-            if (target == (BSObjectView*)g_scene.GetPlayer(0)->GetScriptObject())
+            if (target == (BSObject*)g_scene.GetPlayer(0)->GetScriptObject())
                 iresult = 0;
             else
-                iresult = target->trigger->core->state.team == 2;
+                iresult = target->triggerObject->core->state.team == 2;
         }
         break;
     case 63:
         if (target) {
-            if (target == (BSObjectView*)g_scene.GetPlayer(0)->GetScriptObject())
+            if (target == (BSObject*)g_scene.GetPlayer(0)->GetScriptObject())
                 iresult = 0;
             else
-                iresult = target->trigger->core->state.team == 0;
+                iresult = target->triggerObject->core->state.team == 0;
         }
         break;
     case 64:
         if (target)
-            iresult = target->trigger->core->field38;
+            iresult = target->triggerObject->core->field38;
         break;
     case 65:
         if (target) {
-            if (target == (BSObjectView*)g_scene.GetPlayer(0)->GetScriptObject())
+            if (target == (BSObject*)g_scene.GetPlayer(0)->GetScriptObject())
                 iresult = 1;
             else
-                iresult = target->trigger->core->state.team;
+                iresult = target->triggerObject->core->state.team;
         }
         break;
     case 66:
         if (target)
-            iresult = target->trigger->core->flags & 1;
+            iresult = target->triggerObject->core->flags & 1;
         break;
     case 67:
         if (target)
-            iresult = target->trigger->core->field3a;
+            iresult = target->triggerObject->core->field3a;
         break;
     case 68:
         if (target)
-            iresult = (target->trigger->core->flags >> 1) & 1;
+            iresult = (target->triggerObject->core->flags >> 1) & 1;
         break;
     case 69:
         if (target)
-            iresult = target->trigger->core->field3c;
+            iresult = target->triggerObject->core->field3c;
         break;
     case 70:
         if (target)
-            iresult = ((MOH_enemy_Struct*)target->trigger->core)->health;
+            iresult = ((MOH_enemy_Struct*)target->triggerObject->core)->health;
         break;
     case 71:
         if (target)
-            iresult = ((MOH_enemy_Struct*)target->trigger->core)->health;
+            iresult = ((MOH_enemy_Struct*)target->triggerObject->core)->health;
         break;
     case 72:
-        if (target && target->user)
-            iresult = (int)target->user->GetSceneNode();
+        if (target && target->basic)
+            iresult = (int)target->basic->GetSceneNode();
         break;
     }
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;

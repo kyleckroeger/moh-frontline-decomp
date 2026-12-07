@@ -29,12 +29,8 @@ union BSValueView {
 #include "game/BSGO_Basic.h"
 
 
-struct BSObjectView {
-    unsigned char unknown00[12];
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
 
-extern BSObjectView* g_pBSObject;
 extern int g_iHighestObjectiveNumber;
 
 void AddObjective(unsigned int, unsigned int);
@@ -56,7 +52,7 @@ void BIFunc_AddObjective(int** stack, void*) {
 
 void BIFunc_GetEmbeddedHitReactionInfo(int** stack, void*) {
     void* info = 0;
-    info = g_pBSObject->user->GetEmbeddedHitReactionInfo();
+    info = g_pBSObject->basic->GetEmbeddedHitReactionInfo();
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     **stack = *(int*)&info;
 }

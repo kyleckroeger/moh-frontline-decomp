@@ -66,7 +66,6 @@ struct IVolume {
     CVector3 center;
 };
 
-class BSObject;
 class BPDLightVolume;
 
 
@@ -83,12 +82,8 @@ public:
 #include "game/TriggerObject_struct.h"
 
 
-struct BSObjectView {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-};
+#include "game/BSObject.h"
 
-extern BSObjectView* g_pBSObject;
 
 class CDmaPacket;
 class CDmaTag;
@@ -159,7 +154,7 @@ void BIFunc_CreateLightByType(int** stack, void* object) {
     if (object && attach) {
         ((ISceneNode*)object)->SetAttachedLight(light, offset);
     } else {
-        MOH_core_Struct* core = g_pBSObject->trigger->core;
+        MOH_core_Struct* core = g_pBSObject->triggerObject->core;
         CVector3 position(core->position[0], core->position[1], core->position[2]);
         const CQuaternion& rotation = core->rotation;
         CMatrix matrix;
@@ -212,7 +207,7 @@ void BIFunc_CreateParticleSystemByType(int** stack, void* object) {
                 matrix.SetPos(volume->center);
         }
     } else {
-        MOH_core_Struct* core = g_pBSObject->trigger->core;
+        MOH_core_Struct* core = g_pBSObject->triggerObject->core;
         CVector3 position(core->position[0], core->position[1], core->position[2]);
         core->rotation.GetMatrix(matrix);
         matrix.SetPos(position);

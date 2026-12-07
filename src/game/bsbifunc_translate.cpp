@@ -36,7 +36,6 @@ class CHierObject;
 #include "game/CStaticObject.h"
 
 
-class BSObject;
 class BPDLightVolume;
 
 
@@ -49,12 +48,8 @@ public:
 #include "game/BSGO_Basic.h"
 
 
-struct BSObjectView {
-    unsigned char unknown00[12];
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
 
-extern BSObjectView* g_pBSObject;
 
 #include "game/BIFFile.h"
 
@@ -80,9 +75,9 @@ void BIFunc_RotateRel(int** stack, void*) {
     CVector3 angles(x, y, z);
     CVector3 speed(sx, sy, sz);
     if (sub != -1.0f)
-        g_pBSObject->user->GetSceneNode()->AsHierObject()->GetSubObject(sub)->RotateFromScript(angles, speed, event);
+        g_pBSObject->basic->GetSceneNode()->AsHierObject()->GetSubObject(sub)->RotateFromScript(angles, speed, event);
     else
-        g_pBSObject->user->GetSceneNode()->AsStaticObject()->RotateFromScript(angles, speed, event);
+        g_pBSObject->basic->GetSceneNode()->AsStaticObject()->RotateFromScript(angles, speed, event);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
@@ -99,18 +94,18 @@ void BIFunc_TranslateRel(int** stack, void*) {
     CVector3 delta(x, y, z);
     CVector3 speed(sx, sy, sz);
     if (sub != -1)
-        g_pBSObject->user->GetSceneNode()->AsHierObject()->GetSubObject(sub)->TranslateFromScript(delta, speed, event);
+        g_pBSObject->basic->GetSceneNode()->AsHierObject()->GetSubObject(sub)->TranslateFromScript(delta, speed, event);
     else
-        g_pBSObject->user->GetSceneNode()->AsStaticObject()->TranslateFromScript(delta, speed, event);
+        g_pBSObject->basic->GetSceneNode()->AsStaticObject()->TranslateFromScript(delta, speed, event);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
 void BIFunc_StopMotionPlayback(int** stack, void*) {
     int sub = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
     if (sub < 0)
-        g_pBSObject->user->GetSceneNode()->AsStaticObject()->StopMotionPlayback();
+        g_pBSObject->basic->GetSceneNode()->AsStaticObject()->StopMotionPlayback();
     else
-        g_pBSObject->user->GetSceneNode()->AsHierObject()->GetSubObject(sub)->StopMotionPlayback();
+        g_pBSObject->basic->GetSceneNode()->AsHierObject()->GetSubObject(sub)->StopMotionPlayback();
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
@@ -121,9 +116,9 @@ void BIFunc_StartMotionPlayback(int** stack, void*) {
     int mode = *(*stack - (count - 3));
     EBSEventEnum event = (EBSEventEnum)*(*stack - (count - 4));
     if (sub < 0)
-        g_pBSObject->user->GetSceneNode()->AsStaticObject()->StartMotionPlayback(motion, mode, event);
+        g_pBSObject->basic->GetSceneNode()->AsStaticObject()->StartMotionPlayback(motion, mode, event);
     else
-        g_pBSObject->user->GetSceneNode()->AsHierObject()->GetSubObject(sub)->StartMotionPlayback(motion, mode, event);
+        g_pBSObject->basic->GetSceneNode()->AsHierObject()->GetSubObject(sub)->StartMotionPlayback(motion, mode, event);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
@@ -134,8 +129,8 @@ void BIFunc_HierObjectPlayAnimation(int** stack, void*) {
     int mode = *(*stack - (count - 3));
     int blend = *(*stack - (count - 4));
     EBSEventEnum event = (EBSEventEnum)*(*stack - (count - 5));
-    CStaticObject* object = g_pBSObject->user->GetSceneNode()->AsStaticObject();
-    g_pBSObject->user->GetSceneNode()->AsHierObject()->GetSubObject(sub)->PlayAnimation(animation, mode, blend, event);
+    CStaticObject* object = g_pBSObject->basic->GetSceneNode()->AsStaticObject();
+    g_pBSObject->basic->GetSceneNode()->AsHierObject()->GetSubObject(sub)->PlayAnimation(animation, mode, blend, event);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
@@ -145,7 +140,7 @@ void BIFunc_StaticObjectPlayAnimation(int** stack, void*) {
     int mode = *(*stack - (count - 2));
     int blend = *(*stack - (count - 3));
     EBSEventEnum event = (EBSEventEnum)*(*stack - (count - 4));
-    CStaticObject* object = g_pBSObject->user->GetSceneNode()->AsStaticObject();
+    CStaticObject* object = g_pBSObject->basic->GetSceneNode()->AsStaticObject();
     object->PlayAnimation(animation, mode, blend, event);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }

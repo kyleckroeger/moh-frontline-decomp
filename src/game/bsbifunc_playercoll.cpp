@@ -46,12 +46,8 @@ extern CScene g_scene;
 #include "game/TriggerObject_struct.h"
 
 
-struct BSObjectView {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-};
+#include "game/BSObject.h"
 
-extern BSObjectView* g_pBSObject;
 
 #include "game/BIFFile.h"
 
@@ -97,7 +93,7 @@ void BIFunc_SetMechanicCollision(int** stack, void* object) {
     ISceneNode* node;
     ISceneNode* self = node = (ISceneNode*)object;
     int mode = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
-    switch (g_pBSObject->trigger->core->type) {
+    switch (g_pBSObject->triggerObject->core->type) {
     case 8:
         node = self;
         break;

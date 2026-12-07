@@ -36,11 +36,7 @@ class BSGO_Basic;
 #include "game/TriggerObject_struct.h"
 
 
-struct BSObjectView {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
 
 #include "game/CParticleSystem.h"
 
@@ -52,7 +48,6 @@ extern int g_maxActiveSoldiers;
 
 int* CreateObject(TriggerObject_struct*, int, void*);
 
-extern BSObjectView* g_pBSObject;
 
 void DelayDestroyObject(BSGO_Basic*);
 void DestroySubHierObject(CHierObject*, int);
@@ -74,7 +69,7 @@ void BIFunc_CanICreateChild(int** stack, void*) {
 
 void BIFunc_DestroyObject(int** stack, void*) {
     int target = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
-    switch (g_pBSObject->trigger->core->type) {
+    switch (g_pBSObject->triggerObject->core->type) {
     case 14:
         ((ISceneNode*)target)->MarkForDestruction(0);
         break;
@@ -82,11 +77,11 @@ void BIFunc_DestroyObject(int** stack, void*) {
         ((CParticleSystem*)target)->DeActivate();
         break;
     default: {
-        BSObjectView* script = (BSObjectView*)target;
+        BSObject* script = (BSObject*)target;
         if (!script)
             script = g_pBSObject;
-        if (script->user)
-            DelayDestroyObject(script->user);
+        if (script->basic)
+            DelayDestroyObject(script->basic);
         break;
     }
     }
@@ -96,19 +91,19 @@ void BIFunc_DestroyObject(int** stack, void*) {
 void BIFunc_CreateChild(int** stack, void*) {
     int value = 0;
     int argument = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
-    switch (g_pBSObject->trigger->core->type) {
+    switch (g_pBSObject->triggerObject->core->type) {
     case 9:
     case 14:
-        value = (int)CreateObject(g_pBSObject->trigger, argument, 0);
+        value = (int)CreateObject(g_pBSObject->triggerObject, argument, 0);
         break;
     case 3: {
-        int* created = CreateObject(g_pBSObject->trigger, argument, 0);
+        int* created = CreateObject(g_pBSObject->triggerObject, argument, 0);
         if (created)
             value = *created;
         break;
     }
     default:
-        value = *CreateObject(g_pBSObject->trigger, argument, 0);
+        value = *CreateObject(g_pBSObject->triggerObject, argument, 0);
         break;
     }
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
@@ -119,7 +114,7 @@ void BIFunc_DestroySubHierObject(int** stack, void* object) {
     int id = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
     CHierObject* hier = ((ISceneNode*)object)->AsHierObject();
     if (id == 0)
-        DelayDestroyObject(g_pBSObject->user);
+        DelayDestroyObject(g_pBSObject->basic);
     else
         DestroySubHierObject(hier, id);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;

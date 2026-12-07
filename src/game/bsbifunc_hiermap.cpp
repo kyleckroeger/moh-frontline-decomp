@@ -33,7 +33,6 @@ struct CAIDoodad;
 #include "game/IMovingSceneNode.h"
 
 
-class BSObject;
 class BPDLightVolume;
 #include "game/CStaticObject.h"
 
@@ -73,13 +72,8 @@ struct SharedDataView {
 #include "game/BSGO_Basic.h"
 
 
-struct BSObjectView {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
 
-extern BSObjectView* g_pBSObject;
 
 #include "game/BIFFile.h"
 
@@ -106,8 +100,8 @@ void BIFunc_HierObjectSetLookObject(int** stack, void* object) {
 }
 
 void BIFunc_SetAIObjectSharedDataPropVars(int** stack, void*) {
-    SharedDataView* data = (SharedDataView*)g_pBSObject->user->GetScriptData();
-    MOH_enemy_Struct* core = (MOH_enemy_Struct*)g_pBSObject->trigger->core;
+    SharedDataView* data = (SharedDataView*)g_pBSObject->basic->GetScriptData();
+    MOH_enemy_Struct* core = (MOH_enemy_Struct*)g_pBSObject->triggerObject->core;
     data->unknown34 = core->field77;
     data->unknown38 = core->field78;
     data->unknown48 = core->field7e >> 4;

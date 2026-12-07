@@ -45,17 +45,12 @@ public:
 #include "game/TriggerObject_struct.h"
 
 
-struct BSObjectView {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
 
 #include "game/CScene.h"
 
 
 extern CScene g_scene;
-extern BSObjectView* g_pBSObject;
 
 
 
@@ -79,15 +74,15 @@ void BIFunc_AttachToSoldierEmptyHand(int** stack, void* object) {
     BSValueView value;
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
     value.i = -1;
-    BSObjectView* prop = *(BSObjectView**)(*stack - (count - 1));
+    BSObject* prop = *(BSObject**)(*stack - (count - 1));
     int arg = *(*stack - (count - 2));
     CSoldierObject* soldier = (CSoldierObject*)object;
-    ISceneNode* node = prop->user->GetSceneNode();
+    ISceneNode* node = prop->basic->GetSceneNode();
     if (!g_scene.IsNodeInScene(node)) {
         if (prop)
             DebugMsg("Prop %d has already been attached or destroyed. "
                      "Check with Designers for possible duplicate ID.\n",
-                     prop->trigger->core->field38);
+                     prop->triggerObject->core->field38);
     } else {
         if (!soldier->AttachObject((CStaticObject*)node, "rt_hand", arg)) {
             if (!soldier->AttachObject((CStaticObject*)node, "lt_hand", arg))
@@ -105,11 +100,11 @@ done:
 
 void BIFunc_AttachToSoldier(int** stack, void* object) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
-    BSObjectView* prop = *(BSObjectView**)(*stack - (count - 1));
+    BSObject* prop = *(BSObject**)(*stack - (count - 1));
     int mode = *(*stack - (count - 2));
     int arg = *(*stack - (count - 3));
     CSoldierObject* soldier = (CSoldierObject*)object;
-    ISceneNode* node = prop->user->GetSceneNode();
+    ISceneNode* node = prop->basic->GetSceneNode();
     switch (mode) {
     case 0:
         soldier->AttachObject((CStaticObject*)node, "lt_hand", arg);
@@ -123,10 +118,10 @@ void BIFunc_AttachToSoldier(int** stack, void* object) {
 }
 
 void BIFunc_DetachPlayerFromProp(int** stack, void*) {
-    BSObjectView* prop = *(BSObjectView**)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
+    BSObject* prop = *(BSObject**)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
     if (!prop)
         prop = g_pBSObject;
-    CAttachableObject* attachable = (CAttachableObject*)prop->user->GetSceneNode();
+    CAttachableObject* attachable = (CAttachableObject*)prop->basic->GetSceneNode();
     CPlayerObject* player = g_scene.GetPlayer(0);
     attachable->DetachObject(player);
     player = g_scene.GetPlayer(0);
@@ -136,11 +131,11 @@ void BIFunc_DetachPlayerFromProp(int** stack, void*) {
 
 void BIFunc_DetachFromProp(int** stack, void* object) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
-    BSObjectView* other = *(BSObjectView**)(*stack - (count - 1));
-    CAttachableObject* prop = (CAttachableObject*)(*(BSObjectView**)(*stack - (count - 2)))->user->GetSceneNode();
+    BSObject* other = *(BSObject**)(*stack - (count - 1));
+    CAttachableObject* prop = (CAttachableObject*)(*(BSObject**)(*stack - (count - 2)))->basic->GetSceneNode();
     ISceneNode* node;
     if (other)
-        node = other->user->GetSceneNode();
+        node = other->basic->GetSceneNode();
     else
         node = (ISceneNode*)object;
     prop->DetachObject(node);
@@ -151,20 +146,20 @@ void BIFunc_AttachPlayerToProp(int** stack, void*) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
     int slot = *(*stack - (count - 1));
     bool flag = BSArgBool(stack, 2);
-    BSObjectView* prop = *(BSObjectView**)(*stack - (count - 3));
+    BSObject* prop = *(BSObject**)(*stack - (count - 3));
     if (!prop)
         prop = g_pBSObject;
-    CAttachableObject* attachable = (CAttachableObject*)prop->user->GetSceneNode();
+    CAttachableObject* attachable = (CAttachableObject*)prop->basic->GetSceneNode();
     CPlayerObject* player = g_scene.GetPlayer(0);
     attachable->AttachObject(player, slot, flag);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
 void BIFunc_DetachFromWaypoint(int** stack, void* object) {
-    BSObjectView* other = *(BSObjectView**)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
+    BSObject* other = *(BSObject**)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1));
     ISceneNode* node;
     if (other)
-        node = other->user->GetSceneNode();
+        node = other->basic->GetSceneNode();
     else
         node = (ISceneNode*)object;
     CAnimObject* anim = node->AsAnimObject();
@@ -176,17 +171,17 @@ void BIFunc_DetachFromWaypoint(int** stack, void* object) {
 
 void BIFunc_AttachToWaypoint(int** stack, void* object) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
-    BSObjectView* other = *(BSObjectView**)(*stack - (count - 1));
-    BSObjectView* waypoint = *(BSObjectView**)(*stack - (count - 2));
+    BSObject* other = *(BSObject**)(*stack - (count - 1));
+    BSObject* waypoint = *(BSObject**)(*stack - (count - 2));
     ISceneNode* node;
     if (other)
-        node = other->user->GetSceneNode();
+        node = other->basic->GetSceneNode();
     else
         node = (ISceneNode*)object;
     CAnimObject* anim = node->AsAnimObject();
     CMatrix matrix;
     if (waypoint) {
-        MOH_core_Struct* core = waypoint->trigger->core;
+        MOH_core_Struct* core = waypoint->triggerObject->core;
         CVector3 position(core->position[0], core->position[1], core->position[2]);
         core->rotation.GetMatrix(matrix);
         matrix.SetPos(position);
@@ -199,16 +194,16 @@ void BIFunc_AttachToWaypoint(int** stack, void* object) {
 
 void BIFunc_AttachToProp(int** stack, void* object) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
-    BSObjectView* other = *(BSObjectView**)(*stack - (count - 1));
+    BSObject* other = *(BSObject**)(*stack - (count - 1));
     int slot = *(*stack - (count - 2));
     bool flag = BSArgBool(stack, 3);
-    BSObjectView* prop = *(BSObjectView**)(*stack - (count - 4));
+    BSObject* prop = *(BSObject**)(*stack - (count - 4));
     ISceneNode* node;
     if (other)
-        node = other->user->GetSceneNode();
+        node = other->basic->GetSceneNode();
     else
         node = (ISceneNode*)object;
-    CAttachableObject* attachable = (CAttachableObject*)prop->user->GetSceneNode();
+    CAttachableObject* attachable = (CAttachableObject*)prop->basic->GetSceneNode();
     bool isAnim = node->AsAnimObject() != 0;
     bool isPlayer = node->AsPlayerObject() != 0;
     if (isPlayer)

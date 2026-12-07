@@ -56,13 +56,8 @@ class ISceneNode;
 #include "game/TriggerObject_struct.h"
 
 
-struct BSObjectView {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
 
-extern BSObjectView* g_pBSObject;
 
 #include "game/BIFFile.h"
 
@@ -157,7 +152,7 @@ public:
     virtual void unknown054();
     virtual void unknown058();
     virtual void unknown05c();
-    virtual BSObjectView* GetScriptObject() const;
+    virtual BSObject* GetScriptObject() const;
 };
 
 #include "game/CScene.h"
@@ -190,7 +185,7 @@ struct CAIFilterSoundInfo {
 void MakeNoise(void* source, CAIFilterObject* filter, const CVector3& position, int type, float loudness, bool flag,
                int value) {
     if (type == 51) {
-        ScriptDataView* data = (ScriptDataView*)g_scene.GetPlayer(0)->GetScriptObject()->user->GetScriptData();
+        ScriptDataView* data = (ScriptDataView*)g_scene.GetPlayer(0)->GetScriptObject()->basic->GetScriptData();
         if (data->m_value10 != 0 && data->m_value14 != 0)
             return;
     }
@@ -255,11 +250,11 @@ void BIFunc_MakeNoise(int** stack, void* object) {
     flag = *args;
     if (flag == 0)
         type = 51;
-    if (g_pBSObject && g_pBSObject->user && g_pBSObject->user->GetSceneNode()) {
-        ISceneNode* node = g_pBSObject->user->GetSceneNode();
+    if (g_pBSObject && g_pBSObject->basic && g_pBSObject->basic->GetSceneNode()) {
+        ISceneNode* node = g_pBSObject->basic->GetSceneNode();
         MakeNoise(node, type, loudness, type == 51 ? 1 : 3);
-    } else if (g_pBSObject && g_pBSObject->trigger && g_pBSObject->trigger->core) {
-        MOH_core_Struct* core = g_pBSObject->trigger->core;
+    } else if (g_pBSObject && g_pBSObject->triggerObject && g_pBSObject->triggerObject->core) {
+        MOH_core_Struct* core = g_pBSObject->triggerObject->core;
         CVector3 position(core->position[0], core->position[1], core->position[2]);
         MakeNoise(object, 0, position, type, loudness, true, type == 51 ? 1 : 3);
     }

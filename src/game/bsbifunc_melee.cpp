@@ -22,7 +22,6 @@ struct AIDoodadView;
 
 
 struct TriggerObject_struct;
-struct BSObject;
 enum ETimerReplaceMethod {};
 
 union BSValueView {
@@ -40,11 +39,7 @@ public:
     virtual int GetInstanceData();
 };
 
-struct BSObjectView {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-    BSObjectUserView* user;
-};
+#include "game/BSObject.h"
 
 #include "game/CWeapon.h"
 
@@ -60,7 +55,6 @@ struct NonVisDestructView {
     bool nonVisDestruct;
 };
 
-extern BSObjectView* g_pBSObject;
 extern bool g_bInMultiplayerMode;
 
 int* CreateRootHierObject(TriggerObject_struct*, int);

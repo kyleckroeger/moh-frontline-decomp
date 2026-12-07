@@ -22,7 +22,7 @@
 // scene-object members follow objcreate.cpp, and the tank's clean-up slot
 // (+356), the destructable's scene object (+28) and volume slots, the script
 // class view and the accessors' result types are inferred.
-class BSObject;
+struct BSObject;
 void DestroyBSObject(BSObject*);
 
 class BSUtilObjectInstanceMemoryAllocator {
@@ -116,18 +116,9 @@ public:
 };
 
 /* inferred: the script class's info record (type at +12) */
-struct BSClassInfoView {
-    unsigned char unknown00[12];
-    int m_type;
-};
-struct BSClassView {
-    unsigned char unknown00[4];
-    BSClassInfoView* m_info;
-};
-struct BSObjectView {
-    unsigned char unknown00[8];
-    BSClassView* m_class;
-};
+#include "game/BPDRecords.h"
+#include "game/BSObject.h"
+#include "game/TriggerObject_struct.h"
 
 // Five of objcreate.cpp's .sbss globals, in the original's order (the object
 // lists and the active-soldier count and limit).
@@ -198,7 +189,7 @@ void BSGO_Destructable::Destroy() {
     void* world = ((DestructableNodeView*)m_node)->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
     if (world && world != local)
         g_pVolumeAllocator.FreeElement(world);
-    switch (((BSObjectView*)m_object)->m_class->m_info->m_type) {
+    switch (((BSObject*)m_object)->triggerObject->core->type) {
     case 8:
         g_pEnvModMechAllocator.FreeElement(m_node);
         break;

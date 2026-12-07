@@ -27,7 +27,6 @@ struct AIDoodadView;
 
 
 struct TriggerObject_struct;
-struct BSObject;
 enum ETimerReplaceMethod {};
 
 union BSValueView {
@@ -37,11 +36,7 @@ union BSValueView {
 
 #include "game/BSGO_Basic.h"
 
-struct BSObjectView {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
 
 #include "game/CWeapon.h"
 
@@ -57,7 +52,6 @@ struct NonVisDestructView {
     bool nonVisDestruct;
 };
 
-extern BSObjectView* g_pBSObject;
 #include "game/CShellMenu.h"
 extern bool g_bInMultiplayerMode;
 
@@ -85,14 +79,14 @@ extern int g_iCurrentBIFIndex;
 
 void BIFunc_CreateChildRootHierObject(int** stack, void*) {
     int object = 0;
-    object = *CreateRootHierObject(g_pBSObject->trigger, *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1)));
+    object = *CreateRootHierObject(g_pBSObject->triggerObject, *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1)));
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     **stack = *(int*)&object;
 }
 
 void BIFunc_GetMyInstanceData(int** stack, void*) {
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
-    **stack = (int)g_pBSObject->user->GetScriptData(); // a pointer in a 32-bit script stack slot (PC truncation hazard)
+    **stack = (int)g_pBSObject->basic->GetScriptData(); // a pointer in a 32-bit script stack slot (PC truncation hazard)
 }
 
 void BIFunc_GetRandomFloat(int** stack, void*) {

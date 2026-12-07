@@ -24,25 +24,17 @@ class CMatrix;
 
 class CBullet;
 class CLight;
-struct BSObject;
 class CPlayerObject;
 
 #include "game/ISceneNode.h"
 
 
-struct TriggerFlagsView {
-    unsigned int flags;
-};
-
-struct BSObjectView {
-    unsigned char unknown00[8];
-    TriggerFlagsView* trigger;
-};
+#include "game/TriggerObject_struct.h"
+#include "game/BSObject.h"
 
 #include "game/CPlayerObject.h"
 
 
-extern BSObjectView* g_pBSObject;
 
 #include "game/BIFFile.h"
 
@@ -93,7 +85,7 @@ void BIFunc_PlayerForceToWeapon(int** stack, void* object) {
 
 void BIFunc_SetMGWaypointFlag(int** stack, void*) {
     int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
-    TriggerFlagsView* trigger = g_pBSObject->trigger;
+    TriggerObject_struct* trigger = g_pBSObject->triggerObject;
     unsigned int flag = *(*stack - (count - 1));
     if (*(*stack - (count - 2)) != 0)
         trigger->flags |= flag;

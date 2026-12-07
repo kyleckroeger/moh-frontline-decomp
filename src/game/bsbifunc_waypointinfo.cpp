@@ -36,7 +36,7 @@ class CCollision;
 class CDrawContext;
 class CBullet;
 class CLight;
-struct BSObjectView;
+struct BSObject;
 
 class CAIFilterRealPosition;
 class CAIFilterRealEulerDirection {
@@ -68,17 +68,12 @@ struct CAIObject {
 #include "game/BSGO_Basic.h"
 
 
-struct BSObjectView {
-    unsigned char unknown00[8];
-    TriggerObject_struct* trigger;
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
 
 #include "game/BIFFile.h"
 
 extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
-extern BSObjectView* g_pBSObject;
 extern TriggerObject_struct g_pTriggerObjects[];
 
 bool IsMGUsed(TriggerObject_struct*);
@@ -107,7 +102,7 @@ void BIFunc_GetWayPointInfo(int** stack, void* object) {
         waypoint = (MOH_wayPoint_Struct*)g_pTriggerObjects[arg].core;
         break;
     case 1:
-        waypoint = (MOH_wayPoint_Struct*)((BSObjectView*)arg)->trigger->core;
+        waypoint = (MOH_wayPoint_Struct*)((BSObject*)arg)->triggerObject->core;
         break;
     }
     switch (info) {
@@ -115,9 +110,9 @@ void BIFunc_GetWayPointInfo(int** stack, void* object) {
         CVector3 front;
         CVector3 right;
         CVector3 position;
-        g_pBSObject->user->GetSceneNode()->GetForward(front);
-        g_pBSObject->user->GetSceneNode()->GetRightward(right);
-        g_pBSObject->user->GetSceneNode()->GetPosition(position);
+        g_pBSObject->basic->GetSceneNode()->GetForward(front);
+        g_pBSObject->basic->GetSceneNode()->GetRightward(right);
+        g_pBSObject->basic->GetSceneNode()->GetPosition(position);
         CVector3 dir(waypoint->core.position[0], waypoint->core.position[1], waypoint->core.position[2]);
         dir -= position;
         dir.Normalize();
@@ -138,7 +133,7 @@ void BIFunc_GetWayPointInfo(int** stack, void* object) {
         float y = waypoint->core.position[1];
         float z = waypoint->core.position[2];
         CVector3 position;
-        g_pBSObject->user->GetSceneNode()->GetPosition(position);
+        g_pBSObject->basic->GetSceneNode()->GetPosition(position);
         x -= position.x;
         y -= position.y;
         z -= position.z;
@@ -150,15 +145,15 @@ void BIFunc_GetWayPointInfo(int** stack, void* object) {
         CVector3 front;
         CVector3 right;
         CVector3 position;
-        g_pBSObject->user->GetSceneNode()->GetPosition(position);
+        g_pBSObject->basic->GetSceneNode()->GetPosition(position);
         float x;
         float z = 0.0f;
         x = waypoint->core.position[0];
         u = waypoint->core.position[1];
         x -= position.x;
         u -= position.y;
-        g_pBSObject->user->GetSceneNode()->GetForward(front);
-        g_pBSObject->user->GetSceneNode()->GetRightward(right);
+        g_pBSObject->basic->GetSceneNode()->GetForward(front);
+        g_pBSObject->basic->GetSceneNode()->GetRightward(right);
         float angle = MathFunAtan2F(x * right.x + u * right.y + z * right.z,
                                     x * front.x + u * front.y + z * front.z);
         result = *(int*)&angle;
@@ -182,8 +177,8 @@ void BIFunc_GetWayPointInfo(int** stack, void* object) {
         direction = matrix.GetFront();
         CVector3 front;
         CVector3 right;
-        g_pBSObject->user->GetSceneNode()->GetForward(front);
-        g_pBSObject->user->GetSceneNode()->GetRightward(right);
+        g_pBSObject->basic->GetSceneNode()->GetForward(front);
+        g_pBSObject->basic->GetSceneNode()->GetRightward(right);
         direction.z = 0.0f;
         float x = direction.Dot(front);
         float y = direction.Dot(right);
@@ -198,7 +193,7 @@ void BIFunc_GetWayPointInfo(int** stack, void* object) {
             result = 1;
         break;
     case 7:
-        result = IsMGUsed(((BSObjectView*)arg)->trigger);
+        result = IsMGUsed(((BSObject*)arg)->triggerObject);
         break;
     case 8:
         if (waypoint)
@@ -213,7 +208,7 @@ void BIFunc_GetWayPointInfo(int** stack, void* object) {
         CVector3 position;
         v = waypoint->core.position[1];
         u = waypoint->core.position[0];
-        g_pBSObject->user->GetSceneNode()->GetPosition(position);
+        g_pBSObject->basic->GetSceneNode()->GetPosition(position);
         position.z = 0.0f;
         position -= CVector3(u, v, 0.0f);
         inverse = matrix.GetFront();

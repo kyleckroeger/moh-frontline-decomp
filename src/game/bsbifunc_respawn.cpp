@@ -14,7 +14,6 @@ class CMatrix;
 class CVector3;
 class CBullet;
 class CLight;
-struct BSObject;
 class CPlayerObject;
 
 #include "game/ISceneNode.h"
@@ -32,14 +31,10 @@ class CPlayerObject;
 #include "game/BSGO_Basic.h"
 
 
-struct BSObjectView {
-    unsigned char unknown00[12];
-    BSGO_Basic* user;
-};
+#include "game/BSObject.h"
 
 extern CScene g_scene;
 extern bool g_bInMultiplayerMode;
-extern BSObjectView* g_pBSObject;
 
 #include "game/BIFFile.h"
 
@@ -65,7 +60,7 @@ void BIFunc_IsPlayerCrouching(int** stack, void*) {
     CPlayerObject* player;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     if (g_bInMultiplayerMode)
-        player = g_pBSObject->user->GetSceneNode()->AsPlayerObject();
+        player = g_pBSObject->basic->GetSceneNode()->AsPlayerObject();
     else
         player = g_scene.GetPlayer(0);
     **stack = player->IsPlayerCrouching();

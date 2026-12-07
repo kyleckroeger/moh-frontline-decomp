@@ -3020,3 +3020,8 @@ VIEW_REWRITES, OFFSET_NAMES), 21 by hand. Views that read the trigger entry's +4
 views. Soldier_object now calls `basic->Destroy()` through BSGO_Basic.h. collisionvolume, bsmachin, buddy and
 static_obj_setlight keep their own view of BSGO_Basic's table, cast from `basic`: including BSGO_Basic.h changed their
 label numbering (collisionvolume) or function set (bsmachin), so that move is left to BSGO_Basic's owner.
+- hB10, BSObjectView: the 25 units whose view of the script object was named BSObjectView (not counted as BSObject
+  views) are on BSObject.h too: the view and its `extern BSObjectView* g_pBSObject` go, members take the header's
+  names (trigger -> triggerObject, user -> basic). bsbifunc_mgflag's TriggerFlagsView is TriggerObject_struct;
+  objcreate_destroy reads the trigger's core type through BPDRecords.h (its two record views gone); bsbifunc_corpse
+  keeps its view of BSGO_Basic's table (cast from `basic`: BSGO_Basic.h changed its function set).

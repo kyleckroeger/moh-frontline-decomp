@@ -19,7 +19,6 @@
 // (its inline SetCollisionId/GetScriptObject copies are weak
 // duplicates); CThrownObject's CleanUp is the slot at +356 after them, and the
 // tables stay elsewhere.
-class BSObject;
 class ISceneNode;
 class CThrownObject;
 
@@ -68,10 +67,7 @@ void CreateBSObject(const char*, BSObject**, BSGO_Basic*, TriggerObject_struct*,
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 /* Inferred: the script object's game object at +12. */
-struct BSObjectView {
-    unsigned char unknown00[12];
-    void* gameObject;
-};
+#include "game/BSObject.h"
 
 void DestroyBSObject(BSObject*);
 
@@ -80,7 +76,7 @@ void DeleteSpecialThrownObject(CThrownObject* object) {
     CStaticObjectFactory::DeallocateStaticObject(object);
     BSObject* script = object->GetScriptObject();
     if (script) {
-        g_pObjectAllocators[0].FreeElement(((BSObjectView*)script)->gameObject);
+        g_pObjectAllocators[0].FreeElement(((BSObject*)script)->basic);
         DestroyBSObject(script);
     }
 }
