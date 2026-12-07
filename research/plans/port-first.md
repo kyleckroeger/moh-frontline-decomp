@@ -775,6 +775,14 @@ Run 5 (12-07 afternoon, the maintainer approved): the big rows, loop12. mM row 8
 cdbgeom (3,856) and 45 box (2,308); mO rows 85 bsfile (3,768) and 30 PATHI_eventstart (2,296). hA18 finishes the header
 line. pD2 (port hand-off docs refresh) takes the first free slot (max 4 agents).
 
+mN done 12-07 (414789d0): row 45 draft 86 -> 84, plus a new tool, research/tools/alloc/preorder.py (pre-RA scheduler
+replay). Row 32 was not worked. Leads are in research/drafts/notes/TestCollision.800c290c.md.
+Coordinator decisions (reversible):
+(db) Row 45's Evaluate (a single-use inline taking the direction by value and writing products through out-references
+     before the adds) is in the Q3/(cy) inline-helper family.
+(dc) A changed draft loses its proof mark by design. It is re-proved before landing (or by the next drafts agent).
+The slot goes to pD2 (port docs refresh); mN2 (row 45's q1 lead, then row 32) takes the next free slot.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
