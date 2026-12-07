@@ -21,7 +21,7 @@
 // script object and the list links) follow objcreate_volumes.cpp, the
 // scene-object members follow objcreate.cpp, and the tank's clean-up slot
 // (+356), the destructable's scene object (+28) and volume slots, the script
-// class view, the Unlink inline and the accessors' result types are inferred.
+// class view and the accessors' result types are inferred.
 class BSObject;
 void DestroyBSObject(BSObject*);
 
@@ -96,16 +96,6 @@ public:
 extern CAnimObjectFactory g_AnimObjFactory;
 
 #include "game/BSGO_Basic.h"
-
-// view-only helper (ruling 11; inline in the original): takes the object out of its doubly linked list
-static inline void Unlink(BSGO_Basic* object, BSGO_Basic*& head) {
-    if (object->m_prev)
-        object->m_prev->m_next = object->m_next;
-    if (object->m_next)
-        object->m_next->m_prev = object->m_prev;
-    if (head == object)
-        head = object->m_next;
-}
 
 class BSGO_Tank : public BSGO_Basic {
 public:
@@ -213,7 +203,7 @@ static DelayDestroyListView g_pDelayDestroyList;
 
 void BSGO_Soldier::Destroy() {
     g_numActiveSoldiers--;
-    Unlink(this, g_pGermanList);
+    Unlink(g_pGermanList);
     m_soldier->CleanUp();
     g_AnimObjFactory.ReleaseObject((CAnimObject*)m_soldier);
     DestroyBSObject(m_object);
@@ -223,7 +213,7 @@ void BSGO_Soldier::Destroy() {
 }
 
 void BSGO_Tank::Destroy() {
-    Unlink(this, g_pTankList);
+    Unlink(g_pTankList);
     g_scene.Remove(*m_tank);
     m_tank->CleanUp();
     DestroyBSObject(m_object);
@@ -233,7 +223,7 @@ void BSGO_Tank::Destroy() {
 }
 
 void BSGO_Destructable::Destroy() {
-    Unlink(this, g_pBoxList);
+    Unlink(g_pBoxList);
     g_scene.Remove(*m_node);
     void* local = m_node->GetLocalBoundingVolume((ISceneNode::EVolumeType)3);
     if (local)

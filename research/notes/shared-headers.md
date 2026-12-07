@@ -2213,3 +2213,7 @@ Left for the next hA agent:
 - hB7 batch 4: cdbobject_dtor onto CCDBObject.h: CCDBObject's five inline TestCollision copies are weak duplicates
   (another cdbobject.cpp fragment places them at 0x8006fa2c..); the stripped extab pair is now IVolume's
   destructor's @29/@30.
+- hA9, decision (ah): BSGO_Basic::Unlink(BSGO_Basic*& head) is an inline member in BSGO_Basic.h. Evidence: every inlined copy
+  (objcreate_destroy: BSGO_Soldier/Tank/Destructable::Destroy) unlinks `this` through BSGO_Basic's own m_prev/m_next
+  from a member function; bytes cannot tell a member from a free inline, the name is inferred. objcreate_destroy drops
+  its file-local helper; 21 includers relabelled (decision (p)), 123 users verified.

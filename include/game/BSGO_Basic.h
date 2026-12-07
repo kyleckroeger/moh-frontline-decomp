@@ -25,6 +25,18 @@ public:
     // player_ctor, thrown_obj, thrownbullet, weapon)
     BSGO_Basic() : m_object(0), m_next(0), m_prev(0) {}
 
+    // inline; takes the object out of the doubly linked list whose head is passed (each kind's Destroy on itself,
+    // objcreate_destroy). Name inferred from objcreate_destroy; a member because it works only on this object's
+    // links (decision (ah)).
+    void Unlink(BSGO_Basic*& head) {
+        if (m_prev)
+            m_prev->m_next = m_next;
+        if (m_next)
+            m_next->m_prev = m_prev;
+        if (head == this)
+            head = m_next;
+    }
+
     BSObject* m_object;
     BSGO_Basic* m_next;
     BSGO_Basic* m_prev;
