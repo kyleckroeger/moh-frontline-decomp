@@ -128,27 +128,9 @@ struct ConfigView {
 
 extern ConfigView g_config;
 
-class CRenderBinData {
-public:
-    CRenderBinData() : m_prev(0), m_next(0), m_children(0), m_lastTag(0), m_firstTag(0), m_priority(3) {}
 
-    CRenderBin* m_prev;
-    CRenderBin* m_next;
-    CRenderBin* m_children;
-    int m_lastTag;
-    int m_firstTag;
-    int m_priority;
-    int data18;
-};
+#include "game/CRenderBin.h"
 
-class CRenderBin : public CRenderBinData {
-public:
-    virtual ~CRenderBin() {}
-    virtual int Render(CDmaPacket&, void*);
-    virtual void Init();
-    virtual void Link(CDmaTag*, CDmaPacket&);
-    virtual bool IsUsed();
-};
 
 class CSprite : public CRenderBin {
 public:

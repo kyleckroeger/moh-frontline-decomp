@@ -31,6 +31,9 @@ struct CRenderBinData {
     CDmaTag* m_firstTag;
     int m_priority;
     int data18;
+
+    // Inferred (the name is this project's), defined by decal.cpp (z3): a child is linked in after the first one.
+    inline void AddChild(CRenderBin* child);
 };
 
 class CRenderBin : public CRenderBinData {

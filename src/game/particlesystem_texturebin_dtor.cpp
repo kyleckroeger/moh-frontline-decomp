@@ -12,24 +12,9 @@ struct ShapeFile;
 
 class CRenderBin;
 
-struct CRenderBinData {
-    CRenderBin* m_prev;
-    CRenderBin* m_next;
-    CRenderBin* m_children;
-    int m_lastTag;
-    int m_firstTag;
-    int m_priority;
-    int data18;
-};
 
-class CRenderBin : public CRenderBinData {
-public:
-    virtual ~CRenderBin() {}
-    virtual int Render(CDmaPacket&, void*);
-    virtual void Init();
-    virtual void Link(CDmaTag*, CDmaPacket&);
-    virtual bool IsUsed();
-};
+#include "game/CRenderBin.h"
+
 
 #include "game/CTexture.h"
 

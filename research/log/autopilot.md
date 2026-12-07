@@ -3210,3 +3210,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hB11] research/tools/commit_paths.sh + tests/test_commit_paths.py (patch landings with deletes/renames)
 2026-12-07 [port hB11] CAIFilterPlayerObject.h (new, 5 units); CAIDoodad flags named; AIFilter_soldier_dtor onto its headers; (bg) inline empty ctor still emits __sinit
 2026-12-07 [port hB11] CWorldVolume.h (new, 3 units); CWorldObject m_volume typed; box_dispatch, cdbobject_csg onto IVolume/CCDBObject/CCSGVolume
+2026-12-07 [port hB11] decal + 6 units onto CRenderBin.h (weak copies as weak duplicates)

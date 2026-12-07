@@ -15,35 +15,9 @@ class CDmaTag;
 class CDmaPacket;
 class CRenderBin;
 
-/* CRenderBin's non-polymorphic base (see dmesh_cremapbin_ctor.cpp): Init
-   clears +12 and +16 and walks the children from +8 through the siblings at
-   +4; IsUsed tests +16; +20 is the render priority. */
-struct CRenderBinData {
-    int data00;
-    CRenderBin* m_next;
-    CRenderBin* m_children;
-    int m_lastTag;
-    int m_firstTag;
-    int m_priority;
-    int data18;
-};
 
-/* CRenderBin's virtuals in table order (Init is slot 16); all are inline in
-   the original. Render and Link (weak copies in compartment_bins.cpp) are
-   declared without a body, which keeps CRenderBin's table out of this unit. */
-class CRenderBin : public CRenderBinData {
-public:
-    virtual ~CRenderBin() {}
-    virtual int Render(CDmaPacket&, void*);
-    virtual void Init() {
-        m_lastTag = 0;
-        m_firstTag = 0;
-        for (CRenderBin* child = m_children; child; child = child->m_next)
-            child->Init();
-    }
-    virtual void Link(CDmaTag*, CDmaPacket&);
-    virtual bool IsUsed() { return m_firstTag != 0; }
-};
+#include "game/CRenderBin.h"
+
 
 class CPTMaterial : public CRenderBin {
 public:

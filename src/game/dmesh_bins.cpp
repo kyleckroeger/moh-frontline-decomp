@@ -21,30 +21,9 @@ class CDmaPacket;
 
 class CRenderBin;
 
-/* CRenderBin's non-polymorphic base (see dmesh_cremapbin_ctor.cpp). */
-struct CRenderBinData {
-    CRenderBinData() : m_prev(0), m_next(0), m_children(0), m_lastTag(0), m_firstTag(0), m_priority(3) {}
 
-    int m_prev;
-    CRenderBin* m_next;
-    CRenderBin* m_children;
-    int m_lastTag;
-    int m_firstTag;
-    int m_priority;
-    int data18;
-};
+#include "game/CRenderBin.h"
 
-/* CRenderBin's virtuals in table order; the destructor, Render and Link are
-   inline (weak in the original). */
-class CRenderBin : public CRenderBinData {
-public:
-    CRenderBin() {}
-    virtual ~CRenderBin() {}
-    virtual int Render(CDmaPacket&, void*) { return 0; }
-    virtual void Init();
-    virtual void Link(CDmaTag*, CDmaPacket&) {}
-    virtual bool IsUsed();
-};
 
 class CUcodeRenderBin : public CRenderBin {
 public:

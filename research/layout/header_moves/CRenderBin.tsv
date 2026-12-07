@@ -1,27 +1,21 @@
 unit	source	status	detail
 compartment_bins	scratch/try/compartment_bins/src/compartment_bins.cpp	lost	Unexpected compiler function set
 compartment_draw	scratch/try/compartment_draw/src/compartment_draw.cpp	lost	Unexpected compiler function set
-compartment_init	scratch/try/compartment_init/src/compartment_init.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\compartment_init.cpp # ------------------------------------ #     252: CUcodeRenderBin(int priority) : CRenderBin(priority) {}
+compartment_init	scratch/try/compartment_init/src/compartment_init.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\compartment_init.cpp # ------------------------------------ #     181: CUcodeRenderBin(int priority) : CRenderBin(priority) {}
 compartment_initclass	scratch/try/compartment_initclass/src/compartment_initclass.cpp	lost	Unexpected compiler function set
 compartment_renderbin	scratch/try/compartment_renderbin/src/compartment_renderbin.cpp	lost	Unexpected compiler function set
 compartment_renderbin_dtor	scratch/try/compartment_renderbin_dtor/src/compartment_renderbin_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\compartment_renderbin_dtor.cpp # ---------------------------------------------- #      16: __declspec(weak) CRenderBin::~CRenderBin() {
 compartment_shadowbins	scratch/try/compartment_shadowbins/src/compartment_shadowbins.cpp	lost	Unexpected compiler function set
 debug_prof	scratch/try/debug_prof/src/debug_prof.cpp	lost	Unexpected compiler function set
-decal	scratch/try/decal/src/decal.cpp	no_compile	### mwcceppc.exe Usage Warning: #   Specified directory '/home/kyle/workspace/moh-frontline/scratch/port1/hA/ #   wt/scratch/game' not found ### mwcceppc.exe Compiler:
-dmesh	scratch/try/dmesh/src/dmesh.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\dmesh.cpp # ------------------------- #     247: ((CRemapBin*)part->m_children)->m_prev = (int)remap;
+dmesh	scratch/try/dmesh/src/dmesh.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\dmesh.cpp # ------------------------- #     192: ((CRemapBin*)part->m_children)->m_prev = (int)remap;
 dmesh_bins	scratch/try/dmesh_bins/src/dmesh_bins.cpp	lost	Stripped object is not one compiler object: @215
 dmesh_cremapbin_ctor	scratch/try/dmesh_cremapbin_ctor/src/dmesh_cremapbin_ctor.cpp	lost	Unexpected compiler function set
-font	scratch/try/font/src/font.cpp	lost	Stripped object is not one compiler object: @56
+font	scratch/try/font/src/font.cpp	lost	Stripped object is not one compiler object: @58
 motionblur	scratch/try/motionblur/src/motionblur.cpp	lost	Unexpected compiler function set
 particlesystem_active	scratch/try/particlesystem_active/src/particlesystem_active.cpp	lost	Compiled source bytes differ: particlesystem_active .text
 particlesystem_cpropertyparticlesystem_dtor	scratch/try/particlesystem_cpropertyparticlesystem_dtor/src/particlesystem_cpropertyparticlesystem_dtor.cpp	lost	Unexpected compiler function set
 particlesystem_create	scratch/try/particlesystem_create/src/particlesystem_create.cpp	lost	Compiled source bytes differ: particlesystem_create .text
-particlesystem_register	scratch/try/particlesystem_register/src/particlesystem_register.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\particlesystem_register.cpp # ------------------------------------------- #      71: g_ParticleSystemManager.m_bins->InsertAfter(bin);
+particlesystem_register	scratch/try/particlesystem_register/src/particlesystem_register.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\particlesystem_register.cpp # ------------------------------------------- #      67: g_ParticleSystemManager.m_bins->InsertAfter(bin);
 particlesystem_texturebin_dtor	scratch/try/particlesystem_texturebin_dtor/src/particlesystem_texturebin_dtor.cpp	lost	Unexpected compiler function set
-projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	lost	Stripped object is not one compiler object: @808
 skybox	scratch/try/skybox/src/skybox.cpp	lost	Pool item size differs: .rodata+0xe8
-sprite	scratch/try/sprite/src/sprite.cpp	lost	Stripped object is not one compiler object: @498
-staticmesh	scratch/try/staticmesh/src/staticmesh.cpp	lost	Unexpected compiler function set
-staticmesh_draw	scratch/try/staticmesh_draw/src/staticmesh_draw.cpp	lost	Unexpected compiler function set
-staticmesh_init	scratch/try/staticmesh_init/src/staticmesh_init.cpp	lost	Unexpected compiler function set
-staticmesh_initclass	scratch/try/staticmesh_initclass/src/staticmesh_initclass.cpp	lost	Unexpected compiler function set
+sprite	scratch/try/sprite/src/sprite.cpp	lost	Stripped object is not one compiler object: @507

@@ -31,12 +31,12 @@
 // the loop counter. The bin's angle index is written '(unsigned int)(i * 6) +
 // 5' and the name index '(unsigned int)(i * 6 + 1)', which gives the
 // original's two offset induction variables in its order.
-// The classes, functions and globals are named by the symbols (CRenderBinData
-// by CRenderBin's RTTI record); the members, the resource layout and the
-// AddChild helper are inferred views. Weak virtuals whose bodies are not part
-// of this view (the scene-node defaults of Moh2.cpp, CRenderBin's Init and
-// IsUsed) are declared without one; the compiler's copies of the bases' weak
-// inline destructors are weak duplicates.
+// The classes, functions and globals are named by the symbols; the render-bin
+// classes come from the shared headers. The members, the resource layout and
+// the AddChild helper (declared in CRenderBin.h, defined here) are inferred.
+// Weak virtuals whose bodies are not part of this unit (the scene-node
+// defaults of Moh2.cpp) are declared without one; the compiler's copies of the
+// bases' weak inline members and tables are weak duplicates.
 #include "game/LevelFileContents.h"
 class CDmaTag;
 class CDmaPacket;
@@ -52,61 +52,20 @@ class CVector3;
    here, so they are declared without one. */
 #include "game/ISceneNode.h"
 
-class CRenderBin;
-
-/* CRenderBin's non-polymorphic base, named by CRenderBin's RTTI record; the
-   members are inferred (CRenderBin::Init walks children from +8 through the
-   siblings at +4, IsUsed tests +16, +20 is the render priority, 3 by
-   default). */
-struct CRenderBinData {
-    CRenderBinData() : data00(0), m_next(0), m_children(0), data0c(0), data10(0), m_priority(3) {}
-
-    int data00;
-    CRenderBin* m_next;
-    CRenderBin* m_children;
-    int data0c;
-    int data10;
-    int m_priority;
-    int data18;
-
-    /* Inferred (the name is this project's): a child is linked in after the
-       first one. */
-    void AddChild(CRenderBin* child);
-};
-
-/* CRenderBin's virtuals in table order; all are weak (inline) in the
-   original. Init's and IsUsed's bodies are not part of this view, so they
-   are declared without one, which also keeps CRenderBin's table out of this
-   unit. */
-class CRenderBin : public CRenderBinData {
-public:
-    CRenderBin() {}
-    virtual ~CRenderBin() {}
-    virtual int Render(CDmaPacket&, void*);
-    virtual void Init();
-    virtual void Link(CDmaTag*, CDmaPacket&) {}
-    virtual bool IsUsed();
-};
+#include "game/CUcodeRenderBin.h"
 
 inline void CRenderBinData::AddChild(CRenderBin* child) {
     CRenderBin* first = m_children;
     if (first) {
         child->m_next = first->m_next;
         if (first->m_next)
-            first->m_next->data00 = (int)child;
-        child->data00 = (int)first;
+            first->m_next->m_prev = child;
+        child->m_prev = first;
         first->m_next = child;
     } else {
         m_children = child;
     }
 }
-
-class CUcodeRenderBin : public CRenderBin {
-public:
-    CUcodeRenderBin() {}
-    virtual ~CUcodeRenderBin() {}
-    virtual void Link(CDmaTag*, CDmaPacket&);
-};
 
 #include "game/CRenderList.h"
 
@@ -132,25 +91,7 @@ extern CScene g_scene;
 
 
 
-class CBulletDecalTextureBin : public CUcodeRenderBin {
-public:
-    virtual ~CBulletDecalTextureBin();
-    virtual int Render(CDmaPacket&, void*);
-    virtual void Link(CDmaTag*, CDmaPacket&);
-    virtual bool IsUsed();
-    CBulletDecalTextureBin();
-    void Init(ShapeFile* shape) {
-        m_decals = 0;
-        m_count = 0;
-        m_shape = shape;
-        m_texture.Set(m_shape, false);
-    }
-
-    int m_count;
-    BulletDecal* m_decals;
-    CTexture m_texture;
-    ShapeFile* m_shape;
-};
+#include "game/CBulletDecalTextureBin.h"
 
 class CBulletDecalManager : public ISceneNode, private CUcodeRenderBin {
 public:

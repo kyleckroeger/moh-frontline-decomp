@@ -55,12 +55,13 @@
       "size": 72,
       "type": 1,
       "linked_offset": 8,
-      "linked_size": 112,
+      "linked_size": 120,
       "stripped_objects": [
-        "@214",
-        "@218",
-        "@222",
-        "@226"
+        "@95",
+        "@225",
+        "@229",
+        "@233",
+        "@237"
       ]
     },
     {
@@ -69,12 +70,13 @@
       "size": 60,
       "type": 1,
       "linked_offset": 12,
-      "linked_size": 120,
+      "linked_size": 132,
       "stripped_objects": [
-        "@215",
-        "@219",
-        "@223",
-        "@227"
+        "@96",
+        "@226",
+        "@230",
+        "@234",
+        "@238"
       ]
     },
     {
@@ -89,9 +91,11 @@
       "size": 488,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 708,
+      "linked_size": 764,
       "stripped_objects": [
-        "__vt__10ISceneNode"
+        "__vt__10ISceneNode",
+        "__vt__15CUcodeRenderBin",
+        "__vt__10CRenderBin"
       ]
     },
     {
@@ -234,10 +238,13 @@
     "Init__10CRenderBinFv": "0x80073b2c",
     "IsDrawEnabled__10ISceneNodeCFv": "0x8001af64",
     "IsDrawEnabled__19CBulletDecalManagerCFv": "0x80083414",
+    "IsUsed__10CRenderBinFv": "0x80073b84",
     "IsUsed__19CBulletDecalManagerFv": "0x80083400",
     "IsUsed__22CBulletDecalTextureBinFv": "0x800831c4",
     "IsVisible__10ISceneNodeCFR12CDrawContext": "0x8001af5c",
     "IsVisible__19CBulletDecalManagerCFR12CDrawContext": "0x8008341c",
+    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket": "0x80076e20",
+    "Link__15CUcodeRenderBinFP7CDmaTagR10CDmaPacket": "0x80076e14",
     "Link__19CBulletDecalManagerFP7CDmaTagR10CDmaPacket": "0x8008304c",
     "Link__22CBulletDecalTextureBinFP7CDmaTagR10CDmaPacket": "0x800831d8",
     "MarkForDestruction__8ISubjectFi": "0x800d8148",
@@ -325,9 +332,14 @@
     "GetUpward__10ISceneNodeCFR8CVector3",
     "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",
     "HandleBulletCollision__10ISceneNodeFP7CBulletRC10CCollision",
+    "Init__10CRenderBinFv",
     "IsDrawEnabled__10ISceneNodeCFv",
+    "IsUsed__10CRenderBinFv",
     "IsVisible__10ISceneNodeCFR12CDrawContext",
+    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket",
+    "Link__15CUcodeRenderBinFP7CDmaTagR10CDmaPacket",
     "OnCollision__10ISceneNodeFRC10CCollision",
+    "Render__10CRenderBinFR10CDmaPacketPv",
     "SetAttachedLight__10ISceneNodeFP6CLight8CVector3",
     "SetCollisionId__10ISceneNodeF7EClsnId",
     "TriggerScriptEvent__10ISceneNodeFiPvb",
@@ -336,7 +348,9 @@
     "__dt__10ISceneNodeFv",
     "__dt__13IDestructibleFv",
     "__dt__15CUcodeRenderBinFv",
-    "__vt__10ISceneNode"
+    "__vt__10CRenderBin",
+    "__vt__10ISceneNode",
+    "__vt__15CUcodeRenderBin"
   ],
   "pooled_sections": [
     ".sdata2"

@@ -3462,3 +3462,19 @@ cdbobject_csg moved onto IVolume.h, CCSGVolume.h and CCDBObject.h: its CDBDataVi
 (`*m_db->m_branches`); IVolume::TestCollision(const CCDBObject&)'s weak copy, now referenced, is a weak duplicate (ab).
 Left in this group: capsule_dispatch, capsule_dispatch2, fiber, sphere (their own CVector3 views, question 17), decal
 and the compartment bins (own CRenderBin views; next).
+
+### decal and 6 more units off their own CRenderBin views (hB11, 2026-12-07)
+decal moved onto CRenderBin.h, CUcodeRenderBin.h and CBulletDecalTextureBin.h: CRenderBinData's data00/data0c/data10 are
+the header's m_prev/m_lastTag/m_firstTag (decal's `(int)child` stores are typed now); its inferred AddChild is declared
+inline in CRenderBin.h and defined by decal (z3; 72 CRenderBin.h includers byte-exact). The header's inline CRenderBin
+bodies make decal compile CRenderBin/CUcodeRenderBin's weak members and tables: weak duplicates (ab), the tables and
+Init's exception record parked as stripped objects. move_header.py CRenderBin moved compartment_shadowbins, debug_prof,
+dmesh_bins, dmesh_cremapbin_ctor, particlesystem_texturebin_dtor and sprite (their stale view comments dropped).
+Left (research/layout/header_moves/CRenderBin.tsv): compartment_bins and compartment_renderbin place CRenderBin's weak
+Render/Link and Init/IsUsed copies (decision (y)), which the header defines in-class, so they can't define them again
+(declaring them only in CRenderBin.h would move every includer's weak copies: a header_change over ~72 units);
+compartment_draw and compartment_initclass define bin statics whose construction the original does elsewhere (with the
+header's constructors they compile a __sinit, the (bg) pattern); font, particlesystem_active/_create/
+_cpropertyparticlesystem_dtor (code or data bytes differ), motionblur (data layout), skybox (pool), compartment_init,
+compartment_renderbin_dtor, dmesh, particlesystem_register (no_compile: views with a priority constructor, int-typed
+links, a bins list).
