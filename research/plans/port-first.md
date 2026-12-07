@@ -398,6 +398,15 @@ Coordinator decisions on hA10's questions (reversible):
      upcast), which is right on the PC too; a cast between unrelated types that assumes the layout goes into
      pc-hazards.md.
 
+mE done 12-07 02:36 (2b384d6d: CreateDestructable/CreateDumpObject drafts repaired after BSGO_Basic.h; no landing). The
+budget lever reaches no unmatched row. Correction to mD: under GC 1.3.2 plain `-inline auto` already inlines bottom-up,
+so the budget isn't tied to deferred mode. One project-wide `inline_max_total_size` of 6220-6380 leaves every unit's
+code unchanged except player_beginupdate (scratch/loop10/mE/gbud.py). Matching is dry again, so the slot stays free;
+the player.cpp merge is the next matching step, once hC2's (al) trial and the 8 player own-view units are done.
+(ap) Coordinator decision (reversible): merged units may carry `#pragma inline_max_total_size(N)` with N in 6220-6380
+     (the pragma is already accepted). A global prefix/flag waits until the player.cpp merge lands, together with moving
+     player_beginupdate to the probe's shared-header form, re-checked with gbud.py.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
