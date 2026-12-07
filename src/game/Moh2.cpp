@@ -168,23 +168,8 @@ public:
     int m_enabled;
 } __attribute__((aligned(16)));
 
-enum PauseState {};
-class Pause {
-public:
-    Pause();
-    ~Pause();
-    void SetState(PauseState);
-    void Reset();
-    bool bIsGamePaused();
-    void PauseUpdate(unsigned long);
-    void PauseDraw(unsigned long);
+#include "game/Pause.h"
 
-    unsigned char unknown00[136];
-    int m_state;
-    unsigned char unknown8c[9];
-    unsigned char m_flag95;
-    unsigned char unknown96[2];
-};
 
 enum ESoundMode {};
 #include "game/CShellMenu.h"
@@ -453,7 +438,7 @@ void SendRenderList() {
 
 #pragma dont_inline on
 static void RestartGame() {
-    unsigned char paused;
+    bool paused;
     const char* name;
     LoadElf* elf;
     int flag;

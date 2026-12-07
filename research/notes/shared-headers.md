@@ -4022,3 +4022,12 @@ header's inline operator= the two floats swap registers; written out at the call
 - bsbifunc_corpse: its view's (fff) constructor takes (x, z, y) (MWCC evaluates arguments right to left, so the
   loads come y, z, x); neither the header constructor nor default + Set gives that order (10 lines). Parked.
 - SearchNode (53 lines, three functions), static_obj_pathbegin (-12 B): code differs; parked.
+
+### Moh2 onto Pause.h (hA16, 2026-12-07)
+Moh2's Pause view had `unsigned char m_flag95`; Pause.h has `bool m_flag95` (Pause.cpp and GameMessage store
+false/true). RestartGame's `paused` local becomes `bool` too, and the unit is VERIFIED (with the unsigned char local
+the bool load compiles a clrlwi and swaps two registers). Measured and parked: font_render CColor (GetColor's
+byte copy of a CColor with constructors swaps registers, 16 lines), UserInterface_drawcompass _spritepolyvert
+(its vertex has a CColor member; through the shared word-colour vertex DrawCompass differs by 704 lines),
+Soldier_object_bounds CAISoldierDoodad (its own CSoldierObject view sizes the doodad 0xe80; waits for the unit's
+CSoldierObject move), Moh2 CViewport (GameLoop/__sinit, 348 lines).
