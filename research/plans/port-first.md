@@ -635,6 +635,13 @@ Coordinator decisions (reversible):
 (cc) The probe function (an invented function only there to order .data) is NOT accepted: it's the "invented dead
      function" device the maintainer declined on 10-29.
 
+mG2 done 12-07 (no landing): row 90 stays at 2 on U4 (the original keeps a temporary's stores while reading
+otherPosition, and no natural form does both); row 89 is 42 on the real headers (MWCC builds by-value arguments right to
+left); the 39-line local-view draft stays. Both remain gates for bsbifunc.cpp's runs A/B.
+(cd) Coordinator decision (reversible): drafts that stopped compiling after Q17 (B) get re-spelled with
+     research/tools/cvector3_respell.py (logic unchanged), re-scored, and re-proved where they carried a proof mark.
+     A mark is tied to the file's SHA-1, so it is re-run, not carried over. Agent dR does it for all of research/drafts/.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
