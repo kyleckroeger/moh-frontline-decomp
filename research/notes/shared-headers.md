@@ -2222,3 +2222,15 @@ Left for the next hA agent:
   fills with the script object: bsobject.cpp's name), +0x30 `unsigned int m_proximityData[4]`. objcreate_createplayer,
   _german and _collvol drop their BSGO_PlayerView: CreatePlayer returns BSGO_Player* and works on
   &player->m_scriptObject with no casts. 86 BSGO_Player.h users unchanged; the 4 edited units verified.
+- hB7 batch 5 (coordinator: IVolume's table out of line, decisions (x)/(y)): IVolume.h declares Create only (no
+  inline body), which makes it IVolume's key function. Evidence: the original hearingvolume stores __vt__7IVolume
+  (its CHearingVolume constructor builds two CVolSphere members) but does not emit the table, its RTTI or the weak
+  copies, which an all-inline class would force; the weak copies (Create's included) are volume_query_test's.
+  Which virtual was the key is not attested; Create is never called directly, so no caller's code changes.
+  header_change on IVolume.h: 167 users, 140 unchanged; the 27 that compiled IVolume's table only for the all-inline
+  class (PathNodeList_disable, Soldier_object_ctor, animated_volume, box_*, capsule_*, cdbgeom_volbox_ctor,
+  cdbobject_dtor/_leaf, compartment_*, csg_volume, explosion_dtor, fiber, objcreate_*, particlesystem_visible,
+  player_ctor, shadow, sphere, world_volume and others) drop those weak duplicates (table, 16 inline virtuals), the
+  now unreferenced externals, the stripped table/extab objects and any stripped section left empty
+  (scratch/port1/hB7/fixweak.py does it from the control object; remaining stripped @labels renumbered by
+  function). All 167 verified. hearingvolume's IVolume obstacle is gone; see "Where hB7 stopped".

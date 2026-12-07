@@ -87,22 +87,7 @@
     "__vt__7IVolume": "0x80181e28",
     "erase__Q23dwi40hash_map<Ui,Q213CPathNodeList9PathNodes>FQ33dwi40hash_map<Ui,Q213CPathNodeList9PathNodes>8iterator": "0x80054dc8",
     "s_pathNodeMap__13CPathNodeList": "0x801aac04",
-    "Create__7IVolumeCFv": "0x8001c0c0",
-    "GetExtents__7IVolumeCFR8CVector3R8CVector3": "0x8001c134",
-    "TestCollision__7IVolumeCF8CVector3R10CCollisionb": "0x8001c0e4",
-    "TestCollision__7IVolumeCFRC10CCDBObjectR10CCollisionb": "0x8001c104",
-    "TestCollision__7IVolumeCFRC10CVolSphereR10CCollisionb": "0x8001c114",
-    "TestCollision__7IVolumeCFRC11CVolCapsuleR10CCollisionb": "0x8001c10c",
-    "TestCollision__7IVolumeCFRC12CWorldVolumeR10CCollisionb": "0x8001c0ec",
-    "TestCollision__7IVolumeCFRC15CAnimatedVolumeR10CCollisionb": "0x8001c0f4",
-    "TestCollision__7IVolumeCFRC6CLine3R10CCollisionb": "0x8001c0dc",
-    "TestCollision__7IVolumeCFRC6CPlaneR10CCollisionb": "0x8001c0d4",
-    "TestCollision__7IVolumeCFRC7CVolBoxR10CCollisionb": "0x8001c11c",
-    "TestCollision__7IVolumeCFRC7IVolumeR10CCollisionb": "0x8001c124",
-    "TestCollision__7IVolumeCFRC9CTriangleR10CCollisionb": "0x8001c0cc",
-    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb": "0x8001c0fc",
-    "TestVisibility__7IVolumeCFR12CDrawContext": "0x8001c12c",
-    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix": "0x8001c0c8"
+    "GetExtents__7IVolumeCFR8CVector3R8CVector3": "0x8001c134"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -113,24 +98,8 @@
   "original_file": "PathNodeList.cpp",
   "original_file_index": 2283,
   "weak_duplicates": [
-    "Create__7IVolumeCFv",
     "GetExtents__7IVolumeCFR8CVector3R8CVector3",
-    "TestCollision__7IVolumeCF8CVector3R10CCollisionb",
-    "TestCollision__7IVolumeCFRC10CCDBObjectR10CCollisionb",
-    "TestCollision__7IVolumeCFRC10CVolSphereR10CCollisionb",
-    "TestCollision__7IVolumeCFRC11CVolCapsuleR10CCollisionb",
-    "TestCollision__7IVolumeCFRC12CWorldVolumeR10CCollisionb",
-    "TestCollision__7IVolumeCFRC15CAnimatedVolumeR10CCollisionb",
-    "TestCollision__7IVolumeCFRC6CLine3R10CCollisionb",
-    "TestCollision__7IVolumeCFRC6CPlaneR10CCollisionb",
-    "TestCollision__7IVolumeCFRC7CVolBoxR10CCollisionb",
-    "TestCollision__7IVolumeCFRC7IVolumeR10CCollisionb",
-    "TestCollision__7IVolumeCFRC9CTriangleR10CCollisionb",
-    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb",
-    "TestVisibility__7IVolumeCFR12CDrawContext",
-    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix",
     "__dt__7IVolumeFv",
-    "__vt__7IVolume",
     "erase__Q23dwi40hash_map<Ui,Q213CPathNodeList9PathNodes>FQ33dwi40hash_map<Ui,Q213CPathNodeList9PathNodes>8iterator"
   ],
   "pooled_sections": [
@@ -155,8 +124,5 @@
       "size": 4,
       "address": "0x8034faf8"
     }
-  ],
-  "stripped_sections": [
-    ".data"
   ]
 }

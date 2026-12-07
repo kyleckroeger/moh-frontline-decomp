@@ -76,11 +76,7 @@
       "name": ".data",
       "address": "0x801895e8",
       "size": 92,
-      "type": 1,
-      "linked_size": 168,
-      "stripped_objects": [
-        "__vt__7IVolume"
-      ]
+      "type": 1
     },
     {
       "name": ".sdata",
@@ -231,7 +227,6 @@
     "__dt__7IVolumeFv": "0x8001c078",
     "__nw__FUl": "0x8001cb60",
     "__vt__7IVolume": "0x80181e28",
-    "Create__7IVolumeCFv": "0x8001c0c0",
     "GetExtents__7IVolumeCFR8CVector3R8CVector3": "0x8001c134",
     "TestCollision__7IVolumeCF8CVector3R10CCollisionb": "0x8001c0e4",
     "TestCollision__7IVolumeCFRC10CCDBObjectR10CCollisionb": "0x8001c104",
@@ -244,8 +239,7 @@
     "TestCollision__7IVolumeCFRC7CVolBoxR10CCollisionb": "0x8001c11c",
     "TestCollision__7IVolumeCFRC7IVolumeR10CCollisionb": "0x8001c124",
     "TestCollision__7IVolumeCFRC9CTriangleR10CCollisionb": "0x8001c0cc",
-    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb": "0x8001c0fc",
-    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix": "0x8001c0c8"
+    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb": "0x8001c0fc"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -256,7 +250,6 @@
   "original_file": "csg_volume.cpp",
   "original_file_index": 7628,
   "weak_duplicates": [
-    "Create__7IVolumeCFv",
     "GetExtents__7IVolumeCFR8CVector3R8CVector3",
     "TestCollision__7IVolumeCF8CVector3R10CCollisionb",
     "TestCollision__7IVolumeCFRC10CCDBObjectR10CCollisionb",
@@ -271,9 +264,7 @@
     "TestCollision__7IVolumeCFRC9CTriangleR10CCollisionb",
     "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb",
     "TestVisibility__7IVolumeCFR12CDrawContext",
-    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix",
-    "__dt__7IVolumeFv",
-    "__vt__7IVolume"
+    "__dt__7IVolumeFv"
   ],
   "pooled_sections": [
     ".sdata2"

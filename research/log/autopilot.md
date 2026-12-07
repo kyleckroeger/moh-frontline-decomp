@@ -3114,3 +3114,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-06 [port hB7] bsbifunc_debug onto CBullet.h (GetPosition weak there), cdbobject_dtor onto CCDBObject.h
 2026-12-06 [port hA9] BSGO_Basic::Unlink member (ah); objcreate_destroy
 2026-12-06 [port hA9] BSGO_Player m_scriptData split; createplayer/german/collvol views gone
+2026-12-07 [port hB7] IVolume key function (Create); 27 configs drop IVolume weak duplicates

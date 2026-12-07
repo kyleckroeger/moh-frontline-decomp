@@ -1350,7 +1350,7 @@
     "include/game/GameVarargs.h": "87b0be0bb46e523319836faa625e8921a5ebeaf4815deac7eb52436abbbb52f5",
     "include/game/IMovingSceneNode.h": "24397129e5a00578381b70aca371a95dd81cc21d0aba06746fc106ac0c41d604",
     "include/game/ISceneNode.h": "d9836fcf6f0feb60d0a3b2196f4995869c0ef8e6adc85dadce8f978fb7c1ebaa",
-    "include/game/IVolume.h": "85d64b575a09cfd8945fb019f01b0f150cdc44a72787aad5fcfa1ac81bdba16c",
+    "include/game/IVolume.h": "a813da6794438f6a6bac38379ed166e2e266f9674fc249db1b8c67c30bdba1c0",
     "include/game/LevelFileContents.h": "5fd37437dab3275414c64c04ad81021f12d4bad17e09598b6be33a0869a84bb9",
     "include/game/MotionData.h": "9509bb07670b4141625efc02e6ebe2ad446be196f88d656793ffe94a44f2397e",
     "include/game/ObjLocationCollision.h": "47fb062885b196b08047154c1654d8e7d6c6618ea511f81f4a2159b11a02e79f",
@@ -1667,7 +1667,7 @@
     "config/GMFE69/Padclamp.json": "570f443e7a228e96a9e869248c68a59a1d9e68052c20523d1c9a482772bfe76b",
     "config/GMFE69/PathNodeList.json": "1bc56e5e72fce511b75139c63100219e5f29ace6d657f4e38087ad678c038c88",
     "config/GMFE69/PathNodeList_closest.json": "f81c4df52dd7b32d1f30b8188b4ebf25191ac618fad87d6f1907b1320db3a118",
-    "config/GMFE69/PathNodeList_disable.json": "e1a0289242d755b5cf9383e4cdb056084bb956dfb53f39dfea741c78336403e7",
+    "config/GMFE69/PathNodeList_disable.json": "debf58cc42e044aef867ed502d6a28247f7b441591da10778b37c100649e62c6",
     "config/GMFE69/PathNodeList_erase.json": "21acb94010706683cfc6afa5c5fd2647b78aa611ed868be53524fb9c03f6de56",
     "config/GMFE69/PathNodeList_hashmap.json": "f17589d19801d73c4a867563bb3fb3d236004a3f211c4c0edfc86fdc5c131207",
     "config/GMFE69/Pause.json": "23df86224ced8a17de909ecb95420c755f816f8bf96ab70d6c5c98ab5c9aead8",
@@ -1725,7 +1725,7 @@
     "config/GMFE69/Soldier_object_bone.json": "38ce62183c7deb6c624b01eb076df8fa6fa2870f8efe2f294f30c6fb0945ce6d",
     "config/GMFE69/Soldier_object_bounds.json": "1413ce18a2848e1bb48bdb19546ce3c55316e972afdbc5a6177ec57f567e4701",
     "config/GMFE69/Soldier_object_cleanup.json": "9b8aec304e014f0e4e44b97c492bc143ee390ed8e49c60bee71ad009ba05c1da",
-    "config/GMFE69/Soldier_object_ctor.json": "3762f16d06795a0c3fbf6bac141b8b6489fa4e9e352f49baabacd09617a6a9fe",
+    "config/GMFE69/Soldier_object_ctor.json": "33a1a3dc8072571000ec6f89adcecceb7261716d02f1beb66e60bd703d93ffaf",
     "config/GMFE69/Soldier_object_draw.json": "ea67ab1c5dd8234e529980de95815be1704b6f3a4d10efb2f116f77e0cce6c71",
     "config/GMFE69/Soldier_object_lit.json": "717fb1ac9f3fc850cf5f8092fd6229e49652ec6b82f8a150cfae6786055df9bb",
     "config/GMFE69/Tank_object.json": "ead93a067aeb9db29bb98262fe87030871c68d5d6d1c8c41109f0ab4c9b53ad1",
@@ -1769,7 +1769,7 @@
     "config/GMFE69/anim_callback_weapon.json": "9ddad1234b8df0eece96e0de19ae45fea90b19d946f76afe6cb959a1c8d9ef85",
     "config/GMFE69/anim_obj.json": "e0337a1fef3db310052bfdcb7a51e3aea01c0ae1c96938b21a7dbe5c92c1d1ab",
     "config/GMFE69/animated.json": "4f942453b5cbeb0c2f2eb139660c3bf9632baf3b5c9e6ac27680eb75c17ae43f",
-    "config/GMFE69/animated_volume.json": "380f35d03b3bdb9e4ea891af100d5bc3d8df105b15b902831f0b302304b6c57a",
+    "config/GMFE69/animated_volume.json": "96fe11ce167b4e11802b84396bec8befd21339bb025d7a07924c75b30287a8fc",
     "config/GMFE69/animchan.json": "073fbf5c046715ae4a8f1ae061bb106f500ab736052a44f17e7436c55fa83836",
     "config/GMFE69/animdb.json": "f4799ffc0c15637a48dafcc355623c8e5705b7a1bc8d48202bffb58c2627574d",
     "config/GMFE69/animemot.json": "4ebc681e55891ef636a2f47d853135529f40907e903c8060aea2ab9691f7d749",
@@ -1796,9 +1796,9 @@
     "config/GMFE69/bigswizzler.json": "d226b6d35adaf4bdcda587d4ef9e35be68c3a53ef38187eb37e57ff8066aefdc",
     "config/GMFE69/bigyuvswizzler.json": "4461f1096750b3f940b7a5d660e1edb499a013183a14b1ac3366970249f012b8",
     "config/GMFE69/bmem.json": "6f2cc24cb578401f28e36031abc716a23a3beb45bf6c43c10ede6c273e9070b2",
-    "config/GMFE69/box_create.json": "52b7ff247f1a7786e6b5f86cc17517b64ed27554ef702927d1c91dc6e01acc30",
+    "config/GMFE69/box_create.json": "ba1a88c7b34f925222ff18be5e9e7183776863d5b74425cfa867b456aba31d7c",
     "config/GMFE69/box_dispatch.json": "0fa7605514fe54c571c6f45d9cec8f3d2599ab7cb85c4eb76af6bb6c015ea284",
-    "config/GMFE69/box_dispatch2.json": "9fbc4b864a2a37eabc2207245ecd117ed0c3bb62948dd7c72971e17cb0c5304e",
+    "config/GMFE69/box_dispatch2.json": "083f5e865cbdc02c27ad86f893f7c284ee9e25a92857ff30a36c9d01566ca0de",
     "config/GMFE69/box_dtor.json": "f606affda1437c0f07134abde740caf6dbadf3275c986f7c01d13e81f91c8dc3",
     "config/GMFE69/box_extents.json": "620a18a333dc51dc98b03d8d62289678b096b6f4d284b2a62001b5445f1facda",
     "config/GMFE69/box_ivolume.json": "e497ff522dbdcca46efa51baf178cfc38ab6ed1dd0cabad6dd5bcf0a73b6aaf0",
@@ -1838,7 +1838,7 @@
     "config/GMFE69/bsbifunc_dump.json": "1e851b0706071aab0c3d905bdefdac970bfc358acb0cf2d6542508565e919970",
     "config/GMFE69/bsbifunc_endsound.json": "e771da1d90cee00a28e086bd867f248b607536efed6ecb956e0e5e4ab5638751",
     "config/GMFE69/bsbifunc_events.json": "9b103c145369c392d459fd8f5568531cf52de1be54f87d893d2a96b97c45068d",
-    "config/GMFE69/bsbifunc_explosion.json": "be3be01a89a8b2b7e6401fc4ff62f55b49037c8c1721ac8960cf1b9cd07fff41",
+    "config/GMFE69/bsbifunc_explosion.json": "53c4c550bc47cd2a0b8f1ff7c515d7235252a5d3ebe9b39d7237ee3fb9b57d9c",
     "config/GMFE69/bsbifunc_floatingbone.json": "eff1c70fe34021c37f5fa82ca79151c94f55ece463dbad7aa8c8bcf213163e4f",
     "config/GMFE69/bsbifunc_fog.json": "33af6e9ddf748ea1ecca380556c275dae60774dc994f2d3c2e632348a5196f32",
     "config/GMFE69/bsbifunc_fragcount.json": "9d47bb7d3de5befc5eb54d3d048c15b66af512c9ab47380326196a055b738e0e",
@@ -1910,11 +1910,11 @@
     "config/GMFE69/bulletfactory.json": "3ad6381aa385c8f758c1e723af1c563faaba6c2efea85eb0dafed9f123bc098f",
     "config/GMFE69/camera.json": "aa99b9ff137bddcd0df1e55e9b590b62a9548fc57a141c94396234880206f4a7",
     "config/GMFE69/capsule_capsule.json": "1322c218c61422c92d90d4c2662edc6b2de1262a5ebf877657f588f789d29d46",
-    "config/GMFE69/capsule_create.json": "94ac43396cc702a9bc5e11386b9450d97fc2deb6926d4b43a7c72c8c425a148e",
+    "config/GMFE69/capsule_create.json": "2293a6a23ddb93f9c856c901bae00860496f4671b497a51d3730d7f4524822cf",
     "config/GMFE69/capsule_dispatch.json": "8b4a1a445251cb1da5521b618b358db96c41a8500263c7b55b016da505944ee4",
     "config/GMFE69/capsule_dispatch2.json": "934df90d833a5b204a35ca2d2fccc99dfa017b7b092b76f49b3df975723b6c8f",
-    "config/GMFE69/capsule_dtor.json": "914a9af12a42e3e1816c96fdafea3d460f6729fae6d69f2a7bc72b894bd34fac",
-    "config/GMFE69/capsule_plane.json": "7012b4b33d1f10ab6f4c93f017ebbe1286d87f2fb6556754f9f8efd9202e3a49",
+    "config/GMFE69/capsule_dtor.json": "e851be9aaf47080fa998f909d84de65244fa3dcc616727096f9e1104c25c5c80",
+    "config/GMFE69/capsule_plane.json": "9ab0e300ae01e542eab7b70a8f4baba0e2b3d5c1c5a5e194eef20188bbfea5dd",
     "config/GMFE69/cdbgeom.json": "811bd80f6e8f5b69da5b564ec248e7847322fb641d9a707d3e11eb81b7d9605f",
     "config/GMFE69/cdbgeom_fiber.json": "abb20f03ddeacf6267429a6db36739191c3226f64ba6e950616e8e9ced501690",
     "config/GMFE69/cdbgeom_sphere.json": "1bcac1534388319ef24eeb3a3aad2481b5f3dac85400879512d470d8db4448a1",
@@ -1922,18 +1922,18 @@
     "config/GMFE69/cdbgeom_triangle_line.json": "f7f91985547f54fe99606189f39b23487ac0b7bcd78b402b12fb525b9ee24c74",
     "config/GMFE69/cdbgeom_vector.json": "23c5687927f764e2ea34b776fb625cd54764537a49aedec85532c9967f3654ba",
     "config/GMFE69/cdbgeom_volbox.json": "93a84cb67e8a781081bc0e782fed328fbc107d5f42a3247ec6628b2c293a583a",
-    "config/GMFE69/cdbgeom_volbox_ctor.json": "7a959087a427cff382e3166a86b825049e8c5ff4be249b5f681c2b9217067362",
+    "config/GMFE69/cdbgeom_volbox_ctor.json": "5bd441a57fbecc1b52a1a00169c336283ec723592c3100948ae1f5f2656301b9",
     "config/GMFE69/cdbgeom_volbox_line.json": "c7057ff654194fafce676bd711df662fe586760e859dbaf1ea3704819d726377",
     "config/GMFE69/cdbobject.json": "6076c6fe0a852733e52d33ca19aaa371827869a65ce4b2edb08006ada44bace8",
     "config/GMFE69/cdbobject_csg.json": "c6566126cd9926d8ca174bb249ffd46695a03095189e8c8716c31578e6616a8f",
     "config/GMFE69/cdbobject_ctor.json": "17c5de33bddcfe6b76fe4b222f9f7e606514c39ed21666bf7556f888b84b5f95",
-    "config/GMFE69/cdbobject_dtor.json": "dc8e55070aca2d4b51ae19ddc83569a8888ce7aa53d598dbd5df71a7c4660073",
+    "config/GMFE69/cdbobject_dtor.json": "fdfc483eca70e0ba8557d6276cc39c80392c23f09ea524ba34d3b16164611300",
     "config/GMFE69/cdbobject_fastvec_branch.json": "0bccba109667cd4ab51465f8f4add80f256f6e5b151d133741a27f1035be6c0d",
     "config/GMFE69/cdbobject_fastvec_frame.json": "3e3c68dd5ca6d9adbb6445a5a5f8a5a66b365a9a2779bb7e14fd34da28a151d2",
     "config/GMFE69/cdbobject_fastvec_push.json": "3f9fc34d6d7645fb17523658cc73bf8b081a6b52fb21047249acba1df22256c2",
     "config/GMFE69/cdbobject_init.json": "32a76e8d4c5879ebf59636c14c766990b1a0006ffe0f8f9a6cbb4949efc2854c",
     "config/GMFE69/cdbobject_intersect.json": "d7ef36a64f988a661eee929882d293821ccfcd26ea7960fcb750a17ee571b0db",
-    "config/GMFE69/cdbobject_leaf.json": "5ac7bb29e666223673c179f93f0c0740fc876795e6e959225fbe30082f8e1a35",
+    "config/GMFE69/cdbobject_leaf.json": "27f59b0340fa354d54127bd23b58e9a9b6933d9d663d087cbe888ffbab7b04cb",
     "config/GMFE69/cdbobject_line.json": "80fb89ff077229c490c30c540d42c21061688e5aabd1f74b34d4f4795da17d78",
     "config/GMFE69/cdbobject_offsetptr.json": "2711961cc80b646967e3c83737d26b0979221a6d112a3cd8f323c5907c761a1c",
     "config/GMFE69/cdbobject_trigroups.json": "f9160c931c322f3f47242cc6ea0ebbc69366f0b3d4db78cd0f9551886b9c2343",
@@ -1952,8 +1952,8 @@
     "config/GMFE69/compartment_fastvec_tri.json": "f73c33210fa562713e153a2d4f022a5279d2fbe05b9e741bae1fc030dca9ec3b",
     "config/GMFE69/compartment_init.json": "7486d0345b94d7315bf5eea7a49f220f2c17ab748cbbd801fa7352faa603f5a4",
     "config/GMFE69/compartment_initclass.json": "6128f988b7dac99e12195704717e89de84a5fe4531c30c3085c127604a0bf555",
-    "config/GMFE69/compartment_intersect.json": "830ced15cdb6b632c5d392c397d83aa08dbe18bd087caf3ef388e1b068bde61b",
-    "config/GMFE69/compartment_nodeshadows.json": "39224fa70cfe0fec13ec8a67abcffdf87fc1e3d444bf09d4a89aef65318d6ec1",
+    "config/GMFE69/compartment_intersect.json": "210cb5982e5a8e09cb039420030f84348d9f38e3193202ae77566c0382c8321b",
+    "config/GMFE69/compartment_nodeshadows.json": "ad890aaa3fa5660a23b990a2cbbc30c69fd46fd0fbbe9e4dce341d200bb52fd3",
     "config/GMFE69/compartment_offsetptr.json": "90cf0e63700492e72885a121ab12da37ac5f7a561b0f2837b4e63f9ea8d0ccad",
     "config/GMFE69/compartment_render.json": "4aae0ca7bc837334016a1b22e8da279584171da0bb3f38715333011af356f1ae",
     "config/GMFE69/compartment_renderbin.json": "fa245038da69a28a010b1187885941cccd72a67ea9a4792fbff780ca8abdc9e9",
@@ -1963,11 +1963,11 @@
     "config/GMFE69/compartment_sharedsize.json": "dc4173ac4820dfaa58c5354dba9ed2efa7b853dc9176006d69be09fd3d794ba1",
     "config/GMFE69/compartment_sprstack_dtor.json": "406ac48de63df884bf45ab25d201802dbf6732ee50974c9786312d6a181d4df7",
     "config/GMFE69/compartment_texswap.json": "fee2af9dc46624b32aa914c3d09a8efd86ada994ed0d2b324d6fd4abac8d9780",
-    "config/GMFE69/compartment_volbox.json": "e7e032e9706958f6b197fca82366747d60b44659bb046d5e5e4278150c5be3c2",
+    "config/GMFE69/compartment_volbox.json": "8697f51b6d99e87d1554ccca4390dbd137f19bb19cc28b736b37a846e2b041a7",
     "config/GMFE69/compartment_weak.json": "6283c1da7183adf5f06d403e3bcd47f1992da4471a059239237980ff764f7561",
     "config/GMFE69/configfile.json": "cb2600b530bf3aff651906d2012424eca5e570c9d7e110de78e18692bba70af3",
     "config/GMFE69/cpudetect.json": "f617351e9aa4e5ec3cd84ed1322674cc8c654e2e1e9b138b5402edf93e1acd56",
-    "config/GMFE69/csg_volume.json": "051bb998548143def69636c29e83a1b891c8f7cf22382c8ff49479e3338bbcd2",
+    "config/GMFE69/csg_volume.json": "c314758aa5604ad69073a6f0e33d6eb0693a95ec0d1f1eed80a98e96da6b246e",
     "config/GMFE69/ctype.json": "204f2baf71f1c77a57c8bb685dba45f7583994fc6c39201224cb2a0ed20eb580",
     "config/GMFE69/db.json": "f5cdac8d1b6ec28c05d82995e2918679665f81055beaea75273deb9b2bb4a458",
     "config/GMFE69/debug_picker.json": "6542a0d3df4d98cad4314b225dc31827b275653307a28dd4df22abcb5a9965a9",
@@ -2014,11 +2014,11 @@
     "config/GMFE69/eaxadecf.json": "21aa74f205fabbc25fb14ac9567c346c8aa5d1604a3ad43e843c5bf05496e606",
     "config/GMFE69/errno.json": "7fb21c4e7a228af7933bfa6cd2c9139e126f4847630f90dcc286ee844ab3dd3f",
     "config/GMFE69/exit.json": "3b07cadf08ece16c20653f652a53f18b61ca67f91a03125fec625b819e229da3",
-    "config/GMFE69/explosion_dtor.json": "5d489439e3ed474cf18299e29dca7f947be40011b77896090c8ae5a1dbacfa43",
+    "config/GMFE69/explosion_dtor.json": "6aaa1181a90eb8ac8e1c0a2d8ad716dda880109464a51c0fd8cc7ef48b796e5d",
     "config/GMFE69/explosion_obstruct.json": "441295918fb26085520ccf0b7c70a2e74fc7c6a820ce775fa2ddaac89a5266f2",
     "config/GMFE69/extab_patches.json": "dea77bdc0442eed26d1c1d3656b064b595187cd62ced960bed912f2f89860949",
     "config/GMFE69/fader.json": "20b18e64d58e8ab0cfa30a2d843f17269b21aed04ff18cee691873c81d9c5fd0",
-    "config/GMFE69/fiber.json": "1b27b970313f55466614147f5223cd88acdecba2c002bece00bd16b837c11db4",
+    "config/GMFE69/fiber.json": "27701ac9c6ce04fe20a0125bc13ecfd810446f7bc5f46ddc414b59327a85ec67",
     "config/GMFE69/file_io.json": "18806d70257141c6be85e210ecc9cf7d248e740af95caccff17e02f127f6becd",
     "config/GMFE69/filedev.json": "e310bec34ef174771cac942944b79091650ab04435c27178e5418c154241d05a",
     "config/GMFE69/filesys.json": "4f67e3402dc9a2f6facdb7d1c210188ee60b9289da737d0431ca6bbad6859a61",
@@ -2133,20 +2133,20 @@
     "config/GMFE69/nubinit.json": "31d1c39b2e8b521619a8057a399755f5ef941d3d9949999f6b99a43d81fe87a2",
     "config/GMFE69/objcreate.json": "73f8f2711253ef6d31d087e9b9bb3fb944ddea52edd208e35f9ef3b48c6dc504",
     "config/GMFE69/objcreate_bsgoplayer.json": "efa8f1f2c35008c6199f768120a8ce2441dbf9cfd4f6a9b75f89d838779bfc26",
-    "config/GMFE69/objcreate_collvol.json": "3b0dafd92385ec1fb31c358e7ea0694ae0ef67491cd41d6b056afeb03a7a0dd2",
+    "config/GMFE69/objcreate_collvol.json": "a76c7abeb0a2def52156b5bf2305d0ba7aa335fa2c2e834fdab4a7f5932b2616",
     "config/GMFE69/objcreate_create.json": "0120ccc84859b780fc938dbaf85d57e7b382d5058ef10f29e0daa29acbfa218e",
     "config/GMFE69/objcreate_createplayer.json": "7f5fab468cb4d1903b433c9553fbaa9c0d14f5d3b44aceb7a175c21d44c30da3",
     "config/GMFE69/objcreate_destroy.json": "678e6eccc7bed6957e4d4b217e3f62c339d43a3dad7db243cc12c905aa6c87f2",
     "config/GMFE69/objcreate_dump.json": "078b19cf51b87f20d1dd668e6185817a0ba9e7f939dabc26136340dcb62aae56",
-    "config/GMFE69/objcreate_german.json": "587a062a81c678a58af79a15d2806c455571ea6d3f3c79450fa2b7d564436325",
+    "config/GMFE69/objcreate_german.json": "2487f16928bed67a2eba0586d5681dc3875f35daae4761bce135489d9bc75560",
     "config/GMFE69/objcreate_nonvis.json": "b52957e65ce3c9358c7dd879e4744a75b0bae330d0cd22a1306acc515e2ba23f",
     "config/GMFE69/objcreate_playerscript.json": "7f7c40f0d50a1ea691f3c15e5d6009c2a8c4179b9833d111f26fdcc64a606710",
     "config/GMFE69/objcreate_setscript_anim.json": "98fa831afecabb1f604d6fd9127756aea9c0c1128eab78ece3b45f3d83e82f23",
     "config/GMFE69/objcreate_setscript_static.json": "7aafc0bef6302ff62ece6f0b06f28b1abba89ce0bb1f8176a1ac066a9e1d0e7b",
     "config/GMFE69/objcreate_setscript_volume.json": "571b30b8077c9731ccee7bc9e0b29f726b868a3cca8b3db50655c4a37f1fd10a",
-    "config/GMFE69/objcreate_swap.json": "3969818b5e2ef032af1bdef4ccf2e9d1be63d41432a9b07dfbe280fc54d72f5b",
+    "config/GMFE69/objcreate_swap.json": "7ed797795c6d295e17d182619f8723578ea457388ad77d1cb1a53f0152d759fb",
     "config/GMFE69/objcreate_thrown.json": "5ab24a3d5f417377615ba33bfa1c6d542f4e99c70d877ef0b6ee34efe1225743",
-    "config/GMFE69/objcreate_volumes.json": "f66e131e64fbd5cf58d05fcd99949b310d0ca88b8e421653b53d05a11f0df308",
+    "config/GMFE69/objcreate_volumes.json": "6e62ba1d954ad2d6ac0fde760b4e81b3bd6513eef360e331f6ef0a585606960a",
     "config/GMFE69/odenotstub.json": "cde02d0bad08735240dc149deb947f684b59c706dfabe1fb3f4af2f61ebd0dd5",
     "config/GMFE69/orient.json": "72f98d12bf7b19da6ff9a44a8ce663105d3d9487243682393bb08cac62bb16bd",
     "config/GMFE69/pad.json": "076b7efcece6d1a3efc8eb45512acfb0d2b461306af9e3ee8cb7911de5f6af63",
@@ -2170,7 +2170,7 @@
     "config/GMFE69/particlesystem_rotation.json": "93d9e08870eae44f749c1c6df6081637ee58e66899e992ccc8d8c0b55cf7534e",
     "config/GMFE69/particlesystem_texture.json": "b25922fccbd61152871c9aea7e27ecc58c5549aaf3a70d1b08b1021efdd8b8e4",
     "config/GMFE69/particlesystem_texturebin_dtor.json": "f30da08bdb250e436bcc3910a3a0a77dde6e0aaaf82e83f78dc2771c74f215f2",
-    "config/GMFE69/particlesystem_visible.json": "21f90e65f0a06062efcf265af70bed97f5141d8c84f56eac8df60c7d0c94b6ad",
+    "config/GMFE69/particlesystem_visible.json": "eedac7a79bc06481f75ae5e5842dfee9722494a13d55e6584a4e6fbe80387c3d",
     "config/GMFE69/path.json": "55b140a06224348581dfd1adf65003e7f94698d3d789507c1b9ee680d6de5cd7",
     "config/GMFE69/path_choosebeat.json": "35dda38239fa0304a04495686b4c594c9396d0b2e46799372495fbf23f8fa6b3",
     "config/GMFE69/path_createtrack.json": "dbb9b5d264e63ad0153f175fb27a0e4c93e66f92abaaf90e2b3dcdce334bf11a",
@@ -2192,7 +2192,7 @@
     "config/GMFE69/player_commit.json": "d6cc554c5e4327d2c1ca08eb13fbc78a6b1bfcb467b6d1663b23ee7faf718f9f",
     "config/GMFE69/player_constrain.json": "78636cf5ccfa2de994603c67c2696704b64093c4628d4eca77803d3068fc948a",
     "config/GMFE69/player_crouch.json": "2eb1fb107fb00deb13e6e79889bca252acbacc86412d820bb1972de55b29e91f",
-    "config/GMFE69/player_ctor.json": "aa2f8941b76f99cc6d979580c230a8f626ca06733c6a73b113d620ef2f27177d",
+    "config/GMFE69/player_ctor.json": "a664c382f8c1d9480209b6a743e541128331320ce611d11713e59087ff609ead",
     "config/GMFE69/player_death.json": "92b90aaa41f68ccd7969ee6397882c4b297c54377b71bbaf950b1ac75ab06523",
     "config/GMFE69/player_draw.json": "c9f30ac05a5fddd3f3886a8c45c9732cc2e6196ba8bc9dd314b0556de87bdf06",
     "config/GMFE69/player_dtor.json": "7b6e0aa950f509f487321693591b9990f071c35e50bb55e02b62d6a6f96697f6",
@@ -2350,7 +2350,7 @@
     "config/GMFE69/sgetdata.json": "a28a08c3d3d8be7272dabffc0a2720543b091881baff0e1c7988c82978e4918a",
     "config/GMFE69/sgetpvol.json": "ee69cb8b807ef51113d974130ba2eeed9be612d7b0e7f42078fdaf455158f022",
     "config/GMFE69/sgettag.json": "73b507f500d3409b0fbef821e9d07368ad18c50f36d76bd48f453f8c4c994f77",
-    "config/GMFE69/shadow.json": "b4f43d9e5955469202beaa008375528f15f589be49da597bfbe8696f4acf72a7",
+    "config/GMFE69/shadow.json": "9ce4d0550de93f6e6a3455c4a7800553b113c805baaf40f99f5df083aa775ed9",
     "config/GMFE69/shipass.json": "d500ffaf2e8649ec757e2be06b06d19cdf2a62a3cd479f1d5bc7362b8a5c0ea8",
     "config/GMFE69/signal.json": "11e4665069a531c20eb3bf1455bab453a4193e7fcc258de91c6db16275813b7f",
     "config/GMFE69/signals.json": "6d07f3a4043bdb961ecd1d35596d7b0830ac59d00b57bc7cc0dc660e628bbf97",
@@ -2393,7 +2393,7 @@
     "config/GMFE69/spantoaz.json": "0e3c799ee99a0820131c59ca50dbae62300eb93899d8495888384884db8c42db",
     "config/GMFE69/spat2hdr.json": "cd2c8561fdfa279086a1bdf52422c5c31e1068fa43e5e96ec692a0866101b944",
     "config/GMFE69/spatkey.json": "bff5557b5581c610bdbc37b7db14e72fd656663c3acd429102ca9df7415d39f4",
-    "config/GMFE69/sphere.json": "9a486f0dfe6e483cf9e0a317ed38d90daac7248c0a49704cb0f69c30a800a500",
+    "config/GMFE69/sphere.json": "7619237123b37795ebb0364b43fd3af649153105c9c6aa74eba4461f62f3e4f1",
     "config/GMFE69/spitch.json": "cb62e278b14f38415e8e5c27bbf52bcb5b5b0ac7ab471e9b1f556e22165a42ff",
     "config/GMFE69/spkt_tail.json": "24650962ed6bb6f68622cfc68454838d0a469b0af5b8d3586bffb5713bfdf4c3",
     "config/GMFE69/spktctoh.json": "32d07778d065bdc4f91fa7df1767303ac49ef857665a89458d479dc436b49e8e",
@@ -2508,7 +2508,7 @@
     "config/GMFE69/weapon.json": "7b8caa04034772e97e2f4a478f93b3729a306373aec3787f5f9dce2b179845c1",
     "config/GMFE69/weaponfactory.json": "587658ebf000bb0312c7aad30905d2c74f041549d21351cb8ec67838fce511f9",
     "config/GMFE69/world_object.json": "6d8d26fe64aaa0767414463973855f0d62e0976cc0a548cd60ddb09ed6652b75",
-    "config/GMFE69/world_volume.json": "2cd785cba09d45560b67c069078145d652bca721e12dbca5202e9ddfb31ea416",
+    "config/GMFE69/world_volume.json": "76e5e3738c1808f95a4baf6cd7fc6ab7411c78daa9927f88cb19841baf6ddad1",
     "tools/audit.py": "9385332d49fb5899572afed342e75614ffc12596b8deda9f8cac2fff4424e928",
     "tools/code_map.py": "490931c2e507fee2b084d9d27accf6c27494ec4289c9ebd0dd00c9f9f08ca443",
     "tools/compilers.json": "a7d66ea0a76c35649ab1313e5c6d8257cbee1f2790e230fafbbfb47fd6fa0367",
@@ -19474,8 +19474,8 @@
       "discarded_functions": [
         "RemoveAllSubVolumes__12CWorldVolumeFv"
       ],
-      "object_sha256": "39163fc40b0f50dce85000a939cab45ad8836d51b98c22f889528eddc034122a",
-      "linked_sha256": "af7bf227260f45fdff081b2369cc83f8340c1eee20e7cc993e38a95c830c985c"
+      "object_sha256": "48cf724b225a9141efe54f6b436085bc3d1776525428beea669ed5647ba7c254",
+      "linked_sha256": "567b531a5107faaeed9c21d4360ccd6225a63d89c32ab02ccb2978fd5b67f202"
     },
     {
       "id": "cdbobject",
@@ -20266,8 +20266,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "54a34c48212d858e55add87036de5ab963875f123b07a694fc344d95f86f0b64",
-      "linked_sha256": "5549fb1cb6858c2893f10452de7d9bb6e7d9a9a7639205d38f1e4c081ef90dde"
+      "object_sha256": "906a4bc346f6c75d91fe3c07487ae7a42d6c2400a43d7312c6bc520f213cc4d9",
+      "linked_sha256": "0269f224e5d47f606c1bb34985c47740420547fb586801634a34c55516c45888"
     },
     {
       "id": "cdbgeom",
@@ -20824,8 +20824,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "82df7284f35ea3beb94ec56e7141a694f8df55bb6304fbc201bf581c57877ecb",
-      "linked_sha256": "c683b69d75379ae4c42fc6480ad52bf3c658a8e9009878f0c6f0392dccce11bd"
+      "object_sha256": "b7418e2b6dbd9b0ef6dddd46e0a269a1b3c2f0d7f34e7e3ae0a15157531130c7",
+      "linked_sha256": "f892296243a9f0ceab3e78e15520d2cfaaf60aa5aede753ebbdc26665b22a34c"
     },
     {
       "id": "quaternion",
@@ -21029,8 +21029,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "db5cc426d79cc2b5ee4ef95b2f59e9ebac1d4401d8ac9db9d2d0a4c34b6ccc5a",
-      "linked_sha256": "b8fbab18754093de094e49297dcc1f348086a683e6099ba6233d457100ffc39f"
+      "object_sha256": "1044301a5e292a535f2cd172370d96631c1a4fbfc34270de6cb2557f51fdf635",
+      "linked_sha256": "a336a960ad80c091528bffeab5354474eadf611b9b9b33904caaaabb02a4fbd1"
     },
     {
       "id": "UserInterface",
@@ -22978,8 +22978,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "563e7f4a1974df8d77247e7d14a8f4853fb22e9c818dced45ba57e57cf202831",
-      "linked_sha256": "fb7ff5615bf8bf4eb383a448c53a704461999982a2c1ca256cc5a588ebe035a4"
+      "object_sha256": "35c7569a7995276345e27c8963304ea344de72c4be3531e2bd7379193a9ede10",
+      "linked_sha256": "96ec6c5766781e28d8ccb40cedc89277fe4353965733d9262d4804e8dc041cce"
     },
     {
       "id": "particlesystem_emit",
@@ -23251,8 +23251,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "fb3ba0b01590ffc29c2ee653c3fc20900344a3366bf0f0d2356d769a0f207dbd",
-      "linked_sha256": "a34b42135d8eeaab44ed7932eeb257efac2dea85060fef9b2af6cbaf066a0d90"
+      "object_sha256": "dde76dc1718af9b6e55cd660f2b198582375e49f8bb12316c5513d80060db332",
+      "linked_sha256": "8801b83d66817bc1a51c384aefc554e99d370297a81b329b2595c77be8f267d0"
     },
     {
       "id": "capsule_dispatch2",
@@ -23407,8 +23407,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "a806d96a5f78e286b200a3d042e6cee39e4797ed9a5692242bc1c8fcf8d92eb9",
-      "linked_sha256": "d0c5dfcfbb89aefb61ab40a369227b068a9b48eb44bdff544be28e7533d363ae"
+      "object_sha256": "3deda6c69d47c1efafb2d88c44e22b08d726212e072ca9c4847810a624bbff00",
+      "linked_sha256": "22f9b7b67ac9ded725c65f589a8346db09679d617ac929cc91b17289633bff75"
     },
     {
       "id": "cdbgeom_volbox",
@@ -24928,8 +24928,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "4ea7f8dce7f639aa207252ff1b99ab1ac29d2d95f4e87de96af1a411ae3ee468",
-      "linked_sha256": "f208e92016e95415e72aa66b5b76b8efa394b7511c2a0b99a6a4e5a1b5c18de2"
+      "object_sha256": "18853b182fa2bc6172b0e18ba61eadd256349781e9cb61a8b8dfd9aed4bf6483",
+      "linked_sha256": "64c3d359cb01b0f2be803d614788ddf7306ae2d6ba86b0ce8533d7a681c66b3f"
     },
     {
       "id": "bsbifunc_translate",
@@ -28251,8 +28251,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "b3c902cabfe8685930c899f5c3ba30c9afcff54775e59db1120d77f55d9d640f",
-      "linked_sha256": "e2d909ef7b1e5ab1d67f86fc491c55730d2a85f709cf91a45bdef875382743b3"
+      "object_sha256": "98b372a2acff5f913c5dda24106967bdd58d83dd8880c74300f7ef3a2131b84a",
+      "linked_sha256": "54ded1564d02063ec596f6b70b7824ea597cef8fb32fe8b0f0b47d1c9b2efa24"
     },
     {
       "id": "box_create",
@@ -28290,8 +28290,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "12edc77e9256cd6d7236e79c5480a4886e42941c00cd1f6d10b2c3e160e84241",
-      "linked_sha256": "00826d20c5d927a2c16826e8503c030f1e8e21e6d75a380830083930bb64ce3b"
+      "object_sha256": "6a3d94023e1f4759d622cef8f95231052195639b6fd6aadb6530f17481b6e3aa",
+      "linked_sha256": "66ba6222c84fb6cb77f5afefacf12764627cf1f74472bb98c22751fb5f0e5b19"
     },
     {
       "id": "matrix_ps",
@@ -30303,8 +30303,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "5ce3e38aca87efe52cbc941d3af037e8e281e0725be138232d234718a9ae955f",
-      "linked_sha256": "665d3c0df458345e486bdc8e6a84390e6cec84a0129766b4f7491b70dc376f77"
+      "object_sha256": "a9e6ede734a176f1aede946e61ca6a9394bcbf5719e6cb97b475b09132343950",
+      "linked_sha256": "a184b34d9755b590fc766bfe318b3e7057157b4b2454c22fbad683466760c500"
     },
     {
       "id": "cdbobject_dtor",
@@ -30342,8 +30342,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "62128f8c17dbece297fbc1ed5f8da8faf2bfaa369ce07f8e6cc3e63626ca2409",
-      "linked_sha256": "8f7b87a15314e5c65889e2875f108e7e44296c4a33799485efdcfa2b4638db0f"
+      "object_sha256": "4f9610094bf215500e720307bbdec8550d08ea35c54fbf65d1289ac339c39d3c",
+      "linked_sha256": "d24d272aade5fa1c73aedfda8308cef4c139ba907c45d8cb936484fbf53c11cf"
     },
     {
       "id": "compartment_ccptmatbin_dtor",
@@ -30498,8 +30498,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "d535ebbcc1a706eac989c210085e7c777554ae36fceb49a57691a4945dea8dfc",
-      "linked_sha256": "7180926c50284e28bd67a5217117e4b2c50750a30e670be28f84f0f80985d146"
+      "object_sha256": "e9528b9791c4956aaa5a8552fd7d7ee73920f4eba2859556fe32e6af6311e0fc",
+      "linked_sha256": "eb893031151c83c4b6a7cc21ba22b2ebda18cfd437e0c3045294534a7880e670"
     },
     {
       "id": "AIFilter_caifilterobject_dtor",
@@ -30888,8 +30888,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "71a6ce4073981ed5fb97b83d71dc832bf3fae6e8b1dad2b79a65716701900b57",
-      "linked_sha256": "b50ff0064f656be3f098a195fe06a8856321f759cf01af4a791c6dd8a8546ee2"
+      "object_sha256": "1aaef83369352279f0f2bb496c4be6db883c0f8a6cdf5df0ae91792d8f1e7e98",
+      "linked_sha256": "bcc989af96467f81df047d804a82c7c625952b5082db561049566850961828b5"
     },
     {
       "id": "compartment_ctor",
@@ -31044,8 +31044,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "2c6a609ce08ce40da1663f81e96ced73d83bdafe0a11a212a7de0fa1b3f446f5",
-      "linked_sha256": "d4d6f6e6a43f34d55d4edf119335b7390ac8508205f41585658433b76f73f56a"
+      "object_sha256": "ae140377b0e9042859fbcd0e12dfbda386714ef2a52805a8efebf0e3adbfa18e",
+      "linked_sha256": "c1490f2d5d232f9cb3dfadd3ff57f4f8af56f2a78390decc288ad3d4ed108691"
     },
     {
       "id": "AIFilter_mechchecker_dtor",
@@ -31200,8 +31200,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "55f3febb9c716c4b39b75908790d6a3779fd1299b1230a70ca32c245202cce18",
-      "linked_sha256": "44734de1a10747d9462712646144165cf54eb5f1d66036dc50fdcd84d2396f7c"
+      "object_sha256": "62782cfd9adab03a777167a1a015c846827affc959669d0f2be07d25bec57fb7",
+      "linked_sha256": "4850a8aa83836d53ba683f5c117d0a674a146817f406cf1c93fc352b75cb5906"
     },
     {
       "id": "dmesh_cremapbin_ctor",
@@ -31512,8 +31512,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "d1cdede0081586915e8aa21610a29eb168711116bf6701e9dd304895500907b0",
-      "linked_sha256": "aa40d4e9fa17b474ec6d0787c41a61c24f254a08c8c65d562f3028a4fd1210c2"
+      "object_sha256": "a6c766f3fbcb87773277cea0d1c93110a690f43be6c1b5e3244ab2f8cda751f0",
+      "linked_sha256": "2db5cecbdf7c553d8d786c344885d47ee189236350e75af3ed9718c8eb472877"
     },
     {
       "id": "cdbobject_intersect",
@@ -32376,8 +32376,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "1d3526f4ddf9c9c8d32e8ff29393e96901b06bd704242ade7b34bd52669a794c",
-      "linked_sha256": "63b1e57d422d620831cdb4e15bf3be34bb18b6f2af2283143114d5ff0a5814fd"
+      "object_sha256": "100a0b9dea6c2526dfb611562c689c6b650c35426e8fb5dba4d6038598775b20",
+      "linked_sha256": "f3571090a96c4206e1814c1804dd2d7648a9e554620c0f428f8eb300d369b175"
     },
     {
       "id": "particlesystem_register",
@@ -32454,8 +32454,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "69a2831980144c42237d0cf7bc0815835dbfcf3e9fce24a79477dd24f8807c3e",
-      "linked_sha256": "71d57ea361893e3300ba7ba626688667ba71cd8cb9132c9d6027ed88b89e7061"
+      "object_sha256": "cd309937b2f80f3111c7466ac9827035b467e89e9ec5a06f21565b691385165e",
+      "linked_sha256": "d685907643854f08af870271ecaaf49ac7b9eb4a9bc4eeeee574dbe057af5885"
     },
     {
       "id": "capsule_plane",
@@ -32493,8 +32493,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "a531677227e333c4e034dce5d83a4afdb33eeca9b39c36ebcdb8bdda586895a9",
-      "linked_sha256": "7a4420225faabc8a637e6e2914ea8ddc9d3d703af95ec089e9250a37da9e0b96"
+      "object_sha256": "a738e61097904d1d236e517e68fcc4bbbff51a210960c08ef327c87fd79d62e0",
+      "linked_sha256": "53505a795567198788440d084a9d412b75938938b600a8e69d206571f001704c"
     },
     {
       "id": "particlesystem_visible",
@@ -32532,8 +32532,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "c8ca0fb922a4c4cebeea95a5eec7b1c52d71a381c555a676812ba228e514de27",
-      "linked_sha256": "becc91572fb97e60370f07b46808e32dab49763320deb3691bea156aeb983ad3"
+      "object_sha256": "51f81afababc6582a83d53c34ba9e0a9489ac0ccd8a7a5cf06e2c875b5ab1c2b",
+      "linked_sha256": "4b04e557909f612cd1f2fcd93720afd943b9c16d29367523494026d1f7fe7802"
     },
     {
       "id": "objcreate_thrown",
@@ -35548,8 +35548,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "7ac199c3a5577062a560ab5e2b54448534bdb62c8990423c1c21cce2ef34ff02",
-      "linked_sha256": "91fda0f50f6b965ce1e0fd0105bae7a4eb284b30a8877116af40188c364a9fb6"
+      "object_sha256": "9c53b0abdc33705f0c6b7dcbca1f3be5d8e77c4bc4069e139136fbdb065ed36e",
+      "linked_sha256": "b8a6a54a707447272a3f53c9f18a0e6f511638c7511246665587198c8a4558c4"
     },
     {
       "id": "AIFilter_runaway",
@@ -35779,8 +35779,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "69ef3b982fbda9b9243b29f8ec4f08b9d4851b60704baa12c05cbbaebd1f574c",
-      "linked_sha256": "7a63d33f5975d2ca2136574783987762c93c7de9a1f2aa0e6075d5d5b965081d"
+      "object_sha256": "12c72faa01a256bb163cf022246a2a34f23820597ac6407266023ee638d0a58b",
+      "linked_sha256": "e5b1d6ff9761070c600c0d888c25f6ef671e4043fe5548dc2aeb207c88767c84"
     },
     {
       "id": "ShellMenu_unlock",
@@ -38148,8 +38148,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "b5d2bdb24ea282a4a5001d5d0b8ef9abb9b40c98d000c94e97a06e1f61c83cb3",
-      "linked_sha256": "ca478c39237bb51ba3efcdda38dceaff0f29a2918d569e38fb6f1d6544de2b47"
+      "object_sha256": "5cee9a0dde791d15a02945496bcd0ce92b561495712008e4e9589e6b4e659408",
+      "linked_sha256": "feda554c3b5c029a1f5ecb7ab318560caa13020ab79e4e8e0921d45a0ca54007"
     },
     {
       "id": "path_sort",
@@ -40192,8 +40192,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "bccec5cc261a3807d34dc080206ed93c16b9629726e0eca7324422feec677d35",
-      "linked_sha256": "3dfa49ad1c372b3963f4151917c0f3a6db6445fa4ac0e58f207d3625d94aa3c0"
+      "object_sha256": "1e155b48228731c13396049cc6b92a21b3fac772d8cfe4e7c61281b4d6c23de7",
+      "linked_sha256": "793b40fe5f7f68b8e07ec7a22335728b6c11a8ceafcf7098407e337a40f1cccc"
     },
     {
       "id": "scene_list_reserve",
@@ -41894,8 +41894,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "9383956fc4622553feef4c23f06790ec9747cccf78c32fbbb4aca345721ae416",
-      "linked_sha256": "55896440f974c042c596e97fe8018c470c7f3e3593f9a13c786a46654ef6213d"
+      "object_sha256": "0271a89d74963d9fd10c0b1ce73a2c116a0ccfd9492682b280dfa52d2daf3e62",
+      "linked_sha256": "e2fa2b8d758b1a683ccde9866e398f16c85cb052f35bf201028f5a32871be45f"
     },
     {
       "id": "objcreate_german",
@@ -41933,8 +41933,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "63be63bf7d56303c13db246258147c7a5b186837317aaaf75e1e43eb5867d6bc",
-      "linked_sha256": "cea8b258ce5a7c4f290a4a1a0fe9f677ff2852aa97de3002c2c125343fb0d26f"
+      "object_sha256": "6ed57e613830ae3b8aceb381cdd4ac904bb8bbe29c34cbf21cb0e16df9874ed5",
+      "linked_sha256": "24529b924e13dad3b98e9bc3546678bb89a5401cdfe8db067cf84a899775d6bd"
     },
     {
       "id": "font_centeredf",

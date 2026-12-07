@@ -8,6 +8,12 @@
 // TransformedCopy and GetExtents do nothing. IVolume has no data: its destructor stores only the
 // vtable pointer.
 //
+// Create is only declared here (decisions (x)/(y)): the original's IVolume had a key function, since
+// files that store __vt__7IVolume (hearingvolume's CHearingVolume constructor) did not emit the table;
+// with every virtual inline, every includer that constructed a volume emitted the table, its RTTI and
+// its weak copies. Its weak copy is volume_query_test's; which virtual was the key is not attested
+// (Create is never called directly, so declaring it changes no caller's code).
+//
 // Inferred, not in any mangled name: the result types. The tests return int: callers compare the
 // result with 1 at full width (PathNodeList_disable's `!= 1` does not verify with bool; Rising Sun
 // has an EClsnState enum here, whose enumerator names Frontline doesn't attest). TestVisibility
@@ -35,7 +41,7 @@ class CDrawContext;
 class IVolume {
 public:
     virtual ~IVolume() {}
-    virtual IVolume* Create() const { return 0; }
+    virtual IVolume* Create() const;                // key function: weak copy placed by volume_query_test (decisions (x)/(y))
     virtual void TransformedCopy(const IVolume&, const CMatrix&) {}
     virtual int TestCollision(const IVolume&, CCollision&, bool) const { return 0; }
     virtual int TestCollision(const CVolBox&, CCollision&, bool) const { return 0; }

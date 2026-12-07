@@ -80,11 +80,7 @@
       "name": ".data",
       "address": "0x80184ce0",
       "size": 20,
-      "type": 1,
-      "linked_size": 96,
-      "stripped_objects": [
-        "__vt__7IVolume"
-      ]
+      "type": 1
     },
     {
       "name": ".bss",
@@ -96,11 +92,7 @@
       "name": ".sdata",
       "address": "0x8034dd40",
       "size": 32,
-      "type": 1,
-      "linked_size": 40,
-      "stripped_objects": [
-        "__RTTI__7IVolume"
-      ]
+      "type": 1
     },
     {
       "name": ".sbss",
@@ -164,22 +156,6 @@
     "__vt__7CVolBox": "0x801894f4",
     "__vt__7IVolume": "0x80181e28",
     "g_config": "0x80196a80",
-    "Create__7IVolumeCFv": "0x8001c0c0",
-    "GetExtents__7IVolumeCFR8CVector3R8CVector3": "0x8001c134",
-    "TestCollision__7IVolumeCF8CVector3R10CCollisionb": "0x8001c0e4",
-    "TestCollision__7IVolumeCFRC10CCDBObjectR10CCollisionb": "0x8001c104",
-    "TestCollision__7IVolumeCFRC10CVolSphereR10CCollisionb": "0x8001c114",
-    "TestCollision__7IVolumeCFRC11CVolCapsuleR10CCollisionb": "0x8001c10c",
-    "TestCollision__7IVolumeCFRC12CWorldVolumeR10CCollisionb": "0x8001c0ec",
-    "TestCollision__7IVolumeCFRC15CAnimatedVolumeR10CCollisionb": "0x8001c0f4",
-    "TestCollision__7IVolumeCFRC6CLine3R10CCollisionb": "0x8001c0dc",
-    "TestCollision__7IVolumeCFRC6CPlaneR10CCollisionb": "0x8001c0d4",
-    "TestCollision__7IVolumeCFRC7CVolBoxR10CCollisionb": "0x8001c11c",
-    "TestCollision__7IVolumeCFRC7IVolumeR10CCollisionb": "0x8001c124",
-    "TestCollision__7IVolumeCFRC9CTriangleR10CCollisionb": "0x8001c0cc",
-    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb": "0x8001c0fc",
-    "TestVisibility__7IVolumeCFR12CDrawContext": "0x8001c12c",
-    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix": "0x8001c0c8",
     "__dt__7IVolumeFv": "0x8001c078",
     "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType": "0x8001aed4"
   },
@@ -227,24 +203,7 @@
     }
   ],
   "weak_duplicates": [
-    "Create__7IVolumeCFv",
-    "GetExtents__7IVolumeCFR8CVector3R8CVector3",
     "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",
-    "TestCollision__7IVolumeCF8CVector3R10CCollisionb",
-    "TestCollision__7IVolumeCFRC10CCDBObjectR10CCollisionb",
-    "TestCollision__7IVolumeCFRC10CVolSphereR10CCollisionb",
-    "TestCollision__7IVolumeCFRC11CVolCapsuleR10CCollisionb",
-    "TestCollision__7IVolumeCFRC12CWorldVolumeR10CCollisionb",
-    "TestCollision__7IVolumeCFRC15CAnimatedVolumeR10CCollisionb",
-    "TestCollision__7IVolumeCFRC6CLine3R10CCollisionb",
-    "TestCollision__7IVolumeCFRC6CPlaneR10CCollisionb",
-    "TestCollision__7IVolumeCFRC7CVolBoxR10CCollisionb",
-    "TestCollision__7IVolumeCFRC7IVolumeR10CCollisionb",
-    "TestCollision__7IVolumeCFRC9CTriangleR10CCollisionb",
-    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb",
-    "TestVisibility__7IVolumeCFR12CDrawContext",
-    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix",
-    "__dt__7IVolumeFv",
-    "__vt__7IVolume"
+    "__dt__7IVolumeFv"
   ]
 }
