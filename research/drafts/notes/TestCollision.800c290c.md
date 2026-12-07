@@ -64,3 +64,20 @@ Probes in scratch/loop12/mN2/ (s/, pp/, t/, b/, k/, w/, x/; scorer d.py/sc.sh co
   53; corner accumulated with += then `x = tx + rx` 87; products as inline locals (Pi/Pc) 59-70, schedule moves).
   nmap on T4: STUCK, 22 nodes: the corner's late webs (@317/@318, orig f9/f10) need f8 held by a neighbour our
   graph lacks. Other probes: CompareR out-ref / result-code splits for `cmpwi r30` 50-170; fabs orders 50-88.
+
+## mN3, loop12 2026-12-07: 46 kept (no improvement)
+
+Probes in scratch/loop12/mN3/ (a/, s/, r/, e/, g/, rz/).
+- Dead initialisers (dq) alone do nothing for the separation: `float separation = 0.0f;` (and cx/cy/cz dead-initialised
+  before it) leave it a single-web user local (index 38): a dead first definition only reorders variables that
+  already have two real webs. `sep = sqrtf(sq); sep -= rr;` is copy-propagated into one web too.
+- A real first web: `sep = radius; sep = sqrtf(sq) - sep;` in SegmentBoxDistance makes the separation a late web
+  (q1 base: 95 -> 85). With cx/cy/cz dead-initialised just before `float separation;` (their first definitions now
+  precede the separation's) the separation's late web is numbered between the Evaluate sums and BoxPoint's X web,
+  as fitF_greedy asked: q1 95 -> 53 (scratch/loop12/mN3/r/qRD.cpp; compare colours exact, nmap feasible, 22 nodes
+  left: the Evaluate products, the X/Y/Z chains, the normal's LengthSq temps). Dead-init orders: xyz 53, others
+  57-65; subsets 64-77. On the 46 form (bRD) and every mN2 probe the same pair gives 46-50 (nmap still STUCK on the
+  corner webs).
+- fitF_greedy on qRD (scratch/loop12/mN3/qRD_greedy.txt): only +3..+8 steps (Unitize's squares 319/320 next to 317,
+  which are header code; o.Scale's product 313 -> 32.5; 307 -> 32.5). bx/by/bz dead-initialised (95-116), BoxPoint
+  before Evaluate (78), interleaved q/r adds (56): no gain.

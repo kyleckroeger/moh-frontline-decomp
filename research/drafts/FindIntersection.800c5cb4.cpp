@@ -1,4 +1,5 @@
 // mB 2026-12-06: promoted scratch/loop4/on4/fi/fi_best194.cpp (266 -> 194, blind 0): named fx/fy, 1.0f / sqrtf in one expression, fInvLength-first products, recomputed sqrtf(fB * fB - fA * fC) argument. On the shared CVector3.h it is 208 (with a file-local NormalizeLength of this view's form; 513 with the header's Normalize): own view kept.
+// mN3 loop12 2026-12-07: 194 -> 137: kP.x*kP.x + kP.y*kP.y written y first (removes the one conflicting edge), kU.x through a named local fUx copied into kU after the branches, kP.z as the named local fPz (declared between fA and fB, its dot spelled out: through Dot it stays the inline's temp). Notes: research/drafts/notes/FindIntersection.800c5cb4.md.
 // A fragment of capsule.cpp (0x800c568c): CVolCapsule's TestVisibility
 // (always visible) and triangle test (no collision), then its plane test.
 // When both axis end points lie on the same side of the plane beyond the
@@ -328,17 +329,19 @@ static int FindIntersection(const CLine3& line, const CVolCapsule& capsule, floa
     float fInvLength;
     float fy = fabs(kW.d.c.y);
     float fx = fabs(kW.d.c.x);
+    float fUx;
     if (fx >= fy) {
         fInvLength = 1.0f / sqrtf(kW.d.c.x * kW.d.c.x + kW.d.c.z * kW.d.c.z);
-        kU.d.v[0] = fInvLength * -kW.d.c.z;
+        fUx = fInvLength * -kW.d.c.z;
         kU.d.c.y = 0.0f;
         kU.d.c.z = fInvLength * kW.d.c.x;
     } else {
         fInvLength = 1.0f / sqrtf(kW.d.c.y * kW.d.c.y + kW.d.c.z * kW.d.c.z);
-        kU.d.v[0] = 0.0f;
+        fUx = 0.0f;
         kU.d.c.y = fInvLength * kW.d.c.z;
         kU.d.c.z = fInvLength * -kW.d.c.y;
     }
+    kU.d.v[0] = fUx;
     CVector3 kV;
     kV.d.c.x = kW.d.c.y * kU.d.v[2] - kW.d.v[2] * kU.d.c.y;
     kV.d.c.y = kW.d.c.z * kU.d.c.x - kW.d.c.x * kU.d.c.z;
@@ -353,17 +356,18 @@ static int FindIntersection(const CLine3& line, const CVolCapsule& capsule, floa
     kDiff.d.c.x = origin.d.c.x - cOrigin.d.v[0];
     kDiff.d.c.y = origin.d.c.y - cOrigin.d.c.y;
     kDiff.d.c.z = origin.d.c.z - cOrigin.d.c.z;
-    CVector3 kP(kU.Dot(kDiff), kV.Dot(kDiff), kW.Dot(kDiff));
+    float fInv, fA, fPz, fB, fC, fDiscr, fRoot, fT, fTmp;
+    fPz = kW.d.v[0] * kDiff.d.v[0] + kW.d.c.y * kDiff.d.v[1] + kW.d.c.z * kDiff.d.c.z;
+    CVector3 kP(kU.Dot(kDiff), kV.Dot(kDiff), fPz);
     float fRadiusSqr = capsule.m_radius * capsule.m_radius;
 
-    float fInv, fA, fB, fC, fDiscr, fRoot, fT, fTmp;
 
     if ((float)fabs(kD.d.c.z) >= 1.0f - 1e-05f) {
-        fA = fRadiusSqr - (kP.d.c.x * kP.d.c.x + kP.d.c.y * kP.d.c.y);
+        fA = fRadiusSqr - (kP.d.c.y * kP.d.c.y + kP.d.c.x * kP.d.c.x);
         if (fA >= 0.0f) {
             fB = sqrtf(fA);
-            afT[0] = fInvDLength * -(fB + kP.d.c.z);
-            afT[1] = fInvDLength * (fB + (fWLength - kP.d.c.z));
+            afT[0] = fInvDLength * -(fB + fPz);
+            afT[1] = fInvDLength * (fB + (fWLength - fPz));
             return 2;
         }
         return 0;
@@ -383,12 +387,12 @@ static int FindIntersection(const CLine3& line, const CVolCapsule& capsule, floa
         fRoot = sqrtf(fB * fB - fA * fC);
         fInv = 1.0f / fA;
         fT = (-fB - fRoot) * fInv;
-        fTmp = kP.d.c.z + fT * kD.d.v[2];
+        fTmp = fPz + fT * kD.d.v[2];
         if (0.0f <= fTmp && fTmp <= fWLength)
             afT[iQuantity++] = fT * fInvDLength;
 
         fT = (-fB + fRoot) * fInv;
-        fTmp = kP.d.v[2] + fT * kD.d.c.z;
+        fTmp = fPz + fT * kD.d.c.z;
         if (0.0f <= fTmp && fTmp <= fWLength)
             afT[iQuantity++] = fT * fInvDLength;
 
@@ -396,20 +400,20 @@ static int FindIntersection(const CLine3& line, const CVolCapsule& capsule, floa
             return 2;
     } else {
         fT = -fB / fA;
-        fTmp = kP.d.c.z + fT * kD.d.c.z;
+        fTmp = fPz + fT * kD.d.c.z;
         if (0.0f <= fTmp && fTmp <= fWLength) {
             afT[0] = fT * fInvDLength;
             return 1;
         }
     }
 
-    fB += kP.d.c.z * kD.d.c.z;
-    fC += kP.d.c.z * kP.d.c.z;
+    fB += fPz * kD.d.c.z;
+    fC += fPz * fPz;
     fDiscr = fB * fB - fC;
     if (fDiscr > 1e-05f) {
         fRoot = sqrtf(fDiscr);
         fT = -fB - fRoot;
-        fTmp = kP.d.c.z + fT * kD.d.c.z;
+        fTmp = fPz + fT * kD.d.c.z;
         if (fTmp <= 0.0f) {
             afT[iQuantity++] = fT * fInvDLength;
             if (iQuantity == 2)
@@ -417,7 +421,7 @@ static int FindIntersection(const CLine3& line, const CVolCapsule& capsule, floa
         }
 
         fT = -fB + fRoot;
-        fTmp = kP.d.v[2] + fT * kD.d.c.z;
+        fTmp = fPz + fT * kD.d.c.z;
         if (fTmp <= 0.0f) {
             afT[iQuantity++] = fT * fInvDLength;
             if (iQuantity == 2)
@@ -425,7 +429,7 @@ static int FindIntersection(const CLine3& line, const CVolCapsule& capsule, floa
         }
     } else if (fDiscr >= 0.0f) {
         fT = -fB;
-        fTmp = kP.d.c.z + fT * kD.d.c.z;
+        fTmp = fPz + fT * kD.d.c.z;
         if (fTmp <= 0.0f) {
             afT[iQuantity++] = fT * fInvDLength;
             if (iQuantity == 2)
@@ -434,12 +438,12 @@ static int FindIntersection(const CLine3& line, const CVolCapsule& capsule, floa
     }
 
     fB -= kD.d.c.z * fWLength;
-    fC += fWLength * (fWLength - 2.0f * kP.d.v[2]);
+    fC += fWLength * (fWLength - 2.0f * fPz);
     fDiscr = fB * fB - fC;
     if (fDiscr > 1e-05f) {
         fRoot = sqrtf(fDiscr);
         fT = -fB - fRoot;
-        fTmp = kP.d.c.z + fT * kD.d.c.z;
+        fTmp = fPz + fT * kD.d.c.z;
         if (fTmp >= fWLength) {
             afT[iQuantity++] = fT * fInvDLength;
             if (iQuantity == 2)
@@ -447,7 +451,7 @@ static int FindIntersection(const CLine3& line, const CVolCapsule& capsule, floa
         }
 
         fT = -fB + fRoot;
-        fTmp = kP.d.c.z + fT * kD.d.v[2];
+        fTmp = fPz + fT * kD.d.v[2];
         if (fTmp >= fWLength) {
             afT[iQuantity++] = fT * fInvDLength;
             if (iQuantity == 2)
@@ -455,7 +459,7 @@ static int FindIntersection(const CLine3& line, const CVolCapsule& capsule, floa
         }
     } else if (fDiscr >= 0.0f) {
         fT = -fB;
-        fTmp = kP.d.c.z + fT * kD.d.c.z;
+        fTmp = fPz + fT * kD.d.c.z;
         if (fTmp >= fWLength) {
             afT[iQuantity++] = fT * fInvDLength;
             if (iQuantity == 2)
