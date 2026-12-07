@@ -160,6 +160,12 @@ public:
     CVector3 ForwardRow() const { return m_tm.front; }
     CVector3 RightRow() const { return m_tm.right; }
     CVector3 PositionRow() const { return m_tm.pos; }
+    // name inferred from mainloop_game (InitGameLoop): the controller's viewport for the player, its camera and UI
+    void SetViewports(int viewport, int uiPlayer) {
+        m_viewport = viewport;
+        m_camera.m_viewport = viewport;
+        m_ui.m_player = uiPlayer;
+    }
     // Inline helpers with GetCurrentPlayerWeapon's/GetCurrentWeapon's bodies, names inferred from player_weapon
     // (ruling 11); defined at the end, with CPlayerWeaponObject complete.
     inline CPlayerWeaponObject* CurrentPlayerWeapon() const;
@@ -306,7 +312,7 @@ public:
     int m_controller;
     int m_viewport;
     int m_playerIndex;                     // +0x76c
-    unsigned char m_scriptObject[0x40];    // +0x770 the player's script object (a BSGO_Player)
+    unsigned char m_scriptObject[0x40];    // +0x770 the player's script object (a BSGO_Player, BSGO_Player.h)
     int m_speedState;                      // +0x7b0
     float m_recoil;
     float m_lastPitch;

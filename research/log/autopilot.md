@@ -3087,3 +3087,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-06 [port hB5] new CDrawContext.h; draw_context + 13 units onto it; image identical
 - 2026-12-06 [port hB5] CDrawContext.h: 9 more units (22 of 28 views); image identical
 - 2026-12-06 [port hB5] new CAnimatedPlayer.h; animplayer, bsbifunc_mpplayer, player_commit onto it; image identical
+- 2026-12-06 [port hA8] mainloop_game onto CPlayerObject.h/CCamera.h/ISceneNode.h; CCamera SetNear/SetFar, ISceneNode ClearNodes, CPlayerObject SetViewports inlines; new BSGO_Player.h; image identical

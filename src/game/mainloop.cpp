@@ -125,169 +125,10 @@ struct MessageTableView {
 
 extern MessageTableView umTable;
 
-class ISceneNode;
-
-#include "game/CMatrix.h"
-
-
-class CCamera {
-public:
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void AttemptUpdate(float);
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4c();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5c();
-    virtual void vf60();
-    virtual void vf64();
-    virtual void vf68();
-    virtual void vf6c();
-    virtual void vf70();
-    virtual void vf74();
-    virtual void vf78();
-    virtual void vf7c();
-    virtual void vf80();
-    virtual void vf84();
-    virtual void vf88();
-    virtual void vf8c();
-    virtual void vf90();
-    virtual void vf94();
-    virtual void vf98();
-    virtual void vf9c();
-    virtual void vfa0();
-    virtual void vfa4();
-    virtual void vfa8();
-    virtual void vfac();
-    virtual void vfb0();
-    virtual void vfb4();
-    virtual void vfb8();
-    virtual void vfbc();
-    virtual void vfc0();
-    virtual void vfc4();
-    virtual void vfc8();
-    virtual void vfcc();
-    virtual void vfd0();
-    virtual void vfd4();
-    virtual void vfd8();
-    virtual void vfdc();
-    virtual void vfe0();
-    virtual void vfe4();
-    virtual void vfe8(const CMatrix&);
-    virtual void vfec();
-    virtual void vff0();
-    virtual void vff4();
-    virtual void vff8();
-    virtual void vffc();
-    virtual void vf100();
-    virtual void vf104();
-    virtual void vf108();
-    virtual void vf10c();
-    virtual void vf110();
-    static const float ASPECT_4x3;
-    void SetPerspective(float, float);
-    void SetNear(float value) {
-        m_near = value;
-        m_projectionValid = false;
-        m_flag143 = false;
-    }
-    void ClearNodes() {
-        m_node08 = 0;
-        m_node04 = 0;
-    }
-    void SetFar(float value) {
-        m_far = value;
-        m_projectionValid = false;
-        m_flag143 = false;
-    }
-
-    ISceneNode* m_node04;
-    ISceneNode* m_node08;
-    unsigned char unknown00c[24];
-    float m_near;
-    float m_far;
-    unsigned char unknown02c[278];
-    bool m_projectionValid;
-    bool m_flag143;
-    unsigned char unknown144[172];
-};
+#include "game/CPlayerObject.h"
+#include "game/BSGO_Player.h"
 
 extern const float DEFAULT_FOV;
-
-struct MPPlayerData;
-
-/* inferred: the player's two view values, each clearing two update flags */
-/* inferred: the player's member object at +1904 (its virtual table at +12) */
-class PlayerMemberView {
-    unsigned char unknown00[12];
-
-public:
-    virtual void Shutdown();
-
-    unsigned char unknown10[28];
-    int m_value2c;
-    unsigned char unknown30[48];
-};
-
-class CPlayerObject {
-public:
-    CPlayerObject();
-    virtual void vf08();
-    virtual ~CPlayerObject();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    void Init();
-    void ReInit();
-    void InitMultiplayer(MPPlayerData*, bool);
-    void SetViewports(int a, int b) {
-        m_viewport = a;
-        m_viewportA64 = a;
-        m_viewport1288 = b;
-    }
-
-    ISceneNode* m_node04;
-    ISceneNode* m_node08;
-    unsigned char unknown00c[180];
-    CMatrix m_matrix;
-    unsigned char unknown100[812];
-    float m_fov;
-    unsigned char unknown430[820];
-    int m_controller;
-    int m_viewport;
-    int m_player;
-    PlayerMemberView m_member;
-    CCamera m_camera;
-    unsigned char unknown9c0[164];
-    int m_viewportA64;
-    unsigned char unknowna68[2080];
-    int m_viewport1288;
-    unsigned char unknown128c[68];
-};
 
 class CAnimObjectFactory {
 public:
@@ -413,10 +254,6 @@ public:
     static CSkyBox* GetInstance();
     static void DestroyInstance();
     void SetTextures();
-    void ClearNodes() {
-        m_sceneNext = 0;
-        m_scenePrev = 0;
-    }
 };
 
 #include "game/CScene.h"
@@ -577,10 +414,10 @@ void Gameloop_Restart() {
     g_WeaponFactory.Reset();
     g_BulletDecalManager.Reset();
     g_pPlayers[0]->ReInit();
-    g_pPlayers[0]->m_node04 = 0;
-    g_pPlayers[0]->m_node08 = 0;
+    g_pPlayers[0]->m_scenePrev = 0;
+    g_pPlayers[0]->m_sceneNext = 0;
     g_scene.AddPlayer(g_pPlayers[0]);
-    g_pPlayers[0]->m_member.m_value2c = 0;
+    ((BSGO_Player*)g_pPlayers[0]->m_scriptObject)->m_player = 0;
     BSUtilInitScriptingSystem(true);
     FindPlayerStartTriggerAndCreatePlayer(true, 0);
     LoadLevelSettings();
@@ -612,13 +449,13 @@ void Gameloop_Loop(float delta) {
     for (i = 0; i < g_NumPlayers; i++) {
         player = g_scene.GetPlayer(i);
         camera = &player->m_camera;
-        matrix = &player->m_matrix;
+        matrix = &player->m_cameraTM;
         CMatrix local;
         player->GetTMLocalToWorld(local);
         CMatrix world;
         world.Multiply(*matrix, local);
-        camera->vfe8(world);
-        camera->vf110();
+        camera->SetTMLocalToWorld(world);
+        camera->Orthonormalize();
         float fov = 0.017453292f * player->m_fov;
         if (g_NumPlayers == 2)
             camera->SetPerspective(fov, 0.5f * fov * CCamera::ASPECT_4x3);
@@ -637,7 +474,7 @@ void Gameloop_Shutdown() {
     CSkyBox::DestroyInstance();
     for (int i = 0; i < g_NumPlayers; i++) {
         if (g_pPlayers[i]) {
-            g_pPlayers[i]->m_member.Shutdown();
+            ((BSGO_Player*)g_pPlayers[i]->m_scriptObject)->Destroy();
             delete g_pPlayers[i];
             g_pPlayers[i] = 0;
         }
@@ -765,7 +602,7 @@ void Gameloop_Init(void (*progress)(CSprite*, CSprite*, float), CSprite* backgro
             if (info->controllers[i] != -1) {
                 g_pPlayers[count] = new CPlayerObject;
                 g_pPlayers[count]->Init();
-                g_pPlayers[count]->m_player = count;
+                g_pPlayers[count]->m_playerIndex = count;
                 if (g_NumPlayers < 3)
                     g_pPlayers[count]->SetViewports(count, count);
                 else

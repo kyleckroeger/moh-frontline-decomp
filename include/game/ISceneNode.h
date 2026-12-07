@@ -129,6 +129,13 @@ public:
     virtual void SetAttachedLight(CLight*, CVector3) {}
     virtual CLight* GetAttachedLight() const { return 0; }
 
+    // unlinks nothing, only forgets the scene links (before CScene::Reset re-adds the node); name inferred from
+    // mainloop_game (Gameloop_Restart: the camera, the player's camera, the sky box)
+    void ClearNodes() {
+        m_sceneNext = 0;
+        m_scenePrev = 0;
+    }
+
     // the scene's list of every node (CScene m_head/m_tail): scene.cpp walks it through +0x8
     ISceneNode* m_scenePrev;
     ISceneNode* m_sceneNext;

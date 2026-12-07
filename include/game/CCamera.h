@@ -18,7 +18,7 @@
 //
 // Inferred, not in any mangled name: the field names (camera_rows.cpp's and
 // camera_frustum.cpp's; +0x141 is cleared by every move and set by UpdateWorldToCamera,
-// +0x142 is cleared by SetPerspective), data294, and the unknown ranges.
+// +0x142 is cleared by SetPerspective), and the unknown ranges.
 #ifndef GAME_CCAMERA_H
 #define GAME_CCAMERA_H
 
@@ -29,7 +29,7 @@ class CDrawContext;
 
 class CCamera : public IMovingSceneNode {
 public:
-    CCamera() : m_tm(true), m_worldToCamera(true), m_flag141(true), m_projectionValid(false), m_flag143(false), m_script(0), data294(0) {}
+    CCamera() : m_tm(true), m_worldToCamera(true), m_flag141(true), m_projectionValid(false), m_flag143(false), m_script(0), m_viewport(0) {}
     virtual ~CCamera();
     virtual void BeginUpdate(float);
     virtual void AttemptUpdate(float);
@@ -57,6 +57,17 @@ public:
     void UpdateWorldToCamera();
     void SetPerspective(float, float);
     bool IsPointVisible(CVector3, CDrawContext&) const;
+    // names inferred from mainloop_game (SetupCamera, the debug near/far keys); both invalidate the projection
+    void SetNear(float value) {
+        m_near = value;
+        m_projectionValid = false;
+        m_flag143 = false;
+    }
+    void SetFar(float value) {
+        m_far = value;
+        m_projectionValid = false;
+        m_flag143 = false;
+    }
 
     static const float ASPECT_4x3;
 
@@ -76,7 +87,7 @@ public:
     unsigned char unknown144[12];
     CPlane m_planes[10];
     BSObject* m_script;
-    int data294;
+    int m_viewport;                        // +0x294 the viewport index (mainloop_game SetViewports)
     unsigned char unknown298[8];
 };
 

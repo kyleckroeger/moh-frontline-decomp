@@ -1904,3 +1904,15 @@ Agent notes: scratch/port1/hA7/notes.md (helpers, incident, full left-over list)
   (CPlayerObject +0x7c8 as `CAnimatedPlayer* m_soldier`) is now possible for CPlayerObject's owner. Left:
   AnimObjFactory (own CVector3), animintf (own CAnimObject), anim_callback_weapon (own CAnimated and the anim-library
   records).
+
+### hA8 (2026-12-06, from ~20:30)
+- mainloop_game onto CPlayerObject.h/CCamera.h/ISceneNode.h (its CCamera, CPlayerObject and PlayerMemberView views
+  gone). Header additions, all inlines without a symbol (ruling 11, names inferred from mainloop_game):
+  CCamera::SetNear/SetFar, ISceneNode::ClearNodes (the sky box's own copy dropped), CPlayerObject::SetViewports.
+  CCamera +0x294 data294 -> m_viewport (SetViewports stores the viewport there). Its view's slots: vfe8 =
+  SetTMLocalToWorld, vf110 = Orthonormalize, m_matrix = m_cameraTM, m_player = m_playerIndex.
+- New include/game/BSGO_Player.h (BSGO_Basic + Destroy/GetScriptData/GetSceneNode/GetProximityData declared, +0x2c
+  CPlayerObject* m_player, 0x40 bytes). CPlayerObject +0x770 stays 0x40 opaque bytes for now: typing it breaks
+  objcreate_collvol/_german/_nonvis/_volumes and bsbifunc_random, which include CPlayerObject.h and still define their
+  own BSGO_Basic/BSGO_Player views (BSGO_Basic's weak-table leftovers). mainloop_game reaches it through
+  `(BSGO_Player*)player->m_scriptObject` (ruling 5), as createplayer/collvol/german already do.
