@@ -115,3 +115,133 @@ docs/PortReadiness.md.
    - Q5: raw reads of not-yet-relocated offset fields use `GAME_ADDR32(field)`
      (src/game/skeleton.cpp:88-89) or `*(int*)&field` (src/game/toilet.cpp:345, 355). Does the
      port want a separate `GAME_RAW32`-style macro?
+
+## Afternoon update (2026-12-07, HEAD 0fb8217a, pD2)
+
+Changes since b596d2d4 that the port has to know about or act on. Sources: decisions (al)-(dc) and question
+17 in research/plans/port-first.md, research/notes/shared-headers.md (the "Where ... stopped" sections and
+"Question 17 (B) LANDED"), and research/notes/pc-hazards.md, whose line numbers were re-checked at 0fb8217a.
+Status: 1,361,796 code bytes exact (96.27%), 35 functions (about 52.6 KB) left; figures in docs/PortReadiness.md.
+
+### 1. CVector3 member spelling changed everywhere (question 17 (B), a590eb3c)
+
+- include/game/CVector3.h: `struct CVector3Base { CVector3Data d; }` (aligned 8), with
+  `union CVector3Data { double pair[2]; float v[4]; CVector3XYZW c; }`. Members are spelled `v.d.v[0]`,
+  `v.d.v[1]`, `v.d.v[2]` (and `d.v[3]` for w) instead of `v.x`, `v.y`, `v.z`. Only `Set` stores through
+  `d.c.x/y/z`. operator= is `d = other.d` (the original's weak `__as__`).
+- **The layout (16 bytes, 8-aligned), the class names and every mangled name are unchanged.** Only the
+  spelling changed: 3,012 sites in 121 files, plus the headers CAIFilterRealVector3, CAnimatedPlayer, CLine3,
+  CPlane and ISceneNode.
+- Port action: any PC-side code (hooks, shims, tools) that names CVector3's `x/y/z` will stop compiling
+  against this pin. research/tools/cvector3_respell.py rewrites a file type-exactly (clang AST; it parses the
+  file with the decomp's include paths). MSVC and clang accept anonymous structs, so a PC-only accessor layer
+  is possible, but it must not go into the decomp headers: MWCC can't compile them (bj).
+- CMatrix rows are `CVector3Base` (decision (al), 8dca2ed6), so `m[i][j]` reads as `row.d.v[j]`.
+  CVector3's converting constructor and operator= from CVector3Base are this project's spelling (aq).
+- Copies go through the union's `double pair[2]`, and some views cast to `CVector3Pair`/`CVector3Data`
+  (pc-hazards.md, casts). On x86-64 SSE a double move keeps the bit pattern, so it is safe. It is still type
+  punning. Suggestion: build the game code with `-fno-strict-aliasing`.
+
+### 2. Layouts settled today (all byte-checked over every includer)
+
+| Class | Settled | Evidence / decision |
+|---|---|---|
+| CStaticObject | 0x280; `m_keys` is `CStaticObject::MotionFrame*` (nested struct, MotionKey's layout) | `new[]` element size 640 (am); mangled name (an) |
+| CAIFilterRealPosition | 16 bytes (x, y, z, unused `w`), was 12 in the header | AITankObject's `__construct_array` element size 16 (ct, dc1c33d7). Holders' member offsets did not move (their views had padded the gap). |
+| CAIFilterRealVector3 | 16 bytes, 8-aligned, derived from CAIFilterRealPosition | hC3; copies go through CVector3Data |
+| CPathNode (new) | 24 bytes: three-float `CPathNodePosition` (project name) at +0, `m_searchNode` +0xc, `m_childCount` +0x10, bits at +0x11, `m_children` +0x14 | (da), 2831370d. The position is **not** a CAIFilterRealPosition. |
+| CTankObject (new) | 0x1000 | hB12 |
+| CThrownObject (new) | 0x300, BSGO_Dummy at +0x2d0 | hB12 |
+| CShellMenu (new) | 6,620 bytes; its first 0x18dc bytes are the memory-card save (pc-hazards.md) | hB9 |
+| CLightVolumeManager | 24 bytes; the paddings in CStaticObject, CAnimObject and CThrownBullet shrank to match, so those classes' sizes did not change | (as) |
+| CAnimObject | +0x24.. are `m_prev`, `m_next` (the scene's animated list) and `m_freeNext` (factory free list) | hB14 |
+| CRenderBin | `IsUsed` is declared only (the key function, defined in compartment_shadowbins); `Init` keeps its in-class body | (bm)/(bp) |
+| dwi::fast_vec | `begin()`/`end()` are non-const (the original's mangled names), plus a const pair | (bn) |
+| IVisitor | `Visit` returns `bool` | hB11 |
+| CCamera | keeps `CPlane m_planes[10]`; CFrustum.h exists, but a CFrustum member would make the destructor non-trivial | (bb)/(bi) |
+
+In flight at 0fb8217a (hA18, not landed yet): CViewport.h's `unknown1c[4]` becoming implicit padding
+(Moh2, scene_draw, viewport, UserInterface_drawcompass), and font_driver's `CFontTexture : CTexture` (0x48).
+
+### 3. New headers
+
+88 headers were added under include/game/ since b596d2d4 (177 in all). The ones the port is most likely to
+touch are CPathNode, CTankObject, CHierObject, CAttachableObject, CThrownObject, CThrownBullet,
+CProjectileBullet, CLight, CLightPool, CCompartment, CWorldObject, CWorldVolume, CShellMenu, CMemoryCard,
+CViewport, CFrustum, IVisitor, SubjectEvent, CPublisher, BSGO_Destructable/Soldier/Tank, BSObject, BSSchedule,
+CAIFilterRealVector3, CAITankDoodad, _spritepolyvert, Pause, KEYMAP and **PlacementNew.h**.
+PlacementNew.h holds the one inline placement `operator new`. Under `GAME_HOST_LIBC` it includes `<new>`
+instead (GameVarargs.h has used the same switch since before). The PC defines `GAME_HOST_LIBC`. This
+removes 11 PC redefinitions of placement new (hB12).
+
+### 4. PC hazards: new, moved and fixed (research/notes/pc-hazards.md)
+
+- **New casts** (re-scan at 0fb8217a):
+  - CThrownBullet.h:63 `(CLight*)m_light` of an `ISubject*`;
+  - AITankDoodad.cpp:61 `(CAITankObject*)` of a CAIObject* (own view, no base);
+  - Soldier_object_cleanup.cpp:373-374, the animated sphere through `CAnimatedSphereView`;
+  - CAIFilterRealVector3.h:24, 26, whose copies go through CVector3Data;
+  - bsbifunc_makenoise.cpp:82-83, CVector3 <-> CAIFilterRealPosition (hA18);
+  - thrownbullet.cpp:633 and weapon.cpp:307, the contact normal read as `(const CVector3*)m_contacts`
+    (first member, benign).
+- **MotionKey conversion now has five users.** staticobjfactory.cpp:503, 515, 528 and 566 pass
+  `(CStaticObject::MotionFrame*)` of the on-disc keys to the CTankObject, CHierObject, CAttachableObject and
+  CStaticObject constructors. hierobject.cpp:621 (SwapOut) is the fifth. Hand-off item 3's load-time
+  conversion has to cover the factory path too.
+- **Fixed**: placement new (above); objcreate_swap, staticobjfactory's pool and placement casts,
+  bsbifunc_hierfire and bsbifunc_attach (now on the real headers); bsbifunc_aistatus (merged).
+- **Line moves for the items above** (morning line -> 0fb8217a):
+
+  | Item | Morning | Now |
+  |---|---|---|
+  | BIF macro users | bsmachin.cpp:307; bsbifunc_schedules.cpp:239, 244 | bsmachin.cpp:289; **bsbifunc.cpp:1734, 1739** (the schedules unit is merged) |
+  | CDMesh rebase | dmesh.cpp:324-329 | dmesh.cpp:291, 295 |
+  | WeaponProperties index | weaponfactory.cpp:408, 414, 417, 423 | weaponfactory.cpp:384, 390, 393, 399 |
+  | CMSHMatBin in place | staticmesh.cpp:476, 485 | staticmesh.cpp:438 |
+  | `offsetPtr` through `GAME_PTR32(void)` | compartment_init.cpp:357, 390; staticmesh.cpp:495 | compartment_init.cpp:280, 313; staticmesh.cpp:457. compartment.cpp:334, 367 compile the same code as file duplicates. |
+  | MotionKey | hierobject.cpp:769 | hierobject.cpp:621, plus staticobjfactory (above) |
+  | script stack | bsbifunc_mpplayer.cpp:77; bsbifunc_random.cpp:108 | :74; :89 |
+
+  The other lines in items 1-6 above are unchanged.
+
+### 5. Merges, ownership and the source list
+
+- **player.cpp is one unit** (mH2, d78e63a7). 30 fragment units (player_begincrouch .. player_weapon) are
+  gone. `player` owns the file's statics (made `static` again), `__vt__13CPlayerObject` and the .rodata.
+  The eight `player_weapon_*` units are a different file and stay.
+- **bsbifunc.cpp's tail is the `bsbifunc` unit** (mG, 30b11b72): shake, reload, events, playercoll,
+  collision, ground, aistatus, movewalk, obstacle, coverleave, orient, coverpoint, cover, coverstart,
+  astar, aim, choosetarget, ai, schedules and the old __sinit unit. The schedule statics (BSSchedule,
+  PopUpMessage, CScreenFlash, the hint and prompt buffers) are real objects with constructors. Runs A/B
+  (66 units) are still fragments, split by rows 89 and 90.
+- **compartment.cpp**: the unit `compartment` now places `__sinit_compartment_cpp`, the file's .data and its
+  .bss (36.5 KB of statics, so unowned .bss is down to 72 B). The old 192-byte unit is renamed
+  `compartment_shadows`. Every other function in src/game/compartment.cpp is a **file duplicate**
+  (decision (ch)) of the unit that places it, among them IntersectNode, DrawNodeShadows, the bins and row
+  60's DrawNode draft. A PC build that compiles whole files must take each function only from the file
+  `progress/GMFE69.port_manifest.json` names (e.g. DrawNode from research/drafts/DrawNode.80075024.cpp,
+  IntersectNode from compartment_intersect.cpp), or it gets duplicate definitions. The same applies to the
+  other stripped file duplicates under (au)/(bs) (e.g. AIFilter_soldier_dtor, input_init's IsReady).
+- **zero_fills** (decision (ca), config/GMFE69/zero_fills.json). The original linker left two duplicate weak
+  tables as zeros in place (0x128 B at 0x80183b04: ISceneNode's and IVolume's). This is image bookkeeping
+  only: the PC must not treat it as data.
+- **GameCube-only build flags, no source change for the PC**: the global inline budget
+  `-pragma "inline_max_total_size(6300)"` in the 605 GC 1.3.2 game C++ configs ((cg), fe3e9f18; not the C
+  units), player.cpp's `-inline on,deferred` (bu), `rooted_locals`, `stripped_objects`, and the land.sh,
+  commit_paths.sh and port_unit changes. None of these changes the PC source list beyond the merges above.
+- Unowned data now: `.data` 6,402 B (22 vtables), `.rodata` 7,862 B, `.bss` 72 B, `.sbss` 182 B, `.sdata`
+  317 B, `.sdata2` 5,267 B (research/tools/unowned_data.py).
+
+### 6. Still open on the port side
+
+1. The morning's items 1-6 stand: the `Ptr32<void>` specialisation; the BIF side table (users moved, see the
+   table); load-time record conversion (MotionKey now with five users); the WeaponProperties index; script
+   stack slots; disc-formats.md Q1-Q5 (unchanged today).
+2. Re-spell PC-side CVector3 member uses (section 1).
+3. Define `GAME_HOST_LIBC` in the PC build if it doesn't already (PlacementNew.h, GameVarargs.h).
+4. Drop file duplicates when compiling whole files (section 5).
+5. CShellMenu's raw save bytes and CMemoryCard's 20-byte file info; the colour words in
+   `_spritepolyvert.color`, whose includers now include `player` (pc-hazards.md).
+6. Own views that are left: 107 of 941 units still declare 213 private copies of 85 class names that a
+   shared header defines (CVector3 11, fast_vec 10 ...; docs/PortReadiness.md step 3). Each of them can
+   disagree with the header on the PC.

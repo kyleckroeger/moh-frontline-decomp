@@ -25,6 +25,18 @@ that has a shared header (step 3). Every loaded file format has its on-disc stru
 headers (step 5), and the source the port must treat specially is listed in
 `research/notes/pc-hazards.md`.
 
+Afternoon of 2026-12-07 (HEAD 0fb8217a): 1,361,796 code bytes exact (96.27%), 35 functions (about
+52.6 KB) in 27 files left; 33 of the 35 drafts proven in play. Three whole-file merges changed which
+unit owns what: player.cpp (30 fragment units -> `player`), bsbifunc.cpp's tail (20 units -> `bsbifunc`)
+and compartment.cpp's static initialiser (`compartment`; the old 192-byte unit is now
+`compartment_shadows`), so there are 946 unit configs (941 with a source file). Unowned data: `.data`
+6,402 B (22 vtables among it), `.rodata` 7,862 B, `.bss` 72 B, `.sbss` 182 B, `.sdata` 317 B, `.sdata2`
+5,267 B. `include/game/` has 177 headers (88 new since the morning). Own views: 107 of 941 units still
+declare 213 copies of 85 class names that a shared header defines (step 3); the layout lint shows 53
+conflicts. `CVector3` now keeps its components in a union (question 17 (B)): every member access is
+spelled `v.d.v[0]` instead of `v.x`, with the layout and mangled names unchanged. What the port has to act
+on is in `research/plans/port-handoff-2026-12-07.md`, "Afternoon update".
+
 A PC build compiles source only. It can't use the original image's bytes, and it can't
 trust code that has never run. Four things decide whether it can be built, and the match
 figure measures none of them directly.
@@ -674,6 +686,37 @@ units may keep a file-private CVector3/CMatrix, 2026-11-13 ruling), and generic 
 `list`/`vector` may also match unrelated local structs. This count is not comparable with the
 2026-11-09 "794 files" figure, which counted every class, drafts included.
 
+Own views left, 2026-12-07 afternoon (HEAD 0fb8217a, same method): 107 of 941 units keep at least one,
+213 copies of 85 class names in all (try_header's `research/layout/header_moves` puts it at about 210 in 82
+classes). Per class: CVector3 11, dwi::fast_vec 10, dwi::vector 8, vec_iter 7, PopUpMessage 7,
+dwi::hash_map 6, CLine3 6, CBullet 5, CRenderBin 5, CPublisher 5; 4 or fewer for each of the rest
+(CStaticObject, ISceneNode, IMovingSceneNode, CPlane and CAIFilterRealVector3 have 3 each; CMatrix and
+CPlayerObject 2, CAIFilterRealPosition 1, CScene and CPathNode 0). The layout tables are current
+(layout_lint at b9a516c3: 796 files, 0 failed, 1,126 classes, 53 conflicts: 51 member, 2 width).
+What happened in between (agents hA10..hA18, hB9..hB14, hC2..hC6; `research/notes/shared-headers.md`
+"Where ... stopped" sections, decisions (al)..(dc) in `research/plans/port-first.md`):
+- `CVector3` union storage (question 17 (B), a590eb3c): `CVector3Base { CVector3Data d; }` with
+  `CVector3Data` = `union { double pair[2]; float v[4]; CVector3XYZW c; }`. Members are spelled
+  `d.v[i]`, and Set stores through `d.c`. Size (16), alignment (8) and every mangled name are as before.
+  `research/tools/cvector3_respell.py` re-spells a file's x/y/z uses. `CMatrix` rows are `CVector3Base`.
+- Layouts settled from allocation and mangled-name evidence: CStaticObject 0x280 with a nested
+  `MotionFrame`; CTankObject 0x1000; CThrownObject 0x300; CShellMenu 6,620 B; CLightVolumeManager 24 B;
+  CAIFilterRealPosition 16 B (an unused `w`); CAIFilterRealVector3 16 B, 8-aligned, derived from it;
+  CPathNode 24 B with a three-float position (not a CAIFilterRealPosition).
+- About 88 new headers, among them CPathNode, CTankObject, CHierObject, CAttachableObject, CThrownObject,
+  CLight, CCompartment, CWorldObject, CWorldVolume, CShellMenu, CMemoryCard, CViewport, CFrustum,
+  IVisitor, SubjectEvent, the BSGO_* object headers and PlacementNew.h (placement new behind
+  `GAME_HOST_LIBC`, so the PC takes it from `<new>`).
+- Key-function and weak-copy placement follow the original (decisions (y), (bl), (bc), (bm)/(bp)):
+  CRenderBin's IsUsed is declared only (defined in compartment_shadowbins). Inline bodies that other
+  includers inline stay in the headers.
+- Still open: views waiting on file merges ((bl)/(bc)/(cj): skybox, bsbifunc_mmg, csg_volume,
+  volume_query_test, the compartment_* bins, box_ivolume, cdbgeom*, debug_picker,
+  particlesystem_texturebin_dtor); bsbifunc.cpp runs A/B (64 units, split by rows 89 and 90); views
+  whose code differs on the header (bsbifunc_makenoise_bi, box_testtriangle, alarm,
+  Soldier_object_attach, world_volume, UserInterface_drawcompass's vertex colour); player onto
+  CThrownBullet.h (verified, not landed: needs a test-line change).
+
 Exit: every class the pure-source link compiles has one header, and the lint is clean.
 
 ## Step 4. Exact matching, re-ranked for the port
@@ -718,7 +761,8 @@ The port's source-list generator needs one generated file, not a crawl of the re
   pointers in 32-bit ints, an index stored in a pointer slot, and the like. Agents add entries in
   the landing commit.
 - The current hand-off list for the port session is
-  `research/plans/port-handoff-2026-12-07.md`.
+  `research/plans/port-handoff-2026-12-07.md` (its "Afternoon update" section lists what changed since
+  the morning).
 
 ## Order of work
 

@@ -6,7 +6,9 @@ build. Kinds: a pointer stored in a 32-bit integer (truncation), an index stored
 from a function that returns none, and 32-bit slots that the game treats as pointers.
 
 Agents add an entry in the same commit as the landing that records it (unit, file:line at that commit, why, what the
-port needs). An entry fixed later moves to "Fixed" with the commit. Line numbers below are at 886b9551 (2026-12-06).
+port needs). An entry fixed later moves to "Fixed" with the commit. Line numbers below were re-checked at 0fb8217a
+(2026-12-07 afternoon, pD2) after the day's merges and header moves; the cast table was re-scanned with
+scratch/port1/hA11/casts.py over the listed units (output in scratch/port1/pD2/casts.txt).
 
 Collected by hA9 from research/notes/shared-headers.md, research/notes/disc-formats.md and research/notes/ptr32.md.
 Loaded file formats in general (pointer fields kept 32-bit with `GAME_PTR32`, byte order) are ptr32.md's subject and
@@ -17,27 +19,27 @@ rulings 8).
 
 | Unit | Line | What | Why it is kept / what the port needs |
 |---|---|---|---|
-| bsbifunc_mpplayer | src/game/bsbifunc_mpplayer.cpp:77 | `value.i = (int)player->m_soldier;` (BIFunc_MPGetPlayerBody) | Decision (z2): the value goes into a 32-bit script stack slot (BSValueView), so no pointer-typed variable can hold it. The port needs a handle table or a Ptr32-style mapping for objects pushed on the script stack. |
-| bsbifunc_random | src/game/bsbifunc_random.cpp:108 | `**stack = (int)g_pBSObject->user->GetScriptData();` (GetMyInstanceData) | Ruling 9: same 32-bit script stack slot, holding the `void*` script data. Same fix as above. |
-| (script stack, general) | src/game/bsbifunc_random.cpp:33 and the other units' `union BSValueView` | The script interpreter's stack slots are 4 bytes (`int**` stacks). | Only the two stores above are recorded; other builtins that push object pointers have not been surveyed. |
-| bsmachin, bsbifunc_schedules | include/game/BIFFile.h:40-42; src/game/bsmachin.cpp:307; src/game/bsbifunc_schedules.cpp:239, 244 | `GAME_BIF_FUNCTION` / `GAME_SET_BIF_FUNCTION`: the BIF entry's function slot is an `unsigned int` holding a code pointer. | Ruling 8 (Q6): the slot is 32 bits in the file. The PC defines both macros first and resolves the slot through a side table indexed by entry (port hand-off). |
-| dmesh | src/game/dmesh.cpp:294, 298 | CDMesh::Init rebases `part->m_vertices` through `(int)` and each vertex's first word with `*vertex += (unsigned long)this`. | Indexing the record instead changes Init's registers (disc-formats.md, CDMesh). Port hand-off: convert the vertices from CDMeshVertexRecord at load so this rebase never runs on a 64-bit pointer. |
+| bsbifunc_mpplayer | src/game/bsbifunc_mpplayer.cpp:74 | `value.i = (int)player->m_soldier;` (BIFunc_MPGetPlayerBody) | Decision (z2): the value goes into a 32-bit script stack slot (BSValueView), so no pointer-typed variable can hold it. The port needs a handle table or a Ptr32-style mapping for objects pushed on the script stack. |
+| bsbifunc_random | src/game/bsbifunc_random.cpp:89 | `**stack = (int)g_pBSObject->basic->GetScriptData();` (GetMyInstanceData) | Ruling 9: same 32-bit script stack slot, holding the `void*` script data. Same fix as above. |
+| (script stack, general) | src/game/bsbifunc_random.cpp:32 and the other units' `union BSValueView` | The script interpreter's stack slots are 4 bytes (`int**` stacks). | Only the two stores above are recorded; other builtins that push object pointers have not been surveyed. |
+| bsmachin, bsbifunc | include/game/BIFFile.h:40-42; src/game/bsmachin.cpp:289; src/game/bsbifunc.cpp:1734, 1739 (BSInitBIFuncs; bsbifunc_schedules was merged into the bsbifunc unit, mG 30b11b72) | `GAME_BIF_FUNCTION` / `GAME_SET_BIF_FUNCTION`: the BIF entry's function slot is an `unsigned int` holding a code pointer. | Ruling 8 (Q6): the slot is 32 bits in the file. The PC defines both macros first and resolves the slot through a side table indexed by entry (port hand-off). |
+| dmesh | src/game/dmesh.cpp:291, 295 | CDMesh::Init rebases `part->m_vertices` through `(int)` and each vertex's first word with `*vertex += (unsigned long)this`. | Indexing the record instead changes Init's registers (disc-formats.md, CDMesh). Port hand-off: convert the vertices from CDMeshVertexRecord at load so this rebase never runs on a 64-bit pointer. |
 | sbremove | src/ea/sbremove.c:18, 54 | `SNDPLATFORM_memfree(int, unsigned int)` gets the bank slot's `samples` pointer through `(unsigned long)`. | The declaration has a 32-bit address parameter (SNDPLATFORM is platform code the port replaces); `unsigned long` is also 32 bits on Win64. |
-| stpparse | src/ea/stpparse.c:24-25, 140-143 | The patch parser's tag tables `int tagvalue[38]`, `int tagdata[38]` hold tag data pointers; the header fields (+0x20, +0x24, +0x2c, +0x30, `extra`, `envelope`) get `tagdata[n] + tagvalue[n]`. | Typing them as pointers needs the voice record (stagpat's SNDVOICEVIEW, run time) on a shared header first (disc-formats.md, sound banks). |
+| stpparse | src/ea/stpparse.c:24-25, 140-149 | The patch parser's tag tables `int tagvalue[38]`, `int tagdata[38]` hold tag data pointers; the header fields (+0x20, +0x24, +0x2c, +0x30, `extra`, `envelope`) get `tagdata[n] + tagvalue[n]`. | Typing them as pointers needs the voice record (stagpat's SNDVOICEVIEW, run time) on a shared header first (disc-formats.md, sound banks). |
 | UISStack | src/game/UISStack.c:21-30 | `UISParam_t`, the UI script interpreter's 4-byte stack slot, is a union of `long` and pointers. | A run-time structure, not a file format (disc-formats.md, UIStudio): on the PC the slot grows to 8 bytes; any code that steps or stores it as 4 bytes is wrong there. Not surveyed further. |
-| UIStudio | src/game/UIStudio.c:72, 110 | Run-time records holding pointers into the loaded screen data (UISScreen_t, UISRateFnc_t's `pc`, UISInfo_t). | Not converted (disc-formats.md, UIStudio): they point into a file image whose offsets are 32-bit. |
+| UIStudio | src/game/UIStudio.c:72, 109, 139 | Run-time records holding pointers into the loaded screen data (UISScreen_t, UISRateFnc_t's `pc`, UISInfo_t). | Not converted (disc-formats.md, UIStudio): they point into a file image whose offsets are 32-bit. |
 
 ## Indices stored where a pointer lives
 
 | Unit | Line | What | Why it is kept / what the port needs |
 |---|---|---|---|
-| weaponfactory | src/game/weaponfactory.cpp:425, 431, 434, 440 | LoadWeaponObjects stores a record index or -1 in WeaponProperties +0x28 `mesh` through `(CStaticMesh*)j`, then reads it back with `(int)props[i].mesh` before storing the real mesh. | The slot is `GAME_PTR32(CStaticMesh)` (include/game/WeaponProperties.h:34): an index is not an address, so Ptr32's mapping breaks it. Port hand-off: keep the index in a side array, or resolve the meshes before storing (disc-formats.md, WeaponProperties). |
+| weaponfactory | src/game/weaponfactory.cpp:384, 390, 393, 399 | LoadWeaponObjects stores a record index or -1 in WeaponProperties +0x28 `mesh` through `(CStaticMesh*)j`, then reads it back with `(int)props[i].mesh` before storing the real mesh. | The slot is `GAME_PTR32(CStaticMesh)` (include/game/WeaponProperties.h:34): an index is not an address, so Ptr32's mapping breaks it. Port hand-off: keep the index in a side array, or resolve the meshes before storing (disc-formats.md, WeaponProperties). |
 
 ## Pointers passed as 32-bit values
 
 | Unit | Line | What | Why it is kept / what the port needs |
 |---|---|---|---|
-| anim_callback_weapon | src/game/anim_callback_weapon.cpp:273 | weapon_cb compares its `void* weapon` argument to the plug-in record's `unsigned int weapon` with `(unsigned int)weapon`. | The callback's user argument carries a weapon value through a `void*` (the AnimFile.h plug-in field is 32 bits). Harmless if it is an id; wrong if a pointer reaches it. |
+| anim_callback_weapon | src/game/anim_callback_weapon.cpp:265 | weapon_cb compares its `void* weapon` argument to the plug-in record's `unsigned int weapon` with `(unsigned int)weapon`. | The callback's user argument carries a weapon value through a `void*` (the AnimFile.h plug-in field is 32 bits). Harmless if it is an id; wrong if a pointer reaches it. |
 
 ## Casts that assume a base class at offset 0
 
@@ -56,19 +58,27 @@ static_obj_commit (CPlayerObject; its cast is now the implicit upcast), bsbifunc
 bsbifunc_mountedmg, bsbifunc_obstacle (CStaticObject).
 Later (hA13): scene's SetWorld (CWorldObject, now game/CWorldObject.h; implicit upcasts); objcreate_thrown's
 BSGO_Destructable store (CThrownObject derives from CStaticObject: implicit upcast).
+Later (hB12..hA18, found gone by pD2's re-scan at 0fb8217a): objcreate_swap (CTankObject.h/CHierObject.h),
+staticobjfactory's `(CStaticObject*)new (slot) CTankObject/CHierObject/CAttachableObject` and pool-slot views (now the
+real classes), bsbifunc_hierfire, bsbifunc_attach (CAttachableObject.h), bsbifunc_aistatus (merged into bsbifunc).
+Not listed (script and file records, not class hierarchies): bsbifunc.cpp:839, 845, 877 and objcreate_swap.cpp:205 view
+a `MOH_core_Struct` as a larger script record (`PlacementView`, `MOH_tank_Struct`), and the TLTPair -> resource record
+casts of LevelFileContents.h:51 (disc-formats.md, ptr32.md).
 
 | Unit | Line | Cast | Why it is kept / what the port needs |
 |---|---|---|---|
-| static_obj_commit, static_obj_setlight | src/game/static_obj_commit.cpp:201; src/game/static_obj_setlight.cpp:207 | `(IMovingSceneNode*)m_attachedLight` (CLight) | No shared CLight.h yet (its own views live in light.cpp and ~10 bsbifunc units). |
-| static_obj_setlight, AITankDoodad, bsbifunc_hierfire | src/game/static_obj_setlight.cpp:252-253; src/game/AITankDoodad.cpp:54; src/game/bsbifunc_hierfire.cpp:119 | `(ISceneNode*)AsHierTankObject()`, `(CHierObject*)tank` (CTankObject) | No shared CTankObject.h/CHierObject.h (views in Tank_object, hierobject, weapon). |
-| objcreate_swap | src/game/objcreate_swap.cpp:388-393, 476-485 | `(CStaticObject*)` / `(ISceneNode*)` of a CHierObject* (line 485 stores it as BSGO_Tank::m_node, hA13) | Same: CHierObject is forward-declared only. |
-| staticobjfactory | src/game/staticobjfactory.cpp:586-613, 639 | `(CStaticObject*)new (slot) CTankObject/CHierObject/CAttachableObject(...)`, `(CStaticObject*)` of a CThrownObject* | The file's own byte-array views of the derived classes (no base declared); the pool slot views (StaticObjectSlotView etc.) read `m_link` at +0x24 the same way. |
-| bsbifunc_attach | src/game/bsbifunc_attach.cpp:131, 142, 159, 213 | `(CAttachableObject*)node` (ISceneNode*) | Its CAttachableObject is a file-local view (attachobject.cpp defines the class; no shared header). |
-| Soldier_object_cleanup, Soldier_object_draw | src/game/Soldier_object_cleanup.cpp:305-306; src/game/Soldier_object_draw.cpp:58-59, 91, 93 | `(ISceneNode*)` / `(CStaticObject*)` of a CWeapon* and back | CWeapon.h exists; these units only forward-declare it (hB line's units). |
-| bsbifunc_aistatus, hierobject | src/game/bsbifunc_aistatus.cpp:132; src/game/hierobject.cpp:688 (hA12) | `(ISceneNode*)` of a CAnimObject* | CAnimObject.h exists; these units forward-declare it (hB line). |
-| hierobject | src/game/hierobject.cpp:769 (hA12) | `(CStaticObject::MotionFrame*)motion->keys` | SwapOut points m_keys at MotionData.h's on-disc MotionKey records, read in place as CStaticObject's nested runtime MotionFrame (same 32-byte layout: CVector3 + CQuaternion). Unrelated types; on the PC the keys must be byte-swapped/converted at load (disc-formats.md). |
-| thrownbullet, weapon | src/game/thrownbullet.cpp:1148, 1197; src/game/weapon.cpp:468, 519 | `(ISceneNode*)` of a CPlayerObject* | thrownbullet keeps its own ISceneNode view; weapon forward-declares CPlayerObject (hB line's units). |
+| static_obj_commit, static_obj_setlight | src/game/static_obj_commit.cpp:201; src/game/static_obj_setlight.cpp:91 | `(IMovingSceneNode*)m_attachedLight` (CLight) | CLight.h exists since hB11 (8 units on it); these two units don't include it yet (CLight is forward-declared). |
+| CThrownBullet.h (all includers: weapon, static_obj_setlight, thrownbullet, ...) | include/game/CThrownBullet.h:63 | `GetAttachedLight() { return (CLight*)m_light; }` of an `ISubject*` | The header forward-declares CLight. Right while ISubject sits at offset 0 of CLight (single-inheritance chain, RTTI); a static_cast once CLight.h is included there. (pD2 re-scan) |
+| static_obj_setlight | src/game/static_obj_setlight.cpp:136-137 | `(ISceneNode*)AsHierTankObject()` (CTankObject) | CTankObject.h exists since hB12; the unit doesn't include it. |
+| AITankDoodad | src/game/AITankDoodad.cpp:61 | `((CAITankObject*)filter->m_aiObject)->Init()` of a CAIObject* | The unit's own CAITankObject view (line 14) declares no base; no shared CAITankObject.h. The `(CHierObject*)tank` cast of the earlier list is gone (CTankObject.h). (pD2 re-scan) |
+| Soldier_object_cleanup, Soldier_object_draw | src/game/Soldier_object_cleanup.cpp:303-304; src/game/Soldier_object_draw.cpp:58-59, 91, 93 | `(ISceneNode*)` / `(CStaticObject*)` of a CWeapon* and back | CWeapon.h exists; these units only forward-declare CWeapon. |
+| Soldier_object_cleanup | src/game/Soldier_object_cleanup.cpp:373-374 | `(CAnimatedSphereView*)sphere`, `(CAnimatedVolume*)sphere` of a CVolSphere* | The unit's own CAnimatedSphereView (line 96) reaches the animated sphere's `m_owner`; the volume allocator returns the animated volume typed as CVolSphere. Right only while the sphere is the animated volume's base at offset 0. (pD2 re-scan) |
+| hierobject | src/game/hierobject.cpp:540 | `(ISceneNode*)other->AsAnimObject()` (CAnimObject*) | CAnimObject.h exists; the unit forward-declares CAnimObject. (bsbifunc_aistatus's cast of this kind went with the bsbifunc tail merge; the merged unit has none.) |
+| hierobject, staticobjfactory | src/game/hierobject.cpp:621 (SwapOut); src/game/staticobjfactory.cpp:503, 515, 528, 566 (the CTankObject/CHierObject/CAttachableObject/CStaticObject constructors' last argument) | `(CStaticObject::MotionFrame*)motion->keys`, `(CStaticObject::MotionFrame*)t->m_motionData->...` | m_keys is pointed at MotionData.h's on-disc MotionKey records, read in place as CStaticObject's nested runtime MotionFrame (same 32-byte layout: CVector3 + CQuaternion). Unrelated types; on the PC the keys must be byte-swapped/converted at load and m_keys pointed at the converted copy (port hand-off, decision (az)). staticobjfactory's four casts were found by the pD2 re-scan. |
+| thrownbullet, weapon | src/game/thrownbullet.cpp:899, 948; src/game/weapon.cpp:362, 413 | `(ISceneNode*)` of a CPlayerObject* | Both units only forward-declare CPlayerObject. |
+| thrownbullet, weapon | src/game/thrownbullet.cpp:633; src/game/weapon.cpp:307 | `(const CVector3*)collision.m_contacts` (SClsnContact*) | Reads the first contact's `m_normal` (SClsnContact +0x00, a CVector3). First-member access: right on the PC too; listed so a port rewrite can spell it `m_contacts[0].m_normal`. (pD2 re-scan) |
 | AIFilter_linechecks, AIFilter_collisiondist, static_obj_pathbegin | src/game/AIFilter_linechecks.cpp:114, 135; src/game/AIFilter_collisiondist.cpp:115; src/game/static_obj_pathbegin.cpp:116, 129, 138 (hA17) | `*(const CVector3*)&position` / `*(CVector3*)&next` of a CAIFilterRealPosition | Unrelated types: the 16-byte AI position (x, y, z, unused w) read as a CVector3 (four floats in its union). Same layout on the PC as long as both stay four floats; the original's code copies it as two doubles, so the source can't use a converting constructor. |
+| CAIFilterRealVector3.h (all includers) | include/game/CAIFilterRealVector3.h:24, 26 | copy constructor and operator= copy through `*(CVector3Data*)this = *(const CVector3Data*)&o` | The 16-byte position copied as CVector3's union (two doubles). Same layout on the PC (both 16 bytes, no vtable); strict-aliasing only. (pD2 re-scan) |
 | bsbifunc_makenoise | src/game/bsbifunc_makenoise.cpp:82-83 (hA18) | `*(CAIFilterRealPosition*)&p = *(const CAIFilterRealPosition*)&position` and back (CVector3 <-> CAIFilterRealPosition) | Unrelated classes, x/y/z at +0/+4/+8 in both (also on the PC); the copy through CAIFilterRealPosition's operator= keeps the original's float-by-float order, which the shared CVector3 (union copy) doesn't. Strict-aliasing only; a port may write a member-wise copy. |
 
 ## Saved or shared records whose layout the PC changes
@@ -82,7 +92,7 @@ BSGO_Destructable store (CThrownObject derives from CStaticObject: implicit upca
 
 | Unit(s) | Where | What | Port needs |
 |---|---|---|---|
-| ConfigGC, Moh2, Pause, ShellMenu_update, player_draw, sprite (CSprite::Link reads `((const CColor*)&vert.color)->r`..`a`, src/game/sprite.cpp:343-344, hA16), player_weapon_draw, pumhandler, TibPolygon_process, UserInterface_bulletstats/_draw/_radar/_score | include/game/_spritepolyvert.h (`unsigned long color`, +0x14) | The vertex colour is one word so that the vertex tables can be aggregates (`{u, v, x, y, z, 0x80808040}`); CSprite::DrawPoly reads it as the bytes r, g, b, a (sprite.cpp's CColor). On the GameCube 0x80808040 is r=g=b=0x80, a=0x40; little-endian it is a=0x80, r=0x40. TibPolygon_process writes the bytes through `(unsigned char*)&color` and the UserInterface units through `(CColor*)&color` (the same bytes on both). | Write the initialisers byte-order-independent (a CColor, or a macro packing r, g, b, a for the host), or have the PC DrawPoly read the word as 0xRRGGBBAA. (hB10) |
+| ConfigGC, Moh2, Pause, ShellMenu_update, player (was player_draw; merged into player.cpp, mH2 d78e63a7), sprite (also its `PolyVertWords` word view of the vertex, src/game/sprite.cpp:252) (CSprite::Link reads `((const CColor*)&vert.color)->r`..`a`, src/game/sprite.cpp:333-334, hA16), player_weapon_draw, pumhandler, TibPolygon_process, UserInterface, UserInterface_bulletstats/_draw/_radar/_score/_timestamp (includers at 0fb8217a) | include/game/_spritepolyvert.h (`unsigned long color`, +0x14) | The vertex colour is one word so that the vertex tables can be aggregates (`{u, v, x, y, z, 0x80808040}`); CSprite::DrawPoly reads it as the bytes r, g, b, a (sprite.cpp's CColor). On the GameCube 0x80808040 is r=g=b=0x80, a=0x40; little-endian it is a=0x80, r=0x40. TibPolygon_process writes the bytes through `(unsigned char*)&color` and the UserInterface units through `(CColor*)&color` (the same bytes on both). | Write the initialisers byte-order-independent (a CColor, or a macro packing r, g, b, a for the host), or have the PC DrawPoly read the word as 0xRRGGBBAA. (hB10) |
 
 ## Functions whose result is read but which return nothing
 
@@ -90,6 +100,11 @@ None open. CAnimObject::SetAnimationState (decision (af)) is declared `long` and
 original leaves in r3 (hB7, 674f2653).
 
 ## Fixed (no longer hazards)
+
+- Placement `operator new` defined without a guard in 11 units (a redefinition against the host's `<new>` on the PC):
+  include/game/PlacementNew.h holds the one copy behind `GAME_HOST_LIBC` (the PC defines it and gets `<new>`); alarm,
+  AnimObjFactory, compartment_init, dmesh, light, objcreate_swap, scene_list_reserve, staticmesh, staticobjfactory,
+  UserInterface_init, world_volume include it (hB12, 08be8da1).
 
 - player_weapon_object_head's `(CAnimObject*)this` casts: the unit is on CPlayerWeaponObject.h (derived from
   CAnimObject), so they are upcasts now (hB9, decision (ar)).
