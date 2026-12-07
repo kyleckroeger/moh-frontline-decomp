@@ -2316,3 +2316,15 @@ Left for the next hA agent (details: scratch/port1/hA9/notes.md):
   record renumbered @348/@349 -> @360/@361. header_change on CBullet.h: 10 users, animplayer FIXWEAK (it no longer
   compiles Penetrate: weak duplicate and external dropped), the rest unchanged. hearingvolume's own CStaticObject,
   IVolume, CVolSphere and CHearingVolume views are left for the hA line.
+- hB8 batch 5: objcreate_german onto CSoldierObject.h/CWeapon.h (BSObjectTriggerEvent settled bool, d85304da). Its
+  CWeapon/WeaponView/AnimDataView/SoldierAimView/CSoldierObject views are gone: SelectFirstWeapon is the header's
+  SelectWeapon(0) (same body); the aim view was the soldier reached through m_doodad.m_soldier, so CSoldierObject.h
+  gets `float m_aimLimits[4]` at +0x3fb0 (was unknown3fb0[16]) and view-only inlines SetAimDirection (m_aimOffset),
+  SetAimPitchLimits, SetAimYawLimits (ruling 11, names inferred from objcreate_german). The SetCollisionId call goes
+  through `(ISceneNode*)soldier` (decision (n): the original emitted ISceneNode's weak copy, not CAnimObject's).
+  Stripped labels relabelled against a HEAD control.
+- hB8 batch 5: AISoldierDoodad (CAISoldierDoodad's defining file) onto CMatrix.h (GetPos for its GetTranslation),
+  CAIFilterRealPosition.h (passed to FireMMG as `(CVector3&)target`, ruling 5), CWeapon.h and CSoldierObject.h, which
+  gets view-only GetCurrentWeapon/GetWeapon(int) and IsReloading/FinishReloading (in CSoldierObjectWeapons.h; names
+  inferred from AISoldierDoodad). Its CAISoldierObject view stays (no header yet). header_change on CSoldierObject.h
+  + CSoldierObjectWeapons.h: 56 users, bsbifunc_dump and player_commit relabelled, all verified.

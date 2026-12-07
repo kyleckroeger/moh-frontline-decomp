@@ -23,58 +23,14 @@ struct BSObject;
 
 
 #include "game/CVector3.h"
+#include "game/CMatrix.h"
+#include "game/CAIFilterRealPosition.h"
+#include "game/CWeapon.h"
+#include "game/CSoldierObject.h"
 
-class CAIFilterRealPosition : public CVector3 {
-};
 
-class CMatrix {
-public:
-    CMatrix() {
-        if (!s_ClassInit)
-            InitClass();
-    }
-    static void InitClass();
-    CVector3 GetTranslation() const { return *(const CVector3*)m[3]; }
 
-    float m[4][4];
-    static bool s_ClassInit;
-} __attribute__((aligned(16)));
 
-class CWeapon {
-public:
-    void DoneReloading();
-    void AddAmo(short);
-
-    unsigned char unknown000[704];
-    unsigned char m_reloading : 1;
-    unsigned char unknown2c0_1 : 7;
-};
-
-class CSoldierObject {
-public:
-    bool FireMMG(CVector3&, CStaticObject*);
-    bool FireWeapon(int, CVector3&, CVector3&, float);
-    void GetBulletEmitterMatrix(CMatrix&);
-    CWeapon* GetCurrentWeapon() { return m_weapons[m_currentWeapon]; }
-    CWeapon* GetWeapon(int i) { return m_weapons[i]; }
-    bool IsReloading() {
-        CWeapon* weapon = GetCurrentWeapon();
-        unsigned char reloading = false;
-        if (weapon)
-            reloading = weapon->m_reloading;
-        return reloading;
-    }
-    void FinishReloading(int i) {
-        if (GetWeapon(i)) {
-            GetWeapon(i)->DoneReloading();
-            GetWeapon(i)->AddAmo(20);
-        }
-    }
-
-    unsigned char unknown0000[16400];
-    CWeapon* m_weapons[25];
-    int m_currentWeapon;
-};
 
 
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
@@ -109,7 +65,7 @@ void CAISoldierDoodad::FireMMGAtCurrentTarget(CStaticObject* gun) {
     filter->GetTargetGuessPosition(target);
     if (m_soldier->IsReloading())
         m_soldier->FinishReloading(m_soldier->m_currentWeapon);
-    if (m_soldier->FireMMG(target, gun))
+    if (m_soldier->FireMMG((CVector3&)target, gun))
         ((CAISoldierObject*)filter->m_aiObject)->m_flags |= 1;
 }
 
@@ -123,7 +79,7 @@ void CAISoldierDoodad::FireAtCurrentTarget(float spread) {
     CMatrix emitter;
     m_soldier->GetBulletEmitterMatrix(emitter);
     CVector3 origin;
-    origin = emitter.GetTranslation();
+    origin = emitter.GetPos();
     CVector3 direction;
     direction.x = target.x - origin.x;
     direction.y = target.y - origin.y;

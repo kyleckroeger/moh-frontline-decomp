@@ -103,6 +103,16 @@ public:
     // Inferred (ruling 11, decision (ac); name inferred from player_weapon): no symbol. SwitchWeapon without the
     // hand bit in the slot; defined in game/CSoldierObjectWeapons.h with SwitchWeapon.
     inline void SelectWeapon(int index);
+    // Inferred (ruling 11; names inferred from objcreate_german): no symbol. The aim offset and its limits.
+    void SetAimDirection(CVector3 d) { m_aimOffset = d; }
+    void SetAimPitchLimits(float lo, float hi) { m_aimLimits[0] = lo; m_aimLimits[1] = hi; }
+    void SetAimYawLimits(float lo, float hi) { m_aimLimits[2] = lo; m_aimLimits[3] = hi; }
+    // Inferred (ruling 11; names inferred from AISoldierDoodad): no symbol. The current weapon, a slot's weapon,
+    // whether the current weapon is reloading, and finishing a slot's reload (20 rounds added).
+    CWeapon* GetCurrentWeapon() { return m_weapons[m_currentWeapon]; }
+    CWeapon* GetWeapon(int i) { return m_weapons[i]; }
+    inline bool IsReloading();
+    inline void FinishReloading(int i);
     // Inferred (ruling 11; name inferred from bsbifunc_grenade): no symbol. The weapon in a slot, the current one
     // for a negative index.
     CWeapon* GetSlotWeapon(int index) {
@@ -130,7 +140,7 @@ public:
     CAnimMorph m_head;                      // +0x3170
     CMatrix m_aimMatrix;                    // +0x3f60
     CVector3 m_aimOffset;                   // +0x3fa0
-    unsigned char unknown3fb0[16];
+    float m_aimLimits[4];                   // +0x3fb0 pitch low/high, yaw low/high (objcreate_german)
     bool m_floatingBoneAttached;            // +0x3fc0
     unsigned char unknown3fc1[3];
     CStaticObject* m_floatingObject;

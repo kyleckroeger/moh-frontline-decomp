@@ -77,4 +77,18 @@ inline void CSoldierObject::SelectWeapon(int index) {
         ((CAIFilterSoldierObject*)m_doodad.m_filter)->UpdateManualUpdateVars();
     SetBulletEmitter(m_weapons[m_currentWeapon], bone);
 }
+inline bool CSoldierObject::IsReloading() {
+    CWeapon* weapon = GetCurrentWeapon();
+    unsigned char reloading = false;
+    if (weapon)
+        reloading = weapon->reloading;
+    return reloading;
+}
+
+inline void CSoldierObject::FinishReloading(int i) {
+    if (GetWeapon(i)) {
+        GetWeapon(i)->DoneReloading();
+        GetWeapon(i)->AddAmo(20);
+    }
+}
 #endif

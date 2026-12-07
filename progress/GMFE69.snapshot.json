@@ -388,7 +388,7 @@
     "src/game/AIObject_weak.cpp": "6049718da7e2df852a423c6b60b084046ea74ba02de9549a9dc48b505f7521f4",
     "src/game/AIPlayerDoodad.cpp": "4420146c24a176144a636b9a7f4f0057e89964bde26d717e56bb94f7c78f6d9f",
     "src/game/AIPlayerObject.cpp": "a3e5acbbedeb213c89604903e8b2dd8848efc04ff3982d9264f34c60707f7e00",
-    "src/game/AISoldierDoodad.cpp": "3bfe0bd0b3c3defe82aab72cd0676660cb364d35ede6cdca3df3229f00b2e528",
+    "src/game/AISoldierDoodad.cpp": "2f549345b52520262fe0fc66c3bc9266d096356f4a988dcacc5145bf7762110b",
     "src/game/AISoldierObject.cpp": "09a01e75751abf7ff78e9548a153c0eeee73eb0ea32170754f0f05860d594aeb",
     "src/game/AISplinePath.cpp": "8e6d4d6ebd566c7e4d22e9f943bbd85f9078a27919d4086f37510141f97ed61b",
     "src/game/AISplinePath_astar.cpp": "a6c368d89202fa5ea224dccc0aa96cd2fde8947c663a73b0795a706a9ef0c94f",
@@ -771,7 +771,7 @@
     "src/game/objcreate_createplayer.cpp": "480172e33de77d8e276f8b798624b68cdf20087e15f3d0c921034dccfaafb277",
     "src/game/objcreate_destroy.cpp": "f55d0137206ee0a80b961273cc961f37132be608940668ffbe03e06a9a10846c",
     "src/game/objcreate_dump.cpp": "a243da1802dbeac6c4215f3509df5f3fbb3cbfa9a00d6e2db1085548519004c8",
-    "src/game/objcreate_german.cpp": "687812f419965f9196b4ebce3a5f36e6d4ed673d4d1a1ea6843a0348fcc2c6c6",
+    "src/game/objcreate_german.cpp": "128cdaa7f2d092c04e5660096b98cb7d11ac6684fd78d253af9b02bb3431e441",
     "src/game/objcreate_nonvis.cpp": "f4372dcd7ff818d4143d4b98b3a690f68e6fe46efb9c44bd9963bc52fab2deaf",
     "src/game/objcreate_playerscript.cpp": "d3681c9f3eeba80156a23c349866d5c41172f659a275c80c02ca7cff786e77fa",
     "src/game/objcreate_setscript_anim.cpp": "ace41908a3beba7b5e8c650e2a9e2945dea2965930dc28415fd0a95449058f28",
@@ -1325,8 +1325,8 @@
     "include/game/CRenderBin.h": "28e4ad13baa8d407eccb32f79092b597ae26231207711b6399185ada17f67b49",
     "include/game/CScene.h": "7cbf50f03acb5e0341eacd56fa49c425404d9b89345a4aaf022cd2297ab3b378",
     "include/game/CScreen.h": "081a035fc730c4da9a451e5c01c6ff38a9f5fbd8431951b5037d3986c474654a",
-    "include/game/CSoldierObject.h": "34b52788e1e43e1b6eb8950da44b11953aa7f43a4e1c363827684253dbe1f619",
-    "include/game/CSoldierObjectWeapons.h": "ffee50d39158513af3440d3c3e4d5d38a7fe6b3eccec14d4a13145c4c5270cc0",
+    "include/game/CSoldierObject.h": "c4b5d9c42f04e59d2005319044db563c318ac1dea16b66668de02b1c33773947",
+    "include/game/CSoldierObjectWeapons.h": "21c8160eae24692814ef3c97119c13c66dadd095648a999fc92676a54ce08f9f",
     "include/game/CSprite.h": "711b587390edc756ca930d6a9fc2b3647e38cd9510b15e6a8ccd0d4e13292695",
     "include/game/CStaticMesh.h": "fb27645c945c1562b558f79b3dfc07d3b34bf52e0d9e465ac2d4ad854e16f6c0",
     "include/game/CStaticObject.h": "5d11fcc0cac3d3282f5be52d0476848a8f5698dda3ae64197123f8604bc6fb66",
@@ -1836,7 +1836,7 @@
     "config/GMFE69/bsbifunc_death.json": "4b4c10c77130d0b293cbd98014c2af59cece493588d1d407ffad7cffcb356fbb",
     "config/GMFE69/bsbifunc_debug.json": "7e207df2a3c16ce1f5442e2843954bd07dcd3e91ffdf334ecc2023012955967d",
     "config/GMFE69/bsbifunc_distance.json": "2fba2ecb88f5244fd3f2bcc0a7e8a5f7d6f96d793c3b20bc827f8b6c381cc8b3",
-    "config/GMFE69/bsbifunc_dump.json": "2ae57c52ab7bd94b1581b105e4c595cf1acaa69669b23a4abee688ce4969eced",
+    "config/GMFE69/bsbifunc_dump.json": "3b62403fa1346708d7d3c3ab249ee95cfa53f225f644d024587c211bffdd14b4",
     "config/GMFE69/bsbifunc_endsound.json": "e771da1d90cee00a28e086bd867f248b607536efed6ecb956e0e5e4ab5638751",
     "config/GMFE69/bsbifunc_events.json": "9b103c145369c392d459fd8f5568531cf52de1be54f87d893d2a96b97c45068d",
     "config/GMFE69/bsbifunc_explosion.json": "53c4c550bc47cd2a0b8f1ff7c515d7235252a5d3ebe9b39d7237ee3fb9b57d9c",
@@ -2139,7 +2139,7 @@
     "config/GMFE69/objcreate_createplayer.json": "7f5fab468cb4d1903b433c9553fbaa9c0d14f5d3b44aceb7a175c21d44c30da3",
     "config/GMFE69/objcreate_destroy.json": "678e6eccc7bed6957e4d4b217e3f62c339d43a3dad7db243cc12c905aa6c87f2",
     "config/GMFE69/objcreate_dump.json": "078b19cf51b87f20d1dd668e6185817a0ba9e7f939dabc26136340dcb62aae56",
-    "config/GMFE69/objcreate_german.json": "2487f16928bed67a2eba0586d5681dc3875f35daae4761bce135489d9bc75560",
+    "config/GMFE69/objcreate_german.json": "1120411367864a4b5581b741d5334f4d2c2a3ab55a5441e8c9e147635699feee",
     "config/GMFE69/objcreate_nonvis.json": "b52957e65ce3c9358c7dd879e4744a75b0bae330d0cd22a1306acc515e2ba23f",
     "config/GMFE69/objcreate_playerscript.json": "7f7c40f0d50a1ea691f3c15e5d6009c2a8c4179b9833d111f26fdcc64a606710",
     "config/GMFE69/objcreate_setscript_anim.json": "98fa831afecabb1f604d6fd9127756aea9c0c1128eab78ece3b45f3d83e82f23",
@@ -2190,7 +2190,7 @@
     "config/GMFE69/player_beginupdate.json": "0148e48a553e7646378a904beac98a944dda07cc8603303f45ca58a87103b7c6",
     "config/GMFE69/player_bounds.json": "670b43a88c0f3aef640be5a21dea567f210618b1659277302c02266e98c10cfb",
     "config/GMFE69/player_bullet.json": "2f7506c86f8b130734ef21eba38021164191f08c9b868ae820d96a25dc92696c",
-    "config/GMFE69/player_commit.json": "0a8a98a0392d4b5da7432892e480da7f16ca67ee31a7573e756daf795df7fe67",
+    "config/GMFE69/player_commit.json": "390f07a5e51e3006a67d9e6621258cc0c129feb67c64a9f9f98ae7ee31a74767",
     "config/GMFE69/player_constrain.json": "78636cf5ccfa2de994603c67c2696704b64093c4628d4eca77803d3068fc948a",
     "config/GMFE69/player_crouch.json": "d583995a2d40acd4d04baa9b0b7e8d4ca2f4f72f9fe6ce7f778d27530ee736ae",
     "config/GMFE69/player_ctor.json": "a664c382f8c1d9480209b6a743e541128331320ce611d11713e59087ff609ead",
@@ -18416,8 +18416,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "738107ca2079c44275e0e3362a611379ad098e62b2ac22ba3fe6624097a3fff9",
-      "linked_sha256": "cdc0f19fb8f5c4d7bc0ba9b200bf18eba0236b99fe0ca1501d31bef20619350d"
+      "object_sha256": "4b77eef55455055e2b52b30e45e5ef33874272464fd72069aff1fd1ecfd42d0c",
+      "linked_sha256": "7485c4470749658d654ea3c6f1a138bc20ff3ff8849e0b69439b7ffc59b2aa77"
     },
     {
       "id": "AISoldierObject",
@@ -18654,8 +18654,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "fc6a5f59ac1921a47ebe8911e5c29044f9276e3dcf2f518874de1e6266fafb22",
-      "linked_sha256": "6cf8286ff8a46f1645d699a9b21e0f2e3e98336ed4f9368792065167e5e556f7"
+      "object_sha256": "546571d0b160e23e4b73309b4d9959398684aee2819d7a6832f491dafc5bd784",
+      "linked_sha256": "bc7e1eb03803c8c1d22f58e3be01699aa472247c5bf2bb2c7153dd70dc1f0c58"
     },
     {
       "id": "world_object",
@@ -21461,8 +21461,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "cedae40237174769b4b92a899fde4cd0255b412204fd44953c22a68163bb9048",
-      "linked_sha256": "2094c5ef8b0460b90c159849d358715ffc64071422032039ca92a5df7d775fa0"
+      "object_sha256": "0568092de3ef3419e9ec201dfc3b4f3e9723784e6b58ab23d4d56a163f1f100e",
+      "linked_sha256": "a7bcabb875fef919f6905b2328ca0849963a4db1dec3ad42020c47300927eae8"
     },
     {
       "id": "msghndlr",
@@ -22940,8 +22940,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "cffd44905a8609a99d6b10940d44db72da92205abf6b034e001e95ab22f6cd76",
-      "linked_sha256": "b5338c2266e6b5dc9b7c70856997d28bf096ad59ad1371e7f8656997a6d731ea"
+      "object_sha256": "ef0ca1ae626991ec07ae00214051af6c7be8d1f9f703759ec657161523d62dfe",
+      "linked_sha256": "01a76b4caea9ca8f0d0b410955dcd6e18dd486eb50ffc443b4fe4c6e15cff763"
     },
     {
       "id": "objcreate_volumes",
@@ -23759,8 +23759,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "7228bddeec77510e3906d051d0d719664992465d78a321b8967f94f0e8f27cc1",
-      "linked_sha256": "243fca3156ab9e748914a5c1a28bb4dbff6d38aa3f54ca99fffa6426493a3b03"
+      "object_sha256": "ac9c233b2f386c0fb5e259c49b968df3940ce7763837df4aec897edea4630d1a",
+      "linked_sha256": "08e3e5bf87c4d38b8932c4fcd0108d454f562e2d10ef14fd04547815237a34ec"
     },
     {
       "id": "bsbifunc_melee",
@@ -23798,8 +23798,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "b689914779065f2e35b7eac85bdf6c054b785e5471764fc12b9a2370d9a7eafc",
-      "linked_sha256": "e245c6db1610e85bd1345ba59d8d8b4498a01e5c2caa1fce1d3fb253e7830ea0"
+      "object_sha256": "2702dffa5aae67d8624cadee03c5adaa890d1487bfd4bea057e376a1a4d372a4",
+      "linked_sha256": "b15ba2d91134cfed632560ef361292366f0833271ed1acbb55473abb507f1c02"
     },
     {
       "id": "bsbifunc_events",
@@ -24812,8 +24812,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "87a77a462f39236d287d541b0cf2cc0ab49928d4e349d47c04f6e593babb6489",
-      "linked_sha256": "062c356251b14510ee45deb3284fef3a411170f81e1fb6524992190b81806497"
+      "object_sha256": "39d96184f20af1ef5b8a144a678192662ace29fe71b16def4ba7243cb27d9830",
+      "linked_sha256": "6ad1398002b975d752ab01380b5b8d6fe70d2958fb9210d45ca3366d5c3d08df"
     },
     {
       "id": "bsbifunc_vibration",
@@ -25202,8 +25202,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "8fb893207305bde15bd9fa11a1aaf93a589c662c995c24c175cd394782c32084",
-      "linked_sha256": "53f2384461eb2ff6e4dd2e326fb46ef8851f167be692e0fb758ed13d9cdc2a25"
+      "object_sha256": "65e30be739e5d9dfba88bd449359ccc667e8bd4ea44c408ea1c09e17c32e53e8",
+      "linked_sha256": "21c06d2d43a936e00569da266760a0b824b68ab541335fb04aa9a4a335cc037d"
     },
     {
       "id": "bsbifunc_ambselect",
@@ -37796,8 +37796,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "32268d296b60e79662e42b2f235aff909b33f297e4e4e6b7ff4d4889a645971e",
-      "linked_sha256": "e3e8d349418aa3857308a8e0f6fcb9c421f18744b92ac6ff3b4d01351856f7f6"
+      "object_sha256": "92f1d68c446334c3f8975c4b414c53070dc16f6c09e3003622a019d5dabd8448",
+      "linked_sha256": "282029f27d2a263440d2b2db1583399165b42b729e011d5251b5fe60e703e19d"
     },
     {
       "id": "bsbifunc_setobjinfo",
@@ -37835,8 +37835,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "a0fc86e287e575ebe2c8ebc19258477bc7672fc7383a691d53cc3f67a0eb2b12",
-      "linked_sha256": "5b5a545313e471e4a27639ea10b7539398de3be99bdc123ca1044999dc39be10"
+      "object_sha256": "da0e78309cc65cd69e622c92471a42103aa994f54073a05e0da2ddc52a854964",
+      "linked_sha256": "6eb13fcb6be531380e8851105b5a7b77f72ebe19ce9b5a46e8839274e824ebf6"
     },
     {
       "id": "stricmp",
@@ -40505,8 +40505,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "348da1886741e7b3107163dc136889224ca8fd9d7f7640f1495bc57913913768",
-      "linked_sha256": "b4847006318413426c190ec1571b3d90cf80254ccfbfaf21c6f3bf98f19ae9cd"
+      "object_sha256": "9151b2e4e3cf48147e38ad66a76ec8fa0848b3bd62cd7a31437c677816c8a5f7",
+      "linked_sha256": "f836fd7f3da7fe39f884d2952ed4745b7323201b030ba3c23c99b98928c41534"
     },
     {
       "id": "skelblend",
@@ -41934,8 +41934,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "6ed57e613830ae3b8aceb381cdd4ac904bb8bbe29c34cbf21cb0e16df9874ed5",
-      "linked_sha256": "24529b924e13dad3b98e9bc3546678bb89a5401cdfe8db067cf84a899775d6bd"
+      "object_sha256": "ae951c94b0e108183b3953ff2666f60be628972a623bb176dfa930cbf73454a4",
+      "linked_sha256": "2dd9e86398843229aa6697ab5d778cc563d6fe7e4a87e6caa38cabd0fbfe54d9"
     },
     {
       "id": "font_centeredf",
