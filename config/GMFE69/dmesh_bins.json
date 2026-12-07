@@ -41,31 +41,37 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x800f5f04",
-      "size": 636,
+      "address": "0x800f5930",
+      "size": 2128,
       "type": 1
     },
     {
       "name": "extab",
-      "address": "0x8000f878",
-      "size": 40,
+      "address": "0x8000f870",
+      "size": 48,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 48,
+      "linked_size": 56,
       "stripped_objects": [
-        "@222"
+        "@346"
       ]
     },
     {
       "name": "extabindex",
-      "address": "0x8001655c",
-      "size": 36,
+      "address": "0x80016550",
+      "size": 48,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 48,
+      "linked_size": 60,
       "stripped_objects": [
-        "@223"
+        "@347"
       ]
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x803511a0",
+      "size": 8,
+      "type": 1
     }
   ],
   "functions": [
@@ -79,6 +85,12 @@
       "name": "Link__12CDMRenderBinFP7CDmaTagR10CDmaPacket",
       "address": "0x800f5f0c",
       "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "Link__8CPartBinFP7CDmaTagR10CDmaPacket",
+      "address": "0x800f5930",
+      "size": 1492,
       "binding": 1
     },
     {
@@ -107,10 +119,43 @@
     }
   ],
   "externals": {
+    "DCStoreRangeNoSync": "0x80111918",
+    "GXCallDisplayList": "0x8012ff14",
+    "GXClearVtxDesc": "0x8012b554",
     "GXCopyDisp": "0x8012cf78",
+    "GXGetProjectionv": "0x80130134",
+    "GXInitLightColor": "0x8012d39c",
+    "GXInitLightPos": "0x8012d370",
+    "GXInvalidateVtxCache": "0x8012bc6c",
+    "GXLoadLightObjImm": "0x8012d3c4",
+    "GXLoadNrmMtxImm": "0x801302a4",
+    "GXLoadPosMtxIndx": "0x80130274",
+    "GXSetAlphaCompare": "0x8012f4e4",
+    "GXSetArray": "0x8012bbe0",
+    "GXSetBlendMode": "0x8012fa78",
+    "GXSetChanAmbColor": "0x8012d50c",
+    "GXSetChanCtrl": "0x8012d828",
+    "GXSetChanMatColor": "0x8012d674",
     "GXSetColorUpdate": "0x8012fb7c",
     "GXSetCopyClear": "0x8012cccc",
+    "GXSetCullMode": "0x8012c63c",
+    "GXSetFog": "0x8012f7c8",
+    "GXSetNumChans": "0x8012d7dc",
+    "GXSetNumTevStages": "0x8012f794",
+    "GXSetNumTexGens": "0x8012bf4c",
+    "GXSetProjection": "0x8012ff84",
+    "GXSetProjectionv": "0x80130058",
+    "GXSetTevOp": "0x8012ee78",
+    "GXSetTevOrder": "0x8012f5b8",
+    "GXSetTexCoordGen2": "0x8012bc7c",
+    "GXSetVtxAttrFmt": "0x8012b5a0",
+    "GXSetVtxDesc": "0x8012b08c",
+    "GXSetZCompLoc": "0x8012fc74",
     "GXSetZMode": "0x8012fbfc",
+    "Load__8CTextureFR10CDmaPacketP11CRenderList": "0x80082a60",
+    "PPCSync": "0x80110190",
+    "PSMTXIdentity": "0x80116bb0",
+    "PSMTXInvXpose": "0x80116bdc",
     "Render__10CRenderBinFR10CDmaPacketPv": "0x80076e18",
     "__dl__FPv": "0x8001ca2c",
     "__dt__10CRenderBinFv": "0x80074290",
@@ -118,6 +163,10 @@
     "_finish_draw": "0x8034e390",
     "_finish_draw_weapon": "0x8034e391",
     "_remap_next": "0x8034ed8c",
+    "g_FarPlane": "0x8034ed98",
+    "g_GCFogType": "0x8018b580",
+    "g_NearPlane": "0x8034ed94",
+    "g_pFog": "0x8034ed90",
     "g_screen": "0x80196ac0"
   },
   "undefined_in_discarded_code": [],
@@ -126,13 +175,20 @@
   "local_externals": [
     "_finish_draw",
     "_finish_draw_weapon",
-    "_remap_next"
+    "_remap_next",
+    "g_FarPlane",
+    "g_GCFogType",
+    "g_NearPlane",
+    "g_pFog"
   ],
   "discarded_local_functions": [],
   "sda_externals": [
     "_finish_draw",
     "_finish_draw_weapon",
-    "_remap_next"
+    "_remap_next",
+    "g_FarPlane",
+    "g_NearPlane",
+    "g_pFog"
   ],
   "original_file": "dmesh.cpp",
   "original_file_index": 9689,

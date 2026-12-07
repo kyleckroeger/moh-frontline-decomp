@@ -30,12 +30,12 @@ declaration per class. It sets the overall order; these priorities apply within 
 ## What is left
 
 <!-- sync_docs:status -->
-Verified: **1,355,008 / 1,414,572 code bytes (95.79%)**. Left: about 59.4 KB in 39 functions across 29 source files.
+Verified: **1,356,500 / 1,414,572 code bytes (95.89%)**. Left: about 57.9 KB in 38 functions across 28 source files.
 
 | Priority | Area | Left | Main files |
 | ---: | --- | ---: | --- |
 | 1 | Collision | 11.5 KB | `cdbgeom.cpp`, `cdbobject.cpp`, `box.cpp`, `capsule.cpp`, `matrix.cpp`, `quaternion.cpp` |
-| 1 | Animation | 11.3 KB | `anim_callback.cpp`, `skelblend.cpp`, `animtran.cpp`, `dmcluster.cpp`, `dmesh.cpp`, `dmmorph.cpp` |
+| 1 | Animation | 9.8 KB | `anim_callback.cpp`, `skelblend.cpp`, `animtran.cpp`, `dmcluster.cpp`, `dmmorph.cpp` |
 | 1 | Scripting and level objects | 8.8 KB | `bsfile.cpp`, `objcreate.cpp`, `bsbifunc.cpp` |
 | 1 | AI | 4.3 KB | `AIFilter.cpp`, `PathNodeList.cpp` |
 | 2 | Rendering | 11.5 KB | `particlesystem.cpp`, `compartment.cpp`, `scene.cpp`, `font.cpp` |
@@ -45,9 +45,9 @@ Verified: **1,355,008 / 1,414,572 code bytes (95.79%)**. Left: about 59.4 KB in 
 | 2 | Video | 0.6 KB | `swvideodisplaylist.cpp` |
 | 3 | Multiplayer (by name) | 3.4 KB | `DrawFragCount`, `InitMultiplayer` |
 
-Priority 1 is 35.8 KB and would take the project to 98.3% at most.
+Priority 1 is 34.4 KB and would take the project to 98.3% at most.
 
-Partial-source sweep: 1 code-exact, not yet linked (1.2 KB), 38 consistent (58.2 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
+Partial-source sweep: 1 code-exact, not yet linked (1.2 KB), 37 consistent (56.7 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
 
 Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 38 of the 40 drafts proven in play (`docs/Dolphin.md`).
 <!-- /sync_docs:status -->
