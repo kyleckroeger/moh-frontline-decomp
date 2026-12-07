@@ -763,6 +763,14 @@ rank) and 74 are unchanged; the others aren't this lever. The matching rows are 
      slots or code. Row 22's draft may move to the 8-line form (re-prove it) when someone next works the row.
 Only hA17 (headers) keeps running; matching slots are left free until a new lead appears.
 
+hA17 done 12-07 (dc1c33d7 (ct) CAIFilterRealPosition 16 bytes with all 32 includers verified; 6db14893, 7e17a396,
+b9a516c3 about 10 units; 7b859a86 layout tables). Relaunched as hA18.
+Coordinator decisions on hA17's questions (reversible):
+(cz) `float z = p.z; float y = p.y; T t(p.x, y, z);` (the header's own constructor, arguments read in the original's
+     load order) is covered by (cu)/(k).
+(da) A shared CPathNode.h with a three-float position (m_searchNode at +0xc) is the next step; the views that type it as
+     CAIFilterRealPosition move to it if byte-exact.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
