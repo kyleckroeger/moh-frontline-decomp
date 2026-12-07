@@ -77,30 +77,9 @@ public:
 #include "game/CScreen.h"
 
 
-/* inferred: the camera interface (its forward vector at slot 0x48) */
-class CameraView {
-public:
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void GetForward(CVector3&) const;
-};
-
 /* inferred: the draw context's view matrices and camera */
 #include "game/CDrawContext.h"
+#include "game/CCamera.h"
 
 
 /* inferred: the configuration flag at +7 that turns the sky box off */
@@ -320,7 +299,7 @@ void CSkyBox::Draw(CDrawContext& context) {
         CVector4 corners[8];
         for (int i = 0; i < 8; i++)
             m_matrix2.Transform(corners[i], g_skyBoxVertices[i]);
-        ((CameraView*)context.m_camera)->GetForward(forward);
+        context.m_camera->GetForward(forward);
         for (int face = 0; face < 6; face++) {
             CVector3& n = g_skyBoxNormals[face];
             if (forward.x * n.x + forward.y * n.y + forward.z * n.z > 0.0f) {

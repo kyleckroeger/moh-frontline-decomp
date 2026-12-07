@@ -112,30 +112,6 @@ public:
     SAnimMeshData* m_data;
 };
 
-/* view: the camera through its ISceneNode virtual table (slot 0x40 is GetPosition) */
-class CameraView {
-public:
-    virtual void unknown08();
-    virtual void unknown0c();
-    virtual void unknown10();
-    virtual void unknown14();
-    virtual void unknown18();
-    virtual void unknown1c();
-    virtual void unknown20();
-    virtual void unknown24();
-    virtual void unknown28();
-    virtual void unknown2c();
-    virtual void unknown30();
-    virtual void unknown34();
-    virtual void unknown38();
-    virtual void unknown3c();
-    virtual void GetPosition(CVector3&) const;
-    unsigned char unknown04[0x20];
-    float m_near;
-    float m_far;
-    unsigned char unknownData2c[0x124];
-    CPlane m_frustum[10]; // +0x150
-};
 
 /* inferred: a dynamic light object (position through slot +64) */
 class DynamicLightView {
@@ -184,6 +160,7 @@ struct FogView {
 
 /* inferred: the draw context's matrices (+0xc0), camera, fog and dynamic lights (+0xf0) */
 #include "game/CDrawContext.h"
+#include "game/CCamera.h"
 
 
 #include "game/BPDRecords.h"
@@ -624,11 +601,11 @@ void CStaticMesh::Draw(CDrawContext& context, int) {
     g_pContext = &context;
     g_bCacheLightParam = false;
     g_bAllowLighting = m_lighting;
-    ((CameraView*)context.m_camera)->GetPosition(g_CamPos);
+    context.m_camera->GetPosition(g_CamPos);
     CVector3 local = context.m_localToWorld->TransformToLocal(g_CamPos);
     g_CamPos.Set(local.x, local.y, local.z); // x, y and z only: g_CamPos's w is left alone
-    g_NearPlane = ((CameraView*)context.m_camera)->m_near;
-    g_FarPlane = ((CameraView*)context.m_camera)->m_far;
+    g_NearPlane = context.m_camera->m_near;
+    g_FarPlane = context.m_camera->m_far;
     g_pModelToWorld = (CMatrix*)(context.m_localToWorld);
 
     CMatrix modelToCamera;
@@ -638,7 +615,7 @@ void CStaticMesh::Draw(CDrawContext& context, int) {
     g_ModelToClipMatrix.Multiply(modelToCamera, *context.m_cameraToClip);
     g_ClipToScreenMatrix.Multiply(*context.m_clipToNDC, *context.m_NDCToScreen);
     g_ModelToScreenMatrix.Multiply(g_ModelToClipMatrix, g_ClipToScreenMatrix);
-    g_pFrustum = ((CameraView*)context.m_camera)->m_frustum;
+    g_pFrustum = context.m_camera->m_planes;
     g_pFog = (FogView*)context.m_fog;
     DrawNode(*m_mesh->nodes, 0x3ff);
 

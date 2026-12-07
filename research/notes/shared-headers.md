@@ -3132,3 +3132,13 @@ AIObject_visionseek's names were shuffled (its m_cost is m_total, m_unknown0c m_
 IsClosed getter is a file-local `IsOpen(node)` (the member form isn't in the header; same bytes, labels relabelled).
 SearchNodeList keeps a node's heap position in the node's list link word: a file-local `HeapIndex(node)` reads it as
 an int (`*(int*)&node->next`).
+- hA14, AIFilter_queries (supersedes the park above): its game object is a CAIPlayerDoodad (AIFilter_player's
+  CPlayerDoodadView has the same +0x50 player), so GetLookVectors calls m_player->GetForward/GetPosition through
+  CPlayerObject.h, whose overrides are out of line: no ISceneNode inline copy is emitted and .sdata2 is unchanged.
+  The unit's ISceneNode view is gone with no config change.
+- hA14, camera views under other names are CCamera (CCamera.h through CDrawContext's CCamera* m_camera): skybox
+  CameraView (GetForward), compartment_draw (m_fovX is m_width, m_frustum is m_planes), staticmesh, dmesh,
+  player_weapon_draw (near/far), shadow (ShadowCameraView), impact_dtor (CCameraView: &player->m_camera, no cast).
+  Labels renumbered in staticmesh, shadow, dmesh, skybox ((p)). particlesystem_active's CameraView stays (own CVector3,
+  question 17). proxtrig_leafs' CPlayerView is CPlayerObject (+0x398 bit 7 is m_triggerChecks, +0x770 the BSGO_Player
+  m_scriptObject, upcast to BSGO_Basic*). static_obj_type's unused StaticOwnerView dropped.

@@ -15,33 +15,8 @@
 
 #include "game/CMatrix.h"
 
-/* view: the camera through its ISceneNode virtual table (slot 0x40 is
-   GetPosition) */
-class CameraView {
-public:
-    virtual void unknown08();
-    virtual void unknown0c();
-    virtual void unknown10();
-    virtual void unknown14();
-    virtual void unknown18();
-    virtual void unknown1c();
-    virtual void unknown20();
-    virtual void unknown24();
-    virtual void unknown28();
-    virtual void unknown2c();
-    virtual void unknown30();
-    virtual void unknown34();
-    virtual void unknown38();
-    virtual void unknown3c();
-    virtual void GetPosition(CVector3&) const;
-    unsigned char unknownData04[0x20];
-    float m_near;   // +0x24
-    float m_far;    // +0x28
-    float m_fovX;   // +0x2c: compared against its first value to scale mipmaps
-    unsigned char unknownData30[0x120];
-    unsigned char m_frustum[1]; // +0x150
-};
 #include "game/CDrawContext.h"
+#include "game/CCamera.h"
 
 
 class CRenderBin {
@@ -138,19 +113,19 @@ static DestructorChainView s_shadowBinChain;
 static CCptSimpleBin g_CptShadowBin;
 
 void CCompartment::Draw(CDrawContext& context) {
-    ((CameraView*)context.m_camera)->GetPosition((CVector3&)g_CamPos);
-    g_NearClip = ((CameraView*)context.m_camera)->m_near;
+    context.m_camera->GetPosition((CVector3&)g_CamPos);
+    g_NearClip = context.m_camera->m_near;
     context.m_worldToCamera->GetGAMECUBEMatrix34(g_WorldToCameraGCMatrix);
     ((CMatrix&)g_ModelToClipMatrix).Multiply(*context.m_worldToCamera, *context.m_cameraToClip);
     ((CMatrix&)g_ClipToScreenMatrix).Multiply(*context.m_clipToNDC, *context.m_NDCToScreen);
     ((CMatrix&)g_ModelToScreenMatrix).Multiply((CMatrix&)g_ModelToClipMatrix, (CMatrix&)g_ClipToScreenMatrix);
-    g_pFrustum = ((CameraView*)context.m_camera)->m_frustum;
+    g_pFrustum = context.m_camera->m_planes;
     g_pFog = context.m_fog;
-    g_NearPlane = ((CameraView*)context.m_camera)->m_near;
-    g_FarPlane = ((CameraView*)context.m_camera)->m_far;
+    g_NearPlane = context.m_camera->m_near;
+    g_FarPlane = context.m_camera->m_far;
 
-    static float g_DefaultHW = ((CameraView*)context.m_camera)->m_fovX;
-    g_bMipMapScale = ((CameraView*)context.m_camera)->m_fovX != g_DefaultHW;
+    static float g_DefaultHW = context.m_camera->m_width;
+    g_bMipMapScale = context.m_camera->m_width != g_DefaultHW;
     g_MipMapBias = 1.0f;
     if (g_bDisableMipMapBias) {
         g_bMipMapScale = false;

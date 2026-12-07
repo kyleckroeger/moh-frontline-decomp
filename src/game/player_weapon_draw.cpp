@@ -15,12 +15,6 @@ extern "C" double tan(double);
 #include "game/CMatrix.h"
 
 
-/* inferred: the camera's near and far distances */
-struct CameraView {
-    unsigned char unknown00[36];
-    float m_near;
-    float m_far;
-};
 
 #include "game/CDrawContext.h"
 
@@ -153,13 +147,13 @@ void CPlayerWeaponObject::Draw(CDrawContext& context) {
         m_player->m_muzzleFlash->DrawPoly(verts, 4, (CSprite::EPolyPrimType)5);
     }
     if (g_NumPlayers != 2) {
-        far = ((CameraView*)context.m_camera)->m_far;
-        near = ((CameraView*)context.m_camera)->m_near;
+        far = context.m_camera->m_far;
+        near = context.m_camera->m_near;
         aspect = tan(fov * CCamera::ASPECT_4x3);
         proj.Perspective(tan(fov), aspect, g_fNearMultiplier * near, far);
     } else {
-        float far = ((CameraView*)context.m_camera)->m_far;
-        float near = ((CameraView*)context.m_camera)->m_near;
+        float far = context.m_camera->m_far;
+        float near = context.m_camera->m_near;
         float aspect = tan(CCamera::ASPECT_4x3 * (0.75f * fov));
         proj.Perspective(tan(1.3333334f * fov), aspect, g_fNearMultiplier * near, far);
     }

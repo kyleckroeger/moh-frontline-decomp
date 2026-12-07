@@ -76,26 +76,6 @@ inline CVector3 Lerp(const CVector3& a, const CVector3& b, float t) {
 #include "game/CPlayerObject.h"
 
 
-class CCameraView {
-public:
-    virtual void unknown08();
-    virtual void unknown0c();
-    virtual void unknown10();
-    virtual void unknown14();
-    virtual void unknown18();
-    virtual void unknown1c();
-    virtual void unknown20();
-    virtual void unknown24();
-    virtual void unknown28();
-    virtual void unknown2c();
-    virtual void unknown30();
-    virtual void unknown34();
-    virtual void unknown38();
-    virtual void unknown3c();
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-};
 
 
 /* inferred: the shell's team-play flag */
@@ -262,7 +242,7 @@ bool CImpact::DamageClosestObject() {
 
 
 bool CImpact::Visit(ISceneNode& node) {
-    CCameraView* camera;
+    CCamera* camera;
     if (&node == m_owner)
         return false;
     if (node.GetCollisionId() == -1)
@@ -290,7 +270,7 @@ bool CImpact::Visit(ISceneNode& node) {
                 if (m_owner->AsPlayerObject()->m_team == node.AsPlayerObject()->m_team)
                     return false;
             }
-            camera = (CCameraView*)(&m_owner->AsPlayerObject()->m_camera);
+            camera = &m_owner->AsPlayerObject()->m_camera;
             camera->GetForward(forward);
             camera->GetPosition(origin);
         } else {

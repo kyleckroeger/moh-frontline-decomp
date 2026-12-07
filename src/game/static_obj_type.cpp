@@ -40,19 +40,6 @@ extern "C" void MEM_free(void*);
 void FreeBoxVolume(void*);
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
-/* inferred views */
-/* inferred: the object's script owner, its table at +12 */
-class StaticOwnerView {
-public:
-    unsigned char unknown00[12];
-
-    virtual void Destroy();
-
-    unsigned char unknown10[4];
-    int m_index;
-};
-
-/* inferred: the script object as this file sees it: its owner at +12, the owner's index at +16 */
 #include "game/BSObject.h"
 
 

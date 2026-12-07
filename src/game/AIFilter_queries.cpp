@@ -7,8 +7,9 @@
 // the three coordinates) is the shared headers' inferred by-value assignment
 // and constructor.
 // CAIFilterPlayerObject::GetLookDirection comes first in the file: a weak copy
-// of a header inline (defined __declspec(weak)) returning the owner's scene
-// node forward vector and position through the inferred inline GetLookVectors
+// of a header inline (defined __declspec(weak)) returning the forward vector
+// and position of the game object's player (a CAIPlayerDoodad's m_player, called
+// through CPlayerObject so no ISceneNode inline copy is emitted) through the inferred inline GetLookVectors
 // (its locals and temporaries give the stack slots). UpdateFromGameObject on
 // are not part of this unit.
 extern "C" {
@@ -36,39 +37,8 @@ float MathFunAtan2F(float, float);
 void MathFunRotateAboutZ(float*, float*, float);
 float MathFunNormalizeAngleNegativePiToPi(float);
 
-class CMatrix;
-class CDrawContext;
-class CCollision;
-
-// The scene-node interface, flattened in the order of __vt__10ISceneNode;
-// only GetPosition and GetForward are called here.
-class ISceneNode {
-public:
-    enum EVolumeType {};
-
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual const void* GetLocalBoundingVolume(EVolumeType) const;
-    virtual const void* GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-};
-
-struct AIFilterGameObjectView {
-    unsigned char unknown00[80];
-    ISceneNode* sceneNode;
-};
+#include "game/CPlayerObject.h"
+#include "game/CAIPlayerDoodad.h"
 
 class CAIObject {
 public:
@@ -94,20 +64,20 @@ public:
     virtual void GetLookDirection(CAIFilterRealVector3&, CAIFilterRealVector3&);
 };
 
-/* Inferred: the scene node's forward vector and position as real vectors
+/* Inferred: the doodad's player's forward vector and position as real vectors
    (each through a by-value temporary). */
-inline void GetLookVectors(AIFilterGameObjectView* object, CAIFilterRealVector3& direction, CAIFilterRealVector3& position) {
+inline void GetLookVectors(CAIPlayerDoodad* object, CAIFilterRealVector3& direction, CAIFilterRealVector3& position) {
     CVector3 forward;
     CVector3 location;
 
-    object->sceneNode->GetForward(forward);
-    object->sceneNode->GetPosition(location);
+    object->m_player->GetForward(forward);
+    object->m_player->GetPosition(location);
     direction = forward;
     position = location;
 }
 
 __declspec(weak) void CAIFilterPlayerObject::GetLookDirection(CAIFilterRealVector3& direction, CAIFilterRealVector3& position) {
-    GetLookVectors((AIFilterGameObjectView*)m_gameObject, direction, position);
+    GetLookVectors((CAIPlayerDoodad*)m_gameObject, direction, position);
 }
 
 int CAIFilterObject::ShouldILeaveMMG(BSObject* script) {

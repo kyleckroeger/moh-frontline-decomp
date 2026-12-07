@@ -212,14 +212,9 @@ inline void UpdateStatus(BSGO_Basic* object, bool a, bool b) {
     TriggerEnterAndLeaveMessages(object, a);
 }
 
-struct CPlayerView {
-    unsigned char unknown000[0x398];
-    unsigned char active : 1;
-    unsigned char unknown399[0x770 - 0x399];
-    BSGO_Basic m_object;
-};
 
 #include "game/CScene.h"
+#include "game/CPlayerObject.h"
 
 
 extern CScene g_scene;
@@ -230,8 +225,8 @@ extern BSGO_Basic* g_pGermanList;
 extern BSGO_Basic* g_pBoxList;
 extern BSGO_Basic* g_pTankList;
 
-inline void UpdatePlayerStatus(CPlayerView* player, bool a, bool b) {
-    BSGO_Basic* object = &player->m_object;
+inline void UpdatePlayerStatus(CPlayerObject* player, bool a, bool b) {
+    BSGO_Basic* object = &player->m_scriptObject;
     _ProximityData* data = object->GetProximityData();
     if (!data)
         return;
@@ -272,8 +267,8 @@ void UpdateProximityTriggerStatus() {
     if (g_PopUpMsgTimer > 0)
         g_PopUpMsgTimer--;
     for (i = 0; i < g_scene.m_playerCount; i++) {
-        CPlayerView* player = (CPlayerView*)g_scene.GetPlayer(i);
-        if (player && player->active)
+        CPlayerObject* player = g_scene.GetPlayer(i);
+        if (player && player->m_triggerChecks)
             UpdatePlayerStatus(player, false, false);
     }
     for (user = g_pGermanList; user; user = user->m_next)

@@ -130,13 +130,9 @@ struct CharJointView {
     GAME_PTR32(unsigned char) data;
 };
 
-struct CameraView {
-    unsigned char unknown00[36];
-    float nearPlane;
-    float farPlane;
-};
 
 #include "game/CDrawContext.h"
+#include "game/CCamera.h"
 
 
 struct DMRenderPartView {
@@ -178,8 +174,8 @@ static CMatrix g_PerspectiveMatrix;
 
 void CDMesh::Draw(CDrawContext& context, DMRenderObject_T* object) {
     g_pFog = context.m_fog;
-    g_NearPlane = ((CameraView*)context.m_camera)->nearPlane;
-    g_FarPlane = ((CameraView*)context.m_camera)->farPlane;
+    g_NearPlane = context.m_camera->m_near;
+    g_FarPlane = context.m_camera->m_far;
     g_PerspectiveMatrix = *context.m_cameraToClip;
     if (!(m_flags & 0x10)) {
         _DMRenderBin.m_flag = true;

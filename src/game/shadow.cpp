@@ -46,28 +46,10 @@ namespace std {
 #include "game/ISceneNode.h"
 #include "game/CCharacterShadow.h"
 
-/* inferred: the camera's position (ISceneNode slot +64) */
-class ShadowCameraView {
-public:
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void GetPosition(CVector3&) const;
-};
 
 /* inferred: the draw context's camera (+212) and shadow list (+244) */
 #include "game/CDrawContext.h"
+#include "game/CCamera.h"
 #include "game/DwiContainers.h"
 
 
@@ -125,7 +107,7 @@ void CCharacterShadow::Draw(CDrawContext& context) {
     m_box = *volume;
     CVector3 centre = m_box.m_center;
     CVector3 camera;
-    ((ShadowCameraView*)context.m_camera)->GetPosition(camera);
+    context.m_camera->GetPosition(camera);
     float z = centre.z;
     float dx = centre.x - camera.x;
     float dy = centre.y - camera.y;
