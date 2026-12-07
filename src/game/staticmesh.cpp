@@ -40,15 +40,6 @@
 #include "game/CMSHMatBin.h"
 #include "game/CStaticMesh.h"
 #include "game/StaticMeshFile.h"
-/* inferred: a shape record (format and palette offset in the first word) */
-struct Shape {
-    unsigned int format : 8;
-    int paletteOffset : 24;
-    short width;
-    short height;
-    unsigned char unknown08[8];
-    unsigned char data[1];
-};
 #include "game/ShapeFile.h"
 #include "game/GamePtr32.h"
 

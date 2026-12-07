@@ -21,30 +21,11 @@ class CAIFilterRealVector3;
 
 #include "game/CVector3.h"
 
-/* Inferred: the player's script properties (members by offset). */
-struct PlayerPropsView {
-    unsigned char unknown00[53];
-    unsigned char unknown35;
-    unsigned char unknown36[2];
-    short unknown38;
-    unsigned char unknown3a[54];
-    unsigned char unknown70;
-    unsigned char unknown71;
-    unsigned char unknown72;
-    unsigned char unknown73;
-    unsigned char unknown74[1];
-    unsigned char unknown75;
-    unsigned char unknown76[3];
-    unsigned char unknown79;
-    unsigned char unknown7a[4];
-    short unknown7e;
-    short unknown80;
-    short unknown82;
-};
+#include "game/BPDRecords.h"
 
 struct ScriptDataView {
     unsigned char unknown00[4];
-    PlayerPropsView* props;
+    MOH_core_Struct* core;  // the object's trigger record
 };
 
 struct ScriptObjectView {
@@ -212,12 +193,12 @@ void CAIFilterPlayerObject::SetOneTimeVars() {
     CAIPlayerObject* ai = (CAIPlayerObject*)m_aiObject;
     m_script = doodad->unknown00c()->GetScriptObject();
     m_scriptData = (FilterRecordView*)m_script->unknown0c;
-    PlayerPropsView* props = doodad->m_player->GetScriptObject()->data->props;
+    MOH_mechanic_Struct* props = (MOH_mechanic_Struct*)doodad->m_player->GetScriptObject()->data->core;
     ai->m_unknown214 = 10;
-    ai->m_unknown014 = props->unknown35;
+    ai->m_unknown014 = props->core.state.team;
     ai->m_unknown015 = 5;
-    ai->m_unknown016 = props->unknown38;
-    ai->m_unknown73c = props->unknown70;
+    ai->m_unknown016 = props->core.field38;
+    ai->m_unknown73c = props->health;
     ai->m_unknown738 = ai->m_unknown73c;
     UpdateFromGameObject();
 }

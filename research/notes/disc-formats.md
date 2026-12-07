@@ -269,7 +269,7 @@ and FindTexture. Byte order documented (big-endian, never swapped).
   written `GAME_ADDR32(pack->FindTexture(name))`), player_weapon_object_head (methods only).
   All four VERIFIED; PC errors unchanged for the users.
 - Left: the CTexture records (question 7) and the dynamic mesh's CPartBin texture slot (that
-  format is not converted yet).
+  format is not converted yet). Both since done (dB, ruling 8: CTextureRecord, CPartBinRecord).
 
 ### Animation (.emt, AnimFileFormat_t), 2026-12-06 [port dA2]
 
@@ -491,6 +491,14 @@ texture headers inside) are not converted.
   `reinterpret_cast<CTexture&>` (the CVolBoxRecord precedent). All four ShapeFile.h users
   VERIFIED; PC errors unchanged (particlesystem_link 0). Port hand-off: a particle shape
   file's texture record is converted to a native CTexture at load, like the texture pack's.
+- Shapes and palettes, 2026-12-06 [port dB4]: ShapeFile.h declares `Shape` (named by
+  CTexture::Set: format byte, signed 24-bit palette offset as bit-fields, size, mip nibble at
+  +0xe, data at +0x10) and `ShapePalette` (type character, count at +4, entries at +0x10).
+  texture_load's, staticmesh's and compartment_init's views (`ShapeHeader`/`PaletteHeader`,
+  renamed to the header's fields) are gone; the two different `GetPalette` inlines stay in their
+  units. Byte order note for the port: the first word's bit-fields assume the GameCube's
+  big-endian bit-field order. compartment_init, particlesystem_link, staticmesh, texture_load
+  VERIFIED; PC errors unchanged (4/0/10/10).
 
 ### Fonts (FONT, FONTCHAR), 2026-12-06 [port dA2]
 
@@ -704,6 +712,23 @@ move, decision (f)). All includers VERIFIED.
   (bsbifunc_distance's CreateChild*Object pass the script's trigger and its model crc), and every
   kind with a byte at +0x70 that reaches a destructable calls it health.
 All BPDRecords.h/BPDFile.h users VERIFIED; PC errors in both sources 0 -> 0.
+
+### Property data (BPD): the AI filters' and the light volumes' views, 2026-12-06 [port dB4]
+
+Two BPD views the token grep missed (they never name a MOH_ type):
+- The AI filters read their object's trigger record through the script object (`GetScriptObject()
+  ->trigger->core`, the TriggerObject_struct path bsbifunc_dump uses) as `PlayerPropsView`,
+  `SoldierPropsView`, `TankPropsView` (AIFilter_player, _player_ctor, _player_update,
+  _soldier_dtor, _tank_dtor, _tank_update): +0x35, +0x38, +0x70..+0x83, the core's
+  `state`/`field38` and the soldier record's tail. Their TriggerObject view's +4 is now
+  `MOH_core_Struct* core` (as TriggerObject_struct names it) and the readers cast it to their
+  kind (the bsbifunc_dump/targetsearch form): soldiers MOH_enemy_Struct, tanks MOH_tank_Struct
+  (decision (j)), the AI player MOH_mechanic_Struct (the player's record, dB3). +0x35 is read as
+  `core.state.team` by all three (the AI filter stores it where the soldier's team goes). The
+  TriggerObject views themselves stay (item 1). 6 units VERIFIED; PC errors 0 -> 0.
+- animated.cpp's `CLightVolume`/`LightRecordView` were BPDLightVolume/BPDLight (count +0x20,
+  lights +0x24; type, direction +0x10, colour +0x1c, intensity +0x28): now the BPD records
+  (`intensity.value`). VERIFIED; PC errors 0 -> 0.
 
 ### Weapon parameters (WeaponProperties_struct), 2026-12-06 [port dB2]
 

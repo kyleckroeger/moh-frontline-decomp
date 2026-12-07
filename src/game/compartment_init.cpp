@@ -20,22 +20,6 @@ template <class T> void offsetPtr(T*&, int);
 
 #include "game/ShapeFile.h"
 
-struct ShapeHeader {
-    unsigned int m_type : 8;
-    int m_paletteOffset : 24;
-    short m_width;
-    short m_height;
-    unsigned char unknown08[8];
-    unsigned char m_pixels[1];
-};
-struct PaletteHeader {
-    unsigned char m_type;
-    unsigned char unknown01[3];
-    short m_count;
-    unsigned char unknown06[10];
-    unsigned char m_colors[1];
-};
-
 class CDmaPacket;
 class CDmaTag;
 
@@ -85,12 +69,12 @@ public:
 
 // The shape's palette record, when its type is known (as in staticmesh_init.cpp and
 // texture_load.cpp).
-static inline PaletteHeader* GetPalette(ShapeHeader* header) {
-    int offset = header->m_paletteOffset;
+static inline ShapePalette* GetPalette(Shape* header) {
+    int offset = header->paletteOffset;
     if (!offset)
         return 0;
-    PaletteHeader* palette = (PaletteHeader*)((char*)header + offset);
-    if (palette->m_type == 0x20 || palette->m_type == 0x21 || palette->m_type == 0x30 || palette->m_type == 0x31 || palette->m_type == 0x32)
+    ShapePalette* palette = (ShapePalette*)((char*)header + offset);
+    if (palette->type == 0x20 || palette->type == 0x21 || palette->type == 0x30 || palette->type == 0x31 || palette->type == 0x32)
         return palette;
     return 0;
 }
@@ -99,25 +83,25 @@ inline void CCPTMatBin::Load(int base) {
     offsetPtr(m_shape, base);
     if (!m_shape)
         return;
-    ShapeHeader* header = (ShapeHeader*)((char*)m_shape + m_shape->shapeOffset);
+    Shape* header = (Shape*)((char*)m_shape + m_shape->shapeOffset);
     if (((int)header & 0x10) != 0x10)
         return;
-    PaletteHeader* palette = GetPalette(header);
+    ShapePalette* palette = GetPalette(header);
     m_hasPalette = palette != 0;
-    unsigned int type = header->m_type;
+    unsigned int type = header->format;
     switch (type) {
     case 0x18:
     case 0x19: {
         GXCITexFmt format = type == 0x18 ? GX_TF_C4 : GX_TF_C8;
-        GXInitTexObjCI(m_texture, header->m_pixels, header->m_width, header->m_height,
+        GXInitTexObjCI(m_texture, header->data, header->width, header->height,
                        format, (m_flags & 8) ? GX_REPEAT : GX_CLAMP, (m_flags & 8) ? GX_REPEAT : GX_CLAMP, 0, 0);
-        GXInitTlutObj(m_tlut, palette->m_colors, GX_TL_RGB5A3, palette->m_count);
+        GXInitTlutObj(m_tlut, palette->colors, GX_TL_RGB5A3, palette->count);
         break;
     }
     case 0x16:
     case 0x1e: {
         GXTexFmt format = type == 0x1e ? GX_TF_CMPR : GX_TF_RGBA8;
-        GXInitTexObj(m_texture, header->m_pixels, header->m_width, header->m_height,
+        GXInitTexObj(m_texture, header->data, header->width, header->height,
                      format, (m_flags & 8) ? GX_REPEAT : GX_CLAMP, (m_flags & 8) ? GX_REPEAT : GX_CLAMP, 0);
         break;
     }

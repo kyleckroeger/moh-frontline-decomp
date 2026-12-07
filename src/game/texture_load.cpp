@@ -24,21 +24,6 @@ extern "C" {
 class CDmaPacket;
 class CRenderList;
 
-/* inferred: a shape record: the format byte with a signed 24-bit offset of
-   its palette record, the size, the mip count in the high nibble of +14 and
-   the image data at +16 (a palette record has its type character first and
-   its entries at +16) */
-struct Shape {
-    unsigned int format : 8;
-    int paletteOffset : 24;
-    short width;
-    short height;
-    unsigned char unknown08[6];
-    unsigned char mips : 4;
-    unsigned char unknown0e : 4;
-    unsigned char unknown0f;
-    unsigned char data[1];
-};
 
 #include "game/ShapeFile.h"
 

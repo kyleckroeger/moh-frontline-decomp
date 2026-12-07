@@ -90,21 +90,7 @@ void DMRenderSetClusterMatrices(DMRenderObject_T*, float (*)[3][4]);
 void DMLightingUpdate(DMRenderObject_T*, DMLighting_T*);
 void DMLightingScaleAlpha(DMRenderObject_T*, float);
 
-/* inferred: a light record of a light volume */
-struct LightRecordView {
-    int type;
-    unsigned char unknown04[12];
-    float dir[3];
-    float color[3];
-    float intensity;
-    unsigned char unknown2c[4];
-};
-
-struct CLightVolume {
-    unsigned char unknown00[32];
-    int m_count;
-    LightRecordView* m_lights;
-};
+#include "game/BPDRecords.h"  // the light volumes (BPDLightVolume, BPDLight)
 
 class CLight {
 public:
@@ -123,7 +109,7 @@ public:
     virtual void unknown38();
     virtual void unknown3c();
     virtual void GetPosition(CVector3&) const;
-    static CLightVolume* GetDefaultLightVolume();
+    static BPDLightVolume* GetDefaultLightVolume();
 
     unsigned char unknown004[172];
     float m_color[3];
@@ -147,7 +133,7 @@ public:
     CVector3 m_scale;
     LightListView* m_lights;
     unsigned char unknown0f4[4];
-    CLightVolume* m_lightVolume;
+    BPDLightVolume* m_lightVolume;
     CLight* m_light;
     unsigned long m_reject;
 };
@@ -311,11 +297,11 @@ void CAnimated::Draw(CDrawContext& context) {
     DMRenderSetClusterMatrices(&m_render, m_cluster.matrices[0]);
     g_matStack->Push();
     g_matStack->Load(context.m_worldToView);
-    CLightVolume* volume = (CLightVolume*)(m_animObject->GetLightVolume());
+    BPDLightVolume* volume = (BPDLightVolume*)(m_animObject->GetLightVolume());
     if (!volume)
         volume = CLight::GetDefaultLightVolume();
     context.m_lightVolume = volume;
-    LightRecordView* light = volume->m_lights;
+    BPDLight* light = volume->lights;
     DMLighting_T lighting;
     memset(&lighting, 0, sizeof(lighting));
     lighting.colors[0][3] = 255.0f;
@@ -323,12 +309,12 @@ void CAnimated::Draw(CDrawContext& context) {
     lighting.colors[2][3] = 255.0f;
     lighting.ambient[3] = 255.0f;
     int count = 0;
-    for (int i = 0; i < volume->m_count; i++, light++) {
-        float intensity = light->intensity;
+    for (int i = 0; i < volume->lightCount; i++, light++) {
+        float intensity = light->intensity.value;
         if (light->type == 2) {
-            lighting.dirs[count][0] = light->dir[0];
-            lighting.dirs[count][1] = light->dir[1];
-            lighting.dirs[count][2] = light->dir[2];
+            lighting.dirs[count][0] = light->direction[0];
+            lighting.dirs[count][1] = light->direction[1];
+            lighting.dirs[count][2] = light->direction[2];
             lighting.colors[count][0] = 255.0f * light->color[0] * intensity;
             lighting.colors[count][1] = 255.0f * light->color[1] * intensity;
             lighting.colors[count][2] = 255.0f * light->color[2] * intensity;

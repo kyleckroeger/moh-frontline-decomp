@@ -1,6 +1,7 @@
 // A shape file (textures for decals, skyboxes, particles, compartments and static meshes; loaded
 // from the level big file, texture_load.cpp): the file header, shared by the readers that find
-// its first shape (texture_load, compartment_init, staticmesh_init)
+// its first shape (texture_load, compartment_init, staticmesh_init), and the shapes and palettes
+// in it
 // (research/notes/disc-formats.md).
 //
 // Byte order: big-endian on the disc; nothing in the game swaps it.
@@ -18,6 +19,31 @@
 #define GAME_SHAPEFILE_H
 
 #include "game/CTexturePack.h"
+
+// A shape (an image) in the file: the GX format in the first byte with a signed 24-bit offset of
+// its palette record (0 = none), the size, the mip count in the high nibble of +0xe and the
+// image data at +0x10. A palette record starts with its type character (' ', '!', '0'-'2'),
+// its entry count at +4 and the entries at +0x10. Names: Shape from CTexture::Set; the rest
+// inferred (texture_load, compartment_init, staticmesh).
+struct Shape {
+    unsigned int format : 8;
+    int paletteOffset : 24;
+    short width;
+    short height;
+    unsigned char unknown08[6];
+    unsigned char mips : 4;
+    unsigned char unknown0e : 4;
+    unsigned char unknown0f;
+    unsigned char data[1];
+};
+
+struct ShapePalette {
+    unsigned char type;
+    unsigned char unknown01[3];
+    short count;
+    unsigned char unknown06[10];
+    unsigned char colors[1];
+};
 
 struct ShapeFile {
     char tag[4];

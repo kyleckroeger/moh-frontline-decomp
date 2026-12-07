@@ -28,30 +28,11 @@ public:
 #include "game/CWeapon.h"
 
 
-/* Inferred: the soldier's script properties (members by offset). */
-struct SoldierPropsView {
-    unsigned char unknown00[53];
-    unsigned char unknown35;
-    unsigned char unknown36[2];
-    short unknown38;
-    unsigned char unknown3a[54];
-    unsigned char unknown70;
-    unsigned char unknown71;
-    unsigned char unknown72;
-    unsigned char unknown73;
-    unsigned char unknown74[1];
-    unsigned char unknown75;
-    unsigned char unknown76[3];
-    unsigned char unknown79;
-    unsigned char unknown7a[4];
-    short unknown7e;
-    short unknown80;
-    short unknown82;
-};
+#include "game/BPDRecords.h"
 
 struct ScriptDataView {
     unsigned char unknown00[4];
-    SoldierPropsView* props;
+    MOH_core_Struct* core;  // the object's trigger record
 };
 
 struct ScriptObjectView {
@@ -236,12 +217,12 @@ void CAIFilterSoldierObject::SetOneTimeVars() {
     CAISoldierView* ai = (CAISoldierView*)m_aiObject;
     m_script = doodad->unknown00c()->GetScriptObject();
     m_scriptData = m_script->unknown0c;
-    SoldierPropsView* props = doodad->m_soldier->GetScriptObject()->data->props;
-    if (props->unknown79 == 0)
+    MOH_enemy_Struct* props = (MOH_enemy_Struct*)doodad->m_soldier->GetScriptObject()->data->core;
+    if (props->searchScale == 0)
         ai->m_unknown1f0 = 0.1f;
     else
-        ai->m_unknown1f0 = 0.1f * props->unknown79;
-    switch (props->unknown75) {
+        ai->m_unknown1f0 = 0.1f * props->searchScale;
+    switch (props->field75) {
     case 0:
         ai->m_unknown1f8 = 0.5f;
         break;
@@ -252,7 +233,7 @@ void CAIFilterSoldierObject::SetOneTimeVars() {
         ai->m_unknown1f8 = 2.0f;
         break;
     }
-    switch (props->unknown73) {
+    switch (props->field73) {
     case 0:
         ai->m_unknown1f4 = 0.05235988f;
         ai->m_unknown1fc = 1.25f;
@@ -266,14 +247,14 @@ void CAIFilterSoldierObject::SetOneTimeVars() {
         ai->m_unknown1fc = 0.333f;
         break;
     }
-    ai->m_unknown204 = 0.0625f * props->unknown7e;
-    ai->m_unknown208 = 0.0625f * props->unknown80;
-    ai->m_unknown210 = 0.0625f * props->unknown82;
-    ai->m_unknown214 = props->unknown72;
-    ai->m_unknown014 = props->unknown35;
+    ai->m_unknown204 = 0.0625f * props->field7e;
+    ai->m_unknown208 = 0.0625f * props->field80;
+    ai->m_unknown210 = 0.0625f * props->field82;
+    ai->m_unknown214 = props->field72;
+    ai->m_unknown014 = props->core.state.team;
     ai->m_unknown015 = 4;
-    ai->m_unknown016 = props->unknown38;
-    ai->m_unknown76c = props->unknown70;
+    ai->m_unknown016 = props->core.field38;
+    ai->m_unknown76c = props->health;
     ai->m_unknown768 = ai->m_unknown76c;
     UpdateFromGameObject();
 }

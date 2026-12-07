@@ -24,30 +24,11 @@ class CAIFilterRealVector3;
 #include "game/CVector3.h"
 
 
-/* Inferred: the tank's script properties (members by offset). */
-struct TankPropsView {
-    unsigned char unknown00[53];
-    unsigned char unknown35;
-    unsigned char unknown36[2];
-    short unknown38;
-    unsigned char unknown3a[54];
-    unsigned char unknown70;
-    unsigned char unknown71;
-    unsigned char unknown72;
-    unsigned char unknown73;
-    unsigned char unknown74[1];
-    unsigned char unknown75;
-    unsigned char unknown76[3];
-    unsigned char unknown79;
-    unsigned char unknown7a[4];
-    short unknown7e;
-    short unknown80;
-    short unknown82;
-};
+#include "game/BPDRecords.h"
 
 struct ScriptDataView {
     unsigned char unknown00[4];
-    TankPropsView* props;
+    MOH_core_Struct* core;  // the object's trigger record
 };
 
 struct ScriptObjectView {
