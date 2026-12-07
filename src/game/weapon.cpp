@@ -104,17 +104,7 @@ public:
     void SetDetonationTime(float);
 };
 
-class CSoundTable {
-public:
-    struct SSoundParms {
-        unsigned char unknown00[16];
-    };
-    bool GetSoundEvent(int, int, int, SSoundParms*) const;
-
-    unsigned char unknown00[4];
-};
-
-extern CSoundTable g_soundMapSingleton;
+#include "game/CSoundTable.h"
 void PlayScriptedSound(ISceneNode*, CVector3, const CSoundTable::SSoundParms&, int, BSObject*);
 
 #include "game/Cheats.h"

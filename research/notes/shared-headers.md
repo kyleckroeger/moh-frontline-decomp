@@ -2675,3 +2675,15 @@ constructor, operator+=/operator+ with a CAIFilterRealVector3 and GetDistance, w
 header_change over all 23 other includers: unchanged. AISplinePath_astar (the traversal's point at +0x18 is a
 CAIFilterRealVector3: compared as a position and passed as a vector; CAISplinePathTraversal.h still says CVector3
 m_point, no user reads it), CoverPoint_modified, CoverPoint_peek, PathNodeList_closest moved (Position and Vector3 views).
+- hB9 batch 3: bsbifunc_mood onto CSoldierObject.h. Its inferred helpers become header inlines (ruling 11, "names
+  inferred from bsbifunc_mood"): CSoldierObject::SetExpression (blend towards an expression morph) and SetBlink.
+  SetMood stays declared only in the header; bsbifunc_mood defines it __declspec(weak) after BIFunc_SetMood, the
+  original's order (decision (y)). header_change over CSoldierObject.h's 41 users: 8 relabelled (decision (p)),
+  none changed.
+- hB9 batch 4: new include/game/CSoundTable.h, from its defining file soundtable.cpp (decision (c)): SKey,
+  SSoundParms (14 bytes: the event records' stride; SAnimEntry holds one after its 2-byte id), SAnimEntry, the two
+  loaded headers, m_file/m_data (g_soundMapSingleton is 8 bytes). SSoundParms takes sound.cpp's field names; the
+  byte at +2 is a named union (decision (g)): `m_mode.m_byte` for soundtable's byte copy, `m_mode.m_bits.m_kind` etc.
+  for PlayScriptedSound's bit-fields (sound.cpp's view added 2 bytes, unknown0e, that the records don't have). The
+  nested EndianSwap helpers are declared inline and defined in soundtable.cpp (decision (z3)). All 4 own views gone:
+  soundtable, sound (relabelled), weapon (relabelled), bsbifunc_soundoffset.

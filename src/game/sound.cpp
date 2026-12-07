@@ -164,32 +164,7 @@ class CProjectileBullet;
 
 #include "game/CBullet.h"
 
-class CSoundTable {
-public:
-    /* inferred: a sound record's flags and values */
-    struct SSoundParms {
-        signed char m_volumeMin;
-        signed char m_volumeMax;
-        signed char m_type14 : 1;
-        signed char m_flag40 : 1;
-        signed char m_scheduled : 1;
-        signed char m_positioned : 1;
-        signed char m_kind : 4;
-        short m_pitchMin;
-        short m_pitchMax;
-        short m_value2;
-        short m_scale;
-        short m_value4;
-        unsigned char unknown0e[2];
-    };
-
-    bool GetSoundEvent(int, SSoundParms*) const;
-    void Init(int, int);
-
-    unsigned char unknown00[4];
-};
-
-extern CSoundTable g_soundMapSingleton;
+#include "game/CSoundTable.h"
 
 
 extern unsigned long g_pGenericSoundMemory[20];
@@ -1248,7 +1223,7 @@ int PlayScriptedSound(ISceneNode* node, CVector3 position, const CSoundTable::SS
     int handle;
     distance = 0;
     azimuth = 0;
-    if (parms.m_positioned) {
+    if (parms.m_mode.m_bits.m_positioned) {
         if (g_bInMultiplayerMode)
             player = g_scene.FindClosestPlayer(position);
         else
@@ -1273,12 +1248,12 @@ int PlayScriptedSound(ISceneNode* node, CVector3 position, const CSoundTable::SS
     if (soldier)
         g_objSound = soldier;
     type = 7;
-    if (parms.m_type14)
+    if (parms.m_mode.m_bits.m_type14)
         type = 14;
     pitch = MathFunRandomI64(parms.m_pitchMin, parms.m_pitchMax);
     data = (int*)g_pGenericSoundMemory;
     data[0] = type;
-    data[1] = parms.m_kind;
+    data[1] = parms.m_mode.m_bits.m_kind;
     data[2] = MathFunRandomI64(parms.m_volumeMin, parms.m_volumeMax);
     data[3] = parms.m_value4 == 0 ? pitch : 0;
     data[4] = azimuth;
@@ -1288,7 +1263,7 @@ int PlayScriptedSound(ISceneNode* node, CVector3 position, const CSoundTable::SS
     data[8] = 0;
     data[9] = parms.m_value2;
     handle = BeginEvent(data);
-    if (parms.m_scheduled) {
+    if (parms.m_mode.m_bits.m_scheduled) {
         data[3] = pitch;
         BSObject* object;
         int kind;

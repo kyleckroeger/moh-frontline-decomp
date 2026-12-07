@@ -3159,3 +3159,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hC3] CAIFilterRealVector3.h (16 B, derives CAIFilterRealPosition); 4 units moved (18 -> 14 own views)
 2026-12-07 [port hB9] CLightVolumeManager 24 bytes (decision (as)), lightvolman_volumes on its header, three container paddings shrunk
 2026-12-07 [port hC3] CAIFilterRealPosition.h inlines; AISplinePath_astar, CoverPoint_modified/_peek, PathNodeList_closest onto Position/Vector3 headers
+2026-12-07 [port hB9] bsbifunc_mood on CSoldierObject.h (SetExpression/SetBlink inlines); CSoundTable.h (4 own views -> 0)

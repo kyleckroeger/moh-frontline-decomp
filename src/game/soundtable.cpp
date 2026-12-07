@@ -6,10 +6,11 @@
 // (closes the table through the file layer) and the global singleton. The
 // byte-order helpers are the inlined ones described in propdat.cpp
 // (inferred). CSoundTable and its nested types are named by the mangled
-// symbols; members, record layouts, the key comparison and the parameter
-// copy are inferred and are not original.
+// symbols; members, record layouts (the shared CSoundTable.h), the key
+// comparison and the parameter copy are inferred and are not original.
 #include "game/LevelFileContents.h"
 #include "game/GamePtr32.h"
+#include "game/CSoundTable.h"
 
 void TLT_CloseFile(void*);
 
@@ -53,76 +54,25 @@ template <class T> __declspec(weak) void offsetPtr(T*& pointer, int base) {
         pointer = GAME_FROM_ADDR32(T, GAME_ADDR32(pointer) + base);
 }
 
-class CSoundTable {
-public:
-    // Inferred record views; only their 16-bit fields are converted.
-    struct SKey {
-        void EndianSwap() {
-            ChangeEndian(m_values[0]);
-            ChangeEndian(m_values[1]);
-            ChangeEndian(m_values[2]);
-            ChangeEndian(m_values[3]);
-        }
+void CSoundTable::SKey::EndianSwap() {
+    ChangeEndian(m_values[0]);
+    ChangeEndian(m_values[1]);
+    ChangeEndian(m_values[2]);
+    ChangeEndian(m_values[3]);
+}
 
-        short m_values[4];
-    };
-    struct SSoundParms {
-        void EndianSwap() {
-            ChangeEndian(m_values[0]);
-            ChangeEndian(m_values[1]);
-            ChangeEndian(m_values[2]);
-            ChangeEndian(m_values[3]);
-            ChangeEndian(m_values[4]);
-        }
+void CSoundTable::SSoundParms::EndianSwap() {
+    ChangeEndian(m_pitchMin);
+    ChangeEndian(m_pitchMax);
+    ChangeEndian(m_value2);
+    ChangeEndian(m_scale);
+    ChangeEndian(m_value4);
+}
 
-        SSoundParms& operator=(const SSoundParms& other) {
-            m_bytes[0] = other.m_bytes[0];
-            m_bytes[1] = other.m_bytes[1];
-            m_bytes[2] = other.m_bytes[2];
-            m_values[0] = other.m_values[0];
-            m_values[1] = other.m_values[1];
-            m_values[2] = other.m_values[2];
-            m_values[3] = other.m_values[3];
-            m_values[4] = other.m_values[4];
-            return *this;
-        }
-
-        char m_bytes[3];
-        short m_values[5];
-    };
-    struct SAnimEntry {
-        void EndianSwap() {
-            ChangeEndian(m_id);
-            m_parms.EndianSwap();
-        }
-
-        short m_id;
-        SSoundParms m_parms;
-    };
-
-    // Inferred views of the two loaded headers.
-    struct FileView {
-        unsigned char unknown00[4];
-        int m_counts[5];
-        GAME_PTR32(SKey) m_keys;
-        GAME_PTR32(SSoundParms) m_parms;
-    };
-    struct DataView {
-        unsigned char unknown00[8];
-        int m_counts[3];
-        GAME_PTR32(SAnimEntry) m_entries;
-    };
-
-    CSoundTable() : m_file(0) {}
-    ~CSoundTable();
-    bool GetSoundEvent(int, SSoundParms*) const;
-    bool GetSoundEvent(int, int, int, SSoundParms*) const;
-    void Init(int, int);
-    void EndianSwap();
-
-    FileView* m_file;
-    DataView* m_data;
-};
+void CSoundTable::SAnimEntry::EndianSwap() {
+    ChangeEndian(m_id);
+    m_parms.EndianSwap();
+}
 
 // Orders keys by their first and third values, then (on the first attempt, or
 // on the second unless the entry's second value is the wildcard -1) by the

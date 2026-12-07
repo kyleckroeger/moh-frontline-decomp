@@ -45,16 +45,7 @@ struct TriggerObject_struct {
 #include "game/ISceneNode.h"
 
 
-class CSoundTable {
-public:
-    struct SSoundParms {
-        unsigned char unknown00[16];
-    };
-
-    bool GetSoundEvent(int, int, int, SSoundParms*) const;
-};
-
-extern CSoundTable g_soundMapSingleton;
+#include "game/CSoundTable.h"
 
 struct MPPlayerView {
     int character;

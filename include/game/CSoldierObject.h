@@ -93,6 +93,40 @@ public:
     void RemoveWeapons();
     void CleanUp();
 
+    // Inferred (ruling 11; names inferred from bsbifunc_mood, inlined into SetMood): no symbol. Blend the face
+    // towards expression morph `index` at `weight` (0.25 per second; queued when one is already blending), and set
+    // the blink timing.
+    void SetExpression(int index, float weight) {
+        if (m_nextExpression >= 0) {
+            m_weightMax = weight;
+            m_weightRate = 0.0f;
+            m_weight = weight;
+            m_expression = index;
+            m_nextWeightMax = 0.0f;
+            m_nextWeightRate = 0.0f;
+            m_nextWeight = 0.0f;
+            m_nextExpression = -1;
+        } else if (m_expression == -1) {
+            m_weightMax = weight;
+            m_weightRate = 0.25f * m_weightMax;
+            m_weight = 0.0f;
+            m_expression = index;
+        } else if (m_expression != index) {
+            m_weightRate = 0.25f * -m_weight;
+            m_nextWeightMax = weight;
+            m_nextWeightRate = 0.25f * m_nextWeightMax;
+            m_nextWeight = 0.0f;
+            m_nextExpression = index;
+        }
+    }
+    void SetBlink(float minimum, float maximum, float close, float open, float delay) {
+        m_blinkMin = minimum;
+        m_blinkMax = maximum;
+        m_blinkClose = close;
+        m_blinkDelay = delay;
+        m_blinkOpen = open;
+        m_blinkTimer = 0.0f;
+    }
     // Inferred (bsbifunc_givegrenade, bsbifunc_setobjinfo; decision (k)): no symbol, inlined at each use; defined
     // below once CWeapon.h is included too.
     inline void SwitchWeapon(int slot);
