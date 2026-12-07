@@ -363,6 +363,14 @@ makes target address-taken as in the original; under the 10-30 named-copy rule).
 `const CAIFilterRealPosition& t = CAIFilterRealPosition(otherPosition);`, a reference to a temporary built with the
 class's landed constructor). Both drafts may use these forms; each still needs its last 2 lines before it lands.
 
+pD done 12-07 (docs/PortReadiness.md updated; research/plans/port-handoff-2026-12-07.md written). Both files landed
+inside hB8's 55b6ad4d: land.sh's `git add -A ... docs research` swept them in before pD got the lock (content is
+pD's exact working copy). Process note: agents write docs/research files in their worktree or only while holding the
+lock, so a landing can't sweep them up half-done. Own views at b596d2d4: 234 of 988 units (CVector3 39, ISceneNode 29,
+CMatrix 24, CStaticObject 21, CPlayerObject 15).
+Slot -> hC2 (queue entry 5): CVector3 and CMatrix move from the hA line to hC2 (their per-unit code losses); hA10 keeps
+ISceneNode, CStaticObject, CPlayerObject and the rest of its list.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
