@@ -294,7 +294,11 @@ The original was linked by the MW linker, unlike Rising Sun's ProDG link:
   renamed and redirected exactly like a weak duplicate, whatever its binding.
   `validate_units` requires stripping and exactly one original function or
   object of that name in the unit's file record (or one global), outside the unit's own
-  code. `port_unit.py --file-duplicate NAME` drafts it.
+  code. `port_unit.py --file-duplicate NAME` drafts it. Nothing requires
+  another unit to place that copy yet: a unit may compile a real function of
+  its file only to get the file's table or `.data` order right (its draft body,
+  dropped as a file duplicate) while the original copy stays unmatched and
+  earns no credit (decision (ch), `compartment.cpp`'s row 4).
 - **Weak locals.** CW emits a member-template instance (such as a `list<T>`
   range constructor) weak, while the original linker kept a file-local copy.
   `port_unit.py` matches a compiled weak function with no global original to

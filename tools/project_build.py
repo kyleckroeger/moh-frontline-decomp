@@ -263,7 +263,8 @@ def validate_units(original, units):
         # A function or data object of the same original source file that
         # this unit compiles (a static helper it inlines, a global function a
         # recursive inline reaches, a file-local RTTI record) but another unit
-        # of that file places.
+        # of that file places, or no unit places yet (a function compiled only
+        # for the file's table order; its original bytes stay unmatched).
         for name in unit.get("file_duplicates", []):
             record = []
             if file_index is not None:

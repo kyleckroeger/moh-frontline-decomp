@@ -18,7 +18,8 @@ long as the original copy is weak. A weak duplicate compiled between the unit's 
 data objects (a base class's weak table) may also be listed in `stripped_objects`. A unit may also list `file_duplicates`:
 functions or data objects of any binding it compiles (a static helper it inlines, or a global
 function of the same file that a recursive inline reaches) whose original copy
-another unit of the same original source file places. The compiled copy is
+another unit of the same original source file places (or no unit yet: the
+copy may stay unmatched). The compiled copy is
 renamed `<name>$duplicate` and every relocation to it is pointed at a new
 undefined symbol of the original name,
 which the unit resolves to the retained copy; SN's unused-code stripping then

@@ -13,7 +13,7 @@ from audit import load_target
 from data_strip import (SHN_ABS, ZERO_SYMBOL, chunk_alignments, load_zero_fills, offset_map, rtti_base_lists,
                         section_chunks, strip_objects, zero_fill_fingerprint)
 from formats import Elf32
-from project_build import check_pool, validate_object, validate_units
+from project_build import check_pool, covered_functions, validate_object, validate_units
 from setup import CONFIG
 
 
@@ -86,6 +86,26 @@ class DataStripping(unittest.TestCase):
         unit['file_duplicates'].remove('__vt__15CAIFilterObject')
         with self.assertRaisesRegex(ValueError, 'Cannot strip an object present in the target'):
             validate_units(self.original, [unit])
+
+    def test_a_file_duplicate_function_may_have_no_placed_original(self):
+        # Decision (ch): a unit may compile a real function it does not place (a draft body, stripped as a file
+        # duplicate) only to get its file's table/.data order; the original copy then stays unmatched. Nothing asks
+        # another unit to place that copy: box_ivolume's BoxBoxTest copy validates with box_dtor (its placer) gone,
+        # its references go to the original address, and it earns no credit.
+        units = [json.loads((CONFIG / name).read_text())
+                 for name in json.loads((CONFIG / 'project.json').read_text())['units']]
+        unit = next(u for u in units if u['id'] == 'box_ivolume')
+        name = 'BoxBoxTest__Fff5EAxisRfRfR5EAxis'
+        self.assertIn(name, unit['file_duplicates'])
+        address = int(unit['externals'][name], 16)
+        others = [u for u in units if u['id'] != 'box_dtor']
+        self.assertFalse([u['id'] for u in others for f in covered_functions(u) if f[1] <= address < f[1] + f[2]])
+        validate_units(self.original, [unit])
+        self.assertNotIn(name, {f[0] for f in covered_functions(unit)})
+        path = self.build / 'units/box_ivolume/compiled.o'
+        if path.exists():
+            after = Elf32(strip_objects(path.read_bytes(), unit))
+            self.assertEqual([s['section'] for s in after.symbols() if s['name'] == name], [0])
 
     def test_a_duplicate_rtti_record_takes_its_base_list(self):
         path = self.build / 'units/debug_prof/compiled.o'
