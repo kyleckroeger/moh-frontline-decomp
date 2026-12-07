@@ -114,14 +114,13 @@ public:
 };
 
 
-class CAIFilterObject {
-public:
-    virtual void ChooseTarget(float); /* result type not known */
-    virtual ~CAIFilterObject() {}
+#include "game/CAIFilterObject.h"
 
-    void* m_gameObject;
-    CAIObject* m_aiObject;
-};
+// AIFilter.cpp's base destructor (placed by AIFilter_caifilterobject_dtor): the original's derived destructors in
+// this file auto-inline it, so this fragment compiles it too, before its use (a file duplicate).
+CAIFilterObject::~CAIFilterObject() {
+}
+
 
 class CAIFilterSoldierObject : public CAIFilterObject {
 public:
@@ -134,8 +133,6 @@ public:
 
     static void operator delete(void*) {}
 
-    ScriptObjectView* m_script;
-    void* m_scriptData;
 };
 
 void CAIFilterSoldierObject::UpdateManualUpdateVars() {
@@ -215,8 +212,8 @@ void CAIFilterSoldierObject::UpdateManualUpdateVars() {
 void CAIFilterSoldierObject::SetOneTimeVars() {
     CSoldierDoodadView* doodad = (CSoldierDoodadView*)m_gameObject;
     CAISoldierView* ai = (CAISoldierView*)m_aiObject;
-    m_script = doodad->unknown00c()->GetScriptObject();
-    m_scriptData = m_script->unknown0c;
+    m_script = (BSObject*)(doodad->unknown00c()->GetScriptObject());
+    m_user = (BSGO_Basic*)(((ScriptObjectView*)m_script)->unknown0c);
     MOH_enemy_Struct* props = (MOH_enemy_Struct*)doodad->m_soldier->GetScriptObject()->data->core;
     if (props->searchScale == 0)
         ai->m_unknown1f0 = 0.1f;

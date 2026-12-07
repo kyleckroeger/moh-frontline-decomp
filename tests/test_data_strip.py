@@ -75,6 +75,15 @@ class DataStripping(unittest.TestCase):
         except ValueError as error:
             self.assertNotIn('Cannot strip an object present in the target', str(error))
 
+    def test_a_file_duplicate_may_be_stripped_from_inside_a_section(self):
+        # AIFilter_soldier_dtor compiles AIFilter.cpp's CAIFilterObject table between its own .data objects;
+        # another unit of that file places the table, so the compiled copy is a stripped file duplicate.
+        unit = json.loads((CONFIG / 'AIFilter_soldier_dtor.json').read_text())
+        validate_units(self.original, [unit])
+        unit['file_duplicates'].remove('__vt__15CAIFilterObject')
+        with self.assertRaisesRegex(ValueError, 'Cannot strip an object present in the target'):
+            validate_units(self.original, [unit])
+
     def test_a_duplicate_rtti_record_takes_its_base_list(self):
         path = self.build / 'units/debug_prof/compiled.o'
         if not path.exists():

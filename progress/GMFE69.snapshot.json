@@ -365,7 +365,7 @@
     "src/game/AIFilter_queries.cpp": "cd75e9ca1f68078a2d16bd3e134c7b723a84f40c104c1a583b402aa4d3f57b5f",
     "src/game/AIFilter_runaway.cpp": "d7e26d2ff99053a831524375cd0d8ce86a891a6ded5307e9e7a1d65b20972a16",
     "src/game/AIFilter_soldier_ctor.cpp": "6377cffbef2618ec3ad0ee193cbfb3c1a1c3a76e975d8f0ad352d7b08e4919ea",
-    "src/game/AIFilter_soldier_dtor.cpp": "0ab4a41c1b0e31fa06c871ff727cc2ea389f02d0a2dade2869834f37f8cf473d",
+    "src/game/AIFilter_soldier_dtor.cpp": "8fa0e686d233e80f6beeec347ff0ae9e968b53ad5b08053370ae1eacf882eacf",
     "src/game/AIFilter_soldier_movetarget.cpp": "1917d9a8017642c10ee207ceee077f1f14cd75bde4911585a18a2ca3e1ad8793",
     "src/game/AIFilter_soldier_update.cpp": "6589efe7543e2b2470138f2f50dde53d6bb1dad65ea0ba9bc56f62ce9ae517f2",
     "src/game/AIFilter_tank_ctor.cpp": "45d6ed77da4e8d2bab945229624369c57ef6606d4ff23a90623d862309eb0bd5",
@@ -1543,7 +1543,7 @@
     "config/GMFE69/AIFilter_queries.json": "9e4fc8e832ed6676c6b96f3385213ecc5ae8e07e768f777152a85c0dca176c7b",
     "config/GMFE69/AIFilter_runaway.json": "68a514bb12d51ced666e702d0d6a3c810bca7c6fc892f3ec0d02ea2ebdb52777",
     "config/GMFE69/AIFilter_soldier_ctor.json": "c98f8fc1bc4020411e867165c27d624e588e01f69b20a8d4a61ba39bcd852f86",
-    "config/GMFE69/AIFilter_soldier_dtor.json": "b037e540e8d1dcb4f067a04f6e063d01691eb10f31458ad04d24c4cfa01d8d5a",
+    "config/GMFE69/AIFilter_soldier_dtor.json": "f9dbf21732e8e37a5a94c8341a5970727575f621454faba9e09aed4a34bc69ff",
     "config/GMFE69/AIFilter_soldier_movetarget.json": "0623b724f77a32726992f89444462211014708b7af97a52154e280bd9c12f42f",
     "config/GMFE69/AIFilter_soldier_update.json": "c5dc4ca185d0dd0ca928c270e51e11619a223dfd782d9e1cbe8dafdae4d2b5ae",
     "config/GMFE69/AIFilter_tank_ctor.json": "d546917ea28c39f5fb5f5be2c6da42d23e74cd7ada5afb2f0f8e4b0e75b661ff",
@@ -2529,7 +2529,7 @@
     "tools/formats.py": "3124d742d0518c913dfc575602bba63befbd9e0e78220e5a85059cda277f8f81",
     "tools/inputs.py": "15580349d45aa8c18014f1dcf72022791dbbb7544d8528ce8f3d72bfb54559c7",
     "tools/progress_report.py": "ef9776ea543f84d0506ea22dea2c7047f027f470accce5e5e9fe8e6203a541e4",
-    "tools/project_build.py": "22d141ea81d1116ec2b3694e96f3e37c32335c0bc2c32f2872766a98aa3fc6fb",
+    "tools/project_build.py": "0c542547035694d8f280a9580ccec426474ff916cc6027140865ba4727a66fef",
     "tools/reconstruct.py": "ae713fceeb3eef9f113af483ad5e3d5d6f1123fc424d0595099247e3e07a4cf2",
     "tools/sdk_build.py": "e1435428fe0ea4154f85bfec28f43226146280d74ef802a44c996ce2983c3ebc",
     "tools/setup.py": "eb4acee34b23a267076a95ad80a33f0b0180573777b7dc47b3b241f891c6ebd3",
@@ -30663,10 +30663,10 @@
         "-fp_contract",
         "on"
       ],
-      "strip_unused": false,
+      "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "073494be7e213f30f64ef46521b7dabf99d6c2c82168b07040b2dabc3f00aa70",
-      "linked_sha256": "04481082a7706dfaa55d05cc4448f006b661a0e9b54db667221d195e170cc249"
+      "object_sha256": "042d16c2a25df08aaaa35eae48d8c458733dc6e817cf4cfa3c418b6bce95f347",
+      "linked_sha256": "7c00145e4a3e8c0cc5eaa48cd23ae553807e6a983f7e7746ba49e7db5c73c3a5"
     },
     {
       "id": "animskinned",

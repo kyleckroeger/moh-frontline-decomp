@@ -326,11 +326,13 @@ def validate_units(original, units):
         # A weak duplicate (a base class's weak virtual table compiled between
         # the file's own objects) is in the target by definition: its
         # references go to the original copy, and the compiled copy is dropped.
-        weak_duplicates = set(unit.get("weak_duplicates", []))
+        # So is a file duplicate (a table another unit of the same original
+        # file places): validated above as one original copy outside the unit.
+        duplicates = set(unit.get("weak_duplicates", [])) | set(unit.get("file_duplicates", []))
         for name in stripped_objects:
             # Compiler-numbered literals (`@123`) are not source names; their
             # numbers can coincide with unrelated labels in the target.
-            if ((name in present and not name.startswith("@") and name not in weak_duplicates)
+            if ((name in present and not name.startswith("@") and name not in duplicates)
                     or len(stripped_objects) != len(set(stripped_objects))):
                 raise ValueError(f"Cannot strip an object present in the target: {name}")
         # MW emits unreferenced declarations as undefined symbols. A target

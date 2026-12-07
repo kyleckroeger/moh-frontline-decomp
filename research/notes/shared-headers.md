@@ -2732,3 +2732,9 @@ disc-plane constructor CPlane(const CDBPlane&) declared inline, defined by the u
 header_change over 103 includers unchanged. cdbobject_intersect, cdbobject_trigroups moved. Left on CPlane (try_header):
 capsule_plane (Dist with v first) and scene_draw (float[4] normal view) lost; cdbobject_leaf, plane_ctor, Moh2, sphere,
 fiber, box_testtriangle, cdbgeom_volbox need their own CVector3/CLine3/CVolBox views moved first.
+- hA12 batch 2 (decision (au)): tools/project_build.py lets a file duplicate be a section's stripped_object, as a weak
+  duplicate already could (the file-duplicate check above it still proves one original copy outside the unit); test
+  tests/test_data_strip.py test_a_file_duplicate_may_be_stripped_from_inside_a_section (on AIFilter_soldier_dtor's
+  config; fails on the old checker). AIFilter_soldier_dtor onto CAIFilterObject.h with hA11's AIFilter recipe
+  (scratch/port1/hA12/aif.sh): ~CAIFilterObject and __vt__15CAIFilterObject file duplicates, the table a stripped object
+  inside the unit's own .data; GetLookDirection/SetMoveTarget weak duplicates.
