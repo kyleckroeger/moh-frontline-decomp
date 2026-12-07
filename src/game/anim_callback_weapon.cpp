@@ -27,24 +27,17 @@
 // meaning is unknown), and returns 0. The empty cases 1 and 2 are inferred
 // from the switch's comparison tree.
 // The class, callbacks and the player, database and animation functions are
-// named by the mangled symbols; the list, entry, record, header, channel, state
-// memory, step table and player views are inferred (as in
+// named by the mangled symbols; the header, channel and state records are the
+// shared game/AnimRuntime.h and the player game/CAnimatedPlayer.h; the list,
+// entry, record, state memory and step table views are inferred (as in
 // anim_callback_init.cpp). The step table's durations are read once through
 // the table as floats (StepDuration) and otherwise through the step records,
 // as the original's two addressing forms require; GetPlayer is an inferred
-// inline accessor, the database view is sized only so that g_AnimDB is not
+// inline accessor (in the header), the database view is sized only so that g_AnimDB is not
 // small data, and _floco_anim_ranges is declared const (its loads are not
 // ordered after stores). The constants are .sdata2 pool entries.
 #include "game/AnimFile.h"
-
-struct AnimObjHdr_t {
-    unsigned short type;
-};
-
-struct AnimChannel_t {
-    unsigned char unknown00[52];
-    unsigned char m_weight[84];
-};
+#include "game/AnimRuntime.h"
 
 class CAnimCallbacks {
 public:
@@ -54,34 +47,14 @@ public:
 
 extern "C" int AnimChanStartAnim(AnimObjHdr_t*, AnimChannel_t*, void*, unsigned short, unsigned short, void*, float);
 extern "C" void AnimChanSwitchAnimByDuration(AnimObjHdr_t*, AnimChannel_t*, int, void*, int, unsigned short, void*);
-extern "C" void* AnimStGetStateUserMemory(struct AnimStateMachineView*, unsigned short);
-extern "C" void AnimStSetStateFlags(struct AnimStateMachineView*, unsigned short, int);
+extern "C" void* AnimStGetStateUserMemory(AnimStInfo_t*, unsigned short);
+extern "C" void AnimStSetStateFlags(AnimStInfo_t*, unsigned short, int);
 extern "C" void AnimWgtSet(void*, int, int, float, float);
-
-struct AnimStateMachineView {
-    unsigned char unknown00[4];
-};
-
-class CAnimated {
-public:
-    void SetAnimSpeed(unsigned char, float);
-
-    unsigned char unknown000[2192];
-    AnimStateMachineView m_machine;
-};
 
 #include "game/CPlayerObject.h"
 
 
-class CAnimatedPlayer {
-public:
-    void GetFlocoParams(float&, long&);
-    void SetFlocoParams(float, long);
-    CPlayerObject* GetPlayer() { return m_player; }
-
-    unsigned char unknown0000[17584];
-    CPlayerObject* m_player;
-};
+#include "game/CAnimatedPlayer.h"
 
 struct FlocoStepView {
     unsigned char unknown00[8];
@@ -152,8 +125,8 @@ static inline void SelectFlocoStep(FlocoStateView* memory, FlocoStateInfoView* i
 
 int CAnimCallbacks::floco_cb(AnimFileStateAnimList_t* list, unsigned short state, AnimObjHdr_t* header,
                              AnimChannel_t* channel, void* user, unsigned long event, void* extra, float time) {
-    FlocoStateInfoView* info = g_AnimDB.GetStateInfo(state, header->type);
-    FlocoStateView* memory = (FlocoStateView*)AnimStGetStateUserMemory(&((CAnimated*)user)->m_machine, state);
+    FlocoStateInfoView* info = g_AnimDB.GetStateInfo(state, header->kind);
+    FlocoStateView* memory = (FlocoStateView*)AnimStGetStateUserMemory(&((CAnimated*)user)->m_stateMachine, state);
     float durations[6];
     long type;
     float speed;
@@ -186,7 +159,7 @@ int CAnimCallbacks::floco_cb(AnimFileStateAnimList_t* list, unsigned short state
             first = _floco_anim_ranges[type];
             last = _floco_anim_ranges[type + 1];
         }
-        AnimStSetStateFlags(&animated->m_machine, state, 1);
+        AnimStSetStateFlags(&animated->m_stateMachine, state, 1);
         int k;
         int i;
         SelectFlocoStep(memory, info, first, last, type, time, speed, durations, k, i);
@@ -277,8 +250,8 @@ int CAnimCallbacks::floco_cb(AnimFileStateAnimList_t* list, unsigned short state
             w1 = (speed - low) / (high - low);
             w0 = 1.0f - w1;
         }
-        AnimWgtSet(&channel[memory->channel0].m_weight, 0, 0, w0, w0);
-        AnimWgtSet(&channel[memory->channel1].m_weight, 0, 0, w1, w1);
+        AnimWgtSet(&channel[memory->channel0].weight, 0, 0, w0, w0);
+        AnimWgtSet(&channel[memory->channel1].weight, 0, 0, w1, w1);
         memory->speed0 = 1.0f + w0;
         memory->speed1 = 0.5f * w1 + 0.5f;
         animated->SetAnimSpeed(memory->channel0, memory->speed0);

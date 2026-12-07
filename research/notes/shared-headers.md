@@ -1947,3 +1947,31 @@ Agent notes: scratch/port1/hA7/notes.md (helpers, incident, full left-over list)
 - CPlayerObject.h: m_weaponHidden is `bool : 1` (SetHideWeapon stores a bool); IsPlayerJumping returns `unsigned
   char` (the flag byte unconverted; with a bool result or a bool m_jumping either player_crouch or
   anim_callback_weapon's `m_jumping = offset = 0` changes).
+- hB5 batch 7: CAnimated.h on AnimRuntime.h: m_header (+4) is one AnimObjHdr_t (its set replaces m_animSet, its angle
+  at +0xc replaces m_rotation), m_stateMachine (+0x890) an AnimStInfo_t; animskinned/animmorph declare
+  AnimInitHeader/AnimMotCalc* with AnimObjHdr_t*. header_change: 50 users verified, 8 relabelled (anim_obj,
+  bsbifunc_dump, bsbifunc_mpprompt, explosion_dtor, player_commit, player_dtor, player_respawn, player_updateai);
+  animmorph/animskinned relabelled by hand. anim_callback_weapon moved onto AnimRuntime.h and CAnimatedPlayer.h (its
+  header view's `type` at +0 is AnimObjHdr_t::kind, passed to GetStateInfo as the object type).
+
+### Where hB5 stopped (2026-12-06)
+
+Landed (all image identical): CParticleSystem's table on its destructor (dtor units, _emit); CVolBox/CVolSphere
+aligned(16) members (5 units); new CDrawContext.h (22 of 28 views); new CAnimatedPlayer.h; new AnimRuntime.h (anim
+library run-time records; 6 library units, CAnimated.h, anim_callback_weapon). Left:
+- anim_callback_init: own ISceneNode, CSoldierObject, CAIObject, CAnimSkinned (channels as 136-byte views),
+  CAnimated views; needs ISceneNode.h/CSoldierObject.h/CAnimated.h together (try_header: no_compile in ISceneNode.h).
+- CSoldierObject views (try_header 2026-12-06: 14 no_compile, 2 lost). Renames that fix the compile:
+  Soldier_object m_fadeFlag -> m_weaponsRemoved, GetEmitterTable() -> the skeleton (cast), then "Unexpected
+  allocated compiler output" (26 weak ISceneNode/CAnimObject copies now emitted; needs weak_duplicates); sound
+  m_unknown24d0 -> m_surfaceSound, then a weak-duplicate mismatch (GetScriptObject: CAnimObject's override vs
+  ISceneNode's). player_weapon needs SelectWeapon, objcreate_collvol/_german SelectFirstWeapon (inferred inlines, not
+  in the header); bsbifunc_attach redefines the inline SetCollisionId; alarm, Soldier_object_attach, AISoldierDoodad,
+  _bounds, AnimObjFactory, thrownbullet keep own DwiContainers/CVector3/CMatrix copies (hA's classes).
+- Parked: particlesystem_cpropertyparticlesystem_dtor (needs the inline CParticleSystem ctor with
+  CParticleSystemManager ticks; bit fields unsigned int vs the header's unsigned char); cdbgeom_volbox_ctor (needs
+  strip_unused for the weak IVolume copies, which drops the file-local separate(); a build-tool way to root a local
+  function is needed).
+- CDrawContext views left: Moh2, Soldier_object_bounds, particlesystem_active, projectilebullet, sphere (own CVector3),
+  Soldier_object_draw (linked sections differ).
+- Naming conflict noted: AnimObjHdr_t +2 is `set` (quickscan) and animst used it as the database id; kept `set`.

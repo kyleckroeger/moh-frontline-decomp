@@ -64,12 +64,12 @@ void DMClusterBindSkeleton(DMClusterObject_T*, CharSkel_t*);
 void DMClusterSkelTraverse(CharFrame_t*, CharSkel_t*, CMatrix*, CVector3*, CVector3*);
 
 extern "C" {
-void AnimInitHeader(unsigned short*, short, unsigned short, short); /* the count is passed unextended */
+void AnimInitHeader(AnimObjHdr_t*, short, unsigned short, short); /* the count is passed unextended */
 unsigned short AnimStGetCurrentState(void*);
 void BlendSkelFrames(void*, AnimDataView*);
-bool AnimMotCalcAnimRot(unsigned short*, void*, AnimDataView*, long*, unsigned short, int);
-bool AnimMotCalcAnimPos(unsigned short*, void*, AnimDataView*, CVector3*, unsigned short, int);
-bool AnimMotCalcFloatingBone(unsigned short*, void*, AnimDataView*, void*, void*, unsigned long, int);
+bool AnimMotCalcAnimRot(AnimObjHdr_t*, void*, AnimDataView*, long*, unsigned short, int);
+bool AnimMotCalcAnimPos(AnimObjHdr_t*, void*, AnimDataView*, CVector3*, unsigned short, int);
+bool AnimMotCalcFloatingBone(AnimObjHdr_t*, void*, AnimDataView*, void*, void*, unsigned long, int);
 }
 
 class CMatrixStack {
@@ -147,7 +147,7 @@ void CAnimSkinned::BindSkeleton(CharSkel_t* skeleton) {
 }
 
 void CAnimSkinned::SetRotation(long rotation) {
-    m_rotation = rotation;
+    m_header.angle = rotation;
 }
 
 bool CAnimSkinned::ExtractTranslation(CVector3* translation) {
@@ -171,7 +171,7 @@ void CAnimSkinned::UpdateAnimation(float time) {
     BlendSkelFrames(m_frame, ((AnimDataView*)m_weightList));
     if (!m_stateFlag)
         m_lipSyncLock = ((AnimDataView*)m_weightList)->flag;
-    unsigned short state = AnimStGetCurrentState(m_stateMachine);
+    unsigned short state = AnimStGetCurrentState(&m_stateMachine);
     m_extractedRotation = 0;
     if (AnimMotCalcAnimRot(&m_header, m_channels, ((AnimDataView*)m_weightList), &m_extractedRotation, state, 0))
         m_extractFlags = 1;

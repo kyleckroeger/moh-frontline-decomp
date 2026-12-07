@@ -10,9 +10,9 @@
 //
 // Inferred, not in any mangled name: the result types (animated.cpp; ExtractRotation/ExtractTranslation are bool:
 // anim_obj.cpp's CAnimObject::UpdateAnimation tests their results as a byte), the data members, named as animated.cpp (the
-// class's own file) names them where it isn't a placeholder: the channel header (a short at +4, the animation set
-// at +6), the extracted rotation at +0xc (CAnimSkinned::SetRotation), the 16 channels, the state machine (kept as
-// bytes), the motion weight list, flags and alpha, the DM render record (+0xa40, with its geometry state at +0xa54)
+// class's own file) names them where it isn't a placeholder: the channel header (game/AnimRuntime.h's AnimObjHdr_t at +4:
+// its animation set at +6, its angle at +0xc is the extracted rotation, CAnimSkinned::SetRotation), the 16 channels,
+// the state machine (AnimStInfo_t), the motion weight list, flags and alpha, the DM render record (+0xa40, with its geometry state at +0xa54)
 // and cluster record (+0xca0) of game/DMRender.h, the mesh, the skeleton (+0xcb4: what Soldier_object and
 // Soldier_object_bone called the soldier's "emitter table"), the owning object, its root record and two byte flags
 // (+0xcc0: lip-synch refusal while set, copied from the animation data's first flag bit by CAnimSkinned: a bool
@@ -22,6 +22,7 @@
 #define GAME_CANIMATED_H
 
 #include "game/DMRender.h"
+#include "game/AnimRuntime.h"
 
 class CTexture;
 class CDrawContext;
@@ -30,13 +31,6 @@ class CAnimMorph;
 class CAnimSkinned;
 struct CharOrient3_t;
 
-// The anim library's channel record (0x88 bytes; its constructor __ct__13AnimChannel_tFv is a weak empty copy, so
-// inline here). Its fields are not typed here yet.
-struct AnimChannel_t {
-    AnimChannel_t() {}
-
-    unsigned char unknown00[136];
-};
 
 // Inferred (animated.cpp): the animation object's root record, its translation at +8 and orientation at +0x38.
 struct AnimRootView {
@@ -72,12 +66,9 @@ public:
     void Init(CAnimObject*, unsigned short);
     static void InitClass();
 
-    unsigned short m_header;                // +0x04: start of the AnimObjHdr_t
-    unsigned short m_animSet;               // passed to GetStateCallbackID
-    unsigned char unknown0008[4];
-    long m_rotation;                        // +0x0c
+    AnimObjHdr_t m_header;                  // +0x04 (its angle at +0x0c is the extracted rotation)
     AnimChannel_t m_channels[16];           // +0x10
-    unsigned char m_stateMachine[420];      // +0x890: AnimStInfo_t
+    AnimStInfo_t m_stateMachine;            // +0x890
     void* m_weightList;                     // +0xa34
     unsigned int m_flags;
     unsigned char m_alpha;

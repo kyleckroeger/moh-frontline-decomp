@@ -3092,3 +3092,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-06 [port hA8] CPlayerObject m_soldier -> CAnimatedPlayer* (z1), casts dropped; z2 hazard noted; image identical
 - 2026-12-06 [port hB5] new AnimRuntime.h; 6 anim library units onto it; image identical
 - 2026-12-06 [port hA8] player_crouch onto CPlayerObject.h; m_weaponHidden bool:1, IsPlayerJumping unsigned char; image identical
+- 2026-12-06 [port hB5] CAnimated.h on AnimRuntime.h; anim_callback_weapon moved; image identical

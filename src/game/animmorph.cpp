@@ -55,7 +55,7 @@ void DMMorphSetMaxActiveTargets(DMMorphObject_T*, unsigned long);
 void DMGeomSetNodeState(DMGeometryState_T*, long, long);
 void DMMorphBlendDisplayLists(DMRenderObject_T*);
 
-extern "C" void AnimInitHeader(unsigned short*, short, unsigned short, short);
+extern "C" void AnimInitHeader(AnimObjHdr_t*, short, unsigned short, short);
 
 /* inferred: an animation frame: its blend weight (+8) and morph data (+76: a byte-swapped
    count, then that many byte-swapped entries) */

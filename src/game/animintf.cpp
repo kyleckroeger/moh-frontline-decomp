@@ -162,7 +162,7 @@ int CAnimCallbacks::_AnimIntfOpcodeProcess(void* data, unsigned short opcode, un
     CAnimatedPlayer* animatedPlayer = (CAnimatedPlayer*)object->AsAnimatedPlayerObject();
     CPlayerWeaponObject* playerWeapon = (CPlayerWeaponObject*)object->AsPlayerWeaponObject();
 
-    if (state == AnimStGetCurrentState(animated->m_stateMachine) || state == 0xFFFF) {
+    if (state == AnimStGetCurrentState(&animated->m_stateMachine) || state == 0xFFFF) {
         switch (opcode) {
         case 0xC900:
             animated->m_flags |= 0x10;

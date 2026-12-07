@@ -217,16 +217,16 @@ void CAnimated::Init(CAnimObject* object, unsigned short) {
     m_mesh = 0;
     m_render.parts = 0;
     AnimChanInitChannels(&m_header, m_channels);
-    AnimStInitStructure(m_stateMachine);
+    AnimStInitStructure(&m_stateMachine);
     m_animObject = object;
-    m_rotation = 0;
+    m_header.angle = 0;
     m_alpha = 128;
     m_flags = 0;
     m_stateFlag = 0;
 }
 
 bool CAnimated::ValidState(unsigned short state) {
-    if (g_AnimDB.GetStateCallbackID(state, m_animSet) == -1) {
+    if (g_AnimDB.GetStateCallbackID(state, m_header.set) == -1) {
         DebugMsg("WARNING: No callback fn found for lip synch 0x%X (Search in anim_ids.h for %d to find missing anim\n)", state, state);
         return false;
     }
@@ -234,21 +234,21 @@ bool CAnimated::ValidState(unsigned short state) {
 }
 
 long CAnimated::SetAnimationState(unsigned short state, float blend, unsigned short& transition, long animation, void* data) {
-    if (m_lipSyncLock && !m_animObject->m_finishing && g_AnimDB.GetStateCallbackID(state, m_animSet) == 3)
+    if (m_lipSyncLock && !m_animObject->m_finishing && g_AnimDB.GetStateCallbackID(state, m_header.set) == 3)
         return 0xFFFF0000;
-    int pending = AnimStTransPreCheck(m_stateMachine, &m_header, state);
+    int pending = AnimStTransPreCheck(&m_stateMachine, &m_header, state);
     if (pending >= 0) {
         transition = pending;
         return 0xF0F0F0F0;
     }
     m_stateFlag = 0;
-    long result = AnimStStartState(m_stateMachine, &m_header, m_channels, state, this, data, blend);
-    *(long*)AnimStGetStateUserMemory(m_stateMachine, state) = animation;
+    long result = AnimStStartState(&m_stateMachine, &m_header, m_channels, state, this, data, blend);
+    *(long*)AnimStGetStateUserMemory(&m_stateMachine, state) = animation;
     return result;
 }
 
 int CAnimated::FinishAnimationState(unsigned short state) {
-    long* animation = (long*)AnimStGetStateUserMemory(m_stateMachine, state);
+    long* animation = (long*)AnimStGetStateUserMemory(&m_stateMachine, state);
 
     if (*animation != -1)
         m_animObject->FinishAnimationState(*animation, (state & 0x8000) != 0);
@@ -256,9 +256,9 @@ int CAnimated::FinishAnimationState(unsigned short state) {
 }
 
 void CAnimated::UpdateAnimation(float time) {
-    AnimStProcess(m_stateMachine, &m_header, m_channels, this);
+    AnimStProcess(&m_stateMachine, &m_header, m_channels, this);
     AnimChanProcess(time, &m_header, m_channels, this);
-    m_weightList = AnimMotCreateWeightList(&m_header, m_channels, m_stateMachine);
+    m_weightList = AnimMotCreateWeightList(&m_header, m_channels, &m_stateMachine);
 }
 
 void CAnimated::Draw(CDrawContext& context) {
