@@ -3153,3 +3153,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hA11] AIFilter_tank_dtor/_player; base-at-0 casts fixed in 9 units, rest in pc-hazards.md
 2026-12-07 [port hC2] (al) CVector3/CMatrix inline costs for the player.cpp merge; 325 users verified
 2026-12-07 [port hB8] stopped; CLightVolumeManager size noted
+2026-12-07 [port hA11] player, player_ctor, player_draw onto shared headers (player.cpp merge prerequisites)

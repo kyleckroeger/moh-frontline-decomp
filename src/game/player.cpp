@@ -4,38 +4,17 @@
 // instance, and the static initialisation of the file's camera offsets
 // (standing, single- and multiplayer crouching; the current offset starts as
 // the standing one). The names come from the mangled symbols; the members,
-// the vector constructor and the result types are inferred, and the offset
+// the vector constructor and the result types are inferred (CPlayerObject is the
+// shared header's, which declares these five only, decision (y)), and the offset
 // constants are entries of the file's .sdata2 pool. The accessors are inline
 // in the original (weak symbols), so they are defined __declspec(weak); the
 // template is defined __declspec(weak) and instantiated explicitly.
-// CPlayerObject declares two of its virtuals (defined elsewhere) so that its
-// table stays elsewhere. The rest of the file is not part of this unit.
-class CAIDoodad;
-
-/* Inferred: vectors are copied as two doubles. */
-
-
+// The rest of the file is not part of this unit.
 #include "game/CVector3.h"
-
-
-class CPlayerObject {
-public:
-    virtual void MarkForDestruction(int);
-    virtual ~CPlayerObject();
-    const CAIDoodad* GetAIDoodad() const;
-    const CPlayerObject* AsPlayerObject() const;
-    CPlayerObject* AsPlayerObject();
-    CVector3 GetWorldLinearVelocity() const;
-    void Destroy();
-
-    unsigned char unknown004[32];
-    unsigned char m_aiDoodad[4];
-    unsigned char unknown028[560];
-    CVector3 m_velocity;
-};
+#include "game/CPlayerObject.h"
 
 __declspec(weak) const CAIDoodad* CPlayerObject::GetAIDoodad() const {
-    return (const CAIDoodad*)m_aiDoodad;
+    return &m_doodad;
 }
 
 __declspec(weak) const CPlayerObject* CPlayerObject::AsPlayerObject() const {

@@ -56,6 +56,9 @@ public:
     void DoneReloading();
     void Shoot(EWeaponShootType, int);
     bool IsSelectable() const;
+    // inline member, defined by player_draw (decision (z3)); no symbol. Name inferred from player_draw: the zoom
+    // type, 3 under the zoom cheat.
+    inline int GetZoomType() const;
     void UpdateWeaponTransforms();
     void Shutdown();
 

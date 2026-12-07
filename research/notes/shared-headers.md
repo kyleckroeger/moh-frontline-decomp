@@ -2617,3 +2617,22 @@ Left, in order of value:
 - Not pursued: CSoundTable (SSoundParms byte view vs bitfields, decision (g)); CShellMenu (75 own views, no header);
   bsbifunc_mood's inline helpers; cdbgeom_volbox (its CVolBox view sits 80 bytes lower: a different base object);
   GetSkeleton belongs on CAnimObject.h.
+- hA11 batch 6 (player.cpp merge prerequisites, coordinator 12-07): player (the end of player.cpp) onto
+  CPlayerObject.h. Its weak copies (Destroy, both AsPlayerObject, GetWorldLinearVelocity, GetAIDoodad const) are the
+  original's, placed in this fragment, so CPlayerObject.h now only declares them and player.cpp defines them
+  __declspec(weak) (decision (y), as GetScriptObject in objcreate_playerscript). header_change over 98 includers: all
+  unchanged; 16 relabelled (decision (p)), player_dtor through fixweak (it no longer compiles those copies).
+- hA11 batch 7: player_ctor (CPlayerObject's constructor, a player.cpp fragment) onto the shared headers: ISceneNode,
+  IMovingSceneNode, CMatrix, CPlayerWeaponObject, CAIPlayerDoodad, CHearingVolume, CCamera, CPlayerObject (try_header's
+  moved() chained over the classes: scratch/port1/hA11/chain2.py), and DwiContainers.h's fast_vec (the view's
+  Allocate(128) is `reserve(128, 0)`). The view's data43c/data6f4 are the header's m_muzzleFlash (+0x43c) and
+  m_crossHair (+0x6f4). The base classes' inline virtuals and tables are weak duplicates; their data (tables, the
+  GetWorldLinearVelocity zero in .sdata2, exception records) is stripped. Unused CAnimObjectFactory view dropped.
+- hA11 batch 8: player_draw (CPlayerObject::Draw) onto ISceneNode.h, CWeapon.h, CPlayerWeaponObject.h,
+  CPlayerObject.h. View names -> header names: m_index -> m_viewport (+0x768), m_397_40 -> m_dead, m_397_80 ->
+  m_weaponHidden, m_394_08 -> m_aiming, m_396_40 -> m_noShells (here the scope-zoom flag), CWeapon m_2c0_80 ->
+  reloading, m_clipAmmo -> m_reserve (+0x284), m_scopeType -> m_type (+0x298). Its view-only inlines:
+  CPlayerObject::IsDisabled (`m_dead`; ruling 11, added to CPlayerObject.h: writing `!m_dead` changes the code) and
+  CPlayerWeaponObject::GetZoomType (declared inline in CPlayerWeaponObject.h, defined in player_draw, decision (z3);
+  hB line's header, declaration only). ISceneNode::Draw is a weak duplicate (strip_unused on). header_change over the
+  102 includers of both headers: unchanged.

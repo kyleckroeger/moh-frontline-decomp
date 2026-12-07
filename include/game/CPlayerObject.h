@@ -6,10 +6,10 @@
 //   SetScript (+0x124). The overrides are declared below; the slot names are the original's
 //   (GetScriptObject at +0x60, which some views called GetInventory; SetScript, which some
 //   called SetScriptObject).
-// - Weak in the original, so inline here with the matched bodies: Destroy, both AsPlayerObject,
-//   GetWorldLinearVelocity, GetAIDoodad const (player.cpp), GetAIDoodad (bsbifunc_level.cpp),
+// - Weak in the original, so inline here with the matched bodies: GetAIDoodad (bsbifunc_level.cpp),
 //   SetCollisionId (bsbifunc_playercoll.cpp). GetScriptObject's one weak copy is placed by
-//   objcreate_playerscript.cpp: declared here, defined __declspec(weak) there (decision (y), hA10).
+//   objcreate_playerscript.cpp, and Destroy, both AsPlayerObject, GetWorldLinearVelocity and
+//   GetAIDoodad const by player.cpp: declared here, defined __declspec(weak) there (decision (y)).
 //   Every other member function is out of line (player*.cpp units).
 // - The table is emitted with the destructor, the first virtual declared here (player_dtor.cpp, a
 //   player.cpp fragment: the table and the virtuals it names are file duplicates/externals there).
@@ -60,7 +60,7 @@ public:
 
     CPlayerObject();
     virtual ~CPlayerObject();
-    virtual void Destroy() { delete this; }
+    virtual void Destroy();  // weak: player.cpp (decision (y))
     virtual void BeginUpdate(float);
     virtual void UpdateAI(float);
     virtual void ConstrainVelocity();
@@ -82,10 +82,10 @@ public:
     virtual BSObject* GetScriptObject() const;  // weak: defined in objcreate_playerscript, which places it (decision (y))
     virtual void TriggerScriptEvent(int, void*, bool);
     virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual CPlayerObject* AsPlayerObject() { return this; }
-    virtual const CPlayerObject* AsPlayerObject() const { return this; }
+    virtual CPlayerObject* AsPlayerObject();  // weak: player.cpp
+    virtual const CPlayerObject* AsPlayerObject() const;  // weak: player.cpp
     virtual CAIDoodad* GetAIDoodad() { return &m_doodad; }
-    virtual const CAIDoodad* GetAIDoodad() const { return &m_doodad; }
+    virtual const CAIDoodad* GetAIDoodad() const;  // weak: player.cpp
     virtual void Reset();
     virtual void Halt();
     virtual void ApplyForceTo(CVector3, float);
@@ -100,7 +100,7 @@ public:
     virtual void SetPosition(CVector3);
     virtual void SetBasis(CVector3, CVector3, CVector3);
     virtual void Orthonormalize();
-    virtual CVector3 GetWorldLinearVelocity() const { return m_velocity; }
+    virtual CVector3 GetWorldLinearVelocity() const;  // weak: player.cpp
     virtual void EnterLightVolume(BPDLightVolume*);
     virtual void ExitLightVolume(BPDLightVolume*);
     virtual void SetScript(BSObject*);
@@ -172,6 +172,7 @@ public:
         m_camera.m_viewport = viewport;
         m_ui.m_player = uiPlayer;
     }
+    bool IsDisabled() const { return m_dead; }  // name inferred from player_draw (ruling 11)
     // Inline helpers with GetCurrentPlayerWeapon's/GetCurrentWeapon's bodies, names inferred from player_weapon
     // (ruling 11); defined at the end, with CPlayerWeaponObject complete.
     inline CPlayerWeaponObject* CurrentPlayerWeapon() const;

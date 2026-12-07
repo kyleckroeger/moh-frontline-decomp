@@ -50,12 +50,11 @@
       "size": 8,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 40,
+      "linked_size": 32,
       "stripped_objects": [
-        "@128",
-        "@179",
-        "@207",
-        "@115"
+        "@126",
+        "@177",
+        "@113"
       ]
     },
     {
@@ -64,12 +63,11 @@
       "size": 12,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 60,
+      "linked_size": 48,
       "stripped_objects": [
-        "@129",
-        "@180",
-        "@208",
-        "@116"
+        "@127",
+        "@178",
+        "@114"
       ]
     }
   ],
@@ -249,8 +247,6 @@
     "AsMovingNode__16IMovingSceneNodeFv",
     "AsPlayerObject__10ISceneNodeCFv",
     "AsPlayerObject__10ISceneNodeFv",
-    "AsPlayerObject__13CPlayerObjectCFv",
-    "AsPlayerObject__13CPlayerObjectFv",
     "AsPlayerWeaponObject__10ISceneNodeCFv",
     "AsPlayerWeaponObject__10ISceneNodeFv",
     "AsSoldierObject__10ISceneNodeCFv",
@@ -264,14 +260,12 @@
     "CommitAI__10ISceneNodeFv",
     "CommitUpdate__10ISceneNodeFv",
     "ConstrainVelocity__10ISceneNodeFv",
-    "Destroy__13CPlayerObjectFv",
     "Destroy__13IDestructibleFv",
     "Draw__10ISceneNodeFR12CDrawContext",
     "EnterLightVolume__16IMovingSceneNodeFP14BPDLightVolume",
     "ExitLightVolume__16IMovingSceneNodeFP14BPDLightVolume",
     "GetAIDoodad__10ISceneNodeCFv",
     "GetAIDoodad__10ISceneNodeFv",
-    "GetAIDoodad__13CPlayerObjectCFv",
     "GetAIDoodad__13CPlayerObjectFv",
     "GetAttachedLight__10ISceneNodeCFv",
     "GetCollisionId__10ISceneNodeCFv",
@@ -284,7 +278,6 @@
     "GetTMLocalToWorld__10ISceneNodeCFR7CMatrix",
     "GetUpward__10ISceneNodeCFR8CVector3",
     "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",
-    "GetWorldLinearVelocity__13CPlayerObjectCFv",
     "GetWorldLinearVelocity__16IMovingSceneNodeCFv",
     "Halt__16IMovingSceneNodeFv",
     "HandleBulletCollision__10ISceneNodeFP7CBulletRC10CCollision",
