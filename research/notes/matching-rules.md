@@ -611,3 +611,13 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   research/probes/player_beginupdate_budget.cpp scores 0) when CMatrix's constructors cost <= 32 and CVector3(x,y,z)
   and operator= cost > 32; on today's CVector3.h/CMatrix.h they don't (see research/notes/known-unmatched.md row 91).
   Every other player.cpp fragment stays exact under auto,deferred, RTTI on and the 6000 budget.
+- **Correction (mE, 2026-12-07): the budget is not tied to deferred mode.** On GC 1.3.2 `-inline auto` already
+  inlines bottom-up: `#pragma inline_bottom_up off` switches the budget off (the player probe goes 0 -> 948 under
+  auto and auto,deferred), and with no pragma or `on` the probe is 0 at 6300 under plain `-inline auto` too. A
+  global budget is consistent with the whole project: with `#pragma inline_max_total_size(N)` prepended to every
+  reconstructed_game .cpp unit, N in [6220, 6380] changes no unit's code except player_beginupdate (whose landed
+  own-view source is written for no budget), and the BeginUpdate probe is 0 for 6000..6380. Below 6220 cdbgeom's
+  6920-byte TestCollision(CVolCapsule) out-lines helpers; at 3000 twelve units change; at 10000 none. So the
+  original build plausibly set one project-wide budget in that window (scratch/loop10/mE/gbud.py re-checks it).
+  No draft's call set depends on it: the 40 drafts call only global functions (and weak DebugMsg), and their scores
+  do not move under any budget or inline mode.

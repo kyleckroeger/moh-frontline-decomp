@@ -191,16 +191,8 @@ struct _ProximityData {
     void* leaf;
 };
 
-class BSGO_Basic {
-public:
-    void* m_object;
-    int m_field4;
-    int m_field8;
-
-    BSGO_Basic() : m_object(0), m_field4(0), m_field8(0) {}
-    virtual void Destroy();
-    virtual ScriptDataView* GetScriptData();
-};
+// (loop10 mE 2026-12-07: own BSGO_Basic view replaced by the shared header after it landed; score unchanged)
+#include "game/BSGO_Basic.h"
 
 class BSGO_Dummy : public BSGO_Basic {
 public:
@@ -382,7 +374,7 @@ CStaticObject* CreateDumpObject(const CVector3& position, const CQuaternion& rot
     case 0x72441aa1: {
         BSObjectView* script = (BSObjectView*)g_scene.GetPlayer(0)->GetScriptObject();
         PickupPropertiesView* properties = script->m_owner->m_properties;
-        int health = script->m_user->GetScriptData()->m_health;
+        int health = ((ScriptDataView*)script->m_user->GetScriptData())->m_health;
         if (health == (int)properties->m_maxHealth)
             object->SetCollisionId((EClsnId)-1);
         else

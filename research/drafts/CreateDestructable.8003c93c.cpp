@@ -210,16 +210,8 @@ public:
 
 extern CScene g_scene;
 
-class BSGO_Basic {
-public:
-    BSGO_Basic() : m_object(0), m_next(0), m_prev(0) {}
-
-    BSObject* m_object;
-    BSGO_Basic* m_next;
-    BSGO_Basic* m_prev;
-
-    virtual void Destroy();
-};
+// (loop10 mE 2026-12-07: own BSGO_Basic view replaced by the shared header after it landed; score unchanged)
+#include "game/BSGO_Basic.h"
 
 /* inferred: a destructable's script object (48 bytes) */
 class BSGO_Destructable : public BSGO_Basic {
