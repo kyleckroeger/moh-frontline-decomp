@@ -3170,3 +3170,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hA12] 6 units onto CScene.h (InvolvesBullet inline)
 2026-12-07 [port hA12] bsbifunc_mpprompt onto CStaticObject.h/CStaticMesh.h
 2026-12-07 [port hC3] CPlane GetDistance; capsule_plane, scene_draw, box_visibility; CAIFilterRealVector3 operator=(CVector3); AIFilter_queries, AIFilter_soldier_movetarget
+2026-12-07 [port hC3] AIObject_setlocation, ObstacleAvoidance moved; CAIFilterRealVector3 own views 18 -> 3

@@ -18,7 +18,7 @@ public:
     CAIFilterRealPosition() {}
     // View-only inlines (no symbol; ruling 11), each in the form of the units named. The copies load z, y, x
     // and store x, y, z, as five matched views write them (the implicit copy schedules differently there);
-    // operator= declares y first, the form that keeps both AIObject and AIObject_setlocation's Assign.
+    // operator= declares y first (AIObject, AIObject_setlocation, ObstacleAvoidance's CopyPosition have this form).
     CAIFilterRealPosition(const CAIFilterRealPosition& o) {                   // inferred from PathNodeList_closest
         float z_ = o.z;
         float y_ = o.y;
@@ -38,15 +38,6 @@ public:
         y = y_;
         z = z_;
         return *this;
-    }
-    void Assign(const CAIFilterRealPosition& o) {                            // inferred from AIObject_setlocation
-        float y_;
-        float z_ = o.z;
-        y_ = o.y;
-        float x_ = o.x;
-        x = x_;
-        y = y_;
-        z = z_;
     }
     void Set(float nx, float ny, float nz) { x = nx; y = ny; z = nz; }       // inferred from CoverPoint_peek
     CAIFilterRealPosition& operator+=(const CAIFilterRealVector3& v);         // ObstacleAvoidance; CAIFilterRealVector3.h

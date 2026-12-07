@@ -380,7 +380,7 @@
     "src/game/AIObject_init.cpp": "014cbead3a65ad19d8fff7c5aa1ec4750b232d2ab2b4ec37d336e412c84b2b8b",
     "src/game/AIObject_mmgpoint.cpp": "dc3b55774e6df136b6b48296f65947804eae1c0759f171ad5728bb9f597a17d9",
     "src/game/AIObject_reachable.cpp": "f7d3bc45e433f59b5a297dbf4b74b1ff0c769ba0225540e4c63175ab30cb4c39",
-    "src/game/AIObject_setlocation.cpp": "323e6db0c8d1ef0589ff4dee7fe7c751d2aaa2cf9f330e9d8697bf868575c8e9",
+    "src/game/AIObject_setlocation.cpp": "0d611b46d0283c49a1c730c9d23826f76233c75010a21f041e5e4f55a8946d2e",
     "src/game/AIObject_spline.cpp": "449e97129796d7098e5edd26d38e014b2c681d58ff1cfae57325ddb8579b1bca",
     "src/game/AIObject_threat.cpp": "f03cee03b741dd90f1305d5b7cca976fbe59b9016a71fe9dc0266ecb22bc8dda",
     "src/game/AIObject_updatetarget.cpp": "ce25cf1c8a44d57b5010b42a71136580cd977b2b4d931f9034294605a912ef61",
@@ -419,7 +419,7 @@
     "src/game/MathFun.cpp": "e3d2cd9c721bb38a57c01471f283cf56d45f61403f0828de65159b9acd9d7803",
     "src/game/MemoryCardGC.cpp": "83fd7a6537fbbcec7f30a1a2586ec24c1276e1bd92e102f0c16d2d2e065f54e1",
     "src/game/Moh2.cpp": "827221eadd44f0a22273c2a9cb65994d1d301ce518adab2a9a92367b05dcaf5a",
-    "src/game/ObstacleAvoidance.cpp": "3d5777e58597af2fb535259f7576520dd8d414faa6202ff3deda6b459bf32c4e",
+    "src/game/ObstacleAvoidance.cpp": "12083244c35e8dabb30f127aadea5f7d487388a450a593412b6818e275e39642",
     "src/game/PathNodeList.cpp": "ecc87586009cc9c844b99d0ff806690a2b70d16bd585b17e9d376bb00ec0bdd7",
     "src/game/PathNodeList_closest.cpp": "a92f82fdf42068a67a68250843e15c6eeee4a999c75e9c0afd0ed32b0bba4e94",
     "src/game/PathNodeList_disable.cpp": "0bbd9f186ea6d70d983c83708c695d8e891c291b18b4e21a6c256b1353e225df",
@@ -1288,7 +1288,7 @@
     "include/game/BulletProperties.h": "ade1e218a21dcef796ec9ee12424ffb8e0f2cb76290178747c1cea127847f474",
     "include/game/CAIDoodad.h": "c1a7ee60691103bff6019de5b141ba067b101d4099176b4b86b74459f75dac85",
     "include/game/CAIFilterObject.h": "a1827503462c75b0f9b6001820944d8286b37835b1a4fe22b3d3c47fbdc6c2ba",
-    "include/game/CAIFilterRealPosition.h": "9c0e8ac4f238c1b3c7d49b69642b115312e834ac9a6fcc183fbdd44fff06ae8e",
+    "include/game/CAIFilterRealPosition.h": "11cc7d11f59325331cbde34d481787f5c2336bee3d7f650ffd7b14bc9dcfc2b1",
     "include/game/CAIFilterRealVector3.h": "4c3624e599b1d4230e409266bab0fe9e2f7abb70a80f8eb2205cea797a180ae9",
     "include/game/CAIFilterSoldierObject.h": "9d3216872f9d729c1dc87222783e1014037480e05c30595bf8b177353b5545f9",
     "include/game/CAIPlayerDoodad.h": "ebdb6c3d1f9bb1587818212176503ac88e913aeb1ecd72bc757cd35dc894d4b6",
@@ -1559,7 +1559,7 @@
     "config/GMFE69/AIObject_init.json": "7e2343dd67d4c305ec28e795f001f53f6bca7b9bdf88a7926cc3869ac30f7c8f",
     "config/GMFE69/AIObject_mmgpoint.json": "a36f7cf34ad5175d413c0ee2814845e428c175fb94ec68763b7bb917ec85e01e",
     "config/GMFE69/AIObject_reachable.json": "d56090fe9e9cfdacdb1cc87c9462ff9e88c34dcf5221886e4f53d51bd023aa13",
-    "config/GMFE69/AIObject_setlocation.json": "d0645b9342e7eedc46228451cfa526f6f1503a65c60d16f2f3a3a33b096f3981",
+    "config/GMFE69/AIObject_setlocation.json": "1445b838f1f483bc312e193045656e002d0544dc041d322c02dfa71afd110285",
     "config/GMFE69/AIObject_spline.json": "7bcecae9b0d566f7096810ceb8ca9c37c306eb8a0ee951c3a080c4613db0ff47",
     "config/GMFE69/AIObject_threat.json": "4e51253cf9cc1b72adf1dfcab71cbee0fac0605236c9f0fdcec40970d3a87aa5",
     "config/GMFE69/AIObject_updatetarget.json": "07f8ce7eea2bac920000f41333b16f40869e3e7d0e08cd94d2e3844bca7b5f11",
@@ -32739,8 +32739,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "cbdcdbd4604fd44b879491d06dd3d0a78db2e85f49232adfa0a52605776d3a84",
-      "linked_sha256": "1ea5fb67cf927c91046ab6d5cacab57a7fd4145fd044bcf47141661ef78acc43"
+      "object_sha256": "1dca40277c3477b910142e63c45c727a84d3124ccac58fef24dcee77f3a2888c",
+      "linked_sha256": "675af46c879e2d5bef9f04a480a136889d0ee969635c17a154ad500a63df2ff9"
     },
     {
       "id": "animmot",
@@ -36932,8 +36932,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "a0f1b698cd3b8b44ae45d56f8243f9c1d25638ebe8eaa58ba494ea2e487b6e52",
-      "linked_sha256": "54a69c5a03343d804bf6a0e8fe5fea61dce0e41df0aa5dffd4b283f2dd35df63"
+      "object_sha256": "f9594aa61e305bbd008eec2d35bea4dca866868330d9c1c9e49e95405c3c6a10",
+      "linked_sha256": "096f66e847166dff18d3fa1ef3abf252d48387464fb1e3888df8853ea54a2f98"
     },
     {
       "id": "AIObject_init",

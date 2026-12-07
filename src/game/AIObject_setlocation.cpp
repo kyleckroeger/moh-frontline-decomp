@@ -1,11 +1,12 @@
 // A fragment of AIObject.cpp (0x8004d75c): CAIObject::SetLocation from a
-// position and from three coordinates (the position at +24; the copy loads z,
-// y, x as the class's inline assignment does, inferred), then
+// position and from three coordinates (the position at +24; the copy goes
+// through CAIFilterRealPosition::Set, whose arguments load z, y, x), then
 // PerformCollisionTest, which casts a line from the object's position (raised
 // 1.2) towards a point in the tested direction (along the facing axes, a
 // diagonal scaled by 0.707) and returns the first collision distance found:
 // at chest height, then 0.8 lower, then straight down from the far point
-// (the copy of that point loads y first, an inferred helper); -1 when every
+// (the point copied through its address as a position: operator=, which loads
+// y first); -1 when every
 // line is clear, 0 when nothing is below the far point. CalculateTargetPosition
 // restarts the three tracking filters on the threat (+196): its velocity
 // (+168) and a random offset (three signed random values around the spread
@@ -19,34 +20,7 @@
 // coefficients) and its setup helper, the virtual slot names and the
 // forwarding inline around MathFunGetRandomPercent are inferred. The rest of
 // the file is in other units.
-class CAIFilterRealPosition {
-public:
-    CAIFilterRealPosition& operator=(const CAIFilterRealPosition& o) {
-        float z = o.z;
-        float y = o.y;
-        float x = o.x;
-        this->x = x;
-        this->y = y;
-        this->z = z;
-        return *this;
-    }
-
-    void Assign(const CAIFilterRealPosition& o) {
-        float y;
-        float z = o.z;
-        y = o.y;
-        float x = o.x;
-        this->x = x;
-        this->y = y;
-        this->z = z;
-    }
-
-    float GetDistanceXYZReal(const CAIFilterRealPosition&) const;
-
-    float x;
-    float y;
-    float z;
-};
+#include "game/CAIFilterRealPosition.h"
 
 /* Inferred: vectors are copied as two doubles. */
 struct CAIFilterRealVector3Pair {
@@ -54,23 +28,7 @@ struct CAIFilterRealVector3Pair {
 };
 
 /* Inferred: a vector of four floats copied as two doublewords. */
-class CAIFilterRealVector3 {
-public:
-    CAIFilterRealVector3& operator=(const CAIFilterRealVector3& o) {
-        *(CAIFilterRealVector3Pair*)this = *(const CAIFilterRealVector3Pair*)&o;
-        return *this;
-    }
-    void operator*=(float s) {
-        x *= s;
-        y *= s;
-        z *= s;
-    }
-
-    float x;
-    float y;
-    float z;
-    float w;
-} __attribute__((aligned(8)));
+#include "game/CAIFilterRealVector3.h"
 
 /* inferred: a second-order tracking filter (value, rate, two coefficients) */
 struct CAIFilterTrackView {
@@ -147,7 +105,7 @@ public:
 };
 
 void CAIObject::SetLocation(CAIFilterRealPosition& position) {
-    m_position = position;
+    m_position.Set(position.x, position.y, position.z);
 }
 
 void CAIObject::SetLocation(float x, float y, float z) {
@@ -209,18 +167,18 @@ float CAIObject::PerformCollisionTest(ECollisionTestDirection direction, float d
     start.z = m_position.z;
     end.z += 1.2f;
     start.z += 1.2f;
-    distance = CAIFilterGlobal::GetCollisionDistLineToEnvironment(start, (CAIFilterRealPosition&)end, m_filterObject, distance);
+    distance = CAIFilterGlobal::GetCollisionDistLineToEnvironment(start, end, m_filterObject, distance);
     if (distance != -1.0f)
         return distance;
     end.z += -0.80000007f;
     start.z += -0.80000007f;
-    distance = CAIFilterGlobal::GetCollisionDistLineToEnvironment(start, (CAIFilterRealPosition&)end, m_filterObject, distance);
+    distance = CAIFilterGlobal::GetCollisionDistLineToEnvironment(start, end, m_filterObject, distance);
     if (distance != -1.0f)
         return distance;
-    start.Assign((CAIFilterRealPosition&)end);
+    start = *static_cast<const CAIFilterRealPosition*>(&end);
     distance = -0.8f;
     end.z += distance;
-    if (CAIFilterGlobal::GetCollisionDistLineToEnvironment(start, (CAIFilterRealPosition&)end, m_filterObject, distance) == -1.0f)
+    if (CAIFilterGlobal::GetCollisionDistLineToEnvironment(start, end, m_filterObject, distance) == -1.0f)
         return 0.0f;
     return -1.0f;
 }

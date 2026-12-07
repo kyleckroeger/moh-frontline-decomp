@@ -2798,3 +2798,30 @@ CAIFilterRealVector3 gets a view-only by-value assignment from a CVector3 (`oper
 then x, y, z, as the GetLookDirection weak copies do); AIFilter_queries and AIFilter_soldier_movetarget (the two 0xc
 views) moved with `direction = forward;` instead of a converting constructor (the unused constructor dropped).
 header_change: 11 includers unchanged. CAIFilterRealVector3 own views 18 -> 5.
+Batch 6 (hC3): AIObject_setlocation (SetLocation through CAIFilterRealPosition::Set; PerformCollisionTest copies the
+far point as `start = *static_cast<const CAIFilterRealPosition*>(&end)`, the old view's address-taken copy written
+as the upcast (ao)) and ObstacleAvoidance (its 16-byte Position view re-based with explicit 4-byte paddings in CAIObject,
+CObstacleGridEntry (kept 0x20, aligned 8) and CObstacleAvoidance; RunEnvironmentCollisionChecks' start is a
+CAIFilterRealVector3 and end a CAIFilterRealPosition, the pair that gives the original's frame and copies) moved.
+CAIFilterRealVector3 own views 18 -> 3 (AIObject_updatetarget: FP colouring in the tracking filter, not the copy forms;
+AISplinePath_segment, CoverPoint_invalidate: own CVector3 views).
+The unused Assign inline is dropped from CAIFilterRealPosition.h (operator= has its body); header_change: 33 includers unchanged.
+
+### Where hC3 stopped (2026-12-07)
+Landed (all image identical): 1ee72b3b (new CAIFilterRealVector3.h, 4 units), e4d81361 (CAIFilterRealPosition.h
+view-only inlines; 4 units), 51411903 (copy forms; AIObject, AIObject_threat), the CPlane batch (CDBPlane ctor, Dist;
+cdbobject_intersect/_trigroups; visionseek), capsule_plane/scene_draw/box_visibility (CPlane GetDistance) with
+AIFilter_queries/_soldier_movetarget (operator=(CVector3)), and AIObject_setlocation/ObstacleAvoidance (dropped Assign).
+CAIFilterRealVector3 own views 18 -> 3; CAIFilterRealPosition 19 -> 12 (the rest are hB's); CPlane 11 -> 7.
+Finding (policy question for the maintainer): the original CVector3 stored its components in a union MEMBER
+(`d = other.d` in player.cpp's weak __as__). Re-spelling plane_ctor's own view with plain floats and nothing else
+changed breaks it (246 diff lines); the same root cause blocks player_begincrouch (CLine3::operator= stores through the
+self-check's `this` register instead of r30+0x1c0), AnimObjFactory (Set), light (SetDefaultLight), cdbgeom and the
+register-colouring parks (box_sphere, plane_ctor, particlesystem dtor). The shared CVector3 (x, y, z in a base; MWCC
+has no anonymous structs) cannot express it, so these units keep their own views unless CVector3 changes storage
+(and every includer its spelling) project-wide.
+Left: AIObject_updatetarget (FP colouring in the tracking filter), CoverPoint_invalidate (FPR saves),
+AISplinePath_segment (weak copies, z5); cdbobject_leaf (its CVector3 view is aligned(16): the original frame is
+16-aligned); cdbgeom (by-value operators match, but the weak Normalize copy pools 4 more .sdata2 bytes: needs a
+project_build feature); makenoise (a temp the original keeps in memory); player_vec_add/_sub/fastvec/sqrtf are weak
+copies that only the player.cpp merge places. Details: scratch/port1/hC3/notes.md, WIP in scratch/port1/hC3/wip/.
