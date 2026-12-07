@@ -317,6 +317,14 @@ Coordinator decisions on hA8's questions (reversible):
      value, index-then-pointer fields, ...), each entry with unit, line and why. Agents add to it in the same commit
      as the landing. hA9 creates it from the hazards already in shared-headers.md, disc-formats.md and ptr32.md.
 
+hB7 done 12-07 (674f2653, 2f1e3be5, 81cf08e6, 207bfe7a, 02925830, 01345e8e: SetAnimationState returns long, with
+identical bytes so no PC hazard; `rooted_locals` build-tool support with a test; IVolume's table placed out of line;
+bsbifunc_debug, cdbobject_dtor, cdbgeom_volbox_ctor moved). Relaunched as hB8.
+(aj) Coordinator decision (reversible): IVolume's key function is Create (the original proves a key function existed but
+     not which; Create is never called directly, so no caller changes). Revisit if evidence names another.
+Agent-brief gotcha (12-07): wait loops written as `until ! pgrep -f "PATTERN"` match their own command line and never
+exit (12 such loops ran for up to 9 h). Wait on a log line or a PID instead.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
