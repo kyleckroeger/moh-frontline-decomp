@@ -64,109 +64,16 @@ void DebugMsg(const char*, ...);
 float MathFunRandomReal(float, float);
 long long MathFunRandomI64(long long, long long);
 
-extern inline float sqrtf(float x)
-{
-    const double _half = .5;
-    const double _three = 3.0;
-    volatile float y;
-    if (x > 0.0f)
-    {
-        double guess = __frsqrte((double)x);
-        guess = _half*guess*(_three - guess*guess*x);
-        guess = _half*guess*(_three - guess*guess*x);
-        guess = _half*guess*(_three - guess*guess*x);
-        y = (float)(x*guess);
-        return y;
-    }
-    return x;
-}
 
 // Header-defined hash-table primes; every unit that includes the header carries a copy.
 #include "game/DwiHashMap.h"
 
-union CVector3Pair {
-    double pair[2];
-    float v[4];
-};
+#include "game/CVector3.h"
 
-class CVector3 {
-public:
-    CVector3() {}
-    CVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-    CVector3(const CVector3Pair& p) { *(CVector3Pair*)this = p; }
-    CVector3& operator=(const CVector3& other) {
-        *(CVector3Pair*)this = *(const CVector3Pair*)&other;
-        return *this;
-    }
-    CVector3& operator+=(const CVector3& v) {
-        x += v.x;
-        y += v.y;
-        z += v.z;
-        return *this;
-    }
-    CVector3& operator-=(const CVector3& v) {
-        x -= v.x;
-        y -= v.y;
-        z -= v.z;
-        return *this;
-    }
-    CVector3& operator*=(float s) {
-        x *= s;
-        y *= s;
-        z *= s;
-        return *this;
-    }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
-    void Normalize() {
-        float length = Length();
-        if (length != 0.0f) {
-            x *= 1.0f / length;
-            y *= 1.0f / length;
-            z *= 1.0f / length;
-        }
-    }
-    float Dot(const CVector3& v) const { return x * v.x + y * v.y + z * v.z; }
-    void Cross(const CVector3& a, const CVector3& b) {
-        x = a.y * b.z - a.z * b.y;
-        y = a.z * b.x - a.x * b.z;
-        z = a.x * b.y - a.y * b.x;
-    }
-    void Constrain(const CVector3&, float);
 
-    float x;
-    float y;
-    float z;
-    float w;
-} __attribute__((aligned(8)));
 
-class CMatrix {
-public:
-    CMatrix() {
-        if (!s_ClassInit)
-            InitClass();
-    }
-    CMatrix(const CMatrix& other) { *this = other; }
-    CMatrix& operator=(const CMatrix&);
-    void Ident();
-    void Multiply(const CMatrix&, const CMatrix&);
-    void Inverse(const CMatrix&);
-    void TransformVector(CVector3&, CVector3) const;
-    void TransformPoint(CVector3&, CVector3) const;
-    void PreTranslate(CVector3);
-    void SetRight(CVector3);
-    void SetFront(CVector3);
-    void SetUp(CVector3);
-    void SetPos(CVector3);
-    CVector3 GetPos() const { return CVector3(*(const CVector3Pair*)&pos); }
-    CVector3 GetFront() const { return front; }
-    static void InitClass();
-    static bool s_ClassInit;
 
-    CVector3 right;
-    CVector3 front;
-    CVector3 up;
-    CVector3 pos;
-} __attribute__((aligned(16)));
+#include "game/CMatrix.h"
 
 class CCollision;
 class CDrawContext;
@@ -320,14 +227,7 @@ public:
     void OnCollision(const CCollision&);
 };
 
-/* inferred: an attachment point of a mesh (80 bytes) */
 #include "game/StaticMeshFile.h"
-
-struct MSHAttachNode {
-    CMatrix m_matrix;
-    int m_crc;
-    unsigned char unknown44[12];
-};
 
 #include "game/CStaticMesh.h"
 
@@ -767,10 +667,10 @@ public:
         CVector3 velocity;
         bullet->GetVelocity(velocity);
         float scale = MathFunRandomReal(0.002f, 0.01f);
-        velocity.x *= scale;
-        velocity.y *= scale;
-        velocity.z *= scale;
-        velocity.z = MathFunRandomReal(0.005f, 0.065f);
+        velocity.d.v[0] *= scale;
+        velocity.d.v[1] *= scale;
+        velocity.d.v[2] *= scale;
+        velocity.d.v[2] = MathFunRandomReal(0.005f, 0.065f);
         helmet->SetVelocity(velocity);
         helmet->BeginUpdate(1.0f);
         return stops;
@@ -846,25 +746,25 @@ void CSoldierObject::OnCollision(const CCollision& collision) {
                 BSObjectTriggerEvent(m_script, event, other->GetScriptObject(), 0, true);
             bool first = collision.m_first == this;
             CVector3 normal;
-            normal.x = normal.y = normal.z = 0.0f;
+            normal.d.v[0] = normal.d.v[1] = normal.d.v[2] = 0.0f;
             for (SClsnContact* contact = collision.m_contacts; contact; contact = contact->m_next) {
-                normal.x += contact->m_normal.x;
-                normal.y += contact->m_normal.y;
-                normal.z += contact->m_normal.z;
+                normal.d.v[0] += contact->m_normal.d.v[0];
+                normal.d.v[1] += contact->m_normal.d.v[1];
+                normal.d.v[2] += contact->m_normal.d.v[2];
             }
             if (!first) {
-                normal.x *= -1.0f;
-                normal.y *= -1.0f;
-                normal.z *= -1.0f;
+                normal.d.v[0] *= -1.0f;
+                normal.d.v[1] *= -1.0f;
+                normal.d.v[2] *= -1.0f;
             }
-            float force = 30.0f * (float)__fabs(normal.z);
-            normal.z = 0.0f;
-            if (force > 1.0f && sqrtf(normal.x * normal.x + normal.y * normal.y + normal.z * normal.z) > 0.0001f) {
-                float length = sqrtf(normal.x * normal.x + normal.y * normal.y + normal.z * normal.z);
+            float force = 30.0f * (float)__fabs(normal.d.v[2]);
+            normal.d.v[2] = 0.0f;
+            if (force > 1.0f && sqrtf(normal.d.v[0] * normal.d.v[0] + normal.d.v[1] * normal.d.v[1] + normal.d.v[2] * normal.d.v[2]) > 0.0001f) {
+                float length = sqrtf(normal.d.v[0] * normal.d.v[0] + normal.d.v[1] * normal.d.v[1] + normal.d.v[2] * normal.d.v[2]);
                 if (length != 0.0f) {
-                    normal.x *= 1.0f / length;
-                    normal.y *= 1.0f / length;
-                    normal.z *= 1.0f / length;
+                    normal.d.v[0] *= 1.0f / length;
+                    normal.d.v[1] *= 1.0f / length;
+                    normal.d.v[2] *= 1.0f / length;
                 }
                 other->AsMovingNode()->ApplyForceTo(normal, force);
             }
@@ -874,11 +774,11 @@ void CSoldierObject::OnCollision(const CCollision& collision) {
     } else if (other->AsStaticObject() || other->AsHierObject()) {
         bool up = false;
         CVector3 vertical;
-        vertical.x = 0.0f;
-        vertical.y = 0.0f;
-        vertical.z = 1.0f;
+        vertical.d.v[0] = 0.0f;
+        vertical.d.v[1] = 0.0f;
+        vertical.d.v[2] = 1.0f;
         for (SClsnContact* contact = collision.m_contacts; contact; contact++) {
-            if (contact->m_normal.x * vertical.x + contact->m_normal.y * vertical.y + contact->m_normal.z * vertical.z > 0.8f) {
+            if (contact->m_normal.d.v[0] * vertical.d.v[0] + contact->m_normal.d.v[1] * vertical.d.v[1] + contact->m_normal.d.v[2] * vertical.d.v[2] > 0.8f) {
                 up = true;
                 break;
             }
@@ -943,8 +843,8 @@ void CSoldierObject::HandleBulletCollision(CBullet* bullet, const CCollision& co
         GetForward(forward);
         CVector3 right;
         GetRightward(right);
-        float front = forward.x * direction.x + forward.y * direction.y + forward.z * direction.z;
-        float side = right.x * direction.x + right.y * direction.y + right.z * direction.z;
+        float front = forward.d.v[0] * direction.d.v[0] + forward.d.v[1] * direction.d.v[1] + forward.d.v[2] * direction.d.v[2];
+        float side = right.d.v[0] * direction.d.v[0] + right.d.v[1] * direction.d.v[1] + right.d.v[2] * direction.d.v[2];
         if (side < -0.7071f)
             event->m_side = 3;
         else if (side > 0.7071f)
@@ -1049,14 +949,14 @@ void CSoldierObject::HandleBulletCollision(CBullet* bullet, const CCollision& co
             CVector3 front;
             if ((float)__fabs(contact->m_normal.Dot(CVector3(1.0f, 0.0f, 0.0f))) <= 0.9999f) {
                 front.Cross(contact->m_normal, CVector3(1.0f, 0.0f, 0.0f));
-                front.Normalize();
+                front.Unitize();
                 right.Cross(front, contact->m_normal);
-                right.Normalize();
+                right.Unitize();
             } else {
                 right.Cross(contact->m_normal, CVector3(0.0f, 0.0f, 1.0f));
-                right.Normalize();
+                right.Unitize();
                 front.Cross(contact->m_normal, right);
-                front.Normalize();
+                front.Unitize();
             }
             matrix.SetRight(right);
             matrix.SetFront(front);
@@ -1091,10 +991,10 @@ bool CSoldierObject::EjectHelmet(CVector3* direction) {
     matrix.Multiply(m_handMatrices[node], matrix);
     helmet->SetTMLocalToWorld(matrix);
     float scale = MathFunRandomReal(0.002f, 0.01f);
-    direction->x *= scale;
-    direction->y *= scale;
-    direction->z *= scale;
-    direction->z = MathFunRandomReal(0.005f, 0.065f);
+    direction->d.v[0] *= scale;
+    direction->d.v[1] *= scale;
+    direction->d.v[2] *= scale;
+    direction->d.v[2] = MathFunRandomReal(0.005f, 0.065f);
     helmet->SetVelocity(*direction);
     helmet->BeginUpdate(1.0f);
     RemoveAttachment("head");
@@ -1139,7 +1039,7 @@ bool CSoldierObject::FireWeapon(int weapon, CVector3&, CVector3& target, float s
         origin = matrix.pos;
         CVector3 direction;
         direction = target;
-        direction.Normalize();
+        direction.Unitize();
         direction.Constrain(front, 0.9848f);
         m_weapons[weapon]->m_direction = direction;
         m_weapons[weapon]->m_origin = origin;
@@ -1152,7 +1052,7 @@ bool CSoldierObject::FireWeapon(int weapon, CVector3&, CVector3& target, float s
     m_matrix.TransformPoint(origin, origin);
     CVector3 direction;
     direction = target;
-    direction.Normalize();
+    direction.Unitize();
     CVector3 forward;
     GetForward(forward);
     direction.Constrain(forward, 0.766f);
@@ -1183,7 +1083,7 @@ bool CSoldierObject::FireMMG(CVector3& target, CStaticObject* gun) {
     direction -= origin;
     CVector3 aim;
     aim = direction;
-    aim.Normalize();
+    aim.Unitize();
     float cosine = forward.Dot(aim);
     const float limit = 0.9848f;
     if (cosine < limit) {

@@ -124,9 +124,11 @@ public:
     void Sub(float ax, float ay, float az) { d.v[0] -= ax; d.v[1] -= ay; d.v[2] -= az; }
     // Not in the original's weak copies; Soldier_object_cleanup's (UpdateAnimation) form.
     void SetNegative(const CVector3& o) { d.v[0] = -o.d.v[0]; d.v[1] = -o.d.v[1]; d.v[2] = -o.d.v[2]; }
-    // Not in the original's weak copies; cdbgeom_triangle_line's form.
+    // Not in the original's weak copies; cdbgeom_triangle_line's form. The length goes through Length() (one
+    // inline level deeper than sqrtf(LengthSq())): thrownbullet's ConstrainVelocity orders its sqrtf `volatile`
+    // stack slots by that nesting (hA15; every includer byte-exact, 4 relabelled).
     void Unitize() {
-        float length = sqrtf(LengthSq());
+        float length = Length();
         if (length != 0.0f) {
             d.v[0] *= 1.0f / length;
             d.v[1] *= 1.0f / length;

@@ -23,48 +23,14 @@
 // written for this view; all four include guards predefined). The unit is compiled
 // -inline auto,deferred, which emits the functions in reverse source order, so they are
 // written last to first.
-#define GAME_CVECTOR3_H
 #define GAME_CMATRIX_H
 #define GAME_ISCENENODE_H
 #define GAME_IMOVINGSCENENODE_H
 #include "game/msl_sqrtf.h"
 
 /* inferred: file-private vector and matrix views */
-class CVector3 {
-public:
-    void Set(float x, float y, float z) {
-        d.v[0] = x;
-        d.v[1] = y;
-        d.v[2] = z;
-    }
-    float Dot(const CVector3& o) const { return d.v[0] * o.d.v[0] + d.v[1] * o.d.v[1] + d.v[2] * o.d.v[2]; }
-    float Length() const { return sqrtf(d.v[0] * d.v[0] + d.v[1] * d.v[1] + d.v[2] * d.v[2]); }
-    float LengthSquared() const { return d.v[0] * d.v[0] + d.v[1] * d.v[1] + d.v[2] * d.v[2]; }
-    float LengthSq() const { return d.v[0] * d.v[0] + d.v[1] * d.v[1] + d.v[2] * d.v[2]; }
-    void Normalize() {
-        float length = Length();
-        if (length != 0.0f) {
-            d.v[0] *= 1.0f / length;
-            d.v[1] *= 1.0f / length;
-            d.v[2] *= 1.0f / length;
-        }
-    }
-    void operator*=(float s) {
-        d.v[0] *= s;
-        d.v[1] *= s;
-        d.v[2] *= s;
-    }
-    void Cross(const CVector3& a, const CVector3& b) {
-        d.v[0] = a.d.v[1] * b.d.v[2] - a.d.v[2] * b.d.v[1];
-        d.v[1] = a.d.v[2] * b.d.v[0] - a.d.v[0] * b.d.v[2];
-        d.v[2] = a.d.v[0] * b.d.v[1] - a.d.v[1] * b.d.v[0];
-    }
+#include "game/CVector3.h"
 
-    union {
-        double pair[2];
-        float v[4];
-    } d;
-} __attribute__((aligned(8)));
 
 class CMatrix {
 public:
@@ -633,14 +599,14 @@ void CThrownBullet::Init(EThrownBulletTypes type, ThrownBulletProperties_struct*
         power = minPower + power * (maxPower - minPower);
     }
     m_velocity = direction;
-    m_velocity.Normalize();
+    m_velocity.Unitize();
     m_velocity *= power * (speed * m_properties->weight);
     m_launchVelocity = m_velocity;
     m_tm.BuildTrans(position);
     CVector3 front = direction;
     CVector3 right;
     CVector3 up;
-    front.Normalize();
+    front.Unitize();
     if (fabs(front.d.v[2]) < fabs(front.d.v[0])) {
         up.Set(0.0f, 0.0f, 1.0f);
         right.Cross(front, up);
@@ -873,7 +839,7 @@ void CThrownBullet::ConstrainVelocity() {
         speed = 1.0f;
         if (g_cheats.m_keepGrenadeSpeed)
             speed = m_velocity.Length();
-        m_normal.Normalize();
+        m_normal.Unitize();
         normal = m_normal;
         along = m_velocity.Dot(normal);
         if (along > 0.0f) {
@@ -960,14 +926,14 @@ void CThrownBullet::BeginUpdate(float elapsed) {
     case 9:
         if (!m_resting && m_velocity.Length() > CONTACT_EPSILON) {
             CVector3 front = m_velocity;
-            front.Normalize();
+            front.Unitize();
             CVector3 right;
             GetRightward(right);
             CVector3 up;
             up.Cross(right, front);
             right.Cross(front, up);
-            right.Normalize();
-            up.Normalize();
+            right.Unitize();
+            up.Unitize();
             m_tm.SetFront(front);
             m_tm.SetRight(right);
             m_tm.SetUp(up);
@@ -1277,7 +1243,7 @@ void CThrownBullet::Halt() {
 void CThrownBullet::ApplyForceTo(CVector3 force, float scale) {
     float strength = scale / 512.0f;
     m_velocity = force;
-    m_velocity.Normalize();
+    m_velocity.Unitize();
     m_velocity *= m_properties->weight * strength;
     m_launchVelocity = m_velocity;
 }

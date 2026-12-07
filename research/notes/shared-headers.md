@@ -3897,3 +3897,14 @@ table placement), sprite's CScreen/CColor (CColor aggregate), cdbgeom_volbox_lin
 CCDBVolBox : CVolBox), projectilebullet/static_obj_setlight/bsbifunc_mmg/Soldier_object_bounds (weak-copy placement),
 bsbifunc_aim/_movewalk (CAIFilterObject members), AnimObjFactory (CAnimMorph SetSkeleton/BindMesh), bsbifunc_soundinfo
 (a SoundInfo record over CSoldierObject +0x3140..+0x315c). Recipes and details: scratch/port1/hB14/notes.md.
+
+### thrownbullet onto CVector3.h (Unitize through Length()); Soldier_object_attach onto CVector3/CMatrix.h (hA15, 2026-12-07)
+- CVector3.h: Unitize computes its length through Length() instead of sqrtf(LengthSq()). thrownbullet's own view
+  (Normalize = Length() then three `*= 1.0f / length`) was the last difference: in ConstrainVelocity CW numbers the
+  sqrtf `volatile float y` stack slots by inline nesting depth, and only the deeper form puts m_normal's at 8(r1).
+  header_change over all 354 includers: byte-exact, 4 relabelled (impact_dtor, light, sound, sphere; decision (p)).
+  thrownbullet drops its CVector3 view (relabelled); its CMatrix, ISceneNode and IMovingSceneNode views stay.
+- Soldier_object_attach: CVector3 and CMatrix views replaced by the headers; its MSHAttachNode copy goes (StaticMeshFile.h
+  defines it once CMatrix.h is in). VERIFIED.
+- (bz) player_begincrouch's ISceneNode::GetWorldBoundingVolume: the original's only copy is Moh2's at 0x8001aed4,
+  outside player_begincrouch's span (0x8009d0f8..), so under (ab) it is correctly a weak duplicate. No change.
