@@ -528,14 +528,14 @@
     "src/game/avplayer.cpp": "f6a87e2eda181317ce0f35df24b8a6722ed3988080edf2be0f240a663ab4d6fb",
     "src/game/bigswizzler.cpp": "dc2c49e6154009380c2fe35d15ab352bcb62c1136b88c0647b9cbc9248179e79",
     "src/game/bigyuvswizzler.cpp": "fd3c9e4c180f2dc5c409a15b537c9d44a0dd2c8de1c581e75cda7f17daff0d4c",
-    "src/game/box_create.cpp": "862e6b3fdcbcf90f4e84a6b9d5e1cda839238c4df39c51b5a170ff52e3b7caad",
+    "src/game/box_create.cpp": "7eb2cffb8ab438eb4dd9db6d4f5258568e3367ea7962f707b38e5d86a94974ed",
     "src/game/box_dispatch.cpp": "530b77039e0a59863723836611d2908e68013946223b66992725516ad1f43c4d",
     "src/game/box_dispatch2.cpp": "540d2459d18485479a2725a1407dba88ac8b9e8f61d5bf809688fe485f05b602",
     "src/game/box_dtor.cpp": "a18b8f4bb5a30a9d404b9cae04c98bc4b1ad924ad85f676bf5a44f957c5d13a3",
     "src/game/box_ivolume.cpp": "5748159ce9046c6e85840e1c1bbd715b529192b4c04cd7605a9a0307dfb6c378",
     "src/game/box_line.cpp": "479b7e7c7ae3c66a3673b9f4a853aa263f156169279f23e664d9e45a868fda71",
-    "src/game/box_linedist.cpp": "0cd1c70a7de2998c29f0fd9703c9bd7c63bc554a7173411cfd754abee8dff43d",
-    "src/game/box_pointdist.cpp": "6548ade9ce94daab786cba941801bc406387c9c53c8502b6455e98f0b94c777e",
+    "src/game/box_linedist.cpp": "4ab9ca8cb85d3c82356893fa320305910a626fcb8cc1b475c50597974f58ba69",
+    "src/game/box_pointdist.cpp": "9a05bb8ac0e9bbd5d961a4cd25c52d315d4a613b0f6ff37bdad89508c08c681a",
     "src/game/box_setters.cpp": "d0449043663611ca53a5dfc527cda94358a8093e8285738d285d4b3b4b35c48c",
     "src/game/box_sphere.cpp": "291ed26c24d41022249a07cf1c3815b5eda934dadd4ebd8f809d31844d6dcf78",
     "src/game/box_testtriangle.cpp": "6e53b407bc96bf60d28ba61e697fc4b4f8fa1d52f82d32262df1f4aea0671a46",
@@ -1790,7 +1790,7 @@
     "config/GMFE69/bigswizzler.json": "d226b6d35adaf4bdcda587d4ef9e35be68c3a53ef38187eb37e57ff8066aefdc",
     "config/GMFE69/bigyuvswizzler.json": "4461f1096750b3f940b7a5d660e1edb499a013183a14b1ac3366970249f012b8",
     "config/GMFE69/bmem.json": "6f2cc24cb578401f28e36031abc716a23a3beb45bf6c43c10ede6c273e9070b2",
-    "config/GMFE69/box_create.json": "68ca4fcb755dc760a607d9a1e8336cb8ef568e71186ee7dea6f541f15b63e612",
+    "config/GMFE69/box_create.json": "52b7ff247f1a7786e6b5f86cc17517b64ed27554ef702927d1c91dc6e01acc30",
     "config/GMFE69/box_dispatch.json": "0fa7605514fe54c571c6f45d9cec8f3d2599ab7cb85c4eb76af6bb6c015ea284",
     "config/GMFE69/box_dispatch2.json": "9fbc4b864a2a37eabc2207245ecd117ed0c3bb62948dd7c72971e17cb0c5304e",
     "config/GMFE69/box_dtor.json": "f606affda1437c0f07134abde740caf6dbadf3275c986f7c01d13e81f91c8dc3",
@@ -28283,8 +28283,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "241f0963f9fd659bc854e6395c9075db1dce66a9732d031b5bae37d53d7e32f7",
-      "linked_sha256": "0cf0d569ac3557318563415deefee5d022866a89cc1dd59e528a554c12bdd8e3"
+      "object_sha256": "12edc77e9256cd6d7236e79c5480a4886e42941c00cd1f6d10b2c3e160e84241",
+      "linked_sha256": "00826d20c5d927a2c16826e8503c030f1e8e21e6d75a380830083930bb64ce3b"
     },
     {
       "id": "matrix_ps",
@@ -33396,8 +33396,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "96576725dfde6a07ba505fc014cf90da92ba87be6777856162d8ffc0b5efc843",
-      "linked_sha256": "c17309f4a04f0178f905fee4ba4f864da4d2c20cd14d225e44bbe66e9534dad4"
+      "object_sha256": "5d208adf942e4b340886a1abbe9ec3850c74023236bbbb3ced2b8ff02c721ed3",
+      "linked_sha256": "8cf5d6c10491189176911ba3e7ae4054669ad3560c9b7cc39881be6297a4b1c4"
     },
     {
       "id": "box_linedist",
@@ -33435,8 +33435,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "d96bec9ea2995e4043b2d31c561d5855338212d8f1155ff0e6a9037dc89fe55e",
-      "linked_sha256": "1fdb7bcb83526a68637d169df0ad24507d5a01ef49673deac5887afd9194d554"
+      "object_sha256": "7f27d2d3f9415fcd44793969ac488345ecd73180d7a6e740bc24d0334114e423",
+      "linked_sha256": "f3f3f14dd99d1b1398a4ff41eb0a15c45c5f1f9d93c5a474a352ba894c15bede"
     },
     {
       "id": "saemsamb",

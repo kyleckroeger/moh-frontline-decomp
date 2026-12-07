@@ -1855,3 +1855,25 @@ non-const GetAIDoodad by bsbifunc_obstacle, SetMood).
   IMovingSceneNode 11, ISceneNode 30; no "kept" left. bsbifunc_fog/bsbifunc_mmg place a weak inline copy
   (BSGO_Basic::GetScriptData, CStaticObject::GetScriptObject) whose caller is not reconstructed: CW emits no copy on the
   header, so they keep their views.
+- box_linedist, box_pointdist onto CMatrix.h (their local matrix asks for the identity: `CMatrix kMat(1)`, as the
+  shared constructor's argument does); box_create onto CVector3.h (move_header).
+- Not moved, for the record: camera (its local matrix has no constructor call in the original; the shared default
+  constructor runs the class-init check), thrownbullet (CMatrix: CommitUpdate's frame grows by 16), box_ivolume /
+  compartment_volbox / player_vec_sub (CVector3: the original places weak Abs/Cross, copy-ctor, Sub/operator= copies in
+  the fragment that the header's inlines don't emit), hearingvolume onto CHearingVolume.h (ISceneNode's and IVolume's
+  weak tables come along; after parking them the linked .text is 88 bytes short: not finished).
+
+### Where hA7 stopped (2026-12-06 ~20:30)
+Agent notes: scratch/port1/hA7/notes.md (helpers, incident, full left-over list). Short version:
+- CPlayerObject: player_draw and bsbifunc_grenade wait on hB headers (a shared cheats header for GetZoomType; a
+  CSoldierObject GetSlotWeapon inline); mainloop_game needs CCamera SetNear/SetFar/ClearNodes inlines; player_crouch's
+  views are opaque (try_header renamed unknown010 to Destroy, wrong: check one_unit after any try_header rename).
+- ISceneNode: pool losses (scene_visit, skybox, bsbifunc_explosion, particlesystem); scene_list_reserve and
+  scene_rmextents gain a __copy from SExtent's char array (typing SExtent with a float key at +8 is the lead).
+- hearingvolume onto CHearingVolume.h: ISceneNode and IVolume weak tables come along; parked, .text still 88 bytes
+  short. Unfinished.
+- CStaticObject/BSGO_Basic: bsbifunc_fog, bsbifunc_mmg place a weak copy whose caller is not reconstructed.
+- CVector3/CMatrix: box_ivolume, compartment_volbox, player_vec_sub (fragment places weak CVector3 copies the header
+  inlines do not emit); camera (local matrix has no constructor call); thrownbullet (CommitUpdate frame +16).
+- Landing patches must be `git diff BASE HEAD` from the exact commit the work was rebased onto, never against a
+  moving main: a stale-base patch reverted another agent's port-first.md edit once (fixed in cbbc45e4).

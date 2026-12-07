@@ -13,18 +13,8 @@
 // unit.
 void* DWI_alloc(const char*, int, int);
 
-class CVector3 {
-public:
-    union {
-        struct {
-            float x;
-            float y;
-            float z;
-            float w;
-        };
-        double pair[2];
-    };
-} __attribute__((aligned(8)));
+#include "game/CVector3.h"
+
 
 class CMatrix {
 public:

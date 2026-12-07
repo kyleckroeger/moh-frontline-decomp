@@ -29,35 +29,8 @@
 
 
 
-class CMatrix {
-public:
-    CMatrix() {
-        if (!s_ClassInit)
-            InitClass();
-        Ident();
-    }
-    void Ident();
-    void SetRight(CVector3);
-    void SetFront(CVector3);
-    void SetUp(CVector3);
-    void SetPos(CVector3);
-    CMatrix& operator=(const CMatrix&);
-    void FastInverse(const CMatrix&);
-    void Inverse() {
-        s_TempMat = *this;
-        FastInverse(s_TempMat);
-    }
-    void TransformPoint(CVector3&, CVector3) const;
-    void TransformVector(CVector3&, CVector3) const;
-    static void InitClass();
-    static bool s_ClassInit;
-    static CMatrix s_TempMat;
+#include "game/CMatrix.h"
 
-    CVector3 right;
-    CVector3 front;
-    CVector3 up;
-    CVector3 pos;
-} __attribute__((aligned(16)));
 
 #include "game/IVolume.h"
 
@@ -135,7 +108,7 @@ static inline void Case000(CVector3& rkPnt, const CVolBox& rkBox, float& rfSqrDi
 }
 
 float BoxLineSqrDistance(const CLine3& rkLine, const CVolBox& rkBox, float* pfLParam, float* pfBParam0, float* pfBParam1, float* pfBParam2) {
-    CMatrix kMat;
+    CMatrix kMat(1);
     kMat.SetRight(rkBox.m_basisX);
     kMat.SetFront(rkBox.m_basisY);
     kMat.SetUp(rkBox.m_basisZ);
