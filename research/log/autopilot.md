@@ -3199,3 +3199,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hB10] BSUtilObjectInstanceMemoryAllocator.h (new): 9 units onto it (3 pooled views left)
 2026-12-07 [port hA14] scene_rmextents onto CScene.h (list insert returns iterator); CScene own views 0
 2026-12-07 [port hB10] CStaticObjectFactory.h (new): 12 units onto it (objcreate_swap left); BSSchedule.h (new): 8 units onto it (bsbifunc_schedules left); PopUpMessage.h (new): 3 units onto it (7 left: unconstructed statics); SoundSchedule.h (new): 8 units onto it; SProfileBin.h (new): 9 units onto it; CMatrixStack.h (new): 11 units onto it
+2026-12-07 [port hA14] BSGO_Basic table views: collisionvolume, bsmachin, bsbifunc_corpse, static_obj_setlight, buddy

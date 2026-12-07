@@ -164,16 +164,9 @@ struct BulletHitEvent {
 };
 
 
-/* inferred: a script object's class (table at +12; its second slot gives the state, an int first) */
-class BSClassView {
-public:
-    unsigned char unknown00[12];
-
-    virtual void vf08();
-    virtual int* GetState();
-};
 
 #include "game/BSObject.h"
+#include "game/BSGO_Basic.h"
 
 
 #include "game/CStaticObject.h"
@@ -237,7 +230,7 @@ void CStaticObject::HandleBulletCollision(CBullet* bullet, const CCollision& col
         if (thrown->GetFiredBy() == (ISceneNode*)this) {
             thrown->Deflect(collision);
         } else if ((thrown->m_type != 3 && thrown->m_type != 4) || ((ISceneNode*)AsHierTankObject())) {
-            if (((ISceneNode*)AsHierTankObject()) && *((BSClassView*)((BSObject*)((ISceneNode*)AsHierTankObject())->GetScriptObject())->basic)->GetState() <= 0)
+            if (((ISceneNode*)AsHierTankObject()) && *(int*)((BSObject*)((ISceneNode*)AsHierTankObject())->GetScriptObject())->basic->GetScriptData() <= 0)
                 return;
             thrown->Explode();
         }

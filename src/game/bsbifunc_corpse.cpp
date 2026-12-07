@@ -104,21 +104,15 @@ inline CAIObject* GetAIObject(void* object) {
     return ((ISceneNode*)object)->GetAIDoodad()->m_filter->m_aiObject;
 }
 
+#include "game/BSObject.h"
+#include "game/BSGO_Basic.h"
+
 /* Inferred: a script object's scene node (through its user's GetSceneNode)
    and that node's AI filter, or null. */
-struct BSUserView {
-    unsigned char unknown00[12];
-    virtual void Destroy();
-    virtual void* GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-};
-
-#include "game/BSObject.h"
-
 inline CAIFilterObject* GetScriptFilter(BSObject* script) {
     ISceneNode* node;
     CAIDoodad* doodad;
-    if (script && script->basic && (node = ((BSUserView*)script->basic)->GetSceneNode()) && (doodad = node->GetAIDoodad()))
+    if (script && script->basic && (node = script->basic->GetSceneNode()) && (doodad = node->GetAIDoodad()))
         return doodad->m_filter;
     return 0;
 }

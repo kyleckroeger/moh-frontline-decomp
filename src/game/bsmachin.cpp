@@ -41,6 +41,7 @@ struct BSScriptClassView {
 
 
 #include "game/BSObject.h"
+#include "game/BSGO_Basic.h"
 
 struct BSClass_struct;
 
@@ -107,15 +108,6 @@ struct BSMachineThread_struct {
 };
 
 // The object at BSObject+12; only the third virtual slot is called here, and
-// its name is unknown.
-class BSObjectUserView {
-    unsigned char unknown00[12];
-
-public:
-    virtual void unknownVirtual0();
-    virtual void unknownVirtual1();
-    virtual void* unknownVirtual2();
-};
 
 #include "game/BIFFile.h"
 
@@ -703,7 +695,7 @@ int BSExecuteThread(BSObject* object, BSMachineThread_struct* thread) {
     savedStates = g_ppsteStateEntries;
     g_piGlobals = reinterpret_cast<int*>(thread->context);
     g_ppsteStateEntries = thread->level->states;
-    g_pObj = object->basic ? ((BSObjectUserView*)object->basic)->unknownVirtual2() : 0;
+    g_pObj = object->basic ? object->basic->GetSceneNode() : 0;
     g_iStopThread = 0;
     while (!g_iStopThread) {
         g_bocfOpCodeFuncs[*g_piIP & 0xff]();

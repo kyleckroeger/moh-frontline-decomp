@@ -3214,3 +3214,9 @@ New include/game/CMatrixStack.h: matstack.cpp's class (m_size, m_index, m_stack;
 and CVector3 only forward-declared (no change to the question-17 headers). The views' inferred inlines (Current,
 dmcluster_init's Top is the same, PreTranslate, RotateX/Y/Z) are declared inline and defined by the files that use
 them (z3). All 11 units moved (try_header.py knows the class: OFFSET_NAMES, VIEW_PATH, VIEW_REWRITES).
+- hA14, the BSGO_Basic table views hB10 left to BSGO_Basic's owner are on BSGO_Basic.h: collisionvolume
+  (`m_script->basic->Destroy()`, labels renumbered, (p)), bsmachin and bsbifunc_corpse (`basic->GetSceneNode()`: the
+  inline weak copy goes to weak_duplicates, (ab)), static_obj_setlight (`*(int*)...->basic->GetScriptData() <= 0`, no
+  config change), buddy (GetState is GetScriptData, cast to its BSStateView record; GetOwner is GetSceneNode, still
+  cast to its BSOwnerView, an ISceneNode view whose +0x94 slot is AsSoldierObject; CBuddySoldier is CSoldierObject:
+  moving those two needs CSoldierObject.h in buddy.cpp, left for now).

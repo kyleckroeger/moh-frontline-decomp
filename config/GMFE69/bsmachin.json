@@ -427,7 +427,8 @@
     "g_iBSMessageRegistrationListSize": "0x8034e82c",
     "g_iCurrentBIFIndex": "0x8034e77c",
     "g_pBuiltInFunctions": "0x8034e778",
-    "g_pcClassList": "0x8034e7d0"
+    "g_pcClassList": "0x8034e7d0",
+    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [
@@ -445,5 +446,8 @@
     "g_pcClassList"
   ],
   "original_file": "bsmachin.cpp",
-  "original_file_index": 1201
+  "original_file_index": 1201,
+  "weak_duplicates": [
+    "GetSceneNode__10BSGO_BasicFv"
+  ]
 }

@@ -99,7 +99,8 @@
     "g_iCurrentBIFIndex": "0x8034e77c",
     "g_pBSObject": "0x8034e7e0",
     "g_pBuiltInFunctions": "0x8034e778",
-    "GetAIDoodad__10ISceneNodeFv": "0x8001b040"
+    "GetAIDoodad__10ISceneNodeFv": "0x8001b040",
+    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -118,6 +119,7 @@
   "original_file": "bsbifunc.cpp",
   "original_file_index": 443,
   "weak_duplicates": [
-    "GetAIDoodad__10ISceneNodeFv"
+    "GetAIDoodad__10ISceneNodeFv",
+    "GetSceneNode__10BSGO_BasicFv"
   ]
 }

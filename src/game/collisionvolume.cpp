@@ -42,15 +42,9 @@ void* BSEventGetEventMemoryBlock(unsigned int);
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 // The object at BSObject+12; only its first virtual slot is called here, and
-// its name is unknown (as in bsmachin.cpp).
-class BSObjectUserView {
-    unsigned char unknown00[12];
-
-public:
-    virtual void unknownVirtual0();
-};
 
 #include "game/BSObject.h"
+#include "game/BSGO_Basic.h"
 #include "game/TriggerObject_struct.h"
 
 class CProjectileBullet;
@@ -230,7 +224,7 @@ void CCollisionVolume::MarkForDestruction(int flag) {
 
 void CCollisionVolume::Destroy() {
     if (m_script && m_script->basic)
-        ((BSObjectUserView*)m_script->basic)->unknownVirtual0();
+        m_script->basic->Destroy();
 }
 
 __declspec(weak) void CCollisionVolume::SetCollisionId(EClsnId id) {
