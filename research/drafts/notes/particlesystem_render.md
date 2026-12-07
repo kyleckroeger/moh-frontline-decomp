@@ -68,7 +68,9 @@ The `INC` override is no longer needed: decision (dd) landed (0305b9c8), and the
 - Tried, worse or equal: Quad params component-major or reversed (perm.py over 24 x 6 x 2 orders: the vertex-major
   order is best), colour as four float or u8 params, CVector3 corners by value (1074 lines) or by const reference
   (450), `l`/`r` CVector3 locals for c -+ a (operand order of the fadds becomes the original's (c-a)+b, but 439 after
-  the same climb), Quad(l, r, b) computing corners inside (456).
+  the same climb), Quad(l, r, b) computing corners inside (456); z-first component order (pz) climbed to 429;
+  l/r through the header's Sub/operator+/-= adds stack copies (1143+ lines). A single-flip climb over all 183
+  spelling sites in the function (hc_all.py) finds nothing below 417.
 
 ## What is left (417)
 
