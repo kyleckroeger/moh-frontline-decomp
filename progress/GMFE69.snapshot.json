@@ -877,7 +877,7 @@
     "src/game/system.cpp": "a6b1bce950e974ebaf7e6c7afc31ecab8f41566550163428c632534bc8f78b83",
     "src/game/texpack.cpp": "3759cc52e9800f2d80cad8c265d439a190a3c1a5c78db59594deae9b6ef81c71",
     "src/game/texture_load.cpp": "eb55ec98066b5eb53883538b6548637700020f06e0ce253815c1f2cea4b455e2",
-    "src/game/thrown_obj.cpp": "6a2e1e5b92ea950883fe07f6d483bf7347fe1bc82ba18d8fccc8d5b2ec1d093c",
+    "src/game/thrown_obj.cpp": "6310052681f92bd9df36891f5bcee6750f3c4918a901a5c6e4ed05384f0fd32e",
     "src/game/thrownbullet.cpp": "8e0268d5cb1eb87fc446a3856ae8977a3b69fe3b240a50512c27aab56519073b",
     "src/game/toilet.cpp": "2b2a5b21a68cbf4ad8d7804ce0c3ec431a71d59904d0e810ec8fee3e554836cc",
     "src/game/toilet_hashmap.cpp": "72018d6bdef6dc6c9c8678545711107cd8c2ed9a1357d5a4237e62b90f42a4a0",
@@ -19581,8 +19581,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "d4aa64deb7bdbd38f4b23c246c89eca16c9b65e1586d3b128cbefc78116e2dd0",
-      "linked_sha256": "b6635895a17b255793074fd5f9f5774ffdd740ff04616bd0d43856746ef57c24"
+      "object_sha256": "626bb8035a31bc8b943bfacdd3cbd9ef439485d4d6352d3126ff20ab39d50671",
+      "linked_sha256": "480305ab19d04eac07c7babf97ffeb4689c3cac7a8ce70b3276bfd509ebf875a"
     },
     {
       "id": "thrownbullet",

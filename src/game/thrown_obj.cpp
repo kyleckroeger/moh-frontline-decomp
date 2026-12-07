@@ -22,7 +22,6 @@
    game/ISceneNode.h and game/IMovingSceneNode.h with the two bodies that name a vector's members
    or construct one written for this view (their guards predefined too) */
 #include "game/LevelFileContents.h"
-#define GAME_ISCENENODE_H
 #define GAME_IMOVINGSCENENODE_H
 #include "game/msl_sqrtf.h"
 
@@ -50,102 +49,15 @@ class IMovingSceneNode;
 class IVolume;
 struct BSObject;
 
-enum EClsnId {};
 
-class IDestructible {
-public:
-    IDestructible() {}
-    virtual void MarkForDestruction(int);
-    virtual ~IDestructible() {}
-    virtual void Destroy() {}
-};
 
-class ISubject : public IDestructible {
-public:
-    ISubject() {}
-    virtual void MarkForDestruction(int);
-    virtual ~ISubject();
-};
 
-class IObserver : public ISubject {
-public:
-    IObserver() {}
-    virtual ~IObserver();
-};
 
-class ISceneNode : public IObserver {
-public:
-    enum EVolumeType {};
-    struct SExtent {
-        SExtent() {}
 
-        ISceneNode* node;
-        bool start;
-        unsigned char unknown5[11];
-    };
 
-    ISceneNode() : data04(0), data08(0), data0c(0), data10(0), data14(0), data18(0), data1c(0), data20(0) {}
-    virtual ~ISceneNode() {}
-    virtual void BeginUpdate(float) {}
-    virtual void UpdateAI(float) {}
-    virtual void CommitAI() {}
-    virtual void ConstrainVelocity() {}
-    virtual void AttemptUpdate(float) {}
-    virtual void OnCollision(const CCollision&) {}
-    virtual void CommitUpdate() {}
-    virtual void Draw(CDrawContext&) {}
-    virtual IVolume* GetLocalBoundingVolume(EVolumeType) const { return 0; }
-    virtual IVolume* GetWorldBoundingVolume(EVolumeType) const { return 0; }
-    virtual void GetTMLocalToWorld(CMatrix& matrix) const { matrix.Ident(); }
-    virtual void GetPosition(CVector3& position) const { position.d.v[0] = position.d.v[1] = position.d.v[2] = 0.0f; }
-    virtual void GetRightward(CVector3& direction) const { direction.Set(1.0f, 0.0f, 0.0f); }
-    virtual void GetForward(CVector3& direction) const { direction.Set(0.0f, 1.0f, 0.0f); }
-    virtual void GetUpward(CVector3& direction) const { direction.Set(0.0f, 0.0f, 1.0f); }
-    virtual bool IsVisible(CDrawContext&) const { return false; }
-    virtual bool IsDrawEnabled() const { return false; }
-    virtual EClsnId GetCollisionId() const { return (EClsnId)-1; }
-    virtual void SetCollisionId(EClsnId) {}
-    virtual BSObject* GetScriptObject() const { return 0; }
-    virtual void TriggerScriptEvent(int, void*, bool) {}
-    virtual void HandleBulletCollision(CBullet*, const CCollision&) {}
-    virtual IMovingSceneNode* AsMovingNode() { return 0; }
-    virtual const IMovingSceneNode* AsMovingNode() const { return 0; }
-    virtual CStaticObject* AsStaticObject() { return 0; }
-    virtual const CStaticObject* AsStaticObject() const { return 0; }
-    virtual CHierObject* AsHierObject() { return 0; }
-    virtual const CHierObject* AsHierObject() const { return 0; }
-    virtual CWorldObject* AsWorldObject() { return 0; }
-    virtual const CWorldObject* AsWorldObject() const { return 0; }
-    virtual CAnimObject* AsAnimObject() { return 0; }
-    virtual const CAnimObject* AsAnimObject() const { return 0; }
-    virtual CSoldierObject* AsSoldierObject() { return 0; }
-    virtual const CSoldierObject* AsSoldierObject() const { return 0; }
-    virtual CPlayerObject* AsPlayerObject() { return 0; }
-    virtual const CPlayerObject* AsPlayerObject() const { return 0; }
-    virtual CPlayerWeaponObject* AsPlayerWeaponObject() { return 0; }
-    virtual const CPlayerWeaponObject* AsPlayerWeaponObject() const { return 0; }
-    virtual CAnimatedPlayerObject* AsAnimatedPlayerObject() { return 0; }
-    virtual const CAnimatedPlayerObject* AsAnimatedPlayerObject() const { return 0; }
-    virtual CLight* AsLight() { return 0; }
-    virtual const CLight* AsLight() const { return 0; }
-    virtual CBullet* AsBullet() { return 0; }
-    virtual const CBullet* AsBullet() const { return 0; }
-    virtual CCollisionVolume* AsCollisionVolume() { return 0; }
-    virtual const CCollisionVolume* AsCollisionVolume() const { return 0; }
-    virtual CAIDoodad* GetAIDoodad() { return 0; }
-    virtual const CAIDoodad* GetAIDoodad() const { return 0; }
-    virtual void SetAttachedLight(CLight*, CVector3) {}
-    virtual CLight* GetAttachedLight() const { return 0; }
 
-    int data04;
-    int data08;
-    int data0c;
-    int data10;
-    int data14;
-    int data18;
-    int data1c;
-    int data20;
-};
+#include "game/ISceneNode.h"
+
 
 
 struct BPDLightVolume;
@@ -421,10 +333,10 @@ public:
     void SetDeleted(bool);
     void SetVelocity(CVector3&);
     void SetBounds(const CVector3& low, const CVector3& high) {
-        ((BOUNDVIEW*)data0c)->key = low.d.v[0];
-        ((BOUNDVIEW*)data14)->key = low.d.v[1];
-        ((BOUNDVIEW*)data10)->key = high.d.v[0];
-        ((BOUNDVIEW*)data18)->key = high.d.v[1];
+        ((BOUNDVIEW*)m_extentMinX)->key = low.d.v[0];
+        ((BOUNDVIEW*)m_extentMinY)->key = low.d.v[1];
+        ((BOUNDVIEW*)m_extentMaxX)->key = high.d.v[0];
+        ((BOUNDVIEW*)m_extentMaxY)->key = high.d.v[1];
     }
     CVector3 PositionRow() const { return *(const CVector3*)&m_matrix.pos; }
     void SaveState() {

@@ -4072,3 +4072,7 @@ has its own m_position).
 Parked under (bl): csg_volume SClsnContact (the header's AddContact(contact, index) inline is its code exactly,
 but the original places SClsnContact's weak constructor in this fragment and the header's in-class `{}` is inlined).
 - light onto CVolSphere.h too (its view's (const CVector3&, float) constructor is the header's (CVector3, float) one at the call site; relabelled).
+
+### thrown_obj onto ISceneNode.h (hA16, 2026-12-07)
+Its ISceneNode view (with the `#define GAME_ISCENENODE_H` guard trick and its own base chain) is gone; the extent
+entries data0c/10/14/18 are the header's m_extentMinX/MaxX/MinY/MaxY. VERIFIED, no relabelling.
