@@ -155,11 +155,8 @@ class CSoldierObject;
 
 extern CScene g_scene;
 
-class CAnimObject : public ISceneNode {
-public:
-    unsigned char unknown024[9388];
-    short m_unknown24d0;
-};
+#include "game/CSoldierObject.h"
+
 
 class CProjectileBullet;
 
@@ -201,10 +198,7 @@ public:
 
 extern CSoundTable g_soundMapSingleton;
 
-class CSoldierObject {
-public:
-    void SetFaceAnimationState(unsigned short, long);
-};
+
 
 extern unsigned long g_pGenericSoundMemory[20];
 long long MathFunRandomI64(long long, long long);
@@ -882,7 +876,7 @@ void PlayEnemyMovement(unsigned short movement, long id, CAnimObject* object) {
     if (g_bInMultiplayerMode)
         return;
     CVector3 position;
-    object->GetPosition(position);
+    ((const ISceneNode*)object)->GetPosition(position); // through the base: the original emits its weak copy (decision (n))
     CPlayerObject* player;
     if (g_bInMultiplayerMode)
         player = g_scene.FindClosestPlayer(position);
@@ -910,7 +904,7 @@ void PlayEnemyMovement(unsigned short movement, long id, CAnimObject* object) {
     }
     event[0] = 4;
     event[1] = sound;
-    event[2] = object->m_unknown24d0;
+    event[2] = object->m_surfaceSound;
     event[3] = 2;
     event[4] = az;
     event[5] = distance;
@@ -929,7 +923,7 @@ void PlayAnimTriggeredSound(long id, CAnimObject* object) {
 void PlayReloadSound(long id, CAnimObject* object) {
     int azimuth;
     int distance;
-    if (!object->GetScriptObject()) {
+    if (!((const ISceneNode*)object)->GetScriptObject()) { // through the base: the original emits its weak copy (decision (n))
         azimuth = 0;
         distance = 0;
     } else {

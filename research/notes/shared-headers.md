@@ -1999,3 +1999,28 @@ library run-time records; 6 library units, CAnimated.h, anim_callback_weapon). L
   other way round); player_vec_sub (its fragment is the one that emits the by-value __as__, which the header's
   operator= deliberately doesn't); compartment_volbox (weak-copy-only fragment whose callers aren't reconstructed,
   decision (z5)).
+
+### hB6 (2026-12-06, from ~21:00)
+- hB6 batch 1: Soldier_object onto CSoldierObject.h. CSoldierObject's table, RTTI records and base lists lie in the
+  data of Soldier_object_attach (0x80188230, its .data/.sdata/.rodata), not in the Soldier_object fragment, so the
+  header now declares AttachObject first (an override: layout unchanged; decision (x)) instead of Destroy. The const
+  GetAIDoodad and both AsSoldierObject are declared only; Soldier_object defines them __declspec(weak) ahead of
+  Destroy, where the original has them (decision (y)); animplayer drops their three weak duplicates (it no longer
+  emits copies). With Destroy as the key the unit had emitted the table and 26 weak ISceneNode/CAnimObject copies; it
+  now emits neither, so no weak duplicates were needed. SetBulletEmitter reads the skeleton through GetSkeleton
+  (CharSkel_t bonecount/bones: the old view's "emitter table"); FadeOut's three zeroed floats are m_velocity; the
+  fade flag is m_weaponsRemoved.
+- hB6 batch 2: the weapon-switch inlines moved to one file, `include/game/CSoldierObjectWeapons.h`, included at the
+  end of CSoldierObject.h and CWeapon.h (it was the same block copied in both); it gains SelectWeapon (decision (ac),
+  name from player_weapon: SwitchWeapon without the hand bit). CWeapon::GetBulletSprite returns CSprite* (the player's
+  accessor returns it as one) and GetWeaponSoundType short (both callers, player_weapon and bsbifunc_grenade,
+  sign-extend; weapon.cpp's body reads the short soundType). Moved: player_weapon (its CSoldierObject and CWeapon views;
+  m_soldier->SelectWeapon without the cast), sound (m_unknown24d0 = m_surfaceSound; one GetPosition and the
+  GetScriptObject test through ISceneNode for their weak copies, decision (n)), objcreate_collvol (its
+  SelectFirstWeapon, aim and weapon views were never used), bsbifunc_attach (the header's inline SetCollisionId is
+  emitted where the original has its copy, after DetachFromWaypoint; the first GetCollisionId test goes through
+  ISceneNode). header_change: 51 users verified, bsbifunc_dump and player_commit relabelled.
+- objcreate_german (not moved): SelectFirstWeapon is SwitchWeapon(0) and its "aim" is m_doodad.m_soldier's
+  m_aimOffset (+0x3fa0) and the 16 bytes after it (pitch low/high, yaw low/high; candidates SetAimDirection/
+  SetAimPitchLimits/SetAimYawLimits under ruling 11), but SwitchWeapon needs CWeapon.h, whose BSGO_Dummy.h brings
+  BSGO_Basic.h, and german still has its own BSGO_Basic/BSGO_Player views (hA8's classes).

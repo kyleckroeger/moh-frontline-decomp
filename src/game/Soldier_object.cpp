@@ -1,16 +1,15 @@
 // CSoldierObject, the functions at the start of the file: the AI doodad
 // accessor and identity casts, script destruction, head tracking, fading and
-// SetBulletEmitter (with the current weapon's emitter: the named emitter's
-// index and, from the object's attachment point 0xE6E804D5, the emitter
+// SetBulletEmitter (with the current weapon's emitter: the named skeleton
+// bone's index and, from the object's attachment point 0xE6E804D5, the emitter
 // matrix; invalid without the weapon emitter or the attachment point). The
-// class names come from the mangled symbols. This is an inferred,
-// non-virtual view: only the members these functions touch are declared, at
-// their offsets (their names are not original), and the virtual table is not
-// reproduced. The accessor and casts are inline in the original (weak
-// symbols), so they are defined __declspec(weak). The emitter table is read
-// through an inferred inline accessor (register order, as in
+// class is game/CSoldierObject.h. The accessor and casts are weak in the
+// original and lie here, ahead of Destroy, so the header only declares them
+// and they are defined __declspec(weak) (decision (y)). The skeleton is read
+// through the inline GetSkeleton accessor (register order, as in
 // Soldier_object_attach.cpp) and the loop variables are declared in the order
-// that gives the original's registers.
+// that gives the original's registers. The script object's user, the static
+// object's mesh and its model are still local views.
 extern "C" int stricmp(const char*, const char*);
 
 class CStaticObject;
@@ -36,16 +35,6 @@ struct BSObject {
 #include "game/CWeapon.h"
 
 
-struct SoldierEmitterNameView {
-    char name[24];
-};
-
-struct SoldierEmitterTableView {
-    unsigned char unknown00[16];
-    unsigned int count;
-    SoldierEmitterNameView* names;
-};
-
 struct SoldierAttachPointView {
     CMatrix matrix;
     unsigned int id;
@@ -68,58 +57,10 @@ struct SoldierStaticObjectView {
     SoldierMeshView* mesh;
 };
 
-class CSoldierObject {
-public:
-    const CAIDoodad* GetAIDoodad() const;
-    const CSoldierObject* AsSoldierObject() const;
-    CSoldierObject* AsSoldierObject();
-    void Destroy();
-    void SetHeadTrans(bool);
-    void SetHeadTrackPlayer(bool, int);
-    void FadeOut(float);
-    void SetBulletEmitter(CStaticObject*, char*);
-
-    unsigned char unknown0000[3300];
-    SoldierEmitterTableView* m_emitterTable;
-    SoldierEmitterTableView* GetEmitterTable() const { return m_emitterTable; }
-    unsigned char unknown0ce8[5800];
-    BSObject* m_script;
-    unsigned char unknown2394[52];
-    float m_headTurn0;
-    float m_headTurn1;
-    float m_headTurn2;
-    unsigned char unknown23d4[3340];
-    unsigned char m_aiDoodad[4];
-    unsigned char unknown30e4[3804];
-    bool m_floatingBoneAttached;
-    unsigned char unknown3fc1[3];
-    CStaticObject* m_floatingObject;
-    unsigned char unknown3fc8[72];
-    CWeapon* m_weapons[25];
-    int m_currentWeapon;
-    unsigned char unknown4078[520];
-    bool m_emitterValid;
-    unsigned char unknown4281[3];
-    int m_emitterIndex;
-    unsigned char unknown4288[8];
-    CMatrix m_emitterMatrix;
-    unsigned char unknown42d0[224];
-    bool m_fading;
-    unsigned char unknown43b1[3];
-    float m_fadeTime;
-    float m_fadeDuration;
-    unsigned char unknown43bc[4];
-    bool m_fadeFlag;
-    bool m_headTrackPlayer;
-    unsigned char unknown43c2[2];
-    int m_headTrackTarget;
-    int m_headTrackChanged;
-    unsigned char unknown43cc[204];
-    signed char m_headTransState;
-};
+#include "game/CSoldierObject.h"
 
 __declspec(weak) const CAIDoodad* CSoldierObject::GetAIDoodad() const {
-    return (const CAIDoodad*)m_aiDoodad;
+    return &m_doodad;
 }
 
 __declspec(weak) const CSoldierObject* CSoldierObject::AsSoldierObject() const {
@@ -154,8 +95,8 @@ void CSoldierObject::FadeOut(float duration) {
     m_fading = true;
     m_fadeTime = 0.0f;
     m_fadeDuration = duration;
-    m_headTurn0 = m_headTurn1 = m_headTurn2 = 0.0f;
-    m_fadeFlag = false;
+    m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
+    m_weaponsRemoved = false;
 }
 
 void CSoldierObject::SetBulletEmitter(CStaticObject* object, char* name) {
@@ -165,10 +106,10 @@ void CSoldierObject::SetBulletEmitter(CStaticObject* object, char* name) {
     }
     int j;
     int count;
-    SoldierEmitterTableView* table = GetEmitterTable();
+    CharSkel_t* table = GetSkeleton();
     unsigned int i;
-    for (i = 0; i < table->count; i++) {
-        if (stricmp(table->names[i].name, name) == 0)
+    for (i = 0; i < table->bonecount; i++) {
+        if (stricmp(table->bones[i].name, name) == 0)
             break;
     }
     SoldierModelView* model = ((SoldierStaticObjectView*)object)->mesh->model;

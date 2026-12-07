@@ -215,71 +215,11 @@ struct NonVisDestructView {
 
 extern bool g_bInMultiplayerMode;
 class CStaticObject;
-class CWeapon {
-public:
-    void Update(float, bool);
-};
-struct AnimDataView {
-    unsigned char unknown00[0x4a];
-    short m_flags;
-};
-struct WeaponView {
-    unsigned char unknown00[0x280];
-    AnimDataView* m_anim;
-};
+
 #include "game/CAIFilterSoldierObject.h"
 
-struct SoldierAimView {
-    void SetDirection(CVector3 d) { m_direction = d; }
-    void SetPitchLimits(float lo, float hi) { m_limits[0] = lo; m_limits[1] = hi; }
-    void SetYawLimits(float lo, float hi) { m_limits[2] = lo; m_limits[3] = hi; }
+#include "game/CSoldierObject.h"
 
-    unsigned char unknown00[0x3fa0];
-    CVector3 m_direction;
-    float m_limits[4];
-};
-class CSoldierObject : public ISceneNode {
-public:
-    virtual void Reset();
-    virtual void f0e0();
-    virtual void f0e4();
-    virtual void f0e8();
-    virtual void f0ec();
-    virtual void f0f0();
-    virtual void f0f4();
-    virtual void f0f8();
-    virtual void f0fc();
-    virtual void f100();
-    virtual void Yaw(float);
-    virtual void SetPosition(CVector3);
-    virtual void f10c();
-    virtual void f110();
-    virtual void f114();
-    virtual void f118();
-    virtual void f11c();
-    virtual void f120();
-    virtual void f124();
-    virtual void f128();
-    virtual void SetScript(BSObject*);
-    virtual void f130();
-    virtual void AttachObject(CStaticObject*, char*, int);
-    virtual void DetachObject(char*);
-    virtual void f13c();
-    virtual void f140();
-    virtual void f144();
-    virtual void InitAI();
-
-    void AddWeapon(int, int);
-    void SelectFirstWeapon();
-    void SetBulletEmitter(CStaticObject*, char*);
-    unsigned char unknown04[0x30e0];
-    CAIFilterSoldierObject* m_filter;
-    unsigned char unknown30e8[0x48];
-    SoldierAimView* m_aim;
-    unsigned char unknown3134[0xedc];
-    CWeapon* m_weapons[25];
-    int m_currentWeapon;
-};
 enum EObjectClass {};
 class CAnimObjectFactory {
 public:
@@ -297,41 +237,6 @@ extern int g_iNumGermansQueuedThisFrame;
 extern int g_iGermanCreationQueueHeadIndex;
 extern int g_iGermanCreationQueueTailIndex;
 
-inline void CSoldierObject::SelectFirstWeapon() {
-    CWeapon* weapon = m_weapons[m_currentWeapon];
-    if (weapon) {
-        weapon->Update(1.0f, false);
-    } else {
-        if (weapon) {
-            if (!(((WeaponView*)weapon)->m_anim->m_flags & 1))
-                DetachObject("lt_hand");
-            else
-                DetachObject("rt_hand");
-        }
-        m_currentWeapon = 0;
-        return;
-    }
-    m_currentWeapon = 0;
-    char* bone;
-    int boneHash;
-    if (!(((WeaponView*)m_weapons[m_currentWeapon])->m_anim->m_flags & 1)) {
-        bone = "lt_hand";
-        boneHash = 0x4c83c769;
-    } else {
-        bone = "rt_hand";
-        boneHash = 0xd58a96d3;
-    }
-    if (g_bInMultiplayerMode) {
-        DetachObject("lt_hand");
-        DetachObject("rt_hand");
-    } else {
-        DetachObject(bone);
-    }
-    AttachObject((CStaticObject*)m_weapons[m_currentWeapon], bone, boneHash);
-    if (!g_bInMultiplayerMode)
-        m_filter->UpdateManualUpdateVars();
-    SetBulletEmitter((CStaticObject*)m_weapons[m_currentWeapon], bone);
-}
 
 BSGO_Destructable* CreateCollisionVolume(TriggerObject_struct* trigger, int param) {
     MOH_mechanicEnvMod_Struct* record;

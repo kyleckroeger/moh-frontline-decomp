@@ -6,8 +6,8 @@
 // volume getters, HandleBulletCollision, AsSoldierObject, GetAIDoodad, SetAttachedLight, Init,
 // UpdateAnimation, UpdateLocalBoundingVolume, AttachObject, DetachObject, GetAttachPointMatrix and the
 // floating-bone pair overridden, and one more slot (InitAI). AsSoldierObject, GetAIDoodad and SetMood are
-// weak in the original (inline here; SetMood and the non-const GetAIDoodad declared only: their weak copies are
-// placed by their own fragment and by bsbifunc_obstacle);
+// weak in the original (declared only here: their weak copies are placed by Soldier_object, SetMood's own fragment
+// and bsbifunc_obstacle);
 // every other member is out of line (Soldier_object*.cpp). Member functions and parameter types from the
 // mangled names; result types from the defining fragments.
 //
@@ -41,10 +41,10 @@ enum EMoodType {};
 class CSoldierObject : public CAnimObject {
 public:
     CSoldierObject();
-    // Destroy is declared first (both override base slots, so the table's layout is the same): the class's first
-    // out-of-line virtual decides where its table is emitted, and the weak copies the table brings
-    // (AsSoldierObject__14CSoldierObjectFv at 0x800a9b38) lie in the Soldier_object fragment, which defines Destroy;
-    // the destructor's fragment (Soldier_object_cleanup) does not hold them.
+    // AttachObject is declared first (it overrides a base slot, so the table's layout is the same): the class's
+    // first out-of-line virtual decides where its table is emitted, and the table, its RTTI records and base lists
+    // lie in the data of the Soldier_object_attach fragment (0x80188230), which defines AttachObject (decision (x)).
+    virtual bool AttachObject(CStaticObject*, char*, int);
     virtual void Destroy();
     virtual ~CSoldierObject();
     virtual void BeginUpdate(float);
@@ -56,15 +56,17 @@ public:
     virtual IVolume* GetLocalBoundingVolume(EVolumeType) const;
     virtual IVolume* GetWorldBoundingVolume(EVolumeType) const;
     virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual CSoldierObject* AsSoldierObject() { return this; }
-    virtual const CSoldierObject* AsSoldierObject() const { return this; }
-    virtual CAIDoodad* GetAIDoodad();     // weak in the original: placed __declspec(weak) by bsbifunc_obstacle
-    virtual const CAIDoodad* GetAIDoodad() const { return &m_doodad; }
+    // AsSoldierObject, GetAIDoodad: weak in the original; declared only, defined __declspec(weak) where the
+    // original placed them (decision (y)): the const GetAIDoodad and both AsSoldierObject by Soldier_object, ahead
+    // of Destroy; the non-const GetAIDoodad by bsbifunc_obstacle.
+    virtual CSoldierObject* AsSoldierObject();
+    virtual const CSoldierObject* AsSoldierObject() const;
+    virtual CAIDoodad* GetAIDoodad();
+    virtual const CAIDoodad* GetAIDoodad() const;
     virtual void SetAttachedLight(CLight*, CVector3);
     virtual void Init();
     virtual void UpdateAnimation(float);
     virtual void UpdateLocalBoundingVolume(EVolumeType, const CVector3&, const CVector3&);
-    virtual bool AttachObject(CStaticObject*, char*, int);
     virtual CStaticMesh* DetachObject(char*);
     virtual bool GetAttachPointMatrix(char*, CMatrix*);
     virtual void AttachFloatingBone();
@@ -98,6 +100,9 @@ public:
     // Inferred (bsbifunc_givegrenade, bsbifunc_setobjinfo; decision (k)): no symbol, inlined at each use; defined
     // below once CWeapon.h is included too.
     inline void SwitchWeapon(int slot);
+    // Inferred (ruling 11, decision (ac); name inferred from player_weapon): no symbol. SwitchWeapon without the
+    // hand bit in the slot; defined in game/CSoldierObjectWeapons.h with SwitchWeapon.
+    inline void SelectWeapon(int index);
 
     CAISoldierDoodad m_doodad;              // +0x30e0
     CTexture* m_modelTexture;               // +0x3134
@@ -190,47 +195,6 @@ public:
     CVector3 m_rootMotion;                  // +0x44a0
 };
 
-// CSoldierObject::SwitchWeapon needs CWeapon complete: defined by whichever of CSoldierObject.h and CWeapon.h is
-// included second (the same block is in both). Bit 7 of the slot flips the weapon's hand; the dead second test of
-// 'current' is the original's.
-#if defined(GAME_CSOLDIEROBJECT_H) && defined(GAME_CWEAPON_H) && !defined(GAME_CSOLDIEROBJECT_SWITCHWEAPON)
-#define GAME_CSOLDIEROBJECT_SWITCHWEAPON
-inline void CSoldierObject::SwitchWeapon(int slot) {
-    CWeapon* current = m_weapons[m_currentWeapon];
-    char* bone;
-    int crc;
-
-    if (current) {
-        current->Update(1.0f, false);
-    } else {
-        if (current) {
-            if ((((slot / 128) + current->m_properties->hand) & 1) == 0)
-                DetachObject("lt_hand");
-            else
-                DetachObject("rt_hand");
-        }
-        m_currentWeapon = slot & ~0x80;
-        return;
-    }
-    m_currentWeapon = slot & ~0x80;
-    if ((((slot / 128) + m_weapons[m_currentWeapon]->m_properties->hand) & 1) == 0) {
-        bone = "lt_hand";
-        crc = 0x4C83C769;
-    } else {
-        bone = "rt_hand";
-        crc = 0xD58A96D3;
-    }
-    if (g_bInMultiplayerMode) {
-        DetachObject("lt_hand");
-        DetachObject("rt_hand");
-    } else {
-        DetachObject(bone);
-    }
-    AttachObject(m_weapons[m_currentWeapon], bone, crc);
-    if (!g_bInMultiplayerMode)
-        ((CAIFilterSoldierObject*)m_doodad.m_filter)->UpdateManualUpdateVars();
-    SetBulletEmitter(m_weapons[m_currentWeapon], bone);
-}
-#endif
+#include "game/CSoldierObjectWeapons.h"
 
 #endif

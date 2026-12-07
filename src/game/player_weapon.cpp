@@ -44,14 +44,12 @@
 // project's; the original record is player.cpp. The classes and functions
 // are named by the mangled symbols; the current-weapon lookups they inline
 // are inferred helpers (GetCurrentWeapon and GetCurrentPlayerWeapon are
-// defined later in the file, so they are not what is inlined); CAnimObject
-// and CSoldierObject are virtual views whose earlier slots are placeholders
-// and the weapon objects are cast to it; CAISplinePath's inline expansion by
-// segment and the CVector3 helpers are inferred (its assignment copies it as
-// a doubleword pair, through an inferred union view), as is the use of MSL's
-// inline sqrtf; CPlayerObject, CPlayerWeaponObject and CWeapon are inferred
-// non-virtual views (members at their offsets, names not original) and the
-// result types and the angle parameter names are inferred.
+// defined later in the file, so they are not what is inlined); the classes
+// are the shared headers (the soldier's SelectWeapon is the inferred inline of
+// CSoldierObjectWeapons.h); CAISplinePath's inline expansion by segment and
+// the CVector3 helpers are inferred (its assignment copies it as a doubleword
+// pair, through an inferred union view), as is the use of MSL's inline sqrtf;
+// the result types and the angle parameter names are inferred.
 class CSprite;
 
 namespace std {
@@ -101,24 +99,7 @@ void DebugMsg(const char*, ...);
 
 #include "game/WeaponProperties.h"
 
-class CWeapon {
-public:
-    CSprite* GetBulletSprite() const;
-    bool CanCook() const;
-    void Shoot(EWeaponShootType, float, float);
-    void Update(float, bool);
-    short GetWeaponSoundType() const;
-
-    unsigned char unknown000[640];
-    WeaponProperties_struct* m_properties;
-    short m_reserveAmmo;
-    short m_clipAmmo;
-    unsigned char unknown288[16];
-    int m_type;
-    unsigned char unknown29c[36];
-    unsigned char reloading : 1;
-    unsigned char unknown2c0 : 7;
-};
+#include "game/CWeapon.h"
 
 
 
@@ -157,130 +138,7 @@ struct WeaponSoundEvent {
 #include "game/CAnimObject.h"
 
 
-// CSoldierObject's virtual functions up to AttachObject (+308) and
-// DetachObject (+312) in __vt__14CSoldierObject; the earlier slots are
-// placeholders named by offset. SelectWeapon is an inferred inline.
-class CSoldierObject {
-public:
-    virtual void unknown008();
-    virtual void unknown00c();
-    virtual void unknown010();
-    virtual void unknown014();
-    virtual void unknown018();
-    virtual void unknown01c();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual void unknown028();
-    virtual void unknown02c();
-    virtual void unknown030();
-    virtual void unknown034();
-    virtual void unknown038();
-    virtual void unknown03c();
-    virtual void unknown040();
-    virtual void unknown044();
-    virtual void unknown048();
-    virtual void unknown04c();
-    virtual void unknown050();
-    virtual void unknown054();
-    virtual void unknown058();
-    virtual void unknown05c();
-    virtual void unknown060();
-    virtual void unknown064();
-    virtual void unknown068();
-    virtual void unknown06c();
-    virtual void unknown070();
-    virtual void unknown074();
-    virtual void unknown078();
-    virtual void unknown07c();
-    virtual void unknown080();
-    virtual void unknown084();
-    virtual void unknown088();
-    virtual void unknown08c();
-    virtual void unknown090();
-    virtual void unknown094();
-    virtual void unknown098();
-    virtual void unknown09c();
-    virtual void unknown0a0();
-    virtual void unknown0a4();
-    virtual void unknown0a8();
-    virtual void unknown0ac();
-    virtual void unknown0b0();
-    virtual void unknown0b4();
-    virtual void unknown0b8();
-    virtual void unknown0bc();
-    virtual void unknown0c0();
-    virtual void unknown0c4();
-    virtual void unknown0c8();
-    virtual void unknown0cc();
-    virtual void unknown0d0();
-    virtual void unknown0d4();
-    virtual void unknown0d8();
-    virtual void unknown0dc();
-    virtual void unknown0e0();
-    virtual void unknown0e4();
-    virtual void unknown0e8();
-    virtual void unknown0ec();
-    virtual void unknown0f0();
-    virtual void unknown0f4();
-    virtual void unknown0f8();
-    virtual void unknown0fc();
-    virtual void unknown100();
-    virtual void unknown104();
-    virtual void unknown108();
-    virtual void unknown10c();
-    virtual void unknown110();
-    virtual void unknown114();
-    virtual void unknown118();
-    virtual void unknown11c();
-    virtual void unknown120();
-    virtual void unknown124();
-    virtual void unknown128();
-    virtual void unknown12c();
-    virtual void unknown130();
-    virtual void AttachObject(CStaticObject*, char*, int);
-    virtual void DetachObject(char*);
-    void SetBulletEmitter(CStaticObject*, char*);
-
-    void SelectWeapon(int index) {
-        if (m_weapons[m_currentWeapon]) {
-            m_weapons[m_currentWeapon]->Update(1.0f, false);
-        } else {
-            if (m_weapons[m_currentWeapon]) {
-                if (!(m_weapons[m_currentWeapon]->m_properties->hand & 1))
-                    DetachObject("lt_hand");
-                else
-                    DetachObject("rt_hand");
-            }
-            m_currentWeapon = index;
-            return;
-        }
-        m_currentWeapon = index;
-        char* bone;
-        int crc;
-        if (!(m_weapons[m_currentWeapon]->m_properties->hand & 1)) {
-            bone = "lt_hand";
-            crc = 0x4c83c769;
-        } else {
-            bone = "rt_hand";
-            crc = 0xd58a96d3;
-        }
-        if (g_bInMultiplayerMode) {
-            DetachObject("lt_hand");
-            DetachObject("rt_hand");
-        } else
-            DetachObject(bone);
-        AttachObject((CStaticObject*)m_weapons[m_currentWeapon], bone, crc);
-        if (!g_bInMultiplayerMode)
-            m_aiFilter->UpdateManualUpdateVars();
-        SetBulletEmitter((CStaticObject*)m_weapons[m_currentWeapon], bone);
-    }
-
-    unsigned char unknown0004[12512];
-    CAIFilterSoldierObject* m_aiFilter;
-    unsigned char unknown30e8[3880];
-    CWeapon* m_weapons[25];
-    int m_currentWeapon;
-};
+#include "game/CAnimatedPlayer.h"
 
 void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
@@ -471,17 +329,17 @@ void CPlayerObject::StartCameraShake(float strength, float time) {
 
 int CPlayerObject::GetCurrentWeaponReserveAmoCount() const {
     if (m_usingMountedWeapon)
-        return m_mountedWeapon->m_reserveAmmo;
+        return m_mountedWeapon->m_reserve;
     if (m_currentWeapon >= 0)
-        return m_weapons[m_currentWeapon]->m_weapon->m_reserveAmmo;
+        return m_weapons[m_currentWeapon]->m_weapon->m_reserve;
     return 0;
 }
 
 int CPlayerObject::GetCurrentWeaponClipAmoCount() const {
     if (m_usingMountedWeapon)
-        return m_mountedWeapon->m_clipAmmo;
+        return m_mountedWeapon->m_loaded;
     if (m_currentWeapon >= 0)
-        return m_weapons[m_currentWeapon]->m_weapon->m_clipAmmo;
+        return m_weapons[m_currentWeapon]->m_weapon->m_loaded;
     return 0;
 }
 
@@ -664,7 +522,7 @@ bool CPlayerObject::CycleWeapon(int direction, int only) {
             else
                 data->weaponType = -1;
             if (g_bInMultiplayerMode)
-                ((CSoldierObject*)m_soldier)->SelectWeapon(m_soldierWeapons[m_currentWeapon]); // own CSoldierObject view (SelectWeapon)
+                m_soldier->SelectWeapon(m_soldierWeapons[m_currentWeapon]);
             int sound = m_weapons[m_currentWeapon]->m_weapon->GetWeaponSoundType();
             WeaponSoundEvent event;
             event.event = 10;
