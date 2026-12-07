@@ -855,6 +855,11 @@ Coordinator decisions (reversible):
      carrier on those terms.
 mN3 takes row 45 (the dead-initialiser carrier for the q1 form), then row 66 FindIntersection (2,092 B, 194).
 
+mP done 12-07 (309aa0f0 notes only): today's levers don't move rows 59, 6, 18 or 92; row 79 not an index case.
+(dr) Row 92's second `vp = &g_viewport` definition adds 5 instructions, so it is declined (no added code). Row 92 stays
+     parked until a form that keeps &g_viewport in an unpropagated user local without extra code is found.
+The near rows are dry again; the slot is left free.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
