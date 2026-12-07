@@ -22,6 +22,11 @@ public:
     ~CPlane() {}
     unsigned char GetIntersection(const CLine3&, float&, CVector3*) const;
     void Transform(const CMatrix&);
+    // View-only (no symbol; ruling 11): a disc-file plane (CDBFile.h); declared inline, defined by the
+    // units that build one (decision (z3)).
+    inline CPlane(const struct CDBPlane&);
+    // View-only (ruling 11): signed distance of v from the plane; inferred from cdbobject_intersect/_leaf.
+    float Dist(const CVector3& v) const { return m_normal.x * v.x + m_normal.y * v.y + m_normal.z * v.z - m_d; }
 
     CVector3 m_normal;
     float m_d;

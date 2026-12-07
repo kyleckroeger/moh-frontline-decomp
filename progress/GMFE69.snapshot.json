@@ -384,7 +384,7 @@
     "src/game/AIObject_spline.cpp": "449e97129796d7098e5edd26d38e014b2c681d58ff1cfae57325ddb8579b1bca",
     "src/game/AIObject_threat.cpp": "f03cee03b741dd90f1305d5b7cca976fbe59b9016a71fe9dc0266ecb22bc8dda",
     "src/game/AIObject_updatetarget.cpp": "ce25cf1c8a44d57b5010b42a71136580cd977b2b4d931f9034294605a912ef61",
-    "src/game/AIObject_visionseek.cpp": "3d6599afeaddcf606a0be9c551ceb7605b5ad3d0a60c8ce32eb8042a580f7f20",
+    "src/game/AIObject_visionseek.cpp": "47c87eac410fe2ff965ceef6beebb6023c2725a0accd81307fb74616ef954c9b",
     "src/game/AIObject_weak.cpp": "6049718da7e2df852a423c6b60b084046ea74ba02de9549a9dc48b505f7521f4",
     "src/game/AIPlayerDoodad.cpp": "e65fbbf3d67dfc489b80d4076f6a29b732db000930cba7dc823c1cf3c513cd7c",
     "src/game/AIPlayerObject.cpp": "a3e5acbbedeb213c89604903e8b2dd8848efc04ff3982d9264f34c60707f7e00",
@@ -663,11 +663,11 @@
     "src/game/cdbobject_fastvec_frame.cpp": "4911a1014e891f329d92412b2689792f1f9fa8ffcd1674fa8bcfe8c73f8aa043",
     "src/game/cdbobject_fastvec_push.cpp": "81ee1383f8e88025c86cb86e0d9bea2d32a9e69f19e645f48ab25f4d7844eb3a",
     "src/game/cdbobject_init.cpp": "b852c1f85ff74d556acc9bc9a59ea02ded4275c5884391f0bea8e1ad0aa80585",
-    "src/game/cdbobject_intersect.cpp": "280c3fa1600db8b0680d066547b506d2f916c3495ee83557658fa95d364f7ad7",
+    "src/game/cdbobject_intersect.cpp": "ac8ef403ef32e92191374adede1f76f54d4d332b134cf555edaaf10de587b45c",
     "src/game/cdbobject_leaf.cpp": "85976838ee7326764b61fff586fe946db3214b9298a35f43e2a99bad1c612de3",
     "src/game/cdbobject_line.cpp": "8ad431630a06ddbf9a8201920c10e7bdb8f2547cd390eb356d42a55a6ef70bc9",
     "src/game/cdbobject_offsetptr.cpp": "b831e6c40bb81155ab6093448376e9422241b1aca684aa69ec7eb53facf52376",
-    "src/game/cdbobject_trigroups.cpp": "a44d1440bc7f65a620bcc52ae56881e0c4565c6189155e4bd447d60f974694c7",
+    "src/game/cdbobject_trigroups.cpp": "fce6d23502f09fb28dc7746ca41a8c54f9b59c58e9d72edad38e5266d2981e48",
     "src/game/clsn_table.cpp": "201e51887dd523461bec1e480c727c144a4b67d6869a9b1baffe5f533a55362f",
     "src/game/collision.cpp": "b610d1c76886648c10708f76139d71e5e945c39332481512608508980c363c2b",
     "src/game/collisionvolume.cpp": "2b3440f60f238938314e067e895456f98f981bf7af62ab87e27af9c2347ec32a",
@@ -1321,7 +1321,7 @@
     "include/game/CMemoryCard.h": "0c09cd655159918d9e3488dae1b5aacda4db5e07acbbfa66548b27d8d4da931b",
     "include/game/CPTFile.h": "6f8276a556d17a981fddc712b9565dc2165ba55f9340d024351381a9ab2267b5",
     "include/game/CParticleSystem.h": "0185aeb416bafc071b8df844488c77a8781f89f31ac2036310eb6eb3020da5e7",
-    "include/game/CPlane.h": "bfa5787eb37ff996e9cf2b9ca6c97606d8adda80311bc863c4f75e3d5de45aa6",
+    "include/game/CPlane.h": "1f00e35fd90c0d38e350a38ed0473ee6a5b788f1f8282f507b248c7ca50aebf2",
     "include/game/CPlayerObject.h": "27a0b02c7f9bebb2b79c21d9258ce00c01e158db6478be19e049cf499aabb7c7",
     "include/game/CPlayerWeaponObject.h": "1fd92f08aa193cfc62243a9b45d67e82f4e8a10f0884651ecfeff0008d422418",
     "include/game/CProjectileBullet.h": "cacfba124da7485316ab7f0846046f439fd5f4352f0897bf34ac092e75e7319a",
@@ -1562,7 +1562,7 @@
     "config/GMFE69/AIObject_spline.json": "7bcecae9b0d566f7096810ceb8ca9c37c306eb8a0ee951c3a080c4613db0ff47",
     "config/GMFE69/AIObject_threat.json": "4e51253cf9cc1b72adf1dfcab71cbee0fac0605236c9f0fdcec40970d3a87aa5",
     "config/GMFE69/AIObject_updatetarget.json": "07f8ce7eea2bac920000f41333b16f40869e3e7d0e08cd94d2e3844bca7b5f11",
-    "config/GMFE69/AIObject_visionseek.json": "ac980345921694d27037f2b121d199ead4b2073f5274cf77f0f1b1531af9d7b2",
+    "config/GMFE69/AIObject_visionseek.json": "525443e4d3df3040390dee018fadbf43af6b8423891e825cd11ef39873b4e473",
     "config/GMFE69/AIObject_weak.json": "8898ccabdbe0517afbc0030fe1540c4beff8980b6ed3f0206ee73b35052b3d61",
     "config/GMFE69/AIPlayerDoodad.json": "fbd31008c95d7327309ab701e77565ca1ecdf7f7bd7aa59db0bc1998a4d500fd",
     "config/GMFE69/AIPlayerObject.json": "a32d33ed43c5945484b086a38cfd687bd891d8ec240a7e5c50017cf9efb0acdb",
@@ -35637,7 +35637,7 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "7e594894185cd3ba6991f229d122baa5566b9996fecd2e6e51acd0e5f4d71259",
+      "object_sha256": "9834dac52f765223f9a3850c3026b90f0a59afa6a476e5e825981dd052dc668e",
       "extab_patches": [
         {
           "unit": "AIObject_visionseek",
@@ -35664,7 +35664,7 @@
           "original": "2500"
         }
       ],
-      "linked_sha256": "ca9876ee2d316769ca2b137a7566c1363901cb4cabc2317b14b9e7b09cad069d"
+      "linked_sha256": "260f4999958dc1fe15f50766d7545f6e90842897f9a0b612e87f230ce29c95ac"
     },
     {
       "id": "AISplinePath_finalpoint",

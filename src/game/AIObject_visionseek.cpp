@@ -83,46 +83,8 @@ bool MathFunCloseToZero(float, float);
 #include "game/CVector3.h"
 
 
-class CAIFilterRealPosition {
-public:
-    CAIFilterRealPosition& operator=(const CAIFilterRealPosition& other) {
-        float x_, y_, z_;
-        z_ = other.z;
-        y_ = other.y;
-        x_ = other.x;
-        x = x_;
-        y = y_;
-        z = z_;
-        return *this;
-    }
-    float GetDistanceXYReal(const CAIFilterRealPosition&) const;
-    float GetDistanceXYZReal(const CAIFilterRealPosition&) const;
-    float GetDistanceSquaredXYReal(const CAIFilterRealPosition&) const;
-    float GetDistanceSquaredXYZReal(const CAIFilterRealPosition&) const;
-
-    float x;
-    float y;
-    float z;
-};
-
-class CAIFilterRealVector3 : public CAIFilterRealPosition {
-public:
-    CAIFilterRealVector3& operator=(const CAIFilterRealVector3& other) {
-        *(CVector3Pair*)this = *(const CVector3Pair*)&other;
-        return *this;
-    }
-    void Normalize() {
-        float length = sqrtf(x * x + y * y + z * z);
-        if (length != 0.0f) {
-            x *= 1.0f / length;
-            y *= 1.0f / length;
-            z *= 1.0f / length;
-        }
-    }
-    float Dot(const CAIFilterRealVector3& v) const { return x * v.x + y * v.y + z * v.z; }
-
-    float w;
-} __attribute__((aligned(8)));
+#include "game/CAIFilterRealPosition.h"
+#include "game/CAIFilterRealVector3.h"
 
 struct aistatus_match {
     int value[3];

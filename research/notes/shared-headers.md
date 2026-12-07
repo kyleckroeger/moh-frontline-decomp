@@ -2726,3 +2726,9 @@ AIFilter_queries, ObstacleAvoidance, AIFilter_soldier_movetarget, AISplinePath_s
   return 0/1/2 and a mount result), ShellMenu_cardsize (GetAvailableMemory as int, GetFilesFree as unsigned long),
   ShellMenu_cardquery (GetFilesFree, IsAnyDeviceInPort, IsEncodingCorrect, Is8KCard as int); MemoryCardGC itself
   (the SDK type).
+Batch 4 (hC3): AIObject_visionseek onto CAIFilterRealPosition/Vector3.h (relabelled, decision (p)). CPlane.h: the
+disc-plane constructor CPlane(const CDBPlane&) declared inline, defined by the units that build one (z3; the
+`(const float(&)[3])` cast of decision (o)), and the view-only Dist(v) (m_normal first, as cdbobject_intersect/_leaf);
+header_change over 103 includers unchanged. cdbobject_intersect, cdbobject_trigroups moved. Left on CPlane (try_header):
+capsule_plane (Dist with v first) and scene_draw (float[4] normal view) lost; cdbobject_leaf, plane_ctor, Moh2, sphere,
+fiber, box_testtriangle, cdbgeom_volbox need their own CVector3/CLine3/CVolBox views moved first.

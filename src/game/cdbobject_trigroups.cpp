@@ -30,17 +30,7 @@ inline double fabs(double x) { return __fabs(x); }
    the signed distance of a point, is an inferred inline helper (the name is
    this project's). The constructor from the database's node plane is inline
    (inferred). */
-class CPlane {
-public:
-    CPlane(CVector3, float);
-    CPlane(const struct CDBPlane& p);
-    ~CPlane() {}
-    float Dist(const CVector3& v) const {
-        return m_normal.x * v.x + m_normal.y * v.y + m_normal.z * v.z - m_d;
-    }
-    CVector3 m_normal;
-    float m_d;
-} __attribute__((aligned(16)));
+#include "game/CPlane.h"
 
 class CTriangle;
 class CLine3;

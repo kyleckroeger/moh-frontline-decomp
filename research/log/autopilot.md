@@ -3162,3 +3162,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hB9] bsbifunc_mood on CSoldierObject.h (SetExpression/SetBlink inlines); CSoundTable.h (4 own views -> 0)
 2026-12-07 [port hC3] AIObject, AIObject_threat onto CAIFilterRealPosition/Vector3.h (copy forms settled)
 2026-12-07 [port hB9] IStudio.h, CUserMessageTable.h, CMemoryCard.h: 31 own views moved
+2026-12-07 [port hC3] AIObject_visionseek; CPlane.h ctor/Dist, cdbobject_intersect, cdbobject_trigroups moved
