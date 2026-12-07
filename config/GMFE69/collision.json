@@ -147,7 +147,13 @@
     "__register_global_object": "0x801381bc",
     "g_scene": "0x8019484c",
     "sprintf": "0x8013dab4",
-    "TestCollision__7IVolumeCFRC7IVolumeR10CCollisionb": "0x8001c124"
+    "TestCollision__7IVolumeCFRC7IVolumeR10CCollisionb": "0x8001c124",
+    "AsMovingNode__10ISceneNodeFv": "0x8001b060",
+    "AsPlayerObject__10ISceneNodeFv": "0x8001afe0",
+    "AttemptUpdate__10ISceneNodeFf": "0x8001aebc",
+    "CommitUpdate__10ISceneNodeFv": "0x8001aec4",
+    "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType": "0x8001aed4",
+    "Halt__16IMovingSceneNodeFv": "0x8001ae4c"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -160,6 +166,12 @@
   "original_file": "collision.cpp",
   "original_file_index": 7594,
   "weak_duplicates": [
+    "AsMovingNode__10ISceneNodeFv",
+    "AsPlayerObject__10ISceneNodeFv",
+    "AttemptUpdate__10ISceneNodeFf",
+    "CommitUpdate__10ISceneNodeFv",
+    "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",
+    "Halt__16IMovingSceneNodeFv",
     "TestCollision__7IVolumeCFRC7IVolumeR10CCollisionb",
     "__ct__12SClsnContactFv"
   ],

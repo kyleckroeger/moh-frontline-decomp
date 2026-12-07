@@ -52,7 +52,7 @@
       "linked_offset": 0,
       "linked_size": 160,
       "stripped_objects": [
-        "@444"
+        "@445"
       ]
     },
     {
@@ -63,7 +63,7 @@
       "linked_offset": 0,
       "linked_size": 180,
       "stripped_objects": [
-        "@445"
+        "@446"
       ]
     },
     {
@@ -349,7 +349,6 @@
     "AsSoldierObject__10ISceneNodeCFv",
     "AsSoldierObject__10ISceneNodeFv",
     "AsStaticObject__10ISceneNodeFv",
-    "AsThrownObject__13CStaticObjectFv",
     "AsWeaponObject__13CStaticObjectFv",
     "AsWorldObject__10ISceneNodeCFv",
     "AsWorldObject__10ISceneNodeFv",
@@ -368,7 +367,6 @@
     "Roll__16IMovingSceneNodeFf",
     "Rotate__16IMovingSceneNodeF8CVector3f",
     "SetCollisionId__13CStaticObjectF7EClsnId",
-    "SetScript__13CStaticObjectFP8BSObject",
     "SetTMLocalToWorld__16IMovingSceneNodeFRC7CMatrix",
     "Transform__16IMovingSceneNodeFRC7CMatrix",
     "Yaw__16IMovingSceneNodeFf",

@@ -2540,3 +2540,16 @@ Left for the next hA agent (details: scratch/port1/hA10/notes.md):
   MotionData.h's MotionKey layout) and m_keys is `MotionFrame*`; static_obj_dtor stores the constructor's frame
   pointer without a cast, static_obj_setpos/_attempt no longer include MotionData.h. header_change: 60 users
   unchanged, the 3 edited units verified.
+- hA11 batch 2: collision onto ISceneNode.h/IMovingSceneNode.h/CPlayerObject.h (its ISceneNode, CAnimController and
+  CPlayerObject views go). The view's GetAnimController/GetPlayerObject slots are AsMovingNode (+0x6c) and
+  AsPlayerObject (+0x9c); the call on the result is slot +0xe0, IMovingSceneNode::Halt (0x8001ae4c), not Reset
+  (+0xdc): hA10's "register swap" was that slot. The volume kind is `(ISceneNode::EVolumeType)volumes[m_volume]`
+  (ruling 10). AsMovingNode, AsPlayerObject, AttemptUpdate, CommitUpdate, GetWorldBoundingVolume and Halt are weak
+  duplicates. Verified.
+- hA11 batch 3: attachobject onto CStaticObject.h. Its placed weak copies (TriggerScriptEvent, both AsStaticObject,
+  IsDrawEnabled, GetAttachedLight, in that order at 0x80097260..0x800972a4) follow the inline definitions' order, so
+  CStaticObject.h now declares IsDrawEnabled after the const AsStaticObject. It overrides ISceneNode's slot, so the
+  table is unchanged (decision (x)). The other weak copies stay in the header: their originals lie in this span, and
+  every other includer's copy is a stripped duplicate. fixweak dropped AsThrownObject/SetScript from attachobject's
+  weak_duplicates (both are declared only now; decision (y)), and m_tm became the header's m_matrix. header_change:
+  63 users unchanged, weapon relabelled (decision (p)).

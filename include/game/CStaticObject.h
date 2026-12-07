@@ -68,7 +68,6 @@ public:
     virtual void GetForward(CVector3&) const;
     virtual void GetUpward(CVector3&) const;
     virtual bool IsVisible(CDrawContext&) const;
-    virtual bool IsDrawEnabled() const { return m_drawEnabled; }
     virtual EClsnId GetCollisionId() const;
     virtual void SetCollisionId(EClsnId id) { m_collisionId = id; }
     virtual BSObject* GetScriptObject() const { return m_script; }
@@ -78,6 +77,9 @@ public:
     virtual void HandleBulletCollision(CBullet*, const CCollision&);
     virtual CStaticObject* AsStaticObject() { return this; }
     virtual const CStaticObject* AsStaticObject() const { return this; }
+    // declared after AsStaticObject: an override, so its slot is ISceneNode's; this order emits the weak copies
+    // as attachobject places them (decision (x))
+    virtual bool IsDrawEnabled() const { return m_drawEnabled; }
     virtual void SetAttachedLight(CLight*, CVector3);
     virtual CLight* GetAttachedLight() const { return m_attachedLight; }
     virtual void SetTMLocalToWorld(const CMatrix&);

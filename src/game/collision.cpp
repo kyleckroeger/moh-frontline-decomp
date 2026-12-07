@@ -16,15 +16,18 @@
 // that ends the file; the contact's empty constructor, passed to the array
 // construction, is a weak copy whose original sits in csg_volume.cpp.
 // CCollision, SClsnContact, dwi::CFactory, the statics and the called
-// functions are named by the symbols; the members, the pool's inline helpers,
-// the scene node's virtual slots and the result codes are inferred. The pool's
+// functions are named by the symbols; the members, the pool's inline helpers
+// and the result codes are inferred. The scene nodes are ISceneNode.h's (the
+// failed search halts each node through AsMovingNode()->Halt() and clears the
+// players' m_collided through AsPlayerObject(); those inline slots' copies are
+// weak duplicates). The pool's
 // Allocate constructs the element with an empty placement new, which leaves
 // the null compare without a branch seen in the original. The assignment
 // copies a contact field by field and leaves the link alone (inferred), and
 // the destructor repeats the ClearContacts loop rather than calling it inline
 // (calling it changes register assignment).
 extern "C" void MEM_free(void*);
-inline void* operator new(unsigned long, void* p) { return p; }
+#include "game/DwiContainers.h"  // placement new
 void* DWI_allocalign(const char*, int, int, int);
 
 
@@ -103,116 +106,9 @@ class CCollision;
 
 #include "game/IVolume.h"
 
+#include "game/IMovingSceneNode.h"
 
-class CAnimController {
-public:
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4c();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5c();
-    virtual void vf60();
-    virtual void vf64();
-    virtual void vf68();
-    virtual void vf6c();
-    virtual void vf70();
-    virtual void vf74();
-    virtual void vf78();
-    virtual void vf7c();
-    virtual void vf80();
-    virtual void vf84();
-    virtual void vf88();
-    virtual void vf8c();
-    virtual void vf90();
-    virtual void vf94();
-    virtual void vf98();
-    virtual void vf9c();
-    virtual void vfa0();
-    virtual void vfa4();
-    virtual void vfa8();
-    virtual void vfac();
-    virtual void vfb0();
-    virtual void vfb4();
-    virtual void vfb8();
-    virtual void vfbc();
-    virtual void vfc0();
-    virtual void vfc4();
-    virtual void vfc8();
-    virtual void vfcc();
-    virtual void vfd0();
-    virtual void vfd4();
-    virtual void vfd8();
-    virtual void vfdc();
-    virtual void Reset();
-};
-
-class CPlayerObject {
-public:
-    unsigned char unknown000[916];
-    unsigned char flag394a : 1;
-    unsigned char flag394b : 1;
-    unsigned char flag394c : 1;
-    unsigned char m_collided : 1;
-};
-
-class ISceneNode {
-public:
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const void*);
-    virtual void CommitUpdate();
-    virtual void Draw(void*);
-    virtual IVolume* GetLocalBoundingVolume(int) const;
-    virtual IVolume* GetWorldBoundingVolume(int) const;
-    virtual void vf3c();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4c();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5c();
-    virtual void vf60();
-    virtual void vf64();
-    virtual void vf68();
-    virtual CAnimController* GetAnimController();
-    virtual void vf70();
-    virtual void vf74();
-    virtual void vf78();
-    virtual void vf7c();
-    virtual void vf80();
-    virtual void vf84();
-    virtual void vf88();
-    virtual void vf8c();
-    virtual void vf90();
-    virtual void vf94();
-    virtual void vf98();
-    virtual CPlayerObject* GetPlayerObject();
-};
+#include "game/CPlayerObject.h"
 
 #include "game/CScene.h"
 
@@ -235,7 +131,7 @@ void CCollision::ClearContacts() {
 int CCollision::Test(float& fraction) {
     static bool isCSFWarningEnabled = true;
     int volumes[3] = {0, 1, 2};
-    int volume = volumes[m_volume];
+    ISceneNode::EVolumeType volume = (ISceneNode::EVolumeType)volumes[m_volume];
     IVolume* first = m_first->GetWorldBoundingVolume(volume);
     IVolume* second = m_second->GetWorldBoundingVolume(volume);
     int result = 0;
@@ -281,19 +177,19 @@ int CCollision::Test(float& fraction) {
             sprintf(message, "\n\tContact search failed (inner loop): %d of %d iterations", i, MAX_NUM_LOOPS);
             isCSFWarningEnabled = false;
         }
-        CAnimController* controller = m_first->GetAnimController();
+        IMovingSceneNode* controller = m_first->AsMovingNode();
         if (controller)
-            controller->Reset();
+            controller->Halt();
         m_first->AttemptUpdate(0.0f);
         m_first->CommitUpdate();
-        controller = m_second->GetAnimController();
+        controller = m_second->AsMovingNode();
         if (controller)
-            controller->Reset();
+            controller->Halt();
         m_second->AttemptUpdate(0.0f);
         m_second->CommitUpdate();
         g_scene.ExcludeCollision(*m_first, *m_second, 10);
-        CPlayerObject* player1 = m_first->GetPlayerObject();
-        CPlayerObject* player2 = m_second->GetPlayerObject();
+        CPlayerObject* player1 = m_first->AsPlayerObject();
+        CPlayerObject* player2 = m_second->AsPlayerObject();
         if (player1)
             player1->m_collided = 0;
         if (player2)

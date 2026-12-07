@@ -3148,3 +3148,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hB8] bulletfactory onto CThrownBullet.h
 2026-12-07 [port hA11] CStaticObject size settled (0x280) and nested MotionFrame
 2026-12-07 [match mE] inline budget lever: no matching row reachable (drafts call no small weak helpers); budget acts under plain -inline auto (bottom-up default); global inline_max_total_size 6220-6380 keeps every game unit identical; CreateDestructable/CreateDumpObject drafts repaired onto BSGO_Basic.h (2, 30)
+2026-12-07 [port hA11] collision, attachobject onto shared headers (IsDrawEnabled order)

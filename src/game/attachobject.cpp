@@ -12,12 +12,12 @@
 // that keep their weak copies (bsbifunc_distance, bsbifunc_mmg, objcreate_setscript_static,
 // bsbifunc_particle, bsbifunc_asweapon, bsbifunc_hierfire).
 //
-// Inferred, not in any mangled name: the data members (named by offset or role: the mesh at
-// +0x30, the matrix at +0x40, the script object at +0x118, the collision id at +0x1dc, the
-// flag byte at +0x1e0, the attached light at +0x24c, the ten attachment slots from +0x280),
-// the result types, the per-slot inline UpdateAttachedObject (its name too), and the views
-// of the mesh's attach points, the script object, CAnimObject and CPlayerObject (file-private
-// views at their offsets, not the shared CPlayerObject header). The unit is compiled
+// CStaticObject and CPlayerObject are the shared headers' (CStaticObject.h declares IsDrawEnabled
+// after AsStaticObject so this file emits the weak copies in the original's order, decision (x)).
+// Inferred, not in any mangled name: CAttachableObject's members (the ten attachment slots from
+// +0x280), the result types, the per-slot inline UpdateAttachedObject (its name too), and the
+// views of the mesh's attach points, the script object and CAnimObject (file-private views at
+// their offsets). The unit is compiled
 // -inline auto,deferred, which emits the functions in reverse source order (and lets
 // CommitUpdate inline the later UpdateAttachedObjects), so they are written last to first.
 #include "game/ISceneNode.h"
@@ -26,7 +26,7 @@
 class CThrownObject;
 class CWeapon;
 class CTankObject;
-enum EBSEventEnum {};
+#include "game/CStaticObject.h"
 
 /* inferred views */
 struct BSObject {
@@ -46,78 +46,7 @@ public:
 
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
-class CStaticObject : public IMovingSceneNode {
-public:
-    struct MotionFrame;
 
-    CStaticObject();
-    CStaticObject(CStaticMesh*, int, int, int, int, int, MotionFrame*);
-    virtual void MarkForDestruction(int);
-    virtual ~CStaticObject();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual IVolume* GetLocalBoundingVolume(EVolumeType) const;
-    virtual IVolume* GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual bool IsVisible(CDrawContext&) const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId id) { m_collisionId = id; }
-    virtual BSObject* GetScriptObject() const { return m_script; }
-    virtual void TriggerScriptEvent(int event, void* data, bool flag) {
-        BSObjectTriggerEvent(m_script, event, data, 0, flag);
-    }
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual CStaticObject* AsStaticObject() { return this; }
-    virtual const CStaticObject* AsStaticObject() const { return this; }
-    virtual bool IsDrawEnabled() const { return m_drawEnabled; }
-    virtual void SetAttachedLight(CLight*, CVector3);
-    virtual CLight* GetAttachedLight() const { return m_attachedLight; }
-    virtual void SetTMLocalToWorld(const CMatrix&);
-    virtual void SetPosition(CVector3);
-    virtual void SetBasis(CVector3, CVector3, CVector3);
-    virtual void EnterLightVolume(BPDLightVolume*);
-    virtual void ExitLightVolume(BPDLightVolume*);
-    virtual BPDLightVolume* GetLightVolume();
-    virtual void Init();
-    virtual void SetScript(BSObject* script) { m_script = script; }
-    virtual int GetObjectType() const;
-    virtual void TranslateFromScript(CVector3&, CVector3&, EBSEventEnum);
-    virtual void RotateFromScript(CVector3&, CVector3&, EBSEventEnum);
-    virtual void ScaleFromScript(float, float, EBSEventEnum);
-    virtual void StartMotionPlayback(int, int, EBSEventEnum);
-    virtual CThrownObject* AsThrownObject() { return 0; }
-    virtual CWeapon* AsWeaponObject() { return 0; }
-    virtual CTankObject* AsHierTankObject() { return 0; }
-    virtual void AttemptScriptMotionUpdate(float);
-    virtual void AttemptAnimMotionUpdate(float);
-    virtual void AttemptPathMotionUpdate(float);
-    virtual void CommitScriptMotionUpdate();
-    virtual void CommitAnimMotionUpdate();
-    virtual void CommitPathMotionUpdate();
-
-    unsigned char unknown024[12];
-    CStaticMesh* m_mesh;
-    unsigned char unknown034[12];
-    CMatrix m_tm;
-    unsigned char unknown080[152];
-    BSObject* m_script;
-    unsigned char unknown11c[192];
-    EClsnId m_collisionId;
-    bool m_drawEnabled : 1;
-    unsigned char unknown1E0b40 : 6;
-    unsigned char m_flag1E0 : 1;
-    unsigned char unknown1e1[107];
-    CLight* m_attachedLight;
-    unsigned char unknown250[48];
-};
 
 class CAttachableObject : public CStaticObject {
 public:
@@ -170,7 +99,7 @@ inline void CAttachableObject::UpdateAttachedObject(int i) {
     if (m_attached[i]->GetScriptObject()->id != m_attachScriptId[i]) {
         m_attached[i] = 0;
     } else {
-        tm = m_tm;
+        tm = m_matrix;
         tm.Multiply(m_attachMatrix[i], tm);
         switch (m_attachFlag[i]) {
         case 1:
