@@ -1,0 +1,4 @@
+unit	source	status	detail
+Moh2	scratch/try/Moh2/src/Moh2.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\Moh2.cpp # ------------------------
+bulletfactory	scratch/try/bulletfactory/src/bulletfactory.cpp	kept	
+projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\projectilebullet.cpp # ------------------------------------

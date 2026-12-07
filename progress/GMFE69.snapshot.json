@@ -638,7 +638,7 @@
     "src/game/bsutil.cpp": "a4c6a4e2841516de5e4ccdb6f8da80ee9f3376f6484f08d6ff579cc5ac9f281c",
     "src/game/buddy.cpp": "6923f3f9a0764cd47846c1d9e330c57d0e5d9c1b47c7cbbd0ead37abacb7deee",
     "src/game/bullet.cpp": "7826489132661d5815af53aab26e87fd72a613a170111b7ea44f54c04243a169",
-    "src/game/bulletfactory.cpp": "481b327b1547f8efb20a735486ae5f087607003e4a3d9d713b21dca355ef9194",
+    "src/game/bulletfactory.cpp": "f25be7b797fca2ee6e605f7c19e134207aff33780dd6a09b600283f80f0c6cbd",
     "src/game/camera.cpp": "6fb517e2e5f5cb85d64fe688eba0a98565444266b0a765952e2d4e95320311a2",
     "src/game/capsule_capsule.cpp": "11a0bf1fadefaad63a65378aba82418a791893bf5f0f8f1edfce5b42f63649be",
     "src/game/capsule_create.cpp": "c42e5369fa44415a337a2b99ce89c15f500906535a9d8660c20e4830be45a389",
@@ -1322,6 +1322,7 @@
     "include/game/CPlane.h": "bfa5787eb37ff996e9cf2b9ca6c97606d8adda80311bc863c4f75e3d5de45aa6",
     "include/game/CPlayerObject.h": "f6956d0360cd017a305ba1bf9784c355899b0e470cc3c0e546a6c00d639c34b2",
     "include/game/CPlayerWeaponObject.h": "782ae5734d6d208a9073ddc648dcb34a29b61903e95a47428e7552994859603e",
+    "include/game/CProjectileBullet.h": "cacfba124da7485316ab7f0846046f439fd5f4352f0897bf34ac092e75e7319a",
     "include/game/CQuaternion.h": "003887b92959984e9ac7cbf60b0f6664b8deccbd80c4dbae2bfc2cf124ec99e2",
     "include/game/CRect.h": "bd79c7f913dd835c13df9ee6e911b38fa548ee4878e1840489a4bdf47c68a64d",
     "include/game/CRenderBin.h": "28e4ad13baa8d407eccb32f79092b597ae26231207711b6399185ada17f67b49",
@@ -20349,8 +20350,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "918e00224ebf40fd78d9f3990500f06fc88e698b78a4893f4f5050944d1f3d95",
-      "linked_sha256": "3ff4f998d7a1b9a54391aaa1068cccb0e1fff72a305d48614b93d865d5b4487c"
+      "object_sha256": "26491f5cfc24323577182e34dc6d491cbec11fb5b07f32ce24198fe376d2f6a6",
+      "linked_sha256": "93bc7fabdcc69dbd100d6d2ac0be53401d29c95bade574c2a359ed5e19423bba"
     },
     {
       "id": "IStudioFuncs",

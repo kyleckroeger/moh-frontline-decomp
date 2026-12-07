@@ -2553,3 +2553,6 @@ Left for the next hA agent (details: scratch/port1/hA10/notes.md):
   every other includer's copy is a stripped duplicate. fixweak dropped AsThrownObject/SetScript from attachobject's
   weak_duplicates (both are declared only now; decision (y)), and m_tm became the header's m_matrix. header_change:
   63 users unchanged, weapon relabelled (decision (p)).
+- hB8 batch 17: include/game/CProjectileBullet.h from projectilebullet.cpp's class (+0xa0 m_next, the factory's list
+  link as in CThrownBullet). bulletfactory's view moved. projectilebullet itself and Moh2 (a one-line InitClass view)
+  keep their own: both have their own CVector3 view (hC2) first.
