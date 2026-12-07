@@ -325,6 +325,13 @@ bsbifunc_debug, cdbobject_dtor, cdbgeom_volbox_ctor moved). Relaunched as hB8.
 Agent-brief gotcha (12-07): wait loops written as `until ! pgrep -f "PATTERN"` match their own command line and never
 exit (12 such loops ran for up to 9 h). Wait on a log line or a PID instead.
 
+hA9 done 12-07 (47f6bb5e pc-hazards.md, 3bd9613b Unlink, ed30b155 BSGO_Player split, d85304da BSObjectTriggerEvent
+`bool` everywhere, d8aad9a3 GetScriptData placed by bsbifunc_fog, 4a2cb74a first static_obj_* units). Relaunched as hA10.
+(ak) Coordinator decision (reversible): BSGO_Basic::Unlink as a header member is accepted. Every inlined copy unlinks
+     `this` through the class's own links from a member Destroy; the bytes can't tell, so the structure decides. The
+     regenerated layout tables (views.json, classes.tsv, conflicts.tsv) are rebuilt on a clean tree and landed by the
+     next header agent (decision (a)).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
