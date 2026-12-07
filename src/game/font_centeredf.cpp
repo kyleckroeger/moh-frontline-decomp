@@ -1,7 +1,9 @@
 // CFont::DrawTextCenteredF (font.cpp): formats the text, centres it in the
-// current viewport and draws it through the inline DrawText. CFont, FONT, CScreen
-// and g_viewport are views reduced to the members this function touches; the
-// screen's virtual slots and the viewport field names are inferred, not original.
+// current viewport and draws it through DrawText, which the original inlined
+// (same file): DrawText is defined here again before its caller, so its copy
+// is a file duplicate of font.cpp's (stripped with its extab entries). CFont
+// and CScreen are the shared headers; the viewport view and its field names
+// are inferred, not original.
 // Mul is a stand-in for the original's product helper: its compound form gives
 // the original's operand order (conversion first) for the width product.
 #include "game/GameVarargs.h"
@@ -9,8 +11,6 @@ extern "C" unsigned long strlen(const char*);
 struct FONT;
 extern "C" int FONT_drawtexta(FONT*, float, float, const unsigned char*);
 extern "C" int FONT_getrecta(FONT*, const unsigned char*, float*, float*, float*, float*);
-
-class CFont;
 
 #include "game/FontFile.h"
 
@@ -26,24 +26,16 @@ struct ViewportView {
 
 extern ViewportView g_viewport;
 
-#include "game/CRenderBin.h"
+#include "game/CFont.h"
 
-
-class CFont : public CRenderBin {
-public:
-    virtual ~CFont();
-    void DrawText(float x, float y, const char* text) {
-        float scaleX = m_font->m_scaleX;
-        float scaleY = m_font->m_scaleY;
-        if (strlen(text)) {
-            m_font->m_owner = this;
-            FONT_drawtexta(m_font, x / scaleX, y / scaleY, (const unsigned char*)text);
-        }
+void CFont::DrawText(float x, float y, const char* text) {
+    float scaleX = m_font->m_scaleX;
+    float scaleY = m_font->m_scaleY;
+    if (strlen(text)) {
+        m_font->m_owner = this;
+        FONT_drawtexta(m_font, x / scaleX, y / scaleY, (const unsigned char*)text);
     }
-    void DrawTextCenteredF(float, const char*, ...);
-
-    FONT* m_font;
-};
+}
 
 inline float Mul(float a, float b) { float r = a; r *= b; return r; }
 void CFont::DrawTextCenteredF(float y, const char* format, ...) {

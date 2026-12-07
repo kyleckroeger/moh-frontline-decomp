@@ -7,7 +7,8 @@
 // ...rodata.0 block through a base register (the "" path template at +108, the
 // names at +476), past orphan strings of stripped functions; UserInterface_block.h
 // recreates that head and defines the headshot loop's inline, whose template is
-// the +108 item.
+// the +108 item. CScreen::GetDepthBufferMax is a member (its body reads the
+// depth format) called on GetCurrent's result, which stays in r3.
 #include "game/LevelFileContents.h"
 extern "C" int sprintf(char*, const char*, ...);
 #include "game/PlacementNew.h"
@@ -19,11 +20,7 @@ void* DWI_alloc(const char*, int, int);
 #include "game/CColor.h"
 
 
-class CScreen {
-public:
-    static CScreen* GetCurrent();
-    static unsigned long GetDepthBufferMax();
-};
+#include "game/CScreen.h"
 const char* TLT_LoadFileFromLevelBigFile(const char*, int*);
 extern bool g_bInMultiplayerMode;
 
@@ -60,8 +57,9 @@ void UserInterface::Init() {
         bulletText = new CFont(fontData, (ERenderPriority)0x6f);
     bulletText->SetColor(CColor(64, 64, 64, 64));
     bulletText->SetScale(1.0f, 1.0f);
-    if (CScreen::GetCurrent())
-        bulletText->SetDepth(CScreen::GetDepthBufferMax());
+    CScreen* screen = CScreen::GetCurrent();
+    if (screen)
+        bulletText->SetDepth(screen->GetDepthBufferMax());
     if (g_bInMultiplayerMode && !smallMPFont) {
         fontData = TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTSettingsResource, fonts)->multiplayerFont.value, 0);
         smallMPFont = new CFont(fontData, (ERenderPriority)0x6f);

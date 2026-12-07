@@ -25,23 +25,9 @@
 // three line buffers), the font-making inline (which keeps the loaded name out
 // of a separate copy) and the action meanings are inferred. The rest of the
 // file is in other units.
-enum ERenderPriority {};
-
 #include "game/CColor.h"
 
-class CFont {
-public:
-    CFont(const char*, ERenderPriority);
-    void SetColor(CColor);
-    void SetDepth(unsigned long);
-    void SetHeight(float);
-    void SetScale(float, float);
-    void DrawText(float, float, const char*);
-
-    unsigned char unknown00[32];
-    long m_handle;
-    unsigned char unknown24[4];
-};
+#include "game/CFont.h"
 
 #include "game/CScreen.h"
 
@@ -101,7 +87,7 @@ extern CMatrixStack* g_matStack;
 extern "C" {
 float* UISGetColorMultipler(void);
 float* UISGetColorAdditive(void);
-void FONT_getrecta(long, const char*, float*, float*, float*, float*);
+void FONT_getrecta(struct FONT*, const char*, float*, float*, float*, float*);
 unsigned long strlen(const char*);
 char* strchr(const char*, int);
 char* strrchr(const char*, int);
@@ -163,7 +149,7 @@ void TibTextDraw(TibTextGraphicDataT* text) {
     g_matStack->Current().TransformPoint(screen, point);
     if (text->align == 16) {
         float left, top, width, height;
-        FONT_getrecta(font->m_handle, ((UISString_t*)text->text)->chars, &left, &top, &width, &height);
+        FONT_getrecta(font->m_font, ((UISString_t*)text->text)->chars, &left, &top, &width, &height);
         screen.x -= 0.5f * width;
         screen.x -= 0.5f * height;
         screen.x *= g_screen.m_widthScale;
@@ -175,7 +161,7 @@ void TibTextDraw(TibTextGraphicDataT* text) {
     } else if (text->align == 32) {
         bool multi = IsMultiLine(((UISString_t*)text->text)->chars);
         float left, top, width, height;
-        FONT_getrecta(font->m_handle, ((UISString_t*)text->text)->chars, &left, &top, &width, &height);
+        FONT_getrecta(font->m_font, ((UISString_t*)text->text)->chars, &left, &top, &width, &height);
         screen.x -= width;
         screen.x -= height;
         screen.x *= g_screen.m_widthScale;
@@ -187,7 +173,7 @@ void TibTextDraw(TibTextGraphicDataT* text) {
     } else {
         bool multi = IsMultiLine(((UISString_t*)text->text)->chars);
         float left, top, width, height;
-        FONT_getrecta(font->m_handle, ((UISString_t*)text->text)->chars, &left, &top, &width, &height);
+        FONT_getrecta(font->m_font, ((UISString_t*)text->text)->chars, &left, &top, &width, &height);
         screen.x *= g_screen.m_widthScale;
         screen.y *= g_screen.m_heightScale;
         if (multi)

@@ -3230,3 +3230,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hB13] particlesystem, particlesystem_manager_dtor onto CUcodeRenderBin.h
 2026-12-07 [port hB13] viewport, rcmp_main onto CScreen.h; UserInterface_score/_bulletstats/_weaponname onto CFont.h
 2026-12-07 [port hB14] particlesystem_active/_texture/_link/_create, bsbifunc_particle onto CParticleSystem.h; CParticleSystemTextureBin.h (register, texture, link)
+2026-12-07 [port hB14] UserInterface_init, scene_draw onto CScreen.h; TibText, font_centeredf onto CFont.h

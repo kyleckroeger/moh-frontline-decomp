@@ -479,7 +479,7 @@
     "src/game/Soldier_object_lit.cpp": "b63d2bad3f99e97e066f78aaf298c3ee2d980e0fda7c7d1b333952eab494ba03",
     "src/game/Tank_object.cpp": "80b57da46e3ccd2bd0af18f6c03e774453063169202eed7b68417ce56a57e820",
     "src/game/TibPolygon_process.cpp": "ded03b8a92ccc900b0989512ca75b231064b503126b59e914c52aa2afef7fcdf",
-    "src/game/TibText.cpp": "03be89e7153edffb239a761a5046f839a7581fa20735c116921d15e47dcfeb33",
+    "src/game/TibText.cpp": "38d247cd09a9c809e31fe269d30e02563bc09ec180a5103240a15f067a0ad81c",
     "src/game/UISActionProcess.c": "464fdaedf466d6b415da7ce842f3fc01dc5c6a96a4592e843be9464b42424c8d",
     "src/game/UISError.c": "900f2c6bf976b9f14bace99b323f41c8c8157b187404e52b85c06c6768261163",
     "src/game/UISEvent.c": "a9b324a04b57cdf40fbb819827d2073be6fa1b9fa1be2f1c0757e46dd3747a82",
@@ -494,7 +494,7 @@
     "src/game/UserInterface_drawcompass.cpp": "4dd12c619c1eab1e200c3d934b959e64fdbaa1fa3f0277d05849a5adc094d622",
     "src/game/UserInterface_hitdirection.cpp": "a52ddd9c1cdceaf447d053fe4061cfe71d7c208d4f534f2a0a5c74099e51df42",
     "src/game/UserInterface_hitstatus.cpp": "54e08acd0c404c6f727a8bc82cb910215829cc2555427f353a912acae0c7bd0b",
-    "src/game/UserInterface_init.cpp": "baf93c7fb0c65857b2211d1cdc3af837d08be45f986cef478cae54f116a6e3f6",
+    "src/game/UserInterface_init.cpp": "a1d32724edc09a4ec22212965fc80b8a21f20c5f80ba17e6ffe9a43faa765b87",
     "src/game/UserInterface_radar.cpp": "73f768b1a440681f26da5e976d2f47cef5e1dc311576693b50157d512e48858e",
     "src/game/UserInterface_score.cpp": "2ccb2826043226ade0ababbc926d1530e825d9ba98c703d81ceedd28086dc914",
     "src/game/UserInterface_timestamp.cpp": "b47f36289eaff81241a599971d4247049be78f307853f591723243b232ee5c45",
@@ -725,7 +725,7 @@
     "src/game/fiber.cpp": "3751a82c7d1f3a423af4f3d9e5b7fae51ccdab8866673316c13dd45cf27b6b9c",
     "src/game/filesys.cpp": "259a7430d3986a1818686346a3c8a30e877dce564d9164e20125770692720daa",
     "src/game/font.cpp": "bf563418697d7627252bec1b523898486b5a0d5d80f3ead5a76818f06ea0f2ec",
-    "src/game/font_centeredf.cpp": "9f89a868e67ed6488f715cb0101bee19e452ee897af73e3c91945ee3da4b5881",
+    "src/game/font_centeredf.cpp": "1c2daacaded0e4fd1df2a43c19ed0c0180746be411e03bb5ab66f9a22c2ccc76",
     "src/game/font_draw.cpp": "e24bb17f89c90ff518d769be72bb6cfc3011559b99facbe96aca359edfd179e5",
     "src/game/font_driver.cpp": "8ce1c9f9a7068fbdf151a1ec6b2793ffc8a441c1cd1b93e3e590d61d4c363750",
     "src/game/font_render.cpp": "dd4ff7237859777866079230a08ea31a33a9ce73997fa2f7a9c9761b03d0d0ca",
@@ -865,7 +865,7 @@
     "src/game/scene_closestplayer.cpp": "f940281f17979f0261bfa1ce5256b69e34d60375f6c9cd4d7af3d21eb85e9688",
     "src/game/scene_cmppairs.cpp": "e7ecdbb91e49d9b96de571d167f108bc6a82b0004a462aa8c4c4e4b378959a20",
     "src/game/scene_copy.cpp": "51c388e10e28790331bf795aafc8072615110dc2c338d32a8885bb001f45c89c",
-    "src/game/scene_draw.cpp": "17f72b0a698a5441732a73d218790a7eaac768931d71faf62c357e08af6d51ca",
+    "src/game/scene_draw.cpp": "fca047706ae13e4458160d55773a148fd6c7712232fa2c3d84825379f41ee37c",
     "src/game/scene_dtor.cpp": "3f4107337bb0e186e9bd8a1c01a6ece52a294dd439af65db2697ec2f719a65b2",
     "src/game/scene_fast.cpp": "b73d5d0e2e38806a3559abb7c6bb3ad172384915a5a2691040826662f584fc08",
     "src/game/scene_fastvec_commands.cpp": "8e60072d01521f10ead2e51cea2e332d3b0ffaed6f7a1c95ce7e9fbd39cc17a6",
@@ -2114,7 +2114,7 @@
     "config/GMFE69/float.json": "537fb4d0ee51e3294b0dea035054b286609ef8c0c0ebc91335425c68160199db",
     "config/GMFE69/flush_cache.json": "aa1c08f24f7fa7ce6bf2cfa32e6ae398b7b93fea2374de2a6120d5e28e6b9578",
     "config/GMFE69/font.json": "aabaf4ca0e5a7e55f9558adfe684028e66823b079866a4308d8c271852aa192a",
-    "config/GMFE69/font_centeredf.json": "421c1f07d062e1ea1035ee9a839a5e13a59a5753c06a13e4dc572bfb1755149b",
+    "config/GMFE69/font_centeredf.json": "4ed89e83c9059f25b39fb0a859423492751b58879b03af54b2b4b3c4730a3fa6",
     "config/GMFE69/font_draw.json": "eb0e457e2a7d109e09e97f7e2646129295e2baaeaa25b18656b537593642ed31",
     "config/GMFE69/font_driver.json": "63ada8e74ab758e2f2115f36af0bf082d900a3897a23ca2a517214c34cd6c193",
     "config/GMFE69/font_render.json": "1cb9cf8a907cd5d0d6c7207c41eafdad77e6095a9a0c5744f6cacf7a055413dd",
@@ -38822,8 +38822,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "07a6731c8e725ac2bb280dadfb69be3e12cd1c7198c19c376d0819976bcd698b",
-      "linked_sha256": "8dbef1aa6bae68fe300ab768b52b49d55d3368a7de985cd0db6ea7c4fa60cedb"
+      "object_sha256": "8aedc17be05f4eb9f9c1b7214a7fdc85df0153a14aeed754bf417c2dc35cedfe",
+      "linked_sha256": "3816f2ef3ca828d2431d9b4af55631628e02da9e8c5934fd671646ff26e23836"
     },
     {
       "id": "Gecko_ExceptionPPC_find",
@@ -42059,8 +42059,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "df351e91fd3d319141b284aff578200d2f152d4315e1cdd964ea24b2501239b7",
-      "linked_sha256": "5d510aa0dbf9dff4088aad1bfa877faf509262cc0f8d3bf0645b0687ebdd54f7"
+      "object_sha256": "45c4fe2d040a824fcfbbf7562cfcfdbadaa36ae9b6db55c3369e9653d86ffd6c",
+      "linked_sha256": "b5067ae26f1d80a8eb8a3defdd732ea76b7bed4e6d9d50d677c1107f93f3c459"
     },
     {
       "id": "proxtrig_messages",
@@ -42178,8 +42178,8 @@
       "discarded_functions": [
         "UserInterfaceBlockStrings__Fv"
       ],
-      "object_sha256": "ec4273ab4762b13cbf077a376dc369d306a6d5a57ec2eac44d14e3628f13a44a",
-      "linked_sha256": "82034bb7a806f653ed649da883bdbe140a26ed37b07e264393ced986826cd92c"
+      "object_sha256": "64a7169e7b97abc80c05de244da0c74cbca2d981da6a688670d6babf6ea286cd",
+      "linked_sha256": "83685be24ed63191327ea3df873732f9f7062e8d4eac8421a977789c65d8dd13"
     },
     {
       "id": "buddy",

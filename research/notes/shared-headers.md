@@ -3745,3 +3745,14 @@ texture is loaded" was the bin's m_texture. particlesystem_register moved onto i
 Left: particlesystem_texturebin_dtor (on the header it would emit the table, which the original has in
 particlesystem.cpp's data with RTTI while the unit compiles -RTTI off; it keeps its Render-first view);
 particlesystem_cpropertyparticlesystem_dtor (union CVector3 and the inline constructor, question 17).
+
+### CScreen and CFont leftovers (hB14, 2026-12-07)
+UserInterface_init: GetDepthBufferMax is a member (Screen.cpp's body reads m_depthFormat); the original's call keeps
+GetCurrent's result in r3 as `this`, so the source is `CScreen* screen = CScreen::GetCurrent(); if (screen)
+bulletText->SetDepth(screen->GetDepthBufferMax());` (the form ConfigGC, pumhandler and UserInterface_timestamp use).
+On CScreen.h, byte-exact. scene_draw: its view's slot +0x48 `const CMatrix& GetTMViewToScreen()` is the header's
+`CMatrix* GetTMViewToScreen()`; the CDrawContext argument is `*screen.GetTMViewToScreen()` (same code). On CScreen.h.
+TibText: its FONT handle `long m_handle` is CFont.h's `FONT* m_font`; FONT_getrecta takes `struct FONT*` (extern "C").
+font_centeredf: the original inlined CFont::DrawText (font.cpp, same file); the unit defines DrawText again before
+DrawTextCenteredF and lists it as a file duplicate (external 0x8007cf50), with its extab/extabindex entries as
+stripped objects (linked_size). CScreen left: sprite (labels), Moh2.

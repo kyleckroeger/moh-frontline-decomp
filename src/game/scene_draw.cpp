@@ -2,7 +2,7 @@
 // the camera, sets the camera frustum and the two fog planes, culls the lights into the
 // visible-light list, draws every enabled visible node, then the world's shadows, and runs
 // the deferred commands. The class and function are named by the symbols; the scene,
-// camera, screen, viewport and fog views are inferred. CScene and CWorldObject are the shared
+// camera, viewport and fog views are inferred. CScene, CWorldObject and CScreen are the shared
 // headers'; SetupView/SetupFog are CScene inlines declared there and defined here (z3). The
 // camera keeps its own view: its planes are a CFrustum member (Set/Transform), which CCamera.h
 // can't declare (decision (bb)).
@@ -23,27 +23,7 @@ class IVolume;
 #include "game/CLight.h"
 
 
-class CScreen {
-public:
-    virtual void s08();
-    virtual void s0c();
-    virtual void s10();
-    virtual void s14();
-    virtual void s18();
-    virtual void s1c();
-    virtual void s20();
-    virtual void s24();
-    virtual void s28();
-    virtual void s2c();
-    virtual void s30();
-    virtual void s34();
-    virtual void s38();
-    virtual void s3c();
-    virtual void s40();
-    virtual void s44();
-    virtual const CMatrix& GetTMViewToScreen();
-};
-
+#include "game/CScreen.h"
 #include "game/CViewport.h"
 
 
@@ -124,7 +104,7 @@ void CScene::Draw(CViewport& viewport, CScreen& screen, CRenderList& list, CFog&
     CCamera* camera;
     struct VRef { const CMatrix* p; } vr;
     vr.p = &(camera = static_cast<CCamera*>(m_camera))->m_tm192;
-    CDrawContext context(camera->m_tm128, *vr.p, viewport.GetTMClipToView(), screen.GetTMViewToScreen(), viewport.m_mode);
+    CDrawContext context(camera->m_tm128, *vr.p, viewport.GetTMClipToView(), *screen.GetTMViewToScreen(), viewport.m_mode);
     SetupView(context, screen, viewport, fog);
     SetupFog(fog);
     m_lights.clear();
