@@ -903,13 +903,13 @@
     "src/game/sprite.cpp": "eb64507584724c226f3e1fd42c8b8438b660ed0455aaf8b3f8730879f967e89c",
     "src/game/static_obj_anim.cpp": "962dd5cb88f9a7c601b6414f53c9e84970fe372e658c91b403c76808f59ca53c",
     "src/game/static_obj_attempt.cpp": "91a7c8fc70c5ab5af90abaa8f594c231d64acf92dcc98da910df7e35bcfb2182",
-    "src/game/static_obj_bounds.cpp": "1b30a56f5ef07b5dc3336dbd2a25c934c01343e1b92bc516e670deea55668178",
-    "src/game/static_obj_collisionid.cpp": "02c11739dec30c25c3c675a8bfd79795ef668a1544b75220af004bf1bbc9a8f1",
+    "src/game/static_obj_bounds.cpp": "341644f75e86b6f5221f4bb5ab75d1ab9943beb81eea631ee2228f311006ad1e",
+    "src/game/static_obj_collisionid.cpp": "40427a85188b0794374b7f57b76be33f9fe257ccbd3381dd4390e237935ab176",
     "src/game/static_obj_commit.cpp": "fec95833cf66f99d09ced62b2910ebeaaaef981c2f59b9165245fb4eaa5995ca",
     "src/game/static_obj_dtor.cpp": "250312bb22205a2f5b9d2d810e264c70bef71a49a939e3630bc224c2be4f6e67",
     "src/game/static_obj_firedby.cpp": "b3ea90061b1402a4b960f44cc59058cd0ccfef3213fd5f62e07d849a14037271",
     "src/game/static_obj_pathbegin.cpp": "65ba32a27beaf97066e86aeefa34a93c14a908d498882c18ecb370adb6f5b3fe",
-    "src/game/static_obj_rows.cpp": "0fb0976dfd3b7139664668b9748e19b44fa4d7b4d3f297c0d6d69c1ae2baa28e",
+    "src/game/static_obj_rows.cpp": "0267544d3e01ebf0a366436f4768b379760aab2e84b4ae6aeb04110a5aa4a141",
     "src/game/static_obj_scale.cpp": "5042672ac73328a474e76555f4f37c60ccedc87145ae71342d7b466015aa630d",
     "src/game/static_obj_setlight.cpp": "dd54754c12dbedd281fc4360fcc6f332dc46bfc8c476e854fe54e28c95c02127",
     "src/game/static_obj_setpos.cpp": "db612981905f8b3253ef2dc761e17754c112d06e26abe5fea162227b3884ff02",
@@ -1329,7 +1329,7 @@
     "include/game/CSoldierObjectWeapons.h": "ffee50d39158513af3440d3c3e4d5d38a7fe6b3eccec14d4a13145c4c5270cc0",
     "include/game/CSprite.h": "711b587390edc756ca930d6a9fc2b3647e38cd9510b15e6a8ccd0d4e13292695",
     "include/game/CStaticMesh.h": "fb27645c945c1562b558f79b3dfc07d3b34bf52e0d9e465ac2d4ad854e16f6c0",
-    "include/game/CStaticObject.h": "e3215ac3178e8c4f3642b84b09d3baefafa67ca132dcd2bb2a3f7b35dea0b543",
+    "include/game/CStaticObject.h": "5d11fcc0cac3d3282f5be52d0476848a8f5698dda3ae64197123f8604bc6fb66",
     "include/game/CTexture.h": "0643aad884c7d3ef02a2596c05e2a0cd8c78eb2759766b259d949b9a8db303e9",
     "include/game/CTexturePack.h": "27acefc24fbe77828e980b657e99cd46c30a55bc469dd629f8ed425af52cb831",
     "include/game/CUcodeRenderBin.h": "b0260bd71cf0a7cdf7c5d8bad4d697b4fc5e2129035c03778f1eb93a62cc2dbe",
@@ -2435,8 +2435,8 @@
     "config/GMFE69/stagpat.json": "5f89dc83878e9bb44dd9cf366c7643a735ea5a87a77b3c7830ff5e117db7ae7f",
     "config/GMFE69/static_obj_anim.json": "9697e11b88a53d42258fff789739989fbe7bca7256cbd27a9fac181d07efc3c0",
     "config/GMFE69/static_obj_attempt.json": "bba8f8d10f14da09627abe93ea86fb60cacf13de017af165ffd887442009cecd",
-    "config/GMFE69/static_obj_bounds.json": "529e58dd077163c3a6833951df3e6b2e7f6b5741748f6e6ca211538c62fbf185",
-    "config/GMFE69/static_obj_collisionid.json": "2e09b85ddda256c2d2c9ec91ccd8bd78419d2fb6a16bc9a74607a4a9a86e4101",
+    "config/GMFE69/static_obj_bounds.json": "d8114eba827a500f97fcce8053e5b278de5ad45ed05aa87f6e9bc25ca079e8e0",
+    "config/GMFE69/static_obj_collisionid.json": "4e11be54a9ccff915953d4ea67ff93dce68ab5fae648aba49a5c1cde986982d5",
     "config/GMFE69/static_obj_commit.json": "57eecf4f130918c197d814834440a6ea69658357bf1a1f481595743a5cf60937",
     "config/GMFE69/static_obj_dtor.json": "1142c79a15d4fd83efd60d2f567e6949caa02c3ab959e6e4f880b4643cc6652e",
     "config/GMFE69/static_obj_firedby.json": "e42aa5c7378930075d2b010814c1ef8d3c5f472c8ed042f0f1fb294225794351",
@@ -22745,8 +22745,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "bc2f6bf77bb4397cf7bf9fbaea10e3c4c00b06f2461f074bbbbb2cc1be7de999",
-      "linked_sha256": "605304413f5d6eb98e0e83a2483d6bb86291d12f30b70b6f617a2b6724602ced"
+      "object_sha256": "9ecd849d7fa6112853969262a35c277e011f2f307b7c083c9d031b09505bd72d",
+      "linked_sha256": "b2843aaeb05e4de7774e734420142f1f6f6334e178973b33c17f7de8861b98b5"
     },
     {
       "id": "player_move",
@@ -28135,8 +28135,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "a1e14c4652bd5d162797e6203cc45ca230867bf6d78303e9e3e9db15b916c742",
-      "linked_sha256": "4728202e27530f73de3f0e6ec6829f44b4e4d7472dd86ff3fe3d4d237f82948b"
+      "object_sha256": "8385f00a6cc6db07fc4311905cf35b20c66efdf9d07a2e76b862a9220a8b0e1f",
+      "linked_sha256": "b214e1e5c106c6e3f67a47d613f9f1f08be1dd5c62bf741282e0923e91dc48a8"
     },
     {
       "id": "Soldier_object_bounds",

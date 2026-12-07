@@ -2281,3 +2281,9 @@ Left (details in scratch/port1/hB7/notes.md):
   +8 m_bulletShield, +9 m_randomStaticMeshes, +0xa m_keepGrenadeSpeed, +0xb m_noMuzzleFlash (also big grenade
   explosions and undrawn projectile bullets), +0xc m_bigDamage (hits on soldiers), +0xd m_headShotsOnly, +0xe
   m_oneHitKills (hits on the player), +0xf m_invisibleSoldiers, +0x10 m_flag10 (only cleared). All 23 verified.
+- hA9, item 5 start (static_obj_* family onto CStaticObject.h): static_obj_collisionid (IsVisible returns bool as the
+  header; `include` added to its include dirs), static_obj_rows (the by-value row getters become file-local helpers
+  over m_matrix, ruling 11), static_obj_bounds (its unknown58/5c virtuals are GetCollisionId/SetCollisionId; the
+  header's placeholder +0x110 m_volume110 is the type-3 world volume, renamed m_worldVolume3 from this unit; it now
+  compiles CStaticObject::SetCollisionId's inline copy, a weak duplicate of objcreate_dump's 0x8002ecd8). 46
+  CStaticObject.h users verified.

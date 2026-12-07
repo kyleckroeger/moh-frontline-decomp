@@ -84,7 +84,8 @@
     }
   ],
   "externals": {
-    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix": "0x8001c0c8"
+    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix": "0x8001c0c8",
+    "SetCollisionId__13CStaticObjectF7EClsnId": "0x8002ecd8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -95,6 +96,7 @@
   "original_file": "static_obj.cpp",
   "original_file_index": 6731,
   "weak_duplicates": [
-    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix"
+    "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix",
+    "SetCollisionId__13CStaticObjectF7EClsnId"
   ]
 }

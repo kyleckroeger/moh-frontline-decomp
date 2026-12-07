@@ -137,7 +137,7 @@ public:
     int m_pathState;
     IVolume* m_localVolume3;
     IVolume* m_localVolume;
-    IVolume* m_volume110;
+    IVolume* m_worldVolume3;                // +0x110 the type-3 world volume (static_obj_bounds)
     IVolume* m_worldVolume;
     BSObject* m_script;
     unsigned char unknown11c[4];

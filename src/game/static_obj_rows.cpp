@@ -3,8 +3,7 @@
 // (a CMatrix at +64). The file
 // name is this project's; the original record is static_obj.cpp and the functions
 // around these are not reconstructed. CStaticObject and CMatrix's methods are named by
-// the mangled symbols; CStaticObject is an inferred non-virtual view with only the
-// transform declared, the bodies are inferred from the calls, and the by-value
+// the mangled symbols; CStaticObject is the shared header's; the bodies are inferred from the calls, and the by-value
 // row getters are inferred inline helpers.
 //
 // CVector3 view: four floats, 8-byte aligned, overlaid with two doubles. The
@@ -16,39 +15,30 @@
 #include "game/CMatrix.h"
 
 
-class CStaticObject {
-public:
-    void GetUpward(CVector3&) const;
-    void GetForward(CVector3&) const;
-    void GetRightward(CVector3&) const;
-    void GetPosition(CVector3&) const;
-    void GetTMLocalToWorld(CMatrix&) const;
+#include "game/CStaticObject.h"
 
-    CVector3 UpRow() const { return m_tm.up; }
-    CVector3 ForwardRow() const { return m_tm.front; }
-    CVector3 RightRow() const { return m_tm.right; }
-    CVector3 PositionRow() const { return m_tm.pos; }
-
-    unsigned char unknown00[64];
-    CMatrix m_tm;
-};
+// view-only helpers (ruling 11; inline in the original): a row of the object's transform, by value
+static inline CVector3 UpRow(const CStaticObject* o) { return o->m_matrix.up; }
+static inline CVector3 ForwardRow(const CStaticObject* o) { return o->m_matrix.front; }
+static inline CVector3 RightRow(const CStaticObject* o) { return o->m_matrix.right; }
+static inline CVector3 PositionRow(const CStaticObject* o) { return o->m_matrix.pos; }
 
 void CStaticObject::GetUpward(CVector3& v) const {
-    v = UpRow();
+    v = UpRow(this);
 }
 
 void CStaticObject::GetForward(CVector3& v) const {
-    v = ForwardRow();
+    v = ForwardRow(this);
 }
 
 void CStaticObject::GetRightward(CVector3& v) const {
-    v = RightRow();
+    v = RightRow(this);
 }
 
 void CStaticObject::GetPosition(CVector3& v) const {
-    v = PositionRow();
+    v = PositionRow(this);
 }
 
 void CStaticObject::GetTMLocalToWorld(CMatrix& matrix) const {
-    matrix = m_tm;
+    matrix = m_matrix;
 }
