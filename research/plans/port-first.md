@@ -253,6 +253,21 @@ runtime records), listed in disc-formats.md "Item 3 status". Slot -> matching: a
 [match mB]: re-score every unlanded draft (research/drafts/index.tsv) at today's HEAD (many moved onto shared headers
 and new rules exist in scratch/loop10/TRICKS.md), then work the best-ranked rows not parked by mA.
 
+hA7 done 12-06 (39e4d223..ed77e23c: CHearingVolume.h; CPlayerObject m_boxA/B, m_hearing, m_weaponNode typed;
+player_dtor, player_updateai, player_respawn, player_commit, player_mmg and others). Incident: a stale patch briefly
+dropped the hB4 block from this file; restored in cbbc45e4 (coordinator checked every section), and hA7's land.sh now
+refuses patches outside config/, src/, include/, research/tools/, research/layout/. Relaunched as hA8.
+Coordinator decisions on hA7's questions (reversible):
+(z1) CPlayerObject +0x7c8 becomes `CAnimatedPlayer* m_soldier` once hB5's CAnimatedPlayer.h (deriving from
+     CSoldierObject) lands, dropping the casts in player_commit and bsbifunc_mpplayer, if bytes stay identical.
+(z2) bsbifunc_mpplayer's pointer-in-int: use a pointer-typed variable if the bytes stay identical (as ruling 9);
+     otherwise list it in shared-headers.md as a PC truncation hazard for the port.
+(z3) A non-weak inline whose body only one fragment has (EjectCasing): the header declares it `inline`, that fragment
+     defines it. Same convention as (y).
+(z4) Every unit touched by a try_header by-name rename must pass one_unit before landing (no rename lands unverified).
+(z5) A weak copy whose caller is not reconstructed: the unit keeps its own view until the caller exists; don't invent a
+     caller.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
