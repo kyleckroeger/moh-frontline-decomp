@@ -21,7 +21,11 @@
 #define GAME_CDRAWCONTEXT_H
 
 #include "game/CMatrix.h"
-#include "game/DwiContainers.h"
+
+namespace dwi {
+template <class T>
+class fast_vec;  // game/DwiContainers.h; only pointers here, so includers that walk the lists include it
+}
 
 class CCamera;
 class CFog;

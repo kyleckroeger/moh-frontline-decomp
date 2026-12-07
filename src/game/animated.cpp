@@ -117,26 +117,9 @@ public:
     float m_radius;
 };
 
-struct LightListView {
-    CLight** m_data;
-    int m_unknown4;
-    int m_size;
-};
+#include "game/CDrawContext.h"
+#include "game/DwiContainers.h"
 
-class CDrawContext {
-public:
-    unsigned char unknown000[192];
-    CMatrix* m_localToWorld;
-    CMatrix* m_worldToView;
-    CMatrix* m_viewToScreen;
-    unsigned char unknown0cc[20];
-    CVector3 m_scale;
-    LightListView* m_lights;
-    unsigned char unknown0f4[4];
-    BPDLightVolume* m_lightVolume;
-    CLight* m_light;
-    unsigned long m_reject;
-};
 
 struct AnimObjectView {
     unsigned char unknown00[56];
@@ -283,24 +266,24 @@ void CAnimated::Draw(CDrawContext& context) {
         return;
     DMRenderUpdateParts(&m_render);
     CMatrix localToCamera;
-    localToCamera.Multiply(*context.m_localToWorld, *context.m_worldToView);
+    localToCamera.Multiply(*context.m_localToWorld, *context.m_worldToCamera);
     g_matStack->Push();
     g_matStack->Load(&localToCamera);
     DMClusterSynthesizeMatrices(0, &m_cluster, m_mesh, m_root->m_orient);
     g_matStack->Pop();
     DMRenderResetState(&m_render);
-    CMatrix viewProj(*context.m_viewToScreen);
+    CMatrix viewProj(*context.m_cameraToClip);
     DMRenderSetViewProj(&m_render, &viewProj);
-    DMRenderSet2dReject(&m_render, context.m_reject);
+    DMRenderSet2dReject(&m_render, context.m_clipFlags);
     DMRenderSetLocalToCamera(&m_render, &localToCamera, 0);
     DMRenderSetScale(&m_render, context.m_scale.x, context.m_scale.y, context.m_scale.z);
     DMRenderSetClusterMatrices(&m_render, m_cluster.matrices[0]);
     g_matStack->Push();
-    g_matStack->Load(context.m_worldToView);
+    g_matStack->Load(context.m_worldToCamera);
     BPDLightVolume* volume = (BPDLightVolume*)(m_animObject->GetLightVolume());
     if (!volume)
         volume = CLight::GetDefaultLightVolume();
-    context.m_lightVolume = volume;
+    context.m_lightVolume = (BPDLightVolume*)(volume);
     BPDLight* light = volume->lights;
     DMLighting_T lighting;
     memset(&lighting, 0, sizeof(lighting));
@@ -325,7 +308,7 @@ void CAnimated::Draw(CDrawContext& context) {
             lighting.ambient[2] = 255.0f * light->color[2] * intensity;
         }
     }
-    LightListView* lights = context.m_lights;
+    dwi::fast_vec<CLight*>* lights = context.m_lights;
     if (lights && lights->m_size) {
     float radius;
     float py;

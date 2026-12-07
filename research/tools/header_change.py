@@ -103,7 +103,7 @@ for u in good:
     if 'VERIFIED' in res[u]:
         status[u] = 'VERIFIED'; continue
     cfgp = CFG / f'{u}.json'; cfg = json.loads(cfgp.read_text())
-    if MH['relabel'](cfg, WORK / f'ctl/{u}.o', ROOT / f'scratch/one/{u}/compiled.o'):
+    if (ROOT / f'scratch/one/{u}/compiled.o').exists() and MH['relabel'](cfg, WORK / f'ctl/{u}.o', ROOT / f'scratch/one/{u}/compiled.o'):
         cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
         r = one(u)
         if 'VERIFIED' in r:

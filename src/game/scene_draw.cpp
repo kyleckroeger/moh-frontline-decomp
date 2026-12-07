@@ -96,18 +96,7 @@ public:
 
 #include "game/DwiContainers.h"
 
-class CDrawContext {
-public:
-    CDrawContext(const CMatrix&, const CMatrix&, const CMatrix&, const CMatrix&, int);
-
-    unsigned char unknown00[212];
-    CCamera* m_camera;
-    CFog* m_fog;
-    unsigned char unknownd8[20];
-    dwi::fast_vec<ISceneNode*>* m_lights;
-    dwi::fast_vec<ISceneNode*>* m_shadows;
-    unsigned char unknownf8[40];
-} __attribute__((aligned(16)));
+#include "game/CDrawContext.h"
 
 class CWorldObject {
 public:
@@ -127,8 +116,8 @@ public:
         CCamera* camera = m_camera;
         context.m_camera = camera;
         context.m_fog = &fog;
-        context.m_lights = &m_lights;
-        context.m_shadows = &m_shadows;
+        context.m_lights = (dwi::fast_vec<CLight*>*)&m_lights;
+        context.m_shadows = (dwi::fast_vec<CCharacterShadow*>*)&m_shadows;
         camera->m_frustum.Set(*camera, screen, viewport);
         camera->m_frustum.Transform(camera->m_tm);
     }

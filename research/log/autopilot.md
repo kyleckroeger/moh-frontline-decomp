@@ -3085,3 +3085,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-06 [port hA7] bsbifunc_distance, staticobjfactory, sound, scene_update, bsbifunc_playercoll, bsbifunc_mpplayer onto shared headers; image identical
 - 2026-12-06 [port hA7] box_linedist, box_pointdist onto CMatrix.h, box_create onto CVector3.h; image identical
 - 2026-12-06 [port hB5] new CDrawContext.h; draw_context + 13 units onto it; image identical
+- 2026-12-06 [port hB5] CDrawContext.h: 9 more units (22 of 28 views); image identical

@@ -12,17 +12,10 @@ class CPTNode;
 class CCharacterShadow;
 
 /* Inferred: the draw context's shadow list (a vector of shadow pointers). */
-struct ShadowListView {
-    CCharacterShadow** data;
-    int unknown04;
-    int size;
-};
+#include "game/CVector3.h"
+#include "game/CDrawContext.h"
+#include "game/DwiContainers.h"
 
-class CDrawContext {
-public:
-    unsigned char unknown000[244];
-    ShadowListView* m_shadows;
-};
 
 /* Inferred: the configuration flag that turns character shadows off. */
 struct ConfigView {
@@ -75,8 +68,8 @@ void CCompartment::SetShadowTexture(CTexture& texture) {
 
 void CCompartment::DrawShadows(CDrawContext& context) {
     if (!g_config.noShadows) {
-        ShadowListView* shadows = context.m_shadows;
-        for (CCharacterShadow** it = shadows->data; it != shadows->data + shadows->size; it++) {
+        dwi::fast_vec<CCharacterShadow*>* shadows = context.m_shadows;
+        for (CCharacterShadow** it = shadows->m_data; it != shadows->m_data + shadows->m_size; it++) {
             g_bShadowSet = false;
             g_pCurrentShadow = *it;
             DrawNodeShadows(*m_tree->root, **it);

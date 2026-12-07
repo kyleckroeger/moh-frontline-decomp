@@ -1888,3 +1888,13 @@ Agent notes: scratch/port1/hA7/notes.md (helpers, incident, full left-over list)
   compartment_draw/skybox keep their CameraView and cast m_camera at the reads (ruling 5). try_header knows
   CDrawContext; _ptr_members no longer renames a file's view type to a class that has a shared header or to a
   template (that made new CCamera own views).
+- hB5 batch 4: CDrawContext.h forward-declares dwi::fast_vec instead of including DwiContainers.h (its inlines
+  changed static_obj_anim's exception table; the files that walk the lists include DwiContainers.h themselves;
+  particlesystem_visible, skybox, thrownbullet relabelled). Moved: animated, compartment, shadow (their light/shadow
+  list views replaced by the header's dwi::fast_vec<CLight*>/<CCharacterShadow*>), scene_draw (its own CScene view
+  keeps fast_vec<ISceneNode*>; the two stores cast, ruling 5), player_weapon_draw (its view derived from CMatrix: the
+  base is m_worldToClip), dmesh, staticmesh (CameraView/FogView/DynamicLightListView kept, cast at the reads),
+  static_obj_anim. header_change.py reports a unit that no longer compiles instead of crashing. CDrawContext own
+  views left: Moh2, Soldier_object_bounds, particlesystem_active, projectilebullet, sphere (each defines its own
+  CVector3, which conflicts with CMatrix.h: they wait for CVector3, hA's class), Soldier_object_draw ("Linked source
+  sections differ").

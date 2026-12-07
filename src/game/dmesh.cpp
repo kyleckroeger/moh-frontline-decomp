@@ -136,14 +136,8 @@ struct CameraView {
     float farPlane;
 };
 
-class CDrawContext {
-public:
-    unsigned char unknown00[200];
-    CMatrix* m_projection;
-    unsigned char unknown0cc[8];
-    CameraView* m_camera;
-    void* m_fog;
-};
+#include "game/CDrawContext.h"
+
 
 struct DMRenderPartView {
     unsigned short part;
@@ -184,9 +178,9 @@ static CMatrix g_PerspectiveMatrix;
 
 void CDMesh::Draw(CDrawContext& context, DMRenderObject_T* object) {
     g_pFog = context.m_fog;
-    g_NearPlane = context.m_camera->nearPlane;
-    g_FarPlane = context.m_camera->farPlane;
-    g_PerspectiveMatrix = *context.m_projection;
+    g_NearPlane = ((CameraView*)context.m_camera)->nearPlane;
+    g_FarPlane = ((CameraView*)context.m_camera)->farPlane;
+    g_PerspectiveMatrix = *context.m_cameraToClip;
     if (!(m_flags & 0x10)) {
         _DMRenderBin.m_flag = true;
         if (_finish_draw) {

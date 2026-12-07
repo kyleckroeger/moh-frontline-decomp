@@ -115,19 +115,9 @@ public:
 };
 
 /* inferred: the draw context's camera (+212) and shadow list (+244) */
-struct ShadowListView {
-    void** items;
-    int unknown4;
-    int count;
-};
+#include "game/CDrawContext.h"
+#include "game/DwiContainers.h"
 
-class CDrawContext {
-public:
-    unsigned char unknown000[212];
-    ShadowCameraView* m_camera;
-    unsigned char unknown0d8[28];
-    ShadowListView* m_shadows;
-};
 
 /* inferred: the configuration's shadow switch at +2 */
 struct ShadowConfigView {
@@ -199,7 +189,7 @@ void CCharacterShadow::Draw(CDrawContext& context) {
     m_box = *volume;
     CVector3 centre = m_box.m_center;
     CVector3 camera;
-    context.m_camera->GetPosition(camera);
+    ((ShadowCameraView*)context.m_camera)->GetPosition(camera);
     float z = centre.z;
     float dx = centre.x - camera.x;
     float dy = centre.y - camera.y;
@@ -220,8 +210,8 @@ void CCharacterShadow::Draw(CDrawContext& context) {
     if (delta > g_zDeltaMin)
         m_value6C *= (g_zDeltaMax - delta) / (g_zDeltaMax - g_zDeltaMin);
     if (m_box.TestVisibility(context)) {
-        ShadowListView* list = context.m_shadows;
-        list->items[list->count++] = this;
+        dwi::fast_vec<CCharacterShadow*>* list = context.m_shadows;
+        list->m_data[list->m_size++] = this;
     }
 }
 

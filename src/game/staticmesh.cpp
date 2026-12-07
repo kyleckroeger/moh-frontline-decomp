@@ -183,19 +183,8 @@ struct FogView {
 };
 
 /* inferred: the draw context's matrices (+0xc0), camera, fog and dynamic lights (+0xf0) */
-class CDrawContext {
-public:
-    unsigned char unknown00[0xc0];
-    CMatrix* m_modelToWorld;
-    CMatrix* m_worldToCamera;
-    CMatrix* m_cameraToClip;
-    CMatrix* m_clipToNDC;
-    CMatrix* m_NDCToScreen;
-    CameraView* m_camera;
-    FogView* m_fog;
-    unsigned char unknown0dc[20];
-    DynamicLightListView* m_lights;
-};
+#include "game/CDrawContext.h"
+
 
 #include "game/BPDRecords.h"
 
@@ -391,13 +380,13 @@ void UpdateLightingParams(CDmaPacket& packet) {
                 }
                 }
             }
-            DynamicLightListView* lights = g_pContext->m_lights;
+            DynamicLightListView* lights = ((DynamicLightListView*)g_pContext->m_lights);
             if (lights && lights->count) {
                 DynamicLightView* best = 0;
                 float bestValue = 0.0f;
-                CVector3 eye(g_pContext->m_modelToWorld->pos);
+                CVector3 eye(g_pContext->m_localToWorld->pos);
                 DynamicLightView** it;
-                for (it = lights->begin; it != g_pContext->m_lights->begin + g_pContext->m_lights->count; it++) {
+                for (it = lights->begin; it != ((DynamicLightListView*)g_pContext->m_lights)->begin + ((DynamicLightListView*)g_pContext->m_lights)->count; it++) {
                     CVector3 p;
                     (*it)->GetPosition(p);
                     p.x -= eye.x;
@@ -635,12 +624,12 @@ void CStaticMesh::Draw(CDrawContext& context, int) {
     g_pContext = &context;
     g_bCacheLightParam = false;
     g_bAllowLighting = m_lighting;
-    context.m_camera->GetPosition(g_CamPos);
-    CVector3 local = context.m_modelToWorld->TransformToLocal(g_CamPos);
+    ((CameraView*)context.m_camera)->GetPosition(g_CamPos);
+    CVector3 local = context.m_localToWorld->TransformToLocal(g_CamPos);
     g_CamPos.Set(local.x, local.y, local.z); // x, y and z only: g_CamPos's w is left alone
-    g_NearPlane = context.m_camera->m_near;
-    g_FarPlane = context.m_camera->m_far;
-    g_pModelToWorld = context.m_modelToWorld;
+    g_NearPlane = ((CameraView*)context.m_camera)->m_near;
+    g_FarPlane = ((CameraView*)context.m_camera)->m_far;
+    g_pModelToWorld = (CMatrix*)(context.m_localToWorld);
 
     CMatrix modelToCamera;
     modelToCamera.Multiply(*g_pModelToWorld, *context.m_worldToCamera);
@@ -649,8 +638,8 @@ void CStaticMesh::Draw(CDrawContext& context, int) {
     g_ModelToClipMatrix.Multiply(modelToCamera, *context.m_cameraToClip);
     g_ClipToScreenMatrix.Multiply(*context.m_clipToNDC, *context.m_NDCToScreen);
     g_ModelToScreenMatrix.Multiply(g_ModelToClipMatrix, g_ClipToScreenMatrix);
-    g_pFrustum = context.m_camera->m_frustum;
-    g_pFog = context.m_fog;
+    g_pFrustum = ((CameraView*)context.m_camera)->m_frustum;
+    g_pFog = (FogView*)context.m_fog;
     DrawNode(*m_mesh->nodes, 0x3ff);
 
     CMSHMatBin* bin = m_mesh->materials;

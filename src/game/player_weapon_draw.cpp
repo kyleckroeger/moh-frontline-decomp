@@ -23,20 +23,8 @@ struct CameraView {
     float m_far;
 };
 
-/* inferred: the draw context starts with its combined matrix */
-class CDrawContext : public CMatrix {
-public:
-    unsigned char unknown040[128];
-    CMatrix* m_localToWorld;
-    CMatrix* m_worldToView;
-    CMatrix* m_viewToScreen;
-    unsigned char unknown0cc[8];
-    CameraView* m_camera;
-    unsigned char unknown0d8[8];
-    CVector3 m_scale;
-    unsigned char unknown0f0[36];
-    int m_viewport;
-};
+#include "game/CDrawContext.h"
+
 
 struct _spritepolyvert {
     float u;
@@ -120,9 +108,9 @@ void CPlayerWeaponObject::Draw(CDrawContext& context) {
     float far; float near; float aspect;
     CMatrix saved;
     CMatrix proj;
-    CMatrix* viewToScreen = context.m_viewToScreen;
-    saved = context;
-    g_Cam2clip = *context.m_viewToScreen;
+    const CMatrix* viewToScreen = context.m_cameraToClip;
+    saved = context.m_worldToClip;
+    g_Cam2clip = *context.m_cameraToClip;
     float fov;
     if (m_player->m_fov > 0.0f)
         fov = m_zoom * (0.017453292f * m_player->m_fov);
@@ -173,18 +161,18 @@ void CPlayerWeaponObject::Draw(CDrawContext& context) {
         m_player->m_muzzleFlash->DrawPoly(verts, 4, (CSprite::EPolyPrimType)5);
     }
     if (g_NumPlayers != 2) {
-        far = context.m_camera->m_far;
-        near = context.m_camera->m_near;
+        far = ((CameraView*)context.m_camera)->m_far;
+        near = ((CameraView*)context.m_camera)->m_near;
         aspect = tan(fov * CCamera::ASPECT_4x3);
         proj.Perspective(tan(fov), aspect, g_fNearMultiplier * near, far);
     } else {
-        float far = context.m_camera->m_far;
-        float near = context.m_camera->m_near;
+        float far = ((CameraView*)context.m_camera)->m_far;
+        float near = ((CameraView*)context.m_camera)->m_near;
         float aspect = tan(CCamera::ASPECT_4x3 * (0.75f * fov));
         proj.Perspective(tan(1.3333334f * fov), aspect, g_fNearMultiplier * near, far);
     }
-    context.m_viewToScreen = &proj;
-    context.Multiply(*context.m_worldToView, *context.m_viewToScreen);
+    context.m_cameraToClip = &proj;
+    context.m_worldToClip.Multiply(*context.m_worldToCamera, *context.m_cameraToClip);
     context.m_localToWorld = &m_tm;
     m_skinned.UpdateSkeletonMatrices(m_matrices, 0, 0);
     CVector3 scale = context.m_scale;
@@ -206,7 +194,7 @@ void CPlayerWeaponObject::Draw(CDrawContext& context) {
     }
     if (!g_scene.GetPlayer(0)->m_ui.m_letterBox && draw)
         m_skinned.Draw(context);
-    context.m_viewToScreen = viewToScreen;
-    (CMatrix&)context = saved;
+    context.m_cameraToClip = viewToScreen;
+    context.m_worldToClip = saved;
     context.m_scale = scale;
 }
