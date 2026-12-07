@@ -9,15 +9,12 @@
 // (a CMatrix at +64). The animation fields and flag bits are inferred. The file
 // name is this project's; the original record is static_obj.cpp and the functions
 // around these are not reconstructed. CStaticObject and CMatrix's methods are named by
-// the mangled symbols; CStaticObject is the shared header's and the motion keys are
-// MotionData.h's MotionKey; the bodies are inferred from the calls, and the by-value
+// the mangled symbols; CStaticObject is the shared header's (its motion keys are
+// CStaticObject::MotionFrame); the bodies are inferred from the calls, and the by-value
 // row getter is an inferred inline helper.
 #include "game/CVector3.h"
 
 #include "game/CMatrix.h"
-
-
-#include "game/MotionData.h"
 
 
 #include "game/CStaticObject.h"

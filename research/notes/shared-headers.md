@@ -2533,3 +2533,10 @@ Left for the next hA agent (details: scratch/port1/hA10/notes.md):
   view goes (onto CThrownBullet.h). Its CBulletFactoryHelper::DestroyBullet called slot +0x128 as `unknown128`:
   that is Shutdown in both bullet tables, so the call is `bullet->Shutdown()` and bulletfactory's CProjectileBullet
   view names that slot Shutdown. All CThrownBullet.h users verified.
+- hA11 batch 1 (decisions (am), (an)): CStaticObject's size is 0x280, settled: staticobjfactory's
+  `new CStaticObject[n]` passes element size 640 to __construct_new_array (0x800b2ec0; CHierObject's is 1856,
+  CTankObject's 4096), and CHierObject's own members start at +0x280 (Tank_object). Tank_object's old 0x250 end was
+  a view. `CStaticObject::MotionFrame` is now a real nested struct (CVector3 m_position, CQuaternion m_rotation:
+  MotionData.h's MotionKey layout) and m_keys is `MotionFrame*`; static_obj_dtor stores the constructor's frame
+  pointer without a cast, static_obj_setpos/_attempt no longer include MotionData.h. header_change: 60 users
+  unchanged, the 3 edited units verified.

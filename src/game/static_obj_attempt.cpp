@@ -18,7 +18,7 @@
 // CMatrix, CQuaternion, CLightVolumeManager and CDrawContext are named by
 // the mangled symbols;
 // CStaticObject is the shared header's (members and flags inferred there) and the
-// keys MotionData.h's; the "matrix listener" is the world volume, told through
+// keys its nested MotionFrame; the "matrix listener" is the world volume, told through
 // IVolume::TransformedCopy/GetExtents (their inline copies, and
 // TriggerScriptEvent's, are weak duplicates); the extent-node view is inferred.
 // The rest of the file is not part of this unit.
@@ -59,7 +59,6 @@ struct ExtentNodeView {
 
 #include "game/IVolume.h"
 
-#include "game/MotionData.h"
 
 #include "game/CStaticObject.h"
 

@@ -13,7 +13,10 @@
 // declared here, defined __declspec(weak) there (decision (y)); likewise GetObjectType's (returns 0) in
 // static_obj_type, and SetScript's in objcreate_setscript_static, the fragments that place them (hA10).
 // Everything else is out of line in static_obj.cpp (0x800ae80c..0x800b2024); the parameter types
-// are the mangled names'. 0x280 bytes (the hierobject.cpp family's view).
+// are the mangled names'. 0x280 bytes: staticobjfactory's `new CStaticObject[n]` passes element size 640 to
+// __construct_new_array (decision (am); CHierObject's own members start at +0x280, Tank_object's view).
+// MotionFrame is a real nested struct (the constructor's mangled parameter, decision (an)) with MotionData.h's
+// MotionKey layout: the factory passes MotionData's keys through a pointer cast.
 // Inferred: the result types of the As* slots, the data members' names and types (the hierobject.cpp
 // family's view, gaps named from static_obj_attempt/anim/commit and the lint's other views), the
 // enumerators of EBSEventEnum (none known).
@@ -29,7 +32,6 @@ class CStaticMesh;
 class CThrownObject;
 class CWeapon;
 class CTankObject;
-struct MotionKey;  // game/MotionData.h (32 bytes: CVector3 m_position, CQuaternion m_rotation)
 
 #ifndef GAME_EBSEVENTENUM
 #define GAME_EBSEVENTENUM
@@ -42,7 +44,11 @@ bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 class CStaticObject : public IMovingSceneNode {
 public:
-    struct MotionFrame;
+    // one key of the motion (32 bytes, MotionData.h's MotionKey layout; names inferred)
+    struct MotionFrame {
+        CVector3 m_position;
+        CQuaternion m_rotation;
+    };
 
     CStaticObject();
     CStaticObject(CStaticMesh*, int, int, int, int, int, MotionFrame*);
@@ -199,7 +205,7 @@ public:
     int m_key;
     float m_rotationRate;
     CQuaternion m_targetRotation;
-    MotionKey* m_keys;
+    MotionFrame* m_keys;
     CLight* m_attachedLight;
     CVector3 m_attachOffset;
     CLightVolumeManager m_lightVolumes;

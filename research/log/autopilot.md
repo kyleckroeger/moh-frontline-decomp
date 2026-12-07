@@ -3146,3 +3146,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hA10] layout tables regenerated (ak); hA10 stop notes
 2026-12-07 [port hB8] CThrownBullet.h: 5 views moved
 2026-12-07 [port hB8] bulletfactory onto CThrownBullet.h
+2026-12-07 [port hA11] CStaticObject size settled (0x280) and nested MotionFrame

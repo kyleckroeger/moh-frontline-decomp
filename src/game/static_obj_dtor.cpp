@@ -17,9 +17,8 @@
 // flags are one-bit bool fields: one is set from "!= 0") and the space
 // between them are inferred. CStaticObject is the shared header's (its key
 // function MarkForDestruction is in static_obj_type, so the table is not
-// emitted here); the motion frame pointer is stored into m_keys through a
-// pointer cast (the mangled name's CStaticObject::MotionFrame, MotionData.h's
-// MotionKey).
+// emitted here); the motion frame pointer (the mangled name's
+// CStaticObject::MotionFrame) is stored into m_keys.
 // IMovingSceneNode's and ISceneNode's destructors are inline and their
 // tables weak in the original, so the compiler's copies are weak duplicates,
 // linked to the original copies. The float constants are items of the file's
@@ -42,7 +41,7 @@ CStaticObject::CStaticObject(CStaticMesh* mesh, int a, int b, int c, int d, int 
     : m_link(0), m_prev(0), m_next(0), m_mesh(mesh), m_script(0), m_drawEnabled(1), m_transformDelta(flag != 0),
       m_animMove(0), m_reverse(0), m_animEvent(-1), m_animStart(0), m_animLast(0), m_frameCount(a), m_animTime(0.0f), m_ticksPerFrame(b),
       m_animFrame(0), m_keyEvent(-1), m_startKey(0), m_lastKey(0), m_keyCount(c), m_keyTime(0.0f), m_keyFrames(d), m_key(0),
-      m_keys((MotionKey*)frame) {
+      m_keys(frame) {
     m_matrix.Ident();
     m_speedScale = 1.9979998f; /* bits 0x3fffbe75 */
     m_worldVolume3 = 0;
