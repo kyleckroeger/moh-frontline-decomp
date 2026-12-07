@@ -407,6 +407,13 @@ the player.cpp merge is the next matching step, once hC2's (al) trial and the 8 
      (the pragma is already accepted). A global prefix/flag waits until the player.cpp merge lands, together with moving
      player_beginupdate to the probe's shared-header form, re-checked with gbud.py.
 
+hC2 done 12-07 (c77c2575, 78ff4a0d, 423848b2, 165c5a59, 8dca2ed6, 49449160/178cfc60): decision (al) LANDED in 8dca2ed6
+(CMatrix rows as CVector3Base, ctor cost 17 / copy 10; CVector3(fff) through Set, 38; operator= by value, 36;
+325 includers byte-exact). Own views CVector3 39 -> 34, CMatrix 24 -> 15. Relaunched as hC3. The player.cpp merge now
+waits only on the 8 player own-view units (hA11) and the merge itself.
+(aq) Coordinator decision (reversible): CVector3's converting constructor and operator= from CVector3Base are accepted
+     as this project's spelling (same code as the copies), commented in the header as not attested by the original.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
