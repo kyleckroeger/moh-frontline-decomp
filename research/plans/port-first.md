@@ -691,6 +691,14 @@ constructor needs it.
      class's key function. If a real-code form follows from that rule, row 4 is retried.
 Note: the session scratchpad is shared between agents; agents write probes under their own scratch/<loop>/<name>/.
 
+mJ LANDED 12-07 630ce7b2: row 27 CParticleSystem::UpdateBoundingBox (2,948 B) 47 -> 0, as a fragment;
+95.981% -> 96.189%. New rule: a struct copy's lfd/stfd temps are numbered at the copy statement, so placing the copy
+before a later value's computation makes that value's temps rank higher (coloured first). particlesystem.cpp is reverse
+image order with RTTI on; the merge can't change the rows' code, and row 86 (543) is unworked.
+(cl) Coordinator decision (reversible): splitting a single-purpose inline helper in two (Kin -> Kin + End) so that a
+     named copy sits between them is covered by Q3 (Sec/Kin/MulV inline forms), since it adds no storage, slots or code.
+Relaunched as mJ2: apply the copy-temp index rule across the near rows.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
