@@ -682,7 +682,7 @@
     "src/game/compartment_fastvec_tri.cpp": "515dde3da1c96c6b55fbc4141ef5d53cc4f76e2243575462b21ceacb20254da0",
     "src/game/compartment_init.cpp": "65731f58dd5765f77e8818882fd63b2da5847ed51c1ba54a4e581b66fd55aa05",
     "src/game/compartment_initclass.cpp": "3d8440f9995257c0b7c421290367db6572e23c51cfef1da1992e1308d21215c2",
-    "src/game/compartment_intersect.cpp": "a83c97f98442a93e1748ac392e0067fa1b074beadea4b5eb8938a7245cd58534",
+    "src/game/compartment_intersect.cpp": "6a44b7358b6f0aa6c4a6475d4f3e43806ad0579f99288c4d86191de4bef471f4",
     "src/game/compartment_nodeshadows.cpp": "357d064b922748f4db6f5651a8e897ba607665be2cc404ab7d5eef85b41b3a12",
     "src/game/compartment_offsetptr.cpp": "b498abce3d763fad0d79a5de3f15fa3e4ffdcc76d14d9ad753c9e884ff7cf283",
     "src/game/compartment_render.cpp": "75e4a183ff2f4c0ebeaa1701d14be4655f243abc349fcf1b43436db2b2b429b3",
@@ -2040,7 +2040,7 @@
     "config/GMFE69/compartment_fastvec_tri.json": "f73c33210fa562713e153a2d4f022a5279d2fbe05b9e741bae1fc030dca9ec3b",
     "config/GMFE69/compartment_init.json": "542924aafed48f1fab1c8ff600812ef0f02f261f300799159ef66ef9feae1572",
     "config/GMFE69/compartment_initclass.json": "644b4ed5bf4c058ba40f086daec42d7c7e8a17917fcb3180f223a80047b6b3c1",
-    "config/GMFE69/compartment_intersect.json": "210cb5982e5a8e09cb039420030f84348d9f38e3193202ae77566c0382c8321b",
+    "config/GMFE69/compartment_intersect.json": "505a0d509cc4a700cb7814dad3f8155b221e47650b237fca27ab32079255aeb0",
     "config/GMFE69/compartment_nodeshadows.json": "006374e44b73e79dd06e9df970415d9363a24e9983f383e92ee3d3436f23ca1c",
     "config/GMFE69/compartment_offsetptr.json": "90cf0e63700492e72885a121ab12da37ac5f7a561b0f2837b4e63f9ea8d0ccad",
     "config/GMFE69/compartment_render.json": "a9e0dc2f117511d131b70f691d6e14da1149b5768dc9631b2e4fadfe1e2f2883",
@@ -32542,8 +32542,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "cd309937b2f80f3111c7466ac9827035b467e89e9ec5a06f21565b691385165e",
-      "linked_sha256": "d685907643854f08af870271ecaaf49ac7b9eb4a9bc4eeeee574dbe057af5885"
+      "object_sha256": "0ddb5e9eaeed53c2b429946124f2123fdbeb6da45397295881bd3f10de855348",
+      "linked_sha256": "d0772cdb2921d83a52a201e96a7b4b613ed6d017959bce99085eb39b3330d97f"
     },
     {
       "id": "capsule_plane",

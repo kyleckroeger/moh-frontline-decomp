@@ -49,20 +49,16 @@
       "address": "0x8000bbb4",
       "size": 56,
       "type": 1,
-      "linked_size": 64,
-      "stripped_objects": [
-        "@51"
-      ]
+      "linked_offset": 0,
+      "linked_size": 64
     },
     {
       "name": "extabindex",
       "address": "0x80012ac4",
       "size": 12,
       "type": 1,
-      "linked_size": 24,
-      "stripped_objects": [
-        "@52"
-      ]
+      "linked_offset": 0,
+      "linked_size": 24
     }
   ],
   "functions": [
@@ -81,12 +77,12 @@
     "SetWidth__7CVolBoxFf": "0x800c5278",
     "TestCollision__7CVolBoxCFRC7CVolBoxR10CCollisionb": "0x800c37d0",
     "__ct__10CCollisionFv": "0x800c7cf4",
+    "__dl__FPv": "0x8001ca2c",
     "__dt__10CCollisionFv": "0x800c7b80",
     "__dt__7CVolBoxFv": "0x800c5458",
-    "__vt__7CVolBox": "0x801894f4",
-    "__vt__7IVolume": "0x80181e28",
     "__dt__7IVolumeFv": "0x8001c078",
-    "__dl__FPv": "0x8001ca2c"
+    "__vt__7CVolBox": "0x801894f4",
+    "__vt__7IVolume": "0x80181e28"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -96,6 +92,9 @@
   "sda_externals": [],
   "original_file": "compartment.cpp",
   "original_file_index": 3422,
+  "weak_duplicates": [
+    "__dt__7IVolumeFv"
+  ],
   "pooled_sections": [
     ".sdata2"
   ],
@@ -106,8 +105,5 @@
       "size": 4,
       "address": "0x8034fdc0"
     }
-  ],
-  "weak_duplicates": [
-    "__dt__7IVolumeFv"
   ]
 }
