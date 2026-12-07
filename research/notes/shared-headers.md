@@ -2519,3 +2519,13 @@ Left for the next hA agent (details: scratch/port1/hA10/notes.md):
   object appears; not chased); AIFilter_queries (.sdata2).
 - collision onto ISceneNode/IMovingSceneNode/CPlayerObject: two registers swap (WIP in scratch/port1/hA10).
 - CCamera views need CPlane's API (box_visibility's FrustumPlane::GetDistance) and CVector3 (hC2).
+- hB8 batch 15: include/game/CThrownBullet.h (CBullet subclass) from thrownbullet.cpp's class, on the shared
+  BSGO_Dummy.h (0x18: thrownbullet's m_self at +0xc0 is the dummy's m_sceneNode) and CLightVolumeManager.h (4 bytes;
+  thrownbullet's view gives it 0x1c, the other 24 bytes are unknown0d8). +0x90/+0x94 are CBullet's m_life/m_closest
+  (batch 14); m_type (+0xa4) is int (sound, player_bullet compare it signed); +0x1fc m_impacts (sound's name).
+  GetFiredBy is declared only, static_obj_firedby defines its weak copy (decision (y)); the other weak inlines keep
+  thrownbullet's bodies. Moved (try_header kept): bsbifunc_animevent, explosion_dtor, sound (checks +0xa4, +0x1fc),
+  static_obj_firedby (+0xac); bsbifunc_grenade (its m_timer is m_life). Left with own views: thrownbullet (own
+  CVector3/ISceneNode/CBullet views), anim_obj, Soldier_object_attach, player_bullet, static_obj_setlight, weapon
+  (their own CVolFiber/CBullet/ISceneNode views), bulletfactory (its pool view links bullets through +0xa0,
+  named next; see scratch/port1/hB8/notes.md).

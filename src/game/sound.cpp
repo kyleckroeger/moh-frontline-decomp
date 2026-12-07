@@ -138,8 +138,6 @@ template <class T> inline void ChangeEndian(T& value) {
 #include "game/CVector3.h"
 
 
-
-
 #include "game/CMatrix.h"
 
 
@@ -161,13 +159,8 @@ extern CScene g_scene;
 class CProjectileBullet;
 
 /* Inferred view: the thrown bullet's type (+164) and impact count (+508). */
-class CThrownBullet {
-public:
-    unsigned char unknown000[164];
-    int m_type;
-    unsigned char unknown0a8[340];
-    int m_impacts;
-};
+#include "game/CThrownBullet.h"
+
 
 #include "game/CBullet.h"
 
@@ -197,7 +190,6 @@ public:
 };
 
 extern CSoundTable g_soundMapSingleton;
-
 
 
 extern unsigned long g_pGenericSoundMemory[20];

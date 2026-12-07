@@ -15,10 +15,8 @@
 extern BIFEntry* g_pBuiltInFunctions;
 extern int g_iCurrentBIFIndex;
 
-class CThrownBullet {
-public:
-    void SetDetonationTime(float);
-};
+#include "game/CThrownBullet.h"
+
 
 void BIFunc_SetSingleAnimEndsEventDelivery(int** stack, void* object) {
     ((CAnimObject*)object)->m_singleAnimEndsEvent = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1)) != 0;

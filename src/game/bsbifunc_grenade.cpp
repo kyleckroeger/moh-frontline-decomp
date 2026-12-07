@@ -42,14 +42,11 @@ struct BSObject;
 #include "game/ISceneNode.h"
 
 
-
 #include "game/WeaponProperties.h"
 #include "game/CWeapon.h"
 #include "game/CPlayerObject.h"
 #include "game/CSoldierObject.h"
 #include "game/CPlayerWeaponObject.h"
-
-
 
 
 /* inferred: the moving state, speed values and velocity of a static object */
@@ -78,13 +75,8 @@ extern bool g_bInMultiplayerMode;
 
 unsigned short GetAzimuth(CVector3, const CPlayerObject*);
 
-class CThrownBullet {
-public:
-    void SomebodyCaughtYou();
+#include "game/CThrownBullet.h"
 
-    unsigned char unknown00[144];
-    float m_timer;
-};
 
 #include "game/BSGO_Basic.h"
 
@@ -116,7 +108,7 @@ extern int g_iCurrentBIFIndex;
 
 void BIFunc_GetGrenadeTimer(int** stack, void*) {
     int value = 0;
-    value = (*(CThrownBullet**)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1)))->m_timer;
+    value = (*(CThrownBullet**)(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1)))->m_life;
     **stack = *(int*)&value;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }

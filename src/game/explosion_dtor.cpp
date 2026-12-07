@@ -86,10 +86,8 @@ struct BS_STRUCT_HitByBulletInfo_struct {
 #include "game/IMovingSceneNode.h"
 
 
-class CThrownBullet {
-public:
-    void Explode();
-};
+#include "game/CThrownBullet.h"
+
 
 #include "game/CBullet.h"
 

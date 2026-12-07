@@ -5,13 +5,8 @@
 // unit.
 class ISceneNode;
 
-class CThrownBullet {
-public:
-    ISceneNode* GetFiredBy() const;
+#include "game/CThrownBullet.h"
 
-    unsigned char unknown000[172];
-    ISceneNode* m_firedBy;
-};
 
 __declspec(weak) ISceneNode* CThrownBullet::GetFiredBy() const {
     return m_firedBy;
