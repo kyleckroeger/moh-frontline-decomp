@@ -3093,3 +3093,30 @@ New include/game/CAIStatus.h (56 bytes: m_values[14]; the statics s_paioAttacker
 behind a guard, aistatus_match forward-declared). AIStatus, AIObject_ctor, AIObject_visionseek, Soldier_object_attach
 and thrownbullet moved (the last two had only a GetVarValue declaration; their AIObjectView's `CAIStatus m_status` now
 has the real size).
+- hA14, SExtent (2026-12-07): the union-over-`start` idea does not hold. With a user constructor and scalar members,
+  CW scalarises dwi::list's uninitialised sentinel temporary (T()) in list<SExtent>::reserve: every scalar or
+  4-byte union member becomes an uninitialised register (r28) instead of the original's four loads from the stack
+  temporary; only members inside a larger aggregate stay in memory, and the node pointer at +0 can't be one.
+  What works: ISceneNode::SExtent derives from a POD record, `struct SExtentData { ISceneNode* node; bool start;
+  unsigned char unknown5[11]; }; struct SExtent : SExtentData { SExtent() {} };`. The implicit copy then copies the
+  base as one 16-byte block (AddNodeExtents: node from the register, the other three words from the stack temporary),
+  and the user constructor keeps T() uninitialised (reserve, CScene's constructor). SExtentData is this project's
+  name (no symbol names the base). header_change: 215 ISceneNode.h users unchanged. scene_rmextents,
+  scene_list_reserve and scene_dtor are on ISceneNode.h, and scene_dtor on CScene.h too (its view's m_node0/m_valueNN
+  are m_head, m_world .. m_lightCount, m_playerCount; two @N labels renumbered, (p)). scene_rmextents keeps its CScene
+  view: its list's push_back returns the new element and is not DwiContainers.h's push_back/insert.
+- hA14, all-inline weak tables (skybox on ISceneNode.h, weapon on BSGO_Dummy.h): the tables can be placed. The unit
+  emits the weak table (and, for BSGO_Dummy, its RTTI name strings, base list and the BSGO_Basic/BSGO_Dummy RTTI
+  records) where CW puts it, and the config lists those objects in the section's `stripped_objects` (moved to the
+  section end; the original linker dropped them as duplicates and the following objects close up). skybox: the
+  ISceneNode table sat between the RTTI base list and __vt__7CSkyBox; stripping it leaves __vt__7CSkyBox at the
+  original +0x60 and __vt__16CSkyBoxRenderBin (this unit's own weak copy, NOT a duplicate) at +0x15c; .rodata/.sdata2
+  pool references re-based with repool.py ((ba)); 56 ISceneNode weak copies -> weak_duplicates. weapon: the tail
+  objects of .rodata (2 strings), .data (base list + __vt__10BSGO_Dummy) and .sdata (__RTTI__10BSGO_Basic,
+  __RTTI__10BSGO_Dummy) stripped; CWeapon's m_unknown2e8/m_unknown2ec were the member BSGO_Dummy's m_sceneNode
+  (= this) and m_proximity (cleared as one word: `*(int*)m_scriptObject.m_proximity = 0`).
+- hA14, AIFilter_queries' ISceneNode view: parked on a tool limit. On ISceneNode.h the weak GetForward copy's 1.0f
+  (@52) fills the 4-byte alignment hole at .sdata2+4 before the 8-aligned 0.5 double; the original linker dropped it
+  and left the hole. `stripped_objects` emulates the drop by moving the object to the section end and closing up,
+  which puts the doubles at +4 (misaligned) instead of +8. data_strip.offset_map would have to keep each kept
+  object's alignment; that's a tools/ change (outside the header agents' paths).

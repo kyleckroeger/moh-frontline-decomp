@@ -57,10 +57,12 @@
       "size": 136,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 152,
+      "linked_size": 168,
       "stripped_objects": [
-        "@385",
-        "@494"
+        "@387",
+        "@391",
+        "@428",
+        "@556"
       ]
     },
     {
@@ -69,17 +71,23 @@
       "size": 132,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 156,
+      "linked_size": 180,
       "stripped_objects": [
-        "@386",
-        "@495"
+        "@388",
+        "@392",
+        "@429",
+        "@557"
       ]
     },
     {
       "name": ".data",
       "address": "0x801880b8",
       "size": 376,
-      "type": 1
+      "type": 1,
+      "linked_size": 596,
+      "stripped_objects": [
+        "__vt__10ISceneNode"
+      ]
     },
     {
       "name": ".bss",
@@ -308,7 +316,12 @@
     "__vt__8ISubject": "0x8018a1d4",
     "__vt__9IObserver": "0x8018a1c0",
     "g_config": "0x80196a80",
-    "s_ClassInit__7CMatrix": "0x8034eab0"
+    "s_ClassInit__7CMatrix": "0x8034eab0",
+    "Draw__10ISceneNodeFR12CDrawContext": "0x8001aec8",
+    "IsDrawEnabled__10ISceneNodeCFv": "0x8001af64",
+    "IsVisible__10ISceneNodeCFR12CDrawContext": "0x8001af5c",
+    "__dt__13IDestructibleFv": "0x8001ae00",
+    "Ident__7CMatrixFv": "0x8008f1b0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -321,14 +334,91 @@
   "original_file": "skybox.cpp",
   "original_file_index": 6516,
   "weak_duplicates": [
+    "AsAnimObject__10ISceneNodeCFv",
+    "AsAnimObject__10ISceneNodeFv",
+    "AsAnimatedPlayerObject__10ISceneNodeCFv",
+    "AsAnimatedPlayerObject__10ISceneNodeFv",
+    "AsBullet__10ISceneNodeCFv",
+    "AsBullet__10ISceneNodeFv",
+    "AsCollisionVolume__10ISceneNodeCFv",
+    "AsCollisionVolume__10ISceneNodeFv",
+    "AsHierObject__10ISceneNodeCFv",
+    "AsHierObject__10ISceneNodeFv",
+    "AsLight__10ISceneNodeCFv",
+    "AsLight__10ISceneNodeFv",
+    "AsMovingNode__10ISceneNodeCFv",
+    "AsMovingNode__10ISceneNodeFv",
+    "AsPlayerObject__10ISceneNodeCFv",
+    "AsPlayerObject__10ISceneNodeFv",
+    "AsPlayerWeaponObject__10ISceneNodeCFv",
+    "AsPlayerWeaponObject__10ISceneNodeFv",
+    "AsSoldierObject__10ISceneNodeCFv",
+    "AsSoldierObject__10ISceneNodeFv",
+    "AsStaticObject__10ISceneNodeCFv",
+    "AsStaticObject__10ISceneNodeFv",
+    "AsWorldObject__10ISceneNodeCFv",
+    "AsWorldObject__10ISceneNodeFv",
+    "AttemptUpdate__10ISceneNodeFf",
+    "BeginUpdate__10ISceneNodeFf",
+    "CommitAI__10ISceneNodeFv",
+    "CommitUpdate__10ISceneNodeFv",
+    "ConstrainVelocity__10ISceneNodeFv",
+    "Destroy__13IDestructibleFv",
+    "Draw__10ISceneNodeFR12CDrawContext",
+    "GetAIDoodad__10ISceneNodeCFv",
+    "GetAIDoodad__10ISceneNodeFv",
+    "GetAttachedLight__10ISceneNodeCFv",
+    "GetCollisionId__10ISceneNodeCFv",
+    "GetForward__10ISceneNodeCFR8CVector3",
+    "GetLocalBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",
+    "GetPosition__10ISceneNodeCFR8CVector3",
+    "GetRightward__10ISceneNodeCFR8CVector3",
+    "GetScriptObject__10ISceneNodeCFv",
+    "GetTMLocalToWorld__10ISceneNodeCFR7CMatrix",
+    "GetUpward__10ISceneNodeCFR8CVector3",
+    "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",
+    "HandleBulletCollision__10ISceneNodeFP7CBulletRC10CCollision",
+    "IsDrawEnabled__10ISceneNodeCFv",
+    "IsVisible__10ISceneNodeCFR12CDrawContext",
+    "OnCollision__10ISceneNodeFRC10CCollision",
+    "SetAttachedLight__10ISceneNodeFP6CLight8CVector3",
+    "SetCollisionId__10ISceneNodeF7EClsnId",
+    "TriggerScriptEvent__10ISceneNodeFiPvb",
+    "UpdateAI__10ISceneNodeFf",
     "__dt__10CRenderBinFv",
-    "__dt__10ISceneNodeFv"
+    "__dt__10ISceneNodeFv",
+    "__dt__13IDestructibleFv",
+    "__vt__10ISceneNode"
   ],
   "pooled_sections": [
     ".sdata2",
     ".rodata"
   ],
   "pool_references": [
+    {
+      "section": ".sdata2",
+      "offset": 0,
+      "size": 4,
+      "address": "0x803507a8"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 8,
+      "size": 8,
+      "address": "0x803507a0"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 16,
+      "size": 4,
+      "address": "0x803507b0"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 4,
+      "size": 4,
+      "address": "0x803507ac"
+    },
     {
       "section": ".rodata",
       "offset": 0,
@@ -349,25 +439,25 @@
     },
     {
       "section": ".rodata",
-      "offset": 180,
+      "offset": 192,
       "size": 14,
       "address": "0x80176ec0"
     },
     {
       "section": ".rodata",
-      "offset": 196,
+      "offset": 208,
       "size": 9,
       "address": "0x80176ed0"
     },
     {
       "section": ".rodata",
-      "offset": 208,
+      "offset": 220,
       "size": 10,
       "address": "0x80176edc"
     },
     {
       "section": ".rodata",
-      "offset": 220,
+      "offset": 180,
       "size": 11,
       "address": "0x80176ee8"
     },
@@ -388,30 +478,6 @@
       "offset": 268,
       "size": 11,
       "address": "0x80176f28"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 4,
-      "address": "0x803507a8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 4,
-      "size": 8,
-      "address": "0x803507a0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 12,
-      "size": 4,
-      "address": "0x803507b0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 16,
-      "size": 4,
-      "address": "0x803507ac"
     }
   ]
 }

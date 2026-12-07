@@ -67,13 +67,20 @@ class ISceneNode : public IObserver {
 public:
     enum EVolumeType {};
     // One end of a node's extent on a sweep axis (CScene's dwi::list<ISceneNode::SExtent>,
-    // 16 bytes; SweepExtents reads the node and whether this is the start).
-    struct SExtent {
-        SExtent() {}
-
+    // 16 bytes; SweepExtents reads the node and whether this is the start). The record is a POD base
+    // (SExtentData, this project's name) under an SExtent with an empty user constructor: the
+    // original copies an extent as one 16-byte block (AddNodeExtents: the node, then the other three
+    // words from the stack temporary), while dwi::list's sentinel T() is left uninitialised and
+    // copied word by word (list<SExtent>::reserve, CScene's destructor). A user constructor on the
+    // record itself makes CW copy member by member (__copy for the byte array), and no constructor
+    // makes T() zero the sentinel; only the base form gives both.
+    struct SExtentData {
         ISceneNode* node;
         bool start;
         unsigned char unknown5[11];
+    };
+    struct SExtent : SExtentData {
+        SExtent() {}
     };
 
     ISceneNode() : m_scenePrev(0), m_sceneNext(0), m_extentMinX(0), m_extentMaxX(0), m_extentMinY(0), m_extentMaxY(0), data1c(0), data20(0) {}

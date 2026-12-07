@@ -17,14 +17,7 @@ extern "C" void MEM_free(void*);
 void* DWI_allocalign(const char*, int, int, int);
 inline void* operator new(unsigned long, void* p) { return p; }
 
-class ISceneNode {
-public:
-    struct SExtent {
-        SExtent() {}
-
-        int data[4];
-    };
-};
+#include "game/ISceneNode.h"
 
 namespace dwi {
 template <class T>

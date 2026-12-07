@@ -11,20 +11,7 @@
 // sentinel) and node constructor are inferred. The compiler emits the two
 // functions in reverse source order here, so AddNodeExtents is written
 // first. The rest of the file is not part of this unit.
-class ISceneNode {
-public:
-    struct SExtent {
-        ISceneNode* node;
-        bool start;
-        unsigned char unknown05[11];
-    };
-
-    unsigned char unknown00[12];
-    void* m_extentMinX;
-    void* m_extentMaxX;
-    void* m_extentMinY;
-    void* m_extentMaxY;
-};
+#include "game/ISceneNode.h"
 
 /* the standard placement new (inferred; no header in this unit) */
 inline void* operator new(unsigned long, void* p) { return p; }

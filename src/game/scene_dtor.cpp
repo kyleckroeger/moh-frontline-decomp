@@ -25,70 +25,18 @@ void* DWI_allocalign(const char*, int, int, int);
 #include "game/CCollision.h"
 
 
-class ISceneNode {
-public:
-    struct SExtent {
-        SExtent() {}
+#include "game/ISceneNode.h"
 
-        unsigned char data[16];
-    };
-};
-
-class CPlayerObject;
-class CLight;
-class CCharacterShadow;
 
 // Header-defined hash-table primes; every unit that includes the header carries a copy.
 #include "game/DwiHashMap.h"
 #include "game/DwiContainers.h"
 
-class CScene {
-public:
-    struct UNodePair {
-        unsigned char data[16];
-    };
-    struct SExclusionEntry {
-        unsigned char data[12];
-    };
-    struct SModCommand {
-        unsigned char data[16];
-    };
-
-    CScene();
-    ~CScene();
-    void Shutdown();
-
-    void* m_node0;
-    void* m_node4;
-    CPlayerObject* m_players[4];
-    void* m_value24;
-    void* m_value28;
-    void* m_value32;
-    void* m_value36;
-    void* m_value40;
-    void* m_value44;
-    void* m_value48;
-    void* m_value52;
-    int m_count56;
-    void* m_value60;
-    void* m_value64;
-    void* m_value68;
-    bool m_updating;
-    void* m_value76;
-    dwi::fast_vec<CLight*> m_lights;
-    dwi::fast_vec<CCharacterShadow*> m_shadows;
-    dwi::list<ISceneNode::SExtent> m_extentsX;
-    dwi::list<ISceneNode::SExtent> m_extentsY;
-    dwi::fast_vec<UNodePair> m_pairsX;
-    dwi::fast_vec<UNodePair> m_pairsY;
-    dwi::vector<CCollision> m_collisions;
-    dwi::fast_vec<SExclusionEntry> m_exclusions;
-    dwi::fast_vec<SModCommand> m_commands;
-};
+#include "game/CScene.h"
 
 CScene::CScene()
-    : m_node0(0), m_value24(0), m_value28(0), m_value32(0), m_value36(0), m_value40(0), m_value44(0), m_value48(0),
-      m_value52(0), m_count56(0), m_value60(0), m_value64(0), m_value68(0), m_updating(false), m_value76(0),
+    : m_head(0), m_world(0), m_camera(0), m_staticHead(0), m_staticTail(0), m_animHead(0), m_animTail(0), m_lightHead(0),
+      m_lightTail(0), m_nodeCount(0), m_staticCount(0), m_animCount(0), m_lightCount(0), m_updating(false), m_playerCount(0),
       m_lights(2), m_shadows(0xDEADBEEF), m_pairsX(5), m_pairsY(6), m_exclusions(9), m_commands(10) {
     m_lights.reserve(20, "Scene lights");
     m_shadows.reserve(20, "Scene shadows");
@@ -102,6 +50,6 @@ CScene::CScene()
 }
 
 CScene::~CScene() {
-    if (m_count56 > 0)
+    if (m_nodeCount > 0)
         Shutdown();
 }

@@ -3191,3 +3191,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hB10] tidy: 39 redundant externs dropped; bsbifunc_level onto BSObject.h/TriggerObject_struct.h
 2026-12-07 [port hB10] CAISplinePath.h, CAISplinePathManager.h (new): 11 units onto them
 2026-12-07 [port hB10] CAIStatus.h (new): 5 units onto it
+2026-12-07 [port hA14] SExtent POD base (union idea fails: T() scalarised); scene_rmextents/_list_reserve/_dtor, skybox (ISceneNode table stripped), weapon (BSGO_Dummy.h, tail objects stripped)

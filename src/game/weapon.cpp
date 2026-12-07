@@ -128,12 +128,7 @@ struct WeaponSoundEvent {
 #include "game/CBulletFactory.h"
 
 
-#include "game/BSGO_Basic.h"
-
-class BSGO_Dummy : public BSGO_Basic {
-public:
-    virtual void unknown08();
-};
+#include "game/BSGO_Dummy.h"
 
 enum EWeaponTypes {};
 enum EWeaponShootType {};
@@ -191,8 +186,6 @@ public:
     float m_speedScale;
     ISceneNode* m_owner;
     BSGO_Dummy m_scriptObject;
-    CWeapon* m_unknown2e8;
-    int m_unknown2ec;
     int m_unknown2f0;
     int m_unknown2f4;
     int m_unknown2f8;
@@ -273,11 +266,11 @@ void CWeapon::Init(EWeaponTypes type, WeaponProperties_struct* properties, IScen
         break;
     }
     m_unknown2f0 = 0;
-    m_unknown2ec = 0;
+    *(int*)m_scriptObject.m_proximity = 0;
     m_unknown2f8 = 0;
     m_unknown2f4 = 0;
     *(int*)&m_scriptObject = 0;
-    m_unknown2e8 = this;
+    m_scriptObject.m_sceneNode = this;
 }
 
 void CWeapon::Shutdown() {
