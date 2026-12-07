@@ -3670,3 +3670,12 @@ TibText's g_screen is the header's CScreenFieldMode, its m_scaleX/m_scaleY the h
 Left: CFont's TibText, UserInterface_bulletstats/_score/_weaponname (no_compile: their FONT view's m_font/FONT_getrecta
 spelling), font_centeredf (dependencies); CScreen's Moh2 (Q17), UserInterface_init, rcmp_main, scene_draw, viewport
 (no_compile: view-only members) and sprite (labels).
+
+### CAISplinePathTraversal.h, CParticleSystem.h users (hB13, 2026-12-07)
+try_header kept: AIObject_ctor, AIObject_spline, AIObject_visionseek, AISplinePath_prepare,
+AISplinePath_traversal_dtor ("include" added to its include_dirs), bsbifunc_aim (off their CAISplinePathTraversal
+views); particlesystem_register (off its static-only CParticleSystem view). Left: AISplinePath_astar,
+AISplinePath_finalpoint (no_compile: view-only GetDistanceXYReal/IsPointReached spellings on CAIFilterReal*, Q17
+headers), AISplinePath_traversal_ctor (bytes differ); CParticleSystem's bsbifunc_particle, particlesystem_active,
+_create, _link, _texture (placeholder slot names: unknown54, view members), particlesystem_cpropertyparticlesystem_dtor
+(file duplicate).

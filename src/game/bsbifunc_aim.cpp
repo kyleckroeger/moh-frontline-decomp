@@ -24,12 +24,10 @@ struct CAIDoodad;
 
 #include "game/ISceneNode.h"
 
-
 class CAIFilterObject;
 class CAISplinePath;
 
 #include "game/CAIFilterGlobal.h"
-
 
 union BSValueView {
     int i;
@@ -37,12 +35,7 @@ union BSValueView {
     void* p;
 };
 
-class CAISplinePathTraversal {
-public:
-    void ContinueTraversalForwardAStar(CAIFilterObject*);
-
-    int m_state;
-};
+#include "game/CAISplinePathTraversal.h"
 
 class CAIObject {
 public:

@@ -14,27 +14,16 @@ struct BS_STRUCT_Vector_struct;
 
 #include "game/CAIFilterRealPosition.h"
 
-
 class CAIFilterRealVector3;
-
-
 
 class CLinkedListElement;
 
 #include "game/CSearchNode.h"
 class CAISplinePath;
 
-class CAISplinePathTraversal {
-public:
-    void PrepareForTraversalForward(CAISplinePath*, bool, CAIFilterObject*);
-    void GetNextPointForward(const CAIFilterRealPosition&, CAIFilterRealPosition*, CAIFilterObject*);
-
-    unsigned char unknown00[40];
-};
+#include "game/CAISplinePathTraversal.h"
 
 #include "game/CAIFilterGlobal.h"
-
-
 
 class CAIObject {
 public:

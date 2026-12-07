@@ -54,10 +54,8 @@ static inline void InsertAfter(CRenderBin* first, CRenderBin* bin) {
     first->m_next = bin;
 }
 
-class CParticleSystem {
-public:
-    static void Register(ShapeFile*);
-};
+#include "game/CVector3.h"
+#include "game/CParticleSystem.h"
 
 void CParticleSystem::Register(ShapeFile* shape) {
     if (FindBin(shape)) {

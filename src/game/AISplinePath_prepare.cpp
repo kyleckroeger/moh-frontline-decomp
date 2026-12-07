@@ -24,7 +24,6 @@ class CAIFilterRealVector3;
 
 #include "game/CAISplinePathSegment.h"
 
-
 inline void CAISplinePathSegment::Expand(float t, CVector3& out) {
     out.x = t * m_coefficients[0].x;
     out.y = t * m_coefficients[0].y;
@@ -47,7 +46,6 @@ inline void CAISplinePathSegment::ExpandDerivative(float t, CVector3& out) {
 
 #include "game/CAIFilterRealPosition.h"
 
-
 #include "game/CAIFilterRealVector3.h"
 
 class CAIObject {
@@ -58,24 +56,10 @@ public:
 /* inferred: the filter object's AI object at +8 */
 #include "game/CAIFilterObject.h"
 
-
 /* inferred: the path's segments */
 #include "game/CAISplinePath.h"
 
-class CAISplinePathTraversal {
-public:
-    void PrepareForTraversalForward(CAISplinePath*, bool, CAIFilterObject*);
-    void SetupNextSegmentForward(const CAIFilterRealPosition&);
-    void MakeModifiedNextPoint();
-
-    int m_state;
-    float m_t;
-    float m_value08;
-    int m_index;
-    CAISplinePath* m_path;
-    CAISplinePathSegment* m_segment;
-    CVector3 m_point;
-};
+#include "game/CAISplinePathTraversal.h"
 
 void CAISplinePathTraversal::PrepareForTraversalForward(CAISplinePath* path, bool patrol, CAIFilterObject* filter) {
     m_path = path;

@@ -22,13 +22,7 @@
 #include "game/CSearchNode.h"
 #include "game/CAIStatus.h"
 
-class CAISplinePathTraversal {
-public:
-    CAISplinePathTraversal();
-    ~CAISplinePathTraversal();
-
-    unsigned char unknown00[40];
-};
+#include "game/CAISplinePathTraversal.h"
 
 class CObstacleAvoidance {
 public:
@@ -124,7 +118,6 @@ public:
     bool m_unknown730;
     bool m_unknown731;
 };
-
 
 // Inferred: the count at +492 and its value capped at 15 at +468, kept on
 // the targeted object (as in AIObject.cpp).

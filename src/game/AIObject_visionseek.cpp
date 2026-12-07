@@ -79,14 +79,10 @@ bool MathFunCloseToZero(float, float);
 
 #include "game/CVector3.h"
 
-
 #include "game/CAIFilterRealPosition.h"
 #include "game/CAIFilterRealVector3.h"
 
-
-
 #include "game/CAIFilterGlobal.h"
-
 
 extern CAIObject* g_paioAIObjectListStart; // file-local in the original
 
@@ -110,21 +106,14 @@ public:
 
 #include "game/CMatrix.h"
 
-
 #include "game/CQuaternion.h"
-
-
-
 
 /* ISceneNode's virtuals up to GetPosition, in table order */
 #include "game/ISceneNode.h"
 
-
 #include "game/_ProximityData.h"
 
-
 #include "game/BSGO_Basic.h"
-
 
 /* the cover point's object, oriented by the quaternion at +28 */
 struct CoverPointObjectView {
@@ -157,7 +146,6 @@ public:
     unsigned char unknown374[20];
 };
 
-
 /* inferred: a position set from three components (a path node's position) */
 inline void Copy(CAIFilterRealPosition& d, float x, float y, float z) {
     d.x = x;
@@ -167,12 +155,7 @@ inline void Copy(CAIFilterRealPosition& d, float x, float y, float z) {
 
 static inline CAIObject* GetListStart() { return g_paioAIObjectListStart; }
 
-class CAISplinePathTraversal {
-public:
-    ~CAISplinePathTraversal();
-
-    unsigned char unknown00[40];
-};
+#include "game/CAISplinePathTraversal.h"
 
 class CAIObject {
 public:
@@ -2001,8 +1984,6 @@ CAIObject* CAIObject::CheckLineOfSightModeList() {
         result = 0;
     return result;
 }
-
-
 
 bool CAIObject::IsObjectInLineOfSight(CAIFilterRealPosition& position, float distance, bool low) {
     if ((m_flags & 8) == 8)
