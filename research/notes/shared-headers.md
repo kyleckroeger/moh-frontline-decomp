@@ -3172,3 +3172,7 @@ declared inline and defined by bsutil (z3). 9 units moved (bsutil, bsevents, bso
 objcreate_dump, objcreate_swap, objcreate_thrown, objcreate_volumes). Left with own views: objcreate_collvol,
 objcreate_destroy, objcreate_german: they define the file's .bss block of allocators with byte-array views (pooled);
 with the real class their statics change (a weak constructor copy, pool item sizes).
+- hA14, scene_rmextents onto CScene.h/DwiContainers.h: DwiContainers.h's list::insert returns the new node's
+  iterator (166 users unchanged), and AddNodeExtents is `node.m_extentMinX = &*m_extentsX.insert(m_extentsX.end(),
+  extent);` (its own push_back view had the same code). RemoveExtent keeps erase()'s body written out (calling
+  erase() changes the code). CScene own views: none left.

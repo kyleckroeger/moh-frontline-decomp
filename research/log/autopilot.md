@@ -3197,3 +3197,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hB10] CRenderList.h (new): 21 units onto it
 2026-12-07 [port hA14] DwiContainers.h list (clear dtor, sentinel this+16, tail from sentinel); world_object onto it
 2026-12-07 [port hB10] BSUtilObjectInstanceMemoryAllocator.h (new): 9 units onto it (3 pooled views left)
+2026-12-07 [port hA14] scene_rmextents onto CScene.h (list insert returns iterator); CScene own views 0

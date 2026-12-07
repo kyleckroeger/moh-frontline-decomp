@@ -146,8 +146,9 @@ public:
         m_count++;
     }
     // insert links before pos (push_front's body; pumhandler.cpp appends with insert(end(), ...),
-    // which compiles differently from push_back's)
-    void insert(iterator where, const T& value) {
+    // which compiles differently from push_back's); returns the new node (scene_rmextents keeps
+    // the inserted extent's address)
+    iterator insert(iterator where, const T& value) {
         list_node<T>* pos = where.m_node;
         list_node<T>* prev = pos->m_prev;
         list_node<T>* node = alloc_node();
@@ -157,6 +158,7 @@ public:
         node->m_prev = prev;
         node->m_next = pos;
         pos->m_prev = node;
+        return iterator(node);
     }
     void push_front(const T& value) { insert(begin(), value); }
     list_node<T>* erase(list_node<T>* node) {

@@ -879,7 +879,7 @@
     "src/game/scene_query.cpp": "1286f3862719c9cc8f5f6ea276748145cdb742b0fbb4e841171fdfcef19a26cc",
     "src/game/scene_quicksort.cpp": "4222ac53b8db788cd8af92ef1bd7fae650cd1e9eca6ccba812985c0c544c8645",
     "src/game/scene_reset.cpp": "f66b890bcfc96b807ec01b1d91e43d775dd01106317c8a8471359ff9f7b1d73e",
-    "src/game/scene_rmextents.cpp": "b226f348091b01e191fc4cecedd557d698cfff2bf0e17e8069c3f2cdc52b4640",
+    "src/game/scene_rmextents.cpp": "6bc8505073f8f1836a4e5fcb047ac2b84d206255db0d0039b25c1f50b3ef154f",
     "src/game/scene_shutdown.cpp": "85f0992380b3d5370565ae2c23f495f4a2c7f821cc5a00294db86a8a6a91546c",
     "src/game/scene_sort.cpp": "33a7ac7e0c7daa369e1f803ccf97e307abc24255c17a6c48f820534e4cc528b6",
     "src/game/scene_update.cpp": "bf3147d8fdaa7130a42cf6dbdec1c83e361e459183249178bf1606d9336703d6",
@@ -1366,7 +1366,7 @@
     "include/game/CharSkel.h": "9e9c967bf546f968761753f083f958383dce6bb5fbe86f2ce654fcf25acf24ec",
     "include/game/Cheats.h": "7bbe867717c6ed9ce5b59f299df23913638214e498588ebedae3f9a8853c54b1",
     "include/game/DMRender.h": "8f716c0e316faa32e8d330e381bd4b7e119480e0a9266e535ce082a42bb3bff6",
-    "include/game/DwiContainers.h": "f4498b76fd29fd38d354e461ddeb808ab532c70b4f4a5bb1142508e07d306dc7",
+    "include/game/DwiContainers.h": "d448327cda290598c1207022103b739624a631eba61c2427581b79830a4f56ce",
     "include/game/DwiHashMap.h": "360f72604080a4f1e2067658a7bae62626395deccfdc5cd6f0863ec892407cb2",
     "include/game/FontFile.h": "04af3fd21aa0a58e28df13cf74e38e0eaeb06f90774129d0653b28ee369a69e3",
     "include/game/GameAddr.h": "ae80091641e996fa11f333d54e3aa6107f993e2eb6900dcd7d8d10bacd2b274b",
@@ -21172,8 +21172,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "77fc86683f556e6527c3a7fae26d472a21d50c35af6f100713c07d6be1a20355",
-      "linked_sha256": "6f167b5696ea191d7571e57a3320af3cee8c26567eb94d24ebc6578642e7c8b6"
+      "object_sha256": "cf16500694d380572cbf82594d6261c34aeb840c01b436fb101dc851f426dbe7",
+      "linked_sha256": "520a5add12fd6fdb9c9d89480eb891a04f04ded4217583034fb59a7479d2d79e"
     },
     {
       "id": "saems",
@@ -34209,8 +34209,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "fb691d7f667abae6869f46f67763ca27a7467fa664042c72a0c488833ea06d8b",
-      "linked_sha256": "b5c1307b3b2546bac758b653eb3681b42b36cbb13488518a6de195c283783d89"
+      "object_sha256": "4b4d5cfafabdf87f30603202e60f87d95f04885c9d432d8a63f9a7f7a9a5d6a9",
+      "linked_sha256": "1fae1322c0c0730ae2f50fa8f9ba2d9a902818442fb65564f8ff31027f0e0b86"
     },
     {
       "id": "smix_restorefx2",
@@ -42156,8 +42156,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "13091d385516f121f4424c6c088f0f03e8e0029ee3e64f3e2afc52bb38b0d748",
-      "linked_sha256": "7adaa407ea64b925cbe1509f9a156d5350a07d328f768aa341a668146f690aef"
+      "object_sha256": "9c7cb1c233a3802592941c260dc774704fe45272395d4b47f96880b8d621c514",
+      "linked_sha256": "f798b292aee58745970904567248570bb60856dd02d4dc958e245ff5e5f03131"
     },
     {
       "id": "AIObject_updatetarget",
