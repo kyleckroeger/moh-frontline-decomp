@@ -4,8 +4,8 @@
 // the compartment's tree from its root). CCompartment, CTexture,
 // g_CptShadowBin, g_config and the shadow globals are named by the symbols
 // (g_config's 20-byte size too; its view must keep that size); the members
-// and the shadow-bin, draw-context, shadow-list, configuration and tree views
-// are inferred from offsets, and the class is a non-virtual view. The rest of the file is not part of this
+// and the shadow-bin, draw-context, shadow-list and configuration views
+// are inferred from offsets; the class is CCompartment.h's. The rest of the file is not part of this
 // unit.
 class CTexture;
 class CPTNode;
@@ -28,11 +28,6 @@ extern ConfigView g_config;
 extern bool g_bShadowSet;
 extern CCharacterShadow* g_pCurrentShadow;
 
-struct CompartmentTreeView {
-    unsigned char unknown00[32];
-    CPTNode* root;
-};
-
 struct CptShadowBinView {
     unsigned char unknown00[32];
     CTexture* texture;
@@ -40,19 +35,9 @@ struct CptShadowBinView {
 
 extern CptShadowBinView g_CptShadowBin;
 
-class CCompartment {
-public:
-    bool IsVisible(CDrawContext&) const;
-    bool IsDrawEnabled() const;
-    static void SetShadowTexture(CTexture&);
-    void DrawShadows(CDrawContext&);
-    void DrawNodeShadows(CPTNode&, CCharacterShadow&);
+#include "game/CPTFile.h"
+#include "game/CCompartment.h"
 
-    unsigned char unknown00[88];
-    CompartmentTreeView* m_tree;
-    unsigned char unknown5c[4];
-    bool m_drawEnabled;
-};
 
 bool CCompartment::IsVisible(CDrawContext&) const {
     return true;
@@ -72,7 +57,7 @@ void CCompartment::DrawShadows(CDrawContext& context) {
         for (CCharacterShadow** it = shadows->m_data; it != shadows->m_data + shadows->m_size; it++) {
             g_bShadowSet = false;
             g_pCurrentShadow = *it;
-            DrawNodeShadows(*m_tree->root, **it);
+            DrawNodeShadows(*m_header->m_nodes, **it);
         }
     }
 }

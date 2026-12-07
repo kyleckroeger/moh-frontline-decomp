@@ -121,22 +121,27 @@
     "ConstrainVelocity__10ISceneNodeFv": "0x8001aeb8",
     "Destroy__13IDestructibleFv": "0x8001b054",
     "Draw__10ISceneNodeFR12CDrawContext": "0x8001aec8",
+    "Draw__12CCompartmentFR12CDrawContext": "0x80074cc8",
     "GetAIDoodad__10ISceneNodeCFv": "0x8001b038",
     "GetAIDoodad__10ISceneNodeFv": "0x8001b040",
     "GetAttachedLight__10ISceneNodeCFv": "0x8001b04c",
     "GetCollisionId__10ISceneNodeCFv": "0x8001af6c",
     "GetForward__10ISceneNodeCFR8CVector3": "0x8001af2c",
     "GetLocalBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType": "0x8001aecc",
+    "GetLocalBoundingVolume__12CCompartmentCFQ210ISceneNode11EVolumeType": "0x80076f58",
     "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00",
     "GetRightward__10ISceneNodeCFR8CVector3": "0x8001af14",
     "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
     "GetTMLocalToWorld__10ISceneNodeCFR7CMatrix": "0x8001aedc",
     "GetUpward__10ISceneNodeCFR8CVector3": "0x8001af44",
     "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType": "0x8001aed4",
+    "GetWorldBoundingVolume__12CCompartmentCFQ210ISceneNode11EVolumeType": "0x80076f60",
     "HandleBulletCollision__10ISceneNodeFP7CBulletRC10CCollision": "0x8001af84",
     "Ident__7CMatrixFv": "0x8008f1b0",
     "IsDrawEnabled__10ISceneNodeCFv": "0x8001af64",
+    "IsDrawEnabled__12CCompartmentCFv": "0x80074c10",
     "IsVisible__10ISceneNodeCFR12CDrawContext": "0x8001af5c",
+    "IsVisible__12CCompartmentCFR12CDrawContext": "0x80074c08",
     "MarkForDestruction__8ISubjectFi": "0x800d8148",
     "OnCollision__10ISceneNodeFRC10CCollision": "0x8001aec0",
     "SetAttachedLight__10ISceneNodeFP6CLight8CVector3": "0x8001b048",
@@ -230,5 +235,8 @@
     "__dt__10ISceneNodeFv",
     "__dt__13IDestructibleFv",
     "__vt__10ISceneNode"
+  ],
+  "file_duplicates": [
+    "__vt__12CCompartment"
   ]
 }

@@ -65,10 +65,8 @@ extern ShadowConfigView g_config;
 #include "game/CTexture.h"
 
 
-class CCompartment {
-public:
-    static void SetShadowTexture(CTexture&);
-};
+#include "game/CCompartment.h"
+
 
 ShapeFile* TLT_LoadFileFromLevelBigFile(const char*, int*);
 

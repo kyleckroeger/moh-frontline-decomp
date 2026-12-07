@@ -3478,3 +3478,18 @@ header's constructors they compile a __sinit, the (bg) pattern); font, particles
 _cpropertyparticlesystem_dtor (code or data bytes differ), motionblur (data layout), skybox (pool), compartment_init,
 compartment_renderbin_dtor, dmesh, particlesystem_register (no_compile: views with a priority constructor, int-typed
 links, a bins list).
+
+### CCompartment.h (hB11, 2026-12-07)
+New include/game/CCompartment.h (on ISceneNode.h and CCDBObject.h; 0x68, 8-aligned): the table's overrides from
+__vt__12CCompartment (destructor first, the key function; the weak bounding-volume getters declared only, decision
+(y): compartment_weak places them), every out-of-line member, and the data: +0x24 unknown24, +0x28 CCDBObject m_cdb,
++0x50 m_index (Init's first argument; world_object matches compartment indices on it and the texture-swap cache uses it
+as the row), +0x54 char* m_buffer (the streamed data world_object hands over), +0x58 CPTHeader* m_header (the tree; the
+root node is m_header->m_nodes), +0x5c CDB* m_database, +0x60 m_drawEnabled (IsDrawEnabled), +0x61 m_loaded.
+world_object's inferred GetCDBObject is declared inline and defined there (z3). Moved: compartment, compartment_ctor
+(now compiles the table: __vt__12CCompartment is a file duplicate in its stripped .data), compartment_initclass,
+compartment_nodeshadows, compartment_reset, compartment_texswap, mainloop_game, shadow, world_object (relabelled where
+needed; placeholder names data50.., m_swapSet, m_geometry, m_collision, m_name renamed).
+Left: compartment_draw (defines the file-.bss static g_GlobalCpt; with the header's constructor it compiles a __sinit,
+the (bg) pattern), compartment_sharedsize, _fastvec_tri, _init, _weak (their own CCDBObject, dwi::fast_vec and
+CTextureSwapCache views come first), Moh2 (question 17).

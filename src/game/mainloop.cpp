@@ -149,11 +149,8 @@ void DebugProfTimerRegister(int, char*, int);
 #include "game/CAnimDatabase.h"
 
 /* IDestructible's and ISceneNode's first virtuals (table order) */
-class CCompartment {
-public:
-    static void GlobalReset();
-    void Reset();
-};
+#include "game/CCompartment.h"
+
 
 #include "game/CWorldObject.h"
 

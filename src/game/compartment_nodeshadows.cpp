@@ -48,10 +48,8 @@ class CRenderBin;
 extern CRenderList* g_pRenderList;
 extern CRenderBin g_CptShadowBin;
 
-class CCompartment {
-public:
-    void DrawNodeShadows(CPTNode&, CCharacterShadow&);
-};
+#include "game/CCompartment.h"
+
 
 void CCompartment::DrawNodeShadows(CPTNode& node, CCharacterShadow& shadow) {
     if (node.m_visible && IntersectNode(node, &shadow)) {

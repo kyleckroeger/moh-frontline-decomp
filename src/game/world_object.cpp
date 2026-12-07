@@ -297,32 +297,9 @@ public:
 #include "game/CWorldVolume.h"
 
 
-class CCompartment : public ISceneNode {
-public:
-    CCompartment();
-    CCompartment(const CCompartment&);
-    virtual ~CCompartment();
-    virtual void Draw(CDrawContext&);
-    virtual IVolume* GetLocalBoundingVolume(EVolumeType) const;
-    virtual IVolume* GetWorldBoundingVolume(EVolumeType) const;
-    virtual bool IsVisible(CDrawContext&) const;
-    virtual bool IsDrawEnabled() const;
-    void DrawShadows(CDrawContext&);
-    void HandleExplosion(const CExplosion&);
-    void Init(int, char*, CPTHeader*, CDB*);
-    bool TextureSwapCollisionDisabled(int);
-    void TextureSwap(int);
-    static void LoadShared();
-    static int GetSharedSize();
-    CCDBObject* GetCDBObject() { return (CCDBObject*)GetLocalBoundingVolume((EVolumeType)0); }
+#include "game/CCompartment.h"
+inline CCDBObject* CCompartment::GetCDBObject() { return (CCDBObject*)GetLocalBoundingVolume((EVolumeType)0); }
 
-    unsigned char unknown24[44];
-    int m_index;
-    char* m_buffer;
-    unsigned char unknown58[8];
-    bool m_active;
-    bool m_loaded;
-} __attribute__((aligned(8)));
 
 /* inferred: the extent record a scene node's words +0x0c..+0x18 point at */
 struct WorldBoundView {
@@ -646,7 +623,7 @@ void CWorldObject::ServiceDataStreamer(float dt) {
                 CCompartment* compartment = &node->m_data;
                 request->m_data.m_buffer = compartment->m_buffer;
                 request->m_data.m_reuse[0] = true;
-                compartment->m_active = false;
+                compartment->m_drawEnabled = false;
                 CCDBObject* object = (CCDBObject*)compartment->GetLocalBoundingVolume((EVolumeType)0);
                 m_volume.RemoveSubVolume(*object);
                 done = true;

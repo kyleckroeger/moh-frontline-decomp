@@ -18,9 +18,8 @@
 // header's bin arrays (+8/+12, +16/+20) and the unlink inline are inferred
 // views, and only the virtuals these functions need are declared. The bin
 // lists and the cache are file-local in the original and declared extern
-// here. CCompartment declares one of its own virtual functions (defined
-// elsewhere; the result type is not known) first so its global virtual table
-// is not emitted here. ISceneNode's destructor is inline and its table weak
+// here. CCompartment's destructor is its key function, so its table is
+// compiled here too; the original's copy is elsewhere (a file duplicate). ISceneNode's destructor is inline and its table weak
 // in the original, so the compiler's copies are weak duplicates, linked to
 // the original copies.
 class CDB;
@@ -86,38 +85,24 @@ static inline void UnlinkBins(CCptBinList& list, CCptBin* first, int count) {
     first->m_prev = 0;
 }
 
-class CCompartment : public ISceneNode {
-public:
-    virtual void Draw(CDrawContext&); /* result type not known */
-    virtual ~CCompartment();
-    CCompartment(const CCompartment&);
-    CCompartment();
+#include "game/CCompartment.h"
 
-    unsigned char unknown24[4];
-    CCDBObject m_cdb;
-    int data50;
-    int data54;
-    CPTHeader* data58;
-    int data5c;
-    bool data60;
-    bool data61;
-};
 
 CCompartment::~CCompartment() {
-    if (data58) {
-        if (data58->m_simple)
-            UnlinkBins(g_CptSimpleBin, (CCptBin*)(CCPTMatBin*)data58->m_simple, data58->m_numSimple);
-        if (data58->m_alpha)
-            UnlinkBins(g_CptSimpleAlphaBin, (CCptBin*)(CCPTMatBin*)data58->m_alpha, data58->m_numAlpha);
-        g_TextureSwapCache.m_rows[data50] = 1;
+    if (m_header) {
+        if (m_header->m_simple)
+            UnlinkBins(g_CptSimpleBin, (CCptBin*)(CCPTMatBin*)m_header->m_simple, m_header->m_numSimple);
+        if (m_header->m_alpha)
+            UnlinkBins(g_CptSimpleAlphaBin, (CCptBin*)(CCPTMatBin*)m_header->m_alpha, m_header->m_numAlpha);
+        g_TextureSwapCache.m_rows[m_index] = 1;
     }
 }
 
 CCompartment::CCompartment(const CCompartment& other)
-    : m_cdb(other.m_cdb), data50(other.data50), data54(other.data54), data58(other.data58), data5c(other.data5c),
-      data60(other.data60), data61(false) {
+    : m_cdb(other.m_cdb), m_index(other.m_index), m_buffer(other.m_buffer), m_header(other.m_header), m_database(other.m_database),
+      m_drawEnabled(other.m_drawEnabled), m_loaded(false) {
 }
 
 CCompartment::CCompartment()
-    : m_cdb(0), data50(-1), data54(0), data58(0), data5c(0), data60(true), data61(false) {
+    : m_cdb(0), m_index(-1), m_buffer(0), m_header(0), m_database(0), m_drawEnabled(true), m_loaded(false) {
 }

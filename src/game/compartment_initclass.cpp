@@ -14,10 +14,8 @@ class CRenderBin;
 
 class CScreen;
 
-class CCompartment {
-public:
-    static void InitClass(CRenderList*, CScreen*);
-};
+#include "game/CCompartment.h"
+
 
 extern CRenderList* g_pRenderList;
 extern CScreen* g_pScreen;

@@ -44,20 +44,8 @@ extern CTextureSwapCache g_TextureSwapCache;
 #include "game/CCDBObject.h"
 
 
-class CCompartment {
-public:
-    void Reset();
-    static void GlobalReset();
-    void Init(int, char*, CPTHeader*, CDB*);
-    void Init();
+#include "game/CCompartment.h"
 
-    unsigned char unknown00[40];
-    CCDBObject m_collision;
-    int m_swapSet;
-    char* m_name;
-    CPTHeader* m_header;
-    CDB* m_database;
-};
 
 void CCompartment::Reset() {
     for (int i = 0; i < m_header->m_numSwaps; i++) {
@@ -72,11 +60,11 @@ void CCompartment::GlobalReset() {
     g_TextureSwapCache.Clear();
 }
 
-void CCompartment::Init(int swapSet, char* name, CPTHeader* header, CDB* database) {
-    m_swapSet = swapSet;
-    m_name = name;
+void CCompartment::Init(int index, char* buffer, CPTHeader* header, CDB* database) {
+    m_index = index;
+    m_buffer = buffer;
     m_header = header;
     m_database = database;
-    m_collision.Init(m_database);
+    m_cdb.Init(m_database);
     Init();
 }
