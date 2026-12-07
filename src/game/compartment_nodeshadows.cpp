@@ -8,58 +8,24 @@
 // as well; their original copies are placed by compartment_intersect and
 // compartment_volbox. The file name is this project's; the original record
 // is compartment.cpp. The functions and classes are named by the mangled
-// symbols; the node layout (basis, centre, children, item list, visible bit),
-// the render-list call and the views are inferred (as in
-// compartment_intersect.cpp). DrawNodeShadows inlines IntersectNode, which
+// symbols; the volume classes and the shadow are the shared headers
+// (IVolume's weak copies are weak duplicates); the node layout (basis,
+// centre, children, item list, visible bit), the render-list call and the
+// compartment view are inferred (as in compartment_intersect.cpp). DrawNodeShadows inlines IntersectNode, which
 // the image places after it, so this unit is compiled with deferred
 // inlining. The rest of the file is in other units.
 #include "game/CCollision.h"
 
 
-/* Inferred: CVector3 copied as two doubles. */
 
 
 #include "game/CVector3.h"
 
 
-struct VECTOR3VIEW {
-    float x;
-    float y;
-    float z;
-} __attribute__((aligned(16)));
-
-#include "game/IVolume.h"
-
-
-class CVolBox : public IVolume {
-public:
-    virtual IVolume* Create() const;
-    virtual ~CVolBox();
-    CVolBox() {}
-    int TestCollision(const CVolBox&, CCollision&, bool) const;
-    void SetBasis(CVector3, CVector3, CVector3);
-    void SetCenter(CVector3);
-    void SetWidth(float);
-    void SetDepth(float);
-    void SetHeight(float);
-
-    float m_halfWidth;
-    float m_halfDepth;
-    float m_halfHeight;
-    VECTOR3VIEW m_basis[3];
-    VECTOR3VIEW m_center;
-};
+#include "game/CCharacterShadow.h"
 
 #include "game/CPTFile.h"
 
-class CCharacterShadow {
-public:
-    virtual bool IsDrawEnabled() const;
-    const CVolBox& GetBox() { return m_box; }
-
-    unsigned char unknown04[12];
-    CVolBox m_box;
-};
 
 static bool IntersectNode(CPTNode& node, CCharacterShadow* shadow) {
     CVolBox box;

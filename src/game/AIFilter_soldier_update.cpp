@@ -6,8 +6,10 @@
 // when flagged; then the move target given to the animation object: the
 // avoidance (+1672) or move target (+80) in modes other than 0 and 5, else
 // the +240 position when its flag allows), UpdateFromGameObject (the flags
-// kept and masked, the location, axes, velocity, speed (SDK sqrtf), upper
-// location and two more animation-object values read back; the axes are
+// kept and masked, the location, axes, velocity, speed (SDK sqrtf), the
+// soldier's aim position (the aim matrix's translation: the "upper
+// location") and aim offset read back (the game object's animation object is
+// a CSoldierObject here, cast at the two reads, ruling 5); the axes are
 // fetched a second time with the results unused, as in the original), then
 // CAIFilterSoldierObject's Update
 // (the AI object's Update, then UpdateToGameObject; the AI object's word at
@@ -38,37 +40,8 @@ class CAIFilterRealVector3;
 
 /* Inferred: the game object's animation object (table slots up to
    GetUpward, as in ISceneNode; members by offset). */
-class CAnimObject {
-public:
-    virtual void unknown008();
-    virtual void unknown00c();
-    virtual void unknown010();
-    virtual void unknown014();
-    virtual void unknown018();
-    virtual void unknown01c();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual void unknown028();
-    virtual void unknown02c();
-    virtual void unknown030();
-    virtual void unknown034();
-    virtual void unknown038();
-    virtual void unknown03c();
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
+#include "game/CSoldierObject.h"
 
-    float GetYaw() const;
-    void SetYaw(float);
-    void SetMoveTarget(const CVector3&);
-
-    unsigned char unknown0004[9156];
-    CVector3 m_velocity;
-    unsigned char unknown23d8[7096];
-    CVector3 m_upperLocation;
-    CVector3 m_unknown3fa0;
-};
 
 /* Inferred: the filter's game object (members by offset). */
 struct FilterGameObjectView {
@@ -234,14 +207,14 @@ void CAIFilterSoldierObject::UpdateFromGameObject() {
     ai->m_previousLocation[1] = y;
     ai->m_previousLocation[2] = z;
     ai->m_speed = sqrtf(ai->m_velocity[0] * ai->m_velocity[0] + ai->m_velocity[1] * ai->m_velocity[1] + ai->m_velocity[2] * ai->m_velocity[2]);
-    upper = game->m_animObject->m_upperLocation;
+    upper = ((CSoldierObject*)game->m_animObject)->m_aimMatrix.pos;
     position = upper;
     ai->SetUpperLocation((CAIFilterRealPosition&)position);
     game->m_animObject->GetRightward(rightward);
     game->m_animObject->GetForward(forward);
     game->m_animObject->GetUpward(upward);
     ai->m_unknown768 = ((FilterRecordView*)m_user)->m_value;
-    other = game->m_animObject->m_unknown3fa0;
+    other = ((CSoldierObject*)game->m_animObject)->m_aimOffset;
     position = other;
     ai->m_unknown738[0] = other.x;
     ai->m_unknown738[1] = other.y;

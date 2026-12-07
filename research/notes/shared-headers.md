@@ -2106,3 +2106,18 @@ library run-time records; 6 library units, CAnimated.h, anim_callback_weapon). L
   virtual inline, so the unit emits __vt__7IVolume, its RTTI (.sdata) and an 8-byte .sdata2 constant the original
   takes from elsewhere (IVolume's table is external there). Needs IVolume.h to declare one virtual out of line /
   placed per (y) (IVolume is not an hA class), then hearingvolume can move with view-only row/extent helpers.
+- hB6 batch 6: shadow and compartment_nodeshadows onto CCharacterShadow.h (on CVolBox.h): their CVolBox views
+  (VECTOR3VIEW basis/centre) and CCharacterShadow views are gone; shadow's owner view is ISceneNode (the world volume
+  cast to const CVolBox*, ruling 5; ISceneNode's weak GetWorldBoundingVolume is a weak duplicate), its box's m_value0c
+  is m_halfHeight, m_value68 is m_alpha. shadow keeps its camera view (CCamera is hA's). CVolSphere.h gains the inline
+  operator new (DWI_alloc flags 1024) and the placement form, as CVolBox.h (animated_volume's and sphere's views
+  have it; the objcreate_* units call the placement form); animated_volume onto CVolSphere.h. header_change on
+  CVolSphere.h: 121 users verified.
+- hB6 batch 6: player_weapon_object onto CPlayerWeaponObject.h (its constructor clears CAnimObject's data24..2c,
+  m_localVolume3..m_worldVolume, m_script, m_collisionId = -1 and m_weapon, m_scopeSprite, m_crosshair,
+  m_unknown30f4); AIFilter_soldier_update onto CSoldierObject.h (its CAnimObject view's +0x3f90 "upper location" is
+  the soldier's m_aimMatrix.pos, +0x3fa0 m_aimOffset; cast at the two reads, ruling 5).
+- objcreate_german (not moved): after hA8's BSGO_Basic landing it compiles against CWeapon.h, but CStaticObject.h
+  declares `void BSObjectTriggerEvent(...)` while bsobject.cpp defines it `bool` and german tests the result (left to
+  hA8, the header's owner). Its move is ready: SelectFirstWeapon = SwitchWeapon(0); the aim view = 
+  m_doodad.m_soldier with SetAimDirection/SetAimPitchLimits/SetAimYawLimits over m_aimOffset and +0x3fb0 float[4].

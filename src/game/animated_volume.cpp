@@ -16,12 +16,12 @@
 // location-collision data and map, boxes stale), the destructor and the
 // constructor. The file owns __vt__15CAnimatedVolume and the RTTI records of
 // IVolume, CVolSphere and CAnimatedVolume. The classes come from the mangled
-// symbols; IVolume's virtual functions are declared in the order of
-// __vt__7IVolume (CAnimatedVolume adds the CCSGVolume test); the members, the
-// collision and contact views, the location-collision data and map layouts,
-// the object view (placeholder virtuals before slot +60, bones at +3904), the
-// inline helpers, the inline class operator new (DWI_alloc with no name and
-// flag 1024) and the result codes are inferred. The volume pointer assigned
+// symbols; IVolume and CVolSphere are the shared headers (CVolSphere.h's
+// inline operator new: DWI_alloc with no name and flag 1024; CAnimatedVolume
+// adds the CCSGVolume test); the members, the collision and contact views,
+// the location-collision data and map layouts, the object view (placeholder
+// virtuals before slot +60, bones at +3904), the inline helpers and the
+// result codes are inferred. The volume pointer assigned
 // inside the sphere call is what keeps 'this' in the original's register.
 // Compiled with deferred inlining (Create inlines the constructor defined at
 // the end), so the functions are written in reverse image order.
@@ -70,31 +70,8 @@ public:
 #include "game/CVolFiber.h"
 
 
-class CVolSphere : public IVolume {
-public:
-    CVolSphere() {}
-    virtual ~CVolSphere();
-    static void* operator new(unsigned long size) { return DWI_alloc(0, size, 1024); }
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolBox&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolSphere&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolCapsule&, CCollision&, bool) const;
-    virtual int TestCollision(const CCDBObject&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolFiber&, CCollision&, bool) const;
-    virtual int TestCollision(const CAnimatedVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CWorldVolume&, CCollision&, bool) const;
-    virtual int TestCollision(CVector3, CCollision&, bool) const;
-    virtual int TestCollision(const CLine3&, CCollision&, bool) const;
-    virtual int TestCollision(const CPlane&, CCollision&, bool) const;
-    virtual int TestCollision(const CTriangle&, CCollision&, bool) const;
+#include "game/CVolSphere.h"
 
-    virtual bool TestVisibility(CDrawContext&) const;
-    virtual void GetExtents(CVector3&, CVector3&) const;
-
-    unsigned char unknown04[28];
-};
 
 #include "game/CVolBox.h"
  /* it holds 8-aligned vectors */

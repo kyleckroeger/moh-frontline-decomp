@@ -15,8 +15,14 @@
 
 class CCSGVolume;
 
+void* DWI_alloc(const char*, int, int);
+
 class CVolSphere : public IVolume {
 public:
+    // The views' inline operator new (DWI_alloc, flags 1024; no symbol in the original), as CVolBox.h: animated_volume,
+    // sphere.
+    static void* operator new(unsigned long size) { return DWI_alloc(0, size, 1024); }
+    static void* operator new(unsigned long, void* place) { return place; }
     // View-only inline constructor (no symbol; ruling 11): inferred from explosion_dtor (CExplosion's m_sphere)
     CVolSphere() {}
     CVolSphere(CVector3 center, float radius) : m_radius(radius), m_center(center) {}

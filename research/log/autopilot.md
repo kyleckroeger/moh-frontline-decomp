@@ -3104,3 +3104,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-06 [port hA8] BSGO_Basic ctor; bsbifunc_random, objcreate_german/_collvol/_swap/_thrown, thrown_obj, weapon, thrownbullet onto BSGO_Basic.h; image identical
 - 2026-12-06 hB6: m_singleAnimEndsEvent; bsbifunc_animevent, anim_callback_finish onto CAnimObject.h; shadow, compartment_nodeshadows onto IVolume.h.
 - 2026-12-06 [port hA8] player_ctor onto BSGO_Player.h; CPlayerObject m_scriptObject typed BSGO_Player; image identical
+- 2026-12-06 hB6: shadow, compartment_nodeshadows onto CCharacterShadow.h; animated_volume onto CVolSphere.h (operator new); player_weapon_object onto CPlayerWeaponObject.h; AIFilter_soldier_update onto CSoldierObject.h.

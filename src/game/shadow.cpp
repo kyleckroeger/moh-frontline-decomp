@@ -15,10 +15,13 @@
 // +540.. in steps of 8) and makes it the compartments' shadow texture. The
 // classes, functions and globals are named by the symbols (the globals are
 // file-local in the original and declared extern here, except g_texture);
-// the members, the resource, configuration, owner, camera and list views
-// and the meaning of the first values are inferred (the configuration view's
-// size only keeps it out of the small-data area). CCharacterShadow has no base class (its RTTI
-// record lists none); the vtable follows __vt__16CCharacterShadow. InitClass,
+// the classes are game/CCharacterShadow.h (on CVolBox.h; IVolume's and
+// ISceneNode's weak copies are weak duplicates, and IVolume's weak table's
+// RTTI record is parked as a stripped .sdata object); the resource,
+// configuration, camera and list views and the meaning of the first values
+// are inferred (the configuration view's size only keeps it out of the
+// small-data area). CCharacterShadow has no base class (its RTTI record lists
+// none). InitClass,
 // after them, is empty, and the file's static initialiser is empty too (it
 // constructs g_texture, whose inline constructor does nothing; the source is
 // named shadow.cpp because the initialiser's name comes from it, and the unit
@@ -40,41 +43,8 @@ namespace std {
 #include "game/IVolume.h"
 
 
-class CVolBox : public IVolume {
-public:
-    CVolBox() {}
-    virtual ~CVolBox();
-    CVolBox& operator=(const CVolBox&);
-    float GetWidth() const;
-    float GetDepth() const;
-    void SetWidth(float);
-    void SetHeight(float);
-    void SetDepth(float);
-    void SetCenter(CVector3);
-
-    unsigned char unknown04[8];
-    float m_value0c;
-    unsigned char unknown10[48];
-    CVector3 m_center;
-} __attribute__((aligned(8)));
-
-/* inferred: the owner's world bounding volume (ISceneNode slot +56) */
-class ShadowOwnerView {
-public:
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual const CVolBox* GetWorldBoundingVolume(int) const;
-};
+#include "game/ISceneNode.h"
+#include "game/CCharacterShadow.h"
 
 /* inferred: the camera's position (ISceneNode slot +64) */
 class ShadowCameraView {
@@ -141,22 +111,6 @@ extern float g_zDeltaMin;
 extern float g_zDeltaMax;
 static CTexture g_texture;
 
-class CCharacterShadow {
-public:
-    CCharacterShadow();
-    virtual ~CCharacterShadow();
-    static void InitClass();
-    virtual void Draw(CDrawContext&);
-    virtual bool IsDrawEnabled() const;
-
-    unsigned char unknown04[12];
-    CVolBox m_box;
-    bool m_drawEnabled;
-    unsigned char unknown61[3];
-    ShadowOwnerView* m_owner;
-    float m_value68;
-    float m_value6C;
-};
 
 __declspec(weak) bool CCharacterShadow::IsDrawEnabled() const {
     return m_drawEnabled;
@@ -167,7 +121,7 @@ void CCharacterShadow::Draw(CDrawContext& context) {
         return;
     if (!IsDrawEnabled())
         return;
-    const CVolBox* volume = m_owner->GetWorldBoundingVolume(3);
+    const CVolBox* volume = (const CVolBox*)m_owner->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
     m_box = *volume;
     CVector3 centre = m_box.m_center;
     CVector3 camera;
@@ -179,8 +133,8 @@ void CCharacterShadow::Draw(CDrawContext& context) {
     float distance = sqrtf(dx * dx + dy * dy + dz * dz);
     if (distance >= g_FadeDistance)
         return;
-    m_value6C = m_value68 * (g_ShadowAlpha * (1.0f - distance / g_FadeDistance));
-    float bottom = m_box.m_value0c;
+    m_value6C = m_alpha * (g_ShadowAlpha * (1.0f - distance / g_FadeDistance));
+    float bottom = m_box.m_halfHeight;
     m_box.SetWidth(g_ShadowScale * m_box.GetWidth());
     m_box.SetDepth(g_ShadowScale * m_box.GetDepth());
     m_box.SetHeight(g_ProjectionDistance);
@@ -203,7 +157,7 @@ CCharacterShadow::~CCharacterShadow() {
 CCharacterShadow::CCharacterShadow() {
     m_drawEnabled = true;
     m_owner = 0;
-    m_value68 = 1.0f;
+    m_alpha = 1.0f;
     m_value6C = 0.0f;
     if (!g_pImageData) {
         g_pImageData = TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTSettingsResource, TLT_FindNextResourceByType((TLTResourceID)11, 0))->shadowImage.value, 0);

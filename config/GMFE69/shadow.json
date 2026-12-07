@@ -57,7 +57,7 @@
       "type": 1,
       "linked_size": 52,
       "stripped_objects": [
-        "@93"
+        "@108"
       ]
     },
     {
@@ -67,7 +67,7 @@
       "type": 1,
       "linked_size": 48,
       "stripped_objects": [
-        "@94"
+        "@109"
       ]
     },
     {
@@ -180,7 +180,8 @@
     "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb": "0x8001c0fc",
     "TestVisibility__7IVolumeCFR12CDrawContext": "0x8001c12c",
     "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix": "0x8001c0c8",
-    "__dt__7IVolumeFv": "0x8001c078"
+    "__dt__7IVolumeFv": "0x8001c078",
+    "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType": "0x8001aed4"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -228,6 +229,7 @@
   "weak_duplicates": [
     "Create__7IVolumeCFv",
     "GetExtents__7IVolumeCFR8CVector3R8CVector3",
+    "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",
     "TestCollision__7IVolumeCF8CVector3R10CCollisionb",
     "TestCollision__7IVolumeCFRC10CCDBObjectR10CCollisionb",
     "TestCollision__7IVolumeCFRC10CVolSphereR10CCollisionb",
