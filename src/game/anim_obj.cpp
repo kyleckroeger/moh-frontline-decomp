@@ -261,15 +261,17 @@ CAnimObject::~CAnimObject() {
     }
 }
 
-void CAnimObject::SetAnimationState(unsigned short state, float time, long value, void* data) {
+long CAnimObject::SetAnimationState(unsigned short state, float time, long value, void* data) {
     unsigned short next;
-    if (m_skinned.SetAnimationState(state, time, next, value, data) == 0xf0f0f0f0) {
+    long result = m_skinned.SetAnimationState(state, time, next, value, data);
+    if (result == 0xf0f0f0f0) {
         QueueAnimationState(state, time, value, data);
-        m_skinned.SetAnimationState(next, time, next, value, data);
+        result = m_skinned.SetAnimationState(next, time, next, value, data);
     } else {
         m_queued = false;
     }
     m_finishPending = false;
+    return result;
 }
 
 void CAnimObject::QueueAnimationState(unsigned short state, float time, long value, void* data) {

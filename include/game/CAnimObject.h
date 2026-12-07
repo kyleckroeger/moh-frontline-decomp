@@ -114,7 +114,7 @@ public:
     void SetMoveTarget(const CVector3&);
     bool FinishAnimationState(long, bool);
     void QueueAnimationState(unsigned short, float, long, void*);
-    void SetAnimationState(unsigned short, float, long, void*);
+    long SetAnimationState(unsigned short, float, long, void*); // m_skinned's result (bsbifunc_anim tests it; decision (af))
     void BindLocationCollision(CObjLocationCollisionData*, CObjLocationCollisionMap*);
 
     CVector3 GetUp() const { return m_tm.up; }

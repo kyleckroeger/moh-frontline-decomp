@@ -2157,3 +2157,8 @@ Left (details and helpers in scratch/port1/hB6/notes.md):
   build to root a file-local function strip_unused drops) wait on policy/tools.
 - The rest of item 6 (IVolume/CVolBox/CVolSphere/CAnimObject/CCDBObject/CBullet/CParticleSystem views) sits in
   units that also keep own CVector3/CMatrix/ISceneNode/... views: hA side first.
+- hB7 batch 1 (decision (af)): CAnimObject::SetAnimationState is declared `long` in CAnimObject.h and anim_obj's body
+  returns m_skinned's result (the first call's, or the second's when it queued): the original leaves exactly that in r3,
+  so the `return` is byte-identical (anim_obj relabelled; header_change on CAnimObject.h: 61 users verified). No PC
+  hazard left. bsbifunc_anim onto CAnimObject.h (its +0x2458/+0x2459 flags are m_movePending/m_useTranslation; the
+  weak GetScriptObject comes from the header's inline).

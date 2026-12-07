@@ -507,7 +507,7 @@
     "src/game/anim_callback_finish.cpp": "b66ad463bc987187d9ca9af24a8aa4386302bb31cc329e857676aaeed762067a",
     "src/game/anim_callback_init.cpp": "6974b7546540b2f7d7d9f42a16e29df3bded2b7f76e6f5b21d4fbb61e4d27085",
     "src/game/anim_callback_weapon.cpp": "ad0d19ad9d7570c29a8547c0ddff0d1cd681339029440d9afc9e7b39c89d5211",
-    "src/game/anim_obj.cpp": "028af107cf101bfa25ead5c966e5f90e226c2c35a8e8d9394312c570b7fe0443",
+    "src/game/anim_obj.cpp": "9431bcf6121a7a6b9a2b153f53a0e172ad830f886cf67d2173dff75937316716",
     "src/game/animated.cpp": "77a63ca3b1883711fcbfc9aba1effc4d51642323cc785d5736e3e7bfd233f3a4",
     "src/game/animated_volume.cpp": "ccf77eafca7c0ee91753b473ef4d78eab557eb4189e76d94dc592f9229e5fbc0",
     "src/game/animchan.cpp": "be8bebc811562b383fc84b66f623044fe46d79e3bb7fc26d40d7368ea6738ccf",
@@ -548,7 +548,7 @@
     "src/game/bsbifunc_aistatus.cpp": "63daa45890ff44cc23a8792cd13e564c8ceaa7483f2fa21f943f720162453ff1",
     "src/game/bsbifunc_ambselect.cpp": "a7f1e9a9863c580afc385df5f51d20f8605f72a0210c6883006192a0518e4d45",
     "src/game/bsbifunc_ammo.cpp": "15d1accd90e5044832e5e1a569d59183675b2e901119c84380f75a5bea0b3867",
-    "src/game/bsbifunc_anim.cpp": "3df272c092276f68b5971ad509c0b994bdada16801f29554cbef7349719a6514",
+    "src/game/bsbifunc_anim.cpp": "9652cd3f91d0dd30c4343bc215546dab3025bd10816baba4af389164abb44ad9",
     "src/game/bsbifunc_animevent.cpp": "69476908f1920b65fa7ad9c35f35dcf7a5a11d606f22a3268853527352c74a32",
     "src/game/bsbifunc_appendprompt.cpp": "31675787bfc2917c1b6707dc5f96805000cdb97fe21ad71500c82e442cf1095c",
     "src/game/bsbifunc_astar.cpp": "e5358965fcf75a10c0e5862f4fd1b9c14c8e027f3c95aa7b682f633b24b9f518",
@@ -1293,7 +1293,7 @@
     "include/game/CAISoldierDoodad.h": "b46fb97e261277713b61af3361f437639abe0f6c62b04a25f2ab42538e99ce14",
     "include/game/CAISplinePathTraversal.h": "f466cdfebec8f92dcf96106fb19763cefd4bb2449621e4ba4d0e6dd2587682c8",
     "include/game/CAnimMorph.h": "734fa1eb14a1c38901b027c46a5d20d56b3ea166a9dee01014ba59985c06716e",
-    "include/game/CAnimObject.h": "87de3f0b7a79deeed297ce36b1450170783beebc354166d4d0f019e04dd48083",
+    "include/game/CAnimObject.h": "62222fb8817193ffb263597aacc3ac8e18a47a710d8195d52e97cba3c04c62d2",
     "include/game/CAnimSkinned.h": "85bb704810d7b8808644cd6cfa6a56a421d2b570a78a6ba55b8db62ad2b8f440",
     "include/game/CAnimated.h": "f7464a789bba13eb121f4997b4b36bb4bd6f746eec7aa26e6435912ddba84888",
     "include/game/CAnimatedPlayer.h": "affce4c08a0f7bcaf5b6d6517f9443233fa5e21272a258dee6160333a52f8c8e",
@@ -1767,7 +1767,7 @@
     "config/GMFE69/anim_callback_finish.json": "2a60e453e8652d67460a4f573dd12f51af3f512960636b30dd5ecd047fa28d04",
     "config/GMFE69/anim_callback_init.json": "a11363e6803bfae29c9061a5c95cdb4196e950c421410d06d6968d425f2b79e4",
     "config/GMFE69/anim_callback_weapon.json": "9ddad1234b8df0eece96e0de19ae45fea90b19d946f76afe6cb959a1c8d9ef85",
-    "config/GMFE69/anim_obj.json": "2793c01082f22bac4ef2b0a772a3dadccf8c66cc1de607560d6527a76d1800cd",
+    "config/GMFE69/anim_obj.json": "f06105967364dc16ac8a11a4285f538f1930506593a12169ab575020343ad193",
     "config/GMFE69/animated.json": "4f942453b5cbeb0c2f2eb139660c3bf9632baf3b5c9e6ac27680eb75c17ae43f",
     "config/GMFE69/animated_volume.json": "380f35d03b3bdb9e4ea891af100d5bc3d8df105b15b902831f0b302304b6c57a",
     "config/GMFE69/animchan.json": "073fbf5c046715ae4a8f1ae061bb106f500ab736052a44f17e7436c55fa83836",
@@ -17785,8 +17785,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "631281758431748986625f5f37110916eb8428632afd96c805c9767b17c31b00",
-      "linked_sha256": "7d58bb383dc806a7d6eaf88a92f9eb00c08d63cf3e30063618df24eaf12d40f1"
+      "object_sha256": "3d392440400691f966e5a9b6b3a0099a807ade099a43d97427038da70379902a",
+      "linked_sha256": "97fbacd2b205db69a5039f25824cc629c26a11d9932307e1d93fb24f80938684"
     },
     {
       "id": "dmrender",
@@ -29969,8 +29969,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "109874be7d475315cb221cded8819cea36ddcc06238cc0215c9dd057423ae8a9",
-      "linked_sha256": "846f777ccc8710d82d6c3fa43ffc1517e2718ab948cce84afd83d7365e656b85"
+      "object_sha256": "34acc05017ae2f925bd848da3acf2b88af15d8d60f73f6112805ef632c7d6b4a",
+      "linked_sha256": "be10a4bbb8e68f2b22aecd6c152cd25c0764775b0ed0e5ae4f09985a5859dd96"
     },
     {
       "id": "AIObject_spline",
