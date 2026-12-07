@@ -878,7 +878,7 @@
     "src/game/texpack.cpp": "3759cc52e9800f2d80cad8c265d439a190a3c1a5c78db59594deae9b6ef81c71",
     "src/game/texture_load.cpp": "eb55ec98066b5eb53883538b6548637700020f06e0ce253815c1f2cea4b455e2",
     "src/game/thrown_obj.cpp": "6310052681f92bd9df36891f5bcee6750f3c4918a901a5c6e4ed05384f0fd32e",
-    "src/game/thrownbullet.cpp": "8e0268d5cb1eb87fc446a3856ae8977a3b69fe3b240a50512c27aab56519073b",
+    "src/game/thrownbullet.cpp": "1c62ce7690de2edabb64cb523a673d4af9f8f629acdd092292579811d1f11f52",
     "src/game/toilet.cpp": "2b2a5b21a68cbf4ad8d7804ce0c3ec431a71d59904d0e810ec8fee3e554836cc",
     "src/game/toilet_hashmap.cpp": "72018d6bdef6dc6c9c8678545711107cd8c2ed9a1357d5a4237e62b90f42a4a0",
     "src/game/trig.cpp": "d1a822fa510ed8a71d640bd7ae13dd8648de829126e077e09d336089f0c3bf0b",
@@ -2482,7 +2482,7 @@
     "config/GMFE69/texture_load.json": "767bbdcd53614d75c70341ba0d54568e320484c214c46c050220fef155fb6bda",
     "config/GMFE69/threads.json": "f26a7168b5a4408b9a5dc10c6ffae26439c0d0cd57d8c3006d2526d1187abcd5",
     "config/GMFE69/thrown_obj.json": "c940e80941b1c3e62489ef1819348c484ab13881d25ca52e79df6e58d44e03c3",
-    "config/GMFE69/thrownbullet.json": "4ac959a8bbc3d36fead710a7a1367e383ff7f9aeb196e5b5023931acc4c9decf",
+    "config/GMFE69/thrownbullet.json": "46232fb3344e1279dfadfe6ac029f038b1b5d34861044ac3b3d2b1b65f7fa2f4",
     "config/GMFE69/timer.json": "29dff8334d46b5c7095565da1b151cc8e5efecb58bbfc1c83e1567a91566291d",
     "config/GMFE69/timerthread.json": "be318648e02493129ea7657e09f461b0c94e6a018956dec7cabe8a62122c9616",
     "config/GMFE69/toilet.json": "130f76a93923ea9f4d1a0d9685d3dce405141e80e089416217902023d63ca6f2",
@@ -19622,8 +19622,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "1bdf3656a347940d403ea5f31687cf42ca2e80d7a66e477fd41295acffc6dc19",
-      "linked_sha256": "9abfba1e838aff4d08e5531e29516a6e25e42dedf582a55e1a874e03430c4433"
+      "object_sha256": "b9882ecd40a80fa83e63ff1136e8b6e4cc8ece3ca8c74f52a78d45e9fa98eb34",
+      "linked_sha256": "b1300ee5ee8b97dae6d862eab80ced4c76ddb4a7c1ddf3bcec8a99612039f740"
     },
     {
       "id": "projectilebullet",

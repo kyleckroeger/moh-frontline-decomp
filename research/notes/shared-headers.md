@@ -4132,3 +4132,24 @@ forward-declare the class.
 - projectilebullet onto CMatrix.h: CMatrix's 16-byte alignment makes the unit's CBullet view 0xa0 bytes, so its
   CProjectileBullet view's leading padding becomes `unknown0a0[4]` (as CBullet.h says: derived members from +0xa4);
   stripped labels renumbered (fixweak).
+
+### thrownbullet onto IMovingSceneNode.h and SClsnContact.h (hA17, 2026-12-07)
+Its private IMovingSceneNode copy (and the `#define GAME_IMOVINGSCENENODE_H` guard trick) and its SClsnContact view
+(m_normalX/Y/Z) are gone: the contact's normal is the header's `m_normal`. Labels renumbered (fixweak). VERIFIED.
+CVolFiber.h and CPublisher.h moves compile the same code but bring a weak ~CLine3 (original copy 0x8001c5d0, elsewhere:
+a weak duplicate under (ab)) whose extab entries fixweak can't map; not landed.
+
+### Measured, not landed (hA17, 2026-12-07)
+- player onto CThrownBullet.h (CBullet's `GetDamageType` is the header's GetScriptBulletType): the code is the same
+  (fcmp's 8 "differing" functions are relocations only), but six inline CBullet virtuals become weak copies
+  (GetForward, GetFiredBy, GetDamage, GetScriptBulletType, AsThrown, AsProjectile; the original's at
+  0x800950a4..0x800950e8, outside player.cpp: weak duplicates under (ab)) and relabelling then fails with "Cannot
+  strip an object present in the target" (@2335). Needs a hand relabel of player.json's extab labels.
+- player_weapon_object_init: its view's `AttachMeshView* m_mesh` at +0xce4 is CAnimated::m_skeleton (CAnimSkinned at
+  +0x30, skeleton at +0xcb4), read as an attach-point table (count, points[i].name/.bone/.matrix): CharSkel.h would
+  need that view of the skeleton record; plus m_scale/m_finished names.
+- world_volume onto DwiContainers.h: besides the two-argument push_back (a different body: tail read first, a
+  null-checked placement new), CWorldVolume's constructor differs (the view's list default constructor stores its
+  head through a `self` copy). Both would be new header members; not tried further.
+- box_testtriangle onto CVector3.h: CVolBox::TestCollision(CPlane) 842 lines, -16 B. alarm, bsbifunc_getobjinfo:
+  CAIFilterRealPosition views derived from CVector3 (alarm calls the default constructor out of line).

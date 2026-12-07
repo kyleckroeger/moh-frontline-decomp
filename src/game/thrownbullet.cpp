@@ -15,23 +15,14 @@
 // Inferred, not in any mangled name: the data members (named by offset or role), the result
 // types, the inline helpers (the subscription setter, the warning loop, the team test) and the
 // views of the properties, the cheats, the AI doodad, the soldier's weapons, the draw context,
-// the static objects, the particle system's slots, the contacts and the collision. The vector
-// and matrix are file-private views (below): a vector of a double-pair/float union with
-// implicit copies and no constructors, a matrix of four float rows (GetRow by reference,
-// GetPos by value), declared before private copies of ISceneNode and IMovingSceneNode (the
-// shared headers' text with the two bodies that name a vector's members or construct one
-// written for this view; all four include guards predefined). The unit is compiled
+// the static objects, the particle system's slots and the collision. The vector, matrix,
+// scene-node, moving-node and contact classes are the shared headers'. The unit is compiled
 // -inline auto,deferred, which emits the functions in reverse source order, so they are
 // written last to first.
-#define GAME_IMOVINGSCENENODE_H
 #include "game/msl_sqrtf.h"
 
-/* inferred: file-private vector and matrix views */
 #include "game/CVector3.h"
-
-
 #include "game/CMatrix.h"
-
 
 class CCollision;
 class CDrawContext;
@@ -63,35 +54,7 @@ struct BSObject;
 
 struct BPDLightVolume;
 
-class IMovingSceneNode : public ISceneNode {
-public:
-    IMovingSceneNode() {}
-    virtual ~IMovingSceneNode() {}
-    virtual void Reset() {}
-    virtual void Halt() {}
-    virtual void ApplyForceTo(CVector3, float) {}
-    virtual void SetTMLocalToWorld(const CMatrix&) {}
-    virtual void PreTransform(const CMatrix&) {}
-    virtual void Transform(const CMatrix&) {}
-    virtual void Move(CVector3) {}
-    virtual void Rotate(CVector3, float) {}
-    virtual void Pitch(float) {}
-    virtual void Roll(float) {}
-    virtual void Yaw(float) {}
-    virtual void SetPosition(CVector3) {}
-    virtual void SetBasis(CVector3, CVector3, CVector3) {}
-    virtual void Orthonormalize() {}
-    virtual CVector3 GetWorldLinearVelocity() const {
-        CVector3 velocity;
-        velocity.Set(0.0f, 0.0f, 0.0f);
-        return velocity;
-    }
-    virtual void EnterLightVolume(BPDLightVolume*) {}
-    virtual void ExitLightVolume(BPDLightVolume*) {}
-    virtual BPDLightVolume* GetLightVolume() { return 0; }
-    virtual IMovingSceneNode* AsMovingNode() { return this; }
-    virtual const IMovingSceneNode* AsMovingNode() const { return this; }
-};
+#include "game/IMovingSceneNode.h"
 
 #include "game/CScene.h"
 
@@ -275,13 +238,7 @@ inline bool AreEnemies(unsigned char team, unsigned char other) {
 #include "game/BulletProperties.h"
 
 /* a contact of the collision: normal first, chained at +44 */
-struct SClsnContact {
-    float m_normalX;
-    float m_normalY;
-    float m_normalZ;
-    unsigned char unknown0c[32];
-    SClsnContact* m_next;
-};
+#include "game/SClsnContact.h"
 
 #include "game/CCollision.h"
 
@@ -649,11 +606,11 @@ void CThrownBullet::OnCollision(const CCollision& collision) {
     case 9:
         m_normal.d.v[0] = m_normal.d.v[1] = m_normal.d.v[2] = 0.0f;
         for (SClsnContact* contact = collision.m_contacts; contact; contact = contact->m_next) {
-            if (contact->m_normalZ > 0.7f && contact->m_normalX * m_velocity.d.v[0] + contact->m_normalY * m_velocity.d.v[1] + contact->m_normalZ * m_velocity.d.v[2] <= 0.0f)
+            if (contact->m_normal.d.v[2] > 0.7f && contact->m_normal.d.v[0] * m_velocity.d.v[0] + contact->m_normal.d.v[1] * m_velocity.d.v[1] + contact->m_normal.d.v[2] * m_velocity.d.v[2] <= 0.0f)
                 m_resting = true;
-            m_normal.d.v[0] += contact->m_normalX;
-            m_normal.d.v[1] += contact->m_normalY;
-            m_normal.d.v[2] += contact->m_normalZ;
+            m_normal.d.v[0] += contact->m_normal.d.v[0];
+            m_normal.d.v[1] += contact->m_normal.d.v[1];
+            m_normal.d.v[2] += contact->m_normal.d.v[2];
             m_touched = true;
         }
         break;
@@ -663,7 +620,7 @@ void CThrownBullet::OnCollision(const CCollision& collision) {
     case 8:
     case 10:
         for (SClsnContact* contact = collision.m_contacts; contact; contact = contact->m_next) {
-            if (contact->m_normalZ > 0.7f)
+            if (contact->m_normal.d.v[2] > 0.7f)
                 m_resting = true;
             m_touched = true;
         }
