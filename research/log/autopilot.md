@@ -3156,3 +3156,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hA11] player, player_ctor, player_draw onto shared headers (player.cpp merge prerequisites)
 2026-12-07 [port hA11] scene_now onto CScene.h
 2026-12-07 [port hB9] player_weapon_object_head onto CPlayerWeaponObject.h, owns __vt__19CPlayerWeaponObject + RTTI records + g_fNearMultiplier (decision (ar)); GetSkeleton -> CAnimObject.h
+2026-12-07 [port hC3] CAIFilterRealVector3.h (16 B, derives CAIFilterRealPosition); 4 units moved (18 -> 14 own views)

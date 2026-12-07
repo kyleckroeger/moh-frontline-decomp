@@ -2654,3 +2654,11 @@ Left, in order of value:
   GetSkeleton moves from CSoldierObject.h to CAnimObject.h (it reads CAnimObject's m_skinned): head's
   CreateEjectedShell needs it as an inline (reading m_skinned.m_skeleton directly colours r28-r31 differently).
   header_change over CAnimObject.h, CSoldierObject.h, CPlayerWeaponObject.h: 71 users unchanged.
+
+### CAIFilterRealVector3 (hC3, 2026-12-07)
+New include/game/CAIFilterRealVector3.h: 16 bytes, 8-byte aligned (CAIObject keeps three 16 bytes apart at +0x70/+0x80/
++0x90 and Get/SetCoordinateAxisDirection copy each as two doubles), derived from CAIFilterRealPosition (inferred: matched
+code passes the vectors as const CAIFilterRealPosition&; 8 of 18 views derive). RotateAboutZ is the only symbol; the
+copies through CVector3Pair and the operators are view-only inlines. The three 0xc views (AIFilter_queries,
+AIFilter_soldier_movetarget, AISplinePath_astar) are not moved yet.
+Batch 1: bsbifunc_coverpoint, AISplinePath_prepare, AIObject_grenadeshot, CoverPoint_collision (18 -> 14 own views).

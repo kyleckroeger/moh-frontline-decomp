@@ -376,7 +376,7 @@
     "src/game/AIObject_ctor.cpp": "e23a81d466c3d56d591da66a8218eb89e295f1aa254bb4afaea072d378607cf3",
     "src/game/AIObject_enemy.cpp": "a2b3f80aaf450d23b0e8a8e5dd19374c4c038c8e57d8b1a5a5b7994ef500ae5b",
     "src/game/AIObject_globallist.cpp": "a5fa2a1674d487b56112f3f34eb8de7a6fa50bcd87f3a3c74953ef314da7b4fe",
-    "src/game/AIObject_grenadeshot.cpp": "2bdf1fea8a39c9d84d9323aa46b7c6dfbd48aaa8f9f81a0f439284296639c2d7",
+    "src/game/AIObject_grenadeshot.cpp": "0f02a14d137dfb521305797238403eb362cdb092f1cb3592979956c5f45f638c",
     "src/game/AIObject_init.cpp": "014cbead3a65ad19d8fff7c5aa1ec4750b232d2ab2b4ec37d336e412c84b2b8b",
     "src/game/AIObject_mmgpoint.cpp": "dc3b55774e6df136b6b48296f65947804eae1c0759f171ad5728bb9f597a17d9",
     "src/game/AIObject_reachable.cpp": "f7d3bc45e433f59b5a297dbf4b74b1ff0c769ba0225540e4c63175ab30cb4c39",
@@ -396,7 +396,7 @@
     "src/game/AISplinePath_dtor.cpp": "0c6b3021d20049aa523f238f211f279cc1afd3918507fc6a0a5b76ba2986a0c6",
     "src/game/AISplinePath_finalpoint.cpp": "df2b7d58e0eff74c9a4c2dbc78b5866647b2bb38cdae93d54af5f2751b28a646",
     "src/game/AISplinePath_generate.cpp": "8e5de58dc59fb5402f999b93af1b31a38e47005d8cc7f2d0250783cc0123f095",
-    "src/game/AISplinePath_prepare.cpp": "003d1e3bf8e341f31c67f9bc6f7aa9116e114fbc955cc8d993e60af00dbc9354",
+    "src/game/AISplinePath_prepare.cpp": "fee7e0898f9953464d98fc84bc8a59d4b67a1cf659132fa363a12e5d3057e5bd",
     "src/game/AISplinePath_segment.cpp": "71d4a71074b9c016f8677459f9b1a9eee0ee77dd5a101737460cd36c72fc8c17",
     "src/game/AISplinePath_traversal_ctor.cpp": "1bea30b7390eb51ee337eeb9e944c1afc97abce9a6476cb35650c09b285460d7",
     "src/game/AISplinePath_traversal_dtor.cpp": "f250b39475b31abb1040f1b050a9246d890a3d50204b8b9cc724122cf573b897",
@@ -406,7 +406,7 @@
     "src/game/AnimObjFactory.cpp": "ce2256d6121abee79c1ab37abef187cbad892c170746376b457d5cd0b11f00f0",
     "src/game/ConfigGC.cpp": "12be27c8722e682d7edfb379e583d01730501f3e8bbcb8d023d6a30cfb337c0a",
     "src/game/CoverPoint.cpp": "6543df862a43d1cff97aa960f9575641c6df1378c548eb06b7ffd5f33a201706",
-    "src/game/CoverPoint_collision.cpp": "a62943e63dd5818ac8d3d99de92d3fce830edf54047bdf689f1aa3cb9d106aae",
+    "src/game/CoverPoint_collision.cpp": "46162f8398aa8703356d0ce20f51a17bb58c930d129b2f3bba489ce3aed221f2",
     "src/game/CoverPoint_invalidate.cpp": "ddab2e1d5700e09aa483be6803c44b5b39ce1386a08df4a802af48b43a589126",
     "src/game/CoverPoint_modified.cpp": "bb758e2bf48c2bd7c9635642e9f7ab542e5fca066a1a6d64ddfe465e681574fa",
     "src/game/CoverPoint_peek.cpp": "d534d50ccc74199fb695a3687807d2fe8751443336e0bde9dea4ce91bcdd702f",
@@ -563,7 +563,7 @@
     "src/game/bsbifunc_corpsesearch.cpp": "d73e709a5dc56a35970dd58e1af9bb16f493e11069ed3acb3b28c474f5fd391c",
     "src/game/bsbifunc_cover.cpp": "e4b37edae2ba64c93747e032cf0e5d83c4c476b5af5e63c90b4771902097792c",
     "src/game/bsbifunc_coverleave.cpp": "0b5f0743808d37ddee23db6cd7824e225593a0f091abaf9f118864090f661108",
-    "src/game/bsbifunc_coverpoint.cpp": "a6df2b3a07b469c89d18933433e17863106bbc4ef3bfce1c82bc7ad4ccecc7e4",
+    "src/game/bsbifunc_coverpoint.cpp": "b2743ef8481f3f99ce6c502ff96557d3db8610b17f6ae57da8cd364b595c94ae",
     "src/game/bsbifunc_coverstart.cpp": "6226c2670cd51b67e16ce6b6d60e92196c7b34df25d4cd27e57907b81353d666",
     "src/game/bsbifunc_death.cpp": "4b8fe52b1a3ce87f3b97723d29962be225023f6bfd9d06f3592ebd8cad7d2423",
     "src/game/bsbifunc_debug.cpp": "ff6458f9cec1c0b3621d6b7b3f4c7a03370f139a670093305b411e97d3eb3520",
@@ -1289,6 +1289,7 @@
     "include/game/CAIDoodad.h": "c1a7ee60691103bff6019de5b141ba067b101d4099176b4b86b74459f75dac85",
     "include/game/CAIFilterObject.h": "a1827503462c75b0f9b6001820944d8286b37835b1a4fe22b3d3c47fbdc6c2ba",
     "include/game/CAIFilterRealPosition.h": "76f4765f6eca6ba5bd5373fce415a740642265dc8f971a5e580da35effe39f60",
+    "include/game/CAIFilterRealVector3.h": "a28eb8475e841ceb2ca032be302a4e094009050f006e0b9033d92ca392cadf3b",
     "include/game/CAIFilterSoldierObject.h": "9d3216872f9d729c1dc87222783e1014037480e05c30595bf8b177353b5545f9",
     "include/game/CAIPlayerDoodad.h": "ebdb6c3d1f9bb1587818212176503ac88e913aeb1ecd72bc757cd35dc894d4b6",
     "include/game/CAISoldierDoodad.h": "b46fb97e261277713b61af3361f437639abe0f6c62b04a25f2ab42538e99ce14",
@@ -24622,8 +24623,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "4bae4f1eb213266198ef85fa3b271338927576319383ec6dd7b6d67d0a78c9d7",
-      "linked_sha256": "5f8522bf230031ed36780a7175c355f0a7ff5e4ad78d83c9f6e927a7c98133a8"
+      "object_sha256": "ff6d4f79ed567eb931397160daa671c64cdb52a4547a178c4fee30c1dd07007b",
+      "linked_sha256": "91b6ccc30d5a3c6c49339ea9c6b161be3c1bfc73b75df0f62315c892bb788eef"
     },
     {
       "id": "bsbifunc_soundbank",
@@ -35746,8 +35747,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "8616c00a4f7b831d947d04354fa1748527302dc583abd18399ffed2bd03e82f1",
-      "linked_sha256": "e5b670d2284d9df4d2ef5b5c05e77aa06bcb811c8ffbbd88524564f1bf0ec44f"
+      "object_sha256": "7e36eb7045cd6831d1b457e852d2fd3e043179a75a871de0859189ae353547cb",
+      "linked_sha256": "a4980fb09fd9a494cc74a77bac92241579e89d73ca3f009206ef9bdc35fac1b6"
     },
     {
       "id": "shadow",
@@ -42292,8 +42293,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "a9f9b8ca407ea5b9be46df872e776ecb49597f927cdafd93a9194e0ed9baa275",
-      "linked_sha256": "fdd2454878d41c1c857243ff58c8cd32f5237c2119c336847d9bf8347cec78b7"
+      "object_sha256": "7a477829c8f7aba683dc7690fe6fb1cf48b1a9a8bd87f126b8e2a2cc39ed688d",
+      "linked_sha256": "cac9a71f348716c395ea10011c537868aaed76542dca68668656e6b0f49ef747"
     },
     {
       "id": "explosion_obstruct",

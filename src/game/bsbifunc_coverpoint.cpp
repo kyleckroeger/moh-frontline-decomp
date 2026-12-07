@@ -43,11 +43,7 @@ bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 #include "game/CAIFilterRealPosition.h"
 
 
-// Inferred: a direction vector usable as a position (16 bytes in the object).
-class CAIFilterRealVector3 : public CAIFilterRealPosition {
-public:
-    float w;
-};
+#include "game/CAIFilterRealVector3.h"
 
 enum COVERPOINT_TYPE {};
 

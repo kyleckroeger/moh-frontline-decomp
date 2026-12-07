@@ -12,22 +12,7 @@
 #include "game/CAIFilterRealPosition.h"
 
 
-class CAIFilterRealVector3 : public CAIFilterRealPosition {
-public:
-    CAIFilterRealVector3() {}
-    CAIFilterRealVector3(const CAIFilterRealVector3& other) {
-        *(CVector3Pair*)this = *(const CVector3Pair*)&other;
-    }
-    CAIFilterRealVector3& operator=(const CAIFilterRealVector3& other) {
-        *(CVector3Pair*)this = *(const CVector3Pair*)&other;
-        return *this;
-    }
-    CAIFilterRealVector3& operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
-    CAIFilterRealVector3& operator-=(const CAIFilterRealVector3& o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
-    CAIFilterRealVector3& operator+=(const CAIFilterRealVector3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-
-    float w;
-} __attribute__((aligned(8)));
+#include "game/CAIFilterRealVector3.h"
 
 
 

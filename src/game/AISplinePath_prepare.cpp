@@ -56,13 +56,7 @@ inline void CAISplinePathSegment::ExpandDerivative(float t, CVector3& out) {
 #include "game/CAIFilterRealPosition.h"
 
 
-class CAIFilterRealVector3 {
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-};
+#include "game/CAIFilterRealVector3.h"
 
 class CAIObject {
 public:

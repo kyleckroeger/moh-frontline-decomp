@@ -17,12 +17,7 @@ float MathFunRandomRealSigned(float, float);
 #include "game/CAIFilterRealPosition.h"
 
 
-class CAIFilterRealVector3 : public CAIFilterRealPosition {
-public:
-    void RotateAboutZ(float);
-
-    float w;
-} __attribute__((aligned(8)));
+#include "game/CAIFilterRealVector3.h"
 
 class CAIFilterObject;
 
