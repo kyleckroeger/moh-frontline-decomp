@@ -734,6 +734,18 @@ order; 90: frame slots; 18: GPR degree; 23 Rotate: a multi-node index order, fla
 The near rows are dry again, so the slot stays free. Its respelled drafts in scratch/loop11/mJ2/ go into research/drafts
 with the next drafts landing.
 
+hA16 done 12-07 (05a979b6, b026595a, 8c585f45, f042d9b3, d8fe6af1, fd424259, ee4ac086, 8f22c114, 70bf0432, 0380c69e:
+hA15's batch 5; layout tables 64 -> 52 conflicts; header_moves refreshed (165 own views left in 98 classes); about 35
+units moved, including the defining files weapon.cpp and fiber.cpp onto their own headers). Relaunched as hA17.
+Coordinator decisions on hA16's questions (reversible):
+(ct) CAIFilterRealPosition is 16 bytes: AITankObject's __construct_array with element size 16 and Position's own weak
+     ctor is direct allocation evidence (as in (am)). Views that put a member at +0xc after a "position" are checked:
+     that position is probably a CVector3 or the view is wrong. Land with header_change over every includer.
+(cu) Writing a header's inline copy out at the call site where the inline swaps registers is decision (k), so it is in
+     scope.
+(cv) Renaming CDBTriTexIndex::m_other to m_surface (every reader uses it as the surface type, no byte change) follows
+     (c)/(l). Do it.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
