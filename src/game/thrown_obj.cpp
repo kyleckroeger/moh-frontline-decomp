@@ -445,18 +445,7 @@ extern const float CONTACT_EPSILON;
 void PlayImpactSound(unsigned short, unsigned short, CVector3, bool);
 void DeleteSpecialThrownObject(CThrownObject*);
 
-class BSGO_Basic {
-public:
-    int m_field0;
-
-private:
-    int m_field4;
-    int m_field8;
-
-public:
-    BSGO_Basic() : m_field0(0), m_field4(0), m_field8(0) {}
-    virtual void unknown08();
-};
+#include "game/BSGO_Basic.h"
 
 class BSGO_Dummy : public BSGO_Basic {
 public:
@@ -607,7 +596,7 @@ void CThrownObject::Init() {
     m_value2e4 = 0;
     m_value2f0 = 0;
     m_value2ec = 0;
-    m_scriptObject.m_field0 = 0;
+    m_scriptObject.m_object = 0;
     m_self = this;
     m_pendingSound = 0;
 }

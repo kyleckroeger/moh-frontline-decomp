@@ -53,7 +53,7 @@
       "linked_size": 276,
       "stripped_objects": [
         "@554",
-        "@1502"
+        "@1503"
       ]
     },
     {
@@ -65,7 +65,7 @@
       "linked_size": 336,
       "stripped_objects": [
         "@555",
-        "@1503"
+        "@1504"
       ]
     },
     {
@@ -448,7 +448,8 @@
     "g_pStaticObjectWrench": "0x8034eb40",
     "g_scene": "0x8019484c",
     "rand": "0x8013fc54",
-    "s_ClassInit__7CMatrix": "0x8034eab0"
+    "s_ClassInit__7CMatrix": "0x8034eab0",
+    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -500,6 +501,7 @@
     "GetForward__10ISceneNodeCFR8CVector3",
     "GetPosition__10ISceneNodeCFR8CVector3",
     "GetRightward__10ISceneNodeCFR8CVector3",
+    "GetSceneNode__10BSGO_BasicFv",
     "GetScriptObject__10ISceneNodeCFv",
     "GetUpward__10ISceneNodeCFR8CVector3",
     "GetWorldLinearVelocity__16IMovingSceneNodeCFv",

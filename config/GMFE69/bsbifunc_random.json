@@ -112,7 +112,8 @@
     "g_bInMultiplayerMode": "0x8034eca5",
     "g_iCurrentBIFIndex": "0x8034e77c",
     "g_pBSObject": "0x8034e7e0",
-    "g_pBuiltInFunctions": "0x8034e778"
+    "g_pBuiltInFunctions": "0x8034e778",
+    "GetScriptData__10BSGO_BasicFv": "0x800206bc"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -128,6 +129,7 @@
   "original_file": "bsbifunc.cpp",
   "original_file_index": 443,
   "weak_duplicates": [
-    "AsPlayerObject__10ISceneNodeFv"
+    "AsPlayerObject__10ISceneNodeFv",
+    "GetScriptData__10BSGO_BasicFv"
   ]
 }

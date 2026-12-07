@@ -75,16 +75,7 @@ struct TriggerObject_struct {
     MOH_core_Struct* core;
 };
 
-class BSGO_Basic {
-public:
-    BSGO_Basic() : m_object(0), m_next(0), m_prev(0) {}
-
-    BSObject* m_object;
-    BSGO_Basic* m_next;
-    BSGO_Basic* m_prev;
-
-    virtual void Destroy();
-};
+#include "game/BSGO_Basic.h"
 
 class BSGO_Tank : public BSGO_Basic {
 public:

@@ -395,17 +395,7 @@ public:
 };
 
 /* a script game object: three words before its table pointer */
-class BSGO_Basic {
-public:
-    BSObject* m_object;
-    BSGO_Basic* m_next;
-    int m_field8;
-
-    BSGO_Basic() : m_object(0), m_next(0), m_field8(0) {}
-    virtual void Destroy();
-    virtual void* GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-};
+#include "game/BSGO_Basic.h"
 
 class BSGO_Dummy : public BSGO_Basic {
 public:

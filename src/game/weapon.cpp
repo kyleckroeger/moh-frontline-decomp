@@ -159,15 +159,7 @@ public:
 
 extern CBulletFactory* g_pBulletFactory;
 
-class BSGO_Basic {
-    int m_field0;
-    int m_field4;
-    int m_field8;
-
-public:
-    BSGO_Basic() : m_field0(0), m_field4(0), m_field8(0) {}
-    virtual void unknown08();
-};
+#include "game/BSGO_Basic.h"
 
 class BSGO_Dummy : public BSGO_Basic {
 public:

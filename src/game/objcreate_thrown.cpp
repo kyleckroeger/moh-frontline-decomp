@@ -146,15 +146,7 @@ public:
 
 extern BSUtilObjectInstanceMemoryAllocator g_pObjectAllocators[];
 
-class BSGO_Basic {
-public:
-    BSObject* m_script;
-    int m_field4;
-    int m_field8;
-
-    BSGO_Basic() : m_script(0), m_field4(0), m_field8(0) {}
-    virtual void Destroy();
-};
+#include "game/BSGO_Basic.h"
 
 class BSGO_Destructable : public BSGO_Basic {
 public:
@@ -212,9 +204,9 @@ CThrownObject* CreateSpecialThrownObject(TriggerObject_struct* trigger, int type
             go->m_proximity[3] = 0;
             go->m_proximity[2] = 0;
             go->m_health = record->health;
-            CreateBSObject(record->core.scriptName, &go->m_script, go, trigger, &go->m_scriptData);
-            thrown->SetScript(go->m_script);
-            BSObjectTriggerEvent(go->m_script, 44, (void*)value, 0, false);
+            CreateBSObject(record->core.scriptName, &go->m_object, go, trigger, &go->m_scriptData);
+            thrown->SetScript(go->m_object);
+            BSObjectTriggerEvent(go->m_object, 44, (void*)value, 0, false);
         }
     }
     return thrown;

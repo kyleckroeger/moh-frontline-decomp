@@ -21,6 +21,10 @@ struct BSObject;
 
 class BSGO_Basic {
 public:
+    // inline, clears the three words (every view that constructs one: objcreate_collvol/_german/_swap/_thrown,
+    // player_ctor, thrown_obj, thrownbullet, weapon)
+    BSGO_Basic() : m_object(0), m_next(0), m_prev(0) {}
+
     BSObject* m_object;
     BSGO_Basic* m_next;
     BSGO_Basic* m_prev;

@@ -3101,3 +3101,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-06 [port hA8] objcreate_bsgoplayer, objcreate_nonvis onto BSGO_Player.h; image identical
 - 2026-12-06 [port hA8] objcreate_volumes onto BSGO_Player.h; BSGO_Basic::Destroy placed by objcreate_volumes (y); image identical
 - 2026-12-06 hB6: SetScript/GetWorldLinearVelocity weak in their fragments; CLine3 GetLength inlines; capsule_capsule onto CVolCapsule.h.
+- 2026-12-06 [port hA8] BSGO_Basic ctor; bsbifunc_random, objcreate_german/_collvol/_swap/_thrown, thrown_obj, weapon, thrownbullet onto BSGO_Basic.h; image identical

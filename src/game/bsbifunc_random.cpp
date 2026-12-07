@@ -10,7 +10,7 @@
 // multiplayer (the player index read into a local first, as the register use
 // shows). The functions, classes and globals are named by the mangled
 // symbols; ISceneNode is declared with its virtual functions in the order of
-// __vt__10ISceneNode and BSGO_Basic in the order of __vt__10BSGO_Basic; the
+// __vt__10ISceneNode, BSGO_Basic is the shared header's; the
 // player and weapon views are inferred (members at their offsets, names not
 // original), as are the built-in record view, the integer/float value union
 // and the random-range helpers.
@@ -35,16 +35,7 @@ union BSValueView {
     float f;
 };
 
-// BSGO_Basic, the object at BSObject+12: 12 bytes of members, then its
-// virtual table pointer; the virtual functions it needs, in the order of
-// __vt__10BSGO_Basic.
-class BSGO_Basic {
-    unsigned char unknown00[12];
-
-public:
-    virtual void Destroy();
-    virtual int GetScriptData();
-};
+#include "game/BSGO_Basic.h"
 
 struct BSObjectView {
     unsigned char unknown00[8];
@@ -117,7 +108,7 @@ void BIFunc_CreateChildRootHierObject(int** stack, void*) {
 
 void BIFunc_GetMyInstanceData(int** stack, void*) {
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
-    **stack = g_pBSObject->user->GetScriptData();
+    **stack = (int)g_pBSObject->user->GetScriptData(); // a pointer in a 32-bit script stack slot (PC truncation hazard)
 }
 
 void BIFunc_GetRandomFloat(int** stack, void*) {

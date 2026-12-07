@@ -42,20 +42,7 @@ class CCollision;
 #include "game/ISceneNode.h"
 
 
-class BSGO_Basic {
-public:
-    BSGO_Basic() : m_object(0), m_next(0), m_prev(0) {}
-
-    BSObject* m_object;
-    BSGO_Basic* m_next;
-    BSGO_Basic* m_prev;
-
-    virtual void Destroy() {}
-    virtual int GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-    virtual void* GetProximityData(); /* result type not known */
-    virtual void* GetEmbeddedHitReactionInfo(); /* result type not known */
-};
+#include "game/BSGO_Player.h"
 
 class CPlayerObject;
 /* inferred: the player's script object, embedded in the player at +0x770 */
@@ -98,17 +85,6 @@ extern bool g_bInMultiplayerMode;
 
 void DestroyBSObject(BSObject*);
 
-/* inferred: the player script object (see player_ctor.cpp), its player at +44 */
-class BSGO_Player : public BSGO_Basic {
-public:
-    virtual void Destroy();
-    virtual int GetScriptData();
-    virtual ISceneNode* GetSceneNode();
-    virtual void* GetProximityData();
-
-    unsigned char unknown10[28];
-    CPlayerObject* m_player;
-};
 
 class BSUtilObjectInstanceMemoryAllocator {
 public:
@@ -151,9 +127,9 @@ public:
     static void* operator new(unsigned long) { return g_pObjectAllocators[1].GetFreeElement(true); }
     BSGO_Soldier() {}
     virtual void Destroy();
-    virtual int GetScriptData();
+    virtual void* GetScriptData();
     virtual ISceneNode* GetSceneNode();
-    virtual void* GetProximityData();
+    virtual _ProximityData* GetProximityData();
     virtual void* GetEmbeddedHitReactionInfo();
 
     int m_health;
@@ -181,9 +157,9 @@ public:
     static void* operator new(unsigned long) { return g_pObjectAllocators[0].GetFreeElement(true); }
     BSGO_Destructable() {}
     virtual void Destroy();
-    virtual int GetScriptData();
+    virtual void* GetScriptData();
     virtual ISceneNode* GetSceneNode();
-    virtual void* GetProximityData();
+    virtual _ProximityData* GetProximityData();
 
     int m_health;
     unsigned char unknown14[4];

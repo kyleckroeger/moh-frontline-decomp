@@ -2077,3 +2077,10 @@ library run-time records; 6 library units, CAnimated.h, anim_callback_weapon). L
   capsule_plane, explosion_dtor, hierobject, impact_dtor, objcreate_collvol, objcreate_volumes, player_commit,
   player_ctor, player_dtor, player_respawn, player_updateai, player_weapon_object_init, sound, weapon). Next for
   CLine3: fiber, plane_ctor, cdbgeom, cdbgeom_vector still have their own CLine3 views.
+- BSGO_Basic.h gets the inline constructor every constructing view has (`m_object(0), m_next(0), m_prev(0)`: 8 views);
+  all 66 header users unchanged. With it (and Destroy declared, above) the remaining BSGO_Basic views go:
+  bsbifunc_random (GetMyInstanceData stores GetScriptData's void* into the 32-bit script stack slot with an `(int)`
+  cast: PC TRUNCATION HAZARD, ruling 9), objcreate_german and objcreate_collvol (their BSGO_Player views too; their
+  BSGO_Soldier/BSGO_Destructable views now override with the header's result types), objcreate_swap,
+  objcreate_thrown (m_script -> m_object), thrown_obj, weapon, thrownbullet. New weak duplicates where calls now emit
+  BSGO_Basic's inline GetSceneNode/GetEmbeddedHitReactionInfo copies. BSGO_Basic own views left: player_ctor only.
