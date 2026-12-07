@@ -80,7 +80,8 @@
     "SPR_BEGIN": "0x8034e2c0",
     "__dl__FPv": "0x8001ca2c",
     "__dt__Q23dwi23fast_vec<P10ISceneNode>Fv": "0x800da110",
-    "g_theCollisionTable": "0x801707a0"
+    "g_theCollisionTable": "0x801707a0",
+    "GetCollisionId__10ISceneNodeCFv": "0x8001af6c"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -94,5 +95,8 @@
   "original_file_index": 8404,
   "file_duplicates": [
     "__dt__Q23dwi23fast_vec<P10ISceneNode>Fv"
+  ],
+  "weak_duplicates": [
+    "GetCollisionId__10ISceneNodeCFv"
   ]
 }

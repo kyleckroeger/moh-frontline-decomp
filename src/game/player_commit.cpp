@@ -36,29 +36,7 @@
 
 
 
-class CLine3 {
-public:
-    CLine3(CVector3 start, CVector3 end) { SetSE(start, end); }
-    ~CLine3() {}
-    void SetSE(CVector3 start, CVector3 end) {
-        *(CVector3Data*)&m_start = *(const CVector3Data*)&start;
-        *(CVector3Data*)&m_end = *(const CVector3Data*)&end;
-        m_dir.x = m_end.x - m_start.x;
-        m_dir.y = m_end.y - m_start.y;
-        m_dir.z = m_end.z - m_start.z;
-        m_flag38 = 0;
-        m_flag39 = 0;
-    }
-    CVector3 GetEnd() const { return m_end; }
-
-    CVector3 m_start;
-    CVector3 m_end;
-    CVector3 m_dir;
-    float m_value30;
-    float m_value34;
-    unsigned char m_flag38;
-    unsigned char m_flag39;
-} __attribute__((aligned(16)));
+#include "game/CLine3.h"
 
 #include "game/CMatrix.h"
 
@@ -74,92 +52,10 @@ class CVolFiber;
 #include "game/IVolume.h"
 
 
-class CVolFiber : public IVolume {
-public:
-    CVolFiber(const CLine3&);
-    ~CVolFiber();
+#include "game/CVolFiber.h"
 
-    unsigned char unknown04[76];
-};
+#include "game/CPlayerObject.h"
 
-class CVolCapsule : public IVolume {
-public:
-    unsigned char unknown04[8];
-    float m_radius;
-    CLine3 m_axis;
-};
-
-enum EClsnId {};
-
-/* inferred: the scene node interface's virtual slots (placeholders where unused) */
-class ISceneNode {
-public:
-    virtual void MarkForDestruction(int);
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(void*);
-    virtual IVolume* GetLocalBoundingVolume(int) const;
-    virtual IVolume* GetWorldBoundingVolume(int) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4c();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void SetCollisionId(EClsnId);
-    virtual void vf60();
-    virtual void vf64();
-    virtual void vf68();
-    virtual void vf6c();
-    virtual void vf70();
-    virtual void vf74();
-    virtual void vf78();
-    virtual void vf7c();
-    virtual void vf80();
-    virtual void vf84();
-    virtual void vf88();
-    virtual void vf8c();
-    virtual void vf90();
-    virtual void vf94();
-    virtual void vf98();
-    virtual void vf9c();
-    virtual void vfa0();
-    virtual void vfa4();
-    virtual void vfa8();
-    virtual void vfac();
-    virtual void vfb0();
-    virtual void vfb4();
-    virtual void vfb8();
-    virtual void vfbc();
-    virtual void vfc0();
-    virtual void vfc4();
-    virtual void vfc8();
-    virtual void vfcc();
-    virtual void vfd0();
-    virtual void vfd4();
-    virtual void vfd8();
-    virtual void vfdc();
-    virtual void vfe0();
-    virtual void vfe4();
-    virtual void SetTMLocalToWorld(const CMatrix&);
-    virtual void vfec();
-    virtual void vff0();
-    virtual void vff4();
-    virtual void vff8();
-    virtual void vffc();
-    virtual void vf100();
-    virtual void vf104();
-    virtual void SetPosition(CVector3);
-};
 
 class CAnimatedPlayer : public ISceneNode {
 public:
@@ -167,19 +63,13 @@ public:
     void SetFlocoParams(float, long);
 };
 
-class CCamera : public ISceneNode {
-public:
-    void SetPerspective(float, float);
-    static const float ASPECT_4x3;
 
-    unsigned char unknown004[60];
-};
 
-class CThrownObject : public ISceneNode {
+class CThrownObject : public IMovingSceneNode {
 public:
     void SetVelocity(CVector3&);
 
-    unsigned char unknown004[692];
+    unsigned char unknown024[660];
     CQuaternion m_rotation;
 };
 
@@ -210,118 +100,49 @@ extern CScene g_scene;
 #include "game/CCDBObject.h"
 
 
-class CWeapon {
-public:
-    void Update(float, bool);
-
-    unsigned char unknown000[704];
-    unsigned char m_flag2c0a : 1;
-    unsigned char m_fired : 1;
-    unsigned char m_flags2c0 : 6;
-};
-
-class CPlayerWeaponObject {
-public:
-    void UpdateWeaponTransforms();
-};
-
+#include "game/CWeapon.h"
+#include "game/CPlayerWeaponObject.h"
+#include "game/CSoldierObject.h"
 extern bool g_bInMultiplayerMode;
 extern float g_MPAnimMeshZOffset;
 extern ISceneNode* g_pStaticObjectMuzzleFlashPlayer;
 
-class CPlayerObject : public ISceneNode {
-public:
-    virtual ~CPlayerObject();
-    void CommitUpdate();
 
-    /* inferred inline helper */
-    void EjectCasing() {
-        CThrownObject* thrown = CreateSpecialThrownObject(0, 0x9ab689e6, -1);
-        if (thrown) {
-            thrown->SetCollisionId((EClsnId)-1);
-            CMatrix matrix;
-            m_weaponNode->GetTMLocalToWorld(matrix);
-            matrix.Multiply(m_handMatrix, matrix);
-            float rx = MathFunRandomReal(-0.5f, 0.5f);
-            float ry = MathFunRandomReal(-0.5f, 0.5f);
-            float rz = MathFunRandomReal(-0.5f, 0.5f);
-            CVector3 velocity(0.016683351f * MathFunRandomReal(2.0f, 2.5f), 0.016683351f * MathFunRandomReal(0.0f, 0.5f), 0.016683351f * MathFunRandomReal(1.0f, 2.0f));
-            matrix.TransformVector(velocity, velocity);
-            thrown->SetPosition(matrix.GetPos());
-            thrown->SetVelocity(velocity);
-            CMatrix rotation(matrix);
-            rotation.RotateX(rx);
-            rotation.RotateY(ry);
-            rotation.RotateZ(rz);
-            thrown->m_rotation.SetFromMatrix(rotation);
-            thrown->BeginUpdate(1.0f);
-        }
-    }
-    CPlayerWeaponObject* CurrentPlayerWeapon() const {
-        if (m_usingMountedWeapon)
-            return 0;
-        if (m_currentWeapon >= 0)
-            return m_weapons[m_currentWeapon];
-        return 0;
-    }
 
-    unsigned char unknown004[124];
-    CMatrix m_tm;
-    CMatrix m_eyeMatrix;
-    unsigned char unknown100[176];
-    CVolCapsule m_localCapsule;
-    unsigned char unknown200[88];
-    CVector3 m_velocity;
-    CVector3 m_localVelocity;
-    unsigned char unknown278[16];
-    CVector3 m_position;
-    float m_crouchHeight;
-    float m_rotation;
-    unsigned char unknown2a0[244];
-    unsigned char m_flag394a : 1;
-    unsigned char m_flag394b : 1;
-    unsigned char m_flags394 : 6;
-    unsigned char unknown395;
-    unsigned char m_usingMountedWeapon : 1;
-    unsigned char m_flags396 : 5;
-    unsigned char m_flag396g : 1;
-    unsigned char m_flag396h : 1;
-    unsigned char m_flag397a : 1;
-    unsigned char m_flag397b : 1;
-    unsigned char m_flags397 : 6;
-    unsigned char unknown398[148];
-    float m_fov;
-    unsigned char unknown430[44];
-    int m_currentWeapon;
-    CPlayerWeaponObject* m_weapons[45];
-    unsigned char unknown514[184];
-    ISceneNode* m_weaponNode;
-    unsigned char unknown5d0[12];
-    CWeapon* m_lastWeapon;
-    CWeapon* m_mountedWeapon;
-    unsigned char unknown5e4[276];
-    bool m_throwHelmet;
-    unsigned char unknown6f9[7];
-    CMatrix m_handMatrix;
-    CVector3 m_scriptPosition;
-    unsigned char unknown750[8];
-    float m_delta;
-    unsigned char unknown75c[108];
-    CAnimatedPlayer* m_mesh;
-    unsigned char unknown7cc[4];
-    CCamera m_camera;
-};
+/* inferred single-purpose inline (CPlayerObject.h declares it) */
+inline void CPlayerObject::EjectCasing() {
+    CThrownObject* thrown = CreateSpecialThrownObject(0, 0x9ab689e6, -1);
+    if (thrown) {
+        thrown->SetCollisionId((EClsnId)-1);
+        CMatrix matrix;
+        m_weaponNode->GetTMLocalToWorld(matrix);
+        matrix.Multiply(m_handMatrix, matrix);
+        float rx = MathFunRandomReal(-0.5f, 0.5f);
+        float ry = MathFunRandomReal(-0.5f, 0.5f);
+        float rz = MathFunRandomReal(-0.5f, 0.5f);
+        CVector3 velocity(0.016683351f * MathFunRandomReal(2.0f, 2.5f), 0.016683351f * MathFunRandomReal(0.0f, 0.5f), 0.016683351f * MathFunRandomReal(1.0f, 2.0f));
+        matrix.TransformVector(velocity, velocity);
+        thrown->SetPosition(matrix.GetPos());
+        thrown->SetVelocity(velocity);
+        CMatrix rotation(matrix);
+        rotation.RotateX(rx);
+        rotation.RotateY(ry);
+        rotation.RotateZ(rz);
+        thrown->m_rotation.SetFromMatrix(rotation);
+        thrown->BeginUpdate(1.0f);
+    }
+}
 
 void CPlayerObject::CommitUpdate() {
     if (g_bInMultiplayerMode) {
-        if (m_flag397b) {
+        if (m_dead) {
             CVector3 position = m_tm.GetPos();
             position.z += g_MPAnimMeshZOffset;
-            m_mesh->SetPosition(position);
+            m_soldier->SetPosition(position);
         } else {
             CMatrix tm(m_tm);
             tm.Translate(CVector3(0.0f, 0.0f, g_MPAnimMeshZOffset));
-            m_mesh->SetTMLocalToWorld(tm);
+            m_soldier->SetTMLocalToWorld(tm);
         }
         CVector3 direction = m_tm.GetPos();
         direction.x -= m_position.x;
@@ -350,11 +171,11 @@ void CPlayerObject::CommitUpdate() {
         }
         float offset;
         long current;
-        m_mesh->GetFlocoParams(offset, current);
-        m_mesh->SetFlocoParams(speed + offset, type);
+        ((CAnimatedPlayer*)m_soldier)->GetFlocoParams(offset, current);
+        ((CAnimatedPlayer*)m_soldier)->SetFlocoParams(speed + offset, type);
     }
-    if (!m_flag396g) {
-        IVolume* world = g_scene.m_world->GetWorldBoundingVolume(0);
+    if (!m_noExplosionPush) {
+        IVolume* world = g_scene.m_world->GetWorldBoundingVolume((ISceneNode::EVolumeType)0);
         CVector3 start = m_tm.GetPos();
         start.z += 0.4f;
         CLine3 line(start, CVector3(start.x, start.y, -1e30f));
@@ -369,17 +190,17 @@ void CPlayerObject::CommitUpdate() {
                 toggle = false;
             m_localVelocity.x = m_localVelocity.y = m_localVelocity.z = 0.0f;
             m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
-            m_flag394b = 1;
+            m_onFloor = 1;
             AttemptUpdate(0.0f);
             return;
         }
         toggle = true;
     } else {
-        if (m_flag396h) {
-            m_tm.BuildRotZ(m_rotation);
+        if (m_flag396_01) {
+            m_tm.BuildRotZ(m_yaw);
             m_tm.SetPos(m_scriptPosition);
         }
-        const CMatrix& eye = m_eyeMatrix;
+        const CMatrix& eye = m_cameraTM;
         CMatrix tm(m_tm);
         CMatrix view;
         view.Multiply(eye, tm);
@@ -388,15 +209,15 @@ void CPlayerObject::CommitUpdate() {
         m_camera.SetPerspective(fov, fov * CCamera::ASPECT_4x3);
         m_camera.AttemptUpdate(1.0f);
         CPlayerWeaponObject* weapon = CurrentPlayerWeapon();
-        if (!m_flag397a && weapon)
+        if (!m_weaponHidden && weapon)
             weapon->UpdateWeaponTransforms();
     }
     ConstrainVelocity();
     m_position = CVector3(m_tm.GetPos());
-    m_crouchHeight = m_localCapsule.m_axis.GetEnd().z;
+    m_crouchHeight = m_localCapsule.m_line.GetEnd().z;
     if (m_mountedWeapon) {
         m_mountedWeapon->Update(m_delta, !m_usingMountedWeapon);
-        if (m_mountedWeapon->m_fired) {
+        if (m_mountedWeapon->fired) {
             if (m_mountedWeapon != m_lastWeapon) {
                 CParticleSystem* flash = CParticleSystem::Create(0x2c0c51fb);
                 if (flash) {

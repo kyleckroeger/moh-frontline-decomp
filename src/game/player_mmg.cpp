@@ -46,11 +46,7 @@ extern CVector3 CAMERA_STAND_OFFSET;
 
 #include "game/StaticMeshFile.h"
 
-struct MeshView {
-    unsigned char unknown00[4];
-    StaticMesh* m_data;
-};
-
+#include "game/CStaticMesh.h"
 #include "game/BPDRecords.h"
 
 struct TriggerObject_struct {
@@ -82,76 +78,13 @@ void BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 class CHierObject;
 
-class CStaticObject {
-public:
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void GetPosition(CVector3&) const;
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4c();
-    virtual void vf50();
-    virtual void vf54();
-    virtual int GetCollisionId() const;
-    virtual void SetCollisionId(int);
-    virtual BSObject* GetScriptObject() const;
-    virtual void vf64();
-    virtual void vf68();
-    virtual void vf6c();
-    virtual void vf70();
-    virtual void vf74();
-    virtual void vf78();
-    virtual CHierObject* AsHierObject();
-    virtual void vf80();
-    virtual void vf84();
-    virtual void vf88();
-    virtual void vf8c();
-    virtual void vf90();
-    virtual void vf94();
-    virtual void vf98();
-    virtual void vf9c();
-    virtual void vfa0();
-    virtual void vfa4();
-    virtual void vfa8();
-    virtual void vfac();
-    virtual void vfb0();
-    virtual void vfb4();
-    virtual void vfb8();
-    virtual void vfbc();
-    virtual void vfc0();
-    virtual void vfc4();
-    virtual void vfc8();
-    virtual void vfcc();
-    virtual void vfd0();
-    virtual void vfd4();
-    virtual void vfd8();
-    virtual void vfdc();
-    virtual void vfe0();
-    virtual void vfe4();
-    virtual void SetTMLocalToWorld(const CMatrix&);
-
-    unsigned char unknown004[44];
-    MeshView* m_mesh;
-};
-
+#include "game/CStaticObject.h"
 class CHierObject : public CStaticObject {
 public:
     CHierObject* GetSubObject(int);
     void SetRotation(CQuaternion&);
 
-    unsigned char unknown034[1364];
+    unsigned char unknown280[776];
     unsigned char m_attached : 1;
     unsigned char m_turning : 1;
     unsigned char m_flags588 : 6;
@@ -163,153 +96,17 @@ public:
 
 #include "game/WeaponProperties.h"
 
-class CWeapon {
-public:
-    void DoneReloading();
-    void Shoot(EWeaponShootType, float, float);
-
-    unsigned char unknown000[640];
-    WeaponProperties_struct* m_properties;
-    unsigned char unknown284[4];
-    float m_reloadTime;
-};
+#include "game/CWeapon.h"
 
 
 
-/* inferred: the camera object embedded at +2000 */
-class CameraView {
-public:
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void SetBlend(float);
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4c();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5c();
-    virtual void vf60();
-    virtual void vf64();
-    virtual void vf68();
-    virtual void vf6c();
-    virtual void vf70();
-    virtual void vf74();
-    virtual void vf78();
-    virtual void vf7c();
-    virtual void vf80();
-    virtual void vf84();
-    virtual void vf88();
-    virtual void vf8c();
-    virtual void vf90();
-    virtual void vf94();
-    virtual void vf98();
-    virtual void vf9c();
-    virtual void vfa0();
-    virtual void vfa4();
-    virtual void vfa8();
-    virtual void vfac();
-    virtual void vfb0();
-    virtual void vfb4();
-    virtual void vfb8();
-    virtual void vfbc();
-    virtual void vfc0();
-    virtual void vfc4();
-    virtual void vfc8();
-    virtual void vfcc();
-    virtual void vfd0();
-    virtual void vfd4();
-    virtual void vfd8();
-    virtual void vfdc();
-    virtual void vfe0();
-    virtual void vfe4();
-    virtual void SetTMLocalToWorld(const CMatrix&);
-};
 
-/* inferred: a collision contact (normal first, 24 bytes) */
-struct CClsnInfo {
-    CVector3 m_normal;
-    float m_depth;
-    void* m_object;
-};
+#include "game/CPlayerObject.h"
 
-class CPlayerObject {
-public:
-    void SetUsingMountedMachineGun(bool, CStaticObject*);
-
-    unsigned char unknown000[128];
-    CMatrix m_tm;
-    CMatrix m_cameraTM;
-    unsigned char unknown100[336];
-    BSObject* m_scriptObject;
-    unsigned char unknown254[72];
-    float m_yaw;
-    float m_pitch;
-    unsigned char unknown2a4[4];
-    CClsnInfo* m_contacts;
-    int unknown2ac;
-    int m_contactCount;
-    unsigned char unknown2b4[226];
-    unsigned char m_onMG : 1;
-    unsigned char m_flags396a : 2;
-    unsigned char m_mgIsHier : 1;
-    unsigned char m_mountingMG : 1;
-    unsigned char m_mgHasWeapon : 1;
-    unsigned char m_flags396b : 2;
-    unsigned char m_flags397a : 6;
-    unsigned char m_flag397_02 : 1;
-    unsigned char m_flags397b : 1;
-    unsigned char unknown398[124];
-    float m_limitA;
-    float m_limitB;
-    float m_value41c;
-    float m_value420;
-    unsigned char unknown424[56];
-    int m_currentWeapon;
-    CPlayerWeaponObject* m_weapons[45];
-    unsigned char unknown514[180];
-    CHierObject* m_mgBase;
-    CStaticObject* m_mg;
-    CStaticObject* m_lastMG;
-    CWeapon* m_mgWeaponA;
-    CWeapon* m_mgWeaponB;
-    CWeapon* m_mgWeaponC;
-    CWeapon* m_weapon;
-    unsigned char unknown5e4[12];
-    CMatrix m_mgMount;
-    CMatrix m_mgPivot;
-    CMatrix m_mgSaved;
-    int m_mgCollisionId;
-    float m_mgTurnRate;
-    short m_savedClipSize;
-    unsigned char unknown6ba[18];
-    int m_state;
-    unsigned char unknown6d0[16];
-    CVector3 m_mgPos;
-    int m_mgIndex;
-    unsigned char unknown6f4[4];
-    bool m_hasMuzzle;
-    unsigned char unknown6f9[7];
-    CMatrix m_muzzle;
-    unsigned char unknown740[144];
-    CameraView m_camera;
-};
 
 void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject* mg) {
-    if (use && !m_onMG && !m_mountingMG) {
-        m_mg = mg;
+    if (use && !m_usingMountedWeapon && !m_mountingMG) {
+        m_weaponNode = mg;
         m_mgIsHier = mg->AsHierObject() != 0;
         if (m_mgIsHier) {
             CHierObject* hier = mg->AsHierObject();
@@ -318,7 +115,7 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject* mg) {
             for (int i = 0; i < 20 && !found; i++) {
                 sub = hier->GetSubObject(i);
                 if (sub) {
-                    StaticMesh* data = sub->m_mesh->m_data;
+                    StaticMesh* data = sub->m_mesh->m_mesh;
                     MSHAttachNode* node = data->attachNodes;
                     int count = data->attachNodeCount;
                     for (int j = 0; j < count; j++, node++) {
@@ -329,79 +126,79 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject* mg) {
                     }
                 }
             }
-            m_mg = sub;
-            m_mgBase = hier;
-            m_mgBase->m_attached = 1;
+            m_weaponNode = sub;
+            m_mgObject = hier;
+            m_mgObject->m_attached = 1;
             sub->m_turning = 1;
             CMatrix mount;
             mount = sub->m_mountMatrix;
-            m_mgPos = mount.GetFront();
+            m_mgDirection = mount.GetFront();
         } else {
-            m_mgBase = 0;
+            m_mgObject = 0;
         }
-        MeshView* mesh = m_mg->m_mesh;
-        BSObject* script = m_mg->GetScriptObject();
+        CStaticMesh* mesh = m_weaponNode->m_mesh;
+        BSObject* script = m_weaponNode->GetScriptObject();
         MOH_mechanicGun_Struct* record = (MOH_mechanicGun_Struct*)script->m_trigger->core;
-        m_limitB = 3.1415927f * (float)record->core.field3c / 180.0f;
-        m_limitA = 3.1415927f * (float)record->core.field3a / 180.0f;
+        m_mgPitchLimit = 3.1415927f * (float)record->core.field3c / 180.0f;
+        m_mgYawLimit = 3.1415927f * (float)record->core.field3a / 180.0f;
         m_flag397_02 = 0;
         if ((record->core.flags >> 1) & 1) {
-            m_weapon = m_mgWeaponC;
+            m_mountedWeapon = m_lastWeapon;
             m_mgHasWeapon = 1;
-            m_mgTurnRate = (float)record->turnRate / 20.0f;
+            m_turnScale = (float)record->turnRate / 20.0f;
         } else {
             m_mgHasWeapon = 0;
-            m_mgTurnRate = 1.0f;
+            m_turnScale = 1.0f;
             if (record->core.crc == 0xf6798fe8)
-                m_weapon = m_mgWeaponB;
+                m_mountedWeapon = m_mgWeaponB;
             else
-                m_weapon = m_mgWeaponA;
+                m_mountedWeapon = m_mgWeaponA;
         }
-        m_savedClipSize = m_weapon->m_properties->fireDelay;
+        m_savedClipSize = m_mountedWeapon->m_properties->fireDelay;
         int clip = record->clipSize;
         if (clip > 1)
-            m_weapon->m_properties->fireDelay = clip;
+            m_mountedWeapon->m_properties->fireDelay = clip;
         m_mountingMG = 1;
-        StaticMesh* data = mesh->m_data;
+        StaticMesh* data = mesh->m_mesh;
         int count = data->attachNodeCount;
         MSHAttachNode* node = data->attachNodes;
-        m_hasMuzzle = false;
+        m_throwHelmet = false;
         for (int i = 0; i < count; i++, node++) {
             unsigned int crc = node->m_crc;
             if (crc == 0xe6e804d5) {
-                m_mgMount = node->m_matrix;
+                m_flashMatrix = node->m_matrix;
             } else if (crc == 0x48c00881) {
-                m_mgPivot = node->m_matrix;
+                m_mountMatrix = node->m_matrix;
             } else if (crc == 0x11bc0f1f) {
-                m_muzzle = node->m_matrix;
-                m_hasMuzzle = true;
+                m_handMatrix = node->m_matrix;
+                m_throwHelmet = true;
             }
         }
-        m_state = 21;
+        m_collisionId = (EClsnId)21;
         if (!m_mgIsHier) {
-            m_mgCollisionId = m_mg->GetCollisionId();
-            m_mg->SetCollisionId(22);
+            m_mgCollisionId = m_weaponNode->GetCollisionId();
+            m_weaponNode->SetCollisionId((EClsnId)22);
             m_mgSaved = m_tm;
         } else {
             CVector3 offset;
-            m_mgBase->GetPosition(offset);
+            m_mgObject->GetPosition(offset);
             offset -= m_tm.GetPos();
             m_mgSaved = m_tm;
             m_mgSaved.SetPos(offset);
-            m_mgCollisionId = m_mgBase->GetCollisionId();
-            m_mgBase->SetCollisionId(22);
+            m_mgCollisionId = m_mgObject->GetCollisionId();
+            m_mgObject->SetCollisionId((EClsnId)22);
         }
-        if (m_lastMG != m_mg) {
-            m_weapon->DoneReloading();
-            m_weapon->m_reloadTime = 0.0f;
+        if (m_lastMG != m_weaponNode) {
+            m_mountedWeapon->DoneReloading();
+            m_mountedWeapon->m_fireTimer = 0.0f;
         }
-        m_lastMG = m_mg;
+        m_lastMG = m_weaponNode;
         m_mgIndex = SearchForClosestMachineGun((ISceneNode*)this, 10.0f);
         if (m_mgIndex >= 0) {
             if (g_pMGTriggerObject[m_mgIndex].mechanic == script->m_trigger) {
                 if (IsMGUsed(g_pMGTriggerObject[m_mgIndex].waypoint)) {
                     m_mgIndex = -1;
-                    BSObjectTriggerEvent(m_scriptObject, 168, 0, 0, true);
+                    BSObjectTriggerEvent(m_script, 168, 0, 0, true);
                 } else {
                     if (g_pMGTriggerObject[m_mgIndex].waypoint->bsObject)
                         BSObjectTriggerEvent(g_pMGTriggerObject[m_mgIndex].waypoint->bsObject, 218, (void*)1, 0, true);
@@ -411,15 +208,15 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject* mg) {
                 m_mgIndex = -1;
             }
         }
-    } else if (!use && (m_onMG || m_mountingMG)) {
+    } else if (!use && (m_usingMountedWeapon || m_mountingMG)) {
         if (m_mgIndex >= 0) {
             MarkMGAsUsed(g_pMGTriggerObject[m_mgIndex].waypoint, false);
             if (g_pMGTriggerObject[m_mgIndex].waypoint->bsObject)
                 BSObjectTriggerEvent(g_pMGTriggerObject[m_mgIndex].waypoint->bsObject, 218, 0, 0, true);
             m_mgIndex = -1;
         }
-        m_hasMuzzle = false;
-        m_weapon->Shoot((EWeaponShootType)1, 0.0f, -1.0f);
+        m_throwHelmet = false;
+        m_mountedWeapon->Shoot((EWeaponShootType)1, 0.0f, -1.0f);
         if (m_currentWeapon >= 0)
             m_weapons[m_currentWeapon]->m_drawEnabled = 1;
         if (!m_mgIsHier) {
@@ -432,7 +229,7 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject* mg) {
                 m_tm.BuildRotZ(m_yaw);
                 m_tm.SetPos(position);
                 CVector3 push(0.0f, 0.0f, 0.0f);
-                for (CClsnInfo* it = m_contacts; it != m_contacts + m_contactCount; it++)
+                for (CClsnInfo* it = m_collisions.m_data; it != m_collisions.m_data + m_collisions.m_size; it++)
                     push += it->m_normal;
                 push.Normalize();
                 push *= 3.0f * CONTACT_EPSILON;
@@ -444,19 +241,19 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject* mg) {
                 m_cameraTM.RotateX(m_pitch);
                 camera.Multiply(m_cameraTM, m_tm);
                 m_camera.SetTMLocalToWorld(camera);
-                m_camera.SetBlend(1.0f);
+                m_camera.AttemptUpdate(1.0f);
             }
-            m_mg->SetCollisionId(m_mgCollisionId);
+            m_weaponNode->SetCollisionId((EClsnId)m_mgCollisionId);
             CMatrix tm;
-            MOH_core_Struct* core = m_mg->GetScriptObject()->m_trigger->core;
+            MOH_core_Struct* core = m_weaponNode->GetScriptObject()->m_trigger->core;
             core->rotation.GetMatrix(tm);
             CVector3 position(core->position[0], core->position[1], core->position[2]);
             tm.SetPos(position);
-            m_mg->SetTMLocalToWorld(tm);
+            m_weaponNode->SetTMLocalToWorld(tm);
         } else {
             if (!m_mountingMG) {
                 CVector3 position;
-                m_mgBase->GetPosition(position);
+                m_mgObject->GetPosition(position);
                 position -= m_mgSaved.GetPos();
                 position += CVector3(0.0f, 0.0f, 0.01f);
                 float roll;
@@ -465,7 +262,7 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject* mg) {
                 m_tm.BuildRotZ(m_yaw);
                 m_tm.SetPos(position);
                 CVector3 push(0.0f, 0.0f, 0.0f);
-                for (CClsnInfo* it = m_contacts; it != m_contacts + m_contactCount; it++)
+                for (CClsnInfo* it = m_collisions.m_data; it != m_collisions.m_data + m_collisions.m_size; it++)
                     push += it->m_normal;
                 push.Normalize();
                 push *= 3.0f * CONTACT_EPSILON;
@@ -477,25 +274,25 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject* mg) {
                 m_cameraTM.RotateX(m_pitch);
                 camera.Multiply(m_cameraTM, m_tm);
                 m_camera.SetTMLocalToWorld(camera);
-                m_camera.SetBlend(1.0f);
+                m_camera.AttemptUpdate(1.0f);
             }
-            m_mgBase->SetCollisionId(m_mgCollisionId);
-            m_mgBase->m_attached = 0;
-            CHierObject* hier = m_mg->AsHierObject();
+            m_mgObject->SetCollisionId((EClsnId)m_mgCollisionId);
+            m_mgObject->m_attached = 0;
+            CHierObject* hier = m_weaponNode->AsHierObject();
             hier->m_turning = 0;
             CQuaternion rotation;
             rotation.Set(0.0f, 0.0f, 0.0f, 1.0f);
             hier->SetRotation(rotation);
         }
-        m_weapon->m_properties->fireDelay = m_savedClipSize;
-        m_state = 1;
-        m_value41c = 0.0f;
-        m_value420 = 0.0f;
-        m_onMG = 0;
+        m_mountedWeapon->m_properties->fireDelay = m_savedClipSize;
+        m_collisionId = (EClsnId)1;
+        m_mgYaw = 0.0f;
+        m_mgPitch = 0.0f;
+        m_usingMountedWeapon = 0;
         m_mountingMG = 0;
-        m_onMG = 0;
+        m_usingMountedWeapon = 0;
         m_mountingMG = 0;
-        if (m_weapon == m_mgWeaponC)
-            BSObjectTriggerEvent(m_scriptObject, 23, 0, 0, true);
+        if (m_mountedWeapon == m_lastWeapon)
+            BSObjectTriggerEvent(m_script, 23, 0, 0, true);
     }
 }

@@ -35,7 +35,7 @@
     "include/dolphin-sdk/libc",
     "include"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "src/game",
   "sections": [
     {
@@ -89,7 +89,10 @@
     "__as__7CMatrixFRC7CMatrix": "0x80090b34",
     "g_CameraOffset": "0x801ef010",
     "g_pMGTriggerObject": "0x801a70c0",
-    "s_ClassInit__7CMatrix": "0x8034eab0"
+    "s_ClassInit__7CMatrix": "0x8034eab0",
+    "AsHierObject__10ISceneNodeFv": "0x8001afa0",
+    "GetScriptObject__13CStaticObjectCFv": "0x8001f824",
+    "SetCollisionId__13CStaticObjectF7EClsnId": "0x8002ecd8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -199,5 +202,10 @@
       "size": 8,
       "address": "0x803505f0"
     }
+  ],
+  "weak_duplicates": [
+    "AsHierObject__10ISceneNodeFv",
+    "GetScriptObject__13CStaticObjectCFv",
+    "SetCollisionId__13CStaticObjectF7EClsnId"
   ]
 }

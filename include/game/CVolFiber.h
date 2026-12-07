@@ -16,6 +16,8 @@ class CCSGVolume;
 
 class CVolFiber : public IVolume {
 public:
+    CVolFiber(const CLine3&);                // fiber.cpp (__ct__9CVolFiberFRC6CLine3)
+    CVolFiber(CVector3, CVector3);           // fiber.cpp (__ct__9CVolFiberF8CVector38CVector3)
     virtual ~CVolFiber();
     virtual IVolume* Create() const;
     virtual void TransformedCopy(const IVolume&, const CMatrix&);

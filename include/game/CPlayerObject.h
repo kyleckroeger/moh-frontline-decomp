@@ -164,6 +164,9 @@ public:
     // (ruling 11); defined at the end, with CPlayerWeaponObject complete.
     inline CPlayerWeaponObject* CurrentPlayerWeapon() const;
     inline CWeapon* CurrentWeapon() const;
+    // Ejects a spent casing from the hand (a thrown object); a single-purpose inline, name inferred from player_commit
+    // (ruling 11), which defines its body.
+    inline void EjectCasing();
 
     CAIPlayerDoodad m_doodad;              // +0x24 the player's AI doodad
     float m_value078;
@@ -271,7 +274,7 @@ public:
     CPlayerWeaponObject* m_weapons[45];    // +0x460
     int m_soldierWeapons[45];              // +0x514
     CHierObject* m_mgObject;               // +0x5c8
-    IMovingSceneNode* m_weaponNode;
+    CStaticObject* m_weaponNode;           // the mounted gun (player_mmg: its mesh, AsHierObject)
     CStaticObject* m_lastMG;
     CWeapon* m_mgWeaponA;
     CWeapon* m_mgWeaponB;                  // +0x5d8

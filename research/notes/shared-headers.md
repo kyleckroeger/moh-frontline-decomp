@@ -1822,3 +1822,13 @@ non-const GetAIDoodad by bsbifunc_obstacle, SetMood).
   CVector3's 8-byte alignment; the views' +0x8c padding word was that). Left: particlesystem_cpropertyparticlesystem_dtor
   needs the inline CParticleSystem constructor (initialisers + CParticleSystemManager ticks) and its bit fields are
   `unsigned int` (word read-modify-write) where the header has `unsigned char`.
+- player_commit onto CPlayerObject.h, CLine3.h, CVolFiber.h, CWeapon.h, CPlayerWeaponObject.h, CSoldierObject.h. CVolFiber.h
+  declares its CLine3 and two-vector constructors (fiber.cpp; 6 users unchanged). The casing ejection is a
+  single-purpose inline: CPlayerObject.h declares `inline void EjectCasing();`, player_commit (a player.cpp fragment)
+  defines the body. m_soldier's floco calls cast to its own CAnimatedPlayer view (no header; Q5 pointer cast); its
+  CThrownObject view now derives from IMovingSceneNode.
+- player_mmg onto CPlayerObject.h, CStaticObject.h, CStaticMesh.h, CWeapon.h. CPlayerObject::m_weaponNode is now
+  CStaticObject* (the mounted gun: player_mmg reads its mesh and AsHierObject; 80 users unchanged). The camera's
+  "SetBlend" slot (+0x24) is CCamera's AttemptUpdate; contacts are iterated over m_collisions.m_data/m_size; the
+  weapon's +0x288 is CWeapon::m_fireTimer. CHierObject stays a local view on CStaticObject (no header yet).
+- scene_cmppairs onto ISceneNode.h (move_header; GetCollisionId weak copy as a weak duplicate).
