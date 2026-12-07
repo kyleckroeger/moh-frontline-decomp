@@ -180,8 +180,7 @@
     "numFrames__15CStaticAnimMeshCFv": "0x800f1510",
     "qsort": "0x8013fadc",
     "ticksPerFrame__15CStaticAnimMeshCFv": "0x800f1504",
-    "AsHierTankObject__13CStaticObjectFv": "0x800201ec",
-    "GetObjectType__13CStaticObjectCFv": "0x800ae804"
+    "AsHierTankObject__13CStaticObjectFv": "0x800201ec"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [
@@ -196,7 +195,6 @@
   "weak_duplicates": [
     "AsHierTankObject__13CStaticObjectFv",
     "EnableLighting__11CStaticMeshFb",
-    "GetObjectType__13CStaticObjectCFv",
     "__dt__20StaticObjectTemplateFv"
   ]
 }

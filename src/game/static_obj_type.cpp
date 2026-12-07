@@ -10,9 +10,9 @@
 //
 // The names come from the mangled symbols; the class chain and the table from
 // __RTTI__13CStaticObject and __vt__13CStaticObject (ISceneNode's and IMovingSceneNode's slots
-// from the shared headers). CStaticObject is hierobject.cpp's declaration (the shared one of
-// attachobject.cpp), with the script object seen as its owner view and the dumped flag named in
-// its padding; the members and views are inferred. The compiled copies of the inline virtuals
+// from the shared headers). CStaticObject is the shared header's (GetObjectType declared there,
+// defined weak here: decision (y)); the script object is seen through this file's owner view; the
+// members and views are inferred. The compiled copies of the inline virtuals
 // are weak or file duplicates, linked to the original copies.
 /* inferred: this file's CVector3 is the shared game/CVector3.h with the assignment through the
    double-pair union (both doublewords loaded before either is stored) */
@@ -33,10 +33,6 @@
 #include "game/CPlayerObject.h"
 #include "game/CScene.h"
 
-class CThrownObject;
-class CWeapon;
-class CTankObject;
-enum EBSEventEnum {};
 
 extern CScene g_scene;
 void DebugMsg(const char*, ...);
@@ -96,18 +92,7 @@ public:
 
 #include "game/MotionData.h"
 
-/* a node of the scene's extent lists, its value at +8 */
-struct ExtentNodeView {
-    unsigned char unknown00[8];
-    float m_value;
-};
 
-class CLightVolumeManager {
-public:
-    BPDLightVolume* GetVolume();
-
-    unsigned char unknown00[4];
-};
 
 /* a collision contact: position, collision state, next contact */
 #include "game/SClsnContact.h"
@@ -115,142 +100,9 @@ public:
 
 #include "game/CCollision.h"
 
+#include "game/CStaticObject.h"
 
-class CStaticObject : public IMovingSceneNode {
-public:
-    struct MotionFrame;
 
-    CStaticObject();
-    CStaticObject(CStaticMesh*, int, int, int, int, int, MotionFrame*);
-    virtual void MarkForDestruction(int);
-    virtual ~CStaticObject();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual IVolume* GetLocalBoundingVolume(EVolumeType) const;
-    virtual IVolume* GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual bool IsVisible(CDrawContext&) const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId id) { m_collisionId = id; }
-    virtual BSObject* GetScriptObject() const { return m_script; }
-    virtual void TriggerScriptEvent(int event, void* data, bool flag) {
-        BSObjectTriggerEvent(m_script, event, data, 0, flag);
-    }
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual CStaticObject* AsStaticObject() { return this; }
-    virtual const CStaticObject* AsStaticObject() const { return this; }
-    virtual bool IsDrawEnabled() const { return m_drawEnabled; }
-    virtual void SetAttachedLight(CLight*, CVector3);
-    virtual CLight* GetAttachedLight() const { return m_attachedLight; }
-    virtual void SetTMLocalToWorld(const CMatrix&);
-    virtual void SetPosition(CVector3);
-    virtual void SetBasis(CVector3, CVector3, CVector3);
-    virtual void EnterLightVolume(BPDLightVolume*);
-    virtual void ExitLightVolume(BPDLightVolume*);
-    virtual BPDLightVolume* GetLightVolume();
-    virtual void Init();
-    virtual void SetScript(BSObject* script) { m_script = script; }
-    virtual int GetObjectType() const;
-    virtual void TranslateFromScript(CVector3&, CVector3&, EBSEventEnum);
-    virtual void RotateFromScript(CVector3&, CVector3&, EBSEventEnum);
-    virtual void ScaleFromScript(float, float, EBSEventEnum);
-    virtual void StartMotionPlayback(int, int, EBSEventEnum);
-    virtual CThrownObject* AsThrownObject() { return 0; }
-    virtual CWeapon* AsWeaponObject() { return 0; }
-    virtual CTankObject* AsHierTankObject() { return 0; }
-    virtual void AttemptScriptMotionUpdate(float);
-    virtual void AttemptAnimMotionUpdate(float);
-    virtual void AttemptPathMotionUpdate(float);
-    virtual void CommitScriptMotionUpdate();
-    virtual void CommitAnimMotionUpdate();
-    virtual void CommitPathMotionUpdate();
-
-    bool IsFollowingPath() const {
-        bool following = false;
-        if (m_pathState != 0 && m_pathState != 1)
-            following = true;
-        return following;
-    }
-    void AnimUpdate(float);
-    void BeginPathMotionUpdate(float);
-    void AttemptCollisionDamage(const CCollision&);
-
-    ExtentNodeView* Extent(int i) const { return ((ExtentNodeView* const*)&m_extentMinX)[i]; }
-
-    unsigned char unknown024[12];
-    CStaticMesh* m_mesh;
-    unsigned char unknown034[12];
-    CMatrix m_matrix;
-    unsigned char unknown080[88];
-    float m_speed;
-    unsigned char unknown0dc[40];
-    int m_pathState;
-    unsigned char unknown108[4];
-    IVolume* m_localVolume;
-    IVolume* m_volume110;
-    IVolume* m_worldVolume;
-    BSObject* m_script;
-    unsigned char unknown11c[4];
-    CVector3 m_position;
-    CVector3 m_keyOffset;
-    CQuaternion m_keyRotation;
-    CQuaternion m_rotation;
-    CVector3 m_velocity;
-    CVector3 m_pathPosition;
-    CQuaternion m_animRotation;
-    CQuaternion m_scriptRotation;
-    CQuaternion m_nextRotation;
-    unsigned char unknown1b0[8];
-    float m_moveTime;
-    float m_turnTime;
-    unsigned char unknown1c0[4];
-    int m_moveEvent;
-    int m_turnEvent;
-    unsigned char unknown1cc[4];
-    float m_moveStep;
-    float m_turnStep;
-    unsigned char unknown1d8[4];
-    EClsnId m_collisionId;
-    bool m_drawEnabled : 1;
-    bool m_scriptMove : 1;
-    bool m_scriptTurn : 1;
-    bool m_flag10 : 1;
-    bool m_transformDelta : 1;
-    bool m_flag04 : 1;
-    unsigned char m_flags1e0b : 2;
-    unsigned char m_flags1e1a : 1;
-    bool m_dumped : 1;
-    unsigned char m_flags1e1b : 6;
-    unsigned char unknown1e2[22];
-    float m_pathSpeed;
-    unsigned char unknown1fc[12];
-    int m_frameCount;
-    unsigned char unknown20c[4];
-    int m_ticksPerFrame;
-    unsigned char unknown214[4];
-    int m_keyEvent;
-    int m_startKey;
-    int m_lastKey;
-    int m_keyCount;
-    float m_keyTime;
-    int m_keyFrames;
-    int m_key;
-    float m_rotationRate;
-    CQuaternion m_targetRotation;
-    MotionKey* m_keys;
-    CLight* m_attachedLight;
-    unsigned char unknown250[16];
-    CLightVolumeManager m_lightVolumes;
-    unsigned char unknown264[28];
-};
 
 
 void DestroyDumpObject(CStaticObject*);

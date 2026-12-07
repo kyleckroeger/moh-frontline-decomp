@@ -906,14 +906,14 @@
     "src/game/static_obj_bounds.cpp": "341644f75e86b6f5221f4bb5ab75d1ab9943beb81eea631ee2228f311006ad1e",
     "src/game/static_obj_collisionid.cpp": "40427a85188b0794374b7f57b76be33f9fe257ccbd3381dd4390e237935ab176",
     "src/game/static_obj_commit.cpp": "fec95833cf66f99d09ced62b2910ebeaaaef981c2f59b9165245fb4eaa5995ca",
-    "src/game/static_obj_dtor.cpp": "250312bb22205a2f5b9d2d810e264c70bef71a49a939e3630bc224c2be4f6e67",
+    "src/game/static_obj_dtor.cpp": "860036286b2db047486d0200b84280beaa2bc3b21f824c1b46e911c528ddb45c",
     "src/game/static_obj_firedby.cpp": "b3ea90061b1402a4b960f44cc59058cd0ccfef3213fd5f62e07d849a14037271",
     "src/game/static_obj_pathbegin.cpp": "f3aa4ce15c07fc7fa04830d750a64cc22ce3b741294edf9a4d3687f090288a47",
     "src/game/static_obj_rows.cpp": "0267544d3e01ebf0a366436f4768b379760aab2e84b4ae6aeb04110a5aa4a141",
     "src/game/static_obj_scale.cpp": "fcd233d10ce439f619bad6a484fca971abf332e81aea768ac7c8dc93432c7519",
     "src/game/static_obj_setlight.cpp": "dd54754c12dbedd281fc4360fcc6f332dc46bfc8c476e854fe54e28c95c02127",
     "src/game/static_obj_setpos.cpp": "6293a78d6b0fc06c721b243c06c9bf2c88c3cd3da29ae451a93d3807e8e358bb",
-    "src/game/static_obj_type.cpp": "12d0159b126988ccda29a522e70b079128a226be454383009694637e1a6302be",
+    "src/game/static_obj_type.cpp": "3c10f9a428a2c61cab9df203ce077db049abd8168aac3e0f97d640b24c5f01ba",
     "src/game/staticmesh.cpp": "cb2751f9f0ef6af02b640e1f6c7a1c6fa741e02f1f690ec6b8b4964f221742db",
     "src/game/staticobjfactory.cpp": "d064d20a7cae897bc668f6229b7ab5755a48390e7e5e9afc58a10a0b0730c735",
     "src/game/staticobjfactory_helmet.cpp": "96c70e30cfbecf7d2c308d05bb908c3b7232f75d74f00beddec2df68e124217f",
@@ -1330,7 +1330,7 @@
     "include/game/CSoldierObjectWeapons.h": "21c8160eae24692814ef3c97119c13c66dadd095648a999fc92676a54ce08f9f",
     "include/game/CSprite.h": "711b587390edc756ca930d6a9fc2b3647e38cd9510b15e6a8ccd0d4e13292695",
     "include/game/CStaticMesh.h": "fb27645c945c1562b558f79b3dfc07d3b34bf52e0d9e465ac2d4ad854e16f6c0",
-    "include/game/CStaticObject.h": "22671a46874e6c8e2b160ab6814e61034240c8ce6b597aa7deec6e1656f77e22",
+    "include/game/CStaticObject.h": "2b9dd54e2f7b3bd93f5bc3aab602123fbdbfb033fb06cef120ec0d6910cd9509",
     "include/game/CTexture.h": "0643aad884c7d3ef02a2596c05e2a0cd8c78eb2759766b259d949b9a8db303e9",
     "include/game/CTexturePack.h": "27acefc24fbe77828e980b657e99cd46c30a55bc469dd629f8ed425af52cb831",
     "include/game/CUcodeRenderBin.h": "b0260bd71cf0a7cdf7c5d8bad4d697b4fc5e2129035c03778f1eb93a62cc2dbe",
@@ -2440,16 +2440,16 @@
     "config/GMFE69/static_obj_bounds.json": "d8114eba827a500f97fcce8053e5b278de5ad45ed05aa87f6e9bc25ca079e8e0",
     "config/GMFE69/static_obj_collisionid.json": "4e11be54a9ccff915953d4ea67ff93dce68ab5fae648aba49a5c1cde986982d5",
     "config/GMFE69/static_obj_commit.json": "57eecf4f130918c197d814834440a6ea69658357bf1a1f481595743a5cf60937",
-    "config/GMFE69/static_obj_dtor.json": "1142c79a15d4fd83efd60d2f567e6949caa02c3ab959e6e4f880b4643cc6652e",
+    "config/GMFE69/static_obj_dtor.json": "af8fef3b7e237137efbfb09abe2dbdecfa5aa45c81773593d19e5daaf8904f68",
     "config/GMFE69/static_obj_firedby.json": "e42aa5c7378930075d2b010814c1ef8d3c5f472c8ed042f0f1fb294225794351",
     "config/GMFE69/static_obj_pathbegin.json": "40d0e345d1dc8ae1eaa7003025cca15f2ce491a8934df2f6ea1c4578b04a359b",
     "config/GMFE69/static_obj_rows.json": "5f6fe659cc550fe18e9c8ee5c8df6aad5cc98934b97ab7eaeae277dcfd6aea4c",
     "config/GMFE69/static_obj_scale.json": "7259fd96ffd9bed7d76bbe5dbc1fe240539bb4ed4c83f0b5d11c180d29c48af4",
     "config/GMFE69/static_obj_setlight.json": "66819bcae1bd7df2915b7de412ed6f93cfd1b335fb4ad8a7e7f139673ca2345d",
     "config/GMFE69/static_obj_setpos.json": "da859465677c42b0edf114e43faec81aa074418367e3873bcc7e3d074bb6d13a",
-    "config/GMFE69/static_obj_type.json": "7a6c66d6649af264be494439e866f20d8e3d47e8faceb28f264ae6472237d262",
+    "config/GMFE69/static_obj_type.json": "80b01af83235382a02c6d5f00c577d178c38bca0dafa0854ff9b381985c553d2",
     "config/GMFE69/staticmesh.json": "44f65f0d916f05fd71d4ea0bdcffec939398dd748de60445e8051512c1862ae7",
-    "config/GMFE69/staticobjfactory.json": "f68c5b15cab14187a493cc8ecf71aeab7c6b03567e78cc4c03c792096e7cd144",
+    "config/GMFE69/staticobjfactory.json": "1c9bc52fb3d81b00d638d622a3fdc260f92136540b7ba0bc282994c289cb634e",
     "config/GMFE69/staticobjfactory_helmet.json": "dce819e16cb648b91246e20d62931d1df2ac1eaf72989befd8553540b0c79cff",
     "config/GMFE69/staticobjfactory_patchmvd.json": "12073d3ddf61e82637abfe72015695a36add93b82ddf48e9960f4f22295d63e8",
     "config/GMFE69/stimemul.json": "8daf6f44288a9589aaf8719ff8e636e2f4d7d00296603d9d8ce6bcbc2ff41088",
@@ -2508,7 +2508,7 @@
     "config/GMFE69/w_fmod.json": "81caff7c99d3c90cc1ea13f61be2502ce1e31069af5b51bddb79d9c3a714e3a8",
     "config/GMFE69/w_pow.json": "a78fefa213b3d89fe33e266577385f296f8a0c3e98d0db87ed508eb668ef83a6",
     "config/GMFE69/wchar_io.json": "ee564e1aaa5348b7e3cb91d1b7ac0dcbd1a22c55f06404f16e5fd322e84baf3e",
-    "config/GMFE69/weapon.json": "7b8caa04034772e97e2f4a478f93b3729a306373aec3787f5f9dce2b179845c1",
+    "config/GMFE69/weapon.json": "c1afc5b9018e5edbf693592927931b33b15e2d87bde0f13ee2bf7dd36dfe1d0a",
     "config/GMFE69/weaponfactory.json": "587658ebf000bb0312c7aad30905d2c74f041549d21351cb8ec67838fce511f9",
     "config/GMFE69/world_object.json": "6d8d26fe64aaa0767414463973855f0d62e0976cc0a548cd60ddb09ed6652b75",
     "config/GMFE69/world_volume.json": "76e5e3738c1808f95a4baf6cd7fc6ab7411c78daa9927f88cb19841baf6ddad1",
@@ -20515,8 +20515,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "e2bc14b50bf79d50afc0a135cb8c31bf8e44a366571c191e35327d1722914f9d",
-      "linked_sha256": "eff347ec8f261233e0cb0a74cd7df159649db81d19882bd23c2899f104acfe6d"
+      "object_sha256": "e19a4793f7146f86ea86d1b13e5617b7901144d3d75cf2a65eb1bc043e373227",
+      "linked_sha256": "d1c5894839862d379d07ca053dfeebf44adc00dbd4b5ca611a0f5279b0352cf5"
     },
     {
       "id": "bsbifunc_orient",
@@ -28878,8 +28878,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "e7fbf85fe11f49b4d10a07d92ca3eaa6815a3fef8b027bb6dd91914bb7ad0f4a",
-      "linked_sha256": "58a929732fc31c7a5b544bee854330995bf4330ada4a7848899447d9a2dc992e"
+      "object_sha256": "198a37df58b50476edb46dbedc4ce03b39aa9fe58188bd3c70a73fddeb242b55",
+      "linked_sha256": "0021bed6f1f1afa8035344db64cbc6e4524ba2945ddc1f2f78d92edce325d2c5"
     },
     {
       "id": "static_obj_firedby",
@@ -30852,8 +30852,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "cec485025e3f92e8fb7e91c74c58844bf624ba9b0d4a55d850799eb76582a9d7",
-      "linked_sha256": "3b6b986ed72e970e6bcadf139151e28d22708df018ae01fb13190c499a586dfa"
+      "object_sha256": "7fe4f19d3332bfe57edcb41229e4a2281970127f68d1318b1ea784c6e41d9d2a",
+      "linked_sha256": "227d4cdb92871e6b07ce2bd7376a345de8a723fc1d16025a9155038d92e5bb43"
     },
     {
       "id": "Soldier_object_ctor",
@@ -42410,7 +42410,7 @@
       "discarded_functions": [
         "__dt__12MESHSLOTVIEWFv"
       ],
-      "object_sha256": "fbc0dafc423a5eafdb45bff990efc7f4c9cb6fdb89eb7bd93b823cb4a67a988a",
+      "object_sha256": "5b03c6d97a2df6b53383752dde25e910f80771cb4b9341066a8ac0a2ff56fd51",
       "extab_patches": [
         {
           "unit": "staticobjfactory",
@@ -42469,7 +42469,7 @@
           "original": "2500"
         }
       ],
-      "linked_sha256": "68bd729011c5ec9b9ef126fe15e3e68f32e21359a8c35029894e524f59de1e03"
+      "linked_sha256": "30923b85cc9df92e58715b16b0910ca42617dea561dc54e6c93e23e0350081c5"
     },
     {
       "id": "smixer_slice",

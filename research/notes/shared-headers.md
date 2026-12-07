@@ -2374,3 +2374,13 @@ Left for the next hA agent (details: scratch/port1/hA9/notes.md):
   m_link; the free/active lists store CWeapon* into it (implicit upcast) and read it back as `(CWeapon*)w->m_link`, the
   DestroyWeapon walk takes `(CWeapon**)&current->m_link` (pointer casts, ruling 5; same bytes). Its own
   EWeaponTypes went with the view. Verified.
+- static_obj_type onto CStaticObject.h (decision (y)/(ab)): GetObjectType is declared only in the header and
+  static_obj_type, which places the original's weak copy, defines it __declspec(weak); AsThrownObject's weak duplicate
+  entry is dropped (the header declares it only; bsbifunc_particle places it). Its script-owner/BSObject view stays
+  (BSObject is not a CStaticObject.h class). The other CStaticObject.h users that compiled GetObjectType's inline copy
+  drop it (fixweak via header_change).
+- static_obj_dtor onto CStaticObject.h (both constructors and the destructor): its data24..data230/flag views map onto
+  the header's names; the collision id is set with `(EClsnId)-1` (ruling 10); the constructor's
+  `CStaticObject::MotionFrame*` argument goes into m_keys through a pointer cast (ruling 5). Note: the mangled
+  constructor name suggests the original type of +0x248 was `CStaticObject::MotionFrame*` (so MotionData.h's MotionKey
+  may be that nested type); not renamed (MotionData.h is a disc header; a policy call). Stripped @labels relabelled.
