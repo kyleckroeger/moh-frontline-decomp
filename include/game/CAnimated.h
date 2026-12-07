@@ -8,7 +8,8 @@
 // anim library's record names (AnimObjHdr_t at +4, AnimChannel_t, AnimStInfo_t at +0x890) from the mangled names
 // of its callbacks (_AnimStGetFreeSlotIndex, CAnimCallbacks::*_cb).
 //
-// Inferred, not in any mangled name: the result types (animated.cpp), the data members, named as animated.cpp (the
+// Inferred, not in any mangled name: the result types (animated.cpp; ExtractRotation/ExtractTranslation are bool:
+// anim_obj.cpp's CAnimObject::UpdateAnimation tests their results as a byte), the data members, named as animated.cpp (the
 // class's own file) names them where it isn't a placeholder: the channel header (a short at +4, the animation set
 // at +6), the extracted rotation at +0xc (CAnimSkinned::SetRotation), the 16 channels, the state machine (kept as
 // bytes), the motion weight list, flags and alpha, the DM render record (+0xa40, with its geometry state at +0xa54)
@@ -52,8 +53,8 @@ public:
     virtual ~CAnimated() {}
     virtual void UpdateAnimation(float);
     virtual void Draw(CDrawContext&);
-    virtual int ExtractRotation(long*) { return 0; }
-    virtual int ExtractTranslation(CVector3*) { return 0; }
+    virtual bool ExtractRotation(long*) { return false; }
+    virtual bool ExtractTranslation(CVector3*) { return false; }
     virtual void SetRotation(long) {}
     virtual void BindSkeleton(CharSkel_t*);
     virtual CAnimMorph* AsAnimMorph() { return 0; }

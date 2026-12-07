@@ -26,8 +26,8 @@ public:
     virtual ~CAnimSkinned();
     virtual void UpdateAnimation(float);
     virtual void Draw(CDrawContext&);
-    virtual int ExtractRotation(long*);
-    virtual int ExtractTranslation(CVector3*);
+    virtual bool ExtractRotation(long*);
+    virtual bool ExtractTranslation(CVector3*);
     virtual void SetRotation(long);
     virtual void BindSkeleton(CharSkel_t*);
     virtual CAnimSkinned* AsAnimSkinned();   // weak: its copy is placed first by animskinned.cpp

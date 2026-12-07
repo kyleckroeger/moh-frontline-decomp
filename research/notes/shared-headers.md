@@ -1761,3 +1761,11 @@ ready, ISceneNode needs a hand rewrite); player_dtor, player_draw, Moh2 and the 
   CStaticObject/CStaticMesh: SetWeaponDraw's object is a CSoldierObject (AsSoldierObject), its flag is CStaticObject's
   m_drawEnabled; the script object is the unit's own `struct BSObject` view (as 42 other units); 8 ISceneNode weak
   copies listed as weak duplicates.
+- hB4 batch 3 (decision (s)): anim_obj (CAnimObject's own file) onto CAnimObject.h, dropping its CAnimObject,
+  CAnimated, CAnimSkinned and CLightVolumeManager views. Header changes, all users verified with header_change.py:
+  CLightVolumeManager.h declares its out-of-line constructor, destructor and Reset (original symbols; CAnimObject's
+  constructor/destructor call them); CAnimObject.h only declares the 14 weak members anim_obj.cpp places
+  (empty overrides, attach defaults, both AsAnimObject: their order in the original is anim_obj's
+  __declspec(weak) definition order, which the class's inline order did not give); CAnimated/CAnimSkinned
+  ExtractRotation/ExtractTranslation return bool (anim_obj tests the result as a byte; animskinned.cpp's bodies
+  are the same). anim_obj's drawer view was IVolume (m_worldVolume3->TransformedCopy/TestVisibility).

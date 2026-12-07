@@ -150,7 +150,7 @@ void CAnimSkinned::SetRotation(long rotation) {
     m_rotation = rotation;
 }
 
-int CAnimSkinned::ExtractTranslation(CVector3* translation) {
+bool CAnimSkinned::ExtractTranslation(CVector3* translation) {
     if (m_extractFlags & 2) {
         *(CVector3PairView*)translation = *(CVector3PairView*)&m_extractedTranslation;
         return 1;
@@ -158,7 +158,7 @@ int CAnimSkinned::ExtractTranslation(CVector3* translation) {
     return 0;
 }
 
-int CAnimSkinned::ExtractRotation(long* rotation) {
+bool CAnimSkinned::ExtractRotation(long* rotation) {
     if (m_extractFlags & 1) {
         *rotation = m_extractedRotation;
         return 1;

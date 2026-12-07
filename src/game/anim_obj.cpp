@@ -4,12 +4,12 @@
 // inlines the later SetAnimationState; the original numbers the RTTI records before every
 // function's exception records), which emits the definitions in reverse order.
 //
-// CAnimObject is IMovingSceneNode (game/IMovingSceneNode.h) with its virtual functions in the
-// order of __vt__11CAnimObject (as animplayer.cpp declares them); the empty overrides are
-// inline in the original (weak symbols, emitted for the table) and are defined
-// __declspec(weak) here, in the original's order. The data members come from the code; their
-// names, types and the space between them are inferred (several functions name the same word
-// differently, so a few are anonymous unions). CClsnInfo is a contact record (its normal and
+// CAnimObject is the shared game/CAnimObject.h (decision (s): with its CAnimSkinned, the CAnimated
+// family and CLightVolumeManager headers). The empty overrides, attach defaults and AsAnimObject
+// are inline in the original (weak symbols, emitted for the table); the header only declares them
+// and they are defined __declspec(weak) here, in the original's order. IsVisible's drawer is the
+// world volume (IVolume's TransformedCopy and TestVisibility slots), the sphere SetCenter goes
+// through the animated volume (a CVolSphere cast). CClsnInfo is a contact record (its normal and
 // the other object's moving node), copied member by member. The CBullet functions emitted
 // here are its weak defaults.
 //
@@ -87,28 +87,6 @@ public:
     CCamera* m_camera;
 };
 
-// Inferred: the object drawing the animated mesh, called through the virtuals at +16 and +68
-// of its table (the other slots are placeholders named by offset).
-class AnimDrawerView {
-public:
-    virtual void unknown008();
-    virtual void unknown00c();
-    virtual void unknown010(void*, const CMatrix&);
-    virtual void unknown014();
-    virtual void unknown018();
-    virtual void unknown01c();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual void unknown028();
-    virtual void unknown02c();
-    virtual void unknown030();
-    virtual void unknown034();
-    virtual void unknown038();
-    virtual void unknown03c();
-    virtual void unknown040();
-    virtual bool unknown044(CDrawContext&);
-};
-
 #include "game/CQuaternion.h"
 
 
@@ -170,41 +148,12 @@ struct BulletHitEvent {
 #include "game/CBullet.h"
 
 
-class CLightVolumeManager {
-public:
-    CLightVolumeManager();
-    ~CLightVolumeManager();
-    BPDLightVolume* GetVolume();
-    void RemoveVolume(BPDLightVolume*);
-    void AddVolume(BPDLightVolume*);
-    void Update(float);
+#include "game/CAnimObject.h"
 
-    unsigned char unknown00[4];
-};
 
-class CAnimated {
-public:
-    virtual ~CAnimated();
-    virtual void UpdateAnimation(float);
-    virtual void Draw(CDrawContext&);
-    virtual bool ExtractRotation(long*);
-    virtual bool ExtractTranslation(CVector3*);
-    virtual void SetRotation(long);
 
-    unsigned long SetAnimationState(unsigned short, float, unsigned short&, long, void*);
-    void SetGeomNodeState(long, long);
-    static void InitClass();
-};
 
-class CAnimSkinned : public CAnimated {
-public:
-    CAnimSkinned();
-    virtual ~CAnimSkinned();
-    void Init(CAnimObject*, unsigned short, CharFrame_t*);
-    void UpdateSkeletonMatrices(CMatrix*, CVector3*, CVector3*);
 
-    unsigned char unknown04[44];
-};
 
 /* inferred: the animated volume's flag at +32 */
 class CAnimatedVolume {
@@ -256,180 +205,7 @@ inline void NormalizeEach(CVector3& v) {
     }
 }
 
-class CAnimObject : public IMovingSceneNode {
-public:
-    struct CClsnInfo {
-        CClsnInfo() {}
-        CClsnInfo(const CClsnInfo& o) {
-            m_normal = o.m_normal;
-            m_object = o.m_object;
-        }
 
-        CVector3 m_normal;
-        IMovingSceneNode* m_object;
-    };
-
-    CAnimObject();
-    virtual void MarkForDestruction(int);
-    virtual ~CAnimObject();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual IVolume* GetLocalBoundingVolume(EVolumeType) const;
-    virtual IVolume* GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual bool IsVisible(CDrawContext&) const;
-    virtual bool IsDrawEnabled() const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId);
-    virtual BSObject* GetScriptObject() const;
-    virtual void TriggerScriptEvent(int, void*, bool);
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual CAnimObject* AsAnimObject();
-    virtual const CAnimObject* AsAnimObject() const;
-    virtual void Reset();
-    virtual void Halt();
-    virtual void ApplyForceTo(CVector3, float);
-    virtual void SetTMLocalToWorld(const CMatrix&);
-    virtual void PreTransform(const CMatrix&);
-    virtual void Transform(const CMatrix&);
-    virtual void Move(CVector3);
-    virtual void Rotate(CVector3, float);
-    virtual void Pitch(float);
-    virtual void Roll(float);
-    virtual void Yaw(float);
-    virtual void SetPosition(CVector3);
-    virtual void SetBasis(CVector3, CVector3, CVector3);
-    virtual void Orthonormalize();
-    virtual CVector3 GetWorldLinearVelocity() const;
-    virtual void EnterLightVolume(BPDLightVolume*);
-    virtual void ExitLightVolume(BPDLightVolume*);
-    virtual BPDLightVolume* GetLightVolume();
-    virtual void Init();
-    virtual void UpdateAnimation(float);
-    virtual void SetScript(BSObject*);
-    virtual void UpdateLocalBoundingVolume(EVolumeType, const CVector3&, const CVector3&);
-    virtual int AttachObject(CStaticObject*, char*, int);
-    virtual int DetachObject(char*);
-    virtual int GetAttachPointMatrix(char*, CMatrix*);
-    virtual void AttachFloatingBone();
-    virtual void DetachFloatingBone();
-
-    static void InitClass(CRenderList*, CScreen*);
-    void SetAttached(bool);
-    void AttachToLocation(const CMatrix&);
-    void SetYaw(float);
-    float GetYaw() const;
-    float DetectGround();
-    void SetWorldBoundingVolume(EVolumeType, IVolume*);
-    void SetLocalBoundingVolume(EVolumeType, IVolume*);
-    void SetNodeState(long, long);
-    void SetMoveTarget(const CVector3&);
-    bool FinishAnimationState(long, bool);
-    void QueueAnimationState(unsigned short, float, long, void*);
-    void SetAnimationState(unsigned short, float, long, void*);
-    void BindLocationCollision(CObjLocationCollisionData*, CObjLocationCollisionMap*);
-
-    CVector3 GetUp() const { return m_tm.up; }
-    CVector3 GetFwd() const { return m_tm.front; }
-    CVector3 GetRight() const { return m_tm.right; }
-    CVector3 GetPos() const { return m_tm.pos; }
-    CVector3 UpRow() const { return m_tm.up; }
-    CVector3 ForwardRow() const { return m_tm.front; }
-    CVector3 RightRow() const { return m_tm.right; }
-    CVector3 PositionRow() const { return m_tm.pos; }
-
-    int data24;
-    int data28;
-    int data2c;
-    CAnimSkinned m_skinned;
-    unsigned char unknown0060[3808];
-    CMatrix m_matrices[80];
-    CMatrix m_tm;
-    union {
-        IVolume* m_localVolume3;
-        void* m_drawData;
-    };
-    IVolume* m_localVolume;
-    union {
-        IVolume* m_worldVolume3;
-        AnimDrawerView* m_drawer;
-    };
-    IVolume* m_worldVolume;
-    BSObject* m_script;
-    int m_collisionId;
-    union {
-        CAnimatedVolume* m_volume;
-        CVolSphere* m_sphere;
-    };
-    unsigned char unknown239c[4];
-    CVector3 m_moveTarget;
-    long m_yaw;
-    unsigned char unknown23b4[4];
-    CVector3 m_lastPosition;
-    CVector3 m_velocity;
-    CVector3 m_animDelta;
-    float m_animScale;
-    long m_lastYaw;
-    float m_turn;
-    unsigned char unknown23f4[4];
-    CVector3 m_bonePosition;
-    CQuaternion m_boneRotation;
-    CVector3 m_nextBonePosition;
-    CQuaternion m_nextBoneRotation;
-    dwi::fast_vec<CClsnInfo> m_collisions;
-    bool m_flag2450;
-    bool m_flag2451;
-    bool m_finished;
-    bool m_finishPending;
-    bool m_onGround;
-    bool m_falling;
-    union {
-        bool m_forced;
-        bool m_jumping;
-    };
-    bool m_noRotation;
-    unsigned char unknown2458;
-    bool m_useTranslation;
-    union {
-        bool m_attached;
-        bool m_frozen;
-    };
-    union {
-        bool m_attachedToLocation;
-        bool m_useFixedTM;
-    };
-    unsigned char unknown245c[4];
-    CMatrix m_fixedTM;
-    bool m_queued;
-    unsigned char unknown24a1;
-    unsigned short m_queuedState;
-    float m_queuedTime;
-    long m_queuedValue;
-    void* m_queuedData;
-    bool m_finishing;
-    bool m_hasMoveTarget;
-    bool m_keepZ;
-    bool m_detectGround;
-    bool m_moved;
-    bool m_stopped;
-    unsigned char unknown24b6[2];
-    CLightVolumeManager m_lightVolumes;
-    unsigned char unknown24bc[20];
-    short m_surfaceSound;
-    unsigned char unknown24d2[6];
-    CClsnInfo m_collisionStorage[128];
-    float m_value30d8;
-    unsigned char unknown30dc[3812];
-};
 
 void CAnimObject::InitClass(CRenderList*, CScreen*) {
     CAnimated::InitClass();
@@ -459,8 +235,8 @@ void CAnimObject::Init() {
     m_collisionId = -1;
     m_collisions.reserve(m_collisionStorage, 128);
     m_script = 0;
-    m_frozen = 0;
-    m_useFixedTM = 0;
+    m_attached = 0;
+    m_attachedToLocation = 0;
     m_useTranslation = 0;
     m_hasMoveTarget = 0;
     m_finished = 1;
@@ -773,7 +549,7 @@ float CAnimObject::DetectGround() {
     CCollision collision;
     int hit = 1;
     m_stopped = false;
-    if (m_detectGround && (!m_jumping || m_velocity.z < 0.0f)) {
+    if (m_detectGround && (!m_forced || m_velocity.z < 0.0f)) {
         IVolume* world = g_scene.m_world->GetWorldBoundingVolume((ISceneNode::EVolumeType)0);
         CVector3 bottom = m_tm.GetPos();
         bottom.z -= 0.05f;
@@ -794,7 +570,7 @@ float CAnimObject::DetectGround() {
         m_velocity.z = 0.0f;
     } else if (hit != 1) {
         m_onGround = true;
-        m_jumping = false;
+        m_forced = false;
         ground = 0.99f - collision.m_scale;
         if (m_falling) {
             TriggerScriptEvent(133, 0, false);
@@ -815,7 +591,7 @@ void CAnimObject::BeginUpdate(float dt) {
     m_boneRotation.SetFromMatrix(bone);
     m_bonePosition = bone.GetPos();
     UpdateAnimation(dt);
-    if (m_frozen || m_stopped) {
+    if (m_attached || m_stopped) {
         m_velocity.x = m_velocity.y = m_velocity.z = 0.0f;
     } else if (m_onGround && m_keepZ) {
         m_velocity.z = 0.0f;
@@ -854,18 +630,18 @@ void CAnimObject::AttemptUpdate(float dt) {
     bone.SetPos(m_nextBonePosition);
     if (m_tm.pos.z < -250.0f)
         BSObjectTriggerEvent(m_script, 45, 0, 0, false);
-    if (!m_frozen) {
+    if (!m_attached) {
         m_yaw = (m_lastYaw + ((long)(2670176.8f * turn) & 0xffffff)) & 0xffffff;
         m_tm.BuildRotZ(6.2831855f * (float)m_yaw / 16777216.0f);
         m_tm.SetPos(m_lastPosition);
         m_tm.Translate(move);
         m_skinned.SetRotation(m_yaw);
-    } else if (m_useFixedTM) {
+    } else if (m_attachedToLocation) {
         m_tm = m_fixedTM;
     }
     if (m_localVolume) {
         bone.Multiply(bone, m_tm);
-        m_sphere->SetCenter(CVector3(0.0f, 0.0f, 0.0f));
+        ((CVolSphere*)m_volume)->SetCenter(CVector3(0.0f, 0.0f, 0.0f));
         m_worldVolume->TransformedCopy(*m_localVolume, bone);
         CVector3 min;
         CVector3 max;
@@ -1077,10 +853,10 @@ void CAnimObject::GetTMLocalToWorld(CMatrix& matrix) const {
 }
 
 bool CAnimObject::IsVisible(CDrawContext& context) const {
-    if (m_drawData)
-        m_drawer->unknown010(m_drawData, m_tm);
-    if (m_drawer)
-        return m_drawer->unknown044(context);
+    if (m_localVolume3)
+        m_worldVolume3->TransformedCopy(*m_localVolume3, m_tm);
+    if (m_worldVolume3)
+        return m_worldVolume3->TestVisibility(context);
     CVector3 position;
     GetPosition(position);
     return context.m_camera->IsPointVisible(position, context);
@@ -1202,15 +978,15 @@ __declspec(weak) void CAnimObject::DetachFloatingBone() {
 __declspec(weak) void CAnimObject::AttachFloatingBone() {
 }
 
-__declspec(weak) int CAnimObject::GetAttachPointMatrix(char*, CMatrix*) {
+__declspec(weak) bool CAnimObject::GetAttachPointMatrix(char*, CMatrix*) {
     return 0;
 }
 
-__declspec(weak) int CAnimObject::DetachObject(char*) {
+__declspec(weak) CStaticMesh* CAnimObject::DetachObject(char*) {
     return 0;
 }
 
-__declspec(weak) int CAnimObject::AttachObject(CStaticObject*, char*, int) {
+__declspec(weak) bool CAnimObject::AttachObject(CStaticObject*, char*, int) {
     return 0;
 }
 

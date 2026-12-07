@@ -3,8 +3,9 @@
 //
 // From the original: __RTTI__11CAnimObject and __vt__11CAnimObject: IMovingSceneNode's 71 slots and 9
 // more (Init, UpdateAnimation, SetScript, UpdateLocalBoundingVolume, AttachObject, DetachObject,
-// GetAttachPointMatrix, AttachFloatingBone, DetachFloatingBone). The members the original has as weak
-// copies are inline: the empty overrides and the two AsAnimObject (placed by anim_obj.cpp), GetScriptObject
+// GetAttachPointMatrix, AttachFloatingBone, DetachFloatingBone). Weak in the original: the empty overrides,
+// the attach defaults and the two AsAnimObject are only declared here (anim_obj.cpp places them
+// __declspec(weak), in the original's order, which the class's inline order would not give); inline: GetScriptObject
 // (bsbifunc_anim), SetCollisionId (bsbifunc_attach), SetScript (objcreate_setscript_anim) and
 // GetWorldLinearVelocity (AIFilter_animobj_velocity), bodies as those fragments have them; every other
 // member is out of line (anim_obj.cpp). Member functions and parameter types from the mangled names.
@@ -69,21 +70,21 @@ public:
     virtual BSObject* GetScriptObject() const { return m_script; }
     virtual void TriggerScriptEvent(int, void*, bool);
     virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual CAnimObject* AsAnimObject() { return this; }
-    virtual const CAnimObject* AsAnimObject() const { return this; }
+    virtual CAnimObject* AsAnimObject();
+    virtual const CAnimObject* AsAnimObject() const;
     virtual void Reset();
     virtual void Halt();
     virtual void ApplyForceTo(CVector3, float);
     virtual void SetTMLocalToWorld(const CMatrix&);
-    virtual void PreTransform(const CMatrix&) {}
-    virtual void Transform(const CMatrix&) {}
+    virtual void PreTransform(const CMatrix&);
+    virtual void Transform(const CMatrix&);
     virtual void Move(CVector3);
-    virtual void Rotate(CVector3, float) {}
-    virtual void Pitch(float) {}
-    virtual void Roll(float) {}
+    virtual void Rotate(CVector3, float);
+    virtual void Pitch(float);
+    virtual void Roll(float);
     virtual void Yaw(float);
     virtual void SetPosition(CVector3);
-    virtual void SetBasis(CVector3, CVector3, CVector3) {}
+    virtual void SetBasis(CVector3, CVector3, CVector3);
     virtual void Orthonormalize();
     virtual CVector3 GetWorldLinearVelocity() const { return m_velocity; }
     virtual void EnterLightVolume(BPDLightVolume*);
@@ -92,12 +93,12 @@ public:
     virtual void Init();
     virtual void UpdateAnimation(float);
     virtual void SetScript(BSObject* script) { m_script = script; }
-    virtual void UpdateLocalBoundingVolume(EVolumeType, const CVector3&, const CVector3&) {}
-    virtual bool AttachObject(CStaticObject*, char*, int) { return 0; }
-    virtual CStaticMesh* DetachObject(char*) { return 0; }
-    virtual bool GetAttachPointMatrix(char*, CMatrix*) { return 0; }
-    virtual void AttachFloatingBone() {}
-    virtual void DetachFloatingBone() {}
+    virtual void UpdateLocalBoundingVolume(EVolumeType, const CVector3&, const CVector3&);
+    virtual bool AttachObject(CStaticObject*, char*, int);
+    virtual CStaticMesh* DetachObject(char*);
+    virtual bool GetAttachPointMatrix(char*, CMatrix*);
+    virtual void AttachFloatingBone();
+    virtual void DetachFloatingBone();
 
     static void InitClass(CRenderList*, CScreen*);
     void SetAttached(bool);
