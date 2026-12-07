@@ -8,8 +8,10 @@ that includes one of HEADER (directly or through another include/game header):
 2. put the edited headers back and run one_unit.py on each;
 3. a unit that now fails (typically "Stripped object ...": inline code added to a header renumbers the
    compiler's @N labels) gets its stripped @N labels renamed from the control's numbering to the new
-   compile's (move_header.py's relabel(), configs only, decision (p)) and is run again.
-Prints VERIFIED / RELABELLED / FAIL per unit and a summary. --revert puts BASE's headers and the configs back
+   compile's (move_header.py's relabel(), configs only, decision (p)) and is run again;
+4. one that still fails and lists weak/file duplicates gets fixweak.py's step (weak copies it no longer
+   compiles dropped, labels renumbered) and is run again; FIXWEAK in the report.
+Prints VERIFIED / RELABELLED / FIXWEAK / FAIL per unit and a summary. --revert puts BASE's headers and the configs back
 when any unit fails. Unit sources are not touched; an edited unit source counts in both runs.
 """
 import json, os, re, shutil, subprocess, sys
@@ -37,6 +39,9 @@ _argv, sys.argv = sys.argv, ['move_header.py', 'X']
 MH = {'__file__': str(ROOT / 'research/tools/move_header.py'), '__name__': 'move_header'}
 exec(compile(_src, 'move_header.py', 'exec'), MH)
 sys.argv = _argv
+# fixweak.py's fixweak() (drops weak copies a unit no longer compiles)
+FW = {'__name__': 'fixweak', '__file__': str(ROOT / 'research/tools/fixweak.py')}
+exec(compile((ROOT / 'research/tools/fixweak.py').read_text(), 'fixweak.py', 'exec'), FW)
 
 
 def includes(text):
@@ -102,18 +107,27 @@ status = {}
 for u in good:
     if 'VERIFIED' in res[u]:
         status[u] = 'VERIFIED'; continue
-    cfgp = CFG / f'{u}.json'; cfg = json.loads(cfgp.read_text())
+    cfgp = CFG / f'{u}.json'; before = cfgp.read_text(); cfg = json.loads(before)
     if (ROOT / f'scratch/one/{u}/compiled.o').exists() and MH['relabel'](cfg, WORK / f'ctl/{u}.o', ROOT / f'scratch/one/{u}/compiled.o'):
         cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
         r = one(u)
         if 'VERIFIED' in r:
             status[u] = 'RELABELLED'; continue
         res[u] = r
+    # the change stopped the unit compiling weak copies (e.g. a class got a key function): fixweak.py's step
+    if (ROOT / f'scratch/one/{u}/compiled.o').exists() and (cfg.get('weak_duplicates') or cfg.get('file_duplicates')):
+        relabelled = cfgp.read_text(); cfg = json.loads(before)
+        if not FW['fixweak'](cfg, WORK / f'ctl/{u}.o', ROOT / f'scratch/one/{u}/compiled.o', log=lambda m: None):
+            cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
+            r = one(u)
+            if 'VERIFIED' in r:
+                status[u] = 'FIXWEAK'; continue
+        cfgp.write_text(relabelled)
     status[u] = 'FAIL ' + res[u]
 for u in good:
     print(f'{u}: {status[u]}')
 fails = [u for u in good if status[u].startswith('FAIL')]
-relab = [u for u in good if status[u] == 'RELABELLED']
+relab = [u for u in good if status[u] in ('RELABELLED', 'FIXWEAK')]
 print(f'SUMMARY: {len(good)} checked, {len(relab)} relabelled, {len(fails)} failed, '
       f'{len(us) - len(good)} failing at {base}' + (f'; relabelled: {" ".join(relab)}' if relab else ''))
 if fails and revert:

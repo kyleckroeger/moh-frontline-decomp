@@ -3116,3 +3116,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-06 [port hA9] BSGO_Player m_scriptData split; createplayer/german/collvol views gone
 2026-12-07 [port hB7] IVolume key function (Create); 27 configs drop IVolume weak duplicates
 2026-12-07 [port hA9] BSObjectTriggerEvent bool (CStaticObject.h + 44 units)
+2026-12-07 [port hB8] research/tools/fixweak.py; header_change FIXWEAK step; relabel pairs extab by function

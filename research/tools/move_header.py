@@ -100,16 +100,57 @@ def label_sigs(path):
         out[s['name']] = (sec['name'], s['size'], tuple(rel), data[s['address']:s['address'] + s['size']].hex())
     return out
 
+def extab_pairs(path):
+    """Each extabindex @N label of a compiled object: (the function it covers, its extab @N label or None)."""
+    obj = Elf32(path.read_bytes()); syms = list(obj.symbols())
+    sec = {s['name']: s for s in obj.sections}
+    if 'extabindex' not in sec or 'extab' not in sec:
+        return {}
+    xi, xt = sec['extabindex']['index'], sec['extab']['index']
+    lab = {(s['section'], s['address']): s['name'] for s in syms if re.fullmatch(r'@[0-9]+', s['name'])}
+    rel = {}
+    for rs in obj.sections:
+        if rs['type'] == 4 and rs['info'] == xi:
+            data = obj.contents(rs)
+            for o in range(0, rs['size'], 12):
+                loc, info, add = struct.unpack_from('>IIi', data, o)
+                rel[loc] = (syms[info >> 8], add)
+    out = {}
+    for s in syms:
+        if s['section'] == xi and re.fullmatch(r'@[0-9]+', s['name']):
+            f, t = rel.get(s['address']), rel.get(s['address'] + 8)
+            tl = lab.get((xt, t[0]['address'] + t[1])) if t and t[0]['section'] == xt else None
+            out[s['name']] = (f[0]['name'] if f and f[0]['name'] else None, tl)
+    return out
+
+def extab_mapping(control, moved):
+    """Control @N -> moved @N for exception records, paired through the function each extabindex entry
+    covers (identical extab entries can't be told apart by their bytes, and their order among equals moves
+    when a header change adds or drops a function)."""
+    byfn = {}
+    for l, (fn, t) in extab_pairs(moved).items():
+        if fn: byfn[fn] = (l, t)
+    m = {}
+    for l, (fn, t) in extab_pairs(control).items():
+        if fn in byfn:
+            m[l] = byfn[fn][0]
+            if t and byfn[fn][1]: m[t] = byfn[fn][1]
+    return m
+
 def relabel(cfg, control, moved):
-    """Rename the manifest's stripped @N labels from the control compile to the moved compile's
-    (matched by section, size, relocations and bytes, in order among equals). Returns True on change."""
+    """Rename the manifest's stripped @N labels from the control compile to the moved compile's: exception
+    records through the function they cover (extab_mapping), the rest matched by section, size, relocations and
+    bytes, in order among equals. Returns True on change."""
     a, b = label_sigs(control), label_sigs(moved)
+    ex = extab_mapping(control, moved)
     key = lambda n: int(n[1:])
     mapping = {}
     for section in cfg['sections']:
         for l in section.get('stripped_objects', []):
             if not re.fullmatch(r'@[0-9]+', l) or l not in a:
                 continue
+            if l in ex:
+                mapping[l] = ex[l]; continue
             same = [n for n in sorted(a, key=key) if a[n] == a[l]]
             allb = [n for n in sorted(b, key=key) if b[n] == a[l]]
             if len(same) != len(allb):

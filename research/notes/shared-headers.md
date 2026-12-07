@@ -2255,3 +2255,13 @@ Left (details in scratch/port1/hB7/notes.md):
   every unit that declares it itself (was 38 void, 6 int, 6 bool); the 7 units that include CStaticObject.h and
   declared it void drop their copy. No caller tests the result through a void/int declaration, so the bytes are the
   same: 44 CStaticObject.h users + 37 other declarers verified.
+
+### hB8 (2026-12-07)
+- Tools: research/tools/fixweak.py (was scratch/port1/hB7/fixweak.py): after a header change stops a unit compiling
+  weak copies (a class gets a key function, an inline becomes declared-only), it drops the weak/file duplicates the
+  new compile no longer defines (and their unreferenced externals), the stripped objects it no longer has (named ones
+  and the exception records of the dropped functions), renumbers the remaining stripped @N labels and resets
+  linked_size. header_change.py runs it as a fallback after relabel (status FIXWEAK). move_header.py's relabel() now
+  pairs exception records through the function each extabindex entry covers (extab_mapping) instead of in order
+  among identical extab entries, which paired them wrongly when a function was added or dropped (hB7's sound case).
+  Checked by replaying 207bfe7a's sound config change: fixweak reproduces it exactly.
