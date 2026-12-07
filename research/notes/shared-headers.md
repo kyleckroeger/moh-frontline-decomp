@@ -2169,3 +2169,28 @@ Left (details and helpers in scratch/port1/hB6/notes.md):
   file-scoped unit and a local function the unit places; port_unit takes `--rooted-local`, one_unit/try_header
   apply it; tests/test_rooted_locals.py. With it, cdbgeom_volbox_ctor onto CVolBox.h (IVolume's inline virtuals
   weak duplicates; its VECTOR3VIEW gone; the three-float `separate` overload rooted).
+
+### Where hA8 stopped (2026-12-06, ~22:10)
+Landed (all image identical): a16a766f mainloop_game + new BSGO_Player.h + CCamera SetNear/SetFar + ISceneNode
+ClearNodes; a1719881 (z1) m_soldier typed CAnimatedPlayer*; acc28f6d player_crouch; 1938104d camera onto CMatrix.h;
+b9fb9326 attachobject onto CPlayerObject.h; 883efb7f scene_update, bsbifunc_particle (AsThrownObject per (y));
+3e7e06cc objcreate_bsgoplayer/_nonvis; f246a161 objcreate_volumes (BSGO_Basic::Destroy per (y)); 4d235971 BSGO_Basic
+ctor + 8 units; 115cb123 player_ctor + CPlayerObject m_scriptObject typed BSGO_Player; 447f2004 objcreate_destroy.
+Left for the next hA agent:
+- BSGO: own BSGO_Basic views only in bsbifunc_fog (places GetScriptData's weak copy; the header keeps it inline) and
+  bsbifunc_grenade (hB). BSGO_PlayerView casts in objcreate_createplayer/_german/_collvol (health +0x10, script data
+  pointer +0x1c, four words from +0x30) wait on splitting BSGO_Player::m_scriptData.
+- hearingvolume: parked on IVolume (CVolSphere.h's all-inline IVolume emits its table, RTTI and a .sdata2 constant
+  the original does not have here); needs IVolume.h's table placed out of line (not an hA class).
+- CStaticObject: try_header on its 24 own views: 17 no_compile (member spellings; the static_obj_* family are the
+  class's own methods: a dedicated pass), the rest lost (bsbifunc_mmg function set, objcreate_setscript_static,
+  objcreate_thrown text). Not attempted further.
+- Parked with reasons in hA8's notes (scratch/port1/hA8/notes.md): SExtent float key (rmextents vs reserve), the
+  GetPosition .sdata2 pool loss (bsbifunc_explosion, particlesystem, scene_visit), box_ivolume (inline budget),
+  player_vec_sub (by-value __as__), compartment_volbox (z5), thrownbullet's CVector3, bsbifunc_makenoise (f1/f2),
+  player_fastvec (explicit dtor instantiation), player_begincrouch (CLine3.h + CVolCapsule.h), bsbifunc_hiermap
+  (CHierObject header).
+- For hB5: player_draw (GetZoomType needs a shared cheats header) and bsbifunc_grenade (needs a GetSlotWeapon inline on
+  CSoldierObject, plus its BSGO_Basic view) are the hB line's.
+- PC hazards recorded: bsbifunc_mpplayer `(int)player->m_soldier` and bsbifunc_random `(int)GetScriptData()` store
+  pointers in 32-bit script stack slots (ruling 9).
