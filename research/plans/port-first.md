@@ -611,6 +611,17 @@ Coordinator decisions on mH's questions (reversible):
 (bx) The merged unit owns the file's statics: mH2 may edit research/data/bss/player.cpp and research/data/init/player.cpp
      (as mF2 may for compartment). If the permission check blocks that, it reports and doesn't work around it.
 
+hC6 done 12-07 (a590eb3c Q17 (B), 7037e322, af0f4351, 1171a1b2: 354 CVector3.h includers exact; 14 more units off their
+own vector-family views; research/tools/cvector3_respell.py; try_header writes the union spelling). hB14 done 12-07
+(7003911a, 5b54b840, db6376c2, 4a61d412, 5e828733, 3043a1b7, 7fcdb2c7, 8f304ad6: about 50 units; CParticleSystemTextureBin.h,
+SubjectEvent.h; ISubject::NotifyObservers and IObserver::SetSubject on ISceneNode.h). Both header lines are merged
+into ONE agent, hA15, for the leftovers. The freed slot goes to mG2 (rows 90 and 89, which split bsbifunc.cpp).
+Coordinator decisions (reversible):
+(by) Agents whose paths exclude research/log/autopilot.md report a log line and the coordinator adds it (done for
+     hC6).
+(bz) player_begincrouch's weak copy swap (TransformedCopy -> GetWorldBoundingVolume at 0x8001aed4) stays as landed.
+     hA15 checks under (ab) whether it is a stripped weak duplicate or a placed copy, and fixes it if placement is wrong.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
