@@ -3448,3 +3448,17 @@ compiled and stripped from .data (file duplicate, (au)); ISceneNode/CAnimObject 
 Left: the units' CAIObject/CAIPlayerObject/CAISoldierView views (CAIObject embeds CAIFilterRealPosition, question 17);
 AIFilter_tank_dtor/_tank_update (their CTankView needs CTankObject, a per-file-base class; CTankDoodadView becomes a
 CAITankDoodad header with it).
+
+### CWorldVolume.h; box_dispatch, cdbobject_csg off their own IVolume views (hB11, 2026-12-07)
+New include/game/CWorldVolume.h (on IVolume.h, CVector3.h, DwiContainers.h; 0x50: the sub-volume list
+dwi::list<const CCDBObject*> at +0x04, m_min +0x28, m_max +0x38, data48; the destructor is the key function,
+TestCollision(const CCSGVolume&) its own virtual after IVolume's, TestCollisionWithSubVolumes a member template).
+animated_volume and capsule_plane (relabelled) and world_object (its IVolume::GetExtents weak duplicate is no longer
+compiled, dropped) moved onto it. world_volume (the definer) keeps its own view: its file-private CVector3 (question
+17) and its own dwi::list with the placed out-of-line weak members. CWorldObject.h (decision (be), hA14 notes): m_volume
+typed as CWorldVolume and m_requests always typed (5 includers exact; explosion_dtor, scene_draw relabelled).
+box_dispatch moved onto IVolume.h, CVolBox.h, CCSGVolume.h, CCDBObject.h and CWorldVolume.h (all its stand-ins gone).
+cdbobject_csg moved onto IVolume.h, CCSGVolume.h and CCDBObject.h: its CDBDataView root (+0x30) is CDB's m_branches
+(`*m_db->m_branches`); IVolume::TestCollision(const CCDBObject&)'s weak copy, now referenced, is a weak duplicate (ab).
+Left in this group: capsule_dispatch, capsule_dispatch2, fiber, sphere (their own CVector3 views, question 17), decal
+and the compartment bins (own CRenderBin views; next).

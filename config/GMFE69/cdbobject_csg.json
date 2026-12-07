@@ -52,7 +52,7 @@
       "linked_offset": 0,
       "linked_size": 120,
       "stripped_objects": [
-        "@55"
+        "@66"
       ]
     },
     {
@@ -63,7 +63,7 @@
       "linked_offset": 0,
       "linked_size": 84,
       "stripped_objects": [
-        "@56"
+        "@67"
       ]
     }
   ],
@@ -117,6 +117,7 @@
     "TestCollisionWithTriGroups<11CVolCapsule>__FRCQ23dwi24fast_vec<P11CDBTriGroup>RC11CVolCapsuleR10CCollisionb": "0x80071a4c",
     "TestCollisionWithTriGroups<15CAnimatedVolume>__FRCQ23dwi24fast_vec<P11CDBTriGroup>RC15CAnimatedVolumeR10CCollisionb": "0x800718f8",
     "TestCollisionWithTriGroups<7CVolBox>__FRCQ23dwi24fast_vec<P11CDBTriGroup>RC7CVolBoxR10CCollisionb": "0x80071cf4",
+    "TestCollision__7IVolumeCFRC10CCDBObjectR10CCollisionb": "0x8001c104",
     "__dl__FPv": "0x8001ca2c",
     "__dt__Q23dwi24fast_vec<P11CDBTriGroup>Fv": "0x80070080",
     "g_ProfileBins": "0x802daca0"
@@ -130,6 +131,7 @@
   "original_file": "cdbobject.cpp",
   "original_file_index": 3304,
   "weak_duplicates": [
+    "TestCollision__7IVolumeCFRC10CCDBObjectR10CCollisionb",
     "__dt__Q23dwi24fast_vec<P11CDBTriGroup>Fv"
   ]
 }

@@ -15,14 +15,14 @@
 //
 // Inferred, not in any mangled name: the field names (world_object.cpp's), SAcquireSet's and
 // SRequest's fields, SAcquireSet::Lacks. The member objects whose classes have no shared header yet
-// (dwi::CMemFactory, dwi::list<CCompartment>, dwi::list<SRequest>, CWorldVolume) are byte ranges
-// (decision (b)); the request list is typed when game/DwiContainers.h was included first (as in
-// CScene.h). world_object.cpp keeps its own view, which types them with its own dwi::list
+// (dwi::CMemFactory, dwi::list<CCompartment>) are byte ranges (decision (b)); the request list and
+// the world volume are typed (game/DwiContainers.h, game/CWorldVolume.h). world_object.cpp keeps its own view, which types them with its own dwi::list
 // (its inlined list members differ from game/DwiContainers.h's).
 #ifndef GAME_CWORLDOBJECT_H
 #define GAME_CWORLDOBJECT_H
 
 #include "game/ISceneNode.h"
+#include "game/CWorldVolume.h"
 
 class CCompartment;
 class CExplosion;
@@ -87,13 +87,9 @@ public:
     unsigned char m_factory[0x18];       // +0x24 dwi::CMemFactory
     unsigned char unknown3c[4];
     unsigned char m_compartments[0x88];  // +0x40 dwi::list<CCompartment>
-#ifdef GAME_DWICONTAINERS_H
     dwi::list<SRequest> m_requests;      // +0xc8 (mainloop waits on its count)
-#else
-    unsigned char m_requests[0x44];      // +0xc8 dwi::list<SRequest> (typed with game/DwiContainers.h)
-#endif
     unsigned char unknown10c[4];
-    unsigned char m_volume[0x50];        // +0x110 CWorldVolume
+    CWorldVolume m_volume;               // +0x110
     bool m_drawEnabled;                  // +0x160
     int m_unknown164;
     float m_progress;                    // +0x168

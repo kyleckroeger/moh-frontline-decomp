@@ -8,50 +8,14 @@
 // profiler bins 30 and 29 (the second OSGetTick call of each pair is unused,
 // as in the image). The tests return int-sized results here (inferred). The file name is this project's; the
 // original record is cdbobject.cpp and the functions around these are not part of
-// this unit. The classes come from the mangled symbols; IVolume's virtual
-// functions are declared in the order of __vt__7IVolume and CCDBObject redeclares
-// them with its destructor first (defined elsewhere, so its virtual table is
-// not emitted here); CAnimatedVolume derives from CVolSphere (its tests call
-// the sphere's), and the collision flag is an inferred bit-field view. The
-// vector's storage constructor, the tri group's mark, the data's root node
-// and the profiler bin fields are inferred views; the templates are declared
-// only.
-class CMatrix;
-class CVector3;
-class CTriangle;
-class CPlane;
-class CLine3;
-class CVolBox;
-class CVolSphere;
-class CVolCapsule;
-class CVolFiber;
-class CCDBObject;
-class CWorldVolume;
-class CAnimatedVolume;
-
+// this unit. The classes come from the shared headers; the collision data's
+// root is its first branch node (CDB m_branches). The vector's storage
+// constructor and the tri group's mark are DwiContainers.h/CDBFile.h's; the
+// templates are declared only.
+#include "game/CVector3.h"
 #include "game/CCollision.h"
-
-
-class IVolume {
-public:
-    virtual ~IVolume();
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolBox&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolSphere&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolCapsule&, CCollision&, bool) const;
-    virtual int TestCollision(const CCDBObject&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolFiber&, CCollision&, bool) const;
-    virtual int TestCollision(const CAnimatedVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CWorldVolume&, CCollision&, bool) const;
-    virtual int TestCollision(CVector3, CCollision&, bool) const;
-    virtual int TestCollision(const CLine3&, CCollision&, bool) const;
-    virtual int TestCollision(const CPlane&, CCollision&, bool) const;
-    virtual int TestCollision(const CTriangle&, CCollision&, bool) const;
-};
-
-class CCSGVolume : public IVolume {};
+#include "game/IVolume.h"
+#include "game/CCSGVolume.h"
 
 extern "C" void MEM_free(void*);
 extern "C" unsigned int OSGetTick();
@@ -65,14 +29,6 @@ namespace dwi {
 
 #include "game/CDBFile.h"
 
-struct CDBBranchNode;
-
-// Inferred: the collision data's root branch node at +48.
-struct CDBDataView {
-    unsigned char unknown00[48];
-    CDBBranchNode* m_root;
-};
-
 // The profiler bins (24 bytes each; time at +8 and count at +20 inferred).
 #include "game/SProfileBin.h"
 
@@ -80,29 +36,7 @@ struct CDBDataView {
 template <class T>
 int TestCollisionWithTriGroups(const dwi::fast_vec<CDBTriGroup*>&, const T&, CCollision&, bool);
 
-class CCDBObject : public IVolume {
-public:
-    virtual ~CCDBObject();
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolBox&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolSphere&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolCapsule&, CCollision&, bool) const;
-    virtual int TestCollision(const CCDBObject&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolFiber&, CCollision&, bool) const;
-    virtual int TestCollision(const CAnimatedVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CWorldVolume&, CCollision&, bool) const;
-    virtual int TestCollision(CVector3, CCollision&, bool) const;
-    virtual int TestCollision(const CLine3&, CCollision&, bool) const;
-    virtual int TestCollision(const CPlane&, CCollision&, bool) const;
-    virtual int TestCollision(const CTriangle&, CCollision&, bool) const;
-    int TestCollision(const CCSGVolume&, CCollision&, bool) const;
-    template <class T>
-    int TestCDBBranchNodeCollision(const CDBBranchNode&, const T&, CCollision&, bool, dwi::fast_vec<CDBTriGroup*>&) const;
-
-    CDBDataView* m_data;
-};
+#include "game/CCDBObject.h"
 
 int CCDBObject::TestCollision(const CCSGVolume& other, CCollision& collision, bool flag) const {
     collision.SwapOrder();
@@ -113,7 +47,7 @@ int CCDBObject::TestCollision(const CAnimatedVolume& other, CCollision& collisio
     int result = 1;
     CDBTriGroup* storage[2048];
     dwi::fast_vec<CDBTriGroup*> groups(storage, 2048);
-    if (TestCDBBranchNodeCollision(*m_data->m_root, other, collision, flag, groups) != 1)
+    if (TestCDBBranchNodeCollision(*m_db->m_branches, other, collision, flag, groups) != 1)
         result = TestCollisionWithTriGroups(groups, other, collision, flag);
     for (CDBTriGroup** group = groups.m_data; group != groups.m_data + groups.m_size; group++)
         (*group)->m_count = -(*group)->m_count;
@@ -126,7 +60,7 @@ int CCDBObject::TestCollision(const CVolCapsule& other, CCollision& collision, b
     OSGetTick();
     CDBTriGroup* storage[2048];
     dwi::fast_vec<CDBTriGroup*> groups(storage, 2048);
-    if (TestCDBBranchNodeCollision(*m_data->m_root, other, collision, flag, groups) != 1)
+    if (TestCDBBranchNodeCollision(*m_db->m_branches, other, collision, flag, groups) != 1)
         result = TestCollisionWithTriGroups(groups, other, collision, flag);
     for (CDBTriGroup** group = groups.m_data; group != groups.m_data + groups.m_size; group++)
         (*group)->m_count = -(*group)->m_count;
@@ -142,7 +76,7 @@ int CCDBObject::TestCollision(const CVolSphere& other, CCollision& collision, bo
     OSGetTick();
     CDBTriGroup* storage[2048];
     dwi::fast_vec<CDBTriGroup*> groups(storage, 2048);
-    if (TestCDBBranchNodeCollision(*m_data->m_root, other, collision, flag, groups) != 1)
+    if (TestCDBBranchNodeCollision(*m_db->m_branches, other, collision, flag, groups) != 1)
         result = TestCollisionWithTriGroups(groups, other, collision, flag);
     for (CDBTriGroup** group = groups.m_data; group != groups.m_data + groups.m_size; group++)
         (*group)->m_count = -(*group)->m_count;
@@ -156,7 +90,7 @@ int CCDBObject::TestCollision(const CVolBox& other, CCollision& collision, bool 
     int result = 1;
     CDBTriGroup* storage[2048];
     dwi::fast_vec<CDBTriGroup*> groups(storage, 2048);
-    if (TestCDBBranchNodeCollision(*m_data->m_root, other, collision, flag, groups) != 1)
+    if (TestCDBBranchNodeCollision(*m_db->m_branches, other, collision, flag, groups) != 1)
         result = TestCollisionWithTriGroups(groups, other, collision, flag);
     for (CDBTriGroup** group = groups.m_data; group != groups.m_data + groups.m_size; group++)
         (*group)->m_count = -(*group)->m_count;

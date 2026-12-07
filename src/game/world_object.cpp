@@ -294,15 +294,8 @@ public:
 #include "game/IVolume.h"
 
 
-class CWorldVolume : public IVolume {
-public:
-    CWorldVolume(int);
-    virtual ~CWorldVolume();
-    void AddSubVolume(const CCDBObject&);
-    void RemoveSubVolume(const CCDBObject&);
+#include "game/CWorldVolume.h"
 
-    unsigned char unknown04[76];
-};
 
 class CCompartment : public ISceneNode {
 public:

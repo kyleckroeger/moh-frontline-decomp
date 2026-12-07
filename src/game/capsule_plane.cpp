@@ -74,9 +74,8 @@ class CAnimatedVolume;
 #include "game/CVolFiber.h"
 
 
-class CWorldVolume : public IVolume {
-public:
-};
+#include "game/CWorldVolume.h"
+
 
 class CVolCapsule : public IVolume {
 public:

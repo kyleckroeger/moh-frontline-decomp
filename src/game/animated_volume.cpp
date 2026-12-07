@@ -60,10 +60,8 @@ class IVolume;
 #include "game/CCDBObject.h"
 
 
-class CWorldVolume : public IVolume {
-public:
-    virtual ~CWorldVolume();
-};
+#include "game/CWorldVolume.h"
+
 
 #include "game/CVolFiber.h"
 
