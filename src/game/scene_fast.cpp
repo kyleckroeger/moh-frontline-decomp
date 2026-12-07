@@ -116,8 +116,8 @@ bool CScene::DetectFastCollisions(float dt) {
                     CBullet* bullet = collision.m_first->AsBullet();
                     if (!bullet)
                         bullet = collision.m_second->AsBullet();
-                    if (collision.m_scale < bullet->data94) {
-                        bullet->data94 = collision.m_scale;
+                    if (collision.m_scale < bullet->m_closest) {
+                        bullet->m_closest = collision.m_scale;
                         dwi::vec_iter<CCollision> it;
                         it = dwi::find_if(m_collisions.begin(), m_collisions.end(), ClsnInvolvesThisBullet(bullet));
                         if (it != m_collisions.end())

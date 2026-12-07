@@ -49,9 +49,9 @@ void CBullet::Init() {
 }
 
 void CBullet::Shutdown() {
-    data90 = 0.0f;
+    m_life = 0.0f;
     data24 = -1;
-    data94 = 3.4028235e38f;
+    m_closest = 3.4028235e38f;
 }
 
 void CBullet::Draw(CDrawContext&) {

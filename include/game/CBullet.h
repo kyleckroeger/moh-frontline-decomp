@@ -57,8 +57,8 @@ public:
     CVector3 m_position;                    // +0x30
     CVector3 m_prevPosition;                // +0x40
     CMatrix m_tm;                           // +0x50
-    float data90;                           // +0x90
-    float data94;
+    float m_life;                           // +0x90 a countdown (projectilebullet m_life, thrownbullet m_detonationTime)
+    float m_closest;                        // +0x94 the nearest hit so far (scene_fast; FLT_MAX after Shutdown)
 };
 
 #endif

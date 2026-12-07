@@ -2492,3 +2492,9 @@ Left for the next hA agent (details: scratch/port1/hA9/notes.md):
   target's share `*this += targetWeight * target` with its own member-wise operator* becomes the original's
   weak-copied members, `CVector3 t; t.Scale(target, targetWeight); Add(t);` (the header's operator* through the
   (fff) constructor swaps y/z loads).
+- hB8 batch 14 (decision (c), placeholders): CBullet +0x90 data90 -> m_life (a countdown: projectilebullet's
+  m_life, thrownbullet's m_detonationTime, bsbifunc_grenade's m_timer all read it at +0x90), +0x94 data94 ->
+  m_closest (scene_fast keeps the nearest hit there; Shutdown sets FLT_MAX). bullet.cpp and scene_fast renamed,
+  CBullet.h users unchanged. This also settles the apparent CThrownBullet layout clash: thrownbullet's view puts
+  those two in the derived class, but they are CBullet's; CThrownBullet's own members start at +0xa0 (m_type +0xa4),
+  as CProjectileBullet's do.
