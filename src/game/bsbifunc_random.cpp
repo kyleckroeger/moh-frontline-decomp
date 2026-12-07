@@ -11,7 +11,7 @@
 // shows). The functions, classes and globals are named by the mangled
 // symbols; ISceneNode is declared with its virtual functions in the order of
 // __vt__10ISceneNode, BSGO_Basic is the shared header's; the
-// player and weapon views are inferred (members at their offsets, names not
+// weapon is game/CWeapon.h; the player view is inferred (members at their offsets, names not
 // original), as are the built-in record view, the integer/float value union
 // and the random-range helpers.
 class CCollision;
@@ -43,11 +43,8 @@ struct BSObjectView {
     BSGO_Basic* user;
 };
 
-class CWeapon {
-public:
-    unsigned char unknown000[664];
-    int m_type;
-};
+#include "game/CWeapon.h"
+
 
 #include "game/CPlayerObject.h"
 

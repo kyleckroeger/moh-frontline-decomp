@@ -2131,3 +2131,29 @@ library run-time records; 6 library units, CAnimated.h, anim_callback_weapon). L
 - objcreate_createplayer/_german/_collvol still cast &player->m_scriptObject to a BSGO_PlayerView with health
   (+0x10), the script data pointer (+0x1c) and four words from +0x30. Folding those into BSGO_Player.h means
   splitting its m_scriptData[28] (objcreate_bsgoplayer returns its address); left for a later pass.
+- hB6 batch 7: bsbifunc_random onto CWeapon.h, compartment_intersect onto CCharacterShadow.h (both straight moves).
+
+### Where hB6 stopped (2026-12-06 ~22:00)
+
+Landed (all image identical): f236eee8 (CSoldierObject key function = AttachObject, its table being in
+Soldier_object_attach's data; Soldier_object places weak GetAIDoodad const and both AsSoldierObject, decision (y);
+CSoldierObjectWeapons.h with SwitchWeapon/SelectWeapon; sound, player_weapon, objcreate_collvol, bsbifunc_attach),
+b551e56b (anim_callback_init combined move; CDrawContext tidy; Soldier_object_draw), f45f2ce9 (CAnimObject
+SetScript/GetWorldLinearVelocity placed weak; CLine3 GetLength; capsule_capsule), dfac1bb3 (m_singleAnimEndsEvent;
+bsbifunc_animevent, anim_callback_finish; shadow and compartment_nodeshadows onto IVolume.h), 822f6bdb (shadow,
+compartment_nodeshadows onto CCharacterShadow.h; CVolSphere.h operator new pair; animated_volume;
+player_weapon_object; AIFilter_soldier_update) and this batch.
+
+Left (details and helpers in scratch/port1/hB6/notes.md):
+- objcreate_german: move ready (SwitchWeapon(0); aim through m_doodad.m_soldier with SetAimDirection/
+  SetAimPitchLimits/SetAimYawLimits over m_aimOffset and a float[4] at +0x3fb0) but CStaticObject.h (hA line)
+  declares BSObjectTriggerEvent void; bsobject.cpp defines bool and german tests it.
+- bsbifunc_debug: places CBullet::GetPosition weak, CBullet.h has it inline. Declaring it only verifies
+  bsbifunc_debug and relabels anim_obj/collisionvolume/explosion_dtor, but sound (a weak dup of it) loses the
+  copy's extab entries and its label-keyed pool references shift: unfinished.
+- player_weapon_drawenabled needs CWeapon::CanAddAmo, i.e. WeaponProperties_struct complete in CWeapon.h.
+- cdbobject_dtor onto CCDBObject.h: TestCollision overloads unreferenced plus a pool symbol; not examined.
+- bsbifunc_anim (SetAnimationState result vs a body that returns nothing) and cdbgeom_volbox_ctor (needs the
+  build to root a file-local function strip_unused drops) wait on policy/tools.
+- The rest of item 6 (IVolume/CVolBox/CVolSphere/CAnimObject/CCDBObject/CBullet/CParticleSystem views) sits in
+  units that also keep own CVector3/CMatrix/ISceneNode/... views: hA side first.

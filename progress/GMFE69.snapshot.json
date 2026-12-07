@@ -612,7 +612,7 @@
     "src/game/bsbifunc_promptbuffer.cpp": "7540258ee887721957c57fd16ff0149361b1f7af99a77dc354f7b29f66c9b189",
     "src/game/bsbifunc_promptinteger.cpp": "ecc26a79933719376d0639aed0fe0eaad01285e69433c170896243ae24aa7a7c",
     "src/game/bsbifunc_prompttext.cpp": "fec9603a6fc064f3326f0e97f2975d5f65a26e6322e0de0f25ba7c8a557f2037",
-    "src/game/bsbifunc_random.cpp": "a6676ac2f9696af2b3caff84b3c3eb42e6f509b4bfb2b6475f2875d66251e35f",
+    "src/game/bsbifunc_random.cpp": "9bf2f8e1e748d7e34794ca5566ffcfab19662eb0a2f2a087841624c23a3ac1c3",
     "src/game/bsbifunc_reload.cpp": "8a8900cf20c6e5692396567ecb9b62523889658f8ba4506ce32cb492c99c9075",
     "src/game/bsbifunc_respawn.cpp": "f1b748c2c5a1143ac7098c70d2f26de8f76664b3e645a98137d9c2451009eba9",
     "src/game/bsbifunc_rotate.cpp": "d4225438d0e147c42a56aa4fb282b6dd20160ff3fb1b665b8314e68e77c982e9",
@@ -682,7 +682,7 @@
     "src/game/compartment_fastvec_tri.cpp": "e9c478f35c42fd461c872e4419cfaff5d54abe5e90966e546ebf44b1beb6fd2e",
     "src/game/compartment_init.cpp": "796e8dcbec91c3e7844741cd3ac79b60a35505af34078b5c75aa07e514fe83e5",
     "src/game/compartment_initclass.cpp": "8f2877a15006d14b6e1769cd37db1fdb748aa857956726fca87b817b3fd775a9",
-    "src/game/compartment_intersect.cpp": "15522480e028c4312fba2d1c08acf1cb1d6aad708b3af6871141dc8b2f76a670",
+    "src/game/compartment_intersect.cpp": "a83c97f98442a93e1748ac392e0067fa1b074beadea4b5eb8938a7245cd58534",
     "src/game/compartment_nodeshadows.cpp": "42724d5d7fc92e433572e7796002f70486c513f2021d60074b8c20619dd7a36f",
     "src/game/compartment_offsetptr.cpp": "b498abce3d763fad0d79a5de3f15fa3e4ffdcc76d14d9ad753c9e884ff7cf283",
     "src/game/compartment_render.cpp": "0f2dee7ace79ab4f186b11ef3e22b649dfdf6b93751cb2a8e99928c0aea8000a",
@@ -23758,8 +23758,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "ef8a7142ea20170b058c49f6d564bf3c5f5a092f66435f467db1a4195d34ded0",
-      "linked_sha256": "d6d8302b2de24db7c7109434a66eb4b4ab8815ebf99ac04ddbcf8e4de56ac369"
+      "object_sha256": "af49fc440543e947c0ea54ec8022ccf98fa09baa8ff0a9cde123c177fb90bf3b",
+      "linked_sha256": "fb963ec4dbd9123262f3c79cb3db7e9e001650b581c3a3fcba819f1b0b2b84de"
     },
     {
       "id": "bsbifunc_melee",

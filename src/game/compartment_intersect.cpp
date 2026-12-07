@@ -5,8 +5,9 @@
 // this project's; the original record is compartment.cpp. The function and
 // classes are named by the mangled symbols; the node layout and its extent
 // accessor (this project's), the 16-byte vector view copied as two doubles
-// (the frame is realigned), the shadow's box at +16, the collision test's
-// int result and IntersectNode's result type are inferred. The weak GetBox, CVector3 copy constructor and
+// (the frame is realigned), the collision test's
+// int result and IntersectNode's result type are inferred (the shadow is
+// game/CCharacterShadow.h, its box at +16). The weak GetBox, CVector3 copy constructor and
 // CVolBox constructor emitted after it are not part of this unit.
 #include "game/CCollision.h"
 
@@ -27,14 +28,8 @@ struct CVector3View {
 
 #include "game/CPTFile.h"
 
-class CCharacterShadow {
-public:
-    virtual bool IsDrawEnabled() const;
-    const CVolBox& GetBox() { return m_box; }
+#include "game/CCharacterShadow.h"
 
-    unsigned char unknown04[12];
-    CVolBox m_box;
-};
 
 static bool IntersectNode(CPTNode& node, CCharacterShadow* shadow) {
     CVolBox box;
