@@ -32,23 +32,15 @@ class CCollision;
 #include "game/IVolume.h"
 
 
-class CVolCapsule : public IVolume {
-public:
-    virtual ~CVolCapsule();
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
+#include "game/CVolCapsule.h"
 
-    unsigned char unknown04[8];
-    float m_value;
-    CLine3 m_line;
-};
 
 void CVolCapsule::TransformedCopy(const IVolume& volume, const CMatrix& matrix) {
     const CVolCapsule& other = (const CVolCapsule&)volume;
     CVector3 start;
     CVector3 end;
 
-    m_value = other.m_value;
+    m_radius = other.m_radius;
     m_line = other.m_line;
     matrix.TransformPoint(start, other.m_line.m_start);
     matrix.TransformPoint(end, other.m_line.m_end);

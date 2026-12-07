@@ -4038,3 +4038,17 @@ CSoldierObject move), Moh2 CViewport (GameLoop/__sinit, 348 lines).
 - dmesh_bins: CDmaTag's +4 is `void* m_data`; the unit reads it as `(CDMeshLinkView*)tag->m_data`.
 - AIObject_updatetarget: its view had two copy bodies, operator= (z first) and Assign (y first). Assign's body is
   the header's operator=, so `position.Assign(p)` becomes `position = p`; VERIFIED.
+
+### weapon.cpp onto CWeapon.h; capsule units onto CVolCapsule.h; fiber onto CVolFiber.h (hA16, 2026-12-07)
+The defining file of CWeapon now uses the shared header (VERIFIED). Its definitions follow the header's types:
+GetWeaponSoundType returns `short` (the callers player and bsbifunc_grenade sign-extend the result; the definer's
+code is the same `lha` either way), GetBulletSprite returns `CSprite*` (the CBulletFactory result cast from void*;
+player_weapon uses it as a CSprite*). The muzzle-flash extern takes weaponfactory's type (`CStaticObject*`), so
+no cast. The view's m_position/m_speedScale are the header's m_weaponPosition/m_weaponSpeedScale (CStaticObject
+has its own m_position).
+- capsule_create (CVolCapsule's defining file: TransformedCopy, Create), capsule_dispatch, capsule_dispatch2,
+  capsule_plane onto CVolCapsule.h: their views named the members m_value/m_axis; the header's m_radius/m_line
+  (the readers' names, decision (l): capsule_create only copies the radius). VERIFIED, no relabelling.
+- fiber (CVolFiber's defining file) onto CVolFiber.h. The header gains what fiber.cpp defines or uses: the
+  out-of-line copy constructor (__ct__9CVolFiberFRC9CVolFiber) and Set (Set__9CVolFiberF8CVector38CVector3), and
+  the inline empty default constructor Create uses (no symbol). header_change: all 22 other includers VERIFIED.

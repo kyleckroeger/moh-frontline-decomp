@@ -16,6 +16,8 @@ class CCSGVolume;
 
 class CVolFiber : public IVolume {
 public:
+    CVolFiber() {}                           // fiber.cpp's Create (no symbol: inline)
+    CVolFiber(const CVolFiber&);             // fiber.cpp (__ct__9CVolFiberFRC9CVolFiber)
     CVolFiber(const CLine3&);                // fiber.cpp (__ct__9CVolFiberFRC6CLine3)
     CVolFiber(CVector3, CVector3);           // fiber.cpp (__ct__9CVolFiberF8CVector38CVector3)
     virtual ~CVolFiber();
@@ -37,6 +39,7 @@ public:
     virtual void GetExtents(CVector3&, CVector3&) const;
     virtual int TestCollision(const CCSGVolume&, CCollision&, bool) const;
     const CLine3& GetLine() const;
+    void Set(CVector3, CVector3);            // fiber.cpp (Set__9CVolFiberF8CVector38CVector3)
 
     unsigned char unknown04[12];
     CLine3 m_line;

@@ -45,7 +45,7 @@ void AEMS_SendEvent(void*);
 void* DWI_alloc(const char*, int, int);
 struct BSGO_Basic;
 void ForceUpdateProximityTriggerStatus(BSGO_Basic*, bool);
-extern void* g_pStaticObjectMuzzleFlashNPC;
+extern CStaticObject* g_pStaticObjectMuzzleFlashNPC;
 
 /* inferred views */
 #include "game/CQuaternion.h"
@@ -98,66 +98,9 @@ struct WeaponSoundEvent {
 
 #include "game/BSGO_Dummy.h"
 
-enum EWeaponTypes {};
-enum EWeaponShootType {};
+#include "game/CWeapon.h"
 
-class CWeapon : public CStaticObject {
-public:
-    CWeapon();
-    virtual ~CWeapon();
-    virtual void BeginUpdate(float);
-    virtual void Draw(CDrawContext&);
-    virtual CWeapon* AsWeaponObject() { return this; }
-    virtual void GetPosition(CVector3& v) const { v = m_position; }
-    virtual void Init() { CStaticObject::Init(); }
 
-    static void* operator new[](unsigned long, char*);
-    unsigned char GetMuzzleFlashStatus();
-    void SetInfiniteAmo(bool);
-    bool CanCook() const;
-    int GetWeaponSoundType() const;
-    float GetBulletSpeed() const;
-    void FireBullet();
-    void Update(float, bool);
-    void DoneReloading();
-    void ReloadSingle();
-    void StartReloading();
-    void Empty();
-    void AddAmo(short);
-    void Shoot(EWeaponShootType, float, float);
-    void* GetBulletSprite() const;
-    void Shutdown();
-    void Init(EWeaponTypes, WeaponProperties_struct*, ISceneNode*, short);
-
-    WeaponProperties_struct* m_properties;
-    short m_reserve;
-    short m_loaded;
-    float m_fireTimer;
-    int m_reloadState;
-    float m_shootValue;
-    int m_clsnId;
-    EWeaponTypes m_type;
-    float m_cookTime;
-    CVector3 m_direction;
-    CVector3 m_position;
-    unsigned char reloading : 1;
-    unsigned char fired : 1;
-    unsigned char falling : 1;
-    unsigned char infiniteAmmo : 1;
-    unsigned char flashShown : 1;
-    unsigned char muzzleFlash : 1;
-    unsigned char unknown2c0 : 2;
-    unsigned char unknown2c1[3];
-    float m_flashTime;
-    float m_flashDuration;
-    void* m_muzzleFlash;
-    float m_speedScale;
-    ISceneNode* m_owner;
-    BSGO_Dummy m_scriptObject;
-    int m_unknown2f0;
-    int m_unknown2f4;
-    int m_unknown2f8;
-};
 void* CWeapon::operator new[](unsigned long size, char* name) {
     return DWI_alloc(name, size, 1024);
 }
@@ -188,12 +131,12 @@ void CWeapon::Init(EWeaponTypes type, WeaponProperties_struct* properties, IScen
     muzzleFlash = 0;
     m_flashTime = 0.0f;
     falling = 0;
-    m_speedScale = 1.0f;
+    m_weaponSpeedScale = 1.0f;
     m_reserve = reserve > m_properties->maxReserve ? m_properties->maxReserve : reserve;
     DoneReloading();
-    m_position.d.v[2] = 0.0f;
-    m_position.d.v[1] = 0.0f;
-    m_position.d.v[0] = 0.0f;
+    m_weaponPosition.d.v[2] = 0.0f;
+    m_weaponPosition.d.v[1] = 0.0f;
+    m_weaponPosition.d.v[0] = 0.0f;
     if (m_owner) {
         switch (m_owner->GetCollisionId()) {
         case 2:
@@ -244,8 +187,8 @@ void CWeapon::Init(EWeaponTypes type, WeaponProperties_struct* properties, IScen
 void CWeapon::Shutdown() {
 }
 
-void* CWeapon::GetBulletSprite() const {
-    return g_pBulletFactory->GetBulletSprite(m_properties->projectile != 0, m_properties->bulletType);
+CSprite* CWeapon::GetBulletSprite() const {
+    return (CSprite*)g_pBulletFactory->GetBulletSprite(m_properties->projectile != 0, m_properties->bulletType);
 }
 
 void CWeapon::Shoot(EWeaponShootType type, float value, float value2) {
@@ -390,7 +333,7 @@ void CWeapon::FireBullet() {
     CVector3 axis;
     int i;
     for (i = 0; i < m_properties->bulletsPerShot; i++) {
-        start = m_position;
+        start = m_weaponPosition;
         direction = m_direction;
         double ax = __fabs(direction.d.v[0]);
         double az = __fabs(direction.d.v[2]);
@@ -422,7 +365,7 @@ void CWeapon::FireBullet() {
             direction.d.v[2] = 0.577f * direction.Length();
         }
         bullet = g_pBulletFactory->CreateBullet(m_properties->bulletType, m_properties->projectile != 0, start,
-                                                         direction, m_properties->speed * m_speedScale, (EClsnId)m_clsnId,
+                                                         direction, m_properties->speed * m_weaponSpeedScale, (EClsnId)m_clsnId,
                                                          m_shootValue, m_owner);
         if (!bullet) {
             m_fireTimer += m_properties->fireDelay;
@@ -515,7 +458,7 @@ float CWeapon::GetBulletSpeed() const {
     return m_properties->speed * weight;
 }
 
-int CWeapon::GetWeaponSoundType() const {
+short CWeapon::GetWeaponSoundType() const {
     return m_properties->soundType;
 }
 

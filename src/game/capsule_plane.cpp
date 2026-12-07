@@ -77,43 +77,20 @@ class CAnimatedVolume;
 #include "game/CWorldVolume.h"
 
 
-class CVolCapsule : public IVolume {
-public:
-    virtual ~CVolCapsule();
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolBox&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolSphere&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolCapsule&, CCollision&, bool) const;
-    virtual int TestCollision(const CCDBObject&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolFiber&, CCollision&, bool) const;
-    virtual int TestCollision(const CAnimatedVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CWorldVolume&, CCollision&, bool) const;
-    virtual int TestCollision(CVector3, CCollision&, bool) const;
-    virtual int TestCollision(const CLine3&, CCollision&, bool) const;
-    virtual int TestCollision(const CPlane&, CCollision&, bool) const;
-    virtual int TestCollision(const CTriangle&, CCollision&, bool) const;
-    int TestCollision(const CCSGVolume&, CCollision&, bool) const;
-    bool TestVisibility(CDrawContext&) const;
-    void GetExtents(CVector3&, CVector3&) const;
+#include "game/CVolCapsule.h"
 
-    unsigned char unknown04[8];
-    float m_radius;
-    CLine3 m_axis;
-};
 
 #include "game/CAnimatedVolume.h"
 
 void CVolCapsule::GetExtents(CVector3& min, CVector3& max) const {
     float radius = m_radius + CONTACT_EPSILON;
     {
-        CVector3 start = m_axis.m_start;
+        CVector3 start = m_line.m_start;
         CVector3 s;
         s.d.v[0] = start.d.v[0] - radius;
         s.d.v[1] = start.d.v[1] - radius;
         s.d.v[2] = start.d.v[2] - radius;
-        CVector3 end = m_axis.m_end;
+        CVector3 end = m_line.m_end;
         CVector3 e;
         e.d.v[0] = end.d.v[0] - radius;
         e.d.v[1] = end.d.v[1] - radius;
@@ -123,12 +100,12 @@ void CVolCapsule::GetExtents(CVector3& min, CVector3& max) const {
         min.d.v[2] = s.d.v[2] < e.d.v[2] ? s.d.v[2] : e.d.v[2];
     }
     {
-        CVector3 start = m_axis.m_start;
+        CVector3 start = m_line.m_start;
         CVector3 s;
         s.d.v[0] = start.d.v[0] + radius;
         s.d.v[1] = start.d.v[1] + radius;
         s.d.v[2] = start.d.v[2] + radius;
-        CVector3 end = m_axis.m_end;
+        CVector3 end = m_line.m_end;
         CVector3 e;
         e.d.v[0] = end.d.v[0] + radius;
         e.d.v[1] = end.d.v[1] + radius;
@@ -148,8 +125,8 @@ int CVolCapsule::TestCollision(const CTriangle&, CCollision&, bool) const {
 }
 
 int CVolCapsule::TestCollision(const CPlane& plane, CCollision& collision, bool flag) const {
-    CVector3 start = m_axis.m_start;
-    CVector3 end = m_axis.m_end;
+    CVector3 start = m_line.m_start;
+    CVector3 end = m_line.m_end;
     float startDist = start.d.v[0] * plane.m_normal.d.v[0] + start.d.v[1] * plane.m_normal.d.v[1] + start.d.v[2] * plane.m_normal.d.v[2] - plane.m_d;
     float endDist = end.d.v[0] * plane.m_normal.d.v[0] + end.d.v[1] * plane.m_normal.d.v[1] + end.d.v[2] * plane.m_normal.d.v[2] - plane.m_d;
     if (startDist * endDist > m_radius * m_radius) {
@@ -181,8 +158,8 @@ int CVolCapsule::TestCollision(const CLine3& line, CCollision& collision, bool f
     CVector3 point;
     CVector3 delta;
     CVector3 nearest;
-    if (m_axis.IsDegenerate()) {
-        CVolSphere sphere(m_axis.GetStart(), m_radius);
+    if (m_line.IsDegenerate()) {
+        CVolSphere sphere(m_line.GetStart(), m_radius);
         return sphere.TestCollision(line, collision, flag);
     }
     float afT[2];
@@ -228,11 +205,11 @@ int CVolCapsule::TestCollision(const CLine3& line, CCollision& collision, bool f
             collision.m_result = result;
         if (result == 2) {
             float s;
-            m_axis.GetProjection(point, nearest, s);
+            m_line.GetProjection(point, nearest, s);
             if (s < 0.0f)
-                nearest = m_axis.GetStart();
+                nearest = m_line.GetStart();
             else if (s > 1.0f)
-                nearest = m_axis.GetEnd();
+                nearest = m_line.GetEnd();
             delta.d.v[0] = point.d.v[0] - nearest.d.v[0];
             delta.d.v[1] = point.d.v[1] - nearest.d.v[1];
             delta.d.v[2] = point.d.v[2] - nearest.d.v[2];
