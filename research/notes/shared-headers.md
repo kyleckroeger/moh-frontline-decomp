@@ -3119,7 +3119,8 @@ has the real size).
   (@52) fills the 4-byte alignment hole at .sdata2+4 before the 8-aligned 0.5 double; the original linker dropped it
   and left the hole. `stripped_objects` emulates the drop by moving the object to the section end and closing up,
   which puts the doubles at +4 (misaligned) instead of +8. data_strip.offset_map would have to keep each kept
-  object's alignment; that's a tools/ change (outside the header agents' paths).
+  object's alignment; that's a tools/ change (outside the header agents' paths). Fixed by tA in
+  a11e377a (decision (bf)).
 
 ### CLinkedList.h, CSearchNode.h (hB10, 2026-12-07)
 New include/game/CLinkedList.h (CLinkedListElement: next; CLinkedList: head, tail, count, 12 bytes; LinkedList.cpp's
@@ -3250,9 +3251,6 @@ Left, with the reason:
 - AIFilter_player/_ctor/_update, AIFilter_tank_dtor/_update, AIFilter_soldier_dtor: their CSceneObjectView
   (= ISceneNode), CPlayerDoodadView (= CAIPlayerDoodad) and CPlayerView (= CPlayerObject) are left to hB10, whose
   CAIFilter* units they are (noted in scratch/port1/hB10/notes.md).
-- Tool limit (not a header question): data_strip's stripped_objects closes up without keeping the following objects'
-  alignment, so a stripped 4-byte constant before an 8-aligned double can't be emulated (found on AIFilter_queries,
-  which then moved another way).
 
 ### CAnimatedVolume.h (hB10, 2026-12-07)
 New include/game/CAnimatedVolume.h: animated_volume.cpp's class (CVolSphere base, the dispatch virtuals, Set; m_valid
@@ -4076,3 +4074,24 @@ but the original places SClsnContact's weak constructor in this fragment and the
 ### thrown_obj onto ISceneNode.h (hA16, 2026-12-07)
 Its ISceneNode view (with the `#define GAME_ISCENENODE_H` guard trick and its own base chain) is gone; the extent
 entries data0c/10/14/18 are the header's m_extentMinX/MaxX/MinY/MaxY. VERIFIED, no relabelling.
+
+### Where hA16 stopped (2026-12-07)
+Landed: hA15's batch 5; the layout tables (64 -> 52 conflicts) and header_moves for all 98 classes; then about 30 units
+off their own views (sections above). Header_moves rows are as of 05a979b6; the moves landed since make some stale
+(re-run try_header per class before using them).
+Left, with the reason:
+- (bl)/(bc)/(cj), waiting for file merges: skybox (CTexture), bsbifunc_mmg (CStaticObject::GetScriptObject),
+  csg_volume (SClsnContact's constructor), volume_query_test (~IVolume), compartment_* (CRenderBin), box_ivolume,
+  cdbgeom_vector, cdbgeom (CCDBVolBox), debug_picker (~CLine3), particlesystem_texturebin_dtor.
+- CAIFilterRealPosition's size: AITankObject's __construct_array builds `m_positions[3]` with element size 16 and
+  CAIFilterRealPosition's own constructor; alarm, AIFilter_linechecks, AIFilter_collisiondist and
+  bsbifunc_getobjinfo derive their view from CVector3 (passed as CVector3&, no copy). layout_lint: 0xc in 33 views,
+  0x10 in 7. Either the original class is 16 bytes (derived from CVector3, or padded) or these readers use a
+  16-byte relative; a question for the coordinator before any header_change.
+- Code differs: bsbifunc_makenoise/_bi (CVector3 copy kept in registers only with the view's constructor),
+  bsbifunc_corpse ((x, z, y) constructor), SearchNode, static_obj_pathbegin, projectilebullet (CMatrix offsets),
+  font_render (CColor return copy), UserInterface_drawcompass (CColor vertex), Moh2 CViewport, box_testtriangle.
+- Bigger moves not started: player (CBullet: 8 functions differ after the move), Soldier_object_attach, thrownbullet,
+  thrown_obj's CStaticObject/IMovingSceneNode views, world_volume (its dwi::list has a two-argument push_back
+  DwiContainers.h lacks), player_weapon_object_init (CAnimObject member at +0xce4), font_driver (a 72-byte font
+  texture, not CTexture).
