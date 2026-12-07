@@ -157,7 +157,7 @@ public:
     dwi::fast_vec<CClsnInfo> m_collisions;  // +0x2438
     bool m_flag2450;                        // +0x2450
     bool m_flag2451;
-    bool m_finished;
+    bool m_singleAnimEndsEvent;             // +0x2452: name from BIFunc_SetSingleAnimEndsEventDelivery (bsbifunc_animevent)
     bool m_finishPending;
     bool m_onGround;
     bool m_falling;

@@ -2084,3 +2084,15 @@ library run-time records; 6 library units, CAnimated.h, anim_callback_weapon). L
   BSGO_Soldier/BSGO_Destructable views now override with the header's result types), objcreate_swap,
   objcreate_thrown (m_script -> m_object), thrown_obj, weapon, thrownbullet. New weak duplicates where calls now emit
   BSGO_Basic's inline GetSceneNode/GetEmbeddedHitReactionInfo copies. BSGO_Basic own views left: player_ctor only.
+- hB6 batch 5: CAnimObject +0x2452 is m_singleAnimEndsEvent (was m_finished): BIFunc_SetSingleAnimEndsEventDelivery
+  sets it and FinishAnimationState delivers the event only while it is clear or none is pending (decision (l): the
+  built-in's name says what it means; anim_obj's name was a guess). bsbifunc_animevent and anim_callback_finish
+  (the position is m_tm.pos) onto CAnimObject.h; shadow and compartment_nodeshadows onto IVolume.h (IVolume's weak
+  copies and table are weak duplicates; shadow, compiled with RTTI, also parks the weak table's __RTTI__7IVolume
+  record as a stripped .sdata object). Both still have their own CVolBox views (VECTOR3VIEW members) and
+  CCharacterShadow views. header_change on CAnimObject.h: 58 users verified.
+- Not moved (questions/parks): bsbifunc_anim compares CAnimObject::SetAnimationState's result with 0xffff0000, but
+  anim_obj's body returns nothing (void in the header); a `long` declaration would need a body without a return (UB
+  on the PC). cdbgeom_volbox_ctor: with strip_unused (needed for IVolume's weak copies) the linker drops the
+  file-local separate(float x4) overload; `#pragma force_active on` does not keep it, so it needs a project_build
+  change (a root for local functions listed in the unit), which is outside hB6's paths.

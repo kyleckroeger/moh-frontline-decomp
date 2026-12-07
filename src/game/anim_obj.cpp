@@ -234,7 +234,7 @@ void CAnimObject::Init() {
     m_attachedToLocation = 0;
     m_useTranslation = 0;
     m_hasMoveTarget = 0;
-    m_finished = 1;
+    m_singleAnimEndsEvent = 1;
     m_finishPending = 0;
     m_keepZ = 1;
     m_detectGround = 1;
@@ -281,12 +281,12 @@ void CAnimObject::QueueAnimationState(unsigned short state, float time, long val
 }
 
 bool CAnimObject::FinishAnimationState(long event, bool keep) {
-    if (!m_finished || !m_finishPending) {
+    if (!m_singleAnimEndsEvent || !m_finishPending) {
         if (m_queued && !keep) {
             m_queued = false;
             m_finishing = true;
             SetAnimationState(m_queuedState, m_queuedTime, m_queuedValue, m_queuedData);
-            m_finished = true;
+            m_singleAnimEndsEvent = true;
         } else {
             m_finishing = false;
             BSObjectTriggerEvent(m_script, event, 0, 0, false);

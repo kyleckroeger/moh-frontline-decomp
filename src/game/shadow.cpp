@@ -37,26 +37,8 @@ namespace std {
 
 
 
-class IVolume {
-public:
-    IVolume() {}
-    virtual ~IVolume();
-    virtual void unknown00c();
-    virtual void unknown010();
-    virtual void unknown014();
-    virtual void unknown018();
-    virtual void unknown01c();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual void unknown028();
-    virtual void unknown02c();
-    virtual void unknown030();
-    virtual void unknown034();
-    virtual void unknown038();
-    virtual void unknown03c();
-    virtual void unknown040();
-    virtual bool TestVisibility(CDrawContext&) const;
-};
+#include "game/IVolume.h"
+
 
 class CVolBox : public IVolume {
 public:

@@ -10,8 +10,8 @@
 // entry's range are reported in degrees and 0 is returned. animfinish_cb, the
 // finish callback AnimCallback_Init registers, passes the finished state to
 // the animated object's FinishAnimationState and returns 0. The names come
-// from the mangled symbols; the list, turn-info and object views and the
-// result types are inferred. The strings are .rodata and the constants
+// from the mangled symbols; the object is game/CAnimObject.h (its position
+// is m_tm.pos); the result types are inferred. The strings are .rodata and the constants
 // .sdata2 pool entries.
 
 
@@ -22,14 +22,8 @@ void DebugMsg(const char*, ...);
 
 #include "game/AnimFile.h"
 
-class CAnimObject {
-public:
-    unsigned char unknown0000[9072];
-    CVector3 m_position;
-    unsigned char unknown2380[32];
-    CVector3 m_target;
-    long m_yaw;
-};
+#include "game/CAnimObject.h"
+
 
 #include "game/CAnimated.h"
 
@@ -53,8 +47,8 @@ unsigned short CAnimCallbacks::_TurnFindTurnAnimInfo(AnimFileStateAnimList_t* li
     AnimTurnPlugin_t* info;
     unsigned int i;
     if (angle == 0.0) {
-        CVector3 target = object->m_target;
-        CVector3 position = object->m_position;
+        CVector3 target = object->m_moveTarget;
+        CVector3 position = object->m_tm.pos;
         target.x -= position.x;
         target.y -= position.y;
         target.z -= position.z;
