@@ -41,7 +41,6 @@ inline void EndianSwap(float& value, bool) {
     ChangeEndian(*reinterpret_cast<int*>(&value));
 }
 
-
 extern "C" void* bsearch(const void*, const void*, unsigned long, unsigned long, int (*)(const void*, const void*));
 extern "C" void qsort(void*, unsigned long, unsigned long, int (*)(const void*, const void*));
 extern "C" void MEM_free(void*);
@@ -50,7 +49,7 @@ extern "C" int stricmp(const char*, const char*);
 extern "C" int printf(const char*, ...);
 int CompareObjectDefinitions(const void*, const void*);
 
-enum ERenderPriority {};
+#include "game/CSprite.h"
 struct CharSkel_t;
 struct StaticMesh;
 struct CObjLocationCollisionData;
@@ -89,7 +88,6 @@ public:
 
 #include "game/CVolBox.h"
 
-
 #include "game/ObjLocationCollision.h"
 
 void EndianSwap(CObjLocationCollisionData&);
@@ -101,22 +99,11 @@ void EndianSwap(CObjLocationCollisionBox&);
 
 #include "game/CStaticMesh.h"
 
-
 #include "game/CDMesh.h"
-
-class CSprite {
-public:
-    enum ESpriteLoadType {};
-    CSprite(const char*, ESpriteLoadType, ERenderPriority);
-
-    unsigned char unknown00[100];
-};
 
 #include "game/CShellMenu.h"
 
-
 #include "game/Cheats.h"
-
 
 static int g_staticObjCount;
 
@@ -124,7 +111,6 @@ static int g_staticObjCount;
 inline TLTPlayerWeaponResource* WeaponInfo(LevelFileContentsStruct_* contents) {
     return TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents);
 }
-
 
 /* Inferred: an object definition (80 bytes): the resources, the soldier values, the collision
    data (with a map it owns unless cached), the id the definitions are sorted by, and the
@@ -291,7 +277,6 @@ public:
         AT(float, object, 17324) = (float)TLT_RESOURCE_DATA(TLTAnimObjectResource, entry->m_contents)->helmetDamagePercent.value / 100.0f; \
         AT(int, object, 17320) = TLT_RESOURCE_DATA(TLTAnimObjectResource, entry->m_contents)->helmetChance.value; \
         AT(int, object, 17316) = TLT_RESOURCE_DATA(TLTAnimObjectResource, entry->m_contents)->helmetValue.value;
-
 
 void CAnimObjectFactory::SetLargestObjectSize(int size) {
     if (size & 15)

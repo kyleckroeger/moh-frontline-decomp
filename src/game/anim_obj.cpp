@@ -54,9 +54,7 @@ void* BSEventGetEventMemoryBlock(unsigned int);
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 void PlayImpactSound(unsigned short, unsigned short, CVector3, bool);
 
-
 #include "game/CShellMenu.h"
-
 
 /* inferred: the configuration flag at +3 that stops animated objects drawing */
 struct ConfigView {
@@ -69,34 +67,20 @@ extern ConfigView g_config;
 
 #include "game/CCamera.h"
 
-
 /* inferred: the draw context's transform pointer at +192 and camera at +212 */
 #include "game/CDrawContext.h"
 
-
 #include "game/CQuaternion.h"
-
 
 #include "game/CLine3.h"
 
-
 #include "game/IVolume.h"
 
-
-class CVolFiber : public IVolume {
-public:
-    CVolFiber(const CLine3&);
-    virtual ~CVolFiber();
-
-    unsigned char unknown04[12];
-    CLine3 m_line;
-};
+#include "game/CVolFiber.h"
 
 #include "game/CVolSphere.h"
 
-
 #include "game/CSurfaceType.h"
-
 
 struct SurfaceView {
     unsigned char unknown00[12];
@@ -120,26 +104,17 @@ struct SClsnContact {
 /* inferred: the collision's two objects, its time and its contact list */
 #include "game/CCollision.h"
 
-
 /* inferred: the bullet event block (24 bytes) passed with script event 43 */
 #include "game/BS_STRUCT_HitByBulletInfo_struct.h"
 
-
 #include "game/CBullet.h"
 
-
 #include "game/CAnimObject.h"
-
-
-
-
-
 
 /* inferred: the animated volume's flag at +32 */
 #include "game/CAnimatedVolume.h"
 
 #include "game/CCharacterShadow.h"
-
 
 /* inferred: a node of the scene's extent lists, its value at +8 */
 struct ExtentNodeView {
@@ -177,8 +152,6 @@ inline void NormalizeEach(CVector3& v) {
         v.z *= 1.0f / length;
     }
 }
-
-
 
 void CAnimObject::InitClass(CRenderList*, CScreen*) {
     CAnimated::InitClass();
@@ -399,18 +372,6 @@ void CAnimObject::TriggerScriptEvent(int event, void* data, bool flag) {
     if (m_script)
         BSObjectTriggerEvent(m_script, event, data, 0, flag);
 }
-
-
-
-
-
-
-
-
-
-
-
-
 
 void CAnimObject::HandleBulletCollision(CBullet* bullet, const CCollision& collision) {
     SClsnContact* contact;

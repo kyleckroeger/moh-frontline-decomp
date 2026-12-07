@@ -3226,3 +3226,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 2026-12-07 [port hB13] font, font_driver, font_render onto CFont.h; TibText, sound onto CScreen.h
 2026-12-07 [port hB13] AIObject_ctor/_spline/_visionseek, AISplinePath_prepare/_traversal_dtor, bsbifunc_aim onto CAISplinePathTraversal.h; particlesystem_register onto CParticleSystem.h
 2026-12-07 [port hB13] dmesh, dmesh_bins onto CUcodeRenderBin.h
+2026-12-07 [port hB13] GameMessage, Pause, ShellMenu_mp, input_init onto CDeviceManager.h; anim_obj, impact_dtor, weapon onto CVolFiber.h; thrownbullet onto IVolume.h; AnimObjFactory onto CSprite.h

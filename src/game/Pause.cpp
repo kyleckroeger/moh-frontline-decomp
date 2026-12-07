@@ -51,21 +51,15 @@ void* TLT_LoadFileFromLevelBigFile(const char*, int*);
    destructor in its first slot */
 #include "game/CRenderBin.h"
 
-
 #include "game/_spritepolyvert.h"
 
-
 #include "game/CSprite.h"
-
 
 #include "game/IStudio.h"
 
 #include "game/CShellMenu.h"
 
-class CDeviceManager {
-public:
-    bool IsReady(int);
-};
+#include "game/CDeviceManager.h"
 
 class CInputManager : public CDeviceManager {
 public:
@@ -75,7 +69,6 @@ public:
 };
 
 #include "game/CPlayerObject.h"
-
 
 #include "game/CScene.h"
 
@@ -133,7 +126,6 @@ static unsigned int g_cheatSequenceIndex;
 bool g_unplugged;
 
 #include "game/Pause.h"
-
 
 Pause::Pause() : m_paused(false) {
     m_font = 0;

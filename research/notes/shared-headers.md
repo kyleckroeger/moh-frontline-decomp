@@ -3687,3 +3687,11 @@ table and Link/destructor copies show) dmesh emits CUcodeRenderBin's weak table 
 weak duplicates (ab), IsUsed__10CRenderBinFv external. Left: particlesystem, particlesystem_manager_dtor (their
 CParticleSystemManager table/IsUsed weak copies change with the header; needs a closer look), compartment_bins and
 compartment_shadowbins (they place CRenderBin's/CUcodeRenderBin's weak copies, (bl)).
+
+### CDeviceManager.h, CVolFiber.h, IVolume.h, CSprite.h users (hB13, 2026-12-07)
+try_header kept: GameMessage, Pause, ShellMenu_mp, input_init ("include" added to its include_dirs) off their
+CDeviceManager views; anim_obj, impact_dtor, weapon off their CVolFiber views; thrownbullet off its IVolume view;
+AnimObjFactory off its CSprite view. Left (from the same runs): devicemgr (no_compile); CVolFiber's 8 no_compile units
+(CVector3/CLine3 spellings, question 17); IVolume's bsbifunc_particle, cdbobject_ctor, volume_query_test (no_compile),
+cdbgeom_volbox_line, light, projectilebullet (lost); CCDBObject's 7, CWorldVolume's 5, CStaticMesh's 5, CAIDoodad's
+4, CCDBTriangle's 4, SClsnContact's 6 are all no_compile or lost (mostly CVector3.h spelling errors, question 17).

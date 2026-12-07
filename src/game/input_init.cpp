@@ -6,13 +6,7 @@
 // the per-player keymaps. The view follows input_manager.cpp; the members
 // at +9284 and +9290 are inferred. The file is compiled with -inline
 // deferred,auto. The rest of the file is in other units.
-class CDeviceManager {
-public:
-    void Init();
-    bool IsReady(int);
-
-    unsigned char m_devices[4][2316];
-};
+#include "game/CDeviceManager.h"
 
 struct KEYMAP;
 

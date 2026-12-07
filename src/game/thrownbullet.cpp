@@ -274,27 +274,7 @@ class CPlane;
 class CTriangle;
 class CCSGVolume;
 
-class IVolume {
-public:
-    IVolume() {}
-    virtual ~IVolume() {}
-    virtual IVolume* Create() const;
-    virtual void TransformedCopy(const IVolume&, const CMatrix&);
-    virtual int TestCollision(const IVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolBox&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolSphere&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolCapsule&, CCollision&, bool) const;
-    virtual int TestCollision(const CCDBObject&, CCollision&, bool) const;
-    virtual int TestCollision(const CVolFiber&, CCollision&, bool) const;
-    virtual int TestCollision(const CAnimatedVolume&, CCollision&, bool) const;
-    virtual int TestCollision(const CWorldVolume&, CCollision&, bool) const;
-    virtual int TestCollision(CVector3, CCollision&, bool) const;
-    virtual int TestCollision(const CLine3&, CCollision&, bool) const;
-    virtual int TestCollision(const CPlane&, CCollision&, bool) const;
-    virtual int TestCollision(const CTriangle&, CCollision&, bool) const;
-    virtual bool TestVisibility(CDrawContext&) const;
-    virtual void GetExtents(CVector3&, CVector3&) const;
-};
+#include "game/IVolume.h"
 
 class CVolFiber : public IVolume {
 public:
@@ -330,10 +310,8 @@ public:
    release used here), +0x8c and +0xa0 */
 #include "game/CParticleSystem.h"
 
-
 /* the draw context's matrix pointer at +192 */
 #include "game/CDrawContext.h"
-
 
 class CStaticMesh {
 public:
@@ -356,7 +334,6 @@ extern StaticObjectView* g_pStaticObjectKnife;
 extern StaticObjectView* g_pStaticObjectWrench;
 extern StaticObjectView* g_pStaticObjectBazooka;
 
-
 #include "game/CAIStatus.h"
 
 /* the AI object behind a doodad (team at +20, status at +436) */
@@ -373,7 +350,6 @@ struct CAIFilterObject {
 };
 
 #include "game/CAIDoodad.h"
-
 
 #include "game/WeaponProperties.h"
 
@@ -458,7 +434,6 @@ inline bool AreEnemies(unsigned char team, unsigned char other) {
 
 #include "game/Cheats.h"
 
-
 /* the thrown bullet's properties */
 #include "game/BulletProperties.h"
 
@@ -472,7 +447,6 @@ struct SClsnContact {
 };
 
 #include "game/CCollision.h"
-
 
 /* the explosion's storage (its constructor and destructor are explosion.cpp's) */
 class CExplosion {

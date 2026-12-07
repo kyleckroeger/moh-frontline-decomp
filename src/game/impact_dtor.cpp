@@ -34,9 +34,7 @@
 // original, so the compiler's copies are weak duplicates, linked to the
 // original copies.
 
-
 #include "game/CVector3.h"
-
 
 class CCollision;
 class CDrawContext;
@@ -72,11 +70,7 @@ inline CVector3 Lerp(const CVector3& a, const CVector3& b, float t) {
 
 #include "game/ISceneNode.h"
 
-
 #include "game/CPlayerObject.h"
-
-
-
 
 /* inferred: the shell's team-play flag */
 #include "game/CShellMenu.h"
@@ -85,9 +79,7 @@ extern bool g_bInMultiplayerMode;
 
 #include "game/CScene.h"
 
-
 #include "game/CInputManager.h"
-
 
 #include "game/Cheats.h"
 
@@ -114,7 +106,6 @@ class ISceneNode;
 
 #include "game/CCollision.h"
 
-
 /* inferred: a surface's packed type fields (+12) */
 struct SurfaceView {
     unsigned char unknown00[12];
@@ -125,28 +116,15 @@ struct SurfaceView {
 
 #include "game/SClsnContact.h"
 
-
 #include "game/CSurfaceType.h"
-
 
 #include "game/CLine3.h"
 
-
 #include "game/IVolume.h"
 
-
-class CVolFiber : public IVolume {
-public:
-    CVolFiber(CVector3, CVector3);
-    CVolFiber(const CLine3&);
-    virtual ~CVolFiber();
-
-    unsigned char unknown04[12];
-    CLine3 m_line;
-};
+#include "game/CVolFiber.h"
 
 #include "game/CVolSphere.h"
-
 
 class CImpact : public dwi::IVisitor<ISceneNode> {
 public:
@@ -230,7 +208,6 @@ bool CImpact::DamageClosestObject() {
     BSObjectTriggerEvent(m_target->GetScriptObject(), 43, event, 0, false);
     return true;
 }
-
 
 bool CImpact::Visit(ISceneNode& node) {
     CCamera* camera;

@@ -17,7 +17,6 @@ unsigned long strlen(const char*);
 
 #include "game/UISParam_t.h"
 
-
 // A string argument: its length and text.
 #include "game/UISString_t.h"
 
@@ -44,19 +43,13 @@ struct PauseSoundEvent {
     int unknown24;
 };
 
-
 #include "game/Pause.h"
 
 #include "game/CShellMenu.h"
 
 #include "game/CDualConfig.h"
 
-class CDeviceManager {
-public:
-    bool IsReady(int);
-
-    unsigned char unknown00[16];
-};
+#include "game/CDeviceManager.h"
 
 #include "game/CPlayerObject.h"
 

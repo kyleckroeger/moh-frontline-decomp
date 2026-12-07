@@ -25,9 +25,7 @@
 /* inferred: file-private vector and matrix views */
 #include "game/CVector3.h"
 
-
 #include "game/CMatrix.h"
-
 
 #include "game/ISceneNode.h"
 #include "game/IMovingSceneNode.h"
@@ -52,9 +50,7 @@ extern void* g_pStaticObjectMuzzleFlashNPC;
 /* inferred views */
 #include "game/CQuaternion.h"
 
-
 #include "game/CLine3.h"
-
 
 class CVolFiber;
 class CVolBox;
@@ -62,26 +58,14 @@ class CVolSphere;
 class CVolCapsule;
 class CCDBObject;
 
-/* IVolume's virtuals in table order up to the fiber test */
 #include "game/IVolume.h"
 
-
-class CVolFiber : public IVolume {
-public:
-    CVolFiber(const CLine3&);
-    CVolFiber(const CVolFiber&);
-    virtual ~CVolFiber();
-
-    unsigned char unknown04[12];
-    CLine3 m_line;
-};
+#include "game/CVolFiber.h"
 
 #include "game/CCollision.h"
 
-
 class CStaticMesh;
 struct MotionKey;
-
 
 /* the hierarchy object: only its AsHierTankObject slot is used here */
 #include "game/CHierObject.h"
@@ -108,7 +92,6 @@ void PlayScriptedSound(ISceneNode*, CVector3, const CSoundTable::SSoundParms&, i
 
 #include "game/Cheats.h"
 
-
 /* the sound event */
 struct WeaponSoundEvent {
     int type;
@@ -125,7 +108,6 @@ struct WeaponSoundEvent {
 #include "game/WeaponProperties.h"
 
 #include "game/CBulletFactory.h"
-
 
 #include "game/BSGO_Dummy.h"
 

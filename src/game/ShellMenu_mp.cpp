@@ -21,12 +21,7 @@ void* memset(void*, int, unsigned long);
 char* strcpy(char*, const char*);
 }
 
-class CDeviceManager {
-public:
-    bool IsReady(int);
-
-    unsigned char unknown00[64];
-};
+#include "game/CDeviceManager.h"
 
 extern CDeviceManager g_inputMgr;
 
