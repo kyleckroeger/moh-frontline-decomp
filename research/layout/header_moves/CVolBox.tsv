@@ -1,21 +1,2 @@
 unit	source	status	detail
-animated_volume	scratch/try/animated_volume/src/animated_volume.cpp	lost	Stripped object is not one compiler object: @165
-box_dispatch	scratch/try/box_dispatch/src/box_dispatch.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\box_dispatch.cpp # --------------------------------
-box_dtor	scratch/try/box_dtor/src/box_dtor.cpp	lost	Pool item differs from the original: box_dtor .sdata2+0x0
-box_ivolume	scratch/try/box_ivolume/src/box_ivolume.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\box_ivolume.cpp # ------------------------------- #     126: const CMatrix& ma = m_basisX;
-box_linedist	scratch/try/box_linedist/src/box_linedist.cpp	kept	
-cdbgeom_volbox	scratch/try/cdbgeom_volbox/src/cdbgeom_volbox.cpp	lost	Compiled source bytes differ: cdbgeom_volbox .text
-cdbgeom_volbox_ctor	scratch/try/cdbgeom_volbox_ctor/src/cdbgeom_volbox_ctor.cpp	lost	Unexpected compiler function set
-cdbobject_intersect	scratch/try/cdbobject_intersect/src/cdbobject_intersect.cpp	lost	Compiled source bytes differ: cdbobject_intersect .text
-compartment_intersect	scratch/try/compartment_intersect/src/compartment_intersect.cpp	lost	Trimmed data cuts through a compiler object
-compartment_nodeshadows	scratch/try/compartment_nodeshadows/src/compartment_nodeshadows.cpp	lost	Unexpected compiler function set
 compartment_volbox	scratch/try/compartment_volbox/src/compartment_volbox.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVolBox.h #    From: ..\src\compartment_volbox.cpp # --------------------------------------
-fiber	scratch/try/fiber/src/fiber.cpp	lost	Trimmed data cuts through a compiler object
-hierobject	scratch/try/hierobject/src/hierobject.cpp	lost	Stripped object is not one compiler object: @527
-objcreate_collvol	scratch/try/objcreate_collvol/src/objcreate_collvol.cpp	lost	Stripped object is not one compiler object: @308
-objcreate_german	scratch/try/objcreate_german/src/objcreate_german.cpp	lost	Stripped object is not one compiler object: @338
-objcreate_swap	scratch/try/objcreate_swap/src/objcreate_swap.cpp	lost	Unexpected compiler function set
-objcreate_volumes	scratch/try/objcreate_volumes/src/objcreate_volumes.cpp	lost	Stripped object is not one compiler object: @60
-particlesystem_visible	scratch/try/particlesystem_visible/src/particlesystem_visible.cpp	lost	Stripped object is not one compiler object: @71
-player_ctor	scratch/try/player_ctor/src/player_ctor.cpp	lost	Stripped object is not one compiler object: @162
-shadow	scratch/try/shadow/src/shadow.cpp	lost	Unexpected compiler function set

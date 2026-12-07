@@ -1,7 +1,2 @@
 unit	source	status	detail
-Soldier_object_cleanup	scratch/try/Soldier_object_cleanup/src/Soldier_object_cleanup.cpp	kept	
-Soldier_object_ctor	scratch/try/Soldier_object_ctor/src/Soldier_object_ctor.cpp	kept	
-animplayer	scratch/try/animplayer/src/animplayer.cpp	lost	Compiled source bytes differ: animplayer .text
-bsbifunc_jaw	scratch/try/bsbifunc_jaw/src/bsbifunc_jaw.cpp	kept	
-bsbifunc_mood	scratch/try/bsbifunc_mood/src/bsbifunc_mood.cpp	kept	
-jaw_controller	scratch/try/jaw_controller/src/jaw_controller.cpp	kept	
+

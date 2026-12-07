@@ -1,12 +1,2 @@
 unit	source	status	detail
-IStudio	scratch/try/IStudio/src/IStudio.cpp	kept	
-IStudioFuncs	scratch/try/IStudioFuncs/src/IStudioFuncs.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\IStudioFuncs.cpp # -------------------------------- #      63: g_matStack->PreTranslate(v);
-Moh2	scratch/try/Moh2/src/Moh2.cpp	kept	
-TibPolygon_process	scratch/try/TibPolygon_process/src/TibPolygon_process.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\TibPolygon_process.cpp # -------------------------------------- #     126: g_matStack->Current().TransformPoint(screen, point);
-TibText	scratch/try/TibText/src/TibText.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\TibText.cpp # --------------------------- #     178: g_matStack->Current().TransformPoint(screen, point);
-animated	scratch/try/animated/src/animated.cpp	kept	
-animskinned	scratch/try/animskinned/src/animskinned.cpp	kept	
-dmcluster	scratch/try/dmcluster/src/dmcluster.cpp	kept	
-dmcluster_init	scratch/try/dmcluster_init/src/dmcluster_init.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\dmcluster_init.cpp # ---------------------------------- #      65: _dmeshStack->Top().PreTranslate(frame->position);
-dmrender	scratch/try/dmrender/src/dmrender.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\dmrender.cpp # ---------------------------- #     100: g_matStack->Current().TransformVector(camera[0], direction0);
-matstack	scratch/try/matstack/src/matstack.cpp	kept	
+

@@ -1,13 +1,4 @@
 unit	source	status	detail
-CoverPoint_invalidate	scratch/try/CoverPoint_invalidate/src/CoverPoint_invalidate.cpp	kept	
-Moh2	scratch/try/Moh2/src/Moh2.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\Moh2.cpp # ------------------------
-Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\msl_sqrtf.h #    From: ..\src\Soldier_object_attach.cpp # -----------------------------------------
 box_ivolume	scratch/try/box_ivolume/src/box_ivolume.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\box_ivolume.cpp # ------------------------------- #      32: class CVector3 {
-fiber	scratch/try/fiber/src/fiber.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\fiber.cpp # ------------------------- #      42: class CVector3 : public CVector3Base {
 particlesystem_active	scratch/try/particlesystem_active/src/particlesystem_active.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\particlesystem_active.cpp # -----------------------------------------
-particlesystem_cpropertyparticlesystem_dtor	scratch/try/particlesystem_cpropertyparticlesystem_dtor/src/particlesystem_cpropertyparticlesystem_dtor.cpp	kept	
-player_begincrouch	scratch/try/player_begincrouch/src/player_begincrouch.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_begincrouch.cpp # -------------------------------------- #      21: class CVector3 {
-player_vec_sub	scratch/try/player_vec_sub/src/player_vec_sub.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_vec_sub.cpp # ---------------------------------- #      24: class CVector3 {
-projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\projectilebullet.cpp # ------------------------------------
-sphere	scratch/try/sphere/src/sphere.cpp	lost	Stripped object is not one compiler object: @650
-thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CMatrix.h #    From: ..\src\thrownbullet.cpp # --------------------------------
+projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	lost	Stripped object is not one compiler object: @430

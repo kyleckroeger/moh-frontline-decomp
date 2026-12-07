@@ -1,11 +1,2 @@
 unit	source	status	detail
-Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	kept	
-anim_obj	scratch/try/anim_obj/src/anim_obj.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\anim_obj.cpp # ---------------------------- #     267: m_object = o.m_first;
-animated_volume	scratch/try/animated_volume/src/animated_volume.cpp	kept	
-collision	scratch/try/collision/src/collision.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\collision.cpp # ----------------------------- #     317: data14 = 0;
-fiber	scratch/try/fiber/src/fiber.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\fiber.cpp # ------------------------- #     225: CVolFiber::CVolFiber(const CVolFiber& other) : m_line(other.m_scaleTime) {
-projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	lost	Unexpected compiler function set
-scene_fast	scratch/try/scene_fast/src/scene_fast.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\scene_fast.cpp # ------------------------------ #     124: if (collision.m_scale < bullet->m_scale) {
-scene_query	scratch/try/scene_query/src/scene_query.cpp	kept	
-static_obj_commit	scratch/try/static_obj_commit/src/static_obj_commit.cpp	kept	
-static_obj_pathbegin	scratch/try/static_obj_pathbegin/src/static_obj_pathbegin.cpp	kept	
+

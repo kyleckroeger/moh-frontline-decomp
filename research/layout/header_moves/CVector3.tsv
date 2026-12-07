@@ -1,29 +1,13 @@
 unit	source	status	detail
-AIFilter_collisiondist	scratch/try/AIFilter_collisiondist/src/AIFilter_collisiondist.cpp	kept	
-AIFilter_linechecks	scratch/try/AIFilter_linechecks/src/AIFilter_linechecks.cpp	lost	Stripped object is not one compiler object: @62
 AISplinePath_segment	scratch/try/AISplinePath_segment/src/AISplinePath_segment.cpp	lost	Unexpected compiler function set
-CoverPoint_invalidate	scratch/try/CoverPoint_invalidate/src/CoverPoint_invalidate.cpp	kept	
-Moh2	scratch/try/Moh2/src/Moh2.cpp	lost	Compiler data layout differs from manifest
-Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object_attach.cpp # ----------------------------------------- #      94: CVector3 GetPos() const { return CVector3(*(const CVector3Pair*)&pos); }
 box_ivolume	scratch/try/box_ivolume/src/box_ivolume.cpp	lost	Unexpected compiler function set
-box_line	scratch/try/box_line/src/box_line.cpp	kept	
 box_testtriangle	scratch/try/box_testtriangle/src/box_testtriangle.cpp	lost	Linked source sections differ from manifest
 bsbifunc_makenoise	scratch/try/bsbifunc_makenoise/src/bsbifunc_makenoise.cpp	lost	Linked source sections differ from manifest
 bsbifunc_makenoise_bi	scratch/try/bsbifunc_makenoise_bi/src/bsbifunc_makenoise_bi.cpp	lost	Linked source sections differ from manifest
-capsule_dispatch	scratch/try/capsule_dispatch/src/capsule_dispatch.cpp	kept	
-capsule_dispatch2	scratch/try/capsule_dispatch2/src/capsule_dispatch2.cpp	kept	
 cdbgeom	scratch/try/cdbgeom/src/cdbgeom.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\cdbgeom.cpp # --------------------------- #     185: float fA11 = e0.LengthSq2();
 cdbgeom_triangle_ctor	scratch/try/cdbgeom_triangle_ctor/src/cdbgeom_triangle_ctor.cpp	lost	Unexpected compiler function set
 cdbgeom_triangle_line	scratch/try/cdbgeom_triangle_line/src/cdbgeom_triangle_line.cpp	lost	Pool item differs from the original: cdbgeom_triangle_line .sdata2+0x4
 cdbgeom_vector	scratch/try/cdbgeom_vector/src/cdbgeom_vector.cpp	lost	Pooled compiler section is missing: .sdata2
-cdbobject_leaf	scratch/try/cdbobject_leaf/src/cdbobject_leaf.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\cdbobject_leaf.cpp # ---------------------------------- #     147: inline CPlane::CPlane(const CDBPlane& p) : m_normal(p.m_normal), m_d(p.m_d) {}
+cdbobject_leaf	scratch/try/cdbobject_leaf/src/cdbobject_leaf.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\cdbobject_leaf.cpp # ---------------------------------- #     136: inline CPlane::CPlane(const CDBPlane& p) : m_normal(p.m_normal), m_d(p.m_d) {}
 compartment_volbox	scratch/try/compartment_volbox/src/compartment_volbox.cpp	lost	Unexpected compiler function set
-fiber	scratch/try/fiber/src/fiber.cpp	lost	Compiled source bytes differ: fiber extab
 particlesystem_active	scratch/try/particlesystem_active/src/particlesystem_active.cpp	lost	Unexpected compiler function set
-player_begincrouch	scratch/try/player_begincrouch/src/player_begincrouch.cpp	lost	Stripped object is not one compiler object: @116
-player_vec_add	scratch/try/player_vec_add/src/player_vec_add.cpp	lost	'.text'
-player_vec_sub	scratch/try/player_vec_sub/src/player_vec_sub.cpp	lost	Unexpected compiler function set
-projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\projectilebullet.cpp # ------------------------------------ #     737: SetPosition(m_matrix.GetPos() + dir);
-sphere	scratch/try/sphere/src/sphere.cpp	lost	Stripped object is not one compiler object: @625
-thrown_obj	scratch/try/thrown_obj/src/thrown_obj.cpp	kept	
-thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	lost	Stripped object is not one compiler object: @1509

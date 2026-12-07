@@ -1,3 +1,2 @@
 unit	source	status	detail
-Pause	scratch/try/Pause/src/Pause.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Pause.cpp # ------------------------- #     270: ready = g_inputMgr.IsReady(g_scene.GetPlayer(0)->m_controller);
-input_init	scratch/try/input_init/src/input_init.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\input_init.cpp # ------------------------------ #      18: if (CDeviceManager::IsReady(i))
+

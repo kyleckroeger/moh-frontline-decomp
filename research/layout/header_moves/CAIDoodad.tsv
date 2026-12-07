@@ -1,24 +1,2 @@
 unit	source	status	detail
-AIDoodad	scratch/try/AIDoodad/src/AIDoodad.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIDoodad.cpp # ---------------------------- #      27: data04 = 0;
-AIPlayerDoodad	scratch/try/AIPlayerDoodad/src/AIPlayerDoodad.cpp	lost	Compiled source bytes differ: AIPlayerDoodad .text
-AISoldierDoodad	scratch/try/AISoldierDoodad/src/AISoldierDoodad.cpp	lost	Compiled source bytes differ: AISoldierDoodad .text
-AITankDoodad	scratch/try/AITankDoodad/src/AITankDoodad.cpp	lost	Compiled source bytes differ: AITankDoodad .text
-bsbifunc_ai	scratch/try/bsbifunc_ai/src/bsbifunc_ai.cpp	kept	
-bsbifunc_aistatus	scratch/try/bsbifunc_aistatus/src/bsbifunc_aistatus.cpp	kept	
-bsbifunc_astar	scratch/try/bsbifunc_astar/src/bsbifunc_astar.cpp	kept	
-bsbifunc_choosetarget	scratch/try/bsbifunc_choosetarget/src/bsbifunc_choosetarget.cpp	kept	
-bsbifunc_collision	scratch/try/bsbifunc_collision/src/bsbifunc_collision.cpp	kept	
-bsbifunc_corpse	scratch/try/bsbifunc_corpse/src/bsbifunc_corpse.cpp	kept	
-bsbifunc_corpsesearch	scratch/try/bsbifunc_corpsesearch/src/bsbifunc_corpsesearch.cpp	kept	
-bsbifunc_cover	scratch/try/bsbifunc_cover/src/bsbifunc_cover.cpp	kept	
-bsbifunc_coverleave	scratch/try/bsbifunc_coverleave/src/bsbifunc_coverleave.cpp	kept	
-bsbifunc_coverpoint	scratch/try/bsbifunc_coverpoint/src/bsbifunc_coverpoint.cpp	kept	
-bsbifunc_coverstart	scratch/try/bsbifunc_coverstart/src/bsbifunc_coverstart.cpp	kept	
-bsbifunc_dump	scratch/try/bsbifunc_dump/src/bsbifunc_dump.cpp	kept	
-bsbifunc_level	scratch/try/bsbifunc_level/src/bsbifunc_level.cpp	lost	Compiled source bytes differ: bsbifunc_level .text
-bsbifunc_mmg	scratch/try/bsbifunc_mmg/src/bsbifunc_mmg.cpp	kept	
-bsbifunc_movewalk	scratch/try/bsbifunc_movewalk/src/bsbifunc_movewalk.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_movewalk.cpp # ------------------------------------- #     108: return ((ISceneNode*)object)->GetAIDoodad()->m_filter->object;
-bsbifunc_mpprompt	scratch/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	kept	
-bsbifunc_obstacle	scratch/try/bsbifunc_obstacle/src/bsbifunc_obstacle.cpp	kept	
-bsbifunc_waypointinfo	scratch/try/bsbifunc_waypointinfo/src/bsbifunc_waypointinfo.cpp	kept	
-thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	kept	
+

@@ -1,3 +1,2 @@
 unit	source	status	detail
-bsbifunc_dump	scratch/try/bsbifunc_dump/src/bsbifunc_dump.cpp	lost	Compiled source bytes differ: bsbifunc_dump .text
-bsbifunc_movewalk	scratch/try/bsbifunc_movewalk/src/bsbifunc_movewalk.cpp	lost	Compiled source bytes differ: bsbifunc_movewalk .text
+

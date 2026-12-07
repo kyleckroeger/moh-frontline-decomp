@@ -1,5 +1,2 @@
 unit	source	status	detail
-CoverPoint_collision	scratch/try/CoverPoint_collision/src/CoverPoint_collision.cpp	kept	
-CoverPoint_modified	scratch/try/CoverPoint_modified/src/CoverPoint_modified.cpp	kept	
-CoverPoint_peek	scratch/try/CoverPoint_peek/src/CoverPoint_peek.cpp	kept	
-CoverPoint_unoccupied	scratch/try/CoverPoint_unoccupied/src/CoverPoint_unoccupied.cpp	kept	
+

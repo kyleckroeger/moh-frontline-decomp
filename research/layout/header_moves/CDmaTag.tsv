@@ -1,8 +1,2 @@
 unit	source	status	detail
-compartment_render	scratch/try/compartment_render/src/compartment_render.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\compartment_render.cpp # -------------------------------------- #     139: unsigned long next = t->m_data[0];
-font_render	scratch/try/font_render/src/font_render.cpp	kept	
-projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\projectilebullet.cpp # ------------------------------------ #     975: t->m_tracer->GetVerts(verts);
-renderlist	scratch/try/renderlist/src/renderlist.cpp	kept	
-skybox	scratch/try/skybox/src/skybox.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\skybox.cpp # -------------------------- #     338: CSkyBox* sky = t->m_data->m_sky;
-sprite	scratch/try/sprite/src/sprite.cpp	kept	
-staticmesh	scratch/try/staticmesh/src/staticmesh.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\staticmesh.cpp # ------------------------------ #     742: unsigned long next = t->m_data[0];
+dmesh_bins	scratch/try/dmesh_bins/src/dmesh_bins.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\dmesh_bins.cpp # ------------------------------ #     203: mesh = tag->m_mesh;

@@ -1,7 +1,2 @@
 unit	source	status	detail
-GameMessage	scratch/try/GameMessage/src/GameMessage.cpp	kept	
-TibPolygon_process	scratch/try/TibPolygon_process/src/TibPolygon_process.cpp	kept	
-TibText	scratch/try/TibText/src/TibText.cpp	kept	
-UISActionProcess	scratch/try/UISActionProcess/src/UISActionProcess.c	kept	
-UISUtils	scratch/try/UISUtils/src/UISUtils.c	kept	
-UIStudio	scratch/try/UIStudio/src/UIStudio.c	kept	
+

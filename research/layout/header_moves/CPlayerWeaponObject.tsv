@@ -1,17 +1,3 @@
 unit	source	status	detail
-AnimObjFactory	scratch/try/AnimObjFactory/src/AnimObjFactory.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\AnimObjFactory.cpp # ----------------------------------
-Moh2	scratch/try/Moh2/src/Moh2.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\Moh2.cpp # ------------------------
-animintf	scratch/try/animintf/src/animintf.cpp	lost	Weak duplicate is not one compiled weak function or data object: TriggerScriptEvent__10ISceneNodeFiPvb
-player_beginupdate	scratch/try/player_beginupdate/src/player_beginupdate.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\player_beginupdate.cpp # --------------------------------------
-player_commit	scratch/try/player_commit/src/player_commit.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\player_commit.cpp # ---------------------------------
-player_ctor	scratch/try/player_ctor/src/player_ctor.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\player_ctor.cpp # -------------------------------
-player_draw	scratch/try/player_draw/src/player_draw.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_draw.cpp # ------------------------------- #     115: inline int CPlayerWeaponObject::GetZoomType() const { return g_cheats.m_zoomCheat ? 3 : m_zoomType; }
-player_health	scratch/try/player_health/src/player_health.cpp	kept	
-player_init	scratch/try/player_init/src/player_init.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_init.cpp # ------------------------------- #      61: if (m_weapons[i]->m_scopeSprite[0])
-player_respawn	scratch/try/player_respawn/src/player_respawn.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\DwiContainers.h #    From: ..\src\player_respawn.cpp # ----------------------------------
-player_weapon	scratch/try/player_weapon/src/player_weapon.cpp	kept	
-player_weapon_draw	scratch/try/player_weapon_draw/src/player_weapon_draw.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_weapon_draw.cpp # -------------------------------------- #     139: m_skinned.BindSleeveTexture(m_sleeveTexture);
-player_weapon_object	scratch/try/player_weapon_object/src/player_weapon_object.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_weapon_object.cpp # ---------------------------------------- #      29: m_unknown24 = 0;
-player_weapon_object_head	scratch/try/player_weapon_object_head/src/player_weapon_object_head.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_weapon_object_head.cpp # --------------------------------------------- #     301: SkeletonView* skeleton = GetSkeleton();
-player_weapon_object_init	scratch/try/player_weapon_object_init/src/player_weapon_object_init.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_weapon_object_init.cpp # --------------------------------------------- #     173: AttachMeshView* mesh = m_mesh;
-player_weapon_selectable	scratch/try/player_weapon_selectable/src/player_weapon_selectable.cpp	lost	Linked source sections differ from manifest
+Moh2	scratch/try/Moh2/src/Moh2.cpp	kept	
+player_weapon_object_init	scratch/try/player_weapon_object_init/src/player_weapon_object_init.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_weapon_object_init.cpp # --------------------------------------------- #     135: AttachMeshView* mesh = m_mesh;

@@ -1,25 +1,4 @@
 unit	source	status	detail
-AIFilter_animobj_velocity	scratch/try/AIFilter_animobj_velocity/src/AIFilter_animobj_velocity.cpp	lost	'.text'
-AIFilter_soldier_update	scratch/try/AIFilter_soldier_update/src/AIFilter_soldier_update.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIFilter_soldier_update.cpp # ------------------------------------------- #     219: upper = game->m_animObject->m_upperLocation;
-AnimObjFactory	scratch/try/AnimObjFactory/src/AnimObjFactory.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\AnimObjFactory.cpp # ----------------------------------
-Moh2	scratch/try/Moh2/src/Moh2.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\Moh2.cpp # ------------------------
-Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\msl_sqrtf.h #    From: ..\src\Soldier_object_attach.cpp # -----------------------------------------
-Soldier_object_bounds	scratch/try/Soldier_object_bounds/src/Soldier_object_bounds.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\Soldier_object_bounds.cpp # -----------------------------------------
-Soldier_object_cleanup	scratch/try/Soldier_object_cleanup/src/Soldier_object_cleanup.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CMatrix.h #    From: ..\src\Soldier_object_cleanup.cpp # ------------------------------------------
-Soldier_object_draw	scratch/try/Soldier_object_draw/src/Soldier_object_draw.cpp	lost	Compiled source bytes differ: Soldier_object_draw .text
-anim_callback_finish	scratch/try/anim_callback_finish/src/anim_callback_finish.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\anim_callback_finish.cpp # ---------------------------------------- #      74: CVector3 position = object->m_position;
-anim_obj	scratch/try/anim_obj/src/anim_obj.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLightVolumeManager.h #    From: ..\src\anim_obj.cpp # ----------------------------
-animintf	scratch/try/animintf/src/animintf.cpp	lost	Weak duplicate is not one compiled weak function or data object: TriggerScriptEvent__10ISceneNodeFiPvb
-animplayer	scratch/try/animplayer/src/animplayer.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLightVolumeManager.h #    From: ..\src\animplayer.cpp # ------------------------------
-attachobject	scratch/try/attachobject/src/attachobject.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\attachobject.cpp # -------------------------------- #     204: inverse.Inverse(anim->m_matrices);
-bsbifunc_anim	scratch/try/bsbifunc_anim/src/bsbifunc_anim.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_anim.cpp # --------------------------------- #      56: f (((CAnimObject*)user)->SetAnimationState(state, 1.0f, value, data) == -65536 &&
-bsbifunc_animevent	scratch/try/bsbifunc_animevent/src/bsbifunc_animevent.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_animevent.cpp # -------------------------------------- #      24: ((CAnimObject*)object)->m_singleAnimEndsEvent = *(*stack - (g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount - 1)) != 0;
-bsbifunc_attach	scratch/try/bsbifunc_attach/src/bsbifunc_attach.cpp	lost	Weak duplicate is not one compiled weak function or data object: GetCollisionId__10ISceneNodeCFv
-bsbifunc_collision	scratch/try/bsbifunc_collision/src/bsbifunc_collision.cpp	lost	Weak duplicate is not one compiled weak function or data object: GetCollisionId__10ISceneNodeCFv
-objcreate_setscript_anim	scratch/try/objcreate_setscript_anim/src/objcreate_setscript_anim.cpp	lost	'.text'
-player_respawn	scratch/try/player_respawn/src/player_respawn.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\DwiContainers.h #    From: ..\src\player_respawn.cpp # ----------------------------------
-player_weapon	scratch/try/player_weapon/src/player_weapon.cpp	lost	Unexpected compiler function set
-player_weapon_object	scratch/try/player_weapon_object/src/player_weapon_object.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_weapon_object.cpp # ---------------------------------------- #      50: m_unknown24 = 0;
-player_weapon_object_head	scratch/try/player_weapon_object_head/src/player_weapon_object_head.cpp	lost	Unexpected compiler dependencies
-scene_now	scratch/try/scene_now/src/scene_now.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\scene_now.cpp # -----------------------------
-sound	scratch/try/sound/src/sound.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\sound.cpp # -------------------------
+Moh2	scratch/try/Moh2/src/Moh2.cpp	kept	
+Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\Soldier_object_attach.cpp # -----------------------------------------
+Soldier_object_bounds	scratch/try/Soldier_object_bounds/src/Soldier_object_bounds.cpp	lost	Unexpected compiler function set

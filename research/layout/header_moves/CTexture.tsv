@@ -1,3 +1,4 @@
 unit	source	status	detail
-font_driver	scratch/try/font_driver/src/font_driver.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\font_driver.cpp # ------------------------------- #     101: texture->m_owner = font;
-skybox	scratch/try/skybox/src/skybox.cpp	lost	Stripped object is not one compiler object: @391
+dmesh_bins	scratch/try/dmesh_bins/src/dmesh_bins.cpp	kept	
+font_driver	scratch/try/font_driver/src/font_driver.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\font_driver.cpp # ------------------------------- #      64: texture->m_owner = font;
+skybox	scratch/try/skybox/src/skybox.cpp	lost	Stripped object is not one compiler object: @414

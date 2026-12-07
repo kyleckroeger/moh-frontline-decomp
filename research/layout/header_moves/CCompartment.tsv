@@ -1,16 +1,5 @@
 unit	source	status	detail
-Moh2	scratch/try/Moh2/src/Moh2.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\Moh2.cpp # ------------------------
-compartment	scratch/try/compartment/src/compartment.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\compartment.cpp # ------------------------------- #      64: DrawNodeShadows(*m_tree->root, **it);
-compartment_ctor	scratch/try/compartment_ctor/src/compartment_ctor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\compartment_ctor.cpp # ------------------------------------ #      93: if (data58) {
+Moh2	scratch/try/Moh2/src/Moh2.cpp	kept	
 compartment_draw	scratch/try/compartment_draw/src/compartment_draw.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\compartment_draw.cpp # ------------------------------------ #     129: DrawNode(*m_data->m_nodes, 0x3ff, *(dwi::fast_vec<CLight*>*)context.m_lights);
-compartment_fastvec_tri	scratch/try/compartment_fastvec_tri/src/compartment_fastvec_tri.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\DwiContainers.h #    From: ..\src\compartment_fastvec_tri.cpp # -------------------------------------------
-compartment_init	scratch/try/compartment_init/src/compartment_init.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\DwiContainers.h #    From: ..\src\compartment_init.cpp # ------------------------------------
-compartment_initclass	scratch/try/compartment_initclass/src/compartment_initclass.cpp	kept	
-compartment_nodeshadows	scratch/try/compartment_nodeshadows/src/compartment_nodeshadows.cpp	lost	Stripped object is not one compiler object: @159
-compartment_reset	scratch/try/compartment_reset/src/compartment_reset.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\compartment_reset.cpp # ------------------------------------- #      68: m_collision.Init(m_database);
-compartment_sharedsize	scratch/try/compartment_sharedsize/src/compartment_sharedsize.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CCDBObject.h #    From: ..\src\compartment_sharedsize.cpp # ------------------------------------------
-compartment_texswap	scratch/try/compartment_texswap/src/compartment_texswap.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\compartment_texswap.cpp # --------------------------------------- #      46: const CPTTexSwap* tri = m_geometry->m_swaps[index];
+compartment_init	scratch/try/compartment_init/src/compartment_init.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\compartment_init.cpp # ------------------------------------ #     234: ((int)(m_data))
 compartment_weak	scratch/try/compartment_weak/src/compartment_weak.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\compartment_weak.cpp # ------------------------------------ #      35: class fast_vec {
-mainloop_game	scratch/try/mainloop_game/src/mainloop.cpp	kept	
-shadow	scratch/try/shadow/src/shadow.cpp	lost	Stripped object is not one compiler object: @114
-world_object	scratch/try/world_object/src/world_object.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\world_object.cpp # -------------------------------- #     531: lacks = *p != c->m_data.m_index;

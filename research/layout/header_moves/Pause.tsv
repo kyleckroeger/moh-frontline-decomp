@@ -1,11 +1,2 @@
 unit	source	status	detail
-GameMessage	scratch/try/GameMessage/src/GameMessage.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\GameMessage.cpp # ------------------------------- #     418: g_Pause.m_flag94 = true;
 Moh2	scratch/try/Moh2/src/Moh2.cpp	lost	Compiled source bytes differ: Moh2 .text
-Pause	scratch/try/Pause/src/Pause.cpp	kept	
-UserInterface_draw	scratch/try/UserInterface_draw/src/UserInterface_draw.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\_spritepolyvert.h #    From: ..\src\UserInterface_draw.cpp # --------------------------------------
-UserInterface_update	scratch/try/UserInterface_update/src/UserInterface_update.cpp	kept	
-devicemgr	scratch/try/devicemgr/src/devicemgr.cpp	kept	
-mainloop_game	scratch/try/mainloop_game/src/mainloop.cpp	kept	
-player_death	scratch/try/player_death/src/player_death.cpp	kept	
-player_draw	scratch/try/player_draw/src/player_draw.cpp	kept	
-pumhandler	scratch/try/pumhandler/src/pumhandler.cpp	kept	

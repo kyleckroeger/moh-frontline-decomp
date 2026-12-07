@@ -1,7 +1,2 @@
 unit	source	status	detail
-AIPlayerDoodad	scratch/try/AIPlayerDoodad/src/AIPlayerDoodad.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIPlayerDoodad.cpp # ---------------------------------- #      47: m_filter->Update(time);
-player_beginupdate	scratch/try/player_beginupdate/src/player_beginupdate.cpp	kept	
-player_ctor	scratch/try/player_ctor/src/player_ctor.cpp	lost	Compiled source bytes differ: player_ctor .text
-player_dtor	scratch/try/player_dtor/src/player_dtor.cpp	lost	Compiled source bytes differ: player_dtor .text
-player_init	scratch/try/player_init/src/player_init.cpp	lost	Compiled source bytes differ: player_init .text
-player_updateai	scratch/try/player_updateai/src/player_updateai.cpp	lost	Compiled source bytes differ: player_updateai .text
+

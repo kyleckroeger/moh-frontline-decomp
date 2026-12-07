@@ -1,3 +1,3 @@
 unit	source	status	detail
 font_render	scratch/try/font_render/src/font_render.cpp	lost	Compiled source bytes differ: font_render .text
-sprite	scratch/try/sprite/src/sprite.cpp	lost	Stripped object is not one compiler object: @507
+sprite	scratch/try/sprite/src/sprite.cpp	lost	Stripped object is not one compiler object: @514

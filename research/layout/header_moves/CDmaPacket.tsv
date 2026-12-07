@@ -1,8 +1,2 @@
 unit	source	status	detail
-compartment_render	scratch/try/compartment_render/src/compartment_render.cpp	kept	
-dmesh_partbin_render	scratch/try/dmesh_partbin_render/src/dmesh_partbin_render.cpp	kept	
-font_render	scratch/try/font_render/src/font_render.cpp	kept	
-projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	lost	Stripped object is not one compiler object: @417
-skybox	scratch/try/skybox/src/skybox.cpp	lost	Stripped object is not one compiler object: @385
-sprite	scratch/try/sprite/src/sprite.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\sprite.cpp # -------------------------- #     303: packet.Write(verts[i]);
-staticmesh	scratch/try/staticmesh/src/staticmesh.cpp	kept	
+

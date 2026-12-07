@@ -1,14 +1,2 @@
 unit	source	status	detail
-Tank_object	scratch/try/Tank_object/src/Tank_object.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CAttachableObject.h #    From: ..\src\Tank_object.cpp # -------------------------------
-bsbifunc_hierfire	scratch/try/bsbifunc_hierfire/src/bsbifunc_hierfire.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_hierfire.cpp # ------------------------------------- #      64: extern BIFEntry* g_pBuiltInFunctions;
-bsbifunc_hiermap	scratch/try/bsbifunc_hiermap/src/bsbifunc_hiermap.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\TriggerObject_struct.h #    From: ..\src\bsbifunc_hiermap.cpp # ------------------------------------
-bsbifunc_rotate	scratch/try/bsbifunc_rotate/src/bsbifunc_rotate.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_rotate.cpp # ----------------------------------- #      48: extern BIFEntry* g_pBuiltInFunctions;
-bsbifunc_translate	scratch/try/bsbifunc_translate/src/bsbifunc_translate.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\BSObject.h #    From: ..\src\bsbifunc_translate.cpp # --------------------------------------
-csg_volume	scratch/try/csg_volume/src/csg_volume.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\csg_volume.cpp # ------------------------------ #      79: CCSGVolume::CCSGVolume() : m_object(0), m_count(0) {
-hierobject	scratch/try/hierobject/src/hierobject.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CHierObject.h #    From: ..\src\hierobject.cpp # ------------------------------
-objcreate_swap	scratch/try/objcreate_swap/src/objcreate_swap.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\DwiContainers.h #    From: ..\src\objcreate_swap.cpp # ----------------------------------
-player_beginupdate	scratch/try/player_beginupdate/src/player_beginupdate.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CAnimObject.h #    From: ..\src\player_beginupdate.cpp # --------------------------------------
-player_mmg	scratch/try/player_mmg/src/player_mmg.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CAnimObject.h #    From: ..\src\player_mmg.cpp # ------------------------------
-scene_visit	scratch/try/scene_visit/src/scene_visit.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CCamera.h #    From: ..\src\scene_visit.cpp # -------------------------------
-staticobjfactory	scratch/try/staticobjfactory/src/staticobjfactory.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\DwiContainers.h #    From: ..\src\staticobjfactory.cpp # ------------------------------------
-weapon	scratch/try/weapon/src/weapon.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CSoundTable.h #    From: ..\src\weapon.cpp # --------------------------
+

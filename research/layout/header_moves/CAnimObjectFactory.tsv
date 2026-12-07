@@ -1,8 +1,2 @@
 unit	source	status	detail
-mainloop_game	scratch/try/mainloop_game/src/mainloop.cpp	kept	
-objcreate_collvol	scratch/try/objcreate_collvol/src/objcreate_collvol.cpp	kept	
-objcreate_destroy	scratch/try/objcreate_destroy/src/objcreate_destroy.cpp	kept	
-objcreate_german	scratch/try/objcreate_german/src/objcreate_german.cpp	kept	
-player_dtor	scratch/try/player_dtor/src/player_dtor.cpp	kept	
-player_respawn	scratch/try/player_respawn/src/player_respawn.cpp	kept	
-player_weapon_object_head	scratch/try/player_weapon_object_head/src/player_weapon_object_head.cpp	kept	
+

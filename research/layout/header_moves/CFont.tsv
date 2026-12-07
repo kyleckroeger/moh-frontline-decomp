@@ -1,9 +1,2 @@
 unit	source	status	detail
-TibText	scratch/try/TibText/src/TibText.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\TibText.cpp # --------------------------- #     201: a(font->m_font, ((UISString_t*)text->text)->chars, &left, &top, &width, &height);
-UserInterface_bulletstats	scratch/try/UserInterface_bulletstats/src/UserInterface_bulletstats.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\UserInterface_bulletstats.cpp # --------------------------------------------- #     115: FONT_getrecta(bulletText->m_font, text, &x0, &y0, &x1, &y1);
-UserInterface_score	scratch/try/UserInterface_score/src/UserInterface_score.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\UserInterface_score.cpp # --------------------------------------- #     236: FONT_getrecta(smallMPFont->m_font, buffer, &x, &y, &w, &h);
-UserInterface_weaponname	scratch/try/UserInterface_weaponname/src/UserInterface_weaponname.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\UserInterface_weaponname.cpp # -------------------------------------------- #      86: FONT_getrecta(font->m_font, name, &x, &y, &w, &h);
-font	scratch/try/font/src/font.cpp	lost	Stripped object is not one compiler object: @56
-font_centeredf	scratch/try/font_centeredf/src/font_centeredf.cpp	lost	Unexpected compiler dependencies
-font_driver	scratch/try/font_driver/src/font_driver.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\font_driver.cpp # ------------------------------- #     113: stringPacket.color = renderFont->m_font->GetColor();
-font_render	scratch/try/font_render/src/font_render.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\font_render.cpp # ------------------------------- #     234: return m_data->m_height;
+

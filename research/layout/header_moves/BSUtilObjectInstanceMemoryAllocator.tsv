@@ -1,13 +1,4 @@
 unit	source	status	detail
-bsevents	scratch/try/bsevents/src/bsevents.cpp	lost	Unexpected compiler function set
-bsobject	scratch/try/bsobject/src/bsobject.cpp	kept	
-bstimer	scratch/try/bstimer/src/bstimer.cpp	kept	
-bsutil	scratch/try/bsutil/src/bsutil.cpp	lost	Compiler data layout differs from manifest
-objcreate	scratch/try/objcreate/src/objcreate.cpp	kept	
-objcreate_collvol	scratch/try/objcreate_collvol/src/objcreate_collvol.cpp	lost	Stripped object is not one compiler object: @361
+objcreate_collvol	scratch/try/objcreate_collvol/src/objcreate_collvol.cpp	lost	Stripped object is not one compiler object: @362
 objcreate_destroy	scratch/try/objcreate_destroy/src/objcreate_destroy.cpp	lost	Pool item size differs: .bss+0xc
-objcreate_dump	scratch/try/objcreate_dump/src/objcreate_dump.cpp	kept	
 objcreate_german	scratch/try/objcreate_german/src/objcreate_german.cpp	lost	Pool item size differs: .bss+0xc
-objcreate_swap	scratch/try/objcreate_swap/src/objcreate_swap.cpp	kept	
-objcreate_thrown	scratch/try/objcreate_thrown/src/objcreate_thrown.cpp	kept	
-objcreate_volumes	scratch/try/objcreate_volumes/src/objcreate_volumes.cpp	kept	

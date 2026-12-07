@@ -1,17 +1,2 @@
 unit	source	status	detail
-animated_volume	scratch/try/animated_volume/src/animated_volume.cpp	kept	
-box_dispatch	scratch/try/box_dispatch/src/box_dispatch.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\box_dispatch.cpp # --------------------------------
-box_dispatch2	scratch/try/box_dispatch2/src/box_dispatch2.cpp	kept	
-capsule_dispatch	scratch/try/capsule_dispatch/src/capsule_dispatch.cpp	kept	
-capsule_dispatch2	scratch/try/capsule_dispatch2/src/capsule_dispatch2.cpp	kept	
-capsule_plane	scratch/try/capsule_plane/src/capsule_plane.cpp	kept	
-cdbgeom_fiber	scratch/try/cdbgeom_fiber/src/cdbgeom_fiber.cpp	kept	
-cdbgeom_volbox	scratch/try/cdbgeom_volbox/src/cdbgeom_volbox.cpp	kept	
-cdbobject_csg	scratch/try/cdbobject_csg/src/cdbobject_csg.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\cdbobject_csg.cpp # ---------------------------------
-cdbobject_line	scratch/try/cdbobject_line/src/cdbobject_line.cpp	kept	
-csg_volume	scratch/try/csg_volume/src/csg_volume.cpp	kept	
-fiber	scratch/try/fiber/src/fiber.cpp	kept	
-hierobject	scratch/try/hierobject/src/hierobject.cpp	kept	
-sphere	scratch/try/sphere/src/sphere.cpp	kept	
-static_obj_type	scratch/try/static_obj_type/src/static_obj_type.cpp	kept	
-world_volume	scratch/try/world_volume/src/world_volume.cpp	kept	
+

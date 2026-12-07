@@ -1,5 +1,4 @@
 unit	source	status	detail
-bsbifunc	scratch/try/bsbifunc/src/bsbifunc.cpp	kept	
 bsbifunc_fragcount	scratch/try/bsbifunc_fragcount/src/bsbifunc_fragcount.cpp	lost	Unexpected compiler function set
 bsbifunc_hinttext	scratch/try/bsbifunc_hinttext/src/bsbifunc_hinttext.cpp	lost	Unexpected compiler function set
 bsbifunc_mphealth	scratch/try/bsbifunc_mphealth/src/bsbifunc_mphealth.cpp	lost	Unexpected compiler function set
@@ -7,5 +6,3 @@ bsbifunc_playerammo	scratch/try/bsbifunc_playerammo/src/bsbifunc_playerammo.cpp	
 bsbifunc_promptbuffer	scratch/try/bsbifunc_promptbuffer/src/bsbifunc_promptbuffer.cpp	lost	Unexpected compiler function set
 bsbifunc_promptinteger	scratch/try/bsbifunc_promptinteger/src/bsbifunc_promptinteger.cpp	lost	Unexpected compiler function set
 bsbifunc_prompttext	scratch/try/bsbifunc_prompttext/src/bsbifunc_prompttext.cpp	lost	Unexpected compiler function set
-popup	scratch/try/popup/src/popup.cpp	kept	
-pumhandler	scratch/try/pumhandler/src/pumhandler.cpp	kept	

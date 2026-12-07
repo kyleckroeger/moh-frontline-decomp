@@ -1,10 +1,2 @@
 unit	source	status	detail
-bsbifunc	scratch/try/bsbifunc/src/bsbifunc.cpp	kept	
-bsbifunc_corpse	scratch/try/bsbifunc_corpse/src/bsbifunc_corpse.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_corpse.cpp # ----------------------------------- #     187: CheckSchedule.Register(g_pBSObject, time, (bool)flag, mode, (int)range, target);
-bsbifunc_distance	scratch/try/bsbifunc_distance/src/bsbifunc_distance.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_distance.cpp # ------------------------------------- #     131: tSchedule.Register(g_pBSObject, time, (bool)repeat, nearSquared, farSquared, 0);
-bsbifunc_fog	scratch/try/bsbifunc_fog/src/bsbifunc_fog.cpp	kept	
-bsbifunc_mmg	scratch/try/bsbifunc_mmg/src/bsbifunc_mmg.cpp	kept	
-bsbifunc_schedules	scratch/try/bsbifunc_schedules/src/bsbifunc_schedules.cpp	lost	Unexpected compiler function set
-bsbifunc_stop	scratch/try/bsbifunc_stop/src/bsbifunc_stop.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_stop.cpp # --------------------------------- #      96: gBool(stack, 5), BSArgBool(stack, 1), BSArgFloat(stack, 2), BSArgInt(stack, 3));
-bsbifunc_targetsearch	scratch/try/bsbifunc_targetsearch/src/bsbifunc_targetsearch.cpp	kept	
-bsschedule	scratch/try/bsschedule/src/bsschedule.cpp	lost	Compiler data layout differs from manifest
+

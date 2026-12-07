@@ -1,4 +1,2 @@
 unit	source	status	detail
-Moh2	scratch/try/Moh2/src/Moh2.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\Moh2.cpp # ------------------------
-scene_draw	scratch/try/scene_draw/src/scene_draw.cpp	kept	
-viewport	scratch/try/viewport/src/viewport.cpp	kept	
+Moh2	scratch/try/Moh2/src/Moh2.cpp	lost	Linked source sections differ from manifest

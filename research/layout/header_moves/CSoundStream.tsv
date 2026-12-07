@@ -1,8 +1,2 @@
 unit	source	status	detail
-ShellMenu_audioset	scratch/try/ShellMenu_audioset/src/ShellMenu_audioset.cpp	kept	
-ShellMenu_briefing	scratch/try/ShellMenu_briefing/src/ShellMenu_briefing.cpp	kept	
-ShellMenu_cardquery	scratch/try/ShellMenu_cardquery/src/ShellMenu_cardquery.cpp	kept	
-ShellMenu_credits	scratch/try/ShellMenu_credits/src/ShellMenu_credits.cpp	kept	
-ShellMenu_fade	scratch/try/ShellMenu_fade/src/ShellMenu_fade.cpp	kept	
-ShellMenu_shelloff	scratch/try/ShellMenu_shelloff/src/ShellMenu_shelloff.cpp	kept	
-ShellMenu_update	scratch/try/ShellMenu_update/src/ShellMenu_update.cpp	kept	
+

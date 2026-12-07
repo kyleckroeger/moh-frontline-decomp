@@ -3976,3 +3976,13 @@ CWorldVolume, CAIFilterRealPosition, ISceneNode); each unit VERIFIED with one_un
 Not moved (reasons in scratch/port1/hA15/notes.md): light (IVolume: extab differs), static_obj_setlight (CBullet: code),
 static_obj_pathbegin (CAIFilterRealPosition: code), Soldier_object_attach (ISceneNode: 30 weak ISceneNode copies with
 no single retained original), the other CAIFilterRealPosition views (code differs).
+
+### Layout tables regenerated after batch 5 (hA16, 2026-12-07, decision (ak))
+layout_lint on a clean tree at 05a979b6: 786 files compiled, 11 failed (all research/drafts files that stopped compiling
+after question 17 (B); dR2 re-spells them under (cd)); 1108 classes; conflicts 64 -> 52 (50 member, 2 width), 9 where a
+draft has a layout no matched file has. The top remaining conflict classes are records, not shared class headers:
+SNDVOICEVIEW and PATHTRACK (5 each), CAIObject (4), SNDMIXVIEW (3).
+research/layout/header_moves re-run for all 98 classes on the same tree (try_header, views from that lint): 165 own
+views left in those classes; 9 kept, 63 lost, 93 no_compile. Kept (moves to try next): Moh2 onto CAnimObject,
+CPlayerWeaponObject, CCompartment, CProjectileBullet; Soldier_object_bounds onto CWeapon; dmesh_bins onto CTexture;
+cdbgeom_volbox onto CAnimatedVolume; UserInterface, UserInterface_timestamp onto _spritepolyvert.h.

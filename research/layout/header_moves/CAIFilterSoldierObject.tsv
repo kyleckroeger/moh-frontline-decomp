@@ -1,11 +1,2 @@
 unit	source	status	detail
-AIFilter_soldier_ctor	scratch/try/AIFilter_soldier_ctor/src/AIFilter_soldier_ctor.cpp	kept	
-AIFilter_soldier_dtor	scratch/try/AIFilter_soldier_dtor/src/AIFilter_soldier_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CAIFilterObject.h #    From: ..\src\AIFilter_soldier_dtor.cpp # -----------------------------------------
-AIFilter_soldier_movetarget	scratch/try/AIFilter_soldier_movetarget/src/AIFilter_soldier_movetarget.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CAIFilterObject.h #    From: ..\src\AIFilter_soldier_movetarget.cpp # -----------------------------------------------
-AIFilter_soldier_update	scratch/try/AIFilter_soldier_update/src/AIFilter_soldier_update.cpp	kept	
-AISoldierDoodad	scratch/try/AISoldierDoodad/src/AISoldierDoodad.cpp	kept	
-bsbifunc_givegrenade	scratch/try/bsbifunc_givegrenade/src/bsbifunc_givegrenade.cpp	kept	
-bsbifunc_setobjinfo	scratch/try/bsbifunc_setobjinfo/src/bsbifunc_setobjinfo.cpp	kept	
-objcreate_collvol	scratch/try/objcreate_collvol/src/objcreate_collvol.cpp	kept	
-objcreate_german	scratch/try/objcreate_german/src/objcreate_german.cpp	kept	
-player_weapon	scratch/try/player_weapon/src/player_weapon.cpp	kept	
+

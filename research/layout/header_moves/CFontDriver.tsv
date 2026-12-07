@@ -1,4 +1,2 @@
 unit	source	status	detail
-font	scratch/try/font/src/font.cpp	kept	
-font_draw	scratch/try/font_draw/src/font_draw.cpp	kept	
-font_driver	scratch/try/font_driver/src/font_driver.cpp	kept	
+

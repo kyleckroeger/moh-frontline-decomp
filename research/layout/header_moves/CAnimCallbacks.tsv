@@ -1,6 +1,2 @@
 unit	source	status	detail
-anim_callback	scratch/try/anim_callback/src/anim_callback.cpp	kept	
-anim_callback_finish	scratch/try/anim_callback_finish/src/anim_callback_finish.cpp	kept	
-anim_callback_init	scratch/try/anim_callback_init/src/anim_callback_init.cpp	kept	
-anim_callback_weapon	scratch/try/anim_callback_weapon/src/anim_callback_weapon.cpp	kept	
-animintf	scratch/try/animintf/src/animintf.cpp	kept	
+

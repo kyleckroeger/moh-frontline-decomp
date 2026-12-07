@@ -1,14 +1,7 @@
 unit	source	status	detail
-Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\msl_sqrtf.h #    From: ..\src\Soldier_object_attach.cpp # -----------------------------------------
-bsbifunc_debug	scratch/try/bsbifunc_debug/src/bsbifunc_debug.cpp	lost	Unexpected compiler function set
-bullet	scratch/try/bullet/src/bullet.cpp	lost	Unexpected compiler function set
-hearingvolume	scratch/try/hearingvolume/src/hearingvolume.cpp	lost	Stripped object is not one compiler object: @347
-player_bullet	scratch/try/player_bullet/src/player_bullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_bullet.cpp # --------------------------------- #      98: event->m_type = bullet->GetDamageType();
-projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\projectilebullet.cpp # ------------------------------------
-scene_fast	scratch/try/scene_fast/src/scene_fast.cpp	kept	
-scene_update	scratch/try/scene_update/src/scene_update.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\scene_update.cpp # --------------------------------
-sound	scratch/try/sound/src/sound.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\sound.cpp # -------------------------
+Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\Soldier_object_attach.cpp # -----------------------------------------
+player	scratch/try/player/src/player.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player.cpp # -------------------------- #    2263: event->m_type = bullet->GetDamageType();
+projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CMatrix.h #    From: ..\src\projectilebullet.cpp # ------------------------------------
 static_obj_setlight	scratch/try/static_obj_setlight/src/static_obj_setlight.cpp	lost	Unexpected compiler function set
-thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CBullet.h #    From: ..\src\thrownbullet.cpp # --------------------------------
-weapon	scratch/try/weapon/src/weapon.cpp	lost	Stripped object is not one compiler object: @348
+thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\thrownbullet.cpp # -------------------------------- #     429: m_collisionId = clsnId;
 world_object	scratch/try/world_object/src/world_object.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\world_object.cpp # -------------------------------- #     731: filter = bullet->GetFiredBy()->GetAI()->m_filter;

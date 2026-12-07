@@ -1,6 +1,2 @@
 unit	source	status	detail
-AIObject_visionseek	scratch/try/AIObject_visionseek/src/AIObject_visionseek.cpp	kept	
-bsbifunc_soundbank	scratch/try/bsbifunc_soundbank/src/bsbifunc_soundbank.cpp	kept	
-proxtrig_leafs	scratch/try/proxtrig_leafs/src/proxtrig_leafs.cpp	kept	
-proxtrig_messages	scratch/try/proxtrig_messages/src/proxtrig_messages.cpp	kept	
-proxtrig_point	scratch/try/proxtrig_point/src/proxtrig_point.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\proxtrig_point.cpp # ---------------------------------- #     162: mask = proximity->mask;
+

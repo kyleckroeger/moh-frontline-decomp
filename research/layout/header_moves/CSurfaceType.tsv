@@ -1,9 +1,2 @@
 unit	source	status	detail
-anim_obj	scratch/try/anim_obj/src/anim_obj.cpp	kept	
-compartment_sharedsize	scratch/try/compartment_sharedsize/src/compartment_sharedsize.cpp	kept	
-decal_reset	scratch/try/decal_reset/src/decal_reset.cpp	kept	
-impact_dtor	scratch/try/impact_dtor/src/impact_dtor.cpp	kept	
-player_health	scratch/try/player_health/src/player_health.cpp	kept	
-surfacetype	scratch/try/surfacetype/src/surfacetype.cpp	kept	
-thrown_obj	scratch/try/thrown_obj/src/thrown_obj.cpp	kept	
-world_object	scratch/try/world_object/src/world_object.cpp	kept	
+

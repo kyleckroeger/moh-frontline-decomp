@@ -1,23 +1,7 @@
 unit	source	status	detail
-AIFilter_collisiondist	scratch/try/AIFilter_collisiondist/src/AIFilter_collisiondist.cpp	kept	
-AIFilter_linechecks	scratch/try/AIFilter_linechecks/src/AIFilter_linechecks.cpp	lost	Stripped object is not one compiler object: @81
-box_line	scratch/try/box_line/src/box_line.cpp	kept	
-box_linedist	scratch/try/box_linedist/src/box_linedist.cpp	kept	
-box_sphere	scratch/try/box_sphere/src/box_sphere.cpp	kept	
-capsule_create	scratch/try/capsule_create/src/capsule_create.cpp	lost	Stripped object is not one compiler object: @83
-capsule_dispatch	scratch/try/capsule_dispatch/src/capsule_dispatch.cpp	kept	
-capsule_dispatch2	scratch/try/capsule_dispatch2/src/capsule_dispatch2.cpp	kept	
 cdbgeom	scratch/try/cdbgeom/src/cdbgeom.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\cdbgeom.cpp # ---------------------------
 cdbgeom_triangle_line	scratch/try/cdbgeom_triangle_line/src/cdbgeom_triangle_line.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\cdbgeom_triangle_line.cpp # -----------------------------------------
 cdbgeom_vector	scratch/try/cdbgeom_vector/src/cdbgeom_vector.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\cdbgeom_vector.cpp # ----------------------------------
-cdbobject_fastvec_push	scratch/try/cdbobject_fastvec_push/src/cdbobject_fastvec_push.cpp	kept	
 cdbobject_leaf	scratch/try/cdbobject_leaf/src/cdbobject_leaf.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\cdbobject_leaf.cpp # ----------------------------------
-cdbobject_trigroups	scratch/try/cdbobject_trigroups/src/cdbobject_trigroups.cpp	lost	Stripped object is not one compiler object: @80
 debug_picker	scratch/try/debug_picker/src/debug_picker.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\debug_picker.cpp # --------------------------------
-fiber	scratch/try/fiber/src/fiber.cpp	lost	Stripped object is not one compiler object: @311
-line	scratch/try/line/src/line.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\line.cpp # ------------------------ #      27: return GetLengthSquared() < 1e-12f;
-player_begincrouch	scratch/try/player_begincrouch/src/player_begincrouch.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\player_begincrouch.cpp # --------------------------------------
-player_vec_add	scratch/try/player_vec_add/src/player_vec_add.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\player_vec_add.cpp # ----------------------------------
-player_vec_sub	scratch/try/player_vec_sub/src/player_vec_sub.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\player_vec_sub.cpp # ----------------------------------
-projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\projectilebullet.cpp # ------------------------------------
-sphere	scratch/try/sphere/src/sphere.cpp	lost	Stripped object is not one compiler object: @650
+projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	lost	Stripped object is not one compiler object: @430

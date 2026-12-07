@@ -1,44 +1,4 @@
 unit	source	status	detail
-Moh2	scratch/try/Moh2/src/Moh2.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\Moh2.cpp # ------------------------
-Pause	scratch/try/Pause/src/Pause.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Pause.cpp # ------------------------- #     268: if (!(g_scene.GetPlayer(0)->m_flags396 & 1))
-Soldier_object_cleanup	scratch/try/Soldier_object_cleanup/src/Soldier_object_cleanup.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object_cleanup.cpp # ------------------------------------------ #      38: class CMatrix {
-attachobject	scratch/try/attachobject/src/attachobject.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\attachobject.cpp # -------------------------------- #     295: m_attached[i]->AsPlayerObject()->SetFlag02(false);
-bsbifunc_death	scratch/try/bsbifunc_death/src/bsbifunc_death.cpp	lost	Weak duplicate is not one compiled weak function or data object: GetScriptObject__10ISceneNodeCFv
-bsbifunc_dump	scratch/try/bsbifunc_dump/src/bsbifunc_dump.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_dump.cpp # --------------------------------- #      42: class CVector3 {
-bsbifunc_grenade	scratch/try/bsbifunc_grenade/src/bsbifunc_grenade.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_grenade.cpp # ------------------------------------ #     152: CWeapon* weapon = g_pBSObject->user->GetSceneNode()->GetSlotWeapon(i);
-bsbifunc_level	scratch/try/bsbifunc_level/src/bsbifunc_level.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_level.cpp # ---------------------------------- #     149: ilter = ((ISceneNode*)((ISceneNode*)object)->AsPlayerObject())->GetAIDoodad()->filter;
 bsbifunc_makenoise	scratch/try/bsbifunc_makenoise/src/bsbifunc_makenoise.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\bsbifunc_makenoise.cpp # --------------------------------------
 bsbifunc_makenoise_bi	scratch/try/bsbifunc_makenoise_bi/src/bsbifunc_makenoise_bi.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\bsbifunc_makenoise_bi.cpp # -----------------------------------------
-bsbifunc_mpplayer	scratch/try/bsbifunc_mpplayer/src/bsbifunc_mpplayer.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_mpplayer.cpp # ------------------------------------- #      71: player->m_soldier->GetFlocoParams(velocity, frame);
-bsbifunc_mpprompt	scratch/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_mpprompt.cpp # ------------------------------------- #      82: class CVector3 {
-bsbifunc_playercoll	scratch/try/bsbifunc_playercoll/src/bsbifunc_playercoll.cpp	lost	Unexpected compiler function set
-collision	scratch/try/collision/src/collision.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\collision.cpp # ----------------------------- #     185: class ISceneNode {
-explosion_dtor	scratch/try/explosion_dtor/src/explosion_dtor.cpp	lost	Weak duplicate is not one compiled weak function or data object: GetRightward__10ISceneNodeCFR8CVector3
-impact_dtor	scratch/try/impact_dtor/src/impact_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\msl_sqrtf.h #    From: ..\src\impact_dtor.cpp # -------------------------------
-mainloop_game	scratch/try/mainloop_game/src/mainloop.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\mainloop.cpp # ---------------------------- #     459: g_camera.ClearNodes();
-objcreate_playerscript	scratch/try/objcreate_playerscript/src/objcreate_playerscript.cpp	lost	'.text'
-player	scratch/try/player/src/player.cpp	lost	'extab'
-player_begincrouch	scratch/try/player_begincrouch/src/player_begincrouch.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_begincrouch.cpp # -------------------------------------- #      21: class CVector3 {
-player_beginupdate	scratch/try/player_beginupdate/src/player_beginupdate.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_beginupdate.cpp # -------------------------------------- #      49: class CVector3 {
-player_bullet	scratch/try/player_bullet/src/player_bullet.cpp	lost	Weak duplicate is not one compiled weak function or data object: GetRightward__10ISceneNodeCFR8CVector3
-player_commit	scratch/try/player_commit/src/player_commit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_commit.cpp # --------------------------------- #      96: class ISceneNode {
-player_constrain	scratch/try/player_constrain/src/player_constrain.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_constrain.cpp # ------------------------------------ #      47: if (m_collisions.m_size == 0)
-player_crouch	scratch/try/player_crouch/src/player_crouch.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_crouch.cpp # --------------------------------- #     193: CPlayerObject* shooter = info->source->owner->Destroy()->AsPlayerObject();
-player_ctor	scratch/try/player_ctor/src/player_ctor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_ctor.cpp # ------------------------------- #      38: class ISceneNode : public IObserver {
-player_draw	scratch/try/player_draw/src/player_draw.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\player_draw.cpp # -------------------------------
-player_dtor	scratch/try/player_dtor/src/player_dtor.cpp	lost	Unexpected compiler function set
-player_fastvec	scratch/try/player_fastvec/src/player_fastvec.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_fastvec.cpp # ---------------------------------- #      15: class fast_vec {
-player_health	scratch/try/player_health/src/player_health.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_health.cpp # --------------------------------- #     214: for (contact = collision.m_collisions; contact; contact = contact->m_next) {
-player_init	scratch/try/player_init/src/player_init.cpp	kept	
-player_mmg	scratch/try/player_mmg/src/player_mmg.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_mmg.cpp # ------------------------------ #     311: MeshView* mesh = m_weaponNode->m_mesh;
-player_respawn	scratch/try/player_respawn/src/player_respawn.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\DwiContainers.h #    From: ..\src\player_respawn.cpp # ----------------------------------
-player_transform	scratch/try/player_transform/src/player_transform.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_transform.cpp # ------------------------------------ #     100: m_worldVolume3->unknown010(m_localVolume3, m_tm);
-player_updateai	scratch/try/player_updateai/src/player_updateai.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_updateai.cpp # ----------------------------------- #     214: m_localCapsule.m_axis = CLine3(start, end);
-player_vec_sub	scratch/try/player_vec_sub/src/player_vec_sub.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_vec_sub.cpp # ---------------------------------- #      24: class CVector3 {
-player_weapon	scratch/try/player_weapon/src/player_weapon.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_weapon.cpp # --------------------------------- #     384: if (CurrentWeapon()->CanCook())
-player_weapon_object_init	scratch/try/player_weapon_object_init/src/player_weapon_object_init.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_weapon_object_init.cpp # --------------------------------------------- #     286: matrix.Multiply(matrix, camera->m_matrix80);
-projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\projectilebullet.cpp # ------------------------------------
-scene_now	scratch/try/scene_now/src/scene_now.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\scene_now.cpp # -----------------------------
-scene_update	scratch/try/scene_update/src/scene_update.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\scene_update.cpp # --------------------------------
-scene_visit	scratch/try/scene_visit/src/scene_visit.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\scene_visit.cpp # ------------------------------- #      73: class ISceneNode {
-sound	scratch/try/sound/src/sound.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\sound.cpp # -------------------------
+projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CMatrix.h #    From: ..\src\projectilebullet.cpp # ------------------------------------

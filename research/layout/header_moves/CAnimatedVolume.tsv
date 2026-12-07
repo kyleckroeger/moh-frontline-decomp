@@ -1,16 +1,3 @@
 unit	source	status	detail
-anim_obj	scratch/try/anim_obj/src/anim_obj.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\anim_obj.cpp # ---------------------------- #     327: m_volume->m_flag20 = false;
-animated_volume	scratch/try/animated_volume/src/animated_volume.cpp	lost	Stripped object is not one compiler object: @197
-box_dispatch2	scratch/try/box_dispatch2/src/box_dispatch2.cpp	kept	
-capsule_dispatch	scratch/try/capsule_dispatch/src/capsule_dispatch.cpp	kept	
-capsule_dispatch2	scratch/try/capsule_dispatch2/src/capsule_dispatch2.cpp	kept	
-capsule_plane	scratch/try/capsule_plane/src/capsule_plane.cpp	lost	Stripped object is not one compiler object: @140
-cdbgeom_fiber	scratch/try/cdbgeom_fiber/src/cdbgeom_fiber.cpp	kept	
-cdbgeom_sphere	scratch/try/cdbgeom_sphere/src/cdbgeom_sphere.cpp	kept	
-cdbgeom_volbox	scratch/try/cdbgeom_volbox/src/cdbgeom_volbox.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVolBox.h #    From: ..\src\cdbgeom_volbox.cpp # ----------------------------------
-cdbobject_intersect	scratch/try/cdbobject_intersect/src/cdbobject_intersect.cpp	kept	
+cdbgeom_volbox	scratch/try/cdbgeom_volbox/src/cdbgeom_volbox.cpp	kept	
 cdbobject_leaf	scratch/try/cdbobject_leaf/src/cdbobject_leaf.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVolSphere.h #    From: ..\src\cdbobject_leaf.cpp # ----------------------------------
-cdbobject_trigroups	scratch/try/cdbobject_trigroups/src/cdbobject_trigroups.cpp	kept	
-fiber	scratch/try/fiber/src/fiber.cpp	kept	
-objcreate_volumes	scratch/try/objcreate_volumes/src/objcreate_volumes.cpp	kept	
-sphere	scratch/try/sphere/src/sphere.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVolSphere.h #    From: ..\src\sphere.cpp # --------------------------

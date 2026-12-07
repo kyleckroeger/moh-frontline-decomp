@@ -1,10 +1,2 @@
 unit	source	status	detail
-AnimObjFactory	scratch/try/AnimObjFactory/src/AnimObjFactory.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\AnimObjFactory.cpp # ----------------------------------
-Soldier_object_cleanup	scratch/try/Soldier_object_cleanup/src/Soldier_object_cleanup.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CMatrix.h #    From: ..\src\Soldier_object_cleanup.cpp # ------------------------------------------
-Soldier_object_draw	scratch/try/Soldier_object_draw/src/Soldier_object_draw.cpp	lost	Compiled source bytes differ: Soldier_object_draw .text
-anim_callback_init	scratch/try/anim_callback_init/src/anim_callback_init.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\anim_callback_init.cpp # -------------------------------------- #     270: TurnStateView* memory = (TurnStateView*)AnimStGetStateUserMemory(&animated->m_machine, state);
-anim_callback_weapon	scratch/try/anim_callback_weapon/src/anim_callback_weapon.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\anim_callback_weapon.cpp # ---------------------------------------- #      62: static int floco_cb(AnimFileStateAnimList_t*, unsigned short, AnimObjHdr_t*, AnimChannel_t*, void*, unsigned long, void*, floa
-anim_obj	scratch/try/anim_obj/src/anim_obj.cpp	lost	Stripped object is not one compiler object: @1077
-animintf	scratch/try/animintf/src/animintf.cpp	kept	
-animplayer	scratch/try/animplayer/src/animplayer.cpp	lost	Unexpected compiler function set
-player_weapon_draw	scratch/try/player_weapon_draw/src/player_weapon_draw.cpp	lost	Compiled source bytes differ: player_weapon_draw .text
+

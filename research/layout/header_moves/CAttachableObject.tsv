@@ -1,6 +1,2 @@
 unit	source	status	detail
-Tank_object	scratch/try/Tank_object/src/Tank_object.cpp	lost	Compiled source bytes differ: Tank_object .text
-attachobject	scratch/try/attachobject/src/attachobject.cpp	kept	
-bsbifunc_attach	scratch/try/bsbifunc_attach/src/bsbifunc_attach.cpp	kept	
-hierobject	scratch/try/hierobject/src/hierobject.cpp	kept	
-staticobjfactory	scratch/try/staticobjfactory/src/staticobjfactory.cpp	lost	Stripped object is not one compiler object: @493
+

@@ -1,10 +1,2 @@
 unit	source	status	detail
-animated_volume	scratch/try/animated_volume/src/animated_volume.cpp	lost	Stripped object is not one compiler object: @197
-box_dispatch	scratch/try/box_dispatch/src/box_dispatch.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\box_dispatch.cpp # --------------------------------
-capsule_dispatch	scratch/try/capsule_dispatch/src/capsule_dispatch.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\capsule_dispatch.cpp # ------------------------------------
-capsule_dispatch2	scratch/try/capsule_dispatch2/src/capsule_dispatch2.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\capsule_dispatch2.cpp # -------------------------------------
-capsule_plane	scratch/try/capsule_plane/src/capsule_plane.cpp	lost	Stripped object is not one compiler object: @148
-fiber	scratch/try/fiber/src/fiber.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\fiber.cpp # -------------------------
-sphere	scratch/try/sphere/src/sphere.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\sphere.cpp # --------------------------
-world_object	scratch/try/world_object/src/world_object.cpp	lost	Weak duplicate is not one compiled weak function or data object: GetExtents__7IVolumeCFR8CVector3R8CVector3
 world_volume	scratch/try/world_volume/src/world_volume.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\DwiContainers.h #    From: ..\src\world_volume.cpp # --------------------------------

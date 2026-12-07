@@ -1,7 +1,2 @@
 unit	source	status	detail
-AISplinePath_finalpoint	scratch/try/AISplinePath_finalpoint/src/AISplinePath_finalpoint.cpp	kept	
-AISplinePath_generate	scratch/try/AISplinePath_generate/src/AISplinePath_generate.cpp	lost	Unexpected compiler dependencies
-AISplinePath_prepare	scratch/try/AISplinePath_prepare/src/AISplinePath_prepare.cpp	kept	
 AISplinePath_segment	scratch/try/AISplinePath_segment/src/AISplinePath_segment.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\AISplinePath_segment.cpp # ----------------------------------------
-bsbifunc_mpprompt	scratch/try/bsbifunc_mpprompt/src/bsbifunc_mpprompt.cpp	kept	
-player_weapon	scratch/try/player_weapon/src/player_weapon.cpp	kept	

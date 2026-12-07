@@ -1,8 +1,2 @@
 unit	source	status	detail
-anim	scratch/try/anim/src/anim.cpp	kept	
-anim_callback_weapon	scratch/try/anim_callback_weapon/src/anim_callback_weapon.cpp	kept	
-animated	scratch/try/animated/src/animated.cpp	kept	
-animdb	scratch/try/animdb/src/animdb.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CAnimDatabase.h #    From: ..\src\animdb.cpp # --------------------------
-animst	scratch/try/animst/src/animst.cpp	kept	
-animtran_quickscan	scratch/try/animtran_quickscan/src/animtran_quickscan.cpp	kept	
-mainloop_game	scratch/try/mainloop_game/src/mainloop.cpp	kept	
+

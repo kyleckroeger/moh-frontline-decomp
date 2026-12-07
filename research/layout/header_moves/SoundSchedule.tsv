@@ -1,9 +1,2 @@
 unit	source	status	detail
-bsbifunc	scratch/try/bsbifunc/src/bsbifunc.cpp	kept	
-bsbifunc_endsound	scratch/try/bsbifunc_endsound/src/bsbifunc_endsound.cpp	kept	
-bsbifunc_pathfinder	scratch/try/bsbifunc_pathfinder/src/bsbifunc_pathfinder.cpp	kept	
-bsbifunc_schedules	scratch/try/bsbifunc_schedules/src/bsbifunc_schedules.cpp	kept	
-bsbifunc_soundbank	scratch/try/bsbifunc_soundbank/src/bsbifunc_soundbank.cpp	kept	
-mainloop_game	scratch/try/mainloop_game/src/mainloop.cpp	kept	
-sound	scratch/try/sound/src/sound.cpp	kept	
-soundschedule	scratch/try/soundschedule/src/soundschedule.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CStaticObject.h #    From: ..\src\soundschedule.cpp # ---------------------------------
+

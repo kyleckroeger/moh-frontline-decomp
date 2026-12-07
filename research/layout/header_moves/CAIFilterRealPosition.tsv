@@ -1,26 +1,13 @@
 unit	source	status	detail
-AIFilter_collisiondist	scratch/try/AIFilter_collisiondist/src/AIFilter_collisiondist.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIFilter_collisiondist.cpp # ------------------------------------------ #     249: CLine3 line(start, end);
-AIFilter_linechecks	scratch/try/AIFilter_linechecks/src/AIFilter_linechecks.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIFilter_linechecks.cpp # --------------------------------------- #     263: CLine3 line(start, end);
-AIFilter_queries	scratch/try/AIFilter_queries/src/AIFilter_queries.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIFilter_queries.cpp # ------------------------------------ #     140: position = CAIFilterRealPosition(m_aiObject->m_targetGuess);
+AIFilter_collisiondist	scratch/try/AIFilter_collisiondist/src/AIFilter_collisiondist.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIFilter_collisiondist.cpp # ------------------------------------------ #     115: CLine3 line(start, end);
+AIFilter_linechecks	scratch/try/AIFilter_linechecks/src/AIFilter_linechecks.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIFilter_linechecks.cpp # --------------------------------------- #     114: CLine3 line(start, end);
 AIFilter_runaway	scratch/try/AIFilter_runaway/src/AIFilter_runaway.cpp	lost	Compiled source bytes differ: AIFilter_runaway .text
-AIObject	scratch/try/AIObject/src/AIObject.cpp	lost	Compiled source bytes differ: AIObject .text
-AIObject_reachable	scratch/try/AIObject_reachable/src/AIObject_reachable.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIObject_reachable.cpp # -------------------------------------- #      36: CAIFilterRealPosition from(m_position);
-AIObject_setlocation	scratch/try/AIObject_setlocation/src/AIObject_setlocation.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIObject_setlocation.cpp # ---------------------------------------- #     194: start.Assign((CAIFilterRealPosition&)end);
-AIObject_threat	scratch/try/AIObject_threat/src/AIObject_threat.cpp	lost	Compiled source bytes differ: AIObject_threat .text
-AIObject_updatetarget	scratch/try/AIObject_updatetarget/src/AIObject_updatetarget.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIObject_updatetarget.cpp # ----------------------------------------- #     224: position.Assign(target->m_position);
-AIObject_visionseek	scratch/try/AIObject_visionseek/src/AIObject_visionseek.cpp	lost	Stripped object is not one compiler object: @1456
-AISoldierDoodad	scratch/try/AISoldierDoodad/src/AISoldierDoodad.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AISoldierDoodad.cpp # ----------------------------------- #     152: if (m_soldier->FireMMG(target, gun))
+AIObject_reachable	scratch/try/AIObject_reachable/src/AIObject_reachable.cpp	lost	Unexpected compiler dependencies
+AIObject_updatetarget	scratch/try/AIObject_updatetarget/src/AIObject_updatetarget.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AIObject_updatetarget.cpp # ----------------------------------------- #     217: position.Assign(target->m_position);
 AISoldierObject	scratch/try/AISoldierObject/src/AISoldierObject.cpp	lost	Compiled source bytes differ: AISoldierObject .text
-AISplinePath_astar	scratch/try/AISplinePath_astar/src/AISplinePath_astar.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\AISplinePath_astar.cpp # -------------------------------------- #      41: if (object->m_aiObject->SetupAStarPathWalkForPatrol(m_target))
 AITankObject	scratch/try/AITankObject/src/AITankObject.cpp	lost	Compiled source bytes differ: AITankObject .text
-CoverPoint_modified	scratch/try/CoverPoint_modified/src/CoverPoint_modified.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\CoverPoint_modified.cpp # --------------------------------------- #     121: position.Set(m_object->x, m_object->y, m_object->z);
-CoverPoint_peek	scratch/try/CoverPoint_peek/src/CoverPoint_peek.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\CoverPoint_peek.cpp # ----------------------------------- #     141: front.Set(0.0f, 0.0f, 1.0f);
-ObstacleAvoidance	scratch/try/ObstacleAvoidance/src/ObstacleAvoidance.cpp	no_compile	### mwcceppc.exe Usage Warning: #   Specified directory '/home/kyle/workspace/moh-frontline/scratch/port1/hA/ #   wt/scratch/game' not found ### mwcceppc.exe Compiler:
-PathNodeList_closest	scratch/try/PathNodeList_closest/src/PathNodeList_closest.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\PathNodeList_closest.cpp # ---------------------------------------- #     160: float best = p->GetDistance(away);
-PathNodeList_disable	scratch/try/PathNodeList_disable/src/PathNodeList_disable.cpp	lost	Compiled source bytes differ: PathNodeList_disable .text
-SearchNode	scratch/try/SearchNode/src/SearchNode.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\SearchNode.cpp # ------------------------------ #      96: CAIFilterRealPosition mine(a.x, a.y, a.z);
-alarm	scratch/try/alarm/src/alarm.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\alarm.cpp # ------------------------- #     268: a->GetPosition(pa);
-bsbifunc_corpse	scratch/try/bsbifunc_corpse/src/bsbifunc_corpse.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_corpse.cpp # ----------------------------------- #     224: ion*)((char*)other + 24))->z, ((CAIFilterRealPosition*)((char*)other + 24))->y);
-bsbifunc_getobjinfo	scratch/try/bsbifunc_getobjinfo/src/bsbifunc_getobjinfo.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_getobjinfo.cpp # --------------------------------------- #     408: guess -= selfPos;
-bsbifunc_movewalk	scratch/try/bsbifunc_movewalk/src/bsbifunc_movewalk.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_movewalk.cpp # ------------------------------------- #     133: CAIFilterRealPosition point(data->x, data->y, data->z);
-static_obj_pathbegin	scratch/try/static_obj_pathbegin/src/static_obj_pathbegin.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\static_obj_pathbegin.cpp # ---------------------------------------- #     264: CAIFilterRealPosition here(m_pathStart);
+SearchNode	scratch/try/SearchNode/src/SearchNode.cpp	lost	Compiled source bytes differ: SearchNode .text
+alarm	scratch/try/alarm/src/alarm.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\alarm.cpp # ------------------------- #     261: a->GetPosition(pa);
+bsbifunc_corpse	scratch/try/bsbifunc_corpse/src/bsbifunc_corpse.cpp	lost	Compiled source bytes differ: bsbifunc_corpse .text
+bsbifunc_getobjinfo	scratch/try/bsbifunc_getobjinfo/src/bsbifunc_getobjinfo.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_getobjinfo.cpp # --------------------------------------- #     266: guess -= selfPos;
+static_obj_pathbegin	scratch/try/static_obj_pathbegin/src/static_obj_pathbegin.cpp	lost	Stripped object is not one compiler object: @226

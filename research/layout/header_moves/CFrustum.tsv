@@ -1,3 +1,2 @@
 unit	source	status	detail
-camera	scratch/try/camera/src/camera.cpp	kept	
-scene_draw	scratch/try/scene_draw/src/scene_draw.cpp	lost	Stripped object is not one compiler object: @85
+

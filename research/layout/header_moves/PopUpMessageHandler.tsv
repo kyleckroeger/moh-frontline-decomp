@@ -1,5 +1,2 @@
 unit	source	status	detail
-Moh2	scratch/try/Moh2/src/Moh2.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Moh2.cpp # ------------------------ #     858: g_pPopUpMessageHandler[0]->m_delta = delta;
-bsbifunc_schedules	scratch/try/bsbifunc_schedules/src/bsbifunc_schedules.cpp	kept	
-player_draw	scratch/try/player_draw/src/player_draw.cpp	kept	
-pumhandler	scratch/try/pumhandler/src/pumhandler.cpp	kept	
+
