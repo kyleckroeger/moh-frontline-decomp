@@ -296,6 +296,16 @@ ruling (Q14, Q15, decision rows) opens one.
    bound to a temporary of an existing class built with its landed constructor: acceptable? No added code; the
    original kept that temporary on the stack. Coordinator's suggestion: accept. Moot until the row reaches 0 (now 2).
 
+hB6 done 12-06 (f236eee8..1c132849: CSoldierObject key function is AttachObject, superseding the Destroy choice under
+(x); CSoldierObjectWeapons.h; anim_callback_init, Soldier_object_draw, capsule_capsule, shadow and others moved).
+Relaunched as hB7.
+Coordinator decisions on hB6's questions (reversible):
+(af) CAnimObject::SetAnimationState: bsbifunc_anim's compare shows the original declared a result. Declare it `long` in
+     the header. Add a `return` to anim_obj's body only if the bytes stay identical; otherwise keep the matched body
+     and list it in shared-headers.md as a PC hazard (a value read from a function with no return), for the port.
+(ag) A build-tool change in tools/ (project_build.py / port_unit.py) to keep a file-local function that strip_unused
+     drops is allowed, with a test in tests/, like uA3's data-only change. That unblocks cdbgeom_volbox_ctor.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
