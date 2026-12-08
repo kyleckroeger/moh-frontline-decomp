@@ -1,5 +1,32 @@
 # CCDBVolBox::TestCollision(const CTriangle&, CCollision&, bool) (row 32, 0x8006e0b0)
 
+## mT2, loop13 2026-12-07: draft stays 437; why the axis-6 temps need a blocked pass; na0n probe (aligned 410, +1 copy)
+
+- Original order in which callee registers are first taken (f31 down): b1e1, dx, dy, dz, fx, fy, fz, gx, gy, gz, then
+  the CSE'd m_basisX.x load of Cross(m_basisX, e1) (or its fmsubs), the CSE'd m_basisX.z load (or the CSE'd -a0n),
+  then best (f19), then the 0.0f / 12(r3) / 8(r3) loads. Ours: b1e1, dx..gz, best (f21), 0.0f, 12(r3), 8(r3), ...
+  (MARK probes: the axis-6 "temps" are CSE temps: basisX.x/y/z loads used twice inside Cross, -a0n used by axes 6/7.)
+- Why declaration order cannot do it (sim2 rules, psim): within one simplify sweep nodes go in index order, users
+  (best lowest) before temps, so a temp pushed in best's sweep pops before b1e1. best must therefore be pushed in an
+  EARLIER sweep than gz. But gz's neighbours are a subset of best's (gz has none best lacks, best has 38 more) and
+  stale degree from coalesced copies hits best too, so best's degree is never below gz's: best can only go first by
+  a BLOCKED pass (no node under K = 32; the highest-degree node, best, is pushed optimistically). Our graph takes three
+  sweeps with no blocked pass; the original's late graph must be denser. psim: no declaration order lifts the target
+  hits (115/358 on the 437 graph); uniform +5..+8 on the final group (dx..gz, b-terms, a-terms) does not give the order.
+- The b2e1 frame (17 when split): the callee count is just how many colours overflow the volatiles. The original
+  spends callee registers on the axis-6 CSE temps; ours gives them volatiles (f8-f10) and spends callee registers on
+  later temps. Splitting b2e1 adds a volatile holder to the last pop group, one of those later temps then fits a
+  volatile, and the frame drops by one. Same cause as the axis-6 lead, not a second problem.
+- `float na0n; ... na0n = -a0n;` (named local for the CSE'd -a0n, passed to axes 6 and 7; same code) makes that node
+  user-indexed. Alone: frame 17 (961). With b2e1 split too: frame 18, aligned registers 437 -> 410 after a
+  declaration-order climb, but the axis-7 p1 copy (`fmr f9,f20`) stays uncoalesced (965 instructions; the original
+  coalesces p1 into -a0n's register there). Every na0n position (120 orders), a const local at the use, an
+  assignment inside the call, and an out-reference Neg() keep the copy; na0n in one axis only breaks the code.
+  Lead: find why p1 <- na0n is not coalesced when b2e1 is split (it is without the split): coalescing order/indices.
+- best's initialisation position (8 places from before dx to the first Separate) changes nothing.
+- Probes and scripts (sweep numbers, psim with degree/index overrides, callee-order climbs, MARK node lookup):
+  scratch/loop13/mT2/ (notes.md, climb_na1s.cpp = the aligned-410 form).
+
 ## mT, loop13 2026-12-07: 438 -> 437; the b-terms are split in the original
 
 - The original keeps each b-term's fabs result and its frsp in DIFFERENT registers (b2e0 f18 -> f11, b1e1 f18 -> f31,
