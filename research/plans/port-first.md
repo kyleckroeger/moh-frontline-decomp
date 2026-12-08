@@ -1030,6 +1030,14 @@ mAD done 12-07 (9dffc08e): row 65 154 -> 149; row 84 parks at 222 (CTR-conversio
      two-path `one` adds an if, so it is not; the lead stays open for a form with no added code.
 mAD's slot is left free too.
 
+mAE done 12-07: row 59 aim_cb LANDED (3fc8f261, +2,264 B, new unit anim_callback_aim, 97.19%); row 37 parks at 5
+(1c648ab1).
+(ev) Coordinator decision (reversible): walking a loop with a named pointer (`for (i = 0, w = weights; ...; i++, w++)`)
+     is ordinary source.
+(ew) anim_callback_aim keeps its own CMatrix/ISceneNode/AI views for now (the shared CMatrix.h's by-value
+     GetRight/GetFront/GetUp give 489). Not against (es): it is a header-tail item for research/notes/shared-headers.md
+     (by-reference accessors or a merge), like the other views that wait for file merges.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
