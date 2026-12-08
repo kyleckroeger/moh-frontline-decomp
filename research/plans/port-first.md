@@ -970,6 +970,10 @@ mY done 12-07 (e0bd6b2e): row 28 73 -> 64; rows 75 (44) and 79 (52) park.
      used only if it is what reaches 0.
 mAA takes the slot: rows 46 _matrix_rot_yzx (109) and 82 CScene::SweepAllExtents (185).
 
+mQ3 done 12-07 (a4a5ef89 notes/rules): row 86 stays 191 and parks (run 6 took it 417 -> 191).
+mAB takes the slot: row 92 DrawFragCount (25; (dr) needs &g_viewport kept in an unpropagated user local: try (eh) kept
+inline parameters and out-reference webs), then row 31 _AnimTranDoTransition (185).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
