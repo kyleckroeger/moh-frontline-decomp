@@ -761,3 +761,33 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   the y0 load and the r6/r7 pair swaps to the original's. Try each caller variable of the right type: here `a`/`d`
   gave 0, `b`/`c` 75-91. nmap had said STUCK (y0 "needs r4 blocked"): it does not see the parameter register r4
   that the u IV keeps, so treat STUCK verdicts near physical-register webs as unproven.
+- **nmap's `orig ?` / several original registers can be an artifact** (mS loop13, FindIntersection; candidate).
+  An original instruction like `fneg f3,f0` pairs one node with both of its operand registers, so nmap reports
+  `orig ?` (or f0/f3) for a node that has one register. Read the node's colour from the asm and pass it to the
+  replays as an override (`node=colour` in scratch/loop13/mS/dg.py, dgi.py; scratch/loop13/mS2/pair.py).
+- **Colour a variable later by taking its name away or declaring the others first** (mS loop13, FindIntersection
+  137 -> 63; candidate). User locals take indices in declaration order, and higher indices are coloured first. So
+  a value that must be coloured after fB/fC either goes in the declaration list after them, or stops being a
+  named local: its expression written at each use is CSE'd into one late temp (fA, decision (dy)).
+- **Index bands seen in one function** (mS/mS2 loop13, FindIntersection; observed only here). From the lowest
+  index up: params and user locals (in declaration order), optimizer '@' temps (IR CSE and promoted struct fields,
+  created later = lower, ~41-121), inline-expanded locals (~122-137), then codegen temps in code order. Before you
+  pick a source construct, find which band the replay wants the node in.
+- **One spelling can decide whether a member reload is IR-CSE'd** (mS2 loop13, FindIntersection 63 -> 56, with
+  the next rule). After the join, `kW.d.v[2]` in one cross-product term and `kW.d.c.z` in the others left the kW.z
+  reload as a codegen temp. Spelling every use `d.c.z` made it an IR '@' temp, which puts it in the 41-94 band. If a
+  member reload should be an '@' node, spell every access the same way. mS's 512-spelling sweep had missed this
+  because the fix scores only together with a second change (here fUx becoming an inline local).
+- **msl sqrtf spill slots follow inline depth, breadth first** (mS2 loop13, FindIntersection 56 -> 43). Each
+  inlined sqrtf spills to its own stack slot, and the slots are handed out by depth first, then source order. A
+  helper inline that deepens some sqrtfs (here BasisU) moves their slots. Fix it with a one-line
+  `Sqrt(x) { return sqrtf(x); }` wrapper on the others, including inside Normalize, so that relative depths match
+  the original again.
+- **A double-returning abs helper keeps fabs and frsp in one vreg** (mS2 loop13, FindIntersection 43 -> 26). The
+  original's `fabs f30,f9; ... frsp f30,f30` (both f30) came from `(float)FAbs(x)` with
+  `static inline double FAbs(float v) { return fabs(v); }`. The same helper for `fy`/`fx` coloured the kW.x load
+  after them. A float-returning FAbs or a named local did not reproduce it.
+- **An out-reference helper numbers a load above another inline's temps** (mS2, same function, 43 -> 32).
+  `SquareTo(fRadiusSqr, capsule.m_radius)` with `void SquareTo(float& o, float x) { o = x * x; }` turned the radius
+  load from an IR CSE '@' (`r * r`) into an inline parameter numbered above the fabs node, and fRadiusSqr stayed
+  a user local. A returning `Sqr(r)` made the product an inline return temp, which coloured first and cost 180.

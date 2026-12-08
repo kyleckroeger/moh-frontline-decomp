@@ -1,5 +1,29 @@
 # FindIntersection(const CLine3&, const CVolCapsule&, float*) (row 66, 0x800c5cb4)
 
+## mS2, loop13 2026-12-07: 63 -> 11 (blind 0, not landed)
+
+Probes in scratch/loop13/mS2/p (notes.md there; nm.sh = nmap of a probe, pair.py = two-node index-move search over
+dgi's replay, dgi3.py = dgi with FIX=node:index). Each step below was only worth something with the ones before it.
+- 56: the kU block in `BasisU(CVector3& kU, const CVector3& kW, float& fInvLength)` (fy, fx, fUx its locals, so fUx
+  is an inline local numbered above the kV/kD fields) AND kV.x spelling kW.z as `kW.d.c.z` (with `v[2]` the post-join
+  kW.z reload stays a codegen temp; with `c.z` it becomes an IR CSE '@' temp, index 94). Either alone: 63-213.
+- 43: msl sqrtf's spill slots (36..8 in the frame) follow inline depth, breadth first: the four fRoot sqrtfs and the
+  basis ones must sit at one depth, both Normalize ones one deeper. `static inline float Sqrt(float x) { return
+  sqrtf(x); }` for the four roots and inside Normalize restores the original's slot order with BasisU.
+- 32: fabs(kD.z) must be ONE vreg (fabs and frsp both f30), numbered below the m_radius load, which must be above it
+  (pair.py). `(float)FAbs(kD.z)` with `static inline double FAbs(float v) { return fabs(v); }` and
+  `SquareTo(fRadiusSqr, capsule.m_radius)` (`static inline void SquareTo(float& fOut, float fX) { fOut = fX * fX; }`).
+- 26: the same FAbs for fy/fx (the kW.x load is then coloured after fy/fx).
+- 11: `fB = kP.y * kD.y + kP.x * kD.x` and the fA sum `kD.y * kD.y + kD.x * kD.x` at its three uses (the compiler
+  emits the right-hand product first; fC's order makes no difference).
+- Left (11 lines, colours only): kP.x f0 (ours f10), kP.y f4 (ours f6), fA's first product f10 (ours f0). With
+  overrides fB=0 fC=3 (nmap `orig ?`) pair.py wants fA's first product numbered in the '@' band (<= 105) with fC's
+  first product below fB's: as if fA's product and sum were one '@' vreg. Dry: named fA (acc/sum, every decl
+  position: 46-47), LenSqXY inline (11; accumulating form 251), fB/fC statement swaps, float decl hill-climb (11).
+- Dry on the way: kV through a 3-arg ctor or `Cross` by value (+11 instructions), named kV components, SetX
+  inline / kU.x direct (138-151), unnamed fabs in BasisU (x evaluated first), kW.x spellings (16), fRadiusSqr
+  placement, `bool` condition (mfcr), FAbs returning float (111), named fAbsDz (46).
+
 ## mS, loop13 2026-12-07: 137 -> 63 (blind 0, not landed)
 
 Probes in scratch/loop13/mS/p (scorer scratch/loop13/mS/d.py, `all` mode prints both sides; nmap jsons in
