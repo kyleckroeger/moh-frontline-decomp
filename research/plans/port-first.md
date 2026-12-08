@@ -960,6 +960,11 @@ mS2 done 12-07: row 66 FindIntersection LANDED (0bf5d39e, 51147001; +2,092 B). R
 mY takes mS2's slot: rows 75 SNDVOICEI_alloc (44), 79 CPathNodeList ctor (52), 28 PATHI_seeknextnode (73; 63 by the
 scorer today) with today's levers.
 
+mV2 done 12-07: row 22 ChooseCoverPointByType LANDED (4657d0d5, +1,632 B, 96.84%); rows 23 (15) and 41 (26) park
+(7efd9a4e). Row 23 lead: sx after tyz is schedule-exact; needs s/ty numbered as compiler temps above the 1.0f.
+mZ takes the slot: row 45 box TestCollision (46) with row 66's capsule rules (Sqrt wrapper, FAbs double, out-reference
+helpers, accumulating inlines), then row 77 PROFILE_UPDATE (80).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
