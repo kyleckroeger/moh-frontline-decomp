@@ -330,6 +330,7 @@ In each of these the original keeps a variable, copy or instruction that our sou
 ## H. Waiting for a whole-file merge
 
 ### 4 __sinit_compartment_cpp (compartment.cpp, 1,128 B)
+- **LANDED 12-07 (loop11 mK, 649d6cca)** in unit `compartment` (the TU = the whole file, head code as file duplicates, decision (ch)). The whole-file merge that would fold the 24 fragment units into it is consolidation only; tried 12-07 by loop13 mX3, not exact: research/notes/compartment-merge.md.
 - **Score:** none. research/drafts/compartment_init.cpp does not compile under fast.py. It is consistent in the partial sweep and proven in Dolphin.
 - **Why:** It is a static initialiser that reaches the file's pooled .data/.bss and vtables through one base register, so it only compiles right inside a whole compartment.cpp. The vtable keys sit on both sides of CCompartment::DrawNode (row 60, landed 12-07 in compartment_draw).
 - **Reopens on:** a compartment.cpp merge (row 60 matched 12-07, loop13 mX2).

@@ -1,0 +1,70 @@
+--- include/game/DwiContainers.h	2026-12-07 21:18:40.587750888 -0500
++++ include/game/DwiContainers.h	2026-12-07 21:25:22.017467766 -0500
+@@ -309,21 +309,12 @@
+ template <class T>
+ class fast_vec {
+ public:
+-    fast_vec(int growth = -1) : m_data(0), m_unknown4(0), m_size(0), m_capacity(0), m_owned(true), m_growth(growth) {}
++    fast_vec(int growth = -1);
+     fast_vec(T* storage, int capacity, int growth = 12)
+         : m_data(storage), m_unknown4(0), m_size(0), m_capacity(capacity), m_owned(false), m_growth(growth) {}
+-    ~fast_vec() {
+-        if (m_owned && m_data)
+-            MEM_free(m_data);
+-    }
++    ~fast_vec();
+ 
+-    void reserve(T* storage, int capacity) {
+-        if (m_owned && m_data)
+-            MEM_free(m_data);
+-        m_data = storage;
+-        m_capacity = capacity;
+-        m_owned = false;
+-    }
++    void reserve(T* storage, int capacity);
+     void reserve(int count, char* name) {
+         if (m_owned && m_data)
+             MEM_free(m_data);
+@@ -333,14 +324,14 @@
+     }
+     // Non-const as the original's mangled names show (begin__Q23dwi18fast_vec<P6CLight>Fv); the const pair serves
+     // cdbobject_trigroups, which walks a const fast_vec&.
+-    T* begin() { return m_data; }
+-    T* end() { return m_data + m_size; }
++    T* begin();
++    T* end();
+     const T* begin() const { return m_data; }
+     const T* end() const { return m_data + m_size; }
+-    int size() const { return m_size; }
++    int size() const;
+     int capacity() const { return m_capacity; }
+     T& back() { return m_data[m_size - 1]; }
+-    void push_back(T value) { m_data[m_size++] = value; }
++    void push_back(T value);
+     void pop_back() { m_size--; }
+     void clear() { m_size = 0; }
+     T* find(const T& value) {
+@@ -367,6 +358,23 @@
+     int m_growth;
+ };
+ 
++template <class T> fast_vec<T>::fast_vec(int growth) : m_data(0), m_unknown4(0), m_size(0), m_capacity(0), m_owned(true), m_growth(growth) {}
++template <class T> void fast_vec<T>::push_back(T value) { m_data[m_size++] = value; }
++template <class T> T* fast_vec<T>::begin() { return m_data; }
++template <class T> T* fast_vec<T>::end() { return m_data + m_size; }
++template <class T> int fast_vec<T>::size() const { return m_size; }
++template <class T> void fast_vec<T>::reserve(T* storage, int capacity) {
++    if (m_owned && m_data)
++        MEM_free(m_data);
++    m_data = storage;
++    m_capacity = capacity;
++    m_owned = false;
++}
++template <class T> fast_vec<T>::~fast_vec() {
++    if (m_owned && m_data)
++        MEM_free(m_data);
++}
++
+ } // namespace dwi
+ 
+ #endif
