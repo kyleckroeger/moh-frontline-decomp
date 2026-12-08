@@ -7,6 +7,8 @@
 // the BoxPoint X/Y/Z chain colours (442-492). 50 -> 46: BoxPoint writes the corner (centre + b0 * X axis) into
 // caller out-references tx/ty/tz and the point as `x = tx + qx; x += rx;` per axis: one register per chain and the
 // original's operand order; the chain colours are left (nmap STUCK on the corner's late webs needing f9/f10).
+// mZ loop13 2026-12-07: 46 -> 45: `result = collision.m_result = code;` in the max update gives the `result == 2`
+// test two reaching definitions, so IR keeps `result = code` and the compare reads the copy (`cmpwi r30,2`).
 // Notes: research/drafts/notes/TestCollision.800c290c.md.
 #include <math.h>
 #undef fabs
@@ -216,8 +218,8 @@ int CVolBox::TestCollision(const CVolCapsule& capsule, CCollision& collision, bo
         result = code;
         if (flag) {
             if (code > collision.m_result)
-                collision.m_result = code;
-            if (code == 2) {
+                result = collision.m_result = code;
+            if (result == 2) {
                 float cx, cy, cz;
                 Evaluate(line, line.GetDirection(), t, cx, cy, cz);
                 float tx, ty, tz;

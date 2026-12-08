@@ -1,5 +1,25 @@
 # CVolBox::TestCollision(const CVolCapsule&, CCollision&, bool) (row 45, 0x800c290c)
 
+## mZ, loop13 2026-12-07: 46 -> 45 (not landed)
+
+Probes in scratch/loop13/mZ/p (scorer scratch/loop13/mR/sc.sh; d.py `rng A B` prints both sides of a line range).
+- cmpwi r30,2 fixed: `result = collision.m_result = code;` in the max update (`if (code > collision.m_result)`),
+  then `if (result == 2)`. The `== 2` use is now reached by two definitions of result, so IR keeps `result = code`
+  and the compare reads the copy (r30) as the original does; no code added (the second copy is not emitted).
+  `{ collision.m_result = code; result = code; }` gives the same 45; `result = result;` there, or the same
+  re-assignment with `if (code == 2)`, stays 46; `result = Compare(..)` without `code` 46.
+- Block 2 (lines 30-56) still has no carrier. Dry (all 46, blk2 12): (eh) self-assignments of every subset of
+  AxisSeparates' parameters (inert: the arguments are computed straight into the parameters); dd/ds/half as caller
+  locals with C1/C4's parameter re-definitions (51-60, no copy in block 2: each re-definition is a new web); OSGetTick
+  results kept as `int result = OSGetTick()` (also narrowed), `if (OSGetTick()) {}`, `t = t;`, `t -= t;`, bool
+  (all removed in IR; `OSGetTick() & 0` drops the call); r as a one-trip loop / do-while / `r = eps + r` /
+  `r += eps` (53); branchy header Extent(i) / Extent(i, h) for the half-extents (folded, no copy); GetAxis(0) (565);
+  fabs spellings (float/double-returning FAbs, out-ref FAbsTo, named eps, Eps()). A coalescable copy needs a temp
+  destination with two reaching definitions; AxisSeparates' parameters have no use after a join.
+- Tail: (eh) self-assignments of b0/b1/b2 in BoxPoint are inert (variable arguments). Corner written into x/y/z
+  (Fa/Fb) 95; with mN3's late separation web + cx dead-inits 55; mN3's qRD on this base 52 (tail 40, nmap feasible,
+  22 nodes: chains @317-319 orig f9-f11, Evaluate products cx/cy/cz, b1/b2 loads @297/@298).
+
 ## mN, loop12 2026-12-07: 86 -> 84 on the shared headers (not landed)
 
 The draft now includes the shared CVector3.h, CLine3.h, SClsnContact.h, CCollision.h, CVolBox.h and CVolCapsule.h
