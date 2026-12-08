@@ -1000,6 +1000,13 @@ mAA done 12-07 (694e1277): row 46 109 -> 68 (blind 0); row 82 parks at 185.
      the shared header's own operator*= shape) is ordinary source; no added code.
 mAA2 continues row 46 (sx-first product order within the pcode budget, FPR colours).
 
+mX2 done 12-07: row 60 DrawNode LANDED (c1142825, 466f2c2b; +1,704 B, 97.03%); row 26 stays 56 (bbf90cc9).
+(ep) Coordinator decision (reversible): naming runtime words of disc structs in shared headers with the GAME_PTR32 macro
+     (CPTNode::m_lights, CPTChunk/CPTTexSwap::m_next) is the established port-safe spelling (item 3 conversions).
+(eq) compartment.cpp's file-duplicate DrawNode switches to the matched body as part of the compartment.cpp whole-file
+     merge (merge-candidates rank 1), not separately.
+mX3 takes the slot: the compartment.cpp whole-file merge (research/notes/merge-candidates.md rank 1).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
