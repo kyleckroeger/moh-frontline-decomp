@@ -965,6 +965,11 @@ mV2 done 12-07: row 22 ChooseCoverPointByType LANDED (4657d0d5, +1,632 B, 96.84%
 mZ takes the slot: row 45 box TestCollision (46) with row 66's capsule rules (Sqrt wrapper, FAbs double, out-reference
 helpers, accumulating inlines), then row 77 PROFILE_UPDATE (80).
 
+mY done 12-07 (e0bd6b2e): row 28 73 -> 64; rows 75 (44) and 79 (52) park.
+(ek) Row 28's draft keeps the static getnode inline the landed units use (64); the Q1 `#define getnode` form (62) is
+     used only if it is what reaches 0.
+mAA takes the slot: rows 46 _matrix_rot_yzx (109) and 82 CScene::SweepAllExtents (185).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
