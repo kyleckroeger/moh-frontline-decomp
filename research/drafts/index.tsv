@@ -24,7 +24,7 @@ real_lines	size	address	function	compile_settings_from	draft
 16	784	8005c6b8	GetClosestWaypointByType__15CAIFilterGlobalCFPC12_PropBSPLeafRC21CAIFilterRealPosition19DWI_OBJECT_CRC_ENUMbf	config/GMFE69/AIFilter_visit.json	research/drafts/GetClosestWaypointByType.8005c6b8.cpp
 222	1260	800f712c	DMMorphBlendDisplayLists__FP16DMRenderObject_T	config/GMFE69/dmmorph_buffers.json	research/drafts/DMMorphBlendDisplayLists.800f712c.cpp
 437	3856	8006e0b0	TestCollision__10CCDBVolBoxCFRC9CTriangleR10CCollisionb	config/GMFE69/cdbgeom_triangle_ctor.json	research/drafts/TestCollision.8006e0b0.cpp
-6	1704	80075024	DrawNode__12CCompartmentFR7CPTNodeUlRQ23dwi18fast_vec<P6CLight>	config/GMFE69/compartment.json	research/drafts/DrawNode.80075024.cpp
+0	1704	80075024	DrawNode__12CCompartmentFR7CPTNodeUlRQ23dwi18fast_vec<P6CLight>	config/GMFE69/compartment.json	research/drafts/DrawNode.80075024.cpp
 15	376	800904e8	Rotate__7CMatrixF8CVector3f	config/GMFE69/matrix_translate.json	research/drafts/Rotate.800904e8.cpp
 44	1700	8015d530	SNDVOICEI_alloc__FiiPiii	config/GMFE69/salloc.json	research/drafts/SNDVOICEI_alloc.8015d530.c
 45	2308	800c290c	TestCollision__7CVolBoxCFRC11CVolCapsuleR10CCollisionb	config/GMFE69/box_dispatch.json	research/drafts/TestCollision.800c290c.cpp

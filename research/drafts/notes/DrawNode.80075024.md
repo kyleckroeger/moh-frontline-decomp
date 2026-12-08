@@ -1,5 +1,24 @@
 # CCompartment::DrawNode (row 60, 0x80075024)
 
+## mX2, loop13 2026-12-07: 6 -> 0 (code-exact draft)
+
+- `r = row1 dot; f1 = fabs(r);` (r reused for row 1's dot, then assigned the radius): r now has two webs; the first
+  keeps r's name, so row 1's dot is numbered in the named-local band (the replay's ask), and the radius web is split
+  off under a new, late name (index 32, coloured last). 6 -> 5: every dot colour right; only the radius and the
+  distance swapped (f4/f5). A fresh variable for the dot is copy-propagated (one definition) or, assigned twice,
+  splits the dot off instead (6-41); d for row 1 is 42.
+- `d = (float)f2; r = (float)f0 * e0 + (float)f1 * e1 + d * e2;`: d's first web (row 2's frsp, any slot in the
+  named band is right per the replay) makes the distance a split web too, named after the radius's, so it is
+  coloured after it. 5 -> 0. The replay (scratch/loop13/mX2/im2.py: d's index below the radius's, plus one more node
+  into the named band) listed the candidates: row 2's frsp or fabs, the distance's own partial sums, the fneg.
+  `d = ...; d -= plane->d;` (partial sums) coalesces into one node (5); `d = (float)f2 * e2` breaks the sum (393);
+  `e2 * d` 1.
+- Dry on the way: declaration orders of nz/nx/d/ny/r (all 5 at 5), d declared anywhere (5), dead initialisers on any
+  of them (removed, 5), d's first web from a copy (`d = plane->n[i]; nx = d;`: propagated, 5), the radius as an
+  expression at both uses (39, rescheduled), a Radius inline (11), a separate rr local (6-11).
+- Probes: scratch/loop13/mX2/ (v.py template harness over tmpl.cpp, g1.py reuse sweep, im2.py two-move replay,
+  t/*.v forms).
+
 ## mX, loop13 2026-12-07: 34 -> 6
 
 - Touches: `(float)ifabs(a)` (inline returning `__fabs(x)` as double, mT row 32) splits each fabs from its frsp, as in

@@ -842,6 +842,27 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   offset 0x2d17f set to 1 (VA 0x42dd79 `mov byte [0x5e9409],0`) writes IrOptimizer's log (propagation, dead
   assignments, loops) next to the source as probe.log. Also NOP the `je` at file offset 0x53805 (VA 0x454405) to dump
   the whole IR after every IRO pass (about 290k lines per unit). Make the copies from build/compiler/GC/1.3.2.
+- **Commutative product operand order follows numbering** (mX loop13, row 60 IsOutside; candidate). With the three
+  |row . n| as named doubles (`double f2, f1, f0; f2 = fabs(...)`), `(float)f1 * e1` emits `fmuls f7,f10,f1` (the
+  conversion first), as the original; unnamed `(float)fabs(...)`, an ifabs helper or an inline Proj keep the extent
+  first, and the source order of the two operands is inert. Which operand comes first is decided by the operands'
+  numbering, not by how they are written.
+- **A named double between fabs and frsp** (mX loop13, row 60 Touches; decision (el)). `fy = fabs(ay); dy =
+  (float)fy;` keeps the fabs and its frsp in separate virtual registers, and the named fy is numbered below the
+  unnamed ones, so ay's fabs is coloured before dx's frsp. `(float)ifabs(a)` (an inline returning `__fabs(x)` as
+  double) does the same split for unnamed ones.
+- **nmap needs the mangled name and a private NTMP** (mX loop13). `research/tools/alloc/nmap.py SRC FUNC` with a bare
+  name (`DrawNode`) finds no instructions: every node reads "no operand" and the run reports a false "0 mismatching".
+  Pass the index.tsv function name, and set NTMP to a directory of your own when agents share the checkout.
+- **Reuse a named local to split its webs on purpose** (mX2 loop13, row 60 IsOutside 6 -> 0). A local assigned twice
+  with disjoint live ranges becomes two webs: the first keeps the local's name (its index in the named-local band,
+  by declaration order), the later one gets a new name created after every other, i.e. the lowest index, coloured
+  last. A one-definition named copy of an expression is propagated instead, and `d = a; d -= b;` coalesces into one
+  node. So: to number a temp (row 1's dot) in the named band, assign it to a local that is assigned again later
+  (`r = dot; f1 = fabs(r); ... r = radius`). To colour a value after another split web, give its local a first web
+  too (`d = (float)f2;` used in the radius, then `d = distance`); the distance's split name came after the radius's
+  (d is declared before r, so probably in the order of the later definitions; not tested further). A replay (imove with two moves: the value below the split web, plus one more
+  node into the named band) lists which existing values can serve as that first web.
 - **Number locals above the IR induction temps by moving them into an inline** (mAC loop13, PROFILE_UPDATE 80 -> 0,
   landed). When a replay wants user locals coloured BEFORE '@' temps (here the two IR IV bases of the outer loop,
   hist r12 and bins r31, popped after j and five pointers r6..r11), no declaration order can do it: user locals

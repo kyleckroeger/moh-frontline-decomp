@@ -250,12 +250,16 @@ static inline bool IsOutside(CPTNode& node, unsigned long planes, unsigned long&
                 ny = plane->n[1];
                 nz = plane->n[2];
                 /* loop13 mX: the three |row . n| as named doubles, computed rows 2, 1, 0 (operand order of the
-                   products and the schedule); declared 2, 1, 0 */
+                   products and the schedule); declared 2, 1, 0. loop13 mX2: row 1's dot goes through r and
+                   row 2's conversion through d, so both locals have two webs (row 1's dot in the named-local
+                   band; the radius and the distance split off late, the distance last) */
                 double f2, f1, f0;
                 f2 = fabs(node.m_axes[2][0] * nx + node.m_axes[2][1] * ny + node.m_axes[2][2] * nz);
-                f1 = fabs(node.m_axes[1][0] * nx + node.m_axes[1][1] * ny + node.m_axes[1][2] * nz);
+                r = node.m_axes[1][0] * nx + node.m_axes[1][1] * ny + node.m_axes[1][2] * nz;
+                f1 = fabs(r);
                 f0 = fabs(node.m_axes[0][0] * nx + node.m_axes[0][1] * ny + node.m_axes[0][2] * nz);
-                r = (float)f0 * e0 + (float)f1 * e1 + (float)f2 * e2;
+                d = (float)f2;
+                r = (float)f0 * e0 + (float)f1 * e1 + d * e2;
                 CVector3 center = node.m_center;
                 d = nx * center.d.v[0] + ny * center.d.v[1] + nz * center.d.v[2] - plane->d;
                 if (d > r)
