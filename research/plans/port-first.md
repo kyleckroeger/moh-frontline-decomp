@@ -1019,6 +1019,11 @@ end-of-TU instance order); it adds 0 code bytes, so it stays a low-priority cons
 maintainer). (es) No file-local fast_vec view: that would undo the shared-header consistency work.
 mAE takes the slot: the closest rows with today's replay tools: row 59 aim_cb (2; addi IV pair), row 37 death_cb (5).
 
+mAA2 done 12-07 (826c4fcd): row 46 68 -> 62 (FPR colours only, nmap STUCK); parks.
+(et) Coordinator decision (reversible): row 46's single-use `((float*)&newUp)[2]` spelling is in the (de)/(dt) cast family
+     (search-driven, flagged), and c as named floats is in the named-copy family.
+The slot is left free: the remaining open rows have no fresh lead.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
