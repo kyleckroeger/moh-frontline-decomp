@@ -974,6 +974,11 @@ mQ3 done 12-07 (a4a5ef89 notes/rules): row 86 stays 191 and parks (run 6 took it
 mAB takes the slot: row 92 DrawFragCount (25; (dr) needs &g_viewport kept in an unpropagated user local: try (eh) kept
 inline parameters and out-reference webs), then row 31 _AnimTranDoTransition (185).
 
+mX done 12-07 (6989c387): row 60 DrawNode 34 -> 6; row 76 stays 30; row 26 not reached.
+(el) Coordinator decision (reversible): a named double between fabs and frsp (`double fy = fabs(ay); dy = (float)fy;`,
+     IsOutside's `double f2, f1, f0`) is in the (eb)/10-30 named-copy family; the ifabs helper is in (ei). No added code.
+mX2 continues row 60 (6 IsOutside colours), then row 26.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
