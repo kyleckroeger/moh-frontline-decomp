@@ -1007,6 +1007,9 @@ mX2 done 12-07: row 60 DrawNode LANDED (c1142825, 466f2c2b; +1,704 B, 97.03%); r
      merge (merge-candidates rank 1), not separately.
 mX3 takes the slot: the compartment.cpp whole-file merge (research/notes/merge-candidates.md rank 1).
 
+mAC2 done 12-07 (4ae4cf50 gmove.py in research/tools/alloc; d3aed209 notes): rows 23, 92, 30 unchanged and park.
+mAD takes the slot: row 84 DMMorphBlendDisplayLists (222), then row 65 _unpack_skel_frame (154).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
