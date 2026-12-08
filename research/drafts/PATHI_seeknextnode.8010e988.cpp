@@ -6,7 +6,13 @@
    saved node (flag 1), setting the direction from whether a next node is
    linked, and queues it. PATHTRACK, pfstate and the functions are named by
    their symbols; the track and state layouts (and their member names) are
-   inferred. The functions around this one are not part of the unit. */
+   inferred. The functions around this one are not part of the unit.
+   Matching notes (mY loop13, 2026-12-07): choosebranch's declarations follow the landed body in
+   src/ea/path_fadevolume.c (next second; the 63 of the previous draft rested on another order, 73 with
+   the landed order); the direction test reads track->next, not saved.next: the saved copy's four
+   promoted words then take the original's r21/r24/r23/r22 (73 -> 64; 62 with getnode as the accepted
+   #define, ruling Q1). Left: pfstate->nodeindex/nodes (callee r20/r19 in the original) colour before
+   the struct-copy words; scratch/loop13/mY/notes.md. */
 struct PATHEVENTVIEW;
 
 /* inferred: a branch to a node for values in [low, high] */
@@ -102,9 +108,9 @@ static inline PATHNODEVIEW* getnode(int node) {
 
 static inline int choosebranch(int node, int value) {
     PATHNODEVIEW* rec = getnode(node);
+    int next = -1;
     PATHBRANCHVIEW* branches = rec->branch;
     PATHTRACK* track = pfstate->tracks[rec->owner];
-    int next = -1;
     unsigned int i;
 
     if (track->loopNode == node) {
@@ -133,7 +139,7 @@ void PATHI_seeknextnode(int index) {
     track = pfstate->tracks[index];
     saved = *track;
     info = getnode(track->play.node);
-    direction = saved.next ? 1 : -1;
+    direction = track->next ? 1 : -1;
 
     if (track->direction > 0 && track->direction <= info->repeats * info->beats) {
         next = track->play.node;
