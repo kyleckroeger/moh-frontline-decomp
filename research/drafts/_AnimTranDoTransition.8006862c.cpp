@@ -186,8 +186,13 @@ static inline bool StartTransition(AnimStInfo_t* states, AnimObjHdr_t* object, A
     }
 }
 
+// mAB 2026-12-07: info passed on through an out-reference copy (userInfo) at entry: 185 -> 146 (top six callee
+// colours now the original's; trigger/current/info/failed r21-r24 still permuted).
+static inline void SetInfo(void*& o, void* c) { o = c; }
 void _AnimTranDoTransition(AnimStInfo_t* states, AnimObjHdr_t* object, AnimChannel_t* channels, unsigned short to,
                            unsigned short current, unsigned long trigger, void* info) {
+    void* userInfo;
+    SetInfo(userInfo, info);
     AnimTranTransListArray_t* array = &AnimTran_TransListArray;
     bool failed = true;
     for (int k = 0; k < 4; k++) {
@@ -235,7 +240,7 @@ void _AnimTranDoTransition(AnimStInfo_t* states, AnimObjHdr_t* object, AnimChann
                             failed = false;
                             break;
                         case 3:
-                            failed = StartTransition(states, object, channels, to, info, transition, slot, k);
+                            failed = StartTransition(states, object, channels, to, userInfo, transition, slot, k);
                             break;
                         }
                     }

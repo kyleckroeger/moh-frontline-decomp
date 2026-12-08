@@ -826,3 +826,19 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   subexpression or a value-returning inline's result still counts as an expression. Two leaves keep source order:
   with a named local `float t = c - a;` (single use or not), `t + b` emits `fadds d, t, b` and `b + t` emits
   `fadds d, b, t`. So an original `fadds d, (c-a), b` means c - a was a named variable.
+- **A pointer local used only through constant-offset indirection gets no register of its own** (mAB loop13, row 92
+  DrawFragCount; candidate). The IR keeps `vp = &g_viewport` and `vp->width` (IR dump: neither is propagated), but the
+  backend binds vp to the vreg the ADDI writes (a codegen temp, numbered in code order; vp's own node has no pcode).
+  Casts, other pointer types, more uses, a use in a loop or a def at function top don't change it. A value use (vp
+  passed as an argument; row 31's `array`, indexed by a variable inside FindTransition) gives the local its own
+  register at its user index, with the `mr` from the ADDI temp kept. When an original holds a global's address in a
+  callee-saved register at a user index, look for a value use.
+- **An out-reference copy of a parameter at entry is kept where a named copy is propagated** (mAB loop13, row 31
+  _AnimTranDoTransition 185 -> 146, draft). `void* userInfo; SetInfo(userInfo, info);` with
+  `static inline void SetInfo(void*& o, void* c) { o = c; }` adds no instruction and changes the colour order of
+  the parameters. `void* userInfo = info;` is copy-propagated (no change). Sweep every parameter (and the
+  declaration point) when a fit asks for extra degree or a different rank on parameters at entry.
+- **IR dump tool** (mAB loop13): scratch/loop13/mAB/ird.py, ird2.py. A copy of mwcceppc 1.3.2 with the byte at file
+  offset 0x2d17f set to 1 (VA 0x42dd79 `mov byte [0x5e9409],0`) writes IrOptimizer's log (propagation, dead
+  assignments, loops) next to the source as probe.log. Also NOP the `je` at file offset 0x53805 (VA 0x454405) to dump
+  the whole IR after every IRO pass (about 290k lines per unit). Make the copies from build/compiler/GC/1.3.2.
