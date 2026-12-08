@@ -936,6 +936,14 @@ mW done 12-07: 9da868f8 score.py --regs (opt-in); 1cda7c77 row 23 Rotate 21 -> 1
      distance for picking near rows (rows 6 and 18 are 5 and 6 instructions, not 1 and 2).
 mX takes the slot: rows 26 ARAM_alloc_node (25), 76 CreateDumpObject (30), 60 DrawNode (34) with today's levers.
 
+mQ2 done 12-07 (06d6c414, 5ba30b2e): row 86 RenderSystem 379 -> 191.
+(ef) Coordinator decision (reversible): statement orders found by a climb (row 86's matrix m10-first) are accepted like
+     declaration-order climbs, provided data flow is unchanged (side-effecting calls such as Random keep the original's
+     order, checked against the original's data flow, as mQ2 did). Search-driven: flagged with (dt).
+(eg) Moving a local's declaration earlier with only its assignment left in place (`float youth;`, `float h;`) is
+     declaration placement: no code or storage.
+mQ3 continues row 86: setup block 2 (now/life, a0 colours), rotate block colours, quad fadds order.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
