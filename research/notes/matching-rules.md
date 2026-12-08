@@ -803,3 +803,13 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   Dot, gave 138: mixed d.c/d.v spellings stop member reloads from being CSE'd and add loads. A file-local
   NormalizeLength in the view's form, in place of the header's Normalize, gave 55. A declaration hill-climb then
   gave 0. The header was not changed.
+- **A self-assigned by-value inline parameter keeps a loaded argument as an inline temp** (mV loop13,
+  ChooseCoverPointByType 8 -> 0, draft only; policy question). `static inline void Sub(float& out, float a, float b)
+  { b = b; out = a - b; }` emits no code. Without `b = b;` the load argument is substituted at its use; with it, the
+  argument becomes an inline temp. Kept parameters are created in declaration order, and a later one gets a lower index, so it is coloured
+  later. Their initialisers are emitted at the call in reverse argument order. To number a value below another
+  while loading it after the other, nest two inlines: the outer one keeps the first values (Delta's ey/ex/ez) and
+  each inner call keeps the later value (Sub's b). `x = +x;` and `x = (float)x;` work the same; `(void)x;` and
+  `x *= 1.0f;` do not. With a variable argument (row 29's parameters) the self-assignment is inert: the copy is
+  propagated. The pre-RA scheduler takes equal-height loads in input order and others by height. Only the order
+  within a pair had to come from the input, which is why the enemy load had to precede its origin load.
