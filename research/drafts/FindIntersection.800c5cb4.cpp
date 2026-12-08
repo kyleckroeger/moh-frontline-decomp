@@ -1,5 +1,6 @@
-// mB 2026-12-06: promoted scratch/loop4/on4/fi/fi_best194.cpp (266 -> 194, blind 0): named fx/fy, 1.0f / sqrtf in one expression, fInvLength-first products, recomputed sqrtf(fB * fB - fA * fC) argument. On the shared CVector3.h it is 208 (with a file-local NormalizeLength of this view's form; 513 with the header's Normalize): own view kept.
+// mB 2026-12-06: promoted scratch/loop4/on4/fi/fi_best194.cpp (266 -> 194, blind 0): named fx/fy, 1.0f / sqrtf in one expression, fInvLength-first products, recomputed sqrtf(fB * fB - (kD.d.c.x * kD.d.c.x + kD.d.c.y * kD.d.c.y) * fC) argument. On the shared CVector3.h it is 208 (with a file-local NormalizeLength of this view's form; 513 with the header's Normalize): own view kept.
 // mN3 loop12 2026-12-07: 194 -> 137: kP.x*kP.x + kP.y*kP.y written y first (removes the one conflicting edge), kU.x through a named local fUx copied into kU after the branches, kP.z as the named local fPz (declared between fA and fB, its dot spelled out: through Dot it stays the inline's temp). Notes: research/drafts/notes/FindIntersection.800c5cb4.md.
+// mS loop13 2026-12-07: 137 -> 63: the vertical branch uses fDiscr/fRoot (not fA/fB); no named fA in the general branch (kD.x*kD.x + kD.y*kD.y written at each of its three uses: its CSE temp is numbered late, so fA is coloured after fB/fC); declaration order fInv, fB, fPz, fC, ...; sqrtf(fDiscr) (same code); fB -= fWLength * kD.z (operand order). Notes: research/drafts/notes/FindIntersection.800c5cb4.md.
 // A fragment of capsule.cpp (0x800c568c): CVolCapsule's TestVisibility
 // (always visible) and triangle test (no collision), then its plane test.
 // When both axis end points lie on the same side of the plane beyond the
@@ -356,36 +357,35 @@ static int FindIntersection(const CLine3& line, const CVolCapsule& capsule, floa
     kDiff.d.c.x = origin.d.c.x - cOrigin.d.v[0];
     kDiff.d.c.y = origin.d.c.y - cOrigin.d.c.y;
     kDiff.d.c.z = origin.d.c.z - cOrigin.d.c.z;
-    float fInv, fA, fPz, fB, fC, fDiscr, fRoot, fT, fTmp;
+    float fInv, fB, fPz, fC, fDiscr, fRoot, fT, fTmp;
     fPz = kW.d.v[0] * kDiff.d.v[0] + kW.d.c.y * kDiff.d.v[1] + kW.d.c.z * kDiff.d.c.z;
     CVector3 kP(kU.Dot(kDiff), kV.Dot(kDiff), fPz);
     float fRadiusSqr = capsule.m_radius * capsule.m_radius;
 
 
     if ((float)fabs(kD.d.c.z) >= 1.0f - 1e-05f) {
-        fA = fRadiusSqr - (kP.d.c.y * kP.d.c.y + kP.d.c.x * kP.d.c.x);
-        if (fA >= 0.0f) {
-            fB = sqrtf(fA);
-            afT[0] = fInvDLength * -(fB + fPz);
-            afT[1] = fInvDLength * (fB + (fWLength - fPz));
+        fDiscr = fRadiusSqr - (kP.d.c.y * kP.d.c.y + kP.d.c.x * kP.d.c.x);
+        if (fDiscr >= 0.0f) {
+            fRoot = sqrtf(fDiscr);
+            afT[0] = fInvDLength * -(fRoot + fPz);
+            afT[1] = fInvDLength * (fRoot + (fWLength - fPz));
             return 2;
         }
         return 0;
     }
 
-    fA = kD.d.c.x * kD.d.c.x + kD.d.c.y * kD.d.c.y;
     fB = kP.d.c.x * kD.d.c.x + kP.d.c.y * kD.d.c.y;
     fC = kP.d.c.x * kP.d.c.x + kP.d.c.y * kP.d.c.y;
     fC -= fRadiusSqr;
-    fDiscr = fB * fB - fA * fC;
+    fDiscr = fB * fB - (kD.d.c.x * kD.d.c.x + kD.d.c.y * kD.d.c.y) * fC;
     if (fDiscr < 0.0f)
         return 0;
 
     int iQuantity = 0;
 
     if (fDiscr > 1e-05f) {
-        fRoot = sqrtf(fB * fB - fA * fC);
-        fInv = 1.0f / fA;
+        fRoot = sqrtf(fDiscr);
+        fInv = 1.0f / (kD.d.c.x * kD.d.c.x + kD.d.c.y * kD.d.c.y);
         fT = (-fB - fRoot) * fInv;
         fTmp = fPz + fT * kD.d.v[2];
         if (0.0f <= fTmp && fTmp <= fWLength)
@@ -399,7 +399,7 @@ static int FindIntersection(const CLine3& line, const CVolCapsule& capsule, floa
         if (iQuantity == 2)
             return 2;
     } else {
-        fT = -fB / fA;
+        fT = -fB / (kD.d.c.x * kD.d.c.x + kD.d.c.y * kD.d.c.y);
         fTmp = fPz + fT * kD.d.c.z;
         if (0.0f <= fTmp && fTmp <= fWLength) {
             afT[0] = fT * fInvDLength;
@@ -437,7 +437,7 @@ static int FindIntersection(const CLine3& line, const CVolCapsule& capsule, floa
         }
     }
 
-    fB -= kD.d.c.z * fWLength;
+    fB -= fWLength * kD.d.c.z;
     fC += fWLength * (fWLength - 2.0f * fPz);
     fDiscr = fB * fB - fC;
     if (fDiscr > 1e-05f) {

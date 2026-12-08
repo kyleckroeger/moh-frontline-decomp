@@ -1,5 +1,27 @@
 # FindIntersection(const CLine3&, const CVolCapsule&, float*) (row 66, 0x800c5cb4)
 
+## mS, loop13 2026-12-07: 137 -> 63 (blind 0, not landed)
+
+Probes in scratch/loop13/mS/p (scorer scratch/loop13/mS/d.py, `all` mode prints both sides; nmap jsons in
+scratch/loop13/mS/ntmp). nmap's `orig ?` on fB/fC was an artifact (fneg f3,f0 maps fB to both f0 and f3); read from
+the asm the original has fB = f0, fC = f3, general-branch fA = f10 throughout. scratch/loop13/mS/dg.py (degree
+deltas) and dgi.py (index moves) are fitF-style replays that take `node=colour` overrides for such nodes.
+- `fB -= fWLength * kD.z` (original operand order f1,f9; was kD.z * fWLength): same score, operands exact.
+- FPR nodes above K are coloured in index order (higher first). fB/fC must be coloured before fA. Declaration
+  order fInv, fB, fPz, fC, fA, ...: 82, but only with the vertical branch on other names (fDiscr = R^2 - ..;
+  fRoot = sqrtf(fDiscr)); with fA/fB there it is 171. Insertion hill-climb over the list: 82 is a local minimum.
+- fA must then be a TEMP (index ~280-310, dgi): no named fA; `kD.x*kD.x + kD.y*kD.y` written at its three uses
+  (fDiscr, fInv, fT = -fB / ..) is CSE'd into one late temp: 63. Vertical names must then be fDiscr + any (fA/fB/
+  fC/fT/fInv/fTmp/fRoot there: 267-296). `fRoot = sqrtf(fDiscr)` gives the same code as the recomputed argument.
+- No effect (63): kW access spellings c.x/v[0] in kV and fPz (512 combos), decl order of kU/fInvLength/fy/fx/fUx
+  (120), moving fRadiusSqr/kDiff/cOrigin/float list, a named fWz (kW.z) in any subset of kV/kD/fPz (fully used:
+  231/435). Worse: fA/fB/fC y-term first (same 82: the compiler orders the products itself), basis in an inline
+  GenerateBasis(kU[, kV], kW) (98/153), kU.x without fUx (85), kP/kD by member assignment (87-98), named fAbsDz (66).
+- Left (sim with overrides 38=0 36=3 67=8 on c63): +9 needs BOTH the kW.z reload in kV (node 218, lfs 64(r1))
+  numbered 41-94 (a named-local / struct-member index; it is coloured first now and takes f0) AND fUx numbered
+  122-256 (a temp; it must be popped first to take f0, then kP.x and fB chain on f0). Then +3: fabs(kD.z) temp
+  (269) numbered 226-255 (after fInvDLength, before the cOrigin copy); +3 the kW.x load (173) at ~41.5.
+
 ## mN3, loop12 2026-12-07: 194 -> 137 (not landed)
 
 Blind diff 0 at 194: colours only. Probes in scratch/loop12/mN3/fi, fu, fk, fp, fw, fx (scorer d.py from mN2;
