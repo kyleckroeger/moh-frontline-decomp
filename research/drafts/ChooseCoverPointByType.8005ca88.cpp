@@ -152,6 +152,22 @@ static inline void GetDistanceSquared(float& out, const CAIFilterRealPositionVie
     float dz = a.z - b.z;
     out = dx * dx + dy * dy + dz * dz;
 }
+// loop13 mV: the threat delta through two inlines whose by-value parameters are kept as inline temps by a
+// self-assignment (no code): the enemy components are Delta's (created first, loaded first), each origin
+// component is Sub's (created later, so numbered below the enemy loads and coloured after them).
+static inline void Sub(float& out, float a, float b) {
+    b = b;
+    out = a - b;
+}
+static inline void Delta(float& dx, float& dy, float& dz, float ey, float ex, float ez,
+                         const CAIFilterRealPositionView& o) {
+    ey = ey;
+    ex = ex;
+    ez = ez;
+    Sub(dy, ey, o.y);
+    Sub(dx, ex, o.x);
+    Sub(dz, ez, o.z);
+}
 CCoverPoint* CAIFilterGlobal::ChooseCoverPointByType(const _PropBSPLeaf* leaf, const CAIFilterRealPosition& from,
                                                      const CAIFilterRealPosition* threat, ECoverPointSelectionType selection,
                                                      float range, float threatRange, CAIObject* ai) const {
@@ -164,9 +180,7 @@ CCoverPoint* CAIFilterGlobal::ChooseCoverPointByType(const _PropBSPLeaf* leaf, c
     float dy;
     float dz;
     float closest;
-    dy = enemy.y - origin.y;
-    dx = enemy.x - origin.x;
-    dz = enemy.z - origin.z;
+    Delta(dx, dy, dz, enemy.y, enemy.x, enemy.z, origin);
     threatDistance = dx * dx + dy * dy + dz * dz;
     if (threatDistance < 36.0f)
         return 0;
