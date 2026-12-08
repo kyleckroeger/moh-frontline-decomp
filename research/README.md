@@ -78,7 +78,7 @@ Run these from the repository root, after `tools/setup.py` and `tools/audit.py`.
 | Script | Use |
 | --- | --- |
 | `check_draft.py <name>...`, `--all`, `--widths` | Compare drafts with the original by content (calls, constants, strings, globals, offsets, and the size of each field access). `--all` rewrites `drafts/status.tsv`; `--widths` lists drafts that read or write some field at a different size. Use this first. |
-| `score_draft.py <name>...` | Differing lines of matching drafts against the original |
+| `score_draft.py [--regs] <name>...` | Differing lines of matching drafts against the original. By default the register numbers of relocated `lis`/`addi` lines are masked; `--regs` (or `SCORE_REGS=1` for `score.py`) counts them too (see `notes/score-regs-rescore.md`) |
 | `sbs.py <manifest> <draft> <function> <start> <end>` | Side-by-side original and draft, marking register differences |
 | `varmap.py` | Which variable sits in which register (uses `-sym on` debug output) |
 | `one_unit.py <unit>` | Compile, link and verify one unit |
