@@ -1045,6 +1045,12 @@ through the inline.
      research/drafts/pending/_AnimTranDoTransition.two_bodies.cpp as a question for the maintainer.
 Run 6 status: all lanes are dry or parked; no agents running.
 
+Run 6 ENDED 12-07 night: rows 44, 66, 22, 77, 60, 59 landed (96.54% -> 97.19%).
+Maintainer rulings 12-07 ("go with your suggestions"): (eh) self-assigned inline parameters ACCEPTED; the search-driven
+spellings (dt), (dw), (dx), (dy), (ef), (et) ACCEPTED; (ex) row 31's two-bodies form stays DECLINED (draft at 30); the
+compartment.cpp merge stays a low-priority consolidation goal (0 code bytes). All other coordinator decisions (dw)-(ex)
+stand. Next run waits for the maintainer.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
