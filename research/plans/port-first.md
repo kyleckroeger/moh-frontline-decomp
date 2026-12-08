@@ -944,6 +944,14 @@ mQ2 done 12-07 (06d6c414, 5ba30b2e): row 86 RenderSystem 379 -> 191.
      declaration placement: no code or storage.
 mQ3 continues row 86: setup block 2 (now/life, a0 colours), rotate block colours, quad fadds order.
 
+mS2 landed row 66 FindIntersection (0bf5d39e, +2,092 B; report pending).
+mV done 12-07: row 22 ChooseCoverPointByType draft 20 -> 0 code_exact (956ef14e, a2a64206); row 29 stays 16 (03fda7b8).
+(eh) Coordinator decision (reversible, flagged to the maintainer): a no-op self-assignment of an inline's by-value
+     parameter (`b = b;`, commented) is accepted. It emits no code, storage, slots or pool constants, and landed files
+     already use commented no-op self-assignments (MemoryCardGC.cpp, particlesystem_beginupdate.cpp, path_createtrack.c;
+     the 10-23 dead self-assignment approval). Row 22 lands on it.
+mV2: land row 22, then try the kept-parameter lever on row 23 Rotate (15; RotBuild's by-value parameters) and row 41 (26).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
