@@ -148,17 +148,21 @@ public:
 /* inferred inline: whether the light's sphere reaches the node's box
    (matching, bC 2026-12-05: the three dots as named locals before the fabs give the original's order and
    colours; IsOutside's center copy written after r numbers its loads after the expression temps) */
+/* inferred inline: fabs returning double (loop13 mX, after mT row 32): `(float)ifabs(a)` keeps the fabs result and
+   its frsp in separate virtual registers, as the original does for dx and dz; dy goes through the named double fy */
+inline double ifabs(double x) { return __fabs(x); }
 static inline bool Touches(CPTNode& node, CLight* light) {
     float ax;
     float ay;
     float az;
-    float radius;
     float dx;
+    float radius;
     float dz;
     float dy;
     float e1;
     float dist;
     float e0;
+    double fy;
     float e2;
     CVector3 p;
     light->GetPosition(p);
@@ -169,9 +173,10 @@ static inline bool Touches(CPTNode& node, CLight* light) {
     ax = node.m_axes[0][0] * p.d.v[0] + node.m_axes[0][1] * p.d.v[1] + node.m_axes[0][2] * p.d.v[2];
     az = node.m_axes[2][0] * p.d.v[0] + node.m_axes[2][1] * p.d.v[1] + node.m_axes[2][2] * p.d.v[2];
     ay = node.m_axes[1][0] * p.d.v[0] + node.m_axes[1][1] * p.d.v[1] + node.m_axes[1][2] * p.d.v[2];
-    dx = (float)fabs(ax);
-    dz = (float)fabs(az);
-    dy = (float)fabs(ay);
+    dx = (float)ifabs(ax);
+    dz = (float)ifabs(az);
+    fy = fabs(ay);
+    dy = (float)fy;
     e0 = node.m_axes[0][3];
     e1 = node.m_axes[1][3];
     e2 = node.m_axes[2][3];
@@ -244,9 +249,13 @@ static inline bool IsOutside(CPTNode& node, unsigned long planes, unsigned long&
                 nx = plane->n[0];
                 ny = plane->n[1];
                 nz = plane->n[2];
-                r = (float)fabs(node.m_axes[0][0] * nx + node.m_axes[0][1] * ny + node.m_axes[0][2] * nz) * e0 +
-                          (float)fabs(node.m_axes[1][0] * nx + node.m_axes[1][1] * ny + node.m_axes[1][2] * nz) * e1 +
-                          (float)fabs(node.m_axes[2][0] * nx + node.m_axes[2][1] * ny + node.m_axes[2][2] * nz) * e2;
+                /* loop13 mX: the three |row . n| as named doubles, computed rows 2, 1, 0 (operand order of the
+                   products and the schedule); declared 2, 1, 0 */
+                double f2, f1, f0;
+                f2 = fabs(node.m_axes[2][0] * nx + node.m_axes[2][1] * ny + node.m_axes[2][2] * nz);
+                f1 = fabs(node.m_axes[1][0] * nx + node.m_axes[1][1] * ny + node.m_axes[1][2] * nz);
+                f0 = fabs(node.m_axes[0][0] * nx + node.m_axes[0][1] * ny + node.m_axes[0][2] * nz);
+                r = (float)f0 * e0 + (float)f1 * e1 + (float)f2 * e2;
                 CVector3 center = node.m_center;
                 d = nx * center.d.v[0] + ny * center.d.v[1] + nz * center.d.v[2] - plane->d;
                 if (d > r)
