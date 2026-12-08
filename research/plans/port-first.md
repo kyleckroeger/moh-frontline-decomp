@@ -1014,6 +1014,11 @@ mAB2 done 12-07 (c0c0ba88): row 31 146 -> 30 in plain source. (en) is SUPERSEDED
 (er) Coordinator decision (reversible): a named nextAnim local is in the named-copy family only if it adds no `mr`.
 mAB3 continues row 31 (r17-r20: StrongestChannel temps, nextAnim r19).
 
+mX3 done 12-07 (69119fab): compartment.cpp merge not landable yet (fast_vec<CLight*> out-of-line vs inlined destructors;
+end-of-TU instance order); it adds 0 code bytes, so it stays a low-priority consolidation goal (question for the
+maintainer). (es) No file-local fast_vec view: that would undo the shared-header consistency work.
+mAE takes the slot: the closest rows with today's replay tools: row 59 aim_cb (2; addi IV pair), row 37 death_cb (5).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
