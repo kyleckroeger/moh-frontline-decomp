@@ -902,6 +902,12 @@ value-returning inline keeps the inline temp's index (an out-reference inline ma
      original splits it too) is an interim, score-driven draft choice like (dt); revisit when the frame is explained.
 mT2 continues row 32: what puts the axis-6 temps in an earlier allocator pass than dx..gz.
 
+mS done 12-07 (ca61acc0 tool follow-up done; 089cb2c5 row 66 FindIntersection draft 137 -> 63, blind 0).
+(dy) Coordinator decision (reversible): writing a repeated subexpression at each use instead of a named local (row 66's
+     `kD.x*kD.x + kD.y*kD.y`, CSE'd into one late temp) is an ordinary source spelling: no code or storage. Flagged to the
+     maintainer with (dt)/(dw)/(dx) as search-driven.
+mS2 continues row 66: the kW.z reload (node 218) and fUx node-index bands (rules in its notes).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
