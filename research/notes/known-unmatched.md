@@ -127,7 +127,10 @@ These rows are code-exact or nearly so with a form the maintainer declined, or t
 - **Reopens on:**
   - a list-helper body that keeps ARAM_NEW_pool exact and helps alloc_node (allowed by the 2026-11-24 respell ruling); then
   - the sentinel/pool rank.
-- **Sources:** scratch/loop4/regrules/notes.md, scratch/loop8/tB/notes.md.
+- **12-07 (loop13 mX2):** gmove (exact GPR replay of an nmap DUMP) on the 56: index moves alone reach 37/39 hits;
+  pool and the hoisted &sentinel stay wrong (no pair of moves fixes them), so it needs a degree change, not a
+  creation order. A named sentinel pointer, outer sentinel locals and self-assigned parameters are inert.
+- **Sources:** scratch/loop4/regrules/notes.md, scratch/loop8/tB/notes.md, scratch/loop13/mX2/notes.md.
 
 ## B. A value the original keeps that CW propagates or deletes before the backend
 
