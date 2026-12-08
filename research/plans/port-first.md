@@ -929,6 +929,13 @@ lis/addi) and 18 (2) park. Row 18 lead: box as a user web in the direct `box = n
 mW takes the slot: a score.py option that reports the masked lis/addi register differences (default unchanged), a
 rescore of the open rows with it, then rows 73 ResetShell (16), 23 Rotate (21), 41 CQuaternion::Multiply (26).
 
+mW done 12-07: 9da868f8 score.py --regs (opt-in); 1cda7c77 row 23 Rotate 21 -> 15; rows 73 (16) and 41 (26) park.
+(ed) Coordinator decision (reversible): row 23's free inline `RotBuild(CMatrix*, CVector3, float)` in place of the member
+     BuildRot is within the 12-05 Rotate-rewrite ruling (docs/Remaining.md), provided matrix_translate stays exact.
+(ee) Queue scores keep the default scorer (history stays comparable); research/notes/score-regs-rescore.md is the honest
+     distance for picking near rows (rows 6 and 18 are 5 and 6 instructions, not 1 and 2).
+mX takes the slot: rows 26 ARAM_alloc_node (25), 76 CreateDumpObject (30), 60 DrawNode (34) with today's levers.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
