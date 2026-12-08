@@ -890,6 +890,11 @@ split to price it before searching for a spelling.
      the maintainer with (dt): both come from search, not meaning.
 mQ2 continues row 86 (loop blocks 1-2 seed order, setup block 2, quad).
 
+mR done 12-07 (4926fc48): row 45 stays 46; new tool research/tools/alloc/postreplay.py (replays the after-allocation
+scheduling pass on one block). The original's first block was rescheduled after allocation and ours is not; no carrier
+found in ~40 forms. Row 45 parks. mR2 takes the near rows with postreplay.py as the new lead: 37 death_cb (5; MR/LI
+pre-RA tie-break), then 44 YUV_WriteRow (6) and 51 DisplayHint (6).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
