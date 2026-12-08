@@ -165,7 +165,8 @@ In each of these the original keeps a variable, copy or instruction that our sou
   - sched2 found the cause. A block-local post-RA pcode dead-code pass (0x579e50) deletes the dead `add`, but the `neg` survives in the earlier block. So in the original, round 1's adds reached pcode. Round 2's adds, and all of ours, were removed by the IR optimizer.
   - What kept them alive through the IR is unknown. Only `long* p = &t[i]; *p op= ...` keeps the negs, and it adds wrong stack stores.
   - The draft has an unused volatile array for the 32-byte frame (Dolphin fix 07468c0c).
-- **Reopens on:** a reading of the IR dead-code pass that shows what it skips (address-taken locals promoted later, another type class).
+  - loop13 (mAA): the IR log (mAB's ircc) shows the dead-assignment pass loops to a fixpoint, one chain level per round, so the original's round-1 adds were read in its IR by something the backend later dropped. Type classes, struct fields, `t = t;`, `(void)&t`, an empty `long*` inline and a two-iteration loop all drop every neg (or keep stack stores).
+- **Reopens on:** a reading of the IR dead-code pass that shows what it skips (or what IR use generates no pcode).
 - **Sources:** scratch/loop5/sched2/notes.md, scratch/loop5/big/notes.md, matching-rules.md (line ~275).
 
 (37 death_cb and 84's first loop also need a value the IR removes: a dead temp-to-temp copy. 74 needs two float constants sharing one vreg past const-prop. They are listed under C (37, 74) and G (84), where their visible symptom is.)
@@ -232,12 +233,13 @@ In each of these the original keeps a variable, copy or instruction that our sou
   Inline helpers for the basis, fA, the radius square, fabs and sqrtf depth; research/notes/findintersection-row66.md.
 
 ### 46 _matrix_rot_yzx (probably dmcluster.cpp, 1,016 B)
-- **Score:** 109 (blind 77), research/drafts/_matrix_rot_yzx.800f4e98.cpp (rescored 12-05). There is a 105 at scratch/loop3/split2/it/_matrix_rot_yzx__FR7CMatrixlll/r2/, which uses six non-uniform member splits the original's inline could not produce.
+- **Score:** 68 (blind 0), research/drafts/_matrix_rot_yzx.800f4e98.cpp (loop13 mAA, 12-07; was 109/77). Notes: research/drafts/notes/_matrix_rot_yzx.800f4e98.md.
+- **loop13 (mAA):** the blind 77 was the pre-RA block split (generation pcode count > 100): the original's first body block holds the three sx*front products and ends before `newRight += t4`. A compound `t4.x = front.x; t4.x *= sx;` keeps the products as IR statements (plain products are substituted into the +=), placed before `newRight *= cx`; statement order nR.x, nU.x, nU.y, nR.y, nR.z, nU.z (preorder.py on a threshold-103 compile: block order exact). Left: the products' operand order (orig sx*fx; the sx-first `t4.x = sx; t4.x *= front.x` is exact under a threshold-103 compiler but generates one pcode too many for 100) and FPR colours (nmap STUCK on 68).
 - **Why:**
-  - Blind 77 is structural: the order of the matrix row lfd/stfd pair copies.
+  - (Before loop13) Blind 77 looked like the order of the matrix row lfd/stfd pair copies; it was the block split above.
   - The sin/cos results fold into temps, and every spelling that keeps them as variables is inert. A 22-local declaration climb is inert too, and the FPR verdict is STUCK.
   - A whole-union `d = o.d` operator= folds away the `GetRight()` temp copies (253), so the pair-wise copy view must stay.
-- **Reopens on:** the original's row-copy and getter form (how the temp copies are created and in what order), or a uniform inline that gives the 105 split.
+- **Reopens on:** a spelling that generates one pcode less before the split with the sx-first compound (then colours), or a reading of why front.x is reloaded for every read.
 - **Sources:** scratch/loop4/on3/notes.md, scratch/loop6/cB/notes.md, scratch/loop7/dG/notes.md.
 
 (71 and 23 in section A are also creation-index problems once their rulings are settled.)

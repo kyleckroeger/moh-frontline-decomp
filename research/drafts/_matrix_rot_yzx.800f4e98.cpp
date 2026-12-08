@@ -84,17 +84,18 @@ void _matrix_rot_yzx(CMatrix& m, long ay, long az, long ax) {
     right = m.GetRight();
     front = m.GetFront();
     up = m.GetUp();
+    // Statement order (loop13 mAA): up.x and up.y must be loaded before right.y (pre-RA input order, preorder.py).
     newRight.d.c.x = cz * right.d.c.x;
+    newUp.d.c.x = cz * up.d.c.x;
+    newUp.d.c.y = cz * up.d.c.y;
     newRight.d.c.y = cz * right.d.c.y;
     newRight.d.c.z = cz * right.d.c.z;
-    newUp.d.c.x = cz * up.d.c.x;
+    newUp.d.c.z = cz * up.d.c.z;
     CVector3 t1;
     t1.d.c.x = sz * up.d.c.x;
     t1.d.c.y = sz * up.d.c.y;
     t1.d.c.z = sz * up.d.c.z;
     newRight -= t1;
-    newUp.d.c.y = cz * up.d.c.y;
-    newUp.d.c.z = cz * up.d.c.z;
     CVector3 t2;
     t2.d.c.x = sz * right.d.c.x;
     t2.d.c.y = sz * right.d.c.y;
@@ -109,11 +110,19 @@ void _matrix_rot_yzx(CMatrix& m, long ay, long az, long ax) {
     t3.d.c.y = sx * newRight.d.c.y;
     t3.d.c.z = sx * newRight.d.c.z;
     c -= t3;
-    newRight *= cx;
+    // loop13 mAA: t4 = front, then *= sx as compound statements, before `newRight *= cx`. The compound
+    // keeps the three products as their own IR statements (a plain `t4.x = sx * front.x` is substituted into the
+    // += below), so they are generated in the original's first pre-RA block and the block split (pcode count > 100)
+    // falls before `newRight += t4`, as in the original (109 -> 68). Left: the original multiplies sx * front.x
+    // (this form gives front.x * sx: 3 lines) and FPR colours (nmap STUCK).
     CVector3 t4;
-    t4.d.c.x = sx * front.d.c.x;
-    t4.d.c.y = sx * front.d.c.y;
-    t4.d.c.z = sx * front.d.c.z;
+    t4.d.c.x = front.d.c.x;
+    t4.d.c.x *= sx;
+    t4.d.c.y = front.d.c.y;
+    t4.d.c.y *= sx;
+    t4.d.c.z = front.d.c.z;
+    t4.d.c.z *= sx;
+    newRight *= cx;
     newRight += t4;
     newFront.d.c.x = cy * c.d.c.x;
     newFront.d.c.y = cy * c.d.c.y;

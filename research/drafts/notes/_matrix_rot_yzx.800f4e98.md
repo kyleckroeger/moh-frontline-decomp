@@ -1,0 +1,39 @@
+# mAA (loop13) notes, 2026-12-07: rows 46, 82
+
+Tools here: s46.sh (real score), tsc.sh T SRC (compile with a sched.py copy whose pcode-count split threshold is T
+instead of 100: dirs t100/t102-t105; dump SRC.tT.sched, object SRC.tT.o), tr.sh (T=100 score + first-body-block
+size), scobj.py OBJ KEY [all], preo.py (preorder.py with OBJ= and OFF= for a patched-compiler object / a prologue
+offset), gc.sh (gcforce.py counts), fsc.sh (gcforce FORCE + score), climb.py (dependency-safe statement-order climb,
+real score), mix.py (d.c / d.v spelling mixes), ird.py (mAB's IR-log compilers with any config), dc/ (row 82 probes).
+
+## Row 46 _matrix_rot_yzx: 109 -> 68 (blind 77 -> 0), draft replaced
+- The blind 77 was the pre-RA block split. CW splits the body's first block when the generation-time pcode count
+  passes 100 (matching-rules "CW splits straight-line code..."). The original's first body block (instructions
+  87-161) ends after the `newRight *= cx` stores AND holds the three sx*front products; `newRight += t4` starts the
+  next block. Ours split one statement later, with the products substituted into the += statements.
+- Products kept as their own IR statements only with a COMPOUND assignment on the temp: `t4.x = front.x; t4.x *= sx;`
+  (u3) or `t4.x = sx; t4.x *= front.x;` (v4). Plain `t4.x = sx * t4.x`, `t4.x = sx * front.x`, an operator*= through
+  `this`, a reused temp (t3 as t4), `newRight += front * sx` are all substituted into the += (no change / worse).
+- With the products kept, the statement order needs up.x and up.y loaded before right.y: preorder.py GREEDY (on a
+  threshold-103 compile so the block holds the original's 75 nodes) named two load moves; the order nR.x, nU.x,
+  nU.y, nR.y, nR.z, nU.z (w4) gives the original's block order exactly (preo mismatch 0) and the six sin/cos colours.
+- Count: v4 (sx first, the original's operand order) costs 7 pcodes (3 fmr + reloaded front.x), one too many: the
+  split lands before newRight.z's *= (block 73). u3 (front.x first, 6 pcodes) placed before `newRight *= cx` gives the
+  original's split (block 75), real 68, blind 0, len equal. Left: (a) u3's products are fx*sx (orig sx*fx: lines
+  147-149); (b) FPR colours: nmap.py says STUCK (u3.nmap; partly polluted by the 3 swapped operands).
+- To get v4's order at u3's count, the block needs one generated pcode less before the split. Inert for the count:
+  every t3/c/t4 statement order (z1-z5), newRight *= cx component order (o_*), t4 placement anywhere in c/t3 (p1-p7),
+  d.v[] spellings (512-mask mix: all raise the count), d.v[0] only on the two front.x reads (q1, no CSE), a
+  componentwise operator*=(const CVector3&) (len +5). front.x is reloaded for every read (no IR CSE of the
+  offset-0 direct field), the copies cost 8 pcodes per row, cx's call result 2 FMRs.
+- Statement-order climbs (real compiler): from x1 (v4 before *=) 109 -> 86 (block 74), from u3 no gain in ~300 steps.
+
+## Row 82 CScene::SweepAllExtents: no change (185)
+- IR log (mAB's ircc with scene_findif flags): the IR dead-assignment pass loops to a fixpoint, one chain level per
+  round (draft: round-2 adds, round-2 resumes, round-1 adds, round-1 starts; a 10-deep chain in a probe went too).
+  So the original's round-1 adds were not dead in the IR at all; something the backend drops must have read them.
+- Probes (dc/, counting neg/add/subf in the object): long/ul/short/char/float/double/long long arrays, a struct
+  array and struct fields, self-assignment `t = t;` after round 1 (both arrays and scalars, with or without round
+  2), `(void)&t`, an empty inline taking `long*`, a two-iteration loop over both rounds (CW does not unroll it; the
+  array stays in memory): every form drops all negs or keeps everything with stack stores (`long* p = t;` unused).
+- extab for 800d8bac is the no-action form (200a0000 00000000): no destructible timer object.
