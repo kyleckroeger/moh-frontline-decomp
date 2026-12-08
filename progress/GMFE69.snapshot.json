@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1368276,
+    "matching_code_bytes": 1369908,
     "total_executable_code_bytes": 1414572,
-    "percent": 96.7272079469974,
+    "percent": 96.84257853258795,
     "categories": {
-      "reconstructed_game": 1131516,
+      "reconstructed_game": 1133148,
       "restored_library": 236760
     },
-    "matching_functions": 4977
+    "matching_functions": 4978
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -363,7 +363,7 @@
     "src/game/AIFilter_player_ctor.cpp": "528268ee8c0d6a179b086e325d11ae1ee01c38548b5ff84b5e64515109adedbb",
     "src/game/AIFilter_player_update.cpp": "689d075fbf67115c42514c1894ff9370c6a5d7cce78c7e1261667027e161b8fe",
     "src/game/AIFilter_queries.cpp": "a99dc71145e64939544c2dcf8ea08c2ebbaef2b53fd1caa1d7678ea04e67d711",
-    "src/game/AIFilter_runaway.cpp": "c835728aeef1a223680e74eab62fd0a95cdd2947c04c7a0619d7957a511a3d9a",
+    "src/game/AIFilter_runaway.cpp": "36339dd63d892466c25caf04a1008b6a55c095e783b733b11dcb834da27a859f",
     "src/game/AIFilter_soldier_ctor.cpp": "6377cffbef2618ec3ad0ee193cbfb3c1a1c3a76e975d8f0ad352d7b08e4919ea",
     "src/game/AIFilter_soldier_dtor.cpp": "d1b2bd70103cca1e343c001d755def1b5c0db246dd0de8626120cd6de4cb003d",
     "src/game/AIFilter_soldier_movetarget.cpp": "4e14c583cfb042bf3244377015d0f19bf0062733c5463aedcdf02245ba2d613b",
@@ -626,7 +626,7 @@
     "src/game/capsule_dispatch.cpp": "edbe15285fc03547fe2336638a196dc376c55bc2950a85f18cb938bf54a907bb",
     "src/game/capsule_dispatch2.cpp": "b68ada77d32c4fb02d95ac17b9bbcd715d6a69c1bc4ef19e89784b13e277250e",
     "src/game/capsule_dtor.cpp": "6d58ed12f973f2af4d4ca57c99ae05a009103def3969cfcdaea80cd865784ec2",
-    "src/game/capsule_plane.cpp": "1f63261b4f4f27d0f18a87df4e04f3dff6cb8c224e814d6de74108fd3cc9b781",
+    "src/game/capsule_plane.cpp": "f2c52deb8885bb492e421f6fe2c1378b39dbfee1cec7a0429ae96cfffca87194",
     "src/game/cdbgeom.cpp": "f412a78c05328c609e3f3d5001740e887e69f16949aa9647b0b7fc12cee1128a",
     "src/game/cdbgeom_fiber.cpp": "c8dea9562b9904fd74bf997903d5bf3d0edc2ec65fa0a638f98eea70f9d74f10",
     "src/game/cdbgeom_sphere.cpp": "a79ab4abbb3fe615b0a94ea3db28ec115e51c636c5e88a8cff87209a6f49b583",
@@ -1573,7 +1573,7 @@
     "config/GMFE69/AIFilter_player_ctor.json": "d5160041e8a85214b86b6018f948ca447e9b542199fe393b3cbb3a7eea356d59",
     "config/GMFE69/AIFilter_player_update.json": "b97724ebedd19469fdb3cb5141eb3ae68899ee9f7081f8a34d13e4aa9881f969",
     "config/GMFE69/AIFilter_queries.json": "6b30ceab8d7f3de95ffa4fa30ddd77457cbe807135fbd72d2e410965f96ef505",
-    "config/GMFE69/AIFilter_runaway.json": "979b6800a145950febb3b48e57b770af710efbb1e6a368292a74f9f3390f2538",
+    "config/GMFE69/AIFilter_runaway.json": "fa123e040337dd53ec5302981e8e010488df22c221014da3f837ba0b99d60113",
     "config/GMFE69/AIFilter_soldier_ctor.json": "f4b6b6c8b3b2c63afdac9b29f6eb72f4b0a9852dc58e96e1c8aa2c5c924268d7",
     "config/GMFE69/AIFilter_soldier_dtor.json": "bd6bf70c685ac1c6247d00348fb3a6580b523697c315d5519b7ff219694cb4ed",
     "config/GMFE69/AIFilter_soldier_movetarget.json": "7a36a8ab8ec260e9acef322b48461b6364fc6dec6ae24b782dc36fbefd1f7632",
@@ -35097,8 +35097,8 @@
     {
       "id": "AIFilter_runaway",
       "category": "reconstructed_game",
-      "functions": 1,
-      "code_bytes": 192,
+      "functions": 2,
+      "code_bytes": 1824,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -35132,8 +35132,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "75bd9bc524237643f4ebed2d288281bfe184822b7e506ddce777a8fb106a98c7",
-      "linked_sha256": "9118ec1fecfb43592afb5b7f1473d1cbf8a0198ab2475be19996897074e6b8a0"
+      "object_sha256": "111fea86a1d3f567749c5aaaefcbf8407fc989741ff39fe1753529133ab8ab6a",
+      "linked_sha256": "6e94282ea2ac8a7f501cc16b6a06ed701c1f196fc6a593ba8b8802746ed5db03"
     },
     {
       "id": "AIObject_visionseek",
@@ -42859,13 +42859,6 @@
             "size": 784,
             "kind": "function",
             "name": "GetClosestWaypointByType__15CAIFilterGlobalCFPC12_PropBSPLeafRC21CAIFilterRealPosition19DWI_OBJECT_CRC_ENUMbf",
-            "evidence": "exception-index"
-          },
-          {
-            "address": "0x8005ca88",
-            "size": 1632,
-            "kind": "function",
-            "name": "ChooseCoverPointByType__15CAIFilterGlobalCFPC12_PropBSPLeafRC21CAIFilterRealPositionPC21CAIFilterRealPosition24ECoverPointSelectionTypeffP9CAIObject",
             "evidence": "exception-index"
           }
         ]

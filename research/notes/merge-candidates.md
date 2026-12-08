@@ -22,7 +22,7 @@ out. Unless the row is listed below as needing the merge, merging a file changes
 | 2 | particlesystem.cpp (0x8007d394-0x8008144c, 16,568 B) | 21 | 86 CParticleSystem::RenderSystem (4,532, 543); 27 UpdateBoundingBox (2,948, 47, draft NOCOMPILE at HEAD) | 0 until both rows match; then 7,480 | known-unmatched.md: 86 lands only with the whole file (together with 27). Both are blocked inside the function: 86 by the 100-pcode pre-RA block split plus loop allocation, 27 by the degree/graph (beam 97/99). The merge comes after the codegen work, not before. |
 | 3 | bsbifunc.cpp (0x8001e0f8-0x80034d2c, 93,236 B) | 67 (mG counted 86 incl. data) | 51 DisplayHint (400, 6); 89 BIFunc_PlayerScreenFlash (388, 39, decision); 90 DoTargetCheck (540, 2 in the queue, draft NOCOMPILE at HEAD, decision) | 0 (every row is blocked in-function) | Run C (20 units incl. `__sinit`) is staged in scratch/loop11/mG/merge.patch. It waits on research/data/bif_crc_array.cpp line 8 (maintainer) and now on tA's placed pool runs (br, a11e377a). Runs A/B are split by rows 90 and 89. The merge is consolidation and port value, not code. |
 | 4 | objcreate.cpp (0x8003bf70-0x80040c6c) | 16 | 18 CreateDestructable (2,028, 2, NOCOMPILE at HEAD); 76 CreateDumpObject (1,640, 30) | 0 | Both are colouring/stale-degree. A merge would only give them the shared views. |
-| 5 | AIFilter.cpp (0x8005a410-0x8005de58) | 21 | 22 ChooseCoverPointByType (1,632, 20); 29 GetClosestWaypointByType (784, 16) | 0 | Temp creation order / parameter rank. |
+| 5 | AIFilter.cpp (0x8005a410-0x8005de58) | 21 | 29 GetClosestWaypointByType (784, 16); 22 ChooseCoverPointByType LANDED 12-07 (loop13 mV2, unit AIFilter_runaway) | 0 | Temp creation order / parameter rank. |
 | 6 | anim_callback.cpp (0x8005de58-0x800609a0) | 4 | 59 aim_cb (2,264, 2 in the queue); 37 death_cb (1,064, 5); both drafts NOCOMPILE at HEAD | 0 | Pre-RA preheader order (37) and the addi IV pair (59). |
 | 7 | path.c (0x8010acd4-0x80110160) | 11 | 30 PATHI_eventstart (2,296, 160); 28 PATHI_seeknextnode (908, 63 today, 73 in the queue) | 0 | GPR permutation (STUCK) and CSE temps. getnode as `#define` is accepted (ruling 1). |
 | 8 | dmcluster.cpp (0x800f4e98-0x800f5860) | 2 | 46 _matrix_rot_yzx (1,016, 109); 74 DMClusterSkelTraverseHeirarchy (604, 6, NOCOMPILE at HEAD) | 0 | 46 is the file's first function, before both units. |
@@ -88,7 +88,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 | 5 | SFILTER_unpackxalf | 508 | SND supxalf | 1 | R | Dead 8-byte stack object at r1+32. Padding arrays are declined. |
 | 6 | TestCDBBranchNodeCollision\<CLine3\> | 2,696 | cdbobject.cpp | 1 / NOCOMPILE | C | Pre-RA pick order in `__construct_array`'s argument block. |
 | 18 | CreateDestructable | 2,028 | objcreate.cpp | 2 / NOCOMPILE | C | Placement-new knot: `cmplwi; mr` vs `mr.`. |
-| 22 | ChooseCoverPointByType | 1,632 | AIFilter.cpp | 20 | C | Volatile FPR numbering (temp creation order). |
+| 22 | ChooseCoverPointByType | 1,632 | AIFilter.cpp | 0 | C | LANDED 12-07 (loop13 mV2) into unit AIFilter_runaway. |
 | 23 | CMatrix::Rotate | 376 | matrix.cpp | 21 / NOCOMPILE | R, C | FPR order inside the one landed BuildRot body. A second body is declined. |
 | 26 | ARAM_alloc_node | 712 | aramalloc.cpp | 25 | C | Stale degree from a coalesced copy. |
 | 27 | CParticleSystem::UpdateBoundingBox | 2,948 | particlesystem.cpp | 47 / NOCOMPILE | C, then M | Degree/graph change (beam 97/99), then the file merge with 86. |

@@ -224,13 +224,8 @@ In each of these the original keeps a variable, copy or instruction that our sou
 ## D. Allocator colouring: temp creation order (index)
 
 ### 22 CAIFilterGlobal::ChooseCoverPointByType (AIFilter, 1,632 B)
-- **Score:** 20, research/drafts/ChooseCoverPointByType.8005ca88.cpp. There is a 19 with the declined RetV identity wrapper.
-- **Why:** Volatile FPR numbering in two expression blocks.
-  - `enemy.* - origin.*` needs the origin loads numbered below the enemy loads, but codegen numbers the left operand first. Origin-first forms colour right but schedule wrong (53).
-  - The in-loop distance block's ixclimb is stuck at 90/96.
-  - Helpers, temps, struct copies, line-order grids and a 2,787-step declaration climb were tried.
-- **Reopens on:** a form that generates the right operand's loads first while keeping the left-first schedule, e.g. a natural later reuse of the right operand.
-- **Sources:** scratch/loop8/tA/notes.md, scratch/loop4/regB3/notes.md, scratch/loop4/tr2/notes.md.
+- **LANDED 12-07 (loop13 mV2)** into unit AIFilter_runaway: 20 -> 8 (mL's out-reference distance, (cy)) -> 0 (mV: Delta/Sub
+  inlines with self-assigned by-value parameters, (eh)); research/notes/choosecoverpointbytype-row22.md.
 
 ### 66 FindIntersection(CLine3, CVolCapsule) (capsule.cpp, 2,092 B)
 - **LANDED 12-07 (loop13 mS2)** into unit capsule_plane: 266 -> 194 (on4) -> 137 (mN3) -> 63 (mS) -> 0 (mS2).

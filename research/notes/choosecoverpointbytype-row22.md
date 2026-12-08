@@ -46,3 +46,11 @@ inline temp, where it would otherwise be substituted at its use.
   - Dead second uses of origin.y to force an IR CSE temp: removed before CSE.
   - One-level inlines with a kept parameter: the kept parameter loads first (9).
   - An inline returning the difference into the named locals: an fmr copy each.
+
+## LANDED 12-07 (loop13 mV2)
+
+Landed into unit AIFilter_runaway (src/game/AIFilter_runaway.cpp, one_unit VERIFIED) after the coordinator accepted
+the self-assigned parameters in decision (eh); the source comments mark them as no-ops that keep the arguments as inline
+temps. Ported onto the shared headers: the cover-point walk is AIFilter_astar's (BPDRecords.h, TriggerObject_struct.h,
+PropBSP.h), the AI object's team is a member at +0x14 of the unit's CAIObject view. The unit's .sdata2 is now pooled
+(--pool .sdata2) and the switch table adds a .data section.
