@@ -589,7 +589,8 @@ card folder before each run, because a save left by one run changes the next.
   - multiplayer, left for last: `InitMultiplayer`, `DrawFragCount`,
     `BIFunc_MPAddPlayerHealth`;
   - unreachable in the game: `YUV_WriteRow` (only `GCSW_VD`, the software movie driver,
-    calls it, and `OPTION_PARSING_PLAYER`'s flag that selects it is only ever cleared),
+    calls it, and `OPTION_PARSING_PLAYER`'s flag that selects it is only ever cleared; landed
+    byte-exact 2026-12-07, 2db43553, so it no longer needs a route),
     `RCMP_SYSTEM`'s destructor (registered for destruction at exit, which never happens)
     and `TRKSuppAccessFile` (the MetroTRK debugger's file request);
   - not reached yet: `CCoverPoint::CheckLineCollision` (only from

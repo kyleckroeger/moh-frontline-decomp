@@ -908,6 +908,13 @@ mS done 12-07 (ca61acc0 tool follow-up done; 089cb2c5 row 66 FindIntersection dr
      maintainer with (dt)/(dw)/(dx) as search-driven.
 mS2 continues row 66: the kW.z reload (node 218) and fUx node-index bands (rules in its notes).
 
+mR2 done 12-07: row 44 YUV_WriteRow LANDED (2db43553, +620 B, 96.58%); rows 37 (5) and 51 (6) park (677d5d94).
+(dz) Coordinator decision (reversible): hoisting row 44's a, b, c, d to function level and binding `a` as Put's
+     out-reference is the (cy) family plus declaration placement (mO3's row 85 lever); no code or storage.
+(ea) Row 51 DisplayHint stays parked until a natural source keeps `texts = hint` through IR copy propagation.
+docs/PortReadiness.md and docs/Dolphin.md updated for the landing. mU takes the slot: row 74
+DMClusterSkelTraverseHeirarchy (6), then rows 6 and 18 with today's new tools (postreplay.py, psim.py, gcforce.py).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:

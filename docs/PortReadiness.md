@@ -125,8 +125,8 @@ Routes for the menu and for levels 1_2, 2_1, 3_1, 4_1, 5_1 and 6_1 (dol2) found 
 Routes 1_4, 2_2, 2_3, 3_2, 3_3, 4_3, 5_2, 5_3, 6_2 and multiplayer 7_1 (rA/rA2, 12-05/06) play
 identically to their controls, and so do multiplayer 7_2..7_8 (rA2): all 27 levels have a route
 (`docs/Dolphin.md`). Route coverage (port-first item 2) is complete as of 2026-12-06. The only
-drafts without a current proof are `YUV_WriteRow` (no route reaches it) and
-`CParticleSystem::RenderSystem` (proven by GX capture, not by frame hashes).
+draft without a current proof is `CParticleSystem::RenderSystem` (proven by GX capture, not by
+frame hashes). `YUV_WriteRow`, which no route reaches, landed byte-exact on 2026-12-07 (2db43553).
 
 Exit: every non-multiplayer draft is proven, or bisected and fixed. Multiplayer drafts
 are recorded as unproven.
