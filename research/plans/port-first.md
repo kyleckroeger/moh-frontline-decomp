@@ -922,6 +922,13 @@ mT2 done 12-07 (ed90350b notes): row 32 stays 437 and parks. The original's late
      the landed form adds no copy (961, not 965).
 mV takes the slot: rows 29 GetClosestWaypointByType (16) and 22 ChooseCoverPointByType (20; (cy) 8-line form to re-prove).
 
+mU done 12-07 (0facf6a4 queue notes): rows 74 (6), 6 (1, really 5 instructions: score.py masks registers on relocated
+lis/addi) and 18 (2) park. Row 18 lead: box as a user web in the direct `box = new (...) CVolBox` form.
+(ec) A placement new without its own null check would need a nonstandard operator new / no-check spelling; not looked
+     for further unless it is an existing header form. Row 18 stays parked.
+mW takes the slot: a score.py option that reports the masked lis/addi register differences (default unchanged), a
+rescore of the open rows with it, then rows 73 ResetShell (16), 23 Rotate (21), 41 CQuaternion::Multiply (26).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
