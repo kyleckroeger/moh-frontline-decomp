@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 941,
- "function_bytes_by_status": {"consistent": 48836, "verified": 1356720},
+ "function_bytes_by_status": {"consistent": 48216, "verified": 1357340},
  "data_bytes_owned": 1956238,
  "data_bytes_total": 1976252,
  "functions": [
@@ -3376,7 +3376,7 @@
  [2148565516, 4, "SetScale__7GCSW_VDFff", "verified", "src/game/swvideodisplaylist.cpp"],
  [2148565520, 44, "SetPosition__7GCSW_VDFfff", "verified", "src/game/swvideodisplaylist.cpp"],
  [2148565564, 416, "YUV_convert__FPPUciiiiiPviii", "verified", "src/game/swvideodisplaylist.cpp"],
- [2148565980, 620, "YUV_WriteRow__FPUcPUcPUcPci", "consistent", "research/drafts/YUV_WriteRow.801083dc.cpp"],
+ [2148565980, 620, "YUV_WriteRow__FPUcPUcPUcPci", "verified", "src/game/swvideodisplaylist.cpp"],
  [2148566600, 108, "__dt__7GCSW_VDFv", "verified", "src/game/swvideodisplaylist_dtor.cpp"],
  [2148566708, 232, "GCSW_VD_create__4RCMPFPQ24RCMP7DECODERPQ24RCMP5FRAMEP16_GXRenderModeObjPv", "verified", "src/game/swvideodisplaylist_dtor.cpp"],
  [2148566940, 84, "IsAudioFinished__Q24RCMP12AUDIO_PLAYERFv", "verified", "src/game/audioplayer.cpp"],

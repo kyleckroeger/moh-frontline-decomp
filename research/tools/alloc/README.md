@@ -137,3 +137,10 @@ open rows on 2026-11-18 is research/notes/matching-triage-2026-11-18.tsv.
   graph with the user locals' declaration order permuted; checks the replay (446/446 on row 32) and random-climbs the
   order in simulation. nmap.py gained POSMAP=1 (positional instruction map when the frame differs), MIX=1 (nodes
   that map to several original registers = the original had separate virtual registers), NB= and DUMP=.
+- `postreplay.py UNIT FUNC ADDR SIZE SRC SCHED BLOCK START` (mR loop13, 2026-12-07): would a post-allocation
+  reschedule of one block give the original? Compiles SRC, takes pre-RA block BLOCK from SCHED (a sched.py dump of
+  SRC) and our final instructions from index START (the block's first non-branch instruction; the block must not be
+  rescheduled after allocation in ours), rebuilds the post-allocation graph (pre-RA data/memory edges plus anti/output
+  edges on the real registers), replays ssim.schedule(prera=False) with the pre-RA pick order as input order, and
+  compares with the original. "postRA == orig": look for an edit that inserts or deletes pcode in that block between
+  the passes (matching-rules, "A dead instruction deleted before allocation..."). Row 45 block 2: 12 lines -> 0.

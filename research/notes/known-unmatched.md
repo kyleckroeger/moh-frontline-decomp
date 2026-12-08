@@ -407,7 +407,7 @@ Worked by bA-bD and tF (research/plans/tierBC-agents.md); notes in scratch/loop9
 | 71 | CStaticMesh::DrawNode | 800 | 0 | src/game/staticmesh_mshnode_copy.cpp | LANDED 12-06 (rA2) after ruling 4 (dead initialiser accepted) |
 | 62/63 | random / iSNDrandom | 680 | 0/0 | src/ea/random.cpp, src/ea/srandom.c | LANDED 12-06 (mA): step 1 `c = a + 1; c = b + c - 1;` (no-op pair in one statement) |
 | 18 | CreateDestructable | 2,028 | 2 | research/drafts/CreateDestructable.8003c93c.cpp | `cmplwi; mr` vs `mr.`: box live across worldBox's null check; reopens on a natural source of coalesced argument copies |
-| 44 | YUV_WriteRow | 620 | 6 | research/drafts/YUV_WriteRow.801083dc.cpp | one register pair in the prefix loop's Put; nmap STUCK |
+| 44 | YUV_WriteRow | 620 | 0 | src/game/swvideodisplaylist.cpp | LANDED 12-07 (loop13 mR2): Put writes the packed word through an out-reference to the caller's reused `a`; research/notes/yuv-writerow-row44.md |
 | 29 | GetClosestWaypointByType | 784 | 16 | research/drafts/GetClosestWaypointByType.8005c6b8.cpp | parameter rank |
 | 59 | aim_cb | 2,264 | 8 | research/drafts/aim_cb.8005e9ec.cpp | on the shared CVector3.h since 12-06 (mA); target block store order needs `target` address-exposed (a copy ctor that casts its source gives 2) + addi IV pair |
 | 41 | CQuaternion::Multiply | 164 | 27 | research/drafts/Multiply.8009174c.cpp | pre-RA order, not colouring (nmap STUCK) |

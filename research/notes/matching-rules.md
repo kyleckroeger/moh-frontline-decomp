@@ -755,3 +755,9 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   pass a function-level variable that earlier loops already use as `T& j` and write `for (j = 0; ...)` inside the
   inline: that web is a later web of a reused variable, so it becomes a late '@' temp (rule bA) with no added code
   or storage. Keep the inline's other locals (here `base = parent->m_states`) inside the inline as before.
+  Same lever for an inline's result word (mR2 loop13, YUV_WriteRow 6 -> 0, landed): Put's packed word `p` (an
+  inline local, numbered before the y0 load, so coloured after it) became `unsigned int& p`, the caller's own `a`
+  (the eight-pixel groups' first word, declared at function level); the prefix loop's word is then numbered after
+  the y0 load and the r6/r7 pair swaps to the original's. Try each caller variable of the right type: here `a`/`d`
+  gave 0, `b`/`c` 75-91. nmap had said STUCK (y0 "needs r4 blocked"): it does not see the parameter register r4
+  that the u IV keeps, so treat STUCK verdicts near physical-register webs as unproven.

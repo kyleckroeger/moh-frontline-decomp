@@ -99,7 +99,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 | 32 | CCDBVolBox::TestCollision(CTriangle) | 3,856 | cdbgeom.cpp | 445 / NOCOMPILE | S, C | FPR web splitting. |
 | 37 | CAnimCallbacks::death_cb | 1,064 | anim_callback.cpp | 5 / NOCOMPILE | C | Pre-RA order in two filter-loop preheaders. |
 | 41 | CQuaternion::Multiply | 164 | quaternion.cpp | 26 / NOCOMPILE | C | Pre-RA order (nmap STUCK). |
-| 44 | YUV_WriteRow | 620 | swvideodisplaylist.cpp | 6 | C | One register pair in the prefix loop (STUCK). |
+| 44 | YUV_WriteRow | 620 | swvideodisplaylist.cpp | 0 | C | LANDED 12-07 (loop13 mR2) into unit swvideodisplaylist. |
 | 45 | CVolBox::TestCollision(CVolCapsule) | 2,308 | box.cpp | 86 | C | Scheduling plus the operand-rank/projection forms. |
 | 46 | _matrix_rot_yzx | 1,016 | dmcluster.cpp | 109 | C | Temp creation order and a propagated value. |
 | 51 | DisplayHint | 400 | bsbifunc.cpp | 6 | C | `texts` kept as a real copy (`mr r31,r30`). |
