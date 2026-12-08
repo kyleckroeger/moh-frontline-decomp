@@ -990,6 +990,11 @@ mAB done 12-07 (bfdf2f08): row 31 185 -> 146; row 92 parks at 25 (needs a no-cod
 Note: the IR-dump recipe patches a COPY of the compiler; build/compiler/GC/1.3.2/mwcceppc.exe was checked unpatched.
 mAB2 continues row 31 (r21-r24 permutation).
 
+mAC done 12-07: row 77 PROFILE_UPDATE LANDED (85d93124, +980 B, 96.91%; 9e5bdb65, 9ebdbbed rule: locals expanded from
+an inline number above the '@' band). Row 30 not started.
+mAC2: move gmove.py (exact GPR replay) into research/tools/alloc/, try the inline-locals rule on row 23 Rotate (s/ty must
+number above the 1.0f temp) and row 92, then row 30 PATHI_eventstart (160).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
