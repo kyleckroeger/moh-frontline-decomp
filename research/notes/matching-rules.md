@@ -914,3 +914,11 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   each statement, so a block holds `count before its last statement <= 100`. Moving an expensive independent
   statement (a 4-5 pcode `n.z += t.z`) to the end of the block lets one more cheap statement in; it also moves its
   instructions to the end of the pre-RA input order (row 46: block-exact count but 63 with the schedule changed).
+- **IR induction temps are inserted in creation order: walk with a named pointer to put one first** (mAE loop13,
+  row 59 aim_cb 2 -> 0, landed). The IR appends each loop's IV initialisers to the preheader in the order it
+  creates them (body order), and later-created '@' temps get lower indices, so an IR IV is either first in the
+  preheader or coloured late, never both. A pointer the source walks itself (`for (i = 0, w = weights; ..;
+  i++, w++)` reading `*w`) is a user statement before the IR's inits (its ADDI comes first in the block, same
+  code) and a user local, placed in the user band by its declaration point (here after `weights`, before `i`).
+  Check with gmove.py: another loop's IV colours can shift when the new local takes a callee register earlier;
+  there the same device in the second loop, declared at the place the replay asks for, fixed it.

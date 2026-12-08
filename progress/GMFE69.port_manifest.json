@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
  "target": "GMFE69",
- "verified_units": 941,
- "function_bytes_by_status": {"consistent": 41808, "verified": 1363748},
+ "verified_units": 942,
+ "function_bytes_by_status": {"consistent": 39544, "verified": 1366012},
  "data_bytes_owned": 1956266,
  "data_bytes_total": 1976252,
  "functions": [
@@ -1098,7 +1098,7 @@
  [2147869844, 576, "_find_aim_blend_values__FffPf", "verified", "src/game/anim_callback.cpp"],
  [2147870420, 744, "_TurnFindTurnAnimInfo__14CAnimCallbacksFP23AnimFileStateAnimList_tP11CAnimObjectUsPlPfPfPfPff", "verified", "src/game/anim_callback_finish.cpp"],
  [2147871164, 48, "animfinish_cb__14CAnimCallbacksFUsPv", "verified", "src/game/anim_callback_finish.cpp"],
- [2147871212, 2264, "aim_cb__14CAnimCallbacksFP23AnimFileStateAnimList_tUsP12AnimObjHdr_tP13AnimChannel_tPvUlPvf", "consistent", "research/drafts/aim_cb.8005e9ec.cpp"],
+ [2147871212, 2264, "aim_cb__14CAnimCallbacksFP23AnimFileStateAnimList_tUsP12AnimObjHdr_tP13AnimChannel_tPvUlPvf", "verified", "src/game/anim_callback_aim.cpp"],
  [2147873476, 2032, "floco_cb__14CAnimCallbacksFP23AnimFileStateAnimList_tUsP12AnimObjHdr_tP13AnimChannel_tPvUlPvf", "verified", "src/game/anim_callback_weapon.cpp"],
  [2147875508, 164, "weapon_cb__14CAnimCallbacksFP23AnimFileStateAnimList_tUsP12AnimObjHdr_tP13AnimChannel_tPvUlPvf", "verified", "src/game/anim_callback_weapon.cpp"],
  [2147875672, 1064, "death_cb__14CAnimCallbacksFP23AnimFileStateAnimList_tUsP12AnimObjHdr_tP13AnimChannel_tPvUlPvf", "consistent", "research/drafts/death_cb.8005fb58.cpp"],

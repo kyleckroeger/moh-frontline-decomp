@@ -30,12 +30,12 @@ declaration per class. It sets the overall order; these priorities apply within 
 ## What is left
 
 <!-- sync_docs:status -->
-Verified: **1,372,592 / 1,414,572 code bytes (97.03%)**. Left: about 41.8 KB in 29 functions across 22 source files.
+Verified: **1,374,856 / 1,414,572 code bytes (97.19%)**. Left: about 39.5 KB in 28 functions across 22 source files.
 
 | Priority | Area | Left | Main files |
 | ---: | --- | ---: | --- |
-| 1 | Animation | 9.8 KB | `anim_callback.cpp`, `skelblend.cpp`, `animtran.cpp`, `dmcluster.cpp`, `dmmorph.cpp` |
 | 1 | Collision | 9.4 KB | `cdbgeom.cpp`, `cdbobject.cpp`, `box.cpp`, `matrix.cpp`, `quaternion.cpp` |
+| 1 | Animation | 7.5 KB | `skelblend.cpp`, `animtran.cpp`, `dmcluster.cpp`, `dmmorph.cpp`, `anim_callback.cpp` |
 | 1 | Scripting and level objects | 5.0 KB | `objcreate.cpp`, `bsbifunc.cpp` |
 | 1 | AI | 2.7 KB | `PathNodeList.cpp`, `AIFilter.cpp` |
 | 2 | Rendering | 5.7 KB | `particlesystem.cpp`, `scene.cpp`, `font.cpp` |
@@ -44,11 +44,11 @@ Verified: **1,372,592 / 1,414,572 code bytes (97.03%)**. Left: about 41.8 KB in 
 | 2 | System | 0.7 KB | `aramalloc.cpp` |
 | 3 | Multiplayer (by name) | 2.2 KB | `DrawFragCount` |
 
-Priority 1 is 26.9 KB and would take the project to 98.9% at most.
+Priority 1 is 24.6 KB and would take the project to 98.9% at most.
 
-Partial-source sweep: 29 consistent (41.8 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
+Partial-source sweep: 28 consistent (39.5 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
 
-Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 26 of the 29 drafts proven in play (`docs/Dolphin.md`).
+Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 25 of the 28 drafts proven in play (`docs/Dolphin.md`).
 <!-- /sync_docs:status -->
 
 All of it is game and engine C/C++, and most of those files are already partly

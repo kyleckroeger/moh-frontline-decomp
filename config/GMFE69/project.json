@@ -717,6 +717,7 @@
     "anim_callback_init.json",
     "anim_callback_weapon.json",
     "anim_callback_finish.json",
+    "anim_callback_aim.json",
     "AIFilter_tank_ctor.json",
     "AIFilter_soldier_update.json",
     "bigswizzler.json",

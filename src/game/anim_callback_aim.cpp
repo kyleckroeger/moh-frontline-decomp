@@ -1,15 +1,15 @@
-// aim_cb (CAnimCallbacks): 2 real lines ON THE SHARED CVector3.h (mD, loop10 2026-12-07; Q14 form, was 8).
-// On the header: `su` via the header's original Scale (`s * up` returning a named r adds a stack copy per use
-// once CVector3 has a user copy ctor), CMatrix view's GetPos returns the member directly, and both `diff`s are
-// copy-initialised (`CVector3 diff = target;`), which gives the original's dot-block load numbering.
-// Was 8: (a) the target block's store order in both branches (6) and (b) the addi r24/r30 IV pair (2).
-// LEAD (a) taken with the accepted Q14 form (maintainer 2026-12-07): a reference local `CVector3& tr = target;`
-// carries the branch writes, so target is address-exposed (as the original) while the diffs are not; the
-// target stores go X,Y,Z. Left (2): (b) below. mD 12-07: the preheader block (LI i, ADDI index, MR slot,
-// ADDI weights) is scheduled pre-RA only; no source edit found that the allocator deletes there (loop10/mD).
-// (b): weights' IV must be created first: dropping the slot pointer does that, but recolours (11); 24 body forms
-// and the index type / loop variable are inert at 2 on the lead base (scratch/loop10/mA/notes.md).
-// Accepted forms used (rulings 2026-12-06): broadcast-then-componentwise cf (ruling 3).
+// A fragment of anim_callback.cpp (0x8005e9ec): CAnimCallbacks::aim_cb, the aim
+// state's selection callback. It reads the soldier's AI target (the target's
+// position, or the stored position plus 1 in z without a target). Event 0
+// starts the five aim animations (the four +-45 degree yaw/pitch corners and
+// the centre entry) with blend weights from _find_aim_blend_values, computed
+// from the target's offset in the owner's matrix (the forward/up axes pitched
+// by the centre entry's pitch). Event 2, while the state is current and the
+// target moved, recomputes the weights and sets them on the running channels.
+// Event 1 clears the AI object's 0x10 flag (every call sets it). The views of the owner, the AI
+// objects and CMatrix are this file's own: the shared CMatrix.h's by-value
+// accessors change the code. Matching notes:
+// research/notes/aim-cb-row59.md.
 #include "game/CVector3.h"
 
 #define X(a) (a).d.v[0]
@@ -272,8 +272,10 @@ int CAnimCallbacks::aim_cb(AnimFileStateAnimList_t* list, unsigned short state, 
         Z(tr) = z;
     }
     float tanHalf = tan(0.5235987901687622);
+    float* v;
     AimStateView* memory = (AimStateView*)AnimStGetStateUserMemory(&animated->m_machine, state);
     float weights[5];
+    float* w;
     int i;
     switch (event) {
     case 0: {
@@ -314,11 +316,11 @@ int CAnimCallbacks::aim_cb(AnimFileStateAnimList_t* list, unsigned short state, 
             d = 1.0f;
         float scale = 1.0f / (tanHalf * d);
         _find_aim_blend_values(scale * (horizontal - 0.2f), scale * (vertical - 1.15f), weights);
-        for (i = 0; i < 5; i++) {
+        for (i = 0, w = weights; i < 5; i++, w++) {
             unsigned short k = index[i];
             AimSlotView* slot = &memory->slots[i];
-            slot->channel = AnimChanStartAnim(header, channel, list->entries[k].anim, list->entries[k].flags, state, user, weights[i]);
-            slot->weight = weights[i];
+            slot->channel = AnimChanStartAnim(header, channel, list->entries[k].anim, list->entries[k].flags, state, user, *w);
+            slot->weight = *w;
         }
         animated->m_flags &= ~0x10;
         break;
@@ -350,9 +352,9 @@ float a = 0.017453 * pitch;
                     d = 1.0f;
                 float scale = 1.0f / (tanHalf * d);
                 _find_aim_blend_values(scale * (horizontal - 0.2f), scale * (vertical - 1.15f), weights);
-                for (i = 0; i < 5; i++) {
-                    AnimWgtSet(&channel[memory->slots[i].channel].m_weight, 0, 0, weights[i], weights[i]);
-                    memory->slots[i].weight = weights[i];
+                for (i = 0, v = weights; i < 5; i++, v++) {
+                    AnimWgtSet(&channel[memory->slots[i].channel].m_weight, 0, 0, *v, *v);
+                    memory->slots[i].weight = *v;
                 }
             }
         }

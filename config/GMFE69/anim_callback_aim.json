@@ -1,0 +1,135 @@
+{
+  "id": "anim_callback_aim",
+  "source": "src/game/anim_callback_aim.cpp",
+  "category": "reconstructed_game",
+  "compiler_family": "GC",
+  "compiler_version": "1.3.2",
+  "compiler_flags": [
+    "-nodefaults",
+    "-proc",
+    "gekko",
+    "-align",
+    "powerpc",
+    "-enum",
+    "int",
+    "-fp",
+    "hardware",
+    "-Cpp_exceptions",
+    "on",
+    "-O4,p",
+    "-inline",
+    "auto",
+    "-pragma",
+    "cats off",
+    "-pragma",
+    "inline_max_total_size(6300)",
+    "-nosyspath",
+    "-RTTI",
+    "off",
+    "-str",
+    "reuse,readonly",
+    "-use_lmw_stmw",
+    "on",
+    "-fp_contract",
+    "on"
+  ],
+  "include_dirs": [
+    "include/dolphin-sdk/libc",
+    "include"
+  ],
+  "strip_unused": false,
+  "source_root": "src/game",
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8005e9ec",
+      "size": 2264,
+      "type": 1
+    },
+    {
+      "name": "extab",
+      "address": "0x8000b2b8",
+      "size": 8,
+      "type": 1
+    },
+    {
+      "name": "extabindex",
+      "address": "0x80012314",
+      "size": 12,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "aim_cb__14CAnimCallbacksFP23AnimFileStateAnimList_tUsP12AnimObjHdr_tP13AnimChannel_tPvUlPvf",
+      "address": "0x8005e9ec",
+      "size": 2264,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "AnimChanStartAnim": "0x800618fc",
+    "AnimStGetCurrentState": "0x800670ac",
+    "AnimStGetStateUserMemory": "0x80067100",
+    "AnimStSetStateFlags": "0x80067014",
+    "AnimWgtSet": "0x80068f9c",
+    "InitClass__7CMatrixFv": "0x80090b78",
+    "__as__7CMatrixFRC7CMatrix": "0x80090b34",
+    "_find_aim_blend_values__FffPf": "0x8005e494",
+    "cos": "0x80143228",
+    "s_ClassInit__7CMatrix": "0x8034eab0",
+    "sin": "0x80143790",
+    "tan": "0x80143868"
+  },
+  "undefined_in_discarded_code": [],
+  "discarded_functions": [],
+  "upstream": {},
+  "local_externals": [],
+  "discarded_local_functions": [],
+  "sda_externals": [
+    "s_ClassInit__7CMatrix"
+  ],
+  "original_file": "anim_callback.cpp",
+  "original_file_index": 2757,
+  "pooled_sections": [
+    ".sdata2"
+  ],
+  "pool_references": [
+    {
+      "section": ".sdata2",
+      "offset": 0,
+      "size": 4,
+      "address": "0x8034fbc4"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 8,
+      "size": 8,
+      "address": "0x8034fc08"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 16,
+      "size": 8,
+      "address": "0x8034fc10"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 24,
+      "size": 4,
+      "address": "0x8034fc18"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 28,
+      "size": 4,
+      "address": "0x8034fc1c"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 32,
+      "size": 8,
+      "address": "0x8034fbf0"
+    }
+  ]
+}
