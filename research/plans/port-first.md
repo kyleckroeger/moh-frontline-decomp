@@ -1010,6 +1010,10 @@ mX3 takes the slot: the compartment.cpp whole-file merge (research/notes/merge-c
 mAC2 done 12-07 (4ae4cf50 gmove.py in research/tools/alloc; d3aed209 notes): rows 23, 92, 30 unchanged and park.
 mAD takes the slot: row 84 DMMorphBlendDisplayLists (222), then row 65 _unpack_skel_frame (154).
 
+mAB2 done 12-07 (c0c0ba88): row 31 146 -> 30 in plain source. (en) is SUPERSEDED for row 31 (the userInfo copy is gone).
+(er) Coordinator decision (reversible): a named nextAnim local is in the named-copy family only if it adds no `mr`.
+mAB3 continues row 31 (r17-r20: StrongestChannel temps, nextAnim r19).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
