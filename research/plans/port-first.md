@@ -984,6 +984,12 @@ mZ done 12-07 (7e0695b3): row 45 46 -> 45; row 77 stays 80 (structural lead pu_L
      (`result = collision.m_result = code;`) is ordinary C and in the named-copy family; no code.
 mAC takes the slot: row 77 from mZ's pu_L1.cpp form (colours only), then row 30 PATHI_eventstart (160).
 
+mAB done 12-07 (bfdf2f08): row 31 185 -> 146; row 92 parks at 25 (needs a no-code value use of vp).
+(en) Coordinator decision (reversible): row 31's out-reference copy of a parameter at entry (`SetInfo(userInfo, info)`)
+     is in the (cy)/(dz) out-reference and (eb) named-copy families; no code.
+Note: the IR-dump recipe patches a COPY of the compiler; build/compiler/GC/1.3.2/mwcceppc.exe was checked unpatched.
+mAB2 continues row 31 (r21-r24 permutation).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
