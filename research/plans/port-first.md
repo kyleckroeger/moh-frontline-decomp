@@ -995,6 +995,11 @@ an inline number above the '@' band). Row 30 not started.
 mAC2: move gmove.py (exact GPR replay) into research/tools/alloc/, try the inline-locals rule on row 23 Rotate (s/ty must
 number above the 1.0f temp) and row 92, then row 30 PATHI_eventstart (160).
 
+mAA done 12-07 (694e1277): row 46 109 -> 68 (blind 0); row 82 parks at 185.
+(eo) Coordinator decision (reversible): the hand-inlined component-wise compound form (`t4.x = front.x; t4.x *= sx;`,
+     the shared header's own operator*= shape) is ordinary source; no added code.
+mAA2 continues row 46 (sx-first product order within the pcode budget, FPR colours).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
