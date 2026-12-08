@@ -791,3 +791,15 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   `SquareTo(fRadiusSqr, capsule.m_radius)` with `void SquareTo(float& o, float x) { o = x * x; }` turned the radius
   load from an IR CSE '@' (`r * r`) into an inline parameter numbered above the fabs node, and fRadiusSqr stayed
   a user local. A returning `Sqr(r)` made the product an inline return temp, which coloured first and cost 180.
+- **Fold a product and its sum into one inline local through a propagated named copy** (mS2 loop13,
+  FindIntersection 11 -> 0, landed). The original's `fmuls f10,x,x; fmadds f10,y,y,f10` keeps both values in ONE
+  register. A replay that merged the two nodes coloured everything right, but only for an index above the CSE band.
+  `fA = LengthSqXY(kD);` with `static inline float LengthSqXY(const CVector3& v) { float f = v.x * v.x; f += v.y *
+  v.y; return f; }` does it: the named fA is copy-propagated into the inline's accumulating local, which is the one
+  vreg at an inline-local index. The forms that failed: the plain sum (two vregs), a named fA with `+=` (a user local,
+  coloured last: 43-47), and the helper written at each use (+2 instructions, not CSE'd).
+- **Port a draft's own view to the shared headers by spelling and file-local helpers** (mS2, same landing). The
+  draft scored 0 on its own CVector3 view but 376 on CVector3.h. Spelling every access d.v[i], like the header's
+  Dot, gave 138: mixed d.c/d.v spellings stop member reloads from being CSE'd and add loads. A file-local
+  NormalizeLength in the view's form, in place of the header's Normalize, gave 55. A declaration hill-climb then
+  gave 0. The header was not changed.

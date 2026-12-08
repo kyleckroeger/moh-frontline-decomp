@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 941,
- "function_bytes_by_status": {"consistent": 48216, "verified": 1357340},
+ "function_bytes_by_status": {"consistent": 46124, "verified": 1359432},
  "data_bytes_owned": 1956238,
  "data_bytes_total": 1976252,
  "functions": [
@@ -2499,7 +2499,7 @@
  [2148292244, 8, "TestCollision__11CVolCapsuleCFRC9CTriangleR10CCollisionb", "verified", "src/game/capsule_plane.cpp"],
  [2148292252, 372, "TestCollision__11CVolCapsuleCFRC6CPlaneR10CCollisionb", "verified", "src/game/capsule_plane.cpp"],
  [2148292624, 1188, "TestCollision__11CVolCapsuleCFRC6CLine3R10CCollisionb", "verified", "src/game/capsule_plane.cpp"],
- [2148293812, 2092, "FindIntersection__FRC6CLine3RC11CVolCapsulePf", "consistent", "research/drafts/FindIntersection.800c5cb4.cpp"],
+ [2148293812, 2092, "FindIntersection__FRC6CLine3RC11CVolCapsulePf", "verified", "src/game/capsule_plane.cpp"],
  [2148295904, 720, "TestCollision__11CVolCapsuleCF8CVector3R10CCollisionb", "verified", "src/game/capsule_dispatch.cpp"],
  [2148296624, 116, "TestCollision__11CVolCapsuleCFRC12CWorldVolumeR10CCollisionb", "verified", "src/game/capsule_dispatch.cpp"],
  [2148296740, 116, "TestCollision__11CVolCapsuleCFRC10CCSGVolumeR10CCollisionb", "verified", "src/game/capsule_dispatch.cpp"],

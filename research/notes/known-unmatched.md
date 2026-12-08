@@ -233,13 +233,8 @@ In each of these the original keeps a variable, copy or instruction that our sou
 - **Sources:** scratch/loop8/tA/notes.md, scratch/loop4/regB3/notes.md, scratch/loop4/tr2/notes.md.
 
 ### 66 FindIntersection(CLine3, CVolCapsule) (capsule.cpp, 2,092 B)
-- **Score:** 266 (blind 181), research/drafts/FindIntersection.800c5cb4.cpp. **194 (blind 0, rescored 12-05):** scratch/loop4/on4/fi/fi_best194.cpp, never promoted.
-- **Why:** On fi_best194 the GPRs and the order match. The FPR colouring is off by one register throughout.
-  - The root is @357 (kP.x's Dot result) created before kU.x @360. The original creates the kU/kV/kD temps above kP's.
-  - nmap F is STUCK with a CONFLICT edge (constant `lfs` @275 vs `fmadds` @359), a local order difference.
-  - The sqrtf FMR lever is inert.
-- **Reopens on:** a source order or inline boundary that creates kP's Dot temp after kU/kV/kD's. Promote fi_best194 first.
-- **Sources:** scratch/loop4/on4/notes.md, scratch/loop6/cC/notes.md, scratch/loop6/sq/notes.md.
+- **LANDED 12-07 (loop13 mS2)** into unit capsule_plane: 266 -> 194 (on4) -> 137 (mN3) -> 63 (mS) -> 0 (mS2).
+  Inline helpers for the basis, fA, the radius square, fabs and sqrtf depth; research/notes/findintersection-row66.md.
 
 ### 46 _matrix_rot_yzx (probably dmcluster.cpp, 1,016 B)
 - **Score:** 109 (blind 77), research/drafts/_matrix_rot_yzx.800f4e98.cpp (rescored 12-05). There is a 105 at scratch/loop3/split2/it/_matrix_rot_yzx__FR7CMatrixlll/r2/, which uses six non-uniform member splits the original's inline could not produce.
@@ -389,7 +384,7 @@ Rows by primary section:
 | --- | ---: | --- | ---: | --- |
 | 18 CreateDestructable | 11 | scratch/loop8/tD/cd2.cpp | 2 | in research/drafts (repaired at HEAD 12-06, mB) |
 | 76 CreateDumpObject | 56 | scratch/loop5/mid/cdo/v2.cpp | 30 | in research/drafts (repaired at HEAD 12-06, mB) |
-| 66 FindIntersection | 266 | scratch/loop4/on4/fi/fi_best194.cpp | 194 | PROMOTED 12-06 (mB) |
+| 66 FindIntersection | 266 | src/game/capsule_plane.cpp | 0 | LANDED 12-07 (loop13 mS2); research/notes/findintersection-row66.md |
 | 85 BSFileReadClass | 209 | scratch/loop7/dC/BEST187.cpp | 187 | interim form only |
 | 32 CCDBVolBox::TestCollision | 449 | scratch/loop4/sweep/hc/r32_best.cpp | 445 | PROMOTED 12-06 (mB) |
 | 45 CVolBox::TestCollision(capsule) | 102 | scratch/loop3/opswap/it/.../r1/...best.cpp | 100 | not promoted (statement split); research/drafts now 86 (12-06, mB) |

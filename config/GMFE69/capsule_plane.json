@@ -43,15 +43,16 @@
     {
       "name": ".text",
       "address": "0x800c555c",
-      "size": 1880,
+      "size": 3972,
       "type": 1
     },
     {
       "name": "extab",
       "address": "0x8000ddd4",
-      "size": 72,
+      "size": 80,
       "type": 1,
-      "linked_size": 80,
+      "linked_offset": 0,
+      "linked_size": 88,
       "stripped_objects": [
         "@149"
       ]
@@ -59,15 +60,22 @@
     {
       "name": "extabindex",
       "address": "0x80014c90",
-      "size": 36,
+      "size": 48,
       "type": 1,
-      "linked_size": 48,
+      "linked_offset": 0,
+      "linked_size": 60,
       "stripped_objects": [
         "@150"
       ]
     }
   ],
   "functions": [
+    {
+      "name": "FindIntersection__FRC6CLine3RC11CVolCapsulePf",
+      "address": "0x800c5cb4",
+      "size": 2092,
+      "binding": 0
+    },
     {
       "name": "GetExtents__11CVolCapsuleCFR8CVector3R8CVector3",
       "address": "0x800c555c",
@@ -103,23 +111,20 @@
     "AddContact__10CCollisionFRC12SClsnContact": "0x800c79d8",
     "CONTACT_EPSILON": "0x80350ba8",
     "CONTACT_EPSILON_SQRD": "0x80350bac",
-    "FindIntersection__FRC6CLine3RC11CVolCapsulePf": "0x800c5cb4",
     "GetProjection__6CLine3CF8CVector3R8CVector3Rf": "0x80092b28",
     "IsDegenerate__6CLine3CFv": "0x800922f4",
     "TestCollision__10CVolSphereCFRC6CLine3R10CCollisionb": "0x800cac48",
     "TestCollision__10CVolSphereCFRC6CPlaneR10CCollisionb": "0x800cab08",
+    "__dl__FPv": "0x8001ca2c",
     "__dt__10CVolSphereFv": "0x800cbb24",
-    "__vt__10CVolSphere": "0x801896b4",
-    "__vt__7IVolume": "0x80181e28",
     "__dt__7IVolumeFv": "0x8001c078",
-    "__dl__FPv": "0x8001ca2c"
+    "__vt__10CVolSphere": "0x801896b4",
+    "__vt__7IVolume": "0x80181e28"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [
-    "FindIntersection__FRC6CLine3RC11CVolCapsulePf"
-  ],
+  "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
     "CONTACT_EPSILON",
@@ -127,6 +132,9 @@
   ],
   "original_file": "capsule.cpp",
   "original_file_index": 7537,
+  "weak_duplicates": [
+    "__dt__7IVolumeFv"
+  ],
   "pooled_sections": [
     ".sdata2"
   ],
@@ -160,9 +168,24 @@
       "offset": 24,
       "size": 8,
       "address": "0x80350b90"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 32,
+      "size": 4,
+      "address": "0x80350b98"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 36,
+      "size": 4,
+      "address": "0x80350b9c"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 40,
+      "size": 4,
+      "address": "0x80350ba0"
     }
-  ],
-  "weak_duplicates": [
-    "__dt__7IVolumeFv"
   ]
 }

@@ -106,7 +106,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 | 59 | CAnimCallbacks::aim_cb | 2,264 | anim_callback.cpp | 2 / NOCOMPILE | C | addi IV pair (preheader scheduled pre-RA). |
 | 60 | CCompartment::DrawNode | 1,704 | compartment.cpp | 34 / NOCOMPILE | C | IsOutside \|row\|*e colours. Gates row 4. |
 | 65 | _unpack_skel_frame | 1,820 | skelblend.cpp | 154 | S | Header endian-swap block (statement order, one lwz/stw, r14/r15). |
-| 66 | FindIntersection(CLine3, CVolCapsule) | 2,092 | capsule.cpp | 194 | C | FPR colouring off by one. |
+| 66 | FindIntersection(CLine3, CVolCapsule) | 2,092 | capsule.cpp | 0 | C | LANDED 12-07 (loop13 mS2) into unit capsule_plane. |
 | 67 | CFont::DrawTextCentered | 416 | font.cpp | 8 | R | Exact only with a second DrawText body (decision row). |
 | 73 | CShellMenu::ResetShell | 860 | ShellMenu.cpp | 16 | C | Switch value vreg created before the flag clears. |
 | 74 | DMClusterSkelTraverseHeirarchy | 604 | dmcluster.cpp | 6 / NOCOMPILE | C | Pre-RA order of the bounds init block. |

@@ -1,4 +1,16 @@
-# FindIntersection(const CLine3&, const CVolCapsule&, float*) (row 66, 0x800c5cb4)
+# FindIntersection(const CLine3&, const CVolCapsule&, float*) (row 66, 0x800c5cb4), landed
+
+## mS2, loop13 2026-12-07: LANDED (0) into unit capsule_plane
+
+The draft's 11 closed with `fA = LengthSqXY(kD)` (named fA, the helper `float f = x * x; f += y * y; return f;`):
+fA is copy-propagated into the inline's local, so the x*x product and the sum are one vreg numbered as the original
+wants (replay: a merged product+sum node at index 130-305 colours everything right). Every declaration position of
+fA and both placements give 0. Then the port to the unit's shared headers (CVector3.h etc.; scratch/loop13/mS2):
+- all component accesses spelled d.v[i] like the header's Dot (mixed d.c/d.v spellings stop the kW.y/kW.z
+  reloads being CSE'd: 376, +2 instructions);
+- the header Normalize (Length() and one scale) colours differently: a file-local NormalizeLength with the draft
+  view's form (Sqrt(LengthSq()), three `*= 1.0f / length`) gives 55; declaration order fInv, fA, fB, fPz, ... 0.
+The function is file-local again (static; the forward declaration before TestCollision(CLine3) is static too).
 
 ## mS2, loop13 2026-12-07: 63 -> 11 (blind 0, not landed)
 
