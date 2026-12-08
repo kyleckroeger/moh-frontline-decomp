@@ -842,3 +842,12 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   offset 0x2d17f set to 1 (VA 0x42dd79 `mov byte [0x5e9409],0`) writes IrOptimizer's log (propagation, dead
   assignments, loops) next to the source as probe.log. Also NOP the `je` at file offset 0x53805 (VA 0x454405) to dump
   the whole IR after every IRO pass (about 290k lines per unit). Make the copies from build/compiler/GC/1.3.2.
+- **Number locals above the IR induction temps by moving them into an inline** (mAC loop13, PROFILE_UPDATE 80 -> 0,
+  landed). When a replay wants user locals coloured BEFORE '@' temps (here the two IR IV bases of the outer loop,
+  hist r12 and bins r31, popped after j and five pointers r6..r11), no declaration order can do it: user locals
+  are numbered below the '@' band. Inline-expanded locals are numbered just above it (below the codegen temps), so
+  moving the code that owns those locals into an inline (the k-loop scan as `ScanHistory(hist)`) puts them there;
+  their order inside the inline still follows declaration (here reversed: max3 .. max1, j). Naming the IV bases
+  as user pointers (`hist++`) instead gets the colours but keeps `mr` copies (named = temp). GPR replay for nmap
+  DUMPs: scratch/loop13/mAC/gmove.py (K 29, volatile r0,r3..r12, then the lowest callee register already
+  obtained, else the next below r31; exact on 141/141 nodes; SET=node:index, MOVE=, GREEDY=n).
