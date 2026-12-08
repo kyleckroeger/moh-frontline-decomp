@@ -3,6 +3,10 @@
 // m_basisX/Y/Z for the old m_half[k]/m_axes[k]; same code). Float declarations re-ordered so dx..gz take the
 // original's f30..f22 (declared in their natural order, best first and b1e1 last); a single-move climb from there
 // finds nothing better. Notes: research/drafts/notes/TestCollision.8006e0b0.md.
+// mT loop13 2026-12-07: 438 -> 437. The original keeps each b-term's fabs and frsp in different registers (separate
+// virtual registers); `(float)ifabs(a)` splits them where `(float)fabs(a)` does not. Every b-term but b2e1 is
+// split (splitting b2e1 too drops the frame to 17 callee FPRs, one fewer than the original); b1e1 declared before
+// dx and best after gz give the original's b1e1 f31 and dx..gz f30..f22 (best f21, original f19).
 #include <math.h>
 
 
@@ -101,7 +105,7 @@ int CCDBVolBox::TestCollision(const CTriangle& tri, CCollision&, bool) const {
     float b2e0;
     float b1e0;
     float b2e1;
-    float best;
+    float b1e1;
     float dx;
     float dy;
     float a1n;
@@ -126,7 +130,7 @@ int CCDBVolBox::TestCollision(const CTriangle& tri, CCollision&, bool) const {
     float a0d;
     float gy;
     float gz;
-    float b1e1;
+    float best;
     CVector3 diff;
     CVector3 e0;
     CVector3 e1;
@@ -178,13 +182,13 @@ int CCDBVolBox::TestCollision(const CTriangle& tri, CCollision&, bool) const {
         return 1;
 float c01;
 float c02;
-    b1e0 = (float)fabs(a1e0);
-    b2e0 = (float)fabs(a2e0);
+    b1e0 = (float)ifabs(a1e0);
+    b2e0 = (float)ifabs(a2e0);
     c.Cross(m_basisX, e0);
     c00 = c.Dot(diff);
     if (Separate(m_halfDepth * b2e0 + m_halfHeight * b1e0, c00, a0n, (EBoxTriSeperatingAxis)5, best, bestAxis))
         return 1;
-    b1e1 = (float)fabs(a1e1);
+    b1e1 = (float)ifabs(a1e1);
     b2e1 = (float)fabs(a2e1);
     c.Cross(m_basisX, e1);
     c01 = c.Dot(diff);
@@ -192,23 +196,23 @@ float c02;
         return 1;
     a1e2 = a1e1 - a1e0;
     a2e2 = a2e1 - a2e0;
-    b1e2 = (float)fabs(a1e2);
-    b2e2 = (float)fabs(a2e2);
+    b1e2 = (float)ifabs(a1e2);
+    b2e2 = (float)ifabs(a2e2);
     c02 = c01 - c00;
     if (Separate(m_halfDepth * b2e2 + m_halfHeight * b1e2, c02, -a0n, (EBoxTriSeperatingAxis)7, best, bestAxis))
         return 1;
-    b0e0 = (float)fabs(a0e0);
+    b0e0 = (float)ifabs(a0e0);
     c.Cross(m_basisY, e0);
     c10 = c.Dot(diff);
     if (Separate(m_halfWidth * b2e0 + m_halfHeight * b0e0, c10, a1n, (EBoxTriSeperatingAxis)8, best, bestAxis))
         return 1;
-    b0e1 = (float)fabs(a0e1);
+    b0e1 = (float)ifabs(a0e1);
     c.Cross(m_basisY, e1);
     c11 = c.Dot(diff);
     if (Separate(m_halfWidth * b2e1 + m_halfHeight * b0e1, c11, -a1n, (EBoxTriSeperatingAxis)9, best, bestAxis))
         return 1;
     a0e2 = a0e1 - a0e0;
-    b0e2 = (float)fabs(a0e2);
+    b0e2 = (float)ifabs(a0e2);
     if (Separate(m_halfWidth * b2e2 + m_halfHeight * b0e2, c11 - c10, -a1n, (EBoxTriSeperatingAxis)10, best, bestAxis))
         return 1;
     c.Cross(m_basisZ, e0);

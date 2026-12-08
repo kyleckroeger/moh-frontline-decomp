@@ -2,7 +2,12 @@
 each node's ORIGINAL register (operand-signature match against the original asm), in colour (pop) order.
 env: REC=n overall record index (default: auto), UNIT/ADR/SIZE when the function has no index.tsv row, TAG temp name.
 Prints a solver result: whether some pop order gives the original colours on our graph, and our-graph edges whose
-two ends share an original colour (edges the original graph cannot have)."""
+two ends share an original colour (edges the original graph cannot have).
+mT loop13 (2026-12-07) options: POSMAP=1 maps our instructions to the original's by position (difflib over opcodes)
+instead of signature occurrence; use it when the frame differs (one callee register more or less), where the signature
+pairing mis-maps whole blocks. MIX=1 lists nodes whose occurrences map to several original registers (the original had
+separate virtual registers there: e.g. fabs temp vs frsp result). NB=n,m lists each node's neighbours by original
+colour. DUMP=file.json writes the stack, names and target colours for alloc/psim.py."""
 import sys,os,json,subprocess,re,collections,csv,difflib
 ROOT='/home/kyle/workspace/moh-frontline'; HERE=ROOT+'/scratch/loop4/tr2'; TMP=os.environ.get('NTMP',ROOT+'/scratch/loop4/tr4/tmp')
 sys.path.insert(0,ROOT+'/research/tools'); import fast
@@ -105,7 +110,13 @@ S1=sigs(ours); S2=sigs(orig)
 occ2=collections.defaultdict(list)
 for j,(s,_) in enumerate(S2): occ2[s].append(j)
 seen=collections.Counter(); imap={}
-for i,(s,_) in enumerate(S1):
+if os.environ.get('POSMAP'):
+    _sm=difflib.SequenceMatcher(None,[x[1] for x in ours],[x[1] for x in orig],autojunk=False)
+    for tg,i1,i2,j1,j2 in _sm.get_opcodes():
+        if tg=='equal':
+            for k in range(i2-i1): imap[i1+k]=j1+k
+else:
+  for i,(s,_) in enumerate(S1):
     k=seen[s]; seen[s]+=1
     if k<len(occ2[s]): imap[i]=occ2[s][k]
 def origreg(i,p):
@@ -224,3 +235,19 @@ if os.environ.get('ISIM'):
             best=c; rank=r
         if best==0: break
     print('ISIM best',best,'order (low index first):',' '.join(f'{v}{nm.get(v,"")}' for v in sorted(nodes,key=lambda v:rank[v]) if v in movable or True))
+if os.environ.get('NB'):
+    pos={e[0]:k for k,e in enumerate(st)}
+    for v in [int(x) for x in os.environ['NB'].split(',')]:
+        cs=collections.defaultdict(list)
+        for u in nb[v]:
+            if u in tgt: cs[tgt[u]].append(f'{u}{nm.get(u,"")}')
+        print(f'NB {v}{nm.get(v,"")} orig f{tgt.get(v)} ours f{col[v]}: '+' '.join(f'f{c}:{",".join(cs[c][:4])}' for c in sorted(cs)))
+if os.environ.get('MIX'):
+    for e in st:
+        n=e[0]; rs=oreg(n)
+        if len(rs)>1:
+            byr=collections.defaultdict(list)
+            for i,p in occ[n]: byr[origreg(i,p)].append(i)
+            print(f'MIX {n}{nm.get(n,"")} ours f{col[n]}: '+'  '.join(f'{r}@{sorted(set(v))}' for r,v in byr.items()))
+if os.environ.get('DUMP'):
+    json.dump({'stack':st,'names':rec['names'],'tgt':{str(k):v for k,v in tgt.items()}},open(os.environ['DUMP'],'w'))
