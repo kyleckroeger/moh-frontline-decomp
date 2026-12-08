@@ -41,7 +41,7 @@ Single-row files: the merge is never the blocker, and most of them are already o
 | animtran.cpp | 1 | 31 (1,740, 185) |
 | salloc.c | 1 | 75 (1,700, 44) |
 | dmmorph.cpp | 2 | 84 (1,260, 222) |
-| debug_prof.cpp | 3 | 77 (980, 80) |
+| debug_prof.cpp | 3 | 77 (980, 0: LANDED 12-07 into debug_prof) |
 | ShellMenu.cpp | 39 | 73 (860, 16) |
 | scene.cpp | 31 | 82 (800, 176 today with length -9, 185 in the queue) |
 | aramalloc.cpp | 2 | 26 (712, 25) |
@@ -112,7 +112,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 | 74 | DMClusterSkelTraverseHeirarchy | 604 | dmcluster.cpp | 6 / NOCOMPILE | C | Pre-RA order of the bounds init block. |
 | 75 | SNDVOICEI_alloc | 1,700 | salloc.c | 44 | C | Volatile/callee split of the two passes. |
 | 76 | CreateDumpObject | 1,640 | objcreate.cpp | 30 | C | Colouring (stale degree). |
-| 77 | PROFILE_UPDATE | 980 | debug_prof.cpp | 80 | C | Outer-loop preheader pointer colours. |
+| 77 | PROFILE_UPDATE | 980 | debug_prof.cpp | 0 | C | LANDED 12-07 (loop13 mAC) into unit debug_prof. |
 | 79 | CPathNodeList ctor | 1,916 | PathNodeList.cpp | 52 | C | The same 6 mismatching nodes since loop4. |
 | 82 | CScene::SweepAllExtents | 800 | scene.cpp | 176 | C | Profiling timers (what the IR dead-code pass keeps). |
 | 84 | DMMorphBlendDisplayLists | 1,260 | dmmorph.cpp | 222 | S | Two structural issues; non-CTR counted loop. |

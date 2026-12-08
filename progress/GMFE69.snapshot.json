@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1369908,
+    "matching_code_bytes": 1370888,
     "total_executable_code_bytes": 1414572,
-    "percent": 96.84257853258795,
+    "percent": 96.9118574381509,
     "categories": {
-      "reconstructed_game": 1133148,
+      "reconstructed_game": 1134128,
       "restored_library": 236760
     },
-    "matching_functions": 4978
+    "matching_functions": 4979
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -680,7 +680,7 @@
     "src/game/configfile.cpp": "3748d78b93956fbac63da1a6e6321638ffa2bf0e47b612b6880c4cc9ce552b23",
     "src/game/csg_volume.cpp": "2603e4bac9dc9e196f56ca880b1afc847e40d320c8ca4b72c249e98f52d72603",
     "src/game/debug_picker.cpp": "ca1ce94366dc57924a2e30e5ee82a6e21ce74205ea84d2961b1ce7654e135531",
-    "src/game/debug_prof.cpp": "1542c805ac941b586029e488d0d8d224e3173f455fad70a0f0e637aa440f8323",
+    "src/game/debug_prof.cpp": "49775de55157a04af1d82a46bd2f0660c46bc5cc34b5fe9ae009e6896c81d576",
     "src/game/debug_prof_cprofhistrenderbin_dtor.cpp": "da3f902f0bc1823c3bd365bacb3625f79c0f75e0605c7314ba783419ad86df4d",
     "src/game/debug_prof_profilebin_ctor.cpp": "49783f98379c205371ce1067f9da635238a2d0f7d5260511e836f44c6919e865",
     "src/game/decal.cpp": "b6db98b4627de856d79a4bd4836fac1077558107925b3f9b2eabc3d20e8fd5e8",
@@ -1996,7 +1996,7 @@
     "config/GMFE69/ctype.json": "204f2baf71f1c77a57c8bb685dba45f7583994fc6c39201224cb2a0ed20eb580",
     "config/GMFE69/db.json": "f5cdac8d1b6ec28c05d82995e2918679665f81055beaea75273deb9b2bb4a458",
     "config/GMFE69/debug_picker.json": "82b467dd81b08a615a412bd859c91ded95756e4c152d3265899fef68beb895ff",
-    "config/GMFE69/debug_prof.json": "8ef4fcb25f61bf578e9efbe5e3fc9d60b1b0c39e08f297f03f7a1e5ab71ef3c9",
+    "config/GMFE69/debug_prof.json": "55ee79b206602556076e073b16b75fe8a419f43a517f1d9627fe7270547db3c4",
     "config/GMFE69/debug_prof_cprofhistrenderbin_dtor.json": "113e45f05a07f6573316d1c451d0267d0d5af24d7b46aabb4489197b6a4d4d0e",
     "config/GMFE69/debug_prof_profilebin_ctor.json": "bb28fa839a4833a5288d13532e23c96b4c4b484489b1b3850be36a2f76602d29",
     "config/GMFE69/debugger.json": "9058b43ca5abd4621fdbbb48cdcedf6f319054d6aa1ad9edf90bee5665ed0784",
@@ -31771,8 +31771,8 @@
     {
       "id": "debug_prof",
       "category": "reconstructed_game",
-      "functions": 17,
-      "code_bytes": 4428,
+      "functions": 18,
+      "code_bytes": 5408,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -31808,8 +31808,8 @@
       "discarded_functions": [
         "DebugProfCounterEventName__FiUi"
       ],
-      "object_sha256": "d7152bffc56f01a0d63dae4b11b0e5f47c78f44a1bc30f5acca07aab36c30e64",
-      "linked_sha256": "11d6129100a25520875cd7ac57d719f30565af26b1eca585d86ae4131c1798f8"
+      "object_sha256": "ac32a3d6cdf3d8b320771da43fb462b1524bd22658234d5210f5f2f72f88fab3",
+      "linked_sha256": "3886f346497faa035d4eb9f052abbbd1ea09d82583f035ad9354ceb2e87d91c8"
     },
     {
       "id": "dmesh",
@@ -43062,20 +43062,6 @@
             "size": 860,
             "kind": "function",
             "name": "ResetShell__10CShellMenuFv",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/debug_prof.cpp [symbol evidence]",
-        "file_record": 156,
-        "file_name": "debug_prof.cpp",
-        "ranges": [
-          {
-            "address": "0x800f3578",
-            "size": 980,
-            "kind": "function",
-            "name": "PROFILE_UPDATE__Fv",
             "evidence": "exception-index"
           }
         ]

@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 941,
- "function_bytes_by_status": {"consistent": 44492, "verified": 1361064},
+ "function_bytes_by_status": {"consistent": 43512, "verified": 1362044},
  "data_bytes_owned": 1956266,
  "data_bytes_total": 1976252,
  "functions": [
@@ -3161,7 +3161,7 @@
  [2148480148, 92, "__dt__18CProfHistRenderBinFv", "verified", "src/game/debug_prof_cprofhistrenderbin_dtor.cpp"],
  [2148480240, 100, "__ct__12SProfHistBinFv", "verified", "src/game/debug_prof_profilebin_ctor.cpp"],
  [2148480340, 36, "__ct__11SProfileBinFv", "verified", "src/game/debug_prof_profilebin_ctor.cpp"],
- [2148480376, 980, "PROFILE_UPDATE__Fv", "consistent", "research/drafts/PROFILE_UPDATE.800f3578.cpp"],
+ [2148480376, 980, "PROFILE_UPDATE__Fv", "verified", "src/game/debug_prof.cpp"],
  [2148481356, 552, "DebugProfTimerVerifyNew__FiPci", "verified", "src/game/debug_prof.cpp"],
  [2148481908, 120, "DebugProfTimerRegister__FiPci", "verified", "src/game/debug_prof.cpp"],
  [2148482028, 228, "DebugProfTimerInitAll__Fv", "verified", "src/game/debug_prof.cpp"],

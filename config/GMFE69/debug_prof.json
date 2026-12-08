@@ -47,8 +47,8 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x800f394c",
-      "size": 4428,
+      "address": "0x800f3578",
+      "size": 5408,
       "type": 1
     },
     {
@@ -59,27 +59,19 @@
     },
     {
       "name": "extab",
-      "address": "0x8000f758",
-      "size": 128,
+      "address": "0x8000f750",
+      "size": 136,
       "type": 1,
-      "linked_offset": 8,
-      "linked_size": 152,
-      "stripped_objects": [
-        "@203",
-        "@573"
-      ]
+      "linked_offset": 16,
+      "linked_size": 160
     },
     {
       "name": "extabindex",
-      "address": "0x800163c4",
-      "size": 192,
+      "address": "0x800163b8",
+      "size": 204,
       "type": 1,
-      "linked_offset": 12,
-      "linked_size": 228,
-      "stripped_objects": [
-        "@204",
-        "@574"
-      ]
+      "linked_offset": 24,
+      "linked_size": 240
     },
     {
       "name": ".rodata",
@@ -123,6 +115,12 @@
       "name": "Render__18CProfHistRenderBinFR10CDmaPacketPv",
       "address": "0x800f451c",
       "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "PROFILE_UPDATE__Fv",
+      "address": "0x800f3578",
+      "size": 980,
       "binding": 1
     },
     {
@@ -218,6 +216,7 @@
   ],
   "externals": {
     "DebugMsg__FPCce": "0x80018c88",
+    "GetValue__13CInputManagerFUlUl": "0x80084c14",
     "Init__10CRenderBinFv": "0x80073b2c",
     "IsUsed__10CRenderBinFv": "0x80073b84",
     "Link__10CRenderBinFP7CDmaTagR10CDmaPacket": "0x80076e20",
@@ -232,6 +231,7 @@
     "__dt__18CProfHistRenderBinFv": "0x800f3494",
     "__register_global_object": "0x801381bc",
     "__vt__10CRenderBin": "0x80183c5c",
+    "g_inputMgr": "0x801ec80c",
     "printf": "0x8013dc88",
     "strcmp": "0x8013fed4",
     "strcpy": "0x80140040",
@@ -262,20 +262,26 @@
     {
       "section": ".sdata2",
       "offset": 0,
-      "size": 2,
-      "address": "0x803510b0"
+      "size": 4,
+      "address": "0x80351098"
     },
     {
       "section": ".sdata2",
       "offset": 4,
-      "size": 8,
-      "address": "0x803510b4"
+      "size": 4,
+      "address": "0x8035109c"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 8,
+      "size": 4,
+      "address": "0x803510a0"
     },
     {
       "section": ".sdata2",
       "offset": 12,
-      "size": 2,
-      "address": "0x803510bc"
+      "size": 4,
+      "address": "0x803510a4"
     },
     {
       "section": ".sdata2",
@@ -286,150 +292,168 @@
     {
       "section": ".sdata2",
       "offset": 24,
+      "size": 2,
+      "address": "0x803510b0"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 28,
+      "size": 8,
+      "address": "0x803510b4"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 36,
+      "size": 2,
+      "address": "0x803510bc"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 40,
       "size": 5,
       "address": "0x803510c0"
     },
     {
       "section": ".sdata2",
-      "offset": 32,
+      "offset": 48,
       "size": 7,
       "address": "0x803510c8"
     },
     {
       "section": ".sdata2",
-      "offset": 40,
+      "offset": 56,
       "size": 6,
       "address": "0x803510d0"
     },
     {
       "section": ".sdata2",
-      "offset": 48,
+      "offset": 64,
       "size": 6,
       "address": "0x803510d8"
     },
     {
       "section": ".sdata2",
-      "offset": 56,
+      "offset": 72,
       "size": 3,
       "address": "0x803510e0"
     },
     {
       "section": ".sdata2",
-      "offset": 60,
+      "offset": 76,
       "size": 7,
       "address": "0x803510e4"
     },
     {
       "section": ".sdata2",
-      "offset": 68,
+      "offset": 84,
       "size": 5,
       "address": "0x803510ec"
     },
     {
       "section": ".sdata2",
-      "offset": 76,
+      "offset": 92,
       "size": 5,
       "address": "0x803510f4"
     },
     {
       "section": ".sdata2",
-      "offset": 84,
+      "offset": 100,
       "size": 7,
       "address": "0x803510fc"
     },
     {
       "section": ".sdata2",
-      "offset": 92,
+      "offset": 108,
       "size": 5,
       "address": "0x80351104"
     },
     {
       "section": ".sdata2",
-      "offset": 100,
+      "offset": 116,
       "size": 4,
       "address": "0x8035110c"
     },
     {
       "section": ".sdata2",
-      "offset": 104,
+      "offset": 120,
       "size": 5,
       "address": "0x80351110"
     },
     {
       "section": ".sdata2",
-      "offset": 112,
+      "offset": 128,
       "size": 4,
       "address": "0x80351118"
     },
     {
       "section": ".sdata2",
-      "offset": 116,
+      "offset": 132,
       "size": 4,
       "address": "0x8035111c"
     },
     {
       "section": ".sdata2",
-      "offset": 120,
+      "offset": 136,
       "size": 5,
       "address": "0x80351120"
     },
     {
       "section": ".sdata2",
-      "offset": 128,
+      "offset": 144,
       "size": 5,
       "address": "0x80351128"
     },
     {
       "section": ".sdata2",
-      "offset": 136,
+      "offset": 152,
       "size": 6,
       "address": "0x80351130"
     },
     {
       "section": ".sdata2",
-      "offset": 144,
+      "offset": 160,
       "size": 6,
       "address": "0x80351138"
     },
     {
       "section": ".sdata2",
-      "offset": 152,
+      "offset": 168,
       "size": 5,
       "address": "0x80351140"
     },
     {
       "section": ".sdata2",
-      "offset": 160,
+      "offset": 176,
       "size": 5,
       "address": "0x80351148"
     },
     {
       "section": ".sdata2",
-      "offset": 168,
+      "offset": 184,
       "size": 6,
       "address": "0x80351150"
     },
     {
       "section": ".sdata2",
-      "offset": 176,
+      "offset": 192,
       "size": 4,
       "address": "0x80351158"
     },
     {
       "section": ".sdata2",
-      "offset": 180,
+      "offset": 196,
       "size": 6,
       "address": "0x8035115c"
     },
     {
       "section": ".sdata2",
-      "offset": 188,
+      "offset": 204,
       "size": 7,
       "address": "0x80351164"
     },
     {
       "section": ".sdata2",
-      "offset": 196,
+      "offset": 212,
       "size": 8,
       "address": "0x8035116c"
     }
