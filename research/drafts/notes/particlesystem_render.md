@@ -136,13 +136,24 @@ statement permutations), hc_mx.py (rotation-matrix spelling climb), hc_all.py (m
   statements with the Random order and data dependencies fixed). Lines 650-850 (the whole Random part of the loop)
   now match. NB: the unconstrained climb found 236 with size.y before size.x, which swaps which Random goes where; the
   original's 9th Random (conversion slot 800) feeds size.x (stfs 152), so that order is wrong despite the score.
-- Dry on 199 (so far): spelling climb, l/r quad corner locals (372 on 335), w/h hoisted above `if (!rotate)` (362+),
-  declaration positions inside the rotate branch, centre/colour line orders.
+- 199 -> 191: in the `!rotate` branch `float h;` declared before `float w = ...` (w f7, h f6 as in the original).
+  Declaration positions of s, c, k, w, h in the rotate branch (or moved to function/loop scope) change nothing.
+- Dry on 191: spelling climb (hc_all.py, all 183 sites); statement-order climbs over setup block 1 (spin ..
+  birthRange.Sub), setup block 2 (all 720 orders of d0..d3/br3/dr3), the setup tail (elapsed .. zero/one, calls kept
+  in order), the loop head (emit2 .. youth) and the rotation matrix (random restarts, pair-structured orders: 193+);
+  declaration positions of every float local (decl.py); all float locals declared at the top of the function (234,
+  climbed to 230 only); l/r quad corner locals (228, spelling climb 213; forcing the original's quad block split on
+  that form gives 221); gcforce.py probes of every statement boundary in the setup blocks and the rotate block (no
+  forced split beats 191: the splits there are right).
+- fitF.py (nmap POSMAP=1 on 191, record 3) on the now/life swap: only moving `now` (node 112) to an index above ~670
+  (a late codegen temp, not a user local) gains (+2 nodes). `elapsed = GetCurrentTicks(); elapsed -= m_emitTicks;`
+  scores 193.
 
-## What is left (199)
+## What is left (191)
 
-- Setup block 2 (348-460, ~76 lines): now/life live-ins are swapped (orig now f16, life f15; ours life f16, now f15),
-  then the conversion and fdivs order differs. Declaration order of now/life does not move them.
-- After the loop's Random part (850-900, ~16) and the rotate matrix / quad (889-1050, ~100): the rotate block is
-  rescheduled after allocation (a size.y spill), so preorder.py cannot replay it; the original computes s*axis.x,
-  s*axis.z, k, s*axis.y, w first.
+- Setup block 2 (375-460, ~76 lines): the a0 / c0.g-conversion colours (f13/f14) and now/life (f16/f15) are swapped
+  coming in, then the block's order differs (it is rescheduled after allocation: the spilled secondsStep..emitStep
+  stores are appended, so preorder.py cannot replay it).
+- Rotate block (889-960, ~65): c f19, s*axis.x f18, s*axis.y f17, w f20 in the original (ours c f5); the block is
+  rescheduled after allocation (size.y spill). nmap's per-node map there is ambiguous.
+- Quad (961-1060, ~50): the corner fadds take b first (`fadds d, b, c-a`, original c-a first) and the colours follow.

@@ -1,4 +1,4 @@
-// Research draft for CParticleSystem::RenderSystem (0x8007d704), real 199 lines off (379 before loop13 mQ2,
+// Research draft for CParticleSystem::RenderSystem (0x8007d704), real 191 lines off (379 before loop13 mQ2,
 // 417 before loop13 mQ, 455 before loop12 mM2, 543 before loop12 mM, 854 before the 2026-11-30 deep dive). On the shared headers (CVector3 d.v[i], CMatrix
 // rows, CColor, CRenderBin/CUcodeRenderBin, CParticleSystem) with src/game/particlesystem.cpp's declarations and
 // statics. Notes: research/drafts/notes/particlesystem_render.md.
@@ -348,11 +348,12 @@ bool CParticleSystem::RenderSystem(CDmaPacket&) {
             ((float*)&centre)[1] = ((float*)&offset)[1] + (((float*)&spawn)[1] + (vel.d.v[1] * seconds + force.d.v[1]));
             ((float*)&centre)[2] = offset.d.v[2] + (spawn.d.v[2] + (((float*)&vel)[2] * seconds + ((float*)&force)[2]));
             if (!rotate) {
+                float h; /* declared before w: the original has w in f7, h in f6 */
                 float w = scale * ((float*)&size)[0];
                 ((float*)&a)[0] = ((float*)&right)[0] * w;
                 ((float*)&a)[1] = ((float*)&right)[1] * w;
                 ((float*)&a)[2] = ((float*)&right)[2] * w;
-                float h = scale * ((float*)&size)[1];
+                h = scale * ((float*)&size)[1];
                 ((float*)&b)[0] = ((float*)&up)[0] * h;
                 ((float*)&b)[1] = ((float*)&up)[1] * h;
                 ((float*)&b)[2] = ((float*)&up)[2] * h;
