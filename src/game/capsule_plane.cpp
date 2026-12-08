@@ -229,7 +229,7 @@ int CVolCapsule::TestCollision(const CLine3& line, CCollision& collision, bool f
 // FindIntersection (file-local): the line against the capsule in the frame of
 // an orthonormal basis (kU, kV, kW) whose kW is the capsule's unit axis; up to
 // two line parameters in afT, scaled back by the line direction's length.
-// Wild Magic's line-capsule intersection; the helpers below are inferred, each
+// The algorithm appears to follow Wild Magic's line-capsule intersection (inferred); the helpers below are inferred, each
 // for a register or stack-slot detail of the original (research/notes/
 // findintersection-row66.md): Sqrt puts sqrtf one inline level deeper (spill
 // slot order), NormalizeLength keeps this form's colouring, LengthSqXY
