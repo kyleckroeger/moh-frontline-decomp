@@ -883,6 +883,13 @@ the fitFg.py RI=<record> follow-up into research/tools/alloc/fitF_greedy.py; mT 
 A lane that finishes with progress is relaunched fresh from its notes; a dry lane's slot goes to the next-closest row
 with a new lead. (dt) is still flagged to the maintainer.
 
+mQ done 12-07 (908059f3): row 86 RenderSystem draft 417 -> 379. New tool research/tools/alloc/gcforce.py forces a block
+split to price it before searching for a spelling.
+(dw) Coordinator decision (reversible): RandomFloat's redundant `(short)((unsigned short)Random() & 0x7fff)` chain (no
+     code or storage; extra generation-time pcodes move the block splits) is in the (de)/(dt) cast family. Flagged to
+     the maintainer with (dt): both come from search, not meaning.
+mQ2 continues row 86 (loop blocks 1-2 seed order, setup block 2, quad).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
