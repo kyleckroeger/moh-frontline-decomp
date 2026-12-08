@@ -1,7 +1,7 @@
 # ChooseCoverPointByType (row 22): mL, loop11, 2026-12-07
 
-Best form found: **20 -> 8**. It needs a policy answer, so the draft is unchanged and keeps its proof mark.
-The form is in scratch/loop11/mL/c22_best8.cpp.
+Best form found: **20 -> 8**. Decision (cy) accepted the out-reference form; loop13 mV moved the draft to it (8, blind 0).
+The form was scratch/loop11/mL/c22_best8.cpp.
 
 - Loop cluster (12 lines, fully fixed): the in-loop squared distance written through a single-use inline that
   takes an out-reference:

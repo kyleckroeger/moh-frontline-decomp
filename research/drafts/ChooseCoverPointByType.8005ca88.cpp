@@ -146,6 +146,12 @@ public:
     float z;
 };
 
+static inline void GetDistanceSquared(float& out, const CAIFilterRealPositionView& a, const CAIFilterRealPositionView& b) {
+    float dx = a.x - b.x;
+    float dy = a.y - b.y;
+    float dz = a.z - b.z;
+    out = dx * dx + dy * dy + dz * dz;
+}
 CCoverPoint* CAIFilterGlobal::ChooseCoverPointByType(const _PropBSPLeaf* leaf, const CAIFilterRealPosition& from,
                                                      const CAIFilterRealPosition* threat, ECoverPointSelectionType selection,
                                                      float range, float threatRange, CAIObject* ai) const {
@@ -183,10 +189,7 @@ CCoverPoint* CAIFilterGlobal::ChooseCoverPointByType(const _PropBSPLeaf* leaf, c
             point->GetModifiedPosition((CAIFilterRealVector3&)position, peek);
             float toThreat = DistanceSquared(enemy, position);
             if (toThreat < threatRange) {
-                float fz = origin.z - position.z;
-                float fx = origin.x - position.x;
-                float fy = origin.y - position.y;
-                distance = fx * fx + fy * fy + fz * fz;
+                GetDistanceSquared(distance, origin, position);
                 if (distance < closest && distance < toThreat) {
                     DirectionView direction(origin, position);
                     direction.Normalize();
