@@ -1038,6 +1038,13 @@ mAE done 12-07: row 59 aim_cb LANDED (3fc8f261, +2,264 B, new unit anim_callback
      GetRight/GetFront/GetUp give 489). Not against (es): it is a header-tail item for research/notes/shared-headers.md
      (by-reference accessors or a merge), like the other views that wait for file merges.
 
+mAB3 done 12-07 (05777bb2): row 31 reached 23 with one StrongestChannel call written out in the caller and the other
+through the inline.
+(ex) Coordinator decision (reversible): that is the declined "two bodies of one inline" family (row 26, Remaining.md),
+     so the draft goes back to mAB2's 30 form (c0c0ba88) and the 23 form is kept at
+     research/notes/animtran-row31-23form.cpp as a question for the maintainer.
+Run 6 status: all lanes are dry or parked; no agents running.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
