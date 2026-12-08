@@ -895,6 +895,13 @@ scheduling pass on one block). The original's first block was rescheduled after 
 found in ~40 forms. Row 45 parks. mR2 takes the near rows with postreplay.py as the new lead: 37 death_cb (5; MR/LI
 pre-RA tie-break), then 44 YUV_WriteRow (6) and 51 DisplayHint (6).
 
+mT done 12-07 (28199837, 22066265): row 32 438 -> 437; new tool research/tools/alloc/psim.py (exact FPR colouring replay,
+declaration orders searched in simulation). Rules: `(float)ifabs(x)` splits fabs/frsp into two vregs; a local set from a
+value-returning inline keeps the inline temp's index (an out-reference inline makes it follow declaration order).
+(dx) Coordinator decision (reversible): leaving b2e1 unsplit (splitting it drops the frame to 17 callee FPRs although the
+     original splits it too) is an interim, score-driven draft choice like (dt); revisit when the frame is explained.
+mT2 continues row 32: what puts the axis-6 temps in an earlier allocator pass than dx..gz.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
