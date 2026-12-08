@@ -1,3 +1,4 @@
+// mAD loop13 2026-12-07: 154 -> 148 (position copied before bend; height swapped after bend).
 // mB 2026-12-06: promoted scratch/loop3/split2/dsr (155 -> 154): ref declared earlier, n++ right after the read.
 // Character skeletons: joint lookup by name, CharRelocateSkeleton (converts
 // the byte order once, relocates the joint, hierarchy and bone pointers,
@@ -315,13 +316,13 @@ static void _unpack_skel_frame(CharFrame_t* frame, AnimMotWeightFrame_t* weight)
     hasbend = flags & 16;
     mirrored = flags & 1;
     frame->m_count = count;
-    bend = header->bend;
     position = header->position;
+    bend = header->bend;
     rotation = header->rotation;
     position.EndianSwap();
     height.value = header->height;
-    height.Swap();
     bend.EndianSwap();
+    height.Swap();
     angle.value = header->angle;
     angle.Swap();
     rotation.EndianSwap();

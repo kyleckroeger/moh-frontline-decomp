@@ -922,3 +922,15 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   code) and a user local, placed in the user band by its declaration point (here after `weights`, before `i`).
   Check with gmove.py: another loop's IV colours can shift when the new local takes a callee register earlier;
   there the same device in the second loop, declared at the place the replay asks for, fixed it.
+- **Counted-loop (CTR) conversion in the backend** (mAD loop13, row 84; read from mwcceppc 1.3.2, tracer
+  scratch/loop13/mAD/lp.py). Order in 0x4ffaf0: code motion, strength reduction, LOOP TRANSFORMS (0x5717f0 ->
+  0x5721c0 per loop, inner loops first), then DCE, copy propagation, constant propagation, peephole 2, value
+  numbering 2 (whatever these remove leaves no trace of what blocked the conversion). A loop is NOT converted when:
+  it has a call-like pcode (0x4d) or uses CTR / contains a converted inner loop (0x4e); the header's compare is not
+  first in its block (only li/lis(+addi) of the bound may precede it); the compare's first operand (the IV) has
+  more than one def in the loop or a def that is not `addi iv,iv,imm`; the increment sits in a child loop or a
+  block outside set +0x2c; the bound has a def inside the loop; or branch sense and step sign disagree
+  (0x56b9f0). Analysis 0x56b260, flags at 0x56af30, variable-count emitter 0x572290 (mtctr preheader), constant
+  count 0x572e70. Example: a register step (`j += one`, two reaching `li 1`) keeps a 32-bit `cmplw j,n; blt`
+  loop non-CTR. The IR propagates every simple copy/wrapper/self-assignment before the backend sees it, so
+  spellings of the condition or the increment don't change the result (row 84, about 60 forms).
