@@ -952,6 +952,14 @@ mV done 12-07: row 22 ChooseCoverPointByType draft 20 -> 0 code_exact (956ef14e,
      the 10-23 dead self-assignment approval). Row 22 lands on it.
 mV2: land row 22, then try the kept-parameter lever on row 23 Rotate (15; RotBuild's by-value parameters) and row 41 (26).
 
+mS2 done 12-07: row 66 FindIntersection LANDED (0bf5d39e, 51147001; +2,092 B). Row 65 probed, stays 154.
+(ei) Coordinator decision (reversible): row 66's file-local inline helpers (Sqrt, NormalizeLength, LengthSqXY, SquareTo,
+     BasisU with a float& out-parameter, FAbs returning double) are in the Q3/(cy) inline-helper family: no code or
+     storage once inlined. FAbs returning double is an ordinary signature (fabs itself returns double).
+(ej) The Wild Magic line-capsule attribution in capsule_plane.cpp stays only as a marked inference ("appears to follow").
+mY takes mS2's slot: rows 75 SNDVOICEI_alloc (44), 79 CPathNodeList ctor (52), 28 PATHI_seeknextnode (73; 63 by the
+scorer today) with today's levers.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
