@@ -4240,3 +4240,10 @@ no retained original); light, sprite, static_obj_setlight: no own view of the cl
 ### Layout tables after hA18 (2026-12-07)
 layout_lint on a clean tree at ccb0bc1d: 796 files compiled, 0 failed; 1121 classes; 53 conflicts (51 member, 2 width).
 CPathNode has one layout in every view; only the CPathNodeList ctor draft names +0x10/+0x14 m_linkCount/m_links.
+
+## anim_callback_aim keeps its own views (2026-12-07, loop13 mAE, decision (ew))
+
+The new fragment unit anim_callback_aim (row 59 aim_cb, 3fc8f261) declares its own views of CMatrix, ISceneNode and the
+AI objects. On the shared CMatrix.h the function scores 489, because CMatrix.h's GetRight/GetFront/GetUp return by value.
+Open item: move it onto the shared headers once CMatrix.h gains by-reference accessors that keep every includer
+byte-exact, or when anim_callback.cpp is merged whole.
