@@ -1,6 +1,7 @@
 union CVector3Data {
     double pair[2];
     struct { float x, y, z, w; } c;
+    float v[4];
 };
 
 class CVector3 {
@@ -84,60 +85,64 @@ void _matrix_rot_yzx(CMatrix& m, long ay, long az, long ax) {
     right = m.GetRight();
     front = m.GetFront();
     up = m.GetUp();
+    CVector3 t1;
+    CVector3 t2;
+    float cvx, cvy, cvz;  // c as named floats (declared x, y, z): 63 -> 62 (loop13 mAA2)
+    CVector3 t3;
+    CVector3 t4;
+    CVector3 t6;
     // Statement order (loop13 mAA): up.x and up.y must be loaded before right.y (pre-RA input order, preorder.py).
     newRight.d.c.x = cz * right.d.c.x;
     newUp.d.c.x = cz * up.d.c.x;
     newUp.d.c.y = cz * up.d.c.y;
     newRight.d.c.y = cz * right.d.c.y;
     newRight.d.c.z = cz * right.d.c.z;
-    newUp.d.c.z = cz * up.d.c.z;
-    CVector3 t1;
+    // loop13 mAA2: newUp.z's two accesses in the first pre-RA block use two different single-use spellings
+    // (d.v[2] here, the float* cast below); every other spelling shares one IR CSE temp for &newUp+8, whose addi
+    // would be generated here (one pcode) and push the block split (pcode count > 100) before newRight.z *= cx.
+    // Final code identical; this lets the sx-first products below fit in the original's first block.
+    newUp.d.v[2] = cz * up.d.c.z;
     t1.d.c.x = sz * up.d.c.x;
     t1.d.c.y = sz * up.d.c.y;
     t1.d.c.z = sz * up.d.c.z;
-    newRight -= t1;
-    CVector3 t2;
     t2.d.c.x = sz * right.d.c.x;
     t2.d.c.y = sz * right.d.c.y;
+    newUp.d.c.x += t2.d.c.x;
+    newRight -= t1;
     t2.d.c.z = sz * right.d.c.z;
-    newUp += t2;
-    CVector3 c;
-    c.d.c.x = cx * front.d.c.x;
-    c.d.c.y = cx * front.d.c.y;
-    c.d.c.z = cx * front.d.c.z;
-    CVector3 t3;
+    newUp.d.c.y += t2.d.c.y;
+    ((float*)&newUp)[2] += t2.d.c.z;
+    cvx = cx * front.d.c.x;
+    cvy = cx * front.d.c.y;
+    cvz = cx * front.d.c.z;
     t3.d.c.x = sx * newRight.d.c.x;
     t3.d.c.y = sx * newRight.d.c.y;
     t3.d.c.z = sx * newRight.d.c.z;
-    c -= t3;
-    // loop13 mAA: t4 = front, then *= sx as compound statements, before `newRight *= cx`. The compound
-    // keeps the three products as their own IR statements (a plain `t4.x = sx * front.x` is substituted into the
-    // += below), so they are generated in the original's first pre-RA block and the block split (pcode count > 100)
-    // falls before `newRight += t4`, as in the original (109 -> 68). Left: the original multiplies sx * front.x
-    // (this form gives front.x * sx: 3 lines) and FPR colours (nmap STUCK).
-    CVector3 t4;
-    t4.d.c.x = front.d.c.x;
-    t4.d.c.x *= sx;
-    t4.d.c.y = front.d.c.y;
-    t4.d.c.y *= sx;
-    t4.d.c.z = front.d.c.z;
-    t4.d.c.z *= sx;
+    cvx -= t3.d.c.x;
+    cvy -= t3.d.c.y;
+    cvz -= t3.d.c.z;
+    // loop13 mAA/mAA2: the products as compound statements (a plain `t4.x = sx * front.x` is substituted into the
+    // += below, after the split); sx first as the original. Left: FPR colours (nmap STUCK).
+    t4.d.c.x = sx;
+    t4.d.c.x *= front.d.c.x;
+    t4.d.c.y = sx;
+    t4.d.c.y *= front.d.c.y;
+    t4.d.c.z = sx;
+    t4.d.c.z *= front.d.c.z;
     newRight *= cx;
     newRight += t4;
-    newFront.d.c.x = cy * c.d.c.x;
-    newFront.d.c.y = cy * c.d.c.y;
-    newFront.d.c.z = cy * c.d.c.z;
-    CVector3 t5;
-    t5.d.c.x = sy * newUp.d.c.x;
-    t5.d.c.y = sy * newUp.d.c.y;
-    t5.d.c.z = sy * newUp.d.c.z;
-    newFront += t5;
+    newFront.d.c.x = cy * cvx;
+    newFront.d.c.y = cy * cvy;
+    newFront.d.c.z = cy * cvz;
+    // ctor form: y/z products become the constructor's parameter temps (68 -> 63 on mAA's draft, loop13 mAA2)
+    newFront += CVector3(sy * newUp.d.c.x, sy * newUp.d.c.y, sy * newUp.d.c.z);
     newUp *= cy;
-    CVector3 t6;
-    t6.d.c.x = sy * c.d.c.x;
-    t6.d.c.y = sy * c.d.c.y;
-    t6.d.c.z = sy * c.d.c.z;
-    newUp -= t6;
+    t6.d.c.x = sy * cvx;
+    t6.d.c.y = sy * cvy;
+    t6.d.c.z = sy * cvz;
+    newUp.d.c.x -= t6.d.c.x;
+    newUp.d.c.y -= t6.d.c.y;
+    newUp.d.c.z -= t6.d.c.z;
     m.SetRight(newRight);
     m.SetFront(newFront);
     m.SetUp(newUp);

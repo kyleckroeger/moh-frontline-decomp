@@ -882,3 +882,35 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   A fix elsewhere can make an earlier copy device unnecessary: re-test accepted devices (here the userInfo
   out-reference copy) after each step. Spill picks on ~150-degree callee nodes follow min(reference cost / degree),
   not sim2's min(1/degree); an exact colour replay from the tracer's real pop order is scratch/loop13/mAB2/col.py.
+- **A pre-RA block split shows as a large blind count; measure it with a threshold-patched compiler copy** (mAA
+  loop13, row 46 _matrix_rot_yzx, 109 -> 68 with blind 77 -> 0). When a straight-line body scores with a big blind
+  count but the instructions look alike, compare the first-body-block size (sched.py dump, `--- block` pick counts)
+  with the original's: CW's generation-time split (`pcodeCount > 100`, rule above) can land one statement early or
+  late. To see what the source needs, compile with a COPY of the sched.py compiler whose seven `cmp word
+  [block+0x28],100` immediates (file offsets 207513, 207669, 207765, 207861, 208088, 208229, 208345 of mwcceppc 1.3.2;
+  byte 0x64) hold another threshold (scratch/loop13/mAA/tsc.sh T SRC; t102-t105): if the form is block-exact under
+  103, it generates three pcodes too many before the split. gcforce.py prints the count at every statement boundary.
+- **Compound assignments are never substituted into their use** (mAA loop13). `t.x = a * b;` used once by `n.x += t.x`
+  is copy-propagated into the += (the product is generated with the add, after a block split), but `t.x = b; t.x *=
+  a;` keeps the product as its own IR statement where it stands. Operand order follows the compound: `t.x = sx; t.x
+  *= f.x` gives `fmuls t, sx, f.x` (one fmr more at generation), `t.x = f.x; t.x *= sx` gives `fmuls t, f.x, sx`.
+- **Offset-0 field reads are reloaded at every read before CSE** (mAA loop13). The IR CSEs `v.d.c.y` / `v.d.c.z`
+  (indirections at +4/+8) into one temp, but `v.d.c.x` (offset 0) is a direct object reference: each read generates
+  its own lfs, which the backend later merges. The final code is the same, but every such read counts in the
+  generation-time block size. `d.v[0]`, `(&v)->d.c.x`, a reference local and a returning inline all fold to the same
+  direct read.
+- **The IR dead-assignment pass loops to a fixpoint** (mAA loop13, row 82 SweepAllExtents; IR log via mAB's ird.py).
+  One chain level is removed per round (a 10-deep chain of dead copies went entirely), so an original that keeps
+  stores which look dead must have read them in its IR (something the backend dropped later), not a pass limit.
+- **A single-use spelling of a vector component skips the address CSE and its addi** (mAA2 loop13, row 46). Every
+  component access at +4/+8 spelled the same way (`n.d.c.z`, or the same through an inline's `this`) shares one IR
+  CSE temp for the ADDRESS: an `addi rX,r1,n+8` is generated at the first use (stores go through rX; the backend
+  folds it back to `stfs f,n+8(r1)`, so the final code is identical). A spelling used only once is not CSE'd and
+  generates no addi. In row 46 the first body block was one pcode over the split threshold: `n.d.v[2] = cz * u.z;`
+  and `((float*)&n)[2] += t.z;` (two distinct single-use spellings for n.z's two block-1 accesses, the operators in
+  block 2 keep `d.c.z`) moved n.z's addi into block 2. `(&n.d.c.x)[2]`, `*(&n.d.c.y + 1)` and `n[2]` (operator[]
+  returning d.v[i]) fold to d.c / d.v and are shared. Comma expressions are split into separate statements.
+- **The cost of the LAST statement before a split does not count** (mAA2 loop13): the threshold is tested before
+  each statement, so a block holds `count before its last statement <= 100`. Moving an expensive independent
+  statement (a 4-5 pcode `n.z += t.z`) to the end of the block lets one more cheap statement in; it also moves its
+  instructions to the end of the pre-RA input order (row 46: block-exact count but 63 with the schedule changed).

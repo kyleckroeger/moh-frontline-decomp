@@ -28,6 +28,28 @@ real score), mix.py (d.c / d.v spelling mixes), ird.py (mAB's IR-log compilers w
   offset-0 direct field), the copies cost 8 pcodes per row, cx's call result 2 FMRs.
 - Statement-order climbs (real compiler): from x1 (v4 before *=) 109 -> 86 (block 74), from u3 no gain in ~300 steps.
 
+## Row 46, mAA2 (loop13, 2026-12-07): 68 -> 62, blind 0, sx-first products; colours left
+Scratch: scratch/loop13/mAA2/ (notes.md, tools, candidates).
+- sx-first products at the original's split: dv7.cpp (67, blind 0). The count fix: newUp.z's two block-7 accesses
+  spelled with two distinct single-use spellings (`newUp.d.v[2] = cz * up.d.c.z;` and `((float*)&newUp)[2] +=
+  t2.d.c.z;`), so the address CSE temp (&newUp+8, an addi at generation) is first used in block 8: one pcode less.
+  `(&newUp.d.c.x)[2]`, `*(&newUp.d.c.y + 1)`, `newUp[2]` (operator[] -> d.v[i]) fold onto d.c / d.v (no gain).
+- Other ways to get the count (all checked): newUp.z += t2.z moved last in the block (cost of the last statement is
+  not counted; e5: 63 but schedule changed), const local fx = front.x (g3: block-exact, sx-first, 99: fx is named,
+  imove wants it at a codegen-temp index), out-ref Load2 (g4, 99). Named non-const fx, comma statements, const
+  sin/cos, `CVector3 right = m.GetRight()` (drops the @6 stores), plain products before *= (substituted, len 250).
+- `newFront += CVector3(sy * newUp.x, ...)` or `newFront += newUp * sy` (t5 as a ctor/operator form: y/z products
+  become the ctor's parameter temps in the @ band): 68 -> 63 on u3 (c00010), kept.
+- Statement climb (climb2.py, real score) from dv7: 62 (td1.cpp, blind 3); blind-weighted climbs (W=5): 63 blind 0
+  (w3b.cpp from dv7, w4b.cpp from td1). c as three named floats: -1 (tf1 61).
+- nmap STUCK on every variant; ig.py greedy index moves keep asking for the newUp += t2 fadds generated right after
+  the cz products (before newRight -= t1), the t1.x product at the lowest index, the t2.z / t3.x products in the @
+  band. Moving the whole t2 group before t1 adds a callee register (len 258); the climb's partial version (newUp.x +=
+  early) is td1.
+- Inert / worse: Scale-style natural form (sc1, block split moves, len 250), ctor/operator forms for t1/t2/t3
+  (fm/, ct/), block-8 forms (b8/: t5/t6/newFront/newUp *= spellings), declaration order of named locals (psim: no
+  gain), t4 declaration position.
+
 ## Row 82 CScene::SweepAllExtents: no change (185)
 - IR log (mAB's ircc with scene_findif flags): the IR dead-assignment pass loops to a fixpoint, one chain level per
   round (draft: round-2 adds, round-2 resumes, round-1 adds, round-1 starts; a 10-deep chain in a probe went too).
