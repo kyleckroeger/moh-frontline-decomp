@@ -1,8 +1,11 @@
 """fit.py json nmap.txt [cands]: exact simplify+colour (K=29) on our graph; score = #nodes whose colour equals the
 original's (nmap single-register mappings). Then tries, for each node, (a) moving its index to every gap and
-(b) inflating its degree +1..+8, and prints the best single changes."""
+(b) inflating its degree +1..+8, and prints the best single changes.
+RI=<n> (env) picks the n-th record of the json (default 0, the first); the real-check uses real.get(v) so nmap
+nodes absent from that record count as misses instead of raising KeyError."""
 import json,sys,re
-r=json.load(open(sys.argv[1]))[0]; K=32
+import os
+r=json.load(open(sys.argv[1]))[int(os.environ.get("RI","0"))]; K=32
 nb0={e[0]:e[3] for e in r['stack']}; real={e[0]:e[4] for e in r['stack']}
 orig={}
 for l in open(sys.argv[2]):
@@ -37,7 +40,7 @@ def run(remap={},add={}):
         col[v]=c
     return sum(1 for v in orig if col.get(f(v))==orig[v])
 remap_inv={}
-base=run(); print('nodes mapped',len(orig),'base matches',base, 'real-check', sum(1 for v in orig if real[v]==orig[v]))
+base=run(); print('nodes mapped',len(orig),'base matches',base, 'real-check', sum(1 for v in orig if real.get(v)==orig[v]))
 
 cur={}
 idxs=sorted(nb0)
