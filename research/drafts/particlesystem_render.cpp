@@ -1,5 +1,5 @@
-// Research draft for CParticleSystem::RenderSystem (0x8007d704), real 379 lines off (417 before loop13 mQ,
-// 455 before loop12 mM2, 543 before loop12 mM, 854 before the 2026-11-30 deep dive). On the shared headers (CVector3 d.v[i], CMatrix
+// Research draft for CParticleSystem::RenderSystem (0x8007d704), real 199 lines off (379 before loop13 mQ2,
+// 417 before loop13 mQ, 455 before loop12 mM2, 543 before loop12 mM, 854 before the 2026-11-30 deep dive). On the shared headers (CVector3 d.v[i], CMatrix
 // rows, CColor, CRenderBin/CUcodeRenderBin, CParticleSystem) with src/game/particlesystem.cpp's declarations and
 // statics. Notes: research/drafts/notes/particlesystem_render.md.
 // The end of particlesystem.cpp (0x8008128c): weak copies of header inlines
@@ -168,8 +168,10 @@ struct CMatrix33 {
 
 static inline short Random() { g_CurrentSeed = g_CurrentSeed * 1103515245 + 12345; return g_CurrentSeed & 0x7fff; }
 /* The (unsigned short)/& 0x7fff/(short) chain emits no code; its two generation-time pcodes per call put the
-   inner loop's block splits where the original's are (after the 5th seed store and after color[1]). */
-static inline float RandomFloat() { float r = (short)((unsigned short)Random() & 0x7fff); r *= 1.0f / 32767.0f; return r; }
+   inner loop's block splits where the original's are (after the 5th seed store and after color[1]).
+   `return r *= k` gives the product its own virtual register (fsubs and fmuls results differ, as in the
+   original) while keeping the conversion as the first fmuls operand. */
+static inline float RandomFloat() { float r = (short)((unsigned short)Random() & 0x7fff); return r *= 1.0f / 32767.0f; }
 
 static inline void RotateByRows(CVector3& r, const CMatrix& t, CVector3 v) {
     r.d.v[0] = v.d.v[0] * t.right.d.v[0] + v.d.v[1] * t.right.d.v[1] + v.d.v[2] * t.right.d.v[2];
@@ -270,6 +272,7 @@ bool CParticleSystem::RenderSystem(CDmaPacket&) {
         }
     }
 
+    float youth; /* declared before seconds: the original's callee-saved order youth f26, seconds f25, growth f24, scale f23 */
     float seconds;
     float spin = 3.1415927f * (2.0f * lifetime);
     growth -= 1.0f;
@@ -317,14 +320,14 @@ bool CParticleSystem::RenderSystem(CDmaPacket&) {
     for (int gen = (int)m_emitTicks; (float)gen <= endTime; gen += delay) {
         float emit2 = emitTime * emitTime;
         float seconds2 = seconds * seconds;
+        force.Scale(drift, seconds2);
         offset.Scale(pull, emitTime);
         CVector3 acc;
         acc.Scale(accel, emit2);
-        force.Scale(drift, seconds2);
         offset += acc;
         float scale = 0.5f * (growth * age + 1.0f);
         GXBegin(GX_QUADS, GX_VTXFMT0, count * 4);
-        float youth = 1.0f - age;
+        youth = 1.0f - age;
         for (int i = 0; i < count; i++) {
             spawn.d.v[0] = spawnLow.d.v[0] + spawnRange.d.v[0] * RandomFloat();
             spawn.d.v[1] = spawnLow.d.v[1] + ((float*)&spawnRange)[1] * RandomFloat();
@@ -340,10 +343,10 @@ bool CParticleSystem::RenderSystem(CDmaPacket&) {
             ((float*)&color)[3] = youth * (birth.d.v[3] + ((float*)&birthRange)[3] * mixA) + age * (((float*)&deathBase)[3] + ((float*)&deathRange)[3] * mixB);
             size.d.v[0] = sizeLow.d.v[0] + ((float*)&sizeRange)[0] * RandomFloat();
             size.d.v[1] = sizeLow.d.v[1] + sizeRange.d.v[1] * RandomFloat();
+            float angle = age * (rotLow + rotRange * RandomFloat());
             ((float*)&centre)[0] = ((float*)&offset)[0] + (((float*)&spawn)[0] + (vel.d.v[0] * seconds + force.d.v[0]));
             ((float*)&centre)[1] = ((float*)&offset)[1] + (((float*)&spawn)[1] + (vel.d.v[1] * seconds + force.d.v[1]));
             ((float*)&centre)[2] = offset.d.v[2] + (spawn.d.v[2] + (((float*)&vel)[2] * seconds + ((float*)&force)[2]));
-            float angle = age * (rotLow + rotRange * RandomFloat());
             if (!rotate) {
                 float w = scale * ((float*)&size)[0];
                 ((float*)&a)[0] = ((float*)&right)[0] * w;
@@ -358,14 +361,14 @@ bool CParticleSystem::RenderSystem(CDmaPacket&) {
                 float c = cos(angle);
                 float k = 1.0f - c;
                 CMatrix33 m;
-                m[0][0] = k * axis.d.v[0] * axis.d.v[0] + c;
+                m[1][0] = s * axis.d.v[2] + k * axis.d.v[0] * axis.d.v[1];
                 m[0][1] = k * axis.d.v[0] * axis.d.v[1] - s * axis.d.v[2];
                 m[0][2] = s * axis.d.v[1] + k * axis.d.v[0] * axis.d.v[2];
-                m[1][0] = s * axis.d.v[2] + k * axis.d.v[0] * axis.d.v[1];
                 m[1][1] = axis.d.v[1] * (k * axis.d.v[1]) + c;
                 m[1][2] = axis.d.v[2] * (k * axis.d.v[1]) - s * axis.d.v[0];
-                m[2][0] = k * axis.d.v[0] * axis.d.v[2] - s * axis.d.v[1];
                 m[2][1] = s * axis.d.v[0] + axis.d.v[2] * (k * axis.d.v[1]);
+                m[2][0] = k * axis.d.v[0] * axis.d.v[2] - s * axis.d.v[1];
+                m[0][0] = k * axis.d.v[0] * axis.d.v[0] + c;
                 m[2][2] = axis.d.v[2] * (k * axis.d.v[2]) + c;
                 float w = scale * ((float*)&size)[0];
                 ((float*)&a)[0] = w * (((float*)&right)[0] * m[0][0] + ((float*)&right)[1] * m[0][1] + ((float*)&right)[2] * m[0][2]);

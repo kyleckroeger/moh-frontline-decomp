@@ -109,3 +109,40 @@ statement-order climb). Forced-split probe: research/tools/alloc/gcforce.py.
   colouring.
 - Setup block 2 (375-460) and the quad (900-1065) as mM2 left them. preorder.py cannot match setup block 2's nodes:
   its live-in registers differ (f15/f16), so symbolic matching fails for 5 nodes.
+
+## loop13 mQ2, 2026-12-07: 379 -> 199
+
+Tools in scratch/loop13/mQ2/: d.py (mM's scorer plus an `all` mode: `RNG=a-b python3 d.py RenderSystem FILE all`
+prints both columns with `*` on differing lines), tryrf.sh NAME RANDOM RANDOMFLOAT (Random/RandomFloat variant: score
+and splits), fm.sh SRC (pre-RA FSUBS/FMULS operands of loop block 1), hc_lines.py IN OUT FIRST N (move-one climb over N
+consecutive lines; `CONS='a<b,...'` keeps dependencies), decl.py (moves `float X;` declarations), perm6.py (pre-loop
+statement permutations), hc_mx.py (rotation-matrix spelling climb), hc_all.py (mM2's spelling climb).
+
+- 379 -> 335: RandomFloat `float r = (short)((unsigned short)Random() & 0x7fff); return r *= 1.0f / 32767.0f;`.
+  The original's fsubs (conversion) and fmuls (scale) results are in different registers (681 fsubs f2 then 691 fmuls
+  f8,f2,f31), so they are separate virtual registers; in-place `r *= k; return r;` makes them one (the local's).
+  `return r * k` (and `return conv * k`, 351) gives the product its own register but generates k first (fmuls f8,f30,f2,
+  and the hoisted constants swap f30/f31). `return r *= k` (or a `float k` local, `return r * k`) has both: conversion
+  first, product new.
+- 335 -> 328: `float youth;` declared before `float seconds;` (assigned in the loop). The callee-saved FPRs were youth
+  f23, scale f24, growth f25, seconds f26; the original has youth f26, seconds f25, growth f24, scale f23. Any position
+  before `float seconds` gives 328; moving the declarations of now/life/a0..a2/rotLow does nothing or worse.
+- 328 -> 323: rotation matrix statement order m10, m01, m02, m11, m12, m21, m20, m00, m22 (hc_lines.py; a search result).
+  Spelling the matrix with named sx/sy/sz/kx/ky/kz locals is the same code (CSE); per-statement operand orders change
+  nothing (hc_mx.py).
+- 323 -> 297: pre-loop `force.Scale(drift, seconds2)` before `offset.Scale(pull, emitTime)` (perm6.py over the 7
+  statements: every top order has force first). Block 600-646 matches.
+- 297 -> 239 -> 199: loop statement order size.x, size.y, angle, then centre[0..2] (hc_lines.py over the 18 loop
+  statements with the Random order and data dependencies fixed). Lines 650-850 (the whole Random part of the loop)
+  now match. NB: the unconstrained climb found 236 with size.y before size.x, which swaps which Random goes where; the
+  original's 9th Random (conversion slot 800) feeds size.x (stfs 152), so that order is wrong despite the score.
+- Dry on 199 (so far): spelling climb, l/r quad corner locals (372 on 335), w/h hoisted above `if (!rotate)` (362+),
+  declaration positions inside the rotate branch, centre/colour line orders.
+
+## What is left (199)
+
+- Setup block 2 (348-460, ~76 lines): now/life live-ins are swapped (orig now f16, life f15; ours life f16, now f15),
+  then the conversion and fdivs order differs. Declaration order of now/life does not move them.
+- After the loop's Random part (850-900, ~16) and the rotate matrix / quad (889-1050, ~100): the rotate block is
+  rescheduled after allocation (a size.y spill), so preorder.py cannot replay it; the original computes s*axis.x,
+  s*axis.z, k, s*axis.y, w first.
