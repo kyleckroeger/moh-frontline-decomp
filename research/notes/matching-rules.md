@@ -934,3 +934,17 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   count 0x572e70. Example: a register step (`j += one`, two reaching `li 1`) keeps a 32-bit `cmplw j,n; blt`
   loop non-CTR. The IR propagates every simple copy/wrapper/self-assignment before the backend sees it, so
   spellings of the condition or the increment don't change the result (row 84, about 60 forms).
+- **Write one call of an inline out in the caller to number its locals in the user band** (mAB3 loop13, row 31
+  _AnimTranDoTransition 30 -> 23, draft; candidate, the form is a question for the coordinator). Inline-expanded
+  locals number above the IR '@' temps, user locals below them. When a replay wants an inline's values coloured
+  AFTER a later inline's '@' temps (here StrongestChannel's state/best/i/count after the first FindTransition's
+  nextAnim block), writing that call's loop out in the caller with plain locals does it (needs a local for the
+  re-read argument, `state = slot->state`, or the call reloads it; `dest = (int)best` keeps the inline's int-return
+  clrlwi). The other call can stay the inline; re-run the inline's declaration search afterwards (here
+  `unsigned short count; unsigned short i;` declared, count assigned after: 28 -> 23).
+- **Exact pop-order solver** (mAB3 loop13): scratch/loop13/mAB3/dfs2.py finds a pop order giving the original
+  colours on our graph by DFS with pruning (a callee target needs every lower obtained register held by a
+  neighbour that is coloured or targeted to it). nmap's STUCK is its greedy's verdict: on row 31 the order exists.
+  Then sim.py (exact sweep simplify, recorded spill picks) + t2.py `node@index` / `node+-deg` hypotheses tell which
+  index/degree changes realise it; a node's sweep-1 degree = adjacency minus lower-index neighbours already removed,
+  so a value moves into sweep 1 only by a higher index (above its loop's codegen temps) or fewer neighbours.

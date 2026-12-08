@@ -150,9 +150,10 @@ void AnimChanSetDelayByState(AnimObjHdr_t*, AnimChannel_t*, unsigned short, floa
 
 static inline int StrongestChannel(AnimObjHdr_t* object, AnimChannel_t* channels, unsigned short state) {
     float weight = 0.0f;
-    unsigned short best = 0xffff;
+    unsigned short count;
     unsigned short i;
-    unsigned short count = AnimChanGetNumRunningOrDoneByState(object, channels, state);
+    unsigned short best = 0xffff;
+    count = AnimChanGetNumRunningOrDoneByState(object, channels, state);
     for (i = 0; i < count; i++) {
         unsigned short channel = AnimChanGetStateChannelByIndex(object, channels, state, i);
         if (channel != 0xffff && weight < channels[channel].weight) {
@@ -187,9 +188,10 @@ static inline bool StartTransition(AnimStInfo_t* states, AnimObjHdr_t* object, A
     }
 }
 
-// mAB2 2026-12-07: 146 -> 30 (no prev/prevAnim locals, unsigned short best, i declared before count,
-// frames / 2.0f, info passed directly); r21-r31 exact, StrongestChannel r17-r20 and the first FindTransition's
-// nextAnim (r19) still differ (scratch/loop13/mAB2/notes.md).
+// mAB3 2026-12-07: 30 -> 23. The from-state strongest-channel scan is written out here (its locals number in the
+// user band, below the FindTransition '@' temps, which gives StrongestChannel's first-call r17-r20); the to-state
+// scan stays the inline (`count`/`i` declared, count assigned after). Left: the second scan's i (r20) and the
+// fromChannel conversion (r18), and the first FindTransition's nextAnim (r19) group (scratch/loop13/mAB3/notes.md).
 void _AnimTranDoTransition(AnimStInfo_t* states, AnimObjHdr_t* object, AnimChannel_t* channels, unsigned short to,
                            unsigned short current, unsigned long trigger, void* info) {
     AnimTranTransListArray_t* array = &AnimTran_TransListArray;
@@ -200,10 +202,25 @@ void _AnimTranDoTransition(AnimStInfo_t* states, AnimObjHdr_t* object, AnimChann
             slot->trigger = 1;
             g_AnimDB.GetTransList(object->set, current, &AnimTran_TransListArray);
             if (array->count != 0) {
+                unsigned short count;
+                float weight;
                 unsigned short fromChannel;
-                unsigned short toChannel;
+                unsigned short state = slot->state;
                 AnimTranData_t* transition;
-                fromChannel = StrongestChannel(object, channels, slot->state);
+                unsigned short i;
+                unsigned short toChannel;
+                unsigned short best;
+                weight = 0.0f;
+                best = 0xffff;
+                count = AnimChanGetNumRunningOrDoneByState(object, channels, state);
+                for (i = 0; i < count; i++) {
+                    unsigned short channel = AnimChanGetStateChannelByIndex(object, channels, state, i);
+                    if (channel != 0xffff && weight < channels[channel].weight) {
+                        weight = channels[channel].weight;
+                        best = channel;
+                    }
+                }
+                fromChannel = (int)best;
                 toChannel = StrongestChannel(object, channels, to);
                 if (fromChannel != 0xffff && toChannel != 0xffff) {
                     AnimChannel_t* next = &channels[toChannel];
