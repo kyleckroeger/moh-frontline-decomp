@@ -18,7 +18,7 @@ out. Unless the row is listed below as needing the merge, merging a file changes
 
 | Rank | File | Code units in the span | Unmatched rows (B, score today) | Code a merge can land | What else the merge needs |
 | ---: | --- | ---: | --- | ---: | --- |
-| 1 | compartment.cpp (0x80073ac0-0x8007761c, 15,196 B) | 24 | 4 `__sinit_compartment_cpp` (1,128, compiles exact in mF2's tail TU apart from four .data immediates); 60 CCompartment::DrawNode (1,704, 34 in the queue, draft NOCOMPILE at HEAD) | 1,128 now that row 60 is the only gate; 2,832 once row 60 matches | Row 60 exact (IsOutside's \|row\|*e colours) or a tools feature (below). (ca) zero-filled weak duplicates (landed by tA, a11e377a). (cb) IVolume's key function changed so that compartment.cpp emits IVolume's table (verify every IVolume.h includer). (bs) CCPTMatBin key function as a file duplicate. Deferred `.data` order (matching-rules "Deferred mode's .data order is codegen order"). The file's bss/init records ((bx)-style permission). The weak fast_vec<CLight*> copies come from head code, so they are only right in the whole file. |
+| 1 | compartment.cpp (0x80073ac0-0x8007761c, 15,196 B) | 24 | 4 `__sinit_compartment_cpp` (1,128, compiles exact in mF2's tail TU apart from four .data immediates); 60 CCompartment::DrawNode (1,704, LANDED 12-07 in compartment_draw, loop13 mX2) | 1,128 (row 4; row 60 is placed already) | The merge itself (row 60 no longer gates it; the tools feature below is not needed for it any more). (ca) zero-filled weak duplicates (landed by tA, a11e377a). (cb) IVolume's key function changed so that compartment.cpp emits IVolume's table (verify every IVolume.h includer). (bs) CCPTMatBin key function as a file duplicate. Deferred `.data` order (matching-rules "Deferred mode's .data order is codegen order"). The file's bss/init records ((bx)-style permission). The weak fast_vec<CLight*> copies come from head code, so they are only right in the whole file. |
 | 2 | particlesystem.cpp (0x8007d394-0x8008144c, 16,568 B) | 21 | 86 CParticleSystem::RenderSystem (4,532, 543); 27 UpdateBoundingBox (2,948, 47, draft NOCOMPILE at HEAD) | 0 until both rows match; then 7,480 | known-unmatched.md: 86 lands only with the whole file (together with 27). Both are blocked inside the function: 86 by the 100-pcode pre-RA block split plus loop allocation, 27 by the degree/graph (beam 97/99). The merge comes after the codegen work, not before. |
 | 3 | bsbifunc.cpp (0x8001e0f8-0x80034d2c, 93,236 B) | 67 (mG counted 86 incl. data) | 51 DisplayHint (400, 6); 89 BIFunc_PlayerScreenFlash (388, 39, decision); 90 DoTargetCheck (540, 2 in the queue, draft NOCOMPILE at HEAD, decision) | 0 (every row is blocked in-function) | Run C (20 units incl. `__sinit`) is staged in scratch/loop11/mG/merge.patch. It waits on research/data/bif_crc_array.cpp line 8 (maintainer) and now on tA's placed pool runs (br, a11e377a). Runs A/B are split by rows 90 and 89. The merge is consolidation and port value, not code. |
 | 4 | objcreate.cpp (0x8003bf70-0x80040c6c) | 16 | 18 CreateDestructable (2,028, 2, NOCOMPILE at HEAD); 76 CreateDumpObject (1,640, 30) | 0 | Both are colouring/stale-degree. A merge would only give them the shared views. |
@@ -84,7 +84,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 
 | Row | Function | Bytes | File | Today | Kind | Blocker |
 | ---: | --- | ---: | --- | ---: | --- | --- |
-| 4 | `__sinit_compartment_cpp` | 1,128 | compartment.cpp | - | M (T) | Whole-file merge (rank 1). Gated on row 60, or on the unplaced-function feature. |
+| 4 | `__sinit_compartment_cpp` | 1,128 | compartment.cpp | - | M (T) | Whole-file merge (rank 1). Row 60 matched (12-07); the merge itself is left. |
 | 5 | SFILTER_unpackxalf | 508 | SND supxalf | 1 | R | Dead 8-byte stack object at r1+32. Padding arrays are declined. |
 | 6 | TestCDBBranchNodeCollision\<CLine3\> | 2,696 | cdbobject.cpp | 1 / NOCOMPILE | C | Pre-RA pick order in `__construct_array`'s argument block. |
 | 18 | CreateDestructable | 2,028 | objcreate.cpp | 2 / NOCOMPILE | C | Placement-new knot: `cmplwi; mr` vs `mr.`. |
@@ -104,7 +104,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 | 46 | _matrix_rot_yzx | 1,016 | dmcluster.cpp | 109 | C | Temp creation order and a propagated value. |
 | 51 | DisplayHint | 400 | bsbifunc.cpp | 6 | C | `texts` kept as a real copy (`mr r31,r30`). |
 | 59 | CAnimCallbacks::aim_cb | 2,264 | anim_callback.cpp | 2 / NOCOMPILE | C | addi IV pair (preheader scheduled pre-RA). |
-| 60 | CCompartment::DrawNode | 1,704 | compartment.cpp | 34 / NOCOMPILE | C | IsOutside \|row\|*e colours. Gates row 4. |
+| 60 | CCompartment::DrawNode | 1,704 | compartment.cpp | 0 | C | LANDED 12-07 (loop13 mX2) into unit compartment_draw. No longer gates row 4. |
 | 65 | _unpack_skel_frame | 1,820 | skelblend.cpp | 154 | S | Header endian-swap block (statement order, one lwz/stw, r14/r15). |
 | 66 | FindIntersection(CLine3, CVolCapsule) | 2,092 | capsule.cpp | 0 | C | LANDED 12-07 (loop13 mS2) into unit capsule_plane. |
 | 67 | CFont::DrawTextCentered | 416 | font.cpp | 8 | R | Exact only with a second DrawText body (decision row). |

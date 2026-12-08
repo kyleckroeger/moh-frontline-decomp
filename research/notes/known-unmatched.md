@@ -328,8 +328,8 @@ In each of these the original keeps a variable, copy or instruction that our sou
 
 ### 4 __sinit_compartment_cpp (compartment.cpp, 1,128 B)
 - **Score:** none. research/drafts/compartment_init.cpp does not compile under fast.py. It is consistent in the partial sweep and proven in Dolphin.
-- **Why:** It is a static initialiser that reaches the file's pooled .data/.bss and vtables through one base register, so it only compiles right inside a whole compartment.cpp. The vtable keys sit on both sides of CCompartment::DrawNode (row 60, tier B).
-- **Reopens on:** row 60 matching, then a compartment.cpp merge.
+- **Why:** It is a static initialiser that reaches the file's pooled .data/.bss and vtables through one base register, so it only compiles right inside a whole compartment.cpp. The vtable keys sit on both sides of CCompartment::DrawNode (row 60, landed 12-07 in compartment_draw).
+- **Reopens on:** a compartment.cpp merge (row 60 matched 12-07, loop13 mX2).
 - **Sources:** research/notes/pure-link.md, research/notes/undefined-survey-2026-11-13.md, scratch/loop7/dG/notes.md.
 
 ### 91 CPlayerObject::InitMultiplayer (player.cpp, 1,220 B)
@@ -358,7 +358,7 @@ A row can appear on several lines. The bytes on each line are the sizes of every
 | Frame-slot creation and layout (dead backend-removed arrays, inline-region slots, argument-block order) | 5, 85, 89, 50 | 6,156 |
 | FPR web splitting | 32 | 3,856 |
 | Non-CTR 32-bit counted loop | 84 | 1,260 |
-| Whole-file merges (compartment.cpp after row 60, player.cpp, particlesystem.cpp with row 27) | 4, 91, 86 | 6,880 |
+| Whole-file merges (compartment.cpp, row 60 landed 12-07, player.cpp, particlesystem.cpp with row 27) | 4, 91, 86 | 6,880 |
 | Ordinary reconstruction (swap block) | 65 | 1,820 |
 
 Rows by primary section:
@@ -403,7 +403,7 @@ Worked by bA-bD and tF (research/plans/tierBC-agents.md); notes in scratch/loop9
 | 29 | GetClosestWaypointByType | 784 | 16 | research/drafts/GetClosestWaypointByType.8005c6b8.cpp | parameter rank |
 | 59 | aim_cb | 2,264 | 8 | research/drafts/aim_cb.8005e9ec.cpp | on the shared CVector3.h since 12-06 (mA); target block store order needs `target` address-exposed (a copy ctor that casts its source gives 2) + addi IV pair |
 | 41 | CQuaternion::Multiply | 164 | 27 | research/drafts/Multiply.8009174c.cpp | pre-RA order, not colouring (nmap STUCK) |
-| 60 | CCompartment::DrawNode | 1,704 | 34 | research/drafts/DrawNode.80075024.cpp | IsOutside |row|*e colours; renumbering tops out 74/80 |
+| 60 | CCompartment::DrawNode | 1,704 | 0 | src/game/compartment_draw.cpp | LANDED 12-07 (loop13 mX2): reused r/d split webs in IsOutside; research/notes/drawnode-row60.md |
 | 43 | CVolBox::GetExtents | 280 | 35 | scratch/loop8/tE/r43/best_2.cpp | nodes need numbers below every user local |
 | 75 | SNDVOICEI_alloc | 1,700 | 44 | research/drafts/SNDVOICEI_alloc.8015d530.c | volatile/callee split of the two passes; fit tops out 216/227 |
 | 27 | CParticleSystem::UpdateBoundingBox | 2,948 | 47 | research/drafts/UpdateBoundingBox.8007fbe8.cpp | degree/graph change needed (beam 97/99); form question (Q3) |

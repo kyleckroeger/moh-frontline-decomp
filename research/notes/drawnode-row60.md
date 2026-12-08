@@ -1,5 +1,15 @@
 # CCompartment::DrawNode (row 60, 0x80075024)
 
+LANDED 2026-12-07 (loop13 mX2) into unit compartment_draw (src/game/compartment_draw.cpp, after Draw; one_unit
+VERIFIED, full reconstruct identical). The original copy is weak, so the definition (and the class view's
+declaration) is `inline`; Draw's call comes first, so it is not inlined. Ported from the draft's own views to the
+shared headers: CPTFile.h's CPTNode (the axes as right/forward/up with the extents in d.v[3], the centre; the runtime
+words named: m_numChunks, m_flags, m_lights, m_numLights; CPTChunk/CPTTexSwap m_next), CLightPool.h (the entry's
+m_link/m_light; Alloc stays a file-local inline: a member in the header renumbers compartment_shadowbins' labels),
+CLight.h (GetPosition, m_range), CPlane.h (g_pFrustum's planes). Every header includer VERIFIED (header_change.py,
+12 units). The bins' +0x68 is the draw list (m_items; Draw tests it). compartment.cpp keeps its earlier draft as
+the file duplicate (decision (ch)). The draft history follows.
+
 ## mX2, loop13 2026-12-07: 6 -> 0 (code-exact draft)
 
 - `r = row1 dot; f1 = fabs(r);` (r reused for row 1's dot, then assigned the radius): r now has two webs; the first

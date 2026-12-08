@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1370888,
+    "matching_code_bytes": 1372592,
     "total_executable_code_bytes": 1414572,
-    "percent": 96.9118574381509,
+    "percent": 97.0323179025175,
     "categories": {
-      "reconstructed_game": 1134128,
+      "reconstructed_game": 1135832,
       "restored_library": 236760
     },
-    "matching_functions": 4979
+    "matching_functions": 4980
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -652,13 +652,13 @@
     "src/game/clsn_table.cpp": "201e51887dd523461bec1e480c727c144a4b67d6869a9b1baffe5f533a55362f",
     "src/game/collision.cpp": "b610d1c76886648c10708f76139d71e5e945c39332481512608508980c363c2b",
     "src/game/collisionvolume.cpp": "deab5ea5e6788fb2eea315722c498302c42cea4b518ccea4ec90bef6facff21f",
-    "src/game/compartment.cpp": "9be4f8861e4fec12bdb35f33d2ea5bf99bac9221f6887aefd7d5ef1b77eaf78e",
+    "src/game/compartment.cpp": "68d5f303bcfb0c4473fbc4bc7d14144750b5988d3af471f9cc4e74c9f09d5d64",
     "src/game/compartment_bindtors.cpp": "d83a86c65a997a3b96f407f2b889477a583d8140cb19b7dc2449dc0a33f8c80c",
     "src/game/compartment_bins.cpp": "409ec7f06c13ee2414a3b803f316f0d77fa3c119c82e96acce7bec67d2f649d4",
     "src/game/compartment_ccptmatbin_dtor.cpp": "015ab02ee24ab61895330b60262f44773e273eab080c0cea6c361d78089a2d21",
     "src/game/compartment_cptmaterial_dtor.cpp": "8f3d7f6c73095ce3ccd036b188e0009c81b76f7e105e28af90099cf2201515ff",
     "src/game/compartment_ctor.cpp": "6ee0b44b587f9e8824c65e409ced8d9e2295bf9559dc39696563e815dfbd6c4e",
-    "src/game/compartment_draw.cpp": "35314964b177c6d9a0a665b8d118aca7a988a23ecd3907a677cf87e235d5a582",
+    "src/game/compartment_draw.cpp": "78ffe9913fa4925b28519b3b327afed92b45164109539dd5d2099be2a0540d00",
     "src/game/compartment_fastvec.cpp": "b67fa66488486aa480bb256f6ce890c1659c38fd1ed0706c56064105ff4d9bb5",
     "src/game/compartment_fastvec_tri.cpp": "515dde3da1c96c6b55fbc4141ef5d53cc4f76e2243575462b21ceacb20254da0",
     "src/game/compartment_init.cpp": "65731f58dd5765f77e8818882fd63b2da5847ed51c1ba54a4e581b66fd55aa05",
@@ -1305,7 +1305,7 @@
     "include/game/CInputManager.h": "51534a343593571687eb025d3b09aa2bc7dc2a3af41be3d9a55fc1b550a49c52",
     "include/game/CJawController.h": "65766bcac86e72920b722e9fbd9da758c2b15d4c75ddd9597834d6c65afb0506",
     "include/game/CLight.h": "4a9e9f2c2a1e06c26cea85dca0501b71722b11ce4fe71911375ad680f1f7b5f9",
-    "include/game/CLightPool.h": "b11576a6353f406940337dc2d93b61425dbe8063287da983c36c8c136aa9826e",
+    "include/game/CLightPool.h": "505d461a05d04bc168b3b3d0fa343c006e7923508a6bfb65376659cd51bc5d7d",
     "include/game/CLightVolumeManager.h": "0e13e0d8da291106bc13a30539fdd0c5d8694016b7a22e15bf0d8c84f9571f5c",
     "include/game/CLine3.h": "881edc48898ca8d18e96502f1b67c15a2999ed3af8c241bf415ff03aebdecf54",
     "include/game/CLinkedList.h": "0c86c69e7fcbd118988ee5027be72a910e75e1105e0666fd9962cc0e136ebef6",
@@ -1315,7 +1315,7 @@
     "include/game/CMemBuffer.h": "2bd7c2c5c4f1fcbb17c1c8a4b04d4551dd1860bb5ade9be5d98487eac933cb7c",
     "include/game/CMemoryCard.h": "2de3bb5429b49f1b8e198dbace42acd02bb5ffbfc492645ab01b1861797f2c18",
     "include/game/CObjLocationCollisionMap.h": "2c6b274008e319c4bb48f3d375f8785f16936edb01d7ff4cc49633953d2cde19",
-    "include/game/CPTFile.h": "6f8276a556d17a981fddc712b9565dc2165ba55f9340d024351381a9ab2267b5",
+    "include/game/CPTFile.h": "c32bc1214be5e2455facc5ac99ae126a2b8f86dcb513edaf0e21ef33cdc4da9c",
     "include/game/CParticleSystem.h": "83a0bb700489ca2b7fd3becaaac48f093baf2d528c8ad3267754380e1bee96b2",
     "include/game/CParticleSystemTextureBin.h": "505d47d411a07893a21f5e6a59201a2ffbd0da950b3db4747e141d9da7a1b2cd",
     "include/game/CPathNode.h": "40dde19c462c934b3cff7c82e95cda9e28734a25681929cd26985dfcd18536cc",
@@ -1971,7 +1971,7 @@
     "config/GMFE69/compartment_ccptmatbin_dtor.json": "7dc18c28982fcc22ef46f8e6fb2acdaaa5f2b419307312c2235ac81640297185",
     "config/GMFE69/compartment_cptmaterial_dtor.json": "a1e40af7d72f0e085e5dcc42af67f78d8c81973ee1cac60a931d658be6b1f2bd",
     "config/GMFE69/compartment_ctor.json": "0cfead3186aab06413beee4ad719afc10965c6a86e74bb64ef60b8e8d28989e1",
-    "config/GMFE69/compartment_draw.json": "92eb02862c871f86e77e55ebdc14570be381e94670e75046c9809517335ad03d",
+    "config/GMFE69/compartment_draw.json": "5bca6c05cce5b66056bdbbaf5ed708a8e373d997a53aa7f3146d5b317c1848e1",
     "config/GMFE69/compartment_fastvec.json": "f4fd1929216446a7356c160106fb7c860a4c5c16bdc918759010eed10f991442",
     "config/GMFE69/compartment_fastvec_tri.json": "d9c048233b836a7f60624d1eaa4493b5d803b03e9cd33aaa42cf356147cf647b",
     "config/GMFE69/compartment_init.json": "9bf312fb61530324ec4158c87ff17319b2b6827c5ff1c5aa569c8ab973fa34d8",
@@ -40891,8 +40891,8 @@
     {
       "id": "compartment_draw",
       "category": "reconstructed_game",
-      "functions": 1,
-      "code_bytes": 860,
+      "functions": 2,
+      "code_bytes": 2564,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -40926,8 +40926,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "8589424c1d487e95d2c719db82d4b57ce94c927a9bbcc93fd66bda57e6b03c20",
-      "linked_sha256": "073d8ced03cd85a852469f28652cc35b7ff6ba89516452099601766c9b4c8c56"
+      "object_sha256": "0c2d6480ae298ef83bceae8e503bca9777ec5e0a295435d20aadef821d7fa9c6",
+      "linked_sha256": "ba8de77663d94056c0d7e088090b67e75e9d8a500d030c84ac207c419a764fec"
     },
     {
       "id": "bsbifunc_prompttext",
@@ -42936,20 +42936,6 @@
             "size": 2696,
             "kind": "function",
             "name": "TestCDBBranchNodeCollision<6CLine3>__10CCDBObjectCFRC13CDBBranchNodeRC6CLine3R10CCollisionbRQ23dwi24fast_vec<P11CDBTriGroup>",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/compartment.cpp [symbol evidence]",
-        "file_record": 64,
-        "file_name": "compartment.cpp",
-        "ranges": [
-          {
-            "address": "0x80075024",
-            "size": 1704,
-            "kind": "function",
-            "name": "DrawNode__12CCompartmentFR7CPTNodeUlRQ23dwi18fast_vec<P6CLight>",
             "evidence": "exception-index"
           }
         ]

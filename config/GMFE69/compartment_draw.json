@@ -43,19 +43,19 @@
     {
       "name": ".text",
       "address": "0x80074cc8",
-      "size": 860,
+      "size": 2564,
       "type": 1
     },
     {
       "name": "extab",
       "address": "0x8000bbf4",
-      "size": 8,
+      "size": 32,
       "type": 1
     },
     {
       "name": "extabindex",
       "address": "0x80012adc",
-      "size": 12,
+      "size": 24,
       "type": 1
     },
     {
@@ -67,6 +67,12 @@
   ],
   "functions": [
     {
+      "name": "DrawNode__12CCompartmentFR7CPTNodeUlRQ23dwi18fast_vec<P6CLight>",
+      "address": "0x80075024",
+      "size": 1704,
+      "binding": 2
+    },
+    {
       "name": "Draw__12CCompartmentFR12CDrawContext",
       "address": "0x80074cc8",
       "size": 860,
@@ -74,24 +80,35 @@
     }
   ],
   "externals": {
-    "DrawNode__12CCompartmentFR7CPTNodeUlRQ23dwi18fast_vec<P6CLight>": "0x80075024",
     "GetGAMECUBEMatrix34__7CMatrixCFRA3_A4_f": "0x8008eefc",
     "Multiply__7CMatrixFRC7CMatrixRC7CMatrix": "0x8008fc50",
     "OSGetTick": "0x80116a58",
     "Render__11CRenderListFR10CRenderBinPv": "0x800f1168",
+    "__ct__Q23dwi18fast_vec<P6CLight>Fi": "0x80076f68",
+    "__dt__Q23dwi18fast_vec<P6CLight>Fv": "0x80077110",
+    "begin__Q23dwi18fast_vec<P6CLight>Fv": "0x80076fa8",
+    "end__Q23dwi18fast_vec<P6CLight>Fv": "0x80076fb0",
     "g_CurrState": "0x8034e9ac",
     "g_FarPlane": "0x8034e9b8",
+    "g_LightPool": "0x801dd14c",
     "g_MipMapBias": "0x8034e994",
     "g_NearClip": "0x8034e988",
     "g_NearPlane": "0x8034e9b4",
     "g_ProfileBins": "0x802daca0",
+    "g_SPRStack": "0x801ddd6c",
     "g_TexturesCached": "0x8034e9a8",
+    "g_bCPTDisableLighting": "0x8034e9a6",
+    "g_bCPTFogDisabled": "0x8034e9a4",
+    "g_bCPTForceClipped": "0x8034e9a5",
     "g_bDisableMipMapBias": "0x8034e9a7",
     "g_bMipMapScale": "0x8034e998",
     "g_config": "0x80196a80",
     "g_pFog": "0x8034e990",
     "g_pFrustum": "0x8034e98c",
-    "g_pRenderList": "0x8034e980"
+    "g_pRenderList": "0x8034e980",
+    "push_back__Q23dwi18fast_vec<P6CLight>FP6CLight": "0x80076f8c",
+    "reserve__Q23dwi18fast_vec<P6CLight>FPP6CLighti": "0x800770a4",
+    "size__Q23dwi18fast_vec<P6CLight>CFv": "0x80076fc4"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -99,9 +116,11 @@
   "local_externals": [
     "g_CurrState",
     "g_FarPlane",
+    "g_LightPool",
     "g_MipMapBias",
     "g_NearClip",
     "g_NearPlane",
+    "g_SPRStack",
     "g_bMipMapScale",
     "g_pFog",
     "g_pFrustum",
@@ -115,6 +134,9 @@
     "g_NearClip",
     "g_NearPlane",
     "g_TexturesCached",
+    "g_bCPTDisableLighting",
+    "g_bCPTFogDisabled",
+    "g_bCPTForceClipped",
     "g_bDisableMipMapBias",
     "g_bMipMapScale",
     "g_pFog",

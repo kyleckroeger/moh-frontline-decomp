@@ -574,8 +574,8 @@ template <class T> __declspec(weak) void offsetPtr(T*& pointer, int base) {
 
 template class dwi::fast_vec<CLight*>;
 
-// Row 60's draft (research/drafts/DrawNode.80075024.cpp), compiled here as a stripped file duplicate (decision (ch)):
-// the original copy at 0x80075024 stays unmatched and unclaimed; the body is here only for the file's
+// Row 60's earlier draft, compiled here as a stripped file duplicate (decision (ch)): compartment_draw.cpp
+// places the original copy at 0x80075024 (the matched body); the body is here only for the file's
 // table/.data order and the weak fast_vec<CLight*> copies it instantiates.
 #include <math.h>
 #include "game/CLight.h"

@@ -2,14 +2,16 @@
 // every file that uses it (PortReadiness step 3.3).
 //
 // Inferred: the names (after g_LightPool), the members and the inline Init and Reset (no symbols; the compartment
-// files' views; the entry's first two words are not named).
+// files' views; the entry's first two words from CCompartment::DrawNode).
 #ifndef GAME_CLIGHTPOOL_H
 #define GAME_CLIGHTPOOL_H
 
+class CLight;
+
 struct CLightPoolEntry {
-    int data00;
-    int data04;
-    CLightPoolEntry* m_next;
+    CLightPoolEntry* m_link;  // the next light of the node that holds this entry (CCompartment::DrawNode)
+    CLight* m_light;
+    CLightPoolEntry* m_next;  // the pool's free or used list
 };
 
 struct CLightPool {

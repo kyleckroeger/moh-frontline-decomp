@@ -29,6 +29,7 @@
 class CCPTMatBin;
 struct gcVertex;
 struct CPTNode;
+struct CLightPoolEntry;
 struct ShapeFile;
 
 // The on-disc image of a CCPTMatBin (0x70 bytes; the material records the loader constructs in
@@ -61,7 +62,7 @@ struct CPTDisplayList {
 
 struct CPTChunk {
     GAME_PTR32(CPTNode) m_node;
-    unsigned char unknown04[4];
+    GAME_PTR32(void) m_next;           // runtime: the next record in its material's draw list (DrawNode)
     GAME_PTR32(CCPTMatBin) m_bin;
     GAME_PTR32(CPTDisplayList) m_list;
     unsigned char unknown10[4];
@@ -83,7 +84,7 @@ union CPTTexSwapState {
 
 struct CPTTexSwap {
     GAME_PTR32(CPTNode) m_node;
-    unsigned char unknown04[4];
+    GAME_PTR32(void) m_next;    // runtime: the next record in its material's draw list (DrawNode)
     GAME_PTR32(CCPTMatBin) m_bin;  // the current material
     GAME_PTR32(CPTDisplayList) m_list;
     unsigned char unknown10[4];
@@ -101,13 +102,16 @@ struct CPTNode {
     CVector3 center;
     GAME_PTR32(CPTNode) m_children[2];  // +0x40
     GAME_PTR32(CPTChunk) m_chunks;
-    unsigned char unknown4c[4];
+    int m_numChunks;
     GAME_PTR32(CPTTexSwap) m_swaps;
     int m_numSwaps;
-    unsigned char unknown58[2];
+    short m_flags;              // +0x58 runtime (DrawNode): 2 lit, 4 clipped, 8 fogged
     signed char m_visible : 1;  // +0x5a
     signed char m_bits : 7;
-    unsigned char unknown5b[0x15];
+    unsigned char unknown5b;
+    GAME_PTR32(CLightPoolEntry) m_lights;  // +0x5c runtime (DrawNode): the lights touching the node, at most three
+    int m_numLights;
+    unsigned char unknown64[0xc];
 
     float Extent(int axis) const { return ((const float*)this)[axis * 4 + 3]; }
 };
