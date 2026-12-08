@@ -1024,6 +1024,12 @@ mAA2 done 12-07 (826c4fcd): row 46 68 -> 62 (FPR colours only, nmap STUCK); park
      (search-driven, flagged), and c as named floats is in the named-copy family.
 The slot is left free: the remaining open rows have no fresh lead.
 
+mAD done 12-07 (9dffc08e): row 65 154 -> 149; row 84 parks at 222 (CTR-conversion conditions now documented).
+(eu) Coordinator decision (reversible): a construct whose only job is to steer an earlier pass and that later passes fold
+     back is acceptable only when the final code is identical and nothing is stored (the Q4/(dq) principle). Row 84's
+     two-path `one` adds an if, so it is not; the lead stays open for a form with no added code.
+mAD's slot is left free too.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
