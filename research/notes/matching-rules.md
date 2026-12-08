@@ -872,3 +872,13 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   as user pointers (`hist++`) instead gets the colours but keeps `mr` copies (named = temp). GPR replay for nmap
   DUMPs: research/tools/alloc/gmove.py (K 29, volatile r0,r3..r12, then the lowest callee register already
   obtained, else the next below r31; exact on 141/141 nodes; SET=node:index, MOVE=, GREEDY=n).
+- **Drop named pointer/field locals that the original reads through the base expression** (mAB2, loop13, row 31
+  _AnimTranDoTransition 146 -> 30, plain source). A named local (`prev = &channels[i]`, `prevAnim = prev->anim`)
+  is a low-index user node, so it pops early and takes the lowest free volatile; written as
+  `channels[i].anim` the CSE temp is high-index and pops where the original's register says. Each removal
+  shifted a whole inline region (here FindTransition's r3..r12 by one). Also: an inline's `int best` assigned
+  from an `unsigned short` keeps the zero-extended copy (`mr rX,r4`), `unsigned short best` takes the raw call
+  result (`mr rX,r3`); `x * 0.5f` and `x / 2.0f` give the same instructions but different FPR operand order.
+  A fix elsewhere can make an earlier copy device unnecessary: re-test accepted devices (here the userInfo
+  out-reference copy) after each step. Spill picks on ~150-degree callee nodes follow min(reference cost / degree),
+  not sim2's min(1/degree); an exact colour replay from the tracer's real pop order is scratch/loop13/mAB2/col.py.

@@ -150,9 +150,10 @@ void AnimChanSetDelayByState(AnimObjHdr_t*, AnimChannel_t*, unsigned short, floa
 
 static inline int StrongestChannel(AnimObjHdr_t* object, AnimChannel_t* channels, unsigned short state) {
     float weight = 0.0f;
-    int best = 0xffff;
+    unsigned short best = 0xffff;
+    unsigned short i;
     unsigned short count = AnimChanGetNumRunningOrDoneByState(object, channels, state);
-    for (unsigned short i = 0; i < count; i++) {
+    for (i = 0; i < count; i++) {
         unsigned short channel = AnimChanGetStateChannelByIndex(object, channels, state, i);
         if (channel != 0xffff && weight < channels[channel].weight) {
             weight = channels[channel].weight;
@@ -169,7 +170,7 @@ static inline bool StartTransition(AnimStInfo_t* states, AnimObjHdr_t* object, A
         unsigned int channel = AnimChanStartAnim(object, channels, file, transition->anim, 0xffff, info, 1.0f);
         if (channel != 0xffffffff) {
             float life = AnimSeqGetLife(channels[channel].list);
-            unsigned int frames = (unsigned int)(life * (1.0f - transition->fraction) * 0.5f);
+            unsigned int frames = (unsigned int)(life * (1.0f - transition->fraction) / 2.0f);
             unsigned int hold = (unsigned int)life - frames * 2;
             AnimWgtSetLinear(&slot->weight, -1.0f, 0.0f, frames);
             AnimWgtSetLinearInAndOut(&states->slots[k + 1].weight, -1.0f, 1.0f, frames, hold);
@@ -186,13 +187,11 @@ static inline bool StartTransition(AnimStInfo_t* states, AnimObjHdr_t* object, A
     }
 }
 
-// mAB 2026-12-07: info passed on through an out-reference copy (userInfo) at entry: 185 -> 146 (top six callee
-// colours now the original's; trigger/current/info/failed r21-r24 still permuted).
-static inline void SetInfo(void*& o, void* c) { o = c; }
+// mAB2 2026-12-07: 146 -> 30 (no prev/prevAnim locals, unsigned short best, i declared before count,
+// frames / 2.0f, info passed directly); r21-r31 exact, StrongestChannel r17-r20 and the first FindTransition's
+// nextAnim (r19) still differ (scratch/loop13/mAB2/notes.md).
 void _AnimTranDoTransition(AnimStInfo_t* states, AnimObjHdr_t* object, AnimChannel_t* channels, unsigned short to,
                            unsigned short current, unsigned long trigger, void* info) {
-    void* userInfo;
-    SetInfo(userInfo, info);
     AnimTranTransListArray_t* array = &AnimTran_TransListArray;
     bool failed = true;
     for (int k = 0; k < 4; k++) {
@@ -203,20 +202,15 @@ void _AnimTranDoTransition(AnimStInfo_t* states, AnimObjHdr_t* object, AnimChann
             if (array->count != 0) {
                 unsigned short fromChannel;
                 unsigned short toChannel;
-                AnimChannel_t* next;
-                AnimChannel_t* prev;
-                unsigned short prevAnim;
                 AnimTranData_t* transition;
                 fromChannel = StrongestChannel(object, channels, slot->state);
                 toChannel = StrongestChannel(object, channels, to);
                 if (fromChannel != 0xffff && toChannel != 0xffff) {
-                    next = &channels[toChannel];
-                    prev = &channels[fromChannel];
-                    prevAnim = prev->anim;
+                    AnimChannel_t* next = &channels[toChannel];
                     transition =
-                        (AnimTranData_t*)FindTransition(array, next->anim, next->fileNum, to, prevAnim, prev->position);
+                        (AnimTranData_t*)FindTransition(array, next->anim, next->fileNum, to, channels[fromChannel].anim, channels[fromChannel].position);
                     if (!transition)
-                        transition = (AnimTranData_t*)FindTransition(array, 0xffff, 0, to, prevAnim, prev->position);
+                        transition = (AnimTranData_t*)FindTransition(array, 0xffff, 0, to, channels[fromChannel].anim, channels[fromChannel].position);
                     if (!transition)
                         transition = (AnimTranData_t*)FindTransition(array, next->anim, next->fileNum, to, 0xffff, 0);
                     if (!transition)
@@ -228,7 +222,7 @@ void _AnimTranDoTransition(AnimStInfo_t* states, AnimObjHdr_t* object, AnimChann
                             failed = false;
                             break;
                         case 1: {
-                            unsigned int frames = (unsigned int)(transition->frames * prev->rate);
+                            unsigned int frames = (unsigned int)(transition->frames * channels[fromChannel].rate);
                             AnimWgtSetLinear(&slot->weight, -1.0f, 0.0f, frames);
                             AnimWgtSetLinear(&states->slots[k + 2].weight, 0.0f, states->slots[k + 2].weight.target,
                                              frames);
@@ -240,7 +234,7 @@ void _AnimTranDoTransition(AnimStInfo_t* states, AnimObjHdr_t* object, AnimChann
                             failed = false;
                             break;
                         case 3:
-                            failed = StartTransition(states, object, channels, to, userInfo, transition, slot, k);
+                            failed = StartTransition(states, object, channels, to, info, transition, slot, k);
                             break;
                         }
                     }
