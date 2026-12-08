@@ -1,5 +1,14 @@
 # PATHI_eventstart (row 30): notes
 
+## loop13 mAC2, 2026-12-07: 160 (draft unchanged)
+
+mAC's inline-local rule (row 77): the whole body as `static inline int EventStart(int)` is not inlined (too big for
+`-inline auto`), so locals cannot all move above the '@' band. Inline copies of `saved` (Copy(&saved, track) /
+Copy(saved, track)) 160 inert; `saved = Get(track)` 560; track through an inline 169. nmap still STUCK (20 nodes).
+The callee order (ours @237 @238 @239 @240 event restore track ..., orig @238 @239 @240 track event restore @237 ...)
+comes from spill sweeps (degrees ~250): research/tools/alloc/gmove.py replays 284/316 nodes only (292 with a
+uses/degree spill pick, scratch/loop13/mAC2/gm2.py). Probes: scratch/loop13/mAC2/pe/.
+
 ## loop12 mO2, 2026-12-07: 160 (draft unchanged), read and probed only
 
 Probes: scratch/loop12/mO2/e1..e6.cpp. The SROA'd `saved = *track` copy keeps the original's field ranks out of reach
