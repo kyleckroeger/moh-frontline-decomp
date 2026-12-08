@@ -81,3 +81,20 @@ Probes in scratch/loop12/mN3/ (a/, s/, r/, e/, g/, rz/).
 - fitF_greedy on qRD (scratch/loop12/mN3/qRD_greedy.txt): only +3..+8 steps (Unitize's squares 319/320 next to 317,
   which are header code; o.Scale's product 313 -> 32.5; 307 -> 32.5). bx/by/bz dead-initialised (95-116), BoxPoint
   before Evaluate (78), interleaved q/r adds (56): no gain.
+
+## mR, loop13 2026-12-07: 46 kept (no improvement); first block diagnosed
+
+- First block (lines 30-56, 12 of the 46): research/tools/alloc/postreplay.py (box_dispatch, block 2, start 20) replays a
+  post-allocation schedule of our block 2 and gives the original's order exactly (12 -> 0). So the original's first
+  block was rescheduled after allocation (some pcode inserted or deleted there between the passes) and ours is not:
+  our block 2 has no MR/FMR and nothing deleted. The pre-RA order is already right, which is why dF's c8 search found
+  no single change. Needed: an edit that puts a coalesced temp->temp copy or a backend-dead pcode into block 2 and adds
+  no code. Tried without effect (blk2 stays 12 or code breaks): r spelled per call or inside AxisSeparates, a radius
+  inline, `r = eps + r`; dead inits of result/sep (removed in IR); OSGetTick's result through inlines, named or
+  narrowed; `ds += dd`, `half = -half`, a named fabs local in AxisSeparates; dots in caller locals or before the dir
+  copy; start/dir as references or temps; diff through a returning inline or a struct copy (memory copies, 559-568);
+  box_line's Clip form AxisSeparates(axis, offset, dir, ...) by value (565-604) or by reference (88); line declared
+  first or unnamed; mixed d.c/d.v or Dot(x, y, z) spellings of one dot (IR still CSEs the basis loads).
+- cmpwi r30,2: `if (result == 2)` with or without `code` still compares Compare's return temp: IR propagates
+  `result = code` through the two-predecessor block; the original's cmpwi reads the copy. Not solved.
+- Probes and scorer (blk2/mid/tail split) in scratch/loop13/mR/ (not committed).
