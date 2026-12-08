@@ -877,6 +877,12 @@ research/tools/alloc/fitF_greedy.py.
 Run 5 ended 12-07 afternoon: row 85 landed (96.54%); drafts improved: 86 543 -> 417, 45 86 -> 46, 32 445 -> 438,
 66 194 -> 137. Near rows dry. No agents running; next run waits for the maintainer.
 
+Run 6 (12-07 evening, the maintainer: "continue the plan, get agents going", away for a while): loop13, the rows that
+moved in run 5. mQ row 86 RenderSystem (417); mR row 45 box TestCollision (46); mS row 66 FindIntersection (137), plus
+the fitFg.py RI=<record> follow-up into research/tools/alloc/fitF_greedy.py; mT row 32 cdbgeom TestCollision (438).
+A lane that finishes with progress is relaunched fresh from its notes; a dry lane's slot goes to the next-closest row
+with a new lead. (dt) is still flagged to the maintainer.
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
