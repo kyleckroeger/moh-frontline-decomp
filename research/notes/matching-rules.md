@@ -870,5 +870,5 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   moving the code that owns those locals into an inline (the k-loop scan as `ScanHistory(hist)`) puts them there;
   their order inside the inline still follows declaration (here reversed: max3 .. max1, j). Naming the IV bases
   as user pointers (`hist++`) instead gets the colours but keeps `mr` copies (named = temp). GPR replay for nmap
-  DUMPs: scratch/loop13/mAC/gmove.py (K 29, volatile r0,r3..r12, then the lowest callee register already
+  DUMPs: research/tools/alloc/gmove.py (K 29, volatile r0,r3..r12, then the lowest callee register already
   obtained, else the next below r31; exact on 141/141 nodes; SET=node:index, MOVE=, GREEDY=n).

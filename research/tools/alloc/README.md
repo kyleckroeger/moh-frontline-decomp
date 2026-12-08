@@ -144,3 +144,7 @@ open rows on 2026-11-18 is research/notes/matching-triage-2026-11-18.tsv.
   edges on the real registers), replays ssim.schedule(prera=False) with the pre-RA pick order as input order, and
   compares with the original. "postRA == orig": look for an edit that inserts or deletes pcode in that block between
   the passes (matching-rules, "A dead instruction deleted before allocation..."). Row 45 block 2: 12 lines -> 0.
+- `gmove.py DUMP [K]` (mAC loop13, 2026-12-07): GPR simplify+colour replay of an nmap.py DUMP= graph (K 29; volatile
+  r0,r3..r12, then the lowest callee register already obtained, else the next below r31), exact on 141/141 nodes of
+  PROFILE_UPDATE. SET=node:index,... scores a renumbering (e.g. user locals moved above the '@' band = inline locals,
+  matching-rules "Number locals above the IR induction temps"); MOVE=n,..|all tries single-node moves; GREEDY=n climbs.
