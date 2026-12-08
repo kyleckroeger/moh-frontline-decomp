@@ -157,3 +157,29 @@ statement permutations), hc_mx.py (rotation-matrix spelling climb), hc_all.py (m
 - Rotate block (889-960, ~65): c f19, s*axis.x f18, s*axis.y f17, w f20 in the original (ours c f5); the block is
   rescheduled after allocation (size.y spill). nmap's per-node map there is ambiguous.
 - Quad (961-1060, ~50): the corner fadds take b first (`fadds d, b, c-a`, original c-a first) and the colours follow.
+
+## loop13 mQ3, 2026-12-07: 191 flat
+
+Tools in scratch/loop13/mQ3/ (notes.md there): sym.py (symbolic value flow of both columns of a d.py `all` dump:
+maps each original def to our register when a block is rescheduled after allocation), fixmap.py (rewrites nmap's
+ambiguous `orig fA/fB` lines in one block with sym.py's single register so fitF can score them), fitF_q.py (top 40
+index moves and degree adds), secs.sh (mismatches per section), cc.py (compile and disassemble a probe file).
+
+- Rotate block (889-960): the value flow is identical to the original's (sym.py maps every def one-to-one), so only
+  the colours and the post-allocation order differ. fitF on the fixed map (182 of 319 nodes right): the only big
+  single change is m[1][1]'s value (node 488) at index 527-528 (+14 nodes). One slot either side loses nodes, so no
+  source change follows from it. A +1 degree on node 500 (the up.y load) or node 553 gives +6.
+- Quad (961-1065): commutative float ops put a lone leaf operand first (matching-rules.md). So the original's
+  `fadds d, (c-a), b` means c-a and c+a were named variables. With named float l/r (231), CVector3 l/r (230) or
+  every b spelled as a cast (228), the 1-op corner arguments are substituted at their uses: the vertex 3/4 corners
+  land after the quad block split, where the original computes all twelve in block 1. All 720 l/r statement orders
+  stay at 231, and a spelling climb over the 24 l/r sites gives 218. In the base form, an all-cast spelling of the
+  Quad arguments keeps every corner as an early inline temp (223). Component-major, reversed or y/z/x Quad
+  parameter orders give 197 or more.
+- Inert or worse on 191: a BuildRot(CMatrix33&, axis, s, c) inline (193, blind 174 but regs 97; climbing its
+  statement order is flat), angle inside the inline (198), sin/cos as call arguments (cos is called first: 355),
+  an XRows vector-matrix inline for a/b (191/193), named copies of s, c or k at every position (inert),
+  `(1.0f - c)` without the k name (inert), SinCos/Cos/Sin out-reference inlines (inert), Sinf/Cosf value inlines
+  (196), w/h hoisted above `if (!rotate)` (609), climbs over the a/b row order, alone and together with the matrix
+  statements (flat). For `now`: out-reference, pointer-out, split declaration and value-returning inline are all
+  inert.

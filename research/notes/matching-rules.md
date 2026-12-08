@@ -813,3 +813,16 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   `x *= 1.0f;` do not. With a variable argument (row 29's parameters) the self-assignment is inert: the copy is
   propagated. The pre-RA scheduler takes equal-height loads in input order and others by height. Only the order
   within a pair had to come from the input, which is why the enemy load had to precede its origin load.
+- **`return r *= k` gives the product its own virtual register after the conversion** (mQ2 loop13, row 86
+  RandomFloat 379 -> 335). `float r = conv; return r *= k;` generates the conversion first and the product into a
+  new register. In-place `r *= k; return r;` puts both in the local's register. `return r * k` gives the product
+  its own register but generates k first.
+- **Check side-effect order on statement-order climbs** (mQ2 loop13, row 86). An unconstrained climb can reorder
+  calls with side effects (Random) and score better while feeding values to the wrong uses: the 236 order put
+  size.y before size.x, which swaps which Random goes where. Before accepting a climbed order, check the
+  original's data flow (which conversion slot feeds which store) and keep calls in that order (hc_lines.py CONS).
+- **Commutative float ops put a lone leaf operand first** (mQ3 loop13, row 86 quad; probes in scratch/loop13/mQ3/t1-t4.cpp).
+  `(c - a) + b`, `b + (c - a)` and `(c - a) + (b - 0.0f)` all emit `fadds d, b, c-a` (also for fmuls). A CSE'd
+  subexpression or a value-returning inline's result still counts as an expression. Two leaves keep source order:
+  with a named local `float t = c - a;` (single use or not), `t + b` emits `fadds d, t, b` and `b + t` emits
+  `fadds d, b, t`. So an original `fadds d, (c-a), b` means c - a was a named variable.
