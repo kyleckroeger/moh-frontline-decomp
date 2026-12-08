@@ -10,11 +10,13 @@
 // (functions are emitted in reverse source order), so the radian overloads
 // are defined first; the conversion's separate scaling statement is inferred.
 // The constants are entries of the file's .sdata2 pool.
-// The inline BuildRot body below is the landed out-of-line CMatrix::BuildRot
-// (src/game/matrix_translate.cpp) respelled so that it still compiles
-// byte-exact out of line: BuildRot must stay as landed. With it, Rotate is 21
-// lines off (the 1.0f constant's register and s's register). MulV is an inferred
-// value-returning product helper.
+// Rotate's own BuildRot copy (ruling 2026-12-05: a per-function rewrite is accepted
+// if the landed out-of-line CMatrix::BuildRot, src/game/matrix_translate.cpp, stays
+// byte-exact; this draft no longer defines BuildRot). mW loop13 2026-12-07: a free
+// inline RotBuild(CMatrix*, ...) instead of the member inline (21 -> 17), axis.x as
+// a const local (non-const: 17; inert in the member form) and an unconstrained climb's
+// declaration/statement order: 15, FPR colours only (the 1.0f constant f8, ty f6,
+// s f5; nmap: STUCK on this graph). MulV is an inferred value-returning product helper.
 void MathSinCos(long, float*, float*);
 void PSMultMatrix(float*, const float*, const float*);
 extern "C" void* memcpy(void*, const void*, unsigned long);
@@ -40,56 +42,62 @@ inline void CMatrix::Multiply(const CMatrix& a, const CMatrix& b) {
 
 inline float MulV(float a, float b) { return a * b; }
 
-inline void CMatrix::BuildRot(CVector3 axis, float angle) {
-    float s;
-    float c;
-    float tyy;
-    float txz;
+inline void RotBuild(CMatrix* m, CVector3 axis, float angle) {
+    float tx;
+    float t;
     float tyz;
+    float s;
+    float tyy;
+    float tzz;
+    float txz;
     float sy;
+    float sx;
+    float c;
+    float sz;
+    float tz;
+    float ty;
+    float txy;
+    float txx;
     MathSinCos(2670176.8f * angle, &s, &c);
-    float t = 1.0f - c;
-    float tx = t * axis.d.v[0];
-    float ty = t * axis.d.v[1];
-    float txy = t * axis.d.v[0];
+    const float ax = axis.d.v[0];
+    t = 1.0f - c;
+    tx = t * ax;
+    ty = MulV(t, axis.d.v[1]);
+    txx = tx * ax;
+    txy = t * ax;
     txy *= axis.d.v[1];
+    tyy = MulV(ty, axis.d.v[1]);
     txz = tx;
     txz *= axis.d.v[2];
-    tyy = ty;
-    tyy *= axis.d.v[1];
-    tyz = t * axis.d.v[1];
-    tyz *= axis.d.v[2];
-    float tz = MulV(t, axis.d.v[2]);
-    sy = s;
-    sy *= axis.d.v[1];
-    float txx = tx * axis.d.v[0];
-    float sx = s * axis.d.v[0];
-    float tzz = tz * axis.d.v[2];
-    float sz = s;
+    sy = s * axis.d.v[1];
+    sx = s;
+    sx *= ax;
+    tyz = t * axis.d.v[1] * axis.d.v[2];
+    tz = t;
+    tz *= axis.d.v[2];
+    sz = s;
     sz *= axis.d.v[2];
-
-
-    right.d.v[0] = txx + c;
-    right.d.v[1] = txy + sz;
-    right.d.v[2] = txz - sy;
-    right.d.v[3] = 0.0f;
-    front.d.v[0] = txy - sz;
-    front.d.v[1] = tyy + c;
-    front.d.v[2] = tyz + sx;
-    front.d.v[3] = 0.0f;
-    up.d.v[0] = txz + sy;
-    up.d.v[1] = tyz - sx;
-    up.d.v[2] = tzz + c;
-    up.d.v[3] = 0.0f;
-    pos.d.v[0] = 0.0f;
-    pos.d.v[1] = 0.0f;
-    pos.d.v[2] = 0.0f;
-    pos.d.v[3] = 1.0f;
+    tzz = MulV(tz, axis.d.v[2]);
+    m->right.d.v[0] = txx + c;
+    m->right.d.v[1] = txy + sz;
+    m->right.d.v[2] = txz - sy;
+    m->right.d.v[3] = 0.0f;
+    m->front.d.v[0] = txy - sz;
+    m->front.d.v[1] = tyy + c;
+    m->front.d.v[2] = tyz + sx;
+    m->front.d.v[3] = 0.0f;
+    m->up.d.v[0] = txz + sy;
+    m->up.d.v[1] = tyz - sx;
+    m->up.d.v[2] = tzz + c;
+    m->up.d.v[3] = 0.0f;
+    m->pos.d.v[0] = 0.0f;
+    m->pos.d.v[1] = 0.0f;
+    m->pos.d.v[2] = 0.0f;
+    m->pos.d.v[3] = 1.0f;
 }
-
 void CMatrix::Rotate(CVector3 axis, float angle) {
     CMatrix rot;
-    rot.BuildRot(axis, angle);
+    RotBuild(&rot, axis, angle);
     Multiply(*this, rot);
 }
 
