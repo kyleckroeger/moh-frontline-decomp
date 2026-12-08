@@ -979,6 +979,11 @@ mX done 12-07 (6989c387): row 60 DrawNode 34 -> 6; row 76 stays 30; row 26 not r
      IsOutside's `double f2, f1, f0`) is in the (eb)/10-30 named-copy family; the ifabs helper is in (ei). No added code.
 mX2 continues row 60 (6 IsOutside colours), then row 26.
 
+mZ done 12-07 (7e0695b3): row 45 46 -> 45; row 77 stays 80 (structural lead pu_L1.cpp, not committed).
+(em) Coordinator decision (reversible): a chained assignment that re-assigns a named copy on one path
+     (`result = collision.m_result = code;`) is ordinary C and in the named-copy family; no code.
+mAC takes the slot: row 77 from mZ's pu_L1.cpp form (colours only), then row 30 PATHI_eventstart (160).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
