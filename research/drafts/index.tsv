@@ -22,7 +22,6 @@ real_lines	size	address	function	compile_settings_from	draft
 185	800	800d8bac	SweepAllExtents__6CSceneFv	config/GMFE69/scene_findif.json	research/drafts/SweepAllExtents.800d8bac.cpp
 160	2296	8010ee50	PATHI_eventstart__Fi	config/GMFE69/path_restore.json	research/drafts/PATHI_eventstart.8010ee50.cpp
 16	784	8005c6b8	GetClosestWaypointByType__15CAIFilterGlobalCFPC12_PropBSPLeafRC21CAIFilterRealPosition19DWI_OBJECT_CRC_ENUMbf	config/GMFE69/AIFilter_visit.json	research/drafts/GetClosestWaypointByType.8005c6b8.cpp
-80	980	800f3578	PROFILE_UPDATE__Fv	config/GMFE69/debug_prof_profilebin_ctor.json	research/drafts/PROFILE_UPDATE.800f3578.cpp
 222	1260	800f712c	DMMorphBlendDisplayLists__FP16DMRenderObject_T	config/GMFE69/dmmorph_buffers.json	research/drafts/DMMorphBlendDisplayLists.800f712c.cpp
 437	3856	8006e0b0	TestCollision__10CCDBVolBoxCFRC9CTriangleR10CCollisionb	config/GMFE69/cdbgeom_triangle_ctor.json	research/drafts/TestCollision.8006e0b0.cpp
 6	1704	80075024	DrawNode__12CCompartmentFR7CPTNodeUlRQ23dwi18fast_vec<P6CLight>	config/GMFE69/compartment.json	research/drafts/DrawNode.80075024.cpp
