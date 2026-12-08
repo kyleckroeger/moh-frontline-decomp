@@ -78,3 +78,34 @@ The `INC` override is no longer needed: decision (dd) landed (0305b9c8), and the
   the input order differs (preorder.py: 25 positions, no single move fixes it). l/r locals fix the operand order but
   lose elsewhere.
 - Setup block 2 (375-460) and the inner loop (600-870) as mM left them.
+
+## loop13 mQ, 2026-12-07: 417 -> 379
+
+Tools in scratch/loop13/mQ/: sc.sh FILE [q|sbs] (score), splits.py (counts at the 5th seed store and color[0..1] and
+the loop's block ids, from a gencnt dump), tryrf.sh NAME RANDOM RANDOMFLOAT (variant of Random/RandomFloat: score plus
+splits), fsc.sh SRC FORCE (forced-split build and score), hc_all.py (mM2's spelling climb), hc_o.py (setup block 2
+statement-order climb). Forced-split probe: research/tools/alloc/gcforce.py.
+
+- Forced splits (gcforce.py) on the 417 draft: block 1 ending after the 5th seed STW and block 2 after color[1]'s store
+  give 379; one statement earlier or later costs 7-32 lines; the third block's split (before or after the `if
+  (!rotate)` compare) changes nothing.
+- What a source change needs, with p extra gen pcodes in each Random's seed-update statement and q in its return and
+  conversion: block 1 `5p + 4q` in 8..13 (and `4p + 4q` <= 13 at vel.x's store), block 2 `3p + 4q` in 10..18.
+  So p + q = 3 with p <= 1. Per-site changes cannot do it (the loop's member accesses go through hoisted address
+  registers; inline value arguments and float temps are copy-propagated before generation: Fade(...) colour helper
+  and `float rN = RandomFloat()` locals are byte-identical; a RandomVec(CVector3&, ...) helper loses the hoisting, 878).
+- 417 -> 379: `float r = (short)((unsigned short)Random() & 0x7fff);` in RandomFloat (q = 3: clrlwi 16, the mask
+  and an extsh at generation, folded later; no code). Other forms with the right splits: Random returning
+  `(unsigned)(g_CurrentSeed << 17) >> 17` with `(short)(Random() & 0x7fff)` 383, `(short)((unsigned)(Random() << 17)
+  >> 17)` 383, `(short)g_CurrentSeed & 0x7fff` with `(short)(Random() & 0x7fff)` 393. q = 2 forms (`(short)(Random()
+  & 0x7fff)`, `(unsigned short)Random() & 0x7fff`) split block 1 right but leave color[1] at 99: 386.
+- On 379: the spelling climb (all 183 sites, single flips) and the setup block-2 order climb find nothing; the l/r
+  CVector3 corner locals (original fadds operand order) climb to 401 only.
+
+## What is left (379)
+
+- Inner loop (660-900, ~170 lines): the blocks now split where the original's do; what remains is the order of the
+  seed stores and conversions inside block 1/2 (the original's 2nd Random computes its seed in r0, ours in r4) and FPR
+  colouring.
+- Setup block 2 (375-460) and the quad (900-1065) as mM2 left them. preorder.py cannot match setup block 2's nodes:
+  its live-in registers differ (f15/f16), so symbolic matching fails for 5 nodes.

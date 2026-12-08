@@ -1,5 +1,5 @@
-// Research draft for CParticleSystem::RenderSystem (0x8007d704), real 417 lines off (455 before loop12 mM2,
-// 543 before loop12 mM, 854 before the 2026-11-30 deep dive). On the shared headers (CVector3 d.v[i], CMatrix
+// Research draft for CParticleSystem::RenderSystem (0x8007d704), real 379 lines off (417 before loop13 mQ,
+// 455 before loop12 mM2, 543 before loop12 mM, 854 before the 2026-11-30 deep dive). On the shared headers (CVector3 d.v[i], CMatrix
 // rows, CColor, CRenderBin/CUcodeRenderBin, CParticleSystem) with src/game/particlesystem.cpp's declarations and
 // statics. Notes: research/drafts/notes/particlesystem_render.md.
 // The end of particlesystem.cpp (0x8008128c): weak copies of header inlines
@@ -167,7 +167,9 @@ struct CMatrix33 {
 };
 
 static inline short Random() { g_CurrentSeed = g_CurrentSeed * 1103515245 + 12345; return g_CurrentSeed & 0x7fff; }
-static inline float RandomFloat() { float r = Random(); r *= 1.0f / 32767.0f; return r; }
+/* The (unsigned short)/& 0x7fff/(short) chain emits no code; its two generation-time pcodes per call put the
+   inner loop's block splits where the original's are (after the 5th seed store and after color[1]). */
+static inline float RandomFloat() { float r = (short)((unsigned short)Random() & 0x7fff); r *= 1.0f / 32767.0f; return r; }
 
 static inline void RotateByRows(CVector3& r, const CMatrix& t, CVector3 v) {
     r.d.v[0] = v.d.v[0] * t.right.d.v[0] + v.d.v[1] * t.right.d.v[1] + v.d.v[2] * t.right.d.v[2];

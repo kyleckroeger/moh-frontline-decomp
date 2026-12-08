@@ -125,3 +125,9 @@ open rows on 2026-11-18 is research/notes/matching-triage-2026-11-18.tsv.
   allocation, matches our instructions to the original's by symbolic value and replays the pre-RA pass (ssim) for
   our input order or an ORDER list; GREEDY=1 searches single node moves that give the original's order. KEY=
   function-name substring. Tells whether a block's order difference is codegen order (a source change) or colours.
+
+## Forced block-split probe (loop13 mQ, 2026-12-07)
+
+- `gcforce.py <src> <unit> [out]` with `FORCE='N=V,...'` and `SCHED_OBJ=obj`: dB2's gencnt.py (CodeGen's
+  per-statement `pcodeCount > 100` block split) that makes the N-th check see V (101 = split here, small = no split),
+  then restores the real count. Score the object to learn what a split is worth before hunting a spelling for it.
