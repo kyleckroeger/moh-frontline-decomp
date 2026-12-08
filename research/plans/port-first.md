@@ -915,6 +915,13 @@ mR2 done 12-07: row 44 YUV_WriteRow LANDED (2db43553, +620 B, 96.58%); rows 37 (
 docs/PortReadiness.md and docs/Dolphin.md updated for the landing. mU takes the slot: row 74
 DMClusterSkelTraverseHeirarchy (6), then rows 6 and 18 with today's new tools (postreplay.py, psim.py, gcforce.py).
 
+mT2 done 12-07 (ed90350b notes): row 32 stays 437 and parks. The original's late interference graph is denser than ours
+(best must go in a blocked pass); lead: why the axis-7 p1 <- na0n copy coalesces without the b2e1 split but not with it
+(~410 reachable if it does).
+(eb) Coordinator decision (reversible): `float na0n = -a0n;` fed to two calls is in the 10-30 named-copy family, provided
+     the landed form adds no copy (961, not 965).
+mV takes the slot: rows 29 GetClosestWaypointByType (16) and 22 ChooseCoverPointByType (20; (cy) 8-line form to re-prove).
+
 ## Unattended run (2026-12-05, maintainer away ~12 h)
 
 Coordinator rules while the maintainer is away:
