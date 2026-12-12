@@ -1122,3 +1122,7 @@ mAF rows 6 TestCDBBranchNodeCollision<CLine3> (1), 18 CreateDestructable (2); mA
 
 mAG done 12-12 (cf5ac036): rows 5, 37, 51 parked, no new lead (row 51: 17 spellings, best stays 6). Dry lane, not
 relaunched.
+
+mAF done 12-12 (no commits): rows 6 (1) and 18 (2) parked, no source lever found (row 6 needs the ctor argument
+lowered without its MR; row 18 needs the new-expression result temp numbered like a user local). Its queue-note
+prefixes wait for the run's wrap-up (the queue held another lane's edits). Dry lane, not relaunched.
