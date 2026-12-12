@@ -1112,3 +1112,10 @@ Rulings (maintainer, 2026-12-06):
 5. (Q5, hA pointer-cast-only units onto shared headers) Accepted, provided try_header.py confirms byte-identical
    output (pointer-to-pointer casts between standard-layout types must compile away). Extends the 11-13 hdrdraft
    precedent to landings.
+
+Run 7 (12-12, the maintainer chose "matching, closest rows"): loop14, four lanes on the nearest parked rows, each
+with fresh eyes and run 6's tools; a lane that finds no new lead parks quickly and is not relaunched.
+mAF rows 6 TestCDBBranchNodeCollision<CLine3> (1), 18 CreateDestructable (2); mAG rows 5 SFILTER_unpackxalf (1),
+37 death_cb (5), 51 DisplayHint (6); mAH rows 74 DMClusterSkelTraverseHeirarchy (6), 23 CMatrix::Rotate (15),
+41 CQuaternion::Multiply (26); mAI rows 92 DrawFragCount (25, open), 29 GetClosestWaypointByType (16),
+73 ResetShell (16), 26 ARAM_alloc_node (25). Same brief, lock and landing rules as run 6.
