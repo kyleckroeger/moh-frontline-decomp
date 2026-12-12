@@ -948,3 +948,16 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   Then sim.py (exact sweep simplify, recorded spill picks) + t2.py `node@index` / `node+-deg` hypotheses tell which
   index/degree changes realise it; a node's sweep-1 degree = adjacency minus lower-index neighbours already removed,
   so a value moves into sweep 1 only by a higher index (above its loop's codegen temps) or fewer neighbours.
+
+## Loop14 rules (2026-12-12)
+
+- How a walk is split into inlines changes parameter ranks (mAI, row 29 landed with it). Small single-purpose inlines
+  that take only the values they use (pointer, type) number the caller's parameters differently from one big inline
+  that passes every parameter through; an extra pass-through wrapper level does nothing. Copy a landed sibling's
+  inline structure before searching spellings. Spellings inside such helpers (an `end` local, a result variable,
+  `return 0` vs `trigger = 0`) normalise to the same code.
+- CW fuses `mr.` only when the CMPLI tests the destination of the last MR in the block's copy chain (mAF, row 18). A
+  placement new's compare is on its result temp; a user variable copied from the placement temp gets an MR of height 1
+  and the urgent CMPLI is scheduled ahead of it.
+- A pointer copy written without a named source keeps two compiler temps in the IR, but the backend merges them
+  unless the source is redefined while the copy is live (mAG, row 51).

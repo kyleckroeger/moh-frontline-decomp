@@ -1126,3 +1126,8 @@ relaunched.
 mAF done 12-12 (no commits): rows 6 (1) and 18 (2) parked, no source lever found (row 6 needs the ctor argument
 lowered without its MR; row 18 needs the new-expression result temp numbered like a user local). Its queue-note
 prefixes wait for the run's wrap-up (the queue held another lane's edits). Dry lane, not relaunched.
+
+mAI done 12-12: row 29 GetClosestWaypointByType LANDED (c02960ba, 784 B, into AIFilter_visit) -> 97.25%; rows 92,
+73, 26 parked (0a8610d8). docs/Dolphin.md:689 still lists it in a historical re-proof list (left as history).
+mAF's queue-note prefixes applied; loop14 rules into research/notes/matching-rules.md. mAI landed, so the slot goes
+to mAI2: mAI's lead (copy a landed sibling's inline structure) across the parked rows that have a landed sibling.
