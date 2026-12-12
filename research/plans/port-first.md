@@ -1119,3 +1119,6 @@ mAF rows 6 TestCDBBranchNodeCollision<CLine3> (1), 18 CreateDestructable (2); mA
 37 death_cb (5), 51 DisplayHint (6); mAH rows 74 DMClusterSkelTraverseHeirarchy (6), 23 CMatrix::Rotate (15),
 41 CQuaternion::Multiply (26); mAI rows 92 DrawFragCount (25, open), 29 GetClosestWaypointByType (16),
 73 ResetShell (16), 26 ARAM_alloc_node (25). Same brief, lock and landing rules as run 6.
+
+mAG done 12-12 (cf5ac036): rows 5, 37, 51 parked, no new lead (row 51: 17 spellings, best stays 6). Dry lane, not
+relaunched.
