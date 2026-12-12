@@ -1131,3 +1131,13 @@ mAI done 12-12: row 29 GetClosestWaypointByType LANDED (c02960ba, 784 B, into AI
 73, 26 parked (0a8610d8). docs/Dolphin.md:689 still lists it in a historical re-proof list (left as history).
 mAF's queue-note prefixes applied; loop14 rules into research/notes/matching-rules.md. mAI landed, so the slot goes
 to mAI2: mAI's lead (copy a landed sibling's inline structure) across the parked rows that have a landed sibling.
+
+mAI2 done 12-12: row 90 DoTargetCheck LANDED (1a9df060, 540 B into bsbifunc_targetsearch) -> 97.29%; rows 79, 30 no
+gain; its step-1 list is used up, so the lane is not relaunched.
+(ey) QUESTION for the maintainer: row 90's landed form keeps the original's dead CAIFilterRealPosition copy with a
+     single-use out-reference inline `ToFilterPosition(out, v)` that writes `((float*)&out)[i]`; the local is never
+     read (the original never reads it either; its stores are in the original). docs/Remaining.md declines "an
+     identity Copy() to keep dead stack copies (DoTargetCheck)". Difference: this inline does the conversion the
+     original does (CVector3 -> filter position), not an identity, and adds no storage or code. Coordinator leaning:
+     accept as (cy)+(de). If declined, revert 1a9df060 alone. Remaining.md lines 229-230, 239-241, 258, Game.md:431
+     and Dolphin.md:553 are updated once ruled.
