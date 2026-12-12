@@ -961,3 +961,6 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   and the urgent CMPLI is scheduled ahead of it.
 - A pointer copy written without a named source keeps two compiler temps in the IR, but the backend merges them
   unless the source is redefined while the copy is live (mAG, row 51).
+- A dead copy the original keeps (stores, never read): a named local filled by a single-use out-reference inline that
+  writes through a float pointer ((cy) + (de)) keeps the stores without touching a shared constructor (mAI2, row 90
+  landed; research/notes/dotargetcheck-row90.md). Same mechanism as row 29's indexed point local.

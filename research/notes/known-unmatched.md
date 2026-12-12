@@ -56,6 +56,8 @@ These rows are code-exact or nearly so with a form the maintainer declined, or t
 - **Sources:** scratch/loop7/dD/notes.md, scratch/loop3/slots1/notes.md.
 
 ### 90 DoTargetCheck (bsbifunc.cpp, 540 B)
+- **LANDED 2026-12-12 (loop14 mAI2)** into unit bsbifunc_targetsearch; how it closed: research/notes/dotargetcheck-row90.md
+  (single-use out-reference inline writing the dead copy through a float pointer). The text below is history.
 - **Score:** 2 (12-06 mC; was 96), research/drafts/DoTargetCheck.8001e59c.cpp: a reference bound to a temporary
   (`const CAIFilterRealPosition& targetPosition = CAIFilterRealPosition(otherPosition);`, landed mem-init ctor) read
   for dx/dy keeps the temporary's stores; the 2 lines are those reads (original reads otherPosition). Pending forms:
@@ -390,7 +392,7 @@ Rows by primary section:
 | 32 CCDBVolBox::TestCollision | 449 | scratch/loop4/sweep/hc/r32_best.cpp | 445 | PROMOTED 12-06 (mB) |
 | 45 CVolBox::TestCollision(capsule) | 102 | scratch/loop3/opswap/it/.../r1/...best.cpp | 100 | not promoted (statement split); research/drafts now 86 (12-06, mB) |
 | 65 _unpack_skel_frame | 155 | scratch/loop3/split2/dsr/_unpack_skel_frame__FP11CharFrame_tP20An.cpp | 154 | PROMOTED 12-06 (mB) |
-| 90 DoTargetCheck | 96 | research/drafts/pending/DoTargetCheck.DISC0_ctorcast.cpp | 0 | needs a ruling |
+| 90 DoTargetCheck | 96 | (landed 12-12 mAI2, bsbifunc_targetsearch; pending forms removed) | 0 | landed |
 
 Queue scores that are stale: 73 (18 in the queue, 16 now), 65 (157 in the queue, 155 now).
 

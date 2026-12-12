@@ -42,24 +42,30 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8001e7b8",
-      "size": 812,
+      "address": "0x8001e59c",
+      "size": 1352,
       "type": 1
     },
     {
       "name": "extab",
-      "address": "0x8000990c",
-      "size": 24,
+      "address": "0x80009904",
+      "size": 32,
       "type": 1
     },
     {
       "name": "extabindex",
-      "address": "0x80010388",
-      "size": 36,
+      "address": "0x8001037c",
+      "size": 48,
       "type": 1
     }
   ],
   "functions": [
+    {
+      "name": "DoTargetCheck__FP8BSObjectiiiPiPi",
+      "address": "0x8001e59c",
+      "size": 540,
+      "binding": 1
+    },
     {
       "name": "DoTargetSearch__FP8BSObjectiiiPiPi",
       "address": "0x8001e7b8",
@@ -90,7 +96,11 @@
     "Unregister__10BSScheduleFP8BSObject": "0x8003aa58",
     "g_DistanceToTargetSchedule": "0x8019747c",
     "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8",
-    "GetAIDoodad__10ISceneNodeFv": "0x8001b040"
+    "GetAIDoodad__10ISceneNodeFv": "0x8001b040",
+    "CheckFieldOfViewModeObject__9CAIObjectFv": "0x80049af4",
+    "CheckLineOfSightModeObject__9CAIObjectFv": "0x800487b0",
+    "CheckVisionSeekingMode__9CAIObjectFv": "0x80048134",
+    "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -109,29 +119,30 @@
     {
       "section": ".sdata2",
       "offset": 0,
+      "size": 8,
+      "address": "0x8034f618"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 8,
       "size": 4,
       "address": "0x8034f620"
     },
     {
       "section": ".sdata2",
-      "offset": 8,
+      "offset": 16,
       "size": 8,
       "address": "0x8034f628"
     },
     {
       "section": ".sdata2",
-      "offset": 16,
-      "size": 8,
-      "address": "0x8034f630"
-    },
-    {
-      "section": ".sdata2",
       "offset": 24,
       "size": 8,
-      "address": "0x8034f618"
+      "address": "0x8034f630"
     }
   ],
   "weak_duplicates": [
+    "GetPosition__10ISceneNodeCFR8CVector3",
     "GetAIDoodad__10ISceneNodeFv",
     "GetSceneNode__10BSGO_BasicFv"
   ]

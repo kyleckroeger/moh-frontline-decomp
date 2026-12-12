@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 942,
- "function_bytes_by_status": {"consistent": 38760, "verified": 1366796},
+ "function_bytes_by_status": {"consistent": 38220, "verified": 1367336},
  "data_bytes_owned": 1956266,
  "data_bytes_total": 1976252,
  "functions": [
@@ -217,7 +217,7 @@
  [2147607532, 268, "DoBuddyPlayerCheck__FP8BSObjectiiiPiPi", "verified", "src/game/bsbifunc_corpsesearch.cpp"],
  [2147607800, 8, "GetSceneNode__10BSGO_BasicFv", "verified", "src/game/bsbifunc_corpsesearch.cpp"],
  [2147607808, 156, "DoCorpseSearch__FP8BSObjectiiiPiPi", "verified", "src/game/bsbifunc_corpsesearch.cpp"],
- [2147607964, 540, "DoTargetCheck__FP8BSObjectiiiPiPi", "consistent", "research/drafts/DoTargetCheck.8001e59c.cpp"],
+ [2147607964, 540, "DoTargetCheck__FP8BSObjectiiiPiPi", "verified", "src/game/bsbifunc_targetsearch.cpp"],
  [2147608504, 252, "DoTargetSearch__FP8BSObjectiiiPiPi", "verified", "src/game/bsbifunc_targetsearch.cpp"],
  [2147608756, 440, "DoDistanceToTarget__FP8BSObjectiiiPiPi", "verified", "src/game/bsbifunc_targetsearch.cpp"],
  [2147609196, 120, "DoMMGPointCheck__FP8BSObjectiiiPiPi", "verified", "src/game/bsbifunc_targetsearch.cpp"],
