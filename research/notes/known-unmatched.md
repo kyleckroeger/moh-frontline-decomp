@@ -404,7 +404,7 @@ Worked by bA-bD and tF (research/plans/tierBC-agents.md); notes in scratch/loop9
 | 62/63 | random / iSNDrandom | 680 | 0/0 | src/ea/random.cpp, src/ea/srandom.c | LANDED 12-06 (mA): step 1 `c = a + 1; c = b + c - 1;` (no-op pair in one statement) |
 | 18 | CreateDestructable | 2,028 | 2 | research/drafts/CreateDestructable.8003c93c.cpp | `cmplwi; mr` vs `mr.`: box live across worldBox's null check; reopens on a natural source of coalesced argument copies |
 | 44 | YUV_WriteRow | 620 | 0 | src/game/swvideodisplaylist.cpp | LANDED 12-07 (loop13 mR2): Put writes the packed word through an out-reference to the caller's reused `a`; research/notes/yuv-writerow-row44.md |
-| 29 | GetClosestWaypointByType | 784 | 16 | research/drafts/GetClosestWaypointByType.8005c6b8.cpp | parameter rank |
+| 29 | GetClosestWaypointByType | 784 | 0 | src/game/AIFilter_visit.cpp | LANDED 12-12 (loop14 mAI) into unit AIFilter_visit: the type-5 scans as their own inlines (AIFilter_astar's walk shape) fix the parameter ranks; one trigger variable for scan and result; research/notes/getclosestwaypointbytype-row29.md |
 | 59 | aim_cb | 2,264 | 0 | src/game/anim_callback_aim.cpp | LANDED 12-07 (loop13 mAE) as unit anim_callback_aim: both weight loops walk a named float pointer (preheader order + user-local colours); research/notes/aim-cb-row59.md |
 | 41 | CQuaternion::Multiply | 164 | 27 | research/drafts/Multiply.8009174c.cpp | pre-RA order, not colouring (nmap STUCK) |
 | 60 | CCompartment::DrawNode | 1,704 | 0 | src/game/compartment_draw.cpp | LANDED 12-07 (loop13 mX2): reused r/d split webs in IsOutside; research/notes/drawnode-row60.md |

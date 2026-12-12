@@ -43,19 +43,19 @@
     {
       "name": ".text",
       "address": "0x8005c570",
-      "size": 328,
+      "size": 1112,
       "type": 1
     },
     {
       "name": "extab",
       "address": "0x8000b1c8",
-      "size": 24,
+      "size": 32,
       "type": 1
     },
     {
       "name": "extabindex",
       "address": "0x800121f4",
-      "size": 12,
+      "size": 24,
       "type": 1
     }
   ],
@@ -65,6 +65,12 @@
       "address": "0x8005c570",
       "size": 328,
       "binding": 1
+    },
+    {
+      "name": "GetClosestWaypointByType__15CAIFilterGlobalCFPC12_PropBSPLeafRC21CAIFilterRealPosition19DWI_OBJECT_CRC_ENUMbf",
+      "address": "0x8005c6b8",
+      "size": 784,
+      "binding": 1
     }
   ],
   "externals": {
@@ -72,14 +78,19 @@
     "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType": "0x8001aed4",
     "__ct__10CCollisionFv": "0x800c7cf4",
     "__dt__10CCollisionFv": "0x800c7b80",
-    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb": "0x8001c0fc"
+    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb": "0x8001c0fc",
+    "MathFunCloseToZero__Fff": "0x80092eb8",
+    "g_pNumTriggers": "0x8034e8bc",
+    "g_pTriggerObjects": "0x801a1300"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [],
+  "sda_externals": [
+    "g_pNumTriggers"
+  ],
   "original_file": "AIFilter.cpp",
   "original_file_index": 2575,
   "pooled_sections": [
@@ -91,6 +102,12 @@
       "offset": 0,
       "size": 4,
       "address": "0x8034fb48"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 4,
+      "size": 4,
+      "address": "0x8034fb88"
     }
   ],
   "weak_duplicates": [

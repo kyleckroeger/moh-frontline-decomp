@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 942,
- "function_bytes_by_status": {"consistent": 39544, "verified": 1366012},
+ "function_bytes_by_status": {"consistent": 38760, "verified": 1366796},
  "data_bytes_owned": 1956266,
  "data_bytes_total": 1976252,
  "functions": [
@@ -1070,7 +1070,7 @@
  [2147860860, 500, "CheckCollisionLineToEnvironment__15CAIFilterGlobalFRC21CAIFilterRealPositionRC21CAIFilterRealPositionP15CAIFilterObject", "verified", "src/game/AIFilter_linechecks.cpp"],
  [2147861360, 512, "CheckVisionLineToEnvironment__15CAIFilterGlobalFRC21CAIFilterRealPositionRC21CAIFilterRealPositionP15CAIFilterObject", "verified", "src/game/AIFilter_linechecks.cpp"],
  [2147861872, 328, "Visit__24MechanicCollisionCheckerFR10ISceneNode", "verified", "src/game/AIFilter_visit.cpp"],
- [2147862200, 784, "GetClosestWaypointByType__15CAIFilterGlobalCFPC12_PropBSPLeafRC21CAIFilterRealPosition19DWI_OBJECT_CRC_ENUMbf", "consistent", "research/drafts/GetClosestWaypointByType.8005c6b8.cpp"],
+ [2147862200, 784, "GetClosestWaypointByType__15CAIFilterGlobalCFPC12_PropBSPLeafRC21CAIFilterRealPosition19DWI_OBJECT_CRC_ENUMbf", "verified", "src/game/AIFilter_visit.cpp"],
  [2147862984, 192, "FindRunAwayPoint__15CAIFilterObjectFPC10ISceneNodefP21CAIFilterRealPosition", "verified", "src/game/AIFilter_runaway.cpp"],
  [2147863176, 1632, "ChooseCoverPointByType__15CAIFilterGlobalCFPC12_PropBSPLeafRC21CAIFilterRealPositionPC21CAIFilterRealPosition24ECoverPointSelectionTypeffP9CAIObject", "verified", "src/game/AIFilter_runaway.cpp"],
  [2147864808, 904, "GetClosestUsableCoverPoint__15CAIFilterGlobalCFPC12_PropBSPLeafRC21CAIFilterRealPositionPC21CAIFilterRealPositionP20COVERPOINT_WALK_MODEP15COVERPOINT_TYPEP21CAIFilterRealPositionfP9CAIObject", "verified", "src/game/AIFilter_astar.cpp"],

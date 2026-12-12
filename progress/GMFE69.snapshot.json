@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1374856,
+    "matching_code_bytes": 1375640,
     "total_executable_code_bytes": 1414572,
-    "percent": 97.19236631292009,
+    "percent": 97.24778943737046,
     "categories": {
-      "reconstructed_game": 1138096,
+      "reconstructed_game": 1138880,
       "restored_library": 236760
     },
-    "matching_functions": 4981
+    "matching_functions": 4982
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -371,7 +371,7 @@
     "src/game/AIFilter_tank_ctor.cpp": "45d6ed77da4e8d2bab945229624369c57ef6606d4ff23a90623d862309eb0bd5",
     "src/game/AIFilter_tank_dtor.cpp": "b7f047f1c5ae07545b7862e5ef7523b80a1b8e3aa1f5a2f27e0363465c41a600",
     "src/game/AIFilter_tank_update.cpp": "0c2cecc3180979781419ffa0a86ff2efa7259fc1991ef3edacd89a1409ddf4ed",
-    "src/game/AIFilter_visit.cpp": "483ea070c5466e40ea1ca8ef13b2dbf0b70a84e15af9f07eeba086c20a20fdff",
+    "src/game/AIFilter_visit.cpp": "ec80dc4e6d61261a2b35ea00c84bc6df7571e0ec3c6785f0d8f60e439306ba7e",
     "src/game/AIObject.cpp": "56f5fd20a941a220fc18cea9db19113ea73e560d19e70721b65bec2fc70cf4aa",
     "src/game/AIObject_ctor.cpp": "cdb6c9e7f058b66ceaec10d434a1799fa09fe47cb4f69151470bbb99b8ff955c",
     "src/game/AIObject_enemy.cpp": "a2b3f80aaf450d23b0e8a8e5dd19374c4c038c8e57d8b1a5a5b7994ef500ae5b",
@@ -1582,7 +1582,7 @@
     "config/GMFE69/AIFilter_tank_ctor.json": "6fbed9ca19095d5b75a0c5a17e0e3f6f7bac88ca951dc3a17c682185f481c84f",
     "config/GMFE69/AIFilter_tank_dtor.json": "05ffed2efcf2a5f9e72f92c3f428466e84bbc9d4bb2d62b7389af7aa1ee5d0f0",
     "config/GMFE69/AIFilter_tank_update.json": "5f08f0d4b367d1040bf7fbad0358c5a4884acaf7f73419a518aff04afa197053",
-    "config/GMFE69/AIFilter_visit.json": "98edf902ad5fc73128b79a8d35916439679f916da9d6750a9ab6a5dc975f2f0a",
+    "config/GMFE69/AIFilter_visit.json": "8aaf36878082354c80f43ce91b807efc8a44f7d7efc15c836b0c07aaed5057f3",
     "config/GMFE69/AIObject.json": "e1ad09b04b73646f431fcaf41ca892b2da21f6e89f5e59d790a5c59f8483a13b",
     "config/GMFE69/AIObject_ctor.json": "9d036882b7d4f30ad4141f7a8286543f064ad805f31d3af276636a050c6daa2b",
     "config/GMFE69/AIObject_enemy.json": "653310f6f91c18915d2e676dc6fa13cb6fc3efef34a6ec39e1f44b4929650215",
@@ -30826,8 +30826,8 @@
     {
       "id": "AIFilter_visit",
       "category": "reconstructed_game",
-      "functions": 1,
-      "code_bytes": 328,
+      "functions": 2,
+      "code_bytes": 1112,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -30861,8 +30861,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "ba6cb1082d70e3aebb06f3af77063f20ad4e93b3a7b3175f4d1e2ae8de730f97",
-      "linked_sha256": "8c0d23c3e66c73711e457114e4f8f3c8024389641b1c051f0fbc7a262d15c98b"
+      "object_sha256": "28b59d1b6a3f412d358fa8d1dd185d6ea603d264ded932588acfd8e6e679a974",
+      "linked_sha256": "8404b10ecade6620f1da729adc7c69701a6ab3dbdf15be7eb33433a329c93b5d"
     },
     {
       "id": "compartment_shadowbins",
@@ -42888,20 +42888,6 @@
             "size": 1916,
             "kind": "function",
             "name": "__ct__13CPathNodeListFPvP18BPDPathFindingNodei",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/AIFilter.cpp [symbol evidence]",
-        "file_record": 43,
-        "file_name": "AIFilter.cpp",
-        "ranges": [
-          {
-            "address": "0x8005c6b8",
-            "size": 784,
-            "kind": "function",
-            "name": "GetClosestWaypointByType__15CAIFilterGlobalCFPC12_PropBSPLeafRC21CAIFilterRealPosition19DWI_OBJECT_CRC_ENUMbf",
             "evidence": "exception-index"
           }
         ]
