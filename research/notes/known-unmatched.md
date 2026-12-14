@@ -129,6 +129,7 @@ These rows are code-exact or nearly so with a form the maintainer declined, or t
 In each of these the original keeps a variable, copy or instruction that our source loses to IR const/copy propagation, codegen aliasing or IR dead-code elimination. One finding of the form "this construct survives propagation into codegen" could reach several rows.
 
 ### 73 CShellMenu::ResetShell (ShellMenu.cpp, 860 B)
+- **2026-12-13 (loop15 mAP): code-exact form found, not landed; waits for a ruling.** research/notes/resetshell-row73.md. The finding does not reach 92.
 - **Score:** 16, research/drafts/ResetShell.800e7a7c.cpp (rescored 12-05; the queue says 18). Of those 16, 8 are SDA string relocations. The real code diff is one r3/r4 swap.
 - **Why:** The switch value 1 (vreg 91) must be created before the flag-clears' `li 0` (vreg 87).
   - The inliner substitutes the constant 1 into the IR before propagation, so no variable exists.
@@ -137,6 +138,7 @@ In each of these the original keeps a variable, copy or instruction that our sou
 - **Sources:** scratch/loop8/tD/notes.md, scratch/loop6/nb/notes.md, scratch/loop5/fitA/notes.md.
 
 ### 92 UserInterface::DrawFragCount (multiplayer HUD, 2,212 B)
+- **2026-12-13 (loop15 mAP): 23.** Two nodes left, both codegen temps that need a user-band number: `&g_viewport` (between scoreWidth and k1) and the first name loop's int-to-float constant (after `vr`, before `L`). Degree changes are ruled out by replay.
 - **Score:** 25 (blind 6), research/drafts/DrawFragCount.800bd864.cpp (= scratch/loop8/tD/df0.cpp). Under GC 1.3 it is 246.
 - **Why:** The original keeps `&g_viewport` in a named long-lived pointer local (r19). sim3 gives the original's colours only if that local is numbered in the user-local band.
   - loop8/tD traced the compiler: codegen itself rewrites uses of `vp = &g_viewport` onto the address temp, and DCE drops the `mr`.

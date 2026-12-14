@@ -1062,3 +1062,9 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   mesh->positions[i->pos], w); AddScaled(nrm, mesh->normals[i->nrm], w);` generates the first sum's temps before the second pointer's;
   naming both pointers first does the opposite. The scheduler hides the difference, the colours do not.
 - **`a[j]` in the body, not a walked pointer, when the pointer colours with the compiler temps** (same row, 193 -> 185).
+- **The value of a postfix `++` is a temp that constant propagation skips** (mAP, row 73 ResetShell, code-exact, waits for a
+  ruling). `x = n++` with a constant `n` keeps the constant in its own low-numbered temp; `++n`, `n += 1` and
+  `t = n; n = 0` are all folded to the use. A probe for "which value needs an early number", whether or not it can land.
+  It does nothing for a pointer to a global (row 92). research/notes/resetshell-row73.md.
+- **When the replay has a spill sweep, pick the spill by the smallest refs/degree** (same run): with that, sim and compiler
+  agreed on every node of row 92, so index and degree hypotheses are exact there.

@@ -288,15 +288,21 @@ void UserInterface::DrawFragCount(bool background) {
     static char score[10] = "";
     if (g_bInMultiplayerMode) {
         CScreen* screen = CScreen::GetCurrent();
+        float vt;
+        float B;
+        float vb;
+        float T;
+        float vr;
+        float R;
+        float vl;
+        float half;
+        float vtop;
+        float vh;
+        float L;
+        float vleft;
+        float vw;
+        float halfW;
         if (background) {
-            float vt;
-            float B;
-            float vb;
-            float T;
-            float vr;
-            float R;
-            float vl;
-            float L;
             vl = g_viewport.left;
             L = vl * screen->GetWidth();
             vt = g_viewport.top;
@@ -318,11 +324,9 @@ void UserInterface::DrawFragCount(bool background) {
         screen->GetWidth();
         screen->GetHeight();
         int total = g_NumPlayers * 32 + (g_NumPlayers - 1) * 16;
-        float vtop;
-        float vh;
         vh = g_viewport.height;
         vtop = g_viewport.top;
-        float half = (vh * screen->GetHeight() - total) / 2.0f;
+        half = (vh * screen->GetHeight() - total) / 2.0f;
         int y = (int)(vtop * screen->GetHeight() + half);
         float scaleX;
         float scaleY;
@@ -348,11 +352,9 @@ void UserInterface::DrawFragCount(bool background) {
         }
         nameWidth = (int)((float)nameWidth * screen->GetWidthScale());
         scoreWidth = (int)((float)scoreWidth * screen->GetWidthScale());
-        float vleft;
-        float vw;
         vw = vp->width;
         vleft = g_viewport.left;
-        float halfW = (vw * screen->GetWidth() - (scoreWidth + nameWidth + 48)) / 2.0f;
+        halfW = (vw * screen->GetWidth() - (scoreWidth + nameWidth + 48)) / 2.0f;
         int x = (int)(vleft * screen->GetWidth() + halfW);
         for (int i = 0; i < g_NumPlayers; i++) {
             CPlayerObject* player = g_scene.GetPlayer(i);
