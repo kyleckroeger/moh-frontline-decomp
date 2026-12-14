@@ -202,3 +202,17 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   delayed-destruction helper UpdateObjectCreation and ShutdownObjectCreators inline, now an ordinary function at that
   place (linker-stripped). The unit owns .rodata 1,241 B, .data 288 B, .sdata 48 B, .sbss 57 B and .sdata2 116 B;
   research/data/bss/objcreate.cpp removed.
+
+- 2026-12-14 cD merge: particlesystem.cpp whole (22 units -> `particlesystem`, 16,568 B code unchanged; RTTI on,
+  -inline auto,deferred, source in reverse image order). Three facts that carry over to other merges:
+  - **Automatic inlining stops at 30 statements, counted before the helpers are expanded** (a `for` counts about 5, an
+    initialised local 1). An ordinary function under that limit is a candidate in deferred mode wherever it is defined,
+    and its whole expanded size counts in every caller. IsBoxVisible (called from IsVisible) and
+    CPropertyParticleSystem's constructor (which made CreateInstance too big to inline) are called in the original, so
+    their sources have at least 30: the box half-sizes and the plane distance are locals, and the corner sorting is
+    written out. An `inline` function has no statement limit; its expanded size must stay under about 512.
+  - **A private base in a multiple-inheritance class shows in the RTTI base list**: `0x80000000 | offset`, the number of
+    its bases, then those bases again, and the public bases' records come first. The manager's is `private ISceneNode`.
+    The only other such list is CBulletDecalManager's (`private CUcodeRenderBin`, decal.cpp).
+  - Tables whose key functions are in the file come out in the image order of the key functions.
+  The unit owns every section of the file; research/data/{bss,init}/particlesystem.cpp removed.

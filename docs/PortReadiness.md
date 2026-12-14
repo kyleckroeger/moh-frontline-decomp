@@ -712,7 +712,7 @@ What happened in between (agents hA10..hA18, hB9..hB14, hC2..hC6; `research/note
   includers inline stay in the headers.
 - Still open: views waiting on file merges ((bl)/(bc)/(cj): skybox, bsbifunc_mmg, csg_volume,
   volume_query_test, the compartment_* bins, box_ivolume, cdbgeom*, debug_picker,
-  particlesystem_texturebin_dtor); bsbifunc.cpp runs A/B (64 units, split by rows 89 and 90); views
+  particlesystem); bsbifunc.cpp runs A/B (64 units, split by rows 89 and 90); views
   whose code differs on the header (bsbifunc_makenoise_bi, box_testtriangle, alarm,
   Soldier_object_attach, world_volume, UserInterface_drawcompass's vertex colour); player onto
   CThrownBullet.h (verified, not landed: needs a test-line change).

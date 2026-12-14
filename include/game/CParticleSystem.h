@@ -40,6 +40,7 @@ class CParticleSystem : public CRenderBin {
 public:
     enum ERenderType {};
 
+    inline CParticleSystem(); // defined inline by particlesystem.cpp, the one file that builds one (it reads the manager's clock)
     virtual ~CParticleSystem();
     virtual void DeActivate();
     virtual void Terminate();
@@ -106,12 +107,12 @@ public:
     float m_deactivationTicks;
     float m_emitTicks;                          // +0x80
     float m_ticks;
-    unsigned char m_active : 1;                 // +0x88
-    unsigned char m_emitting : 1;
-    unsigned char m_boundingBoxValid : 1;
-    unsigned char m_moving : 1;
-    unsigned char m_hasRotation : 1;
-    unsigned char m_flags : 3;
+    unsigned int m_active : 1;                 // +0x88
+    unsigned int m_emitting : 1;
+    unsigned int m_boundingBoxValid : 1;
+    unsigned int m_moving : 1;
+    unsigned int m_hasRotation : 1;
+    unsigned int m_flags : 27;
 };
 
 #endif
