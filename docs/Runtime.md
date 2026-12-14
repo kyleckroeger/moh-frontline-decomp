@@ -109,7 +109,7 @@ landed 2026-11-13 (`c37a3c4e`), so the runtime libraries are complete.
 Notes from the finished work:
 
 - No reference links the C++ throw/unwind code of `Gecko_ExceptionPPC.cp`, so it was
-  reconstructed from the disassembly, in the `Gecko_ExceptionPPC_*` files of `src/msl/`.
+  reconstructed from the disassembly, in `src/msl/Gecko_ExceptionPPC.cp`.
 - MetroTRK: Frontline links the Wind Waker's revision (117 of 118 function sizes
   agree), but the Wind Waker decompilation marks most TRK files non-matching, so many
   needed decompilation work. For example, `TRKMessageSend` is a 40-byte stub in the

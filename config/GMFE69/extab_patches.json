@@ -58,7 +58,7 @@
       "original": "2500"
     },
     {
-      "unit": "Gecko_ExceptionPPC_unexpected",
+      "unit": "Gecko_ExceptionPPC",
       "function": "__unexpected",
       "offset": "0x1a",
       "action": "0x90",

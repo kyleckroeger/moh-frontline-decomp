@@ -1151,3 +1151,9 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   if (n--) <registers only>;`: the value-used step keeps the test out of the IR's reach; it splits the block for the pre-allocation
   scheduler and is deleted after allocation. Look for it when a load stays below stores that it doesn't depend on, and one register
   serves two unrelated constants. research/notes/dmcluster-hier-row74.md.
+- **A fragment that needs another compiler version may only have a wrong inline decision** (Gecko_ExceptionPPC.cp, "needs 1.3 and 1.3.2").
+  ExPPC_UnwindStack differed by 604 lines under 1.3.2 because ExPPC_PopStackFrame, with its copy loops in inline helpers, was
+  auto-inlined there. With the loops written out (`[j]` beside `i`) it is too large for that, and the whole file is exact under 1.3.2.
+- **`#pragma exceptions` is taken from the end of the file in deferred mode**, not from where the function stands.
+- **Exception action 0x8e (terminate) is `#pragma exception_terminate`** inside the function or the inline function; a `throw()`
+  specification gives 0x8f and extra code.

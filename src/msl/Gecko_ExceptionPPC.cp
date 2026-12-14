@@ -1,31 +1,34 @@
-// Runtime Gecko_ExceptionPPC.cp: ExPPC_UnwindStack, which runs the unwind
-// actions up to the catcher (destroying locals, members and arrays - each
-// operand in a saved register or a frame slot by the record flags - deleting
-// pointers, handing an active catch block's object to the throw context or
-// destroying it, and popping frames whose action lists end, terminating on
-// an unknown action); ExPPC_PopStackFrame, which restores the
-// caller's saved FPRs (16-byte paired-single slots when record flag bit 1 is
-// set, else doubles; the count is in bits 6-10) and GPRs (count in the top 5
-// bits, saved below the FPRs) into the throw context through three inline
-// copy loops, pops the stack pointer and returns the caller's return address;
-// ExPPC_NextAction, which returns the next
-// unwind action (an action list ends with bit 7; at its end the caller's
-// frame is popped: its saved r31 is read below the saved FPRs when the record
-// saves GPRs, the caller's record is looked up from the return address (no
-// record terminates), and the frame pointer is r31 or the stack pointer by
-// record flag bit 4; the known actions are stepped over by their sizes,
-// others terminate, and a branch action (1) jumps within the record), and
-// ExPPC_FindExceptionRecord, which finds the
-// exception record for a return address: the registered fragment whose code
-// range holds the address (an inline search of the fragment's exception table
-// index ranges, only the index bounds, TOC and active flag are kept), then a
-// binary search of the fragment's function index (12-byte entries: function
-// offset, size with the "record inline" flag in the top bit, record offset),
-// then the record's code ranges (large 8-byte ranges when bit 3 of the
-// record flags is set, else small 6-byte ranges) for the action at the
-// offset. Reconstructed from the disassembly; the structure layouts are
-// inferred from the offsets. The rest of the file is in other units.
+// Runtime Gecko_ExceptionPPC.cp: the C++ exception unwinder. No reference has the throw and unwind code, so it is
+// reconstructed from the disassembly; __register_fragment and __unregister_fragment follow the Wind Waker decompilation
+// (CC0). The names of the functions and of fragmentinfo are from the symbols; the records, their fields and the inline
+// helpers are inferred from the offsets.
+//
+// __register_fragment records a program's table of exception index ranges; ExPPC_FindExceptionRecord finds the exception
+// record and the action list for a return address: the fragment whose code holds it, a binary search of the function
+// index, then the record's code ranges (8-byte ranges when bit 3 of the record's flags is set, else 6-byte ones).
+// ExPPC_NextAction steps to the next action and pops to the caller's frame at the end of a list (bit 7).
+// ExPPC_PopStackFrame restores the caller's saved registers into the throw context (FPRs as 16-byte slots when bit 1 of
+// the flags is set, their count in bits 6-10, the GPR count in the top 5 bits) and returns its return address.
+// ExPPC_UnwindStack runs the actions up to the catcher: it destroys locals, members and arrays, deletes pointers and
+// passes on an active catch block's object.
+//
+// __throw saves the registers into a ThrowContext and calls ExPPC_ThrowHandler, which for a rethrow first takes over the
+// active catch block's exception, then looks for a catch block of the thrown type, unwinds to it and gives it the
+// exception object; a specification that does not allow the type goes to its handler instead, which calls __unexpected.
+// ExPPC_LongJump restores the registers and jumps to the handler. __end__catch destroys the caught object. __unexpected
+// calls std::unexpected, and passes on what that throws if the specification allows it, or std::bad_exception if the
+// specification lists that (in two spellings).
+//
+// `#pragma exception_terminate` gives a function (or the inline expansion it is in) an exception action that ends the
+// program: nothing that a destructor throws during unwinding may leave ExPPC_UnwindStack or ExPPC_HandleUnexpected. The
+// pragma and its places are read from the original's exception tables.
+//
+// The functions are in reverse image order (the compiler emits deferred functions from the last to the first), except
+// the two assembly functions, which are emitted first, in source order.
+#include "NMWException.h"
 #include "__ppc_eabi_linker.h"
+
+#pragma exceptions on
 
 typedef struct ProcessInfo {
     __eti_init_info* exception_info;
@@ -71,8 +74,6 @@ typedef struct MWExceptionInfo {
     char* TOC;
 } MWExceptionInfo;
 
-extern ProcessInfo fragmentinfo[1];
-
 typedef struct ActionIterator {
     MWExceptionInfo info;
     char* current_SP;
@@ -98,12 +99,16 @@ typedef struct ThrowContext {
     char* throwtype;
     void* location;
     void* dtor;
+    void* catchinfo;
 } ThrowContext;
 
 typedef struct CatchInfo {
     void* location;
     void* typeinfo;
     void* dtor;
+    void* sublocation;
+    long pointercopy;
+    void* stacktop;
 } CatchInfo;
 
 typedef void (*DtorFunc)(void*, short);
@@ -204,10 +209,77 @@ typedef struct ex_specification {
     unsigned short specs;
     long pcoffset;
     long cinfo_ref;
+    char* spec[1];
 } ex_specification;
 
+typedef struct ex_catchblock {
+    unsigned char action;
+    unsigned char unused;
+    unsigned short unused2;
+    char* catch_type;
+    unsigned short catch_pcoffset;
+    short cinfo_ref;
+} ex_catchblock;
+
+typedef struct ex_catchblock_32 {
+    unsigned char action;
+    unsigned char unused;
+    unsigned short unused2;
+    char* catch_type;
+    long catch_pcoffset;
+    long cinfo_ref;
+} ex_catchblock_32;
+
 namespace std {
+class exception {
+public:
+    exception() {}
+    virtual ~exception() {}
+    virtual const char* what() const { return "exception"; }
+};
+
+class bad_exception : public exception {
+public:
+    bad_exception() {}
+    virtual ~bad_exception() {}
+    virtual const char* what() const { return "bad_exception"; }
+};
+
+void unexpected();
 void terminate();
+}
+
+extern "C" char __throw_catch_compare(const char* throwtype, const char* catchtype, long* offset_result);
+
+static void ExPPC_ThrowHandler(ThrowContext* context);
+static void ExPPC_LongJump(register ThrowContext* context, register void* newRTOC, register void* newPC);
+
+static ProcessInfo fragmentinfo[1];
+
+int __register_fragment(struct __eti_init_info* info, char* TOC) {
+    ProcessInfo* f;
+    int i;
+
+    for (i = 0, f = fragmentinfo; i < 1; ++i, ++f) {
+        if (f->active == 0) {
+            f->exception_info = info;
+            f->TOC = TOC;
+            f->active = 1;
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+void __unregister_fragment(int fragmentId) {
+    ProcessInfo* f;
+    if (fragmentId >= 0 && fragmentId < 1) {
+        f = &fragmentinfo[fragmentId];
+        f->exception_info = 0;
+        f->TOC = 0;
+        f->active = 0;
+    }
 }
 
 static inline int ExPPC_FindExceptionFragment(char* returnaddr, FragmentInfo* frag) {
@@ -379,36 +451,13 @@ static exaction_type ExPPC_NextAction(ActionIterator* iter) {
     }
 }
 
-static inline void RestorePSFPRs(ThrowContext* context, FPRSave* save, int count) {
-    int i;
-    for (i = 32 - count; i < 32; i++, save++) {
-        context->FPR[i].ps[0] = save->ps[0];
-        context->FPR[i].ps[1] = save->ps[1];
-        context->FPR[i].d = save->d;
-    }
-}
-
-static inline void RestoreFPRs(ThrowContext* context, double* save, int count) {
-    int i;
-    for (i = 32 - count; i < 32; i++)
-        context->FPR[i].d = *save++;
-}
-
-static inline void RestoreGPRs(ThrowContext* context, long* save, int count) {
-    int i;
-    for (i = 32 - count; i < 32; i++)
-        context->GPR[i] = *save++;
-}
-
 static char* ExPPC_PopStackFrame(ThrowContext* context, MWExceptionInfo* info) {
     char* SP;
     char* callers_SP;
     char* FPR_save_area;
-    long* GPR_save_area;
-    int has_ps;
+    char* GPR_save_area;
     FPRSave* ps_area;
-    int saved_FPRs;
-    int saved_GPRs;
+    int i, j, has_ps, saved_FPRs, saved_GPRs;
 
     SP = context->SP;
     callers_SP = *(char**)SP;
@@ -420,16 +469,21 @@ static char* ExPPC_PopStackFrame(ThrowContext* context, MWExceptionInfo* info) {
     } else {
         FPR_save_area = callers_SP - saved_FPRs * 8;
     }
-
-    if (has_ps)
-        RestorePSFPRs(context, ps_area, saved_FPRs);
-    else
-        RestoreFPRs(context, (double*)FPR_save_area, saved_FPRs);
-
-    GPR_save_area = (long*)FPR_save_area;
+    if (has_ps) {
+        for (i = 32 - saved_FPRs, j = 0; i < 32; ++i, ++j) {
+            context->FPR[i].ps[0] = ps_area[j].ps[0];
+            context->FPR[i].ps[1] = ps_area[j].ps[1];
+            context->FPR[i].d = ps_area[j].d;
+        }
+    } else {
+        for (i = 32 - saved_FPRs, j = 0; i < 32; ++i, ++j)
+            context->FPR[i].d = ((double*)FPR_save_area)[j];
+    }
+    GPR_save_area = FPR_save_area;
     saved_GPRs = *(unsigned short*)info->exception_record >> 11;
-    GPR_save_area -= saved_GPRs;
-    RestoreGPRs(context, GPR_save_area, saved_GPRs);
+    GPR_save_area -= saved_GPRs * 4;
+    for (i = 32 - saved_GPRs, j = 0; i < 32; ++i, ++j)
+        context->GPR[i] = ((long*)GPR_save_area)[j];
 
     context->SP = callers_SP;
     return *(char**)(callers_SP + 4);
@@ -439,6 +493,7 @@ static void ExPPC_UnwindStack(ThrowContext* context, MWExceptionInfo* info, void
     char* ap;
     int action;
 
+#pragma exception_terminate
     for (;;) {
         if ((ap = info->action_pointer) == 0) {
             ExPPC_FindExceptionRecord(ExPPC_PopStackFrame(context, info), info);
@@ -611,7 +666,7 @@ static void ExPPC_UnwindStack(ThrowContext* context, MWExceptionInfo* info, void
         case 15:
             if (catcher == ap)
                 return;
-            info->action_pointer = ap + (sizeof(ex_specification) + ((ex_specification*)ap)->specs * 4);
+            info->action_pointer = ap + (12 + ((ex_specification*)ap)->specs * 4);
             break;
         default:
             std::terminate();
@@ -620,4 +675,325 @@ static void ExPPC_UnwindStack(ThrowContext* context, MWExceptionInfo* info, void
         if (action & 0x80)
             info->action_pointer = 0;
     }
+}
+
+static inline int ExPPC_IsInSpecification(char* extype, ex_specification* spec) {
+    long offset;
+    int i;
+
+    for (i = 0; i < spec->specs; i++) {
+        if (__throw_catch_compare(extype, spec->spec[i], &offset))
+            return 1;
+    }
+    return 0;
+}
+
+extern "C" void __unexpected(CatchInfo* catchinfo) {
+    ex_specification* unexp = (ex_specification*)catchinfo->stacktop;
+
+#pragma exception_magic
+    try {
+        std::unexpected();
+    } catch (...) {
+        if (ExPPC_IsInSpecification((char*)((CatchInfo*)&__exception_magic)->typeinfo, unexp))
+            throw;
+        if (ExPPC_IsInSpecification("!bad_exception!!", unexp))
+            throw std::bad_exception();
+        if (ExPPC_IsInSpecification("!std::bad_exception!!", unexp))
+            throw std::bad_exception();
+    }
+    std::terminate();
+}
+
+static inline exaction_type ExPPC_CurrentAction(const ActionIterator* iter) {
+    if (iter->info.action_pointer == 0)
+        return 0;
+    return *(exaction_type*)iter->info.action_pointer & 0x7F;
+}
+
+static inline void ExPPC_HandleUnexpected(ThrowContext* context, MWExceptionInfo* info, ex_specification* spec) {
+    CatchInfo* catchinfo;
+
+#pragma exception_terminate
+    ExPPC_UnwindStack(context, info, spec);
+    catchinfo = (CatchInfo*)(context->FP + spec->cinfo_ref);
+    catchinfo->location = context->location;
+    catchinfo->typeinfo = context->throwtype;
+    catchinfo->dtor = context->dtor;
+    catchinfo->stacktop = spec;
+    ExPPC_LongJump(context, info->TOC, info->current_function + spec->pcoffset);
+}
+
+static void ExPPC_ThrowHandler(ThrowContext* context) {
+    ActionIterator iter;
+    MWExceptionInfo info;
+    exaction_type action;
+    CatchInfo* catchinfo;
+    long offset;
+
+    ExPPC_FindExceptionRecord(context->returnaddr, &info);
+    if (info.exception_record == 0)
+        std::terminate();
+    context->FP = ((*(unsigned short*)info.exception_record >> 4) & 1) ? (char*)context->GPR[31] : context->SP;
+
+    if (context->throwtype == 0) {
+        iter.info = info;
+        iter.current_SP = context->SP;
+        iter.current_FP = context->FP;
+        iter.current_R31 = context->GPR[31];
+        for (action = ExPPC_CurrentAction(&iter);; action = ExPPC_NextAction(&iter)) {
+            switch (action) {
+            case 13:
+                break;
+            case 0:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+            case 9:
+            case 10:
+            case 11:
+            case 12:
+            case 15:
+            case 16:
+                continue;
+            case 1:
+            case 14:
+            default:
+                std::terminate();
+            }
+            break;
+        }
+        catchinfo = (CatchInfo*)(iter.current_FP + ((ex_activecatchblock*)iter.info.action_pointer)->cinfo_ref);
+        context->throwtype = (char*)catchinfo->typeinfo;
+        context->location = catchinfo->location;
+        context->dtor = 0;
+        context->catchinfo = catchinfo;
+    } else {
+        context->catchinfo = 0;
+    }
+
+    iter.info = info;
+    iter.current_SP = context->SP;
+    iter.current_FP = context->FP;
+    iter.current_R31 = context->GPR[31];
+    for (action = ExPPC_CurrentAction(&iter);; action = ExPPC_NextAction(&iter)) {
+        switch (action) {
+        case 16:
+            if (__throw_catch_compare(context->throwtype, ((ex_catchblock_32*)iter.info.action_pointer)->catch_type, &offset))
+                break;
+            continue;
+        case 12:
+            if (__throw_catch_compare(context->throwtype, ((ex_catchblock*)iter.info.action_pointer)->catch_type, &offset))
+                break;
+            continue;
+        case 15:
+            if (!ExPPC_IsInSpecification(context->throwtype, (ex_specification*)iter.info.action_pointer))
+                ExPPC_HandleUnexpected(context, &info, (ex_specification*)iter.info.action_pointer);
+            continue;
+        case 0:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 13:
+            continue;
+        case 1:
+        case 14:
+        default:
+            std::terminate();
+        }
+        break;
+    }
+
+    if (action == 16) {
+        ex_catchblock_32* catchblock = (ex_catchblock_32*)iter.info.action_pointer;
+        ExPPC_UnwindStack(context, &info, catchblock);
+        catchinfo = (CatchInfo*)(context->FP + catchblock->cinfo_ref);
+        catchinfo->location = context->location;
+        catchinfo->typeinfo = context->throwtype;
+        catchinfo->dtor = context->dtor;
+        if (*context->throwtype == '*') {
+            catchinfo->sublocation = &catchinfo->pointercopy;
+            catchinfo->pointercopy = *(long*)context->location + offset;
+        } else {
+            catchinfo->sublocation = (char*)context->location + offset;
+        }
+        ExPPC_LongJump(context, info.TOC, info.current_function + catchblock->catch_pcoffset);
+    } else {
+        ex_catchblock* catchblock = (ex_catchblock*)iter.info.action_pointer;
+        ExPPC_UnwindStack(context, &info, catchblock);
+        catchinfo = (CatchInfo*)(context->FP + catchblock->cinfo_ref);
+        catchinfo->location = context->location;
+        catchinfo->typeinfo = context->throwtype;
+        catchinfo->dtor = context->dtor;
+        if (*context->throwtype == '*') {
+            catchinfo->sublocation = &catchinfo->pointercopy;
+            catchinfo->pointercopy = *(long*)context->location + offset;
+        } else {
+            catchinfo->sublocation = (char*)context->location + offset;
+        }
+        ExPPC_LongJump(context, info.TOC, info.current_function + catchblock->catch_pcoffset);
+    }
+}
+
+extern "C" void __end__catch(CatchInfo* catchinfo) {
+    if (catchinfo->location && catchinfo->dtor)
+        ((void (*)(void*, short))catchinfo->dtor)(catchinfo->location, -1);
+}
+
+static asm void ExPPC_LongJump(register ThrowContext* context, register void* newRTOC, register void* newPC) {
+    nofralloc
+    mr r8, newPC
+    mr r2, newRTOC
+    lwz r0, context->CR
+    mtcrf 255, r0
+    lmw r13, context->GPR[13]
+    addi r7, r3, 232
+    psq_lx f14, r0, r7, 0, 0
+    lfd f14, 224(r3)
+    addi r7, r3, 248
+    psq_lx f15, r0, r7, 0, 0
+    lfd f15, 240(r3)
+    addi r7, r3, 264
+    psq_lx f16, r0, r7, 0, 0
+    lfd f16, 256(r3)
+    addi r7, r3, 280
+    psq_lx f17, r0, r7, 0, 0
+    lfd f17, 272(r3)
+    addi r7, r3, 296
+    psq_lx f18, r0, r7, 0, 0
+    lfd f18, 288(r3)
+    addi r7, r3, 312
+    psq_lx f19, r0, r7, 0, 0
+    lfd f19, 304(r3)
+    addi r7, r3, 328
+    psq_lx f20, r0, r7, 0, 0
+    lfd f20, 320(r3)
+    addi r7, r3, 344
+    psq_lx f21, r0, r7, 0, 0
+    lfd f21, 336(r3)
+    addi r7, r3, 360
+    psq_lx f22, r0, r7, 0, 0
+    lfd f22, 352(r3)
+    addi r7, r3, 376
+    psq_lx f23, r0, r7, 0, 0
+    lfd f23, 368(r3)
+    addi r7, r3, 392
+    psq_lx f24, r0, r7, 0, 0
+    lfd f24, 384(r3)
+    addi r7, r3, 408
+    psq_lx f25, r0, r7, 0, 0
+    lfd f25, 400(r3)
+    addi r7, r3, 424
+    psq_lx f26, r0, r7, 0, 0
+    lfd f26, 416(r3)
+    addi r7, r3, 440
+    psq_lx f27, r0, r7, 0, 0
+    lfd f27, 432(r3)
+    addi r7, r3, 456
+    psq_lx f28, r0, r7, 0, 0
+    lfd f28, 448(r3)
+    addi r7, r3, 472
+    psq_lx f29, r0, r7, 0, 0
+    lfd f29, 464(r3)
+    addi r7, r3, 488
+    psq_lx f30, r0, r7, 0, 0
+    lfd f30, 480(r3)
+    addi r7, r3, 504
+    psq_lx f31, r0, r7, 0, 0
+    lfd f31, 496(r3)
+    mtlr r8
+    lwz r1, context->throwSP
+    lwz r3, context->SP
+    lwz r3, 0(r3)
+    stw r3, 0(r1)
+    blr
+}
+
+extern "C" asm void __throw(char* throwtype, void* location, void* dtor) {
+    ThrowContext throwcontext;
+    fralloc
+    stmw r13, throwcontext.GPR[13]
+    stfd f14, throwcontext.FPR[14].d
+    addi r3, r1, 256
+    psq_stx f14, r0, r3, 0, 0
+    stfd f15, throwcontext.FPR[15].d
+    addi r3, r1, 272
+    psq_stx f15, r0, r3, 0, 0
+    stfd f16, throwcontext.FPR[16].d
+    addi r3, r1, 288
+    psq_stx f16, r0, r3, 0, 0
+    stfd f17, throwcontext.FPR[17].d
+    addi r3, r1, 304
+    psq_stx f17, r0, r3, 0, 0
+    stfd f18, throwcontext.FPR[18].d
+    addi r3, r1, 320
+    psq_stx f18, r0, r3, 0, 0
+    stfd f19, throwcontext.FPR[19].d
+    addi r3, r1, 336
+    psq_stx f19, r0, r3, 0, 0
+    stfd f20, throwcontext.FPR[20].d
+    addi r3, r1, 352
+    psq_stx f20, r0, r3, 0, 0
+    stfd f21, throwcontext.FPR[21].d
+    addi r3, r1, 368
+    psq_stx f21, r0, r3, 0, 0
+    stfd f22, throwcontext.FPR[22].d
+    addi r3, r1, 384
+    psq_stx f22, r0, r3, 0, 0
+    stfd f23, throwcontext.FPR[23].d
+    addi r3, r1, 400
+    psq_stx f23, r0, r3, 0, 0
+    stfd f24, throwcontext.FPR[24].d
+    addi r3, r1, 416
+    psq_stx f24, r0, r3, 0, 0
+    stfd f25, throwcontext.FPR[25].d
+    addi r3, r1, 432
+    psq_stx f25, r0, r3, 0, 0
+    stfd f26, throwcontext.FPR[26].d
+    addi r3, r1, 448
+    psq_stx f26, r0, r3, 0, 0
+    stfd f27, throwcontext.FPR[27].d
+    addi r3, r1, 464
+    psq_stx f27, r0, r3, 0, 0
+    stfd f28, throwcontext.FPR[28].d
+    addi r3, r1, 480
+    psq_stx f28, r0, r3, 0, 0
+    stfd f29, throwcontext.FPR[29].d
+    addi r3, r1, 496
+    psq_stx f29, r0, r3, 0, 0
+    stfd f30, throwcontext.FPR[30].d
+    addi r3, r1, 512
+    psq_stx f30, r0, r3, 0, 0
+    stfd f31, throwcontext.FPR[31].d
+    addi r3, r1, 528
+    psq_stx f31, r0, r3, 0, 0
+    mfcr r3
+    stw r3, throwcontext.CR
+    lwz r3, 0(r1)
+    lwz r4, 4(r3)
+    stw r3, throwcontext.SP
+    stw r3, throwcontext.throwSP
+    stw r4, throwcontext.returnaddr
+    lwz r3, throwtype
+    stw r3, throwcontext.throwtype
+    lwz r3, location
+    stw r3, throwcontext.location
+    lwz r3, dtor
+    stw r3, throwcontext.dtor
+    la r3, throwcontext
+    bl ExPPC_ThrowHandler
+    nop
+    frfree
+    blr
 }

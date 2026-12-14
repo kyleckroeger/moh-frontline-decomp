@@ -237,8 +237,8 @@ former propdat_offsetptr unit), soundschedule and collision, plus smixfx.c's las
 files, all compiled): **70 undefined, 109 fragment-local, 50 duplicate**, 0 small-data: 28
 fragment-local symbols gone (file statics now defined by their file's unit; the per-file .bss
 data files of filedev, dvdStatus_base, UISUtils, targimpl and soundschedule removed, snddrv's
-record out of research/data/bss/unassigned.cpp). Not merged: Gecko_ExceptionPPC (needs GC 1.3
-for ExPPC_UnwindStack and 1.3.2 for __unexpected), bsutil and world_volume (an inline
+record out of research/data/bss/unassigned.cpp). Not merged: Gecko_ExceptionPPC (merged
+2026-12-14, all under GC 1.3.2), bsutil and world_volume (an inline
 function's out-of-line copy and its inlined copies need different local orders), the vtable
 owners (fragments on private CVector3 views that the shared header's copy changes), and alarm,
 pumhandler, world_object, anim_obj (local dwi templates or private scene-node views).
@@ -306,7 +306,7 @@ light and bsutil (rulings: stay split), camera (the frustum's `CMatrix` local ha
 constructor call, the shared `CMatrix` adds one), hearingvolume (CBullet's weak inlines are
 emitted here; needs the full CBullet/ISceneNode chain), saems (conflicting C views of the same
 struct names), pathxSND (`-str` flags differ), world_volume (weak copy order), Gecko_ExceptionPPC
-(two compilers), anim_obj, alarm, pumhandler, world_object and AnimObjFactory (not attempted).
+(two compilers; merged 2026-12-14), anim_obj, alarm, pumhandler, world_object and AnimObjFactory (not attempted).
 
 Merges continued, 2026-11-13 (agent merge8, `research/archive/loop3-scratch/loop3/merge8/notes.md`): first a
 regression fix in `tools/port_unit.py` (merge7's close-up over dropped records also subtracted
@@ -365,7 +365,7 @@ since the original has an exception record for each function). Re-run after path
 undefined, 103 fragment-local, 47 duplicate**, 0 small-data, the same counts (pathxSND's
 merge removes no cross-unit symbol). Of `research/archive/loop3-scratch/loop3/merge1/complete_files.tsv`, the only
 rows still split are light (ruling: it stays split), world_volume (above) and
-Gecko_ExceptionPPC (two compilers).
+Gecko_ExceptionPPC (two compilers; merged 2026-12-14).
 
 Agent buddy2's part (`research/archive/loop3-scratch/loop3/buddy2/notes.md`, 5ed2ccfa): buddy.cpp's tail
 (DestroyBuddyDataStructures, `__sinit_buddy_cpp`, the weak `dwi::vector` destructors) is one
