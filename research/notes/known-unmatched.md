@@ -149,6 +149,7 @@ In each of these the original keeps a variable, copy or instruction that our sou
 - **Sources:** scratch/loop8/tD/notes.md, scratch/loop7/mB/notes.md, matching-rules.md "Tier A run".
 
 ### 51 DisplayHint (bsbifunc.cpp, 400 B)
+- **Code-exact, waits for a ruling (loop15 mAR, 2026-12-13):** research/notes/displayhint-row51.md.
 - **Score:** 6 (blind 3), research/drafts/DisplayHint.8001e0f8.cpp. Of those 6, 3 are SDA relocation artefacts. Equal: scratch/loop6/cC2/displayhint_h8.cpp.
 - **Why:** The original keeps `texts` as a real copy (`mr r31,r30`) while r30 advances as &next.
   - CW's IR copy propagation merges `texts = hint` both ways, so texts becomes the root and DWARF has no `texts`.
@@ -191,6 +192,7 @@ In each of these the original keeps a variable, copy or instruction that our sou
 - **Sources:** scratch/loop6/cB2/notes.md, scratch/loop6/cp/notes.md, scratch/loop6/TRICKS.md, scratch/loop5/sched/notes.md.
 
 ### 6 TestCDBBranchNodeCollision<CLine3> (cdbobject, 2,696 B)
+- **Code-exact, waits for a ruling (loop15 mAR, 2026-12-13):** research/notes/testcdb-line-row6.md. It also names the compiler step.
 - **Score:** 1, research/drafts/TestCDBBranchNodeCollision_6CLine3_.800701d4.cpp.
 - **Why:** The pre-RA pick order in the compiler-generated `__construct_array` argument block differs.
   - The original issues the dtor-address ADDI at c1, which means the ctor-address chain was one pcode shorter (no MR).

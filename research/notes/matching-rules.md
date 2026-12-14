@@ -1089,3 +1089,9 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   2026-10. research/notes/drawtextcentered-row67.md.
 - **Operand order of a product without a new number: an out-reference helper** `r = a; r *= b;` (same row). The value-returning
   `Mul` gives the same order but its result is an inline temp, which moved the colours.
+- **A pointer copy that must survive while the pointer moves on** (mAR, row 51, 0 lines, pending a ruling). The IR rewrites any visible
+  advance as copy + offset and drops the copy. Only an advance hidden in a loop that is unrolled later (`for (k = 2; k > 0; k--) p++;`,
+  not a loop counting up) kept it. research/notes/displayhint-row51.md.
+- **An argument block that looks one instruction longer than it is: look for a deleted instruction** (mAR, row 6, 0 lines, pending a
+  ruling). Instructions deleted after allocation still took a slot when the block was scheduled. Find the one that explains the
+  order, then the source whose dead arithmetic gets past the IR. research/notes/testcdb-line-row6.md.
