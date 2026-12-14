@@ -401,6 +401,6 @@ Worked by bA-bD and tF (research/plans/tierBC-agents.md); notes in scratch/loop9
 | 43 | CVolBox::GetExtents | 280 | 35 | scratch/loop8/tE/r43/best_2.cpp | nodes need numbers below every user local |
 | 75 | SNDVOICEI_alloc | 1,700 | 0 | src/ea/salloc.c | LANDED 12-13 (loop15 mAL) into unit salloc; research/notes/sndvoicei-alloc-row75.md |
 | 27 | CParticleSystem::UpdateBoundingBox | 2,948 | 47 | research/drafts/UpdateBoundingBox.8007fbe8.cpp | degree/graph change needed (beam 97/99); form question (Q3) |
-| 79 | CPathNodeList ctor | 1,916 | 52 | research/drafts/__ct__13CPathNodeListFPvP18BPDPathFindingNodei.800557a0.cpp | same 6 mismatching nodes since loop4 |
+| 79 | CPathNodeList ctor | 1,916 | 7 | research/drafts/__ct__13CPathNodeListFPvP18BPDPathFindingNodei.800557a0.cpp | one web left (insert m_data); research/notes/pathnodelist-ctor-row79.md |
 | 28 | PATHI_seeknextnode | 908 | 0 | src/ea/path_restore.cpp | LANDED 12-13 (loop15 mAJ) into unit path_restore; research/notes/path-seeknextnode-row28.md |
 | 77 | PROFILE_UPDATE | 980 | 0 | src/game/debug_prof.cpp | LANDED 12-07 (loop13 mAC) into unit debug_prof; research/notes/profile-update-row77.md |

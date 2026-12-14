@@ -1052,3 +1052,6 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   declaration order like any other: to rank a value below the late ones, declare those at the top without initialisers.
 - **nmap STUCK with blind 0 is not final** (same row, STUCK since loop13). It judges the draft's own graph; moving
   component arithmetic from vector temporaries to named floats gave a feasible one.
+- **A small member that modifies its own pointer parameter and returns it leaves a coalesced copy per use** (mAN, row 79
+  CPathNodeList ctor, 52 -> 7). `p = Next(p);` for a hash probe step instead of the same test written out: same code, +1
+  stale degree per use on everything live in the loop. research/notes/pathnodelist-ctor-row79.md.

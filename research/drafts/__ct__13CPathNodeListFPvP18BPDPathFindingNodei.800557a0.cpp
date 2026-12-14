@@ -1,3 +1,5 @@
+// loop15 mAN 2026-12-13: 7 (4 real lines; was 52). The probe step is DwiHashMap.h's Next() in find and insert; the first
+// neighbour takes the cell from the key again. Left: insert's m_data load r22, original r23.
 extern "C" void MEM_free(void*);
 void* DWI_allocalign(const char*, int, int, int);
 void* operator new[](unsigned long, char*);
@@ -34,6 +36,11 @@ public:
     hash_map() : m_data(0), m_size(0), m_count(0) {}
     ~hash_map();
 
+    value_type* Next(value_type* p) const {
+        if (++p == m_data + m_size)
+            p = m_data;
+        return p;
+    }
     iterator end() { return iterator(m_data + m_size); }
 
     iterator find(K key) {
@@ -43,8 +50,7 @@ public:
         while ((int)p->first != -1) {
             if (p->first == key)
                 return iterator(p);
-            if (++p == m_data + m_size)
-                p = m_data;
+            p = Next(p);
         }
         return end();
     }
@@ -52,8 +58,7 @@ public:
     void insert(K key, V value) {
         value_type* p = m_data + (unsigned long)key % m_size;
         while ((int)p->first != -1) {
-            if (++p == m_data + m_size)
-                p = m_data;
+            p = Next(p);
         }
         p->first = key;
         p->second = value;
@@ -166,12 +171,6 @@ public:
     static unsigned int MakeKey(int cx, int cy) {
         return ((cy & 0x7fff) << 16) + ((cx & 0x7fff) << 1);
     }
-    static unsigned int MakeKeyB(int cx, int cy) {
-        return (((unsigned)cy << 17) >> 1) + ((cx & 0x7fff) << 1);
-    }
-    static unsigned int MakeKeyC(int cx, int cy) {
-        return ((((unsigned)cy << 1) & 0xfffe) << 15) + ((cx & 0x7fff) << 1);
-    }
     static int GetX(unsigned int key) { return (key >> 1) & 0x7fff; }
     static int GetY(unsigned int key) { return (key >> 16) & 0x7fff; }
 
@@ -187,18 +186,17 @@ CPathNodeList::CPathNodeList(void* base, BPDPathFindingNode* nodes, int count) {
     m_nodes = (CPathNode*)((char*)base + (int)nodes);
     m_count = count;
     CPathNode* end = m_nodes + m_count;
-    struct NodeRef { CPathNode* p; } r;
-    for (r.p = m_nodes; r.p < end; r.p++) {
-        ChangeEndian(r.p->x);
-        ChangeEndian(r.p->y);
-        ChangeEndian(r.p->z);
-        ChangeEndian(r.p->field0c);
-        ChangeEndian(r.p->m_links);
-        r.p->m_enabled = 1;
-        r.p->field0c = 0;
-        r.p->m_links = (short*)((char*)base + (int)r.p->m_links);
-        for (int j = 0; j < r.p->m_linkCount; j++)
-            ChangeEndian(r.p->m_links[j]);
+    for (CPathNode* p = m_nodes; p < end; p++) {
+        ChangeEndian(p->x);
+        ChangeEndian(p->y);
+        ChangeEndian(p->z);
+        ChangeEndian(p->field0c);
+        ChangeEndian(p->m_links);
+        p->m_enabled = 1;
+        p->field0c = 0;
+        p->m_links = (short*)((char*)base + (int)p->m_links);
+        for (int j = 0; j < p->m_linkCount; j++)
+            ChangeEndian(p->m_links[j]);
     }
 
     s_pathNodeMap.Resize(dwi::max(m_count * 2 + 1, 1543), "AI Path Node Map");
@@ -209,7 +207,7 @@ CPathNodeList::CPathNodeList(void* base, BPDPathFindingNode* nodes, int count) {
         int x = GetX(key);
         int y = GetY(key);
         unsigned int keys[9] = {
-            MakeKey(x - 1, y - 1), MakeKey(x - 1, y), MakeKey(x - 1, y + 1),
+            MakeKey(GetX(key) - 1, GetY(key) - 1), MakeKey(x - 1, y), MakeKey(x - 1, y + 1),
             MakeKey(x, y - 1),     MakeKey(x, y),     MakeKey(x, y + 1),
             MakeKey(x + 1, y - 1), MakeKey(x + 1, y), MakeKey(x + 1, y + 1),
         };
@@ -235,9 +233,9 @@ CPathNodeList::CPathNodeList(void* base, BPDPathFindingNode* nodes, int count) {
         int x = GetX(key);
         int y = GetY(key);
         unsigned int keys[9] = {
-            MakeKey(x - 1, y - 1), MakeKey(x - 1, y), MakeKey(x - 1, y + 1),
-            MakeKeyB(x, y - 1),     MakeKey(x, y),     MakeKey(x, y + 1),
-            MakeKeyC(x + 1, y - 1), MakeKey(x + 1, y), MakeKey(x + 1, y + 1),
+            MakeKey(GetX(key) - 1, GetY(key) - 1), MakeKey(x - 1, y), MakeKey(x - 1, y + 1),
+            MakeKey(x, y - 1),     MakeKey(x, y),     MakeKey(x, y + 1),
+            MakeKey(x + 1, y - 1), MakeKey(x + 1, y), MakeKey(x + 1, y + 1),
         };
         for (int k = 0; k < 9; k++) {
             unsigned int cellKey = keys[k];
