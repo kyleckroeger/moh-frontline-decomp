@@ -18,7 +18,7 @@
     "on",
     "-O4,p",
     "-inline",
-    "auto",
+    "auto,deferred",
     "-pragma",
     "cats off",
     "-pragma",
@@ -42,24 +42,84 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8008f1e8",
-      "size": 2488,
+      "address": "0x8008e9ec",
+      "size": 6908,
       "type": 1
     },
     {
       "name": "extab",
-      "address": "0x8000c618",
-      "size": 40,
+      "address": "0x8000c600",
+      "size": 128,
       "type": 1
     },
     {
       "name": "extabindex",
-      "address": "0x80013640",
-      "size": 60,
+      "address": "0x8001361c",
+      "size": 192,
       "type": 1
     }
   ],
   "functions": [
+    {
+      "name": "PSMultMatrix__FPfPCfPCf",
+      "address": "0x8008e9ec",
+      "size": 228,
+      "binding": 1
+    },
+    {
+      "name": "PSTransformPoint__FPfPCfPCf",
+      "address": "0x8008ead0",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "PSTransformVector__FPfPCfPCf",
+      "address": "0x8008eb2c",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "PSTransformToLocal__FPfPCfPCf",
+      "address": "0x8008eb78",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "Ident__7CMatrixFv",
+      "address": "0x8008f1b0",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "EndianSwap__7CMatrixFv",
+      "address": "0x8008ebf0",
+      "size": 780,
+      "binding": 1
+    },
+    {
+      "name": "GetGAMECUBEMatrix34__7CMatrixCFRA3_A4_f",
+      "address": "0x8008eefc",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "TibToMOHFL__7CMatrixFv",
+      "address": "0x8008ef60",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "ToEulerXZY__7CMatrixCFRfRfRf",
+      "address": "0x8008efb8",
+      "size": 252,
+      "binding": 1
+    },
+    {
+      "name": "ToEulerXYZ__7CMatrixCFRfRfRf",
+      "address": "0x8008f0b4",
+      "size": 252,
+      "binding": 1
+    },
     {
       "name": "Orthonormalize__7CMatrixFv",
       "address": "0x8008f1e8",
@@ -107,12 +167,79 @@
       "address": "0x8008fadc",
       "size": 196,
       "binding": 1
+    },
+    {
+      "name": "Orthographic__7CMatrixFffff",
+      "address": "0x8008fba0",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "Perspective__7CMatrixFffff",
+      "address": "0x8008fc0c",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "Multiply__7CMatrixFRC7CMatrixRC7CMatrix",
+      "address": "0x8008fc50",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "Scale__7CMatrixFf",
+      "address": "0x8008fc70",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "Scale__7CMatrixF8CVector3",
+      "address": "0x8008fd04",
+      "size": 196,
+      "binding": 1
+    },
+    {
+      "name": "RotateZ__7CMatrixFl",
+      "address": "0x8008fdc8",
+      "size": 324,
+      "binding": 1
+    },
+    {
+      "name": "RotateY__7CMatrixFl",
+      "address": "0x8008ff0c",
+      "size": 324,
+      "binding": 1
+    },
+    {
+      "name": "RotateX__7CMatrixFl",
+      "address": "0x80090050",
+      "size": 324,
+      "binding": 1
+    },
+    {
+      "name": "RotateZ__7CMatrixFf",
+      "address": "0x80090194",
+      "size": 284,
+      "binding": 1
+    },
+    {
+      "name": "RotateY__7CMatrixFf",
+      "address": "0x800902b0",
+      "size": 284,
+      "binding": 1
+    },
+    {
+      "name": "RotateX__7CMatrixFf",
+      "address": "0x800903cc",
+      "size": 284,
+      "binding": 1
     }
   ],
   "externals": {
-    "PSTransformPoint__FPfPCfPCf": "0x8008ead0",
-    "PSTransformToLocal__FPfPCfPCf": "0x8008eb78",
-    "PSTransformVector__FPfPCfPCf": "0x8008eb2c"
+    "C_MTXFrustum": "0x80116d20",
+    "MathSinCos__FlPfPf": "0x80091e9c",
+    "asin": "0x80143900",
+    "atan2": "0x80143920"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -130,37 +257,85 @@
       "section": ".sdata2",
       "offset": 0,
       "size": 4,
-      "address": "0x8035023c"
+      "address": "0x80350230"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 4,
+      "size": 4,
+      "address": "0x80350234"
     },
     {
       "section": ".sdata2",
       "offset": 8,
+      "size": 4,
+      "address": "0x80350240"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 12,
+      "size": 4,
+      "address": "0x8035023c"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 16,
+      "size": 4,
+      "address": "0x80350238"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 24,
       "size": 8,
       "address": "0x80350248"
     },
     {
       "section": ".sdata2",
-      "offset": 16,
+      "offset": 32,
       "size": 8,
       "address": "0x80350250"
     },
     {
       "section": ".sdata2",
-      "offset": 24,
-      "size": 4,
-      "address": "0x80350230"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 32,
+      "offset": 40,
       "size": 8,
       "address": "0x80350258"
     },
     {
       "section": ".sdata2",
-      "offset": 40,
+      "offset": 48,
       "size": 4,
       "address": "0x80350260"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 52,
+      "size": 4,
+      "address": "0x80350264"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 56,
+      "size": 4,
+      "address": "0x80350268"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 60,
+      "size": 4,
+      "address": "0x8035026c"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 64,
+      "size": 4,
+      "address": "0x80350270"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 72,
+      "size": 8,
+      "address": "0x80350278"
     }
   ]
 }

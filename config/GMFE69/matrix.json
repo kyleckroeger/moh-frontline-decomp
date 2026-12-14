@@ -18,7 +18,7 @@
     "on",
     "-O4,p",
     "-inline",
-    "auto",
+    "auto,deferred",
     "-pragma",
     "cats off",
     "-pragma",
@@ -42,8 +42,8 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x80090aa0",
-      "size": 484,
+      "address": "0x80090660",
+      "size": 1572,
       "type": 1
     },
     {
@@ -54,14 +54,14 @@
     },
     {
       "name": "extab",
-      "address": "0x8000c6a8",
-      "size": 16,
+      "address": "0x8000c688",
+      "size": 48,
       "type": 1
     },
     {
       "name": "extabindex",
-      "address": "0x80013718",
-      "size": 24,
+      "address": "0x800136e8",
+      "size": 72,
       "type": 1
     },
     {
@@ -97,6 +97,66 @@
       "binding": 1
     },
     {
+      "name": "Translate__7CMatrixF8CVector3",
+      "address": "0x80090660",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "PreTranslate__7CMatrixF8CVector3",
+      "address": "0x80090694",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "SetPos__7CMatrixF8CVector3",
+      "address": "0x80090728",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "SetUp__7CMatrixF8CVector3",
+      "address": "0x80090744",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "SetFront__7CMatrixF8CVector3",
+      "address": "0x80090760",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "SetRight__7CMatrixF8CVector3",
+      "address": "0x8009077c",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "BuildTrans__7CMatrixF8CVector3",
+      "address": "0x80090798",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "BuildRotZ__7CMatrixFf",
+      "address": "0x80090800",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "BuildRotX__7CMatrixFf",
+      "address": "0x800908c0",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "BuildRot__7CMatrixF8CVector3f",
+      "address": "0x80090980",
+      "size": 288,
+      "binding": 1
+    },
+    {
       "name": "BuildScale__7CMatrixF8CVector3",
       "address": "0x80090aa0",
       "size": 80,
@@ -116,6 +176,7 @@
     }
   ],
   "externals": {
+    "MathSinCos__FlPfPf": "0x80091e9c",
     "memcpy": "0x800094f8"
   },
   "undefined_in_discarded_code": [],
@@ -141,6 +202,12 @@
       "offset": 4,
       "size": 4,
       "address": "0x80350230"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 8,
+      "size": 4,
+      "address": "0x80350270"
     }
   ]
 }

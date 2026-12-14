@@ -204,8 +204,8 @@ gives the original's code with the file's one handle check.
 
 **Rulings (maintainer, 2026-12-05: "go with your suggestions", tier A/B/C questions):**
 - Rotate (row 23): a per-function rewrite of its BuildRot copy is accepted (UpCross precedent), on the landing
-  condition that every landed user of the helper (matrix_rotate, matrix_translate) stays byte-exact. The notes
-  disagree on matrix_translate: verify it when the row reaches 0.
+  condition that every landed user of the helper (matrix_rotate, matrix) stays byte-exact. The notes
+  disagree on matrix_translate (now in matrix.cpp): verify it when the row reaches 0.
 - CPartBin::Link (row 50): no new form; the explicit-temporary / temp-chain forms stay declined.
 - CStaticMesh::DrawNode (row 71): an inline helper that applies fabs in place to one double is accepted (same family
   as box.cpp's inline fabs helper).

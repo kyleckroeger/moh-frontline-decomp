@@ -869,7 +869,7 @@ the GameCube code means the bytes are little-endian (the GameCube is big-endian)
 little-endian host never needs it, whatever the data's source: disc files, saved data or
 anything the game writes back. Files: AIFilter_global, AnimObjFactory (object collision),
 CoverPoint_collision/modified/peek/unoccupied (cover-point data), animmorph, anim_callback
-(animation plug-ins), bsbifunc_schedules (BIF), bulletfactory, matrix_endian (CMatrix::EndianSwap),
+(animation plug-ins), bsbifunc_schedules (BIF), bulletfactory, matrix_ps (CMatrix::EndianSwap),
 propdat (BPD and the prop BSP tree), pumhandler (text), quaternion (CQuaternion::EndianSwap),
 sound, staticobjfactory_patchmvd (motion data), weaponfactory. The delegating wrappers
 (`ChangeEndian(unsigned int&)`, the templates, `EndianSwap(float&, bool)`) call these and need

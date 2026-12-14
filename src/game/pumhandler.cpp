@@ -55,7 +55,7 @@ struct QueuedSubtitle {
 
 #include "game/DwiContainers.h"
 
-/* the ChangeEndian overloads as in matrix_endian.cpp */
+/* the ChangeEndian overloads as in matrix_ps.cpp */
 inline void ChangeEndian(short& value) {
 #ifndef GAME_LITTLE_ENDIAN
     unsigned char bytes[2];
