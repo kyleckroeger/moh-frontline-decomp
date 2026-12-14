@@ -1231,3 +1231,16 @@ registers exact, only the weight loop's `j < count` test left, which CW turns in
 The run's first exclusion list is lifted, since its methods close such rows. mAR takes the slot: rows 6, 37, 51, 5.
 Next mAS: row 84's loop test, row 31, row 67 DrawTextCentered.
 Open chore: row 84's play mark is from the old draft text; if the row doesn't land, prove it again in Dolphin.
+
+mAP done 12-13: row 26 landed; row 92 DrawFragCount draft 25 -> 23 (f52a22a5; two backend temps need a user-local number;
+not relaunched without a new idea; its play mark is from the old draft). mAL's form climber and tracer are in
+research/tools/alloc (d90b95ca).
+(fc) QUESTION for the maintainer: row 73 ResetShell (860 B) is code-exact with `switch (m_language = language++)` in the
+     shared inline SetLanguage (dead increment of a by-value parameter: no code, no storage; every user takes the same
+     body and was one_unit VERIFIED). The value of a postfix ++ escapes constant propagation, which numbers the 1 first.
+     For: same effect as the accepted self-assigned inline parameters (eh). Against: no programmer would have had a
+     reason to write it. Pending source research/drafts/pending/ResetShell.postfix.cpp; landing steps in
+     research/notes/resetshell-row73.md. Until ruled, no other row lands on a postfix form.
+(fd) Coordinator decision (reversible): row 26's AramAddSentinelLast/First pair is the accepted "two inline copies when
+     the original's copies compile differently" (Remaining.md).
+mAS takes the slot: rows 84, 31, 67.
