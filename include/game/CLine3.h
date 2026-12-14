@@ -12,7 +12,7 @@
 // The explicit self-checking operator= is inferred from player_updateai/player_respawn: with the implicit
 // assignment their copies take another float register, so the original declared one (no symbol: inline).
 // GetLengthSq/GetLength fill the cached lengths on first use (inferred inlines, ruling 11; names and bodies as
-// capsule_capsule, fiber and plane_ctor have them), so the cache members are mutable; GetLength uses MSL's sqrtf (game/msl_sqrtf.h, through CVector3.h).
+// capsule, fiber and plane_ctor have them), so the cache members are mutable; GetLength uses MSL's sqrtf (game/msl_sqrtf.h, through CVector3.h).
 #ifndef GAME_CLINE3_H
 #define GAME_CLINE3_H
 

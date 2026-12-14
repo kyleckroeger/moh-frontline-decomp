@@ -35,7 +35,7 @@ Single-row files: the merge is never the blocker, and most of them are already o
 | cdbobject.cpp | 11 | none (6 LANDED 12-14 into cdbobject_line) |
 | box.cpp | 13 | none (45 LANDED 12-14 into box_dispatch) |
 | UserInterface.cpp | 1 | none (MERGED WHOLE 2026-12-14, cD, 14 units -> 1) |
-| capsule.cpp | 6 | 66 (2,092, 194) |
+| capsule.cpp | 1 (merged 2026-12-14, cleanup cA) | none |
 | PathNodeList.cpp | 5 | none (79 LANDED 12-13, loop15 mAQ) |
 | skelblend.cpp | 1 | 65 (1,820, 0: LANDED 12-13 into skelblend) |
 | animtran.cpp | 1 | none (31 LANDED 12-13, loop15 mAS) |
