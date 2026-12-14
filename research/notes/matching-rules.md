@@ -1079,3 +1079,7 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   list names registers that none of its neighbours has.
 - **Locals of an inline can't rank below the caller's locals** (same row). If the replay wants a helper's value under a
   caller local, the code was not in that helper: write it in the function.
+- **A member read through a getter into a named local is kept; read directly it is propagated** (mAQ, row 79
+  CPathNodeList ctor, 7 -> 0, landed). `T* data = Data();`, then passed by value to a small stepping helper, numbers the
+  pointer with the inline's locals; `T* data = m_data;` is replaced by one late CSE temp. Use it when the replay wants a
+  CSE'd member load at an index among the inlined locals. Same instructions. research/notes/pathnodelist-ctor-row79.md.

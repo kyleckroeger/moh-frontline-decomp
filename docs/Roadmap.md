@@ -11,13 +11,13 @@ in `AGENTS.md` win.
 ## Where the project is
 
 <!-- sync_docs:status -->
-- Verified snapshot: **1,397,916 / 1,414,572** executable bytes
-  (**98.82%**), 4,995 functions in 942 units: **1,161,156** bytes of
+- Verified snapshot: **1,399,832 / 1,414,572** executable bytes
+  (**98.96%**), 4,996 functions in 942 units: **1,163,072** bytes of
   `reconstructed_game` (762 units, `docs/Game.md`) and **236,760** bytes of
   `restored_library` (180 units: Dolphin SDK, MSL, MW runtime, EA audio
   libraries; `docs/Dolphin.md`). Priorities and what is left
   are in `docs/Remaining.md`.
-- Linked, which adds partial source to a non-matching build: **1,414,400** bytes (**99.99%**). That build plays scripted input routes in Dolphin, with 13 of the 14 drafts proven in play (`docs/Dolphin.md`).
+- Linked, which adds partial source to a non-matching build: **1,414,400** bytes (**99.99%**). That build plays scripted input routes in Dolphin, with 12 of the 13 drafts proven in play (`docs/Dolphin.md`).
 <!-- /sync_docs:status -->
 - Toolchain in use: decomp-toolkit 1.8.4, gc-wii-binutils 2.42-2, wibo 1.0.3,
   CodeWarrior `GC/1.2.5n` and `GC/1.2.5` (SDK), `GC/1.3` (some libraries) and `GC/1.3.2`

@@ -36,7 +36,7 @@ Single-row files: the merge is never the blocker, and most of them are already o
 | box.cpp | 13 | 45 (2,308, 86) |
 | UserInterface.cpp | 14 | 92 (2,212, 25) |
 | capsule.cpp | 6 | 66 (2,092, 194) |
-| PathNodeList.cpp | 5 | 79 (1,916, 52) |
+| PathNodeList.cpp | 5 | none (79 LANDED 12-13, loop15 mAQ) |
 | skelblend.cpp | 1 | 65 (1,820, 0: LANDED 12-13 into skelblend) |
 | animtran.cpp | 1 | 31 (1,740, 185) |
 | salloc.c | 0 | 75 LANDED 12-13 (loop15 mAL): salloc is a whole-file unit. |
@@ -103,7 +103,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 | 75 | SNDVOICEI_alloc | 1,700 | salloc.c | 0 | - | LANDED 12-13 (loop15 mAL) into unit salloc. |
 | 76 | CreateDumpObject | 1,640 | objcreate.cpp | 0 | - | LANDED 12-13 (loop15 mAN) into unit objcreate_dump. |
 | 77 | PROFILE_UPDATE | 980 | debug_prof.cpp | 0 | C | LANDED 12-07 (loop13 mAC) into unit debug_prof. |
-| 79 | CPathNodeList ctor | 1,916 | PathNodeList.cpp | 52 | C | The same 6 mismatching nodes since loop4. |
+| 79 | CPathNodeList ctor | 1,916 | PathNodeList.cpp | 0 | - | LANDED 12-13 (loop15 mAQ) into unit PathNodeList_closest. |
 | 82 | CScene::SweepAllExtents | 800 | scene.cpp | 176 | C | Profiling timers (what the IR dead-code pass keeps). |
 | 84 | DMMorphBlendDisplayLists | 1,260 | dmmorph.cpp | 2 | S | Non-CTR counted loop with `cmplw j,count; blt`. |
 | 85 | BSFileReadClass | 3,768 | bsfile.cpp | 209 | C | `count` as a memory object (inline-region slot). |

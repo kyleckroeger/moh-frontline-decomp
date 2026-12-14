@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1397916,
+    "matching_code_bytes": 1399832,
     "total_executable_code_bytes": 1414572,
-    "percent": 98.82254137647288,
+    "percent": 98.95798870612454,
     "categories": {
-      "reconstructed_game": 1161156,
+      "reconstructed_game": 1163072,
       "restored_library": 236760
     },
-    "matching_functions": 4995
+    "matching_functions": 4996
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -420,7 +420,7 @@
     "src/game/Moh2.cpp": "8ab936d3afec3868d3c16eb16acfff7528b9c1a92b471ddddc81a5cc062b209e",
     "src/game/ObstacleAvoidance.cpp": "9aa8034e93b2a8a94d4a7b7cf4d35dbf572beeaaa4a91cadcfafec3aa8b3b97e",
     "src/game/PathNodeList.cpp": "ecc87586009cc9c844b99d0ff806690a2b70d16bd585b17e9d376bb00ec0bdd7",
-    "src/game/PathNodeList_closest.cpp": "0cfe6d5e7bae189eb6645ac1a37ff05cce886236f563ceebea6a3b48b21104bc",
+    "src/game/PathNodeList_closest.cpp": "f57806399ff2a0e8a5b680ba6d6713ff1b43da3ae9d4ff92c230d6ea343a5e5d",
     "src/game/PathNodeList_disable.cpp": "aa2e91ed87ecf35cb488e2b36b2770ce4d1c2416469ea8a871676379e3c9a7d2",
     "src/game/PathNodeList_erase.cpp": "c503ad8ba351769727ae5193bd70c7f5b22fcd3ead27e84c3daba472d09ffaac",
     "src/game/PathNodeList_hashmap.cpp": "522d28711d39f28e6493d57afc12e848b3a0dba2f4b8c6b8dc44b1c061813aeb",
@@ -1710,7 +1710,7 @@
     "config/GMFE69/Pad.json": "0b2c4b221832a5e352c0236d90c02e9938bb4a00392741832f1510da07a7770d",
     "config/GMFE69/Padclamp.json": "570f443e7a228e96a9e869248c68a59a1d9e68052c20523d1c9a482772bfe76b",
     "config/GMFE69/PathNodeList.json": "e12af3e84334098ba59cb8f6bfa9f8446f4a3a6f4e3580ba0ec009ee0122ca10",
-    "config/GMFE69/PathNodeList_closest.json": "47bac7c7f7e59e7df147e5e14b03f26093cb4e3a917e22b1da853cfca4a29a60",
+    "config/GMFE69/PathNodeList_closest.json": "85a39e5739aa9f6597041fb773434b299b1122f02a812909c8fd721d10b992e3",
     "config/GMFE69/PathNodeList_disable.json": "75cd72b8f7836088077abcbbfe2bd386768d6e18d6e327594434a4d725683d1e",
     "config/GMFE69/PathNodeList_erase.json": "54259abacde84b1db6d910eac4fd03a01262fcc909413bc76821c5effcc4676e",
     "config/GMFE69/PathNodeList_hashmap.json": "cdf4e1588180b57f763a074763b5d8e04afd90e46e53e804ef4b05ecbab38af2",
@@ -35709,8 +35709,8 @@
     {
       "id": "PathNodeList_closest",
       "category": "reconstructed_game",
-      "functions": 5,
-      "code_bytes": 1912,
+      "functions": 6,
+      "code_bytes": 3828,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -35744,8 +35744,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "0dcbeed84e5e08be2438552c6f73988d56d70e733a256a45bc7592e4414ebef4",
-      "linked_sha256": "2982abc119c896f39de6dd19c331b38710a979356caa7ab97b7ca454de15f035"
+      "object_sha256": "5bc54aa1eb41b2bd049a443b8e50aaf0b6eb26ad9958234751d918e470f72695",
+      "linked_sha256": "32d270333868dad95837d39ee6b74b053ff9aa8999f6b6f5130e4946a3bc1dc7"
     },
     {
       "id": "CoverPoint_invalidate",
@@ -42846,20 +42846,6 @@
             "size": 388,
             "kind": "function",
             "name": "BIFunc_PlayerScreenFlash__FPPiPv",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/PathNodeList.cpp [symbol evidence]",
-        "file_record": 34,
-        "file_name": "PathNodeList.cpp",
-        "ranges": [
-          {
-            "address": "0x800557a0",
-            "size": 1916,
-            "kind": "function",
-            "name": "__ct__13CPathNodeListFPvP18BPDPathFindingNodei",
             "evidence": "exception-index"
           }
         ]

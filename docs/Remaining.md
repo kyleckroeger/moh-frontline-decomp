@@ -30,24 +30,23 @@ declaration per class. It sets the overall order; these priorities apply within 
 ## What is left
 
 <!-- sync_docs:status -->
-Verified: **1,397,916 / 1,414,572 code bytes (98.82%)**. Left: about 16.5 KB in 14 functions across 12 source files.
+Verified: **1,399,832 / 1,414,572 code bytes (98.96%)**. Left: about 14.6 KB in 13 functions across 11 source files.
 
 | Priority | Area | Left | Main files |
 | ---: | --- | ---: | --- |
 | 1 | Collision | 5.4 KB | `cdbobject.cpp`, `box.cpp`, `matrix.cpp` |
 | 1 | Animation | 3.6 KB | `animtran.cpp`, `dmmorph.cpp`, `dmcluster.cpp` |
-| 1 | AI | 1.9 KB | `PathNodeList.cpp` |
 | 1 | Scripting and level objects | 0.8 KB | `bsbifunc.cpp` |
 | 2 | Rendering | 1.2 KB | `scene.cpp`, `font.cpp` |
 | 2 | Shell and HUD | 0.9 KB | `ShellMenu.cpp` |
 | 2 | Audio | 0.5 KB |  |
 | 3 | Multiplayer (by name) | 2.2 KB | `DrawFragCount` |
 
-Priority 1 is 11.7 KB and would take the project to 99.6% at most.
+Priority 1 is 9.8 KB and would take the project to 99.6% at most.
 
-Partial-source sweep: 14 consistent (16.5 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
+Partial-source sweep: 13 consistent (14.6 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
 
-Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 13 of the 14 drafts proven in play (`docs/Dolphin.md`).
+Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 12 of the 13 drafts proven in play (`docs/Dolphin.md`).
 <!-- /sync_docs:status -->
 
 All of it is game and engine C/C++, and most of those files are already partly

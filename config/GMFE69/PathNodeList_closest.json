@@ -43,19 +43,25 @@
     {
       "name": ".text",
       "address": "0x80055028",
-      "size": 1912,
+      "size": 3828,
       "type": 1
     },
     {
       "name": "extab",
       "address": "0x8000abb4",
-      "size": 24,
+      "size": 32,
       "type": 1
     },
     {
       "name": "extabindex",
       "address": "0x80011d14",
-      "size": 36,
+      "size": 48,
+      "type": 1
+    },
+    {
+      "name": ".sdata",
+      "address": "0x8034dac0",
+      "size": 4,
       "type": 1
     }
   ],
@@ -89,24 +95,44 @@
       "address": "0x80055790",
       "size": 16,
       "binding": 1
+    },
+    {
+      "name": "__ct__13CPathNodeListFPvP18BPDPathFindingNodei",
+      "address": "0x800557a0",
+      "size": 1916,
+      "binding": 1
     }
   ],
   "externals": {
     "CheckCollisionLineToEnvironment__15CAIFilterGlobalFRC21CAIFilterRealPositionRC21CAIFilterRealPositionP15CAIFilterObject": "0x8005c17c",
-    "s_pathNodeMap__13CPathNodeList": "0x801aac04"
+    "DWI_allocalign__FPCciii": "0x8001c8ec",
+    "__nwa__FUlPc": "0x8001ca70",
+    "s_pPathNodeMapEntries__13CPathNodeList": "0x8034e90c",
+    "s_pathNodeMap__13CPathNodeList": "0x801aac04",
+    "s_pnlCurrent__13CPathNodeList": "0x8034e908"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [],
+  "sda_externals": [
+    "s_pPathNodeMapEntries__13CPathNodeList",
+    "s_pnlCurrent__13CPathNodeList"
+  ],
   "original_file": "PathNodeList.cpp",
   "original_file_index": 2283,
   "pooled_sections": [
+    ".rodata",
     ".sdata2"
   ],
   "pool_references": [
+    {
+      "section": ".rodata",
+      "offset": 0,
+      "size": 108,
+      "address": "0x8016fce8"
+    },
     {
       "section": ".sdata2",
       "offset": 0,
