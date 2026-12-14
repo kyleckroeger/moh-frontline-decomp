@@ -14,7 +14,7 @@
 // others are the majority of the 27 views (decision (c)/(l)): m_localToWorld (animated, anim_obj, static_obj_*),
 // m_camera (scene.cpp, box_visibility: CCamera*), m_fog (scene.cpp: CFog*), m_scale (animated,
 // player_weapon_object; the constructor sets it to 1), m_lights/m_shadows (scene.cpp; CScene's
-// dwi::fast_vec<CLight*> and <CCharacterShadow*>), m_lightVolume (animated, Soldier_object_draw), m_light
+// dwi::fast_vec<CLight*> and <CCharacterShadow*>), m_lightVolume (animated, Soldier_object), m_light
 // (animated), m_clipFlags (sphere, box_visibility), m_screenMin/m_screenMax (sphere; X/Y), m_viewport
 // (projectilebullet, player_weapon_object).
 #ifndef GAME_CDRAWCONTEXT_H
@@ -48,14 +48,14 @@ public:
     const CMatrix* m_NDCToScreen;                   // +0xd0
     CCamera* m_camera;
     CFog* m_fog;                                    // +0xd8
-    // +0xdc: padding (m_scale is 8-aligned); the copies in Soldier_object_draw skip it
+    // +0xdc: padding (m_scale is 8-aligned); the copies in Soldier_object skip it
     CVector3 m_scale;                               // +0xe0
     dwi::fast_vec<CLight*>* m_lights;               // +0xf0
     dwi::fast_vec<CCharacterShadow*>* m_shadows;
     BPDLightVolume* m_lightVolume;                  // +0xf8
     CLight* m_light;
     unsigned long m_clipFlags;                      // +0x100
-    float m_screenMinX;                             // four floats, not arrays: Soldier_object_draw's copy moves
+    float m_screenMinX;                             // four floats, not arrays: Soldier_object's copy moves
     float m_screenMinY;                             // them with lfs/stfs (an array is copied as words)
     float m_screenMaxX;
     float m_screenMaxY;

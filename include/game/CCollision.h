@@ -30,7 +30,7 @@ public:
     // View-only inline accessors (no symbol in the original; ruling 11):
     // name inferred from static_obj: the node that isn't `node`
     ISceneNode* GetOther(const void* node) const { return m_first == node ? m_second : m_first; }
-    // name inferred from Soldier_object_attach
+    // name inferred from Soldier_object
     SClsnContact* GetContact() const { return m_contacts; }
 
     ISceneNode* m_first;

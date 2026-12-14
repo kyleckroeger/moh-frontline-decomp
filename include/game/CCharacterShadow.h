@@ -8,7 +8,7 @@
 //
 // Inferred, not in any mangled name: the result types and the data, as shadow.cpp names it: the box the shadow
 // covers (a CVolBox at +0x10), the draw flag (+0x60), the owner (+0x64; shadow.cpp asks it for its world bounding
-// volume, ISceneNode's slot) and two floats. 0x70 bytes (Soldier_object_ctor's view; the jaw controller follows it
+// volume, ISceneNode's slot) and two floats. 0x70 bytes (Soldier_object's view; the jaw controller follows it
 // in CSoldierObject).
 #ifndef GAME_CCHARACTERSHADOW_H
 #define GAME_CCHARACTERSHADOW_H
@@ -32,7 +32,7 @@ public:
     bool m_drawEnabled;                         // +0x60
     unsigned char unknown61[3];
     ISceneNode* m_owner;                        // +0x64
-    float m_alpha;                              // +0x68 the owner's fade (Soldier_object_draw)
+    float m_alpha;                              // +0x68 the owner's fade (Soldier_object)
     float m_value6C;
 };
 

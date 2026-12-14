@@ -14,7 +14,7 @@
 // its animation set at +6, its angle at +0xc is the extracted rotation, CAnimSkinned::SetRotation), the 16 channels,
 // the state machine (AnimStInfo_t), the motion weight list, flags and alpha, the DM render record (+0xa40, with its geometry state at +0xa54)
 // and cluster record (+0xca0) of game/DMRender.h, the mesh, the skeleton (+0xcb4: what Soldier_object and
-// Soldier_object_bone called the soldier's "emitter table"), the owning object, its root record and two byte flags
+// Soldier_object called the soldier's "emitter table"), the owning object, its root record and two byte flags
 // (+0xcc0: lip-synch refusal while set, copied from the animation data's first flag bit by CAnimSkinned: a bool
 // there would add a normalisation).
 // 16-byte aligned through the render record's matrices: 0xcd0 bytes (CAnimSkinned's members start at +0xcd0).

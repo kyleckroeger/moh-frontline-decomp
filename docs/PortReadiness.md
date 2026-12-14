@@ -714,7 +714,7 @@ What happened in between (agents hA10..hA18, hB9..hB14, hC2..hC6; `research/note
   volume_query_test, the compartment_* bins, box_ivolume, cdbgeom*, debug_picker,
   particlesystem); views
   whose code differs on the header (bsbifunc, box_testtriangle, alarm,
-  Soldier_object_attach, world_volume, UserInterface's vertex colour); player onto
+  Soldier_object, world_volume, UserInterface's vertex colour); player onto
   CThrownBullet.h (verified, not landed: needs a test-line change).
 
 Exit: every class the pure-source link compiles has one header, and the lint is clean.

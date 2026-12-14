@@ -5,10 +5,10 @@
 // Shutdown, GetUp, GetDamage, GetScriptBulletType, GetFiredBy, AsThrown, AsProjectile, GetVelocity,
 // SetExclusionPair, Penetrate), in bullet.cpp's declaration order. Inline as the original's weak copies,
 // bodies as the placing fragments have them: GetForward, GetDamage, GetScriptBulletType, GetFiredBy, AsThrown,
-// AsProjectile (anim_obj.cpp), GetVelocity (Soldier_object_attach). Only declared, their weak copies defined by
+// AsProjectile (anim_obj.cpp). Only declared, their weak copies defined by
 // the fragment that places them (decision (y)): IsDrawEnabled, GetRightward, GetUp, GetTMLocalToWorld and both
-// AsBullet (bullet.cpp, in that order), GetPosition (bsbifunc.cpp), SetExclusionPair and Penetrate
-// (hearingvolume). The destructor, Draw, Init, Shutdown and the constructor are out of line (bullet.cpp).
+// AsBullet (bullet.cpp, in that order), GetPosition (bsbifunc.cpp), GetVelocity (Soldier_object),
+// SetExclusionPair and Penetrate (hearingvolume). The destructor, Draw, Init, Shutdown and the constructor are out of line (bullet.cpp).
 //
 // Inferred, not in any mangled name: the data members (bullet.cpp's, with the two vectors other views name at
 // +0x30/+0x40), the row accessors (inline helpers of bullet.cpp and the placing fragments; GetForward reads the
@@ -41,7 +41,7 @@ public:
     virtual ISceneNode* GetFiredBy() const { return 0; }
     virtual CThrownBullet* AsThrown() { return 0; }
     virtual CProjectileBullet* AsProjectile() { return 0; }
-    virtual void GetVelocity(CVector3&) {}
+    virtual void GetVelocity(CVector3&);              // weak: placed by Soldier_object (decision (y))
     virtual void SetExclusionPair(ISceneNode*);
     virtual void Penetrate(const CCollision&);
     CBullet();

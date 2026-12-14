@@ -41,7 +41,7 @@ enum EMoodType {};
 // The 32-byte sound information record a script copies into a soldier and reads back by address
 // (bsbifunc.cpp: BIFunc_SetMySoundInfoStruct/GetMySoundInfoStruct). Inferred from that copy (memberwise: the
 // first 12 bytes as words, so a nested plain 3-float record; +0x10 as a float; the rest as words) and from
-// Soldier_object_cleanup, which zeroes the three floats and the words and sets +0x1c to 1. Names are placeholders.
+// Soldier_object, which zeroes the three floats and the words and sets +0x1c to 1. Names are placeholders.
 struct CSoldierSoundInfoVector {
     float x;
     float y;
@@ -62,7 +62,7 @@ public:
     CSoldierObject();
     // AttachObject is declared first (it overrides a base slot, so the table's layout is the same): the class's
     // first out-of-line virtual decides where its table is emitted, and the table, its RTTI records and base lists
-    // lie in the data of the Soldier_object_attach fragment (0x80188230), which defines AttachObject (decision (x)).
+    // lie in the data of Soldier_object.cpp (0x80188230), which defines AttachObject (decision (x)).
     virtual bool AttachObject(CStaticObject*, char*, int);
     virtual void Destroy();
     virtual ~CSoldierObject();
@@ -234,7 +234,7 @@ public:
     float m_fadeTime;
     float m_fadeDuration;
     float m_value43bc;
-    bool m_weaponsRemoved;                  // +0x43c0 (once while fading: Soldier_object_draw)
+    bool m_weaponsRemoved;                  // +0x43c0 (once while fading: Soldier_object)
     bool m_headTrackPlayer;
     unsigned char unknown43c2[2];
     int m_headTrackTarget;

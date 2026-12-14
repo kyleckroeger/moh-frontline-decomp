@@ -320,7 +320,6 @@
     "GetScriptObject__10ISceneNodeCFv",
     "GetTMLocalToWorld__10ISceneNodeCFR7CMatrix",
     "GetUpward__10ISceneNodeCFR8CVector3",
-    "GetVelocity__7CBulletFR8CVector3",
     "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",
     "GetWorldLinearVelocity__16IMovingSceneNodeCFv",
     "Halt__16IMovingSceneNodeFv",

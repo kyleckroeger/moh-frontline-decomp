@@ -121,7 +121,7 @@ public:
     // Not in the original's weak copies; impact_dtor's form (its constants keep the pool order only as arguments).
     void Add(float ax, float ay, float az) { d.v[0] += ax; d.v[1] += ay; d.v[2] += az; }
     void Sub(float ax, float ay, float az) { d.v[0] -= ax; d.v[1] -= ay; d.v[2] -= az; }
-    // Not in the original's weak copies; Soldier_object_cleanup's (UpdateAnimation) form.
+    // Not in the original's weak copies; Soldier_object's (UpdateAnimation) form.
     void SetNegative(const CVector3& o) { d.v[0] = -o.d.v[0]; d.v[1] = -o.d.v[1]; d.v[2] = -o.d.v[2]; }
     // Not in the original's weak copies; cdbgeom.cpp's form. The length goes through Length() (one
     // inline level deeper than sqrtf(LengthSq())): thrownbullet's ConstrainVelocity orders its sqrtf `volatile`

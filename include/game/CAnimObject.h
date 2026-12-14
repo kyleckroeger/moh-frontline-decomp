@@ -15,7 +15,7 @@
 // Inferred, not in any mangled name: the data members (anim_obj.cpp's names, one name where it has a
 // union of two; offsets as anim_obj.cpp and the matched views agree), the row accessors (anim_obj.cpp's
 // inline helpers), the result types (the attach defaults' as CSoldierObject's overrides have them). The skinned animation at +0x30 is a CAnimSkinned
-// (game/CAnimSkinned.h, 0xf10 bytes, up to the bone matrices at +0xf40). 0x30e0 bytes: Soldier_object_ctor's
+// (game/CAnimSkinned.h, 0xf10 bytes, up to the bone matrices at +0xf40). 0x30e0 bytes: Soldier_object's
 // CAnimObject view and the members CSoldierObject (+0x30e0) and CPlayerWeaponObject place after it.
 #ifndef GAME_CANIMOBJECT_H
 #define GAME_CANIMOBJECT_H
@@ -126,8 +126,7 @@ public:
     CVector3 RightRow() const { return m_tm.right; }
     CVector3 PositionRow() const { return m_tm.pos; }
 
-    // View-only inline accessor (no symbol; ruling 11), name inferred from Soldier_object_draw (Soldier_object_bone
-    // calls it GetEmitterTable): the skinned animation's skeleton, read once into a register before a search. Used by
+    // View-only inline accessor (no symbol; ruling 11), name inferred from Soldier_object: the skinned animation's skeleton, read once into a register before a search. Used by
     // CSoldierObject and CPlayerWeaponObject code, so it sits on their common base.
     CharSkel_t* GetSkeleton() const { return m_skinned.m_skeleton; }
 
