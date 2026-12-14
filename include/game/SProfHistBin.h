@@ -2,7 +2,7 @@
 // file that uses it (PortReadiness step 3.3).
 //
 // From the original: the name and the constructor (__ct__12SProfHistBinFv), the size (7212 bytes). Inferred: the
-// members (debug_prof_profilebin_ctor.cpp, which defines the constructor; the six leading shorts are not named).
+// members (debug_prof.cpp, which defines the constructor; the six leading shorts are not named).
 #ifndef GAME_SPROFHISTBIN_H
 #define GAME_SPROFHISTBIN_H
 

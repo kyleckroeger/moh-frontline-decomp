@@ -47,8 +47,8 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x800f3578",
-      "size": 5408,
+      "address": "0x800f3494",
+      "size": 5636,
       "type": 1
     },
     {
@@ -59,19 +59,25 @@
     },
     {
       "name": "extab",
-      "address": "0x8000f750",
-      "size": 136,
+      "address": "0x8000f740",
+      "size": 152,
       "type": 1,
-      "linked_offset": 16,
-      "linked_size": 160
+      "linked_offset": 0,
+      "linked_size": 168,
+      "stripped_objects": [
+        "@259"
+      ]
     },
     {
       "name": "extabindex",
-      "address": "0x800163b8",
-      "size": 204,
+      "address": "0x800163a0",
+      "size": 228,
       "type": 1,
-      "linked_offset": 24,
-      "linked_size": 240
+      "linked_offset": 0,
+      "linked_size": 252,
+      "stripped_objects": [
+        "@260"
+      ]
     },
     {
       "name": ".rodata",
@@ -102,6 +108,12 @@
       "address": "0x8034ed40",
       "size": 57,
       "type": 8
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x80351098",
+      "size": 220,
+      "type": 1
     }
   ],
   "functions": [
@@ -112,9 +124,27 @@
       "binding": 0
     },
     {
+      "name": "__dt__18CProfHistRenderBinFv",
+      "address": "0x800f3494",
+      "size": 92,
+      "binding": 2
+    },
+    {
       "name": "Render__18CProfHistRenderBinFR10CDmaPacketPv",
       "address": "0x800f451c",
       "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "__ct__11SProfileBinFv",
+      "address": "0x800f3554",
+      "size": 36,
+      "binding": 2
+    },
+    {
+      "name": "__ct__12SProfHistBinFv",
+      "address": "0x800f34f0",
+      "size": 100,
       "binding": 1
     },
     {
@@ -224,11 +254,8 @@
     "Register__11CRenderListFR10CRenderBin": "0x800f127c",
     "Render__11CRenderListFR10CRenderBinPv": "0x800f1168",
     "__construct_array": "0x8013834c",
-    "__ct__11SProfileBinFv": "0x800f3554",
-    "__ct__12SProfHistBinFv": "0x800f34f0",
     "__dl__FPv": "0x8001ca2c",
     "__dt__10CRenderBinFv": "0x80074290",
-    "__dt__18CProfHistRenderBinFv": "0x800f3494",
     "__register_global_object": "0x801381bc",
     "__vt__10CRenderBin": "0x80183c5c",
     "g_inputMgr": "0x801ec80c",
@@ -251,211 +278,5 @@
     "Init__10CRenderBinFv",
     "Link__10CRenderBinFP7CDmaTagR10CDmaPacket",
     "__dt__10CRenderBinFv"
-  ],
-  "file_duplicates": [
-    "__dt__18CProfHistRenderBinFv"
-  ],
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 4,
-      "address": "0x80351098"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 4,
-      "size": 4,
-      "address": "0x8035109c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 4,
-      "address": "0x803510a0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 12,
-      "size": 4,
-      "address": "0x803510a4"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 16,
-      "size": 8,
-      "address": "0x803510a8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 24,
-      "size": 2,
-      "address": "0x803510b0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 28,
-      "size": 8,
-      "address": "0x803510b4"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 36,
-      "size": 2,
-      "address": "0x803510bc"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 40,
-      "size": 5,
-      "address": "0x803510c0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 48,
-      "size": 7,
-      "address": "0x803510c8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 56,
-      "size": 6,
-      "address": "0x803510d0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 64,
-      "size": 6,
-      "address": "0x803510d8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 72,
-      "size": 3,
-      "address": "0x803510e0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 76,
-      "size": 7,
-      "address": "0x803510e4"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 84,
-      "size": 5,
-      "address": "0x803510ec"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 92,
-      "size": 5,
-      "address": "0x803510f4"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 100,
-      "size": 7,
-      "address": "0x803510fc"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 108,
-      "size": 5,
-      "address": "0x80351104"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 116,
-      "size": 4,
-      "address": "0x8035110c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 120,
-      "size": 5,
-      "address": "0x80351110"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 128,
-      "size": 4,
-      "address": "0x80351118"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 132,
-      "size": 4,
-      "address": "0x8035111c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 136,
-      "size": 5,
-      "address": "0x80351120"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 144,
-      "size": 5,
-      "address": "0x80351128"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 152,
-      "size": 6,
-      "address": "0x80351130"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 160,
-      "size": 6,
-      "address": "0x80351138"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 168,
-      "size": 5,
-      "address": "0x80351140"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 176,
-      "size": 5,
-      "address": "0x80351148"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 184,
-      "size": 6,
-      "address": "0x80351150"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 192,
-      "size": 4,
-      "address": "0x80351158"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 196,
-      "size": 6,
-      "address": "0x8035115c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 204,
-      "size": 7,
-      "address": "0x80351164"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 212,
-      "size": 8,
-      "address": "0x8035116c"
-    }
   ]
 }

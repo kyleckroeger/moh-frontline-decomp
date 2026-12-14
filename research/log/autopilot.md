@@ -3401,3 +3401,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-14 [cleanup cC] CoverPoint.cpp: 6 units -> 1 (CoverPoint, deferred inlining, source in reverse image order; every section owned). Device removed: ProvidesCover's private CAIFilterRealVector3 view.
 - 2026-12-14 [cleanup cD] compartment.cpp: 25 units -> 16 (code unchanged). compartment_head = 0x80073ac0-0x80075024, 26 functions on the shared headers; 'static inline' on IntersectNode gives the image's order of the weak constructors. compartment_draw keeps only DrawNode. Left: DrawNode's fast_vec<CLight*> calls, the order of the last weak copies, the tail (compartment-merge.md).
 - 2026-12-14 [cleanup cA] dmmorph.cpp 2 units -> 1, .sdata2 and .sdata owned.
+- 2026-12-14 [cleanup cB] debug_prof.cpp: 3 units -> 1, same mode as the main fragment; .sdata2 (220 B) owned; three __declspec(weak) definitions replaced by plain inline ones.

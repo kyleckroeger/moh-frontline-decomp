@@ -1,14 +1,5 @@
-// debug_prof.cpp from PROFILE_UPDATE (0x800f3578) to the end of the file: the per-frame
-// profile history update, the profiling timers, the debug statistics and their two render
-// bins, the static initialisation and CProfileInitClass's weak constructor (the file's
-// earlier functions are in debug_prof_cprofhistrenderbin_dtor.cpp and
-// debug_prof_profilebin_ctor.cpp). The file is compiled with deferred inlining and RTTI,
-// so the functions are written last to first and come out in reverse order; this unit
-// owns the file's .rodata (the statistics template, the RTTI names, the timer messages and
-// banners, the PS2 performance counters' event names, the profile bin names), its two virtual tables with their RTTI records,
-// .bss and .sbss, while .sdata2 is pooled. CProfHistRenderBin's destructor (the file's
-// first function, which creates that class's table and RTTI names first) is a file
-// duplicate and CRenderBin's inline destructor a weak duplicate.
+// The debug profiler: the per-frame profile history, the profiling timers, the debug statistics and their
+// two render bins, and the static initialisation that names the profile bins.
 //
 // The timers (DebugProfTimerStart/Pause/Resume/Stop) accumulate OS ticks into a 52-byte
 // record and count starts and running timers, carrying billions of ticks into a second
@@ -25,6 +16,9 @@
 // 'a = b = c = 0' gives the original's store order. The functions, globals and classes are
 // named by the symbols and RTTI; the record and entry layouts, member names, the 9 priority
 // and IsUsed's result are inferred, and CScreen's virtuals come from game/CScreen.h.
+//
+// This is the whole of debug_prof.cpp, from the last function to the first: the original was compiled with
+// deferred inlining, which emits functions in reverse source order.
 extern "C" {
 int printf(const char*, ...);
 unsigned long strlen(const char*);
@@ -41,22 +35,20 @@ class CRect;
 class CDmaTag;
 class CDmaPacket;
 
-
 #include "game/CRenderBin.h"
-
 
 class CDbgStatsRenderBin : public CRenderBin {
 public:
     virtual int Render(CDmaPacket&, void*);
     CDbgStatsRenderBin() { m_priority = 9; }
-    virtual ~CDbgStatsRenderBin();
+    virtual ~CDbgStatsRenderBin() {}
 };
 
 class CProfHistRenderBin : public CRenderBin {
 public:
     virtual int Render(CDmaPacket&, void*);
     CProfHistRenderBin() { m_priority = 9; }
-    virtual ~CProfHistRenderBin();
+    virtual ~CProfHistRenderBin() {}
 };
 
 #include "game/SProfileBin.h"
@@ -67,15 +59,21 @@ inline void SProfileBin::Set(const char* name, int parent) {
     m_time = m_field0c = m_field10 = 0;
 }
 
-#include "game/SProfHistBin.h"
+inline SProfileBin::SProfileBin() : m_parent(-1) {
+    m_name = 0;
+    m_time = 0;
+    m_field0c = 0;
+    m_field10 = 0;
+    m_count = 0;
+}
 
+#include "game/SProfHistBin.h"
 
 class CPerformanceCount {
 public:
     static int m_ModeCounter0;
     static int m_ModeCounter1;
 };
-
 
 class CProfileInitClass {
 public:
@@ -121,7 +119,6 @@ public:
 #include "game/CInputManager.h"
 
 extern CInputManager g_inputMgr;
-
 
 /* inferred: a profile timer record (52 bytes): parent, name, then the start count, the
    ticks, the billions of ticks and the running count */
@@ -169,9 +166,6 @@ static CProfHistRenderBin g_ProfHistRenderBin;
 static CProfileInitClass g_ProfileDataInit;
 
 void DebugProfTimerDumpRecurse(int, int);
-
-__declspec(weak) CDbgStatsRenderBin::~CDbgStatsRenderBin() {
-}
 
 int CDbgStatsRenderBin::Render(CDmaPacket&, void*) {
     g_pScreen->GetWidth();
@@ -427,7 +421,6 @@ void DebugProfTimerVerifyNew(int slot, char* name, int parent) {
         DebugMsg("Debug Prof Timer: Timer %d (%s) is trying to use %d as a parent, but %d is not initialized.\n", slot, name, parent, parent);
 }
 
-
 // The six history indices (minimum and maximum of m_time, m_field0c and m_field10) scanned over the
 // 300 history entries from the oldest (the one after the cursor). The pointers are re-taken in the
 // loop body (the optimizer hoists them) and declared last to first: as this inline's locals they are
@@ -527,5 +520,6 @@ void PROFILE_UPDATE() {
     }
 }
 
-__declspec(weak) CProfHistRenderBin::~CProfHistRenderBin() {
+SProfHistBin::SProfHistBin()
+    : m_value0(-1), m_value2(-1), m_value4(-1), m_value6(-1), m_value8(-1), m_valueA(-1) {
 }
