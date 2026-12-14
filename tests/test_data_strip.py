@@ -79,9 +79,17 @@ class DataStripping(unittest.TestCase):
             self.assertNotIn('Cannot strip an object present in the target', str(error))
 
     def test_a_file_duplicate_may_be_stripped_from_inside_a_section(self):
-        # AIFilter_soldier_dtor compiles AIFilter.cpp's CAIFilterObject table between its own .data objects;
-        # another unit of that file places the table, so the compiled copy is a stripped file duplicate.
-        unit = json.loads((CONFIG / 'AIFilter_soldier_dtor.json').read_text())
+        # A table that another unit of the same file places, compiled between a unit's own .data objects, is a
+        # stripped file duplicate. No unit has one now (AIFilter.cpp's fragments had), so the case is made from the
+        # whole AIFilter unit: its .data ends before its last two tables, as if another unit placed them.
+        unit = json.loads((CONFIG / 'AIFilter.json').read_text())
+        validate_units(self.original, [unit])
+        tables = {'__vt__15CAIFilterObject': 0x80183800, '__vt__24MechanicCollisionChecker': 0x80183830}
+        data = next(s for s in unit['sections'] if s['name'] == '.data')
+        data['size'] = 0x80183800 - int(data['address'], 16)
+        data['stripped_objects'] += tables
+        unit['externals'].update({name: hex(address) for name, address in tables.items()})
+        unit['file_duplicates'] = list(tables)
         validate_units(self.original, [unit])
         unit['file_duplicates'].remove('__vt__15CAIFilterObject')
         with self.assertRaisesRegex(ValueError, 'Cannot strip an object present in the target'):

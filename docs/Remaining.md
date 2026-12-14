@@ -210,8 +210,8 @@ gives the original's code with the file's one handle check.
 - CStaticMesh::DrawNode (row 71): an inline helper that applies fabs in place to one double is accepted (same family
   as box.cpp's inline fabs helper).
 - DoTargetCheck (row 90): a constructor that writes through a cast of `this` would be accepted only if one body
-  serves every user of the class. Re-checked 12-05: that body on CAIFilterRealPosition(CVector3) makes the landed
-  AIFilter_queries lose ("Linked source sections differ"), so it is not the original constructor. Landed 2026-12-12 with the
+  serves every user of the class. Re-checked 12-05: that body on CAIFilterRealPosition(CVector3) made the then
+  AIFilter_queries unit lose ("Linked source sections differ"), so it is not the original constructor. Landed 2026-12-12 with the
   constructor untouched (next ruling).
 - _AnimTranDoTransition (row 31): scores use the landed FindTransition body (185); the 177 draft carried a second
   FindTransition body, which is the declined second-inline-body family. Landed 2026-12-13 with one body for both functions

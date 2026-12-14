@@ -253,3 +253,12 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   at a trigger's position call the helper. CAIFilterObject::ShouldILeaveMMG returns bool (it was int): DoMMGPointCheck
   passes it on without a conversion. Tool note: port_unit also drops CFaderControl's base list, the object between the
   dropped IVisitor table and CScreenFlash's table; it was put back by hand (.data 928 -> 940 B).
+
+- 2026-12-14 cE merge: AIFilter.cpp whole (21 units -> `AIFilter`, 14,920 B code unchanged). `-inline auto,deferred`, RTTI
+  on, source in reverse image order: the derived filters' destructors expand ~CAIFilterObject, which comes after them in
+  the image. The unit owns every section: .rodata 137 B, .data 400 (five tables with their base lists, two jump tables),
+  .bss 264, .sdata 48, .sbss, .sdata2 120, .ctors. No file duplicates are left. The tank's and the player's
+  UpdateFromGameObject need 30 statements to stay calls in PreUpdate and SetOneTimeVars and had 26: they have named
+  references to the location, the previous location and the velocity, and a typed pointer to the script object (the
+  soldier's has them too; its code is the same either way). INFERRED: which four statements the original has is not known.
+  recent_sounds passes its growth (0) to the shared fast_vec constructor, whose default is 12.

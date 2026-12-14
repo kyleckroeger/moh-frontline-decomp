@@ -18,14 +18,14 @@
     "on",
     "-O4,p",
     "-inline",
-    "auto",
+    "auto,deferred",
     "-pragma",
     "cats off",
     "-pragma",
     "inline_max_total_size(6300)",
     "-nosyspath",
     "-RTTI",
-    "off",
+    "on",
     "-str",
     "reuse,readonly",
     "-use_lmw_stmw",
@@ -37,13 +37,13 @@
     "include/dolphin-sdk/libc",
     "include"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "src/game",
   "sections": [
     {
       "name": ".text",
-      "address": "0x8005dd48",
-      "size": 272,
+      "address": "0x8005a410",
+      "size": 14920,
       "type": 1
     },
     {
@@ -54,21 +54,68 @@
     },
     {
       "name": "extab",
-      "address": "0x8000b290",
-      "size": 16,
-      "type": 1
+      "address": "0x8000aed4",
+      "size": 972,
+      "type": 1,
+      "linked_offset": 0,
+      "linked_size": 988,
+      "stripped_objects": [
+        "@1340",
+        "@1347"
+      ]
     },
     {
       "name": "extabindex",
-      "address": "0x800122d8",
-      "size": 24,
+      "address": "0x80012014",
+      "size": 732,
+      "type": 1,
+      "linked_offset": 0,
+      "linked_size": 756,
+      "stripped_objects": [
+        "@1341",
+        "@1348"
+      ]
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80170320",
+      "size": 137,
       "type": 1
+    },
+    {
+      "name": ".data",
+      "address": "0x801836b0",
+      "size": 400,
+      "type": 1,
+      "linked_offset": 0,
+      "linked_size": 416,
+      "stripped_objects": [
+        "__vt__Q23dwi22IVisitor<10ISceneNode>"
+      ]
     },
     {
       "name": ".bss",
       "address": "0x801c6cc8",
       "size": 264,
       "type": 8
+    },
+    {
+      "name": ".sdata",
+      "address": "0x8034db00",
+      "size": 48,
+      "type": 1
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034e928",
+      "size": 4,
+      "type": 8
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x8034fb48",
+      "size": 120,
+      "type": 1
     }
   ],
   "functions": [
@@ -79,6 +126,468 @@
       "binding": 0
     },
     {
+      "name": "SetupTargetMatchList__15CAIFilterObjectF20aifilter_target_modeP14aistatus_matchi",
+      "address": "0x8005be48",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "ResetTargetMatchList__15CAIFilterObjectF20aifilter_target_mode",
+      "address": "0x8005be4c",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "SetTargetMode__15CAIFilterObjectF20aifilter_target_mode",
+      "address": "0x8005be50",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "ChooseTarget__15CAIFilterObjectFf",
+      "address": "0x8005be54",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetLookDirection__21CAIFilterPlayerObjectFR20CAIFilterRealVector3R20CAIFilterRealVector3",
+      "address": "0x8005a410",
+      "size": 192,
+      "binding": 2
+    },
+    {
+      "name": "__dt__21CAIFilterPlayerObjectFv",
+      "address": "0x8005ace0",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "ShouldILeaveMMG__15CAIFilterObjectFP8BSObject",
+      "address": "0x8005a4d0",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "ChooseMMGPoint__15CAIFilterObjectFv",
+      "address": "0x8005a4f8",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "GetTargetGuessPosition__15CAIFilterObjectFR21CAIFilterRealPosition",
+      "address": "0x8005a530",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "CalculateAngleDiff__27CAIFilterRealEulerDirectionCFRC21CAIFilterRealPositionRC21CAIFilterRealPositionPfPf",
+      "address": "0x8005a568",
+      "size": 232,
+      "binding": 1
+    },
+    {
+      "name": "RotateAboutZ__20CAIFilterRealVector3Ff",
+      "address": "0x8005a650",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "GetDistanceSquaredXYReal__21CAIFilterRealPositionCFRC21CAIFilterRealPosition",
+      "address": "0x8005a6d0",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "GetDistanceSquaredXYZReal__21CAIFilterRealPositionCFRC21CAIFilterRealPosition",
+      "address": "0x8005a6f4",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "GetDistanceXYReal__21CAIFilterRealPositionCFRC21CAIFilterRealPosition",
+      "address": "0x8005a728",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "GetDistanceXYZReal__21CAIFilterRealPositionCFRC21CAIFilterRealPosition",
+      "address": "0x8005a7b0",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "UpdateFromGameObject__21CAIFilterPlayerObjectFv",
+      "address": "0x8005a844",
+      "size": 488,
+      "binding": 1
+    },
+    {
+      "name": "Update__21CAIFilterPlayerObjectFf",
+      "address": "0x8005aa2c",
+      "size": 400,
+      "binding": 1
+    },
+    {
+      "name": "PreUpdate__21CAIFilterPlayerObjectFv",
+      "address": "0x8005abbc",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "UpdateManualUpdateVars__21CAIFilterPlayerObjectFv",
+      "address": "0x8005abfc",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "SetOneTimeVars__21CAIFilterPlayerObjectFv",
+      "address": "0x8005ac00",
+      "size": 224,
+      "binding": 1
+    },
+    {
+      "name": "__ct__21CAIFilterPlayerObjectFv",
+      "address": "0x8005ad6c",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "__dt__15CAIFilterObjectFv",
+      "address": "0x8005be5c",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "UpdateFromGameObject__19CAIFilterTankObjectFv",
+      "address": "0x8005add4",
+      "size": 452,
+      "binding": 1
+    },
+    {
+      "name": "Update__19CAIFilterTankObjectFf",
+      "address": "0x8005af98",
+      "size": 208,
+      "binding": 1
+    },
+    {
+      "name": "PreUpdate__19CAIFilterTankObjectFv",
+      "address": "0x8005b068",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "SetupTargetMatchList__19CAIFilterTankObjectF20aifilter_target_modeP14aistatus_matchi",
+      "address": "0x8005b0a8",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "ResetTargetMatchList__19CAIFilterTankObjectF20aifilter_target_mode",
+      "address": "0x8005b0cc",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "SetTargetMode__19CAIFilterTankObjectF20aifilter_target_mode",
+      "address": "0x8005b0f0",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "ChooseTarget__19CAIFilterTankObjectFf",
+      "address": "0x8005b0fc",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "UpdateManualUpdateVars__19CAIFilterTankObjectFv",
+      "address": "0x8005b15c",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "SetOneTimeVars__19CAIFilterTankObjectFv",
+      "address": "0x8005b160",
+      "size": 560,
+      "binding": 1
+    },
+    {
+      "name": "__nw__19CAIFilterTankObjectFUlPv",
+      "address": "0x8005b390",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "__dt__19CAIFilterTankObjectFv",
+      "address": "0x8005b398",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "__ct__19CAIFilterTankObjectFv",
+      "address": "0x8005b408",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "GetWorldLinearVelocity__11CAnimObjectCFv",
+      "address": "0x8005b480",
+      "size": 20,
+      "binding": 2
+    },
+    {
+      "name": "UpdateToGameObject__22CAIFilterSoldierObjectFf",
+      "address": "0x8005b494",
+      "size": 408,
+      "binding": 1
+    },
+    {
+      "name": "UpdateFromGameObject__22CAIFilterSoldierObjectFv",
+      "address": "0x8005b62c",
+      "size": 616,
+      "binding": 1
+    },
+    {
+      "name": "Update__22CAIFilterSoldierObjectFf",
+      "address": "0x8005b894",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "PreUpdate__22CAIFilterSoldierObjectFv",
+      "address": "0x8005b90c",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "SetupTargetMatchList__22CAIFilterSoldierObjectF20aifilter_target_modeP14aistatus_matchi",
+      "address": "0x8005b94c",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "ResetTargetMatchList__22CAIFilterSoldierObjectF20aifilter_target_mode",
+      "address": "0x8005b970",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "SetTargetMode__22CAIFilterSoldierObjectF20aifilter_target_mode",
+      "address": "0x8005b994",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "ChooseTarget__22CAIFilterSoldierObjectFf",
+      "address": "0x8005b9bc",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "UpdateManualUpdateVars__22CAIFilterSoldierObjectFv",
+      "address": "0x8005ba1c",
+      "size": 228,
+      "binding": 1
+    },
+    {
+      "name": "SetOneTimeVars__22CAIFilterSoldierObjectFv",
+      "address": "0x8005bb00",
+      "size": 556,
+      "binding": 1
+    },
+    {
+      "name": "__nw__22CAIFilterSoldierObjectFUlPv",
+      "address": "0x8005bd2c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "__dt__22CAIFilterSoldierObjectFv",
+      "address": "0x8005bd34",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "__ct__22CAIFilterSoldierObjectFv",
+      "address": "0x8005bda4",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "GetTargetScript__15CAIFilterObjectCFv",
+      "address": "0x8005be1c",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "LinkGameObject__15CAIFilterObjectFPv",
+      "address": "0x8005be40",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetCollisionDistLineToEnvironment__15CAIFilterGlobalFRC21CAIFilterRealPositionRC21CAIFilterRealPositionP15CAIFilterObjectf",
+      "address": "0x8005bea4",
+      "size": 608,
+      "binding": 1
+    },
+    {
+      "name": "__dt__24MechanicCollisionCheckerFv",
+      "address": "0x8005c104",
+      "size": 120,
+      "binding": 2
+    },
+    {
+      "name": "CheckCollisionLineToEnvironment__15CAIFilterGlobalFRC21CAIFilterRealPositionRC21CAIFilterRealPositionP15CAIFilterObject",
+      "address": "0x8005c17c",
+      "size": 500,
+      "binding": 1
+    },
+    {
+      "name": "CheckVisionLineToEnvironment__15CAIFilterGlobalFRC21CAIFilterRealPositionRC21CAIFilterRealPositionP15CAIFilterObject",
+      "address": "0x8005c370",
+      "size": 512,
+      "binding": 1
+    },
+    {
+      "name": "Visit__24MechanicCollisionCheckerFR10ISceneNode",
+      "address": "0x8005c570",
+      "size": 328,
+      "binding": 1
+    },
+    {
+      "name": "GetClosestWaypointByType__15CAIFilterGlobalCFPC12_PropBSPLeafRC21CAIFilterRealPosition19DWI_OBJECT_CRC_ENUMbf",
+      "address": "0x8005c6b8",
+      "size": 784,
+      "binding": 1
+    },
+    {
+      "name": "FindRunAwayPoint__15CAIFilterObjectFPC10ISceneNodefP21CAIFilterRealPosition",
+      "address": "0x8005c9c8",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "ChooseCoverPointByType__15CAIFilterGlobalCFPC12_PropBSPLeafRC21CAIFilterRealPositionPC21CAIFilterRealPosition24ECoverPointSelectionTypeffP9CAIObject",
+      "address": "0x8005ca88",
+      "size": 1632,
+      "binding": 1
+    },
+    {
+      "name": "GetClosestUsableCoverPoint__15CAIFilterGlobalCFPC12_PropBSPLeafRC21CAIFilterRealPositionPC21CAIFilterRealPositionP20COVERPOINT_WALK_MODEP15COVERPOINT_TYPEP21CAIFilterRealPositionfP9CAIObject",
+      "address": "0x8005d0e8",
+      "size": 904,
+      "binding": 1
+    },
+    {
+      "name": "GetCoverPointIndex__15CAIFilterGlobalCFP11CCoverPoint",
+      "address": "0x8005d470",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "GetCoverPointByIndex__15CAIFilterGlobalCFi",
+      "address": "0x8005d498",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "InvalidateCoverPointByID__15CAIFilterGlobalFi",
+      "address": "0x8005d4ac",
+      "size": 296,
+      "binding": 1
+    },
+    {
+      "name": "DisableCollidingAStarPathNodes__15CAIFilterGlobalFPC7IVolume",
+      "address": "0x8005d5d4",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "EnableAllAStarPathNodes__15CAIFilterGlobalFv",
+      "address": "0x8005d5f8",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "GetClosestAStarPathNode__15CAIFilterGlobalCFRC21CAIFilterRealPositionRC20CAIFilterRealVector3",
+      "address": "0x8005d61c",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "GetAStarPathNodeByIndex__15CAIFilterGlobalCFi",
+      "address": "0x8005d640",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "CreateAStarPathNodeList__15CAIFilterGlobalFPvP18BPDPathFindingNodei",
+      "address": "0x8005d678",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "GetSplinePath__15CAIFilterGlobalCFUlb",
+      "address": "0x8005d6d4",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "ResetSplinePathManager__15CAIFilterGlobalFPvP11BPDPolyPathi",
+      "address": "0x8005d72c",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "CreateSplinePathManager__15CAIFilterGlobalFPvP11BPDPolyPathi",
+      "address": "0x8005d760",
+      "size": 340,
+      "binding": 1
+    },
+    {
+      "name": "PropagateSoundToAllObjects__15CAIFilterGlobalFRC18CAIFilterSoundInfo",
+      "address": "0x8005d8b4",
+      "size": 608,
+      "binding": 1
+    },
+    {
+      "name": "UpdateToGlobals__15CAIFilterGlobalFv",
+      "address": "0x8005db14",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "UpdateFromGlobals__15CAIFilterGlobalFf",
+      "address": "0x8005db18",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "__dt__15CAIFilterGlobalFv",
+      "address": "0x8005db6c",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "GetLookDirection__19CAIFilterTankObjectFR20CAIFilterRealVector3R20CAIFilterRealVector3",
+      "address": "0x8005dba8",
+      "size": 188,
+      "binding": 2
+    },
+    {
+      "name": "GetLookDirection__22CAIFilterSoldierObjectFR20CAIFilterRealVector3R20CAIFilterRealVector3",
+      "address": "0x8005dc8c",
+      "size": 188,
+      "binding": 2
+    },
+    {
+      "name": "SetMoveTarget__22CAIFilterSoldierObjectFRC21CAIFilterRealPosition",
+      "address": "0x8005dc64",
+      "size": 40,
+      "binding": 2
+    },
+    {
       "name": "__dt__Q23dwi20fast_vec<9NoiseInfo>Fv",
       "address": "0x8005ddf0",
       "size": 104,
@@ -86,28 +595,113 @@
     }
   ],
   "externals": {
+    "AllocateGenerateBuffers__20CAISplinePathManagerFv": "0x8004fb90",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvP8BSObjectb": "0x8003a46c",
+    "CheckLineCollision__11CCoverPointCFRC21CAIFilterRealPositionRC21CAIFilterRealPositionP21CAIFilterRealPosition": "0x80052abc",
+    "ChooseMMGPoint__9CAIObjectFv": "0x80047b04",
+    "ChooseTarget__13CAITankObjectFP9CAIObjectf": "0x80051e8c",
+    "ChooseTarget__16CAISoldierObjectFP9CAIObjectf": "0x8004f338",
+    "DisableCollidingNodes__13CPathNodeListFPC7IVolume": "0x80054810",
+    "EnableAll__13CPathNodeListFv": "0x80055028",
+    "FreeGenerateBuffers__20CAISplinePathManagerFv": "0x8004fb34",
+    "GenerateSplinePath__20CAISplinePathManagerFUlUlUlPC19_aifilter_simple_v3": "0x8004fa94",
+    "GetAvailablePeekPosition__11CCoverPointCFv": "0x800533a8",
+    "GetBulletSpeed__7CWeaponCFv": "0x800d5004",
+    "GetClosestNode__13CPathNodeListCFRC21CAIFilterRealPositionRC20CAIFilterRealVector3": "0x8005552c",
+    "GetCollisionId__10ISceneNodeCFv": "0x8001af6c",
+    "GetFrameCount__Fv": "0x80017e60",
+    "GetGlobalListStart__9CAIObjectFv": "0x8004ec70",
+    "GetLookDirection__15CAIFilterObjectFR20CAIFilterRealVector3R20CAIFilterRealVector3": "0x80048560",
+    "GetLookMatrix__11CTankObjectFR7CMatrix": "0x800b4574",
+    "GetLookMatrix__14CSoldierObjectFR7CMatrix": "0x800aba4c",
+    "GetModifiedPosition__11CCoverPointCFR20CAIFilterRealVector315COVERPOINT_TYPE": "0x8005314c",
+    "GetPathNodeByID__13CPathNodeListCFi": "0x80055790",
+    "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00",
+    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8",
+    "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
+    "GetScriptObject__11CAnimObjectCFv": "0x8002fcec",
+    "GetScriptObject__13CStaticObjectCFv": "0x8001f824",
+    "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType": "0x8001aed4",
+    "GetYaw__11CAnimObjectCFv": "0x80093858",
+    "GreedySearchAwayFromPoint__13CPathNodeListCFRC21CAIFilterRealPositionRC21CAIFilterRealPositionf": "0x800550d8",
+    "InitClass__7CMatrixFv": "0x80090b78",
+    "Invalidate__11CCoverPointFv": "0x800526b0",
+    "IsObjectInFieldOfView__9CAIObjectFR21CAIFilterRealPositionffb": "0x80048eec",
     "MEM_free": "0x8014f83c",
+    "MathFunAtan2F__Fff": "0x8009358c",
+    "MathFunCloseToZero__Fff": "0x80092eb8",
+    "MathFunNormalizeAngleNegativePiToPi__Ff": "0x8009340c",
+    "MathFunRotateAboutZ__FPfPff": "0x80093474",
+    "PropagateSoundToAllObjects__9CAIObjectFRC18CAIFilterSoundInfoP9CAIObject": "0x80047e0c",
+    "ProvidesCover__11CCoverPointCFRC21CAIFilterRealPositionPC21CAIFilterRealPositionPC9CAIObject": "0x80052788",
+    "ResetGlobalList__9CAIObjectFv": "0x8004ec60",
+    "ResetTargetMatchList__13CAITankObjectF20aifilter_target_mode": "0x80051fb0",
+    "ResetTargetMatchList__16CAISoldierObjectF20aifilter_target_mode": "0x8004f6a0",
+    "Reset__11CSearchNodeFv": "0x80055fc8",
+    "SetCoordinateAxisDirection__9CAIObjectFR20CAIFilterRealVector3R20CAIFilterRealVector3R20CAIFilterRealVector3": "0x8004d614",
+    "SetCoordinateAxisDirection__9CAIObjectFfffffffff": "0x8004d6bc",
+    "SetLocation__9CAIObjectFR21CAIFilterRealPosition": "0x8004d75c",
+    "SetLocation__9CAIObjectFfff": "0x8004d778",
+    "SetMoveTarget__11CAnimObjectFRC8CVector3": "0x800952c8",
+    "SetMoveTarget__15CAIFilterObjectFRC21CAIFilterRealPosition": "0x8004a0d8",
+    "SetUpperLocation__16CAISoldierObjectFR21CAIFilterRealPosition": "0x8004f31c",
+    "SetYaw__11CAnimObjectFf": "0x80093828",
+    "SetupTargetMatchList__13CAITankObjectF20aifilter_target_modeP14aistatus_matchi": "0x80051ef8",
+    "SetupTargetMatchList__16CAISoldierObjectF20aifilter_target_modeP14aistatus_matchi": "0x8004f5e4",
+    "ShouldILeaveMMG__9CAIObjectFP20TriggerObject_struct": "0x800478b8",
+    "TestCollision__7IVolumeCFRC6CLine3R10CCollisionb": "0x8001c0dc",
+    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb": "0x8001c0fc",
+    "VisitAllStaticObjects__6CSceneFRQ23dwi22IVisitor<10ISceneNode>": "0x800db5c0",
+    "__ct__10CCollisionFv": "0x800c7cf4",
+    "__ct__13CAITankObjectFPv": "0x80052358",
+    "__ct__13CPathNodeListFPvP18BPDPathFindingNodei": "0x800557a0",
+    "__ct__15CAIPlayerObjectFPv": "0x8004f2d0",
+    "__ct__16CAISoldierObjectFPv": "0x8004fa1c",
+    "__ct__20CAISplinePathManagerFUl": "0x8004fc18",
+    "__ct__9CVolFiberFRC6CLine3": "0x800ca560",
+    "__ct__9CVolFiberFRC9CVolFiber": "0x800ca65c",
     "__dl__FPv": "0x8001ca2c",
-    "__dt__15CAIFilterGlobalFv": "0x8005db6c",
-    "__register_global_object": "0x801381bc"
+    "__dt__10CCollisionFv": "0x800c7b80",
+    "__dt__6CLine3Fv": "0x8001c5d0",
+    "__dt__9CVolFiberFv": "0x800ca504",
+    "__dt__Q23dwi22IVisitor<10ISceneNode>Fv": "0x8001c030",
+    "__nw__13CAITankObjectFUlPv": "0x8005230c",
+    "__nw__16CAISoldierObjectFUlPv": "0x8004fa8c",
+    "__nw__FUl": "0x8001cb60",
+    "__register_global_object": "0x801381bc",
+    "__vt__Q23dwi22IVisitor<10ISceneNode>": "0x80181e74",
+    "cos": "0x80143228",
+    "g_pNumTriggers": "0x8034e8bc",
+    "g_pTriggerObjects": "0x801a1300",
+    "g_scene": "0x8019484c",
+    "s_ClassInit__7CMatrix": "0x8034eab0",
+    "sin": "0x80143790"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
-  "sda_externals": [],
+  "sda_externals": [
+    "g_pNumTriggers",
+    "s_ClassInit__7CMatrix"
+  ],
   "original_file": "AIFilter.cpp",
   "original_file_index": 2575,
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 4,
-      "address": "0x8034fb48"
-    }
+  "weak_duplicates": [
+    "GetCollisionId__10ISceneNodeCFv",
+    "GetLookDirection__15CAIFilterObjectFR20CAIFilterRealVector3R20CAIFilterRealVector3",
+    "GetPosition__10ISceneNodeCFR8CVector3",
+    "GetSceneNode__10BSGO_BasicFv",
+    "GetScriptObject__10ISceneNodeCFv",
+    "GetScriptObject__11CAnimObjectCFv",
+    "GetScriptObject__13CStaticObjectCFv",
+    "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",
+    "SetMoveTarget__15CAIFilterObjectFRC21CAIFilterRealPosition",
+    "TestCollision__7IVolumeCFRC6CLine3R10CCollisionb",
+    "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb",
+    "__dt__6CLine3Fv",
+    "__dt__Q23dwi22IVisitor<10ISceneNode>Fv",
+    "__vt__Q23dwi22IVisitor<10ISceneNode>"
   ]
 }
