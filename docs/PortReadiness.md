@@ -172,8 +172,8 @@ duplicate. The undefined are 181 initialised data symbols (sub-step 2, next), on
 `Multiply__7CMatrixFR7CMatrixRC7CMatrixRC7CMatrix`, view names in mangled names,
 SDK aliases such as `PSVECNormalize`). Fragment-local symbols are a file's statics
 reached across its fragments; they resolve when a file's fragments are merged. The
-duplicates are 22 between drafts of one file and 13 between units (`AIObject_threat`
-and `AIObject_visionseek` both define the `ComputeStatus*` functions). Five drafts
+duplicates are 22 between drafts of one file and 13 between units (AIObject.cpp's two fragments that
+both defined the `ComputeStatus*` functions, one unit now). Five drafts
 reached a large global through r13 because their view was too small; padded to the
 original size, all five match better.
 

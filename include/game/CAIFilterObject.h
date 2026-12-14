@@ -13,7 +13,7 @@
 // void* as AIFilter.cpp has it; ShouldILeaveMMG and ChooseMMGPoint as
 // AIFilter.cpp defines them), and the data members: +4 the game object (void*, as
 // LinkGameObject takes it), +8 the AI object, +0xc the script object (BSObject* in 5 of the 10 views
-// that read it through a CAIFilterObject*) and +0x10 the script user (AIObject_visionseek.cpp). The
+// that read it through a CAIFilterObject*) and +0x10 the script user (AIObject.cpp). The
 // derived filters' views pad their base to +0x14, so both are taken as the base's.
 #ifndef GAME_CAIFILTEROBJECT_H
 #define GAME_CAIFILTEROBJECT_H

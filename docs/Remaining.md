@@ -175,7 +175,7 @@ the maintainer has decided which forms are acceptable.
 **Accepted by the maintainer (2026-11-16, endgame plan D2), were declined:** `STREAM_kill`'s
 `void**` header alias in the handle check (src/ea/stream_kill.cpp) and `UpdateTargetPosition`'s
 inline filter step, a second body for the filter beside CalculateTargetPosition's setup
-(src/game/AIObject_updatetarget.cpp). Both landed as their own fragments, because the same
+(src/game/AIObject.cpp). Both landed as their own fragments, because the same
 spellings in the neighbouring fragment break functions that are already exact there.
 `InitMultiplayer`'s form is accepted too, but it can't land as a fragment. Its code reaches
 its strings at +0x274 from player.cpp's shared `.rodata` base, and its draft got there only

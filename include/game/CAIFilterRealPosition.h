@@ -20,7 +20,7 @@ public:
     CAIFilterRealPosition() {}
     // View-only inlines (no symbol; ruling 11), each in the form of the units named. The copies load z, y, x
     // and store x, y, z, as five matched views write them (the implicit copy schedules differently there);
-    // operator= declares y first (AIObject, AIObject_setlocation, ObstacleAvoidance's CopyPosition have this form).
+    // operator= declares y first (AIObject, ObstacleAvoidance's CopyPosition have this form).
     CAIFilterRealPosition(const CAIFilterRealPosition& o) {                   // inferred from PathNodeList
         float z_ = o.z;
         float y_ = o.y;

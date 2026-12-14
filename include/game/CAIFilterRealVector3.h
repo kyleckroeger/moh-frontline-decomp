@@ -8,8 +8,8 @@
 // CVector3Data copy; a CVector3Pair cast pairs them lfd/stfd instead).
 //
 // The base CAIFilterRealPosition (x, y, z) is inferred: no symbol shows it, but matched code passes these vectors
-// where a const CAIFilterRealPosition& is expected (bsbifunc_coverpoint, AIObject_grenadeshot, CoverPoint,
-// AIObject_threat, AIObject_visionseek), as 8 of the 18 views declare it.
+// where a const CAIFilterRealPosition& is expected (bsbifunc_coverpoint, AIObject, CoverPoint,
+// AIObject), as 8 of the 18 views declare it.
 // Inferred, not in any mangled name: the member names (x, y, z, w, as the matched views spell them) and the
 // inline operators and helpers, each in the form of the views that use it (view-only, ruling 11).
 #ifndef GAME_CAIFILTERREALVECTOR3_H
@@ -36,7 +36,7 @@ public:
         r *= f;
         return r;
     }
-    void Normalize() {                                                   // inferred from AIObject_visionseek
+    void Normalize() {                                                   // inferred from AIObject
         float length = sqrtf(x * x + y * y + z * z);
         if (length != 0.0f) {
             x *= 1.0f / length;
@@ -44,7 +44,7 @@ public:
             z *= 1.0f / length;
         }
     }
-    float Dot(const CAIFilterRealVector3& v) const { return x * v.x + y * v.y + z * v.z; } // AIObject_visionseek
+    float Dot(const CAIFilterRealVector3& v) const { return x * v.x + y * v.y + z * v.z; } // AIObject
     void RotateAboutZ(float);
 } __attribute__((aligned(8)));
 
