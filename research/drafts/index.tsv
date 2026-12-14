@@ -10,7 +10,6 @@ real_lines	size	address	function	compile_settings_from	draft
 2	2028	8003c93c	CreateDestructable__FP20TriggerObject_structi	config/GMFE69/objcreate_createplayer.json	research/drafts/CreateDestructable.8003c93c.cpp
 39	388	80030658	BIFunc_PlayerScreenFlash__FPPiPv	config/GMFE69/bsbifunc_death.json	research/drafts/BIFunc_PlayerScreenFlash.80030658.cpp
 30	1640	8003fc2c	CreateDumpObject__FRC8CVector3RC11CQuaternionii	config/GMFE69/objcreate_dump.json	research/drafts/CreateDumpObject.8003fc2c.cpp
-64	908	8010e988	PATHI_seeknextnode__Fi	config/GMFE69/path_restore.json	research/drafts/PATHI_seeknextnode.8010e988.cpp
 52	1916	800557a0	__ct__13CPathNodeListFPvP18BPDPathFindingNodei	config/GMFE69/PathNodeList_closest.json	research/drafts/__ct__13CPathNodeListFPvP18BPDPathFindingNodei.800557a0.cpp
 62	1016	800f4e98	_matrix_rot_yzx__FR7CMatrixlll	config/GMFE69/dmrender.json	research/drafts/_matrix_rot_yzx.800f4e98.cpp
 6	604	800f53c0	DMClusterSkelTraverseHeirarchy__FP13CharOrient3_tP10CharSkel_tP7CMatrixP8CVector3P8CVector3	config/GMFE69/dmcluster_init.json	research/drafts/DMClusterSkelTraverseHeirarchy.800f53c0.cpp

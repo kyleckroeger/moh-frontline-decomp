@@ -89,9 +89,7 @@ extern void (*songprogress)(unsigned int, int);
 extern "C" void PATHX_volume(int, int);
 extern "C" void PATHX_stop(int);
 
-static inline PATHNODE* getnode(int node) {
-    return (PATHNODE*)&pfstate->nodes[pfstate->nodeindex[node]];
-}
+#define getnode(node) ((PATHNODE*)&pfstate->nodes[pfstate->nodeindex[(node)]])
 
 static inline int remapnode(int from, int node) {
     int start;
@@ -118,11 +116,16 @@ static inline unsigned char pathrandom(void) {
 }
 
 static inline int choosebranch(int node, int value) {
-    PATHNODE* rec = getnode(node);
-    int next = -1;
-    PATHBRANCH* branches = rec->branch;
-    PATHTRACK* track = pfstate->tracks[rec->track];
+    PATHNODE* rec;
+    PATHBRANCH* branches;
+    PATHTRACK* track;
+    int next;
     unsigned int i;
+
+    rec = getnode(node);
+    next = -1;
+    branches = rec->branch;
+    track = pfstate->tracks[rec->track];
 
     if (track->loopnode == node) {
         int count = track->count;
@@ -140,7 +143,7 @@ static inline int choosebranch(int node, int value) {
     return next;
 }
 
-short PATHI_enternode(int from, int node, int value) {
+int PATHI_enternode(int from, int node, int value) {
     PATHNODE* rec;
     PATHTRACK* track;
     int saved = value;

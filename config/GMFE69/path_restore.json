@@ -41,12 +41,18 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8010ed14",
-      "size": 316,
+      "address": "0x8010e988",
+      "size": 1224,
       "type": 1
     }
   ],
   "functions": [
+    {
+      "name": "PATHI_seeknextnode__Fi",
+      "address": "0x8010e988",
+      "size": 908,
+      "binding": 1
+    },
     {
       "name": "PATHI_eventrestore__Fs",
       "address": "0x8010ed14",

@@ -414,5 +414,5 @@ Worked by bA-bD and tF (research/plans/tierBC-agents.md); notes in scratch/loop9
 | 75 | SNDVOICEI_alloc | 1,700 | 44 | research/drafts/SNDVOICEI_alloc.8015d530.c | volatile/callee split of the two passes; fit tops out 216/227 |
 | 27 | CParticleSystem::UpdateBoundingBox | 2,948 | 47 | research/drafts/UpdateBoundingBox.8007fbe8.cpp | degree/graph change needed (beam 97/99); form question (Q3) |
 | 79 | CPathNodeList ctor | 1,916 | 52 | research/drafts/__ct__13CPathNodeListFPvP18BPDPathFindingNodei.800557a0.cpp | same 6 mismatching nodes since loop4 |
-| 28 | PATHI_seeknextnode | 908 | 73 | research/drafts/PATHI_seeknextnode.8010e988.cpp | 62/11 with getnode as #define (Q1); CSE temps / lhax placement |
+| 28 | PATHI_seeknextnode | 908 | 0 | src/ea/path_restore.cpp | LANDED 12-13 (loop15 mAJ) into unit path_restore; research/notes/path-seeknextnode-row28.md |
 | 77 | PROFILE_UPDATE | 980 | 0 | src/game/debug_prof.cpp | LANDED 12-07 (loop13 mAC) into unit debug_prof; research/notes/profile-update-row77.md |

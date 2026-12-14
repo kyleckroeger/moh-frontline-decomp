@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 942,
- "function_bytes_by_status": {"consistent": 38056, "verified": 1367500},
+ "function_bytes_by_status": {"consistent": 37148, "verified": 1368408},
  "data_bytes_owned": 1956266,
  "data_bytes_total": 1976252,
  "functions": [
@@ -3428,7 +3428,7 @@
  [2148589328, 836, "PATHI_crossfadetracks__FiUiP13PATHFINDEVENT", "verified", "src/ea/path_crossfade.c"],
  [2148590164, 760, "PATHI_choosebeat__FP12PATHFINDNODEP12PATHFINDNODEPiPi", "verified", "src/ea/path_choosebeat.cpp"],
  [2148590924, 1084, "PATHI_queuenode__FP9PATHTRACKUi", "verified", "src/ea/path_queuenode.cpp"],
- [2148592008, 908, "PATHI_seeknextnode__Fi", "consistent", "research/drafts/PATHI_seeknextnode.8010e988.cpp"],
+ [2148592008, 908, "PATHI_seeknextnode__Fi", "verified", "src/ea/path_restore.cpp"],
  [2148592916, 316, "PATHI_eventrestore__Fs", "verified", "src/ea/path_restore.cpp"],
  [2148593232, 2296, "PATHI_eventstart__Fi", "consistent", "research/drafts/PATHI_eventstart.8010ee50.cpp"],
  [2148595528, 964, "PATHI_enternode__Fiii", "verified", "src/ea/path_fadevolume.c"],

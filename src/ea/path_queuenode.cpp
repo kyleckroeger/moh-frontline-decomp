@@ -90,9 +90,7 @@ extern "C" int PATHX_status(int, int*, int*);
 extern "C" int PATHX_queuefile(int, int, void*, int, int, signed char, int, unsigned int);
 void PATHI_eventrestore(short);
 
-static inline PATHNODEVIEW* getnode(int node) {
-    return (PATHNODEVIEW*)&((int*)pfstate->data)[pfstate->nodeindex[node]];
-}
+#define getnode(node) ((PATHNODEVIEW*)&((int*)pfstate->data)[pfstate->nodeindex[(node)]])
 
 static inline int nodeoffset(int node) {
     int offset = 0;

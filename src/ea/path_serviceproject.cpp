@@ -93,9 +93,7 @@ int PATHI_eventstart(int);
 void PATHI_seeknextnode(int);
 void PATHI_crossfadetracks(int, unsigned int, PATHFINDEVENT*);
 
-static inline PATHFINDNODE* getnode(int node) {
-    return (PATHFINDNODE*)&pfstate->nodes[pfstate->nodeindex[node]];
-}
+#define getnode(node) ((PATHFINDNODE*)&pfstate->nodes[pfstate->nodeindex[(node)]])
 
 static inline int queuedtime(PATHTRACK* track) {
     int remaining = 0;

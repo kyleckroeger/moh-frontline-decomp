@@ -971,3 +971,12 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   f0-f3 temps are permuted. Companion: member/parameter loads used several times are CSE webs (numbered above user
   locals); copying them into locals declared in the needed order makes their colours a declaration-order problem
   (psim.py). Tools: scratch/loop14/mAH/fullperm.py, tperm.py (which temp orders reach the target colours).
+
+## Loop15 rules (2026-12-13)
+
+- **Search degree hypotheses per group of webs before searching spellings** (mAJ, row 28 PATHI_seeknextnode, landed).
+  Replay an nmap DUMP with -1/+1 degree on groups with the same live range (a block's temps, the function-long
+  webs): the smallest set that gives the original's colours says where a coalesced copy is missing or extra. A right
+  step can raise the line score (62 -> 94 here), so judge it by the replay, not by lines. An extra copy can come from
+  a `long` local where the value is used as `int` elsewhere (the IR keeps the converted value); a missing one from a
+  call made through a small returning helper. research/notes/path-seeknextnode-row28.md.

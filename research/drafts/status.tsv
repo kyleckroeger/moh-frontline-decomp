@@ -10,7 +10,6 @@ consistent	0.992	1.000	5	1064	death_cb__14CAnimCallbacksFP23AnimFileStateAnimLis
 consistent	1.000	1.000	2	2028	CreateDestructable__FP20TriggerObject_structi	True	0	0	research/drafts/CreateDestructable.8003c93c.cpp	m1_opening@8802d2f2
 consistent	0.959	1.000	39	388	BIFunc_PlayerScreenFlash__FPPiPv	True	0	0	research/drafts/BIFunc_PlayerScreenFlash.80030658.cpp	route_flash_5_1@2b2392ad
 consistent	0.998	1.000	30	1640	CreateDumpObject__FRC8CVector3RC11CQuaternionii	True	0	0	research/drafts/CreateDumpObject.8003fc2c.cpp	route_5_4@b0aa10fe
-consistent	1.000	1.000	63	908	PATHI_seeknextnode__Fi	True	0	0	research/drafts/PATHI_seeknextnode.8010e988.cpp	route_1_2@4afe1feb
 consistent	0.998	1.000	52	1916	__ct__13CPathNodeListFPvP18BPDPathFindingNodei	True	0	0	research/drafts/__ct__13CPathNodeListFPvP18BPDPathFindingNodei.800557a0.cpp	route_1_2@0e4b61f2
 consistent	0.898	1.000	109	1016	_matrix_rot_yzx__FR7CMatrixlll	True	0	0	research/drafts/_matrix_rot_yzx.800f4e98.cpp	m1_opening@ae58be95
 consistent	0.993	1.000	6	604	DMClusterSkelTraverseHeirarchy__FP13CharOrient3_tP10CharSkel_tP7CMatrixP8CVector3P8CVector3	True	0	0	research/drafts/DMClusterSkelTraverseHeirarchy.800f53c0.cpp	m1_opening@6b38912f

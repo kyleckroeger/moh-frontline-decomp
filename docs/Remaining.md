@@ -30,7 +30,7 @@ declaration per class. It sets the overall order; these priorities apply within 
 ## What is left
 
 <!-- sync_docs:status -->
-Verified: **1,376,344 / 1,414,572 code bytes (97.30%)**. Left: about 38.1 KB in 25 functions across 20 source files.
+Verified: **1,377,252 / 1,414,572 code bytes (97.36%)**. Left: about 37.1 KB in 24 functions across 20 source files.
 
 | Priority | Area | Left | Main files |
 | ---: | --- | ---: | --- |
@@ -39,16 +39,16 @@ Verified: **1,376,344 / 1,414,572 code bytes (97.30%)**. Left: about 38.1 KB in 
 | 1 | Scripting and level objects | 4.5 KB | `objcreate.cpp`, `bsbifunc.cpp` |
 | 1 | AI | 1.9 KB | `PathNodeList.cpp` |
 | 2 | Rendering | 5.7 KB | `particlesystem.cpp`, `scene.cpp`, `font.cpp` |
-| 2 | Audio | 5.4 KB | `path.c`, `salloc.c` |
+| 2 | Audio | 4.5 KB | `path.c`, `salloc.c` |
 | 2 | Shell and HUD | 0.9 KB | `ShellMenu.cpp` |
 | 2 | System | 0.7 KB | `aramalloc.cpp` |
 | 3 | Multiplayer (by name) | 2.2 KB | `DrawFragCount` |
 
-Priority 1 is 23.1 KB and would take the project to 98.9% at most.
+Priority 1 is 23.1 KB and would take the project to 99.0% at most.
 
-Partial-source sweep: 25 consistent (38.1 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
+Partial-source sweep: 24 consistent (37.1 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
 
-Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 22 of the 25 drafts proven in play (`docs/Dolphin.md`).
+Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 21 of the 24 drafts proven in play (`docs/Dolphin.md`).
 <!-- /sync_docs:status -->
 
 All of it is game and engine C/C++, and most of those files are already partly

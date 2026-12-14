@@ -24,7 +24,7 @@ out. Unless the row is listed below as needing the merge, merging a file changes
 | 4 | objcreate.cpp (0x8003bf70-0x80040c6c) | 16 | 18 CreateDestructable (2,028, 2, NOCOMPILE at HEAD); 76 CreateDumpObject (1,640, 30) | 0 | Both are colouring/stale-degree. A merge would only give them the shared views. |
 | 5 | AIFilter.cpp (0x8005a410-0x8005de58) | 21 | none: 29 GetClosestWaypointByType LANDED 12-12 (loop14 mAI, unit AIFilter_visit); 22 ChooseCoverPointByType LANDED 12-07 (loop13 mV2, unit AIFilter_runaway) | 0 | Both rows landed. |
 | 6 | anim_callback.cpp (0x8005de58-0x800609a0) | 5 | 37 death_cb (1,064, 5; draft NOCOMPILE at HEAD); 59 aim_cb LANDED 12-07 (loop13 mAE, unit anim_callback_aim) | 0 | Pre-RA preheader order (37). |
-| 7 | path.c (0x8010acd4-0x80110160) | 11 | 30 PATHI_eventstart (2,296, 160); 28 PATHI_seeknextnode (908, 63 today, 73 in the queue) | 0 | GPR permutation (STUCK) and CSE temps. getnode as `#define` is accepted (ruling 1). |
+| 7 | path.c (0x8010acd4-0x80110160) | 11 | 30 PATHI_eventstart (2,296, 160) | 0 | GPR permutation (STUCK). getnode is a `#define` in every path.c unit since 12-13 (ruling 1). |
 | 8 | dmcluster.cpp (0x800f4e98-0x800f5860) | 2 | 46 _matrix_rot_yzx (1,016, 109); 74 DMClusterSkelTraverseHeirarchy (604, 6, NOCOMPILE at HEAD) | 0 | 46 is the file's first function, before both units. |
 
 Single-row files: the merge is never the blocker, and most of them are already one or two units:
@@ -82,7 +82,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 | 23 | CMatrix::Rotate | 376 | matrix.cpp | 21 / NOCOMPILE | R, C | FPR order inside the one landed BuildRot body. A second body is declined. |
 | 26 | ARAM_alloc_node | 712 | aramalloc.cpp | 25 | C | Stale degree from a coalesced copy. |
 | 27 | CParticleSystem::UpdateBoundingBox | 2,948 | particlesystem.cpp | 47 / NOCOMPILE | C, then M | Degree/graph change (beam 97/99), then the file merge with 86. |
-| 28 | PATHI_seeknextnode | 908 | path.c | 63 | C | CSE temps / lhax placement. |
+| 28 | PATHI_seeknextnode | 908 | path.c | 0 | - | LANDED 12-13 (loop15 mAJ) into unit path_restore. |
 | 29 | GetClosestWaypointByType | 784 | AIFilter.cpp | 0 | LANDED | LANDED 12-12 (loop14 mAI, unit AIFilter_visit). |
 | 30 | PATHI_eventstart | 2,296 | path.c | 160 | C | GPR permutation with spill sweeps (STUCK). |
 | 31 | _AnimTranDoTransition | 1,740 | animtran.cpp | 185 | C | GPR colouring. |
