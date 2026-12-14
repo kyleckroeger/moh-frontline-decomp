@@ -155,3 +155,41 @@ open rows on 2026-11-18 is research/notes/matching-triage-2026-11-18.tsv.
   original's, and with `CLIMB=a-b,c/d-e COLCLIMB=<binary>` anneals index orders with `colclimb.c` (an exact C replay of
   the FPR simplify and colouring). It needs the row in drafts/index.tsv and the traced compiler copies above.
   research/notes/rendersystem-row86.md.
+
+## Source-form climber on the traced allocator (loop15 mAL, 2026-12-13)
+
+For rows with blind at or near 0 (right instructions, wrong registers). One traced compile takes 0.01-0.04 s, so a climb
+can judge every candidate by the allocator's own graph instead of by lines.
+
+- `ctrace.py`: one real compile under ptrace that also returns the allocator's nodes, neighbours, colours and pcode. The
+  compiler copy (made in `$CTRACE_CC`, default scratch/ctrace_cc, on first use) is the real 1.3.2 with one int3 at the
+  colouring entry; the objects were byte-identical to the unpatched compiler's on the three sources compared.
+- `colobj.py SRC FUNC`: the score. lines (as score.py), blind (registers masked), wrong (nodes not in the original's
+  register), `order` (colour requirements of the original that our colouring order does not meet yet; one early mistake
+  does not cascade into it), mix (nodes the original keeps in several registers = separate webs), conf (neighbours with
+  one original register = impossible on this graph). FUNC is looked up in drafts/index.tsv, or give ADR, SIZE, UNIT in
+  the environment. SUFFIX=c for C sources. Lists the wrong nodes with the registers that must be taken first.
+- `sbs.py SRC FUNC [FROM TO]`: the two listings side by side, `!!` on lines that differ.
+- `degfit.py SRC FUNC [F|R] [STEPS]`: replays simplify and colouring with +-1 degree on live-range groups (a missing or
+  extra coalesced copy); IDX=1 also moves single nodes in the index order. Says what must change, not how to spell it.
+- `idxclimb.py SRC FUNC BLOCK[,BLOCK] [SEEDS ITERS TEMP]`: anneals the index order of all FPR webs of those pcode blocks with
+  colclimb.c (`COLCLIMB=` its binary) and prints the order that fits best: which webs must rank lower or higher.
+- `fclimb.py SRC FUNC [SECONDS] [SEED] [OUT]`: the climber. Mark the regions that may vary in a copy of the source:
+      //@ climb live=x,y,z vec=up,right noalias=up,right   (straight-line float code; live = read after the region)
+      //@ lines      (lines in any order, e.g. declarations)
+      //@ alt / //@ or      (whole alternatives)
+      //@ end
+  `srcforms.py` parses a climb region and rewrites it (statement and declaration order, operand order, split and join
+  of expressions, named loads, compound assignment, reuse of locals, field spellings, `helper=Mul:a*b`). Each form's
+  symbolic result must equal the start's, apart from the operand order of a single + or *, or it is not compiled.
+  `vec=` names objects whose components are tracked, `noalias=` those no store in the region can change: both are your
+  claim, so check them. Copies, unrelated reuse and cast spellings cost extra. OUT keeps the marks, so it can be climbed
+  again. Env: WEIGHTS (lines,blind,wrong,order,mix,conf; default .5,3,.5,1,3,4), TEMP, CYCLE, POOL (a directory shared
+  by parallel seeds), TIDY=1 (start from 0 lines and look for the simplest source that stays there).
+
+What it has done, so nobody expects more: from row 41's draft before mAH's work (26 lines; solved by hand at 0) it reached 8 lines in 79 s
+and not 0 in 6 minutes. Row 46: 62 -> 20 alone, then stuck; degfit named the two nodes left, a hand-found spelling fixed
+one, and the climber went from there to 0 in 80 s. Row 45: 45 -> 29, blocked by a block it cannot change. Row 75 was solved
+with the replay (index hypotheses), not with the climber. It does not change control flow, types, inline structure or
+aliasing. When seeds meet at one score, read degfit's answer and change the form by hand. Results are machine-written:
+rename, undo what is not needed and check every form against docs/Remaining.md before landing.

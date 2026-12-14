@@ -1,7 +1,7 @@
 # Row 75 SNDVOICEI_alloc (1,700 B): landed 2026-12-13 (loop15 mAL)
 
 44 -> 0, in unit salloc (salloc.c is now a whole-file unit). Found with the traced replay (research/tools/alloc/ctrace.py,
-objective.py): the replay was exact (274/274 nodes), so index hypotheses could be tested in milliseconds.
+colobj.py): the replay was exact (274/274 nodes), so index hypotheses could be tested in milliseconds.
 
 1. Hypothesis that fitted (score 55 -> 12 in simulation, index moves only): the first pass's voice table pointer, `v`
    and `out`, and the steal pass's table pointer, flag and counter, sit in the user band, not among the late codegen
