@@ -18,7 +18,7 @@
     "on",
     "-O4,p",
     "-inline",
-    "auto",
+    "auto,deferred",
     "-pragma",
     "cats off",
     "-pragma",
@@ -42,38 +42,44 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x80102308",
-      "size": 2540,
+      "address": "0x80102290",
+      "size": 2712,
       "type": 1
     },
     {
       "name": "extab",
-      "address": "0x8000fbb8",
-      "size": 60,
+      "address": "0x8000fba8",
+      "size": 84,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 96,
+      "linked_size": 112,
       "stripped_objects": [
-        "@129"
+        "@172"
       ]
     },
     {
       "name": "extabindex",
-      "address": "0x80016928",
-      "size": 48,
+      "address": "0x80016910",
+      "size": 84,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 72,
+      "linked_size": 96,
       "stripped_objects": [
-        "@130"
+        "@173"
       ]
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8017aaa0",
+      "size": 31,
+      "type": 1
     },
     {
       "name": ".data",
       "address": "0x8018c2d8",
       "size": 44,
       "type": 1,
-      "linked_offset": 32,
+      "linked_offset": 0,
       "linked_size": 76
     },
     {
@@ -81,9 +87,21 @@
       "address": "0x8034e3e8",
       "size": 16,
       "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x803512a8",
+      "size": 49,
+      "type": 1
     }
   ],
   "functions": [
+    {
+      "name": "CompleteDraw__7GCHW_VDFv",
+      "address": "0x80102290",
+      "size": 4,
+      "binding": 1
+    },
     {
       "name": "SetScale__7GCHW_VDFff",
       "address": "0x8010296c",
@@ -94,6 +112,18 @@
       "name": "SetPosition__7GCHW_VDFfff",
       "address": "0x801029a0",
       "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "ReDraw__7GCHW_VDFv",
+      "address": "0x80102294",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "Draw__7GCHW_VDFPQ24RCMP5FRAME",
+      "address": "0x801022b4",
+      "size": 84,
       "binding": 1
     },
     {
@@ -119,15 +149,24 @@
       "address": "0x80102a20",
       "size": 724,
       "binding": 1
+    },
+    {
+      "name": "__dl__7GCHW_VDFPv",
+      "address": "0x80102cf4",
+      "size": 48,
+      "binding": 2
+    },
+    {
+      "name": "CompleteDraw__Q24RCMP12VIDEO_DRIVERFv",
+      "address": "0x80102d24",
+      "size": 4,
+      "binding": 2
     }
   ],
   "externals": {
     "C_MTXOrtho": "0x80116dbc",
-    "CompleteDraw__7GCHW_VDFv": "0x80102290",
-    "CompleteDraw__Q24RCMP12VIDEO_DRIVERFv": "0x80102d24",
     "DCFlushRangeNoSync": "0x801118e8",
     "DELETE_tBigYUVSwizzler__FP15tBigYUVSwizzler": "0x800fce14",
-    "Draw__7GCHW_VDFPQ24RCMP5FRAME": "0x801022b4",
     "GXBegin": "0x8012c3c8",
     "GXClearVtxDesc": "0x8012b554",
     "GXGetVtxAttrFmt": "0x8012b998",
@@ -156,9 +195,7 @@
     "NEW_tBigYUVSwizzlerTexture__FP9_GXTexObjP9_GXTexObjP9_GXTexObj": "0x800fcc14",
     "PPCSync": "0x80110190",
     "PSMTXIdentity": "0x80116bb0",
-    "ReDraw__7GCHW_VDFv": "0x80102294",
     "ReleaseFrame__Q24RCMP7DECODERFPQ24RCMP5FRAME": "0x80105304",
-    "__dl__7GCHW_VDFPv": "0x80102cf4",
     "__dl__FPv": "0x8001ca2c",
     "__vt__Q24RCMP12VIDEO_DRIVER": "0x8018c304",
     "g_screen": "0x80196ac0",
@@ -176,82 +213,6 @@
   "original_file": "hwvideodisplaylist.cpp",
   "original_file_index": 10127,
   "weak_duplicates": [
-    "CompleteDraw__Q24RCMP12VIDEO_DRIVERFv",
     "__vt__Q24RCMP12VIDEO_DRIVER"
-  ],
-  "file_duplicates": [
-    "__dl__7GCHW_VDFPv"
-  ],
-  "pooled_sections": [
-    ".rodata",
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".rodata",
-      "offset": 0,
-      "size": 12,
-      "address": "0x8017aaa0"
-    },
-    {
-      "section": ".rodata",
-      "offset": 12,
-      "size": 19,
-      "address": "0x8017aaac"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 4,
-      "address": "0x803512b0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 4,
-      "size": 4,
-      "address": "0x803512b4"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 4,
-      "address": "0x803512b8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 12,
-      "size": 4,
-      "address": "0x803512bc"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 16,
-      "size": 4,
-      "address": "0x803512c0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 24,
-      "size": 8,
-      "address": "0x803512c8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 32,
-      "size": 8,
-      "address": "0x803512d0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 40,
-      "size": 1,
-      "address": "0x803512d8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 44,
-      "size": 8,
-      "address": "0x803512a8"
-    }
   ]
 }

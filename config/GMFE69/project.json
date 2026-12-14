@@ -593,8 +593,6 @@
     "Soldier_object_lit.json",
     "static_obj_type.json",
     "static_obj_firedby.json",
-    "hwvideodisplaylist_draw.json",
-    "hwvideodisplaylist_delete.json",
     "scene_cmppairs.json",
     "scene_vec_end.json",
     "scene_veciter_dtor.json",
