@@ -26,7 +26,7 @@ public:
     void Store(CMatrix*);
     void ScaleRow(CVector3);
     // Inferred inlines (no symbols); each defined by the files that use them (z3): the top matrix and the transforms
-    // applied to it (IStudioFuncs, TibPolygon_process, TibText, dmcluster_init, dmrender).
+    // applied to it (IStudioFuncs, TibPolygon_process, TibText, dmcluster, dmrender).
     inline CMatrix& Current();
     inline void PreTranslate(CVector3 v);
     inline void RotateX(float angle);

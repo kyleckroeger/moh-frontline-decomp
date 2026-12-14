@@ -1,6 +1,6 @@
 # Row 46 _matrix_rot_yzx (1,016 B): landed 2026-12-13 (loop15 mAL)
 
-62 -> 0, in unit dmcluster_init (it is the first function of dmcluster.cpp; static, kept by `rooted_locals`). The row had
+62 -> 0, in unit dmcluster (it is the first function of dmcluster.cpp; static). The row had
 been blind 0 with nmap STUCK since loop13: right instructions, wrong float registers.
 
 1. The form climber (research/tools/alloc/fclimb.py, guided by unmet colour requirements, not lines) took the draft from

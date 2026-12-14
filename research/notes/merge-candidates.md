@@ -25,7 +25,7 @@ out. Unless the row is listed below as needing the merge, merging a file changes
 | 5 | AIFilter.cpp (0x8005a410-0x8005de58) | 21 | none: 29 GetClosestWaypointByType LANDED 12-12 (loop14 mAI, unit AIFilter_visit); 22 ChooseCoverPointByType LANDED 12-07 (loop13 mV2, unit AIFilter_runaway) | 0 | Both rows landed. |
 | 6 | anim_callback.cpp (0x8005de58-0x800609a0) | 5 | none (37 LANDED 12-13, loop15 mAR, unit anim_callback_init; 59 LANDED 12-07, loop13 mAE, unit anim_callback_aim) | 0 | Done. |
 | 7 | path.c (0x8010acd4-0x80110160) | 11 | none (rows 28 and 30 landed 12-13, loop15 mAJ) | 0 | Every function is matched; the fragments still hold separate views of the same structs. |
-| 8 | dmcluster.cpp (0x800f4e98-0x800f5860) | 2 | 46 LANDED 12-13 (loop15 mAL, dmcluster_init); 74 DMClusterSkelTraverseHeirarchy (604, 6, NOCOMPILE at HEAD) | 0 | dmcluster_init now starts at the file's first function. |
+| 8 | dmcluster.cpp (0x800f4e98-0x800f5860) | 1 (merged 2026-12-14, cleanup cA) | none | 0 | Done: `-inline auto,deferred`, source in reverse order. |
 
 Single-row files: the merge is never the blocker, and most of them are already one or two units:
 
