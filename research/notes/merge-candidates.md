@@ -45,7 +45,7 @@ Single-row files: the merge is never the blocker, and most of them are already o
 | ShellMenu.cpp | 39 | none (73 LANDED 12-14 into ShellMenu_dtor) |
 | scene.cpp | 32 | none (82 LANDED 12-14, unit scene_sweepall) |
 | aramalloc.cpp | 0 | 26 LANDED 12-13 (loop15 mAP): aramalloc is a whole-file unit. |
-| swvideodisplaylist.cpp | 2 | 44 (620, 6) |
+| swvideodisplaylist.cpp | 1 | none (44 LANDED 12-07; merged 2026-12-14, cleanup cB) |
 | SND supxalf (no file record) | - | none (5 LANDED 12-14 into supxalf) |
 | font.cpp | 5 | 67 LANDED 12-13 (loop15 mAS) into font_centeredf |
 | matrix.cpp | 7 | none (23 LANDED 12-13, loop15 mAQ) |

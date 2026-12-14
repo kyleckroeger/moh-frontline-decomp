@@ -18,7 +18,7 @@
     "on",
     "-O4,p",
     "-inline",
-    "auto",
+    "auto,deferred",
     "-pragma",
     "cats off",
     "-pragma",
@@ -36,25 +36,53 @@
   "include_dirs": [
     "include/dolphin-sdk/libc"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "src/game",
   "sections": [
     {
       "name": ".text",
       "address": "0x801080c8",
-      "size": 1408,
+      "size": 1748,
       "type": 1
     },
     {
       "name": "extab",
       "address": "0x8000fd5c",
-      "size": 48,
-      "type": 1
+      "size": 64,
+      "type": 1,
+      "linked_offset": 0,
+      "linked_size": 80
     },
     {
       "name": "extabindex",
       "address": "0x80016b08",
-      "size": 72,
+      "size": 96,
+      "type": 1,
+      "linked_offset": 0,
+      "linked_size": 120
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8017ac80",
+      "size": 19,
+      "type": 1
+    },
+    {
+      "name": ".data",
+      "address": "0x8018c470",
+      "size": 44,
+      "type": 1
+    },
+    {
+      "name": ".sdata",
+      "address": "0x8034e418",
+      "size": 16,
+      "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x80351348",
+      "size": 9,
       "type": 1
     }
   ],
@@ -100,20 +128,40 @@
       "address": "0x801081dc",
       "size": 48,
       "binding": 1
+    },
+    {
+      "name": "__dt__7GCSW_VDFv",
+      "address": "0x80108648",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "GCSW_VD_create__4RCMPFPQ24RCMP7DECODERPQ24RCMP5FRAMEP16_GXRenderModeObjPv",
+      "address": "0x801086b4",
+      "size": 232,
+      "binding": 1
     }
   ],
   "externals": {
     "GXRedirectWriteGatherPipe": "0x8012ac7c",
     "GXRestoreWriteGatherPipe": "0x8012ad80",
     "ReleaseFrame__Q24RCMP7DECODERFPQ24RCMP5FRAME": "0x80105304",
-    "VIWaitForRetrace": "0x8011b738"
+    "VIWaitForRetrace": "0x8011b738",
+    "__dt__Q24RCMP12VIDEO_DRIVERFv": "0x801029d8",
+    "__vt__Q24RCMP12VIDEO_DRIVER": "0x8018c304",
+    "rcmp_sys__4RCMP": "0x803158ac"
   },
   "undefined_in_discarded_code": [],
-  "discarded_functions": [],
+  "discarded_functions": [
+    "__dl__Q24RCMP12VIDEO_DRIVERFPv"
+  ],
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "swvideodisplaylist.cpp",
-  "original_file_index": 10343
+  "original_file_index": 10343,
+  "weak_duplicates": [
+    "__dt__Q24RCMP12VIDEO_DRIVERFv"
+  ]
 }
