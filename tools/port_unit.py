@@ -390,6 +390,11 @@ def kept_span(obj, index, kept, original, locals_, base=None, duplicates=()):
                  and (index, s["address"]) not in foreign
                  and (base + s["address"], s["size"]) in numbered}
     roots = [(f["section"], f["address"], f["address"] + f["size"]) for f, _ in kept]
+    # What the kept named objects reach is kept: a weak table without a function of this
+    # unit (CScreenFlash's) still brings its type record's base list, which the address
+    # test above misses when a dropped object stands before it.
+    roots += [(index, s["address"], s["address"] + s["size"]) for s in objects
+              if not s["name"].startswith("@") and (s["address"], s["size"]) in keep]
     # Objects that point at kept code (exception-index entries) are kept too,
     # unless they belong to dropped code (its exception table naming a kept
     # destructor).

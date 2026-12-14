@@ -112,6 +112,28 @@ class DroppedCodeKeptSpan(unittest.TestCase):
         self.assertEqual(kept_span(self.obj, 3, kept, None, self.numbered, 0x100), (0, 12, []))
 
 
+class FakeTables(FakeRelocatable):
+    NAMES = ("", ".text", ".data", ".sdata")
+
+
+class NamedDataKeptSpan(unittest.TestCase):
+    """What a kept named object reaches is kept: bsbifunc.cpp's CScreenFlash table, weak and with no function of
+    the unit, brings its type record and that record's base list. The list stands right behind a dropped weak
+    table, so its compiled address is off by that table's size and no numbered original record is there."""
+    obj = FakeTables(
+        [("A", 1, 0, 16, 2),
+         ("@1", 2, 0, 8, 1), ("__vt__Dropped", 2, 8, 16, 1), ("@2", 2, 24, 12, 1), ("__vt__Kept", 2, 36, 12, 1),
+         ("__RTTI__Dropped", 3, 0, 8, 1), ("__RTTI__Base", 3, 8, 8, 1), ("__RTTI__Kept", 3, 16, 8, 1)],
+        [(1, 0, "@1"), (2, 8, "__RTTI__Dropped"), (2, 24, "__RTTI__Base"), (2, 36, "__RTTI__Kept"), (3, 20, "@2")])
+    kept = [({"name": "A", "section": 1, "address": 0, "size": 16}, 0)]
+    original = {"@7": [{"name": "@7", "address": 0x100, "size": 8}], "@8": [{"name": "@8", "address": 0x108, "size": 12}],
+                "__vt__Kept": [{"name": "__vt__Kept", "address": 0x114, "size": 12}]}
+
+    def test_the_base_list_behind_a_dropped_table_is_kept(self):
+        self.assertEqual(kept_span(self.obj, 2, self.kept, None, self.original, 0x100, {"__vt__Dropped"}),
+                         (0, 48, ["__vt__Dropped"]))
+
+
 class LinkerStripped(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

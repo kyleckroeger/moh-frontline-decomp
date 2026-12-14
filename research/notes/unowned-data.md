@@ -253,6 +253,7 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   at a trigger's position call the helper. CAIFilterObject::ShouldILeaveMMG returns bool (it was int): DoMMGPointCheck
   passes it on without a conversion. Tool note: port_unit also drops CFaderControl's base list, the object between the
   dropped IVisitor table and CScreenFlash's table; it was put back by hand (.data 928 -> 940 B).
+  Fixed 2026-12-14 (cE): `kept_span` now follows the kept named objects too, and port_unit drafts the 940 B itself.
 
 - 2026-12-14 cE merge: AIFilter.cpp whole (21 units -> `AIFilter`, 14,920 B code unchanged). `-inline auto,deferred`, RTTI
   on, source in reverse image order: the derived filters' destructors expand ~CAIFilterObject, which comes after them in
