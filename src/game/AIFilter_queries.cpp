@@ -42,7 +42,7 @@ float MathFunNormalizeAngleNegativePiToPi(float);
 
 class CAIObject {
 public:
-    int ShouldILeaveMMG(TriggerObject_struct*);
+    bool ShouldILeaveMMG(TriggerObject_struct*);
     CAIObject* ChooseMMGPoint();
 
     unsigned char unknown000[8];
@@ -76,7 +76,7 @@ __declspec(weak) void CAIFilterPlayerObject::GetLookDirection(CAIFilterRealVecto
     GetLookVectors((CAIPlayerDoodad*)m_gameObject, direction, position);
 }
 
-int CAIFilterObject::ShouldILeaveMMG(BSObject* script) {
+bool CAIFilterObject::ShouldILeaveMMG(BSObject* script) {
     return m_aiObject->ShouldILeaveMMG(script->triggerObject);
 }
 

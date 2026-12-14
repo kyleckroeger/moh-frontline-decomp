@@ -180,7 +180,7 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   user can define them), so they wait for merges, which wait for unmatched code:
   compartment (36.5 KB .bss, 2 gaps), dmesh (1,492 B gap), anim_callback (2 gaps;
   _AnimObj_StateSelFuncArray, _AnimObj_StateDef), matrix (Rotate unmatched; its data is owned now),
-  bsbifunc's prompt statics, objcreate's queue/destroy statics, (player.cpp: merged and owned, mH2 2026-12-07),
+  objcreate's queue/destroy statics, (player.cpp: merged and owned, mH2 2026-12-07),
   debug_prof's none left. AIObject.cpp's g_paioAIObjectListStart: users span the whole file with
   mixed -inline/RTTI flags. (staticmesh.cpp: merged and owned, hC 2026-12-06.)
 - ShellMenu.cpp's .sdata (g_NumPlayers, g_ConfigFilename, emptyString): owned by the whole-file unit since 2026-12-14.
@@ -242,3 +242,14 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   the 30 statements that keep them calls. GetSecretsStatus, GetMedalStatus and CheckDataCRC are calls in the original and
   are written with named locals for the same reason. The start screen's quad is in a helper that follows
   PlayBriefingMovie (its constant comes after the briefing's).
+
+- 2026-12-14 cD merge: bsbifunc.cpp whole (68 units -> `bsbifunc`, 93,236 B code unchanged). The whole file compiles with
+  `-inline auto,deferred`, RTTI on, source in reverse image order: the earlier functions expand appendMessageToPrompt and
+  displayPromptBuffer, which come later in the image. The unit owns every section: .rodata 1,046 B, .data, .bss 2,936,
+  .sdata, .sbss, .sdata2 264, .ctors. bsbifunc_block.h and research/data/init/bsbifunc.cpp are gone: with the whole file
+  compiled no string is left over. g_promptstart and the other prompt variables are file statics again.
+  GetMPWeaponPrompt sets a local and returns it once: with a return per case it has one statement too few to stay a call.
+  MakeNoise's body is in an inline helper that takes the AI filter's position type; the two built-ins that make a noise
+  at a trigger's position call the helper. CAIFilterObject::ShouldILeaveMMG returns bool (it was int): DoMMGPointCheck
+  passes it on without a conversion. Tool note: port_unit also drops CFaderControl's base list, the object between the
+  dropped IVisitor table and CScreenFlash's table; it was put back by hand (.data 928 -> 940 B).

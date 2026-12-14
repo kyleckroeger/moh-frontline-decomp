@@ -87,7 +87,7 @@ class DroppedCodeKeptSpan(unittest.TestCase):
     """Exception records of code the unit drops (a discarded static, a file
     duplicate) are never kept, although the original has a numbered record
     of the same size at the placed address (every 8- or 12-byte record finds
-    one): sound.cpp, bsbifunc.cpp and objcreate.cpp fragments, scene."""
+    one): sound.cpp, objcreate.cpp fragments, scene."""
     # Kept functions A and C, dropped B between them. B's exception table
     # names the kept destructor C (it points at kept code too).
     obj = FakeRelocatable(

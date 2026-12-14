@@ -40,7 +40,7 @@ public:
 
     void LinkGameObject(void*);
     void* GetTargetScript() const;
-    int ShouldILeaveMMG(BSObject*);
+    bool ShouldILeaveMMG(BSObject*);
     void* ChooseMMGPoint();
     void GetTargetGuessPosition(CAIFilterRealPosition&);
     bool FindRunAwayPoint(const ISceneNode*, float, CAIFilterRealPosition*);

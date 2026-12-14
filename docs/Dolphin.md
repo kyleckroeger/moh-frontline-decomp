@@ -329,7 +329,7 @@ The original was linked by the MW linker, unlike Rising Sun's ProDG link:
   .rodata --pool-run .rodata` drafts the longest run of whole objects that
   equal the original at the base a pool reference gives, that no other unit
   places or pool-references, and whose own references agree with the base
-  (`bsbifunc`'s 540 bytes at `0x8016e9e0`).
+  (used by the `bsbifunc` unit until the whole file was merged; no unit needs it now).
 - **Relocations in removed bytes.** Relocations located in stripped sections,
   trimmed slices or stripped objects are pointed at their own section before
   linking. Otherwise SN keeps a discarded function alive through dead data, such

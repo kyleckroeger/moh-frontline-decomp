@@ -120,8 +120,6 @@ Known risks:
   Left: `AddBuddy` and `BIFunc_AddBuddy` (the `BuddyInfo` partial-scalar knot), and
   `BIFunc_CreateBuddyDataStructures`, which lands with an earlier `.bss` user such as
   `AddBuddy` (`research/plans/matching.md`, `research/notes/buddy.md`).
-- **`bsbifunc.cpp` built-ins:** many reach the file's shared `.bss` block, so they
-  cannot land alone.
 - **Register near-misses:** many have had repeated attempts. Check the history of
   a function before retrying it.
 
@@ -148,10 +146,7 @@ the maintainer has decided which forms are acceptable.
   - `#pragma auto_inline off` / `reset`, like `dont_inline`, in game and EA code.
   - The block-header form (strings and tables copied into a discarded function with no
     logic) for any file whose `...rodata.0` head holds strings only stripped functions used:
-    rcmp_main, UserInterface, pumhandler and bsbifunc so far. bsbifunc.cpp's merged tail (decision
-    (bq), 2026-12-07) holds its block's strings as unreferenced `static const char[]` constants instead of
-    the discarded `BsbifuncBlockStrings` function (a strings function compiled before the built-ins swaps
-    BSInitBIFuncs' base registers); strings the merged code compiles itself are not repeated.
+    rcmp_main, UserInterface and pumhandler so far (bsbifunc.cpp, whole since 2026-12-14, needs none).
   - Small value-returning inline helpers (products, differences) where the original's
     register colouring shows a return temporary, single-purpose helpers whose parameter order
     reproduces the original, and two inline copies of a block when the original's two

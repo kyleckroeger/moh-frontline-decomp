@@ -395,11 +395,11 @@ class ZeroFillPoolReferences(unittest.TestCase):
 
 
 class PlacedPoolRun(unittest.TestCase):
-    """bsbifunc places its own run of bsbifunc.cpp's .rodata pool (decision (br)).
+    """A unit that places a run of its file's .rodata pool (decision (br)) and refers to the rest.
 
-    The compiled section holds the whole block from 0x8016e820 except one string;
-    its head items are other fragments' (pool references) and its last two
-    strings follow that missing string, so they stay pool references too."""
+    No unit does now (bsbifunc.cpp, the last one, is whole), so the case is made from its object: the run from
+    0x8016e9e0 to the IVisitor type name stays placed, and the prime list before it and the two class names after
+    it become pool references."""
 
     @classmethod
     def setUpClass(cls):
@@ -408,6 +408,14 @@ class PlacedPoolRun(unittest.TestCase):
             raise unittest.SkipTest('Run reconstruct.py first')
         cls.original_path, cls.original = load_target()
         cls.unit = json.loads((CONFIG / 'bsbifunc.json').read_text())
+        rodata = next(s for s in cls.unit['sections'] if s['name'] == '.rodata')
+        rodata.update(address='0x8016e9e0', size=540, linked_offset=0x1c0, linked_size=rodata['size'])
+        cls.unit['pooled_sections'] = []
+        # The strings of the functions before the run, the prime list, and what follows the run.
+        items = [(0, 0x6c), (0x6c, 0x28), (0x94, 0x44), (0xd8, 0xa), (0xe4, 0x61), (0x148, 0x30), (0x178, 0x38),
+                 (0x1b0, 0xe), (0x3f8, 0xd), (0x408, 0xe)]
+        cls.unit['pool_references'] = [{'section': '.rodata', 'offset': offset, 'size': size,
+                                        'address': hex(0x8016e820 + offset)} for offset, size in items]
         cls.compiled = path.read_bytes()
 
     def copy(self):
@@ -441,10 +449,12 @@ class PlacedPoolRun(unittest.TestCase):
         from port_unit import owned_elsewhere, pool_run
         obj = Elf32(self.compiled)
         section = next(s for s in obj.sections if s['name'] == '.rodata')
-        # The references of the section as a whole pool (before the run was placed).
+        # References of the section as a whole pool; the last two lie at another base than the rest, which ends the run.
         pool = {('.rodata', 0, 108): 0x8016e820, ('.rodata', 448, 54): 0x8016e9e0, ('.rodata', 504, 73): 0x8016ea18,
                 ('.rodata', 580, 66): 0x8016ea64, ('.rodata', 988, 13): 0x8016ec18, ('.rodata', 1004, 14): 0x8016ec28}
-        owned = owned_elsewhere('bsbifunc')
+        self.assertEqual(owned_elsewhere('bsbifunc'), [r for r in owned_elsewhere('bsbifunc')
+                                                       if not 0x8016e820 <= r[0] < 0x8016ec36])
+        owned = [(0x8016e820, 0x8016e9de)]  # the head items, as if other units placed them
         self.assertEqual(pool_run(obj, section, pool, self.original, owned), (448, 988, 0x8016e820))
         # Without other units' ownership the run would take their head items too.
         self.assertEqual(pool_run(obj, section, pool, self.original, []), (0, 988, 0x8016e820))

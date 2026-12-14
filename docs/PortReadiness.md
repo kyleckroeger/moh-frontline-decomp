@@ -710,10 +710,10 @@ What happened in between (agents hA10..hA18, hB9..hB14, hC2..hC6; `research/note
 - Key-function and weak-copy placement follow the original (decisions (y), (bl), (bc), (bm)/(bp)):
   CRenderBin's IsUsed is declared only (defined in compartment_shadowbins). Inline bodies that other
   includers inline stay in the headers.
-- Still open: views waiting on file merges ((bl)/(bc)/(cj): skybox, bsbifunc_mmg, csg_volume,
+- Still open: views waiting on file merges ((bl)/(bc)/(cj): skybox, bsbifunc, csg_volume,
   volume_query_test, the compartment_* bins, box_ivolume, cdbgeom*, debug_picker,
-  particlesystem); bsbifunc.cpp runs A/B (64 units, split by rows 89 and 90); views
-  whose code differs on the header (bsbifunc_makenoise_bi, box_testtriangle, alarm,
+  particlesystem); views
+  whose code differs on the header (bsbifunc, box_testtriangle, alarm,
   Soldier_object_attach, world_volume, UserInterface's vertex colour); player onto
   CThrownBullet.h (verified, not landed: needs a test-line change).
 
