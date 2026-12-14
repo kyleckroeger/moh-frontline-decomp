@@ -1207,3 +1207,11 @@ on the replay of that pass with the original's registers, not on lines.
 mAO takes the slot: row 32 triangle TestCollision. Queue after it, now that the replay tools exist (they were left out
 of run 8 for want of a lever): mAP rows 92 DrawFragCount (2,212, 25), 26 ARAM_alloc_node (712, 25), 73 ResetShell (860,
 16); mAQ rows 74 (604, 6), 23 Rotate (376, 15), 82 SweepAllExtents (800, 185), 89 PlayerScreenFlash (388, 39).
+
+12-13, later: LANDED row 75 SNDVOICEI_alloc (mAL, 6985d786, 1,700 B, into salloc), row 76 CreateDumpObject (mAN, 6e94b464,
+1,640 B, into objcreate_dump) and row 32 triangle TestCollision (mAO, dab28f8f, 3,856 B, into cdbgeom_volbox_line)
+-> 98.48%. Re-verified by the coordinator. mAO done; its scoring (mAL's ctrace.py/objective.py: `order` and `mix` on the
+allocator graph, about 0.02 s a compile) is the guide for rows that are blind 0; mAL lands both in research/tools/alloc.
+Process: mAN once edited src/ and config/ without the lock after its acquire timed out, which failed mAO's landing (no bad
+commit). Rule: if landlock.sh acquire does not print that you hold it, stop; chain with `&&`, never `;`.
+mAP takes the slot: rows 92, 26, 73. Next mAQ: 74, 23, 82, 89.
