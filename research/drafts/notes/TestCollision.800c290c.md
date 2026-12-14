@@ -118,3 +118,22 @@ Probes in scratch/loop12/mN3/ (a/, s/, r/, e/, g/, rz/).
 - cmpwi r30,2: `if (result == 2)` with or without `code` still compares Compare's return temp: IR propagates
   `result = code` through the two-predecessor block; the original's cmpwi reads the copy. Not solved.
 - Probes and scorer (blk2/mid/tail split) in scratch/loop13/mR/ (not committed).
+
+## mAL, loop15 2026-12-13: 45 -> 12, tail solved
+
+Tools: research/tools/alloc/colobj.py, fclimb.py, idxclimb.py, degfit.py. Scores below are lines; `order` is colobj's.
+- The climber took the inline BoxPoint form from 45 to 29 and stopped there with every seed. idxclimb.py: b1 * Y.z has to rank
+  below the corner's webs, which a local of an inline cannot. So the box point is written in the function. Evaluate stays an
+  inline, because its by-value direction and its start copy have the right stack slots only there.
+- t and b2 have to rank low too. `float w2 = b2;` is dropped; `float w2 = ((float*)&b2)[0];` gives the float its own web.
+- At 28 lines one web wanted f10 with f8 free and no neighbour in f8 that could block it. The original's y value after the
+  first sum is in f10 too, next to f8: the two are ONE variable. With `by`/`bz` (then `bx`) accumulated from the first
+  product to the last sum: order 11 -> 5.
+- `separation` declared after cx, cy, cz (order 3 -> 2) and the products of cy and cz in inline locals: 12, all colours
+  exact.
+- Block 2 is all that is left. No form tried puts a copy or a dead pcode there: 64 ways to use or drop OSGetTick()'s
+  result and 26 more through empty inlines and profiler-like classes; its declared type (9); start, dir, diff and line
+  access (about 30); the radius sum (18, with helpers that change their parameter); fabs helpers (about 40);
+  AxisSeparates' parameters by value, reference or const (81) and as double (48); its result type (12); 1,680
+  combinations that change dd, ds and half in its branches; 960 with the dots in shared locals, as arguments or
+  through helpers. Scripts: scratch/loop15/mAL/t45b.py to t45J.py (not committed).

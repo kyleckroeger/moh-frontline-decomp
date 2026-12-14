@@ -9,6 +9,11 @@
 // original's operand order; the chain colours are left (nmap STUCK on the corner's late webs needing f9/f10).
 // mZ loop13 2026-12-07: 46 -> 45: `result = collision.m_result = code;` in the max update gives the `result == 2`
 // test two reaching definitions, so IR keeps `result = code` and the compare reads the copy (`cmpwi r30,2`).
+// mAL loop15 2026-12-13: 45 -> 12, every colour exact. The box point is written in the function with one accumulated
+// float per component (`by = b0 * X.y; by = centre + by; by += ..; by += ..;`, not a corner variable and a point
+// variable); t, b0, b1 and b2 go through casts at some uses, which keeps them in named floats; separation is declared
+// after cx, cy and cz; Evaluate's y and z products are inline locals. Left: lines 30-56, the first block, which the
+// original scheduled again after allocation and ours is not.
 // Notes: research/drafts/notes/TestCollision.800c290c.md.
 #include <math.h>
 #undef fabs
@@ -98,12 +103,16 @@ inline float SegmentBoxSqrDistance(const CLine3& line, const CVolBox& box, float
 
 inline void Evaluate(const CLine3& line, CVector3 d, float t, float& x, float& y, float& z) {
     CVector3 s = line.GetStart();
-    x = t * d.d.c.x;
-    y = t * d.d.c.y;
-    z = t * d.d.c.z;
+    float py;
+    float pz = t;
+    pz *= d.d.c.z;
+    x = t;
+    x *= d.d.c.x;
+    py = t;
+    z = s.d.c.z + pz;
+    py *= d.d.c.y;
     x = s.d.c.x + x;
-    y = s.d.c.y + y;
-    z = s.d.c.z + z;
+    y = s.d.c.y + py;
 }
 
 inline void SegmentBoxDistance(const CLine3& line, const CVolBox& box, float* t, float* b0, float* b1, float* b2, const float& radius, float& sep) {
@@ -121,26 +130,6 @@ inline int Compare(float separation) {
 }
 
 
-inline void BoxPoint(const CVolBox& box, float b0, float b1, float b2, float& tx, float& ty, float& tz, float& x, float& y, float& z) {
-    tx = b0 * box.m_basisX.d.c.x;
-    ty = b0 * box.m_basisX.d.c.y;
-    tz = b0 * box.m_basisX.d.c.z;
-    tx = box.m_center.d.c.x + tx;
-    ty = box.m_center.d.c.y + ty;
-    tz = box.m_center.d.c.z + tz;
-    float qx = b1 * box.m_basisY.d.c.x;
-    float qy = b1 * box.m_basisY.d.c.y;
-    float qz = b1 * box.m_basisY.d.c.z;
-    float rx = b2 * box.m_basisZ.d.c.x;
-    float ry = b2 * box.m_basisZ.d.c.y;
-    float rz = b2 * box.m_basisZ.d.c.z;
-    x = tx + qx;
-    x += rx;
-    y = ty + qy;
-    y += ry;
-    z = tz + qz;
-    z += rz;
-}
 
 int CVolBox::TestCollision(const CVolCapsule& capsule, CCollision& collision, bool flag) const {
     OSGetTick();
@@ -174,14 +163,14 @@ int CVolBox::TestCollision(const CVolCapsule& capsule, CCollision& collision, bo
         float nz = p.d.c.z - m_center.d.c.z;
         if (nx * nx + ny * ny + nz * nz > r * r) {
     float h0;
+    float lenSq;
     float h1;
     float h2;
-    float lenSq;
     float inv;
     float a2;
-    float len;
-    float a1;
     float a0;
+    float a1;
+    float len;
             lenSq = nx * nx + ny * ny + nz * nz;
             len = sqrtf(lenSq);
             inv = 1.0f / len;
@@ -212,7 +201,10 @@ int CVolBox::TestCollision(const CVolCapsule& capsule, CCollision& collision, bo
                 goto done;
             }
         }
+        float cy;
+        float cz;
         float separation;
+        float cx;
         SegmentBoxDistance(line, *this, &t, &b0, &b1, &b2, capsule.m_radius, separation);
         int code = Compare(separation);
         result = code;
@@ -220,14 +212,49 @@ int CVolBox::TestCollision(const CVolCapsule& capsule, CCollision& collision, bo
             if (code > collision.m_result)
                 result = collision.m_result = code;
             if (result == 2) {
-                float cx, cy, cz;
-                Evaluate(line, line.GetDirection(), t, cx, cy, cz);
-                float tx, ty, tz;
-                float bx, by, bz;
-                BoxPoint(*this, b0, b1, b2, tx, ty, tz, bx, by, bz);
-                normal.d.c.x = cx - bx;
-                normal.d.c.y = cy - by;
+                float tv = *(float*)&t;
+                Evaluate(line, line.GetDirection(), tv, cx, cy, cz);
+                float bx;
+                float rz;
+                float by;
+                float yAxisZ;
+                float yAxisY;
+                float bz;
+                float rx;
+                float qy;
+                bx = b0 * m_basisX.d.c.x;
+                by = ((float*)&b0)[0];
+                by *= m_basisX.d.c.y;
+                yAxisY = m_basisY.d.c.y;
+                float w2 = ((float*)&b2)[0];
+                rx = w2;
+                float xAxisZ = m_basisX.d.c.z;
+                float qz = b1;
+                bz = b0 * xAxisZ;
+                bz = m_center.d.c.z + bz;
+                float zAxisX = m_basisZ.d.c.x;
+                float centerY = m_center.d.c.y;
+                qy = ((float*)&b1)[0] * yAxisY;
+                float yAxisX = m_basisY.d.c.x;
+                bx = m_center.d.c.x + bx;
+                yAxisZ = m_basisY.d.c.z;
+                rx *= zAxisX;
+                float qx = b1;
+                qx *= yAxisX;
+                bx += qx;
+                bx += rx;
+                by = centerY + by;
+                by += qy;
+                qz *= yAxisZ;
+                float ry = w2 * m_basisZ.d.c.y;
+                rz = w2 * m_basisZ.d.c.z;
+                by += ry;
+                bz += qz;
+                bz += rz;
+
                 normal.d.c.z = cz - bz;
+                normal.d.c.y = cy - by;
+                normal.d.c.x = cx - bx;
                 normal.Unitize();
                 SClsnContact contact;
                 contact.m_depth = separation;
@@ -246,4 +273,3 @@ int CVolBox::TestCollision(const CVolCapsule& capsule, CCollision& collision, bo
 done:
     return result;
 }
-

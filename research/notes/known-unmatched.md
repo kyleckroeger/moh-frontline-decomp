@@ -199,6 +199,7 @@ In each of these the original keeps a variable, copy or instruction that our sou
 - **Sources:** scratch/loop7/dF/notes.md, scratch/loop6/cA/notes.md, scratch/loop8/tA/notes.md.
 
 ### 45 CVolBox::TestCollision(CVolCapsule) (box.cpp, 2,308 B)
+- **12 since 2026-12-13 (loop15 mAL):** every colour is exact; only the first block is left (lines 30-56, not rescheduled after allocation in ours). research/drafts/notes/TestCollision.800c290c.md. The text below is older.
 - **Score:** 102 (blind 19), research/drafts/TestCollision.800c290c.cpp. Other forms:
   - **100 (rescored 12-05):** the loop3 opswap result scratch/loop3/opswap/it/TestCollision__7CVolBoxCFRC11CVolCapsule/r1/TestCollision__7CVolBoxCFRC11CVolCapsule.best.cpp, never applied.
   - 96: scratch/loop4/on2/bcv/val.cpp, with the declined identity `Val()`.

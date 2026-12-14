@@ -1073,3 +1073,9 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   later webs of named locals; value numbering then merges their two zeros and the dead index init disappears before
   scheduling. With a fresh counter variable per pass it stays and takes a schedule slot. The index must be zeroed first.
   research/notes/death-cb-row37.md.
+- **A web that skips a free register is a variable shared with a later web** (mAL, row 45 box TestCollision, 45 -> 12). The
+  original kept ty in f10 although f8 was free among its neighbours, and the next value of the chain, also in f10, did have
+  a neighbour in f8. One accumulated variable for the whole chain gave both. Look for this whenever a wrong web's `unmet`
+  list names registers that none of its neighbours has.
+- **Locals of an inline can't rank below the caller's locals** (same row). If the replay wants a helper's value under a
+  caller local, the code was not in that helper: write it in the function.
