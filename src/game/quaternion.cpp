@@ -8,8 +8,8 @@
 // matrix_translate.cpp. The conversion helpers are the inlined ones described
 // in propdat.cpp (inferred). Rotate(v) inlines Rotate(out, v), which is
 // emitted after it, so this file is compiled with deferred inlining and the
-// functions are defined in reverse image order. The interpolation and matrix
-// functions after them are not part of this unit.
+// functions are defined in reverse image order. Multiply follows them; the
+// interpolation and matrix functions after it are not part of this unit.
 inline void ChangeEndian(int& value) {
 #ifndef GAME_LITTLE_ENDIAN
     unsigned char bytes[4];
@@ -33,6 +33,62 @@ inline void EndianSwap(float& value, bool) {
 
 #include "game/CQuaternion.h"
 
+
+// Multiply (emitted last, so defined first): the Hamilton product this * q,
+// written through local copies of both operands' components (the declaration
+// order and the separate scalar store are what give the original's registers
+// and schedule); the vector part accumulates the cross product, then this's
+// vector scaled by q.w, then q's vector scaled by w. Mul is an inferred
+// value-returning product helper.
+inline float Mul(float a, float b) { float r = a; r *= b; return r; }
+
+void CQuaternion::Multiply(CQuaternion q) {
+    float x1;
+    float y1;
+    float nz;
+    float z1;
+    float x2;
+    float y2;
+    float z2;
+    float ax;
+    float nx;
+    float ny;
+    float w1;
+    float w2;
+    float bx;
+    float by;
+    float bz;
+    float ay;
+    float az;
+    x1 = x;
+    y1 = y;
+    z1 = z;
+    x2 = q.x;
+    y2 = q.y;
+    w1 = w;
+    z2 = q.z;
+    w2 = q.w;
+    w = w1 * w2 - (x1 * x2 + y1 * y2 + z1 * z2);
+    nx = y1 * z2 - z1 * y2;
+    ny = z1 * x2 - x1 * z2;
+    nz = x1 * y2 - y1 * x2;
+    bx = Mul(x2, w1);
+    az = Mul(z1, w2);
+    ax = x1;
+    ax *= w2;
+    by = Mul(y2, w1);
+    nx += ax;
+    bz = Mul(z2, w1);
+    ay = Mul(y1, w2);
+    nz += az;
+    nz += bz;
+    ny += ay;
+    nx += bx;
+    ny += by;
+    x = nx;
+    y = ny;
+    z = nz;
+}
 
 void CQuaternion::Rotate(CVector3& out, CVector3 v) {
     float xx = 2.0f * x * x;

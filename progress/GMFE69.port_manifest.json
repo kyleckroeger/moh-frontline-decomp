@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 942,
- "function_bytes_by_status": {"consistent": 38220, "verified": 1367336},
+ "function_bytes_by_status": {"consistent": 38056, "verified": 1367500},
  "data_bytes_owned": 1956266,
  "data_bytes_total": 1976252,
  "functions": [
@@ -1832,7 +1832,7 @@
  [2148078624, 204, "EndianSwap__11CQuaternionFv", "verified", "src/game/quaternion.cpp"],
  [2148078828, 308, "Rotate__11CQuaternionFR8CVector3", "verified", "src/game/quaternion.cpp"],
  [2148079136, 300, "Rotate__11CQuaternionFR8CVector38CVector3", "verified", "src/game/quaternion.cpp"],
- [2148079436, 164, "Multiply__11CQuaternionF11CQuaternion", "consistent", "research/drafts/Multiply.8009174c.cpp"],
+ [2148079436, 164, "Multiply__11CQuaternionF11CQuaternion", "verified", "src/game/quaternion.cpp"],
  [2148079600, 416, "Slerp__11CQuaternionF11CQuaternion11CQuaternionf", "verified", "src/game/quaternion_matrix.cpp"],
  [2148080016, 780, "SetFromMatrix__11CQuaternionFRC7CMatrix", "verified", "src/game/quaternion_matrix.cpp"],
  [2148080796, 236, "GetMatrix__11CQuaternionCFR7CMatrix", "verified", "src/game/quaternion_matrix.cpp"],

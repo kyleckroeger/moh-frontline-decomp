@@ -408,7 +408,7 @@ Worked by bA-bD and tF (research/plans/tierBC-agents.md); notes in scratch/loop9
 | 44 | YUV_WriteRow | 620 | 0 | src/game/swvideodisplaylist.cpp | LANDED 12-07 (loop13 mR2): Put writes the packed word through an out-reference to the caller's reused `a`; research/notes/yuv-writerow-row44.md |
 | 29 | GetClosestWaypointByType | 784 | 0 | src/game/AIFilter_visit.cpp | LANDED 12-12 (loop14 mAI) into unit AIFilter_visit: the type-5 scans as their own inlines (AIFilter_astar's walk shape) fix the parameter ranks; one trigger variable for scan and result; research/notes/getclosestwaypointbytype-row29.md |
 | 59 | aim_cb | 2,264 | 0 | src/game/anim_callback_aim.cpp | LANDED 12-07 (loop13 mAE) as unit anim_callback_aim: both weight loops walk a named float pointer (preheader order + user-local colours); research/notes/aim-cb-row59.md |
-| 41 | CQuaternion::Multiply | 164 | 27 | research/drafts/Multiply.8009174c.cpp | pre-RA order, not colouring (nmap STUCK) |
+| 41 | CQuaternion::Multiply | 164 | 0 | src/game/quaternion.cpp | LANDED 12-12 (loop14 mAH) into unit quaternion: accumulated cross terms, local copies in psim order, scalar store early; research/notes/quaternion-multiply-row41.md |
 | 60 | CCompartment::DrawNode | 1,704 | 0 | src/game/compartment_draw.cpp | LANDED 12-07 (loop13 mX2): reused r/d split webs in IsOutside; research/notes/drawnode-row60.md |
 | 43 | CVolBox::GetExtents | 280 | 35 | scratch/loop8/tE/r43/best_2.cpp | nodes need numbers below every user local |
 | 75 | SNDVOICEI_alloc | 1,700 | 44 | research/drafts/SNDVOICEI_alloc.8015d530.c | volatile/callee split of the two passes; fit tops out 216/227 |

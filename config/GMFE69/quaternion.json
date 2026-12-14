@@ -43,19 +43,19 @@
     {
       "name": ".text",
       "address": "0x80091420",
-      "size": 812,
+      "size": 976,
       "type": 1
     },
     {
       "name": "extab",
       "address": "0x8000c720",
-      "size": 24,
+      "size": 32,
       "type": 1
     },
     {
       "name": "extabindex",
       "address": "0x800137cc",
-      "size": 36,
+      "size": 48,
       "type": 1
     }
   ],
@@ -76,6 +76,12 @@
       "name": "Rotate__11CQuaternionFR8CVector38CVector3",
       "address": "0x80091620",
       "size": 300,
+      "binding": 1
+    },
+    {
+      "name": "Multiply__11CQuaternionF11CQuaternion",
+      "address": "0x8009174c",
+      "size": 164,
       "binding": 1
     }
   ],

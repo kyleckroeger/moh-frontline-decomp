@@ -964,3 +964,10 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
 - A dead copy the original keeps (stores, never read): a named local filled by a single-use out-reference inline that
   writes through a float pointer ((cy) + (de)) keeps the stores without touching a shared constructor (mAI2, row 90
   landed; research/notes/dotargetcheck-row90.md). Same mechanism as row 29's indexed point local.
+- **A single-use local's expression is generated at its use, and its plain temps are numbered there** (mAH loop14,
+  row 41 CQuaternion::Multiply, landed). `nw = a * b - (...); ...; w = nw;` numbers nw's fmuls/fmadds temps after
+  every temp of the statements in between; moving the store `w = nw;` up (when nothing later reads the member)
+  moves them earlier. Plain-temp colour order = numbering order, so this is the lever when nmap is feasible but the
+  f0-f3 temps are permuted. Companion: member/parameter loads used several times are CSE webs (numbered above user
+  locals); copying them into locals declared in the needed order makes their colours a declaration-order problem
+  (psim.py). Tools: scratch/loop14/mAH/fullperm.py, tperm.py (which temp orders reach the target colours).
