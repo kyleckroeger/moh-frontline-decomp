@@ -2,7 +2,6 @@ real_lines	size	address	function	compile_settings_from	draft
 1	2696	800701d4	TestCDBBranchNodeCollision<6CLine3>__10CCDBObjectCFRC13CDBBranchNodeRC6CLine3R10CCollisionbRQ23dwi24fast_vec<P11CDBTriGroup>	config/GMFE69/cdbobject_line.json	research/drafts/TestCDBBranchNodeCollision_6CLine3_.800701d4.cpp
 1	508	80164370	SFILTER_unpackxalf__FPviPvPvi	config/GMFE69/supxalf.json	research/drafts/SFILTER_unpackxalf.80164370.cpp
 6	400	8001e0f8	DisplayHint__Fv	config/GMFE69/toilet_hashmap.json	research/drafts/DisplayHint.8001e0f8.cpp
-16	860	800e7a7c	ResetShell__10CShellMenuFv	config/GMFE69/ShellMenu_dtor.json	research/drafts/ResetShell.800e7a7c.cpp
 6	604	800f53c0	DMClusterSkelTraverseHeirarchy__FP13CharOrient3_tP10CharSkel_tP7CMatrixP8CVector3P8CVector3	config/GMFE69/dmcluster_init.json	research/drafts/DMClusterSkelTraverseHeirarchy.800f53c0.cpp
 185	800	800d8bac	SweepAllExtents__6CSceneFv	config/GMFE69/scene_findif.json	research/drafts/SweepAllExtents.800d8bac.cpp
 2	1260	800f712c	DMMorphBlendDisplayLists__FP16DMRenderObject_T	config/GMFE69/dmmorph_buffers.json	research/drafts/DMMorphBlendDisplayLists.800f712c.cpp

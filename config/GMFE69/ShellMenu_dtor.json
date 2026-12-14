@@ -43,19 +43,25 @@
     {
       "name": ".text",
       "address": "0x800e79fc",
-      "size": 128,
+      "size": 988,
       "type": 1
     },
     {
       "name": "extab",
       "address": "0x8000f278",
-      "size": 8,
+      "size": 16,
       "type": 1
     },
     {
       "name": "extabindex",
       "address": "0x80015d04",
-      "size": 12,
+      "size": 24,
+      "type": 1
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80178af8",
+      "size": 10,
       "type": 1
     }
   ],
@@ -65,13 +71,22 @@
       "address": "0x800e79fc",
       "size": 128,
       "binding": 1
+    },
+    {
+      "name": "ResetShell__10CShellMenuFv",
+      "address": "0x800e7a7c",
+      "size": 860,
+      "binding": 1
     }
   ],
   "externals": {
     "__dl__FPv": "0x8001ca2c",
     "__dt__11CMemoryCardFv": "0x800f09f8",
     "__dt__17CUserMessageTableFv": "0x800b8770",
-    "__dt__7IStudioFv": "0x8008b8b8"
+    "__dt__7IStudioFv": "0x8008b8b8",
+    "g_cheats": "0x80196a94",
+    "memset": "0x80009410",
+    "sprintf": "0x8013dab4"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -80,5 +95,34 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "ShellMenu.cpp",
-  "original_file_index": 8612
+  "original_file_index": 8612,
+  "pooled_sections": [
+    ".sdata2"
+  ],
+  "pool_references": [
+    {
+      "section": ".sdata2",
+      "offset": 0,
+      "size": 4,
+      "address": "0x80350f38"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 4,
+      "size": 1,
+      "address": "0x80350f5c"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 8,
+      "size": 2,
+      "address": "0x80350f60"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 12,
+      "size": 2,
+      "address": "0x80350f64"
+    }
+  ]
 }

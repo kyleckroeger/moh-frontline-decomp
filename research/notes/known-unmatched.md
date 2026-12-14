@@ -132,6 +132,7 @@ These rows are code-exact or nearly so with a form the maintainer declined, or t
 In each of these the original keeps a variable, copy or instruction that our source loses to IR const/copy propagation, codegen aliasing or IR dead-code elimination. One finding of the form "this construct survives propagation into codegen" could reach several rows.
 
 ### 73 CShellMenu::ResetShell (ShellMenu.cpp, 860 B)
+- **LANDED 2026-12-14** into unit ShellMenu_dtor; research/notes/resetshell-row73.md. The text below is history.
 - **2026-12-13 (loop15 mAP): code-exact form found, not landed; waits for a ruling.** research/notes/resetshell-row73.md. The finding does not reach 92.
 - **Score:** 16, research/drafts/ResetShell.800e7a7c.cpp (rescored 12-05; the queue says 18). Of those 16, 8 are SDA string relocations. The real code diff is one r3/r4 swap.
 - **Why:** The switch value 1 (vreg 91) must be created before the flag-clears' `li 0` (vreg 87).

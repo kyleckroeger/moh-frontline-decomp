@@ -1,6 +1,6 @@
-# Row 73 CShellMenu::ResetShell (860 B): code-exact, waiting for a ruling (2026-12-13, loop15 mAP)
+# Row 73 CShellMenu::ResetShell (860 B): LANDED 2026-12-14 into unit ShellMenu_dtor
 
-Not landed. `research/drafts/pending/ResetShell.postfix.cpp` is ShellMenu_dtor.cpp with ResetShell appended (0x800e7a7c, right after
+Found by loop15 mAP (2026-12-13); the maintainer accepted the dead `++` on 2026-12-14. ResetShell is appended to ShellMenu_dtor.cpp (0x800e7a7c, right after
 the destructor), on the shared headers (CShellMenu.h, Cheats.h): 0 lines, against 11 with the plain inline.
 
 The only difference left was one r3/r4 swap: the language value 1 must be numbered before the 0 of the two flag clears
@@ -13,13 +13,6 @@ the `li` is made at the store. The form that fixes it, in the shared inline:
 The value of a postfix ++ is a compiler temp, and the IR does not propagate a constant into it. The increment itself is dead.
 With this one body in all three units that compile SetLanguage, ShellMenu_ctor and ShellMenu_cardquery stay VERIFIED.
 one_unit on ShellMenu_dtor with ResetShell: ShellMenu_dtor: VERIFIED.
-
-**Question:** is the dead `++` acceptable? For: no storage or instruction, one body for every user, and the function is exact; the
-self-assigned inline parameter (eh) is accepted. Against: the increment has no purpose a programmer would have had, so it is
-probably not the original's text; it only reproduces the temp.
-
-To land: copy the pending file over src/game/ShellMenu_dtor.cpp, make the same one-word edit in ShellMenu_ctor.cpp and
-ShellMenu_cardquery.cpp, and redraft the manifest with port_unit.py (--pool .sdata2).
 
 Ruled out (all leave the swap, 11 lines, unless noted): `t = type` with later redefinition; pre-increment; `type |= 1`; clamps and
 validating helpers with one, two or three returns; dead branches on constant arguments; do-while(0) and one-pass loops;

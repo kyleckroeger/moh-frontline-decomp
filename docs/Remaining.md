@@ -30,22 +30,21 @@ declaration per class. It sets the overall order; these priorities apply within 
 ## What is left
 
 <!-- sync_docs:status -->
-Verified: **1,404,964 / 1,414,572 code bytes (99.32%)**. Left: about 9.4 KB in 8 functions across 7 source files.
+Verified: **1,405,824 / 1,414,572 code bytes (99.38%)**. Left: about 8.6 KB in 7 functions across 6 source files.
 
 | Priority | Area | Left | Main files |
 | ---: | --- | ---: | --- |
 | 1 | Collision | 5.0 KB | `cdbobject.cpp`, `box.cpp` |
 | 1 | Animation | 1.9 KB | `dmmorph.cpp`, `dmcluster.cpp` |
 | 1 | Scripting and level objects | 0.4 KB | `bsbifunc.cpp` |
-| 2 | Shell and HUD | 0.9 KB | `ShellMenu.cpp` |
 | 2 | Rendering | 0.8 KB | `scene.cpp` |
 | 2 | Audio | 0.5 KB |  |
 
-Priority 1 is 7.3 KB and would take the project to 99.8% at most.
+Priority 1 is 7.3 KB and would take the project to 99.9% at most.
 
-Partial-source sweep: 8 consistent (9.4 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
+Partial-source sweep: 7 consistent (8.6 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
 
-Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 7 of the 8 drafts proven in play (`docs/Dolphin.md`).
+Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 6 of the 7 drafts proven in play (`docs/Dolphin.md`).
 <!-- /sync_docs:status -->
 
 All of it is game and engine C/C++, and most of those files are already partly
@@ -247,9 +246,23 @@ with a scoring-harness padding array. It waits for a player.cpp merge (multiplay
   original performs (`CVector3` to filter position) into a local the original also never reads, and adds no storage or
   code. An identity copy stays declined.
 
+**Rulings (maintainer, 2026-12-14, run 8 questions (fc)-(fl)):**
+- Accepted: profiling timers whose result nothing reads, spelled with a one-pass loop or a one-element array, only in
+  functions whose original calls `OSGetTick()` and drops the result (TestCDBBranchNodeCollision<CLine3>, the capsule
+  TestCollision, SweepAllExtents). The original has the dead timer arithmetic; the exact wording is inferred, and a
+  comment says so. One-element arrays stay declined everywhere else.
+- Accepted: the unused `++` in ShellMenu.cpp's inline `SetLanguage` (`switch (m_language = language++)`), with the same
+  body in every unit that has the inline.
+- Accepted: `_matrix_rot_yzx`'s five floats reused for unrelated values, and CMatrix::Rotate's self-assignment of a
+  local float (both landed 2026-12-13).
+- Declined: a countdown loop standing in for a pointer step (DisplayHint), a 64-bit round-trip cast of a loop counter
+  (DMMorphBlendDisplayLists), and stepping a pointer from one local into another (DMClusterSkelTraverseHeirarchy:
+  undefined behaviour, a hazard for the port). These three stay drafts; their exact forms are in
+  research/drafts/pending/.
+
 **Declined:**
 - Devices that add storage, slots or code only to steer registers: one-element
-  local arrays, padding arrays, chained `x(copy = y)` assignments, `(int)(filter=0)` and
+  local arrays (except the 2026-12-14 dead timers above), padding arrays, chained `x(copy = y)` assignments, `(int)(filter=0)` and
   the `staticobjfactory` offset spelling.
 - (Moved to accepted 2026-11-16, above: the `STREAM_kill` alias, `UpdateTargetPosition`'s
   duplicate inline and `InitMultiplayer`'s form.)

@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1404964,
+    "matching_code_bytes": 1405824,
     "total_executable_code_bytes": 1414572,
-    "percent": 99.32078395443993,
+    "percent": 99.38157972870947,
     "categories": {
-      "reconstructed_game": 1168204,
+      "reconstructed_game": 1169064,
       "restored_library": 236760
     },
-    "matching_functions": 5001
+    "matching_functions": 5002
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -437,13 +437,13 @@
     "src/game/ShellMenu_briefing.cpp": "52a607b44a2367fddd7d997f5f622833d55df6ceac2cc80d861e4e56b97e120c",
     "src/game/ShellMenu_buttons.cpp": "f87d30731e5d85123f4f17ff1905850dd4bbddc7f282434802ebd9c53c9b849f",
     "src/game/ShellMenu_card.cpp": "cff82a99d59cc3619515fd7cd15c0d18a510ca72d0c7ca60ac2ed3db077c54a3",
-    "src/game/ShellMenu_cardquery.cpp": "c05c7fcb226ed2b369da383c3d9fdb450d805ca5b122d38237bdb5bc48407300",
+    "src/game/ShellMenu_cardquery.cpp": "fe9fa4da3c1d0d30ab82c8f0837c8c18aba8f8d9eb32ae70cea40a4120eff0fa",
     "src/game/ShellMenu_cardsize.cpp": "f3f2c1e593ff67c54af450f929af6f324738b440ee5f0742e77406f67c8a7d1d",
     "src/game/ShellMenu_cheatall.cpp": "100c8cb7f11f3ed692dbdba15fd0157a81f53b212902e501783fa1a47dbfeaec",
     "src/game/ShellMenu_corrupt.cpp": "2524e75dcddce5229c82acb920bd8b13214fcb33617f8fc4f15568067de475da",
     "src/game/ShellMenu_credits.cpp": "49d29d287c30e36b2e206fd5cfca8894d7dde8effa2abec3c719adfbfd958423",
-    "src/game/ShellMenu_ctor.cpp": "87cc8a893dddb44c1722890b81ded47cfcf956fbe05159e2fb154a65eb297d27",
-    "src/game/ShellMenu_dtor.cpp": "4e0844a6c551089e2626a13b3506688cdaf9cab78a454611821d5cc8efccde80",
+    "src/game/ShellMenu_ctor.cpp": "4136b870aefb53cbde469a0c86e22b245280b55c94f8e1031dae0eaaec51460e",
+    "src/game/ShellMenu_dtor.cpp": "0ce5ab346906a6d1f94374769f280bccbc490a43f78e1a3154ba933d7023df67",
     "src/game/ShellMenu_fade.cpp": "bc51c63def0d8300317d1f4a020dca408ecbab7575584b7b5b4a65d6dae67681",
     "src/game/ShellMenu_gallery.cpp": "96d3f89c0e09a3a9fdca324b524f206edebeda218fe1d3245f9851d939e2aa2a",
     "src/game/ShellMenu_gallerymovie.cpp": "a5f049b6ffba47f540764f10fb78b34667722cb510aa222490919b63ebc04a6e",
@@ -1739,7 +1739,7 @@
     "config/GMFE69/ShellMenu_corrupt.json": "f9d5749985924f5c8ccd6e679496efda71297dce98d05d283cf6cb8809ae11d2",
     "config/GMFE69/ShellMenu_credits.json": "74ee8fc23f9656feb98def6293954be4f11890e0ce65824955c51e065a145be3",
     "config/GMFE69/ShellMenu_ctor.json": "beab233bde8bd2e12589eaadefa395ff85dd807ee37672791d476e7ab2110c21",
-    "config/GMFE69/ShellMenu_dtor.json": "4e30c5e91781e8a0670bfb6310b961d8a8c6201fd5cd7d2c46d6568a6a27809c",
+    "config/GMFE69/ShellMenu_dtor.json": "9a530ad14666912f3aea76235a7566dc2528f0f6adeefbf5c3ef6a4fe758ef8c",
     "config/GMFE69/ShellMenu_fade.json": "7bec34cf859760fe83358b410b7838b14c70f23f2552ece7ae0d574e4b1daf89",
     "config/GMFE69/ShellMenu_gallery.json": "58ea0ba96e689ffbb124275b82c963be88e7c32ef91dfc248e7ce344720624ab",
     "config/GMFE69/ShellMenu_gallerymovie.json": "7dbc699cd9cac34525cd98aa463edd21e66eb4a4d00272f6f05d8d4fd99ed833",
@@ -26987,8 +26987,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "d7349697d03c9af5eba97a64b2952e40424dd4ea36373eac81ea8601e8e3db53",
-      "linked_sha256": "fc240b035ee7d0fe66200c4a07d49ddbd5f9ad1f1612a1542906c006448ae5b1"
+      "object_sha256": "ac78cbf1b25f5b3002b231ef6bcd5f86766f5bc23422a0d3878cb6dbbbd0346a",
+      "linked_sha256": "5525bdd86ad4a71ef83b39b32bec1b2ae5116b70474f302f62d4adaef38af030"
     },
     {
       "id": "ShellMenu_cardsize",
@@ -27321,8 +27321,8 @@
     {
       "id": "ShellMenu_dtor",
       "category": "reconstructed_game",
-      "functions": 1,
-      "code_bytes": 128,
+      "functions": 2,
+      "code_bytes": 988,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -27356,8 +27356,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "00bfecbebd8a339d23c1d50456a2f06a30897c2a2bb7bab770f205d7f249036b",
-      "linked_sha256": "d4d3e0432156ceac2bb18e1931e1e3c8a563cc3b47308ec184eaafff119fe3cc"
+      "object_sha256": "2b961b5399e42e16b937dea49d3a3ff32ddea1bcdb6f0d6daf5f885e625b3858",
+      "linked_sha256": "bf672c813929b8b60ac2bf79f98dff85deb4bc421bff1348aa3f4eb189e12dc4"
     },
     {
       "id": "ShellMenu_playtime",
@@ -37606,8 +37606,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "436702af0255265c9960605821878d73636a96da54ed99a60546221598191749",
-      "linked_sha256": "74c31f4216dc14bf777bc7487bae39ccc4adf439d0564d52f45cd8b3412f2262"
+      "object_sha256": "9d1a1000f723614962e97696920a63cc1f46172ee14e0c1d89bbfb3d04e1c1e5",
+      "linked_sha256": "c629d136d57f710efa0152c29c7495a0bd73286d2e88f8142ebdc8c3d7990c3d"
     },
     {
       "id": "path_service",
@@ -42881,20 +42881,6 @@
             "size": 800,
             "kind": "function",
             "name": "SweepAllExtents__6CSceneFv",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/ShellMenu.cpp [symbol evidence]",
-        "file_record": 148,
-        "file_name": "ShellMenu.cpp",
-        "ranges": [
-          {
-            "address": "0x800e7a7c",
-            "size": 860,
-            "kind": "function",
-            "name": "ResetShell__10CShellMenuFv",
             "evidence": "exception-index"
           }
         ]

@@ -40,8 +40,10 @@ void DebugMsg(const char*, ...);
 #include "game/CShellMenu.h"
 
 // The inline CShellMenu.h declares and ShellMenu_ctor also defines (decision (z3)).
+// The value of `language++` is a compiler temporary, which gives ResetShell its register order; the increment itself is dead
+// (inferred spelling, accepted 2026-12-14, docs/Remaining.md). Every unit with this inline has the same body.
 inline void CShellMenu::SetLanguage(int language) {
-    switch (m_language = language) {
+    switch (m_language = language++) {
     case 1:
         m_languageSuffix = "";
         m_languageSubtitleIndex = 0;
