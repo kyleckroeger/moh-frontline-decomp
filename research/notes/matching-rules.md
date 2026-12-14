@@ -1095,3 +1095,10 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
 - **An argument block that looks one instruction longer than it is: look for a deleted instruction** (mAR, row 6, 0 lines, pending a
   ruling). Instructions deleted after allocation still took a slot when the block was scheduled. Find the one that explains the
   order, then the source whose dead arithmetic gets past the IR. research/notes/testcdb-line-row6.md.
+- **A loop written twice in the caller instead of an inline called twice** (mAS, row 31 _AnimTranDoTransition 30 -> 0, landed).
+  When a replay wants a helper's values coloured after a LATER inline's, the helper was probably not one: write both uses out with the
+  same text and the same locals. Both must be written out; one of each is the declined two-bodies form.
+- **`int count = f(); i < (unsigned short)count`** (same row, 23 -> 13): the conversion is a compiler temp hoisted out of the loop, with
+  a late number, so it pops last. `unsigned short count` gives the same code but a user local that pops early.
+- **Two fields of one record read for a call: pass the record to a small helper** (same row, 4 -> 0): swaps the scratch registers of the
+  element's address and its first field.

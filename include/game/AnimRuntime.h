@@ -75,7 +75,7 @@ struct AnimChannel_t {
 
     unsigned char field00;
     unsigned char status;
-    unsigned short anim;
+    short anim;
     unsigned short fileNum;
     unsigned char field06[2];
     void* file;

@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 942,
- "function_bytes_by_status": {"consistent": 14152, "verified": 1391404},
+ "function_bytes_by_status": {"consistent": 12412, "verified": 1393144},
  "data_bytes_owned": 1956698,
  "data_bytes_total": 1976252,
  "functions": [
@@ -1227,7 +1227,7 @@
  [2147908764, 8, "AnimStInit", "verified", "src/game/animst.cpp"],
  [2147908772, 1292, "_AnimStGetFreeSlotIndex__FP12AnimStInfo_tP12AnimObjHdr_tP13AnimChannel_tPvUs", "verified", "src/game/animst.cpp"],
  [2147910064, 1148, "_AnimTranQuickScan__FP12AnimObjHdr_tUsUsUsUs", "verified", "src/game/animtran_quickscan.cpp"],
- [2147911212, 1740, "_AnimTranDoTransition__FP12AnimStInfo_tP12AnimObjHdr_tP13AnimChannel_tUsUsUlPv", "consistent", "research/drafts/_AnimTranDoTransition.8006862c.cpp"],
+ [2147911212, 1740, "_AnimTranDoTransition__FP12AnimStInfo_tP12AnimObjHdr_tP13AnimChannel_tUsUsUlPv", "verified", "src/game/animtran_quickscan.cpp"],
  [2147912952, 276, "AnimWgtSetLinearInAndOut", "verified", "src/game/animwgt.cpp"],
  [2147913228, 224, "AnimWgtSetLinear", "verified", "src/game/animwgt.cpp"],
  [2147913452, 176, "AnimWgtProcess", "verified", "src/game/animwgt.cpp"],

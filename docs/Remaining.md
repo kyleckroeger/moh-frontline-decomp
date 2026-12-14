@@ -30,23 +30,23 @@ declaration per class. It sets the overall order; these priorities apply within 
 ## What is left
 
 <!-- sync_docs:status -->
-Verified: **1,400,248 / 1,414,572 code bytes (98.99%)**. Left: about 14.2 KB in 12 functions across 10 source files.
+Verified: **1,401,988 / 1,414,572 code bytes (99.11%)**. Left: about 12.4 KB in 11 functions across 9 source files.
 
 | Priority | Area | Left | Main files |
 | ---: | --- | ---: | --- |
 | 1 | Collision | 5.4 KB | `cdbobject.cpp`, `box.cpp`, `matrix.cpp` |
-| 1 | Animation | 3.6 KB | `animtran.cpp`, `dmmorph.cpp`, `dmcluster.cpp` |
+| 1 | Animation | 1.9 KB | `dmmorph.cpp`, `dmcluster.cpp` |
 | 1 | Scripting and level objects | 0.8 KB | `bsbifunc.cpp` |
 | 2 | Shell and HUD | 0.9 KB | `ShellMenu.cpp` |
 | 2 | Rendering | 0.8 KB | `scene.cpp` |
 | 2 | Audio | 0.5 KB |  |
 | 3 | Multiplayer (by name) | 2.2 KB | `DrawFragCount` |
 
-Priority 1 is 9.8 KB and would take the project to 99.7% at most.
+Priority 1 is 8.0 KB and would take the project to 99.7% at most.
 
-Partial-source sweep: 12 consistent (14.2 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
+Partial-source sweep: 11 consistent (12.4 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
 
-Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 11 of the 12 drafts proven in play (`docs/Dolphin.md`).
+Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 10 of the 11 drafts proven in play (`docs/Dolphin.md`).
 <!-- /sync_docs:status -->
 
 All of it is game and engine C/C++, and most of those files are already partly
@@ -239,7 +239,8 @@ with a scoring-harness padding array. It waits for a player.cpp merge (multiplay
   AIFilter_queries lose ("Linked source sections differ"), so it is not the original constructor. Landed 2026-12-12 with the
   constructor untouched (next ruling).
 - _AnimTranDoTransition (row 31): scores use the landed FindTransition body (185); the 177 draft carried a second
-  FindTransition body, which is the declined second-inline-body family.
+  FindTransition body, which is the declined second-inline-body family. Landed 2026-12-13 with one body for both functions
+  (research/notes/animtrandotransition-row31.md).
 - Better scratch drafts copied back (12-05): CreateDestructable 11 -> 2, CreateDumpObject 56 -> 30.
 
 **Ruling (maintainer, 2026-12-13):**

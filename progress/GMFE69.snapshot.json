@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1400248,
+    "matching_code_bytes": 1401988,
     "total_executable_code_bytes": 1414572,
-    "percent": 98.98739689460841,
+    "percent": 99.11040229836304,
     "categories": {
-      "reconstructed_game": 1163488,
+      "reconstructed_game": 1165228,
       "restored_library": 236760
     },
-    "matching_functions": 4997
+    "matching_functions": 4998
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -520,8 +520,8 @@
     "src/game/animplayer.cpp": "ca7f5ce6c94358155eff016752171d563f9ea5fc61e7866a5abadc2d43fadfc5",
     "src/game/animseq.cpp": "72dcff13c2de64e17e1f806ce69e30aeebd886ecd564ed2517c440e3c84ae7b4",
     "src/game/animskinned.cpp": "f1fb5044d1f0fb562cd58b25acdced4ee66e4ef3e9371dce96d81187462a752c",
-    "src/game/animst.cpp": "93ef0acae589d109c84de95f694cd8e14d22c991510183a59786841500f26ab3",
-    "src/game/animtran_quickscan.cpp": "8d0744bfe5b7b2c89e9d10a08c9ed06106967263812cb5aa498e1c0cbff5ef3b",
+    "src/game/animst.cpp": "d27891d96647db74ab1e94a84ef13f754fdec80841585a129ff742def48e9c28",
+    "src/game/animtran_quickscan.cpp": "2b1a9b9b59f7ecc5a4961989977af85e5af73c3f4a8e6db3e9fb41451bfd7f44",
     "src/game/animwgt.cpp": "bf0b89b51ee5f8d3770ccdc89a2782d7b381124e6099fbc566029cfe710ee213",
     "src/game/attachobject.cpp": "477c9af1d49f9fb117c2640a458477abcb1a79f86dbbea913025481e7dcdd350",
     "src/game/audioplayer.cpp": "a2e2f459fef6730ca450a002f0477bd921b671f94c1d81818cf1602d21b1d414",
@@ -1232,7 +1232,7 @@
     "include/dolsdk2001/macros.h": "501c9c8160161354e35f291cb101a508877ab32d5e28450839be2b3d3da86a39",
     "include/game/AEMSModuleBank.h": "dbbbe1cb2034b53fba414db55ec8627cfab75b2db31c61d76f5d9da0ce452be9",
     "include/game/AnimFile.h": "308ff8b157b4626b7670bd841e52bb3ec440f0041f9362797af9833315ef9a57",
-    "include/game/AnimRuntime.h": "26162a94411fc5491e1f7006c37178a1885cda2cf9f127e490092ef7c7f6020e",
+    "include/game/AnimRuntime.h": "7fbd58ac1ec2fb545c138fec463078956a532686b1da7bf729cbc3837ecf6a4e",
     "include/game/BIFFile.h": "2d2e5c9cd2e8d6aa48235116c20998ab04563e63604f765bd3a9ff18f2461745",
     "include/game/BPDFile.h": "3e9147bfd8cb9cec15fb611b4a859b41c6dafdb15507f7ae634364053eb32d7d",
     "include/game/BPDRecords.h": "44955b288d8248df3dc58e54e24ed7e3b3d5ae1e8a34a58923f326b7ca95030a",
@@ -1826,7 +1826,7 @@
     "config/GMFE69/animseq.json": "c9538737d7cac8b00964243e5223ebe6bf107cc7bb83ad935e0afe3e78b2a633",
     "config/GMFE69/animskinned.json": "bc992a13ef30e144dfa534bcf90b98d8dd851c5289052482183beffce11cfdd8",
     "config/GMFE69/animst.json": "4be645171766c5380701f907e3cd0247ede4b21d6fa6190b079ea08436940122",
-    "config/GMFE69/animtran_quickscan.json": "62e73e6e311e3c9b565e24e4549de8b66309f0163e8b0390b4a55a6a3a7e46a1",
+    "config/GMFE69/animtran_quickscan.json": "f6bc92bc9baae3b84f8d148e9d9717ea2a16b0da082e926f047498b7fe9de55e",
     "config/GMFE69/animwgt.json": "fd56b802ca426f019d78f78e721ec57d90d51722464ce6a2856948ee6744520e",
     "config/GMFE69/ansi_files.json": "fd2d4cda0d125e73920f67f3d75171b2abd9967c8c4e9fcc3f024baba54e119e",
     "config/GMFE69/ansi_fp.json": "a0ef64e95f9c4bdc4bb31bbfa57bd7af88bd31f24fec8fad5c9aef7cfcfc2427",
@@ -38510,8 +38510,8 @@
     {
       "id": "animtran_quickscan",
       "category": "reconstructed_game",
-      "functions": 1,
-      "code_bytes": 1148,
+      "functions": 2,
+      "code_bytes": 2888,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -38545,8 +38545,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "2879ad41c1f7f38e35388d3f44c66b8497e2ccb1e9bc60afedafbab49b0add2b",
-      "linked_sha256": "d4347651e664430b4084d9c2c185c650642d67af0b8668494db01273aef54ba9"
+      "object_sha256": "b818e6e0fa64aa53fb0ba2a6e86ba03202fb438591d56e6d4f1c068d4cec8e5e",
+      "linked_sha256": "c45d26ad9f61faf8931bd8ddbeb1d95c4e7811cf92f24a628681d26adbca243b"
     },
     {
       "id": "memfree",
@@ -42846,20 +42846,6 @@
             "size": 388,
             "kind": "function",
             "name": "BIFunc_PlayerScreenFlash__FPPiPv",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/animtran.cpp [symbol evidence]",
-        "file_record": 55,
-        "file_name": "animtran.cpp",
-        "ranges": [
-          {
-            "address": "0x8006862c",
-            "size": 1740,
-            "kind": "function",
-            "name": "_AnimTranDoTransition__FP12AnimStInfo_tP12AnimObjHdr_tP13AnimChannel_tUsUsUlPv",
             "evidence": "exception-index"
           }
         ]

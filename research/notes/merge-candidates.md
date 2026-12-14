@@ -38,7 +38,7 @@ Single-row files: the merge is never the blocker, and most of them are already o
 | capsule.cpp | 6 | 66 (2,092, 194) |
 | PathNodeList.cpp | 5 | none (79 LANDED 12-13, loop15 mAQ) |
 | skelblend.cpp | 1 | 65 (1,820, 0: LANDED 12-13 into skelblend) |
-| animtran.cpp | 1 | 31 (1,740, 185) |
+| animtran.cpp | 1 | none (31 LANDED 12-13, loop15 mAS) |
 | salloc.c | 0 | 75 LANDED 12-13 (loop15 mAL): salloc is a whole-file unit. |
 | dmmorph.cpp | 2 | 84 (1,260, 2) |
 | debug_prof.cpp | 3 | 77 (980, 0: LANDED 12-07 into debug_prof) |
@@ -85,7 +85,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 | 28 | PATHI_seeknextnode | 908 | path.c | 0 | - | LANDED 12-13 (loop15 mAJ) into unit path_restore. |
 | 29 | GetClosestWaypointByType | 784 | AIFilter.cpp | 0 | LANDED | LANDED 12-12 (loop14 mAI, unit AIFilter_visit). |
 | 30 | PATHI_eventstart | 2,296 | path.c | 0 | - | LANDED 12-13 (loop15 mAJ) into unit path_restore. |
-| 31 | _AnimTranDoTransition | 1,740 | animtran.cpp | 185 | C | GPR colouring. |
+| 31 | _AnimTranDoTransition | 1,740 | animtran.cpp | 0 | - | LANDED 12-13 (loop15 mAS) into unit animtran_quickscan. |
 | 32 | CCDBVolBox::TestCollision(CTriangle) | 3,856 | cdbgeom.cpp | 0 | - | LANDED 12-13 (loop15 mAO) into unit cdbgeom_volbox_line. |
 | 37 | CAnimCallbacks::death_cb | 1,064 | anim_callback.cpp | 0 | - | LANDED 12-13 (loop15 mAR) into unit anim_callback_init. |
 | 41 | CQuaternion::Multiply | 164 | quaternion.cpp | 0 | - | LANDED 12-12 (loop14 mAH) into unit quaternion. |

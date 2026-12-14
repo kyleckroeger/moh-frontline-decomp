@@ -6,7 +6,6 @@ consistent	0.907	1.000	16	860	ResetShell__10CShellMenuFv	True	0	0	research/draft
 consistent	0.993	1.000	23	2212	DrawFragCount__13UserInterfaceFb	True	0	0	research/drafts/DrawFragCount.800bd864.cpp	route_7_1@c4c866f0
 consistent	0.959	1.000	39	388	BIFunc_PlayerScreenFlash__FPPiPv	True	0	0	research/drafts/BIFunc_PlayerScreenFlash.80030658.cpp	route_flash_5_1@2b2392ad
 consistent	0.993	1.000	6	604	DMClusterSkelTraverseHeirarchy__FP13CharOrient3_tP10CharSkel_tP7CMatrixP8CVector3P8CVector3	True	0	0	research/drafts/DMClusterSkelTraverseHeirarchy.800f53c0.cpp	m1_opening@6b38912f
-consistent	1.000	1.000	185	1740	_AnimTranDoTransition__FP12AnimStInfo_tP12AnimObjHdr_tP13AnimChannel_tUsUsUlPv	True	0	0	research/drafts/_AnimTranDoTransition.8006862c.cpp	m1_opening@7520992c
 consistent	0.967	1.000	185	800	SweepAllExtents__6CSceneFv	True	0	0	research/drafts/SweepAllExtents.800d8bac.cpp	m1_opening@e741746e
 consistent	0.905	1.000	2	1260	DMMorphBlendDisplayLists__FP16DMRenderObject_T	True	0	0	research/drafts/DMMorphBlendDisplayLists.800f712c.cpp	m1_opening@0615d2d0
 consistent	1.000	1.000	21	376	Rotate__7CMatrixF8CVector3f	True	0	0	research/drafts/Rotate.800904e8.cpp	m1_opening@db89407f

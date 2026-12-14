@@ -190,7 +190,7 @@ typedef AnimStCallbackTableView* AnimStCallbackTable;
 
 
 static unsigned short _AnimStGetFreeSlotIndex(AnimStInfo_t*, AnimObjHdr_t*, AnimChannel_t*, void*, unsigned short);
-int _AnimTranDoTransition(AnimStInfo_t*, AnimObjHdr_t*, AnimChannel_t*, unsigned short, unsigned short, unsigned long, void*);
+void _AnimTranDoTransition(AnimStInfo_t*, AnimObjHdr_t*, AnimChannel_t*, unsigned short, unsigned short, unsigned long, void*);
 extern "C" void AnimWgtSetLinear(AnimWgtInfo_t*, float, float, unsigned int);
 extern "C" void AnimWgtSet(AnimWgtInfo_t*, float, float, int, void*);
 extern "C" unsigned short AnimChanGetStateChannelByIndex(AnimObjHdr_t*, AnimChannel_t*, unsigned short, int);

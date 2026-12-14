@@ -254,6 +254,7 @@ In each of these the original keeps a variable, copy or instruction that our sou
 - LANDED 12-13 (loop15 mAN) into unit objcreate_createplayer; research/notes/createdestructable-row18.md.
 
 ### 31 _AnimTranDoTransition (animtran.cpp, 1,740 B)
+- **LANDED 2026-12-13 (loop15 mAS)** into unit animtran_quickscan: research/notes/animtrandotransition-row31.md. The text below is history.
 - **Replayed 2026-12-13 (loop15 mAK), no change (30).** On the 30 draft's graph (replay 189/189) no single or paired group change of degree
   or index gives r17-r20 (best 112 of 116 nodes). The scans alone come right with +1 on the first, +3 on the second, both counts -4 and the
   transition +3; the first FindTransition's nextAnim group (r19, r20, r17) stays wrong in all of them. Putting StrongestChannel one or two
