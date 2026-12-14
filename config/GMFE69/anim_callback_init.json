@@ -42,20 +42,33 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8005ff80",
-      "size": 2592,
+      "address": "0x8005fb58",
+      "size": 3656,
       "type": 1
     },
     {
       "name": "extab",
-      "address": "0x8000b2d8",
-      "size": 40,
+      "address": "0x8000b2d0",
+      "size": 48,
       "type": 1
     },
     {
       "name": "extabindex",
-      "address": "0x80012344",
-      "size": 60,
+      "address": "0x80012338",
+      "size": 72,
+      "type": 1
+    },
+    {
+      "name": ".rodata",
+      "address": "0x801703fc",
+      "size": 88,
+      "type": 1,
+      "input_alignment": 4
+    },
+    {
+      "name": ".data",
+      "address": "0x80183840",
+      "size": 100,
       "type": 1
     }
   ],
@@ -76,6 +89,12 @@
       "name": "turn_cb__14CAnimCallbacksFP23AnimFileStateAnimList_tUsP12AnimObjHdr_tP13AnimChannel_tPvUlPvf",
       "address": "0x8005ff80",
       "size": 1492,
+      "binding": 1
+    },
+    {
+      "name": "death_cb__14CAnimCallbacksFP23AnimFileStateAnimList_tUsP12AnimObjHdr_tP13AnimChannel_tPvUlPvf",
+      "address": "0x8005fb58",
+      "size": 1064,
       "binding": 1
     },
     {
@@ -105,17 +124,17 @@
     "AnimStRegisterFinishCallback": "0x80067c70",
     "AnimStSetCallbackTable": "0x80067c78",
     "AnimStSetStateFlags": "0x80067014",
+    "AsSoldierObject__10ISceneNodeFv": "0x8001afd0",
+    "DebugMsg__FPCce": "0x80018c88",
     "MathArcTan2__Fff": "0x80091e64",
     "_AnimObj_StateDef": "0x8034db30",
     "_AnimObj_StateSelFuncArray": "0x801c6dd0",
     "_TurnFindTurnAnimInfo__14CAnimCallbacksFP23AnimFileStateAnimList_tP11CAnimObjectUsPlPfPfPfPff": "0x8005e6d4",
     "aim_cb__14CAnimCallbacksFP23AnimFileStateAnimList_tUsP12AnimObjHdr_tP13AnimChannel_tPvUlPvf": "0x8005e9ec",
     "animfinish_cb__14CAnimCallbacksFUsPv": "0x8005e9bc",
-    "death_cb__14CAnimCallbacksFP23AnimFileStateAnimList_tUsP12AnimObjHdr_tP13AnimChannel_tPvUlPvf": "0x8005fb58",
     "floco_cb__14CAnimCallbacksFP23AnimFileStateAnimList_tUsP12AnimObjHdr_tP13AnimChannel_tPvUlPvf": "0x8005f2c4",
     "rand": "0x8013fc54",
-    "weapon_cb__14CAnimCallbacksFP23AnimFileStateAnimList_tUsP12AnimObjHdr_tP13AnimChannel_tPvUlPvf": "0x8005fab4",
-    "AsSoldierObject__10ISceneNodeFv": "0x8001afd0"
+    "weapon_cb__14CAnimCallbacksFP23AnimFileStateAnimList_tUsP12AnimObjHdr_tP13AnimChannel_tPvUlPvf": "0x8005fab4"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -130,6 +149,9 @@
   ],
   "original_file": "anim_callback.cpp",
   "original_file_index": 2757,
+  "weak_duplicates": [
+    "AsSoldierObject__10ISceneNodeFv"
+  ],
   "pooled_sections": [
     ".sdata2"
   ],
@@ -138,13 +160,13 @@
       "section": ".sdata2",
       "offset": 0,
       "size": 4,
-      "address": "0x8034fbc0"
+      "address": "0x8034fbc4"
     },
     {
       "section": ".sdata2",
       "offset": 4,
       "size": 4,
-      "address": "0x8034fbc4"
+      "address": "0x8034fbc0"
     },
     {
       "section": ".sdata2",
@@ -194,8 +216,5 @@
       "size": 8,
       "address": "0x8034fbf0"
     }
-  ],
-  "weak_duplicates": [
-    "AsSoldierObject__10ISceneNodeFv"
   ]
 }

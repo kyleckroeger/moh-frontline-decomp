@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1396852,
+    "matching_code_bytes": 1397916,
     "total_executable_code_bytes": 1414572,
-    "percent": 98.74732427900453,
+    "percent": 98.82254137647288,
     "categories": {
-      "reconstructed_game": 1160092,
+      "reconstructed_game": 1161156,
       "restored_library": 236760
     },
-    "matching_functions": 4994
+    "matching_functions": 4995
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -505,7 +505,7 @@
     "src/game/anim_callback.cpp": "31525360212583b0b3706b05299d11f2f1480d45e20fccdcedbed570b708dcd5",
     "src/game/anim_callback_aim.cpp": "85d5f382ade212310ae9edfa0ccd97d332a789647a0509156c6f9f0bf8049658",
     "src/game/anim_callback_finish.cpp": "74980352c99aeff247b9f81fc1a2b70eb96c17c9db7a302a2fe83c494fa8fdcb",
-    "src/game/anim_callback_init.cpp": "fe6f533fdc0848bf3c8a8ccce4dd2d007cb4caea9347ec6350f76ac02ef04c63",
+    "src/game/anim_callback_init.cpp": "955cc3cb9ce33957fe94a7265ce5c1bcd669b7ca02ede13d1e2b7a5855cd5aec",
     "src/game/anim_callback_weapon.cpp": "bc8257a62df829d8a4e5ff10579923f61e632470b878d990eafdd196e013c155",
     "src/game/anim_obj.cpp": "849ea7eb28ac68bc675c65529a67a331de93d8144a04c93082d2d9bd0afc77a1",
     "src/game/animated.cpp": "2ed009d4b534d9f9b4e2a2881e3786e441cc4fe7366d836c6f1843921e0516ab",
@@ -1810,7 +1810,7 @@
     "config/GMFE69/anim_callback.json": "2ad938f4faa3be2066b6759dc2ee7b7720abcc199c0bf0f8607946708f1e53a2",
     "config/GMFE69/anim_callback_aim.json": "05c85c2f9c321a1e39b4f0d70811e402894b62d7a0083b556784a0fe118fd54a",
     "config/GMFE69/anim_callback_finish.json": "0a6e7e72c7a014d21c146ae3b186ac243b9253a926cc55c8da2c31cff74c1ca6",
-    "config/GMFE69/anim_callback_init.json": "d55ac18ac92a8ee318adb2efcc930bf485080b7f9db536bcc42beda862bd7a46",
+    "config/GMFE69/anim_callback_init.json": "ab24767df782b15a9b70000dd1140b49fff15b950b9c296022dca91056ea6842",
     "config/GMFE69/anim_callback_weapon.json": "1d8e075f22991a5a78c15aaba76ba1eb80529a8cd64b8c17426d54f55baf6be6",
     "config/GMFE69/anim_obj.json": "3c2d0f7619a99c5178c27d4a0f00e120d7224ed1edbf295c5dc0922acb95b7ef",
     "config/GMFE69/animated.json": "b7d831d9993f8516f66abaec8436a8236e681471a97eaec9b9338678a1e9705a",
@@ -33135,8 +33135,8 @@
     {
       "id": "anim_callback_init",
       "category": "reconstructed_game",
-      "functions": 6,
-      "code_bytes": 2592,
+      "functions": 7,
+      "code_bytes": 3656,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -33170,8 +33170,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "be928d4ab0c879449afcb3c045c8b20eba9478bfa847743584a33f899cf4f6d1",
-      "linked_sha256": "d3c594895ad1a965b0f15afb3ddb2657cf358f670d06e32456fb9e371cbddf9b"
+      "object_sha256": "f5fcc921b6fab6e9ee67269cc7a6afa77866c1297f5fad0a5a9999aab69362a6",
+      "linked_sha256": "22e08af51cb1f61254566c50a32de1f2f52c5ff699502580645252c180f18935"
     },
     {
       "id": "anim_callback_weapon",
@@ -42860,20 +42860,6 @@
             "size": 1916,
             "kind": "function",
             "name": "__ct__13CPathNodeListFPvP18BPDPathFindingNodei",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/anim_callback.cpp [symbol evidence]",
-        "file_record": 44,
-        "file_name": "anim_callback.cpp",
-        "ranges": [
-          {
-            "address": "0x8005fb58",
-            "size": 1064,
-            "kind": "function",
-            "name": "death_cb__14CAnimCallbacksFP23AnimFileStateAnimList_tUsP12AnimObjHdr_tP13AnimChannel_tPvUlPvf",
             "evidence": "exception-index"
           }
         ]

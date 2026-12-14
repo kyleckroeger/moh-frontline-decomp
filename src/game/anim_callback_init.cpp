@@ -1,4 +1,9 @@
-// A fragment of anim_callback.cpp (0x8005ff80): CAnimCallbacks::turn_cb
+// A fragment of anim_callback.cpp (0x8005fb58): CAnimCallbacks::death_cb
+// (on event 0 gathers the list entries that suit the bullet, keeps those for
+// the posture, the location and the intensity, one pass each, picks one of the
+// rest at random by weight, or the first entry with a warning when none is
+// left, sets the result bit the animation may carry by its chance in percent
+// and starts the animation), CAnimCallbacks::turn_cb
 // (on event 0 picks the turn animation through _TurnFindTurnAnimInfo - its
 // 7th argument is read as a float - starts it, scales its sequence by the
 // returned speed, keeps the per-frame yaw step, clears flag 0x10 of the
@@ -86,6 +91,7 @@ extern "C" void AnimStSetCallbackTable(AnimStateDefView*);
 extern "C" void AnimStRegisterFinishCallback(int (*)(unsigned short, void*));
 
 extern "C" int rand();
+void DebugMsg(const char*, ...);
 extern "C" int AnimChanStartAnim(AnimObjHdr_t*, AnimChannel_t*, void*, unsigned short, unsigned short, void*, float);
 extern "C" void* AnimStGetStateUserMemory(AnimStInfo_t*, unsigned short);
 extern "C" void AnimStSetStateFlags(AnimStInfo_t*, unsigned short, int);
@@ -98,6 +104,129 @@ struct PathingStateView {
     unsigned char unknown00[4];
     int channel;
 };
+
+// Inferred: the death callback's record (passed as the 7th argument; the
+// fields are named from the warning message) and the death animations' plug-in
+// records (AnimFilePluginData_t's head and nine words: bit masks of the
+// bullets, locations, postures and intensities an animation suits, a result
+// mask with its chance in percent, and a weight).
+struct DeathInfoView {
+    int intensity;
+    unsigned char unknown04[4];
+    int bullet;
+    int location;
+    int posture;
+    int result;
+};
+
+struct AnimDeathPlugin_t {  // death_cb
+    unsigned short version;
+    unsigned short length;
+    unsigned int locations;
+    unsigned char unknown08[4];
+    unsigned int postures[2];
+    unsigned int intensities;
+    unsigned int bullets;
+    unsigned int results;
+    unsigned int chance;
+    unsigned int weight;
+};
+
+int CAnimCallbacks::death_cb(AnimFileStateAnimList_t* list, unsigned short state, AnimObjHdr_t* header,
+                             AnimChannel_t* channel, void* user, unsigned long event, void* data, float) {
+    unsigned int i;
+    unsigned int kept;
+    int count;
+    int pick;
+    AnimDeathPlugin_t* chosen;
+    unsigned int total;
+    int index;
+    DeathInfoView* death = (DeathInfoView*)data;
+    int candidates[256];
+    int weights[256];
+    switch (event) {
+    case 0: {
+        switch (death->bullet) {
+        case 2:
+        case 6:
+        case 18:
+        case 19:
+        case 20:
+            for (i = 0, kept = 0; i < list->count; i++) {
+                if (((AnimDeathPlugin_t*)list->entries[i].data)->bullets & 0x40)
+                    candidates[kept++] = i;
+            }
+            break;
+        case 3:
+        case 24:
+            for (i = 0, kept = 0; i < list->count; i++) {
+                if (((AnimDeathPlugin_t*)list->entries[i].data)->bullets & 8)
+                    candidates[kept++] = i;
+            }
+            break;
+        default:
+            for (i = 0, kept = 0; i < list->count; i++) {
+                unsigned int bullets = ((AnimDeathPlugin_t*)list->entries[i].data)->bullets;
+                if (!bullets || (bullets & (1 << death->bullet)))
+                    candidates[kept++] = i;
+            }
+            break;
+        }
+        count = kept;
+        for (i = 0, kept = 0; i < count; i++) {
+            AnimDeathPlugin_t* info = (AnimDeathPlugin_t*)list->entries[candidates[i]].data;
+            if ((!info->postures[0] && !info->postures[1]) || (info->postures[death->posture / 32] & (1 << death->posture % 32)))
+                candidates[kept++] = candidates[i];
+        }
+        count = kept;
+        for (i = 0, kept = 0; i < count; i++) {
+            unsigned int locations = ((AnimDeathPlugin_t*)list->entries[candidates[i]].data)->locations;
+            if (!locations || (locations & (1 << death->location)))
+                candidates[kept++] = candidates[i];
+        }
+        count = kept;
+        for (i = 0, kept = 0, total = 0; i < count; i++) {
+            index = candidates[i];
+            if (!((AnimDeathPlugin_t*)list->entries[candidates[i]].data)->intensities ||
+                (((AnimDeathPlugin_t*)list->entries[index].data)->intensities & (1 << death->intensity))) {
+                AnimDeathPlugin_t* info = (AnimDeathPlugin_t*)list->entries[candidates[i]].data;
+                candidates[kept] = candidates[i];
+                total += info->weight;
+                weights[kept++] = info->weight;
+            }
+        }
+        if (!kept || !total) {
+            DebugMsg("ANIM WARNING***\nBullet: %d, Posture: %d, Location: %d, Intensity: %d\nEND OF WARNING***\n",
+                     death->bullet, death->posture, death->location, death->intensity);
+            kept = 1;
+            candidates[0] = 0;
+        }
+        if (kept == 1) {
+            pick = 0;
+        } else {
+            unsigned int r = rand() % total;
+            unsigned int sum = 0;
+            pick = 0;
+            while (r >= sum + weights[pick])
+                sum += weights[pick++];
+        }
+        chosen = (AnimDeathPlugin_t*)list->entries[candidates[pick]].data;
+        death->result = 0;
+        if (chosen->results && (unsigned int)(rand() % 100) < chosen->chance) {
+            int bit = 0;
+            while (!(chosen->results & (1 << bit)))
+                bit++;
+            death->result = bit + 1;
+        }
+        AnimChanStartAnim(header, channel, list->entries[candidates[pick]].file, list->entries[candidates[pick]].id, state, user, 1.0f);
+        break;
+    }
+    case 1:
+    case 2:
+        break;
+    }
+    return 0;
+}
 
 // Inferred: the turn state's memory (the started channel, the frame step,
 // the remaining and total move time, whether to face the target, whether a

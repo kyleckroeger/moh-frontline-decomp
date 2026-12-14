@@ -1068,3 +1068,8 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   It does nothing for a pointer to a global (row 92). research/notes/resetshell-row73.md.
 - **When the replay has a spill sweep, pick the spill by the smallest refs/degree** (same run): with that, sim and compiler
   agreed on every node of row 92, so index and degree hypotheses are exact there.
+- **A dead `li i,0` in a counted loop's preheader: reuse one counter variable across the passes** (mAR, row 37 death_cb, 5 -> 0,
+  landed). Pass after pass over one list written `for (i = 0, kept = 0; i < count; i++) ...; count = kept;` makes index and counter
+  later webs of named locals; value numbering then merges their two zeros and the dead index init disappears before
+  scheduling. With a fresh counter variable per pass it stays and takes a schedule slot. The index must be zeroed first.
+  research/notes/death-cb-row37.md.

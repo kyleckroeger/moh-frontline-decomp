@@ -23,7 +23,7 @@ out. Unless the row is listed below as needing the merge, merging a file changes
 | 3 | bsbifunc.cpp (0x8001e0f8-0x80034d2c, 93,236 B) | 67 (mG counted 86 incl. data) | 51 DisplayHint (400, 6); 89 BIFunc_PlayerScreenFlash (388, 39, decision); 90 DoTargetCheck (540, LANDED 12-12 into bsbifunc_targetsearch) | 0 (every row is blocked in-function) | Run C (20 units incl. `__sinit`) is staged in scratch/loop11/mG/merge.patch. It waits on research/data/bif_crc_array.cpp line 8 (maintainer) and now on tA's placed pool runs (br, a11e377a). Runs A/B are split by rows 90 and 89. The merge is consolidation and port value, not code. |
 | 4 | objcreate.cpp (0x8003bf70-0x80040c6c) | 16 | none (18 and 76 LANDED 12-13, loop15 mAN) | 0 | Done. |
 | 5 | AIFilter.cpp (0x8005a410-0x8005de58) | 21 | none: 29 GetClosestWaypointByType LANDED 12-12 (loop14 mAI, unit AIFilter_visit); 22 ChooseCoverPointByType LANDED 12-07 (loop13 mV2, unit AIFilter_runaway) | 0 | Both rows landed. |
-| 6 | anim_callback.cpp (0x8005de58-0x800609a0) | 5 | 37 death_cb (1,064, 5; draft NOCOMPILE at HEAD); 59 aim_cb LANDED 12-07 (loop13 mAE, unit anim_callback_aim) | 0 | Pre-RA preheader order (37). |
+| 6 | anim_callback.cpp (0x8005de58-0x800609a0) | 5 | none (37 LANDED 12-13, loop15 mAR, unit anim_callback_init; 59 LANDED 12-07, loop13 mAE, unit anim_callback_aim) | 0 | Done. |
 | 7 | path.c (0x8010acd4-0x80110160) | 11 | none (rows 28 and 30 landed 12-13, loop15 mAJ) | 0 | Every function is matched; the fragments still hold separate views of the same structs. |
 | 8 | dmcluster.cpp (0x800f4e98-0x800f5860) | 2 | 46 LANDED 12-13 (loop15 mAL, dmcluster_init); 74 DMClusterSkelTraverseHeirarchy (604, 6, NOCOMPILE at HEAD) | 0 | dmcluster_init now starts at the file's first function. |
 
@@ -87,7 +87,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 | 30 | PATHI_eventstart | 2,296 | path.c | 0 | - | LANDED 12-13 (loop15 mAJ) into unit path_restore. |
 | 31 | _AnimTranDoTransition | 1,740 | animtran.cpp | 185 | C | GPR colouring. |
 | 32 | CCDBVolBox::TestCollision(CTriangle) | 3,856 | cdbgeom.cpp | 0 | - | LANDED 12-13 (loop15 mAO) into unit cdbgeom_volbox_line. |
-| 37 | CAnimCallbacks::death_cb | 1,064 | anim_callback.cpp | 5 / NOCOMPILE | C | Pre-RA order in two filter-loop preheaders. |
+| 37 | CAnimCallbacks::death_cb | 1,064 | anim_callback.cpp | 0 | - | LANDED 12-13 (loop15 mAR) into unit anim_callback_init. |
 | 41 | CQuaternion::Multiply | 164 | quaternion.cpp | 0 | - | LANDED 12-12 (loop14 mAH) into unit quaternion. |
 | 44 | YUV_WriteRow | 620 | swvideodisplaylist.cpp | 0 | C | LANDED 12-07 (loop13 mR2) into unit swvideodisplaylist. |
 | 45 | CVolBox::TestCollision(CVolCapsule) | 2,308 | box.cpp | 86 | C | Scheduling plus the operand-rank/projection forms. |

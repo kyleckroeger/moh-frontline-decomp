@@ -180,6 +180,7 @@ In each of these the original keeps a variable, copy or instruction that our sou
 - **Sources:** scratch/loop5/fitA2/notes.md, scratch/loop8/tC/notes.md.
 
 ### 37 CAnimCallbacks::death_cb (anim_callback.cpp, 1,064 B)
+- **LANDED 2026-12-13 (loop15 mAR)** into unit anim_callback_init; how it closed: research/notes/death-cb-row37.md. The text below is history.
 - **Score:** 5 (blind 5), research/drafts/death_cb.8005fb58.cpp. The colours match.
 - **Why:** The instruction order in two filter-loop preheaders differs.
   - Both blocks are rescheduled post-RA, and ties keep input order, so the difference is pre-RA.
