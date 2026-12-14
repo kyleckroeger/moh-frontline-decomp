@@ -1148,3 +1148,43 @@ local's temps are numbered at its use; CSE-web loads as ordered locals) goes to 
 
 mAH2 done 12-13 (no landing): row 23 stays 15 after about 67,000 climb steps; row 46 not tried. Run 7 is ended.
 Open for the maintainer: (ey), and the push.
+
+Rulings (maintainer, 2026-12-13): (ey) ACCEPTED, row 90 stays landed (docs/Remaining.md). Push approved. Plan to be
+reshaped and agents started: run 8 below.
+
+## Run 8 (loop15, 2026-12-13)
+
+**Why the shape changes.** Runs 6 and 7 landed nine rows. Run 7's nearest-row passes (6, 18, 5, 37, 51, 74, 23) were
+all dry: a low score there means one unexplained compiler step, not nearly done. The gains came from (a) rows whose
+structure was still moving, (b) copying a landed sibling's source shape, (c) removing invented named locals (row 31:
+146 -> 30), and (d) replaying the allocator to learn the required order, then finding the spelling (rows 41, 77, 59).
+So run 8 picks rows by bytes and untried lever, not by score.
+
+| Agent | Rows (bytes, score) | Lever |
+| --- | --- | --- |
+| mAJ | 30 PATHI_eventstart (2,296, 160), 28 PATHI_seeknextnode (908, 64) | (b)+(c): path.c's landed functions as the style model for both; rewrite from the siblings instead of patching the drafts |
+| mAK | 65 _unpack_skel_frame (1,820, 149), 31 _AnimTranDoTransition (1,740, 30), 84 DMMorphBlendDisplayLists (1,260, 222) | (c): mAB2's removal of named locals, never tried on 65 and 84 |
+| mAL | tool first, then 45 box TestCollision (2,308, 45), 75 SNDVOICEI_alloc (1,700, 44), 46 _matrix_rot_yzx (1,016, 62) | (d): generalise scratch/loop14/mAH2/gclimb.py into a form climber guided by allocator colour hits, not line count |
+| mAM | 86 RenderSystem (4,532, 191) | (d): row 41's temp-numbering rule on setup block 2, the rotate block and the quad |
+
+Queue for freed slots: mAN rows 18, 76, 79 (CreateDestructable, CreateDumpObject, CPathNodeList ctor: 5,584 B, all
+object construction through placement new, so one finding may serve several); mAO row 32 triangle TestCollision (3,856,
+437). Not in this run: 5, 6, 23, 37, 51, 74, 26, 73, 82, 89, 92, 67, unless a new rule explains their known blocker.
+
+**Agent brief.** Launch line: "Read the Run 8 section of research/plans/port-first.md and follow it as agent NAME."
+1. Read AGENTS.md, this section, docs/Remaining.md (accepted and declined forms), research/notes/matching-rules.md,
+   research/notes/parallel-protocol.md (the "Current" paragraphs), research/tools/alloc/README.md, then your rows'
+   queue notes, draft notes and the newest scratch notes they cite. Don't repeat what those list as tried.
+2. Work only in scratch/loop15/NAME/ (SCRATCH_WORK=scratch/loop15/NAME). Outside the lock write nothing in src/,
+   config/, include/, docs/, progress/, research/ or build/. Keep notes.md there current as you go.
+3. Four agents share 8 cores and about 10 GB: at most 2 busy processes each, scripts under `(ulimit -v 3000000;
+   timeout ...)`, `ninja -j4` at most. Stop only processes you started, by pid; never pkill.
+4. Keep the arithmetic and behaviour of the original. A climb's result must be read and checked by hand. Use no
+   declined form; if a row needs a new kind of form, write it up as a question and don't land it.
+5. Land at score 0 with one_unit VERIFIED, under landlock.sh, through land.sh --agent NAME with explicit paths, as in
+   parallel-protocol.md. A better draft goes back the same way with its queue note. One lock holder at a time; always
+   release. Tag commits [loop15 NAME]. Agents must not push, amend, rebase or reset, and must not edit this file.
+6. Stop after about 3 hours, or one hour with no landing, no better draft and no new mechanism. Final report: commits
+   and bytes, scores before and after, what was ruled out, new rules, questions.
+
+The coordinator pushes, fills freed slots from the queue, and relaunches a lane once, only if it made progress.

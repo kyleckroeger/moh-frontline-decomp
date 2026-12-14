@@ -226,8 +226,8 @@ with a scoring-harness padding array. It waits for a player.cpp merge (multiplay
 - The `GelziabarStone : dwi::IVisitor<ISceneNode>` stub in player.cpp, attested only by its RTTI name strings, as a
   linker-stripped stub for a class the original attests.
 - As an interim draft form only (not landable until proven): BSFileReadClass's final loop in an inline helper.
-- Kept declined: DrawTextCentered's second inline body, PlayerScreenFlash's by-value operator=, DoTargetCheck's
-  identity Copy().
+- Kept declined: DrawTextCentered's second inline body, PlayerScreenFlash's by-value operator=, an
+  identity Copy() (DoTargetCheck landed 2026-12-12 without one, see the 2026-12-13 ruling).
 
 **Rulings (maintainer, 2026-12-05: "go with your suggestions", tier A/B/C questions):**
 - Rotate (row 23): a per-function rewrite of its BuildRot copy is accepted (UpCross precedent), on the landing
@@ -238,10 +238,16 @@ with a scoring-harness padding array. It waits for a player.cpp merge (multiplay
   as box.cpp's inline fabs helper).
 - DoTargetCheck (row 90): a constructor that writes through a cast of `this` would be accepted only if one body
   serves every user of the class. Re-checked 12-05: that body on CAIFilterRealPosition(CVector3) makes the landed
-  AIFilter_queries lose ("Linked source sections differ"), so it is not the original constructor; row stays open.
+  AIFilter_queries lose ("Linked source sections differ"), so it is not the original constructor. Landed 2026-12-12 with the
+  constructor untouched (next ruling).
 - _AnimTranDoTransition (row 31): scores use the landed FindTransition body (185); the 177 draft carried a second
   FindTransition body, which is the declined second-inline-body family.
 - Better scratch drafts copied back (12-05): CreateDestructable 11 -> 2, CreateDumpObject 56 -> 30.
+
+**Ruling (maintainer, 2026-12-13):**
+- DoTargetCheck (row 90): its out-reference inline `ToFilterPosition` is accepted. It performs the conversion the
+  original performs (`CVector3` to filter position) into a local the original also never reads, and adds no storage or
+  code. An identity copy stays declined.
 
 **Declined:**
 - Devices that add storage, slots or code only to steer registers: one-element
@@ -255,7 +261,7 @@ with a scoring-harness padding array. It waits for a player.cpp merge (multiplay
 - Dead branches with logic inside a real function to place a string (TLT_LoadLevelContentsFile, which landed 2026-11-30 without one: a stripped gap function places the string).
 - Hand-written vtable stores after placement new.
 - Different bodies for the same inline in different fragments (DrawTextCentered, FlagAsOccupied).
-- An identity `Copy()` to keep dead stack copies (DoTargetCheck), and a by-value `operator=`
+- An identity `Copy()` to keep dead stack copies, and a by-value `operator=`
   only to move slots (PlayerScreenFlash).
 
 **Accepted by the maintainer (2026-11-13), was on hold:** gap functions with logic, where a unit
