@@ -323,6 +323,7 @@ In each of these the original keeps a variable, copy or instruction that our sou
 - **Sources:** scratch/loop6/iv/notes.md, scratch/loop4/on4/notes.md, scratch/loop7/dG/notes.md.
 
 ### 84 DMMorphBlendDisplayLists (dmmorph, 1,260 B)
+- **Exact form waiting for a ruling (2026-12-13, loop15 mAS):** 0 with a no-op cast through 64 bits in the weight loop's test, research/drafts/pending/DMMorphBlendDisplayLists.u64cast.cpp; the question is in research/notes/dmmorph-blend-row84.md.
 - **Score:** 2 (2026-12-13, loop15 mAK; was 222), research/drafts/DMMorphBlendDisplayLists.800f712c.cpp. Registers are exact; only the weight loop's `cmplw j,count; blt` is left (item 1 below; item 2 is solved). See research/notes/dmmorph-blend-row84.md.
 - **Why:** Two structural issues.
   1. The inner weight loop is non-CTR in the original, with a 32-bit `cmplw`. Every 32-bit counter spelling becomes a CTR loop. `unsigned short j` gives the shape plus a stray clrlwi.

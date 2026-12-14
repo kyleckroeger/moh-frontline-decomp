@@ -1102,3 +1102,8 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   a late number, so it pops last. `unsigned short count` gives the same code but a user local that pops early.
 - **Two fields of one record read for a call: pass the record to a small helper** (same row, 4 -> 0): swaps the scratch registers of the
   element's address and its first field.
+- **A round trip through a 64-bit type leaves a copy the IR doesn't propagate** (mAS, row 84, question, not landed):
+  `(unsigned long)(unsigned long long)j` becomes `mr t,j` at code generation. Loop passes see a different register (no CTR
+  conversion); backend copy propagation removes the `mr` later. Every other copy or wrapper is gone before the loop pass.
+- **A literal bound to a `const T&` parameter is an object of T's size in .sdata** (same row: the 1-byte @497); a string's
+  character (`""[0]`) lands in .sdata2 instead.

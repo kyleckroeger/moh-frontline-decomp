@@ -252,7 +252,7 @@ void DMMorphBlendDisplayLists(DMRenderObject_T* object) {
         prim = (char*)last;
     }
     while (buffer->m_used & 31) {
-        Append<char>(buffer, ""[0]);
+        Append<char>(buffer, 0);
     }
     object->dlSize = buffer->m_used;
 }

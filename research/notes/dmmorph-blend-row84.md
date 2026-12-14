@@ -6,7 +6,8 @@ What closed it, in order (structure first, then the allocator replay):
 2. `end = base->data + size * 32` before `prim = base->data` (data read twice).
 3. Each sum adds `(short)(delta * weight)`, not `(int)`. Blind order 170 -> 4.
 4. `weights[j]` instead of a walked pointer (193 -> 185), the weight passed by value to a vector inline (173).
-5. `Append<char>(buffer, ""[0])`: a `const T&` helper gives the padding store's operand order (172).
+5. `Append<char>(buffer, 0)`: a `const T&` helper gives the padding store's operand order (172). The literal bound to the reference is the
+   original's 1-byte object @497 in .sdata; mAK's `""[0]` put it in .sdata2, which the pool check refuses (corrected by mAS).
 6. Degree replay: the first sum's conversion needed a lower number. `AddScaled(vertex.pos, mesh->positions[index->pos], ..)` with the pointer
    computed at each call gives it (38); `vertex.attr` stored first (24).
 7. `morph` and `next` are caller locals, `next` (declared first) passed by reference; `morph->weights[i]` unnamed; the first fabs kept in a
@@ -19,3 +20,20 @@ Tried for the loop, all CTR or extra code: `j < count` in every integer type pai
 body, step, test or bound in inlines (single-return, two-return, with side effects); goto, while, for(;;) and do-while; `total = count + 1` with
 `j < total - 1` in 7 x 4 types. `j + 1 < total` is not converted but keeps one addi (68 lines). The conversion's conditions are in
 matching-rules.md, "Counted-loop (CTR) conversion".
+
+## An exact form, waiting for a ruling (2026-12-13, loop15 mAS)
+
+`for (unsigned long j = 0; (unsigned long)(unsigned long long)j < count; j++)` scores 0, and units dmmorph_buffers and dmmorph are VERIFIED
+with it: research/drafts/pending/DMMorphBlendDisplayLists.u64cast.cpp (landing steps in its head). Not landed.
+
+Why it works: the IR keeps the round trip through 64 bits, code generation turns it into `mr t,j`, so the compare's operand is not the
+stepped register and the loop pass doesn't convert the loop. Copy propagation then removes the `mr`. No code or storage is added.
+`(long long)` does the same, and so does an inline `Less(unsigned long long a, unsigned long n) { return (unsigned long)a < n; }`.
+
+**Question for the maintainer:** is a no-op cast through 64 bits acceptable?
+- For: no code, no storage, same behaviour; close to the accepted no-op int cast in an index.
+- Against: it only steers the compiler, and nobody would write it for a reason of their own. The original's loop was something else.
+
+Also tried (about 130 spellings): every other cast, wrapper, class or declaration form is converted to CTR or adds code; `&&`/`||` forms
+that test twice leave one branch more; an `unsigned long long j` gives 7 lines or more. A survey of the game's code found no other
+call-free, single-exit counted loop left as `cmplw; blt`, so there is no landed sibling to copy (scratch/loop15/mAS/survey.txt).
