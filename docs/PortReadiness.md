@@ -753,7 +753,7 @@ The port's source-list generator needs one generated file, not a crawl of the re
   BSP, dynamic mesh, UIStudio, AEMS and EA sound banks, shape files, fonts, BPD property data,
   weapon parameters and the BIF table. Records that hold a runtime class image get a plain record
   struct for the port to convert at load (`CVolBoxRecord`, `CTextureRecord`, `CMSHMatBinRecord`,
-  `CCPTMatBinRecord`, `CPartBinRecord`, `CDMeshVertexRecord`). The BIF function slot is reached
+  `CCPTMatBinRecord`, `CPartBinRecord`, `CDMeshListRecord`). The BIF function slot is reached
   only through `GAME_BIF_FUNCTION`/`GAME_SET_BIF_FUNCTION`. Some views are left; they wait on
   run-time headers (disc-formats.md "Item 3 status").
 - PC hazards: `research/notes/pc-hazards.md` (decision (ai), 2026-12-06) is the one list of

@@ -3404,3 +3404,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-14 [cleanup cB] debug_prof.cpp: 3 units -> 1, same mode as the main fragment; .sdata2 (220 B) owned; three __declspec(weak) definitions replaced by plain inline ones.
 - 2026-12-14 [cleanup cA] animmorph.cpp 2 units -> 1, .sdata2 owned; AsAnimMorph declared in CAnimMorph.h, defined __declspec(weak) first in the file (the animskinned.cpp form).
 - 2026-12-14 [cleanup cB] decal.cpp: 3 units -> 1, same mode as the main fragment; .sdata2 (24 B) owned. The fragments' int IsVisible/IsDrawEnabled would have added two slots to the manager's table: they return bool.
+- 2026-12-14 [cleanup cA] dmesh.cpp 5 units -> 1 (-inline auto,deferred, RTTI; every section owned, about 900 B of data gained); the __declspec(weak) copies became ordinary inline members; CDMeshVertexRecord was a display-list record (CDMeshListRecord now; the port's loader uses the old name).

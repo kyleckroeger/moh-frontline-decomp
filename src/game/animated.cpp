@@ -148,7 +148,7 @@ void CAnimated::InitClass() {
 
 void CAnimated::Init(CAnimObject* object, unsigned short) {
     m_mesh = 0;
-    m_render.parts = 0;
+    m_render.partCount = 0;
     AnimChanInitChannels(&m_header, m_channels);
     AnimStInitStructure(&m_stateMachine);
     m_animObject = object;

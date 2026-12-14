@@ -365,20 +365,22 @@ class PoolReferences(unittest.TestCase):
 
 
 class ZeroFillPoolReferences(unittest.TestCase):
-    """dmesh_bins links its zero GXColor initializer to an entry of the .sbss2 pool."""
+    """A pooled .sbss2: dmesh's zero GXColor initializer linked to the original's copy instead of placed by the unit."""
 
     @classmethod
     def setUpClass(cls):
-        path = ROOT / 'build/reconstruction/units/dmesh_bins/compiled.o'
+        path = ROOT / 'build/reconstruction/units/dmesh/compiled.o'
         if not path.exists():
             raise unittest.SkipTest('Run reconstruct.py first')
         cls.original_path, cls.original = load_target()
-        cls.unit = json.loads((CONFIG / 'dmesh_bins.json').read_text())
+        cls.unit = json.loads((CONFIG / 'dmesh.json').read_text())
         cls.compiled = path.read_bytes()
+        # dmesh places its .sbss2; the same unit with the section pooled is the case under test.
+        cls.unit['sections'] = [m for m in cls.unit['sections'] if m['name'] != '.sbss2']
+        cls.unit['pooled_sections'] = ['.sbss2']
+        cls.unit['pool_references'] = [{'section': '.sbss2', 'offset': 0, 'size': 4, 'address': '0x80351cc8'}]
 
     def test_zero_fill_item_links_to_the_original_address(self):
-        self.assertEqual(self.unit['pool_references'],
-                         [{'section': '.sbss2', 'offset': 0, 'size': 4, 'address': '0x80351cc8'}])
         validate_units(self.original, [self.unit])
         check_pool(self.original, Elf32(self.compiled), self.unit)
         obj = Elf32(strip_objects(self.compiled, self.unit))

@@ -4,7 +4,7 @@
 // From the original: the record names (DMRenderObject_T, DMGeometryState_T, DMClusterObject_T, DMGeomPartData_T,
 // DMMorphObject_T) come from the mangled names of the DM functions that take them. Everything else is inferred:
 // the members as their own files lay them out (dmrender.cpp the render record with the geometry state at +0x14,
-// dmgeom.cpp the geometry state, dmcluster.cpp the cluster record, dmmorph.cpp the morph record). The light directions and colours are CVector4
+// dmgeom.cpp the geometry state and the part list, dmcluster.cpp the cluster record, dmmorph.cpp the morph record). The light directions and colours are CVector4
 // arrays of 3 and 4 (the CAnimSkinned/CAnimMorph constructors build them at +0xd8 and +0x108 with
 // __ct__8CVector4Fv); dmrender.cpp's own views of them (a four-float record and a double pair) are its spellings.
 // Sizes: render 0x260 (CAnimated +0xa40..+0xca0 holds one), geometry state 0x24, cluster 0x10.
@@ -22,8 +22,12 @@ struct DMGeometryState_T {
     unsigned char nodes[32];
 };
 
+// One listed part: its index in the mesh and its blended display list, when dmmorph.cpp made one (dmgeom.cpp clears
+// both). dmesh.cpp draws the list in place of the mesh's own.
 struct DMGeomPartData_T {
-    unsigned char data[256];
+    unsigned short part;
+    unsigned short listSize;
+    void* list;
 };
 
 struct DMClusterObject_T {
@@ -56,8 +60,8 @@ struct DMRenderObject_T {
     CVector4 lights[3];                     // +0xd8: camera-space light directions
     CVector4 colors[4];                     // +0x108: the three light colours, then the ambient
     unsigned char field148[8];
-    void* parts;                            // +0x150
-    DMGeomPartData_T partData;
+    unsigned long partCount;                // +0x150
+    DMGeomPartData_T partData[32];
     DMClusterObject_T* cluster;             // +0x254
     DMMorphObject_T* morph;
     int field25C;

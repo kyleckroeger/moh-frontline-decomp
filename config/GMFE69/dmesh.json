@@ -18,14 +18,14 @@
     "on",
     "-O4,p",
     "-inline",
-    "auto",
+    "auto,deferred",
     "-pragma",
     "cats off",
     "-pragma",
     "inline_max_total_size(6300)",
     "-nosyspath",
     "-RTTI",
-    "off",
+    "on",
     "-str",
     "reuse,readonly",
     "-use_lmw_stmw",
@@ -34,6 +34,7 @@
     "on"
   ],
   "include_dirs": [
+    "include/dolphin-sdk",
     "include/dolphin-sdk/libc",
     "include"
   ],
@@ -42,8 +43,8 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x800f6180",
-      "size": 2976,
+      "address": "0x800f5860",
+      "size": 5464,
       "type": 1
     },
     {
@@ -54,28 +55,46 @@
     },
     {
       "name": "extab",
-      "address": "0x8000f8a0",
-      "size": 80,
+      "address": "0x8000f860",
+      "size": 152,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 104,
+      "linked_size": 176,
       "stripped_objects": [
-        "@306",
-        "@393",
-        "@402"
+        "@473",
+        "@603",
+        "@804"
       ]
     },
     {
       "name": "extabindex",
-      "address": "0x80016580",
-      "size": 120,
+      "address": "0x80016538",
+      "size": 204,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 156,
+      "linked_size": 240,
       "stripped_objects": [
-        "@307",
-        "@394",
-        "@403"
+        "@474",
+        "@604",
+        "@805"
+      ]
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8017a720",
+      "size": 199,
+      "type": 1
+    },
+    {
+      "name": ".data",
+      "address": "0x8018b580",
+      "size": 312,
+      "type": 1,
+      "linked_offset": 0,
+      "linked_size": 368,
+      "stripped_objects": [
+        "__vt__10CRenderBin",
+        "__vt__15CUcodeRenderBin"
       ]
     },
     {
@@ -85,10 +104,28 @@
       "type": 8
     },
     {
-      "name": ".sdata2",
-      "address": "0x803511a8",
-      "size": 7,
+      "name": ".sdata",
+      "address": "0x8034e390",
+      "size": 68,
       "type": 1
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034ed88",
+      "size": 20,
+      "type": 8
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x803511a0",
+      "size": 22,
+      "type": 1
+    },
+    {
+      "name": ".sbss2",
+      "address": "0x80351cc8",
+      "size": 4,
+      "type": 8
     }
   ],
   "functions": [
@@ -103,6 +140,60 @@
       "address": "0x800f6ce8",
       "size": 56,
       "binding": 0
+    },
+    {
+      "name": "__dt__12CDMRenderBinFv",
+      "address": "0x800f5860",
+      "size": 108,
+      "binding": 2
+    },
+    {
+      "name": "IsUsed__12CDMRenderBinFv",
+      "address": "0x800f5f04",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "Link__12CDMRenderBinFP7CDmaTagR10CDmaPacket",
+      "address": "0x800f5f0c",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "Render__8CPartBinFR10CDmaPacketPv",
+      "address": "0x800f58cc",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "Link__8CPartBinFP7CDmaTagR10CDmaPacket",
+      "address": "0x800f5930",
+      "size": 1492,
+      "binding": 1
+    },
+    {
+      "name": "Render__5CPartFR10CDmaPacketPv",
+      "address": "0x800f5fb0",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "Link__9CRemapBinFP7CDmaTagR10CDmaPacket",
+      "address": "0x800f5fb8",
+      "size": 380,
+      "binding": 1
+    },
+    {
+      "name": "Render__9CRemapBinFR10CDmaPacketPv",
+      "address": "0x800f6134",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Init__8CPartBinFv",
+      "address": "0x800f6168",
+      "size": 24,
+      "binding": 1
     },
     {
       "name": "Draw__6CDMeshFR12CDrawContextP16DMRenderObject_T",
@@ -157,45 +248,81 @@
       "address": "0x800f6ab0",
       "size": 108,
       "binding": 2
+    },
+    {
+      "name": "__dt__14CFinishPartBinFv",
+      "address": "0x800f6d5c",
+      "size": 92,
+      "binding": 2
+    },
+    {
+      "name": "__ct__9CRemapBinFv",
+      "address": "0x800f6d20",
+      "size": 60,
+      "binding": 2
     }
   ],
   "externals": {
     "CharSkelGetJointByName__FP10CharSkel_tPc": "0x800693dc",
     "DCStoreRange": "0x801118b4",
+    "DCStoreRangeNoSync": "0x80111918",
     "DebugMsg__FPCce": "0x80018c88",
     "FindTexture__12CTexturePackFPc": "0x800828b4",
+    "GXCallDisplayList": "0x8012ff14",
+    "GXClearVtxDesc": "0x8012b554",
+    "GXCopyDisp": "0x8012cf78",
+    "GXGetProjectionv": "0x80130134",
+    "GXInitLightColor": "0x8012d39c",
+    "GXInitLightPos": "0x8012d370",
+    "GXInvalidateVtxCache": "0x8012bc6c",
+    "GXLoadLightObjImm": "0x8012d3c4",
+    "GXLoadNrmMtxImm": "0x801302a4",
+    "GXLoadPosMtxIndx": "0x80130274",
+    "GXSetAlphaCompare": "0x8012f4e4",
+    "GXSetArray": "0x8012bbe0",
+    "GXSetBlendMode": "0x8012fa78",
+    "GXSetChanAmbColor": "0x8012d50c",
+    "GXSetChanCtrl": "0x8012d828",
+    "GXSetChanMatColor": "0x8012d674",
+    "GXSetColorUpdate": "0x8012fb7c",
+    "GXSetCopyClear": "0x8012cccc",
+    "GXSetCullMode": "0x8012c63c",
+    "GXSetFog": "0x8012f7c8",
+    "GXSetNumChans": "0x8012d7dc",
+    "GXSetNumTevStages": "0x8012f794",
+    "GXSetNumTexGens": "0x8012bf4c",
+    "GXSetProjection": "0x8012ff84",
+    "GXSetProjectionv": "0x80130058",
+    "GXSetTevOp": "0x8012ee78",
+    "GXSetTevOrder": "0x8012f5b8",
+    "GXSetTexCoordGen2": "0x8012bc7c",
+    "GXSetVtxAttrFmt": "0x8012b5a0",
+    "GXSetVtxDesc": "0x8012b08c",
+    "GXSetZCompLoc": "0x8012fc74",
+    "GXSetZMode": "0x8012fbfc",
     "InitClass__7CMatrixFv": "0x80090b78",
     "Init__10CRenderBinFv": "0x80073b2c",
     "IsUsed__10CRenderBinFv": "0x80073b84",
+    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket": "0x80076e20",
     "Link__15CUcodeRenderBinFP7CDmaTagR10CDmaPacket": "0x80076e14",
+    "Load__8CTextureFR10CDmaPacketP11CRenderList": "0x80082a60",
+    "PPCSync": "0x80110190",
+    "PSMTXIdentity": "0x80116bb0",
+    "PSMTXInvXpose": "0x80116bdc",
     "Register__11CRenderListFR10CRenderBin": "0x800f127c",
     "Render__10CRenderBinFR10CDmaPacketPv": "0x80076e18",
     "Render__11CRenderListFR10CRenderBinPv": "0x800f1168",
     "__as__7CMatrixFRC7CMatrix": "0x80090b34",
     "__construct_array": "0x8013834c",
-    "__ct__9CRemapBinFv": "0x800f6d20",
     "__destroy_arr": "0x801382d4",
     "__dl__FPv": "0x8001ca2c",
     "__dt__10CRenderBinFv": "0x80074290",
-    "__dt__12CDMRenderBinFv": "0x800f5860",
-    "__dt__14CFinishPartBinFv": "0x800f6d5c",
     "__dt__15CUcodeRenderBinFv": "0x80074304",
     "__register_global_object": "0x801381bc",
     "__vt__10CRenderBin": "0x80183c5c",
-    "__vt__12CDMRenderBin": "0x8018b5cc",
-    "__vt__14CFinishPartBin": "0x8018b69c",
     "__vt__15CUcodeRenderBin": "0x80183c40",
-    "__vt__5CPart": "0x8018b5fc",
-    "__vt__8CPartBin": "0x8018b668",
-    "__vt__9CRemapBin": "0x8018b630",
-    "_finish_draw": "0x8034e390",
-    "_finish_draw_weapon": "0x8034e391",
-    "_remap_next": "0x8034ed8c",
-    "_renderList": "0x8034ed88",
-    "g_FarPlane": "0x8034ed98",
-    "g_NearPlane": "0x8034ed94",
     "g_bInMultiplayerMode": "0x8034eca5",
-    "g_pFog": "0x8034ed90",
+    "g_screen": "0x80196ac0",
     "memcpy": "0x800094f8",
     "s_ClassInit__7CMatrix": "0x8034eab0",
     "stricmp": "0x80151ab8"
@@ -203,67 +330,23 @@
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [
-    "_finish_draw",
-    "_finish_draw_weapon",
-    "_remap_next",
-    "_renderList",
-    "g_FarPlane",
-    "g_NearPlane",
-    "g_pFog"
-  ],
+  "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
-    "_finish_draw",
-    "_finish_draw_weapon",
-    "_remap_next",
-    "_renderList",
-    "g_FarPlane",
-    "g_NearPlane",
     "g_bInMultiplayerMode",
-    "g_pFog",
     "s_ClassInit__7CMatrix"
   ],
   "original_file": "dmesh.cpp",
   "original_file_index": 9689,
   "weak_duplicates": [
     "Init__10CRenderBinFv",
+    "IsUsed__10CRenderBinFv",
+    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket",
     "Link__15CUcodeRenderBinFP7CDmaTagR10CDmaPacket",
     "Render__10CRenderBinFR10CDmaPacketPv",
     "__dt__10CRenderBinFv",
     "__dt__15CUcodeRenderBinFv",
+    "__vt__10CRenderBin",
     "__vt__15CUcodeRenderBin"
-  ],
-  "pooled_sections": [
-    ".rodata"
-  ],
-  "pool_references": [
-    {
-      "section": ".rodata",
-      "offset": 0,
-      "size": 10,
-      "address": "0x8017a75c"
-    },
-    {
-      "section": ".rodata",
-      "offset": 12,
-      "size": 10,
-      "address": "0x8017a768"
-    },
-    {
-      "section": ".rodata",
-      "offset": 24,
-      "size": 64,
-      "address": "0x8017a774"
-    },
-    {
-      "section": ".rodata",
-      "offset": 88,
-      "size": 11,
-      "address": "0x8017a7b4"
-    }
-  ],
-  "stripped_sections": [
-    ".data"
   ]
 }

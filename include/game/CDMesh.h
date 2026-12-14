@@ -10,8 +10,8 @@
 // Stored offsets (from the start of the file, relocated in place by CDMesh::Init unless flag 1
 // says it already was, all 32 bits): the skeleton references, the parts, the texture names,
 // the node table, its variants and part indices, the joint names and positions, and three
-// vertex-stream tables (+0x60, +0x68, +0x70). Each part's own offsets (its vertices, +0x34)
-// are relocated too. The parts are CPartBin images (a runtime class with a vtable, built in
+// vertex-stream tables (+0x60 positions, +0x68 normals, +0x70 texture coordinates). Each part's own
+// offsets (its display-list records, +0x34) are relocated too. The parts are CPartBin images (a runtime class with a vtable, built in
 // place by placement new); ruling 8 (Q7, disc-formats.md) declares the image below as the plain
 // CPartBinRecord, from which the PC builds native CPartBin objects at load.
 //
@@ -29,25 +29,25 @@ class CRenderList;
 class CPartBin;
 
 // The on-disc image of a CPartBin (0x38 bytes). The render-bin words and the vtable slot are
-// overwritten at load. Each vertex (18 bytes) starts with a file offset CDMesh::Init rebases.
+// overwritten at load.
 struct CPartBinRecord {
     unsigned int renderBin[7];         // CRenderBinData (links, tags, priority)
     unsigned int vtable;               // +0x1c
     int field20;
     unsigned long flags;               // +0x24 (0x100 on part 1: the mesh's flag 8)
     unsigned long texture;             // +0x28
-    unsigned long vertexCount;         // +0x2c
-    GAME_PTR32(char) vertices;         // +0x30
+    unsigned long listCount;           // +0x2c
+    GAME_PTR32(char) lists;            // +0x30: CDMeshListRecord, 18 bytes each
     GAME_PTR32(unsigned char) field34; // +0x34 rebased when set; target unknown
 };
-// A part's vertex (18 bytes, so 2-byte aligned): the first word is a file offset CDMesh::Init
-// rebases when set (target unknown); the rest is the vertex data the GPU reads as it is.
-// CDMesh::Init still rebases the word through an `unsigned long*` (indexing this record there
-// changes its register allocation); the PC converts the vertices from this record at load.
+// One display list of a part (18 bytes, so 2-byte aligned): CDMesh::Init rebases its file offset when set, and
+// CPartBin::Link (dmesh.cpp) loads the matrices it names and calls it.
 #pragma pack(push, 2)
-struct CDMeshVertexRecord {
-    GAME_PTR32(unsigned char) field00;
-    unsigned char data[14];
+struct CDMeshListRecord {
+    GAME_PTR32(void) list;
+    unsigned short size;               // +0x04: in 32-byte units
+    unsigned short matrixCount;
+    unsigned char matrices[10];        // +0x08: indices into the mesh's matrices, one per matrix slot
 };
 #pragma pack(pop)
 
@@ -84,11 +84,11 @@ public:
     GAME_PTR32(short) m_jointPositions;       // +0x50: three shorts each
     unsigned char unknown54[8];
     unsigned long m_count5c;
-    GAME_PTR32(char) m_data60;                // 6 bytes per entry
+    GAME_PTR32(char) m_data60;                // positions, 6 bytes each
     unsigned long m_count64;
-    GAME_PTR32(char) m_data68;                // 6 bytes per entry
+    GAME_PTR32(char) m_data68;                // normals, 6 bytes each
     unsigned long m_count6c;
-    GAME_PTR32(char) m_data70;                // 4 bytes per entry
+    GAME_PTR32(char) m_data70;                // texture coordinates, 4 bytes each
 };
 
 #endif

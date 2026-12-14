@@ -22,7 +22,7 @@
 // classes, functions and g_bEmptyList are named by the mangled symbols; the
 // list is the packet the bins write to (its cursor at +8, as in the bins'
 // views), and the layouts are inferred (the bin's link data as in
-// dmesh_cremapbin_ctor.cpp). Where the parts of the file read a list member as
+// game/CRenderBin.h). Where the parts of the file read a list member as
 // a different pointer type (the buffer as words, bytes or 16-byte entries),
 // the list has an anonymous union of the views. The bin's destructor (defined
 // elsewhere) is declared first so no table is emitted here.
@@ -46,10 +46,6 @@ struct RenderEntryView {
 
 /* Inferred: a render tag's link and data. */
 #include "game/CDmaTag.h"
-
-
-/* CRenderBin's non-polymorphic base (see dmesh_cremapbin_ctor.cpp): the
-   tag chain's last and first tags at +12 and +16. */
 
 
 #include "game/CRenderBin.h"

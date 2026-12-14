@@ -746,13 +746,11 @@ move, decision (f)). All includers VERIFIED.
   words (bsmessage's message groups; bsbifunc_soundoffset's sound type 11 and bank 12). bsmessage
   is on the header (its list locals `unsigned long*`, same code). bsbifunc_soundoffset reads it as
   `unsigned long*` too (`list + 1`, `list[0]`; same code as its old `PropertyListView`).
-- CDMesh vertices: game/CDMesh.h declares `CDMeshVertexRecord` (18 bytes under `#pragma pack(push,
-  2)`: `GAME_PTR32(unsigned char) field00`, the offset CDMesh::Init rebases with
-  `+= (unsigned long)this`, then 14 bytes of vertex data). dmesh.cpp keeps its `unsigned long*`
-  rebase: indexing the record there (either as `record + j` or `(record*)(vertices + j * 18)`)
-  changes Init's register allocation. Port hand-off: the PC converts the vertices from the
-  record at load (with the CPartBinRecord conversion), so that rebase never runs on a 64-bit
-  pointer. The six CDMesh.h includers VERIFIED.
+- CDMesh display lists: a part's 18-byte records (`#pragma pack(push, 2)`) are `CDMeshListRecord` in game/CDMesh.h: the
+  list's file offset, which CDMesh::Init rebases with `+= (unsigned long)this`, its size in 32-byte units, a matrix count
+  and up to ten matrix indices. They were taken for vertices (`CDMeshVertexRecord`) until dmesh.cpp became one unit
+  (2026-12-14): CPartBin::Link reads the same array as display lists. Port hand-off: the PC converts the records at load
+  (with the CPartBinRecord conversion), so that rebase never runs on a 64-bit pointer.
 - Not moved: objcreate_thrown and player_mmg (both moved later by dB3, below).
 
 ### Property data (BPD): the last core views, 2026-12-06 [port dB2]
