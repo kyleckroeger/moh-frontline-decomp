@@ -1196,3 +1196,14 @@ smallest change that gives the original's registers shows where a compiler copy 
 for that copy first (a small helper call, an int/short/unsigned type), then treat the rest as declaration order. A right
 step may raise the line score, so judge it by the replay. Tools: scratch/loop15/mAJ/sim.py, nb.py; rules in
 matching-rules.md "Loop15 rules". mAN takes the slot: rows 18, 76, 79.
+
+mAM done 12-13: row 86 RenderSystem (4,532 B) LANDED (49d8fc39, new unit particlesystem_render), and mAK landed row 65
+_unpack_skel_frame (1,820 B, b5591f6f, into skelblend) and continues with 31 and 84 -> 97.97%. Both re-verified by the
+coordinator. New tool research/tools/alloc/blockreplay.py: for a block that is scheduled again after allocation, climb
+on the replay of that pass with the original's registers, not on lines.
+(ez) Coordinator decision (reversible): row 86's `Random` (short result from an unsigned short expression) and
+     `RandomFloat` (held in an unsigned short) replace the draft's redundant mask; no code or storage. Same family as
+     (dw), accepted 12-07. The inline_max_size pragma is on the accepted list.
+mAO takes the slot: row 32 triangle TestCollision. Queue after it, now that the replay tools exist (they were left out
+of run 8 for want of a lever): mAP rows 92 DrawFragCount (2,212, 25), 26 ARAM_alloc_node (712, 25), 73 ResetShell (860,
+16); mAQ rows 74 (604, 6), 23 Rotate (376, 15), 82 SweepAllExtents (800, 185), 89 PlayerScreenFlash (388, 39).
