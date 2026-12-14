@@ -1299,3 +1299,12 @@ identical, unit tests OK. Eight functions are left (9,436 B): seven have an exac
 Also open: (ff) row 46's reused floats. Coordinator leanings: accept (fg) and (fc), keep (ff); leave out (fh) and (fj);
 decline (fk) (undefined behaviour, a hazard for the port). Chore: row 84's and other changed drafts' play marks are from
 older text; re-prove in Dolphin whatever stays a draft.
+
+## Rulings and landings of 2026-12-14
+
+The maintainer answered run 8's questions with the coordinator's leanings (docs/Remaining.md, "Rulings (maintainer, 2026-12-14)"):
+(fg) and (fc) accepted, (ff) and (fl) kept, (fh), (fj) and (fk) declined. Landed by the coordinator: row 73 ResetShell (860 B,
+bcbe2216), row 6 TestCDBBranchNodeCollision<CLine3> (2,696 B, e3eccd4b), row 45 capsule TestCollision (2,308 B, c51d9798), row 82
+SweepAllExtents (800 B, a561170c). **99.32% -> 99.79% (1,411,628 / 1,414,572).** Four drafts are left, 2,772 B: row 84
+DMMorphBlendDisplayLists (1,260, 2 lines), 74 DMClusterSkelTraverseHeirarchy (604, 6), 5 SFILTER_unpackxalf (508, 1), 51
+DisplayHint (400, 6). Rows 51, 74 and 84 have declined exact forms in research/drafts/pending/: they need a different form.
