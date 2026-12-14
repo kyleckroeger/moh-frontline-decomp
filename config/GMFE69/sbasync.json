@@ -40,7 +40,7 @@
     {
       "name": ".text",
       "address": "0x801599ec",
-      "size": 2436,
+      "size": 3132,
       "type": 1
     },
     {
@@ -86,11 +86,24 @@
       "address": "0x80159e78",
       "size": 532,
       "binding": 1
+    },
+    {
+      "name": "SNDBANK_asyncload",
+      "address": "0x8015a370",
+      "size": 648,
+      "binding": 1
+    },
+    {
+      "name": "SNDBANK_asyncdone",
+      "address": "0x8015a5f8",
+      "size": 48,
+      "binding": 1
     }
   ],
   "externals": {
     "FILESYS_close": "0x80148cd0",
     "FILESYS_completeop": "0x80148a84",
+    "FILESYS_open": "0x80148c38",
     "FILESYS_opstatus": "0x801485b0",
     "FILESYS_read": "0x80148d7c",
     "SNDBANKI_asyncresolvepatch__FiP11TAGGEDPATCHPcPi": "0x80159954",
@@ -100,6 +113,7 @@
     "SNDPLATFORM_memalloc__Fii": "0x8016c600",
     "SNDSYS_add100hzclient": "0x801535bc",
     "SNDSYS_remove100hzclient": "0x801535f4",
+    "iSNDserveraddclient__FPFv_v": "0x801530e4",
     "iSNDserverremoveclient__FPFv_v": "0x80153110",
     "sndgs": "0x80340860"
   },
