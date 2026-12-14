@@ -3,7 +3,7 @@
 // From the original: __vt__7CVolBox (destructor, Create, TransformedCopy, the 13 TestCollision overrides of
 // IVolume, TestVisibility, GetExtents, then the CCSGVolume TestCollision IVolume doesn't declare, as
 // CVolSphere.h); those and GetWidth, GetDepth, SetWidth, SetDepth, SetHeight, SetCorners, SetBasis, SetCenter
-// and operator= are out of line (box_*.cpp). The constructor (an empty weak copy placed by compartment_volbox)
+// and operator= are out of line (box_*.cpp). The constructor (an empty weak copy placed by compartment.cpp)
 // is inline; EndianSwap is weak too and declared only (its body uses AnimObjFactory's file-private swap
 // helpers; that fragment places it). The views' inline operator new (DWI_alloc, flags 1024; the original
 // has no operator new symbol) is kept, as in CSprite.h.
@@ -93,8 +93,8 @@ public:
     float m_halfDepth;
     float m_halfHeight;
     // three members, not an array: `new (p) CVolBox` would construct an array (a weak CVector3 constructor copy and
-    // its cleanup record) where the original's AllocateBoxVolume has none (hA6, objcreate_volumes)
-    // 16-aligned in the original: a stack CVolBox realigns the frame to 16 (fiber, compartment_intersect)
+    // its cleanup record) where the original's AllocateBoxVolume has none (hA6, objcreate.cpp)
+    // 16-aligned in the original: a stack CVolBox realigns the frame to 16 (fiber, compartment.cpp)
     CVector3 m_basisX __attribute__((aligned(16)));  // +0x10
     CVector3 m_basisY;
     CVector3 m_basisZ;

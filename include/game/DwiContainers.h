@@ -78,7 +78,7 @@ public:
     // iterators by value): buddy.cpp's weak list<BuddyInfo> and pumhandler.cpp's
     // list<QueuedSubtitle> instances. The sentinel passed to link_range is computed from `this`
     // (+16, m_head) and link_range takes the tail from it: the original recomputes that address
-    // there (world_object's reserve<SRequest> keeps it in its own register; scene_list_reserve).
+    // there (world_object's reserve<SRequest> keeps it in its own register; scene.cpp).
     template <class I>
     list(int capacity, I first, I last, char* name)
         : m_count(0), m_capacity(capacity),
@@ -146,7 +146,7 @@ public:
         m_count++;
     }
     // insert links before pos (push_front's body; pumhandler.cpp appends with insert(end(), ...),
-    // which compiles differently from push_back's); returns the new node (scene_rmextents keeps
+    // which compiles differently from push_back's); returns the new node (scene.cpp keeps
     // the inserted extent's address)
     iterator insert(iterator where, const T& value) {
         list_node<T>* pos = where.m_node;
@@ -227,7 +227,7 @@ public:
             other.m_head.m_prev = &other.m_head;
         }
     }
-    // An insertion sort; no symbol, name and body inferred from scene_sweepall, which inlines and defines it
+    // An insertion sort; no symbol, name and body inferred from scene.cpp, which inlines and defines it
     // (decision (z3)).
     inline void sort();
     void reserve(int capacity, char* name) {

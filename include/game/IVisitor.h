@@ -3,7 +3,7 @@
 //
 // From the original: the name and the template argument (__vt__Q23dwi22IVisitor<10ISceneNode>, weak; the weak
 // destructor at 0x8001c030), the visitors' Visit overrides (MechanicCollisionChecker, CExplosion, CImpact).
-// Inferred: Visit's result type. bool: the caller tests it (scene_visit.cpp) and the overrides return one
+// Inferred: Visit's result type. bool: the caller tests it (scene.cpp) and the overrides return one
 // (AIFilter_visit.cpp's MechanicCollisionChecker::Visit); the views that said void only declare it.
 #ifndef GAME_IVISITOR_H
 #define GAME_IVISITOR_H

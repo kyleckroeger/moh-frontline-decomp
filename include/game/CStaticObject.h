@@ -8,10 +8,10 @@
 // original, so inline here: SetCollisionId, GetScriptObject, TriggerScriptEvent, both
 // AsStaticObject, IsDrawEnabled, GetAttachedLight,
 // AsWeaponObject, AsHierTankObject, IsFollowingPath (bodies as the placing fragments have them:
-// bsbifunc_mmg, bsbifunc_asweapon, soundschedule).
-// AsThrownObject's one weak copy is placed by bsbifunc_particle (after CParticleSystem::SetLocalToWorld):
+// bsbifunc.cpp, soundschedule).
+// AsThrownObject's one weak copy is placed by bsbifunc.cpp (after CParticleSystem::SetLocalToWorld):
 // declared here, defined __declspec(weak) there (decision (y)); likewise GetObjectType's (returns 0) in
-// static_obj_type, and SetScript's in objcreate_setscript_static, the fragments that place them (hA10).
+// static_obj_type, and SetScript's in objcreate.cpp, the files that place them (hA10).
 // Everything else is out of line in static_obj.cpp (0x800ae80c..0x800b2024); the parameter types
 // are the mangled names'. 0x280 bytes: staticobjfactory's `new CStaticObject[n]` passes element size 640 to
 // __construct_new_array (decision (am); CHierObject's own members start at +0x280, Tank_object's view).
@@ -89,13 +89,13 @@ public:
     virtual void ExitLightVolume(BPDLightVolume*);
     virtual BPDLightVolume* GetLightVolume();
     virtual void Init();
-    virtual void SetScript(BSObject*);  // weak: defined in objcreate_setscript_static, which places it (decision (y))
+    virtual void SetScript(BSObject*);  // weak: defined in objcreate.cpp, which places it (decision (y))
     virtual int GetObjectType() const;  // weak, returns 0: defined in static_obj_type, which places it (decision (y))
     virtual void TranslateFromScript(CVector3&, CVector3&, EBSEventEnum);
     virtual void RotateFromScript(CVector3&, CVector3&, EBSEventEnum);
     virtual void ScaleFromScript(float, float, EBSEventEnum);
     virtual void StartMotionPlayback(int, int, EBSEventEnum);
-    virtual CThrownObject* AsThrownObject(); // weak, returns 0: defined in bsbifunc_particle, which places it (decision (y))
+    virtual CThrownObject* AsThrownObject(); // weak, returns 0: defined in bsbifunc.cpp, which places it (decision (y))
     virtual CWeapon* AsWeaponObject() { return 0; }
     virtual CTankObject* AsHierTankObject() { return 0; }
     virtual void AttemptScriptMotionUpdate(float);
@@ -105,7 +105,7 @@ public:
     virtual void CommitAnimMotionUpdate();
     virtual void CommitPathMotionUpdate();
 
-    // Whether a script move or turn or an animation motion is running: no symbol, name inferred from scene_visit
+    // Whether a script move or turn or an animation motion is running: no symbol, name inferred from scene.cpp
     // (ExcludeCollision; ruling 11).
     bool IsMoving() const { return m_scriptMove || m_scriptTurn || m_animMove; }
     bool IsFollowingPath() const {

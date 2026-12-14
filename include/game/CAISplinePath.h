@@ -17,7 +17,7 @@ public:
     CAISplinePath();
     ~CAISplinePath();
     void GenerateTestSplinePath(const CAISplinePathManager&, unsigned long, const _aifilter_simple_v3*, bool);
-    // Inferred inlines (no symbols); defined by the files that use them (player_weapon; bsbifunc_mpprompt Expand).
+    // Inferred inlines (no symbols); defined by the files that use them (player_weapon; bsbifunc.cpp Expand).
     inline void Expand(float t, CVector3& out);
     inline void ExpandDerivative(float t, CVector3& out);
 

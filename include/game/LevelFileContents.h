@@ -67,8 +67,8 @@ struct TLTStringPair {
 // thrown-object and dump-object settings.
 struct TLTSettingsResource {
     TLTPair pair00;
-    TLTStringPair hudFont;                     // +0x08 (UserInterface_init)
-    TLTStringPair subtitleFont;                // +0x10 (pumhandler, UserInterface_timestamp)
+    TLTStringPair hudFont;                     // +0x08 (UserInterface.cpp)
+    TLTStringPair subtitleFont;                // +0x10 (pumhandler, UserInterface.cpp)
     TLTStringPair multiplayerFont;             // +0x18 (pumhandler)
     TLTStringPair easyFile;                    // +0x20 parameter files (bulletfactory,
     TLTStringPair normalFile;                  // +0x28  weaponfactory)
@@ -103,7 +103,7 @@ struct TLTLevelResource {
     TLTFloatPair fov;                          // +0x78 (mainloop)
     TLTFloatPair fovMultiplayer;
     TLTPair pair88;
-    TLTPair fogColor[3];                       // +0x90 (mainloop, bsbifunc_fog)
+    TLTPair fogColor[3];                       // +0x90 (mainloop, bsbifunc.cpp)
     TLTFloatPair fogNear;
     TLTFloatPair fogFar;
     TLTPair clearColor[3];                     // +0xb8
@@ -115,7 +115,7 @@ struct TLTLevelResource {
     TLTPair pairs1b0[2];
     TLTPair maxActiveSoldiers;                 // +0x1c0 (objcreate)
     TLTPair startCrouched;                     // +0x1c8 (player_respawn)
-    TLTPair compassFlipped;                    // +0x1d0 (UserInterface_init)
+    TLTPair compassFlipped;                    // +0x1d0 (UserInterface.cpp)
     TLTFloatPair weaponSpeedScale;             // +0x1d8 the player's weapon, if > 0 (player_respawn)
     TLTPair staticPool;                        // +0x1e0 object pool sizes (staticobjfactory)
     TLTPair attachPool;

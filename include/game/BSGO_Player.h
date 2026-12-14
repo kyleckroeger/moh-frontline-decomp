@@ -2,8 +2,8 @@
 // it (PortReadiness step 3.3).
 //
 // From the original: BSGO_Player derives BSGO_Basic (__vt__11BSGO_Player) and overrides Destroy (out of line,
-// objcreate_volumes), GetScriptData, GetSceneNode and GetProximityData (weak copies, placed by
-// objcreate_bsgoplayer: declared here, defined __declspec(weak) there, decision (y)).
+// objcreate.cpp), GetScriptData, GetSceneNode and GetProximityData (weak copies, placed by
+// objcreate.cpp: declared here, defined inline there, decision (y)).
 //
 // Inferred: the data members, as the matched views use them: the script data at +0x10 (GetScriptData returns its
 // address, as BSGO_Soldier's; its first word is the health CreatePlayer stores, and +0x1c is the handle CreateBSObject

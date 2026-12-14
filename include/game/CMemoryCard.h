@@ -2,7 +2,7 @@
 // uses it (PortReadiness step 3.3). CShellMenu holds one (m_card).
 //
 // From the original: the member functions' mangled names. Inferred, not in any mangled name: the result types, the
-// members and the size (0x14160 bytes, as ShellMenu_shellinit allocates it), all as the defining file MemoryCardGC.cpp
+// members and the size (0x14160 bytes, as ShellMenu.cpp allocates it), all as the defining file MemoryCardGC.cpp
 // has them (decision (c)). m_fileInfo is the SDK's CARDFileInfo (dolphin/card.h, 20 bytes); this header doesn't pull
 // in the SDK, so it is declared as its bytes here, and MemoryCardGC.cpp, which includes the SDK and reads its fields,
 // keeps its own view of the class with the SDK type until a game header may include the SDK (same layout).
@@ -22,7 +22,7 @@ public:
     int MountPortIfRequired(int);
     int GetMaxBlocksOnCard(int);
     int IsFormated();
-    int GetAvailableMemory();               // int and unsigned long as ShellMenu_cardsize compares them (the definer's
+    int GetAvailableMemory();               // int and unsigned long as ShellMenu.cpp compares them (the definer's
                                             // bytes are the same either way)
     unsigned long GetFilesFree(int);
     long GetCheckCardStatus();
@@ -56,7 +56,7 @@ public:
     bool m_mounted[2];
     unsigned char unknown00124[28];
     unsigned char m_workArea[81920];        // +0x140
-    char m_name[32];                        // +0x14140 (the corrupt file's name, ShellMenu_cardquery)
+    char m_name[32];                        // +0x14140 (the corrupt file's name, ShellMenu.cpp)
 };
 
 #endif

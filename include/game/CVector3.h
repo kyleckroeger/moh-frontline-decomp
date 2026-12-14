@@ -55,7 +55,7 @@ public:
     // DotDotDot of CVector3.
     CVector3() {}
     CVector3(float ax, float ay, float az) { Set(ax, ay, az); }                 // original (cost: see above)
-    // A record's 3-float position (BPD core `position`); inferred from bsbifunc_dump and bsbifunc_mpprompt
+    // A record's 3-float position (BPD core `position`); inferred from bsbifunc.cpp
     // (decision (i), 2026-12-06). View-only (no symbol).
     CVector3(const float (&v)[3]) { d.v[0] = v[0]; d.v[1] = v[1]; d.v[2] = v[2]; }
     // Inline costs (decision (al), 2026-12-07): under `-inline auto,deferred` with an inline budget CW
@@ -143,7 +143,7 @@ public:
     // View-only inlines (no symbol; ruling 11, 2026-12-06), each in the form and name of the unit that uses it.
     void Zero() { d.v[0] = d.v[1] = d.v[2] = 0.0f; }                                        // name inferred from player_transform
     float Dot(float ax, float ay, float az) const { return d.v[0] * ax + d.v[1] * ay + d.v[2] * az; } // name inferred from proxtrig
-    bool IsZero() const {                                                    // name inferred from particlesystem_emit
+    bool IsZero() const {                                                    // name inferred from particlesystem.cpp
         bool zero = (float)__fabs(LengthSq()) < 1e-6f;
         return zero;
     }

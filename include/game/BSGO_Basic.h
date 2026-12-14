@@ -3,8 +3,8 @@
 //
 // From the original: __vt__10BSGO_Basic (weak): Destroy, GetScriptData, GetSceneNode,
 // GetProximityData, GetEmbeddedHitReactionInfo, all weak copies (Destroy does nothing, the others
-// return 0). Destroy's one copy and the table follow objcreate_volumes' volume pools, so Destroy is
-// declared here and defined __declspec(weak) there (decision (y)); GetScriptData likewise, placed by bsbifunc_fog; the
+// return 0). Destroy's one copy and the table follow objcreate.cpp's volume pools, so Destroy is
+// declared here and defined __declspec(weak) there (decision (y)); GetScriptData likewise, placed by bsbifunc.cpp; the
 // others are inline. The table pointer is at +0xc, after 12 bytes of data, in every matched view.
 //
 // Inferred, not in any mangled name: the result types (pointers; 23 matched views say int for
@@ -22,12 +22,12 @@ struct BSObject;
 
 class BSGO_Basic {
 public:
-    // inline, clears the three words (every view that constructs one: objcreate_collvol/_german/_swap/_thrown,
+    // inline, clears the three words (every view that constructs one: objcreate.cpp,
     // player_ctor, thrown_obj, thrownbullet, weapon)
     BSGO_Basic() : m_object(0), m_next(0), m_prev(0) {}
 
     // inline; takes the object out of the doubly linked list whose head is passed (each kind's Destroy on itself,
-    // objcreate_destroy). Name inferred from objcreate_destroy; a member because it works only on this object's
+    // objcreate.cpp). Name inferred from objcreate.cpp; a member because it works only on this object's
     // links (decision (ah)).
     void Unlink(BSGO_Basic*& head) {
         if (m_prev)
@@ -42,8 +42,8 @@ public:
     BSGO_Basic* m_next;
     BSGO_Basic* m_prev;
 
-    virtual void Destroy(); // empty; its one weak copy (and so the table) is placed by objcreate_volumes (decision (y))
-    virtual void* GetScriptData(); // returns 0; its one weak copy is placed by bsbifunc_fog (decision (y))
+    virtual void Destroy(); // empty; its one weak copy (and so the table) is placed by objcreate.cpp (decision (y))
+    virtual void* GetScriptData(); // returns 0; its one weak copy is placed by bsbifunc.cpp (decision (y))
     virtual ISceneNode* GetSceneNode() { return 0; }
     virtual _ProximityData* GetProximityData() { return 0; }
     virtual void* GetEmbeddedHitReactionInfo() { return 0; }

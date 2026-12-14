@@ -56,7 +56,7 @@ public:
     CFont* m_buttonFont;                    // +0x04 (likewise)
     CFont* m_rowFont;                       // +0x08 (likewise)
     bool m_applied;                         // +0x0c
-    bool m_active;                          // +0x0d: the new config renderer runs (ShellMenu_update)
+    bool m_active;                          // +0x0d: the new config renderer runs (ShellMenu.cpp)
     bool m_flag0e;
     unsigned char unknown0f;
     int data10;

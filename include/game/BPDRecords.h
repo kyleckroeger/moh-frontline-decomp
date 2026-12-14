@@ -43,7 +43,7 @@ struct MOH_core_Struct {
     CQuaternion rotation;
     short shape;                       // trigger volume shape (proxtrig, objcreate_*)
     short size[3];
-    unsigned char flags;               // +0x34 read as bits 0 and 1 (bsmachin, bsbifunc_getobjinfo); a
+    unsigned char flags;               // +0x34 read as bits 0 and 1 (bsmachin, bsbifunc.cpp); a
                                        // mounted gun's bit 1: it has its own weapon (player_mmg)
     BPDCoreState state;                // +0x35
     short field36;
@@ -54,10 +54,10 @@ struct MOH_core_Struct {
     GAME_PTR32(char) field40;          // trigger script name (CreateBSObject in propdat)
     GAME_PTR32(unsigned long) properties; // +0x44 counted list: the count, then (key << 16) | value
                                        // words (message groups in bsmessage, the sound type
-                                       // and bank in bsbifunc_soundoffset)
+                                       // and bank in bsbifunc.cpp)
     int crc;                           // +0x48 name hash
     GAME_PTR32(char) scriptName;       // object script name (objcreate_*)
-    unsigned long createArgument;      // passed to CreateObject (bsbifunc_mpweapons)
+    unsigned long createArgument;      // passed to CreateObject (bsbifunc.cpp)
     GAME_PTR32(char) field54;
     GAME_PTR32(BPDMessageList) enter;  // the message lists sent to the trigger's script
     GAME_PTR32(BPDMessageList) leave;  // (proxtrig)
@@ -161,8 +161,8 @@ struct MOH_projectileGenerator_Struct {
 
 struct MOH_mechanicEnvMod_Struct {      // type 8: collision volumes
     MOH_core_Struct core;
-    unsigned char health;              // objcreate_collvol
-    unsigned char dumpFlag;           // bsbifunc_dump
+    unsigned char health;              // objcreate.cpp
+    unsigned char dumpFlag;           // bsbifunc.cpp
     unsigned char unknown72[2];
     int dumpType;
     int field78;
@@ -177,7 +177,7 @@ struct MOH_pathPoint_Struct {
     MOH_core_Struct core;
 };
 
-// A waypoint's +0x70: eight flags (bsbifunc_waypointinfo reads them one by one).
+// A waypoint's +0x70: eight flags (bsbifunc.cpp reads them one by one).
 struct BPDWayPointBits {
     unsigned char flag80 : 1;
     unsigned char flag40 : 1;
@@ -204,10 +204,10 @@ struct MOH_powerup_Struct {
     unsigned char field70;
 };
 
-struct MOH_enemy_Struct {              // type 3: soldiers (objcreate_german)
+struct MOH_enemy_Struct {              // type 3: soldiers (objcreate.cpp)
     MOH_core_Struct core;
     unsigned char health;
-    unsigned char dumpFlag;           // bsbifunc_dump
+    unsigned char dumpFlag;           // bsbifunc.cpp
     unsigned char field72;
     unsigned char field73;
     unsigned char field74;
@@ -215,7 +215,7 @@ struct MOH_enemy_Struct {              // type 3: soldiers (objcreate_german)
     unsigned char field76;
     unsigned char field77;
     unsigned char field78;
-    unsigned char searchScale;         // bsbifunc_targetsearch
+    unsigned char searchScale;         // bsbifunc.cpp
     unsigned char field7a;
     unsigned char field7b;
     unsigned char field7c;
@@ -237,15 +237,15 @@ struct MOH_enemy_Struct {              // type 3: soldiers (objcreate_german)
     int fieldac;
 };
 
-// A tank's trigger record (objcreate_swap CreateRootHierObject). No reader names a tank kind of its
+// A tank's trigger record (objcreate.cpp CreateRootHierObject). No reader names a tank kind of its
 // own: the layout is inferred from the soldier record's health (+0x70) and weapons[3] (+0x98),
 // the two fields the tank code reads at the same offsets (decision (h)).
 typedef MOH_enemy_Struct MOH_tank_Struct;
 
 struct MOH_mechanic_Struct {           // type 2: unique objects, the player starts among them
     MOH_core_Struct core;
-    unsigned char health;              // objcreate_createplayer
-    unsigned char dumpFlag;           // bsbifunc_dump
+    unsigned char health;              // objcreate.cpp
+    unsigned char dumpFlag;           // bsbifunc.cpp
     unsigned char unknown72[2];
     int dumpType;
 };

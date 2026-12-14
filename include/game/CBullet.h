@@ -7,7 +7,7 @@
 // bodies as the placing fragments have them: GetForward, GetDamage, GetScriptBulletType, GetFiredBy, AsThrown,
 // AsProjectile (anim_obj.cpp), GetVelocity (Soldier_object_attach). Only declared, their weak copies defined by
 // the fragment that places them (decision (y)): IsDrawEnabled, GetRightward, GetUp, GetTMLocalToWorld and both
-// AsBullet (bullet.cpp, in that order), GetPosition (bsbifunc_debug), SetExclusionPair and Penetrate
+// AsBullet (bullet.cpp, in that order), GetPosition (bsbifunc.cpp), SetExclusionPair and Penetrate
 // (hearingvolume). The destructor, Draw, Init, Shutdown and the constructor are out of line (bullet.cpp).
 //
 // Inferred, not in any mangled name: the data members (bullet.cpp's, with the two vectors other views name at
@@ -27,7 +27,7 @@ public:
     virtual ~CBullet();
     virtual void Draw(CDrawContext&);
     virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;      // weak: placed by bsbifunc_debug (decision (y))
+    virtual void GetPosition(CVector3&) const;      // weak: placed by bsbifunc.cpp (decision (y))
     virtual void GetRightward(CVector3&) const;
     virtual void GetForward(CVector3& forward) const { forward = FrontRow(); }
     virtual bool IsDrawEnabled() const;
@@ -58,7 +58,7 @@ public:
     CVector3 m_prevPosition;                // +0x40
     CMatrix m_tm;                           // +0x50
     float m_life;                           // +0x90 a countdown (projectilebullet m_life, thrownbullet m_detonationTime)
-    float m_closest;                        // +0x94 the nearest hit so far (scene_fast; FLT_MAX after Shutdown)
+    float m_closest;                        // +0x94 the nearest hit so far (scene.cpp; FLT_MAX after Shutdown)
 };
 
 #endif

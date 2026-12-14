@@ -5,15 +5,15 @@
 //
 // From the original: no virtuals, no table. Out of line: the constructor (draw_context.cpp,
 // __ct__12CDrawContextFRC7CMatrixRC7CMatrixRC7CMatrixRC7CMatrixi). 0x120 bytes, 16-aligned (a stack object;
-// scene_draw's view).
+// scene.cpp's view).
 //
 // Inferred, not in any mangled name: every member name and type. The constructor keeps the four source matrices
 // and builds m_worldToClip = worldToCamera * cameraToClip, m_clipToScreen = clipToNDC * NDCToScreen and their
 // product m_worldToScreen, loads the projection (cameraToClip) and view (worldToCamera) matrices into GX, and sets
 // the state it clears (draw_context). The source matrices' names are staticmesh's and compartment_draw's; the
 // others are the majority of the 27 views (decision (c)/(l)): m_localToWorld (animated, anim_obj, static_obj_*),
-// m_camera (scene_draw, box_visibility: CCamera*), m_fog (scene_draw: CFog*), m_scale (animated,
-// player_weapon_object; the constructor sets it to 1), m_lights/m_shadows (scene_draw; CScene's
+// m_camera (scene.cpp, box_visibility: CCamera*), m_fog (scene.cpp: CFog*), m_scale (animated,
+// player_weapon_object; the constructor sets it to 1), m_lights/m_shadows (scene.cpp; CScene's
 // dwi::fast_vec<CLight*> and <CCharacterShadow*>), m_lightVolume (animated, Soldier_object_draw), m_light
 // (animated), m_clipFlags (sphere, box_visibility), m_screenMin/m_screenMax (sphere; X/Y), m_viewport
 // (projectilebullet, player_weapon_object).

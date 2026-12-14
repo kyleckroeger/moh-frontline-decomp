@@ -3,8 +3,8 @@
 //
 // From the original: the name, the base (IMovingSceneNode), the member functions and the statics (mangled names;
 // light.cpp defines them; EDefaultLights from SetDefaultLight's mangled name) and the table's overrides. Inferred,
-// not in any mangled name: the data (light.cpp's view; +0x24/+0x28 are the scene's light-list links, scene_now's
-// names; +0xc4 the range, which animated/compartment_render read as the radius), the result types, and the inline
+// not in any mangled name: the data (light.cpp's view; +0x24/+0x28 are the scene's light-list links, scene.cpp's
+// names; +0xc4 the range, which animated/compartment.cpp read as the radius), the result types, and the inline
 // constructor and helpers, which only light.cpp uses: declared inline here and defined there (decision (z3)).
 // light.cpp itself keeps its own view for now (its file-private CVector3, question 17).
 #ifndef GAME_CLIGHT_H

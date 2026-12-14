@@ -47,7 +47,7 @@ public:
     static void ResetGlobalList();
 };
 
-// The manager's id lookup, an inferred inline (bsbifunc_death and bsbifunc_mpprompt define it the same way).
+// The manager's id lookup, an inferred inline (bsbifunc.cpp defines it the same way).
 #include "game/CAISplinePath.h"
 #include "game/CAISplinePathManager.h"
 

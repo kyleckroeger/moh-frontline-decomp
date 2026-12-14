@@ -7,7 +7,7 @@
 // and their types, and every name below that no mangled name gives. Member names: the defining fragments' where they
 // name the field's use, else the majority of the views (decision (c)); the accessors' names decide m_currentMission,
 // m_currentStage, m_currentDifficulty, m_currentControllerSetting, m_languageSuffix and m_languageSubtitleIndex.
-// Everything before m_crc is the save data (ShellMenu_load/_savegame copy and check it as the bytes up to m_crc).
+// Everything before m_crc is the save data (ShellMenu.cpp copy and check it as the bytes up to m_crc).
 #ifndef GAME_CSHELLMENU_H
 #define GAME_CSHELLMENU_H
 
@@ -29,7 +29,7 @@ enum EWeaponTypes {};
 enum EShotLocations {};
 #endif
 
-// Two bits per level (6 missions x 4 stages): the star rating (ShellMenu_stars.cpp).
+// Two bits per level (6 missions x 4 stages): the star rating (ShellMenu.cpp).
 struct StarLevelsInBits {
     unsigned int level11 : 2;
     unsigned int level12 : 2;
@@ -57,7 +57,7 @@ struct StarLevelsInBits {
     unsigned int level64 : 2;
 };
 
-// One bit per level: unlocked (ShellMenu_unlock.cpp).
+// One bit per level: unlocked (ShellMenu.cpp).
 struct UnlockedLevelsInBits {
     unsigned int level11 : 1;
     unsigned int level12 : 1;
@@ -85,11 +85,11 @@ struct UnlockedLevelsInBits {
     unsigned int level64 : 1;
 };
 
-// Defined by ShellMenu_stars and ShellMenu_unlock; called by the ctor, buttons, cheatall, shellinit and levelstats.
+// Defined by ShellMenu.cpp; called by the ctor, buttons, cheatall, shellinit and levelstats.
 void SetStarRatingStatus(StarLevelsInBits*, unsigned int, unsigned int);
 void SetUnlockedLevelStatus(UnlockedLevelsInBits*, unsigned int, unsigned int);
 
-// The ten secrets, two bits each (ShellMenu_stats, _cheatall).
+// The ten secrets, two bits each (ShellMenu.cpp).
 struct ShellSecretsInBits {
     unsigned char m_secret1 : 2;
     unsigned char m_secret2 : 2;
@@ -105,7 +105,7 @@ struct ShellSecretsInBits {
     unsigned char unknown017;
 };
 
-// The medals, one bit each but the seventh (ShellMenu_stats, _cheatall, _specialmedals).
+// The medals, one bit each but the seventh (ShellMenu.cpp).
 struct ShellMedalsInBits {
     unsigned char m_medal1 : 1;
     unsigned char m_medal2 : 1;
@@ -122,7 +122,7 @@ struct ShellMedalsInBits {
 };
 
 // The sound effects volume [0], the music volume [1] (SetSoundFXValue/SetMusicValue) and the sound mode [2]
-// (ShellMenu_audio, _audioset, _ctor). The volumes are 1-7; readers that scale them read the byte unsigned.
+// (ShellMenu.cpp). The volumes are 1-7; readers that scale them read the byte unsigned.
 struct AudioOptionsView {
     signed char m_settings[3];
 
@@ -131,14 +131,14 @@ struct AudioOptionsView {
         if (this)
             m_settings[index] = value;
     }
-    // Inferred (ShellMenu_audioset): Set with the value by reference.
+    // Inferred (ShellMenu.cpp): Set with the value by reference.
     void Store(int index, const unsigned char& value) {
         if (this)
             m_settings[index] = value;
     }
 };
 
-// The controller options (ShellMenu_options).
+// The controller options (ShellMenu.cpp).
 struct ControllerOptionsView {
     signed char m_settings[4];
 
@@ -149,7 +149,7 @@ struct ControllerOptionsView {
     }
 };
 
-// Shot and kill counters, for the current level and the running totals (ShellMenu_levelstats, _stats, _messages).
+// Shot and kill counters, for the current level and the running totals (ShellMenu.cpp).
 struct ShellStatsView {
     unsigned int m_shotsFired;              // +0x00
     unsigned int m_hits;
@@ -167,7 +167,7 @@ struct ShellStatsView {
     unsigned char unknownf3;
 };
 
-// A level's state as the player finished it: health, ammo per weapon (ShellMenu_levels).
+// A level's state as the player finished it: health, ammo per weapon (ShellMenu.cpp).
 struct FinishedLevelView {
     float health;
     unsigned int ammo[45];
@@ -175,24 +175,24 @@ struct FinishedLevelView {
     unsigned char unknownb9[3];
 };
 
-// A multiplayer player's settings (ShellMenu_ctor, _mp, _sku); the name is from CPlayerObject::InitMultiplayer's
+// A multiplayer player's settings (ShellMenu.cpp); the name is from CPlayerObject::InitMultiplayer's
 // mangled name (InitMultiplayer__13CPlayerObjectFP12MPPlayerDatab).
 struct MPPlayerData {
     int id;
     int character;
     char name[11];
-    // The "advanced" settings (ShellMenu_mp passes and sets them as one block of five), named by their readers:
+    // The "advanced" settings (ShellMenu.cpp passes and sets them as one block of five), named by their readers:
     unsigned char invertLook;               // +0x13 (player_beginupdate)
     unsigned char crosshair;                // (player_draw)
-    unsigned char cookGrenades;             // (bsbifunc_random)
+    unsigned char cookGrenades;             // (bsbifunc.cpp)
     unsigned char rumble;                   // (input_manager)
-    unsigned char radar;                    // (UserInterface_radar)
+    unsigned char radar;                    // (UserInterface.cpp)
     unsigned char controller;               // +0x18
 };
 
 // The multiplayer game's settings, one 188-byte record: Moh2 and mainloop_game take its address and read it through
 // the pointer (players[i] is what CPlayerObject::InitMultiplayer gets). Field names from the ShellMenu fragments that
-// set them (ShellMenu_mp, _ctor); activePlayers[i] is player i's controller or -1 (SetActivePlayers).
+// set them (ShellMenu.cpp); activePlayers[i] is player i's controller or -1 (SetActivePlayers).
 struct MPSettingsView {
     int multiplayer;                        // +0x00
     int activeWindowCount;
@@ -210,7 +210,7 @@ struct MPSettingsView {
     int activePlayers[4];                   // +0xac
 };
 
-// A multiplayer player's stats (ShellMenu_levels, _mp, _sku, _stats).
+// A multiplayer player's stats (ShellMenu.cpp).
 struct MPPlayerStatsView {
     int shotsFired;
     int hitLocations[7];
@@ -287,13 +287,13 @@ public:
     int FadeTheVolume(int);
     bool CheckDataCRC(unsigned char*, int, unsigned long) const;
     // Inferred (no symbol): the CRC-32 of the save data that CheckDataCRC inlines; declared inline here and defined,
-    // with the same body, by each fragment that uses it (ShellMenu_load, _fade, _savegame), as decision (z3).
+    // with the same body, by each fragment that uses it (ShellMenu.cpp), as decision (z3).
     inline unsigned long DataCRC(unsigned char*, unsigned long) const;
-    // Inferred (no symbol): ShellMenu_portcheck's "Formatting" and format-failed message boxes, declared inline here and defined there.
+    // Inferred (no symbol): ShellMenu.cpp's "Formatting" and format-failed message boxes, declared inline here and defined there.
     inline void ShowFormatting(CFont&, int);
     inline void ShowFormatFailed(CFont&, char);
     // Inferred (no symbol): the preferences file's load and save (they call strncmp/strncpy, which the fragments
-    // declare differently): declared inline here, defined by ShellMenu_autoload and ShellMenu_savegame.
+    // declare differently): declared inline here, defined by ShellMenu.cpp.
     inline bool LoadPrefsNow();
     inline bool SavePrefsFile(int);
     void LoadData();
@@ -304,7 +304,7 @@ public:
     int MemoryCardFreeSpace(int);
     int MemoryCardSavePrefsSize();
     int MemoryCardSaveGameSize();
-    bool MemoryCardAutoLoad(int);              // bool: ShellMenu_shellinit tests the low byte
+    bool MemoryCardAutoLoad(int);              // bool: ShellMenu.cpp tests the low byte
     int MemoryCardLoadGame(int, unsigned int);
     void MemoryCardGetCorruptFileName(char*, int);
     int MemoryCardNumFilesFree(int);
@@ -372,17 +372,17 @@ public:
     void GetLevelUnlockedStatus(int*);
     void GetAllLevelsStarStatus(int*);
 
-    // Inferred (ruling 11; ShellMenu_ctor's view named it SetGameType, but it sets the language and its subtitle
-    // and movie-name suffix): no symbol. Declared inline here, defined by ShellMenu_ctor (decision (z3)); ResetShell
+    // Inferred (ruling 11; ShellMenu.cpp's view named it SetGameType, but it sets the language and its subtitle
+    // and movie-name suffix): no symbol. Declared inline here, defined by ShellMenu.cpp (decision (z3)); ResetShell
     // repeats it.
     inline void SetLanguage(int);
     // Inferred (no symbols): the default custom buttons of the four controllers and the four multiplayer players'
-    // default setups ("PLAYER n"); declared inline here, defined by ShellMenu_ctor (decision (z3)).
+    // default setups ("PLAYER n"); declared inline here, defined by ShellMenu.cpp (decision (z3)).
     inline void InitButtons();
     inline void ResetPlayers();
     inline void ResetPlayer(int);
 
-    // Inferred (ruling 11; name inferred from ShellMenu_autoload): no symbol. Opens the memory card slot unless it is
+    // Inferred (ruling 11; name inferred from ShellMenu.cpp): no symbol. Opens the memory card slot unless it is
     // the open one. The card helpers below (inferred names) are the in-class inlines the card screens share.
     bool IsSlotOpen(int slot) {
         if (slot != m_card->GetPort() && !m_card->OpenSlot(slot))
@@ -390,42 +390,42 @@ public:
         return true;
     }
 
-    // Inferred (ruling 11; name inferred from ShellMenu_autoload): no symbol.
+    // Inferred (ruling 11; name inferred from ShellMenu.cpp): no symbol.
     int IsFormated(int slot) {
         if (IsSlotOpen(slot))
             return m_card->IsFormated();
         return 0;
     }
 
-    // Inferred (ruling 11; name inferred from ShellMenu_autoload): no symbol.
+    // Inferred (ruling 11; name inferred from ShellMenu.cpp): no symbol.
     bool ArePrefsPresent(int slot) {
         if (IsSlotOpen(slot))
             return m_card->ArePrefsPresent();
         return false;
     }
 
-    // Inferred (ruling 11; name inferred from ShellMenu_autoload): no symbol.
+    // Inferred (ruling 11; name inferred from ShellMenu.cpp): no symbol.
     bool LoadPrefs(int slot) {
         if (!IsSlotOpen(slot))
             return false;
         return LoadPrefsNow();
     }
 
-    // Inferred (ruling 11; name inferred from ShellMenu_savegame): no symbol.
+    // Inferred (ruling 11; name inferred from ShellMenu.cpp): no symbol.
     int FreeMemory(int slot) {
         if (IsSlotOpen(slot))
             return m_card->GetAvailableMemory();
         return 0;
     }
 
-    // Inferred (ruling 11; name inferred from ShellMenu_portcheck): no symbol.
+    // Inferred (ruling 11; name inferred from ShellMenu.cpp): no symbol.
     bool FormatCard(int slot) {
         if (IsSlotOpen(slot))
             return m_card->Format();
         return false;
     }
 
-    // Inferred (ruling 11; name inferred from ShellMenu_corrupt): no symbol.
+    // Inferred (ruling 11; name inferred from ShellMenu.cpp): no symbol.
     bool DeleteGame(int slot, int file) {
         if (IsSlotOpen(slot))
             return m_card->DeleteSaveGame(file);
@@ -440,7 +440,7 @@ public:
     unsigned int m_currentStage;
     unsigned char m_nextMission;                // +0x000c
     unsigned char m_nextLevel;
-    signed char m_objectivesCompleted;          // signed: ShellMenu_levelstats sign-extends it
+    signed char m_objectivesCompleted;          // signed: ShellMenu.cpp sign-extends it
     unsigned char m_complete;
     unsigned char m_enemyCount;                 // +0x0010
     unsigned char unknown0011[3];

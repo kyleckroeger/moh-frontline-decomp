@@ -88,7 +88,7 @@ public:
     struct SExtent : SExtentData {
         SExtent() {}
         // The sweep order: by value, a start before an end at the same value. Inferred (no symbol), defined by
-        // scene_sweepall, whose list sort inlines it (decision (z3)).
+        // scene.cpp, whose list sort inlines it (decision (z3)).
         inline bool operator<(const SExtent&) const;
     };
 
@@ -155,7 +155,7 @@ public:
     // the scene's list of every node (CScene m_head/m_tail): scene.cpp walks it through +0x8
     ISceneNode* m_scenePrev;
     ISceneNode* m_sceneNext;
-    // the node's entries in the scene's sorted extent lists (scene_rmextents links them; anim_obj, animplayer,
+    // the node's entries in the scene's sorted extent lists (scene.cpp links them; anim_obj, animplayer,
     // collisionvolume, hierobject, world_object store the bounds' min x, max x, min y, max y into them)
     void* m_extentMinX;
     void* m_extentMaxX;

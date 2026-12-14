@@ -3,7 +3,7 @@
 // starting at the AI object's position, and stores the found node's
 // position. The classes and functions are named by the symbols; the scene
 // node's GetPosition slot follows the ISceneNode views
-// (bsbifunc_soundbank.cpp); the position's inline assignment (its copy
+// (bsbifunc.cpp); the position's inline assignment (its copy
 // order from the code), the path node list at +16 of the global filter and the AI object's
 // position (+24 of the object at +8) are inferred, as are the result types
 // (found or not; the node's position first). Then

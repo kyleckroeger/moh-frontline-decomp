@@ -2,7 +2,7 @@
 // (PortReadiness step 3.3).
 //
 // Nothing here is in a mangled name: the type, member and method names are inferred. CShellMenu::
-// SetGlobalCheatStructure (ShellMenu_gallery) sets them from the ten gallery secrets; mainloop clears them in
+// SetGlobalCheatStructure (ShellMenu.cpp) sets them from the ten gallery secrets; mainloop clears them in
 // multiplayer and Moh2's static initialiser at start-up, both with Reset's store order (+0x0d, +0x0e, then +0x0c).
 // Member names follow the readers (decision (c); Moh2's own names are placeholders apart from slowmo).
 #ifndef GAME_CHEATS_H

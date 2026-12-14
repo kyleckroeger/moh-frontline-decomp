@@ -10,13 +10,13 @@
 //   The containers' types are in the original's mangled names: dwi::list<ISceneNode::SExtent>
 //   (SweepExtents), dwi::fast_vec<CLight*>, <CCharacterShadow*>, <CScene::UNodePair>,
 //   <CScene::SExclusionEntry>, <CScene::SModCommand> and dwi::vector<CCollision> (their
-//   destructors; the order is scene_dtor's).
+//   destructors; the order is scene.cpp's).
 //
 // Inferred, not in any mangled name: the return types (the matched views'), the field names
-// and pointer types, UNodePair's members (scene_fast.cpp's), SExclusionEntry's (the views'
+// and pointer types, UNodePair's members (scene.cpp's), SExclusionEntry's (the views'
 // common names; one view reads +8 as an int) and SModCommand's (scene.cpp's; a plain
-// struct with no constructor: scene_update's inlined ProcessCommands copies it as a POD). The containers are typed when game/DwiContainers.h was included first (the
-// weak-copy fragments scene_fastvec_pairs/commands keep their own fast_vec view, which the
+// struct with no constructor: scene.cpp's inlined ProcessCommands copies it as a POD). The containers are typed when game/DwiContainers.h was included first (the
+// weak-copy fragments scene.cpp keep their own fast_vec view, which the
 // header would redefine) and byte ranges otherwise; the extent lists also need
 // game/ISceneNode.h (ISceneNode::SExtent). VisitAllNodesInVolume takes ISceneNode's nested
 // EVolumeType, so it is declared only where game/ISceneNode.h is included (files still on
@@ -58,8 +58,8 @@ public:
     };
     // An excluded pair (ExcludeCollision), the two nodes in address order.
     struct SExclusionEntry {
-        // Whether this is the entry of the given address-ordered pair: no symbol, name inferred from scene_visit and
-        // scene_cmppairs, which inline it (ruling 11).
+        // Whether this is the entry of the given address-ordered pair: no symbol, name inferred from scene.cpp and
+        // scene.cpp, which inline it (ruling 11).
         bool Matches(const ISceneNode* first, const ISceneNode* second) const {
             bool match = m_first == first && m_second == second;
             return match;
@@ -95,28 +95,28 @@ public:
     void RemoveNodeExtents(ISceneNode&);
     void SweepAllExtents();
     bool DetectFastCollisions(float);
-    bool DetectSlowCollisions(float, float&);  // bool: scene_update tests the low byte; scene_query returns a bool local
+    bool DetectSlowCollisions(float, float&);  // bool: scene.cpp tests the low byte; scene.cpp returns a bool local
     void ExcludeCollision(const ISceneNode&, const ISceneNode&, int);
     void IncludeCollision(const ISceneNode&, const ISceneNode&);
     bool IsNodeInScene(const ISceneNode*) const;
-    // The exclusion search (the matching entry or end()): no symbol, name inferred, defined by scene_visit, whose
+    // The exclusion search (the matching entry or end()): no symbol, name inferred, defined by scene.cpp, whose
     // ExcludeCollision/IncludeCollision inline it (decision (z3)).
     inline SExclusionEntry* FindExclusion(const ISceneNode*, const ISceneNode*);
-    // Runs and clears the deferred commands (m_commands): no symbol, name inferred, defined by scene_update, whose Update
+    // Runs and clears the deferred commands (m_commands): no symbol, name inferred, defined by scene.cpp, whose Update
     // inlines it (decision (z3)).
     inline void ProcessCommands();
-    // inferred (scene_draw: defined there, z3): Draw's camera/frustum and fog set-up
+    // inferred (scene.cpp: defined there, z3): Draw's camera/frustum and fog set-up
     inline void SetupView(CDrawContext&, CScreen&, CViewport&, CFog&);
     inline void SetupFog(CFog&);
     // The node list's inline link helpers: append at the tail / take out, counting the nodes. No symbol; names
-    // inferred from scene_now, whose *_now functions inline them and which defines them (decision (z3)).
+    // inferred from scene.cpp, whose *_now functions inline them and which defines them (decision (z3)).
     inline void Link(ISceneNode*);
     inline void Unlink(ISceneNode*);
     CPlayerObject* GetPlayer(int) const;
     CPlayerObject* FindClosestPlayer(CVector3);
     bool VisitAllStaticObjects(dwi::IVisitor<ISceneNode>&);
 #ifdef GAME_ISCENENODE_H
-    // Whether either node of a pair is a bullet: no symbol, name inferred from scene_query and scene_fast, which
+    // Whether either node of a pair is a bullet: no symbol, name inferred from scene.cpp, which
     // inline it (ruling 11).
     static bool InvolvesBullet(const UNodePair& p) { return p.nodes.first->AsBullet() || p.nodes.second->AsBullet(); }
     bool VisitAllNodesInVolume(dwi::IVisitor<ISceneNode>&, const IVolume&, ISceneNode::EVolumeType, bool);

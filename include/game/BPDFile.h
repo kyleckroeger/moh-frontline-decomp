@@ -54,7 +54,7 @@ struct BPDParticleValues {
     float rotationSpeed[2];            // +0xe4
 };
 
-// The same words as the particle system reads them (particlesystem_property, _emit).
+// The same words as the particle system reads them (particlesystem.cpp).
 struct BPDParticleVector {
     float x;
     float y;
@@ -87,7 +87,7 @@ union BPDParticleParams {
 
 struct MOH_particle_Struct {
     MOH_core_Struct core;
-    unsigned char fogFlags;            // +0x70 (particlesystem_color)
+    unsigned char fogFlags;            // +0x70 (particlesystem.cpp)
     CColor color71;                    // +0x71 the particle colours (GetParticleColor)
     CColor color75;
     unsigned char renderType;          // +0x79

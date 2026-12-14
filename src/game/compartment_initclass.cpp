@@ -6,7 +6,7 @@
 // with size views (no constructors) and pooled; the compartment.cpp unit
 // places it. CRenderList, CRenderBin and CCompartment are named by the
 // symbols; the sizes come from the original's symbol table and the light
-// pool's layout is inferred (as matched in compartment_shadowbins.cpp).
+// pool's layout is inferred (as matched in compartment.cpp).
 class CRenderBin;
 
 #include "game/CRenderList.h"
@@ -22,7 +22,7 @@ extern CScreen* g_pScreen;
 
 /* The file's local light pool (g_LightPool, 0xc14 bytes): 256 entries of 12
    bytes linked through +8, then the pointers and counts (as matched in
-   compartment_shadowbins.cpp; Init is inferred). */
+   compartment.cpp; Init is inferred). */
 #include "game/CLightPool.h"
 
 extern CLightPool g_LightPool;

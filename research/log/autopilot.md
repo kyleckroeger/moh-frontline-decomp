@@ -3412,3 +3412,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-14 [cleanup cB] font.cpp: 5 units -> 1, RTTI on, -inline auto,deferred; .sdata2 56 B and .sbss 24 B owned. stringPacket is the same text run the bin's packet holds (SFontRender, 256 characters).
 - 2026-12-14 [cleanup cA] capsule.cpp 6 units -> 1 (-inline auto,deferred, RTTI), .sdata2 owned.
 - 2026-12-14 [cleanup cB] Gecko_ExceptionPPC.cp: 6 units -> 1, all GC 1.3.2 (no second compiler: ExPPC_PopStackFrame's loops written out keep it from being auto-inlined). extab 116 B (was 52), extabindex 84 (was 24) and the .data/.rodata/.sdata owned; terminate actions come from #pragma exception_terminate.
+- 2026-12-14 [cleanup cD] Comments in include/ and src/ name objcreate.cpp, particlesystem.cpp, UserInterface.cpp, scene.cpp, compartment.cpp, ShellMenu.cpp and bsbifunc.cpp instead of their removed units (comment text only).

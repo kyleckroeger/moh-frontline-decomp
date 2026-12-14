@@ -7,7 +7,7 @@
 // start of Tank_object.cpp. Inferred, not in any mangled name: the data and the result types. Members by offset
 // (Tank_object.cpp's names, decision (c)): the doodad +0x740, the look sub-object +0x794, the path-node timer, the
 // sub-object -> weapon slot map, the three weapons, two spheres; the aim targets at +0x810/+0x820 are
-// bsbifunc_hierfire's (the definer doesn't touch them). +0x830 is the storage CAITankDoodad::Init places its
+// bsbifunc.cpp's (the definer doesn't touch them). +0x830 is the storage CAITankDoodad::Init places its
 // CAIFilterTankObject in (`new ((char*)tank + 2096)`); 0x1000 bytes in all (staticobjfactory's new[] element size).
 #ifndef GAME_CTANKOBJECT_H
 #define GAME_CTANKOBJECT_H

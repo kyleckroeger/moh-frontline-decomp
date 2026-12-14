@@ -9,8 +9,8 @@
 // __RTTI__17CAttachableObject and __vt__17CAttachableObject (ISceneNode's and
 // IMovingSceneNode's slots from the shared headers, CStaticObject's from +0x124, as
 // __vt__13CStaticObject). The bodies of the inline base virtuals follow the matched units
-// that keep their weak copies (bsbifunc_distance, bsbifunc_mmg, objcreate_setscript_static,
-// bsbifunc_particle, bsbifunc_asweapon, bsbifunc_hierfire).
+// that keep their weak copies (bsbifunc.cpp, objcreate.cpp,
+// bsbifunc.cpp).
 //
 // CStaticObject and CPlayerObject are the shared headers' (CStaticObject.h declares IsDrawEnabled
 // after AsStaticObject so this file emits the weak copies in the original's order, decision (x)).

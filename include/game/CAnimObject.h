@@ -7,8 +7,8 @@
 // the attach defaults and the two AsAnimObject are only declared here (anim_obj.cpp places them
 // __declspec(weak), in the original's order, which the class's inline order would not give); SetScript and
 // GetWorldLinearVelocity are declared only too, defined __declspec(weak) by the one-function fragments that hold
-// their copies (objcreate_setscript_anim, AIFilter_animobj_velocity; decision (y)); inline: GetScriptObject
-// (bsbifunc_anim) and SetCollisionId (bsbifunc_attach emits it after its first use, where the original has it),
+// their copies (objcreate.cpp, AIFilter_animobj_velocity; decision (y)); inline: GetScriptObject
+// (bsbifunc.cpp) and SetCollisionId (bsbifunc.cpp emits it after its first use, where the original has it),
 // bodies as those fragments have them; every other
 // member is out of line (anim_obj.cpp). Member functions and parameter types from the mangled names.
 //
@@ -94,7 +94,7 @@ public:
     virtual BPDLightVolume* GetLightVolume();
     virtual void Init();
     virtual void UpdateAnimation(float);
-    virtual void SetScript(BSObject*);           // weak: placed by objcreate_setscript_anim
+    virtual void SetScript(BSObject*);           // weak: placed by objcreate.cpp
     virtual void UpdateLocalBoundingVolume(EVolumeType, const CVector3&, const CVector3&);
     virtual bool AttachObject(CStaticObject*, char*, int);
     virtual CStaticMesh* DetachObject(char*);
@@ -114,7 +114,7 @@ public:
     void SetMoveTarget(const CVector3&);
     bool FinishAnimationState(long, bool);
     void QueueAnimationState(unsigned short, float, long, void*);
-    long SetAnimationState(unsigned short, float, long, void*); // m_skinned's result (bsbifunc_anim tests it; decision (af))
+    long SetAnimationState(unsigned short, float, long, void*); // m_skinned's result (bsbifunc.cpp tests it; decision (af))
     void BindLocationCollision(CObjLocationCollisionData*, CObjLocationCollisionMap*);
 
     CVector3 GetUp() const { return m_tm.up; }
@@ -132,7 +132,7 @@ public:
     CharSkel_t* GetSkeleton() const { return m_skinned.m_skeleton; }
 
     CAnimObject* m_prev;                    // +0x24: the scene's animated-object list (CScene m_animHead/m_animTail;
-    CAnimObject* m_next;                    //        names from scene_now)
+    CAnimObject* m_next;                    //        names from scene.cpp)
     CAnimObject* m_freeNext;                // +0x2c: CAnimObjectFactory's free list (AnimObjFactory's view: m_next)
     CAnimSkinned m_skinned;                 // +0x30
     CMatrix m_matrices[80];                 // +0xf40
@@ -162,7 +162,7 @@ public:
     dwi::fast_vec<CClsnInfo> m_collisions;  // +0x2438
     bool m_flag2450;                        // +0x2450
     bool m_flag2451;
-    bool m_singleAnimEndsEvent;             // +0x2452: name from BIFunc_SetSingleAnimEndsEventDelivery (bsbifunc_animevent)
+    bool m_singleAnimEndsEvent;             // +0x2452: name from BIFunc_SetSingleAnimEndsEventDelivery (bsbifunc.cpp)
     bool m_finishPending;
     bool m_onGround;
     bool m_falling;

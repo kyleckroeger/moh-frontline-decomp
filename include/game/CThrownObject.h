@@ -6,7 +6,7 @@
 // copies placed at the start of thrown_obj.cpp. Inferred, not in any mangled name: the data and the result types, and
 // the inline helpers only thrown_obj.cpp uses (declared here, defined there: decision (z3)). Members are
 // thrown_obj.cpp's (decision (c)); +0x2b8 is player_weapon_object's and player_commit's m_rotation, the
-// definer's m_orientation; +0x2f8 is set to -1 by the constructor and to 0/1 by bsbifunc_distance, whose name (m_drop)
+// definer's m_orientation; +0x2f8 is set to -1 by the constructor and to 0/1 by bsbifunc.cpp, whose name (m_drop)
 // it takes (decision (l)). 0x300 bytes (staticobjfactory's view).
 #ifndef GAME_CTHROWNOBJECT_H
 #define GAME_CTHROWNOBJECT_H

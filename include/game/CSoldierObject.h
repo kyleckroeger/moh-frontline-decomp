@@ -39,7 +39,7 @@ class CLight;
 enum EMoodType {};
 
 // The 32-byte sound information record a script copies into a soldier and reads back by address
-// (bsbifunc_soundinfo: BIFunc_SetMySoundInfoStruct/GetMySoundInfoStruct). Inferred from that copy (memberwise: the
+// (bsbifunc.cpp: BIFunc_SetMySoundInfoStruct/GetMySoundInfoStruct). Inferred from that copy (memberwise: the
 // first 12 bytes as words, so a nested plain 3-float record; +0x10 as a float; the rest as words) and from
 // Soldier_object_cleanup, which zeroes the three floats and the words and sets +0x1c to 1. Names are placeholders.
 struct CSoldierSoundInfoVector {
@@ -112,7 +112,7 @@ public:
     void RemoveWeapons();
     void CleanUp();
 
-    // Inferred (ruling 11; names inferred from bsbifunc_mood, inlined into SetMood): no symbol. Blend the face
+    // Inferred (ruling 11; names inferred from bsbifunc.cpp, inlined into SetMood): no symbol. Blend the face
     // towards expression morph `index` at `weight` (0.25 per second; queued when one is already blending), and set
     // the blink timing.
     void SetExpression(int index, float weight) {
@@ -146,13 +146,13 @@ public:
         m_blinkOpen = open;
         m_blinkTimer = 0.0f;
     }
-    // Inferred (bsbifunc_givegrenade, bsbifunc_setobjinfo; decision (k)): no symbol, inlined at each use; defined
+    // Inferred (bsbifunc.cpp; decision (k)): no symbol, inlined at each use; defined
     // below once CWeapon.h is included too.
     inline void SwitchWeapon(int slot);
     // Inferred (ruling 11, decision (ac); name inferred from player_weapon): no symbol. SwitchWeapon without the
     // hand bit in the slot; defined in game/CSoldierObjectWeapons.h with SwitchWeapon.
     inline void SelectWeapon(int index);
-    // Inferred (ruling 11; names inferred from objcreate_german): no symbol. The aim offset and its limits.
+    // Inferred (ruling 11; names inferred from objcreate.cpp): no symbol. The aim offset and its limits.
     void SetAimDirection(CVector3 d) { m_aimOffset = d; }
     void SetAimPitchLimits(float lo, float hi) { m_aimLimits[0] = lo; m_aimLimits[1] = hi; }
     void SetAimYawLimits(float lo, float hi) { m_aimLimits[2] = lo; m_aimLimits[3] = hi; }
@@ -162,7 +162,7 @@ public:
     CWeapon* GetWeapon(int i) { return m_weapons[i]; }
     inline bool IsReloading();
     inline void FinishReloading(int i);
-    // Inferred (ruling 11; name inferred from bsbifunc_grenade): no symbol. The weapon in a slot, the current one
+    // Inferred (ruling 11; name inferred from bsbifunc.cpp): no symbol. The weapon in a slot, the current one
     // for a negative index.
     CWeapon* GetSlotWeapon(int index) {
         if (index < 0)
@@ -182,7 +182,7 @@ public:
     CAnimMorph m_head;                      // +0x3170
     CMatrix m_aimMatrix;                    // +0x3f60
     CVector3 m_aimOffset;                   // +0x3fa0
-    float m_aimLimits[4];                   // +0x3fb0 pitch low/high, yaw low/high (objcreate_german)
+    float m_aimLimits[4];                   // +0x3fb0 pitch low/high, yaw low/high (objcreate.cpp)
     bool m_floatingBoneAttached;            // +0x3fc0
     unsigned char unknown3fc1[3];
     CStaticObject* m_floatingObject;

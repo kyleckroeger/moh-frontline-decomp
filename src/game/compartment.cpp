@@ -39,7 +39,7 @@ extern "C" void DCFlushRange(void*, unsigned long);
 #include "game/CSurfaceType.h"
 #include "game/CDmaPacket.h"
 
-/* defined inline in the head of the file (compartment_renderbin places its weak copy) */
+/* defined inline in the head of the file (compartment.cpp places its weak copy) */
 inline bool CRenderBin::IsUsed() { return m_firstTag != 0; }
 
 class CDB;
@@ -125,7 +125,7 @@ struct CTextureCache {
     int m_third;
 };
 
-/* Pointer variables in .sdata holding the scratch area's bounds (as in scene_cmppairs.cpp). */
+/* Pointer variables in .sdata holding the scratch area's bounds (as in scene.cpp). */
 extern void* SPR_BEGIN;
 extern void* SPR_END;
 class CSPRStack {
@@ -814,7 +814,7 @@ void CCompartment::DrawNodeShadows(CPTNode& node, CCharacterShadow& shadow) {
     }
 }
 
-// Key functions placed by the head of the file (compartment_render, compartment_shadowbins), compiled
+// Key functions placed by the head of the file (compartment.cpp), compiled
 // here as file duplicates so that this unit emits their classes' tables in the file's .data block
 // (decision (bs)).
 void CCptSimpleBin::Link(CDmaTag*, CDmaPacket&) {

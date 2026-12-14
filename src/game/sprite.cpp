@@ -27,7 +27,7 @@
 // viewport, screen and texture views, the draw-context fields (its type name,
 // DrawContextView, is this project's), the packet layout, the vertex-copy
 // helper, the polygon and load types, the priorities and CScreen's slots (as
-// in particlesystem_reset.cpp) are inferred. The vertex is the shared
+// in particlesystem.cpp) are inferred. The vertex is the shared
 // _spritepolyvert (colour as one word, read as CColor bytes): a CColor member
 // with constructors changes Link's frame. Compiled with deferred inlining,
 // so the functions are written in reverse image order.

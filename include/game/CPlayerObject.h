@@ -6,9 +6,9 @@
 //   SetScript (+0x124). The overrides are declared below; the slot names are the original's
 //   (GetScriptObject at +0x60, which some views called GetInventory; SetScript, which some
 //   called SetScriptObject).
-// - Weak in the original, so inline here with the matched bodies: GetAIDoodad (bsbifunc_level.cpp),
+// - Weak in the original, so inline here with the matched bodies: GetAIDoodad (bsbifunc.cpp),
 //   SetCollisionId (bsbifunc_playercoll.cpp). GetScriptObject's one weak copy is placed by
-//   objcreate_playerscript.cpp, and Destroy, both AsPlayerObject, GetWorldLinearVelocity and
+//   objcreate.cpp, and Destroy, both AsPlayerObject, GetWorldLinearVelocity and
 //   GetAIDoodad const by player.cpp: declared here, defined __declspec(weak) there (decision (y)).
 //   Every other member function is out of line (player*.cpp units).
 // - The table is emitted with the destructor, the first virtual declared here (player_dtor.cpp, a
@@ -79,7 +79,7 @@ public:
     virtual bool IsDrawEnabled() const;
     virtual EClsnId GetCollisionId() const;
     virtual void SetCollisionId(EClsnId id) { m_collisionId = id; }
-    virtual BSObject* GetScriptObject() const;  // weak: defined in objcreate_playerscript, which places it (decision (y))
+    virtual BSObject* GetScriptObject() const;  // weak: defined in objcreate.cpp, which places it (decision (y))
     virtual void TriggerScriptEvent(int, void*, bool);
     virtual void HandleBulletCollision(CBullet*, const CCollision&);
     virtual CPlayerObject* AsPlayerObject();  // weak: player.cpp
@@ -156,7 +156,7 @@ public:
     int GetCurrentWeaponClipAmoCount() const;
     int GetCurrentWeaponReserveAmoCount() const;
     // View-only inline accessors (no symbol; ruling 11, 2026-12-06), each named as the unit that uses it names it.
-    int GetTeam() const { return m_team; }                                  // name inferred from ShellMenu_levels
+    int GetTeam() const { return m_team; }                                  // name inferred from ShellMenu.cpp
     float GetEyeHeight() const { return m_localCapsule.m_radius; } // name inferred from explosion_obstruct (+0x1bc)
     unsigned char IsNoExplosionPush() const { return m_noExplosionPush; }   // name inferred from explosion_dtor
     CVector3 UpRow() const { return m_tm.up; }                              // names inferred from player_rows
@@ -327,7 +327,7 @@ public:
     float m_value7c0;                      // +0x7c0
     unsigned char m_value7c4;
     unsigned char unknown7c5[3];
-    CAnimatedPlayer* m_soldier;            // +0x7c8 the multiplayer body (decision (z1): player_commit, bsbifunc_mpplayer call CAnimatedPlayer::Get/SetFlocoParams on it)
+    CAnimatedPlayer* m_soldier;            // +0x7c8 the multiplayer body (decision (z1): player_commit, bsbifunc.cpp call CAnimatedPlayer::Get/SetFlocoParams on it)
     unsigned char unknown7cc[4];
     CCamera m_camera;                      // +0x7d0
     UserInterface m_ui;                    // +0xa70

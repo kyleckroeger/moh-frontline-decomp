@@ -12,8 +12,8 @@
 // CleanUp and Begin*MotionUpdate, then CTankObject's InitAI). Which class first declares
 // a slot follows __vt__13CStaticObject and __vt__11CHierObject. The bodies of the inline
 // base virtuals follow the matched units that keep their weak copies (attachobject,
-// hierobject_weak, bsbifunc_distance, bsbifunc_mmg, objcreate_setscript_static,
-// bsbifunc_particle, bsbifunc_asweapon, bsbifunc_hierfire).
+// hierobject_weak, bsbifunc.cpp, objcreate.cpp,
+// bsbifunc.cpp).
 //
 // Inferred, not in any mangled name: the data members (named by offset, as the fragments'
 // views did: the script object at +0x118, the collision id at +0x1dc, the flag byte at

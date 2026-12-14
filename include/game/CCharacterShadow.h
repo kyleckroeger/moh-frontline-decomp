@@ -3,7 +3,7 @@
 //
 // From the original: __vt__16CCharacterShadow (destructor, Draw, IsDrawEnabled). Out of line: the constructor,
 // destructor, Draw and InitClass (shadow.cpp). IsDrawEnabled is weak in the original (inline there) and only
-// declared here: shadow.cpp places it __declspec(weak). GetBox is inline (compartment_nodeshadows places its weak
+// declared here: shadow.cpp places it __declspec(weak). GetBox is inline (compartment.cpp places its weak
 // copy).
 //
 // Inferred, not in any mangled name: the result types and the data, as shadow.cpp names it: the box the shadow

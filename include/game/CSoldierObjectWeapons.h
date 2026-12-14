@@ -1,7 +1,7 @@
 // CSoldierObject's weapon-switch inlines (no symbol; inlined at each use). They need CWeapon complete, so
 // CSoldierObject.h and CWeapon.h both include this file at their end and the definitions appear once both
 // classes are defined (this file has no include guard of its own for that reason).
-// SwitchWeapon (bsbifunc_givegrenade, bsbifunc_setobjinfo; decision (k)): bit 7 of the slot flips the weapon's
+// SwitchWeapon (bsbifunc.cpp; decision (k)): bit 7 of the slot flips the weapon's
 // hand; the dead second test of 'current' is the original's. SelectWeapon (player_weapon; decision (ac)): the
 // same without the hand bit.
 #if defined(GAME_CSOLDIEROBJECT_H) && defined(GAME_CWEAPON_H) && !defined(GAME_CSOLDIEROBJECT_SWITCHWEAPON)

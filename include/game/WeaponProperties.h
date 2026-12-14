@@ -23,8 +23,8 @@ class CSprite;
 
 struct WeaponProperties_struct {
     unsigned long crc;                 // the weapon's name hash
-    short clipSize;                    // +0x04 (bsbifunc_ammo: the maximum ammunition)
-    short fireDelay;                   // +0x06 (bsbifunc_death: the refire rate)
+    short clipSize;                    // +0x04 (bsbifunc.cpp: the maximum ammunition)
+    short fireDelay;                   // +0x06 (bsbifunc.cpp: the refire rate)
     float speed;                       // +0x08
     short bulletType;                  // +0x0c
     short projectile;                  // +0x0e

@@ -48,7 +48,7 @@ public:
     unsigned char GetMuzzleFlashStatus();
     void SetInfiniteAmo(bool);
     bool CanCook() const;
-    short GetWeaponSoundType() const;      // short: its callers sign-extend the result (player_weapon, bsbifunc_grenade)
+    short GetWeaponSoundType() const;      // short: its callers sign-extend the result (player_weapon, bsbifunc.cpp)
     float GetBulletSpeed() const;
     void FireBullet();
     void Update(float, bool);

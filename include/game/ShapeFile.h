@@ -10,7 +10,7 @@
 // written back), so the field stays an int.
 //
 // A particle shape file holds a CTexture image at +0x20 (a runtime class over file data): declared
-// as the plain CTextureRecord (ruling 8, Q7); particlesystem_link loads it through a CTexture
+// as the plain CTextureRecord (ruling 8, Q7); particlesystem.cpp loads it through a CTexture
 // reference, and the PC builds the native object at load.
 //
 // Names from the symbols: ShapeFile (CTexture::Set, CParticleSystem::Register). Field names are
@@ -50,7 +50,7 @@ struct ShapeFile {
     unsigned char unknown04[16];
     int shapeOffset;  // +0x14
     unsigned char unknown18[8];
-    CTextureRecord texture;  // +0x20 a particle shape file's texture (particlesystem_link)
+    CTextureRecord texture;  // +0x20 a particle shape file's texture (particlesystem.cpp)
 };
 
 #endif
