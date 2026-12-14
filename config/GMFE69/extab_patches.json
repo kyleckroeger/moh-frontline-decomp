@@ -2,7 +2,7 @@
   "description": "User-approved 2026-10-27 post-compile patches of the two uninitialized padding bytes of MWCC new/new[] cleanup actions (DELETEPOINTERCOND 0x8b, CATCHBLOCK_32 0x90) in a function's extab record. Offset is from the start of the record; compiled is what our compiler emits (the build fails on anything else); original is what is written. See tools/extab_patch.py and docs/Progress.md.",
   "patches": [
     {
-      "unit": "AISplinePath_finalpoint",
+      "unit": "AISplinePath",
       "function": "__ct__20CAISplinePathManagerFUl",
       "offset": "0x16",
       "action": "0x8b",
@@ -122,7 +122,7 @@
       "original": "2500"
     },
     {
-      "unit": "AISplinePath_generate",
+      "unit": "AISplinePath",
       "function": "GenerateTestSplinePath__13CAISplinePathFRC20CAISplinePathManagerUlPC19_aifilter_simple_v3b",
       "offset": "0x16",
       "action": "0x8b",

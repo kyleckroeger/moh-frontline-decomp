@@ -3,7 +3,8 @@
 // that uses it (PortReadiness step 3.3).
 //
 // From the original: the name and the functions (mangled names). Inferred: the members and the inline Set (no symbol;
-// declared inline here and defined by AISplinePath_generate.cpp, z3).
+// declared inline here and defined by AISplinePath.cpp). The coefficients are four members, not an array:
+// the constructor is empty, and an array of CVector3 would need a constructor loop.
 #ifndef GAME_CAISPLINEPATHSEGMENT_H
 #define GAME_CAISPLINEPATHSEGMENT_H
 
@@ -22,7 +23,10 @@ public:
 
     CAISplinePathSegment* m_next;
     float m_step;
-    CVector3 m_coefficients[4];             // +0x08
+    CVector3 m_a;                           // +0x08: the cubic a t^3 + b t^2 + c t + d
+    CVector3 m_b;
+    CVector3 m_c;
+    CVector3 m_d;
 };
 
 #endif

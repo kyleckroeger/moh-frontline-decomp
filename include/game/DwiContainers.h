@@ -16,7 +16,7 @@
 // Inferred, not in any mangled name: the member names (the matched views'), the bodies of the
 // inline members no weak copy shows, fast_vec's (T*, int, int) constructor and its default
 // growth, list::alloc_node/push_back/push_front/erase/clear/swap, and min/max's bodies
-// (reference-returning, as AISplinePath_segment.cpp's dwi::min).
+// (reference-returning, as AISplinePath.cpp's dwi::min).
 #ifndef GAME_DWICONTAINERS_H
 #define GAME_DWICONTAINERS_H
 

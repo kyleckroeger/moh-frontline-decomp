@@ -26,9 +26,12 @@ public:
     void GetFinalPointForward(CAIFilterRealPosition*);
     void GetNextPointForward(const CAIFilterRealPosition&, CAIFilterRealPosition*, CAIFilterObject*);
 
+    // Inferred inline (no symbol); defined by AISplinePath.cpp, which uses it.
+    inline bool IsPointReached(const CAIFilterRealPosition&);
+
     int m_state;
     float m_t;
-    float m_value08;
+    float m_distance;
     int m_index;
     CAISplinePath* m_path;
     CAISplinePathSegment* m_segment;

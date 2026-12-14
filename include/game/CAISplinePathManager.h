@@ -2,7 +2,7 @@
 // generating them; shared by every file that uses it (PortReadiness step 3.3).
 //
 // From the original: the name and the member functions (mangled names). Inferred: the size (24 bytes, the
-// constructor's stores), the members and their names (AISplinePath_generate's, which fills the buffers).
+// constructor's stores), the members and their names (AISplinePath's, which fills the buffers).
 #ifndef GAME_CAISPLINEPATHMANAGER_H
 #define GAME_CAISPLINEPATHMANAGER_H
 

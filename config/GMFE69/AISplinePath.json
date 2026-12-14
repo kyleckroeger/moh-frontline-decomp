@@ -1,7 +1,7 @@
 {
   "id": "AISplinePath",
   "source": "src/game/AISplinePath.cpp",
-  "category": "reconstructed_game",
+  "category": "restored_library",
   "compiler_family": "GC",
   "compiler_version": "1.3.2",
   "compiler_flags": [
@@ -18,7 +18,7 @@
     "on",
     "-O4,p",
     "-inline",
-    "auto",
+    "auto,deferred",
     "-pragma",
     "cats off",
     "-pragma",
@@ -43,23 +43,35 @@
     {
       "name": ".text",
       "address": "0x8004fa94",
-      "size": 388,
+      "size": 8764,
       "type": 1
     },
     {
       "name": "extab",
       "address": "0x8000a9c4",
-      "size": 24,
+      "size": 152,
       "type": 1
     },
     {
       "name": "extabindex",
       "address": "0x80011b28",
-      "size": 36,
+      "size": 168,
+      "type": 1
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8016faf0",
+      "size": 211,
       "type": 1
     }
   ],
   "functions": [
+    {
+      "name": "GenerateTestSplinePath__13CAISplinePathFRC20CAISplinePathManagerUlPC19_aifilter_simple_v3b",
+      "address": "0x80050af4",
+      "size": 2944,
+      "binding": 1
+    },
     {
       "name": "GenerateSplinePath__20CAISplinePathManagerFUlUlUlPC19_aifilter_simple_v3",
       "address": "0x8004fa94",
@@ -77,12 +89,116 @@
       "address": "0x8004fb90",
       "size": 136,
       "binding": 1
+    },
+    {
+      "name": "__ct__13CAISplinePathFv",
+      "address": "0x800516b0",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "__dt__13CAISplinePathFv",
+      "address": "0x80051674",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "__ct__20CAISplinePathManagerFUl",
+      "address": "0x8004fc18",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "GetFinalPointForward__22CAISplinePathTraversalFP21CAIFilterRealPosition",
+      "address": "0x8004fcbc",
+      "size": 280,
+      "binding": 1
+    },
+    {
+      "name": "GetClosestParameter__20CAISplinePathSegmentFfRC20CAIFilterRealVector3",
+      "address": "0x800516b4",
+      "size": 1056,
+      "binding": 1
+    },
+    {
+      "name": "SetupNextSegmentForward__22CAISplinePathTraversalFRC21CAIFilterRealPosition",
+      "address": "0x800505b0",
+      "size": 432,
+      "binding": 1
+    },
+    {
+      "name": "MakeModifiedNextPoint__22CAISplinePathTraversalFv",
+      "address": "0x80050760",
+      "size": 840,
+      "binding": 1
+    },
+    {
+      "name": "GetNextPointForward__22CAISplinePathTraversalFRC21CAIFilterRealPositionP21CAIFilterRealPositionP15CAIFilterObject",
+      "address": "0x8004fdd4",
+      "size": 1480,
+      "binding": 1
+    },
+    {
+      "name": "ContinueTraversalForwardAStar__22CAISplinePathTraversalFP15CAIFilterObject",
+      "address": "0x8005039c",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "PrepareForTraversalForward__22CAISplinePathTraversalFP13CAISplinePathbP15CAIFilterObject",
+      "address": "0x8005041c",
+      "size": 404,
+      "binding": 1
+    },
+    {
+      "name": "__dt__22CAISplinePathTraversalFv",
+      "address": "0x80050aa8",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "__ct__22CAISplinePathTraversalFv",
+      "address": "0x80050ae4",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "__ct__20CAISplinePathSegmentFv",
+      "address": "0x80051ccc",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "__dt__20CAISplinePathSegmentFv",
+      "address": "0x80051c90",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "ExpandDerivative__20CAISplinePathSegmentFfR8CVector3",
+      "address": "0x80051ad4",
+      "size": 188,
+      "binding": 1
+    },
+    {
+      "name": "Expand__20CAISplinePathSegmentFfR8CVector3",
+      "address": "0x80051b90",
+      "size": 256,
+      "binding": 1
     }
   ],
   "externals": {
+    "BSObjectTriggerEvent__FP8BSObjectUsPvP8BSObjectb": "0x8003a46c",
     "DWI_alloc__FPCcii": "0x8001c974",
-    "GenerateTestSplinePath__13CAISplinePathFRC20CAISplinePathManagerUlPC19_aifilter_simple_v3b": "0x80050af4",
-    "MEM_free": "0x8014f83c"
+    "GetDistanceSquaredXYReal__21CAIFilterRealPositionCFRC21CAIFilterRealPosition": "0x8005a6d0",
+    "GetDistanceXYReal__21CAIFilterRealPositionCFRC21CAIFilterRealPosition": "0x8005a728",
+    "MEM_free": "0x8014f83c",
+    "SetupAStarPathWalkForPatrol__9CAIObjectFRC20CAIFilterRealVector3": "0x8004c490",
+    "UpdateAStarPathWalk__9CAIObjectFv": "0x8004b988",
+    "__construct_new_array": "0x801384fc",
+    "__dl__FPv": "0x8001ca2c",
+    "__dla__FPv": "0x8001c9e8",
+    "__nwa__FUl": "0x8001cae8"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -93,14 +209,98 @@
   "original_file": "AISplinePath.cpp",
   "original_file_index": 2053,
   "pooled_sections": [
-    ".rodata"
+    ".sdata2"
   ],
   "pool_references": [
     {
-      "section": ".rodata",
+      "section": ".sdata2",
       "offset": 0,
-      "size": 108,
-      "address": "0x8016faf0"
+      "size": 4,
+      "address": "0x8034f9b0"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 4,
+      "size": 4,
+      "address": "0x8034f9ac"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 8,
+      "size": 4,
+      "address": "0x8034f9b4"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 12,
+      "size": 4,
+      "address": "0x8034f9a8"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 16,
+      "size": 4,
+      "address": "0x8034f9b8"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 24,
+      "size": 8,
+      "address": "0x8034f9c0"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 32,
+      "size": 8,
+      "address": "0x8034f9c8"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 40,
+      "size": 4,
+      "address": "0x8034f9d0"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 44,
+      "size": 4,
+      "address": "0x8034f9d4"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 48,
+      "size": 4,
+      "address": "0x8034f9d8"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 52,
+      "size": 4,
+      "address": "0x8034f9dc"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 56,
+      "size": 4,
+      "address": "0x8034f9e0"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 60,
+      "size": 4,
+      "address": "0x8034f9e4"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 64,
+      "size": 4,
+      "address": "0x8034f9e8"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 68,
+      "size": 4,
+      "address": "0x8034f9ec"
     }
   ]
 }
