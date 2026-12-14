@@ -1135,3 +1135,7 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   SFILTER_unpackxalf, 1 -> 0, pending a ruling). Here the address of a whole local array was recomputed at its use; a constant offset into
   one (`&a[2]`, a member that isn't first) was hoisted out of the loop. If the draft needs a named pointer to get the hoist, test the offset
   before looking for a dead object. research/notes/unpackxalf-row5.md.
+- **An increment whose value is used is not expression-propagated** (loop16 nC, row 51 DisplayHint 6 -> 0, landed). `p += n` and a statement
+  `p++;` are plain assignments when IRO_ExpressionPropagation runs, so they fold into later uses as `p + n` and take any copy of p with
+  them. `q = p++`, `*p++` and `*++p` stay EPOSTINC/EPREINC nodes: p really moves and a copy taken before survives. Use it where the
+  original has `mr rA,rB; ... addi rB,rB,n`. research/notes/displayhint-row51.md.

@@ -941,7 +941,8 @@
     "box_extents.json",
     "compartment.json",
     "particlesystem_render.json",
-    "scene_sweepall.json"
+    "scene_sweepall.json",
+    "bsbifunc_displayhint.json"
   ],
   "progress": {
     "code_bytes": 1414572,

@@ -153,6 +153,7 @@ In each of these the original keeps a variable, copy or instruction that our sou
 - **Sources:** scratch/loop8/tD/notes.md, scratch/loop7/mB/notes.md, matching-rules.md "Tier A run".
 
 ### 51 DisplayHint (bsbifunc.cpp, 400 B)
+- **LANDED 2026-12-14** (loop16 nC) as unit bsbifunc_displayhint, without the countdown loop; research/notes/displayhint-row51.md. The text below is history.
 - **Code-exact, waits for a ruling (loop15 mAR, 2026-12-13):** research/notes/displayhint-row51.md.
 - **Score:** 6 (blind 3), research/drafts/DisplayHint.8001e0f8.cpp. Of those 6, 3 are SDA relocation artefacts. Equal: scratch/loop6/cC2/displayhint_h8.cpp.
 - **Why:** The original keeps `texts` as a real copy (`mr r31,r30`) while r30 advances as &next.

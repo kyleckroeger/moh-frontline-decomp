@@ -1,4 +1,33 @@
-# Row 51 DisplayHint (400 B): code-exact, waiting for a ruling (2026-12-13, loop15 mAR)
+# Row 51 DisplayHint (400 B): LANDED 2026-12-14 (loop16 nC), unit bsbifunc_displayhint
+
+    slot = g_HintTextArray[objective - 1];      // const char* [20][3], as bsbifunc.cpp and bsbifunc_level.cpp declare it
+    texts = slot++;
+    if (texts[next = *(int*)++slot]) {
+
+The original keeps `texts` as a real copy (`mr r31,r30`) while the same pointer moves on in place (`addi r30,r30,8`). The draft's
+record struct with `&hint->next` was the wrong assumption: the row is three slots, and the code walks it.
+
+**Mechanism (read from IRO dumps).** IRO_ExpressionPropagation works on assignment nodes. `p += 2` and a statement `p++;` have become
+`p = p + n` by then, are folded into the later uses as `[p + 8]`, and the copy goes with them. An increment whose VALUE is used stays
+an EPOSTINC/EPREINC node, isn't folded, and keeps the copy. The countdown loop worked for the same reason (its `data++` was an
+EPOSTINC), so the loop was never needed. The backend merges the two steps into one `addi 8`.
+
+The index is assigned inside the subscript (accepted 2026-11-30): as its own statement the load gets a CSE temp and an extra `mr` (60).
+Declaration order texts, slot, objective, next gives the registers.
+
+**Layout rechecked** (maintainer's lead): BIFunc_AddHint stores at [level-1][slot-1] with a 12-byte stride, the resets clear +8, +0, +4
+of 20 rows, and the table is 0xF0 bytes. Two texts, then the index: the fields were right, the access path was not.
+
+| Form | Lines |
+| --- | ---: |
+| `texts = slot++;` then `*++slot` in the subscript | 0 |
+| `texts = *p++;` with p a pointer to `const char*[2]` | 0 (not used: steps from the texts onto the next member) |
+| `texts = slot; ++slot;` then `*++slot` | 59 |
+| `texts = slot++; slot++;` | 2 (`addi 4` and `stw 4`) |
+| `texts = slot; slot += 2;` or two `slot++;` statements | 95 |
+| one `int i` for the objective and the index, `p += 2` | 95 (the copy survives the IR, the step doesn't) |
+
+# History: the declined countdown form (2026-12-13, loop15 mAR)
 
 Not landed. `research/drafts/pending/DisplayHint.countdown.cpp`: 0 lines, against 6 with the draft.
 one_unit on a trial unit (manifest like bsbifunc_hinttext, removed again): bsbifunc_displayhint: VERIFIED
