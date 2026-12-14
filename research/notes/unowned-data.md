@@ -216,3 +216,12 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
     The only other such list is CBulletDecalManager's (`private CUcodeRenderBin`, decal.cpp).
   - Tables whose key functions are in the file come out in the image order of the key functions.
   The unit owns every section of the file; research/data/{bss,init}/particlesystem.cpp removed.
+
+- 2026-12-14 cD merge: UserInterface.cpp whole (14 units -> `UserInterface`, 19,496 B code unchanged; RTTI on, -inline
+  auto,deferred, source in reverse image order). The order of the constants names helpers that the linker removed after
+  inlining: 21, 1/59.94, 0, 63 come before DisplayTimeStamp's (the whole fade of UpdateXFilesText is a function defined
+  after it, and its static xxxFadeValue is the last .sbss item), and 4.5 and 5 come between DrawRadar's and Update's (two
+  short functions that set the health panel's time and mode, used by DrawCompass and Init). The strings of two more
+  stay in layout functions: "Team Score: %d" ... "Accuracy: %d%%" between DrawViewportEdge and DrawScore, and "Please
+  reconnect the Controller\n", " to Socket %d\n" between DrawScore and Draw. UserInterface_block.h is gone (the prime list
+  comes from DwiHashMap.h, the tables from the functions that use them).

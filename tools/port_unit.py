@@ -92,6 +92,9 @@ def find(symbol, original, locals_):
         # MW numbers function statics per compilation: name$123.
         stem = symbol["name"].split("$", 1)[0]
         candidates = [s for key, items in locals_.items() if key.split("$", 1)[0] == stem for s in items]
+        if len(candidates) > 1 and symbol["type"] == 1:
+            # Two functions' statics of one name (UserInterface.cpp's two `buffer`s): the size tells them apart.
+            candidates = [s for s in candidates if s["type"] == 1 and s["size"] == symbol["size"]]
     return candidates[0] if len(candidates) == 1 else None
 
 
