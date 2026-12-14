@@ -809,7 +809,6 @@
     "bsbifunc_sedevent.json",
     "scene_closestplayer.json",
     "texture_load.json",
-    "aramalloc_alloc.json",
     "Gecko_ExceptionPPC_endcatch.json",
     "skybox.json",
     "sbasync_done.json",

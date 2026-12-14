@@ -40,11 +40,23 @@
     {
       "name": ".text",
       "address": "0x801501ec",
-      "size": 456,
+      "size": 1304,
+      "type": 1
+    },
+    {
+      "name": ".data",
+      "address": "0x80192e10",
+      "size": 233,
       "type": 1
     }
   ],
   "functions": [
+    {
+      "name": "ARAM_alloc_node__FP17ARAM_POOL_MANAGERPCcUi14ARAM_DIRECTION",
+      "address": "0x801503b4",
+      "size": 712,
+      "binding": 0
+    },
     {
       "name": "ARAM_NEW_poolmanager",
       "address": "0x801501ec",
@@ -56,14 +68,23 @@
       "address": "0x80150260",
       "size": 340,
       "binding": 1
+    },
+    {
+      "name": "ARAM_alloc",
+      "address": "0x8015067c",
+      "size": 136,
+      "binding": 1
     }
   ],
   "externals": {
+    "BFree": "0x8015000c",
     "MEM_alloc": "0x8014f7dc",
     "NEW_BPoolMan": "0x8014ff44",
     "PRINT_string": "0x801516e0",
     "_restgpr_26": "0x80138a58",
+    "_restgpr_27": "0x80138a5c",
     "_savegpr_26": "0x80138a0c",
+    "_savegpr_27": "0x80138a10",
     "mb_default": "0x8034f3c0",
     "strcpy": "0x80140040"
   },
@@ -76,16 +97,5 @@
     "mb_default"
   ],
   "original_file": "aramalloc.cpp",
-  "original_file_index": 12417,
-  "pooled_sections": [
-    ".data"
-  ],
-  "pool_references": [
-    {
-      "section": ".data",
-      "offset": 0,
-      "size": 15,
-      "address": "0x80192e10"
-    }
-  ]
+  "original_file_index": 12417
 }

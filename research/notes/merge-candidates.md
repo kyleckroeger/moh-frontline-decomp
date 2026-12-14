@@ -44,7 +44,7 @@ Single-row files: the merge is never the blocker, and most of them are already o
 | debug_prof.cpp | 3 | 77 (980, 0: LANDED 12-07 into debug_prof) |
 | ShellMenu.cpp | 39 | 73 (860, 16) |
 | scene.cpp | 31 | 82 (800, 176 today with length -9, 185 in the queue) |
-| aramalloc.cpp | 2 | 26 (712, 25) |
+| aramalloc.cpp | 0 | 26 LANDED 12-13 (loop15 mAP): aramalloc is a whole-file unit. |
 | swvideodisplaylist.cpp | 2 | 44 (620, 6) |
 | SND supxalf (no file record) | - | 5 (508, 1) |
 | font.cpp | 5 | 67 (416, 8 = 7 + one unrelocated `lfs 0(r4)` line) |
@@ -80,7 +80,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 | 18 | CreateDestructable | 2,028 | objcreate.cpp | 0 | - | LANDED 12-13 (loop15 mAN) into unit objcreate_createplayer. |
 | 22 | ChooseCoverPointByType | 1,632 | AIFilter.cpp | 0 | C | LANDED 12-07 (loop13 mV2) into unit AIFilter_runaway. |
 | 23 | CMatrix::Rotate | 376 | matrix.cpp | 21 / NOCOMPILE | R, C | FPR order inside the one landed BuildRot body. A second body is declined. |
-| 26 | ARAM_alloc_node | 712 | aramalloc.cpp | 25 | C | Stale degree from a coalesced copy. |
+| 26 | ARAM_alloc_node | 712 | aramalloc.cpp | 0 | - | LANDED 12-13 (loop15 mAP) into unit aramalloc. |
 | 27 | CParticleSystem::UpdateBoundingBox | 2,948 | particlesystem.cpp | 47 / NOCOMPILE | C, then M | Degree/graph change (beam 97/99), then the file merge with 86. |
 | 28 | PATHI_seeknextnode | 908 | path.c | 0 | - | LANDED 12-13 (loop15 mAJ) into unit path_restore. |
 | 29 | GetClosestWaypointByType | 784 | AIFilter.cpp | 0 | LANDED | LANDED 12-12 (loop14 mAI, unit AIFilter_visit). |

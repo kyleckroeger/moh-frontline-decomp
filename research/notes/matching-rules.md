@@ -1040,3 +1040,9 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   code is the same. Use one body in every fragment that compiles the helper.
 - **Replay the plain form, not only the best-scoring draft** (same row): the 2-line draft's parameter copies needed two
   separate moves, the 57-line plain form needed one copy anywhere. research/notes/createdestructable-row18.md.
+- **Old helper-body grids are worth rerunning after one structural fix** (mAP, row 26 ARAM_alloc_node, 56 -> 0, landed). The
+  right list pop had been tried in 2026-11 and rejected, because a rounding inline elsewhere hid its effect and because it
+  broke a landed neighbour. Score grids on `order`, and when a body is right for one user, respell the other user too.
+- **A single-return helper removes a stale degree that a two-return one leaves** (same row): the reverse of row 76's rule.
+- **A rounded parameter assigned from an inline is numbered as the inline's result, not as the parameter** (same row): write
+  `size = size + (a - 1) & ~(a - 1);` out when the original colours it like a parameter. research/notes/aramalloc-node-row26.md.

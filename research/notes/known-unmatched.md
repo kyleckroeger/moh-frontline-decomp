@@ -111,6 +111,7 @@ These rows are code-exact or nearly so with a form the maintainer declined, or t
 - **Sources:** scratch/loop8/tA/notes.md, scratch/loop4/tr4/notes.md.
 
 ### 26 ARAM_alloc_node (aramalloc.cpp, 712 B)
+- **LANDED 2026-12-13 (loop15 mAP)** into unit aramalloc; how it closed: research/notes/aramalloc-node-row26.md. The text below is history.
 - **Score:** 25 in the queue, but that draft (research/drafts/ARAM_alloc_node.801503b4.cpp) breaks the landed ARAM_NEW_pool's BListPop/append bodies, which is the declined two-bodies family. The consistent baseline is **56** (scratch/loop4/regrules/ar/cons.cpp).
 - **Why:**
   1. First the inline bodies: no pop/append spelling suits both functions. A 7x10 grid was tried.

@@ -30,7 +30,7 @@ declaration per class. It sets the overall order; these priorities apply within 
 ## What is left
 
 <!-- sync_docs:status -->
-Verified: **1,395,124 / 1,414,572 code bytes (98.63%)**. Left: about 19.3 KB in 17 functions across 14 source files.
+Verified: **1,395,836 / 1,414,572 code bytes (98.68%)**. Left: about 18.6 KB in 16 functions across 13 source files.
 
 | Priority | Area | Left | Main files |
 | ---: | --- | ---: | --- |
@@ -40,15 +40,14 @@ Verified: **1,395,124 / 1,414,572 code bytes (98.63%)**. Left: about 19.3 KB in 
 | 1 | Scripting and level objects | 0.8 KB | `bsbifunc.cpp` |
 | 2 | Rendering | 1.2 KB | `scene.cpp`, `font.cpp` |
 | 2 | Shell and HUD | 0.9 KB | `ShellMenu.cpp` |
-| 2 | System | 0.7 KB | `aramalloc.cpp` |
 | 2 | Audio | 0.5 KB |  |
 | 3 | Multiplayer (by name) | 2.2 KB | `DrawFragCount` |
 
 Priority 1 is 13.8 KB and would take the project to 99.6% at most.
 
-Partial-source sweep: 17 consistent (19.3 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
+Partial-source sweep: 16 consistent (18.6 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
 
-Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 16 of the 17 drafts proven in play (`docs/Dolphin.md`).
+Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 15 of the 16 drafts proven in play (`docs/Dolphin.md`).
 <!-- /sync_docs:status -->
 
 All of it is game and engine C/C++, and most of those files are already partly
