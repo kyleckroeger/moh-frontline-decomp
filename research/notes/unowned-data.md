@@ -185,8 +185,8 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   mixed -inline/RTTI flags. (staticmesh.cpp: merged and owned, hC 2026-12-06.)
 - ShellMenu.cpp's .sdata after g_NumPlayers: the file-local g_ConfigFilename (shellinit) and
   emptyString (messages), with their strings in .rodata: two fragments, so a merge.
-- Named constants in pooled .sdata2 (CONTACT_EPSILON/_SQRD in collision, TIME_STEP_EPSILON and
-  MAX_TIME_STEP in scene, DEFAULT_FOV in player, CCamera::ASPECT_4x3): owning them needs the unit's
+- Named constants in pooled .sdata2 (CONTACT_EPSILON/_SQRD in collision,
+  DEFAULT_FOV in player, CCamera::ASPECT_4x3): owning them needs the unit's
   .sdata2 unpooled in the original's order. random.cpp's `seed` (.data): owned since 2026-12-06 (unit random, mA).
 - sndvoicereserved, lasthandle and its guard (salloc.c .sbss): owned by salloc since 2026-12-13 (row 75, mAL).
 - Vtables and RTTI records of multi-unit files (particlesystem, AIFilter, player, compartment,
@@ -225,3 +225,12 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   stay in layout functions: "Team Score: %d" ... "Accuracy: %d%%" between DrawViewportEdge and DrawScore, and "Please
   reconnect the Controller\n", " to Socket %d\n" between DrawScore and Draw. UserInterface_block.h is gone (the prime list
   comes from DwiHashMap.h, the tables from the functions that use them).
+
+- 2026-12-14 cD merge: scene.cpp whole (32 units -> `scene`, 20,880 B code unchanged; RTTI on, `-inline deferred`
+  without auto, source in reverse image order). With auto, Remove was expanded in Shutdown and Shutdown in ~CScene,
+  which the original calls: here only `inline` functions are expanded. The sort templates (iter_swap, median,
+  unguarded_partition_, sort_, quick_sort_) are therefore `inline`, and the copies inside sort_'s expanded recursion
+  come out right. RemoveNode_now has IsNodeInScene's test expanded, through a helper (IsLinked, inferred).
+  dwi::vector::reserve stays a call because its expanded size is just over the compiler's limit of 512 (508 without the
+  `bytes` local). The unit owns .rodata, .data (the five member pointers), .sbss and .sdata2.
+  TIME_STEP_EPSILON (global, read by collision.cpp) is scene.cpp's: the file's .sdata2 only lines up with it first.

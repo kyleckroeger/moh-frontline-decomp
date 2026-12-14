@@ -329,7 +329,7 @@ Merges continued, 2026-11-13 (agents dtor1 and merge9, `research/archive/loop3-s
 through the inline `clear()` (an expanded inline numbers its locals in reverse declaration
 order, so the out-of-line copy and the copy inlined into reserve colour alike only when both
 expand clear()); `include/game/DwiContainers.h` now does the same (all 115 units on the Dwi and
-CScene headers verified unchanged, scene_dtor's stripped labels renumbered). alarm, bsutil and
+CScene headers verified unchanged, scene's stripped labels renumbered). alarm, bsutil and
 pumhandler are one unit each (pumhandler: deferred inlining written last to first, every list
 member defined in the class so the weak copies are emitted before UpdateSubtitles,
 `.sdata2` pooled; `pumhandler_block.h` and the file's research/data drafts removed). Re-run

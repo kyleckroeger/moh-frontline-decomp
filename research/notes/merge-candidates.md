@@ -43,7 +43,7 @@ Single-row files: the merge is never the blocker, and most of them are already o
 | dmmorph.cpp | 2 | 84 (1,260, 2) |
 | debug_prof.cpp | 3 | 77 (980, 0: LANDED 12-07 into debug_prof) |
 | ShellMenu.cpp | 39 | none (73 LANDED 12-14 into ShellMenu_dtor) |
-| scene.cpp | 32 | none (82 LANDED 12-14, unit scene_sweepall) |
+| scene.cpp | 1 | none (MERGED WHOLE 2026-12-14, cD, 32 units -> 1) |
 | aramalloc.cpp | 0 | 26 LANDED 12-13 (loop15 mAP): aramalloc is a whole-file unit. |
 | swvideodisplaylist.cpp | 1 | none (44 LANDED 12-07; merged 2026-12-14, cleanup cB) |
 | SND supxalf (no file record) | - | none (5 LANDED 12-14 into supxalf) |

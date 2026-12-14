@@ -12,10 +12,6 @@ const float CONTACT_EPSILON_SQRD = 0.000244140625f;
 extern const float DEFAULT_FOV;
 const float DEFAULT_FOV = 35.0f;
 
-// .sdata2, between weaponfactory.cpp's and scene.cpp's constants.
-extern const float TIME_STEP_EPSILON;
-const float TIME_STEP_EPSILON = 0.015625f;
-
 
 // .sdata, after camera.cpp's RTTI records, before fader.cpp's.
 
