@@ -30,23 +30,23 @@ declaration per class. It sets the overall order; these priorities apply within 
 ## What is left
 
 <!-- sync_docs:status -->
-Verified: **1,399,832 / 1,414,572 code bytes (98.96%)**. Left: about 14.6 KB in 13 functions across 11 source files.
+Verified: **1,400,248 / 1,414,572 code bytes (98.99%)**. Left: about 14.2 KB in 12 functions across 10 source files.
 
 | Priority | Area | Left | Main files |
 | ---: | --- | ---: | --- |
 | 1 | Collision | 5.4 KB | `cdbobject.cpp`, `box.cpp`, `matrix.cpp` |
 | 1 | Animation | 3.6 KB | `animtran.cpp`, `dmmorph.cpp`, `dmcluster.cpp` |
 | 1 | Scripting and level objects | 0.8 KB | `bsbifunc.cpp` |
-| 2 | Rendering | 1.2 KB | `scene.cpp`, `font.cpp` |
 | 2 | Shell and HUD | 0.9 KB | `ShellMenu.cpp` |
+| 2 | Rendering | 0.8 KB | `scene.cpp` |
 | 2 | Audio | 0.5 KB |  |
 | 3 | Multiplayer (by name) | 2.2 KB | `DrawFragCount` |
 
-Priority 1 is 9.8 KB and would take the project to 99.6% at most.
+Priority 1 is 9.8 KB and would take the project to 99.7% at most.
 
-Partial-source sweep: 13 consistent (14.6 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
+Partial-source sweep: 12 consistent (14.2 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
 
-Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 12 of the 13 drafts proven in play (`docs/Dolphin.md`).
+Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 11 of the 12 drafts proven in play (`docs/Dolphin.md`).
 <!-- /sync_docs:status -->
 
 All of it is game and engine C/C++, and most of those files are already partly
@@ -224,7 +224,7 @@ with a scoring-harness padding array. It waits for a player.cpp merge (multiplay
 - The `GelziabarStone : dwi::IVisitor<ISceneNode>` stub in player.cpp, attested only by its RTTI name strings, as a
   linker-stripped stub for a class the original attests.
 - As an interim draft form only (not landable until proven): BSFileReadClass's final loop in an inline helper.
-- Kept declined: DrawTextCentered's second inline body, PlayerScreenFlash's by-value operator=, an
+- Kept declined: DrawTextCentered's second inline body (landed 2026-12-13 without one, research/notes/drawtextcentered-row67.md), PlayerScreenFlash's by-value operator=, an
   identity Copy() (DoTargetCheck landed 2026-12-12 without one, see the 2026-12-13 ruling).
 
 **Rulings (maintainer, 2026-12-05: "go with your suggestions", tier A/B/C questions):**

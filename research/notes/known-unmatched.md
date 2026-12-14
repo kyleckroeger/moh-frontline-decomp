@@ -35,6 +35,7 @@ Sources are the most useful notes. Every row also has its queue note in `researc
 These rows are code-exact or nearly so with a form the maintainer declined, or they wait on an open tier A question. A ruling reopens them. No compiler finding is needed.
 
 ### 67 CFont::DrawTextCentered (font.cpp, 416 B)
+- **LANDED 2026-12-13 (loop15 mAS)** into unit font_centeredf with the one shared DrawText body: research/notes/drawtextcentered-row67.md. The text below is history.
 - **Score:** 8 (blind 1), research/drafts/DrawTextCentered.8007cdb0.cpp (rescored 12-05). Other forms:
   - 0: research/drafts/pending/DrawTextCentered.DTC_BEST0.cpp, which uses the declined form.
   - 9: the shared DrawText body, scratch/loop7/dD/dtc_best.cpp.

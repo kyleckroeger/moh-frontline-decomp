@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1399832,
+    "matching_code_bytes": 1400248,
     "total_executable_code_bytes": 1414572,
-    "percent": 98.95798870612454,
+    "percent": 98.98739689460841,
     "categories": {
-      "reconstructed_game": 1163072,
+      "reconstructed_game": 1163488,
       "restored_library": 236760
     },
-    "matching_functions": 4996
+    "matching_functions": 4997
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -707,7 +707,7 @@
     "src/game/fiber.cpp": "d920d3ecd66f106f5725f37613fc93b6a401ae031338df6ee595d9f547e6b6df",
     "src/game/filesys.cpp": "259a7430d3986a1818686346a3c8a30e877dce564d9164e20125770692720daa",
     "src/game/font.cpp": "bf563418697d7627252bec1b523898486b5a0d5d80f3ead5a76818f06ea0f2ec",
-    "src/game/font_centeredf.cpp": "1c2daacaded0e4fd1df2a43c19ed0c0180746be411e03bb5ab66f9a22c2ccc76",
+    "src/game/font_centeredf.cpp": "f379b21302ae214d5c1002396470d4679402058b9936587e56362bfb84ffa069",
     "src/game/font_draw.cpp": "e24bb17f89c90ff518d769be72bb6cfc3011559b99facbe96aca359edfd179e5",
     "src/game/font_driver.cpp": "a635a8ba37386aa9a7f19a25bed70e1feffa98e22af2adcff9be8091ea8eba3e",
     "src/game/font_render.cpp": "04446ad2c3d97e5861c51393360ebc74f7f785bfa0e504a61277b85ee8db02ed",
@@ -2053,7 +2053,7 @@
     "config/GMFE69/float.json": "537fb4d0ee51e3294b0dea035054b286609ef8c0c0ebc91335425c68160199db",
     "config/GMFE69/flush_cache.json": "aa1c08f24f7fa7ce6bf2cfa32e6ae398b7b93fea2374de2a6120d5e28e6b9578",
     "config/GMFE69/font.json": "798df666ad6d6a837242371073f1f130db1ba092544769d077f05744035d4e0e",
-    "config/GMFE69/font_centeredf.json": "972500808d107b57d7ea10d5f524a32f7bc768de82812ce406d8444d66bb10a3",
+    "config/GMFE69/font_centeredf.json": "64ba9d46820a14090f5cfd139f1f204657be5e27be0a6c902e8514311c9a4b9b",
     "config/GMFE69/font_draw.json": "83cbbe42e8e4dce6cdd209e1bc67b307b02bc4aa8a4ae24e14bbea2435c142dc",
     "config/GMFE69/font_driver.json": "a726c1679a9151a3ab60f8d978238db39546952295dd371199f8b9225ade9e27",
     "config/GMFE69/font_render.json": "68097e75b59cbf16172b5f221828e1b1dc5edd40c0476469b50f1cd8d4d8c6d5",
@@ -41221,8 +41221,8 @@
     {
       "id": "font_centeredf",
       "category": "reconstructed_game",
-      "functions": 1,
-      "code_bytes": 512,
+      "functions": 2,
+      "code_bytes": 928,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -41256,8 +41256,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "45c4fe2d040a824fcfbbf7562cfcfdbadaa36ae9b6db55c3369e9653d86ffd6c",
-      "linked_sha256": "b5067ae26f1d80a8eb8a3defdd732ea76b7bed4e6d9d50d677c1107f93f3c459"
+      "object_sha256": "0eb78b5dd30bba3a0445ef6974db53338b6eb61d54070be533c7d85dd73ce978",
+      "linked_sha256": "be1838833bb067b0a485aeccb8f2ece94bafe68c0a71dc37198e1c238e267f83"
     },
     {
       "id": "proxtrig_messages",
@@ -42874,20 +42874,6 @@
             "size": 2696,
             "kind": "function",
             "name": "TestCDBBranchNodeCollision<6CLine3>__10CCDBObjectCFRC13CDBBranchNodeRC6CLine3R10CCollisionbRQ23dwi24fast_vec<P11CDBTriGroup>",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/font.cpp [symbol evidence]",
-        "file_record": 72,
-        "file_name": "font.cpp",
-        "ranges": [
-          {
-            "address": "0x8007cdb0",
-            "size": 416,
-            "kind": "function",
-            "name": "DrawTextCentered__5CFontFfPCc",
             "evidence": "exception-index"
           }
         ]

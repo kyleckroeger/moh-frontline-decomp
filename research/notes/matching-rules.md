@@ -1083,3 +1083,9 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   CPathNodeList ctor, 7 -> 0, landed). `T* data = Data();`, then passed by value to a small stepping helper, numbers the
   pointer with the inline's locals; `T* data = m_data;` is replaced by one late CSE temp. Use it when the replay wants a
   CSE'd member load at an index among the inlined locals. Same instructions. research/notes/pathnodelist-ctor-row79.md.
+- **When an inlined body colours differently in two callers, move the caller's own values into an inline** (mAS, row 67
+  DrawTextCentered, landed). Locals of an inline expanded earlier pop before a later inline's locals; the caller's user locals
+  pop after them, whatever their declaration order. The inlined DrawText had been blamed, and a second body tried, since
+  2026-10. research/notes/drawtextcentered-row67.md.
+- **Operand order of a product without a new number: an out-reference helper** `r = a; r *= b;` (same row). The value-returning
+  `Mul` gives the same order but its result is an inline temp, which moved the colours.

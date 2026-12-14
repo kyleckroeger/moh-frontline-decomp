@@ -44,28 +44,24 @@
     {
       "name": ".text",
       "address": "0x8007cbb0",
-      "size": 512,
+      "size": 928,
       "type": 1
     },
     {
       "name": "extab",
       "address": "0x8000c028",
-      "size": 8,
+      "size": 16,
       "type": 1,
-      "linked_size": 16,
-      "stripped_objects": [
-        "@30"
-      ]
+      "linked_offset": 8,
+      "linked_size": 24
     },
     {
       "name": "extabindex",
       "address": "0x80012fb0",
-      "size": 12,
+      "size": 24,
       "type": 1,
-      "linked_size": 24,
-      "stripped_objects": [
-        "@31"
-      ]
+      "linked_offset": 12,
+      "linked_size": 36
     }
   ],
   "functions": [
@@ -73,6 +69,12 @@
       "name": "DrawTextCenteredF__5CFontFfPCce",
       "address": "0x8007cbb0",
       "size": 512,
+      "binding": 1
+    },
+    {
+      "name": "DrawTextCentered__5CFontFfPCc",
+      "address": "0x8007cdb0",
+      "size": 416,
       "binding": 1
     }
   ],
@@ -94,6 +96,12 @@
   "sda_externals": [],
   "original_file": "font.cpp",
   "original_file_index": 3954,
+  "weak_duplicates": [
+    "GetWidthScale__7CScreenFv"
+  ],
+  "file_duplicates": [
+    "DrawText__5CFontFffPCc"
+  ],
   "pooled_sections": [
     ".sdata2"
   ],
@@ -110,11 +118,5 @@
       "size": 8,
       "address": "0x8034ffc0"
     }
-  ],
-  "weak_duplicates": [
-    "GetWidthScale__7CScreenFv"
-  ],
-  "file_duplicates": [
-    "DrawText__5CFontFffPCc"
   ]
 }

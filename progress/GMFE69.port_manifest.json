@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 942,
- "function_bytes_by_status": {"consistent": 14568, "verified": 1390988},
+ "function_bytes_by_status": {"consistent": 14152, "verified": 1391404},
  "data_bytes_owned": 1956698,
  "data_bytes_total": 1976252,
  "functions": [
@@ -1521,7 +1521,7 @@
  [2147994472, 56, "GetColor__5CFontFv", "verified", "src/game/font_render.cpp"],
  [2147994528, 16, "SetColor__5CFontF6CColor", "verified", "src/game/font_render.cpp"],
  [2147994544, 512, "DrawTextCenteredF__5CFontFfPCce", "verified", "src/game/font_centeredf.cpp"],
- [2147995056, 416, "DrawTextCentered__5CFontFfPCc", "consistent", "research/drafts/DrawTextCentered.8007cdb0.cpp"],
+ [2147995056, 416, "DrawTextCentered__5CFontFfPCc", "verified", "src/game/font_centeredf.cpp"],
  [2147995472, 180, "DrawText__5CFontFffPCc", "verified", "src/game/font.cpp"],
  [2147995652, 188, "InitClass__5CFontFP11CRenderListP7CScreen", "verified", "src/game/font.cpp"],
  [2147995840, 136, "__dt__5CFontFv", "verified", "src/game/font.cpp"],

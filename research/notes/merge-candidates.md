@@ -47,7 +47,7 @@ Single-row files: the merge is never the blocker, and most of them are already o
 | aramalloc.cpp | 0 | 26 LANDED 12-13 (loop15 mAP): aramalloc is a whole-file unit. |
 | swvideodisplaylist.cpp | 2 | 44 (620, 6) |
 | SND supxalf (no file record) | - | 5 (508, 1) |
-| font.cpp | 5 | 67 (416, 8 = 7 + one unrelocated `lfs 0(r4)` line) |
+| font.cpp | 5 | 67 LANDED 12-13 (loop15 mAS) into font_centeredf |
 | matrix.cpp | 7 | 23 (376, 21, NOCOMPILE at HEAD) |
 | quaternion.cpp | 2 | 41 (164, 26, NOCOMPILE at HEAD) |
 | bsfile.cpp | 1 | 85 (3,768, 209; 187 interim) |
@@ -97,7 +97,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 | 60 | CCompartment::DrawNode | 1,704 | compartment.cpp | 0 | C | LANDED 12-07 (loop13 mX2) into unit compartment_draw. No longer gates row 4. |
 | 65 | _unpack_skel_frame | 1,820 | skelblend.cpp | 0 | - | LANDED 12-13 (loop15 mAK) into unit skelblend. |
 | 66 | FindIntersection(CLine3, CVolCapsule) | 2,092 | capsule.cpp | 0 | C | LANDED 12-07 (loop13 mS2) into unit capsule_plane. |
-| 67 | CFont::DrawTextCentered | 416 | font.cpp | 8 | R | Exact only with a second DrawText body (decision row). |
+| 67 | CFont::DrawTextCentered | 416 | font.cpp | 0 | - | LANDED 12-13 (loop15 mAS) into unit font_centeredf. |
 | 73 | CShellMenu::ResetShell | 860 | ShellMenu.cpp | 16 | C | Switch value vreg created before the flag clears. |
 | 74 | DMClusterSkelTraverseHeirarchy | 604 | dmcluster.cpp | 6 / NOCOMPILE | C | Pre-RA order of the bounds init block. |
 | 75 | SNDVOICEI_alloc | 1,700 | salloc.c | 0 | - | LANDED 12-13 (loop15 mAL) into unit salloc. |
