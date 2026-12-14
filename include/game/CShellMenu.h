@@ -382,11 +382,6 @@ public:
     inline void ResetPlayers();
     inline void ResetPlayer(int);
 
-    // Inferred (ruling 11; name inferred from ShellMenu_buttons): no symbol. Steps m_nextMission/m_nextLevel to the
-    // level after the current one (GetNextLevel, GetNextLevelCheat). Declared inline here, defined by ShellMenu_buttons
-    // (decision (z3)).
-    inline void AdvanceLevel();
-
     // Inferred (ruling 11; name inferred from ShellMenu_autoload): no symbol. Opens the memory card slot unless it is
     // the open one. The card helpers below (inferred names) are the in-class inlines the card screens share.
     bool IsSlotOpen(int slot) {

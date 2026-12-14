@@ -183,8 +183,7 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   bsbifunc's prompt statics, objcreate's queue/destroy statics, (player.cpp: merged and owned, mH2 2026-12-07),
   debug_prof's none left. AIObject.cpp's g_paioAIObjectListStart: users span the whole file with
   mixed -inline/RTTI flags. (staticmesh.cpp: merged and owned, hC 2026-12-06.)
-- ShellMenu.cpp's .sdata after g_NumPlayers: the file-local g_ConfigFilename (shellinit) and
-  emptyString (messages), with their strings in .rodata: two fragments, so a merge.
+- ShellMenu.cpp's .sdata (g_NumPlayers, g_ConfigFilename, emptyString): owned by the whole-file unit since 2026-12-14.
 - Named constants in pooled .sdata2 (CONTACT_EPSILON/_SQRD in collision,
   DEFAULT_FOV in player, CCamera::ASPECT_4x3): owning them needs the unit's
   .sdata2 unpooled in the original's order. random.cpp's `seed` (.data): owned since 2026-12-06 (unit random, mA).
@@ -234,3 +233,12 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   dwi::vector::reserve stays a call because its expanded size is just over the compiler's limit of 512 (508 without the
   `bytes` local). The unit owns .rodata, .data (the five member pointers), .sbss and .sdata2.
   TIME_STEP_EPSILON (global, read by collision.cpp) is scene.cpp's: the file's .sdata2 only lines up with it first.
+
+- 2026-12-14 cD merge: ShellMenu.cpp whole (39 units -> `ShellMenu`, 42,248 B code unchanged; `-inline auto,deferred`,
+  RTTI off, source in reverse image order). The unit owns .rodata 2,805 B, .data 1,296 B, .sdata and .sbss; .sdata2 stays
+  pooled (constants of removed functions stand between its own). ResetAudio is PassAudioSettingToIStudio +
+  SetupAudioSettings, both expanded: that gives its arrays' slots in both its own code and MemoryCardLoadGame's.
+  GetNextLevel and GetNextLevelCheat have the level step written out (the former AdvanceLevel helper): with it they have
+  the 30 statements that keep them calls. GetSecretsStatus, GetMedalStatus and CheckDataCRC are calls in the original and
+  are written with named locals for the same reason. The start screen's quad is in a helper that follows
+  PlayBriefingMovie (its constant comes after the briefing's).

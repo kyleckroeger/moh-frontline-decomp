@@ -137,8 +137,8 @@ the maintainer has decided which forms are acceptable.
 - `#pragma dont_inline` in game code, and per-field `volatile` on shared EA data.
 - Linker-stripped stubs for classes attested by the original.
 - The extab padding patch ([Progress.md](Progress.md)).
-- `src/game/ShellMenu_block.h`, for `ShellMenu.cpp` only: the block's strings and
-  tables copied from the original into a discarded function with no logic
+- The string functions of `ShellMenu.cpp`: the block's strings whose users the linker
+  removed, copied from the original into discarded functions with no logic
   ([Dolphin.md](Dolphin.md)).
 - Added 2026-11-12 (maintainer delegated these to the coordinator's recommendations; see
   the State section of research/plans/three-day-loop.md, questions 1-17):

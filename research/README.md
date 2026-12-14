@@ -86,7 +86,6 @@ Run these from the repository root, after `tools/setup.py` and `tools/audit.py`.
 | `addunit.py <unit>...` | Register a unit in `project.json` |
 | `land.sh "<subject>" [body]` | Full rebuild, snapshot, doc sync and tests, then commit |
 | `block_files.py` | Per file, which open functions share a data block and can't land alone |
-| `genh.py <output>` | Regenerate `src/game/ShellMenu_block.h` from the original's bytes |
 | `bs_disasm.py <elf> <level.viv> <class>`, `--opcodes`, `--verify <viv>...` | Disassemble GameCube behaviour scripts (`.cbs`/`.sin`). Opcodes come from `BSInitMachine`'s code and built-in names from `BIFunc_` symbols. Its output is game data: don't commit it. |
 | `dolphin_boot.py prepare/run/bisect/diff` | Boot a linked ELF in Dolphin from WSL, compare traces, and bisect crashing or diverging drafts (below) |
 | `input_script.py <script.txt> <out.cpp>` | Build the input probe (`research/probes/input_probe.cpp`) from a text input script (`research/probes/scripts/`) |
