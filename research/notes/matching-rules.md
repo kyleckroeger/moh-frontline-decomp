@@ -1131,3 +1131,7 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
 - **Dead scalar timers: a one-pass loop on the later use keeps the earlier dead store** (mAQ, row 82 SweepAllExtents, 185 -> 0
   in the harness, not landed, form awaiting a ruling). The loop goes on the second half's `t -= OSGetTick()`, not on the
   `t = -OSGetTick()` whose `neg` survives. research/notes/sweepallextents-row82.md.
+- **An unused gap right before a local array whose address is hoisted: the array starts inside a larger object** (nD, row 5
+  SFILTER_unpackxalf, 1 -> 0, pending a ruling). Here the address of a whole local array was recomputed at its use; a constant offset into
+  one (`&a[2]`, a member that isn't first) was hoisted out of the loop. If the draft needs a named pointer to get the hoist, test the offset
+  before looking for a dead object. research/notes/unpackxalf-row5.md.

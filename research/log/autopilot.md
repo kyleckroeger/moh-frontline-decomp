@@ -3377,3 +3377,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-14 [coordinator] row 6 TestCDBBranchNodeCollision<CLine3> (2,696 B) LANDED into cdbobject_line after the ruling on dead timers; cdbobject_fastvec_push and _frame are gone.
 - 2026-12-14 [coordinator] row 45 CVolBox::TestCollision(CVolCapsule) (2,308 B) LANDED into box_dispatch, 12 -> 0 with row 6's dead timer. Its draft note is now research/notes/testcollision-capsule-row45.md.
 - 2026-12-14 [coordinator] row 82 CScene::SweepAllExtents (800 B) LANDED as unit scene_sweepall on the shared headers, after the ruling on one-pass timer loops.
+- 2026-12-14 [loop16 nD] row 5 SFILTER_unpackxalf (508 B) is code-exact with two floats of room in front of discard (decodexac stores its history there); waits for a ruling (research/notes/unpackxalf-row5.md); nothing landed.
