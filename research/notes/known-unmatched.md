@@ -173,6 +173,7 @@ In each of these the original keeps a variable, copy or instruction that our sou
 ## C. Pre-RA scheduling and block splitting
 
 ### 74 DMClusterSkelTraverseHeirarchy (dmcluster.cpp, 604 B)
+- **A 0 form exists since 2026-12-13 (loop15 mAQ; research/drafts/pending/, .unrolled), held for a ruling:** it relies on `high` lying just below `low` in the frame. research/notes/dmcluster-hier-row74.md. The text below is older; its "no source form" claim is wrong.
 - **Score:** 6 (blind 6), research/drafts/DMClusterSkelTraverseHeirarchy.800f53c0.cpp (= scratch/loop5/fitA/DM_BEST6.cpp). The registers are exact.
 - **Why:** The pre-RA order of the low/high bounds init block differs.
   - In ours the high `lfs` has no incoming edge, so it issues at c1 in any input order. fitA2 proved that no statement order gives the original's.

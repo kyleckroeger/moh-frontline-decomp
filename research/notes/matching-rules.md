@@ -1107,3 +1107,7 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   conversion); backend copy propagation removes the `mr` later. Every other copy or wrapper is gone before the loop pass.
 - **A literal bound to a `const T&` parameter is an object of T's size in .sdata** (same row: the 1-byte @497); a string's
   character (`""[0]`) lands in .sdata2 instead.
+- **Two constants loaded into one register: one variable in a small unrolled loop** (mAQ, row 74 DMClusterSkelTraverseHeirarchy,
+  6 -> 0, pending a ruling). `f = A; for (j = 1; j >= 0; j--) { ...f...; f = B; }` keeps one vreg for both loads after unrolling;
+  straight-line assignments never do. In the same row a `depth++` before a call kept its place only when its vreg number equalled
+  that of a float temp in the block, so changing the number of float temps elsewhere moved it. research/notes/dmcluster-hier-row74.md.

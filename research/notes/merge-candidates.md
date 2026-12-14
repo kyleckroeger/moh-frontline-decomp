@@ -99,7 +99,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 | 66 | FindIntersection(CLine3, CVolCapsule) | 2,092 | capsule.cpp | 0 | C | LANDED 12-07 (loop13 mS2) into unit capsule_plane. |
 | 67 | CFont::DrawTextCentered | 416 | font.cpp | 0 | - | LANDED 12-13 (loop15 mAS) into unit font_centeredf. |
 | 73 | CShellMenu::ResetShell | 860 | ShellMenu.cpp | 16 | C | Switch value vreg created before the flag clears. |
-| 74 | DMClusterSkelTraverseHeirarchy | 604 | dmcluster.cpp | 6 / NOCOMPILE | C | Pre-RA order of the bounds init block. |
+| 74 | DMClusterSkelTraverseHeirarchy | 604 | dmcluster.cpp | 6 (0 pending) / NOCOMPILE | C | 0 form held for a ruling (dmcluster-hier-row74.md). |
 | 75 | SNDVOICEI_alloc | 1,700 | salloc.c | 0 | - | LANDED 12-13 (loop15 mAL) into unit salloc. |
 | 76 | CreateDumpObject | 1,640 | objcreate.cpp | 0 | - | LANDED 12-13 (loop15 mAN) into unit objcreate_dump. |
 | 77 | PROFILE_UPDATE | 980 | debug_prof.cpp | 0 | C | LANDED 12-07 (loop13 mAC) into unit debug_prof. |
