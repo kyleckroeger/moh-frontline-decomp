@@ -249,7 +249,7 @@ struct TLTSoundResource {
 
 // Type 20 (decal.crp): the count of decal types, then six pairs per type: the texture name (a
 // TLTStringPair; decal reads it through the pair array), width, height, min and max scale and
-// the angle in degrees (decal, decal_reset).
+// the angle in degrees (decal).
 struct TLTDecalResource {
     TLTPair count;                             // +0x00
     TLTFloatPair params[6];                    // +0x08, six per decal type

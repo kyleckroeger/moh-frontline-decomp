@@ -624,8 +624,6 @@
     "cdbobject_trigroups.json",
     "cdbobject_leaf.json",
     "cdbobject_intersect.json",
-    "decal_link.json",
-    "decal_reset.json",
     "dmesh_bins.json",
     "dmesh_partbin_render.json",
     "cdbgeom_vector.json",

@@ -64,7 +64,7 @@ Byte order documented: little-endian on the disc, swapped by the loader.
   (projectilebullet's stripped object list), so the header has none.
 - Users, 24 units, all VERIFIED with one_unit.py: AnimObjFactory, Pause, UserInterface_init,
   UserInterface_timestamp, bsbifunc_fog, bsbifunc_schedules, bsutil, bulletfactory,
-  compartment_sharedsize, decal, decal_reset, mainloop_game, objcreate, player_respawn,
+  compartment_sharedsize, decal, mainloop_game, objcreate, player_respawn,
   player_weapon_object_head, projectilebullet, pumhandler, shadow, skybox, sound, soundtable,
   staticobjfactory, thrown_obj, weaponfactory. Each dropped its own entry view (13 of them
   declared `LevelFileContentsStruct_` with a typed data pointer; 11 declared
