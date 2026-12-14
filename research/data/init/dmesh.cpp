@@ -1,7 +1,7 @@
 // dmesh.cpp: its initialised data (.data, .sdata): the GX fog type for each of the
 // game's fog modes and the two finish-draw switches.
 // Checked by research/tools/check_data.py.
-// settings: config/GMFE69/compartment_render.json
+// settings: config/GMFE69/compartment_head.json
 
 #include <dolphin/gx.h>
 

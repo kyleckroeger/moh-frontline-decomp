@@ -70,3 +70,16 @@ has the same offsetPtr order (ShapeFile last); it was never checked, since that 
 .data/.sdata order with the real head code (mK's order was obtained with the file-duplicate head), the function
 statics in .sbss (Link's prevVertFormat, Draw's g_DefaultHW and guard, InitClass's guard bytes), the unit
 config (port_unit with the whole span), one_unit, reconstruct.
+
+## 2026-12-14 (cleanup agent cD): the first part is one unit (25 -> 16 units)
+
+- `compartment_head` holds 0x80073ac0-0x80075024 (26 functions, to Draw), made from this note's draft without DrawNode
+  and the tail. `static inline` on IntersectNode gives the image's order (IntersectNode, then the weak GetBox,
+  CVector3 copy and CVolBox constructors); as a plain static the three come first.
+- With today's shared headers the whole draft compiles to the image's bytes except DrawNode (1,740 vs 1,704), and the
+  six fast_vec<CLight*> copies are not emitted; no DwiContainers overlay is needed any more. Explicit specialisations
+  of those members, declared without `inline` before DrawNode and defined after it, change nothing.
+- The tail (0x800756cc-0x80076f68, HandleExplosion to GetWorldBoundingVolume, 9 units) can also be one unit, but only
+  from nearly the whole of compartment.cpp again: without the bins' code CCompartment::Init (the CCPTMatBin
+  constructor's expansion) and the weak copies' order differ. Not done: it would be a second copy of that source.
+  It needs either two manifests sharing one source (no unit does that today) or the rest of the file merging first.
