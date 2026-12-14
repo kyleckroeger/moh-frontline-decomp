@@ -3,6 +3,9 @@
 Every function is exact since e2d072de. The maintainer's goal now: correct the file layout, the data and the guesses, then make a
 final pass over the whole repository, after which it should change little. Figures below were measured on 2026-12-14.
 
+**Accepted by the maintainer, 2026-12-14: work this plan until it is completed, with several agents at once wherever a step allows.**
+Agent rules and lanes: research/plans/cleanup-agents.md. Progress: the "Status" section at the end of this file.
+
 **The gate for every step:** complete image identical, 100% of the code still exact, tests OK. A cleanup that loses a byte is reverted,
 not excused. Bytes first, readability second, and no new guess to make something look finished.
 
@@ -36,7 +39,12 @@ unit can place, so it goes with step 1. The rest: evidence in research/notes/uno
 
 - Docs: one current account each of what the project is, how to build and verify, the source's conventions, and what is known to be
   inferred. Remaining.md, PortReadiness.md and Roadmap.md are mostly history now.
-- research/: 1,079 of the repository's 4,061 files are research/archive. Proposal, waiting for the maintainer: tag the repository first, then
+- research/: 1,079 of the repository's 4,061 files are research/archive. Proposal (the plan was accepted as a whole; confirm with the
+  maintainer once more right before removing anything): tag the repository first, then
   remove the archive, the finished plans and the lane logs from main, and keep the notes, rules and tools that explain the source.
 - tools/ and research/tools/: keep what builds, verifies or documents; remove one-off scripts. CI, licences and attribution reviewed.
 - A clean clone must build and verify by the README alone. Then a last play test of the rebuilt image and a release tag.
+
+## Status
+
+- 2026-12-14: step 1 started, run 1, agents cA to cD. Start: 942 units, 44 split files in 451 pieces.
