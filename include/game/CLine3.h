@@ -3,11 +3,11 @@
 //
 // From the original: out of line (line.cpp): GetProjection, GetSquaredDistanceBetweenSegments,
 // IsDegenerate. Weak (inline) copies: the constructor from two points (placed by player_vec_sub.cpp),
-// SetSD (cdbgeom_vector.cpp) and the destructor (debug_picker.cpp), whose bodies these follow. The
+// SetSD (cdbgeom.cpp) and the destructor (debug_picker.cpp), whose bodies these follow. The
 // constructor sets the end points through SetSE, inline everywhere. 0x40 bytes, 16-byte aligned.
 //
 // Inferred, not in any mangled name: the member names (m_start, m_end, m_dir as 26 matched views
-// spell them; the cached length and squared length with their valid flags as cdbgeom_vector.cpp
+// spell them; the cached length and squared length with their valid flags as cdbgeom.cpp
 // names them), SetSE and the getters. CVector3 must be complete before this header.
 // The explicit self-checking operator= is inferred from player_updateai/player_respawn: with the implicit
 // assignment their copies take another float register, so the original declared one (no symbol: inline).

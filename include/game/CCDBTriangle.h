@@ -2,7 +2,7 @@
 // volumes and lines); shared by every file that uses it (PortReadiness step 3.3).
 //
 // From the original: the name and the functions (mangled names). Inferred: the result types and the members (48
-// bytes: the three vertices, as cdbgeom.cpp and the line test use them).
+// bytes: the three vertices, separate members: with an array the constructor calls the array constructor helper).
 #ifndef GAME_CCDBTRIANGLE_H
 #define GAME_CCDBTRIANGLE_H
 
@@ -26,7 +26,9 @@ public:
     int TestCollision(const CVolBox&, CCollision&, const CDBTri*, bool) const;
     CVector3 GetNearestPoint(CVector3, float*, float*) const;
 
-    CVector3 m_vertices[3];
+    CVector3 m_v0;
+    CVector3 m_v1;
+    CVector3 m_v2;
 };
 
 #endif

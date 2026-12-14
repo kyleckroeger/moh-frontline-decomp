@@ -1,9 +1,10 @@
 """Rooted locals: a file-local function the unit places but nothing in it calls.
 
-cdbgeom_volbox_ctor places both file-local `separate` overloads of cdbgeom.cpp; the
-four-argument one has no caller in the fragment, so SN's unused-code stripping would
-drop it. The unit lists it in `rooted_locals`: the link input gets a global label
-`<name>$root` at its start, which roots it, and the function itself stays local.
+A fragment that places a file-local function whose caller is in another fragment lists
+it in `rooted_locals`, because SN's unused-code stripping would drop it: the link input
+gets a global label `<name>$root` at its start, which roots it, and the function itself
+stays local. No unit needs it since cdbgeom.cpp was merged (2026-12-14), so the case is
+made from that unit: its file-local `separate` with the list added.
 Skipped until reconstruct.py has run.
 """
 import copy
@@ -25,19 +26,19 @@ NAME = "separate__Ffff21EBoxTriSeperatingAxisRfR21EBoxTriSeperatingAxis"
 class RootedLocals(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        path = ROOT / "build/reconstruction/units/cdbgeom_volbox_ctor/compiled.o"
+        path = ROOT / "build/reconstruction/units/cdbgeom/compiled.o"
         if not path.exists():
             raise unittest.SkipTest("Run reconstruct.py first")
         from audit import load_target
         _, cls.original = load_target()
         cls.compiled = path.read_bytes()
-        cls.config = json.loads((CONFIG / "cdbgeom_volbox_ctor.json").read_text())
+        cls.config = json.loads((CONFIG / "cdbgeom.json").read_text())
+        cls.config["rooted_locals"] = [NAME]
 
     def unit(self):
         return copy.deepcopy(self.config)
 
-    def test_unit_roots_its_uncalled_local(self):
-        self.assertIn(NAME, self.config["rooted_locals"])
+    def test_a_unit_may_root_a_local_it_places(self):
         validate_units(self.original, [self.unit()])
 
     def test_a_global_label_marks_the_local_and_code_is_unchanged(self):

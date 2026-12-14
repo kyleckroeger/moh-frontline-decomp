@@ -49,7 +49,7 @@ public:
     float GetWidth() const;
     float GetDepth() const;
     // View-only inline accessors (no symbol in the original; ruling 11): names inferred from box_line,
-    // box_sphere, box_testtriangle, box_visibility (GetAxis) and cdbgeom_triangle_line, box_linedist (GetCenter)
+    // box_sphere, box_testtriangle, box_visibility (GetAxis) and cdbgeom, box_linedist (GetCenter)
     CVector3 GetAxis(int i) const { return (&m_basisX)[i]; }
     CVector3 GetCenter() const { return m_center; }
     // names inferred from box_linedist: the half-extent along axis i (both forms; a switch, not an index)

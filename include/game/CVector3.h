@@ -88,15 +88,14 @@ public:
     void Set(float ax, float ay, float az) { d.c.x = ax; d.c.y = ay; d.c.z = az; }
     float LengthSq() const { return d.v[0] * d.v[0] + d.v[1] * d.v[1] + d.v[2] * d.v[2]; }
     float LengthSquared() const { return d.v[0] * d.v[0] + d.v[1] * d.v[1] + d.v[2] * d.v[2]; }
-    float Length() const { return sqrtf(d.v[0] * d.v[0] + d.v[1] * d.v[1] + d.v[2] * d.v[2]); }               // original
+    float Length() const { return sqrtf(Dot(*this)); }
     // original: returns the length; one divide, then three multiplies.
     float Normalize() {
         float length = Length();
         if (length != 0.0f) {
-            float scale = 1.0f / length;
-            d.v[0] *= scale;
-            d.v[1] *= scale;
-            d.v[2] *= scale;
+            d.v[0] *= 1.0f / length;
+            d.v[1] *= 1.0f / length;
+            d.v[2] *= 1.0f / length;
         }
         return length;
     }
@@ -108,9 +107,7 @@ public:
     }
     // original: each component of this is one vector's dot product with v.
     void DotDotDot(const CVector3& a, const CVector3& b, const CVector3& c, const CVector3& v) {
-        d.v[0] = a.d.v[0] * v.d.v[0] + a.d.v[1] * v.d.v[1] + a.d.v[2] * v.d.v[2];
-        d.v[1] = b.d.v[0] * v.d.v[0] + b.d.v[1] * v.d.v[1] + b.d.v[2] * v.d.v[2];
-        d.v[2] = c.d.v[0] * v.d.v[0] + c.d.v[1] * v.d.v[1] + c.d.v[2] * v.d.v[2];
+        Set(a.Dot(v), b.Dot(v), c.Dot(v));
     }
     void Abs(const CVector3& o) { d.v[0] = __fabs(o.d.v[0]); d.v[1] = __fabs(o.d.v[1]); d.v[2] = __fabs(o.d.v[2]); } // original
     // View-only (no symbol), inferred from projectilebullet (ruling 11): the (fff) constructor's sum.
@@ -126,7 +123,7 @@ public:
     void Sub(float ax, float ay, float az) { d.v[0] -= ax; d.v[1] -= ay; d.v[2] -= az; }
     // Not in the original's weak copies; Soldier_object_cleanup's (UpdateAnimation) form.
     void SetNegative(const CVector3& o) { d.v[0] = -o.d.v[0]; d.v[1] = -o.d.v[1]; d.v[2] = -o.d.v[2]; }
-    // Not in the original's weak copies; cdbgeom_triangle_line's form. The length goes through Length() (one
+    // Not in the original's weak copies; cdbgeom.cpp's form. The length goes through Length() (one
     // inline level deeper than sqrtf(LengthSq())): thrownbullet's ConstrainVelocity orders its sqrtf `volatile`
     // stack slots by that nesting (hA15; every includer byte-exact, 4 relabelled).
     void Unitize() {

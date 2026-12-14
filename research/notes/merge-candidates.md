@@ -31,7 +31,7 @@ Single-row files: the merge is never the blocker, and most of them are already o
 
 | File | Units | Row (B, score today) |
 | --- | ---: | --- |
-| cdbgeom.cpp | 9 | 32 (3,856, 0: LANDED 12-13 into cdbgeom_volbox_line) |
+| cdbgeom.cpp | 1 (merged 2026-12-14, cleanup cA) | none |
 | cdbobject.cpp | 11 | none (6 LANDED 12-14 into cdbobject_line) |
 | box.cpp | 13 | none (45 LANDED 12-14 into box_dispatch) |
 | UserInterface.cpp | 1 | none (MERGED WHOLE 2026-12-14, cD, 14 units -> 1) |

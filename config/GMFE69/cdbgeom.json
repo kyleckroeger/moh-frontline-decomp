@@ -18,14 +18,14 @@
     "on",
     "-O4,p",
     "-inline",
-    "auto",
+    "on,deferred",
     "-pragma",
     "cats off",
     "-pragma",
     "inline_max_total_size(6300)",
     "-nosyspath",
     "-RTTI",
-    "off",
+    "on",
     "-str",
     "reuse,readonly",
     "-use_lmw_stmw",
@@ -43,33 +43,71 @@
     {
       "name": ".text",
       "address": "0x8006a620",
-      "size": 7172,
+      "size": 21516,
       "type": 1
     },
     {
       "name": "extab",
       "address": "0x8000b5e0",
-      "size": 64,
+      "size": 212,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 72
+      "linked_size": 228,
+      "stripped_objects": [
+        "@1328",
+        "@2845"
+      ]
     },
     {
       "name": "extabindex",
       "address": "0x800127d0",
-      "size": 72,
+      "size": 264,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 84
+      "linked_size": 288,
+      "stripped_objects": [
+        "@1329",
+        "@2846"
+      ]
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80170780",
+      "size": 11,
+      "type": 1
+    },
+    {
+      "name": ".data",
+      "address": "0x80183958",
+      "size": 168,
+      "type": 1
+    },
+    {
+      "name": ".sdata",
+      "address": "0x8034db68",
+      "size": 24,
+      "type": 1
     },
     {
       "name": ".sdata2",
-      "address": "0x8034fd60",
-      "size": 32,
+      "address": "0x8034fd50",
+      "size": 64,
       "type": 1
     }
   ],
   "functions": [
+    {
+      "name": "separate__Fffff21EBoxTriSeperatingAxisRfR21EBoxTriSeperatingAxis",
+      "address": "0x8006f920",
+      "size": 268,
+      "binding": 0
+    },
+    {
+      "name": "separate__Ffff21EBoxTriSeperatingAxisRfR21EBoxTriSeperatingAxis",
+      "address": "0x8006f878",
+      "size": 168,
+      "binding": 0
+    },
     {
       "name": "__dt__10CCDBVolBoxFv",
       "address": "0x8006a620",
@@ -89,6 +127,12 @@
       "binding": 2
     },
     {
+      "name": "TestCollision__10CCDBVolBoxCFRC11CVolCapsuleR10CCollisionb",
+      "address": "0x8006f53c",
+      "size": 32,
+      "binding": 1
+    },
+    {
       "name": "TestCollision__10CCDBVolBoxCFRC10CCDBObjectR10CCollisionb",
       "address": "0x8006a6bc",
       "size": 32,
@@ -101,9 +145,81 @@
       "binding": 2
     },
     {
+      "name": "TestCollision__10CCDBVolBoxCFRC10CVolSphereR10CCollisionb",
+      "address": "0x8006f590",
+      "size": 424,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__10CCDBVolBoxCFRC9CVolFiberR10CCollisionb",
+      "address": "0x8006f3d4",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__10CCDBVolBoxCFRC15CAnimatedVolumeR10CCollisionb",
+      "address": "0x8006f564",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__10CCDBVolBoxCFRC10CCSGVolumeR10CCollisionb",
+      "address": "0x8006f55c",
+      "size": 8,
+      "binding": 1
+    },
+    {
       "name": "TestCollision__10CCDBVolBoxCFRC12CWorldVolumeR10CCollisionb",
       "address": "0x8006a680",
       "size": 8,
+      "binding": 2
+    },
+    {
+      "name": "TestCollision__10CCDBVolBoxCFRC6CLine3R10CCollisionb",
+      "address": "0x8006efc0",
+      "size": 1044,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__10CCDBVolBoxCFRC6CPlaneR10CCollisionb",
+      "address": "0x8006f44c",
+      "size": 240,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__10CCDBVolBoxCFRC9CTriangleR10CCollisionb",
+      "address": "0x8006e0b0",
+      "size": 3856,
+      "binding": 1
+    },
+    {
+      "name": "Length__8CVector3CFv",
+      "address": "0x8006c3a4",
+      "size": 132,
+      "binding": 2
+    },
+    {
+      "name": "DotDotDot__8CVector3FRC8CVector3RC8CVector3RC8CVector3RC8CVector3",
+      "address": "0x8006c340",
+      "size": 100,
+      "binding": 2
+    },
+    {
+      "name": "SetSD__6CLine3F8CVector38CVector3",
+      "address": "0x8006c2e0",
+      "size": 96,
+      "binding": 2
+    },
+    {
+      "name": "GetNearestPoint__12CCDBTriangleCF8CVector3PfPf",
+      "address": "0x8006c800",
+      "size": 964,
+      "binding": 1
+    },
+    {
+      "name": "Normalize__8CVector3Fv",
+      "address": "0x8006c224",
+      "size": 188,
       "binding": 2
     },
     {
@@ -111,25 +227,72 @@
       "address": "0x8006a71c",
       "size": 6920,
       "binding": 1
+    },
+    {
+      "name": "TestCollision__12CCDBTriangleCFRC15CAnimatedVolumeR10CCollisionPC6CDBTrib",
+      "address": "0x8006c428",
+      "size": 492,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__12CCDBTriangleCFRC10CVolSphereR10CCollisionPC6CDBTrib",
+      "address": "0x8006c614",
+      "size": 492,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__12CCDBTriangleCFRC7CVolBoxR10CCollisionPC6CDBTrib",
+      "address": "0x8006cbc4",
+      "size": 3844,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__12CCDBTriangleCFRC6CLine3R10CCollisionPC6CDBTrib",
+      "address": "0x8006dac8",
+      "size": 1424,
+      "binding": 1
+    },
+    {
+      "name": "__ct__12CCDBTriangleFRC6CDBTri",
+      "address": "0x8006e058",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "__ct__10CCDBVolBoxFRC6CDBBox",
+      "address": "0x8006f738",
+      "size": 320,
+      "binding": 1
     }
   ],
   "externals": {
     "AddContact__10CCollisionFRC12SClsnContact": "0x800c79d8",
     "CONTACT_EPSILON": "0x80350ba8",
-    "DotDotDot__8CVector3FRC8CVector3RC8CVector3RC8CVector3RC8CVector3": "0x8006c340",
-    "GetNearestPoint__12CCDBTriangleCF8CVector3PfPf": "0x8006c800",
+    "ClearContacts__10CCollisionFv": "0x800c74c8",
+    "Create__7CVolBoxCFv": "0x800c53a8",
+    "GetCenter__10CVolSphereCFv": "0x800cba30",
+    "GetExtents__7CVolBoxCFR8CVector3R8CVector3": "0x800c13b4",
+    "GetLine__9CVolFiberCFv": "0x800ca2f4",
+    "GetRadius__10CVolSphereCFv": "0x800cba28",
     "GetSquaredDistanceBetweenSegments__6CLine3CFRC6CLine3RfRfPf": "0x80092344",
-    "Length__8CVector3CFv": "0x8006c3a4",
-    "Normalize__8CVector3Fv": "0x8006c224",
-    "SetSD__6CLine3F8CVector38CVector3": "0x8006c2e0",
+    "SetBasis__7CVolBoxF8CVector38CVector38CVector3": "0x800c5288",
+    "SetCenter__7CVolBoxF8CVector3": "0x800c52bc",
+    "SetDepth__7CVolBoxFf": "0x800c5258",
+    "SetHeight__7CVolBoxFf": "0x800c5268",
+    "SetWidth__7CVolBoxFf": "0x800c5278",
     "TestCollision__7CVolBoxCF8CVector3R10CCollisionb": "0x800c271c",
     "TestCollision__7CVolBoxCFRC10CCDBObjectR10CCollisionb": "0x800c2898",
+    "TestCollision__7CVolBoxCFRC11CVolCapsuleR10CCollisionb": "0x800c290c",
     "TestCollision__7CVolBoxCFRC7CVolBoxR10CCollisionb": "0x800c37d0",
     "TestCollision__7CVolBoxCFRC7IVolumeR10CCollisionb": "0x800c50d8",
+    "TestVisibility__7CVolBoxCFR12CDrawContext": "0x800c14cc",
+    "TransformedCopy__7CVolBoxFRC7IVolumeRC7CMatrix": "0x800c52d0",
     "__dl__FPv": "0x8001ca2c",
     "__dt__6CLine3Fv": "0x8001c5d0",
     "__dt__7CVolBoxFv": "0x800c5458",
-    "__vt__10CCDBVolBox": "0x80183978"
+    "__dt__7IVolumeFv": "0x8001c078",
+    "__vt__7CVolBox": "0x801894f4",
+    "__vt__7IVolume": "0x80181e28"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -142,6 +305,7 @@
   "original_file": "cdbgeom.cpp",
   "original_file_index": 3230,
   "weak_duplicates": [
-    "__dt__6CLine3Fv"
+    "__dt__6CLine3Fv",
+    "__dt__7IVolumeFv"
   ]
 }

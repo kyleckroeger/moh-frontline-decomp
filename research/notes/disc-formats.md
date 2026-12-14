@@ -226,7 +226,7 @@ group's word at +16 is its triangle count, negated while marked (four units call
 the loader `m_count`; one name now).
 
 - Loader cdbobject_init.cpp (`base = GAME_ADDR32(m_db)`), and cdbobject_leaf, cdbobject_intersect,
-  cdbobject_trigroups, cdbobject_line, cdbobject_csg, cdbgeom_triangle_ctor, surfacetype (the
+  cdbobject_trigroups, cdbobject_line, cdbobject_csg, cdbgeom, surfacetype (the
   material record, its `SurfaceTypeEntryView`, is now the unit's `CDBMaterial`): 8 units, all
   VERIFIED. PC-only spellings that keep the bytes: node children cast through `(CDBNode*)` before
   the derived cast, triangle iterators typed `GAME_PTR32(CDBTri) const*`.
@@ -236,7 +236,7 @@ the loader `m_count`; one name now).
   (`CDBTriFlags`: two bytes, then in the byte at +14 the index's low six bits, `m_passThru`,
   `m_noLine`; the walkers read it as a byte). The union keeps both access widths (a single
   word bit-field would turn the walkers' `lbz` into `lwz`). cdbobject_init, cdbobject_leaf,
-  cdbobject_intersect, cdbobject_trigroups, cdbgeom_triangle_ctor, cdbgeom_triangle_line and
+  cdbobject_intersect, cdbobject_trigroups, cdbgeom and
   compartment_fastvec_tri dropped their views (triangle_line's `m_flag1..7` were unused; its
   `m_flag1` is `m_passThru`). All 10 CDBFile.h users VERIFIED; PC errors unchanged or fewer.
   The CDB format is now fully on the header.
