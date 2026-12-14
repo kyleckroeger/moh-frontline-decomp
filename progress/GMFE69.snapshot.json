@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1405824,
+    "matching_code_bytes": 1408520,
     "total_executable_code_bytes": 1414572,
-    "percent": 99.38157972870947,
+    "percent": 99.57216741176836,
     "categories": {
-      "reconstructed_game": 1169064,
+      "reconstructed_game": 1171760,
       "restored_library": 236760
     },
-    "matching_functions": 5002
+    "matching_functions": 5003
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -641,12 +641,10 @@
     "src/game/cdbobject_ctor.cpp": "581a767db98487c6e80c3c7fb9f7c8c7e675b6ddf2f667709d3c3a94df919aca",
     "src/game/cdbobject_dtor.cpp": "6bbc8cc231c543bbf33da776b78aa2d3c8960e4fa95da2d71371db2a45094a46",
     "src/game/cdbobject_fastvec_branch.cpp": "b59233f54b8e8b3c49ce04a5859460a66d783d1d3f7320571a3b31837043be98",
-    "src/game/cdbobject_fastvec_frame.cpp": "4911a1014e891f329d92412b2689792f1f9fa8ffcd1674fa8bcfe8c73f8aa043",
-    "src/game/cdbobject_fastvec_push.cpp": "5848dd53d3b6515b38b73bd0ef5773e1693e2deabc7f38dad4abe0d61648a91c",
     "src/game/cdbobject_init.cpp": "927c908ada25ca75acc686191f0ff247b3deac53ec3990a9607af98a107b2fd4",
     "src/game/cdbobject_intersect.cpp": "88f301acd99e8c66a5e3a0220a3721460aad16f691c2e9da8548d0af19c70d0f",
     "src/game/cdbobject_leaf.cpp": "66c14ef2c30123ce95eb9335c0792bad702672d4398a6943354c75cf8b34625e",
-    "src/game/cdbobject_line.cpp": "34afbc445de96afba2d6021bfb38b93c0a8c8af310495749919be5f7bc72f3f3",
+    "src/game/cdbobject_line.cpp": "3a75cc901745ef09a38457d35567ff54299d5d4e16ad63c4adeadd70d967de09",
     "src/game/cdbobject_offsetptr.cpp": "b831e6c40bb81155ab6093448376e9422241b1aca684aa69ec7eb53facf52376",
     "src/game/cdbobject_trigroups.cpp": "70b18d4e3622758d38fc90c552f1545e5d8901c0ad27859876d1ed88972eee52",
     "src/game/clsn_table.cpp": "201e51887dd523461bec1e480c727c144a4b67d6869a9b1baffe5f533a55362f",
@@ -1954,12 +1952,10 @@
     "config/GMFE69/cdbobject_ctor.json": "b7b5b7d867ba87c9fcc17991444ed1073b90aed851d182b97e8939658c0c0621",
     "config/GMFE69/cdbobject_dtor.json": "134dd431f2daccab2402cff92ff78509e98f1d3b2a6a72b6220cc99486b80be5",
     "config/GMFE69/cdbobject_fastvec_branch.json": "33bbf5c894da5ea9074b78348c9b62075b5a8dbc5b9e3bf569e22b4835130942",
-    "config/GMFE69/cdbobject_fastvec_frame.json": "a6f368292457aeaf3674cac0f000033692cbbb05da8ea8e5d55b7ccf98391bc6",
-    "config/GMFE69/cdbobject_fastvec_push.json": "bb45154c43910f476984ed8e700668c524e0fa25aef1790776639659862a8b59",
     "config/GMFE69/cdbobject_init.json": "ad3d2a752fffc29e761078a23495dda88b946d404468c84636f34849fa004f1a",
     "config/GMFE69/cdbobject_intersect.json": "473c9488bc49267464a8fa412a63d1a012c2775834b2c5a2b80ae279f3742eeb",
     "config/GMFE69/cdbobject_leaf.json": "a600a6b40526899eb083a01c63d4a27cbd56af6ad3f72acad51ec9f856305180",
-    "config/GMFE69/cdbobject_line.json": "9bb20cf3cfdc644288581da9671b86f8f6ba3e84c7be49def3f0f75de7915991",
+    "config/GMFE69/cdbobject_line.json": "08dedeed37287b7a3ef93ea8ef5c123121aa4a563c4a7d7873a5c277b00118d4",
     "config/GMFE69/cdbobject_offsetptr.json": "956bd169f69d8ca16d66e740d24a48743daf3e4d22618a2d5956a362827f9545",
     "config/GMFE69/cdbobject_trigroups.json": "e9e58fe285b29b0d878748d7ab1725153ac0857376f20e211a758e46b19421e8",
     "config/GMFE69/clsn_table.json": "d0d90e709fe9a93b24ddfc6c4d77e26c270ede917a5d2c4222c4117b45fcc5c5",
@@ -2224,7 +2220,7 @@
     "config/GMFE69/printf.json": "99130232b41dba4e0aa3f60aeb58e6020463cc30757edc204a72c608f46a890d",
     "config/GMFE69/printn3.json": "cab8af30809cb71ace2753baba7a1300967611d1346efbe0c3e6ac2390b6dc74",
     "config/GMFE69/printstr.json": "783fe152d9472d26e96454f32396a50b3c1b33c08d19023dd8d00802b93c96ef",
-    "config/GMFE69/project.json": "9ed654d8debda34c710e3730a658fa15dc2a1b2f97ad0bc664e3aefef73164bf",
+    "config/GMFE69/project.json": "1f7072aa7ee05f83142d3e4f8346fff4a39c6514d6af4ecffbdde843961acef3",
     "config/GMFE69/projectilebullet.json": "4c5ec35286b1c47d16ef80d187fda87a84f18be74c94b40637f2253494cc9786",
     "config/GMFE69/propdat.json": "7bc8d979b82fcc34f2986ffc2ab446bec7573ae27156c56de0d73f061b0698de",
     "config/GMFE69/proxtrig_leafs.json": "c748f8cad91fc0c1d560bdf24f7603f25d24d8648c234abe4d37ea54709f7c3a",
@@ -28840,49 +28836,8 @@
     {
       "id": "cdbobject_line",
       "category": "reconstructed_game",
-      "functions": 4,
-      "code_bytes": 620,
-      "compiler_family": "GC",
-      "compiler_version": "1.3.2",
-      "compiler_flags": [
-        "-nodefaults",
-        "-proc",
-        "gekko",
-        "-align",
-        "powerpc",
-        "-enum",
-        "int",
-        "-fp",
-        "hardware",
-        "-Cpp_exceptions",
-        "on",
-        "-O4,p",
-        "-inline",
-        "auto",
-        "-pragma",
-        "cats off",
-        "-pragma",
-        "inline_max_total_size(6300)",
-        "-nosyspath",
-        "-RTTI",
-        "off",
-        "-str",
-        "reuse,readonly",
-        "-use_lmw_stmw",
-        "on",
-        "-fp_contract",
-        "on"
-      ],
-      "strip_unused": false,
-      "discarded_functions": [],
-      "object_sha256": "51d57e26af2ea915858d368261009908e0733678bdd3a449b361a9ed4c969b5e",
-      "linked_sha256": "669cebd8f784df10107bfe2bd8d4f0fe74fcc72a3057509a24d1ed9832a8bc89"
-    },
-    {
-      "id": "cdbobject_fastvec_frame",
-      "category": "reconstructed_game",
-      "functions": 3,
-      "code_bytes": 168,
+      "functions": 9,
+      "code_bytes": 3616,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -28916,8 +28871,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "070afe24e48d8ec9961e979b5165e449a0c323dede1cdfa47e8ae543faf4b25c",
-      "linked_sha256": "1eccbd3fdce0cd2dc3ecdcb24d88ce26d1c1d7402ce35c4c61a8c855e5e1c7ef"
+      "object_sha256": "91133bf3ad3bed835675b550602dc7c552729ff81e9679167dcac9c86cd73da3",
+      "linked_sha256": "88d7ded6ec61e40305c2f63373cdade40064b9388fc51d3db5866130ff52d65c"
     },
     {
       "id": "compartment_fastvec_tri",
@@ -31068,47 +31023,6 @@
       "discarded_functions": [],
       "object_sha256": "12147278d00def70098f6efe96ce73e6be0e63a2f8e4ce61931758c14c3f67a1",
       "linked_sha256": "583f7458b1925caf406a59d20c1e10002db42937b411229a888ab71e939d15b2"
-    },
-    {
-      "id": "cdbobject_fastvec_push",
-      "category": "reconstructed_game",
-      "functions": 1,
-      "code_bytes": 132,
-      "compiler_family": "GC",
-      "compiler_version": "1.3.2",
-      "compiler_flags": [
-        "-nodefaults",
-        "-proc",
-        "gekko",
-        "-align",
-        "powerpc",
-        "-enum",
-        "int",
-        "-fp",
-        "hardware",
-        "-Cpp_exceptions",
-        "on",
-        "-O4,p",
-        "-inline",
-        "auto",
-        "-pragma",
-        "cats off",
-        "-pragma",
-        "inline_max_total_size(6300)",
-        "-nosyspath",
-        "-RTTI",
-        "off",
-        "-str",
-        "reuse,readonly",
-        "-use_lmw_stmw",
-        "on",
-        "-fp_contract",
-        "on"
-      ],
-      "strip_unused": false,
-      "discarded_functions": [],
-      "object_sha256": "050fa9e5a15e01b5d98f02f9e802a6063571a684016e813926a7d435aa6d0f97",
-      "linked_sha256": "d539f0b4ec33f75ce4315ccac0b5e9c5ee64935a42abb29bbb21befa1e58eb1e"
     },
     {
       "id": "particlesystem_link",
@@ -42839,20 +42753,6 @@
             "size": 400,
             "kind": "function",
             "name": "DisplayHint__Fv",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/cdbobject.cpp [symbol evidence]",
-        "file_record": 61,
-        "file_name": "cdbobject.cpp",
-        "ranges": [
-          {
-            "address": "0x800701d4",
-            "size": 2696,
-            "kind": "function",
-            "name": "TestCDBBranchNodeCollision<6CLine3>__10CCDBObjectCFRC13CDBBranchNodeRC6CLine3R10CCollisionbRQ23dwi24fast_vec<P11CDBTriGroup>",
             "evidence": "exception-index"
           }
         ]

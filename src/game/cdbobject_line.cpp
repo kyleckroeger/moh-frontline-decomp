@@ -6,7 +6,10 @@
 // its first use, which inlines it), the fiber test (sets the collision's line
 // flag, tests the fiber's line through the line-test virtual and records
 // this object in the contact on a result of 2; profiler bin 28) and
-// GetExtents (the stored minimum and maximum). The file name is this
+// GetExtents (the stored minimum and maximum). Then the line's branch node
+// test (0x800701d4, with the leaf test inlined): a walk of the tree over a
+// 20-frame stack that splits the line at each node's plane, and the weak
+// SLocalFrame and fast_vec<SLocalFrame> members it uses. The file name is this
 // project's; the original record is cdbobject.cpp and the functions around
 // these are not part of this unit. The classes come from the mangled
 // symbols; IVolume's virtual functions are declared in the order of
@@ -14,8 +17,8 @@
 // (defined elsewhere, so its virtual table is not emitted here). The
 // collision flag, the contact's object at +40, the vector's storage
 // constructor, the tri group's mark, the data's root node, the extents at +8
-// and +24 and the profiler bin fields are inferred views; the templates are
-// declared only, and the tests return int-sized results (inferred).
+// and +24 and the profiler bin fields are inferred views; the tests
+// return int-sized results (inferred).
 class CMatrix;
 // Inferred: CVector3 as four floats overlaid with two doubles (its copies
 // move doubleword pairs).
@@ -76,6 +79,20 @@ struct CDBDataView {
 #include "game/SProfileBin.h"
 
 
+#include "game/CPlane.h"
+inline CPlane::CPlane(const CDBPlane& p) : m_normal((const float(&)[3])p.m_normal), m_d(p.m_d) {}
+#include "game/CCDBVolBox.h"
+
+// Inferred: a branch node and the part of the line inside it (80 bytes).
+struct SLocalFrame {
+    SLocalFrame() {}
+    ~SLocalFrame() {}
+
+    const CDBBranchNode* m_node;
+    CLine3 m_line;
+};
+int TestCollisionWithTriGroup(const CDBTriGroup&, const CLine3&, CCollision&, bool);
+
 template <class T>
 int TestCollisionWithTriGroups(const dwi::fast_vec<CDBTriGroup*>&, const T&, CCollision&, bool);
 
@@ -98,6 +115,8 @@ public:
     virtual int TestCollision(const CTriangle&, CCollision&, bool) const;
     template <class T>
     int TestCDBBranchNodeCollision(const CDBBranchNode&, const T&, CCollision&, bool, dwi::fast_vec<CDBTriGroup*>&) const;
+    template <class T>
+    int TestCDBLeafNodeCollision(const CDBLeafNode&, const T&, CCollision&, bool, dwi::fast_vec<CDBTriGroup*>&) const;
 
     void GetExtents(CVector3&, CVector3&) const;
 
@@ -134,4 +153,124 @@ int CCDBObject::TestCollision(const CVolFiber& other, CCollision& collision, boo
 void CCDBObject::GetExtents(CVector3& minimum, CVector3& maximum) const {
     minimum = m_min;
     maximum = m_max;
+}
+
+template <>
+inline int CCDBObject::TestCDBLeafNodeCollision<CLine3>(const CDBLeafNode& leaf, const CLine3& line, CCollision& collision, bool flag,
+                                                       dwi::fast_vec<CDBTriGroup*>& groups) const {
+    OSGetTick();
+    g_ProfileBins[25].m_time -= OSGetTick();
+    CCDBVolBox box(leaf.m_box);
+    int result = 1;
+    if (box.TestCollision(line, collision, false) != 1) {
+        for (int i = 0; i < leaf.m_groupCount; i++) {
+            CDBTriGroup* group = leaf.m_groups[i];
+            if (group->m_count > 0) {
+                group->m_count = -group->m_count;
+                groups.push_back(group);
+                int r = TestCollisionWithTriGroup(*group, line, collision, flag);
+                if (r > result && (result = r) == 3)
+                    break;
+            }
+        }
+    }
+    g_ProfileBins[25].m_time += OSGetTick();
+    g_ProfileBins[25].m_count++;
+    OSGetTick();
+    return result;
+}
+
+
+template <>
+int CCDBObject::TestCDBBranchNodeCollision<CLine3>(const CDBBranchNode& root, const CLine3& line, CCollision& collision, bool flag,
+                                                  dwi::fast_vec<CDBTriGroup*>& groups) const {
+    int result = 1;
+    // A profiling timer nothing reads. The original calls OSGetTick here and at the end, drops both results and keeps a trace
+    // of the dead arithmetic; the one-element array and the loop are inferred (accepted 2026-12-14, docs/Remaining.md).
+    int ticks[1];
+    for (int k = 0; k < 1; k++)
+        ticks[k] = -OSGetTick();
+    SLocalFrame storage[20];
+    SLocalFrame* base = storage;
+    dwi::fast_vec<SLocalFrame> stack(storage, 20, 11);
+    SLocalFrame start;
+    start.m_node = &root;
+    start.m_line = line;
+    stack.push_back(start);
+    while (stack.size() != 0) {
+        SLocalFrame cur = stack.back();
+        stack.pop_back();
+        const CDBNode* first = 0;
+        const CDBNode* second = 0;
+        CPlane plane(cur.m_node->m_plane);
+        float d0 = plane.Dist(cur.m_line.GetStart());
+        float d1 = plane.Dist(cur.m_line.GetEnd());
+        CLine3 front;
+        CLine3 back;
+        if (d0 >= 0.0f) {
+            first = cur.m_node->m_front;
+            if (d1 < 0.0f) {
+                second = cur.m_node->m_back;
+                float t = d0 / (d0 - d1);
+                CVector3 mid;
+                mid.Scale(cur.m_line.GetDirection(), t);
+                mid.Add(cur.m_line.GetStart());
+                front.SetSE(cur.m_line.m_start, mid);
+                back.SetSE(mid, cur.m_line.m_end);
+            } else {
+                front.SetSE(cur.m_line.m_start, cur.m_line.m_end);
+            }
+        } else {
+            first = cur.m_node->m_back;
+            if (d1 >= 0.0f) {
+                second = cur.m_node->m_front;
+                float t = -d0 / (d1 - d0);
+                CVector3 mid;
+                mid.Scale(cur.m_line.GetDirection(), t);
+                mid.Add(cur.m_line.GetStart());
+                back.SetSE(cur.m_line.m_start, mid);
+                front.SetSE(mid, cur.m_line.m_end);
+            } else {
+                back = cur.m_line;
+            }
+        }
+        if (first) {
+            if (first->m_type == 1) {
+                SLocalFrame frame;
+                if (first == cur.m_node->m_front)
+                    frame.m_line = front;
+                else
+                    frame.m_line = back;
+                frame.m_node = (const CDBBranchNode*)first;
+                stack.push_back(frame);
+            } else {
+                int r = TestCDBLeafNodeCollision(*(const CDBLeafNode*)first, line, collision, flag, groups);
+                if (r > result) {
+                    result = r;
+                    if (result == 3)
+                        break;
+                }
+            }
+        }
+        if (second) {
+            if (second->m_type == 1) {
+                SLocalFrame frame;
+                if (second == cur.m_node->m_front)
+                    frame.m_line = front;
+                else
+                    frame.m_line = back;
+                frame.m_node = (const CDBBranchNode*)second;
+                stack.push_back(frame);
+            } else {
+                int r = TestCDBLeafNodeCollision(*(const CDBLeafNode*)second, line, collision, flag, groups);
+                if (r > result) {
+                    result = r;
+                    if (result == 3)
+                        break;
+                }
+            }
+        }
+    }
+    ticks[0] += OSGetTick();
+    return result;
 }

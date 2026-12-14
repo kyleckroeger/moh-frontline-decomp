@@ -3374,3 +3374,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-13 [loop15 mAQ] row 89 BIFunc_PlayerScreenFlash (388 B) LANDED into bsbifunc_death, 39 -> 0: the nine arguments read into locals, then SetFrom and SetTo with by-value colours; no by-value operator=. research/notes/screenflash-row89.md.
 - 2026-12-13 [loop15 mAQ] row 82 CScene::SweepAllExtents: a form at 0 (from 185) put in research/drafts/pending, not landed: one-pass loops on three profiling-timer starts, which wait for a ruling. research/notes/sweepallextents-row82.md.
 - 2026-12-14 [coordinator] row 73 CShellMenu::ResetShell (860 B) LANDED into ShellMenu_dtor after the maintainer's ruling on the dead `language++`; run 8 rulings recorded in docs/Remaining.md.
+- 2026-12-14 [coordinator] row 6 TestCDBBranchNodeCollision<CLine3> (2,696 B) LANDED into cdbobject_line after the ruling on dead timers; cdbobject_fastvec_push and _frame are gone.

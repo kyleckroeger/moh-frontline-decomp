@@ -37,26 +37,40 @@
     "include/dolphin-sdk/libc",
     "include"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "src/game",
   "sections": [
     {
       "name": ".text",
       "address": "0x8006ff68",
-      "size": 620,
+      "size": 3616,
       "type": 1
     },
     {
       "name": "extab",
       "address": "0x8000b778",
-      "size": 40,
-      "type": 1
+      "size": 284,
+      "type": 1,
+      "linked_offset": 0,
+      "linked_size": 308,
+      "stripped_objects": [
+        "@658",
+        "@662",
+        "@684"
+      ]
     },
     {
       "name": "extabindex",
       "address": "0x800128f0",
-      "size": 36,
-      "type": 1
+      "size": 72,
+      "type": 1,
+      "linked_offset": 0,
+      "linked_size": 108,
+      "stripped_objects": [
+        "@659",
+        "@663",
+        "@685"
+      ]
     }
   ],
   "functions": [
@@ -79,8 +93,38 @@
       "binding": 1
     },
     {
+      "name": "TestCDBBranchNodeCollision<6CLine3>__10CCDBObjectCFRC13CDBBranchNodeRC6CLine3R10CCollisionbRQ23dwi24fast_vec<P11CDBTriGroup>",
+      "address": "0x800701d4",
+      "size": 2696,
+      "binding": 1
+    },
+    {
       "name": "__dt__Q23dwi24fast_vec<P11CDBTriGroup>Fv",
       "address": "0x80070080",
+      "size": 104,
+      "binding": 2
+    },
+    {
+      "name": "__dt__11SLocalFrameFv",
+      "address": "0x80070d48",
+      "size": 60,
+      "binding": 2
+    },
+    {
+      "name": "push_back__Q23dwi23fast_vec<11SLocalFrame>F11SLocalFrame",
+      "address": "0x80070c5c",
+      "size": 132,
+      "binding": 2
+    },
+    {
+      "name": "__ct__11SLocalFrameFv",
+      "address": "0x80070d84",
+      "size": 4,
+      "binding": 2
+    },
+    {
+      "name": "__dt__Q23dwi23fast_vec<11SLocalFrame>Fv",
+      "address": "0x80070ce0",
       "size": 104,
       "binding": 2
     }
@@ -89,8 +133,17 @@
     "GetLine__9CVolFiberCFv": "0x800ca2f4",
     "MEM_free": "0x8014f83c",
     "OSGetTick": "0x80116a58",
-    "TestCDBBranchNodeCollision<6CLine3>__10CCDBObjectCFRC13CDBBranchNodeRC6CLine3R10CCollisionbRQ23dwi24fast_vec<P11CDBTriGroup>": "0x800701d4",
+    "TestCollisionWithTriGroup__FRC11CDBTriGroupRC6CLine3R10CCollisionb": "0x800716b8",
+    "TestCollision__10CCDBVolBoxCFRC6CLine3R10CCollisionb": "0x8006efc0",
+    "__construct_array": "0x8013834c",
+    "__ct__10CCDBVolBoxFRC6CDBBox": "0x8006f738",
+    "__destroy_arr": "0x801382d4",
     "__dl__FPv": "0x8001ca2c",
+    "__dt__10CCDBVolBoxFv": "0x8006a620",
+    "__dt__6CLine3Fv": "0x8001c5d0",
+    "__dt__6CPlaneFv": "0x8001acf0",
+    "__dt__7CVolBoxFv": "0x800c5458",
+    "__vt__10CCDBVolBox": "0x80183978",
     "g_ProfileBins": "0x802daca0"
   },
   "undefined_in_discarded_code": [],
@@ -100,5 +153,21 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "cdbobject.cpp",
-  "original_file_index": 3304
+  "original_file_index": 3304,
+  "weak_duplicates": [
+    "__dt__10CCDBVolBoxFv",
+    "__dt__6CLine3Fv",
+    "__dt__6CPlaneFv"
+  ],
+  "pooled_sections": [
+    ".sdata2"
+  ],
+  "pool_references": [
+    {
+      "section": ".sdata2",
+      "offset": 0,
+      "size": 4,
+      "address": "0x8034fd98"
+    }
+  ]
 }

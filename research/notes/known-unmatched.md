@@ -198,6 +198,7 @@ In each of these the original keeps a variable, copy or instruction that our sou
 - **Sources:** scratch/loop6/cB2/notes.md, scratch/loop6/cp/notes.md, scratch/loop6/TRICKS.md, scratch/loop5/sched/notes.md.
 
 ### 6 TestCDBBranchNodeCollision<CLine3> (cdbobject, 2,696 B)
+- **LANDED 2026-12-14** into unit cdbobject_line; research/notes/testcdb-line-row6.md. The text below is history.
 - **Code-exact, waits for a ruling (loop15 mAR, 2026-12-13):** research/notes/testcdb-line-row6.md. It also names the compiler step.
 - **Score:** 1, research/drafts/TestCDBBranchNodeCollision_6CLine3_.800701d4.cpp.
 - **Why:** The pre-RA pick order in the compiler-generated `__construct_array` argument block differs.
