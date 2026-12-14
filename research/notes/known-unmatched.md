@@ -317,7 +317,8 @@ In each of these the original keeps a variable, copy or instruction that our sou
 - **Sources:** scratch/loop7/dC/notes.md, scratch/loop6/sq/notes.md.
 
 ### 65 _unpack_skel_frame (skelblend.cpp area, 1,820 B)
-- **Score:** 155 (blind 85), research/drafts/_unpack_skel_frame.80069c80.cpp (rescored 12-05; the queue says 157). There is a 154 at scratch/loop3/split2/dsr/_unpack_skel_frame__FP11CharFrame_tP20An.cpp (one declaration move). That move and on4's swap-block reorder (156) were never combined.
+- **LANDED 2026-12-13 (loop15 mAK)** into unit skelblend; how it closed: research/notes/unpack-skel-frame-row65.md. The text below is history.
+- **Score:** 155 (blind 85), old draft (rescored 12-05; the queue says 157). There is a 154 at scratch/loop3/split2/dsr/_unpack_skel_frame__FP11CharFrame_tP20An.cpp (one declaration move). That move and on4's swap-block reorder (156) were never combined.
 - **Why:** Blind 85 is all in the header endian-swap block: its statement order, one lwz/stw pair the draft lacks, and one extra callee-saved register (r14 vs r15). The original keeps count/ref in volatile r12/r11.
 - **Reopens on:** a reconstruction of the swap block, which is ordinary decomp work rather than a compiler finding. Combining the 154/156 changes is a cheap first step.
 - **Sources:** scratch/loop6/iv/notes.md, scratch/loop4/on4/notes.md, scratch/loop7/dG/notes.md.
@@ -392,7 +393,7 @@ Rows by primary section:
 | 85 BSFileReadClass | 209 | scratch/loop7/dC/BEST187.cpp | 187 | interim form only |
 | 32 CCDBVolBox::TestCollision | 449 | scratch/loop4/sweep/hc/r32_best.cpp | 445 | PROMOTED 12-06 (mB) |
 | 45 CVolBox::TestCollision(capsule) | 102 | scratch/loop3/opswap/it/.../r1/...best.cpp | 100 | not promoted (statement split); research/drafts now 86 (12-06, mB) |
-| 65 _unpack_skel_frame | 155 | scratch/loop3/split2/dsr/_unpack_skel_frame__FP11CharFrame_tP20An.cpp | 154 | PROMOTED 12-06 (mB) |
+| 65 _unpack_skel_frame | 155 | scratch/loop3/split2/dsr/_unpack_skel_frame__FP11CharFrame_tP20An.cpp | 154 | LANDED 12-13 (loop15 mAK) |
 | 90 DoTargetCheck | 96 | (landed 12-12 mAI2, bsbifunc_targetsearch; pending forms removed) | 0 | landed |
 
 Queue scores that are stale: 73 (18 in the queue, 16 now), 65 (157 in the queue, 155 now).

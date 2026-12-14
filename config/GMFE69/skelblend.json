@@ -41,24 +41,30 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8006a39c",
-      "size": 644,
+      "address": "0x80069c80",
+      "size": 2464,
       "type": 1
     },
     {
       "name": "extab",
-      "address": "0x8000b5d8",
-      "size": 8,
+      "address": "0x8000b5d0",
+      "size": 16,
       "type": 1
     },
     {
       "name": "extabindex",
-      "address": "0x800127c4",
-      "size": 12,
+      "address": "0x800127b8",
+      "size": 24,
       "type": 1
     }
   ],
   "functions": [
+    {
+      "name": "_unpack_skel_frame__FP11CharFrame_tP20AnimMotWeightFrame_t",
+      "address": "0x80069c80",
+      "size": 1820,
+      "binding": 0
+    },
     {
       "name": "BlendSkelFrames",
       "address": "0x8006a39c",
@@ -67,15 +73,12 @@
     }
   ],
   "externals": {
-    "OrientLerpAngle": "0x800b8418",
-    "_unpack_skel_frame__FP11CharFrame_tP20AnimMotWeightFrame_t": "0x80069c80"
+    "OrientLerpAngle": "0x800b8418"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [
-    "_unpack_skel_frame__FP11CharFrame_tP20AnimMotWeightFrame_t"
-  ],
+  "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "skelblend.cpp",
@@ -87,6 +90,24 @@
     {
       "section": ".sdata2",
       "offset": 0,
+      "size": 4,
+      "address": "0x8034fd3c"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 4,
+      "size": 4,
+      "address": "0x8034fd40"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 8,
+      "size": 8,
+      "address": "0x8034fd48"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 16,
       "size": 4,
       "address": "0x8034fd38"
     }

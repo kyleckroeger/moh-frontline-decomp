@@ -986,3 +986,11 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
 - **CW factors a common int operand out of a sum of products** (same row): `e * rows + rows * (s * cols)` becomes
   `rows * (e + s * cols)`. If the original keeps two products, make one side unsigned (`unsigned int slot = track->index;`).
   A sum used once is also moved to its use; keep it in place with a second definition (`cell += beat;`).
+- **Flag tests kept in byte locals change the schedule, not the instructions** (mAK, row 65 _unpack_skel_frame, landed).
+  `unsigned char noangle = flags & 2;` compiles to the same rlwinm as `unsigned int`, but the prologue block's schedule and
+  the number of callee registers differ. Try each scalar local as char/short/int by the blind (register-masked) order of the
+  block before climbing statement orders. Row 84's blend sums are the same kind of case: `+= (short)(x * w)`, not `(int)`.
+- **A whole prologue one degree short = one value stored through a returning helper** (same row). `count = SetBoneCount(frame,
+  header->count)` (`frame->m_count = count; return count;`) adds +1 to every web live across the prologue without an
+  instruction; `frame->m_count = count;` and a second named local do not. In the replay, pick spills by uses/degree.
+  research/notes/unpack-skel-frame-row65.md.

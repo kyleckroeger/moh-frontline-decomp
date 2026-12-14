@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 942,
- "function_bytes_by_status": {"consistent": 34852, "verified": 1370704},
+ "function_bytes_by_status": {"consistent": 33032, "verified": 1372524},
  "data_bytes_owned": 1956266,
  "data_bytes_total": 1976252,
  "functions": [
@@ -1254,7 +1254,7 @@
  [2147915272, 736, "EndianSwap__FR10CharSkel_t", "verified", "src/game/skeleton.cpp"],
  [2147916008, 724, "CharTraverseSkeleton__FP20CharJointHierarchy_tPFP20CharJointHierarchy_tPv_vPv", "verified", "src/game/skeleton.cpp"],
  [2147916732, 196, "_SkelRelocateHierarchyNode__FP20CharJointHierarchy_tPv", "verified", "src/game/skeleton.cpp"],
- [2147916928, 1820, "_unpack_skel_frame__FP11CharFrame_tP20AnimMotWeightFrame_t", "consistent", "research/drafts/_unpack_skel_frame.80069c80.cpp"],
+ [2147916928, 1820, "_unpack_skel_frame__FP11CharFrame_tP20AnimMotWeightFrame_t", "verified", "src/game/skelblend.cpp"],
  [2147918748, 644, "BlendSkelFrames", "verified", "src/game/skelblend.cpp"],
  [2147919392, 96, "__dt__10CCDBVolBoxFv", "verified", "src/game/cdbgeom.cpp"],
  [2147919488, 8, "TestCollision__10CCDBVolBoxCFRC12CWorldVolumeR10CCollisionb", "verified", "src/game/cdbgeom.cpp"],

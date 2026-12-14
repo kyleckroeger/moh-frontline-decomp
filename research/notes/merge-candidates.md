@@ -37,7 +37,7 @@ Single-row files: the merge is never the blocker, and most of them are already o
 | UserInterface.cpp | 14 | 92 (2,212, 25) |
 | capsule.cpp | 6 | 66 (2,092, 194) |
 | PathNodeList.cpp | 5 | 79 (1,916, 52) |
-| skelblend.cpp | 1 | 65 (1,820, 154) |
+| skelblend.cpp | 1 | 65 (1,820, 0: LANDED 12-13 into skelblend) |
 | animtran.cpp | 1 | 31 (1,740, 185) |
 | salloc.c | 1 | 75 (1,700, 44) |
 | dmmorph.cpp | 2 | 84 (1,260, 222) |
@@ -95,7 +95,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 | 51 | DisplayHint | 400 | bsbifunc.cpp | 6 | C | `texts` kept as a real copy (`mr r31,r30`). |
 | 59 | CAnimCallbacks::aim_cb | 2,264 | anim_callback.cpp | 0 LANDED 12-07 (mAE) | C | landed as unit anim_callback_aim. |
 | 60 | CCompartment::DrawNode | 1,704 | compartment.cpp | 0 | C | LANDED 12-07 (loop13 mX2) into unit compartment_draw. No longer gates row 4. |
-| 65 | _unpack_skel_frame | 1,820 | skelblend.cpp | 154 | S | Header endian-swap block (statement order, one lwz/stw, r14/r15). |
+| 65 | _unpack_skel_frame | 1,820 | skelblend.cpp | 0 | - | LANDED 12-13 (loop15 mAK) into unit skelblend. |
 | 66 | FindIntersection(CLine3, CVolCapsule) | 2,092 | capsule.cpp | 0 | C | LANDED 12-07 (loop13 mS2) into unit capsule_plane. |
 | 67 | CFont::DrawTextCentered | 416 | font.cpp | 8 | R | Exact only with a second DrawText body (decision row). |
 | 73 | CShellMenu::ResetShell | 860 | ShellMenu.cpp | 16 | C | Switch value vreg created before the flag clears. |
