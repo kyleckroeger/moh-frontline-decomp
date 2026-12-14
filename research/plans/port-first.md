@@ -1188,3 +1188,11 @@ object construction through placement new, so one finding may serve several); mA
    and bytes, scores before and after, what was ruled out, new rules, questions.
 
 The coordinator pushes, fills freed slots from the queue, and relaunches a lane once, only if it made progress.
+
+mAJ done 12-13: rows 28 (0df20968, 908 B) and 30 (0a785ce0, 2,296 B) LANDED into path_restore -> 97.52%; path.c has no
+unmatched function left. Re-verified by the coordinator (one_unit on the five path_* units touched). Its method goes to
+every lane: on an nmap dump, replay the allocator with +1/-1 degree on groups of variables that share a live range; the
+smallest change that gives the original's registers shows where a compiler copy is missing or extra. Find the source form
+for that copy first (a small helper call, an int/short/unsigned type), then treat the rest as declaration order. A right
+step may raise the line score, so judge it by the replay. Tools: scratch/loop15/mAJ/sim.py, nb.py; rules in
+matching-rules.md "Loop15 rules". mAN takes the slot: rows 18, 76, 79.
