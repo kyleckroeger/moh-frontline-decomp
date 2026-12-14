@@ -1,5 +1,4 @@
-// toilet.cpp, the whole file (0x8001cca8..0x8001e090 without the weak hash
-// map destructor, which toilet_hashmap.cpp places). The file loads the level's
+// toilet.cpp, the whole file (0x8001cca8..0x8001e0f8). It loads the level's
 // data. TLT_Init loads the level big file (its name built from the mission and
 // stage, TLT_LoadFileNormal inlined), the level contents, re-adds the
 // compartment big file and loads its header, then sizes the file's string
@@ -24,7 +23,7 @@
 // whether the data is already in the repository hash map, adding it when it
 // is not (the test is a small inline helper with the iterator in it,
 // InRepository, inferred). __sinit_toilet_cpp clears the repository and
-// registers its weak destructor.
+// registers its weak destructor, which is emitted last in the file.
 //
 // The file is compiled with -inline deferred,auto: functions are emitted in
 // reverse source order, so the source runs from the end of the image to its
@@ -41,8 +40,6 @@
 // are the shared on-disc structs of game/LevelFileContents.h (32-bit offset
 // fields as GAME_PTR32/GAME_ADDR32; ChangeEndian is empty where the port
 // defines GAME_LITTLE_ENDIAN).
-// The .sbss globals are defined elsewhere in this project (the file-local
-// ones are referenced as local externals).
 // Header-defined hash-table primes; every unit that includes the header carries a copy.
 #include "game/DwiHashMap.h"
 #include "game/LevelFileContents.h"
@@ -79,15 +76,6 @@ static int g_CompartmentBigFile;
 static LevelFileContentsStruct_* g_pLevelFileContentsArray;
 static int* g_pNumLevelFileContents;
 static LevelFileContentsStruct_* g_pLevelFileContentsEndMarker;
-extern char* g_pLevelBigFile;
-extern char* g_pShellBriefingLogBigFile;
-extern int g_LevelBigFileSize;
-extern int g_ShellBriefingLogBigFileSize;
-extern void* g_pCompartmentBigFileHeader;
-extern int g_CompartmentBigFile;
-extern LevelFileContentsStruct_* g_pLevelFileContentsArray;
-extern int* g_pNumLevelFileContents;
-extern LevelFileContentsStruct_* g_pLevelFileContentsEndMarker;
 
 static dwi::hash_map<char*, char*> g_Repository;
 

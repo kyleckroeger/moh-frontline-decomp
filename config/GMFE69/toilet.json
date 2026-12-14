@@ -48,7 +48,7 @@
     {
       "name": ".text",
       "address": "0x8001cca8",
-      "size": 5096,
+      "size": 5200,
       "type": 1
     },
     {
@@ -60,7 +60,7 @@
     {
       "name": "extab",
       "address": "0x8000985c",
-      "size": 136,
+      "size": 144,
       "type": 1,
       "linked_offset": 0,
       "linked_size": 152
@@ -68,7 +68,7 @@
     {
       "name": "extabindex",
       "address": "0x80010280",
-      "size": 204,
+      "size": 216,
       "type": 1,
       "linked_offset": 0,
       "linked_size": 228
@@ -218,6 +218,12 @@
       "address": "0x8001de64",
       "size": 488,
       "binding": 1
+    },
+    {
+      "name": "__dt__Q23dwi15hash_map<Pc,Pc>Fv",
+      "address": "0x8001e090",
+      "size": 104,
+      "binding": 2
     }
   ],
   "externals": {
@@ -234,7 +240,6 @@
     "FILE_sizez": "0x8014dea8",
     "MEM_free": "0x8014f83c",
     "__dl__FPv": "0x8001ca2c",
-    "__dt__Q23dwi15hash_map<Pc,Pc>Fv": "0x8001e090",
     "__register_global_object": "0x801381bc",
     "sprintf": "0x8013dab4",
     "strchr": "0x8013fe64",
@@ -249,8 +254,5 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "toilet.cpp",
-  "original_file_index": 367,
-  "weak_duplicates": [
-    "__dt__Q23dwi15hash_map<Pc,Pc>Fv"
-  ]
+  "original_file_index": 367
 }

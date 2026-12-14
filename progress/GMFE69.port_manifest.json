@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "target": "GMFE69",
- "verified_units": 942,
+ "verified_units": 941,
  "function_bytes_by_status": {"verified": 1405556},
  "data_bytes_owned": 1957093,
  "data_bytes_total": 1976252,
@@ -211,7 +211,7 @@
  [2147605992, 124, "TLT_Shutdown__Fv", "verified", "src/game/toilet.cpp"],
  [2147606116, 488, "TLT_Init__Fii", "verified", "src/game/toilet.cpp"],
  [2147606604, 68, "__sinit_toilet_cpp", "verified", "src/game/toilet.cpp"],
- [2147606672, 104, "__dt__Q23dwi15hash_map<Pc,Pc>Fv", "verified", "src/game/toilet_hashmap.cpp"],
+ [2147606672, 104, "__dt__Q23dwi15hash_map<Pc,Pc>Fv", "verified", "src/game/toilet.cpp"],
  [2147606776, 400, "DisplayHint__Fv", "verified", "src/game/bsbifunc_displayhint.cpp"],
  [2147607176, 356, "GetAEMSStructureValues__FiPiPiPiPi", "verified", "src/game/bsbifunc_aemsvalues.cpp"],
  [2147607532, 268, "DoBuddyPlayerCheck__FP8BSObjectiiiPiPi", "verified", "src/game/bsbifunc_corpsesearch.cpp"],
