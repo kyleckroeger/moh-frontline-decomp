@@ -1,7 +1,7 @@
 // A font file (FONT: the header of a loaded .gfn font, passed to FONT_create and drawn through
-// the current font driver, font_driver.cpp; FONTCHAR: one glyph): the on-disc structs, shared
-// by EA's font library (fontdraw.cpp, fontkern.cpp) and the game's font.cpp, font_centeredf.cpp,
-// font_draw.cpp, font_driver.cpp and font_render.cpp (research/notes/disc-formats.md).
+// the current font driver, font.cpp; FONTCHAR: one glyph): the on-disc structs, shared
+// by EA's font library (fontdraw.cpp, fontkern.cpp) and the game's font.cpp
+// (research/notes/disc-formats.md).
 //
 // Byte order: big-endian on the disc; nothing in the game swaps it.
 //
@@ -12,8 +12,8 @@
 //
 // Layout: FONT 116 bytes as far as the game reads it. FONTCHAR 12 bytes, 16 when the font's
 // flags have 0x40000 (then +0xc is the glyph's index into its kerning list and +0xe a wide
-// advance). Glyph fields: +2/+3 are the glyph's size (fontdraw's rectangle, font_render's quad)
-// and +4/+6 its texture position (font_render divides them by the texture size).
+// advance). Glyph fields: +2/+3 are the glyph's size (fontdraw's rectangle, font.cpp's quad)
+// and +4/+6 its texture position (font.cpp divides them by the texture size).
 //
 // Names from the symbols: FONT, FONTCHAR (the CFontDriver and FONT_* functions). Field names
 // are inferred.

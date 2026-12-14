@@ -9,7 +9,7 @@
 // views that allocate one).
 //
 // Inferred, not in any mangled name: the member names (font.cpp's m_font; m_texture at +0x24 as
-// font_draw.cpp names it).
+// font.cpp names it).
 #ifndef GAME_CFONT_H
 #define GAME_CFONT_H
 
