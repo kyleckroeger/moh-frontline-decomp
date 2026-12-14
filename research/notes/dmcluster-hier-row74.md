@@ -1,5 +1,8 @@
 # Row 74 DMClusterSkelTraverseHeirarchy (dmcluster.cpp, 0x800f53c0, 604 B)
 
+**LANDED 2026-12-14 into unit dmcluster_init** with the guarded step of "Second session" below (`if (depth--) depth = 0;`), which the
+maintainer accepted as one marked guess. The pending files are deleted; the rest is history.
+
 loop15 mAQ, 2026-12-13: 6 -> 0 in the scratch harness. **Not landed: the form needs a ruling.** The form is research/drafts/pending/DMClusterSkelTraverseHeirarchy.unrolled.cpp; the main draft stays at 6.
 
 ## What the original shows

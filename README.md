@@ -6,31 +6,30 @@ A matching decompilation of **Medal of Honor: Frontline** for GameCube, targetin
 
 The project follows the structure and verification rules of the sibling [Medal of Honor: Rising Sun decompilation](https://github.com/lifewillbeokay/moh-rising-sun), whose CC0 tooling it adapts. Accepted source is checked against the original executable as part of a complete rebuilt-image comparison; the remainder stays original binary context. AI-assisted contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-The project reports two figures. **Exact** is the verified progress figure: nonoverlapping source-built function bytes against all bytes in the original executable sections (`.init` and `.text`). Data and BSS earn no code-progress credit; neither do linker-generated tables or original context. **Linked** adds partial source that isn't byte-identical yet but links into a separate, non-matching build. See [how progress is verified and published](docs/Progress.md).
+**Exact** is the verified progress figure: nonoverlapping source-built function bytes against the code bytes in the original executable sections (`.init` and `.text`). Data and BSS earn no code-progress credit; neither do linker-generated tables or original context. While drafts were left, a second figure, **Linked**, added them in a separate, non-matching build. See [how progress is verified and published](docs/Progress.md).
 
 ## Status
 
 <!-- sync_docs:status -->
 | Measure | Code bytes | Share | What it means |
 | --- | ---: | ---: | --- |
-| **Exact** | 1,413,796 | **99.96%** | Built from source and byte-identical to the original in the complete-image comparison: 5,008 functions in 942 units. |
-| **Linked** | 1,414,400 | **100.00%** | The exact code plus 604 bytes (0.04%) of partial source in 1 functions. It links into a non-matching build; that build plays scripted input routes in Dolphin, with 1 of the 1 drafts proven in play (`docs/Dolphin.md`). Linked doesn't mean correct. |
+| **Exact** | 1,414,400 | **100.00%** | Built from source and byte-identical to the original in the complete-image comparison: 5,009 functions in 942 units. |
 
-Both are shares of the 1,414,400 code bytes in `.init` and `.text`. The 172 bytes there that are not code (two tables the linker writes and alignment padding, listed and checked in `project.json`) are left out. Only exact bytes count as verified progress.
+Shares are of the 1,414,400 code bytes in `.init` and `.text`. The 172 bytes there that are not code (two tables the linker writes and alignment padding, listed and checked in `project.json`) are left out. Only exact bytes count as verified progress.
 
 Exact bytes by category:
 
 | Category | Code bytes | Functions | Units | Compilers |
 | --- | ---: | ---: | ---: | --- |
-| `reconstructed_game` (game code and EA engine) | 1,177,036 | 4,016 | 762 | `GC/1.3`, `GC/1.3.2` |
+| `reconstructed_game` (game code and EA engine) | 1,177,640 | 4,017 | 762 | `GC/1.3`, `GC/1.3.2` |
 | `restored_library` (Dolphin SDK, MSL, MW runtime, EA audio libraries) | 236,760 | 992 | 180 | `GC/1.2.5`, `GC/1.2.5n`, `GC/1.3`, `GC/1.3.2` |
 
-About 0.6 KB isn't exact yet, in 1 functions across 1 source files; [Remaining.md](docs/Remaining.md) breaks it down by area.
+Every function is exact. The figure covers code only: some data still comes from the original, and names, types and file boundaries the symbols don't give are inferred.
 <!-- /sync_docs:status -->
 
 - Most game code is accepted as **fragment units**: contiguous runs of functions from one original source file, verified in place while the rest of that file remains original binary context. Fragments grow and merge as neighbouring functions are matched.
-- What remains is mostly register-allocation and stack-layout near misses, very large functions, and code whose types are still uncertain. Every remaining function has a draft in [`research/drafts/`](research/README.md), and those drafts are what the linked build is made from.
-- The linked build boots and plays scripted input routes in Dolphin ([Dolphin.md](docs/Dolphin.md)); 89 of the 94 open functions' drafts are proven in play (`proven` column of [`research/drafts/status.tsv`](research/drafts/status.tsv), 2026-11-17).
+- The last function landed on 2026-12-14. What is left is not code matching: data that still comes from the original, shared declarations and merging fragments into whole files ([PortReadiness.md](docs/PortReadiness.md)).
+- Before that, builds that linked the unfinished functions' drafts were played along scripted input routes in Dolphin and compared with the original code ([Dolphin.md](docs/Dolphin.md)).
 
 Most recent work is AI-assisted (Claude Code agents working against the same verification gate as any contributor); see [CONTRIBUTING.md](CONTRIBUTING.md) for the rules every accepted unit follows.
 

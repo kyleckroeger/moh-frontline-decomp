@@ -11,13 +11,12 @@ in `AGENTS.md` win.
 ## Where the project is
 
 <!-- sync_docs:status -->
-- Verified snapshot: **1,413,796 / 1,414,400** executable bytes
-  (**99.96%**), 5,008 functions in 942 units: **1,177,036** bytes of
+- Verified snapshot: **1,414,400 / 1,414,400** executable bytes
+  (**100.00%**), 5,009 functions in 942 units: **1,177,640** bytes of
   `reconstructed_game` (762 units, `docs/Game.md`) and **236,760** bytes of
   `restored_library` (180 units: Dolphin SDK, MSL, MW runtime, EA audio
   libraries; `docs/Dolphin.md`). Priorities and what is left
   are in `docs/Remaining.md`.
-- Linked, which adds partial source to a non-matching build: **1,414,400** bytes (**100.00%**). That build plays scripted input routes in Dolphin, with 1 of the 1 drafts proven in play (`docs/Dolphin.md`).
 <!-- /sync_docs:status -->
 - Toolchain in use: decomp-toolkit 1.8.4, gc-wii-binutils 2.42-2, wibo 1.0.3,
   CodeWarrior `GC/1.2.5n` and `GC/1.2.5` (SDK), `GC/1.3` (some libraries) and `GC/1.3.2`
@@ -33,18 +32,11 @@ in `AGENTS.md` win.
 
 The open problem is not binary access — relocations are preserved and symbols
 exist. It is producing **period-compiler-exact C/C++** for code that has no
-published reference, without inventing types or boundaries. What remains is
-mostly register-allocation and stack-slot near misses, large functions, and
-whole-file merges where a file's shared data block (`...rodata.0`,
-`...bss.0`) can only be placed by one unit for the whole file.
-
-Since 2026-11-08 the first goal is logically correct source for every function, with
-exact matching second. Every function now has a draft ([details](Remaining.md#partial-source-sweep)).
-The live plan (2026-11-17) is [`research/plans/endgame.md`](../research/plans/endgame.md):
-the next session spends at most one session on W1, then builds the field-rename tool for
-header moves, and then the PC port becomes the main project in its own repository,
-`moh-frontline-pc`. Spare decomp sessions work
-[`research/plans/matching.md`](../research/plans/matching.md).
+published reference, without inventing types or boundaries. Since 2026-12-14 that
+is done for every function. What remains is merging fragments into whole files,
+where a file's shared data block (`...rodata.0`, `...bss.0`) can only be placed
+by one unit for the whole file, and the data and header work in
+[PortReadiness.md](PortReadiness.md).
 
 ## Part 1 — Tooling landscape
 

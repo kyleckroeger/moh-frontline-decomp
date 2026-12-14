@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 942,
- "function_bytes_by_status": {"consistent": 604, "verified": 1404952},
+ "function_bytes_by_status": {"verified": 1405556},
  "data_bytes_owned": 1957093,
  "data_bytes_total": 1976252,
  "functions": [
@@ -3199,7 +3199,7 @@
  [2148487824, 8, "DMClusterBindSkeleton__FP17DMClusterObject_TP10CharSkel_t", "verified", "src/game/dmcluster_init.cpp"],
  [2148487832, 16, "DMClusterInitObject__FP17DMClusterObject_TPA3_A4_fPA3_A4_fUl", "verified", "src/game/dmcluster_init.cpp"],
  [2148487848, 280, "DMClusterSkelTraverse__FP11CharFrame_tP10CharSkel_tP7CMatrixP8CVector3P8CVector3", "verified", "src/game/dmcluster_init.cpp"],
- [2148488128, 604, "DMClusterSkelTraverseHeirarchy__FP13CharOrient3_tP10CharSkel_tP7CMatrixP8CVector3P8CVector3", "consistent", "research/drafts/DMClusterSkelTraverseHeirarchy.800f53c0.cpp"],
+ [2148488128, 604, "DMClusterSkelTraverseHeirarchy__FP13CharOrient3_tP10CharSkel_tP7CMatrixP8CVector3P8CVector3", "verified", "src/game/dmcluster_init.cpp"],
  [2148488732, 408, "DMClusterSynthesizeMatrices__FUlP17DMClusterObject_TP6CDMeshP13CharOrient3_t", "verified", "src/game/dmcluster.cpp"],
  [2148489140, 40, "DMClusterShutdown__Fv", "verified", "src/game/dmcluster.cpp"],
  [2148489180, 72, "DMClusterInit__Fv", "verified", "src/game/dmcluster.cpp"],

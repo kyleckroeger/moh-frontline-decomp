@@ -1352,3 +1352,6 @@ nB done 12-14: row 74 has a defined form at 0 (3a98617a, pending/DMClusterSkelTr
      (`if (depth--) depth = 0;`, depth being 0) acceptable? For: defined, exact, same behaviour, the original's 59 labels, and some
      invisible block boundary must have stood there. Against: what it tested is invented, no trace names it, and Remaining.md
      declines invented dead logic. No natural form was found (coordinator: 3,292 more fill loops, none below 6). Run 9 has ended.
+
+(fn) ACCEPTED by the maintainer, 2026-12-14: row 74 LANDED into dmcluster_init with the one guessed line, marked in the source.
+**Every function is exact: 1,414,400 / 1,414,400 code bytes (100%).** The matching queue is empty.

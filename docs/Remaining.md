@@ -30,35 +30,19 @@ declaration per class. It sets the overall order; these priorities apply within 
 ## What is left
 
 <!-- sync_docs:status -->
-Verified: **1,413,796 / 1,414,400 code bytes (99.96%)**. Left: about 0.6 KB in 1 functions across 1 source files.
-
-| Priority | Area | Left | Main files |
-| ---: | --- | ---: | --- |
-| 1 | Animation | 0.6 KB | `dmcluster.cpp` |
-
-Priority 1 is 0.6 KB and would take the project to 100.0% at most.
-
-Partial-source sweep: 1 consistent (0.6 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
-
-Linked: **1,414,400 of 1,414,400 code bytes (100.00%)** are exact or partial source that links into a non-matching build (1 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 1 of the 1 drafts proven in play (`docs/Dolphin.md`).
+Verified: **1,414,400 / 1,414,400 code bytes (100.00%)**. No function is left to match.
 <!-- /sync_docs:status -->
 
-All of it is game and engine C/C++, and most of those files are already partly
-matched. Areas are a judgement call based on file and function names, and other
-functions may turn out to be partly multiplayer; those move to priority 3 when
-they are identified.
-
-Many of these functions have drafts in [`research/drafts/`](../research/README.md).
-A draft is only proven by the complete build, because the near-miss scorer ignores
-small-data constants. For the port, a logically correct draft may be usable before
-it matches. Earlier attempts at each function are in `research/log/`: search there
-before retrying one.
-
-Why each row left after the 2026-12-02 tier A run still does not match, and what finding would
-reopen it, is in [`research/notes/known-unmatched.md`](../research/notes/known-unmatched.md)
-(30 rows, grouped by blocking mechanism).
+The last function, `DMClusterSkelTraverseHeirarchy`, landed on 2026-12-14. Exact code is not the end of the work:
+[PortReadiness.md](PortReadiness.md) covers the data that still comes from the original, declarations that several files
+keep their own view of, and fragments that could become whole files. How each hard function closed is in its note in
+[`research/notes/`](../research/README.md) and, by blocking mechanism, in
+[`known-unmatched.md`](../research/notes/known-unmatched.md), which is now history. The ruling lists below still apply to any
+change in landed source.
 
 ## Partial-source sweep
+
+History: no drafts are left since 2026-12-14.
 
 As of 2026-11-08 the main goal is logically correct source for every remaining
 function, with exact matching second. Exact matching had slowed to a crawl, and the
@@ -256,9 +240,11 @@ with a scoring-harness padding array. It waits for a player.cpp merge (multiplay
   history samples in front of its output. Unused elements without such a reason (`XAFSTATE saved[2]`) stay declined.
 - Declined: a countdown loop standing in for a pointer step (DisplayHint), a 64-bit round-trip cast of a loop counter
   (DMMorphBlendDisplayLists), and stepping a pointer from one local into another (DMClusterSkelTraverseHeirarchy:
-  undefined behaviour, a hazard for the port). DMClusterSkelTraverseHeirarchy stays a draft; its exact form is in
-  research/drafts/pending/. The other two landed the same day with ordinary source instead (research/notes/displayhint-row51.md,
-  research/notes/dmmorph-blend-row84.md).
+  undefined behaviour, a hazard for the port). All three landed the same day without those forms
+  (research/notes/displayhint-row51.md, dmmorph-blend-row84.md, dmcluster-hier-row74.md).
+- Accepted, for DMClusterSkelTraverseHeirarchy only (the last function): one guessed line, `if (depth--) depth = 0;`, a test
+  that is always false. It is defined, behaves as the original and adds no code; what the original tested there is unknown,
+  and the source says so. Invented dead logic stays declined everywhere else.
 
 **Declined:**
 - Devices that add storage, slots or code only to steer registers: one-element

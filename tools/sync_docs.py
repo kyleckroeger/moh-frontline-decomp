@@ -110,7 +110,7 @@ def measures_table(p, unit_count):
     rows = [f"| **Exact** | {p['matching_code_bytes']:,} | **{p['percent']:.2f}%** | Built from source and byte-identical to the "
             f"original in the complete-image comparison: {p['matching_functions']:,} functions in {unit_count:,} units. |"]
     d = linked_figures()
-    if d:
+    if d and d["linked_draft_bytes"]:
         rows.append(f"| **Linked** | {d['linked_bytes']:,} | **{d['linked_percent']:.2f}%** | The exact code plus "
                     f"{d['linked_draft_bytes']:,} bytes ({100 * d['linked_draft_bytes'] / total:.2f}%) of partial source in "
                     f"{d['linked_functions']} functions. It links into a non-matching build; {proven_phrase()}. "
@@ -121,9 +121,15 @@ def measures_table(p, unit_count):
 def status_block(snapshot):
     p, c, rows = snapshot["progress"], categories(snapshot), remaining(snapshot)
     game, lib, left = c["reconstructed_game"], c["restored_library"], sum(r[2] for r in rows)
+    if rows:
+        tail = (f"About {kb(left)} isn't exact yet, in {len(rows)} functions across {source_files(rows)} source files; "
+                "[Remaining.md](docs/Remaining.md) breaks it down by area.")
+    else:
+        tail = ("Every function is exact. The figure covers code only: some data still comes from the original, and names, types "
+                "and file boundaries the symbols don't give are inferred.")
     return f"""{measures_table(p, len(snapshot['units']))}
 
-Both are shares of the {p['total_executable_code_bytes']:,} code bytes in `.init` and `.text`. The {non_code_bytes()} bytes there that are not code (two tables the linker writes and alignment padding, listed and checked in `project.json`) are left out. Only exact bytes count as verified progress.
+Shares are of the {p['total_executable_code_bytes']:,} code bytes in `.init` and `.text`. The {non_code_bytes()} bytes there that are not code (two tables the linker writes and alignment padding, listed and checked in `project.json`) are left out. Only exact bytes count as verified progress.
 
 Exact bytes by category:
 
@@ -132,13 +138,13 @@ Exact bytes by category:
 | `reconstructed_game` (game code and EA engine) | {game['bytes']:,} | {game['functions']:,} | {game['units']:,} | {compilers(game)} |
 | `restored_library` (Dolphin SDK, MSL, MW runtime, EA audio libraries) | {lib['bytes']:,} | {lib['functions']:,} | {lib['units']:,} | {compilers(lib)} |
 
-About {kb(left)} isn't exact yet, in {len(rows)} functions across {source_files(rows)} source files; [Remaining.md](docs/Remaining.md) breaks it down by area."""
+{tail}"""
 
 
 def roadmap_block(snapshot):
     p, c = snapshot["progress"], categories(snapshot)
     game, lib = c["reconstructed_game"], c["restored_library"]
-    d = linked_figures()
+    d = linked_figures() if remaining(snapshot) else None
     linked = f"\n- Linked, which adds partial source to a non-matching build: **{d['linked_bytes']:,}** bytes (**{d['linked_percent']:.2f}%**). {proven_phrase()[0].upper() + proven_phrase()[1:]}." if d else ""
     return f"""- Verified snapshot: **{p['matching_code_bytes']:,} / {p['total_executable_code_bytes']:,}** executable bytes
   (**{p['percent']:.2f}%**), {p['matching_functions']:,} functions in {len(snapshot['units']):,} units: **{game['bytes']:,}** bytes of
@@ -150,6 +156,9 @@ def roadmap_block(snapshot):
 
 def remaining_block(snapshot):
     p, rows = snapshot["progress"], remaining(snapshot)
+    if not rows:
+        return (f"Verified: **{p['matching_code_bytes']:,} / {p['total_executable_code_bytes']:,} code bytes ({p['percent']:.2f}%)**. "
+                "No function is left to match.")
     area_of = {name: (prio, area) for prio, area, files in AREAS for name in files.split()}
     sizes, by_file, mp = Counter(), defaultdict(Counter), []
     for file, name, size in rows:

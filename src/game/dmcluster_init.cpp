@@ -8,7 +8,11 @@
 // (+8), rotates it about Y and X by nothing and about Z by the frame's 16.16
 // turn (+40, its whole part, as a fraction of 2pi), walks the skeleton
 // hierarchy from the frame's orientations (+56) and makes the global matrix
-// stack current again. The functions, classes and globals are named by the
+// stack current again. DMClusterSkelTraverseHeirarchy walks the bones in
+// order: it pops the stack back to each bone's parent depth, transforms the
+// bone's position by the parent's matrix, loads a matrix rotated by the bone's
+// three 16-bit angles there, stores it to the output and the scratch matrices
+// and returns the positions' bounds when asked. The functions, classes and globals are named by the
 // symbols; the members are inferred from offsets; the stack view follows
 // dmcluster.cpp (_dmeshStack is file-local in the original and declared extern
 // here), the top-of-stack accessor, the stack local and the frame view are
@@ -125,7 +129,7 @@ static void _matrix_rot_yzx(CMatrix& m, long ay, long az, long ax) {
     m.SetUp(newUp);
 }
 
-struct CharSkel_t;
+#include "game/CharSkel.h"
 
 struct DMClusterObject_T {
     unsigned long count;
@@ -145,7 +149,11 @@ void DMClusterInitObject(DMClusterObject_T* object, float (*matrices)[3][4], flo
     object->matrices2 = matrices2;
 }
 
-struct CharOrient3_t;
+struct CharOrient3_t {
+    short a;
+    short b;
+    short c;
+};
 
 #include "game/CMatrixStack.h"
 
@@ -170,6 +178,7 @@ inline void CMatrixStack::RotateZ(float angle) {
 }
 
 extern CMatrixStack* _dmeshStack; // file-local in the original
+extern CMatrix _scratchMats[128]; // file-local in the original
 extern CMatrixStack* g_matStack;
 
 /* inferred: the frame's position, turn and orientations */
@@ -195,4 +204,78 @@ void DMClusterSkelTraverse(CharFrame_t* frame, CharSkel_t* skeleton, CMatrix* ma
     _dmeshStack->RotateX(0.0f);
     DMClusterSkelTraverseHeirarchy(frame->orients, skeleton, matrices, a, b);
     g_matStack->SetCurrent();
+}
+
+/* inferred: transforms a point by the matrix on top of the stack */
+static inline void TransformByTop(CVector3& p) { _dmeshStack->m_stack[_dmeshStack->m_index].TransformPoint(p, p); }
+
+void DMClusterSkelTraverseHeirarchy(CharOrient3_t* orient, CharSkel_t* skeleton, CMatrix* matrices, CVector3* minimum, CVector3* maximum) {
+    CMatrix* scratch;
+    int depth;
+    short a;
+    short b;
+    short c;
+    unsigned int count;
+    CharSkelEntry_t* bone;
+    CVector3 pos;
+    CVector3 low;
+    CVector3 high;
+    count = skeleton->jointcount;
+    bone = skeleton->entries;
+    bone->c = 0.0f;
+    scratch = _scratchMats;
+    _dmeshStack->Store(scratch);
+    scratch++;
+    depth = 0;
+    low.d.v[3] = 3.4028235e38f;
+    low.d.v[2] = 3.4028235e38f;
+    low.d.v[1] = 3.4028235e38f;
+    low.d.v[0] = 3.4028235e38f;
+    // GUESSED LINE (accepted 2026-12-14, docs/Remaining.md). The test is always false, so all it does is step depth to -1;
+    // the compiler removes the rest after allocating registers. The original needs some such block boundary here, as it loads
+    // the second constant only after the first four stores. What it really tested is unknown.
+    // research/notes/dmcluster-hier-row74.md.
+    if (depth--)
+        depth = 0;
+    high.d.v[0] = high.d.v[1] = high.d.v[2] = high.d.v[3] = -3.4028235e38f;
+    while (count--) {
+        a = orient->a;
+        b = orient->b;
+        c = orient->c;
+        orient++;
+        while (depth > bone->d) {
+            _dmeshStack->Pop();
+            depth--;
+        }
+        pos.Set(bone->a, bone->b, bone->c);
+        _dmeshStack->Push();
+        depth++;
+        TransformByTop(pos);
+        CMatrix matrix;
+        _dmeshStack->Store(&matrix);
+        _matrix_rot_yzx(matrix, a, b, c);
+        matrix.SetPos(pos);
+        _dmeshStack->Load(&matrix);
+        for (int i = 0; i < 3; i++) {
+            if (low[i] > pos[i])
+                low[i] = pos[i];
+            else if (high[i] < pos[i])
+                high[i] = pos[i];
+        }
+        _dmeshStack->Store(matrices);
+        *scratch = *matrices;
+        bone++;
+        matrices++;
+        scratch++;
+    }
+    if (minimum) {
+        minimum->d.v[0] = low.d.v[0];
+        minimum->d.v[1] = low.d.v[1];
+        minimum->d.v[2] = low.d.v[2];
+    }
+    if (maximum) {
+        maximum->d.v[0] = high.d.v[0];
+        maximum->d.v[1] = high.d.v[1];
+        maximum->d.v[2] = high.d.v[2];
+    }
 }
