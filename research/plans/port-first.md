@@ -1308,3 +1308,4 @@ bcbe2216), row 6 TestCDBBranchNodeCollision<CLine3> (2,696 B, e3eccd4b), row 45 
 SweepAllExtents (800 B, a561170c). **99.32% -> 99.79% (1,411,628 / 1,414,572).** Four drafts are left, 2,772 B: row 84
 DMMorphBlendDisplayLists (1,260, 2 lines), 74 DMClusterSkelTraverseHeirarchy (604, 6), 5 SFILTER_unpackxalf (508, 1), 51
 DisplayHint (400, 6). Rows 51, 74 and 84 have declined exact forms in research/drafts/pending/: they need a different form.
+Row 84's draft was proven again on `m1_opening` the same day, so all four drafts are proven in play as they stand.

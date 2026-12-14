@@ -717,6 +717,10 @@ card folder before each run, because a save left by one run changes the next.
     including the player hash and every frame to the end of the shorter run: 7_2 (to update
     17,910), 7_3 (25,170), 7_4 (24,570), 7_5 (17,460), 7_6 (21,240), 7_7 (13,830), 7_8 (42,780).
     All 27 levels on the disc now have a route.
+- **Re-proof, 2026-12-14.** `DMMorphBlendDisplayLists` (its draft went from 222 lines to 2 on 12-13) on `m1_opening`, linked
+  with the four drafts then left: identical to its control, player hash and every frame included, for 1,421 lines, boot to
+  update 21,270. Every draft's mark matches its file again. `dolphin_boot.json` had gone from the work directory;
+  `dolphin_boot.py prepare --work DIR --dolphin Dolphin.exe` writes it again.
 
 ### Capturing a draft's graphics commands
 
