@@ -95,6 +95,8 @@ class LeadingFiller(unittest.TestCase):
     of its layout (tests/fixtures) keep the checks running."""
     @classmethod
     def setUpClass(cls):
+        if not (ROOT / 'orig/GMFE69/Moh2RelGC.elf').exists():
+            raise unittest.SkipTest('Original executable is not imported')
         cls.original_path, cls.original = load_target()
         cls.unit, description = elf_fixture.load('player_begincrouch')
         cls.input_bytes = strip_objects(elf_fixture.build(description), cls.unit, zero_fills=[])

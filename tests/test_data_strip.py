@@ -296,6 +296,8 @@ class PoolReferences(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        if not (ROOT / 'orig/GMFE69/Moh2RelGC.elf').exists():
+            raise unittest.SkipTest('Original executable is not imported')
         cls.original_path, cls.original = load_target()
         cls.unit, description = elf_fixture.load('player_sqrtf')
         sdata2 = bytearray(24)
@@ -492,6 +494,8 @@ class FileStatics(unittest.TestCase):
         self.assertEqual(externals, {'g_Matched': 0x80008000, 'g_Shared': 0x80001000, 'g_Static': 0x80004000})
 
     def test_compartment_drafts_its_statics(self):
+        if not (ROOT / 'orig/GMFE69/Moh2RelGC.elf').exists():
+            self.skipTest('Original executable is not imported')
         from port_unit import Original, resolve_externals
         unit = json.loads((CONFIG / 'compartment.json').read_text())
         _, elf = load_target()
