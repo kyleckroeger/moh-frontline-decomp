@@ -36,7 +36,7 @@ Single-row files: the merge is never the blocker, and most of them are already o
 | box.cpp | 13 | none (45 LANDED 12-14 into box_dispatch) |
 | UserInterface.cpp | 1 | none (MERGED WHOLE 2026-12-14, cD, 14 units -> 1) |
 | capsule.cpp | 1 (merged 2026-12-14, cleanup cA) | none |
-| PathNodeList.cpp | 5 | none (79 LANDED 12-13, loop15 mAQ) |
+| PathNodeList.cpp | 1 | MERGED WHOLE 2026-12-14 (cC, 5 units -> 1). |
 | skelblend.cpp | 1 | 65 (1,820, 0: LANDED 12-13 into skelblend) |
 | animtran.cpp | 1 | none (31 LANDED 12-13, loop15 mAS) |
 | salloc.c | 0 | 75 LANDED 12-13 (loop15 mAL): salloc is a whole-file unit. |
@@ -103,7 +103,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 | 75 | SNDVOICEI_alloc | 1,700 | salloc.c | 0 | - | LANDED 12-13 (loop15 mAL) into unit salloc. |
 | 76 | CreateDumpObject | 1,640 | objcreate.cpp | 0 | - | LANDED 12-13 (loop15 mAN) into unit objcreate_dump. |
 | 77 | PROFILE_UPDATE | 980 | debug_prof.cpp | 0 | C | LANDED 12-07 (loop13 mAC) into unit debug_prof. |
-| 79 | CPathNodeList ctor | 1,916 | PathNodeList.cpp | 0 | - | LANDED 12-13 (loop15 mAQ) into unit PathNodeList_closest. |
+| 79 | CPathNodeList ctor | 1,916 | PathNodeList.cpp | 0 | - | LANDED 12-13 (loop15 mAQ) into unit PathNodeList. |
 | 82 | CScene::SweepAllExtents | 800 | scene.cpp | 0 | - | LANDED 2026-12-14 into unit scene_sweepall. |
 | 85 | BSFileReadClass | 3,768 | bsfile.cpp | 209 | C | `count` as a memory object (inline-region slot). |
 | 86 | CParticleSystem::RenderSystem | 4,532 | particlesystem.cpp | 0 | - | LANDED 12-13 (loop15 mAM), unit particlesystem_render. |

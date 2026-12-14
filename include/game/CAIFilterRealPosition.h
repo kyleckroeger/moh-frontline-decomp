@@ -21,7 +21,7 @@ public:
     // View-only inlines (no symbol; ruling 11), each in the form of the units named. The copies load z, y, x
     // and store x, y, z, as five matched views write them (the implicit copy schedules differently there);
     // operator= declares y first (AIObject, AIObject_setlocation, ObstacleAvoidance's CopyPosition have this form).
-    CAIFilterRealPosition(const CAIFilterRealPosition& o) {                   // inferred from PathNodeList_closest
+    CAIFilterRealPosition(const CAIFilterRealPosition& o) {                   // inferred from PathNodeList
         float z_ = o.z;
         float y_ = o.y;
         float x_ = o.x;
@@ -31,7 +31,7 @@ public:
     }
     CAIFilterRealPosition(float ax, float ay, float az) { x = ax; y = ay; z = az; } // inferred from ObstacleAvoidance
     CAIFilterRealPosition(CVector3 v);                                       // AIFilter_queries; CAIFilterRealVector3.h
-    CAIFilterRealPosition& operator=(const CAIFilterRealPosition& o) {      // inferred from AIObject, PathNodeList_closest
+    CAIFilterRealPosition& operator=(const CAIFilterRealPosition& o) {      // inferred from AIObject, PathNodeList
         float y_;
         float z_ = o.z;
         y_ = o.y;
@@ -44,7 +44,7 @@ public:
     void Set(float nx, float ny, float nz) { x = nx; y = ny; z = nz; }       // inferred from CoverPoint
     CAIFilterRealPosition& operator+=(const CAIFilterRealVector3& v);         // ObstacleAvoidance; CAIFilterRealVector3.h
     CAIFilterRealPosition operator+(const CAIFilterRealVector3& v) const;     // ObstacleAvoidance; CAIFilterRealVector3.h
-    float GetDistance(const CAIFilterRealPosition& other) const;             // PathNodeList_closest; CAIFilterRealVector3.h
+    float GetDistance(const CAIFilterRealPosition& other) const;             // PathNodeList; CAIFilterRealVector3.h
     float GetDistanceXYReal(const CAIFilterRealPosition&) const;
     float GetDistanceXYZReal(const CAIFilterRealPosition&) const;
     float GetDistanceSquaredXYReal(const CAIFilterRealPosition&) const;

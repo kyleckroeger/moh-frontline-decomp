@@ -36,7 +36,10 @@ public:
         iterator() {}                       // view-only (no symbol), inferred from publisher_publish
         iterator(value_type* p) : m_p(p) {}
         iterator(const iterator& o) : m_p(o.m_p) {}
-        bool IsValid() const { return !((int)m_p->first == -1 || (int)m_p->first == -2); }
+        bool IsValid() const {
+            K key = m_p->first;
+            return (int)key != -1 && (int)key != -2;
+        }
         iterator& operator++() {
             while ((int)(++m_p)->first == -1)
                 ;
@@ -89,10 +92,22 @@ public:
         m_data[m_size].first = (K)-2;
         m_count = 0;
     }
+    void Resize(int count, const char* name) {
+        int size = NextPrime(count);
+        m_size = size;
+        m_data = (value_type*)DWI_allocalign(name, (size + 2) * sizeof(value_type), 16, 1024) + 1;
+        clear();
+    }
     int Hash(K key) const { return (unsigned long)key % m_size; }
+    value_type* Data() const { return m_data; }
     value_type* Next(value_type* p) const {
         if (++p == m_data + m_size)
             p = m_data;
+        return p;
+    }
+    value_type* Next(value_type* p, value_type* data) const {
+        if (++p == data + m_size)
+            p = data;
         return p;
     }
 
@@ -110,8 +125,7 @@ public:
         while ((int)p->first != -1) {
             if (p->first == key)
                 return iterator(p);
-            if (++p == m_data + m_size)
-                p = m_data;
+            p = Next(p);
         }
         return end();
     }
@@ -151,50 +165,58 @@ public:
         p->second = value;
         m_count++;
     }
-    __declspec(weak) void erase(iterator);
+    // inferred from CPathNodeList's constructor: insert, with the table read once
+    void add(K key, V value) {
+        value_type* data = Data();
+        value_type* p = data + (unsigned long)key % m_size;
+        while ((int)p->first != -1) {
+            p = Next(p, data);
+        }
+        p->first = key;
+        p->second = value;
+        m_count++;
+    }
+    // Open addressing: the hole is closed with entries of the same home slot, then the rest of the
+    // run is reinserted.
+    void erase(iterator it) {
+        if ((int)it.m_p->first == -1)
+            return;
+        value_type* hole = (value_type*)(void*)it.m_p;
+        value_type* p = Next(it.m_p);
+        int home = Hash(hole->first);
+        for (;;) {
+            bool used = (int)p->first != -1;
+            bool moved = Hash(p->first) != home;
+            while (used && moved) {
+                p = Next(p);
+                used = (int)p->first != -1;
+                moved = Hash(p->first) != home;
+            }
+            *hole = *p;
+            if (used) {
+                hole = Next(hole);
+                p = Next(p);
+                while (home != Hash(hole->first))
+                    hole = Next(hole);
+            } else {
+                m_count--;
+                break;
+            }
+        }
+        while ((int)(hole = Next(hole))->first != -1) {
+            V value = hole->second;
+            K key = hole->first;
+            hole->first = (K)-1;
+            m_count--;
+            insert(key, value);
+        }
+    }
 
     value_type* m_data;
     int m_size;
     int m_count;
 };
 
-// Open addressing: the hole is closed with entries of the same home slot, then the rest of the
-// run is reinserted.
-template <class K, class V>
-__declspec(weak) void hash_map<K, V>::erase(iterator it) {
-    if ((int)it.m_p->first == -1)
-        return;
-    value_type* hole = (value_type*)(void*)it.m_p;
-    value_type* p = Next(it.m_p);
-    int home = Hash(hole->first);
-    for (;;) {
-        bool used = (int)p->first != -1;
-        bool moved = Hash(p->first) != home;
-        while (used && moved) {
-            p = Next(p);
-            used = (int)p->first != -1;
-            moved = Hash(p->first) != home;
-        }
-        *hole = *p;
-        if (used) {
-            hole = Next(hole);
-            p = Next(p);
-            while (home != Hash(hole->first))
-                hole = Next(hole);
-        } else {
-            m_count--;
-            break;
-        }
-    }
-    while ((int)(hole = Next(hole))->first != -1) {
-        V value;
-        value = hole->second;
-        K key = hole->first;
-        hole->first = (K)-1;
-        m_count--;
-        insert(key, value);
-    }
-}
 } // namespace dwi
 
 #endif

@@ -15,7 +15,7 @@
 // (Create is never called directly, so declaring it changes no caller's code).
 //
 // Inferred, not in any mangled name: the result types. The tests return int: callers compare the
-// result with 1 at full width (PathNodeList_disable's `!= 1` does not verify with bool; Rising Sun
+// result with 1 at full width (PathNodeList's `!= 1` does not verify with bool; Rising Sun
 // has an EClsnState enum here, whose enumerator names Frontline doesn't attest). TestVisibility
 // returns bool and Create a volume pointer, as volume_query_test.cpp and the other views have them.
 #ifndef GAME_IVOLUME_H
