@@ -135,7 +135,8 @@ open rows on 2026-11-18 is research/notes/matching-triage-2026-11-18.tsv.
   then restores the real count. Score the object to learn what a split is worth before hunting a spelling for it.
 - `psim.py DUMP [SEED ITERS]` (mT loop13, 2026-12-07): exact FPR simplify+colour replay (K=32) on an nmap.py DUMP=
   graph with the user locals' declaration order permuted; checks the replay (446/446 on row 32) and random-climbs the
-  order in simulation. nmap.py gained POSMAP=1 (positional instruction map when the frame differs), MIX=1 (nodes
+  order in simulation. ADD=node:n,.. / IDX=node:i,.. (mAO loop15) replays with extra degree or another index on nodes
+  and prints the misses. nmap.py gained POSMAP=1 (positional instruction map when the frame differs), MIX=1 (nodes
   that map to several original registers = the original had separate virtual registers), NB= and DUMP=.
 - `postreplay.py UNIT FUNC ADDR SIZE SRC SCHED BLOCK START` (mR loop13, 2026-12-07): would a post-allocation
   reschedule of one block give the original? Compiles SRC, takes pre-RA block BLOCK from SCHED (a sched.py dump of

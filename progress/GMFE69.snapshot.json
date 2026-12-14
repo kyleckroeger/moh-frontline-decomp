@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1389240,
+    "matching_code_bytes": 1393096,
     "total_executable_code_bytes": 1414572,
-    "percent": 98.2092109839584,
+    "percent": 98.48180226952039,
     "categories": {
-      "reconstructed_game": 1152480,
+      "reconstructed_game": 1156336,
       "restored_library": 236760
     },
-    "matching_functions": 4990
+    "matching_functions": 4991
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -636,7 +636,7 @@
     "src/game/cdbgeom_vector.cpp": "80a34ea5e2fc77523baa3d669d0487a32233f5c4cdeec33104ce7105fa4fffc7",
     "src/game/cdbgeom_volbox.cpp": "43b9b49e161f107e650636105a11c08257555dbb2a03a747d4f79ba71fad2b58",
     "src/game/cdbgeom_volbox_ctor.cpp": "9bc81db3affb4dbfcb8152b1200464b97f5184570aa9c280f1cdd2d04b041c0e",
-    "src/game/cdbgeom_volbox_line.cpp": "77c4142c9e755d5e4944bda45bf1052f506a582747f28b452691b2f54b2321ab",
+    "src/game/cdbgeom_volbox_line.cpp": "edd305aec76970c24a306d40656a1cfa43000e8952635dbc362f52190a285f78",
     "src/game/cdbobject.cpp": "98d315f389359f099355d844301dfd0de471a0958130eefdade4345117c20668",
     "src/game/cdbobject_csg.cpp": "d5a3dd15329d2194a62ef5be77b67ef871b4126c98d577b889c2faed57149cf3",
     "src/game/cdbobject_ctor.cpp": "581a767db98487c6e80c3c7fb9f7c8c7e675b6ddf2f667709d3c3a94df919aca",
@@ -1950,7 +1950,7 @@
     "config/GMFE69/cdbgeom_vector.json": "22c391854acc6c45bf188c99e0e2bd37f002c94cacf4588d694a372536738349",
     "config/GMFE69/cdbgeom_volbox.json": "b0feb4328f74868d0c474013b3f767077ed5bb12b1cba1995681f8cf9cc2990c",
     "config/GMFE69/cdbgeom_volbox_ctor.json": "f04f64aa7a9bb3d08f0297eed110b99b5ef442fe8618445b9be327099cedb01f",
-    "config/GMFE69/cdbgeom_volbox_line.json": "8b6c194cd821d4b06f05ccd387b9750445da57f8f1133e8841688e5905944818",
+    "config/GMFE69/cdbgeom_volbox_line.json": "01874433ccf4e3f13de09c27eefd99d0cf5d794009edef4d6a73ac4f12da3bb2",
     "config/GMFE69/cdbobject.json": "f5b787d7631f0d4f9f81b89f24130cba024373314cf6c5baeab59d75eee872fd",
     "config/GMFE69/cdbobject_csg.json": "56b8a6a8839664cac3ba146108b629a7fdbb29a9b7030c8138d6b0421098ee79",
     "config/GMFE69/cdbobject_ctor.json": "b7b5b7d867ba87c9fcc17991444ed1073b90aed851d182b97e8939658c0c0621",
@@ -38922,8 +38922,8 @@
     {
       "id": "cdbgeom_volbox_line",
       "category": "reconstructed_game",
-      "functions": 1,
-      "code_bytes": 1044,
+      "functions": 2,
+      "code_bytes": 4900,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -38957,8 +38957,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "23c40b9e3ff23d044a2aacca37359a95d412c230e8ddbec199e156d12f098add",
-      "linked_sha256": "53c93888ff49a13cf362d4a2b6ec2308e32234ce5290d3821cb8a0043e81347b"
+      "object_sha256": "e1de2f9f0201476778df7bc25440da47541f17520bdab967ddcdbcd22342441b",
+      "linked_sha256": "883290f5a1d7191bcce9dd75b80bfbf0cc497a61bb5276d0d6317df4586d8daa"
     },
     {
       "id": "box_line",
@@ -42945,20 +42945,6 @@
             "size": 1740,
             "kind": "function",
             "name": "_AnimTranDoTransition__FP12AnimStInfo_tP12AnimObjHdr_tP13AnimChannel_tUsUsUlPv",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/cdbgeom.cpp [symbol evidence]",
-        "file_record": 60,
-        "file_name": "cdbgeom.cpp",
-        "ranges": [
-          {
-            "address": "0x8006e0b0",
-            "size": 3856,
-            "kind": "function",
-            "name": "TestCollision__10CCDBVolBoxCFRC9CTriangleR10CCollisionb",
             "evidence": "exception-index"
           }
         ]

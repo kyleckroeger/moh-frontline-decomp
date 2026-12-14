@@ -1024,3 +1024,13 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   survives as a `mr`: move the test into the helper. research/notes/createdumpobject-row76.md.
 - **`x / 2.0f` loads x first, `x * 0.5f` loads the constant first** in either operand order (same row). score.py masks
   relocated loads, so a swapped pair only shows in port_unit ("Compiled code refers to X where the original ...").
+- **Blind 0 with hundreds of register lines: score forms on the graph, not on lines** (mAO, row 32 box against triangle,
+  437 -> 0, landed). Count per web, in our pop order, the registers its original colour needs held first (`order`), and
+  the webs the original keeps in two registers (`mix`). Make `mix` 0 before anything else, even when the frame gets
+  smaller and the line score doubles; then follow `order` down. A draft that holds the frame by leaving one web unsplit
+  is wrong. research/notes/volbox-triangle-row32.md.
+- **One reused CVector3 local is not the same as one local per use** (same row, 436 -> 8). The reused one gives the fields
+  that are set early user-band numbers; a fresh local per use leaves them codegen temps, propagated into the Dot.
+- **A repeated block has one statement order** (same row): solve it on one axis by enumerating the valid orders on `order`
+  (6 to 630 each), and every other axis takes the same one. A single-use value before an inline call (`float r6 = ..;
+  separate(r6, ..)`) moves its number below the call's other parameters without changing the code.

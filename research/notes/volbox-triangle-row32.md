@@ -1,3 +1,37 @@
+# Row 32 CCDBVolBox::TestCollision(CTriangle) (0x8006e0b0, 3,856 B): landed 2026-12-13 (loop15 mAO)
+
+437 -> 0, in unit cdbgeom_volbox_line (prepended). Every draft since loop12 was blind 0 (right instructions, wrong
+float registers), so the line score said nothing. What closed it was scoring each form on the compiler's own graph:
+for every web, in our pop order, count the registers the original's colour needs taken first that aren't (`order`),
+and the webs the original keeps in two registers (`mix`). Both come from mAL's objective.py on ctrace.py (0.02 s a form).
+
+| Step | lines | order | mix |
+| --- | ---: | ---: | ---: |
+| old draft (one b-term with a plain fabs to keep the frame) | 437 | 211 | 8 |
+| every absolute value split: fabs in one web, frsp in another | 953 | 130 | 6 |
+| `diff/e0/e1.Sub(..)` instead of nine named floats copied into the vectors | 470 | 148 | 6 |
+| the normal's three absolute values named before the sum | 470 | 148 | 0 |
+| all of them through `inline float Abs(float x) { return (float)fabs(x); }` (return temps, numbered by statement) | 475 | 115 | 0 |
+| one statement order on every axis: e1, e0, diff dots; cross, dot, b2, b1 (exhaustive per segment) | 436 | 76 | 0 |
+| a CVector3 local per cross product instead of one reused `c` | 8 | 1 | 0 |
+| the box radius in a named local before each `separate` call | 0 | 0 | 0 |
+
+1. **The old draft's plain fabs was a trap.** It kept the frame at 18 callee registers by giving one web two values. The
+   right split lost a register (953 lines), so it was rejected twice, while every other measure improved.
+2. **A reused struct local is several webs, and the fields assigned early get low, user-band numbers.** With one `c` for
+   six cross products, axis 6's x and y were numbered near 35; they must be codegen temps near 350. The replay showed
+   two webs (f0, f1) missing in front of the whole order; one CVector3 per product makes x, y and z plain temps.
+3. The inlines are the landed ones: `separate` and Classify as in cdbgeom_volbox_ctor (the file's static overloads),
+   the one-projection overload of cdbgeom_triangle_line. mT2's "blocked pass" and the axis-7 copy were symptoms of 2.
+
+The local names are invented; the statement order is what the compiler needs. Cases that don't matter: the order of the
+normal's absolute values, where the floats are declared, `c01 - c00` named or not. Ruled out: the axis-6 radius as an
+argument expression (8 lines), a named -a0n (an extra copy), `c = Cross(..)` by value (177 blind).
+
+---
+
+# History (the draft's notes)
+
 # CCDBVolBox::TestCollision(const CTriangle&, CCollision&, bool) (row 32, 0x8006e0b0)
 
 ## mT2, loop13 2026-12-07: draft stays 437; why the axis-6 temps need a blocked pass; na0n probe (aligned 410, +1 copy)

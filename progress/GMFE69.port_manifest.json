@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 943,
- "function_bytes_by_status": {"consistent": 25160, "verified": 1380396},
+ "function_bytes_by_status": {"consistent": 21304, "verified": 1384252},
  "data_bytes_owned": 1956279,
  "data_bytes_total": 1976252,
  "functions": [
@@ -1273,7 +1273,7 @@
  [2147929028, 3844, "TestCollision__12CCDBTriangleCFRC7CVolBoxR10CCollisionPC6CDBTrib", "verified", "src/game/cdbgeom_triangle_line.cpp"],
  [2147932872, 1424, "TestCollision__12CCDBTriangleCFRC6CLine3R10CCollisionPC6CDBTrib", "verified", "src/game/cdbgeom_triangle_line.cpp"],
  [2147934296, 88, "__ct__12CCDBTriangleFRC6CDBTri", "verified", "src/game/cdbgeom_triangle_ctor.cpp"],
- [2147934384, 3856, "TestCollision__10CCDBVolBoxCFRC9CTriangleR10CCollisionb", "consistent", "research/drafts/TestCollision.8006e0b0.cpp"],
+ [2147934384, 3856, "TestCollision__10CCDBVolBoxCFRC9CTriangleR10CCollisionb", "verified", "src/game/cdbgeom_volbox_line.cpp"],
  [2147938240, 1044, "TestCollision__10CCDBVolBoxCFRC6CLine3R10CCollisionb", "verified", "src/game/cdbgeom_volbox_line.cpp"],
  [2147939284, 120, "TestCollision__10CCDBVolBoxCFRC9CVolFiberR10CCollisionb", "verified", "src/game/cdbgeom_fiber.cpp"],
  [2147939404, 240, "TestCollision__10CCDBVolBoxCFRC6CPlaneR10CCollisionb", "verified", "src/game/cdbgeom_volbox.cpp"],

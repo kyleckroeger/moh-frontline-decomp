@@ -5,21 +5,26 @@ locals' indices permuted as a declaration order would (first declared = highest 
 output (stack, names, original target colours). Without SEED it checks the replay against the real colours (must be
 all nodes) and prints the original-colour hits; with SEED it random-climbs the declaration order in simulation (ms per
 order instead of a compile) and prints the best order. Verify the order with a real compile afterwards.
+ADD=node:n,.. adds degree to nodes (a copy that coalesces next to them) and IDX=node:i,.. renumbers nodes (mAO loop15);
+the replay line then no longer has to match, compare the target hits and the printed misses.
 mT loop13 (2026-12-07), row 32: reproduced 446/446 FPR colours; showed the declaration order alone cannot reach the
 original's colouring on the current graph (best ~190 of 401 target hits), so a structural difference remains.
 """
-import json,sys,random
+import json,os,sys,random
 D=json.load(open(sys.argv[1])); st=D['stack']; tgt={int(k):v for k,v in D['tgt'].items()}
 nm={x[1]:x[2] for x in D['names']}
 nb={e[0]:set(e[3]) for e in st}; real={e[0]:e[4] for e in st}
 K=32
+def env(k): return {int(a.split(':')[0]):float(a.split(':')[1]) for a in os.environ.get(k,'').split(',') if a}
+ADD,IDX=env('ADD'),env('IDX')
 users=sorted(v for v in nb if v in nm and not nm[v].startswith('@') and v>=32 and v<=80)
 def run(perm):
     slots=sorted(users,reverse=True)
     idx={v:v for v in nb}
     for v,s in zip(perm,slots): idx[v]=s
+    idx.update(IDX)
     order=sorted(nb,key=lambda v:idx[v])
-    deg={v:len(nb[v]) for v in nb}; rem=set(nb); push=[]
+    deg={v:len(nb[v])+ADD.get(v,0) for v in nb}; rem=set(nb); push=[]
     while rem:
         got=False
         for v in order:
@@ -41,6 +46,7 @@ def run(perm):
 def score(col): return sum(1 for v,c in tgt.items() if col.get(v)==c)
 cur=[v for v in sorted(users,reverse=True)]
 c0=run(cur); print('replay matches real:',sum(1 for v in nb if c0[v]==real[v]),'/',len(nb),' target hits',score(c0),'/',len(tgt))
+if ADD or IDX: print('miss',' '.join(f'{v}{nm.get(v,"")}:f{c0[v]}/f{c}' for v,c in sorted(tgt.items()) if c0[v]!=c))
 if len(sys.argv)>2:
     best=score(c0); random.seed(int(sys.argv[2]))
     for it in range(int(sys.argv[3]) if len(sys.argv)>3 else 3000):

@@ -31,7 +31,7 @@ Single-row files: the merge is never the blocker, and most of them are already o
 
 | File | Units | Row (B, score today) |
 | --- | ---: | --- |
-| cdbgeom.cpp | 9 | 32 (3,856, 445, NOCOMPILE after CCDBVolBox.h) |
+| cdbgeom.cpp | 9 | 32 (3,856, 0: LANDED 12-13 into cdbgeom_volbox_line) |
 | cdbobject.cpp | 13 | 6 (2,696, 1, NOCOMPILE at HEAD) |
 | box.cpp | 13 | 45 (2,308, 86) |
 | UserInterface.cpp | 14 | 92 (2,212, 25) |
@@ -86,7 +86,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 | 29 | GetClosestWaypointByType | 784 | AIFilter.cpp | 0 | LANDED | LANDED 12-12 (loop14 mAI, unit AIFilter_visit). |
 | 30 | PATHI_eventstart | 2,296 | path.c | 0 | - | LANDED 12-13 (loop15 mAJ) into unit path_restore. |
 | 31 | _AnimTranDoTransition | 1,740 | animtran.cpp | 185 | C | GPR colouring. |
-| 32 | CCDBVolBox::TestCollision(CTriangle) | 3,856 | cdbgeom.cpp | 445 / NOCOMPILE | S, C | FPR web splitting. |
+| 32 | CCDBVolBox::TestCollision(CTriangle) | 3,856 | cdbgeom.cpp | 0 | - | LANDED 12-13 (loop15 mAO) into unit cdbgeom_volbox_line. |
 | 37 | CAnimCallbacks::death_cb | 1,064 | anim_callback.cpp | 5 / NOCOMPILE | C | Pre-RA order in two filter-loop preheaders. |
 | 41 | CQuaternion::Multiply | 164 | quaternion.cpp | 0 | - | LANDED 12-12 (loop14 mAH) into unit quaternion. |
 | 44 | YUV_WriteRow | 620 | swvideodisplaylist.cpp | 0 | C | LANDED 12-07 (loop13 mR2) into unit swvideodisplaylist. |

@@ -298,7 +298,8 @@ In each of these the original keeps a variable, copy or instruction that our sou
 ## G. Structure not yet reconstructed
 
 ### 32 CCDBVolBox::TestCollision(CTriangle) (cdb collision, 3,856 B)
-- **Score:** 449 (blind 0), research/drafts/TestCollision.8006e0b0.cpp. **445 (rescored 12-05):** scratch/loop4/sweep/hc/r32_best.cpp, never harvested.
+- **LANDED 2026-12-13 (loop15 mAO)** into unit cdbgeom_volbox_line; how it closed: research/notes/volbox-triangle-row32.md. The text below is history.
+- **Score:** 449 (blind 0), old draft. **445 (rescored 12-05):** scratch/loop4/sweep/hc/r32_best.cpp, never harvested.
 - **Why:** The GPRs match and every diff is FPR.
   - nmap shows several of our FPR nodes mapping to two original registers, so the original splits its webs differently. The pre-RA structure differs.
   - The natural CVector3 form keeps one callee FPR too few (955).
