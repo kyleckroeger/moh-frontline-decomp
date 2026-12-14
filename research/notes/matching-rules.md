@@ -1124,3 +1124,7 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   propagated constant is a codegen temp above every IR value. Nested inlines rank: outer locals, outer kept parameters,
   inner locals, inner kept parameters, late CSE temps. Put each value at the level its colour needs, then climb
   declaration and statement order only. research/notes/rotate-row23.md.
+- **Stack slots pair up per statement; if that breaks the load order, read the inputs into locals first** (mAQ, row 89
+  BIFunc_PlayerScreenFlash, 39 -> 0, landed). Two by-value setter calls gave the original's slots but had been dropped for their
+  schedule. All loads before the first store, when the store may alias them, means the source had read them all into
+  locals. Combine half-right forms before giving either up. research/notes/screenflash-row89.md.

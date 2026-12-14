@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 942,
- "function_bytes_by_status": {"consistent": 9824, "verified": 1395732},
+ "function_bytes_by_status": {"consistent": 9436, "verified": 1396120},
  "data_bytes_owned": 1957043,
  "data_bytes_total": 1976252,
  "functions": [
@@ -437,7 +437,7 @@
  [2147681224, 156, "BIFunc_PlayerDeath__FPPiPv", "verified", "src/game/bsbifunc_death.cpp"],
  [2147681380, 96, "BIFunc_PlayerStopPath__FPPiPv", "verified", "src/game/bsbifunc_death.cpp"],
  [2147681476, 404, "BIFunc_PlayerStartPath__FPPiPv", "verified", "src/game/bsbifunc_death.cpp"],
- [2147681880, 388, "BIFunc_PlayerScreenFlash__FPPiPv", "consistent", "research/drafts/BIFunc_PlayerScreenFlash.80030658.cpp"],
+ [2147681880, 388, "BIFunc_PlayerScreenFlash__FPPiPv", "verified", "src/game/bsbifunc_death.cpp"],
  [2147682268, 200, "BIFunc_PlayerMotionShake__FPPiPv", "verified", "src/game/bsbifunc.cpp"],
  [2147682468, 172, "BIFunc_PlayerCanCrouch__FPPiPv", "verified", "src/game/bsbifunc.cpp"],
  [2147682640, 332, "BIFunc_PlayerStopCameraShake__FPPiPv", "verified", "src/game/bsbifunc.cpp"],

@@ -48,6 +48,7 @@ These rows are code-exact or nearly so with a form the maintainer declined, or t
 - **Sources:** scratch/loop7/dD/notes.md.
 
 ### 89 BIFunc_PlayerScreenFlash (bsbifunc.cpp, 388 B)
+- **LANDED 2026-12-13 (loop15 mAQ)** into unit bsbifunc_death, without the declined form; research/notes/screenflash-row89.md. The text below is history.
 - **Score:** 39 (blind 24), research/drafts/BIFunc_PlayerScreenFlash.80030658.cpp. The declined by-value `operator=` form reaches 34 (loop3 slots1). It is not exact even then.
 - **Why:** The diff is the stack slots of the two by-value CColor argument blocks.
   - The original builds the `from` block first (c@16, copy@20), then `to` (c@8, copy@12).

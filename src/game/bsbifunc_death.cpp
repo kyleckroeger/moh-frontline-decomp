@@ -7,7 +7,8 @@
 // player's death sequence (in multiplayer also dropping the multiplayer dump
 // object; in single player for the first player) stop the first player's path
 // and start it (the first player moving on two spline paths found by id in the
-// AI filter's spline path list, none for id 0, at a speed). Each pops the
+// AI filter's spline path list, none for id 0, at a speed), and flash the
+// player's screen from one colour to another over a duration. Each pops the
 // built-in's arguments. The file name is this project's; the original record is
 // bsbifunc.cpp and the built-ins around these are not reconstructed. The
 // functions, classes and globals are named by the mangled symbols; ISceneNode
@@ -70,8 +71,12 @@ inline CAISplinePath* CAISplinePathManager::GetPath(unsigned long id) {
 
 #include "game/CScene.h"
 
+#include "game/CFader.h"
+#include "game/CFaderControl.h"
+
 
 extern CScene g_scene;
+extern CFaderControl g_screenflash;
 extern bool g_bInMultiplayerMode;
 
 #include "game/BIFFile.h"
@@ -165,5 +170,24 @@ void BIFunc_PlayerStartPath(int** stack, void*) {
     else
         secondPath = 0;
     g_scene.GetPlayer(0)->MoveOnPath(firstPath, secondPath, speed);
+    *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
+}
+
+void BIFunc_PlayerScreenFlash(int** stack, void*) {
+    int count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
+    int fromR = *(*stack - (count - 1));
+    int fromG = *(*stack - (count - 2));
+    int fromB = *(*stack - (count - 3));
+    int fromA = *(*stack - (count - 4));
+    int toR = *(*stack - (count - 5));
+    int toG = *(*stack - (count - 6));
+    int toB = *(*stack - (count - 7));
+    int toA = *(*stack - (count - 8));
+    float duration = *(float*)(*stack - (count - 9));
+    g_screenflash.m_time = 0.0f;
+    g_screenflash.SetFrom(CColor(fromR, fromG, fromB, fromA));
+    g_screenflash.SetTo(CColor(toR, toG, toB, toA));
+    g_screenflash.m_duration = duration;
+    CFader::SetControl(&g_screenflash);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }

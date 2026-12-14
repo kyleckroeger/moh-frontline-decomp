@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1404576,
+    "matching_code_bytes": 1404964,
     "total_executable_code_bytes": 1414572,
-    "percent": 99.29335516325786,
+    "percent": 99.32078395443993,
     "categories": {
-      "reconstructed_game": 1167816,
+      "reconstructed_game": 1168204,
       "restored_library": 236760
     },
-    "matching_functions": 5000
+    "matching_functions": 5001
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -555,7 +555,7 @@
     "src/game/bsbifunc_cook.cpp": "996ae5df7c8c0595e4619eb6d81afa6c3ba7b1c1f870099a9d398bdcf0325cfc",
     "src/game/bsbifunc_corpse.cpp": "7df6ca52358af767f1213f821a076c164a9f732a03c33a5539fe31d7b0158ff4",
     "src/game/bsbifunc_corpsesearch.cpp": "36eb426042390b9460529d1f93095a32d099dbf893d48027ee5d14580af0abb1",
-    "src/game/bsbifunc_death.cpp": "2c0af3df1fd3c67dd70a2d15af3decd41fb6494cc2bc81653529222be3e7a7ce",
+    "src/game/bsbifunc_death.cpp": "29b26b9a65faf42fc652bdb9b77a38203c18da6af36ab079f35ad8252011a0b6",
     "src/game/bsbifunc_debug.cpp": "ff6458f9cec1c0b3621d6b7b3f4c7a03370f139a670093305b411e97d3eb3520",
     "src/game/bsbifunc_distance.cpp": "871fd31beba0bce7265cbe80b179ec35dfe87eac65c52cf806a6221d525c34fa",
     "src/game/bsbifunc_dump.cpp": "13e47e7df7ed6942b3bc21c03be0b72650f09529d8436e4794269fd0bd310f96",
@@ -1297,7 +1297,7 @@
     "include/game/CDrawContext.h": "badf3b14750531f1f5a724684652c7b9dcd16d311dcad27970207994e552be7b",
     "include/game/CDualConfig.h": "6320db7e747949a9704cbf9a8cb336217df1b4d1035096440b3d2a20672adba5",
     "include/game/CFader.h": "0ce2807dc9b27877ce39e6548249e42e71c48c49e201444830c941e92dcd7023",
-    "include/game/CFaderControl.h": "eccc84a8d7d85f2a198aea2d082bbcef3568d0193a263ae4f38cfeb94012dfb0",
+    "include/game/CFaderControl.h": "5a5382af45d597258ee0e702979f6a5b60840035fcad5308ac5891aa385679bf",
     "include/game/CFont.h": "5b3ce7ac3dcfc993181bcc0f8a33dab0672693e58ec2858f9a972aef68a8fd8a",
     "include/game/CFontDriver.h": "2743fe119d4725199a8568d86ab7e34af3de69f4f53b7ea1871c8b262c98897b",
     "include/game/CFrustum.h": "ff02efd39e6fe06c9bbcd3adb05c0a3b1f41cf90c872d615ed83f6fd904049a0",
@@ -1866,7 +1866,7 @@
     "config/GMFE69/bsbifunc_cook.json": "8e45ead3f0e7ecfde97e12c1a08fdf00c0bf192cf813fed09e1e7ea51e73f844",
     "config/GMFE69/bsbifunc_corpse.json": "ceed5c045434de2f7d3f0e7f39f0b0090f978c848138bd2b832ceec7a84ce9eb",
     "config/GMFE69/bsbifunc_corpsesearch.json": "daf963f25a94e5ec84713666964001808f7b8cbf0a65340f45c1a4d7e7974d5c",
-    "config/GMFE69/bsbifunc_death.json": "1c5a51f4ab4f3f5240f28c252271291a447301a33abc39bd468b2c9f23425272",
+    "config/GMFE69/bsbifunc_death.json": "0a14d842e66f1788ca16cdc43a9e934e0b6f139d1b847783b607b20c64cccd54",
     "config/GMFE69/bsbifunc_debug.json": "4399822a186234f4a349f793e7ae663f774ece6ab2230d8106fda8701bd44c34",
     "config/GMFE69/bsbifunc_distance.json": "0b93147d79bb5b72bb96a7b0f572ae4a2cbc08517d78d18ddd5a1c29f5ac75e2",
     "config/GMFE69/bsbifunc_dump.json": "c6922a891c2bc487b2a8f1d1cd07f6c431b5bfba4e2241d92234a5c5e0c1a21d",
@@ -24217,8 +24217,8 @@
     {
       "id": "bsbifunc_death",
       "category": "reconstructed_game",
-      "functions": 7,
-      "code_bytes": 1420,
+      "functions": 8,
+      "code_bytes": 1808,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -24252,8 +24252,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "fc4f7cef16153b5e901c5502ad4d7837ec85cae535ce951fa64d5f51fbfe3df5",
-      "linked_sha256": "4774d323355bafff0b3aafca2a825be56cf478bcf8b8585e19192399b7c1eb4e"
+      "object_sha256": "38898e4d06db00cc30b5fcc9dcbea6997aa53823b454d035086e788dd38dace7",
+      "linked_sha256": "9bfcb9273daf4b6358358138839c9ec90b107d5847f6c2b71e3349737c5bc39c"
     },
     {
       "id": "bsbifunc_hier",
@@ -42839,13 +42839,6 @@
             "size": 400,
             "kind": "function",
             "name": "DisplayHint__Fv",
-            "evidence": "exception-index"
-          },
-          {
-            "address": "0x80030658",
-            "size": 388,
-            "kind": "function",
-            "name": "BIFunc_PlayerScreenFlash__FPPiPv",
             "evidence": "exception-index"
           }
         ]
