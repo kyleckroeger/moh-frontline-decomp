@@ -98,19 +98,19 @@ class DataStripping(unittest.TestCase):
     def test_a_file_duplicate_function_may_have_no_placed_original(self):
         # Decision (ch): a unit may compile a real function it does not place (a draft body, stripped as a file
         # duplicate) only to get its file's table/.data order; the original copy then stays unmatched. Nothing asks
-        # another unit to place that copy: box_ivolume's BoxBoxTest copy validates with box_dtor (its placer) gone,
+        # another unit to place that copy: compartment's IntersectNode copy validates with compartment_head (its placer) gone,
         # its references go to the original address, and it earns no credit.
         units = [json.loads((CONFIG / name).read_text())
                  for name in json.loads((CONFIG / 'project.json').read_text())['units']]
-        unit = next(u for u in units if u['id'] == 'box_ivolume')
-        name = 'BoxBoxTest__Fff5EAxisRfRfR5EAxis'
+        unit = next(u for u in units if u['id'] == 'compartment')
+        name = 'IntersectNode__FR7CPTNodeP16CCharacterShadow'
         self.assertIn(name, unit['file_duplicates'])
         address = int(unit['externals'][name], 16)
-        others = [u for u in units if u['id'] != 'box_dtor']
+        others = [u for u in units if u['id'] != 'compartment_head']
         self.assertFalse([u['id'] for u in others for f in covered_functions(u) if f[1] <= address < f[1] + f[2]])
         validate_units(self.original, [unit])
         self.assertNotIn(name, {f[0] for f in covered_functions(unit)})
-        path = self.build / 'units/box_ivolume/compiled.o'
+        path = self.build / 'units/compartment/compiled.o'
         if path.exists():
             after = Elf32(strip_objects(path.read_bytes(), unit))
             self.assertEqual([s['section'] for s in after.symbols() if s['name'] == name], [0])
@@ -183,9 +183,9 @@ class DataStripping(unittest.TestCase):
                 strip_objects(compiled, unit)
 
     def test_file_duplicate_references_go_to_the_original_copy(self):
-        compiled = (self.build / 'units/box_ivolume/compiled.o').read_bytes()
-        unit = json.loads((CONFIG / 'box_ivolume.json').read_text())
-        name = unit['file_duplicates'][0]
+        compiled = (self.build / 'units/compartment/compiled.o').read_bytes()
+        unit = json.loads((CONFIG / 'compartment.json').read_text())
+        name = 'IntersectNode__FR7CPTNodeP16CCharacterShadow'
         after = Elf32(strip_objects(compiled, unit))
         self.assertEqual([s['binding'] for s in after.symbols() if s['name'] == name + '$duplicate'], [0])
         self.assertEqual([s['section'] for s in after.symbols() if s['name'] == name], [0])
