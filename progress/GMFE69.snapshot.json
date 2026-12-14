@@ -698,8 +698,7 @@
     "src/game/dmrender.cpp": "c8f1860c07b3b242e47f2ec4d01b2186133810c421b94e08af36d53cba68fc5a",
     "src/game/draw_context.cpp": "38143758d0e99d3c21d9a291a1c7bd3f60fd03bacb8444e150d0cb83fcfe8fd9",
     "src/game/dvdStatus_base.cpp": "cdc493723114ec465e6159ae7954120f0f1613aba8c2ae49c0f9d80c7338d03d",
-    "src/game/explosion_dtor.cpp": "a96cef26f2f0db602a48538937c9b249fa43554611850ea08571cbbb6b0d02d8",
-    "src/game/explosion_obstruct.cpp": "d50231e26ea5b091ba2333f7f775e005d54e06fd90a7291507f788098a7a38bd",
+    "src/game/explosion.cpp": "e79ac21570bc3fc12a81c1585f5dac9738f6244b91c353fd7c3e0dfdfb34ccf7",
     "src/game/fader.cpp": "e53c6300a505c56457035cb34604f857910e65972234df30dff45298c4848545",
     "src/game/fiber.cpp": "d920d3ecd66f106f5725f37613fc93b6a401ae031338df6ee595d9f547e6b6df",
     "src/game/filesys.cpp": "259a7430d3986a1818686346a3c8a30e877dce564d9164e20125770692720daa",
@@ -2021,8 +2020,7 @@
     "config/GMFE69/eaxadecf.json": "8a2e883bb5aac0a35242b914f1e985ac4a2029a3c0523248639208c170a5df89",
     "config/GMFE69/errno.json": "7fb21c4e7a228af7933bfa6cd2c9139e126f4847630f90dcc286ee844ab3dd3f",
     "config/GMFE69/exit.json": "5c41f42c649cffa608344f7c70413b027490ff2dc6a60282923b521679a7c8fd",
-    "config/GMFE69/explosion_dtor.json": "c27e9d799477d77f6f13b69678c099484e40314d7a5eb2e4e41e948a1afc6f0f",
-    "config/GMFE69/explosion_obstruct.json": "3e26d605edc5758596fd7638e1de7960e5720e5f4e8410b0bee9b9e9be73b820",
+    "config/GMFE69/explosion.json": "540d676700a2279cb30a537e3098e1352940ecc930733d21be04a93db96dc8d5",
     "config/GMFE69/extab_patches.json": "dea77bdc0442eed26d1c1d3656b064b595187cd62ced960bed912f2f89860949",
     "config/GMFE69/fader.json": "dc873b7d0af79163fcc0f42a4d13fdd97cb9d2f731d38340c6e43f8e4090c7a2",
     "config/GMFE69/fiber.json": "5b918b4d50961f543fa486a05d20dc0ee1ad53dfc2478dc565008d077b9b7051",
@@ -2190,7 +2188,7 @@
     "config/GMFE69/printf.json": "99130232b41dba4e0aa3f60aeb58e6020463cc30757edc204a72c608f46a890d",
     "config/GMFE69/printn3.json": "cab8af30809cb71ace2753baba7a1300967611d1346efbe0c3e6ac2390b6dc74",
     "config/GMFE69/printstr.json": "783fe152d9472d26e96454f32396a50b3c1b33c08d19023dd8d00802b93c96ef",
-    "config/GMFE69/project.json": "cbf9f76951c88776307987431db7c98ce5a224a1d405f8fbb4c516c8f14404fb",
+    "config/GMFE69/project.json": "22ba53ade8467f705c5f20c4f158f90e84baa689bec4c1e18e57786dfe950181",
     "config/GMFE69/projectilebullet.json": "4c5ec35286b1c47d16ef80d187fda87a84f18be74c94b40637f2253494cc9786",
     "config/GMFE69/propdat.json": "7bc8d979b82fcc34f2986ffc2ab446bec7573ae27156c56de0d73f061b0698de",
     "config/GMFE69/proxtrig_leafs.json": "c748f8cad91fc0c1d560bdf24f7603f25d24d8648c234abe4d37ea54709f7c3a",
@@ -30382,10 +30380,10 @@
       "linked_sha256": "45bd6d5385428d7f04a6cad96b7dec7f7400279ed1f13453e028c39cd0ba54b6"
     },
     {
-      "id": "explosion_dtor",
+      "id": "explosion",
       "category": "reconstructed_game",
-      "functions": 3,
-      "code_bytes": 2496,
+      "functions": 4,
+      "code_bytes": 4932,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -30418,9 +30416,11 @@
         "on"
       ],
       "strip_unused": true,
-      "discarded_functions": [],
-      "object_sha256": "1a64a8b498f7d677c8ce433a055605f943774173b0296efe228c1a23dd84f5b4",
-      "linked_sha256": "b1ae1d5b04dd29d147ac9312073a13670ee779b208d5f09af7da0a4ab427bd5f"
+      "discarded_functions": [
+        "IsAbove__FRC10CExplosionR10ISceneNode"
+      ],
+      "object_sha256": "12f04a327a856d1253162f4eb3488a8497ed8f3a27a85e436939d0faf7c28657",
+      "linked_sha256": "eb319ed6d285fcdb97addf0e2130b24ca22918e6072e81c285bfae5b8d3054ac"
     },
     {
       "id": "AIFilter_mechchecker_dtor",
@@ -40738,47 +40738,6 @@
       "discarded_functions": [],
       "object_sha256": "00b1b2d738e05a3304ac3ec214f80b8a8a58dfdd3e3302ff4da2a12d7b24320a",
       "linked_sha256": "0f7aa373112726363367f61f47b7b80a17e40933d7b6ec4d08e293832af0aec4"
-    },
-    {
-      "id": "explosion_obstruct",
-      "category": "reconstructed_game",
-      "functions": 1,
-      "code_bytes": 2436,
-      "compiler_family": "GC",
-      "compiler_version": "1.3.2",
-      "compiler_flags": [
-        "-nodefaults",
-        "-proc",
-        "gekko",
-        "-align",
-        "powerpc",
-        "-enum",
-        "int",
-        "-fp",
-        "hardware",
-        "-Cpp_exceptions",
-        "on",
-        "-O4,p",
-        "-inline",
-        "deferred,auto",
-        "-pragma",
-        "cats off",
-        "-pragma",
-        "inline_max_total_size(6300)",
-        "-nosyspath",
-        "-RTTI",
-        "on",
-        "-str",
-        "reuse,readonly",
-        "-use_lmw_stmw",
-        "on",
-        "-fp_contract",
-        "on"
-      ],
-      "strip_unused": true,
-      "discarded_functions": [],
-      "object_sha256": "dddc84278bd68a4c2feb43da30578a94751cb82c92af89a0f0b2b975382188b0",
-      "linked_sha256": "155186771a5c45136190ae814e7cf58a7148667116763a579751ed589732c210"
     },
     {
       "id": "ShellMenu_shellinit",

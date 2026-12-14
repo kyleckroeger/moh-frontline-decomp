@@ -3388,3 +3388,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-14 [cleanup cD] objcreate.cpp: 16 units -> 1 (19,708 B, every section owned; ~1.8 KB of data gained); __declspec(weak) accessors became inline definitions; DestroyDelayedObject is a linker-stripped ordinary function, its place attested by BSGO_Basic::Destroy's weak copy.
 - 2026-12-14 [cleanup cB] sfrsf.c: 2 units -> 1. RSFSTATE+36 is a function pointer (rsflc, scrsfl.c), not a coefficient table as the init fragment had it.
 - 2026-12-14 [cleanup cB] spktplay.c: 2 units -> 1, all GC 1.3. SNDPKTPLAY_create's three int arguments are the two callbacks and their data.
+- 2026-12-14 [cleanup cA] explosion.cpp 2 units -> 1, .sdata2 owned (96 B): IsAbove is a static function defined after CheckForObstructions (its 2.0 is the file's first constant), linker-stripped.
