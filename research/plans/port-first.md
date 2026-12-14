@@ -1331,3 +1331,13 @@ whose only purpose is the same trick is not a solution. The accepted dead timers
 The code must stay defined C++ and behave as the original. A 0 form that needs a new kind of form goes into
 `research/drafts/pending/` with its question in the row's note, not into `src/`. A clear proof of why a family of forms can't
 work is a useful result: write it in the row's note.
+
+Run 9, first results (12-14). The maintainer's hint to every agent, that the draft's own values and assumptions may be wrong rather
+than the differing line, closed two rows within ten minutes:
+- nC: row 51 DisplayHint (400 B, 863ede10) LANDED, unit bsbifunc_displayhint. The table is `const char* [20][3]`, as its neighbours
+  declare it, and the code walks the row; no countdown loop. Re-verified by the coordinator.
+- nD: row 5 SFILTER_unpackxalf (508 B, af342935) LANDED into supxalf. `discard` has room for the decoder's two history samples in
+  front; accepted by the maintainer the same day (docs/Remaining.md).
+(fm) Coordinator decision (reversible, flagged): row 51's `texts = slot++; if (texts[next = *(int*)++slot])` is an ordinary pointer walk
+     inside one row, defined, and not the declined loop. If declined, revert 863ede10.
+-> 99.86% (1,412,536 / 1,414,572). nA (row 84) and nB (row 74) are still running.

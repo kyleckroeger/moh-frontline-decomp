@@ -1,7 +1,6 @@
 # Row 5 SFILTER_unpackxalf (508 B): LANDED 2026-12-14 into unit supxalf
 
-Not landed. `research/drafts/pending/SFILTER_unpackxalf.history.cpp`: 0 lines, against 1 with the draft. As the whole unit supxalf
-(724 B, trial manifest, removed again) one_unit says VERIFIED.
+Found by loop16 nD: 1 -> 0. The unit supxalf (724 B, four functions) is one_unit VERIFIED.
 
 The earlier runs looked for a dead 8-byte object between `saved` (24) and `discard` (40). The maintainer's lead was to doubt the draft's
 sizes instead. The 8 bytes are the front of the buffer itself:
