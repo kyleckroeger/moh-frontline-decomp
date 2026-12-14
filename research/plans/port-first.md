@@ -1269,3 +1269,12 @@ mAR done: row 37 landed, rows 6 and 51 code-exact but waiting (988d99fb), row 5 
 (fh) QUESTION for the maintainer, row 51 DisplayHint (400 B, one_unit VERIFIED on a trial unit): a countdown loop
      `for (skip = 2; skip > 0; skip--) data++;` steps past two texts. No code or storage added, but nothing in the original
      points to a loop. Leaning: accept is optional; weakest of the open three ((fc), (fg), (fh)).
+
+mAS done 12-13: rows 67 and 31 _AnimTranDoTransition (1,740 B, 6e847f73) LANDED -> 99.11%.
+(fi) Coordinator decision (reversible): row 31 is not decision (ex)'s declined form. Both channel scans are written out in the
+     caller with the same text, so no inline has two bodies, and FindTransition now has one body for both callers (it had two).
+(fj) QUESTION for the maintainer, row 84 DMMorphBlendDisplayLists (1,260 B, one_unit VERIFIED on a trial): exact with the loop
+     test `(unsigned long)(unsigned long long)j < count`. No code, storage or change in behaviour, but it only steers the
+     compiler and about 130 plainer spellings failed. Leaning: decline for now, keep the 2-line draft.
+mAT takes the slot: row 92 DrawFragCount again, with row 79's finding as the new idea (a getter's pointer put in a named local and
+passed by value to an inline is numbered with the inline's locals), then row 5.
