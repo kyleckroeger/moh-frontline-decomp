@@ -1141,3 +1141,10 @@ gain; its step-1 list is used up, so the lane is not relaunched.
      original does (CVector3 -> filter position), not an identity, and adds no storage or code. Coordinator leaning:
      accept as (cy)+(de). If declined, revert 1a9df060 alone. Remaining.md lines 229-230, 239-241, 258, Game.md:431
      and Dolphin.md:553 are updated once ruled.
+
+mAH done (landed 12-13, its session ended mid-landing on 12-12): row 41 CQuaternion::Multiply LANDED (e1bf34ee, 164 B,
+into quaternion) -> 97.30%; rows 74 (6) and 23 (15) parked. All four run 7 lanes are finished. Its lead (a single-use
+local's temps are numbered at its use; CSE-web loads as ordered locals) goes to the FPR-colour-only rows 23 and 46.
+
+mAH2 done 12-13 (no landing): row 23 stays 15 after about 67,000 climb steps; row 46 not tried. Run 7 is ended.
+Open for the maintainer: (ey), and the push.
