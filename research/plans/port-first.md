@@ -1309,3 +1309,25 @@ SweepAllExtents (800 B, a561170c). **99.32% -> 99.79% (1,411,628 / 1,414,572).**
 DMMorphBlendDisplayLists (1,260, 2 lines), 74 DMClusterSkelTraverseHeirarchy (604, 6), 5 SFILTER_unpackxalf (508, 1), 51
 DisplayHint (400, 6). Rows 51, 74 and 84 have declined exact forms in research/drafts/pending/: they need a different form.
 Row 84's draft was proven again on `m1_opening` the same day, so all four drafts are proven in play as they stand.
+
+## Run 9 (loop16, 2026-12-14): the last four functions
+
+The maintainer asked for agents on the last four rows. Each is one unexplained compiler step from exact, so the aim is a form a
+programmer could have written that has the same effect as the declined one. Every registers-only search has been done: look for a
+mechanism, not for more spellings. The leads below are the coordinator's guesses, not findings; test them early and drop them if
+they fail.
+
+| Agent | Row (bytes, score) | What is missing | Leads |
+| --- | --- | --- | --- |
+| nA | 84 DMMorphBlendDisplayLists (1,260, 2) | the weight loop compiled as `cmplw j,count; blt` without a CTR | What in the ORIGINAL's loop could stop the conversion: a body statement, second exit, inlined call or changed bound that is deleted after the loop pass (run 8 showed such dead steps exist: rows 6, 45). Trace the pass that refuses, condition by condition, and list which source constructs reach each refusal |
+| nB | 74 DMClusterSkelTraverseHeirarchy (604, 6) | one virtual register for both bounds constants | A two-pass loop that the compiler unrolls gives it. Find a DEFINED one with the original's frame: the bounds as one object of a real type (a box or extents struct or class with min/max members, perhaps from a shared header), `pos` declared elsewhere or inside an inline, or an inline that initialises bounds |
+| nC | 51 DisplayHint (400, 6) | the advance of `data` hidden from the IR while `texts` stays a copy | An unrolled loop hides it. Find a loop with a purpose: one that reads, picks or skips the two texts while walking to the next-hint index; or the record's real type and the original's own accessor, from the file's landed hint functions and the data |
+| nD | 5 SFILTER_unpackxalf (508, 1) | a dead 8-byte stack object between `saved` and `discard` | Rows 6 and 45: an array written in a loop that is unrolled late outlives the IR, and its code is deleted after allocation. Which 8 bytes of real work here would be written so (the two-float state copied by a loop, a two-element pointer or count array)? Also GetState's return temporary |
+
+**Brief.** As run 8's agent brief (above) with these changes: work in `scratch/loop16/NAME/`, tag commits `[loop16 NAME]`, stop after
+about 2 hours or 45 minutes without a new mechanism. Read docs/Remaining.md "Rulings (maintainer, 2026-12-14)" first. A declined
+form (countdown loop for a pointer step, 64-bit round-trip cast, pointer stepped from one local into another) and any respelling
+whose only purpose is the same trick is not a solution. The accepted dead timers apply only where the original calls OSGetTick.
+The code must stay defined C++ and behave as the original. A 0 form that needs a new kind of form goes into
+`research/drafts/pending/` with its question in the row's note, not into `src/`. A clear proof of why a family of forms can't
+work is a useful result: write it in the row's note.
