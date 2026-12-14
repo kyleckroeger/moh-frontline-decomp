@@ -1,7 +1,5 @@
-// A fragment of UserInterface.cpp (0x800be108): UserInterface::DrawViewportEdge
-// outlines the player's viewport in split screen: LetterBoxVerts copied into
-// TempVerts in the player's team colour, then a grey quad along each edge that
-// borders another viewport (top/bottom only with two players).
+// A fragment of UserInterface.cpp (0x800bd864), compiled in reverse source order
+// (deferred inlining): DrawScore, DrawViewportEdge, DrawFragCount.
 // UserInterface::DrawScore draws
 // the multiplayer score in the viewport's top-right corner: the player's score
 // (with the score limit, "%d / %d", when the game uses one) in the player's
@@ -10,7 +8,16 @@
 // TempVerts) beside it when the player leads, and, while the time-left fade
 // is positive, the remaining time as minutes and seconds centred below it
 // (fading in over the first two units); then it restores the font's scale.
-// The text is formatted into a function-static buffer. The classes,
+// The text is formatted into a function-static buffer.
+// UserInterface::DrawViewportEdge
+// outlines the player's viewport in split screen: LetterBoxVerts copied into
+// TempVerts in the player's team colour, then a grey quad along each edge that
+// borders another viewport (top/bottom only with two players).
+// UserInterface::DrawFragCount draws the multiplayer score table centred in the
+// viewport, over a dark quad when asked: a 48-pixel row per player with the head
+// shot, the name in the team colour and the right-aligned score, and a star beside
+// the leader. The name and score columns are as wide as the widest text in them.
+// The classes,
 // functions and globals are named by the mangled symbols; the screen's
 // virtual slots (+36, +40, +48) are unnamed placeholders, and the members,
 // the colour view (as in UserInterface_weaponname.cpp), the viewport, stats,
@@ -46,6 +53,7 @@ struct ViewportView {
 
 #include "game/UserInterface.h"
 
+extern unsigned char g_bInMultiplayerMode;
 extern int g_NumPlayers;
 extern CScene g_scene;
 extern ViewportView g_viewport;
@@ -138,6 +146,57 @@ UIVertexData HitSpriteVerts[12] = {
 };
 extern _spritepolyvert TempVerts[24];
 
+void UserInterface::DrawScore() {
+    static char buffer[80] = ""; // in .data in the original (explicitly initialised)
+    CScreen* screen = CScreen::GetCurrent();
+    int width = screen->GetWidth();
+    int height = screen->GetHeight();
+    float viewWidth = g_viewport.width;
+    int right = (int)(width * viewWidth);
+    int top = (int)(height * g_viewport.top);
+    int left = (int)(width * g_viewport.left);
+    MPPlayerStatsView* stats = g_Shell.GetMPPlayerStats(m_player);
+    if (g_Shell.m_mp.useScoreLimit)
+        sprintf(buffer, "%d / %d", stats->teamScore, g_Shell.m_mp.scoreLimit);
+    else
+        sprintf(buffer, "%d", stats->teamScore);
+    float scaleX;
+    float scaleY;
+    smallMPFont->GetScale(scaleX, scaleY);
+    CPlayerObject* player = g_scene.GetPlayer(m_player);
+    smallMPFont->SetScale(1.0f, 1.0f);
+    float x;
+    float y;
+    float w;
+    float h;
+    FONT_getrecta(smallMPFont->m_font, buffer, &x, &y, &w, &h);
+    w *= screen->GetWidthScale();
+    float margin = 54.0f * viewWidth;
+    int textX = (int)((float)(left + right) - margin - (float)(int)w);
+    int textY = top + 16;
+    smallMPFont->SetColor(teamColors[player->m_team]);
+    smallMPFont->DrawText(textX, textY, buffer);
+    if (stats->winner) {
+        memcpy(TempVerts, StarSpriteVerts, sizeof(StarSpriteVerts));
+        for (int i = 0; i < 4; i++) {
+            TempVerts[i].x = (float)right + (0.75f * TempVerts[i].x + (float)left) - margin - 12.0f;
+            TempVerts[i].y = 12.0f + (12.0f + (h + (0.75f * TempVerts[i].y + (float)textY)));
+        }
+        starSprite->DrawPoly(TempVerts, 4, (CSprite::EPolyPrimType)5);
+    }
+    if (m_timeFade > 0.0f) {
+        float minutes = floor(m_timeLeft);
+        float seconds = m_timeLeft - minutes;
+        if (m_timeFade < 2.0f)
+            smallMPFont->SetColor(CColor(255, 255, 255, (unsigned char)(0.5f * (128.0f * m_timeFade))));
+        else
+            smallMPFont->SetColor(CColor(255, 255, 255, 128));
+        sprintf(buffer, "%d:%02d remaining", (int)minutes, (int)(60.0f * seconds));
+        smallMPFont->DrawTextCentered(top + 72, buffer);
+    }
+    smallMPFont->SetScale(scaleX, scaleY);
+}
+
 static inline CColor TeamColor(int team) {
     unsigned char b;
     unsigned char g;
@@ -188,6 +247,7 @@ static inline bool IsRight(int index) {
 }
 
 void UserInterface::DrawViewportEdge() {
+    static char buffer[255] = ""; // unused; in .data in the original
     memcpy(TempVerts, LetterBoxVerts, sizeof(_spritepolyvert) * 4);
     CPlayerObject* player = g_scene.GetPlayer(m_player);
     CColor color = TeamColor(player->m_team);
@@ -250,53 +310,99 @@ void UserInterface::DrawViewportEdge() {
     }
 }
 
-void UserInterface::DrawScore() {
-    static char buffer[80] = ""; // in .data in the original (explicitly initialised)
-    CScreen* screen = CScreen::GetCurrent();
-    int width = screen->GetWidth();
-    int height = screen->GetHeight();
-    float viewWidth = g_viewport.width;
-    int right = (int)(width * viewWidth);
-    int top = (int)(height * g_viewport.top);
-    int left = (int)(width * g_viewport.left);
-    MPPlayerStatsView* stats = g_Shell.GetMPPlayerStats(m_player);
-    if (g_Shell.m_mp.useScoreLimit)
-        sprintf(buffer, "%d / %d", stats->teamScore, g_Shell.m_mp.scoreLimit);
-    else
-        sprintf(buffer, "%d", stats->teamScore);
-    float scaleX;
-    float scaleY;
-    smallMPFont->GetScale(scaleX, scaleY);
-    CPlayerObject* player = g_scene.GetPlayer(m_player);
-    smallMPFont->SetScale(1.0f, 1.0f);
-    float x;
-    float y;
-    float w;
-    float h;
-    FONT_getrecta(smallMPFont->m_font, buffer, &x, &y, &w, &h);
-    w *= screen->GetWidthScale();
-    float margin = 54.0f * viewWidth;
-    int textX = (int)((float)(left + right) - margin - (float)(int)w);
-    int textY = top + 16;
-    smallMPFont->SetColor(teamColors[player->m_team]);
-    smallMPFont->DrawText(textX, textY, buffer);
-    if (stats->winner) {
-        memcpy(TempVerts, StarSpriteVerts, sizeof(StarSpriteVerts));
-        for (int i = 0; i < 4; i++) {
-            TempVerts[i].x = (float)right + (0.75f * TempVerts[i].x + (float)left) - margin - 12.0f;
-            TempVerts[i].y = 12.0f + (12.0f + (h + (0.75f * TempVerts[i].y + (float)textY)));
+void UserInterface::DrawFragCount(bool background) {
+    static char msg[80] = "";
+    static char score[10] = "";
+    if (g_bInMultiplayerMode) {
+        CScreen* screen = CScreen::GetCurrent();
+        float viewLeft;
+        float viewTop;
+        float viewRight;
+        float viewBottom;
+        float viewHeight;
+        float originY;
+        float viewWidth;
+        float originX;
+        float left;
+        float top;
+        float right;
+        float bottom;
+        if (background) {
+            viewLeft = g_viewport.left;
+            left = viewLeft * screen->GetWidth();
+            viewTop = g_viewport.top;
+            top = viewTop * screen->GetHeight();
+            viewRight = g_viewport.right;
+            right = viewRight * screen->GetWidth();
+            viewBottom = g_viewport.bottom;
+            bottom = viewBottom * screen->GetHeight();
+            _spritepolyvert verts[4] = {
+                {0.0f, 0.0f, left, top, 0.0f, 0x808080ff},
+                {1.0f, 0.0f, right, top, 0.0f, 0x808080ff},
+                {1.0f, 1.0f, right, bottom, 0.0f, 0x808080ff},
+                {0.0f, 1.0f, left, bottom, 0.0f, 0x808080ff},
+            };
+            blackSprite->DrawPoly(verts, 4, (CSprite::EPolyPrimType)5);
         }
-        starSprite->DrawPoly(TempVerts, 4, (CSprite::EPolyPrimType)5);
-    }
-    if (m_timeFade > 0.0f) {
-        float minutes = floor(m_timeLeft);
-        float seconds = m_timeLeft - minutes;
-        if (m_timeFade < 2.0f)
-            smallMPFont->SetColor(CColor(255, 255, 255, (unsigned char)(0.5f * (128.0f * m_timeFade))));
+        ViewportView* viewport = &g_viewport;
+        // the original makes these three calls and drops the results
+        screen->GetWidth();
+        screen->GetWidth();
+        screen->GetHeight();
+        int total = g_NumPlayers * 32 + (g_NumPlayers - 1) * 16;
+        viewHeight = g_viewport.height;
+        originY = g_viewport.top;
+        int y = (int)(originY * screen->GetHeight() + (viewHeight * screen->GetHeight() - total) / 2.0f);
+        float scaleX;
+        float scaleY;
+        smallMPFont->GetScale(scaleX, scaleY);
+        if (g_NumPlayers <= 2)
+            smallMPFont->SetScale(1.0f, 1.0f);
         else
-            smallMPFont->SetColor(CColor(255, 255, 255, 128));
-        sprintf(buffer, "%d:%02d remaining", (int)minutes, (int)(60.0f * seconds));
-        smallMPFont->DrawTextCentered(top + 72, buffer);
+            smallMPFont->SetScale(1.0f, 1.0f);
+        float a;
+        float b;
+        float w;
+        float h;
+        int nameWidth = 0;
+        int scoreWidth = 0;
+        for (int i = 0; i < g_NumPlayers; i++) {
+            CPlayerObject* player = g_scene.GetPlayer(i);
+            sprintf(msg, "%sXX", player->GetPlayerName());
+            FONT_getrecta(smallMPFont->m_font, msg, &a, &b, &w, &h);
+            nameWidth = nameWidth < w ? w : nameWidth;
+            sprintf(score, "%d", g_Shell.Get_MPPlayerScore(player->m_playerIndex));
+            FONT_getrecta(smallMPFont->m_font, score, &a, &b, &w, &h);
+            scoreWidth = scoreWidth < w ? w : scoreWidth;
+        }
+        nameWidth *= screen->GetWidthScale();
+        scoreWidth *= screen->GetWidthScale();
+        viewWidth = viewport->width;
+        originX = g_viewport.left;
+        int x = (int)(originX * screen->GetWidth() + (viewWidth * screen->GetWidth() - (nameWidth + scoreWidth + 48)) / 2.0f);
+        for (int i = 0; i < g_NumPlayers; i++) {
+            CPlayerObject* player = g_scene.GetPlayer(i);
+            int image = g_Shell.m_mp.players[player->m_controller].character;
+            memcpy(TempVerts, headshotImageVerts, sizeof(headshotImageVerts));
+            for (int j = 0; j < 4; j++) {
+                TempVerts[j].x += x;
+                TempVerts[j].y += y;
+            }
+            headshotImages[image]->DrawPoly(TempVerts, 4, (CSprite::EPolyPrimType)5);
+            smallMPFont->SetColor(teamColors[player->m_team]);
+            sprintf(msg, "%s", player->GetPlayerName());
+            smallMPFont->DrawText(x + 48, (y + 16) - h / 2.0f, msg);
+            sprintf(score, "%d", g_Shell.Get_MPPlayerScore(player->m_playerIndex));
+            FONT_getrecta(smallMPFont->m_font, score, &a, &b, &w, &h);
+            w *= screen->GetWidthScale();
+            smallMPFont->DrawText((x + 48 + nameWidth + scoreWidth) - w, (y + 16) - h / 2.0f, score);
+            if (g_Shell.GetMPPlayerStats(i)->winner) {
+                for (int k = 0; k < 4; k++)
+                    TempVerts[k].x -= 40.0f;
+                starSprite->DrawPoly(TempVerts, 4, (CSprite::EPolyPrimType)5);
+            }
+            y += 48;
+        }
+        smallMPFont->SetScale(scaleX, scaleY);
     }
-    smallMPFont->SetScale(scaleX, scaleY);
 }

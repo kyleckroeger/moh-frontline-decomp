@@ -139,6 +139,7 @@ In each of these the original keeps a variable, copy or instruction that our sou
 - **Sources:** scratch/loop8/tD/notes.md, scratch/loop6/nb/notes.md, scratch/loop5/fitA/notes.md.
 
 ### 92 UserInterface::DrawFragCount (multiplayer HUD, 2,212 B)
+- **LANDED 2026-12-13 (loop15 mAT)** into unit UserInterface_score: research/notes/drawfragcount-row92.md. The text below is history.
 - **2026-12-13 (loop15 mAP): 23.** Two nodes left, both codegen temps that need a user-band number: `&g_viewport` (between scoreWidth and k1) and the first name loop's int-to-float constant (after `vr`, before `L`). Degree changes are ruled out by replay.
 - **Score:** 25 (blind 6), research/drafts/DrawFragCount.800bd864.cpp (= scratch/loop8/tD/df0.cpp). Under GC 1.3 it is 246.
 - **Why:** The original keeps `&g_viewport` in a named long-lived pointer local (r19). sim3 gives the original's colours only if that local is numbered in the user-local band.

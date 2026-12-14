@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1401988,
+    "matching_code_bytes": 1404200,
     "total_executable_code_bytes": 1414572,
-    "percent": 99.11040229836304,
+    "percent": 99.26677468520514,
     "categories": {
-      "reconstructed_game": 1165228,
+      "reconstructed_game": 1167440,
       "restored_library": 236760
     },
-    "matching_functions": 4998
+    "matching_functions": 4999
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -495,7 +495,7 @@
     "src/game/UserInterface_hitstatus.cpp": "54e08acd0c404c6f727a8bc82cb910215829cc2555427f353a912acae0c7bd0b",
     "src/game/UserInterface_init.cpp": "a1d32724edc09a4ec22212965fc80b8a21f20c5f80ba17e6ffe9a43faa765b87",
     "src/game/UserInterface_radar.cpp": "8c5be15c6b90d9e9391a5e69a5d9e7e2494a9c025c9ac04f6d7bbb8003a91004",
-    "src/game/UserInterface_score.cpp": "2ccb2826043226ade0ababbc926d1530e825d9ba98c703d81ceedd28086dc914",
+    "src/game/UserInterface_score.cpp": "83ddba9274a667433cf9ece470a15db74e875b88b335ef3d72bee29efac1bbed",
     "src/game/UserInterface_timestamp.cpp": "b551895dde43b8012bb7b4c07bf2e9502bdf6bddf321ad597236df41c60d4028",
     "src/game/UserInterface_update.cpp": "e6636ec2398f7c8aaf3bc64cb6b936aa8a8bfc2fd342db8a4498a10b915c55ca",
     "src/game/UserInterface_weaponname.cpp": "e91e5ab3a39d296247d9064ba94864e54732a4c9fcabd1533582b215d62f6939",
@@ -1401,7 +1401,7 @@
     "include/game/UISParam_t.h": "7562a2b42c3cc35f3e6fe728183b4d78d8f05fe63b58d166ff2ac5e3eb60c8fe",
     "include/game/UISScrData.h": "b4c24d7f6faf019df2a9840ddf1bd08df638ab82de073f40f3d2a4c2c1a1702d",
     "include/game/UISString_t.h": "fa10034d5842422f8e179e09df4d0eabef7109799423cd9d2aa96c82ce759c1b",
-    "include/game/UserInterface.h": "6ab01ee6d43766e0ed17d7d01905577942778fca44655388ee52b9d9e1bab8fd",
+    "include/game/UserInterface.h": "a1b5dda1dcc5f6755991f19ea8237967a8f5d02bbbade652d8fd3635d7ff2038",
     "include/game/WeaponProperties.h": "417ed4c01e4da94ee8b97ecf5d4d4ee1addff19e1b85b20bf1a4845f18f4f930",
     "include/game/_ProximityData.h": "0d845dc60eab5277313f97d7d4874b159d19584fbec2acff856515f0c1a2cbbb",
     "include/game/_spritepolyvert.h": "386ff1f00d6bb34831865f9b9dca4d6d3765398d84b7a3534d080633cb61188c",
@@ -1790,7 +1790,7 @@
     "config/GMFE69/UserInterface_hitstatus.json": "daafbeca2231d0b5d86d712e5bc297fc2d7fe995d42f68f5a8d941c018d70f26",
     "config/GMFE69/UserInterface_init.json": "afebc98506b58bc0e04225411e7c6890bb7b3ca3198faba39183c0e6e242d304",
     "config/GMFE69/UserInterface_radar.json": "6c5aee95346b929b826f53182188389b4b03ae208a438ab53e68a2a20f0b867e",
-    "config/GMFE69/UserInterface_score.json": "fe0346f0c177e288e1df8ad62ba691d005b6476b33d9cc82cde066a714340355",
+    "config/GMFE69/UserInterface_score.json": "12011a25c6f16ffea66270045a3621324b4737b02a7d5a0761b5865f3ba00a5e",
     "config/GMFE69/UserInterface_timestamp.json": "674f979322b3b47a32d7c64f9b11c2de80e8343c15f77f36e3e91af49b9715c2",
     "config/GMFE69/UserInterface_update.json": "222ff536e868cb5d571589254fa80c7b24d8bfca78694e15a92f90c5b7fe75a0",
     "config/GMFE69/UserInterface_weaponname.json": "1815a7928582be87853ec414a46f34fed02d2be927c75fc1222dfc916a01f6c5",
@@ -39328,8 +39328,8 @@
     {
       "id": "UserInterface_score",
       "category": "reconstructed_game",
-      "functions": 2,
-      "code_bytes": 2588,
+      "functions": 3,
+      "code_bytes": 4800,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -39346,7 +39346,7 @@
         "on",
         "-O4,p",
         "-inline",
-        "auto",
+        "auto,deferred",
         "-pragma",
         "cats off",
         "-pragma",
@@ -39363,8 +39363,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "e375591817dafc7cb50e5a870fd193ccb709076391bd3cd4eb0d222ecdc22471",
-      "linked_sha256": "3a538a1e0fb2317c1687756902bb688ad07413ac624194140a3daafea504f7ea"
+      "object_sha256": "fff21a0811390d50f2832479712c3c4a9049f2b8bf9971eb3ab3980d78879697",
+      "linked_sha256": "f5510870b6ef0c8e1c31548b2ab5f3845cbb9272389c154c199e9a660d2ea82f"
     },
     {
       "id": "path_crossfade",
@@ -42874,20 +42874,6 @@
             "size": 376,
             "kind": "function",
             "name": "Rotate__7CMatrixF8CVector3f",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/UserInterface.cpp [symbol evidence]",
-        "file_record": 125,
-        "file_name": "UserInterface.cpp",
-        "ranges": [
-          {
-            "address": "0x800bd864",
-            "size": 2212,
-            "kind": "function",
-            "name": "DrawFragCount__13UserInterfaceFb",
             "evidence": "exception-index"
           }
         ]

@@ -4,8 +4,7 @@
 // Evidence:
 // - Not polymorphic: no __vt__13UserInterface. Out-of-line members (symbols): the constructor and
 //   destructor (UserInterface.cpp), Init, Update, Draw, DrawCompass, DrawRadar, DrawScore,
-//   DrawHitStatus, DrawBulletStats, DrawViewportEdge, DrawWeaponName, DrawFragCount (unmatched,
-//   research/drafts), UpdateCompassRotation,
+//   DrawHitStatus, DrawBulletStats, DrawViewportEdge, DrawWeaponName, DrawFragCount, UpdateCompassRotation,
 //   AddHitDirection (UserInterface_*.cpp units). The sprite and font pointers are statics
 //   defined in UserInterface.cpp; headshotImages in UserInterface_score.
 // - 0x824 bytes: UserInterface_init, _update and _score write +0x81c/+0x820; CPlayerObject's next

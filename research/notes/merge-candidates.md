@@ -34,7 +34,7 @@ Single-row files: the merge is never the blocker, and most of them are already o
 | cdbgeom.cpp | 9 | 32 (3,856, 0: LANDED 12-13 into cdbgeom_volbox_line) |
 | cdbobject.cpp | 13 | 6 (2,696, 1, NOCOMPILE at HEAD) |
 | box.cpp | 13 | 45 (2,308, 86) |
-| UserInterface.cpp | 14 | 92 (2,212, 25) |
+| UserInterface.cpp | 14 | none (92 LANDED 12-13, loop15 mAT) |
 | capsule.cpp | 6 | 66 (2,092, 194) |
 | PathNodeList.cpp | 5 | none (79 LANDED 12-13, loop15 mAQ) |
 | skelblend.cpp | 1 | 65 (1,820, 0: LANDED 12-13 into skelblend) |
@@ -110,7 +110,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 | 86 | CParticleSystem::RenderSystem | 4,532 | particlesystem.cpp | 0 | - | LANDED 12-13 (loop15 mAM), unit particlesystem_render. |
 | 89 | BIFunc_PlayerScreenFlash | 388 | bsbifunc.cpp | 39 | R, C | By-value CColor argument blocks (built right to left). Decision row. |
 | 90 | DoTargetCheck | 540 | bsbifunc.cpp | 0 | - | LANDED 2026-12-12 (loop14 mAI2) into bsbifunc_targetsearch; runs A and B are now adjacent (no gap at 0x8001e59c). |
-| 92 | UserInterface::DrawFragCount | 2,212 | UserInterface.cpp | 23 | C | `&g_viewport` in a long-lived pointer local (user-local band). 24 + one unrelocated line. |
+| 92 | UserInterface::DrawFragCount | 2,212 | UserInterface.cpp | 0 | - | LANDED 12-13 (loop15 mAT) into unit UserInterface_score. |
 
 Totals:
 

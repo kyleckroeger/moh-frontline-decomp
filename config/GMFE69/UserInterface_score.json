@@ -18,7 +18,7 @@
     "on",
     "-O4,p",
     "-inline",
-    "auto",
+    "auto,deferred",
     "-pragma",
     "cats off",
     "-pragma",
@@ -42,30 +42,36 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x800be108",
-      "size": 2588,
+      "address": "0x800bd864",
+      "size": 4800,
       "type": 1
     },
     {
       "name": "extab",
-      "address": "0x8000db08",
-      "size": 16,
+      "address": "0x8000db00",
+      "size": 24,
       "type": 1
     },
     {
       "name": "extabindex",
-      "address": "0x80014a50",
-      "size": 24,
+      "address": "0x80014a44",
+      "size": 36,
       "type": 1
     },
     {
       "name": ".data",
       "address": "0x80188cc0",
-      "size": 1600,
+      "size": 1946,
       "type": 1
     }
   ],
   "functions": [
+    {
+      "name": "DrawFragCount__13UserInterfaceFb",
+      "address": "0x800bd864",
+      "size": 2212,
+      "binding": 1
+    },
     {
       "name": "DrawViewportEdge__13UserInterfaceFv",
       "address": "0x800be108",
@@ -86,15 +92,19 @@
     "FONT_getrecta": "0x8014e53c",
     "GetCurrent__7CScreenFv": "0x8001be68",
     "GetMPPlayerStats__10CShellMenuFi": "0x800e6688",
+    "GetPlayerName__13CPlayerObjectFv": "0x8009c88c",
     "GetPlayer__6CSceneCFi": "0x800d8274",
     "GetScale__5CFontFRfRf": "0x8007cb30",
     "GetWidthScale__7CScreenFv": "0x8001b134",
+    "Get_MPPlayerScore__10CShellMenuFi": "0x800e669c",
     "SetColor__5CFontF6CColor": "0x8007cba0",
     "SetScale__5CFontFff": "0x8007cb1c",
     "TempVerts": "0x801ef4a8",
+    "blackSprite__13UserInterface": "0x8034ebd4",
     "floor": "0x801432fc",
     "g_NumPlayers": "0x8034e2d0",
     "g_Shell": "0x80195090",
+    "g_bInMultiplayerMode": "0x8034eca5",
     "g_scene": "0x8019484c",
     "g_viewport": "0x80194ca0",
     "greySprite__13UserInterface": "0x8034ebdc",
@@ -110,7 +120,9 @@
   "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
+    "blackSprite__13UserInterface",
     "g_NumPlayers",
+    "g_bInMultiplayerMode",
     "greySprite__13UserInterface",
     "smallMPFont__13UserInterface",
     "starSprite__13UserInterface"
@@ -128,6 +140,12 @@
     {
       "section": ".rodata",
       "offset": 0,
+      "size": 96,
+      "address": "0x80177978"
+    },
+    {
+      "section": ".rodata",
+      "offset": 96,
       "size": 18,
       "address": "0x80177a8c"
     },
@@ -135,83 +153,101 @@
       "section": ".sdata2",
       "offset": 0,
       "size": 4,
-      "address": "0x80350a50"
+      "address": "0x80350a94"
     },
     {
       "section": ".sdata2",
       "offset": 4,
       "size": 4,
-      "address": "0x80350aec"
+      "address": "0x80350a50"
     },
     {
       "section": ".sdata2",
       "offset": 8,
-      "size": 4,
-      "address": "0x80350a8c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 12,
-      "size": 4,
-      "address": "0x80350af0"
+      "size": 5,
+      "address": "0x80350ae0"
     },
     {
       "section": ".sdata2",
       "offset": 16,
-      "size": 8,
-      "address": "0x80350a40"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 24,
-      "size": 8,
-      "address": "0x80350af4"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 32,
       "size": 3,
       "address": "0x80350ac4"
     },
     {
       "section": ".sdata2",
-      "offset": 36,
+      "offset": 20,
+      "size": 3,
+      "address": "0x80350ae8"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 24,
       "size": 4,
-      "address": "0x80350afc"
+      "address": "0x80350a1c"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 32,
+      "size": 8,
+      "address": "0x80350a40"
     },
     {
       "section": ".sdata2",
       "offset": 40,
       "size": 4,
-      "address": "0x80350a9c"
+      "address": "0x80350aec"
     },
     {
       "section": ".sdata2",
       "offset": 44,
       "size": 4,
-      "address": "0x80350b00"
+      "address": "0x80350a8c"
     },
     {
       "section": ".sdata2",
       "offset": 48,
       "size": 4,
-      "address": "0x80350a14"
+      "address": "0x80350af0"
     },
     {
       "section": ".sdata2",
       "offset": 52,
-      "size": 4,
-      "address": "0x80350a94"
+      "size": 8,
+      "address": "0x80350af4"
     },
     {
       "section": ".sdata2",
-      "offset": 56,
+      "offset": 60,
+      "size": 4,
+      "address": "0x80350afc"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 64,
+      "size": 4,
+      "address": "0x80350a9c"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 68,
+      "size": 4,
+      "address": "0x80350b00"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 72,
+      "size": 4,
+      "address": "0x80350a14"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 76,
       "size": 4,
       "address": "0x80350aa4"
     },
     {
       "section": ".sdata2",
-      "offset": 60,
+      "offset": 80,
       "size": 4,
       "address": "0x80350b04"
     }

@@ -1111,3 +1111,11 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   6 -> 0, pending a ruling). `f = A; for (j = 1; j >= 0; j--) { ...f...; f = B; }` keeps one vreg for both loads after unrolling;
   straight-line assignments never do. In the same row a `depth++` before a call kept its place only when its vreg number equalled
   that of a float temp in the block, so changing the number of float temps elsewhere moved it. research/notes/dmcluster-hier-row74.md.
+- **"This temp needs another number" can mean its neighbours do** (mAT, row 92 DrawFragCount 23 -> 0, landed). Keep the suspect node fixed and
+  move every other callee web, one to three at a time, to the temp band in the replay. Both nodes blamed since 2026-11 were right; three
+  named or cast values around them were wrong. research/notes/drawfragcount-row92.md.
+- **`n *= f();` on an int gives other numbers than `n = (int)((float)n * f());`** (same row, 15 -> 0). Same instructions; the variable's first
+  web moves above the codegen temps made before it. Try the compound form wherever a draft spells out both conversions.
+- **A value use of a pointer to a global always leaves the `mr`** (same row). If the original has no `mr` after the `addi`, the pointer is a
+  plain local bound to the address temp: stop looking for a use that keeps it.
+- **Blind 0 with `mix` above 0 hides a commuted sum** (same row): `a + b + 48` and `b + a + 48` mask to the same text.
