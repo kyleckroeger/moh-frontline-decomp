@@ -31,14 +31,14 @@ struct AnimFilePluginData_t {
 // state selection callback; EndianSwapAnimPlugIn swaps each kind's words).
 // death_cb's record is AnimFilePluginData_t's nine floats; pathing_cb and
 // face_cb have none.
-struct AnimRandomPlugin_t {  // random_cb (anim_callback_init.cpp)
+struct AnimRandomPlugin_t {  // random_cb (anim_callback.cpp)
     unsigned short version;
     unsigned short length;
     unsigned int weight;
     unsigned int totalWeight;
 };
 
-struct AnimTurnPlugin_t {  // turn_cb (anim_callback_finish.cpp): angles in 24-bit units
+struct AnimTurnPlugin_t {  // turn_cb (anim_callback.cpp): angles in 24-bit units
     unsigned short version;
     unsigned short length;
     unsigned char unknown04[8];
@@ -50,7 +50,7 @@ struct AnimTurnPlugin_t {  // turn_cb (anim_callback_finish.cpp): angles in 24-b
     float value20;
 };
 
-struct AnimWeaponPlugin_t {  // weapon_cb (anim_callback_weapon.cpp): the weapon it applies to
+struct AnimWeaponPlugin_t {  // weapon_cb (anim_callback.cpp): the weapon it applies to
     unsigned short version;
     unsigned short length;
     unsigned int weapon;
@@ -60,7 +60,8 @@ struct AnimAimPlugin_t {  // aim_cb
     unsigned short version;
     unsigned short length;
     unsigned char unknown04[4];
-    int words[2];
+    int pitch;                  // degrees
+    int yaw;
 };
 
 struct AnimFlocoEntry_t {

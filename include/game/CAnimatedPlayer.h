@@ -6,7 +6,7 @@
 // animplayer.cpp: every virtual below but those, the constructor, GetFlocoParams/SetFlocoParams.
 //
 // Inferred, not in any mangled name: the result types, the reset helpers (inline; the constructor and Init inline
-// them), GetPlayer (anim_callback_weapon), and the members from +0x44b0 (the constructor sets only that word).
+// them), GetPlayer (anim_callback), and the members from +0x44b0 (the constructor sets only that word).
 #ifndef GAME_CANIMATEDPLAYER_H
 #define GAME_CANIMATEDPLAYER_H
 
@@ -75,7 +75,7 @@ public:
         ResetState4498();
     }
 
-    // View-only inline accessor (no symbol; ruling 11): name inferred from anim_callback_weapon
+    // View-only inline accessor (no symbol; ruling 11): name inferred from anim_callback
     CPlayerObject* GetPlayer() { return m_player; }
 
     CPlayerObject* m_player;                    // +0x44b0

@@ -39,7 +39,7 @@ rulings 8).
 
 | Unit | Line | What | Why it is kept / what the port needs |
 |---|---|---|---|
-| anim_callback_weapon | src/game/anim_callback_weapon.cpp:265 | weapon_cb compares its `void* weapon` argument to the plug-in record's `unsigned int weapon` with `(unsigned int)weapon`. | The callback's user argument carries a weapon value through a `void*` (the AnimFile.h plug-in field is 32 bits). Harmless if it is an id; wrong if a pointer reaches it. |
+| anim_callback | src/game/anim_callback.cpp:634 | weapon_cb compares its `void* weapon` argument to the plug-in record's `unsigned int weapon` with `(unsigned int)weapon`. | The callback's user argument carries a weapon value through a `void*` (the AnimFile.h plug-in field is 32 bits). Harmless if it is an id; wrong if a pointer reaches it. |
 
 ## Casts that assume a base class at offset 0
 
