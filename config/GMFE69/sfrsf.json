@@ -38,7 +38,7 @@
     {
       "name": ".text",
       "address": "0x801671b0",
-      "size": 788,
+      "size": 864,
       "type": 1
     },
     {
@@ -60,9 +60,17 @@
       "address": "0x801671b8",
       "size": 780,
       "binding": 1
+    },
+    {
+      "name": "SFILTER_rsfinit__FP8RSFSTATEii",
+      "address": "0x801674c4",
+      "size": 76,
+      "binding": 1
     }
   ],
-  "externals": {},
+  "externals": {
+    "rsflc": "0x80167510"
+  },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},

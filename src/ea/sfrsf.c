@@ -1,15 +1,15 @@
-/* SFILTER_rsfsetpitch and SFILTER_rsf, the first functions of the resampling
-   filter file. SFILTER_rsf runs the filter on a block: at pitch 0x10000
+/* The resampling filter. SFILTER_rsf runs the filter on a block: at pitch 0x10000
    (16.16 fixed point) it passes the source's samples through after the four
    history samples, otherwise it reads the source samples the pitch needs
    (after the history, or after zero samples on the first call), resamples
    them with the state's interpolation function (rsflc, set by
    SFILTER_rsfinit) and keeps the 16.16 position's fraction; both paths keep
    the last four input samples as the next block's history, and clear the
-   history when the source runs dry. RSFSTATE, SFILTER_rsf and
-   SFILTER_rsfsetpitch are named by the mangled symbols; the state layout,
-   the source record (a read function at +0) and the interpolation
-   function's signature are inferred. The mask is written as a long long
+   history when the source runs dry. SFILTER_rsfinit sets up a state with no
+   history; its interpolation function is rsflc (scrsfl.c) unless the third
+   argument is set. RSFSTATE, the functions and rsflc are named by the symbols; the
+   state layout, the source record (a read function at +0) and the
+   interpolation function's signature are inferred. The mask is written as a long long
    literal to reproduce the original's unfolded mask, applied to the position
    cast to int: the sign-extended high word then needs the position, so the
    dead high-word AND does not take the mask's issue slot in the scheduler. */
@@ -26,11 +26,13 @@ struct RSFSTATE {
     unsigned char unknown1b;
     int pitch;
     unsigned int position;
-    void (*interpolate)(int, float*, float*, int*, unsigned int*, unsigned int, unsigned int);
+    void (*interpolate)(int, float*, float*, int*, unsigned int*, int, unsigned int);
     short started;
     short lead;
     float history[4];
 };
+
+extern "C" void rsflc(int, float*, float*, int*, unsigned int*, int, unsigned int);
 
 void SFILTER_rsfsetpitch(RSFSTATE* state, int pitch) {
     state->pitch = pitch;
@@ -116,4 +118,18 @@ int SFILTER_rsf(void* filter, int count, void* buffer, void* scratch, int) {
         state->position = (int)state->position & 0xffffLL;
         return count;
     }
+}
+
+void SFILTER_rsfinit(RSFSTATE* state, int, int custom) {
+    state->process = SFILTER_rsf;
+    state->field04 = 0;
+    state->position = 0;
+    state->started = 0;
+    state->lead = 0;
+    if (custom == 0)
+        state->interpolate = rsflc;
+    state->history[0] = 0.0f;
+    state->history[1] = 0.0f;
+    state->history[2] = 0.0f;
+    state->history[3] = 0.0f;
 }

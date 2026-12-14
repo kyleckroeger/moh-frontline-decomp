@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "target": "GMFE69",
- "verified_units": 926,
+ "verified_units": 925,
  "function_bytes_by_status": {"verified": 1405556},
  "data_bytes_owned": 1958508,
  "data_bytes_total": 1976252,
@@ -4932,7 +4932,7 @@
  [2148954364, 180, "SFILTER_timestretchinit__FP16TIMESTRETCHSTATEPUci", "verified", "src/ea/stretch.c"],
  [2148954544, 8, "SFILTER_rsfsetpitch__FP8RSFSTATEi", "verified", "src/ea/sfrsf.c"],
  [2148954552, 780, "SFILTER_rsf__FPviPvPvi", "verified", "src/ea/sfrsf.c"],
- [2148955332, 76, "SFILTER_rsfinit__FP8RSFSTATEii", "verified", "src/ea/sfrsf_init.c"],
+ [2148955332, 76, "SFILTER_rsfinit__FP8RSFSTATEii", "verified", "src/ea/sfrsf.c"],
  [2148955408, 1124, "rsflc", "verified", "src/ea/scrsfl.c"],
  [2148956532, 292, "mixc", "verified", "src/ea/smixc.c"],
  [2148956824, 384, "SNDMIXI_restorefx2__Fv", "verified", "src/ea/smix_restorefx2.c"],

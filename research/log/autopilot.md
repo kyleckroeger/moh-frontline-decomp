@@ -3386,3 +3386,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-14 [coordinator] row 74 DMClusterSkelTraverseHeirarchy (604 B), the last function, LANDED into dmcluster_init with one guessed line (nB's form, accepted by the maintainer). Every function is exact: 100% of the code.
 - 2026-12-14 [cleanup cA] toilet.cpp 2 units -> 1: the compiler already emitted the weak hash_map destructor in place; toilet_hashmap removed.
 - 2026-12-14 [cleanup cD] objcreate.cpp: 16 units -> 1 (19,708 B, every section owned; ~1.8 KB of data gained); __declspec(weak) accessors became inline definitions; DestroyDelayedObject is a linker-stripped ordinary function, its place attested by BSGO_Basic::Destroy's weak copy.
+- 2026-12-14 [cleanup cB] sfrsf.c: 2 units -> 1. RSFSTATE+36 is a function pointer (rsflc, scrsfl.c), not a coefficient table as the init fragment had it.
