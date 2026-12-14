@@ -1119,3 +1119,8 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
 - **A value use of a pointer to a global always leaves the `mr`** (same row). If the original has no `mr` after the `addi`, the pointer is a
   plain local bound to the address temp: stop looking for a use that keeps it.
 - **Blind 0 with `mix` above 0 hides a commuted sum** (same row): `a + b + 48` and `b + a + 48` mask to the same text.
+- **A cast self-assignment keeps a constant as a variable, on a local too** (mAQ, row 23 CMatrix::Rotate, 15 -> 0, landed).
+  `one = 1.0f; one = (float)one;` emits no code; the constant's load becomes a web that ranks by its declaration, where a
+  propagated constant is a codegen temp above every IR value. Nested inlines rank: outer locals, outer kept parameters,
+  inner locals, inner kept parameters, late CSE temps. Put each value at the level its colour needs, then climb
+  declaration and statement order only. research/notes/rotate-row23.md.

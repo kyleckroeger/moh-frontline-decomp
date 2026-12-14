@@ -43,19 +43,19 @@
     {
       "name": ".text",
       "address": "0x8008fdc8",
-      "size": 1824,
+      "size": 2200,
       "type": 1
     },
     {
       "name": "extab",
       "address": "0x8000c650",
-      "size": 48,
+      "size": 56,
       "type": 1
     },
     {
       "name": "extabindex",
       "address": "0x80013694",
-      "size": 72,
+      "size": 84,
       "type": 1
     }
   ],
@@ -95,17 +95,33 @@
       "address": "0x800903cc",
       "size": 284,
       "binding": 1
+    },
+    {
+      "name": "Rotate__7CMatrixF8CVector3f",
+      "address": "0x800904e8",
+      "size": 376,
+      "binding": 1
     }
   ],
   "externals": {
-    "MathSinCos__FlPfPf": "0x80091e9c"
+    "MathSinCos__FlPfPf": "0x80091e9c",
+    "PSMultMatrix__FPfPCfPCf": "0x8008e9ec",
+    "_Mat_Data": "0x801871d8",
+    "_Mat_Unit": "0x801eef10",
+    "memcpy": "0x800094f8",
+    "s_ClassInit__7CMatrix": "0x8034eab0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [],
+  "local_externals": [
+    "_Mat_Data",
+    "_Mat_Unit"
+  ],
   "discarded_local_functions": [],
-  "sda_externals": [],
+  "sda_externals": [
+    "s_ClassInit__7CMatrix"
+  ],
   "original_file": "matrix.cpp",
   "original_file_index": 5373,
   "pooled_sections": [
@@ -129,6 +145,18 @@
       "offset": 8,
       "size": 8,
       "address": "0x80350278"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 16,
+      "size": 4,
+      "address": "0x80350230"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 20,
+      "size": 4,
+      "address": "0x8035023c"
     }
   ]
 }

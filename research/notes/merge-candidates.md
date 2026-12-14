@@ -48,7 +48,7 @@ Single-row files: the merge is never the blocker, and most of them are already o
 | swvideodisplaylist.cpp | 2 | 44 (620, 6) |
 | SND supxalf (no file record) | - | 5 (508, 1) |
 | font.cpp | 5 | 67 LANDED 12-13 (loop15 mAS) into font_centeredf |
-| matrix.cpp | 7 | 23 (376, 21, NOCOMPILE at HEAD) |
+| matrix.cpp | 7 | none (23 LANDED 12-13, loop15 mAQ) |
 | quaternion.cpp | 2 | 41 (164, 26, NOCOMPILE at HEAD) |
 | bsfile.cpp | 1 | 85 (3,768, 209; 187 interim) |
 
@@ -79,7 +79,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 | 6 | TestCDBBranchNodeCollision\<CLine3\> | 2,696 | cdbobject.cpp | 1 / NOCOMPILE | C | Pre-RA pick order in `__construct_array`'s argument block. |
 | 18 | CreateDestructable | 2,028 | objcreate.cpp | 0 | - | LANDED 12-13 (loop15 mAN) into unit objcreate_createplayer. |
 | 22 | ChooseCoverPointByType | 1,632 | AIFilter.cpp | 0 | C | LANDED 12-07 (loop13 mV2) into unit AIFilter_runaway. |
-| 23 | CMatrix::Rotate | 376 | matrix.cpp | 21 / NOCOMPILE | R, C | FPR order inside the one landed BuildRot body. A second body is declined. |
+| 23 | CMatrix::Rotate | 376 | matrix.cpp | 0 | - | LANDED 12-13 (loop15 mAQ) into unit matrix_rotate, with its own BuildRot copy (ruling 12-05). |
 | 26 | ARAM_alloc_node | 712 | aramalloc.cpp | 0 | - | LANDED 12-13 (loop15 mAP) into unit aramalloc. |
 | 27 | CParticleSystem::UpdateBoundingBox | 2,948 | particlesystem.cpp | 47 / NOCOMPILE | C, then M | Degree/graph change (beam 97/99), then the file merge with 86. |
 | 28 | PATHI_seeknextnode | 908 | path.c | 0 | - | LANDED 12-13 (loop15 mAJ) into unit path_restore. |

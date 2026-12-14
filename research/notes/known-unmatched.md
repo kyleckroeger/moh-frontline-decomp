@@ -100,6 +100,7 @@ These rows are code-exact or nearly so with a form the maintainer declined, or t
 - **Sources:** scratch/loop8/tC/notes.md, scratch/loop6/nb/notes.md, scratch/loop5/fitA/notes.md.
 
 ### 23 CMatrix::Rotate (matrix.cpp, 376 B)
+- **LANDED 2026-12-13 (loop15 mAQ)** into unit matrix_rotate; how it closed: research/notes/rotate-row23.md. The text below is history.
 - **Score:** 21, research/drafts/Rotate.800904e8.cpp (rescored 12-05). That score uses a respelled BuildRot body; with the landed body it is 24.
   - The notes conflict on whether the respelled body still compiles matrix_translate's out-of-line BuildRot exactly. The draft header says yes; loop4/regB says MulV breaks.
 - **Why:** The FPR colour order inside the inlined BuildRot.

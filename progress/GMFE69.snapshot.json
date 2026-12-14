@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1404200,
+    "matching_code_bytes": 1404576,
     "total_executable_code_bytes": 1414572,
-    "percent": 99.26677468520514,
+    "percent": 99.29335516325786,
     "categories": {
-      "reconstructed_game": 1167440,
+      "reconstructed_game": 1167816,
       "restored_library": 236760
     },
-    "matching_functions": 4999
+    "matching_functions": 5000
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -740,7 +740,7 @@
     "src/game/matrix_endian.cpp": "6ca440fd3132cb7aa1096de517b67c98554f3de995dd604fd45f173d36e05b5e",
     "src/game/matrix_multiply.cpp": "a8cb6826582885cea2c9911331b2097b4652382d72bfdba21c389f23c34824be",
     "src/game/matrix_ps.cpp": "086e2449ea0e61d80d6c70af74f154c025ee8fa68887f40aeeca161abb9d9dd9",
-    "src/game/matrix_rotate.cpp": "2b3727d8befa805fbd530ca37455116ddb0667585a95c255b70c6f4c357e2816",
+    "src/game/matrix_rotate.cpp": "55ea8aaa552842f1a0cc91298a3c1f66cb656d7baac2cef91ccebdededc43fd6",
     "src/game/matrix_scale.cpp": "34be9a02adb57d33d8c5e507ae6f87c06f6679965ba923828e246dafe88c9627",
     "src/game/matrix_translate.cpp": "9703f03bf282261b3db5f0af2851e032b92d198c1378f69518d8b19dda8811b9",
     "src/game/matstack.cpp": "0f710736a33d6ff86b1f487349bdeb2622a996d0b6fe5bd01862cec976c18aea",
@@ -2116,7 +2116,7 @@
     "config/GMFE69/matrix_endian.json": "cefd5aaa60eab6d4693c4b1b7386b94ff6ccff357f01e0df9facb167245ba074",
     "config/GMFE69/matrix_multiply.json": "78a8df6b71783d8a52e1111920b2aedde49468d157cc7215aee653753e1cf435",
     "config/GMFE69/matrix_ps.json": "405c12efedb8d75f96e235042131eb15d3b6a14dc8fe1f006441949af45593da",
-    "config/GMFE69/matrix_rotate.json": "bcb197825d67d52f134c593d3ebe1cd5823fe849ef74dc16d41086b9b5ee5e48",
+    "config/GMFE69/matrix_rotate.json": "1fe061ac19de661fd07799009fb31c656047af36089cde0f7d9338d31a538f23",
     "config/GMFE69/matrix_scale.json": "bd10c61712033d7bb1f8fc5c6cab6aeea8b8618268804466b86ad2b9aec67462",
     "config/GMFE69/matrix_translate.json": "a95c724e20d5df41fddb93a8d9163be11a7d9c294db687f5983124f8ba8b0101",
     "config/GMFE69/matstack.json": "cf8310b5b347515bc7c75bfe276ef25f7cab68748226c2d656615bf244e1cbc1",
@@ -34484,8 +34484,8 @@
     {
       "id": "matrix_rotate",
       "category": "reconstructed_game",
-      "functions": 6,
-      "code_bytes": 1824,
+      "functions": 7,
+      "code_bytes": 2200,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -34519,8 +34519,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "6873846358348205988bbd6dc6c42050a40a7be643187c7dcf18fe2ea7d1bde3",
-      "linked_sha256": "45452dcee948794dbd33e5d337e7dc9275360e5b4180cdf1df38022cd5f636ec"
+      "object_sha256": "40765e18f5b867999b50945c7e00ad75981efd515726a0e00889cf92b6a48212",
+      "linked_sha256": "3dc1db53a17c748c443fb482e0c0d7f9d35d57534a870dd99df4d5108fbd68d0"
     },
     {
       "id": "quaternion_matrix",
@@ -42860,20 +42860,6 @@
             "size": 2696,
             "kind": "function",
             "name": "TestCDBBranchNodeCollision<6CLine3>__10CCDBObjectCFRC13CDBBranchNodeRC6CLine3R10CCollisionbRQ23dwi24fast_vec<P11CDBTriGroup>",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/matrix.cpp [symbol evidence]",
-        "file_record": 99,
-        "file_name": "matrix.cpp",
-        "ranges": [
-          {
-            "address": "0x800904e8",
-            "size": 376,
-            "kind": "function",
-            "name": "Rotate__7CMatrixF8CVector3f",
             "evidence": "exception-index"
           }
         ]

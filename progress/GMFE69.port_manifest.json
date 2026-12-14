@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 942,
- "function_bytes_by_status": {"consistent": 10200, "verified": 1395356},
+ "function_bytes_by_status": {"consistent": 9824, "verified": 1395732},
  "data_bytes_owned": 1957043,
  "data_bytes_total": 1976252,
  "functions": [
@@ -1795,7 +1795,7 @@
  [2148073876, 284, "RotateZ__7CMatrixFf", "verified", "src/game/matrix_rotate.cpp"],
  [2148074160, 284, "RotateY__7CMatrixFf", "verified", "src/game/matrix_rotate.cpp"],
  [2148074444, 284, "RotateX__7CMatrixFf", "verified", "src/game/matrix_rotate.cpp"],
- [2148074728, 376, "Rotate__7CMatrixF8CVector3f", "consistent", "research/drafts/Rotate.800904e8.cpp"],
+ [2148074728, 376, "Rotate__7CMatrixF8CVector3f", "verified", "src/game/matrix_rotate.cpp"],
  [2148075104, 52, "Translate__7CMatrixF8CVector3", "verified", "src/game/matrix_translate.cpp"],
  [2148075156, 148, "PreTranslate__7CMatrixF8CVector3", "verified", "src/game/matrix_translate.cpp"],
  [2148075304, 28, "SetPos__7CMatrixF8CVector3", "verified", "src/game/matrix_translate.cpp"],

@@ -30,22 +30,22 @@ declaration per class. It sets the overall order; these priorities apply within 
 ## What is left
 
 <!-- sync_docs:status -->
-Verified: **1,404,200 / 1,414,572 code bytes (99.27%)**. Left: about 10.2 KB in 10 functions across 8 source files.
+Verified: **1,404,576 / 1,414,572 code bytes (99.29%)**. Left: about 9.8 KB in 9 functions across 7 source files.
 
 | Priority | Area | Left | Main files |
 | ---: | --- | ---: | --- |
-| 1 | Collision | 5.4 KB | `cdbobject.cpp`, `box.cpp`, `matrix.cpp` |
+| 1 | Collision | 5.0 KB | `cdbobject.cpp`, `box.cpp` |
 | 1 | Animation | 1.9 KB | `dmmorph.cpp`, `dmcluster.cpp` |
 | 1 | Scripting and level objects | 0.8 KB | `bsbifunc.cpp` |
 | 2 | Shell and HUD | 0.9 KB | `ShellMenu.cpp` |
 | 2 | Rendering | 0.8 KB | `scene.cpp` |
 | 2 | Audio | 0.5 KB |  |
 
-Priority 1 is 8.0 KB and would take the project to 99.8% at most.
+Priority 1 is 7.7 KB and would take the project to 99.8% at most.
 
-Partial-source sweep: 10 consistent (10.2 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
+Partial-source sweep: 9 consistent (9.8 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
 
-Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 9 of the 10 drafts proven in play (`docs/Dolphin.md`).
+Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 8 of the 9 drafts proven in play (`docs/Dolphin.md`).
 <!-- /sync_docs:status -->
 
 All of it is game and engine C/C++, and most of those files are already partly
