@@ -1254,3 +1254,18 @@ without a new idea for the copy or dead instruction in that block).
      unrelated value. No storage or code; precedent row 60's reused r/d (12-07). It costs readability: the names only fit
      the first use. If declined, revert 7b0d0b41 alone. Wrap-up chore: a comment on those reuses in dmcluster_init.cpp.
 The queue is empty: mAQ, mAR and mAS finish, then wrap-up.
+
+mAQ: row 79 CPathNodeList ctor (1,916 B) LANDED (341e0381). mAS: row 67 DrawTextCentered (416 B) LANDED (733e7a5b).
+mAR done: row 37 landed, rows 6 and 51 code-exact but waiting (988d99fb), row 5 stays 1.
+(fg) QUESTION for the maintainer, dead array timers: row 6 TestCDBBranchNodeCollision<CLine3> (2,696 B, one_unit VERIFIED on
+     a trial unit) is exact with `int t[1]; for (int k = 0; k < 1; k++) t[k] = -OSGetTick(); ... t[0] += OSGetTick();`. The
+     coordinator then tried it on row 45 CVolBox::TestCollision(CVolCapsule) (2,308 B), whose first block also needed one
+     dead instruction next to an unused OSGetTick(): 12 -> 0 (research/drafts/pending/TestCollision.800c290c.timer.cpp;
+     score only, not one_unit). There the second step is a guess (`t[0] = -t[0];`), as the original has a single call; zeroed
+     timers with `-=` stay at 12. For: two functions agree, both call OSGetTick and drop the result, and row 6's frame has
+     the unused slot, so the original had timer arithmetic there. Against: Remaining.md declines one-element arrays that only
+     steer registers, and the exact wording is ours. Leaning: accept, limited to functions whose original calls OSGetTick
+     with the result unused. Row 82 may follow from it.
+(fh) QUESTION for the maintainer, row 51 DisplayHint (400 B, one_unit VERIFIED on a trial unit): a countdown loop
+     `for (skip = 2; skip > 0; skip--) data++;` steps past two texts. No code or storage added, but nothing in the original
+     points to a loop. Leaning: accept is optional; weakest of the open three ((fc), (fg), (fh)).
