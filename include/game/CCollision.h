@@ -28,7 +28,7 @@ public:
     void AddContact(const SClsnContact& contact);
     inline void AddContact(const SClsnContact& source, int index);   // defined below
     // View-only inline accessors (no symbol in the original; ruling 11):
-    // name inferred from static_obj_commit and static_obj_pathbegin: the node that isn't `node`
+    // name inferred from static_obj: the node that isn't `node`
     ISceneNode* GetOther(const void* node) const { return m_first == node ? m_second : m_first; }
     // name inferred from Soldier_object_attach
     SClsnContact* GetContact() const { return m_contacts; }

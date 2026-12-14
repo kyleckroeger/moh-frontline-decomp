@@ -11,14 +11,14 @@
 // bsbifunc.cpp, soundschedule).
 // AsThrownObject's one weak copy is placed by bsbifunc.cpp (after CParticleSystem::SetLocalToWorld):
 // declared here, defined __declspec(weak) there (decision (y)); likewise GetObjectType's (returns 0) in
-// static_obj_type, and SetScript's in objcreate.cpp, the files that place them (hA10).
+// static_obj, and SetScript's in objcreate.cpp, the files that place them (hA10).
 // Everything else is out of line in static_obj.cpp (0x800ae80c..0x800b2024); the parameter types
 // are the mangled names'. 0x280 bytes: staticobjfactory's `new CStaticObject[n]` passes element size 640 to
 // __construct_new_array (decision (am); CHierObject's own members start at +0x280, Tank_object's view).
 // MotionFrame is a real nested struct (the constructor's mangled parameter, decision (an)) with MotionData.h's
 // MotionKey layout: the factory passes MotionData's keys through a pointer cast.
 // Inferred: the result types of the As* slots, the data members' names and types (the hierobject.cpp
-// family's view, gaps named from static_obj_attempt/anim/commit and the lint's other views), the
+// family's view, gaps named from static_obj and the lint's other views), the
 // enumerators of EBSEventEnum (none known).
 #ifndef GAME_CSTATICOBJECT_H
 #define GAME_CSTATICOBJECT_H
@@ -90,7 +90,7 @@ public:
     virtual BPDLightVolume* GetLightVolume();
     virtual void Init();
     virtual void SetScript(BSObject*);  // weak: defined in objcreate.cpp, which places it (decision (y))
-    virtual int GetObjectType() const;  // weak, returns 0: defined in static_obj_type, which places it (decision (y))
+    virtual int GetObjectType() const;  // weak, returns 0: defined in static_obj, which places it (decision (y))
     virtual void TranslateFromScript(CVector3&, CVector3&, EBSEventEnum);
     virtual void RotateFromScript(CVector3&, CVector3&, EBSEventEnum);
     virtual void ScaleFromScript(float, float, EBSEventEnum);
@@ -117,7 +117,7 @@ public:
     void AnimUpdate(float);
     void BeginAnimMotionUpdate(float);
     void BeginPathMotionUpdate(float);
-    // inline member, defined by static_obj_attempt (decision (z3)); no symbol, BeginUpdate inlines it. Name inferred
+    // inline member, defined by static_obj (decision (z3)); no symbol, BeginUpdate inlines it. Name inferred
     // from BeginAnimMotionUpdate/BeginPathMotionUpdate.
     inline void BeginScriptMotionUpdate(float);
     void UpdatePathMotionDestAndSpeed();
@@ -125,7 +125,7 @@ public:
     void SetLocalBoundingVolume(EVolumeType, IVolume*);
     void SetWorldBoundingVolume(EVolumeType, IVolume*);
     void SetMovementPath(int, bool, bool, float, float, float, float, BSObject*, float, bool);
-    // inline member, defined by static_obj_scale (decision (z3); name as in Rising Sun's StaticObjectTranslate.cpp)
+    // inline member, defined by static_obj (decision (z3); name as in Rising Sun's StaticObjectTranslate.cpp)
     inline float CalculateMovementTime(const CVector3&, const CVector3&);
     void PlayAnimation(int, int, int, EBSEventEnum);
     void StopMotionPlayback();
@@ -154,7 +154,7 @@ public:
     int m_pathState;
     IVolume* m_localVolume3;
     IVolume* m_localVolume;
-    IVolume* m_worldVolume3;                // +0x110 the type-3 world volume (static_obj_bounds)
+    IVolume* m_worldVolume3;                // +0x110 the type-3 world volume (static_obj)
     IVolume* m_worldVolume;
     BSObject* m_script;
     unsigned char unknown11c[4];
@@ -185,7 +185,7 @@ public:
     bool m_scriptValue : 1;
     bool m_transformDelta : 1;
     bool m_animMove : 1;
-    bool m_reverse : 1;      // PlayAnimation: a negative speed over a descending range (static_obj_setpos)
+    bool m_reverse : 1;      // PlayAnimation: a negative speed over a descending range (static_obj)
     bool m_damageable : 1;
     bool m_noSteer : 1;
     bool m_dumped : 1;
@@ -200,7 +200,7 @@ public:
     int m_frameCount;
     float m_animTime;
     int m_ticksPerFrame;
-    int m_animFrame;         // the current frame (PlayAnimation starts it at m_animStart; static_obj_anim steps it)
+    int m_animFrame;         // the current frame (PlayAnimation starts it at m_animStart; static_obj steps it)
     int m_keyEvent;
     int m_startKey;
     int m_lastKey;

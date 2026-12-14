@@ -7,13 +7,13 @@
 // light-volume callbacks, Shutdown, GetScriptBulletType, Penetrate; SomebodyCaughtYou, CheckEnemies,
 // SetDetonationTime, Explode, Init and operator new[]. Inline (weak in the original), bodies as thrownbullet.cpp
 // has them: Init(), the bounding volumes, IsCollisionEnabled, GetAttachedLight, GetDamage, AsThrown, GetVelocity.
-// GetFiredBy is weak too, placed by static_obj_firedby: only declared here, that fragment defines it (decision (y)).
+// GetFiredBy is weak too, placed by static_obj: only declared here, that fragment defines it (decision (y)).
 // GetScriptBulletType returns int here as CBullet's does (thrownbullet's view says EScriptBulletType).
 //
 // Inferred, not in any mangled name: the data members, as thrownbullet.cpp names them (on the shared BSGO_Dummy.h and
 // CLightVolumeManager.h sizes; thrownbullet's own views of those differ, see the members), from +0xa0 (CBullet's
 // m_life at +0x90 is the detonation countdown, m_closest at +0x94). Readers: +0xa4 m_type (player_bullet, sound,
-// static_obj_setlight), +0xac m_firedBy (static_obj_firedby), +0x1fc m_impacts (sound).
+// static_obj), +0xac m_firedBy (static_obj), +0x1fc m_impacts (sound).
 #ifndef GAME_CTHROWNBULLET_H
 #define GAME_CTHROWNBULLET_H
 

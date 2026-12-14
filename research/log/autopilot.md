@@ -3415,3 +3415,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-14 [cleanup cD] Comments in include/ and src/ name objcreate.cpp, particlesystem.cpp, UserInterface.cpp, scene.cpp, compartment.cpp, ShellMenu.cpp and bsbifunc.cpp instead of their removed units (comment text only).
 - 2026-12-14 [cleanup cB] smixer.c: 9 units -> 1, -inline on; .sdata2 132 B owned (was 4). One SNDMIX/SNDMIXVOICE/SFILTER set for eight views; both local pointer wrappers removed.
 - 2026-12-14 [cleanup cA] matrix.cpp 7 units -> 3 (-inline auto,deferred): Rotate stays apart (its BuildRot copy needs CMatrix::Ident out of sight) and .sdata2 stays pooled; blocker and best forms in research/notes/merge-matrix.md.
+- 2026-12-14 [cleanup cC] static_obj.cpp: 13 units -> 1 (static_obj, 15,856 B, deferred inlining, RTTI on, source in reverse image order; every section owned, .sdata2 +144 B). Devices removed: two file duplicates and the repeated row helpers.

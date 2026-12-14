@@ -1,7 +1,7 @@
 // A motion data file (.mvd: the key frames of an animated static object, loaded from the
 // repository by CStaticObjectFactory, staticobjfactory.cpp): the on-disc structs, shared by the
 // loader's swap (staticobjfactory_patchmvd.cpp, PatchUpMVDFile) and the readers (CHierObject's
-// SwapOut in hierobject.cpp and static_obj_type.cpp) (research/notes/disc-formats.md).
+// SwapOut in hierobject.cpp and static_obj.cpp) (research/notes/disc-formats.md).
 //
 // Byte order: little-endian on the disc. PatchUpMVDFile swaps it once after loading: the tick
 // count, the key count and the transform flag (not the word at +0), then each key's position

@@ -427,7 +427,7 @@ IMovingSceneNode tables it compiles mid-`.data` are weak duplicates listed in `s
 (997 units, 94 drafts, 72 data files).
 Then single-fragment stepping stones (the key function's fragment, RTTI on, owning its file's table
 and RTTI records): `capsule_dtor`, `cdbgeom_volbox` (key `TestCollision(const CVolSphere&)`),
-`box_dtor`, `static_obj_type` (hierobject.cpp's CStaticObject declaration) and `debug_prof_bins`
+`box_dtor`, `static_obj` (hierobject.cpp's CStaticObject declaration) and `debug_prof_bins`
 (base RTTI records as file duplicates). Re-run: **25 undefined, all vtables, 101 fragment-local, 45
 duplicate**, 0 small-data, 15 stripped (997 units, 94 drafts, 72 data files).
 
