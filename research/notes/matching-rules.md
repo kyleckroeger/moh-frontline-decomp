@@ -1139,3 +1139,7 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   `p++;` are plain assignments when IRO_ExpressionPropagation runs, so they fold into later uses as `p + n` and take any copy of p with
   them. `q = p++`, `*p++` and `*++p` stay EPOSTINC/EPREINC nodes: p really moves and a copy taken before survives. Use it where the
   original has `mr rA,rB; ... addi rB,rB,n`. research/notes/displayhint-row51.md.
+- **A loop that should be CTR but isn't: check what its bound means** (loop16 nA, row 84 DMMorphBlendDisplayLists, 2 -> 0, landed). A count
+  stepped in its own statement (`count++; return count;`) and a bound of `count - 1` leave `addi t,count,0` in the test block: no CTR, and
+  the `addi` is removed later, so the test reads like a plain `j < count`. `return count + 1` folds in the IR and gives a CTR loop. The sign in
+  the draft was an odd test (`count + 1 == 0`). research/notes/dmmorph-blend-row84.md.

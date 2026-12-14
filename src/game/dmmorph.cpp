@@ -41,7 +41,7 @@ inline void CMemBuffer::Allocate(int size) {
 
 #include "game/CBlendBufferCache.h"
 
-inline CBlendBufferCache::CBlendBufferCache(int count, int size) : m_count(count), m_bufferSize(size), m_unknown08(0) {
+inline CBlendBufferCache::CBlendBufferCache(int count, int size) : m_count(count), m_bufferSize(size), m_current(0) {
     m_entries = new BufferCacheData[count];
     for (int i = 0; i < count; i++) {
         m_entries[i].m_buffers[0].Allocate(size);

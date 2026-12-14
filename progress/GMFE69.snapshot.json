@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1412536,
+    "matching_code_bytes": 1413796,
     "total_executable_code_bytes": 1414572,
-    "percent": 99.85606953905493,
+    "percent": 99.94514241763586,
     "categories": {
-      "reconstructed_game": 1175776,
+      "reconstructed_game": 1177036,
       "restored_library": 236760
     },
-    "matching_functions": 5007
+    "matching_functions": 5008
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -695,8 +695,8 @@
     "src/game/dmesh_cremapbin_ctor.cpp": "e8f1e6032b36d1afb6e2e062a35369a706a5dcaf36702ed409c9c27dafdd002d",
     "src/game/dmesh_partbin_render.cpp": "c7ef0d6f239be7e9f83c760a936d56b395f5d855f070a1451faa224a447ba53c",
     "src/game/dmgeom.cpp": "bf99c4c2d874fd48b7f42233325b35c2689b6ec8195d524b6b8c178261860309",
-    "src/game/dmmorph.cpp": "fcb4c43c6d245042ca2cb51458cba910a9ffceff2007ca315881e8c3eda862a1",
-    "src/game/dmmorph_buffers.cpp": "ac1b7235847279bd2c8c092205d75258fdc67d9fc3b8a20eea6ba63a038668dc",
+    "src/game/dmmorph.cpp": "d8d23fb38fe6cac09ce8b4f394188987f08298270f65f6c52940e82d17a4d4e4",
+    "src/game/dmmorph_buffers.cpp": "2ffd8161117a4655b78d96c0b46167e07631b554b72f6fd8583eb36a31055023",
     "src/game/dmrender.cpp": "c8f1860c07b3b242e47f2ec4d01b2186133810c421b94e08af36d53cba68fc5a",
     "src/game/draw_context.cpp": "38143758d0e99d3c21d9a291a1c7bd3f60fd03bacb8444e150d0cb83fcfe8fd9",
     "src/game/dvdStatus_base.cpp": "cdc493723114ec465e6159ae7954120f0f1613aba8c2ae49c0f9d80c7338d03d",
@@ -1274,7 +1274,7 @@
     "include/game/CAnimatedPlayer.h": "4432fb484ba67c7236b7bd1ded62103597586d60a32362a9759feab862d64daa",
     "include/game/CAnimatedVolume.h": "b92641c97469957e7d633a98b46de280ec7e876b15c2aacccdcf8a6e6f4636f5",
     "include/game/CAttachableObject.h": "89b88b036bff9d5d82b7e66c61d1396c988b86fa37f6e65fcb51014c93f48a86",
-    "include/game/CBlendBufferCache.h": "b0598f75d8bb5fce2f2aa79055070a1d2ac29676ac9e1c18cec80be1b6df12dc",
+    "include/game/CBlendBufferCache.h": "c6bc86262afe18c681f8f30bc8712ffa8de56809af6ee8bc4609cf2d18450ed5",
     "include/game/CBullet.h": "e4444054086e5fca1a235964bbf479326970b84a70407253b97f4fc29589ac2b",
     "include/game/CBulletDecalTextureBin.h": "c816a2c1541e9e708209c99ff8ee138ccfc8afed2e2cadbff8c9a291878f1b6c",
     "include/game/CBulletFactory.h": "608dea12591160a0c6352d0037e9e07b09c775fc585185a39833c316a7d0f570",
@@ -2016,7 +2016,7 @@
     "config/GMFE69/dmesh_partbin_render.json": "12ba0d908a743a7b78c262edf28141504f80b342c99e3287d5178955422d4142",
     "config/GMFE69/dmgeom.json": "cf9d52a695367807365ae204a2a759fbabbe5bd9bcb90c8e72fcc1733ffc1b53",
     "config/GMFE69/dmmorph.json": "9aaa99cd93cf13faacdcd71d758b18fc6a513ac07585a5475bdca37d749e1fcf",
-    "config/GMFE69/dmmorph_buffers.json": "32f39b4f4d6d83e4ea5fcab7f659dd3b8bd301eeaa9bd6f912c90b8f1f0838f2",
+    "config/GMFE69/dmmorph_buffers.json": "e6820286ced1788c484f5837c7fa7bd9306d4072259311cbda73f8a257c7678b",
     "config/GMFE69/dmrender.json": "43d1e4a7caff27cd63925ac681ddb3f664fb6629d068a5303b7f944d06870a80",
     "config/GMFE69/dolphin_trk.json": "9f66a923f4f6e4103cb15c12022e534d623c661d7ace9cc644364dfd361c06b7",
     "config/GMFE69/dolphin_trk_glue.json": "9bad22a0d1cea134a59e1015e9c02cc8418e9b47e3975f25993cc3bca1bcebd7",
@@ -20968,8 +20968,8 @@
     {
       "id": "dmmorph_buffers",
       "category": "reconstructed_game",
-      "functions": 5,
-      "code_bytes": 400,
+      "functions": 6,
+      "code_bytes": 1660,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -21003,8 +21003,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "81d74958a0f1b097044ad27a2c1d9b56a3d7dbe25e1a70e0d1596ac559d161ef",
-      "linked_sha256": "bcc10f8f459e10a29abc3b53647b190a2907f0cc8c6606ad8a5c9b9b78025e1c"
+      "object_sha256": "e56921e4f130ad8735a19f1d83c7d47783b5531c14a03c882cc21bcedaca47fc",
+      "linked_sha256": "f9e11f182dd9cee4ec35578f4a974b65c3ee7d02087539fa5a3e33254953c13f"
     },
     {
       "id": "AISplinePath",
@@ -42839,20 +42839,6 @@
             "size": 604,
             "kind": "function",
             "name": "DMClusterSkelTraverseHeirarchy__FP13CharOrient3_tP10CharSkel_tP7CMatrixP8CVector3P8CVector3",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/dmmorph.cpp [symbol evidence]",
-        "file_record": 161,
-        "file_name": "dmmorph.cpp",
-        "ranges": [
-          {
-            "address": "0x800f712c",
-            "size": 1260,
-            "kind": "function",
-            "name": "DMMorphBlendDisplayLists__FP16DMRenderObject_T",
             "evidence": "exception-index"
           }
         ]

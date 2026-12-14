@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 942,
- "function_bytes_by_status": {"consistent": 1864, "verified": 1403692},
+ "function_bytes_by_status": {"consistent": 604, "verified": 1404952},
  "data_bytes_owned": 1957093,
  "data_bytes_total": 1976252,
  "functions": [
@@ -3234,7 +3234,7 @@
  [2148495380, 92, "__dt__17CBlendBufferCacheFv", "verified", "src/game/dmmorph_buffers.cpp"],
  [2148495472, 100, "__dt__Q217CBlendBufferCache15BufferCacheDataFv", "verified", "src/game/dmmorph_buffers.cpp"],
  [2148495572, 88, "__ct__Q217CBlendBufferCache15BufferCacheDataFv", "verified", "src/game/dmmorph_buffers.cpp"],
- [2148495660, 1260, "DMMorphBlendDisplayLists__FP16DMRenderObject_T", "consistent", "research/drafts/DMMorphBlendDisplayLists.800f712c.cpp"],
+ [2148495660, 1260, "DMMorphBlendDisplayLists__FP16DMRenderObject_T", "verified", "src/game/dmmorph_buffers.cpp"],
  [2148496920, 8, "DMMorphSetMaxActiveTargets__FP15DMMorphObject_TUl", "verified", "src/game/dmmorph.cpp"],
  [2148496928, 48, "DMMorphInitObject__FP15DMMorphObject_TUl", "verified", "src/game/dmmorph.cpp"],
  [2148496976, 348, "__sinit_dmmorph_cpp", "verified", "src/game/dmmorph.cpp"],

@@ -1,4 +1,32 @@
-# Row 84 DMMorphBlendDisplayLists (1,260 B): 222 -> 2 (2026-12-13, loop15 mAK)
+# Row 84 DMMorphBlendDisplayLists (1,260 B): LANDED 2026-12-14 (loop16 nA) into unit dmmorph_buffers
+
+## What closed the last two lines
+
+The draft had the meaning of the count wrong. The gathering adds the base shape (index 0, weight 1) after the morph weights and counts it:
+
+    weights[count].weight = 1.0f;
+    count++;
+    return count;
+
+The caller tests `count == 0` and blends `j < count - 1`: the base shape is last and its vertex is already copied. The `addic. r0,r9,1`
+the draft spelled `count + 1 == 0` is that `count++`.
+
+Why there is no CTR loop (compiler trace, scratch/loop16/nA/lp.py): with `count++` as its own statement the IR doesn't fold `count - 1`. The
+back end turns it into `addi t,count_before_the_step,0` in the loop's test block. The compare is then not the first instruction there, so
+the loop pass refuses the loop; a later pass removes the `addi`.
+
+| Form (same loop, `j < count - 1`) | Lines |
+| --- | ---: |
+| `count++; return count;` or `count += 1; return count;` | 0 |
+| `return count + 1;`, `return ++count;` | 222, CTR |
+| `n = count + 1; return n;` | 223, CTR |
+| base entry stored through `weights[count++]` | 234-235, CTR |
+| exact return, but the bound signed, or in a local | 217, CTR |
+| exact return, `j <= count - 2` / `j + 1 < count` | 46 / 275, extra code |
+
+The 64-bit cast (declined 2026-12-14) is not needed. The sections below are history: the draft's way from 222 to 2, and the cast.
+
+## The draft: 222 -> 2 (2026-12-13, loop15 mAK)
 
 What closed it, in order (structure first, then the allocator replay):
 

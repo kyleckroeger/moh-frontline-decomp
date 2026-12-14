@@ -30,17 +30,17 @@ declaration per class. It sets the overall order; these priorities apply within 
 ## What is left
 
 <!-- sync_docs:status -->
-Verified: **1,412,536 / 1,414,572 code bytes (99.86%)**. Left: about 1.9 KB in 2 functions across 2 source files.
+Verified: **1,413,796 / 1,414,572 code bytes (99.95%)**. Left: about 0.6 KB in 1 functions across 1 source files.
 
 | Priority | Area | Left | Main files |
 | ---: | --- | ---: | --- |
-| 1 | Animation | 1.9 KB | `dmmorph.cpp`, `dmcluster.cpp` |
+| 1 | Animation | 0.6 KB | `dmcluster.cpp` |
 
-Priority 1 is 1.9 KB and would take the project to 100.0% at most.
+Priority 1 is 0.6 KB and would take the project to 100.0% at most.
 
-Partial-source sweep: 2 consistent (1.9 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
+Partial-source sweep: 1 consistent (0.6 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
 
-Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 2 of the 2 drafts proven in play (`docs/Dolphin.md`).
+Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 1 of the 1 drafts proven in play (`docs/Dolphin.md`).
 <!-- /sync_docs:status -->
 
 All of it is game and engine C/C++, and most of those files are already partly
@@ -256,8 +256,9 @@ with a scoring-harness padding array. It waits for a player.cpp merge (multiplay
   history samples in front of its output. Unused elements without such a reason (`XAFSTATE saved[2]`) stay declined.
 - Declined: a countdown loop standing in for a pointer step (DisplayHint), a 64-bit round-trip cast of a loop counter
   (DMMorphBlendDisplayLists), and stepping a pointer from one local into another (DMClusterSkelTraverseHeirarchy:
-  undefined behaviour, a hazard for the port). The last two stay drafts; their exact forms are in
-  research/drafts/pending/. DisplayHint landed the same day without the loop (research/notes/displayhint-row51.md).
+  undefined behaviour, a hazard for the port). DMClusterSkelTraverseHeirarchy stays a draft; its exact form is in
+  research/drafts/pending/. The other two landed the same day with ordinary source instead (research/notes/displayhint-row51.md,
+  research/notes/dmmorph-blend-row84.md).
 
 **Declined:**
 - Devices that add storage, slots or code only to steer registers: one-element

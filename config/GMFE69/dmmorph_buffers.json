@@ -43,19 +43,19 @@
     {
       "name": ".text",
       "address": "0x800f6f9c",
-      "size": 400,
+      "size": 1660,
       "type": 1
     },
     {
       "name": "extab",
       "address": "0x8000f900",
-      "size": 32,
+      "size": 40,
       "type": 1
     },
     {
       "name": "extabindex",
       "address": "0x80016610",
-      "size": 48,
+      "size": 60,
       "type": 1
     }
   ],
@@ -89,6 +89,12 @@
       "address": "0x800f70d4",
       "size": 88,
       "binding": 1
+    },
+    {
+      "name": "DMMorphBlendDisplayLists__FP16DMRenderObject_T",
+      "address": "0x800f712c",
+      "size": 1260,
+      "binding": 1
     }
   ],
   "externals": {
@@ -96,7 +102,8 @@
     "__construct_array": "0x8013834c",
     "__destroy_arr": "0x801382d4",
     "__destroy_new_array": "0x80138258",
-    "__dl__FPv": "0x8001ca2c"
+    "__dl__FPv": "0x8001ca2c",
+    "_blendCache": "0x8031429c"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -105,5 +112,35 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "dmmorph.cpp",
-  "original_file_index": 9796
+  "original_file_index": 9796,
+  "pooled_sections": [
+    ".sdata2",
+    ".sdata"
+  ],
+  "pool_references": [
+    {
+      "section": ".sdata",
+      "offset": 0,
+      "size": 1,
+      "address": "0x8034e3d8"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 0,
+      "size": 4,
+      "address": "0x803511b8"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 4,
+      "size": 4,
+      "address": "0x803511bc"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 8,
+      "size": 8,
+      "address": "0x803511c0"
+    }
+  ]
 }

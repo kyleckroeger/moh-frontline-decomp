@@ -3,7 +3,7 @@
 //
 // From the original: the name, BufferCacheData, their constructors and destructors (mangled names; BufferCacheData's
 // destructor is a weak implicit copy). Inferred: the members and the inline constructor (no symbol; declared inline here
-// and defined by dmmorph.cpp, z3).
+// and defined by dmmorph.cpp, z3) and GetBuffer (defined by dmmorph_buffers.cpp).
 #ifndef GAME_CBLENDBUFFERCACHE_H
 #define GAME_CBLENDBUFFERCACHE_H
 
@@ -22,10 +22,11 @@ public:
 
     inline CBlendBufferCache(int count, int size);
     ~CBlendBufferCache();
+    inline CMemBuffer* GetBuffer(void* owner);
 
     int m_count;
     int m_bufferSize;
-    int m_unknown08;
+    int m_current;
     BufferCacheData* m_entries;
 };
 
