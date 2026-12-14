@@ -41,7 +41,7 @@ struct MOH_core_Struct {
     int type;                          // +0x0c record type (2 player start, 5 machine-gun waypoint, ...)
     float position[3];
     CQuaternion rotation;
-    short shape;                       // trigger volume shape (proxtrig_point, objcreate_*)
+    short shape;                       // trigger volume shape (proxtrig, objcreate_*)
     short size[3];
     unsigned char flags;               // +0x34 read as bits 0 and 1 (bsmachin, bsbifunc_getobjinfo); a
                                        // mounted gun's bit 1: it has its own weapon (player_mmg)
@@ -60,7 +60,7 @@ struct MOH_core_Struct {
     unsigned long createArgument;      // passed to CreateObject (bsbifunc_mpweapons)
     GAME_PTR32(char) field54;
     GAME_PTR32(BPDMessageList) enter;  // the message lists sent to the trigger's script
-    GAME_PTR32(BPDMessageList) leave;  // (proxtrig_messages, proxtrig_point)
+    GAME_PTR32(BPDMessageList) leave;  // (proxtrig)
     GAME_PTR32(BPDMessageList) restoreEnter;
     GAME_PTR32(BPDMessageList) restoreLeave;
     GAME_PTR32(BPDMessageList) deactivate;
@@ -68,7 +68,7 @@ struct MOH_core_Struct {
 };
 
 // The records of class 0x4d078f23 (core +0): propdat swaps only the eight halfwords at
-// +0x2c; +0x34..+0x3a are the acquire set proxtrig_messages passes to CWorldObject. The
+// +0x2c; +0x34..+0x3a are the acquire set proxtrig passes to CWorldObject. The
 // record's name is unknown.
 struct BPDAcquireRecord {
     unsigned char unknown00[44];

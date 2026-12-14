@@ -1,7 +1,7 @@
 {
-  "id": "proxtrig_leafs",
-  "source": "src/game/proxtrig_leafs.cpp",
-  "category": "reconstructed_game",
+  "id": "proxtrig",
+  "source": "src/game/proxtrig.cpp",
+  "category": "restored_library",
   "compiler_family": "GC",
   "compiler_version": "1.3.2",
   "compiler_flags": [
@@ -42,20 +42,26 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x80045f84",
-      "size": 3140,
+      "address": "0x80044d3c",
+      "size": 7820,
       "type": 1
     },
     {
       "name": "extab",
-      "address": "0x8000a644",
-      "size": 24,
+      "address": "0x8000a62c",
+      "size": 48,
       "type": 1
     },
     {
       "name": "extabindex",
-      "address": "0x80011714",
-      "size": 36,
+      "address": "0x800116f0",
+      "size": 72,
+      "type": 1
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8016f448",
+      "size": 16,
       "type": 1
     },
     {
@@ -63,9 +69,35 @@
       "address": "0x8034e8d8",
       "size": 4,
       "type": 8
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x8034f7f0",
+      "size": 24,
+      "type": 1,
+      "linked_offset": 0,
+      "linked_size": 28
     }
   ],
   "functions": [
+    {
+      "name": "IsPointInTrigger__FRC8CVector3PC20TriggerObject_struct",
+      "address": "0x80044d3c",
+      "size": 908,
+      "binding": 1
+    },
+    {
+      "name": "TriggerActivateMessages__FP10BSGO_Basicb",
+      "address": "0x800450c8",
+      "size": 292,
+      "binding": 1
+    },
+    {
+      "name": "TriggerEnterAndLeaveMessages__FP10BSGO_Basicb",
+      "address": "0x800451ec",
+      "size": 3480,
+      "binding": 1
+    },
     {
       "name": "CheckLeafsTriggers__FPC12_PropBSPLeafRC8CVector3P14_ProximityDatabb",
       "address": "0x80045f84",
@@ -86,24 +118,34 @@
     }
   ],
   "externals": {
+    "Acquire__12CWorldObjectFRCQ212CWorldObject11SAcquireSetb": "0x800b737c",
     "AsHierObject__10ISceneNodeFv": "0x8001afa0",
+    "AsMovingNode__10ISceneNodeFv": "0x8001b060",
     "AsStaticObject__10ISceneNodeFv": "0x8001af90",
+    "BSSendMessage__FUsP8BSObjectP20TriggerObject_structP8BSObjectPv": "0x80039f10",
+    "EnterLightVolume__16IMovingSceneNodeFP14BPDLightVolume": "0x8001ae94",
+    "ExitLightVolume__16IMovingSceneNodeFP14BPDLightVolume": "0x8001ae98",
+    "GetMatrix__11CQuaternionCFR7CMatrix": "0x80091c9c",
     "GetPlayer__6CSceneCFi": "0x800d8274",
     "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00",
     "GetProximityData__10BSGO_BasicFv": "0x8002b36c",
     "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8",
-    "IsPointInTrigger__FRC8CVector3PC20TriggerObject_struct": "0x80044d3c",
-    "TriggerEnterAndLeaveMessages__FP10BSGO_Basicb": "0x800451ec",
+    "InitClass__7CMatrixFv": "0x80090b78",
+    "SetClimbingState__13CPlayerObjectFb": "0x8009ea14",
+    "SetPos__7CMatrixF8CVector3": "0x80090728",
     "g_pBoxList": "0x8034e890",
     "g_pGermanList": "0x8034e894",
     "g_pLightVolumes": "0x8034e8cc",
     "g_pPBSPHead": "0x8034e8c8",
     "g_pTankList": "0x8034e898",
     "g_pTriggerObjects": "0x801a1300",
-    "g_scene": "0x8019484c"
+    "g_scene": "0x8019484c",
+    "s_ClassInit__7CMatrix": "0x8034eab0"
   },
   "undefined_in_discarded_code": [],
-  "discarded_functions": [],
+  "discarded_functions": [
+    "IsPointInLightVolume__FRC14BPDLightVolumeRC8CVector3"
+  ],
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
@@ -112,26 +154,19 @@
     "g_pGermanList",
     "g_pLightVolumes",
     "g_pPBSPHead",
-    "g_pTankList"
+    "g_pTankList",
+    "s_ClassInit__7CMatrix"
   ],
   "original_file": "proxtrig.cpp",
   "original_file_index": 1686,
   "weak_duplicates": [
     "AsHierObject__10ISceneNodeFv",
+    "AsMovingNode__10ISceneNodeFv",
     "AsStaticObject__10ISceneNodeFv",
+    "EnterLightVolume__16IMovingSceneNodeFP14BPDLightVolume",
+    "ExitLightVolume__16IMovingSceneNodeFP14BPDLightVolume",
     "GetPosition__10ISceneNodeCFR8CVector3",
     "GetProximityData__10BSGO_BasicFv",
     "GetSceneNode__10BSGO_BasicFv"
-  ],
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 8,
-      "address": "0x8034f7f0"
-    }
   ]
 }

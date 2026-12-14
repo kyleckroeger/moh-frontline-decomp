@@ -142,7 +142,7 @@ public:
     void Constrain(const CVector3&, float); // a real function (Constrain__8CVector3FRC8CVector3f)
     // View-only inlines (no symbol; ruling 11, 2026-12-06), each in the form and name of the unit that uses it.
     void Zero() { d.v[0] = d.v[1] = d.v[2] = 0.0f; }                                        // name inferred from player_transform
-    float Dot(float ax, float ay, float az) const { return d.v[0] * ax + d.v[1] * ay + d.v[2] * az; } // name inferred from proxtrig_point
+    float Dot(float ax, float ay, float az) const { return d.v[0] * ax + d.v[1] * ay + d.v[2] * az; } // name inferred from proxtrig
     bool IsZero() const {                                                    // name inferred from particlesystem_emit
         bool zero = (float)__fabs(LengthSq()) < 1e-6f;
         return zero;

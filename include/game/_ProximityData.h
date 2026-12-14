@@ -2,7 +2,7 @@
 // GetProximityData of the BSGO_* classes); shared by every file that uses it (PortReadiness step 3.3).
 //
 // From the original: the name (CheckLeafsTriggers__FPC12_PropBSPLeafRC8CVector3P14_ProximityDatabb). Inferred: the
-// members and their names (proxtrig_leafs.cpp, which defines CheckLeafsTriggers).
+// members and their names (proxtrig.cpp, which defines CheckLeafsTriggers).
 #ifndef GAME__PROXIMITYDATA_H
 #define GAME__PROXIMITYDATA_H
 
