@@ -1224,3 +1224,10 @@ m_data load (r22, original r23).
 (fb) Coordinator decision (reversible): DwiHashMap.h takes `Next()` in its four probe loops in the landing that needs it
      (row 79), with every user passing header_change.py/one_unit; not as a separate change.
 mAQ takes the slot: row 79's last web (box 45 minutes), then 74, 23, 82, 89. The queue is then empty.
+
+Landed 12-13 evening: row 46 _matrix_rot_yzx (mAL, 7b0d0b41, 1,016 B), row 26 ARAM_alloc_node (mAP, e7bad92f, 712 B,
+aramalloc.cpp whole) -> 98.75%. mAK done: row 65 landed; row 84 DMMorphBlendDisplayLists draft 222 -> 2 (d0b0443c; all
+registers exact, only the weight loop's `j < count` test left, which CW turns into a CTR loop); row 31 stays 30.
+The run's first exclusion list is lifted, since its methods close such rows. mAR takes the slot: rows 6, 37, 51, 5.
+Next mAS: row 84's loop test, row 31, row 67 DrawTextCentered.
+Open chore: row 84's play mark is from the old draft text; if the row doesn't land, prove it again in Dolphin.
