@@ -10,8 +10,8 @@
     "total_executable_code_bytes": 1414400,
     "percent": 100.0,
     "categories": {
-      "reconstructed_game": 1111040,
-      "restored_library": 303360
+      "reconstructed_game": 1102472,
+      "restored_library": 311928
     },
     "matching_functions": 5009
   },
@@ -530,9 +530,7 @@
     "src/game/sprite.cpp": "5a9f381b1a8fb923171d102cb8423fe87c0ceb769e866d26227980939a0d6cae",
     "src/game/static_obj.cpp": "3adf8088b8d604678a5515ffc4ca45f2f01e06ebba203605dfdd89402fe35234",
     "src/game/staticmesh.cpp": "ec7825a533175e08a40e9408d5d13a277a51bc34cff140adf412de5668e0bc16",
-    "src/game/staticobjfactory.cpp": "ce75edbb7f0ab83adb8635bf70e38b64c86a1245b2e328b6d9b2b179958555f3",
-    "src/game/staticobjfactory_helmet.cpp": "d15ec137e42962683dfcd7c1110745a18ef387a54509767a141fafae8fc1ff27",
-    "src/game/staticobjfactory_patchmvd.cpp": "3e32b5ce4fd3e309cc86426b209f8fbc191a2ae2601f5e6af05f315abdf75f0e",
+    "src/game/staticobjfactory.cpp": "aaa4a0e7701ff68c0fba006be7ddf5d3dc1794b9e9b32eefc892c69c56d2db74",
     "src/game/surfacetype.cpp": "0980ae612deffd493f127101341aacc673a4e9a3ebcc654a645c98710e5e2d61",
     "src/game/swvideodisplaylist.cpp": "699cab9f4cf12086a8610d37515c49d4d277793439a6e9b09f979f7925604d4d",
     "src/game/system.cpp": "a6b1bce950e974ebaf7e6c7afc31ecab8f41566550163428c632534bc8f78b83",
@@ -1036,7 +1034,7 @@
     "include/game/KEYMAP.h": "27d63cbd8d3191589b7ae25ecd269448ecc545626a5c3c425a5c891bf1d59a6c",
     "include/game/LevelFileContents.h": "8687ecbbcfed6c4640b5541dd6170dce3d5af18968f270f14a49b6164d181e47",
     "include/game/LoadElf.h": "45abe15ebcdd66079568bb4581876583b1aa444c473c1afb29ac736f7fe54a9e",
-    "include/game/MotionData.h": "36fc372998b9ef6d7ddc2ef56f1f57ac9620842dee4f28422adf60e2d7a902fc",
+    "include/game/MotionData.h": "425a4bb391f3e68268fb9490980b8a1a5d3090ed35e80acf5bf8399e96ea39a5",
     "include/game/ObjLocationCollision.h": "47fb062885b196b08047154c1654d8e7d6c6618ea511f81f4a2159b11a02e79f",
     "include/game/Pause.h": "74eeb9360faa19d76e439f79f746276c1bfdadcdc1072c29760fb88ed61053e1",
     "include/game/PlacementNew.h": "0be6fc51ed237dd6d7fcadcdd1a03f08240a9c9d0d775f5fc9db6a6f89e81fcc",
@@ -1596,7 +1594,7 @@
     "config/GMFE69/printf.json": "99130232b41dba4e0aa3f60aeb58e6020463cc30757edc204a72c608f46a890d",
     "config/GMFE69/printn3.json": "cab8af30809cb71ace2753baba7a1300967611d1346efbe0c3e6ac2390b6dc74",
     "config/GMFE69/printstr.json": "783fe152d9472d26e96454f32396a50b3c1b33c08d19023dd8d00802b93c96ef",
-    "config/GMFE69/project.json": "a0422d21862f88e31848d3552d506b548d19aa1aed7fdc11668903251a7cc577",
+    "config/GMFE69/project.json": "438dbdc7db12f14c0a4c1a473c6df4c9b8a90d00a19f5b6421ea884b94673d0e",
     "config/GMFE69/projectilebullet.json": "4c5ec35286b1c47d16ef80d187fda87a84f18be74c94b40637f2253494cc9786",
     "config/GMFE69/propdat.json": "7bc8d979b82fcc34f2986ffc2ab446bec7573ae27156c56de0d73f061b0698de",
     "config/GMFE69/proxtrig.json": "52a367dfcab20e8f7343e2da4c5c5ec89c3eafe1f882af1c7c1df365d640b419",
@@ -1760,9 +1758,7 @@
     "config/GMFE69/stagpat.json": "5f89dc83878e9bb44dd9cf366c7643a735ea5a87a77b3c7830ff5e117db7ae7f",
     "config/GMFE69/static_obj.json": "0c6071b00c6efae74fe17d4aec83c27c0325d1ca38b654ab18d638648dc9d505",
     "config/GMFE69/staticmesh.json": "2efb313968eef9ffd843bb1001fd5d6224c4ecb3e3bc5e104b0b99f6aa5c662f",
-    "config/GMFE69/staticobjfactory.json": "b8d56bb305b906a38749490b92585b0ce868ae8bcd3b5ca65eea2285577a4dd1",
-    "config/GMFE69/staticobjfactory_helmet.json": "ea5255ff93893084bdf23348fec16ce16750e21b1deaf1be29b9421e6cc0dbc2",
-    "config/GMFE69/staticobjfactory_patchmvd.json": "460a3670146d8f19375d7154a4b7a60c764040f6808d139186bdfd8eccd9f877",
+    "config/GMFE69/staticobjfactory.json": "76efda56115886087ebcd64dad7fadd9a469c188179aeb5b9e2b14c67e5b47cb",
     "config/GMFE69/stimemul.json": "8daf6f44288a9589aaf8719ff8e636e2f4d7d00296603d9d8ce6bcbc2ff41088",
     "config/GMFE69/stpparse.json": "9dc8d8c878c42bad1bc2bc0a7c857fa1c226ba40fb5d5dac3083ce050b4ab6b2",
     "config/GMFE69/stream.json": "009bdabf0e281f70fee1c7742bd5735f5a054164f6613a67a7fca67bfd466dab",
@@ -22542,10 +22538,10 @@
       "linked_sha256": "52c083ff0d26b7147747bab08484bfa53433caea9099bae0eb596682b116303b"
     },
     {
-      "id": "staticobjfactory_helmet",
-      "category": "reconstructed_game",
-      "functions": 2,
-      "code_bytes": 320,
+      "id": "staticobjfactory",
+      "category": "restored_library",
+      "functions": 12,
+      "code_bytes": 8568,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -22581,8 +22577,66 @@
       "discarded_functions": [
         "__dt__12MESHSLOTVIEWFv"
       ],
-      "object_sha256": "0a0594c250c1e3624af86fb81a042fb598722666a8284b4cccaa43105759e20f",
-      "linked_sha256": "38eef85b701bd825db5a3c027c58a2ef2c124a5e8a0b3f29a7a328d4cc6c4a67"
+      "object_sha256": "7ebd1fd8eed934911e80578e3424d437b650269062065be8971e1b1363a22835",
+      "extab_patches": [
+        {
+          "unit": "staticobjfactory",
+          "function": "Init__20CStaticObjectFactoryFv",
+          "offset": "0x46",
+          "action": "0x8b",
+          "compiled": "066c",
+          "original": "2500"
+        },
+        {
+          "unit": "staticobjfactory",
+          "function": "Init__20CStaticObjectFactoryFv",
+          "offset": "0x52",
+          "action": "0x8b",
+          "compiled": "066c",
+          "original": "2500"
+        },
+        {
+          "unit": "staticobjfactory",
+          "function": "Init__20CStaticObjectFactoryFv",
+          "offset": "0x5e",
+          "action": "0x8b",
+          "compiled": "066c",
+          "original": "2500"
+        },
+        {
+          "unit": "staticobjfactory",
+          "function": "Init__20CStaticObjectFactoryFv",
+          "offset": "0x6a",
+          "action": "0x8b",
+          "compiled": "066c",
+          "original": "2500"
+        },
+        {
+          "unit": "staticobjfactory",
+          "function": "Init__20CStaticObjectFactoryFv",
+          "offset": "0x76",
+          "action": "0x8b",
+          "compiled": "066c",
+          "original": "2500"
+        },
+        {
+          "unit": "staticobjfactory",
+          "function": "Init__20CStaticObjectFactoryFv",
+          "offset": "0x82",
+          "action": "0x8b",
+          "compiled": "066c",
+          "original": "2500"
+        },
+        {
+          "unit": "staticobjfactory",
+          "function": "Init__20CStaticObjectFactoryFv",
+          "offset": "0x8e",
+          "action": "0x8b",
+          "compiled": "066c",
+          "original": "2500"
+        }
+      ],
+      "linked_sha256": "37003b7d012ee2ee9709aa491ee1be0654211bd192208224198e57e1d7c7ca35"
     },
     {
       "id": "smixfx",
@@ -26582,47 +26636,6 @@
       "linked_sha256": "d3524a0a8dee6ab348526ced55bb1b7b1f68498b3717c8009bc917a3b8d97ed5"
     },
     {
-      "id": "staticobjfactory_patchmvd",
-      "category": "reconstructed_game",
-      "functions": 1,
-      "code_bytes": 540,
-      "compiler_family": "GC",
-      "compiler_version": "1.3.2",
-      "compiler_flags": [
-        "-nodefaults",
-        "-proc",
-        "gekko",
-        "-align",
-        "powerpc",
-        "-enum",
-        "int",
-        "-fp",
-        "hardware",
-        "-Cpp_exceptions",
-        "on",
-        "-O4,p",
-        "-inline",
-        "auto",
-        "-pragma",
-        "cats off",
-        "-pragma",
-        "inline_max_total_size(6300)",
-        "-nosyspath",
-        "-RTTI",
-        "off",
-        "-str",
-        "reuse,readonly",
-        "-use_lmw_stmw",
-        "on",
-        "-fp_contract",
-        "on"
-      ],
-      "strip_unused": false,
-      "discarded_functions": [],
-      "object_sha256": "fb0ac31c5e7d1dbf6a29f27214f86b3e3d23a8a355e4ac530f62b435e8931b42",
-      "linked_sha256": "eb677608b204b9226890cb76002c561c45b14762fe60930f12bf921d491c6ce0"
-    },
-    {
       "id": "skelblend",
       "category": "reconstructed_game",
       "functions": 2,
@@ -27247,107 +27260,6 @@
       "discarded_functions": [],
       "object_sha256": "d185e04b642d1eafebcdb6fce10a51fd5eb20e0f9862234883aa74344ae081f6",
       "linked_sha256": "5acba2169ec1307ef5896e8540bb10e6e510ade801f0b3bd925582d67ae96b93"
-    },
-    {
-      "id": "staticobjfactory",
-      "category": "reconstructed_game",
-      "functions": 9,
-      "code_bytes": 7708,
-      "compiler_family": "GC",
-      "compiler_version": "1.3.2",
-      "compiler_flags": [
-        "-nodefaults",
-        "-proc",
-        "gekko",
-        "-align",
-        "powerpc",
-        "-enum",
-        "int",
-        "-fp",
-        "hardware",
-        "-Cpp_exceptions",
-        "on",
-        "-O4,p",
-        "-inline",
-        "auto",
-        "-pragma",
-        "cats off",
-        "-pragma",
-        "inline_max_total_size(6300)",
-        "-nosyspath",
-        "-RTTI",
-        "off",
-        "-str",
-        "reuse,readonly",
-        "-use_lmw_stmw",
-        "on",
-        "-fp_contract",
-        "on"
-      ],
-      "strip_unused": true,
-      "discarded_functions": [
-        "__dt__12MESHSLOTVIEWFv"
-      ],
-      "object_sha256": "9460f2d45d2afa409abb38966e3a56d875aa327ac18212f8ec65214c6e9ebe29",
-      "extab_patches": [
-        {
-          "unit": "staticobjfactory",
-          "function": "Init__20CStaticObjectFactoryFv",
-          "offset": "0x46",
-          "action": "0x8b",
-          "compiled": "066c",
-          "original": "2500"
-        },
-        {
-          "unit": "staticobjfactory",
-          "function": "Init__20CStaticObjectFactoryFv",
-          "offset": "0x52",
-          "action": "0x8b",
-          "compiled": "066c",
-          "original": "2500"
-        },
-        {
-          "unit": "staticobjfactory",
-          "function": "Init__20CStaticObjectFactoryFv",
-          "offset": "0x5e",
-          "action": "0x8b",
-          "compiled": "066c",
-          "original": "2500"
-        },
-        {
-          "unit": "staticobjfactory",
-          "function": "Init__20CStaticObjectFactoryFv",
-          "offset": "0x6a",
-          "action": "0x8b",
-          "compiled": "066c",
-          "original": "2500"
-        },
-        {
-          "unit": "staticobjfactory",
-          "function": "Init__20CStaticObjectFactoryFv",
-          "offset": "0x76",
-          "action": "0x8b",
-          "compiled": "066c",
-          "original": "2500"
-        },
-        {
-          "unit": "staticobjfactory",
-          "function": "Init__20CStaticObjectFactoryFv",
-          "offset": "0x82",
-          "action": "0x8b",
-          "compiled": "066c",
-          "original": "2500"
-        },
-        {
-          "unit": "staticobjfactory",
-          "function": "Init__20CStaticObjectFactoryFv",
-          "offset": "0x8e",
-          "action": "0x8b",
-          "compiled": "066c",
-          "original": "2500"
-        }
-      ],
-      "linked_sha256": "36cfff995dcfa1b596d895a7c2abe6e432115424176b8e0264b0495812b0b08d"
     },
     {
       "id": "box_sphere",

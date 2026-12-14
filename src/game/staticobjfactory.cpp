@@ -1,42 +1,33 @@
-/* The tail of staticobjfactory.cpp, from CStaticObjectFactory::Init to
-   CompareStaticObjectDefinitions (one unit for the former staticobjfactory_weak,
-   _lookup and _compare fragments plus Init and AllocateStaticObject).
+/* staticobjfactory.cpp: the static object templates and the object pools.
+   PatchUpMVDFile byte-swaps a loaded motion data file in place (the header's
+   count, a word at +4 and the relative flag, then each frame's position and
+   rotation); a relative file then turns its per-frame position deltas into
+   running sums, copying each frame's rotation through a local.
+   DoesHelmetTypeStopBullets looks the object's template up by id and tests a
+   flag in its definition data; the template's weak destructor follows it.
    Init counts the static, level, AI and variant resources, allocates the
    template array and fills one template per resource (id, flags, contents,
    variant, motion data, and the static or animated mesh built in place in the
    template's mesh slot, with lighting and fog turned off when the definition
    asks), then reads the pool sizes and allocates the object pools and their
-   free lists. The weak CStaticMesh::EnableFogging and StaticObjectTemplate
-   constructor follow it. Reset links each object pool into its free list
-   (static, hierarchy, attachable, thrown and static AI objects; linked
-   through CStaticObject::m_link (+0x24); the thrown and static AI loops run to the pool
-   size), clears the recycling and allocator indices, points the allocator
-   free-list table at three of the free lists and allocates the shared grenade,
-   stick grenade, knife, wrench and bazooka objects by id. GetMotionData and
-   GetStaticMesh binary-search the sorted templates by id and variant and
-   return the template's motion data or its mesh, if loaded.
-   DeallocateStaticObject reports the object and returns it to the free list
-   of its kind by object type. AllocateStaticObject finds the template and
-   takes a slot of the template's kind (tank or hierarchy, attachable, thrown
-   with the recycled ring, else a static object from the three alternate
-   allocator lists, destroying the oldest dump object when all are empty) and
-   constructs the object in place. CompareStaticObjectDefinitions orders the
-   templates for the sort.
-   The virtual-table views follow the original tables (GetObjectType at +300,
-   AsThrownObject at +320, AsHierTankObject at +328); the flag, the message's
-   local and the case order are inferred. StaticObjectTemplate,
-   CStaticObjectFactory and CStaticMesh are named by the mangled symbols; the
-   template's members are inferred from offsets (a mesh slot whose index is -1
-   when empty, the object id at +20, motion data at +28, definition data at
-   +36 and the variant at +40; the embedded mesh's size is not known). The
-   resource definitions are read through inferred views and the LevelField
-   view. The weak template destructor compiled here is a duplicate: the
-   original linker kept the copy that follows DoesHelmetTypeStopBullets.
-   Register-order spellings (matching): GetMesh()'s result is passed to the
-   Unlit/Unfog inlines and the placement-new result is the object of Init
-   (coalesced temp copies the original's colouring shows), and the variant
-   loop's entry fields are indexed with '(int)(i * 3)' so the entry offset
-   becomes the last strength-reduced induction variable, as in the original. */
+   free lists. Reset links each object pool into its free list (static,
+   hierarchy, attachable, thrown and static AI objects, through
+   CStaticObject::m_link), clears the recycling and allocator indices, points
+   the allocator table at three of the free lists and allocates the shared
+   grenade, stick grenade, knife, wrench and bazooka objects by id.
+   GetMotionData and GetStaticMesh binary-search the sorted templates by id and
+   variant. DeallocateStaticObject reports the object and returns it to the
+   free list of its kind. AllocateStaticObject finds the template, takes a slot
+   of its kind (tank or hierarchy, attachable, thrown with the recycled ring,
+   else a static object from the three alternate lists, destroying the oldest
+   dump object when all are empty) and constructs the object in place.
+   CompareStaticObjectDefinitions orders the templates for the sort.
+
+   The functions, the globals and StaticObjectTemplate are named by the symbols.
+   Inferred: the template's members (a mesh slot whose index is -1 when empty;
+   the embedded mesh's size is not known), the byte-swap and mesh-slot helpers,
+   the resource views and the case order. The variant loop's '(int)(i * 3)'
+   keeps the original's register order; it is otherwise the same as 'i * 3'. */
 #include "game/LevelFileContents.h"
 extern "C" void* bsearch(const void*, const void*, unsigned long, unsigned long, int (*)(const void*, const void*));
 
@@ -146,11 +137,6 @@ CStaticObject* g_pStaticObjectBazooka;
 CStaticObject* g_pStaticObjectStickGrenade;
 CStaticObject* g_pStaticObjectKnife;
 CStaticObject* g_pStaticObjectWrench;
-extern CStaticObject* g_pStaticObjectGrenade;
-extern CStaticObject* g_pStaticObjectStickGrenade;
-extern CStaticObject* g_pStaticObjectKnife;
-extern CStaticObject* g_pStaticObjectWrench;
-extern CStaticObject* g_pStaticObjectBazooka;
 
 #include "game/CStaticObjectFactory.h"
 
@@ -190,6 +176,60 @@ extern "C" void qsort(void*, unsigned long, unsigned long, int (*)(const void*, 
 inline void Unlit(CStaticMesh* m) { m->EnableLighting(false); }
 inline void Unfog(CStaticMesh* m) { m->EnableFogging(false); }
 #define DEF(type, r) TLT_RESOURCE_DATA(type, r)
+
+inline void ChangeEndian(int& value) {
+#ifndef GAME_LITTLE_ENDIAN
+    unsigned char bytes[4];
+    *reinterpret_cast<int*>(bytes) = value;
+    unsigned char c = bytes[0];
+    bytes[0] = bytes[3];
+    bytes[3] = c;
+    c = bytes[1];
+    bytes[1] = bytes[2];
+    bytes[2] = c;
+    value = *reinterpret_cast<int*>(bytes);
+#endif
+}
+
+inline void EndianSwap(float& value, bool) {
+    ChangeEndian(*reinterpret_cast<int*>(&value));
+}
+
+/* inferred: the vector's byte swap, inline (no CVector3::EndianSwap symbol) */
+inline void EndianSwap(CVector3& v) {
+    EndianSwap(v.d.v[0], true);
+    EndianSwap(v.d.v[1], true);
+    EndianSwap(v.d.v[2], true);
+}
+
+void CStaticObjectFactory::PatchUpMVDFile(MotionData* data) {
+    ChangeEndian(data->count);
+    ChangeEndian(data->ticks);
+    ChangeEndian(data->transform);
+    for (int i = 0; i < data->count; i++) {
+        EndianSwap(data->keys[i].m_position);
+        data->keys[i].m_rotation.EndianSwap();
+    }
+    if (data->transform) {
+        CVector3 sum(0.0f, 0.0f, 0.0f);
+        for (int i = 0; i < data->count; i++) {
+            sum += data->keys[i].m_position;
+            CQuaternion q(data->keys[i].m_rotation);
+            data->keys[i].m_rotation = q;
+            data->keys[i].m_position = sum;
+        }
+    }
+}
+
+bool CStaticObjectFactory::DoesHelmetTypeStopBullets(int type) {
+    StaticObjectTemplate key;
+    StaticObjectTemplate* found;
+
+    key.m_id = type;
+    key.m_variant = -1;
+    found = (StaticObjectTemplate*)bsearch(&key, g_pStaticObjectTemplates, g_numTemplates, sizeof(StaticObjectTemplate), CompareStaticObjectDefinitions);
+    return !found->m_data->helmet->field164;
+}
 
 void CStaticObjectFactory::Init() {
     LevelFileContentsStruct_* r;
