@@ -128,7 +128,7 @@ static inline int choosebranch(int node, int value) {
     track = pfstate->tracks[rec->track];
 
     if (track->loopnode == node) {
-        int count = track->count;
+        short count = track->count;
 
         value = count & 0x7F;
         if (rec->repeat > 0 && !track->count--)

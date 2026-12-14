@@ -271,7 +271,8 @@ In each of these the original keeps a variable, copy or instruction that our sou
 - **Sources:** scratch/loop7/dA2/notes.md, scratch/loop4/regB/notes.md.
 
 ### 30 PATHI_eventstart (path.c area, 2,296 B)
-- **Score:** 160 (blind 0), research/drafts/PATHI_eventstart.8010ee50.cpp.
+- **LANDED 2026-12-13 (loop15 mAJ)** into unit path_restore; how it closed: research/notes/path-eventstart-row30.md. The text below is history.
+- **Score:** 160 (blind 0), old draft.
 - **Why:** This is pure GPR permutation over r14-r31 with spill sweeps (STUCK).
   - The SROA'd field webs rank differently. The original ranks +24/+26/+28 on top, then track > event > restore > +20. Ours puts +20 on top in offset order.
   - Declaration orders, unions, nested structs, copy/restore forms and macros were tried (160-560).

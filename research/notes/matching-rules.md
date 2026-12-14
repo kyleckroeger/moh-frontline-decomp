@@ -980,3 +980,9 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   step can raise the line score (62 -> 94 here), so judge it by the replay, not by lines. An extra copy can come from
   a `long` local where the value is used as `int` elsewhere (the IR keeps the converted value); a missing one from a
   call made through a small returning helper. research/notes/path-seeknextnode-row28.md.
+- **Spill-sweep rows: fix the missing copies first, then read the user locals as declaration order** (mAJ, row 30
+  PATHI_eventstart, 160 -> 0, landed). Two calls written through a small returning helper changed which webs spill first and put all
+  promoted struct fields in place; the named locals left over followed declaration order (first declared pops first).
+- **CW factors a common int operand out of a sum of products** (same row): `e * rows + rows * (s * cols)` becomes
+  `rows * (e + s * cols)`. If the original keeps two products, make one side unsigned (`unsigned int slot = track->index;`).
+  A sum used once is also moved to its use; keep it in place with a second definition (`cell += beat;`).

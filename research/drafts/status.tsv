@@ -16,7 +16,6 @@ consistent	0.993	1.000	6	604	DMClusterSkelTraverseHeirarchy__FP13CharOrient3_tP1
 consistent	0.960	1.000	149	1820	_unpack_skel_frame__FP11CharFrame_tP20AnimMotWeightFrame_t	True	0	0	research/drafts/_unpack_skel_frame.80069c80.cpp	m1_opening@f1d1a426
 consistent	1.000	1.000	185	1740	_AnimTranDoTransition__FP12AnimStInfo_tP12AnimObjHdr_tP13AnimChannel_tUsUsUlPv	True	0	0	research/drafts/_AnimTranDoTransition.8006862c.cpp	m1_opening@7520992c
 consistent	0.967	1.000	185	800	SweepAllExtents__6CSceneFv	True	0	0	research/drafts/SweepAllExtents.800d8bac.cpp	m1_opening@e741746e
-consistent	1.000	1.000	160	2296	PATHI_eventstart__Fi	True	0	0	research/drafts/PATHI_eventstart.8010ee50.cpp	route_1_2@81d9b369
 consistent	0.905	1.000	222	1260	DMMorphBlendDisplayLists__FP16DMRenderObject_T	True	0	0	research/drafts/DMMorphBlendDisplayLists.800f712c.cpp	m1_opening@0615d2d0
 consistent	1.000	1.000	438	3856	TestCollision__10CCDBVolBoxCFRC9CTriangleR10CCollisionb	True	0	0	research/drafts/TestCollision.8006e0b0.cpp	
 consistent	1.000	1.000	21	376	Rotate__7CMatrixF8CVector3f	True	0	0	research/drafts/Rotate.800904e8.cpp	m1_opening@db89407f

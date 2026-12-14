@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 942,
- "function_bytes_by_status": {"consistent": 37148, "verified": 1368408},
+ "function_bytes_by_status": {"consistent": 34852, "verified": 1370704},
  "data_bytes_owned": 1956266,
  "data_bytes_total": 1976252,
  "functions": [
@@ -3430,7 +3430,7 @@
  [2148590924, 1084, "PATHI_queuenode__FP9PATHTRACKUi", "verified", "src/ea/path_queuenode.cpp"],
  [2148592008, 908, "PATHI_seeknextnode__Fi", "verified", "src/ea/path_restore.cpp"],
  [2148592916, 316, "PATHI_eventrestore__Fs", "verified", "src/ea/path_restore.cpp"],
- [2148593232, 2296, "PATHI_eventstart__Fi", "consistent", "research/drafts/PATHI_eventstart.8010ee50.cpp"],
+ [2148593232, 2296, "PATHI_eventstart__Fi", "verified", "src/ea/path_restore.cpp"],
  [2148595528, 964, "PATHI_enternode__Fiii", "verified", "src/ea/path_fadevolume.c"],
  [2148596492, 628, "PATHI_setfadevolume__FP9PATHTRACK", "verified", "src/ea/path_fadevolume.c"],
  [2148597120, 992, "PATHI_sortprojects__Fv", "verified", "src/ea/path_sort.c"],

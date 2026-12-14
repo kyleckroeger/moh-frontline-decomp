@@ -42,7 +42,7 @@
     {
       "name": ".text",
       "address": "0x8010e988",
-      "size": 1224,
+      "size": 3520,
       "type": 1
     }
   ],
@@ -58,12 +58,22 @@
       "address": "0x8010ed14",
       "size": 316,
       "binding": 1
+    },
+    {
+      "name": "PATHI_eventstart__Fi",
+      "address": "0x8010ee50",
+      "size": 2296,
+      "binding": 1
     }
   ],
   "externals": {
+    "PATHI_choosebeat__FP12PATHFINDNODEP12PATHFINDNODEPiPi": "0x8010e254",
     "PATHI_enternode__Fiii": "0x8010f748",
     "PATHI_queuenode__FP9PATHTRACKUi": "0x8010e54c",
+    "PATHX_readyfornewrequest": "0x800e93ac",
+    "PATHX_stop": "0x800e883c",
     "PATHX_volume": "0x800e8940",
+    "milliseconds": "0x8034ef78",
     "pfstate": "0x8034ef68"
   },
   "undefined_in_discarded_code": [],
@@ -72,6 +82,7 @@
   "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
+    "milliseconds",
     "pfstate"
   ],
   "original_file": "path.c",

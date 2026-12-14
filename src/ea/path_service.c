@@ -71,8 +71,8 @@ static inline bool isplaying(PATHTRACKVIEW* track) {
 }
 
 static inline void findleader(void) {
-    int j;
     PATHTRACKVIEW* track;
+    int j;
     pfstate->latency = 0;
     pfstate->leader = -1;
     pfstate->beat = 0;

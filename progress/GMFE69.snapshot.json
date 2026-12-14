@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1377252,
+    "matching_code_bytes": 1379548,
     "total_executable_code_bytes": 1414572,
-    "percent": 97.36174616774544,
+    "percent": 97.52405674649293,
     "categories": {
-      "reconstructed_game": 1140492,
+      "reconstructed_game": 1142788,
       "restored_library": 236760
     },
-    "matching_functions": 4985
+    "matching_functions": 4986
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -184,10 +184,10 @@
     "src/ea/path_choosebeat.cpp": "187f506764ef8ad27de0af25f72f97b0e2ef11846b08da1f58679aeae9129df0",
     "src/ea/path_createtrack.c": "06fa58bfd785dce475fe09f4769bbb125d96326fbde3ecf6f1b63b2e0181d98b",
     "src/ea/path_crossfade.c": "a756ae029cef1b8f3ebbc49465ca3a72421d5236fbe8c2f57e8cba333fc782e4",
-    "src/ea/path_fadevolume.c": "c402b1fcd1051fcdb8409f0522dc243a295ebee6631a5577240f5a888a2bd8a7",
+    "src/ea/path_fadevolume.c": "1885fdd3215e5368171cd9378924cc59cd2ef688c5118139e5ca06dafe2eecac",
     "src/ea/path_queuenode.cpp": "0f4a476bd8f54b308a5b558a2deb72e229627cc6a9cbf3a0d939ec6433dbefb1",
-    "src/ea/path_restore.cpp": "2ee74bf6da5e07cb34efec576ead60c25a42e8130a0fce9c4ef185797a29347d",
-    "src/ea/path_service.c": "0f3e8911bd73ec0ce77d78edd630d9cc0d009d0f734f3f25eee113e107016d10",
+    "src/ea/path_restore.cpp": "ab26a91e177de3180fffe822a8cf494b253f086a47683f23b2fadef59bb6c5ac",
+    "src/ea/path_service.c": "ee58ea3f353cf16960c8089f704ecaf78efcff7ab5b450cefcf7fd7b4199ae9e",
     "src/ea/path_serviceproject.cpp": "43f0ab6250f0629c79cd525bfbd5f3b05e7f606283af60f385fef16ee2931d67",
     "src/ea/path_sort.c": "e5ec093f25c3b6910b358a60f6292dc600a94d5f9de9892a627eea7afbfd469b",
     "src/ea/path_stop.c": "2b3aa38cdea12b25a4aa72d39df5b6e6afa953fa957b11364bc87aab688d7718",
@@ -2204,7 +2204,7 @@
     "config/GMFE69/path_crossfade.json": "da5e46715dc1cc8737b21e9b07f1f15c7f7890b0057150ec325b30a80f7afeda",
     "config/GMFE69/path_fadevolume.json": "057168a9506740501bf9415dd581d0048846131842e31b4d652865f2b1e1cc46",
     "config/GMFE69/path_queuenode.json": "9b4b9f504b06c400ace8b41afa15ba35b006ad95d7c394f190d2e6f343dfcff0",
-    "config/GMFE69/path_restore.json": "d4874b3b18952983e476b0d1d6eea3218826f7e4de43d9db2ef1fadd89f6f8b6",
+    "config/GMFE69/path_restore.json": "e9a51684719082a31dbb56da7cf6d3063829cd4e3fb3cd0760ab654e89b91e22",
     "config/GMFE69/path_service.json": "75d69e5bf39599bb5a861a5da322128b5d876907cdaa791ed2d0c3d2961957bf",
     "config/GMFE69/path_serviceproject.json": "3e07d9e66bccb3990402382d4544dc5040668e4f111b8679a6747f0a578b4f9f",
     "config/GMFE69/path_sort.json": "6eecac91d887c0111611cbd2ac214eb115076fb20fb06438c9f44a5014fa461e",
@@ -26509,8 +26509,8 @@
     {
       "id": "path_restore",
       "category": "reconstructed_game",
-      "functions": 2,
-      "code_bytes": 1224,
+      "functions": 3,
+      "code_bytes": 3520,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -26546,8 +26546,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "80236bdb5f183bfd54069d0be99c393bdadf5ec9daf4a667c1ba0d38ba69a96e",
-      "linked_sha256": "dc802b92c75a246aa08351d5d48c60748a1fc6433af107eb9f8dcc2f792d43b8"
+      "object_sha256": "ea3efe404f47010d9c888f6c5ca7914ac8335637413e3f23e78014c569f2e59a",
+      "linked_sha256": "99b5b03fa68435351de1fd300f0d336c06fce94a87c7e6855ed5eb19f611d371"
     },
     {
       "id": "spkt_tail",
@@ -43084,20 +43084,6 @@
             "size": 1260,
             "kind": "function",
             "name": "DMMorphBlendDisplayLists__FP16DMRenderObject_T",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/path.c [symbol evidence]",
-        "file_record": 187,
-        "file_name": "path.c",
-        "ranges": [
-          {
-            "address": "0x8010ee50",
-            "size": 2296,
-            "kind": "function",
-            "name": "PATHI_eventstart__Fi",
             "evidence": "exception-index"
           }
         ]
