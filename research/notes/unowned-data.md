@@ -193,3 +193,12 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   dmesh, staticmesh ...) come with merges or key-function placement.
 - Literal pools (.sdata2, .rodata @N) of whole-file units stay pooled where the original's order
   isn't reproduced.
+
+- 2026-12-14 cD merge: objcreate.cpp whole (16 units -> `objcreate`, 19,708 B code unchanged; RTTI on, -inline
+  auto,deferred, source in reverse image order). The accessors the headers only declare are defined `inline` in the file
+  instead of `__declspec(weak)`: their copies then come out where the original has them (a weak definition of
+  BSGO_Basic::Destroy made it the key function and its table global). Destroy__10BSGO_BasicFv's copy lies between
+  AllocateAnimatedVolume and DelayDestroyObject: something compiled there and stripped later called it. That is the
+  delayed-destruction helper UpdateObjectCreation and ShutdownObjectCreators inline, now an ordinary function at that
+  place (linker-stripped). The unit owns .rodata 1,241 B, .data 288 B, .sdata 48 B, .sbss 57 B and .sdata2 116 B;
+  research/data/bss/objcreate.cpp removed.
