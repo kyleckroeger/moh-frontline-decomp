@@ -728,7 +728,6 @@
     "location_collision.json",
     "matrix_scale.json",
     "matrix_rotate.json",
-    "quaternion_matrix.json",
     "scene_now.json",
     "Soldier_object_cleanup.json",
     "Soldier_object_attach.json",

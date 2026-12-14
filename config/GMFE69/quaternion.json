@@ -43,19 +43,31 @@
     {
       "name": ".text",
       "address": "0x80091420",
-      "size": 976,
+      "size": 2628,
       "type": 1
     },
     {
       "name": "extab",
       "address": "0x8000c720",
-      "size": 32,
+      "size": 64,
       "type": 1
     },
     {
       "name": "extabindex",
       "address": "0x800137cc",
-      "size": 48,
+      "size": 96,
+      "type": 1
+    },
+    {
+      "name": ".rodata",
+      "address": "0x801766d8",
+      "size": 24,
+      "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x803502a0",
+      "size": 36,
       "type": 1
     }
   ],
@@ -83,9 +95,42 @@
       "address": "0x8009174c",
       "size": 164,
       "binding": 1
+    },
+    {
+      "name": "Slerp__11CQuaternionF11CQuaternion11CQuaternionf",
+      "address": "0x800917f0",
+      "size": 416,
+      "binding": 1
+    },
+    {
+      "name": "SetFromMatrix__11CQuaternionFRC7CMatrix",
+      "address": "0x80091990",
+      "size": 780,
+      "binding": 1
+    },
+    {
+      "name": "GetMatrix__11CQuaternionCFR7CMatrix",
+      "address": "0x80091c9c",
+      "size": 236,
+      "binding": 1
+    },
+    {
+      "name": "Normalize__11CQuaternionFv",
+      "address": "0x80091d88",
+      "size": 200,
+      "binding": 1
+    },
+    {
+      "name": "Set__11CQuaternionFffff",
+      "address": "0x80091e50",
+      "size": 20,
+      "binding": 1
     }
   ],
-  "externals": {},
+  "externals": {
+    "acos": "0x801438e0",
+    "sin": "0x80143790"
+  },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
@@ -93,22 +138,5 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "quaternion.cpp",
-  "original_file_index": 5492,
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 4,
-      "address": "0x803502a0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 4,
-      "size": 4,
-      "address": "0x803502a4"
-    }
-  ]
+  "original_file_index": 5492
 }

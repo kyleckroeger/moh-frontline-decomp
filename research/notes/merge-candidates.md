@@ -49,7 +49,7 @@ Single-row files: the merge is never the blocker, and most of them are already o
 | SND supxalf (no file record) | - | none (5 LANDED 12-14 into supxalf) |
 | font.cpp | 5 | 67 LANDED 12-13 (loop15 mAS) into font_centeredf |
 | matrix.cpp | 7 | none (23 LANDED 12-13, loop15 mAQ) |
-| quaternion.cpp | 2 | 41 (164, 26, NOCOMPILE at HEAD) |
+| quaternion.cpp | 1 (merged 2026-12-14, cleanup cA) | none |
 | bsfile.cpp | 1 | 85 (3,768, 209; 187 interim) |
 
 ## Tools feature that would have opened rank 1 without row 60 (obsolete)
