@@ -1143,3 +1143,7 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   stepped in its own statement (`count++; return count;`) and a bound of `count - 1` leave `addi t,count,0` in the test block: no CTR, and
   the `addi` is removed later, so the test reads like a plain `j < count`. `return count + 1` folds in the IR and gives a CTR loop. The sign in
   the draft was an odd test (`count + 1 == 0`). research/notes/dmmorph-blend-row84.md.
+- **`@N` label gaps tell the inline mode and measure the source** (loop16 nB, row 74). One counter numbers pooled constants, extab and
+  extabindex records, and each inline expansion, branch, loop and by-value copy advances it. A trivial function's gap is 2 under
+  `-inline auto,deferred` and 5 under `auto`, so the original's symbols show which a file used; dmcluster.cpp is deferred. A matched function with
+  a smaller gap than the original's is missing inline calls. research/tools/labels.py, research/notes/dmcluster-hier-row74.md.

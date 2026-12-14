@@ -31,3 +31,43 @@ Defined spellings, all with the same loop:
 | `j ? &low : &high`, a table of two pointers | 124+ | not unrolled the same way |
 
 A defined form would need the array's register result with the original's frame, or `v = &high` without the moved loads.
+
+## Run 9 (loop16 nB, 2026-12-14): still 6, what the original must and can't be
+
+No form landed. The pending unrolled form was checked for the first time beyond the scratch scorer: linked at 0x800f53c0 with the
+original's symbol addresses, all 604 bytes are identical (scratch/loop16/nB/bytes.py; not one_unit). The draft differs in 7 words.
+So the constants (0.0f at 80351190, 7f7fffff at 80351194, ff7fffff at 80351198), their order and every other relocation are right.
+
+**The file was compiled `-inline auto,deferred`, source in reverse order.** The `@N` label gaps say so. Under `auto` a trivial function
+costs 3 labels more; deferred, DMClusterShutdown, DMClusterInit and the static initialiser give the original's gaps exactly
+(2, 3, 2; `auto` gives 5, 7, 2). It changes no code here: 1,302 older variants of this row score the same both ways. It matters for
+a whole-file merge. Tool: research/tools/labels.py.
+
+**The label count measures the source.** Original gaps: DMClusterSkelTraverse 22, this function 59, SynthesizeMatrices 43.
+- SkelTraverse: the landed body gives 19. With the stack calls as nested CMatrixStack inlines (`_dmeshStack->RotateY(0.0f)`, whose
+  body is `Current().RotateY(angle)`, likewise PreTranslate, RotateX, RotateZ) it gives 22 with the same code.
+- SynthesizeMatrices: the landed body gives 21, so about 22 labels of inlines are missing from it. Not looked at.
+- This function: draft 57; draft with one fill helper per bound 59; pending form 67, or 59 with `low.d.v[i]` in the bounds test.
+  The count alone therefore neither proves nor excludes the two-pass loop.
+- Costs measured (deferred): inline call 1, `if` 1, `if/else` 2, loop 2, unrolled two-pass loop 8, by-value CVector3-like copy 3,
+  an inline returning a constant 0.
+
+**`low`, `high` and `pos` are three separate 16-byte objects.** assign_locals_to_memory (0x4f8e60) gives slots in strict size
+passes, so a 32-byte bounds object always lies above the 16-byte `pos`; the original has `pos` above both. One 48-byte object with
+`pos` in it fails too: an address at an offset inside an aggregate is hoisted out of the loop (7 spellings, 139-144), and the
+original recomputes `addi r4,r1,80` in the loop. So `v--`, `v[j]` or a walk over one array or struct can't be the defined form.
+
+**Nor did the original step a pointer with `v = &high`** (the 8 forms). The pointer survives the loop, which puts `low` and `high` in
+the alias set of `*minimum`; every final load then gets an edge to every store (scheduler dump), and the original's
+`lfs x; lfs y; stfs x; lfs z; ...` is impossible. The bounds were accessed directly.
+
+**What is left.** The second `lfs` must not be ready before the first four stores. Two ways:
+1. One register for both constants. Straight-line variables are always split or propagated (self-casts, unions, embedded
+   assignments, one-pass loops, conditionals that fold: about 155 forms, best 6).
+2. A block boundary between the two fills that the pre-allocation merge (0x4ffe20) refuses and that leaves no code. With the
+   peephole off, two plain loops `for (i = 3; i >= 0; i--) low.d.v[i] = FLT_MAX;` do this, but the prologue then differs. The merge refuses
+   on: more than one edge into or out of the block, an instruction flagged 0x100 or 8 (inline asm, some intrinsics, calls), a block flagged
+   0x8000 (asm label), more than 100 instructions. 841 pairs of fill shapes and 98 dead-branch shapes never produced it.
+
+New leads: none of the searches used the reversed whole file as context beyond the label counts, and SynthesizeMatrices' missing labels
+may show a helper that this function shares.
