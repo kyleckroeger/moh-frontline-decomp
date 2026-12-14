@@ -3,7 +3,7 @@
 //
 // From the original: the name, BufferCacheData, their constructors and destructors (mangled names; BufferCacheData's
 // destructor is a weak implicit copy). Inferred: the members and the inline constructor (no symbol; declared inline here
-// and defined by dmmorph.cpp, z3) and GetBuffer (defined by dmmorph_buffers.cpp).
+// and defined by dmmorph.cpp, z3) and GetBuffer (defined by dmmorph.cpp).
 #ifndef GAME_CBLENDBUFFERCACHE_H
 #define GAME_CBLENDBUFFERCACHE_H
 

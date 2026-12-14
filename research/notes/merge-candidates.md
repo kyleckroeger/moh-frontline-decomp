@@ -40,7 +40,7 @@ Single-row files: the merge is never the blocker, and most of them are already o
 | skelblend.cpp | 1 | 65 (1,820, 0: LANDED 12-13 into skelblend) |
 | animtran.cpp | 1 | none (31 LANDED 12-13, loop15 mAS) |
 | salloc.c | 0 | 75 LANDED 12-13 (loop15 mAL): salloc is a whole-file unit. |
-| dmmorph.cpp | 2 | 84 (1,260, 2) |
+| dmmorph.cpp | 1 (merged 2026-12-14, cleanup cA) | none |
 | debug_prof.cpp | 3 | 77 (980, 0: LANDED 12-07 into debug_prof) |
 | ShellMenu.cpp | 39 | none (73 LANDED 12-14 into ShellMenu_dtor) |
 | scene.cpp | 1 | none (MERGED WHOLE 2026-12-14, cD, 32 units -> 1) |
