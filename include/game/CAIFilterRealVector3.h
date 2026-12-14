@@ -8,7 +8,7 @@
 // CVector3Data copy; a CVector3Pair cast pairs them lfd/stfd instead).
 //
 // The base CAIFilterRealPosition (x, y, z) is inferred: no symbol shows it, but matched code passes these vectors
-// where a const CAIFilterRealPosition& is expected (bsbifunc_coverpoint, AIObject_grenadeshot, CoverPoint_collision,
+// where a const CAIFilterRealPosition& is expected (bsbifunc_coverpoint, AIObject_grenadeshot, CoverPoint,
 // AIObject_threat, AIObject_visionseek), as 8 of the 18 views declare it.
 // Inferred, not in any mangled name: the member names (x, y, z, w, as the matched views spell them) and the
 // inline operators and helpers, each in the form of the views that use it (view-only, ruling 11).

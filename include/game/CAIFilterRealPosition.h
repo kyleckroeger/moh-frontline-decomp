@@ -41,7 +41,7 @@ public:
         z = z_;
         return *this;
     }
-    void Set(float nx, float ny, float nz) { x = nx; y = ny; z = nz; }       // inferred from CoverPoint_peek
+    void Set(float nx, float ny, float nz) { x = nx; y = ny; z = nz; }       // inferred from CoverPoint
     CAIFilterRealPosition& operator+=(const CAIFilterRealVector3& v);         // ObstacleAvoidance; CAIFilterRealVector3.h
     CAIFilterRealPosition operator+(const CAIFilterRealVector3& v) const;     // ObstacleAvoidance; CAIFilterRealVector3.h
     float GetDistance(const CAIFilterRealPosition& other) const;             // PathNodeList_closest; CAIFilterRealVector3.h
