@@ -35,7 +35,7 @@ class CCollision;
 #include "game/ISceneNode.h"
 
 
-/* inferred: a 16-byte vector copied as two doubles (as in cdbobject_ctor.cpp) */
+/* inferred: a 16-byte vector copied as two doubles (as in cdbobject.cpp) */
 struct CVector3View {
     double pair[2];
 };

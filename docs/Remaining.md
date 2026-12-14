@@ -267,7 +267,7 @@ are stripped, as in the original. (Strings-only block headers are accepted above
 **Accepted (coordinator ruling 2026-11-13, landed 2026-11-16):** a single fragment that holds its
 class's key function may turn on RTTI and own its file's virtual table and RTTI records (.data,
 .sdata, .rodata, .sdata2) without merging its neighbours, when byte-exact. It is a stepping stone
-toward the whole-file merge (first: cdbobject_dtor.cpp owns `__vt__10CCDBObject`).
+toward the whole-file merge (first: cdbobject.cpp's destructor fragment, merged 2026-12-14).
 
 **Rulings of the 2026-11-17/18 matching run, accepted by the maintainer (2026-11-24):**
 - Accepted: a single-use typed-read inline over an argument slot (`ReadObject(int* p) { return

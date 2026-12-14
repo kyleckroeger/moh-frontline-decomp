@@ -1,6 +1,6 @@
 // A collision database (CDB) file (the level's and each compartment's, loaded from the level
 // big file; compartment_sharedsize.cpp): the on-disc structs, shared by the loader
-// (cdbobject_init.cpp, CCDBObject::Init) and the files that walk the tree
+// (cdbobject.cpp, CCDBObject::Init) and the files that walk the tree
 // (research/notes/disc-formats.md).
 //
 // Byte order: big-endian on the disc. Nothing in the game swaps it.
@@ -17,7 +17,7 @@
 // byte, read as a byte (the walkers); the union keeps both access widths.
 //
 // Names from the symbols: CDB, CDBNode, CDBTri, CDBTriGroup, CDBLeafNode, CDBBranchNode,
-// CDBVector, CDBMaterial (the offsetPtr instantiations in cdbobject_offsetptr.cpp). Field names
+// CDBVector, CDBMaterial (the offsetPtr instantiations in cdbobject.cpp). Field names
 // are inferred.
 #ifndef GAME_CDBFILE_H
 #define GAME_CDBFILE_H

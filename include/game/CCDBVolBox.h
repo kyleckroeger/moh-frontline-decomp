@@ -1,5 +1,5 @@
 // CCDBVolBox: a box volume built from a collision-database box record (cdbgeom.cpp), shared by that file and
-// the files that use it (cdbobject_leaf, cdbobject_intersect).
+// cdbobject.cpp, which uses it.
 //
 // From the original: the constructor from a CDBBox (__ct__10CCDBVolBoxFRC6CDBBox), the destructor, and the
 // TestCollision overrides of its table (__vt__10CCDBVolBox, 0x80183978): every one of CVolBox's TestCollision

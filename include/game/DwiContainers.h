@@ -339,7 +339,7 @@ public:
         m_owned = true;
     }
     // Non-const as the original's mangled names show (begin__Q23dwi18fast_vec<P6CLight>Fv); the const pair serves
-    // cdbobject_trigroups, which walks a const fast_vec&.
+    // cdbobject, which walks a const fast_vec&.
     T* begin() { return m_data; }
     T* end() { return m_data + m_size; }
     const T* begin() const { return m_data; }

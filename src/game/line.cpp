@@ -2,7 +2,7 @@
 // whether the squared length of the direction (computed once and cached with
 // its flag) is below 1e-12 (an entry of the file's .sdata2 pool). CLine3 is
 // named by the mangled symbols; the layout (start, end and direction vectors,
-// then the cached values and flags) is the view used in cdbobject_line.cpp,
+// then the cached values and flags) is the view used in cdbobject.cpp,
 // and the caching inline is inferred.
 // CLine3::GetSquaredDistanceBetweenSegments follows the well-known
 // segment-to-segment squared distance (Eberly's SqrDistance); local names

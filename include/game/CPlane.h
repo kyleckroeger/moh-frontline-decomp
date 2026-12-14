@@ -25,7 +25,7 @@ public:
     // View-only (no symbol; ruling 11): a disc-file plane (CDBFile.h); declared inline, defined by the
     // units that build one (decision (z3)).
     inline CPlane(const struct CDBPlane&);
-    // View-only (ruling 11): signed distance of v from the plane; inferred from cdbobject_intersect/_leaf.
+    // View-only (ruling 11): signed distance of v from the plane; inferred from cdbobject.
     float Dist(const CVector3& v) const { return m_normal.d.v[0] * v.d.v[0] + m_normal.d.v[1] * v.d.v[1] + m_normal.d.v[2] * v.d.v[2] - m_d; }
     // View-only (ruling 11): the same distance through Dot on a copy of p; name and form inferred from box_visibility.
     float GetDistance(CVector3 p) const { return m_normal.Dot(p) - m_d; }

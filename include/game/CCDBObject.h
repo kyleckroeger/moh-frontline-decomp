@@ -6,11 +6,11 @@
 // stay IVolume's). The CCDBObject, CWorldVolume, CVector3, CPlane and CTriangle tests are weak copies returning
 // false (inline here, as cdbobject.cpp places them); the other tests, GetExtents, the destructor, both
 // constructors, Init, DisablePassThru and GetIntersectingTris are out of line (cdbobject*.cpp). The two node
-// test templates are declared only: their instances are weak, defined by cdbobject_trigroups/cdbobject_leaf
+// test templates are declared only: their instances are weak, defined by cdbobject.cpp
 // (TestCDBBranchNodeCollision<CLine3> is global). Member functions and parameter types from the mangled
 // names, result types from the defining fragments.
 //
-// Inferred, not in any mangled name: the member names (cdbobject_init's: the database at +4 and its extents
+// Inferred, not in any mangled name: the member names (Init's: the database at +4 and its extents
 // at +8/+0x18). 0x28 bytes.
 #ifndef GAME_CCDBOBJECT_H
 #define GAME_CCDBOBJECT_H

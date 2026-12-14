@@ -24,7 +24,7 @@ Ranked by units.
 | EA sound banks (patches, samples) | sbadd.c SNDbankadd, sbasync.c | BANKVER5 header, self-relative patch table; SNDBANKSLOT (run time); SNDIPATCHHEADER (parsed timbre) | 17 / 16 | **game/SNDBank.h (dB5)** | none (patch offsets self-relative, added on use) | BE, raw (EA) |
 | weapon parameters | weaponfactory.cpp | weapon property records | 18 / 14 | **game/WeaponProperties.h (done)** | +0x28 mesh, +0x40 sprite (run-time pointers the game writes) | LE, swapped (27 ChangeEndian) |
 | shape files (decal, skybox, particles) | texture_load.cpp, decal, skybox | ShapeFile | 17 / 4 | **game/ShapeFile.h (done; texture image CTextureRecord, ruling 8)** | first shape at +0x14, added on use | BE, raw |
-| collision database (CDB) | compartment_sharedsize.cpp, cdbobject_init.cpp, cdbobject_offsetptr.cpp | CDB, groups, leaves, branches, tris | 11 / 11 | **game/CDBFile.h (done)** | 12+7 offsetPtr | BE, raw |
+| collision database (CDB) | compartment_sharedsize.cpp, cdbobject.cpp | CDB, groups, leaves, branches, tris | 11 / 11 | **game/CDBFile.h (done)** | 12+7 offsetPtr | BE, raw |
 | fonts (.gfn) | font.cpp (CFont), MakeFont | FONT, FONTCHAR | 10 / 7 | **game/FontFile.h (done; all 7 views, dB4)** | shape offset (+0x1c, added on use); CFont slot +0x70 | BE, raw |
 | skeleton | skeleton.cpp CharRelocateSkeleton | CharSkel_t, joints, hierarchy | 9 / 4 | **game/CharSkel.h (done)** | joint, hierarchy, bone pointers | LE, swapped |
 | prop BSP tree | propdat.cpp LoadPropBSPTree | PBSPHeader, nodes, leaves | 8 / 5 | **game/PropBSP.h (done)** | node/leaf links, 5 leaf lists | LE, swapped |
@@ -225,8 +225,7 @@ them); every stored offset `GAME_PTR32`; byte order documented (big-endian, neve
 group's word at +16 is its triangle count, negated while marked (four units called it `m_mark`,
 the loader `m_count`; one name now).
 
-- Loader cdbobject_init.cpp (`base = GAME_ADDR32(m_db)`), and cdbobject_leaf, cdbobject_intersect,
-  cdbobject_trigroups, cdbobject_line, cdbobject_csg, cdbgeom, surfacetype (the
+- Loader cdbobject.cpp (`base = GAME_ADDR32(m_db)`; its other tests walk the tree), cdbgeom, surfacetype (the
   material record, its `SurfaceTypeEntryView`, is now the unit's `CDBMaterial`): 8 units, all
   VERIFIED. PC-only spellings that keep the bytes: node children cast through `(CDBNode*)` before
   the derived cast, triangle iterators typed `GAME_PTR32(CDBTri) const*`.
@@ -235,8 +234,7 @@ the loader `m_count`; one name now).
   11-bit texture-swap index, 10 bits; compartment_fastvec_tri reads it as a word) and `m_bytes`
   (`CDBTriFlags`: two bytes, then in the byte at +14 the index's low six bits, `m_passThru`,
   `m_noLine`; the walkers read it as a byte). The union keeps both access widths (a single
-  word bit-field would turn the walkers' `lbz` into `lwz`). cdbobject_init, cdbobject_leaf,
-  cdbobject_intersect, cdbobject_trigroups, cdbgeom and
+  word bit-field would turn the walkers' `lbz` into `lwz`). cdbobject, cdbgeom and
   compartment_fastvec_tri dropped their views (triangle_line's `m_flag1..7` were unused; its
   `m_flag1` is `m_passThru`). All 10 CDBFile.h users VERIFIED; PC errors unchanged or fewer.
   The CDB format is now fully on the header.
@@ -850,14 +848,14 @@ side array, or resolve the meshes before storing).
 ### offsetPtr bodies (every copy), 2026-12-06 [port dA2]
 
 The six definitions of the relocation template `offsetPtr(T*& pointer, int base)`
-(cdbobject_offsetptr, compartment_offsetptr, staticmesh, propdat, texpack, soundtable) now read
+(cdbobject, compartment_offsetptr, staticmesh, propdat, texpack, soundtable) now read
 `pointer = GAME_FROM_ADDR32(T, GAME_ADDR32(pointer) + base)` (was
 `reinterpret_cast<T*>(reinterpret_cast<int>(pointer) + base)`; the same on the GameCube, all six
 VERIFIED). On the PC a `GAME_PTR32` field goes to the port's `pc::offsetPtr(Ptr32<T>&, int)`;
 this body serves the callers that relocate a local pointer copied out of a field
 (propdat's particle and light tables): once that field is `GAME_PTR32` (propdat's BPD views
 are not yet), the local holds `fromAddr32(offset)` and `GAME_ADDR32` gives the offset back
-before the base is added. PC errors: cdbobject_offsetptr
+before the base is added. PC errors: cdbobject
 7 -> 0, compartment_offsetptr 9 -> 0, propdat 37 -> 31.
 
 ### Little-endian swaps skipped on the PC (every file), 2026-12-06 [port dA2]
