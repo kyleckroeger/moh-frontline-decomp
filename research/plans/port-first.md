@@ -1278,3 +1278,9 @@ mAS done 12-13: rows 67 and 31 _AnimTranDoTransition (1,740 B, 6e847f73) LANDED 
      compiler and about 130 plainer spellings failed. Leaning: decline for now, keep the 2-line draft.
 mAT takes the slot: row 92 DrawFragCount again, with row 79's finding as the new idea (a getter's pointer put in a named local and
 passed by value to an inline is numbered with the inline's locals), then row 5.
+
+mAT done 12-13: row 92 DrawFragCount (2,212 B) LANDED (50dca2ae, into UserInterface_score) -> 99.27%; row 5 stays 1, parked.
+mAQ: row 74 DMClusterSkelTraverseHeirarchy at 0 in the scratch harness, held for a ruling (71309318).
+(fk) QUESTION for the maintainer, row 74 (604 B): exact when one float bound is set in a two-pass loop the compiler fully
+     unrolls (research/notes/dmcluster-hier-row74.md; pending/DMClusterSkelTraverseHeirarchy.unrolled.cpp).
+Only mAQ is still running (rows 23, 82, 89); the run wraps up after it.
