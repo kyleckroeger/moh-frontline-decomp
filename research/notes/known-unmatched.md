@@ -162,6 +162,7 @@ In each of these the original keeps a variable, copy or instruction that our sou
 - **Sources:** scratch/loop8/tB/notes.md, scratch/loop6/cC2/notes.md, scratch/loop4/tr3/notes.md.
 
 ### 82 CScene::SweepAllExtents (scene.cpp, 800 B)
+- **LANDED 2026-12-14** into unit scene_sweepall; research/notes/sweepallextents-row82.md. The text below is history.
 - **0 form held for a ruling (2026-12-13, loop15 mAQ):** research/drafts/pending/SweepAllExtents.onepass.cpp scores 0 in the harness with one-pass loops on three timer starts; research/notes/sweepallextents-row82.md.
 - **Score:** 185 (blind 178), research/drafts/SweepAllExtents.800d8bac.cpp.
 - **Why:** Everything matches except the profiling timers.

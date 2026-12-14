@@ -32,8 +32,8 @@ Single-row files: the merge is never the blocker, and most of them are already o
 | File | Units | Row (B, score today) |
 | --- | ---: | --- |
 | cdbgeom.cpp | 9 | 32 (3,856, 0: LANDED 12-13 into cdbgeom_volbox_line) |
-| cdbobject.cpp | 13 | 6 (2,696, 1, NOCOMPILE at HEAD) |
-| box.cpp | 13 | 45 (2,308, 86) |
+| cdbobject.cpp | 11 | none (6 LANDED 12-14 into cdbobject_line) |
+| box.cpp | 13 | none (45 LANDED 12-14 into box_dispatch) |
 | UserInterface.cpp | 14 | none (92 LANDED 12-13, loop15 mAT) |
 | capsule.cpp | 6 | 66 (2,092, 194) |
 | PathNodeList.cpp | 5 | none (79 LANDED 12-13, loop15 mAQ) |
@@ -42,8 +42,8 @@ Single-row files: the merge is never the blocker, and most of them are already o
 | salloc.c | 0 | 75 LANDED 12-13 (loop15 mAL): salloc is a whole-file unit. |
 | dmmorph.cpp | 2 | 84 (1,260, 2) |
 | debug_prof.cpp | 3 | 77 (980, 0: LANDED 12-07 into debug_prof) |
-| ShellMenu.cpp | 39 | 73 (860, 16) |
-| scene.cpp | 31 | 82 (800, 176 today with length -9, 185 in the queue) |
+| ShellMenu.cpp | 39 | none (73 LANDED 12-14 into ShellMenu_dtor) |
+| scene.cpp | 32 | none (82 LANDED 12-14, unit scene_sweepall) |
 | aramalloc.cpp | 0 | 26 LANDED 12-13 (loop15 mAP): aramalloc is a whole-file unit. |
 | swvideodisplaylist.cpp | 2 | 44 (620, 6) |
 | SND supxalf (no file record) | - | 5 (508, 1) |
@@ -104,7 +104,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 | 76 | CreateDumpObject | 1,640 | objcreate.cpp | 0 | - | LANDED 12-13 (loop15 mAN) into unit objcreate_dump. |
 | 77 | PROFILE_UPDATE | 980 | debug_prof.cpp | 0 | C | LANDED 12-07 (loop13 mAC) into unit debug_prof. |
 | 79 | CPathNodeList ctor | 1,916 | PathNodeList.cpp | 0 | - | LANDED 12-13 (loop15 mAQ) into unit PathNodeList_closest. |
-| 82 | CScene::SweepAllExtents | 800 | scene.cpp | 185 | C | Profiling timers. A 0 form (one-pass timer loops) is in research/drafts/pending and waits for a ruling. |
+| 82 | CScene::SweepAllExtents | 800 | scene.cpp | 0 | - | LANDED 2026-12-14 into unit scene_sweepall. |
 | 84 | DMMorphBlendDisplayLists | 1,260 | dmmorph.cpp | 2 | S | Non-CTR counted loop with `cmplw j,count; blt`; exact form waits for a ruling (u64 cast). |
 | 85 | BSFileReadClass | 3,768 | bsfile.cpp | 209 | C | `count` as a memory object (inline-region slot). |
 | 86 | CParticleSystem::RenderSystem | 4,532 | particlesystem.cpp | 0 | - | LANDED 12-13 (loop15 mAM), unit particlesystem_render. |

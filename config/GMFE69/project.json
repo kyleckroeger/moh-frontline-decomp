@@ -940,7 +940,8 @@
     "random.json",
     "box_extents.json",
     "compartment.json",
-    "particlesystem_render.json"
+    "particlesystem_render.json",
+    "scene_sweepall.json"
   ],
   "progress": {
     "code_bytes": 1414572,

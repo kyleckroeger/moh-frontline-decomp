@@ -59,6 +59,10 @@ public:
         m_node = m_node->m_next;
         return *this;
     }
+    list_iter& operator--() {
+        m_node = m_node->m_prev;
+        return *this;
+    }
     bool operator!=(const list_iter& other) const { return m_node != other.m_node; }
 
     list_node<T>* m_node;
@@ -223,6 +227,9 @@ public:
             other.m_head.m_prev = &other.m_head;
         }
     }
+    // An insertion sort; no symbol, name and body inferred from scene_sweepall, which inlines and defines it
+    // (decision (z3)).
+    inline void sort();
     void reserve(int capacity, char* name) {
         if (capacity > m_capacity) {
             list<T> grown(capacity, begin(), end(), name);

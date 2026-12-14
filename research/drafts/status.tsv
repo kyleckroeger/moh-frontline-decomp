@@ -2,5 +2,4 @@ status	similarity	offsets	lines	size	function	calls_same	missing	extra	draft	pro
 consistent	1.000	1.000	1	508	SFILTER_unpackxalf__FPviPvPvi	True	0	0	research/drafts/SFILTER_unpackxalf.80164370.cpp	route_xalf_1_2@6a3d204d
 consistent	0.980	0.947	6	400	DisplayHint__Fv	True	0	0	research/drafts/DisplayHint.8001e0f8.cpp	route_quit_1_2@eb161c84
 consistent	0.993	1.000	6	604	DMClusterSkelTraverseHeirarchy__FP13CharOrient3_tP10CharSkel_tP7CMatrixP8CVector3P8CVector3	True	0	0	research/drafts/DMClusterSkelTraverseHeirarchy.800f53c0.cpp	m1_opening@6b38912f
-consistent	0.967	1.000	185	800	SweepAllExtents__6CSceneFv	True	0	0	research/drafts/SweepAllExtents.800d8bac.cpp	m1_opening@e741746e
 consistent	0.905	1.000	2	1260	DMMorphBlendDisplayLists__FP16DMRenderObject_T	True	0	0	research/drafts/DMMorphBlendDisplayLists.800f712c.cpp	m1_opening@0615d2d0

@@ -81,10 +81,15 @@ public:
     struct SExtentData {
         ISceneNode* node;
         bool start;
-        unsigned char unknown5[11];
+        unsigned char unknown5[3];
+        float value;                   // the sort key (SweepAllExtents)
+        unsigned char unknown0c[4];
     };
     struct SExtent : SExtentData {
         SExtent() {}
+        // The sweep order: by value, a start before an end at the same value. Inferred (no symbol), defined by
+        // scene_sweepall, whose list sort inlines it (decision (z3)).
+        inline bool operator<(const SExtent&) const;
     };
 
     ISceneNode() : m_scenePrev(0), m_sceneNext(0), m_extentMinX(0), m_extentMaxX(0), m_extentMinY(0), m_extentMaxY(0), data1c(0), data20(0) {}

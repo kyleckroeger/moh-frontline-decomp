@@ -1,15 +1,12 @@
-# Row 82 CScene::SweepAllExtents (scene.cpp, 0x800d8bac, 800 B): a 0 form, not landed
+# Row 82 CScene::SweepAllExtents (scene.cpp, 0x800d8bac, 800 B): LANDED 2026-12-14 into unit scene_sweepall
 
-2026-12-13, loop15 mAQ. 185 -> 0 in the harness (200 of 200 instructions). The source is
-research/drafts/pending/SweepAllExtents.onepass.cpp. The draft in research/drafts stays at 185. It has not been compiled
-inside a unit.
+Found by loop15 mAQ (2026-12-13), 185 -> 0; the maintainer accepted the one-pass timer loops on 2026-12-14. The loops are
+`for (int k = 0; k < 1; k++) t0 -= OSGetTick();`. They give exactly the original's three dead `neg`s in r29-r31 and its 32-byte
+frame, so the draft's invented `volatile long pad[4]` is gone.
 
-**Question for the maintainer:** are one-pass loops (`for (int k = 0; k < 1; k++) t0 -= OSGetTick();`) around a profiling
-timer acceptable? It is the same question as for TestCDBBranchNodeCollision (testcdb-line-row6.md).
-
-- For: they give exactly the original's three dead `neg`s in r29-r31 and its 32-byte frame, so the draft's invented
-  `volatile long pad[4]` goes away. A timer macro with a loop in it would expand like this.
-- Against: the loops do nothing, nothing reads the timers, and no symbol or string points to such a macro.
+The unit uses the shared headers. ISceneNode.h's SExtentData got `value` at +8 (the sort key) and DwiContainers.h a declared
+`list<T>::sort()` and `list_iter::operator--`; the unit defines the sort and SExtent's `operator<`. All 231 users of the two
+headers stayed VERIFIED (header_change.py).
 
 ## What the score needs
 - **Timers:** three `long` locals declared t0, t2, t1. The loops are needed on the three second-half starts (`-=`) only. On

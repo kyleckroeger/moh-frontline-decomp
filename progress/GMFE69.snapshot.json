@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1410828,
+    "matching_code_bytes": 1411628,
     "total_executable_code_bytes": 1414572,
-    "percent": 99.7353263036452,
+    "percent": 99.79188051226802,
     "categories": {
-      "reconstructed_game": 1174068,
+      "reconstructed_game": 1174868,
       "restored_library": 236760
     },
-    "matching_functions": 5004
+    "matching_functions": 5005
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -834,6 +834,7 @@
     "src/game/scene_rmextents.cpp": "6bc8505073f8f1836a4e5fcb047ac2b84d206255db0d0039b25c1f50b3ef154f",
     "src/game/scene_shutdown.cpp": "85f0992380b3d5370565ae2c23f495f4a2c7f821cc5a00294db86a8a6a91546c",
     "src/game/scene_sort.cpp": "33a7ac7e0c7daa369e1f803ccf97e307abc24255c17a6c48f820534e4cc528b6",
+    "src/game/scene_sweepall.cpp": "4576fd9b989c585f145f0f9fa8abd2e953a2d85ebb2479d335fa0add67044c6c",
     "src/game/scene_update.cpp": "57d64305a6cc70343716f34efea9dacc63d6d31fb03d8932ce20ed946fe0a97a",
     "src/game/scene_vec_begin.cpp": "c7a888e91c2e84978242c0da156d361cc73fd5df2ee0afb839cc5a9690276701",
     "src/game/scene_vec_dtor.cpp": "2c603aab8f788200429cc6689ded61c0d12f1bc5b0787ff2a4721996191d7886",
@@ -1365,7 +1366,7 @@
     "include/game/Cheats.h": "7bbe867717c6ed9ce5b59f299df23913638214e498588ebedae3f9a8853c54b1",
     "include/game/CoverPointTypes.h": "4daa4322f5f2346a168caca29072d5e1ccff05a0723bbdc2da532b5417c436c9",
     "include/game/DMRender.h": "8f716c0e316faa32e8d330e381bd4b7e119480e0a9266e535ce082a42bb3bff6",
-    "include/game/DwiContainers.h": "8fabab8653a9a3bc6661ea54ae171832e91e7b952b149fd5d5df7f5508c948e4",
+    "include/game/DwiContainers.h": "04f709880caf585970a098d2c2f3e12302698c7b616311385ce66b9bde8986c5",
     "include/game/DwiHashMap.h": "1f710534e1a17f46b29735bce07a41849c0a386055696f9c8a5229061d8cf55c",
     "include/game/FontFile.h": "04af3fd21aa0a58e28df13cf74e38e0eaeb06f90774129d0653b28ee369a69e3",
     "include/game/GameAddr.h": "ae80091641e996fa11f333d54e3aa6107f993e2eb6900dcd7d8d10bacd2b274b",
@@ -1373,7 +1374,7 @@
     "include/game/GameVarargs.h": "87b0be0bb46e523319836faa625e8921a5ebeaf4815deac7eb52436abbbb52f5",
     "include/game/GermanCreationEntry.h": "49f62309f0e46a771007c5bef0aab87d6c52e43e5c7d521c02804101010871f5",
     "include/game/IMovingSceneNode.h": "24397129e5a00578381b70aca371a95dd81cc21d0aba06746fc106ac0c41d604",
-    "include/game/ISceneNode.h": "2a6146b4572c7ecc6104f463de0bc048124ee6f6c126938109f7b6a21daff4a5",
+    "include/game/ISceneNode.h": "923c49ae809a05dec3117733a33be13e0e47fdaac549f2efdc96ffdef61a5a15",
     "include/game/IStudio.h": "1aa9c98904d7f68db43b55ce2c0c8ef9fbe69f0c09f676107c5e42362cbd9eb1",
     "include/game/IVisitor.h": "a858f1f0f780d9ba89be0d3cc29406749581979229682d3a3dd0957b9ed0cf4b",
     "include/game/IVolume.h": "a813da6794438f6a6bac38379ed166e2e266f9674fc249db1b8c67c30bdba1c0",
@@ -2220,7 +2221,7 @@
     "config/GMFE69/printf.json": "99130232b41dba4e0aa3f60aeb58e6020463cc30757edc204a72c608f46a890d",
     "config/GMFE69/printn3.json": "cab8af30809cb71ace2753baba7a1300967611d1346efbe0c3e6ac2390b6dc74",
     "config/GMFE69/printstr.json": "783fe152d9472d26e96454f32396a50b3c1b33c08d19023dd8d00802b93c96ef",
-    "config/GMFE69/project.json": "1f7072aa7ee05f83142d3e4f8346fff4a39c6514d6af4ecffbdde843961acef3",
+    "config/GMFE69/project.json": "2d0dfc3b62cc750e40b98142a44078815f8bb01bb64727e45e516138743773af",
     "config/GMFE69/projectilebullet.json": "4c5ec35286b1c47d16ef80d187fda87a84f18be74c94b40637f2253494cc9786",
     "config/GMFE69/propdat.json": "7bc8d979b82fcc34f2986ffc2ab446bec7573ae27156c56de0d73f061b0698de",
     "config/GMFE69/proxtrig_leafs.json": "c748f8cad91fc0c1d560bdf24f7603f25d24d8648c234abe4d37ea54709f7c3a",
@@ -2302,6 +2303,7 @@
     "config/GMFE69/scene_rmextents.json": "9a6402424ea641f4582275519cdff20ed333b617bf94f911adba383f9a0286f6",
     "config/GMFE69/scene_shutdown.json": "79317fa31bae434d94dcc38286d471521a32e29fe5853c286cd15f08067a9298",
     "config/GMFE69/scene_sort.json": "45b9cfe60d0cd80cf4d95925a89a8be688589d3bdc778bb4e0dba357b16931ae",
+    "config/GMFE69/scene_sweepall.json": "61e253fbb02b7c4d40edf3036f20d53876712c96a55896a5bbf876ea86a385ec",
     "config/GMFE69/scene_update.json": "7bca832026587815ff169330317dfb9f62a03dfb174274842dcb1ff0473c7a2c",
     "config/GMFE69/scene_vec_begin.json": "1c01541ea39af962777ba76d237743bc40b6c08bf025f59f2800ccfeeae5d923",
     "config/GMFE69/scene_vec_dtor.json": "7408f218a5b6eae9506915446405f09b549883165fcb27fb96c85e1ad7754d7c",
@@ -42726,6 +42728,47 @@
       "discarded_functions": [],
       "object_sha256": "8046dede483a8c0e1502a34695e6054bf5cf0486a44bc104a7a1b252ed8a8d57",
       "linked_sha256": "4d3c50fa502488fc8a5cb47d4d8da2f32c97619714df622b30d4cde4f0bf6ad5"
+    },
+    {
+      "id": "scene_sweepall",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 800,
+      "compiler_family": "GC",
+      "compiler_version": "1.3.2",
+      "compiler_flags": [
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "on",
+        "-O4,p",
+        "-inline",
+        "deferred,auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "inline_max_total_size(6300)",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-str",
+        "reuse,readonly",
+        "-use_lmw_stmw",
+        "on",
+        "-fp_contract",
+        "on"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "847ba7c1cb92f4acace253db8b604ea7eb5cbbc956e4a09bfb5e3fa09eca3c5b",
+      "linked_sha256": "3d1589510cba7fb2cdbf7e24854b96dbb9d30913c645584cf53ae7010e2c30f6"
     }
   ],
   "code_map": {
@@ -42753,20 +42796,6 @@
             "size": 400,
             "kind": "function",
             "name": "DisplayHint__Fv",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/scene.cpp [symbol evidence]",
-        "file_record": 144,
-        "file_name": "scene.cpp",
-        "ranges": [
-          {
-            "address": "0x800d8bac",
-            "size": 800,
-            "kind": "function",
-            "name": "SweepAllExtents__6CSceneFv",
             "evidence": "exception-index"
           }
         ]
