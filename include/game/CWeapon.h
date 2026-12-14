@@ -61,8 +61,8 @@ public:
     CSprite* GetBulletSprite() const;      // the player's GetBulletSprite returns it as a CSprite* (player_weapon)
     void Shutdown();
     void Init(EWeaponTypes, WeaponProperties_struct*, ISceneNode*, short);
-    int GetType() { return m_type; }               // name inferred from player_weapon_drawenabled
-    bool CanAddAmo() { return (unsigned int)m_properties->maxReserve > (unsigned int)m_reserve; } // name inferred from player_weapon_drawenabled
+    int GetType() { return m_type; }               // name inferred from player_weapon_object
+    bool CanAddAmo() { return (unsigned int)m_properties->maxReserve > (unsigned int)m_reserve; } // name inferred from player_weapon_object
     void ClearReloading() { reloading = 0; }        // name inferred from bsbifunc_reload
     CStaticObject* GetMuzzleFlash() { return m_muzzleFlash; }   // name inferred from Tank_object
 

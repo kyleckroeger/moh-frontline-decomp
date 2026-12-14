@@ -4,12 +4,11 @@
 // From the original: __RTTI__19CPlayerWeaponObject and __vt__19CPlayerWeaponObject: CAnimObject's 80 slots
 // with the destructor, Destroy, BeginUpdate, AttemptUpdate, CommitUpdate, Draw, IsVisible, IsDrawEnabled,
 // GetScriptObject, AsPlayerWeaponObject and Init overridden (no new slots). GetScriptObject, both
-// AsPlayerWeaponObject and Init() are weak in the original, placed by player_weapon_object_head: only declared
-// here, that fragment defines them __declspec(weak) (decision (y)); every other member is out of line
+// AsPlayerWeaponObject and Init() are weak in the original, placed by player_weapon_object: only declared
+// here, that file defines them __declspec(weak) (decision (y)); every other member is out of line
 // (player_weapon*.cpp). Member functions and parameter types from the mangled names, result types from the defining
 // fragments. IsVisible is declared first, so it is the key function: the table (0x80187ee8) lies in
-// player_weapon_object.cpp's .data, before player_weapon_object_init's, and player_weapon_object_head, the file's
-// first fragment, defines IsVisible and emits the table with its RTTI records (decision (ar)).
+// player_weapon_object.cpp's .data, which defines IsVisible and emits the table with its RTTI records (decision (ar)).
 //
 // Inferred, not in any mangled name: the data members from +0x30e0, named as most matched views name them
 // (offsets are what they agree on; the weapon name's length is bounded by the flags at +0x31d2), the flag
@@ -69,7 +68,7 @@ public:
     CSprite* m_scopeSprite;
     CSprite* m_scopeSprite2;
     CSprite* m_crosshair;                   // +0x30f0
-    unsigned int m_unknown30f4;             // unsigned: BeginUpdate tests it with cmplwi (player_weapon_object_init)
+    unsigned int m_unknown30f4;             // unsigned: BeginUpdate tests it with cmplwi (player_weapon_object)
     CVector3 m_offset;                      // +0x30f8
     float m_rotation[3];                    // +0x3108
     unsigned char unknown3114[4];
@@ -87,7 +86,7 @@ public:
     float m_flashAngle;
     long m_flashEffect;                     // +0x31a0
     unsigned char unknown31a4[4];
-    unsigned long m_attachNode;             // the "Fire" bone; unsigned long: the attach-point search's index (player_weapon_object_init)
+    unsigned long m_attachNode;             // the "Fire" bone; unsigned long: the attach-point search's index (player_weapon_object)
     int m_zoomType;
     int m_state;                            // +0x31b0
     char m_weaponName[30];

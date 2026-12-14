@@ -1,7 +1,7 @@
 // A texture pack file (a level's or an object's textures, loaded from the repository and
 // constructed in place: `new (file) CTexturePack`, AnimObjFactory.cpp): the pack header, shared by
 // the loader (texpack.cpp, the constructor and FindTexture) and its users (AnimObjFactory, dmesh,
-// player_weapon_object_head) (research/notes/disc-formats.md).
+// player_weapon_object) (research/notes/disc-formats.md).
 //
 // Byte order: big-endian on the disc. Nothing in the game swaps it.
 //

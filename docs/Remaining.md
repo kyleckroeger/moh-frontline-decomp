@@ -198,7 +198,7 @@ gives the original's code with the file's one handle check.
 - A written-out cross product helper with a named local (UpdateAnimation's `UpCross`) in place of the header's Cross,
   and moving that unit's free `operator*(float, const CVector3&)` / `SetNegative` into include/game/CVector3.h after a
   header trial over every user. DONE 2026-12-05: header trial over all 218 units reaching CVector3.h, all kept;
-  `SetNegative` is a member, the free `operator*` sits after the class; player_crouch's and player_weapon_object_head's
+  `SetNegative` is a member, the free `operator*` sits after the class; player_crouch's and player_weapon_object's
   own copies removed.
 - `#pragma inline_max_size(n)` / `inline_max_total_size`, as the accepted dont_inline/auto_inline pragmas.
 - The `GelziabarStone : dwi::IVisitor<ISceneNode>` stub in player.cpp, attested only by its RTTI name strings, as a

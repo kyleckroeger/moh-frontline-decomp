@@ -108,7 +108,7 @@ struct TLTLevelResource {
     TLTFloatPair fogFar;
     TLTPair clearColor[3];                     // +0xb8
     TLTPair pairsd0[2];
-    TLTStringPair texturePack;                 // +0xe0 (AnimObjFactory, player_weapon_object_head)
+    TLTStringPair texturePack;                 // +0xe0 (AnimObjFactory, player_weapon_object)
     TLTPair ambientColor[3];                   // +0xe8
     TLTFloatPair ambientIntensity;
     TLTLightPairs lights[3];                   // +0x108
