@@ -3379,3 +3379,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-14 [coordinator] row 82 CScene::SweepAllExtents (800 B) LANDED as unit scene_sweepall on the shared headers, after the ruling on one-pass timer loops.
 - 2026-12-14 [loop16 nD] row 5 SFILTER_unpackxalf (508 B) is code-exact with two floats of room in front of discard (decodexac stores its history there); waits for a ruling (research/notes/unpackxalf-row5.md); nothing landed.
 - 2026-12-14 [loop16 nC] row 51 DisplayHint (400 B) LANDED as unit bsbifunc_displayhint, 6 -> 0 without the declined loop: the hint row is walked with `texts = slot++` and `*++slot`; an increment whose value is used is not folded by the IR (matching-rules.md).
+- 2026-12-14 [coordinator] row 5 SFILTER_unpackxalf (508 B) LANDED into supxalf (found by nD) after the ruling on the two-sample room in front of discard.

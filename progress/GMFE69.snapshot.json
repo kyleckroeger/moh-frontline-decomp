@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1412028,
+    "matching_code_bytes": 1412536,
     "total_executable_code_bytes": 1414572,
-    "percent": 99.82015761657944,
+    "percent": 99.85606953905493,
     "categories": {
-      "reconstructed_game": 1175268,
+      "reconstructed_game": 1175776,
       "restored_library": 236760
     },
-    "matching_functions": 5006
+    "matching_functions": 5007
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -338,7 +338,7 @@
     "src/ea/supmutpf.c": "7866df8fcc9a8a35705e2ffc9c1b566f7d0ec12900ca6e5f7f83acc9c8f0854e",
     "src/ea/suppf.c": "8b7a849da40a4b7f11f438a10e331fd9ee368139d8419d818ecb789219a2b7cf",
     "src/ea/supxaf.cpp": "a986d6f4b93ac6102818323fe1ae787ffc8fe92a9e2f16a8b7ad01546d58159a",
-    "src/ea/supxalf.cpp": "219c6a2b342a03647116cbf400a132c5d69b5d3f7b17d5676e519410962a92f3",
+    "src/ea/supxalf.cpp": "e8832866be41fb6ae91155937a1543df3a450f827cee4415e6d7051078a2dba9",
     "src/ea/supxapf.cpp": "27fb1b8932a5635f57b548f6f1c025edd7dbac066527ec1c1f7adb70c597f9af",
     "src/ea/susercb.c": "70b4d2a9a5349107f35a9aa369dff7be0ad11f248a39156d4d51e5de5a2e6dce",
     "src/ea/svol.c": "dabcc2146bc3fa483578622427735a10cd4f30225e656a9b6082e1a912134db4",
@@ -2464,7 +2464,7 @@
     "config/GMFE69/suppf.json": "21c4b8c1c272385cc4bfb7064f50cb3a07523349e74c3ca2ea38e1460277c66f",
     "config/GMFE69/support.json": "014f1c3aec580aa2d91599177719b484ad1f2ff4652f37496e1f5aaac5f2dc10",
     "config/GMFE69/supxaf.json": "6b4995dece60eb5d6c52266733e4decb5175ac79eacc83dd545c5c177ca3b470",
-    "config/GMFE69/supxalf.json": "23e45edf2706b4b3627c4c06c44e25978a04d3a48b236edc4266ee336e07ff76",
+    "config/GMFE69/supxalf.json": "e761c62df81c916483ac51efb6b0b7a9fc352c467e1208a28498234bd5e34cc4",
     "config/GMFE69/supxapf.json": "ecd385d16b4fb6c0b93e006f540ad7f5ce4ed8b17f94697a77b78b4d3afa848e",
     "config/GMFE69/surfacetype.json": "d65efa3477fca1b5639235bff87e23736b53d270cbe3c4d138024832ae06e3d3",
     "config/GMFE69/susercb.json": "b404f3fe3cfde625bb60e8e07bf58771229c0c9fee5559a9ff28bd6313677dc6",
@@ -17118,8 +17118,8 @@
     {
       "id": "supxalf",
       "category": "reconstructed_game",
-      "functions": 3,
-      "code_bytes": 216,
+      "functions": 4,
+      "code_bytes": 724,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -17153,8 +17153,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "6c2f5525b8662f38626febfaf327025ee7951f108b01a840abeab6b002742f34",
-      "linked_sha256": "4b4001f875359d4652391f938fbe64465a628938bf7c5f16e14f42490d7abf5d"
+      "object_sha256": "1a38eccb966e9db9ee0673f9209eb38325ef62af2d0bc4a1d910eeb873f44b39",
+      "linked_sha256": "9cfcc3cf5cde37f9ad8cc3fc96b3400fcaf3ceb215a9baeddfc0e8d19e2d6d34"
     },
     {
       "id": "supxapf",
@@ -42854,18 +42854,6 @@
             "kind": "function",
             "name": "DMMorphBlendDisplayLists__FP16DMRenderObject_T",
             "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unknown file/.text @ 80164370",
-        "ranges": [
-          {
-            "address": "0x80164370",
-            "size": 508,
-            "kind": "function",
-            "name": "SFILTER_unpackxalf__FPviPvPvi",
-            "evidence": "unknown-file"
           }
         ]
       },

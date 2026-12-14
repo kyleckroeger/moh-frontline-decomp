@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 942,
- "function_bytes_by_status": {"consistent": 2372, "verified": 1403184},
+ "function_bytes_by_status": {"consistent": 1864, "verified": 1403692},
  "data_bytes_owned": 1957093,
  "data_bytes_total": 1976252,
  "functions": [
@@ -4878,7 +4878,7 @@
  [2148942492, 8, "SFILTER_unpackgetframexaf__FPv", "verified", "src/ea/supxaf.cpp"],
  [2148942500, 44, "SFILTER_unpackxafrestore__FPv", "verified", "src/ea/supxaf.cpp"],
  [2148942544, 160, "SFILTER_unpackxafinit__FPvP16UNPACKINITPARAMS", "verified", "src/ea/supxaf.cpp"],
- [2148942704, 508, "SFILTER_unpackxalf__FPviPvPvi", "consistent", "research/drafts/SFILTER_unpackxalf.80164370.cpp"],
+ [2148942704, 508, "SFILTER_unpackxalf__FPviPvPvi", "verified", "src/ea/supxalf.cpp"],
  [2148943212, 8, "SFILTER_unpackgetframexalf__FPv", "verified", "src/ea/supxalf.cpp"],
  [2148943220, 44, "SFILTER_unpackxalfrestore__FPv", "verified", "src/ea/supxalf.cpp"],
  [2148943264, 164, "SFILTER_unpackxalfinit__FPvP16UNPACKINITPARAMS", "verified", "src/ea/supxalf.cpp"],

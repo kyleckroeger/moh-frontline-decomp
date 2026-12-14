@@ -46,7 +46,7 @@ Single-row files: the merge is never the blocker, and most of them are already o
 | scene.cpp | 32 | none (82 LANDED 12-14, unit scene_sweepall) |
 | aramalloc.cpp | 0 | 26 LANDED 12-13 (loop15 mAP): aramalloc is a whole-file unit. |
 | swvideodisplaylist.cpp | 2 | 44 (620, 6) |
-| SND supxalf (no file record) | - | 5 (508, 1) |
+| SND supxalf (no file record) | - | none (5 LANDED 12-14 into supxalf) |
 | font.cpp | 5 | 67 LANDED 12-13 (loop15 mAS) into font_centeredf |
 | matrix.cpp | 7 | none (23 LANDED 12-13, loop15 mAQ) |
 | quaternion.cpp | 2 | 41 (164, 26, NOCOMPILE at HEAD) |
@@ -75,7 +75,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 | Row | Function | Bytes | File | Today | Kind | Blocker |
 | ---: | --- | ---: | --- | ---: | --- | --- |
 | 4 | `__sinit_compartment_cpp` | 1,128 | compartment.cpp | 0 | - | LANDED 12-07 (loop11 mK, 649d6cca) in unit `compartment`. The whole-file merge (rank 1) is consolidation only; tried 12-07 by mX3, not exact (research/notes/compartment-merge.md). |
-| 5 | SFILTER_unpackxalf | 508 | SND supxalf | 1 | R | Dead 8-byte stack object at r1+32. Padding arrays are declined. |
+| 5 | SFILTER_unpackxalf | 508 | SND supxalf | 0 | - | LANDED 2026-12-14 into unit supxalf. |
 | 6 | TestCDBBranchNodeCollision\<CLine3\> | 2,696 | cdbobject.cpp | 0 | - | LANDED 2026-12-14 into unit cdbobject_line. |
 | 18 | CreateDestructable | 2,028 | objcreate.cpp | 0 | - | LANDED 12-13 (loop15 mAN) into unit objcreate_createplayer. |
 | 22 | ChooseCoverPointByType | 1,632 | AIFilter.cpp | 0 | C | LANDED 12-07 (loop13 mV2) into unit AIFilter_runaway. |

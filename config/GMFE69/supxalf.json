@@ -39,12 +39,18 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8016456c",
-      "size": 216,
+      "address": "0x80164370",
+      "size": 724,
       "type": 1
     }
   ],
   "functions": [
+    {
+      "name": "SFILTER_unpackxalf__FPviPvPvi",
+      "address": "0x80164370",
+      "size": 508,
+      "binding": 1
+    },
     {
       "name": "SFILTER_unpackgetframexalf__FPv",
       "address": "0x8016456c",
@@ -65,10 +71,15 @@
     }
   ],
   "externals": {
-    "SFILTER_unpackxalf__FPviPvPvi": "0x80164370",
+    "Decode__Q23SND12CEAXABLKDecfFPPfi": "0x80168a60",
+    "Feed__Q23SND12CEAXABLKDecfFPvii": "0x80168a28",
+    "GetState__Q23SND12CEAXABLKDecfFv": "0x80168ea0",
+    "SetState__Q23SND12CEAXABLKDecfFPQ23SND8XAFSTATE": "0x80168ec4",
     "__ct__Q23SND12CEAXABLKDecfFv": "0x80168a08",
     "__dl__Q23SND12CEAXABLKDecfFPv": "0x801689e0",
-    "__nw__Q23SND12CEAXABLKDecfFUl": "0x801689b8"
+    "__nw__Q23SND12CEAXABLKDecfFUl": "0x801689b8",
+    "_restgpr_27": "0x80138a5c",
+    "_savegpr_27": "0x80138a10"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],

@@ -30,18 +30,17 @@ declaration per class. It sets the overall order; these priorities apply within 
 ## What is left
 
 <!-- sync_docs:status -->
-Verified: **1,412,028 / 1,414,572 code bytes (99.82%)**. Left: about 2.4 KB in 3 functions across 2 source files.
+Verified: **1,412,536 / 1,414,572 code bytes (99.86%)**. Left: about 1.9 KB in 2 functions across 2 source files.
 
 | Priority | Area | Left | Main files |
 | ---: | --- | ---: | --- |
 | 1 | Animation | 1.9 KB | `dmmorph.cpp`, `dmcluster.cpp` |
-| 2 | Audio | 0.5 KB |  |
 
 Priority 1 is 1.9 KB and would take the project to 100.0% at most.
 
-Partial-source sweep: 3 consistent (2.4 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
+Partial-source sweep: 2 consistent (1.9 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
 
-Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 3 of the 3 drafts proven in play (`docs/Dolphin.md`).
+Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 2 of the 2 drafts proven in play (`docs/Dolphin.md`).
 <!-- /sync_docs:status -->
 
 All of it is game and engine C/C++, and most of those files are already partly
@@ -252,6 +251,9 @@ with a scoring-harness padding array. It waits for a player.cpp merge (multiplay
   body in every unit that has the inline.
 - Accepted: `_matrix_rot_yzx`'s five floats reused for unrelated values, and CMatrix::Rotate's self-assignment of a
   local float (both landed 2026-12-13).
+- Accepted (later the same day): room in a buffer that the function called needs by contract, even where this call leaves it
+  unused: SFILTER_unpackxalf's `float discard[2 + 28]`, decoded into at `&discard[2]`, because SND::decodexac stores two
+  history samples in front of its output. Unused elements without such a reason (`XAFSTATE saved[2]`) stay declined.
 - Declined: a countdown loop standing in for a pointer step (DisplayHint), a 64-bit round-trip cast of a loop counter
   (DMMorphBlendDisplayLists), and stepping a pointer from one local into another (DMClusterSkelTraverseHeirarchy:
   undefined behaviour, a hazard for the port). The last two stay drafts; their exact forms are in

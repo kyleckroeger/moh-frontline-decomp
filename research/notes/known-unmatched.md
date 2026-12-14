@@ -292,6 +292,7 @@ In each of these the original keeps a variable, copy or instruction that our sou
 ## F. Frame and stack layout
 
 ### 5 SFILTER_unpackxalf (SND supxalf, 508 B)
+- **LANDED 2026-12-14** into unit supxalf; research/notes/unpackxalf-row5.md. The text below is history.
 - **Code-exact, waits for a ruling (loop16 nD, 2026-12-14):** research/notes/unpackxalf-row5.md. There is no separate dead object: the 8 bytes are the front of `discard`, and the text below is history.
 - **2026-12-13 (loop15 mAT): 1.** About 130 more forms (helper structs, inlined save/restore, constructors and destructors on XAFSTATE, 64-bit locals): the 8-byte slot only appears together with live code. The sibling decoders have no such block to copy.
 - **Score:** 1, research/drafts/SFILTER_unpackxalf.80164370.cpp.

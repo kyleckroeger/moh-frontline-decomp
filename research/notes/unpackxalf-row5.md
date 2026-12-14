@@ -1,4 +1,4 @@
-# Row 5 SFILTER_unpackxalf (508 B): code-exact, waiting for a ruling (2026-12-14, loop16 nD)
+# Row 5 SFILTER_unpackxalf (508 B): LANDED 2026-12-14 into unit supxalf
 
 Not landed. `research/drafts/pending/SFILTER_unpackxalf.history.cpp`: 0 lines, against 1 with the draft. As the whole unit supxalf
 (724 B, trial manifest, removed again) one_unit says VERIFIED.
@@ -24,11 +24,7 @@ sizes instead. The 8 bytes are the front of the buffer itself:
   bytes unused here, or use them only in code the compiler deletes.
 - The ruling of 2026-10-25 declined unused array elements in this function (`XAFSTATE saved[2]`): fine only if every element has a real use.
 
-**Question:** is the two-float room in front of `discard` acceptable? It follows the decoder's contract, removes an invented local and adds no
-code, but this call never uses the room. Leaning: accept.
+**Ruling (maintainer, 2026-12-14):** accepted, because the decoder's contract explains the room and only two floats fit.
 
 The same code comes from `struct { XAFSTATE state; float samples[28]; }` with `samples` as the target. The array is the plainer spelling; which of
 the two the original had is not known. The pending file also declares Feed as returning int, as in eaxadecf.cpp.
-
-To land: copy the pending file over src/ea/supxalf.cpp, then `tools/port_unit.py supxalf src/ea/supxalf.cpp --like
-config/GMFE69/supxalf.json --original-file supxalf.cpp --category reconstructed_game`.
