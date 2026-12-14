@@ -1,3 +1,36 @@
+# Row 86 CParticleSystem::RenderSystem (0x8007d704, 4,532 B): landed 2026-12-13 (loop15 mAM)
+
+191 -> 0, as the fragment unit particlesystem_render. The earlier history (854 -> 191) is in this note's second part.
+
+**The method that closed it.** The three open blocks are all scheduled a second time after allocation, so the line score
+and preorder.py say nothing about them. research/tools/alloc/blockreplay.py puts the original's registers on our pre-RA
+order and replays the second pass. `clash 0 bad 0` means the order is right and only colours are left. Climbing on that
+number, not on lines, solved all three orders. A right step often raised the line score (quad 48 -> 70, setup 75 -> 80).
+Then colclimb.c (exact FPR simplify and colour replay) said which webs had to move, and the spelling followed.
+
+1. **Quad (48 -> 0).** Order: c - a and c + a are named, and each corner accumulates (`x0 = l; x0 += b`). A compound
+   assignment is never substituted into its use, so all twelve corners stay ahead of the block split. Colours: the corners
+   must be numbered above the '@' temps and the edges below them. So the corners are Quad's by-value parameters and
+   `x0 += b.d.v[0]` happens inside it. The right edge is declared before the left (7 -> 0). Quad is over the default
+   inline limit, hence `#pragma inline_max_size(2000)` (an accepted form).
+2. **Rotate (63 -> 0).** Order: s*x, s*y, s*z as named products up front; after that the natural row or column order of
+   the matrix gives 0/0 (the old draft's climbed order was wrong). Colours: right[0] and up[0] as named locals (offset-0
+   reads are otherwise separate late temps), `tx = t; tx *= axis.x` as in the landed CMatrix::BuildRot, declaration order
+   rx ux w c sx sy sz h. With tx a named leaf, `tx * y` gives the original's operand order.
+3. **Setup block 2 (75 + 5 -> 0).** Order: both end colours are built as vectors first (birthEnd, the deathBase stores in
+   order 0 1 2 3, deathEnd), then the two Subs. The old draft built them inside the Sub calls. Colours: a2 copied
+   into a named local (65 -> 7), and `now` read straight from the manager's member and declared after `life`
+   (7 -> 0). Through the GetCurrentTicks inline it is a return temp, which is numbered above every user local.
+
+RandomFloat's redundant mask in the old draft is gone: Random returns a short from an unsigned short expression and
+RandomFloat keeps it in an unsigned short. Only these type conversions, which emit no code, give the inner loop's block
+splits. 480 combinations of types were tried (scratch/loop15/mAM/rf.py); `return r *= k` is still needed (25 without it).
+
+The file's .bss is defined as constructor-free views (pooled), like particlesystem_active. The note that this row could
+only land with the whole file was wrong. Mixed `((float*)&v)[i]` and `v.d.v[i]` spellings are still search results.
+
+---
+
 # particlesystem_render.cpp (CParticleSystem::RenderSystem, row 86)
 
 ## loop12 mM, 2026-12-07: 543 -> 455

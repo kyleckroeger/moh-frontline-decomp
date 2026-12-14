@@ -30,7 +30,7 @@ declaration per class. It sets the overall order; these priorities apply within 
 ## What is left
 
 <!-- sync_docs:status -->
-Verified: **1,381,368 / 1,414,572 code bytes (97.65%)**. Left: about 33.0 KB in 22 functions across 18 source files.
+Verified: **1,385,900 / 1,414,572 code bytes (97.97%)**. Left: about 28.5 KB in 21 functions across 17 source files.
 
 | Priority | Area | Left | Main files |
 | ---: | --- | ---: | --- |
@@ -38,17 +38,17 @@ Verified: **1,381,368 / 1,414,572 code bytes (97.65%)**. Left: about 33.0 KB in 
 | 1 | Animation | 5.7 KB | `animtran.cpp`, `dmcluster.cpp`, `dmmorph.cpp`, `anim_callback.cpp` |
 | 1 | Scripting and level objects | 4.5 KB | `objcreate.cpp`, `bsbifunc.cpp` |
 | 1 | AI | 1.9 KB | `PathNodeList.cpp` |
-| 2 | Rendering | 5.7 KB | `particlesystem.cpp`, `scene.cpp`, `font.cpp` |
 | 2 | Audio | 2.2 KB | `salloc.c` |
+| 2 | Rendering | 1.2 KB | `scene.cpp`, `font.cpp` |
 | 2 | Shell and HUD | 0.9 KB | `ShellMenu.cpp` |
 | 2 | System | 0.7 KB | `aramalloc.cpp` |
 | 3 | Multiplayer (by name) | 2.2 KB | `DrawFragCount` |
 
-Priority 1 is 21.3 KB and would take the project to 99.2% at most.
+Priority 1 is 21.3 KB and would take the project to 99.5% at most.
 
-Partial-source sweep: 22 consistent (33.0 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
+Partial-source sweep: 21 consistent (28.5 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
 
-Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 19 of the 22 drafts proven in play (`docs/Dolphin.md`).
+Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 19 of the 21 drafts proven in play (`docs/Dolphin.md`).
 <!-- /sync_docs:status -->
 
 All of it is game and engine C/C++, and most of those files are already partly

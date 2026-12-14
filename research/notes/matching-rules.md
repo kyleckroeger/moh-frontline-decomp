@@ -994,3 +994,18 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   header->count)` (`frame->m_count = count; return count;`) adds +1 to every web live across the prologue without an
   instruction; `frame->m_count = count;` and a second named local do not. In the replay, pick spills by uses/degree.
   research/notes/unpack-skel-frame-row65.md.
+- **Climb a rescheduled block on the post-RA replay, not on lines** (mAM, row 86 RenderSystem, 191 -> 0, landed). When a
+  block is scheduled again after allocation, wrong colours scramble its order and the line score hides a right source
+  order. research/tools/alloc/blockreplay.py puts the original's registers on our pre-RA order and replays the second
+  pass: `clash` must be 0 (else our order is impossible for the original) and `bad` 0. It solved three blocks of 64-85
+  instructions that line-score climbs had called dry; the right step raised the line score twice.
+- **By-value inline parameters that accumulate** (same row): `Quad(l, r, ..) { x0 += b.x; .. }` keeps each sum as its own
+  statement (no substitution at the use, so nothing slides past a block split) and numbers it in the inline band: above
+  the '@' temps, below the codegen temps. The plain arguments `l`, `r` stay user locals below that band.
+- **Offset-0 member reads are separate codegen temps; a named copy makes them one user local** (same row). right[0] and
+  up[0] needed `rx = right[0];` while the +4 and +8 reads were already one '@' temp each.
+- **An inline getter's result is a return temp numbered above every user local** (same row). `now = m.GetTicks();` is
+  propagated from that temp; `now = m.m_ticks;` gives the user local itself, which then follows declaration order.
+- **Build temporaries before the calls that use them** (same row): `V e(c1..); ...; r.Sub(e, b);` against
+  `r.Sub(V(c1..), b)` moves the stores of everything written in between. If a climb over whole statements is dry, split
+  the constructor from the call.

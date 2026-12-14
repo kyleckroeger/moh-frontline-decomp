@@ -148,3 +148,9 @@ open rows on 2026-11-18 is research/notes/matching-triage-2026-11-18.tsv.
   r0,r3..r12, then the lowest callee register already obtained, else the next below r31), exact on 141/141 nodes of
   PROFILE_UPDATE. SET=node:index,... scores a renumbering (e.g. user locals moved above the '@' band = inline locals,
   matching-rules "Number locals above the IR induction temps"); MOVE=n,..|all tries single-node moves; GREEDY=n climbs.
+- `blockreplay.py KEY ORIG_START SRC [v]` (mAM loop15, 2026-12-13): for a block the compiler schedules again after
+  allocation, replays that pass on our pre-RA order with the original's registers. clash 0 / bad 0 = the source order is
+  right and only colours are left; climb on this, not on lines. Then lists the block's FPR webs, ours against the
+  original's, and with `CLIMB=a-b,c/d-e COLCLIMB=<binary>` anneals index orders with `colclimb.c` (an exact C replay of
+  the FPR simplify and colouring). It needs the row in drafts/index.tsv and the traced compiler copies above.
+  research/notes/rendersystem-row86.md.

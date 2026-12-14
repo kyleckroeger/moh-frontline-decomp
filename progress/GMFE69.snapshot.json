@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1381368,
+    "matching_code_bytes": 1385900,
     "total_executable_code_bytes": 1414572,
-    "percent": 97.65271757110985,
+    "percent": 97.97309716295813,
     "categories": {
-      "reconstructed_game": 1144608,
+      "reconstructed_game": 1149140,
       "restored_library": 236760
     },
-    "matching_functions": 4987
+    "matching_functions": 4988
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -780,6 +780,7 @@
     "src/game/particlesystem_property.cpp": "5af142e753f196feea30429b84e938b1b5411dcfe976f8332bad632e3ecca36a",
     "src/game/particlesystem_register.cpp": "1e6f2ee5fd7d54224ea7c546059232c8e084d2f3dc8cb00c11894290cefc0fba",
     "src/game/particlesystem_registerfn.cpp": "8498f2c7e18dcd79c5e50c1f06acbaf4cc11ee0df210fcfe5b504a277967ac69",
+    "src/game/particlesystem_render.cpp": "9462833a72244554e5949975455d93d88324ae2e8bee858c9d6ff3090c84d77a",
     "src/game/particlesystem_reset.cpp": "8aafc2e349645a00a67f78bbcbf9dafe210bd5abf2b9b76a2a978de47323afba",
     "src/game/particlesystem_rotation.cpp": "3570ec4a09dec411a1016b7f6428d40253f7a2f8a35255fabdd1db1805ad6744",
     "src/game/particlesystem_texture.cpp": "73b604514db370d44cf6949388d9296b2c1c20642eb80895a267c86e366e2f32",
@@ -2193,6 +2194,7 @@
     "config/GMFE69/particlesystem_property.json": "a5cefdafd45ab1982aa5fa1e27e8df0e2a80806905b11c2bce9673f38b975057",
     "config/GMFE69/particlesystem_register.json": "79b5d53cef4a1074649d2f1ea1abe663adcee838bdc541afe242ed182552b3cc",
     "config/GMFE69/particlesystem_registerfn.json": "0289d7b34f60ebb9bc1b6e8be7adcaad76c034b78cb9869dce5a2657a5904eba",
+    "config/GMFE69/particlesystem_render.json": "a2e98face526ce4405907e68c6f571d2aecdcaeea63a9f3df24c508b2a30b5c9",
     "config/GMFE69/particlesystem_reset.json": "9b1ebe07bfaef0b27a73587a02ced5e4082e2bbc0c5062b2cec295f02b15be4f",
     "config/GMFE69/particlesystem_rotation.json": "5f4141098e9c781631c7fb43dd2748b2b697646108102b0faeffa20783a1538c",
     "config/GMFE69/particlesystem_texture.json": "29d9a13e0cc6817f236472b03c7a25dcdf4f48de10c6ebe50d67348a3264d974",
@@ -2224,7 +2226,7 @@
     "config/GMFE69/printf.json": "99130232b41dba4e0aa3f60aeb58e6020463cc30757edc204a72c608f46a890d",
     "config/GMFE69/printn3.json": "cab8af30809cb71ace2753baba7a1300967611d1346efbe0c3e6ac2390b6dc74",
     "config/GMFE69/printstr.json": "783fe152d9472d26e96454f32396a50b3c1b33c08d19023dd8d00802b93c96ef",
-    "config/GMFE69/project.json": "0c8c1e3813c692934d5b87861531f5aa927e4c2fef66dddb68a6e46818b081d7",
+    "config/GMFE69/project.json": "81175bc61423e2b7028da3d1c9da5f55aae958b8f5c0b50b3ddc59732f4be4c7",
     "config/GMFE69/projectilebullet.json": "4c5ec35286b1c47d16ef80d187fda87a84f18be74c94b40637f2253494cc9786",
     "config/GMFE69/propdat.json": "7bc8d979b82fcc34f2986ffc2ab446bec7573ae27156c56de0d73f061b0698de",
     "config/GMFE69/proxtrig_leafs.json": "c748f8cad91fc0c1d560bdf24f7603f25d24d8648c234abe4d37ea54709f7c3a",
@@ -42812,6 +42814,47 @@
         }
       ],
       "linked_sha256": "249f5da4a7b45d9a61f32b32e1f0573d75601dfd2e5d3a97d792c11fa9242078"
+    },
+    {
+      "id": "particlesystem_render",
+      "category": "reconstructed_game",
+      "functions": 1,
+      "code_bytes": 4532,
+      "compiler_family": "GC",
+      "compiler_version": "1.3.2",
+      "compiler_flags": [
+        "-nodefaults",
+        "-proc",
+        "gekko",
+        "-align",
+        "powerpc",
+        "-enum",
+        "int",
+        "-fp",
+        "hardware",
+        "-Cpp_exceptions",
+        "on",
+        "-O4,p",
+        "-inline",
+        "auto",
+        "-pragma",
+        "cats off",
+        "-pragma",
+        "inline_max_total_size(6300)",
+        "-nosyspath",
+        "-RTTI",
+        "off",
+        "-str",
+        "reuse,readonly",
+        "-use_lmw_stmw",
+        "on",
+        "-fp_contract",
+        "on"
+      ],
+      "strip_unused": false,
+      "discarded_functions": [],
+      "object_sha256": "8046dede483a8c0e1502a34695e6054bf5cf0486a44bc104a7a1b252ed8a8d57",
+      "linked_sha256": "4d3c50fa502488fc8a5cb47d4d8da2f32c97619714df622b30d4cde4f0bf6ad5"
     }
   ],
   "code_map": {
@@ -42951,20 +42994,6 @@
             "size": 416,
             "kind": "function",
             "name": "DrawTextCentered__5CFontFfPCc",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/particlesystem.cpp [symbol evidence]",
-        "file_record": 74,
-        "file_name": "particlesystem.cpp",
-        "ranges": [
-          {
-            "address": "0x8007d704",
-            "size": 4532,
-            "kind": "function",
-            "name": "RenderSystem__15CParticleSystemFR10CDmaPacket",
             "evidence": "exception-index"
           }
         ]

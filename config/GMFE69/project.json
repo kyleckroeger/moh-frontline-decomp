@@ -942,7 +942,8 @@
     "mbdefault.json",
     "random.json",
     "box_extents.json",
-    "compartment.json"
+    "compartment.json",
+    "particlesystem_render.json"
   ],
   "progress": {
     "code_bytes": 1414572,

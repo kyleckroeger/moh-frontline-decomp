@@ -218,7 +218,8 @@ In each of these the original keeps a variable, copy or instruction that our sou
 - **Sources:** scratch/loop7/dF/notes.md, scratch/loop4/on2/notes.md.
 
 ### 86 CParticleSystem::RenderSystem (particlesystem.cpp, 4,532 B)
-- **Score:** 543 (blind 735), research/drafts/particlesystem_render.cpp. It has the same length as the original, and the fog block and frame are exact.
+- **LANDED 2026-12-13 (loop15 mAM)** as unit particlesystem_render; how it closed: research/notes/rendersystem-row86.md. The text below is history.
+- **Score:** 543 (blind 735), old draft. It has the same length as the original, and the fog block and frame are exact.
 - **Why:** The particle loop's pre-RA scheduling blocks split at different points.
   - dB2's rule: CW starts a new block when the current one passes 100 generated pcodes, at IR statement boundaries (0x433695 and six sibling sites; matching-rules.md).
   - The original's boundaries need +12..17 pcodes by vel.x's store, +13..21 by color[1], and 4 fewer by the `if (!rotate)` compare. No uniform per-Random extra satisfies all three.
@@ -346,7 +347,7 @@ In each of these the original keeps a variable, copy or instruction that our sou
 - **Reopens on:** a CVector3/CMatrix header decision giving those costs (header owner, trial over every includer), then the merge itself: 8 units still on own views (begincrouch, beginupdate, ctor, draw, vec_add, vec_sub, fastvec, player), RTTI on, reverse image order (ruling 13), weak copies (y)/(ab), the file's .rodata/.data/.sbss/.bss and the GelziabarStone stub.
 - **Sources:** scratch/loop10/mD/notes.md, scratch/loop7/mA/notes.md, research/plans/last-five.md.
 
-(86 RenderSystem also lands only with the whole particlesystem.cpp, together with row 27.)
+(86 RenderSystem landed as its own fragment on 12-13.)
 
 ---
 
