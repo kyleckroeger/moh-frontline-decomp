@@ -717,7 +717,6 @@
     "AIObject_reachable.json",
     "static_obj_scale.json",
     "dmmorph.json",
-    "animmorph_as.json",
     "AIObject_setlocation.json",
     "AIObject_init.json",
     "AISplinePath_traversal_ctor.json",

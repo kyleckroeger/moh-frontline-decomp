@@ -1,34 +1,19 @@
-// The end of animmorph.cpp (0x80064ca0), from the static LLCharObjCompositeMorph on,
-// as one unit (merged 2026-11-13 by agent undef from animmorph_weight, animmorph_dtor
-// and animmorph; LLCharObjCompositeMorph prepended 2026-12-02 by agent tC).
-// LLCharObjCompositeMorph decodes the first frame's morph targets into the weights
-// (cleared to 0, then each byte-swapped entry: target (entry & 63) + 1, weight
-// 2 * ((entry >> 6) / 1024) - 0.5) and blends every later frame's decoded targets
-// into them by the frame's weight. CAnimMorph::UpdateAnimation runs
-// the base update, then composites the morph weights (the morph object at
-// +3280 starts with them) from the animation's frame list (+2612) when it
-// has frames, flagging the render object (+2624) and marking the weights
-// set (+3552); otherwise it clears the 64 weights once when they are marked.
-// SetBlendTargetWeight stores a blend target's weight and flags the render
-// object for an update when the weight changed. Init initialises the header
-// (+4), the base, the frame source (+3260), the render, cluster (+3232) and
-// morph objects (64 targets, 12 active), the geometry state (+2644) and marks
-// the weights. Draw updates the morph matrix cache, binds the cluster's
-// matrices and blends the display lists when the object's screen size is large
-// enough. Then the destructor (the inline CAnimated destructor), the
-// constructor (the CAnimated part: 16 animation channels, two matrices whose
-// inline constructors initialise the matrix class once, two vector arrays), the
-// weak empty CVector4 and AnimChannel_t constructors and the static
-// initialisation of the morph matrix cache (16, 384, 8, as the skinned one).
-// The unit is built with RTTI on and declares the destructor first, so it emits
-// and owns the file's table (__vt__10CAnimMorph, CAnimated's slots in table
-// order) and RTTI records. The classes, functions and globals are named by the
-// mangled symbols; the members, the structures' fields and the C functions'
-// parameter types are inferred from offsets and calls (the render object as in
-// animated_bind.cpp, the header and its unextended count as in
-// animskinned_skeleton.cpp, the CAnimated part as in animskinned.cpp).
+// animmorph.cpp, the whole file (0x80064c9c..0x800656b8): CAnimMorph, an animated mesh with morph targets (the
+// soldier's head).
+//
+// The weak CAnimMorph::AsAnimMorph comes first. LLCharObjCompositeMorph decodes the first frame's morph targets into
+// the weights and blends every later frame's into them by the frame's weight. UpdateAnimation runs the base update,
+// then composites the weights from the animation's frame list when it has frames, else clears them once. Draw binds
+// the morph matrix cache's matrices and blends the display lists when the object's screen size is large enough. The
+// static initialiser builds the cache (16, 384, 8).
+//
+// The unit owns the class's virtual table and RTTI records (the destructor is its key function). The classes,
+// functions and globals are named by the mangled symbols; the members, the structures' fields and the C functions'
+// parameter types are inferred from offsets and calls.
 #include "game/CMatrix.h"
 #include "game/CAnimMorph.h"
+#include "game/CDrawContext.h"
+#include "game/CAnimMatrixCache.h"
 
 class CDrawContext;
 class CAnimObject;
@@ -37,12 +22,6 @@ struct CharSkel_t;
 struct TUInt128;
 struct AnimMotFrameList_t;
 class CAnimSkinned;
-
-
-
-
-
-
 
 void DMRenderSetFlags(DMRenderObject_T*, unsigned long);
 void DMRenderInitObject(DMRenderObject_T*, TUInt128*, TUInt128*, unsigned long);
@@ -55,6 +34,10 @@ void DMGeomSetNodeState(DMGeometryState_T*, long, long);
 void DMMorphBlendDisplayLists(DMRenderObject_T*);
 
 extern "C" void AnimInitHeader(AnimObjHdr_t*, short, unsigned short, short);
+
+__declspec(weak) CAnimMorph* CAnimMorph::AsAnimMorph() {
+    return this;
+}
 
 /* inferred: an animation frame: its blend weight (+8) and morph data (+76: a byte-swapped
    count, then that many byte-swapped entries) */
@@ -128,20 +111,7 @@ static void LLCharObjCompositeMorph(float* weights, AnimMotFrameList_t* list) {
     for (int i = 1; i < count; i++)
         CompositeFrame(weights, &list->frames[i]);
 }
-
-
-
-
-#include "game/CDrawContext.h"
-
-
-#include "game/CAnimMatrixCache.h"
-
-
 extern CAnimMatrixCache g_animMorphCache;
-
-/* CAnimated's virtuals in table order (__vt__10CAnimMorph); its destructor is inline
-   (weak in the original) and its table is keyed elsewhere (UpdateAnimation). */
 
 void CAnimMorph::UpdateAnimation(float time) {
     CAnimated::UpdateAnimation(time);

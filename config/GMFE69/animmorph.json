@@ -42,8 +42,8 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x80064ca0",
-      "size": 2584,
+      "address": "0x80064c9c",
+      "size": 2588,
       "type": 1
     },
     {
@@ -60,7 +60,7 @@
       "linked_offset": 0,
       "linked_size": 72,
       "stripped_objects": [
-        "@230"
+        "@234"
       ]
     },
     {
@@ -71,7 +71,7 @@
       "linked_offset": 0,
       "linked_size": 108,
       "stripped_objects": [
-        "@231"
+        "@235"
       ]
     },
     {
@@ -97,6 +97,12 @@
       "address": "0x8034db40",
       "size": 16,
       "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x8034fc98",
+      "size": 32,
+      "type": 1
     }
   ],
   "functions": [
@@ -111,6 +117,12 @@
       "address": "0x80065684",
       "size": 52,
       "binding": 0
+    },
+    {
+      "name": "AsAnimMorph__10CAnimMorphFv",
+      "address": "0x80064c9c",
+      "size": 4,
+      "binding": 2
     },
     {
       "name": "Draw__10CAnimMorphFR12CDrawContext",
@@ -163,7 +175,6 @@
   ],
   "externals": {
     "AnimInitHeader": "0x800691d4",
-    "AsAnimMorph__10CAnimMorphFv": "0x80064c9c",
     "AsAnimSkinned__9CAnimatedFv": "0x80060780",
     "BindSkeleton__9CAnimatedFP10CharSkel_t": "0x80060c50",
     "DMClusterInitObject__FP17DMClusterObject_TPA3_A4_fPA3_A4_fUl": "0x800f5298",
@@ -209,55 +220,5 @@
     "ExtractTranslation__9CAnimatedFP8CVector3",
     "SetRotation__9CAnimatedFl",
     "__dt__9CAnimatedFv"
-  ],
-  "file_duplicates": [
-    "AsAnimMorph__10CAnimMorphFv"
-  ],
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 4,
-      "address": "0x8034fc98"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 4,
-      "size": 4,
-      "address": "0x8034fc9c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 4,
-      "address": "0x8034fca0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 12,
-      "size": 4,
-      "address": "0x8034fca4"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 16,
-      "size": 8,
-      "address": "0x8034fca8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 24,
-      "size": 4,
-      "address": "0x8034fcb0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 28,
-      "size": 4,
-      "address": "0x8034fcb4"
-    }
   ]
 }

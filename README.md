@@ -13,7 +13,7 @@ The project follows the structure and verification rules of the sibling [Medal o
 <!-- sync_docs:status -->
 | Measure | Code bytes | Share | What it means |
 | --- | ---: | ---: | --- |
-| **Exact** | 1,414,400 | **100.00%** | Built from source and byte-identical to the original in the complete-image comparison: 5,009 functions in 832 units. |
+| **Exact** | 1,414,400 | **100.00%** | Built from source and byte-identical to the original in the complete-image comparison: 5,009 functions in 831 units. |
 
 Shares are of the 1,414,400 code bytes in `.init` and `.text`. The 172 bytes there that are not code (two tables the linker writes and alignment padding, listed and checked in `project.json`) are left out. Only exact bytes count as verified progress.
 
@@ -21,7 +21,7 @@ Exact bytes by category:
 
 | Category | Code bytes | Functions | Units | Compilers |
 | --- | ---: | ---: | ---: | --- |
-| `reconstructed_game` (game code and EA engine) | 1,165,612 | 4,004 | 651 | `GC/1.3`, `GC/1.3.2` |
+| `reconstructed_game` (game code and EA engine) | 1,165,612 | 4,004 | 650 | `GC/1.3`, `GC/1.3.2` |
 | `restored_library` (Dolphin SDK, MSL, MW runtime, EA audio libraries) | 248,788 | 1,005 | 181 | `GC/1.2.5`, `GC/1.2.5n`, `GC/1.3`, `GC/1.3.2` |
 
 Every function is exact. The figure covers code only: some data still comes from the original, and names, types and file boundaries the symbols don't give are inferred.
