@@ -185,6 +185,8 @@ spellings in the neighbouring fragment break functions that are already exact th
 `InitMultiplayer`'s form is accepted too, but it can't land as a fragment. Its code reaches
 its strings at +0x274 from player.cpp's shared `.rodata` base, and its draft got there only
 with a scoring-harness padding array. It waits for a player.cpp merge (multiplayer, last).
+Since 2026-12-14 `STREAM_kill` no longer uses its alias: stream.cpp is one unit, and a local pointer to volatile
+gives the original's code with the file's one handle check.
 
 **Accepted by the maintainer (2026-11-30, "go with your suggestions", deep-dive run questions):**
 - The no-op pair `sum = a + 1; sum -= 1;` where it reproduces an `addi rX,rY,0` the original has (GC 1.3 units:

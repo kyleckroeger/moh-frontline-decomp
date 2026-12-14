@@ -18,7 +18,7 @@
     "off",
     "-O4,p",
     "-inline",
-    "auto",
+    "on",
     "-pragma",
     "cats off",
     "-pragma",
@@ -39,12 +39,126 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8014d974",
-      "size": 1112,
+      "address": "0x8014bb68",
+      "size": 8804,
       "type": 1
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034f3a0",
+      "size": 4,
+      "type": 8
     }
   ],
   "functions": [
+    {
+      "name": "freerequest__FP15STREAMHEADERtagP16REQUESTSTRUCTtag",
+      "address": "0x8014bb68",
+      "size": 136,
+      "binding": 0
+    },
+    {
+      "name": "parsechunks__FP15STREAMHEADERtag",
+      "address": "0x8014bbf0",
+      "size": 752,
+      "binding": 0
+    },
+    {
+      "name": "restartstream__FP15STREAMHEADERtagi",
+      "address": "0x8014c23c",
+      "size": 896,
+      "binding": 0
+    },
+    {
+      "name": "opencallback__FiiPv",
+      "address": "0x8014bee0",
+      "size": 76,
+      "binding": 0
+    },
+    {
+      "name": "closecallback__FiiPv",
+      "address": "0x8014bf2c",
+      "size": 96,
+      "binding": 0
+    },
+    {
+      "name": "startnextrequest__FP15STREAMHEADERtagi",
+      "address": "0x8014c0b0",
+      "size": 396,
+      "binding": 0
+    },
+    {
+      "name": "readcallback__FiiPv",
+      "address": "0x8014bf8c",
+      "size": 292,
+      "binding": 0
+    },
+    {
+      "name": "STREAM_overhead",
+      "address": "0x8014c5bc",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_create",
+      "address": "0x8014c5d8",
+      "size": 1620,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_setfilter",
+      "address": "0x8014cc2c",
+      "size": 180,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_kill",
+      "address": "0x8014d6dc",
+      "size": 664,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_destroy",
+      "address": "0x8014cce0",
+      "size": 184,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_setpriority",
+      "address": "0x8014cd98",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_setgreedystate",
+      "address": "0x8014ce78",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_setgreedylevel",
+      "address": "0x8014cde0",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_taphandle",
+      "address": "0x8014cef4",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_queuefile",
+      "address": "0x8014cf68",
+      "size": 432,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_queuemem",
+      "address": "0x8014d118",
+      "size": 520,
+      "binding": 1
+    },
     {
       "name": "STREAM_get",
       "address": "0x8014d974",
@@ -55,6 +169,12 @@
       "name": "STREAM_release",
       "address": "0x8014dae0",
       "size": 404,
+      "binding": 1
+    },
+    {
+      "name": "STREAM_cancelrequest",
+      "address": "0x8014d320",
+      "size": 956,
       "binding": 1
     },
     {
@@ -83,19 +203,38 @@
     }
   ],
   "externals": {
+    "FILESYS_callbackop": "0x80148624",
+    "FILESYS_close": "0x80148cd0",
+    "FILESYS_closesync": "0x8014a130",
+    "FILESYS_completeop": "0x80148a84",
+    "FILESYS_open": "0x80148c38",
     "FILESYS_priorityop": "0x801486a0",
+    "FILESYS_read": "0x80148d7c",
+    "MEM_clear": "0x80151050",
+    "MEM_copy": "0x80150880",
+    "MUTEX_create": "0x801520d8",
+    "MUTEX_destroy": "0x80152100",
     "MUTEX_lock": "0x8015212c",
     "MUTEX_unlock": "0x80152150",
+    "SYNCTASK_run": "0x80152394",
+    "THREAD_iscurrent": "0x8015206c",
+    "THREAD_yield": "0x80151fbc",
+    "_restgpr_16": "0x80138a30",
+    "_restgpr_20": "0x80138a40",
+    "_restgpr_26": "0x80138a58",
     "_restgpr_27": "0x80138a5c",
+    "_savegpr_16": "0x801389e4",
+    "_savegpr_20": "0x801389f4",
+    "_savegpr_26": "0x80138a0c",
     "_savegpr_27": "0x80138a10",
-    "restartstream__FP15STREAMHEADERtagi": "0x8014c23c"
+    "strcmp": "0x8013fed4",
+    "strcpy": "0x80140040",
+    "strncpy": "0x8013fffc"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
   "upstream": {},
-  "local_externals": [
-    "restartstream__FP15STREAMHEADERtagi"
-  ],
+  "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "stream.cpp",
