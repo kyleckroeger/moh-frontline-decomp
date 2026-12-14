@@ -3396,3 +3396,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-14 [cleanup cC] proxtrig.cpp: 3 units -> 1 (proxtrig, 7,820 B, every section owned; +24 B data). IsPointInLightVolume loses its inline keyword and goes first: the original's .sdata2 order shows it was compiled before IsPointInTrigger and stripped.
 - 2026-12-14 [cleanup cB] hwvideodisplaylist.cpp: 3 units -> 1, -inline auto,deferred, RTTI on, reverse source order. All its data is owned (+31 B .rodata, +49 B .sdata2); the two __declspec(weak) definitions are gone.
 - 2026-12-14 [cleanup cA] dmcluster.cpp 2 units -> 1 (-inline auto,deferred), .sdata2 owned; the guessed line in DMClusterSkelTraverseHeirarchy is still needed in the whole file (12 diff lines without it).
+- 2026-12-14 [cleanup cB] input.cpp: 3 units -> 1, -inline deferred,auto, reverse source order; the duplicate IsReady and the explicit weak MathFunClamp instance are gone.
