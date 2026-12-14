@@ -15,7 +15,7 @@
 // clears the effect buffer; the module position is an index into sndfb.
 // FXfilterindex is the file's static. sndfx's layout, the mixer, header,
 // head, module and module-list views and the copy table's shape are inferred
-// (the mixer as in smixer_create.c). The file's last function,
+// (the mixer as in smixer.c). The file's last function,
 // MIX_getwetbuffer, returns the wet (effects) buffer, sndfx.
 extern "C" void* memset(void*, int, unsigned long);
 extern "C" {

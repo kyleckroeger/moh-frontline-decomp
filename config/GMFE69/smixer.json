@@ -18,7 +18,7 @@
     "off",
     "-O4,p",
     "-inline",
-    "auto",
+    "on",
     "-pragma",
     "cats off",
     "-nosyspath",
@@ -37,8 +37,8 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x80160114",
-      "size": 472,
+      "address": "0x8015fd30",
+      "size": 3984,
       "type": 1
     },
     {
@@ -55,12 +55,24 @@
     },
     {
       "name": ".sdata2",
-      "address": "0x80351a80",
-      "size": 4,
+      "address": "0x80351a40",
+      "size": 132,
       "type": 1
     }
   ],
   "functions": [
+    {
+      "name": "MIXI_interpolateto0__FPfPf",
+      "address": "0x8015fd30",
+      "size": 436,
+      "binding": 1
+    },
+    {
+      "name": "MIXI_interpolatemix__FffPfPf",
+      "address": "0x8015fee4",
+      "size": 560,
+      "binding": 1
+    },
     {
       "name": "SNDMIXI_volramp__FP11SNDMIXVOICE",
       "address": "0x80160114",
@@ -78,15 +90,86 @@
       "address": "0x801602cc",
       "size": 32,
       "binding": 1
+    },
+    {
+      "name": "MIX_reset",
+      "address": "0x80160590",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "MIX_create",
+      "address": "0x801602ec",
+      "size": 460,
+      "binding": 1
+    },
+    {
+      "name": "MIX_destroy",
+      "address": "0x801604b8",
+      "size": 216,
+      "binding": 1
+    },
+    {
+      "name": "MIX_playinit",
+      "address": "0x801605bc",
+      "size": 580,
+      "binding": 1
+    },
+    {
+      "name": "MIX_play",
+      "address": "0x80160800",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "MIX_stop",
+      "address": "0x8016085c",
+      "size": 204,
+      "binding": 1
+    },
+    {
+      "name": "SNDMIX_setdrygain",
+      "address": "0x80160928",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "SNDMIX_setwetgain",
+      "address": "0x8016095c",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "MIX_audioslice",
+      "address": "0x801609d0",
+      "size": 752,
+      "binding": 1
     }
   ],
   "externals": {
-    "MIXI_interpolatemix__FffPfPf": "0x8015fee4",
+    "CODASetDelete__3SNDFPFPv_v": "0x80168820",
+    "CODASetNew__3SNDFPFUl_Pv": "0x80168818",
+    "MIXI_initunpack16": "0x801616d0",
+    "MIXI_initunpackmt": "0x80161760",
+    "MIXI_initunpackxa": "0x80161718",
+    "SFILTER_add": "0x8016153c",
+    "SFILTER_ft24_32init__FP12FT24_32STATE": "0x801648f0",
+    "SFILTER_timestretchinit__FP16TIMESTRETCHSTATEPUci": "0x801670fc",
     "SNDMEMI_allocz__Fi": "0x80158d64",
     "SNDMEMI_free__FPv": "0x80158ff0",
+    "SNDSYS_entercritical": "0x80153554",
+    "SNDSYS_leavecritical": "0x80153588",
+    "_restgpr_18": "0x80138a38",
+    "_restgpr_20": "0x80138a40",
     "_restgpr_26": "0x80138a58",
+    "_savegpr_18": "0x801389ec",
+    "_savegpr_20": "0x801389f4",
     "_savegpr_26": "0x80138a0c",
-    "sndfx": "0x803410b0"
+    "decode16x87": "0x80161f74",
+    "memset": "0x80009410",
+    "mixc": "0x80167974",
+    "sndfx": "0x803410b0",
+    "sndgs": "0x80340860"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
