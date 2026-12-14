@@ -30,7 +30,7 @@ declaration per class. It sets the overall order; these priorities apply within 
 ## What is left
 
 <!-- sync_docs:status -->
-Verified: **1,413,796 / 1,414,572 code bytes (99.95%)**. Left: about 0.6 KB in 1 functions across 1 source files.
+Verified: **1,413,796 / 1,414,400 code bytes (99.96%)**. Left: about 0.6 KB in 1 functions across 1 source files.
 
 | Priority | Area | Left | Main files |
 | ---: | --- | ---: | --- |
@@ -40,7 +40,7 @@ Priority 1 is 0.6 KB and would take the project to 100.0% at most.
 
 Partial-source sweep: 1 consistent (0.6 KB); 0 functions (0.0 KB) have no draft yet. These are checker results, not proof of behaviour, and earn no progress credit.
 
-Linked: **1,414,400 of 1,414,572 code bytes (99.99%)** are exact or partial source that links into a non-matching build (170 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 1 of the 1 drafts proven in play (`docs/Dolphin.md`).
+Linked: **1,414,400 of 1,414,400 code bytes (100.00%)** are exact or partial source that links into a non-matching build (1 partial functions). Linked doesn't mean correct, but that build plays scripted input routes in Dolphin, with 1 of the 1 drafts proven in play (`docs/Dolphin.md`).
 <!-- /sync_docs:status -->
 
 All of it is game and engine C/C++, and most of those files are already partly

@@ -35,9 +35,26 @@ class SourceVerification(unittest.TestCase):
         self.assertEqual(report['status'], 'identical')
         self.assertEqual(report['progress'], progress(self.original, self.units, self.project))
 
-    def test_denominator_is_every_executable_byte(self):
+    def test_denominator_is_every_executable_byte_but_the_listed_non_code(self):
         result = progress(self.original, self.units, self.project)
-        self.assertEqual(result['total_executable_code_bytes'], 1414572)
+        non_code = sum(r['size'] for r in self.project['progress']['non_code'])
+        self.assertEqual(non_code, 172)
+        self.assertEqual(result['total_executable_code_bytes'] + non_code, 1414572)
+
+    def test_code_cannot_be_listed_as_non_code(self):
+        # A function as padding, whole and in part, and as a table; then a table cut short.
+        for item in ({'address': '0x800f53c0', 'size': 604, 'kind': 'padding'},
+                     {'address': '0x800f53c0', 'size': 4, 'kind': 'padding'},
+                     {'address': '0x800f53c0', 'size': 604, 'kind': 'linker_table',
+                      'symbols': ['DMClusterSkelTraverseHeirarchy__FP13CharOrient3_tP10CharSkel_tP7CMatrixP8CVector3P8CVector3']},
+                     {'address': '0x80009548', 'size': 160, 'kind': 'linker_table',
+                      'symbols': ['_rom_copy_info', '_bss_init_info']}):
+            with self.subTest(item=item):
+                project = json.loads(json.dumps(self.project))
+                project['progress']['non_code'] = [item]
+                project['progress']['code_bytes'] = 1414572 - item['size']
+                with self.assertRaisesRegex(ValueError, 'holds something else'):
+                    progress(self.original, [], project)
 
     def test_smaller_denominator_rejected(self):
         project = json.loads(json.dumps(self.project))

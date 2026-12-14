@@ -74,6 +74,12 @@ def source_files(rows):
     return len({r[0] for r in rows} - {"?"})
 
 
+def non_code_bytes():
+    """Bytes of the executable sections left out of the total (project.json's progress.non_code)."""
+    project = json.loads((ROOT / "config/GMFE69/project.json").read_text())
+    return sum(r["size"] for r in project["progress"]["non_code"])
+
+
 def linked_figures():
     """The second progress figure, from what research/tools/link_drafts.py last measured."""
     path = ROOT / "progress/GMFE69.linked.json"
@@ -117,7 +123,7 @@ def status_block(snapshot):
     game, lib, left = c["reconstructed_game"], c["restored_library"], sum(r[2] for r in rows)
     return f"""{measures_table(p, len(snapshot['units']))}
 
-Both are shares of the {p['total_executable_code_bytes']:,} code bytes in `.init` and `.text`. Only exact bytes count as verified progress.
+Both are shares of the {p['total_executable_code_bytes']:,} code bytes in `.init` and `.text`. The {non_code_bytes()} bytes there that are not code (two tables the linker writes and alignment padding, listed and checked in `project.json`) are left out. Only exact bytes count as verified progress.
 
 Exact bytes by category:
 
@@ -126,7 +132,7 @@ Exact bytes by category:
 | `reconstructed_game` (game code and EA engine) | {game['bytes']:,} | {game['functions']:,} | {game['units']:,} | {compilers(game)} |
 | `restored_library` (Dolphin SDK, MSL, MW runtime, EA audio libraries) | {lib['bytes']:,} | {lib['functions']:,} | {lib['units']:,} | {compilers(lib)} |
 
-About {kb(left)} isn't exact yet, in {len(rows)} functions across {source_files(rows)} source files; [Remaining.md](docs/Remaining.md) breaks it down by area. Another {p['total_executable_code_bytes'] - p['matching_code_bytes'] - left} bytes are outside any function symbol, which is why linked stops short of 100%."""
+About {kb(left)} isn't exact yet, in {len(rows)} functions across {source_files(rows)} source files; [Remaining.md](docs/Remaining.md) breaks it down by area."""
 
 
 def roadmap_block(snapshot):

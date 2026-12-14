@@ -1341,3 +1341,8 @@ than the differing line, closed two rows within ten minutes:
 (fm) Coordinator decision (reversible, flagged): row 51's `texts = slot++; if (texts[next = *(int*)++slot])` is an ordinary pointer walk
      inside one row, defined, and not the declined loop. If declined, revert 863ede10.
 -> 99.86% (1,412,536 / 1,414,572). nA (row 84) and nB (row 74) are still running.
+
+Run 9, later on 12-14. nA: row 84 DMMorphBlendDisplayLists (1,260 B, c3e5ea4d) LANDED into dmmorph_buffers: `count` includes the base shape.
+nB: row 74 stays 6 (61bf872d); constants and types are right. It continues for an hour on the missing inline calls that label gaps show
+in DMClusterSynthesizeMatrices (21 labels, original 43). The maintainer chose to leave the 172 non-code bytes out of the progress
+total (docs/Progress.md): **99.96% (1,413,796 / 1,414,400)**, row 74's 604 bytes left.

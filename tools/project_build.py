@@ -14,6 +14,7 @@ from tool_runner import run, sha256
 from setup import CONFIG, ROOT, setup
 from setup_compiler import setup_compiler
 from extab_patch import apply_patches, load_patches
+from code_map import check_non_code, non_code
 from data_strip import (DUPLICATE_SUFFIX, c_identifier, load_zero_fills, pool_item, pool_symbol, root_local_functions,
                         strip_objects)
 from sdk_build import LEADING_FILLER, compile_sdk, resolve_external, sdk_link_script, stripped_address
@@ -706,7 +707,9 @@ def write_context(original_path, original, blobs, directory):
 
 def progress(original, units, project):
     sections = {s["name"]: s["size"] for s in original.sections if s["flags"] & 6 == 6}
-    total = sum(sections.values())
+    check_non_code(original, project)
+    covered = [(f[1], f[1] + f[2]) for u in units for f in covered_functions(u)]
+    total = sum(sections.values()) - sum(b - a for a, b in non_code(project, covered))
     if sections != project["progress"]["executable_sections"] or total != project["progress"]["code_bytes"]:
         raise ValueError("Progress denominator differs from the original executable")
     validate_units(original, units)

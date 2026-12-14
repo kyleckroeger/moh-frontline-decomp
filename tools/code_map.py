@@ -18,6 +18,43 @@ def bounds(item):
     return start, start + item["size"]
 
 
+def non_code(project, intervals=()):
+    """The executable-section ranges that hold no code (project.json's progress.non_code), as (start, end) pairs.
+
+    They are left out of the denominator, so none of them may overlap another, verified source or (checked against
+    the original by check_non_code) any function."""
+    ranges = sorted(bounds(r) for r in project["progress"].get("non_code", []))
+    if any(a >= b for a, b in ranges) or any(b[0] < a[1] for a, b in zip(ranges, ranges[1:])):
+        raise ValueError("Empty or overlapping non-code range")
+    if any(a < d and c < b for a, b in ranges for c, d in intervals):
+        raise ValueError("Non-code range overlaps verified source")
+    return ranges
+
+
+def check_non_code(elf, project):
+    """Each non-code range is proven by the original: padding is zeros that no symbol with a size covers, and a linker
+    table is covered exactly by its named data objects. A function can be neither."""
+    for item in project["progress"].get("non_code", []):
+        start, end = bounds(item)
+        section = next((s for s in elf.sections if s["flags"] & 6 == 6 and
+                        s["address"] <= start and end <= s["address"] + s["size"]), None)
+        if section is None:
+            raise ValueError("Non-code range is outside the executable sections")
+        inside = sorted((s["address"], s["address"] + s["size"], s["name"], s["type"]) for s in elf.symbols()
+                        if s["size"] and s["type"] in (0, 1, 2) and 0 < s["section"] < 0xFF00
+                        and s["address"] < end and start < s["address"] + s["size"])
+        if item["kind"] == "padding":
+            data = elf.data[section["offset"] + start - section["address"]:][:end - start]
+            valid = end - start < 32 and not inside and not any(data)
+        elif item["kind"] == "linker_table":
+            valid = ([s[2] for s in inside] == item["symbols"] and all(s[3] == 1 for s in inside) and
+                     [s[0] for s in inside] + [end] == [start] + [s[1] for s in inside])
+        else:
+            valid = False
+        if not valid:
+            raise ValueError(f"Non-code range {item['address']} holds something else")
+
+
 def cluster_functions(functions):
     """Union overlapping entry points, preserving every symbol as evidence."""
     clusters = []

@@ -1,13 +1,13 @@
 {
- "exact_bytes": 1219272,
- "linked_draft_bytes": 195128,
+ "exact_bytes": 1413796,
+ "linked_draft_bytes": 604,
  "linked_bytes": 1414400,
- "total_bytes": 1414572,
- "linked_percent": 99.99,
- "linked_functions": 170,
+ "total_bytes": 1414400,
+ "linked_percent": 100.0,
+ "linked_functions": 1,
  "failed_functions": 0,
- "segment_bytes": 522032,
- "symbols_matched_loosely": 2,
- "unresolved_unreachable_references": 4,
+ "segment_bytes": 660,
+ "symbols_matched_loosely": 0,
+ "unresolved_unreachable_references": 0,
  "failed": {}
 }

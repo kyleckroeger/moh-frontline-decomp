@@ -91,8 +91,14 @@ bytes are verified like every other byte; there are no masks.
 
 ## Counting rules
 
-The overall denominator is every allocated executable byte in the pinned
-`Moh2RelGC.elf`: 1,414,572 bytes (`.init` 9,452 + `.text` 1,405,120). Only
+The overall denominator is 1,414,400 bytes: every allocated executable byte in the
+pinned `Moh2RelGC.elf` (1,414,572: `.init` 9,452 + `.text` 1,405,120) except 172 that
+are not code. Those are the linker's tables `_rom_copy_info` and `_bss_init_info` at
+the end of `.init` (164 bytes) and two 4-byte runs of zero padding in `.text` (before
+`PS_IDCT_row` and `TRKAccessFile`). The maintainer chose to leave them out on
+2026-12-14; figures from before that day use 1,414,572. `project.json` lists them as
+`non_code`, and the build checks each against the original: padding must be zeros that
+no sized symbol covers, a table must be exactly its named data objects. Only
 nonoverlapping, verified source-built function bytes earn credit. Restored library
 code and reconstructed game code are distinct categories. Accepted units may be
 fragments of an original translation unit. Code under an assembly file's size-0

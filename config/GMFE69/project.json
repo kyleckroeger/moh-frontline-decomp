@@ -945,10 +945,31 @@
     "bsbifunc_displayhint.json"
   ],
   "progress": {
-    "code_bytes": 1414572,
+    "code_bytes": 1414400,
     "executable_sections": {
       ".init": 9452,
       ".text": 1405120
-    }
+    },
+    "non_code": [
+      {
+        "address": "0x80009548",
+        "size": 164,
+        "kind": "linker_table",
+        "symbols": [
+          "_rom_copy_info",
+          "_bss_init_info"
+        ]
+      },
+      {
+        "address": "0x800fce5c",
+        "size": 4,
+        "kind": "padding"
+      },
+      {
+        "address": "0x8013705c",
+        "size": 4,
+        "kind": "padding"
+      }
+    ]
   }
 }

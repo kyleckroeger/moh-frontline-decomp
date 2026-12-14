@@ -9,7 +9,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from code_map import bounds, build_code_map, validate_code_map
+from code_map import bounds, build_code_map, non_code, validate_code_map
 from inputs import fingerprints, is_fresh, loaded_tools
 from setup import GAME_ID
 
@@ -142,7 +142,8 @@ def export(snapshot, root):
     total = project["progress"]["code_bytes"]
     matched = sum(totals.values())
     p = snapshot["progress"]
-    if (total != sum(project["progress"]["executable_sections"].values()) or matched > total or
+    excluded = non_code(project, intervals)
+    if (total != sum(project["progress"]["executable_sections"].values()) - sum(b - a for a, b in excluded) or matched > total or
             p["matching_code_bytes"] != matched or p["total_executable_code_bytes"] != total or
             p["matching_functions"] != function_count or
             p["categories"] != {k: totals[k] for k in ("reconstructed_game", "restored_library")}):
@@ -154,14 +155,21 @@ def export(snapshot, root):
                       key=lambda s: int(s["address"], 16))
     code_map = snapshot["code_map"]
     validate_code_map(code_map, intervals, sections)
+    unidentified = [bounds(r) for u in code_map["units"] for r in u["ranges"] if r["kind"] == "unidentified"]
+    if not set(excluded) <= set(unidentified):
+        raise ValueError("Non-code range is not an unidentified range of the code map")
     for mapped in code_map["units"]:
+        # Non-code is in the map, which accounts for every section byte, but not in the code measures.
+        ranges = [r for r in mapped["ranges"] if bounds(r) not in excluded]
+        if not ranges:
+            continue
         functions, mapped_sections = [], []
-        for item in mapped["ranges"]:
+        for item in ranges:
             record = {"name": item["name"], "size": str(item["size"]), "fuzzy_match_percent": 0,
                       "metadata": {"virtual_address": str(bounds(item)[0])}}
             (mapped_sections if item["kind"] == "unidentified" else functions).append(record)
         units.append({"name": mapped["name"],
-                      "measures": measures(sum(r["size"] for r in mapped["ranges"]), 0),
+                      "measures": measures(sum(r["size"] for r in ranges), 0),
                       "functions": functions, "sections": mapped_sections,
                       "metadata": {"complete": False, "auto_generated": True,
                                    "progress_categories": ["unreconstructed"]}})

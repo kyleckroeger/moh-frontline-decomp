@@ -104,6 +104,19 @@ class PublicProgress(unittest.TestCase):
         self.assertIn("tools/toolchain.json", names)
         self.assertNotIn("tools/sync_docs.py", names)
 
+    def test_non_code_leaves_the_measures_but_not_the_map(self):
+        self.write("project.json", {"units": ["example.json"],
+                                    "progress": {"code_bytes": 96, "executable_sections": {".text": 100},
+                                                 "non_code": [{"address": "0x80001060", "size": 4, "kind": "padding"}]}})
+        self.snapshot["input_sha256"] = fingerprints(self.root)
+        self.snapshot["progress"]["total_executable_code_bytes"] = 96
+        self.snapshot["code_map"]["units"][0]["ranges"][0]["size"] = 88
+        self.snapshot["code_map"]["units"].append({"name": "Unidentified code or padding/.text", "ranges": [
+            {"kind": "unidentified", "name": "pad", "address": "0x80001060", "size": 4}]})
+        report = export(self.snapshot, self.root)
+        self.assertEqual(report["measures"]["total_code"], "96")
+        self.assertNotIn("Unidentified code or padding/.text", [u["name"] for u in report["units"]])
+
     def test_inflated_snapshot_total_is_rejected(self):
         self.snapshot["progress"]["matching_code_bytes"] += 1
         with self.assertRaisesRegex(ValueError, "totals"):
