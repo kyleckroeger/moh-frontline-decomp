@@ -553,7 +553,6 @@
     "smemman.json",
     "stream_cb.json",
     "path_restore.json",
-    "spkt_tail.json",
     "smixer_reset.json",
     "smixer_dry.json",
     "smixer_destroy.json",

@@ -541,11 +541,11 @@ All 11 VERIFIED; PC errors 0 everywhere except sbasync_done 4 -> 0.
 SNDI_parsetimbre (stpparse.c) fills a SNDIPATCHHEADER (name from the mangled symbols) from a
 timbre's tag stream inside a loaded bank's patch; callers keep it on the stack. Eight units had
 their own view (stpparse's full set of offset names, stagpat's play fields, snddrv's sample
-fields, susercb/spkt_tail's render-mode check, sbadd's user data, sbremove/sresopat's opaque
+fields, susercb/spktplay's render-mode check, sbadd's user data, sbremove/sresopat's opaque
 blocks of 200/196 bytes); now one struct in `include/game/SNDBank.h`, 0xc0 bytes (stpparse
 writes `start` at +0xbc), with the tag that fills each field. Reconciled (decision (l): the
 parser only copies tags, so the readers name the fields):
-- +3 `channels` (stagpat `voiceCount`, susercb `unknown03`; spkt_tail had it unsigned): signed char.
+- +3 `channels` (stagpat `voiceCount`, susercb `unknown03`; spktplay had it unsigned): signed char.
 - +0x18 `rendermode` (susercb; sresopat read it as `*(unsigned short*)(data + 24)`).
 - +0x1a `envelopeLevel` (stagpat shifts it as the envelope's start level).
 - +0x64 `data`: snddrv's `unsigned char**`, the tag-138 data, i.e. the 32-bit sample-address slot
@@ -560,7 +560,7 @@ parser only copies tags, so the readers name the fields):
 - +0x34 `userdata[4]` is `unsigned char*` (sbadd's callback info `data` too), so the parser no
   longer stores a pointer in an int.
 No per-kind difference (decision (g)) turned up: every disagreement was a partial or wrong view.
-The size change (stagpat 0xc4, spkt_tail 0xbc, sbremove 200, sresopat 196 -> 0xc0) keeps every
+The size change (stagpat 0xc4, spktplay 0xbc, sbremove 200, sresopat 196 -> 0xc0) keeps every
 frame. All 8 VERIFIED. PC errors: stpparse 8 -> 7, snddrv 9 -> 7, the others 0/1 unchanged. Left
 in stpparse: the parser's tag tables are `int` arrays holding tag data pointers, and the
 data-plus-value fields (+0x20, +0x24, +0x2c, +0x30, and `extra`) are ints the voice record copies
