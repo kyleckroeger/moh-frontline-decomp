@@ -104,7 +104,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 | 76 | CreateDumpObject | 1,640 | objcreate.cpp | 0 | - | LANDED 12-13 (loop15 mAN) into unit objcreate_dump. |
 | 77 | PROFILE_UPDATE | 980 | debug_prof.cpp | 0 | C | LANDED 12-07 (loop13 mAC) into unit debug_prof. |
 | 79 | CPathNodeList ctor | 1,916 | PathNodeList.cpp | 0 | - | LANDED 12-13 (loop15 mAQ) into unit PathNodeList_closest. |
-| 82 | CScene::SweepAllExtents | 800 | scene.cpp | 176 | C | Profiling timers (what the IR dead-code pass keeps). |
+| 82 | CScene::SweepAllExtents | 800 | scene.cpp | 185 | C | Profiling timers. A 0 form (one-pass timer loops) is in research/drafts/pending and waits for a ruling. |
 | 84 | DMMorphBlendDisplayLists | 1,260 | dmmorph.cpp | 2 | S | Non-CTR counted loop with `cmplw j,count; blt`; exact form waits for a ruling (u64 cast). |
 | 85 | BSFileReadClass | 3,768 | bsfile.cpp | 209 | C | `count` as a memory object (inline-region slot). |
 | 86 | CParticleSystem::RenderSystem | 4,532 | particlesystem.cpp | 0 | - | LANDED 12-13 (loop15 mAM), unit particlesystem_render. |

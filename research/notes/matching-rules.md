@@ -1128,3 +1128,6 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   BIFunc_PlayerScreenFlash, 39 -> 0, landed). Two by-value setter calls gave the original's slots but had been dropped for their
   schedule. All loads before the first store, when the store may alias them, means the source had read them all into
   locals. Combine half-right forms before giving either up. research/notes/screenflash-row89.md.
+- **Dead scalar timers: a one-pass loop on the later use keeps the earlier dead store** (mAQ, row 82 SweepAllExtents, 185 -> 0
+  in the harness, not landed, form awaiting a ruling). The loop goes on the second half's `t -= OSGetTick()`, not on the
+  `t = -OSGetTick()` whose `neg` survives. research/notes/sweepallextents-row82.md.
