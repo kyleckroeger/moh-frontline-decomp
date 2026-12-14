@@ -7,8 +7,8 @@
 //
 // Inferred, not in any mangled name: the data members, as objcreate.cpp's view has them: the scene node
 // GetSceneNode returns (+0x10; CWeapon::Init stores the weapon there) and the proximity record whose
-// address GetProximityData returns (+0x14; only its first word is attested here: CWeapon::Init zeroes
-// the four words from +0x14, so the record may be longer).
+// address GetProximityData returns (+0x14, _ProximityData's four words, as in the other BSGO_* kinds:
+// CWeapon::Init and CreateDumpObject zero them).
 #ifndef GAME_BSGO_DUMMY_H
 #define GAME_BSGO_DUMMY_H
 
@@ -20,7 +20,7 @@ public:
     virtual _ProximityData* GetProximityData() { return (_ProximityData*)m_proximity; }
 
     ISceneNode* m_sceneNode;
-    unsigned char m_proximity[4];
+    int m_proximity[4];
 };
 
 #endif

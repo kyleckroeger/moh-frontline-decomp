@@ -63,9 +63,6 @@ public:
     LevelFileContentsStruct_* m_definition;     // +0x2c8
     int m_pendingSound;
     BSGO_Dummy m_scriptObject;                  // +0x2d0 (its scene node +0x2e0, proximity +0x2e4: thrown_obj's m_self, m_value2e4)
-    int m_value2e8;                             // +0x2e8
-    int m_value2ec;
-    int m_value2f0;
     unsigned char flag0 : 1;                    // +0x2f4
     unsigned char flag1 : 1;
     unsigned char flag2 : 1;

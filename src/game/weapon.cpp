@@ -176,10 +176,10 @@ void CWeapon::Init(EWeaponTypes type, WeaponProperties_struct* properties, IScen
         m_muzzleFlash = g_pStaticObjectMuzzleFlashNPC;
         break;
     }
-    m_unknown2f0 = 0;
-    *(int*)m_scriptObject.m_proximity = 0;
-    m_unknown2f8 = 0;
-    m_unknown2f4 = 0;
+    m_scriptObject.m_proximity[1] = 0;
+    m_scriptObject.m_proximity[0] = 0;
+    m_scriptObject.m_proximity[3] = 0;
+    m_scriptObject.m_proximity[2] = 0;
     *(int*)&m_scriptObject = 0;
     m_scriptObject.m_sceneNode = this;
 }

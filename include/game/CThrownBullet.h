@@ -79,9 +79,6 @@ public:
     ThrownBulletProperties_struct* m_properties;
     ISceneNode* m_firedBy;                  // +0xac
     BSGO_Dummy m_scriptObject;              // +0xb0 (thrownbullet's m_self is its m_sceneNode, +0xc0)
-    int m_value0c8;
-    int m_value0cc;
-    int m_value0d0;
     CLightVolumeManager m_lightVolumes;     // +0xd4
     unsigned char unknown0ec[4];            // thrownbullet's view gives m_lightVolumes all 0x1c bytes
     CVector3 m_velocity;

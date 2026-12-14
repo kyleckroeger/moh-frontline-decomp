@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 943,
- "function_bytes_by_status": {"consistent": 26800, "verified": 1378756},
+ "function_bytes_by_status": {"consistent": 25160, "verified": 1380396},
  "data_bytes_owned": 1956279,
  "data_bytes_total": 1976252,
  "functions": [
@@ -686,7 +686,7 @@
  [2147744336, 188, "DestroyDumpObject__FP13CStaticObject", "verified", "src/game/objcreate_dump.cpp"],
  [2147744524, 208, "MarkDumpObjectForDestruction__FPv", "verified", "src/game/objcreate_dump.cpp"],
  [2147744732, 80, "HitDumpObject__FP13CStaticObjectPiPiP9EDumpTypePi", "verified", "src/game/objcreate_dump.cpp"],
- [2147744812, 1640, "CreateDumpObject__FRC8CVector3RC11CQuaternionii", "consistent", "research/drafts/CreateDumpObject.8003fc2c.cpp"],
+ [2147744812, 1640, "CreateDumpObject__FRC8CVector3RC11CQuaternionii", "verified", "src/game/objcreate_dump.cpp"],
  [2147746452, 8, "GetScriptObject__13CPlayerObjectCFv", "verified", "src/game/objcreate_playerscript.cpp"],
  [2147746460, 304, "CreateObject__FP20TriggerObject_structiPv", "verified", "src/game/objcreate_create.cpp"],
  [2147746764, 488, "UpdateObjectCreation__Fv", "verified", "src/game/objcreate_create.cpp"],

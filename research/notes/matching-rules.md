@@ -1017,3 +1017,10 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   user local (several uses, not propagated) and the compiler makes the moving pointer itself.
 - **`li rA,k; mr rB,rA` against two `li` elsewhere tells which locals are shared** (same row): the `mr` needs both values
   to be compiler temps, so both variables were already defined earlier in the function (or live in an inline).
+- **A helper with two returns, whose result a second helper reassigns, leaves two coalesced copies** (mAN, row 76
+  CreateDumpObject, 30 -> 0, landed). `Find()` (`if (i == 25) return 0; return node;`) called by `Allocate()` (`if (!node)
+  node = oldest; return node;`) changes no instruction and adds +2 stale degree on everything live there. The same
+  statements written out, or in one single-return helper, add none. If the caller itself tests the result, the copy
+  survives as a `mr`: move the test into the helper. research/notes/createdumpobject-row76.md.
+- **`x / 2.0f` loads x first, `x * 0.5f` loads the constant first** in either operand order (same row). score.py masks
+  relocated loads, so a swapped pair only shows in port_unit ("Compiled code refers to X where the original ...").

@@ -72,18 +72,7 @@ These rows are code-exact or nearly so with a form the maintainer declined, or t
 - **Sources:** scratch/loop7/dD/notes.md, scratch/loop3/slots1/notes.md, research/plans/three-day-loop.md (question 11).
 
 ### 76 CreateDumpObject (objcreate.cpp, 1,640 B)
-- **Score:** 56 (blind 2), research/drafts/CreateDumpObject.8003fc2c.cpp. Other forms:
-  - **30 (rescored 12-05):** scratch/loop5/mid/cdo/v2.cpp. Accepted forms: a named-local single-use allocation inline, and `int health = ...; if (health == (int)max)`.
-  - 2: scratch/loop6/pe/cd_best2.cpp, code-exact. It uses the nested placement new, declined 2026-11-29.
-- **Why:** What is left is register colouring.
-  - simadd.py shows the original needs +2 stale degree on object, value and type.
-  - Each placement new adds one coalesced temp-to-temp copy at codegen. The nested `new ((void*)new (p) char) CVolSphere` per sphere supplies exactly those copies.
-  - Pass/PassS wrappers, operator new variants, `void* mem` locals and helper inlines are all copy-propagated away in the IR.
-- **Reopens on:**
-  - a re-ruling of the nested placement new; or
-  - a natural value with two definitions live across the switch, such as a branchy inline or a placement-new null path.
-  - Also: harvest v2.cpp.
-- **Sources:** scratch/loop6/pe/notes.md, scratch/loop5/mid/notes.md, scratch/loop5/fitB/notes.md.
+- LANDED 12-13 (loop15 mAN) into unit objcreate_dump, without the nested placement new; research/notes/createdumpobject-row76.md.
 
 ### 50 CPartBin::Link (own file at 0x800f5930, 1,492 B)
 - **Score:** 4 (blind 4), research/drafts/CPartBin_Link.800f5930.cpp. The old 0-forms used the declined explicit-temporary chain. On today's shared CVector3.h they score 183/185.
@@ -389,7 +378,7 @@ Rows by primary section:
 | Row | research/drafts score | Better draft | Score | Form status |
 | --- | ---: | --- | ---: | --- |
 | 18 CreateDestructable | 11 | scratch/loop8/tD/cd2.cpp | 2 | in research/drafts (repaired at HEAD 12-06, mB) |
-| 76 CreateDumpObject | 56 | scratch/loop5/mid/cdo/v2.cpp | 30 | in research/drafts (repaired at HEAD 12-06, mB) |
+| 76 CreateDumpObject | 0 | src/game/objcreate_dump.cpp | 0 | LANDED 12-13 (loop15 mAN) |
 | 66 FindIntersection | 266 | src/game/capsule_plane.cpp | 0 | LANDED 12-07 (loop13 mS2); research/notes/findintersection-row66.md |
 | 85 BSFileReadClass | 209 | scratch/loop7/dC/BEST187.cpp | 187 | interim form only |
 | 32 CCDBVolBox::TestCollision | 449 | scratch/loop4/sweep/hc/r32_best.cpp | 445 | PROMOTED 12-06 (mB) |

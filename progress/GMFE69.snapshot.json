@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1387600,
+    "matching_code_bytes": 1389240,
     "total_executable_code_bytes": 1414572,
-    "percent": 98.09327485628162,
+    "percent": 98.2092109839584,
     "categories": {
-      "reconstructed_game": 1150840,
+      "reconstructed_game": 1152480,
       "restored_library": 236760
     },
-    "matching_functions": 4989
+    "matching_functions": 4990
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -753,7 +753,7 @@
     "src/game/objcreate_create.cpp": "7c8fc9e59b0e8cb7d1f39aabfd7dfd0e9b049e59a5bb3acef10c4a596c639d34",
     "src/game/objcreate_createplayer.cpp": "4336378ca5c0ec5243fd7d7eaa25fd56320da53cfd1022cd74c2ffe8ffd4c4c2",
     "src/game/objcreate_destroy.cpp": "958c8cb244c853914b950d9f6a621ba00a5dc136d93f49342eb8d9b58b5ebde0",
-    "src/game/objcreate_dump.cpp": "0b834a955739d840598bbb4f5e17439c620bf4051bc6607dfa0fc911c683702c",
+    "src/game/objcreate_dump.cpp": "282e8e2a35c9515a10b593ea68080edd565d81a289f513a5ca6f39342acbd3eb",
     "src/game/objcreate_german.cpp": "9b28d77e3d77997e874528c543f472ee18dda4722284e2d9db4b99b12061e416",
     "src/game/objcreate_nonvis.cpp": "f4372dcd7ff818d4143d4b98b3a690f68e6fe46efb9c44bd9963bc52fab2deaf",
     "src/game/objcreate_playerscript.cpp": "bfd3494d6286e9429d1913b1e0afed6548c48a83d48af63fa08501eff974b993",
@@ -887,7 +887,7 @@
     "src/game/vector.cpp": "1070605f97ee09b99a396c3707d279ad3c18da95a0e4c62b933a5a708617a1d2",
     "src/game/viewport.cpp": "d69f9988a04de4292d4811d62a1921b26165dbb50f080b1a2210990774265b4d",
     "src/game/volume_query_test.cpp": "2551984cebb62f249ca162d0dfff7ac8c63be3616b4f93ea621c35d35784c2b1",
-    "src/game/weapon.cpp": "9de52f1f03d3a72d2c9c2869680fd5377830d4364402693d9626ed253b6cf200",
+    "src/game/weapon.cpp": "4ec12498acba9b87cbe928ab235c690c7fb0561647c98709570b48fc15b94179",
     "src/game/weaponfactory.cpp": "789bd44b4849bf45460c077ae479d53a2ceb46f29f4f4c22223ef141aef1030f",
     "src/game/world_object.cpp": "7418fae6bb72c9c1f2981f67416241f3d49edafac0ff8123d9ce71a1e4c17fbc",
     "src/game/world_volume.cpp": "0eb6bc65987f363431e82138970314f8ddc5b2f02a8fcb0e9123e2fb6306e25d",
@@ -1239,7 +1239,7 @@
     "include/game/BPDRecords.h": "44955b288d8248df3dc58e54e24ed7e3b3d5ae1e8a34a58923f326b7ca95030a",
     "include/game/BSGO_Basic.h": "2628810ccb94ff03bb0485db26a3a4a82bb4adda16961de7350bbc49994df63c",
     "include/game/BSGO_Destructable.h": "741b0b413213633e2545b4a9487de4b1fdb155b6ba0bd8cf7c4a74c61011f50d",
-    "include/game/BSGO_Dummy.h": "d91a5f936342bf63655b68cafee9311a903cd7abc27b6d2f76f4ba33ddf7b5fe",
+    "include/game/BSGO_Dummy.h": "58c32c1856fd1444254bd2d85a9726629ebc437f97e672c42cba4750ef328774",
     "include/game/BSGO_Player.h": "574c2c8dfc67262a7c89c137165e3fc91ec3ebfc60cb7dd07b6556ca1215084a",
     "include/game/BSGO_Soldier.h": "68e95c6db992294c5056ab86c732810d802ef10c2337e0850a14d600c062ab89",
     "include/game/BSGO_Tank.h": "4962e0ef8d41a20d98611b2d2386cb02cc08515a8f5d8a0d30c171ccaf816f56",
@@ -1348,8 +1348,8 @@
     "include/game/CTexture.h": "0643aad884c7d3ef02a2596c05e2a0cd8c78eb2759766b259d949b9a8db303e9",
     "include/game/CTexturePack.h": "27acefc24fbe77828e980b657e99cd46c30a55bc469dd629f8ed425af52cb831",
     "include/game/CTextureSwapCache.h": "a718c74694c9dabd168c9edfe4b7af7a55b83e97ceb11da96c1c9d75f5a31899",
-    "include/game/CThrownBullet.h": "6f6b7da1e8d80110b19a64d24bd73e58d7bda4414c714dcdd2b12cc56a2fbddc",
-    "include/game/CThrownObject.h": "15df1b5a98c4c245733adaf1aa0ff875d5c45520b1e377cc6010c380a60a6114",
+    "include/game/CThrownBullet.h": "e80267eb16c83f708942a71478de2c75bab9e430d11c7122c541ae5fe09e29fc",
+    "include/game/CThrownObject.h": "000296776089c0cf8ed4a0124214f3aa19d41fca9cee5787a41179e56863c0bc",
     "include/game/CUcodeRenderBin.h": "b0260bd71cf0a7cdf7c5d8bad4d697b4fc5e2129035c03778f1eb93a62cc2dbe",
     "include/game/CUserMessageTable.h": "f7a793390028e55cc4fa670979c507de230a015025eb5f211b579d9ee1101a47",
     "include/game/CVector2.h": "b520afb136d38ee2ce9b76ee97fc331cab9e8e05febb11fbd9467253e383ae5d",
@@ -1360,7 +1360,7 @@
     "include/game/CVolCapsule.h": "4490383fa26ada254c18fc47377fa38deb63f82d47e7eebcd044b3940c368fa8",
     "include/game/CVolFiber.h": "1c1240607a524f0aec38991f1036aab66a5b645941014984b8a1c5527b09b84d",
     "include/game/CVolSphere.h": "1c212e0657f0063e73c2492b0a379fb68b3699f531bedaa285def0dd071332b5",
-    "include/game/CWeapon.h": "a8e7a8914c7eb18a4e44823163631b4def054f6f0f7173a9bee6d52401b47f00",
+    "include/game/CWeapon.h": "3d41dffbd65633878c813843c5fb0740232513ec6ec35513fcda82b67e3fb6b7",
     "include/game/CWeaponFactory.h": "a73f039e6c4eab545070f375f17d7d5881a63f80ea68ed5b26f62d8f670b2708",
     "include/game/CWorldObject.h": "fb4e9bcb17fa194e88d656fff693ce1dca6cf81d89a0e1ccaf76e8e30d7cb5ff",
     "include/game/CWorldVolume.h": "c2dce44435f5ef9ae97dde643ce812c21b218e8f902130c7d60bba12dacf4841",
@@ -2165,7 +2165,7 @@
     "config/GMFE69/objcreate_create.json": "d2c932513db556bcd663a09f4f936df66dc89f080f2bf6042778fecb00bb1fd7",
     "config/GMFE69/objcreate_createplayer.json": "86568d9c5e153d65213d86eba4cf6ab45da806dfb8c1fcb78e384e483216edc9",
     "config/GMFE69/objcreate_destroy.json": "9c07cd3bacbb569844cdb4aef7561e780d0e74aa3040b2a9e98b6426a0bdb795",
-    "config/GMFE69/objcreate_dump.json": "89d96cdb2c91b68375486838bce81fa9c74082ac8a1467950f2132430a1a60ea",
+    "config/GMFE69/objcreate_dump.json": "5ba7bbf7d595507d60bbfd25c70394e730a0d83cb33171cac39b38833c5410b6",
     "config/GMFE69/objcreate_german.json": "3cf98d014f062e22e4f6ec4425a1f7e1cc82aff00caffe8dd46e03d534c794a8",
     "config/GMFE69/objcreate_nonvis.json": "9e74afd145a6c34d09543153ce9218bd10c2c74afd6f48ebe4975c6cf8acf5d6",
     "config/GMFE69/objcreate_playerscript.json": "5229e3a9e61195c7800c4a93b751a29ae360dd2022cb6ae21f011288c92d4381",
@@ -34691,8 +34691,8 @@
     {
       "id": "objcreate_dump",
       "category": "reconstructed_game",
-      "functions": 5,
-      "code_bytes": 884,
+      "functions": 6,
+      "code_bytes": 2524,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -34726,8 +34726,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "619334d34eb25962e8478eab32bfe1170bd2649425400ae9f60dd12ae6248211",
-      "linked_sha256": "f734dbd8d4c5e18508c156f2eb59e6ec1a0ca059d418d8730beec24981b39ef8"
+      "object_sha256": "3521ddfe3301a710c6ec7fcdf5ce8becea594d4f000814e26245654437e0ec2f",
+      "linked_sha256": "40e91a0c1d60b3317533bc6778dfe019ab902548a8ac479aea17776a6115ee65"
     },
     {
       "id": "objcreate_create",
@@ -42903,13 +42903,6 @@
             "size": 2028,
             "kind": "function",
             "name": "CreateDestructable__FP20TriggerObject_structi",
-            "evidence": "exception-index"
-          },
-          {
-            "address": "0x8003fc2c",
-            "size": 1640,
-            "kind": "function",
-            "name": "CreateDumpObject__FRC8CVector3RC11CQuaternionii",
             "evidence": "exception-index"
           }
         ]

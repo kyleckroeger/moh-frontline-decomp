@@ -11,8 +11,8 @@
 // symbol), the data members (weapon.cpp's names; offsets from weapon.cpp and the
 // 41 matched views), the result types, the bitfields at +0x2c0. m_properties is the WeaponProperties_struct
 // that Init takes (game/WeaponProperties.h). CanAddAmo is a view-only inline too (ruling 11). The script object at +0x2d8 is
-// a BSGO_Dummy (game/BSGO_Dummy.h; Init points its scene node at the weapon); the words after it
-// (+0x2f0..+0x2f8) are zeroed by Init and may belong to its proximity record. 0x2fc bytes of members, 0x300
+// a BSGO_Dummy (game/BSGO_Dummy.h; Init points its scene node at the weapon and zeroes its proximity
+// record). 0x2fc bytes of members, 0x300
 // with the 16-byte alignment of its matrices.
 #ifndef GAME_CWEAPON_H
 #define GAME_CWEAPON_H
@@ -91,9 +91,6 @@ public:
     float m_weaponSpeedScale;               // +0x2d0
     ISceneNode* m_owner;
     BSGO_Dummy m_scriptObject;              // +0x2d8
-    int m_unknown2f0;                       // +0x2f0
-    int m_unknown2f4;
-    int m_unknown2f8;
 };
 
 #include "game/CSoldierObjectWeapons.h"
