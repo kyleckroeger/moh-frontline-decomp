@@ -1,7 +1,7 @@
 // A prop BSP tree file (the level's trigger/cover-point tree, loaded from the level big file by
 // LoadPropBSPTree, propdat.cpp): the on-disc structs, shared by the loader (propdat.cpp,
 // PatchUpPropBSPTreeNode/Leaf) and the files that walk it or read its leaves (proxtrig,
-// proxtrig, AIFilter_astar) (research/notes/disc-formats.md).
+// proxtrig, AIFilter.cpp) (research/notes/disc-formats.md).
 //
 // Byte order: little-endian on the disc. LoadPropBSPTree swaps it once (unless the caller says
 // it already is): the header's two words, then each node and leaf and the leaf's lists.

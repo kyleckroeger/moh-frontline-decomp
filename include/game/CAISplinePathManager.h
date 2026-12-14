@@ -17,7 +17,7 @@ public:
     void FreeGenerateBuffers();
     void GenerateSplinePath(unsigned long, unsigned long, unsigned long, const _aifilter_simple_v3*);
     // Inferred inline (no symbol): the path with an id (the one after the last if none has it). Defined by the files
-    // that use it (AIFilter_astar, bsbifunc.cpp), after CAISplinePath.h.
+    // that use it (AIFilter.cpp, bsbifunc.cpp), after CAISplinePath.h.
     inline CAISplinePath* GetPath(unsigned long id);
 
     unsigned long m_count;                  // +0x00

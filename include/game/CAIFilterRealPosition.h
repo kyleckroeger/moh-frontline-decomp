@@ -30,7 +30,7 @@ public:
         z = z_;
     }
     CAIFilterRealPosition(float ax, float ay, float az) { x = ax; y = ay; z = az; } // inferred from ObstacleAvoidance
-    CAIFilterRealPosition(CVector3 v);                                       // AIFilter_queries; CAIFilterRealVector3.h
+    CAIFilterRealPosition(CVector3 v);                                       // AIFilter.cpp; CAIFilterRealVector3.h
     CAIFilterRealPosition& operator=(const CAIFilterRealPosition& o) {      // inferred from AIObject, PathNodeList
         float y_;
         float z_ = o.z;

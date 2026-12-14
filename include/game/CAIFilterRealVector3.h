@@ -26,7 +26,7 @@ public:
         *(CVector3Data*)this = *(const CVector3Data*)&o;
         return *this;
     }
-    // From a game vector (by value, then x, y, z); inferred from AIFilter_soldier_movetarget, AIFilter_queries.
+    // From a game vector (by value, then x, y, z); inferred from AIFilter.cpp.
     CAIFilterRealVector3& operator=(CVector3 v) { x = v.d.v[0]; y = v.d.v[1]; z = v.d.v[2]; return *this; }
     CAIFilterRealVector3& operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
     CAIFilterRealVector3& operator+=(const CAIFilterRealVector3& o) { x += o.x; y += o.y; z += o.z; return *this; }

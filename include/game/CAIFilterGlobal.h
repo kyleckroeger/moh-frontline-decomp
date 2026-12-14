@@ -3,7 +3,7 @@
 //
 // From the original: the member functions' mangled names (their parameter types) and the size (24 bytes, the
 // g_aigAIFilterGlobalObject symbol). Inferred, not in any mangled name: static vs non-static, the result types (each
-// from the fragment that defines the function), the members and their names (AIFilter_global's for m_frame/m_time;
+// from the function's definition), the members and their names (AIFilter.cpp's for m_frame/m_time;
 // m_largestObjectSize is what mainloop_game passes to CAnimObjFactory::SetLargestObjectSize, and the static
 // initialiser's three stores into it are object sizes).
 #ifndef GAME_CAIFILTERGLOBAL_H

@@ -6,8 +6,8 @@
 // GetAttachPointMatrix, AttachFloatingBone, DetachFloatingBone). Weak in the original: the empty overrides,
 // the attach defaults and the two AsAnimObject are only declared here (anim_obj.cpp places them
 // __declspec(weak), in the original's order, which the class's inline order would not give); SetScript and
-// GetWorldLinearVelocity are declared only too, defined __declspec(weak) by the one-function fragments that hold
-// their copies (objcreate.cpp, AIFilter_animobj_velocity; decision (y)); inline: GetScriptObject
+// GetWorldLinearVelocity are declared only too, defined by the files that hold
+// their copies (objcreate.cpp, AIFilter.cpp; decision (y)); inline: GetScriptObject
 // (bsbifunc.cpp) and SetCollisionId (bsbifunc.cpp emits it after its first use, where the original has it),
 // bodies as those fragments have them; every other
 // member is out of line (anim_obj.cpp). Member functions and parameter types from the mangled names.
@@ -88,7 +88,7 @@ public:
     virtual void SetPosition(CVector3);
     virtual void SetBasis(CVector3, CVector3, CVector3);
     virtual void Orthonormalize();
-    virtual CVector3 GetWorldLinearVelocity() const;  // weak: placed by AIFilter_animobj_velocity
+    virtual CVector3 GetWorldLinearVelocity() const;  // weak: placed by AIFilter.cpp
     virtual void EnterLightVolume(BPDLightVolume*);
     virtual void ExitLightVolume(BPDLightVolume*);
     virtual BPDLightVolume* GetLightVolume();

@@ -4,7 +4,7 @@
 // From the original: __vt__21CAIFilterPlayerObject (0x801836bc) with the destructor and GetLookDirection
 // overridden. The destructor is out of line (0x8005ace0), so it is the key function; GetLookDirection is weak
 // (0x8005a410) and needs CAIPlayerDoodad/CPlayerObject complete, so it is declared only here: its weak copy is placed
-// by its own fragment (AIFilter_queries.cpp, decision (y)), as CAIFilterSoldierObject.h does. Every other member is
+// by AIFilter.cpp (decision (y)), as CAIFilterSoldierObject.h does. Every other member is
 // out of line in AIFilter.cpp. Member functions and parameter types from the mangled names.
 //
 // Inferred, not in any mangled name: the data. +0x14 m_nextCheck is the time of the next vision check (Update);

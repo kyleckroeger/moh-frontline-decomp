@@ -3,7 +3,7 @@
 //
 // From the original: the class name (mangled names: CAIObject::ComputeAStarPath, GetNextPathNode,
 // AddChildrenToSearchNodeQueue, CSearchNode::Setup); "children" follows AddChildrenToSearchNodeQueue. Inferred: the
-// members and their offsets (AIObject_visionseek, SearchNode, PathNodeList, AIFilter_runaway).
+// members and their offsets (AIObject_visionseek, SearchNode, PathNodeList, AIFilter.cpp).
 // The position is three floats: m_searchNode follows at +0xc, so it is not a 16-byte CAIFilterRealPosition
 // (decision (ct)). CPathNodePosition is this project's name, not attested.
 #ifndef GAME_CPATHNODE_H

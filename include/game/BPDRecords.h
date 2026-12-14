@@ -309,13 +309,13 @@ struct BPDLightVolume {
     int field2c;
 };
 
-struct _aifilter_simple_v3;           // a path point (x, y, z; AIFilter_global.cpp)
+struct _aifilter_simple_v3;           // a path point (x, y, z; AIFilter.cpp)
 
 // A spline path (the paths table at header +0x10).
 struct BPDPolyPath {
     int id;
     int count;
-    GAME_PTR32(_aifilter_simple_v3) points; // relocated by AIFilter_global
+    GAME_PTR32(_aifilter_simple_v3) points; // relocated by AIFilter.cpp
 };
 
 #endif

@@ -4,7 +4,7 @@
 // named by the mangled symbols; the members are inferred from offsets. The
 // object's position is the game's CVector3 (copied as a doubleword pair) and
 // is converted through an inferred inline constructor (as in
-// AIFilter_queries.cpp, now CAIFilterRealVector3.h's); the target's copy is
+// AIFilter.cpp, now CAIFilterRealVector3.h's); the target's copy is
 // written out through the (fff) constructor, z and y read first (decision
 // (cu)). The rest of the file is in other units.
 
