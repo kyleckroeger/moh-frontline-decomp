@@ -23,7 +23,7 @@ public:
     // sphere.
     static void* operator new(unsigned long size) { return DWI_alloc(0, size, 1024); }
     static void* operator new(unsigned long, void* place) { return place; }
-    // View-only inline constructor (no symbol; ruling 11): inferred from explosion_dtor (CExplosion's m_sphere)
+    // View-only inline constructor (no symbol; ruling 11): inferred from explosion.cpp (CExplosion's m_sphere)
     CVolSphere() {}
     CVolSphere(CVector3 center, float radius) : m_radius(radius), m_center(center) {}
     virtual ~CVolSphere();
@@ -53,7 +53,7 @@ public:
 
     unsigned char unknown04[8];
     float m_radius;
-    // 16-aligned in the original: a stack CVolSphere realigns the frame to 16 (PathNodeList, box_dispatch2)
+    // 16-aligned in the original: a stack CVolSphere realigns the frame to 16 (PathNodeList, box.cpp)
     CVector3 m_center __attribute__((aligned(16)));  // +0x10
 };
 

@@ -48,11 +48,11 @@ public:
     CVolBox& operator=(const CVolBox&);
     float GetWidth() const;
     float GetDepth() const;
-    // View-only inline accessors (no symbol in the original; ruling 11): names inferred from box_line,
-    // box_sphere, box_testtriangle, box_visibility (GetAxis) and cdbgeom, box_linedist (GetCenter)
+    // View-only inline accessors (no symbol in the original; ruling 11): names inferred from box.cpp (GetAxis, GetCenter)
+    // and cdbgeom.cpp (GetCenter)
     CVector3 GetAxis(int i) const { return (&m_basisX)[i]; }
     CVector3 GetCenter() const { return m_center; }
-    // names inferred from box_linedist: the half-extent along axis i (both forms; a switch, not an index)
+    // names inferred from box.cpp: the half-extent along axis i (both forms; a switch, not an index)
     float Extent(int i) const {
         float extent;
         switch (i) {

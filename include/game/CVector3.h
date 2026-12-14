@@ -10,7 +10,7 @@
 // reach the members of an anonymous struct, so plain x/y/z names can't sit beside the union.
 // SPELLING RULE: members are spelled d.v[i] (x = d.v[0], y = d.v[1], z = d.v[2], w = d.v[3]),
 // except Set, which stores through d.c.x/y/z. The spelling is not cosmetic under MWCC: element
-// d.v[i] and member d.c.x schedule differently (plane_ctor needs Dot in d.v, box_sphere needs
+// d.v[i] and member d.c.x schedule differently (plane_ctor needs Dot in d.v, box.cpp needs
 // Set in d.c). A NEW inline here must have its spelling tested over every includer
 // (one_unit), not picked by taste. Includers spell d.v[i]; d.c only where a unit needs it.
 //
@@ -152,7 +152,7 @@ public:
         float az = a.d.v[2];
         d.v[2] = t * (b.d.v[2] - az) + az;
     }
-    float& operator[](int i) { return d.v[i]; }                            // inferred from box_pointdist, box_linedist
+    float& operator[](int i) { return d.v[i]; }                            // inferred from box.cpp
     const float& operator[](int i) const { return d.v[i]; }
 } __attribute__((aligned(8)));
 

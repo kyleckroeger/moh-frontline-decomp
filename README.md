@@ -21,8 +21,8 @@ Exact bytes by category:
 
 | Category | Code bytes | Functions | Units | Compilers |
 | --- | ---: | ---: | ---: | --- |
-| `reconstructed_game` (game code and EA engine) | 1,072,208 | 3,759 | 390 | `GC/1.3`, `GC/1.3.2` |
-| `restored_library` (Dolphin SDK, MSL, MW runtime, EA audio libraries) | 342,192 | 1,250 | 183 | `GC/1.2.5`, `GC/1.2.5n`, `GC/1.3`, `GC/1.3.2` |
+| `reconstructed_game` (game code and EA engine) | 1,177,980 | 4,019 | 399 | `GC/1.3`, `GC/1.3.2` |
+| `restored_library` (Dolphin SDK, MSL, MW runtime, EA audio libraries) | 236,420 | 990 | 174 | `GC/1.2.5`, `GC/1.2.5n`, `GC/1.3`, `GC/1.3.2` |
 
 Every function is exact. The figure covers code only: some data still comes from the original, and names, types and file boundaries the symbols don't give are inferred.
 <!-- /sync_docs:status -->

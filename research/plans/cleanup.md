@@ -48,3 +48,31 @@ unit can place, so it goes with step 1. The rest: evidence in research/notes/uno
 ## Status
 
 - 2026-12-14: step 1 started, run 1, agents cA to cD. Start: 942 units, 44 split files in 451 pieces.
+- 2026-12-14, run 1 ended (agents cA to cE): **942 -> 573 units; 43 named split files -> 4.** sbasync.c was joined from two units without a
+  file name. Data still from the original: 8,401 B initialised (was about 19 KB: .data 3,866, .sdata2 3,013, .rodata 1,448, .sdata 16) and
+  58 B of .sbss (was 245 B). Code stays at 1,414,400 / 1,414,400.
+
+### Next session (say "continue the cleanup plan")
+
+1. **publisher.cpp (5 -> 1):** exact and VERIFIED in a sandbox, not landed. It changes include/game/DwiHashMap.h, which other landings have
+   changed since: repeat the header trial, then port. scratch/cleanup/cB/notes.md, src/publisher.cpp, specs/publisher.py.
+2. **compartment.cpp (16 units):** research/notes/compartment-merge.md. DrawNode calls fast_vec members that the shared header inlines.
+3. **matrix.cpp (3 units):** research/notes/merge-matrix.md. CMatrix::Rotate differs in float registers in one file (3,240 forms tried).
+4. **AIObject.cpp (2 units):** research/notes/merge-AIObject.md. ~CAIObject inlines RemoveFromGlobalList.
+5. Then step 2 (the rest of the data) and step 3 (shared types, names, odd forms), with several agents. Comments in docs/ and src/ that
+   describe the former fragments go with step 4.
+
+Agents' handoffs: scratch/cleanup/NAME/notes.md (commands, findings). Their worktrees under scratch/ can go in step 4, with about 80 older ones.
+
+### Questions for the maintainer (none blocks the list above)
+
+- **(q1) Functions the original linker dropped.** Constants in .sdata2 that no linked function uses, or that stand out of order, show
+  that some files had a function that isn't in the image. Three files now contain one, marked inferred: anim_callback.cpp
+  (`TurnTowardTarget`, name ours), explosion.cpp (`IsAbove`), box.cpp (`SegmentBoxSqrDistance`, an inline helper before), and proxtrig.cpp
+  keeps `IsPointInLightVolume` as one. This follows the 2026-11-13 ruling on gap functions. Are they all right, and may path.c,
+  AISplinePath.cpp and AIObject.cpp get one each? There the content would be invented; only the constants are known.
+- **(q2) Named locals that keep a function a call** (AIFilter.cpp's two UpdateFromGameObject, ShellMenu.cpp, bsbifunc.cpp): four used
+  locals in the first. They add no code or storage; coordinator's view: covered by the accepted named-copy rule.
+- **(q3) May two manifests share one source file?** It would let compartment.cpp exist once although the compiler needs two passes.
+- **(q4)** The port needs two renames when it takes these headers: `CDMeshVertexRecord` -> `CDMeshListRecord`, and CCDBTriangle's
+  `m_vertices` -> `m_v0`, `m_v1`, `m_v2`.

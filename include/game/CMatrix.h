@@ -93,7 +93,7 @@ public:
     // View-only (no symbol; ruling 11): the front row into an out-parameter, through GetRow's temporary.
     // Name inferred from AIObject and the CCoverPoint units.
     void GetFront(CVector3& v) const { v = GetRow(1); }
-    // Inferred: inverse in place through the class's scratch matrix (box_pointdist.cpp).
+    // Inferred: inverse in place through the class's scratch matrix (box.cpp).
     void Inverse() {
         s_TempMat = *this;
         FastInverse(s_TempMat);

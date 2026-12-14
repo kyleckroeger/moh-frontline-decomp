@@ -185,7 +185,7 @@ struct MPPlayerData {
     unsigned char invertLook;               // +0x13 (player_beginupdate)
     unsigned char crosshair;                // (player_draw)
     unsigned char cookGrenades;             // (bsbifunc.cpp)
-    unsigned char rumble;                   // (input_manager)
+    unsigned char rumble;                   // (input.cpp)
     unsigned char radar;                    // (UserInterface.cpp)
     unsigned char controller;               // +0x18
 };

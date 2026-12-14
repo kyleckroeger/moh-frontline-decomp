@@ -157,8 +157,8 @@ public:
     int GetCurrentWeaponReserveAmoCount() const;
     // View-only inline accessors (no symbol; ruling 11, 2026-12-06), each named as the unit that uses it names it.
     int GetTeam() const { return m_team; }                                  // name inferred from ShellMenu.cpp
-    float GetEyeHeight() const { return m_localCapsule.m_radius; } // name inferred from explosion_obstruct (+0x1bc)
-    unsigned char IsNoExplosionPush() const { return m_noExplosionPush; }   // name inferred from explosion_dtor
+    float GetEyeHeight() const { return m_localCapsule.m_radius; } // name inferred from explosion.cpp (+0x1bc)
+    unsigned char IsNoExplosionPush() const { return m_noExplosionPush; }   // name inferred from explosion.cpp
     CVector3 UpRow() const { return m_tm.up; }                              // names inferred from player_rows
     CVector3 ForwardRow() const { return m_tm.front; }
     CVector3 RightRow() const { return m_tm.right; }

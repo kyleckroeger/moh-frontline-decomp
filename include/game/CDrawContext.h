@@ -12,10 +12,10 @@
 // product m_worldToScreen, loads the projection (cameraToClip) and view (worldToCamera) matrices into GX, and sets
 // the state it clears (draw_context). The source matrices' names are staticmesh's and compartment_draw's; the
 // others are the majority of the 27 views (decision (c)/(l)): m_localToWorld (animated, anim_obj, static_obj_*),
-// m_camera (scene.cpp, box_visibility: CCamera*), m_fog (scene.cpp: CFog*), m_scale (animated,
+// m_camera (scene.cpp, box.cpp: CCamera*), m_fog (scene.cpp: CFog*), m_scale (animated,
 // player_weapon_object; the constructor sets it to 1), m_lights/m_shadows (scene.cpp; CScene's
 // dwi::fast_vec<CLight*> and <CCharacterShadow*>), m_lightVolume (animated, Soldier_object), m_light
-// (animated), m_clipFlags (sphere, box_visibility), m_screenMin/m_screenMax (sphere; X/Y), m_viewport
+// (animated), m_clipFlags (sphere, box.cpp), m_screenMin/m_screenMax (sphere; X/Y), m_viewport
 // (projectilebullet, player_weapon_object).
 #ifndef GAME_CDRAWCONTEXT_H
 #define GAME_CDRAWCONTEXT_H
