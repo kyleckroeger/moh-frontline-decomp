@@ -1284,3 +1284,18 @@ mAQ: row 74 DMClusterSkelTraverseHeirarchy at 0 in the scratch harness, held for
 (fk) QUESTION for the maintainer, row 74 (604 B): exact when one float bound is set in a two-pass loop the compiler fully
      unrolls (research/notes/dmcluster-hier-row74.md; pending/DMClusterSkelTraverseHeirarchy.unrolled.cpp).
 Only mAQ is still running (rows 23, 82, 89); the run wraps up after it.
+
+mAQ done 12-13: rows 79, 23 CMatrix::Rotate (376 B, 4703e9d0), 89 PlayerScreenFlash (388 B, a5c21b0a) LANDED; rows 74 and
+82 at 0 in the scratch harness, held for rulings (71309318, 0d884f42).
+(fg) now also covers row 82 SweepAllExtents (800 B, pending/SweepAllExtents.onepass.cpp): one-pass loops on three timer
+     starts (`for (int k = 0; k < 1; k++) t0 -= OSGetTick();`) give the original's three dead `neg`s and its frame, and the
+     draft's invented `volatile long pad[4]` goes. Three functions (5,804 B) now point to the same explanation.
+(fl) Coordinator decision (reversible, flagged): row 23's `one = (float)one;` is the approved no-op self-assignment (10-23,
+     (eh) 12-07) on a float local.
+
+**Run 8 ENDED 12-13: 17 rows landed, 28,620 B, 97.30% -> 99.32% (1,404,964 / 1,414,572).** Final tree: complete image
+identical, unit tests OK. Eight functions are left (9,436 B): seven have an exact form held for a ruling ((fc) 73, (fg)
+6/45/82, (fh) 51, (fj) 84, (fk) 74; 45, 74 and 82 not yet built as units), and row 5 SFILTER_unpackxalf (508 B) has none.
+Also open: (ff) row 46's reused floats. Coordinator leanings: accept (fg) and (fc), keep (ff); leave out (fh) and (fj);
+decline (fk) (undefined behaviour, a hazard for the port). Chore: row 84's and other changed drafts' play marks are from
+older text; re-prove in Dolphin whatever stays a draft.
