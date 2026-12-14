@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1395836,
+    "matching_code_bytes": 1396852,
     "total_executable_code_bytes": 1414572,
-    "percent": 98.67550043405355,
+    "percent": 98.74732427900453,
     "categories": {
-      "reconstructed_game": 1159076,
+      "reconstructed_game": 1160092,
       "restored_library": 236760
     },
-    "matching_functions": 4993
+    "matching_functions": 4994
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -689,7 +689,7 @@
     "src/game/destructor_queue.cpp": "56bbb292d75df34f340e4efc620c44bcb194a112887a82520dabaa1869f56faa",
     "src/game/devicemgr.cpp": "0bcf8d6ced36e12554f118a3300a0e344b18999b5444dea2ec9c1ad1332008d2",
     "src/game/dmcluster.cpp": "f46f69308f38f84e5f490347311bde5542d6b87badc94490d3023903fecb99cf",
-    "src/game/dmcluster_init.cpp": "485dffdccabd8d0912d489a10c1261200a6db25b7cbb6fd1bd688adceddb1948",
+    "src/game/dmcluster_init.cpp": "b84102664275110b621b63c2f2059aa2dc95c266676f1012096e53b4407eeac6",
     "src/game/dmesh.cpp": "4d8ee309f51f60ce45bc97c02854518398b07a8df34e3f894fa4b0cb03e64c6e",
     "src/game/dmesh_bins.cpp": "9cac8ef3efa0b4eb687dfce5f49e4166a20e4314e43ce8b6ff4f1bd9de5cd79b",
     "src/game/dmesh_cdmrenderbin_dtor.cpp": "6e15bb6934ae79572873db785ab832bf2c6d62e16985acab6f6f1c242cde1b1c",
@@ -2009,7 +2009,7 @@
     "config/GMFE69/direct_io.json": "c999df3784fa70e3b51fbbc274ec3a709a290dc5fb35828c1f0b61a696cec590",
     "config/GMFE69/dispatch.json": "9785b3256f8baf02b4d894ff082a1103522e7730d2bea7f05c504b418b5a462f",
     "config/GMFE69/dmcluster.json": "668a4dadb13a797ff960a733f126a6d59af867c4358cb05e451224f4b71d7015",
-    "config/GMFE69/dmcluster_init.json": "5967e7db89e69ff7c69fa96bf9d9b16bcb87cf13447f7784b4996edda8505c1a",
+    "config/GMFE69/dmcluster_init.json": "37a43a41ab1878b3a7721816362e845db8ccc9f920c1811ed60a493fbcd80d60",
     "config/GMFE69/dmesh.json": "b1452d11685038481cc252e3cffb67a606fff6f1fd8be189160eccfbf0e54eba",
     "config/GMFE69/dmesh_bins.json": "42bf6dabe351e0c9aa74075b068b09016a4efe690a7de873ec37c39833f56da5",
     "config/GMFE69/dmesh_cdmrenderbin_dtor.json": "24204339068804a4e9dd46c9bfeda2a7034a816f76640c64964db3996e7ca9ac",
@@ -36250,8 +36250,8 @@
     {
       "id": "dmcluster_init",
       "category": "reconstructed_game",
-      "functions": 3,
-      "code_bytes": 304,
+      "functions": 4,
+      "code_bytes": 1320,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -36283,10 +36283,10 @@
         "-fp_contract",
         "on"
       ],
-      "strip_unused": false,
+      "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "b85eea677a8b51f36bfb7665f431410357c6395155064dd896d6b9bab9b0b678",
-      "linked_sha256": "a60c0b3b76d257878eeec3aee630b63e1a36773d15e00d1f51c91fad21bd193e"
+      "object_sha256": "ef11ce59c7f616874325e67c722dca8462dd297055d34c4f8c5cab29289dc966",
+      "linked_sha256": "add8d17e459e007db631990569a91bc306889cbd5a11f849777c20b8001799c6"
     },
     {
       "id": "objcreate_bsgoplayer",
@@ -42995,13 +42995,6 @@
         "file_record": 158,
         "file_name": "dmcluster.cpp",
         "ranges": [
-          {
-            "address": "0x800f4e98",
-            "size": 1016,
-            "kind": "function",
-            "name": "_matrix_rot_yzx__FR7CMatrixlll",
-            "evidence": "local-file-symbol"
-          },
           {
             "address": "0x800f53c0",
             "size": 604,

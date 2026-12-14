@@ -1046,3 +1046,9 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
 - **A single-return helper removes a stale degree that a two-return one leaves** (same row): the reverse of row 76's rule.
 - **A rounded parameter assigned from an inline is numbered as the inline's result, not as the parameter** (same row): write
   `size = size + (a - 1) & ~(a - 1);` out when the original colours it like a parameter. research/notes/aramalloc-node-row26.md.
+- **Member reads at offset 0: cast to keep the named local** (mAL, row 46 _matrix_rot_yzx, landed). `fx = front.d.c.x;` with
+  two uses was dropped and loaded into a codegen temp; `fx = ((float*)&front)[0];` gives the named local its own index.
+- **Locals declared with an initialiser in mid-block are numbered there** (same row). A chain of `float t = ...;` is a
+  declaration order like any other: to rank a value below the late ones, declare those at the top without initialisers.
+- **nmap STUCK with blind 0 is not final** (same row, STUCK since loop13). It judges the draft's own graph; moving
+  component arithmetic from vector temporaries to named floats gave a feasible one.

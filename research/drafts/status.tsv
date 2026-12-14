@@ -8,7 +8,6 @@ consistent	0.993	1.000	25	2212	DrawFragCount__13UserInterfaceFb	True	0	0	researc
 consistent	0.992	1.000	5	1064	death_cb__14CAnimCallbacksFP23AnimFileStateAnimList_tUsP12AnimObjHdr_tP13AnimChannel_tPvUlPvf	True	0	0	research/drafts/death_cb.8005fb58.cpp	m1_opening@3a5db58e
 consistent	0.959	1.000	39	388	BIFunc_PlayerScreenFlash__FPPiPv	True	0	0	research/drafts/BIFunc_PlayerScreenFlash.80030658.cpp	route_flash_5_1@2b2392ad
 consistent	0.998	1.000	52	1916	__ct__13CPathNodeListFPvP18BPDPathFindingNodei	True	0	0	research/drafts/__ct__13CPathNodeListFPvP18BPDPathFindingNodei.800557a0.cpp	route_1_2@0e4b61f2
-consistent	0.898	1.000	109	1016	_matrix_rot_yzx__FR7CMatrixlll	True	0	0	research/drafts/_matrix_rot_yzx.800f4e98.cpp	m1_opening@ae58be95
 consistent	0.993	1.000	6	604	DMClusterSkelTraverseHeirarchy__FP13CharOrient3_tP10CharSkel_tP7CMatrixP8CVector3P8CVector3	True	0	0	research/drafts/DMClusterSkelTraverseHeirarchy.800f53c0.cpp	m1_opening@6b38912f
 consistent	1.000	1.000	185	1740	_AnimTranDoTransition__FP12AnimStInfo_tP12AnimObjHdr_tP13AnimChannel_tUsUsUlPv	True	0	0	research/drafts/_AnimTranDoTransition.8006862c.cpp	m1_opening@7520992c
 consistent	0.967	1.000	185	800	SweepAllExtents__6CSceneFv	True	0	0	research/drafts/SweepAllExtents.800d8bac.cpp	m1_opening@e741746e

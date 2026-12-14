@@ -1,4 +1,24 @@
-# mAA (loop13) notes, 2026-12-07: rows 46, 82
+# Row 46 _matrix_rot_yzx (1,016 B): landed 2026-12-13 (loop15 mAL)
+
+62 -> 0, in unit dmcluster_init (it is the first function of dmcluster.cpp; static, kept by `rooted_locals`). The row had
+been blind 0 with nmap STUCK since loop13: right instructions, wrong float registers.
+
+1. The form climber (research/tools/alloc/fclimb.py, guided by unmet colour requirements, not lines) took the draft from
+   62 to 20 in about 25 minutes of two processes: the component arithmetic went from vector temporaries to named floats.
+2. degfit.py with IDX=1 on the 20-line form said that two index moves were left: the load of front.x to the bottom of the
+   user band, the newUp.z sum a little earlier. The climber had no move that did the first.
+3. front.x was a codegen temp, whatever local it was given to. The compiler rereads a member at offset 0 and drops the
+   local. `((float*)&front)[0]` keeps it in the named local, which then has an index of its own.
+4. Float locals are numbered in declaration order, and a local declared with its initialiser counts where it stands. To
+   rank fx below all of them, declare the others first. 28 lines, 2 requirements left, and the climber finished in 80 s.
+5. Moving to the shared CVector3/CMatrix headers changed the scaling and the last sum, so those are written out.
+
+Five floats (ux, rx, uz, fy, fz) hold a second value after the first is used up. Giving four of those second values
+their own name breaks the match (4 to 110 lines at every declaration position tried on the private-view form).
+
+# Earlier draft notes (loop13, mAA and mAA2; history)
+
+## mAA (loop13) notes, 2026-12-07: rows 46, 82
 
 Tools here: s46.sh (real score), tsc.sh T SRC (compile with a sched.py copy whose pcode-count split threshold is T
 instead of 100: dirs t100/t102-t105; dump SRC.tT.sched, object SRC.tT.o), tr.sh (T=100 score + first-body-block
@@ -6,7 +26,7 @@ size), scobj.py OBJ KEY [all], preo.py (preorder.py with OBJ= and OFF= for a pat
 offset), gc.sh (gcforce.py counts), fsc.sh (gcforce FORCE + score), climb.py (dependency-safe statement-order climb,
 real score), mix.py (d.c / d.v spelling mixes), ird.py (mAB's IR-log compilers with any config), dc/ (row 82 probes).
 
-## Row 46 _matrix_rot_yzx: 109 -> 68 (blind 77 -> 0), draft replaced
+### Row 46 _matrix_rot_yzx: 109 -> 68 (blind 77 -> 0), draft replaced
 - The blind 77 was the pre-RA block split. CW splits the body's first block when the generation-time pcode count
   passes 100 (matching-rules "CW splits straight-line code..."). The original's first body block (instructions
   87-161) ends after the `newRight *= cx` stores AND holds the three sx*front products; `newRight += t4` starts the
@@ -28,7 +48,7 @@ real score), mix.py (d.c / d.v spelling mixes), ird.py (mAB's IR-log compilers w
   offset-0 direct field), the copies cost 8 pcodes per row, cx's call result 2 FMRs.
 - Statement-order climbs (real compiler): from x1 (v4 before *=) 109 -> 86 (block 74), from u3 no gain in ~300 steps.
 
-## Row 46, mAA2 (loop13, 2026-12-07): 68 -> 62, blind 0, sx-first products; colours left
+### Row 46, mAA2 (loop13, 2026-12-07): 68 -> 62, blind 0, sx-first products; colours left
 Scratch: scratch/loop13/mAA2/ (notes.md, tools, candidates).
 - sx-first products at the original's split: dv7.cpp (67, blind 0). The count fix: newUp.z's two block-7 accesses
   spelled with two distinct single-use spellings (`newUp.d.v[2] = cz * up.d.c.z;` and `((float*)&newUp)[2] +=
@@ -50,7 +70,7 @@ Scratch: scratch/loop13/mAA2/ (notes.md, tools, candidates).
   (fm/, ct/), block-8 forms (b8/: t5/t6/newFront/newUp *= spellings), declaration order of named locals (psim: no
   gain), t4 declaration position.
 
-## Row 82 CScene::SweepAllExtents: no change (185)
+### Row 82 CScene::SweepAllExtents: no change (185)
 - IR log (mAB's ircc with scene_findif flags): the IR dead-assignment pass loops to a fixpoint, one chain level per
   round (draft: round-2 adds, round-2 resumes, round-1 adds, round-1 starts; a 10-deep chain in a probe went too).
   So the original's round-1 adds were not dead in the IR at all; something the backend drops must have read them.

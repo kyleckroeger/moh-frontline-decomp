@@ -25,7 +25,7 @@ out. Unless the row is listed below as needing the merge, merging a file changes
 | 5 | AIFilter.cpp (0x8005a410-0x8005de58) | 21 | none: 29 GetClosestWaypointByType LANDED 12-12 (loop14 mAI, unit AIFilter_visit); 22 ChooseCoverPointByType LANDED 12-07 (loop13 mV2, unit AIFilter_runaway) | 0 | Both rows landed. |
 | 6 | anim_callback.cpp (0x8005de58-0x800609a0) | 5 | 37 death_cb (1,064, 5; draft NOCOMPILE at HEAD); 59 aim_cb LANDED 12-07 (loop13 mAE, unit anim_callback_aim) | 0 | Pre-RA preheader order (37). |
 | 7 | path.c (0x8010acd4-0x80110160) | 11 | none (rows 28 and 30 landed 12-13, loop15 mAJ) | 0 | Every function is matched; the fragments still hold separate views of the same structs. |
-| 8 | dmcluster.cpp (0x800f4e98-0x800f5860) | 2 | 46 _matrix_rot_yzx (1,016, 109); 74 DMClusterSkelTraverseHeirarchy (604, 6, NOCOMPILE at HEAD) | 0 | 46 is the file's first function, before both units. |
+| 8 | dmcluster.cpp (0x800f4e98-0x800f5860) | 2 | 46 LANDED 12-13 (loop15 mAL, dmcluster_init); 74 DMClusterSkelTraverseHeirarchy (604, 6, NOCOMPILE at HEAD) | 0 | dmcluster_init now starts at the file's first function. |
 
 Single-row files: the merge is never the blocker, and most of them are already one or two units:
 
@@ -91,7 +91,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 | 41 | CQuaternion::Multiply | 164 | quaternion.cpp | 0 | - | LANDED 12-12 (loop14 mAH) into unit quaternion. |
 | 44 | YUV_WriteRow | 620 | swvideodisplaylist.cpp | 0 | C | LANDED 12-07 (loop13 mR2) into unit swvideodisplaylist. |
 | 45 | CVolBox::TestCollision(CVolCapsule) | 2,308 | box.cpp | 86 | C | Scheduling plus the operand-rank/projection forms. |
-| 46 | _matrix_rot_yzx | 1,016 | dmcluster.cpp | 109 | C | Temp creation order and a propagated value. |
+| 46 | _matrix_rot_yzx | 1,016 | dmcluster.cpp | 0 | - | LANDED 12-13 (loop15 mAL) into unit dmcluster_init. |
 | 51 | DisplayHint | 400 | bsbifunc.cpp | 6 | C | `texts` kept as a real copy (`mr r31,r30`). |
 | 59 | CAnimCallbacks::aim_cb | 2,264 | anim_callback.cpp | 0 LANDED 12-07 (mAE) | C | landed as unit anim_callback_aim. |
 | 60 | CCompartment::DrawNode | 1,704 | compartment.cpp | 0 | C | LANDED 12-07 (loop13 mX2) into unit compartment_draw. No longer gates row 4. |

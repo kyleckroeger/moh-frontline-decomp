@@ -37,29 +37,35 @@
     "include/dolphin-sdk/libc",
     "include"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "src/game",
   "sections": [
     {
       "name": ".text",
-      "address": "0x800f5290",
-      "size": 304,
+      "address": "0x800f4e98",
+      "size": 1320,
       "type": 1
     },
     {
       "name": "extab",
-      "address": "0x8000f820",
-      "size": 8,
+      "address": "0x8000f818",
+      "size": 16,
       "type": 1
     },
     {
       "name": "extabindex",
-      "address": "0x800164f0",
-      "size": 12,
+      "address": "0x800164e4",
+      "size": 24,
       "type": 1
     }
   ],
   "functions": [
+    {
+      "name": "_matrix_rot_yzx__FR7CMatrixlll",
+      "address": "0x800f4e98",
+      "size": 1016,
+      "binding": 0
+    },
     {
       "name": "DMClusterBindSkeleton__FP17DMClusterObject_TP10CharSkel_t",
       "address": "0x800f5290",
@@ -81,12 +87,17 @@
   ],
   "externals": {
     "DMClusterSkelTraverseHeirarchy__FP13CharOrient3_tP10CharSkel_tP7CMatrixP8CVector3P8CVector3": "0x800f53c0",
+    "MathCosf__Ff": "0x80091f2c",
+    "MathSinf__Ff": "0x80091f50",
     "PreTranslate__7CMatrixF8CVector3": "0x80090694",
     "Reset__12CMatrixStackFv": "0x80090e8c",
     "RotateX__7CMatrixFf": "0x800903cc",
     "RotateY__7CMatrixFf": "0x800902b0",
     "RotateZ__7CMatrixFf": "0x80090194",
     "SetCurrent__12CMatrixStackFv": "0x80090ec4",
+    "SetFront__7CMatrixF8CVector3": "0x80090760",
+    "SetRight__7CMatrixF8CVector3": "0x8009077c",
+    "SetUp__7CMatrixF8CVector3": "0x80090744",
     "_dmeshStack": "0x8034ed80",
     "g_matStack": "0x8034eab8"
   },
@@ -103,6 +114,9 @@
   ],
   "original_file": "dmcluster.cpp",
   "original_file_index": 9656,
+  "rooted_locals": [
+    "_matrix_rot_yzx__FR7CMatrixlll"
+  ],
   "pooled_sections": [
     ".sdata2"
   ],
@@ -111,25 +125,25 @@
       "section": ".sdata2",
       "offset": 0,
       "size": 4,
-      "address": "0x80351190"
+      "address": "0x80351180"
     },
     {
       "section": ".sdata2",
       "offset": 4,
       "size": 4,
-      "address": "0x80351180"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 4,
       "address": "0x80351184"
     },
     {
       "section": ".sdata2",
-      "offset": 16,
+      "offset": 8,
       "size": 8,
       "address": "0x80351188"
+    },
+    {
+      "section": ".sdata2",
+      "offset": 16,
+      "size": 4,
+      "address": "0x80351190"
     }
   ]
 }

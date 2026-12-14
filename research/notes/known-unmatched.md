@@ -228,8 +228,9 @@ In each of these the original keeps a variable, copy or instruction that our sou
 - **LANDED 12-07 (loop13 mS2)** into unit capsule_plane: 266 -> 194 (on4) -> 137 (mN3) -> 63 (mS) -> 0 (mS2).
   Inline helpers for the basis, fA, the radius square, fabs and sqrtf depth; research/notes/findintersection-row66.md.
 
-### 46 _matrix_rot_yzx (probably dmcluster.cpp, 1,016 B)
-- **Score:** 68 (blind 0), research/drafts/_matrix_rot_yzx.800f4e98.cpp (loop13 mAA, 12-07; was 109/77). Notes: research/drafts/notes/_matrix_rot_yzx.800f4e98.md.
+### 46 _matrix_rot_yzx (dmcluster.cpp, 1,016 B)
+- **LANDED 2026-12-13 (loop15 mAL)** into unit dmcluster_init; how it closed: research/notes/matrix-rot-yzx-row46.md. The text below is history.
+- **Score:** 68 (blind 0), the former draft (loop13 mAA, 12-07; was 109/77). Notes: research/notes/matrix-rot-yzx-row46.md.
 - **loop13 (mAA):** the blind 77 was the pre-RA block split (generation pcode count > 100): the original's first body block holds the three sx*front products and ends before `newRight += t4`. A compound `t4.x = front.x; t4.x *= sx;` keeps the products as IR statements (plain products are substituted into the +=), placed before `newRight *= cx`; statement order nR.x, nU.x, nU.y, nR.y, nR.z, nU.z (preorder.py on a threshold-103 compile: block order exact). Left: the products' operand order (orig sx*fx; the sx-first `t4.x = sx; t4.x *= front.x` is exact under a threshold-103 compiler but generates one pcode too many for 100) and FPR colours (nmap STUCK on 68).
 - **Why:**
   - (Before loop13) Blind 77 looked like the order of the matrix row lfd/stfd pair copies; it was the block split above.
