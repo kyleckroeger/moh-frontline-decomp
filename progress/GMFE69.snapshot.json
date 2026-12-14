@@ -688,7 +688,7 @@
     "src/game/destructor_queue.cpp": "56bbb292d75df34f340e4efc620c44bcb194a112887a82520dabaa1869f56faa",
     "src/game/devicemgr.cpp": "0bcf8d6ced36e12554f118a3300a0e344b18999b5444dea2ec9c1ad1332008d2",
     "src/game/dmcluster.cpp": "f46f69308f38f84e5f490347311bde5542d6b87badc94490d3023903fecb99cf",
-    "src/game/dmcluster_init.cpp": "b84102664275110b621b63c2f2059aa2dc95c266676f1012096e53b4407eeac6",
+    "src/game/dmcluster_init.cpp": "6c8587ffaeb25b6f9da1b0717bb795a9687eceae35e511e3129e101f8453b9d2",
     "src/game/dmesh.cpp": "4d8ee309f51f60ce45bc97c02854518398b07a8df34e3f894fa4b0cb03e64c6e",
     "src/game/dmesh_bins.cpp": "9cac8ef3efa0b4eb687dfce5f49e4166a20e4314e43ce8b6ff4f1bd9de5cd79b",
     "src/game/dmesh_cdmrenderbin_dtor.cpp": "6e15bb6934ae79572873db785ab832bf2c6d62e16985acab6f6f1c242cde1b1c",
@@ -36203,8 +36203,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "ef11ce59c7f616874325e67c722dca8462dd297055d34c4f8c5cab29289dc966",
-      "linked_sha256": "add8d17e459e007db631990569a91bc306889cbd5a11f849777c20b8001799c6"
+      "object_sha256": "608e8c81e847e9dd253b7e31232924fc01837da2a50f2ccd8ccf5608eb240063",
+      "linked_sha256": "49eba9f3c8e448ec80984876b6edad356c0dd57c6291f2086c80adacfaea0273"
     },
     {
       "id": "objcreate_bsgoplayer",

@@ -180,6 +180,7 @@ In each of these the original keeps a variable, copy or instruction that our sou
 ## C. Pre-RA scheduling and block splitting
 
 ### 74 DMClusterSkelTraverseHeirarchy (dmcluster.cpp, 604 B)
+- **A defined 0 form exists since 2026-12-14 (loop16 nB, second session; research/drafts/pending/, .deadtest), held for a ruling:** an always-false test between the two fills leaves the block boundary the load order needs.
 - **Run 9 (loop16 nB, 2026-12-14): still 6.** No walk over one bounds object can be the original (frame and hoisting proofs), nor `v = &high` (aliasing). Left: one register for both constants, or an invisible block boundary between the fills. research/notes/dmcluster-hier-row74.md.
 - **A 0 form exists since 2026-12-13 (loop15 mAQ; research/drafts/pending/, .unrolled), held for a ruling:** it relies on `high` lying just below `low` in the frame. research/notes/dmcluster-hier-row74.md. The text below is older; its "no source form" claim is wrong.
 - **Score:** 6 (blind 6), research/drafts/DMClusterSkelTraverseHeirarchy.800f53c0.cpp (= scratch/loop5/fitA/DM_BEST6.cpp). The registers are exact.

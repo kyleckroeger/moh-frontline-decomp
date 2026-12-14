@@ -1147,3 +1147,7 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   extabindex records, and each inline expansion, branch, loop and by-value copy advances it. A trivial function's gap is 2 under
   `-inline auto,deferred` and 5 under `auto`, so the original's symbols show which a file used; dmcluster.cpp is deferred. A matched function with
   a smaller gap than the original's is missing inline calls. research/tools/labels.py, research/notes/dmcluster-hier-row74.md.
+- **A test that only the back end can fold leaves a block boundary and no code** (loop16 nB, row 74, 6 -> 0, pending a ruling). `n = 0; ...
+  if (n--) <registers only>;`: the value-used step keeps the test out of the IR's reach; it splits the block for the pre-allocation
+  scheduler and is deleted after allocation. Look for it when a load stays below stores that it doesn't depend on, and one register
+  serves two unrelated constants. research/notes/dmcluster-hier-row74.md.

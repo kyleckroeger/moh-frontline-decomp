@@ -71,3 +71,34 @@ the alias set of `*minimum`; every final load then gets an edge to every store (
 
 New leads: none of the searches used the reversed whole file as context beyond the label counts, and SynthesizeMatrices' missing labels
 may show a helper that this function shares.
+
+## Second session (loop16 nB, 2026-12-14): a defined form at 0, held for a ruling
+
+**Result.** research/drafts/pending/DMClusterSkelTraverseHeirarchy.deadtest.cpp is the main draft with two changes: `depth` starts at 0,
+and `if (depth--) depth = 0;` stands between the two fills. Score 0, 59 labels like the original, all 604 bytes identical, and one_unit
+VERIFIED on a trial that appends it to dmcluster_init (5 functions, 1,924 bytes, `--pool .sdata2`; restored afterwards). It is ordinary
+defined C++ and behaves as the original.
+
+**Mechanism** (way 2 above: an invisible block boundary).
+1. A step whose value is used (`depth--` in a condition) is not propagated in the IR, so the test of a known value reaches the back end.
+2. The branch keeps the two fills in separate blocks when the pre-allocation scheduler runs. The second `lfs` can't move up.
+3. After allocation the test is folded, the guarded statement is deleted as dead, then the compare (the scheduler dump shows both
+   deletions, from 0x501de7). Nothing of it is left in the code.
+The guarded statement must touch registers only: a store, a call or a constant load stays in the output (score 124 and up).
+
+**What is known and what is guessed.** Some test of this kind explains the original's load order with defined code, and no other defined
+form found so far does. What it tested and guarded can't be read from the code: `int n = 0; if (n++) count = 0;` and several others also score 0
+(60 of 1,312 forms). So the statement in the pending form is a placeholder, and the real one may be a counter, a check or a macro.
+
+**Question for the maintainer:** is a test that is always false, with a placeholder body and no code or storage of its own, acceptable here?
+For: defined, exact, fits the label count, and like the accepted dead timers it stands for something the original had. Against: unlike the
+timers nothing in the original names it (there the OSGetTick call remains), and Remaining.md declines invented dead logic.
+
+**The missing labels of the landed functions.**
+- DMClusterSkelTraverse now has the nested CMatrixStack inlines (22 labels, same code). Their bodies are IStudioFuncs.cpp's, which had
+  been landed independently of this count.
+- DMClusterSynthesizeMatrices is not settled. Inlines over all three angles at once (read the triple, take the differences, wrap them,
+  blend) keep it exact with anything from 21 to 41 labels, one helper per angle for the whole step breaks it, and a loop over the angles
+  scores 77-89. Many helper sets could reach 43, so the count can't choose one. The source was left alone.
+- None of these helpers moves row 74: 1,152 combinations of fill, bounds, copy, unpack and stack helpers stay at 6 or worse. Also dry:
+  1,008 loop shapes with a stepped counter and 400 forms that choose the fill value by a counter.

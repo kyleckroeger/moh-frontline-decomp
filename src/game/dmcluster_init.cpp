@@ -12,7 +12,9 @@
 // symbols; the members are inferred from offsets; the stack view follows
 // dmcluster.cpp (_dmeshStack is file-local in the original and declared extern
 // here), the top-of-stack accessor, the stack local and the frame view are
-// inferred. The rest of the file is in other units.
+// inferred. The stack's PreTranslate and Rotate inlines are IStudioFuncs.cpp's:
+// with them the function uses as many compiler labels as the original
+// (research/notes/dmcluster-hier-row74.md). The rest of the file is in other units.
 #include "game/CVector3.h"
 #include "game/CMatrix.h"
 
@@ -151,6 +153,22 @@ inline CMatrix& CMatrixStack::Current() {
     return m_stack[m_index];
 }
 
+inline void CMatrixStack::PreTranslate(CVector3 v) {
+    Current().PreTranslate(v);
+}
+
+inline void CMatrixStack::RotateX(float angle) {
+    Current().RotateX(angle);
+}
+
+inline void CMatrixStack::RotateY(float angle) {
+    Current().RotateY(angle);
+}
+
+inline void CMatrixStack::RotateZ(float angle) {
+    Current().RotateZ(angle);
+}
+
 extern CMatrixStack* _dmeshStack; // file-local in the original
 extern CMatrixStack* g_matStack;
 
@@ -170,11 +188,11 @@ void DMClusterSkelTraverse(CharFrame_t* frame, CharSkel_t* skeleton, CMatrix* ma
     _dmeshStack->SetCurrent();
     _dmeshStack->Reset();
     int turn = frame->turn >> 8;
-    _dmeshStack->Current().PreTranslate(frame->position);
-    _dmeshStack->Current().RotateY(0.0f);
+    _dmeshStack->PreTranslate(frame->position);
+    _dmeshStack->RotateY(0.0f);
     CMatrixStack* stack = _dmeshStack;
-    stack->Current().RotateZ(6.2831855f * turn / 65536.0f);
-    _dmeshStack->Current().RotateX(0.0f);
+    stack->RotateZ(6.2831855f * turn / 65536.0f);
+    _dmeshStack->RotateX(0.0f);
     DMClusterSkelTraverseHeirarchy(frame->orients, skeleton, matrices, a, b);
     g_matStack->SetCurrent();
 }
