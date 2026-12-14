@@ -1215,3 +1215,12 @@ allocator graph, about 0.02 s a compile) is the guide for rows that are blind 0;
 Process: mAN once edited src/ and config/ without the lock after its acquire timed out, which failed mAO's landing (no bad
 commit). Rule: if landlock.sh acquire does not print that you hold it, stop; chain with `&&`, never `;`.
 mAP takes the slot: rows 92, 26, 73. Next mAQ: 74, 23, 82, 89.
+
+mAN done 12-13: row 18 CreateDestructable (2,028 B) LANDED (9bc6d6ab, into objcreate_createplayer), after row 76;
+objcreate.cpp has no open queue row left. Row 79 CPathNodeList ctor draft 52 -> 7 (dcccbe2d), one web left: insert's
+m_data load (r22, original r23).
+(fa) Coordinator decision (reversible): row 79 may spell its first neighbour `MakeKey(GetX(key) - 1, GetY(key) - 1)` while
+     the other eight use x and y: same value, ordinary source, same in both tables; (dy) family.
+(fb) Coordinator decision (reversible): DwiHashMap.h takes `Next()` in its four probe loops in the landing that needs it
+     (row 79), with every user passing header_change.py/one_unit; not as a separate change.
+mAQ takes the slot: row 79's last web (box 45 minutes), then 74, 23, 82, 89. The queue is then empty.
