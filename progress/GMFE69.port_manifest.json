@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 943,
- "function_bytes_by_status": {"consistent": 21304, "verified": 1384252},
+ "function_bytes_by_status": {"consistent": 19276, "verified": 1386280},
  "data_bytes_owned": 1956279,
  "data_bytes_total": 1976252,
  "functions": [
@@ -669,7 +669,7 @@
  [2147730728, 176, "Destroy__9BSGO_TankFv", "verified", "src/game/objcreate_destroy.cpp"],
  [2147730904, 176, "Destroy__12BSGO_SoldierFv", "verified", "src/game/objcreate_destroy.cpp"],
  [2147731080, 692, "CreatePlayer__FP20TriggerObject_structi", "verified", "src/game/objcreate_createplayer.cpp"],
- [2147731772, 2028, "CreateDestructable__FP20TriggerObject_structi", "consistent", "research/drafts/CreateDestructable.8003c93c.cpp"],
+ [2147731772, 2028, "CreateDestructable__FP20TriggerObject_structi", "verified", "src/game/objcreate_createplayer.cpp"],
  [2147733800, 8, "SetScript__13CStaticObjectFP8BSObject", "verified", "src/game/objcreate_setscript_static.cpp"],
  [2147733808, 48, "DestroySubHierObject__FP11CHierObjecti", "verified", "src/game/objcreate_swap.cpp"],
  [2147733856, 164, "SwapHierObject__FP11CHierObjectii", "verified", "src/game/objcreate_swap.cpp"],

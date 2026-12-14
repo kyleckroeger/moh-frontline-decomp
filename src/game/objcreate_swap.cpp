@@ -110,7 +110,8 @@ extern bool g_bInMultiplayerMode;
 #include "game/BSObject.h"
 
 void* AllocateBoxVolume() {
-    return new (g_pVolumeAllocator.GetFreeElement(true)) CVolBox;
+    CVolBox* box = (CVolBox*)g_pVolumeAllocator.GetFreeElement(true);
+    return new (box) CVolBox;
 }
 
 void DestroySubHierObject(CHierObject* object, int sub) {

@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1393096,
+    "matching_code_bytes": 1395124,
     "total_executable_code_bytes": 1414572,
-    "percent": 98.48180226952039,
+    "percent": 98.62516718837924,
     "categories": {
-      "reconstructed_game": 1156336,
+      "reconstructed_game": 1158364,
       "restored_library": 236760
     },
-    "matching_functions": 4991
+    "matching_functions": 4992
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -751,7 +751,7 @@
     "src/game/objcreate_bsgoplayer.cpp": "d3aff9f332e581cc734189297b9fa5379aba9112c005434fd96ea8047dee4040",
     "src/game/objcreate_collvol.cpp": "eec0f05d443db5a1f06d5f366d35335b7f4b55ca195d46c07cd985c3c828b2a9",
     "src/game/objcreate_create.cpp": "7c8fc9e59b0e8cb7d1f39aabfd7dfd0e9b049e59a5bb3acef10c4a596c639d34",
-    "src/game/objcreate_createplayer.cpp": "4336378ca5c0ec5243fd7d7eaa25fd56320da53cfd1022cd74c2ffe8ffd4c4c2",
+    "src/game/objcreate_createplayer.cpp": "3ef31336ad24b7f0749d58b34e5fb292ef6a722e176e9d721bf35e88fd951bbd",
     "src/game/objcreate_destroy.cpp": "958c8cb244c853914b950d9f6a621ba00a5dc136d93f49342eb8d9b58b5ebde0",
     "src/game/objcreate_dump.cpp": "282e8e2a35c9515a10b593ea68080edd565d81a289f513a5ca6f39342acbd3eb",
     "src/game/objcreate_german.cpp": "9b28d77e3d77997e874528c543f472ee18dda4722284e2d9db4b99b12061e416",
@@ -760,9 +760,9 @@
     "src/game/objcreate_setscript_anim.cpp": "ace41908a3beba7b5e8c650e2a9e2945dea2965930dc28415fd0a95449058f28",
     "src/game/objcreate_setscript_static.cpp": "6b00f96793b61876131038666b30f03adaf171a4d584d8c37e3ccc047179b331",
     "src/game/objcreate_setscript_volume.cpp": "12a3843e480d1d2090ce101d2718f0dc5195ec1cb8fe1af313a94a05700784d6",
-    "src/game/objcreate_swap.cpp": "bcda6eb3d382373c0356019431fcb7d8093a2318fb36917910836fb45930570f",
+    "src/game/objcreate_swap.cpp": "d30d0a3ba700c452543eedae67223b568f3b63224b17f8511250c597a39ab521",
     "src/game/objcreate_thrown.cpp": "91c3c5a1298ffbc3e268261abc69e9a0e8034d6f18b1e92121279d5850211e84",
-    "src/game/objcreate_volumes.cpp": "625bfaa0f9a137812bf13c533bfbc279699b61db4a15aebca6e705be4d8500f1",
+    "src/game/objcreate_volumes.cpp": "f46d79164db165ddfe17f3263ace7da2afd8aea2a213c66a61447611440bc6f0",
     "src/game/orient.cpp": "031b0d870db82013b99a554649dfe99038d03705b3309d14909ed0094ee43304",
     "src/game/particlesystem.cpp": "9c7bfba7c9f4b41690de36899e6339388ec5bc885361b3b2080718c5d378b688",
     "src/game/particlesystem_active.cpp": "1eda3bb1f955da77a097d0169af2d0c102e62ccc352ecaad5a94584caebccad3",
@@ -2163,7 +2163,7 @@
     "config/GMFE69/objcreate_bsgoplayer.json": "e7f3b6201f6a92449e918bd0b3ece8aae0c1abe09c5ac5b7a9b5b24a3577e2ff",
     "config/GMFE69/objcreate_collvol.json": "a425ad9b3bc29f199edef1d6849c773f4db7924b4ff136c3fa71049d1032ca91",
     "config/GMFE69/objcreate_create.json": "d2c932513db556bcd663a09f4f936df66dc89f080f2bf6042778fecb00bb1fd7",
-    "config/GMFE69/objcreate_createplayer.json": "86568d9c5e153d65213d86eba4cf6ab45da806dfb8c1fcb78e384e483216edc9",
+    "config/GMFE69/objcreate_createplayer.json": "e339c51873aa32ec1ee42182485634b36b7029c2a3bab8a86a31bf1702010469",
     "config/GMFE69/objcreate_destroy.json": "9c07cd3bacbb569844cdb4aef7561e780d0e74aa3040b2a9e98b6426a0bdb795",
     "config/GMFE69/objcreate_dump.json": "5ba7bbf7d595507d60bbfd25c70394e730a0d83cb33171cac39b38833c5410b6",
     "config/GMFE69/objcreate_german.json": "3cf98d014f062e22e4f6ec4425a1f7e1cc82aff00caffe8dd46e03d534c794a8",
@@ -2172,7 +2172,7 @@
     "config/GMFE69/objcreate_setscript_anim.json": "ab8271d40827410e8d930106a0bf8d826b924b5fbe320703cb93a99d4c3d3258",
     "config/GMFE69/objcreate_setscript_static.json": "cd888174176e7cd2e98e309b28927dd30438a9ca54daf5d2360dcb04b2438ee3",
     "config/GMFE69/objcreate_setscript_volume.json": "670693df50d2efcf153a886eece3bb17e300b6af39d54d0b0896d32b0bd4bdef",
-    "config/GMFE69/objcreate_swap.json": "b466b699c6764aec33c0780df59e27e5d2225c90da63c8c86b9516b21b0a4aea",
+    "config/GMFE69/objcreate_swap.json": "264d6ae5aaa4829624ae48ce2e5656b2577c800a926eed17dbfcf8496f6a2b63",
     "config/GMFE69/objcreate_thrown.json": "c57e82158d22300bd9f5037998f33f1bb83ad2395a8260024ea3b9f4cb80346f",
     "config/GMFE69/objcreate_volumes.json": "cbf919954b205d53e804aedeafa4b27e3656ecb171ac77578ff7cecef6c7a4bb",
     "config/GMFE69/odenotstub.json": "cde02d0bad08735240dc149deb947f684b59c706dfabe1fb3f4af2f61ebd0dd5",
@@ -23106,8 +23106,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "ead69f924a3be18cc2e69333874c106e5adb5fc97275f05b023a083f3eb53d3a",
-      "linked_sha256": "4b46b76f1eedb2b9604fa526d61400a73c680b894e0e0b42af344853f924e392"
+      "object_sha256": "0154e87bce7f9a698208ad57d42d43587063790cf0239a37419bb240d83dfc51",
+      "linked_sha256": "bd510dc1bcd587dae1200b2cfb20258a5c8e986e711cbcf4f70693a302ee1590"
     },
     {
       "id": "particlesystem_emit",
@@ -35136,8 +35136,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "8e60737748db669d3af0758a2a91fe8a72cfda342c0cda5e8fadc3b7d0d045c0",
-      "linked_sha256": "ea3656e6ccd257dee4f7ef172f3669c7f5663be606b688184e81e97bd8954718"
+      "object_sha256": "5043d794502f8c91ec6bf152b4d524904b148e131c5c7cb5237f8ac1b3396765",
+      "linked_sha256": "bc6adb985512d4c2a05326c2a3dde23c355f6e850378ecc542e5e5f2d188b996"
     },
     {
       "id": "AIFilter_runaway",
@@ -38147,8 +38147,8 @@
     {
       "id": "objcreate_createplayer",
       "category": "reconstructed_game",
-      "functions": 1,
-      "code_bytes": 692,
+      "functions": 2,
+      "code_bytes": 2720,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -38180,10 +38180,10 @@
         "-fp_contract",
         "on"
       ],
-      "strip_unused": false,
+      "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "09dcfba3e2b6fee9946a6156e98ecb2a2c779ec974c02237174273b43a29c7f5",
-      "linked_sha256": "b3be5396fd04e38b514a104f3d3d139d111602b95173ac62da7f8b0c9187ca0f"
+      "object_sha256": "534646ad666030c0bf88422c66854e076d12bae1b897d7d7a0c7d71e537a61ea",
+      "linked_sha256": "cb89f4956db3e369f0546cb73dce8bf7185586b213bed1d637df69aec30bf89b"
     },
     {
       "id": "TibText",
@@ -42889,20 +42889,6 @@
             "size": 388,
             "kind": "function",
             "name": "BIFunc_PlayerScreenFlash__FPPiPv",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/objcreate.cpp [symbol evidence]",
-        "file_record": 21,
-        "file_name": "objcreate.cpp",
-        "ranges": [
-          {
-            "address": "0x8003c93c",
-            "size": 2028,
-            "kind": "function",
-            "name": "CreateDestructable__FP20TriggerObject_structi",
             "evidence": "exception-index"
           }
         ]

@@ -1034,3 +1034,9 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
 - **A repeated block has one statement order** (same row): solve it on one axis by enumerating the valid orders on `order`
   (6 to 630 each), and every other axis takes the same one. A single-use value before an inline call (`float r6 = ..;
   separate(r6, ..)`) moves its number below the call's other parameters without changing the code.
+- **An allocation helper that names the element with its own type before the placement new leaves one coalesced copy**
+  (mAN, row 18 CreateDestructable, landed). `T* p = (T*)pool.GetFreeElement(true); return new (p) T;` inlined adds +1 stale
+  degree on everything live there; `return new (pool.GetFreeElement(true)) T;` and a `void*` local add none. Standalone
+  code is the same. Use one body in every fragment that compiles the helper.
+- **Replay the plain form, not only the best-scoring draft** (same row): the 2-line draft's parameter copies needed two
+  separate moves, the 57-line plain form needed one copy anywhere. research/notes/createdestructable-row18.md.

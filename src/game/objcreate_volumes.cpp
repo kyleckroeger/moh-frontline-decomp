@@ -58,7 +58,8 @@ void FreeBoxVolume(void* volume) {
 }
 
 void* AllocateBoxVolume() {
-    return new (g_pVolumeAllocator.GetFreeElement(true)) CVolBox;
+    CVolBox* box = (CVolBox*)g_pVolumeAllocator.GetFreeElement(true);
+    return new (box) CVolBox;
 }
 
 void FreeAnimatedVolume(void* volume) {

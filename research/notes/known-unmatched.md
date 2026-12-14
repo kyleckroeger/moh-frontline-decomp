@@ -242,14 +242,7 @@ In each of these the original keeps a variable, copy or instruction that our sou
 ## E. Allocator colouring: stale degree, coalesced copies, field rank
 
 ### 18 CreateDestructable (objcreate.cpp, 2,028 B)
-- **Score:** 11, research/drafts/CreateDestructable.8003c93c.cpp. **2 (rescored 12-05):** scratch/loop8/tD/cd2.cpp (= scratch/loop4/regA4/cd/best_cd2.cpp, the copy form `box = (CVolBox*)Alloc(); new (box) CVolBox;`), never harvested.
-- **Why:** This is the placement-new knot.
-  - The copy form ranks `box` right, but the constructor's vtable stores go through `box` where the original stores through r3.
-  - The direct form stores right, but `box` folds into the new-expression temp, which ranks too high (14).
-  - Tracer/simadd pin the target: a deleted vreg-to-argument copy in the CreateBSObject, SetScriptObject or Trigger argument blocks (+2/+3 stale degree on c_trigger and c_param).
-  - Accessor inlines are inert. Identity helpers and hand-written vtable stores are declined.
-- **Reopens on:** a natural construct that leaves a coalesced argument copy in those call blocks. Harvest cd2 now.
-- **Sources:** scratch/loop8/tD/notes.md, scratch/loop7/dF/notes.md.
+- LANDED 12-13 (loop15 mAN) into unit objcreate_createplayer; research/notes/createdestructable-row18.md.
 
 ### 31 _AnimTranDoTransition (animtran.cpp, 1,740 B)
 - **Score:** 177, research/drafts/_AnimTranDoTransition.8006862c.cpp (rescored 12-05). There is a WIP at scratch/loop7/dA2/atd_h3_wip.cpp that scores 347 but has the top six colours right.
@@ -378,7 +371,7 @@ Rows by primary section:
 
 | Row | research/drafts score | Better draft | Score | Form status |
 | --- | ---: | --- | ---: | --- |
-| 18 CreateDestructable | 11 | scratch/loop8/tD/cd2.cpp | 2 | in research/drafts (repaired at HEAD 12-06, mB) |
+| 18 CreateDestructable | 0 | src/game/objcreate_createplayer.cpp | 0 | LANDED 12-13 (loop15 mAN) |
 | 76 CreateDumpObject | 0 | src/game/objcreate_dump.cpp | 0 | LANDED 12-13 (loop15 mAN) |
 | 66 FindIntersection | 266 | src/game/capsule_plane.cpp | 0 | LANDED 12-07 (loop13 mS2); research/notes/findintersection-row66.md |
 | 85 BSFileReadClass | 209 | scratch/loop7/dC/BEST187.cpp | 187 | interim form only |
