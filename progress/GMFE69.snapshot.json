@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1385900,
+    "matching_code_bytes": 1387600,
     "total_executable_code_bytes": 1414572,
-    "percent": 97.97309716295813,
+    "percent": 98.09327485628162,
     "categories": {
-      "reconstructed_game": 1149140,
+      "reconstructed_game": 1150840,
       "restored_library": 236760
     },
-    "matching_functions": 4988
+    "matching_functions": 4989
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -205,7 +205,7 @@
     "src/ea/saemsbnk.c": "bac7f90fe1efdbf68feaa1a43a4f938a500502d6981357ee2dfb62fe7104f20a",
     "src/ea/saemsmbf.c": "28d04d491ee19264e90da724837791eef65f35415ef5fd20d8beb48197b596f6",
     "src/ea/saemsstr.c": "9c8d6f6e1f2601ae407f3a61f333b1f6f510bab8fedc03757ed3d6938a886142",
-    "src/ea/salloc.c": "886119c79da057a76f00898b0b0be295abb34cdae75c21dec5569551458758eb",
+    "src/ea/salloc.c": "51dab267ce02f0f219c00b9d5013b274ab48bafcfa7750d847bc7cfe01fcd8c8",
     "src/ea/saramman.c": "15325de74274aa6eedaf141783d0ad97bbf2746735f693314e9b63a859116f2e",
     "src/ea/satospkr.c": "478afcb5a4857a075908ea2a048fc33b1e681cb98e3e73bfc61f43f9546936fd",
     "src/ea/sattrdef.c": "5e55d42f497ca48214b54fe67659d8ed3943f33e3491bdc4832a83938bf10363",
@@ -2269,7 +2269,7 @@
     "config/GMFE69/saemsbnk.json": "b992c1af39c4146364b486b08c215065077306f2ce6d2406d066d8e67445c532",
     "config/GMFE69/saemsmbf.json": "4b56d388701d9a856487bac586de5afe14ec0de0b905fed843d275315eb22df6",
     "config/GMFE69/saemsstr.json": "595167bd3366281d9d7c2b0af7585620f84fccadcbece5990c35fddaf2ac7c63",
-    "config/GMFE69/salloc.json": "1a574060cfd716d2f8221db27c01d9c3aa8c2fa02698ce3c326229a7ba6e05c4",
+    "config/GMFE69/salloc.json": "d77a35c8af714045edb906d5ea9b360cb209571de4aaf327217c12a16b6a1639",
     "config/GMFE69/saramman.json": "53de69b8e8e7ad165d7865d5c35661353b6438e1e14b8c37c15d0978674ff2d7",
     "config/GMFE69/satospkr.json": "3da653126db74455aca98ff1095b111f0fa5dbf4b8ff39c24e6539f1a43b9bb4",
     "config/GMFE69/sattrdef.json": "2062535254eee3ac4100a4a8a86e83bf872f5c8bad922fe3e395962696444769",
@@ -16247,8 +16247,8 @@
     {
       "id": "salloc",
       "category": "reconstructed_game",
-      "functions": 2,
-      "code_bytes": 492,
+      "functions": 3,
+      "code_bytes": 2192,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -16280,8 +16280,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "b5d928975bb41a3f34f09bf642c12fbe7fb8f5daf8c0de654ba7e70e7147df16",
-      "linked_sha256": "9156ebbc93db16f18ad63c4b970609879150ffbde869a3df0fbad4897e61846e"
+      "object_sha256": "79e0981d41b127f1ec61870250ea07b328f080e386305339adeff9c85e6ce0c3",
+      "linked_sha256": "e0905e72bfdb84ef499a4b943d539da7841be79f900ee7c536dbf0f9c038cb25"
     },
     {
       "id": "aramalloc",
@@ -43114,20 +43114,6 @@
             "kind": "function",
             "name": "ARAM_alloc_node__FP17ARAM_POOL_MANAGERPCcUi14ARAM_DIRECTION",
             "evidence": "local-file-symbol"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/salloc.c [symbol evidence]",
-        "file_record": 487,
-        "file_name": "salloc.c",
-        "ranges": [
-          {
-            "address": "0x8015d530",
-            "size": 1700,
-            "kind": "function",
-            "name": "SNDVOICEI_alloc__FiiPiii",
-            "evidence": "private-reference"
           }
         ]
       },

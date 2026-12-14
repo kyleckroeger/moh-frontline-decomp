@@ -188,8 +188,7 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
 - Named constants in pooled .sdata2 (CONTACT_EPSILON/_SQRD in collision, TIME_STEP_EPSILON and
   MAX_TIME_STEP in scene, DEFAULT_FOV in player, CCamera::ASPECT_4x3): owning them needs the unit's
   .sdata2 unpooled in the original's order. random.cpp's `seed` (.data): owned since 2026-12-06 (unit random, mA).
-- sndvoicereserved (salloc.c): research/drafts/SNDVOICEI_alloc.8015d530.c defines it; owning it in
-  salloc would duplicate the pure link's definition until that function lands.
+- sndvoicereserved, lasthandle and its guard (salloc.c .sbss): owned by salloc since 2026-12-13 (row 75, mAL).
 - Vtables and RTTI records of multi-unit files (particlesystem, AIFilter, player, compartment,
   dmesh, staticmesh ...) come with merges or key-function placement.
 - Literal pools (.sdata2, .rodata @N) of whole-file units stay pooled where the original's order

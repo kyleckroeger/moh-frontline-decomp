@@ -1009,3 +1009,11 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
 - **Build temporaries before the calls that use them** (same row): `V e(c1..); ...; r.Sub(e, b);` against
   `r.Sub(V(c1..), b)` moves the stores of everything written in between. If a climb over whole statements is dry, split
   the constructor from the call.
+- **A hoisted global field's band depends on how the global is declared** (mAL, row 75 SNDVOICEI_alloc, landed). A field
+  read through `*(T*)(array + off)` inside a loop with stores is hoisted by the backend (codegen temp, coloured first).
+  The same field of a struct-typed global can be hoisted by the IR when the loop's stores go to a named object
+  (`table[i] = x`, not `*out++ = x`), which puts it below the later webs. Neither change alone did it here.
+- **Index a named table pointer instead of walking one** (same row). `t = global.table; for (...) t[i].f` keeps `t` as a
+  user local (several uses, not propagated) and the compiler makes the moving pointer itself.
+- **`li rA,k; mr rB,rA` against two `li` elsewhere tells which locals are shared** (same row): the `mr` needs both values
+  to be compiler temps, so both variables were already defined earlier in the function (or live in an inline).
