@@ -1346,3 +1346,9 @@ Run 9, later on 12-14. nA: row 84 DMMorphBlendDisplayLists (1,260 B, c3e5ea4d) L
 nB: row 74 stays 6 (61bf872d); constants and types are right. It continues for an hour on the missing inline calls that label gaps show
 in DMClusterSynthesizeMatrices (21 labels, original 43). The maintainer chose to leave the 172 non-code bytes out of the progress
 total (docs/Progress.md): **99.96% (1,413,796 / 1,414,400)**, row 74's 604 bytes left.
+
+nB done 12-14: row 74 has a defined form at 0 (3a98617a, pending/DMClusterSkelTraverseHeirarchy.deadtest.cpp), one_unit VERIFIED on its trial.
+(fn) QUESTION for the maintainer, row 74 (604 B, the last function): is an always-false test with a placeholder body
+     (`if (depth--) depth = 0;`, depth being 0) acceptable? For: defined, exact, same behaviour, the original's 59 labels, and some
+     invisible block boundary must have stood there. Against: what it tested is invented, no trace names it, and Remaining.md
+     declines invented dead logic. No natural form was found (coordinator: 3,292 more fill loops, none below 6). Run 9 has ended.

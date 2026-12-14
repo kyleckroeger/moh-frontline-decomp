@@ -102,3 +102,7 @@ timers nothing in the original names it (there the OSGetTick call remains), and 
   scores 77-89. Many helper sets could reach 43, so the count can't choose one. The source was left alone.
 - None of these helpers moves row 74: 1,152 combinations of fill, bounds, copy, unpack and stack helpers stay at 6 or worse. Also dry:
   1,008 loop shapes with a stepped counter and 400 forms that choose the fill value by a counter.
+
+**Coordinator, 2026-12-14:** fill loops whose last step is itself a false test were the natural candidates (`i = 3; do v[i] = K; while (i--);`,
+`for (i = 4; i--;)`, `while (i < 4) v[i++] = K;` and 12 more, every pair of two fills, four counter types, shared, in an inline, or on
+`depth`, `.d.v[i]` and `[i]`): 3,292 forms, none below 6. Script: scratch/loop16/coord/c1.py (not committed).
