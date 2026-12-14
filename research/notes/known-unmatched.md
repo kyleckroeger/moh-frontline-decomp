@@ -247,6 +247,11 @@ In each of these the original keeps a variable, copy or instruction that our sou
 - LANDED 12-13 (loop15 mAN) into unit objcreate_createplayer; research/notes/createdestructable-row18.md.
 
 ### 31 _AnimTranDoTransition (animtran.cpp, 1,740 B)
+- **Replayed 2026-12-13 (loop15 mAK), no change (30).** On the 30 draft's graph (replay 189/189) no single or paired group change of degree
+  or index gives r17-r20 (best 112 of 116 nodes). The scans alone come right with +1 on the first, +3 on the second, both counts -4 and the
+  transition +3; the first FindTransition's nextAnim group (r19, r20, r17) stays wrong in all of them. Putting StrongestChannel one or two
+  inlines deeper lowers its temps from index 110-117 to 75-86, still above that group's 47-74 (lines 30-46). FindTransition called from
+  a helper is not inlined; a two-return StrongestChannel changes the code.
 - **Score:** 177, research/drafts/_AnimTranDoTransition.8006862c.cpp (rescored 12-05). There is a WIP at scratch/loop7/dA2/atd_h3_wip.cpp that scores 347 but has the top six colours right.
   - **Settled 12-05:** the 177 draft carried a second FindTransition body (declined family); research/drafts/ now holds atd3 on the landed body, 185.
 - **Why:** This is pure GPR colouring.
@@ -310,7 +315,7 @@ In each of these the original keeps a variable, copy or instruction that our sou
 - **Sources:** scratch/loop6/iv/notes.md, scratch/loop4/on4/notes.md, scratch/loop7/dG/notes.md.
 
 ### 84 DMMorphBlendDisplayLists (dmmorph, 1,260 B)
-- **Score:** 222 (blind 170), research/drafts/DMMorphBlendDisplayLists.800f712c.cpp.
+- **Score:** 2 (2026-12-13, loop15 mAK; was 222), research/drafts/DMMorphBlendDisplayLists.800f712c.cpp. Registers are exact; only the weight loop's `cmplw j,count; blt` is left (item 1 below; item 2 is solved). See research/notes/dmmorph-blend-row84.md.
 - **Why:** Two structural issues.
   1. The inner weight loop is non-CTR in the original, with a 32-bit `cmplw`. Every 32-bit counter spelling becomes a CTR loop. `unsigned short j` gives the shape plus a stray clrlwi.
   2. The first loop's `mr r5,r9` preheader. This is 37's dead temp-copy problem. Moving the loop into a `CollectWeights` inline reproduces it but recolours the rest (247).

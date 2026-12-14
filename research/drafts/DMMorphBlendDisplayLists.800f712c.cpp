@@ -162,7 +162,8 @@ static inline void AddWeight(DMBlendWeight* weights, DMBlendWeight*& next, unsig
         next++;
     } else {
         unsigned long smallest = count - 1;
-        float smallestWeight = fabs(next[-1].weight);
+        double last = fabs(next[-1].weight);
+        float smallestWeight = last;
         for (unsigned long j = 0; j < count; j++) {
             if (fabs(weights[j].weight) < smallestWeight) {
                 smallest = j;
@@ -176,21 +177,42 @@ static inline void AddWeight(DMBlendWeight* weights, DMBlendWeight*& next, unsig
     }
 }
 
-void DMMorphBlendDisplayLists(DMRenderObject_T* object) {
-    DMBlendWeight weights[32];
+/* inferred: gathers the (at most four) strongest morph weights, closed by the
+   base shape with weight 1, and returns their count */
+static inline unsigned long GetWeights(DMMorphObject_T* morph, DMBlendWeight* weights, DMBlendWeight*& next) {
     unsigned long count = 0;
-    DMMorphObject_T* morph = object->morph;
-    DMMesh* mesh = object->mesh;
     if (morph) {
-        DMBlendWeight* next = weights;
+        next = weights;
         for (unsigned long i = 0; i < morph->count - 1; i++) {
-            float weight = morph->weights[i];
-            if (weight >= 0.05f)
-                AddWeight(weights, next, count, i, weight);
+            if (morph->weights[i] >= 0.05f)
+                AddWeight(weights, next, count, i, morph->weights[i]);
         }
     }
     weights[count].index = 0;
     weights[count].weight = 1.0f;
+    return count;
+}
+
+/* inferred: adds a scaled delta, each component truncated to a short */
+static inline void AddScaled(DMVec3s& out, const DMVec3s& delta, float weight) {
+    out.x += (short)(delta.x * weight);
+    out.y += (short)(delta.y * weight);
+    out.z += (short)(delta.z * weight);
+}
+
+/* inferred: appends a value to the buffer */
+template <class T>
+inline void Append(CMemBuffer* buffer, const T& value) {
+    *(T*)((char*)buffer->m_data + buffer->m_used) = value;
+    buffer->m_used += sizeof(T);
+}
+
+void DMMorphBlendDisplayLists(DMRenderObject_T* object) {
+    DMBlendWeight weights[32];
+    DMMesh* mesh = object->mesh;
+    DMBlendWeight* next;
+    DMMorphObject_T* morph = object->morph;
+    unsigned long count = GetWeights(morph, weights, next);
     if (count + 1 == 0)
         return;
     DMMorphData* data = mesh->morph;
@@ -199,18 +221,17 @@ void DMMorphBlendDisplayLists(DMRenderObject_T* object) {
     int vertexIndex = 0;
     buffer->m_used = 0;
     object->dl = buffer->m_data;
+    char* end = base->data + base->size * 32;
     char* prim = base->data;
-    char* end = prim + base->size * 32;
     while (*prim && prim != end) {
-        *(DMPrimHeader*)((char*)buffer->m_data + buffer->m_used) = *(DMPrimHeader*)prim;
-        buffer->m_used += 3;
+        Append(buffer, *(DMPrimHeader*)prim);
         DMSrcVertex* src = (DMSrcVertex*)(prim + 3);
         DMSrcVertex* last = src + ((DMPrimHeader*)prim)->count;
         for (; src != last; src++) {
             DMDstVertex vertex;
+            vertex.attr = src->attr;
             DMVec3s* p = &mesh->positions[src->pos];
             DMVec3s* n = &mesh->normals[src->nrm];
-            vertex.attr = src->attr;
             vertex.pos.x = p->x;
             vertex.pos.y = p->y;
             vertex.pos.z = p->z;
@@ -218,27 +239,20 @@ void DMMorphBlendDisplayLists(DMRenderObject_T* object) {
             vertex.nrm.y = n->y;
             vertex.nrm.z = n->z;
             vertex.tex = src->tex;
-            DMBlendWeight* w = weights;
-            for (unsigned short j = 0; j < count; j++, w++) {
-                DMMorphTargetIndex* index = &((DMMorphTargetIndex*)data->targets[w->index].list->data)[vertexIndex];
-                DMVec3s* tp = &mesh->positions[index->pos];
-                DMVec3s* tn = &mesh->normals[index->nrm];
-                vertex.pos.x += (int)(tp->x * w->weight);
-                vertex.pos.y += (int)(tp->y * w->weight);
-                vertex.pos.z += (int)(tp->z * w->weight);
-                vertex.nrm.x += (int)(tn->x * w->weight);
-                vertex.nrm.y += (int)(tn->y * w->weight);
-                vertex.nrm.z += (int)(tn->z * w->weight);
+            /* the original tests j < count without turning the loop into a CTR
+               one; no 32-bit spelling found yet does that */
+            for (unsigned long j = 0; count != j; j++) {
+                DMMorphTargetIndex* index = &((DMMorphTargetIndex*)data->targets[weights[j].index].list->data)[vertexIndex];
+                AddScaled(vertex.pos, mesh->positions[index->pos], weights[j].weight);
+                AddScaled(vertex.nrm, mesh->normals[index->nrm], weights[j].weight);
             }
             vertexIndex++;
-            *(DMDstVertex*)((char*)buffer->m_data + buffer->m_used) = vertex;
-            buffer->m_used += 15;
+            Append(buffer, vertex);
         }
         prim = (char*)last;
     }
     while (buffer->m_used & 31) {
-        ((char*)buffer->m_data)[buffer->m_used] = ""[0];
-        buffer->m_used++;
+        Append<char>(buffer, ""[0]);
     }
     object->dlSize = buffer->m_used;
 }

@@ -1,0 +1,21 @@
+# Row 84 DMMorphBlendDisplayLists (1,260 B): 222 -> 2 (2026-12-13, loop15 mAK)
+
+What closed it, in order (structure first, then the allocator replay):
+
+1. Weight gathering in an inline `GetWeights` that returns the count (the first loop's `mr` preheader), `mesh` declared first.
+2. `end = base->data + size * 32` before `prim = base->data` (data read twice).
+3. Each sum adds `(short)(delta * weight)`, not `(int)`. Blind order 170 -> 4.
+4. `weights[j]` instead of a walked pointer (193 -> 185), the weight passed by value to a vector inline (173).
+5. `Append<char>(buffer, ""[0])`: a `const T&` helper gives the padding store's operand order (172).
+6. Degree replay: the first sum's conversion needed a lower number. `AddScaled(vertex.pos, mesh->positions[index->pos], ..)` with the pointer
+   computed at each call gives it (38); `vertex.attr` stored first (24).
+7. `morph` and `next` are caller locals, `next` (declared first) passed by reference; `morph->weights[i]` unnamed; the first fabs kept in a
+   double (2).
+
+Left: the weight loop. The original is `cmplw j,count; blt` without a CTR. Ours is `count != j` (`cmplw count,j; bne`), which the CTR
+conversion skips because the compare's first operand is not the counter. It behaves the same (count is at most 4).
+
+Tried for the loop, all CTR or extra code: `j < count` in every integer type pair; index, pointer, reference and iterator-class bodies; the
+body, step, test or bound in inlines (single-return, two-return, with side effects); goto, while, for(;;) and do-while; `total = count + 1` with
+`j < total - 1` in 7 x 4 types. `j + 1 < total` is not converted but keeps one addi (68 lines). The conversion's conditions are in
+matching-rules.md, "Counted-loop (CTR) conversion".

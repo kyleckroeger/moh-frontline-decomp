@@ -40,7 +40,7 @@ Single-row files: the merge is never the blocker, and most of them are already o
 | skelblend.cpp | 1 | 65 (1,820, 0: LANDED 12-13 into skelblend) |
 | animtran.cpp | 1 | 31 (1,740, 185) |
 | salloc.c | 0 | 75 LANDED 12-13 (loop15 mAL): salloc is a whole-file unit. |
-| dmmorph.cpp | 2 | 84 (1,260, 222) |
+| dmmorph.cpp | 2 | 84 (1,260, 2) |
 | debug_prof.cpp | 3 | 77 (980, 0: LANDED 12-07 into debug_prof) |
 | ShellMenu.cpp | 39 | 73 (860, 16) |
 | scene.cpp | 31 | 82 (800, 176 today with length -9, 185 in the queue) |
@@ -105,7 +105,7 @@ NOCOMPILE means the draft stopped compiling after the Q17 (B)/U4 header changes.
 | 77 | PROFILE_UPDATE | 980 | debug_prof.cpp | 0 | C | LANDED 12-07 (loop13 mAC) into unit debug_prof. |
 | 79 | CPathNodeList ctor | 1,916 | PathNodeList.cpp | 52 | C | The same 6 mismatching nodes since loop4. |
 | 82 | CScene::SweepAllExtents | 800 | scene.cpp | 176 | C | Profiling timers (what the IR dead-code pass keeps). |
-| 84 | DMMorphBlendDisplayLists | 1,260 | dmmorph.cpp | 222 | S | Two structural issues; non-CTR counted loop. |
+| 84 | DMMorphBlendDisplayLists | 1,260 | dmmorph.cpp | 2 | S | Non-CTR counted loop with `cmplw j,count; blt`. |
 | 85 | BSFileReadClass | 3,768 | bsfile.cpp | 209 | C | `count` as a memory object (inline-region slot). |
 | 86 | CParticleSystem::RenderSystem | 4,532 | particlesystem.cpp | 0 | - | LANDED 12-13 (loop15 mAM), unit particlesystem_render. |
 | 89 | BIFunc_PlayerScreenFlash | 388 | bsbifunc.cpp | 39 | R, C | By-value CColor argument blocks (built right to left). Decision row. |

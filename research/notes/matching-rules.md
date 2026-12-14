@@ -1055,3 +1055,10 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
 - **A small member that modifies its own pointer parameter and returns it leaves a coalesced copy per use** (mAN, row 79
   CPathNodeList ctor, 52 -> 7). `p = Next(p);` for a hash probe step instead of the same test written out: same code, +1
   stale degree per use on everything live in the loop. research/notes/pathnodelist-ctor-row79.md.
+- **A caller local passed by reference to an inline keeps a user-band number** (mAK, row 84 DMMorphBlendDisplayLists, draft 222 -> 2).
+  `DMBlendWeight* next;` declared in the caller and filled by `GetWeights(morph, weights, next)` numbers below the compiler's
+  moving pointers; declared inside the inline it numbers above them. Same code, different colours.
+- **Compute an inline's pointer argument at the call to number its loads earlier** (same row, 170 -> 38). `AddScaled(pos,
+  mesh->positions[i->pos], w); AddScaled(nrm, mesh->normals[i->nrm], w);` generates the first sum's temps before the second pointer's;
+  naming both pointers first does the opposite. The scheduler hides the difference, the colours do not.
+- **`a[j]` in the body, not a walked pointer, when the pointer colours with the compiler temps** (same row, 193 -> 185).
