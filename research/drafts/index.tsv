@@ -4,4 +4,3 @@ real_lines	size	address	function	compile_settings_from	draft
 6	604	800f53c0	DMClusterSkelTraverseHeirarchy__FP13CharOrient3_tP10CharSkel_tP7CMatrixP8CVector3P8CVector3	config/GMFE69/dmcluster_init.json	research/drafts/DMClusterSkelTraverseHeirarchy.800f53c0.cpp
 185	800	800d8bac	SweepAllExtents__6CSceneFv	config/GMFE69/scene_findif.json	research/drafts/SweepAllExtents.800d8bac.cpp
 2	1260	800f712c	DMMorphBlendDisplayLists__FP16DMRenderObject_T	config/GMFE69/dmmorph_buffers.json	research/drafts/DMMorphBlendDisplayLists.800f712c.cpp
-12	2308	800c290c	TestCollision__7CVolBoxCFRC11CVolCapsuleR10CCollisionb	config/GMFE69/box_dispatch.json	research/drafts/TestCollision.800c290c.cpp

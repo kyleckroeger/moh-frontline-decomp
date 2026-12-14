@@ -137,3 +137,11 @@ Tools: research/tools/alloc/colobj.py, fclimb.py, idxclimb.py, degfit.py. Scores
   AxisSeparates' parameters by value, reference or const (81) and as double (48); its result type (12); 1,680
   combinations that change dd, ds and half in its branches; 960 with the dots in shared locals, as arguments or
   through helpers. Scripts: scratch/loop15/mAL/t45b.py to t45J.py (not committed).
+
+## Landed 2026-12-14 into unit box_dispatch (12 -> 0)
+
+Row 6's dead timer closes the first block: `int ticks[1]; for (int k = 0; k < 1; k++) ticks[k] = OSGetTick();` at the top and
+`ticks[0] = -ticks[0];` after the radius sum. The array outlives the IR optimizer and leaves a dead instruction in block 2, which
+the pass after allocation deletes; the block is then scheduled again, as postreplay.py had said. The second step is a guess, since
+the original calls the clock once; a zeroed timer with `-=` stays at 12. The maintainer accepted dead timers on 2026-12-14
+(docs/Remaining.md). research/notes/testcdb-line-row6.md explains the mechanism.

@@ -6,14 +6,14 @@
   "dol_sha1": "0e96c0bea0d7717297f376b7b11229ca99b4b9c6",
   "runtime_tested": false,
   "progress": {
-    "matching_code_bytes": 1408520,
+    "matching_code_bytes": 1410828,
     "total_executable_code_bytes": 1414572,
-    "percent": 99.57216741176836,
+    "percent": 99.7353263036452,
     "categories": {
-      "reconstructed_game": 1171760,
+      "reconstructed_game": 1174068,
       "restored_library": 236760
     },
-    "matching_functions": 5003
+    "matching_functions": 5004
   },
   "input_sha256": {
     "src/dolphin/LICENSE.PrimeDecomp": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -529,7 +529,7 @@
     "src/game/bigswizzler.cpp": "f32e2324a0cfa715b1b204a6e86672a1a8716dd7e25475c949a5b97ef6ed03ee",
     "src/game/bigyuvswizzler.cpp": "7a12c354b99f9ac3a33d805b06e455221c6a0596a8469527218a661b9b9175f8",
     "src/game/box_create.cpp": "d601383f43899128389a18cf43247d750690dd535e906db111fd5fa0d60ab7a8",
-    "src/game/box_dispatch.cpp": "ee1d0a1dd16dfbfae0840d6691f6068d7e2852f05b6699ad19036b5d2a0321e6",
+    "src/game/box_dispatch.cpp": "ebbe099ba060ff675a0bf6391678146905175f17a97432a4593a5191f9b56cc7",
     "src/game/box_dispatch2.cpp": "9008c1019fe1dd8068135b242407e5d0056e857a1b447b989c3e2658b6860400",
     "src/game/box_dtor.cpp": "76af6ab1740a69245a8a08c22185e4cc6676f024202a345ce1064e88b0ffc645",
     "src/game/box_extents.cpp": "ccd34ec80ea1c49538a566d3eef1ffdb011e61c5db526f7a1aa2d9ec8494ee3c",
@@ -1839,7 +1839,7 @@
     "config/GMFE69/bigyuvswizzler.json": "81be185dd898b80190cf7d6a508fb92fcea6ab1e1ba3a329fc30b5bf94a93852",
     "config/GMFE69/bmem.json": "385c66a00cc88909af76d05f5d3f4a939dab6e56f95f6a23935a31cee57aeaf6",
     "config/GMFE69/box_create.json": "97b709122af807d7508dae48de53735aea21761fc4428c588919afc9f36c9b65",
-    "config/GMFE69/box_dispatch.json": "eb1105cc94f66a3f5aff5a1684c2689197674d1f0e35f2834de7c0d7bb215736",
+    "config/GMFE69/box_dispatch.json": "1b6bcbf6d236fdbdeaa82114d6abd7b2cbd6cd4c8726441bc2eb181d3d952f38",
     "config/GMFE69/box_dispatch2.json": "435b39b41f211bb135c0a5d64b1c4cf932a57169e28bbadf21ec96bb6b4ab8c6",
     "config/GMFE69/box_dtor.json": "26306cf24bdbb19512a02f5fc67de184038bad8d0478143890cb98d6da774e19",
     "config/GMFE69/box_extents.json": "5b34b6e7ec0f6cb39375e4b16cb74d0ff0fb8301dd04630e5a44ef1c2bfb3a63",
@@ -23311,8 +23311,8 @@
     {
       "id": "box_dispatch",
       "category": "reconstructed_game",
-      "functions": 3,
-      "code_bytes": 348,
+      "functions": 4,
+      "code_bytes": 2656,
       "compiler_family": "GC",
       "compiler_version": "1.3.2",
       "compiler_flags": [
@@ -23346,8 +23346,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "38edfe2ed727b8cda93e28af23341a86a7ec400e97aa0be82daeb35ca9460c5a",
-      "linked_sha256": "4bb3333ee71e98a4175035b1f52efd18df25965c6f31a45026516ee158d8b632"
+      "object_sha256": "78547ce9b49b648fae9a03cc0526e105a0eddb72e92b2567c7a930f6d52a0890",
+      "linked_sha256": "1cc4715311c3740f9b15f8b9652932210d3d58bdd092e5d3a2fc45a54a73bd9f"
     },
     {
       "id": "box_dispatch2",
@@ -42753,20 +42753,6 @@
             "size": 400,
             "kind": "function",
             "name": "DisplayHint__Fv",
-            "evidence": "exception-index"
-          }
-        ]
-      },
-      {
-        "name": "Unmatched files/box.cpp [symbol evidence]",
-        "file_record": 128,
-        "file_name": "box.cpp",
-        "ranges": [
-          {
-            "address": "0x800c290c",
-            "size": 2308,
-            "kind": "function",
-            "name": "TestCollision__7CVolBoxCFRC11CVolCapsuleR10CCollisionb",
             "evidence": "exception-index"
           }
         ]

@@ -4,4 +4,3 @@ consistent	0.980	0.947	6	400	DisplayHint__Fv	True	0	0	research/drafts/DisplayHin
 consistent	0.993	1.000	6	604	DMClusterSkelTraverseHeirarchy__FP13CharOrient3_tP10CharSkel_tP7CMatrixP8CVector3P8CVector3	True	0	0	research/drafts/DMClusterSkelTraverseHeirarchy.800f53c0.cpp	m1_opening@6b38912f
 consistent	0.967	1.000	185	800	SweepAllExtents__6CSceneFv	True	0	0	research/drafts/SweepAllExtents.800d8bac.cpp	m1_opening@e741746e
 consistent	0.905	1.000	2	1260	DMMorphBlendDisplayLists__FP16DMRenderObject_T	True	0	0	research/drafts/DMMorphBlendDisplayLists.800f712c.cpp	m1_opening@0615d2d0
-consistent	0.986	1.000	12	2308	TestCollision__7CVolBoxCFRC11CVolCapsuleR10CCollisionb	True	0	0	research/drafts/TestCollision.800c290c.cpp	

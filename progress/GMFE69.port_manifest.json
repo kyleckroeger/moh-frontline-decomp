@@ -2,7 +2,7 @@
  "schema_version": 1,
  "target": "GMFE69",
  "verified_units": 940,
- "function_bytes_by_status": {"consistent": 5880, "verified": 1399676},
+ "function_bytes_by_status": {"consistent": 3572, "verified": 1401984},
  "data_bytes_owned": 1957053,
  "data_bytes_total": 1976252,
  "functions": [
@@ -2474,7 +2474,7 @@
  [2148280240, 116, "TestCollision__7CVolBoxCFRC10CCSGVolumeR10CCollisionb", "verified", "src/game/box_dispatch.cpp"],
  [2148280356, 116, "TestCollision__7CVolBoxCFRC12CWorldVolumeR10CCollisionb", "verified", "src/game/box_dispatch.cpp"],
  [2148280472, 116, "TestCollision__7CVolBoxCFRC10CCDBObjectR10CCollisionb", "verified", "src/game/box_dispatch.cpp"],
- [2148280588, 2308, "TestCollision__7CVolBoxCFRC11CVolCapsuleR10CCollisionb", "consistent", "research/drafts/TestCollision.800c290c.cpp"],
+ [2148280588, 2308, "TestCollision__7CVolBoxCFRC11CVolCapsuleR10CCollisionb", "verified", "src/game/box_dispatch.cpp"],
  [2148282896, 1472, "TestCollision__7CVolBoxCFRC10CVolSphereR10CCollisionb", "verified", "src/game/box_sphere.cpp"],
  [2148284368, 6200, "TestCollision__7CVolBoxCFRC7CVolBoxR10CCollisionb", "verified", "src/game/box_ivolume.cpp"],
  [2148290568, 88, "Cross__8CVector3FRC8CVector3RC8CVector3", "verified", "src/game/box_ivolume.cpp"],
