@@ -189,7 +189,7 @@ can judge every candidate by the allocator's own graph instead of by lines.
 
 What it has done, so nobody expects more: from row 41's draft before mAH's work (26 lines; solved by hand at 0) it reached 8 lines in 79 s
 and not 0 in 6 minutes. Row 46: 62 -> 20 alone, then stuck; degfit named the two nodes left, a hand-found spelling fixed
-one, and the climber went from there to 0 in 80 s. Row 45: 45 -> 29, blocked by a block it cannot change. Row 75 was solved
+one, and the climber went from there to 0 in 80 s. Row 45: 45 -> 29 with the inline form; hand changes took it to 12, all in a block it cannot change. Row 75 was solved
 with the replay (index hypotheses), not with the climber. It does not change control flow, types, inline structure or
 aliasing. When seeds meet at one score, read degfit's answer and change the form by hand. Results are machine-written:
 rename, undo what is not needed and check every form against docs/Remaining.md before landing.

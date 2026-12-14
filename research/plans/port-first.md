@@ -1244,3 +1244,13 @@ research/tools/alloc (d90b95ca).
 (fd) Coordinator decision (reversible): row 26's AramAddSentinelLast/First pair is the accepted "two inline copies when
      the original's copies compile differently" (Remaining.md).
 mAS takes the slot: rows 84, 31, 67.
+
+mAR: row 37 death_cb (1,064 B) LANDED (f0573dc4, into anim_callback_init); it continues with its other rows.
+mAL done: rows 75, 46 landed, climber tool in (row 41 calibration 26 -> 8, not 0: it needs hand-found forms too), row 45
+box TestCollision draft 45 -> 12 (8cb05b99; all registers exact, only the first block's reschedule left; not relaunched
+without a new idea for the copy or dead instruction in that block).
+(fe) Coordinator decision (reversible): row 46's `((float*)&up)[0]` reads are the accepted mixed spellings ((de)/(dt)).
+(ff) Coordinator decision (reversible, flagged to the maintainer): row 46 reuses five named floats for a second,
+     unrelated value. No storage or code; precedent row 60's reused r/d (12-07). It costs readability: the names only fit
+     the first use. If declined, revert 7b0d0b41 alone. Wrap-up chore: a comment on those reuses in dmcluster_init.cpp.
+The queue is empty: mAQ, mAR and mAS finish, then wrap-up.
