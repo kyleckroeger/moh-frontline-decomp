@@ -28,20 +28,12 @@ class CSoldierObject;
 
 #include "game/ISceneNode.h"
 
-class CSoldierObject : public ISceneNode {
-};
-
 class CAIFilterRealPosition : public CVector3 {
 public:
     CAIFilterRealPosition();
 };
 
 #include "game/BIFFile.h"
-
-union BSValueView {
-    int i;
-    BSObject* object;
-};
 
 struct AlarmInfo {
     AlarmInfo() {}
@@ -317,7 +309,7 @@ void BIFunc_GetClosestAlarm(int** stack, void* object) {
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     if (best != end) {
         BSValueView value;
-        value.object = best->m_data.m_object->GetScriptObject();
+        value.p = best->m_data.m_object->GetScriptObject();
         *(BSValueView*)*stack = value;
     } else {
         BSValueView value;
@@ -336,7 +328,7 @@ void BIFunc_SetAlarmOccupy(int** stack, void* object) {
     short count = g_pBuiltInFunctions[g_iCurrentBIFIndex].parameterCount;
     alarm = *(BSObject**)(args - (count - 1));
     occupy = *(args - (count - 2)) != 0;
-    script = ((ISceneNode*)object)->AsSoldierObject()->GetScriptObject();
+    script = ((ISceneNode*)((ISceneNode*)object)->AsSoldierObject())->GetScriptObject();
     end = &g_alarms.m_head;
     for (node = g_alarms.m_head.m_next; node != end; node = node->m_next) {
         if (((ISceneNode*)node->m_data.m_object)->GetScriptObject() == alarm) {

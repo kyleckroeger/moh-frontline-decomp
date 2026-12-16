@@ -18,7 +18,6 @@ class CBullet;
 
 class CAIFilterObject;
 class CExplosion;
-enum EScriptBulletType {};
 
 
 #include "game/CVector3.h"
@@ -54,26 +53,12 @@ void* BSEventGetEventMemoryBlock(unsigned int);
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 extern "C" int rand();
 
-class CExplosion : public dwi::IVisitor<ISceneNode> {
-public:
-    virtual bool Visit(ISceneNode&);
-    virtual ~CExplosion();
-    bool CheckForObstructions(ISceneNode&);
-    CExplosion(CScene&, CVector3, float, float, float, EScriptBulletType, ISceneNode*, bool);
-
-    unsigned char unknown04[12];
-    CVolSphere m_sphere;
-    float data30;
-    float data34;
-    EScriptBulletType m_type;
-    ISceneNode* m_source;
-    bool data40;
-};
+#include "game/CExplosion.h"
 
 CExplosion::CExplosion(CScene& scene, CVector3 position, float radius, float strength, float value34,
                        EScriptBulletType type, ISceneNode* source, bool flag)
-    : m_sphere(position, radius), data30(strength), data34(value34), m_type(type), m_source(source),
-      data40(flag) {
+    : m_sphere(position, radius), m_strength(strength), m_damage(value34), m_type(type), m_source(source),
+      m_shakePlayer(flag) {
     MakeNoise(0, 0, position, 52, strength * 6.0, true, 5);
     scene.VisitAllNodesInVolume(*this, m_sphere, (ISceneNode::EVolumeType)0, true);
     if (scene.m_world)
@@ -100,7 +85,7 @@ bool CExplosion::Visit(ISceneNode& node) {
         float falloff = 1.0f - delta.Length() / m_sphere.GetRadius();
         if (falloff < 0.5f)
             falloff = 0.5f;
-        info->m_damage = data34 * falloff;
+        info->m_damage = m_damage * falloff;
         info->m_type = m_type;
         if (m_source)
             info->m_shooter = m_source->GetScriptObject();
@@ -132,7 +117,7 @@ bool CExplosion::Visit(ISceneNode& node) {
             if ((!soldier || !soldier->m_noExplosionPush) && !noPush) {
                 IMovingSceneNode* moving = node.AsMovingNode();
                 delta.Normalize();
-                if (player && data40) {
+                if (player && m_shakePlayer) {
                     delta.d.v[2] = g_fScriptExplosionHeightScaleOnPlayer * (0.5f * falloff + 0.5f);
                     moving->ApplyForceTo(delta, g_fScriptExplosionVelocityScaleOnPlayer * (30.0f * falloff + 20.0f));
                 } else {

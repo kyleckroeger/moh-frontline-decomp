@@ -166,6 +166,7 @@ public:
     // setters inferred from attachobject (DetachObject; its names were placeholders, these follow the fields)
     void SetNoExplosionPush(bool on) { m_noExplosionPush = on; }
     void SetFlag396_01(bool on) { m_flag396_01 = on; }
+    int GetViewport() const { return m_viewport; }      // inferred from projectilebullet.cpp
     // name inferred from mainloop_game (InitGameLoop): the controller's viewport for the player, its camera and UI
     void SetViewports(int viewport, int uiPlayer) {
         m_viewport = viewport;

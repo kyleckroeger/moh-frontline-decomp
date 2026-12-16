@@ -108,217 +108,21 @@ class ISceneNode;
 
 extern CScene g_scene;
 
-class CBulletFactory {
-public:
-    void DestroyBullet(CBullet*);
-};
-
-extern CBulletFactory* g_pBulletFactory;
-
-enum EClsnId {};
-
-class IDestructible {
-public:
-    virtual void MarkForDestruction(int);
-    virtual ~IDestructible();
-    virtual void Destroy();
-};
-
-class ISubject : public IDestructible {
-public:
-    virtual void MarkForDestruction(int);
-    virtual ~ISubject();
-};
-
-class IObserver : public ISubject {
-public:
-    virtual ~IObserver();
-};
-
 class IVolume;
 class CScriptObject;
 class CAIDoodad;
 
-class ISceneNode : public IObserver {
-public:
-    enum EVolumeType {};
-
-    virtual ~ISceneNode();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void UpdateAI(float);
-    virtual void CommitAI();
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual IVolume* GetLocalBoundingVolume(EVolumeType) const;
-    virtual IVolume* GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual bool IsVisible(CDrawContext&) const;
-    virtual bool IsDrawEnabled() const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId);
-    virtual CScriptObject* GetScriptObject() const;
-    virtual void TriggerScriptEvent(int, void*, bool);
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual ISceneNode* AsMovingNode();
-    virtual const ISceneNode* AsMovingNode() const;
-    virtual ISceneNode* AsStaticObject();
-    virtual const ISceneNode* AsStaticObject() const;
-    virtual ISceneNode* AsHierObject();
-    virtual const ISceneNode* AsHierObject() const;
-    virtual ISceneNode* AsWorldObject();
-    virtual const ISceneNode* AsWorldObject() const;
-    virtual ISceneNode* AsAnimObject();
-    virtual const ISceneNode* AsAnimObject() const;
-    virtual ISceneNode* AsSoldierObject();
-    virtual const ISceneNode* AsSoldierObject() const;
-    virtual CPlayerObject* AsPlayerObject();
-    virtual const CPlayerObject* AsPlayerObject() const;
-    virtual ISceneNode* AsPlayerWeaponObject();
-    virtual const ISceneNode* AsPlayerWeaponObject() const;
-    virtual ISceneNode* AsAnimatedPlayerObject();
-    virtual const ISceneNode* AsAnimatedPlayerObject() const;
-    virtual ISceneNode* AsLight();
-    virtual const ISceneNode* AsLight() const;
-    virtual CBullet* AsBullet();
-    virtual const CBullet* AsBullet() const;
-    virtual ISceneNode* AsCollisionVolume();
-    virtual const ISceneNode* AsCollisionVolume() const;
-    virtual CAIDoodad* GetAIDoodad();
-    virtual const CAIDoodad* GetAIDoodad() const;
-    virtual void SetAttachedLight(CLight*, CVector3);
-    virtual CLight* GetAttachedLight() const;
-};
-
-class IMovingSceneNode : public ISceneNode {
-public:
-    virtual ISceneNode* AsMovingNode();
-    virtual const ISceneNode* AsMovingNode() const;
-    virtual void Reset();
-    virtual void Halt();
-    virtual void ApplyForceTo(CVector3, float);
-    virtual void SetTMLocalToWorld(const CMatrix&);
-    virtual void PreTransform(const CMatrix&);
-    virtual void Transform(const CMatrix&);
-    virtual void Move(CVector3);
-    virtual void Rotate(CVector3, float);
-    virtual void Pitch(float);
-    virtual void Roll(float);
-    virtual void Yaw(float);
-    virtual void SetPosition(CVector3);
-    virtual void SetBasis(CVector3, CVector3, CVector3);
-    virtual void Orthonormalize();
-    virtual CVector3 GetWorldLinearVelocity() const;
-    virtual void EnterLightVolume(BPDLightVolume*);
-    virtual void ExitLightVolume(BPDLightVolume*);
-    virtual BPDLightVolume* GetLightVolume();
-};
+#include "game/IMovingSceneNode.h"
 
 #include "game/CCollision.h"
 
 #include "game/IVolume.h"
 
 
-class CVolFiber : public IVolume {
-public:
-    CVolFiber() {}
-    virtual IVolume* Create() const;
-    virtual ~CVolFiber();
-    void Set(CVector3, CVector3);
-    const CLine3& GetLine() const;
-
-    unsigned char unknown04[12];
-    CLine3 m_line;
-};
-
-/* inferred: a node of the scene's extent lists, its value at +8 */
-struct ExtentNodeView {
-    unsigned char unknown00[8];
-    float m_value;
-};
-
-/* inferred: an attached effect whose table is at +28 */
-class AttachedEffectView {
-    unsigned char unknown00[28];
-
-public:
-    virtual void unknown008();
-    virtual void unknown00c();
-    virtual void unknown010();
-    virtual void unknown014();
-    virtual void unknown018();
-    virtual void unknown01c();
-    virtual void unknown020();
-    virtual void unknown024();
-    virtual void unknown028();
-    virtual void unknown02c();
-    virtual void unknown030();
-    virtual void unknown034();
-    virtual void unknown038();
-    virtual void unknown03c();
-    virtual void unknown040();
-    virtual void unknown044();
-    virtual void unknown048();
-    virtual void unknown04c();
-    virtual void unknown050();
-    virtual void unknown054();
-    virtual void unknown058();
-    virtual void unknown05c();
-    virtual void unknown060();
-    virtual void unknown064();
-    virtual void unknown068();
-    virtual void unknown06c();
-    virtual void unknown070();
-    virtual void unknown074();
-    virtual void unknown078();
-    virtual void unknown07c();
-    virtual void unknown080();
-    virtual void unknown084();
-    virtual void unknown088();
-    virtual void SetMatrix(const CMatrix&);
-    virtual void unknown090();
-    virtual void unknown094();
-    virtual void unknown098();
-    virtual void unknown09c();
-    virtual void SetVelocity(CVector3);
-};
-
 #include "game/CParticleSystem.h"
-
-
-/* inferred: a player object's body node at +704 and its viewport at +1896 */
-class CPlayerObject {
-public:
-    int GetViewport() const { return m_viewport; }
-
-    unsigned char unknown000[704];
-    ISceneNode m_body;
-    unsigned char unknown2c4[1188];
-    int m_viewport;
-};
-
-/* inferred: the draw context's camera matrix (+196), camera (+212) and
-   viewport (+276) */
-class CDrawContext {
-public:
-    int GetViewport() const { return m_viewport; }
-
-    unsigned char unknown000[196];
-    CMatrix* m_worldToCamera;
-    unsigned char unknown0c8[12];
-    ISceneNode* m_camera;
-    unsigned char unknown0d8[60];
-    int m_viewport;
-};
-
-enum EProjectileBulletTypes {};
+#include "game/CBulletFactory.h"
+#include "game/CPlayerObject.h"
+#include "game/CDrawContext.h"
 
 /* inferred: the bullet type's properties (speed at +0, damage at +48, life at
    +52, tracer width at +56) */
@@ -382,90 +186,7 @@ public:
 
 class CProjectileBullet;
 
-class CBullet : public IMovingSceneNode {
-public:
-    CBullet();
-    virtual ~CBullet();
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual bool IsDrawEnabled() const;
-    virtual CBullet* AsBullet();
-    virtual const CBullet* AsBullet() const;
-    virtual void Init();
-    virtual void Shutdown();
-    virtual void GetUp(CVector3&) const;
-    virtual float GetDamage() const;
-    virtual int GetScriptBulletType() const;
-    virtual ISceneNode* GetFiredBy() const;
-    virtual CBullet* AsThrown();
-    virtual CProjectileBullet* AsProjectile();
-    virtual void GetVelocity(CVector3&);
-    virtual void SetExclusionPair(ISceneNode*);
-    virtual void Penetrate(const CCollision&);
-
-    unsigned char unknown004[8];
-    ExtentNodeView* m_extentMinX;
-    ExtentNodeView* m_extentMaxX;
-    ExtentNodeView* m_extentMinY;
-    ExtentNodeView* m_extentMaxY;
-    unsigned char unknown01c[8];
-    EClsnId m_collisionId;
-    int m_data28;
-    unsigned char unknown02c[4];
-    CVector3 m_position;
-    CVector3 m_prevPosition;
-    CMatrix m_matrix;
-    float m_life;
-    float m_value94;
-};
-
-class CProjectileBullet : public CBullet {
-public:
-    static void InitClass(CRenderList*, CScreen*);
-    static void* operator new[](unsigned long);
-    CProjectileBullet();
-    virtual void MarkForDestruction(int);
-    virtual ~CProjectileBullet();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual IVolume* GetLocalBoundingVolume(EVolumeType) const;
-    virtual IVolume* GetWorldBoundingVolume(EVolumeType) const;
-    virtual bool IsVisible(CDrawContext&) const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void Init();
-    virtual void Shutdown();
-    virtual float GetDamage() const;
-    virtual int GetScriptBulletType() const;
-    virtual ISceneNode* GetFiredBy() const;
-    virtual CProjectileBullet* AsProjectile();
-    virtual void GetVelocity(CVector3&);
-    virtual void SetExclusionPair(ISceneNode*);
-    virtual void Penetrate(const CCollision&);
-    void Init(EProjectileBulletTypes, ProjectileBulletProperties_struct*, const CVector3&, const CVector3&, float, EClsnId, float,
-              ISceneNode*);
-    void SetPosition(const CVector3& p) { m_matrix.SetPos(p); }
-
-    unsigned char unknown0a0[4];                // CBullet is 0xa0 (CMatrix's 16-byte alignment)
-    EProjectileBulletTypes m_type;
-    ProjectileBulletProperties_struct* m_properties;
-    ISceneNode* m_owner;
-    ISceneNode* m_excluded;
-    float m_speed;
-    float m_offset;
-    bool m_dead : 1;
-    bool m_shutdown : 1;
-    unsigned char m_flags0bc : 6;
-    unsigned char unknown0bd[3];
-    CVolFiber m_fiberA;
-    CVolFiber m_fiberB;
-    AttachedEffectView* m_effect;
-};
+#include "game/CProjectileBullet.h"
 
 extern const float CONTACT_EPSILON;
 
@@ -512,7 +233,7 @@ void* CProjectileBullet::operator new[](unsigned long size) {
 }
 
 CProjectileBullet::CProjectileBullet() {
-    m_data28 = 1;
+    m_kind = 1;
 }
 
 CProjectileBullet::~CProjectileBullet() {
@@ -543,7 +264,7 @@ void CProjectileBullet::Init(EProjectileBulletTypes type, ProjectileBulletProper
     m_dead = false;
     m_shutdown = false;
     m_effect = 0;
-    m_matrix.BuildTrans(position);
+    m_tm.BuildTrans(position);
     CVector3 front = direction;
     front.Normalize();
     CVector3 right;
@@ -560,14 +281,14 @@ void CProjectileBullet::Init(EProjectileBulletTypes type, ProjectileBulletProper
         up.Cross(right, front);
         right.Cross(front, up);
     }
-    m_matrix.SetFront(front);
-    m_matrix.SetRight(right);
-    m_matrix.SetUp(up);
+    m_tm.SetFront(front);
+    m_tm.SetRight(right);
+    m_tm.SetUp(up);
     g_scene.Add(*this);
     m_fiberA.Set(CVector3(0.0f, 0.0f, 0.0f), CVector3(0.0f, 0.0f, 0.0f));
     CPlayerObject* player = g_scene.GetPlayer(0);
-    m_fiberB.TransformedCopy(m_fiberA, m_matrix);
-    ISceneNode* body = &player->m_body;
+    m_fiberB.TransformedCopy(m_fiberA, m_tm);
+    ISceneNode* body = &player->m_hearing;
     IVolume* volume = body->GetWorldBoundingVolume((EVolumeType)0);
     CCollision collision;
     if (volume->TestCollision(m_fiberB, collision, false) != 1)
@@ -578,13 +299,13 @@ void CProjectileBullet::Init(EProjectileBulletTypes type, ProjectileBulletProper
             factor = 0.85f;
         else
             factor = 0.3f;
-        m_effect = (AttachedEffectView*)(CParticleSystem::Create(0x6cdc8936));
+        m_effect = CParticleSystem::Create(0x6cdc8936);
         if (m_effect) {
             m_speed *= factor;
-            CVector3 velocity = m_matrix.front;
+            CVector3 velocity = m_tm.front;
             velocity *= 60.0f * m_speed;
-            m_effect->SetVelocity(velocity);
-            m_effect->SetMatrix(m_matrix);
+            m_effect->SetSystemInitialVelocity(velocity);
+            m_effect->SetLocalToWorld(m_tm);
         }
     }
     if (!g_BulletBin.m_loaded) {
@@ -600,7 +321,7 @@ void CProjectileBullet::MarkForDestruction(int flag) {
     g_scene.Remove(*this);
     m_collisionId = (EClsnId)-1;
     if (m_effect) {
-        m_effect->unknown01c();
+        m_effect->DeActivate();
         m_effect = 0;
     }
 }
@@ -623,10 +344,10 @@ void CProjectileBullet::OnCollision(const CCollision& collision) {
 }
 
 void CProjectileBullet::BeginUpdate(float dt) {
-    CVector3 pos = m_matrix.pos;
+    CVector3 pos = m_tm.pos;
     m_position = pos;
     m_prevPosition = m_position;
-    m_value94 = 3.4028235e+38f;
+    m_closest = 3.4028235e+38f;
     if (m_life > 0.0f) {
         m_life -= dt;
         if (m_life < 0.0f)
@@ -635,31 +356,31 @@ void CProjectileBullet::BeginUpdate(float dt) {
 }
 
 void CProjectileBullet::AttemptUpdate(float dt) {
-    m_value94 = 3.4028235e+38f;
+    m_closest = 3.4028235e+38f;
     float step = m_speed * dt;
-    const CVector3& dir = m_matrix.GetFront();
+    const CVector3& dir = m_tm.GetFront();
     float dx = step * dir.d.v[0];
     float dy = step * dir.d.v[1];
     float dz = step * dir.d.v[2];
     CVector3 newPos(m_position.d.v[0] + dx, m_position.d.v[1] + dy, m_position.d.v[2] + dz);
-    m_matrix.SetPos(newPos);
+    m_tm.SetPos(newPos);
     CVector3 start(0.0f, -step, 0.0f);
     m_fiberA.Set(start, CVector3(0.0f, 0.0f, 0.0f));
-    m_fiberB.TransformedCopy(m_fiberA, m_matrix);
+    m_fiberB.TransformedCopy(m_fiberA, m_tm);
     CVector3 low;
     CVector3 high;
     m_fiberB.GetExtents(low, high);
-    m_extentMinX->m_value = low.d.v[0] - CONTACT_EPSILON;
-    m_extentMinY->m_value = low.d.v[1] - CONTACT_EPSILON;
-    m_extentMaxX->m_value = CONTACT_EPSILON + high.d.v[0];
-    m_extentMaxY->m_value = CONTACT_EPSILON + high.d.v[1];
+    m_extentMinX->value = low.d.v[0] - CONTACT_EPSILON;
+    m_extentMinY->value = low.d.v[1] - CONTACT_EPSILON;
+    m_extentMaxX->value = CONTACT_EPSILON + high.d.v[0];
+    m_extentMaxY->value = CONTACT_EPSILON + high.d.v[1];
 }
 
 void CProjectileBullet::CommitUpdate() {
     if (m_life <= 0.0f || m_dead) {
         MarkForDestruction(1);
     } else {
-        CVector3 pos = m_matrix.pos;
+        CVector3 pos = m_tm.pos;
         m_position = pos;
     }
 }
@@ -681,7 +402,7 @@ void CProjectileBullet::Penetrate(const CCollision& collision) {
         dir.d.v[1] = -CONTACT_EPSILON * normal.d.v[1];
         dir.d.v[2] = -CONTACT_EPSILON * normal.d.v[2];
     }
-    SetPosition(m_matrix.GetPos() + dir);
+    SetPosition(m_tm.GetPos() + dir);
     m_dead = false;
 }
 
@@ -720,59 +441,59 @@ bool CProjectileBullet::IsVisible(CDrawContext& context) const {
     return m_fiberB.TestVisibility(context);
 }
 
-int CProjectileBullet::GetScriptBulletType() const {
+EScriptBulletType CProjectileBullet::GetScriptBulletType() const {
     switch (m_type) {
     case 0:
     case 1:
-        return 10;
+        return (EScriptBulletType)10;
     case 2:
     case 3:
-        return 0;
+        return (EScriptBulletType)0;
     case 4:
     case 5:
-        return 4;
+        return (EScriptBulletType)4;
     case 6:
-        return 12;
+        return (EScriptBulletType)12;
     case 7:
     case 8:
-        return 13;
+        return (EScriptBulletType)13;
     case 9:
-        return 11;
+        return (EScriptBulletType)11;
     case 10:
     case 13:
-        return 5;
+        return (EScriptBulletType)5;
     case 11:
-        return 14;
+        return (EScriptBulletType)14;
     case 12:
-        return 15;
+        return (EScriptBulletType)15;
     case 14:
     case 15:
-        return 6;
+        return (EScriptBulletType)6;
     case 16:
     case 17:
-        return 1;
+        return (EScriptBulletType)1;
     case 18:
     case 19:
-        return 16;
+        return (EScriptBulletType)16;
     case 20:
     case 21:
-        return 19;
+        return (EScriptBulletType)19;
     case 22:
     case 23:
-        return 20;
+        return (EScriptBulletType)20;
     case 24:
     case 25:
-        return 2;
+        return (EScriptBulletType)2;
     case 26:
     case 27:
-        return 18;
+        return (EScriptBulletType)18;
     case 28:
-        return 17;
+        return (EScriptBulletType)17;
     case 29:
-        return 27;
+        return (EScriptBulletType)27;
     default:
         DebugMsg("WARNING: Unknown proj bullet type in GetScriptBulletType.  Type %d\n", m_type);
-        return 4;
+        return (EScriptBulletType)4;
     }
 }
 
@@ -783,7 +504,7 @@ void CProjectileBullet::SetExclusionPair(ISceneNode* node) {
 }
 
 void CProjectileBullet::GetVelocity(CVector3& velocity) {
-    CVector3 direction = m_matrix.front;
+    CVector3 direction = m_tm.front;
     float speed = m_speed;
     velocity.d.v[0] = speed * direction.d.v[0];
     velocity.d.v[1] = speed * direction.d.v[1];

@@ -81,198 +81,13 @@ int ASYNCFILE_release(int, int*, int*);
 #include "game/CSurfaceType.h"
 
 
-/* inferred: a particle system's placement (slot +140 of the table at +28) */
-class ParticleSystemView {
-public:
-    unsigned char unknown00[28];
-
-    virtual void v008();
-    virtual void v00c();
-    virtual void v010();
-    virtual void v014();
-    virtual void v018();
-    virtual void v01c();
-    virtual void v020();
-    virtual void v024();
-    virtual void v028();
-    virtual void v02c();
-    virtual void v030();
-    virtual void v034();
-    virtual void v038();
-    virtual void v03c();
-    virtual void v040();
-    virtual void v044();
-    virtual void v048();
-    virtual void v04c();
-    virtual void v050();
-    virtual void v054();
-    virtual void v058();
-    virtual void v05c();
-    virtual void v060();
-    virtual void v064();
-    virtual void v068();
-    virtual void v06c();
-    virtual void v070();
-    virtual void v074();
-    virtual void v078();
-    virtual void v07c();
-    virtual void v080();
-    virtual void v084();
-    virtual void v088();
-    virtual void SetLocalToWorld(const CMatrix&);
-};
-
 #include "game/CParticleSystem.h"
+#include "game/CBullet.h"
+#include "game/CAIDoodad.h"
+#include "game/CAIFilterObject.h"
 
 
 #include "game/CBulletDecalManager.h"
-
-/* inferred: the shooter's AI view (+4) */
-struct ShooterAIView {
-    unsigned char unknown00[4];
-    CAIFilterObject* m_filter;
-};
-
-class ShooterView {
-public:
-    virtual void v008();
-    virtual void v00c();
-    virtual void v010();
-    virtual void v014();
-    virtual void v018();
-    virtual void v01c();
-    virtual void v020();
-    virtual void v024();
-    virtual void v028();
-    virtual void v02c();
-    virtual void v030();
-    virtual void v034();
-    virtual void v038();
-    virtual void v03c();
-    virtual void v040();
-    virtual void v044();
-    virtual void v048();
-    virtual void v04c();
-    virtual void v050();
-    virtual void v054();
-    virtual void v058();
-    virtual void v05c();
-    virtual void v060();
-    virtual void v064();
-    virtual void v068();
-    virtual void v06c();
-    virtual void v070();
-    virtual void v074();
-    virtual void v078();
-    virtual void v07c();
-    virtual void v080();
-    virtual void v084();
-    virtual void v088();
-    virtual void v08c();
-    virtual void v090();
-    virtual void v094();
-    virtual void v098();
-    virtual void v09c();
-    virtual void v0a0();
-    virtual void v0a4();
-    virtual void v0a8();
-    virtual void v0ac();
-    virtual void v0b0();
-    virtual void v0b4();
-    virtual void v0b8();
-    virtual void v0bc();
-    virtual void v0c0();
-    virtual void v0c4();
-    virtual void v0c8();
-    virtual ShooterAIView* GetAI();
-};
-
-class CBullet {
-public:
-    virtual void v008();
-    virtual void v00c();
-    virtual void v010();
-    virtual void v014();
-    virtual void v018();
-    virtual void v01c();
-    virtual void v020();
-    virtual void v024();
-    virtual void v028();
-    virtual void v02c();
-    virtual void v030();
-    virtual void v034();
-    virtual void v038();
-    virtual void v03c();
-    virtual void v040();
-    virtual void v044();
-    virtual void GetForward(CVector3&) const;
-    virtual void v04c();
-    virtual void v050();
-    virtual void v054();
-    virtual void v058();
-    virtual void v05c();
-    virtual void v060();
-    virtual void v064();
-    virtual void v068();
-    virtual void v06c();
-    virtual void v070();
-    virtual void v074();
-    virtual void v078();
-    virtual void v07c();
-    virtual void v080();
-    virtual void v084();
-    virtual void v088();
-    virtual void v08c();
-    virtual void v090();
-    virtual void v094();
-    virtual void v098();
-    virtual void v09c();
-    virtual void v0a0();
-    virtual void v0a4();
-    virtual void v0a8();
-    virtual void v0ac();
-    virtual void v0b0();
-    virtual void v0b4();
-    virtual void v0b8();
-    virtual void v0bc();
-    virtual void v0c0();
-    virtual void v0c4();
-    virtual void v0c8();
-    virtual void v0cc();
-    virtual void v0d0();
-    virtual void v0d4();
-    virtual void v0d8();
-    virtual void v0dc();
-    virtual void v0e0();
-    virtual void v0e4();
-    virtual void v0e8();
-    virtual void v0ec();
-    virtual void v0f0();
-    virtual void v0f4();
-    virtual void v0f8();
-    virtual void v0fc();
-    virtual void v100();
-    virtual void v104();
-    virtual void v108();
-    virtual void v10c();
-    virtual void v110();
-    virtual void v114();
-    virtual void v118();
-    virtual void v11c();
-    virtual void v120();
-    virtual void v124();
-    virtual void v128();
-    virtual void v12c();
-    virtual void v130();
-    virtual void v134();
-    virtual ShooterView* GetFiredBy();
-    virtual void v13c();
-    virtual void* AsProjectile();
-    virtual void v144();
-    virtual void v148();
-    virtual void PassThrough(const CCollision&);
-};
-
 
 #include "game/IVolume.h"
 
@@ -292,137 +107,38 @@ struct LoadedHeaderView {
 
 #include "game/DwiContainers.h"
 
-namespace dwi {
-class CMemFactory {
-public:
-    CMemFactory() : m_data(0), m_free(0), m_size(0), m_count(0), m_used(0), m_owned(false) {}
-    void Init(void* data, int size, int count) {
-        m_data = data;
-        m_free = 0;
-        m_size = size;
-        m_count = count;
-        m_used = 0;
-        m_owned = true;
-        for (int i = count - 1; i >= 0; i--) {
-            *(void**)((char*)m_data + m_size * i) = (void*)m_free;
-            m_free = (int)((char*)m_data + m_size * i);
-        }
-    }
-    ~CMemFactory() {
-        if (m_owned)
-            MEM_free(m_data);
-        m_data = 0;
-        m_free = 0;
-        m_size = 0;
-        m_count = 0;
-        m_used = 0;
-    }
 
-    void* m_data;
-    int m_free;
-    int m_size;
-    int m_count;
-    int m_used;
-    bool m_owned;
-};
+#include "game/CWorldObject.h"
+
+/* inferred: the request list's push (an insert before pos) */
+inline void CWorldObject::PushRequest(const SRequest& request, RequestNode* pos) {
+    RequestNode* node;
+    RequestNode* prev = pos->m_prev;
+    node = m_requests.m_free;
+    m_requests.m_free = node->m_next;
+    if (node) {
+        node->m_prev = 0;
+        node->m_next = 0;
+        node->m_data = request;
+    }
+    m_requests.m_count++;
+    prev->m_next = node;
+    node->m_prev = prev;
+    node->m_next = pos;
+    pos->m_prev = node;
 }
 
-class CWorldObject : public ISceneNode {
-public:
-    struct SAcquireSet {
-        /* inferred: whether the set lacks the index */
-        bool Lacks(const int& index) const {
-            int i;
-            bool lacks;
-            lacks = true;
-            const int* p = m_indices;
-            for (i = 0; i < 4 && lacks; p++, i++)
-                lacks = *p != index;
-            return lacks;
-        }
-
-        int m_indices[4];
-    };
-
-    /* inferred: a compartment load request */
-    struct SRequest {
-        int m_index;
-        int m_state;
-        int m_file;
-        int m_async;
-        unsigned char m_reuse[4];
-        char* m_buffer;
-        char* m_cursor;
-        int m_offset;
-        CPTHeader* m_cpt;
-        CDB* m_cdb;
-    };
-
-    typedef dwi::list_node<CCompartment> CompartmentNode;
-    typedef dwi::list_node<SRequest> RequestNode;
-
-    CWorldObject();
-    virtual ~CWorldObject();
-    virtual void BeginUpdate(float);
-    virtual void Draw(CDrawContext&);
-    virtual IVolume* GetLocalBoundingVolume(EVolumeType) const;
-    virtual IVolume* GetWorldBoundingVolume(EVolumeType) const;
-    virtual bool IsVisible(CDrawContext&) const;
-    virtual bool IsDrawEnabled() const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual CWorldObject* AsWorldObject() { return this; }
-    virtual const CWorldObject* AsWorldObject() const { return this; }
-
-    /* inferred: the request list's push (an insert before pos) */
-    void PushRequest(const SRequest& request, RequestNode* pos) {
-        RequestNode* node;
-        RequestNode* prev = pos->m_prev;
-        node = m_requests.m_free;
-        m_requests.m_free = node->m_next;
-        if (node) {
-            node->m_prev = 0;
-            node->m_next = 0;
-            node->m_data = request;
-        }
-        m_requests.m_count++;
-        prev->m_next = node;
-        node->m_prev = prev;
-        node->m_next = pos;
-        pos->m_prev = node;
-    }
-    void PushCompartment(CompartmentNode* pos, const CCompartment& value) {
-        CompartmentNode* prev = pos->m_prev;
-        CompartmentNode* node = m_compartments.m_free;
-        m_compartments.m_free = node->m_next;
-        CompartmentNode* added = new (node) CompartmentNode(0, 0, value);
-        m_compartments.m_count++;
-        prev->m_next = added;
-        added->m_prev = prev;
-        added->m_next = pos;
-        pos->m_prev = added;
-    }
-
-    void DrawShadows(CDrawContext&);
-    void ServiceDataStreamer(float);
-    void HandleExplosion(const CExplosion&);
-    CCompartment* GetCompartment(int);
-    void Acquire(const SAcquireSet&, bool);
-    static int m_sCompartmentSize;
-    static void (*GetCptFilename)(int, char*, int);
-    static void (*GetCdbFilename)(int, char*, int);
-
-    dwi::CMemFactory m_factory;
-    unsigned char unknown3c[4];
-    dwi::list<CCompartment> m_compartments;
-    dwi::list<SRequest> m_requests;
-    unsigned char unknown10c[4];
-    CWorldVolume m_volume;
-    bool m_drawEnabled;
-    int m_unknown164;
-    float m_progress;
-    int m_pending;
-};
+inline void CWorldObject::PushCompartment(CompartmentNode* pos, const CCompartment& value) {
+    CompartmentNode* prev = pos->m_prev;
+    CompartmentNode* node = m_compartments.m_free;
+    m_compartments.m_free = node->m_next;
+    CompartmentNode* added = new (node) CompartmentNode(0, 0, value);
+    m_compartments.m_count++;
+    prev->m_next = added;
+    added->m_prev = prev;
+    added->m_next = pos;
+    pos->m_prev = added;
+}
 
 class CFilenameTable {
 public:
@@ -774,7 +490,7 @@ void CWorldObject::HandleBulletCollision(CBullet* bullet, const CCollision& coll
             if (projectile || shootThru) {
                 int crc = CSurfaceType::GetParticleCRC(surface->m_info.m_word.m_surface);
                 if (crc) {
-                    ParticleSystemView* system = (ParticleSystemView*)(CParticleSystem::Create(crc));
+                    CParticleSystem* system = CParticleSystem::Create(crc);
                     if (system)
                         system->SetLocalToWorld(matrix);
                 }
@@ -788,25 +504,25 @@ void CWorldObject::HandleBulletCollision(CBullet* bullet, const CCollision& coll
                 PlayBackgroundImpactSound(bullet, sound);
                 CAIFilterObject* filter = 0;
                 if (bullet->GetFiredBy())
-                    filter = bullet->GetFiredBy()->GetAI()->m_filter;
+                    filter = bullet->GetFiredBy()->GetAIDoodad()->m_filter;
                 MakeNoise(0, filter, contact->m_position, 52, 0.6f, false, 2);
             }
             if (shootThru)
-                bullet->PassThrough(collision);
+                bullet->Penetrate(collision);
         } else {
             if (projectile) {
-                ParticleSystemView* system = (ParticleSystemView*)(CParticleSystem::Create(0xe9ac3f2e));
+                CParticleSystem* system = CParticleSystem::Create(0xe9ac3f2e);
                 if (system)
                     system->SetLocalToWorld(matrix);
             }
             PlayBackgroundImpactSound(bullet, 1);
             CAIFilterObject* filter = 0;
             if (bullet->GetFiredBy())
-                filter = bullet->GetFiredBy()->GetAI()->m_filter;
+                filter = bullet->GetFiredBy()->GetAIDoodad()->m_filter;
             MakeNoise(0, filter, contact->m_position, 52, 0.6f, false, 2);
         }
     } else {
-        bullet->PassThrough(collision);
+        bullet->Penetrate(collision);
     }
 }
 

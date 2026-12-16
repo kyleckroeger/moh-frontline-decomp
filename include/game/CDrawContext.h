@@ -37,6 +37,7 @@ class CDrawContext {
 public:
     CDrawContext(const CMatrix& worldToCamera, const CMatrix& cameraToClip, const CMatrix& clipToNDC,
                  const CMatrix& NDCToScreen, int viewport);
+    int GetViewport() const { return m_viewport; }  // inferred from projectilebullet.cpp
 
     CMatrix m_worldToClip;                          // +0x00
     CMatrix m_clipToScreen;                         // +0x40

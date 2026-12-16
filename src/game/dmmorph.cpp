@@ -13,6 +13,8 @@ void* DWI_alloc(const char*, int, int);
 
 #include "game/CMemBuffer.h"
 #include "game/CBlendBufferCache.h"
+#include "game/DMRender.h"
+#include "game/CPartBin.h"
 
 inline void CMemBuffer::Allocate(int size) {
     if (m_owned)
@@ -75,12 +77,6 @@ inline CMemBuffer* CBlendBufferCache::GetBuffer(void* owner) {
     return &m_entries[best].m_buffers[m_current];
 }
 
-struct DMMorphObject_T {
-    float weights[64];
-    unsigned long count;
-    unsigned long maxActive;
-};
-
 #pragma pack(push, 1)
 struct DMVec3s {
     short x, y, z;
@@ -106,43 +102,9 @@ struct DMDstVertex {
 };
 #pragma pack(pop)
 
-struct DMDisplayList {
-    char* data;
-    unsigned short size;
-};
-
 struct DMMorphTargetIndex {
     unsigned short pos;
     unsigned short nrm;
-};
-
-struct DMMorphTarget {
-    DMDisplayList* list;
-    unsigned char unknown04[52];
-};
-
-struct DMMorphData {
-    unsigned char unknown00[48];
-    DMMorphTarget targets[1];
-};
-
-struct DMMesh {
-    unsigned char unknown00[44];
-    DMMorphData* morph;
-    unsigned char unknown30[48];
-    DMVec3s* positions;
-    unsigned char unknown64[4];
-    DMVec3s* normals;
-};
-
-struct DMRenderObject_T {
-    unsigned char unknown00[12];
-    DMMesh* mesh;
-    unsigned char unknown10[326];
-    unsigned short dlSize;
-    void* dl;
-    unsigned char unknown15c[252];
-    DMMorphObject_T* morph;
 };
 
 struct DMBlendWeight {
@@ -206,20 +168,20 @@ inline void Append(CMemBuffer* buffer, const T& value) {
 
 void DMMorphBlendDisplayLists(DMRenderObject_T* object) {
     DMBlendWeight weights[32];
-    DMMesh* mesh = object->mesh;
+    CDMesh* mesh = object->mesh;
     DMBlendWeight* next;
     DMMorphObject_T* morph = object->morph;
     unsigned long count = GetWeights(morph, weights, next);
     if (count == 0)
         return;
-    DMMorphData* data = mesh->morph;
-    DMDisplayList* base = data->targets[0].list;
+    CPartBin* targets = mesh->m_parts;
+    CDMeshListRecord* base = targets[0].m_lists;
     CMemBuffer* buffer = _blendCache.GetBuffer(object);
     int vertexIndex = 0;
     buffer->m_used = 0;
-    object->dl = buffer->m_data;
-    char* end = base->data + base->size * 32;
-    char* prim = base->data;
+    object->partData[0].list = buffer->m_data;
+    char* end = (char*)base->list + base->size * 32;
+    char* prim = (char*)base->list;
     while (*prim && prim != end) {
         Append(buffer, *(DMPrimHeader*)prim);
         DMSrcVertex* src = (DMSrcVertex*)(prim + 3);
@@ -227,8 +189,8 @@ void DMMorphBlendDisplayLists(DMRenderObject_T* object) {
         for (; src != last; src++) {
             DMDstVertex vertex;
             vertex.attr = src->attr;
-            DMVec3s* p = &mesh->positions[src->pos];
-            DMVec3s* n = &mesh->normals[src->nrm];
+            DMVec3s* p = &((DMVec3s*)mesh->m_data60)[src->pos];
+            DMVec3s* n = &((DMVec3s*)mesh->m_data68)[src->nrm];
             vertex.pos.x = p->x;
             vertex.pos.y = p->y;
             vertex.pos.z = p->z;
@@ -238,9 +200,9 @@ void DMMorphBlendDisplayLists(DMRenderObject_T* object) {
             vertex.tex = src->tex;
             /* the last weight is the base shape, already copied */
             for (unsigned long j = 0; j < count - 1; j++) {
-                DMMorphTargetIndex* index = &((DMMorphTargetIndex*)data->targets[weights[j].index].list->data)[vertexIndex];
-                AddScaled(vertex.pos, mesh->positions[index->pos], weights[j].weight);
-                AddScaled(vertex.nrm, mesh->normals[index->nrm], weights[j].weight);
+                DMMorphTargetIndex* index = &((DMMorphTargetIndex*)targets[weights[j].index].m_lists->list)[vertexIndex];
+                AddScaled(vertex.pos, ((DMVec3s*)mesh->m_data60)[index->pos], weights[j].weight);
+                AddScaled(vertex.nrm, ((DMVec3s*)mesh->m_data68)[index->nrm], weights[j].weight);
             }
             vertexIndex++;
             Append(buffer, vertex);
@@ -250,7 +212,7 @@ void DMMorphBlendDisplayLists(DMRenderObject_T* object) {
     while (buffer->m_used & 31) {
         Append<char>(buffer, 0);
     }
-    object->dlSize = buffer->m_used;
+    object->partData[0].listSize = buffer->m_used;
 }
 
 void DMMorphSetMaxActiveTargets(DMMorphObject_T* object, unsigned long count) {

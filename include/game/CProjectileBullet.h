@@ -19,7 +19,7 @@
 
 class CRenderList;
 class CScreen;
-class AttachedEffectView;
+class CParticleSystem;
 #ifndef GAME_EBULLETTYPES
 #define GAME_EBULLETTYPES
 enum EThrownBulletTypes {};
@@ -46,7 +46,7 @@ public:
     virtual void Init();
     virtual void Shutdown();
     virtual float GetDamage() const;
-    virtual int GetScriptBulletType() const;
+    virtual EScriptBulletType GetScriptBulletType() const;
     virtual ISceneNode* GetFiredBy() const;
     virtual CProjectileBullet* AsProjectile();
     virtual void GetVelocity(CVector3&);
@@ -69,7 +69,7 @@ public:
     unsigned char unknown0bd[3];
     CVolFiber m_fiberA;
     CVolFiber m_fiberB;
-    AttachedEffectView* m_effect;
+    CParticleSystem* m_effect;
 };
 
 #endif

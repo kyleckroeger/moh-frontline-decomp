@@ -24,16 +24,6 @@
 
 #include "game/CVector3.h"
 
-
-
-
-
-
-
-
-
-
-
 #include "game/CPlayerObject.h"
 #include "game/CScene.h"
 
@@ -41,7 +31,10 @@ class CThrownBullet;
 class CProjectileBullet;
 struct CharFrame_t;
 #include "game/CSoldierObject.h"
+#ifndef GAME_ESCRIPTBULLETTYPE
+#define GAME_ESCRIPTBULLETTYPE
 enum EScriptBulletType {};
+#endif
 
 extern CScene g_scene;
 extern bool g_bInMultiplayerMode;
@@ -70,15 +63,6 @@ struct AnimatedVolumeView {
 
 #include "game/CVolBox.h"
 
-
-
-
-
-
-
-
-
-
 #include "game/CWeapon.h"
 
 /* the draw context's value at +0x114 */
@@ -98,11 +82,6 @@ struct AnimatedVolumeView {
 
 /* the bullet's slots used here (from +0x124 as __vt__7CBullet) */
 #include "game/CBullet.h"
-
-
-
-
-
 
 #include "game/CAnimatedPlayer.h"
 CAnimatedPlayer::CAnimatedPlayer() {

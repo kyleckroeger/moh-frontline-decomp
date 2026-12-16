@@ -23,11 +23,7 @@ static CMatrixStack* _dmeshStack;
 static CMatrix _scratchMats[128];
 extern CMatrixStack* g_matStack;
 
-struct DMClusterObject_T {
-    unsigned long count;
-    float (*matrices[2])[3][4];
-    CharSkel_t* skeleton;
-};
+#include "game/DMRender.h"
 
 struct CharOrient3_t {
     short a;

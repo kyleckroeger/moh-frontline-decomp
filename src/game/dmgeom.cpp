@@ -1,22 +1,4 @@
-// dmgeom.cpp: DMGeomSetNodeState (a node's state byte changed and its bit set
-// in the mask of changed nodes when the value differs), DMGeomResetState
-// (every node reset to 0xff and marked changed, through a pointer to the node
-// byte) and DMGeomBuildPartList (for each mesh node with a valid state, the
-// parts of the chosen variant are listed, skipping empty part slots; the
-// count of listed slots is returned).
-// The functions and DMGeometryState_T, DMGeomPartData_T and CDMesh are named
-// by the mangled symbols; the field names and the mesh's node, variant and
-// part-index tables are descriptive views inferred from offsets.
-struct DMGeometryState_T {
-    unsigned long dirty;
-    unsigned char nodes[32];
-};
-
-struct DMGeomPartData_T {
-    unsigned short part;
-    unsigned short flags;
-    unsigned long data;
-};
+#include "game/DMRender.h"
 
 /* Inferred: a mesh node (its variants) and a variant (its parts). */
 struct DMNodeView {
@@ -61,8 +43,8 @@ int DMGeomBuildPartList(DMGeomPartData_T* parts, CDMesh* mesh, DMGeometryState_T
                 for (unsigned long n = 0; n < total; n++, parts++, count++) {
                     if (index[n] != 0xffff) {
                         part[n].part = index[n];
-                        part[n].flags = 0;
-                        part[n].data = 0;
+                        part[n].listSize = 0;
+                        part[n].list = 0;
                     }
                 }
             }

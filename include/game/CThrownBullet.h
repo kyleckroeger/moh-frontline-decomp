@@ -8,7 +8,7 @@
 // SetDetonationTime, Explode, Init and operator new[]. Inline (weak in the original), bodies as thrownbullet.cpp
 // has them: Init(), the bounding volumes, IsCollisionEnabled, GetAttachedLight, GetDamage, AsThrown, GetVelocity.
 // GetFiredBy is weak too, placed by static_obj.cpp: only declared here, that file defines it (decision (y)).
-// GetScriptBulletType returns int here as CBullet's does (thrownbullet's view says EScriptBulletType).
+// GetScriptBulletType returns EScriptBulletType: CExplosion's constructor takes one (mangled name) and is given its result.
 //
 // Inferred, not in any mangled name: the data members, as thrownbullet.cpp names them (on the shared BSGO_Dummy.h and
 // CLightVolumeManager.h sizes; thrownbullet's own views of those differ, see the members), from +0xa0 (CBullet's
@@ -54,7 +54,7 @@ public:
     virtual void ExitLightVolume(BPDLightVolume*);
     virtual BPDLightVolume* GetLightVolume();
     virtual void Shutdown();
-    virtual int GetScriptBulletType() const;
+    virtual EScriptBulletType GetScriptBulletType() const;
     virtual void Penetrate(const CCollision&);
     virtual void Init() { CBullet::Init(); }
     virtual IVolume* GetLocalBoundingVolume(EVolumeType) const { return (IVolume*)&m_localVolume; }

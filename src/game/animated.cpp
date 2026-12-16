@@ -34,8 +34,6 @@
 #include <math.h>
 extern "C" void* memset(void*, int, unsigned long);
 
-
-
 #include "game/CVector3.h"
 
 #include "game/CMatrix.h"
@@ -48,15 +46,7 @@ class CDrawContext;
 
 #include "game/CAnimated.h"
 
-/* inferred: this file's view of a mesh part (CPartBin, 0x38 bytes, built in place over the
-   CDMesh file; dmesh.cpp has the class): its flags and bound texture */
-class CPartBin {
-public:
-    unsigned char unknown00[36];
-    unsigned int flags;
-    CTexture* texture;
-    unsigned char unknown2c[12];
-};
+#include "game/CPartBin.h"
 
 #include "game/CDMesh.h"
 
@@ -67,13 +57,6 @@ extern CMatrixStack* g_matStack;
 struct CharOrient3_t;
 class CDrawContext;
 
-
-/* inferred: the lighting block passed to DMLightingUpdate */
-struct DMLighting_T {
-    float colors[3][4];
-    float ambient[4];
-    float dirs[3][3];
-};
 
 void DMRenderUpdateParts(DMRenderObject_T*);
 void DMClusterSynthesizeMatrices(unsigned long, DMClusterObject_T*, CDMesh*, CharOrient3_t*);
@@ -118,8 +101,6 @@ extern "C" void AnimChanSetSpeed(AnimChannel_t*, float);
 
 /* the owner: its light-volume getter (table slot +288) and the flag at +9392 */
 #include "game/CAnimObject.h"
-
-
 
 extern "C" {
 void* AnimStGetStateUserMemory(void*, unsigned short);
@@ -228,9 +209,9 @@ void CAnimated::Draw(CDrawContext& context) {
     for (int i = 0; i < volume->lightCount; i++, light++) {
         float intensity = light->intensity.value;
         if (light->type == 2) {
-            lighting.dirs[count][0] = light->direction[0];
-            lighting.dirs[count][1] = light->direction[1];
-            lighting.dirs[count][2] = light->direction[2];
+            lighting.directions[count][0] = light->direction[0];
+            lighting.directions[count][1] = light->direction[1];
+            lighting.directions[count][2] = light->direction[2];
             lighting.colors[count][0] = 255.0f * light->color[0] * intensity;
             lighting.colors[count][1] = 255.0f * light->color[1] * intensity;
             lighting.colors[count][2] = 255.0f * light->color[2] * intensity;
@@ -288,9 +269,9 @@ void CAnimated::Draw(CDrawContext& context) {
             float r = best->m_color[0];
             float g = best->m_color[1];
             float b = best->m_color[2];
-            lighting.dirs[count][0] = d.d.v[0];
-            lighting.dirs[count][1] = d.d.v[1];
-            lighting.dirs[count][2] = d.d.v[2];
+            lighting.directions[count][0] = d.d.v[0];
+            lighting.directions[count][1] = d.d.v[1];
+            lighting.directions[count][2] = d.d.v[2];
             lighting.colors[count][0] = bestWeight * r;
             lighting.colors[count][1] = bestWeight * g;
             lighting.colors[count][2] = bestWeight * b;
@@ -313,19 +294,19 @@ void CAnimated::BindTexture(CTexture* texture, char index) {
     if (!m_mesh)
         return;
     if (index >= 0) {
-        m_mesh->m_parts[index].texture = texture;
+        m_mesh->m_parts[index].m_texture = GAME_ADDR32(texture);
         return;
     }
     for (unsigned int i = 0; i < m_mesh->m_partCount; i++)
-        m_mesh->m_parts[i].texture = texture;
+        m_mesh->m_parts[i].m_texture = GAME_ADDR32(texture);
 }
 
 void CAnimated::BindSleeveTexture(CTexture* texture) {
     if (!m_mesh)
         return;
     for (unsigned int i = 0; i < m_mesh->m_partCount; i++) {
-        if (m_mesh->m_parts[i].flags & 0x200)
-            m_mesh->m_parts[i].texture = texture;
+        if (m_mesh->m_parts[i].m_flags & 0x200)
+            m_mesh->m_parts[i].m_texture = GAME_ADDR32(texture);
     }
 }
 

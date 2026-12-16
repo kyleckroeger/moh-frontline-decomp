@@ -35,7 +35,7 @@ class CProjectileBullet;
 #include "game/CBullet.h"
 
 CBullet::CBullet() {
-    data28 = 0;
+    m_kind = 0;
 }
 
 CBullet::~CBullet() {
@@ -50,7 +50,7 @@ void CBullet::Init() {
 
 void CBullet::Shutdown() {
     m_life = 0.0f;
-    data24 = -1;
+    m_collisionId = (EClsnId)-1;
     m_closest = 3.4028235e38f;
 }
 

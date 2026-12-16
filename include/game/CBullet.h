@@ -22,6 +22,11 @@
 class CThrownBullet;
 class CProjectileBullet;
 
+#ifndef GAME_ESCRIPTBULLETTYPE
+#define GAME_ESCRIPTBULLETTYPE
+enum EScriptBulletType {};
+#endif
+
 class CBullet : public IMovingSceneNode {
 public:
     virtual ~CBullet();
@@ -37,7 +42,7 @@ public:
     virtual void Shutdown();
     virtual void GetUp(CVector3&) const;
     virtual float GetDamage() const { return 0.0f; }
-    virtual int GetScriptBulletType() const { return -1; }
+    virtual EScriptBulletType GetScriptBulletType() const { return (EScriptBulletType)-1; }
     virtual ISceneNode* GetFiredBy() const { return 0; }
     virtual CThrownBullet* AsThrown() { return 0; }
     virtual CProjectileBullet* AsProjectile() { return 0; }
@@ -51,8 +56,8 @@ public:
     CVector3 FrontRow() const { return m_tm.GetFront(); }
     CVector3 PositionRow() const { return m_tm.GetPos(); }
 
-    int data24;
-    int data28;
+    EClsnId m_collisionId;
+    int m_kind;                             // +0x28 1 projectile, 2 thrown (their constructors)
     unsigned char unknown2c[4];
     CVector3 m_position;                    // +0x30
     CVector3 m_prevPosition;                // +0x40

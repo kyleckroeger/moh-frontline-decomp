@@ -52,10 +52,11 @@
       "size": 260,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 276,
+      "linked_size": 284,
       "stripped_objects": [
-        "@1635",
-        "@1639"
+        "@693",
+        "@1757",
+        "@1761"
       ]
     },
     {
@@ -64,29 +65,39 @@
       "size": 312,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 336,
+      "linked_size": 348,
       "stripped_objects": [
-        "@1636",
-        "@1640"
+        "@694",
+        "@1758",
+        "@1762"
       ]
     },
     {
       "name": ".rodata",
       "address": "0x80177e30",
       "size": 463,
-      "type": 1
+      "type": 1,
+      "linked_size": 487,
+      "stripped_objects": [
+        "@1766",
+        "@1768"
+      ]
     },
     {
       "name": ".data",
       "address": "0x80189c50",
       "size": 708,
-      "type": 1
+      "type": 1,
+      "linked_offset": 0,
+      "linked_size": 748
     },
     {
       "name": ".sdata",
       "address": "0x8034e228",
       "size": 60,
-      "type": 1
+      "type": 1,
+      "linked_offset": 0,
+      "linked_size": 76
     },
     {
       "name": ".sbss",
@@ -367,19 +378,23 @@
     "DWI_alloc__FPCcii": "0x8001c974",
     "DebugMsg__FPCce": "0x80018c88",
     "DestroyBullet__14CBulletFactoryFP7CBullet": "0x800cd810",
+    "Destroy__10BSGO_BasicFv": "0x8003c30c",
     "FindClosestPlayer__6CSceneF8CVector3": "0x800da540",
     "ForceUpdateProximityTriggerStatus__FP10BSGO_Basicb": "0x8004618c",
     "GetAIDoodad__10ISceneNodeCFv": "0x8001b038",
     "GetAIDoodad__10ISceneNodeFv": "0x8001b040",
     "GetAzimuth__F8CVector3PC13CPlayerObject": "0x800ebc90",
+    "GetEmbeddedHitReactionInfo__10BSGO_BasicFv": "0x800290a8",
     "GetFiredBy__13CThrownBulletCFv": "0x800af258",
-    "GetForward__10ISceneNodeCFR8CVector3": "0x8001af2c",
     "GetForward__7CBulletCFR8CVector3": "0x800950a4",
     "GetPlayer__6CSceneCFi": "0x800d8274",
     "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00",
     "GetPosition__7CBulletCFR8CVector3": "0x8002daa8",
-    "GetRightward__10ISceneNodeCFR8CVector3": "0x8001af14",
+    "GetProximityData__10BSGO_DummyFv": "0x80040b04",
     "GetRightward__7CBulletCFR8CVector3": "0x800ccb84",
+    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8",
+    "GetSceneNode__10BSGO_DummyFv": "0x80040afc",
+    "GetScriptData__10BSGO_BasicFv": "0x800206bc",
     "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
     "GetTMLocalToWorld__7CBulletCFR7CMatrix": "0x800ccbcc",
     "GetUp__7CBulletCFR8CVector3": "0x800ccba8",
@@ -391,6 +406,7 @@
     "InitClass__7CMatrixFv": "0x80090b78",
     "Init__7CBulletFv": "0x800ccc20",
     "IsDrawEnabled__7CBulletCFv": "0x800ccb7c",
+    "IsLightingEnabled__11CStaticMeshFv": "0x800acfac",
     "MarkForDestruction__8ISubjectFi": "0x800d8148",
     "MathFunRandomI64__Fxx": "0x80092dd4",
     "Move__16IMovingSceneNodeF8CVector3": "0x8001ae60",
@@ -431,6 +447,7 @@
     "__dl__FPv": "0x8001ca2c",
     "__dt__10CExplosionFv": "0x800cf634",
     "__dt__19CLightVolumeManagerFv": "0x800790cc",
+    "__dt__6CLine3Fv": "0x8001c5d0",
     "__dt__7CBulletFv": "0x800ccc74",
     "__dt__7IVolumeFv": "0x8001c078",
     "__dt__9CVolFiberFv": "0x800ca504",
@@ -450,9 +467,7 @@
     "g_pStaticObjectWrench": "0x8034eb40",
     "g_scene": "0x8019484c",
     "rand": "0x8013fc54",
-    "s_ClassInit__7CMatrix": "0x8034eab0",
-    "GetSceneNode__10BSGO_BasicFv": "0x8001e4f8",
-    "__dt__6CLine3Fv": "0x8001c5d0"
+    "s_ClassInit__7CMatrix": "0x8034eab0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -491,6 +506,7 @@
     "AsPlayerObject__10ISceneNodeFv",
     "AsPlayerWeaponObject__10ISceneNodeCFv",
     "AsPlayerWeaponObject__10ISceneNodeFv",
+    "AsProjectile__7CBulletFv",
     "AsSoldierObject__10ISceneNodeCFv",
     "AsSoldierObject__10ISceneNodeFv",
     "AsStaticObject__10ISceneNodeCFv",
@@ -500,15 +516,17 @@
     "CommitAI__10ISceneNodeFv",
     "GetAIDoodad__10ISceneNodeCFv",
     "GetAIDoodad__10ISceneNodeFv",
-    "GetFiredBy__13CThrownBulletCFv",
-    "GetForward__10ISceneNodeCFR8CVector3",
+    "GetEmbeddedHitReactionInfo__10BSGO_BasicFv",
+    "GetForward__7CBulletCFR8CVector3",
     "GetPosition__10ISceneNodeCFR8CVector3",
-    "GetRightward__10ISceneNodeCFR8CVector3",
+    "GetProximityData__10BSGO_DummyFv",
     "GetSceneNode__10BSGO_BasicFv",
+    "GetSceneNode__10BSGO_DummyFv",
     "GetScriptObject__10ISceneNodeCFv",
     "GetUpward__10ISceneNodeCFR8CVector3",
     "GetWorldLinearVelocity__16IMovingSceneNodeCFv",
     "HandleBulletCollision__10ISceneNodeFP7CBulletRC10CCollision",
+    "IsLightingEnabled__11CStaticMeshFv",
     "Move__16IMovingSceneNodeF8CVector3",
     "Orthonormalize__16IMovingSceneNodeFv",
     "Pitch__16IMovingSceneNodeFf",
@@ -526,6 +544,7 @@
     "UpdateAI__10ISceneNodeFf",
     "Yaw__16IMovingSceneNodeFf",
     "__dt__6CLine3Fv",
-    "__dt__7IVolumeFv"
+    "__dt__7IVolumeFv",
+    "__vt__10BSGO_Dummy"
   ]
 }

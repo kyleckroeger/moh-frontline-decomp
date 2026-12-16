@@ -42,13 +42,6 @@ class IMovingSceneNode;
 class IVolume;
 struct BSObject;
 
-
-
-
-
-
-
-
 #include "game/ISceneNode.h"
 
 
@@ -61,7 +54,6 @@ struct BPDLightVolume;
 class CThrownBullet;
 class CProjectileBullet;
 class CAIDoodad;
-enum EScriptBulletType {};
 struct TriggerObject_struct;
 
 extern CScene g_scene;
@@ -103,66 +95,30 @@ class CCSGVolume;
 
 #include "game/CDrawContext.h"
 
-class CStaticMesh {
-public:
-    virtual void unknown008();
-    virtual void Draw(CDrawContext&, int);
-    virtual void unknown010();
-    virtual bool UsesLightVolume();
-    static void SetLightVolume(BPDLightVolume*);
-};
+#include "game/CStaticMesh.h"
+#include "game/CStaticObject.h"
 
-/* a static object's mesh at +48 */
-struct StaticObjectView {
-    unsigned char unknown00[48];
-    CStaticMesh* m_mesh;
-};
-
-extern StaticObjectView* g_pStaticObjectGrenade;
-extern StaticObjectView* g_pStaticObjectStickGrenade;
-extern StaticObjectView* g_pStaticObjectKnife;
-extern StaticObjectView* g_pStaticObjectWrench;
-extern StaticObjectView* g_pStaticObjectBazooka;
+extern CStaticObject* g_pStaticObjectGrenade;
+extern CStaticObject* g_pStaticObjectStickGrenade;
+extern CStaticObject* g_pStaticObjectKnife;
+extern CStaticObject* g_pStaticObjectWrench;
+extern CStaticObject* g_pStaticObjectBazooka;
 
 #include "game/CAIStatus.h"
 
-/* the AI object behind a doodad (team at +20, status at +436) */
-struct AIObjectView {
-    unsigned char unknown000[20];
-    unsigned char m_team;
-    unsigned char unknown015[415];
-    CAIStatus m_status;
-};
+#include "game/CAIObject.h"
 
-struct CAIFilterObject {
-    unsigned char unknown00[8];
-    AIObjectView* m_object;
-};
+#include "game/CAIFilterObject.h"
 
 #include "game/CAIDoodad.h"
 
 #include "game/WeaponProperties.h"
 
-struct WeaponView {
-    unsigned char unknown000[640];
-    WeaponProperties_struct* m_properties;
-};
-
-/* the soldier's weapons */
-class CSoldierObject : public ISceneNode {
-public:
-    unsigned char unknown0024[16364];
-    WeaponView* m_weapons[25];
-    int m_currentWeapon;
-};
+#include "game/CSoldierObject.h"
+#include "game/CWeapon.h"
 
 /* a script game object: three words before its table pointer */
 #include "game/BSGO_Basic.h"
-
-class BSGO_Dummy : public BSGO_Basic {
-public:
-    virtual void Destroy();
-};
 
 extern BSGO_Basic* g_pGermanList;
 void ForceUpdateProximityTriggerStatus(BSGO_Basic*, bool);
@@ -226,14 +182,7 @@ inline bool AreEnemies(unsigned char team, unsigned char other) {
 
 #include "game/CCollision.h"
 
-/* the explosion's storage (its constructor and destructor are explosion.cpp's) */
-class CExplosion {
-public:
-    CExplosion(CScene&, CVector3, float, float, float, EScriptBulletType, ISceneNode*, bool);
-    ~CExplosion();
-
-    unsigned char unknown00[68];
-} __attribute__((aligned(16)));
+#include "game/CExplosion.h"
 
 class IObserver;
 typedef void (*SubjectCallback)(IObserver&, ISubject**, ESubjectEvent);
@@ -247,124 +196,22 @@ public:
 static void SECB_NullifyPointer(IObserver&, ISubject**, ESubjectEvent);
 void SECB_NullifyPointerOnMarked(IObserver&, ISubject**, ESubjectEvent);
 
+// publisher.cpp has the out-of-line copy; here it is inlined.
+template <class T> inline void IObserver::SetSubject(T** slot, T* subject, SubjectCallback callback) {
+    if (subject != *slot) {
+        if (slot)
+            CPublisher::CancelSubscription(*this, (ISubject**)slot);
+        *slot = subject;
+        if (subject)
+            CPublisher::AddSubscription(*this, (ISubject**)slot, callback);
+    }
+}
+
 #include "game/CBulletFactory.h"
 
 extern CBulletFactory* g_pBulletFactory;
 
-class CBullet : public IMovingSceneNode {
-public:
-    CBullet();
-    virtual ~CBullet();
-    virtual void Draw(CDrawContext&);
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual bool IsDrawEnabled() const;
-    virtual CBullet* AsBullet();
-    virtual const CBullet* AsBullet() const;
-    virtual void Init();
-    virtual void Shutdown();
-    virtual void GetUp(CVector3&) const;
-    virtual float GetDamage() const;
-    virtual EScriptBulletType GetScriptBulletType() const;
-    virtual ISceneNode* GetFiredBy() const;
-    virtual CThrownBullet* AsThrown();
-    virtual CProjectileBullet* AsProjectile();
-    virtual void GetVelocity(CVector3&);
-    virtual void SetExclusionPair(ISceneNode*);
-    virtual void Penetrate(const CCollision&);
-
-    int m_collisionId;
-    int data28;
-    unsigned char unknown2c[4];
-    CVector3 m_position;
-    unsigned char unknown040[16];
-    CMatrix m_tm;
-};
-
-class CThrownBullet : public CBullet {
-public:
-    CThrownBullet();
-    virtual void MarkForDestruction(int);
-    virtual ~CThrownBullet();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual bool IsVisible(CDrawContext&) const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual void Halt();
-    virtual void ApplyForceTo(CVector3, float);
-    virtual void EnterLightVolume(BPDLightVolume*);
-    virtual void ExitLightVolume(BPDLightVolume*);
-    virtual BPDLightVolume* GetLightVolume();
-    virtual void Shutdown();
-    virtual EScriptBulletType GetScriptBulletType() const;
-    virtual void Penetrate(const CCollision&);
-    virtual void Init() { CBullet::Init(); }
-    virtual IVolume* GetLocalBoundingVolume(EVolumeType) const { return (IVolume*)&m_localVolume; }
-    virtual IVolume* GetWorldBoundingVolume(EVolumeType) const { return (IVolume*)&m_worldVolume; }
-    virtual bool IsCollisionEnabled() const { return true; }
-    virtual CLight* GetAttachedLight() const { return (CLight*)m_light; }
-    virtual float GetDamage() const { return m_properties->damage; }
-    virtual CThrownBullet* AsThrown() { return this; }
-    virtual void GetVelocity(CVector3& v) { v = m_velocity; }
-    virtual ISceneNode* GetFiredBy() const { return m_firedBy; }
-
-    static void* operator new[](unsigned long);
-    void SomebodyCaughtYou();
-    void CheckEnemies();
-    void SetDetonationTime(float);
-    void Explode();
-    void Init(EThrownBulletTypes, ThrownBulletProperties_struct*, const CVector3&, const CVector3&, float, EClsnId, float, ISceneNode*);
-    void SetSubject(ISubject** slot, ISubject* subject, SubjectCallback callback) {
-        if (subject != *slot) {
-            if (slot)
-                CPublisher::CancelSubscription(*(IObserver*)this, slot);
-            *slot = subject;
-            if (subject)
-                CPublisher::AddSubscription(*(IObserver*)this, slot, callback);
-        }
-    }
-
-    float m_detonationTime;
-    float m_closest;
-    unsigned char unknown098[12];
-    unsigned int m_type;
-    ThrownBulletProperties_struct* m_properties;
-    ISceneNode* m_firedBy;
-    BSGO_Dummy m_scriptObject;
-    CThrownBullet* m_self;
-    int m_value0c4;
-    int m_value0c8;
-    int m_value0cc;
-    int m_value0d0;
-    CLightVolumeManager m_lightVolumes;
-    CVector3 m_velocity;
-    CVector3 m_launchVelocity;
-    CVector3 m_normal;
-    CVector3 m_rotation;
-    CVector3 m_rotationBase;
-    CVector3 m_rotationRate;
-    CVolFiber m_localVolume;
-    CVolFiber m_worldVolume;
-    ISubject* m_light;
-    CParticleSystem* m_effect;
-    bool m_resting : 1;
-    bool m_touched : 1;
-    bool m_gravity : 1;
-    bool m_flag10 : 1;
-    bool m_flag08 : 1;
-    bool m_flag04 : 1;
-    bool m_warned : 1;
-    bool m_halted : 1;
-    int m_value1fc;
-};
+#include "game/CThrownBullet.h"
 
 float MP_THROWNBULLET_DRAW_DELAY = 2.0f;
 void* CThrownBullet::operator new[](unsigned long size) {
@@ -372,7 +219,7 @@ void* CThrownBullet::operator new[](unsigned long size) {
 }
 
 CThrownBullet::CThrownBullet() {
-    data28 = 2;
+    m_kind = 2;
 }
 
 CThrownBullet::~CThrownBullet() {
@@ -394,7 +241,7 @@ void CThrownBullet::Init(EThrownBulletTypes type, ThrownBulletProperties_struct*
     CBullet::Init();
     m_type = type;
     m_properties = properties;
-    m_detonationTime = properties->fuse;
+    m_life = properties->fuse;
     m_position = position;
     m_collisionId = clsnId;
     m_resting = false;
@@ -404,9 +251,9 @@ void CThrownBullet::Init(EThrownBulletTypes type, ThrownBulletProperties_struct*
     m_warned = false;
     m_halted = false;
     m_flag08 = !properties->bounces;
-    SetSubject(&m_light, 0, SECB_NullifyPointerOnMarked);
+    SetSubject(&m_light, (ISubject*)0, SECB_NullifyPointerOnMarked);
     m_effect = 0;
-    m_value1fc = 0;
+    m_impacts = 0;
     SetSubject((ISubject**)&m_firedBy, (ISubject*)firedBy, SECB_NullifyPointer);
     power *= 0.001953125f;
     static float maxPower = 1.0f;
@@ -496,7 +343,7 @@ void CThrownBullet::Init(EThrownBulletTypes type, ThrownBulletProperties_struct*
         CLight* light = CLight::Create(0xA2401755);
         if (light) {
             light->SetTMLocalToWorld(m_tm);
-            SetSubject(&m_light, light, SECB_NullifyPointerOnMarked);
+            SetSubject(&m_light, (ISubject*)light, SECB_NullifyPointerOnMarked);
         }
         m_effect = CParticleSystem::Create(0xA23FD6BD);
         if (m_effect) {
@@ -514,7 +361,7 @@ void CThrownBullet::Init(EThrownBulletTypes type, ThrownBulletProperties_struct*
         CLight* light = CLight::Create(0xA2401755);
         if (light) {
             light->SetTMLocalToWorld(m_tm);
-            SetSubject(&m_light, light, SECB_NullifyPointerOnMarked);
+            SetSubject(&m_light, (ISubject*)light, SECB_NullifyPointerOnMarked);
         }
         m_effect = CParticleSystem::Create(0xA23FD6BD);
         if (m_effect) {
@@ -530,12 +377,12 @@ void CThrownBullet::Init(EThrownBulletTypes type, ThrownBulletProperties_struct*
         break;
     }
     m_rotationBase = m_rotation;
-    m_value0c8 = 0;
-    m_value0c4 = 0;
-    m_value0d0 = 0;
-    m_value0cc = 0;
+    m_scriptObject.m_proximity[1] = 0;
+    m_scriptObject.m_proximity[0] = 0;
+    m_scriptObject.m_proximity[3] = 0;
+    m_scriptObject.m_proximity[2] = 0;
     m_scriptObject.m_object = 0;
-    m_self = this;
+    m_scriptObject.m_sceneNode = this;
     CSoldierObject* owner = m_firedBy ? m_firedBy->AsSoldierObject() : 0;
     if (owner) {
         for (BSGO_Basic* german = g_pGermanList; german; german = german->m_next) {
@@ -572,7 +419,7 @@ void CThrownBullet::MarkForDestruction(int flag) {
     }
     m_halted = true;
     g_scene.Remove(*(ISceneNode*)this);
-    m_collisionId = -1;
+    m_collisionId = (EClsnId)-1;
 }
 
 void CThrownBullet::Destroy() {
@@ -776,10 +623,10 @@ void CThrownBullet::BeginUpdate(float elapsed) {
     m_launchVelocity = m_velocity;
     m_rotationBase = m_rotation;
     ForceUpdateProximityTriggerStatus(&m_scriptObject, true);
-    if (m_detonationTime > 0.0f) {
-        m_detonationTime -= elapsed;
-        if (m_detonationTime < 0.0f)
-            m_detonationTime = 0.0f;
+    if (m_life > 0.0f) {
+        m_life -= elapsed;
+        if (m_life < 0.0f)
+            m_life = 0.0f;
     }
     m_closest = 3.4028235e+38f;
 }
@@ -868,7 +715,7 @@ void CThrownBullet::CommitUpdate() {
     case 4:
     case 5:
     case 9:
-        if (m_detonationTime > 0.0f && (!m_flag10 || m_flag08)) {
+        if (m_life > 0.0f && (!m_flag10 || m_flag08)) {
             ConstrainVelocity();
             m_position = m_tm.GetPos();
             m_launchVelocity = m_velocity;
@@ -916,7 +763,7 @@ void CThrownBullet::CommitUpdate() {
     case 2:
     case 8:
     case 10:
-        if (m_detonationTime > 0.0f && (!m_flag10 || m_flag08)) {
+        if (m_life > 0.0f && (!m_flag10 || m_flag08)) {
             ConstrainVelocity();
             m_position = m_tm.GetPos();
             m_launchVelocity = m_velocity;
@@ -936,7 +783,7 @@ void CThrownBullet::CommitUpdate() {
                                  GetScriptBulletType(), GetFiredBy(), false);
             CMatrix tm;
             tm.BuildTrans(position);
-            CreateExplosionEffect(tm, m_detonationTime > 0.0f, g_cheats.m_noMuzzleFlash);
+            CreateExplosionEffect(tm, m_life > 0.0f, g_cheats.m_noMuzzleFlash);
             CPlayerObject* player = g_scene.GetPlayer(0);
             CVector3 delta;
             ((ISceneNode*)player)->GetPosition(delta);
@@ -976,10 +823,10 @@ EClsnId CThrownBullet::GetCollisionId() const {
 
 void CThrownBullet::Draw(CDrawContext& context) {
     if (g_bInMultiplayerMode && m_firedBy && m_firedBy->AsPlayerObject()) {
-        if (m_detonationTime > (float)m_properties->fuse - MP_THROWNBULLET_DRAW_DELAY)
+        if (m_life > (float)m_properties->fuse - MP_THROWNBULLET_DRAW_DELAY)
             return;
     }
-    StaticObjectView* object = 0;
+    CStaticObject* object = 0;
     switch (m_type) {
     case 3:
         object = g_pStaticObjectGrenade;
@@ -1014,7 +861,7 @@ void CThrownBullet::Draw(CDrawContext& context) {
         CStaticMesh* mesh = object->m_mesh;
         if (mesh) {
             context.m_localToWorld = &world;
-            if (mesh->UsesLightVolume())
+            if (mesh->IsLightingEnabled())
                 CStaticMesh::SetLightVolume(GetLightVolume());
             mesh->Draw(context, 0);
         }
@@ -1057,7 +904,7 @@ void CThrownBullet::Explode() {
 
 void CThrownBullet::SetDetonationTime(float time) {
     if (m_properties->bounces)
-        m_detonationTime = time;
+        m_life = time;
 }
 
 void CThrownBullet::HandleBulletCollision(CBullet* bullet, const CCollision&) {
@@ -1078,10 +925,10 @@ void CThrownBullet::ApplyForceTo(CVector3 force, float scale) {
     m_launchVelocity = m_velocity;
 }
 
-inline void WarnOthers(CThrownBullet* self, BSGO_Basic* best, GrenadeWarningInfo& info, CVector3& delta, CSoldierObject*& soldier, AIObjectView*& target) {
+inline void WarnOthers(CThrownBullet* self, BSGO_Basic* best, GrenadeWarningInfo& info, CVector3& delta, CSoldierObject*& soldier, CAIObject*& target) {
     BSGO_Basic* other;
     CAIFilterObject* doodad;
-    target = best->GetSceneNode()->GetAIDoodad()->m_filter->m_object;
+    target = best->GetSceneNode()->GetAIDoodad()->m_filter->m_aiObject;
     for (other = g_pGermanList; other; other = other->m_next) {
         soldier = other->GetSceneNode()->AsSoldierObject();
         if (self->m_firedBy && soldier == self->m_firedBy->AsSoldierObject())
@@ -1089,7 +936,7 @@ inline void WarnOthers(CThrownBullet* self, BSGO_Basic* best, GrenadeWarningInfo
         if (other == best)
             continue;
         doodad = soldier->GetAIDoodad()->m_filter;
-        if (doodad->m_object->m_status.GetVarValue((aistatus_var)0) <= 0)
+        if (doodad->m_aiObject->m_status.GetVarValue((aistatus_var)0) <= 0)
             continue;
         soldier->GetPosition(delta);
         delta.d.v[0] = self->m_position.d.v[0] - delta.d.v[0];
@@ -1097,7 +944,7 @@ inline void WarnOthers(CThrownBullet* self, BSGO_Basic* best, GrenadeWarningInfo
         delta.d.v[2] = self->m_position.d.v[2] - delta.d.v[2];
         if (delta.d.v[0] * delta.d.v[0] + delta.d.v[1] * delta.d.v[1] < 36.0f) {
             BSObjectTriggerEvent(other->m_object, 174, &info, 0, true);
-            if (!AreEnemies(target->m_team, doodad->m_object->m_team))
+            if (!AreEnemies(target->m_team, doodad->m_aiObject->m_team))
                 info.m_count++;
         }
     }
@@ -1112,7 +959,7 @@ void CThrownBullet::CheckEnemies() {
     bestDistance = 0.0f;
     best = 0;
     event = -1;
-    if (m_warned || (int)m_type == 0 || m_type - 1 <= 1 || m_type - 5 <= 5 || (int)m_type == 8)
+    if (m_warned || m_type == 0 || (unsigned int)m_type - 1 <= 1 || (unsigned int)m_type - 5 <= 5 || m_type == 8)
         return;
     CVector3 delta;
     CVector3 direction;
@@ -1120,7 +967,7 @@ void CThrownBullet::CheckEnemies() {
         soldier = node->GetSceneNode()->AsSoldierObject();
         if (m_firedBy && soldier == m_firedBy->AsSoldierObject())
             continue;
-        if (soldier->GetAIDoodad()->m_filter->m_object->m_status.GetVarValue((aistatus_var)0) <= 0)
+        if (soldier->GetAIDoodad()->m_filter->m_aiObject->m_status.GetVarValue((aistatus_var)0) <= 0)
             continue;
         soldier->GetPosition(delta);
         delta.d.v[0] = m_position.d.v[0] - delta.d.v[0];
@@ -1133,7 +980,7 @@ void CThrownBullet::CheckEnemies() {
             if (facing < 1.0f && facing > 0.0f) {
                 float low = -0.1f;
                 float high = 0.5f;
-                WeaponView* weapon = soldier->m_weapons[soldier->m_currentWeapon];
+                CWeapon* weapon = soldier->m_weapons[soldier->m_currentWeapon];
                 if (weapon && weapon->m_properties->hand) {
                     low = -0.3f;
                     high = 0.2f;
@@ -1174,7 +1021,7 @@ void CThrownBullet::CheckEnemies() {
             info.m_firedBy = 0;
         info.m_bullet = this;
         info.m_count = 0;
-        AIObjectView* target;
+        CAIObject* target;
         WarnOthers(this, best, info, delta, soldier, target);
         BSObjectTriggerEvent(best->m_object, (unsigned short)event, &info, 0, true);
     }

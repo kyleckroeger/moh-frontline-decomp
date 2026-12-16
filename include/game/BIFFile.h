@@ -42,4 +42,11 @@ struct BIFFile {
 #define GAME_SET_BIF_FUNCTION(entry, f) ((entry).function = (unsigned int)(f))
 #endif
 
+// A slot of the script stack as a builtin reads or writes it (inferred; bsbifunc.cpp, alarm.cpp).
+union BSValueView {
+    int i;
+    float f;
+    void* p;
+};
+
 #endif

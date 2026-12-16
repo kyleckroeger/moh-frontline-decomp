@@ -14,15 +14,13 @@
 //   the load progress +0x168, the pending count +0x16c) and mainloop's `new CWorldObject`.
 //
 // Inferred, not in any mangled name: the field names (world_object.cpp's), SAcquireSet's and
-// SRequest's fields, SAcquireSet::Lacks. The member objects whose classes have no shared header yet
-// (dwi::CMemFactory) is a byte range (decision (b)); the compartment and request lists and the world
-// volume are typed (game/DwiContainers.h, game/CCompartment.h, game/CWorldVolume.h). world_object.cpp keeps its own view, which types them with its own dwi::list
-// (its inlined list members differ from game/DwiContainers.h's).
+// SRequest's fields, SAcquireSet::Lacks and the two pushes.
 #ifndef GAME_CWORLDOBJECT_H
 #define GAME_CWORLDOBJECT_H
 
 #include "game/ISceneNode.h"
 #include "game/CWorldVolume.h"
+#include "game/CMemFactory.h"
 #include "game/CCompartment.h"
 
 class CCompartment;
@@ -75,6 +73,12 @@ public:
     virtual CWorldObject* AsWorldObject() { return this; }
     virtual const CWorldObject* AsWorldObject() const { return this; }
 
+    // Inferred (no symbols): both lists' push, an insert before pos; world_object.cpp defines and uses them.
+    typedef dwi::list_node<CCompartment> CompartmentNode;
+    typedef dwi::list_node<SRequest> RequestNode;
+    inline void PushRequest(const SRequest& request, RequestNode* pos);
+    inline void PushCompartment(CompartmentNode* pos, const CCompartment& value);
+
     void DrawShadows(CDrawContext&);
     void ServiceDataStreamer(float);
     void HandleExplosion(const CExplosion&);
@@ -85,7 +89,7 @@ public:
     static void (*GetCptFilename)(int, char*, int);
     static void (*GetCdbFilename)(int, char*, int);
 
-    unsigned char m_factory[0x18];       // +0x24 dwi::CMemFactory
+    dwi::CMemFactory m_factory;          // +0x24
     unsigned char unknown3c[4];
     dwi::list<CCompartment> m_compartments; // +0x40
     dwi::list<SRequest> m_requests;      // +0xc8 (mainloop waits on its count)

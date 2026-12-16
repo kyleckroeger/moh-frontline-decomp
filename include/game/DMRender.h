@@ -43,6 +43,13 @@ struct DMMorphObject_T {
     unsigned long maxActive;
 };
 
+// The lighting block for DMLightingUpdate (colours 0 to 255, with the alpha; dmrender.cpp copies each colour as two doublewords).
+struct DMLighting_T {
+    float colors[3][4];
+    float ambient[4];
+    float directions[3][3];
+};
+
 struct DMRenderObject_T {
     int field000;
     unsigned long flags;

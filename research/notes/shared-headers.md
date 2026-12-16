@@ -4302,6 +4302,20 @@ CAIObject's ten private definitions outside AIObject.cpp and AIObject_ctor.cpp a
 AIObject.cpp and AIObject_ctor.cpp keep their CAIObject, CAIObjectParameters, CAIObjectVectorView, CObstacleAvoidance, CAIFilterSoundInfo,
 CCoverPoint, CoverPointObjectView and CAIFilterTrack* copies until dA swaps them for the headers.
 
+### The bullet classes, CExplosion.h, CImpact.h, CMemFactory.h; the display-mesh records
+- CExplosion.h, CImpact.h, CMemFactory.h (new). projectilebullet, thrownbullet and world_object use the shared classes throughout (eleven
+  private classes gone in the first). CBullet's +0x24 is `EClsnId m_collisionId` and +0x28 `m_kind` (1 projectile, 2 thrown);
+  GetScriptBulletType returns EScriptBulletType: CExplosion's mangled constructor takes its result.
+- CMemFactory stays out of DwiContainers.h: there it renumbers the `@N` symbols of some 30 units.
+- BSValueView is BIFFile.h's. alarm.cpp keeps its own list (on DwiContainers.h's, reserve differs in 221 words and the range
+  constructor is not emitted) and CAIFilterRealPosition (it calls the constructor out of line). CPublisher stays private in mainloop,
+  static_obj and thrownbullet: CPublisher.h holds a hash_map by value, so it brings in DwiHashMap.h's 108-byte prime list.
+- DMRender.h has DMLighting_T too and is used by dmrender, dmgeom, dmcluster and dmmorph. A light direction is a CVector4 built by a
+  four-float constructor (inferred, its loads run z, y, x); dmrender.cpp copies a colour as two doublewords and keeps a small view for that.
+- CPartBin.h (new), from dmesh.cpp. dmmorph.cpp's "morph data" is the mesh's part array: the targets are 56-byte records with the list
+  pointer at +0x30, which is CPartBin::m_lists, and "dlSize"/"dl" are the first part's list size and list in the render record.
+- CSpriteBase (bulletfactory, weaponfactory) had no use.
+
 ## Cleanup run 2, lane dC: EA library headers (2026-12-16)
 
 ### SNDSystem.h: sndgs, the voice record, the system options

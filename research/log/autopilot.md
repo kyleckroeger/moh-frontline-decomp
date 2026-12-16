@@ -3464,3 +3464,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-16 [cleanup dB] gethdr.cpp: .rodata owned (+74 B). The extension parsers are static functions without inline, as in the MPEG reference decoder; the compiler still expands them, and their strings come out in the original's order.
 - 2026-12-16 [cleanup dB] Notes: research/notes/unowned-data.md (run, final state per file), matching-rules.md (dropped functions, template instances, statement count).
 - 2026-12-16 [cleanup dB] skybox.cpp: the rest of .rodata owned (+45 B): CRenderBin::IsUsed inline puts the type records in order.
+- 2026-12-16 [cleanup dD] CExplosion.h, CImpact.h, CMemFactory.h, CPartBin.h (new), CBullet.h, DMRender.h: projectilebullet, thrownbullet, world_object, animated, dmmorph, dmrender, dmgeom, dmcluster on one definition each; 65 units verified

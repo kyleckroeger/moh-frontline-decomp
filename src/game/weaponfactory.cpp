@@ -92,14 +92,6 @@ class CStaticObject;
 
 #include "game/CSprite.h"
 
-/* CSprite as in bulletfactory_sprites.cpp: its table pointer after 28 bytes */
-class CSpriteBase {
-public:
-    unsigned char unknown00[28];
-};
-
-
-
 #include "game/WeaponProperties.h"
 
 #include "game/CWeapon.h"
@@ -367,9 +359,6 @@ void CWeaponFactory::LoadWeaponParameters() {
     }
     TLT_CloseFile(file);
 }
-
-
-
 
 void CWeaponFactory::LoadWeaponObjects() {
     WeaponProperties_struct*& props = m_properties;

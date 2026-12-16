@@ -124,12 +124,6 @@ struct MPWeaponSetView;
 static MPWeaponSetView* g_pMPWeaponSet;
 int g_levelWeaponSetID = 1;
 
-union BSValueView {
-    int i;
-    float f;
-    void* p;
-};
-
 #include "game/CAIObject.h"
 
 struct AIDoodadView;
@@ -217,7 +211,10 @@ struct CAIFilterView {
     CAIObjectTeamView* object;
 };
 
+#ifndef GAME_ESCRIPTBULLETTYPE
+#define GAME_ESCRIPTBULLETTYPE
 enum EScriptBulletType {};
+#endif
 
 class CGrenadeSourceView {
 public:
@@ -299,38 +296,9 @@ public:
     virtual int GetGrenadeType();
 };
 
-class CImpact : public dwi::IVisitor<ISceneNode> {
-public:
-    CImpact(CVector3 center, float radius, float damage, float unknown34, float unknown38, EScriptBulletType type,
-            ISceneNode* source)
-        : m_sphere(center, radius), m_damage(damage), m_unknown34(unknown34), m_unknown38(unknown38), m_type(type),
-          m_source(source), m_closest(0), m_closestDistance(9999.0f) {
-        Apply();
-    }
-    void Apply();
-    virtual bool Visit(ISceneNode&);
-    virtual ~CImpact();
-    void DamageClosestObject();
+#include "game/CImpact.h"
 
-    unsigned char unknown04[12];
-    CVolSphere m_sphere;
-    float m_damage;
-    float m_unknown34;
-    float m_unknown38;
-    EScriptBulletType m_type;
-    ISceneNode* m_source;
-    ISceneNode* m_closest;
-    float m_closestDistance;
-    unsigned char unknown4c[8];
-} __attribute__((aligned(16)));
-
-class CExplosion {
-public:
-    CExplosion(CScene&, CVector3, float, float, float, EScriptBulletType, ISceneNode*, bool);
-    ~CExplosion();
-
-    unsigned char unknown00[80];
-} __attribute__((aligned(16)));
+#include "game/CExplosion.h"
 
 class CWeaponView {
 public:

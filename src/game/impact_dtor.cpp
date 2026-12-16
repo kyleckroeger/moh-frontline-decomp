@@ -120,23 +120,7 @@ class ISceneNode;
 
 #include "game/CVolSphere.h"
 
-class CImpact : public dwi::IVisitor<ISceneNode> {
-public:
-    virtual bool Visit(ISceneNode&);
-    virtual ~CImpact();
-    bool DamageClosestObject();
-
-    unsigned char unknown04[12];
-    CVolSphere m_sphere;
-    unsigned char unknown30[4];
-    float m_damage;
-    unsigned char unknown38[8];
-    ISceneNode* m_owner;
-    ISceneNode* m_target;
-    float m_closest;
-    unsigned char unknown4c[4];
-    CVector3 m_position;
-};
+#include "game/CImpact.h"
 
 CImpact::~CImpact() {
 }
@@ -145,15 +129,15 @@ bool CImpact::DamageClosestObject() {
     DamageEventView* event = (DamageEventView*)BSEventGetEventMemoryBlock(sizeof(DamageEventView));
     CVector3 delta;
     CVector3 forward;
-    m_target->GetForward(forward);
-    m_target->GetPosition(delta);
+    m_closest->GetForward(forward);
+    m_closest->GetPosition(delta);
     const CVector3& center = m_sphere.GetCenter();
     delta.d.v[0] -= center.d.v[0];
     delta.d.v[1] -= center.d.v[1];
     delta.d.v[2] -= center.d.v[2];
     event->type = 25;
-    if (m_owner)
-        event->source = m_owner->GetScriptObject();
+    if (m_source)
+        event->source = m_source->GetScriptObject();
     else
         event->source = 0;
     if (forward.d.v[0] * delta.d.v[0] + forward.d.v[1] * delta.d.v[1] + forward.d.v[2] * delta.d.v[2] <= 0.0f) {
@@ -163,12 +147,12 @@ bool CImpact::DamageClosestObject() {
         event->damage = 2.0f * m_damage;
         event->fromBehind = 1;
     }
-    if (g_cheats.m_invincible && m_target->AsPlayerObject())
+    if (g_cheats.m_invincible && m_closest->AsPlayerObject())
         event->damage = 0;
-    if (m_target->AsPlayerObject()) {
-        CPlayerObject* player = m_target->AsPlayerObject();
+    if (m_closest->AsPlayerObject()) {
+        CPlayerObject* player = m_closest->AsPlayerObject();
         CVector3 right;
-        m_target->GetRightward(right);
+        m_closest->GetRightward(right);
         float ahead = forward.d.v[0] * delta.d.v[0] + forward.d.v[1] * delta.d.v[1] + forward.d.v[2] * delta.d.v[2];
         float side = right.d.v[0] * delta.d.v[0] + right.d.v[1] * delta.d.v[1] + right.d.v[2] * delta.d.v[2];
         if (side < -0.7071f)
@@ -185,11 +169,11 @@ bool CImpact::DamageClosestObject() {
         else
             event->front = 1;
     }
-    if (m_target->AsPlayerObject())
-        g_inputMgr.SetFeedback(m_target->AsPlayerObject()->m_controller, 12, 0, 1.0f, 0.1f);
-    if (m_owner->AsPlayerObject())
-        g_inputMgr.SetFeedback(m_owner->AsPlayerObject()->m_controller, 12, 0, 1.0f, 0.1f);
-    if (m_target->AsPlayerObject() || m_target->AsSoldierObject()) {
+    if (m_closest->AsPlayerObject())
+        g_inputMgr.SetFeedback(m_closest->AsPlayerObject()->m_controller, 12, 0, 1.0f, 0.1f);
+    if (m_source->AsPlayerObject())
+        g_inputMgr.SetFeedback(m_source->AsPlayerObject()->m_controller, 12, 0, 1.0f, 0.1f);
+    if (m_closest->AsPlayerObject() || m_closest->AsSoldierObject()) {
         int sound[5];
         sound[0] = 3;
         sound[1] = 3;
@@ -199,24 +183,24 @@ bool CImpact::DamageClosestObject() {
         sound[4] = 1;
         AEMS_BeginEvent(sound);
     }
-    BSObjectTriggerEvent(m_target->GetScriptObject(), 43, event, 0, false);
+    BSObjectTriggerEvent(m_closest->GetScriptObject(), 43, event, 0, false);
     return true;
 }
 
 bool CImpact::Visit(ISceneNode& node) {
     CCamera* camera;
-    if (&node == m_owner)
+    if (&node == m_source)
         return false;
     if (node.GetCollisionId() == -1)
         return false;
     if (node.GetScriptObject()) {
-        if (node.AsSoldierObject() && m_owner->AsSoldierObject()) {
+        if (node.AsSoldierObject() && m_source->AsSoldierObject()) {
             unsigned char nodeTeam = 255;
             unsigned char ownerTeam = 255;
             BSObject* script = node.GetScriptObject();
             if (script && script->triggerObject)
                 nodeTeam = ((BSDataView*)script->triggerObject->core)->m_team;
-            script = m_owner->GetScriptObject();
+            script = m_source->GetScriptObject();
             if (script && script->triggerObject)
                 ownerTeam = ((BSDataView*)script->triggerObject->core)->m_team;
             if (nodeTeam != 255 && ownerTeam != 255 && (ownerTeam == nodeTeam || nodeTeam == 0))
@@ -224,20 +208,20 @@ bool CImpact::Visit(ISceneNode& node) {
         }
         CVector3 forward;
         CVector3 origin;
-        if (m_owner->AsPlayerObject()) {
+        if (m_source->AsPlayerObject()) {
             int team = ((BSDataView*)node.GetScriptObject()->triggerObject->core)->m_team;
             if (node.AsSoldierObject() && team == 0)
                 return false;
             if (node.AsPlayerObject() && g_Shell.m_mp.friendlyFire == 0) {
-                if (m_owner->AsPlayerObject()->m_team == node.AsPlayerObject()->m_team)
+                if (m_source->AsPlayerObject()->m_team == node.AsPlayerObject()->m_team)
                     return false;
             }
-            camera = &m_owner->AsPlayerObject()->m_camera;
+            camera = &m_source->AsPlayerObject()->m_camera;
             camera->GetForward(forward);
             camera->GetPosition(origin);
         } else {
-            m_owner->GetForward(forward);
-            m_owner->GetPosition(origin);
+            m_source->GetForward(forward);
+            m_source->GetPosition(origin);
             origin.Add(0.0f, 0.0f, 0.75f);
         }
         CVector3 target;
@@ -302,9 +286,9 @@ bool CImpact::Visit(ISceneNode& node) {
                 !CSurfaceType::IsShootThru(collision.m_contacts->m_tri->m_info.m_word.m_surface))
                 return false;
         }
-        if (sqrtf(delta.d.v[2] * delta.d.v[2] + (delta.d.v[0] * delta.d.v[0] + delta.d.v[1] * delta.d.v[1])) < m_closest) {
-            m_closest = sqrtf(delta.d.v[2] * delta.d.v[2] + (delta.d.v[0] * delta.d.v[0] + delta.d.v[1] * delta.d.v[1]));
-            m_target = &node;
+        if (sqrtf(delta.d.v[2] * delta.d.v[2] + (delta.d.v[0] * delta.d.v[0] + delta.d.v[1] * delta.d.v[1])) < m_closestDistance) {
+            m_closestDistance = sqrtf(delta.d.v[2] * delta.d.v[2] + (delta.d.v[0] * delta.d.v[0] + delta.d.v[1] * delta.d.v[1]));
+            m_closest = &node;
             m_position = target;
         }
     }

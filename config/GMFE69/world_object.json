@@ -58,10 +58,11 @@
       "size": 332,
       "type": 1,
       "linked_offset": 8,
-      "linked_size": 356,
+      "linked_size": 364,
       "stripped_objects": [
-        "@1099",
-        "@1103"
+        "@664",
+        "@1115",
+        "@1119"
       ]
     },
     {
@@ -70,10 +71,11 @@
       "size": 228,
       "type": 1,
       "linked_offset": 12,
-      "linked_size": 264,
+      "linked_size": 276,
       "stripped_objects": [
-        "@1100",
-        "@1104"
+        "@665",
+        "@1116",
+        "@1120"
       ]
     },
     {
@@ -304,6 +306,7 @@
     "AsPlayerObject__10ISceneNodeFv": "0x8001afe0",
     "AsPlayerWeaponObject__10ISceneNodeCFv": "0x8001afe8",
     "AsPlayerWeaponObject__10ISceneNodeFv": "0x8001aff0",
+    "AsProjectile__7CBulletFv": "0x800950e8",
     "AsSoldierObject__10ISceneNodeCFv": "0x8001afc8",
     "AsSoldierObject__10ISceneNodeFv": "0x8001afd0",
     "AsStaticObject__10ISceneNodeCFv": "0x8001af88",
@@ -330,7 +333,9 @@
     "GetCompartmentCPTNameFromIndex__FiPci": "0x8001d674",
     "GetCompartmentSizeFromIndex__Fi": "0x8001d4a4",
     "GetDecalIndex__12CSurfaceTypeFi": "0x8001c010",
+    "GetFiredBy__7CBulletCFv": "0x800950c8",
     "GetForward__10ISceneNodeCFR8CVector3": "0x8001af2c",
+    "GetForward__7CBulletCFR8CVector3": "0x800950a4",
     "GetLocalBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType": "0x8001aecc",
     "GetParticleCRC__12CSurfaceTypeFi": "0x8001bff8",
     "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00",
@@ -413,6 +418,7 @@
     "AsPlayerObject__10ISceneNodeFv",
     "AsPlayerWeaponObject__10ISceneNodeCFv",
     "AsPlayerWeaponObject__10ISceneNodeFv",
+    "AsProjectile__7CBulletFv",
     "AsSoldierObject__10ISceneNodeCFv",
     "AsSoldierObject__10ISceneNodeFv",
     "AsStaticObject__10ISceneNodeCFv",
@@ -430,7 +436,9 @@
     "GetAIDoodad__10ISceneNodeFv",
     "GetAttachedLight__10ISceneNodeCFv",
     "GetCollisionId__10ISceneNodeCFv",
+    "GetFiredBy__7CBulletCFv",
     "GetForward__10ISceneNodeCFR8CVector3",
+    "GetForward__7CBulletCFR8CVector3",
     "GetLocalBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",
     "GetPosition__10ISceneNodeCFR8CVector3",
     "GetRightward__10ISceneNodeCFR8CVector3",

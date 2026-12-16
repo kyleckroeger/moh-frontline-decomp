@@ -82,10 +82,7 @@ struct CharFrame_t;
 #include "game/Cheats.h"
 #include "game/CScene.h"
 
-class CThrownBullet {
-public:
-    void Explode();
-};
+#include "game/CThrownBullet.h"
 
 #include "game/ConfigView.h"
 
@@ -108,11 +105,7 @@ struct SoldierDataView {
     int m_helmetType;
 };
 
-/* inferred: the AI object's status */
-struct AIObjectView {
-    unsigned char unknown000[436];
-    CAIStatus m_status;
-};
+#include "game/CAIObject.h"
 
 /* inferred: collision id to class, and class pair to script event */
 struct CollisionClassView {
@@ -779,7 +772,7 @@ void CSoldierObject::OnCollision(const CCollision& collision) {
             BSObjectTriggerEvent(m_script, event, other->GetScriptObject(), 0, true);
         ISceneNode* player = other->AsPlayerObject();
         if (player) {
-            if (((AIObjectView*)player->GetAIDoodad()->m_filter->m_aiObject)->m_status.GetVarValue((aistatus_var)5) == 1)
+            if (player->GetAIDoodad()->m_filter->m_aiObject->m_status.GetVarValue((aistatus_var)5) == 1)
                 BSObjectTriggerEvent(m_script, event, other->GetScriptObject(), 0, true);
             bool first = collision.m_first == this;
             CVector3 normal;

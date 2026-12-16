@@ -10,6 +10,7 @@
 class CVector4 {
 public:
     CVector4() {}
+    CVector4(float ax, float ay, float az, float aw) : x(ax), y(ay), z(az), w(aw) {}    // inferred from dmrender.cpp
 
     float x;
     float y;

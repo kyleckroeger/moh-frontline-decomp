@@ -74,12 +74,6 @@ template <class T> inline void ChangeEndian(T& value) {
 
 #include "game/CSprite.h"
 
-class CSpriteBase {
-public:
-    unsigned char unknown00[28];
-};
-
-
 #include "game/CVector3.h"
 
 class ISceneNode;

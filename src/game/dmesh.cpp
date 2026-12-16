@@ -85,27 +85,7 @@ public:
     virtual ~CFinishPartBin() {}
 };
 
-class CPart : public CRenderBin {
-public:
-    virtual ~CPart() {}
-    virtual int Render(CDmaPacket&, void*);
-    virtual const char* GetName() { return "DMESH Part"; }
-};
-
-class CPartBin : public CPart {
-public:
-    virtual ~CPartBin() {}
-    virtual void Init();
-    virtual int Render(CDmaPacket&, void*);
-    virtual void Link(CDmaTag*, CDmaPacket&);
-
-    int m_value20;
-    unsigned long m_flags;
-    unsigned long m_texture;
-    unsigned long m_listCount;
-    GAME_PTR32(CDMeshListRecord) m_lists;
-    void* m_unknown34;
-};
+#include "game/CPartBin.h"
 
 class CRemapBin : public CRenderBin {
 public:

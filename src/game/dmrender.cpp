@@ -24,66 +24,19 @@ extern CMatrixStack* g_matStack;
 /* Inferred: the light record is built by a four-float constructor (its
    loads are ordered z, y, x); a lighting setup (three light colours, the ambient colour, and
    three light directions). */
+// Inferred: a colour copied as two doublewords.
 struct DMColorView {
     double pair[2];
 };
 
-struct DMLighting_T {
-    DMColorView colors[3];
-    DMColorView ambient;
-    float directions[3][3];
-};
-
-struct DMLightView {
-    DMLightView() {}
-    DMLightView(float ax, float ay, float az, float aw) : x(ax), y(ay), z(az), w(aw) {}
-
-    float x;
-    float y;
-    float z;
-    float w;
-};
+#include "game/DMRender.h"
 
 class CDMesh;
 struct DMMorphObject_T;
 struct DMClusterObject_T;
 struct TUInt128;
 
-struct DMGeometryState_T {
-    unsigned long dirty;
-    unsigned char nodes[32];
-};
-
-struct DMGeomPartData_T {
-    unsigned char data[256];
-};
-
-struct DMRenderObject_T {
-    int field000;
-    unsigned long flags;
-    unsigned long pendingFlags;
-    CDMesh* mesh;
-    int field010;
-    DMGeometryState_T geometry;
-    unsigned char field038[8];
-    CMatrix viewProj;
-    CMatrix localToCamera;
-    float (*clusterMatrices)[3][4];
-    int field0C4;
-    float scale[3];
-    unsigned long reject2d;
-    DMLightView lights[3];
-    DMColorView lightColors[3];
-    DMColorView ambient;
-    unsigned char field148[8];
-    void* parts;
-    DMGeomPartData_T partData;
-    DMClusterObject_T* cluster;
-    DMMorphObject_T* morph;
-    int field25C;
-};
-
-void* DMGeomBuildPartList(DMGeomPartData_T*, CDMesh*, DMGeometryState_T*);
+int DMGeomBuildPartList(DMGeomPartData_T*, CDMesh*, DMGeometryState_T*);
 void DMGeomResetState(DMGeometryState_T*);
 void DMClusterShutdown();
 void DMClusterInit();
@@ -92,7 +45,7 @@ void DMClusterInit();
 // and are not part of this unit.
 
 void DMLightingScaleAlpha(DMRenderObject_T* object, float scale) {
-    ((float*)&object->ambient)[3] *= scale;
+    object->colors[3].w *= scale;
 }
 
 void DMLightingUpdate(DMRenderObject_T* object, DMLighting_T* lighting) {
@@ -104,11 +57,11 @@ void DMLightingUpdate(DMRenderObject_T* object, DMLighting_T* lighting) {
     g_matStack->Current().TransformVector(camera[1], direction1);
     g_matStack->Current().TransformVector(camera[2], direction2);
     for (int i = 0; i < 3; i++) {
-        object->lights[i] = DMLightView(camera[i].d.v[0], camera[i].d.v[1], camera[i].d.v[2], 1.0f);
-        object->lightColors[i] = lighting->colors[i];
+        object->lights[i] = CVector4(camera[i].d.v[0], camera[i].d.v[1], camera[i].d.v[2], 1.0f);
+        (DMColorView&)object->colors[i] = *(DMColorView*)lighting->colors[i];
     }
-    object->ambient = lighting->ambient;
-    float* ambient = (float*)&object->ambient;
+    (DMColorView&)object->colors[3] = *(DMColorView*)lighting->ambient;
+    float* ambient = &object->colors[3].x;
     ambient[0] *= 2.0f;
     ambient[1] *= 2.0f;
     ambient[2] *= 2.0f;
@@ -128,7 +81,7 @@ void DMRenderBindClusterObj(DMRenderObject_T* object, DMClusterObject_T* cluster
 
 void DMRenderUpdateParts(DMRenderObject_T* object) {
     if (object->mesh && object->geometry.dirty) {
-        object->parts = DMGeomBuildPartList(&object->partData, object->mesh, &object->geometry);
+        object->partCount = DMGeomBuildPartList(object->partData, object->mesh, &object->geometry);
         object->geometry.dirty = 0;
     }
 }
