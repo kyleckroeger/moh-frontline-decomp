@@ -459,7 +459,7 @@
     "src/game/objcreate.cpp": "b1b5925e9ae11a7b059c2e76f0a66441c269567c25f4e3ef9986a72ffeed0998",
     "src/game/orient.cpp": "031b0d870db82013b99a554649dfe99038d03705b3309d14909ed0094ee43304",
     "src/game/particlesystem.cpp": "8a4fa7520f6d55048ddbae3294592d3b3c2c025c0c0eb5dcb3f1a4f0ba16cccb",
-    "src/game/plane_ctor.cpp": "e3347ec6e44fcb27ddd7d14278465bcffd42318c33ee7e26fabdc1291f5edb5a",
+    "src/game/plane_ctor.cpp": "aa1ebc4b6fd1da0a833704ab8c9221eadc2e61b02c64cf04f169a5414624ce21",
     "src/game/player.cpp": "600c34c1244d8919ce2bb7e9078f43e008c6c7015b25818671af30b5243e2f35",
     "src/game/player_weapon_object.cpp": "bdf15af9c42f295946d289753c0e04c38fc6746b61c65b00f2550f094f050773",
     "src/game/popup.cpp": "49c148ef06d2966ea41cf2f6b5facda95e95f11d01a27d87538586002b3fa91d",
@@ -1529,7 +1529,7 @@
     "config/GMFE69/particlesystem.json": "3c33337229413ff531d89324f3ce448e64f8ac9bdc7e673512cc85fb59834311",
     "config/GMFE69/path.json": "6fe72431a32667f360406b1b0bb0c5a4e5d79695ed6882c0dbf2b314634d115d",
     "config/GMFE69/pathxSND.json": "f915ebec2a645b88c1a734c53607e1dbdaac2e6c8f93891f12c61fdc5a29d830",
-    "config/GMFE69/plane_ctor.json": "3d9bcb2bd4f0927bbb9f0809fd00f5f5785f242a63681cec87f8e729ece8a9c6",
+    "config/GMFE69/plane_ctor.json": "a210bb08975c1b4f8d7a4afc83832d0a5bb1affeb0414651df85c5cb551c3662",
     "config/GMFE69/player.json": "d8c4bf82a5ccf4f8aa714e96da2d9540161bd58ef1e5343a0d11755df21b73d2",
     "config/GMFE69/player_weapon_object.json": "a4ebd1d67145b50b6c2dd1b7483c559eaa38fe8c94579ffa25b44f96d2a613b9",
     "config/GMFE69/popup.json": "d85e82ea171d6641ef921ab96d2d3d86897ccc5a4ce50c85e0fa94372df2510c",
@@ -23685,7 +23685,7 @@
         "on",
         "-O4,p",
         "-inline",
-        "auto",
+        "auto,deferred",
         "-pragma",
         "cats off",
         "-pragma",
@@ -23700,10 +23700,12 @@
         "-fp_contract",
         "on"
       ],
-      "strip_unused": false,
-      "discarded_functions": [],
-      "object_sha256": "9572a7285b0761936b42a1943b589b1f9961d94e5b22f10b28e1f48ab69fb852",
-      "linked_sha256": "93b29ec2e0a1b1e71706185ae1653e44350c0a5cc5c52b52d381949a640a5581"
+      "strip_unused": true,
+      "discarded_functions": [
+        "AngleTolerance__Ff"
+      ],
+      "object_sha256": "ed9bd1a31abb06e5c8023c068d18772b45d8210ef9abb75d5292aea340776713",
+      "linked_sha256": "196310b627a517cdd9ce8883a02d08d284268ade51f6b7998294cd6d65bb0b84"
     },
     {
       "id": "AIObject_ctor",
