@@ -14,15 +14,10 @@
 // entries are ISceneNode's data words at +0x0c..+0x18, the sphere and the colliders the local
 // volume at +0x10c and the volumes at +0x110/+0x114, the saved position +0x120, the owner the
 // collision id at +0x1dc), the result types, the inline helpers (bounds, saved state, the
-// velocity clamp, the impact sound) and the views of the definition, the mesh, the draw
-// context, the collision, the bullet (AsProjectile and GetVelocity at +0x140/+0x144) and the
-// sphere volume. The unit is compiled -inline auto,deferred, which emits the functions in
+// velocity clamp, the impact sound) and
+// the views it needs. The unit is compiled -inline auto,deferred, which emits the functions in
 // reverse source order, so they are written last to first.
-/* CVector3 and CMatrix are the shared headers (since question 17 (B)); ISceneNode and IMovingSceneNode below are
-   game/ISceneNode.h and game/IMovingSceneNode.h with the two bodies that name a vector's members
-   or construct one written for this view (their guards predefined too) */
 #include "game/LevelFileContents.h"
-#define GAME_IMOVINGSCENENODE_H
 #include "game/msl_sqrtf.h"
 
 /* the shared vector and matrix */
@@ -31,73 +26,18 @@
 
 #include "game/CMatrix.h"
 
-class CCollision;
-class CDrawContext;
-class CBullet;
-class CLight;
-class CStaticObject;
-class CHierObject;
-class CWorldObject;
-class CAnimObject;
-class CSoldierObject;
-class CPlayerObject;
-class CPlayerWeaponObject;
-class CAnimatedPlayerObject;
-class CCollisionVolume;
-class CAIDoodad;
-class IMovingSceneNode;
-class IVolume;
 struct BSObject;
-
-
-
-
-
-
-
 
 #include "game/ISceneNode.h"
 
-
-
 struct BPDLightVolume;
 
-class IMovingSceneNode : public ISceneNode {
-public:
-    IMovingSceneNode() {}
-    virtual ~IMovingSceneNode() {}
-    virtual void Reset() {}
-    virtual void Halt() {}
-    virtual void ApplyForceTo(CVector3, float) {}
-    virtual void SetTMLocalToWorld(const CMatrix&) {}
-    virtual void PreTransform(const CMatrix&) {}
-    virtual void Transform(const CMatrix&) {}
-    virtual void Move(CVector3) {}
-    virtual void Rotate(CVector3, float) {}
-    virtual void Pitch(float) {}
-    virtual void Roll(float) {}
-    virtual void Yaw(float) {}
-    virtual void SetPosition(CVector3) {}
-    virtual void SetBasis(CVector3, CVector3, CVector3) {}
-    virtual void Orthonormalize() {}
-    virtual CVector3 GetWorldLinearVelocity() const {
-        CVector3 velocity;
-        velocity.Set(0.0f, 0.0f, 0.0f);
-        return velocity;
-    }
-    virtual void EnterLightVolume(BPDLightVolume*) {}
-    virtual void ExitLightVolume(BPDLightVolume*) {}
-    virtual BPDLightVolume* GetLightVolume() { return 0; }
-    virtual IMovingSceneNode* AsMovingNode() { return this; }
-    virtual const IMovingSceneNode* AsMovingNode() const { return this; }
-};
-
 #include "game/CScene.h"
+#include "game/CDrawContext.h"
 
 class CThrownObject;
 class CWeapon;
 class CTankObject;
-enum EBSEventEnum {};
 
 extern CScene g_scene;
 void DebugMsg(const char*, ...);
@@ -123,12 +63,6 @@ bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 #include "game/CStaticMesh.h"
 
-/* a motion key (32 bytes): position and rotation */
-struct MotionKey {
-    CVector3 m_position;
-    CQuaternion m_rotation;
-};
-
 #include "game/CLightVolumeManager.h"
 
 #include "game/CDBFile.h"
@@ -140,129 +74,6 @@ struct MotionKey {
 #include "game/CCollision.h"
 
 
-class CStaticObject : public IMovingSceneNode {
-public:
-    struct MotionFrame;
-
-    CStaticObject();
-    CStaticObject(CStaticMesh*, int, int, int, int, int, MotionFrame*);
-    virtual void MarkForDestruction(int);
-    virtual ~CStaticObject();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual IVolume* GetLocalBoundingVolume(EVolumeType) const;
-    virtual IVolume* GetWorldBoundingVolume(EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual bool IsVisible(CDrawContext&) const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId id) { m_collisionId = id; }
-    virtual BSObject* GetScriptObject() const { return m_script; }
-    virtual void TriggerScriptEvent(int event, void* data, bool flag) {
-        BSObjectTriggerEvent(m_script, event, data, 0, flag);
-    }
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual CStaticObject* AsStaticObject() { return this; }
-    virtual const CStaticObject* AsStaticObject() const { return this; }
-    virtual bool IsDrawEnabled() const { return m_drawEnabled; }
-    virtual void SetAttachedLight(CLight*, CVector3);
-    virtual CLight* GetAttachedLight() const { return m_attachedLight; }
-    virtual void SetTMLocalToWorld(const CMatrix&);
-    virtual void SetPosition(CVector3);
-    virtual void SetBasis(CVector3, CVector3, CVector3);
-    virtual void EnterLightVolume(BPDLightVolume*);
-    virtual void ExitLightVolume(BPDLightVolume*);
-    virtual BPDLightVolume* GetLightVolume();
-    virtual void Init();
-    virtual void SetScript(BSObject* script) { m_script = script; }
-    virtual int GetObjectType() const;
-    virtual void TranslateFromScript(CVector3&, CVector3&, EBSEventEnum);
-    virtual void RotateFromScript(CVector3&, CVector3&, EBSEventEnum);
-    virtual void ScaleFromScript(float, float, EBSEventEnum);
-    virtual void StartMotionPlayback(int, int, EBSEventEnum);
-    virtual CThrownObject* AsThrownObject() { return 0; }
-    virtual CWeapon* AsWeaponObject() { return 0; }
-    virtual CTankObject* AsHierTankObject() { return 0; }
-    virtual void AttemptScriptMotionUpdate(float);
-    virtual void AttemptAnimMotionUpdate(float);
-    virtual void AttemptPathMotionUpdate(float);
-    virtual void CommitScriptMotionUpdate();
-    virtual void CommitAnimMotionUpdate();
-    virtual void CommitPathMotionUpdate();
-
-    void SetLocalBoundingVolume(EVolumeType, IVolume*);
-    void SetWorldBoundingVolume(EVolumeType, IVolume*);
-
-    unsigned char unknown024[12];
-    CStaticMesh* m_mesh;
-    unsigned char unknown034[12];
-    CMatrix m_matrix;
-    unsigned char unknown080[88];
-    float m_speed;
-    unsigned char unknown0dc[40];
-    int m_pathState;
-    unsigned char unknown108[4];
-    IVolume* m_localVolume;
-    IVolume* m_volume110;
-    IVolume* m_worldVolume;
-    BSObject* m_script;
-    unsigned char unknown11c[4];
-    CVector3 m_position;
-    CVector3 m_keyOffset;
-    CQuaternion m_keyRotation;
-    CQuaternion m_rotation;
-    CVector3 m_velocity;
-    CVector3 m_pathPosition;
-    CQuaternion m_animRotation;
-    CQuaternion m_scriptRotation;
-    CQuaternion m_nextRotation;
-    unsigned char unknown1b0[8];
-    float m_moveTime;
-    float m_turnTime;
-    unsigned char unknown1c0[4];
-    int m_moveEvent;
-    int m_turnEvent;
-    unsigned char unknown1cc[4];
-    float m_moveStep;
-    float m_turnStep;
-    unsigned char unknown1d8[4];
-    EClsnId m_collisionId;
-    bool m_drawEnabled : 1;
-    bool m_scriptMove : 1;
-    bool m_scriptTurn : 1;
-    bool m_flag10 : 1;
-    bool m_transformDelta : 1;
-    bool m_flag04 : 1;
-    unsigned char m_flags1e0b : 2;
-    unsigned char unknown1e1[23];
-    float m_pathSpeed;
-    unsigned char unknown1fc[12];
-    int m_frameCount;
-    unsigned char unknown20c[4];
-    int m_ticksPerFrame;
-    int m_drawMode;
-    int m_keyEvent;
-    int m_startKey;
-    int m_lastKey;
-    int m_keyCount;
-    float m_keyTime;
-    int m_keyFrames;
-    int m_key;
-    float m_rotationRate;
-    CQuaternion m_targetRotation;
-    MotionKey* m_keys;
-    CLight* m_attachedLight;
-    unsigned char unknown250[16];
-    CLightVolumeManager m_lightVolumes;
-};
-
 #include "game/CVolSphere.h"
 
 void* AllocateSphereVolume();
@@ -272,14 +83,9 @@ class CProjectileBullet;
 class CThrownObject;
 
 /* the bullet: AsProjectile and GetVelocity at +0x140/+0x144 */
+#include "game/IMovingSceneNode.h"
 #include "game/CBullet.h"
 
-
-/* the draw context's current-matrix pointer at +192 */
-struct DRAWCONTEXTVIEW {
-    unsigned char unknown000[192];
-    CMatrix* matrix;
-};
 
 #include "game/CSurfaceType.h"
 
@@ -288,98 +94,43 @@ extern const float CONTACT_EPSILON;
 void PlayImpactSound(unsigned short, unsigned short, CVector3, bool);
 void DeleteSpecialThrownObject(CThrownObject*);
 
-#include "game/BSGO_Basic.h"
-
-class BSGO_Dummy : public BSGO_Basic {
-public:
-    virtual void unknown08();
-};
+#include "game/CThrownObject.h"
 
 void ForceUpdateProximityTriggerStatus(BSGO_Basic*, bool);
 
-class CThrownObject : public CStaticObject {
-public:
-    CThrownObject(CStaticMesh*, int, int, int, int, int, CStaticObject::MotionFrame*, LevelFileContentsStruct_*);
-    CThrownObject();
-    virtual void MarkForDestruction(int);
-    virtual ~CThrownObject();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void ConstrainVelocity();
-    virtual void AttemptUpdate(float);
-    virtual void OnCollision(const CCollision&);
-    virtual void CommitUpdate();
-    virtual void Draw(CDrawContext&);
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual void Init();
-    virtual int GetObjectType() const { return 4; }
-    virtual CThrownObject* AsThrownObject() { return this; }
-    virtual void TranslateFromScript(CVector3&, CVector3&, EBSEventEnum) {}
-    virtual void RotateFromScript(CVector3&, CVector3&, EBSEventEnum) {}
-    virtual void ScaleFromScript(float, float, EBSEventEnum) {}
-    virtual void CleanUp();
-
-    void SetDeleted(bool);
-    void SetVelocity(CVector3&);
-    void SetBounds(const CVector3& low, const CVector3& high) {
-        m_extentMinX->value = low.d.v[0];
-        m_extentMinY->value = low.d.v[1];
-        m_extentMaxX->value = high.d.v[0];
-        m_extentMaxY->value = high.d.v[1];
-    }
-    CVector3 PositionRow() const { return *(const CVector3*)&m_matrix.pos; }
-    void SaveState() {
-        m_position = PositionRow();
-        m_lastVelocity = m_velocity;
-    }
-    void ClampVelocity() {
-        CVolSphere* sphere = (CVolSphere*)m_localVolume;
-        if (m_collisionId != -1) {
-            float speed = sqrtf(m_velocity.d.v[0] * m_velocity.d.v[0] + m_velocity.d.v[1] * m_velocity.d.v[1] + m_velocity.d.v[2] * m_velocity.d.v[2]);
-            float limit = 2.0f * sphere->GetRadius();
-            if (limit < speed) {
-                float scale = limit / speed;
-                m_velocity.d.v[0] *= scale;
-                m_velocity.d.v[1] *= scale;
-                m_velocity.d.v[2] *= scale;
-            }
+inline void CThrownObject::SetBounds(const CVector3& low, const CVector3& high) {
+    m_extentMinX->value = low.d.v[0];
+    m_extentMinY->value = low.d.v[1];
+    m_extentMaxX->value = high.d.v[0];
+    m_extentMaxY->value = high.d.v[1];
+}
+inline CVector3 CThrownObject::PositionRow() const { return *(const CVector3*)&m_matrix.pos; }
+inline void CThrownObject::SaveState() {
+    m_position = PositionRow();
+    m_lastVelocity = m_velocity;
+}
+inline void CThrownObject::ClampVelocity() {
+    CVolSphere* sphere = (CVolSphere*)m_localVolume;
+    if (m_collisionId != -1) {
+        float speed = sqrtf(m_velocity.d.v[0] * m_velocity.d.v[0] + m_velocity.d.v[1] * m_velocity.d.v[1] + m_velocity.d.v[2] * m_velocity.d.v[2]);
+        float limit = 2.0f * sphere->GetRadius();
+        if (limit < speed) {
+            float scale = limit / speed;
+            m_velocity.d.v[0] *= scale;
+            m_velocity.d.v[1] *= scale;
+            m_velocity.d.v[2] *= scale;
         }
     }
-    void PickImpactSound(ISceneNode* other, const SClsnContact* contact) {
-        if (m_pendingSound == 0 && other->AsWorldObject()) {
-            if (contact->m_tri && contact->m_tri->m_info.m_word.m_surface >= 0)
-                m_pendingSound = CSurfaceType::GetSoundIndex(contact->m_tri->m_info.m_word.m_surface);
-            else
-                m_pendingSound = 1;
-        }
+}
+inline void CThrownObject::PickImpactSound(ISceneNode* other, const SClsnContact* contact) {
+    if (m_pendingSound == 0 && other->AsWorldObject()) {
+        if (contact->m_tri && contact->m_tri->m_info.m_word.m_surface >= 0)
+            m_pendingSound = CSurfaceType::GetSoundIndex(contact->m_tri->m_info.m_word.m_surface);
+        else
+            m_pendingSound = 1;
     }
+}
 
-    float m_lifetime;
-    unsigned char unknown284[4];
-    CVector3 m_lastVelocity;
-    CVector3 m_push;
-    CVector3 m_step;
-    CQuaternion m_orientation;
-    LevelFileContentsStruct_* m_definition;
-    int m_pendingSound;
-    BSGO_Dummy m_scriptObject;
-    CThrownObject* m_self;
-    int m_value2e4;
-    int m_value2e8;
-    int m_value2ec;
-    int m_value2f0;
-    unsigned char flag0 : 1;
-    unsigned char flag1 : 1;
-    unsigned char flag2 : 1;
-    unsigned char flag3 : 1;
-    unsigned char deleted : 1;
-    unsigned char markedForDestruction : 1;
-    unsigned char flag6 : 1;
-    unsigned char flag7 : 1;
-    unsigned char unknown2f5[3];
-    int m_state;
-    int m_impactSound;
-};
 CThrownObject::CThrownObject() {
     deleted = 0;
     markedForDestruction = 0;
@@ -416,7 +167,7 @@ void CThrownObject::Init() {
     deleted = 0;
     m_impactSound = 0;
     markedForDestruction = 0;
-    m_state = -1;
+    m_drop = -1;
     MSHNode* root = m_mesh->m_mesh->nodes;
     CVector3 right = root->axis0;
     CVector3 front = root->axis1;
@@ -435,12 +186,12 @@ void CThrownObject::Init() {
     *world = *local;
     SetWorldBoundingVolume((EVolumeType)3, (IVolume*)world);
     SetWorldBoundingVolume((EVolumeType)0, (IVolume*)world);
-    m_value2e8 = 0;
-    m_value2e4 = 0;
-    m_value2f0 = 0;
-    m_value2ec = 0;
+    m_scriptObject.m_proximity[1] = 0;
+    m_scriptObject.m_proximity[0] = 0;
+    m_scriptObject.m_proximity[3] = 0;
+    m_scriptObject.m_proximity[2] = 0;
     m_scriptObject.m_object = 0;
-    m_self = this;
+    m_scriptObject.m_sceneNode = this;
     m_pendingSound = 0;
 }
 
@@ -463,7 +214,7 @@ void CThrownObject::OnCollision(const CCollision& collision) {
         other = collision.m_second;
     else
         other = collision.m_first;
-    if (m_state == -1) {
+    if (m_drop == -1) {
         if (!other->AsBullet()) {
             for (SClsnContact* contact = collision.m_contacts; contact; contact = contact->m_next) {
                 CVector3 normal;
@@ -485,17 +236,17 @@ void CThrownObject::OnCollision(const CCollision& collision) {
                 }
             }
         }
-    } else if (m_state != 0) {
-        if (m_state == 1 && (other->AsAnimObject() || other->AsPlayerObject())) {
+    } else if (m_drop != 0) {
+        if (m_drop == 1 && (other->AsAnimObject() || other->AsPlayerObject())) {
             BSObjectTriggerEvent(GetScriptObject(), 231, other->GetScriptObject(), 0, false);
             g_scene.ExcludeCollision(*this, *other, -1);
         } else {
             for (SClsnContact* contact = collision.m_contacts; contact; contact = contact->m_next) {
                 if (contact->m_normal.d.v[2] > 0.7f) {
                     flag1 = 1;
-                    if (m_state != 2) {
+                    if (m_drop != 2) {
                         BSObjectTriggerEvent(GetScriptObject(), 232, 0, 0, false);
-                        m_state = 2;
+                        m_drop = 2;
                     }
                     {
                         CVector3 zero;
@@ -602,10 +353,10 @@ void CThrownObject::Draw(CDrawContext& context) {
     }
     m_orientation.GetMatrix(rotation);
     rotation.Multiply(rotation, m_matrix);
-    ((DRAWCONTEXTVIEW&)context).matrix = &rotation;
+    context.m_localToWorld = &rotation;
     if (m_mesh->IsLightingEnabled())
         CStaticMesh::SetLightVolume(m_lightVolumes.GetVolume());
-    m_mesh->Draw(context, m_drawMode);
+    m_mesh->Draw(context, m_animFrame);
 }
 
 void CThrownObject::BeginUpdate(float dt) {
@@ -618,7 +369,7 @@ void CThrownObject::BeginUpdate(float dt) {
             PlayImpactSound(m_pendingSound, 4, m_position, false);
         m_pendingSound = -1;
     }
-    if (m_lifetime > 0.0f && m_state) {
+    if (m_lifetime > 0.0f && m_drop) {
         m_lifetime -= (int)dt;
         if (m_lifetime < 0.0f)
             m_lifetime = 0.0f;
@@ -634,7 +385,7 @@ void CThrownObject::AttemptUpdate(float dt) {
         m_push.d.v[2] = 0.0f;
         m_push.d.v[1] = 0.0f;
         m_push.d.v[0] = 0.0f;
-        if (flag0 && m_state)
+        if (flag0 && m_drop)
             m_velocity.d.v[2] = -0.00545535097f * dt + m_lastVelocity.d.v[2];
         ClampVelocity();
         m_step.d.v[0] = dt * m_velocity.d.v[0];
@@ -658,8 +409,8 @@ void CThrownObject::AttemptUpdate(float dt) {
 void CThrownObject::CommitUpdate() {
     if (!deleted) {
         if (m_lifetime > 0.0f) {
-            if (m_volume110 != m_worldVolume && m_volume110 && m_localVolume)
-                m_volume110->TransformedCopy(*m_localVolume, m_matrix);
+            if (m_worldVolume3 != m_worldVolume && m_worldVolume3 && m_localVolume)
+                m_worldVolume3->TransformedCopy(*m_localVolume, m_matrix);
             ConstrainVelocity();
             SaveState();
             if (flag1)
@@ -675,7 +426,7 @@ void CThrownObject::CommitUpdate() {
 }
 
 void CThrownObject::HandleBulletCollision(CBullet* bullet, const CCollision& collision) {
-    if (bullet->AsProjectile() && m_state == -1) {
+    if (bullet->AsProjectile() && m_drop == -1) {
         CVector3 impulse;
         SClsnContact* hit;
         bullet->GetVelocity(impulse);

@@ -53,26 +53,11 @@ void* DWI_alloc(const char*, int, int);
 
 
 #include "game/CPlane.h"
+#include "game/CCamera.h"
+#include "game/CDrawContext.h"
 
 
-struct CFrustumPlane {
-    float GetDistance(CVector3 point) const {
-        return normal.d.v[0] * point.d.v[0] + normal.d.v[1] * point.d.v[1] + normal.d.v[2] * point.d.v[2] - distance;
-    }
-
-    CVector3 normal;
-    float distance;
-    unsigned char unknown14[12];
-};
-
-struct CFrustumView {
-    unsigned char unknown000[128];
-    CMatrix m_worldToView;
-    CMatrix m_projection;
-    unsigned char unknown100[80];
-    CFrustumPlane planes[6];
-};
-
+/* CDrawContext::m_clipFlags: the camera planes the volume crosses (inferred) */
 union ClipFlags {
     struct {
         bool plane3 : 1;
@@ -85,15 +70,7 @@ union ClipFlags {
     unsigned int all;
 };
 
-class CDrawContext {
-public:
-    unsigned char unknown00[0xd4];
-    CFrustumView* m_view;
-    unsigned char unknownD8[0x28];
-    ClipFlags m_clipFlags;
-    float m_screenMin[2];
-    float m_screenMax[2];
-};
+inline ClipFlags& GetClipFlags(CDrawContext& context) { return (ClipFlags&)context.m_clipFlags; }
 
 extern const float CONTACT_EPSILON;
 extern const float CONTACT_EPSILON_SQRD;
@@ -434,10 +411,10 @@ int CVolSphere::TestCollision(const CTriangle&, CCollision&, bool) const {
 }
 
 bool CVolSphere::TestVisibility(CDrawContext& context) const {
-    CFrustumView* view = context.m_view;
-    CMatrix* projection = &view->m_projection;
+    CCamera* camera = context.m_camera;
+    CMatrix* projection = &camera->m_projection;
     CVector3 point;
-    view->m_worldToView.TransformPoint(point, m_center);
+    camera->m_worldToCamera.TransformPoint(point, m_center);
     CVector3 low(point.d.v[0] - m_radius, point.d.v[1] - m_radius, point.d.v[2]);
     CVector3 high(m_radius + point.d.v[0], m_radius + point.d.v[1], point.d.v[2]);
     CVector4 lowScreen;
@@ -445,32 +422,32 @@ bool CVolSphere::TestVisibility(CDrawContext& context) const {
     projection->Transform(lowScreen, low);
     projection->Transform(highScreen, high);
     float scale = 1.0f / lowScreen.w;
-    context.m_screenMin[0] = scale * lowScreen.x;
-    context.m_screenMin[1] = scale * lowScreen.y;
+    context.m_screenMinX = scale * lowScreen.x;
+    context.m_screenMinY = scale * lowScreen.y;
     scale = 1.0f / highScreen.w;
-    context.m_screenMax[0] = scale * highScreen.x;
-    context.m_screenMax[1] = scale * highScreen.y;
+    context.m_screenMaxX = scale * highScreen.x;
+    context.m_screenMaxY = scale * highScreen.y;
     ClipFlags outside;
     outside.all = 0;
-    context.m_clipFlags.all = 0;
-    float distance = view->planes[0].GetDistance(m_center);
+    GetClipFlags(context).all = 0;
+    float distance = camera->m_planes[0].GetDistance(m_center);
     outside.bits.plane0 = distance - m_radius > 0.0f;
-    context.m_clipFlags.bits.plane0 = distance + m_radius > 0.0f;
-    distance = view->planes[1].GetDistance(m_center);
+    GetClipFlags(context).bits.plane0 = distance + m_radius > 0.0f;
+    distance = camera->m_planes[1].GetDistance(m_center);
     outside.bits.plane1 = distance - m_radius > 0.0f;
-    context.m_clipFlags.bits.plane1 = distance + m_radius > 0.0f;
-    distance = view->planes[2].GetDistance(m_center);
+    GetClipFlags(context).bits.plane1 = distance + m_radius > 0.0f;
+    distance = camera->m_planes[2].GetDistance(m_center);
     outside.bits.plane2 = distance - m_radius > 0.0f;
-    context.m_clipFlags.bits.plane2 = distance + m_radius > 0.0f;
-    distance = view->planes[3].GetDistance(m_center);
+    GetClipFlags(context).bits.plane2 = distance + m_radius > 0.0f;
+    distance = camera->m_planes[3].GetDistance(m_center);
     outside.bits.plane3 = distance - m_radius > 0.0f;
-    context.m_clipFlags.bits.plane3 = distance + m_radius > 0.0f;
-    distance = view->planes[4].GetDistance(m_center);
+    GetClipFlags(context).bits.plane3 = distance + m_radius > 0.0f;
+    distance = camera->m_planes[4].GetDistance(m_center);
     outside.bits.plane4 = distance - m_radius > 0.0f;
-    context.m_clipFlags.bits.plane4 = distance + m_radius > 0.0f;
-    distance = view->planes[5].GetDistance(m_center);
+    GetClipFlags(context).bits.plane4 = distance + m_radius > 0.0f;
+    distance = camera->m_planes[5].GetDistance(m_center);
     outside.bits.plane5 = distance - m_radius > 0.0f;
-    context.m_clipFlags.bits.plane5 = distance + m_radius > 0.0f;
+    GetClipFlags(context).bits.plane5 = distance + m_radius > 0.0f;
     return outside.all == 0;
 }
 

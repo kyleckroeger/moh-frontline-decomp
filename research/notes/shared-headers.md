@@ -4316,6 +4316,32 @@ CCoverPoint, CoverPointObjectView and CAIFilterTrack* copies until dA swaps them
   pointer at +0x30, which is CPartBin::m_lists, and "dlSize"/"dl" are the first part's list size and list in the render record.
 - CSpriteBase (bulletfactory, weaponfactory) had no use.
 
+### Single shadows, the animation frames, the script data
+Files that still had a private copy of a class a header defines, now on the header: thrown_obj (CStaticObject, CThrownObject, IMovingSceneNode,
+BSGO_Dummy, MotionKey), light (CLight), sphere (CDrawContext, and CCamera for its "frustum view"), Moh2 (CScreen, CScreenFieldMode), fiber
+(CPlane), devicemgr, destructor_queue, MemoryCardGC; Screen.cpp and light.cpp include the SDK's GX headers.
+- thrown_obj had defined IMovingSceneNode.h's guard to keep its own copy. With CThrownObject.h the unit compiles the type records of
+  BSGO_Basic and BSGO_Dummy, which the linker strips (as in thrownbullet.cpp).
+- CScreen::Wait returns int: Moh2.cpp converts the result to float as a signed number.
+- fiber: CPlane::GetIntersection does return unsigned char (plane_ctor.cpp needs the clrlwi); the caller keeps it in one and tests
+  `hit & (t >= 0 && t <= 1)`.
+- CStaticAnimMesh.h: the private base is proven, the original's type record lists no base.
+- AnimMotFrame.h: AnimMotWeightFrame_t, AnimMotFrameList_t and CharFrame_t. animmorph's frames looked 4 bytes out because its list starts
+  them at +4; all three views agree (+4 the blend weight, +0x44 the compressed data, +0x48 the frame). skelblend's "reference" is AnimFile.h's
+  AnimCompressedData_t and its tables, and AnimSeqFrameList_t is the same record as AnimEmotAnimation_t.
+- ScriptData.h: BSGO_Basic::GetScriptData returns the address of m_health, so the eleven script data views of bsbifunc, player and buddy
+  are the game object's members from there on: one record for the player and one for a soldier.
+- impact_dtor's "user data" is the trigger's MOH_core_Struct (state.team).
+- New too: CCollisionVolume.h, TibLibraryObject.h, MGTriggerObject.h, SysCriticalSection.h.
+Kept private, with what was tried:
+- camera.cpp's CCamera (a CFrustum member). With the member in CCamera.h, player.cpp and Moh2.cpp compile a weak ~CFrustum the original has
+  not; confirmed again on the whole files.
+- world_volume.cpp's dwi::list: its default constructor sets the head's links through a copy of `this` in the body. The header's form leaves 16
+  words in CWorldVolume's constructor, and that body leaves 129 in CWorldObject's and 202 in CScene's. insert(), though, is its push_back
+  with a position. Its CWorldVolume and CCDBObject copies follow from the list.
+- csg_volume.cpp's SClsnContact: the file emits the weak constructor, which the header's in-class one would inline away (4 bytes lost).
+- debug_picker.cpp (CLine3) and volume_query_test.cpp (IVisitor, IVolume) consist of the weak copies themselves.
+
 ## Cleanup run 2, lane dC: EA library headers (2026-12-16)
 
 ### SNDSystem.h: sndgs, the voice record, the system options

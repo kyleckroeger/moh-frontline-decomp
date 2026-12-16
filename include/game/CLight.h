@@ -63,6 +63,10 @@ public:
     inline void UpdateAttenuation();
     inline void UpdateSpot();
     inline void SetRange(float);
+    inline CVector3 UpRow() const;
+    inline CVector3 ForwardRow() const;
+    inline CVector3 RightRow() const;
+    inline CVector3 PositionRow() const;
 
     CLight* m_prev;                             // +0x24
     CLight* m_next;                             // +0x28

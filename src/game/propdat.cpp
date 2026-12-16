@@ -151,11 +151,7 @@ class ShapeFile;
 #include "game/TriggerObject_struct.h"
 
 
-struct MGTriggerObjectView {
-    TriggerObject_struct* waypoint;
-    TriggerObject_struct* mechanic;
-    int field08;
-};
+#include "game/MGTriggerObject.h"
 
 int CreateBSObject(const char*, BSObject**, BSGO_Basic*, TriggerObject_struct*, void**);
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
@@ -168,8 +164,6 @@ void CreateObject(TriggerObject_struct*, int, void*);
 #include "game/CLight.h"
 
 #include "game/CAIFilterGlobal.h"
-
-
 
 void* g_pRawPropertyData;
 unsigned int g_pNumTriggers;
@@ -191,7 +185,6 @@ extern _PropBSPNode* g_pPBSPHead;
 extern BPDLightVolume* g_pLightVolumes;
 extern int g_numPlayerStarts;
 
-extern MGTriggerObjectView g_pMGTriggerObject[32];
 extern int g_playerStartIndices[15];
 extern bool g_takenPlayerStarts[15];
 
@@ -996,7 +989,7 @@ void LoadPropertyData(char* name, bool reload) {
     for (int i = 0; i < 32; i++) {
         g_pMGTriggerObject[i].waypoint = 0;
         g_pMGTriggerObject[i].mechanic = 0;
-        g_pMGTriggerObject[i].field08 = 0;
+        g_pMGTriggerObject[i].unknown08 = 0;
     }
     FindAllMGPointsInBPDFile();
 }

@@ -14,6 +14,7 @@
 #include "game/CAnimMorph.h"
 #include "game/CDrawContext.h"
 #include "game/CAnimMatrixCache.h"
+#include "game/AnimMotFrame.h"
 
 class CDrawContext;
 class CAnimObject;
@@ -38,21 +39,6 @@ extern "C" void AnimInitHeader(AnimObjHdr_t*, short, unsigned short, short);
 __declspec(weak) CAnimMorph* CAnimMorph::AsAnimMorph() {
     return this;
 }
-
-/* inferred: an animation frame: its blend weight (+8) and morph data (+76: a byte-swapped
-   count, then that many byte-swapped entries) */
-struct AnimMotFrame_t {
-    unsigned char unknown00[8];
-    float weight;
-    unsigned char unknown0c[64];
-    unsigned short* morph;
-};
-
-/* inferred: the frame list starts with its frame count */
-struct AnimMotFrameList_t {
-    unsigned short count;
-    AnimMotFrame_t frames[1];
-};
 
 /* inferred: swaps a short's two bytes through a byte view (the morph data
    is stored in the other byte order) */
@@ -87,11 +73,11 @@ inline void DecodeMorphFrame(float* weights, unsigned short* data) {
     }
 }
 
-inline void CompositeFrame(float* weights, AnimMotFrame_t* f) {
+inline void CompositeFrame(float* weights, AnimMotWeightFrame_t* f) {
     float frame[64];
-    DecodeMorphFrame(frame, f->morph);
+    DecodeMorphFrame(frame, (unsigned short*)f->m_frame);
     float w;
-    float weight = f->weight;
+    float weight = f->m_blendWeight;
     int j = 64;
     float* in = frame;
     float* out = weights;
@@ -104,18 +90,18 @@ inline void CompositeFrame(float* weights, AnimMotFrame_t* f) {
 }
 
 static void LLCharObjCompositeMorph(float* weights, AnimMotFrameList_t* list) {
-    unsigned int count = list->count;
+    unsigned int count = list->m_count;
     if (count == 0)
         return;
-    DecodeMorphFrame(weights, list->frames[0].morph);
+    DecodeMorphFrame(weights, (unsigned short*)list->m_frames[0].m_frame);
     for (int i = 1; i < count; i++)
-        CompositeFrame(weights, &list->frames[i]);
+        CompositeFrame(weights, &list->m_frames[i]);
 }
 extern CAnimMatrixCache g_animMorphCache;
 
 void CAnimMorph::UpdateAnimation(float time) {
     CAnimated::UpdateAnimation(time);
-    if (((AnimMotFrameList_t*)m_weightList)->count) {
+    if (((AnimMotFrameList_t*)m_weightList)->m_count) {
         LLCharObjCompositeMorph(m_morph.weights, (AnimMotFrameList_t*)m_weightList);
         DMRenderSetFlags(&m_render, 1);
         m_weightsSet = true;

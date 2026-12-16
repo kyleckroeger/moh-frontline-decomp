@@ -51,34 +51,43 @@
       "address": "0x8000d784",
       "size": 120,
       "type": 1,
-      "linked_offset": 16,
-      "linked_size": 136
+      "linked_offset": 8,
+      "linked_size": 128
     },
     {
       "name": "extabindex",
       "address": "0x80014738",
       "size": 180,
       "type": 1,
-      "linked_offset": 24,
-      "linked_size": 204
+      "linked_offset": 12,
+      "linked_size": 192
     },
     {
       "name": ".rodata",
       "address": "0x80177660",
       "size": 102,
-      "type": 1
+      "type": 1,
+      "linked_size": 127,
+      "stripped_objects": [
+        "@754",
+        "@756"
+      ]
     },
     {
       "name": ".data",
       "address": "0x80188938",
       "size": 552,
-      "type": 1
+      "type": 1,
+      "linked_offset": 0,
+      "linked_size": 592
     },
     {
       "name": ".sdata",
       "address": "0x8034e080",
       "size": 56,
-      "type": 1
+      "type": 1,
+      "linked_offset": 0,
+      "linked_size": 72
     },
     {
       "name": ".sdata2",
@@ -256,6 +265,7 @@
     "CommitPathMotionUpdate__13CStaticObjectFv": "0x800b031c",
     "CommitScriptMotionUpdate__13CStaticObjectFv": "0x800b03b8",
     "DeleteSpecialThrownObject__FP13CThrownObject": "0x8003eb40",
+    "Destroy__10BSGO_BasicFv": "0x8003c30c",
     "EnterLightVolume__13CStaticObjectFP14BPDLightVolume": "0x800af9f8",
     "ExcludeCollision__6CSceneFRC10ISceneNodeRC10ISceneNodei": "0x800db778",
     "ExitLightVolume__13CStaticObjectFP14BPDLightVolume": "0x800af9d4",
@@ -265,14 +275,18 @@
     "GetAIDoodad__10ISceneNodeFv": "0x8001b040",
     "GetAttachedLight__13CStaticObjectCFv": "0x800972a4",
     "GetCollisionId__13CStaticObjectCFv": "0x800afbf8",
+    "GetEmbeddedHitReactionInfo__10BSGO_BasicFv": "0x800290a8",
     "GetExtents__7IVolumeCFR8CVector3R8CVector3": "0x8001c134",
     "GetForward__13CStaticObjectCFR8CVector3": "0x800afb60",
     "GetLightVolume__13CStaticObjectFv": "0x800af9b0",
     "GetLocalBoundingVolume__13CStaticObjectCFQ210ISceneNode11EVolumeType": "0x800b1c14",
     "GetMatrix__11CQuaternionCFR7CMatrix": "0x80091c9c",
     "GetPosition__13CStaticObjectCFR8CVector3": "0x800afba8",
+    "GetProximityData__10BSGO_DummyFv": "0x80040b04",
     "GetRadius__10CVolSphereCFv": "0x800cba28",
     "GetRightward__13CStaticObjectCFR8CVector3": "0x800afb84",
+    "GetSceneNode__10BSGO_DummyFv": "0x80040afc",
+    "GetScriptData__10BSGO_BasicFv": "0x800206bc",
     "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
     "GetScriptObject__13CStaticObjectCFv": "0x8001f824",
     "GetSoundIndex__12CSurfaceTypeFi": "0x8001bfe0",
@@ -372,7 +386,10 @@
     "GetAIDoodad__10ISceneNodeCFv",
     "GetAIDoodad__10ISceneNodeFv",
     "GetAttachedLight__13CStaticObjectCFv",
+    "GetEmbeddedHitReactionInfo__10BSGO_BasicFv",
     "GetExtents__7IVolumeCFR8CVector3R8CVector3",
+    "GetProximityData__10BSGO_DummyFv",
+    "GetSceneNode__10BSGO_DummyFv",
     "GetScriptObject__10ISceneNodeCFv",
     "GetScriptObject__13CStaticObjectCFv",
     "GetWorldLinearVelocity__16IMovingSceneNodeCFv",
@@ -387,11 +404,11 @@
     "Roll__16IMovingSceneNodeFf",
     "Rotate__16IMovingSceneNodeF8CVector3f",
     "SetCollisionId__13CStaticObjectF7EClsnId",
-    "SetScript__13CStaticObjectFP8BSObject",
     "Transform__16IMovingSceneNodeFRC7CMatrix",
     "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix",
     "TriggerScriptEvent__13CStaticObjectFiPvb",
     "UpdateAI__10ISceneNodeFf",
-    "Yaw__16IMovingSceneNodeFf"
+    "Yaw__16IMovingSceneNodeFf",
+    "__vt__10BSGO_Dummy"
   ]
 }

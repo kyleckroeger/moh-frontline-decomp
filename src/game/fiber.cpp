@@ -36,11 +36,6 @@ class CCSGVolume;
 /* file-private views (inferred) */
 #include "game/CVector3.h"
 
-
-
-
-
-
 #include "game/CMatrix.h"
 
 
@@ -55,13 +50,7 @@ class IVolume;
 #include "game/CCollision.h"
 
 
-class CPlane {
-public:
-    bool GetIntersection(const CLine3&, float&, CVector3*) const;
-
-    CVector3 m_normal;
-    float m_d;
-};
+#include "game/CPlane.h"
 
 #include "game/IVolume.h"
 
@@ -298,11 +287,8 @@ int CVolFiber::TestCollision(const CPlane& plane, CCollision& collision, bool re
     collision.m_scaleTime = 1;
     float t;
     CVector3 point;
-    bool hit = plane.GetIntersection(m_line, t, &point);
-    bool inRange = false;
-    if (t >= 0.0f && t <= 1.0f)
-        inRange = true;
-    hit &= inRange;
+    unsigned char hit = plane.GetIntersection(m_line, t, &point);
+    hit = hit & (t >= 0.0f && t <= 1.0f);
     if (!hit) {
         if (record && collision.m_result < 1)
             collision.m_result = 1;

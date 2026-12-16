@@ -26,16 +26,6 @@
 
 #include "game/CVector3.h"
 
-
-
-
-
-
-
-
-
-
-
 #include "game/CPlayerObject.h"
 #include "game/CScene.h"
 
@@ -56,8 +46,6 @@ bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 #include "game/CQuaternion.h"
 
-
-
 /* inferred: the volumes' virtual slots used here (TransformedCopy +0x10, GetExtents +0x48) */
 #include "game/IVolume.h"
 
@@ -72,12 +60,7 @@ class CHierObject;
 #include "game/StaticMeshFile.h"
 
 #include "game/CStaticMesh.h"
-
-class CStaticAnimMesh {
-public:
-    int numFrames() const;
-    int ticksPerFrame() const;
-};
+#include "game/CStaticAnimMesh.h"
 
 #include "game/MotionData.h"
 
@@ -87,16 +70,10 @@ public:
 
 #include "game/CCollision.h"
 
-
-
-
 #include "game/CAttachableObject.h"
 
 
 #include "game/CStaticObjectFactory.h"
-
-
-
 
 #include "game/CHierObject.h"
 CHierObject::CHierObject() {

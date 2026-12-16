@@ -39,6 +39,7 @@
 #include "game/CUcodeRenderBin.h"
 #include "game/CMSHMatBin.h"
 #include "game/CStaticMesh.h"
+#include "game/CStaticAnimMesh.h"
 #include "game/StaticMeshFile.h"
 #include "game/ShapeFile.h"
 #include "game/GamePtr32.h"
@@ -81,22 +82,6 @@ template <class T> __declspec(weak) void offsetPtr(T*& pointer, int base) {
     if (pointer)
         pointer = GAME_FROM_ADDR32(T, GAME_ADDR32(pointer) + base);
 }
-
-/* The base is private: the original's RTTI record for CStaticAnimMesh lists no base class
-   (__RTTI__15CStaticAnimMesh = name, 0), which CW writes for a private base (tried: a public base gives a base list). */
-class CStaticAnimMesh : private CStaticMesh {
-public:
-    virtual ~CStaticAnimMesh();
-    virtual void Draw(CDrawContext&, int);
-
-    int ticksPerFrame() const;
-    int numFrames() const;
-    void Init(void*, bool);
-    void Relocate(int base);
-
-    SAnimMeshData* m_data;
-};
-
 
 /* inferred: a dynamic light object (position through slot +64) */
 class DynamicLightView {
@@ -282,8 +267,6 @@ static inline void BuildDL(MSHDisplayList* list) {
     WriteVCD(list, p);
     FinishDL(list, p);
 }
-
-
 
 // The functions follow in reverse image order (deferred inlining emits them in reverse).
 

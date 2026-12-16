@@ -25,12 +25,6 @@ extern CMatrixStack* g_matStack;
 
 #include "game/DMRender.h"
 
-struct CharOrient3_t {
-    short a;
-    short b;
-    short c;
-};
-
 /* inferred: one synthesized bone: the bone, its parent and the blend (4.12) */
 struct DMSynthEntry {
     unsigned char bone;
@@ -38,15 +32,7 @@ struct DMSynthEntry {
     unsigned short t;
 };
 
-/* inferred: the frame's position, turn and orientations */
-struct CharFrame_t {
-    unsigned char unknown00[8];
-    CVector3 position;
-    unsigned char unknown18[16];
-    int turn;
-    unsigned char unknown2c[12];
-    CharOrient3_t* orients;
-};
+#include "game/AnimMotFrame.h"
 
 inline CMatrix& CMatrixStack::Current() {
     return m_stack[m_index];
@@ -202,13 +188,13 @@ void DMClusterSkelTraverseHeirarchy(CharOrient3_t* orient, CharSkel_t* skeleton,
 void DMClusterSkelTraverse(CharFrame_t* frame, CharSkel_t* skeleton, CMatrix* matrices, CVector3* a, CVector3* b) {
     _dmeshStack->SetCurrent();
     _dmeshStack->Reset();
-    int turn = frame->turn >> 8;
-    _dmeshStack->PreTranslate(frame->position);
+    int turn = frame->m_rot >> 8;
+    _dmeshStack->PreTranslate(frame->m_pos);
     _dmeshStack->RotateY(0.0f);
     CMatrixStack* stack = _dmeshStack;
     stack->RotateZ(6.2831855f * turn / 65536.0f);
     _dmeshStack->RotateX(0.0f);
-    DMClusterSkelTraverseHeirarchy(frame->orients, skeleton, matrices, a, b);
+    DMClusterSkelTraverseHeirarchy(frame->m_orients, skeleton, matrices, a, b);
     g_matStack->SetCurrent();
 }
 

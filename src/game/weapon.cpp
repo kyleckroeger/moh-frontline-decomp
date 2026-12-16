@@ -80,7 +80,7 @@ void PlayScriptedSound(ISceneNode*, CVector3, const CSoundTable::SSoundParms&, i
 #include "game/Cheats.h"
 
 /* the sound event */
-struct WeaponSoundEvent {
+struct WeaponSoundRecord {
     int type;
     int sound;
     int unknown08;
@@ -327,7 +327,7 @@ void CWeapon::Update(float elapsed, bool paused) {
 void CWeapon::FireBullet() {
     CBullet* bullet = 0;
     CMatrix rotation;
-    WeaponSoundEvent event;
+    WeaponSoundRecord event;
     CVector3 start;
     CVector3 direction;
     CVector3 axis;

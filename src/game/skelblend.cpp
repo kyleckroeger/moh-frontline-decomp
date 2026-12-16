@@ -64,51 +64,7 @@ struct SkelFrameHeader_t {
     unsigned char data[1];
 };
 
-/* inferred: the base pose (triples after a short) and the delta groups
-   (a count, then start/length byte pairs) */
-struct SkelFrameRef_t {
-    int unknown00;
-    short* base;
-    unsigned short* groups;
-};
-
-struct CharFrame_t {
-    int m_count;
-    int unknown04;
-    float m_position[3];
-    int unknown14;
-    float m_rotation[3];
-    int unknown24;
-    int m_angle;
-    int m_bend[3];
-    short* m_values;
-    int unknown3c;
-    short m_storage[80 * 3];
-} __attribute__((aligned(16)));
-
-struct AnimMotWeightFrame_t {
-    int unknown00;
-    float m_weight;
-    unsigned char m_flags;
-    unsigned char unknown09[3];
-    int m_angle;
-    float m_position[3];
-    int unknown1c;
-    float m_rotation[3];
-    int unknown2c;
-    int m_bend[3];
-    unsigned char unknown3c[8];
-    SkelFrameRef_t* m_ref;
-    SkelFrameHeader_t* m_header;
-    int unknown4c;
-};
-
-/* inferred: the count, then the weighted frames */
-struct AnimMotFrameList_t {
-    unsigned short m_count;
-    unsigned char unknown02[6];
-    AnimMotWeightFrame_t m_frames[1];
-};
+#include "game/AnimMotFrame.h"
 
 extern "C" void OrientLerpAngle(int*, int, int, float);
 /* inferred: stores the frame's bone count and hands it back */
@@ -132,19 +88,19 @@ extern "C" void BlendSkelFrames(CharFrame_t* out, AnimMotFrameList_t* list) {
     count = list->m_count;
     if (count == 0)
         return;
-    frame.m_values = frame.m_storage;
+    frame.m_orients = frame.m_storage;
     _unpack_skel_frame(out, &list->m_frames[0]);
     for (i = 1; i < count; i++) {
-        weight = list->m_frames[i].m_weight;
+        weight = list->m_frames[i].m_blendWeight;
         _unpack_skel_frame(&frame, &list->m_frames[i]);
-        x = out->m_position[0];
-        y = out->m_position[1];
-        z = out->m_position[2];
-        out->m_position[0] = weight * (frame.m_position[0] - x) + x;
-        out->m_position[1] = weight * (frame.m_position[1] - y) + y;
-        out->m_position[2] = weight * (frame.m_position[2] - z) + z;
+        x = out->m_pos.d.v[0];
+        y = out->m_pos.d.v[1];
+        z = out->m_pos.d.v[2];
+        out->m_pos.d.v[0] = weight * (frame.m_pos.d.v[0] - x) + x;
+        out->m_pos.d.v[1] = weight * (frame.m_pos.d.v[1] - y) + y;
+        out->m_pos.d.v[2] = weight * (frame.m_pos.d.v[2] - z) + z;
         BlendValues(out, &frame, weight);
-        OrientLerpAngle(&out->m_angle, frame.m_angle, out->m_angle, weight);
+        OrientLerpAngle(&out->m_rot, frame.m_rot, out->m_rot, weight);
     }
 }
 
@@ -156,9 +112,9 @@ static void _unpack_skel_frame(CharFrame_t* frame, AnimMotWeightFrame_t* weight)
     SkelShorts_t delta;
     SkelSwapShort_t height;
     SkelSwapShort_t angle;
-    SkelFrameHeader_t* header = weight->m_header;
+    SkelFrameHeader_t* header = (SkelFrameHeader_t*)weight->m_frame;
     unsigned int flags = weight->m_flags;
-    SkelFrameRef_t* ref = weight->m_ref;
+    AnimCompressedData_t* ref = weight->m_data;
     unsigned int n = 0;
     unsigned char noangle = flags & 2;
     unsigned char noposition = flags & 4;
@@ -185,77 +141,77 @@ static void _unpack_skel_frame(CharFrame_t* frame, AnimMotWeightFrame_t* weight)
         count = 80;
     data = header->data;
     if (noposition) {
-        frame->m_position[0] = 0.0f;
-        frame->m_position[1] = 0.0f;
-        frame->m_position[2] = 0.0f;
-        weight->m_position[0] = position.v[0] / 4096.0f * (mirrored ? -1 : 1);
-        weight->m_position[1] = position.v[1] / 4096.0f;
+        frame->m_pos.d.v[0] = 0.0f;
+        frame->m_pos.d.v[1] = 0.0f;
+        frame->m_pos.d.v[2] = 0.0f;
+        weight->m_pos.d.v[0] = position.v[0] / 4096.0f * (mirrored ? -1 : 1);
+        weight->m_pos.d.v[1] = position.v[1] / 4096.0f;
     } else {
         float y = position.v[1] / 4096.0f;
-        frame->m_position[0] = position.v[0] / 4096.0f * (mirrored ? -1 : 1);
-        frame->m_position[1] = y;
-        frame->m_position[2] = 0.0f;
+        frame->m_pos.d.v[0] = position.v[0] / 4096.0f * (mirrored ? -1 : 1);
+        frame->m_pos.d.v[1] = y;
+        frame->m_pos.d.v[2] = 0.0f;
     }
     if (noheight) {
-        weight->m_position[2] = position.v[2] / 4096.0f;
-        frame->m_position[2] = height.value / 4096.0f;
+        weight->m_pos.d.v[2] = position.v[2] / 4096.0f;
+        frame->m_pos.d.v[2] = height.value / 4096.0f;
     } else {
-        frame->m_position[2] = (position.v[2] + height.value) / 4096.0f;
+        frame->m_pos.d.v[2] = (position.v[2] + height.value) / 4096.0f;
     }
     if (hasbend) {
-        weight->m_bend[0] = bend.v[0] << 8;
-        weight->m_bend[1] = bend.v[1] << 8;
-        weight->m_bend[2] = bend.v[2] << 8;
-        weight->m_rotation[0] = rotation.v[0] / 4096.0f;
-        weight->m_rotation[1] = rotation.v[1] / 4096.0f;
-        weight->m_rotation[2] = rotation.v[2] / 4096.0f;
+        weight->m_orient.x = bend.v[0] << 8;
+        weight->m_orient.y = bend.v[1] << 8;
+        weight->m_orient.z = bend.v[2] << 8;
+        weight->m_floatPos.d.v[0] = rotation.v[0] / 4096.0f;
+        weight->m_floatPos.d.v[1] = rotation.v[1] / 4096.0f;
+        weight->m_floatPos.d.v[2] = rotation.v[2] / 4096.0f;
     } else {
-        weight->m_bend[2] = 0;
-        weight->m_bend[1] = 0;
-        weight->m_bend[0] = 0;
-        weight->m_rotation[0] = 0.0f;
-        weight->m_rotation[1] = 0.0f;
-        weight->m_rotation[2] = 0.0f;
+        weight->m_orient.z = 0;
+        weight->m_orient.y = 0;
+        weight->m_orient.x = 0;
+        weight->m_floatPos.d.v[0] = 0.0f;
+        weight->m_floatPos.d.v[1] = 0.0f;
+        weight->m_floatPos.d.v[2] = 0.0f;
     }
-    frame->m_values[0] = 0;
-    frame->m_values[1] = 0;
-    frame->m_values[2] = 0;
+    frame->m_orients[0].a = 0;
+    frame->m_orients[0].b = 0;
+    frame->m_orients[0].c = 0;
     for (i = 1; i < count; i++) {
-        value = *(SkelShorts_t*)(ref->base + i * 3 + 1);
+        value = *(SkelShorts_t*)&ref->table->entries[i];
         value.EndianSwap();
-        frame->m_values[i * 3] = value.v[0];
-        frame->m_values[i * 3 + 1] = value.v[1];
-        frame->m_values[i * 3 + 2] = value.v[2];
+        frame->m_orients[i].a = value.v[0];
+        frame->m_orients[i].b = value.v[1];
+        frame->m_orients[i].c = value.v[2];
     }
-    for (g = 0; g < ref->groups[0]; g++) {
-        j = ((unsigned char*)ref->groups)[g * 2 + 2];
-        unsigned int end = j + ((unsigned char*)ref->groups)[g * 2 + 3];
+    for (g = 0; g < ref->pairs->count; g++) {
+        j = ref->pairs->entries[g].a;
+        unsigned int end = j + ref->pairs->entries[g].b;
 
         for (; j < end; j++) {
             delta = ((SkelShorts_t*)data)[n];
             delta.EndianSwap();
-            frame->m_values[j * 3] += delta.v[0];
-            frame->m_values[j * 3 + 1] += delta.v[1];
-            frame->m_values[j * 3 + 2] += delta.v[2];
+            frame->m_orients[j].a += delta.v[0];
+            frame->m_orients[j].b += delta.v[1];
+            frame->m_orients[j].c += delta.v[2];
             n++;
         }
     }
     if (noangle) {
-        weight->m_angle = angle.value << 8;
-        frame->m_angle = 0;
+        weight->m_rot = angle.value << 8;
+        frame->m_rot = 0;
     } else {
-        frame->m_angle = -angle.value << 8;
+        frame->m_rot = -angle.value << 8;
     }
-    frame->m_rotation[0] = rotation.v[0] / 4096.0f;
-    frame->m_rotation[1] = rotation.v[1] / 4096.0f;
-    frame->m_rotation[2] = rotation.v[2] / 4096.0f;
+    frame->m_floatPos.d.v[0] = rotation.v[0] / 4096.0f;
+    frame->m_floatPos.d.v[1] = rotation.v[1] / 4096.0f;
+    frame->m_floatPos.d.v[2] = rotation.v[2] / 4096.0f;
     {
         int sign = mirrored ? -1 : 1;
-        frame->m_rotation[0] = sign * frame->m_rotation[0];
+        frame->m_floatPos.d.v[0] = sign * frame->m_floatPos.d.v[0];
     }
-    frame->m_bend[0] = bend.v[0] << 8;
-    frame->m_bend[1] = (bend.v[1] * (mirrored ? -1 : 1)) << 8;
-    frame->m_bend[2] = (bend.v[2] * (mirrored ? -1 : 1)) << 8;
+    frame->m_floatOrient[0] = bend.v[0] << 8;
+    frame->m_floatOrient[1] = (bend.v[1] * (mirrored ? -1 : 1)) << 8;
+    frame->m_floatOrient[2] = (bend.v[2] * (mirrored ? -1 : 1)) << 8;
 }
 
 // Inferred: moves each bone's values towards the frame's by the weight. BlendSkelFrames expands it; its constants stand
@@ -263,17 +219,17 @@ static void _unpack_skel_frame(CharFrame_t* frame, AnimMotWeightFrame_t* weight)
 void BlendValues(CharFrame_t* out, CharFrame_t* frame, float weight) {
     int count;
     int fixed;
-    short* from;
-    short* to;
+    CharOrient3_t* from;
+    CharOrient3_t* to;
     fixed = (int)(4095.0f * weight);
     count = out->m_count;
-    from = frame->m_values;
-    to = out->m_values;
+    from = frame->m_orients;
+    to = out->m_orients;
     for (int j = count; j != 0; j--) {
-        to[0] = to[0] + ((short)(from[0] - to[0]) * fixed >> 12);
-        to[1] = to[1] + ((short)(from[1] - to[1]) * fixed >> 12);
-        to[2] = to[2] + ((short)(from[2] - to[2]) * fixed >> 12);
-        to += 3;
-        from += 3;
+        to->a = to->a + ((short)(from->a - to->a) * fixed >> 12);
+        to->b = to->b + ((short)(from->b - to->b) * fixed >> 12);
+        to->c = to->c + ((short)(from->c - to->c) * fixed >> 12);
+        to++;
+        from++;
     }
 }

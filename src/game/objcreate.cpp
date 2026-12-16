@@ -63,17 +63,7 @@ extern "C" void* memset(void*, int, unsigned long);
 enum EDumpType {};
 enum DWI_ATTACHMENT_CRC_ENUM {};
 
-/* a collision volume's scene node (collisionvolume.cpp defines it): reduced to what is used here */
-class CCollisionVolume : public ISceneNode {
-public:
-    virtual void MarkForDestruction(int);   // the key function (collisionvolume.cpp has the table)
-    CCollisionVolume();
-    void Init(IVolume*, CMatrix*, EClsnId);
-    virtual void SetScript(BSObject*);
-
-    unsigned char unknown24[84];
-    BSObject* m_script;                     // +0x78
-};
+#include "game/CCollisionVolume.h"
 
 extern CScene g_scene;
 extern CPlayerObject* g_pPlayers[4];

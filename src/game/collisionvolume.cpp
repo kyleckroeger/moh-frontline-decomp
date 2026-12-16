@@ -78,40 +78,7 @@ public:
     virtual void GetExtents(CVector3&, CVector3&) const;
 };
 
-class CCollisionVolume : public ISceneNode {
-public:
-    virtual void MarkForDestruction(int);
-    virtual ~CCollisionVolume();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual IVolume* GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
-    virtual IVolume* GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId);
-    virtual BSObject* GetScriptObject() const;
-    virtual void HandleBulletCollision(CBullet*, const CCollision&);
-    virtual CCollisionVolume* AsCollisionVolume();
-    virtual const CCollisionVolume* AsCollisionVolume() const;
-    virtual void SetScript(BSObject* script) { m_script = script; }
-    CCollisionVolume();
-    void Init(IVolume*, CMatrix*, EClsnId);
-
-    CVector3 GetUp() const { return m_tm.up; }
-    CVector3 GetFwd() const { return m_tm.front; }
-    CVector3 GetRight() const { return m_tm.right; }
-    CVector3 GetPos() const { return m_tm.pos; }
-
-    unsigned char unknown24[12];
-    CMatrix m_tm;
-    IVolume* m_volume;
-    EClsnId m_collisionId;
-    BSObject* m_script;
-};
+#include "game/CCollisionVolume.h"
 
 CCollisionVolume::CCollisionVolume() {
     m_volume = 0;

@@ -1,10 +1,7 @@
-// EA system module start-up and shutdown. Only the size of the critical
-// section object (36 bytes) is established.
+// EA system module start-up and shutdown.
 struct SysInitParms_t;
 
-struct SysCriticalSectionView {
-    unsigned char unknown00[36];
-};
+#include "game/SysCriticalSection.h"
 
 int SysInitDependent(const SysInitParms_t*);
 int SysShutdownDependent();

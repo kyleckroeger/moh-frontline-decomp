@@ -18,6 +18,7 @@
 #define GAME_ANIMRUNTIME_H
 
 #include "game/CVector3.h"
+#include "game/GamePtr32.h"
 
 // The weight's parameter blocks (animwgt): which one is in use depends on the type.
 struct AnimWgtLinearParams_t {
@@ -46,7 +47,8 @@ struct AnimWgtInfo_t {
 
 struct AnimSeqFrameList_t {
     unsigned char framerate;
-    unsigned char field01[7];
+    unsigned char field01[3];
+    GAME_PTR32(unsigned char) data;     // the compressed frames: this is AnimFile.h's AnimEmotAnimation_t
     unsigned short opcodes[1];
 };
 

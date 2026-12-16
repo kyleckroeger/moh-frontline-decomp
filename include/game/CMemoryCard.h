@@ -47,7 +47,11 @@ public:
 
     unsigned char unknown00000[4];
     int m_slot;                             // +0x4
-    unsigned char m_fileInfo[20];           // +0x8: the SDK's CARDFileInfo
+#ifdef _DOLPHIN_CARD_H_
+    CARDFileInfo m_fileInfo;                // +0x8
+#else
+    unsigned char m_fileInfo[20];
+#endif
     unsigned long m_sectorSize;             // +0x1c
     unsigned short m_saveGameIndex;
     unsigned short m_lastSaveGame;

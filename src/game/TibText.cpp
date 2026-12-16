@@ -53,12 +53,7 @@ struct TibTextGraphicDataT {
     short height;
 };
 
-class TibLibraryObject {
-public:
-    unsigned char unknown00[28];
-
-    virtual ~TibLibraryObject();
-};
+#include "game/TibLibraryObject.h"
 
 #include "game/ScreenExport.h"
 

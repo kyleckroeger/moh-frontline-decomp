@@ -34,6 +34,7 @@ extern "C" void* bsearch(const void*, const void*, unsigned long, unsigned long,
 #include "game/PlacementNew.h"
 class CDrawContext;
 #include "game/CStaticMesh.h"
+#include "game/CStaticAnimMesh.h"
 
 
 class CStaticObject;
@@ -65,19 +66,6 @@ struct MESHSLOTVIEW {
     int m_index;
     unsigned char m_mesh[16];
 };
-
-class CStaticAnimMesh : public CStaticMesh {
-public:
-    CStaticAnimMesh() { m_anim = 0; }
-    virtual ~CStaticAnimMesh();
-    virtual void Draw(CDrawContext&, int);
-    void Init(void*, bool);
-    int numFrames() const;
-    int ticksPerFrame() const;
-
-    void* m_anim;
-};
-
 
 struct StaticObjectTemplate {
     CStaticMesh* GetMesh() { if (m_meshSlot.m_index >= 0) return (CStaticMesh*)m_meshSlot.m_mesh; return 0; }

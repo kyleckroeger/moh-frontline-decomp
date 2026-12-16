@@ -17,55 +17,15 @@
 // as minimal stubs (empty bodies) solely so that the block holds those names
 // in their places. The build discards them again (`linker_stripped` in the
 // manifest).
-typedef unsigned short u16;
-typedef unsigned long u32;
-typedef unsigned char u8;
+
+extern "C" int sprintf(char*, const char*, ...);  // before the SDK headers, whose stdio.h declares it as C++
+
+#include <dolphin/gx.h>
+#include <dolphin/vi.h>
 
 #include "game/CScreen.h"
 
-
-
-
-struct GXColor {
-    unsigned char r;
-    unsigned char g;
-    unsigned char b;
-    unsigned char a;
-};
-
-
-
-extern "C" {
-extern GXRenderModeObj GXNtsc480IntDf;
-void GXAdjustForOverscan(GXRenderModeObj*, GXRenderModeObj*, u16, u16);
-void VIConfigure(GXRenderModeObj*);
-void* GXInit(void*, u32);
-void GXSetViewport(float, float, float, float, float, float);
-void GXSetViewportJitter(float, float, float, float, float, float, unsigned long);
-void GXSetScissor(u32, u32, u32, u32);
-float GXGetYScaleFactor(u16, u16);
-u32 GXSetDispCopyYScale(float);
-void GXSetDispCopySrc(u16, u16, u16, u16);
-void GXSetDispCopyDst(u16, u16);
-void GXSetCopyFilter(u8, u8 (*)[2], u8, u8*);
-void GXSetPixelFmt(int, int);
-void GXCopyDisp(void*, int);
-void GXSetDispCopyGamma(int);
-void VISetNextFrameBuffer(void*);
-void VIFlush();
-void VIWaitForRetrace();
-unsigned long VIGetNextField();
-void GXInvalidateVtxCache();
-void GXSetColorUpdate(int);
-void GXSetZMode(int, int, int);
-void GXSetCopyClear(GXColor, unsigned long);
-void GXDrawDone();
-void VISetBlack(int);
-void VIInit(void);
-void* VISetPreRetraceCallback(void (*)(unsigned long));
-int sprintf(char*, const char*, ...);
-void MEM_free(void*);
-}
+extern "C" void MEM_free(void*);
 void* DWI_allocalign(const char*, int, int, int);
 void* DWI_alloc(const char*, int, int);
 void DebugMsg(const char*, ...);
@@ -78,8 +38,6 @@ int File_Write(int, void*, int);
 int File_Close(int);
 
 #include "game/CFader.h"
-
-
 
 #include "game/CVector3.h"
 
@@ -126,11 +84,6 @@ static unsigned long g_WaitFrameNum;
 static volatile bool g_bSwap;
 static bool g_bReady;
 static bool g_bCapture;
-
-
-
-
-
 
 /* Stubs of classes the original linker removed (see the top of the file). */
 class CScreenFrameMode : public CScreen {
@@ -200,11 +153,11 @@ CScreen* CScreen::SetCurrent() {
     GXSetDispCopyDst(m_mode->fbWidth, lines);
     GXSetCopyFilter(m_mode->aa, m_mode->sample_pattern, 1, m_mode->vfilter);
     if (m_mode->aa)
-        GXSetPixelFmt(2, 0);
+        GXSetPixelFmt(GX_PF_RGB565_Z16, GX_ZC_LINEAR);
     else
-        GXSetPixelFmt(0, 0);
-    GXCopyDisp(m_copyBuffer, 1);
-    GXSetDispCopyGamma(0);
+        GXSetPixelFmt(GX_PF_RGB8_Z24, GX_ZC_LINEAR);
+    GXCopyDisp(m_copyBuffer, GX_TRUE);
+    GXSetDispCopyGamma(GX_GM_1_0);
     VISetNextFrameBuffer(m_frameBuffer0);
     m_copyBuffer = m_frameBuffer1;
     VIFlush();
@@ -220,11 +173,11 @@ CScreen* CScreen::SetCurrent() {
 }
 
 bool CScreen::Flip() {
-    GXSetZMode(1, 3, 1);
+    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
     GXSetColorUpdate(m_clear != 0);
     GXColor color = {m_clearColor.r, m_clearColor.g, m_clearColor.b, 0};
     GXSetCopyClear(color, 0xffffff);
-    GXCopyDisp(m_copyBuffer, 1);
+    GXCopyDisp(m_copyBuffer, GX_TRUE);
     GXDrawDone();
     VISetNextFrameBuffer(m_copyBuffer);
     static bool DemoFirstFrame = true;
@@ -237,7 +190,7 @@ bool CScreen::Flip() {
     return false;
 }
 
-unsigned long CScreen::Wait() {
+int CScreen::Wait() {
     while (g_bSwap == 1) {
     }
     unsigned long frames = g_FrameNum - g_WaitFrameNum;
@@ -317,7 +270,7 @@ CRect* CScreen::GetClearRect() {
 }
 
 void CScreen::Clear() {
-    GXCopyDisp(m_copyBuffer, 1);
+    GXCopyDisp(m_copyBuffer, GX_TRUE);
 }
 
 void CScreen::PutDisp() {

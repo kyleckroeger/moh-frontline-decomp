@@ -54,7 +54,10 @@
       "linked_offset": 0,
       "linked_size": 148,
       "stripped_objects": [
-        "@211"
+        "@210",
+        "@296",
+        "@300",
+        "@306"
       ]
     },
     {
@@ -65,7 +68,10 @@
       "linked_offset": 0,
       "linked_size": 192,
       "stripped_objects": [
-        "@212"
+        "@211",
+        "@297",
+        "@301",
+        "@307"
       ]
     },
     {
@@ -354,7 +360,6 @@
     "OnCollision__10ISceneNodeFRC10CCollision",
     "SetAttachedLight__10ISceneNodeFP6CLight8CVector3",
     "SetCollisionId__10ISceneNodeF7EClsnId",
-    "SetScript__16CCollisionVolumeFP8BSObject",
     "TriggerScriptEvent__10ISceneNodeFiPvb",
     "UpdateAI__10ISceneNodeFf",
     "__dt__10ISceneNodeFv",

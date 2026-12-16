@@ -19,6 +19,7 @@
 // InternalFont is the original data (an FNTG font image).
 
 // Header-defined hash-table primes; every unit that includes the header carries a copy.
+#include "game/CScreen.h"
 #include "game/DwiHashMap.h"
 
 extern "C" unsigned long OSGetTick();
@@ -53,35 +54,6 @@ class CViewport;
 #include "game/CRenderList.h"
 
 
-class CScreen {
-public:
-    static void Init();
-    void Flip();
-    int Wait();
-    void SetClearColor(const CColor&);
-    void SetClear(bool);
-    int GetVSyncs();
-    static void Capture();
-    const CMatrix& GetTMViewToScreen();
-    int GetWidth();
-    int GetHeight();
-    unsigned char unknown000x[40];
-    float m_scaleX;
-    float m_heightScale;
-
-    unsigned char unknown030[224];
-};
-
-enum EScreenWidth {};
-enum EFrameFormat {};
-enum EDepthFormat {};
-class CScreenFieldMode : public CScreen {
-public:
-    CScreenFieldMode(EScreenWidth, EFrameFormat, EDepthFormat);
-    ~CScreenFieldMode();
-    void SetCurrent();
-} __attribute__((aligned(16)));
-
 #include "game/CVector3.h"
 
 
@@ -109,18 +81,10 @@ class IVolume;
 struct BSObject;
 struct BPDLightVolume;
 
-
-
-
-
-
-
 #include "game/ISceneNode.h"
 
 
 #include "game/IMovingSceneNode.h"
-
-
 
 #include "game/CPlane.h"
 
@@ -429,7 +393,7 @@ static void DrawStatusScreen(CSprite* background, CSprite* bar, float progress) 
         {0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0x80808080},
         {0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0x80808080},
     };
-    float scaleX = g_screen.m_scaleX;
+    float scaleX = g_screen.m_widthScale;
     float left = 163.0f * scaleX;
     float top;
     float scaleY = g_screen.m_heightScale;
@@ -629,7 +593,7 @@ static void GameLoop() {
                     g_listWait > 0 ? g_listWait : 0);
     DebugProfTimerPause(4);
     DebugProfTimerResume(2);
-    CDrawContext context(g_camera.m_worldToCamera, g_camera.m_projection, g_viewport.GetTMClipToView(), g_screen.GetTMViewToScreen(), 0);
+    CDrawContext context(g_camera.m_worldToCamera, g_camera.m_projection, g_viewport.GetTMClipToView(), *g_screen.GetTMViewToScreen(), 0);
     static CMatrix ident(true);
     context.m_localToWorld = &ident;
     DebugProfTimerPause(2);

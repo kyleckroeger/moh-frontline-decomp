@@ -148,54 +148,7 @@ static const unsigned char ICON_TEXTURE_DATA[1024] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
-class CMemoryCard {
-public:
-    CMemoryCard();
-    ~CMemoryCard();
-    void Initialize();
-    bool QuerySlot(int);
-    bool OpenSlot(int);
-    bool IsEncodingCorrect(int);
-    bool IsAnyDeviceInPort(int);
-    bool Is8KCard(int);
-    int MountPortIfRequired(int);
-    int GetMaxBlocksOnCard(int);
-    int IsFormated();
-    int GetAvailableMemory();
-    unsigned long GetFilesFree(int);
-    long GetCheckCardStatus();
-    int GetNumSaveGames();
-    bool CreateNewSaveGame(unsigned int*, char*);
-    bool Format();
-    void RewindSaveGameList();
-    int GetNextSaveGame(unsigned int*, unsigned int*, char*);
-    bool IsSaveGamePresent(int);
-    bool DeleteSaveGame(unsigned int);
-    bool DeletePrefFile(int);
-    bool Open(unsigned int, bool);
-    bool Close();
-    bool Read(unsigned char*, unsigned int);
-    bool Write(unsigned char*, unsigned int);
-    bool CreatePrefs();
-    bool SavePrefs(unsigned char*, unsigned int);
-    bool LoadPrefs(unsigned char*, unsigned int);
-    bool ArePrefsPresent();
-    int GetSaveGameOverheadSize(bool);
-    int GetPort();
-
-    unsigned char unknown00000[4];
-    int m_slot;
-    CARDFileInfo m_fileInfo;
-    u32 m_sectorSize;
-    unsigned short m_saveGameIndex;
-    unsigned short m_lastSaveGame;
-    bool m_isSave[127];
-    bool m_seen[127];
-    bool m_mounted[2];
-    unsigned char unknown00124[28];
-    unsigned char m_workArea[81920];
-    char m_name[32];
-};
+#include "game/CMemoryCard.h"
 
 CMemoryCard::CMemoryCard() {
     if (!SysCardInit) {

@@ -16,12 +16,7 @@ extern "C" void MEM_free(void*);
 void DebugMsg(const char*, ...);
 void* DWI_allocalign(const char*, int, int, int);
 
-class IDestructible {
-public:
-    virtual void MarkForDestruction(int);
-    virtual ~IDestructible() {}
-    virtual void Destroy() {}
-};
+#include "game/ISceneNode.h"
 
 #include "game/CDestructorQueue.h"
 

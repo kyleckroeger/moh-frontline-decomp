@@ -40,10 +40,7 @@ struct BSNodeView {
     BSPlacementView* placement;
 };
 
-struct BSStateView {
-    unsigned char unknown00[92];
-    int state;
-};
+#include "game/ScriptData.h"
 
 
 #include "game/BSObject.h"
@@ -186,7 +183,7 @@ inline void DumpBuddyVector(dwi::vector<BuddyInfo>& buddies) {
                 if (placement)
                     index = placement->pathIndex;
             }
-            BSStateView* state = (BSStateView*)object->basic->GetScriptData();
+            SoldierScriptDataView* state = (SoldierScriptDataView*)object->basic->GetScriptData();
             DebugMsg("BUDDY_DEBUG:   Attached=%x[%3d @(%4d,%4d,%4d) %4d] In Slot %d\n", soldier, index, (int)x, (int)y,
                      (int)z, state->state, i);
         }
@@ -206,7 +203,7 @@ inline void DumpReadyBuddies() {
     float z;
     int index;
     int i;
-    BSStateView* state;
+    SoldierScriptDataView* state;
     DebugMsg("BUDDY_DEBUG: Dumping ready list...\n");
     i = 0;
     for (node = g_ready_buddies.begin(); node != g_ready_buddies.end(); ++node) {
@@ -226,7 +223,7 @@ inline void DumpReadyBuddies() {
             if (placement)
                 index = placement->pathIndex;
         }
-        state = (BSStateView*)object->basic->GetScriptData();
+        state = (SoldierScriptDataView*)object->basic->GetScriptData();
         DebugMsg("BUDDY_DEBUG:   Ready=%x[%3d @(%4d,%4d,%4d) %4d] In Slot %d\n", soldier, index, (int)x, (int)y, (int)z,
                  state->state, i);
         i++;
@@ -283,7 +280,7 @@ void BIFunc_UpdateBuddyProgress(int** stack, void*) {
                 if (placement)
                     index = placement->pathIndex;
             }
-            BSStateView* state = (BSStateView*)object->basic->GetScriptData();
+            SoldierScriptDataView* state = (SoldierScriptDataView*)object->basic->GetScriptData();
             DebugMsg("BUDDY_DEBUG: UpdateBuddyProgress Buddy=%x[%3d @(%4d,%4d,%4d) %4d] Checkpoint=%d->%d\n", soldier,
                      index, (int)x, (int)y, (int)z, state->state, it->progress, checkpoint);
             if (it->progress >= checkpoint) {
@@ -352,7 +349,7 @@ void BIFunc_BuddyDied(int** stack, void*) {
                     if (placement)
                         index = placement->pathIndex;
                 }
-                BSStateView* state = (BSStateView*)object->basic->GetScriptData();
+                SoldierScriptDataView* state = (SoldierScriptDataView*)object->basic->GetScriptData();
                 DebugMsg("BUDDY_DEBUG: BuddyDied=%x[%3d @(%4d,%4d,%4d) %4d]\n", soldier, index, (int)x, (int)y, (int)z,
                          state->state);
                 if (g_ready_buddies.m_count > 0) {
@@ -466,7 +463,7 @@ inline void DumpReadyEntry(BuddyInfo& info, int i) {
     int index;
     BSObject* object;
     CSoldierObject* soldier = info.soldier;
-    BSStateView* state;
+    SoldierScriptDataView* state;
     object = soldier->GetScriptObject();
     x = 0.0f;
     y = x;
@@ -482,7 +479,7 @@ inline void DumpReadyEntry(BuddyInfo& info, int i) {
         if (placement)
             index = placement->pathIndex;
     }
-    state = (BSStateView*)object->basic->GetScriptData();
+    state = (SoldierScriptDataView*)object->basic->GetScriptData();
     DebugMsg("BUDDY_DEBUG:   Ready=%x[%3d @(%4d,%4d,%4d) %4d] In Slot %d\n", soldier, index, (int)x, (int)y, (int)z,
              state->state, i);
 }
@@ -519,7 +516,7 @@ void BIFunc_GetInitialBuddyOrders(int** stack, void* caller) {
                 if (placement)
                     index = placement->pathIndex;
             }
-            BSStateView* state = (BSStateView*)object->basic->GetScriptData();
+            SoldierScriptDataView* state = (SoldierScriptDataView*)object->basic->GetScriptData();
             DebugMsg("BUDDY_DEBUG: GetInitialBuddyOrders=%x[%3d @(%4d,%4d,%4d) %4d]\n", soldier, index, (int)x, (int)y,
                      (int)z, state->state);
             GiveBuddyOrdersGI(it);
@@ -539,7 +536,7 @@ inline void DumpBuddyVectorBA(dwi::vector<BuddyInfo>& buddies) {
     BSObject* object;
     CSoldierObject* soldier;
     int i;
-    BSStateView* state;
+    SoldierScriptDataView* state;
     int index;
     DebugMsg("BUDDY_DEBUG: Dumping attached list...\n");
     for (i = 0; i < buddies.m_size; i++) {
@@ -562,7 +559,7 @@ inline void DumpBuddyVectorBA(dwi::vector<BuddyInfo>& buddies) {
                 if (placement)
                     index = placement->pathIndex;
             }
-            state = (BSStateView*)object->basic->GetScriptData();
+            state = (SoldierScriptDataView*)object->basic->GetScriptData();
             DebugMsg("BUDDY_DEBUG:   Attached=%x[%3d @(%4d,%4d,%4d) %4d] In Slot %d\n", soldier, index, (int)x, (int)y,
                      (int)z, state->state, i);
         }
@@ -575,7 +572,7 @@ inline void DumpReadyBuddiesBA() {
     int i;
     BSObject* object;
     CSoldierObject* soldier;
-    BSStateView* state;
+    SoldierScriptDataView* state;
     DebugMsg("BUDDY_DEBUG: Dumping ready list...\n");
     i = 0;
     for (node = g_ready_buddies.begin(); node != g_ready_buddies.end(); ++node) {
@@ -599,7 +596,7 @@ inline void DumpReadyBuddiesBA() {
             if (placement)
                 index = placement->pathIndex;
         }
-        state = (BSStateView*)object->basic->GetScriptData();
+        state = (SoldierScriptDataView*)object->basic->GetScriptData();
         DebugMsg("BUDDY_DEBUG:   Ready=%x[%3d @(%4d,%4d,%4d) %4d] In Slot %d\n", soldier, index, (int)x, (int)y, (int)z,
                  state->state, i);
         i++;
@@ -630,7 +627,7 @@ void BIFunc_AddBuddy(int** stack, void* caller) {
             if (placement)
                 index = placement->pathIndex;
         }
-        BSStateView* state = (BSStateView*)object->basic->GetScriptData();
+        SoldierScriptDataView* state = (SoldierScriptDataView*)object->basic->GetScriptData();
         DebugMsg("BUDDY_DEBUG: AddBuddy buddy=%x[%3d @(%4d,%4d,%4d) %4d] progress=%d\n", info.soldier, index, (int)x,
                  (int)y, (int)z, state->state, info.progress);
     }
@@ -669,7 +666,7 @@ void AddBuddy(BuddyInfo info, bool giveOrders) {
                 if (placement)
                     index = placement->pathIndex;
             }
-            BSStateView* state = (BSStateView*)object->basic->GetScriptData();
+            SoldierScriptDataView* state = (SoldierScriptDataView*)object->basic->GetScriptData();
             DebugMsg("BUDDY_DEBUG: UsingBuddy=%x[%3d @(%4d,%4d,%4d) %4d] In Slot %d\n", info.soldier, index, (int)x, (int)y,
                      (int)z, state->state, i);
             g_attached_buddies[i] = info;

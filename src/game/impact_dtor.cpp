@@ -43,19 +43,9 @@ class CBullet;
 class CLight;
 class CPlayerObject;
 
-/* inferred: the script object's user data and its team byte */
-struct BSDataView {
-    unsigned char unknown00[53];
-    unsigned char m_team;
-};
-
-struct BSUserView {
-    unsigned char unknown00[4];
-    BSDataView* m_data;
-};
-
 #include "game/BSObject.h"
 #include "game/TriggerObject_struct.h"
+#include "game/BPDRecords.h"
 
 inline CVector3 Lerp(const CVector3& a, const CVector3& b, float t) {
     float dx = (b.d.v[0] - a.d.v[0]) * t;
@@ -199,17 +189,17 @@ bool CImpact::Visit(ISceneNode& node) {
             unsigned char ownerTeam = 255;
             BSObject* script = node.GetScriptObject();
             if (script && script->triggerObject)
-                nodeTeam = ((BSDataView*)script->triggerObject->core)->m_team;
+                nodeTeam = ((MOH_core_Struct*)script->triggerObject->core)->state.team;
             script = m_source->GetScriptObject();
             if (script && script->triggerObject)
-                ownerTeam = ((BSDataView*)script->triggerObject->core)->m_team;
+                ownerTeam = ((MOH_core_Struct*)script->triggerObject->core)->state.team;
             if (nodeTeam != 255 && ownerTeam != 255 && (ownerTeam == nodeTeam || nodeTeam == 0))
                 return false;
         }
         CVector3 forward;
         CVector3 origin;
         if (m_source->AsPlayerObject()) {
-            int team = ((BSDataView*)node.GetScriptObject()->triggerObject->core)->m_team;
+            int team = ((MOH_core_Struct*)node.GetScriptObject()->triggerObject->core)->state.team;
             if (node.AsSoldierObject() && team == 0)
                 return false;
             if (node.AsPlayerObject() && g_Shell.m_mp.friendlyFire == 0) {

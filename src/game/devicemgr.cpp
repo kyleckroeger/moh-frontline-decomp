@@ -68,45 +68,7 @@ extern int g_bMPEndLevel;
 
 extern unsigned char masterEventTable[];
 
-struct CGCActuatorView {
-    long type;
-    int duration;
-    float level;
-    float time;
-    float onTime;
-    float offTime;
-    bool active;
-    bool motor;
-};
-
-class CGCDevice {
-public:
-    bool UpdateActuators(float);
-    void Update();
-
-    bool m_ready;
-    unsigned char unknown01[3];
-    int m_port;
-    unsigned char m_state[2];
-    unsigned char m_cleared[10];
-    CGCActuatorView m_actuators[1];
-    unsigned char m_events[2268];
-};
-
-class CDeviceManager {
-public:
-    CDeviceManager();
-    ~CDeviceManager();
-    void UpdateActuators(float);
-    bool SetActuatorState(int, long, long, float, float);
-    void* GetDeviceState(unsigned long);
-    bool IsReady(int);
-    void Update();
-    void Shutdown();
-    void Init();
-
-    CGCDevice m_devices[4];
-};
+#include "game/CDeviceManager.h"
 
 void CDeviceManager::UpdateActuators(float time) {
     for (int i = 0; i < 4; i++)

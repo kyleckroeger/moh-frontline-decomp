@@ -185,20 +185,6 @@ struct HitInfoView {
     int location;
 };
 
-struct SharedDataView {
-    unsigned char unknown00[52];
-    int unknown34;
-    int unknown38;
-    unsigned char unknown3c[12];
-    float unknown48;
-    int unknown4c;
-    float unknown50;
-    float unknown54;
-    int unknown58;
-    int unknown5c;
-    int unknown60;
-};
-
 struct CAIObjectTeamView {
     unsigned char unknown000[20];
     signed char teamByte;
@@ -318,11 +304,6 @@ struct GrenadeTimerView {
     float timer;
 };
 
-struct PlayerGrenadeView {
-    unsigned char unknown00[128];
-    int grenadeSlot;
-};
-
 typedef SoundSchedule::ESoundScheduleObjectType SoundObjectType;
 
 struct WaypointView {
@@ -330,26 +311,11 @@ struct WaypointView {
     int id;
 };
 
-/* inferred: the script data's two values at +16 and +20 */
-struct PlayerHiddenView {
-    unsigned char unknown00[16];
-    int m_value10;
-    int m_value14;
-};
-
 #include "game/CAIFilterSoundInfo.h"
 
 enum ENoiseType { NOISE_TYPE_51 = 51, NOISE_TYPE_52 = 52 };
 
 enum EDumpType {};
-
-struct ObjectInfoView {
-    int value;
-    unsigned char unknown04[168];
-    float x;
-    float y;
-    float z;
-};
 
 struct MatchListView {
     aistatus_match* list;
@@ -374,29 +340,7 @@ public:
     virtual int GetInstanceData();
 };
 
-struct PlayerScriptDataView {
-    int m_value00;
-};
-
-struct DisguiseView {
-    unsigned char unknown00[16];
-    int disguised;
-    int active;
-};
-
 #include "game/CCoverPoint.h"
-
-struct ScriptDataView {
-    unsigned char unknown00[184];
-    float m_unknown0b8;
-};
-
-struct MovePointInstanceView {
-    unsigned char unknown00[172];
-    float x;
-    float y;
-    float z;
-};
 
 struct PlacementView {
     unsigned char unknown00[16];
@@ -418,15 +362,8 @@ struct BSVectorView {
 };
 
 #include "game/CPathNode.h"
+#include "game/ScriptData.h"
 #include "game/CPathNodeList.h"
-
-// Inferred: the script data's move point at +172.
-struct ScriptMovePointView {
-    unsigned char unknown00[172];
-    float x;
-    float y;
-    float z;
-};
 
 struct HintText {
     int a;
@@ -828,8 +765,8 @@ void MakeNoise(void* source, CAIFilterObject* filter, const CVector3& position, 
 static inline void MakeNoiseAt(void* source, CAIFilterObject* filter, const CAIFilterRealPosition& position, int type, float loudness, bool flag,
                int value) {
     if (type == 51) {
-        PlayerHiddenView* data = (PlayerHiddenView*)g_scene.GetPlayer(0)->GetScriptObject()->basic->GetScriptData();
-        if (data->m_value10 != 0 && data->m_value14 != 0)
+        PlayerScriptDataView* data = (PlayerScriptDataView*)g_scene.GetPlayer(0)->GetScriptObject()->basic->GetScriptData();
+        if (data->disguised != 0 && data->disguiseActive != 0)
             return;
     }
     if (loudness < 0.0f)
@@ -1329,11 +1266,11 @@ void BIFunc_AISetRunAwayMovepoint(int** stack, void* object) {
         CAIFilterRealPosition point;
         found = filter->FindRunAwayPoint(from, distance, &point);
         if (found) {
-            ScriptMovePointView* data = (ScriptMovePointView*)((ISceneNode*)object)->GetScriptObject()->basic->GetScriptData();
-            data->x = point.x;
-            data->y = point.y;
-            data->z = point.z;
-            filter->m_aiObject->SetupArbitraryPointUpdate((EMovePointType)3, (BS_STRUCT_Vector_struct*)&data->x, 0.8f);
+            SoldierScriptDataView* data = (SoldierScriptDataView*)((ISceneNode*)object)->GetScriptObject()->basic->GetScriptData();
+            data->movePoint[0] = point.x;
+            data->movePoint[1] = point.y;
+            data->movePoint[2] = point.z;
+            filter->m_aiObject->SetupArbitraryPointUpdate((EMovePointType)3, (BS_STRUCT_Vector_struct*)&data->movePoint, 0.8f);
         }
     }
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
@@ -1472,19 +1409,19 @@ void BIFunc_AISetMovePoint(int** stack, void* m_aiObject) {
     }
     }
     float speed = *(float*)(*stack - (count - 3));
-    MovePointInstanceView* data = (MovePointInstanceView*)((ISceneNode*)m_aiObject)->GetScriptObject()->basic->GetScriptData();
-    data->x = pos.d.v[0];
-    data->y = pos.d.v[1];
-    data->z = pos.d.v[2];
-    filter->m_aiObject->SetupArbitraryPointUpdate(type, (BS_STRUCT_Vector_struct*)&data->x, speed);
+    SoldierScriptDataView* data = (SoldierScriptDataView*)((ISceneNode*)m_aiObject)->GetScriptObject()->basic->GetScriptData();
+    data->movePoint[0] = pos.d.v[0];
+    data->movePoint[1] = pos.d.v[1];
+    data->movePoint[2] = pos.d.v[2];
+    filter->m_aiObject->SetupArbitraryPointUpdate(type, (BS_STRUCT_Vector_struct*)&data->movePoint, speed);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     **stack = found;
 }
 
 void BIFunc_AIStartMovePointWalk(int** stack, void* m_aiObject) {
     CAIFilterObject* filter = ((ISceneNode*)m_aiObject)->GetAIDoodad()->m_filter;
-    MovePointInstanceView* data = (MovePointInstanceView*)((ISceneNode*)m_aiObject)->GetScriptObject()->basic->GetScriptData();
-    CAIFilterRealPosition point(data->x, data->y, data->z);
+    SoldierScriptDataView* data = (SoldierScriptDataView*)((ISceneNode*)m_aiObject)->GetScriptObject()->basic->GetScriptData();
+    CAIFilterRealPosition point(data->movePoint[0], data->movePoint[1], data->movePoint[2]);
     filter->m_aiObject->StartWalkToArbitraryPoint(point);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
@@ -1593,7 +1530,7 @@ void BIFunc_SetupGrenadeShot(int** stack, void* object) {
     float angle;
     int flags = BSArgInt(stack, 1);
     value.i = ChooseGrenadeShot(GetAIObject(object), flags, angle);
-((ScriptDataView*)    ((ISceneNode*)object)->GetScriptObject()->basic->GetScriptData())->m_unknown0b8 = angle;
+((SoldierScriptDataView*)((ISceneNode*)object)->GetScriptObject()->basic->GetScriptData())->grenadeAngle = angle;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     *(BSValueView*)*stack = value;
 }
@@ -1957,9 +1894,9 @@ void BIFunc_IsPlayerDisguised(int** stack, void*) {
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     // through ISceneNode*: the original emitted ISceneNode's weak copy here
-    DisguiseView* disguise = (DisguiseView*)((ISceneNode*)g_scene.GetPlayer(0))->GetScriptObject()->basic->GetScriptData();
+    PlayerScriptDataView* disguise = (PlayerScriptDataView*)((ISceneNode*)g_scene.GetPlayer(0))->GetScriptObject()->basic->GetScriptData();
     bool disguised = false;
-    if (disguise->disguised && disguise->active && !HasArmedWeapon(g_scene.GetPlayer(0)))
+    if (disguise->disguised && disguise->disguiseActive && !HasArmedWeapon(g_scene.GetPlayer(0)))
         disguised = true;
     **stack = disguised;
 }
@@ -1995,7 +1932,7 @@ void BIFunc_PlayAnimation(int** stack, void* user) {
     ((CAnimObject*)user)->m_useTranslation = true;
     object = (CAnimObject*)user;
     if (((CAnimObject*)user)->SetAnimationState(state, 1.0f, value, data) == -65536 &&
-        ((PlayerScriptDataView*)object->GetScriptObject()->basic->GetScriptData())->m_value00 <= 0)
+        ((ScriptDataView*)object->GetScriptObject()->basic->GetScriptData())->health <= 0)
         ((CAnimObject*)user)->QueueAnimationState(state, 1.0f, value, data);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
@@ -2008,7 +1945,7 @@ void BIFunc_PlayLocomotion(int** stack, void* user) {
     ((CAnimObject*)user)->m_movePending = true;
     ((CAnimObject*)user)->m_useTranslation = true;
     if (((CAnimObject*)user)->SetAnimationState(state, 1.0f, value, data) == -65536 &&
-        ((PlayerScriptDataView*)((CAnimObject*)user)->GetScriptObject()->basic->GetScriptData())->m_value00 <= 0)
+        ((ScriptDataView*)((CAnimObject*)user)->GetScriptObject()->basic->GetScriptData())->health <= 0)
         ((CAnimObject*)user)->QueueAnimationState(state, 1.0f, value, data);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
@@ -2021,7 +1958,7 @@ void BIFunc_PlayAnimationNoTranslation(int** stack, void* user) {
     ((CAnimObject*)user)->m_movePending = false;
     ((CAnimObject*)user)->m_useTranslation = false;
     if (((CAnimObject*)user)->SetAnimationState(state, 1.0f, value, data) == -65536 &&
-        ((PlayerScriptDataView*)((CAnimObject*)user)->GetScriptObject()->basic->GetScriptData())->m_value00 <= 0)
+        ((ScriptDataView*)((CAnimObject*)user)->GetScriptObject()->basic->GetScriptData())->health <= 0)
         ((CAnimObject*)user)->QueueAnimationState(state, 1.0f, value, data);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
@@ -2758,11 +2695,11 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
     }
     case 20: {
         CVector3 right;
-        ObjectInfoView* data = (ObjectInfoView*)((BSObject*)self->GetScriptObject())->basic->GetScriptData();
+        SoldierScriptDataView* data = (SoldierScriptDataView*)((BSObject*)self->GetScriptObject())->basic->GetScriptData();
         self->GetPosition(selfPos);
-        targetPos.d.v[0] = data->x;
-        targetPos.d.v[1] = data->y;
-        targetPos.d.v[2] = data->z;
+        targetPos.d.v[0] = data->movePoint[0];
+        targetPos.d.v[1] = data->movePoint[1];
+        targetPos.d.v[2] = data->movePoint[2];
         targetPos -= selfPos;
         self->GetRightward(right);
         float facing = MathFunAtan2F(-right.d.v[1], right.d.v[0]);
@@ -2969,9 +2906,9 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         break;
     case 44: {
         BSObject* script = (BSObject*)g_scene.GetPlayer(0)->GetScriptObject();
-        ObjectInfoView* data;
-        if (script && (data = (ObjectInfoView*)script->basic->GetScriptData()))
-            iresult = data->value;
+        ScriptDataView* data;
+        if (script && (data = (ScriptDataView*)script->basic->GetScriptData()))
+            iresult = data->health;
         break;
     }
     case 45: {
@@ -3080,16 +3017,16 @@ void BIFunc_SetObjInfo(int** stack, void* object) {
 
         if (script) {
             MOH_mechanic_Struct* core = (MOH_mechanic_Struct*)script->triggerObject->core; // the player's record
-            ObjectInfoView* data = (ObjectInfoView*)script->basic->GetScriptData();
+            ScriptDataView* data = (ScriptDataView*)script->basic->GetScriptData();
 
             if (core && data) {
-                int health = data->value + value;
+                int health = data->health + value;
 
                 if (health > core->health)
                     health = core->health;
                 if (health < 0)
                     health = 0;
-                data->value = health;
+                data->health = health;
                 result = true;
             }
         }
@@ -4179,7 +4116,7 @@ void BIFunc_SetGrenadeSlot(int** stack, void* object) {
             }
         }
     }
-    ((PlayerGrenadeView*)((ISceneNode*)object)->GetScriptObject()->basic->GetScriptData())->grenadeSlot = slot;
+    ((SoldierScriptDataView*)((ISceneNode*)object)->GetScriptObject()->basic->GetScriptData())->grenadeSlot = slot;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
@@ -5493,26 +5430,26 @@ __declspec(weak) void* BSGO_Basic::GetScriptData() {
 }
 
 void BIFunc_SetAIObjectSharedDataPropVars(int** stack, void*) {
-    SharedDataView* data = (SharedDataView*)g_pBSObject->basic->GetScriptData();
+    SoldierScriptDataView* data = (SoldierScriptDataView*)g_pBSObject->basic->GetScriptData();
     MOH_enemy_Struct* core = (MOH_enemy_Struct*)g_pBSObject->triggerObject->core;
-    data->unknown34 = core->field77;
-    data->unknown38 = core->field78;
-    data->unknown48 = core->field7e >> 4;
-    data->unknown4c = core->field76;
+    data->field77 = core->field77;
+    data->field78 = core->field78;
+    data->field7e = core->field7e >> 4;
+    data->field76 = core->field76;
     int a = core->field80 >> 4;
     int b = core->field88 >> 4;
     if (a > b)
-        data->unknown50 = a;
+        data->field80or88 = a;
     else
-        data->unknown50 = b;
-    data->unknown54 = core->field8a >> 4;
-    data->unknown58 = core->weapons[0];
-    data->unknown5c = core->field84;
-    data->unknown60 = core->field7a;
-    if (data->unknown50 <= 0.001f)
-        data->unknown50 = 100.0f;
-    if (data->unknown54 <= 0.001f)
-        data->unknown54 = 50.0f;
+        data->field80or88 = b;
+    data->field8a = core->field8a >> 4;
+    data->weapon = core->weapons[0];
+    data->state = core->field84;
+    data->field7a = core->field7a;
+    if (data->field80or88 <= 0.001f)
+        data->field80or88 = 100.0f;
+    if (data->field8a <= 0.001f)
+        data->field8a = 50.0f;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 

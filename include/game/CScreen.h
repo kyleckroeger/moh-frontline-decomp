@@ -58,7 +58,7 @@ public:
     virtual ~CScreen();
     virtual CScreen* SetCurrent();
     virtual bool Flip();
-    virtual unsigned long Wait();
+    virtual int Wait();
     virtual void SetClear(bool);
     virtual void SetClearColor(const CColor&);
     virtual void SetClearRect(const CRect&);

@@ -30,26 +30,15 @@
 #include "game/CVector3.h"
 
 
+#include <dolphin/gx.h>
 #include "game/IMovingSceneNode.h"
+#include "game/CLight.h"
 #include "game/CScene.h"
 
 extern CScene g_scene;
 #include "game/PlacementNew.h"
 void* DWI_alloc(const char*, int, int);
 
-/* inferred: the GX light object and colour */
-typedef struct {
-    unsigned char r, g, b, a;
-} GXColor;
-
-typedef struct {
-    unsigned long dummy[16];
-} GXLightObj;
-
-extern "C" void GXInitLightColor(GXLightObj*, GXColor);
-extern "C" void GXInitLightDir(GXLightObj*, float, float, float);
-extern "C" void GXInitLightDistAttn(GXLightObj*, float, float, int);
-extern "C" void GXInitLightSpot(GXLightObj*, float, int);
 
 #include "game/CColor.h"
 
@@ -83,92 +72,45 @@ class CAnimatedVolume;
 #include "game/CVolSphere.h"
 
 
-class CLight : public IMovingSceneNode {
-public:
-    enum EDefaultLights {};
+inline CLight::CLight() : m_prev(0), m_next(0) {
+    m_tm.Ident();
+    m_color[0] = 0.0f;
+    m_color[1] = 0.0f;
+    m_color[2] = 0.0f;
+    m_color[3] = 1.0f;
+    m_spotAngle = 90.0f;
+    m_range = 10.0f;
+    UpdateColor();
+    UpdateDirection();
+    UpdateAttenuation();
+    UpdateSpot();
+}
 
-    CLight() : data24(0), data28(0) {
-        m_tm.Ident();
-        m_color[0] = 0.0f;
-        m_color[1] = 0.0f;
-        m_color[2] = 0.0f;
-        m_color[3] = 1.0f;
-        m_spotAngle = 90.0f;
-        m_range = 10.0f;
-        UpdateColor();
-        UpdateDirection();
-        UpdateAttenuation();
-        UpdateSpot();
-    }
-    virtual void MarkForDestruction(int);
-    virtual ~CLight();
-    virtual void Destroy();
-    virtual void BeginUpdate(float);
-    virtual void AttemptUpdate(float);
-    virtual void CommitUpdate();
-    virtual void GetTMLocalToWorld(CMatrix&) const;
-    virtual void GetPosition(CVector3&) const;
-    virtual void GetRightward(CVector3&) const;
-    virtual void GetForward(CVector3&) const;
-    virtual void GetUpward(CVector3&) const;
-    virtual bool IsVisible(CDrawContext&) const;
-    virtual CLight* AsLight() { return this; }
-    virtual const CLight* AsLight() const { return this; }
-    virtual void Reset();
-    virtual void SetTMLocalToWorld(const CMatrix&);
-    virtual void PreTransform(const CMatrix&);
-    virtual void Transform(const CMatrix&);
-    virtual void Move(CVector3);
-    virtual void Rotate(CVector3, float);
-    virtual void Pitch(float);
-    virtual void Roll(float);
-    virtual void Yaw(float);
-    virtual void SetPosition(CVector3);
-    virtual void SetBasis(CVector3, CVector3, CVector3);
-    virtual void Orthonormalize();
+inline CVector3 CLight::UpRow() const { return *(const CVector3*)&m_tm.up; }
+inline CVector3 CLight::ForwardRow() const { return *(const CVector3*)&m_tm.front; }
+inline CVector3 CLight::RightRow() const { return *(const CVector3*)&m_tm.right; }
+inline CVector3 CLight::PositionRow() const { return *(const CVector3*)&m_tm.pos; }
 
-    static BPDLightVolume* GetDefaultLightVolume();
-    static CLight* Create(void*);
-    static CLight* Create(unsigned long);
-    static void Register(void*, int);
-    static void ResetClass();
-    static void InitClass(CScene*);
-    static void SetDefaultLight(EDefaultLights, CVector3, CColor, float);
+inline void CLight::UpdateColor() {
+    GXColor color;
+    color.r = (unsigned char)(255.0f * m_color[0]);
+    color.g = (unsigned char)(255.0f * m_color[1]);
+    color.b = (unsigned char)(255.0f * m_color[2]);
+    color.a = 255;
+    GXInitLightColor(&m_light, color);
+}
+inline void CLight::UpdateDirection() {
+    CVector3 dir;
+    dir = m_tm.GetRow(1);
+    GXInitLightDir(&m_light, dir.d.v[0], dir.d.v[1], dir.d.v[2]);
+}
+inline void CLight::UpdateAttenuation() { GXInitLightDistAttn(&m_light, 0.5f * m_range, 0.15f, GX_DA_MEDIUM); }
+inline void CLight::UpdateSpot() { GXInitLightSpot(&m_light, (180.0f / 3.1415927f) * m_spotAngle, GX_SP_COS); }
+inline void CLight::SetRange(float range) {
+    m_range = range;
+    GXInitLightDistAttn(&m_light, 0.5f * range, 0.15f, GX_DA_MEDIUM);
+}
 
-    void UpdateColor() {
-        GXColor color;
-        color.r = (unsigned char)(255.0f * m_color[0]);
-        color.g = (unsigned char)(255.0f * m_color[1]);
-        color.b = (unsigned char)(255.0f * m_color[2]);
-        color.a = 255;
-        GXInitLightColor(&m_light, color);
-    }
-    void UpdateDirection() {
-        CVector3 dir;
-        dir = m_tm.GetRow(1);
-        GXInitLightDir(&m_light, dir.d.v[0], dir.d.v[1], dir.d.v[2]);
-    }
-    void UpdateAttenuation() { GXInitLightDistAttn(&m_light, 0.5f * m_range, 0.15f, 2); }
-    void UpdateSpot() { GXInitLightSpot(&m_light, (180.0f / 3.1415927f) * m_spotAngle, 2); }
-    void SetRange(float range) {
-        m_range = range;
-        GXInitLightDistAttn(&m_light, 0.5f * range, 0.15f, 2);
-    }
-    CVector3 UpRow() const { return *(const CVector3*)&m_tm.up; }
-    CVector3 ForwardRow() const { return *(const CVector3*)&m_tm.front; }
-    CVector3 RightRow() const { return *(const CVector3*)&m_tm.right; }
-    CVector3 PositionRow() const { return *(const CVector3*)&m_tm.pos; }
-
-    int data24;
-    int data28;
-    GXLightObj m_light;
-    unsigned char unknown6c[4];
-    CMatrix m_tm;
-    float m_color[4];
-    float m_spotAngle;
-    float m_range;
-    unsigned char unknownc8[8];
-};
 
 class CPropertyAnimLight : public CLight {
 public:

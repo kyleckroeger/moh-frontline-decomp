@@ -50,8 +50,6 @@ void* DWI_alloc(const char*, int, int);
 
 #include "game/_spritepolyvert.h"
 
-
-
 extern "C" {
 float* UISGetColorMultipler(void);
 float* UISGetColorAdditive(void);
@@ -81,16 +79,9 @@ struct TibPolyData_t {
     TibVertex_t vertices[4];
 };
 
-class TibLibraryObject {
-public:
-    unsigned char unknown00[28];
-
-    virtual ~TibLibraryObject();
-};
+#include "game/TibLibraryObject.h"
 
 #include "game/ScreenExport.h"
-
-
 
 static inline unsigned char Channel(unsigned char c, float mul, float add) {
     unsigned char value = (int)(0.5f * mul * ((float)c + add));

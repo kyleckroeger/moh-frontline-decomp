@@ -137,12 +137,7 @@ struct BPDLightVolume;
 // ---- player_mmg
 template <class T> T MathFunClamp(T, T, T);
 extern const float CONTACT_EPSILON;
-struct MGTriggerObjectView {
-    TriggerObject_struct* waypoint;
-    TriggerObject_struct* mechanic;
-    unsigned char unknown08[4];
-};
-extern MGTriggerObjectView g_pMGTriggerObject[32];
+#include "game/MGTriggerObject.h"
 class ISceneNode;
 int SearchForClosestMachineGun(ISceneNode*, float);
 bool IsMGUsed(TriggerObject_struct*);
@@ -166,11 +161,6 @@ inline void CAISplinePath::ExpandDerivative(float t, CVector3& out) {
     m_segments[index].ExpandDerivative(position, out);
 }
 void DebugMsg(const char*, ...);
-struct PlayerScriptDataView {
-    int unknown0;
-    int weaponType;
-    CPlayerWeaponObject* weapon;
-};
 struct WeaponSoundEvent {
     int event;
     int sound;
@@ -204,10 +194,7 @@ void appendMessageToPrompt(const char*, int);
 void displayPromptBuffer(int);
 #include "game/CUserMessageTable.h"
 extern CUserMessageTable umTable;
-/* inferred: the script data's health (first word) */
-struct ScriptDataView {
-    int m_health;
-};
+#include "game/ScriptData.h"
 /* inferred: the script object's trigger (TriggerObject_struct): the player's trigger record */
 struct ScriptOwnerView {
     unsigned char unknown00[4];
@@ -426,10 +413,6 @@ inline float sqrtf(float x)
 struct AIDoodadView;
 // ---- player_bounds
 class IVolume;
-/* inferred: storage of an embedded volume object (its class is not known) */
-struct EmbeddedVolumeView {
-    unsigned char data[80];
-};
 // ---- player_draw
 #include "game/CViewport.h"
 extern CViewport g_viewport;
@@ -2138,8 +2121,8 @@ bool CPlayerObject::AddHealth(int crc, int amount, void* dump) {
                 maximum = g_Shell.m_mp.handicaps[m_controller];
             else
                 maximum = properties->health;
-            int health = data->m_health + amount;
-            if (maximum != data->m_health) {
+            int health = data->health + amount;
+            if (maximum != data->health) {
                 if (sound != -1) {
                     int event[10];
                     event[0] = 7;
@@ -2160,7 +2143,7 @@ bool CPlayerObject::AddHealth(int crc, int amount, void* dump) {
                 health = maximum;
             if (health < 0)
                 health = 0;
-            data->m_health = health;
+            data->health = health;
             if (health == maximum)
                 EnableDumpCollisionsByType((EDumpType)0, -1, false);
         }

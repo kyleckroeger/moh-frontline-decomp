@@ -1,18 +1,9 @@
 // GameCube side of the EA system module: critical sections and start-up.
 // The critical section is a 28-byte MUTEX followed by its owner thread and a
 // count; the global semaphore exists while any critical section does.
-struct OSThread;
 struct SysInitParms_t;
 
-struct MUTEXView {
-    unsigned char unknown00[28];
-};
-
-struct SysCriticalSectionView {
-    MUTEXView mutex;
-    OSThread* owner;
-    int count;
-};
+#include "game/SysCriticalSection.h"
 
 extern "C" {
 void MUTEX_create(MUTEXView*);
