@@ -3470,3 +3470,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-16 [cleanup dD] UIStudio.h (new), UISParam_t.h: UISInfo_t 5 -> 1, UISScreen_t, UISControlInfo_t, UISStackInfo_t, UISThreadGroupInfoT 3 -> 1, UISModal_t, UISRateFnc_t, UISTransform_t 2 -> 1; 11 units exact, none relabelled
 - 2026-12-16 [cleanup dB] Run ends: unowned data 8,293 -> 2,123 B (.data 135, .rodata 513, .sdata2 1,475); each remaining piece has its reason in research/notes/unowned-data.md.
 - 2026-12-16 [cleanup dD] BSCode.h (new): BSClass_struct, BSCode_struct, BSStateView, BSMachineThread_struct 3 or 4 -> 1, the handler entries, message registration and message list -> 1; six bs*.cpp exact, none relabelled
+- 2026-12-16 [cleanup dA] matrix.cpp and AIObject.cpp: second attempt at one unit, not reached; findings in research/notes/merge-matrix.md and merge-AIObject.md (no code change).

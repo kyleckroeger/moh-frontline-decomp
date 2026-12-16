@@ -1192,3 +1192,7 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   decal's casts (a typed record array gives 18 and 33), PublishEvent's `Differs` (1), buddy's `Check`, ShellMenu's `er` struct, `language++` and `self`,
   scene's dead timers and `VRef`, bsbifunc's three selector copies and GetObjInfo's offset, pumhandler's chain and case 8 statement, cdbobject's `Sq`,
   static_obj's MotionLength, ~CCollision's own loop, the dont_inline pragmas of Moh2, MemoryCardGC and staticmesh, particlesystem's inline_max_size.
+- **A `nop` in an inlined asm block changes the whole function around it, even in a dead branch** (matrix.cpp, cleanup dA, 2026-12-16).
+  CMatrix's constructor has `if (identity) Ident();`, and Ident ends in `nop`. With Ident's definition visible, a function with a local CMatrix
+  no longer shares equal products: `a - s * y` and `a + s * y` become fnmsubs and fmadds instead of one fmuls with fsubs and fadds. Name
+  the product to get the original's code, and test such functions with Ident's definition in the same file.

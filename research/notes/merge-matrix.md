@@ -21,5 +21,20 @@ In one file (the three sources joined in reverse image order) every function exc
    gives the order but adds one fneg. Inline atan2/asin wrappers, const locals, a double constant, other branch shapes: no change
    or a worse function. So .sdata2 stays pooled even when Rotate is solved, unless this is too.
 
+**Second attempt (cleanup dA, 2026-12-16): still three units.** New facts, all measured on small test files with matrix's options:
+
+- What Ident's definition changes is the `nop` at the end of its asm block. Inlined into the constructor's dead branch, that one
+  instruction leaves no code but changes how the compiler treats the rest of Rotate (the two `s * y` products, for example, are no longer
+  shared but fused into fmadds/fnmsubs). Without the `nop` the written-out copy in matrix_rotate.cpp is exact with Ident visible, but Ident and
+  the Build functions that inline it have the `nop` in the image. Tried as other sources of it: a second asm block, `asm volatile`, an opword (same
+  effect on Rotate), `ori r0,r0,0` (dropped), all 120 orders of Ident's locals and helper functions taking the pointer or the constants.
+- BuildRot can be exact with fewer than 30 statements: a four-argument inline that sets the pos row in one statement gives 29, the same for the
+  right row 26, and the compiler then expands it in Rotate by itself. The front and up rows can't be set that way (c is read again between the
+  stores). So the statement count no longer stands in the way; Rotate's registers do (47 register fields differ, instructions and order the same).
+- Annealed over declaration order, statement order, operand order, which values are named, copies of x, y, z, s, c and the two constants, and row
+  setters (a dozen runs of 5 to 25 minutes): best with BuildRot exact 43 fields, with BuildRot 2 fields off 30, Rotate alone 19.
+- .sdata2 order: about 100 more forms of ToEulerXZY's two constants (products, differences, quotients, const and plain locals, inline helpers): the exact
+  ones all give -1.5707964, 0, 1.5707964.
+
 Facts that hold for any file: an `asm` function is emitted when it is parsed, before every deferred function, so
 CMatrix::operator= (whose place in the image is among the deferred ones) is a C++ function with an asm block.
