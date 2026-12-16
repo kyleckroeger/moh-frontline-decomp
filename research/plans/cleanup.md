@@ -66,6 +66,8 @@ unit can place, so it goes with step 1. The rest: evidence in research/notes/uno
 - 2026-12-16: dB's data lane done: 2,123 B of initialised data stay from the original, reasons per file in unowned-data.md (before ConfigGC).
 - 2026-12-16: 2445beb3 verified in a clean clone (image identical, 194 tests OK) and pushed.
 
+- 2026-12-16: dB finished: 2,033 B of initialised data stay from the original. Run 3 (step 4) started: eA docs, eB research/tools proposal.
+
 ### Next
 
 1. Run 2 (agents' handoffs: scratch/cleanup/NAME/notes.md). Blockers: research/notes/compartment-merge.md, merge-matrix.md, merge-AIObject.md.

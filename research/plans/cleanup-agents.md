@@ -84,3 +84,20 @@ Never invent one to lower the count. Renames change no code, but land them throu
 
 **Reports** separate what was verified (one_unit/land.sh output) from what is inferred, and list what was tried and failed.
 Log lines, commits and LAND_TRAILERS as before; dates are today's.
+
+## Run 3 (2026-12-16): the final pass (step 4 of cleanup.md)
+
+The lock, memory and landing rules above apply. Work in scratch/cleanup/NAME/. dD is still landing in src/game and include/game: leave those
+two directories alone until the coordinator says it has finished.
+
+| Agent | Work |
+| --- | --- |
+| eA | README.md and docs/: one current account each of what the project is, how to build and verify, the source's conventions (accepted and declined forms), and what is known to be inferred or missing. History that explains nothing about today's source goes to one short history page or is dropped; rulings stay, shortened, with their dates. Rulings and the port hand-off list in research/plans/port-first.md and port-handoff-2026-12-07.md that still hold move into docs/ |
+| eB | research/, tools/ and tests: a proposal, not a removal. For every file or directory: keep, move (where) or remove, with one line of reason, in scratch/cleanup/eB/proposal.tsv plus a one-page summary. For each removal, name what cites it and which facts must be written elsewhere first, and write those facts down (that part may land). Then try the README's steps in a clean clone outside the checkout's build directory and report what a newcomer would hit |
+
+**Nothing tracked is deleted from research/ or tools/ in this run.** The maintainer confirms the removal list first. Docs that eA merges into
+another page may be removed in the commit that moves their content.
+
+Check every claim you keep against the code, the manifests or a tool's output: several pages describe states that are long gone. Link
+targets must exist. tools/sync_docs.py writes some figures and tests read some pages: grep for a page's name before renaming or
+removing it, and leave generated blocks to their generator.
