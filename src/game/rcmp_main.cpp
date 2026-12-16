@@ -34,6 +34,7 @@
 // destructor. The player's members are read under two sets of names (Play's
 // and the constructor's), so the class has anonymous unions of both.
 #include "rcmp_main_block.h"
+#include "game/RCMP.h"
 
 class FRAMEWORK {
 public:
@@ -71,64 +72,8 @@ void PRINT_string(const char*, ...);
 extern CScreenFieldMode g_screen;
 
 namespace RCMP {
-class DECODER;
-struct FrameInfo {
-    unsigned char unknown00[4];
-    short m_width;
-    short m_height;
-};
-class FRAME {
-public:
-    unsigned char unknown00[4];
-    FrameInfo* m_info;
-};
-class AV_PLAYER {
-public:
-    enum LOAD_ENUM {};
-    enum SOUND_ENUM {};
-    AV_PLAYER(const char*, int, const char*, int, LOAD_ENUM, SOUND_ENUM);
-    ~AV_PLAYER();
-    static void* operator new(unsigned long size);
-    FRAME* GetFirstFrame(unsigned int, int);
-    void Pause();
-    void UnPause();
-    bool IsTimeForDecode();
-    FRAME* GetFrame(float);
-    bool IsAudioFinished();
-    unsigned char unknown00[0x3c];
-    unsigned int m_frameNumber;
-    float m_time;
-    unsigned char unknown44[0x18];
-    DECODER* m_decoder;
-    static void operator delete(void*);
-};
-class VIDEO_DISPLAY {
-public:
-    virtual ~VIDEO_DISPLAY();
-    virtual void SetPosition(float, float, float);
-    virtual void Unused10();
-    virtual void Display(FRAME*);
-    virtual void Redisplay();
-    virtual void Advance();
-};
-VIDEO_DISPLAY* MOHFL_VD_create(DECODER*, FRAME*);
-VIDEO_DISPLAY* GCSW_VD_create(DECODER*, FRAME*, _GXRenderModeObj*, void*);
+VIDEO_DRIVER* GCSW_VD_create(DECODER*, FRAME*, _GXRenderModeObj*, void*);
 
-class RCMP_SYSTEM {
-public:
-    virtual ~RCMP_SYSTEM();
-    void SetREALDefaults();
-
-    void* (*m_alloc)(const char*, int, int, int, int);
-    void (*m_free)(void*);
-    int m_userValue;
-};
-
-extern RCMP_SYSTEM rcmp_sys;
-
-inline void* AV_PLAYER::operator new(unsigned long size) {
-    return rcmp_sys.m_alloc("", size, 0, 0, rcmp_sys.m_userValue);
-}
 }
 
 // Frame-time record (DISP_OLD_FRAMES: name and empty inline destructor from the original's
@@ -163,30 +108,30 @@ static inline unsigned int Ticks() {
 class OPTION_PARSING_PLAYER {
 public:
     OPTION_PARSING_PLAYER() {
-        data2c = 0;
-        data30 = 0;
-        data31 = 0;
-        data32 = 0;
-        data2e = 0;
-        data2f = 0;
-        data2d = 0;
-        data33 = 0;
-        data34 = 0;
-        data28 = 0;
-        data38 = 0;
-        data3c = 0;
+        m_singleStep = 0;
+        m_waitForDecode = 0;
+        unknown31 = 0;
+        unknown32 = 0;
+        unknown2e = 0;
+        unknown2f = 0;
+        m_software = 0;
+        unknown33 = 0;
+        unknown34 = 0;
+        unknown28 = 0;
+        unknown38 = 0;
+        unknown3c = 0;
         m_player = 0;
-        data00 = 1.0f;
-        data04 = 1.0f;
-        data08 = 1.0f;
-        data0c = 0.0f;
-        data10 = 0.0f;
-        data14 = 0.0f;
-        data18 = 0.0f;
-        data20 = 0.0f;
-        data1c = 0.0f;
-        data24 = 0;
-        data44 = 0;
+        unknown00 = 1.0f;
+        m_scaleX = 1.0f;
+        m_scaleY = 1.0f;
+        m_x = 0.0f;
+        m_y = 0.0f;
+        m_height = 0.0f;
+        m_width = 0.0f;
+        m_screenWidth = 0.0f;
+        m_screenHeight = 0.0f;
+        m_skip = 0;
+        m_display = 0;
     }
     ~OPTION_PARSING_PLAYER() {
         if (m_player) {
@@ -205,73 +150,34 @@ public:
     void Play(bool);
     void ReadInput();
 
-    float data00;
-    union {
-        float data04;
-        float m_scaleX;
-    };
-    union {
-        float data08;
-        float m_scaleY;
-    };
-    union {
-        float data0c;
-        float m_x;
-    };
-    union {
-        float data10;
-        float m_y;
-    };
-    union {
-        float data14;
-        float m_height;
-    };
-    union {
-        float data18;
-        float m_width;
-    };
-    union {
-        float data1c;
-        float m_screenHeight;
-    };
-    union {
-        float data20;
-        float m_screenWidth;
-    };
-    union {
-        unsigned char data24;
-        bool m_skip;       // +0x24, skip request
-    };
+    float unknown00;
+    float m_scaleX;
+    float m_scaleY;
+    float m_x;
+    float m_y;
+    float m_height;
+    float m_width;
+    float m_screenHeight;
+    float m_screenWidth;
+    bool m_skip;       // +0x24, skip request
     bool m_playing;
     bool m_readInput;   // +0x26, read by ReadInput
     unsigned char unknown27;
-    int data28;
-    union {
-        unsigned char data2c;
-        bool m_singleStep; // +0x2c
-    };
-    union {
-        unsigned char data2d;
-        bool m_software;   // +0x2d
-    };
-    unsigned char data2e;
-    unsigned char data2f;
-    union {
-        unsigned char data30;
-        bool m_waitForDecode; // +0x30
-    };
-    unsigned char data31;
-    unsigned char data32;
-    unsigned char data33;
-    unsigned char data34;
+    int unknown28;
+    bool m_singleStep; // +0x2c
+    bool m_software;   // +0x2d
+    unsigned char unknown2e;
+    unsigned char unknown2f;
+    bool m_waitForDecode; // +0x30
+    unsigned char unknown31;
+    unsigned char unknown32;
+    unsigned char unknown33;
+    unsigned char unknown34;
     unsigned char unknown35[3];
-    int data38;
-    int data3c;
+    int unknown38;
+    int unknown3c;
     RCMP::AV_PLAYER* m_player; // +0x40
-    union {
-        int data44;
-        RCMP::VIDEO_DISPLAY* m_display; // +0x44
-    };
+    RCMP::VIDEO_DRIVER* m_display; // +0x44
 };
 
 void OPTION_PARSING_PLAYER::Play(bool readInput) {
@@ -321,9 +227,9 @@ void OPTION_PARSING_PLAYER::Play(bool readInput) {
         } else {
             m_display = RCMP::MOHFL_VD_create(m_player->m_decoder, frame);
         }
-        RCMP::FrameInfo* info = frame->m_info;
-        m_width = info->m_width;
-        m_height = info->m_height;
+        FrameShapeView* info = frame->m_Shape;
+        m_width = info->width;
+        m_height = info->height;
         m_screenWidth = g_screen.GetWidth();
         m_screenHeight = g_screen.GetHeight();
         m_x = 0.5f * -(m_width * m_scaleX - m_screenWidth);
@@ -339,9 +245,9 @@ void OPTION_PARSING_PLAYER::Play(bool readInput) {
         if (!m_software)
             g_screen.Wait();
         if (hold)
-            m_display->Redisplay();
+            m_display->ReDraw();
         else
-            m_display->Display(frame);
+            m_display->Draw(frame);
         if (!m_software) {
             GXDrawDone();
             g_screen.Flip();
@@ -352,8 +258,8 @@ void OPTION_PARSING_PLAYER::Play(bool readInput) {
         if (!frame) {
             ReadInput();
         } else if (m_singleStep) {
-            m_display->Advance();
-            frame = m_player->GetFrame(1.0f + (float)m_player->m_frameNumber);
+            m_display->CompleteDraw();
+            frame = m_player->GetFrame(1.0f + (float)m_player->m_frame);
             hold = false;
             ReadInput();
         } else if (m_waitForDecode) {
@@ -362,12 +268,12 @@ void OPTION_PARSING_PLAYER::Play(bool readInput) {
                 SYNCTASK_run(0);
                 THREAD_yield(0);
             }
-            m_display->Advance();
+            m_display->CompleteDraw();
             frame = m_player->GetFrame(m_player->m_time);
             hold = false;
         } else {
             if (m_player->IsTimeForDecode()) {
-                m_display->Advance();
+                m_display->CompleteDraw();
                 frame = m_player->GetFrame(m_player->m_time);
                 hold = false;
             } else {

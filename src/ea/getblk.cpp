@@ -38,36 +38,11 @@
 // helpers on the base layer; their form (Get_Bits with the flush expanded
 // inline) and the layer-data layout (block at +1096) are inferred from the
 // code. The constants are the reference's (mpeg2dec.h).
+#include "game/mpeg2dec.h"
+
 #define D_TYPE 4
 #define ZIG_ZAG 0
 
-struct layer_data {
-  unsigned char *Rdptr;
-  unsigned int Bfr;
-  int Incnt;
-  int Bitcnt;
-  int intra_quantizer_matrix[64];
-  int non_intra_quantizer_matrix[64];
-  int chroma_intra_quantizer_matrix[64];
-  int chroma_non_intra_quantizer_matrix[64];
-  int load_intra_quantizer_matrix;
-  int load_non_intra_quantizer_matrix;
-  int load_chroma_intra_quantizer_matrix;
-  int load_chroma_non_intra_quantizer_matrix;
-  int MPEG2_Flag;
-  int scalable_mode;
-  int q_scale_type;
-  int alternate_scan;
-  int pict_scal;
-  int priority_breakpoint;
-  int quantizer_scale;
-  int intra_slice;
-  unsigned char unknown440[8];
-  short block[12][64];
-};
-
-extern struct layer_data MPDbase;
-extern struct layer_data *MPDld;
 extern int MPDfault_flag;
 extern int MPDpicture_coding_type;
 extern int MPDintra_dc_precision;
@@ -77,11 +52,6 @@ extern unsigned char MPDtranspose_table[64];
 
 int Get_Luma_DC_dct_diff();
 int Get_Chroma_DC_dct_diff();
-
-/* defined in getvlc.h */
-typedef struct {
-  char run, level, len;
-} DCTtab;
 
 extern DCTtab DCTtabfirst[],DCTtabnext[],DCTtab0[],DCTtab1[];
 extern DCTtab DCTtab2[],DCTtab3[],DCTtab4[],DCTtab5[],DCTtab6[];

@@ -41,31 +41,14 @@
 // tables come out in that order), so the functions are written in reverse
 // image order. Inline functions of the original (weak symbols) are defined
 // __declspec(weak).
+#include "game/MPC_CODEC_INTERNAL.h"
+#include "game/mpeg2dec.h"
 #include <stddef.h>
 
-/* inferred: a frame's picture header (type byte, then the size) */
-struct FrameHeaderView {
-    unsigned char m_type;
-    unsigned char unknown1[3];
-    short m_width;
-    short m_height;
-};
-
-extern "C" void MEM_fill(void*, int, int);
 void Initialize_Buffer(unsigned char*);
 void Get_Hdr();
 void Initialize_Fast_IDCT();
 
-/* inferred: the decoder's bit-stream state (MPDbase, 0xa48 bytes) and its
-   MPEG-2 flag */
-struct layer_data {
-    unsigned char unknown000[1056];
-    int MPEG2_Flag;
-    unsigned char unknown424[0xa48 - 1060];
-};
-
-extern layer_data MPDbase;
-extern layer_data* MPDld;
 extern double MPDframe_rate;
 extern int MPDframe_pred_frame_dct;
 extern int MPDhorizontal_size;
@@ -204,224 +187,6 @@ int MPDframe_center_horizontal_offset[3];
 int MPDframe_center_vertical_offset[3];
 layer_data MPDbase __attribute__((aligned(8))); // 8-aligned in the original (the real record holds doubles)
 
-namespace RCMP {
-class RCMP_SYSTEM {
-public:
-    virtual ~RCMP_SYSTEM();
-
-    void* (*m_alloc)(const char*, int, int, int, int); /* inferred from the calls */
-    void (*m_free)(void*);
-    int m_heap;
-};
-
-extern RCMP_SYSTEM rcmp_sys;
-
-class FRAME {
-public:
-    ~FRAME();
-    void operator delete(void* p) { rcmp_sys.m_free(p); }
-
-    int m_value;
-    void* m_buffer;
-};
-
-class CHUNK;
-
-class DECODER {
-public:
-    CHUNK* GetChunk();
-    void ReleaseChunk(CHUNK*);
-
-    unsigned char unknown00[20];
-    int m_frameCount;
-};
-}
-
-namespace RCON {
-template <class T>
-class TDLNODE {
-public:
-    ~TDLNODE();
-    void Unlink() {
-        TDLNODE* next = m_next;
-        TDLNODE* prev = m_prev;
-        prev->m_next = next;
-        next->m_prev = prev;
-    }
-
-    TDLNODE* m_next;
-    TDLNODE* m_prev;
-};
-
-template <class T> __declspec(weak) TDLNODE<T>::~TDLNODE() {
-}
-
-template <class T>
-class TDLIST {
-public:
-    TDLIST() {
-        TDLNODE<T>* head = &m_head;
-        head->m_next = head;
-        head->m_prev = head;
-    }
-    /* inferred: the list's destructor deletes every node */
-    ~TDLIST() { DeleteAll(); }
-    void DeleteAll() {
-        TDLNODE<T>* node;
-        while ((node = m_head.m_next) != &m_head) {
-            node->Unlink();
-            delete static_cast<T*>(node);
-        }
-    }
-    TDLNODE<T>* First() { return m_head.m_next; }
-    TDLNODE<T>* End() { return &m_head; }
-    T* RemoveHead() {
-        TDLNODE<T>* node = m_head.m_next;
-        node->Unlink();
-        return static_cast<T*>(node);
-    }
-    void AddHead(T* item) {
-        TDLNODE<T>* node = item;
-        TDLNODE<T>* head = &m_head;
-        TDLNODE<T>* first = m_head.m_next;
-        head->m_next = node;
-        first->m_prev = node;
-        node->m_prev = head;
-        node->m_next = first;
-    }
-    void AddTail(T* item) {
-        TDLNODE<T>* node = item;
-        TDLNODE<T>* head = &m_head;
-        TDLNODE<T>* tail = m_head.m_prev;
-        head->m_prev = node;
-        tail->m_next = node;
-        node->m_next = head;
-        node->m_prev = tail;
-    }
-
-    TDLNODE<T> m_head;
-};
-}
-
-class MPC_FRAME : public RCMP::FRAME, public RCON::TDLNODE<MPC_FRAME> {
-public:
-    MPC_FRAME(unsigned int width, unsigned int height) {
-        m_refs = 0;
-        m_value = 0;
-        m_buffer = RCMP::rcmp_sys.m_alloc("MPC_FRAME::m_Shape",
-            height * width + (height >> 1) * (width >> 1) * 2 + 16, 0, 16, RCMP::rcmp_sys.m_heap);
-        MEM_fill(m_buffer, 0, 16);
-        ((FrameHeaderView*)m_buffer)->m_type = 'l';
-        ((FrameHeaderView*)m_buffer)->m_width = width;
-        ((FrameHeaderView*)m_buffer)->m_height = height;
-    }
-    ~MPC_FRAME() {
-        if (m_buffer) {
-            RCMP::rcmp_sys.m_free(m_buffer);
-            m_buffer = 0;
-        }
-    }
-    static MPC_FRAME* Create(unsigned int width, unsigned int height) {
-        return new MPC_FRAME(width, height);
-    }
-    static void* operator new(unsigned long size) {
-        return RCMP::rcmp_sys.m_alloc("", size, 0, 0, RCMP::rcmp_sys.m_heap);
-    }
-    void operator delete(void*);
-
-    int m_refs;
-};
-
-/* inferred: a chunk's data, its start code at +3 and picture type in +5 */
-struct ChunkDataView {
-    unsigned char unknown0[3];
-    unsigned char m_code;
-    unsigned char unknown4;
-    unsigned char m_flags;
-};
-
-namespace RCMP {
-class CHUNK {
-public:
-    unsigned char unknown0[4];
-    ChunkDataView* m_data;
-};
-
-class CODEC {
-public:
-    CODEC() {}
-    virtual ~CODEC() {}
-    virtual int Init(DECODER*, CHUNK*) = 0;
-    virtual FRAME* GetFrame(unsigned int) = 0;
-    virtual unsigned int GetCurrentFrameNumber() = 0;
-    virtual float GetFrameRate() = 0;
-    virtual void ReleaseFrame(FRAME*) = 0;
-    void* operator new(unsigned long size) { return rcmp_sys.m_alloc("", size, 0, 0, rcmp_sys.m_heap); }
-    void operator delete(void* p) { rcmp_sys.m_free(p); }
-};
-
-CODEC* MPC_CODEC_create();
-}
-
-class MPC_CODEC_INTERNAL : public RCMP::CODEC {
-public:
-    MPC_CODEC_INTERNAL() { m_stopped = 1; }
-    virtual ~MPC_CODEC_INTERNAL();
-    virtual int Init(RCMP::DECODER*, RCMP::CHUNK*);
-    virtual RCMP::FRAME* GetFrame(unsigned int);
-    virtual unsigned int GetCurrentFrameNumber();
-    virtual float GetFrameRate();
-    virtual void ReleaseFrame(RCMP::FRAME*);
-
-    MPC_FRAME* CreateB();
-    MPC_FRAME* CreateIorP();
-
-    /* inferred inline helpers */
-    void NextChunk(RCMP::CHUNK** chunk) {
-        if (*chunk)
-            m_decoder->ReleaseChunk(*chunk);
-        *chunk = m_decoder->GetChunk();
-        m_chunksRead++;
-        if (!*chunk) {
-            if (m_endState == 0)
-                m_endState = 1;
-            else
-                m_endState = 2;
-        }
-    }
-    void UseFrame(MPC_FRAME* frame) {
-        frame->Unlink();
-        m_used.AddTail(frame);
-        frame->m_refs++;
-    }
-    void LowLevelDecodeChunk(RCMP::CHUNK*);
-    static int ChunkType(RCMP::CHUNK* chunk) {
-        if (chunk) {
-            ChunkDataView* data = chunk->m_data;
-            if (data->m_code == 0xb8)
-                return 1;
-            return (data->m_flags >> 3) & 3;
-        }
-        return 1;
-    }
-    void SkipChunks(RCMP::CHUNK**, unsigned int);
-    RCMP::FRAME* DecodeChunk(RCMP::CHUNK**);
-
-    MPC_FRAME* m_frame04;
-    MPC_FRAME* m_frame08;
-    MPC_FRAME* m_frame0c;
-    MPC_FRAME* m_frame10;
-    int m_endState;
-    unsigned char unknown18[4];
-    int m_stopped;
-    int m_chunksRead; /* the current frame number */
-    RCON::TDLIST<MPC_FRAME> m_used;
-    RCON::TDLIST<MPC_FRAME> m_free;
-    RCMP::DECODER* m_decoder;
-};
-
-void Decode_Picture(MPC_CODEC_INTERNAL*, int);
-
 /* ---- definitions ---- */
 MPC_CODEC_INTERNAL::~MPC_CODEC_INTERNAL() {
     m_used.DeleteAll();
@@ -438,7 +203,7 @@ MPC_CODEC_INTERNAL::~MPC_CODEC_INTERNAL() {
 int MPC_CODEC_INTERNAL::Init(RCMP::DECODER* decoder, RCMP::CHUNK* chunk) {
     unsigned char* data = (unsigned char*)chunk->m_data;
     unsigned char start[4] = {0x00, 0x00, 0x01, 0xb3};
-    MPDclip = (unsigned char*)RCMP::rcmp_sys.m_alloc("MPDclip", 1024, 0, 0, RCMP::rcmp_sys.m_heap);
+    MPDclip = (unsigned char*)RCMP::rcmp_sys.m_alloc("MPDclip", 1024, 0, 0, RCMP::rcmp_sys.m_allocFlags);
     MPDclip += 384;
     int i;
     for (i = -384; i < 640; i++)
@@ -458,10 +223,10 @@ int MPC_CODEC_INTERNAL::Init(RCMP::DECODER* decoder, RCMP::CHUNK* chunk) {
     MPDquiet_flag = 0;
     MPDld = &MPDbase;
     Initialize_Fast_IDCT();
-    m_frame04 = 0;
-    m_frame08 = 0;
-    m_frame0c = 0;
-    m_frame10 = 0;
+    m_forward = 0;
+    m_backward = 0;
+    m_current = 0;
+    m_output = 0;
     m_chunksRead = 0;
     return 2;
 }
@@ -492,7 +257,7 @@ void MPC_CODEC_INTERNAL::LowLevelDecodeChunk(RCMP::CHUNK* chunk) {
     MPDld = &MPDbase;
     Initialize_Buffer(data);
     Get_Hdr();
-    if (m_stopped) {
+    if (m_starting) {
         if (!MPDbase.MPEG2_Flag) {
             MPDprogressive_sequence = 1;
             MPDprogressive_frame = 1;
@@ -507,14 +272,14 @@ void MPC_CODEC_INTERNAL::LowLevelDecodeChunk(RCMP::CHUNK* chunk) {
         MPDcoded_picture_height = 16 * MPDmb_height;
         MPDchroma_width = MPDcoded_picture_width >> 1;
         MPDchroma_height = MPDcoded_picture_height >> 1;
-        count = m_decoder->m_frameCount + 2;
+        count = m_decoder->m_idata.m_extraFrames + 2;
         for (i = 0; i < count; i++) {
             MPC_FRAME* frame = MPC_FRAME::Create(MPDcoded_picture_width, MPDcoded_picture_height);
             m_free.AddHead(frame);
         }
     }
     Decode_Picture(this, m_chunksRead);
-    if (m_stopped) {
+    if (m_starting) {
         if (0.0 == MPDframe_rate)
             MPDframe_rate = 30.0;
         if (!MPDprogressive_sequence && MPDprogressive_frame == 1)
@@ -524,31 +289,31 @@ void MPC_CODEC_INTERNAL::LowLevelDecodeChunk(RCMP::CHUNK* chunk) {
 
 RCMP::FRAME* MPC_CODEC_INTERNAL::DecodeChunk(RCMP::CHUNK** chunk) {
     if (m_endState == 1 || m_endState == 2) {
-        if (m_frame04 && m_frame04->m_refs > 0)
-            ReleaseFrame(m_frame04);
-        m_frame10 = m_frame04 = m_frame08;
-        m_frame08 = 0;
-        m_frame0c = 0;
-        if (m_frame10)
-            UseFrame(m_frame10);
-        return m_frame10;
+        if (m_forward && m_forward->m_refs > 0)
+            ReleaseFrame(m_forward);
+        m_output = m_forward = m_backward;
+        m_backward = 0;
+        m_current = 0;
+        if (m_output)
+            UseFrame(m_output);
+        return m_output;
     }
-    if (m_stopped) {
+    if (m_starting) {
         LowLevelDecodeChunk(*chunk);
         NextChunk(chunk);
-        m_stopped = 0;
+        m_starting = 0;
     }
     if (!*chunk) {
-        UseFrame(m_frame0c);
-        return m_frame0c;
+        UseFrame(m_current);
+        return m_current;
     }
     LowLevelDecodeChunk(*chunk);
-    UseFrame(m_frame10);
-    return m_frame10;
+    UseFrame(m_output);
+    return m_output;
 }
 
 void MPC_CODEC_INTERNAL::SkipChunks(RCMP::CHUNK** chunk, unsigned int frame) {
-    if (m_stopped == 0 && m_endState == 0) {
+    if (m_starting == 0 && m_endState == 0) {
         int count = frame - m_chunksRead;
         if (count > 2) {
             do {

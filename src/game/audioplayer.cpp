@@ -3,6 +3,7 @@
 // and RCMP_SYSTEM are named by the mangled symbols; the members and
 // the system hook's parameters (name, size, two zeros and the system's user
 // value) are inferred.
+#include "game/RCMP.h"
 #include "game/SNDStream.h"
 
 extern "C" {
@@ -23,33 +24,6 @@ void MEM_free(void*);
 }
 
 namespace RCMP {
-
-class RCMP_SYSTEM {
-public:
-    virtual ~RCMP_SYSTEM();
-
-    void* (*m_alloc)(const char*, int, int, int, int);
-    void (*m_free)(void*);
-    int m_userValue;
-};
-
-extern RCMP_SYSTEM rcmp_sys;
-
-class AUDIO_PLAYER {
-public:
-    AUDIO_PLAYER(int, int);
-    ~AUDIO_PLAYER();
-    void operator delete(void* p) { rcmp_sys.m_free(p); }
-    bool IsAudioFinished();
-    int StartSound();
-    int SetSpeed(unsigned int);
-
-    float m_speed;
-    void* m_buffer;
-    int m_field08;
-    int m_stream;
-    int m_request;
-};
 
 bool AUDIO_PLAYER::IsAudioFinished() {
     SSndStrmRequestStatus requestStatus;
@@ -101,7 +75,7 @@ AUDIO_PLAYER::AUDIO_PLAYER(int channels, int request) {
     SNDPLAYOPTS opts;
     SNDplaysetdef(&opts);
     int size = SNDSTRM_overheadtap(1, 30);
-    m_buffer = rcmp_sys.m_alloc("AV::audiobuff", size, 0, 0, rcmp_sys.m_userValue);
+    m_buffer = rcmp_sys.m_alloc("AV::audiobuff", size, 0, 0, rcmp_sys.m_allocFlags);
     m_stream = SNDSTRM_createtap(channels, &opts, 1, 30, m_buffer, size);
     m_request = SNDSTRM_queuerequestid(m_stream, -1, request);
     m_speed = 1.0f;

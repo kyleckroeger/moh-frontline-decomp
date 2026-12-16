@@ -52,6 +52,9 @@
 // members and the stream status views (the fields used at +4), the int
 // results of Pause/UnPause, and the unused
 // 5-byte chunk name built for an empty debug hook.
+#include "game/RCMP.h"
+#include "game/SNDStream.h"
+
 extern "C" {
 long long OSGetTime();
 void MEM_fill(void*, int, int);
@@ -68,8 +71,8 @@ int STREAM_queuemem(int, void*, int, int);
 void ASYNCFILE_release(int, void**, int*);
 void SNDSYS_entercritical();
 void SNDSYS_leavecritical();
-int SNDSTRM_status(int, void*);
-int SNDSTRM_requeststatus(int, void*);
+int SNDSTRM_status(int, SSndStreamStatus*);
+int SNDSTRM_requeststatus(int, SSndStrmRequestStatus*);
 int SNDPROFILE_outputlatency();
 void* STREAM_get(int);
 void STREAM_release(int, void*);
@@ -78,116 +81,8 @@ void SYNCTASK_run(int);
 }
 
 namespace RCMP {
-class RCMP_SYSTEM {
-public:
-    virtual ~RCMP_SYSTEM();
-
-    bool IsReady() const {
-        bool ready = false;
-        if (m_alloc && m_free)
-            ready = true;
-        return ready;
-    }
-
-    void* (*m_alloc)(const char*, unsigned long, int, int, int);
-    void (*m_free)(void*);
-    int m_allocFlags;
-};
-
-extern RCMP_SYSTEM rcmp_sys;
-
-class CODEC;
-class AV_PLAYER;
-
-class CHUNK {
-public:
-    CHUNK();
-    ~CHUNK() {}
-    void* operator new(unsigned long size) { return rcmp_sys.m_alloc("", size, 0, 0, rcmp_sys.m_allocFlags); }
-    void operator delete(void* p) { rcmp_sys.m_free(p); }
-
-    void* m_data;
-    void* m_next;
-    unsigned int m_size;
-};
-
-class FRAME;
-class DECODER;
-class STREAMER;
-
-typedef void (*GETCHUNKFUNC)(DECODER*, STREAMER*, CHUNK**);
-typedef void (*RELEASECHUNKFUNC)(DECODER*, STREAMER*, CHUNK*);
-
-class CODEC_IDATA {
-public:
-    CODEC_IDATA(STREAMER*, GETCHUNKFUNC, RELEASECHUNKFUNC, unsigned int);
-    ~CODEC_IDATA() {}
-    void operator delete(void* p) { rcmp_sys.m_free(p); }
-
-    STREAMER* m_streamer;
-    GETCHUNKFUNC m_getChunk;
-    RELEASECHUNKFUNC m_releaseChunk;
-    unsigned int m_value;
-};
-
-class DECODER {
-public:
-    DECODER(const CODEC_IDATA*);
-    virtual ~DECODER();
-    void* operator new(unsigned long size) { return rcmp_sys.m_alloc("", size, 0, 0, rcmp_sys.m_allocFlags); }
-    void operator delete(void* p) { rcmp_sys.m_free(p); }
-    int ChooseCodec(CODEC*, CHUNK*);
-    float GetFrameRate();
-    FRAME* GetFrame(unsigned int);
-    unsigned int GetCurrentFrameNumber();
-    void FreeChosenCodec();
-
-    unsigned char unknown04[20];
-    CODEC* m_codec;
-};
-
-
-bool MPC_CODEC_is_chunk_for_codec(unsigned int);
-CODEC* MPC_CODEC_create();
 
 inline void DebugChunk(const char*) {}
-
-class STREAMER {
-public:
-    STREAMER() : m_player(0) {}
-    ~STREAMER() {}
-    void operator delete(void* p) { rcmp_sys.m_free(p); }
-
-    AV_PLAYER* m_player;
-};
-
-class AUDIO_PLAYER {
-public:
-    AUDIO_PLAYER(int, int);
-    ~AUDIO_PLAYER();
-    void* operator new(unsigned long size) { return rcmp_sys.m_alloc("", size, 0, 0, rcmp_sys.m_allocFlags); }
-    void operator delete(void* p) { rcmp_sys.m_free(p); }
-    void SetSpeed(unsigned int);
-    bool IsAudioFinished();
-    void StartSound();
-
-
-    unsigned char unknown00[12];
-    int m_stream;
-    unsigned char unknown10[4];
-};
-
-struct SNDSTRMSTATUSVIEW {
-    int field00;
-    int request;
-    int field08[2];
-};
-
-struct SNDSTRMREQUESTVIEW {
-    int field00;
-    int position;
-    int field08[2];
-};
 
 class AV_MS_TIMER {
 public:
@@ -221,57 +116,16 @@ public:
     unsigned int m_speed;
 };
 
-class AV_PLAYER {
-public:
-    enum LOAD_ENUM { LOAD_STREAM, LOAD_MEMORY };
-    enum SOUND_ENUM { SOUND_ON, SOUND_OFF };
-
-    AV_PLAYER(const char*, int, const char*, int, LOAD_ENUM, SOUND_ENUM);
-    ~AV_PLAYER();
-    void operator delete(void* p) { rcmp_sys.m_free(p); }
-    void Init(const char*, int, const char*, int, LOAD_ENUM, SOUND_ENUM);
-    static void StaticReleaseRCMPChunk(DECODER*, STREAMER*, CHUNK*);
-    static void StaticGetRCMPChunk(DECODER*, STREAMER*, CHUNK**);
-    void GetRCMPChunk(DECODER*, CHUNK**);
-    int UnPause();
-    int Pause();
-    bool IsAudioFinished();
-    bool IsTimeForDecode();
-    FRAME* GetFrame(float);
-    FRAME* GetFirstFrame(unsigned int, int);
-
-    AUDIO_PLAYER* m_audio;
-    void* m_videoBuffer;
-    void* m_audioBuffer;
-    unsigned char m_separateAudio;
-    unsigned char unknown0d[3];
-    LOAD_ENUM m_load;
-    SOUND_ENUM m_noAudio;
-    void* m_videoData;
-    int m_videoFile;
-    void* m_audioData;
-    int m_audioFile;
-    int m_stream;
-    int m_audioStream;
-    int m_videoQueue;
-    int m_audioQueue;
-    unsigned int m_startTime;
-    unsigned int m_frame;
-    float m_time;
-    int m_offset;
-    int m_audioPosition;
-    int m_audioSynced;
-    int m_drift;
-    AV_MS_TIMER* m_timer;
-    STREAMER m_streamer;
-    DECODER* m_decoder;
-};
 }
 
 using namespace RCMP;
 
+inline void AV_PLAYER::operator delete(void* p) {
+    rcmp_sys.m_free(p);
+}
+
 void AV_PLAYER::StaticReleaseRCMPChunk(DECODER*, STREAMER* streamer, CHUNK* chunk) {
-    STREAM_release(streamer->m_player->m_stream, chunk->m_data);
+    STREAM_release(streamer->m_player->m_stream, chunk->m_block);
     delete chunk;
 }
 
@@ -294,13 +148,13 @@ void AV_PLAYER::GetRCMPChunk(DECODER* decoder, CHUNK** result) {
             if (type) {
                 CHUNK* chunk = new CHUNK;
                 *result = chunk;
-                chunk->m_data = data;
+                chunk->m_block = data;
                 if (type == 2) {
                     chunk->m_size = (data[7] << 24) | (data[6] << 16) | (data[5] << 8) | data[4];
-                    chunk->m_next = data;
+                    chunk->m_data = data;
                 } else {
                     chunk->m_size = (data[7] << 24) | (data[6] << 16) | (data[5] << 8) | data[4];
-                    chunk->m_next = data + 8;
+                    chunk->m_data = data + 8;
                 }
                 if (decoder->m_codec == 0 && type == 1) {
                     CODEC* codec = MPC_CODEC_create();
@@ -342,13 +196,13 @@ bool AV_PLAYER::IsTimeForDecode() {
     unsigned int time = m_timer->GetTime();
     int elapsed = time - m_offset;
     if (m_audioSynced) {
-        SNDSTRMSTATUSVIEW status;
-        SNDSTRMREQUESTVIEW request;
+        SSndStreamStatus status;
+        SSndStrmRequestStatus request;
         SNDSYS_entercritical();
         SNDSTRM_status(m_audio->m_stream, &status);
-        SNDSTRM_requeststatus(status.request, &request);
+        SNDSTRM_requeststatus(status.m_request, &request);
         SNDSYS_leavecritical();
-        int position = request.position - SNDPROFILE_outputlatency();
+        int position = request.m_played - SNDPROFILE_outputlatency();
         if (position > m_audioPosition) {
             m_audioPosition = position;
             m_drift = (position - elapsed) + (m_drift - m_drift / 8);

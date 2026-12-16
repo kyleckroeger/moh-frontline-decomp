@@ -89,66 +89,18 @@ inline void GXEnd() {
 
 void tBigYUVSwizzler_DrawSetup(tBigYUVSwizzler*, GXTexObj*, GXTexObj*, GXTexObj*);
 
-namespace RCMP {
-
-/* inferred: a decoded frame's header (planes after it or at an offset) */
-struct FrameDataView {
-    unsigned char unknown00[4];
-    short width;
-    short height;
-    unsigned char unknown08[4];
-    unsigned char flags0 : 3;
-    unsigned char m_planesAtOffset : 1;
-    unsigned char flags1 : 4;
-    unsigned char unknown0d[3];
-    int offset;
-};
-
-class FRAME {
-public:
-    unsigned char unknown00[4];
-    FrameDataView* m_data;
-};
-
-class DECODER {
-public:
-    void ReleaseFrame(FRAME*);
-};
-
-class RCMP_SYSTEM {
-public:
-    virtual ~RCMP_SYSTEM();
-
-    void* (*m_alloc)(const char*, unsigned long, int, int, int);
-    void (*m_free)(void*);
-    int m_allocFlags;
-};
-
-extern RCMP_SYSTEM rcmp_sys;
-
-class VIDEO_DRIVER {
-public:
-    VIDEO_DRIVER(DECODER* decoder) : m_decoder(decoder) {}
-    virtual ~VIDEO_DRIVER() {}
-    virtual void SetPosition(float, float, float) = 0;
-    virtual void SetScale(float, float) = 0;
-    virtual void Draw(FRAME*) = 0;
-    virtual void ReDraw() = 0;
-    virtual void CompleteDraw() {}
-    void* operator new(unsigned long size) { void* p = rcmp_sys.m_alloc("", size, 0, 0, rcmp_sys.m_allocFlags); return p; }
-
-    DECODER* m_decoder;
-};
-
-VIDEO_DRIVER* MOHFL_VD_create(DECODER*, FRAME*);
-
-}
-
 #include "game/CScreen.h"
+#include "game/RCMP.h"
 
 extern CScreenFieldMode g_screen;
 
 tBigYUVSwizzler* NEW_tBigYUVSwizzlerTexture(GXTexObj*, GXTexObj*, GXTexObj*);
+
+inline RCMP::VIDEO_DRIVER::~VIDEO_DRIVER() {
+}
+
+inline void RCMP::VIDEO_DRIVER::CompleteDraw() {
+}
 
 class GCHW_VD : public RCMP::VIDEO_DRIVER {
 public:
@@ -187,8 +139,8 @@ RCMP::VIDEO_DRIVER* RCMP::MOHFL_VD_create(DECODER* decoder, FRAME* frame) {
 }
 
 GCHW_VD::GCHW_VD(RCMP::DECODER* decoder, RCMP::FRAME* frame, _GXRenderModeObj* mode) : RCMP::VIDEO_DRIVER(decoder) {
-    short height = frame->m_data->height;
-    short width = frame->m_data->width;
+    short height = frame->m_Shape->height;
+    short width = frame->m_Shape->width;
 
     m_width = width;
     m_height = height;
@@ -236,7 +188,7 @@ GCHW_VD::~GCHW_VD() {
 }
 
 void GCHW_VD::iDraw() {
-    RCMP::FrameDataView* header = m_frame->m_data;
+    FrameShapeView* header = m_frame->m_Shape;
     unsigned int size;
     int halfHeight;
     int halfWidth;
@@ -245,8 +197,8 @@ void GCHW_VD::iDraw() {
     int width;
     int height;
     unsigned char* v;
-    if (header->m_planesAtOffset)
-        y = (unsigned char*)header + header->offset;
+    if (header->hasDataOffset)
+        y = (unsigned char*)header + header->dataOffset;
     else
         y = (unsigned char*)header + 16;
     width = header->width;

@@ -4381,3 +4381,21 @@ All 28 users exact. What decided the members:
   "buffer" started at 0 for a load and its "position" at the allocated buffer: the two names were swapped. avplayer.cpp and
   world_object.cpp already declared ASYNCFILE_read and ASYNCFILE_release in the right order.
 - FONTnulldriver.draw takes a const FONTCHAR* (NULL_draw's mangled name).
+
+### RCMP.h, MPC_CODEC_INTERNAL.h, mpeg2dec.h: the movie player
+
+All 15 users exact in the image. What decided the members:
+
+- RCMP_SYSTEM's last word is MEM_alloc's flags: avplayer.cpp hands it to ASYNCFILE_load as such, bigswizzler.cpp to MEM_alloc. Its hooks
+  have MEM_allocalign's and MEM_free's signatures (rcmp2real.cpp installs those).
+- FRAME's picture is m_Shape: the codec allocates it as "MPC_FRAME::m_Shape". Five files had their own view of it.
+- CHUNK is (stream block, codec data, size): avplayer.cpp releases the first and sets the second past the block's tag and size; the codec
+  reads the second. CODEC_IDATA's last word is added to the two reference frames when the codec allocates its frames.
+- ChooseCodec returns Init's result (avplayer.cpp compares it with 2) and passes the chunk on (Init reads it).
+- MPC_CODEC_INTERNAL's frames are getpic.cpp's forward, backward, current and output, set by Update_Picture_Buffers.
+- Where an inline function is defined matters. rcmp_main.cpp emits AV_PLAYER's operator delete before RCMP_PlayMovie, so it and
+  avplayer.cpp each define it. VIDEO_DRIVER's destructor is inline in the two displays only, and has no class delete: the image's copy
+  (hwvideodisplaylist.cpp's) calls the global one. So swvideodisplaylist.cpp's delete is GCSW_VD's; only its discarded functions changed.
+- The weak TDLNODE destructor must be defined before the class that uses it, or its symbol is global.
+
+Left private: the functions' own GXRenderModeObj and GX declarations in the two displays (the SDK's, not RCMP's).

@@ -17,82 +17,11 @@
 // RCMP_SYSTEM destructor before __sinit, where a function of the file that
 // deletes an RCMP_SYSTEM puts it; its name and body are this project's, and the
 // linker strips it, as the original's was.
+#include "game/RCMP.h"
+
 namespace RCMP {
 
-class DECODER;
-class STREAMER;
-class FRAME;
-
-class RCMP_SYSTEM {
-public:
-    RCMP_SYSTEM() : m_alloc(0), m_free(0) {}
-    virtual ~RCMP_SYSTEM() {}
-
-    void* (*m_alloc)(unsigned long);
-    void (*m_free)(void*);
-    int m_field0C;
-};
-
 RCMP_SYSTEM rcmp_sys;
-
-class CHUNK {
-public:
-    CHUNK();
-
-    void* m_data;
-    void* m_next;
-    unsigned int m_size;
-};
-
-typedef void (*GETCHUNKFUNC)(DECODER*, STREAMER*, CHUNK**);
-typedef void (*RELEASECHUNKFUNC)(DECODER*, STREAMER*, CHUNK*);
-
-class CODEC_IDATA {
-public:
-    CODEC_IDATA() {
-        m_value = 2;
-        m_streamer = 0;
-        m_getChunk = 0;
-        m_releaseChunk = 0;
-    }
-    CODEC_IDATA(STREAMER*, GETCHUNKFUNC, RELEASECHUNKFUNC, unsigned int);
-    ~CODEC_IDATA() {}
-    void operator delete(void* p) { rcmp_sys.m_free(p); }
-
-    STREAMER* m_streamer;
-    GETCHUNKFUNC m_getChunk;
-    RELEASECHUNKFUNC m_releaseChunk;
-    unsigned int m_value;
-};
-
-class CODEC {
-public:
-    virtual ~CODEC();
-    virtual void Init(DECODER*);
-    virtual FRAME* GetFrame(unsigned int);
-    virtual unsigned int GetCurrentFrameNumber();
-    virtual float GetFrameRate();
-    virtual void ReleaseFrame(FRAME*);
-};
-
-class DECODER {
-public:
-    DECODER(const CODEC_IDATA*);
-    virtual ~DECODER();
-    static void operator delete(void* p) { rcmp_sys.m_free(p); }
-    void ChooseCodec(CODEC*, CHUNK*);
-    void FreeChosenCodec();
-    unsigned int GetCurrentFrameNumber();
-    float GetFrameRate();
-    FRAME* GetFrame(unsigned int);
-    void ReleaseFrame(FRAME*);
-    CHUNK* GetChunk();
-    void ReleaseChunk(CHUNK*);
-
-    CHUNK* m_pending;
-    CODEC_IDATA m_idata;
-    CODEC* m_codec;
-};
 
 // Gap function, stripped at link (see the file comment).
 void DestroySystem(RCMP_SYSTEM* system) {
@@ -109,10 +38,10 @@ DECODER::~DECODER() {
     FreeChosenCodec();
 }
 
-void DECODER::ChooseCodec(CODEC* codec, CHUNK* chunk) {
+int DECODER::ChooseCodec(CODEC* codec, CHUNK* chunk) {
     m_codec = codec;
     m_pending = chunk;
-    m_codec->Init(this);
+    return m_codec->Init(this, chunk);
 }
 
 void DECODER::FreeChosenCodec() {
@@ -157,14 +86,14 @@ void DECODER::ReleaseChunk(CHUNK* chunk) {
 }
 
 CHUNK::CHUNK() {
-    m_next = 0;
-    m_size = 0;
     m_data = 0;
+    m_size = 0;
+    m_block = 0;
 }
 
 CODEC_IDATA::CODEC_IDATA(STREAMER* streamer, GETCHUNKFUNC getChunk, RELEASECHUNKFUNC releaseChunk,
                          unsigned int value) {
-    m_value = value;
+    m_extraFrames = value;
     m_streamer = streamer;
     m_getChunk = getChunk;
     m_releaseChunk = releaseChunk;

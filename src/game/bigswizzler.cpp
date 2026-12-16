@@ -11,22 +11,10 @@
 #include <dolphin/gx.h>
 #include <dolphin/os.h>
 
-namespace RCMP {
-class RCMP_SYSTEM {
-public:
-    virtual ~RCMP_SYSTEM();
-
-    void* (*m_alloc)(unsigned long);
-    void (*m_free)(void*);
-    int m_field0C;
-};
-
-extern RCMP_SYSTEM rcmp_sys;
-}
-
 extern "C" void* MEM_alloc(const char*, int, int);
 extern "C" void MEM_free(void*);
 
+#include "game/RCMP.h"
 #include "game/tBigSwizzler.h"
 
 /* Inferred: the byte offset of texel (x, y) in a 16-bit 4x4-tiled texture. */
@@ -61,15 +49,15 @@ tBigSwizzler* NEW_tBigSwizzlerTexture(GXTexObj* texture) {
     }
     unsigned int tilesAcross = (tileWidth - 1 + width) / tileWidth;
     unsigned int tileSize = tileWidth * tileHeight;
-    swizzler = (tBigSwizzler*)MEM_alloc("tBigSwizzler", sizeof(tBigSwizzler), RCMP::rcmp_sys.m_field0C);
+    swizzler = (tBigSwizzler*)MEM_alloc("tBigSwizzler", sizeof(tBigSwizzler), RCMP::rcmp_sys.m_allocFlags);
     swizzler->tileWidth = tileWidth;
     swizzler->tileHeight = tileHeight;
     swizzler->mapWidth = width;
     swizzler->mapHeight = tileHeight;
-    swizzler->tileMap = MEM_alloc("tBigSwizzler::TileMap", swizzler->mapWidth * swizzler->mapHeight * 2, RCMP::rcmp_sys.m_field0C);
+    swizzler->tileMap = MEM_alloc("tBigSwizzler::TileMap", swizzler->mapWidth * swizzler->mapHeight * 2, RCMP::rcmp_sys.m_allocFlags);
     swizzler->pixWidth = width;
     swizzler->pixHeight = tileHeight;
-    swizzler->pixMap = MEM_alloc("tBigSwizzler::PixMap", swizzler->pixWidth * swizzler->pixHeight * 2, RCMP::rcmp_sys.m_field0C);
+    swizzler->pixMap = MEM_alloc("tBigSwizzler::PixMap", swizzler->pixWidth * swizzler->pixHeight * 2, RCMP::rcmp_sys.m_allocFlags);
     unsigned int x;
     unsigned int y;
     for (y = 0; y < swizzler->mapHeight; y++) {

@@ -37,6 +37,8 @@
 // Get_macroblock_type). The layer-data view (its scalable mode at +1060 and
 // spatial flag at +1072) is inferred; the constants are the reference's
 // (mpeg2dec.h).
+#include "game/mpeg2dec.h"
+
 #define I_TYPE 1
 #define P_TYPE 2
 #define B_TYPE 3
@@ -53,14 +55,6 @@
 #define MB_CLASS4 64
 #define ERROR (-1)
 
-struct LayerDataView {
-    unsigned char unknown000[1060];
-    int scalable_mode;
-    unsigned char unknown428[8];
-    int pict_scal;
-};
-
-extern LayerDataView* MPDld;
 extern int MPDfault_flag;
 extern int MPDpicture_coding_type;
 
@@ -72,10 +66,6 @@ void Flush_Buffer(int n);
 typedef struct {
   char val, len;
 } VLCtab;
-
-typedef struct {
-  char run, level, len;
-} DCTtab;
 
 /* Table B-3, macroblock_type in P-pictures, codes 001..1xx */
 static VLCtab PMBtab0[8] = {
@@ -527,7 +517,6 @@ int Get_Chroma_DC_dct_diff()
 {
   int code, size, dct_diff;
 
-
   /* decode length */
   code = Show_Bits(5);
 
@@ -545,7 +534,6 @@ int Get_Chroma_DC_dct_diff()
 
   }
 
-
   if (size==0)
     dct_diff = 0;
   else
@@ -555,14 +543,12 @@ int Get_Chroma_DC_dct_diff()
       dct_diff-= (1<<size) - 1;
   }
 
-
   return dct_diff;
 }
 
 int Get_Luma_DC_dct_diff()
 {
   int code, size, dct_diff;
-
 
   /* decode length */
   code = Show_Bits(5);
@@ -580,7 +566,6 @@ int Get_Luma_DC_dct_diff()
 
   }
 
-
   if (size==0)
     dct_diff = 0;
   else
@@ -590,14 +575,12 @@ int Get_Luma_DC_dct_diff()
       dct_diff-= (1<<size) - 1;
   }
 
-
   return dct_diff;
 }
 
 int Get_macroblock_address_increment()
 {
   int code, val;
-
 
   val = 0;
 
@@ -639,7 +622,6 @@ int Get_macroblock_address_increment()
     code >>= 6;
     Flush_Buffer(MBAtab1[code].len);
 
-
     
     return val + MBAtab1[code].val;
   }
@@ -648,7 +630,6 @@ int Get_macroblock_address_increment()
   code-= 24; /* remove common base */
   Flush_Buffer(MBAtab2[code].len);
 
-
   return val + MBAtab2[code].val;
 }
 
@@ -656,12 +637,10 @@ int Get_coded_block_pattern()
 {
   int code;
 
-
   if ((code = Show_Bits(9))>=128)
   {
     code >>= 4;
     Flush_Buffer(CBPtab0[code].len);
-
 
     return CBPtab0[code].val;
   }
@@ -670,7 +649,6 @@ int Get_coded_block_pattern()
   {
     code >>= 1;
     Flush_Buffer(CBPtab1[code].len);
-
 
     return CBPtab1[code].val;
   }
@@ -682,7 +660,6 @@ int Get_coded_block_pattern()
   }
 
   Flush_Buffer(CBPtab2[code].len);
-
 
   return CBPtab2[code].val;
 }
@@ -704,7 +681,6 @@ int Get_motion_code()
 {
   int code;
 
-
   if (Get_Bits1())
   {
     return 0;
@@ -715,7 +691,6 @@ int Get_motion_code()
     code >>= 6;
     Flush_Buffer(MVtab0[code].len);
 
-
     return Get_Bits1()?-MVtab0[code].val:MVtab0[code].val;
   }
 
@@ -723,7 +698,6 @@ int Get_motion_code()
   {
     code >>= 3;
     Flush_Buffer(MVtab1[code].len);
-
 
     return Get_Bits1()?-MVtab1[code].val:MVtab1[code].val;
   }
@@ -736,7 +710,6 @@ int Get_motion_code()
   }
 
   Flush_Buffer(MVtab2[code].len);
-
 
   return Get_Bits1() ? -MVtab2[code].val : MVtab2[code].val;
 }
@@ -754,14 +727,12 @@ static inline int Get_I_macroblock_type()
     MPDfault_flag = 1;
   }
 
-
   return 17;
 }
 
 static inline int Get_P_macroblock_type()
 {
   int code;
-
 
   if ((code = Show_Bits(6))>=8)
   {
@@ -778,7 +749,6 @@ static inline int Get_P_macroblock_type()
 
   Flush_Buffer(PMBtab1[code].len);
 
-
   return PMBtab1[code].val;
 }
 
@@ -786,12 +756,10 @@ static inline int Get_B_macroblock_type()
 {
   int code;
 
-
   if ((code = Show_Bits(6))>=8)
   {
     code >>= 2;
     Flush_Buffer(BMBtab0[code].len);
-
 
     return BMBtab0[code].val;
   }
@@ -803,7 +771,6 @@ static inline int Get_B_macroblock_type()
   }
 
   Flush_Buffer(BMBtab1[code].len);
-
 
   return BMBtab1[code].val;
 }
@@ -822,7 +789,6 @@ static inline int Get_I_Spatial_macroblock_type()
 {
   int code;
 
-
   code = Show_Bits(4);
 
   if (code==0)
@@ -831,7 +797,6 @@ static inline int Get_I_Spatial_macroblock_type()
     return 0;
   }
 
-
   Flush_Buffer(spIMBtab[code].len);
   return spIMBtab[code].val;
 }
@@ -839,7 +804,6 @@ static inline int Get_I_Spatial_macroblock_type()
 static inline int Get_P_Spatial_macroblock_type()
 {
   int code;
-
 
   code = Show_Bits(7);
 
@@ -854,12 +818,10 @@ static inline int Get_P_Spatial_macroblock_type()
     code >>= 3;
     Flush_Buffer(spPMBtab0[code].len);
 
-
     return spPMBtab0[code].val;
   }
 
   Flush_Buffer(spPMBtab1[code].len);
-
 
   return spPMBtab1[code].val;
 }
@@ -868,7 +830,6 @@ static inline int Get_B_Spatial_macroblock_type()
 {
   int code;
   VLCtab *p;
-
 
   code = Show_Bits(9);
 
@@ -885,7 +846,6 @@ static inline int Get_B_Spatial_macroblock_type()
   }
 
   Flush_Buffer(p->len);
-
 
   return p->val;
 }
@@ -914,7 +874,6 @@ static inline int Get_SNR_macroblock_type()
     Print_Bits(code,3,SNRMBtab[code].len);
   }
 #endif //TRACE
-
 
   return SNRMBtab[code].val;
 }

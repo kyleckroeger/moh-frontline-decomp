@@ -37,13 +37,8 @@
 // layer-data view (read pointer, bit buffer and bit count at +0, +4, +8) is
 // inferred. The unit is compiled with deferred inlining (-inline
 // auto,deferred), which emits the functions in reverse order, as in the game.
-struct LayerDataView {
-    unsigned char* Rdptr;
-    unsigned int Bfr;
-    int Incnt;
-};
 
-extern LayerDataView* MPDld;
+#include "game/mpeg2dec.h"
 
 unsigned int Get_Bits(int N);
 void Flush_Buffer(int N);

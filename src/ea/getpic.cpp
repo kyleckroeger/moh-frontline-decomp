@@ -42,8 +42,10 @@
 // after each coded block, slice taking only MBAmax, and no printing. The
 // inlined helpers are declared inline here so that, as in the original link,
 // no out-of-line copies remain. With deferred inlining the functions are
-// emitted in reverse source order. The layer-data, codec, frame and image
-// views are inferred; the constants are the reference's (mpeg2dec.h).
+// emitted in reverse source order. The constants are the reference's (mpeg2dec.h).
+#include "game/MPC_CODEC_INTERNAL.h"
+#include "game/mpeg2dec.h"
+
 #define I_TYPE 1
 #define P_TYPE 2
 #define B_TYPE 3
@@ -67,33 +69,6 @@
 #define SLICE_START_CODE_MIN    0x101
 #define SLICE_START_CODE_MAX    0x1AF
 
-struct layer_data {
-  unsigned char *Rdptr;
-  unsigned int Bfr;
-  int Incnt;
-  int Bitcnt;
-  int intra_quantizer_matrix[64];
-  int non_intra_quantizer_matrix[64];
-  int chroma_intra_quantizer_matrix[64];
-  int chroma_non_intra_quantizer_matrix[64];
-  int load_intra_quantizer_matrix;
-  int load_non_intra_quantizer_matrix;
-  int load_chroma_intra_quantizer_matrix;
-  int load_chroma_non_intra_quantizer_matrix;
-  int MPEG2_Flag;
-  int scalable_mode;
-  int q_scale_type;
-  int alternate_scan;
-  int pict_scal;
-  int priority_breakpoint;
-  int quantizer_scale;
-  int intra_slice;
-  unsigned char unknown440[8];
-  short block[12][64];
-};
-
-extern struct layer_data MPDbase;
-extern struct layer_data *MPDld;
 extern unsigned char *MPDclip;
 extern unsigned char *MPDcurrent_frame[3];
 extern int MPDcoded_picture_width;
@@ -133,56 +108,6 @@ void Decode_MPEG1_Non_Intra_Block(int comp);
 void Decode_MPEG2_Intra_Block(int comp, int dc_dct_pred[]);
 void Decode_MPEG2_Non_Intra_Block(int comp);
 extern "C" void GC_IDCT(short *block);
-
-// Inferred views of the game's movie classes, limited to what this file uses.
-// A frame's image keeps its pixels after a 16-byte header or, when a flag bit
-// in its byte at +12 is set, at a stored offset.
-struct MPDImageView {
-  unsigned char unknown00[4];
-  short width;
-  short height;
-  unsigned char unknown08[4];
-  unsigned char unknown0cBits : 3;
-  unsigned char hasDataOffset : 1;
-  unsigned char unknown0cLow : 4;
-  unsigned char unknown0d[3];
-  int dataOffset;
-
-  unsigned char *Data()
-  {
-    return hasDataOffset ? (unsigned char *)this + dataOffset : (unsigned char *)this + 16;
-  }
-};
-
-namespace RCMP {
-struct FRAME {
-  void *unknown00;
-  MPDImageView *image;
-};
-
-class CODEC {
-public:
-  virtual ~CODEC();
-};
-}
-
-class MPC_CODEC_INTERNAL : public RCMP::CODEC {
-public:
-  virtual ~MPC_CODEC_INTERNAL();
-  virtual void Init();
-  virtual void GetFrame();
-  virtual void GetCurrentFrameNumber();
-  virtual void GetFrameRate();
-  virtual void ReleaseFrame(RCMP::FRAME *frame);
-
-  RCMP::FRAME *CreateB();
-  RCMP::FRAME *CreateIorP();
-
-  RCMP::FRAME *forward;
-  RCMP::FRAME *backward;
-  RCMP::FRAME *current;
-  RCMP::FRAME *output;
-};
 
 extern unsigned char *MPDbackward_reference_frame[3];
 extern unsigned char *MPDforward_reference_frame[3];
@@ -745,37 +670,37 @@ static inline unsigned char *third_plane(int height, int width, unsigned char *d
 /* IMPLEMENTATION: update picture buffer pointers */
 static void Update_Picture_Buffers(MPC_CODEC_INTERNAL *codec)
 {
-  RCMP::FRAME *frame;
+  MPC_FRAME *frame;
 
   /* B pictures do not need to be save for future reference */
   if (MPDpicture_coding_type==B_TYPE)
   {
     frame = codec->CreateB();
-    codec->current = frame;
-    codec->output = frame;
+    codec->m_current = frame;
+    codec->m_output = frame;
   }
   else if (MPDpicture_coding_type==P_TYPE || MPDpicture_coding_type==I_TYPE)
   {
     /* only update at the beginning of the coded frame */
     if (!MPDsecond_field)
     {
-      if (codec->forward)
-        codec->ReleaseFrame(codec->forward);
-      frame = codec->backward;
-      codec->forward = frame;
-      codec->output = frame;
+      if (codec->m_forward)
+        codec->ReleaseFrame(codec->m_forward);
+      frame = codec->m_backward;
+      codec->m_forward = frame;
+      codec->m_output = frame;
       frame = codec->CreateIorP();
-      codec->backward = frame;
-      codec->current = frame;
+      codec->m_backward = frame;
+      codec->m_current = frame;
     }
   }
 
-  frame = codec->backward;
+  frame = codec->m_backward;
   if (frame)
   {
-    MPDbackward_reference_frame[0] = frame->image->Data();
-    MPDbackward_reference_frame[1] = frame->image->Data() + frame->image->width*frame->image->height;
-    MPDbackward_reference_frame[2] = third_plane(frame->image->height, frame->image->width, frame->image->Data());
+    MPDbackward_reference_frame[0] = frame->m_Shape->Data();
+    MPDbackward_reference_frame[1] = frame->m_Shape->Data() + frame->m_Shape->width*frame->m_Shape->height;
+    MPDbackward_reference_frame[2] = third_plane(frame->m_Shape->height, frame->m_Shape->width, frame->m_Shape->Data());
   }
   else
   {
@@ -783,12 +708,12 @@ static void Update_Picture_Buffers(MPC_CODEC_INTERNAL *codec)
     MPDbackward_reference_frame[1] = 0;
     MPDbackward_reference_frame[2] = 0;
   }
-  frame = codec->forward;
+  frame = codec->m_forward;
   if (frame)
   {
-    MPDforward_reference_frame[0] = frame->image->Data();
-    MPDforward_reference_frame[1] = frame->image->Data() + frame->image->width*frame->image->height;
-    MPDforward_reference_frame[2] = third_plane(frame->image->height, frame->image->width, frame->image->Data());
+    MPDforward_reference_frame[0] = frame->m_Shape->Data();
+    MPDforward_reference_frame[1] = frame->m_Shape->Data() + frame->m_Shape->width*frame->m_Shape->height;
+    MPDforward_reference_frame[2] = third_plane(frame->m_Shape->height, frame->m_Shape->width, frame->m_Shape->Data());
   }
   else
   {
@@ -796,12 +721,12 @@ static void Update_Picture_Buffers(MPC_CODEC_INTERNAL *codec)
     MPDforward_reference_frame[1] = 0;
     MPDforward_reference_frame[2] = 0;
   }
-  frame = codec->current;
+  frame = codec->m_current;
   if (frame)
   {
-    MPDcurrent_frame[0] = frame->image->Data();
-    MPDcurrent_frame[1] = frame->image->Data() + frame->image->width*frame->image->height;
-    MPDcurrent_frame[2] = third_plane(frame->image->height, frame->image->width, frame->image->Data());
+    MPDcurrent_frame[0] = frame->m_Shape->Data();
+    MPDcurrent_frame[1] = frame->m_Shape->Data() + frame->m_Shape->width*frame->m_Shape->height;
+    MPDcurrent_frame[2] = third_plane(frame->m_Shape->height, frame->m_Shape->width, frame->m_Shape->Data());
   }
   else
   {

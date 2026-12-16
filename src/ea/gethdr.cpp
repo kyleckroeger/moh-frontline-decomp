@@ -42,6 +42,8 @@
 // here for the same reason. Its default case keeps the reference's
 // quiet-flag test around a report that prints nothing; the dead test is what
 // leaves the original's unreachable loop branch after the final return.
+#include "game/mpeg2dec.h"
+
 #define ERROR (-1)
 #define PICTURE_START_CODE      0x100
 #define SLICE_START_CODE_MIN    0x101
@@ -110,37 +112,8 @@
 #define MB_WEIGHT                  32
 #define MB_CLASS4                  64
 
-// The game's layer data: the reference's fields from the bit buffer on, the
-// file and read-buffer fields absent (offsets verified by the code).
 #define _ANSI_ARGS_(x) x
 
-struct layer_data {
-  unsigned char *Rdptr;
-  unsigned int Bfr;
-  int Incnt;
-  int Bitcnt;
-  int intra_quantizer_matrix[64];
-  int non_intra_quantizer_matrix[64];
-  int chroma_intra_quantizer_matrix[64];
-  int chroma_non_intra_quantizer_matrix[64];
-  int load_intra_quantizer_matrix;
-  int load_non_intra_quantizer_matrix;
-  int load_chroma_intra_quantizer_matrix;
-  int load_chroma_non_intra_quantizer_matrix;
-  int MPEG2_Flag;
-  int scalable_mode;
-  int q_scale_type;
-  int alternate_scan;
-  int pict_scal;
-  int priority_breakpoint;
-  int quantizer_scale;
-  int intra_slice;
-  unsigned char unknown440[8];
-  short block[12][64];
-};
-
-extern struct layer_data MPDbase;
-extern struct layer_data *MPDld;
 extern double MPDbit_rate;
 extern double MPDframe_rate;
 extern int MPDaspect_ratio_information;
@@ -249,9 +222,6 @@ static inline void copyright_extension _ANSI_ARGS_((void));
 static inline void user_data _ANSI_ARGS_((void));
 static inline void user_data _ANSI_ARGS_((void));
 
-
-
-
 /* introduced in September 1995 to assist spatial scalable decoding */
 static inline void Update_Temporal_Reference_Tacking_Data _ANSI_ARGS_((void));
 /* private variables */
@@ -321,7 +291,6 @@ int Get_Hdr()
   }
 }
 
-
 /* align to start of next next_start_code */
 
 void next_start_code()
@@ -331,7 +300,6 @@ void next_start_code()
   while (Show_Bits(24)!=0x01L)
     Flush_Buffer(8);
 }
-
 
 /* decode sequence header */
 
@@ -382,12 +350,8 @@ static void sequence_header()
       MPDld->non_intra_quantizer_matrix[i];
   }
 
-
-
   extension_and_user_data();
 }
-
-
 
 /* decode group of pictures header */
 /* ISO/IEC 13818-2 section 6.2.2.6 */
@@ -410,12 +374,9 @@ static inline void group_of_pictures_header()
   MPDclosed_gop  = Get_Bits(1);
   MPDbroken_link = Get_Bits(1);
 
-
-
   extension_and_user_data();
 
 }
-
 
 /* decode picture header */
 
@@ -443,8 +404,6 @@ static inline void picture_header()
     MPDfull_pel_backward_vector = Get_Bits(1);
     MPDbackward_f_code = Get_Bits(3);
   }
-
-
 
   Extra_Information_Byte_Count = 
     extra_bit_information();
@@ -493,12 +452,8 @@ int slice_header()
   else
     MPDld->intra_slice = 0;
 
-
-
-
   return slice_vertical_position_extension;
 }
-
 
 /* decode extension and user data */
 /* ISO/IEC 13818-2 section 6.2.2.2 */
@@ -556,7 +511,6 @@ static void extension_and_user_data()
   }
 }
 
-
 /* decode sequence extension */
 
 /* ISO/IEC 13818-2 section 6.2.2.3 */
@@ -566,7 +520,6 @@ static inline void sequence_extension()
   int vertical_size_extension;
   int bit_rate_extension;
   int vbv_buffer_size_extension;
-
 
   MPDld->MPEG2_Flag = 1;
 
@@ -609,7 +562,6 @@ static inline void sequence_extension()
   MPDhorizontal_size = (horizontal_size_extension<<12) | (MPDhorizontal_size&0x0fff);
   MPDvertical_size = (vertical_size_extension<<12) | (MPDvertical_size&0x0fff);
 
-
   /* ISO/IEC 13818-2 does not define bit_rate_value to be composed of
    * both the original bit_rate_value parsed in sequence_header() and
    * the optional bit_rate_extension in sequence_extension_header(). 
@@ -620,11 +572,7 @@ static inline void sequence_extension()
   MPDbit_rate = ((double) MPDbit_rate_value) * 400.0;
   MPDvbv_buffer_size += (vbv_buffer_size_extension << 10);
 
-
-
-
 }
-
 
 /* decode sequence display extension */
 
@@ -647,10 +595,7 @@ static inline void sequence_display_extension()
   marker_bit("sequence_display_extension");
   MPDdisplay_vertical_size   = Get_Bits(14);
 
-
-
 }
-
 
 /* decode quant matrix entension */
 /* ISO/IEC 13818-2 section 6.2.3.2 */
@@ -693,10 +638,7 @@ static inline void quant_matrix_extension()
       MPDld->chroma_non_intra_quantizer_matrix[MPDscan[ZIG_ZAG][i]] = Get_Bits(8);
   }
 
-
-
 }
-
 
 /* decode sequence scalable extension */
 /* ISO/IEC 13818-2   section 6.2.2.5 */
@@ -726,10 +668,7 @@ static inline void sequence_scalable_extension()
   if (MPDld->scalable_mode==SC_TEMP)
     Error("temporal scalability not implemented\n");
 
-
-
 }
-
 
 /* decode picture display extension */
 /* ISO/IEC 13818-2 section 6.2.3.3. */
@@ -773,7 +712,6 @@ static inline void picture_display_extension()
     }
   }
 
-
   /* now parse */
   for (i=0; i<number_of_frame_center_offsets; i++)
   {
@@ -784,10 +722,7 @@ static inline void picture_display_extension()
     marker_bit("picture_display_extension, second marker bit");
   }
 
-
-
 }
-
 
 /* decode picture coding extension */
 static inline void picture_coding_extension()
@@ -823,9 +758,7 @@ static inline void picture_coding_extension()
     MPDsub_carrier_phase = Get_Bits(8);
   }
 
-
 }
-
 
 /* decode picture spatial scalable extension */
 /* ISO/IEC 13818-2 section 6.2.3.5. */
@@ -850,10 +783,7 @@ static inline void picture_spatial_scalable_extension()
   MPDlower_layer_progressive_frame = Get_Bits(1);
   MPDlower_layer_deinterlaced_field_select = Get_Bits(1);
 
-
-
 }
-
 
 /* decode picture temporal scalable extension
  *
@@ -865,7 +795,6 @@ static inline void picture_temporal_scalable_extension()
   Error("temporal scalability not supported\n");
 
 }
-
 
 /* decode extra bit information */
 /* ISO/IEC 13818-2 section 6.2.3.4. */
@@ -882,8 +811,6 @@ static inline int extra_bit_information()
   return(Byte_Count);
 }
 
-
-
 /* ISO/IEC 13818-2 section 5.3 */
 /* Purpose: this function is mainly designed to aid in bitstream conformance
    testing.  A simple Flush_Buffer(1) would do */
@@ -897,8 +824,6 @@ void marker_bit(char *text)
 
 }
 
-
-
 /* ISO/IEC 13818-2  sections 6.3.4.1 and 6.2.2.2.2 */
 static inline void user_data()
 {
@@ -906,12 +831,9 @@ static inline void user_data()
   next_start_code();
 }
 
-
-
 /* Copyright extension */
 /* ISO/IEC 13818-2 section 6.2.3.6. */
 /* (header added in November, 1994 to the IS document) */
-
 
 static inline void copyright_extension()
 {
@@ -935,10 +857,7 @@ static inline void copyright_extension()
   marker_bit("copyright_extension(), third marker bit");
   MPDcopyright_number_3 =   Get_Bits(22);
 
-
 }
-
-
 
 /* introduced in September 1995 to assist Spatial Scalability */
 static inline void Update_Temporal_Reference_Tacking_Data()

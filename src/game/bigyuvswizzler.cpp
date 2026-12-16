@@ -21,19 +21,7 @@ void* MEM_alloc(const char*, int, int);
 void DCFlushRange(void*, unsigned long);
 }
 
-namespace RCMP {
-class RCMP_SYSTEM {
-public:
-    virtual ~RCMP_SYSTEM();
-
-    void* (*m_alloc)(const char*, unsigned long, int, int, int);
-    void (*m_free)(void*);
-    int m_allocFlags;
-};
-
-extern RCMP_SYSTEM rcmp_sys;
-}
-
+#include "game/RCMP.h"
 #include "game/tBigSwizzler.h"
 
 struct tBigYUVSwizzler {

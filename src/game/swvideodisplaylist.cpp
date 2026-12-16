@@ -18,6 +18,7 @@
 //
 // This is the whole of swvideodisplaylist.cpp, from the last function to the first: the original was
 // compiled with deferred inlining, which emits functions in reverse source order.
+#include "game/RCMP.h"
 
 /* inferred view */
 struct _GXRenderModeObj {
@@ -26,60 +27,13 @@ struct _GXRenderModeObj {
     unsigned short efbHeight;
 };
 
-/* inferred view of the decoded frame's header */
-struct FrameHeaderView {
-    unsigned char unknown00[4];
-    short width;
-    short height;
-    unsigned char unknown08[4];
-    unsigned char unknown0c_0 : 3;
-    unsigned char external : 1;
-    unsigned char unknown0c_1 : 4;
-    unsigned char unknown0d[3];
-    int dataOffset;
-};
-
 namespace RCMP {
-
-class FRAME {
-public:
-    unsigned char unknown00[4];
-    FrameHeaderView* header;
-};
-
-class DECODER {
-public:
-    void ReleaseFrame(FRAME*);
-};
-
-class RCMP_SYSTEM {
-public:
-    virtual ~RCMP_SYSTEM();
-
-    void* (*m_alloc)(const char*, int, int, int, int);
-    void (*m_free)(void*);
-    int m_userValue;
-};
-
-extern RCMP_SYSTEM rcmp_sys;
-
-class VIDEO_DRIVER {
-public:
-    VIDEO_DRIVER(DECODER* decoder) : m_decoder(decoder) {}
-    virtual ~VIDEO_DRIVER() {}
-    virtual void SetPosition(float, float, float) = 0;
-    virtual void SetScale(float, float) = 0;
-    virtual void Draw(FRAME*) = 0;
-    virtual void ReDraw() = 0;
-    virtual void CompleteDraw();
-    static void* operator new(unsigned long size) { void* p = rcmp_sys.m_alloc("", size, 0, 0, rcmp_sys.m_userValue); return p; }
-    static void operator delete(void* p) { rcmp_sys.m_free(p); }
-
-    DECODER* m_decoder;
-};
 
 VIDEO_DRIVER* GCSW_VD_create(DECODER*, FRAME*, _GXRenderModeObj*, void*);
 
+}
+
+inline RCMP::VIDEO_DRIVER::~VIDEO_DRIVER() {
 }
 
 class GCSW_VD : public RCMP::VIDEO_DRIVER {
@@ -87,7 +41,7 @@ public:
     GCSW_VD(RCMP::DECODER* decoder, RCMP::FRAME* frame, _GXRenderModeObj* target, void* buffer)
         : RCMP::VIDEO_DRIVER(decoder), m_target(target), m_buffer(buffer) {
         m_frame = frame;
-        FrameHeaderView* header = frame->header;
+        FrameShapeView* header = frame->m_Shape;
         _GXRenderModeObj* t = m_target;
         int w = header->width;
         int fw = t->fbWidth;
@@ -97,6 +51,7 @@ public:
         m_y = (eh - h) / 2;
     }
     virtual ~GCSW_VD();
+    void operator delete(void* p) { RCMP::rcmp_sys.m_free(p); }
     virtual void SetPosition(float, float, float);
     virtual void SetScale(float, float);
     virtual void Draw(RCMP::FRAME*);
@@ -264,14 +219,14 @@ void GCSW_VD::Draw(RCMP::FRAME* frame) {
 
 void GCSW_VD::ReDraw() {
     unsigned short stride = (m_target->fbWidth + 15) & ~15;
-    FrameHeaderView* header = m_frame->header;
+    FrameShapeView* header = m_frame->m_Shape;
     void* buffer = m_buffer;
     unsigned char* data;
     unsigned char* planes[3];
     int width;
     int height;
 
-    if (header->external)
+    if (header->hasDataOffset)
         data = (unsigned char*)header + header->dataOffset;
     else
         data = (unsigned char*)header + 16;

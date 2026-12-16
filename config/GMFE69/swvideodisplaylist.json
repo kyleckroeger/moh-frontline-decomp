@@ -34,7 +34,8 @@
     "on"
   ],
   "include_dirs": [
-    "include/dolphin-sdk/libc"
+    "include/dolphin-sdk/libc",
+    "include"
   ],
   "strip_unused": true,
   "source_root": "src/game",
@@ -147,13 +148,14 @@
     "GXRestoreWriteGatherPipe": "0x8012ad80",
     "ReleaseFrame__Q24RCMP7DECODERFPQ24RCMP5FRAME": "0x80105304",
     "VIWaitForRetrace": "0x8011b738",
+    "__dl__FPv": "0x8001ca2c",
     "__dt__Q24RCMP12VIDEO_DRIVERFv": "0x801029d8",
     "__vt__Q24RCMP12VIDEO_DRIVER": "0x8018c304",
     "rcmp_sys__4RCMP": "0x803158ac"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [
-    "__dl__Q24RCMP12VIDEO_DRIVERFPv"
+    "__dl__7GCSW_VDFPv"
   ],
   "upstream": {},
   "local_externals": [],
