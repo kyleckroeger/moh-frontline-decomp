@@ -73,7 +73,7 @@ Changing an inline helper's body is fine as long as every user takes the new bod
 
 ### Compiler controls
 
-`#pragma dont_inline` (2026-10-30), `#pragma auto_inline off` (2026-11-12) and `#pragma inline_max_size` /
+`#pragma dont_inline` (2026-10-29), `#pragma auto_inline off` (2026-11-12) and `#pragma inline_max_size` /
 `inline_max_total_size` (2026-11-30) are accepted, as is per-field `volatile` on shared EA data.
 Use them only where the plain form does not give the original's code; several were removed again on 2026-12-16.
 

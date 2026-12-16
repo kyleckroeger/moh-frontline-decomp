@@ -28,8 +28,13 @@ harmless in a PC build, but don't treat them as original code.
 
 ## Names that changed
 
-Members, types and signatures were renamed up to 2026-12-16 as their meaning was found. If the port has code against an
-older copy, compare `include/game/` between that copy and the current one when you update.
+Members, types and signatures were renamed as their meaning was found.
+[`port-renames-2026-12-16.tsv`](../research/layout/port-renames-2026-12-16.tsv) lists every change in `include/game/` since
+commit 61ed75f2 (2026-12-14). Its header explains the columns.
+
+**Some old names now mean another member**, so old code can still compile and read the wrong field. In `CAIObject`, for
+example, the old `m_flags` is now `m_statusFlags`, and the old `m_flags1a8` is now `m_flags`. Such rows are marked `NAME
+REUSED`: rename those first, in the order the header gives.
 
 Two other changes affect every file:
 
