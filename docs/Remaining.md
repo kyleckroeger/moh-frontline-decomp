@@ -189,7 +189,7 @@ gives the original's code with the file's one handle check.
   `c = a + 1; c = b + c - 1;` (the same pair in one statement, which also gives the original's add operand order).
 - toilet.cpp's linker-stripped gap function `TLT_GetLevelFileName` (TLT_Init's own sprintf), as the 2026-11-13 gap form.
 - Assignment inside an expression into a named local the function really reuses (GetObjInfo `(targetOffset = ...)`,
-  UpdateAnimation `(fx = front.x)`); distinct from the declined chained copies.
+  UpdateAnimation `(fx = front.x)`, no longer needed since 2026-12-16: an initialised local); distinct from the declined chained copies.
 - A written-out cross product helper with a named local (UpdateAnimation's `UpCross`) in place of the header's Cross,
   and moving that unit's free `operator*(float, const CVector3&)` / `SetNegative` into include/game/CVector3.h after a
   header trial over every user. DONE 2026-12-05: header trial over all 218 units reaching CVector3.h, all kept;

@@ -284,6 +284,8 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
      A function that then gets expanded although the original calls it has too few statements: declare its locals first, assign after.
   4. A weak class's type-record order follows the order its inline members are emitted in (skybox: CRenderBin::IsUsed inline).
 
+  End: .data 135 B, .rodata 513, .sdata2 1,475, .sdata and .sbss 0 (2,123 B).
+
   **What stays taken from the original, and why:**
   - player.cpp .sdata2 (475 B): EjectCasing, as an ordinary function, explains -0.5, 0.01668 and 2.0. But 5.0 (@2756) and 0.5, 3.0, 0.5f, 2.5
     (@2824) come from two dropped functions that no remaining function expands: their contents are unknown. DEFAULT_FOV (35.0f) opens the pool,
