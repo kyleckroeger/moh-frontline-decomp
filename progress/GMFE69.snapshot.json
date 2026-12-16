@@ -338,7 +338,7 @@
     "src/game/AITankDoodad.cpp": "854a653afc2d42e0862f02be4977ebf83941c399939ec07c58815904f6e0e6df",
     "src/game/AITankObject.cpp": "2bc145df5ac0ad257909d7c64c60390607a0e332a6a1d774af1b1c93e2b5249b",
     "src/game/AnimObjFactory.cpp": "3b21100c4404943e0e21a914c45ce3c91d0d82d796dc3474d3bf32b1ad9cde2a",
-    "src/game/ConfigGC.cpp": "7afe41554cb7b0678d757de8fc6c47f460b8809d35368d8a4e7b981a94ab4da2",
+    "src/game/ConfigGC.cpp": "ae3933a6cdd2dba6de2e06fa976538c4a59a73595167c2490dd9240eb3cd8913",
     "src/game/CoverPoint.cpp": "1e792a73c678462c8c6f2871c0c50ad7571d18ca4ab55d2a1c01dfaf1e458c6a",
     "src/game/GameMessage.cpp": "28f683f478b3956704e0a5e10874f20a4f05eab531a50e9594734a19924b0b16",
     "src/game/IStudio.cpp": "6ec3098639d75ea22635c86788b8f47a3c4f9663c042554e88928809bc1a6c1b",
@@ -1260,7 +1260,7 @@
     "config/GMFE69/CARDUnlock.json": "7716542ea7b19b3b01b0afaf41869f75a4772afefa61129b459ba5b420bc3285",
     "config/GMFE69/CARDWrite.json": "281660a172ac3b60419b0fb73f382239d55a0c22e81768890c98b0e0ca2bb817",
     "config/GMFE69/CPlusLibPPC.json": "7130e3e0ed13640ac092a923a5e6e634569f91e7222d5e00b557489223254e1d",
-    "config/GMFE69/ConfigGC.json": "09c284651ebbe962302fd568f7a959d33ad57abc390a7229984fca9f8d43da8e",
+    "config/GMFE69/ConfigGC.json": "3ce6c1881319090cf0f80e1e02145dc1601c2dc16b58855b03e7a4b51d492363",
     "config/GMFE69/CoverPoint.json": "44b3a2e4126832f6f8c725ae283f9dbff3d5bcdb0a0ca972cdbf4b362ea7f48b",
     "config/GMFE69/DSPCode.json": "dc4560c2d6389ab7c527e57ce7e01c40420cae4e60aca4ad6e6a0ccd285c26f7",
     "config/GMFE69/DebuggerDriver.json": "7a5c123e9e9bc8021ee1522ee00a951b061611e8ffecada9c1595d55525ee62c",
@@ -20421,7 +20421,7 @@
         "on",
         "-O4,p",
         "-inline",
-        "auto",
+        "auto,deferred",
         "-pragma",
         "cats off",
         "-pragma",
@@ -20437,9 +20437,13 @@
         "on"
       ],
       "strip_unused": true,
-      "discarded_functions": [],
-      "object_sha256": "0f81be3915205b9d9bc4630edab9a306c8221daebe5fafd0d4bd0398080b26fb",
-      "linked_sha256": "9fc8e72d5478e70c5695354168a273ff0f8dc5db15b86c1f2f5db51e4c307b7b"
+      "discarded_functions": [
+        "DrawControl__11CDualConfigFc",
+        "DrawCurrentControl__11CDualConfigFc",
+        "ResetFontScale__FP5CFont"
+      ],
+      "object_sha256": "be33002a8c633c0fb50fec123fd7ed462358b5dcae9defb3f1dd695b7d8a72fd",
+      "linked_sha256": "e06e3f47fd616813391a0d566ec6334d27568c69baacf9828eeaca13144f4d1a"
     },
     {
       "id": "pumhandler",

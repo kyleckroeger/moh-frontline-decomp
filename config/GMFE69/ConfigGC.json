@@ -18,7 +18,7 @@
     "on",
     "-O4,p",
     "-inline",
-    "auto",
+    "auto,deferred",
     "-pragma",
     "cats off",
     "-pragma",
@@ -58,9 +58,12 @@
       "size": 160,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 168,
+      "linked_size": 192,
       "stripped_objects": [
-        "@1186"
+        "@870",
+        "@898",
+        "@1616",
+        "@1680"
       ]
     },
     {
@@ -69,9 +72,12 @@
       "size": 168,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 180,
+      "linked_size": 216,
       "stripped_objects": [
-        "@1187"
+        "@871",
+        "@899",
+        "@1617",
+        "@1681"
       ]
     },
     {
@@ -85,6 +91,12 @@
       "address": "0x803142b0",
       "size": 776,
       "type": 8
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x803511d0",
+      "size": 104,
+      "type": 1
     }
   ],
   "functions": [
@@ -238,7 +250,11 @@
     "strcpy": "0x80140040"
   },
   "undefined_in_discarded_code": [],
-  "discarded_functions": [],
+  "discarded_functions": [
+    "DrawControl__11CDualConfigFc",
+    "DrawCurrentControl__11CDualConfigFc",
+    "ResetFontScale__FP5CFont"
+  ],
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
@@ -249,7 +265,6 @@
     "__dt__10CRenderBinFv"
   ],
   "pooled_sections": [
-    ".sdata2",
     ".rodata"
   ],
   "pool_references": [
@@ -312,144 +327,6 @@
       "offset": 356,
       "size": 30,
       "address": "0x8017a970"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 8,
-      "address": "0x803511d0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 2,
-      "address": "0x803511d8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 12,
-      "size": 2,
-      "address": "0x803511dc"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 16,
-      "size": 2,
-      "address": "0x803511e0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 20,
-      "size": 2,
-      "address": "0x803511e4"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 24,
-      "size": 2,
-      "address": "0x803511e8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 28,
-      "size": 2,
-      "address": "0x803511ec"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 32,
-      "size": 2,
-      "address": "0x803511f0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 36,
-      "size": 8,
-      "address": "0x803511f4"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 44,
-      "size": 4,
-      "address": "0x803511fc"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 48,
-      "size": 8,
-      "address": "0x80351200"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 56,
-      "size": 4,
-      "address": "0x80351210"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 60,
-      "size": 4,
-      "address": "0x80351214"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 64,
-      "size": 4,
-      "address": "0x80351208"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 68,
-      "size": 4,
-      "address": "0x8035120c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 72,
-      "size": 4,
-      "address": "0x80351218"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 76,
-      "size": 4,
-      "address": "0x8035121c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 80,
-      "size": 4,
-      "address": "0x80351220"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 84,
-      "size": 4,
-      "address": "0x80351224"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 88,
-      "size": 4,
-      "address": "0x80351228"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 92,
-      "size": 4,
-      "address": "0x8035122c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 96,
-      "size": 4,
-      "address": "0x80351234"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 100,
-      "size": 4,
-      "address": "0x80351230"
     }
   ]
 }

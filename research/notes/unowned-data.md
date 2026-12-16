@@ -290,9 +290,9 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   - player.cpp .sdata2 (475 B): EjectCasing, as an ordinary function, explains -0.5, 0.01668 and 2.0. But 5.0 (@2756) and 0.5, 3.0, 0.5f, 2.5
     (@2824) come from two dropped functions that no remaining function expands: their contents are unknown. DEFAULT_FOV (35.0f) opens the pool,
     so it is defined in player.cpp.
-  - ConfigGC.cpp .rodata (380 B): the string "blahblah\n" is from a dropped function. Its .sdata2 (90 B): with the file reversed,
-    auto,deferred, and DrawControl/DrawCurrentControl ordinary, 22 of 23 constants fit; the 1.0f before Init's needs a helper
-    around SetScale(1.0f, 1.0f), which is a guess.
+  - ConfigGC.cpp .rodata (380 B): the string "blahblah\n" is from a dropped function. Its .sdata2 (90 B) is owned since 2026-12-16: file
+    reversed, auto,deferred, DrawControl/DrawCurrentControl ordinary, and Init's own SetScale(1.0f, 1.0f) call in an ordinary function
+    after it (ResetFontScale, inferred; accepted because Init runs it).
   - ShellMenu.cpp .sdata2 (186 B), rcmp_main.cpp (.rodata 133, .sdata2 37) and aramalloc.cpp .data (135): strings or constants of dropped
     functions (memory card and progressive-scan screens; a reset function and the option parser; ARAM_free).
   - projectilebullet.cpp .sdata2 (88 B): a 1.0f 49 labels before Link's 0.0f, from an unknown function between the destructor and Link.
