@@ -24,8 +24,8 @@ struct ConfigView {
     }
 
     bool m_noStaticMeshes;      // +0x00: staticmesh.cpp
-    bool m_noWorldDraw;         // +0x01: the compartments (compartment_head.cpp)
-    bool m_noShadows;           // +0x02: shadow.cpp, compartment_head.cpp
+    bool m_noWorldDraw;         // +0x01: the compartments (compartment.cpp)
+    bool m_noShadows;           // +0x02: shadow.cpp, compartment.cpp
     bool m_noAnimObjects;       // +0x03: anim_obj.cpp, Soldier_object.cpp, player_weapon_object.cpp
     bool m_noSoldiers;          // +0x04: Soldier_object.cpp
     bool m_noPlayerWeapon;      // +0x05: player_weapon_object.cpp

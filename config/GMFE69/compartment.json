@@ -68,10 +68,10 @@
       "linked_offset": 0,
       "linked_size": 624,
       "stripped_objects": [
-        "@1138",
-        "@1542",
+        "@1142",
         "@1546",
-        "@1872"
+        "@1550",
+        "@1876"
       ]
     },
     {
@@ -82,10 +82,10 @@
       "linked_offset": 0,
       "linked_size": 420,
       "stripped_objects": [
-        "@1139",
-        "@1543",
+        "@1143",
         "@1547",
-        "@1873"
+        "@1551",
+        "@1877"
       ]
     },
     {
@@ -131,7 +131,7 @@
       "linked_offset": 0,
       "linked_size": 36,
       "stripped_objects": [
-        "@1917"
+        "@1921"
       ]
     }
   ],

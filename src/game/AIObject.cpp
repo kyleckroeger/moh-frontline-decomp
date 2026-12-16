@@ -30,8 +30,6 @@ struct BSObject;
 struct BS_STRUCT_Vector_struct;
 struct _PropBSPLeaf;
 class CAIObject;
-enum EMovePointType {};
-enum ECollisionTestDirection {};
 enum ETimerReplaceMethod {};
 
 #include "game/CVector3.h"
@@ -44,6 +42,9 @@ enum ETimerReplaceMethod {};
 #include "game/CAIStatus.h"
 #include "game/CAISplinePathTraversal.h"
 #include "game/CSearchNode.h"
+#include "game/CAIObject.h"
+#include "game/CAIFilterSoundInfo.h"
+#include "game/CCoverPoint.h"
 #include "game/CPathNode.h"
 #include "game/ISceneNode.h"
 #include "game/_ProximityData.h"
@@ -73,238 +74,105 @@ static inline bool IsOpen(const CSearchNode* node) {
     return node->m_open;
 }
 
-/* the cover point's object, oriented by the quaternion at +28 */
-struct CoverPointObjectView {
-    unsigned char unknown00[28];
-    CQuaternion orientation;
-};
-
-class CCoverPoint {
-public:
-    void FlagAsUnoccupied(COVERPOINT_TYPE);
-    bool FlagAsOccupied(COVERPOINT_TYPE);
-    COVERPOINT_TYPE GetAvailablePeekPosition() const;
-    void GetModifiedPosition(CAIFilterRealVector3&, COVERPOINT_TYPE) const;
-    CAIFilterRealVector3 GetPeekLocation();
-    bool ProvidesCover(const CAIFilterRealPosition&, const CAIFilterRealPosition*, const CAIObject*) const;
-
-    unsigned char unknown00[4];
-    CoverPointObjectView* m_object;
-};
-
-class CObstacleAvoidance {
-public:
-    CObstacleAvoidance();
-    ~CObstacleAvoidance();
-    void RunEnvironmentCollisionChecks();
-    void DetermineNewObjectivePosition(CAIFilterRealPosition&);
-    void PrepareForAvoidance(CAIFilterRealPosition&);
-
-    unsigned char unknown000[872];
-    CAIFilterRealPosition m_unknown368;
-    unsigned char unknown378[16];
-};
-
-/* inferred: a sound the AI hears (PropagateSoundToAllObjects) and the event block it becomes */
-class CAIFilterSoundInfo {
-public:
-    unsigned char unknown00[4];
-    CAIFilterObject* m_source;
-    float x;
-    float y;
-    float z;
-    unsigned char unknown14[4];
-    unsigned short m_sound;
-    unsigned char unknown1a[2];
-    int m_type;
-    unsigned char unknown20[4];
-    float m_volume;
-    unsigned char m_status;
-    unsigned char unknown29[3];
-    int m_value2c;
-};
-
+/* inferred: the event block a heard sound becomes (PropagateSoundToAllObjects) */
 struct SoundEventView {
     float x;
     float y;
     float z;
-    int type;
+    void* object;
     float volume;
     int notSound51;
     int value;
     int status;
 };
 
-// Inferred: the scene object a script object refers to, with its position.
-struct BSPositionView {
-    unsigned char unknown00[16];
-    CAIFilterRealPosition position;
-};
-
-struct BSUserView {
-    unsigned char unknown00[4];
-    BSPositionView* node;
-};
-
-/* inferred: the AI tuning parameters and walk state at +496, with their defaults */
-class CAIObjectParameters {
-public:
-    CAIObjectParameters()
-        : m_unknown00(0.4f), m_unknown04(0.08726646f), m_trackPeriod(2.0f), m_trackSpread(2.0f), m_unknown14(20.0f),
-          m_sightDistance(30.0f), m_hearing(20.0f), m_moveMode(0), m_nextCheck(0.0f), m_state(0) {}
-    ~CAIObjectParameters();
-
-    float m_unknown00;
-    float m_unknown04;
-    float m_trackPeriod;
-    float m_trackSpread;
-    unsigned char unknown10[4];
-    float m_unknown14;
-    float m_sightDistance;
-    unsigned char unknown1c[4];
-    float m_hearing;
-    unsigned char unknown24[4];
-    int m_moveMode;
-    float m_nextCheck;
-    float m_distanceSquared;
-    bool m_closing;
-    bool m_retried;
-    unsigned char unknown36[2];
-    unsigned long m_state;
-    unsigned char unknown3c[4];
-};
-
-/* inferred: a vector whose default constructor clears it */
-class CAIObjectVectorView {
-public:
-    CAIObjectVectorView() : x(0.0f), y(0.0f), z(0.0f) {}
-
-    float x;
-    float y;
-    float z;
-};
-
-/* inferred: the tracking filter's vector, four floats copied as two doublewords. CAIFilterRealVector3's
-   default constructor changes UpdateTargetPosition's code, so the filter has its own plain struct. */
-struct CAIFilterTrackVectorPair {
-    double d[2];
-};
-struct CAIFilterTrackVector {
-    CAIFilterTrackVector& operator=(const CAIFilterTrackVector& o) {
-        *(CAIFilterTrackVectorPair*)this = *(const CAIFilterTrackVectorPair*)&o;
-        return *this;
+// The tracking filter (CAIObject.h).
+inline void CAIFilterTrackView::Setup(float a, float b, const CAIFilterRealVector3& value, const CAIFilterRealVector3& rate) {
+    m_a = a;
+    m_b = b;
+    m_value = *(const CAIFilterTrackVector*)&value;
+    m_rate = *(const CAIFilterTrackVector*)&rate;
+}
+inline void CAIFilterTrackView::Update(const CAIFilterTrackVector& target, const CAIFilterTrackVector& targetRate, float dt) {
+    float t = dt;
+    float step = 0.008333334f;
+    if (t > 0.10000001f)
+        t = 0.10000001f;
+    for (; t; t -= step) {
+        if (step > t)
+            step = t;
+        float bx, ax, bz, cz, cx, by, az, ay, cy, kb, ka;
+        const CAIFilterTrackVector& rate = m_rate;
+        ka = m_a;
+        kb = m_b;
+        ax = target.x - m_value.x;
+        ax *= ka;
+        bx = targetRate.x - rate.x;
+        bx *= kb;
+        ay = target.y - m_value.y;
+        ay *= ka;
+        az = target.z - m_value.z;
+        by = targetRate.y - rate.y;
+        by *= kb;
+        az *= ka;
+        bz = targetRate.z - rate.z;
+        bz *= kb;
+        CAIFilterTrackVector old;
+        old = m_rate;
+        cx = ax + bx;
+        cy = ay + by;
+        cz = az + bz;
+        cx *= step;
+        cy *= step;
+        cz *= step;
+        m_rate.x += cx;
+        m_rate.y += cy;
+        m_rate.z += cz;
+        old += m_rate;
+        old *= 0.5f * step;
+        m_value += old;
     }
-    void operator*=(float s) {
-        x *= s;
-        y *= s;
-        z *= s;
+}
+inline void CAIFilterTrackView::Update2(const CAIFilterTrackVector& target, const CAIFilterTrackVector& targetRate, float dt) {
+    float t = dt;
+    float step = 0.008333334f;
+    if (t > 0.10000001f)
+        t = 0.10000001f;
+    for (; t; t -= step) {
+        if (step > t)
+            step = t;
+        float bx, ax, bz, kb, cx, by, az, cz, cy, ay, ka;
+        const CAIFilterTrackVector& rate = m_rate;
+        ka = m_a;
+        kb = m_b;
+        ax = target.x - m_value.x;
+        ax *= ka;
+        bx = targetRate.x - rate.x;
+        bx *= kb;
+        ay = target.y - m_value.y;
+        ay *= ka;
+        az = target.z - m_value.z;
+        by = targetRate.y - rate.y;
+        by *= kb;
+        az *= ka;
+        bz = targetRate.z - rate.z;
+        bz *= kb;
+        CAIFilterTrackVector old;
+        old = m_rate;
+        cx = ax + bx;
+        cy = ay + by;
+        cz = az + bz;
+        cx *= step;
+        cy *= step;
+        cz *= step;
+        m_rate.x += cx;
+        m_rate.y += cy;
+        m_rate.z += cz;
+        old += m_rate;
+        old *= 0.5f * step;
+        m_value += old;
     }
-    void operator+=(const CAIFilterTrackVector& v) {
-        x += v.x;
-        y += v.y;
-        z += v.z;
-    }
-
-    float x;
-    float y;
-    float z;
-    float w;
-} __attribute__((aligned(8)));
-
-/* inferred: a second-order tracking filter (value, rate, two coefficients) */
-struct CAIFilterTrackView {
-    void Setup(float a, float b, const CAIFilterRealVector3& value, const CAIFilterRealVector3& rate) {
-        m_a = a;
-        m_b = b;
-        m_value = *(const CAIFilterTrackVector*)&value;
-        m_rate = *(const CAIFilterTrackVector*)&rate;
-    }
-    void Update(const CAIFilterTrackVector& target, const CAIFilterTrackVector& targetRate, float dt) {
-        float t = dt;
-        float step = 0.008333334f;
-        if (t > 0.10000001f)
-            t = 0.10000001f;
-        for (; t; t -= step) {
-            if (step > t)
-                step = t;
-            float bx, ax, bz, cz, cx, by, az, ay, cy, kb, ka;
-            const CAIFilterTrackVector& rate = m_rate;
-            ka = m_a;
-            kb = m_b;
-            ax = target.x - m_value.x;
-            ax *= ka;
-            bx = targetRate.x - rate.x;
-            bx *= kb;
-            ay = target.y - m_value.y;
-            ay *= ka;
-            az = target.z - m_value.z;
-            by = targetRate.y - rate.y;
-            by *= kb;
-            az *= ka;
-            bz = targetRate.z - rate.z;
-            bz *= kb;
-            CAIFilterTrackVector old;
-            old = m_rate;
-            cx = ax + bx;
-            cy = ay + by;
-            cz = az + bz;
-            cx *= step;
-            cy *= step;
-            cz *= step;
-            m_rate.x += cx;
-            m_rate.y += cy;
-            m_rate.z += cz;
-            old += m_rate;
-            old *= 0.5f * step;
-            m_value += old;
-        }
-    }
-    void Update2(const CAIFilterTrackVector& target, const CAIFilterTrackVector& targetRate, float dt) {
-        float t = dt;
-        float step = 0.008333334f;
-        if (t > 0.10000001f)
-            t = 0.10000001f;
-        for (; t; t -= step) {
-            if (step > t)
-                step = t;
-            float bx, ax, bz, kb, cx, by, az, cz, cy, ay, ka;
-            const CAIFilterTrackVector& rate = m_rate;
-            ka = m_a;
-            kb = m_b;
-            ax = target.x - m_value.x;
-            ax *= ka;
-            bx = targetRate.x - rate.x;
-            bx *= kb;
-            ay = target.y - m_value.y;
-            ay *= ka;
-            az = target.z - m_value.z;
-            by = targetRate.y - rate.y;
-            by *= kb;
-            az *= ka;
-            bz = targetRate.z - rate.z;
-            bz *= kb;
-            CAIFilterTrackVector old;
-            old = m_rate;
-            cx = ax + bx;
-            cy = ay + by;
-            cz = az + bz;
-            cx *= step;
-            cy *= step;
-            cz *= step;
-            m_rate.x += cx;
-            m_rate.y += cy;
-            m_rate.z += cz;
-            old += m_rate;
-            old *= 0.5f * step;
-            m_value += old;
-        }
-    }
-
-    CAIFilterTrackVector m_value;
-    CAIFilterTrackVector m_rate;
-    float m_a;
-    float m_b;
-};
+}
 
 /* inferred: a position set from three components (a path node's position) */
 inline void Copy(CAIFilterRealPosition& d, float x, float y, float z) {
@@ -315,258 +183,78 @@ inline void Copy(CAIFilterRealPosition& d, float x, float y, float z) {
 
 static inline CAIObject* GetListStart() { return g_paioAIObjectListStart; }
 
-class CAIObject {
-public:
-    CAIObject();
-    virtual ~CAIObject();
-    virtual void PreUpdate();
-    virtual void Update(float);
-    virtual bool IsCrouching() const; /* result type not known */
-    virtual bool IsPlayer() const; /* result type not known */
-
-    void Init();
-    void ResetGlobalList();
-    CAIObject* GetGlobalListStart();
-    void RemoveFromGlobalList();
-    void RemovePointersTo(CAIObject*);
-    bool UpdateReactionTime();
-    CAIObject* SetTarget(CAIObject*);
-    void SetNonAITarget(BSObject*);
-    void CalculateTargetPosition();
-    void UpdateTargetPosition();
-    float TestGrenadeShot(float);
-    void SetLocation(CAIFilterRealPosition&);
-    void SetLocation(float, float, float);
-    float PerformCollisionTest(ECollisionTestDirection, float);
-    void GetCoordinateAxisDirection(CAIFilterRealVector3*, CAIFilterRealVector3*, CAIFilterRealVector3*);
-    void SetCoordinateAxisDirection(CAIFilterRealVector3&, CAIFilterRealVector3&, CAIFilterRealVector3&);
-    void SetCoordinateAxisDirection(float, float, float, float, float, float, float, float, float);
-    float GetDistanceSquaredXYReal(CAIObject*);
-    float GetDistanceSquaredXYZReal();
-    float GetDistanceSquaredXYZReal(CAIObject*);
-    float GetDistanceXYZReal(CAIObject*);
-    void WalkNextSplinePathPoint();
-    void StartSplinePathWalkForward(CAISplinePath*);
-    bool IsObjectReachable(const CAIFilterRealPosition&);
-    bool ShouldILeaveMMG(TriggerObject_struct*);
-    TriggerObject_struct* ChooseMMGPoint();
-    static void PropagateSoundToAllObjects(const CAIFilterSoundInfo&, CAIObject*);
-    CAIObject* CheckVisionSeekingMode(); /* result type inferred */
-    void SetupVisionSeekingMode(CAIObject*, CAIFilterRealPosition&, float);
-    bool IsObjectInLineOfSight(CAIFilterRealPosition&, float, bool);
-    bool IsObjectInLineOfSightFromEye(CAIFilterRealPosition&, float, bool);
-    bool IsTargetInLineOfSight(float);
-    CAIObject* CheckLineOfSightModeList();
-    CAIObject* CheckLineOfSightModeObject(); /* result type inferred */
-    void SetupLineOfSightModeList(aistatus_match*, int, float);
-    void SetupLineOfSightModeObject(CAIObject*, float);
-    bool IsObjectInFieldOfView(CAIFilterRealPosition&, float, float, bool);
-    CAIObject* CheckFieldOfViewCorpse(); /* result type inferred */
-    int GetAIStatusVar(aistatus_var) const;
-    int ComputeStatusIsEnemy(CAIObject*);
-    int ComputeStatusLOSValue(CAIObject*);
-    int ComputeStatusThreatValue(CAIObject*);
-    int ComputeStatusExponentialDistance(CAIObject*);
-    int ComputeStatusDistance(CAIObject*);
-    int ComputeStatusVisibility(CAIObject*);
-    CAIObject* CheckFieldOfViewModeList();
-    CAIObject* CheckFieldOfViewModeObject(); /* result type inferred */
-    void SetupFieldOfViewCorpse(float, float);
-    void SetupFieldOfViewModeList(aistatus_match*, int, float, float);
-    void SetupFieldOfViewModeObject(CAIObject*, float, float);
-    void ProcessObstacleAvoidance();
-    void EngageObstacleAvoidance(bool, float, float, float);
-    void SetupArbitraryPointUpdate(EMovePointType, BS_STRUCT_Vector_struct*, float);
-    void StartWalkToArbitraryPoint(CAIFilterRealPosition&);
-    void WalkToArbitraryPoint();
-    void CheckCoverpointUsefulness();
-    void WalkToCoverPoint();
-    void WalkToCoverPointDirect();
-    void WalkToCoverPointIndirect();
-    bool StartCoverPointWalk(bool);
-    void StartCoverPointWalkToStored(bool);
-    void CommitCoverPointWalkToStored();
-    void SetCoverPoint(int, bool);
-    CCoverPoint* StoreClosestCoverPoint();
-    void ChooseCoverPoint(ECoverPointSelectionType, const ISceneNode*, float, float);
-    CPathNode* GetNextPathNode(CPathNode*, CPathNode*);
-    CSearchNode* AddChildrenToSearchNodeQueue(CSearchNode*, const CPathNode*, CSearchNodeQueue&, CSearchNodeList&);
-    bool ComputeAStarPath(CPathNode*, const CPathNode*, float, CSearchNodeQueue&, CSearchNodeList&);
-    void CleanupAStarPathWalk();
-    void WalkAStarPath();
-    void UpdateAStarPathWalk();
-    bool SetupAStarPathWalk(const CAIFilterRealVector3&, const CAIFilterRealVector3&, bool);
-    bool SetupAStarPathWalkForPatrol(const CAIFilterRealVector3&);
-    bool StartAStarPathWalk();
-    bool StartAStarPathWalk(CAIObject*);
-
-    /* inferred: the next object of the global list matching the watch list */
-    CAIObject* FindListObject() {
-        CAIObject* first = GetListStart();
-        CAIObject* object;
-        if (m_listObject)
-            object = m_listObject;
-        else
+// CAIObject's inferred inline helpers (declared in CAIObject.h).
+/* inferred: the next object of the global list matching the watch list */
+inline CAIObject* CAIObject::FindListObject() {
+    CAIObject* first = GetListStart();
+    CAIObject* object;
+    if (m_listObject)
+        object = m_listObject;
+    else
+        object = first;
+    for (;;) {
+        object = object->m_next;
+        if (!object)
             object = first;
-        for (;;) {
-            object = object->m_next;
-            if (!object)
-                object = first;
-            if (object != this && object->m_status.MatchStatusList(m_list, m_listCount)) {
-                m_listObject = object;
-                return m_listObject;
-            }
-            if (m_listObject) {
-                if (object == m_listObject)
-                    return 0;
-            } else if (object == first) {
+        if (object != this && object->m_status.MatchStatusList(m_list, m_listCount)) {
+            m_listObject = object;
+            return m_listObject;
+        }
+        if (m_listObject) {
+            if (object == m_listObject)
                 return 0;
-            }
+        } else if (object == first) {
+            return 0;
         }
     }
-    /* inferred: the next object of the global list matching the watch list */
-    CAIObject* SearchList(CAIObject* object, CAIObject* first) {
-        for (;;) {
-            object = object->m_next;
-            if (!object)
-                object = first;
-            if (object != this && object->m_status.MatchStatusList(m_list, m_listCount)) {
-                m_listObject = object;
-                return m_listObject;
-            }
-            if (m_listObject) {
-                if (object == m_listObject)
-                    return 0;
-            } else if (object == first) {
+}
+/* inferred: the next object of the global list matching the watch list */
+inline CAIObject* CAIObject::SearchList(CAIObject* object, CAIObject* first) {
+    for (;;) {
+        object = object->m_next;
+        if (!object)
+            object = first;
+        if (object != this && object->m_status.MatchStatusList(m_list, m_listCount)) {
+            m_listObject = object;
+            return m_listObject;
+        }
+        if (m_listObject) {
+            if (object == m_listObject)
                 return 0;
-            }
+        } else if (object == first) {
+            return 0;
         }
     }
-    bool IsThreatInLineOfSight(float distance) {
-        CAIObject* threat = m_target;
-        float range = distance;
-        if (threat->m_unknown730)
-            range *= 0.5f;
-        if (threat->IsCrouching())
-            range *= 0.75f;
-        return CanSee(threat, range);
-    }
-    // inferred wrapper (see the file comment)
-    bool CanSee(CAIObject* other, float distance) { return IsObjectInLineOfSight(other->m_position, distance, other->IsCrouching()); }
-    /* inferred */
-    void MoveTo(const CAIFilterRealPosition& p) {
-        float y;
-        float z;
-        float x;
-        z = p.z;
-        y = p.y;
-        x = p.x;
-        m_moveTarget.x = x;
-        m_moveTarget.y = y;
-        m_moveTarget.z = z;
-    }
-    /* inferred: the move target set from three components (a path node's position) */
-    void MoveTo(float x, float y, float z) {
-        m_moveTarget.x = x;
-        m_moveTarget.y = y;
-        m_moveTarget.z = z;
-    }
-
-    CAIObject* m_next;
-    CAIFilterObject* m_filter;
-    float m_unknown00c;
-    float m_targetTime;                     // +0x010
-    unsigned char m_team;                   // +0x014
-    unsigned char unknown015[3];
-    CAIFilterRealVector3 m_position;        // +0x018
-    unsigned char unknown028[40];
-    CAIFilterRealVector3 m_moveTarget;      // +0x050
-    float m_angle060;
-    float m_value064;
-    float m_angle068;
-    unsigned char unknown06c[4];
-    CAIFilterRealVector3 m_forward;         // +0x070
-    CAIFilterRealVector3 m_left;
-    CAIFilterRealVector3 m_up;
-    unsigned char unknown0a0[8];
-    CAIFilterRealVector3 m_velocity;        // +0x0a8
-    unsigned char unknown0b8[8];
-    bool m_unknown0c0;
-    unsigned char unknown0c1[3];
-    CAIObject* m_target;                    // +0x0c4
-    CAIFilterTrackView m_positionFilter;    // +0x0c8
-    CAIFilterRealPosition m_aimPoint;       // +0x0f0
-    CAIFilterTrackView m_offsetFilter;      // +0x100
-    CAIFilterTrackView m_velocityFilter;    // +0x128
-    CAIFilterRealPosition m_unknown150;
-    float m_reactionTime;                   // +0x160
-    unsigned char unknown164[4];
-    CAIObjectVectorView m_unknown168;
-    unsigned char unknown174[4];
-    CAIObjectVectorView m_unknown178;
-    unsigned char unknown184[36];
-    unsigned long m_flags1a8;
-    int m_unknown1ac;
-    unsigned long m_flags;                  // +0x1b0
-    CAIStatus m_status;                     // +0x1b4
-    int m_unknown1ec;
-    CAIObjectParameters m_parameters;       // +0x1f0
-    CAISplinePathTraversal m_spline;
-    CSearchNodeList m_searchNodes;
-    CPathNode* m_startNode;
-    CPathNode* m_endNode;
-    CPathNode* m_nextNode;
-    CAIObject* m_followObject;
-    unsigned char unknown274[4];
-    CAIFilterRealPosition m_walkDestination;
-    float m_nextRepath;
-    bool m_walkArrived;
-    unsigned char unknown28d[3];
-    CCoverPoint* m_coverPoint;
-    COVERPOINT_TYPE m_coverType;
-    CAIFilterRealVector3 m_coverPosition;
-    CCoverPoint* m_chosenCoverPoint;
-    bool m_checkCover;
-    unsigned char unknown2ad[3];
-    CAIFilterRealPosition m_peekLocation;
-    bool m_atCoverPoint;
-    unsigned char unknown2c1[3];
-    float m_nextCoverCheck;
-    CAIFilterRealVector3 m_arbitraryPoint;
-    int m_arbitraryPointType;
-    float m_walkStopDistance;
-    CAIFilterRealPosition* m_unknown2e0;
-    bool m_unknown2e4;
-    unsigned char unknown2e5[3];
-    CObstacleAvoidance m_obstacleAvoidance; // +0x2e8
-    CAIObject* m_unknown670;
-    unsigned char unknown674[8];
-    float m_unknown67c;
-    unsigned char unknown680[8];
-    CAIFilterRealPosition m_unknown688;
-    CAIObject* m_listObject;
-    CAIObject* m_seekObject;
-    unsigned char unknown6a0[16];
-    CAIFilterRealPosition m_seekPosition;
-    CAIFilterRealPosition m_seekDirection;
-    float m_seekSideways;
-    float m_seekUp;
-    bool m_unknown6d8;
-    unsigned char unknown6d9[3];
-    float m_listDistance;
-    float m_visionDistance;
-    float m_corpseDistance;
-    float m_fovAngle;
-    float m_listAngle;
-    float m_corpseAngle;
-    aistatus_match m_list[4];
-    int m_listCount;
-    int m_aimMode;                          // +0x728
-    int m_aimChoice;
-    bool m_unknown730;
-    bool m_unknown731;
-    unsigned char unknown732[2];
-};
+}
+inline bool CAIObject::IsThreatInLineOfSight(float distance) {
+    CAIObject* threat = m_target;
+    float range = distance;
+    if (threat->m_inShadow)
+        range *= 0.5f;
+    if (threat->IsCrouching())
+        range *= 0.75f;
+    return CanSee(threat, range);
+}
+// inferred wrapper (see the file comment)
+inline bool CAIObject::CanSee(CAIObject* other, float distance) { return IsObjectInLineOfSight(other->m_position, distance, other->IsCrouching()); }
+/* inferred */
+inline void CAIObject::MoveTo(const CAIFilterRealPosition& p) {
+    float y;
+    float z;
+    float x;
+    z = p.z;
+    y = p.y;
+    x = p.x;
+    m_moveTarget.x = x;
+    m_moveTarget.y = y;
+    m_moveTarget.z = z;
+}
+/* inferred: the move target set from three components (a path node's position) */
+inline void CAIObject::MoveTo(float x, float y, float z) {
+    m_moveTarget.x = x;
+    m_moveTarget.y = y;
+    m_moveTarget.z = z;
+}
 
 /* inferred: a position copy through the three components (z, y, x) */
 inline void Copy(CAIFilterRealPosition& d, const CAIFilterRealPosition& s) {
@@ -660,9 +348,9 @@ static inline bool AreEnemyTeams(unsigned char team, unsigned char other) {
 
 // Inferred: the count of objects targeting this one and its value capped at 15 in the status.
 static inline void AdjustTargetedCount(CAIObject* object, int delta) {
-    object->m_unknown1ec += delta;
-    if (object->m_unknown1ec <= 15)
-        object->m_status.m_values[8] = object->m_unknown1ec;
+    object->m_targetedCount += delta;
+    if (object->m_targetedCount <= 15)
+        object->m_status.m_values[8] = object->m_targetedCount;
     else
         object->m_status.m_values[8] = 15;
 }
@@ -746,8 +434,8 @@ void CAIObject::ResetGlobalList() {
 bool CAIObject::UpdateReactionTime() {
     if (m_target == 0) {
         if (3.0f + m_reactionTime > g_aigAIFilterGlobalObject.m_time)
-            m_unknown731 = false;
-    } else if (m_unknown731) {
+            m_lookPointSet = false;
+    } else if (m_lookPointSet) {
         m_reactionTime = g_aigAIFilterGlobalObject.m_time;
     }
     return true;
@@ -792,7 +480,7 @@ float CAIObject::TestGrenadeShot(float) {
     apex.x = 0.0f;
     apex.y = 0.5f * reach;
     apex.z = 91.65313f * (half * half);
-    apex.RotateAboutZ(m_angle068);
+    apex.RotateAboutZ(m_angles.yaw);
     apex.x = apex.x + hand.x;
     apex.y = apex.y + hand.y;
     apex.z = apex.z + hand.z;
@@ -816,10 +504,10 @@ void CAIObject::UpdateTargetPosition() {
     CAIFilterTrackVector zero;
     CAIFilterRealPosition position;
     CAIObject* target = m_target;
-    if (m_unknown6d8)
+    if (m_targetSeen)
         position = target->m_position;
     else
-        position = m_unknown150;
+        position = m_lookPoint;
     CAIFilterTrackVector relative = *(CAIFilterTrackVector*)&target->m_velocity;
     dt = g_aigAIFilterGlobalObject.m_time - m_targetTime;
     relative.x -= m_velocity.x;
@@ -829,7 +517,7 @@ void CAIObject::UpdateTargetPosition() {
     m_velocityFilter.Update(relative, zero, dt);
     m_positionFilter.Update(*(CAIFilterTrackVector*)&position, relative, dt);
     distance = m_position.GetDistanceXYZReal(position);
-    if (((volatile unsigned long&)m_flags & 0x10) == 0x10 && m_unknown6d8) {
+    if (((volatile unsigned long&)m_statusFlags & 0x10) == 0x10 && m_targetSeen) {
         dx = position.x - m_position.x;
         dy = position.y - m_position.y;
         dz = position.z - m_position.z;
@@ -853,9 +541,9 @@ void CAIObject::UpdateTargetPosition() {
         offset.z -= dz;
         m_offsetFilter.Update2(offset, zero, dt);
     }
-    if (((volatile unsigned long&)m_flags & 1) == 1) {
-        (volatile unsigned long&)m_flags &= ~1;
-        (volatile unsigned long&)m_flags &= ~0x10;
+    if (((volatile unsigned long&)m_statusFlags & 1) == 1) {
+        (volatile unsigned long&)m_statusFlags &= ~1;
+        (volatile unsigned long&)m_statusFlags &= ~0x10;
     }
     m_aimPoint = X_POSF;
     switch (m_aimMode) {
@@ -1128,11 +816,11 @@ void CAIObject::SetCoordinateAxisDirection(float forwardX, float forwardY, float
     m_up.x = upX;
     m_up.y = upY;
     m_up.z = upZ;
-    m_angle068 = MathFunAtan2F(-m_forward.y, m_forward.x);
+    m_angles.yaw = MathFunAtan2F(-m_forward.y, m_forward.x);
     CAIFilterRealVector3 rotated = m_left;
-    rotated.RotateAboutZ(-m_angle068);
-    m_value064 = 0.0f;
-    m_angle060 = MathFunAtan2F(-rotated.z, rotated.y);
+    rotated.RotateAboutZ(-m_angles.yaw);
+    m_angles.roll = 0.0f;
+    m_angles.pitch = MathFunAtan2F(-rotated.z, rotated.y);
 }
 
 void CAIObject::SetCoordinateAxisDirection(CAIFilterRealVector3& forward, CAIFilterRealVector3& left,
@@ -1140,11 +828,11 @@ void CAIObject::SetCoordinateAxisDirection(CAIFilterRealVector3& forward, CAIFil
     m_forward = forward;
     m_left = left;
     m_up = up;
-    m_angle068 = MathFunAtan2F(-m_forward.y, m_forward.x);
+    m_angles.yaw = MathFunAtan2F(-m_forward.y, m_forward.x);
     CAIFilterRealVector3 rotated = m_left;
-    rotated.RotateAboutZ(-m_angle068);
-    m_value064 = 0.0f;
-    m_angle060 = MathFunAtan2F(-rotated.z, rotated.y);
+    rotated.RotateAboutZ(-m_angles.yaw);
+    m_angles.roll = 0.0f;
+    m_angles.pitch = MathFunAtan2F(-rotated.z, rotated.y);
 }
 
 void CAIObject::GetCoordinateAxisDirection(CAIFilterRealVector3* forward, CAIFilterRealVector3* left,
@@ -1171,21 +859,21 @@ float CAIObject::GetDistanceSquaredXYReal(CAIObject* other) {
 }
 
 CAIObject* CAIObject::SetTarget(CAIObject* target) {
-    m_unknown0c0 = false;
+    m_nonAITarget = false;
     if (target == m_target)
         return m_target;
-    m_unknown6d8 = false;
+    m_targetSeen = false;
     CAIObject* old = m_target;
     m_target = target;
     if (target) {
         float z = target->m_position.z;
         float y = target->m_position.y;
         float x = target->m_position.x;
-        m_unknown150.x = x;
-        m_unknown150.y = y;
-        m_unknown150.z = z;
-        m_unknown6d8 = true;
-        m_unknown731 = true;
+        m_lookPoint.x = x;
+        m_lookPoint.y = y;
+        m_lookPoint.z = z;
+        m_targetSeen = true;
+        m_lookPointSet = true;
         CalculateTargetPosition();
     } else if (m_parameters.m_moveMode == 8 || m_parameters.m_moveMode == 2) {
         if (m_arbitraryPointType == 1 || m_arbitraryPointType == 2)
@@ -1200,12 +888,12 @@ CAIObject* CAIObject::SetTarget(CAIObject* target) {
 
 void CAIObject::SetNonAITarget(BSObject* object) {
     SetTarget(0);
-    m_unknown0c0 = true;
+    m_nonAITarget = true;
     if (object && object->triggerObject && object->triggerObject->core) {
-        (CAIFilterRealPosition&)m_positionFilter.m_value = ((BSPositionView*)object->triggerObject->core)->position;
+        (CAIFilterRealPosition&)m_positionFilter.m_value = *(const CAIFilterRealPosition*)object->triggerObject->core->position;
         m_aimPoint = (CAIFilterRealPosition&)m_positionFilter.m_value;
-        m_unknown150 = (CAIFilterRealPosition&)m_positionFilter.m_value;
-        m_unknown150.z -= 1.0f;
+        m_lookPoint = (CAIFilterRealPosition&)m_positionFilter.m_value;
+        m_lookPoint.z -= 1.0f;
     }
 }
 
@@ -1277,7 +965,7 @@ int CAIObject::ComputeStatusThreatValue(CAIObject* other) {
 
 int CAIObject::ComputeStatusLOSValue(CAIObject* other) {
     float distance = m_parameters.m_sightDistance;
-    if (other->m_unknown730)
+    if (other->m_inShadow)
         distance *= 0.5f;
     if (other->IsCrouching())
         distance *= 0.75f;
@@ -1471,7 +1159,7 @@ bool CAIObject::SetupAStarPathWalkForPatrol(const CAIFilterRealVector3& point) {
     case 1:
     case 2:
     default:
-        if (m_target && m_unknown6d8) {
+        if (m_target && m_targetSeen) {
             float tz = m_target->m_position.z;
             float ty = m_target->m_position.y;
             float tx = m_target->m_position.x;
@@ -1479,16 +1167,16 @@ bool CAIObject::SetupAStarPathWalkForPatrol(const CAIFilterRealVector3& point) {
             m_arbitraryPoint.y = ty;
             m_arbitraryPoint.z = tz;
         } else {
-            float tz = m_unknown150.z;
-            float ty = m_unknown150.y;
-            float tx = m_unknown150.x;
+            float tz = m_lookPoint.z;
+            float ty = m_lookPoint.y;
+            float tx = m_lookPoint.x;
             m_arbitraryPoint.x = tx;
             m_arbitraryPoint.y = ty;
             m_arbitraryPoint.z = tz;
         }
-        m_unknown2e0->x = m_arbitraryPoint.x;
-        m_unknown2e0->y = m_arbitraryPoint.y;
-        m_unknown2e0->z = m_arbitraryPoint.z;
+        m_arbitraryPointOut->x = m_arbitraryPoint.x;
+        m_arbitraryPointOut->y = m_arbitraryPoint.y;
+        m_arbitraryPointOut->z = m_arbitraryPoint.z;
         break;
     case 3:
     case 4:
@@ -1540,17 +1228,17 @@ bool CAIObject::StartAStarPathWalk() {
         delete node;
         node = (CSearchNode*)m_searchNodes.head;
     }
-    if (m_unknown2e0) {
-        m_arbitraryPoint.x = m_unknown2e0->x;
-        m_arbitraryPoint.y = m_unknown2e0->y;
-        m_arbitraryPoint.z = m_unknown2e0->z;
+    if (m_arbitraryPointOut) {
+        m_arbitraryPoint.x = m_arbitraryPointOut->x;
+        m_arbitraryPoint.y = m_arbitraryPointOut->y;
+        m_arbitraryPoint.z = m_arbitraryPointOut->z;
     }
     switch (m_arbitraryPointType) {
     case 0:
     case 1:
     case 2:
     default:
-        if (m_target && m_unknown6d8) {
+        if (m_target && m_targetSeen) {
             float tz = m_target->m_position.z;
             float ty = m_target->m_position.y;
             float tx = m_target->m_position.x;
@@ -1558,16 +1246,16 @@ bool CAIObject::StartAStarPathWalk() {
             m_arbitraryPoint.y = ty;
             m_arbitraryPoint.z = tz;
         } else {
-            float tz = m_unknown150.z;
-            float ty = m_unknown150.y;
-            float tx = m_unknown150.x;
+            float tz = m_lookPoint.z;
+            float ty = m_lookPoint.y;
+            float tx = m_lookPoint.x;
             m_arbitraryPoint.x = tx;
             m_arbitraryPoint.y = ty;
             m_arbitraryPoint.z = tz;
         }
-        m_unknown2e0->x = m_arbitraryPoint.x;
-        m_unknown2e0->y = m_arbitraryPoint.y;
-        m_unknown2e0->z = m_arbitraryPoint.z;
+        m_arbitraryPointOut->x = m_arbitraryPoint.x;
+        m_arbitraryPointOut->y = m_arbitraryPoint.y;
+        m_arbitraryPointOut->z = m_arbitraryPoint.z;
         break;
     case 3:
     case 4:
@@ -1615,7 +1303,7 @@ void CAIObject::UpdateAStarPathWalk() {
         case 1:
         case 2:
         default:
-            if (m_target && m_unknown6d8) {
+            if (m_target && m_targetSeen) {
                 float tz = m_target->m_position.z;
                 float ty = m_target->m_position.y;
                 float tx = m_target->m_position.x;
@@ -1623,16 +1311,16 @@ void CAIObject::UpdateAStarPathWalk() {
                 m_arbitraryPoint.y = ty;
                 m_arbitraryPoint.z = tz;
             } else {
-                float tz = m_unknown150.z;
-                float ty = m_unknown150.y;
-                float tx = m_unknown150.x;
+                float tz = m_lookPoint.z;
+                float ty = m_lookPoint.y;
+                float tx = m_lookPoint.x;
                 m_arbitraryPoint.x = tx;
                 m_arbitraryPoint.y = ty;
                 m_arbitraryPoint.z = tz;
             }
-            m_unknown2e0->x = m_arbitraryPoint.x;
-            m_unknown2e0->y = m_arbitraryPoint.y;
-            m_unknown2e0->z = m_arbitraryPoint.z;
+            m_arbitraryPointOut->x = m_arbitraryPoint.x;
+            m_arbitraryPointOut->y = m_arbitraryPoint.y;
+            m_arbitraryPointOut->z = m_arbitraryPoint.z;
             break;
         case 3:
         case 4:
@@ -1997,7 +1685,7 @@ CCoverPoint* CAIObject::StoreClosestCoverPoint() {
     return 0;
 }
 
-void CAIObject::ChooseCoverPoint(ECoverPointSelectionType type, const ISceneNode* node, float radius,
+CCoverPoint* CAIObject::ChooseCoverPoint(ECoverPointSelectionType type, const ISceneNode* node, float radius,
                                  float range) {
     CAIObject* const self = this;
     float z;
@@ -2026,12 +1714,12 @@ void CAIObject::ChooseCoverPoint(ECoverPointSelectionType type, const ISceneNode
     float half = 0.5f * radius;
     distance = half * half;
     range *= range;
-    m_chosenCoverPoint = Select(self, position, from, t, distance, range);
+    return m_chosenCoverPoint = Select(self, position, from, t, distance, range);
 }
 
 void CAIObject::SetCoverPoint(int index, bool flag) {
     if (m_coverPoint) {
-        m_flags1a8 &= ~2;
+        m_flags &= ~2;
         if (m_coverPoint) {
             m_coverPoint->FlagAsUnoccupied(m_coverType);
             m_coverPoint = 0;
@@ -2120,10 +1808,10 @@ bool CAIObject::StartCoverPointWalk(bool commit) {
         m_parameters.m_retried = false;
         m_nextRepath = 1.0f + g_aigAIFilterGlobalObject.m_time;
         m_parameters.m_nextCheck = 0.3f + g_aigAIFilterGlobalObject.m_time;
-        m_unknown2e4 = false;
-        if (m_unknown2e4) {
+        m_avoidObstacles = false;
+        if (m_avoidObstacles) {
             m_obstacleAvoidance.PrepareForAvoidance(m_moveTarget);
-            m_unknown67c = 0.0f;
+            m_obstacleAvoidance.m_clearanceSquared = 0.0f;
         }
     }
     if (!m_coverPoint->FlagAsOccupied(m_coverType))
@@ -2137,18 +1825,18 @@ void CAIObject::CommitCoverPointWalkToStored() {
     m_parameters.m_retried = false;
     m_nextRepath = 1.0f + g_aigAIFilterGlobalObject.m_time;
     m_parameters.m_nextCheck = 0.3f + g_aigAIFilterGlobalObject.m_time;
-    m_unknown2e4 = false;
-    if (m_unknown2e4) {
+    m_avoidObstacles = false;
+    if (m_avoidObstacles) {
         m_obstacleAvoidance.PrepareForAvoidance(m_moveTarget);
-        m_unknown67c = 0.0f;
+        m_obstacleAvoidance.m_clearanceSquared = 0.0f;
     }
     m_parameters.m_moveMode = 9;
     m_filter->SetMoveTarget(m_moveTarget);
     m_parameters.m_state &= ~7;
 }
 
-void CAIObject::StartCoverPointWalkToStored(bool walk) {
-    StartCoverPointWalk(walk);
+bool CAIObject::StartCoverPointWalkToStored(bool walk) {
+    return StartCoverPointWalk(walk);
 }
 
 void CAIObject::CheckCoverpointUsefulness() {
@@ -2296,7 +1984,7 @@ void CAIObject::WalkToCoverPointIndirect() {
 void CAIObject::SetupArbitraryPointUpdate(EMovePointType type, BS_STRUCT_Vector_struct* vector, float value) {
     m_arbitraryPointType = type;
     m_walkStopDistance = value;
-    m_unknown2e0 = (CAIFilterRealPosition*)vector;
+    m_arbitraryPointOut = (CAIFilterRealPosition*)vector;
 }
 
 void CAIObject::StartWalkToArbitraryPoint(CAIFilterRealPosition& point) {
@@ -2343,7 +2031,7 @@ void CAIObject::WalkToArbitraryPoint() {
         case 1:
         case 2:
         default:
-            if (m_target && m_unknown6d8) {
+            if (m_target && m_targetSeen) {
                 float z = m_target->m_position.z;
                 float y = m_target->m_position.y;
                 float x = m_target->m_position.x;
@@ -2351,16 +2039,16 @@ void CAIObject::WalkToArbitraryPoint() {
                 m_arbitraryPoint.y = y;
                 m_arbitraryPoint.z = z;
             } else {
-                float z = m_unknown150.z;
-                float y = m_unknown150.y;
-                float x = m_unknown150.x;
+                float z = m_lookPoint.z;
+                float y = m_lookPoint.y;
+                float x = m_lookPoint.x;
                 m_arbitraryPoint.x = x;
                 m_arbitraryPoint.y = y;
                 m_arbitraryPoint.z = z;
             }
-            m_unknown2e0->x = m_arbitraryPoint.x;
-            m_unknown2e0->y = m_arbitraryPoint.y;
-            m_unknown2e0->z = m_arbitraryPoint.z;
+            m_arbitraryPointOut->x = m_arbitraryPoint.x;
+            m_arbitraryPointOut->y = m_arbitraryPoint.y;
+            m_arbitraryPointOut->z = m_arbitraryPoint.z;
             break;
         case 3:
         case 4:
@@ -2391,10 +2079,10 @@ void CAIObject::WalkToArbitraryPoint() {
 }
 
 void CAIObject::EngageObstacleAvoidance(bool engage, float, float, float distance) {
-    m_unknown2e4 = engage;
-    if (m_unknown2e4) {
+    m_avoidObstacles = engage;
+    if (m_avoidObstacles) {
         m_obstacleAvoidance.PrepareForAvoidance(m_moveTarget);
-        m_unknown67c = distance * distance;
+        m_obstacleAvoidance.m_clearanceSquared = distance * distance;
     }
 }
 
@@ -2402,11 +2090,11 @@ void CAIObject::ProcessObstacleAvoidance() {
     float z = m_moveTarget.z;
     float y = m_moveTarget.y;
     float x = m_moveTarget.x;
-    m_obstacleAvoidance.m_unknown368.x = x;
-    m_obstacleAvoidance.m_unknown368.y = y;
-    m_obstacleAvoidance.m_unknown368.z = z;
+    m_obstacleAvoidance.m_position.x = x;
+    m_obstacleAvoidance.m_position.y = y;
+    m_obstacleAvoidance.m_position.z = z;
     m_obstacleAvoidance.RunEnvironmentCollisionChecks();
-    m_obstacleAvoidance.DetermineNewObjectivePosition(m_unknown688);
+    m_obstacleAvoidance.DetermineNewObjectivePosition(m_avoidanceTarget);
 }
 
 void CAIObject::SetupFieldOfViewModeObject(CAIObject* object, float distance, float angle) {
@@ -2454,7 +2142,7 @@ CAIObject* CAIObject::CheckFieldOfViewModeObject() {
     CAIObject* object = m_seekObject;
     angle = m_fovAngle;
     distance = m_visionDistance;
-    if (object->m_unknown730)
+    if (object->m_inShadow)
         distance *= 0.5f;
     if (object->IsCrouching())
         distance *= 0.75f;
@@ -2463,11 +2151,11 @@ CAIObject* CAIObject::CheckFieldOfViewModeObject() {
             float z = m_seekObject->m_position.z;
             float y = m_seekObject->m_position.y;
             float x = m_seekObject->m_position.x;
-            m_unknown150.x = x;
-            m_unknown150.y = y;
-            m_unknown150.z = z;
-            m_unknown6d8 = 1;
-            m_unknown731 = 1;
+            m_lookPoint.x = x;
+            m_lookPoint.y = y;
+            m_lookPoint.z = z;
+            m_targetSeen = 1;
+            m_lookPointSet = 1;
         }
         return m_seekObject;
     }
@@ -2483,7 +2171,7 @@ CAIObject* CAIObject::CheckFieldOfViewModeList() {
     float angle;
     angle = m_listAngle;
     distance = m_listDistance;
-    if (object->m_unknown730)
+    if (object->m_inShadow)
         distance *= 0.5f;
     if (object->IsCrouching())
         distance *= 0.75f;
@@ -2543,7 +2231,7 @@ CAIObject* CAIObject::CheckFieldOfViewCorpse() {
             float angle;
             angle = m_corpseAngle;
             distance = m_corpseDistance;
-            if (object->m_unknown730)
+            if (object->m_inShadow)
                 distance *= 0.5f;
             if (object->IsCrouching())
                 distance *= 0.75f;
@@ -2561,7 +2249,7 @@ bool CAIObject::IsObjectInFieldOfView(CAIFilterRealPosition& position, float dis
         printf("Warning: IOIFOV - Vision distance is zero, changing to default\n");
         distance = 50.0f;
     }
-    if ((m_flags & 8) == 8)
+    if ((m_statusFlags & 8) == 8)
         return false;
     float range = distance;
     if (range <= 0.001f) {
@@ -2651,17 +2339,17 @@ CAIObject* CAIObject::CheckLineOfSightModeObject() {
             float z = m_seekObject->m_position.z;
             float y = m_seekObject->m_position.y;
             float x = m_seekObject->m_position.x;
-            m_unknown150.x = x;
-            m_unknown150.y = y;
-            m_unknown150.z = z;
-            m_unknown6d8 = 1;
-            m_unknown731 = 1;
+            m_lookPoint.x = x;
+            m_lookPoint.y = y;
+            m_lookPoint.z = z;
+            m_targetSeen = 1;
+            m_lookPointSet = 1;
         } else {
-            m_unknown6d8 = 0;
+            m_targetSeen = 0;
         }
     } else {
         float distance = m_visionDistance;
-        if (object->m_unknown730)
+        if (object->m_inShadow)
             distance *= 0.5f;
         if (object->IsCrouching())
             distance *= 0.75f;
@@ -2678,7 +2366,7 @@ CAIObject* CAIObject::CheckLineOfSightModeList() {
     if (!object)
         return 0;
     float distance = m_listDistance;
-    if (object->m_unknown730)
+    if (object->m_inShadow)
         distance *= 0.5f;
     if (object->IsCrouching())
         distance *= 0.75f;
@@ -2693,7 +2381,7 @@ CAIObject* CAIObject::CheckLineOfSightModeList() {
 }
 
 bool CAIObject::IsObjectInLineOfSight(CAIFilterRealPosition& position, float distance, bool low) {
-    if ((m_flags & 8) == 8)
+    if ((m_statusFlags & 8) == 8)
         return false;
     float range = distance;
     if (range <= 0.001f) {
@@ -2724,7 +2412,7 @@ bool CAIObject::IsObjectInLineOfSight(CAIFilterRealPosition& position, float dis
 }
 
 inline bool CAIObject::IsObjectInLineOfSightFromEye(CAIFilterRealPosition& position, float distance, bool low) {
-    if ((m_flags & 8) == 8)
+    if ((m_statusFlags & 8) == 8)
         return false;
     float range = distance;
     if (range <= 0.001f) {
@@ -2850,24 +2538,24 @@ inline void SqrtInPlace(float& x)
 
 void CAIObject::PropagateSoundToAllObjects(const CAIFilterSoundInfo& info, CAIObject* object) {
     for (; object; object = object->m_next) {
-        if (info.m_source == object->m_filter)
+        if (info.m_filter == object->m_filter)
             continue;
         float range = object->m_parameters.m_hearing * info.m_volume;
-        float dx = object->m_position.x - info.x;
-        float dy = object->m_position.y - info.y;
-        float dz = object->m_position.z - info.z;
+        float dx = object->m_position.x - info.m_position.x;
+        float dy = object->m_position.y - info.m_position.y;
+        float dz = object->m_position.z - info.m_position.z;
         float distance = dx * dx + dy * dy + dz * dz;
         if (distance < range * range) {
             SoundEventView* event = (SoundEventView*)BSEventGetEventMemoryBlock(sizeof(SoundEventView));
-            event->x = info.x;
-            event->y = info.y;
-            event->z = info.z;
-            event->type = info.m_type;
+            event->x = info.m_position.x;
+            event->y = info.m_position.y;
+            event->z = info.m_position.z;
+            event->object = info.m_object;
             SqrtInPlace(distance);
             event->volume = info.m_volume * (1.0f / distance);
             event->notSound51 = info.m_sound != 51;
-            event->value = info.m_value2c;
-            if (info.m_source && !(AreEnemyTeams(object->m_team, info.m_source->m_aiObject->m_team) ? 15 : 0))
+            event->value = info.m_value;
+            if (info.m_filter && !(AreEnemyTeams(object->m_team, info.m_filter->m_aiObject->m_team) ? 15 : 0))
                 event->status = 0;
             else
                 event->status = info.m_status;
@@ -2930,7 +2618,7 @@ TriggerObject_struct* CAIObject::ChooseMMGPoint() {
 }
 
 bool CAIObject::ShouldILeaveMMG(TriggerObject_struct* trigger) {
-    if (m_target && m_unknown6d8) {
+    if (m_target && m_targetSeen) {
         MOH_core_Struct* core = trigger->core;
         CAIFilterRealPosition position;
         float x;

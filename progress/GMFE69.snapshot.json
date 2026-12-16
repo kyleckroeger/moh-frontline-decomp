@@ -327,8 +327,8 @@
     "src/ea/timerthread.cpp": "6bdb3b3fbcdb8cfa0623d3ad505e78ee80df6162bd662aceb341b38c11417ce6",
     "src/game/AIDoodad.cpp": "d2428c10897b243e704821f46f4f676518b02844707bb222d3d42f6859517b6d",
     "src/game/AIFilter.cpp": "d6b4c887106382b5160420d40b3f25ff6a86893c8c52dab4a7fba2ee6d332299",
-    "src/game/AIObject.cpp": "06d91e4acfe332634824e8c85063f1c7285887ed4504bf343b3982eacc44750e",
-    "src/game/AIObject_ctor.cpp": "cdb6c9e7f058b66ceaec10d434a1799fa09fe47cb4f69151470bbb99b8ff955c",
+    "src/game/AIObject.cpp": "644c9dac9fb253c9c64cd973915e75451a1343aa04ccf61327d68e2895bb7ec4",
+    "src/game/AIObject_ctor.cpp": "bbad09feae57514cdfd6d21802c035c689bef0457b0765f85f6ab41879d5b04c",
     "src/game/AIPlayerDoodad.cpp": "982ee2013f9059368591c709399f208b0bada0f2d96871d9504566c725196c34",
     "src/game/AIPlayerObject.cpp": "5e68328a02a58f282a205b81c441092078415f435726e5e7526c38fb41d79272",
     "src/game/AISoldierDoodad.cpp": "cfc27cf26a10b29cbe663d57d2c60b1d72fab94d6c78f6f9d85e5bd1d59f6974",
@@ -409,7 +409,7 @@
     "src/game/clsn_table.cpp": "a3a18d5b33218fd15c208820c98913be427da00a9d12edccbe317ee040872892",
     "src/game/collision.cpp": "cd9ba54c76ee77a9dddff2075ef81521db071820d06e5526ec66f12c8090ebbc",
     "src/game/collisionvolume.cpp": "3f6c856095cf0dc8aea0ab8cc62f45c4abe43949821858526bdcbf627c92c3ef",
-    "src/game/compartment.cpp": "93c0fdd2acc23bb954f5bfc6dee1f97ffe5fbcf7776dc2c50ac858f19083215a",
+    "src/game/compartment.cpp": "0efc71a61352304a74afd42f831766f1a900051e70da696a1ce755af17d5e163",
     "src/game/configfile.cpp": "3748d78b93956fbac63da1a6e6321638ffa2bf0e47b612b6880c4cc9ce552b23",
     "src/game/csg_volume.cpp": "2603e4bac9dc9e196f56ca880b1afc847e40d320c8ca4b72c249e98f52d72603",
     "src/game/debug_picker.cpp": "ca1ce94366dc57924a2e30e5ee82a6e21ce74205ea84d2961b1ce7654e135531",
@@ -871,7 +871,7 @@
     "include/game/CAIFilterSoldierObject.h": "c962716d2b9daada93279bf71947efa2f63a939d272583f69897574f7ec04a23",
     "include/game/CAIFilterSoundInfo.h": "901a68c91876fd133611ceac276e11e5df21d97f27b14885652f97d58e540fca",
     "include/game/CAIFilterTankObject.h": "d37b99fb43ac5ded6c81b7ef4422d95b78dc0f2d40fa3725ff7625cfb95b79bb",
-    "include/game/CAIObject.h": "19aae1391f84d37dbe2613b0c9bf7d29b2eb33c8ac1494583b1b45d9c105cf84",
+    "include/game/CAIObject.h": "8bdb4aaeb3624ea08f8f5d263e25451fa040b33b67a726343526a8c84676cdd5",
     "include/game/CAIPlayerDoodad.h": "ebdb6c3d1f9bb1587818212176503ac88e913aeb1ecd72bc757cd35dc894d4b6",
     "include/game/CAIPlayerObject.h": "eec4dc3599f463082476ca2bcfa40c426c8338ee8fb262fd3ffa74fd8438d051",
     "include/game/CAISoldierDoodad.h": "b46fb97e261277713b61af3361f437639abe0f6c62b04a25f2ab42538e99ce14",
@@ -999,7 +999,7 @@
     "include/game/CWorldVolume.h": "c2dce44435f5ef9ae97dde643ce812c21b218e8f902130c7d60bba12dacf4841",
     "include/game/CharSkel.h": "9e9c967bf546f968761753f083f958383dce6bb5fbe86f2ce654fcf25acf24ec",
     "include/game/Cheats.h": "269f4d0af2def7f164b991239ecb42b99fc81b72e1dbb534650f8207000ec381",
-    "include/game/ConfigView.h": "763aa868138e65a96acb6ed5138add8f9784ef2ecaa4c403bac999cdaed15b6f",
+    "include/game/ConfigView.h": "90398376be1b1e0e0769d54f14c6009be32fdcfaa0728e3f1406c31e682c0049",
     "include/game/CoverPointTypes.h": "4daa4322f5f2346a168caca29072d5e1ccff05a0723bbdc2da532b5417c436c9",
     "include/game/DMRender.h": "26466717fcd5f1cb35d77ef71307c6e7199f7393a7af01adcde05f3278e3fbec",
     "include/game/DwiContainers.h": "402750400cdd1052d090768fffe46bd696dde5568a4c1aa494da2536d41f46a5",
@@ -1405,7 +1405,7 @@
     "config/GMFE69/coda.json": "d2c42ce32d8ad66a5cef3d99f20c0232b40ba880db3efd90b1fc980d3827b7b7",
     "config/GMFE69/collision.json": "c3bf4e40428b1865580c6deba3885a2e81f74f403ee6e0201049ebc3a1c479b2",
     "config/GMFE69/collisionvolume.json": "1aec40977b13216070ce4d06277bc3e79f6566ee233099914a6d934dfb1eebae",
-    "config/GMFE69/compartment.json": "6e5beba5a3784cf19878d61fadc62a9f3ba030ee1933f2635007afe291ece70a",
+    "config/GMFE69/compartment.json": "51d06db38201fcded1de0844b1b2c360028070215d01e6f1127cc8b8d1fe9043",
     "config/GMFE69/configfile.json": "a4140867e8a9efc759327f2caa10d73fbfd3e9c01678ecc7f7ea4de724a335b0",
     "config/GMFE69/cpudetect.json": "51e3e04cc10f0943c50f2a4a0e8203d2e242c3380db0169ac28c1104666b254d",
     "config/GMFE69/csg_volume.json": "8ad6bf513ca907977e93c58524fc91baba8f103cf6257c796c36640f7d041516",
@@ -19209,7 +19209,7 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "378f093a9d25f02307839bc5752297b5ae7334b699a2a7f2f64b3da99b87378c",
+      "object_sha256": "aabe03dd094addd791ba461a963d293d2d715b506ae8cdacd6c0e69ff26db89c",
       "extab_patches": [
         {
           "unit": "AIObject",
@@ -19236,7 +19236,7 @@
           "original": "2500"
         }
       ],
-      "linked_sha256": "7c83d9952be32cb24287c224b6128d38f58329f04782245f266b08709f4926c9"
+      "linked_sha256": "261b0ca463623eb451f7ba2c0bbb64a0340dc6fe6ba14bc8a7be98af3b8060fd"
     },
     {
       "id": "smixer",
@@ -23780,8 +23780,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "e52bea11956e3596bd8294237ba9e9b66a3d78946bc327257ead43d351325d99",
-      "linked_sha256": "9138782a75c5f347c650a3b04bf1b5aa87ba8d462e887baa40f4d24cd8b447af"
+      "object_sha256": "48c8217d9d6cc1ad814b01326e56f77fa6ffa04df13851d6065d2433d7136506",
+      "linked_sha256": "dd0041619940e1a87a819cf5f4209066ee2c9c480eda43fa37d3f0bf7cfa5e70"
     },
     {
       "id": "line",
@@ -26139,7 +26139,7 @@
         "__ct__13CCptShadowBinFP10CRenderBin",
         "__dt__Q23dwi11fast_vec<i>Fv"
       ],
-      "object_sha256": "8bd87858ecc71d885b2149baa048225c8027621979eef44832bbb6e7e0dfa5bc",
+      "object_sha256": "a3ff7e81de70c4f3e8318993ba625aefd7aa581fedaaefbe7eefed742b1dfda6",
       "zero_fills": [
         {
           "unit": "compartment",
@@ -26156,7 +26156,7 @@
           "compiled_sha256": "4f3d75fe692782b71ddd1b01fd948618ddad48c23b69649e5e438b0fb5f0a685"
         }
       ],
-      "linked_sha256": "3e28be6653e5ad874b119555c2750a1640486607ccd21473b20252e6d25464d8"
+      "linked_sha256": "ab6e16d1c0c63362b062aa185ca8c13e070f78a8e5beb71c2a9ed4a17aa109df"
     }
   ],
   "code_map": {

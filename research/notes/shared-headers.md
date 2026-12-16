@@ -4272,7 +4272,7 @@ their accessor inlines are gone: the users write `m_extentMinX->value`. All 71 i
 - ConfigView.h (new): g_config's nine partial views (and shadow.cpp's ShadowConfigView) are one struct; a switch is named
   after the drawing code it turns off (inferred; in no symbol). Nothing in the image sets one after the constructor.
 - CFog.h (new): Moh2's colour/distances and scene.cpp's two planes are one 0x50-byte class; FogView (staticmesh, dmesh,
-  particlesystem) is CDrawContext::m_fog itself. compartment_head.cpp keeps its ConfigView and FogView until dA moves it.
+  particlesystem) is CDrawContext::m_fog itself. compartment.cpp uses both, and CExplosion.h, since dA moved it.
 - ViewportView (player, pumhandler, sprite, player_weapon_object) is CViewport; CScreenView (popup, ConfigGC) is
   CScreenFieldMode; Moh2's CDrawContext is the shared one.
 - SurfaceView (player, thrown_obj, impact_dtor) and decal's SurfaceInfo are CDBFile.h's CDBTri info word.
@@ -4299,8 +4299,10 @@ CAIObject's ten private definitions outside AIObject.cpp and AIObject_ctor.cpp a
   static member may have an incomplete type), so dwi_prime_list stays out of its users.
 - ObstacleAvoidance.cpp needs the GetStatusFlags() inline: a plain member read shares one load between the test and the clear.
 - The status variables 0 to 5, 8 and 13, "health" or "data1b4" before, are m_status.m_values[n].
-AIObject.cpp and AIObject_ctor.cpp keep their CAIObject, CAIObjectParameters, CAIObjectVectorView, CObstacleAvoidance, CAIFilterSoundInfo,
-CCoverPoint, CoverPointObjectView and CAIFilterTrack* copies until dA swaps them for the headers.
+AIObject.cpp and AIObject_ctor.cpp are on the headers too (dA, 2026-12-16): no CAIObject member disagreed, only names; none of the header's
+names was wrong. ChooseCoverPoint and StartCoverPointWalkToStored return their results there now. CAIObject's and CAIFilterTrackView's
+inline helpers are declared in the header and defined in AIObject.cpp. One unit was tried again on the shared class: the destructor still expands
+RemoveFromGlobalList (424 B for 324). Private in AIObject.cpp: SoundEventView, the event block (no other file reads it).
 
 ### The bullet classes, CExplosion.h, CImpact.h, CMemFactory.h; the display-mesh records
 - CExplosion.h, CImpact.h, CMemFactory.h (new). projectilebullet, thrownbullet and world_object use the shared classes throughout (eleven

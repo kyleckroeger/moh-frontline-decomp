@@ -1,5 +1,5 @@
 // CAIObject: one AI-driven object (the AI-side state of a soldier, a tank or the player); its CAIFilter object links it to
-// the game object. Shared by every file that uses it, but AIObject.cpp and AIObject_ctor.cpp, which still have their own.
+// the game object. Shared by every file that uses it.
 //
 // From the original: the name, the functions and the virtual table's order. The size, 0x738 bytes, is where the derived
 // classes' members start. Inferred: the result types, the members and their names (from AIObject.cpp, the filters in
@@ -196,6 +196,13 @@ public:
     bool SetupAStarPathWalkForPatrol(const CAIFilterRealVector3&);
     bool StartAStarPathWalk();
     bool StartAStarPathWalk(CAIObject*);
+    /* inferred inline helpers; AIObject.cpp, the only user, defines them */
+    inline CAIObject* FindListObject();
+    inline CAIObject* SearchList(CAIObject* object, CAIObject* first);
+    inline bool IsThreatInLineOfSight(float distance);
+    inline bool CanSee(CAIObject* other, float distance);
+    inline void MoveTo(const CAIFilterRealPosition& p);
+    inline void MoveTo(float x, float y, float z);
     CVector3 GetVelocity() const { return (const CVector3&)m_velocity; }    // inferred from bsbifunc.cpp
     unsigned long GetStatusFlags() const { return m_statusFlags; }          // inferred from ObstacleAvoidance.cpp
 

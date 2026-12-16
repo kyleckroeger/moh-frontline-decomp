@@ -15,7 +15,7 @@
 // functions); every call was inlined and the original linker removed them.
 //
 // Named by the symbols: the classes, their members and the file's globals. Inferred: member names and layouts, the
-// static inline helpers, the fog and configuration views, the texture cache's three words.
+// static inline helpers, the texture cache's three words.
 #include <dolphin/os.h>
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
@@ -47,7 +47,10 @@ extern "C" void DCFlushRange(void*, unsigned long);
 #include "game/CLight.h"
 #include "game/CPlane.h"
 #include "game/CDrawContext.h"
+#include "game/CFog.h"
+#include "game/ConfigView.h"
 #include "game/CCamera.h"
+#include "game/CExplosion.h"
 #include "game/SProfileBin.h"
 #include "game/CCollision.h"
 #include "game/CVolBox.h"
@@ -66,13 +69,6 @@ template <class T> void offsetPtr(T*& pointer, int base) {
     if (pointer)
         pointer = GAME_FROM_ADDR32(T, GAME_ADDR32(pointer) + base);
 }
-
-/* Inferred: the explosion's sphere at +16. */
-class CExplosion {
-public:
-    unsigned char unknown00[16];
-    unsigned char m_sphere[1];
-};
 
 /* Inferred: a queued node and its link at +4. */
 struct SPTNode {
@@ -159,32 +155,11 @@ public:
     char* m_top;
 };
 
-/* Inferred: the fog colour, range and type. */
-struct FogView {
-    unsigned char unknown00[64];
-    unsigned char r;
-    unsigned char g;
-    unsigned char b;
-    unsigned char unknown43;
-    float start;
-    float end;
-    int type;
-};
-
-/* Inferred: the configuration flags that turn world drawing and character shadows off (g_config is 0x14 bytes). */
-struct ConfigView {
-    unsigned char m_noDraw;
-    unsigned char m_noWorldDraw;
-    bool m_noShadows;
-    unsigned char unknown03[17];
-};
-extern ConfigView g_config;
-
 static CRenderList* g_pRenderList;
 static CScreen* g_pScreen;
 static float g_NearClip;
 static CPlane* g_pFrustum;
-static FogView* g_pFog;
+static CFog* g_pFog;
 static float g_MipMapBias;
 static bool g_bMipMapScale;
 static bool g_bShadowSet;
@@ -592,7 +567,7 @@ void CCompartment::HandleExplosion(const CExplosion& explosion) {
     const CDBTri* storage[512];
     dwi::fast_vec<const CDBTri*> tris(storage, 512, -1);
     tris.clear();
-    m_cdb.GetIntersectingTris(tris, *(const CVolSphere*)explosion.m_sphere);
+    m_cdb.GetIntersectingTris(tris, explosion.m_sphere);
     if (tris.m_size > 0) {
         int storage2[512];
         dwi::fast_vec<int> indices(storage2, 512, 1);
@@ -762,7 +737,7 @@ void CCompartment::Draw(CDrawContext& context) {
     g_ClipToScreenMatrix.Multiply(*context.m_clipToNDC, *context.m_NDCToScreen);
     g_ModelToScreenMatrix.Multiply(g_ModelToClipMatrix, g_ClipToScreenMatrix);
     g_pFrustum = context.m_camera->m_planes;
-    g_pFog = (FogView*)context.m_fog;
+    g_pFog = context.m_fog;
     g_NearPlane = context.m_camera->m_near;
     g_FarPlane = context.m_camera->m_far;
 
@@ -1012,10 +987,10 @@ void CCPTMatBin::Link(CDmaTag* tag, CDmaPacket&) {
                 GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
                 GXColor fogColor;
                 fogColor.a = 255;
-                fogColor.r = g_pFog->r;
-                fogColor.g = g_pFog->g;
-                fogColor.b = g_pFog->b;
-                GXSetFog(g_GCFogType[g_pFog->type], g_pFog->start, g_pFog->end, g_NearPlane, g_FarPlane, fogColor);
+                fogColor.r = g_pFog->m_color.r;
+                fogColor.g = g_pFog->m_color.g;
+                fogColor.b = g_pFog->m_color.b;
+                GXSetFog(g_GCFogType[g_pFog->m_type], g_pFog->m_near, g_pFog->m_far, g_NearPlane, g_FarPlane, fogColor);
                 if (command == 1) {
                     GXSetBlendMode(GX_BM_BLEND, GX_BL_ONE, GX_BL_ZERO, GX_LO_NOOP);
                     GXSetZCompLoc(GX_FALSE);

@@ -3476,3 +3476,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-16 [cleanup dB] Notes: inferred functions listed under the 2026-12-16 ruling (docs/Remaining.md); Pause and animskinned constants stay from the original (final).
 - 2026-12-16 [cleanup dD] 137 placeholder members in src/game and include/game named (568 -> 431; 775 at the start): BPD records and header, CJawController, BSSchedule, thrown objects and bullets, CCamera, AnimSeqAnimInfo_t, CDMesh; 98 units exact
 - 2026-12-16 [cleanup dD] ten more placeholder members (421 left); CSoundTable::SSoundParms m_volumeMin/Max were the range of sound numbers: m_soundMin/Max, +8 is m_volume; 8 units exact
+- 2026-12-16 [cleanup dA] AIObject.cpp and AIObject_ctor.cpp on CAIObject.h and the AI headers, compartment.cpp on ConfigView.h, CFog.h, CExplosion.h: no private copy of a shared class left in them (code unchanged).
