@@ -60,3 +60,27 @@ Comments say what the code does and what is inferred; drop text about how it was
 
 Finish when the lane is done, or when your context is getting long (about 4 hours): release the lock, leave no stray files, and report
 landings (commit, units before and after, data bytes gained, devices removed), files left with their blockers, and questions.
+
+## Run 2 (2026-12-16): the last split files, data, shared types, names
+
+The rules above ("Read first", "Working together in one checkout", forms, the lock, memory) apply; the step 1 lane table is done.
+Work in scratch/cleanup/NAME/. A lane never edits another lane's source files: ask through your report instead. Headers are shared, so
+re-read a header after taking the lock and run header_change.py on the version you land.
+
+| Agent | Work |
+| --- | --- |
+| dA | compartment.cpp (16 units), then matrix.cpp (3), AIObject.cpp (2). Read the merge-*.md / compartment-merge.md note first and don't repeat what it tried; doubt the source (types, signatures, inline keywords, who calls whom) before the compiler. Owns these three files, also for types and names |
+| dB | Data still from the original in every other file (`research/tools/unowned_data.py --list KIND`), by the methods in unowned-data.md. Then each accepted form in docs/Remaining.md that only steers the compiler: one recheck each now that files are whole, starting with DMClusterSkelTraverseHeirarchy's guessed line. Form rechecks in src/ea and the types dD moves wait for those lanes |
+| dC | src/ea and the libraries: one shared header per type defined in several sources (SNDGSVIEW 15, SNDVOICEVIEW 12, RCMP_SYSTEM 10, UNPACKINITPARAMS 8, MEMBLOCK, MEMCLASS, SNDPLAYOPTS 7, ...), then placeholder member names there (snddrv.c, ssysinit.c, stagpat.c, spktplay.c first) |
+| dD | src/game: the same (CAIObject 12, ConfigView 9, ExtentNodeView 6, the UIS and BS types, ...), private definitions that shadow a class already in include/game, then placeholder names (propdat.cpp, bsmachin.cpp, bsbifunc.cpp, AIFilter.cpp first) |
+
+**Types.** One definition per type, in a header where every user stays exact. Where two views disagree, find out which is right from
+sizes, offsets and symbols, and say what decided it. Use the original's name when a symbol or a sibling file proves one; a `...View` name
+stays if nothing does. A user that isn't exact on the shared form keeps its own, with the reason in research/notes/shared-headers.md.
+
+**Names.** Only from evidence: symbols, strings, scripts, the code that uses the member, or the sibling Rising Sun project. A name
+inferred from use is marked so in the header. A member without evidence keeps its placeholder: an honest blank is the final state.
+Never invent one to lower the count. Renames change no code, but land them through the same checks.
+
+**Reports** separate what was verified (one_unit/land.sh output) from what is inferred, and list what was tried and failed.
+Log lines, commits and LAND_TRAILERS as before; dates are today's.

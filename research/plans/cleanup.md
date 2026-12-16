@@ -52,17 +52,17 @@ unit can place, so it goes with step 1. The rest: evidence in research/notes/uno
   file name. Data still from the original: 8,401 B initialised (was about 19 KB: .data 3,866, .sdata2 3,013, .rodata 1,448, .sdata 16) and
   58 B of .sbss (was 245 B). Code stays at 1,414,400 / 1,414,400.
 
-### Next session (say "continue the cleanup plan")
+- 2026-12-16: publisher.cpp landed as one unit (569 units, 3 split files). It needed no header change any more.
+- 2026-12-16, run 2 started: agents dA (compartment, matrix, AIObject), dB (the rest of the data, then the odd forms), dC (types and names in
+  src/ea), dD (types and names in src/game). Lanes: cleanup-agents.md, "Run 2". Measured at the start by a top-level class/struct search in
+  src/: 148 names defined in more than one source file (454 definitions); about 3,700 placeholder member names in src/ and include/.
+  Data still from the original: .data 3,866, .sdata2 3,013, .rodata 1,340, .sdata 16, .sbss 58 B.
 
-1. **publisher.cpp (5 -> 1):** exact and VERIFIED in a sandbox, not landed. It changes include/game/DwiHashMap.h, which other landings have
-   changed since: repeat the header trial, then port. scratch/cleanup/cB/notes.md, src/publisher.cpp, specs/publisher.py.
-2. **compartment.cpp (16 units):** research/notes/compartment-merge.md. DrawNode calls fast_vec members that the shared header inlines.
-3. **matrix.cpp (3 units):** research/notes/merge-matrix.md. CMatrix::Rotate differs in float registers in one file (3,240 forms tried).
-4. **AIObject.cpp (2 units):** research/notes/merge-AIObject.md. ~CAIObject inlines RemoveFromGlobalList.
-5. Then step 2 (the rest of the data) and step 3 (shared types, names, odd forms), with several agents. Comments in docs/ and src/ that
-   describe the former fragments go with step 4.
+### Next
 
-Agents' handoffs: scratch/cleanup/NAME/notes.md (commands, findings). Their worktrees under scratch/ can go in step 4, with about 80 older ones.
+1. Run 2 (agents' handoffs: scratch/cleanup/NAME/notes.md). Blockers: research/notes/compartment-merge.md, merge-matrix.md, merge-AIObject.md.
+2. Step 4, the final pass: comments in docs/ and src/ that describe the former fragments, the docs, research/, the tools, and the old
+   worktrees under scratch/ (about 80). Removing research/archive needs the maintainer's confirmation first.
 
 ### Questions for the maintainer (none blocks the list above)
 
