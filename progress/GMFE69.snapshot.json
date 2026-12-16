@@ -423,7 +423,7 @@
     "src/game/dmmorph.cpp": "8f765831e4dd885c34865fc9a6fe10ee6830081e69f9c62badd3d97826c3ec86",
     "src/game/dmrender.cpp": "c8f1860c07b3b242e47f2ec4d01b2186133810c421b94e08af36d53cba68fc5a",
     "src/game/draw_context.cpp": "38143758d0e99d3c21d9a291a1c7bd3f60fd03bacb8444e150d0cb83fcfe8fd9",
-    "src/game/dvdStatus_base.cpp": "cdc493723114ec465e6159ae7954120f0f1613aba8c2ae49c0f9d80c7338d03d",
+    "src/game/dvdStatus_base.cpp": "b46799f9f5fc4ad5adf26751971ca2cf80c6123142ba5930c5e3b0416c0c3a42",
     "src/game/explosion.cpp": "e79ac21570bc3fc12a81c1585f5dac9738f6244b91c353fd7c3e0dfdfb34ccf7",
     "src/game/fader.cpp": "e53c6300a505c56457035cb34604f857910e65972234df30dff45298c4848545",
     "src/game/fiber.cpp": "d920d3ecd66f106f5725f37613fc93b6a401ae031338df6ee595d9f547e6b6df",
@@ -1404,7 +1404,7 @@
     "config/GMFE69/dsp_debug.json": "abb1bf69b26be3567a5e3a22a729922f11d7a3b8c74ed938895798d0072114a0",
     "config/GMFE69/dsp_task.json": "7b5f46140bf7c94a9e495cd74d4d30f077ce80546fbda83941fc98fa1087aec2",
     "config/GMFE69/dvd.json": "121312ac4bb040c75b0e7189d8e139340898c69323bf7bc7f171b1e302751427",
-    "config/GMFE69/dvdStatus_base.json": "ddb2eb935cb4ac096d54885ad7f52a6eecf914595fecb5debd1ebf4c2da6c2dd",
+    "config/GMFE69/dvdStatus_base.json": "262c97a590bd066cac0bf035c88eb94a35821dfa7b0a926f62071b421c407445",
     "config/GMFE69/dvderror.json": "e707cc3372abd7ab11663cb1d927b494694905f6aff6c33152a9b6fcf015590b",
     "config/GMFE69/dvdfs.json": "3a7e5c902b07320492019461ccbfe54e1c9166f4a2f84d8d3a4b7446a7f425f9",
     "config/GMFE69/dvdlow.json": "42a078d56dcdf064392e009265a8acb918851c6a9ad5459e2b9adf8dd8c891e9",
@@ -24386,7 +24386,7 @@
         "on",
         "-O4,p",
         "-inline",
-        "on",
+        "auto,deferred",
         "-pragma",
         "cats off",
         "-pragma",
@@ -24401,10 +24401,12 @@
         "-fp_contract",
         "on"
       ],
-      "strip_unused": false,
-      "discarded_functions": [],
-      "object_sha256": "7d94e740cf84c3ba58cb70de9e7527a152b6d51c9c4527577fe1009c9dbd6048",
-      "linked_sha256": "2b14587277065cf08e9288b63ed21f2db3210eeb3fbcbe761908dbeca694777f"
+      "strip_unused": true,
+      "discarded_functions": [
+        "ClearScreen__Fii8_GXColor"
+      ],
+      "object_sha256": "5cff3664ed521f093cd01d0e5d9fe461876432b0d3c90395cb689540df03c002",
+      "linked_sha256": "a0b8334e1771492a21a7cfc8b6f4180543c658cf07511053db885bdbdf0ef503"
     },
     {
       "id": "proxtrig",

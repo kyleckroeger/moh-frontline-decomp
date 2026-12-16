@@ -18,7 +18,7 @@
     "on",
     "-O4,p",
     "-inline",
-    "on",
+    "auto,deferred",
     "-pragma",
     "cats off",
     "-pragma",
@@ -37,7 +37,7 @@
     "include/dolphin-sdk",
     "include/dolphin-sdk/libc"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "scratch/game",
   "sections": [
     {
@@ -50,13 +50,23 @@
       "name": "extab",
       "address": "0x8000fdcc",
       "size": 40,
-      "type": 1
+      "type": 1,
+      "linked_offset": 0,
+      "linked_size": 48,
+      "stripped_objects": [
+        "@316"
+      ]
     },
     {
       "name": "extabindex",
       "address": "0x80016bb0",
       "size": 60,
-      "type": 1
+      "type": 1,
+      "linked_offset": 0,
+      "linked_size": 72,
+      "stripped_objects": [
+        "@317"
+      ]
     },
     {
       "name": ".rodata",
@@ -87,6 +97,12 @@
       "address": "0x8034ef40",
       "size": 36,
       "type": 8
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x80351360",
+      "size": 32,
+      "type": 1
     }
   ],
   "functions": [
@@ -181,46 +197,13 @@
     "printf": "0x8013dc88"
   },
   "undefined_in_discarded_code": [],
-  "discarded_functions": [],
+  "discarded_functions": [
+    "ClearScreen__Fii8_GXColor"
+  ],
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "dvdStatus_base.c",
-  "original_file_index": 10417,
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 4,
-      "address": "0x80351364"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 4,
-      "size": 4,
-      "address": "0x80351368"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 8,
-      "address": "0x80351378"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 16,
-      "size": 4,
-      "address": "0x80351360"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 24,
-      "size": 8,
-      "address": "0x80351370"
-    }
-  ]
+  "original_file_index": 10417
 }

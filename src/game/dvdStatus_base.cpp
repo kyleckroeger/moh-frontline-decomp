@@ -28,7 +28,8 @@
 // viewport, copy and pixel settings, then the first frame.
 // The names come from the symbols (the two DEMOPuts helpers from the SDK
 // source) and strings; parameter and local names are inferred. Every global
-// but gGxIsInit is file-local.
+// but gGxIsInit is file-local. The file compiles with -inline auto,deferred; the
+// definitions are written last to first, and the compiler emits them in reverse.
 extern "C" {
 #include <stdio.h>
 #include <string.h>
@@ -56,45 +57,12 @@ static int got_reset;
 static int RFPuts(s16, s16, char*);
 static void ShowDVDError(int error);
 static void DrawMessage(int y, char* message);
+static void ClearScreen(int width, int height, GXColor color);
 extern "C" void GxAndVIInit();
 
 /* inferred: the width in 16-pixel units, rounded up */
 inline int RoundUpTo16(int value) {
     return (value + 15) / 16;
-}
-
-static void DrawMessage(int y, char* message) {
-    char* p;
-    s32 charWidth;
-    int widest;
-    int width;
-    int length;
-    int x;
-
-    GXSetNumTevStages(1);
-    GXSetTevOp(GX_TEVSTAGE0, GX_REPLACE);
-    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
-    p = message;
-    width = 0;
-    widest = 0;
-    while (*p) {
-        if (*p == '\n') {
-            if (widest < width)
-                widest = width;
-            width = 0;
-        }
-        p = OSGetFontWidth(p, &charWidth);
-        width += FontSize * charWidth / FontData->cellWidth + FontSpace;
-    }
-    if (widest < width)
-        widest = width;
-    length = RoundUpTo16(widest);
-    for (p = message; *p; p++)
-        ;
-    x = (gRMode.fbWidth - length) / 2;
-    y += FontData->leading * (FontSize / 16) / FontData->cellWidth;
-    GXSetBlendMode(GX_BM_BLEND, GX_BL_ONE, GX_BL_ONE, GX_LO_CLEAR);
-    RFPuts(x, y, message);
 }
 
 /* the SDK's DEMOPuts LoadSheet: load a font sheet unless it is current */
@@ -138,40 +106,6 @@ inline void DrawFontChar(int x, int y, int z, int xChar, int yChar) {
     GXEnd();
 }
 
-/* the SDK's DEMORFPuts without z, lines advanced by the scaled leading */
-static int RFPuts(s16 x, s16 y, char* string) {
-    s32 cx;
-    void* image;
-    s32 xChar;
-    s32 yChar;
-    s32 width;
-
-    LastSheet = NULL;
-    GXClearVtxDesc();
-    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
-    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
-    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_S16, 4);
-    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_S16, 0);
-
-    x *= 16;
-    y *= 16;
-
-    width = 0;
-    while (*string != 0) {
-        if (*string == '\n') {
-            width = 0;
-            y += (FontData->leading * FontSize) / FontData->cellWidth;
-            string++;
-        } else {
-            string = OSGetFontTexture(string, &image, &xChar, &yChar, &cx);
-            LoadSheet(image, GX_TEXMAP0);
-            DrawFontChar(x + width, y, 0, xChar, yChar);
-            width = FontSpace + ((FontSize * cx) / FontData->cellWidth) + width;
-        }
-    }
-    return (width + 15) / 16;
-}
-
 static inline void CheckPadReset(PADStatus* pads) {
     static u8 got_reset[4] = { 0 };
     static u32 reset_time[4] = { 0 };
@@ -191,6 +125,100 @@ static inline void CheckPadReset(PADStatus* pads) {
             }
         }
     }
+}
+
+static inline GXColor Black() {
+    GXColor c = { 0, 0, 0, 255 };
+    return c;
+}
+
+extern "C" void GxAndVIInit() {
+    GXRenderModeObj* mode;
+
+    if (gGxIsInit)
+        return;
+    VIInit();
+    switch (VIGetTvFormat()) {
+    case VI_NTSC:
+        mode = &GXNtsc480IntDf;
+        break;
+    case VI_PAL:
+        mode = &GXPal528IntDf;
+        break;
+    case VI_MPAL:
+        mode = &GXMpal480IntDf;
+        break;
+    }
+    GXAdjustForOverscan(mode, &gRMode, 0, 16);
+    gFrameBuffer = (void*)(gHeapPtr + 0x80700000);
+    gHeapPtr += ((gRMode.fbWidth + 15) & 0xfff0) * gRMode.xfbHeight * 2;
+    gFifoBuf = (void*)(gHeapPtr + 0x80700000);
+    gHeapPtr += 0x40000;
+    gDefaultFifoObj = GXInit(gFifoBuf, 0x40000);
+    GXSetViewport(0.0f, 0.0f, gRMode.fbWidth, gRMode.efbHeight, 0.0f, 1.0f);
+    GXSetScissor(0, 0, gRMode.fbWidth, gRMode.efbHeight);
+    GXSetDispCopySrc(0, 0, gRMode.fbWidth, gRMode.efbHeight);
+    GXSetDispCopyDst(gRMode.fbWidth, gRMode.xfbHeight);
+    GXSetDispCopyYScale((f32)gRMode.xfbHeight / (f32)gRMode.efbHeight);
+    GXSetCopyFilter(gRMode.aa, gRMode.sample_pattern, GX_TRUE, gRMode.vfilter);
+    if (gRMode.aa)
+        GXSetPixelFmt(GX_PF_RGB565_Z16, GX_ZC_LINEAR);
+    else
+        GXSetPixelFmt(GX_PF_RGB8_Z24, GX_ZC_LINEAR);
+    GXCopyDisp(gFrameBuffer, GX_TRUE);
+    GXSetDispCopyGamma(GX_GM_1_0);
+    VIConfigure(&gRMode);
+    VISetNextFrameBuffer(gFrameBuffer);
+    VIFlush();
+    VIWaitForRetrace();
+    if (gRMode.viTVmode & 1)
+        VIWaitForRetrace();
+    gGxIsInit = 1;
+}
+
+static void ShowDVDError(int error) {
+    GxAndVIInit();
+    FontData = (OSFontHeader*)(gHeapPtr + 0x80700000);
+    OSInitFont(FontData);
+    FontSize = FontData->cellWidth * 16;
+    FontSpace = -16;
+    ClearScreen(gRMode.fbWidth, gRMode.efbHeight, Black());
+    switch (error) {
+    case DVD_STATE_COVER_OPEN:
+        DrawMessage(196, "The Disc Cover is open.");
+        DrawMessage(232, "If you want to continue the game, ");
+        DrawMessage(260, "please close the Disc Cover.");
+        break;
+    case DVD_STATE_NO_DISK:
+        DrawMessage(196, "Please insert the");
+        DrawMessage(232, "Medal of Honor Frontline");
+        DrawMessage(260, "Game Disc.");
+        break;
+    case DVD_STATE_WRONG_DISK:
+        DrawMessage(196, "This is not the Medal of Honor Frontline Game Disc.");
+        DrawMessage(232, "Please insert the Medal of Honor Frontline");
+        DrawMessage(260, "Game Disc.");
+        break;
+    case DVD_STATE_RETRY:
+        DrawMessage(186, "The Game Disc could not be read.");
+        DrawMessage(232, "Please read the");
+        DrawMessage(260, "Nintendo GameCube\x99 Instruction Booklet");
+        DrawMessage(288, "for more information.");
+        break;
+    case DVD_STATE_FATAL_ERROR:
+        DrawMessage(186, "An error has occurred.");
+        DrawMessage(232, "Turn off the power and refer to the");
+        DrawMessage(260, "Nintendo GameCube\x99 Instruction Booklet");
+        DrawMessage(288, "for further instructions.");
+        break;
+    }
+    VISetBlack(FALSE);
+    u8* frameBuffer = (u8*)gFrameBuffer;
+    GXCopyDisp(frameBuffer, GX_TRUE);
+    GXDrawDone();
+    VISetNextFrameBuffer(frameBuffer);
+    VIFlush();
+    VIWaitForRetrace();
 }
 
 extern "C" int CheckDVDError() {
@@ -250,30 +278,49 @@ extern "C" int CheckDVDError() {
     return shown;
 }
 
-static inline void SetMatColor(GXColor c) {
-    GXSetChanMatColor(GX_COLOR0, c);
-}
-static inline GXColor Black() {
-    GXColor c = { 0, 0, 0, 255 };
-    return c;
+/* the SDK's DEMORFPuts without z, lines advanced by the scaled leading */
+static int RFPuts(s16 x, s16 y, char* string) {
+    s32 cx;
+    void* image;
+    s32 xChar;
+    s32 yChar;
+    s32 width;
+
+    LastSheet = NULL;
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_S16, 4);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_S16, 0);
+
+    x *= 16;
+    y *= 16;
+
+    width = 0;
+    while (*string != 0) {
+        if (*string == '\n') {
+            width = 0;
+            y += (FontData->leading * FontSize) / FontData->cellWidth;
+            string++;
+        } else {
+            string = OSGetFontTexture(string, &image, &xChar, &yChar, &cx);
+            LoadSheet(image, GX_TEXMAP0);
+            DrawFontChar(x + width, y, 0, xChar, yChar);
+            width = FontSpace + ((FontSize * cx) / FontData->cellWidth) + width;
+        }
+    }
+    return (width + 15) / 16;
 }
 
-static void ShowDVDError(int error) {
-    Mtx identity;
+// Inferred: one quad of a colour over the whole frame buffer. ShowDVDError expands it; its constants stand
+// in the original's .sdata2 where this function was compiled before the linker dropped it.
+static void ClearScreen(int width, int height, GXColor color) {
     Mtx44 projection;
+    Mtx identity;
 
-    GxAndVIInit();
-    FontData = (OSFontHeader*)(gHeapPtr + 0x80700000);
-    OSInitFont(FontData);
-    FontSize = FontData->cellWidth * 16;
-    FontSpace = -16;
-    int width;
-    int height = gRMode.efbHeight;
-    GXColor black = Black();
-    width = gRMode.fbWidth;
     GXSetNumChans(1);
     GXSetChanCtrl(GX_COLOR0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
-    SetMatColor(black);
+    GXSetChanMatColor(GX_COLOR0, color);
     GXSetBlendMode(GX_BM_BLEND, GX_BL_ONE, GX_BL_ZERO, GX_LO_CLEAR);
     GXSetNumTexGens(0);
     GXSetNumTevStages(1);
@@ -294,84 +341,38 @@ static void ShowDVDError(int error) {
     GXPosition3s16(width, height, 0);
     GXPosition3s16(0, height, 0);
     GXEnd();
-    switch (error) {
-    case DVD_STATE_COVER_OPEN:
-        DrawMessage(196, "The Disc Cover is open.");
-        DrawMessage(232, "If you want to continue the game, ");
-        DrawMessage(260, "please close the Disc Cover.");
-        break;
-    case DVD_STATE_NO_DISK:
-        DrawMessage(196, "Please insert the");
-        DrawMessage(232, "Medal of Honor Frontline");
-        DrawMessage(260, "Game Disc.");
-        break;
-    case DVD_STATE_WRONG_DISK:
-        DrawMessage(196, "This is not the Medal of Honor Frontline Game Disc.");
-        DrawMessage(232, "Please insert the Medal of Honor Frontline");
-        DrawMessage(260, "Game Disc.");
-        break;
-    case DVD_STATE_RETRY:
-        DrawMessage(186, "The Game Disc could not be read.");
-        DrawMessage(232, "Please read the");
-        DrawMessage(260, "Nintendo GameCube\x99 Instruction Booklet");
-        DrawMessage(288, "for more information.");
-        break;
-    case DVD_STATE_FATAL_ERROR:
-        DrawMessage(186, "An error has occurred.");
-        DrawMessage(232, "Turn off the power and refer to the");
-        DrawMessage(260, "Nintendo GameCube\x99 Instruction Booklet");
-        DrawMessage(288, "for further instructions.");
-        break;
-    }
-    VISetBlack(FALSE);
-    u8* frameBuffer = (u8*)gFrameBuffer;
-    GXCopyDisp(frameBuffer, GX_TRUE);
-    GXDrawDone();
-    VISetNextFrameBuffer(frameBuffer);
-    VIFlush();
-    VIWaitForRetrace();
 }
 
-extern "C" void GxAndVIInit() {
-    GXRenderModeObj* mode;
+static void DrawMessage(int y, char* message) {
+    char* p;
+    s32 charWidth;
+    int widest;
+    int width;
+    int length;
+    int x;
 
-    if (gGxIsInit)
-        return;
-    VIInit();
-    switch (VIGetTvFormat()) {
-    case VI_NTSC:
-        mode = &GXNtsc480IntDf;
-        break;
-    case VI_PAL:
-        mode = &GXPal528IntDf;
-        break;
-    case VI_MPAL:
-        mode = &GXMpal480IntDf;
-        break;
+    GXSetNumTevStages(1);
+    GXSetTevOp(GX_TEVSTAGE0, GX_REPLACE);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
+    p = message;
+    width = 0;
+    widest = 0;
+    while (*p) {
+        if (*p == '\n') {
+            if (widest < width)
+                widest = width;
+            width = 0;
+        }
+        p = OSGetFontWidth(p, &charWidth);
+        width += FontSize * charWidth / FontData->cellWidth + FontSpace;
     }
-    GXAdjustForOverscan(mode, &gRMode, 0, 16);
-    gFrameBuffer = (void*)(gHeapPtr + 0x80700000);
-    gHeapPtr += ((gRMode.fbWidth + 15) & 0xfff0) * gRMode.xfbHeight * 2;
-    gFifoBuf = (void*)(gHeapPtr + 0x80700000);
-    gHeapPtr += 0x40000;
-    gDefaultFifoObj = GXInit(gFifoBuf, 0x40000);
-    GXSetViewport(0.0f, 0.0f, gRMode.fbWidth, gRMode.efbHeight, 0.0f, 1.0f);
-    GXSetScissor(0, 0, gRMode.fbWidth, gRMode.efbHeight);
-    GXSetDispCopySrc(0, 0, gRMode.fbWidth, gRMode.efbHeight);
-    GXSetDispCopyDst(gRMode.fbWidth, gRMode.xfbHeight);
-    GXSetDispCopyYScale((f32)gRMode.xfbHeight / (f32)gRMode.efbHeight);
-    GXSetCopyFilter(gRMode.aa, gRMode.sample_pattern, GX_TRUE, gRMode.vfilter);
-    if (gRMode.aa)
-        GXSetPixelFmt(GX_PF_RGB565_Z16, GX_ZC_LINEAR);
-    else
-        GXSetPixelFmt(GX_PF_RGB8_Z24, GX_ZC_LINEAR);
-    GXCopyDisp(gFrameBuffer, GX_TRUE);
-    GXSetDispCopyGamma(GX_GM_1_0);
-    VIConfigure(&gRMode);
-    VISetNextFrameBuffer(gFrameBuffer);
-    VIFlush();
-    VIWaitForRetrace();
-    if (gRMode.viTVmode & 1)
-        VIWaitForRetrace();
-    gGxIsInit = 1;
+    if (widest < width)
+        widest = width;
+    length = RoundUpTo16(widest);
+    for (p = message; *p; p++)
+        ;
+    x = (gRMode.fbWidth - length) / 2;
+    y += FontData->leading * (FontSize / 16) / FontData->cellWidth;
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_ONE, GX_BL_ONE, GX_LO_CLEAR);
+    RFPuts(x, y, message);
 }
