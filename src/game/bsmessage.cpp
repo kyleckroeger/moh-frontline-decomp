@@ -40,73 +40,15 @@
 // members and the inline helpers are inferred from offsets. The queue record
 // is read as the processing arguments and as the sending fields; where those
 // views differ the record has anonymous unions.
-struct BSStateView;
-struct BSMachineThread_struct;
 struct TriggerObject_struct;
 
-#include "game/BSObject.h"
+#include "game/BSCode.h"
 
 #include "game/GamePtr32.h"
 
 #include "game/BPDRecords.h"
 
 #include "game/TriggerObject_struct.h"
-
-struct BSCode_struct {
-    int** codeBases;
-};
-
-struct BSMachineThread_struct {
-    int* frame;
-    int* stackTop;
-    void* context;
-    int* instruction;
-    BSStateView* state;
-    BSCode_struct* level;
-};
-
-/* a message handler entry (also the key a message is matched against) */
-struct BSCode_MessageHandlerEntry_struct {
-    union {
-        unsigned int code;
-        unsigned long value00;
-    };
-    union {
-        unsigned int value;
-        unsigned long value04;
-    };
-    unsigned short message;
-    union {
-        signed char kind;
-        signed char value0a;
-    };
-    unsigned char flags;
-};
-
-/* a registration: the object and thread that handle the entry */
-struct BSMessageRegistration_struct {
-    BSObject* object;
-    BSMachineThread_struct* thread;
-    BSCode_MessageHandlerEntry_struct* entry;
-    BSMessageRegistration_struct* prev;
-    BSMessageRegistration_struct* next;
-    unsigned short value;
-    unsigned short flags;
-};
-
-/* inferred: a node of the receiver's handler list */
-struct MessageNodeView {
-    BSMessageRegistration_struct* record;
-    unsigned char unknown04[4];
-    MessageNodeView* next;
-    unsigned char unknown0c[2];
-    unsigned short sender;
-};
-
-struct MessageTargetView {
-    unsigned char unknown00[24];
-    MessageNodeView* handlers;
-};
 
 /* inferred: a queued message (36 bytes) */
 struct MessageView {
@@ -120,7 +62,7 @@ struct MessageView {
     };
     BSObject* object;
     union {
-        MessageTargetView* receiver;
+        BSMachineThread_struct* receiver;
         BSMachineThread_struct* thread;
     };
     union {
@@ -209,9 +151,9 @@ void BSEventCurrentlyProcessingMessages(bool);
 int BSEventProcessImmediateEvents();
 int BSExecuteThread(BSObject*, BSMachineThread_struct*);
 
-inline MessageNodeView* FindMessageHandler(MessageNodeView* node, const BSCode_MessageHandlerEntry_struct* key) {
+inline BSMessageListView* FindMessageHandler(BSMessageListView* node, const BSCode_MessageHandlerEntry_struct* key) {
     for (; node; node = node->next) {
-        BSCode_MessageHandlerEntry_struct* handler = node->record->entry;
+        BSCode_MessageHandlerEntry_struct* handler = node->handler->entry;
         if (handler->flags & 4)
             return 0;
         if (handler->message == key->message && handler->value == key->value && handler->kind == key->kind)
@@ -249,16 +191,16 @@ int BSProcessMessages(int max) {
         processed++;
         g_MessageQueueHead = g_MessageQueueHead + 1 >= 1024 ? 0 : g_MessageQueueHead + 1;
         if (message->value == message->object->uniqueID) {
-            MessageNodeView* node = FindMessageHandler(message->receiver->handlers, message->key);
+            BSMessageListView* node = FindMessageHandler(message->receiver->messages, message->key);
             bool run = false;
             if (node) {
-                if (node->sender != message->senderValue)
-                    run = (node->record->entry->flags >> 1) & 1;
+                if (node->stateId != message->senderValue)
+                    run = (node->handler->entry->flags >> 1) & 1;
                 else
                     run = true;
             }
             if (run)
-                StartMessageThread(node->record, message->arg1, message->arg2, message->arg3, message->arg0);
+                StartMessageThread(node->handler, message->arg1, message->arg2, message->arg3, message->arg0);
         }
         BSEventCurrentlyProcessingMessages(false);
         BSEventProcessImmediateEvents();
@@ -325,12 +267,12 @@ int BSSendMessage(unsigned short message, BSObject* sender, TriggerObject_struct
             continue;
         BSCode_MessageHandlerEntry_struct* entry = registration->entry;
         bool send = false;
-        switch (entry->value0a) {
+        switch (entry->kind) {
         case 0:
             send = true;
             break;
         case 1:
-            switch ((unsigned short)entry->value04) {
+            switch ((unsigned short)entry->value) {
             case 1:
                 if (object == sender)
                     send = true;
@@ -346,7 +288,7 @@ int BSSendMessage(unsigned short message, BSObject* sender, TriggerObject_struct
             }
             break;
         case 4:
-            switch ((unsigned short)entry->value04) {
+            switch ((unsigned short)entry->value) {
             case 1:
                 if (object == target)
                     send = true;
@@ -360,10 +302,10 @@ int BSSendMessage(unsigned short message, BSObject* sender, TriggerObject_struct
             }
             break;
         case 2:
-            send = IsGroupMember(source, entry->value04);
+            send = IsGroupMember(source, entry->value);
             break;
         case 3:
-            send = BSMessageIsGroupCategoryMember(source, object->triggerObject, entry->value04);
+            send = BSMessageIsGroupCategoryMember(source, object->triggerObject, entry->value);
             break;
         }
         if (!send)
@@ -383,9 +325,9 @@ BSMessageRegistration_struct* BSRegisterMessage(BSCode_MessageHandlerEntry_struc
         for (BSMessageRegistration_struct* other = g_MessageRegistrationArray[entry->message]; other;
              other = other->next) {
             BSCode_MessageHandlerEntry_struct* otherEntry = other->entry;
-            if (thread == other->thread && entry->value04 == otherEntry->value04 &&
-                entry->value0a == otherEntry->value0a) {
-                if (entry->value00 == otherEntry->value00)
+            if (thread == other->thread && entry->value == otherEntry->value &&
+                entry->kind == otherEntry->kind) {
+                if (entry->code == otherEntry->code)
                     return other;
                 other->flags |= 2;
                 *replaced = other;

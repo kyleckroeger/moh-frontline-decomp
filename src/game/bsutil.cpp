@@ -3,6 +3,7 @@
 extern "C" void MEM_free(void*);
 
 #include "game/DwiHashMap.h"
+#include "game/BSCode.h"
 
 void BSEventProcessEvents(int);
 void BSProcessMessages(int);
@@ -40,19 +41,6 @@ void BSInitSchedule();
 void InitObjectCreators();
 void LoadPropBSPTree(char*, bool);
 void LoadPropertyData(char*, bool);
-
-struct BSStateView {
-    unsigned char unknown00[20];
-    unsigned short m_count;
-    unsigned char unknown16[6];
-};
-
-struct BSClass_struct {
-    BSStateView* m_states;
-    unsigned char unknown04[80];
-    int m_instanceSize;
-    unsigned short m_stateCount;
-};
 
 void BSUtilPreLoadScriptCallback(LevelFileContentsStruct_*);
 void* BSUtilGetMemory(int, int);
@@ -231,7 +219,7 @@ void* BSUtilGetMemory(int size, int alignment) {
 }
 
 void* BSUtilGetObjectInstanceMemory(BSClass_struct* cls) {
-    int size = cls->m_instanceSize;
+    int size = cls->instanceSize;
     for (int i = 0; i < 3; i++) {
         if (g_pMemAllocators[i].m_elementWords * 4 >= size) {
             void* element = g_pMemAllocators[i].GetFreeElement(false);
@@ -253,9 +241,9 @@ void BSUtilFreeObjectInstanceMemory(void* element) {
 
 int BSUtilComputeClassMemoryRequirements(BSClass_struct* cls) {
     int size = 0;
-    for (int i = 0; i < cls->m_stateCount; i++) {
+    for (int i = 0; i < cls->codeCount; i++) {
         size += 32;
-        size += cls->m_states[i].m_count * 4;
+        size += cls->codes[i].contextSize * 4;
     }
     return size;
 }

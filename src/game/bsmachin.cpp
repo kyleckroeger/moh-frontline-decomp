@@ -34,80 +34,8 @@ int LoadPropertyData(xyzProperty_Struct* properties, int field);
 // Only the accessed members are established.
 #include "game/TriggerObject_struct.h"
 
-struct BSScriptClassView {
-    unsigned char unknown00[96];
-    int* sharedValues;
-};
-
-
-#include "game/BSObject.h"
+#include "game/BSCode.h"
 #include "game/BSGO_Basic.h"
-
-struct BSClass_struct;
-
-// Only the accessed members and strides are established.
-struct BSClassListView {
-    unsigned char unknown00[4];
-    BSClass_struct* next;
-};
-
-struct BSCode_MessageHandlerEntry_struct {
-    unsigned char unknown00[12];
-};
-
-struct BSMessageRegistration_struct;
-
-struct BSEventView {
-    unsigned int code;
-    unsigned short eventNumber;
-    unsigned char unknown06;
-    unsigned char flags;
-};
-
-struct BSStateView {
-    unsigned int code;
-    BSEventView* events;
-    BSCode_MessageHandlerEntry_struct* messages;
-    unsigned short parent;
-    unsigned char depth;
-    unsigned char messageCount;
-    unsigned char eventCount;
-};
-
-struct BSMessageRegistrationView {
-    unsigned char unknown00[22];
-    unsigned short flags;
-};
-
-struct BSCode_struct {
-    int** codeBases;
-    unsigned char unknown04[4];
-    BSStateView** states;
-    unsigned char unknown0c[10];
-    unsigned short initialState;
-};
-
-struct BSMessageListView {
-    BSMessageRegistration_struct* handler;
-    BSMessageRegistration_struct* registration;
-    BSMessageListView* next;
-    unsigned short depth;
-    unsigned short stateId;
-};
-
-struct BSMachineThread_struct {
-    int* frame;
-    int* stackTop;
-    void* context;
-    int* instruction;
-    BSStateView* state;
-    BSCode_struct* level;
-    BSMessageListView* messages;
-    unsigned short stateId;
-    unsigned short flags;
-};
-
-// The object at BSObject+12; only the third virtual slot is called here, and
 
 #include "game/BIFFile.h"
 
@@ -161,7 +89,7 @@ void BSOpCodeFunc_NEXTSTATE() {
     int nextState;
     int depth;
     bool foundExit;
-    BSEventView *event;
+    BSCode_EventHandlerEntry_struct *event;
     unsigned short state;
     bool leaveStates;
     BSStateView *stateEntry;
@@ -217,7 +145,7 @@ void BSOpCodeFunc_NEXTSTATE() {
                         entry->next = g_MessageListHead;
                         g_MessageListHead = entry;
                         if (entry->registration)
-                            reinterpret_cast<BSMessageRegistrationView*>(entry->registration)->flags &= 0xfffd;
+                            entry->registration->flags &= 0xfffd;
                     } else {
                         if (entry->stateId == nextState)
                             registerMessages = 0;
@@ -316,7 +244,7 @@ void BSOpCodeFunc_GP() {
 }
 
 void BSOpCodeFunc_LS() {
-    int value = ((BSScriptClassView*)g_pBSObject->scriptClass)->sharedValues[BSInstructionArgument()];
+    int value = (int)g_pBSObject->scriptClass->strings[BSInstructionArgument()];
     *++g_piStackTop = value;
     ++g_piIP;
 }
@@ -761,7 +689,7 @@ int BSCreateThread(BSObject* object, BSCode_struct* level, BSMachineThread_struc
 int BSEndMachine() {
     BSClass_struct* entry = g_pcClassList;
     while (entry) {
-        BSClass_struct* next = reinterpret_cast<BSClassListView*>(entry)->next;
+        BSClass_struct* next = entry->next;
         BSFileDeleteClass(entry);
         entry = next;
     }
@@ -1718,6 +1646,4 @@ int _LoadPropertyData(MOH_core_Struct* object, int field) {
     }
     return 0;
 }
-
-
 

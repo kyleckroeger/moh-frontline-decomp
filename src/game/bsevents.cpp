@@ -26,6 +26,7 @@
 // original and declared extern here. The unit is compiled with deferred
 // inlining (the reference-count release is inlined into earlier functions), so
 // the functions are written last to first.
+#include "game/BSCode.h"
 #include "game/BSUtilObjectInstanceMemoryAllocator.h"
 
 inline BSUtilObjectInstanceMemoryAllocator::~BSUtilObjectInstanceMemoryAllocator() {}
@@ -36,48 +37,6 @@ BSUtilObjectInstanceMemoryAllocator g_pMemBlockAllocator;
 struct BSEventMemoryBlockView {
     unsigned char unknown00[32];
     int referenceCount;
-};
-
-struct EventMemoryBlockView {
-    unsigned char unknown00[32];
-    int m_references;
-};
-
-struct BSCode_EventHandlerEntry_struct {
-    unsigned int code;
-    unsigned short eventNumber;
-    union {
-        unsigned char unknown06;
-        unsigned char m_bucket;
-    };
-    unsigned char flags;
-};
-struct BSStateView {
-    unsigned int code;
-    BSCode_EventHandlerEntry_struct* events;
-    void* messages;
-    unsigned short parent;
-    unsigned char depth;
-    unsigned char messageCount;
-    unsigned char eventCount;
-};
-
-struct BSCode_struct {
-    int** codeBases;
-    unsigned char unknown04[4];
-    BSStateView** states;
-};
-
-struct BSMachineThread_struct {
-    int* frame;
-    int* stackTop;
-    void* context;
-    int* instruction;
-    BSStateView* state;
-    BSCode_struct* level;
-    void* messages;
-    unsigned short stateId;
-    unsigned short flags;
 };
 
 struct EventBucketView;
@@ -96,22 +55,13 @@ static char* g_pBSEventMemory;
 static int g_pBSEventMemoryOffset;
 extern int g_eProcessState;
 
-
-
-
-
-
 /* inferred: the object's value at +16 (-1 when not running) and a flag at
    +20 set by event 44 */
-#include "game/BSObject.h"
 
 
 extern int* g_piStackTop;
 
 int BSExecuteThread(BSObject*, BSMachineThread_struct*);
-
-
-
 
 /* inferred: a queued event record */
 struct EventRecordView {
@@ -138,8 +88,6 @@ struct EventBucketView {
 };
 
 extern EventBucketView* g_pEventHashTable;
-
-
 
 extern EventRecordView* g_pEventRecordExecutionListHead;
 extern EventRecordView* g_pEventRecordExecutionListTail;
@@ -221,14 +169,14 @@ int BSEndEvent() {
 }
 
 void BSEventIncrimentReferenceCount(void* memory) {
-    ((EventMemoryBlockView*)memory)->m_references++;
+    ((BSEventMemoryBlockView*)memory)->referenceCount++;
 }
 
 void BSEventDecrimentReferenceCount(void* memory) {
-    EventMemoryBlockView* block = (EventMemoryBlockView*)memory;
-    block->m_references--;
-    if (block->m_references <= 0 && block->m_references != (int)0xffff0000) {
-        block->m_references = 0xffff0000;
+    BSEventMemoryBlockView* block = (BSEventMemoryBlockView*)memory;
+    block->referenceCount--;
+    if (block->referenceCount <= 0 && block->referenceCount != (int)0xffff0000) {
+        block->referenceCount = 0xffff0000;
         g_pMemBlockAllocator.FreeElement(block);
     }
 }
@@ -239,7 +187,7 @@ int BSEventTriggerEvent(BSObject* object, BSMachineThread_struct* thread, BSCode
     if (g_pMemBlockAllocator.DoWeOwnThisMemory(memory))
         owned = true;
     if (owned)
-        ((EventMemoryBlockView*)memory)->m_references++;
+        ((BSEventMemoryBlockView*)memory)->referenceCount++;
     if (object->uniqueID == -1) {
         if (owned)
             BSEventDecrimentReferenceCount(memory);
@@ -256,7 +204,7 @@ int BSEventTriggerEvent(BSObject* object, BSMachineThread_struct* thread, BSCode
     record->m_sender = sender;
     record->m_value = object->uniqueID;
     record->m_owned = owned;
-    int bucket = handler->m_bucket;
+    int bucket = handler->bucket;
     if (g_pEventHashTable[bucket].m_tail)
         g_pEventHashTable[bucket].m_tail->m_next = record;
     g_pEventHashTable[bucket].m_tail = record;
@@ -272,7 +220,7 @@ int BSEventQueueImmediateEvent(BSObject* object, BSMachineThread_struct* thread,
     if (g_pMemBlockAllocator.DoWeOwnThisMemory(memory))
         owned = true;
     if (owned)
-        ((EventMemoryBlockView*)memory)->m_references++;
+        ((BSEventMemoryBlockView*)memory)->referenceCount++;
     if (object->uniqueID == -1) {
         if (owned)
             BSEventDecrimentReferenceCount(memory);

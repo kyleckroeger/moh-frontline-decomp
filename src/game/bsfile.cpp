@@ -1,11 +1,10 @@
 // Behaviour-script class files: reading a class's code (.sin) and class (.cbs)
-// files into memory (byte-swapping the header, strings, states, opcodes, their
-// arguments and parameters, then inheriting the parent class's lists), looking
+// files into memory (byte-swapping the header, strings, codes, states and their
+// event and message handlers, then inheriting the parent class's lists), looking
 // up a loaded class by name (reading it again if it is not yet loaded, or
 // reading and linking a new one), closing a class's two files, and the empty
-// initialisation and memory-requirement hooks. BSClass_struct and the state,
-// opcode, argument and parameter records are named by the mangled symbols or
-// inferred from offsets. In BSFileReadClass the swaps sit in small inline
+// initialisation and memory-requirement hooks. The records are
+// game/BSCode.h's. In BSFileReadClass the swaps sit in small inline
 // helpers and the short swap is spelled out (CHANGE_ENDIAN_SHORT): the
 // original's stack slots and registers follow that inline structure
 // (research/notes/bsfilereadclass-row85.md).
@@ -58,54 +57,7 @@ inline void SwapInPlace(int& value) {
     bytes[2] = c;
 }
 
-struct BSArg {
-    void* m_value;
-    short m_type;
-};
-
-struct BSParam {
-    void* m_value;
-    void* m_extra;
-    short m_type;
-};
-
-struct BSOpcode {
-    void* m_id;
-    BSArg* m_args;
-    BSParam* m_params;
-    unsigned short m_flags;
-    unsigned char unknown0e;
-    unsigned char m_numParams;
-    unsigned char m_numArgs;
-    unsigned char unknown11[3];
-};
-
-struct BSState {
-    int* m_lists;
-    void* m_value04;
-    BSOpcode** m_opcodes;
-    unsigned short m_numOpcodes;
-    unsigned char unknown0e[6];
-    unsigned short m_value14;
-    unsigned short m_value16;
-    unsigned char m_numLists;
-    unsigned char unknown19[3];
-};
-
-struct BSClass_struct {
-    BSState* m_states;
-    BSClass_struct* next;
-    char name[64];
-    long m_value48;
-    void* codeFile;
-    void* classFile;
-    long m_memory;
-    unsigned short m_numStates;
-    bool loaded;
-    signed char m_debug;
-    long m_numStrings;
-    char** m_strings;
-};
+#include "game/BSCode.h"
 
 // bsfile.cpp's .sbss: the registered script classes (between bsevents.cpp's and
 // bsmachin.cpp's .sbss in link order).
@@ -119,9 +71,9 @@ static inline BSClass_struct* BSFileFindClass(const char* name) {
     return 0;
 }
 inline void InheritLists(BSClass_struct** result, BSClass_struct* parent, int s, unsigned int index, unsigned int& j) {
-    BSState* base = parent->m_states;
+    BSCode_struct* base = parent->codes;
     for (j = 0; j < index; j++)
-        (*result)->m_states[s].m_lists[j] = base[s].m_lists[j];
+        (*result)->codes[s].codeBases[j] = base[s].codeBases[j];
 }
 
 int BSUtilComputeClassMemoryRequirements(BSClass_struct*);
@@ -143,24 +95,24 @@ inline void SwapList(long* list, int n) {
     }
 
 inline void SwapHeader(BSClass_struct* cls) {
-    ChangeEndian(*reinterpret_cast<int*>(&cls->m_value48));
-    ChangeEndian(*reinterpret_cast<int*>(&cls->m_memory));
-    CHANGE_ENDIAN_SHORT(*reinterpret_cast<short*>(&cls->m_numStates));
-    ChangeEndian(*reinterpret_cast<int*>(&cls->m_numStrings));
-    ChangeEndian(*reinterpret_cast<long*>(&cls->m_strings));
+    ChangeEndian(*reinterpret_cast<int*>(&cls->unknown48));
+    ChangeEndian(*reinterpret_cast<int*>(&cls->instanceSize));
+    CHANGE_ENDIAN_SHORT(*reinterpret_cast<short*>(&cls->codeCount));
+    ChangeEndian(*reinterpret_cast<int*>(&cls->stringCount));
+    ChangeEndian(*reinterpret_cast<long*>(&cls->strings));
 }
-inline void SwapArgs(BSArg* arg, int count) {
+inline void SwapArgs(BSCode_EventHandlerEntry_struct* arg, int count) {
     for (int k = 0; k < count; k++) {
-        ChangeEndian(*reinterpret_cast<long*>(&arg->m_value));
-        CHANGE_ENDIAN_SHORT(arg->m_type);
+        ChangeEndian(*reinterpret_cast<long*>(&arg->code));
+        CHANGE_ENDIAN_SHORT(*reinterpret_cast<short*>(&arg->eventNumber));
         arg++;
     }
 }
-inline void SwapParams(BSParam* param, int count) {
+inline void SwapParams(BSCode_MessageHandlerEntry_struct* param, int count) {
     for (int k = 0; k < count; k++) {
-        ChangeEndian(*reinterpret_cast<long*>(&param->m_value));
-        ChangeEndian(*reinterpret_cast<long*>(&param->m_extra));
-        CHANGE_ENDIAN_SHORT(param->m_type);
+        ChangeEndian(*reinterpret_cast<long*>(&param->code));
+        ChangeEndian(*reinterpret_cast<long*>(&param->value));
+        CHANGE_ENDIAN_SHORT(*reinterpret_cast<short*>(&param->message));
         param++;
     }
 }
@@ -180,75 +132,75 @@ int BSFileReadClass(const char* name, bool, bool, BSClass_struct** result) {
     *result = (BSClass_struct*)(code + 100);
     SwapHeader(*result);
     BSClass_struct* cls;
-    if ((*result)->m_debug != -1)
+    if ((*result)->debug != -1)
         sprintf(message, "ERROR:  script %s is a debugging version.  Incompatible with nondebug engine\n", path);
     (*result)->loaded = true;
     (*result)->next = 0;
-    (*result)->m_states = 0;
+    (*result)->codes = 0;
     (*result)->codeFile = code;
     cls = *result;
-    if (cls->m_numStrings > 0) {
-        cls->m_strings = (char**)(code + (int)cls->m_strings);
-        offset = (*result)->m_numStrings * 4 + 200;
-        for (int i = 0; i < (*result)->m_numStrings; i++) {
-            ChangeEndian(*reinterpret_cast<long*>(&(*result)->m_strings[i]));
-            (*result)->m_strings[i] = code + (int)(*result)->m_strings[i];
-            unsigned long length = strlen((*result)->m_strings[i]) + 1;
+    if (cls->stringCount > 0) {
+        cls->strings = (char**)(code + (int)cls->strings);
+        offset = (*result)->stringCount * 4 + 200;
+        for (int i = 0; i < (*result)->stringCount; i++) {
+            ChangeEndian(*reinterpret_cast<long*>(&(*result)->strings[i]));
+            (*result)->strings[i] = code + (int)(*result)->strings[i];
+            unsigned long length = strlen((*result)->strings[i]) + 1;
             if (length & 3)
                 length += 4 - (length & 3);
             offset += length;
         }
     } else {
-        cls->m_strings = 0;
+        cls->strings = 0;
     }
-    (*result)->m_states = (BSState*)(code + offset);
-    offset += (*result)->m_numStates * sizeof(BSState);
-    for (int s = 0; s < (*result)->m_numStates; s++) {
-        BSState* state = &(*result)->m_states[s];
-        ChangeEndian(state->m_lists);
-        ChangeEndian(state->m_value04);
-        ChangeEndian(state->m_numOpcodes);
-        ChangeEndian(*reinterpret_cast<short*>(&state->m_value14));
-        ChangeEndian(*reinterpret_cast<short*>(&state->m_value16));
-        state->m_lists = (int*)(code + offset);
-        offset += (state->m_numLists + 1) * 4;
-        state->m_opcodes = (BSOpcode**)(code + offset);
-        offset += state->m_numOpcodes * 4;
-        for (j = 0; j < state->m_numOpcodes; j++) {
-            ChangeEndian(*reinterpret_cast<long*>(&state->m_opcodes[j]));
-            if (state->m_opcodes[j] != (BSOpcode*)-1 && state->m_opcodes[j] != (BSOpcode*)-2) {
-                state->m_opcodes[j] = (BSOpcode*)(code + offset);
-                offset += sizeof(BSOpcode);
+    (*result)->codes = (BSCode_struct*)(code + offset);
+    offset += (*result)->codeCount * sizeof(BSCode_struct);
+    for (int s = 0; s < (*result)->codeCount; s++) {
+        BSCode_struct* level = &(*result)->codes[s];
+        ChangeEndian(level->codeBases);
+        ChangeEndian(level->unknown04);
+        ChangeEndian(level->stateCount);
+        ChangeEndian(*reinterpret_cast<short*>(&level->contextSize));
+        ChangeEndian(*reinterpret_cast<short*>(&level->initialState));
+        level->codeBases = (int**)(code + offset);
+        offset += (level->parentCount + 1) * 4;
+        level->states = (BSStateView**)(code + offset);
+        offset += level->stateCount * 4;
+        for (j = 0; j < level->stateCount; j++) {
+            ChangeEndian(*reinterpret_cast<long*>(&level->states[j]));
+            if (level->states[j] != (BSStateView*)-1 && level->states[j] != (BSStateView*)-2) {
+                level->states[j] = (BSStateView*)(code + offset);
+                offset += sizeof(BSStateView);
             }
         }
-        for (j = 0; j < state->m_numOpcodes; j++) {
-            if (state->m_opcodes[j] != (BSOpcode*)-1 && state->m_opcodes[j] != (BSOpcode*)-2) {
-                BSOpcode* opcode = state->m_opcodes[j];
-                ChangeEndian(opcode->m_id);
-                ChangeEndian(*reinterpret_cast<short*>(&opcode->m_flags));
-                ChangeEndian(opcode->m_args);
-                ChangeEndian(opcode->m_params);
-                if (state->m_opcodes[j]->m_numArgs) {
-                    state->m_opcodes[j]->m_args = (BSArg*)(code + offset);
-                    int count = state->m_opcodes[j]->m_numArgs;
-                    offset += count * sizeof(BSArg);
-                    SwapArgs(state->m_opcodes[j]->m_args, state->m_opcodes[j]->m_numArgs);
+        for (j = 0; j < level->stateCount; j++) {
+            if (level->states[j] != (BSStateView*)-1 && level->states[j] != (BSStateView*)-2) {
+                BSStateView* entry = level->states[j];
+                ChangeEndian(*reinterpret_cast<void**>(&entry->code));
+                ChangeEndian(*reinterpret_cast<short*>(&entry->parent));
+                ChangeEndian(entry->events);
+                ChangeEndian(entry->messages);
+                if (level->states[j]->eventCount) {
+                    level->states[j]->events = (BSCode_EventHandlerEntry_struct*)(code + offset);
+                    int count = level->states[j]->eventCount;
+                    offset += count * sizeof(BSCode_EventHandlerEntry_struct);
+                    SwapArgs(level->states[j]->events, level->states[j]->eventCount);
                 } else {
-                    state->m_opcodes[j]->m_args = 0;
+                    level->states[j]->events = 0;
                 }
             }
         }
-        for (j = 0; j < state->m_numOpcodes; j++) {
-            BSOpcode* opcode = state->m_opcodes[j];
-            if (opcode != (BSOpcode*)-1 && opcode != (BSOpcode*)-2) {
-                if (opcode->m_numParams) {
-                    opcode->m_params = (BSParam*)(code + offset);
-                    int count = state->m_opcodes[j]->m_numParams;
-                    BSParam* param = state->m_opcodes[j]->m_params;
-                    offset += count * sizeof(BSParam);
-                    SwapParams(param, state->m_opcodes[j]->m_numParams);
+        for (j = 0; j < level->stateCount; j++) {
+            BSStateView* entry = level->states[j];
+            if (entry != (BSStateView*)-1 && entry != (BSStateView*)-2) {
+                if (entry->messageCount) {
+                    entry->messages = (BSCode_MessageHandlerEntry_struct*)(code + offset);
+                    int count = level->states[j]->messageCount;
+                    BSCode_MessageHandlerEntry_struct* param = level->states[j]->messages;
+                    offset += count * sizeof(BSCode_MessageHandlerEntry_struct);
+                    SwapParams(param, level->states[j]->messageCount);
                 } else {
-                    opcode->m_params = 0;
+                    entry->messages = 0;
                 }
             }
         }
@@ -276,15 +228,15 @@ int BSFileReadClass(const char* name, bool, bool, BSClass_struct** result) {
         }
         if (error)
             return error;
-        for (int s = 0; s < (*result)->m_numStates; s++) {
-            BSState* state = &(*result)->m_states[s];
-            if (s < parent->m_numStates) {
-                BSState* other = &parent->m_states[s];
-                for (int j = 0; j < state->m_numOpcodes; j++) {
-                    if (state->m_opcodes[j] == (BSOpcode*)-2)
-                        state->m_opcodes[j] = other->m_opcodes[j];
-                    else if (state->m_opcodes[j] == (BSOpcode*)-1)
-                        state->m_opcodes[j] = 0;
+        for (int s = 0; s < (*result)->codeCount; s++) {
+            BSCode_struct* level = &(*result)->codes[s];
+            if (s < parent->codeCount) {
+                BSCode_struct* other = &parent->codes[s];
+                for (int j = 0; j < level->stateCount; j++) {
+                    if (level->states[j] == (BSStateView*)-2)
+                        level->states[j] = other->states[j];
+                    else if (level->states[j] == (BSStateView*)-1)
+                        level->states[j] = 0;
                 }
             }
         }
@@ -298,16 +250,16 @@ int BSFileReadClass(const char* name, bool, bool, BSClass_struct** result) {
     for (; s < count; s++) {
         lists = *(unsigned long*)(data + offset);
         offset += 4;
-        unsigned int index = (*result)->m_states[s].m_numLists;
-        BSState* state = &(*result)->m_states[s];
+        unsigned int index = (*result)->codes[s].parentCount;
+        BSCode_struct* level = &(*result)->codes[s];
         ChangeEndian(lists);
         if (lists != 0) {
-            state->m_lists[index] = (int)(data + offset);
+            level->codeBases[index] = (int*)(data + offset);
             offset += lists * 4;
-            long* list = (long*)(*result)->m_states[s].m_lists[index];
+            long* list = (long*)(*result)->codes[s].codeBases[index];
             SwapList(list, lists);
         } else {
-            state->m_lists[index] = 0;
+            level->codeBases[index] = 0;
         }
         if (index) {
             if (!parent)
@@ -315,7 +267,7 @@ int BSFileReadClass(const char* name, bool, bool, BSClass_struct** result) {
             InheritLists(result, parent, s, index, j);
         }
     }
-    (*result)->m_memory = BSUtilComputeClassMemoryRequirements(*result);
+    (*result)->instanceSize = BSUtilComputeClassMemoryRequirements(*result);
     return 0;
 }
 

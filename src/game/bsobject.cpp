@@ -1,29 +1,8 @@
-// Behaviour-script objects: creation from a script class (one machine thread
-// per code block, with the threads' context words after them), event
-// triggering across the threads, destruction, and the 24-byte object
-// allocator. The structure names come from the mangled symbols; the members
-// are inferred from offsets.
-struct BSCode_struct {
-    unsigned char unknown00[20];
-    unsigned short contextSize;
-    unsigned char unknown16[6];
-};
 
-struct BSClass_struct {
-    BSCode_struct* codes;
-    unsigned char unknown04[84];
-    unsigned short codeCount;
-};
 
-struct BSMachineThread_struct {
-    unsigned char unknown00[32];
-};
-
-struct BSCode_EventHandlerEntry_struct;
-struct BSGO_Basic;
 struct TriggerObject_struct;
 
-#include "game/BSObject.h"
+#include "game/BSCode.h"
 
 
 #include "game/BSUtilObjectInstanceMemoryAllocator.h"

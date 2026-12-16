@@ -4353,6 +4353,14 @@ exact without a relabel. What decided:
 - The callback types come from the registered functions' mangled names. One table, +0x3c, is called as "functions", "plug-ins" and
   "visibility functions": all UISPluginFnc_t.
 
+### BSCode.h: the behaviour scripts' classes, codes, states and threads
+BSClass_struct, BSCode_struct, BSMachineThread_struct, BSStateView (three to four views each), the two handler entries, the message registration and
+the thread's message list: one definition each; the six bs*.cpp files are exact without a relabel. What decided: bsfile.cpp reads
+the whole records (100, 28, 20, 8 and 12 bytes) under its own names, and the machine's partial views fit them one for one: its "states" are
+BSCode_struct, "opcodes" BSStateView, "arguments" event handlers, "parameters" message handlers, "lists" the code bases. In
+BSFileReadClass the swap overload a field picks is in the code, so two swaps keep a cast (the code word through the pointer
+overload; the event and message numbers as signed shorts). bsmessage.cpp's "target" is the receiver's thread.
+
 ## Cleanup run 2, lane dC: EA library headers (2026-12-16)
 
 ### SNDSystem.h: sndgs, the voice record, the system options
