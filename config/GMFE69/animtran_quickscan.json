@@ -63,6 +63,12 @@
       "address": "0x801d49f8",
       "size": 104,
       "type": 8
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x8034fd00",
+      "size": 24,
+      "type": 1
     }
   ],
   "functions": [
@@ -101,40 +107,5 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "animtran.cpp",
-  "original_file_index": 3128,
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 4,
-      "address": "0x8034fd00"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 4,
-      "size": 4,
-      "address": "0x8034fd04"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 4,
-      "address": "0x8034fd08"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 12,
-      "size": 4,
-      "address": "0x8034fd0c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 16,
-      "size": 8,
-      "address": "0x8034fd10"
-    }
-  ]
+  "original_file_index": 3128
 }

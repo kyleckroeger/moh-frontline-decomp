@@ -75,6 +75,12 @@
       "address": "0x8034da80",
       "size": 16,
       "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x8034f9f0",
+      "size": 8,
+      "type": 1
     }
   ],
   "functions": [
@@ -166,22 +172,5 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "AITankObject.cpp",
-  "original_file_index": 2121,
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 4,
-      "address": "0x8034f9f0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 4,
-      "size": 4,
-      "address": "0x8034f9f4"
-    }
-  ]
+  "original_file_index": 2121
 }

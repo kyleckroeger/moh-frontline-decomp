@@ -45,6 +45,12 @@
       "address": "0x800922f4",
       "size": 2400,
       "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x80350370",
+      "size": 36,
+      "type": 1
     }
   ],
   "functions": [
@@ -75,52 +81,5 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "line.cpp",
-  "original_file_index": 5583,
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 4,
-      "address": "0x80350370"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 4,
-      "size": 4,
-      "address": "0x80350374"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 4,
-      "address": "0x80350378"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 12,
-      "size": 4,
-      "address": "0x8035037c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 16,
-      "size": 4,
-      "address": "0x80350380"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 24,
-      "size": 8,
-      "address": "0x80350388"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 32,
-      "size": 4,
-      "address": "0x80350390"
-    }
-  ]
+  "original_file_index": 5583
 }

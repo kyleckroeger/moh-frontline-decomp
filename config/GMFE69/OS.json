@@ -44,10 +44,8 @@
     {
       "name": ".data",
       "address": "0x8018c778",
-      "size": 292,
-      "type": 1,
-      "linked_offset": 0,
-      "linked_size": 443
+      "size": 443,
+      "type": 1
     },
     {
       "name": ".sbss",

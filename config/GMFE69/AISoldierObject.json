@@ -75,6 +75,12 @@
       "address": "0x8034da70",
       "size": 16,
       "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x8034f988",
+      "size": 28,
+      "type": 1
     }
   ],
   "functions": [
@@ -166,52 +172,5 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "AISoldierObject.cpp",
-  "original_file_index": 2021,
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 4,
-      "address": "0x8034f988"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 4,
-      "size": 4,
-      "address": "0x8034f98c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 4,
-      "address": "0x8034f990"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 12,
-      "size": 4,
-      "address": "0x8034f994"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 16,
-      "size": 4,
-      "address": "0x8034f998"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 20,
-      "size": 4,
-      "address": "0x8034f99c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 24,
-      "size": 4,
-      "address": "0x8034f9a0"
-    }
-  ]
+  "original_file_index": 2021
 }

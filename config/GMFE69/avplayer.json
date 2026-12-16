@@ -56,6 +56,18 @@
       "address": "0x80016700",
       "size": 216,
       "type": 1
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8017a990",
+      "size": 46,
+      "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x80351238",
+      "size": 24,
+      "type": 1
     }
   ],
   "functions": [
@@ -217,47 +229,5 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "avplayer.cpp",
-  "original_file_index": 9905,
-  "pooled_sections": [
-    ".sdata2",
-    ".rodata"
-  ],
-  "pool_references": [
-    {
-      "section": ".rodata",
-      "offset": 0,
-      "size": 22,
-      "address": "0x8017a990"
-    },
-    {
-      "section": ".rodata",
-      "offset": 24,
-      "size": 22,
-      "address": "0x8017a9a8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 1,
-      "address": "0x80351238"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 4,
-      "size": 4,
-      "address": "0x8035123c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 4,
-      "address": "0x80351240"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 16,
-      "size": 8,
-      "address": "0x80351248"
-    }
-  ]
+  "original_file_index": 9905
 }

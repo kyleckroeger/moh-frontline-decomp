@@ -45,10 +45,8 @@
     {
       "name": ".data",
       "address": "0x8018df38",
-      "size": 444,
-      "type": 1,
-      "linked_offset": 0,
-      "linked_size": 705
+      "size": 705,
+      "type": 1
     },
     {
       "name": ".bss",

@@ -64,6 +64,12 @@
       "type": 1
     },
     {
+      "name": ".rodata",
+      "address": "0x80177bd8",
+      "size": 95,
+      "type": 1
+    },
+    {
       "name": ".bss",
       "address": "0x801ef7b0",
       "size": 14432,
@@ -178,28 +184,9 @@
     "__ct__12SClsnContactFv"
   ],
   "pooled_sections": [
-    ".sdata2",
-    ".rodata"
+    ".sdata2"
   ],
   "pool_references": [
-    {
-      "section": ".rodata",
-      "offset": 0,
-      "size": 12,
-      "address": "0x80177bd8"
-    },
-    {
-      "section": ".rodata",
-      "offset": 12,
-      "size": 58,
-      "address": "0x80177be4"
-    },
-    {
-      "section": ".rodata",
-      "offset": 72,
-      "size": 23,
-      "address": "0x80177c20"
-    },
     {
       "section": ".sdata2",
       "offset": 0,

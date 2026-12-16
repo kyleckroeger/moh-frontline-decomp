@@ -40,6 +40,12 @@
       "address": "0x80167510",
       "size": 1124,
       "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x80351c40",
+      "size": 16,
+      "type": 1
     }
   ],
   "functions": [
@@ -58,22 +64,5 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "scrsfl.c",
-  "original_file_index": 13223,
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 4,
-      "address": "0x80351c40"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 8,
-      "address": "0x80351c48"
-    }
-  ]
+  "original_file_index": 13223
 }

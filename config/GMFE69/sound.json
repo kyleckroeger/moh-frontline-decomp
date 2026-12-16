@@ -115,6 +115,12 @@
       "address": "0x8034ecb8",
       "size": 48,
       "type": 8
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x80350fc8",
+      "size": 102,
+      "type": 1
     }
   ],
   "functions": [
@@ -619,137 +625,6 @@
   ],
   "original_file": "sound.cpp",
   "original_file_index": 8971,
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 4,
-      "address": "0x80350fc8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 4,
-      "size": 4,
-      "address": "0x80350fcc"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 8,
-      "address": "0x80350fd0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 16,
-      "size": 8,
-      "address": "0x80350fd8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 24,
-      "size": 4,
-      "address": "0x80350fe0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 28,
-      "size": 4,
-      "address": "0x80350fe4"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 32,
-      "size": 4,
-      "address": "0x80350fe8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 36,
-      "size": 4,
-      "address": "0x80350fec"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 40,
-      "size": 8,
-      "address": "0x80350ff0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 48,
-      "size": 4,
-      "address": "0x80350ff8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 52,
-      "size": 4,
-      "address": "0x80350ffc"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 56,
-      "size": 3,
-      "address": "0x80351000"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 60,
-      "size": 4,
-      "address": "0x80351004"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 64,
-      "size": 4,
-      "address": "0x80351008"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 68,
-      "size": 4,
-      "address": "0x8035100c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 72,
-      "size": 4,
-      "address": "0x80351010"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 76,
-      "size": 4,
-      "address": "0x80351014"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 80,
-      "size": 4,
-      "address": "0x80351018"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 84,
-      "size": 4,
-      "address": "0x8035101c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 88,
-      "size": 5,
-      "address": "0x80351020"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 96,
-      "size": 6,
-      "address": "0x80351028"
-    }
-  ],
   "weak_duplicates": [
     "AsProjectile__7CBulletFv",
     "AsSoldierObject__10ISceneNodeFv",

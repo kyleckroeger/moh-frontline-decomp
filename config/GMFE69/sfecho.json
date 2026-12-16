@@ -40,6 +40,12 @@
       "address": "0x80166284",
       "size": 848,
       "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x80351bf0",
+      "size": 16,
+      "type": 1
     }
   ],
   "functions": [
@@ -81,28 +87,5 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "sfecho.c",
-  "original_file_index": 13195,
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 4,
-      "address": "0x80351bf0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 4,
-      "size": 4,
-      "address": "0x80351bf4"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 8,
-      "address": "0x80351bf8"
-    }
-  ]
+  "original_file_index": 13195
 }

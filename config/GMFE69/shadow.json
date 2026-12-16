@@ -101,6 +101,12 @@
       "address": "0x8034ea58",
       "size": 8,
       "type": 8
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x80350050",
+      "size": 32,
+      "type": 1
     }
   ],
   "functions": [
@@ -169,41 +175,6 @@
   "sda_externals": [],
   "original_file": "shadow.cpp",
   "original_file_index": 4202,
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 4,
-      "address": "0x80350050"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 8,
-      "address": "0x80350058"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 16,
-      "size": 8,
-      "address": "0x80350060"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 24,
-      "size": 4,
-      "address": "0x80350068"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 28,
-      "size": 4,
-      "address": "0x8035006c"
-    }
-  ],
   "weak_duplicates": [
     "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType",
     "__dt__7IVolumeFv"

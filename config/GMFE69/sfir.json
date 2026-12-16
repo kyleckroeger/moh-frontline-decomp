@@ -40,6 +40,12 @@
       "address": "0x80164c4c",
       "size": 952,
       "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x80351b60",
+      "size": 48,
+      "type": 1
     }
   ],
   "functions": [
@@ -61,76 +67,5 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "sfir.c",
-  "original_file_index": 13131,
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 4,
-      "address": "0x80351b60"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 4,
-      "size": 4,
-      "address": "0x80351b64"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 4,
-      "address": "0x80351b68"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 12,
-      "size": 4,
-      "address": "0x80351b6c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 16,
-      "size": 4,
-      "address": "0x80351b70"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 20,
-      "size": 4,
-      "address": "0x80351b74"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 24,
-      "size": 4,
-      "address": "0x80351b78"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 28,
-      "size": 4,
-      "address": "0x80351b7c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 32,
-      "size": 4,
-      "address": "0x80351b80"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 36,
-      "size": 4,
-      "address": "0x80351b84"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 40,
-      "size": 8,
-      "address": "0x80351b88"
-    }
-  ]
+  "original_file_index": 13131
 }

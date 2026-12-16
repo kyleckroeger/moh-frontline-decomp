@@ -42,6 +42,12 @@
       "address": "0x80164644",
       "size": 596,
       "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x80351b40",
+      "size": 8,
+      "type": 1
     }
   ],
   "functions": [
@@ -85,16 +91,5 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "supxapf.cpp",
-  "original_file_index": 13113,
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 8,
-      "address": "0x80351b40"
-    }
-  ]
+  "original_file_index": 13113
 }

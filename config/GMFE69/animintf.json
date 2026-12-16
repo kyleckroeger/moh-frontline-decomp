@@ -59,6 +59,12 @@
       "type": 1
     },
     {
+      "name": ".rodata",
+      "address": "0x80170700",
+      "size": 71,
+      "type": 1
+    },
+    {
       "name": ".sdata2",
       "address": "0x8034fc88",
       "size": 16,
@@ -126,23 +132,6 @@
   ],
   "original_file": "animintf.cpp",
   "original_file_index": 2957,
-  "pooled_sections": [
-    ".rodata"
-  ],
-  "pool_references": [
-    {
-      "section": ".rodata",
-      "offset": 0,
-      "size": 36,
-      "address": "0x80170700"
-    },
-    {
-      "section": ".rodata",
-      "offset": 36,
-      "size": 35,
-      "address": "0x80170724"
-    }
-  ],
   "weak_duplicates": [
     "AsAnimatedPlayerObject__10ISceneNodeFv",
     "AsPlayerWeaponObject__10ISceneNodeFv",

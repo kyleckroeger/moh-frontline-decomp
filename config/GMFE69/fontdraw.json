@@ -44,6 +44,12 @@
       "address": "0x8014e480",
       "size": 2352,
       "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x80351998",
+      "size": 32,
+      "type": 1
     }
   ],
   "functions": [
@@ -95,40 +101,5 @@
     "FONTcurrentdriver"
   ],
   "original_file": "fontdraw.cpp",
-  "original_file_index": 12203,
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 4,
-      "address": "0x80351998"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 4,
-      "size": 4,
-      "address": "0x8035199c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 4,
-      "address": "0x803519a0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 16,
-      "size": 8,
-      "address": "0x803519a8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 24,
-      "size": 8,
-      "address": "0x803519b0"
-    }
-  ]
+  "original_file_index": 12203
 }

@@ -90,6 +90,12 @@
       "address": "0x8034e170",
       "size": 16,
       "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x80350c40",
+      "size": 16,
+      "type": 1
     }
   ],
   "functions": [
@@ -300,28 +306,5 @@
     "TestVisibility__7IVolumeCFR12CDrawContext",
     "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix",
     "__dt__7IVolumeFv"
-  ],
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 8,
-      "address": "0x80350c40"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 4,
-      "address": "0x80350c48"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 12,
-      "size": 4,
-      "address": "0x80350c4c"
-    }
   ]
 }

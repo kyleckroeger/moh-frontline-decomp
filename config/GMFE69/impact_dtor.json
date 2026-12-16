@@ -89,6 +89,12 @@
       "address": "0x8034e1c0",
       "size": 16,
       "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x80350cc0",
+      "size": 68,
+      "type": 1
     }
   ],
   "functions": [
@@ -169,88 +175,5 @@
     "__dt__6CLine3Fv",
     "__dt__Q23dwi22IVisitor<10ISceneNode>Fv",
     "__vt__Q23dwi22IVisitor<10ISceneNode>"
-  ],
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 8,
-      "address": "0x80350cc0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 4,
-      "address": "0x80350cc8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 12,
-      "size": 4,
-      "address": "0x80350ccc"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 16,
-      "size": 4,
-      "address": "0x80350cd0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 24,
-      "size": 8,
-      "address": "0x80350cd8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 32,
-      "size": 8,
-      "address": "0x80350ce0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 40,
-      "size": 4,
-      "address": "0x80350ce8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 44,
-      "size": 4,
-      "address": "0x80350cec"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 48,
-      "size": 4,
-      "address": "0x80350cf0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 52,
-      "size": 4,
-      "address": "0x80350cf4"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 56,
-      "size": 4,
-      "address": "0x80350cf8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 60,
-      "size": 4,
-      "address": "0x80350cfc"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 64,
-      "size": 4,
-      "address": "0x80350d00"
-    }
   ]
 }
