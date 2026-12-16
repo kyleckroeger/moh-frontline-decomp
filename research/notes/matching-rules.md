@@ -1196,3 +1196,7 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   CMatrix's constructor has `if (identity) Ident();`, and Ident ends in `nop`. With Ident's definition visible, a function with a local CMatrix
   no longer shares equal products: `a - s * y` and `a + s * y` become fnmsubs and fmadds instead of one fmuls with fsubs and fadds. Name
   the product to get the original's code, and test such functions with Ident's definition in the same file.
+- **Form recheck in src/ea, 2026-12-16 (cleanup dB).** random and iSNDrandom: the pair `c = a + 1; c = b + c - 1;` is needed (a plain sum, or the
+  carry-in added in any order, loses the `addi rX,rY,0`: 9 off), and so is reading `a` at the call (8). The unused carry parameter, the
+  `b = c` copy, the split `carry` assignment and the unused add0 helper were not needed and are gone. MIX_audioslice: the two one-pass
+  loops over the sends are needed (one written out 38 and 20 off, both 103, indexed by `i` throughout 84); its struct-field wrapper is gone already.

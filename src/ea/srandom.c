@@ -17,32 +17,22 @@ static inline unsigned char addc2(unsigned int* dst, unsigned int b, unsigned in
     unsigned int const a = *dst;
     c = (unsigned char)c;
     c += b + a;
-    unsigned char carry;
-    carry = 1;
+    unsigned char carry = 1;
     if (!(c < a)) carry = 0;
     *dst = c;
     return carry;
 }
-static inline unsigned char addc(unsigned int* dst, unsigned int* src, unsigned int c, unsigned int a) {
-    c = *src;
-    unsigned int b = c;
-    c = a + 1;
+static inline unsigned char addc(unsigned int* dst, unsigned int b, unsigned int a) {
+    unsigned int c = a + 1;
     c = b + c - 1;
     unsigned char carry = 0;
     if (c < b || c < a) carry = 1;
     *dst = c;
     return carry;
 }
-static inline unsigned int add0(unsigned int* dst, unsigned int b, unsigned char c) {
-    unsigned int sum = c;
-    unsigned int const a = *dst;
-    sum += b + a;
-    *dst = sum;
-    return sum;
-}
 int iSNDrandom(void) {
     unsigned short carry = 0;
-    carry = addc(&SNDIrandseed[4], &SNDIrandseed[5], carry, SNDIrandseed[4]);
+    carry = addc(&SNDIrandseed[4], SNDIrandseed[5], SNDIrandseed[4]);
     carry = addc2(&SNDIrandseed[3], SNDIrandseed[4], carry);
     carry = addc2(&SNDIrandseed[2], SNDIrandseed[3], carry);
     carry = addc2(&SNDIrandseed[1], SNDIrandseed[2], carry);
