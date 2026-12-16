@@ -8,46 +8,7 @@
 // _UISDoThreadAction), so functions are listed in reverse image order. The
 // 'base' copy of the stack base and the separate declarations are inferred
 // from the register assignment.
-struct UISScreen_t;
-struct UISControlInfo_t;
-struct UISControlList_t;
-struct UISStackInfo_t;
-
-#include "game/UISParam_t.h"
-
-
-// The action values are the case numbers of _UISDoThreadAction; their names
-// are not known.
-enum UISThreadActionT { UISThreadActionUnknown = 0 };
-
-union UISThreadGroupInfoT {
-    struct {
-        unsigned short u0;
-        unsigned short u2;
-        unsigned short u4;
-        unsigned short u6;
-        long l8;
-        unsigned short u12;
-        unsigned short u14;
-    } h;
-    struct {
-        short s0;
-        short s2;
-        long l4;
-        long l8;
-        long l12;
-    } s;
-};
-
-struct UISInfo_t {
-    char field000[4];
-    unsigned long flags;
-    char field008[80];
-    UISStackInfo_t* stack;
-    char field05C[68];
-    UISParam_t* actionBase;
-    UISParam_t* actionTop;
-};
+#include "game/UIStudio.h"
 
 void UISInternalLoadScreen(UISInfo_t*, unsigned short, unsigned short, unsigned short, unsigned short,
                            unsigned char, UISParam_t*);
@@ -90,10 +51,10 @@ static UISParam_t* _UISDoThreadAction(UISInfo_t* info, UISParam_t* entry) {
 
     switch (action) {
     case 0:
-        UISInternalLoadScreen(info, group->h.u0, group->h.u2, group->h.u4, group->h.u6, count, params);
+        UISInternalLoadScreen(info, group->screen.group, group->screen.id, group->screen.parentGroup, group->screen.parentId, count, params);
         break;
     case 1:
-        if (!UISInternalUnloadScreen(info, group->h.u0, group->h.u2, group->h.l8))
+        if (!UISInternalUnloadScreen(info, group->screen.group, group->screen.id, group->screen.value))
             UISAddThreadAction(info, action, group, count, params);
         break;
     case 9:
@@ -101,37 +62,37 @@ static UISParam_t* _UISDoThreadAction(UISInfo_t* info, UISParam_t* entry) {
         break;
     case 2:
         info->flags |= 2;
-        UISProcessInternalEvents(info, (UISStackInfo_t*)&info->stack, *(unsigned long*)group, -8, count, params, 1);
+        UISProcessInternalEvents(info, &info->stack, *(unsigned long*)group, -8, count, params, 1);
         info->flags &= ~2;
         break;
     case 3:
-        UISInternalActivateScreen(info, 1, group->h.u0, group->h.u2);
+        UISInternalActivateScreen(info, 1, group->screen.group, group->screen.id);
         break;
     case 4:
-        UISInternalActivateScreen(info, 0, group->h.u0, group->h.u2);
+        UISInternalActivateScreen(info, 0, group->screen.group, group->screen.id);
         break;
     case 5:
-        if (group->s.s2 == 0) {
-            UISInternalActivateControl(info, 1, group->s.s0, (UISControlInfo_t*)group->s.l8,
-                                       (UISControlList_t*)group->s.l4, group->h.u12, group->h.u14);
-            group->s.s2 = 1;
+        if (group->control.done == 0) {
+            UISInternalActivateControl(info, 1, group->control.index, (UISControlInfo_t*)group->control.control,
+                                       (UISControlList_t*)group->control.list, group->screen.screenId, group->screen.screenGroup);
+            group->control.done = 1;
         }
         break;
     case 6:
-        if (group->s.s2 == 0) {
-            UISInternalActivateControl(info, 0, group->s.s0, (UISControlInfo_t*)group->s.l8,
-                                       (UISControlList_t*)group->s.l4, group->h.u12, group->h.u14);
-            group->s.s2 = 1;
+        if (group->control.done == 0) {
+            UISInternalActivateControl(info, 0, group->control.index, (UISControlInfo_t*)group->control.control,
+                                       (UISControlList_t*)group->control.list, group->screen.screenId, group->screen.screenGroup);
+            group->control.done = 1;
         }
         break;
     case 7:
         info->flags |= 2;
-        UISProcessInternalEvents(info, (UISStackInfo_t*)&info->stack, group->s.l4, *(unsigned long*)group, count,
+        UISProcessInternalEvents(info, &info->stack, group->control.list, *(unsigned long*)group, count,
                                  params, 0);
         info->flags &= ~2;
         break;
     case 8:
-        UISMoveScreenDrawPosition(info, group->h.u0, group->h.u2, group->s.l12);
+        UISMoveScreenDrawPosition(info, group->screen.group, group->screen.id, group->control.steps);
         break;
     }
     return params - 1;
@@ -155,17 +116,17 @@ void UISProcessThreadAction(UISInfo_t* info, unsigned char activateOnly) {
             params -= entry[-6].value;
             switch (action) {
             case 5:
-                if (group->s.s2 == 0) {
-                    UISInternalActivateControl(info, 1, group->s.s0, (UISControlInfo_t*)group->s.l8,
-                                               (UISControlList_t*)group->s.l4, group->h.u12, group->h.u14);
-                    group->s.s2 = 1;
+                if (group->control.done == 0) {
+                    UISInternalActivateControl(info, 1, group->control.index, (UISControlInfo_t*)group->control.control,
+                                               (UISControlList_t*)group->control.list, group->screen.screenId, group->screen.screenGroup);
+                    group->control.done = 1;
                 }
                 break;
             case 6:
-                if (group->s.s2 == 0) {
-                    UISInternalActivateControl(info, 0, group->s.s0, (UISControlInfo_t*)group->s.l8,
-                                               (UISControlList_t*)group->s.l4, group->h.u12, group->h.u14);
-                    group->s.s2 = 1;
+                if (group->control.done == 0) {
+                    UISInternalActivateControl(info, 0, group->control.index, (UISControlInfo_t*)group->control.control,
+                                               (UISControlList_t*)group->control.list, group->screen.screenId, group->screen.screenGroup);
+                    group->control.done = 1;
                 }
                 break;
             }

@@ -4342,6 +4342,17 @@ Kept private, with what was tried:
 - csg_volume.cpp's SClsnContact: the file emits the weak constructor, which the header's in-class one would inline away (4 bytes lost).
 - debug_picker.cpp (CLine3) and volume_query_test.cpp (IVisitor, IVolume) consist of the weak copies themselves.
 
+### UIStudio.h: the UI studio's records
+One definition each of UISInfo_t (five views), UISScreen_t, UISControlInfo_t, UISStackInfo_t (three each), UISThreadGroupInfoT, UISModal_t,
+UISRateFnc_t, UISTransform_t and UISParam_t (a union now: a plug-in reads its long, the script interpreter the rest); all five UIS files are
+exact without a relabel. What decided:
+- The offsets agreed everywhere once the views were laid over each other; UIStudio.c's unions (two names for one slot) came from that.
+  UISStack.c's `flags` is +0x20, the event mask; its "saved stacks" are the modal screens, and UISUtils.c's 52-byte records the rate functions.
+- A control's +0x08..+0x37 is the UISTransform_t that iSirenTransformfnc gets, +0x3c and +0x4c the colour's factors and offsets: the twenty
+  `valueNN` floats UISGetActionPtrValue picks from are these.
+- The callback types come from the registered functions' mangled names. One table, +0x3c, is called as "functions", "plug-ins" and
+  "visibility functions": all UISPluginFnc_t.
+
 ## Cleanup run 2, lane dC: EA library headers (2026-12-16)
 
 ### SNDSystem.h: sndgs, the voice record, the system options

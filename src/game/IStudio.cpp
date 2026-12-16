@@ -16,10 +16,7 @@
 // parameter types beyond the ids and the event arguments' meanings are left
 // generic. Last, the empty destructor and the constructor, which clears the
 // six words.
-struct UISInfo_t;
-struct UISTransform_t;
-struct UISParam_t;
-enum UISTransformAction {};
+#include "game/UIStudio.h"
 
 void* DWI_alloc(const char*, int, int);
 int ResLoadScreen(unsigned short, unsigned short);

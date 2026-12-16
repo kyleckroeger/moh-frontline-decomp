@@ -31,7 +31,7 @@ extern "C" void* memcpy(void*, const void*, unsigned long);
 #include "game/DwiHashMap.h"
 
 #include "game/CFont.h"
-struct UISParam_t;
+union UISParam_t;
 
 template <class T>
 T MathFunClamp(T, T, T);

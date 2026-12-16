@@ -42,100 +42,8 @@ int sprintf(char*, const char*, ...);
 char* strncpy(char*, const char*, unsigned long);
 }
 
-/* inferred: a counted string (the length at +4, the text at +8) */
-#include "game/GamePtr32.h"
-
-struct UISString_t {
-    unsigned long field00;
-    unsigned long length;
-    char* text;
-};
-
-/* inferred: a 4-byte parameter read as a word, a float or a string */
-union UISStringParamView {
-    unsigned long value;
-    float number;
-    UISString_t* string;
-};
-
-struct UISControlInfo_t {
-    char field00[4];
-    unsigned long enable;
-    float value08;
-    float value0C;
-    float value10;
-    float value14;
-    float value18;
-    float value1C;
-    float value20;
-    float value24;
-    float value28;
-    float value2C;
-    float value30;
-    float value34;
-    char field38[4];
-    float value3C;
-    float value40;
-    float value44;
-    float value48;
-    float value4C;
-    float value50;
-    float value54;
-    float value58;
-};
-
-#include "game/UISScrData.h"
-
-struct UISScreen_t {
-    unsigned short group;
-    unsigned short id;
-    char field04[4];
-    union {
-        UISScrData_t* data;
-        UISControlList_t* controls;
-    };
-};
-
-struct UISRecord48_t {
-    char field00[28];
-    UISScreen_t* screen;
-    char field20[20];
-};
-
-struct UISModal_t {
-    char field00[24];
-    UISScreen_t* from;
-    char field1C[12];
-};
-
-struct UISInfo_t {
-    char field00[4];
-    unsigned long flags;
-    char field08[28];
-    unsigned long currentScreen;
-    char field28[4];
-    unsigned long screenCount;
-    UISScreen_t* screens;
-    char field34[16];
-    unsigned long count44;
-    UISRecord48_t* records;
-    char field4C[4];
-    unsigned long modalCount;
-    UISModal_t* modals;
-    char stack[4];
-};
-
-#include "game/UISParam_t.h"
-
-
-/* inferred: the stack state (stack pointer at +12, code pointer at +16) */
-struct UISStackInfo_t {
-    unsigned long value00;
-    unsigned long value04;
-    unsigned long value08;
-    UISParam_t* sp;
-    void* pc;
-};
+#include "game/UIStudio.h"
+#include "game/UISString_t.h"
 
 static float _MultiplerColorFactor[4];
 static float _AdditiveColorFactor[4];
@@ -215,7 +123,7 @@ signed char UISExecuteFnc(UISInfo_t* info, UISScreen_t* screen, UISControlInfo_t
         PUSH(stack, params2[i].value);
     PUSH(stack, (unsigned long)control);
     PUSH(stack, 0);
-    stack->pc = pc;
+    stack->pc = (unsigned char*)pc;
     int status = UISStackProcess(info, frame, stack, scr, control);
     if (result)
         result->value = frame->value;
@@ -227,47 +135,47 @@ signed char UISExecuteFnc(UISInfo_t* info, UISScreen_t* screen, UISControlInfo_t
 float* UISGetActionPtrValue(unsigned long action, UISControlInfo_t* control) {
     switch (action) {
     case 16:
-        return &control->value20;
+        return &control->transform.rotation[0];
     case 17:
-        return &control->value24;
+        return &control->transform.rotation[1];
     case 18:
-        return &control->value28;
+        return &control->transform.rotation[2];
     case 19:
-        return &control->value08;
+        return &control->transform.position[0];
     case 20:
-        return &control->value0C;
+        return &control->transform.position[1];
     case 21:
-        return &control->value10;
+        return &control->transform.position[2];
     case 22:
-        return &control->value2C;
+        return &control->transform.scale[0];
     case 23:
-        return &control->value30;
+        return &control->transform.scale[1];
     case 24:
-        return &control->value34;
+        return &control->transform.scale[2];
     case 25:
-        return &control->value14;
+        return &control->transform.pivot[0];
     case 26:
-        return &control->value18;
+        return &control->transform.pivot[1];
     case 27:
-        return &control->value1C;
+        return &control->transform.pivot[2];
     case 32:
-        return &control->value58;
+        return &control->add[3];
     case 33:
-        return &control->value4C;
+        return &control->add[0];
     case 34:
-        return &control->value50;
+        return &control->add[1];
     case 35:
-        return &control->value54;
+        return &control->add[2];
     case 36:
-        return &control->value48;
+        return &control->multiply[3];
     case 37:
-        return &control->value3C;
+        return &control->multiply[0];
     case 38:
-        return &control->value40;
+        return &control->multiply[1];
     case 39:
-        return &control->value44;
+        return &control->multiply[2];
     }
-    return &control->value48;
+    return &control->multiply[3];
 }
 
 extern "C" float* UISGetColorMultipler() {
@@ -304,7 +212,7 @@ void UISStringFormat(UISScrData_t* data, UISString_t* out, UISString_t* format, 
     n = 0;
     k = 0;
     if (format) {
-        text = format->text;
+        text = format->chars;
         length = format->length;
         for (i = 0; i < length; i++) {
             if (text[i] == '%') {
@@ -315,32 +223,32 @@ void UISStringFormat(UISScrData_t* data, UISString_t* out, UISString_t* format, 
                         more = false;
                         break;
                     case 's':
-                        if (((UISStringParamView*)params)[k].string)
-                            args[n] = (unsigned long)((UISStringParamView*)params)[k].string->text;
+                        if (params[k].string)
+                            args[n] = (unsigned long)params[k].string->chars;
                         more = false;
                         k++;
                         n++;
                         break;
                     case 'f':
-                        *(double*)&args[n] = ((UISStringParamView*)params)[k].number;
+                        *(double*)&args[n] = params[k].f;
                         k++;
                         more = false;
                         n += 2;
                         break;
                     case 'd':
-                        args[n] = ((UISStringParamView*)params)[k].value;
+                        args[n] = params[k].value;
                         n++;
                         more = false;
                         k++;
                         break;
                     case 'c':
-                        args[n] = ((UISStringParamView*)params)[k].value;
+                        args[n] = params[k].value;
                         n++;
                         more = false;
                         k++;
                         break;
                     case 'x':
-                        args[n] = ((UISStringParamView*)params)[k].value;
+                        args[n] = params[k].value;
                         n++;
                         more = false;
                         k++;
@@ -350,7 +258,7 @@ void UISStringFormat(UISScrData_t* data, UISString_t* out, UISString_t* format, 
             }
         }
         if (out) {
-            char* dest = out->text;
+            char* dest = out->chars;
             unsigned long size = out->length;
             sprintf(Temp, text, args[0], args[1], args[2], args[3], args[4], args[5], args[6], args[7], args[8],
                     args[9], args[10], args[11], args[12], args[13], args[14], args[15], args[16], args[17],
@@ -428,11 +336,11 @@ void UISMoveScreenDrawPosition(UISInfo_t* info, unsigned short group, unsigned s
                 info->currentScreen = previous;
             else if (info->currentScreen == previous)
                 info->currentScreen = current;
-            for (unsigned long i = 0; i < info->count44; i++) {
-                if (info->records[i].screen == &info->screens[current])
-                    info->records[i].screen = &info->screens[previous];
-                else if (info->records[i].screen == &info->screens[previous])
-                    info->records[i].screen = &info->screens[current];
+            for (unsigned long i = 0; i < info->rateCount; i++) {
+                if (info->rates[i].screen == &info->screens[current])
+                    info->rates[i].screen = &info->screens[previous];
+                else if (info->rates[i].screen == &info->screens[previous])
+                    info->rates[i].screen = &info->screens[current];
             }
             for (unsigned long j = 0; j < info->modalCount; j++) {
                 if (info->modals[j].from == &info->screens[current])
@@ -467,7 +375,7 @@ void UISDoHint(UISInfo_t* info, unsigned long hint, unsigned long value, UISPara
     for (i = 0; i < count; i++) {
         UISScreen_t* screen = &info->screens[i];
         info->flags |= 2;
-        _ParseHints(info, screen, (UISStackInfo_t*)info->stack, 0, hint, value, params);
+        _ParseHints(info, screen, &info->stack, 0, hint, value, params);
         info->flags &= ~2;
     }
 }

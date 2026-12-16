@@ -8,93 +8,8 @@
 // the original code layout order. Case 0x6a is a no-op (an int-to-pointer
 // conversion of the top slot).
 #include <string.h>
-#include "game/GamePtr32.h"
-
-#include "game/UISScrData.h"
-
-struct UISString_t {
-    long field0;
-    unsigned long length;
-    char* data;
-};
-
-union UISParam_t {
-    long i;
-    unsigned long u;
-    float f;
-    void* p;
-    UISParam_t* pp;
-    long* lp;
-    char* cp;
-    UISString_t* s;
-};
-
-struct UISScreen_t {
-    unsigned short id0;
-    unsigned short id1;
-    unsigned short u4;
-    unsigned short u6;
-    UISScrData_t* data;
-};
-
-struct UISControlInfo_t {
-    long field0;
-    unsigned long field4;
-};
-
-struct UISStackInfo_t {
-    UISParam_t* field0;
-    UISParam_t* base;
-    UISParam_t* field8;
-    UISParam_t* sp;
-    unsigned char* pc;
-};
-
-struct UISThreadGroupInfoT {
-    unsigned short u0;
-    unsigned short u2;
-    union {
-        struct {
-            unsigned short u4;
-            unsigned short u6;
-        } h;
-        long l4;
-        void* p4;
-    };
-    long l8;
-    unsigned short u12;
-    unsigned short u14;
-};
-
-enum UISThreadActionT { UISThreadActionUnknown = 0 };
-
-struct UISSavedStack_t {
-    UISStackInfo_t stack;
-    UISControlInfo_t* control;
-    UISScreen_t* screen;
-    UISParam_t* param;
-    UISStackInfo_t* parent;
-    unsigned short u36;
-    unsigned short u38;
-};
-
-typedef void (*UISCallFnc)(long, long, long, UISParam_t*, UISParam_t*);
-typedef void (*UISExtFnc)(long, unsigned short, unsigned short, long, UISParam_t*, UISParam_t*);
-
-struct UISInfo_t {
-    char field00[12];
-    UISExtFnc extFnc;
-    char field10[16];
-    unsigned long flags;
-    char field24[24];
-    UISCallFnc* fncTable;
-    char field40[4];
-    unsigned long rateFnc;
-    char field48[4];
-    unsigned long savedMax;
-    unsigned long savedCount;
-    UISSavedStack_t* saved;
-};
+#include "game/UIStudio.h"
+#include "game/UISString_t.h"
 
 void UISAddThreadAction(UISInfo_t*, UISThreadActionT, UISThreadGroupInfoT*, long, UISParam_t*);
 void UISLoadRateFnc(UISInfo_t*, UISScreen_t*, UISControlInfo_t*, unsigned long, unsigned char*, unsigned long);
@@ -166,10 +81,10 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             unsigned char count = *stack->pc;
             stack->pc++;
             UISParam_t* params = stack->sp - count;
-            group.u0 = params[-1].u;
-            group.u2 = params[-1].u >> 16;
-            group.h.u4 = screen->id0;
-            group.h.u6 = screen->id1;
+            group.screen.group = params[-1].u;
+            group.screen.id = params[-1].u >> 16;
+            group.screen.parentGroup = screen->group;
+            group.screen.parentId = screen->id;
             UISAddThreadAction(info, (UISThreadActionT)0, &group, count, params);
             while (count--)
                 stack->sp--;
@@ -177,17 +92,17 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             break;
         }
         case 3: {
-            long l8 = POP().i;
+            long l8 = POP().value;
             unsigned long v = POP().u;
             unsigned short lo = v;
             unsigned short hi = v >> 16;
             if (lo == 0xffff) {
-                lo = screen->id0;
-                hi = screen->id1;
+                lo = screen->group;
+                hi = screen->id;
             }
-            group.u0 = lo;
-            group.u2 = hi;
-            group.l8 = l8;
+            group.screen.group = lo;
+            group.screen.id = hi;
+            group.control.control = l8;
             UISAddThreadAction(info, (UISThreadActionT)1, &group, 0, 0);
             break;
         }
@@ -196,11 +111,11 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             unsigned short lo = v;
             unsigned short hi = v >> 16;
             if (lo == 0xffff) {
-                lo = screen->id0;
-                hi = screen->id1;
+                lo = screen->group;
+                hi = screen->id;
             }
-            group.u0 = lo;
-            group.u2 = hi;
+            group.screen.group = lo;
+            group.screen.id = hi;
             UISAddThreadAction(info, (UISThreadActionT)3, &group, 0, 0);
             break;
         }
@@ -213,8 +128,8 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             UISControlInfo_t* c1 = (UISControlInfo_t*)POP().p;
             if (kind >= 5) {
                 if (kind >= 6)
-                    b = UISScrAddr(screen, POP().i);
-                a = UISScrAddr(screen, POP().i);
+                    b = UISScrAddr(screen, POP().value);
+                a = UISScrAddr(screen, POP().value);
             }
             unsigned long u0 = POP().u;
             float f = POP().f;
@@ -226,7 +141,7 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
         case 6: {
             UISControlInfo_t* c = (UISControlInfo_t*)POP().p;
             unsigned long b = POP().u;
-            unsigned char* x = UISScrAddr(screen, POP().i);
+            unsigned char* x = UISScrAddr(screen, POP().value);
             unsigned long a = POP().u;
             UISLoadRateFnc(info, screen, c, a, x, b);
             break;
@@ -237,35 +152,35 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             break;
         }
         case 10: {
-            long n = POP().i;
-            long idx = POP().i;
-            long b = POP().i;
-            long a = POP().i;
+            long n = POP().value;
+            long idx = POP().value;
+            long b = POP().value;
+            long a = POP().value;
             UISParam_t* params = stack->sp - n;
-            info->fncTable[idx](a, b, n, params, params - 1);
+            info->plugins[idx]((void*)a, b, n, params, params - 1);
             break;
         }
         case 0x76: {
-            long n = POP().i;
+            long n = POP().value;
             stack->sp--;
             UISParam_t* params = stack->sp - n;
-            *(long*)&group = params[0].i;
+            *(long*)&group = params[0].value;
             UISAddThreadAction(info, (UISThreadActionT)9, &group, n, params + 1);
             break;
         }
         case 11: {
-            unsigned short id0 = screen->id0;
-            unsigned short id1 = screen->id1;
-            long n = POP().i;
+            unsigned short id0 = screen->group;
+            unsigned short id1 = screen->id;
+            long n = POP().value;
             stack->sp--;
             UISParam_t* params = stack->sp - n;
-            info->extFnc(params[0].i, id0, id1, n, params + 1, params - 1);
+            info->message(params[0].value, id0, id1, n, params + 1, params - 1);
             break;
         }
         case 12: {
-            long n = POP().i;
-            *(long*)&group = POP().i;
-            group.l4 = POP().i;
+            long n = POP().value;
+            *(long*)&group = POP().value;
+            group.control.list = POP().value;
             UISAddThreadAction(info, (UISThreadActionT)7, &group, n, stack->sp - n);
             break;
         }
@@ -274,21 +189,21 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             stack->sp++;
             break;
         case 14: {
-            UISString_t* dst = POP().s;
-            UISString_t* src = POP().s;
+            UISString_t* dst = POP().string;
+            UISString_t* src = POP().string;
             unsigned long n = POP().u;
             if (dst->length < n)
                 n = dst->length;
             if (src->length < n)
                 n = src->length;
-            strncpy(dst->data, src->data, n);
+            strncpy(dst->chars, src->chars, n);
             break;
         }
         case 15:
         case 16: {
             long v;
             LONG(v);
-            PUSH(i, v);
+            PUSH(value, v);
             break;
         }
         case 17: {
@@ -297,37 +212,37 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             break;
         }
         case 18:
-            sp[-1].i = (long)sp[-1].f;
+            sp[-1].value = (long)sp[-1].f;
             break;
         case 19:
-            sp[-1].f = (float)sp[-1].i;
+            sp[-1].f = (float)sp[-1].value;
             break;
         case 20:
-            sp[-2].i = (long)sp[-2].f;
+            sp[-2].value = (long)sp[-2].f;
             break;
         case 21:
-            sp[-2].f = (float)sp[-2].i;
+            sp[-2].f = (float)sp[-2].value;
             break;
         case 106:
-            sp[-1].p = (void*)sp[-1].i;
+            sp[-1].p = (void*)sp[-1].value;
             break;
         case 24:
-            sp[-1].i = *sp[-1].lp;
+            sp[-1].value = *sp[-1].words;
             break;
         case 25:
-            *sp[-1].lp = sp[-2].i;
+            *sp[-1].words = sp[-2].value;
             stack->sp -= 2;
             break;
         case 105:
-            sp[-1].p = &sp[sp[-1].i - 1];
+            sp[-1].p = &sp[sp[-1].value - 1];
             break;
         case 26:
-            sp[-1] = (sp - 1)[sp[-1].i];
+            sp[-1] = (sp - 1)[sp[-1].value];
             break;
         case 27:
             {
-                long idx = sp[-1].i - 1;
-                sp[idx].i = sp[-2].i;
+                long idx = sp[-1].value - 1;
+                sp[idx].value = sp[-2].value;
             }
             stack->sp -= 2;
             break;
@@ -349,24 +264,24 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             break;
         }
         case 31: {
-            long a = POP().i;
-            long b = POP().i;
-            PUSH(i, a && b);
+            long a = POP().value;
+            long b = POP().value;
+            PUSH(value, a && b);
             break;
         }
         case 32: {
-            long a = POP().i;
-            long b = POP().i;
-            PUSH(i, a || b);
+            long a = POP().value;
+            long b = POP().value;
+            PUSH(value, a || b);
             break;
         }
         case 33: {
-            long a = POP().i;
-            PUSH(i, !a);
+            long a = POP().value;
+            PUSH(value, !a);
             break;
         }
         case 34:
-            sp[-1].i = __abs(sp[-1].i);
+            sp[-1].value = __abs(sp[-1].value);
             break;
         case 35: {
             float a = POP().f;
@@ -374,22 +289,22 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             break;
         }
         case 36:
-            stack->sp[-1].i = -sp[-1].i;
+            stack->sp[-1].value = -sp[-1].value;
             break;
         case 37:
-            sp[-2].i += sp[-1].i;
+            sp[-2].value += sp[-1].value;
             stack->sp--;
             break;
         case 38:
-            stack->sp[-2].i -= stack->sp[-1].i;
+            stack->sp[-2].value -= stack->sp[-1].value;
             stack->sp--;
             break;
         case 39:
-            sp[-2].i *= sp[-1].i;
+            sp[-2].value *= sp[-1].value;
             stack->sp--;
             break;
         case 40:
-            sp[-2].i /= sp[-1].i;
+            sp[-2].value /= sp[-1].value;
             stack->sp--;
             break;
         case 41: {
@@ -414,10 +329,10 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             stack->sp--;
             break;
         case 46:
-            sp[-1].i++;
+            sp[-1].value++;
             break;
         case 47:
-            sp[-1].i--;
+            sp[-1].value--;
             break;
         case 48:
             sp[-1].f += 1.0f;
@@ -426,68 +341,68 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             sp[-1].f -= 1.0f;
             break;
         case 50:
-            sp[-2].i = sp[-1].i <= sp[-2].i;
+            sp[-2].value = sp[-1].value <= sp[-2].value;
             stack->sp--;
             break;
         case 51:
-            sp[-2].i = sp[-1].i >= sp[-2].i;
+            sp[-2].value = sp[-1].value >= sp[-2].value;
             stack->sp--;
             break;
         case 52:
-            sp[-2].i = sp[-1].i < sp[-2].i;
+            sp[-2].value = sp[-1].value < sp[-2].value;
             stack->sp--;
             break;
         case 53:
-            sp[-2].i = sp[-1].i > sp[-2].i;
+            sp[-2].value = sp[-1].value > sp[-2].value;
             stack->sp--;
             break;
         case 54:
-            sp[-2].i = sp[-1].i == sp[-2].i;
+            sp[-2].value = sp[-1].value == sp[-2].value;
             stack->sp--;
             break;
         case 55:
-            sp[-2].i = sp[-1].i != sp[-2].i;
+            sp[-2].value = sp[-1].value != sp[-2].value;
             stack->sp--;
             break;
         case 56:
-            sp[-2].i = sp[-1].f <= sp[-2].f;
+            sp[-2].value = sp[-1].f <= sp[-2].f;
             stack->sp--;
             break;
         case 57:
-            sp[-2].i = sp[-1].f >= sp[-2].f;
+            sp[-2].value = sp[-1].f >= sp[-2].f;
             stack->sp--;
             break;
         case 58:
-            sp[-2].i = sp[-1].f < sp[-2].f;
+            sp[-2].value = sp[-1].f < sp[-2].f;
             stack->sp--;
             break;
         case 59:
-            sp[-2].i = sp[-1].f > sp[-2].f;
+            sp[-2].value = sp[-1].f > sp[-2].f;
             stack->sp--;
             break;
         case 60:
-            sp[-2].i = sp[-1].f == sp[-2].f;
+            sp[-2].value = sp[-1].f == sp[-2].f;
             stack->sp--;
             break;
         case 61:
-            sp[-2].i = sp[-1].f != sp[-2].f;
+            sp[-2].value = sp[-1].f != sp[-2].f;
             stack->sp--;
             break;
         case 62: {
-            long offset = POP().i;
+            long offset = POP().value;
             if (POP().u != 0)
                 stack->pc += offset;
             break;
         }
         case 63: {
-            long offset = POP().i;
+            long offset = POP().value;
             if (POP().u == 0)
                 stack->pc += offset;
             break;
         }
         case 64:
             {
-                long offset = POP().i;
+                long offset = POP().value;
                 stack->pc += offset;
             }
             break;
@@ -511,12 +426,12 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
         case 69: {
             unsigned char count = *stack->pc;
             stack->pc++;
-            unsigned long id = *(unsigned long*)(*POP().lp + (long)screen->data);
+            unsigned long id = *(unsigned long*)(*POP().words + (long)screen->data);
             if (id != -1) {
-                group.u0 = id;
-                group.u2 = id >> 16;
-                group.h.u4 = screen->id0;
-                group.h.u6 = screen->id1;
+                group.screen.group = id;
+                group.screen.id = id >> 16;
+                group.screen.parentGroup = screen->group;
+                group.screen.parentId = screen->id;
                 UISAddThreadAction(info, (UISThreadActionT)0, &group, count, stack->sp - count);
                 while (count--)
                     stack->sp--;
@@ -525,76 +440,76 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
         }
         case 70: {
             long v;
-            long* entry = (long*)(*POP().lp + (long)screen->data);
-            if (POP().i < entry[0]) {
+            long* entry = (long*)(*POP().words + (long)screen->data);
+            if (POP().value < entry[0]) {
                 v = entry[1] + (long)screen->data;
-                group.u0 = 0;
-                group.u2 = 0;
-                group.l8 = v;
-                group.p4 = entry;
-                group.u14 = screen->id0;
-                group.u12 = screen->id1;
+                group.control.index = 0;
+                group.control.done = 0;
+                group.control.control = v;
+                group.control.list = (long)(entry);
+                group.screen.screenGroup = screen->group;
+                group.screen.screenId = screen->id;
                 UISAddThreadAction(info, (UISThreadActionT)6, &group, 0, 0);
             }
             break;
         }
         case 9:
-            group.l8 = (long)UISFindSiblingEnableControl(screen, control);
-            group.u0 = 0;
-            group.u2 = 0;
-            group.l4 = 0;
-            group.u14 = screen->id0;
-            group.u12 = screen->id1;
+            group.control.control = (long)UISFindSiblingEnableControl(screen, control);
+            group.control.index = 0;
+            group.control.done = 0;
+            group.control.list = 0;
+            group.screen.screenGroup = screen->group;
+            group.screen.screenId = screen->id;
             UISAddThreadAction(info, (UISThreadActionT)5, &group, 0, 0);
             break;
         case 71: {
-            long v = POP().i;
-            long* list = POP().lp;
-            arg.i = POP().i;
+            long v = POP().value;
+            long* list = POP().words;
+            arg.value = POP().value;
             long* entry = (long*)(*list + (long)screen->data);
-            if (arg.i < entry[0]) {
-                long c = entry[arg.i + 2];
+            if (arg.value < entry[0]) {
+                long c = entry[arg.value + 2];
                 UISControlInfo_t* ctl = (UISControlInfo_t*)(c + (long)screen->data);
-                if (control != ctl || ctl->field4 == 0) {
-                    group.u0 = v;
-                    group.u2 = 0;
-                    group.l8 = (long)ctl;
-                    group.p4 = entry;
-                    group.u14 = screen->id0;
-                    group.u12 = screen->id1;
+                if (control != ctl || ctl->enable == 0) {
+                    group.control.index = v;
+                    group.control.done = 0;
+                    group.control.control = (long)ctl;
+                    group.control.list = (long)(entry);
+                    group.screen.screenGroup = screen->group;
+                    group.screen.screenId = screen->id;
                     UISAddThreadAction(info, (UISThreadActionT)5, &group, 1, &arg);
                 }
             }
             break;
         }
         case 72:
-            group.u0 = screen->u4;
-            group.u2 = screen->u6;
+            group.screen.group = screen->parentGroup;
+            group.screen.id = screen->parentId;
             UISAddThreadAction(info, (UISThreadActionT)3, &group, 0, 0);
             break;
         case 73: {
-            UISString_t* s = POP().s;
+            UISString_t* s = POP().string;
             if (s != 0)
-                stack->sp[-1].i = s->length;
+                stack->sp[-1].value = s->length;
             else
-                stack->sp[-1].i = 0;
+                stack->sp[-1].value = 0;
             break;
         }
         case 74: {
             long c = 0;
             unsigned long index = POP().u;
-            UISString_t* s = POP().s;
+            UISString_t* s = POP().string;
             if (s != 0 && index < s->length)
-                c = s->data[index];
-            stack->sp[-1].i = c;
+                c = s->chars[index];
+            stack->sp[-1].value = c;
             break;
         }
         case 75: {
-            long c = POP().i;
+            long c = POP().value;
             unsigned long index = POP().u;
-            UISString_t* s = POP().s;
+            UISString_t* s = POP().string;
             if (s != 0 && index < s->length)
-                s->data[index] = c;
+                s->chars[index] = c;
             break;
         }
         case 76: {
@@ -605,23 +520,23 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
                 else
                     stack->sp--;
             }
-            UISString_t* fmt = POP().s;
-            UISString_t* dst = POP().s;
+            UISString_t* fmt = POP().string;
+            UISString_t* dst = POP().string;
             UISStringFormat(screen->data, dst, fmt, n, uisFormatStringStack);
             break;
         }
         case 77:
             value = POP();
-            *(long*)&group = POP().i;
+            *(long*)&group = POP().value;
             UISAddThreadAction(info, (UISThreadActionT)2, &group, 1, &value);
             break;
         case 78:
             stack->pc += 4;
             break;
         case 82: {
-            long t = stack->sp[-1].i;
-            stack->sp[-1].i = stack->sp[-2].i;
-            stack->sp[-2].i = t;
+            long t = stack->sp[-1].value;
+            stack->sp[-1].value = stack->sp[-2].value;
+            stack->sp[-2].value = t;
             break;
         }
         case 79:
@@ -635,31 +550,31 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             unsigned long n;
             unsigned char count = *stack->pc;
             stack->pc++;
-            n = info->savedCount;
-            if (n < info->savedMax) {
+            n = info->modalCount;
+            if (n < info->modalCapacity) {
                 UISParam_t* params = stack->sp - count;
-                group.u0 = params[-1].u;
-                group.u2 = params[-1].u >> 16;
-                group.h.u4 = screen->id0;
-                group.h.u6 = screen->id1;
+                group.screen.group = params[-1].u;
+                group.screen.id = params[-1].u >> 16;
+                group.screen.parentGroup = screen->group;
+                group.screen.parentId = screen->id;
                 UISAddThreadAction(info, (UISThreadActionT)0, &group, count, params);
                 while (count--)
                     stack->sp--;
                 stack->sp--;
-                UISSavedStack_t* saved = &info->saved[n];
-                saved->stack.pc = stack->pc;
-                saved->stack.sp = stack->sp;
-                saved->stack.base = stack->base;
-                saved->stack.field8 = stack->field8;
-                saved->stack.field0 = stack->field0;
+                UISModal_t* saved = &info->modals[n];
+                saved->saved.pc = stack->pc;
+                saved->saved.sp = stack->sp;
+                saved->saved.base = stack->base;
+                saved->saved.end = stack->end;
+                saved->saved.start = stack->start;
                 saved->param = param;
-                saved->parent = stack;
-                stack->base = saved->stack.sp;
-                saved->u38 = group.u0;
-                saved->u36 = group.u2;
-                saved->screen = screen;
+                saved->stack = stack;
+                stack->base = saved->saved.sp;
+                saved->group = group.screen.group;
+                saved->id = group.screen.id;
+                saved->from = screen;
                 saved->control = control;
-                info->savedCount++;
+                info->modalCount++;
                 return 3;
             }
             while (count--)
@@ -668,14 +583,14 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
         }
         case 84:
             {
-                long v = POP().i;
-                group.u0 = 0;
-                group.u2 = 0;
-                group.l8 = v;
-                group.l4 = 0;
+                long v = POP().value;
+                group.control.index = 0;
+                group.control.done = 0;
+                group.control.control = v;
+                group.control.list = 0;
             }
-            group.u14 = screen->id0;
-            group.u12 = screen->id1;
+            group.screen.screenGroup = screen->group;
+            group.screen.screenId = screen->id;
             UISAddThreadAction(info, (UISThreadActionT)5, &group, 0, 0);
             break;
         case 85:
@@ -684,9 +599,9 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             LONG(offset);
             short index = SHORT();
             UISParam_t* top = stack->sp;
-            offset += top[index].i;
+            offset += top[index].value;
             if (op == 0x6b) {
-                top->i = offset;
+                top->value = offset;
                 stack->sp++;
             } else {
                 *top = *(UISParam_t*)offset;
@@ -698,8 +613,8 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             long offset;
             LONG(offset);
             short index = SHORT();
-            offset += stack->sp[index].i;
-            *(long*)offset = sp[-1].i;
+            offset += stack->sp[index].value;
+            *(long*)offset = sp[-1].value;
             stack->sp--;
             break;
         }
@@ -707,13 +622,13 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             long offset;
             LONG(offset);
             short index = SHORT();
-            offset += stack->sp[index].i;
-            stack->sp->i = offset;
+            offset += stack->sp[index].value;
+            stack->sp->value = offset;
             stack->sp++;
             break;
         }
         case 90:
-            sp[-2].i %= sp[-1].i;
+            sp[-2].value %= sp[-1].value;
             stack->sp--;
             break;
         case 91:
@@ -731,16 +646,16 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             switch (op) {
             case 97:
                 extra = 1;
-                array = sp[sp[-1].i - 1].lp;
+                array = sp[sp[-1].value - 1].words;
                 break;
             case 91:
             case 0x6c:
                 extra = 1;
-                array = &sp[sp[-1].i - 1].i;
+                array = &sp[sp[-1].value - 1].value;
                 break;
             case 93:
             case 0x6d:
-                array = sp[-1].lp;
+                array = sp[-1].words;
                 extra = 1;
                 break;
             case 95:
@@ -749,7 +664,7 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
                 long offset;
                 LONG(offset);
                 short slot = SHORT();
-                offset += stack->sp[slot].i;
+                offset += stack->sp[slot].value;
                 array = (long*)offset;
                 break;
             }
@@ -757,7 +672,7 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             dims = array[0];
             for (long i = 1; i <= dims; i++) {
                 long size = array[i];
-                long sub = sp[-(i + extra)].i;
+                long sub = sp[-(i + extra)].value;
                 if (sub >= size || sub < 0)
                     sub = size - 1;
                 index += scale * sub;
@@ -766,7 +681,7 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             if (op == 0x6c || op == 0x6d || op == 0x6e)
                 sp[-(dims + extra)].p = &array[1 + dims + index];
             else
-                sp[-(dims + extra)].i = array[1 + dims + index];
+                sp[-(dims + extra)].value = array[1 + dims + index];
             stack->sp -= dims - (1 - extra);
             break;
         }
@@ -783,14 +698,14 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             switch (op) {
             case 98:
                 extra = 1;
-                array = sp[sp[-1].i - 1].lp;
+                array = sp[sp[-1].value - 1].words;
                 break;
             case 92:
                 extra = 1;
-                array = &sp[sp[-1].i - 1].i;
+                array = &sp[sp[-1].value - 1].value;
                 break;
             case 94:
-                array = sp[-1].lp;
+                array = sp[-1].words;
                 extra = 1;
                 break;
             case 96: {
@@ -798,7 +713,7 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
                 long offset;
                 LONG(offset);
                 short slot = SHORT();
-                offset += stack->sp[slot].i;
+                offset += stack->sp[slot].value;
                 array = (long*)offset;
                 break;
             }
@@ -806,13 +721,13 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             dims = array[0];
             for (i = 1; i <= dims; i++) {
                 long size = array[i];
-                long sub = sp[-(1 + i + extra)].i;
+                long sub = sp[-(1 + i + extra)].value;
                 if (sub >= size || sub < 0)
                     sub = size - 1;
                 index += scale * sub;
                 scale *= size;
             }
-            array[1 + dims + index] = sp[-1 - extra].i;
+            array[1 + dims + index] = sp[-1 - extra].value;
             stack->sp -= 1 + dims + extra;
             break;
         }
@@ -851,10 +766,10 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             switch (op) {
             case 102:
                 extra = 1;
-                array = &sp[sp[-1].i - 1].i;
+                array = &sp[sp[-1].value - 1].value;
                 break;
             case 103:
-                array = sp[-1].lp;
+                array = sp[-1].words;
                 extra = 1;
                 break;
             case 104: {
@@ -862,7 +777,7 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
                 long offset;
                 LONG(offset);
                 short slot = SHORT();
-                offset += stack->sp[slot].i;
+                offset += stack->sp[slot].value;
                 array = (long*)offset;
                 break;
             }
@@ -871,7 +786,7 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             for (i = 1; i <= dims; i++)
                 total *= array[i];
             for (i = 0; i < total; i++)
-                array[1 + dims + i] = sp[-1 - extra].i;
+                array[1 + dims + i] = sp[-1 - extra].value;
             stack->sp -= extra + 1;
             break;
         }
@@ -881,7 +796,7 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
                 if (n < screen->data->mapCount)
                     sp[-1].p = (char*)(UISMapView*)screen->data->maps + n * 12;
                 else
-                    sp[-1].i = 0;
+                    sp[-1].value = 0;
             }
             break;
         case 89: {
@@ -890,7 +805,7 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
             short index = SHORT();
             unsigned char show = *stack->pc;
             stack->pc++;
-            offset += stack->sp[index].i;
+            offset += stack->sp[index].value;
             UISUpdateVisibility(info, screen, show, (void*)offset, sp[-1].u);
             stack->sp--;
             break;
@@ -898,34 +813,34 @@ long UISStackProcess(UISInfo_t* info, UISParam_t* param, UISStackInfo_t* stack, 
         case 0x73: {
             UISControlInfo_t* c = (UISControlInfo_t*)POP().p;
             unsigned long r = UISFindRateFnc(info, c, POP().u);
-            PUSH(i, info->rateFnc > r);
+            PUSH(value, info->rateCount > r);
             break;
         }
         case 0x72:
             {
-                long l12 = POP().i;
+                long l12 = POP().value;
                 unsigned long v = POP().u;
-                group.u0 = v;
-                group.u2 = v >> 16;
-                group.h.u4 = screen->id0;
-                group.h.u6 = screen->id1;
-                *(long*)&group.u12 = l12;
+                group.screen.group = v;
+                group.screen.id = v >> 16;
+                group.screen.parentGroup = screen->group;
+                group.screen.parentId = screen->id;
+                *(long*)&group.screen.screenId = l12;
             }
             UISAddThreadAction(info, (UISThreadActionT)8, &group, 0, 0);
             break;
         case 0x74: {
-            long on = POP().i;
-            long bit = POP().i;
+            long on = POP().value;
+            long bit = POP().value;
             unsigned long mask = bit >= 0 ? 1 << bit : 0xffffffff;
             if (on != 0)
-                info->flags |= mask;
+                info->eventMask |= mask;
             else
-                info->flags &= ~mask;
+                info->eventMask &= ~mask;
             break;
         }
         case 0x75: {
-            long bit = POP().i;
-            PUSH(u, info->flags & (1 << bit));
+            long bit = POP().value;
+            PUSH(u, info->eventMask & (1 << bit));
             break;
         }
         }

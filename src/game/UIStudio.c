@@ -6,207 +6,19 @@
 // UISControlInfo_t, UISControlList_t, UISStackInfo_t, UISParam_t,
 // UISThreadGroupInfoT, UISThreadActionT and UISTransformAction are named by
 // the mangled symbols; their members (named by offset where the meaning is
-// unknown), the other views and the parameter meanings are inferred. Where
-// the functions read one slot in two ways, the views keep both names in an
-// anonymous union. The loading path (UISInternalLoadScreen, _UISInternalLoad
+// unknown), the other views and the parameter meanings are inferred. The loading path (UISInternalLoadScreen, _UISInternalLoad
 // and UISLoadScreen) returns int: none of the three extends the result.
-#include "game/GamePtr32.h"
+#include "game/UIStudio.h"
 
 extern "C" {
 void* memset(void*, int, unsigned long);
 void* memmove(void*, const void*, unsigned long);
 }
 
-typedef void (*UISCallback)(void);
 typedef void (*UISErrorFnc_t)(void);
-typedef void (*UISPluginFnc_t)(unsigned long, unsigned long, int, int, int);
-typedef void (*UISFunction_t)(unsigned long, unsigned long, unsigned long, unsigned long, unsigned long);
-/* the visibility parser passes the wanted state by address */
-typedef void (*UISVisFunction_t)(unsigned long, unsigned long, unsigned long, unsigned long*, unsigned long);
 
 extern UISErrorFnc_t RuntimeErrorFnc;
 extern signed char uisEventNotProcess;
-
-enum UISThreadActionT { UISThreadActionUnknown = 0 };
-enum UISTransformAction {};
-
-/* inferred: a thread action's group record: the screen's group and id (or
-   halfwords) and three values */
-union UISThreadGroupInfoT {
-    struct {
-        unsigned short group;
-        unsigned short thread;
-        long value04;
-        long value08;
-        long value0c;
-    } s;
-    struct {
-        unsigned short h0;
-        unsigned short h2;
-        unsigned short h4;
-        unsigned short h6;
-    } h;
-};
-
-/* inferred: the control state, active at +0 and enabled at +4 */
-struct UISControlInfo_t {
-    unsigned long active;
-    unsigned long enable;
-    char field08[88];
-    unsigned long field60;
-};
-
-/* inferred: the control state's colour scales and offsets */
-struct UISControlColorView {
-    unsigned long active;
-    char field04[4];
-    char rect[52];
-    float multiply[4];
-    float add[4];
-};
-
-#include "game/UISScrData.h"
-
-/* a loaded screen (12 bytes): its group and id, the group and id of the
-   screen it was opened from, and its data */
-struct UISScreen_t {
-    unsigned short group;
-    unsigned short id;
-    unsigned short parentGroup;
-    unsigned short parentId;
-    union {
-        UISScrData_t* data;
-        UISControlList_t* controls;
-    };
-};
-
-#include "game/UISParam_t.h"
-
-
-/* inferred: a word stack's state (the stack pointer at +12) */
-struct UISStackInfo_t {
-    unsigned long* value00;
-    unsigned long* value04;
-    unsigned long* value08;
-    unsigned long* sp;
-    unsigned long value10;
-};
-
-/* a modal screen record (40 bytes): the saved stack state, the control and
-   screen it was opened from, the parameters and stack to resume, its id
-   and group */
-struct UISModal_t {
-    UISStackInfo_t saved;
-    UISControlInfo_t* control;
-    UISScreen_t* from;
-    UISParam_t* param;
-    UISStackInfo_t* stack;
-    unsigned short id;
-    unsigned short group;
-};
-
-/* inferred: a rate function record (52 bytes) */
-struct UISRateFnc_t {
-    unsigned long id;
-    void* pc;
-    long time;
-    long last;
-    unsigned long period;
-    unsigned long state;
-    UISControlInfo_t* control;
-    UISScreen_t* screen;
-    unsigned long action;
-    float target;
-    float rate;
-    void* donePc;
-    UISControlInfo_t* actionControl;
-};
-
-/* the unload path's view of a rate function record: its screen */
-struct UISScreenRefView {
-    char field00[20];
-    unsigned long dirty;
-    char field18[4];
-    UISScreen_t* screen;
-    char field20[20];
-};
-
-typedef UISScrData_t* (*UISLoadFnc_t)(unsigned short, unsigned short);
-
-/* the studio record (172 bytes, 'UIS_'): callbacks, the current screens,
-   the screen, plugin, rate function and modal tables (capacity, count,
-   table) and two word stacks; members named by offset are inferred */
-struct UISInfo_t {
-    unsigned long magic;
-    unsigned long flags;
-    unsigned long rate;
-    union {
-        unsigned long count0C;
-        UISCallback message;
-    };
-    union {
-        unsigned long count10;
-        UISCallback resourceLoad;
-        UISLoadFnc_t load;
-    };
-    union {
-        unsigned long count14;
-        UISCallback resourceFree;
-        void (*unload)(unsigned short, unsigned short, void*);
-    };
-    union {
-        void (*draw)(UISTransformAction, void*);
-        UISCallback transform;
-    };
-    unsigned long count1C;
-    union {
-        long screen20;
-        unsigned long eventMask;
-    };
-    union {
-        long screen24;
-        unsigned long currentScreen;
-    };
-    unsigned long screenCapacity;
-    unsigned long screenCount;
-    UISScreen_t* screens;
-    unsigned long capacity34;
-    union {
-        unsigned long count38;
-        unsigned long pluginCount;
-        unsigned long functionCount;
-    };
-    union {
-        void* table3C;
-        void** plugins;
-        UISFunction_t* functions;
-        UISVisFunction_t* visFunctions;
-    };
-    union {
-        unsigned long capacity40;
-        long refCount;
-    };
-    union {
-        unsigned long count44;
-        long dirtyRefCount;
-    };
-    union {
-        void* table48;
-        UISScreenRefView* refs;
-    };
-    unsigned long capacity4C;
-    unsigned long modalCount;
-    union {
-        void* table54;
-        UISModal_t* modals;
-    };
-    UISStackInfo_t stack;
-    UISStackInfo_t stack2;
-    char field80[32];
-    unsigned long* stackA0;
-    unsigned long* stackA4;
-    unsigned long** stackA8;
-};
 
 int UISExecuteFnc(UISInfo_t*, UISScreen_t*, UISControlInfo_t*, UISStackInfo_t*, void*, unsigned long, UISParam_t*,
                   unsigned long, UISParam_t*, unsigned char, long, UISParam_t*);
@@ -263,8 +75,8 @@ static void _ParseInitialize(UISInfo_t* info, UISScreen_t* screen, unsigned long
     for (j = 0; j < screen->controls->initCount; j++) {
         init = &screen->controls->inits[j];
         if (init->state == 0) {
-            if (init->type < info->functionCount && info->functions[init->type])
-                info->functions[init->type](init->data, value, 0, 0, 0);
+            if (init->type < info->pluginCount && info->plugins[init->type])
+                info->plugins[init->type]((void*)init->data, value, 0, 0, 0);
             init->state = 1;
         }
     }
@@ -274,8 +86,8 @@ static void _ParseInitialize(UISInfo_t* info, UISScreen_t* screen, unsigned long
             action = &map->actions[j];
             if (action->type == 0xffff) {
                 _ParseInitialize(info, screen, action->data, value);
-            } else if (action->type < info->functionCount && info->functions[action->type]) {
-                info->functions[action->type](action->data, value, 0, 0, 0);
+            } else if (action->type < info->pluginCount && info->plugins[action->type]) {
+                info->plugins[action->type]((void*)action->data, value, 0, 0, 0);
                 action->state = state;
             }
         }
@@ -402,8 +214,8 @@ static void _ParseVisibility(UISInfo_t* info, UISScreen_t* screen, unsigned long
             UISMapAction_t* action = &map->actions[i];
             if (action && action->type == 0xffff)
                 _ParseVisibility(info, screen, want, 8, &screen->controls->entries[action->data], depth + 1);
-            else if (action->type < info->functionCount && info->functions[action->type])
-                info->visFunctions[action->type](action->data, -4, 1, &want, 0);
+            else if (action->type < info->pluginCount && info->plugins[action->type])
+                info->plugins[action->type]((void*)action->data, -4, 1, (UISParam_t*)&want, 0);
         }
         break;
     }
@@ -459,7 +271,7 @@ static void _ParseVisibility(UISInfo_t* info, UISScreen_t* screen, unsigned long
 static void _ParseTransforms(UISInfo_t* info, UISTransformAction action, UISScreen_t* screen, unsigned long index) {
     if (screen->data) {
         UISControl_t* control = &((UISControl_t*)screen->data->entries)[index];
-        info->draw(action, ((UISControlColorView*)(UISControlInfo_t*)control->control)->rect);
+        info->transform(action, &control->control->transform);
         for (unsigned long j = 0; j < control->count; j++) {
             UISSubControlView* sub = control->subs[j];
             if (*(unsigned long*)sub->control) {
@@ -474,7 +286,7 @@ static void _ParseTransforms(UISInfo_t* info, UISTransformAction action, UISScre
 }
 
 static void _ParseObjects(UISInfo_t* info, UISScreen_t* screen, unsigned long index, unsigned long value) {
-    UISControlColorView* color;
+    UISControlInfo_t* color;
     UISControl_t* control;
     unsigned long j;
     unsigned long k;
@@ -485,10 +297,10 @@ static void _ParseObjects(UISInfo_t* info, UISScreen_t* screen, unsigned long in
         control = &((UISControl_t*)screen->data->entries)[index];
         for (k = 0; k < screen->data->objectCount; k++) {
             UISObjectIndexView* object = &((UISObjectIndexView*)(UISObjectView*)screen->data->objects)[k];
-            if (object->plugin < info->count38) {
-                UISPluginFnc_t fnc = ((UISPluginFnc_t*)info->table3C)[object->plugin];
+            if (object->plugin < info->pluginCount) {
+                UISPluginFnc_t fnc = info->plugins[object->plugin];
                 if (fnc)
-                    fnc(object->data, value, 0, 0, 0);
+                    fnc((void*)object->data, value, 0, 0, 0);
             }
         }
         if (control->control->active) {
@@ -502,12 +314,12 @@ static void _ParseObjects(UISInfo_t* info, UISScreen_t* screen, unsigned long in
             add[1] = current[1];
             add[2] = current[2];
             add[3] = current[3];
-            color = (UISControlColorView*)(UISControlInfo_t*)control->control;
-            UISSetColorMultipler(multiply[0] * ((UISControlColorView*)(UISControlInfo_t*)control->control)->multiply[0],
-                                 multiply[1] * ((UISControlColorView*)(UISControlInfo_t*)control->control)->multiply[1],
+            color = control->control;
+            UISSetColorMultipler(multiply[0] * control->control->multiply[0],
+                                 multiply[1] * control->control->multiply[1],
                                  multiply[2] * color->multiply[2], multiply[3] * color->multiply[3]);
             UISSetColorAdditive(add[0] + color->add[0], add[1] + color->add[1], add[2] + color->add[2], add[3] + color->add[3]);
-            info->draw((UISTransformAction)1, ((UISControlColorView*)(UISControlInfo_t*)control->control)->rect);
+            info->transform((UISTransformAction)1, &control->control->transform);
             for (j = 0; j < control->count; j++) {
                 sub = control->subs[j];
                 if (*(unsigned long*)sub->control) {
@@ -515,17 +327,17 @@ static void _ParseObjects(UISInfo_t* info, UISScreen_t* screen, unsigned long in
                         UISEventRefView* event = &sub->events[k];
                         if (event->id == 0xffff) {
                             _ParseObjects(info, screen, event->pc, value);
-                        } else if (event->state && event->id < info->count38) {
-                            UISPluginFnc_t fnc = ((UISPluginFnc_t*)info->table3C)[event->id];
+                        } else if (event->state && event->id < info->pluginCount) {
+                            UISPluginFnc_t fnc = info->plugins[event->id];
                             if (fnc)
-                                fnc(event->pc, value, 0, 0, 0);
+                                fnc((void*)event->pc, value, 0, 0, 0);
                         }
                     }
                 }
             }
             UISSetColorMultipler(multiply[0], multiply[1], multiply[2], multiply[3]);
             UISSetColorAdditive(add[0], add[1], add[2], add[3]);
-            info->draw((UISTransformAction)2, ((UISControlColorView*)(UISControlInfo_t*)control->control)->rect);
+            info->transform((UISTransformAction)2, &control->control->transform);
         }
     }
 }
@@ -539,7 +351,7 @@ static int _ParseMaps(UISInfo_t* info, UISScreen_t* screen, UISStackInfo_t* stac
     if (!data || index >= data->controlCount)
         return 0;
     control = &((UISControl_t*)data->entries)[index];
-    if (!control->control->enable || !control->control->field60) {
+    if (!control->control->enable || !control->control->eventsEnabled) {
         if (!(event + 10 <= 2 || event + 5 <= 3 || event == (unsigned long)-11))
             goto done;
     }
@@ -583,11 +395,11 @@ static void _ParseRateFncs(UISInfo_t* info, unsigned long elapsed) {
     UISParam_t params[3];
     float result;
     UISRemoveUnNessaryRateFncs(info);
-    stack = &info->stack2;
+    stack = &info->rateStack;
     info->flags |= 4;
-    count = info->count44;
+    count = info->rateCount;
     for (i = 0; i < count; i++) {
-        rate = &((UISRateFnc_t*)info->table48)[i];
+        rate = &info->rates[i];
         if (rate->state == 2) {
             screen = rate->screen;
             if (rate->period != 0) {
@@ -711,36 +523,36 @@ extern "C" void UISInit(UISInfo_t* info, unsigned long screens, unsigned long co
     info->screenCount = 0;
     info->screens = (UISScreen_t*)((char*)info + offset);
     offset += screens * 12;
-    info->capacity34 = count34;
-    info->count38 = 0;
-    info->table3C = (char*)info + offset;
+    info->pluginCapacity = count34;
+    info->pluginCount = 0;
+    info->plugins = (UISPluginFnc_t*)((char*)info + offset);
     offset += count34 * 4;
-    info->capacity40 = count40;
-    info->count44 = 0;
-    info->table48 = (char*)info + offset;
+    info->rateCapacity = count40;
+    info->rateCount = 0;
+    info->rates = (UISRateFnc_t*)((char*)info + offset);
     offset += count40 * 52;
-    info->capacity4C = count4C;
+    info->modalCapacity = count4C;
     info->modalCount = 0;
-    info->table54 = (char*)info + offset;
+    info->modals = (UISModal_t*)((char*)info + offset);
     offset += count4C * 40;
-    info->stack.value00 = info->stack.value04 = info->stack.sp = (unsigned long*)((char*)info + offset);
+    info->stack.start = info->stack.base = info->stack.sp = (UISParam_t*)((char*)info + offset);
     offset += stack1 * 4;
-    info->stack.value08 = info->stack.value04 + stack1;
-    info->stackA0 = info->stack.value08 - 1;
-    info->stackA4 = info->stack.value08 - 1;
-    info->stackA8 = &info->stack.value04;
-    info->stack2.value00 = info->stack2.value04 = info->stack2.sp = (unsigned long*)((char*)info + offset);
+    info->stack.end = info->stack.base + stack1;
+    info->actionBase = info->stack.end - 1;
+    info->actionTop = info->stack.end - 1;
+    info->actionLimit = &info->stack.base;
+    info->rateStack.start = info->rateStack.base = info->rateStack.sp = (UISParam_t*)((char*)info + offset);
     offset += stack2 * 4;
-    info->stack2.value08 = info->stack2.value04 + stack2;
-    info->rate = value;
-    info->screen24 = -1;
-    info->count0C = 0;
-    info->draw = 0;
-    info->count1C = 0;
-    info->count10 = 0;
-    info->count14 = 0;
+    info->rateStack.end = info->rateStack.base + stack2;
+    info->frameRate = value;
+    info->currentScreen = -1;
+    info->message = 0;
+    info->transform = 0;
+    info->unknown1c = 0;
+    info->load = 0;
+    info->unload = 0;
     RuntimeErrorFnc = 0;
-    info->screen20 = -1;
+    info->eventMask = -1;
 }
 
 // UI studio shutdown and the registration of the client's transform, resource
@@ -762,8 +574,8 @@ void UISShutdown(UISInfo_t* info) {
         thread = entry->id;
         id = entry->group;
         param.value = 0;
-        group.s.group = id;
-        group.s.thread = thread;
+        group.screen.group = id;
+        group.screen.id = thread;
         UISAddThreadAction(info, (UISThreadActionT)1, &group, 1, &param);
         UISProcessThreadAction(info, 0);
     }
@@ -771,16 +583,16 @@ void UISShutdown(UISInfo_t* info) {
     info->magic = 0;
 }
 
-void UISRegisterMessageFnc(UISInfo_t* info, UISCallback message) {
+void UISRegisterMessageFnc(UISInfo_t* info, UISMessageFnc_t message) {
     info->message = message;
 }
 
-void UISRegisterResourceFncs(UISInfo_t* info, UISCallback load, UISCallback release) {
-    info->resourceLoad = load;
-    info->resourceFree = release;
+void UISRegisterResourceFncs(UISInfo_t* info, UISLoadFnc_t load, UISUnloadFnc_t release) {
+    info->load = load;
+    info->unload = release;
 }
 
-void UISRegisterTransformFncs(UISInfo_t* info, UISCallback transform) {
+void UISRegisterTransformFncs(UISInfo_t* info, UISTransformFnc_t transform) {
     info->transform = transform;
 }
 }
@@ -798,7 +610,7 @@ void UISRegisterTransformFncs(UISInfo_t* info, UISCallback transform) {
 // plugin table (+60) at the given index and counts it (+56; the table's element
 // type is inferred; the file's inlining is deferred, so it is defined before
 // the function it follows).
-extern "C" void UISRegisterPluginFnc(UISInfo_t* info, unsigned long index, void* function) {
+extern "C" void UISRegisterPluginFnc(UISInfo_t* info, unsigned long index, UISPluginFnc_t function) {
     info->plugins[index] = function;
     info->pluginCount++;
 }
@@ -906,10 +718,10 @@ extern "C" int UISLoadScreen(UISInfo_t* info, unsigned short screen, unsigned sh
     if (info->flags & 2) {
         UISThreadGroupInfoT group;
 
-        group.h.h0 = screen;
-        group.h.h2 = resolution;
-        group.h.h4 = 0xffff;
-        group.h.h6 = 0xffff;
+        group.screen.group = screen;
+        group.screen.id = resolution;
+        group.screen.parentGroup = 0xffff;
+        group.screen.parentId = 0xffff;
         UISAddThreadAction(info, (UISThreadActionT)0, &group, flag, params);
     } else {
         return _UISInternalLoad(info, screen, resolution, 0, flag, params);
@@ -936,7 +748,7 @@ static unsigned char UISInternalUnloadModal(UISInfo_t* info, unsigned short grou
     UISStackInfo_t* stack;
     UISModal_t* modal;
     UISParam_t* param;
-    unsigned long* sp;
+    UISParam_t* sp;
     long count = info->modalCount;
     if (count > 0) {
         modal = &info->modals[count - 1];
@@ -954,9 +766,9 @@ static unsigned char UISInternalUnloadModal(UISInfo_t* info, unsigned short grou
                     stack = modal->stack;
                     *stack = modal->saved;
                     sp = stack->sp;
-                    sp[-1] = value;
+                    sp[-1].value = value;
                     if (UISStackProcess(info, modal->param, stack, modal->from, modal->control) != 3)
-                        stack->sp = (unsigned long*)param;
+                        stack->sp = param;
                 }
             }
         } else {
@@ -996,10 +808,10 @@ unsigned char UISInternalUnloadScreen(UISInfo_t* info, unsigned short group, uns
                 child->parentId = parentId;
             }
         }
-        count = info->dirtyRefCount;
+        count = info->rateCount;
         while (count-- != 0) {
-            if (info->refs[count].screen == screen)
-                info->refs[count].dirty = 1;
+            if (info->rates[count].screen == screen)
+                info->rates[count].state = 1;
         }
         UISRemoveUnNessaryRateFncs(info);
         signed char result = 0;
@@ -1020,10 +832,10 @@ unsigned char UISInternalUnloadScreen(UISInfo_t* info, unsigned short group, uns
                 if (info->modals[count].from == from)
                     info->modals[count].from = screen;
             }
-            count = info->refCount;
+            count = info->rateCapacity;
             while (count-- != 0) {
-                if (info->refs[count].screen == from)
-                    info->refs[count].screen = screen;
+                if (info->rates[count].screen == from)
+                    info->rates[count].screen = screen;
             }
             if (index + 1 == info->currentScreen)
                 info->currentScreen = index;
@@ -1040,8 +852,8 @@ unsigned char UISInternalUnloadScreen(UISInfo_t* info, unsigned short group, uns
                 }
                 if (current) {
                     UISThreadGroupInfoT thread;
-                    thread.s.group = current->group;
-                    thread.s.thread = current->id;
+                    thread.screen.group = current->group;
+                    thread.screen.id = current->id;
                     UISAddThreadAction(info, (UISThreadActionT)3, &thread, 0, 0);
                 }
             } else {
@@ -1066,8 +878,8 @@ unsigned char UISInternalUnloadScreen(UISInfo_t* info, unsigned short group, uns
 extern "C" void UISSetScreenActive(UISInfo_t* info, unsigned short screen, unsigned short control) {
     UISThreadGroupInfoT group;
 
-    group.s.group = screen;
-    group.s.thread = control;
+    group.screen.group = screen;
+    group.screen.id = control;
     UISAddThreadAction(info, (UISThreadActionT)3, &group, 0, 0);
     if (!(info->flags & 2))
         UISProcessThreadAction(info, 0);
@@ -1136,7 +948,7 @@ void UISProcessInternalEvents(UISInfo_t* info, UISStackInfo_t* stack, long event
 // named by the mangled symbols; the views follow UISIdleProcess and the
 // meanings of the fixed arguments are inferred.
 extern "C" void UISDrawObjects(UISInfo_t* info, unsigned long value) {
-    unsigned long ticks = info->rate * value;
+    unsigned long ticks = info->frameRate * value;
     UISSetColorMultipler(1.0f, 1.0f, 1.0f, 1.0f);
     UISSetColorAdditive(0.0f, 0.0f, 0.0f, 0.0f);
     _ParseRateFncs(info, ticks);

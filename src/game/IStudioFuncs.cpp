@@ -56,15 +56,7 @@ extern float g_fScaleValueX;
 extern float g_fScaleValueY;
 extern float g_fScaleValueZ;
 
-enum UISTransformAction {};
-
-/* inferred: a transform record (position, pivot, rotation in degrees, scale) */
-struct UISTransform_t {
-    float position[3];
-    float pivot[3];
-    float rotation[3];
-    float scale[3];
-};
+#include "game/UIStudio.h"
 
 /* inferred: degrees to radians through 24-bit fixed point */
 static inline float DegreesToRadians(float degrees) {
@@ -139,8 +131,6 @@ void LoadShellBigFile() {
         MEM_free(g_pLevelBigFile);
     g_pLevelBigFile = TLT_LoadFileNormal(szShellBigFileName, &g_LevelBigFileSize, 256);
 }
-
-struct UISParam_t;
 
 void DummyPluginProcessFnc(void*, unsigned long, unsigned long, UISParam_t*, UISParam_t*) {
 }
