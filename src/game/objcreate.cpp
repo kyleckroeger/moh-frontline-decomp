@@ -89,8 +89,8 @@ void DestroyDelayedObject();
 /* inferred: a dumped object's node */
 struct DumpNode {
     CStaticObject* m_object;
-    int m_value4;
-    int m_value8;
+    int m_crc;
+    int m_amount;
     EDumpType m_type;
     int m_subtype;
     DumpNode* m_next;
@@ -352,7 +352,7 @@ inline void UnlinkDumpNode(DumpNode* node) {
         node->m_next->m_prev = node->m_prev;
         node->m_prev->m_next = node->m_next;
     }
-    node->m_value4 = 0;
+    node->m_crc = 0;
     g_DumpObjectContainer.m_count--;
 }
 
@@ -362,7 +362,7 @@ void MarkDumpObjectForDestruction(void*);
 static inline DumpNode* FindFreeDumpNode() {
     DumpNode* node = g_DumpObjectContainer.m_nodes;
     int i;
-    for (i = 0; i < 25 && node->m_value4 != 0; i++, node++) {
+    for (i = 0; i < 25 && node->m_crc != 0; i++, node++) {
     }
     if (i == 25)
         return 0;
@@ -441,8 +441,8 @@ CStaticObject* CreateDumpObject(const CVector3& position, const CQuaternion& rot
     }
     node = AllocateDumpNode();
     node->m_object = object;
-    node->m_value4 = type;
-    node->m_value8 = value;
+    node->m_crc = type;
+    node->m_amount = value;
     node->m_type = (EDumpType)kind;
     node->m_subtype = extra;
     node->m_next = 0;
@@ -465,12 +465,12 @@ CStaticObject* CreateDumpObject(const CVector3& position, const CQuaternion& rot
     return object;
 }
 
-DumpNode* HitDumpObject(CStaticObject* object, int* value8, int* value4, EDumpType* type, int* subtype) {
+DumpNode* HitDumpObject(CStaticObject* object, int* amount, int* crc, EDumpType* type, int* subtype) {
     DumpNode* node = g_DumpObjectContainer.m_head;
     while (node->m_object != object)
         node = node->m_next;
-    *value8 = node->m_value8;
-    *value4 = node->m_value4;
+    *amount = node->m_amount;
+    *crc = node->m_crc;
     *type = node->m_type;
     if (subtype)
         *subtype = node->m_subtype;

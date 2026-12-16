@@ -1181,14 +1181,14 @@ int PlayScriptedSound(ISceneNode* node, CVector3 position, const CSoundTable::SS
     data = (int*)g_pGenericSoundMemory;
     data[0] = type;
     data[1] = parms.m_mode.m_bits.m_kind;
-    data[2] = MathFunRandomI64(parms.m_volumeMin, parms.m_volumeMax);
+    data[2] = MathFunRandomI64(parms.m_soundMin, parms.m_soundMax);
     data[3] = parms.m_value4 == 0 ? pitch : 0;
     data[4] = azimuth;
     data[5] = distance;
     data[6] = 0;
     data[7] = 24999;
     data[8] = 0;
-    data[9] = parms.m_value2;
+    data[9] = parms.m_volume;
     handle = BeginEvent(data);
     if (parms.m_mode.m_bits.m_scheduled) {
         data[3] = pitch;

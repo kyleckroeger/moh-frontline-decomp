@@ -55,7 +55,7 @@ static const float MAX_TIME_STEP = 1.0f;
 /* inferred view: the event block sent with event 43 */
 struct ExclusionEventView {
     int m_value0;
-    int m_value4;
+    int m_damage;
     int m_value8;
     int m_valuec;
     unsigned char unknown10[8];
@@ -599,11 +599,11 @@ void CScene::ExcludeCollision(const ISceneNode& a, const ISceneNode& b, int prio
             if (other->IsMoving() || other->IsFollowingPath()) {
                 ExclusionEventView* event = (ExclusionEventView*)BSEventGetEventMemoryBlock(24);
                 event->m_valuec = 0;
-                event->m_value4 = 0x7fffffff;
+                event->m_damage = 0x7fffffff;
                 event->m_value0 = 0;
                 event->m_value8 = 0;
                 if (g_cheats.m_invincible)
-                    event->m_value4 = 0;
+                    event->m_damage = 0;
                 BSObjectTriggerEvent(player->GetScriptObject(), 43, event, 0, false);
             }
         }

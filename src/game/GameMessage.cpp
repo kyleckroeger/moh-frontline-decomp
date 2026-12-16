@@ -31,13 +31,13 @@ struct PauseSoundEvent {
     int event;
     int type;
     int sound;
-    int unknown0c;
-    int unknown10;
-    int unknown14;
+    int pitch;
+    int azimuth;
+    int distance;
     int unknown18;
     int unknown1c;
     int unknown20;
-    int unknown24;
+    int volume;
 };
 
 #include "game/Pause.h"

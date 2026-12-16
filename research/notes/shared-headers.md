@@ -4362,7 +4362,7 @@ BSFileReadClass the swap overload a field picks is in the code, so two swaps kee
 overload; the event and message numbers as signed shorts). bsmessage.cpp's "target" is the receiver's thread.
 
 ### Placeholder member names in src/game (2026-12-16): what named them
-775 placeholder members in src/game and include/game before the cleanup, 568 after the shared headers, 431 after this pass. By evidence:
+775 placeholder members in src/game and include/game before the cleanup, 568 after the shared headers, 421 after two passes. By evidence:
 - Strings and function names: the core record's propId ("Prop %d ... possible duplicate ID"), CAnimObject::m_canBePushed (BIFunc_SetCanBePushed),
   Pause::m_quitGame ("PAUSE_QUIT_GAME"), CThrownBullet::m_exploding (Explode), CShellMenu::m_turnedOff (TurnShellOff), the jaw's m_target and m_weight
   (SetBlendTargetWeight), the particle record's words and end colour (GetSeed, GetParticleColor, GetParticleAlpha, ...).
@@ -4374,6 +4374,9 @@ overload; the event and message numbers as signed shorts). bsmessage.cpp's "targ
 Left as they are: members only cleared or copied (CSoldierSoundInfo, CScreen +0x1c/+0x54/+0x58, most of CPlayerObject's), records only the property getters
 read (fogParams, cameraShaker, the projectile generators: the getters number them, nothing uses them), and the sound bank's tags. CShellMenu::m_flag6568
 is set by message 971 and cleared on entering the main screen: two readings fit. CSkyBox, ISceneNode and ConfigView words: no reader.
+CSoundTable::SSoundParms had two wrong names: its first two bytes are the range of sounds one is picked from, not volumes (they fill the event
+word that thrownbullet.cpp sets to 16 or 17 and UserInterface.cpp to 0, 1 or 2 before the pitch); the word at +8 is the volume.
+
 
 ## Cleanup run 2, lane dC: EA library headers (2026-12-16)
 

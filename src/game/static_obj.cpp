@@ -76,7 +76,7 @@ public:
 /* inferred: the collision-damage event block (script event 192) */
 struct CollisionDamageEvent {
     BSObject* m_owner;  // the object's script object
-    int m_value04;
+    int m_damage;
     int m_value08;
     int m_value0c;
     int m_value10;
@@ -1179,12 +1179,12 @@ void CStaticObject::AttemptCollisionDamage(const CCollision& collision) {
     other = node = collision.GetOther(this);
     CollisionDamageEvent event;
     event.m_owner = m_script;
-    event.m_value04 = 1;
+    event.m_damage = 1;
     event.m_value10 = 9;
     event.m_value08 = 1;
     event.m_value0c = 5;
     if (g_cheats.m_invincible && node->AsPlayerObject())
-        event.m_value04 = 0;
+        event.m_damage = 0;
     if (other->GetScriptObject())
         BSObjectTriggerEvent(other->GetScriptObject(), 192, &event, 0, true);
 }

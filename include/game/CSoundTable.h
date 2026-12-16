@@ -6,7 +6,8 @@
 // PlayScriptedSound's `const CSoundTable::SSoundParms&`), g_soundMapSingleton's size (8 bytes).
 // Inferred, not in any mangled name: the members, the record layouts and their names. The defining file is
 // soundtable.cpp (decision (c)): SSoundParms is 14 bytes (its event records are indexed at that stride, and SAnimEntry
-// holds one after a 2-byte id); sound.cpp's names for its fields are used, and the byte at +2 is a named union
+// holds one after a 2-byte id); its fields are named from PlayScriptedSound's event words (the same words thrownbullet.cpp
+// and UserInterface.cpp fill with a random sound number, a pitch, the azimuth, the distance and 32767 times the volume), and the byte at +2 is a named union
 // (decision (g)): soundtable.cpp's copy moves it as one byte, PlayScriptedSound (sound.cpp) reads its bit-fields.
 // The nested EndianSwap helpers are declared inline here and defined by soundtable.cpp, the only file that uses them
 // (decision (z3); they need its ChangeEndian helpers). FileView/DataView are the two loaded files' headers.
@@ -28,19 +29,19 @@ public:
         inline void EndianSwap();
 
         SSoundParms& operator=(const SSoundParms& other) {
-            m_volumeMin = other.m_volumeMin;
-            m_volumeMax = other.m_volumeMax;
+            m_soundMin = other.m_soundMin;
+            m_soundMax = other.m_soundMax;
             m_mode.m_byte = other.m_mode.m_byte;
             m_pitchMin = other.m_pitchMin;
             m_pitchMax = other.m_pitchMax;
-            m_value2 = other.m_value2;
+            m_volume = other.m_volume;
             m_scale = other.m_scale;
             m_value4 = other.m_value4;
             return *this;
         }
 
-        signed char m_volumeMin;            // +0x0
-        signed char m_volumeMax;            // +0x1
+        signed char m_soundMin;             // +0x0: one of this range of sounds is picked
+        signed char m_soundMax;            // +0x1
         union {
             signed char m_byte;
             struct {
@@ -53,7 +54,7 @@ public:
         } m_mode;                           // +0x2
         short m_pitchMin;                   // +0x4
         short m_pitchMax;
-        short m_value2;                     // +0x8
+        short m_volume;                     // +0x8
         short m_scale;
         short m_value4;                     // +0xc
     };

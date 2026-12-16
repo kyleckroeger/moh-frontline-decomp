@@ -64,7 +64,7 @@ void CSoundTable::SKey::EndianSwap() {
 void CSoundTable::SSoundParms::EndianSwap() {
     ChangeEndian(m_pitchMin);
     ChangeEndian(m_pitchMax);
-    ChangeEndian(m_value2);
+    ChangeEndian(m_volume);
     ChangeEndian(m_scale);
     ChangeEndian(m_value4);
 }
