@@ -1,49 +1,19 @@
-// FONT_switchcase, a file-local helper that gives the other case of an ASCII
-// or Latin-1 letter (0 for any other character), the 8-bit text entry points
-// (FONT_drawtexta and FONT_getrecta forward to the templated drawers for
-// unsigned char text, FONT_drawtexta with no user data), and the weak
-// FONT_getrectx<unsigned char> instance: the bounding box of a text in font
-// units scaled by the font's scale, walking its glyphs (found through their
-// table slot, else by binary search; a missing glyph tries the other case,
-// then the 127 glyph, and a newline moves down one line), each placed after
-// its kerning against the previous character and its offsets, advancing by
-// its (wide) advance; outputs left/top/width/height (0 when empty); and the
-// weak FONT_drawtextx<unsigned char>, which walks the glyphs the same way
-// between the current driver's begin/end hooks, drawing each glyph through
-// the driver or queuing it for the extended driver's batched draw (128 at a
-// time, with the user data and a first-batch flag when given). The file
-// is compiled with -inline on, -fp_contract off and -use_lmw_stmw off. FONT,
-// the functions and the template names come from the mangled symbols; the
-// font and glyph records (game/FontFile.h) and the local helper are inferred, as are the
-// result types; the driver views are inferred from the calls. The rest of the
-// file is in other units.
+// FONT_switchcase, a file-local helper that gives the other case of an ASCII or Latin-1 letter (0
+// for any other character), the 8-bit text entry points (FONT_drawtexta and FONT_getrecta forward
+// to the templated drawers for unsigned char text, FONT_drawtexta with no user data), and the weak
+// FONT_getrectx<unsigned char> instance: the bounding box of a text in font units scaled by the
+// font's scale, walking its glyphs (found through their table slot, else by binary search; a
+// missing glyph tries the other case, then the 127 glyph, and a newline moves down one line), each
+// placed after its kerning against the previous character and its offsets, advancing by its (wide)
+// advance; outputs left/top/width/height (0 when empty); and the weak FONT_drawtextx<unsigned
+// char>, which walks the glyphs the same way between the current driver's begin/end hooks, drawing
+// each glyph through the driver or queuing it for the extended driver's batched draw (128 at a
+// time, with the user data and a first-batch flag when given). The file is compiled with -inline
+// on, -fp_contract off and -use_lmw_stmw off. FONT, the functions and the template names come from
+// the mangled symbols; the font and glyph records (game/FontFile.h) and the local helper are
+// inferred, as are the result types. The rest of the file is in other units.
+#include "game/FONTDRIVER.h"
 #include "game/FontFile.h"
-
-/* inferred: one queued glyph of a batched draw */
-struct FONTBATCH {
-    FONTCHAR* glyph;
-    float x;
-    float y;
-};
-
-/* inferred: the current driver's glyph draw and begin/end hooks, and the
-   extended driver's batched draws (with and without user data) */
-struct FONTDRIVER {
-    void (*draw)(FONT*, FONTCHAR*, float, float);
-    void (*begin)(FONT*);
-    void (*end)(FONT*);
-};
-
-struct FONTDRIVEREXT {
-    void* unknown00;
-    void (*drawbatch)(FONT*, FONTBATCH*, int);
-    void* unknown08;
-    void (*drawbatchuser)(FONT*, FONTBATCH*, int, void*, int);
-    unsigned char unknown10[12];
-};
-
-extern FONTDRIVER* FONTcurrentdriver;
-extern FONTDRIVEREXT FONTcurrentdriverext;
 
 extern "C" {
 void* FONT_bsearch(int, char*, int, int);

@@ -1,67 +1,50 @@
-// EA's file system, the functions at the start of the file: default memory
-// callbacks that abort with a message, initialisation (installing the default
-// callbacks when none are set, allocating the device's memory through the
-// callback, or taking caller-supplied memory), the memory overhead for a
-// number of handles and operations, and shutdown. The function and global names
-// come from the symbols; the options and device layouts are inferred views,
-// and the parameters' meanings (handles, buffer size, operations) are inferred
-// from the defaults, the overhead formula and the 48-byte operation records.
-// FILESYS_opstatus returns a valid operation's status (or -3), and
-// FILESYS_callbackop installs an operation's completion callback, calling it
-// at once (with the device's callback depth raised) when the operation has
-// already finished. Operation handles carry a serial in the high half and the
-// record slot in the low byte (an inferred union); the status is volatile
-// (it is reloaded around the depth update) and the validity check is an
-// inferred inline helper that takes the handle by value; so is opptr, which
-// finds an operation's record from the handle's memory.
-// Then the operation queue: FILESYS_priorityop re-sorts a queued operation by
-// its new priority, FILESYS_cancelop flags the active operation (stopping a
-// read) or unlinks a queued one and reports -1 to its callback,
-// FILESYS_waitop runs or yields to the file thread until the operation has a
-// status, and FILESYS_completeop returns the result for the operation's kind
-// (the handle, the status, a position or count, or 1; a write extends the
-// handle's size) and frees it. FILESYS_exists, FILESYS_open and FILESYS_close
-// reserve an operation (and a handle, named by the request) and queue it;
-// closing a handle that another record still refers to is reported.
-// FILESYS_read (clamped to the handle's size) and FILESYS_size queue reads
-// and size queries on an int handle. iFILE_addbigreadcallback finishes a big
-// file's header read: it grows the header buffer to the size the header
-// reports and reads the rest (FILESYS_read and FILESYS_callbackop are inlined
-// here, FILESYS_completeop is not), or links the loaded file on the device
-// and runs the pending add operation. iFILE_addbigopencallback starts that
-// header read (up to 2048 bytes) once the big file is open, or fails the
-// pending add operation with error 4 (its priority read goes straight to the
-// operation table). FILESYS_addbig adds a big file: it reserves an add
-// operation and runs it at once when a linked big file has the name,
-// otherwise it allocates the big-file record and its 2048-byte header buffer
-// and opens the file with iFILE_addbigopencallback (which, with
-// FILESYS_callbackop, is inlined).
-// FILEOPERATION_def and HANDLE_def are named by the mangled helper symbols;
-// their members are inferred from offsets (the handle's name ends at +260,
-// where its size is kept). This unit is built with GC 1.3: GC 1.3.2 inlines
-// FILESYS_completeop into the callback, which the original calls.
-//
-// The end of the file: removing a big file, running a function atomically, the command queue and
-// the record allocators. iFILE_delbigclosecallback completes the close and
-// runs the pending remove operation. FILESYS_delbig queues a remove
-// operation that fails (error 1, status -2) while an open handle still
-// refers to the big file, and with error 1 when the file is not linked on
-// the device; it unlinks and frees the file's header buffer and record and
-// closes its handle, the close's callback running the remove. FILESYS_atomic
-// calls a function with the device's third word set to the first argument,
-// then runs the queue. iFILE_ExecCommand queues an operation by priority and,
-// when the device is idle, runs the first one the priority limit allows:
-// opening (a plain file, or an entry of a linked big file named
-// "big|entry" or "|entry"), checking existence, closing, reading (through
-// the big file's handle at the entry's offset), writing, querying the size
-// or deleting. iFILE_CommandCompleteCallback sets the active operation's
-// status, calls its callback and runs the queue again. reserveop (with a
-// serial that skips 0), reservehandle, freeop and freehandle take records
-// under the mutex and spin when none is free; iFILE_perror does nothing.
-// FILESYS_close and FILESYS_callbackop are inlined into FILESYS_delbig.
-// FileMutex, gFileDevice and the record helpers are file-static.
-#define GAME_SDK_NO_LIBC
-#include <dolphin/os.h>
+// EA's file system, the functions at the start of the file: default memory callbacks that abort
+// with a message, initialisation (installing the default callbacks when none are set, allocating
+// the device's memory through the callback, or taking caller-supplied memory), the memory overhead
+// for a number of handles and operations, and shutdown. The function and global names come from the
+// symbols; the options and device layouts are inferred views, and the parameters' meanings
+// (handles, buffer size, operations) are inferred from the defaults, the overhead formula and the
+// 48-byte operation records. FILESYS_opstatus returns a valid operation's status (or -3), and
+// FILESYS_callbackop installs an operation's completion callback, calling it at once (with the
+// device's callback depth raised) when the operation has already finished. Operation handles carry
+// a serial in the high half and the record slot in the low byte (an inferred union); the status is
+// volatile (it is reloaded around the depth update) and the validity check is an inferred inline
+// helper that takes the handle by value; so is opptr, which finds an operation's record from the
+// handle's memory. Then the operation queue: FILESYS_priorityop re-sorts a queued operation by its
+// new priority, FILESYS_cancelop flags the active operation (stopping a read) or unlinks a queued
+// one and reports -1 to its callback, FILESYS_waitop runs or yields to the file thread until the
+// operation has a status, and FILESYS_completeop returns the result for the operation's kind (the
+// handle, the status, a position or count, or 1; a write extends the handle's size) and frees it.
+// FILESYS_exists, FILESYS_open and FILESYS_close reserve an operation (and a handle, named by the
+// request) and queue it; closing a handle that another record still refers to is reported.
+// FILESYS_read (clamped to the handle's size) and FILESYS_size queue reads and size queries on an
+// int handle. iFILE_addbigreadcallback finishes a big file's header read: it grows the header
+// buffer to the size the header reports and reads the rest (FILESYS_read and FILESYS_callbackop are
+// inlined here, FILESYS_completeop is not), or links the loaded file on the device and runs the
+// pending add operation. iFILE_addbigopencallback starts that header read (up to 2048 bytes) once
+// the big file is open, or fails the pending add operation with error 4 (its priority read goes
+// straight to the operation table). FILESYS_addbig adds a big file: it reserves an add operation
+// and runs it at once when a linked big file has the name, otherwise it allocates the big-file
+// record and its 2048-byte header buffer and opens the file with iFILE_addbigopencallback (which,
+// with FILESYS_callbackop, is inlined). FILEOPERATION_def is named by the mangled helper symbols;
+// its members are inferred. This unit is built with GC 1.3: GC 1.3.2 inlines FILESYS_completeop
+// into the callback, which the original calls. The end of the file: removing a big file, running a
+// function atomically, the command queue and the record allocators. iFILE_delbigclosecallback
+// completes the close and runs the pending remove operation. FILESYS_delbig queues a remove
+// operation that fails (error 1, status -2) while an open handle still refers to the big file, and
+// with error 1 when the file is not linked on the device; it unlinks and frees the file's header
+// buffer and record and closes its handle, the close's callback running the remove. FILESYS_atomic
+// calls a function with the device's priority limit set to the first argument, then runs the queue.
+// iFILE_ExecCommand queues an operation by priority and, when the device is idle, runs the first
+// one the priority limit allows: opening (a plain file, or an entry of a linked big file named
+// "big|entry" or "|entry"), checking existence, closing, reading (through the big file's handle at
+// the entry's offset), writing, querying the size or deleting. iFILE_CommandCompleteCallback sets
+// the active operation's status, calls its callback and runs the queue again. reserveop (with a
+// serial that skips 0), reservehandle, freeop and freehandle take records under the mutex and spin
+// when none is free; iFILE_perror does nothing. FILESYS_close and FILESYS_callbackop are inlined
+// into FILESYS_delbig. FileMutex, gFileDevice and the record helpers are file-static.
+#include "game/FILEHANDLE.h"
+#include "game/FILESYS.h"
 
 extern "C" {
 bool THREAD_iscurrent(int);
@@ -83,18 +66,6 @@ int FILESYS_overhead(int, int, int);
 int FILESYS_initadr(int, int, int, void*);
 }
 
-struct BIGFILEVIEW;
-
-struct HANDLE_def {
-    int unknown000;
-    unsigned char unknown004;
-    char name[255];
-    int unknown104;
-    BIGFILEVIEW* big;
-    int unknown10c;
-    unsigned char unknown110[52];
-};
-
 struct FILEOPERATION_def;
 
 void initfiledev();
@@ -115,19 +86,14 @@ void writefile(HANDLE_def*, void*, int, int);
 void deletefile(const char*);
 void killfiledev();
 
-struct FILESYSOPTSVIEW {
-    int unknown00;
-    void* (*malloc)(const char*, int, int);
-    int (*mfree)(void*);
-};
-
 /* inferred: an operation handle (serial in the high half, slot in the low
    byte) and the 48-byte operation record it names */
 union FILEOPID {
     int value;
     struct {
         unsigned short serial;
-        unsigned char unknown2;
+        unsigned char kind;          /* 0 free, 1 reserved, 2 open, 3 close, 4 read, 5 write, 6 size, 8 exists, 9 add a big file,
+                                        10 remove one, 11 delete */
         unsigned char slot;
     } parts;
 };
@@ -137,12 +103,12 @@ typedef void (*FILEOPCALLBACK)(int, int, void*);
 struct FILEOPERATION_def {
     FILEOPID id;
     int cancelled;
-    volatile int status;
+    volatile int status;             /* 0 waiting, 1 done, -1 cancelled, -2 failed */
     int error;
     int priority;
     void* callbackData;
-    int unknown18;
-    int unknown1c;
+    int position;                    /* in the file; an open: the mode; a size or exists: the result */
+    int count;
     void* buffer;
     HANDLE_def* handle;
     FILEOPCALLBACK callback;
@@ -164,8 +130,8 @@ struct BIGFILEVIEW {
 struct FILEDEVICEVIEW {
     int operations;
     int handles;
-    int unknown08;
-    int unknown0c;
+    int maxPriority;                 /* operations above it wait (FILESYS_atomic) */
+    int queued;
     int callbackDepth;
     FILEOPERATION_def* active;
     union {
@@ -179,8 +145,6 @@ struct FILEDEVICEVIEW {
     FILEOPERATION_def* queue;
     BIGFILEVIEW* links;
 };
-
-extern FILESYSOPTSVIEW gFileSysOpts;
 
 static OSMutex FileMutex;
 static FILEDEVICEVIEW gFileDevice;
@@ -221,7 +185,7 @@ extern "C" int FILESYS_initadr(int handles, int bufferSize, int operations, void
     if (gFileDevice.operations == 0) {
         gFileDevice.operations = operations;
         gFileDevice.handles = handles;
-        gFileDevice.unknown08 = 255;
+        gFileDevice.maxPriority = 255;
         gFileDevice.memory = (char*)memory;
         OSInitMutex(&FileMutex);
         MEM_fill(gFileDevice.memory, 0, FILESYS_overhead(handles, bufferSize, operations));
@@ -293,7 +257,7 @@ extern "C" void FILESYS_priorityop(int op, int priority) {
     OSLockMutex(&FileMutex);
     old = record->priority;
     record->priority = priority;
-    if (gFileDevice.unknown0c >= 2 && record != gFileDevice.active && record->status == 0 && old != priority) {
+    if (gFileDevice.queued >= 2 && record != gFileDevice.active && record->status == 0 && old != priority) {
         prev = 0;
         for (entry = gFileDevice.queue; entry && entry != record; entry = entry->next)
             prev = entry;
@@ -323,7 +287,7 @@ extern "C" void FILESYS_cancelop(int op) {
     int cancelled = 0;
 
     OSLockMutex(&FileMutex);
-    if (validop(*(FILEOPID*)&op) && ((FILEOPID*)&op)->parts.unknown2 != 3 && ((FILEOPID*)&op)->parts.unknown2 != 10) {
+    if (validop(*(FILEOPID*)&op) && ((FILEOPID*)&op)->parts.kind != 3 && ((FILEOPID*)&op)->parts.kind != 10) {
         FILEOPERATION_def* record = opptr((FILEOPID*)&op);
         FILEOPERATION_def* prev;
         FILEOPERATION_def* entry;
@@ -345,11 +309,11 @@ extern "C" void FILESYS_cancelop(int op) {
                 else
                     gFileDevice.queue = record->next;
                 cancelled = 2;
-                gFileDevice.unknown0c--;
+                gFileDevice.queued--;
             }
             record->status = -1;
         }
-        if (cancelled == 1 && record->id.parts.unknown2 == 4)
+        if (cancelled == 1 && record->id.parts.kind == 4)
             stopreadfile(record->handle);
         else if (cancelled == 2 && record->callback)
             record->callback(record->id.value, -1, record->callbackData);
@@ -379,7 +343,7 @@ extern "C" int FILESYS_completeop(int op) {
 
     switch (record->status) {
     case 1:
-        switch (record->id.parts.unknown2) {
+        switch (record->id.parts.kind) {
         case 2:
         case 9:
             result = (int)record->handle;
@@ -391,18 +355,18 @@ extern "C" int FILESYS_completeop(int op) {
             break;
         case 6:
         case 8:
-            result = record->unknown18;
+            result = record->position;
             break;
         case 4:
-            result = record->unknown1c;
+            result = record->count;
             break;
         case 5: {
             int end;
 
-            result = record->unknown1c;
-            end = record->unknown1c + record->unknown18;
-            if (end > record->handle->unknown104)
-                record->handle->unknown104 = end;
+            result = record->count;
+            end = record->count + record->position;
+            if (end > record->handle->size)
+                record->handle->size = end;
             break;
         }
         case 11:
@@ -412,7 +376,7 @@ extern "C" int FILESYS_completeop(int op) {
         break;
     case -2:
     case -1:
-        if (record->id.parts.unknown2 == 2 || record->id.parts.unknown2 == 9)
+        if (record->id.parts.kind == 2 || record->id.parts.kind == 9)
             freehandle(record->handle);
         break;
     }
@@ -423,9 +387,9 @@ extern "C" int FILESYS_completeop(int op) {
 extern "C" int FILESYS_exists(const char* name, int priority, void* callbackData) {
     FILEOPERATION_def* op = reserveop();
 
-    op->id.parts.unknown2 = 8;
+    op->id.parts.kind = 8;
     op->callbackData = callbackData;
-    op->unknown18 = 1;
+    op->position = 1;
     op->priority = priority;
     if (!(op->handle = reservehandle())) {
         op->error = 2;
@@ -439,9 +403,9 @@ extern "C" int FILESYS_exists(const char* name, int priority, void* callbackData
 extern "C" int FILESYS_open(const char* name, int mode, int priority, void* callbackData) {
     FILEOPERATION_def* op = reserveop();
 
-    op->id.parts.unknown2 = 2;
+    op->id.parts.kind = 2;
     op->callbackData = callbackData;
-    op->unknown18 = mode;
+    op->position = mode;
     op->priority = priority;
     if (!(op->handle = reservehandle())) {
         op->error = 2;
@@ -456,7 +420,7 @@ extern "C" int FILESYS_close(HANDLE_def* handle, int priority, void* callbackDat
     FILEOPERATION_def* op = reserveop();
     BIGFILEVIEW* link = gFileDevice.links;
 
-    op->id.parts.unknown2 = 3;
+    op->id.parts.kind = 3;
     op->priority = priority;
     op->callbackData = callbackData;
     op->handle = handle;
@@ -474,7 +438,7 @@ extern "C" int FILESYS_close(HANDLE_def* handle, int priority, void* callbackDat
 extern "C" int FILESYS_read(int handle, int position, void* buffer, int count, int priority, void* callbackData) {
     FILEOPERATION_def* op = reserveop();
 
-    op->id.parts.unknown2 = 4;
+    op->id.parts.kind = 4;
     op->callbackData = callbackData;
     op->priority = priority;
     if (!handle) {
@@ -482,11 +446,11 @@ extern "C" int FILESYS_read(int handle, int position, void* buffer, int count, i
         iFILE_perror(op);
     }
     op->handle = (HANDLE_def*)handle;
-    if (position + count > op->handle->unknown104)
-        count = op->handle->unknown104 - position;
-    op->unknown1c = count;
+    if (position + count > op->handle->size)
+        count = op->handle->size - position;
+    op->count = count;
     op->buffer = buffer;
-    op->unknown18 = position;
+    op->position = position;
     iFILE_ExecCommand(op);
     return op->id.value;
 }
@@ -494,7 +458,7 @@ extern "C" int FILESYS_read(int handle, int position, void* buffer, int count, i
 extern "C" int FILESYS_size(int handle, int priority, void* callbackData) {
     FILEOPERATION_def* op = reserveop();
 
-    op->id.parts.unknown2 = 6;
+    op->id.parts.kind = 6;
     op->callbackData = callbackData;
     op->priority = priority;
     if (!handle) {
@@ -559,7 +523,7 @@ extern "C" int FILESYS_addbig(const char* name, int memflags, int priority, void
     FILEOPERATION_def* op = reserveop();
     BIGFILEVIEW* big;
 
-    op->id.parts.unknown2 = 9;
+    op->id.parts.kind = 9;
     op->callbackData = callbackData;
     op->priority = priority;
     for (; link; link = link->next) {
@@ -593,13 +557,13 @@ extern "C" int FILESYS_delbig(HANDLE_def* handle, int priority, void* callbackDa
     prev = 0;
     op = reserveop();
     other = gFileDevice.handleList;
-    op->id.parts.unknown2 = 10;
+    op->id.parts.kind = 10;
     op->callbackData = callbackData;
     op->priority = priority;
-    if (handle->unknown000 == 1)
+    if (handle->type == 1)
         op->error = 1;
     for (i = gFileDevice.handles; i > 0; i--, other++) {
-        if (other && other->unknown000 == 1 && other->big->handle == handle) {
+        if (other && other->type == 1 && other->big.file->handle == handle) {
             op->status = -2;
             op->error = 1;
             break;
@@ -621,11 +585,11 @@ extern "C" int FILESYS_delbig(HANDLE_def* handle, int priority, void* callbackDa
 
 extern "C" int FILESYS_atomic(int (*function)(int, int), int, int a, int b) {
     int result;
-    int saved = gFileDevice.unknown08;
+    int saved = gFileDevice.maxPriority;
 
-    gFileDevice.unknown08 = a;
+    gFileDevice.maxPriority = a;
     result = function(a, b);
-    gFileDevice.unknown08 = saved;
+    gFileDevice.maxPriority = saved;
     iFILE_ExecCommand(0);
     return result;
 }
@@ -649,23 +613,23 @@ static void iFILE_ExecCommand(FILEOPERATION_def* op) {
             prev->next = op;
         else
             gFileDevice.queue = op;
-        gFileDevice.unknown0c++;
+        gFileDevice.queued++;
     }
     if (gFileDevice.active) {
         OSUnlockMutex(&FileMutex);
         return;
     }
     op = gFileDevice.queue;
-    if (op && op->priority <= gFileDevice.unknown08) {
+    if (op && op->priority <= gFileDevice.maxPriority) {
         gFileDevice.queue = op->next;
-        gFileDevice.unknown0c--;
+        gFileDevice.queued--;
     } else {
         op = 0;
     }
     gFileDevice.active = op;
     OSUnlockMutex(&FileMutex);
     if (op && !op->cancelled) {
-        switch (op->id.parts.unknown2) {
+        switch (op->id.parts.kind) {
         case 2:
         case 8: {
             int flags;
@@ -687,19 +651,19 @@ static void iFILE_ExecCommand(FILEOPERATION_def* op) {
                 strcpy(path, strchr(op->handle->name, '|') + 1);
             } else {
                 flags = 1;
-                if (op->unknown18 & 1) {
+                if (op->position & 1) {
                     flags |= 2;
                     strcpy(path, op->handle->name);
                 }
             }
             done = 0;
             if (flags & 1) {
-                if (openfile(op->handle->name, op->unknown18, op->handle)) {
+                if (openfile(op->handle->name, op->position, op->handle)) {
                     done = 1;
-                    if (op->id.parts.unknown2 == 8)
+                    if (op->id.parts.kind == 8)
                         closefile(op->handle);
                     else
-                        op->handle->unknown104 = getfilesize(op->handle);
+                        op->handle->size = getfilesize(op->handle);
                 }
             }
             if (!done && (flags & 6)) {
@@ -711,18 +675,18 @@ static void iFILE_ExecCommand(FILEOPERATION_def* op) {
                     } else {
                         if (BIG_locateentryz(big->buffer, path, 0, &offset, &size)) {
                             done = 1;
-                            op->handle->big = big;
-                            op->handle->unknown104 = size;
-                            op->handle->unknown10c = offset;
-                            op->handle->unknown000 = 1;
+                            op->handle->big.file = big;
+                            op->handle->size = size;
+                            op->handle->big.offset = offset;
+                            op->handle->type = 1;
                         }
                         big = big->next;
                     }
                 }
             }
-            if (op->id.parts.unknown2 == 8) {
+            if (op->id.parts.kind == 8) {
                 freehandle(op->handle);
-                op->unknown18 = done;
+                op->position = done;
             }
             iFILE_CommandCompleteCallback(done);
             break;
@@ -730,7 +694,7 @@ static void iFILE_ExecCommand(FILEOPERATION_def* op) {
         case 3:
             op->error = 1;
             if (op->handle) {
-                if (op->handle->unknown000 != 1)
+                if (op->handle->type != 1)
                     op->error = closefile(op->handle);
                 freehandle(op->handle);
                 op->handle = 0;
@@ -738,21 +702,21 @@ static void iFILE_ExecCommand(FILEOPERATION_def* op) {
             iFILE_CommandCompleteCallback(op->error == 0);
             break;
         case 4:
-            if (op->unknown1c > 0) {
-                if (op->handle->unknown000 == 1)
-                    readfile(op->handle->big->handle, op->buffer, op->handle->unknown10c + op->unknown18, op->unknown1c);
+            if (op->count > 0) {
+                if (op->handle->type == 1)
+                    readfile(op->handle->big.file->handle, op->buffer, op->handle->big.offset + op->position, op->count);
                 else
-                    readfile(op->handle, op->buffer, op->unknown18, op->unknown1c);
+                    readfile(op->handle, op->buffer, op->position, op->count);
             } else {
                 iFILE_CommandCompleteCallback(1);
             }
             break;
         case 5:
-            writefile(op->handle, op->buffer, op->unknown18, op->unknown1c);
+            writefile(op->handle, op->buffer, op->position, op->count);
             iFILE_CommandCompleteCallback(1);
             break;
         case 6:
-            op->unknown18 = op->handle->unknown104;
+            op->position = op->handle->size;
             iFILE_CommandCompleteCallback(1);
             break;
         case 7:
@@ -801,8 +765,8 @@ static FILEOPERATION_def* reserveop() {
     }
     OSLockMutex(&FileMutex);
     for (i = 0; i < gFileDevice.operations; i++) {
-        if (gFileDevice.ops[i].id.parts.unknown2 == 0) {
-            gFileDevice.ops[i].id.parts.unknown2 = 1;
+        if (gFileDevice.ops[i].id.parts.kind == 0) {
+            gFileDevice.ops[i].id.parts.kind = 1;
             gFileDevice.ops[i].id.parts.slot = i;
             if (++opcount == 0)
                 opcount = 1;
@@ -828,8 +792,8 @@ static HANDLE_def* reservehandle() {
 
     OSLockMutex(&FileMutex);
     for (i = 0; i < gFileDevice.handles; i++) {
-        if (gFileDevice.handleList[i].unknown004 == 0) {
-            gFileDevice.handleList[i].unknown004 = 1;
+        if (gFileDevice.handleList[i].used == 0) {
+            gFileDevice.handleList[i].used = 1;
             break;
         }
     }

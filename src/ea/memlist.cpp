@@ -1,25 +1,6 @@
-// Free list of a REAL memory class: a circular list through the free blocks'
-// list links, kept in address order, with the class's 'BS' sentinel (size
-// 0x7fffffff) as head and tail. MEMBLOCK and MEMCLASS are named by the mangled
-// symbols; their members are inferred from offsets and are not original.
-struct MEMBLOCK {
-    unsigned short magic;
-    unsigned short flags;
-    int size;
-    MEMBLOCK* next;
-    MEMBLOCK* prev;
-    MEMBLOCK* freenext;
-    MEMBLOCK* freeprev;
-};
-
-struct MEMCLASS {
-    char name[8];
-    MEMBLOCK* low;
-    MEMBLOCK* high;
-    MEMBLOCK free;
-};
-
-static const int MB_FREE = 0x4000;
+// Free list of a REAL memory class: a circular list through the free blocks' list links, kept in
+// address order, with the class's 'BS' sentinel (size 0x7fffffff) as head and tail.
+#include "game/REALMemory.h"
 
 MEMBLOCK* FREE_find(MEMCLASS* cls, int size, int fromtop) {
     MEMBLOCK* block = &cls->free;
@@ -120,6 +101,6 @@ void FREE_remove(MEMBLOCK* block) {
 
     prev->freenext = next;
     next->freeprev = prev;
-    block->flags &= ~0x4000;
+    block->flags &= ~MB_FREE;
     block->magic = 0x424f;
 }

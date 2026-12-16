@@ -9,25 +9,11 @@
 // the pool's used list. The record layouts are inferred from offsets; the type,
 // member and inline names are not original (ARAM_POOL_MANAGER and ARAM_DIRECTION
 // are named by the mangled symbols).
+#include "game/REALMemory.h"
+
 struct ARAM_POOL;
 
 enum ARAM_DIRECTION {};
-
-struct BNode {
-    BNode* next;
-};
-
-struct BList {
-    BNode* head;
-    BNode* tail;
-};
-
-struct BPoolMan {
-    void* next;
-    void* tail;
-    BList free;
-    unsigned int size;
-};
 
 struct ARAM_NODE {
     ARAM_NODE* next;

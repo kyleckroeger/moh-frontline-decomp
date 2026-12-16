@@ -1,15 +1,8 @@
 // The REAL timer thread: a message loop that runs the timer handlers until it
 // is told to stop. The OS structures are the SDK's (dolphin/os.h).
-#include <dolphin/os.h>
+#include "game/REALThread.h"
 
 typedef void* OSMessage;
-
-// Messages: 0 runs the timers, 1 the vertical-retrace timers, 2 stops the
-// thread. The enumerator names are not known.
-enum TIMERMSG {};
-
-extern "C" {
-}
 
 void ttDoTimerMsg();
 void ttDoVTimerMsg();

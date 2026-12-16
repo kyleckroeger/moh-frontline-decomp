@@ -5,13 +5,7 @@
 // The alarm and its signal are kept together so the handler can find the
 // signal; that record, the OS structures and the tick conversion inline are
 // inferred.
-#include <dolphin/os.h>
-
-struct SIGNAL {
-    int field0;
-    OSMessageQueue queue;
-    void* message[1];
-};
+#include "game/REALThread.h"
 
 struct THREADALARM {
     OSAlarm alarm;

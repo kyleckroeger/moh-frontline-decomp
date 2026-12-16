@@ -1,23 +1,17 @@
-// High-level file services: existence, size and whole-file loads (optionally
-// returning the size), and BIG archive headers, each run as an atomic
-// FILESYS operation. Allocation goes through gFileSysOpts. The request record
-// and gFileSysOpts members are inferred from offsets and are not original.
+// High-level file services: existence, size and whole-file loads (optionally returning the size),
+// and BIG archive headers, each run as an atomic FILESYS operation. Allocation goes through
+// gFileSysOpts. The request record's members are inferred from offsets and are not original.
+#include "game/FILESYS.h"
+
 struct FILEREQUEST {
     const char* name;
-    int field4;
-    int size;
+    int unknown04;
+    int size;                        // a result; FILE_loadbigheader: the allocation flags
     int sync;
     int memflags;
 };
 
-struct FILESYSOPTS {
-    int field0;
-    void* (*alloc)(const char*, int, int);
-    void (*free)(void*);
-};
-
 extern "C" {
-extern FILESYSOPTS gFileSysOpts;
 bool FILESYS_opensync(const char*, int, int, int*);
 int FILESYS_sizesync(int, int);
 bool FILESYS_closesync(int, int);
@@ -74,7 +68,7 @@ static int loadfileatom(int priority, void* data) {
 
     if (FILESYS_opensync(request->name, 1, priority, &handle)) {
         size = FILESYS_sizesync(handle, priority - 1);
-        buffer = gFileSysOpts.alloc(request->name, size, request->memflags);
+        buffer = gFileSysOpts.malloc(request->name, size, request->memflags);
 
         if (buffer) {
             FILESYS_readsync(handle, 0, buffer, size, priority - 1);
@@ -106,7 +100,7 @@ static int loadfilesizeatom(int priority, void* data) {
 
     if (FILESYS_opensync(request->name, 1, priority, &handle)) {
         size = FILESYS_sizesync(handle, priority - 1);
-        buffer = gFileSysOpts.alloc(request->name, size, request->memflags);
+        buffer = gFileSysOpts.malloc(request->name, size, request->memflags);
 
         if (buffer) {
             FILESYS_readsync(handle, 0, buffer, size, priority - 1);
@@ -138,28 +132,28 @@ static int loadbigheaderatom(int priority, void* data) {
     int handle;
 
     if (FILESYS_opensync(request->name, 1, priority, &handle)) {
-        char* header = (char*)gFileSysOpts.alloc(request->name, 2704, request->size);
+        char* header = (char*)gFileSysOpts.malloc(request->name, 2704, request->size);
 
         if (header) {
             int size;
 
             FILESYS_readsync(handle, 0, header, 2704, priority - 1);
             if (BIG_typeofheader(header) == 0) {
-                gFileSysOpts.free(header);
+                gFileSysOpts.mfree(header);
                 FILESYS_closesync(handle, priority - 1);
                 return 0;
             }
             size = BIG_sizeofheader(header);
             if (size > 2704) {
-                char* full = (char*)gFileSysOpts.alloc(request->name, size, request->size);
+                char* full = (char*)gFileSysOpts.malloc(request->name, size, request->size);
 
                 if (full) {
                     MEM_copy(full, header, 2704);
-                    gFileSysOpts.free(header);
+                    gFileSysOpts.mfree(header);
                     header = full;
                     FILESYS_readsync(handle, 2704, full + 2704, size - 2704, priority - 1);
                 } else {
-                    gFileSysOpts.free(header);
+                    gFileSysOpts.mfree(header);
                     FILESYS_closesync(handle, priority - 1);
                     return 0;
                 }

@@ -1,46 +1,28 @@
-// EA's file device (filedev.cpp). initfiledev starts the read thread (8 KB
-// stack, priority 2) with its 32-message queue and killfiledev suspends it.
-// openfile opens a host file through MSL (handle type 3) when the mode's bit
-// 0 is clear or the name starts with "hd:\\", "hd:/" or "hd:" (compared
-// case-insensitively), converting backslashes; otherwise it opens the disc
-// file by path (type 2). MWIO_openfile accepts modes 0, 1 and 6 and aborts on
-// the others (it is called, not inlined: the file is compiled without
-// automatic inlining, and with signed char). closefile closes either kind and
-// reports success.
-// The asynchronous disc read path: StartNonAlignedAyncRead sets up a read of
-// any alignment by recording the destination and file positions with their
-// 32-byte aligned bounds, then queues the first DVD transfer: a short read
-// (under 32 bytes) or a misaligned head goes through the aligned bounce
-// buffer, an aligned destination is read in place up to its aligned end, and
-// anything else is read in chunks of at most 16 KB through the bounce buffer.
-// AyncDVDRead runs on the read thread after each completed transfer: it
-// copies what the last transfer brought (the head, the in-place run, a chunk,
-// or a whole short read, which ends the request), advances the positions and
-// queues the next transfer the same way, or ends the request. Each transfer
-// signals the read thread through AyncDVDCallback. ReadFileThreadFunc is the
-// read thread: it waits for a request, reads a host file through MSL or runs
-// the disc read to completion, waits until the drive is idle and reports
-// completion.
-// Last, the request side: readfile queues a read to the read thread, writes
-// and size queries go through the MSL FILE functions for host files, and the
-// cached size (the DVD file's length) is used for disc files.
-// DVDFileInfo and HANDLE_def are named by the mangled symbols; their
-// members, the read request record and its members are inferred (the
-// destination fields are integers: the original compares them signed). The
-// request words written by the requesting thread are volatile, and the read
-// thread reads the handle's type through a volatile pointer.
-#ifdef GAME_HOST_LIBC
-#include <cstdio>  // the host's FILE functions on PC (research/notes/sdk-views.md)
-#else
-namespace std {
-struct _FILE;
-typedef _FILE FILE;
-}
-#endif
+// EA's file device (filedev.cpp). initfiledev starts the read thread (8 KB stack, priority 2) with
+// its 32-message queue and killfiledev suspends it. openfile opens a host file through MSL (handle
+// type 3) when the mode's bit 0 is clear or the name starts with "hd:\\", "hd:/" or "hd:" (compared
+// case-insensitively), converting backslashes; otherwise it opens the disc file by path (type 2).
+// MWIO_openfile accepts modes 0, 1 and 6 and aborts on the others (it is called, not inlined: the
+// file is compiled without automatic inlining, and with signed char). closefile closes either kind
+// and reports success. The asynchronous disc read path: StartNonAlignedAyncRead sets up a read of
+// any alignment by recording the destination and file positions with their 32-byte aligned bounds,
+// then queues the first DVD transfer: a short read (under 32 bytes) or a misaligned head goes
+// through the aligned bounce buffer, an aligned destination is read in place up to its aligned end,
+// and anything else is read in chunks of at most 16 KB through the bounce buffer. AyncDVDRead runs
+// on the read thread after each completed transfer: it copies what the last transfer brought (the
+// head, the in-place run, a chunk, or a whole short read, which ends the request), advances the
+// positions and queues the next transfer the same way, or ends the request. Each transfer signals
+// the read thread through AyncDVDCallback. ReadFileThreadFunc is the read thread: it waits for a
+// request, reads a host file through MSL or runs the disc read to completion, waits until the drive
+// is idle and reports completion. Last, the request side: readfile queues a read to the read
+// thread, writes and size queries go through the MSL FILE functions for host files, and the cached
+// size (the DVD file's length) is used for disc files. The read request record is inferred (the
+// destination fields are integers: the original compares them signed). The request words written by
+// the requesting thread are volatile, and the read thread reads the handle's type through a
+// volatile pointer.
+#include "game/FILEHANDLE.h"
+
 using std::FILE;
-#define GAME_SDK_NO_LIBC
-#include <dolphin/os.h>
-#include <dolphin/dvd.h>
 typedef void* OSMessage;
 
 extern "C" {
@@ -64,23 +46,11 @@ static inline int tolower(int c) {
     return c == -1 ? -1 : (int)__lower_map[(unsigned char)c];
 }
 
-/* inferred: an open file (type 3 host file through MSL, else a disc file);
-   the read thread loads the type as volatile, like the request words below
-   (its loads keep their order in the original) */
-struct HANDLE_def {
-    int type;
-    char field04[260];
-    union {
-        FILE* file;
-        DVDFileInfo dvd;
-    };
-};
-
 /* inferred: the read in progress (state, destination and file positions,
    their 32-byte aligned bounds, the bytes queued, the request) and the
    aligned bounce buffer */
 struct READREQUEST {
-    int state;
+    int state;                       // 1 a short read, 2 the head, 3 in place, 4 a chunk, 5 done
     int dest;
     int offset;
     int size;

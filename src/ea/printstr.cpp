@@ -1,23 +1,17 @@
-// printstr.cpp, the whole file: REAL print channels. PRINT_movechannel, a channel's
-// enable switch. Channel 0 switches all 64 channels and channel 1 every
-// channel marked as grouped; any other channel switches only itself. The
-// function is file-local. PRINTCHANNEL and the functions are named by the
-// mangled symbols; the channel record is an inferred view (8 bytes, the enable
-// and grouped bits at +4). Then PRINT_init: on the first call every device
-// and channel is disabled, the devices from 4 and the channels from 14 are
-// cleared, and channel 2 and device 1 are enabled. The device record is an
-// inferred view (12 bytes, the print callback at +4, the enable bit at +8).
-// Last, formatting a message for a channel and passing it to each enabled
-// output device, the C and C++ variadic entry points (the latter on channel
-// 2), and the device and channel enable switches (which initialise the print
-// system first). The va_list tag is named by the mangled symbols (va_list is
-// MSL's std::__tag_va_List array). The channel table and the device list are
-// defined with the file's data (research/data/init/printstr.cpp, unit
-// printn3). PRINT_movechannel and PRINT_init are called, not inlined, in the
-// original: '#pragma auto_inline off' around their definitions reproduces that.
+// printstr.cpp, the whole file: REAL print channels. PRINT_movechannel, a channel's enable switch.
+// Channel 0 switches all 64 channels and channel 1 every channel marked as grouped; any other
+// channel switches only itself. The function is file-local. The functions are named by the mangled
+// symbols; the channel record is an inferred view (8 bytes, the enable and grouped bits at +4).
+// Then PRINT_init: on the first call every device and channel is disabled, the devices from 4 and
+// the channels from 14 are cleared, and channel 2 and device 1 are enabled. Last, formatting a
+// message for a channel and passing it to each enabled output device, the C and C++ variadic entry
+// points (the latter on channel 2), and the device and channel enable switches (which initialise
+// the print system first). The va_list tag is named by the mangled symbols (va_list is MSL's
+// std::__tag_va_List array). The channel table and the device list are defined with the file's data
+// (research/data/init/printstr.cpp, unit printn3). PRINT_movechannel and PRINT_init are called, not
+// inlined, in the original: '#pragma auto_inline off' around their definitions reproduces that.
 #include "game/GameVarargs.h"
-
-enum PRINTCHANNEL {};
+#include "game/REALPrint.h"
 
 struct PrintChannelView {
     const char* name;
@@ -25,14 +19,6 @@ struct PrintChannelView {
     unsigned char grouped : 1;
     unsigned char flags : 6;
     unsigned char unknown05[3];
-};
-
-struct PrintDeviceView {
-    void* unknown00;
-    void (*print)(PRINTCHANNEL, const char*);
-    unsigned char enabled : 1;
-    unsigned char flags : 7;
-    unsigned char unknown09[3];
 };
 
 // The print channels by number: 16 named, the rest of the 64 empty. "all" and "alert" start
@@ -55,7 +41,6 @@ static PrintChannelView PRINTchannellist[64] = {
     {"eagl", 0, 1},
     {"capture", 0, 1},
 };
-extern PrintDeviceView PRINTdevicelist[];
 // The file's globals in the original's section order.
 int PRINTinitialized;
 extern int PRINTinitialized;
@@ -94,7 +79,7 @@ extern "C" void PRINT_init(void) {
         for (i = 0; i < 64; i++)
             PRINTchannellist[i].enabled = 0;
         for (i = 4; i < 8; i++) {
-            PRINTdevicelist[i].unknown00 = 0;
+            PRINTdevicelist[i].name = 0;
             PRINTdevicelist[i].print = 0;
         }
         for (i = 14; i < 64; i++) {

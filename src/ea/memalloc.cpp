@@ -1,45 +1,15 @@
-// EA's memalloc.cpp, the whole file: MEM_tailsize, the tail size of
-// the memory class selected by the low six flag bits (the MEMCLASS word at
-// +0x30), and the file-local MEM_allocaligna, the allocator behind
-// MEM_allocalign/MEM_alloc/MEM_allocz: it finds a free block
-// (the largest with flag 0x200, from the top with 0x100), aligns the result
-// (alignment from the class, 0x400 selects its second alignment), returns a
-// large enough remainder to the free list and retries while the allocation
-// failure callback asks for it. Then the entry points MEM_allocalign,
-// MEM_alloc and MEM_allocz forward to it, the latter two with no alignment;
-// the final flag is true except in MEM_allocz (its meaning is not
-// established). MEMCLASS is the inferred view of memclass.cpp; the parameter
-// names are inferred.
-// REAL memory allocation from a memory class. The block found on the free list
-// is aligned (from the bottom, or from the top with flag 0x100) and any large
-// enough remainder goes back on the free list as a new block.
-//
-// MEMBLOCK and MEMCLASS are named by the mangled symbols; their members are
-// inferred from offsets (see memclass.cpp) and their names are not original.
-struct MEMBLOCK {
-    unsigned short magic;
-    unsigned short flags;
-    int size;
-    MEMBLOCK* next;
-    MEMBLOCK* prev;
-};
-
-struct MEMCLASS {
-    char name[8];
-    MEMBLOCK* low;
-    MEMBLOCK* high;
-    MEMBLOCK free;
-    MEMBLOCK* field20;
-    MEMBLOCK* field24;
-    int field28;
-    int alignment;
-    int field30;
-    int flags;
-    unsigned char locked;
-    int mutex[8];
-};
-
-extern MEMCLASS* memclass[64];
+// EA's memalloc.cpp, the whole file: MEM_tailsize, the tail size of the memory class selected by
+// the low six flag bits (the MEMCLASS word at +0x30), and the file-local MEM_allocaligna, the
+// allocator behind MEM_allocalign/MEM_alloc/MEM_allocz: it finds a free block (the largest with
+// flag 0x200, from the top with 0x100), aligns the result (alignment from the class, 0x400 selects
+// its second alignment), returns a large enough remainder to the free list and retries while the
+// allocation failure callback asks for it. Then the entry points MEM_allocalign, MEM_alloc and
+// MEM_allocz forward to it, the latter two with no alignment; the final flag is true except in
+// MEM_allocz (its meaning is not established). The parameter names are inferred. REAL memory
+// allocation from a memory class. The block found on the free list is aligned (from the bottom, or
+// from the top with flag 0x100) and any large enough remainder goes back on the free list as a new
+// block.
+#include "game/REALMemory.h"
 
 extern "C" {
 extern int mb_default;
@@ -56,7 +26,7 @@ void FREE_remove(MEMBLOCK*);
 void FREE_add(MEMCLASS*, MEMBLOCK*);
 
 int MEM_tailsize(const char* name, int flags) {
-    return memclass[flags & 0x3f]->field30;
+    return memclass[flags & 0x3f]->tailsize;
 }
 
 static void* MEM_allocaligna(const char* name, int size, int align, int offset, int flags, bool clear) {
@@ -83,24 +53,24 @@ static void* MEM_allocaligna(const char* name, int size, int align, int offset, 
         retry = 0;
         if (cls->locked)
             MUTEX_lock(cls->mutex);
-        classalign = cls->field28 - 1;
+        classalign = cls->align - 1;
         if (align == 0)
-            alignmask = (flags & 0x400 ? cls->alignment : cls->field28) - 1;
+            alignmask = (flags & MB_ALIGN2 ? cls->align2 : cls->align) - 1;
         else
             alignmask = align - 1;
         needed = size + MEM_tailsize(name, flags) < 8 ? 8 : size + MEM_tailsize(name, flags);
         total = needed + 16 + alignmask;
-        if (flags & 0x200)
-            block = FREE_findlargest(cls, total, flags & 0x100);
+        if (flags & MB_LARGEST)
+            block = FREE_findlargest(cls, total, flags & MB_FROMTOP);
         else
-            block = FREE_find(cls, total, flags & 0x100);
+            block = FREE_find(cls, total, flags & MB_FROMTOP);
         if (block) {
             blocksize = block->size;
             rest = 0;
             FREE_remove(block);
             next = block->next;
             prev = block->prev;
-            if (flags & 0x100) {
+            if (flags & MB_FROMTOP) {
                 result = (char*)(((unsigned int)block + blocksize - needed + offset) & ~alignmask) - offset;
                 rest = block;
             } else {
@@ -110,7 +80,7 @@ static void* MEM_allocaligna(const char* name, int size, int align, int offset, 
             header->next = next;
             header->prev = prev;
             if (blocksize - total > classalign + 48) {
-                if (flags & 0x100) {
+                if (flags & MB_FROMTOP) {
                     rest->next->prev = header;
                     header->next = rest->next;
                     header->prev = rest;
@@ -128,7 +98,7 @@ static void* MEM_allocaligna(const char* name, int size, int align, int offset, 
                 header->next->prev = header;
                 header->prev->next = header;
             }
-            MEM_initblock(header, 0, size, cls->field30, flags, header->prev, header->next);
+            MEM_initblock(header, 0, size, cls->tailsize, flags, header->prev, header->next);
         } else if (MEM_allocfailcallback) {
             retry = MEM_allocfailcallback(0, size, flags);
         }

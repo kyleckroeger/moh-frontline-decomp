@@ -1,16 +1,7 @@
-// FONT_create/FONT_destroy: forward to the current font driver's hooks. The
-// driver record's layout is inferred from offsets.
-struct FONTDRIVER {
-    void* field0;
-    void* field4;
-    void* field8;
-    void (*create)(void*);
-    void (*destroy)(void*);
-};
+// FONT_create/FONT_destroy: forward to the current font driver's hooks.
+#include "game/FONTDRIVER.h"
 
 extern "C" {
-extern FONTDRIVER* FONTcurrentdriver;
-
 void* FONT_create(void* font) {
     if (FONTcurrentdriver->create)
         FONTcurrentdriver->create(font);

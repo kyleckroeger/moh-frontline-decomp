@@ -1,9 +1,5 @@
-// MEM_totalunused: the free bytes left in a memory class (the default class
-// when flags is 0). MEMCLASS is named by the mangled symbol; it is only used
-// through a pointer here.
-struct MEMCLASS;
-
-extern MEMCLASS* memclass[64];
+// MEM_totalunused: the free bytes left in a memory class (the default class when flags is 0).
+#include "game/REALMemory.h"
 
 extern "C" {
 extern int mb_default;

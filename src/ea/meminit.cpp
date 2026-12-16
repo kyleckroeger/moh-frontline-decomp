@@ -1,13 +1,6 @@
-// MEM_init: take the largest block the OS heap can give and make it the
-// default memory class, freeing everything again at exit (MEM_restore).
-// MEMCLASS is named by the mangled symbols; only the member at offset 88 is
-// used here, and its name is not original.
-struct MEMCLASS {
-    char header[88];
-    void* osblock;
-};
-
-extern MEMCLASS* memclass[64];
+// MEM_init: take the largest block the OS heap can give and make it the default memory class,
+// freeing everything again at exit (MEM_restore).
+#include "game/REALMemory.h"
 
 int iGC_GetMaxOsMemory(void);
 void iGC_InitMem(void);

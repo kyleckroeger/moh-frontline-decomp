@@ -1,12 +1,6 @@
 // REAL signals on an OS message queue with a single slot. The record's layout
 // is inferred from offsets.
-#include <dolphin/os.h>
-
-struct SIGNAL {
-    int field0;
-    OSMessageQueue queue;
-    void* message[1];
-};
+#include "game/REALThread.h"
 
 extern "C" {
 

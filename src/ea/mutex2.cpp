@@ -1,11 +1,6 @@
 // REAL mutexes on OS mutexes; destroying one poisons its first word. The
 // record's layout is inferred from offsets. OSMutex is the SDK's (dolphin/os.h).
-#include <dolphin/os.h>
-
-struct MUTEX {
-    int field0;
-    OSMutex mutex;
-};
+#include "game/REALThread.h"
 
 extern "C" {
 void MEM_fill(void*, int, int);

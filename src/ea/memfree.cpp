@@ -1,38 +1,7 @@
-// MEM_free, the whole file: frees a block, merging it with free neighbours on
-// both sides, and when the block before it is in use moves the freed block's
-// header down to just after that block's (aligned) data, then returns it to
-// the class's free list. MEMBLOCK and MEMCLASS are named by the mangled
-// symbols; their members are inferred from offsets as in memclass.cpp, and
-// the names are not original.
-struct MEMBLOCK {
-    unsigned short magic;
-    unsigned short flags;
-    int size;
-    MEMBLOCK* next;
-    MEMBLOCK* prev;
-    MEMBLOCK* freenext;
-    MEMBLOCK* freeprev;
-};
-
-struct MEMCLASS {
-    char name[8];
-    MEMBLOCK* low;
-    MEMBLOCK* high;
-    MEMBLOCK free;
-    int field28;
-    int alignment;
-    int field30;
-    int flags;
-    unsigned char locked;
-    int mutex[8];
-};
-
-#define MEM_ALIGN(x, a) (((x) + (a) - 1) & ~((a) - 1))
-
-static const int MB_FREE = 0x4000;
-static const int MB_FIXED = 0x8000;
-
-extern MEMCLASS* memclass[64];
+// MEM_free, the whole file: frees a block, merging it with free neighbours on both sides, and when
+// the block before it is in use moves the freed block's header down to just after that block's
+// (aligned) data, then returns it to the class's free list.
+#include "game/REALMemory.h"
 
 extern "C" {
 void MUTEX_lock(void*);
@@ -72,7 +41,7 @@ extern "C" int MEM_free(void* address) {
             int size = prev->size + tail < 8 ? 8 : prev->size + tail;
             int align;
             MEMBLOCK* moved;
-            align = mc->field28 - 1;
+            align = mc->align - 1;
             size += 16;
             size += align;
             moved = (MEMBLOCK*)((char*)prev + (size & ~align));

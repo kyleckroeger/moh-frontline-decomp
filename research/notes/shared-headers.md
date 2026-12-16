@@ -4365,3 +4365,19 @@ All five users exact. What decided the members:
   ...streamfileoffset are stored there. The sound number's ranges 0x4000, 0x8000 and 0xc000 select the patch, MIDI and stream players;
   nothing in the game sets the MIDI ones.
 - sndaems.period is 10, the ms between updates; component delays and times are divided by it.
+
+### REALMemory.h, REALThread.h, REALPrint.h, FILESYS.h, FILEHANDLE.h, FONTDRIVER.h: EA's REAL library
+
+All 28 users exact. What decided the members:
+
+- MEMCLASS is 92 bytes. Seven files gave it an eight-word mutex, meminit.cpp and memrestore.cpp an OS block at +88: a MUTEX is 28 bytes
+  (mutex2.cpp: a word and an OSMutex), so both fit. Its +0x30 is what MEM_tailsize returns.
+- The MB_ flags stay `static const int` in the header. As macros, MEMCLASS_create and FREE_add differ.
+- BPoolMan keeps its free list as a BList member: ARAM_NEW_pool and ARAM_alloc_node are only exact through a pointer to it.
+- HANDLE_def: filesys.cpp saw a big file's entry at +264, filedev.cpp the FILE or DVDFileInfo there. The type at +0 says which.
+- An operation's kind is the byte that FILESYS_completeop and iFILE_ExecCommand switch on; gFileDevice's third word is the priority limit
+  and the fourth the number queued.
+- hlafile.cpp called FILESYS_read as (file, buffer, position, ...), but filesys.cpp takes (handle, position, buffer, ...). Its request's
+  "buffer" started at 0 for a load and its "position" at the allocated buffer: the two names were swapped. avplayer.cpp and
+  world_object.cpp already declared ASYNCFILE_read and ASYNCFILE_release in the right order.
+- FONTnulldriver.draw takes a const FONTCHAR* (NULL_draw's mangled name).

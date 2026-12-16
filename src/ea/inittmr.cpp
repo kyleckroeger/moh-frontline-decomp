@@ -1,7 +1,6 @@
 // REAL timer set-up: a periodic OS alarm posts a message to the timer thread,
 // which runs the registered timer handlers.
-#include <dolphin/os.h>
-enum TIMERMSG {};
+#include "game/REALThread.h"
 
 extern "C" {
 void REAL_addexit(void (*)(void));
