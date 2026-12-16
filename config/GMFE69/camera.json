@@ -18,7 +18,7 @@
     "on",
     "-O4,p",
     "-inline",
-    "deferred",
+    "auto,deferred",
     "-pragma",
     "cats off",
     "-pragma",
@@ -52,7 +52,10 @@
       "size": 184,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 216
+      "linked_size": 224,
+      "stripped_objects": [
+        "@416"
+      ]
     },
     {
       "name": "extabindex",
@@ -60,7 +63,10 @@
       "size": 276,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 324
+      "linked_size": 336,
+      "stripped_objects": [
+        "@417"
+      ]
     },
     {
       "name": ".rodata",
@@ -80,6 +86,12 @@
       "name": ".sdata",
       "address": "0x8034dc50",
       "size": 48,
+      "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x8034fec8",
+      "size": 64,
       "type": 1
     }
   ],
@@ -361,7 +373,9 @@
     "tan": "0x80143868"
   },
   "undefined_in_discarded_code": [],
-  "discarded_functions": [],
+  "discarded_functions": [
+    "UpdateProjection__7CCameraFv"
+  ],
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
@@ -447,76 +461,5 @@
     "__dt__6CPlaneFv",
     "__vt__10ISceneNode",
     "__vt__16IMovingSceneNode"
-  ],
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 4,
-      "size": 8,
-      "address": "0x8034fecc"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 12,
-      "size": 4,
-      "address": "0x8034fed4"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 16,
-      "size": 8,
-      "address": "0x8034fed8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 24,
-      "size": 8,
-      "address": "0x8034fee0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 32,
-      "size": 4,
-      "address": "0x8034fee8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 36,
-      "size": 4,
-      "address": "0x8034feec"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 40,
-      "size": 4,
-      "address": "0x8034fef0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 44,
-      "size": 4,
-      "address": "0x8034fef4"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 48,
-      "size": 8,
-      "address": "0x8034fef8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 56,
-      "size": 4,
-      "address": "0x8034ff04"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 60,
-      "size": 4,
-      "address": "0x8034ff00"
-    }
   ]
 }

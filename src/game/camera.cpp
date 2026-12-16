@@ -12,10 +12,8 @@
 // Names from the mangled symbols and the vtable. UpdateWorldToCamera's local matrix is copy-constructed
 // from m_tm (the original has no class-init check there, so no default construction). Inferred:
 // CCamera's planes as a CFrustum member (below), NormalizeNormal, the draw-context and
-// sweep-extent views. The file compiles with RTTI on and '-inline deferred' (no auto): the
-// original numbers the RTTI records before every function's, and AttemptUpdate keeps its call
-// to UpdateWorldToCamera; the definitions are written last to first (the compiler emits them
-// in reverse).
+// sweep-extent views. The file compiles with RTTI on and '-inline auto,deferred'; the definitions are written last to
+// first (the compiler emits them in reverse).
 #include <math.h>
 extern "C" double tan(double);
 
@@ -75,6 +73,7 @@ public:
     virtual void SetBasis(CVector3, CVector3, CVector3);
     virtual void Orthonormalize();
     void UpdateWorldToCamera();
+    void UpdateProjection();
     void SetPerspective(float, float);
     bool IsPointVisible(CVector3, CDrawContext&) const;
 
@@ -129,13 +128,8 @@ void CCamera::BeginUpdate(float) {
 void CCamera::AttemptUpdate(float) {
     if (!m_flag141)
         UpdateWorldToCamera();
-    if (!m_projectionValid) {
-        if (m_perspective)
-            m_projection.Perspective(m_width, m_height, m_near, 100.0f * m_far);
-        else
-            m_projection.Orthographic(m_width, m_height, m_near, m_far);
-        m_projectionValid = true;
-    }
+    if (!m_projectionValid)
+        UpdateProjection();
     if (!m_flag143) {
         m_worldToScreen.Multiply(m_worldToCamera, m_projection);
         int i;
@@ -280,11 +274,15 @@ bool CCamera::IsPointVisible(CVector3, CDrawContext& context) const {
 void CCamera::UpdateWorldToCamera() {
     CMatrix m(m_tm);
     m.RotateZ(3.1415927f);
-    CVector3 right = m.right;
+    CVector3 right;
+    right = m.right;
     right *= -1.0f;
-    CVector3 forward = m.front;
-    CVector3 up = m.up;
-    CVector3 position = m.pos;
+    CVector3 forward;
+    forward = m.front;
+    CVector3 up;
+    up = m.up;
+    CVector3 position;
+    position = m.pos;
     m_worldToCamera.SetRight(CVector3(right.d.v[0], up.d.v[0], forward.d.v[0]));
     m_worldToCamera.SetFront(CVector3(right.d.v[1], up.d.v[1], forward.d.v[1]));
     m_worldToCamera.SetUp(CVector3(right.d.v[2], up.d.v[2], forward.d.v[2]));
@@ -294,6 +292,16 @@ void CCamera::UpdateWorldToCamera() {
     t.d.v[2] = -t.d.v[2];
     m_worldToCamera.SetPos(t);
     m_flag141 = true;
+}
+
+// Inferred: AttemptUpdate expands it; the original's constant 100.0f stands between the ones of CFrustum::Set and
+// UpdateWorldToCamera, where this function was compiled before the linker dropped it.
+void CCamera::UpdateProjection() {
+    if (m_perspective)
+        m_projection.Perspective(m_width, m_height, m_near, 100.0f * m_far);
+    else
+        m_projection.Orthographic(m_width, m_height, m_near, m_far);
+    m_projectionValid = true;
 }
 
 void CFrustum::Set(const CCamera& camera, CScreen& screen, CViewport&) {

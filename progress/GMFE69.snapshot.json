@@ -402,7 +402,7 @@
     "src/game/buddy.cpp": "e26c98bdae7876c2e2801410cf41e82f0e403b0b7e3467c5a247f274a5d0e6f8",
     "src/game/bullet.cpp": "7826489132661d5815af53aab26e87fd72a613a170111b7ea44f54c04243a169",
     "src/game/bulletfactory.cpp": "318c4c6de0ddab060f86be79ff6f166c7e271bf04e9281298a38f0a41500ba2e",
-    "src/game/camera.cpp": "8ed7644fb5ad3fae5fc0cafa903576ded44ca0698e95b7bed77fec5afd8f433c",
+    "src/game/camera.cpp": "da6ddd1ef7d35a9157eb4e0ee096b7da5091b129810bbf87429ea345d8b53eca",
     "src/game/capsule.cpp": "2423fb95cada556f722f558f9f633dab10342a893bc6f82ade2604f03df25d50",
     "src/game/cdbgeom.cpp": "cd4df16255d311fb714d096c9460bb5875142293b060a40833cd0957090760a1",
     "src/game/cdbobject.cpp": "916fb256932450a7b760723c227ccc9b43fe896c7ed73bd78ab5b0c9e13f5503",
@@ -1370,7 +1370,7 @@
     "config/GMFE69/buffer_io.json": "9a997068c0c387e86e9609ec66493e7caa8d98ea675676441eb2ff729f5d4186",
     "config/GMFE69/bullet.json": "ffca6d71d776577c24b037fdc75fe42a860dbf7baaa838d9e3de66ac2516c31d",
     "config/GMFE69/bulletfactory.json": "53ac9ab0a79748a28ac1339ff8ad5ffdbff85fd06ca251a2a2789934cd31a404",
-    "config/GMFE69/camera.json": "3c4ab14c8309162ff1c31fc37cba9abc4a3515bb334f7bddad08c25612ec0a9f",
+    "config/GMFE69/camera.json": "91d92c2641f4e364e8f0e528d95a60213066c58527ce6acfc9211a95dc661b89",
     "config/GMFE69/capsule.json": "02b7b555a9abd1b5eb379b0b598d3b4c80a69721a65ee273ac4d46124b6f67fe",
     "config/GMFE69/cdbgeom.json": "d49992a3bcd1e12041b81bd38a47f4e3286de88cdefd871280691adb7438fcdf",
     "config/GMFE69/cdbobject.json": "11869496773145b2a958323849d65debf1e078df21bafdd36bf950fd5194a926",
@@ -21792,7 +21792,7 @@
         "on",
         "-O4,p",
         "-inline",
-        "deferred",
+        "auto,deferred",
         "-pragma",
         "cats off",
         "-pragma",
@@ -21808,9 +21808,11 @@
         "on"
       ],
       "strip_unused": true,
-      "discarded_functions": [],
-      "object_sha256": "ac976778f9ab809b1c54c231816ddd7c41925a0efa40df1a576d3c737c1463c3",
-      "linked_sha256": "dcaf55def117c1e61c6807bf5c37b622351a11e978edb8914f7223740cc40ac2"
+      "discarded_functions": [
+        "UpdateProjection__7CCameraFv"
+      ],
+      "object_sha256": "b088f055f09dc93d47e7e1e90ea96324c3674e9d3801f603239948009c9103d5",
+      "linked_sha256": "36a57770256950d4992dfd947dc3786f1f63f7b15a9cbc36bfb05efcdad6a415"
     },
     {
       "id": "static_obj",
