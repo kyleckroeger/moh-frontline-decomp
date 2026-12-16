@@ -4291,3 +4291,21 @@ the members where two views disagreed:
 SNDDRV_getmastervoice and SNDPLATFORM_setdrylevel add the member's offset to the scaled index before the table's base. Plain
 `sndgs.voices[i].master` doesn't; any extra layer does (a cast, or an inline function returning the record's address). snddrv.c uses an
 inferred inline `voiceptr(index)`, like sst.c's `streamptr`.
+
+### SNDTypes.h and SNDStream.h: the sound library's records, the stream record
+
+SNDTypes.h: SNDPLAYOPTS (24 B), SNDSAMPLEFORMAT (4), SNDSAMPLEATTR (84), SNDSAMPLEDESC (20), SNDUSERDATAINFO (20), SNDTAGINFO, SNDLINKNODE/LIST,
+SINT64. SNDStream.h: SNDSTREAMCHANNEL (0x110), SNDSTREAMREQUEST, SSndStreamStatus, SSndStrmRequestStatus. All 34 users exact.
+
+- SNDPLAYOPTS: spktplay.c and stagpat.c store its members into the voice record and the driver calls, sst*.c set them from named functions
+  (SNDSTRM_lowpass and so on), splysdef.c gives the defaults. volume is signed (both readers sign-extend it), dryLevel is not. CSoundStream's
+  nested PlayOpts was the same type: no mangled name holds it, so m_play and gMusicOpts are SNDPLAYOPTS.
+- SNDSAMPLEATTR: SND_attrsetdef's record (SNDATTR) is this one: SNDI_patchtohdr passes it, 84 bytes. Its last two arrays are the patch's user
+  data (tag 20), which sst.c reports to the user-data clients: pathxSND.c and sst.c had other names for them. That report is sbadd.c's
+  SNDUSERDATAINFO with the request's handle in its fifth word, which settles the record's size (20 B).
+- A list node's own data follows SNDLINKNODE's next/prev, so a stream request derives from it (inferred name SNDSTREAMREQUEST); sst.c had
+  defined SNDLINKNODE itself as the request.
+- The stream's player and serial words are volatile and `external` is signed throughout: sst.c's unions of both readings weren't needed.
+- SINT64 is lo, hi (slinklst.c defines the functions); saemsbnk.c had them swapped, unseen because it only passes the value on.
+- SSndStreamStatus/SSndStrmRequestStatus are the game's mangled names (CSoundStream::GetStatus) for what SNDSTRM_status and
+  SNDSTRM_requeststatus fill in; pathxSND.c and saemsstr.c had views of the same records.

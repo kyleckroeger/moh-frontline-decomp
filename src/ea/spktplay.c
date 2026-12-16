@@ -17,6 +17,7 @@
    them, or loads them in source order). The patch header is game/SNDBank.h's. */
 #include "game/SNDBank.h"
 #include "game/SNDSystem.h"
+#include "game/SNDTypes.h"
 /* inferred: a packet as queued in a player */
 struct SNDPKTPLAYPACKET {
     int sequence;
@@ -81,46 +82,6 @@ int SNDPLATFORM_packetplaycreate(int, void*);
 void SNDPKTPLAYI_flushcallbackdata(void);
 void SNDMEMI_free(void*);
 void SNDPLATFORM_packetplaydestroy(int);
-
-/* inferred members */
-struct SNDSAMPLEFORMAT {
-    unsigned short rate;
-    unsigned char channels;
-    unsigned char type;
-};
-
-/* inferred members */
-struct SNDSAMPLEATTR {
-    short unknown00;
-    unsigned char unknown02;
-    unsigned char unknown03;
-    unsigned char unknown04;
-    unsigned char unknown05;
-    signed char unknown06;
-    unsigned char unknown07;
-    unsigned short unknown08;
-    unsigned short unknown0a;
-    unsigned short unknown0c[4];
-    void* buffer[4];
-};
-
-/* inferred members */
-struct SNDPLAYOPTS {
-    signed char unknown00;
-    unsigned char unknown01;
-    unsigned char unknown02[2];
-    unsigned char unknown04;
-    unsigned char unknown05;
-    unsigned char unknown06[2];
-    unsigned short unknown08;
-    unsigned char unknown0a[2];
-    unsigned short unknown0c;
-    unsigned short unknown0e;
-    unsigned char unknown10[2];
-    unsigned short unknown12;
-    unsigned short unknown14;
-    unsigned short unknown16;
-};
 
 int SNDI_validrendermode(int*, SNDIPATCHHEADER*);
 void SNDPLATFORM_getvoicerange(int, int*, int*);
@@ -201,7 +162,7 @@ extern "C" int SNDPKTPLAY_start(int index, SNDSAMPLEFORMAT* format, SNDSAMPLEATT
     mode = 0;
     player = sndpps.players[index];
     header.channels = format->channels;
-    header.rendermode = attr->unknown08;
+    header.rendermode = attr->rendermode;
     player->rate = format->rate;
     player->channels = format->channels;
     player->type = format->type;
@@ -230,24 +191,24 @@ extern "C" int SNDPKTPLAY_start(int index, SNDSAMPLEFORMAT* format, SNDSAMPLEATT
         player->primary = loudestvoice(sndgs.voices, slot, format->channels);
         voice = &sndgs.voices[slot];
         voice->baseAzimuth = 0;
-        voice->azimuth = opts->unknown08;
+        voice->azimuth = opts->azimuth;
         voice->bank = -1;
-        voice->detune = attr->unknown00;
-        voice->pitchMult = opts->unknown0c;
+        voice->detune = attr->detune;
+        voice->pitchMult = opts->pitchMult;
         voice->fadeRate = 0;
-        voice->volume = opts->unknown00 << 16;
+        voice->volume = opts->volume << 16;
         voice->envRate = 0;
         voice->envTime = 0x7FFFFFFF;
         voice->envLevel = 0x7F0000;
-        voice->soundVolume = attr->unknown03;
-        voice->pitchWheel = opts->unknown01;
+        voice->soundVolume = attr->volume;
+        voice->pitchWheel = opts->pitchWheel;
         voice->envStages = 1;
         voice->envStage = 0;
         voice->unknown52 = 0;
-        voice->fxSend = attr->unknown05;
-        voice->dryLevel = opts->unknown04;
-        voice->fxLevel[0] = opts->unknown05;
-        voice->wheelRange = attr->unknown06 * 100;
+        voice->fxSend = attr->fxSend;
+        voice->dryLevel = opts->dryLevel;
+        voice->fxLevel[0] = opts->fxLevel;
+        voice->wheelRange = attr->wheelRange * 100;
         voice->patchKey = 0;
         voice->lastOfPatch = 0;
         voice->envelope = 0;
@@ -256,7 +217,7 @@ extern "C" int SNDPKTPLAY_start(int index, SNDSAMPLEFORMAT* format, SNDSAMPLEATT
         voice->volLfo = 0;
         voice->pitchLfo = 0;
         for (i = 0; i < format->channels; i++)
-            voice->azimuths[i] = attr->unknown0c[i];
+            voice->azimuths[i] = attr->azimuths[i];
         voice->loopEnd = -1;
         voice->length = 0;
         voice->rate = format->rate;
@@ -267,7 +228,7 @@ extern "C" int SNDPKTPLAY_start(int index, SNDSAMPLEFORMAT* format, SNDSAMPLEATT
         iSNDcalcpitch(slot);
         iSNDcalcvol(slot);
         SNDI_calcfxlevel(0, slot);
-        result = SNDPLATFORM_packetplay(index, slot, opts->unknown0e, opts->unknown12, opts->unknown14, opts->unknown16, format, attr->buffer);
+        result = SNDPLATFORM_packetplay(index, slot, opts->timeMult, opts->unknown12, opts->lowpass, opts->highpass, format, attr->buffer);
         if (result >= 0)
             break;
         for (i = 0; i < channels; i++)

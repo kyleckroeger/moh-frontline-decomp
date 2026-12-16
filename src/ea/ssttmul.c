@@ -1,14 +1,14 @@
-// SNDSTRM_timemult: store a stream's time multiplier and apply it to its voice. The
-// record's layout is not known; it is accessed through inferred offsets.
-char* SNDSTRMI_getstreamptr(int);
+// SNDSTRM_timemult: store a stream's time multiplier and apply it to its voice.
+#include "game/SNDStream.h"
+
 extern "C" int SNDCTRL_timemult(int, int);
 
 extern "C" int SNDSTRM_timemult(int stream, int multiplier) {
-    char* record = SNDSTRMI_getstreamptr(stream);
+    SNDSTREAMCHANNEL* record = SNDSTRMI_getstreamptr(stream);
 
     if (!record)
         return -8;
-    *(short*)(record + 210) = multiplier;
-    SNDCTRL_timemult(*(int*)(record + 4), multiplier);
+    record->opts.timeMult = multiplier;
+    SNDCTRL_timemult(record->voice, multiplier);
     return 0;
 }

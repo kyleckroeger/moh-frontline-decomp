@@ -1,8 +1,8 @@
-// SNDSTRM_createtap: create a stream (tap mode).
-struct SNDPLAYOPTS;
+// SNDSTRM_createtap: create a stream on the caller's file stream (tap mode).
+#include "game/SNDTypes.h"
 
 int SNDSTRMI_create(SNDPLAYOPTS*, int, int, void*, int, int, int);
 
-extern "C" int SNDSTRM_createtap(int arg0, SNDPLAYOPTS* opts, int arg2, int arg3, void* buffer, int size) {
-    return SNDSTRMI_create(opts, arg2, arg3, buffer, size, arg0, 1);
+extern "C" int SNDSTRM_createtap(int handle, SNDPLAYOPTS* opts, int requests, int packets, void* buffer, int size) {
+    return SNDSTRMI_create(opts, requests, packets, buffer, size, handle, 1);
 }

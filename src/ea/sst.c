@@ -9,79 +9,23 @@
 // SNDSTRMI_isheld reports whether the current request is still held for prebuffering;
 // SNDSTRMI_service, for each stream with queued requests, restarts a stalled player once it has
 // drained, and unless the stream is held reads up to the player's free space (or 10) chunks,
-// parsing data and header chunks. SNDSTREAMCHANNEL, SNDSAMPLEFORMAT, SNDSAMPLEATTR, SNDSAMPLEDESC,
-// SNDLINKNODE, SNDLINKLIST, STREAMCHUNKHDR and TAGGEDPATCH are named by the mangled symbols; their
-// members, the stream records and sndss are inferred views. SNDSTRMI_create takes a free stream
-// slot, lays the stream record, its request nodes, the packet player's memory and the stream buffer
-// out in the caller's memory, creates the packet player and (unless an external stream handle is
-// given) the stream, and registers the service client with the first stream; the packet pointer
-// passing through the 'created' local is an inferred form that reproduces the original's register
-// use. Then queuing a request on a stream (a file or a memory block given to the stream layer, or
-// an external stream handle, taken from the stream's free request list with a new serial number in
-// the upper bits of its handle), and the public SNDSTRM_create, SNDSTRM_destroy, SNDSTRM_queuefile
-// and SNDSTRM_purge; stream lookup goes through an inline range check of the stream index.
-// SNDPLAYOPTS is named by the mangled symbols. Where the two halves of the file read a member with
-// different types or volatility (the packet player, the serial word, the external flag), the stream
-// record has an anonymous union of both views.
+// parsing data and header chunks. SNDSTRMI_create takes a free stream slot, lays the stream record,
+// its request nodes, the packet player's memory and the stream buffer out in the caller's memory,
+// creates the packet player and (unless an external stream handle is given) the stream, and
+// registers the service client with the first stream; the packet pointer passing through the
+// 'created' local is an inferred form that reproduces the original's register use. Then queuing a
+// request on a stream (a file or a memory block given to the stream layer, or an external stream
+// handle, taken from the stream's free request list with a new serial number in the upper bits of
+// its handle), and the public SNDSTRM_create, SNDSTRM_destroy, SNDSTRM_queuefile and SNDSTRM_purge;
+// stream lookup goes through an inline range check of the stream index.
+#include "game/SNDStream.h"
 #include "game/SNDSystem.h"
 
 extern "C" {
-void* sndss[32] __attribute__((aligned(32)));
+SNDSTREAMCHANNEL* sndss[32] __attribute__((aligned(32)));
 }
 
-struct TAGGEDPATCH;
-
-/* inferred members */
-struct SNDPLAYOPTS {
-    unsigned char unknown00;
-    unsigned char unknown01;
-    unsigned char unknown02;
-    unsigned char unknown03;
-    unsigned char unknown04;
-    unsigned char unknown05;
-    unsigned short unknown06;
-    unsigned short unknown08;
-    short unknown0a;
-    unsigned short unknown0c;
-    unsigned short unknown0e;
-    unsigned short unknown10;
-    unsigned short unknown12;
-    unsigned short unknown14;
-    unsigned short unknown16;
-};
 struct STREAMCHUNKHDR;
-
-/* inferred members */
-struct SNDSAMPLEFORMAT {
-    unsigned short rate;
-    unsigned char channels;
-    unsigned char type;
-};
-
-/* inferred members */
-struct SNDSAMPLEATTR {
-    short unknown00;
-    unsigned char unknown02;
-    unsigned char unknown03;
-    unsigned char unknown04;
-    unsigned char unknown05;
-    unsigned char unknown06;
-    unsigned char unknown07;
-    unsigned short unknown08;
-    unsigned short unknown0a;
-    int unknown0c[2];
-    void* buffer[4];
-    int size[4];
-    unsigned int event[4];
-    int eventData[4];
-};
-
-/* inferred: filled in by the patch conversion, starting with the sample's
-   frame count */
-struct SNDSAMPLEDESC {
-    unsigned int frames;
-    unsigned char unknown04[16];
-};
 
 void SNDI_patchtohdr(void*, TAGGEDPATCH*, SNDSAMPLEFORMAT*, SNDSAMPLEATTR*, SNDSAMPLEDESC*);
 
@@ -141,7 +85,7 @@ int SNDSTRMI_destroyall(void) {
     return 0;
 }
 
-void* SNDSTRMI_getstreamptr(int handle) {
+SNDSTREAMCHANNEL* SNDSTRMI_getstreamptr(int handle) {
     if (handle >= sndgs.opts.packetPlayers || handle < 0)
         return 0;
     return sndss[handle];
@@ -150,73 +94,18 @@ void* SNDSTRMI_getstreamptr(int handle) {
 void SNDSTRMI_releasecallback(void* data, void*) {
     unsigned char* chunk = *(unsigned char**)((char*)data - 4);
 
-    STREAM_release(*(int*)sndss[(unsigned char)*(int*)chunk], chunk);
+    STREAM_release(sndss[(unsigned char)*(int*)chunk]->handle, chunk);
 }
 
-/* inferred: a queued stream request, linked by its first fields (the frame
-   count left and the hold time are volatile: the original rereads them
-   after comparing them) */
-struct SNDLINKNODE {
-    SNDLINKNODE* next;
-    unsigned char unknown04[4];
-    int request;
-    int handle;
-    unsigned int rate;
-    unsigned int done;
-    unsigned int total;
-    volatile unsigned int left;
-    volatile int hold;
-    unsigned char started;
-};
-
-/* inferred: a list of request nodes */
-struct SNDLINKLIST {
-    SNDLINKNODE* head;
-    SNDLINKNODE* tail;
-    int count;
-};
-
-/* the stream record: named by the mangled symbols, members inferred */
-struct SNDSTREAMCHANNEL {
-    int handle;
-    int voice;
-    union {
-        volatile int player;
-        int packetPlayer;
-    };
-    union {
-        int unknown0c;
-        volatile int serial;
-    };
-    signed char state;
-    union {
-        unsigned char external;
-        signed char externalStream;
-    };
-    unsigned char unknown012[2];
-    SNDSAMPLEFORMAT format;
-    SNDSAMPLEFORMAT newFormat;
-    SNDSAMPLEATTR attr;
-    SNDSAMPLEATTR newAttr;
-    SNDPLAYOPTS opts;
-    unsigned char filter[16];
-    void* filterSet;
-    unsigned char unknown0f0[4];
-    SNDLINKLIST active;
-    SNDLINKLIST finished;
-    SNDLINKNODE* current;
-};
-
-SNDLINKNODE* SNDSTRMI_getrequestptr(int);
 void SNDLINKI_remove(SNDLINKLIST*, SNDLINKNODE*);
 void SNDLINKI_push(SNDLINKLIST*, SNDLINKNODE*);
 void SNDLINKI_init(SNDLINKLIST*);
 void iSNDserveraddclient(void (*)(void));
 
 /* inferred: moves a request to the stream's finished list */
-static inline void finishrequest(SNDLINKNODE* request) {
-    SNDSTREAMCHANNEL* stream = (SNDSTREAMCHANNEL*)sndss[request->handle & 0xFF];
-    SNDLINKNODE* node = SNDSTRMI_getrequestptr(request->handle);
+static inline void finishrequest(SNDSTREAMREQUEST* request) {
+    SNDSTREAMCHANNEL* stream = sndss[request->handle & 0xFF];
+    SNDSTREAMREQUEST* node = SNDSTRMI_getrequestptr(request->handle);
 
     SNDLINKI_remove(&stream->active, node);
     SNDLINKI_push(&stream->finished, node);
@@ -230,7 +119,7 @@ void SNDSTRMI_framescallback(int, int frames, void* data) {
     int count = 0;
 
     for (;;) {
-        SNDLINKNODE* request = stream->active.head;
+        SNDSTREAMREQUEST* request = (SNDSTREAMREQUEST*)stream->active.head;
 
         if (++count > 200) {
             finishrequest(request);
@@ -251,39 +140,30 @@ void SNDSTRMI_framescallback(int, int frames, void* data) {
     }
 }
 
-/* inferred: the notification passed to the registered callbacks */
-struct SNDSTREAMEVENT {
-    int type;
-    int event;
-    int data;
-    int unknown0c;
-    int handle;
-};
-
 int SNDSTRMI_parseheader(int index, STREAMCHUNKHDR* chunk) {
-    SNDSTREAMCHANNEL* stream = (SNDSTREAMCHANNEL*)sndss[index];
-    SNDLINKNODE* request;
+    SNDSTREAMCHANNEL* stream = sndss[index];
+    SNDSTREAMREQUEST* request;
     SNDSAMPLEDESC desc;
-    SNDSTREAMEVENT event;
+    SNDUSERDATAINFO event;
     int i;
     int j;
 
     if (!stream->current)
-        stream->current = stream->active.head;
+        stream->current = (SNDSTREAMREQUEST*)stream->active.head;
     else
-        stream->current = stream->current->next;
+        stream->current = (SNDSTREAMREQUEST*)stream->current->next;
     request = stream->current;
     SNDI_patchtohdr(0, (TAGGEDPATCH*)((char*)chunk + 8), &stream->newFormat, &stream->newAttr, &desc);
     request->total = desc.frames;
     request->started = 0;
     i = 0;
-    while (stream->newAttr.event[i]) {
-        event.type = 3;
-        event.event = stream->newAttr.event[i];
-        event.data = stream->newAttr.eventData[i];
+    while (stream->newAttr.userdata[i]) {
+        event.event = 3;
+        event.data = stream->newAttr.userdata[i];
+        event.size = stream->newAttr.userdatasize[i];
         event.handle = request->handle;
-        stream->newAttr.event[i] = 0;
-        stream->newAttr.eventData[i] = 0;
+        stream->newAttr.userdata[i] = 0;
+        stream->newAttr.userdatasize[i] = 0;
         i++;
         for (j = 0; j < sndgs.userdataclients; j++)
             sndgs.userdataclient[j](&event);
@@ -322,7 +202,7 @@ struct SNDSTREAMPACKET {
 
 void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, STREAMCHUNKHDR* chunk) {
     SNDSTREAMPACKET packet;
-    SNDLINKNODE* request;
+    SNDSTREAMREQUEST* request;
     int i;
     int* offsets = (int*)((char*)chunk + 12);
     unsigned char* base;
@@ -345,7 +225,7 @@ void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, STREAMCHUNKHDR* chunk) {
 }
 
 int SNDSTRMI_isheld(SNDSTREAMCHANNEL* stream) {
-    SNDLINKNODE* request = stream->current;
+    SNDSTREAMREQUEST* request = stream->current;
     unsigned int buffered;
 
     if (!request)
@@ -378,7 +258,7 @@ int SNDSTRMI_isheld(SNDSTREAMCHANNEL* stream) {
 /* inferred: hands a chunk to the data or header parser (or releases an
    unknown one); false when a header was parsed */
 static inline int parsechunk(int index, STREAMCHUNKHDR* chunk) {
-    SNDSTREAMCHANNEL* stream = (SNDSTREAMCHANNEL*)sndss[index];
+    SNDSTREAMCHANNEL* stream = sndss[index];
 
     if (*(int*)chunk == 0x5343446C) {
         SNDSTRMI_parsedata(stream, chunk);
@@ -400,7 +280,7 @@ void SNDSTRMI_service(void) {
 
     SNDSYS_entercritical();
     for (i = 0; i < sndgs.opts.packetPlayers; i++) {
-        stream = (SNDSTREAMCHANNEL*)sndss[i];
+        stream = sndss[i];
         if (!stream || !stream->active.count)
             continue;
         if (stream->state == 2) {
@@ -435,7 +315,7 @@ void SNDSTRMI_service(void) {
     SNDSYS_leavecritical();
 }
 
-int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int players, void* memory, int size, int handle,
+int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int packetCount, void* memory, int size, int handle,
                     int external) {
     int count;
     int i;
@@ -458,9 +338,9 @@ found:
     size -= sizeof(SNDSTREAMCHANNEL);
     memory = (unsigned char*)memory + sizeof(SNDSTREAMCHANNEL);
     memset(stream, 0, sizeof(SNDSTREAMCHANNEL));
-    created = (unsigned char*)memory + requests * sizeof(SNDLINKNODE);
-    size -= requests * sizeof(SNDLINKNODE);
-    overhead = SNDPKTPLAY_overhead(players);
+    created = (unsigned char*)memory + requests * sizeof(SNDSTREAMREQUEST);
+    size -= requests * sizeof(SNDSTREAMREQUEST);
+    overhead = SNDPKTPLAY_overhead(packetCount);
     packets = (unsigned char*)created;
     buffer = (unsigned char*)created + overhead;
     size -= overhead;
@@ -468,10 +348,10 @@ found:
     SNDLINKI_init(&stream->finished);
     for (i = 0; i < requests; i++) {
         SNDLINKI_push(&stream->finished, (SNDLINKNODE*)memory);
-        memory = (unsigned char*)memory + sizeof(SNDLINKNODE);
+        memory = (unsigned char*)memory + sizeof(SNDSTREAMREQUEST);
     }
     stream->player = SNDPKTPLAY_create(SNDSTRMI_releasecallback, SNDSTRMI_framescallback, stream, packets,
-                                       SNDPKTPLAY_overhead(players));
+                                       SNDPKTPLAY_overhead(packetCount));
     if (stream->player < 0)
         return stream->player;
     if (external) {
@@ -487,7 +367,7 @@ found:
         stream->external = 0;
         SNDSTRM_setgreedylevel(stream->handle, STREAM_buffersize(stream->handle) / 3);
     }
-    stream->unknown0c = count = 0;
+    stream->serial = count = 0;
     stream->voice = -1;
     stream->opts = *opts;
     for (i = 0; i < sndgs.opts.packetPlayers; i++) {
@@ -504,10 +384,7 @@ found:
     return index;
 }
 
-// SNDSTRMI_queue and the stream functions after it are not reconstructed.
-
 SNDLINKNODE* SNDLINKI_pop(SNDLINKLIST*);
-void SNDLINKI_push(SNDLINKLIST*, SNDLINKNODE*);
 void SNDLINKI_pushtail(SNDLINKLIST*, SNDLINKNODE*);
 void SNDMEMI_free(void*);
 void iSNDserverremoveclient(void (*)(void));
@@ -515,23 +392,17 @@ void SNDSTRMI_service(void);
 int SNDSTRMI_create(SNDPLAYOPTS*, int, int, void*, int, int, int);
 
 extern "C" {
-void* memset(void*, int, unsigned long);
-void SNDSYS_entercritical(void);
-void SNDSYS_leavecritical(void);
 int STREAM_queuefile(int, const char*, int, int);
 int STREAM_queuemem(int, void*, int, int);
 void STREAM_destroy(int);
 void STREAM_kill(int);
-void SNDPKTPLAY_stop(int);
-void SNDPKTPLAY_destroy(int);
-int SNDSTRM_purge(int);
 }
 
 /* inferred: the stream an index names, or null */
 static inline SNDSTREAMCHANNEL* streamptr(int index) {
     if (index >= sndgs.opts.packetPlayers || index < 0)
         return 0;
-    return (SNDSTREAMCHANNEL*)sndss[index];
+    return sndss[index];
 }
 
 /* inferred: the number of streams in use */
@@ -548,7 +419,7 @@ static inline int streamcount(void) {
 
 int SNDSTRMI_queue(int index, int user, char* data, int size, int type) {
     SNDSTREAMCHANNEL* stream = streamptr(index);
-    SNDLINKNODE* node;
+    SNDSTREAMREQUEST* node;
     int handle;
     int result;
 
@@ -565,8 +436,8 @@ int SNDSTRMI_queue(int index, int user, char* data, int size, int type) {
     if (!handle)
         return -1;
     SNDSYS_entercritical();
-    node = SNDLINKI_pop(&stream->finished);
-    memset(node, 0, sizeof(SNDLINKNODE));
+    node = (SNDSTREAMREQUEST*)SNDLINKI_pop(&stream->finished);
+    memset(node, 0, sizeof(SNDSTREAMREQUEST));
     SNDLINKI_pushtail(&stream->active, node);
     node->request = handle;
     stream->serial += 256;
@@ -579,8 +450,8 @@ int SNDSTRMI_queue(int index, int user, char* data, int size, int type) {
     return result;
 }
 
-extern "C" int SNDSTRM_create(SNDPLAYOPTS* opts, int requests, int players, void* memory, int size) {
-    return SNDSTRMI_create(opts, requests, players, memory, size, 0, 0);
+extern "C" int SNDSTRM_create(SNDPLAYOPTS* opts, int requests, int packetCount, void* memory, int size) {
+    return SNDSTRMI_create(opts, requests, packetCount, memory, size, 0, 0);
 }
 
 extern "C" int SNDSTRM_destroy(int index) {
@@ -593,10 +464,10 @@ extern "C" int SNDSTRM_destroy(int index) {
         iSNDserverremoveclient(SNDSTRMI_service);
         sndgs.destroystreams = 0;
     }
-    SNDPKTPLAY_destroy(stream->packetPlayer);
+    SNDPKTPLAY_destroy(stream->player);
     {
         int handle = stream->handle;
-        int external = stream->externalStream;
+        int external = stream->external;
 
         sndss[index] = 0;
         if (!external)
@@ -611,7 +482,7 @@ extern "C" int SNDSTRM_queuefile(int index, int user, char* name, int size) {
 
 extern "C" int SNDSTRM_purge(int index) {
     SNDSTREAMCHANNEL* stream;
-    SNDLINKNODE* node;
+    SNDSTREAMREQUEST* node;
     int i;
 
     SNDSYS_entercritical();
@@ -621,16 +492,16 @@ extern "C" int SNDSTRM_purge(int index) {
         return -8;
     }
     if (stream->voice >= 0)
-        SNDPKTPLAY_stop(stream->packetPlayer);
+        SNDPKTPLAY_stop(stream->player);
     stream->voice = -1;
-    if (!stream->externalStream)
+    if (!stream->external)
         STREAM_kill(stream->handle);
     if (stream->newAttr.buffer[0]) {
         for (i = 0; i < stream->newFormat.channels; i++)
             SNDMEMI_free(stream->newAttr.buffer[i]);
     }
     do {
-        node = SNDLINKI_pop(&stream->active);
+        node = (SNDSTREAMREQUEST*)SNDLINKI_pop(&stream->active);
         if (node)
             SNDLINKI_push(&stream->finished, node);
     } while (node);

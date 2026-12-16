@@ -10,6 +10,7 @@
 #include "game/GameAddr.h"
 #include "game/SNDBank.h"
 #include "game/SNDSystem.h"
+#include "game/SNDTypes.h"
 #include <dolphin/os.h>
 #include <dolphin/ar.h>
 #include <dolphin/arq.h>
@@ -18,7 +19,6 @@
 #include <dolphin/ai.h>
 
 struct CHANPUB;
-struct SNDSAMPLEFORMAT;
 struct SNDFILTERDEF;
 
 /* inferred: a driver channel record (48 bytes): its start offset, packet
@@ -1032,11 +1032,6 @@ int SNDPLATFORM_packetplaycreate(int index, void* memory) {
 // for each channel clear the staging area, flush it and queue its DMA to the channel's ARAM buffer
 // (through a free DMA request slot), then set the AX sample-rate converter. The DMA helpers are
 // inferred.
-/* inferred: the sample format */
-struct SNDSAMPLEFORMAT {
-    unsigned short rate;
-    unsigned char channels;
-};
 extern void (*MIXplayinitfn)(int, int, int, int, int, void*, int, int, int, int, int, int, int);
 extern void (*MIXplayfn)(int);
 

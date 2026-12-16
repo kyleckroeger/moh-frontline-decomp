@@ -1,19 +1,9 @@
 // SNDbankadd: register a bank whose header is in memory, download its sample data to sound memory
 // in 4 KB pieces and resolve its patches; and the user-data callback run for each timbre of a
-// patch. The struct names come from the mangled symbols.
+// patch.
 #include "game/SNDBank.h"
 #include "game/SNDSystem.h"
-
-struct TAGGEDPATCH;
-
-// Passed to the user-data clients. Only the first three members are set
-// here; its size is not known (20 to 32 bytes give the original frame).
-struct SNDUSERDATAINFO {
-    int event;
-    unsigned char* data;
-    int size;
-    int field0C[2];
-};
+#include "game/SNDTypes.h"
 
 extern "C" {
 int SNDbankremove(int);

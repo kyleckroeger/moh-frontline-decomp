@@ -2,18 +2,10 @@
 // 128..167 keep their last value and data pointer (with the defaults below); tag 20 also appends a
 // (data, length) pair, tags 152..155 set four (data, length) pairs, tag 254 ends the timbre (the
 // result is 1). The header is then filled from the tags; sndgs.pan gives each channel's azimuth,
-// plus tags 156..159. SNDIPATCHHEADER and SNDTAGINFO are named by the mangled symbols; the header
-// (game/SNDBank.h) and the tag meanings are inferred.
+// plus tags 156..159. The tag meanings are inferred.
 #include "game/SNDBank.h"
 #include "game/SNDSystem.h"
-
-struct SNDTAGINFO {
-    unsigned char* p;
-    int tag;
-    int value;
-    unsigned char* data;
-    unsigned int length;
-};
+#include "game/SNDTypes.h"
 
 int snddefaultenvelope[2] = {0x7fffffff, 0x7f}; /* the default envelope */
 int SNDI_gettag(SNDTAGINFO*);

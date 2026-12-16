@@ -1,52 +1,15 @@
 // SNDI_patchtohdr (the whole of spat2hdr.c): converts a tagged patch into a sample format,
 // attributes and description. The three records are cleared and given their defaults (24000 Hz, one
-// channel, seven-bit samples, flags 0x200), then the patch's tags are read: format (rate, channels,
-// bits), attribute bytes, four copied data blocks (allocated and copied, with their lengths), up to
-// four extra blocks, the description's sample addresses, a loop table and per-channel pan offsets.
-// Finally, for each channel from the last, the pan comes from the sound globals' speaker table plus
-// its offset (no offset in two-channel output on a two-speaker platform), the address is rebased on
-// the bank for absolute or unflagged samples, and looped samples take their addresses from the loop
-// table. The functions and SNDTAGINFO, TAGGEDPATCH, SNDSAMPLEFORMAT, SNDSAMPLEATTR and
-// SNDSAMPLEDESC are named by the mangled symbols; the record members and the tag numbers' meanings
-// are inferred. The offsets' zero initialiser is the file's .rodata.
+// channel, type 7, render mode 0x200), then the patch's tags are read: format (rate, channels,
+// type), attribute bytes, four copied data blocks (allocated and copied, with their lengths), up to
+// four user-data blocks, the description's sample addresses, a loop table and per-channel pan
+// offsets. Finally, for each channel from the last, the azimuth comes from the sound globals'
+// speaker table plus its offset (no offset in two-channel output on a two-speaker platform), the
+// address is rebased on the bank for absolute or unflagged samples, and looped samples take their
+// addresses from the loop table. The tag numbers' meanings are inferred. The offsets' zero
+// initialiser is the file's .rodata.
 #include "game/SNDSystem.h"
-
-struct SNDTAGINFO {
-    unsigned char* p;
-    int tag;
-    int value;
-    unsigned char* data;
-    unsigned int length;
-};
-
-struct TAGGEDPATCH;
-
-struct SNDSAMPLEFORMAT {
-    unsigned short rate;
-    unsigned char channels;
-    unsigned char bits;
-};
-
-struct SNDSAMPLEATTR {
-    unsigned char field00[2];
-    unsigned char field02;
-    unsigned char field03[2];
-    unsigned char field05;
-    unsigned char field06;
-    unsigned char field07;
-    unsigned short flags;
-    unsigned char field0a[2];
-    unsigned short pan[4];
-    void* data[4];
-    unsigned int length[4];
-    unsigned char* extra[4];
-    unsigned int extraLength[4];
-};
-
-struct SNDSAMPLEDESC {
-    int field00;
-    int address[4];
-};
+#include "game/SNDTypes.h"
 
 extern "C" {
 void* memset(void*, int, unsigned long);
@@ -72,11 +35,11 @@ void SNDI_patchtohdr(void* bank, TAGGEDPATCH* patch, SNDSAMPLEFORMAT* format, SN
     info.p = (unsigned char*)patch + 4;
     format->rate = 24000;
     format->channels = 1;
-    format->bits = 7;
-    desc->field00 = 0;
+    format->type = 7;
+    desc->frames = 0;
     while (SNDI_gettag(&info)) {
         if (info.tag == 160)
-            format->bits = info.value;
+            format->type = info.value;
         else if (info.tag == 156)
             offsets[0] = info.value;
         else if (info.tag == 157)
@@ -86,37 +49,37 @@ void SNDI_patchtohdr(void* bank, TAGGEDPATCH* patch, SNDSAMPLEFORMAT* format, SN
         else if (info.tag == 159)
             offsets[3] = info.value;
         else if (info.tag == 152) {
-            attr->data[0] = SNDMEMI_allocz(info.length);
-            SNDI_memcpy(attr->data[0], info.data, info.length);
-            attr->length[0] = info.length;
+            attr->buffer[0] = SNDMEMI_allocz(info.length);
+            SNDI_memcpy(attr->buffer[0], info.data, info.length);
+            attr->size[0] = info.length;
         } else if (info.tag == 153) {
-            attr->data[1] = SNDMEMI_allocz(info.length);
-            SNDI_memcpy(attr->data[1], info.data, info.length);
-            attr->length[1] = info.length;
+            attr->buffer[1] = SNDMEMI_allocz(info.length);
+            SNDI_memcpy(attr->buffer[1], info.data, info.length);
+            attr->size[1] = info.length;
         } else if (info.tag == 154) {
-            attr->data[2] = SNDMEMI_allocz(info.length);
-            SNDI_memcpy(attr->data[2], info.data, info.length);
-            attr->length[2] = info.length;
+            attr->buffer[2] = SNDMEMI_allocz(info.length);
+            SNDI_memcpy(attr->buffer[2], info.data, info.length);
+            attr->size[2] = info.length;
         } else if (info.tag == 155) {
-            attr->data[3] = SNDMEMI_allocz(info.length);
-            SNDI_memcpy(attr->data[3], info.data, info.length);
-            attr->length[3] = info.length;
+            attr->buffer[3] = SNDMEMI_allocz(info.length);
+            SNDI_memcpy(attr->buffer[3], info.data, info.length);
+            attr->size[3] = info.length;
         } else if (info.tag == 128)
-            attr->field07 = info.value;
+            attr->unknown07 = info.value;
         else if (info.tag == 130)
             format->channels = info.value;
         else if (info.tag == 132)
             format->rate = info.value;
         else if (info.tag == 133)
-            desc->field00 = info.value;
+            desc->frames = info.value;
         else if (info.tag == 138)
             loop = (int*)info.data;
         else if (info.tag == 19)
-            attr->field05 = info.value;
+            attr->fxSend = info.value;
         else if (info.tag == 10)
-            attr->field06 = info.value;
+            attr->wheelRange = info.value;
         else if (info.tag == 6)
-            attr->field02 = info.value;
+            attr->priority = info.value;
         else if (info.tag == 140)
             flags = info.value;
         else if (info.tag == 136)
@@ -128,19 +91,19 @@ void SNDI_patchtohdr(void* bank, TAGGEDPATCH* patch, SNDSAMPLEFORMAT* format, SN
         else if (info.tag == 149)
             desc->address[3] = info.value;
         else if (info.tag == 20) {
-            attr->extra[extra] = info.data;
-            attr->extraLength[extra] = info.length;
+            attr->userdata[extra] = info.data;
+            attr->userdatasize[extra] = info.length;
             extra++;
         }
     }
-    attr->flags = flags;
+    attr->rendermode = flags;
     for (i = format->channels - 1; i >= 0; i--) {
         if (sndgs.opts.speakers == 2 && format->channels == 2)
             offsets[i] = 0;
-        attr->pan[i] = sndgs.pan[format->channels - 1][i] + offsets[i];
-        if ((attr->flags & 20) || !attr->flags)
+        attr->azimuths[i] = sndgs.pan[format->channels - 1][i] + offsets[i];
+        if ((attr->rendermode & 20) || !attr->rendermode)
             desc->address[i] = (int)bank + desc->address[i];
-        if ((attr->flags & 776) && loop) {
+        if ((attr->rendermode & 776) && loop) {
             if (i == 0)
                 desc->address[i] = loop[0];
             else

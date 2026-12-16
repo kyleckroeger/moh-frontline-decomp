@@ -8,34 +8,15 @@
    uses, parses the patch's timbres and starts every timbre whose volume and key ranges hold the
    play options (one random detune for the whole patch), drops the voices that are already over,
    tags the remaining voices with the patch key and marks the last one; when a timbre fails or
-   nothing is left the started voices are stopped. The functions and
-   SNDIPATCHHEADER/SNDPLAYOPTS/TAGGEDPATCH are named by the mangled symbols; their members are
-   inferred. Locals are declared in the order that gives the original's registers; in
-   SNDBANKI_playpatch one function-level 'i' serves the key search, the voice tagging and the stop
-   loops (the tagging loop's 'i = 0' re-assigns it, so the compiler shares that zero with the stored
-   0, as in the original). */
+   nothing is left the started voices are stopped. Locals are declared in the order that gives the
+   original's registers; in SNDBANKI_playpatch one function-level 'i' serves the key search, the
+   voice tagging and the stop loops (the tagging loop's 'i = 0' re-assigns it, so the compiler
+   shares that zero with the stored 0, as in the original). */
 #include "game/SNDBank.h"
 #include "game/SNDSystem.h"
+#include "game/SNDTypes.h"
 
 struct TAGGEDPATCH;
-
-struct SNDPLAYOPTS {
-    signed char field00;
-    signed char field01;
-    signed char key;
-    signed char volume;
-    unsigned char field04;
-    signed char field05;
-    unsigned char unknown0006[2];
-    unsigned short field08;
-    short field0a;
-    unsigned short field0c;
-    unsigned short field0e;
-    unsigned char unknown0010[2];
-    unsigned short field12;
-    unsigned short field14;
-    unsigned short field16;
-};
 
 int SNDI_validrendermode(int*, SNDIPATCHHEADER*);
 void SNDPLATFORM_getvoicerange(int, int*, int*);
@@ -49,7 +30,7 @@ void iSNDcalcvol(int);
 int SNDPLATFORM_playtimbre(SNDIPATCHHEADER*, void*, int, int, int, int, int);
 void SNDVOICEI_free(int);
 
-int SNDBANKI_playtimbre(int handle, int bank, void* data, SNDPLAYOPTS* options, SNDIPATCHHEADER* header, int key,
+int SNDBANKI_playtimbre(int bank, int patch, void* data, SNDPLAYOPTS* options, SNDIPATCHHEADER* header, int key,
                         int volume, int detune) {
     int iter;
     int low;
@@ -59,16 +40,16 @@ int SNDBANKI_playtimbre(int handle, int bank, void* data, SNDPLAYOPTS* options, 
     int start;
     SNDVOICEVIEW* v;
     int voice;
-    int field01;
-    int field05;
+    int pitchWheel;
+    int fxLevel;
     int pan;
     int level;
     int i;
     result = -9;
-    start = options->field00;
+    start = options->volume;
     start <<= 16;
-    field01 = options->field01;
-    field05 = options->field05;
+    pitchWheel = options->pitchWheel;
+    fxLevel = options->fxLevel;
     iter = 0;
     while (1) {
         mode = SNDI_validrendermode(&iter, header);
@@ -106,7 +87,7 @@ int SNDBANKI_playtimbre(int handle, int bank, void* data, SNDPLAYOPTS* options, 
                 level = 0;
             v->soundVolume = level * volume / 127;
             v->wheelRange = header->wheelRange * 100;
-            v->pitchWheel = field01;
+            v->pitchWheel = pitchWheel;
             v->envelope = header->envelope;
             v->envLevel = header->envelopeLevel << 16;
             v->envStage = 0;
@@ -129,14 +110,14 @@ int SNDBANKI_playtimbre(int handle, int bank, void* data, SNDPLAYOPTS* options, 
                 v->pitchLfoPhase = iSNDrandom() % header->pitchLfoLength;
             else
                 v->pitchLfoPhase = 0;
-            v->timeMult = options->field0e;
-            v->pitchMult = options->field0c;
+            v->timeMult = options->timeMult;
+            v->pitchMult = options->pitchMult;
             v->pitch = 0;
             iSNDcalcpitch(voice);
-            v->bank = handle;
-            v->patch = bank;
-            v->azimuth = v->baseAzimuth + options->field08;
-            v->elevation = options->field0a;
+            v->bank = bank;
+            v->patch = patch;
+            v->azimuth = v->baseAzimuth + options->azimuth;
+            v->elevation = options->elevation;
             v->loopEnd = header->loopEnd;
             v->length = header->length;
             v->rate = header->rate;
@@ -145,13 +126,13 @@ int SNDBANKI_playtimbre(int handle, int bank, void* data, SNDPLAYOPTS* options, 
             v->rendermode = mode;
             for (i = 0; i < header->channels; i++)
                 v->azimuths[i] = header->azimuths[i];
-            v->dryLevel = options->field04;
+            v->dryLevel = options->dryLevel;
             v->fxSend = header->fxSend;
-            v->fxLevel[0] = field05;
+            v->fxLevel[0] = fxLevel;
             SNDI_calcfxlevel(0, voice);
             iSNDcalcvol(voice);
-            if (SNDPLATFORM_playtimbre(header, data, voice, options->field0e, options->field12, options->field14,
-                                       options->field16) < 0) {
+            if (SNDPLATFORM_playtimbre(header, data, voice, options->timeMult, options->unknown12, options->lowpass,
+                                       options->highpass) < 0) {
                 for (i = 0; i < header->channels; i++)
                     SNDVOICEI_free(sndgs.voices[voice].channels[i]);
                 result = -9;
@@ -168,7 +149,7 @@ extern "C" int SNDover(int);
 extern "C" void SNDstop(int);
 int SNDVOICEI_get(int);
 
-int SNDBANKI_playpatch(void* data, TAGGEDPATCH* patch, int handle, int bank, SNDPLAYOPTS* options) {
+int SNDBANKI_playpatch(void* data, TAGGEDPATCH* patch, int bank, int index, SNDPLAYOPTS* options) {
     int* out;
     unsigned char patchKey;
     int* h;
@@ -191,7 +172,7 @@ int SNDBANKI_playpatch(void* data, TAGGEDPATCH* patch, int handle, int bank, SND
     if (!data)
         data = patch;
     key = options->key;
-    volume = options->volume;
+    volume = options->velocity;
     p = (char*)patch + 4;
     static unsigned char freekey = 0;
     gs = &sndgs;
@@ -219,7 +200,7 @@ retry:
             randomized = 1;
         }
         if (volume >= header.lowVelocity && volume <= header.highVelocity && key >= header.lowKey && key <= header.highKey) {
-            result = SNDBANKI_playtimbre(handle, bank, data, options, &header, key, volume, detune);
+            result = SNDBANKI_playtimbre(bank, index, data, options, &header, key, volume, detune);
             if (result < 0)
                 goto stop;
             *out++ = result;

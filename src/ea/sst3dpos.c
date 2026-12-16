@@ -1,16 +1,15 @@
-// SNDSTRM_3dpos: store a stream's 3D position (azimuth and distance) and
-// apply it to its voice. The record's layout is not known; it is accessed
-// through inferred offsets.
-char* SNDSTRMI_getstreamptr(int);
+// SNDSTRM_3dpos: store a stream's 3D position (azimuth and elevation) and apply it to its voice.
+#include "game/SNDStream.h"
+
 extern "C" int SND3dpos(int, int, int);
 
-extern "C" int SNDSTRM_3dpos(int stream, int azimuth, int distance) {
-    char* record = SNDSTRMI_getstreamptr(stream);
+extern "C" int SNDSTRM_3dpos(int stream, int azimuth, int elevation) {
+    SNDSTREAMCHANNEL* record = SNDSTRMI_getstreamptr(stream);
 
     if (!record)
         return -8;
-    *(short*)(record + 204) = azimuth;
-    *(short*)(record + 206) = distance;
-    SND3dpos(*(int*)(record + 4), azimuth, distance);
+    record->opts.azimuth = azimuth;
+    record->opts.elevation = elevation;
+    SND3dpos(record->voice, azimuth, elevation);
     return 0;
 }

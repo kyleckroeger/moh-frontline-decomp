@@ -1,16 +1,6 @@
-// Doubly linked lists with head, tail and count, and (at the end of the file)
-// unsigned 64-bit multiply/divide helpers. SNDLINKLIST and SNDLINKNODE
-// are named by the mangled symbols; their members are inferred from offsets.
-struct SNDLINKNODE {
-    SNDLINKNODE* next;
-    SNDLINKNODE* prev;
-};
-
-struct SNDLINKLIST {
-    SNDLINKNODE* head;
-    SNDLINKNODE* tail;
-    int count;
-};
+// Doubly linked lists with head, tail and count, and (at the end of the file) unsigned 64-bit
+// multiply/divide helpers.
+#include "game/SNDTypes.h"
 
 void SNDLINKI_init(SNDLINKLIST* list) {
     list->head = 0;
@@ -70,11 +60,6 @@ void SNDLINKI_remove(SNDLINKLIST* list, SNDLINKNODE* node) {
 // 16-bit partial products and a 64/32 shift-subtract division (the high word
 // must be below the divisor). SINT64 is named by the mangled symbols; its
 // low/high word order is inferred from the stores.
-struct SINT64 {
-    unsigned int lo;
-    unsigned int hi;
-};
-
 SINT64 iSNDmulu64(unsigned int a, unsigned int b) {
     SINT64 result;
     unsigned int carry;

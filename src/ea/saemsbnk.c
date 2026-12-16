@@ -3,9 +3,9 @@
    time and, from bank version 9, dry inputs), stops it on a zero input, and while playing reports
    the time remaining and the current position in milliseconds (64-bit arithmetic for large frame
    counts) and applies the inputs that changed to the voice; SNDAEMS_linkbank installs it in
-   sndaems. sndaems, AEMSCOMPDYNAMICPLAYER, SINT64 and the functions are named by their symbols; the
-   player, definition, and play settings views (fields named by use) and the clamp helper are
-   inferred, following saemsstr.c. */
+   sndaems. sndaems, AEMSCOMPDYNAMICPLAYER and the functions are named by their symbols; the player
+   and definition views (fields named by use) and the clamp helper are inferred, following
+   saemsstr.c. */
 #include "game/GamePtr32.h"
 
 struct AEMSCOMPDYNAMICPLAYER {
@@ -31,29 +31,9 @@ struct AEMSCOMPDYNAMICPLAYER {
     unsigned short dry;
 };
 
-struct SNDPLAYOPTS {
-    unsigned char volume;
-    unsigned char unknown01[3];
-    unsigned char dry;
-    unsigned char fx;
-    short unknown06;
-    short azimuth;
-    short elevation;
-    unsigned short pitch;
-    unsigned short time;
-    short unknown10;
-    short unknown12;
-    unsigned short lowpass;
-    unsigned short highpass;
-};
-
-struct SINT64 {
-    unsigned int hi;
-    unsigned int lo;
-};
-
 #include "game/AEMSModuleBank.h"
 #include "game/SNDSystem.h"
+#include "game/SNDTypes.h"
 
 extern "C" {
 int SNDplaysetdef(SNDPLAYOPTS*);
@@ -98,7 +78,7 @@ void SNDAEMSI_updateplayerbank(AEMSCOMPDYNAMICPLAYER* player) {
                 player->sound = def->table->sounds[index];
                 SNDplaysetdef(&opts);
                 player->pitch = AEMS_CLAMP(player->in[0], 0, 0xFFFF);
-                opts.pitch = player->pitch;
+                opts.pitchMult = player->pitch;
                 player->volume = AEMS_CLAMP(player->in[2], 0, 32767);
                 opts.volume = player->volume >> 8;
                 player->azimuth = player->in[3];
@@ -106,16 +86,16 @@ void SNDAEMSI_updateplayerbank(AEMSCOMPDYNAMICPLAYER* player) {
                 player->elevation = AEMS_CLAMP(player->in[4], -16384, 16383);
                 opts.elevation = player->elevation;
                 player->fx = AEMS_CLAMP(player->in[5], 0, 32767);
-                opts.fx = player->fx >> 8;
+                opts.fxLevel = player->fx >> 8;
                 player->lowpass = AEMS_CLAMP(player->in[8], 0, 0xFFFF);
                 opts.lowpass = player->lowpass;
                 player->highpass = AEMS_CLAMP(player->in[9], 0, 0xFFFF);
                 opts.highpass = player->highpass;
                 player->time = AEMS_CLAMP(player->in[1], 0, 0xFFFF);
-                opts.time = player->time;
+                opts.timeMult = player->time;
                 if (def->bank->version >= 9) {
                     player->dry = AEMS_CLAMP(player->in[10], 0, 32767);
-                    opts.dry = player->dry >> 8;
+                    opts.dryLevel = player->dry >> 8;
                 }
                 player->handle = SNDBANK_play(def->bank->info->soundBank, player->sound & 0x3FFF, &opts);
                 if (player->handle >= 0) {

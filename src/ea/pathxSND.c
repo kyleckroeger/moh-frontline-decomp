@@ -1,30 +1,13 @@
-// pathxSND.c: EA's path (track) player, the whole file in one unit, compiled as C++ ('-lang
-// c++') with '-inline auto', exceptions on (every function has an exception record), lmw/stmw
-// on and read-only strings (PATHX_createtrack's strings sit in .rodata and .sdata2; no other
-// function has a string), in image order: PATHX_stop, pause, volume, modifyhold, queuefile;
-// endservice, initservice, status, statusall, timeremaining; readyfornewrequest, getvolume,
-// destroytrack; createtrack; overheadtrack, milliseconds; the sync task and the fade.
-// pathService, pathTimer, pathabortmsg, pathprintf, pathxinfo and SNDPLAYOPTS are named by the
-// symbols; the track record (one view: the parts' names for each word, anonymous unions where
-// two parts name a word differently), the queue, node and status records, the play options'
-// members and the parameter meanings are inferred.
-struct SNDPLAYOPTS {
-    signed char volume;
-    unsigned char byte1;
-    unsigned char byte2;
-    unsigned char byte3;
-    unsigned char byte4;
-    unsigned char byte5;
-    unsigned short short6;
-    unsigned short short8;
-    short shortA;
-    unsigned short savedPitch;
-    unsigned short shortE;
-    unsigned short short10;
-    unsigned short short12;
-    unsigned short short14;
-    unsigned short short16;
-};
+// pathxSND.c: EA's path (track) player, the whole file in one unit, compiled as C++ ('-lang c++')
+// with '-inline auto', exceptions on (every function has an exception record), lmw/stmw on and
+// read-only strings (PATHX_createtrack's strings sit in .rodata and .sdata2; no other function has
+// a string), in image order: PATHX_stop, pause, volume, modifyhold, queuefile; endservice,
+// initservice, status, statusall, timeremaining; readyfornewrequest, getvolume, destroytrack;
+// createtrack; overheadtrack, milliseconds; the sync task and the fade. pathService, pathTimer,
+// pathabortmsg, pathprintf, pathxinfo are named by the symbols; the track record (one view: the
+// parts' names for each word, anonymous unions where two parts name a word differently), the queue,
+// node and status records, and the parameter meanings are inferred.
+#include "game/SNDStream.h"
 
 /* inferred: a queued request (its tag - the request's length for a sound bank's status -,
    handle and a value) */
@@ -82,27 +65,6 @@ struct PathxTrackView {
     };
 };
 
-struct PathxFormatView {
-    unsigned short rate;
-    unsigned short unknown02;
-};
-
-struct PathxRequestStatusView {
-    int state;
-    int value04;
-    int value08;
-    int value0c;
-};
-
-struct PathxDescView {
-    unsigned int samples;
-    int unknown04[4];
-};
-
-struct PathxAttrView {
-    int unknown00[21];
-};
-
 PathxTrackView* pathxinfo[24];
 extern "C" int SNDSTRM_modifyhold(int, int);
 extern "C" void PATHX_statusall(int);
@@ -110,7 +72,7 @@ extern "C" void SNDSYS_entercritical(void);
 extern "C" void SNDSYS_leavecritical(void);
 extern "C" void SNDvol(int, int);
 extern "C" void SNDSTRM_vol(int, int);
-extern "C" int SNDBANK_play(int, int, signed char*);
+extern "C" int SNDBANK_play(int, int, SNDPLAYOPTS*);
 extern "C" void SNDSTRM_purge(int);
 extern "C" int SNDSTRM_queuemem(int, void*, void*, int);
 extern "C" int SNDSTRM_queuefile(int, void*, int, int);
@@ -128,10 +90,10 @@ extern "C" void SYNCTASK_add(int (*)(int, int), int, int);
 extern "C" void SYNCTASK_del(int (*)(int, int));
 extern "C" void REAL_abortmessage(const char*, ...);
 extern "C" int printf(const char*, ...);
-extern "C" int SNDSTRM_status(int, int*);
-extern "C" void SNDSTRM_requeststatus(int, PathxRequestStatusView*);
+extern "C" int SNDSTRM_status(int, SSndStreamStatus*);
+extern "C" void SNDSTRM_requeststatus(int, SSndStrmRequestStatus*);
 extern "C" int SNDSTRM_getprogvol(int);
-extern "C" int SNDBANK_patchinfo(int, int, PathxFormatView*, PathxAttrView*, PathxDescView*);
+extern "C" int SNDBANK_patchinfo(int, int, SNDSAMPLEFORMAT*, SNDSAMPLEATTR*, SNDSAMPLEDESC*);
 extern "C" int SNDtimeremaining(int);
 extern "C" int SNDCTRL_getprogvol(int);
 extern "C" void SNDSTRM_destroy(int);
@@ -173,7 +135,7 @@ extern "C" int PATHX_pause(int track, char pause) {
 
     if (pause) {
         pitch = 0;
-        info->pitch = info->opts.savedPitch;
+        info->pitch = info->opts.pitchMult;
     } else {
         pitch = info->pitch;
     }
@@ -236,7 +198,7 @@ extern "C" int PATHX_queuefile(int track, void* file, int offset, int size, int 
             start = 0;
         info->value04 = size + start - 1;
         SNDSYS_entercritical();
-        result = SNDBANK_play(info->stream, info->value04, &info->opts.volume);
+        result = SNDBANK_play(info->stream, info->value04, &info->opts);
         SNDSYS_leavecritical();
         info->queue->handle = result;
         info->queue->tag = tag;
@@ -316,11 +278,11 @@ extern "C" void PATHX_statusall(int flag) {
     int position1;
     int remaining;
     PathxTrackView* info;
-    PathxFormatView format;
-    int status[3];
-    PathxRequestStatusView request;
-    PathxDescView desc;
-    PathxAttrView attr;
+    SNDSAMPLEFORMAT format;
+    SSndStreamStatus status;
+    SSndStrmRequestStatus request;
+    SNDSAMPLEDESC desc;
+    SNDSAMPLEATTR attr;
 
     SNDSYS_entercritical();
     for (i = 0; i < 24; i++) {
@@ -348,7 +310,7 @@ extern "C" void PATHX_statusall(int flag) {
                             goto done;
                         }
                         position2 = remaining * 10;
-                        position1 = (int)(1000.0f * ((float)desc.samples / (float)format.rate)) - position2;
+                        position1 = (int)(1000.0f * ((float)desc.frames / (float)format.rate)) - position2;
                     }
                     info->queue->value08 = position2;
                     info->played = info->queue->tag;
@@ -356,33 +318,33 @@ extern "C" void PATHX_statusall(int flag) {
                     info->state50 = info->queue->handle;
                 }
             } else {
-                error = SNDSTRM_status(info->stream, status);
+                error = SNDSTRM_status(info->stream, &status);
                 info->played = 0;
-                if (status[0] >= info->queueCount)
+                if (status.m_requests >= info->queueCount)
                     info->ready = 0;
                 for (j = 0; j < info->queueCount; j++) {
                     info->queue[j].value08 = 0;
                     if (info->queue[j].handle < 0)
                         continue;
                     SNDSTRM_requeststatus(info->queue[j].handle, &request);
-                    switch (request.state) {
+                    switch (request.m_state) {
                     case 1:
                         info->queue[j].value08 = info->queue[j].tag;
                         info->total += info->queue[j].tag;
-                        info->played += request.value0c;
+                        info->played += request.m_buffered;
                         info->ready = 0;
                         info->state50 = info->queue[j].handle;
                         break;
                     case 0:
                     case 2:
-                        position1 = request.value04;
-                        position2 = request.value08;
+                        position1 = request.m_played;
+                        position2 = request.m_remaining;
                         if (!position1 && !position2)
                             position1 = position2 = info->queue[j].tag;
                         info->queue[j].value08 = position2;
                         info->total += position2;
-                        info->played += request.value0c;
-                        if (request.value0c < request.value08)
+                        info->played += request.m_buffered;
+                        if (request.m_buffered < request.m_remaining)
                             info->ready = 0;
                         info->state50 = info->queue[j].handle;
                         break;

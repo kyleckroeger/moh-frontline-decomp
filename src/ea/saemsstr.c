@@ -49,6 +49,7 @@ struct AEMSCOMPDYNAMICPLAYER {
 };
 
 #include "game/AEMSModuleBank.h"
+#include "game/SNDStream.h"
 
 /* inferred: the request a stream status record carries (player, stream id,
    file, start and loop offsets, state) */
@@ -59,14 +60,6 @@ struct AEMSSTREAMREQUESTVIEW {
     int start;
     int loop;
     unsigned char state;
-};
-
-/* inferred: a stream request's status as SNDSTRM_requeststatus reports it */
-struct STREAMREQUESTVIEW {
-    int state;
-    int unknown04;
-    int unknown08;
-    int unknown0c;
 };
 
 struct AEMSSTREAMSTATUS {
@@ -94,12 +87,6 @@ struct SNDAEMSVIEW {
     unsigned char unknown28[28];
 };
 
-/* inferred: the default play settings SNDplaysetdef fills (its size is
-   bounded by SNDAEMS_streaminit's frame) */
-struct PLAYOPTSVIEW {
-    unsigned char unknown00[24];
-};
-
 extern SNDAEMSVIEW sndaems;
 
 extern "C" {
@@ -107,7 +94,7 @@ void SNDSYS_entercritical();
 void SNDSYS_leavecritical();
 void SNDSTRM_destroy(int);
 void SNDSTRM_purge(int);
-void SNDSTRM_requeststatus(int, STREAMREQUESTVIEW*);
+void SNDSTRM_requeststatus(int, SSndStrmRequestStatus*);
 void SNDSTRM_pitchmult(int, int);
 void SNDSTRM_vol(int, int);
 void SNDSTRM_3dpos(int, int, int);
@@ -130,13 +117,13 @@ extern "C" int SNDAEMS_streamrestore();
 void* SNDMEMI_allocz(int);
 void iSNDserveraddclient(void (*)());
 extern "C" {
-void SNDplaysetdef(PLAYOPTSVIEW*);
-int SNDSTRM_create(PLAYOPTSVIEW*, int, int, char*, int);
+void SNDplaysetdef(SNDPLAYOPTS*);
+int SNDSTRM_create(SNDPLAYOPTS*, int, int, char*, int);
 int SNDSTRM_overhead(int, int);
 }
 
 extern "C" int SNDAEMS_streaminit(char* memory, int size, int count) {
-    PLAYOPTSVIEW opts;
+    SNDPLAYOPTS opts;
     int i;
     AEMSSTREAMSTATUS* status;
     int chunk;
@@ -248,8 +235,8 @@ void SNDAEMSI_streamdying(AEMSSTREAMSTATUS* status) {
 }
 
 void SNDAEMSI_streamupdatestatus(AEMSCOMPDYNAMICPLAYER* player) {
-    STREAMREQUESTVIEW current;
-    STREAMREQUESTVIEW queued = {0};
+    SSndStrmRequestStatus current;
+    SSndStrmRequestStatus queued = {0};
     AEMSSTREAMSTATUS* status = 0;
     int i;
 
@@ -277,7 +264,7 @@ void SNDAEMSI_streamupdatestatus(AEMSCOMPDYNAMICPLAYER* player) {
     SNDSTRM_requeststatus(player->handle, &current);
     if (player->queued >= 0)
         SNDSTRM_requeststatus(player->queued, &queued);
-    if (current.state == 3) {
+    if (current.m_state == 3) {
         player->out = 0;
         player->unknown14 = 0;
         player->unknown18 = 0;
@@ -288,19 +275,19 @@ void SNDAEMSI_streamupdatestatus(AEMSCOMPDYNAMICPLAYER* player) {
         player->request = 0;
         SNDSTRM_purge(player->stream);
         player->stream = -1;
-    } else if (current.state == 2) {
+    } else if (current.m_state == 2) {
         player->out = 1;
         if (player->request && status->request.state == 3) {
             status->request.state = 2;
         } else {
-            player->unknown14 = current.unknown08;
-            player->unknown18 = current.unknown04;
+            player->unknown14 = current.m_remaining;
+            player->unknown18 = current.m_played;
         }
-    } else if (current.state == 0 || current.state == 1) {
+    } else if (current.m_state == 0 || current.m_state == 1) {
         player->out = 1;
         player->unknown14 = 0x7FFFFFFF;
-        if (player->request && player->queued >= 0 && queued.state == 2)
-            player->unknown18 = queued.unknown04;
+        if (player->request && player->queued >= 0 && queued.m_state == 2)
+            player->unknown18 = queued.m_played;
         else
             player->unknown18 = 0;
     }

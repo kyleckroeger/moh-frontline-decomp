@@ -28,7 +28,7 @@ int PATH_jump(unsigned int, int, int);
 void* PATH_destroy(int);
 int PATH_addmapfile(void*);
 int PATH_overheadtrack(int, int);
-int PATH_createtrack(unsigned int, int, char*, int, CSoundStream::PlayOpts*, int, int, void*, int);
+int PATH_createtrack(unsigned int, int, char*, int, SNDPLAYOPTS*, int, int, void*, int);
 extern int (*SNDAEMS_beginevent)(int*);
 extern int (*SNDAEMS_endevent)(int, int*);
 extern int (*SNDAEMS_setglobal)(int, int);
@@ -58,9 +58,9 @@ int SNDSTRM_status(int, SSndStreamStatus*);
 int SNDSTRM_vol(int, int);
 int SNDSTRM_purge(int);
 int SNDSTRM_queuefile(int, int, const char*, int);
-void SNDplaysetdef(CSoundStream::PlayOpts*);
+void SNDplaysetdef(SNDPLAYOPTS*);
 int SNDSTRM_overhead(int, int);
-int SNDSTRM_create(CSoundStream::PlayOpts*, int, int, void*, int);
+int SNDSTRM_create(SNDPLAYOPTS*, int, int, void*, int);
 void SNDSTRM_destroy(int);
 int SNDmastervol(int);
 void MEM_free(void*);
@@ -224,7 +224,7 @@ static void* gAEMSBank[8];
 static char gAEMSStreamBuf[0x32000];
 static char g_AEMSOneShotStreamBuf[0xc800];
 static char g_AEMSOneShotMem[0x70800];
-CSoundStream::PlayOpts gMusicOpts;
+SNDPLAYOPTS gMusicOpts;
 
 void EndianSwap(SOUND_MULTISUBTITLEDATA& data) {
     ChangeEndian(data.id);
@@ -402,7 +402,7 @@ void SoundSetMode(ESoundMode mode) {
 CSoundStream::CSoundStream(int channels, int buffers) {
     m_stream = -1;
     m_overhead = 0;
-    CSoundStream::PlayOpts* play = &m_play;
+    SNDPLAYOPTS* play = &m_play;
     SNDplaysetdef(play);
     int size = SNDSTRM_overhead(channels, buffers);
     m_overhead = DWI_alloc("SoundStream overhead", size + 0x19000, 1024);
@@ -965,7 +965,7 @@ static void LoadMusicTrack(char* map, char* music) {
     if (!gMusicBuf)
         err("Can't alloc music streaming buffer of size %d", gMusicBufSize);
     SNDplaysetdef(&gMusicOpts);
-    gMusicOpts.m_unknown08 = 0;
+    gMusicOpts.azimuth = 0;
     gMusicOpts.volume = 127.0f * g_musicVolume;
     sprintf(file, "%s", music);
     gMusicHandle = PATH_createtrack(0x1000000 << gMusicProjectID | 0x10000000, 0, file, 750, &gMusicOpts, 2, 100,

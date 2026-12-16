@@ -1,14 +1,7 @@
-// SNDI_gettag: read the next tag of a sound header tag stream (252 = padding,
-// 253/254 = markers without data, 255 = end). Small values (up to 4 bytes)
-// are decoded; data points at the tag's payload. SNDTAGINFO is named by the
-// mangled symbol; its members are inferred from offsets.
-struct SNDTAGINFO {
-    unsigned char* p;
-    int tag;
-    int value;
-    unsigned char* data;
-    unsigned int length;
-};
+// SNDI_gettag: read the next tag of a sound header tag stream (252 = padding, 253/254 = markers
+// without data, 255 = end). Small values (up to 4 bytes) are decoded; data points at the tag's
+// payload.
+#include "game/SNDTypes.h"
 
 int SNDI_getb(void*, int);
 

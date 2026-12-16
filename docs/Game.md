@@ -473,25 +473,25 @@ establish a type, the source comments say so.
 | `sbpatinf.c` | 1 | 228 | `0x80159870`: SNDBANK_patchinfo: describe a bank patch's sample format, attributes and data, dropping the per-channel buffers that the header conversion allocates. The struct names come from the mangled symbols. |
 | `sbplay.c` | 1 | 176 | `0x8015a628`: SNDBANK_play: play a patch of a loaded bank. BANKVER5, TAGGEDPATCH and SNDPLAYOPTS are named by the mangled symbols. |
 | `spktctoh.c` | 1 | 148 | `0x8015b0a8`: SNDPKTPLAYI_voicetopackethandle: the packet player that owns a voice, or -1. sndgs and sndpps layouts are not known; their fields are read through inferred offsets. |
-| `sstgetrp.c` | 1 | 108 | `0x8015c188`: SNDSTRMI_getrequestptr: find a queued request by id in its stream's request list (the stream index is the id's low byte). Records are accessed through inferred offsets. |
+| `sstgetrp.c` | 1 | 108 | `0x8015c188`: SNDSTRMI_getrequestptr: find a queued request by id in its stream's request list (the stream index is the id's low byte). |
 | `sstovrhd.c` | 2 | 148 | `0x8015c1f4`: Memory needed by a stream (40 bytes per channel plus 272), its packet player, and (non-tap streams) its file stream. |
-| `sststat.c` | 1 | 244 | `0x8015c288`: SNDSTRM_status: a stream's state, current request and buffered time (ms, from the packet player or, when that is empty, the file stream). Records are accessed through inferred offsets. |
-| `sstrstat.c` | 1 | 308 | `0x8015c37c`: SNDSTRM_requeststatus: a queued request's state (0 idle, 1 queued, 2 playing, 3 unknown) and its positions in milliseconds. Records are accessed through inferred offsets; SINT64 is named by the mangled symbols. |
+| `sststat.c` | 1 | 244 | `0x8015c288`: SNDSTRM_status: a stream's state, current request and buffered time (ms, from the packet player or, when that is empty, the file stream). |
+| `sstrstat.c` | 1 | 308 | `0x8015c37c`: SNDSTRM_requeststatus: a queued request's state (0 nothing read yet, 1 queued, 2 current, 3 unknown) and its positions in milliseconds. |
 | `ssthold.c` | 1 | 104 | `0x8015c4b0`: SNDSTRM_modifyhold: change a queued stream request's hold value. The request's layout is not known; it is accessed through an inferred offset. |
 | `sstqreqi.c` | 1 | 44 | `0x8015c518`: SNDSTRM_queuerequestid: queue stream data by request id. |
 | `sstqmem.c` | 1 | 44 | `0x8015c544`: SNDSTRM_queuemem: queue stream data that is already in memory. |
 | `sstcrtap.c` | 1 | 64 | `0x8015c570`: SNDSTRM_createtap: create a stream (tap mode). |
-| `sstvol.c` | 1 | 80 | `0x8015c5b0`: SNDSTRM_vol: store a stream's volume and apply it to its voice. The record's layout is not known; it is accessed through inferred offsets. |
-| `sstautov.c` | 1 | 116 | `0x8015c600`: SNDSTRM_autovol: store a stream's volume and fade it on its voice (the time is given in tenths). The record's layout is not known; it is accessed through inferred offsets. |
-| `sstgetpv.c` | 1 | 80 | `0x8015c674`: SNDSTRM_getprogvol: a stream's program volume, from its voice or else the value stored in the stream record. The record's layout is not known; it is read through inferred offsets. |
-| `sst3dpos.c` | 1 | 100 | `0x8015c6c4`: SNDSTRM_3dpos: store a stream's 3D position (azimuth and distance) and apply it to its voice. The record's layout is not known; it is accessed through inferred offsets. |
-| `sstpmult.c` | 1 | 80 | `0x8015c728`: SNDSTRM_pitchmult: store a stream's pitch multiplier and apply it to its voice. The record's layout is not known; it is accessed through inferred offsets. |
-| `sstrmdry.cpp` | 1 | 80 | `0x8015c778`: SNDSTRM_drylevel: store a stream's dry level and apply it to its voice. The record's layout is not known; it is accessed through inferred offsets. |
-| `sstfxlev.c` | 1 | 96 | `0x8015c7c8`: SNDSTRM_fxlevel: store a stream's effect level and apply it to its voice. The record's layout is not known; it is accessed through inferred offsets. |
-| `sstlowp.c` | 1 | 80 | `0x8015c828`: SNDSTRM_lowpass: store a stream's low-pass setting and apply it to its voice. The record's layout is not known; it is accessed through inferred offsets. |
-| `ssthighp.c` | 1 | 80 | `0x8015c878`: SNDSTRM_highpass: store a stream's high-pass setting and apply it to its voice. The record's layout is not known; it is accessed through inferred offsets. |
-| `ssttmul.c` | 1 | 80 | `0x8015c8c8`: SNDSTRM_timemult: store a stream's time multiplier and apply it to its voice. The record's layout is not known; it is accessed through inferred offsets. |
-| `sstsetgl.c` | 1 | 76 | `0x8015c918`: SNDSTRM_setgreedylevel: pass a stream's greedy level to its file stream. The stream record's layout is not known; it is read through inferred offsets. |
+| `sstvol.c` | 1 | 80 | `0x8015c5b0`: SNDSTRM_vol: store a stream's volume and apply it to its voice. |
+| `sstautov.c` | 1 | 116 | `0x8015c600`: SNDSTRM_autovol: store a stream's volume and fade it on its voice (the time is given in tenths). |
+| `sstgetpv.c` | 1 | 80 | `0x8015c674`: SNDSTRM_getprogvol: a stream's program volume, from its voice or else the value stored in the stream record. |
+| `sst3dpos.c` | 1 | 100 | `0x8015c6c4`: SNDSTRM_3dpos: store a stream's 3D position (azimuth and elevation) and apply it to its voice. |
+| `sstpmult.c` | 1 | 80 | `0x8015c728`: SNDSTRM_pitchmult: store a stream's pitch multiplier and apply it to its voice. |
+| `sstrmdry.cpp` | 1 | 80 | `0x8015c778`: SNDSTRM_drylevel: store a stream's dry level and apply it to its voice. |
+| `sstfxlev.c` | 1 | 96 | `0x8015c7c8`: SNDSTRM_fxlevel: store a stream's effect level and apply it to its voice. |
+| `sstlowp.c` | 1 | 80 | `0x8015c828`: SNDSTRM_lowpass: store a stream's low-pass setting and apply it to its voice. |
+| `ssthighp.c` | 1 | 80 | `0x8015c878`: SNDSTRM_highpass: store a stream's high-pass setting and apply it to its voice. |
+| `ssttmul.c` | 1 | 80 | `0x8015c8c8`: SNDSTRM_timemult: store a stream's time multiplier and apply it to its voice. |
+| `sstsetgl.c` | 1 | 76 | `0x8015c918`: SNDSTRM_setgreedylevel: pass a stream's greedy level to its file stream. |
 | `smasterv.c` | 1 | 160 | `0x8015c964`: SNDmastervol: set the master volume and recompute every playing voice. |
 | `sautovol.c` | 1 | 180 | `0x8015cc3c`: SNDautovol: fade a sound's volume over `time` updates on every platform voice.16 fixed-point volumes). |
 | `sgetpvol.c` | 1 | 76 | `0x8015cdb4`: SNDCTRL_getprogvol: a voice's program volume (-8 when the handle has no voice). |
@@ -505,7 +505,7 @@ establish a type, the source comments say so.
 | `sstopall.c` | 1 | 112 | `0x8015d1a4`: SNDstopall: stop every voice. |
 | `sover.c` | 2 | 280 | `0x8015d214`: SNDover: whether a sound handle has finished (no voice plays it). Also: `SNDtimeremaining`. |
 | `sctlfilt.c` | 1 | 108 | `0x8015d3ec`: SNDCTRL_filteradd: add a filter on every platform voice of a sound; returns the voice index (or the negative error from the lookup). |
-| `splysdef.c` | 1 | 92 | `0x8015d458`: SNDplaysetdef: default play options. SNDPLAYOPTS is named by mangled symbols; its members are inferred from offsets and are not original. |
+| `splysdef.c` | 1 | 92 | `0x8015d458`: SNDplaysetdef: default play options. |
 | `sattrdef.c` | 1 | 124 | `0x8015d4b4`: SND_attrsetdef: default sound attributes. The record's members are inferred from offsets and are not original. |
 | `scalcfx.c` | 1 | 128 | `0x8015ddc0`: SNDI_calcfxlevel: a voice's send level to an effect bus (bus level times the voice's two per-bus levels). |
 | `slib.c` | 1 | 192 | `0x8015de40`: ISNDcalcvol: a voice's output volume from its sound, current and attribute volumes and the master volume (each out of 127), then through the voice's optional per-key scale and curve tables. |

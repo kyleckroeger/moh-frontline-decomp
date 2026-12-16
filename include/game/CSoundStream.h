@@ -2,30 +2,14 @@
 // it (PortReadiness step 3.3).
 //
 // From the original: the name and the functions (mangled names). Inferred: the result types, the size (32 bytes) and
-// the members (sound.cpp, which defines the functions; m_play is the play options it passes to the sound library).
+// the members (sound.cpp, which defines the functions). The status records are the sound library's (SNDStream.h).
 #ifndef GAME_CSOUNDSTREAM_H
 #define GAME_CSOUNDSTREAM_H
 
-// The sound library's status records GetStatus and GetRequestStatus fill (only the request state is established).
-struct SSndStreamStatus {
-    unsigned char unknown00[12];
-};
-
-struct SSndStrmRequestStatus {
-    int m_state;
-    unsigned char unknown04[12];
-};
+#include "game/SNDStream.h"
 
 class CSoundStream {
 public:
-    // The sound library's play options as sound.cpp sets them (24 bytes; only the volume and +8 established).
-    struct PlayOpts {
-        signed char volume;
-        unsigned char unknown01[7];
-        short m_unknown08;
-        unsigned char unknown0a[14];
-    };
-
     CSoundStream(int, int);
     ~CSoundStream();
     void Unpause();
@@ -40,7 +24,7 @@ public:
 
     int m_stream;                           // +0x00: the library's stream handle
     void* m_overhead;
-    PlayOpts m_play;                        // +0x08
+    SNDPLAYOPTS m_play;                      // +0x08
 };
 
 #endif

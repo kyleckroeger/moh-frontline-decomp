@@ -1,22 +1,8 @@
 // SNDBANK_patchinfo: describe a bank patch's sample format, attributes and data, dropping the
-// per-channel buffers that the header conversion allocates. The struct names come from the mangled
-// symbols.
+// per-channel buffers that the header conversion allocates.
 #include "game/SNDBank.h"
 #include "game/SNDSystem.h"
-
-struct TAGGEDPATCH;
-struct SNDSAMPLEDESC;
-
-struct SNDSAMPLEFORMAT {
-    char field0[2];
-    unsigned char channels;
-};
-
-struct SNDSAMPLEATTR {
-    char field0[20];
-    void* buffer[4];
-    int size[4];
-};
+#include "game/SNDTypes.h"
 
 extern "C" {
 void SNDSYS_entercritical(void);

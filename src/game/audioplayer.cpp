@@ -1,11 +1,9 @@
 // RCMP::AUDIO_PLAYER: the movie player's audio, a tap-mode sound stream fed
-// from a buffer allocated through the RCMP system hook. RCMP, AUDIO_PLAYER,
-// RCMP_SYSTEM and SNDPLAYOPTS are named by the mangled symbols; the members,
+// from a buffer allocated through the RCMP system hook. RCMP, AUDIO_PLAYER
+// and RCMP_SYSTEM are named by the mangled symbols; the members and
 // the system hook's parameters (name, size, two zeros and the system's user
-// value) and the status arrays (as in sststat.c and sstreqst.c) are inferred.
-struct SNDPLAYOPTS {
-    unsigned char data[24];
-};
+// value) are inferred.
+#include "game/SNDStream.h"
 
 extern "C" {
 void SNDSYS_entercritical(void);
@@ -16,8 +14,8 @@ int SNDplaysetdef(SNDPLAYOPTS*);
 int SNDSTRM_overheadtap(int, int);
 int SNDSTRM_createtap(int, SNDPLAYOPTS*, int, int, void*, int);
 int SNDSTRM_queuerequestid(int, int, int);
-int SNDSTRM_status(int, int*);
-int SNDSTRM_requeststatus(int, unsigned int*);
+int SNDSTRM_status(int, SSndStreamStatus*);
+int SNDSTRM_requeststatus(int, SSndStrmRequestStatus*);
 int SNDSTRM_modifyhold(int, int);
 int SNDSTRM_pitchmult(int, unsigned int);
 int SNDSTRM_destroy(int);
@@ -54,14 +52,14 @@ public:
 };
 
 bool AUDIO_PLAYER::IsAudioFinished() {
-    unsigned int requestStatus[4];
-    int status[3];
+    SSndStrmRequestStatus requestStatus;
+    SSndStreamStatus status;
 
     SNDSYS_entercritical();
-    SNDSTRM_status(m_stream, status);
-    SNDSTRM_requeststatus(status[1], requestStatus);
+    SNDSTRM_status(m_stream, &status);
+    SNDSTRM_requeststatus(status.m_request, &requestStatus);
     SNDSYS_leavecritical();
-    return requestStatus[2] == 0;
+    return requestStatus.m_remaining == 0;
 }
 
 int AUDIO_PLAYER::StartSound() {
