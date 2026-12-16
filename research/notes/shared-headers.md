@@ -4247,3 +4247,13 @@ The new fragment unit anim_callback_aim (row 59 aim_cb, 3fc8f261) declares its o
 AI objects. On the shared CMatrix.h the function scores 489, because CMatrix.h's GetRight/GetFront/GetUp return by value.
 Open item: move it onto the shared headers once CMatrix.h gains by-reference accessors that keep every includer
 byte-exact, or when anim_callback.cpp is merged whole.
+
+## Run 2 of the cleanup, agent dD: one shared header per type in src/game (2026-12-16)
+
+Every file is whole now, so most of the earlier "waits for the merge" notes above no longer apply.
+
+### ISceneNode's extent entries typed
+m_extentMinX..m_extentMaxY are `SExtent*` (they were `void*`). Proof: CScene::AddNodeExtents stores `&*list.insert(...)`
+of its `dwi::list<ISceneNode::SExtent>` in them. The eight private record views that read the float at +8 through them
+(ExtentNodeView in six files, SortKeyView, BOUNDVIEW, CameraFollowerView, SweepEndpoint, WorldBoundView, SExtentView) and
+their accessor inlines are gone: the users write `m_extentMinX->value`. All 71 includers verified.

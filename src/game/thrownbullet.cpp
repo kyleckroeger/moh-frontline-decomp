@@ -175,12 +175,6 @@ struct CVector3Value : public CVector3 {
 
 inline float DotXYZ(float x, float y, float z, const CVector3& v) { return x * v.d.v[0] + y * v.d.v[1] + z * v.d.v[2]; }
 
-/* a scene sweep extent (its coordinate at +8) */
-struct SExtentView {
-    unsigned char unknown00[8];
-    float m_value;
-};
-
 /* the grenade warning's event block */
 struct GrenadeWarningInfo {
     BSObject* m_firedBy;
@@ -815,10 +809,10 @@ void CThrownBullet::AttemptUpdate(float elapsed) {
         CVector3 min;
         CVector3 max;
         m_worldVolume.GetExtents(min, max);
-        ((SExtentView*)m_extentMinX)->m_value = min.d.v[0] - CONTACT_EPSILON;
-        ((SExtentView*)m_extentMinY)->m_value = min.d.v[1] - CONTACT_EPSILON;
-        ((SExtentView*)m_extentMaxX)->m_value = CONTACT_EPSILON + max.d.v[0];
-        ((SExtentView*)m_extentMaxY)->m_value = CONTACT_EPSILON + max.d.v[1];
+        m_extentMinX->value = min.d.v[0] - CONTACT_EPSILON;
+        m_extentMinY->value = min.d.v[1] - CONTACT_EPSILON;
+        m_extentMaxX->value = CONTACT_EPSILON + max.d.v[0];
+        m_extentMaxY->value = CONTACT_EPSILON + max.d.v[1];
     }
 }
 

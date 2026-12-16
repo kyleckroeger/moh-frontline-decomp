@@ -78,16 +78,6 @@ public:
     virtual void GetExtents(CVector3&, CVector3&) const;
 };
 
-/* inferred: a node of the scene's extent lists, its value at +8 */
-struct ExtentNodeView {
-    unsigned char unknown00[8];
-    float m_value;
-};
-
-inline ExtentNodeView* Extent(void* node) {
-    return (ExtentNodeView*)node;
-}
-
 class CCollisionVolume : public ISceneNode {
 public:
     virtual void MarkForDestruction(int);
@@ -169,17 +159,17 @@ void CCollisionVolume::BeginUpdate(float) {
         CVector3 min;
         CVector3 max;
         ((IVolumeView*)m_volume)->GetExtents(min, max);
-        Extent(m_extentMinX)->m_value = min.d.v[0];
-        Extent(m_extentMinY)->m_value = min.d.v[1];
-        Extent(m_extentMaxX)->m_value = max.d.v[0];
-        Extent(m_extentMaxY)->m_value = max.d.v[1];
+        m_extentMinX->value = min.d.v[0];
+        m_extentMinY->value = min.d.v[1];
+        m_extentMaxX->value = max.d.v[0];
+        m_extentMaxY->value = max.d.v[1];
     } else {
         CVector3 position;
         GetPosition(position);
-        Extent(m_extentMinX)->m_value = position.d.v[0];
-        Extent(m_extentMinY)->m_value = position.d.v[1];
-        Extent(m_extentMaxX)->m_value = position.d.v[0];
-        Extent(m_extentMaxY)->m_value = position.d.v[1];
+        m_extentMinX->value = position.d.v[0];
+        m_extentMinY->value = position.d.v[1];
+        m_extentMaxX->value = position.d.v[0];
+        m_extentMaxY->value = position.d.v[1];
     }
 }
 

@@ -101,13 +101,6 @@ public:
 };
 
 
-/* Inferred: a sweep-extent record whose +8 float follows the camera (ISceneNode's words
-   +0x0c..+0x18 point at them). */
-struct CameraFollowerView {
-    unsigned char unknown00[8];
-    float value;
-};
-
 extern bool g_bInMultiplayerMode;
 
 /* Inferred: scales a plane's normal to unit length. */
@@ -157,10 +150,10 @@ void CCamera::AttemptUpdate(float) {
     if (!g_bInMultiplayerMode) {
         CVector3 position;
         GetPosition(position);
-        ((CameraFollowerView*)m_extentMinX)->value = position.d.v[0];
-        ((CameraFollowerView*)m_extentMinY)->value = position.d.v[1];
-        ((CameraFollowerView*)m_extentMaxX)->value = position.d.v[0];
-        ((CameraFollowerView*)m_extentMaxY)->value = position.d.v[1];
+        m_extentMinX->value = position.d.v[0];
+        m_extentMinY->value = position.d.v[1];
+        m_extentMaxX->value = position.d.v[0];
+        m_extentMaxY->value = position.d.v[1];
     }
 }
 

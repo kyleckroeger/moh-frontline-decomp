@@ -99,12 +99,6 @@ extern ConfigView g_config;
 
 #include "game/CCharacterShadow.h"
 
-/* inferred: a node of the scene's extent lists, its value at +8 */
-struct ExtentNodeView {
-    unsigned char unknown00[8];
-    float m_value;
-};
-
 // inferred: compound-copy multiply helper (keeps the product in its first operand's register)
 inline float Mul(float a, float b) { float r = a; r *= b; return r; }
 
@@ -565,17 +559,17 @@ void CAnimObject::AttemptUpdate(float dt) {
         CVector3 min;
         CVector3 max;
         m_worldVolume->GetExtents(min, max);
-        ((ExtentNodeView*)m_extentMinX)->m_value = min.d.v[0] - CONTACT_EPSILON;
-        ((ExtentNodeView*)m_extentMinY)->m_value = min.d.v[1] - CONTACT_EPSILON;
-        ((ExtentNodeView*)m_extentMaxX)->m_value = CONTACT_EPSILON + max.d.v[0];
-        ((ExtentNodeView*)m_extentMaxY)->m_value = CONTACT_EPSILON + max.d.v[1];
+        m_extentMinX->value = min.d.v[0] - CONTACT_EPSILON;
+        m_extentMinY->value = min.d.v[1] - CONTACT_EPSILON;
+        m_extentMaxX->value = CONTACT_EPSILON + max.d.v[0];
+        m_extentMaxY->value = CONTACT_EPSILON + max.d.v[1];
     } else {
         CVector3 p;
         GetPosition(p);
-        ((ExtentNodeView*)m_extentMinX)->m_value = p.d.v[0] - CONTACT_EPSILON;
-        ((ExtentNodeView*)m_extentMinY)->m_value = p.d.v[1] - CONTACT_EPSILON;
-        ((ExtentNodeView*)m_extentMaxX)->m_value = CONTACT_EPSILON + p.d.v[0];
-        ((ExtentNodeView*)m_extentMaxY)->m_value = CONTACT_EPSILON + p.d.v[1];
+        m_extentMinX->value = p.d.v[0] - CONTACT_EPSILON;
+        m_extentMinY->value = p.d.v[1] - CONTACT_EPSILON;
+        m_extentMaxX->value = CONTACT_EPSILON + p.d.v[0];
+        m_extentMaxY->value = CONTACT_EPSILON + p.d.v[1];
     }
     m_onGround = false;
     m_collisions.m_size = 0;

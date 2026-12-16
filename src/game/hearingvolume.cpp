@@ -51,24 +51,13 @@ extern CScene g_scene;
 
 void PlayBulletWhiz(CVector3, CVector3, CPlayerObject*);
 
-/* inferred: a sweep-extent record; ISceneNode's words +0x0c..+0x18 point at them */
-struct SortKeyView {
-    unsigned char unknown00[8];
-    float m_key;
-};
-
 #include "game/CHearingVolume.h"
 
-// view-only helpers (ruling 11; inline in the original): the transform's rows by value, and the sweep-extent
-// records ISceneNode's words +0x0c..+0x18 point at
+// view-only helpers (ruling 11; inline in the original): the transform's rows by value
 static inline CVector3 UpRow(const CHearingVolume* v) { return v->m_tm.up; }
 static inline CVector3 ForwardRow(const CHearingVolume* v) { return v->m_tm.front; }
 static inline CVector3 RightRow(const CHearingVolume* v) { return v->m_tm.right; }
 static inline CVector3 PositionRow(const CHearingVolume* v) { return v->m_tm.pos; }
-static inline SortKeyView* MinX(const CHearingVolume* v) { return (SortKeyView*)v->m_extentMinX; }
-static inline SortKeyView* MaxX(const CHearingVolume* v) { return (SortKeyView*)v->m_extentMaxX; }
-static inline SortKeyView* MinY(const CHearingVolume* v) { return (SortKeyView*)v->m_extentMinY; }
-static inline SortKeyView* MaxY(const CHearingVolume* v) { return (SortKeyView*)v->m_extentMaxY; }
 
 CHearingVolume::CHearingVolume() {
     m_owner = 0;
@@ -139,10 +128,10 @@ void CHearingVolume::AttemptUpdate(float dt) {
     CVector3 minimum;
     CVector3 maximum;
     m_worldVolume.GetExtents(minimum, maximum);
-    MinX(this)->m_key = minimum.d.v[0];
-    MinY(this)->m_key = minimum.d.v[1];
-    MaxX(this)->m_key = maximum.d.v[0];
-    MaxY(this)->m_key = maximum.d.v[1];
+    m_extentMinX->value = minimum.d.v[0];
+    m_extentMinY->value = minimum.d.v[1];
+    m_extentMaxX->value = maximum.d.v[0];
+    m_extentMaxY->value = maximum.d.v[1];
 }
 
 void CHearingVolume::CommitUpdate() {

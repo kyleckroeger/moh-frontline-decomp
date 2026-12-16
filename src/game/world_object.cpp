@@ -291,12 +291,6 @@ public:
 inline CCDBObject* CCompartment::GetCDBObject() { return (CCDBObject*)GetLocalBoundingVolume((EVolumeType)0); }
 
 
-/* inferred: the extent record a scene node's words +0x0c..+0x18 point at */
-struct WorldBoundView {
-    unsigned char unknown0[8];
-    float key;
-};
-
 /* inferred: the size word of a loaded file header (+4) */
 struct LoadedHeaderView {
     unsigned char unknown00[4];
@@ -831,10 +825,10 @@ void CWorldObject::BeginUpdate(float dt) {
     if (m_requests.m_count)
         ServiceDataStreamer(dt);
     m_volume.GetExtents(low, high);
-    ((WorldBoundView*)m_extentMinX)->key = low.d.v[0];
-    ((WorldBoundView*)m_extentMinY)->key = low.d.v[1];
-    ((WorldBoundView*)m_extentMaxX)->key = high.d.v[0];
-    ((WorldBoundView*)m_extentMaxY)->key = high.d.v[1];
+    m_extentMinX->value = low.d.v[0];
+    m_extentMinY->value = low.d.v[1];
+    m_extentMaxX->value = high.d.v[0];
+    m_extentMaxY->value = high.d.v[1];
 }
 
 // Draw

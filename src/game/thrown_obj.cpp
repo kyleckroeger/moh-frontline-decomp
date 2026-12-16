@@ -286,12 +286,6 @@ struct DRAWCONTEXTVIEW {
     CMatrix* matrix;
 };
 
-/* an entry of a sorted bounds list, keyed by the float at +8 */
-struct BOUNDVIEW {
-    unsigned char unknown0[8];
-    float key;
-};
-
 #include "game/CSurfaceType.h"
 
 
@@ -333,10 +327,10 @@ public:
     void SetDeleted(bool);
     void SetVelocity(CVector3&);
     void SetBounds(const CVector3& low, const CVector3& high) {
-        ((BOUNDVIEW*)m_extentMinX)->key = low.d.v[0];
-        ((BOUNDVIEW*)m_extentMinY)->key = low.d.v[1];
-        ((BOUNDVIEW*)m_extentMaxX)->key = high.d.v[0];
-        ((BOUNDVIEW*)m_extentMaxY)->key = high.d.v[1];
+        m_extentMinX->value = low.d.v[0];
+        m_extentMinY->value = low.d.v[1];
+        m_extentMaxX->value = high.d.v[0];
+        m_extentMaxY->value = high.d.v[1];
     }
     CVector3 PositionRow() const { return *(const CVector3*)&m_matrix.pos; }
     void SaveState() {

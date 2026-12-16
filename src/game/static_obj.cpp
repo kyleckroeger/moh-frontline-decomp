@@ -82,22 +82,11 @@ struct CollisionDamageEvent {
     int m_value10;
 };
 
-/* inferred: a node of the scene's extent lists, its value at +8 */
-struct ExtentNodeView {
-    unsigned char unknown00[8];
-    float m_value;
-};
-
-// Inferred inline helpers (no symbols): a row of the transform, by value, and the scene's extent-list nodes
-// that ISceneNode's words +0x0c..+0x18 point at.
+// Inferred inline helpers (no symbols): a row of the transform, by value.
 static inline CVector3 UpRow(const CStaticObject* o) { return o->m_matrix.up; }
 static inline CVector3 ForwardRow(const CStaticObject* o) { return o->m_matrix.front; }
 static inline CVector3 RightRow(const CStaticObject* o) { return o->m_matrix.right; }
 static inline CVector3 PositionRow(const CStaticObject* o) { return o->m_matrix.pos; }
-static inline ExtentNodeView* MinX(const CStaticObject* o) { return (ExtentNodeView*)o->m_extentMinX; }
-static inline ExtentNodeView* MaxX(const CStaticObject* o) { return (ExtentNodeView*)o->m_extentMaxX; }
-static inline ExtentNodeView* MinY(const CStaticObject* o) { return (ExtentNodeView*)o->m_extentMinY; }
-static inline ExtentNodeView* MaxY(const CStaticObject* o) { return (ExtentNodeView*)o->m_extentMaxY; }
 
 CStaticObject::CStaticObject()
     : m_link(0), m_prev(0), m_next(0), m_mesh(0), m_speed(0.0f), m_acceleration(0.0f), m_deceleration(0.0f), m_pathLeader(0), m_pathGap(0.0f), m_pathState(0), m_script(0), m_drawEnabled(1),
@@ -349,17 +338,17 @@ void CStaticObject::BeginUpdate(float dt) {
         CVector3 min;
         CVector3 max;
         m_worldVolume->GetExtents(min, max);
-        MinX(this)->m_value = min.d.v[0] - CONTACT_EPSILON;
-        MinY(this)->m_value = min.d.v[1] - CONTACT_EPSILON;
-        MaxX(this)->m_value = CONTACT_EPSILON + max.d.v[0];
-        MaxY(this)->m_value = CONTACT_EPSILON + max.d.v[1];
+        m_extentMinX->value = min.d.v[0] - CONTACT_EPSILON;
+        m_extentMinY->value = min.d.v[1] - CONTACT_EPSILON;
+        m_extentMaxX->value = CONTACT_EPSILON + max.d.v[0];
+        m_extentMaxY->value = CONTACT_EPSILON + max.d.v[1];
     } else {
         CVector3 position;
         GetPosition(position);
-        MinX(this)->m_value = position.d.v[0] - CONTACT_EPSILON;
-        MinY(this)->m_value = position.d.v[1] - CONTACT_EPSILON;
-        MaxX(this)->m_value = CONTACT_EPSILON + position.d.v[0];
-        MaxY(this)->m_value = CONTACT_EPSILON + position.d.v[1];
+        m_extentMinX->value = position.d.v[0] - CONTACT_EPSILON;
+        m_extentMinY->value = position.d.v[1] - CONTACT_EPSILON;
+        m_extentMaxX->value = CONTACT_EPSILON + position.d.v[0];
+        m_extentMaxY->value = CONTACT_EPSILON + position.d.v[1];
     }
 }
 
@@ -407,17 +396,17 @@ void CStaticObject::AttemptScriptMotionUpdate(float dt) {
         CVector3 min;
         CVector3 max;
         m_worldVolume->GetExtents(min, max);
-        MinX(this)->m_value = min.d.v[0];
-        MinY(this)->m_value = min.d.v[1];
-        MaxX(this)->m_value = max.d.v[0];
-        MaxY(this)->m_value = max.d.v[1];
+        m_extentMinX->value = min.d.v[0];
+        m_extentMinY->value = min.d.v[1];
+        m_extentMaxX->value = max.d.v[0];
+        m_extentMaxY->value = max.d.v[1];
     } else {
         CVector3 position;
         GetPosition(position);
-        MinX(this)->m_value = position.d.v[0];
-        MinY(this)->m_value = position.d.v[1];
-        MaxX(this)->m_value = position.d.v[0];
-        MaxY(this)->m_value = position.d.v[1];
+        m_extentMinX->value = position.d.v[0];
+        m_extentMinY->value = position.d.v[1];
+        m_extentMaxX->value = position.d.v[0];
+        m_extentMaxY->value = position.d.v[1];
     }
 }
 
@@ -438,17 +427,17 @@ void CStaticObject::AttemptAnimMotionUpdate(float dt) {
         CVector3 min;
         CVector3 max;
         m_worldVolume->GetExtents(min, max);
-        MinX(this)->m_value = min.d.v[0];
-        MinY(this)->m_value = min.d.v[1];
-        MaxX(this)->m_value = max.d.v[0];
-        MaxY(this)->m_value = max.d.v[1];
+        m_extentMinX->value = min.d.v[0];
+        m_extentMinY->value = min.d.v[1];
+        m_extentMaxX->value = max.d.v[0];
+        m_extentMaxY->value = max.d.v[1];
     } else {
         CVector3 position;
         GetPosition(position);
-        MinX(this)->m_value = position.d.v[0];
-        MinY(this)->m_value = position.d.v[1];
-        MaxX(this)->m_value = position.d.v[0];
-        MaxY(this)->m_value = position.d.v[1];
+        m_extentMinX->value = position.d.v[0];
+        m_extentMinY->value = position.d.v[1];
+        m_extentMaxX->value = position.d.v[0];
+        m_extentMaxY->value = position.d.v[1];
     }
 }
 
@@ -614,17 +603,17 @@ void CStaticObject::AttemptPathMotionUpdate(float dt) {
         CVector3 min;
         CVector3 max;
         m_worldVolume->GetExtents(min, max);
-        MinX(this)->m_value = min.d.v[0];
-        MinY(this)->m_value = min.d.v[1];
-        MaxX(this)->m_value = max.d.v[0];
-        MaxY(this)->m_value = max.d.v[1];
+        m_extentMinX->value = min.d.v[0];
+        m_extentMinY->value = min.d.v[1];
+        m_extentMaxX->value = max.d.v[0];
+        m_extentMaxY->value = max.d.v[1];
     } else {
         CVector3 position;
         GetPosition(position);
-        MinX(this)->m_value = position.d.v[0];
-        MinY(this)->m_value = position.d.v[1];
-        MaxX(this)->m_value = position.d.v[0];
-        MaxY(this)->m_value = position.d.v[1];
+        m_extentMinX->value = position.d.v[0];
+        m_extentMinY->value = position.d.v[1];
+        m_extentMaxX->value = position.d.v[0];
+        m_extentMaxY->value = position.d.v[1];
     }
 }
 

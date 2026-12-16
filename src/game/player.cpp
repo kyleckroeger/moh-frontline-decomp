@@ -316,11 +316,6 @@ class CAnimMesh {
 public:
     void* m_vtable;
 };
-/* inferred: a sweep endpoint (value at +8) */
-struct SweepEndpoint {
-    unsigned char unknown00[8];
-    float m_value;
-};
 class CMeshNode {
 public:
     virtual void vf08();
@@ -1941,10 +1936,10 @@ void CPlayerObject::AttemptUpdate(float delta) {
     CVector3 low3;
     CVector3 high3;
     m_worldCapsule.GetExtents(low3, high3);
-    ((SweepEndpoint*)m_extentMinX)->m_value = low3.d.v[0] - CONTACT_EPSILON;
-    ((SweepEndpoint*)m_extentMinY)->m_value = low3.d.v[1] - CONTACT_EPSILON;
-    ((SweepEndpoint*)m_extentMaxX)->m_value = CONTACT_EPSILON + high3.d.v[0];
-    ((SweepEndpoint*)m_extentMaxY)->m_value = CONTACT_EPSILON + high3.d.v[1];
+    m_extentMinX->value = low3.d.v[0] - CONTACT_EPSILON;
+    m_extentMinY->value = low3.d.v[1] - CONTACT_EPSILON;
+    m_extentMaxX->value = CONTACT_EPSILON + high3.d.v[0];
+    m_extentMaxY->value = CONTACT_EPSILON + high3.d.v[1];
     m_onFloor = 0;
     m_onGround = 0;
     m_landed = 0;

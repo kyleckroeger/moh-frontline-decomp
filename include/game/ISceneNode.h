@@ -155,12 +155,12 @@ public:
     // the scene's list of every node (CScene m_head/m_tail): scene.cpp walks it through +0x8
     ISceneNode* m_scenePrev;
     ISceneNode* m_sceneNext;
-    // the node's entries in the scene's sorted extent lists (scene.cpp links them; anim_obj, animplayer,
-    // collisionvolume, hierobject, world_object store the bounds' min x, max x, min y, max y into them)
-    void* m_extentMinX;
-    void* m_extentMaxX;
-    void* m_extentMinY;
-    void* m_extentMaxY;
+    // the node's entries in the scene's sorted extent lists: scene.cpp links them (AddNodeExtents stores &*insert() of
+    // its dwi::list<SExtent>); every node class stores its bounds' min x, max x, min y, max y into their value
+    SExtent* m_extentMinX;
+    SExtent* m_extentMaxX;
+    SExtent* m_extentMinY;
+    SExtent* m_extentMaxY;
     int data1c;
     int data20;
 };

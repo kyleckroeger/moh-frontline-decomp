@@ -81,14 +81,6 @@ public:
 
 #include "game/MotionData.h"
 
-/* a node of the scene's extent lists, its value at +8 */
-struct ExtentNodeView {
-    unsigned char unknown00[8];
-    float m_value;
-};
-
-
-
 /* a collision contact: position, collision state, next contact */
 #include "game/SClsnContact.h"
 
@@ -267,10 +259,10 @@ void CHierObject::AttemptUpdate(float dt) {
         CVector3 min;
         CVector3 max;
         ((IVolume*)&m_volume)->GetExtents(min, max);
-        ((ExtentNodeView*)m_extentMinX)->m_value = min.d.v[0];
-        ((ExtentNodeView*)m_extentMinY)->m_value = min.d.v[1];
-        ((ExtentNodeView*)m_extentMaxX)->m_value = max.d.v[0];
-        ((ExtentNodeView*)m_extentMaxY)->m_value = max.d.v[1];
+        m_extentMinX->value = min.d.v[0];
+        m_extentMinY->value = min.d.v[1];
+        m_extentMaxX->value = max.d.v[0];
+        m_extentMaxY->value = max.d.v[1];
     }
 }
 
