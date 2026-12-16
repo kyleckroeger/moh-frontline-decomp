@@ -17,7 +17,7 @@
 // Method bodies follow the original's weak copies where it has them, otherwise the most
 // common form among the matched views. A fragment whose own
 // view differs keeps it behind a guard until it is re-matched with this one; see
-// research/tools/try_header.py and docs/PortReadiness.md.
+// research/tools/try_header.py and research/notes/shared-headers.md.
 #ifndef GAME_CVECTOR3_H
 #define GAME_CVECTOR3_H
 

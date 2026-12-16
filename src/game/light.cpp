@@ -23,7 +23,7 @@
 // they are written last to first.
 //
 // DestroyAnimLightManager is a gap function (accepted by the maintainer 2026-11-13,
-// docs/Remaining.md): none of the 45 kept functions uses CAnimLightManager's virtual table,
+// docs/SourceForms.md): none of the 45 kept functions uses CAnimLightManager's virtual table,
 // yet the original emits that weak table (and the weak ~CAnimLightManager/Destroy) where a
 // function of the file that deletes a manager would put it. Its name and body are this
 // project's; the linker strips it, as the original's was.

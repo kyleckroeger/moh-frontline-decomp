@@ -1,4 +1,4 @@
-// settings: config/GMFE69/particlesystem_link.json
+// settings: config/GMFE69/particlesystem.json
 // replaces: Link__23CPropertyParticleSystemFP7CDmaTagR10CDmaPacket
 //
 // Test harness, not game code. CPropertyParticleSystem::Link (body as in
@@ -11,7 +11,7 @@
 // with a sentinel; the captured length is where the first all-sentinel 32-byte block
 // starts (the restore pads to 32 bytes). Edit the #defines in a copy to change what is
 // logged; SCRIBBLE overwrites 4 KB of stack below the caller after each call, and DELAY
-// busy-waits that many loop steps (the 2026-11-13 timing experiments, docs/Dolphin.md).
+// busy-waits that many loop steps (the 2026-11-13 timing experiments, docs/Emulator.md).
 //
 // Link it with `link_drafts.py --probe` and keep it in the control
 // (`dolphin_boot.py control --keep ... Link__23CPropertyParticleSystemFP7CDmaTagR10CDmaPacket`),

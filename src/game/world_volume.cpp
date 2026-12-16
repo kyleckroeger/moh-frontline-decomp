@@ -21,7 +21,7 @@
 // so the weak copies come out after the constructor in the original's order: ~list, the
 // constructor, reserve, then the six instances.
 //
-// RemoveAllSubVolumes is a gap function (accepted by the maintainer 2026-11-13, docs/Remaining.md):
+// RemoveAllSubVolumes is a gap function (accepted by the maintainer 2026-11-13, docs/SourceForms.md):
 // the original's extab labels leave room for functions the linker stripped between the
 // destructor and the weak ~list, and the weak ~list is emitted right after ~CWorldVolume, which
 // needs a function there that destroys a list out of line. Its name and body are this project's

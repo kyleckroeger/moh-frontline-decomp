@@ -405,7 +405,7 @@ int CCDBObject::TestCDBBranchNodeCollision<CLine3>(const CDBBranchNode& root, co
                                                   dwi::fast_vec<CDBTriGroup*>& groups) const {
     int result = 1;
     // A profiling timer nothing reads. The original calls OSGetTick here and at the end, drops both results and keeps a trace
-    // of the dead arithmetic; the one-element array and the loop are inferred (accepted 2026-12-14, docs/Remaining.md).
+    // of the dead arithmetic; the one-element array and the loop are inferred (accepted 2026-12-14, docs/SourceForms.md).
     int ticks[1];
     for (int k = 0; k < 1; k++)
         ticks[k] = -OSGetTick();

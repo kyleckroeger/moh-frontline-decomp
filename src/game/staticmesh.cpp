@@ -177,7 +177,7 @@ struct MSHLightingView {
 
 static inline float PlaneDistance(const CPlane* plane, CVector3 p) { return plane->m_normal.Dot(p) - plane->m_d; }
 /* inferred inline: applies fabs in place to one double (accepted 2026-12-05,
-   docs/Remaining.md "Rulings (maintainer, 2026-12-05)", row 71) */
+   docs/SourceForms.md "Inline helpers") */
 static inline void AbsInPlace(double& x) { x = fabs(x); }
 /* inferred inline: the node's world box against the frustum planes still to
    test (true when outside one of them); the planes it straddles are added to
@@ -194,7 +194,7 @@ static inline bool IsOutside(MSHNode& world, unsigned long planes, unsigned long
             const CVector3& n = plane->m_normal;
             /* f1's dead initialiser compiles to nothing; it makes f1 the first
                variable defined, so its second (in-place) web is numbered before
-               f2's (maintainer ruling 4, 2026-12-06, research/plans/port-first.md). */
+               f2's (maintainer ruling 4, 2026-12-06, docs/SourceForms.md). */
             double f0, f1 = 0.0, f2;
             f2 = world.axis2.Dot(n);
             AbsInPlace(f2);

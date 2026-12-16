@@ -13,7 +13,7 @@
 // position / m_right / m_front / m_up / m_pos; MWCC 1.3.2 can't reach an anonymous
 // struct's members, so one spelling has to win and moving a file to this header rewrites
 // the others (research/tools/try_header.py). A fragment whose own view differs keeps it
-// behind a guard until it is re-matched with this one; see docs/PortReadiness.md.
+// behind a guard until it is re-matched with this one; see research/notes/shared-headers.md.
 #ifndef GAME_CMATRIX_H
 #define GAME_CMATRIX_H
 

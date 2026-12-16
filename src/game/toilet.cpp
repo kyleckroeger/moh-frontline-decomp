@@ -29,7 +29,7 @@
 // reverse source order, so the source runs from the end of the image to its
 // start, and functions inlined into earlier-emitted ones come later in the
 // source. TLT_GetLevelFileName (inferred name) is a gap function (accepted
-// form, docs/Remaining.md 2026-11-13), stripped at link as the original's
+// form, docs/SourceForms.md 2026-11-13), stripped at link as the original's
 // was: the "data/%d/%d_%d/%s" format TLT_Init uses twice sits in the
 // original's .rodata between TLT_LoadFromRepository's warning and
 // TLT_LoadLevelContentsFile's messages, so it was created by a function

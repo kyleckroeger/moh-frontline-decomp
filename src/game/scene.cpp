@@ -1015,7 +1015,7 @@ inline bool CmpNodePairs(const CScene::UNodePair& a, const CScene::UNodePair& b)
 
 // Three profiling timers nothing reads. The original calls OSGetTick around each step of both axes, keeps the first three
 // starts' negated results in registers and drops every other timer operation. One-pass loops on the second axis' starts
-// give exactly that; the loops are inferred (accepted 2026-12-14, docs/Remaining.md).
+// give exactly that; the loops are inferred (accepted 2026-12-14, docs/SourceForms.md).
 void CScene::SweepAllExtents() {
     long t0, t2, t1;
     m_pairsX.m_size = 0;

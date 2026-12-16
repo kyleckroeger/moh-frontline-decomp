@@ -238,7 +238,7 @@ void DebugProfTimerStop(int index) {
     }
 }
 
-/* inferred: gap function (accepted form, docs/Remaining.md 2026-11-13), stripped at link
+/* inferred: gap function (accepted form, docs/SourceForms.md 2026-11-13), stripped at link
    as the original's was. Nothing in the image references the PS2 performance counters'
    event names that the file's .rodata keeps between DebugProfTimerDumpAll's banners and
    CDbgStatsRenderBin's RTTI name, so the function that used them was removed by the

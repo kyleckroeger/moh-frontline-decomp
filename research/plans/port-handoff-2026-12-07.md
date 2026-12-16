@@ -1,5 +1,8 @@
 # Port hand-off, 2026-12-07 (for the moh-frontline-pc session)
 
+**Superseded on 2026-12-16** by docs/PortReadiness.md, which was checked against the current code. The file names and line
+numbers below are from 2026-12-07; many of those files have been merged since.
+
 What the decomp provides, and what the port has to do as a result, as of HEAD b596d2d4.
 This list holds facts only. PC code belongs in moh-frontline-pc (maintainer, 2026-12-06).
 Line numbers are at b596d2d4. The sources are the rulings and decisions (a)-(ak) in

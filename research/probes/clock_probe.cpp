@@ -62,7 +62,7 @@ static unsigned int HashFrame(const void* buffer, int words) {
     return h;
 }
 
-unsigned long CScreen::Wait() {
+int CScreen::Wait() {
     while (g_bSwap == 1) {
     }
     unsigned long passed = g_FrameNum - g_WaitFrameNum;

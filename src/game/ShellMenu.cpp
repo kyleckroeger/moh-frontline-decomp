@@ -456,7 +456,7 @@ void CShellMenu::GetLevelUnlockedStatus(int* status) {
 
 // Declared inline in CShellMenu.h.
 // The value of `language++` is a compiler temporary, which gives ResetShell its register order; the increment itself is dead
-// (inferred spelling, accepted 2026-12-14, docs/Remaining.md). Every unit with this inline has the same body.
+// (inferred spelling, accepted 2026-12-14, docs/SourceForms.md). Every unit with this inline has the same body.
 inline void CShellMenu::SetLanguage(int language) {
     switch (m_language = language++) {
     case 1:

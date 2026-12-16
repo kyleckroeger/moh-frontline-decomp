@@ -1,4 +1,4 @@
-// settings: config/GMFE69/aramalloc_alloc.json
+// settings: config/GMFE69/aramalloc.json
 // replaces: ARAM_alloc
 // Test harness (W1, pure image): ARAM_alloc as aramalloc_alloc.cpp has it, reporting every
 // allocation (pool, name, size, direction, ARAM address, caller) to compare ARAM layouts.

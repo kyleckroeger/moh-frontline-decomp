@@ -5,8 +5,8 @@
 // removed, so no surviving function can recreate their place. This header
 // copies those two strings from the original block. RcmpMainBlockStrings is a
 // layout device, not recovered source: it has no logic, and each unit discards
-// it (discarded_functions), so it never reaches the image. See docs/Dolphin.md,
-// pool_references, and docs/Remaining.md (Source forms).
+// it (discarded_functions), so it never reaches the image. See docs/Manifests.md
+// and docs/SourceForms.md ("Code the original's linker removed").
 #ifndef RCMP_MAIN_BLOCK_H
 #define RCMP_MAIN_BLOCK_H
 

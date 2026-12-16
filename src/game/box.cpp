@@ -753,7 +753,7 @@ int CVolBox::TestCollision(const CVolSphere& sphere, CCollision& collision, bool
 
 int CVolBox::TestCollision(const CVolCapsule& capsule, CCollision& collision, bool flag) const {
     // A profiling timer nothing reads. The original calls OSGetTick once, drops the result and scheduled this block with one
-    // more, dead, instruction; the array, the loop and the negation are inferred (accepted 2026-12-14, docs/Remaining.md).
+    // more, dead, instruction; the array, the loop and the negation are inferred (accepted 2026-12-14, docs/SourceForms.md).
     int ticks[1];
     for (int k = 0; k < 1; k++)
         ticks[k] = OSGetTick();

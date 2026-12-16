@@ -13,7 +13,7 @@
 // CODEC_IDATA's empty destructor (a weak copy, as in avplayer, whose copy the
 // linker keeps) changes the DECODER constructor's register choice: the vtable
 // address shares r5 with the zero. DestroySystem is a gap function (accepted by
-// the maintainer 2026-11-13, docs/Remaining.md): the original emits the weak
+// the maintainer 2026-11-13, docs/SourceForms.md): the original emits the weak
 // RCMP_SYSTEM destructor before __sinit, where a function of the file that
 // deletes an RCMP_SYSTEM puts it; its name and body are this project's, and the
 // linker strips it, as the original's was.

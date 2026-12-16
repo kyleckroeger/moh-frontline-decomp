@@ -1,4 +1,4 @@
-// settings: config/GMFE69/bsbifunc_coverleave.json
+// settings: config/GMFE69/bsbifunc.json
 // replaces: BIFunc_AIChooseCoverPoint__FPPiPv
 //
 // Test harness (dol4), not game code. No level script calls the built-in AIStoreBestCoverPoint
