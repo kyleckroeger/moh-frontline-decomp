@@ -61,6 +61,11 @@ unit can place, so it goes with step 1. The rest: evidence in research/notes/uno
 - 2026-12-16: dC finished (9 landings): no type in src/ea is defined twice (47 types, 172 definitions before); named placeholders there
   443 -> 74, the rest without evidence in Frontline or Rising Sun. compartment.cpp is one unit (dA).
 
+- 2026-12-16: dA finished. Two split files are left, and no plan to try them again without a new idea: matrix.cpp (3 units: Rotate's float
+  registers, merge-matrix.md) and AIObject.cpp (2: the compiler expands RemoveFromGlobalList in the destructor, merge-AIObject.md).
+- 2026-12-16: dB's data lane done: 2,123 B of initialised data stay from the original, reasons per file in unowned-data.md (before ConfigGC).
+- 2026-12-16: 2445beb3 verified in a clean clone (image identical, 194 tests OK) and pushed.
+
 ### Next
 
 1. Run 2 (agents' handoffs: scratch/cleanup/NAME/notes.md). Blockers: research/notes/compartment-merge.md, merge-matrix.md, merge-AIObject.md.
