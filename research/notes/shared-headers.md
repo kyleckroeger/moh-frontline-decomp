@@ -4407,4 +4407,21 @@ words are those. path.c's uses agree: it takes the second result modulo a beat a
 
 Members of the sound library that keep a placeholder, with what was looked for: the system options nothing reads or only the defaults set
 (SNDSYSOPTS +0x20, +0x34, +0x4a, +0x4c and the zeroed ones), the four shutdown hooks no file in the game sets (sndgs+0x1bc, +0x1c0, +0x1c8,
-+0x1cc), patch tags 8, 26, 37 and 128 (stored, never read), and path.c's +0x28 and +0x0c bits (written, never read).
++0x1cc), patch tags 8 and 37 (stored, never read), and path.c's +0x28 and +0x0c bits (written, never read).
+
+### Names from Rising Sun
+
+Rising Sun (GR8E69) has symbols for functions and types only; the member names in its repository are inferred. So the names below were traced
+in its executable, by use (the layouts differ).
+
+- Patch tag 128 (SNDIPATCHHEADER::codecVersion, SNDSAMPLEATTR::codecVersion): SNDPLATFORM_playtimbre and SNDPLATFORM_packetplay pass it to
+  MIX_playinit, which puts it in UNPACKINITPARAMS; SFILTER_unpackmtfinit calls Snd::CMTBLKDecf::SetCodecVersion(0) for 2 or less, else 1. The
+  name is the symbol's. The default is 2 in both games.
+- Patch tag 26 (loopDataOffset) and UNPACKINITPARAMS::loopdata, inferred: playtimbre adds the first channel's sample offset and this one,
+  MIX_playinit passes the address on, and SFILTER_unpackmtlf feeds the decoder from it at each loop. Frontline passes -1.
+- SNDMIX::quality, inferred: MIX_setpitch compares it with 50 to choose the resampler's high quality, in both games.
+
+Not taken, or not there: tags 8 and 37 are stored and never read there either. No function there reads the limits at +0x00 and +0x02 (its
+"outputrate" names only repeat the value 32000) or options +0x49 and +0x4b (ours at +0x4a and +0x4c), except to copy the whole block.
+SNDSYS_restore calls the same unnamed hooks, and nothing found sets them. path.c's unread bits, the FONTDRIVEREXT gaps and SNDSAMPLEATTR +0x04
+are unnamed there too. It has no AEMS code.

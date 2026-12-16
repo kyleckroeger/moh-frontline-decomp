@@ -40,7 +40,7 @@ struct SNDSAMPLEATTR {
     unsigned char unknown04;         /* 64 */
     unsigned char fxSend;            /* tag 19 */
     signed char wheelRange;          /* tag 10, in semitones */
-    unsigned char unknown07;         /* 2, tag 128 */
+    unsigned char codecVersion;      /* 2, tag 128; not read here (see SNDIPATCHHEADER) */
     unsigned short rendermode;       /* 0x200, tag 140 */
     unsigned short unknown0a;
     unsigned short azimuths[4];      /* each channel's */

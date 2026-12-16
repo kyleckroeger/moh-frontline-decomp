@@ -67,5 +67,11 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "smixptch.c",
-  "original_file_index": 13025
+  "original_file_index": 13025,
+  "adapted_from": {
+    "repository": "https://github.com/lifewillbeokay/moh-rising-sun",
+    "paths": [
+      "src/sound/ea/smixptch.cpp"
+    ]
+  }
 }

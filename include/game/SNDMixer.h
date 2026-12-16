@@ -48,7 +48,7 @@ struct SNDMIX {
     unsigned char unknown07;
     void (*stop)(int);                      /* 0x08: called when a voice ends */
     short frameSamples;                     /* 0x0c */
-    unsigned char unknown0e;                /* 50 or more: the resampler keeps its interpolation function */
+    unsigned char quality;                  /* inferred; 50 or more: the resampler keeps its interpolation function */
     signed char effects[MIX_SENDS];         /* 0x0f: the send's mode; 0 none, 1 a version 10 effect file, 2 the reverb */
     void (*effectInit)(MIXFXFILTHEADER*);   /* 0x10 */
     void (*effect)(int);                    /* 0x14: called before the outputs' filters run */

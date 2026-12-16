@@ -367,6 +367,8 @@ merge removes no cross-unit symbol). Of `research/archive/loop3-scratch/loop3/me
 rows still split are light (ruling: it stays split), world_volume (above) and
 Gecko_ExceptionPPC (two compilers; merged 2026-12-14).
 
+(Note, 2026-12-16: `include/game/AEMS.h` and `AEMSModuleBank.h` have since replaced the per-file AEMS views named above.)
+
 Agent buddy2's part (`research/archive/loop3-scratch/loop3/buddy2/notes.md`, 5ed2ccfa): buddy.cpp's tail
 (DestroyBuddyDataStructures, `__sinit_buddy_cpp`, the weak `dwi::vector` destructors) is one
 unit, `src/game/buddy.cpp`, which now defines the file's `.bss` block (real containers, no size

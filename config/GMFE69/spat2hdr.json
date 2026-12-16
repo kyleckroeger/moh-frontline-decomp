@@ -75,5 +75,12 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "spat2hdr.c",
-  "original_file_index": 12897
+  "original_file_index": 12897,
+  "adapted_from": {
+    "repository": "https://github.com/lifewillbeokay/moh-rising-sun",
+    "paths": [
+      "src/sound/ea/sdrv_packetplay.cpp",
+      "src/sound/ea/supmutf.cpp"
+    ]
+  }
 }

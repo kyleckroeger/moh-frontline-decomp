@@ -43,7 +43,7 @@ struct SNDBANKSLOT {
    channel's azimuth from sndgs.pan (its row for that many channels) plus tags 156..159. */
 struct SNDIPATCHHEADER {
     short detuneRange;              /* tag 36 */
-    unsigned char unknown02;        /* tag 128 */
+    unsigned char codecVersion;     /* tag 128; not read here: Rising Sun hands it to its codecs (SNDSAMPLEATTR too) */
     signed char channels;           /* tag 130 (1..4); voices per timbre */
     short detune;                   /* tag 16 */
     short detuneRandom;             /* tag 17 */
@@ -86,7 +86,7 @@ struct SNDIPATCHHEADER {
                                        SNDPLATFORM_asyncresolvetimbre sets once the samples are in
                                        sound memory */
     int offsets[4];                 /* tags 136, 137, 148, 149: each channel's sample offset */
-    int unknown78;                  /* tag 26 */
+    int loopDataOffset;             /* tag 26: inferred, not read here. In Rising Sun a looping codec restarts from the data there */
     int stretch[4];                 /* tags 152..155 data: each channel's time-stretch data (stretch.c) */
     short stretchSize[4];           /* tags 152..155 length */
     unsigned short azimuths[4];     /* each channel's azimuth */

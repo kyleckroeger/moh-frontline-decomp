@@ -15,7 +15,7 @@ extern "C" void MIX_setpitch(int channel, int pitch) {
         pitch = 0x40000;
     if (!voice->resample) {
         voice->resample = (RSFSTATE*)SNDMEMI_allocz(sizeof(RSFSTATE));
-        if (sndmix.unknown0e >= 50)
+        if (sndmix.quality >= 50)
             highquality = 1;
         voice->resample->restore = 0;
         voice->resample->priority = 160;

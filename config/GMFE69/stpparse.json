@@ -75,5 +75,13 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "stpparse.c",
-  "original_file_index": 12885
+  "original_file_index": 12885,
+  "adapted_from": {
+    "repository": "https://github.com/lifewillbeokay/moh-rising-sun",
+    "paths": [
+      "src/sound/ea/sdrv_playtimbre.cpp",
+      "src/sound/ea/supmutf.cpp",
+      "src/sound/ea/supmutlf.cpp"
+    ]
+  }
 }

@@ -65,7 +65,7 @@ void SNDI_patchtohdr(void* bank, TAGGEDPATCH* patch, SNDSAMPLEFORMAT* format, SN
             SNDI_memcpy(attr->stretch[3], info.data, info.length);
             attr->stretchSize[3] = info.length;
         } else if (info.tag == 128)
-            attr->unknown07 = info.value;
+            attr->codecVersion = info.value;
         else if (info.tag == 130)
             format->channels = info.value;
         else if (info.tag == 132)

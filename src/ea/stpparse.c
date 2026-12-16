@@ -131,7 +131,7 @@ int SNDI_parsetimbre(void** stream, SNDIPATCHHEADER* header) {
     header->fxSend = tagvalue[19];
     header->wheelCurve = (signed char*)(tagdata[23] + tagvalue[23]);
     header->envelope = (int*)(tagdata[25] + tagvalue[25]);
-    header->unknown78 = tagvalue[26];
+    header->loopDataOffset = tagvalue[26];
     header->envelopeLevel = tagvalue[28];
     header->volLfo = (signed char*)(tagdata[29] + tagvalue[29]);
     header->volLfoLength = tagvalue[30];
@@ -142,7 +142,7 @@ int SNDI_parsetimbre(void** stream, SNDIPATCHHEADER* header) {
     header->pitchLfoRandom = tagvalue[35];
     header->detuneRange = tagvalue[36];
     header->unknown1f = tagvalue[37];
-    header->unknown02 = extvalue[0];
+    header->codecVersion = extvalue[0];
     header->channels = extvalue[2];
     header->type = extvalue[32];
     header->rate = extvalue[4];

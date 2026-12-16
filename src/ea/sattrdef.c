@@ -10,7 +10,7 @@ extern "C" int SND_attrsetdef(SNDSAMPLEATTR* attr) {
     attr->unknown04 = 64;
     attr->fxSend = 0;
     attr->wheelRange = 0;
-    attr->unknown07 = 2;
+    attr->codecVersion = 2;
     attr->rendermode = 512;
     for (i = 0; i < 4; i++) {
         attr->userdata[i] = 0;

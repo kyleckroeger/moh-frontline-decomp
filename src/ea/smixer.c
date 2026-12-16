@@ -202,7 +202,7 @@ extern "C" void MIX_reset(void) {
     sndmix.frameSamples = 320;
 }
 
-extern "C" void MIX_playinit(int index, int format, int memory, void* data, int unknown04, unsigned char* stretch,
+extern "C" void MIX_playinit(int index, int format, int memory, void* data, int loopdata, unsigned char* stretch,
                              int channels, int length, int loopstart, int loopend, int, int, int port) {
     SNDMIXVOICE* voice = &sndmix.voices[index];
     UNPACKINITPARAMS params;
@@ -245,7 +245,7 @@ extern "C" void MIX_playinit(int index, int format, int memory, void* data, int 
     if (sndmix.unpackInit[unpack]) {
         voice->unpack = (SFILTER*)SNDMEMI_allocz(sndmix.unpackSize[unpack]);
         params.data = data;
-        params.unknown04 = unknown04;
+        params.loopdata = loopdata;
         params.channels = channels;
         params.length = length;
         params.loopstart = loopstart;

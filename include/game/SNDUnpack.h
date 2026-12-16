@@ -10,7 +10,7 @@
 /* what MIX_playinit hands to an init function */
 struct UNPACKINITPARAMS {
     void* data;                      /* the channel's data, in memory */
-    int unknown04;                   /* -1 */
+    int loopdata;                    /* always -1 and not read here; inferred: Rising Sun passes the data that a loop restarts from */
     int channels;
     unsigned int length;             /* frames */
     unsigned int loopstart;          /* frames */
