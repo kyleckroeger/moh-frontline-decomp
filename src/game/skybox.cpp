@@ -9,8 +9,7 @@
 // disabled); SetTextures (the level's sky-box resource (type 13) names six
 // shape files, which are loaded from the level's big file and set as the
 // faces' textures; a missing resource is reported through DebugMsg); the
-// destructor (the six files closed); the weak, empty CTexture default
-// constructor; DestroyInstance, GetInstance, CreateInstance and InitClass
+// destructor (the six files closed); DestroyInstance, GetInstance, CreateInstance and InitClass
 // (the singleton, screen clearing and the face bins; the ready flag is a
 // guarded function-local static, never set, as in the image); the static
 // initialisation (the projection matrix, the eight corner vertices of a +-1
@@ -23,7 +22,11 @@
 // texture) and IsUsed. The classes, functions and globals are named by the
 // symbols (CRenderBinData by CRenderBin's RTTI record); the members, the
 // resource record, the tag data and the views are inferred. The file is
-// compiled with RTTI, as its RTTI records show.
+// compiled with RTTI, as its RTTI records show, and with deferred inlining, so
+// the image holds the functions in the reverse of this order. The constructor
+// is out of line in the source (inferred): the original places the weak
+// CTexture constructor it needs right after the destructor, and the linker
+// strips the constructor itself, which CreateInstance inlines.
 #include "game/LevelFileContents.h"
 #include <dolphin/gx.h>
 
@@ -49,14 +52,7 @@ void TLT_CloseFile(void*);
 /* Inferred: the packet's write cursor at +8. */
 #include "game/CDmaPacket.h"
 
-class CTexture {
-public:
-    CTexture();
-    void Set(ShapeFile*, bool);
-    void Load(CDmaPacket&, CRenderList*);
-
-    unsigned char unknown00[64];
-};
+#include "game/CTexture.h"
 
 #include "game/CScreen.h"
 
@@ -66,49 +62,9 @@ public:
 
 #include "game/ConfigView.h"
 
-/* Inferred: the sky-box resource's six face entries (8 bytes each, the shape
-   file name at +4). */
 #include "game/ISceneNode.h"
 
-class CSkyBox : public ISceneNode {
-public:
-    struct SVertex {
-        SVertex();
-
-        float x, y, z;
-        float unknown0c;
-        float u, v;
-        float unknown18[2];
-    } __attribute__((aligned(16)));
-
-    CSkyBox() : data24(0), m_drawEnabled(true) {
-        for (int i = 0; i < 6; i++)
-            m_shapes[i] = 0;
-    }
-    virtual ~CSkyBox();
-    virtual void Draw(CDrawContext&);
-    virtual bool IsVisible(CDrawContext&) const;
-    virtual bool IsDrawEnabled() const;
-    void SetTextures();
-    static void DestroyInstance();
-    static CSkyBox* GetInstance();
-    static CSkyBox* CreateInstance();
-    static void InitClass(CRenderList*, CScreen*);
-
-    int data24;
-    CTexture m_textures[6];
-    ShapeFile* m_shapes[6];
-    bool m_drawEnabled;
-    SVertex m_vertices[6][10];
-    int m_vertexCounts[6];
-    unsigned char unknown948[8];
-    CMatrix m_matrix;
-    CMatrix m_matrix2;
-
-    static CRenderList* sm_pRenderList;
-    static CScreen* sm_pScreen;
-    static CSkyBox* sm_pSingleton;
-};
+#include "game/CSkyBox.h"
 
 CRenderList* CSkyBox::sm_pRenderList;
 CScreen* CSkyBox::sm_pScreen;
@@ -215,15 +171,66 @@ static const float g_skyBoxUV[4][2] = {
     {0.0f, 0.0f}, {1.0f, 0.0f}, {1.0f, 1.0f}, {0.0f, 1.0f},
 };
 
-__declspec(weak) bool CSkyBox::IsVisible(CDrawContext&) const {
-    return true;
+void CSkyBox::InitClass(CRenderList* list, CScreen* screen) {
+    static bool ready = false;
+    if (!ready) {
+        sm_pRenderList = list;
+        sm_pScreen = screen;
+        for (int i = 0; i < 6; i++) {
+            g_skyBoxRenderBin[i].m_face = i;
+            sm_pRenderList->Register(g_skyBoxRenderBin[i]);
+        }
+    }
 }
 
-__declspec(weak) bool CSkyBox::IsDrawEnabled() const {
-    return m_drawEnabled;
+CSkyBox* CSkyBox::CreateInstance() {
+    if (!sm_pSingleton) {
+        sm_pSingleton = new CSkyBox;
+        sm_pScreen->SetClear(false);
+        for (int i = 0; i < 6; i++)
+            g_skyBoxRenderBin[i].m_enabled = true;
+    }
+    return sm_pSingleton;
 }
 
-__declspec(weak) CSkyBox::SVertex::SVertex() {
+CSkyBox* CSkyBox::GetInstance() {
+    return sm_pSingleton;
+}
+
+void CSkyBox::DestroyInstance() {
+    delete sm_pSingleton;
+    sm_pScreen->SetClear(true);
+    sm_pSingleton = 0;
+    for (int i = 0; i < 6; i++)
+        g_skyBoxRenderBin[i].m_enabled = false;
+}
+
+CSkyBox::CSkyBox() : data24(0), m_drawEnabled(true) {
+    for (int i = 0; i < 6; i++)
+        m_shapes[i] = 0;
+}
+
+CSkyBox::~CSkyBox() {
+    for (int i = 0; i < 6; i++)
+        TLT_CloseFile(m_shapes[i]);
+}
+
+void CSkyBox::SetTextures() {
+    LevelFileContentsStruct_* resource = TLT_FindNextResourceByType((TLTResourceID)13, 0);
+    if (!resource) {
+        DebugMsg("No Skybox textures found in level contents file\n");
+        return;
+    }
+    m_shapes[0] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTLevelResource, resource)->skyboxFaces[0].value, 0);
+    m_shapes[1] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTLevelResource, resource)->skyboxFaces[1].value, 0);
+    m_shapes[2] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTLevelResource, resource)->skyboxFaces[2].value, 0);
+    m_shapes[3] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTLevelResource, resource)->skyboxFaces[3].value, 0);
+    m_shapes[4] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTLevelResource, resource)->skyboxFaces[4].value, 0);
+    m_shapes[5] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTLevelResource, resource)->skyboxFaces[5].value, 0);
+    for (int i = 0; i < 6; i++) {
+        if (m_shapes[i])
+            m_textures[i].Set(m_shapes[i], false);
+    }
 }
 
 void CSkyBox::Draw(CDrawContext& context) {
@@ -266,62 +273,5 @@ void CSkyBox::Draw(CDrawContext& context) {
     }
 }
 
-void CSkyBox::SetTextures() {
-    LevelFileContentsStruct_* resource = TLT_FindNextResourceByType((TLTResourceID)13, 0);
-    if (!resource) {
-        DebugMsg("No Skybox textures found in level contents file\n");
-        return;
-    }
-    m_shapes[0] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTLevelResource, resource)->skyboxFaces[0].value, 0);
-    m_shapes[1] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTLevelResource, resource)->skyboxFaces[1].value, 0);
-    m_shapes[2] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTLevelResource, resource)->skyboxFaces[2].value, 0);
-    m_shapes[3] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTLevelResource, resource)->skyboxFaces[3].value, 0);
-    m_shapes[4] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTLevelResource, resource)->skyboxFaces[4].value, 0);
-    m_shapes[5] = (ShapeFile*)TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTLevelResource, resource)->skyboxFaces[5].value, 0);
-    for (int i = 0; i < 6; i++) {
-        if (m_shapes[i])
-            m_textures[i].Set(m_shapes[i], false);
-    }
-}
-
-CSkyBox::~CSkyBox() {
-    for (int i = 0; i < 6; i++)
-        TLT_CloseFile(m_shapes[i]);
-}
-
-__declspec(weak) CTexture::CTexture() {
-}
-
-void CSkyBox::DestroyInstance() {
-    delete sm_pSingleton;
-    sm_pScreen->SetClear(true);
-    sm_pSingleton = 0;
-    for (int i = 0; i < 6; i++)
-        g_skyBoxRenderBin[i].m_enabled = false;
-}
-
-CSkyBox* CSkyBox::GetInstance() {
-    return sm_pSingleton;
-}
-
-CSkyBox* CSkyBox::CreateInstance() {
-    if (!sm_pSingleton) {
-        sm_pSingleton = new CSkyBox;
-        sm_pScreen->SetClear(false);
-        for (int i = 0; i < 6; i++)
-            g_skyBoxRenderBin[i].m_enabled = true;
-    }
-    return sm_pSingleton;
-}
-
-void CSkyBox::InitClass(CRenderList* list, CScreen* screen) {
-    static bool ready = false;
-    if (!ready) {
-        sm_pRenderList = list;
-        sm_pScreen = screen;
-        for (int i = 0; i < 6; i++) {
-            g_skyBoxRenderBin[i].m_face = i;
-            sm_pRenderList->Register(g_skyBoxRenderBin[i]);
-        }
-    }
+__declspec(weak) CSkyBox::SVertex::SVertex() {
 }

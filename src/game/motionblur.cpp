@@ -21,11 +21,7 @@ public:
     virtual bool IsUsed();
 };
 
-class CMotionBlur {
-public:
-    static void SetAmount(float);
-    static void Init(CRenderList*);
-};
+#include "game/CMotionBlur.h"
 
 static CRenderList* g_pRenderList;
 static float g_BlurAmount;

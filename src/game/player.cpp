@@ -16,10 +16,7 @@
 #include "game/CColor.h"
 #include "game/CFaderControl.h"
 
-class CFadeOut : public CFaderControl {
-public:
-    CFadeOut() : CFaderControl(CColor(0, 0, 0, 0), CColor(0, 0, 0, 128), 180.0f) {}
-};
+#include "game/CFadeOut.h"
 
 #include "game/CShellMenu.h"
 #include "game/CVector3.h"

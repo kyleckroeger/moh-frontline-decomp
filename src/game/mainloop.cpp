@@ -83,15 +83,7 @@ extern const float DEFAULT_FOV;
 
 #include "game/CWeaponFactory.h"
 
-class CBulletDecalManager {
-public:
-    CBulletDecalManager();
-    ~CBulletDecalManager();
-    void Init__NotTheVirtualOne();
-    void Reset();
-
-    unsigned char unknown000[1484];
-};
+#include "game/CBulletDecalManager.h"
 
 
 CAnimObjectFactory g_AnimObjFactory;
@@ -140,13 +132,7 @@ CWorldObject::SAcquireSet g_idSet = {{0, 1, 2, 3}};
 
 #include "game/ISceneNode.h"
 
-class CSkyBox : public ISceneNode {
-public:
-    static CSkyBox* CreateInstance();
-    static CSkyBox* GetInstance();
-    static void DestroyInstance();
-    void SetTextures();
-};
+#include "game/CSkyBox.h"
 
 #include "game/CScene.h"
 

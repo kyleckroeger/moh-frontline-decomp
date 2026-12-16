@@ -4277,6 +4277,15 @@ their accessor inlines are gone: the users write `m_extentMinX->value`. All 71 i
   CScreenFieldMode; Moh2's CDrawContext is the shared one.
 - SurfaceView (player, thrown_obj, impact_dtor) and decal's SurfaceInfo are CDBFile.h's CDBTri info word.
 
+### CBulletDecalManager.h, CSkyBox.h, CMotionBlur.h, CFadeOut.h; skybox.cpp is a deferred file
+- The four classes had one full definition and partial views in Moh2, mainloop, world_object and player; each is a header now.
+- skybox.cpp's private CTexture ("an __arraydtor goes missing", parked since hA16) held the header back: the file emitted
+  CTexture's weak constructor by a placed definition. The file is `-inline deferred,auto` in reverse image order, with
+  CSkyBox's constructor out of line between DestroyInstance and the destructor: the weak CTexture constructor then falls
+  after the destructor and IsVisible/IsDrawEnabled first, as in the image, with no placed copy (only SVertex's is
+  left). The linker strips the constructor, which its one caller inlines. The same change puts .sdata2 and the first 180 bytes of
+  .rodata in the original's order, so the unit owns all its data.
+
 ## Cleanup run 2, lane dC: EA library headers (2026-12-16)
 
 ### SNDSystem.h: sndgs, the voice record, the system options

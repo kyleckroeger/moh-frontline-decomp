@@ -125,14 +125,7 @@ public:
 #include "game/CParticleSystem.h"
 
 
-class CBulletDecalManager {
-public:
-    void AddBulletDecal(const CCollision&, bool);
-
-    unsigned char unknown00[1024];
-};
-
-extern CBulletDecalManager g_BulletDecalManager;
+#include "game/CBulletDecalManager.h"
 
 /* inferred: the shooter's AI view (+4) */
 struct ShooterAIView {

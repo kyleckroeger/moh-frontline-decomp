@@ -173,7 +173,7 @@ typedef CSprite::EPolyPrimType PolyPrimType;
 #include "game/CPlayerObject.h"
 
 
-class CSkyBox { public: static void InitClass(CRenderList*, CScreen*); };
+#include "game/CSkyBox.h"
 #include "game/CProjectileBullet.h"
 
 #include "game/CPlayerWeaponObject.h"
@@ -185,15 +185,12 @@ class CSkyBox { public: static void InitClass(CRenderList*, CScreen*); };
 #include "game/CRenderBin.h"
 
 
-class CBulletDecalManager { public: static void InitClass(CRenderList*, CScreen*); };
-class CMotionBlur { public: static void Init(CRenderList*); static void SetAmount(float); };
+#include "game/CBulletDecalManager.h"
+#include "game/CMotionBlur.h"
 #include "game/CFaderControl.h"
 
 
-class CFadeOut : public CFaderControl {
-public:
-    CFadeOut() : CFaderControl(CColor(0, 0, 0, 0), CColor(0, 0, 0, 128), 180.0f) {}
-};
+#include "game/CFadeOut.h"
 
 class CFadeIn : public CFaderControl {
 public:
