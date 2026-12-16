@@ -477,7 +477,7 @@
     "src/game/renderlist.cpp": "467b6fb7e4c0f4fa52d74df71c6aa14909036457dabeb0539986dc6e9d6514b4",
     "src/game/scene.cpp": "62ce87f2b5ee80195f556effa0507dcf33a7e8766c678f1bfb938da2dd86419c",
     "src/game/shadow.cpp": "453b9db6da179eae3a1bb1c558d4236f168f024a508aae37b3183a3f5aa41854",
-    "src/game/skelblend.cpp": "6eecdefd17fe184cb7b33c8cc4fe36cf644bbb0d734fd15dc28671ccfdc5a051",
+    "src/game/skelblend.cpp": "808b94b706dee9a127ab8293b1807ecdb5df7dd8af1e3a8a371a1968d6cdb2db",
     "src/game/skeleton.cpp": "e5af257d9c2e7904a8573871ee4a355c3d3bd855c78897c42f5603a40b7c0ab6",
     "src/game/skybox.cpp": "307cc988c5555286b57064ba1749b1f5abf45a1e6df7ab3eb045de5082e7a8b7",
     "src/game/sound.cpp": "aeb737455c08b98e5ce9d64dbcd02befe56d55aec3f5535336330b4c3d2c6615",
@@ -1618,7 +1618,7 @@
     "config/GMFE69/sinit16.json": "ff45d145fb68200ac56383e842151a31a231200c72a19d2ba8cc0bdddba52c35",
     "config/GMFE69/sinitut.json": "b1951a6d1a1713279b688603230010494e79a0dc008e7cafab4471fb499bfaf0",
     "config/GMFE69/sinitxa.json": "aace755f15186e1995be590cd3ef903fff3fc2397dc05b3f79b50b92f254a3f5",
-    "config/GMFE69/skelblend.json": "78dcf16bc6285107d9de8617c3c6d10a80bdf2ecef489fade9e4aa3730ec2644",
+    "config/GMFE69/skelblend.json": "046a1b642bf19336fdd56bc9c88ce156cb232c7aab21bf80ceca0be54b81d2fa",
     "config/GMFE69/skeleton.json": "d0085344438cafc0925862d9fb473be7f1403b70fb96ed7cd5fab3a77c5db316",
     "config/GMFE69/skybox.json": "e2284aae6df3cf66b8588da50b78ae2ddc875ad8d579aae07c4fa0d3ccd583a0",
     "config/GMFE69/slib.json": "1fc9430f593677dd1216bf27da72d80c3acd79dc0db912f07ddac211f89a8f93",
@@ -25108,7 +25108,7 @@
         "on",
         "-O4,p",
         "-inline",
-        "auto",
+        "auto,deferred",
         "-pragma",
         "cats off",
         "-pragma",
@@ -25123,10 +25123,12 @@
         "-fp_contract",
         "on"
       ],
-      "strip_unused": false,
-      "discarded_functions": [],
-      "object_sha256": "b87d785c13b77de0eea9ca83dac3b71a5a3d09a50036c32265a938e22166fda2",
-      "linked_sha256": "ddeaeafcf4bafe30bf514f40d0c87f23f0c82ac247566810e8fbbf78cbad85c2"
+      "strip_unused": true,
+      "discarded_functions": [
+        "BlendValues__FP11CharFrame_tP11CharFrame_tf"
+      ],
+      "object_sha256": "986d1516c76c481c1121ceb78758995777b2fcd1b5c4e975831b821e2f8f1fe0",
+      "linked_sha256": "2296fe7b906ad1f0754305288e835949706c1465148bf5af3dc84fb021eebc5f"
     },
     {
       "id": "scrsfl",

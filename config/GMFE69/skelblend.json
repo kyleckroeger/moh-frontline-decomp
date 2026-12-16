@@ -18,7 +18,7 @@
     "on",
     "-O4,p",
     "-inline",
-    "auto",
+    "auto,deferred",
     "-pragma",
     "cats off",
     "-pragma",
@@ -36,7 +36,7 @@
   "include_dirs": [
     "include/dolphin-sdk/libc"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "src/game",
   "sections": [
     {
@@ -49,11 +49,21 @@
       "name": "extab",
       "address": "0x8000b5d0",
       "size": 16,
-      "type": 1
+      "type": 1,
+      "linked_offset": 8,
+      "linked_size": 24
     },
     {
       "name": "extabindex",
       "address": "0x800127b8",
+      "size": 24,
+      "type": 1,
+      "linked_offset": 12,
+      "linked_size": 36
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x8034fd38",
       "size": 24,
       "type": 1
     }
@@ -76,40 +86,13 @@
     "OrientLerpAngle": "0x800b8418"
   },
   "undefined_in_discarded_code": [],
-  "discarded_functions": [],
+  "discarded_functions": [
+    "BlendValues__FP11CharFrame_tP11CharFrame_tf"
+  ],
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "skelblend.cpp",
-  "original_file_index": 3215,
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 4,
-      "address": "0x8034fd3c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 4,
-      "size": 4,
-      "address": "0x8034fd40"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 8,
-      "address": "0x8034fd48"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 16,
-      "size": 4,
-      "address": "0x8034fd38"
-    }
-  ]
+  "original_file_index": 3215
 }

@@ -1,4 +1,4 @@
-// A fragment of skelblend.cpp (0x80069c80): _unpack_skel_frame and
+// skelblend.cpp (0x80069c80), the whole file: _unpack_skel_frame and
 // BlendSkelFrames. _unpack_skel_frame unpacks one weighted motion frame: it
 // copies and byte-swaps the packed header's position, bend, rotation, height
 // and angle, splits each between the output frame and the weighted frame
@@ -14,7 +14,8 @@
 // angle +40, bend +44, bone values +56 pointing at storage of 80 triples from
 // +64; 16-byte aligned, from the stack frame), the list layout (count +0,
 // 80-byte weighted frames from +8, weight at +4 of each), the flag meanings and
-// the helpers are inferred.
+// the helpers are inferred. The file compiles with -inline auto,deferred; the
+// definitions are written last to first, and the compiler emits them in reverse.
 
 /* inferred: swaps a short's bytes through a byte buffer (the shape seen in
    propdat.cpp and skeleton.cpp) */
@@ -114,6 +115,37 @@ extern "C" void OrientLerpAngle(int*, int, int, float);
 static inline unsigned int SetBoneCount(CharFrame_t* frame, unsigned int count) {
     frame->m_count = count;
     return count;
+}
+
+static void _unpack_skel_frame(CharFrame_t* frame, AnimMotWeightFrame_t* weight);
+void BlendValues(CharFrame_t* out, CharFrame_t* frame, float weight);
+
+extern "C" void BlendSkelFrames(CharFrame_t* out, AnimMotFrameList_t* list) {
+    CharFrame_t frame;
+    unsigned int i;
+    unsigned int count;
+    float weight;
+    float z;
+    float y;
+    float x;
+
+    count = list->m_count;
+    if (count == 0)
+        return;
+    frame.m_values = frame.m_storage;
+    _unpack_skel_frame(out, &list->m_frames[0]);
+    for (i = 1; i < count; i++) {
+        weight = list->m_frames[i].m_weight;
+        _unpack_skel_frame(&frame, &list->m_frames[i]);
+        x = out->m_position[0];
+        y = out->m_position[1];
+        z = out->m_position[2];
+        out->m_position[0] = weight * (frame.m_position[0] - x) + x;
+        out->m_position[1] = weight * (frame.m_position[1] - y) + y;
+        out->m_position[2] = weight * (frame.m_position[2] - z) + z;
+        BlendValues(out, &frame, weight);
+        OrientLerpAngle(&out->m_angle, frame.m_angle, out->m_angle, weight);
+    }
 }
 
 static void _unpack_skel_frame(CharFrame_t* frame, AnimMotWeightFrame_t* weight) {
@@ -226,8 +258,9 @@ static void _unpack_skel_frame(CharFrame_t* frame, AnimMotWeightFrame_t* weight)
     frame->m_bend[2] = (bend.v[2] * (mirrored ? -1 : 1)) << 8;
 }
 
-/* inferred: moves each bone's values towards the frame's by the weight */
-static inline void BlendValues(CharFrame_t* out, CharFrame_t* frame, float weight) {
+// Inferred: moves each bone's values towards the frame's by the weight. BlendSkelFrames expands it; its constants stand
+// in the original's .sdata2 where this function was compiled before the linker dropped it.
+void BlendValues(CharFrame_t* out, CharFrame_t* frame, float weight) {
     int count;
     int fixed;
     short* from;
@@ -242,33 +275,5 @@ static inline void BlendValues(CharFrame_t* out, CharFrame_t* frame, float weigh
         to[2] = to[2] + ((short)(from[2] - to[2]) * fixed >> 12);
         to += 3;
         from += 3;
-    }
-}
-
-extern "C" void BlendSkelFrames(CharFrame_t* out, AnimMotFrameList_t* list) {
-    CharFrame_t frame;
-    unsigned int i;
-    unsigned int count;
-    float weight;
-    float z;
-    float y;
-    float x;
-
-    count = list->m_count;
-    if (count == 0)
-        return;
-    frame.m_values = frame.m_storage;
-    _unpack_skel_frame(out, &list->m_frames[0]);
-    for (i = 1; i < count; i++) {
-        weight = list->m_frames[i].m_weight;
-        _unpack_skel_frame(&frame, &list->m_frames[i]);
-        x = out->m_position[0];
-        y = out->m_position[1];
-        z = out->m_position[2];
-        out->m_position[0] = weight * (frame.m_position[0] - x) + x;
-        out->m_position[1] = weight * (frame.m_position[1] - y) + y;
-        out->m_position[2] = weight * (frame.m_position[2] - z) + z;
-        BlendValues(out, &frame, weight);
-        OrientLerpAngle(&out->m_angle, frame.m_angle, out->m_angle, weight);
     }
 }
