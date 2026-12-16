@@ -65,11 +65,11 @@ The result is an analysis image. The original ELF's symbol tables are not reprod
 
 ## Local setup
 
-Requires Python 3.9+ on Linux x86-64 (including WSL2) or macOS ARM64. Tools are downloaded into ignored `build/tools/` and `build/compiler/` with pinned SHA-256 checksums; on Linux, wibo runs the Windows compilers natively.
+Requires Python 3.9+ on Linux x86-64 (including WSL2) or macOS ARM64. Tools are downloaded into ignored `build/tools/` and `build/compiler/` with pinned SHA-256 checksums (about 215 MB; the compilers come during the first `reconstruct.py`); on Linux, wibo runs the Windows compilers natively.
 
 ```sh
 python3 tools/import_disc.py "/path/to/Medal of Honor - Frontline (USA).iso"   # extract the executables
-python3 tools/setup.py          # download the pinned tools and compilers
+python3 tools/setup.py          # download the pinned tools
 python3 tools/audit.py          # read the original's symbols and sections
 python3 tools/baseline.py       # check the tools on the original's own bytes
 python3 tools/reconstruct.py    # build the source and compare the complete image
