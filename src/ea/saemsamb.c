@@ -1,27 +1,11 @@
-/* EA's AEMS module-bank install (saemsamb.c): SNDAEMSI_addmodulebank takes
-   the first free slot of sndaems's 16 bank pointers, registers the bank's
-   patch and MIDI sound banks with SNDbankadd (failing with its result), asks
-   the caller's allocator for the final block (smaller when one sound bank
-   reports 7, so only its header is kept), copies the module header and the
-   sound bank headers when the block moved, resolves the bank, records the
-   sound bank handles and installs it, returning the slot. The global names
-   come from the symbols; MODULEBANK is named by the mangled symbol, its
-   members (and sndaems's) follow saemsmbf.c and are inferred, and the local
-   names are not original. Compiled as C++ like the rest of the sound
-   library. */
-#include "game/GamePtr32.h"
-
-#include "game/AEMSModuleBank.h"
-
-struct SNDAEMSVIEW {
-    unsigned char unknown00[12];
-    MODULEBANK** banks;
-    unsigned char unknown10[24];
-    unsigned char loading;
-    unsigned char unknown29[27];
-};
-
-extern SNDAEMSVIEW sndaems;
+/* EA's AEMS module-bank install (saemsamb.c): SNDAEMSI_addmodulebank takes the first free slot of
+   sndaems's 16 bank pointers, registers the bank's patch and MIDI sound banks with SNDbankadd
+   (failing with its result), asks the caller's allocator for the final block (smaller when one
+   sound bank reports 7, so only its header is kept), copies the module header and the sound bank
+   headers when the block moved, resolves the bank, records the sound bank handles and installs it,
+   returning the slot. The global names come from the symbols, and the local names are not original.
+   Compiled as C++ like the rest of the sound library. */
+#include "game/AEMS.h"
 
 extern "C" {
 int SNDbankadd(int*, void*);
@@ -82,8 +66,8 @@ int SNDAEMSI_addmodulebank(void* data, char* name, int flag, void* (*realloc)(vo
     }
 
     SNDAEMSI_resolvemodulebank(bank, name, flag);
-    bank->info->soundBank = patchBank;
-    bank->info->soundBank2 = midiBank;
+    bank->info->patchBank = patchBank;
+    bank->info->midiBank = midiBank;
     sndaems.banks[slot] = bank;
     return slot;
 }

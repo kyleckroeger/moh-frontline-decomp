@@ -1,28 +1,12 @@
-/* EA's AEMS asynchronous module-bank loader (saemsmbf.c).
-   SNDAEMSI_asyncloadmodulebank records the request (file and stream names
-   and offsets, load buffer, allocator), takes the first free bank slot,
-   opens the file and registers SNDAEMSI_almbservice with the sound server;
-   the service steps through the load: the 56-byte header read into the load
-   buffer, the rest of the module data into memory from the allocator, the
-   close, then the bank's patch and MIDI sound banks through SNDBANK_asyncload;
-   when both are loaded it resolves the bank, records its sound bank handles,
-   installs it and frees the names. SNDAEMS_asyncloadmodulebankdone reports
-   whether a load is pending. The global names come from the symbols;
-   MODULEBANK is named by the mangled symbols, its members (and sndaems's)
-   are inferred. */
-#include "game/GamePtr32.h"
-
-#include "game/AEMSModuleBank.h"
-
-struct SNDAEMSVIEW {
-    unsigned char unknown00[12];
-    MODULEBANK** banks;
-    unsigned char unknown10[24];
-    unsigned char loading;
-    unsigned char unknown29[27];
-};
-
-extern SNDAEMSVIEW sndaems;
+/* EA's AEMS asynchronous module-bank loader (saemsmbf.c). SNDAEMSI_asyncloadmodulebank records the
+   request (file and stream names and offsets, load buffer, allocator), takes the first free bank
+   slot, opens the file and registers SNDAEMSI_almbservice with the sound server; the service steps
+   through the load: the 56-byte header read into the load buffer, the rest of the module data into
+   memory from the allocator, the close, then the bank's patch and MIDI sound banks through
+   SNDBANK_asyncload; when both are loaded it resolves the bank, records its sound bank handles,
+   installs it and frees the names. SNDAEMS_asyncloadmodulebankdone reports whether a load is
+   pending. The global names come from the symbols. */
+#include "game/AEMS.h"
 
 extern "C" {
 int FILESYS_opstatus(int);
@@ -130,8 +114,8 @@ void SNDAEMSI_almbservice() {
         iSNDserverremoveclient(SNDAEMSI_almbservice);
         SNDSYS_entercritical();
         SNDAEMSI_resolvemodulebank(SNDAEMSalmbpmb, SNDAEMSalmbstreamfilename, SNDAEMSalmbstreamfileoffset);
-        SNDAEMSalmbpmb->info->soundBank = SNDAEMSalmbpatchbankhandle;
-        SNDAEMSalmbpmb->info->soundBank2 = SNDAEMSalmbmidibankhandle;
+        SNDAEMSalmbpmb->info->patchBank = SNDAEMSalmbpatchbankhandle;
+        SNDAEMSalmbpmb->info->midiBank = SNDAEMSalmbmidibankhandle;
         sndaems.banks[SNDAEMSalmbmodulebankhandle] = SNDAEMSalmbpmb;
         SNDMEMI_free(SNDAEMSalmbfilename);
         if (SNDAEMSalmbstreamfilename)

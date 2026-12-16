@@ -4352,3 +4352,16 @@ All users exact. What decided the members:
 - sdfx.c now takes the SDK's include directories, for the driver record's AX types.
 - Tags 152..155 (SNDIPATCHHEADER.stretch, SNDSAMPLEATTR.stretch): the driver hands them to MIX_playinit, which hands them to
   SFILTER_timestretchinit.
+
+### AEMS.h (and AEMSModuleBank.h): the audio event system
+
+All five users exact. What decided the members:
+
+- A component definition starts with 12 bytes common to all kinds: id, kind, inputs, outputs, and one AEMSLINKDEFVIEW (target list, count)
+  for each output. The player's "timeUsed" and "frameUsed" are the counts of its second and third output: nothing is computed for an output
+  that goes nowhere. So the player's +0x14 and +0x18 are its outputs 2 and 3, remaining and position in ms (as saemsbnk.c computes them).
+- MODULE's +6 is compared with updatemodules' argument: 1 after an event, 0 from the 100 Hz timer (onEvent).
+- patchBank, midiBank, streamFile and streamOffset: the loader's SNDAEMSalmbpatchbankhandle, ...midibankhandle, ...streamfilename and
+  ...streamfileoffset are stored there. The sound number's ranges 0x4000, 0x8000 and 0xc000 select the patch, MIDI and stream players;
+  nothing in the game sets the MIDI ones.
+- sndaems.period is 10, the ms between updates; component delays and times are divided by it.

@@ -3,35 +3,9 @@
    time and, from bank version 9, dry inputs), stops it on a zero input, and while playing reports
    the time remaining and the current position in milliseconds (64-bit arithmetic for large frame
    counts) and applies the inputs that changed to the voice; SNDAEMS_linkbank installs it in
-   sndaems. sndaems, AEMSCOMPDYNAMICPLAYER and the functions are named by their symbols; the player
-   and definition views (fields named by use) and the clamp helper are inferred, following
-   saemsstr.c. */
-#include "game/GamePtr32.h"
+   sndaems. The clamp helper is inferred, following saemsstr.c. */
 
-struct AEMSCOMPDYNAMICPLAYER {
-    void* def;
-    unsigned char unknown04[8];
-    int* in;
-    int out;
-    int unknown14;
-    int unknown18;
-    int handle;
-    unsigned char unknown20[12];
-    unsigned short sound;
-    unsigned char playing;
-    unsigned char unknown2f;
-    unsigned short pitch;
-    unsigned short time;
-    unsigned short azimuth;
-    short elevation;
-    unsigned short volume;
-    unsigned short fx;
-    unsigned short lowpass;
-    unsigned short highpass;
-    unsigned short dry;
-};
-
-#include "game/AEMSModuleBank.h"
+#include "game/AEMS.h"
 #include "game/SNDSystem.h"
 #include "game/SNDTypes.h"
 
@@ -65,7 +39,7 @@ static inline int AEMS_CLAMP(int x, int lo, int hi) {
 }
 
 void SNDAEMSI_updateplayerbank(AEMSCOMPDYNAMICPLAYER* player) {
-    AEMSPLAYERDEFVIEW* def = (AEMSPLAYERDEFVIEW*)player->def;
+    AEMSPLAYERDEFVIEW* def = player->def;
 
     if (player->playing != player->in[7]) {
         if (player->in[7] == 1) {
@@ -97,15 +71,15 @@ void SNDAEMSI_updateplayerbank(AEMSCOMPDYNAMICPLAYER* player) {
                     player->dry = AEMS_CLAMP(player->in[10], 0, 32767);
                     opts.dryLevel = player->dry >> 8;
                 }
-                player->handle = SNDBANK_play(def->bank->info->soundBank, player->sound & 0x3FFF, &opts);
+                player->handle = SNDBANK_play(def->bank->info->patchBank, player->sound & 0x3FFF, &opts);
                 if (player->handle >= 0) {
                     player->out = 1;
-                    player->unknown14 = 0x7FFFFFFF;
-                    player->unknown18 = 0;
+                    player->remaining = 0x7FFFFFFF;
+                    player->position = 0;
                 } else {
                     player->out = 0;
-                    player->unknown14 = 0;
-                    player->unknown18 = 0;
+                    player->remaining = 0;
+                    player->position = 0;
                 }
             }
         } else if (player->in[7] == 2) {
@@ -115,8 +89,8 @@ void SNDAEMSI_updateplayerbank(AEMSCOMPDYNAMICPLAYER* player) {
             SNDstop(player->handle);
             player->handle = -1;
             player->out = 0;
-            player->unknown14 = 0;
-            player->unknown18 = 0;
+            player->remaining = 0;
+            player->position = 0;
         }
         player->playing = player->in[7];
     }
@@ -126,24 +100,24 @@ void SNDAEMSI_updateplayerbank(AEMSCOMPDYNAMICPLAYER* player) {
 
         if (index < 0) {
             player->out = 0;
-            player->unknown14 = 0;
-            player->unknown18 = 0;
+            player->remaining = 0;
+            player->position = 0;
         } else {
             voice = &sndgs.voices[index];
 
-            if (def->outputs->timeUsed > 0) {
-                player->unknown14 = SNDtimeremaining(player->handle) * 10;
-                if (player->unknown14 < 0)
-                    player->unknown14 = 0x7FFFFFFF;
+            if (def->links[1].count > 0) {
+                player->remaining = SNDtimeremaining(player->handle) * 10;
+                if (player->remaining < 0)
+                    player->remaining = 0x7FFFFFFF;
             }
-            if (def->outputs->frameUsed > 0) {
-                player->unknown18 = SNDPLATFORM_getcurframe(index);
-                if (player->unknown18 > 2000000)
-                    player->unknown18 = iSNDdivu64(iSNDmulu64(player->unknown18, 1000), voice->rate);
-                else if (player->unknown18 >= 0)
-                    player->unknown18 = player->unknown18 * 1000 / voice->rate;
+            if (def->links[2].count > 0) {
+                player->position = SNDPLATFORM_getcurframe(index);
+                if (player->position > 2000000)
+                    player->position = iSNDdivu64(iSNDmulu64(player->position, 1000), voice->rate);
+                else if (player->position >= 0)
+                    player->position = player->position * 1000 / voice->rate;
                 else
-                    player->unknown18 = 0;
+                    player->position = 0;
             }
             if (player->in[0] != player->pitch) {
                 player->pitch = AEMS_CLAMP(player->in[0], 0, 0xFFFF);
@@ -190,14 +164,6 @@ void SNDAEMSI_updateplayerbank(AEMSCOMPDYNAMICPLAYER* player) {
     }
 }
 
-struct SNDAEMSVIEW {
-    unsigned char unknown00[32];
-    void (*updateplayerbank)(AEMSCOMPDYNAMICPLAYER*);
-    unsigned char unknown24[32];
-};
-
-extern SNDAEMSVIEW sndaems;
-
 void SNDAEMS_linkbank() {
-    sndaems.updateplayerbank = SNDAEMSI_updateplayerbank;
+    sndaems.updatePlayerBank = SNDAEMSI_updateplayerbank;
 }

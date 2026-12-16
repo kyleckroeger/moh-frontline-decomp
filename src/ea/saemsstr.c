@@ -1,93 +1,20 @@
-/* EA's AEMS streaming file saemsstr.c:
-   SNDAEMS_streamrestore removes the stream task and destroys every stream
-   and its status record; SNDAEMSI_streamgethandle gives a player a free
-   stream, or takes the lowest priority one when the request outranks it;
-   SNDAEMSI_streamdying detaches a stream's player; and
-   SNDAEMSI_streamupdatestatus copies the stream's request status (and the
-   queued request's) into the player's outputs, releasing the stream when its
-   request has finished; SNDAEMSI_updateplayerstream starts a stream request
-   for the player's sound on a rising play input (or releases the stream on
-   stop) and applies the clamped pitch, volume, position, effect, filter,
-   time and dry inputs; SNDAEMSI_streamsystemtask queues each pending request
-   (and its loop section) on its stream outside the critical section, checking
-   that the player still owns the stream afterwards; and
-   SNDAEMSI_streamupdateattributes applies the inputs that changed.
-   SNDAEMS_streaminit, first, links the stream player, replaces any earlier
-   pool and divides the caller's memory between the streams (4-byte aligned
-   chunks, each stream created on its chunk), returning a chunk's size less
-   the stream overhead. SNDAEMSI_linkstream, last, installs the stream
-   player's update function in sndaems. AEMSSTREAMSTATUS and AEMSCOMPDYNAMICPLAYER are named by the mangled
-   symbols; their members, the stream pool view and the view of sndaems (68 bytes) are
-   inferred. */
-struct AEMSSTREAMREQUESTVIEW;
+/* EA's AEMS streaming file saemsstr.c: SNDAEMS_streamrestore removes the stream task and destroys
+   every stream and its status record; SNDAEMSI_streamgethandle gives a player a free stream, or
+   takes the lowest priority one when the request outranks it; SNDAEMSI_streamdying detaches a
+   stream's player; and SNDAEMSI_streamupdatestatus copies the stream's request status (and the
+   queued request's) into the player's outputs, releasing the stream when its request has finished;
+   SNDAEMSI_updateplayerstream starts a stream request for the player's sound on a rising play input
+   (or releases the stream on stop) and applies the clamped pitch, volume, position, effect, filter,
+   time and dry inputs; SNDAEMSI_streamsystemtask queues each pending request (and its loop section)
+   on its stream outside the critical section, checking that the player still owns the stream
+   afterwards; and SNDAEMSI_streamupdateattributes applies the inputs that changed.
+   SNDAEMS_streaminit, first, links the stream player, replaces any earlier pool and divides the
+   caller's memory between the streams (4-byte aligned chunks, each stream created on its chunk),
+   returning a chunk's size less the stream overhead. SNDAEMSI_linkstream, last, installs the stream
+   player's update function in sndaems. */
 
-#include "game/GamePtr32.h"
-
-struct AEMSCOMPDYNAMICPLAYER {
-    void* def;
-    unsigned char unknown04[8];
-    int* in;
-    int out;
-    int unknown14;
-    int unknown18;
-    int handle;
-    int queued;
-    int stream;
-    AEMSSTREAMREQUESTVIEW* request;
-    unsigned short sound;
-    unsigned char playing;
-    unsigned char unknown2f;
-    unsigned short pitch;
-    unsigned short time;
-    unsigned short azimuth;
-    short elevation;
-    unsigned short volume;
-    unsigned short fx;
-    unsigned short lowpass;
-    unsigned short highpass;
-    unsigned short dry;
-};
-
-#include "game/AEMSModuleBank.h"
+#include "game/AEMS.h"
 #include "game/SNDStream.h"
-
-/* inferred: the request a stream status record carries (player, stream id,
-   file, start and loop offsets, state) */
-struct AEMSSTREAMREQUESTVIEW {
-    AEMSCOMPDYNAMICPLAYER* player;
-    int id;
-    char* file;  // the stream file name
-    int start;
-    int loop;
-    unsigned char state;
-};
-
-struct AEMSSTREAMSTATUS {
-    char* buffer;
-    int handle;
-    int priority;
-    AEMSCOMPDYNAMICPLAYER* player;
-    AEMSSTREAMREQUESTVIEW request;
-};
-
-/* inferred: the stream pool */
-struct AEMSSTREAMPOOLVIEW {
-    char* memory;
-    int size;
-    int count;
-    int rate;
-    AEMSSTREAMSTATUS** statuses;
-};
-
-struct SNDAEMSVIEW {
-    unsigned char unknown00[16];
-    AEMSSTREAMPOOLVIEW* streams;
-    unsigned char unknown14[16];
-    void (*updateplayer)(AEMSCOMPDYNAMICPLAYER*);
-    unsigned char unknown28[28];
-};
-
-extern SNDAEMSVIEW sndaems;
 
 extern "C" {
 void SNDSYS_entercritical();
@@ -136,7 +63,7 @@ extern "C" int SNDAEMS_streaminit(char* memory, int size, int count) {
     sndaems.streams->memory = memory;
     sndaems.streams->size = size;
     sndaems.streams->count = count;
-    sndaems.streams->rate = 60;
+    sndaems.streams->requests = 60;
     sndaems.streams->statuses = (AEMSSTREAMSTATUS**)SNDMEMI_allocz(count * sizeof(AEMSSTREAMSTATUS*));
     SNDplaysetdef(&opts);
     chunk = size / count;
@@ -226,8 +153,8 @@ void SNDAEMSI_streamdying(AEMSSTREAMSTATUS* status) {
     }
     status->request.state = 0;
     status->player->out = 0;
-    status->player->unknown14 = 0;
-    status->player->unknown18 = 0;
+    status->player->remaining = 0;
+    status->player->position = 0;
     status->player->handle = -1;
     status->player->stream = -1;
     status->player->request = 0;
@@ -249,8 +176,8 @@ void SNDAEMSI_streamupdatestatus(AEMSCOMPDYNAMICPLAYER* player) {
         return;
     if (player->handle == 0x7FFFFFFF) {
         player->out = 0;
-        player->unknown14 = 0;
-        player->unknown18 = 0;
+        player->remaining = 0;
+        player->position = 0;
         player->handle = -1;
         player->stream = -1;
         status->player = 0;
@@ -266,8 +193,8 @@ void SNDAEMSI_streamupdatestatus(AEMSCOMPDYNAMICPLAYER* player) {
         SNDSTRM_requeststatus(player->queued, &queued);
     if (current.m_state == 3) {
         player->out = 0;
-        player->unknown14 = 0;
-        player->unknown18 = 0;
+        player->remaining = 0;
+        player->position = 0;
         player->handle = -1;
         player->queued = -1;
         status->player = 0;
@@ -280,16 +207,16 @@ void SNDAEMSI_streamupdatestatus(AEMSCOMPDYNAMICPLAYER* player) {
         if (player->request && status->request.state == 3) {
             status->request.state = 2;
         } else {
-            player->unknown14 = current.m_remaining;
-            player->unknown18 = current.m_played;
+            player->remaining = current.m_remaining;
+            player->position = current.m_played;
         }
     } else if (current.m_state == 0 || current.m_state == 1) {
         player->out = 1;
-        player->unknown14 = 0x7FFFFFFF;
+        player->remaining = 0x7FFFFFFF;
         if (player->request && player->queued >= 0 && queued.m_state == 2)
-            player->unknown18 = queued.m_played;
+            player->position = queued.m_played;
         else
-            player->unknown18 = 0;
+            player->position = 0;
     }
 }
 
@@ -303,7 +230,7 @@ static inline int AEMS_CLAMP(int x, int lo, int hi) {
 }
 
 void SNDAEMSI_updateplayerstream(AEMSCOMPDYNAMICPLAYER* player) {
-    AEMSPLAYERDEFVIEW* def = (AEMSPLAYERDEFVIEW*)player->def;
+    AEMSPLAYERDEFVIEW* def = player->def;
     AEMSSTREAMDEFVIEW* stream;
 
     if (player->playing != player->in[7]) {
@@ -331,11 +258,11 @@ void SNDAEMSI_updateplayerstream(AEMSCOMPDYNAMICPLAYER* player) {
                     }
                     request->player = player;
                     request->id = stream->id;
-                    request->file = def->bank->info->name;
-                    request->start = def->bank->info->user + stream->start;
+                    request->file = def->bank->info->streamFile;
+                    request->start = def->bank->info->streamOffset + stream->start;
                     if (stream->flags & 1) {
                         request->state = 2;
-                        request->loop = def->bank->info->user + stream->loop;
+                        request->loop = def->bank->info->streamOffset + stream->loop;
                         player->request = request;
                     } else {
                         request->state = 1;
@@ -343,8 +270,8 @@ void SNDAEMSI_updateplayerstream(AEMSCOMPDYNAMICPLAYER* player) {
                         player->request = 0;
                     }
                     player->out = 1;
-                    player->unknown14 = 0x7FFFFFFF;
-                    player->unknown18 = 0;
+                    player->remaining = 0x7FFFFFFF;
+                    player->position = 0;
                     player->pitch = AEMS_CLAMP(player->in[0], 0, 0xFFFF);
                     SNDSTRM_pitchmult(player->stream, player->pitch);
                     player->volume = AEMS_CLAMP(player->in[2], 0, 0xFFFF);
@@ -368,8 +295,8 @@ void SNDAEMSI_updateplayerstream(AEMSCOMPDYNAMICPLAYER* player) {
                     AEMSSTREAMREQUESTVIEW* request;
 
                     player->out = 0;
-                    player->unknown14 = 0;
-                    player->unknown18 = 0;
+                    player->remaining = 0;
+                    player->position = 0;
                     request = player->request;
 
                     if (request) {
@@ -434,15 +361,15 @@ void SNDAEMSI_streamsystemtask() {
             else
                 status->request.state = 0;
             player->out = 1;
-            player->unknown14 = 0x7FFFFFFF;
-            player->unknown18 = 0;
+            player->remaining = 0x7FFFFFFF;
+            player->position = 0;
         }
     }
     SNDSYS_leavecritical();
 }
 
 void SNDAEMSI_streamupdateattributes(AEMSCOMPDYNAMICPLAYER* player) {
-    AEMSPLAYERDEFVIEW* def = (AEMSPLAYERDEFVIEW*)player->def;
+    AEMSPLAYERDEFVIEW* def = player->def;
 
     SNDAEMSI_streamupdatestatus(player);
     if (player->stream == -1)
@@ -483,5 +410,5 @@ void SNDAEMSI_streamupdateattributes(AEMSCOMPDYNAMICPLAYER* player) {
 }
 
 void SNDAEMSI_linkstream() {
-    sndaems.updateplayer = SNDAEMSI_updateplayerstream;
+    sndaems.updatePlayerStream = SNDAEMSI_updateplayerstream;
 }

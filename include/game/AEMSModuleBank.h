@@ -1,6 +1,6 @@
 // AEMS module banks (EA's sound library: a module bank file, loaded by the game and installed by
 // SNDAEMSI_addmodulebank, saemsamb.c / saemsmbf.c; relocated by SNDAEMSI_resolvemodulebank, saems.c):
-// the bank header, the records it points at and the player definitions, as the files read them
+// the bank header, the records it points at, the modules and their components, as the files read them
 // (research/notes/disc-formats.md).
 //
 // Byte order: big-endian on the disc; nothing swaps it.
@@ -16,13 +16,15 @@
 
 #include "game/GamePtr32.h"
 
-/* inferred: a loaded bank's sound bank handles, then the stream file name and the offset of the
-   bank's streams in it (SNDAEMSI_resolvemodulebank's arguments; saemsstr queues them) */
+struct MODULEINSTANCE;
+
+/* inferred: a loaded bank's two sound banks, and the file its streams are in (SNDAEMSI_resolvemodulebank's arguments; the loader's
+   symbols name them: SNDAEMSalmbpatchbankhandle, ...midibankhandle, ...streamfilename, ...streamfileoffset) */
 struct AEMSBANKINFOVIEW {
-    int soundBank;
-    int soundBank2;
-    char* name;
-    int user;
+    int patchBank;
+    int midiBank;
+    char* streamFile;
+    int streamOffset;
 };
 
 /* inferred: a stream definition in a module bank (id, priority, flags, start and loop offsets in
@@ -63,24 +65,51 @@ struct MODULEBANK {
     GAME_PTR32(AEMSSTREAMDEFVIEW) streams;     // +0x34 version 5+ (saemsstr is the only reader)
 };
 
-/* inferred: a player definition (component kind 4) as the bank and stream players read it */
-struct AEMSPLAYEROUTPUTSVIEW {
-    unsigned char unknown00[12];
-    short timeUsed;
-    unsigned char unknown0e[6];
-    short frameUsed;
+/* inferred: where one output of a component goes: pairs of a component's index and its input's */
+struct AEMSLINKDEFVIEW {
+    GAME_PTR32(unsigned short) targets;
+    short count;
 };
 
+/* inferred: the start of every component definition */
+struct AEMSDEFVIEW {
+    unsigned int id;
+    unsigned char kind;                        // an index into aemscompinfo (saems.c)
+    unsigned char inputs;
+    unsigned char outputs;
+    unsigned char unknown07;
+    GAME_PTR32(AEMSLINKDEFVIEW) links;         // one for each output
+};
+
+/* inferred: a player definition (component kind 4) */
 struct AEMSPLAYERTABLEVIEW {
     GAME_PTR32(int) sounds;
     short count;
 };
 
-struct AEMSPLAYERDEFVIEW {
-    unsigned char unknown00[8];
-    GAME_PTR32(AEMSPLAYEROUTPUTSVIEW) outputs;
+struct AEMSPLAYERDEFVIEW : AEMSDEFVIEW {
     GAME_PTR32(AEMSPLAYERTABLEVIEW) table;
     GAME_PTR32(MODULEBANK) bank;
+};
+
+/* inferred: a module's run-time lists */
+struct MODULEINSTANCELISTVIEW {
+    MODULEINSTANCE** instances;                // one for each slot, or 0
+    short live;
+    int* offsets;                              // each component's offset in an instance's data
+};
+
+/* a module, in the bank file (28 bytes from version 8, 20 before); named by the symbols, the members inferred */
+struct MODULE {
+    unsigned short id;
+    short slots;                               // how many instances can live
+    short components;
+    short onEvent;                             // 1: updated after each event, 0: at 100 Hz
+    int trigger;                               // the event that starts an instance
+    GAME_PTR32(char) definitions;              // the components', packed
+    GAME_PTR32(MODULEINSTANCELISTVIEW) list;   // allocated at load
+    int linkTotal;                             // version 8+
+    int orderCount;                            // version 8+: how many components are updated
 };
 
 #endif
