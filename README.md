@@ -78,8 +78,6 @@ python3 -m unittest discover -s tests -v
 
 The importer reads the standard GameCube filesystem table of an uncompressed image (convert RVZ/NKit with Dolphin first). It extracts only the pinned executables into `orig/GMFE69/`, checks their sizes and SHA-1/SHA-256 digests, and leaves the input image untouched.
 
-If `reconstruct.py` reports that `bsbifunc` or `attachobject` differs in a clean checkout, move the checkout to a directory with another path length: the compiler's output for two functions [depends on it](research/notes/checkout-path.md).
-
 Run the scripts from any directory; all outputs remain inside this checkout. `baseline.py` and `reconstruct.py` recreate their own build directories, so keep experiments under `scratch/`.
 
 ## Outputs

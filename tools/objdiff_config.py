@@ -65,6 +65,24 @@ def split_ranges(units, bounds):
     return ranges
 
 
+def drop_order_conflicts(ranges, reference=".text"):
+    """dtk links units in one order for every section. Where the units of a split file follow each other one way in
+    .text and the other way in a data section, leave the later unit's data range out: dtk fills it, and only code
+    is diffed. dtk places .ctors and .dtors by their functions."""
+    order = {uid: start for uid, items in ranges.items() for name, start, _ in items if name == reference}
+    last = {}
+    entries = sorted((start, name, uid) for uid, items in ranges.items() for name, start, _ in items)
+    dropped = set()
+    for start, name, uid in entries:
+        if name in (reference, ".ctors", ".dtors") or uid not in order:
+            continue
+        previous = last.get(name)
+        if previous is not None and order[uid] < order[previous]:
+            dropped.add((previous, name))
+        last[name] = uid
+    return {uid: [r for r in items if (uid, r[0]) not in dropped] for uid, items in ranges.items()}
+
+
 def splits_text(header, units, ranges):
     """dtk splits covering exactly the accepted units; dtk auto-fills the rest."""
     blocks = []
@@ -100,7 +118,7 @@ def generate():
     run(tools / "dtk", "elf", "config", original_path, DEST / "elf-config")
     header = (DEST / "elf-config/splits.txt").read_text().split("\n\n", 1)[0]
     (DEST / "symbols.txt").write_text(normalize_symbols((DEST / "elf-config/symbols.txt").read_text()))
-    (DEST / "splits.txt").write_text(splits_text(header, units, split_ranges(units, bounds)))
+    (DEST / "splits.txt").write_text(splits_text(header, units, drop_order_conflicts(split_ranges(units, bounds))))
     (DEST / "config.yml").write_text(
         "object: " + json.dumps(str(reference)) + "\n"
         "hash: " + baseline["normalized_dol_sha1"] + "\n"

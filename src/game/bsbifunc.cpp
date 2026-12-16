@@ -5926,7 +5926,8 @@ bool DoTargetCheck(BSObject* object, int mode, int distance, int target, int*, i
             result = 0;
         break;
     case 4:
-        result = GetScript(filter->m_aiObject->CheckVisionSeekingMode());
+        // through void*: GC 1.3.2 can lose a class pointer's conversion to bool (research/notes/checkout-path.md)
+        result = (void*)GetScript(filter->m_aiObject->CheckVisionSeekingMode());
         break;
     case 5:
         if (!GetScript(filter->m_aiObject->CheckLineOfSightModeObject()))

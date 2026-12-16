@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-from objdiff_config import split_ranges, splits_text, unit_ranges
+from objdiff_config import drop_order_conflicts, split_ranges, splits_text, unit_ranges
 
 
 def unit(uid, *sections):
@@ -39,6 +39,16 @@ class ObjdiffRanges(unittest.TestCase):
         text = splits_text("Sections:\n\t.text type:code align:16", units, ranges)
         self.assertIn("A:\n\t.text       start:0x80001000 end:0x80001004", text)
         self.assertLess(text.index("A:"), text.index("B:"))
+
+    def test_data_range_against_the_code_order_is_left_to_dtk(self):
+        # AIObject.cpp's two units: the constructor's code comes first, its constants last
+        ranges = {"A": [(".text", 0x80001000, 0x80001010), (".sdata2", 0x80003010, 0x80003018)],
+                  "B": [(".text", 0x80001010, 0x80001020), (".sdata2", 0x80003000, 0x80003010)],
+                  "C": [(".text", 0x80001020, 0x80001030), (".sdata2", 0x80003018, 0x80003020)]}
+        kept = drop_order_conflicts(ranges)
+        self.assertEqual(kept["B"], [(".text", 0x80001010, 0x80001020)])
+        self.assertEqual(kept["A"], ranges["A"])
+        self.assertEqual(kept["C"], ranges["C"])
 
 
 if __name__ == "__main__":

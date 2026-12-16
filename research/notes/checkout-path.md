@@ -1,5 +1,8 @@
 # The length of the checkout's path can change the compiler's output (2026-12-16, cleanup eB)
 
+**Fixed in the source the same day:** both places now have the cast described under "Cure". The rest explains why it is there; "Fails when"
+means without it. A new class pointer converted to `bool` in GC 1.3.2 code needs the same care.
+
 GC 1.3.2 compiles two functions differently when the directory it runs in has certain path lengths. The build runs it in
 `build/reconstruction/units/<unit>/`, so a correct clone in an unlucky place fails with "Linked source sections differ from manifest".
 
@@ -18,5 +21,3 @@ matters isn't known; it looks like a comparison that depends on where the compil
 
 **Cure:** convert through `void*`: `result = (void*)GetScript(...)`, `SetAttached((void*)this)`. The code is the original's at every length
 tested (7 to 125, both files). `!= 0` is stable too, but gives other code, and `(bool)` and `!!` fail like the plain form.
-
-Until the source has the cast, build in a directory with another path length.

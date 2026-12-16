@@ -158,7 +158,8 @@ int CAttachableObject::AttachObject(CAnimObject* object, int id) {
     m_attached[index] = object;
     m_attachScriptId[index] = object->GetScriptObject()->uniqueID;
     m_attachFlag[index] = 2;
-    object->SetAttached(this);
+    // through void*: GC 1.3.2 can lose a class pointer's conversion to bool (research/notes/checkout-path.md)
+    object->SetAttached((void*)this);
     g_scene.ExcludeCollision(*this, *object, -1);
     return 1;
 }
