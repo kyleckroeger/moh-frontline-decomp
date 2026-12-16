@@ -13,7 +13,8 @@
 // constructor clear it. CLightVolumeManager, BPDLightVolume, BPDLight and the
 // blend globals are named by the symbols; the members (the class is the
 // shared CLightVolumeManager.h), the layouts and the direction-blend helper
-// are inferred.
+// are inferred. The file compiles with -inline auto,deferred; the
+// definitions are written last to first, and the compiler emits them in reverse.
 #include "game/BPDRecords.h"
 #include "game/CLightVolumeManager.h"
 
@@ -57,6 +58,71 @@ static inline void BlendDirection(float* dst, const float* src, float t) {
     dst[0] = x;
     dst[1] = y;
     dst[2] = z;
+}
+
+CLightVolumeManager::CLightVolumeManager() {
+    Reset();
+}
+
+CLightVolumeManager::~CLightVolumeManager() {
+    Reset();
+}
+
+void CLightVolumeManager::Reset() {
+    m_volumes[0] = 0;
+    m_volumes[1] = 0;
+    m_volumes[2] = 0;
+    m_volumes[3] = 0;
+    m_previous = 0;
+    m_fade = 0.0f;
+}
+
+void CLightVolumeManager::Update(float time) {
+    if (m_previous) {
+        m_fade -= time;
+        if (m_fade <= 0.0f)
+            m_previous = 0;
+    }
+}
+
+void CLightVolumeManager::AddVolume(BPDLightVolume* volume) {
+    if (m_volumes[3])
+        return;
+    BPDLightVolume* first = m_volumes[0];
+    for (int i = 0; i < 4; i++) {
+        if (!m_volumes[i]) {
+            m_volumes[i] = volume;
+            break;
+        }
+        if (m_volumes[i]->priority < volume->priority) {
+            BPDLightVolume* moved = m_volumes[i];
+            for (int j = i + 1; j < 4; j++) {
+                BPDLightVolume* next = m_volumes[j];
+                m_volumes[j] = moved;
+                moved = next;
+            }
+            m_volumes[i] = volume;
+            break;
+        }
+    }
+    FadeFrom(first);
+}
+
+void CLightVolumeManager::RemoveVolume(BPDLightVolume* volume) {
+    BPDLightVolume* first = m_volumes[0];
+    for (int i = 0; i < 4; i++) {
+        if (m_volumes[i] == volume) {
+            m_volumes[i] = 0;
+            for (int j = i + 1; j < 4; j++) {
+                if (!m_volumes[j])
+                    break;
+                m_volumes[j - 1] = m_volumes[j];
+                m_volumes[j] = 0;
+            }
+            FadeFrom(first);
+            return;
+        }
+    }
 }
 
 BPDLightVolume* CLightVolumeManager::GetVolume() {
@@ -134,49 +200,9 @@ BPDLightVolume* CLightVolumeManager::GetVolume() {
     return &g_BlendLightVolume;
 }
 
-void CLightVolumeManager::RemoveVolume(BPDLightVolume* volume) {
-    BPDLightVolume* first = m_volumes[0];
-    for (int i = 0; i < 4; i++) {
-        if (m_volumes[i] == volume) {
-            m_volumes[i] = 0;
-            for (int j = i + 1; j < 4; j++) {
-                if (!m_volumes[j])
-                    break;
-                m_volumes[j - 1] = m_volumes[j];
-                m_volumes[j] = 0;
-            }
-            if (first != m_volumes[0]) {
-                if (m_previous && m_previous == m_volumes[0])
-                    m_fade = 10.0f - m_fade;
-                else
-                    m_fade = 10.0f;
-                m_previous = first ? first : CLight::GetDefaultLightVolume();
-            }
-            return;
-        }
-    }
-}
-
-void CLightVolumeManager::AddVolume(BPDLightVolume* volume) {
-    if (m_volumes[3])
-        return;
-    BPDLightVolume* first = m_volumes[0];
-    for (int i = 0; i < 4; i++) {
-        if (!m_volumes[i]) {
-            m_volumes[i] = volume;
-            break;
-        }
-        if (m_volumes[i]->priority < volume->priority) {
-            BPDLightVolume* moved = m_volumes[i];
-            for (int j = i + 1; j < 4; j++) {
-                BPDLightVolume* next = m_volumes[j];
-                m_volumes[j] = moved;
-                moved = next;
-            }
-            m_volumes[i] = volume;
-            break;
-        }
-    }
+// Inferred: starts the fade from the volume that was first before a change. RemoveVolume and AddVolume expands it; its constants stand
+// in the original's .sdata2 where this function was compiled before the linker dropped it.
+void CLightVolumeManager::FadeFrom(BPDLightVolume* first) {
     if (first != m_volumes[0]) {
         if (m_previous && m_previous == m_volumes[0])
             m_fade = 10.0f - m_fade;
@@ -184,29 +210,4 @@ void CLightVolumeManager::AddVolume(BPDLightVolume* volume) {
             m_fade = 10.0f;
         m_previous = first ? first : CLight::GetDefaultLightVolume();
     }
-}
-
-void CLightVolumeManager::Update(float time) {
-    if (m_previous) {
-        m_fade -= time;
-        if (m_fade <= 0.0f)
-            m_previous = 0;
-    }
-}
-
-void CLightVolumeManager::Reset() {
-    m_volumes[0] = 0;
-    m_volumes[1] = 0;
-    m_volumes[2] = 0;
-    m_volumes[3] = 0;
-    m_previous = 0;
-    m_fade = 0.0f;
-}
-
-CLightVolumeManager::~CLightVolumeManager() {
-    Reset();
-}
-
-CLightVolumeManager::CLightVolumeManager() {
-    Reset();
 }

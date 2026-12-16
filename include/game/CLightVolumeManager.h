@@ -19,6 +19,7 @@ public:
     CLightVolumeManager();
     ~CLightVolumeManager();
     BPDLightVolume* GetVolume();
+    void FadeFrom(BPDLightVolume* first);
     void Update(float);
     void AddVolume(BPDLightVolume*);
     void RemoveVolume(BPDLightVolume*);

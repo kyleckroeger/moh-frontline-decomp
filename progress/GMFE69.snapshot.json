@@ -445,7 +445,7 @@
     "src/game/jaw_controller.cpp": "2866f0bc2061a9a74920d1b834947fc39ff366387355175f24c61fec3d6b3e77",
     "src/game/keymap.cpp": "0a61b309e86d79f44fcbafaf3b27ac4f6563e747b76da1b4b6bcf81753a4f407",
     "src/game/light.cpp": "3e4ee2c25905525f5bafb300346ca47e44d181e66b37289794c0ab6e996783ed",
-    "src/game/lightvolman_volumes.cpp": "189097379410841670d06d511b28f45970cdc30616b6802815f5f3f1c53e7511",
+    "src/game/lightvolman_volumes.cpp": "2037f6410f6e00039cd0f5e555b2c7da585487a43d5dcd8a98f4b33939683c93",
     "src/game/line.cpp": "5dd41e387350a4ec035580bd0fefc330f80c51fadb2c0b171be07a3a7f220809",
     "src/game/loadelf.cpp": "6f2931072c6b3ccb2dddd1d03703727d16d5ec22fee189a19d2a0c7812ed25d3",
     "src/game/location_collision.cpp": "61bc5e5047057578aad109e615da58149443a06ac2bafcd38cfd3da295e56938",
@@ -919,7 +919,7 @@
     "include/game/CJawController.h": "65766bcac86e72920b722e9fbd9da758c2b15d4c75ddd9597834d6c65afb0506",
     "include/game/CLight.h": "be3cf8d014ce5d29172b778197eaac8b8728868c46dd48a512cd4110f79167a8",
     "include/game/CLightPool.h": "505d461a05d04bc168b3b3d0fa343c006e7923508a6bfb65376659cd51bc5d7d",
-    "include/game/CLightVolumeManager.h": "0e13e0d8da291106bc13a30539fdd0c5d8694016b7a22e15bf0d8c84f9571f5c",
+    "include/game/CLightVolumeManager.h": "fa6b65ab9ad0f8b43e137a377c4bd3fe1defb0ec92c80afaed29d6bca397379f",
     "include/game/CLine3.h": "5b29fe4649ad4fa502bfe3fcd7855f185e955021ec45ca08786591e3b52d7fc4",
     "include/game/CLinkedList.h": "0c86c69e7fcbd118988ee5027be72a910e75e1105e0666fd9962cc0e136ebef6",
     "include/game/CMSHMatBin.h": "73450cfa909d7f55a72ff6ec57a5c9ff9bcc0053a3bc9c5687efeefd6dc9b8c4",
@@ -1469,7 +1469,7 @@
     "config/GMFE69/k_tan.json": "5e836f5272de8311719911c6d828e87588e253e3c00bf27901135926e0aedd42",
     "config/GMFE69/keymap.json": "bf0acc0a4b8acceaae5fcde45e76fe6e20cb092037174c671a5d17884801485f",
     "config/GMFE69/light.json": "7407f52353d51e243186d271fd5e88c0d99299dacf776568bc7b6665ae5fb082",
-    "config/GMFE69/lightvolman_volumes.json": "490742b85b6bdf913ef8164a5300f8b201bffead6662b8c99e0958dbf46a4bb9",
+    "config/GMFE69/lightvolman_volumes.json": "d27ce4ff5c15f948ba34e3a23cbbaa0bc8e4dbfef07817467745b52c80ccb8b6",
     "config/GMFE69/line.json": "4837229b852f1915662001d910e52d0259d75a009f362421cc9f3ff0f2448fc7",
     "config/GMFE69/loadelf.json": "f4e3d641bb126770071ed070f2c0961b926032111d4f74521acc9f276acfcc54",
     "config/GMFE69/locatbig.json": "a66fbf58269f962dac21f98710c358f8ad69d44b20c9654de17efe78f904b1fd",
@@ -23926,7 +23926,7 @@
         "on",
         "-O4,p",
         "-inline",
-        "auto",
+        "auto,deferred",
         "-pragma",
         "cats off",
         "-pragma",
@@ -23941,10 +23941,12 @@
         "-fp_contract",
         "on"
       ],
-      "strip_unused": false,
-      "discarded_functions": [],
-      "object_sha256": "5b675bc7782f8f77aa8f1d738a045382d8b6e25201e49a55a512f26b5f4eb96e",
-      "linked_sha256": "3ea2a2851dc6e22710837e8b38980b07a476dc57c21fc12ad8013866503dbc6f"
+      "strip_unused": true,
+      "discarded_functions": [
+        "FadeFrom__19CLightVolumeManagerFP14BPDLightVolume"
+      ],
+      "object_sha256": "a9d52da0cdd1cfb46855645c68ce32c909b75daf6705f8d306355cb0dfc1b155",
+      "linked_sha256": "2adcf5f52e433c45573415666b8c098cf21532554061e665ce5c755ac2d4e15a"
     },
     {
       "id": "loadelf",
