@@ -149,7 +149,7 @@
     "src/ea/gc_idct.cpp": "e56dccf3f8e4239d7b0045c82308f921a687872fb8ef5dc20a6dad87366e59ab",
     "src/ea/getbits.cpp": "f9a3f5517b4b1f199e0c483fcc5b2d6a3e96c17be1f723bc40e04e8302edfbca",
     "src/ea/getblk.cpp": "5d891030286866f0e78c5afe2db2e2683851bbbb029d51d8b612eaaa8a7cee92",
-    "src/ea/gethdr.cpp": "530e5b3d1ecfe23685ea6b4c9b5f1952832a59f0d109387f89e8c6f0b4c2277b",
+    "src/ea/gethdr.cpp": "a5ba2c4106c19ae4e2fd4867541bed5858b9e7567267657466e5e1637cff6ff2",
     "src/ea/getpic.cpp": "8f023eb2292ec648e815d95747caf87669a6282add445dd532c72183fe8997af",
     "src/ea/getvlc.cpp": "d1d3ae54b3b2eb596aabeea55a782f64ee260f068d712951d006d91c6b589665",
     "src/ea/hlafile.cpp": "e64e21565adc97879843c5a10a8c691a3d76f13d75a644df5f72c43a81c82560",
@@ -1458,7 +1458,7 @@
     "config/GMFE69/gcscratchpad.json": "73a4d8eb58c03818188ef1884ac4c9fcc5d855680579dd498810566fe7a2f3b1",
     "config/GMFE69/getbits.json": "af682e9ab82b5308b7413448b4ab00d6260199c6651a3008700ea149399a8adb",
     "config/GMFE69/getblk.json": "0a4d8e6d56a9f391cf4d740364e1060b2a4a58b4899e45933df68991e83d81a3",
-    "config/GMFE69/gethdr.json": "3877b6912e4b551391e19aca7c99ad3c9e504e44521ca5ce923460b6867074e1",
+    "config/GMFE69/gethdr.json": "048d4533071e04da8ce1f8e8cb96fe73037156b14bbcddc67431ee08a4ff4b05",
     "config/GMFE69/getpic.json": "da161569b0d45c3d37020a6cddf81c58172da81127c4ed80c78aefe9eb190253",
     "config/GMFE69/getvlc.json": "039dde87bc7cae2f40c1b19cd6fc15acea21e3895f8a71468636cfe0b7ae4f96",
     "config/GMFE69/global_destructor_chain.json": "0fe0a3698440cd1f1bff61944bd62409272132d09eb6b5c82b9745b82413e6fa",
@@ -24335,10 +24335,25 @@
         "-fp_contract",
         "on"
       ],
-      "strip_unused": false,
-      "discarded_functions": [],
-      "object_sha256": "df3c106da10730f576c9c1d9a42e7117835f211f15ffd9a4e76583d839b02e0d",
-      "linked_sha256": "fbc60e3a1f1b84a8e2fd6a550715f99694d2c7b552e8877a8bdc73127e9c08b2"
+      "strip_unused": true,
+      "discarded_functions": [
+        "Update_Temporal_Reference_Tacking_Data__Fv",
+        "copyright_extension__Fv",
+        "user_data__Fv",
+        "extra_bit_information__Fv",
+        "picture_temporal_scalable_extension__Fv",
+        "picture_spatial_scalable_extension__Fv",
+        "picture_coding_extension__Fv",
+        "picture_display_extension__Fv",
+        "sequence_scalable_extension__Fv",
+        "quant_matrix_extension__Fv",
+        "sequence_display_extension__Fv",
+        "sequence_extension__Fv",
+        "picture_header__Fv",
+        "group_of_pictures_header__Fv"
+      ],
+      "object_sha256": "6df0de85a9434097d14d5946fe4d83ffe1a2e961305b0c6c73512261b809191b",
+      "linked_sha256": "108ea5c2ed942487bbde85a55819a6971fa1d8f9688091724cc9baf9238b9f70"
     },
     {
       "id": "CoverPoint",

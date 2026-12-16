@@ -36,13 +36,19 @@
   "include_dirs": [
     "include"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "src/ea",
   "sections": [
     {
       "name": ".text",
       "address": "0x800ff8fc",
       "size": 4180,
+      "type": 1
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8017aa30",
+      "size": 74,
       "type": 1
     },
     {
@@ -200,7 +206,22 @@
     "Show_Bits__Fi": "0x800fd7a8"
   },
   "undefined_in_discarded_code": [],
-  "discarded_functions": [],
+  "discarded_functions": [
+    "Update_Temporal_Reference_Tacking_Data__Fv",
+    "copyright_extension__Fv",
+    "user_data__Fv",
+    "extra_bit_information__Fv",
+    "picture_temporal_scalable_extension__Fv",
+    "picture_spatial_scalable_extension__Fv",
+    "picture_coding_extension__Fv",
+    "picture_display_extension__Fv",
+    "sequence_scalable_extension__Fv",
+    "quant_matrix_extension__Fv",
+    "sequence_display_extension__Fv",
+    "sequence_extension__Fv",
+    "picture_header__Fv",
+    "group_of_pictures_header__Fv"
+  ],
   "upstream": {
     "name": "MPEG Software Simulation Group mpeg2decode",
     "path": "gethdr.c",
@@ -285,22 +306,5 @@
     "MPDvideo_format"
   ],
   "original_file": "gethdr.cpp",
-  "original_file_index": 10021,
-  "pooled_sections": [
-    ".rodata"
-  ],
-  "pool_references": [
-    {
-      "section": ".rodata",
-      "offset": 0,
-      "size": 38,
-      "address": "0x8017aa54"
-    },
-    {
-      "section": ".rodata",
-      "offset": 40,
-      "size": 36,
-      "address": "0x8017aa30"
-    }
-  ]
+  "original_file_index": 10021
 }

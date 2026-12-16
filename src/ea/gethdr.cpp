@@ -34,12 +34,12 @@
 // the decoder's globals carry the game's MPD names, all printing (the verbose
 // copyright report included) is absent, and the bit readers are declared here
 // returning int, as the signed comparisons of their results show. The
-// extension parsers, all inlined, are declared inline here so that, as in the
-// original link, no out-of-line copies remain. The layer-data view is
+// extension parsers are plain static functions as in the reference: the
+// compiler expands them all, and their strings and constants stand where
+// their own copies, dropped by the linker, were compiled. The layer-data view is
 // inferred; the constants and the globals' types are the reference's
 // (mpeg2dec.h, global.h). Get_Hdr inlines the group-of-pictures and
-// picture headers and Update_Temporal_Reference_Tacking_Data, declared inline
-// here for the same reason. Its default case keeps the reference's
+// picture headers and Update_Temporal_Reference_Tacking_Data. Its default case keeps the reference's
 // quiet-flag test around a report that prints nothing; the dead test is what
 // leaves the original's unreachable loop branch after the final return.
 #include "game/mpeg2dec.h"
@@ -206,24 +206,24 @@ void marker_bit(char *text);
 
 /* private prototypes */
 static void sequence_header _ANSI_ARGS_((void));
-static inline void group_of_pictures_header _ANSI_ARGS_((void));
-static inline void picture_header _ANSI_ARGS_((void));
+static void group_of_pictures_header _ANSI_ARGS_((void));
+static void picture_header _ANSI_ARGS_((void));
 static void extension_and_user_data _ANSI_ARGS_((void));
-static inline void sequence_extension _ANSI_ARGS_((void));
-static inline void sequence_display_extension _ANSI_ARGS_((void));
-static inline void quant_matrix_extension _ANSI_ARGS_((void));
-static inline void sequence_scalable_extension _ANSI_ARGS_((void));
-static inline void picture_display_extension _ANSI_ARGS_((void));
-static inline void picture_coding_extension _ANSI_ARGS_((void));
-static inline void picture_spatial_scalable_extension _ANSI_ARGS_((void));
-static inline void picture_temporal_scalable_extension _ANSI_ARGS_((void));
-static inline int  extra_bit_information _ANSI_ARGS_((void));
-static inline void copyright_extension _ANSI_ARGS_((void));
-static inline void user_data _ANSI_ARGS_((void));
-static inline void user_data _ANSI_ARGS_((void));
+static void sequence_extension _ANSI_ARGS_((void));
+static void sequence_display_extension _ANSI_ARGS_((void));
+static void quant_matrix_extension _ANSI_ARGS_((void));
+static void sequence_scalable_extension _ANSI_ARGS_((void));
+static void picture_display_extension _ANSI_ARGS_((void));
+static void picture_coding_extension _ANSI_ARGS_((void));
+static void picture_spatial_scalable_extension _ANSI_ARGS_((void));
+static void picture_temporal_scalable_extension _ANSI_ARGS_((void));
+static int  extra_bit_information _ANSI_ARGS_((void));
+static void copyright_extension _ANSI_ARGS_((void));
+static void user_data _ANSI_ARGS_((void));
+static void user_data _ANSI_ARGS_((void));
 
 /* introduced in September 1995 to assist spatial scalable decoding */
-static inline void Update_Temporal_Reference_Tacking_Data _ANSI_ARGS_((void));
+static void Update_Temporal_Reference_Tacking_Data _ANSI_ARGS_((void));
 /* private variables */
 static int Temporal_Reference_Base = 0;
 static int True_Framenum_max  = -1;
@@ -355,7 +355,7 @@ static void sequence_header()
 
 /* decode group of pictures header */
 /* ISO/IEC 13818-2 section 6.2.2.6 */
-static inline void group_of_pictures_header()
+static void group_of_pictures_header()
 {
   int pos;
 
@@ -381,7 +381,7 @@ static inline void group_of_pictures_header()
 /* decode picture header */
 
 /* ISO/IEC 13818-2 section 6.2.3 */
-static inline void picture_header()
+static void picture_header()
 {
   int pos;
   int Extra_Information_Byte_Count;
@@ -514,7 +514,7 @@ static void extension_and_user_data()
 /* decode sequence extension */
 
 /* ISO/IEC 13818-2 section 6.2.2.3 */
-static inline void sequence_extension()
+static void sequence_extension()
 {
   int horizontal_size_extension;
   int vertical_size_extension;
@@ -576,7 +576,7 @@ static inline void sequence_extension()
 
 /* decode sequence display extension */
 
-static inline void sequence_display_extension()
+static void sequence_display_extension()
 {
   int pos;
 
@@ -599,7 +599,7 @@ static inline void sequence_display_extension()
 
 /* decode quant matrix entension */
 /* ISO/IEC 13818-2 section 6.2.3.2 */
-static inline void quant_matrix_extension()
+static void quant_matrix_extension()
 {
   int i;
   int pos;
@@ -642,7 +642,7 @@ static inline void quant_matrix_extension()
 
 /* decode sequence scalable extension */
 /* ISO/IEC 13818-2   section 6.2.2.5 */
-static inline void sequence_scalable_extension()
+static void sequence_scalable_extension()
 {
   int pos;
 
@@ -672,7 +672,7 @@ static inline void sequence_scalable_extension()
 
 /* decode picture display extension */
 /* ISO/IEC 13818-2 section 6.2.3.3. */
-static inline void picture_display_extension()
+static void picture_display_extension()
 {
   int i;
   int number_of_frame_center_offsets;
@@ -725,7 +725,7 @@ static inline void picture_display_extension()
 }
 
 /* decode picture coding extension */
-static inline void picture_coding_extension()
+static void picture_coding_extension()
 {
   int pos;
 
@@ -762,7 +762,7 @@ static inline void picture_coding_extension()
 
 /* decode picture spatial scalable extension */
 /* ISO/IEC 13818-2 section 6.2.3.5. */
-static inline void picture_spatial_scalable_extension()
+static void picture_spatial_scalable_extension()
 {
   int pos;
 
@@ -790,7 +790,7 @@ static inline void picture_spatial_scalable_extension()
  * not implemented
  */
 /* ISO/IEC 13818-2 section 6.2.3.4. */
-static inline void picture_temporal_scalable_extension()
+static void picture_temporal_scalable_extension()
 {
   Error("temporal scalability not supported\n");
 
@@ -798,7 +798,7 @@ static inline void picture_temporal_scalable_extension()
 
 /* decode extra bit information */
 /* ISO/IEC 13818-2 section 6.2.3.4. */
-static inline int extra_bit_information()
+static int extra_bit_information()
 {
   int Byte_Count = 0;
 
@@ -825,7 +825,7 @@ void marker_bit(char *text)
 }
 
 /* ISO/IEC 13818-2  sections 6.3.4.1 and 6.2.2.2.2 */
-static inline void user_data()
+static void user_data()
 {
   /* skip ahead to the next start code */
   next_start_code();
@@ -835,7 +835,7 @@ static inline void user_data()
 /* ISO/IEC 13818-2 section 6.2.3.6. */
 /* (header added in November, 1994 to the IS document) */
 
-static inline void copyright_extension()
+static void copyright_extension()
 {
   int pos;
   int reserved_data;
@@ -860,7 +860,7 @@ static inline void copyright_extension()
 }
 
 /* introduced in September 1995 to assist Spatial Scalability */
-static inline void Update_Temporal_Reference_Tacking_Data()
+static void Update_Temporal_Reference_Tacking_Data()
 {
   static int temporal_reference_wrap  = 0;
   static int temporal_reference_old   = 0;
