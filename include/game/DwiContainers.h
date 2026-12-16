@@ -319,14 +319,10 @@ public:
     fast_vec(int growth = -1) : m_data(0), m_unknown4(0), m_size(0), m_capacity(0), m_owned(true), m_growth(growth) {}
     fast_vec(T* storage, int capacity, int growth = 12)
         : m_data(storage), m_unknown4(0), m_size(0), m_capacity(capacity), m_owned(false), m_growth(growth) {}
-    ~fast_vec() {
-        if (m_owned && m_data)
-            MEM_free(m_data);
-    }
+    ~fast_vec() { release(); }
 
     void reserve(T* storage, int capacity) {
-        if (m_owned && m_data)
-            MEM_free(m_data);
+        release();
         m_data = storage;
         m_capacity = capacity;
         m_owned = false;
@@ -338,6 +334,7 @@ public:
         m_capacity = count;
         m_owned = true;
     }
+    void push_back(T value) { m_data[m_size++] = value; }
     // Non-const as the original's mangled names show (begin__Q23dwi18fast_vec<P6CLight>Fv); the const pair serves
     // cdbobject, which walks a const fast_vec&.
     T* begin() { return m_data; }
@@ -347,7 +344,12 @@ public:
     int size() const { return m_size; }
     int capacity() const { return m_capacity; }
     T& back() { return m_data[m_size - 1]; }
-    void push_back(T value) { m_data[m_size++] = value; }
+    // Inferred (the name is this project's): frees owned storage. compartment.cpp emits reserve and the destructor after
+    // every other template instance, which is where the compiler puts members that call another inline member.
+    void release() {
+        if (m_owned && m_data)
+            MEM_free(m_data);
+    }
     void pop_back() { m_size--; }
     void clear() { m_size = 0; }
     T* find(const T& value) {

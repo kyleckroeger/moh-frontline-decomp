@@ -1,6 +1,6 @@
 // A compartment geometry (CPT) file (the level's shared one and each compartment's, loaded from
-// the level and compartment big files; compartment_sharedsize.cpp): the on-disc structs, shared
-// by the loader (compartment_init.cpp, CCompartment's Init) and the files that draw, test and
+// the level and compartment big files; compartment.cpp): the on-disc structs, shared
+// by the loader (compartment.cpp, CCompartment's Init) and the files that draw, test and
 // reset a compartment (research/notes/disc-formats.md).
 //
 // Byte order: big-endian on the disc. Nothing in the game swaps it; the display lists and
@@ -33,7 +33,7 @@ struct CLightPoolEntry;
 struct ShapeFile;
 
 // The on-disc image of a CCPTMatBin (0x70 bytes; the material records the loader constructs in
-// place, `new (bin) CCPTMatBin(base)` in compartment_init.cpp). Ruling 8 (Q7, disc-formats.md):
+// place, `new (bin) CCPTMatBin(base)` in compartment.cpp). Ruling 8 (Q7, disc-formats.md):
 // a plain record; the PC builds native CCPTMatBin objects from it at load. The render-bin words
 // and the vtable slot are overwritten at load.
 struct CCPTMatBinRecord {
@@ -69,7 +69,7 @@ struct CPTChunk {
 };
 
 // The texture-swap state byte (+0x2b): how many alternates, how the frames advance (0 stops at
-// the last, 1 wraps, 2 ping-pongs) and the ping-pong direction (compartment_texswap.cpp).
+// the last, 1 wraps, 2 ping-pongs) and the ping-pong direction (compartment.cpp).
 struct CPTTexSwapBits {
     unsigned char unused : 2;
     unsigned char m_reverse : 1;

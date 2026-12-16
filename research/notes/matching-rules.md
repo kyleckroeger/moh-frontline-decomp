@@ -1160,6 +1160,13 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
 
 ## Whole-file merges (2026-12-14, cleanup run 1)
 
+- **Where an inline function is defined decides whether template members in it are expanded** (compartment.cpp, 2026-12-16; deferred mode):
+  defined *after* its first caller in the source, it calls every class-template member it uses, even one-line members defined in the
+  class, and their copies go to the end of the object. Defined before the caller, it expands them. So when one function calls
+  small template members that its neighbours expand, and is weak itself, move its definition below its first caller.
+- In deferred mode function-template instances come out in the reverse order of their first use in the source, so a helper's
+  place in the source (before or after the function that calls it) moves its instances. A class template's members come in declaration order; members that
+  call another inline member of the class come in a later pass, after all other instances.
 - Under `-inline auto,deferred` (source in reverse image order) an out-of-line copy of an **inline** function, template member or
   not, comes right after the first function in image order that uses it; `__declspec(weak)` without `inline` puts a template member
   at the end of the object instead. publisher.cpp: `dwi::hash_map::erase` as a plain `inline` member lands after PublishEvent, as in the

@@ -96,7 +96,8 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   globals). research/data definitions removed (8 files deleted, unassigned/objcreate trimmed).
   objcreate_german's manifest was edited by hand (.sbss 0x8034e8a8, 9 B; the external dropped):
   a port_unit redraft loses its RTTI file-duplicate setup. Its .sbss now starts 8-aligned, so the
-  input-alignment tests in tests/test_data_strip.py use compartment_initclass (.sbss at 4 mod 8).
+  input-alignment tests in tests/test_data_strip.py use the fixture of compartment_initclass (.sbss at 4 mod 8;
+  merged into compartment.cpp 2026-12-16).
 
 - 2026-12-06 uA2 merge 2: stream.cpp's stream_greedy + stream_kill (adjacent, same flags) -> one
   `stream_greedy` unit (2,964 B, code unchanged), which defines the file static `requestidcounter`
@@ -263,3 +264,9 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   references to the location, the previous location and the velocity, and a typed pointer to the script object (the
   soldier's has them too; its code is the same either way). INFERRED: which four statements the original has is not known.
   recent_sounds passes its growth (0) to the shared fast_vec constructor, whose default is 12.
+
+- 2026-12-16 dA merge: compartment.cpp whole (16 units -> `compartment`, 15,196 B code unchanged). The unit owns every section: .rodata 209 B,
+  .data 980 (ISceneNode's and IVolume's tables zero-filled in place), .bss 36,504, .sdata 108, .sbss 77, .sdata2 28, .ctors. No duplicates
+  or pools are left. IVolume's name string (8 bytes, so it lies in .sdata2) goes with its stripped type record; port_unit doesn't
+  draft that, the .sdata2 slice was set by hand (`stripped_objects`). research/data/bss/compartment.cpp removed. How the two blockers went:
+  research/notes/compartment-merge.md.

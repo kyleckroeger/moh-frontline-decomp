@@ -98,19 +98,19 @@ class DataStripping(unittest.TestCase):
     def test_a_file_duplicate_function_may_have_no_placed_original(self):
         # Decision (ch): a unit may compile a real function it does not place (a draft body, stripped as a file
         # duplicate) only to get its file's table/.data order; the original copy then stays unmatched. Nothing asks
-        # another unit to place that copy: compartment's IntersectNode copy validates with compartment_head (its placer) gone,
+        # another unit to place that copy: AIObject's ~CAIObject copy validates with AIObject_ctor (its placer) gone,
         # its references go to the original address, and it earns no credit.
         units = [json.loads((CONFIG / name).read_text())
                  for name in json.loads((CONFIG / 'project.json').read_text())['units']]
-        unit = next(u for u in units if u['id'] == 'compartment')
-        name = 'IntersectNode__FR7CPTNodeP16CCharacterShadow'
+        unit = next(u for u in units if u['id'] == 'AIObject')
+        name = '__dt__9CAIObjectFv'
         self.assertIn(name, unit['file_duplicates'])
         address = int(unit['externals'][name], 16)
-        others = [u for u in units if u['id'] != 'compartment_head']
+        others = [u for u in units if u['id'] != 'AIObject_ctor']
         self.assertFalse([u['id'] for u in others for f in covered_functions(u) if f[1] <= address < f[1] + f[2]])
         validate_units(self.original, [unit])
         self.assertNotIn(name, {f[0] for f in covered_functions(unit)})
-        path = self.build / 'units/compartment/compiled.o'
+        path = self.build / 'units/AIObject/compiled.o'
         if path.exists():
             after = Elf32(strip_objects(path.read_bytes(), unit))
             self.assertEqual([s['section'] for s in after.symbols() if s['name'] == name], [0])
@@ -135,8 +135,10 @@ class DataStripping(unittest.TestCase):
             validate_object(Elf32(strip_objects(compiled, unit)), unit)
 
     def test_input_alignment_relaxes_only_the_section_header(self):
-        compiled = (self.build / 'units/compartment_initclass/compiled.o').read_bytes()
-        unit = json.loads((CONFIG / 'compartment_initclass.json').read_text())
+        # compartment_initclass (merged into compartment.cpp) had the only .sbss at 4 mod 8: its manifest and a
+        # hand-built object of its layout keep these cases running.
+        unit, description = elf_fixture.load('compartment_initclass')
+        compiled = elf_fixture.build(description)
         sbss = next(s for s in unit['sections'] if s['name'] == '.sbss')
         self.assertEqual((int(sbss['address'], 16) % 8, sbss['input_alignment']), (4, 4))
         # Stripping with and without the input alignment differs only in the .sbss header.
@@ -149,7 +151,7 @@ class DataStripping(unittest.TestCase):
             self.assertEqual(dict(old, alignment=0), dict(new, alignment=0))
 
     def test_input_alignment_needs_a_4_mod_8_placement(self):
-        unit = json.loads((CONFIG / 'compartment_initclass.json').read_text())
+        unit, _ = elf_fixture.load('compartment_initclass')
         validate_units(self.original, [unit])
         mutated = json.loads(json.dumps(unit))
         next(s for s in mutated['sections'] if s['name'] == '.text')['input_alignment'] = 4
@@ -162,8 +164,10 @@ class DataStripping(unittest.TestCase):
             validate_units(self.original, [pad])
 
     def test_input_alignment_only_relaxes_data(self):
-        compiled = (self.build / 'units/compartment_initclass/compiled.o').read_bytes()
-        unit = json.loads((CONFIG / 'compartment_initclass.json').read_text())
+        # compartment_initclass (merged into compartment.cpp) had the only .sbss at 4 mod 8: its manifest and a
+        # hand-built object of its layout keep these cases running.
+        unit, description = elf_fixture.load('compartment_initclass')
+        compiled = elf_fixture.build(description)
         next(s for s in unit['sections'] if s['name'] == '.text')['input_alignment'] = 4
         with self.assertRaisesRegex(ValueError, 'only relax compiler data alignment'):
             strip_objects(compiled, unit)
@@ -183,12 +187,14 @@ class DataStripping(unittest.TestCase):
                 strip_objects(compiled, unit)
 
     def test_file_duplicate_references_go_to_the_original_copy(self):
-        compiled = (self.build / 'units/compartment/compiled.o').read_bytes()
-        unit = json.loads((CONFIG / 'compartment.json').read_text())
-        name = 'IntersectNode__FR7CPTNodeP16CCharacterShadow'
+        compiled = (self.build / 'units/AIObject/compiled.o').read_bytes()
+        unit = json.loads((CONFIG / 'AIObject.json').read_text())
         after = Elf32(strip_objects(compiled, unit))
-        self.assertEqual([s['binding'] for s in after.symbols() if s['name'] == name + '$duplicate'], [0])
-        self.assertEqual([s['section'] for s in after.symbols() if s['name'] == name], [0])
+        # A global function and a file-local type record: the dropped copy keeps its binding under another name.
+        for name, binding in (('__dt__9CAIObjectFv', 1), ('__RTTI__9CAIObject', 0)):
+            self.assertIn(name, unit['file_duplicates'])
+            self.assertEqual([s['binding'] for s in after.symbols() if s['name'] == name + '$duplicate'], [binding])
+            self.assertEqual([s['section'] for s in after.symbols() if s['name'] == name], [0])
 
     def weak_duplicate_unit(self):
         compiled = (self.build / 'units/hierobject/compiled.o').read_bytes()
@@ -227,8 +233,9 @@ class DataStripping(unittest.TestCase):
             strip_objects(compiled, unit)
 
     def weak_data_duplicate_unit(self):
-        compiled = (self.build / 'units/compartment_ctor/compiled.o').read_bytes()
-        return compiled, json.loads((CONFIG / 'compartment_ctor.json').read_text())
+        # compartment_ctor was merged into compartment.cpp, which places the table's zero-filled copy.
+        unit, description = elf_fixture.load('compartment_ctor')
+        return elf_fixture.build(description), unit
 
     def test_weak_data_duplicate_references_go_to_the_original_copy(self):
         compiled, unit = self.weak_data_duplicate_unit()
@@ -275,9 +282,9 @@ class DataStripping(unittest.TestCase):
         validate_object(after, unit)
 
     def test_only_virtual_tables_may_be_compiled_global(self):
-        compiled = (self.build / 'units/compartment_head/compiled.o').read_bytes()
-        unit = json.loads((CONFIG / 'compartment_head.json').read_text())
-        unit['weak_duplicates'] = ['__dt__17CTextureSwapCacheFv']  # a global function
+        compiled = (self.build / 'units/AIObject/compiled.o').read_bytes()
+        unit = json.loads((CONFIG / 'AIObject.json').read_text())
+        unit['weak_duplicates'] = ['SetTarget__9CAIObjectFP9CAIObject']  # a global function
         with self.assertRaisesRegex(ValueError, 'not one compiled weak function or data object'):
             strip_objects(compiled, unit)
 
@@ -512,19 +519,19 @@ class FileStatics(unittest.TestCase):
                                       {'g_Matched': 0x80008000}, original, locals_)
         self.assertEqual(externals, {'g_Matched': 0x80008000, 'g_Shared': 0x80001000, 'g_Static': 0x80004000})
 
-    def test_compartment_drafts_its_statics(self):
+    def test_a_fragment_drafts_its_statics(self):
         if not (ROOT / 'orig/GMFE69/Moh2RelGC.elf').exists():
             self.skipTest('Original executable is not imported')
         from port_unit import Original, resolve_externals
-        unit = json.loads((CONFIG / 'compartment.json').read_text())
+        unit, _ = elf_fixture.load('compartment_initclass')
         _, elf = load_target()
         original = Original(elf)
         statics = unit['local_externals']
-        self.assertIn('IntersectNode__FR7CPTNodeP16CCharacterShadow', statics)
+        self.assertIn('g_LightPool', statics)
         externals = resolve_externals(statics, {}, original, original.locals_of(unit['original_file_index']))
         self.assertEqual({k: hex(v) for k, v in externals.items()}, {k: unit['externals'][k] for k in statics})
         self.assertEqual(unit['undefined_in_discarded_code'], [])
-        self.assertLessEqual({'g_CurrState', 'g_pRenderList'}, set(unit['sda_externals']))
+        self.assertLessEqual({'g_pScreen', 'g_pRenderList'}, set(unit['sda_externals']))
 
 
 class StrippedAlignment(unittest.TestCase):

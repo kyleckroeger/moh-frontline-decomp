@@ -1,6 +1,6 @@
 // A shape file (textures for decals, skyboxes, particles, compartments and static meshes; loaded
 // from the level big file, texture_load.cpp): the file header, shared by the readers that find
-// its first shape (texture_load, compartment_init, staticmesh_init), and the shapes and palettes
+// its first shape (texture_load, compartment.cpp, staticmesh_init), and the shapes and palettes
 // in it
 // (research/notes/disc-formats.md).
 //
@@ -24,7 +24,7 @@
 // its palette record (0 = none), the size, the mip count in the high nibble of +0xe and the
 // image data at +0x10. A palette record starts with its type character (' ', '!', '0'-'2'),
 // its entry count at +4 and the entries at +0x10. Names: Shape from CTexture::Set; the rest
-// inferred (texture_load, compartment_init, staticmesh).
+// inferred (texture_load, compartment.cpp, staticmesh).
 struct Shape {
     unsigned int format : 8;
     int paletteOffset : 24;

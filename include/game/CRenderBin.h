@@ -5,7 +5,7 @@
 // __RTTI__10CRenderBin lists __RTTI__14CRenderBinData at offset 0), so the table pointer is at
 // +0x1c and a bin is 0x20 bytes (81 of 87 matched views). __vt__10CRenderBin (weak): the
 // destructor, Render, Init, Link, IsUsed, all inline in the original. Their weak copies are placed
-// by compartment.cpp (Init, IsUsed), compartment_bins.cpp (Render returns 0, Link does
+// by compartment.cpp (Init, IsUsed, Render returns 0, Link does
 // nothing) and compartment.cpp (the destructor), whose bodies these follow.
 // IsUsed is declared only (decision (bm)): it is defined inline in compartment.cpp, the one file
 // whose code inlines it (compartment.cpp), so it is CRenderBin's key function and includers

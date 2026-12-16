@@ -50,8 +50,8 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x80077178",
-      "size": 1128,
+      "address": "0x80073ac0",
+      "size": 15196,
       "type": 1
     },
     {
@@ -62,19 +62,37 @@
     },
     {
       "name": "extab",
-      "address": "0x8000bce4",
-      "size": 28,
+      "address": "0x8000badc",
+      "size": 556,
       "type": 1,
-      "linked_offset": 512,
-      "linked_size": 584
+      "linked_offset": 0,
+      "linked_size": 624,
+      "stripped_objects": [
+        "@1138",
+        "@1542",
+        "@1546",
+        "@1872"
+      ]
     },
     {
       "name": "extabindex",
-      "address": "0x80012b9c",
-      "size": 12,
+      "address": "0x80012a58",
+      "size": 348,
       "type": 1,
-      "linked_offset": 312,
-      "linked_size": 360
+      "linked_offset": 0,
+      "linked_size": 420,
+      "stripped_objects": [
+        "@1139",
+        "@1543",
+        "@1547",
+        "@1873"
+      ]
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80170b18",
+      "size": 209,
+      "type": 1
     },
     {
       "name": ".data",
@@ -98,14 +116,427 @@
       "stripped_objects": [
         "__RTTI__7IVolume"
       ]
+    },
+    {
+      "name": ".sbss",
+      "address": "0x8034e980",
+      "size": 77,
+      "type": 8
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x8034fdb0",
+      "size": 28,
+      "type": 1,
+      "linked_offset": 0,
+      "linked_size": 36,
+      "stripped_objects": [
+        "@1917"
+      ]
     }
   ],
   "functions": [
+    {
+      "name": "IntersectNode__FR7CPTNodeP16CCharacterShadow",
+      "address": "0x80074a78",
+      "size": 344,
+      "binding": 0
+    },
     {
       "name": "__sinit_compartment_cpp",
       "address": "0x80077178",
       "size": 1128,
       "binding": 0
+    },
+    {
+      "name": "IsUsed__10CRenderBinFv",
+      "address": "0x80073b84",
+      "size": 20,
+      "binding": 2
+    },
+    {
+      "name": "Init__10CRenderBinFv",
+      "address": "0x80073b2c",
+      "size": 88,
+      "binding": 2
+    },
+    {
+      "name": "__dt__10CCPTMatBinFv",
+      "address": "0x80073ac0",
+      "size": 108,
+      "binding": 2
+    },
+    {
+      "name": "Link__10CCPTMatBinFP7CDmaTagR10CDmaPacket",
+      "address": "0x80073bd4",
+      "size": 1504,
+      "binding": 1
+    },
+    {
+      "name": "Render__10CCPTMatBinFR10CDmaPacketPv",
+      "address": "0x800741b4",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "__dt__17CTextureSwapCacheFv",
+      "address": "0x80073b98",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "offsetPtr<9ShapeFile>__FRP9ShapeFilei",
+      "address": "0x80076fcc",
+      "size": 24,
+      "binding": 2
+    },
+    {
+      "name": "__dt__11CPTMaterialFv",
+      "address": "0x80074234",
+      "size": 92,
+      "binding": 2
+    },
+    {
+      "name": "__dt__10CRenderBinFv",
+      "address": "0x80074290",
+      "size": 72,
+      "binding": 2
+    },
+    {
+      "name": "IsUsed__20CCptShadowCleanUpBinFv",
+      "address": "0x800742d8",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "Link__20CCptShadowCleanUpBinFP7CDmaTagR10CDmaPacket",
+      "address": "0x800742f4",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Link__13CCptShadowBinFP7CDmaTagR10CDmaPacket",
+      "address": "0x800742f8",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Render__13CCptShadowBinFR10CDmaPacketPv",
+      "address": "0x800742fc",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "__dt__15CUcodeRenderBinFv",
+      "address": "0x80074304",
+      "size": 92,
+      "binding": 2
+    },
+    {
+      "name": "Init__13CCptSimpleBinFv",
+      "address": "0x80074360",
+      "size": 204,
+      "binding": 1
+    },
+    {
+      "name": "IsUsed__13CCptSimpleBinFv",
+      "address": "0x8007442c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "Link__13CCptSimpleBinFP7CDmaTagR10CDmaPacket",
+      "address": "0x80074434",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "__ct__7CVolBoxFv",
+      "address": "0x80074bec",
+      "size": 28,
+      "binding": 2
+    },
+    {
+      "name": "__ct__8CVector3FRC8CVector3",
+      "address": "0x80074bd8",
+      "size": 20,
+      "binding": 2
+    },
+    {
+      "name": "GetBox__16CCharacterShadowFv",
+      "address": "0x80074bd0",
+      "size": 8,
+      "binding": 2
+    },
+    {
+      "name": "DrawNodeShadows__12CCompartmentFR7CPTNodeR16CCharacterShadow",
+      "address": "0x80074438",
+      "size": 1600,
+      "binding": 1
+    },
+    {
+      "name": "IsVisible__12CCompartmentCFR12CDrawContext",
+      "address": "0x80074c08",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "IsDrawEnabled__12CCompartmentCFv",
+      "address": "0x80074c10",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SetShadowTexture__12CCompartmentFR8CTexture",
+      "address": "0x80074c18",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "DrawShadows__12CCompartmentFR12CDrawContext",
+      "address": "0x80074c28",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "DrawNode__12CCompartmentFR7CPTNodeUlRQ23dwi18fast_vec<P6CLight>",
+      "address": "0x80075024",
+      "size": 1704,
+      "binding": 2
+    },
+    {
+      "name": "Draw__12CCompartmentFR12CDrawContext",
+      "address": "0x80074cc8",
+      "size": 860,
+      "binding": 1
+    },
+    {
+      "name": "__ct__Q23dwi18fast_vec<P6CLight>Fi",
+      "address": "0x80076f68",
+      "size": 36,
+      "binding": 2
+    },
+    {
+      "name": "size__Q23dwi18fast_vec<P6CLight>CFv",
+      "address": "0x80076fc4",
+      "size": 8,
+      "binding": 2
+    },
+    {
+      "name": "reserve__Q23dwi18fast_vec<P6CLight>FPP6CLighti",
+      "address": "0x800770a4",
+      "size": 108,
+      "binding": 2
+    },
+    {
+      "name": "begin__Q23dwi18fast_vec<P6CLight>Fv",
+      "address": "0x80076fa8",
+      "size": 8,
+      "binding": 2
+    },
+    {
+      "name": "push_back__Q23dwi18fast_vec<P6CLight>FP6CLight",
+      "address": "0x80076f8c",
+      "size": 28,
+      "binding": 2
+    },
+    {
+      "name": "end__Q23dwi18fast_vec<P6CLight>Fv",
+      "address": "0x80076fb0",
+      "size": 20,
+      "binding": 2
+    },
+    {
+      "name": "__dt__Q23dwi18fast_vec<P6CLight>Fv",
+      "address": "0x80077110",
+      "size": 104,
+      "binding": 2
+    },
+    {
+      "name": "HandleExplosion__12CCompartmentFRC10CExplosion",
+      "address": "0x800756cc",
+      "size": 736,
+      "binding": 1
+    },
+    {
+      "name": "__dt__Q23dwi19fast_vec<PC6CDBTri>Fv",
+      "address": "0x800759ac",
+      "size": 104,
+      "binding": 2
+    },
+    {
+      "name": "TextureSwapCollisionDisabled__12CCompartmentFi",
+      "address": "0x80075a14",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "TextureSwap__12CCompartmentFi",
+      "address": "0x80075a70",
+      "size": 280,
+      "binding": 1
+    },
+    {
+      "name": "GetSharedSize__12CCompartmentFv",
+      "address": "0x80075b88",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "Init__12CCompartmentFv",
+      "address": "0x800761c8",
+      "size": 2628,
+      "binding": 1
+    },
+    {
+      "name": "LoadShared__12CCompartmentFv",
+      "address": "0x80075b90",
+      "size": 548,
+      "binding": 1
+    },
+    {
+      "name": "InitClass__12CCompartmentFP11CRenderListP7CScreen",
+      "address": "0x80075db4",
+      "size": 244,
+      "binding": 1
+    },
+    {
+      "name": "__dt__12CCompartmentFv",
+      "address": "0x80075ea8",
+      "size": 392,
+      "binding": 1
+    },
+    {
+      "name": "__ct__12CCompartmentFRC12CCompartment",
+      "address": "0x80076030",
+      "size": 216,
+      "binding": 1
+    },
+    {
+      "name": "__ct__12CCompartmentFv",
+      "address": "0x80076108",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "offsetPtr<10CCPTMatBin>__FRP10CCPTMatBini",
+      "address": "0x8007708c",
+      "size": 24,
+      "binding": 2
+    },
+    {
+      "name": "offsetPtr<8CPTChunk>__FRP8CPTChunki",
+      "address": "0x80077074",
+      "size": 24,
+      "binding": 2
+    },
+    {
+      "name": "offsetPtr<7CPTNode>__FRP7CPTNodei",
+      "address": "0x8007705c",
+      "size": 24,
+      "binding": 2
+    },
+    {
+      "name": "offsetPtr<P10CPTTexSwap>__FRPP10CPTTexSwapi",
+      "address": "0x80077044",
+      "size": 24,
+      "binding": 2
+    },
+    {
+      "name": "offsetPtr<Sc>__FRPSci",
+      "address": "0x8007702c",
+      "size": 24,
+      "binding": 2
+    },
+    {
+      "name": "offsetPtr<s>__FRPsi",
+      "address": "0x80077014",
+      "size": 24,
+      "binding": 2
+    },
+    {
+      "name": "offsetPtr<8gcVertex>__FRP8gcVertexi",
+      "address": "0x80076ffc",
+      "size": 24,
+      "binding": 2
+    },
+    {
+      "name": "offsetPtr<10CPTTexSwap>__FRP10CPTTexSwapi",
+      "address": "0x80076fe4",
+      "size": 24,
+      "binding": 2
+    },
+    {
+      "name": "Reset__12CCompartmentFv",
+      "address": "0x80076c0c",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "GlobalReset__12CCompartmentFv",
+      "address": "0x80076c5c",
+      "size": 364,
+      "binding": 1
+    },
+    {
+      "name": "Init__12CCompartmentFiPcP9CPTHeaderP3CDB",
+      "address": "0x80076dc8",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "Render__10CRenderBinFR10CDmaPacketPv",
+      "address": "0x80076e18",
+      "size": 8,
+      "binding": 2
+    },
+    {
+      "name": "Link__15CUcodeRenderBinFP7CDmaTagR10CDmaPacket",
+      "address": "0x80076e14",
+      "size": 4,
+      "binding": 2
+    },
+    {
+      "name": "Link__10CRenderBinFP7CDmaTagR10CDmaPacket",
+      "address": "0x80076e20",
+      "size": 4,
+      "binding": 2
+    },
+    {
+      "name": "__dt__20CCptShadowCleanUpBinFv",
+      "address": "0x80076e24",
+      "size": 92,
+      "binding": 2
+    },
+    {
+      "name": "__dt__13CCptShadowBinFv",
+      "address": "0x80076e80",
+      "size": 108,
+      "binding": 2
+    },
+    {
+      "name": "__dt__13CCptSimpleBinFv",
+      "address": "0x80076eec",
+      "size": 108,
+      "binding": 2
+    },
+    {
+      "name": "GetWorldBoundingVolume__12CCompartmentCFQ210ISceneNode11EVolumeType",
+      "address": "0x80076f60",
+      "size": 8,
+      "binding": 2
+    },
+    {
+      "name": "GetLocalBoundingVolume__12CCompartmentCFQ210ISceneNode11EVolumeType",
+      "address": "0x80076f58",
+      "size": 8,
+      "binding": 2
+    },
+    {
+      "name": "__dt__9CSPRStackFv",
+      "address": "0x800775e0",
+      "size": 60,
+      "binding": 2
     }
   ],
   "externals": {
@@ -141,68 +572,71 @@
     "Create__7IVolumeCFv": "0x8001c0c0",
     "DCFlushRange": "0x80111880",
     "Destroy__13IDestructibleFv": "0x8001b054",
-    "DrawNodeShadows__12CCompartmentFR7CPTNodeR16CCharacterShadow": "0x80074438",
-    "DrawNode__12CCompartmentFR7CPTNodeUlRQ23dwi18fast_vec<P6CLight>": "0x80075024",
     "Draw__10ISceneNodeFR12CDrawContext": "0x8001aec8",
-    "Draw__12CCompartmentFR12CDrawContext": "0x80074cc8",
+    "GXCallDisplayList": "0x8012ff14",
+    "GXClearVtxDesc": "0x8012b554",
+    "GXInitLightColor": "0x8012d39c",
+    "GXInitLightDistAttn": "0x8012d2a0",
+    "GXInitLightPos": "0x8012d370",
     "GXInitTexObj": "0x8012da0c",
     "GXInitTexObjCI": "0x8012dc80",
     "GXInitTlutObj": "0x8012e080",
+    "GXLoadLightObjImm": "0x8012d3c4",
+    "GXLoadNrmMtxImm": "0x801302a4",
+    "GXLoadPosMtxImm": "0x80130238",
+    "GXLoadTexObj": "0x8012e02c",
+    "GXLoadTlut": "0x8012e0c8",
+    "GXSetAlphaCompare": "0x8012f4e4",
+    "GXSetBlendMode": "0x8012fa78",
+    "GXSetChanAmbColor": "0x8012d50c",
+    "GXSetChanCtrl": "0x8012d828",
+    "GXSetChanMatColor": "0x8012d674",
+    "GXSetColorUpdate": "0x8012fb7c",
+    "GXSetCullMode": "0x8012c63c",
+    "GXSetFog": "0x8012f7c8",
+    "GXSetNumChans": "0x8012d7dc",
+    "GXSetNumTevStages": "0x8012f794",
+    "GXSetNumTexGens": "0x8012bf4c",
+    "GXSetTevColorOp": "0x8012f120",
+    "GXSetTevOp": "0x8012ee78",
+    "GXSetTevOrder": "0x8012f5b8",
+    "GXSetTexCoordGen2": "0x8012bc7c",
+    "GXSetVtxAttrFmt": "0x8012b5a0",
+    "GXSetVtxDesc": "0x8012b08c",
+    "GXSetZCompLoc": "0x8012fc74",
+    "GXSetZMode": "0x8012fbfc",
     "GetAIDoodad__10ISceneNodeCFv": "0x8001b038",
     "GetAIDoodad__10ISceneNodeFv": "0x8001b040",
     "GetAttachedLight__10ISceneNodeCFv": "0x8001b04c",
-    "GetBox__16CCharacterShadowFv": "0x80074bd0",
     "GetCollisionId__10ISceneNodeCFv": "0x8001af6c",
     "GetExtents__7IVolumeCFR8CVector3R8CVector3": "0x8001c134",
     "GetForward__10ISceneNodeCFR8CVector3": "0x8001af2c",
+    "GetGAMECUBEMatrix34__7CMatrixCFRA3_A4_f": "0x8008eefc",
     "GetIntersectingTris__10CCDBObjectCFRQ23dwi19fast_vec<PC6CDBTri>RC10CVolSphere": "0x8006fa54",
     "GetLocalBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType": "0x8001aecc",
-    "GetLocalBoundingVolume__12CCompartmentCFQ210ISceneNode11EVolumeType": "0x80076f58",
     "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00",
     "GetRightward__10ISceneNodeCFR8CVector3": "0x8001af14",
     "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
-    "GetSharedSize__12CCompartmentFv": "0x80075b88",
     "GetTMLocalToWorld__10ISceneNodeCFR7CMatrix": "0x8001aedc",
     "GetUpward__10ISceneNodeCFR8CVector3": "0x8001af44",
     "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType": "0x8001aed4",
-    "GetWorldBoundingVolume__12CCompartmentCFQ210ISceneNode11EVolumeType": "0x80076f60",
-    "GlobalReset__12CCompartmentFv": "0x80076c5c",
     "HandleBulletCollision__10ISceneNodeFP7CBulletRC10CCollision": "0x8001af84",
-    "HandleExplosion__12CCompartmentFRC10CExplosion": "0x800756cc",
     "Ident__7CMatrixFv": "0x8008f1b0",
-    "InitClass__12CCompartmentFP11CRenderListP7CScreen": "0x80075db4",
     "InitClass__12CSurfaceTypeFP3CDB": "0x8001c028",
     "InitClass__7CMatrixFv": "0x80090b78",
     "Init__10CCDBObjectFP3CDB": "0x8007133c",
-    "Init__10CRenderBinFv": "0x80073b2c",
-    "Init__12CCompartmentFiPcP9CPTHeaderP3CDB": "0x80076dc8",
-    "Init__12CCompartmentFv": "0x800761c8",
-    "Init__13CCptSimpleBinFv": "0x80074360",
-    "IntersectNode__FR7CPTNodeP16CCharacterShadow": "0x80074a78",
     "IsDrawEnabled__10ISceneNodeCFv": "0x8001af64",
-    "IsDrawEnabled__12CCompartmentCFv": "0x80074c10",
-    "IsUsed__10CRenderBinFv": "0x80073b84",
-    "IsUsed__13CCptSimpleBinFv": "0x8007442c",
-    "IsUsed__20CCptShadowCleanUpBinFv": "0x800742d8",
     "IsVisible__10ISceneNodeCFR12CDrawContext": "0x8001af5c",
-    "IsVisible__12CCompartmentCFR12CDrawContext": "0x80074c08",
-    "Link__10CCPTMatBinFP7CDmaTagR10CDmaPacket": "0x80073bd4",
-    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket": "0x80076e20",
-    "Link__13CCptShadowBinFP7CDmaTagR10CDmaPacket": "0x800742f8",
-    "Link__13CCptSimpleBinFP7CDmaTagR10CDmaPacket": "0x80074434",
-    "Link__15CUcodeRenderBinFP7CDmaTagR10CDmaPacket": "0x80076e14",
-    "Link__20CCptShadowCleanUpBinFP7CDmaTagR10CDmaPacket": "0x800742f4",
-    "LoadShared__12CCompartmentFv": "0x80075b90",
     "MEM_free": "0x8014f83c",
     "MarkForDestruction__8ISubjectFi": "0x800d8148",
+    "Multiply__7CMatrixFRC7CMatrixRC7CMatrix": "0x8008fc50",
+    "OSGetTick": "0x80116a58",
     "OSReport": "0x80112520",
     "OnCollision__10ISceneNodeFRC10CCollision": "0x8001aec0",
+    "PSMTXIdentity": "0x80116bb0",
+    "PSMTXMultVec": "0x80116ccc",
     "Register__11CRenderListFR10CRenderBin": "0x800f127c",
-    "Render__10CCPTMatBinFR10CDmaPacketPv": "0x800741b4",
-    "Render__10CRenderBinFR10CDmaPacketPv": "0x80076e18",
     "Render__11CRenderListFR10CRenderBinPv": "0x800f1168",
-    "Render__13CCptShadowBinFR10CDmaPacketPv": "0x800742fc",
-    "Reset__12CCompartmentFv": "0x80076c0c",
     "SPR_BEGIN": "0x8034e2c0",
     "SPR_END": "0x8034e2c4",
     "SetAttachedLight__10ISceneNodeFP6CLight8CVector3": "0x8001b048",
@@ -228,38 +662,20 @@
     "TestCollision__7IVolumeCFRC9CTriangleR10CCollisionb": "0x8001c0cc",
     "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb": "0x8001c0fc",
     "TestVisibility__7IVolumeCFR12CDrawContext": "0x8001c12c",
-    "TextureSwapCollisionDisabled__12CCompartmentFi": "0x80075a14",
-    "TextureSwap__12CCompartmentFi": "0x80075a70",
     "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix": "0x8001c0c8",
     "TriggerScriptEvent__10ISceneNodeFiPvb": "0x8001af80",
     "UpdateAI__10ISceneNodeFf": "0x8001aeb0",
     "__ct__10CCDBObjectFP3CDB": "0x80071698",
     "__ct__10CCDBObjectFRC10CCDBObject": "0x80071654",
     "__ct__10CCollisionFv": "0x800c7cf4",
-    "__ct__12CCompartmentFRC12CCompartment": "0x80076030",
-    "__ct__12CCompartmentFv": "0x80076108",
-    "__ct__7CVolBoxFv": "0x80074bec",
-    "__ct__8CVector3FRC8CVector3": "0x80074bd8",
     "__dl__FPv": "0x8001ca2c",
     "__dt__10CCDBObjectFv": "0x800712e0",
-    "__dt__10CCPTMatBinFv": "0x80073ac0",
     "__dt__10CCollisionFv": "0x800c7b80",
-    "__dt__10CRenderBinFv": "0x80074290",
     "__dt__10ISceneNodeFv": "0x8001ada0",
-    "__dt__11CPTMaterialFv": "0x80074234",
-    "__dt__12CCompartmentFv": "0x80075ea8",
-    "__dt__13CCptShadowBinFv": "0x80076e80",
-    "__dt__13CCptSimpleBinFv": "0x80076eec",
     "__dt__13IDestructibleFv": "0x8001ae00",
-    "__dt__15CUcodeRenderBinFv": "0x80074304",
-    "__dt__17CTextureSwapCacheFv": "0x80073b98",
-    "__dt__20CCptShadowCleanUpBinFv": "0x80076e24",
     "__dt__7CVolBoxFv": "0x800c5458",
     "__dt__7IVolumeFv": "0x8001c078",
-    "__dt__9CSPRStackFv": "0x800775e0",
     "__dt__9IObserverFv": "0x800d80e0",
-    "__dt__Q23dwi18fast_vec<P6CLight>Fv": "0x80077110",
-    "__dt__Q23dwi19fast_vec<PC6CDBTri>Fv": "0x800759ac",
     "__register_global_object": "0x801381bc",
     "__vt__10ISceneNode": "0x80181c78",
     "__vt__13IDestructible": "0x8018a228",
@@ -267,25 +683,10 @@
     "__vt__7IVolume": "0x80181e28",
     "__vt__8ISubject": "0x8018a1d4",
     "__vt__9IObserver": "0x8018a1c0",
-    "g_CurrState": "0x8034e9ac",
-    "g_SharedCompartmentSize": "0x8034e9a0",
-    "g_bCPTDisableLighting": "0x8034e9a6",
-    "g_bCPTFogDisabled": "0x8034e9a4",
-    "g_bCPTForceClipped": "0x8034e9a5",
-    "g_pFrustum": "0x8034e98c",
-    "g_pRenderList": "0x8034e980",
-    "g_pScreen": "0x8034e984",
-    "offsetPtr<10CCPTMatBin>__FRP10CCPTMatBini": "0x8007708c",
-    "offsetPtr<10CPTTexSwap>__FRP10CPTTexSwapi": "0x80076fe4",
-    "offsetPtr<7CPTNode>__FRP7CPTNodei": "0x8007705c",
-    "offsetPtr<8CPTChunk>__FRP8CPTChunki": "0x80077074",
-    "offsetPtr<8gcVertex>__FRP8gcVertexi": "0x80076ffc",
-    "offsetPtr<9ShapeFile>__FRP9ShapeFilei": "0x80076fcc",
-    "offsetPtr<P10CPTTexSwap>__FRPP10CPTTexSwapi": "0x80077044",
-    "offsetPtr<Sc>__FRPSci": "0x8007702c",
+    "g_ProfileBins": "0x802daca0",
+    "g_config": "0x80196a80",
     "offsetPtr<Ul>__FRPUli": "0x80044cac",
     "offsetPtr<f>__FRPfi": "0x80044c94",
-    "offsetPtr<s>__FRPsi": "0x80077014",
     "offsetPtr<v>__FRPvi": "0x80044d24",
     "s_ClassInit__7CMatrix": "0x8034eab0"
   },
@@ -296,26 +697,11 @@
     "__dt__Q23dwi11fast_vec<i>Fv"
   ],
   "upstream": {},
-  "local_externals": [
-    "IntersectNode__FR7CPTNodeP16CCharacterShadow",
-    "g_CurrState",
-    "g_SharedCompartmentSize",
-    "g_pFrustum",
-    "g_pRenderList",
-    "g_pScreen"
-  ],
+  "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [
     "SPR_BEGIN",
     "SPR_END",
-    "g_CurrState",
-    "g_SharedCompartmentSize",
-    "g_bCPTDisableLighting",
-    "g_bCPTFogDisabled",
-    "g_bCPTForceClipped",
-    "g_pFrustum",
-    "g_pRenderList",
-    "g_pScreen",
     "s_ClassInit__7CMatrix"
   ],
   "original_file": "compartment.cpp",
@@ -396,145 +782,5 @@
     "offsetPtr<Ul>__FRPUli",
     "offsetPtr<f>__FRPfi",
     "offsetPtr<v>__FRPvi"
-  ],
-  "file_duplicates": [
-    "DrawNodeShadows__12CCompartmentFR7CPTNodeR16CCharacterShadow",
-    "DrawNode__12CCompartmentFR7CPTNodeUlRQ23dwi18fast_vec<P6CLight>",
-    "GetBox__16CCharacterShadowFv",
-    "GetLocalBoundingVolume__12CCompartmentCFQ210ISceneNode11EVolumeType",
-    "GetSharedSize__12CCompartmentFv",
-    "GetWorldBoundingVolume__12CCompartmentCFQ210ISceneNode11EVolumeType",
-    "GlobalReset__12CCompartmentFv",
-    "HandleExplosion__12CCompartmentFRC10CExplosion",
-    "InitClass__12CCompartmentFP11CRenderListP7CScreen",
-    "Init__10CRenderBinFv",
-    "Init__12CCompartmentFiPcP9CPTHeaderP3CDB",
-    "Init__12CCompartmentFv",
-    "Init__13CCptSimpleBinFv",
-    "IntersectNode__FR7CPTNodeP16CCharacterShadow",
-    "IsUsed__10CRenderBinFv",
-    "IsUsed__13CCptSimpleBinFv",
-    "IsUsed__20CCptShadowCleanUpBinFv",
-    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket",
-    "Link__13CCptShadowBinFP7CDmaTagR10CDmaPacket",
-    "Link__13CCptSimpleBinFP7CDmaTagR10CDmaPacket",
-    "Link__15CUcodeRenderBinFP7CDmaTagR10CDmaPacket",
-    "Link__20CCptShadowCleanUpBinFP7CDmaTagR10CDmaPacket",
-    "LoadShared__12CCompartmentFv",
-    "Render__10CCPTMatBinFR10CDmaPacketPv",
-    "Render__10CRenderBinFR10CDmaPacketPv",
-    "Render__13CCptShadowBinFR10CDmaPacketPv",
-    "Reset__12CCompartmentFv",
-    "TextureSwapCollisionDisabled__12CCompartmentFi",
-    "TextureSwap__12CCompartmentFi",
-    "__ct__12CCompartmentFRC12CCompartment",
-    "__ct__12CCompartmentFv",
-    "__ct__7CVolBoxFv",
-    "__ct__8CVector3FRC8CVector3",
-    "__dt__10CCPTMatBinFv",
-    "__dt__10CRenderBinFv",
-    "__dt__11CPTMaterialFv",
-    "__dt__12CCompartmentFv",
-    "__dt__13CCptShadowBinFv",
-    "__dt__13CCptSimpleBinFv",
-    "__dt__15CUcodeRenderBinFv",
-    "__dt__20CCptShadowCleanUpBinFv",
-    "__dt__9CSPRStackFv",
-    "__dt__Q23dwi18fast_vec<P6CLight>Fv",
-    "__dt__Q23dwi19fast_vec<PC6CDBTri>Fv",
-    "offsetPtr<10CCPTMatBin>__FRP10CCPTMatBini",
-    "offsetPtr<10CPTTexSwap>__FRP10CPTTexSwapi",
-    "offsetPtr<7CPTNode>__FRP7CPTNodei",
-    "offsetPtr<8CPTChunk>__FRP8CPTChunki",
-    "offsetPtr<8gcVertex>__FRP8gcVertexi",
-    "offsetPtr<9ShapeFile>__FRP9ShapeFilei",
-    "offsetPtr<P10CPTTexSwap>__FRPP10CPTTexSwapi",
-    "offsetPtr<Sc>__FRPSci",
-    "offsetPtr<s>__FRPsi"
-  ],
-  "pooled_sections": [
-    ".sdata2",
-    ".rodata",
-    ".sbss"
-  ],
-  "pool_references": [
-    {
-      "section": ".rodata",
-      "offset": 0,
-      "size": 11,
-      "address": "0x80170b18"
-    },
-    {
-      "section": ".rodata",
-      "offset": 12,
-      "size": 15,
-      "address": "0x80170b24"
-    },
-    {
-      "section": ".rodata",
-      "offset": 28,
-      "size": 11,
-      "address": "0x80170b34"
-    },
-    {
-      "section": ".rodata",
-      "offset": 40,
-      "size": 12,
-      "address": "0x80170b40"
-    },
-    {
-      "section": ".rodata",
-      "offset": 72,
-      "size": 11,
-      "address": "0x80170b60"
-    },
-    {
-      "section": ".rodata",
-      "offset": 84,
-      "size": 14,
-      "address": "0x80170b6c"
-    },
-    {
-      "section": ".rodata",
-      "offset": 100,
-      "size": 9,
-      "address": "0x80170b7c"
-    },
-    {
-      "section": ".rodata",
-      "offset": 112,
-      "size": 10,
-      "address": "0x80170b88"
-    },
-    {
-      "section": ".rodata",
-      "offset": 124,
-      "size": 16,
-      "address": "0x80170b94"
-    },
-    {
-      "section": ".rodata",
-      "offset": 140,
-      "size": 21,
-      "address": "0x80170ba4"
-    },
-    {
-      "section": ".rodata",
-      "offset": 164,
-      "size": 14,
-      "address": "0x80170bbc"
-    },
-    {
-      "section": ".rodata",
-      "offset": 180,
-      "size": 14,
-      "address": "0x80170bcc"
-    },
-    {
-      "section": ".rodata",
-      "offset": 196,
-      "size": 13,
-      "address": "0x80170bdc"
-    }
   ]
 }

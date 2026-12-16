@@ -227,7 +227,7 @@ struct TLTVariantObjectResource {
 };
 
 // Types 1 (the script function table, BIF: bsbifunc_schedules), 2 and 3 (the compartment database
-// and header: compartment_sharedsize), 4 (the prop BSP tree), 5 (the property data) and 7 (a
+// and header: compartment.cpp), 4 (the prop BSP tree), 5 (the property data) and 7 (a
 // script; bsutil): one file name.
 struct TLTFileResource {
     TLTNamePair file;

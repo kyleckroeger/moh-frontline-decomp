@@ -10,7 +10,7 @@
 // Inferred, not in any mangled name: every member name and type. The constructor keeps the four source matrices
 // and builds m_worldToClip = worldToCamera * cameraToClip, m_clipToScreen = clipToNDC * NDCToScreen and their
 // product m_worldToScreen, loads the projection (cameraToClip) and view (worldToCamera) matrices into GX, and sets
-// the state it clears (draw_context). The source matrices' names are staticmesh's and compartment_draw's; the
+// the state it clears (draw_context). The source matrices' names are staticmesh's and compartment.cpp's; the
 // others are the majority of the 27 views (decision (c)/(l)): m_localToWorld (animated, anim_obj, static_obj_*),
 // m_camera (scene.cpp, box.cpp: CCamera*), m_fog (scene.cpp: CFog*), m_scale (animated,
 // player_weapon_object; the constructor sets it to 1), m_lights/m_shadows (scene.cpp; CScene's

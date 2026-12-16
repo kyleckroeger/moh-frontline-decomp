@@ -4,10 +4,10 @@
 // From the original: the name, the base (ISceneNode), the member functions (mangled names) and the table
 // (__vt__12CCompartment, 0x80183d58: the destructor, Draw, both bounding-volume getters, IsVisible and IsDrawEnabled
 // overridden). Out of line in compartment.cpp: everything but the weak bounding-volume getters (0x80076f58,
-// 0x80076f60, placed by compartment_weak.cpp, so declared only here, decision (y)) and DrawNode (weak, 0x80075024,
-// placed by compartment_draw.cpp). The destructor is declared first, as the key function.
+// 0x80076f60, inline in compartment.cpp, so declared only here, decision (y)) and DrawNode (weak, 0x80075024, an inline
+// function of compartment.cpp). The destructor is declared first, as the key function.
 //
-// Inferred, not in any mangled name: the data (the compartment_* fragments' views; names by decision (c): the
+// Inferred, not in any mangled name: the data (names by decision (c): the
 // majority of views where the definers use placeholders). The class is 8-aligned (its CCDBObject member), 0x68 bytes.
 #ifndef GAME_CCOMPARTMENT_H
 #define GAME_CCOMPARTMENT_H
