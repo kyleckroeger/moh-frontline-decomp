@@ -58,11 +58,25 @@ unit can place, so it goes with step 1. The rest: evidence in research/notes/uno
   src/: 148 names defined in more than one source file (454 definitions); about 3,700 placeholder member names in src/ and include/.
   Data still from the original: .data 3,866, .sdata2 3,013, .rodata 1,340, .sdata 16, .sbss 58 B.
 
+- 2026-12-16: dC finished (9 landings): no type in src/ea is defined twice (47 types, 172 definitions before); named placeholders there
+  443 -> 74, the rest without evidence in Frontline or Rising Sun. compartment.cpp is one unit (dA).
+
 ### Next
 
 1. Run 2 (agents' handoffs: scratch/cleanup/NAME/notes.md). Blockers: research/notes/compartment-merge.md, merge-matrix.md, merge-AIObject.md.
 2. Step 4, the final pass: comments in docs/ and src/ that describe the former fragments, the docs, research/, the tools, and the old
    worktrees under scratch/ (about 80). Removing research/archive needs the maintainer's confirmation first.
+
+### Inventory for step 4 (2026-12-16, read-only survey)
+
+- 3,297 tracked files; 1,079 of them are research/archive/loop3-scratch. Kept files that cite it and need a pointer to the tag (or the
+  fact written out) before it goes: docs/PortReadiness.md, research/notes/loop-2026-11-13.md, loop3-tricks-2026-11-12.md,
+  research/plans/structural-agents.md. The log keeps its citations.
+- research/plans: 18 of 19 files are finished plans, queues or agent briefs. port-first.md and port-handoff-2026-12-07.md hold rulings and
+  the port's hand-off list: move what is still true into docs/ first.
+- research/tools: 96 files. Those that only served matching (most of alloc/, the hill climbers, block and draft tools) have no work left;
+  what builds, verifies, documents or reads game formats stays. Decide file by file; a low reference count alone proves nothing.
+- Local only: scratch/ is 15 GB, with 105 extra worktrees and about 30 branches. Check each for work that isn't on main before removing it.
 
 ### Questions
 
