@@ -18,7 +18,7 @@
     "on",
     "-O4,p",
     "-inline",
-    "auto",
+    "auto,deferred",
     "-pragma",
     "cats off",
     "-pragma",
@@ -80,6 +80,12 @@
       "address": "0x8034ec48",
       "size": 9,
       "type": 8
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x80350ba8",
+      "size": 24,
+      "type": 1
     }
   ],
   "functions": [
@@ -145,26 +151,28 @@
     }
   ],
   "externals": {
+    "AsMovingNode__10ISceneNodeFv": "0x8001b060",
+    "AsPlayerObject__10ISceneNodeFv": "0x8001afe0",
+    "AttemptUpdate__10ISceneNodeFf": "0x8001aebc",
+    "CommitUpdate__10ISceneNodeFv": "0x8001aec4",
     "DWI_allocalign__FPCciii": "0x8001c8ec",
     "ExcludeCollision__6CSceneFRC10ISceneNodeRC10ISceneNodei": "0x800db778",
+    "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType": "0x8001aed4",
+    "Halt__16IMovingSceneNodeFv": "0x8001ae4c",
     "MEM_free": "0x8014f83c",
     "TIME_STEP_EPSILON": "0x80350e58",
+    "TestCollision__7IVolumeCFRC7IVolumeR10CCollisionb": "0x8001c124",
     "__construct_array": "0x8013834c",
     "__ct__12SClsnContactFv": "0x800c7f50",
     "__dl__FPv": "0x8001ca2c",
     "__register_global_object": "0x801381bc",
     "g_scene": "0x8019484c",
-    "sprintf": "0x8013dab4",
-    "TestCollision__7IVolumeCFRC7IVolumeR10CCollisionb": "0x8001c124",
-    "AsMovingNode__10ISceneNodeFv": "0x8001b060",
-    "AsPlayerObject__10ISceneNodeFv": "0x8001afe0",
-    "AttemptUpdate__10ISceneNodeFf": "0x8001aebc",
-    "CommitUpdate__10ISceneNodeFv": "0x8001aec4",
-    "GetWorldBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType": "0x8001aed4",
-    "Halt__16IMovingSceneNodeFv": "0x8001ae4c"
+    "sprintf": "0x8013dab4"
   },
   "undefined_in_discarded_code": [],
-  "discarded_functions": [],
+  "discarded_functions": [
+    "Reset__10CCollisionFv"
+  ],
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
@@ -182,34 +190,5 @@
     "Halt__16IMovingSceneNodeFv",
     "TestCollision__7IVolumeCFRC7IVolumeR10CCollisionb",
     "__ct__12SClsnContactFv"
-  ],
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 4,
-      "address": "0x80350bb4"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 4,
-      "size": 4,
-      "address": "0x80350bb0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 4,
-      "address": "0x80350bb8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 12,
-      "size": 4,
-      "address": "0x80350bbc"
-    }
   ]
 }

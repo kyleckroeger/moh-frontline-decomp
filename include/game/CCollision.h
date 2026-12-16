@@ -23,6 +23,7 @@ public:
     ~CCollision();
     CCollision& operator=(const CCollision& other);
     void ClearContacts();
+    void Reset();
     int Test(float&);
     void SwapOrder();
     void AddContact(const SClsnContact& contact);

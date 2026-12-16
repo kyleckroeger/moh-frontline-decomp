@@ -407,7 +407,7 @@
     "src/game/cdbgeom.cpp": "cd4df16255d311fb714d096c9460bb5875142293b060a40833cd0957090760a1",
     "src/game/cdbobject.cpp": "916fb256932450a7b760723c227ccc9b43fe896c7ed73bd78ab5b0c9e13f5503",
     "src/game/clsn_table.cpp": "a3a18d5b33218fd15c208820c98913be427da00a9d12edccbe317ee040872892",
-    "src/game/collision.cpp": "b610d1c76886648c10708f76139d71e5e945c39332481512608508980c363c2b",
+    "src/game/collision.cpp": "cd9ba54c76ee77a9dddff2075ef81521db071820d06e5526ec66f12c8090ebbc",
     "src/game/collisionvolume.cpp": "40eaf872cb21629d63b4dad408532194ec8131d94386a683e309e4dc2bac7315",
     "src/game/compartment.cpp": "93c0fdd2acc23bb954f5bfc6dee1f97ffe5fbcf7776dc2c50ac858f19083215a",
     "src/game/configfile.cpp": "3748d78b93956fbac63da1a6e6321638ffa2bf0e47b612b6880c4cc9ce552b23",
@@ -894,7 +894,7 @@
     "include/game/CCSGVolume.h": "50da6df33327c51152c35d4d279c68ca70881c31677d36f2a6c713ec7d29fbde",
     "include/game/CCamera.h": "90215dc75d0c5042d022d13cf13cf7571e106808c0fe0c956e39523380dc9b3d",
     "include/game/CCharacterShadow.h": "ba57df5439e687cd17e38ab169ab45f6ee5be5254a0425420866e8344ced8e0e",
-    "include/game/CCollision.h": "1a0473475d3fb13e56c75be730c6a15191bdc6611ef03e0abd69408a727c8224",
+    "include/game/CCollision.h": "313d6e0f1d809540dbf2d422fc84632b826cabed0323bf0b1bf7a4e3c0939017",
     "include/game/CColor.h": "60dd559509558a598f205da2cdcd55880f7c900fed869a63736a732f2810748d",
     "include/game/CCompartment.h": "a946b39a17ad6b50a96b09df3205b3624c266cb7dc8b4cee25b9462e0bb56c50",
     "include/game/CConfigFile.h": "095f574fcf46fe5a9583cf09593bfabf54ab601d6f7a891410e8640c6cb6a4e3",
@@ -1362,7 +1362,7 @@
     "config/GMFE69/cdbobject.json": "11869496773145b2a958323849d65debf1e078df21bafdd36bf950fd5194a926",
     "config/GMFE69/clsn_table.json": "d0d90e709fe9a93b24ddfc6c4d77e26c270ede917a5d2c4222c4117b45fcc5c5",
     "config/GMFE69/coda.json": "d2c42ce32d8ad66a5cef3d99f20c0232b40ba880db3efd90b1fc980d3827b7b7",
-    "config/GMFE69/collision.json": "4a9f86226d3aa80f8c6471a312e7fd4d4a225679d6f3136952a0f0d065ba6b24",
+    "config/GMFE69/collision.json": "c3bf4e40428b1865580c6deba3885a2e81f74f403ee6e0201049ebc3a1c479b2",
     "config/GMFE69/collisionvolume.json": "28d6eee3d73a24fdb163e05db083f8fcdfd92c189cb0e8e047f0647e8033d396",
     "config/GMFE69/compartment.json": "6e5beba5a3784cf19878d61fadc62a9f3ba030ee1933f2635007afe291ece70a",
     "config/GMFE69/configfile.json": "a4140867e8a9efc759327f2caa10d73fbfd3e9c01678ecc7f7ea4de724a335b0",
@@ -24077,7 +24077,7 @@
         "on",
         "-O4,p",
         "-inline",
-        "auto",
+        "auto,deferred",
         "-pragma",
         "cats off",
         "-pragma",
@@ -24093,9 +24093,11 @@
         "on"
       ],
       "strip_unused": true,
-      "discarded_functions": [],
-      "object_sha256": "7c566d6555a820d41533f214a763b1ee73a71267b4b193a0f7e93275815fa0f8",
-      "linked_sha256": "185ed3f5b21c3e7a77ebd4d72b45ac504735735139922fcb53ec93015bc6ec20"
+      "discarded_functions": [
+        "Reset__10CCollisionFv"
+      ],
+      "object_sha256": "af84c2006db6eb5d179b1dd8bd51b203c91a428098655725076cd4fdce5845da",
+      "linked_sha256": "a7bc32c32e7664466dfeb2fb67e22fd0e8989a72ad8ba1cd3074c29068a6be7a"
     },
     {
       "id": "location_collision",

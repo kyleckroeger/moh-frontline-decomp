@@ -25,7 +25,8 @@
 // the null compare without a branch seen in the original. The assignment
 // copies a contact field by field and leaves the link alone (inferred), and
 // the destructor repeats the ClearContacts loop rather than calling it inline
-// (calling it changes register assignment).
+// (calling it changes register assignment). The file compiles with -inline auto,deferred; the
+// definitions are written last to first, and the compiler emits them in reverse.
 extern "C" void MEM_free(void*);
 #include "game/DwiContainers.h"  // placement new
 void* DWI_allocalign(const char*, int, int, int);
@@ -115,17 +116,71 @@ class CCollision;
 
 extern CScene g_scene;
 extern const float TIME_STEP_EPSILON;
+// The distance that counts as contact, read by the volume tests too.
+extern const float CONTACT_EPSILON = 0.015625f;
+extern const float CONTACT_EPSILON_SQRD = CONTACT_EPSILON * CONTACT_EPSILON;
 
 #include "game/CCollision.h"
 
 
-void CCollision::ClearContacts() {
+CCollision::CCollision()
+    : m_first(0), m_second(0), m_time(-1.0f), m_scale(1.0f), m_scaleTime(0), m_single(0), m_volume(0),
+      m_result(0), m_contacts(0), m_numContacts(0) {
+}
+
+CCollision::CCollision(const CCollision& other)
+    : m_first(other.m_first), m_second(other.m_second), m_time(other.m_time), m_scale(other.m_scale),
+      m_scaleTime(other.m_scaleTime), m_single(other.m_single), m_volume(other.m_volume), m_result(other.m_result),
+      m_contacts(0), m_numContacts(0) {
+    for (SClsnContact* c = other.m_contacts; c; c = c->m_next)
+        AddContact(*c);
+}
+
+CCollision::~CCollision() {
     while (m_contacts) {
-        SClsnContact* next = m_contacts->m_next;
-        g_contactPool.Free(m_contacts);
+        SClsnContact* c = m_contacts;
+        SClsnContact* next = c->m_next;
+        g_contactPool.Free(c);
         m_contacts = next;
         m_numContacts--;
     }
+}
+
+CCollision& CCollision::operator=(const CCollision& other) {
+    if (&other != this) {
+        while (m_contacts) {
+            SClsnContact* next = m_contacts->m_next;
+            g_contactPool.Free(m_contacts);
+            m_contacts = next;
+        }
+        m_contacts = 0;
+        m_numContacts = 0;
+        m_first = other.m_first;
+        m_second = other.m_second;
+        m_time = other.m_time;
+        m_scale = other.m_scale;
+        m_scaleTime = other.m_scaleTime;
+        m_single = other.m_single;
+        m_volume = other.m_volume;
+        m_result = other.m_result;
+        for (SClsnContact* c = other.m_contacts; c; c = c->m_next)
+            AddContact(*c);
+    }
+    return *this;
+}
+
+void CCollision::AddContact(const SClsnContact& contact) {
+    SClsnContact* p = g_contactPool.Allocate();
+    *p = contact;
+    p->m_next = m_contacts;
+    m_contacts = p;
+    m_numContacts++;
+}
+
+void CCollision::SwapOrder() {
+    ISceneNode* first = m_first;
+    m_first = m_second;
+    m_second = first;
 }
 
 int CCollision::Test(float& fraction) {
@@ -194,9 +249,7 @@ int CCollision::Test(float& fraction) {
             player1->m_collided = 0;
         if (player2)
             player2->m_collided = 0;
-        m_result = 0;
-        m_scale = 1.0f;
-        ClearContacts();
+        Reset();
         return 1;
     found:
         isCSFWarningEnabled = true;
@@ -204,62 +257,19 @@ int CCollision::Test(float& fraction) {
     return result;
 }
 
-void CCollision::SwapOrder() {
-    ISceneNode* first = m_first;
-    m_first = m_second;
-    m_second = first;
-}
-
-void CCollision::AddContact(const SClsnContact& contact) {
-    SClsnContact* p = g_contactPool.Allocate();
-    *p = contact;
-    p->m_next = m_contacts;
-    m_contacts = p;
-    m_numContacts++;
-}
-
-CCollision& CCollision::operator=(const CCollision& other) {
-    if (&other != this) {
-        while (m_contacts) {
-            SClsnContact* next = m_contacts->m_next;
-            g_contactPool.Free(m_contacts);
-            m_contacts = next;
-        }
-        m_contacts = 0;
-        m_numContacts = 0;
-        m_first = other.m_first;
-        m_second = other.m_second;
-        m_time = other.m_time;
-        m_scale = other.m_scale;
-        m_scaleTime = other.m_scaleTime;
-        m_single = other.m_single;
-        m_volume = other.m_volume;
-        m_result = other.m_result;
-        for (SClsnContact* c = other.m_contacts; c; c = c->m_next)
-            AddContact(*c);
-    }
-    return *this;
-}
-
-CCollision::~CCollision() {
+void CCollision::ClearContacts() {
     while (m_contacts) {
-        SClsnContact* c = m_contacts;
-        SClsnContact* next = c->m_next;
-        g_contactPool.Free(c);
+        SClsnContact* next = m_contacts->m_next;
+        g_contactPool.Free(m_contacts);
         m_contacts = next;
         m_numContacts--;
     }
 }
 
-CCollision::CCollision(const CCollision& other)
-    : m_first(other.m_first), m_second(other.m_second), m_time(other.m_time), m_scale(other.m_scale),
-      m_scaleTime(other.m_scaleTime), m_single(other.m_single), m_volume(other.m_volume), m_result(other.m_result),
-      m_contacts(0), m_numContacts(0) {
-    for (SClsnContact* c = other.m_contacts; c; c = c->m_next)
-        AddContact(*c);
-}
-
-CCollision::CCollision()
-    : m_first(0), m_second(0), m_time(-1.0f), m_scale(1.0f), m_scaleTime(0), m_single(0), m_volume(0),
-      m_result(0), m_contacts(0), m_numContacts(0) {
+// Inferred: a collision made reusable after a failed search. Test expands it; its constants stand
+// in the original's .sdata2 where this function was compiled before the linker dropped it.
+void CCollision::Reset() {
+    m_result = 0;
+    m_scale = 1.0f;
+    ClearContacts();
 }
