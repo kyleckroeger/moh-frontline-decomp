@@ -22,7 +22,7 @@ STUBS = {
     "tools/sync_docs.py": "open('README.md', 'a').write('status\\n')\nprint('Updated: README.md')\n",
     "tests/test_ok.py": "import unittest\nclass T(unittest.TestCase):\n    def test(self): pass\n",
 }
-FILES = ["README.md", "docs/Roadmap.md", "docs/Remaining.md", "docs/Game.md", "progress/GMFE69.snapshot.json",
+FILES = ["README.md", "docs/Remaining.md", "docs/Game.md", "progress/GMFE69.snapshot.json",
          "progress/GMFE69.port_manifest.json", "config/GMFE69/project.json", "src/mine.cpp", "src/theirs.cpp",
          "research/log/autopilot.md", "research/notes/theirs.md", "research/tools/theirs.py"]
 

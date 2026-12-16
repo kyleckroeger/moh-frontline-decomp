@@ -11,9 +11,8 @@ The build, verification and progress tooling under `tools/` and `tests/` is
 adapted from [moh-rising-sun](https://github.com/lifewillbeokay/moh-rising-sun),
 which is also dedicated under CC0 1.0. Credit is retained here and in the README.
 
-The working notes and scripts in `research/` fall under the same dedication. Its
-drafts are unaccepted reconstruction work, on the same terms as `src/`, and the
-third-party exclusions below apply to them too.
+The working notes, scripts and data files in `research/` fall under the same
+dedication, and the third-party exclusions below apply to them too.
 
 ## Third-party material
 
@@ -34,6 +33,7 @@ upstream tree was removed on 2026-11-09 and is available at the commits below.
 | MSL, runtime, MetroTRK and debugger-stub reconstructions in `src/tww/` and headers in `include/tww/` | Copied from [The Wind Waker decompilation](https://github.com/zeldaret/tww) commit `a1854d47ce5aa9d0f21c7fb5a71aaade63659693`, dedicated under CC0 1.0 ([LICENSE.tww](../src/tww/LICENSE.tww), [notice](../src/tww/NOTICE)). Local changes are in `docs/Runtime.md` |
 | MSL and runtime reconstructions in `src/prime/runtime/` and headers in `include/prime/` | Copied from [the Metroid Prime decompilation](https://github.com/PrimeDecomp/prime) commit `32020a07e571ccf6fa42329b4c09c4514daed449`, dedicated under CC0 1.0 ([LICENSE.PrimeDecomp](../src/prime/LICENSE.PrimeDecomp), [notice](../src/prime/NOTICE)). Local changes are in `docs/Runtime.md` |
 | MSL reconstructions in `src/msl/` (files no reference matches) | Original reconstruction work, dedicated under this project's CC0. Where a file follows a reference (`uart_console_io.c` follows the Wind Waker decompilation, CC0), its header comment says so. See `docs/Runtime.md` |
+| MetroTRK and runtime files in `src/tww/` that take bodies, types or declarations from [the Pikmin decompilation](https://github.com/doldecomp/pikmin) | CC0 1.0. The table in [Runtime.md](Runtime.md#local-modifications) and the files' comments say which parts |
 | Game code reconstructions in `src/game/` and EA library reconstructions in `src/ea/` | Original reconstruction work, dedicated under this project's CC0. Structure and descriptive names may follow [moh-rising-sun](https://github.com/lifewillbeokay/moh-rising-sun)'s game reconstructions (CC0 1.0); each unit's `adapted_from` names the files. See `docs/Game.md` |
 | MPEG-2 decoder files in `src/ea/` (`idct.cpp`, `recon.cpp`, `motion.cpp`, `getvlc.cpp`, `getbits.cpp`, `getblk.cpp`, `getpic.cpp`, `gethdr.cpp`, and `include/game/mpeg2dec.h`) | Adapted from the MPEG Software Simulation Group's `mpeg2decode` reference decoder (Copyright (C) 1996, MPEG Software Simulation Group). Each file keeps MSSG's copyright notice and disclaimer of warranty verbatim; the notice grants use without fee on an "as is" basis and warns that MPEG-2 implementations may be subject to patent royalties. The project's CC0 dedication does not apply to this material. Reference copy: [phantomuserland `phantom/apps/mpeg/`](https://github.com/dzavalishin/phantomuserland/tree/0fa666cb50e6ca13dd048d67d397485266c0e814/phantom/apps/mpeg) |
 

@@ -1,63 +1,45 @@
-# Progress reports
+# Building, verifying and counting
 
-The project exports the [objdiff report v2 schema](https://github.com/encounter/objdiff/blob/0c48d711c7bd51f791b353d7d85ba948b277e2f2/objdiff-core/protos/report.proto)
-using its own byte-verification tooling, adapted from
-[moh-rising-sun](https://github.com/lifewillbeokay/moh-rising-sun). CI generates
-`build/progress/report.json` from the committed snapshot.
+Progress is measured by compiling every source file, linking it at the original's addresses and comparing the complete
+image with the original, byte for byte. There is no partial credit and no mask. The tooling is adapted from
+[moh-rising-sun](https://github.com/lifewillbeokay/moh-rising-sun).
 
-## Verification boundary
+| Command | What it proves |
+| --- | --- |
+| `python3 tools/baseline.py` | The tools can rebuild the original image from the original's own bytes. It earns no credit |
+| `python3 tools/reconstruct.py` | The image with every source unit in place is identical to the original |
+| `python3 -m unittest discover -s tests` | The tools' own rules, and that the snapshot and the generated documents are current |
 
-The public workflow validates a **locally verified snapshot**. It does not have
-the original executables and does not rerun the proprietary compiler toolchain.
-`progress/GMFE69.snapshot.json` records hashes of every source file, header and
-configuration file, plus verified unit counts and object hashes.
-It also includes an executable-symbol map for unfinished code, generated from the
-pinned original during capture.
-Changes, additions and removals in `src/`, `include/` and `config/` make CI fail
-until someone with the pinned original completes verification and refreshes the
-snapshot. In `tools/`, the snapshot records only what verification depended on:
-the Python modules the build and the capture imported, plus every non-Python file
-(compiler and toolchain pins). Changing or removing one of those makes CI fail too.
-Adding or editing a tool that verification never loads (such as `sync_docs.py` or
-`port_manifest.py`) does not, so it doesn't need a rebuild
-([`tools/inputs.py`](../tools/inputs.py)).
-Documentation-only changes do not require rebuilding.
+A passing build says nothing about names, types or behaviour on another compiler; see [Remaining.md](Remaining.md).
 
-To refresh after an accepted source/tooling change, on a supported local machine:
+## After a change
+
+Run this after a change in `src/`, `include/`, `config/` or a tool the build loads, on a machine with the original:
 
 ```sh
 python3 tools/reconstruct.py
-python3 -m unittest discover -s tests -v
 python3 tools/progress_report.py --capture
+python3 tools/port_manifest.py
 python3 tools/sync_docs.py
+python3 -m unittest discover -s tests -v
 ```
 
-`sync_docs.py` regenerates the figures and unit tables in `README.md` and `docs/`
-from that snapshot and the manifests. A test fails if they are stale, so documents
-change in the same commit as the source.
+- `progress_report.py --capture` rechecks the rebuilt image and writes `progress/GMFE69.snapshot.json`: hashes of every
+  source, header and configuration file, the verified units, and a map of the code. It holds no original bytes and no local paths.
+- `port_manifest.py` writes the list of files the [PC port](PortReadiness.md) reads.
+- `sync_docs.py` writes the figures and the unit index in `README.md` and `docs/`.
 
-Capture rechecks the complete rebuilt image against its pinned identity, original
-load layout, source ranges and compiled unit hashes/bytes. It emits only selected
-public metadata, never original bytes or local filesystem paths. Commit the
-snapshot with the source change. Maintainers must review snapshot updates;
-fingerprints detect stale inputs, not fabricated assertions or a malicious verifier.
+Commit all of it together with the change. `research/tools/land.sh` does these steps and the commit in one go. Changes to documents only,
+and to tools that verification does not load (`tools/inputs.py` decides), need no rebuild.
 
-CI runs the tests, checks the complete input inventory and generates the objdiff
-report. Anyone can reproduce that public export without a game image:
+## What CI checks
 
-```sh
-python3 tools/progress_report.py
-```
+CI has neither the game nor the compilers. It checks that the committed snapshot matches the committed files, runs the tests that need no
+original, and exports an [objdiff report](https://github.com/encounter/objdiff/blob/0c48d711c7bd51f791b353d7d85ba948b277e2f2/objdiff-core/protos/report.proto)
+(`build/progress/report.json`). Anyone can produce that report with `python3 tools/progress_report.py`.
 
-## Zero-filled duplicates
-
-Where MW's linker kept a dropped weak duplicate in place as zeros (decision (ca),
-2026-12-07), the unit lists the object in `config/GMFE69/zero_fills.json` with the
-SHA-256 of its compiled bytes and relocations. `tools/data_strip.py` fails unless
-the compiled object is exactly that output, then links it as zeros; the zeros are
-verified like every other byte (no masks), `compiled.o` stays the hashed compiler
-output and the report lists each unit's entries. Rules in `docs/Dolphin.md`
-("Zero-filled duplicates").
+So CI shows that someone verified these files, not that CI did. Fingerprints detect stale inputs; they don't detect a false claim.
+Whoever reviews a snapshot change has to rebuild it.
 
 ## Extab padding patches
 
@@ -66,7 +48,7 @@ the padding after the registers of a `new`/`new[]` cleanup (`DELETEPOINTERCOND`,
 action byte `0x8b`) and after the unused byte of a `catch (...)` block
 (`CATCHBLOCK_32`, `0x90`), each just before a 4-byte pointer. The original build
 holds other leftover values there that no compiler version or source form
-reproduces. Approved by the user on 2026-10-27, `tools/project_build.py` patches
+reproduces. Approved by the maintainer on 2026-10-27, `tools/project_build.py` patches
 those two bytes, and nothing else, after compiling and before linking
 (`tools/extab_patch.py`), for the functions listed in
 `config/GMFE69/extab_patches.json`. Each entry names the unit, the function, the
@@ -82,35 +64,34 @@ bytes are verified like every other byte; there are no masks.
 | --- | --- | --- | --- | --- | --- |
 | `AISplinePath` | `__ct__20CAISplinePathManagerFUl` | `0x8b` | `0x16` | `066c` | `2500` |
 | `AIObject` | `AddChildrenToSearchNodeQueue__9CAIObjectFP11CSearchNodePC9CPathNodeR16CSearchNodeQueueR15CSearchNodeList` | `0x90` | `0x1a` | `ff7f` | `2500` |
-| `weaponfactory_params` | `LoadWeaponObjects__14CWeaponFactoryFv` | `0x8b` | `0x16` | `066c` | `2500` |
+| `weaponfactory` | `LoadWeaponObjects__14CWeaponFactoryFv` | `0x8b` | `0x16` | `066c` | `2500` |
 | `AnimObjFactory` | `Init__18CAnimObjectFactoryFUlPc` | `0x8b` | `0x16` | `066c` | `2500` |
 | `dmmorph` | `__sinit_dmmorph_cpp` | `0x8b` | `0x16` | `066c` | `2500` |
-| `AIObject` | `ComputeAStarPath__9CAIObjectFP9CPathNodePC9CPathNodefR16CSearchNodeQueueR15CSearchNodeList` | `0x90` | `0x2a` | `ff7f` | `2500` |
-| `AIObject` | `ComputeAStarPath__9CAIObjectFP9CPathNodePC9CPathNodefR16CSearchNodeQueueR15CSearchNodeList` | `0x90` | `0x3e` | `ff7f` | `2500` |
+| `AIObject` | `ComputeAStarPath__9CAIObjectFP9CPathNodePC9CPathNodefR16CSearchNodeQueueR15CSearchNodeList` | `0x90` | `0x2a`, `0x3e` | `ff7f` | `2500` |
 | `Gecko_ExceptionPPC` | `__unexpected` | `0x90` | `0x1a` | `ff7f` | `2500` |
+| `staticobjfactory` | `Init__20CStaticObjectFactoryFv` | `0x8b` | `0x46`, `0x52`, `0x5e`, `0x6a`, `0x76`, `0x82`, `0x8e` | `066c` | `2500` |
+| `AISplinePath` | `GenerateTestSplinePath__13CAISplinePathFRC20CAISplinePathManagerUlPC19_aifilter_simple_v3b` | `0x8b` | `0x16` | `066c` | `2500` |
+
+## Zero-filled duplicates
+
+Two objects in `compartment.cpp`'s data are linked as zeros, because the original's linker left zeros there
+([Manifests.md](Manifests.md#duplicates)). The zeros are verified like every other byte.
 
 ## Counting rules
 
-The overall denominator is 1,414,400 bytes: every allocated executable byte in the
-pinned `Moh2RelGC.elf` (1,414,572: `.init` 9,452 + `.text` 1,405,120) except 172 that
-are not code. Those are the linker's tables `_rom_copy_info` and `_bss_init_info` at
-the end of `.init` (164 bytes) and two 4-byte runs of zero padding in `.text` (before
-`PS_IDCT_row` and `TRKAccessFile`). The maintainer chose to leave them out on
-2026-12-14; figures from before that day use 1,414,572. `project.json` lists them as
-`non_code`, and the build checks each against the original: padding must be zeros that
-no sized symbol covers, a table must be exactly its named data objects. Only
-nonoverlapping, verified source-built function bytes earn credit. Restored library
-code and reconstructed game code are distinct categories. Accepted units may be
-fragments of an original translation unit. Code under an assembly file's size-0
-labels counts by the extent of the verified compiled function placed at each
-label (`label_functions`, see [Dolphin.md](Dolphin.md)).
+The total is 1,414,400 bytes: every allocated executable byte of `Moh2RelGC.elf` (1,414,572: `.init` 9,452 and `.text`
+1,405,120) except 172 that are not code. Those are the linker's tables `_rom_copy_info` and `_bss_init_info` at the end of
+`.init` (164 bytes) and two 4-byte runs of padding in `.text`, before `PS_IDCT_row` and `TRKAccessFile`. The maintainer chose to leave them out on
+2026-12-14, and figures from before that day use 1,414,572. `project.json` lists them as `non_code`, and the build checks each
+against the original. Don't add code to that list.
 
-Unreconstructed code is represented by named file groups, explicitly unassigned
-function groups, shared entry-point groups, and unidentified code/padding ranges,
-all with zero matching credit. Their ranges plus accepted source must partition
-the complete executable with no gaps or overlaps. File groups come from the
-recovered file map (see the [initial audit](initial-audit.md#per-file-splits)).
-Groups are labeled `[local symbols only]`, `[symbol evidence]` or
-`[inferred file group]`; functions without a recovered file stay under
-"Unknown file". Data, BSS, linker tables and original
-context earn no code credit. No fuzzy partial-match credit is used. Runtime is untested.
+- Only verified source-built function bytes count, each once.
+- Data, linker tables, dropped functions and original bytes earn nothing.
+- Game code (`reconstructed_game`) and restored libraries (`restored_library`) are counted separately.
+- Code under an assembly file's labels counts by the size of the compiled function ([Manifests.md](Manifests.md#assembly-labels)).
+
+The snapshot's code map divides the whole executable into accepted source and other ranges with no gaps or overlaps. If
+source is ever withdrawn, its functions appear there as unmatched, under the file the
+[file map](initial-audit.md#per-file-splits) gives them.
+
+Play tests are reported separately and never count ([Emulator.md](Emulator.md)).

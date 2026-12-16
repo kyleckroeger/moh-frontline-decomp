@@ -13,7 +13,7 @@ HOOKS.txt lines (# starts a comment); all hooks run inside iPAD_update, before t
   BOXTRI UPDATE COUNT           run CCDBVolBox::TestCollision(CTriangle) on COUNT random
                                 box and triangle pairs ("BOXTRI")
 Build the probe into both the test image and its control (the hooks are part of the
-iPAD_update probe, so `control --keep iPAD_update__Fv` keeps them). docs/Dolphin.md, "Probe
+iPAD_update probe, so `control --keep iPAD_update__Fv` keeps them). docs/Emulator.md, "Probe
 routes (dol4)", has the routes that use them.
 """
 import sys
@@ -159,7 +159,7 @@ static void DoXalf(void) {
 
 // dol4: at update BOXTRI_AT, call CCDBVolBox::TestCollision(const CTriangle&) on
 // BOXTRI_COUNT pseudo-random box and triangle pairs (no game code calls it, see
-// docs/Dolphin.md) and log every 100th result, the counts of each result and an FNV-1a hash
+// docs/Emulator.md) and log every 100th result, the counts of each result and an FNV-1a hash
 // of the result sequence. The box is laid out as the draft's view: vtable pointer, half
 // sizes at +4, three axes at +0x10 and the centre at +0x40 (16-byte vectors).
 %s

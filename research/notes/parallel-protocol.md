@@ -20,7 +20,7 @@ paths and the files the landing regenerates, never `git add -A`:
 
 Your paths are PATH... (files you edited in place, deletions included) plus every file FILE's diff names (land.sh
 applies it with `git apply --3way`) plus research/log/autopilot.md when `--log` appends your line. land.sh adds the
-regenerated progress/GMFE69.snapshot.json, progress/GMFE69.port_manifest.json, README.md, docs/Roadmap.md,
+regenerated progress/GMFE69.snapshot.json, progress/GMFE69.port_manifest.json, README.md,
 docs/Remaining.md and docs/Game.md, and commits through commit_paths.sh, so other agents' modified, staged or
 untracked files stay out. It stops without committing if the lock is not held by NAME, if no paths are given, if
 src/, config/ or include/ hold any modified, staged or untracked file that is not one of your paths (decision (cw):

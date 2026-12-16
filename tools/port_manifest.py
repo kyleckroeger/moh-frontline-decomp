@@ -13,9 +13,8 @@ data:      [address, size, name, section, source]
   source  a unit's file, or "original" while no accepted unit owns the symbol
           (research/tools/unowned_data.py breaks those down by kind)
 
-Proven-in-play status will be added when drafts are tested in Dolphin
-(docs/PortReadiness.md, step 1). Run after tools/progress_report.py; the tests
-check that the committed file is current.
+Run after tools/progress_report.py; the tests check that the committed file is
+current. docs/PortReadiness.md says how the port uses it.
 """
 import csv
 import glob

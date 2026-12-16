@@ -1,4 +1,6 @@
-# Initial audit
+# The original executable and its file map
+
+Read this before changing the splitting, file-map or baseline tools.
 
 Target: **Medal of Honor: Frontline**, GameCube, USA, disc ID `GMFE69`,
 disc 0, revision 0. Findings below come from the pinned executables only.
@@ -18,8 +20,8 @@ This mirrors Rising Sun's `boot.dol` → `MOH3RDVD.ELF` / `STUBRDVD.ELF` layout.
 - Entry `__start` at `0x80007140`; `_SDA_BASE_` `0x80355960`; `_SDA2_BASE_` `0x80357520`.
 - Allocated sections: `.init`, `extab`, `extabindex`, `.text`, `.ctors`,
   `.dtors`, `.rodata`, `.data`, `.bss`, `.sdata`, `.sbss`, `.sdata2`, `.sbss2`.
-- Executable bytes (progress denominator): `.init` 9,452 + `.text` 1,405,120
-  = **1,414,572**.
+- Executable bytes: `.init` 9,452 + `.text` 1,405,120 = **1,414,572**. Progress is counted against 1,414,400 of
+  them; [Progress.md](Progress.md#counting-rules) has the 172 that are not code.
 - 18,811 symbols: 5,005 functions, 10,560 objects, 557 file records.
 - `.rela.*` sections are preserved for code and data. `.debug` and `.line` are
   empty: there is no DWARF type information.
@@ -83,16 +85,15 @@ a range wrapping to `0x0` at the end of `.sbss2`.
 | Rule | Evidence | Symbols placed |
 | --- | --- | ---: |
 | local-symbol | Private symbols follow their file record | 10,282 |
-| verified-unit | The item lies inside a byte-verified unit (`config/GMFE69`) | 662 |
-| verified-unit (no file record) | Inside a verified unit whose file has only global symbols, so no record | 40 |
+| verified-unit | The item lies inside a byte-verified unit (`config/GMFE69`) | 3,154 |
+| verified-unit (no file record) | Inside a verified unit whose file has only global symbols, so no record | 30 |
 | exception-index | A function's private `extabindex` entry points to it | 2,230 |
-| private-reference | A global's bytes refer to one file's private symbol | 257 |
-| same-address | An object starts at a file's private section marker | 11 |
 | table-target | A `.ctors`/`.dtors` word goes with the routine it calls | 51 |
-| between-same-file | Contributions follow file-record (link) order in every section | 1,057 |
-| same-class (inferred) | A C++ method goes with its class's other methods | 134 |
-| between-same-file (inferred) | Link order around inferred placements | 85 |
-| unresolved |  | 953 |
+| same-address | An object starts at a file's private section marker | 11 |
+| unresolved |  | 4 |
+
+(Counts of 2026-12-16.) The tool also has weaker rules, by private references, link order and class, for code without a
+verified unit. Nothing needs them now.
 
 The link-order rule holds without exception: file contributions appear in
 file-record order in every section except `.ctors`/`.dtors`, where the MW
@@ -102,16 +103,12 @@ other CodeWarrior decompilations). Against the functions of every verified unit,
 the strong rules have placed every function correctly. `file_map.py` and the
 progress snapshot's code map also take the verified units as evidence (a
 contradiction is an error); `baseline.py`'s split does not, so it depends on
-the original only. The remaining unresolved code is mostly EA's sound and system
-C libraries, whose files have only global symbols and so no record; file
-boundaries leave no padding in `.text`. A sole-caller rule was
-tried and rejected, scoring 2 of 6.
+the original only. File boundaries leave no padding in `.text`.
 
-`baseline.py` now splits the image into **535 objects**: 357 per-file objects
+`baseline.py` splits the image into **535 objects**: 357 per-file objects
 plus 178 dtk auto-units for unowned stretches. GNU `ld` relinks them into the
 identical DOL. For the split only, unowned stretches that cannot start on the
 section alignment are attached to the preceding file. These are listed as
 `split_guesses` and do not affect the code map. Before linking, global names
 containing `@` (MW thunks, globalized `@N` labels) are renamed, because GNU `ld`
-would read them as symbol versions. `--whole-image` keeps the previous
-single-object check.
+would read them as symbol versions. `--whole-image` links one object instead.

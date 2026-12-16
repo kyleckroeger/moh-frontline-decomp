@@ -3,7 +3,7 @@
 #
 # Commits only (a) the caller's own paths: PATH... plus every path FILE's diff names (old and new side of a rename),
 # plus research/log/autopilot.md with --log; and (b) the files the landing itself regenerates: progress/GMFE69.*.json
-# (progress_report --capture, port_manifest) and README.md, docs/Roadmap.md, docs/Remaining.md, docs/Game.md
+# (progress_report --capture, port_manifest) and README.md, docs/Remaining.md, docs/Game.md
 # (sync_docs). Other agents' modified, staged or untracked files in the shared checkout are never committed
 # (decision (cr); research/notes/parallel-protocol.md). Checks: the lock is held by NAME; FILE applies to paths
 # nobody else has edited; src/, config/ and include/ hold no modified, staged or untracked files outside the
@@ -30,7 +30,7 @@ subj=$1; body=$2; shift 2
 lock=${LANDLOCK:-scratch/loop3/LANDLOCK}
 [ "$(cut -d' ' -f1 "$lock/owner" 2>/dev/null)" = "$agent" ] || { echo "LOCK NOT HELD by $agent ($lock)"; exit 2; }
 LOG=research/log/autopilot.md
-DOCS="README.md docs/Roadmap.md docs/Remaining.md docs/Game.md"
+DOCS="README.md docs/Remaining.md docs/Game.md"
 GEN="progress/GMFE69.snapshot.json progress/GMFE69.port_manifest.json $DOCS"
 own=$(printf '%s\n' "$@")
 dirty() { [ -n "$(git status --porcelain -- "$1")" ]; }

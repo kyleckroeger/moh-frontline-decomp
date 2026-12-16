@@ -2,8 +2,8 @@
 
 Everything the project has learned that isn't accepted source: working notes,
 unfinished drafts and the scripts behind them. Nothing here is built or verified,
-and none of it earns progress credit. For the current plan, start with
-[Remaining.md](../docs/Remaining.md); for the settled method, [Game.md](../docs/Game.md).
+and none of it earns progress credit. For the settled
+method, start with [Game.md](../docs/Game.md); for what is left, [Remaining.md](../docs/Remaining.md).
 
 New findings go here, or into the right doc, in the same commit as the work.
 
@@ -37,7 +37,7 @@ grep -n "GetPeekLocation" research/log/* research/notes/*
 | `layout/` | `layout_lint.py`'s output: `conflicts.tsv` (views that disagree), `classes.tsv` (per class: views, sizes, members all views agree on); the raw layouts go to `build/layout/views.json` |
 | `notes/loop-2026-11-13.md` | Last loop day: results, rules found, decisions, where the unverified bytes are, next steps |
 | `data_stopgap/` | Stopgap vtables for the pure-source link (`vtables.txt` lists them; `gen_vtable_stopgap.py` writes `vtables.cpp`) until their files merge |
-| `probes/` | Test-image probes: `input_probe.cpp`, `clock_probe.cpp` and `arena_probe.cpp` (link both into every frame comparison; `docs/Dolphin.md`), the W1 probes (`morph63_probe.cpp`, `aram_upload_probe.cpp`, ...), and input scripts in `probes/scripts/` |
+| `probes/` | Test-image probes: `input_probe.cpp`, `clock_probe.cpp` and `arena_probe.cpp` (link both into every frame comparison; `docs/Emulator.md`), the W1 probes (`morph63_probe.cpp`, `aram_upload_probe.cpp`, ...), and input scripts in `probes/scripts/` |
 | `movies/` | Input routes in probe form (`route_*.txt`), hook files (`hooks_*.txt`) and a DTM movie |
 | `archive/loop3-scratch/` | Agent notes, scripts and probes of the 2026-11-11..13 loop, copied out of the ignored `scratch/` |
 | `tools/` | Working scripts, tested from the repository root |
@@ -49,7 +49,7 @@ These are working notes, kept as written:
 
 - **They contain mistakes.** Later entries correct earlier ones, so read to the end.
 - **"The user" means the project maintainer.** Dated decisions in the logs are
-  summarised in [Remaining.md](../docs/Remaining.md), which wins if they differ.
+  summarised in [SourceForms.md](../docs/SourceForms.md), which wins if they differ.
 - **Paths under `scratch/` are local.** That folder is ignored by git, so most of
   those files are not available. It holds bulk experiments; the best draft of each
   open function and the working scripts have been copied here.
@@ -59,7 +59,7 @@ These are working notes, kept as written:
 `drafts/index.tsv` gives each draft's differing lines, size, address, function, the
 manifest to take compiler settings from, and its path. The line counts were measured
 when the drafts were collected. `drafts/status.tsv` holds the latest checker result for
-each, and [Remaining.md](../docs/Remaining.md#partial-source-sweep) explains the sweep.
+each. No drafts are left since 2026-12-14.
 Notes about a draft go in `drafts/notes/<draft>.md`, not in the draft itself: editing a
 draft changes its SHA-1 and voids its proof mark (see `drafts/notes/README.md`).
 
@@ -67,7 +67,7 @@ draft changes its SHA-1 and voids its proof mark (see `drafts/notes/README.md`).
   that scored 0 had wrong floats. Only `one_unit.py` and `tools/reconstruct.py` prove
   a draft.
 - **Some use declined forms.** `UpdateTargetPosition` and `InitMultiplayer` score 0
-  only because of forms that were declined; see [Remaining.md](../docs/Remaining.md).
+  only because of forms that were declined; see [SourceForms.md](../docs/SourceForms.md).
 - **Types are inferred.** Class views in a draft are what that function needed, not
   recovered declarations.
 
@@ -108,7 +108,7 @@ Run these from the repository root, after `tools/setup.py` and `tools/audit.py`.
 | `entry_trace.py ELF OUT [--units-from PATTERN]` | Log the first entry of every game function in a `--probe-space` image, through EFB reads Dolphin logs |
 | `boot_probe.py ELF OUT SYMBOL...` | Replace each symbol's first instruction with a logged BAT write, to see whether a direct boot reached it |
 | `dolphin_direct.py ELF SECS WORKDIR` | Boot an ELF directly with `Dolphin.exe -e` and keep its log; used with `boot_probe.py` and `entry_trace.py` |
-| `dolphin/gdbpeek.ps1` | Attach to Dolphin's GDB stub from the Windows side: run until a log line matches, then dump registers and the back chain; optional write watchpoint (`docs/Dolphin.md`) |
+| `dolphin/gdbpeek.ps1` | Attach to Dolphin's GDB stub from the Windows side: run until a log line matches, then dump registers and the back chain; optional write watchpoint (`docs/Emulator.md`) |
 | `probe_hooks.py PROBE.cpp HOOKS.txt` | Add per-update test hooks (set position, call a built-in, log sound timing, ...) to an `input_script.py` probe |
 | `move_header.py CLASS UNIT...` | Apply `try_header.py`'s moved source to each unit, listing weak duplicates and parking the data they bring (weak table, exception records) as stripped objects; keep the unit if `one_unit.py` verifies it, else revert |
 | `try_dwi.py [--jobs 4] [--only UNIT...] [--out TSV]` | Move units with their own dwi container views onto `game/DwiContainers.h` and `game/DwiHashMap.h` in a copy, and verify as `try_header.py` does |
@@ -128,8 +128,7 @@ whole machine down (`notes/oom-guard.md`).
 
 `research/tools/link_drafts.py` links every draft into `build/linked/Moh2RelGC_linked.elf` by patching
 the original image, and writes the linked figure. Use `--exclude NAME` to leave functions out
-when bisecting a crash. How it works and its known risks are in
-[docs/Remaining.md](../docs/Remaining.md#two-progress-figures).
+when bisecting a crash. How it is used is in [docs/Emulator.md](../docs/Emulator.md).
 
 `research/tools/dolphin_boot.py` runs it. `prepare` copies the player's ISO into a
 Windows-side work directory and writes a logging Dolphin profile; `run` writes an ELF after

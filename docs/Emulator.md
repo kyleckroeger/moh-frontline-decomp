@@ -1,0 +1,123 @@
+# Testing in the Dolphin emulator
+
+The project's proof is the byte comparison, not a play test. An emulator run answers a different question: does a changed
+image behave like the original? It was used while functions were unfinished, and it is how to test an image that is
+not identical to the original. This page has the method. The tools run Dolphin for Windows from WSL.
+
+**State on 2026-12-16:** the exact image needs no test of its own, because its bytes are the original's. The image built
+from source alone links without errors, but was not played since the last functions became exact. The results below are
+from November and December 2026, when some functions were still drafts.
+
+## The two images
+
+**The original with replaced functions.** `research/tools/link_drafts.py` adds compiled functions to the original image and
+patches each original function with a branch to its replacement. With no drafts left, its use is `--probe`: putting
+test code into the game. The new code goes into an extra segment at the old start of free memory.
+
+### The image built from source alone
+
+`research/tools/pure_link.py` links every unit with GNU `ld` at a fresh layout, with no bytes from the original. Besides
+the units it uses what is in `research/data/` (leftover variables and constants) and a generated file of virtual tables,
+`research/data_stopgap/vtables.cpp`. Ten functions that only dropped code refers to get a stub. The output is
+`build/pure/Moh2RelGC_pure.elf`. Run `tools/reconstruct.py` first.
+
+`research/tools/source_link.py` resolves the same files without linking, and lists what is undefined or defined twice. On
+2026-12-16 nothing was undefined. How the link works and each problem it had are in [`pure-link.md`](../research/notes/pure-link.md).
+
+## Running an image
+
+```sh
+python3 research/tools/dolphin_boot.py prepare --iso "<your disc image>" --dolphin "<Dolphin.exe>" --work /mnt/c/.../work
+python3 research/tools/dolphin_boot.py run --work /mnt/c/.../work <image.elf> --secs 240
+```
+
+`prepare` copies the disc image into a work directory on the Windows side and writes a Dolphin profile with logging on,
+the speed limit off and 64 MB of memory. `run` puts the ELF on that disc, boots it and prints one JSON line. It empties
+the memory card first, because a save changes the next run. Run one Dolphin at a time, and check free memory first.
+
+## Input
+
+`research/tools/input_script.py` turns a small script into input, in one of two forms. Its docstring lists the commands.
+
+- **A probe** (`SCRIPT.txt OUT.cpp`) replaces the pad driver's `iPAD_update` and plays the script one step per game update.
+  Two images then get the same input however fast they run. Use this to compare images.
+- **A Dolphin movie** (`SCRIPT.txt OUT.dtm`, then `run --movie`) needs no change to the image, so it also plays the
+  untouched original. Its times are controller polls, not game updates. Loading takes longer than in a probe run: the main menu
+  appears after about 180 s.
+
+Keep stick values within -72 to 72. `devicemgr.cpp` scales them by 1.76 into a byte, so larger values wrap round.
+
+| Input | Action on foot |
+| --- | --- |
+| Main stick, C stick | move, look |
+| R | fire |
+| X | jump |
+| D-pad up and down | change weapon |
+
+### Routes
+
+A route is a script that goes from boot into a level and plays the first minutes. All 27 levels have one: 19
+single-player (missions 1 to 6) and 8 multiplayer (7_1 to 7_8).
+
+- `research/probes/scripts/m1_opening.txt`: boot to the beach of Mission 1.
+- `research/movies/route_M_S.txt`: mission M, level S. Each needs `research/probes/levels/level_M_S.cpp`, which makes the
+  shell start that level.
+- `route_7_N.txt`: a two-player match. `pads 2` in the script keeps a second controller connected.
+- `route_menu.txt`: the shell's menus. `route_quit_1_2.txt`: aborting a mission. `route_carry_1_3.txt`: ammunition carried
+  over from the previous level.
+- `hooks_*.txt`: test calls that `research/tools/probe_hooks.py` adds to a probe, for functions no route reaches.
+
+`research/tools/bs_find.py` lists which level scripts call a script built-in, after `gcdisc.py` has extracted the level archives
+into `scratch/`.
+
+## Comparing two images
+
+Link these probes into both images:
+
+- `research/probes/clock_probe.cpp` removes timing from the game's state. `CScreen::Wait` holds each frame to exactly three
+  vertical retraces and reports three, and the random generator gets a fixed seed. Every 30th frame it logs a hash of
+  the finished picture.
+- `research/probes/arena_probe.cpp` keeps the game's heap below 32 MB. With more memory, palettes above 32 MB are read from the
+  wrong address, and menu pictures differ between images.
+- The input probe logs a `TRACE` line every 30 updates: pad, player position and direction, weapon, ammunition and a hash
+  of the player object.
+
+The **control** is the same ELF with every replaced function switched back to the original
+(`dolphin_boot.py control`), so the memory layout is the same in both. Then:
+
+- `dolphin_boot.py diff TEST.log CONTROL.log` names the first line that differs.
+- `dolphin_boot.py bisect --reference CONTROL.log` halves the set of replaced functions until it finds the one that causes the difference.
+
+The same image gives the same log on every run. Differences that are not bugs:
+
+- **Frame 1530** is in an intro movie, whose frames follow the audio stream's timing. Use `--ignore-frames 1530`.
+- **In-level pictures can depend on speed.** The GPU reads some memory while the CPU still changes it. For a drawing
+  function, compare its graphics commands instead: `research/probes/gx_capture_probe.cpp` logs their length and hash.
+- **Stale stack memory.** Some original code reads stack memory it never wrote, so the player object's hash can differ
+  after a change of stack use. Use `--no-hash`.
+
+## What was tested
+
+Nearly every function that was a draft at the time ran on a route or in a probe and gave the same trace as the original.
+Three real bugs were found that way, all in drafts and all fixed:
+
+- A drawing function kept a value in register f19 across `CMatrix::Multiply`, whose hand-written assembly overwrites f14
+  to f19 without saving them. `research/tools/fprclob.py` checks for this.
+- A file declared two pointer variables as arrays, so its scratch stack overwrote other data.
+- A class view had its virtual table pointer in the wrong place, which crashed level loading.
+
+Functions the routes cannot reach were called by probes. `CCDBVolBox::TestCollision(const CTriangle&)`,
+`RCMP_SYSTEM`'s destructor, `YUV_WriteRow` and `TRKSuppAccessFile` are unreachable in the game. The full record of runs is in
+`research/log/autopilot.md` and [`pure-link.md`](../research/notes/pure-link.md).
+
+## The debugger
+
+Dolphin's GDB stub gives breakpoints, stacks and write watchpoints. Set `[General] GDBPort` in `Dolphin.ini`, start the run,
+then attach from Windows, because the firewall blocks WSL:
+
+```powershell
+research/tools/dolphin/gdbpeek.ps1 -Port 2345 -Log LOG -Pattern REGEX -Out OUT [-Watch HEXADDR]
+```
+
+It runs the game until a line of Dolphin's log matches, then writes the registers and the chain of callers. The game runs
+about ten times slower. Remove the `GDBPort` setting afterwards, or the next `dolphin_boot.py` run waits for a client.

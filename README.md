@@ -4,34 +4,54 @@ A matching decompilation of **Medal of Honor: Frontline** for GameCube, targetin
 
 [![Verified progress snapshot](https://github.com/kyleckroeger/moh-frontline-decomp/actions/workflows/progress.yml/badge.svg)](https://github.com/kyleckroeger/moh-frontline-decomp/actions/workflows/progress.yml)
 
-The project follows the structure and verification rules of the sibling [Medal of Honor: Rising Sun decompilation](https://github.com/lifewillbeokay/moh-rising-sun), whose CC0 tooling it adapts. Accepted source is checked against the original executable as part of a complete rebuilt-image comparison; the remainder stays original binary context. AI-assisted contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
+**All of the game's code is decompiled.** Every function in the executable is built from C or C++ source in this repository and is
+identical, byte for byte, to the original. The source is also the base of a native PC port, which has its own repository,
+[moh-frontline-pc](https://github.com/kyleckroeger/moh-frontline-pc).
 
-**Exact** is the verified progress figure: nonoverlapping source-built function bytes against the code bytes in the original executable sections (`.init` and `.text`). Data and BSS earn no code-progress credit; neither do linker-generated tables or original context. While drafts were left, a second figure, **Linked**, added them in a separate, non-matching build. See [how progress is verified and published](docs/Progress.md).
+You need your own copy of the game. This repository holds no game files.
 
 ## Status
 
 <!-- sync_docs:status -->
-| Measure | Code bytes | Share | What it means |
-| --- | ---: | ---: | --- |
-| **Exact** | 1,414,400 | **100.00%** | Built from source and byte-identical to the original in the complete-image comparison: 5,009 functions in 554 units. |
-
-Shares are of the 1,414,400 code bytes in `.init` and `.text`. The 172 bytes there that are not code (two tables the linker writes and alignment padding, listed and checked in `project.json`) are left out. Only exact bytes count as verified progress.
-
-Exact bytes by category:
+**1,414,400 of 1,414,400 code bytes (100.00%)** are built from source and identical to the original in the complete-image comparison: 5,009 functions in 554 units. Every function is exact.
 
 | Category | Code bytes | Functions | Units | Compilers |
 | --- | ---: | ---: | ---: | --- |
-| `reconstructed_game` (game code and EA engine) | 1,177,980 | 4,019 | 380 | `GC/1.3`, `GC/1.3.2` |
-| `restored_library` (Dolphin SDK, MSL, MW runtime, EA audio libraries) | 236,420 | 990 | 174 | `GC/1.2.5`, `GC/1.2.5n`, `GC/1.3`, `GC/1.3.2` |
+| `reconstructed_game` (game code and EA libraries) | 1,177,980 | 4,019 | 380 | `GC/1.3`, `GC/1.3.2` |
+| `restored_library` (Dolphin SDK, Metrowerks runtime and C library, MetroTRK) | 236,420 | 990 | 174 | `GC/1.2.5`, `GC/1.2.5n`, `GC/1.3`, `GC/1.3.2` |
 
-Every function is exact. The figure covers code only: some data still comes from the original, and names, types and file boundaries the symbols don't give are inferred.
+The total leaves out 172 bytes of `.init` and `.text` that are not code: two tables the linker writes and alignment padding, listed in `config/GMFE69/project.json` and checked by the build.
 <!-- /sync_docs:status -->
 
-- Most game code is accepted as **fragment units**: contiguous runs of functions from one original source file, verified in place while the rest of that file remains original binary context. Fragments grow and merge as neighbouring functions are matched.
-- The last function landed on 2026-12-14. What is left is not code matching: data that still comes from the original, shared declarations and merging fragments into whole files ([PortReadiness.md](docs/PortReadiness.md)).
-- Before that, builds that linked the unfinished functions' drafts were played along scripted input routes in Dolphin and compared with the original code ([Dolphin.md](docs/Dolphin.md)).
+Identical code does not mean identical source. Function and global names come from the original's symbol table, but member
+names, local names and many types are inferred, and a little data still comes from the original.
+[Remaining.md](docs/Remaining.md) has the details.
 
-Most recent work is AI-assisted (Claude Code agents working against the same verification gate as any contributor); see [CONTRIBUTING.md](CONTRIBUTING.md) for the rules every accepted unit follows.
+## Where to read on
+
+| You want to | Read |
+| --- | --- |
+| build it and check it | [Local setup](#local-setup), then [docs/Progress.md](docs/Progress.md) |
+| find or change game code | [docs/Game.md](docs/Game.md): conventions, compiler settings and an index of every file |
+| know which source forms are accepted | [docs/SourceForms.md](docs/SourceForms.md) |
+| know what is inferred or missing | [docs/Remaining.md](docs/Remaining.md) |
+| use the source in the PC port | [docs/PortReadiness.md](docs/PortReadiness.md), [docs/ShellScripts.md](docs/ShellScripts.md) |
+| read the libraries | [docs/Dolphin.md](docs/Dolphin.md) (GameCube SDK), [docs/Runtime.md](docs/Runtime.md) (C and C++ runtime, debugger stubs) |
+| understand the build | [docs/Manifests.md](docs/Manifests.md), [docs/initial-audit.md](docs/initial-audit.md) (the original executable) |
+| test an image in an emulator | [docs/Emulator.md](docs/Emulator.md) |
+| contribute | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| check licences and sources | [docs/Licensing.md](docs/Licensing.md) |
+| learn how it got here | [docs/History.md](docs/History.md), [research/](research/README.md) |
+
+| Folder | Contents |
+| --- | --- |
+| `src/game`, `src/ea` | The game and its engine; EA's shared libraries |
+| `src/dolphin`, `src/dolsdk2001`, `src/tww`, `src/prime`, `src/msl` | Restored libraries |
+| `include/` | Headers, shared game types in `include/game/` |
+| `config/GMFE69/` | One manifest per source file: compiler settings and original addresses |
+| `tools/`, `tests/` | The build, the verification and their tests |
+| `progress/` | The verified snapshot and the list of files for the port |
+| `research/` | Notes, logs and working scripts; nothing here is built |
 
 ## Target facts
 
@@ -39,21 +59,20 @@ Most recent work is AI-assisted (Claude Code agents working against the same ver
 - 18,811 symbol entries, including 5,005 function entries and 557 source-file entries.
 - **Relocations are preserved** (`.rela.text`, `.rela.data`, …), so every cross-reference in the image is known exactly. Rising Sun's target has no such tables.
 - Compiled with Metrowerks CodeWarrior (`extab`/`extabindex`, `.mwcats.text`, `__sinit_*_cpp`), not ProDG. No DWARF is present.
-- The original-image relink (535 per-file objects) matches the complete 1,641,760-byte DOL derived from the ELF, including its header. Every original allocated ELF file byte, entry point and BSS extent is checked separately.
-- Accepted Dolphin SDK units are verified inside the same complete-image comparison.
+- The comparison covers the complete 1,641,760-byte DOL image derived from the ELF, and every allocated byte, the entry point and the BSS size of the ELF itself.
 
-This comparison is against a derived analysis image. It does **not** mean the original ELF's symbol tables have been reproduced, the on-disc boot DOL has been replaced, or the game has been tested in an emulator. The boot DOL (`boot.dol`, identical to `Moh2BootRel.dol`) is a separate 168,544-byte program that loads the game ELF. See the [initial audit](docs/initial-audit.md) for details.
+The result is an analysis image. The original ELF's symbol tables are not reproduced, and the disc's boot program (`boot.dol`, 168,544 bytes, identical to `Moh2BootRel.dol`), which loads the game's ELF, is not part of the project.
 
 ## Local setup
 
 Requires Python 3.9+ on Linux x86-64 (including WSL2) or macOS ARM64. Tools are downloaded into ignored `build/tools/` and `build/compiler/` with pinned SHA-256 checksums; on Linux, wibo runs the Windows compilers natively.
 
 ```sh
-python3 tools/import_disc.py "/path/to/Medal of Honor - Frontline (USA).iso"
-python3 tools/setup.py
-python3 tools/audit.py
-python3 tools/baseline.py
-python3 tools/reconstruct.py
+python3 tools/import_disc.py "/path/to/Medal of Honor - Frontline (USA).iso"   # extract the executables
+python3 tools/setup.py          # download the pinned tools and compilers
+python3 tools/audit.py          # read the original's symbols and sections
+python3 tools/baseline.py       # check the tools on the original's own bytes
+python3 tools/reconstruct.py    # build the source and compare the complete image
 python3 -m unittest discover -s tests -v
 ```
 
@@ -74,32 +93,11 @@ Run the scripts from any directory; all outputs remain inside this checkout. `ba
 | `build/audit/file_map.json` | Recovered per-file ranges with evidence |
 | `build/baseline/report.json` | Original-image relink result |
 | `build/reconstruction/report.json` | Complete source-build result |
+| `build/reconstruction/units/<id>/` | Each unit's object files |
 | `progress/GMFE69.snapshot.json` | Public, locally verified progress snapshot |
+| `progress/GMFE69.port_manifest.json` | Source file of every function and data symbol |
 
-`tools/sync_docs.py` regenerates this page's status and the other docs' figures and unit tables from that snapshot. A test fails if they fall behind.
-
-## Contributing units
-
-`tools/port_unit.py` drafts a unit manifest from a source file by matching its relocations to the original's, and `tools/unit_diff.py` shows per-function disassembly differences after a failed verification. After a build, `tools/objdiff_config.py` writes a git-ignored `objdiff.json` for local per-function diffing. See [Dolphin SDK units](docs/Dolphin.md) for the workflow, compiler profile and the CodeWarrior linker behaviors the verifier models, [Game.md](docs/Game.md) for the game-code method, and [Remaining.md](docs/Remaining.md) for priorities and which source forms are accepted.
-
-## Research
-
-[`research/`](research/README.md) holds everything learned so far that isn't accepted source: the full work logs, matching tricks, the best draft of each open function and the scripts behind them. Search it before starting on a function; most have earlier attempts.
-
-## Next work
-
-The live plan is [`research/plans/endgame.md`](research/plans/endgame.md) (2026-11-16), with [`research/plans/matching.md`](research/plans/matching.md) for the last 94 functions. The PC port is a separate repository, `moh-frontline-pc`.
-
-The matching source is meant to be the base of a native PC port without multiplayer, kept separate from the matching build, so the remaining work is ordered by what that port needs ([details](docs/Remaining.md)):
-
-1. **Collision, scripting, AI and animation.**
-2. **Everything else that isn't multiplayer:** rendering, shell and HUD, audio, video and system code.
-3. **Multiplayer**, last, for the completeness of the decompilation.
-
-Alongside that:
-
-- **Whole files.** Merge fragments into complete source files as the gaps between them close, and resolve the file boundaries still marked uncertain in the [audit](docs/initial-audit.md#per-file-splits).
-- **Runtime testing** of the linked build in Dolphin ([how it's built and its known risks](docs/Remaining.md#two-progress-figures)).
+`tools/sync_docs.py` writes this page's status, the figures in `docs/Remaining.md` and the unit index in `docs/Game.md`. A test fails if they fall behind.
 
 ## License
 

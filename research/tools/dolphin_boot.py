@@ -26,7 +26,7 @@ Comparing play: link the drafts with research/probes/input_probe.cpp (the
 input script and a state trace) and research/probes/clock_probe.cpp (a fixed
 frame time, a fixed random seed and a frame-buffer hash, "FRAME n hash h") and
 research/probes/arena_probe.cpp (the main heap kept below 32 MB, where the GPU
-reads palettes from the address they are at; docs/Dolphin.md).
+reads palettes from the address they are at; docs/Emulator.md).
 With the clock probe, the game's state no longer depends on CPU timing, so the
 control (`control`: the same ELF with every patched function restored) and the
 drafted image must log identical TRACE and FRAME lines, and `bisect
@@ -292,9 +292,9 @@ def good(result):
 def traces(path, skip=0, no_hash=False, ignore_frames=()):
     """The probes' TRACE and FRAME lines from a saved run log, without Dolphin's timestamps,
     from update (or frame) `skip` on. `no_hash` drops the player-object hash from TRACE lines:
-    it also covers fields that stale stack memory reaches (see docs/Dolphin.md).
+    it also covers fields that stale stack memory reaches (see docs/Emulator.md).
     `ignore_frames` drops the FRAME lines of those frame numbers: frames that depend on CPU
-    timing even in the original (docs/Dolphin.md)."""
+    timing even in the original (docs/Emulator.md)."""
     out = []
     for m in re.finditer(r"((?:TRACE|FRAME) (\d+).*)", open(path, errors="replace").read()):
         if m.group(1).startswith("FRAME") and int(m.group(2)) in ignore_frames:
