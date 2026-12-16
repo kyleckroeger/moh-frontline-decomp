@@ -243,6 +243,15 @@ gives the original's code with the file's one handle check.
   that is always false. It is defined, behaves as the original and adds no code; what the original tested there is unknown,
   and the source says so. Invented dead logic stays declined everywhere else.
 
+**Rulings (maintainer, 2026-12-16, cleanup questions q1-q4, "go with your suggestions"):**
+- (q1) Accepted: the inferred linker-stripped functions in anim_callback.cpp (`TurnTowardTarget`), explosion.cpp (`IsAbove`),
+  box.cpp (`SegmentBoxSqrDistance`) and proxtrig.cpp (`IsPointInLightVolume`). Declined: one each for path.c, AISplinePath.cpp and
+  AIObject.cpp, where only constants are known and the content would be invented. Those constants stay taken from the original.
+- (q2) Accepted: used named locals that keep a function a call (AIFilter.cpp's two UpdateFromGameObject, ShellMenu.cpp,
+  bsbifunc.cpp), under the named-copy rule above.
+- (q3) Accepted for compartment.cpp only, as a last resort if it can't be one unit: two manifests that share one source file.
+- (q4) The port's renames for the merged headers are listed in [PortReadiness.md](PortReadiness.md).
+
 **Declined:**
 - Devices that add storage, slots or code only to steer registers: one-element
   local arrays (except the 2026-12-14 dead timers above), padding arrays, chained `x(copy = y)` assignments, `(int)(filter=0)` and

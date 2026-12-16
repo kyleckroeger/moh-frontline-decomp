@@ -64,15 +64,6 @@ unit can place, so it goes with step 1. The rest: evidence in research/notes/uno
 2. Step 4, the final pass: comments in docs/ and src/ that describe the former fragments, the docs, research/, the tools, and the old
    worktrees under scratch/ (about 80). Removing research/archive needs the maintainer's confirmation first.
 
-### Questions for the maintainer (none blocks the list above)
+### Questions
 
-- **(q1) Functions the original linker dropped.** Constants in .sdata2 that no linked function uses, or that stand out of order, show
-  that some files had a function that isn't in the image. Three files now contain one, marked inferred: anim_callback.cpp
-  (`TurnTowardTarget`, name ours), explosion.cpp (`IsAbove`), box.cpp (`SegmentBoxSqrDistance`, an inline helper before), and proxtrig.cpp
-  keeps `IsPointInLightVolume` as one. This follows the 2026-11-13 ruling on gap functions. Are they all right, and may path.c,
-  AISplinePath.cpp and AIObject.cpp get one each? There the content would be invented; only the constants are known.
-- **(q2) Named locals that keep a function a call** (AIFilter.cpp's two UpdateFromGameObject, ShellMenu.cpp, bsbifunc.cpp): four used
-  locals in the first. They add no code or storage; coordinator's view: covered by the accepted named-copy rule.
-- **(q3) May two manifests share one source file?** It would let compartment.cpp exist once although the compiler needs two passes.
-- **(q4)** The port needs two renames when it takes these headers: `CDMeshVertexRecord` -> `CDMeshListRecord`, and CCDBTriangle's
-  `m_vertices` -> `m_v0`, `m_v1`, `m_v2`.
+(q1)-(q4) were answered on 2026-12-16: docs/Remaining.md, "Rulings (maintainer, 2026-12-16". None is open.
