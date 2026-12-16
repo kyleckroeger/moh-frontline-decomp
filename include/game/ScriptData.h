@@ -32,10 +32,10 @@ struct SoldierScriptDataView : ScriptDataView {
     unsigned char unknown3c[12];
     float field7e;                      // +0x48
     int field76;
-    float field80or88;                  // +0x50: the larger of the two, 100 when not set
+    float sightDistance;                // +0x50: the larger of sightDistance and field88, 100 when not set
     float field8a;                      // +0x54: 50 when not set
     int weapon;                         // +0x58: the first weapon's id
-    int state;                          // +0x5c: from field84; what buddy.cpp's messages print as the state
+    int state;                          // +0x5c: what buddy.cpp's messages print as the state
     int field7a;                        // +0x60
     unsigned char unknown64[28];
     int grenadeSlot;                    // +0x80

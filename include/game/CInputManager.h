@@ -37,7 +37,7 @@ public:
     CDeviceManager m_deviceMgr;
     KEYMAP* m_keymap;
     KEYMAP* m_playerKeymaps[4];
-    unsigned char field2444;
+    unsigned char m_anyInput;
     bool m_feedback;
     bool m_feedbackOff[4];
     bool m_inverted;

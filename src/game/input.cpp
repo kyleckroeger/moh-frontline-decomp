@@ -25,7 +25,7 @@ struct InputKeyView {
     unsigned short flags;
     unsigned char deadZone;
     unsigned char field03;
-    int field04;
+    int previousValue;
     int value;
 };
 
@@ -69,7 +69,7 @@ CInputManager g_inputMgr;
 void CInputManager::Init() {
     m_deviceMgr.Init();
     m_keymap = 0;
-    field2444 = 0;
+    m_anyInput = 0;
     m_feedback = true;
     m_inverted = false;
     m_zooming[0] = 0;
@@ -90,7 +90,7 @@ void CInputManager::Init() {
 void CInputManager::Update(float dt) {
     unsigned int analog;
     unsigned short flags;
-    field2444 = 0;
+    m_anyInput = 0;
     m_deviceMgr.Update();
     for (int player = 0; player < 4; player++) {
         InputKeyTableView* table = GetKeyTable(&m_deviceMgr, player);
@@ -98,7 +98,7 @@ void CInputManager::Update(float dt) {
         unsigned long j;
         if (table && !pad) {
             for (j = 0; j < 189; j++) {
-                table->keys[j].field04 = 0;
+                table->keys[j].previousValue = 0;
                 table->keys[j].value = 0;
             }
             continue;
@@ -107,7 +107,7 @@ void CInputManager::Update(float dt) {
             table->keys[j].value = 0;
         if (g_unplugged) {
             for (j = 0; j < 189; j++) {
-                table->keys[j].field04 = 0;
+                table->keys[j].previousValue = 0;
                 table->keys[j].value = 0;
             }
             continue;
@@ -175,13 +175,13 @@ void CInputManager::Update(float dt) {
                     value = value * (value * (direction * value)) / 65025;
             }
             if (flags & 2) {
-                int previous = key->field04;
-                key->field04 = value;
+                int previous = key->previousValue;
+                key->previousValue = value;
                 bool edge = value != 0 && value != previous;
                 value = edge != 0;
             }
             if (value != 0)
-                field2444 = 1;
+                m_anyInput = 1;
             key->value = value;
         }
     }
@@ -255,7 +255,7 @@ void CInputManager::Reset() {
         if (table) {
             for (int j = 0; j < 189; j++) {
                 table->keys[j].value = 0;
-                table->keys[j].field04 = 0;
+                table->keys[j].previousValue = 0;
             }
         }
     }

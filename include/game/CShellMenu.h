@@ -500,7 +500,7 @@ public:
     unsigned char m_promptsOn;
     unsigned char m_noController;
     unsigned char m_flag6568;                   // +0x19a8
-    unsigned char m_flag6569;
+    unsigned char m_turnedOff;
     signed char m_journalPage;
     signed char m_journalEntry;
     signed char m_journalSpriteCounts[24];      // +0x19ac

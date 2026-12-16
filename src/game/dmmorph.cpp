@@ -189,8 +189,8 @@ void DMMorphBlendDisplayLists(DMRenderObject_T* object) {
         for (; src != last; src++) {
             DMDstVertex vertex;
             vertex.attr = src->attr;
-            DMVec3s* p = &((DMVec3s*)mesh->m_data60)[src->pos];
-            DMVec3s* n = &((DMVec3s*)mesh->m_data68)[src->nrm];
+            DMVec3s* p = &((DMVec3s*)mesh->m_positions)[src->pos];
+            DMVec3s* n = &((DMVec3s*)mesh->m_normals)[src->nrm];
             vertex.pos.x = p->x;
             vertex.pos.y = p->y;
             vertex.pos.z = p->z;
@@ -201,8 +201,8 @@ void DMMorphBlendDisplayLists(DMRenderObject_T* object) {
             /* the last weight is the base shape, already copied */
             for (unsigned long j = 0; j < count - 1; j++) {
                 DMMorphTargetIndex* index = &((DMMorphTargetIndex*)targets[weights[j].index].m_lists->list)[vertexIndex];
-                AddScaled(vertex.pos, ((DMVec3s*)mesh->m_data60)[index->pos], weights[j].weight);
-                AddScaled(vertex.nrm, ((DMVec3s*)mesh->m_data68)[index->nrm], weights[j].weight);
+                AddScaled(vertex.pos, ((DMVec3s*)mesh->m_positions)[index->pos], weights[j].weight);
+                AddScaled(vertex.nrm, ((DMVec3s*)mesh->m_normals)[index->nrm], weights[j].weight);
             }
             vertexIndex++;
             Append(buffer, vertex);

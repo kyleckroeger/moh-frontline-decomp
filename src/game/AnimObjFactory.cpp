@@ -123,9 +123,6 @@ public:
 
 #include "game/CAnimObject.h"
 
-
-
-
 #include "game/CSoldierObject.h"
 
 #include "game/CAnimatedPlayer.h"
@@ -223,8 +220,8 @@ CAnimObject* CAnimObjectFactory::AllocateObject(unsigned long id, EObjectClass t
             AT(CSprite*, weapon, 12528) = new (sprites) CSprite(TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->crosshair.value, (CSprite::ESpriteLoadType)1, (ERenderPriority)10);
         float x, y, z;
         z = TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->recoilRecovery.value;
-        y = TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->value3190.value;
-        x = TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->value318c.value;
+        y = TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->recoilPitch.value;
+        x = TLT_RESOURCE_DATA(TLTPlayerWeaponResource, contents)->recoilYaw.value;
         if (z == 0.0f)
             z = 1.0f;
         AT(float, weapon, 12684) = x;

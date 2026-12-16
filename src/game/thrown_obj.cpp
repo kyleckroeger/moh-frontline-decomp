@@ -154,16 +154,16 @@ CThrownObject::~CThrownObject() {
 void CThrownObject::Init() {
     CStaticObject::Init();
     m_lifetime = TLT_RESOURCE_DATA(TLTStaticObjectResource, m_definition)->lifetime.value;
-    flag3 = TLT_RESOURCE_DATA(TLTStaticObjectResource, m_definition)->recycled.value != 0;
+    recycled = TLT_RESOURCE_DATA(TLTStaticObjectResource, m_definition)->recycled.value != 0;
     m_lastVelocity.d.v[2] = 0.0f;
     m_lastVelocity.d.v[1] = 0.0f;
     m_lastVelocity.d.v[0] = 0.0f;
     m_step.d.v[2] = 0.0f;
     m_step.d.v[1] = 0.0f;
     m_step.d.v[0] = 0.0f;
-    flag0 = 1;
-    flag1 = 0;
-    flag2 = 0;
+    airborne = 1;
+    onGround = 0;
+    pushed = 0;
     deleted = 0;
     m_impactSound = 0;
     markedForDestruction = 0;
@@ -228,10 +228,10 @@ void CThrownObject::OnCollision(const CCollision& collision) {
                     m_push.d.v[0] += normal.d.v[0];
                     m_push.d.v[1] += normal.d.v[1];
                     m_push.d.v[2] += normal.d.v[2];
-                    flag2 = 1;
+                    pushed = 1;
                 }
                 if (contact->m_normal.d.v[2] > 0.7f) {
-                    flag1 = 1;
+                    onGround = 1;
                     PickImpactSound(other, contact);
                 }
             }
@@ -243,7 +243,7 @@ void CThrownObject::OnCollision(const CCollision& collision) {
         } else {
             for (SClsnContact* contact = collision.m_contacts; contact; contact = contact->m_next) {
                 if (contact->m_normal.d.v[2] > 0.7f) {
-                    flag1 = 1;
+                    onGround = 1;
                     if (m_drop != 2) {
                         BSObjectTriggerEvent(GetScriptObject(), 232, 0, 0, false);
                         m_drop = 2;
@@ -261,7 +261,7 @@ void CThrownObject::OnCollision(const CCollision& collision) {
 }
 
 void CThrownObject::ConstrainVelocity() {
-    if (flag2) {
+    if (pushed) {
         CVector3 normal;
         CVector3 normalPart;
         CVector3 pos;
@@ -277,7 +277,7 @@ void CThrownObject::ConstrainVelocity() {
             m_velocity.d.v[1] -= normal.d.v[1];
             m_velocity.d.v[2] -= normal.d.v[2];
         } else {
-            flag2 = 0;
+            pushed = 0;
             return;
         }
         d = m_push.Dot(m_velocity);
@@ -287,14 +287,14 @@ void CThrownObject::ConstrainVelocity() {
         tx = m_velocity.d.v[0] - normalPart.d.v[0];
         ty = m_velocity.d.v[1] - normalPart.d.v[1];
         tz = m_velocity.d.v[2] - normalPart.d.v[2];
-        if (!m_impactSound || flag1)
+        if (!m_impactSound || onGround)
             normalPart *= TLT_RESOURCE_DATA(TLTStaticObjectResource, m_definition)->restitution.value;
         if (normalPart.LengthSq() < 0.0001f) {
             normalPart.d.v[2] = 0.0f;
             normalPart.d.v[1] = 0.0f;
             normalPart.d.v[0] = 0.0f;
         }
-        if (flag1) {
+        if (onGround) {
             float f = 1.0f - TLT_RESOURCE_DATA(TLTStaticObjectResource, m_definition)->friction.value;
             tx *= f;
             ty *= f;
@@ -312,7 +312,7 @@ void CThrownObject::ConstrainVelocity() {
         normalPart.d.v[1] += ty;
         normalPart.d.v[2] += tz;
         m_velocity = normalPart;
-        if (!flag1) {
+        if (!onGround) {
             CVector3 row = PositionRow();
             CVector3 offset;
             float e = 2.0f * CONTACT_EPSILON;
@@ -385,7 +385,7 @@ void CThrownObject::AttemptUpdate(float dt) {
         m_push.d.v[2] = 0.0f;
         m_push.d.v[1] = 0.0f;
         m_push.d.v[0] = 0.0f;
-        if (flag0 && m_drop)
+        if (airborne && m_drop)
             m_velocity.d.v[2] = -0.00545535097f * dt + m_lastVelocity.d.v[2];
         ClampVelocity();
         m_step.d.v[0] = dt * m_velocity.d.v[0];
@@ -413,12 +413,12 @@ void CThrownObject::CommitUpdate() {
                 m_worldVolume3->TransformedCopy(*m_localVolume, m_matrix);
             ConstrainVelocity();
             SaveState();
-            if (flag1)
-                flag0 = 0;
+            if (onGround)
+                airborne = 0;
             else
-                flag0 = 1;
-            flag1 = 0;
-            flag2 = 0;
+                airborne = 1;
+            onGround = 0;
+            pushed = 0;
         } else {
             MarkForDestruction(0);
         }

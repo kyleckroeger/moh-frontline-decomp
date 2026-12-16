@@ -1,173 +1,171 @@
 // jaw_controller.cpp: CJawController's
 // SetMotionType, which stores the jaw type and sets the motion's timing and
 // amplitude values for it (types 1 to 7, others reset to a long idle; some
-// types take a random count), keeping the previous phase and starting a new
+// types take a random count), keeping the previous blend target and starting a new
 // one, and Update, which advances the motion by the elapsed ticks (at 59.94
 // per second), starts the next phase or idles when one ends, and turns the
 // phase position into the jaw value (a quarter sine wave scaled between the
-// values at +0x1c and +0x20). The class, functions and EJawType are named by
-// the mangled symbols; the members and their meaning are inferred from
-// offsets (as in jaw_controller.cpp), and the case order follows the code
+// low and high weights). The class, functions and EJawType are named by
+// the mangled symbols; the members are inferred
+// (CJawController.h), and the case order follows the code
 // layout. The constants are entries of the file's .sdata2 pool and the switch
 // table is in .data. Last, the constructor clears the values (floats and
-// words) and sets the word at +36 to -1 and the one at +56 to 1.
+// words) and sets the previous target to -1 and the rest flag.
 unsigned int MathFunRandomUI32Raw();
 extern "C" double sin(double);
 
 #include "game/CJawController.h"
 
-
-
 void CJawController::SetMotionType(EJawType type) {
-    m_value3c = type;
-    switch (m_value3c) {
+    m_type = type;
+    switch (m_type) {
     case 5:
-        m_value08 = 0.4f;
-        m_value0c = 1.0f;
-        m_value10 = 5.0f;
-        m_value1c = 0.0f;
-        m_value20 = 1.0f;
-        m_value18 = 10;
-        m_value24 = m_value28;
-        m_value28 = 6;
-        m_value14 = m_value18;
-        m_value2c = m_value34 = 2.0f;
-        m_value38 = 1;
+        m_openTime = 0.4f;
+        m_closeTime = 1.0f;
+        m_pauseTime = 5.0f;
+        m_lowWeight = 0.0f;
+        m_highWeight = 1.0f;
+        m_cycles = 10;
+        m_previousTarget = m_target;
+        m_target = 6;
+        m_cyclesLeft = m_cycles;
+        m_timeLeft = m_restTime = 2.0f;
+        m_resting = 1;
         break;
     case 6:
-        m_value08 = 6.0f;
-        m_value0c = 8.0f;
-        m_value10 = 4.0f;
-        m_value1c = 0.0f;
-        m_value20 = 0.4f;
-        m_value18 = MathFunRandomUI32Raw() % 5 + 5;
-        m_value24 = m_value28;
-        m_value28 = 1;
-        m_value14 = m_value18;
-        m_value2c = m_value34 = 2.0f;
-        m_value38 = 1;
+        m_openTime = 6.0f;
+        m_closeTime = 8.0f;
+        m_pauseTime = 4.0f;
+        m_lowWeight = 0.0f;
+        m_highWeight = 0.4f;
+        m_cycles = MathFunRandomUI32Raw() % 5 + 5;
+        m_previousTarget = m_target;
+        m_target = 1;
+        m_cyclesLeft = m_cycles;
+        m_timeLeft = m_restTime = 2.0f;
+        m_resting = 1;
         break;
     case 2:
-        m_value08 = 0.6f;
-        m_value0c = 0.4f;
-        m_value10 = 0.2f;
-        m_value1c = 0.1f;
-        m_value20 = 0.5f;
-        m_value18 = MathFunRandomUI32Raw() % 10 + 5;
-        m_value24 = m_value28;
-        m_value28 = 1;
-        m_value14 = m_value18;
-        m_value2c = m_value34 = 2.0f;
-        m_value38 = 1;
+        m_openTime = 0.6f;
+        m_closeTime = 0.4f;
+        m_pauseTime = 0.2f;
+        m_lowWeight = 0.1f;
+        m_highWeight = 0.5f;
+        m_cycles = MathFunRandomUI32Raw() % 10 + 5;
+        m_previousTarget = m_target;
+        m_target = 1;
+        m_cyclesLeft = m_cycles;
+        m_timeLeft = m_restTime = 2.0f;
+        m_resting = 1;
         break;
     case 3:
-        m_value08 = 0.4f;
-        m_value0c = 0.4f;
-        m_value10 = 0.1f;
-        m_value1c = 0.15f;
-        m_value20 = 0.5f;
-        m_value18 = MathFunRandomUI32Raw() % 10 + 5;
-        m_value24 = m_value28;
-        m_value28 = 9;
-        m_value14 = m_value18;
-        m_value2c = m_value34 = 1.0f;
-        m_value38 = 1;
+        m_openTime = 0.4f;
+        m_closeTime = 0.4f;
+        m_pauseTime = 0.1f;
+        m_lowWeight = 0.15f;
+        m_highWeight = 0.5f;
+        m_cycles = MathFunRandomUI32Raw() % 10 + 5;
+        m_previousTarget = m_target;
+        m_target = 9;
+        m_cyclesLeft = m_cycles;
+        m_timeLeft = m_restTime = 1.0f;
+        m_resting = 1;
         break;
     case 7:
-        m_value08 = 0.4f;
-        m_value0c = 0.4f;
-        m_value10 = 0.1f;
-        m_value1c = 0.15f;
-        m_value20 = 0.5f;
-        m_value18 = 10;
-        m_value24 = m_value28;
-        m_value28 = 9;
-        m_value14 = m_value18;
-        m_value2c = m_value34 = 0.1f;
-        m_value38 = 1;
+        m_openTime = 0.4f;
+        m_closeTime = 0.4f;
+        m_pauseTime = 0.1f;
+        m_lowWeight = 0.15f;
+        m_highWeight = 0.5f;
+        m_cycles = 10;
+        m_previousTarget = m_target;
+        m_target = 9;
+        m_cyclesLeft = m_cycles;
+        m_timeLeft = m_restTime = 0.1f;
+        m_resting = 1;
         break;
     case 4:
-        m_value08 = 0.2f;
-        m_value0c = 0.5f;
-        m_value10 = 0.0f;
-        m_value1c = 0.2f;
-        m_value20 = 0.8f;
-        m_value18 = 6;
-        m_value24 = m_value28;
-        m_value28 = 9;
-        m_value14 = m_value18;
-        m_value2c = m_value34 = 1.5f;
-        m_value38 = 1;
+        m_openTime = 0.2f;
+        m_closeTime = 0.5f;
+        m_pauseTime = 0.0f;
+        m_lowWeight = 0.2f;
+        m_highWeight = 0.8f;
+        m_cycles = 6;
+        m_previousTarget = m_target;
+        m_target = 9;
+        m_cyclesLeft = m_cycles;
+        m_timeLeft = m_restTime = 1.5f;
+        m_resting = 1;
         break;
     case 1:
-        m_value08 = 0.15f;
-        m_value0c = 5.0f;
-        m_value10 = 0.0f;
-        m_value1c = 0.0f;
-        m_value20 = 0.7f;
-        m_value18 = 1;
-        m_value24 = m_value28;
-        m_value28 = 9;
-        m_value14 = m_value18;
-        m_value2c = m_value34 = 0.0f;
-        m_value38 = 1;
+        m_openTime = 0.15f;
+        m_closeTime = 5.0f;
+        m_pauseTime = 0.0f;
+        m_lowWeight = 0.0f;
+        m_highWeight = 0.7f;
+        m_cycles = 1;
+        m_previousTarget = m_target;
+        m_target = 9;
+        m_cyclesLeft = m_cycles;
+        m_timeLeft = m_restTime = 0.0f;
+        m_resting = 1;
         break;
     default:
-        m_value08 = 0.0f;
-        m_value0c = 86400.0f;
-        m_value10 = 0.0f;
-        m_value1c = 0.0f;
-        m_value20 = 0.0f;
-        m_value18 = 1;
-        m_value24 = m_value28;
-        m_value28 = 9;
-        m_value14 = m_value18;
-        m_value2c = m_value34 = 0.0f;
-        m_value38 = 0;
+        m_openTime = 0.0f;
+        m_closeTime = 86400.0f;
+        m_pauseTime = 0.0f;
+        m_lowWeight = 0.0f;
+        m_highWeight = 0.0f;
+        m_cycles = 1;
+        m_previousTarget = m_target;
+        m_target = 9;
+        m_cyclesLeft = m_cycles;
+        m_timeLeft = m_restTime = 0.0f;
+        m_resting = 0;
         break;
     }
 }
 
 void CJawController::Update(int ticks) {
-    m_value30 = 0.0f;
-    if (m_value2c <= 0.0f && m_value18 == 0)
+    m_weight = 0.0f;
+    if (m_timeLeft <= 0.0f && m_cycles == 0)
         return;
-    m_value2c -= (float)ticks / 59.94f;
-    if (m_value38) {
-        if (m_value2c <= 0.0f)
-            m_value38 = 0;
-    } else if (m_value2c <= 0.0f) {
-        if (m_value14) {
-            m_value00 = m_value0c;
-            m_value04 = m_value00 + m_value08;
-            m_value2c = m_value04 + m_value10;
-            m_value14--;
-        } else if (m_value3c == 4) {
-            m_value00 = 86400.0f;
-            m_value04 = 0.5f + m_value00;
-            m_value2c = 0.5f + m_value04;
-            m_value18 = 1;
-            m_value14 = 1;
-            m_value20 = 0.5f;
-        } else if (m_value3c == 1) {
-            m_value2c = 86400.0f;
-            m_value38 = 1;
+    m_timeLeft -= (float)ticks / 59.94f;
+    if (m_resting) {
+        if (m_timeLeft <= 0.0f)
+            m_resting = 0;
+    } else if (m_timeLeft <= 0.0f) {
+        if (m_cyclesLeft) {
+            m_closeStart = m_closeTime;
+            m_openStart = m_closeStart + m_openTime;
+            m_timeLeft = m_openStart + m_pauseTime;
+            m_cyclesLeft--;
+        } else if (m_type == 4) {
+            m_closeStart = 86400.0f;
+            m_openStart = 0.5f + m_closeStart;
+            m_timeLeft = 0.5f + m_openStart;
+            m_cycles = 1;
+            m_cyclesLeft = 1;
+            m_highWeight = 0.5f;
+        } else if (m_type == 1) {
+            m_timeLeft = 86400.0f;
+            m_resting = 1;
         } else {
-            m_value14 = m_value18;
-            m_value2c = m_value34;
-            m_value38 = 1;
+            m_cyclesLeft = m_cycles;
+            m_timeLeft = m_restTime;
+            m_resting = 1;
         }
-    } else if (m_value2c > m_value00 && m_value2c < m_value04) {
-        m_value30 = 1.0f - (m_value2c - m_value00) / (m_value04 - m_value00);
-    } else if (m_value2c <= m_value00) {
-        m_value30 = m_value2c / m_value00;
+    } else if (m_timeLeft > m_closeStart && m_timeLeft < m_openStart) {
+        m_weight = 1.0f - (m_timeLeft - m_closeStart) / (m_openStart - m_closeStart);
+    } else if (m_timeLeft <= m_closeStart) {
+        m_weight = m_timeLeft / m_closeStart;
     }
-    m_value30 *= (float)sin(0.017453292f * (90.0f * m_value30));
-    m_value30 = m_value30 * (m_value20 - m_value1c) + m_value1c;
+    m_weight *= (float)sin(0.017453292f * (90.0f * m_weight));
+    m_weight = m_weight * (m_highWeight - m_lowWeight) + m_lowWeight;
 }
 
 CJawController::CJawController()
-    : m_value00(0.0f), m_value04(0.0f), m_value08(0.0f), m_value0c(0.0f), m_value10(0.0f), m_value14(0),
-      m_value18(0), m_value1c(0.0f), m_value20(0.0f), m_value24(-1), m_value28(0), m_value2c(0.0f),
-      m_value30(0.0f), m_value34(0.0f), m_value38(1), m_value3c(0) {
+    : m_closeStart(0.0f), m_openStart(0.0f), m_openTime(0.0f), m_closeTime(0.0f), m_pauseTime(0.0f), m_cyclesLeft(0),
+      m_cycles(0), m_lowWeight(0.0f), m_highWeight(0.0f), m_previousTarget(-1), m_target(0), m_timeLeft(0.0f),
+      m_weight(0.0f), m_restTime(0.0f), m_resting(1), m_type(0) {
 }

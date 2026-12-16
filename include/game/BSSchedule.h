@@ -30,9 +30,9 @@ public:
     int m_count;
     BSScheduleRegistrationRecord_struct* m_head;
     BSScheduleCallback m_callback;          // +0x0c
-    int m_field10;
-    int m_field14;
-    int m_field18;                          // +0x18
+    int m_frame;
+    int m_period;
+    int m_maxPerUpdate;                          // +0x18
 };
 
 #endif

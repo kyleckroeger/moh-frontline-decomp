@@ -471,7 +471,7 @@ void CStaticObjectFactory::DeallocateStaticObject(CStaticObject* object) {
         break;
     case 4: {
         CThrownObject* thrown = object->AsThrownObject();
-        if (thrown->flag3) {
+        if (thrown->recycled) {
             thrown->SetDeleted(true);
         } else {
             object->m_link = g_pThrownObjectFreeList;

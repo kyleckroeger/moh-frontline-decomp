@@ -29,7 +29,7 @@ class CDrawContext;
 
 class CCamera : public IMovingSceneNode {
 public:
-    CCamera() : m_tm(true), m_worldToCamera(true), m_flag141(true), m_projectionValid(false), m_flag143(false), m_script(0), m_viewport(0) {}
+    CCamera() : m_tm(true), m_worldToCamera(true), m_worldToCameraValid(true), m_projectionValid(false), m_worldToScreenValid(false), m_script(0), m_viewport(0) {}
     virtual ~CCamera();
     virtual void BeginUpdate(float);
     virtual void AttemptUpdate(float);
@@ -61,12 +61,12 @@ public:
     void SetNear(float value) {
         m_near = value;
         m_projectionValid = false;
-        m_flag143 = false;
+        m_worldToScreenValid = false;
     }
     void SetFar(float value) {
         m_far = value;
         m_projectionValid = false;
-        m_flag143 = false;
+        m_worldToScreenValid = false;
     }
 
     static const float ASPECT_4x3;
@@ -81,9 +81,9 @@ public:
     CMatrix m_projection;
     CMatrix m_worldToScreen;
     bool m_perspective;
-    bool m_flag141;
+    bool m_worldToCameraValid;
     bool m_projectionValid;
-    bool m_flag143;
+    bool m_worldToScreenValid;
     unsigned char unknown144[12];
     // +0x150 the ten clipping planes. In the original these are a CFrustum member (Transform__8CFrustumFRC7CMatrix,
     // Set__8CFrustumFRC7CCameraR7CScreenR9CViewport are camera.cpp symbols; camera.cpp's view holds them so). Declared

@@ -3474,3 +3474,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-16 [cleanup dB] ConfigGC.cpp: .sdata2 owned (+90 B): auto,deferred, reversed, DrawControl/DrawCurrentControl ordinary, Init's SetScale call in ResetFontScale (inferred, called by Init).
 - 2026-12-16 [cleanup dB] random.cpp, srandom.c: addc without its carry parameter and copy, add0 gone; the no-op pair and MIX_audioslice's one-pass loops rechecked, still needed.
 - 2026-12-16 [cleanup dB] Notes: inferred functions listed under the 2026-12-16 ruling (docs/Remaining.md); Pause and animskinned constants stay from the original (final).
+- 2026-12-16 [cleanup dD] 137 placeholder members in src/game and include/game named (568 -> 431; 775 at the start): BPD records and header, CJawController, BSSchedule, thrown objects and bullets, CCamera, AnimSeqAnimInfo_t, CDMesh; 98 units exact

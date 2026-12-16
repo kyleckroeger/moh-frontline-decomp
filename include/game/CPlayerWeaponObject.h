@@ -68,7 +68,7 @@ public:
     CSprite* m_scopeSprite;
     CSprite* m_scopeSprite2;
     CSprite* m_crosshair;                   // +0x30f0
-    unsigned int m_unknown30f4;             // unsigned: BeginUpdate tests it with cmplwi (player_weapon_object)
+    unsigned int m_muzzleFlash;             // unsigned: BeginUpdate tests it with cmplwi (player_weapon_object)
     CVector3 m_offset;                      // +0x30f8
     float m_rotation[3];                    // +0x3108
     unsigned char unknown3114[4];
@@ -79,8 +79,8 @@ public:
     float m_zoom;                           // +0x3180
     float m_zoomFov;
     float m_zoomTurnScale;
-    float m_value318c;
-    float m_value3190;                      // +0x3190
+    float m_recoilYaw;
+    float m_recoilPitch;                      // +0x3190
     float m_recoilRecovery;
     float m_flashScale;
     float m_flashAngle;
@@ -90,13 +90,13 @@ public:
     int m_zoomType;
     int m_state;                            // +0x31b0
     char m_weaponName[30];
-    unsigned char m_flag0 : 1;              // +0x31d2
+    unsigned char m_aiming : 1;              // +0x31d2
     unsigned char m_drawEnabled : 1;
     bool m_selectable : 1;
-    unsigned char m_flag3 : 1;
+    unsigned char m_hasMuzzleFlash : 1;
     unsigned char unknown31d2 : 4;
     unsigned char unknown31d3;
-    int m_unknown31d4;
+    int m_lastReserve;
     CTexture* m_sleeveTexture;              // +0x31d8
     unsigned char unknown31dc[4];
 };

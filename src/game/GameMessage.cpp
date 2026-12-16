@@ -71,7 +71,7 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
     switch (message) {
     case 1: {
         DebugMsg("PAUSE_QUIT_GAME\n");
-        g_Pause.m_flag95 = true;
+        g_Pause.m_quitGame = true;
         PauseSoundEvent event = {7, 3, 0, 0x1000, 0, 0, 2500, 0, 0, 0x7fff};
         AEMS_SendEvent(&event);
         g_uiGameState |= 1;
@@ -218,7 +218,7 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
         break;
     case 150:
         DebugMsg("Getting cumulative player stats for the level\n");
-        if (!g_Shell.m_flag6569) {
+        if (!g_Shell.m_turnedOff) {
             void* stats = g_Shell.GetCumulativeStats();
             memcpy((void*)in[0].value, stats, 64);
             out->value = 16;
@@ -226,7 +226,7 @@ void GameMessage(unsigned long message, unsigned short, unsigned short, unsigned
         break;
     case 160:
         DebugMsg("Getting per level player stats\n");
-        if (!g_Shell.m_flag6569) {
+        if (!g_Shell.m_turnedOff) {
             void* stats = g_Shell.GetLevelStats();
             memcpy((void*)in[0].value, stats, 84);
         }

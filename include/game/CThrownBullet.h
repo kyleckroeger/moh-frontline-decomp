@@ -94,8 +94,8 @@ public:
     bool m_resting : 1;
     bool m_touched : 1;
     bool m_gravity : 1;
-    bool m_flag10 : 1;
-    bool m_flag08 : 1;
+    bool m_exploding : 1;
+    bool m_noExplosion : 1;                 // caught, or a type whose properties do not set `bounces`
     bool m_flag04 : 1;
     bool m_warned : 1;
     bool m_halted : 1;

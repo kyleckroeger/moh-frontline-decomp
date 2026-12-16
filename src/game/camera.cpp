@@ -47,7 +47,7 @@ class CDrawContext;
 
 class CCamera : public IMovingSceneNode {
 public:
-    CCamera() : m_tm(true), m_worldToCamera(true), m_flag141(true), m_projectionValid(false), m_flag143(false), m_script(0), data294(0) {}
+    CCamera() : m_tm(true), m_worldToCamera(true), m_worldToCameraValid(true), m_projectionValid(false), m_worldToScreenValid(false), m_script(0), data294(0) {}
     virtual ~CCamera();
     virtual void BeginUpdate(float);
     virtual void AttemptUpdate(float);
@@ -89,9 +89,9 @@ public:
     CMatrix m_projection;
     CMatrix m_worldToScreen;
     bool m_perspective;
-    bool m_flag141;
+    bool m_worldToCameraValid;
     bool m_projectionValid;
-    bool m_flag143;
+    bool m_worldToScreenValid;
     unsigned char unknown144[12];
     CFrustum m_frustum;
     BSObject* m_script;
@@ -126,11 +126,11 @@ void CCamera::BeginUpdate(float) {
 }
 
 void CCamera::AttemptUpdate(float) {
-    if (!m_flag141)
+    if (!m_worldToCameraValid)
         UpdateWorldToCamera();
     if (!m_projectionValid)
         UpdateProjection();
-    if (!m_flag143) {
+    if (!m_worldToScreenValid) {
         m_worldToScreen.Multiply(m_worldToCamera, m_projection);
         int i;
         CPlane* plane = m_frustum.m_planes;
@@ -139,7 +139,7 @@ void CCamera::AttemptUpdate(float) {
             NormalizeNormal(*plane);
             plane++;
         }
-        m_flag143 = true;
+        m_worldToScreenValid = true;
     }
     if (!g_bInMultiplayerMode) {
         CVector3 position;
@@ -187,83 +187,83 @@ bool CCamera::IsVisible(CDrawContext&) const {
 
 void CCamera::PreTransform(const CMatrix& matrix) {
     m_tm.Multiply(matrix, m_tm);
-    m_flag141 = false;
-    m_flag143 = false;
+    m_worldToCameraValid = false;
+    m_worldToScreenValid = false;
 }
 
 void CCamera::Reset() {
     m_tm.Ident();
-    m_flag141 = false;
-    m_flag143 = false;
+    m_worldToCameraValid = false;
+    m_worldToScreenValid = false;
 }
 
 void CCamera::Transform(const CMatrix& matrix) {
     m_tm.Multiply(m_tm, matrix);
-    m_flag141 = false;
-    m_flag143 = false;
+    m_worldToCameraValid = false;
+    m_worldToScreenValid = false;
 }
 
 void CCamera::SetTMLocalToWorld(const CMatrix& matrix) {
     m_tm = matrix;
-    m_flag141 = false;
-    m_flag143 = false;
+    m_worldToCameraValid = false;
+    m_worldToScreenValid = false;
 }
 
 void CCamera::SetPosition(CVector3 position) {
     m_tm.SetPos(position);
-    m_flag141 = false;
-    m_flag143 = false;
+    m_worldToCameraValid = false;
+    m_worldToScreenValid = false;
 }
 
 void CCamera::SetBasis(CVector3 right, CVector3 forward, CVector3 up) {
     m_tm.SetRight(right);
     m_tm.SetFront(forward);
     m_tm.SetUp(up);
-    m_flag141 = false;
-    m_flag143 = false;
+    m_worldToCameraValid = false;
+    m_worldToScreenValid = false;
 }
 
 void CCamera::Move(CVector3 delta) {
     m_tm.Translate(delta);
-    m_flag141 = false;
-    m_flag143 = false;
+    m_worldToCameraValid = false;
+    m_worldToScreenValid = false;
 }
 
 void CCamera::Rotate(CVector3 axis, float angle) {
     m_tm.Rotate(axis, angle);
-    m_flag141 = false;
-    m_flag143 = false;
+    m_worldToCameraValid = false;
+    m_worldToScreenValid = false;
 }
 
 void CCamera::Pitch(float angle) {
     m_tm.RotateX(angle);
-    m_flag141 = false;
-    m_flag143 = false;
+    m_worldToCameraValid = false;
+    m_worldToScreenValid = false;
 }
 
 void CCamera::Roll(float angle) {
     m_tm.RotateY(angle);
-    m_flag141 = false;
-    m_flag143 = false;
+    m_worldToCameraValid = false;
+    m_worldToScreenValid = false;
 }
 
 void CCamera::Yaw(float angle) {
     m_tm.RotateZ(angle);
-    m_flag141 = false;
-    m_flag143 = false;
+    m_worldToCameraValid = false;
+    m_worldToScreenValid = false;
 }
 
 void CCamera::Orthonormalize() {
     m_tm.Orthonormalize();
-    m_flag141 = false;
-    m_flag143 = false;
+    m_worldToCameraValid = false;
+    m_worldToScreenValid = false;
 }
 
 void CCamera::SetPerspective(float horizontal, float vertical) {
     m_width = tan(horizontal);
     m_height = tan(vertical);
     m_projectionValid = false;
-    m_flag143 = false;
+    m_worldToScreenValid = false;
     m_perspective = true;
 }
 
@@ -291,7 +291,7 @@ void CCamera::UpdateWorldToCamera() {
     t.d.v[1] = -t.d.v[1];
     t.d.v[2] = -t.d.v[2];
     m_worldToCamera.SetPos(t);
-    m_flag141 = true;
+    m_worldToCameraValid = true;
 }
 
 // Inferred: AttemptUpdate expands it; the original's constant 100.0f stands between the ones of CFrustum::Set and

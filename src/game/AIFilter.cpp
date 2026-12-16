@@ -320,7 +320,7 @@ static inline CCoverPoint* NextCoverPoint(const _PropBSPLeaf* leaf, int& index, 
 void CAIFilterGlobal::InvalidateCoverPointByID(int id) {
     for (CCoverPoint* point = FindCoverPoint(g_pTriggerObjects); point;
          point = FindCoverPoint((TriggerObject_struct*)point + 1)) {
-        if (((TriggerObject_struct*)point)->core->field38 == id)
+        if (((TriggerObject_struct*)point)->core->propId == id)
             point->Invalidate();
     }
 }
@@ -576,12 +576,12 @@ static inline TriggerObject_struct* FindNextWaypoint(TriggerObject_struct* trigg
 static inline TriggerObject_struct* WaypointAt(const _PropBSPLeaf* leaf, int& index, TriggerObject_struct* previous,
                                                DWI_OBJECT_CRC_ENUM type, bool all) {
     TriggerObject_struct* trigger;
-    for (; index < leaf->field04; index++) {
-        trigger = &g_pTriggerObjects[GAME_FROM_ADDR32(unsigned short, leaf->field24)[index]];
+    for (; index < leaf->waypointCount; index++) {
+        trigger = &g_pTriggerObjects[GAME_FROM_ADDR32(unsigned short, leaf->waypoints)[index]];
         if (trigger->core->crc == type)
             return trigger;
     }
-    if (index == leaf->field04) {
+    if (index == leaf->waypointCount) {
         trigger = 0;
         if (all)
             trigger = FindWaypoint(g_pTriggerObjects, type);
@@ -779,10 +779,10 @@ void CAIFilterSoldierObject::SetOneTimeVars() {
     m_user = m_script->basic;
     MOH_enemy_Struct* props = (MOH_enemy_Struct*)doodad->m_soldier->GetScriptObject()->triggerObject->core;
     if (props->searchScale == 0)
-        ai->m_parameters.m_unknown00 = 0.1f;
+        ai->m_parameters.m_searchScale = 0.1f;
     else
-        ai->m_parameters.m_unknown00 = 0.1f * props->searchScale;
-    switch (props->field75) {
+        ai->m_parameters.m_searchScale = 0.1f * props->searchScale;
+    switch (props->trackPeriodLevel) {
     case 0:
         ai->m_parameters.m_trackPeriod = 0.5f;
         break;
@@ -793,7 +793,7 @@ void CAIFilterSoldierObject::SetOneTimeVars() {
         ai->m_parameters.m_trackPeriod = 2.0f;
         break;
     }
-    switch (props->field73) {
+    switch (props->trackSpreadLevel) {
     case 0:
         ai->m_parameters.m_unknown04 = 0.05235988f;
         ai->m_parameters.m_trackSpread = 1.25f;
@@ -808,12 +808,12 @@ void CAIFilterSoldierObject::SetOneTimeVars() {
         break;
     }
     ai->m_parameters.m_unknown14 = 0.0625f * props->field7e;
-    ai->m_parameters.m_sightDistance = 0.0625f * props->field80;
-    ai->m_parameters.m_hearing = 0.0625f * props->field82;
+    ai->m_parameters.m_sightDistance = 0.0625f * props->sightDistance;
+    ai->m_parameters.m_hearing = 0.0625f * props->hearing;
     ai->m_parameters.m_unknown24 = props->field72;
     ai->m_team = props->core.state.team;
-    ai->m_unknown015 = 4;
-    ai->m_unknown016 = props->core.field38;
+    ai->m_kind = 4;
+    ai->m_propId = props->core.propId;
     ai->m_maxHealth = props->health;
     ai->m_health = ai->m_maxHealth;
     UpdateFromGameObject();
@@ -1045,10 +1045,10 @@ void CAIFilterTankObject::SetOneTimeVars() {
     m_user = m_script->basic;
     MOH_tank_Struct* props = (MOH_tank_Struct*)doodad->m_tank->GetScriptObject()->triggerObject->core;
     if (props->searchScale == 0)
-        ai->m_parameters.m_unknown00 = 0.1f;
+        ai->m_parameters.m_searchScale = 0.1f;
     else
-        ai->m_parameters.m_unknown00 = 0.1f * props->searchScale;
-    switch (props->field75) {
+        ai->m_parameters.m_searchScale = 0.1f * props->searchScale;
+    switch (props->trackPeriodLevel) {
     case 0:
         ai->m_parameters.m_trackPeriod = 0.5f;
         break;
@@ -1059,7 +1059,7 @@ void CAIFilterTankObject::SetOneTimeVars() {
         ai->m_parameters.m_trackPeriod = 2.0f;
         break;
     }
-    switch (props->field73) {
+    switch (props->trackSpreadLevel) {
     case 0:
         ai->m_parameters.m_unknown04 = 0.05235988f;
         ai->m_parameters.m_trackSpread = 1.25f;
@@ -1074,12 +1074,12 @@ void CAIFilterTankObject::SetOneTimeVars() {
         break;
     }
     ai->m_parameters.m_unknown14 = 0.0625f * props->field7e;
-    ai->m_parameters.m_sightDistance = 0.0625f * props->field80;
-    ai->m_parameters.m_hearing = 0.0625f * props->field82;
+    ai->m_parameters.m_sightDistance = 0.0625f * props->sightDistance;
+    ai->m_parameters.m_hearing = 0.0625f * props->hearing;
     ai->m_parameters.m_unknown24 = props->field72;
     ai->m_team = props->core.state.team;
-    ai->m_unknown015 = 7;
-    ai->m_unknown016 = props->core.field38;
+    ai->m_kind = 7;
+    ai->m_propId = props->core.propId;
     ai->m_maxHealth = props->health;
     ai->m_health = ai->m_maxHealth;
     ai->m_aimMode = 7;
@@ -1188,8 +1188,8 @@ void CAIFilterPlayerObject::SetOneTimeVars() {
     MOH_mechanic_Struct* props = (MOH_mechanic_Struct*)doodad->m_player->GetScriptObject()->triggerObject->core;
     ai->m_parameters.m_unknown24 = 10;
     ai->m_team = (char)props->core.state.team;
-    ai->m_unknown015 = 5;
-    ai->m_unknown016 = props->core.field38;
+    ai->m_kind = 5;
+    ai->m_propId = props->core.propId;
     ai->m_maxHealth = props->health;
     ai->m_health = ai->m_maxHealth;
     UpdateFromGameObject();

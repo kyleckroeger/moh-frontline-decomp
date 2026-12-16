@@ -33,7 +33,7 @@ public:
     unsigned char unknown61[3];
     ISceneNode* m_owner;                        // +0x64
     float m_alpha;                              // +0x68 the owner's fade (Soldier_object)
-    float m_value6C;
+    float m_drawAlpha;
 };
 
 #endif

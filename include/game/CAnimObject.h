@@ -159,8 +159,8 @@ public:
     CVector3 m_nextBonePosition;
     CQuaternion m_nextBoneRotation;
     dwi::fast_vec<CClsnInfo> m_collisions;  // +0x2438
-    bool m_flag2450;                        // +0x2450
-    bool m_flag2451;
+    bool m_velocityConstrained;                        // +0x2450
+    bool m_canBePushed;
     bool m_singleAnimEndsEvent;             // +0x2452: name from BIFunc_SetSingleAnimEndsEventDelivery (bsbifunc.cpp)
     bool m_finishPending;
     bool m_onGround;

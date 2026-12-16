@@ -34,7 +34,7 @@ struct CTextureRecord {
     unsigned char unknown04[4];
     unsigned long texObj[8];           // +0x08 GXTexObj, filled in by CTexture::Set
     unsigned long tlutObj[3];          // +0x28 GXTlutObj
-    int value34;                       // +0x34 palette flag
+    int hasPalette;                       // +0x34 palette flag
     unsigned char unknown38[4];
     unsigned int sizeBits;             // +0x3c width 10, height 10, mip count 4, flags 8 (from the top)
 };

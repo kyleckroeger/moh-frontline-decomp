@@ -803,7 +803,7 @@ Two BPD views the token grep missed (they never name a MOH_ type):
   ->trigger->core`, the TriggerObject_struct path bsbifunc_dump uses) as `PlayerPropsView`,
   `SoldierPropsView`, `TankPropsView` (AIFilter_player, _player_ctor, _player_update,
   _soldier_dtor, _tank_dtor, _tank_update): +0x35, +0x38, +0x70..+0x83, the core's
-  `state`/`field38` and the soldier record's tail. Their TriggerObject view's +4 is now
+  `state`/`propId` (then `field38`) and the soldier record's tail. Their TriggerObject view's +4 is now
   `MOH_core_Struct* core` (as TriggerObject_struct names it) and the readers cast it to their
   kind (the bsbifunc_dump/targetsearch form): soldiers MOH_enemy_Struct, tanks MOH_tank_Struct
   (decision (j)), the AI player MOH_mechanic_Struct (the player's record, dB3). +0x35 is read as

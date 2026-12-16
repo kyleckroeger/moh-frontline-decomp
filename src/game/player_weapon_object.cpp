@@ -101,7 +101,7 @@ CPlayerWeaponObject::CPlayerWeaponObject() {
     m_script = 0;
     m_scopeSprite = 0;
     m_crosshair = 0;
-    m_unknown30f4 = 0;
+    m_muzzleFlash = 0;
     m_collisionId = -1;
 }
 
@@ -112,17 +112,17 @@ void CPlayerWeaponObject::Init(EWeaponTypes type, int index, CPlayerObject* play
     m_sleeveTexture = 0;
     m_player = player;
     m_tm.Ident();
-    m_flag0 = 0;
+    m_aiming = 0;
     m_drawEnabled = 0;
     m_selectable = 0;
-    m_flag3 = 0;
-    m_unknown31d4 = -1;
+    m_hasMuzzleFlash = 0;
+    m_lastReserve = -1;
     for (int i = 0; i < 80; i++)
         m_matrices[i].Ident();
     m_weapon = g_WeaponFactory.CreateWeapon(type, player, index);
     m_singleAnimEndsEvent = true;
     g_scene.Add(*this);
-    m_unknown30f4 = 0;
+    m_muzzleFlash = 0;
     m_flashPosition = CVector3(0.0f, 0.0f, 0.0f);
     m_state = 0;
 }
@@ -159,7 +159,7 @@ void CPlayerWeaponObject::UpdateWeaponTransforms() {
     local.RotateY(m_rotation[1]);
     local.RotateZ(m_rotation[2] + m_player->m_duck);
     m_tm.Multiply(local, m_tm);
-    m_flag0 = m_player->m_aiming;
+    m_aiming = m_player->m_aiming;
     CCamera* camera = &m_player->m_camera;
     CVector3 forward;
     CVector3 position;
@@ -185,18 +185,18 @@ void CPlayerWeaponObject::UpdateWeaponTransforms() {
     case 34:
     case 35:
     case 36:
-        m_flag3 = 1;
-        m_unknown30f4 = g_pStaticObjectMuzzleFlashPlayer;
+        m_hasMuzzleFlash = 1;
+        m_muzzleFlash = g_pStaticObjectMuzzleFlashPlayer;
         break;
     case 37:
     default:
-        m_flag3 = 0;
-        m_unknown30f4 = 0;
+        m_hasMuzzleFlash = 0;
+        m_muzzleFlash = 0;
         goto done;
     }
     m_fireMatrix = *FindAttachPoint(m_skinned.m_skeleton, "Fire", m_attachNode);
 done:
-    if (m_flag3) {
+    if (m_hasMuzzleFlash) {
         int bone = GetSkeleton()->bones[m_attachNode].boneIndex;
         CMatrix matrix;
         matrix.BuildScale(CVector3(m_scale.d.v[0], m_scale.d.v[1], m_scale.d.v[2]));
@@ -211,9 +211,9 @@ done:
 void CPlayerWeaponObject::BeginUpdate(float dt) {
     if (m_weapon && !g_bInMultiplayerMode) {
         short reserve = m_weapon->m_reserve;
-        if (reserve != m_unknown31d4) {
+        if (reserve != m_lastReserve) {
             EnableDumpCollisionsByType((EDumpType)1, m_weapon->m_type, (unsigned int)reserve < (unsigned int)m_weapon->m_properties->maxReserve);
-            m_unknown31d4 = reserve;
+            m_lastReserve = reserve;
         }
     }
     if (m_drawEnabled) {
@@ -225,7 +225,7 @@ void CPlayerWeaponObject::BeginUpdate(float dt) {
                 m_flashAngle = 0.0f;
                 m_flashAngle = MathFunRandomReal(0.0f, 6.28f * dt);
                 float scale = m_flashScale;
-                if (m_unknown30f4) {
+                if (m_muzzleFlash) {
                     CMatrix world;
                     CharSkel_t* mesh = GetSkeleton();
                     CMatrix scaling;

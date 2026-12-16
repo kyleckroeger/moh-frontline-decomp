@@ -94,7 +94,7 @@ bool g_unplugged;
 Pause::Pause() : m_paused(false) {
     m_font = 0;
     m_hideObjectives = true;
-    m_flag95 = false;
+    m_quitGame = false;
 }
 
 Pause::~Pause() {
@@ -106,7 +106,7 @@ Pause::~Pause() {
 void Pause::PauseInit() {
     m_controller = -1;
     m_paused = false;
-    m_flag95 = false;
+    m_quitGame = false;
     m_studio.ISirenStartup(2, 8, 30, 200, 16);
     m_studio.iSirenLoadScreen(0, 1);
     if (!g_bInMultiplayerMode && g_Shell.Get_currentMission() == 6 && g_Shell.Get_currentStage() == 1)

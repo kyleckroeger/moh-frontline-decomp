@@ -201,8 +201,8 @@ struct TLTPlayerWeaponResource {
     TLTFloatPair zoom;                         // +0x98 (not > 0: 1)
     TLTPair zoomType;                          // +0xa0
     TLTFloatPair flashScale;                   // +0xa8
-    TLTFloatPair value3190;                    // +0xb0
-    TLTFloatPair value318c;                    // +0xb8
+    TLTFloatPair recoilPitch;                    // +0xb0
+    TLTFloatPair recoilYaw;                    // +0xb8
     TLTFloatPair recoilRecovery;               // +0xc0 (zero: 1)
     TLTFloatPair zoomFov;                      // +0xc8
     TLTFloatPair zoomTurnScale;                // +0xd0

@@ -510,10 +510,10 @@ void CSoldierObject::UpdateAnimation(float dt) {
     else if (m_blinkTimer < m_blinkStart)
         blink = m_blinkTimer / m_blinkStart;
     m_head.SetBlendTargetWeight(13, blink);
-    if (m_jaw.m_value24 >= 0)
-        m_head.SetBlendTargetWeight(m_jaw.m_value24, 0.0f);
+    if (m_jaw.m_previousTarget >= 0)
+        m_head.SetBlendTargetWeight(m_jaw.m_previousTarget, 0.0f);
     m_jaw.Update((int)dt);
-    m_head.SetBlendTargetWeight(m_jaw.m_value28, m_jaw.m_value30);
+    m_head.SetBlendTargetWeight(m_jaw.m_target, m_jaw.m_weight);
 }
 
 /* inferred: a material's alpha override (the animated mesh's flags and alpha) */

@@ -318,7 +318,7 @@ void* CreateObject(TriggerObject_struct* trigger, int index, void* data) {
         break;
     case 9:
         object = CParticleSystem::Create(core);
-        if (((MOH_particle_Struct*)trigger->core)->params.values.field88 != 0.0f)
+        if (((MOH_particle_Struct*)trigger->core)->params.values.systemLifetime != 0.0f)
             object = 0;
         break;
     case 14:

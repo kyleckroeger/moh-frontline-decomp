@@ -240,10 +240,10 @@ void CAnimatedPlayer::UpdateAnimation(float dt) {
     else if (m_blinkTimer < m_blinkStart)
         weight = m_blinkTimer / m_blinkStart;
     m_head.SetBlendTargetWeight(13, weight);
-    if (m_jaw.m_value24 >= 0)
-        m_head.SetBlendTargetWeight(m_jaw.m_value24, 0.0f);
+    if (m_jaw.m_previousTarget >= 0)
+        m_head.SetBlendTargetWeight(m_jaw.m_previousTarget, 0.0f);
     m_jaw.Update((int)dt);
-    m_head.SetBlendTargetWeight(m_jaw.m_value28, m_jaw.m_value30);
+    m_head.SetBlendTargetWeight(m_jaw.m_target, m_jaw.m_weight);
 }
 
 void CAnimatedPlayer::SetFlocoParams(float param, long count) {
@@ -310,7 +310,7 @@ void CAnimatedPlayer::BeginUpdate(float dt) {
     m_bonePosition = bone.GetPos();
     UpdateAnimation(dt);
     m_velocity.d.v[0] = m_velocity.d.v[1] = m_velocity.d.v[2] = 0.0f;
-    m_flag2450 = false;
+    m_velocityConstrained = false;
 }
 
 void CAnimatedPlayer::AttemptUpdate(float dt) {
@@ -364,7 +364,7 @@ void CAnimatedPlayer::AttemptUpdate(float dt) {
     }
     m_onGround = false;
     m_collisions.m_size = 0;
-    m_flag2450 = false;
+    m_velocityConstrained = false;
     CWeapon* weapon = m_player->GetCurrentWeapon();
     if (m_player->m_dead) {
         m_weapons[m_currentWeapon]->muzzleFlash = 0;

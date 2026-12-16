@@ -4361,6 +4361,20 @@ BSCode_struct, "opcodes" BSStateView, "arguments" event handlers, "parameters" m
 BSFileReadClass the swap overload a field picks is in the code, so two swaps keep a cast (the code word through the pointer
 overload; the event and message numbers as signed shorts). bsmessage.cpp's "target" is the receiver's thread.
 
+### Placeholder member names in src/game (2026-12-16): what named them
+775 placeholder members in src/game and include/game before the cleanup, 568 after the shared headers, 431 after this pass. By evidence:
+- Strings and function names: the core record's propId ("Prop %d ... possible duplicate ID"), CAnimObject::m_canBePushed (BIFunc_SetCanBePushed),
+  Pause::m_quitGame ("PAUSE_QUIT_GAME"), CThrownBullet::m_exploding (Explode), CShellMenu::m_turnedOff (TurnShellOff), the jaw's m_target and m_weight
+  (SetBlendTargetWeight), the particle record's words and end colour (GetSeed, GetParticleColor, GetParticleAlpha, ...).
+- A typed user of the same bytes: BPDHeader's tables (the record type each loop patches), xyzProperty_Struct (the core's first 44 bytes),
+  the prop BSP leaf's waypoints (WaypointAt reads them as trigger indices), BSScheduleRegistrationRecord_struct (the calls its fields go to),
+  the soldier record's sightDistance, hearing, state and the two track levels (CAIFilterSoldierObject::SetOneTimeVars, SetAIObjectSharedDataPropVars).
+- Use alone, so inferred: CJawController's timing, the thrown object's airborne/onGround/pushed, CCamera's two valid flags, AnimSeqAnimInfo_t's
+  framesParsed/flags/loopDepth, BSSchedule's m_frame/m_period/m_maxPerUpdate, CTexture::m_hasPalette, CDMesh's counts.
+Left as they are: members only cleared or copied (CSoldierSoundInfo, CScreen +0x1c/+0x54/+0x58, most of CPlayerObject's), records only the property getters
+read (fogParams, cameraShaker, the projectile generators: the getters number them, nothing uses them), and the sound bank's tags. CShellMenu::m_flag6568
+is set by message 971 and cleared on entering the main screen: two readings fit. CSkyBox, ISceneNode and ConfigView words: no reader.
+
 ## Cleanup run 2, lane dC: EA library headers (2026-12-16)
 
 ### SNDSystem.h: sndgs, the voice record, the system options

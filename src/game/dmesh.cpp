@@ -149,15 +149,15 @@ void CDMesh::Init(bool weapon) {
             m_jointNames = GAME_FROM_ADDR32(char, GAME_ADDR32(m_jointNames) + GAME_ADDR32(this));
         if (m_jointPositions)
             m_jointPositions = GAME_FROM_ADDR32(short, GAME_ADDR32(m_jointPositions) + GAME_ADDR32(this));
-        if (m_data60)
-            m_data60 = GAME_FROM_ADDR32(char, GAME_ADDR32(m_data60) + GAME_ADDR32(this));
-        if (m_data68)
-            m_data68 = GAME_FROM_ADDR32(char, GAME_ADDR32(m_data68) + GAME_ADDR32(this));
-        if (m_data70)
-            m_data70 = GAME_FROM_ADDR32(char, GAME_ADDR32(m_data70) + GAME_ADDR32(this));
-        DCStoreRange(m_data60, m_count5c * 6);
-        DCStoreRange(m_data68, m_count64 * 6);
-        DCStoreRange(m_data70, m_count6c * 4);
+        if (m_positions)
+            m_positions = GAME_FROM_ADDR32(char, GAME_ADDR32(m_positions) + GAME_ADDR32(this));
+        if (m_normals)
+            m_normals = GAME_FROM_ADDR32(char, GAME_ADDR32(m_normals) + GAME_ADDR32(this));
+        if (m_texCoords)
+            m_texCoords = GAME_FROM_ADDR32(char, GAME_ADDR32(m_texCoords) + GAME_ADDR32(this));
+        DCStoreRange(m_positions, m_positionCount * 6);
+        DCStoreRange(m_normals, m_normalCount * 6);
+        DCStoreRange(m_texCoords, m_texCoordCount * 4);
         if (m_partCount > 1 && (m_parts[1].m_flags & 0x100))
             m_flags |= 8;
         for (unsigned long i = 0; i < m_partCount; i++) {
@@ -413,9 +413,9 @@ void CPartBin::Link(CDmaTag* tag, CDmaPacket& packet) {
             GXSetVtxDesc(GX_VA_POS, GX_INDEX16);
             GXSetVtxDesc(GX_VA_NRM, GX_INDEX16);
         }
-        GXSetArray(GX_VA_POS, geometry->m_data60, 6);
-        GXSetArray(GX_VA_NRM, geometry->m_data68, 6);
-        GXSetArray(GX_VA_TEX0, geometry->m_data70, 4);
+        GXSetArray(GX_VA_POS, geometry->m_positions, 6);
+        GXSetArray(GX_VA_NRM, geometry->m_normals, 6);
+        GXSetArray(GX_VA_TEX0, geometry->m_texCoords, 4);
         GXSetArray(GX_POS_MTX_ARRAY, matrices, 48);
         GXInvalidateVtxCache();
         mask = 0;

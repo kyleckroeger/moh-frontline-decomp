@@ -43,7 +43,7 @@ static inline unsigned char* GetPalette(Shape* shape) {
 }
 
 int CTexture::Load(CDmaPacket&, CRenderList*) {
-    if (m_value34 != 0)
+    if (m_hasPalette != 0)
         GXLoadTlut(&m_tlutObj, GX_TLUT0);
     GXLoadTexObj(&m_texObj, GX_TEXMAP0);
     return 0;
@@ -62,29 +62,29 @@ void CTexture::Set(Shape* shape, bool) {
         mipmap = true;
     switch (shape->format) {
     case 20:
-        m_value34 = 0;
+        m_hasPalette = 0;
         format = GX_TF_RGB565;
         break;
     case 22:
-        m_value34 = 0;
+        m_hasPalette = 0;
         format = GX_TF_RGBA8;
         break;
     case 24:
-        m_value34 = 1;
+        m_hasPalette = 1;
         indexFormat = GX_TF_C4;
         entries = 16;
         break;
     case 25:
-        m_value34 = 1;
+        m_hasPalette = 1;
         indexFormat = GX_TF_C8;
         entries = 256;
         break;
     case 30:
-        m_value34 = 0;
+        m_hasPalette = 0;
         format = GX_TF_CMPR;
         break;
     }
-    if (m_value34 == 0) {
+    if (m_hasPalette == 0) {
         GXInitTexObj(&m_texObj, shape->data, shape->width, shape->height, format, GX_CLAMP, GX_CLAMP, mipmap);
     } else {
         unsigned char* palette = GetPalette(shape);
@@ -104,8 +104,8 @@ void CTexture::Set(Shape* shape, bool) {
         GXInitTexObjCI(&m_texObj, shape->data, shape->width, shape->height, indexFormat, GX_CLAMP, GX_CLAMP, mipmap, 0);
     }
     if (mipmap == true)
-        GXInitTexObjLOD(&m_texObj, m_value34 ? GX_LIN_MIP_NEAR : GX_LIN_MIP_LIN, GX_LINEAR, 0.0f, m_mips, 9.0f, GX_TRUE,
-                        GX_TRUE, m_value34 == 0 ? GX_ANISO_2 : GX_ANISO_1);
+        GXInitTexObjLOD(&m_texObj, m_hasPalette ? GX_LIN_MIP_NEAR : GX_LIN_MIP_LIN, GX_LINEAR, 0.0f, m_mips, 9.0f, GX_TRUE,
+                        GX_TRUE, m_hasPalette == 0 ? GX_ANISO_2 : GX_ANISO_1);
     if (m_mips > 1)
         printf("Mipmaps! - [%d]\n", m_mips);
 }
@@ -130,29 +130,29 @@ void CTexture::Set(ShapeFile* file, bool) {
         mipmap = true;
     switch (shape->format) {
     case 20:
-        m_value34 = 0;
+        m_hasPalette = 0;
         format = GX_TF_RGB565;
         break;
     case 22:
-        m_value34 = 0;
+        m_hasPalette = 0;
         format = GX_TF_RGBA8;
         break;
     case 24:
-        m_value34 = 1;
+        m_hasPalette = 1;
         indexFormat = GX_TF_C4;
         entries = 16;
         break;
     case 25:
-        m_value34 = 1;
+        m_hasPalette = 1;
         indexFormat = GX_TF_C8;
         entries = 256;
         break;
     case 30:
-        m_value34 = 0;
+        m_hasPalette = 0;
         format = GX_TF_CMPR;
         break;
     }
-    if (m_value34 == 0) {
+    if (m_hasPalette == 0) {
         GXInitTexObj(&m_texObj, shape->data, shape->width, shape->height, format, GX_CLAMP, GX_CLAMP, mipmap);
     } else {
         unsigned char* palette = GetPalette(shape);
@@ -171,8 +171,8 @@ void CTexture::Set(ShapeFile* file, bool) {
         GXInitTexObjCI(&m_texObj, shape->data, shape->width, shape->height, indexFormat, GX_CLAMP, GX_CLAMP, mipmap, 0);
     }
     if (mipmap == true)
-        GXInitTexObjLOD(&m_texObj, m_value34 ? GX_LIN_MIP_NEAR : GX_LIN_MIP_LIN, GX_LINEAR, 0.0f, m_mips, 9.0f, GX_TRUE,
-                        GX_TRUE, m_value34 == 0 ? GX_ANISO_2 : GX_ANISO_1);
+        GXInitTexObjLOD(&m_texObj, m_hasPalette ? GX_LIN_MIP_NEAR : GX_LIN_MIP_LIN, GX_LINEAR, 0.0f, m_mips, 9.0f, GX_TRUE,
+                        GX_TRUE, m_hasPalette == 0 ? GX_ANISO_2 : GX_ANISO_1);
     if (m_mips > 1)
         printf("Mipmaps! - [%d]\n", m_mips);
 }

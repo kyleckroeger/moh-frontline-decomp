@@ -62,9 +62,9 @@ struct AnimSeqAnimInfo_t {
     float lerp;                 // between them
     unsigned short position;
     unsigned short frames;
-    unsigned short value1C;
-    unsigned char flag1E;
-    unsigned char flag1F;
+    unsigned short framesParsed;
+    unsigned char flags;
+    unsigned char loopDepth;
     struct {
         unsigned short position;
         unsigned short count;

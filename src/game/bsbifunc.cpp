@@ -1581,7 +1581,7 @@ void BIFunc_SetCanBePushed(int** stack, void* object) {
     if (object) {
         CAnimObject* anim = ((ISceneNode*)object)->AsAnimObject();
         if (anim)
-            anim->m_flag2451 = canBePushed;
+            anim->m_canBePushed = canBePushed;
     }
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
@@ -2957,7 +2957,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         break;
     case 64:
         if (target)
-            iresult = target->triggerObject->core->field38;
+            iresult = target->triggerObject->core->propId;
         break;
     case 65:
         if (target) {
@@ -4484,7 +4484,7 @@ void BIFunc_AttachToSoldierEmptyHand(int** stack, void* object) {
         if (prop)
             DebugMsg("Prop %d has already been attached or destroyed. "
                      "Check with Designers for possible duplicate ID.\n",
-                     prop->triggerObject->core->field38);
+                     prop->triggerObject->core->propId);
     } else {
         if (!soldier->AttachObject((CStaticObject*)node, "rt_hand", arg)) {
             if (!soldier->AttachObject((CStaticObject*)node, "lt_hand", arg))
@@ -4550,7 +4550,7 @@ void BIFunc_GetPropById(int** stack, void*) {
     float best = 1000.0f;
     for (; user; user = user->m_next) {
         if (user->GetSceneNode() && user->GetSceneNode()->GetScriptObject() &&
-            id == user->GetSceneNode()->GetScriptObject()->triggerObject->core->field38) {
+            id == user->GetSceneNode()->GetScriptObject()->triggerObject->core->propId) {
             ISceneNode* node = user->GetSceneNode();
             BSObject* script = user->GetSceneNode()->GetScriptObject();
             if (script != self) {
@@ -4566,7 +4566,7 @@ void BIFunc_GetPropById(int** stack, void*) {
     if (!closest) {
         for (user = g_pTankList; user; user = user->m_next) {
             if (user->GetSceneNode() && user->GetSceneNode()->GetScriptObject() &&
-                id == user->GetSceneNode()->GetScriptObject()->triggerObject->core->field38) {
+                id == user->GetSceneNode()->GetScriptObject()->triggerObject->core->propId) {
                 ISceneNode* node = user->GetSceneNode();
                 BSObject* script = user->GetSceneNode()->GetScriptObject();
                 if (script != self) {
@@ -5436,18 +5436,18 @@ void BIFunc_SetAIObjectSharedDataPropVars(int** stack, void*) {
     data->field78 = core->field78;
     data->field7e = core->field7e >> 4;
     data->field76 = core->field76;
-    int a = core->field80 >> 4;
+    int a = core->sightDistance >> 4;
     int b = core->field88 >> 4;
     if (a > b)
-        data->field80or88 = a;
+        data->sightDistance = a;
     else
-        data->field80or88 = b;
+        data->sightDistance = b;
     data->field8a = core->field8a >> 4;
     data->weapon = core->weapons[0];
-    data->state = core->field84;
+    data->state = core->state;
     data->field7a = core->field7a;
-    if (data->field80or88 <= 0.001f)
-        data->field80or88 = 100.0f;
+    if (data->sightDistance <= 0.001f)
+        data->sightDistance = 100.0f;
     if (data->field8a <= 0.001f)
         data->field8a = 50.0f;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;

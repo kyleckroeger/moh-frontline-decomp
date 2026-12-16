@@ -12,45 +12,46 @@
 
 // A particle record's +0x88..+0xeb: propdat swaps the words one by one, the particle
 // system reads them as floats.
+// The particle system's parameters (BPDParticleSystemParams) as words, for the swap and the getters.
 struct BPDParticleWords {
-    int field88;
-    int field8c;
-    int field90;
-    int field94;
-    int field98;
-    int field9c;
-    int fielda0;
-    int fielda4;
-    int fielda8;
-    int fieldac;
-    int fieldb0;
-    int fieldb4;
-    int fieldb8;
-    int fieldbc;
-    int fieldc0;
-    int fieldc4;
-    int fieldc8;
-    int fieldcc;
-    int fieldd0;
-    int fieldd4;
-    int fieldd8;
-    int fielddc;
-    int fielde0;
-    int fielde4;
-    int fielde8;
+    int systemLifetime;
+    int seed;
+    int positionX;
+    int positionY;
+    int positionZ;
+    int positionRangeX;
+    int positionRangeY;
+    int positionRangeZ;
+    int velocityX;
+    int velocityY;
+    int velocityZ;
+    int velocityRangeX;
+    int velocityRangeY;
+    int velocityRangeZ;
+    int accelerationX;
+    int accelerationY;
+    int accelerationZ;
+    int size0cc;
+    int size0d0;
+    int size0d4;
+    int size0d8;
+    int size0dc;
+    int particleLifetime;
+    int rotation;
+    int rotationRate;
 };
 
 struct BPDParticleValues {
-    float field88;                     // non-zero: CreateObject creates no particle system
-    int field8c;
+    float systemLifetime;                     // non-zero: CreateObject creates no particle system
+    int seed;
     float extents[12];                 // the box corners, local to the record
     float velocity[3];                 // +0xc0
-    int fieldcc;
-    int fieldd0;
-    int fieldd4;
-    int fieldd8;
-    int fielddc;
-    int fielde0;
+    int size0cc;
+    int size0d0;
+    int size0d4;
+    int size0d8;
+    int size0dc;
+    int particleLifetime;
     float rotationSpeed[2];            // +0xe4
 };
 
@@ -92,9 +93,9 @@ struct MOH_particle_Struct {
     CColor color75;
     unsigned char renderType;          // +0x79
     CColor color7a;
-    unsigned char field7e;
-    unsigned char field7f;
-    unsigned char field80;
+    unsigned char endColorG;
+    unsigned char endColorB;
+    unsigned char endColorA;
     unsigned char unknown81[1];
     short emissionRate;                // +0x82
     short emissionDelay;
@@ -122,20 +123,20 @@ struct BPDHeader {
     int pathCount;
     GAME_PTR32(BPDPathFindingNode) nodes;
     int nodeCount;
-    GAME_PTR32(GAME_PTR32(void)) field20;  // particle shapes
-    int field24;
-    GAME_PTR32(void) field28;              // the trigger records
-    int field2c;
-    GAME_PTR32(MOH_particle_Struct) field30;
-    int field34;
-    GAME_PTR32(MOH_animatedLight_Struct) field38;
-    int field3c;
-    GAME_PTR32(BPDLightVolume) field40;
-    int field44;
+    GAME_PTR32(GAME_PTR32(void)) particleShapes;
+    int particleShapeCount;
+    GAME_PTR32(void) triggers;              // the trigger records (MOH_core_Struct)
+    int triggerCount;
+    GAME_PTR32(MOH_particle_Struct) particles;
+    int particleCount;
+    GAME_PTR32(MOH_animatedLight_Struct) animatedLights;
+    int animatedLightCount;
+    GAME_PTR32(BPDLightVolume) lightVolumes;
+    int lightVolumeCount;
     GAME_PTR32(BPDParticleTweaker) field48;
-    int field4c;
+    int tweakerCount48;
     GAME_PTR32(BPDParticleTweaker) field50;
-    int field54;
+    int tweakerCount50;
 };
 
 #endif

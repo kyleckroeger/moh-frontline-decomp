@@ -6,14 +6,14 @@
 
 struct BSScheduleRegistrationRecord_struct {
     BSObject* object;
-    int field04;
-    int field08;
-    int field0C;
-    int field10;
+    int uniqueID;
+    int argument0;
+    int argument1;
+    int argument2;
     BSScheduleRegistrationRecord_struct* next;
     BSScheduleRegistrationRecord_struct* prev;
-    bool field1C;
-    unsigned short field1E;
+    bool once;
+    unsigned short eventNumber;
 };
 
 
@@ -42,7 +42,7 @@ inline BSScheduleRegistrationRecord_struct* BSSchedule::Find(BSObject* object) {
 // reverse source order (Unregister(BSObject*) inlines the record version
 // defined above it), so the source lists them from the end of the image.
 // BSSchedule::Update, the first function in the image, comes last: every
-// m_field14 calls it runs up to m_field18 live records through the callback
+// m_period calls it runs up to m_maxPerUpdate live records through the callback
 // (each returning event data and a delay: a delayed timer event or an
 // immediate trigger, then dropping one-shot records) and frees records whose
 // object stamp has changed, resuming from where it stopped next time.
@@ -77,24 +77,24 @@ BSSchedule::BSSchedule() {
 BSSchedule::~BSSchedule() {
 }
 
-void BSSchedule::Init(BSScheduleCallback callback, int field18, int field14) {
+void BSSchedule::Init(BSScheduleCallback callback, int maxPerUpdate, int period) {
     m_callback = callback;
-    m_field18 = field18;
-    m_field14 = field14;
+    m_maxPerUpdate = maxPerUpdate;
+    m_period = period;
     m_head = 0;
     m_active = true;
     m_count = 0;
-    m_field10 = 0;
+    m_frame = 0;
 }
 
-void BSSchedule::Reset(BSScheduleCallback callback, int field18, int field14) {
+void BSSchedule::Reset(BSScheduleCallback callback, int maxPerUpdate, int period) {
     m_callback = callback;
-    m_field18 = field18;
-    m_field14 = field14;
+    m_maxPerUpdate = maxPerUpdate;
+    m_period = period;
     m_head = 0;
     m_active = true;
     m_count = 0;
-    m_field10 = 0;
+    m_frame = 0;
 }
 
 void BSSchedule::Shutdown() {
@@ -109,8 +109,8 @@ void BSSchedule::Shutdown() {
     m_head = 0;
 }
 
-BSScheduleRegistrationRecord_struct* BSSchedule::Register(BSObject* object, unsigned short field1E, bool field1C,
-                                                           int field08, int field0C, int field10) {
+BSScheduleRegistrationRecord_struct* BSSchedule::Register(BSObject* object, unsigned short eventNumber, bool once,
+                                                           int argument0, int argument1, int argument2) {
     bool found = true;
     BSScheduleRegistrationRecord_struct* record = Find(object);
 
@@ -120,12 +120,12 @@ BSScheduleRegistrationRecord_struct* BSSchedule::Register(BSObject* object, unsi
         g_FreeRecordList = record->next;
     }
     record->object = object;
-    record->field1E = field1E;
-    record->field08 = field08;
-    record->field0C = field0C;
-    record->field10 = field10;
-    record->field04 = object->uniqueID;
-    record->field1C = field1C;
+    record->eventNumber = eventNumber;
+    record->argument0 = argument0;
+    record->argument1 = argument1;
+    record->argument2 = argument2;
+    record->uniqueID = object->uniqueID;
+    record->once = once;
     if (found)
         return record;
     record->next = m_head;
@@ -165,27 +165,27 @@ void BSSchedule::Unregister(BSObject* object) {
 }
 
 void BSSchedule::Update() {
-    m_field10++;
-    if (m_field10 != m_field14)
+    m_frame++;
+    if (m_frame != m_period)
         return;
-    m_field10 = 0;
+    m_frame = 0;
     if (!m_head)
         return;
     BSScheduleRegistrationRecord_struct* record = m_head;
     int processed = 0;
     while (processed < m_count) {
-        if (record->field04 == record->object->uniqueID) {
-            if (++processed <= m_field18) {
+        if (record->uniqueID == record->object->uniqueID) {
+            if (++processed <= m_maxPerUpdate) {
                 BSScheduleRegistrationRecord_struct* current = record;
                 record = record->next;
                 int data;
                 int delay = 0;
-                if (m_callback(current->object, current->field08, current->field0C, current->field10, &data, &delay)) {
+                if (m_callback(current->object, current->argument0, current->argument1, current->argument2, &data, &delay)) {
                     if (delay)
-                        BSRegisterTimerEvent(delay, current->field1E, current->object, (void*)data, (ETimerReplaceMethod)1);
+                        BSRegisterTimerEvent(delay, current->eventNumber, current->object, (void*)data, (ETimerReplaceMethod)1);
                     else
-                        BSObjectTriggerEvent(current->object, current->field1E, (void*)data, 0, false);
-                    if (current->field1C)
+                        BSObjectTriggerEvent(current->object, current->eventNumber, (void*)data, 0, false);
+                    if (current->once)
                         Unregister(current);
                 }
             } else {

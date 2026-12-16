@@ -355,7 +355,7 @@ static void RestartGame() {
     name = "Moh2StubRelGC.elf";
     elf = LoadElf::Get();
     flag = g_Shell.m_complete != 0;
-    paused = g_Pause.m_flag95;
+    paused = g_Pause.m_quitGame;
     last = g_Shell.CheckIfThisIsTheLastLevelForTheMission();
     int reason;
     if (flag) {

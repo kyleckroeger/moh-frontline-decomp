@@ -246,11 +246,11 @@ void CThrownBullet::Init(EThrownBulletTypes type, ThrownBulletProperties_struct*
     m_collisionId = clsnId;
     m_resting = false;
     m_touched = false;
-    m_flag10 = false;
+    m_exploding = false;
     m_flag04 = false;
     m_warned = false;
     m_halted = false;
-    m_flag08 = !properties->bounces;
+    m_noExplosion = !properties->bounces;
     SetSubject(&m_light, (ISubject*)0, SECB_NullifyPointerOnMarked);
     m_effect = 0;
     m_impacts = 0;
@@ -427,7 +427,7 @@ void CThrownBullet::Destroy() {
 }
 
 void CThrownBullet::OnCollision(const CCollision& collision) {
-    if (m_halted || m_flag10)
+    if (m_halted || m_exploding)
         return;
     switch (m_type) {
     case 5:
@@ -456,7 +456,7 @@ void CThrownBullet::OnCollision(const CCollision& collision) {
             m_touched = true;
         }
         if (m_touched)
-            m_flag10 = !m_flag08;
+            m_exploding = !m_noExplosion;
         break;
     default:
         DebugMsg("WARNING: Unknown thrown bullet type in OnCollision.  Type %d\n", m_type);
@@ -493,7 +493,7 @@ void CThrownBullet::Penetrate(const CCollision& collision) {
     position.d.v[2] = current.d.v[2] + offset.d.v[2];
     m_tm.SetPos(position);
     m_touched = 0;
-    m_flag10 = 0;
+    m_exploding = 0;
 }
 
 void CThrownBullet::ConstrainVelocity() {
@@ -715,7 +715,7 @@ void CThrownBullet::CommitUpdate() {
     case 4:
     case 5:
     case 9:
-        if (m_life > 0.0f && (!m_flag10 || m_flag08)) {
+        if (m_life > 0.0f && (!m_exploding || m_noExplosion)) {
             ConstrainVelocity();
             m_position = m_tm.GetPos();
             m_launchVelocity = m_velocity;
@@ -724,7 +724,7 @@ void CThrownBullet::CommitUpdate() {
             m_resting = 0;
             m_touched = 0;
         } else {
-            if (!m_flag08) {
+            if (!m_noExplosion) {
                 CVector3 position = m_tm.GetRow(3);
                 CExplosion explosion(g_scene, position, m_properties->explosionRadius, 1.0f, GetDamage(),
                                      GetScriptBulletType(), GetFiredBy(), false);
@@ -763,7 +763,7 @@ void CThrownBullet::CommitUpdate() {
     case 2:
     case 8:
     case 10:
-        if (m_life > 0.0f && (!m_flag10 || m_flag08)) {
+        if (m_life > 0.0f && (!m_exploding || m_noExplosion)) {
             ConstrainVelocity();
             m_position = m_tm.GetPos();
             m_launchVelocity = m_velocity;
@@ -899,7 +899,7 @@ EScriptBulletType CThrownBullet::GetScriptBulletType() const {
 }
 
 void CThrownBullet::Explode() {
-    m_flag10 = !m_flag08;
+    m_exploding = !m_noExplosion;
 }
 
 void CThrownBullet::SetDetonationTime(float time) {
@@ -909,7 +909,7 @@ void CThrownBullet::SetDetonationTime(float time) {
 
 void CThrownBullet::HandleBulletCollision(CBullet* bullet, const CCollision&) {
     if (bullet->AsProjectile())
-        m_flag10 = !m_flag08;
+        m_exploding = !m_noExplosion;
 }
 
 void CThrownBullet::Halt() {
@@ -1028,9 +1028,9 @@ void CThrownBullet::CheckEnemies() {
 }
 
 void CThrownBullet::SomebodyCaughtYou() {
-    if (!m_flag10 && !m_halted) {
-        m_flag10 = 0;
-        m_flag08 = 1;
+    if (!m_exploding && !m_halted) {
+        m_exploding = 0;
+        m_noExplosion = 1;
         MarkForDestruction(0);
     }
 }

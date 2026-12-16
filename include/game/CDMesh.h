@@ -83,12 +83,12 @@ public:
     GAME_PTR32(char) m_jointNames;            // +0x4c: 16 bytes each
     GAME_PTR32(short) m_jointPositions;       // +0x50: three shorts each
     unsigned char unknown54[8];
-    unsigned long m_count5c;
-    GAME_PTR32(char) m_data60;                // positions, 6 bytes each
-    unsigned long m_count64;
-    GAME_PTR32(char) m_data68;                // normals, 6 bytes each
-    unsigned long m_count6c;
-    GAME_PTR32(char) m_data70;                // texture coordinates, 4 bytes each
+    unsigned long m_positionCount;
+    GAME_PTR32(char) m_positions;                // positions, 6 bytes each
+    unsigned long m_normalCount;
+    GAME_PTR32(char) m_normals;                // normals, 6 bytes each
+    unsigned long m_texCoordCount;
+    GAME_PTR32(char) m_texCoords;                // texture coordinates, 4 bytes each
 };
 
 #endif

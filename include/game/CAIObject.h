@@ -38,11 +38,11 @@ enum ECollisionTestDirection {};
 class CAIObjectParameters {
 public:
     CAIObjectParameters()
-        : m_unknown00(0.4f), m_unknown04(0.08726646f), m_trackPeriod(2.0f), m_trackSpread(2.0f), m_unknown14(20.0f),
+        : m_searchScale(0.4f), m_unknown04(0.08726646f), m_trackPeriod(2.0f), m_trackSpread(2.0f), m_unknown14(20.0f),
           m_sightDistance(30.0f), m_hearing(20.0f), m_moveMode(0), m_nextCheck(0.0f), m_state(0) {}
     ~CAIObjectParameters();
 
-    float m_unknown00;
+    float m_searchScale;
     float m_unknown04;
     float m_trackPeriod;
     float m_trackSpread;
@@ -204,8 +204,8 @@ public:
     float m_updateTime;                     // +0x00c: the global filter's time of the last update
     float m_targetTime;
     unsigned char m_team;                   // +0x014
-    unsigned char m_unknown015;             // copied to the second status variable
-    short m_unknown016;                     // from the BPD core record's field38
+    unsigned char m_kind;                   // 4 soldier, 5 player, 7 tank (AIFilter.cpp); the second status variable
+    short m_propId;                         // the trigger record's (MOH_core_Struct)
     CAIFilterRealVector3 m_position;        // +0x018
     CAIFilterRealPosition m_previousPosition;
     CAIFilterRealVector3 m_snapPosition;    // +0x038: where the object is put at once (a script's snap, a cover point)

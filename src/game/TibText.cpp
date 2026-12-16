@@ -46,8 +46,8 @@ struct TibTextGraphicDataT {
     long align;
     float color0[4];
     float color1[4];
-    float value34;
-    float value38;
+    float x;
+    float y;
     unsigned char unknown3c[4];
     float value40[3];
     short height;
@@ -134,7 +134,7 @@ void TibTextDraw(TibTextGraphicDataT* text) {
     screen.Zero();
     CVector3 point;
     point.Zero();
-    point.Set(text->value34, text->value38, 0.0f);
+    point.Set(text->x, text->y, 0.0f);
     g_matStack->Current().TransformPoint(screen, point);
     if (text->align == 16) {
         float left, top, width, height;
@@ -229,11 +229,11 @@ void TibTextProcessFnc(void* object, unsigned long action, unsigned long, UISPar
         break;
     }
     case 6:
-        text->value34 = *(float*)&params[0].value;
-        text->value38 = *(float*)&params[1].value;
+        text->x = *(float*)&params[0].value;
+        text->y = *(float*)&params[1].value;
         break;
     case 5:
-        text->value34 = *(float*)&params[0].value;
+        text->x = *(float*)&params[0].value;
         break;
     }
 }

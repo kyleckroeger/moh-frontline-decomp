@@ -43,7 +43,7 @@ public:
     float m_volume;
     float m_volumeFade;
     bool m_hideObjectives;                  // +0x94
-    bool m_flag95;
+    bool m_quitGame;
     char m_controller;
 };
 

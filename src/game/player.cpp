@@ -2950,10 +2950,10 @@ void CPlayerObject::SetFallingDamageState(bool state) {
 void CPlayerObject::FireMyWeapon(float power) {
     if (CurrentPlayerWeapon()) {
         CPlayerWeaponObject* weapon = CurrentPlayerWeapon();
-        float value3190 = weapon->m_value3190;
-        float value318c = weapon->m_value318c;
-        m_recoilPitch += value3190;
-        m_recoilYaw += value318c;
+        float recoilPitch = weapon->m_recoilPitch;
+        float recoilYaw = weapon->m_recoilYaw;
+        m_recoilPitch += recoilPitch;
+        m_recoilYaw += recoilYaw;
     }
     int type = CurrentWeapon()->m_type;
     if (type == 33 || type == 34) {

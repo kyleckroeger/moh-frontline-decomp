@@ -34,7 +34,7 @@ public:
     unsigned long m_texObj[8];
     unsigned long m_tlutObj[3];
 #endif
-    int m_value34;
+    int m_hasPalette;
     unsigned char unknown38[4];
     int m_width : 10;
     int m_height : 10;

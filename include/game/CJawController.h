@@ -4,8 +4,9 @@
 // From the original: no table; the constructor, SetMotionType and Update, all out of line
 // (jaw_controller.cpp). Member functions and EJawType from the mangled names.
 //
-// Inferred, not in any mangled name: the data members (jaw_controller.cpp's, named by offset: the motion's
-// timing and amplitude values, the jaw value range at +0x1c/+0x20). 0x40 bytes.
+// Inferred, not in any mangled name: the data members, from Update (jaw_controller.cpp): a cycle's time left counts down through an opening (from
+// m_openStart) and a closing (from m_closeStart); a run of cycles ends in a rest. The weight and the two targets are what the soldier and
+// the player model pass to the head's SetBlendTargetWeight. Times in seconds. 0x40 bytes.
 #ifndef GAME_CJAWCONTROLLER_H
 #define GAME_CJAWCONTROLLER_H
 
@@ -17,22 +18,22 @@ public:
     void SetMotionType(EJawType);
     void Update(int);
 
-    float m_value00;
-    float m_value04;
-    float m_value08;
-    float m_value0c;
-    float m_value10;
-    int m_value14;
-    int m_value18;
-    float m_value1c;
-    float m_value20;
-    int m_value24;
-    int m_value28;
-    float m_value2c;
-    float m_value30;
-    float m_value34;
-    int m_value38;
-    int m_value3c;
+    float m_closeStart;                     // the time left when the mouth starts to close
+    float m_openStart;
+    float m_openTime;                       // +0x08: how long it opens, closes and waits before the next
+    float m_closeTime;
+    float m_pauseTime;
+    int m_cyclesLeft;
+    int m_cycles;
+    float m_lowWeight;
+    float m_highWeight;
+    int m_previousTarget;                   // +0x24: a blend target of the head, or -1
+    int m_target;
+    float m_timeLeft;
+    float m_weight;
+    float m_restTime;
+    int m_resting;                          // +0x38: no motion until the time left runs out
+    int m_type;
 };
 
 #endif

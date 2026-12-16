@@ -37,9 +37,6 @@ namespace std {
 
 #include "game/CVector3.h"
 
-
-
-
 #include "game/IVolume.h"
 
 
@@ -106,7 +103,7 @@ void CCharacterShadow::Draw(CDrawContext& context) {
     float distance = sqrtf(dx * dx + dy * dy + dz * dz);
     if (distance >= g_FadeDistance)
         return;
-    m_value6C = m_alpha * (g_ShadowAlpha * (1.0f - distance / g_FadeDistance));
+    m_drawAlpha = m_alpha * (g_ShadowAlpha * (1.0f - distance / g_FadeDistance));
     float bottom = m_box.m_halfHeight;
     m_box.SetWidth(g_ShadowScale * m_box.GetWidth());
     m_box.SetDepth(g_ShadowScale * m_box.GetDepth());
@@ -117,7 +114,7 @@ void CCharacterShadow::Draw(CDrawContext& context) {
     if (delta > g_zDeltaMax)
         return;
     if (delta > g_zDeltaMin)
-        m_value6C *= (g_zDeltaMax - delta) / (g_zDeltaMax - g_zDeltaMin);
+        m_drawAlpha *= (g_zDeltaMax - delta) / (g_zDeltaMax - g_zDeltaMin);
     if (m_box.TestVisibility(context)) {
         dwi::fast_vec<CCharacterShadow*>* list = context.m_shadows;
         list->m_data[list->m_size++] = this;
@@ -131,7 +128,7 @@ CCharacterShadow::CCharacterShadow() {
     m_drawEnabled = true;
     m_owner = 0;
     m_alpha = 1.0f;
-    m_value6C = 0.0f;
+    m_drawAlpha = 0.0f;
     if (!g_pImageData) {
         g_pImageData = TLT_LoadFileFromLevelBigFile(TLT_RESOURCE_DATA(TLTSettingsResource, TLT_FindNextResourceByType((TLTResourceID)11, 0))->shadowImage.value, 0);
         LevelFileContentsStruct_* resource = TLT_FindNextResourceByType((TLTResourceID)13, 0);

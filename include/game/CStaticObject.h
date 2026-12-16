@@ -167,8 +167,8 @@ public:
     CQuaternion m_animRotation;
     CQuaternion m_scriptRotation;
     CQuaternion m_nextRotation;
-    float m_value1b0;
-    float m_value1b4;
+    float m_scriptScaleRate;
+    float m_scriptScale;
     float m_moveTime;
     float m_turnTime;
     float m_valueTime;

@@ -26,7 +26,7 @@ bool CAIPlayerObject::IsCrouching() const {
 void CAIPlayerObject::Init() {
     CAIObject::Init();
     m_status.m_values[0] = 15.0f * (m_health / m_maxHealth) + 0.999f;
-    m_status.m_values[1] = m_unknown015;
+    m_status.m_values[1] = m_kind;
     m_status.m_values[2] = m_parameters.m_unknown24;
     m_status.m_values[3] = 4;
     m_status.m_values[4] = 1;

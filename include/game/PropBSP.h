@@ -25,12 +25,12 @@
 struct PBSPHeader {
     unsigned char unknown00[32];
     int field20;
-    int field24;  // the root node's offset
+    int rootOffset;  // the root node's offset
 };
 
 struct _PropBSPLeaf {
     unsigned int triggerCount;  // +0x00: entries in `triggers`
-    unsigned short field04;     // entries in the +0x24 list
+    unsigned short waypointCount; // entries in `waypoints`
     unsigned short coverCount;  // +0x06: entries in `covers`
     unsigned short pairCount;   // +0x08: entries in the +0x1c list (pairs of shorts)
     unsigned short field0a;     // entries in the +0x2c list
@@ -40,7 +40,7 @@ struct _PropBSPLeaf {
     float maxY;
     int pairs;                                // +0x1c: 32-bit address
     GAME_PTR32(unsigned short) triggers;      // +0x20: trigger indices
-    int field24;                              // +0x24: 32-bit address
+    int waypoints;                            // trigger indices (WaypointAt, AIFilter.cpp); +0x24: 32-bit address
     GAME_PTR32(unsigned short) covers;        // +0x28: cover-point indices
     int field2c;                              // +0x2c: 32-bit address
 };

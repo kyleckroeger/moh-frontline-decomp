@@ -190,7 +190,7 @@ extern bool g_takenPlayerStarts[15];
 
 inline void EndianSwap(_PropBSPLeaf& value) {
     ChangeEndian(value.triggerCount);
-    ChangeEndian(value.field04);
+    ChangeEndian(value.waypointCount);
     ChangeEndian(value.coverCount);
     ChangeEndian(value.pairCount);
     ChangeEndian(value.field0a);
@@ -200,7 +200,7 @@ inline void EndianSwap(_PropBSPLeaf& value) {
     ChangeEndian(*reinterpret_cast<int*>(&value.maxY));
     ChangeEndian(value.pairs);
     ChangeEndian(*reinterpret_cast<int*>(&value.triggers));
-    ChangeEndian(value.field24);
+    ChangeEndian(value.waypoints);
     ChangeEndian(*reinterpret_cast<int*>(&value.covers));
     ChangeEndian(value.field2c);
 }
@@ -279,20 +279,20 @@ inline void EndianSwap(BPDHeader& value) {
     ChangeEndian(value.pathCount);
     ChangeEndian(value.nodes);
     ChangeEndian(value.nodeCount);
-    ChangeEndian(value.field20);
-    ChangeEndian(value.field24);
-    ChangeEndian(value.field28);
-    ChangeEndian(value.field2c);
-    ChangeEndian(value.field30);
-    ChangeEndian(value.field34);
-    ChangeEndian(value.field38);
-    ChangeEndian(value.field3c);
-    ChangeEndian(value.field40);
-    ChangeEndian(value.field44);
+    ChangeEndian(value.particleShapes);
+    ChangeEndian(value.particleShapeCount);
+    ChangeEndian(value.triggers);
+    ChangeEndian(value.triggerCount);
+    ChangeEndian(value.particles);
+    ChangeEndian(value.particleCount);
+    ChangeEndian(value.animatedLights);
+    ChangeEndian(value.animatedLightCount);
+    ChangeEndian(value.lightVolumes);
+    ChangeEndian(value.lightVolumeCount);
     ChangeEndian(value.field48);
-    ChangeEndian(value.field4c);
+    ChangeEndian(value.tweakerCount48);
     ChangeEndian(value.field50);
-    ChangeEndian(value.field54);
+    ChangeEndian(value.tweakerCount50);
 }
 
 void EndianSwap(MOH_core_Struct& value);
@@ -334,15 +334,15 @@ static inline void InitTriggers() {
     for (i = 0, trigger = g_pTriggerObjects; i < g_pNumTriggers; i++, trigger++) {
         trigger->flags = 0;
         if (trigger->core->type != 0) {
-            if (trigger->core->field40) {
-                CreateBSObject(trigger->core->field40, &trigger->bsObject, 0, trigger, 0);
+            if (trigger->core->triggerScriptName) {
+                CreateBSObject(trigger->core->triggerScriptName, &trigger->bsObject, 0, trigger, 0);
                 BSObjectTriggerEvent(trigger->bsObject, 44, 0, 0, true);
             } else {
                 trigger->bsObject = 0;
             }
-            if (trigger->core->type == 9 && trigger->core->field40 == 0)
+            if (trigger->core->type == 9 && trigger->core->triggerScriptName == 0)
                 CParticleSystem::Create(trigger->core);
-            if (trigger->core->type == 14 && trigger->core->field40 == 0)
+            if (trigger->core->type == 14 && trigger->core->triggerScriptName == 0)
                 CLight::Create(trigger->core);
         }
     }
@@ -413,31 +413,31 @@ void EndianSwap(MOH_particle_Struct& value) {
     EndianSwap(value.core);
     ChangeEndian(value.emissionRate);
     ChangeEndian(value.emissionDelay);
-    ChangeEndian(value.params.words.field88);
-    ChangeEndian(value.params.words.field8c);
-    ChangeEndian(value.params.words.field90);
-    ChangeEndian(value.params.words.field94);
-    ChangeEndian(value.params.words.field98);
-    ChangeEndian(value.params.words.field9c);
-    ChangeEndian(value.params.words.fielda0);
-    ChangeEndian(value.params.words.fielda4);
-    ChangeEndian(value.params.words.fielda8);
-    ChangeEndian(value.params.words.fieldac);
-    ChangeEndian(value.params.words.fieldb0);
-    ChangeEndian(value.params.words.fieldb4);
-    ChangeEndian(value.params.words.fieldb8);
-    ChangeEndian(value.params.words.fieldbc);
-    ChangeEndian(value.params.words.fieldc0);
-    ChangeEndian(value.params.words.fieldc4);
-    ChangeEndian(value.params.words.fieldc8);
-    ChangeEndian(value.params.words.fieldcc);
-    ChangeEndian(value.params.words.fieldd0);
-    ChangeEndian(value.params.words.fieldd4);
-    ChangeEndian(value.params.words.fieldd8);
-    ChangeEndian(value.params.words.fielddc);
-    ChangeEndian(value.params.words.fielde0);
-    ChangeEndian(value.params.words.fielde4);
-    ChangeEndian(value.params.words.fielde8);
+    ChangeEndian(value.params.words.systemLifetime);
+    ChangeEndian(value.params.words.seed);
+    ChangeEndian(value.params.words.positionX);
+    ChangeEndian(value.params.words.positionY);
+    ChangeEndian(value.params.words.positionZ);
+    ChangeEndian(value.params.words.positionRangeX);
+    ChangeEndian(value.params.words.positionRangeY);
+    ChangeEndian(value.params.words.positionRangeZ);
+    ChangeEndian(value.params.words.velocityX);
+    ChangeEndian(value.params.words.velocityY);
+    ChangeEndian(value.params.words.velocityZ);
+    ChangeEndian(value.params.words.velocityRangeX);
+    ChangeEndian(value.params.words.velocityRangeY);
+    ChangeEndian(value.params.words.velocityRangeZ);
+    ChangeEndian(value.params.words.accelerationX);
+    ChangeEndian(value.params.words.accelerationY);
+    ChangeEndian(value.params.words.accelerationZ);
+    ChangeEndian(value.params.words.size0cc);
+    ChangeEndian(value.params.words.size0d0);
+    ChangeEndian(value.params.words.size0d4);
+    ChangeEndian(value.params.words.size0d8);
+    ChangeEndian(value.params.words.size0dc);
+    ChangeEndian(value.params.words.particleLifetime);
+    ChangeEndian(value.params.words.rotation);
+    ChangeEndian(value.params.words.rotationRate);
     ChangeEndian(value.shape);
 }
 
@@ -450,9 +450,9 @@ void EndianSwap(MOH_mechanicEnvMod_Struct& value) {
 void EndianSwap(MOH_enemy_Struct& value) {
     EndianSwap(value.core);
     ChangeEndian(value.field7e);
-    ChangeEndian(value.field80);
-    ChangeEndian(value.field82);
-    ChangeEndian(value.field84);
+    ChangeEndian(value.sightDistance);
+    ChangeEndian(value.hearing);
+    ChangeEndian(value.state);
     ChangeEndian(value.field86);
     ChangeEndian(value.field88);
     ChangeEndian(value.field8a);
@@ -479,10 +479,10 @@ void EndianSwap(MOH_core_Struct& value) {
     ChangeEndian(value.size[1]);
     ChangeEndian(value.size[2]);
     ChangeEndian(value.field36);
-    ChangeEndian(value.field38);
+    ChangeEndian(value.propId);
     ChangeEndian(value.field3a);
     ChangeEndian(value.field3c);
-    ChangeEndian(value.field40);
+    ChangeEndian(value.triggerScriptName);
     ChangeEndian(value.properties);
     ChangeEndian(value.crc);
     ChangeEndian(value.scriptName);
@@ -496,17 +496,17 @@ void EndianSwap(MOH_core_Struct& value) {
 }
 
 void EndianSwap(xyzProperty_Struct& value) {
-    ChangeEndian(value.field00);
-    ChangeEndian(value.field04);
+    ChangeEndian(value.id);
+    ChangeEndian(value.recordSize);
     ChangeEndian(value.field08);
-    ChangeEndian(value.field0c);
-    ChangeEndian(value.field10);
-    ChangeEndian(value.field14);
-    ChangeEndian(value.field18);
-    ChangeEndian(value.field1c);
-    ChangeEndian(value.field20);
-    ChangeEndian(value.field24);
-    ChangeEndian(value.field28);
+    ChangeEndian(value.type);
+    ChangeEndian(value.positionX);
+    ChangeEndian(value.positionY);
+    ChangeEndian(value.positionZ);
+    ChangeEndian(value.rotationW);
+    ChangeEndian(value.rotationX);
+    ChangeEndian(value.rotationY);
+    ChangeEndian(value.rotationZ);
 }
 
 int SearchForClosestMachineGun(ISceneNode* node, float maxDistance) {
@@ -630,13 +630,13 @@ void PatchUpPropBSPTreeLeaf(char* base, _PropBSPLeaf* leaf) {
     } else {
         leaf->pairs = GAME_ADDR32(&leaf->pairs);
     }
-    offset = leaf->field24;
-    if (leaf->field04) {
-        leaf->field24 = GAME_ADDR32(base) + offset;
-        for (int i = 0; i < leaf->field04; i++)
-            ChangeEndian(GAME_FROM_ADDR32(short, leaf->field24)[i]);
+    offset = leaf->waypoints;
+    if (leaf->waypointCount) {
+        leaf->waypoints = GAME_ADDR32(base) + offset;
+        for (int i = 0; i < leaf->waypointCount; i++)
+            ChangeEndian(GAME_FROM_ADDR32(short, leaf->waypoints)[i]);
     } else {
-        leaf->field24 = GAME_ADDR32(&leaf->field24);
+        leaf->waypoints = GAME_ADDR32(&leaf->waypoints);
     }
 }
 
@@ -659,9 +659,9 @@ void LoadPropBSPTree(char* name, bool swapped) {
     g_pPBSPHeader = header;
     if (!swapped) {
         ChangeEndian(header->field20);
-        ChangeEndian(header->field24);
+        ChangeEndian(header->rootOffset);
     }
-    g_pPBSPHead = reinterpret_cast<_PropBSPNode*>(reinterpret_cast<char*>(header) + g_pPBSPHeader->field24);
+    g_pPBSPHead = reinterpret_cast<_PropBSPNode*>(reinterpret_cast<char*>(header) + g_pPBSPHeader->rootOffset);
     if (!swapped)
         PatchUpPropBSPTreeNode(reinterpret_cast<char*>(header), g_pPBSPHead);
 }
@@ -674,7 +674,7 @@ void FindPlayerStartTriggerAndCreatePlayer(bool useAlternate, int player) {
         MOH_core_Struct* core = trigger->core;
         if (core->type == 2) {
             if (!start && core->crc == 0x271BD574) {
-                if (g_bInMultiplayerMode && core->field38 != player)
+                if (g_bInMultiplayerMode && core->propId != player)
                     continue;
                 start = trigger;
                 if (!useAlternate)
@@ -760,8 +760,8 @@ void PatchUpCore(MOH_core_Struct* core) {
         core->deactivate = GAME_FROM_ADDR32(BPDMessageList, GAME_ADDR32(core) + GAME_ADDR32(core->deactivate));
         EndianSwapList((unsigned long*)(BPDMessageList*)core->deactivate);
     }
-    if (core->field40)
-        core->field40 = GAME_FROM_ADDR32(char, GAME_ADDR32(core) + GAME_ADDR32(core->field40));
+    if (core->triggerScriptName)
+        core->triggerScriptName = GAME_FROM_ADDR32(char, GAME_ADDR32(core) + GAME_ADDR32(core->triggerScriptName));
     if (core->scriptName)
         core->scriptName = GAME_FROM_ADDR32(char, GAME_ADDR32(core) + GAME_ADDR32(core->scriptName));
     if (core->field54)
@@ -782,37 +782,37 @@ template <class T> inline void PatchUpAnimatedLightArrays(T* light, int base) {
 }
 
 int PatchUpAllPropertyData(BPDHeader* header) {
-    offsetPtr(header->field28, GAME_ADDR32(header));
+    offsetPtr(header->triggers, GAME_ADDR32(header));
     TriggerObject_struct* trigger = g_pTriggerObjects;
-    char* start = (char*)GAME_FROM_ADDR32(void, GAME_ADDR32(header->field28));
-    unsigned int count = header->field2c;
+    char* start = (char*)GAME_FROM_ADDR32(void, GAME_ADDR32(header->triggers));
+    unsigned int count = header->triggerCount;
     char* cursor = start;
     int base = GAME_ADDR32(header);
-    if (header->field24) {
-        offsetPtr(header->field20, GAME_ADDR32(header));
-        for (int i = 0; i < header->field24; i++) {
-            ChangeEndian(header->field20[i]);
-            offsetPtr(header->field20[i], base);
-            CParticleSystem::Register(GAME_FROM_ADDR32(ShapeFile, GAME_ADDR32(header->field20[i])));
+    if (header->particleShapeCount) {
+        offsetPtr(header->particleShapes, GAME_ADDR32(header));
+        for (int i = 0; i < header->particleShapeCount; i++) {
+            ChangeEndian(header->particleShapes[i]);
+            offsetPtr(header->particleShapes[i], base);
+            CParticleSystem::Register(GAME_FROM_ADDR32(ShapeFile, GAME_ADDR32(header->particleShapes[i])));
         }
     }
-    if (header->field30) {
-        MOH_particle_Struct* particle = header->field30;
+    if (header->particles) {
+        MOH_particle_Struct* particle = header->particles;
         offsetPtr(particle, GAME_ADDR32(header));
-        for (int i = 0; i < header->field34; i++) {
+        for (int i = 0; i < header->particleCount; i++) {
             EndianSwap(*(xyzProperty_Struct*)particle);
             EndianSwap(*particle);
             offsetPtr(particle->shape, base);
             particle++;
         }
-        char* data = (char*)(MOH_particle_Struct*)header->field30;
+        char* data = (char*)(MOH_particle_Struct*)header->particles;
         offsetPtr(data, GAME_ADDR32(header));
-        CParticleSystem::Register(data, header->field34);
+        CParticleSystem::Register(data, header->particleCount);
     }
-    if (header->field38) {
-        MOH_animatedLight_Struct* light = header->field38;
+    if (header->animatedLights) {
+        MOH_animatedLight_Struct* light = header->animatedLights;
         offsetPtr(light, GAME_ADDR32(header));
-        for (int i = 0; i < header->field3c; i++) {
+        for (int i = 0; i < header->animatedLightCount; i++) {
             EndianSwap(*(xyzProperty_Struct*)light);
             EndianSwap(*light);
             offsetPtr(light->colors.words, base);
@@ -821,29 +821,29 @@ int PatchUpAllPropertyData(BPDHeader* header) {
                 EndianSwap(light->intensities[j], true);
             light++;
         }
-        char* data = (char*)(MOH_animatedLight_Struct*)header->field38;
+        char* data = (char*)(MOH_animatedLight_Struct*)header->animatedLights;
         offsetPtr(data, GAME_ADDR32(header));
-        CLight::Register(data, header->field3c);
+        CLight::Register(data, header->animatedLightCount);
     }
-    if (header->field40) {
-        offsetPtr(header->field40, GAME_ADDR32(header));
-        for (int i = 0; i < header->field44; i++) {
-            EndianSwap(header->field40[i]);
-            if (header->field40[i].planeCount > 0) {
-                offsetPtr(header->field40[i].planes, base);
-                for (int j = 0; j < header->field40[i].planeCount; j++)
-                    EndianSwap(header->field40[i].planes[j]);
+    if (header->lightVolumes) {
+        offsetPtr(header->lightVolumes, GAME_ADDR32(header));
+        for (int i = 0; i < header->lightVolumeCount; i++) {
+            EndianSwap(header->lightVolumes[i]);
+            if (header->lightVolumes[i].planeCount > 0) {
+                offsetPtr(header->lightVolumes[i].planes, base);
+                for (int j = 0; j < header->lightVolumes[i].planeCount; j++)
+                    EndianSwap(header->lightVolumes[i].planes[j]);
             }
-            if (header->field40[i].lightCount > 0) {
-                offsetPtr(header->field40[i].lights, base);
-                for (int j = 0; j < header->field40[i].lightCount; j++)
-                    EndianSwap(header->field40[i].lights[j]);
+            if (header->lightVolumes[i].lightCount > 0) {
+                offsetPtr(header->lightVolumes[i].lights, base);
+                for (int j = 0; j < header->lightVolumes[i].lightCount; j++)
+                    EndianSwap(header->lightVolumes[i].lights[j]);
             }
         }
     }
     if (header->field48) {
         offsetPtr(header->field48, GAME_ADDR32(header));
-        for (int i = 0; i < header->field4c; i++) {
+        for (int i = 0; i < header->tweakerCount48; i++) {
             EndianSwap(header->field48[i]);
             if (header->field48[i].field00)
                 offsetPtr(header->field48[i].field00, base);
@@ -853,7 +853,7 @@ int PatchUpAllPropertyData(BPDHeader* header) {
     }
     if (header->field50) {
         offsetPtr(header->field50, GAME_ADDR32(header));
-        for (int i = 0; i < header->field54; i++) {
+        for (int i = 0; i < header->tweakerCount50; i++) {
             EndianSwap(header->field50[i]);
             if (header->field50[i].field00)
                 offsetPtr(header->field50[i].field00, base);
@@ -870,7 +870,7 @@ int PatchUpAllPropertyData(BPDHeader* header) {
         trigger->core = (MOH_core_Struct*)cursor;
         EndianSwap(*(xyzProperty_Struct*)trigger->core);
         bool handled = false;
-        switch (((xyzProperty_Struct*)trigger->core)->field00) {
+        switch (((xyzProperty_Struct*)trigger->core)->id) {
         case 0x19fcee8c:
             break;
         case (int)0xb6f8df6e:
@@ -966,7 +966,7 @@ int PatchUpAllPropertyData(BPDHeader* header) {
                 break;
             }
         }
-        cursor += ((xyzProperty_Struct*)trigger->core)->field04;
+        cursor += ((xyzProperty_Struct*)trigger->core)->recordSize;
     }
     return cursor - start;
 }
@@ -976,12 +976,12 @@ void LoadPropertyData(char* name, bool reload) {
         int size;
         g_pBPDHeader = static_cast<BPDHeader*>(TLT_LoadFileFromLevelBigFile(name, &size));
         EndianSwap(*g_pBPDHeader);
-        g_pNumTriggers = g_pBPDHeader->field2c;
+        g_pNumTriggers = g_pBPDHeader->triggerCount;
         PatchUpAllPropertyData(g_pBPDHeader);
         g_aigAIFilterGlobalObject.CreateSplinePathManager(g_pBPDHeader, g_pBPDHeader->paths, g_pBPDHeader->pathCount);
         g_aigAIFilterGlobalObject.CreateAStarPathNodeList(g_pBPDHeader, g_pBPDHeader->nodes, g_pBPDHeader->nodeCount);
-        g_pRawPropertyData = g_pBPDHeader->field28;
-        g_pLightVolumes = g_pBPDHeader->field40;
+        g_pRawPropertyData = g_pBPDHeader->triggers;
+        g_pLightVolumes = g_pBPDHeader->lightVolumes;
     } else {
         g_aigAIFilterGlobalObject.ResetSplinePathManager(g_pBPDHeader, g_pBPDHeader->paths, g_pBPDHeader->pathCount);
     }

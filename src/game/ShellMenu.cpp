@@ -594,7 +594,7 @@ CShellMenu::CShellMenu() {
     m_medals.m_medal6 = 0;
     m_lastShotsFired = 0;
     m_flag6568 = 0;
-    m_flag6569 = 0;
+    m_turnedOff = 0;
     m_flag218_08 = 0;
     m_finalMission = 0;
     memset(m_moviesUnlocked, 0, sizeof(m_moviesUnlocked));
@@ -660,7 +660,7 @@ void CShellMenu::ResetShell() {
     m_lastShotsFired = 0;
     m_flag218_08 = 0;
     m_finalMission = 0;
-    m_flag6569 = 0;
+    m_turnedOff = 0;
     memset(m_moviesUnlocked, 0, sizeof(m_moviesUnlocked));
     memset(m_extrasUnlocked, 0, sizeof(m_extrasUnlocked));
     ResetPlayers();
@@ -879,7 +879,7 @@ bool CShellMenu::bIsShellOn() {
 
 void CShellMenu::TurnShellOff() {
     FadeTheVolume(0);
-    m_flag6569 = true;
+    m_turnedOff = true;
     if (pSoundStream) {
         pSoundStream->PurgeQueue();
         g_soundStreamRequest = -1;

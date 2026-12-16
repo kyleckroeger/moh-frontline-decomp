@@ -119,12 +119,12 @@ extern "C" int AnimSeqStart(AnimSeqAnimInfo_t* info, AnimSeqFrameList_t* list) {
     if (info->rate <= 0.0f)
         info->rate = 1.0f;
     info->frames = 0xffff;
-    info->value1C = 0;
+    info->framesParsed = 0;
     info->life = 0.0f;
     info->time = info->rate;
     info->position = 0;
-    info->flag1F = 0;
-    info->flag1E = 0;
+    info->loopDepth = 0;
+    info->flags = 0;
     info->frame0 = _ParseForFrame(info, 0.0f, 0);
     info->frame1 = _ParseForFrame(info, 0.0f, 0);
     info->lerp = 0.0f;
@@ -143,12 +143,12 @@ static void _AnimSeqParseToEnd(AnimSeqAnimInfo_t* info, AnimSeqFrameList_t* list
     if (info->rate <= 0.0f)
         info->rate = 1.0f;
     info->frames = 0xffff;
-    info->value1C = 0;
+    info->framesParsed = 0;
     info->life = 0.0f;
     info->time = info->rate;
     info->position = 0;
-    info->flag1F = 0;
-    info->flag1E = 0;
+    info->loopDepth = 0;
+    info->flags = 0;
     info->frame0 = _ParseForFrame(info, 0.0f, 1);
     info->frame1 = _ParseForFrame(info, 0.0f, 1);
     info->lerp = 0.0f;
@@ -167,7 +167,7 @@ static void _AnimSeqParseToEnd(AnimSeqAnimInfo_t* info, AnimSeqFrameList_t* list
                     info->life -= info->time;
                 case 0xc001:
                     if (info->frames == 0xffff)
-                        info->frames = info->value1C;
+                        info->frames = info->framesParsed;
                     done = true;
                     break;
                 case 0xc002:
@@ -187,7 +187,7 @@ static void _AnimSeqParseToEnd(AnimSeqAnimInfo_t* info, AnimSeqFrameList_t* list
             }
         } else {
             info->life += info->time;
-            info->value1C++;
+            info->framesParsed++;
         }
     }
 }
@@ -204,14 +204,14 @@ static unsigned short _ParseForFrame(AnimSeqAnimInfo_t* info, float time, unsign
                 case 0xc000:
                 case 0xc001:
                     if (info->frames == 0xffff)
-                        info->frames = info->value1C;
+                        info->frames = info->framesParsed;
                     done = true;
                     break;
                 case 0xc002:
-                    info->flag1F++;
-                    info->loops[info->flag1F - 1].position = info->position;
-                    info->loops[info->flag1F - 1].count = 0;
-                    info->loops[info->flag1F - 1].life = info->life + time;
+                    info->loopDepth++;
+                    info->loops[info->loopDepth - 1].position = info->position;
+                    info->loops[info->loopDepth - 1].count = 0;
+                    info->loops[info->loopDepth - 1].life = info->life + time;
                     break;
                 case 0xc003: {
                     unsigned int word = info->list->opcodes[info->position];
@@ -225,16 +225,16 @@ static unsigned short _ParseForFrame(AnimSeqAnimInfo_t* info, float time, unsign
                         info->position++;
                     }
                     unsigned short count = value;
-                    if (info->loops[info->flag1F - 1].count == 0)
-                        info->loops[info->flag1F - 1].count = count;
+                    if (info->loops[info->loopDepth - 1].count == 0)
+                        info->loops[info->loopDepth - 1].count = count;
                     else
-                        info->loops[info->flag1F - 1].count--;
-                    if (info->loops[info->flag1F - 1].count != 0) {
-                        info->position = info->loops[info->flag1F - 1].position;
+                        info->loops[info->loopDepth - 1].count--;
+                    if (info->loops[info->loopDepth - 1].count != 0) {
+                        info->position = info->loops[info->loopDepth - 1].position;
                         time = 0.0f;
-                        info->life = info->loops[info->flag1F - 1].life;
+                        info->life = info->loops[info->loopDepth - 1].life;
                     } else {
-                        info->flag1F--;
+                        info->loopDepth--;
                     }
                     break;
                 }
@@ -253,12 +253,12 @@ static unsigned short _ParseForFrame(AnimSeqAnimInfo_t* info, float time, unsign
                     break;
                 }
                 case 0xc005:
-                    info->flag1E |= 1;
-                    info->flag1E |= 8;
+                    info->flags |= 1;
+                    info->flags |= 8;
                     break;
                 case 0xc006:
-                    info->flag1E |= 4;
-                    info->flag1E |= 32;
+                    info->flags |= 4;
+                    info->flags |= 32;
                     break;
                 default:
                     if ((op & 0xe000) == 0xe000 && (op & 0x1000) == 0x1000)
@@ -276,7 +276,7 @@ static unsigned short _ParseForFrame(AnimSeqAnimInfo_t* info, float time, unsign
                     info->position++;
             }
         } else {
-            info->value1C++;
+            info->framesParsed++;
             frame = op;
             done = true;
         }

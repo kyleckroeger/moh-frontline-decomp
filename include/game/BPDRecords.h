@@ -10,7 +10,8 @@
 //
 // The trigger records (header +0x28) each start with a MOH_core_Struct; the record type
 // follows from the core's type and name hash. Record names are the game's (MOH_*_Struct,
-// from the _LoadPropertyData overloads); field names are inferred.
+// from the _LoadPropertyData overloads); field names are inferred from use;
+// a fieldNN is one only the property getters (bsmachin.cpp) read.
 #ifndef GAME_BPDRECORDS_H
 #define GAME_BPDRECORDS_H
 
@@ -36,7 +37,7 @@ union BPDCoreState {
 // Every trigger record starts with this core (0x70 bytes).
 struct MOH_core_Struct {
     int id;                            // the record class hash (propdat switches on it)
-    unsigned long field04;
+    unsigned long recordSize;          // +0x04: to the next trigger record (propdat)
     unsigned char unknown08[4];
     int type;                          // +0x0c record type (2 player start, 5 machine-gun waypoint, ...)
     float position[3];
@@ -47,11 +48,12 @@ struct MOH_core_Struct {
                                        // mounted gun's bit 1: it has its own weapon (player_mmg)
     BPDCoreState state;                // +0x35
     short field36;
-    short field38;
+    short propId;                      // +0x38: the "ID" of bsbifunc.cpp's duplicate message; a player start's
+                                       // player number in multiplayer
     short field3a;
     short field3c;
     unsigned char unknown3e[2];
-    GAME_PTR32(char) field40;          // trigger script name (CreateBSObject in propdat)
+    GAME_PTR32(char) triggerScriptName; // +0x40 (CreateBSObject in propdat)
     GAME_PTR32(unsigned long) properties; // +0x44 counted list: the count, then (key << 16) | value
                                        // words (message groups in bsmessage, the sound type
                                        // and bank in bsbifunc.cpp)
@@ -209,9 +211,9 @@ struct MOH_enemy_Struct {              // type 3: soldiers (objcreate.cpp)
     unsigned char health;
     unsigned char dumpFlag;           // bsbifunc.cpp
     unsigned char field72;
-    unsigned char field73;
+    unsigned char trackSpreadLevel;     // +0x73: 0..2, a narrower spread each (AIFilter.cpp)
     unsigned char field74;
-    unsigned char field75;
+    unsigned char trackPeriodLevel;     // +0x75: 0..2, half, one or two seconds
     unsigned char field76;
     unsigned char field77;
     unsigned char field78;
@@ -221,9 +223,9 @@ struct MOH_enemy_Struct {              // type 3: soldiers (objcreate.cpp)
     unsigned char field7c;
     unsigned char unknown7d[1];
     short field7e;
-    short field80;
-    short field82;
-    short field84;
+    short sightDistance;               // +0x80, in sixteenths, as the hearing distance
+    short hearing;
+    short state;                       // +0x84: the script data's starting state
     short field86;
     short field88;
     short field8a;
@@ -262,18 +264,20 @@ struct MOH_mechanicGun_Struct {
     int dumpType;
 };
 
+// The start of any trigger record (MOH_core_Struct), as the swap and the walk over the records
+// read it.
 struct xyzProperty_Struct {
-    int field00;
-    unsigned long field04;
+    int id;
+    unsigned long recordSize;
     int field08;
-    int field0c;
-    float field10;
-    float field14;
-    float field18;
-    unsigned long field1c;
-    float field20;
-    float field24;
-    float field28;
+    int type;
+    float positionX;
+    float positionY;
+    float positionZ;
+    unsigned long rotationW;           // a float, swapped as a word
+    float rotationX;
+    float rotationY;
+    float rotationZ;
 };
 
 struct PropPlane4 {

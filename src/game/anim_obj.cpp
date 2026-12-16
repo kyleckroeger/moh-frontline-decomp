@@ -164,7 +164,7 @@ void CAnimObject::Init() {
     m_onGround = 1;
     m_queued = 0;
     m_finishing = 0;
-    m_flag2451 = 0;
+    m_canBePushed = 0;
     m_surfaceSound = 1;
     m_stopped = 0;
     m_value30d8 = 0.0f;
@@ -512,7 +512,7 @@ void CAnimObject::BeginUpdate(float dt) {
         }
         m_falling = true;
     }
-    m_flag2450 = false;
+    m_velocityConstrained = false;
 }
 
 void CAnimObject::AttemptUpdate(float dt) {
@@ -566,7 +566,7 @@ void CAnimObject::AttemptUpdate(float dt) {
     }
     m_onGround = false;
     m_collisions.m_size = 0;
-    m_flag2450 = false;
+    m_velocityConstrained = false;
 }
 
 void CAnimObject::CommitUpdate() {
@@ -583,7 +583,7 @@ void CAnimObject::CommitUpdate() {
 }
 
 void CAnimObject::ConstrainVelocity() {
-    if (m_collisions.m_size == 0 || m_flag2450)
+    if (m_collisions.m_size == 0 || m_velocityConstrained)
         return;
     {
         CClsnInfo* it;
@@ -597,7 +597,7 @@ void CAnimObject::ConstrainVelocity() {
         float b;
         float a;
         float zero;
-        m_flag2450 = true;
+        m_velocityConstrained = true;
         best = 1.0f;
         best2 = best;
         zero = 0.0f;
@@ -710,13 +710,13 @@ void CAnimObject::ConstrainVelocity() {
 }
 
 void CAnimObject::OnCollision(const CCollision& collision) {
-    m_flag2450 = false;
+    m_velocityConstrained = false;
     bool first = collision.m_first == this;
     ISceneNode* other = collision.m_first == this ? collision.m_second : collision.m_first;
     for (SClsnContact* contact = collision.m_contacts; contact; contact = contact->m_next) {
         CClsnInfo info;
         info.m_object = 0;
-        if (m_flag2451) {
+        if (m_canBePushed) {
             int id = GetCollisionId();
             if ((id == 5 || id == 7) && (other->AsAnimObject() || other->AsPlayerObject()))
                 info.m_object = other->AsMovingNode();

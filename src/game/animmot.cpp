@@ -30,9 +30,6 @@
 /* inferred: CVector3 is copied as two doubles (16 bytes, 8-aligned) */
 #include "game/CVector3.h"
 
-
-
-
 #include "game/CVector2.h"
 
 
@@ -136,19 +133,19 @@ extern "C" bool AnimMotCalcAnimPos(void* object, AnimChannel_t* channels, AnimMo
         }
         if (use != true)
             continue;
-        if (channel->seq.flag1E & 1) {
+        if (channel->seq.flags & 1) {
             channel->pos.d.v[2] = 0.0f;
             channel->pos.d.v[1] = 0.0f;
             channel->pos.d.v[0] = 0.0f;
-            channel->seq.flag1E &= ~1;
-            channel->seq.flag1E |= 2;
+            channel->seq.flags &= ~1;
+            channel->seq.flags |= 2;
         }
-        if (channel->seq.flag1E & 4)
-            channel->seq.flag1E &= ~7;
+        if (channel->seq.flags & 4)
+            channel->seq.flags &= ~7;
         int next = i + 1;
         if (next < list->m_count && list->m_frames[next].m_channel == index) {
             AnimMotWeightFrame_t* other = &list->m_frames[next];
-            if (!(channel->seq.flag1E & 2)) {
+            if (!(channel->seq.flags & 2)) {
                 pos.Lerp(other->m_pos, frame->m_pos, channel->seq.lerp);
             } else {
                 pos.d.v[0] = channel->seq.lerp * frame->m_pos.d.v[0];
@@ -207,17 +204,17 @@ extern "C" bool AnimMotCalcAnimRot(AnimObjHdr_t* object, AnimChannel_t* channels
         }
         if (use != true)
             continue;
-        if (channel->seq.flag1E & 8) {
+        if (channel->seq.flags & 8) {
             channel->angle = object->angle;
             channel->rot = 0;
-            channel->seq.flag1E &= ~8;
-            channel->seq.flag1E |= 16;
+            channel->seq.flags &= ~8;
+            channel->seq.flags |= 16;
         }
-        if (channel->seq.flag1E & 32)
-            channel->seq.flag1E &= ~0x38;
+        if (channel->seq.flags & 32)
+            channel->seq.flags &= ~0x38;
         int next = i + 1;
         if (next < list->m_count && list->m_frames[next].m_channel == index) {
-            if (!(channel->seq.flag1E & 16))
+            if (!(channel->seq.flags & 16))
                 OrientLerpAngle(&rot, frame->m_rot, list->m_frames[next].m_rot, channel->seq.lerp);
             else
                 OrientLerpAngle(&rot, frame->m_rot, 0, channel->seq.lerp);

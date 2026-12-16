@@ -207,7 +207,7 @@ IVolume* CStaticObject::GetWorldBoundingVolume(ISceneNode::EVolumeType type) con
 
 void CStaticObject::Init() {
     m_animRotation.SetFromMatrix(m_matrix);
-    m_value1b4 = 1.0f;
+    m_scriptScale = 1.0f;
     m_drawEnabled = true;
     m_scriptValue = false;
     m_scriptMove = false;
@@ -356,7 +356,7 @@ void CStaticObject::AttemptScriptMotionUpdate(float dt) {
     float moveStep = dt;
     float turnStep = dt;
     float valueStep = dt;
-    float value = m_value1b4;
+    float value = m_scriptScale;
     CVector3 delta;
     delta.d.v[0] = delta.d.v[1] = delta.d.v[2] = 0.0f;
     if (m_scriptMove) {
@@ -379,7 +379,7 @@ void CStaticObject::AttemptScriptMotionUpdate(float dt) {
     }
     if (m_scriptValue) {
         valueStep = m_valueTime < dt ? m_valueTime : dt;
-        value += m_value1b0 * valueStep;
+        value += m_scriptScaleRate * valueStep;
     }
     m_nextRotation.GetMatrix(m_matrix);
     m_matrix.SetPos(m_pathPosition);
@@ -463,7 +463,7 @@ inline void CStaticObject::BeginScriptMotionUpdate(float) {
         TriggerScriptEvent(m_valueEvent, 0, false);
         m_valueTime = 0.0f;
         m_scriptValue = false;
-        m_value1b0 = 0.0f;
+        m_scriptScaleRate = 0.0f;
     }
     m_scriptHold = false;
 }
@@ -640,7 +640,7 @@ void CStaticObject::CommitScriptMotionUpdate() {
         m_turnTime = m_turnTime < 0.0f ? 0.0f : m_turnTime;
     }
     if (m_scriptValue) {
-        m_value1b4 += m_valueStep * m_value1b0;
+        m_scriptScale += m_valueStep * m_scriptScaleRate;
         m_valueTime -= m_valueStep;
         m_valueTime = m_valueTime < 0.0f ? 0.0f : m_valueTime;
     }
@@ -745,7 +745,7 @@ void CStaticObject::OnCollision(const CCollision& collision) {
             m_animRotation.GetMatrix(m_matrix);
             m_matrix.SetPos(m_pathPosition);
             CMatrix scale;
-            scale.BuildScale(m_value1b4);
+            scale.BuildScale(m_scriptScale);
             m_matrix.Multiply(scale, m_matrix);
         }
     } else if (m_animMove) {
@@ -924,7 +924,7 @@ void CStaticObject::RotateFromScript(CVector3& angles, CVector3& rates, EBSEvent
 void CStaticObject::ScaleFromScript(float value, float time, EBSEventEnum event) {
     m_scriptValue = true;
     m_valueEvent = event;
-    m_value1b0 = value;
+    m_scriptScaleRate = value;
     m_valueTime = time / value;
 }
 
