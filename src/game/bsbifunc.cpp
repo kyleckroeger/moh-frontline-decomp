@@ -83,8 +83,6 @@ struct BSObject;
 struct BS_STRUCT_Vector_struct;
 class CAISplinePath;
 class CCoverPoint;
-enum EMovePointType {};
-enum ECollisionTestDirection {};
 
 class CScreenFlash : public CFaderControl {
 public:
@@ -132,91 +130,7 @@ union BSValueView {
     void* p;
 };
 
-class CAIObject {
-public:
-    bool IsObjectInLineOfSight(CAIFilterRealPosition&, float, bool);
-    bool IsObjectInFieldOfView(CAIFilterRealPosition&, float, float, bool);
-    bool IsObjectReachable(const CAIFilterRealPosition&);
-    CAIObject* CheckFieldOfViewCorpse();
-    CAIObject* CheckFieldOfViewModeObject();
-    CAIObject* CheckLineOfSightModeObject();
-    CAIObject* CheckVisionSeekingMode();
-    CAIObject* CheckFieldOfViewModeList();
-    CAIObject* CheckLineOfSightModeList();
-    void SetupLineOfSightModeObject(CAIObject*, float);
-    void SetupFieldOfViewModeObject(CAIObject*, float, float);
-    void SetupVisionSeekingMode(CAIObject*, CAIFilterRealPosition&, float);
-    void SetupFieldOfViewCorpse(float, float);
-    void SetupFieldOfViewModeList(aistatus_match*, int, float, float);
-    void SetupLineOfSightModeList(aistatus_match*, int, float);
-    CVector3 GetVelocity() const { return m_velocity; }
-    float TestGrenadeShot(float);
-    void StartWalkToArbitraryPoint(CAIFilterRealPosition&);
-    void SetupArbitraryPointUpdate(EMovePointType, BS_STRUCT_Vector_struct*, float);
-    void EngageObstacleAvoidance(bool, float, float, float);
-    float PerformCollisionTest(ECollisionTestDirection, float);
-    void SetCoverPoint(int, bool);
-    CCoverPoint* ChooseCoverPoint(ECoverPointSelectionType, const ISceneNode*, float, float);
-    CCoverPoint* StoreClosestCoverPoint();
-    void CommitCoverPointWalkToStored();
-    bool StartCoverPointWalkToStored(bool);
-    bool StartAStarPathWalk();
-    bool StartAStarPathWalk(CAIObject*);
-    void CleanupAStarPathWalk();
-    float GetDistanceSquaredXYZReal();
-    float GetDistanceSquaredXYZReal(CAIObject*);
-    float GetDistanceSquaredXYReal(CAIObject*);
-    void StartSplinePathWalkForward(CAISplinePath*);
-    void SetTarget(CAIObject*);
-    void SetNonAITarget(BSObject*);
-
-    unsigned char unknown000[8];
-    CAIFilterObject* m_filter;              // +0x008
-    unsigned char unknown00c[12];
-    CAIFilterRealPosition m_position;       // +0x018
-    unsigned char unknown028[16];
-    CAIFilterRealVector3 m_coverTarget;     // +0x038: also the snap position
-    float m_coverValue;                     // +0x048: also the snap angle
-    bool m_coverOption;                     // +0x04c: also "snap to angle"
-    unsigned char unknown04d[3];
-    CAIFilterRealPosition m_moveTarget;     // +0x050
-    unsigned char unknown060[72];
-    CVector3 m_velocity;                    // +0x0a8
-    unsigned char unknown0b8[8];
-    bool m_targetStored;                    // +0x0c0
-    unsigned char unknown0c1[3];
-    CAIObject* m_target;                    // +0x0c4
-    unsigned char unknown0c8[136];
-    CVector3 m_lookPoint;                   // +0x150
-    unsigned char unknown160[72];
-    unsigned int m_flags;                   // +0x1a8
-    unsigned char unknown1ac[4];
-    unsigned int m_statusFlags;             // +0x1b0
-    int m_status[23];                       // +0x1b4: the AI status variables the script reads and writes by number
-    float m_hearingRadius;                  // +0x210
-    unsigned char unknown214[4];
-    int m_walkState;                        // +0x218
-    unsigned char unknown21c[4];
-    float m_moveTargetDistance;             // +0x220
-    bool m_flag224;
-    bool m_flag225;
-    unsigned char unknown226[10];
-    CAISplinePathTraversal m_traversal;     // +0x230
-    unsigned char unknown258[12];
-    int m_path264;
-    int m_path268;
-    int m_path26c;
-    unsigned char unknown270[32];
-    CCoverPoint* m_coverPoint;              // +0x290
-    COVERPOINT_TYPE m_coverType;
-    unsigned char unknown298[40];
-    bool m_coverFlag;                       // +0x2c0
-    unsigned char unknown2c1[7];
-    CAIFilterRealPosition m_storedPosition; // +0x2c8
-    unsigned char unknown2d8[1112];
-    bool m_inShadow;                        // +0x730
-    bool m_lookPointSet;                    // +0x731
-};
+#include "game/CAIObject.h"
 
 struct AIDoodadView;
 struct BSScheduleRegistrationRecord_struct;
@@ -441,11 +355,6 @@ struct PlayerGrenadeView {
     int grenadeSlot;
 };
 
-class CAIFilterRealEulerDirection {
-public:
-    void CalculateAngleDiff(const CAIFilterRealPosition&, const CAIFilterRealPosition&, float*, float*) const;
-};
-
 typedef SoundSchedule::ESoundScheduleObjectType SoundObjectType;
 
 struct WaypointView {
@@ -460,19 +369,7 @@ struct PlayerHiddenView {
     int m_value14;
 };
 
-/* inferred layout */
-struct CAIFilterSoundInfo {
-    void* m_source;
-    CAIFilterObject* m_filter;
-    CAIFilterRealPosition m_position;
-    short m_type;
-    unsigned char unknown1a[2];
-    void* m_object;
-    float m_radius;
-    float m_loudness;
-    bool m_flag;
-    int m_value;
-};
+#include "game/CAIFilterSoundInfo.h"
 
 enum ENoiseType { NOISE_TYPE_51 = 51, NOISE_TYPE_52 = 52 };
 
@@ -519,12 +416,7 @@ struct DisguiseView {
     int active;
 };
 
-class CCoverPoint {
-public:
-    int GetAvailablePeekPosition() const;
-    void FlagAsUnoccupied(COVERPOINT_TYPE);
-    void GetModifiedPosition(CAIFilterRealVector3&, COVERPOINT_TYPE) const;
-};
+#include "game/CCoverPoint.h"
 
 struct ScriptDataView {
     unsigned char unknown00[184];
@@ -551,22 +443,14 @@ struct BSObjectDataView {
     PlacementView* placement;
 };
 
-struct PathNodeView {
-    float x;
-    float y;
-    float z;
-};
-
 struct BSVectorView {
     float x;
     float y;
     float z;
 };
 
-class CPathNodeList {
-public:
-    PathNodeView* GetClosestNode(const CAIFilterRealPosition&, bool) const;
-};
+#include "game/CPathNode.h"
+#include "game/CPathNodeList.h"
 
 // Inferred: the script data's move point at +172.
 struct ScriptMovePointView {
@@ -820,7 +704,7 @@ inline int GetWeaponInfo(CWeapon* weapon, int info) {
 static inline float GetAngleDiff(CAIObject* filter) {
     float diff;
     float unused;
-    ((CAIFilterRealEulerDirection*)((char*)filter + 96))->CalculateAngleDiff(filter->m_position, *(CAIFilterRealPosition*)((char*)filter + 664), &diff, &unused);
+    filter->m_angles.CalculateAngleDiff(filter->m_position, filter->m_coverPosition, &diff, &unused);
     return diff;
 }
 
@@ -862,7 +746,7 @@ inline CAIObject* GetScriptAIObject(BSObject* script) {
 }
 
 inline bool HasTarget(CAIObject* ai) {
-    return ai && (ai->m_targetStored || ai->m_target);
+    return ai && (ai->m_nonAITarget || ai->m_target);
 }
 
 inline float MathFunRandom(float low, float high) {
@@ -987,7 +871,7 @@ static inline void MakeNoiseAt(void* source, CAIFilterObject* filter, const CAIF
     CAIFilterSoundInfo info;
     info.m_source = source;
     info.m_filter = filter;
-    info.m_type = type;
+    info.m_sound = type;
     // copied through CAIFilterRealPosition's operator= (the original's float-by-float copy order; the shared
     // CVector3 copies its union): x, y, z at the same offsets in both classes
     CVector3 p;
@@ -997,9 +881,9 @@ static inline void MakeNoiseAt(void* source, CAIFilterObject* filter, const CAIF
         info.m_object = filter->m_script;
     else
         info.m_object = 0;
-    info.m_loudness = loudness;
+    info.m_volume = loudness;
     info.m_radius = 10.0f;
-    info.m_flag = flag;
+    info.m_status = flag;
     info.m_value = value;
     CAIFilterGlobal::PropagateSoundToAllObjects(info);
 }
@@ -1198,7 +1082,7 @@ void BIFunc_AISetHearingRadius(int** stack, void* object) {
         printf("Warning: Hearing Radius is zero, changing to default\n");
         radius = 20.0f;
     }
-    ai->m_hearingRadius = 0.0625f * (short)(16.0f * radius);
+    ai->m_parameters.m_hearing = 0.0625f * (short)(16.0f * radius);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
@@ -1229,23 +1113,23 @@ void BIFunc_AIStartSplinePathWalk(int** stack, void* object) {
 }
 
 void BIFunc_AIStopSplinePathWalk(int** stack, void* object) {
-    GetAIObject(object)->m_walkState = 0;
+    GetAIObject(object)->m_parameters.m_moveMode = 0;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
 void BIFunc_AIContinueSplinePathWalk(int** stack, void* object) {
     CAIObject* ai = GetAIObject(object);
-    switch (ai->m_traversal.m_state) {
+    switch (ai->m_spline.m_state) {
     case 1:
     case 3:
     case 5:
-        ai->m_walkState = 1;
+        ai->m_parameters.m_moveMode = 1;
         break;
     case 2:
     case 4:
     case 6:
-        ai->m_traversal.ContinueTraversalForwardAStar(ai->m_filter);
-        ai->m_walkState = 1;
+        ai->m_spline.ContinueTraversalForwardAStar(ai->m_filter);
+        ai->m_parameters.m_moveMode = 1;
         break;
     }
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
@@ -1262,7 +1146,7 @@ void BIFunc_AIGetDistanceToTargetXY(int** stack, void* object) {
 void BIFunc_AIGetDistanceToTargetXYZ(int** stack, void* object) {
     BSValueView value;
     CAIObject* ai = GetAIObject(object);
-    if (ai->m_targetStored)
+    if (ai->m_nonAITarget)
         value.f = ai->GetDistanceSquaredXYZReal();
     else
         value.f = ai->GetDistanceSquaredXYZReal(ai->m_target);
@@ -1314,25 +1198,25 @@ void BIFunc_AIStartAStarPathWalkToMovePoint(int** stack, void* object) {
 
 void BIFunc_AIStopAStarPathWalk(int** stack, void* object) {
     CAIObject* ai = GetAIObject(object);
-    ai->m_path264 = 0;
-    ai->m_path268 = 0;
-    ai->m_path26c = 0;
-    float z = ai->m_storedPosition.z;
-    float y = ai->m_storedPosition.y;
-    float x = ai->m_storedPosition.x;
+    ai->m_startNode = 0;
+    ai->m_endNode = 0;
+    ai->m_nextNode = 0;
+    float z = ai->m_arbitraryPoint.z;
+    float y = ai->m_arbitraryPoint.y;
+    float x = ai->m_arbitraryPoint.x;
     ai->m_moveTarget.x = x;
     ai->m_moveTarget.y = y;
     ai->m_moveTarget.z = z;
-    ai->m_moveTargetDistance = ai->m_position.GetDistanceSquaredXYZReal(ai->m_moveTarget);
-    ai->m_flag224 = false;
-    ai->m_flag225 = false;
-    ai->m_walkState = 0;
+    ai->m_parameters.m_distanceSquared = ai->m_position.GetDistanceSquaredXYZReal(ai->m_moveTarget);
+    ai->m_parameters.m_closing = false;
+    ai->m_parameters.m_retried = false;
+    ai->m_parameters.m_moveMode = 0;
     ai->CleanupAStarPathWalk();
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
 void BIFunc_AIContinueAStarPathWalk(int** stack, void* object) {
-    GetAIObject(object)->m_walkState = 2;
+    GetAIObject(object)->m_parameters.m_moveMode = 2;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
@@ -1360,10 +1244,10 @@ void BIFunc_AICommitCoverPointWalkToStored(int** stack, void* object) {
 // Stops a cover-point walk: walk state 5 when the cover flag is set, else 0.
 void BIFunc_AIStopCoverPointWalk(int** stack, void* object) {
     CAIObject* ai = GetAIObject(object);
-    if (ai->m_coverFlag)
-        ai->m_walkState = 5;
+    if (ai->m_atCoverPoint)
+        ai->m_parameters.m_moveMode = 5;
     else
-        ai->m_walkState = 0;
+        ai->m_parameters.m_moveMode = 0;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
@@ -1371,11 +1255,11 @@ void BIFunc_AISnapToCoverPointPosition(int** stack, void* object) {
     bool option = BSTopArgBool(stack, -1);
     float value = *(float*)*stack;
     CAIObject* ai = GetAIObject(object);
-    if (ai->m_coverFlag) {
-        ai->m_coverPoint->GetModifiedPosition(ai->m_coverTarget, ai->m_coverType);
-        ai->m_coverOption = option;
-        ai->m_coverValue = value;
-        if (ai->m_position.GetDistanceXYReal(ai->m_coverTarget) > 0.6f)
+    if (ai->m_atCoverPoint) {
+        ai->m_coverPoint->GetModifiedPosition(ai->m_snapPosition, ai->m_coverType);
+        ai->m_snapTurn = option;
+        ai->m_snapYaw = value;
+        if (ai->m_position.GetDistanceXYReal(ai->m_snapPosition) > 0.6f)
             BSObjectTriggerEvent(ai->m_filter->m_script, 66, 0, 0, false);
         else
             ai->m_flags |= 2;
@@ -1391,7 +1275,7 @@ void BIFunc_AIInvalidateCoverPointByID(int** stack, void*) {
 }
 
 void BIFunc_AIContinueCoverPointWalk(int** stack, void* object) {
-    GetAIObject(object)->m_walkState = 9;
+    GetAIObject(object)->m_parameters.m_moveMode = 9;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
@@ -1402,7 +1286,7 @@ void BIFunc_AIArrivedAtCoverpoint(int** stack, void* object) {
     CCoverPoint* point = g_aigAIFilterGlobalObject.GetCoverPointByIndex(index);
     CAIObject* ai = filter->m_aiObject;
     bool arrived = false;
-    if (point == ai->m_coverPoint && ai->m_coverFlag)
+    if (point == ai->m_coverPoint && ai->m_atCoverPoint)
         arrived = true;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     **stack = arrived;
@@ -1432,8 +1316,8 @@ void BIFunc_AILeaveCoverPoint(int** stack, void* object) {
     if (ai->m_coverPoint) {
         ai->m_coverPoint->FlagAsUnoccupied(ai->m_coverType);
         ai->m_coverPoint = 0;
-        ai->m_walkState = 0;
-        ai->m_coverFlag = false;
+        ai->m_parameters.m_moveMode = 0;
+        ai->m_atCoverPoint = false;
     }
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
@@ -1585,14 +1469,14 @@ void BIFunc_AISetMovePoint(int** stack, void* m_aiObject) {
         break;
     case 8: {
         BSVectorView* vector = (BSVectorView*)*(*stack - (count - 2));
-        PathNodeView* node;
+        CPathNode* node;
         pos.d.v[0] = vector->x;
         pos.d.v[1] = vector->y;
         pos.d.v[2] = vector->z;
         node = g_aigAIFilterGlobalObject.m_pathNodes->GetClosestNode((CAIFilterRealPosition&)pos, true);
         if (node) {
             found = true;
-            pos.Set(node->x, node->y, node->z);
+            pos.Set(node->m_position.x, node->m_position.y, node->m_position.z);
         } else {
             found = false;
         }
@@ -1638,24 +1522,24 @@ void BIFunc_AIStartMovePointWalk(int** stack, void* m_aiObject) {
 }
 
 void BIFunc_AIStopMovePointWalk(int** stack, void* m_aiObject) {
-    GetAIObject(m_aiObject)->m_walkState = 0;
+    GetAIObject(m_aiObject)->m_parameters.m_moveMode = 0;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
 void BIFunc_AIContinueMovePointWalk(int** stack, void* m_aiObject) {
-    GetAIObject(m_aiObject)->m_walkState = 8;
+    GetAIObject(m_aiObject)->m_parameters.m_moveMode = 8;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
 void BIFunc_AISnapToMovePoint(int** stack, void* object) {
     CAIObject* ai = GetAIObject(object);
-    ai->m_coverOption = false;
-    float z = ai->m_storedPosition.z;
-    float y = ai->m_storedPosition.y;
-    float x = ai->m_storedPosition.x;
-    ai->m_coverTarget.x = x;
-    ai->m_coverTarget.y = y;
-    ai->m_coverTarget.z = z;
+    ai->m_snapTurn = false;
+    float z = ai->m_arbitraryPoint.z;
+    float y = ai->m_arbitraryPoint.y;
+    float x = ai->m_arbitraryPoint.x;
+    ai->m_snapPosition.x = x;
+    ai->m_snapPosition.y = y;
+    ai->m_snapPosition.z = z;
     ai->m_flags |= 2;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
@@ -1663,21 +1547,21 @@ void BIFunc_AISnapToMovePoint(int** stack, void* object) {
 void BIFunc_AISnapToMovePointAndAngle(int** stack, void* object) {
     float angle = BSArgFloat(stack, 1);
     CAIObject* ai = GetAIObject(object);
-    ai->m_coverOption = true;
-    ai->m_coverValue = angle;
-    float z = ai->m_storedPosition.z;
-    float y = ai->m_storedPosition.y;
-    float x = ai->m_storedPosition.x;
-    ai->m_coverTarget.x = x;
-    ai->m_coverTarget.y = y;
-    ai->m_coverTarget.z = z;
+    ai->m_snapTurn = true;
+    ai->m_snapYaw = angle;
+    float z = ai->m_arbitraryPoint.z;
+    float y = ai->m_arbitraryPoint.y;
+    float x = ai->m_arbitraryPoint.x;
+    ai->m_snapPosition.x = x;
+    ai->m_snapPosition.y = y;
+    ai->m_snapPosition.z = z;
     ai->m_flags |= 2;
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
 }
 
 void BIFunc_AIGetDistanceToMovePoint(int** stack, void* object) {
     CAIObject* ai = GetAIObject(object);
-    float distance = ai->m_position.GetDistanceXYReal(ai->m_storedPosition);
+    float distance = ai->m_position.GetDistanceXYReal(ai->m_arbitraryPoint);
     *stack -= g_pBuiltInFunctions[g_iCurrentBIFIndex].argumentCount;
     **stack = *(int*)&distance;
 }
@@ -1726,8 +1610,8 @@ void BIFunc_AISetStatusVar(int** stack, void* object) {
     int value = BSArgInt(stack, 2);
     CAIObject* ai = GetAIObject(object);
     if (var == 13 && value == 15)
-        ai->m_status[0] = 0;
-    ai->m_status[var] = value;
+        ai->m_status.m_values[0] = 0;
+    ai->m_status.m_values[var] = value;
     if (var == 13 && value == 15) {
         ISceneNode* anim = (ISceneNode*)(((ISceneNode*)object)->AsAnimObject());
         if (anim && (anim->GetCollisionId() == 13 || anim->GetCollisionId() == 2))
@@ -2961,7 +2845,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
                     node = basic->GetSceneNode();
                 if (node) {
                     CAIObject* ai = f->m_aiObject;
-                    { float z = ai->m_lookPoint.d.v[2]; float y = ai->m_lookPoint.d.v[1]; float x = ai->m_lookPoint.d.v[0]; pos.Set(x, y, z); }
+                    { float z = ai->m_lookPoint.z; float y = ai->m_lookPoint.y; float x = ai->m_lookPoint.x; pos.Set(x, y, z); }
                     selfPos.Set(pos.x, pos.y, pos.z);
                     node->GetPosition(targetPos);
                     selfPos -= targetPos;
@@ -2975,7 +2859,7 @@ void BIFunc_GetObjInfo(int** stack, void* object) {
         if (self->AsSoldierObject()) {
             CAIObject* ai = GetFilter(self)->m_aiObject;
             if (ai->m_lookPointSet) {
-                { float z = ai->m_lookPoint.d.v[2]; float y = ai->m_lookPoint.d.v[1]; float x = ai->m_lookPoint.d.v[0]; pos.Set(x, y, z); }
+                { float z = ai->m_lookPoint.z; float y = ai->m_lookPoint.y; float x = ai->m_lookPoint.x; pos.Set(x, y, z); }
                 iresult = ai->IsObjectInLineOfSight(pos, value, false);
             }
         }
@@ -3282,9 +3166,9 @@ void BIFunc_SetObjInfo(int** stack, void* object) {
                     float y = position.d.v[1];
                     float x = position.d.v[0];
                     ai = (CAIObject*)holder->m_aiObject;
-                    ai->m_lookPoint.d.v[0] = x;
-                    ai->m_lookPoint.d.v[1] = y;
-                    ai->m_lookPoint.d.v[2] = z;
+                    ai->m_lookPoint.x = x;
+                    ai->m_lookPoint.y = y;
+                    ai->m_lookPoint.z = z;
                     ai->m_lookPointSet = true;
                 }
             }
@@ -6070,10 +5954,10 @@ bool DoDistanceToTarget(BSObject* object, int minimum, int maximum, int, int* fo
     float distance = 0.0f;
     CAIObject* ai = object->basic->GetSceneNode()->GetAIDoodad()->m_filter->m_aiObject;
     bool hasTarget = false;
-    if (ai && (ai->m_targetStored || ai->m_target))
+    if (ai && (ai->m_nonAITarget || ai->m_target))
         hasTarget = true;
     if (hasTarget) {
-        distance = ai->m_targetStored ? ai->GetDistanceSquaredXYZReal() : ai->GetDistanceSquaredXYZReal(ai->m_target);
+        distance = ai->m_nonAITarget ? ai->GetDistanceSquaredXYZReal() : ai->GetDistanceSquaredXYZReal(ai->m_target);
     } else {
         g_DistanceToTargetSchedule.Unregister(object);
         BSObjectTriggerEvent(object, 69, 0, object, true);

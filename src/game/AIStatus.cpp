@@ -7,15 +7,7 @@
 // the value array and the comparison helper are inferred.
 #include "game/CAIStatus.h"
 
-class CAIObject {
-public:
-    int ComputeStatusIsEnemy(CAIObject*);
-    int ComputeStatusLOSValue(CAIObject*);
-    int ComputeStatusThreatValue(CAIObject*);
-    int ComputeStatusExponentialDistance(CAIObject*);
-    int ComputeStatusDistance(CAIObject*);
-    int ComputeStatusVisibility(CAIObject*);
-};
+#include "game/CAIObject.h"
 
 
 CAIObject* CAIStatus::s_paioAttacker;

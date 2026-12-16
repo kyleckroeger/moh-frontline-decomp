@@ -1,35 +1,17 @@
-// AITankDoodad.cpp: CAITankDoodad, the AI doodad that drives a tank through
-// a CAIFilterTankObject placed in the tank's memory. The whole file: the weak
-// GetSceneNode, Update, PreUpdate, CleanUp, Init, the destructor (its table
-// pointer; the filter object at +4 deleted through its virtual destructor
-// and cleared; then CAIDoodad's destructor) and the constructor (CAIDoodad's
-// constructor, then its table pointer), with the class's virtual table and
-// RTTI record. The class names come from the mangled symbols; the table's
-// slot order from __vt__13CAITankDoodad (CAIDoodad's two fire methods are
-// defined in another file). Only the members these functions touch are
-// declared, at their offsets. GetSceneNode is inline in the original (a weak
-// symbol), so it is defined __declspec(weak) where the original places it;
-// the destructor is the key function.
+// AITankDoodad.cpp: CAITankDoodad, the AI doodad that drives a tank through a CAIFilterTankObject placed in the
+// tank's memory. The whole file: the weak GetSceneNode, Update, PreUpdate, CleanUp, Init, the destructor (its table
+// pointer; the filter object at +4 deleted through its virtual destructor and cleared; then CAIDoodad's destructor)
+// and the constructor (CAIDoodad's constructor, then its table pointer), with the class's virtual table and RTTI
+// record. The class names come from the mangled symbols; the table's slot order from __vt__13CAITankDoodad
+// (CAIDoodad's two fire methods are defined in another file). GetSceneNode is inline in the original (a weak
+// symbol), so it is defined __declspec(weak) where the original places it; the destructor is the key function.
 
-class CAITankObject {
-public:
-    void Init();
-};
+#include "game/CAITankObject.h"
 
 #include "game/CAIFilterObject.h"
 
 
-class CAIFilterTankObject : public CAIFilterObject {
-public:
-    CAIFilterTankObject();
-    virtual ~CAIFilterTankObject();
-    void* operator new(unsigned long, void*);
-    void Update(float);
-    void PreUpdate();
-    void SetOneTimeVars();
-    void UpdateManualUpdateVars();
-
-};
+#include "game/CAIFilterTankObject.h"
 
 #include "game/CTankObject.h"
 

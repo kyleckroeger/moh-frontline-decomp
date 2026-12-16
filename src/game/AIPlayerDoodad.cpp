@@ -1,29 +1,19 @@
-// AIPlayerDoodad.cpp: CAIPlayerDoodad, the AI doodad that drives a player
-// object through a CAIFilterPlayerObject. The whole file: the weak
-// GetSceneNode, Update, PreUpdate, CleanUp, Init, the destructor (its table
-// pointer, then CAIDoodad's destructor) and the constructor (CAIDoodad's
-// constructor, its table pointer, the filter pointer at +4 cleared), with
-// the class's virtual table and RTTI record.
-// The class names come from the mangled symbols; the table's slot order from
-// __vt__15CAIPlayerDoodad (CAIDoodad's destructor, GetSceneNode and its two
-// fire methods, defined in other files). Only the members these functions
-// touch are declared, at their offsets. GetSceneNode is inline in the
-// original (a weak symbol), so it is defined __declspec(weak) where the
-// original places it; the destructor is the key function.
+// AIPlayerDoodad.cpp: CAIPlayerDoodad, the AI doodad that drives a player object through a CAIFilterPlayerObject.
+// The whole file: the weak GetSceneNode, Update, PreUpdate, CleanUp, Init, the destructor (its table pointer, then
+// CAIDoodad's destructor) and the constructor (CAIDoodad's constructor, its table pointer, the filter pointer at +4
+// cleared), with the class's virtual table and RTTI record. The class names come from the mangled symbols; the
+// table's slot order from __vt__15CAIPlayerDoodad (CAIDoodad's destructor, GetSceneNode and its two fire methods,
+// defined in other files). GetSceneNode is inline in the original (a weak symbol), so it is defined
+// __declspec(weak) where the original places it; the destructor is the key function.
 class ISceneNode;
 class CPlayerObject;
 
-class CAIPlayerObject {
-public:
-    void Init();
-};
+#include "game/CAIPlayerObject.h"
 
 #include "game/CAIFilterObject.h"
 
 
 #include "game/CAIFilterPlayerObject.h"
-
-
 
 #include "game/CAIPlayerDoodad.h"
 #include "game/CPlayerObject.h"

@@ -4286,6 +4286,22 @@ their accessor inlines are gone: the users write `m_extentMinX->value`. All 71 i
   left). The linker strips the constructor, which its one caller inlines. The same change puts .sdata2 and the first 180 bytes of
   .rodata in the original's order, so the unit owns all its data.
 
+### CAIObject.h and the AI types around it
+New: CAIObject.h (0x738 bytes), CAISoldierObject.h, CAITankObject.h, CAIPlayerObject.h, CAIFilterTankObject.h, CAIFilterSoundInfo.h,
+CAIFilterRealEulerDirection.h, CCoverPoint.h, CPathNodeList.h, CObstacleAvoidance.h; `_aifilter_simple_v3` is in CAISplinePath.h.
+CAIObject's ten private definitions outside AIObject.cpp and AIObject_ctor.cpp are gone. What decided where they disagreed:
+- The layout is AIObject.cpp's, completed by the others. The three "extra" members after its CObstacleAvoidance belong to that class:
+  its full size is 0x3a0 (ObstacleAvoidance.cpp), so +0x670 is its m_owner and +0x67c its m_clearanceSquared.
+- CAISoldierObject is 0x7c8 bytes, from the `operator new` size in CAIFilterSoldierObject's constructor; the last 32 have no known use.
+- StartCoverPointWalkToStored returns bool and ChooseCoverPoint a CCoverPoint*: their callers in bsbifunc.cpp use the result
+  (AIObject.cpp has both as void). SetTarget returns the target (AIObject.cpp).
+- CPathNodeList::EnableAll is not static: its caller in AIFilter.cpp loads `this`. The header only declares dwi::hash_map (a
+  static member may have an incomplete type), so dwi_prime_list stays out of its users.
+- ObstacleAvoidance.cpp needs the GetStatusFlags() inline: a plain member read shares one load between the test and the clear.
+- The status variables 0 to 5, 8 and 13, "health" or "data1b4" before, are m_status.m_values[n].
+AIObject.cpp and AIObject_ctor.cpp keep their CAIObject, CAIObjectParameters, CAIObjectVectorView, CObstacleAvoidance, CAIFilterSoundInfo,
+CCoverPoint, CoverPointObjectView and CAIFilterTrack* copies until dA swaps them for the headers.
+
 ## Cleanup run 2, lane dC: EA library headers (2026-12-16)
 
 ### SNDSystem.h: sndgs, the voice record, the system options

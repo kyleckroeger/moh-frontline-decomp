@@ -20,36 +20,20 @@ class ISceneNode;
 class CStaticObject;
 struct BSObject;
 
-
-
 #include "game/CVector3.h"
 #include "game/CMatrix.h"
 #include "game/CAIFilterRealPosition.h"
 #include "game/CWeapon.h"
 #include "game/CSoldierObject.h"
 
-
-
-
-
-
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
-class CAISoldierObject {
-public:
-    void Init();
-
-    unsigned char unknown000[432];
-    unsigned int m_flags;
-};
+#include "game/CAISoldierObject.h"
 
 #include "game/CAIFilterObject.h"
 
 
 #include "game/CAIFilterSoldierObject.h"
-
-
-
 
 #include "game/CAISoldierDoodad.h"
 
@@ -66,7 +50,7 @@ void CAISoldierDoodad::FireMMGAtCurrentTarget(CStaticObject* gun) {
     if (m_soldier->IsReloading())
         m_soldier->FinishReloading(m_soldier->m_currentWeapon);
     if (m_soldier->FireMMG((CVector3&)target, gun))
-        ((CAISoldierObject*)filter->m_aiObject)->m_flags |= 1;
+        ((CAISoldierObject*)filter->m_aiObject)->m_statusFlags |= 1;
 }
 
 void CAISoldierDoodad::FireAtCurrentTarget(float spread) {
@@ -85,7 +69,7 @@ void CAISoldierDoodad::FireAtCurrentTarget(float spread) {
     direction.d.v[1] = target.y - origin.d.v[1];
     direction.d.v[2] = target.z - origin.d.v[2];
     if (m_soldier->FireWeapon(m_soldier->m_currentWeapon, origin, direction, spread))
-        ((CAISoldierObject*)filter->m_aiObject)->m_flags |= 1;
+        ((CAISoldierObject*)filter->m_aiObject)->m_statusFlags |= 1;
 }
 
 void CAISoldierDoodad::Update(float time) {

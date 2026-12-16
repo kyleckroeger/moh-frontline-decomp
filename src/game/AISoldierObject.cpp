@@ -1,125 +1,37 @@
-// AISoldierObject.cpp: CAISoldierObject, the whole file, with the class's
-// virtual table and RTTI record (slot order from __vt__16CAISoldierObject;
-// the destructor is the key function).
-// SetUpperLocation keeps a position at +1864;
-// ChooseTarget keeps the current target (its distance halved when its call
-// at virtual slot +24 is true and it is nearer than 10, less 2 as a bias) and
-// looks through the given object list for a nearer enemy (by the two team
-// bytes at +20), alive (+436), in line of sight (the range halved for the
-// flag at +1840 and times 0.75 when crouching), then sets and returns the
-// target or clears it. The team test, the virtual-table view and the inline
-// position assignment are inferred. Then the target match lists: the soldier's list of up to a few
-// (status, value, weight) matches used when choosing targets, copied from
-// the caller or reset to built-in lists by the current target mode. The
-// class, enum and structure names come from the mangled symbols; the member
-// names and the match fields are inferred. Init and Update follow: Init runs
-// the base initialisation, sets the reaction counter (15 times the ratio of
-// two members, rounded up), copies a few settings and resets the match list
-// for mode 3; Update refreshes the target position when reacting, steps the
-// current walk mode (spline, A* path, cover points, arbitrary point), applies
-// obstacle avoidance and resets the counter. This is a non-virtual view of
-// the class and of a CAIObject base (members inferred from offsets); the
-// constants are entries of the file's .sdata2 pool. Last come the destructor
-// (its table pointer, then CAIObject's destructor; the object is never freed,
-// as the class's operator delete does nothing), the constructor (CAIObject's
-// constructor, its table pointer, a vector at +1880 cleared, the owner kept at
-// +8, target mode 3 and the matching target list) and the placement operator
-// new. The empty operator delete and the 0.0 constants are inferred.
-enum aifilter_target_mode {};
+// AISoldierObject.cpp: CAISoldierObject, the whole file, with the class's virtual table and RTTI record (slot order
+// from __vt__16CAISoldierObject; the destructor is the key function). SetUpperLocation keeps a position at +1864;
+// ChooseTarget keeps the current target (its distance halved when its call at virtual slot +24 is true and it is
+// nearer than 10, less 2 as a bias) and looks through the given object list for a nearer enemy (by the two team
+// bytes at +20), alive (+436), in line of sight (the range halved for the flag at +1840 and times 0.75 when
+// crouching), then sets and returns the target or clears it. The team test, the virtual-table view and the inline
+// position assignment are inferred. Then the target match lists: the soldier's list of up to a few (status, value,
+// weight) matches used when choosing targets, copied from the caller or reset to built-in lists by the current
+// target mode. The class, enum and structure names come from the mangled symbols; the member names and the match
+// fields are inferred. Init and Update follow: Init runs the base initialisation, sets the reaction counter (15
+// times the ratio of two members, rounded up), copies a few settings and resets the match list for mode 3; Update
+// refreshes the target position when reacting, steps the current walk mode (spline, A* path, cover points,
+// arbitrary point), applies obstacle avoidance and resets the counter. The constants are entries of the file's
+// .sdata2 pool. Last come the destructor (its table pointer, then CAIObject's destructor; the object is never
+// freed, as the class's operator delete does nothing), the constructor (CAIObject's constructor, its table pointer,
+// a vector at +1880 cleared, the owner kept at +8, target mode 3 and the matching target list) and the placement
+// operator new. The empty operator delete and the 0.0 constants are inferred.
 
 #include "game/CAIStatus.h"
 
 #include "game/CAIFilterRealPosition.h"
 
 
-class CAIObject {
-public:
-    CAIObject();
-    virtual ~CAIObject();
-    virtual void PreUpdate();
-    virtual void Update(float);
-    virtual bool IsCrouching() const;
-    virtual bool IsPlayer() const;
-    float GetDistanceXYZReal(CAIObject*);
-    bool IsObjectInLineOfSight(CAIFilterRealPosition&, float, bool);
-    void SetTarget(CAIObject*);
-    void Init();
-    bool UpdateReactionTime();
-    void UpdateTargetPosition();
-    void WalkNextSplinePathPoint();
-    void WalkAStarPath();
-    void WalkToCoverPointDirect();
-    void WalkToCoverPointIndirect();
-    void WalkToCoverPoint();
-    void CheckCoverpointUsefulness();
-    void WalkToArbitraryPoint();
-    void ProcessObstacleAvoidance();
-
-    CAIObject* m_next;
-    void* m_owner;
-    unsigned char unknown000c[8];
-    unsigned char data014;
-    unsigned char data015;
-    unsigned char unknown0016[2];
-    CAIFilterRealPosition m_position;
-    unsigned char unknown0028[156];
-    CAIObject* m_target;
-    unsigned char unknown00c8[236];
-    int data1b4;
-    int data1b8;
-    int data1bc;
-    int data1c0;
-    int data1c4;
-    int data1c8;
-    unsigned char unknown01cc[8];
-    int data1d4;
-    unsigned char unknown01d8[16];
-    int data1e8;
-    unsigned char unknown01ec[40];
-    int data214;
-    int m_walkMode;
-    unsigned char unknown021c[200];
-    bool m_avoidObstacles;
-    unsigned char unknown02e5[1099];
-    bool m_unknown730;
-    unsigned char unknown0731[23];
-    CAIFilterRealPosition m_upperLocation;
-    float data758;
-    float data75c;
-    float data760;
-    unsigned char unknown0764[4];
-    float data768;
-    float data76c;
-};
-
-class CAISoldierObject : public CAIObject {
-public:
-    virtual ~CAISoldierObject();
-    CAISoldierObject(void*);
-    static void* operator new(unsigned long, void*);
-    static void operator delete(void*) {}
-    void SetUpperLocation(CAIFilterRealPosition&);
-    CAIObject* ChooseTarget(CAIObject*, float);
-    void SetupTargetMatchList(aifilter_target_mode, aistatus_match*, int);
-    void ResetTargetMatchList(aifilter_target_mode);
-    void Init();
-    virtual void Update(float);
-    virtual void PreUpdate();
-
-    aifilter_target_mode m_targetMode;
-    aistatus_match m_matches[4];
-    int m_matchCount;
-};
+#include "game/CAISoldierObject.h"
 
 void* CAISoldierObject::operator new(unsigned long, void* place) {
     return place;
 }
 
 CAISoldierObject::CAISoldierObject(void* owner) {
-    data758 = 0.0f;
-    data75c = 0.0f;
-    data760 = 0.0f;
-    m_owner = owner;
+    m_unknown758.x = 0.0f;
+    m_unknown758.y = 0.0f;
+    m_unknown758.z = 0.0f;
+    m_filter = (CAIFilterObject*)owner;
     m_targetMode = (aifilter_target_mode)3;
     ResetTargetMatchList((aifilter_target_mode)3);
 }
@@ -133,7 +45,7 @@ void CAISoldierObject::PreUpdate() {
 void CAISoldierObject::Update(float) {
     if (UpdateReactionTime() && m_target)
         UpdateTargetPosition();
-    switch (m_walkMode) {
+    switch (m_parameters.m_moveMode) {
     case 1:
         WalkNextSplinePathPoint();
         break;
@@ -158,21 +70,21 @@ void CAISoldierObject::Update(float) {
     }
     if (m_avoidObstacles)
         ProcessObstacleAvoidance();
-    data1b4 = 15.0f * (data768 / data76c) + 0.999f;
-    data1c0 = 4;
-    data1c4 = 1;
+    m_status.m_values[0] = 15.0f * (m_health / m_maxHealth) + 0.999f;
+    m_status.m_values[3] = 4;
+    m_status.m_values[4] = 1;
 }
 
 void CAISoldierObject::Init() {
     CAIObject::Init();
-    data1b4 = 15.0f * (data768 / data76c) + 0.999f;
-    data1b8 = data015;
-    data1bc = data214;
-    data1c0 = 4;
-    data1c4 = 1;
-    data1c8 = data014;
-    data1d4 = 0;
-    data1e8 = 0;
+    m_status.m_values[0] = 15.0f * (m_health / m_maxHealth) + 0.999f;
+    m_status.m_values[1] = m_unknown015;
+    m_status.m_values[2] = m_parameters.m_unknown24;
+    m_status.m_values[3] = 4;
+    m_status.m_values[4] = 1;
+    m_status.m_values[5] = m_team;
+    m_status.m_values[8] = 0;
+    m_status.m_values[13] = 0;
     m_targetMode = (aifilter_target_mode)3;
     ResetTargetMatchList((aifilter_target_mode)3);
 }
@@ -301,12 +213,12 @@ CAIObject* CAISoldierObject::ChooseTarget(CAIObject* list, float range) {
     for (object = list; object; object = object->m_next) {
         if (object == this || object == best)
             continue;
-        if (!IsEnemyTeam(data014, object->data014))
+        if (!IsEnemyTeam(m_team, object->m_team))
             continue;
-        if (object->data1b4 <= 0)
+        if (object->m_status.m_values[0] <= 0)
             continue;
         value = range;
-        if (object->m_unknown730)
+        if (object->m_inShadow)
             value *= 0.5f;
         if (object->IsCrouching())
             value *= 0.75f;

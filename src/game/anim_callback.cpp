@@ -93,20 +93,7 @@ void _find_aim_blend_values(float, float, float*);
 #define Y(a) (a).d.v[1]
 #define Z(a) (a).d.v[2]
 
-// Inferred: the AI object the soldier's doodad filter points at (members by offset; no shared header yet).
-class CAIObject {
-public:
-    unsigned char unknown000[192];
-    bool m_targetStored;
-    unsigned char unknown0c1[3];
-    CAIObject* m_target;
-    unsigned char unknown0c8[40];
-    CAIFilterRealPosition m_unknown0f0;
-    unsigned char unknown100[80];
-    CAIFilterRealPosition m_unknown150;
-    unsigned char unknown160[80];
-    unsigned int m_flags;
-};
+#include "game/CAIObject.h"
 
 // Inferred: the aim state's memory: the target last aimed at, and the five blended animations' channels and weights.
 struct AimSlotView {
@@ -228,7 +215,7 @@ static inline void SelectFlocoStep(FlocoStateView* memory, FlocoStateInfoView* i
 }
 
 inline bool HasTarget(CAIObject* ai) {
-    return ai && (ai->m_targetStored || ai->m_target);
+    return ai && (ai->m_nonAITarget || ai->m_target);
 }
 
 // Inferred: a state id and its selection callback (8 bytes each, nine
@@ -460,17 +447,17 @@ int CAnimCallbacks::turn_cb(AnimFileStateAnimList_t* list, unsigned short state,
                 CAIObject* ai = soldier->GetAIDoodad()->m_filter->m_aiObject;
                 if (HasTarget(ai)) {
                     if (!ai->m_target) {
-                        float x = ai->m_unknown150.x;
-                        float z = ai->m_unknown150.z;
-                        float y = ai->m_unknown150.y;
+                        float x = ai->m_lookPoint.x;
+                        float z = ai->m_lookPoint.z;
+                        float y = ai->m_lookPoint.y;
                         target.d.v[0] = x;
                         target.d.v[1] = y;
                         target.d.v[2] = z;
                         target.d.v[2] += 1.0f;
                     } else {
-                        float x = ai->m_unknown0f0.x;
-                        float z = ai->m_unknown0f0.z;
-                        float y = ai->m_unknown0f0.y;
+                        float x = ai->m_aimPoint.x;
+                        float z = ai->m_aimPoint.z;
+                        float y = ai->m_aimPoint.y;
                         // The union's members through a reference: written directly (target.d.v[0] = x or
                         // target.d.c.x = x), the stores keep source order and both branches schedule differently.
                         CVector3XYZW& t = target.d.c;
@@ -804,21 +791,21 @@ int CAnimCallbacks::aim_cb(AnimFileStateAnimList_t* list, unsigned short state, 
     if (!soldier)
         return 0;
     filter = soldier->GetAIDoodad()->m_filter;
-    filter->m_aiObject->m_flags |= 0x10;
+    filter->m_aiObject->m_statusFlags |= 0x10;
     CVector3 target;
     CVector3& tr = target;
     if (!filter->m_aiObject->m_target) {
-        float x = filter->m_aiObject->m_unknown150.x;
-        float z = filter->m_aiObject->m_unknown150.z;
-        float y = filter->m_aiObject->m_unknown150.y;
+        float x = filter->m_aiObject->m_lookPoint.x;
+        float z = filter->m_aiObject->m_lookPoint.z;
+        float y = filter->m_aiObject->m_lookPoint.y;
         X(tr) = x;
         Y(tr) = y;
         Z(tr) = z;
         Z(tr) += 1.0f;
     } else {
-        float x = filter->m_aiObject->m_unknown0f0.x;
-        float z = filter->m_aiObject->m_unknown0f0.z;
-        float y = filter->m_aiObject->m_unknown0f0.y;
+        float x = filter->m_aiObject->m_aimPoint.x;
+        float z = filter->m_aiObject->m_aimPoint.z;
+        float y = filter->m_aiObject->m_aimPoint.y;
         X(tr) = x;
         Y(tr) = y;
         Z(tr) = z;
@@ -912,7 +899,7 @@ float a = 0.017453 * pitch;
         }
         break;
     case 1:
-        filter->m_aiObject->m_flags &= ~0x10;
+        filter->m_aiObject->m_statusFlags &= ~0x10;
         break;
     }
     return 0;

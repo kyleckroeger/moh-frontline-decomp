@@ -41,21 +41,7 @@ void* DWI_alloc(const char*, int, int);
 struct BSObject;
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
-struct _aifilter_simple_v3 {
-    float x, y, z;
-};
-
-/* inferred: the AI object's position and its walk state */
-class CAIObject {
-public:
-    bool SetupAStarPathWalkForPatrol(const CAIFilterRealVector3&);
-    void UpdateAStarPathWalk();
-
-    unsigned char unknown000[24];
-    CAIFilterRealPosition m_position;
-    unsigned char unknown028[536 - 24 - sizeof(CAIFilterRealPosition)];
-    int m_walkState;
-};
+#include "game/CAIObject.h"
 
 CAISplinePathSegment::CAISplinePathSegment() {
 }
@@ -342,7 +328,7 @@ void CAISplinePathTraversal::GetNextPointForward(const CAIFilterRealPosition& po
         if (IsPointReached(position)) {
             if (filter) {
                 BSObjectTriggerEvent(filter->m_script, 55, 0, 0, false);
-                filter->m_aiObject->m_walkState = 0;
+                filter->m_aiObject->m_parameters.m_moveMode = 0;
             }
             m_state = 7;
         }

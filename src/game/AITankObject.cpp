@@ -15,7 +15,6 @@
 // emitted after it. The empty operator delete is inferred.
 // The file is compiled with deferred inlining, so its functions are written
 // here in reverse of their order in the original.
-enum aifilter_target_mode {};
 
 #include "game/CAIStatus.h"
 
@@ -23,74 +22,10 @@ void DebugMsg(const char*, ...);
 
 #include "game/CAIFilterRealPosition.h"
 
-class CAIObject {
-public:
-    CAIObject();
-    virtual ~CAIObject();
-    virtual void PreUpdate();
-    virtual void Update(float);
-    virtual bool IsCrouching() const;
-    virtual bool IsPlayer() const;
-    void SetTarget(CAIObject*);
-    void Init();
-    bool UpdateReactionTime();
-    void UpdateTargetPosition();
-    void WalkNextSplinePathPoint();
-    void WalkAStarPath();
-    void WalkToCoverPointDirect();
-    void WalkToCoverPointIndirect();
-    void WalkToCoverPoint();
-    void CheckCoverpointUsefulness();
-    void WalkToArbitraryPoint();
-    void ProcessObstacleAvoidance();
-
-    CAIObject* m_next;
-    void* m_owner;
-    unsigned char unknown0c[8];
-    unsigned char m_team;
-    unsigned char data015;
-    unsigned char unknown016[174];
-    void* m_target;
-    unsigned char unknown0c8[236];
-    int data1b4;
-    int data1b8;
-    int data1bc;
-    int data1c0;
-    int data1c4;
-    int data1c8;
-    unsigned char unknown01cc[8];
-    int data1d4;
-    unsigned char unknown01d8[60];
-    int data214;
-    int m_walkMode;
-    unsigned char unknown021c[200];
-    bool m_avoidObstacles;
-    unsigned char unknown02e5[1107];
-};
-
-class CAITankObject : public CAIObject {
-public:
-    static void* operator new(unsigned long, void*);
-    static void operator delete(void*) {}
-    virtual ~CAITankObject();
-    CAITankObject(void*);
-    CAIObject* ChooseTarget(CAIObject*, float);
-    void SetupTargetMatchList(aifilter_target_mode, aistatus_match*, int);
-    void ResetTargetMatchList(aifilter_target_mode);
-    void Init();
-    virtual void Update(float);
-    virtual void PreUpdate();
-
-    float data738;
-    float data73c;
-    aifilter_target_mode m_targetMode;
-    aistatus_match m_matches[4];
-    int m_matchCount;
-    CAIFilterRealPosition m_positions[3];
-};
+#include "game/CAITankObject.h"
 
 CAITankObject::CAITankObject(void* owner) {
-    m_owner = owner;
+    m_filter = (CAIFilterObject*)owner;
     m_targetMode = (aifilter_target_mode)3;
 }
 
@@ -107,7 +42,7 @@ void CAITankObject::PreUpdate() {
 void CAITankObject::Update(float) {
     if (UpdateReactionTime() && m_target)
         UpdateTargetPosition();
-    switch (m_walkMode) {
+    switch (m_parameters.m_moveMode) {
     case 1:
         WalkNextSplinePathPoint();
         break;
@@ -132,20 +67,20 @@ void CAITankObject::Update(float) {
     }
     if (m_avoidObstacles)
         ProcessObstacleAvoidance();
-    data1b4 = 15.0f * (data738 / data73c) + 0.999f;
-    data1c0 = 4;
-    data1c4 = 1;
+    m_status.m_values[0] = 15.0f * (m_health / m_maxHealth) + 0.999f;
+    m_status.m_values[3] = 4;
+    m_status.m_values[4] = 1;
 }
 
 void CAITankObject::Init() {
     CAIObject::Init();
-    data1b4 = 15.0f * (data738 / data73c) + 0.999f;
-    data1b8 = data015;
-    data1bc = data214;
-    data1c0 = 4;
-    data1c4 = 1;
-    data1c8 = m_team;
-    data1d4 = 0;
+    m_status.m_values[0] = 15.0f * (m_health / m_maxHealth) + 0.999f;
+    m_status.m_values[1] = m_unknown015;
+    m_status.m_values[2] = m_parameters.m_unknown24;
+    m_status.m_values[3] = 4;
+    m_status.m_values[4] = 1;
+    m_status.m_values[5] = m_team;
+    m_status.m_values[8] = 0;
     m_targetMode = (aifilter_target_mode)3;
 }
 

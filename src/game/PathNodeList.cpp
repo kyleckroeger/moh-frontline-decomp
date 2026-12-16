@@ -83,74 +83,27 @@ inline void ChangeEndian(float& value) {
     EndianSwap(f, true);
 }
 
-class CPathNodeList {
-public:
-    struct PathNodes {
-        PathNodes() : count(0), nodes(0), marked(true) {}
-        bool operator!=(const PathNodes& o) const { return nodes != o.nodes; }
-        int count;
-        CPathNode** nodes;
-        bool marked;
-    };
+#include "game/CPathNodeList.h"
 
-    CPathNodeList(void* base, BPDPathFindingNode* nodes, int count);
-
-    CPathNode* GetClosestNode(const CAIFilterRealPosition&, bool) const;
-    CPathNode* GetClosestNode(const CAIFilterRealPosition&, const CAIFilterRealVector3&) const;
-    static unsigned int MakeKey(const CAIFilterRealPosition& p) {
-        int cy = (int)((p.y + 2.5f) / 5.0f) + 16384;
-        int cx = (int)((p.x + 2.5f) / 5.0f) + 16384;
-        return ((cy & 0x7fff) << 16) + ((cx & 0x7fff) << 1);
-    }
-    static unsigned int MakeKey(const CVector3& p) {
-        int cy = (int)((p.d.v[1] + 2.5f) / 5.0f) + 16384;
-        int cx = (int)((p.d.v[0] + 2.5f) / 5.0f) + 16384;
-        return ((cy & 0x7fff) << 16) + ((cx & 0x7fff) << 1);
-    }
-
-    static unsigned int MakeKey2(float x, float y) {
-        int cy = (int)((y + 2.5f) / 5.0f) + 16384;
-        int cx = (int)((x + 2.5f) / 5.0f) + 16384;
-        return ((cy & 0x7fff) << 16) + ((cx & 0x7fff) << 1);
-    }
-    static unsigned int MakeKey(int cx, int cy) {
-        return ((cy & 0x7fff) << 16) + ((cx & 0x7fff) << 1);
-    }
-    static int GetX(unsigned int key) { return (key >> 1) & 0x7fff; }
-    static int GetY(unsigned int key) { return (key >> 16) & 0x7fff; }
-
-    static bool DisableNodes(PathNodes cell, const IVolume* volume) {
-        CVolSphere sphere;
-        sphere.SetRadius(1.0f);
-        bool changed = false;
-        for (int i = 0; i < cell.count; i++) {
-            CCollision collision;
-            CPathNode* node = cell.nodes[i];
-            const CPathNodePosition& n = node->m_position;
-            const CAIFilterRealPosition& position = CAIFilterRealPosition(n.x, n.y, n.z);
-            const CVector3& center = CVector3(position.x, position.y, position.z);
-            sphere.SetCenter(center);
-            if (sphere.TestCollision(*volume, collision, false) != 1) {
-                node->m_enabled = 0;
-                changed = true;
-            }
+// Disables the nodes of a cell that touch the volume (inferred, no symbol).
+inline bool CPathNodeList::DisableNodes(PathNodes cell, const IVolume* volume) {
+    CVolSphere sphere;
+    sphere.SetRadius(1.0f);
+    bool changed = false;
+    for (int i = 0; i < cell.count; i++) {
+        CCollision collision;
+        CPathNode* node = cell.nodes[i];
+        const CPathNodePosition& n = node->m_position;
+        const CAIFilterRealPosition& position = CAIFilterRealPosition(n.x, n.y, n.z);
+        const CVector3& center = CVector3(position.x, position.y, position.z);
+        sphere.SetCenter(center);
+        if (sphere.TestCollision(*volume, collision, false) != 1) {
+            node->m_enabled = 0;
+            changed = true;
         }
-        return changed;
     }
-
-    void DisableCollidingNodes(const IVolume* volume);
-
-    static void EnableAll();
-    CPathNode* GetPathNodeByID(int) const;
-    CPathNode* GreedySearchAwayFromPoint(const CAIFilterRealPosition&, const CAIFilterRealPosition&, float) const;
-
-    static dwi::hash_map<unsigned int, PathNodes> s_pathNodeMap;
-    static CPathNode** s_pPathNodeMapEntries;
-    static CPathNodeList* s_pnlCurrent;
-
-    CPathNode* m_nodes;
-    int m_count;
-};
+    return changed;
+}
 
 CPathNodeList* CPathNodeList::s_pnlCurrent;
 CPathNode** CPathNodeList::s_pPathNodeMapEntries;

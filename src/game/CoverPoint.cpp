@@ -59,90 +59,30 @@ inline void ChangeEndian(int& value) {
 
 inline float Dot(const CAIFilterRealVector3& a, const CVector3& b) { return a.x * b.d.v[0] + a.y * b.d.v[1] + a.z * b.d.v[2]; }
 
-// A cover point's record in the level file. Its flag word is little-endian.
-struct CoverPointObjectView {
-    unsigned char unknown00[16];
-    float x;
-    float y;
-    float z;
-    CQuaternion orientation;
-    unsigned char unknown2c[68];
-    union {
-        int word;
-        struct {
-            unsigned char m_flag80 : 1;
-            unsigned char m_flag40 : 1;
-            unsigned char m_flag20 : 1;
-            unsigned char m_flag10 : 1;
-            unsigned char m_flag08 : 1;
-            unsigned char m_flag04 : 1;
-            unsigned char m_flag02 : 1;
-            unsigned char m_flag01 : 1;
-        } bits;
-    } flags;
-
-    void GetFront(CAIFilterRealVector3& v) const {
-        CMatrix matrix;
-        orientation.GetMatrix(matrix);
-        matrix.GetFront((CVector3&)v);
-    }
-};
-
 class CAIObject;
 
-class CCoverPoint {
-public:
-    void FlagAsUnoccupied(COVERPOINT_TYPE);
-    bool FlagAsOccupied(COVERPOINT_TYPE);
-    void Invalidate();
-    bool ProvidesCover(const CAIFilterRealPosition&, const CAIFilterRealPosition*, const CAIObject*) const;
-    int CheckLineCollision(const CAIFilterRealPosition&, const CAIFilterRealPosition&, CAIFilterRealPosition*) const;
-    void GetModifiedPosition(CAIFilterRealVector3&, COVERPOINT_TYPE) const;
-    COVERPOINT_TYPE GetAvailablePeekPosition() const;
-    CAIFilterRealVector3 GetPeekLocation();
+#include "game/CCoverPoint.h"
 
-    void GetTypes(CoverPointTypes& out) const {
-        CoverPointTypes types;
-        types.m_bits = m_object->flags.word;
-        ChangeEndian(*(int*)&types.m_bits);
-        struct { unsigned int mask; unsigned int type; } table[8] = {
-            {0x01, 1}, {0x02, 2}, {0x04, 4}, {0x08, 4}, {0x10, 1}, {0x20, 2}, {0x40, 1}, {0x80, 2}};
-        unsigned int bits = 0;
-        for (int i = 0; i < 8; i++) {
-            if (types.m_bits & table[i].mask)
-                bits |= table[i].type;
-        }
-        types.m_bits = bits;
-        types &= 0xff;
-        out.m_bits = types.m_bits & (CoverPointTypes(1) | 2 | 4).m_bits;
-        types.m_bits = out.m_bits;
+// The sides this cover point offers (inferred, no symbol).
+inline void CCoverPoint::GetTypes(CoverPointTypes& out) const {
+    CoverPointTypes types;
+    types.m_bits = m_object->flags.word;
+    ChangeEndian(*(int*)&types.m_bits);
+    struct { unsigned int mask; unsigned int type; } table[8] = {
+        {0x01, 1}, {0x02, 2}, {0x04, 4}, {0x08, 4}, {0x10, 1}, {0x20, 2}, {0x40, 1}, {0x80, 2}};
+    unsigned int bits = 0;
+    for (int i = 0; i < 8; i++) {
+        if (types.m_bits & table[i].mask)
+            bits |= table[i].type;
     }
+    types.m_bits = bits;
+    types &= 0xff;
+    out.m_bits = types.m_bits & (CoverPointTypes(1) | 2 | 4).m_bits;
+    types.m_bits = out.m_bits;
+}
 
-    void GetFront(CAIFilterRealVector3& v) const { m_object->GetFront(v); }
-
-    unsigned int m_occupied;
-    CoverPointObjectView* m_object;
-};
-
-struct AIFilterScriptView {
-    unsigned char unknown00[12];
-    BSObject* script;
-};
-
-class CAIObject {
-public:
-    static CAIObject* GetGlobalListStart();
-
-    unsigned char unknown000[4];
-    CAIObject* m_next;
-    AIFilterScriptView* m_filter;
-    unsigned char unknown00c[8];
-    unsigned char m_team;
-    unsigned char unknown015[3];
-    CAIFilterRealPosition m_position;
-    unsigned char unknown028[616];
-    CCoverPoint* m_coverPoint;
-};
+#include "game/CAIObject.h"
+#include "game/CAIFilterObject.h"
 
 // The cosine of 30 degrees, in radians.
 static const float cosCoverPointEffectiveAngle = cos(0.5235988f);
@@ -210,7 +150,7 @@ void CCoverPoint::FlagAsUnoccupied(COVERPOINT_TYPE type) {
     m_occupied &= ~type;
 }
 
-int CCoverPoint::CheckLineCollision(const CAIFilterRealPosition& from, const CAIFilterRealPosition& to, CAIFilterRealPosition* out) const {
+COVERPOINT_WALK_MODE CCoverPoint::CheckLineCollision(const CAIFilterRealPosition& from, const CAIFilterRealPosition& to, CAIFilterRealPosition* out) const {
     if (CAIFilterGlobal::CheckCollisionLineToEnvironment(from, to, 0)) {
         CAIFilterRealVector3 test;
         CoverPointTypes types;
@@ -228,7 +168,7 @@ int CCoverPoint::CheckLineCollision(const CAIFilterRealPosition& from, const CAI
                 test.z = from.z + side.z;
                 if (!CAIFilterGlobal::CheckCollisionLineToEnvironment(test, to, 0)) {
                     float z = test.z; float y = test.y; float x = test.x; out->x = x; out->y = y; out->z = z;
-                    return 2;
+                    return (COVERPOINT_WALK_MODE)2;
                 }
             }
             {
@@ -242,10 +182,10 @@ int CCoverPoint::CheckLineCollision(const CAIFilterRealPosition& from, const CAI
                 test.z = from.z + side.z;
                 if (!CAIFilterGlobal::CheckCollisionLineToEnvironment(test, to, 0)) {
                     float z = test.z; float y = test.y; float x = test.x; out->x = x; out->y = y; out->z = z;
-                    return 2;
+                    return (COVERPOINT_WALK_MODE)2;
                 }
             }
-            return 0;
+            return (COVERPOINT_WALK_MODE)0;
         }
         CAIFilterRealVector3 side;
         GetFront(side);
@@ -264,11 +204,11 @@ int CCoverPoint::CheckLineCollision(const CAIFilterRealPosition& from, const CAI
         test.z = from.z + side.z;
         if (!CAIFilterGlobal::CheckCollisionLineToEnvironment(test, to, 0)) {
             float z = test.z; float y = test.y; float x = test.x; out->x = x; out->y = y; out->z = z;
-            return 2;
+            return (COVERPOINT_WALK_MODE)2;
         }
-        return 0;
+        return (COVERPOINT_WALK_MODE)0;
     }
-    return 1;
+    return (COVERPOINT_WALK_MODE)1;
 }
 
 bool CCoverPoint::ProvidesCover(const CAIFilterRealPosition& position, const CAIFilterRealPosition* threat,
@@ -322,7 +262,7 @@ void CCoverPoint::Invalidate() {
     data->flags.bits.m_flag20 = 0;
     for (CAIObject* object = CAIObject::GetGlobalListStart(); object; object = object->m_next) {
         if (object->m_coverPoint == this)
-            BSObjectTriggerEvent(object->m_filter->script, 62, 0, 0, true);
+            BSObjectTriggerEvent(object->m_filter->m_script, 62, 0, 0, true);
     }
 }
 

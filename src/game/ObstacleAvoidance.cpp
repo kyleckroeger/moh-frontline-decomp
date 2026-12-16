@@ -46,35 +46,13 @@ bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 
 #include "game/CAIFilterRealPosition.h"
 
-class CAIFilterRealEulerDirection {
-public:
-    void CalculateAngleDiff(const CAIFilterRealPosition&, const CAIFilterRealPosition&, float*, float*) const;
-
-    float m_angles[3];
-};
-
-/* Only the members used here are part of this view. */
 #include "game/CAIFilterObject.h"
 
 
 #include "game/CAIFilterGlobal.h"
 
 
-/* Only the members used here are part of this view. */
-class CAIObject {
-public:
-    void GetCoordinateAxisDirection(CAIFilterRealVector3*, CAIFilterRealVector3*, CAIFilterRealVector3*);
-    unsigned long GetFlags() const { return m_flags; }
-
-    unsigned char unknown000[8];
-    CAIFilterObject* m_filter;
-    unsigned char unknown00c[12];
-    CAIFilterRealPosition m_position;
-    unsigned char unknown028[56];
-    CAIFilterRealEulerDirection m_direction;
-    unsigned char unknown06c[324];
-    unsigned long m_flags;
-};
+#include "game/CAIObject.h"
 
 inline void CopyPosition(CAIFilterRealPosition& out, const CAIFilterRealPosition& in) {
     float y;
@@ -86,113 +64,7 @@ inline void CopyPosition(CAIFilterRealPosition& out, const CAIFilterRealPosition
     out.z = z;
 }
 
-class CObstacleGridEntry {
-public:
-    CObstacleGridEntry();
-    ~CObstacleGridEntry();
-    /* Inferred: the blocked flags as a mask (bit 0 = height level 2). */
-    bool IsBlocked() const { if (m_blocked[2]) return true; return false; }
-    int GetBlockedMask() const {
-        int mask = 0;
-        if (IsBlocked())
-            mask = 1;
-        if (m_blocked[1])
-            mask += 2;
-        if (m_blocked[0])
-            mask += 4;
-        return mask;
-    }
-    /* Inferred: each direction's distance, blocked when below the range. */
-    void Set(int i, float distance, float range) {
-        m_distance[i] = distance;
-        if (distance < range)
-            m_blocked[i] = true;
-        else
-            m_blocked[i] = false;
-    }
-    void Reset(float distance, float range, const CAIFilterRealPosition& position) {
-        for (int i = 0; i < 3; i++) {
-            m_distance[i] = distance;
-            if (distance < range)
-                m_blocked[i] = true;
-            else
-                m_blocked[i] = false;
-        }
-        float y;
-        float z = position.z;
-        y = position.y;
-        float x = position.x;
-        m_position.x = x;
-        m_position.y = y;
-        m_position.z = z;
-    }
-
-    float m_distance[3];
-    bool m_blocked[3];
-    unsigned char unknown0f[1];
-    CAIFilterRealPosition m_position;
-} __attribute__((aligned(8)));
-
-class CObstacleAvoidance {
-public:
-    void DetermineNewObjectivePosition(CAIFilterRealPosition&);
-    void RunEnvironmentCollisionChecks();
-    void PrepareForAvoidance(CAIFilterRealPosition&);
-    ~CObstacleAvoidance();
-    CObstacleAvoidance();
-    /* Inferred helpers of DetermineNewObjectivePosition. */
-    bool HasClearance() const {
-        if (0.0f == m_unknown38c[2])
-            return false;
-        return true;
-    }
-    bool IsClear(float distance, int line) const {
-        if (distance < m_grid[line].m_distance[1] && distance < m_grid[line].m_distance[1] && distance < m_grid[line].m_distance[2])
-            return true;
-        return false;
-    }
-    bool ShouldAvoid(int line, int mask) const {
-        bool has = HasClearance();
-        if (!has)
-            return false;
-        if (line != 5)
-            return false;
-        switch (mask) {
-        case 0:
-        case 1:
-        case 5:
-        case 7:
-            return false;
-        case 2:
-        case 3:
-        case 6:
-            return false;
-        }
-        if (m_grid[line].m_distance[0] < 0.25f + m_unknown38c[2])
-            return false;
-        return true;
-    }
-
-    unsigned short m_line;
-    short m_counters[3];
-    short m_balance;
-    unsigned char unknown00a[2];
-    float m_range;
-    float m_scale;
-    unsigned char unknown014[4];
-    CObstacleGridEntry m_grid[13];
-    CObstacleGridEntry m_previousGrid[13];
-    float m_unknown358;
-    float m_unknown35c;
-    float m_unknown360;
-    int m_unknown364;
-    CAIFilterRealPosition m_position;
-    CAIFilterRealPosition m_avoidPosition;
-    CAIObject* m_owner;
-    float m_unknown38c[3];
-    int m_unknown398;
-    int m_unknown39c;
-};
+#include "game/CObstacleAvoidance.h"
 
 CVector3 f_rv3ObstacleAvoidanceLines[13];
 float f_rrObstacleAvoidanceLineAngleMin[11];
@@ -211,15 +83,15 @@ inline int FindLine(float angle) {
 }
 
 void CObstacleAvoidance::DetermineNewObjectivePosition(CAIFilterRealPosition& out) {
-    switch (m_unknown398) {
+    switch (m_state) {
     case 3:
     default:
         CopyPosition(out, m_position);
         break;
     case 4:
         CopyPosition(out, m_position);
-        if (m_owner->m_position.GetDistanceSquaredXYReal(m_avoidPosition) < 0.25f + m_unknown38c[2]) {
-            m_unknown398 = 3;
+        if (m_owner->m_position.GetDistanceSquaredXYReal(m_avoidPosition) < 0.25f + m_clearanceSquared) {
+            m_state = 3;
             BSObjectTriggerEvent(m_owner->m_filter->m_script, 144, 0, 0, false);
         }
         break;
@@ -227,7 +99,7 @@ void CObstacleAvoidance::DetermineNewObjectivePosition(CAIFilterRealPosition& ou
         float distance = m_owner->m_position.GetDistanceSquaredXYReal(m_position);
         float other;
         float angle;
-        m_owner->m_direction.CalculateAngleDiff(m_owner->m_position, m_position, &angle, &other);
+        m_owner->m_angles.CalculateAngleDiff(m_owner->m_position, m_position, &angle, &other);
         int low;
         int next;
         int line = FindLine(angle);
@@ -237,7 +109,7 @@ void CObstacleAvoidance::DetermineNewObjectivePosition(CAIFilterRealPosition& ou
         } else {
             int mask = m_grid[line].GetBlockedMask();
             if (ShouldAvoid(line, mask)) {
-                m_unknown398 = 4;
+                m_state = 4;
                 clear = true;
                 CopyPosition(m_avoidPosition, m_grid[line].m_position);
             } else {
@@ -249,18 +121,18 @@ void CObstacleAvoidance::DetermineNewObjectivePosition(CAIFilterRealPosition& ou
         }
         if (clear) {
             CopyPosition(out, m_position);
-            m_unknown39c = 0;
+            m_side = 0;
             return;
         }
         low = line;
         next = -1;
-        if (m_unknown39c == 1) {
+        if (m_side == 1) {
             if (line > 0) {
                 int t = line - 1;
                 next = t;
                 low = t;
             }
-        } else if (m_unknown39c == 2) {
+        } else if (m_side == 2) {
             if (line < 10) {
                 int t = line + 1;
                 next = t;
@@ -304,7 +176,7 @@ void CObstacleAvoidance::RunEnvironmentCollisionChecks() {
     CAIFilterRealVector3 up;
     CAIFilterRealVector3 offset;
     CopyPosition(start, m_owner->m_position);
-    start.z += m_unknown360;
+    start.z += m_height;
     m_owner->GetCoordinateAxisDirection(&forward, &right, &up);
     if (m_line == 12)
         start += (offset = forward) *= -0.5f;
@@ -330,26 +202,26 @@ void CObstacleAvoidance::RunEnvironmentCollisionChecks() {
     }
     if (distance == -1.0f) {
         if (m_line == 11 || m_line == 5 || m_line == 12) {
-            m_counters[m_unknown364]--;
-            if (m_counters[m_unknown364] <= 0)
-                m_previousGrid[5].Set(m_unknown364, range, range);
+            m_counters[m_heightLevel]--;
+            if (m_counters[m_heightLevel] <= 0)
+                m_previousGrid[5].Set(m_heightLevel, range, range);
         } else {
-            m_previousGrid[m_line].Set(m_unknown364, length, length);
+            m_previousGrid[m_line].Set(m_heightLevel, length, length);
         }
         m_balance--;
     } else {
         if (m_line == 5) {
-            m_counters[m_unknown364] = 3;
-            m_previousGrid[5].Set(m_unknown364, distance, range);
+            m_counters[m_heightLevel] = 3;
+            m_previousGrid[5].Set(m_heightLevel, distance, range);
         } else if (m_line == 11 || m_line == 12) {
-            m_counters[m_unknown364] = 3;
-            m_previousGrid[5].Set(m_unknown364, 3.0f * distance, range);
+            m_counters[m_heightLevel] = 3;
+            m_previousGrid[5].Set(m_heightLevel, 3.0f * distance, range);
         } else {
-            m_previousGrid[m_line].Set(m_unknown364, distance, length);
+            m_previousGrid[m_line].Set(m_heightLevel, distance, length);
         }
         m_balance++;
     }
-    switch (m_unknown398) {
+    switch (m_state) {
     case 0:
         // gives the original's dead branch after the dispatch
         if (distance == -1.0f)
@@ -363,14 +235,14 @@ void CObstacleAvoidance::RunEnvironmentCollisionChecks() {
         end.z += 2.0f;
         distance = CAIFilterGlobal::GetCollisionDistLineToEnvironment(start, end, m_owner->m_filter, 4.0f);
         if (distance == -1.0f)
-            m_unknown358 = 4.0f;
+            m_ceilingDistance = 4.0f;
         else
-            m_unknown358 = distance;
+            m_ceilingDistance = distance;
         break;
     case 3:
-        if ((m_owner->GetFlags() & 4) == 4) {
-            m_owner->m_flags &= ~4;
-            m_unknown398 = 0;
+        if ((m_owner->GetStatusFlags() & 4) == 4) {
+            m_owner->m_statusFlags &= ~4;
+            m_state = 0;
         } else {
             CopyPosition(start, m_owner->m_position);
             start.z -= 2.1f;
@@ -378,9 +250,9 @@ void CObstacleAvoidance::RunEnvironmentCollisionChecks() {
             end.z -= 2.0f;
             distance = CAIFilterGlobal::GetCollisionDistLineToEnvironment(start, end, m_owner->m_filter, 4.0f);
             if (distance == -1.0f)
-                m_unknown35c = 4.0f;
+                m_floorDistance = 4.0f;
             else
-                m_unknown35c = distance;
+                m_floorDistance = distance;
         }
         break;
     }
@@ -401,19 +273,19 @@ void CObstacleAvoidance::RunEnvironmentCollisionChecks() {
                 m_scale = m_range / 112.5f;
             }
         }
-        switch (m_unknown364) {
+        switch (m_heightLevel) {
         case 0:
         default:
-            m_unknown360 = 0.8f;
-            m_unknown364 = 1;
+            m_height = 0.8f;
+            m_heightLevel = 1;
             break;
         case 1:
-            m_unknown360 = 1.2f;
-            m_unknown364 = 2;
+            m_height = 1.2f;
+            m_heightLevel = 2;
             break;
         case 2:
-            m_unknown360 = 0.4f;
-            m_unknown364 = 0;
+            m_height = 0.4f;
+            m_heightLevel = 0;
             m_balance = 0;
             memcpy(m_grid, m_previousGrid, sizeof(m_grid));
             break;
@@ -423,8 +295,8 @@ void CObstacleAvoidance::RunEnvironmentCollisionChecks() {
 
 void CObstacleAvoidance::PrepareForAvoidance(CAIFilterRealPosition& position) {
     m_line = 0;
-    m_unknown360 = 0.4f;
-    m_unknown364 = 0;
+    m_height = 0.4f;
+    m_heightLevel = 0;
     float x;
     float z = position.z;
     float y = position.y;
@@ -432,8 +304,8 @@ void CObstacleAvoidance::PrepareForAvoidance(CAIFilterRealPosition& position) {
     m_position.x = x;
     m_position.y = y;
     m_position.z = z;
-    m_unknown398 = 0;
-    m_unknown39c = 0;
+    m_state = 0;
+    m_side = 0;
     m_balance = 0;
     m_range = 112.5f;
     m_scale = 1.0f;
@@ -445,11 +317,11 @@ void CObstacleAvoidance::PrepareForAvoidance(CAIFilterRealPosition& position) {
     for (; entry < end; entry++)
         entry->Reset(m_range, m_range, m_position);
     memcpy(m_grid, m_previousGrid, sizeof(m_grid));
-    m_unknown358 = 4.0f;
-    m_unknown35c = 4.0f;
+    m_ceilingDistance = 4.0f;
+    m_floorDistance = 4.0f;
     m_unknown38c[0] = 0.0f;
     m_unknown38c[1] = 0.0f;
-    m_unknown38c[2] = 0.0f;
+    m_clearanceSquared = 0.0f;
 }
 
 CObstacleAvoidance::~CObstacleAvoidance() {

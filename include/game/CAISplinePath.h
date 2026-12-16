@@ -10,7 +10,12 @@
 class CAISplinePathManager;
 class CAISplinePathSegment;
 class CVector3;
-struct _aifilter_simple_v3;
+// A path point of the level file (AIFilter.cpp swaps it).
+struct _aifilter_simple_v3 {
+    float x;
+    float y;
+    float z;
+};
 
 class CAISplinePath {
 public:

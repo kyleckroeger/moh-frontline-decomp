@@ -326,20 +326,20 @@
     "src/ea/timer.cpp": "5fbb8bd406632aa10e62ca1c8523eee1e88d3fcd17e3edcdf1b3d7cfd0f19708",
     "src/ea/timerthread.cpp": "6bdb3b3fbcdb8cfa0623d3ad505e78ee80df6162bd662aceb341b38c11417ce6",
     "src/game/AIDoodad.cpp": "d2428c10897b243e704821f46f4f676518b02844707bb222d3d42f6859517b6d",
-    "src/game/AIFilter.cpp": "2aba82922d7514ccbd9e0cb2d53e4d9015de8b62ba80c2184440cac5b42bb46a",
+    "src/game/AIFilter.cpp": "f10ae075deed939e54647f5a79a729739ce52cc7a9afb7abf9134d63999dd793",
     "src/game/AIObject.cpp": "06d91e4acfe332634824e8c85063f1c7285887ed4504bf343b3982eacc44750e",
     "src/game/AIObject_ctor.cpp": "cdb6c9e7f058b66ceaec10d434a1799fa09fe47cb4f69151470bbb99b8ff955c",
-    "src/game/AIPlayerDoodad.cpp": "e8397f1df4530dbb5422d7175d358f0eee759aa043a8ba58f9c33ebe5822e4f5",
-    "src/game/AIPlayerObject.cpp": "a3e5acbbedeb213c89604903e8b2dd8848efc04ff3982d9264f34c60707f7e00",
-    "src/game/AISoldierDoodad.cpp": "984e67b7cd5cc46b16126e551ab3f364aa4610bfc0b9230397469706856bbf16",
-    "src/game/AISoldierObject.cpp": "8ceb84f34ce3a74454d82df72f4ce2b1e27e3657d00bb59d8adb4a03a9749ac0",
-    "src/game/AISplinePath.cpp": "fdc16b554fa8b1d26fca282389917749ab3a59d2f7451f7399bf6e9ead5b56b2",
-    "src/game/AIStatus.cpp": "348735ada0aae6ea0d84cad06cfd798fcc8a7b6bfa03312b7289a5b7dcafbd0b",
-    "src/game/AITankDoodad.cpp": "75dc222822aaf59e3f41e246e6492b917f8e49488026d0ac0db7d8d7e91c685a",
-    "src/game/AITankObject.cpp": "abce4adba560deb090724155b918f85138ceb3d6047f0b66a1fed4d63479eb0d",
+    "src/game/AIPlayerDoodad.cpp": "982ee2013f9059368591c709399f208b0bada0f2d96871d9504566c725196c34",
+    "src/game/AIPlayerObject.cpp": "f1f49156a9fa52ba4db8e53db65236d1a46d19becf04f0bf79e38d408606fd5c",
+    "src/game/AISoldierDoodad.cpp": "cfc27cf26a10b29cbe663d57d2c60b1d72fab94d6c78f6f9d85e5bd1d59f6974",
+    "src/game/AISoldierObject.cpp": "ae469761c1c74a35ca0ae97802fed8776de8c1d8c2b3f985888f8ace2c55c29b",
+    "src/game/AISplinePath.cpp": "8f20667b377c4d36e9653a829220fa134675cb17e76b590a8dc7b1a078f5c0c0",
+    "src/game/AIStatus.cpp": "5f94b0f4bda69c6ae340df7c06e9bbcefdf28c7b88e4f01c81395a7b39dab685",
+    "src/game/AITankDoodad.cpp": "854a653afc2d42e0862f02be4977ebf83941c399939ec07c58815904f6e0e6df",
+    "src/game/AITankObject.cpp": "2bc145df5ac0ad257909d7c64c60390607a0e332a6a1d774af1b1c93e2b5249b",
     "src/game/AnimObjFactory.cpp": "3b21100c4404943e0e21a914c45ce3c91d0d82d796dc3474d3bf32b1ad9cde2a",
     "src/game/ConfigGC.cpp": "7afe41554cb7b0678d757de8fc6c47f460b8809d35368d8a4e7b981a94ab4da2",
-    "src/game/CoverPoint.cpp": "e466d592730395f8c1f37c9b3011bcd16064b6bcc35c651638cfed947eaa8b09",
+    "src/game/CoverPoint.cpp": "1e792a73c678462c8c6f2871c0c50ad7571d18ca4ab55d2a1c01dfaf1e458c6a",
     "src/game/GameMessage.cpp": "28f683f478b3956704e0a5e10874f20a4f05eab531a50e9594734a19924b0b16",
     "src/game/IStudio.cpp": "a5c0b4a0077513c8c55f26d27fc21942a7a471a83cad37177fc2de6d8077cee9",
     "src/game/IStudioFuncs.cpp": "521d3537bdb612186936388a00fc8a0bb2d680617077f1c451d92d3004e57984",
@@ -348,8 +348,8 @@
     "src/game/MathFun.cpp": "8c2da35cb97ec0ebfa910e263d3d3dd6bf1da3b3089a673a322fcc44eec6dabd",
     "src/game/MemoryCardGC.cpp": "902809f3db5887727c6bbfa725a0c8afccf78bfd4fb72317b929e174f5903d90",
     "src/game/Moh2.cpp": "8f780c2f1c697713edfd41d0a435846db30b31391a96f5a5fb0a1bd2703ad7d0",
-    "src/game/ObstacleAvoidance.cpp": "9aa8034e93b2a8a94d4a7b7cf4d35dbf572beeaaa4a91cadcfafec3aa8b3b97e",
-    "src/game/PathNodeList.cpp": "dc0cbbe8f248e931f08b7ae1dcd9171d366925424d77da363ae31b8269ad731c",
+    "src/game/ObstacleAvoidance.cpp": "fa4adc77be86e9f83dcd3368bb4bb8bea86230b3a8f17aeaa33bef788d16d9b2",
+    "src/game/PathNodeList.cpp": "4b6e0ab5c8296a800008733ed2309b2e4fbd541bf457e155c69ae842f57c5145",
     "src/game/Pause.cpp": "a03feb80363bce54860c502534ed4b28f91080c0672e3f6d59d510c19e7154aa",
     "src/game/Screen.cpp": "a75156ffbc09ce81fc2b0ceb51a56df3326751e7dd60d517614c03a3d2256b16",
     "src/game/SearchNode.cpp": "c18fab36cdc8ebdf1aae4fc7859e85f0124a6547caa0dc328988b8e776ab0b92",
@@ -368,7 +368,7 @@
     "src/game/UserInterface.cpp": "728a31149c22e15b9e950cf50f8b52c03ede978007e63f27d66d4ad1f9293bdc",
     "src/game/alarm.cpp": "4c296424ccd40add236c660eef2a2e478f36a3740cbeb4aba7a0273bbf1cff2e",
     "src/game/anim.cpp": "dd1a6a96e132f14b548d6a9fb5852f86ae552c0e23adbb9fb36d688120b695ed",
-    "src/game/anim_callback.cpp": "324c3d84f982f382f3ecaf7e88ebe3b92090b9f0748831f904568c3ec7f10230",
+    "src/game/anim_callback.cpp": "159fb01572e77393f749a81809f1c8b1f93ada50e27d6e88f01c73c5ef1a77a9",
     "src/game/anim_obj.cpp": "4bee4097a81d71a191f2124984f168adb644e3a17f97233876eeea61d2a5ef5d",
     "src/game/animated.cpp": "3c9b7fbc6ba9348931c0ba6ff5be471085c9a108115a17ebd4904334b9309107",
     "src/game/animated_volume.cpp": "9d868f55893775047e5c2d6b97662c43343a74daaffbb91ba81c755732128c7f",
@@ -390,7 +390,7 @@
     "src/game/bigswizzler.cpp": "59fb935aa1eb3f0419a301e0e0aacb877c0310065d7f0795710224eed8ec89ca",
     "src/game/bigyuvswizzler.cpp": "c751bfd436eac2e2eb66c8903cad329be760c3d2b0e06422c82958aa4037902d",
     "src/game/box.cpp": "1d2274996704bfa851ef05050743ed7013d344f5f349190f468470dd3d6103e0",
-    "src/game/bsbifunc.cpp": "d3a0a616b3e0553038a6ee02f68a7e51434cc60af1c5d1db0bb4ce63bce5bb67",
+    "src/game/bsbifunc.cpp": "f3174deb5e7abbe76c9b1825552de6a0a35dcaee6bc7147cefd83bec31e35859",
     "src/game/bsevents.cpp": "afde0b614ab02de6f02e9c76ea31df7f4cb3ecb094dcdafc8398076ea03c756a",
     "src/game/bsfile.cpp": "b705aa2a55bb67264d9d05b0efe0421948508917b32e2a8341ac1596f6ce7fee",
     "src/game/bsmachin.cpp": "22825ad393f12e5ec900e335841e4f4900c1d192e220b9f9b763596400e542a3",
@@ -863,17 +863,24 @@
     "include/game/CAIFilterGlobal.h": "10ab1e37efcaf18fb2c3bc7cb67e4d46cef0fa50bf4609bdfe94aec687533823",
     "include/game/CAIFilterObject.h": "9e6608440e73eb9511673103948e1246c3568d8051e1c0ce68e800984f89e856",
     "include/game/CAIFilterPlayerObject.h": "e76c2a725480f717c9814ced8d6a422365a790a3135e3fc5bcfb22086e0685e1",
+    "include/game/CAIFilterRealEulerDirection.h": "c0c63801248850ce3f90926195c95196513f9be1ad55ce9d4d7eb7e638028d56",
     "include/game/CAIFilterRealPosition.h": "f3bf98e255d8e448bfd15cff2075207ca0fa678c1c6584581c4d0f66ec3a04f4",
     "include/game/CAIFilterRealVector3.h": "8a20073cb51f6e4675d193e2a3b000478bee438ed87a817b5506a837aa42eaa3",
     "include/game/CAIFilterSoldierObject.h": "c962716d2b9daada93279bf71947efa2f63a939d272583f69897574f7ec04a23",
+    "include/game/CAIFilterSoundInfo.h": "901a68c91876fd133611ceac276e11e5df21d97f27b14885652f97d58e540fca",
+    "include/game/CAIFilterTankObject.h": "d37b99fb43ac5ded6c81b7ef4422d95b78dc0f2d40fa3725ff7625cfb95b79bb",
+    "include/game/CAIObject.h": "ed73e3a29e02b0091a95e5f3297b3589ded33c9cd7ff8746cbbef1245852a1bd",
     "include/game/CAIPlayerDoodad.h": "ebdb6c3d1f9bb1587818212176503ac88e913aeb1ecd72bc757cd35dc894d4b6",
+    "include/game/CAIPlayerObject.h": "eec4dc3599f463082476ca2bcfa40c426c8338ee8fb262fd3ffa74fd8438d051",
     "include/game/CAISoldierDoodad.h": "b46fb97e261277713b61af3361f437639abe0f6c62b04a25f2ab42538e99ce14",
-    "include/game/CAISplinePath.h": "9537ca5700081e11b8a27416adfb547b0a8401941b7f73d070e470647180715a",
+    "include/game/CAISoldierObject.h": "8f6e8c3851386212868df088ccf79e73d63e311102f6e62d9d6a399b4b3eba84",
+    "include/game/CAISplinePath.h": "727df6f8ba6f59886d5f7bc73f0360101cbdc5ae7d6bdb95997ad02393038e8a",
     "include/game/CAISplinePathManager.h": "d671c3764865dbbc55ea4e32dfa1200f9719b7c5b7773ccd1ec36ff3e34aef87",
     "include/game/CAISplinePathSegment.h": "f6b402f425ce45514f075a2ae7318c74318b8f0cd48bfc1255e7625be43cb9a2",
     "include/game/CAISplinePathTraversal.h": "c76bc8a7e6d141aa5cf0c27d7b86207769837232505590a54445c1b24d90d281",
     "include/game/CAIStatus.h": "c1ad1bee27e62b26b10f121203d80776632c38a23d1c4d8c3a7263507356323c",
     "include/game/CAITankDoodad.h": "6ff7a1ac0f8df5809151c039c3a3f453fee707df88ef7196a16357117ad86ca7",
+    "include/game/CAITankObject.h": "d26a55b2bd89e4eec36943289c401707dbaf11f1928858f498a8fbadb55eedf5",
     "include/game/CAnimCallbacks.h": "1a898b96e4c2ec6f98e356cef65c5a990f21542aa959d37e95c5afd9be6e0f00",
     "include/game/CAnimDatabase.h": "9442935d01903eceeb41dc2a39ffae48139cb3c0b2eccd3638bdfa5e4ce896dd",
     "include/game/CAnimMatrixCache.h": "15412a9cd4c6b3e747446377a1c1c30670707d6340ab026537127b1b978bb0bb",
@@ -900,6 +907,7 @@
     "include/game/CColor.h": "60dd559509558a598f205da2cdcd55880f7c900fed869a63736a732f2810748d",
     "include/game/CCompartment.h": "a946b39a17ad6b50a96b09df3205b3624c266cb7dc8b4cee25b9462e0bb56c50",
     "include/game/CConfigFile.h": "095f574fcf46fe5a9583cf09593bfabf54ab601d6f7a891410e8640c6cb6a4e3",
+    "include/game/CCoverPoint.h": "909cc6b61a308525faed291bfd2de836fa0cb81758e1efcc92c01d069b7eace9",
     "include/game/CDBFile.h": "c29e4a805e4293b86a008ed463144f536b2eb5d31033d9629b6ea416ac64df82",
     "include/game/CDMesh.h": "9f8c0fc52c53c982800afaf9ac3b19244f6a759d520ee166004a2e9c7204bab1",
     "include/game/CDestructorQueue.h": "c85e0cb90970c41663486a9de833b36195052afca9056fe1950c4be0f2541487",
@@ -931,10 +939,12 @@
     "include/game/CMemoryCard.h": "eac2a30c13db7cacb7f5a405f3c8af53288f71539c9d51091a1a642ea4060ec0",
     "include/game/CMotionBlur.h": "9ec6d8a683a4cf774296eeb1d821edeb531bb30cf39ad3ca1ee0e29452129447",
     "include/game/CObjLocationCollisionMap.h": "2c6b274008e319c4bb48f3d375f8785f16936edb01d7ff4cc49633953d2cde19",
+    "include/game/CObstacleAvoidance.h": "927f0baf5085c16b2b927696bb7dba4103d810b0d0ab083809aec774c1ed7c87",
     "include/game/CPTFile.h": "76b1117d8316608ded30a5ea8f47b9683fc52d24e8fdc22fa67533cb916fa380",
     "include/game/CParticleSystem.h": "74797b697c472ec3dc5f79c767b45c6a1fc134c475510cd1aea65d70318a7188",
     "include/game/CParticleSystemTextureBin.h": "77b082f70d39aa9b1e7fd6d487bc0d85c94a13dae99a585ec37f1060dbafc30a",
     "include/game/CPathNode.h": "514c1be98582d6bc58c5c2bb5579b1036f50c799bf9b0e9d2b6f053773b14909",
+    "include/game/CPathNodeList.h": "414e71ff5523d5f9b3b779c3701dbc9201fa85226300a533b71b2be51651a311",
     "include/game/CPlane.h": "c9b6eec3dd31beff6ff85a284caccf7ce84e402d33d880e605fc273058001250",
     "include/game/CPlayerObject.h": "4a17522677e652b349341f5a4519699ae741aeb049b7070ae55443abf51ae902",
     "include/game/CPlayerWeaponObject.h": "bc6acd8aed90961cb1931de4d189c504b6b0779ab456fbd98817211a731d82a7",
@@ -1199,7 +1209,7 @@
     "include/tww/dolphin/vi/vi.h": "970a0463528957b519a5c769c010ae8c44ff834144e32ca1e90197d7643ee119",
     "include/tww/global.h": "c82e859e34954c59692fbb8159cfac43887e32e4fc65fc1470b921cdad1d8495",
     "config/GMFE69/AIDoodad.json": "20a44f905a05475c778f35c751b4e90c7e44a83ca110f5023c31594d71c1d2c0",
-    "config/GMFE69/AIFilter.json": "197fa1d25f7eb41b76328fa9c7757897501f39818d7401e35524382769ed4c55",
+    "config/GMFE69/AIFilter.json": "83df74e31fb4b7abeeab71e21981cad894e7023ffec5afc8bddfa1c765205e5d",
     "config/GMFE69/AIObject.json": "3656e80b9affd2fcdc67b048bc19573cc031b9e876fea7731ba985ba8e7529fe",
     "config/GMFE69/AIObject_ctor.json": "9d036882b7d4f30ad4141f7a8286543f064ad805f31d3af276636a050c6daa2b",
     "config/GMFE69/AIPlayerDoodad.json": "2d1905ca7f9511d20985742ca8242386c084144d75b14faa572ece27ca2d7b96",
@@ -1360,7 +1370,7 @@
     "config/GMFE69/bigyuvswizzler.json": "81be185dd898b80190cf7d6a508fb92fcea6ab1e1ba3a329fc30b5bf94a93852",
     "config/GMFE69/bmem.json": "9c38779248a7765f485b380ab5901fc032446a9b64e3797e3d5eee5cf94ce26c",
     "config/GMFE69/box.json": "001dc02a7680f6610114492fa70de5d0901d2553d89027fbf90ec5fa58cdbf1f",
-    "config/GMFE69/bsbifunc.json": "e3a869b3f0560bd504eae3e693078326dab37e707b7444ea71c061f168cda5e3",
+    "config/GMFE69/bsbifunc.json": "9d128db013df2d25e736bc37309295c15ab3757e376e79a5d65ba86b7e799fe0",
     "config/GMFE69/bsearch.json": "dd287b9523a5f289e22dc32f273d0f9756b610c9280ec41b84aac1d7ea50912b",
     "config/GMFE69/bsevents.json": "dd743720890ea64b5851c45019d0b2414965aa4305b0ec2c0e44f7ea0ed85067",
     "config/GMFE69/bsfile.json": "3693410cc38719190dd4771e0db05aa2a2c43733eb058b9903a2235ab7eeb776",
@@ -17699,8 +17709,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "97d517d37a0a0acf8bd8c40db3a6bdd0c004ea0ddf845e2c462e2b18120a4ae8",
-      "linked_sha256": "48135a62f6bb7e9cfd33502029d5390aa12510ae5999e064f12858f59806002a"
+      "object_sha256": "78d348e208f9fe57c86fa413cde56a5ef0b6db4fb24040ac37347e634c8b4b28",
+      "linked_sha256": "5810eceaa0de45b31622096d31810d2154df6ad671ebd77c049d44ffc6717bdb"
     },
     {
       "id": "AIPlayerDoodad",
@@ -17740,8 +17750,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "f539a4c470dba5dec9e02ecd570b8bfbf91800e942b65a78426e830c514e8cb8",
-      "linked_sha256": "86f04deea67d9e6d20ffb4267651c52ed3a36c8f007902b1b6af7eceb284d646"
+      "object_sha256": "8a8eb4ef151ff01efd0a167ee48d6e81d563ef03b677d44c8893853a1ed58b46",
+      "linked_sha256": "f025d36c3a935440fc60f4cd5dce598cdbbdc05775215fc02c84d6cb2866b27a"
     },
     {
       "id": "AIPlayerObject",
@@ -17781,8 +17791,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "111ed4d2ce23f3b830652c2ea8253d95c4a1fb52e37b3c09aeee1fc4efd48f80",
-      "linked_sha256": "1336009fd5d74a6ab14f4ac3b0e49dcc5d995cb72a25a374b06ac9cdbbb5eaae"
+      "object_sha256": "99e30a4b0073683518f2b3222402b07950f76086d9f788e7cd9dbd4d610294a3",
+      "linked_sha256": "28e5c3093cf1c5eb460931f064f5af32447119b0b5c9067f96a91f231eb866c3"
     },
     {
       "id": "AISoldierDoodad",
@@ -17822,8 +17832,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "a348a257534c822402a6c057b398ccca4a1c0a9ed3ab582b86ea4013802fb0dd",
-      "linked_sha256": "8c9ea927f8280307827823f7aa9926a5e7b53861cf367ab47a1723c2d01c3477"
+      "object_sha256": "31e6dca170fa9e7d95f7c4df1e24f6918e0214db6088600a11aa0675e6671c4d",
+      "linked_sha256": "38ebaf3290e06ba12881fd466ca180b463abeec32b8f30815e73e38f05578940"
     },
     {
       "id": "AISoldierObject",
@@ -17863,8 +17873,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "ee1403073c2b529626015b82881d979c9948ceb73556e0c4598ca80044577ab9",
-      "linked_sha256": "bb90abd4709de2c7d72e26176596779473baff04579524f2891cedf8679d7617"
+      "object_sha256": "9d0f0983ba7aadad16682e927355e885046d80587d35421139059b3ddbc02957",
+      "linked_sha256": "59dd509eccc5630a399a16aa9ca3af67e05f2cc24dcbf44bb04563cdab2a8d7a"
     },
     {
       "id": "bsobject",
@@ -20051,7 +20061,7 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "02194ed033d469127c0879a29d50eb1569df0061303d4420ce4808171b28359d",
+      "object_sha256": "4bdb18bf864b4c465469c0f130cb2556c52650af6021989df488e446d14332ac",
       "extab_patches": [
         {
           "unit": "AISplinePath",
@@ -20070,7 +20080,7 @@
           "original": "2500"
         }
       ],
-      "linked_sha256": "14df279746ef8cd523fa47406c60c4f376b09e8adec25bb5584ec0f3ce123b36"
+      "linked_sha256": "c0101ddc2b40db6b66877746f435f502fa562099198c8a8208b8c9cf6fafac2f"
     },
     {
       "id": "csg_volume",
@@ -20245,8 +20255,8 @@
       "discarded_functions": [
         "TurnTowardTarget__FP11CAnimObjectf"
       ],
-      "object_sha256": "08173e1f4b460b089f20b9fe52b8b7ce5eb6073b9b747a8cbc574d80a98517a4",
-      "linked_sha256": "e2ea0411c9f1cc1a75f3d208228208cc146c7c49a724f86df0e95070af52ce92"
+      "object_sha256": "9c4b3f53702ba6c9891be1db2b36d55131e04d751d1c9412c59d5cf282e2d242",
+      "linked_sha256": "a3deb77fc738032ebae1d259cf7b1cedbf5572834add373e0365a9029312a0a2"
     },
     {
       "id": "printstr",
@@ -21333,8 +21343,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "ea1e69cec1c350f80b9b13dacb6e0bb7d63d6ba1770df95dff52e755dd5ac63c",
-      "linked_sha256": "ee5ea13dca490d8fe4342f57d314544811b7e20325467ea118af16bce14c1b49"
+      "object_sha256": "1496375b1f1887fea32dfc89a2e10b1515b1b5bbcc6857af6d996e8bc3c164b3",
+      "linked_sha256": "d23349540d0389fb58512048c5da8735fc1490b90414d05c63ab1f8cb8f17856"
     },
     {
       "id": "svol",
@@ -21454,8 +21464,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "da560e226b7a09b1e3f3596b8fae34c10ddbed3b82f25c024358a6cca8a56148",
-      "linked_sha256": "818bcf8a140d2a0229828c3854ac8c63fd6e6a051482eccc8d9a83002759b7bb"
+      "object_sha256": "ae0420737af4dfc9bacb514a5e153b570de13a788125796a761bca725f9a81bf",
+      "linked_sha256": "800295ca4a0207e7fb7d809437852c56bc0edb2791e90005ae74e87601f8ae70"
     },
     {
       "id": "sfecho",
@@ -22607,8 +22617,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "981d405dfecd6f6413a8be9cbce23a05a26aea4fb7bb014c8df680122b1988ac",
-      "linked_sha256": "4f09fbcb25c84a6a66c1a5bc1aba6472f907f236d542493ec5fbd75bf6502c28"
+      "object_sha256": "ea8189f5e202fae9f4438c2171930dcd66a707f1b748e7dda4b42ec4d2652c3e",
+      "linked_sha256": "80d5675505798f3087cc3d662f199d672ed8c48292e0ae2623bfb111c51eed11"
     },
     {
       "id": "PathNodeList",
@@ -23209,8 +23219,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "e560af9b7dd4aad17318a4eb385c8091cc62fb9ee6ce8f0f8db06ef8c5c6a547",
-      "linked_sha256": "7ae3d2422ecf770f616ffcccc362558db3b04f56e04818d400c84196b3c96df3"
+      "object_sha256": "9de3d94926c006666ed4383201f064c768899112b76eed020c163a9160e3ea2a",
+      "linked_sha256": "683ebbc115db8d5e66eda9befd8d3a242c797d7e7d137042ad66216b01490b49"
     },
     {
       "id": "font",
@@ -24368,8 +24378,8 @@
       ],
       "strip_unused": false,
       "discarded_functions": [],
-      "object_sha256": "2ce83b73f4d43baf42b72f3f53276cfcb2f9009760ffb0876d37b7c6a3be5331",
-      "linked_sha256": "33480ef5dde7baff16ea18b48d0b034ac8b4753c24d374e88effadf3f9c0f112"
+      "object_sha256": "cc70e5dc9f9955083477f2a3b642ddc7f200622637ae66c021659c97a90f7517",
+      "linked_sha256": "4dc02cf6725c9a6322fa3ba6006adf21c7108fb882e5c3444dba1156a8cc1c61"
     },
     {
       "id": "dvdStatus_base",

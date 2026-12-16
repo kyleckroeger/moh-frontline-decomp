@@ -1,15 +1,12 @@
-// AIFilter.cpp, the whole file (0x8005a410-0x8005de58): the layer between the game's objects and the AI. A CAIFilterObject
-// belongs to a game-side doodad (soldier, tank or player) and owns the CAIObject that thinks for it: every frame it
-// copies the game object's state into the AI object, lets that update, and copies the results back. CAIFilterGlobal is
-// what the AI asks about the level: lines of sight and collision, waypoints, cover points, A* path nodes, spline paths
-// and sounds.
-//
-// The source is in reverse image order (deferred inlining): the derived filters' destructors expand
-// ~CAIFilterObject, which comes after them in the image.
-//
-// From the original: the classes, functions and global objects (mangled names, RTTI names, symbols). Inferred: the
-// members and their names, the result types, the inline helpers, and the AI object classes below (members by offset,
-// sizes from the allocations; AIObject.cpp has the fuller CAIObject).
+// AIFilter.cpp, the whole file (0x8005a410-0x8005de58): the layer between the game's objects and the AI. A
+// CAIFilterObject belongs to a game-side doodad (soldier, tank or player) and owns the CAIObject that thinks for
+// it: every frame it copies the game object's state into the AI object, lets that update, and copies the results
+// back. CAIFilterGlobal is what the AI asks about the level: lines of sight and collision, waypoints, cover points,
+// A* path nodes, spline paths and sounds. The source is in reverse image order (deferred inlining): the derived
+// filters' destructors expand ~CAIFilterObject, which comes after them in the image. From the original: the
+// classes, functions and global objects (mangled names, RTTI names, symbols). Inferred: the members and their
+// names, the result types, the inline helpers, and the AI object classes below (members by offset, sizes from the
+// allocations).
 extern "C" {
 #include <math.h>
 }
@@ -59,19 +56,7 @@ struct BPDPathFindingNode;
 #include "game/CAIFilterPlayerObject.h"
 #include "game/CAIFilterGlobal.h"
 
-struct _aifilter_simple_v3 {
-    float x;
-    float y;
-    float z;
-};
-
-// Inferred: a sound's source and priority.
-class CAIFilterSoundInfo {
-public:
-    int source;
-    unsigned char unknown04[20];
-    unsigned short priority;
-};
+#include "game/CAIFilterSoundInfo.h"
 
 // A sound heard lately (the name from the fast_vec<NoiseInfo> destructor; the members inferred).
 struct NoiseInfo {
@@ -80,171 +65,21 @@ struct NoiseInfo {
     float time;
 };
 
-// A direction as Euler angles; the members inferred.
-class CAIFilterRealEulerDirection {
-public:
-    void CalculateAngleDiff(const CAIFilterRealPosition&, const CAIFilterRealPosition&, float*, float*) const;
+#include "game/CAIFilterRealEulerDirection.h"
 
-    float pitch;
-    float roll;
-    float yaw;
-};
+#include "game/CPathNodeList.h"
 
-class CPathNodeList {
-public:
-    CPathNodeList(void*, BPDPathFindingNode*, int);
-    void DisableCollidingNodes(const IVolume*);
-    void EnableAll();
-    CPathNode* GetClosestNode(const CAIFilterRealPosition&, const CAIFilterRealVector3&) const;
-    CPathNode* GetPathNodeByID(int) const;
-    CPathNode* GreedySearchAwayFromPoint(const CAIFilterRealPosition&, const CAIFilterRealPosition&, float) const;
+#include "game/CCoverPoint.h"
 
-    unsigned char unknown00[8];
-};
+#include "game/CAIObject.h"
 
-// A cover point is its trigger-table entry.
-class CCoverPoint {
-public:
-    void Invalidate();
-    COVERPOINT_TYPE GetAvailablePeekPosition() const;
-    void GetModifiedPosition(CAIFilterRealVector3&, COVERPOINT_TYPE) const;
-    bool ProvidesCover(const CAIFilterRealPosition&, const CAIFilterRealPosition*, const CAIObject*) const;
-    COVERPOINT_WALK_MODE CheckLineCollision(const CAIFilterRealPosition&, const CAIFilterRealPosition&,
-                                            CAIFilterRealPosition*) const;
-};
+#include "game/CAISoldierObject.h"
 
-class CAIObject {
-public:
-    virtual ~CAIObject();
-    virtual void PreUpdate();
-    virtual void Update(float);
-    virtual bool IsCrouching() const;
-    virtual bool IsPlayer() const;
+#include "game/CAITankObject.h"
 
-    static CAIObject* GetGlobalListStart();
-    static void ResetGlobalList();
-    static void PropagateSoundToAllObjects(const CAIFilterSoundInfo&, CAIObject*);
-    void SetLocation(CAIFilterRealPosition&);
-    void SetLocation(float, float, float);
-    void SetCoordinateAxisDirection(CAIFilterRealVector3&, CAIFilterRealVector3&, CAIFilterRealVector3&);
-    void SetCoordinateAxisDirection(float, float, float, float, float, float, float, float, float);
-    bool IsObjectInFieldOfView(CAIFilterRealPosition&, float, float, bool);
-    bool ShouldILeaveMMG(TriggerObject_struct*);
-    TriggerObject_struct* ChooseMMGPoint();
+#include "game/CAIPlayerObject.h"
 
-    CAIObject* m_next;
-    CAIFilterObject* m_filter;
-    float m_unknown00c;
-    unsigned char unknown010[4];
-    unsigned char m_team;                       // +0x014
-    unsigned char m_unknown015;
-    short m_unknown016;
-    CAIFilterRealPosition m_location;           // +0x018
-    CAIFilterRealPosition m_previousLocation;
-    CAIFilterRealPosition m_destination;
-    float m_yawChange;                          // +0x048
-    bool m_changeYaw;
-    unsigned char unknown04d[3];
-    CVector3 m_moveTarget;                      // +0x050
-    unsigned char unknown060[64];
-    float m_speed;                              // +0x0a0
-    unsigned char unknown0a4[4];
-    float m_velocity[3];                        // +0x0a8
-    unsigned char unknown0b4[4];
-    float m_bulletSpeed;                        // +0x0b8
-    float m_bulletTime;
-    unsigned char unknown0c0[4];
-    CAIObject* m_target;                        // +0x0c4
-    CVector3 m_unknown0c8;
-    unsigned char unknown0d8[24];
-    CVector3 m_aimPoint;                        // +0x0f0
-    unsigned char unknown100[168];
-    unsigned int m_flags;                       // +0x1a8
-    unsigned int m_previousFlags;
-    unsigned int m_unknown1b0;
-    unsigned char unknown1b4[60];
-    float m_unknown1f0;
-    float m_unknown1f4;
-    float m_unknown1f8;
-    float m_unknown1fc;
-    unsigned char unknown200[4];
-    float m_unknown204;
-    float m_unknown208;
-    unsigned char unknown20c[4];
-    float m_unknown210;
-    int m_unknown214;
-    int m_moveMode;                             // +0x218
-    unsigned char unknown21c[200];
-    bool m_avoidObstacles;                      // +0x2e4
-    unsigned char unknown2e5[931];
-    CVector3 m_avoidanceTarget;                 // +0x688
-    unsigned char unknown698[80];
-    float m_fovAngle;                           // +0x6e8
-    unsigned char unknown6ec[60];
-    int m_aimMode;                              // +0x728
-    unsigned char unknown72c[4];
-    bool m_unknown730;
-    unsigned char unknown731[7];
-};
-
-class CAISoldierObject : public CAIObject {
-public:
-    CAISoldierObject(void*);
-    static void* operator new(unsigned long, void*);
-    void SetUpperLocation(CAIFilterRealPosition&);
-    CAIObject* ChooseTarget(CAIObject*, float);
-    void SetupTargetMatchList(aifilter_target_mode, aistatus_match*, int);
-    void ResetTargetMatchList(aifilter_target_mode);
-
-    float m_aimOffset[3];                       // +0x738
-    unsigned char unknown744[36];
-    float m_health;                             // +0x768
-    float m_maxHealth;
-    aifilter_target_mode m_targetMode;          // +0x770
-    unsigned char unknown774[84];
-};
-
-class CAITankObject : public CAIObject {
-public:
-    CAITankObject(void*);
-    static void* operator new(unsigned long, void*);
-    CAIObject* ChooseTarget(CAIObject*, float);
-    void SetupTargetMatchList(aifilter_target_mode, aistatus_match*, int);
-    void ResetTargetMatchList(aifilter_target_mode);
-
-    float m_health;                             // +0x738
-    float m_maxHealth;
-    aifilter_target_mode m_targetMode;          // +0x740
-    unsigned char unknown744[100];
-};
-
-class CAIPlayerObject : public CAIObject {
-public:
-    CAIPlayerObject(void*);
-
-    float m_health;                             // +0x738
-    float m_maxHealth;
-};
-
-// The tank's filter. It is constructed in place in its owner (AITankDoodad.cpp), with the AI object's memory right
-// after it, and never deleted, so the empty operator delete is inferred.
-class CAIFilterTankObject : public CAIFilterObject {
-public:
-    CAIFilterTankObject();
-    virtual ~CAIFilterTankObject();
-    virtual void* ChooseTarget(float);
-    virtual void SetTargetMode(aifilter_target_mode);
-    virtual void ResetTargetMatchList(aifilter_target_mode);
-    virtual void SetupTargetMatchList(aifilter_target_mode, aistatus_match*, int);
-    virtual void GetLookDirection(CAIFilterRealVector3&, CAIFilterRealVector3&);
-    void UpdateFromGameObject();
-    void Update(float);
-    void PreUpdate();
-    void UpdateManualUpdateVars();
-    void SetOneTimeVars();
-    static void* operator new(unsigned long, void*);
-    static void operator delete(void*) {}
-};
+#include "game/CAIFilterTankObject.h"
 
 // Tests every static object against a fiber. Inferred: the members; m_hitResult is what Visit returns on a hit (true stops
 // the walk), m_vision also lets collision ids 15 and 17 pass, and a positive m_distance keeps the nearest hit's distance.
@@ -320,9 +155,9 @@ void CAIFilterGlobal::UpdateToGlobals() {
 // keeps the list below 15 by dropping the oldest, then tells every AI object.
 void CAIFilterGlobal::PropagateSoundToAllObjects(const CAIFilterSoundInfo& info) {
     NoiseInfo noise;
-    noise.source = info.source;
+    noise.source = (unsigned int)info.m_source;
     float now = g_aigAIFilterGlobalObject.m_time;
-    noise.priority = info.priority;
+    noise.priority = info.m_sound;
     noise.time = now;
     NoiseInfo* it = recent_sounds.begin();
     while (it != recent_sounds.end()) {
@@ -704,7 +539,7 @@ bool CAIFilterObject::FindRunAwayPoint(const ISceneNode* node, float distance, C
     away.x = position.d.v[0];
     away.y = position.d.v[1];
     away.z = position.d.v[2];
-    CPathNode* found = g_aigAIFilterGlobalObject.m_pathNodes->GreedySearchAwayFromPoint(object->m_location, away, distance);
+    CPathNode* found = g_aigAIFilterGlobalObject.m_pathNodes->GreedySearchAwayFromPoint(object->m_position, away, distance);
     if (found) {
         // the copy written out (decision (k)): the node's position is not a CAIFilterRealPosition
         float y;
@@ -944,38 +779,38 @@ void CAIFilterSoldierObject::SetOneTimeVars() {
     m_user = m_script->basic;
     MOH_enemy_Struct* props = (MOH_enemy_Struct*)doodad->m_soldier->GetScriptObject()->triggerObject->core;
     if (props->searchScale == 0)
-        ai->m_unknown1f0 = 0.1f;
+        ai->m_parameters.m_unknown00 = 0.1f;
     else
-        ai->m_unknown1f0 = 0.1f * props->searchScale;
+        ai->m_parameters.m_unknown00 = 0.1f * props->searchScale;
     switch (props->field75) {
     case 0:
-        ai->m_unknown1f8 = 0.5f;
+        ai->m_parameters.m_trackPeriod = 0.5f;
         break;
     case 1:
-        ai->m_unknown1f8 = 1.0f;
+        ai->m_parameters.m_trackPeriod = 1.0f;
         break;
     case 2:
-        ai->m_unknown1f8 = 2.0f;
+        ai->m_parameters.m_trackPeriod = 2.0f;
         break;
     }
     switch (props->field73) {
     case 0:
-        ai->m_unknown1f4 = 0.05235988f;
-        ai->m_unknown1fc = 1.25f;
+        ai->m_parameters.m_unknown04 = 0.05235988f;
+        ai->m_parameters.m_trackSpread = 1.25f;
         break;
     case 1:
-        ai->m_unknown1f4 = 0.034906585f;
-        ai->m_unknown1fc = 0.75f;
+        ai->m_parameters.m_unknown04 = 0.034906585f;
+        ai->m_parameters.m_trackSpread = 0.75f;
         break;
     case 2:
-        ai->m_unknown1f4 = 0.017453292f;
-        ai->m_unknown1fc = 0.333f;
+        ai->m_parameters.m_unknown04 = 0.017453292f;
+        ai->m_parameters.m_trackSpread = 0.333f;
         break;
     }
-    ai->m_unknown204 = 0.0625f * props->field7e;
-    ai->m_unknown208 = 0.0625f * props->field80;
-    ai->m_unknown210 = 0.0625f * props->field82;
-    ai->m_unknown214 = props->field72;
+    ai->m_parameters.m_unknown14 = 0.0625f * props->field7e;
+    ai->m_parameters.m_sightDistance = 0.0625f * props->field80;
+    ai->m_parameters.m_hearing = 0.0625f * props->field82;
+    ai->m_parameters.m_unknown24 = props->field72;
     ai->m_team = props->core.state.team;
     ai->m_unknown015 = 4;
     ai->m_unknown016 = props->core.field38;
@@ -1088,7 +923,7 @@ void CAIFilterSoldierObject::Update(float time) {
     CAIObject* object = m_aiObject;
     object->Update(time);
     UpdateToGameObject(time);
-    object->m_unknown00c = g_aigAIFilterGlobalObject.m_time;
+    object->m_updateTime = g_aigAIFilterGlobalObject.m_time;
 }
 
 // The axes are fetched a second time with the results unused, as in the original.
@@ -1112,9 +947,9 @@ void CAIFilterSoldierObject::UpdateFromGameObject() {
     game->m_soldier->GetUpward(upward);
     ai->SetCoordinateAxisDirection((CAIFilterRealVector3&)rightward, (CAIFilterRealVector3&)forward,
                                    (CAIFilterRealVector3&)upward);
-    const CAIFilterRealPosition& location = ai->m_location;
-    CAIFilterRealPosition& previous = ai->m_previousLocation;
-    float* velocity = ai->m_velocity;
+    const CAIFilterRealPosition& location = ai->m_position;
+    CAIFilterRealPosition& previous = ai->m_previousPosition;
+    float* velocity = &ai->m_velocity.x;
     velocity[0] = location.x - previous.x;
     velocity[1] = location.y - previous.y;
     velocity[2] = location.z - previous.z;
@@ -1135,9 +970,9 @@ void CAIFilterSoldierObject::UpdateFromGameObject() {
     ai->m_health = basic->m_health;
     other = game->m_soldier->m_aimOffset;
     position = other;
-    ai->m_aimOffset[0] = other.d.v[0];
-    ai->m_aimOffset[1] = other.d.v[1];
-    ai->m_aimOffset[2] = other.d.v[2];
+    ai->m_aimOffset.x = other.d.v[0];
+    ai->m_aimOffset.y = other.d.v[1];
+    ai->m_aimOffset.z = other.d.v[2];
 }
 
 // With flag 2 the soldier is sent to the destination by a velocity that gets there within this step, and turned.
@@ -1152,34 +987,34 @@ void CAIFilterSoldierObject::UpdateToGameObject(float time) {
     CAISoldierObject* ai = (CAISoldierObject*)m_aiObject;
     if (ai->m_flags & 2) {
         ai->m_flags &= ~2;
-        float z = ai->m_destination.z;
-        float y = ai->m_destination.y;
-        float x = ai->m_destination.x;
-        ai->m_location.x = x;
-        ai->m_location.y = y;
-        ai->m_location.z = z;
+        float z = ai->m_snapPosition.z;
+        float y = ai->m_snapPosition.y;
+        float x = ai->m_snapPosition.x;
+        ai->m_position.x = x;
+        ai->m_position.y = y;
+        ai->m_position.z = z;
         CVector3 position;
         game->m_soldier->GetPosition(position);
-        ai->m_location.z = position.d.v[2];
+        ai->m_position.z = position.d.v[2];
         float scale = 1.0f / time;
-        position.d.v[0] = ai->m_location.x - position.d.v[0];
-        position.d.v[1] = ai->m_location.y - position.d.v[1];
-        position.d.v[2] = ai->m_location.z - position.d.v[2];
+        position.d.v[0] = ai->m_position.x - position.d.v[0];
+        position.d.v[1] = ai->m_position.y - position.d.v[1];
+        position.d.v[2] = ai->m_position.z - position.d.v[2];
         position.d.v[0] *= scale;
         position.d.v[1] *= scale;
         position.d.v[2] *= scale;
         CVector3 velocity(position);
         game->m_soldier->m_velocity = velocity;
-        if (ai->m_changeYaw)
-            game->m_soldier->SetYaw(ai->m_yawChange + game->m_soldier->GetYaw());
+        if (ai->m_snapTurn)
+            game->m_soldier->SetYaw(ai->m_snapYaw + game->m_soldier->GetYaw());
     }
-    if (ai->m_moveMode != 0 && ai->m_moveMode != 5) {
+    if (ai->m_parameters.m_moveMode != 0 && ai->m_parameters.m_moveMode != 5) {
         if (ai->m_avoidObstacles)
-            game->m_soldier->SetMoveTarget(ai->m_avoidanceTarget);
+            game->m_soldier->SetMoveTarget((CVector3&)ai->m_avoidanceTarget);
         else
-            game->m_soldier->SetMoveTarget(ai->m_moveTarget);
-    } else if ((ai->m_unknown1b0 & 2) == 2) {
-        game->m_soldier->SetMoveTarget(ai->m_aimPoint);
+            game->m_soldier->SetMoveTarget((CVector3&)ai->m_moveTarget);
+    } else if ((ai->m_statusFlags & 2) == 2) {
+        game->m_soldier->SetMoveTarget((CVector3&)ai->m_aimPoint);
     }
 }
 
@@ -1210,38 +1045,38 @@ void CAIFilterTankObject::SetOneTimeVars() {
     m_user = m_script->basic;
     MOH_tank_Struct* props = (MOH_tank_Struct*)doodad->m_tank->GetScriptObject()->triggerObject->core;
     if (props->searchScale == 0)
-        ai->m_unknown1f0 = 0.1f;
+        ai->m_parameters.m_unknown00 = 0.1f;
     else
-        ai->m_unknown1f0 = 0.1f * props->searchScale;
+        ai->m_parameters.m_unknown00 = 0.1f * props->searchScale;
     switch (props->field75) {
     case 0:
-        ai->m_unknown1f8 = 0.5f;
+        ai->m_parameters.m_trackPeriod = 0.5f;
         break;
     case 1:
-        ai->m_unknown1f8 = 1.0f;
+        ai->m_parameters.m_trackPeriod = 1.0f;
         break;
     case 2:
-        ai->m_unknown1f8 = 2.0f;
+        ai->m_parameters.m_trackPeriod = 2.0f;
         break;
     }
     switch (props->field73) {
     case 0:
-        ai->m_unknown1f4 = 0.05235988f;
-        ai->m_unknown1fc = 1.25f;
+        ai->m_parameters.m_unknown04 = 0.05235988f;
+        ai->m_parameters.m_trackSpread = 1.25f;
         break;
     case 1:
-        ai->m_unknown1f4 = 0.034906585f;
-        ai->m_unknown1fc = 0.75f;
+        ai->m_parameters.m_unknown04 = 0.034906585f;
+        ai->m_parameters.m_trackSpread = 0.75f;
         break;
     case 2:
-        ai->m_unknown1f4 = 0.017453292f;
-        ai->m_unknown1fc = 0.333f;
+        ai->m_parameters.m_unknown04 = 0.017453292f;
+        ai->m_parameters.m_trackSpread = 0.333f;
         break;
     }
-    ai->m_unknown204 = 0.0625f * props->field7e;
-    ai->m_unknown208 = 0.0625f * props->field80;
-    ai->m_unknown210 = 0.0625f * props->field82;
-    ai->m_unknown214 = props->field72;
+    ai->m_parameters.m_unknown14 = 0.0625f * props->field7e;
+    ai->m_parameters.m_sightDistance = 0.0625f * props->field80;
+    ai->m_parameters.m_hearing = 0.0625f * props->field82;
+    ai->m_parameters.m_unknown24 = props->field72;
     ai->m_team = props->core.state.team;
     ai->m_unknown015 = 7;
     ai->m_unknown016 = props->core.field38;
@@ -1278,7 +1113,7 @@ void CAIFilterTankObject::PreUpdate() {
 }
 
 inline bool HasMoveGoal(CAITankObject* ai) {
-    if (ai->m_target && (ai->m_unknown1b0 & 2) == 2)
+    if (ai->m_target && (ai->m_statusFlags & 2) == 2)
         return true;
     return false;
 }
@@ -1295,10 +1130,10 @@ void CAIFilterTankObject::Update(float time) {
     CAITankDoodad* game = (CAITankDoodad*)m_gameObject;
     CAITankObject* ai = (CAITankObject*)m_aiObject;
     if (HasMoveGoal(ai)) {
-        game->m_tank->m_aimTarget = ai->m_unknown0c8;
-        game->m_tank->m_altAimTarget = ai->m_aimPoint;
+        game->m_tank->m_aimTarget = (CVector3&)ai->m_positionFilter.m_value;
+        game->m_tank->m_altAimTarget = (CVector3&)ai->m_aimPoint;
     }
-    object->m_unknown00c = g_aigAIFilterGlobalObject.m_time;
+    object->m_updateTime = g_aigAIFilterGlobalObject.m_time;
 }
 
 void CAIFilterTankObject::UpdateFromGameObject() {
@@ -1320,9 +1155,9 @@ void CAIFilterTankObject::UpdateFromGameObject() {
     game->m_tank->GetUpward(upward);
     ai->SetCoordinateAxisDirection((CAIFilterRealVector3&)rightward, (CAIFilterRealVector3&)forward,
                                    (CAIFilterRealVector3&)upward);
-    const CAIFilterRealPosition& location = ai->m_location;
-    CAIFilterRealPosition& previous = ai->m_previousLocation;
-    float* velocity = ai->m_velocity;
+    const CAIFilterRealPosition& location = ai->m_position;
+    CAIFilterRealPosition& previous = ai->m_previousPosition;
+    float* velocity = &ai->m_velocity.x;
     velocity[0] = location.x - previous.x;
     velocity[1] = location.y - previous.y;
     velocity[2] = location.z - previous.z;
@@ -1351,7 +1186,7 @@ void CAIFilterPlayerObject::SetOneTimeVars() {
     m_script = doodad->GetSceneNode()->GetScriptObject();
     m_user = m_script->basic;
     MOH_mechanic_Struct* props = (MOH_mechanic_Struct*)doodad->m_player->GetScriptObject()->triggerObject->core;
-    ai->m_unknown214 = 10;
+    ai->m_parameters.m_unknown24 = 10;
     ai->m_team = (char)props->core.state.team;
     ai->m_unknown015 = 5;
     ai->m_unknown016 = props->core.field38;
@@ -1379,11 +1214,11 @@ void CAIFilterPlayerObject::Update(float time) {
                 float angle;
                 angle = other->m_fovAngle;
                 distance = 5.0f;
-                if (object->m_unknown730)
+                if (object->m_inShadow)
                     distance *= 0.5f;
                 if (object->IsCrouching())
                     distance *= 0.75f;
-                if (other->IsObjectInFieldOfView(object->m_location, distance, angle, object->IsCrouching())) {
+                if (other->IsObjectInFieldOfView(object->m_position, distance, angle, object->IsCrouching())) {
                     CAIObject* target = ((CAIPlayerObject*)object->m_filter->m_aiObject)->m_target;
                     BSObjectTriggerEvent(other->m_filter->m_script, 225, target ? target->m_filter->m_script : 0, 0,
                                          false);
@@ -1398,7 +1233,7 @@ void CAIFilterPlayerObject::Update(float time) {
         game->m_flags = ai->m_flags;
         game->m_previousFlags = ai->m_previousFlags;
     }
-    object->m_unknown00c = g_aigAIFilterGlobalObject.m_time;
+    object->m_updateTime = g_aigAIFilterGlobalObject.m_time;
 }
 
 void CAIFilterPlayerObject::UpdateFromGameObject() {
@@ -1420,9 +1255,9 @@ void CAIFilterPlayerObject::UpdateFromGameObject() {
     game->m_player->GetUpward(upward);
     ai->SetCoordinateAxisDirection(rightward.d.v[0], rightward.d.v[1], rightward.d.v[2], forward.d.v[0],
                                    forward.d.v[1], forward.d.v[2], upward.d.v[0], upward.d.v[1], upward.d.v[2]);
-    const CAIFilterRealPosition& location = ai->m_location;
-    CAIFilterRealPosition& previous = ai->m_previousLocation;
-    float* velocity = ai->m_velocity;
+    const CAIFilterRealPosition& location = ai->m_position;
+    CAIFilterRealPosition& previous = ai->m_previousPosition;
+    float* velocity = &ai->m_velocity.x;
     velocity[0] = location.x - previous.x;
     velocity[1] = location.y - previous.y;
     velocity[2] = location.z - previous.z;
@@ -1487,7 +1322,7 @@ void CAIFilterRealEulerDirection::CalculateAngleDiff(const CAIFilterRealPosition
 }
 
 void CAIFilterObject::GetTargetGuessPosition(CAIFilterRealPosition& position) {
-    position = CAIFilterRealPosition(m_aiObject->m_aimPoint);
+    position = CAIFilterRealPosition((CVector3&)m_aiObject->m_aimPoint);
 }
 
 void* CAIFilterObject::ChooseMMGPoint() {
