@@ -4,7 +4,7 @@
 // From the original: the name, the functions and their parameter types (mangled names: the callback's type
 // `void (*)(IObserver&, ISubject**, ESubjectEvent)`), the nested SItem and the map
 // (erase__Q23dwi41hash_map<P8ISubject,Q210CPublisher5SItem>), sm_pThePublisher. Inferred: SItem's members and
-// operator==, the inline constructor, the member name (publisher*.cpp, which define the functions).
+// operator==, the inline constructor, the member name (publisher.cpp, which defines the functions).
 #ifndef GAME_CPUBLISHER_H
 #define GAME_CPUBLISHER_H
 
@@ -15,7 +15,7 @@
 class CPublisher {
 public:
     struct SItem {
-        SItem() {}      // view-only (no symbol): the map's erase default-constructs its value (inferred from publisher_publish)
+        SItem() {}      // view-only (no symbol): the map's erase default-constructs its value (inferred from publisher.cpp)
         SItem(IObserver& observer, ISubject** slot, SubjectCallback callback)
             : m_observer(&observer), m_slot(slot), m_callback(callback) {}
         bool operator==(const SItem& other) const {

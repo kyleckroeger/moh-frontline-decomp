@@ -1157,3 +1157,18 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
 - **`#pragma exceptions` is taken from the end of the file in deferred mode**, not from where the function stands.
 - **Exception action 0x8e (terminate) is `#pragma exception_terminate`** inside the function or the inline function; a `throw()`
   specification gives 0x8f and extra code.
+
+## Whole-file merges (2026-12-14, cleanup run 1)
+
+- Under `-inline auto,deferred` (source in reverse image order) an out-of-line copy of an **inline** function, template member or
+  not, comes right after the first function in image order that uses it; `__declspec(weak)` without `inline` puts a template member
+  at the end of the object instead. publisher.cpp: `dwi::hash_map::erase` as a plain `inline` member lands after PublishEvent, as in the
+  original, and CancelSubscription/RemoveObserver are then no longer auto-inlined, which fixed ~IObserver and SetSubject too.
+- A function template's plain instance (MathFunClamp, input.cpp) comes at the end, before the static initialiser.
+- The original's file-local template instances stand in front of their first user; no source form is known for that. An explicit weak
+  instance written right after the user in the (reversed) source puts our copy there (`IObserver::SetSubject<ISubject>`).
+- The number order of `.sdata2` constants and RTTI strings tells the mode: RTTI strings numbered before the first function's constants
+  mean deferred (hwvideodisplaylist, swvideodisplaylist, decal, debug_prof). In that mode the merged files' pools came out in the
+  original's order without further work, so try them unpooled first.
+- A class view whose override has another return type than the base's virtual (int for bool) silently gets a new slot; the code still
+  matches, the table doesn't (decal.cpp).
