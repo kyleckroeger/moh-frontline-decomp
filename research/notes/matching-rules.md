@@ -1179,3 +1179,16 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   original's order without further work, so try them unpooled first.
 - A class view whose override has another return type than the base's virtual (int for bool) silently gets a new slot; the code still
   matches, the table doesn't (decal.cpp).
+- **A constant numbered ahead of its user's neighbours marks a dropped ordinary function** (cleanup dB, 2026-12-16). An ordinary (not `inline`)
+  function is compiled at its own place, expanded in its users by `-inline auto`, and dropped by the linker; only its constants' place and labels
+  are left. Make the inline helper or the repeated block that uses the constant an ordinary function there. research/notes/unowned-data.md.
+- **A plain function template's instance isn't expanded by `-inline auto`**; with `__declspec(weak)` and an explicit instance it is. MathFunClamp needs
+  no pragma as a plain template (input, fader, player).
+- **Auto-inlining counts statements** (about 30). `T x; x = v;` is one more than `T x = v;`, a macro's statements count in the user, an
+  inline function's call counts as one (UISUtils.c's PUSH).
+- **Form recheck, 2026-12-16 (cleanup dB).** Removed: auto_inline pragmas in world_volume, UISUtils and fader, SetUpperLocation's ordered locals,
+  assignments inside an expression in Soldier_object, ObstacleAvoidance and decal. Tried again and still needed: dmcluster's `if (depth--)` (68 more
+  forms; closest: an inline that fills both bounds and tests a pointer to one, 2 off, the test stays), staticobjfactory's `(int)(i * 3)` and
+  decal's casts (a typed record array gives 18 and 33), PublishEvent's `Differs` (1), buddy's `Check`, ShellMenu's `er` struct, `language++` and `self`,
+  scene's dead timers and `VRef`, bsbifunc's three selector copies and GetObjInfo's offset, pumhandler's chain and case 8 statement, cdbobject's `Sq`,
+  static_obj's MotionLength, ~CCollision's own loop, the dont_inline pragmas of Moh2, MemoryCardGC and staticmesh, particlesystem's inline_max_size.

@@ -270,3 +270,31 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
   or pools are left. IVolume's name string (8 bytes, so it lies in .sdata2) goes with its stripped type record; port_unit doesn't
   draft that, the .sdata2 slice was set by hand (`stripped_objects`). research/data/bss/compartment.cpp removed. How the two blockers went:
   research/notes/compartment-merge.md.
+
+- 2026-12-16 dB (cleanup run 2): the remaining data in files that are whole. Start: .data 3,866 B, .sdata2 3,013, .rodata 1,340, .sbss 58,
+  .sdata 16 (8,293 B). **Most of it needed no source change or one of three.**
+  1. 34 units compiled the original's constants and strings already; only the manifest said "pooled". Try that first on every whole file.
+  2. A game file whose constants come out in another order is usually `-inline auto,deferred` with the source in reverse image order
+     (skybox, destructor_queue).
+  3. **A constant numbered before its user's neighbours belongs to an ordinary function that stood there**: the compiler expanded it in
+     its users and the linker dropped its own copy. Turning our inline helper, or a block written out twice, into an ordinary function at
+     that place gives the original's pool: ObjectSpeed (soundschedule), BlendValues (skelblend), FadeFrom (lightvolman_volumes: both
+     callers' label gaps, 21 and 24, then match too), CCollision::Reset, CCamera::UpdateProjection, TopMessageY (pumhandler),
+     ClearScreen (dvdStatus_base), AngleTolerance (plane_ctor), interpolate (sdecmut), gethdr's parsers without `inline`. The names are inferred.
+     A function that then gets expanded although the original calls it has too few statements: declare its locals first, assign after.
+  4. A weak class's type-record order follows the order its inline members are emitted in (skybox: CRenderBin::IsUsed inline).
+
+  **What stays taken from the original, and why:**
+  - player.cpp .sdata2 (475 B): EjectCasing, as an ordinary function, explains -0.5, 0.01668 and 2.0. But 5.0 (@2756) and 0.5, 3.0, 0.5f, 2.5
+    (@2824) come from two dropped functions that no remaining function expands: their contents are unknown. DEFAULT_FOV (35.0f) opens the pool,
+    so it is defined in player.cpp.
+  - ConfigGC.cpp .rodata (380 B): the string "blahblah\n" is from a dropped function. Its .sdata2 (90 B): with the file reversed,
+    auto,deferred, and DrawControl/DrawCurrentControl ordinary, 22 of 23 constants fit; the 1.0f before Init's needs a helper
+    around SetScale(1.0f, 1.0f), which is a guess.
+  - ShellMenu.cpp .sdata2 (186 B), rcmp_main.cpp (.rodata 133, .sdata2 37) and aramalloc.cpp .data (135): strings or constants of dropped
+    functions (memory card and progressive-scan screens; a reset function and the option parser; ARAM_free).
+  - projectilebullet.cpp .sdata2 (88 B): a 1.0f 49 labels before Link's 0.0f, from an unknown function between the destructor and Link.
+  - Pause.cpp .sdata2 (58 B): DrawObjectives as an ordinary function explains 56.0; an unsigned conversion after it belongs to an unknown function.
+  - bullet.cpp .sdata2 (16 B): we compile a 1.0f between the others, from ISceneNode's inline direction getters, which the original lacks.
+  - animskinned.cpp .sdata2 (8 B): a dropped helper cleared a vector; BindSkeleton and UpdateAnimation both fit as its user.
+  - path.c (49), AISplinePath.cpp (68), AIObject.cpp (328): an invented function each, declined 2026-12-16. matrix.cpp (72): agent dA.
