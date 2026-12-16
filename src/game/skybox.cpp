@@ -85,6 +85,10 @@ struct SSkyFace {
 
 static CMatrix g_ProjectionMatrix;
 
+inline bool CRenderBin::IsUsed() {
+    return m_firstTag != 0;
+}
+
 class CSkyBoxRenderBin : public CRenderBin {
 public:
     virtual int Render(CDmaPacket& packet, void* data) {

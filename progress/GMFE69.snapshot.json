@@ -479,7 +479,7 @@
     "src/game/shadow.cpp": "453b9db6da179eae3a1bb1c558d4236f168f024a508aae37b3183a3f5aa41854",
     "src/game/skelblend.cpp": "808b94b706dee9a127ab8293b1807ecdb5df7dd8af1e3a8a371a1968d6cdb2db",
     "src/game/skeleton.cpp": "e5af257d9c2e7904a8573871ee4a355c3d3bd855c78897c42f5603a40b7c0ab6",
-    "src/game/skybox.cpp": "2f81a57b722d0dd67137287d3c6a2e03b02b3594b48dff1f030de18058998f67",
+    "src/game/skybox.cpp": "0d188e1cdfc6ec09e7e30f0d661e0cd05334c433799c0fdfbe4502f21781c347",
     "src/game/sound.cpp": "aeb737455c08b98e5ce9d64dbcd02befe56d55aec3f5535336330b4c3d2c6615",
     "src/game/soundschedule.cpp": "e809d8b1252009ec74fb5fa01be98ba4c572e8360c8c841cf1dc8c548069afed",
     "src/game/soundtable.cpp": "2a9a75c672765de4906b42cd3b3a4c06cb41d8041bf2e6b72611c593097b1e6e",
@@ -1644,7 +1644,7 @@
     "config/GMFE69/sinitxa.json": "aace755f15186e1995be590cd3ef903fff3fc2397dc05b3f79b50b92f254a3f5",
     "config/GMFE69/skelblend.json": "046a1b642bf19336fdd56bc9c88ce156cb232c7aab21bf80ceca0be54b81d2fa",
     "config/GMFE69/skeleton.json": "d0085344438cafc0925862d9fb473be7f1403b70fb96ed7cd5fab3a77c5db316",
-    "config/GMFE69/skybox.json": "dab2a22b1f48793f20d858184d4555d571723e593c88be402e6dd35a29baa7a5",
+    "config/GMFE69/skybox.json": "b790b63966dbebe9622a0d9f752c2f3a07044a237de1726f335f9f5ab8bb100c",
     "config/GMFE69/slib.json": "1fc9430f593677dd1216bf27da72d80c3acd79dc0db912f07ddac211f89a8f93",
     "config/GMFE69/slinklst.json": "e601e4495c1f629a77e1ecb06d8fd44a86ff47dfae673af6b7441660257fcbd0",
     "config/GMFE69/slinkmix.json": "0d66b0e0297a0e7e7bf0c13cc7f212971c66ee4114cf017c282deb2b452f6755",
@@ -24614,8 +24614,8 @@
       "discarded_functions": [
         "__ct__7CSkyBoxFv"
       ],
-      "object_sha256": "ef9f054cb0e8aa3d99de327903d7ef87179aa7504b46dc370cc779f5cf22de1b",
-      "linked_sha256": "4ae880e193f08a50dbf113a62d5ece014d5777dc58f8f9f7e96852ef6b2d5e96"
+      "object_sha256": "e9eca153524ef87aaba47d229afc9bbbc88e7e4d22ef1498dcf58a8c8834506c",
+      "linked_sha256": "86fa44035f11f2ef8925d20dcc67e816391abf14903f328449a0afe93374c77c"
     },
     {
       "id": "TibPolygon_process",

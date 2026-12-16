@@ -86,10 +86,8 @@
     {
       "name": ".rodata",
       "address": "0x80176e40",
-      "size": 232,
-      "type": 1,
-      "linked_offset": 0,
-      "linked_size": 279
+      "size": 277,
+      "type": 1
     },
     {
       "name": ".data",
@@ -97,9 +95,10 @@
       "size": 376,
       "type": 1,
       "linked_offset": 0,
-      "linked_size": 596,
+      "linked_size": 624,
       "stripped_objects": [
-        "__vt__10ISceneNode"
+        "__vt__10ISceneNode",
+        "__vt__10CRenderBin"
       ]
     },
     {
@@ -307,12 +306,15 @@
     "InitClass__7CMatrixFv": "0x80090b78",
     "Init__10CRenderBinFv": "0x80073b2c",
     "IsDrawEnabled__10ISceneNodeCFv": "0x8001af64",
+    "IsUsed__10CRenderBinFv": "0x80073b84",
     "IsVisible__10ISceneNodeCFR12CDrawContext": "0x8001af5c",
+    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket": "0x80076e20",
     "Load__8CTextureFR10CDmaPacketP11CRenderList": "0x80082a60",
     "MarkForDestruction__8ISubjectFi": "0x800d8148",
     "Multiply__7CMatrixFRC7CMatrixRC7CMatrix": "0x8008fc50",
     "OnCollision__10ISceneNodeFRC10CCollision": "0x8001aec0",
     "Register__11CRenderListFR10CRenderBin": "0x800f127c",
+    "Render__10CRenderBinFR10CDmaPacketPv": "0x80076e18",
     "Render__11CRenderListFR10CRenderBinPv": "0x800f1168",
     "SetAttachedLight__10ISceneNodeFP6CLight8CVector3": "0x8001b048",
     "SetCollisionId__10ISceneNodeF7EClsnId": "0x8001af74",
@@ -401,8 +403,11 @@
     "HandleBulletCollision__10ISceneNodeFP7CBulletRC10CCollision",
     "Init__10CRenderBinFv",
     "IsDrawEnabled__10ISceneNodeCFv",
+    "IsUsed__10CRenderBinFv",
     "IsVisible__10ISceneNodeCFR12CDrawContext",
+    "Link__10CRenderBinFP7CDmaTagR10CDmaPacket",
     "OnCollision__10ISceneNodeFRC10CCollision",
+    "Render__10CRenderBinFR10CDmaPacketPv",
     "SetAttachedLight__10ISceneNodeFP6CLight8CVector3",
     "SetCollisionId__10ISceneNodeF7EClsnId",
     "TriggerScriptEvent__10ISceneNodeFiPvb",
@@ -410,26 +415,7 @@
     "__dt__10CRenderBinFv",
     "__dt__10ISceneNodeFv",
     "__dt__13IDestructibleFv",
+    "__vt__10CRenderBin",
     "__vt__10ISceneNode"
-  ],
-  "pool_references": [
-    {
-      "section": ".rodata",
-      "offset": 232,
-      "size": 17,
-      "address": "0x80176f44"
-    },
-    {
-      "section": ".rodata",
-      "offset": 252,
-      "size": 15,
-      "address": "0x80176f34"
-    },
-    {
-      "section": ".rodata",
-      "offset": 268,
-      "size": 11,
-      "address": "0x80176f28"
-    }
   ]
 }

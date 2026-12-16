@@ -588,7 +588,7 @@ class ZeroFilledDuplicates(unittest.TestCase):
         cls.unit = json.loads((CONFIG / 'skybox.json').read_text())
         data = next(s for s in cls.unit['sections'] if s['name'] == '.data')
         data['stripped_objects'].remove('__vt__10ISceneNode')
-        data['size'], data['linked_size'] = 596, 596
+        data['size'] = 596  # with the table; CRenderBin's weak table stays stripped
         cls.compiled = path.read_bytes()
         obj = Elf32(cls.compiled)
         cls.table = next(s for s in obj.symbols() if s['name'] == '__vt__10ISceneNode')
