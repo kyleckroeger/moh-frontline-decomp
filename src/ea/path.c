@@ -964,13 +964,13 @@ static inline int eventtime(PATHTRACK* track, PATHFINDEVENT* event, int time) {
     unsigned int type = event->type;
 
     if ((type == 16 || type == 32) && node->type >= 0) {
-        int position;
-        int status;
+        int remaining;
+        int played;
 
-        PATHX_status(track->handle, &status, &position);
-        time = position % track->length;
+        PATHX_status(track->handle, &played, &remaining);
+        time = remaining % track->length;
         if (event->type == 32)
-            time = position % track->beatlength;
+            time = remaining % track->beatlength;
     } else {
         short direction = track->direction;
         if (direction > 0)
@@ -1039,13 +1039,13 @@ static inline int latesttime(PATHFINDEVENT* event) {
             int time;
 
             if ((type == 16 || type == 32) && node->type >= 0) {
-                int status;
-                int position;
+                int played;
+                int remaining;
 
-                PATHX_status(track->handle, &status, &position);
-                queued = position % track->length;
+                PATHX_status(track->handle, &played, &remaining);
+                queued = remaining % track->length;
                 if (event->type == 32)
-                    queued = position % track->beatlength;
+                    queued = remaining % track->beatlength;
             } else if (track->direction > 0) {
                 queued += (node->repeats * node->beats - (track->direction - 1)) * track->length;
             }
@@ -1230,8 +1230,8 @@ static inline PATHFILE* getfile(int file) {
 
 int PATHI_choosebeat(PATHFINDNODE* from, PATHFINDNODE* to, int* offset, int* extra) {
     int length;
+    int played;
     int remaining;
-    int position;
     int fromlength;
     PATHTRACK* leader;
     PATHFINDNODE* node;
@@ -1258,20 +1258,20 @@ int PATHI_choosebeat(PATHFINDNODE* from, PATHFINDNODE* to, int* offset, int* ext
     frombeat = fromlength;
     if (from->repeats)
         frombeat = fromlength / (from->repeats * from->beats);
-    PATHX_status(leader->handle, &remaining, &position);
-    if (remaining < 0 || position < 0)
+    PATHX_status(leader->handle, &played, &remaining);
+    if (played < 0 || remaining < 0)
         return 0;
     if (leader->direction > 0) {
-        position += (node->repeats * node->beats - (leader->direction - 1)) * leader->length;
-        remaining = length - position;
+        remaining += (node->repeats * node->beats - (leader->direction - 1)) * leader->length;
+        played = length - remaining;
     }
     result = -1;
     track = pfstate->tracks[from->track];
-    time = remaining + track->latency;
+    time = played + track->latency;
     if (track->timer)
         result = 1;
     if (to->branchsync == 2) {
-        for (*offset = position - fromlength; *offset < track->latency; *offset += length)
+        for (*offset = remaining - fromlength; *offset < track->latency; *offset += length)
             ;
     } else if (to->branchsync == 1) {
         time %= fromlength;
@@ -1283,7 +1283,7 @@ int PATHI_choosebeat(PATHFINDNODE* from, PATHFINDNODE* to, int* offset, int* ext
         int step = (int)((float)beat * ((float)node->unit / (float)to->unit));
         for (*offset = (to->start - 1) * step; *offset < time; *offset += to->step * step)
             ;
-        *offset -= remaining;
+        *offset -= played;
     }
     return result;
 }
@@ -1301,9 +1301,9 @@ static inline int nodeoffset(int node) {
     return offset;
 }
 
-static inline int trackposition(PATHTRACK* track, int* period) {
-    int position;
-    int status;
+static inline int timetobeat(PATHTRACK* track, int* period) {
+    int remaining;
+    int played;
     int length;
     PATHFINDNODE* node;
     int index;
@@ -1315,8 +1315,8 @@ static inline int trackposition(PATHTRACK* track, int* period) {
     length = ((int*)pfstate->files)[index * 2 + 1];
     if (node->repeats)
         length /= node->repeats * node->beats;
-    PATHX_status(track->handle, &status, &position);
-    index = position % length;
+    PATHX_status(track->handle, &played, &remaining);
+    index = remaining % length;
     if (period)
         *period = length;
     return index;
@@ -1365,7 +1365,7 @@ int PATHI_queuenode(PATHTRACK* track, unsigned int flags) {
 
             if (other && track != other && track->current->overlap) {
                 int period;
-                int position = trackposition(other, &period);
+                int position = timetobeat(other, &period);
 
                 if (position < track->length / 2)
                     position += period;

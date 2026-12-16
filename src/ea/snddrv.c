@@ -386,9 +386,9 @@ int SNDPLATFORM_outputcaps() {
     sndgs.caps.minSpeakers = 1;
     sndgs.caps.maxSpeakers = 3;
     sndgs.opts.unknown4a = 1;
-    sndgs.caps.unknown13 = 2;
-    sndgs.caps.unknown14[0] = 544;
-    sndgs.caps.unknown14[1] = 36;
+    sndgs.caps.rendermodeCount = 2;
+    sndgs.caps.rendermodes[0] = 544;
+    sndgs.caps.rendermodes[1] = 36;
     sndgs.opts.rendermodeCount = 2;
     sndgs.opts.rendermodes[0] = 544;
     sndgs.opts.rendermodes[1] = 36;

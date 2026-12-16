@@ -4399,3 +4399,12 @@ All 15 users exact in the image. What decided the members:
 - The weak TDLNODE destructor must be defined before the class that uses it, or its symbol is global.
 
 Left private: the functions' own GXRenderModeObj and GX declarations in the two displays (the SDK's, not RCMP's).
+
+### Names: the path player
+
+PATHX_statusall fills a track from SSndStrmRequestStatus's m_played, m_remaining and m_buffered (or a sound's SNDtimeremaining), so its
+words are those. path.c's uses agree: it takes the second result modulo a beat as the time to the next one.
+
+Members of the sound library that keep a placeholder, with what was looked for: the system options nothing reads or only the defaults set
+(SNDSYSOPTS +0x20, +0x34, +0x4a, +0x4c and the zeroed ones), the four shutdown hooks no file in the game sets (sndgs+0x1bc, +0x1c0, +0x1c8,
++0x1cc), patch tags 8, 26, 37 and 128 (stored, never read), and path.c's +0x28 and +0x0c bits (written, never read).

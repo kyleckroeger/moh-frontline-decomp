@@ -129,8 +129,8 @@ struct SNDSYSCAPS {
     unsigned char unknown07[4];
     unsigned char maxDspVoices;      /* 0x0b (61) */
     unsigned char unknown0c[7];
-    unsigned char unknown13;         /* 0x13 (2): set with the two below, which equal the default render modes */
-    unsigned short unknown14[2];     /* 0x14 (0x220, 0x24) */
+    unsigned char rendermodeCount;   /* 0x13 (2): inferred from the two below, which are the options' default render modes */
+    unsigned short rendermodes[2];   /* 0x14 (0x220, 0x24) */
     int unknown18[2];
 };
 
