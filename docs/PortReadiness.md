@@ -149,7 +149,7 @@ are recorded as unproven.
 
 Started 2026-11-10: `research/data/` holds the input, script and collision tables, all
 byte-exact including relocations (`research/tools/check_data.py`, tested by
-`tests/test_data_tables.py`): `g_config_keymap`, `g_BIFCRCArray`, `masterEventTable`,
+`tests/test_data_tables.py`): `g_config_keymap`, `g_BIFCRCArray` (since 2026-12-16 in bsbifunc.cpp, include/game/BIFTable.h), `masterEventTable`,
 `g_theCollisionTable` (4,147 bytes). Two format facts came out of them. A script
 built-in's CRC is the standard CRC-32 of its name in upper case, without the `BIFunc_`
 prefix, for all 288 built-ins. The collision table is the lower triangle of a symmetric

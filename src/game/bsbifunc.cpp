@@ -582,13 +582,6 @@ struct HintText {
     int c;
 };
 
-// The built-in function table is loaded from the level's "bif" file, whose fields
-// are little endian. Each entry's CRC names one of the engine's built-ins.
-struct BIFCRCEntry {
-    int m_crc;
-    int (*m_function)(int**, void*);
-};
-
 extern "C" {
 unsigned long strlen(const char*);
 char* strchr(const char*, int);
@@ -699,7 +692,7 @@ extern int g_iGermanCreationQueueTailIndex;
 extern int g_numActiveSoldiers;
 extern int g_maxActiveSoldiers;
 extern CCamera g_camera;
-extern BIFCRCEntry g_BIFCRCArray[288];
+#include "game/BIFTable.h"
 extern int g_NumPlayers;
 
 void BSBifuncInvalid(int** stack, void*);

@@ -390,7 +390,7 @@
     "src/game/bigswizzler.cpp": "f32e2324a0cfa715b1b204a6e86672a1a8716dd7e25475c949a5b97ef6ed03ee",
     "src/game/bigyuvswizzler.cpp": "7a12c354b99f9ac3a33d805b06e455221c6a0596a8469527218a661b9b9175f8",
     "src/game/box.cpp": "1d2274996704bfa851ef05050743ed7013d344f5f349190f468470dd3d6103e0",
-    "src/game/bsbifunc.cpp": "0044e6ca0eb95134f1c3b392dc4ab0179e080a7076bd7db6b7df84425c9167e0",
+    "src/game/bsbifunc.cpp": "d3a0a616b3e0553038a6ee02f68a7e51434cc60af1c5d1db0bb4ce63bce5bb67",
     "src/game/bsevents.cpp": "afde0b614ab02de6f02e9c76ea31df7f4cb3ecb094dcdafc8398076ea03c756a",
     "src/game/bsfile.cpp": "b705aa2a55bb67264d9d05b0efe0421948508917b32e2a8341ac1596f6ce7fee",
     "src/game/bsmachin.cpp": "22825ad393f12e5ec900e335841e4f4900c1d192e220b9f9b763596400e542a3",
@@ -858,6 +858,7 @@
     "include/game/AnimFile.h": "4be16f79a4ed5ebc74dfbe9213134056f001feafe748fdf76b227071b24681c1",
     "include/game/AnimRuntime.h": "7fbd58ac1ec2fb545c138fec463078956a532686b1da7bf729cbc3837ecf6a4e",
     "include/game/BIFFile.h": "2d2e5c9cd2e8d6aa48235116c20998ab04563e63604f765bd3a9ff18f2461745",
+    "include/game/BIFTable.h": "bbfe180481d32d9d4e36f9f377218b5a24139bdff8f41973aa80bb4103de06de",
     "include/game/BPDFile.h": "ce8111bf19fd408735a4362351c9aadd717b4b0e44940960194bb9a407de9ae8",
     "include/game/BPDRecords.h": "7d7c684da69bc7ff86566c3b3067026ff5f59702e212683b7151a2d007b7a7ea",
     "include/game/BSGO_Basic.h": "5d0b21e6ff1dab1ce1f102048fab01ec3b51f67df29e863432cf2a2a54243427",
@@ -1258,7 +1259,7 @@
     "config/GMFE69/MallocInit.json": "cfa01f5636e3b1397e1ef42443d0b52fd7233dbdd37985fd34733542d1d93de0",
     "config/GMFE69/MathFun.json": "f6e8af92c3a2d3050a880e809643c2f4e068c3cdee858f464b188cd18345c376",
     "config/GMFE69/MemoryCardGC.json": "f0ed3258a7570e8fc52a341e9a27e3b441eedb88977e7dc85a590af172c2913f",
-    "config/GMFE69/Moh2.json": "2396013e271f686317bedc51a754e97ebc4a07a94cf5670f6df06ede14563141",
+    "config/GMFE69/Moh2.json": "53eea06f674e58f4e52a1c907c1799b8e2c52976d791487f095a44bab7447eaf",
     "config/GMFE69/NMWException.json": "993919adc03819f768ac97f37687a067894f1324f0097fa28477b34baf8f9157",
     "config/GMFE69/NewMore.json": "a73fc17ffb36c223ebeace7005486781fe8461b7cdeead36cec2f2532fdd9aea",
     "config/GMFE69/OS.json": "627d73ad1484357cc6d2ca98603d69bf1886a1b60ad578c49b4f4f16dfb2baf5",
@@ -1351,7 +1352,7 @@
     "config/GMFE69/bigyuvswizzler.json": "81be185dd898b80190cf7d6a508fb92fcea6ab1e1ba3a329fc30b5bf94a93852",
     "config/GMFE69/bmem.json": "385c66a00cc88909af76d05f5d3f4a939dab6e56f95f6a23935a31cee57aeaf6",
     "config/GMFE69/box.json": "001dc02a7680f6610114492fa70de5d0901d2553d89027fbf90ec5fa58cdbf1f",
-    "config/GMFE69/bsbifunc.json": "9b20be5903ce8210b2971786be7389f2b1291b88754d1c5203bc6db167f551b9",
+    "config/GMFE69/bsbifunc.json": "e3a869b3f0560bd504eae3e693078326dab37e707b7444ea71c061f168cda5e3",
     "config/GMFE69/bsearch.json": "dd287b9523a5f289e22dc32f273d0f9756b610c9280ec41b84aac1d7ea50912b",
     "config/GMFE69/bsevents.json": "dd743720890ea64b5851c45019d0b2414965aa4305b0ec2c0e44f7ea0ed85067",
     "config/GMFE69/bsfile.json": "3693410cc38719190dd4771e0db05aa2a2c43733eb058b9903a2235ab7eeb776",
@@ -18524,7 +18525,7 @@
       "strip_unused": true,
       "discarded_functions": [],
       "object_sha256": "281f555e6993e2f75f626552e41e1e084d4266a693e23ca410acb8ee30c14bc0",
-      "linked_sha256": "19ef0d8f71023af1aaaab8d24a421297e41000b2461869a630daeaeefab939a5"
+      "linked_sha256": "b0659bf674ded55300054488b113d249cafc05437242e26efc8fd4bfbe92d59f"
     },
     {
       "id": "volume_query_test",
@@ -23543,8 +23544,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "6e826321517c59961eb0fc81524968044388035b77cc445a327e3f63af8fab2f",
-      "linked_sha256": "adbfbd6d96c633cf51d0f03d5a3345437cd74fbc09f65713be9b067a8cce712e"
+      "object_sha256": "e560af9b7dd4aad17318a4eb385c8091cc62fb9ee6ce8f0f8db06ef8c5c6a547",
+      "linked_sha256": "7ae3d2422ecf770f616ffcccc362558db3b04f56e04818d400c84196b3c96df3"
     },
     {
       "id": "font",

@@ -1,11 +1,10 @@
-// g_BIFCRCArray (.data 0x80181e88, 0x900 bytes): the script engine's built-in function
-// table, 288 entries of {name CRC, handler}. BSInitBIFuncs (research/drafts/
-// bsbifunc_setup.cpp) matches each built-in a script file imports by CRC and stores the
-// handler. The CRC is the standard CRC-32 (zlib's crc32) of the built-in's name in
-// upper case, without the "BIFunc_" prefix: 0x12f32503 = crc32("AIGETSOLDIERMATCHLISTSTRUCT").
-// That holds for all 288 entries, so a script's import list names its built-ins.
-// Generated from the original's .rela.data; checked by research/tools/check_data.py.
-// settings: config/GMFE69/bsbifunc.json
+// The script engine's built-in function table: 288 entries of {name CRC, handler}. BSInitBIFuncs (bsbifunc.cpp) matches each
+// built-in that a level's bif file imports by CRC and stores the handler. The CRC is the standard CRC-32 (zlib's crc32) of the
+// built-in's name in upper case, without the "BIFunc_" prefix: 0x12f32503 = crc32("AIGETSOLDIERMATCHLISTSTRUCT"). That holds for
+// all 288 entries, so a script's import list names its built-ins. Values read from the original's g_BIFCRCArray. Included once,
+// by bsbifunc.cpp, which the original's section marker names as the table's file; the separate header is this project's.
+#ifndef GAME_BSBIFUNC_TABLE_H
+#define GAME_BSBIFUNC_TABLE_H
 
 void BIFunc_AEMSEvent(int**, void*);
 void BIFunc_AEMSSetMasterVolume(int**, void*);
@@ -297,7 +296,7 @@ void BIFunc_UpdateFragCount(int**, void*);
 void BIFunc_UpdatePlayerStats(int**, void*);
 
 struct BIFCRCEntry {
-    unsigned int m_crc;
+    int m_crc;                          // compared as signed
     void (*m_function)(int**, void*);
 };
 
@@ -591,3 +590,5 @@ BIFCRCEntry g_BIFCRCArray[288] = {
     {0x65831e9c, BIFunc_MPGetPlayerBody},
     {0x88e4e169, BIFunc_MPGetPlayerVelocity},
 };
+
+#endif
