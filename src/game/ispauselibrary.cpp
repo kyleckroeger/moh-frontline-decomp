@@ -2,11 +2,7 @@
 // for each library its file names and a slot per file for the loaded object (zero until
 // loaded), and PauseLibraryInfo, which lists the libraries; PauseIsLibrary selects it.
 
-struct LibraryInfoView { // inferred: count, then names and objects (src/game/TibText.cpp's view)
-    int count;
-    const char** names;
-    long* objects;
-};
+#include "game/ScreenExport.h"
 
 const char* szPauseLibfonts[3] = {
     "data\\pausescreen\\DDayIntro.gfn",
@@ -58,8 +54,6 @@ LibraryInfoView PauseLibraryInfo[4] = {
     {2, szPauseLibPause, iPausePause},
     {15, szPauseLibbuttons_controller, iPausebuttons_controller},
 };
-
-extern void* LibraryInfo;
 
 void PauseIsLibrary() {
     LibraryInfo = PauseLibraryInfo;

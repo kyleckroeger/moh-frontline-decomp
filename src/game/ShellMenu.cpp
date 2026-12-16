@@ -65,30 +65,11 @@ void LoadShellSoundModules();
 void UnloadShellSoundModules();
 void UnloadShellBigFile();
 
-/* inferred view: the event PlayShellSound sends */
-struct ShellSoundEvent {
-    int event;
-    int sound;
-};
+#include "game/ShellSoundEvent.h"
 
-/* inferred view: the current library's sprite table at +140 */
-struct LibraryInfoView {
-    unsigned char unknown00[140];
-    int* sprites;
-};
+#include "game/ScreenExport.h"
 
-/* inferred views: the objectives' states */
-struct ObjectiveView {
-    int state;
-    unsigned char unknown04[12];
-};
-struct ObjectiveListView {
-    unsigned int m_count;
-    ObjectiveView m_objectives[16];
-};
-
-extern LibraryInfoView* LibraryInfo;
-extern ObjectiveListView theObjectiveList;
+#include "game/ObjectiveList.h"
 extern CInputManager g_inputMgr;
 extern CScreenFieldMode g_screen;
 extern CScene g_scene;
@@ -1323,8 +1304,8 @@ void CShellMenu::CalculateLevelStats() {
 
 unsigned int* CShellMenu::GetLevelStats() {
     int completed = 0;
-    for (unsigned int objective = 0; objective < theObjectiveList.m_count; objective++) {
-        if (theObjectiveList.m_objectives[objective].state == 1)
+    for (unsigned int objective = 0; objective < theObjectiveList.count; objective++) {
+        if (theObjectiveList.objectives[objective].completed)
             completed++;
     }
     if (m_currentMission != 7) {
@@ -3278,9 +3259,9 @@ void CShellMenu::NullOutJournalSpritesFromLibrary() {
         first += m_journalSpriteCounts[i];
     count = m_journalSpriteCounts[entry];
     for (i = 0; i < count; i++) {
-        if (LibraryInfo->sprites[first + i]) {
-            delete (CSprite*)LibraryInfo->sprites[first + i];
-            LibraryInfo->sprites[first + i] = 0;
+        if (LibraryInfo[11].objects[first + i]) {
+            delete (CSprite*)LibraryInfo[11].objects[first + i];
+            LibraryInfo[11].objects[first + i] = 0;
         }
     }
     m_journalPage = -1;

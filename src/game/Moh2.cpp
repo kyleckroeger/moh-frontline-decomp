@@ -265,18 +265,8 @@ extern int g_bMPEndLevel;
 extern float g_DefaultMotionBlur;
 extern float g_SlowMOHMotionBlur;
 
-struct MessageView {
-    char* text;
-    unsigned char type;
-    unsigned char unknown05[3];
-};
-struct MessageTableView {
-    MessageView* entries;
-    unsigned char unknown04[8];
-    int count;
-    char* GetText(int i) const { return i < count ? entries[i].text : 0; }
-};
-extern MessageTableView umTable;
+#include "game/CUserMessageTable.h"
+extern CUserMessageTable umTable;
 extern "C" void SYNCTASK_add(int (*)(int, int), int, int);
 void NullifyScreenAndLibrary();
 bool ShellIsScreen();
@@ -807,11 +797,11 @@ int main() {
         CFont* font = new CFont(data, (ERenderPriority)111);
         font->SetColor(CColor(95, 95, 95, 128));
         font->SetScale(1.0f, 1.0f);
-        { float scale = g_screen.m_heightScale; font->DrawText(20.0f, 408.0f * scale, umTable.count > 756 ? umTable.entries[756].text : 0); }
+        { float scale = g_screen.m_heightScale; font->DrawText(20.0f, 408.0f * scale, umTable.m_count > 756 ? umTable.m_messages[756].m_text : 0); }
         WaitRenderList();
         WaitScreen();
         SendRenderList();
-        font->DrawText(20.0f, 408.0f * g_screen.m_heightScale, umTable.count > 756 ? umTable.entries[756].text : 0);
+        font->DrawText(20.0f, 408.0f * g_screen.m_heightScale, umTable.m_count > 756 ? umTable.m_messages[756].m_text : 0);
         WaitRenderList();
         WaitScreen();
         SendRenderList();

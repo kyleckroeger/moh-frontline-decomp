@@ -1,9 +1,9 @@
 // Clears the current screen and library tables. Their types are unknown.
 // The file's globals in the original's section order.
-void* ScreenInfo;
-void* LibraryInfo;
-extern void* ScreenInfo;
-extern void* LibraryInfo;
+#include "game/ScreenExport.h"
+
+ScreenInfoView* ScreenInfo;
+LibraryInfoView* LibraryInfo;
 
 void NullifyScreenAndLibrary() {
     ScreenInfo = 0;

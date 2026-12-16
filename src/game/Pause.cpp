@@ -69,39 +69,8 @@ void* TLT_LoadFileFromLevelBigFile(const char*, int*);
 
 #include "game/Cheats.h"
 
-struct ObjectiveView {
-    unsigned int text;
-    unsigned char type;
-    bool completed;
-    unsigned char unknown06[2];
-};
-
-struct ObjectiveListView {
-    /* inferred inline helper: clearing the list in one needs it for the register use */
-    void Clear() {
-        count = 0;
-        for (int i = 0; i < 100; i++) {
-            objectives[i].completed = false;
-            objectives[i].text = 0;
-            objectives[i].type = 0;
-        }
-    }
-
-    int count;
-    ObjectiveView objectives[100];
-};
-
-struct ObjectiveTextView {
-    unsigned int text;
-    unsigned char type;
-    unsigned char unknown05[3];
-};
-
-struct ObjectiveTextTableView {
-    ObjectiveTextView* entries;
-    unsigned char unknown04[8];
-    int count;
-};
+#include "game/CUserMessageTable.h"
+#include "game/ObjectiveList.h"
 
 extern bool g_bInMultiplayerMode;
 extern int g_NumPlayers;
@@ -111,7 +80,7 @@ extern CInputManager g_inputMgr;
 int g_PauseScreenLockedController = -1;
 int g_FinalSinglePlayerController = -1; // used by the shell; the original places it in this file
 extern int g_PauseScreenLockedController;
-extern ObjectiveTextTableView umTable;
+extern CUserMessageTable umTable;
 
 // The file's globals in the original's .bss and .sbss order. g_unplugged is set by
 // the controller code elsewhere; the original places it in this file's .sbss.
@@ -280,9 +249,9 @@ inline void Pause::DrawObjectives() {
                     m_completedSprite->DrawPoly(m_vertices, 4, (CSprite::EPolyPrimType)5);
                 else
                     m_pendingSprite->DrawPoly(m_vertices, 4, (CSprite::EPolyPrimType)5);
-                if (theObjectiveList.objectives[i].type < 50) {
+                if (theObjectiveList.objectives[i].length < 50) {
                     m_font->SetColor(CColor(255, 255, 255, 255));
-                    m_font->DrawText(56.0f, y + 6, (const char*)theObjectiveList.objectives[i].text);
+                    m_font->DrawText(56.0f, y + 6, theObjectiveList.objectives[i].text);
                 }
             }
             y += 24;
@@ -308,13 +277,13 @@ void Pause::PauseShutdown() {
 }
 
 void AddObjective(unsigned int index, unsigned int id) {
-    int type = (int)id < umTable.count ? umTable.entries[id].type : 0;
-    unsigned int text = (int)id < umTable.count ? umTable.entries[id].text : 0;
+    int length = (int)id < umTable.m_count ? umTable.m_messages[id].m_length : 0;
+    const char* text = (int)id < umTable.m_count ? umTable.m_messages[id].m_text : 0;
     int i = index - 1;
 
     theObjectiveList.objectives[i].text = text;
     theObjectiveList.objectives[i].completed = false;
-    theObjectiveList.objectives[i].type = type;
+    theObjectiveList.objectives[i].length = length;
     theObjectiveList.count++;
 }
 

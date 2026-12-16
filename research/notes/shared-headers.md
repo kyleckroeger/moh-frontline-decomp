@@ -4257,3 +4257,13 @@ m_extentMinX..m_extentMaxY are `SExtent*` (they were `void*`). Proof: CScene::Ad
 of its `dwi::list<ISceneNode::SExtent>` in them. The eight private record views that read the float at +8 through them
 (ExtentNodeView in six files, SortKeyView, BOUNDVIEW, CameraFollowerView, SweepEndpoint, WorldBoundView, SExtentView) and
 their accessor inlines are gone: the users write `m_extentMinX->value`. All 71 includers verified.
+
+### ScreenExport.h, ObjectiveList.h, ShellSoundEvent.h; umTable on CUserMessageTable.h
+- ScreenExport.h (new): ScreenInfoView and LibraryInfoView with the two selecting pointers, typed (isexportdefs.cpp and the two
+  group files had them as `void*`). ShellMenu's own view, `LibraryInfo->sprites` at +140, is `LibraryInfo[11].objects`
+  (the shell's library 11 holds the journal pages).
+- ObjectiveList.h (new): the two layouts disagreed: Pause.cpp 100 entries of 8 bytes, ShellMenu.cpp 16 of 16 with a state
+  word. Pause.cpp's is right: the symbol is 0x324 = 4 + 100 * 8 bytes, and GetLevelStats's loop compiles to an empty
+  counted loop (its result is unused), so ShellMenu's view had nothing behind it but the unsigned count. The +4 byte is
+  the message's length (SUserMessage::m_length), not a type.
+- player, mainloop, Moh2 and Pause had three private views of umTable; they use CUserMessageTable.h.

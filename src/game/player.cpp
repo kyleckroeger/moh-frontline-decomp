@@ -205,20 +205,8 @@ void MarkDumpObjectForDestruction(void*);
 extern "C" int sprintf(char*, const char*, ...);
 void appendMessageToPrompt(const char*, int);
 void displayPromptBuffer(int);
-/* inferred: the user message table (entries of text and type, count +12) */
-struct MessageView {
-    const char* text;
-    unsigned char type;
-    unsigned char unknown05[3];
-};
-struct MessageTableView {
-    MessageView* entries;
-    unsigned char unknown04[8];
-    int count;
-
-    const char* GetText(int i) const { return i < count ? entries[i].text : 0; }
-};
-extern MessageTableView umTable;
+#include "game/CUserMessageTable.h"
+extern CUserMessageTable umTable;
 /* inferred: the script data's health (first word) */
 struct ScriptDataView {
     int m_health;

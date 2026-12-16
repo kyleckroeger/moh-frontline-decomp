@@ -67,22 +67,9 @@ enum ESoundMode {};
 extern bool g_bInMultiplayerMode;
 extern int g_NumPlayers;
 
-/* inferred: the user message table (entries of text and type, count +12) */
-struct MessageView {
-    char* text;
-    unsigned char type;
-    unsigned char unknown05[3];
-};
+#include "game/CUserMessageTable.h"
 
-struct MessageTableView {
-    MessageView* entries;
-    unsigned char unknown04[8];
-    int count;
-
-    char* GetText(int i) const { return i < count ? entries[i].text : 0; }
-};
-
-extern MessageTableView umTable;
+extern CUserMessageTable umTable;
 
 #include "game/CPlayerObject.h"
 #include "game/BSGO_Player.h"

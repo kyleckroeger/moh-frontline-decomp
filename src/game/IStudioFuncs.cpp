@@ -105,13 +105,7 @@ void iSirenTransformfnc(UISTransformAction action, UISTransform_t* transform) {
 void* TLT_LoadFileFromShellBigFile(const char*, int*);
 void TLT_CloseFile(void*);
 
-/* inferred: a shell screen record, its file names per resolution at +4 */
-struct ScreenInfoView {
-    int unknown00;
-    char** files;
-};
-
-extern ScreenInfoView* ScreenInfo;
+#include "game/ScreenExport.h"
 
 void ResUnloadScreen(unsigned short, unsigned short, void* data) {
     if (data)
@@ -119,7 +113,7 @@ void ResUnloadScreen(unsigned short, unsigned short, void* data) {
 }
 
 void* ResLoadScreen(unsigned short screen, unsigned short resolution) {
-    void* data = TLT_LoadFileFromShellBigFile(ScreenInfo[screen].files[resolution], 0);
+    void* data = TLT_LoadFileFromShellBigFile(ScreenInfo[screen].names[resolution], 0);
     if (data)
         return data;
     return 0;

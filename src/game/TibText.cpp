@@ -60,13 +60,7 @@ public:
     virtual ~TibLibraryObject();
 };
 
-struct LibraryInfoView {
-    unsigned char unknown00[4];
-    const char** names;
-    long* objects;
-};
-
-extern LibraryInfoView* LibraryInfo;
+#include "game/ScreenExport.h"
 
 const char* TLT_LoadFileFromShellBigFile(const char*, int*);
 

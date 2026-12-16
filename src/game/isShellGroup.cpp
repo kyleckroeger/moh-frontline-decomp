@@ -1,10 +1,7 @@
 // isShellGroup.cpp: the shell screen group as the screen tool exported it: its screen files
 // and ShellScreenInfo; ShellIsScreen selects it.
 
-struct ScreenInfoView { // inferred: the number of screens and their .SCR file names
-    int count;
-    const char** names;
-};
+#include "game/ScreenExport.h"
 
 const char* szscreen_export[43] = {
     "data\\MOHFL_exports\\Master_Main.SCR",
@@ -53,8 +50,6 @@ const char* szscreen_export[43] = {
 };
 
 ScreenInfoView ShellScreenInfo = {43, szscreen_export};
-
-extern void* ScreenInfo;
 
 void ShellIsScreen() {
     ScreenInfo = &ShellScreenInfo;

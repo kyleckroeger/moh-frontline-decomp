@@ -2,11 +2,7 @@
 // library its file names and a slot per file for the loaded object (zero until loaded), and
 // ShellLibraryInfo, which lists the libraries; ShellIsLibrary selects it.
 
-struct LibraryInfoView { // inferred: count, then names and objects (src/game/TibText.cpp's view)
-    int count;
-    const char** names;
-    long* objects;
-};
+#include "game/ScreenExport.h"
 
 const char* szLibOptions_Main_images[19] = {
     "data\\MOHFL_exports\\Options_master.gsh",
@@ -583,8 +579,6 @@ LibraryInfoView ShellLibraryInfo[15] = {
     {77, szLibMain_New, iMain_New},
     {91, szLibMultiplayer, iMultiplayer},
 };
-
-extern void* LibraryInfo;
 
 void ShellIsLibrary() {
     LibraryInfo = ShellLibraryInfo;

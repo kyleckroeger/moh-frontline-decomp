@@ -25,10 +25,7 @@ void AEMS_SendEvent(void*);
 void TLT_UnLoadShellBriefingLogBigFile();
 void TLT_LoadShellBriefingLogBigFile(int, int);
 
-struct ShellSoundEvent {
-    int event;
-    int sound;
-};
+#include "game/ShellSoundEvent.h"
 
 struct PauseSoundEvent {
     int event;
