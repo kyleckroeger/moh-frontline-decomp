@@ -1,37 +1,23 @@
-// User-data clients of the sound system: a callback list in sndgs; and
-// SNDI_validrendermode, which advances an index over the system's render
-// modes to the next one compatible with a patch's wanted mode flags (the
-// 0x71c and 0xe0 groups, and flag 0x80 only for one-channel headers). The
-// patch header is game/SNDBank.h's. sndgs's layout is not known; the members used here are an inferred
-// view. The first group's else branch re-assigns the value already held: the
+// User-data clients of the sound system: a callback list in sndgs; and SNDI_validrendermode, which
+// advances an index over the system's render modes to the next one compatible with a patch's wanted
+// mode flags (the 0x71c and 0xe0 groups, and flag 0x80 only for one-channel headers). The patch
+// header is game/SNDBank.h's. The first group's else branch re-assigns the value already held: the
 // original keeps that (empty) block, giving its 'bne; b' branch pair.
 #include "game/SNDBank.h"
-
-struct SNDGSVIEW {
-    char field0[77];
-    unsigned char rendermodes;
-    char field4E[2];
-    unsigned short rendermode[140];
-    signed char running;
-    char field169[5];
-    signed char userdataclients;
-    char field16F[57];
-    void* userdataclient[1];
-};
+#include "game/SNDSystem.h"
 
 extern "C" {
-extern SNDGSVIEW sndgs;
 void SNDSYS_entercritical(void);
 void SNDSYS_leavecritical(void);
 
-void SNDSYS_adduserdataclient(void* client) {
+void SNDSYS_adduserdataclient(void (*client)(void*)) {
     if (sndgs.running) {
         sndgs.userdataclient[sndgs.userdataclients] = client;
         sndgs.userdataclients++;
     }
 }
 
-void SNDSYS_removeuserdataclient(void* client) {
+void SNDSYS_removeuserdataclient(void (*client)(void*)) {
     int i;
 
     SNDSYS_entercritical();
@@ -52,8 +38,8 @@ void SNDSYS_removeuserdataclient(void* client) {
 int SNDI_validrendermode(int* index, SNDIPATCHHEADER* header) {
     int valid = 0;
 
-    for (; *index < sndgs.rendermodes; (*index)++) {
-        unsigned short mode = sndgs.rendermode[*index];
+    for (; *index < sndgs.opts.rendermodeCount; (*index)++) {
+        unsigned short mode = sndgs.opts.rendermodes[*index];
         unsigned short wanted = header->rendermode;
         int other;
 

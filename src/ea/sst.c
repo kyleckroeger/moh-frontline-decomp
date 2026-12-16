@@ -1,36 +1,30 @@
-// Sound streams: stream lookup and teardown, the chunk release callback, the
-// frames callback that advances the current request (finishing it, or after
-// 200 passes, onto the stream's finished list) and carries surplus frames to
-// the next one, and the header parser, which moves to the next request,
-// converts the chunk's patch into the pending sample format and attributes,
-// reports the attributes' events to the registered callbacks, releases the
-// chunk, and then adopts the new format (stalling, state 2, when a playing
-// stream's format changes) and starts the packet player; SNDSTRMI_parsedata
-// builds a packet from a data chunk (channel pointers from the chunk's
-// offsets, the chunk stashed before the first channel's data for the release
-// callback) and submits it, and SNDSTRMI_isheld reports whether the current
-// request is still held for prebuffering; SNDSTRMI_service, for each stream
-// with queued requests, restarts a stalled player once it has drained,
-// and unless the stream is held reads up to the player's free space (or 10)
-// chunks, parsing data and header chunks. SNDSTREAMCHANNEL, SNDSAMPLEFORMAT,
-// SNDSAMPLEATTR, SNDSAMPLEDESC, SNDLINKNODE, SNDLINKLIST, STREAMCHUNKHDR and
-// TAGGEDPATCH are named by the mangled symbols; their members, the stream
-// records and sndgs/sndss are inferred views. SNDSTRMI_create takes a free
-// stream slot, lays the stream record, its request nodes, the packet
-// player's memory and the stream buffer out in the caller's memory, creates
-// the packet player and (unless an external stream handle is given) the
-// stream, and registers the service client with the first stream; the
-// packet pointer passing through the 'created' local is an inferred form
-// that reproduces the original's register use. Then queuing a request on a
-// stream (a file or a memory block given to the stream layer, or an external
-// stream handle, taken from the stream's free request list with a new serial
-// number in the upper bits of its handle), and the public SNDSTRM_create,
-// SNDSTRM_destroy, SNDSTRM_queuefile and SNDSTRM_purge; stream lookup goes
-// through an inline range check of the stream index. SNDPLAYOPTS is named by
-// the mangled symbols. Where the two halves of the file read a member with
-// different types or volatility (the packet player, the serial word, the
-// external flag), the stream record has an anonymous union of both views.
-extern "C" char sndgs[];
+// Sound streams: stream lookup and teardown, the chunk release callback, the frames callback that
+// advances the current request (finishing it, or after 200 passes, onto the stream's finished list)
+// and carries surplus frames to the next one, and the header parser, which moves to the next
+// request, converts the chunk's patch into the pending sample format and attributes, reports the
+// attributes' events to the registered callbacks, releases the chunk, and then adopts the new
+// format (stalling, state 2, when a playing stream's format changes) and starts the packet player;
+// SNDSTRMI_parsedata builds a packet from a data chunk (channel pointers from the chunk's offsets,
+// the chunk stashed before the first channel's data for the release callback) and submits it, and
+// SNDSTRMI_isheld reports whether the current request is still held for prebuffering;
+// SNDSTRMI_service, for each stream with queued requests, restarts a stalled player once it has
+// drained, and unless the stream is held reads up to the player's free space (or 10) chunks,
+// parsing data and header chunks. SNDSTREAMCHANNEL, SNDSAMPLEFORMAT, SNDSAMPLEATTR, SNDSAMPLEDESC,
+// SNDLINKNODE, SNDLINKLIST, STREAMCHUNKHDR and TAGGEDPATCH are named by the mangled symbols; their
+// members, the stream records and sndss are inferred views. SNDSTRMI_create takes a free stream
+// slot, lays the stream record, its request nodes, the packet player's memory and the stream buffer
+// out in the caller's memory, creates the packet player and (unless an external stream handle is
+// given) the stream, and registers the service client with the first stream; the packet pointer
+// passing through the 'created' local is an inferred form that reproduces the original's register
+// use. Then queuing a request on a stream (a file or a memory block given to the stream layer, or
+// an external stream handle, taken from the stream's free request list with a new serial number in
+// the upper bits of its handle), and the public SNDSTRM_create, SNDSTRM_destroy, SNDSTRM_queuefile
+// and SNDSTRM_purge; stream lookup goes through an inline range check of the stream index.
+// SNDPLAYOPTS is named by the mangled symbols. Where the two halves of the file read a member with
+// different types or volatility (the packet player, the serial word, the external flag), the stream
+// record has an anonymous union of both views.
+#include "game/SNDSystem.h"
+
 extern "C" {
 void* sndss[32] __attribute__((aligned(32)));
 }
@@ -142,13 +136,13 @@ int SNDSTRMI_calcdatarate(SNDSAMPLEFORMAT* format) {
 }
 
 int SNDSTRMI_destroyall(void) {
-    for (int i = 0; i < *(unsigned char*)(sndgs + 71); i++)
+    for (int i = 0; i < sndgs.opts.packetPlayers; i++)
         SNDSTRM_destroy(i);
     return 0;
 }
 
 void* SNDSTRMI_getstreamptr(int handle) {
-    if (handle >= *(unsigned char*)(sndgs + 71) || handle < 0)
+    if (handle >= sndgs.opts.packetPlayers || handle < 0)
         return 0;
     return sndss[handle];
 }
@@ -266,7 +260,6 @@ struct SNDSTREAMEVENT {
     int handle;
 };
 
-
 int SNDSTRMI_parseheader(int index, STREAMCHUNKHDR* chunk) {
     SNDSTREAMCHANNEL* stream = (SNDSTREAMCHANNEL*)sndss[index];
     SNDLINKNODE* request;
@@ -292,8 +285,8 @@ int SNDSTRMI_parseheader(int index, STREAMCHUNKHDR* chunk) {
         stream->newAttr.event[i] = 0;
         stream->newAttr.eventData[i] = 0;
         i++;
-        for (j = 0; j < *(signed char*)(sndgs + 366); j++)
-            (*(void (**)(SNDSTREAMEVENT*))(sndgs + 424 + j * 4))(&event);
+        for (j = 0; j < sndgs.userdataclients; j++)
+            sndgs.userdataclient[j](&event);
     }
     STREAM_release(stream->handle, (unsigned char*)chunk);
     request->rate = SNDSTRMI_calcdatarate(&stream->newFormat);
@@ -406,7 +399,7 @@ void SNDSTRMI_service(void) {
     STREAMCHUNKHDR* chunk;
 
     SNDSYS_entercritical();
-    for (i = 0; i < *(unsigned char*)(sndgs + 71); i++) {
+    for (i = 0; i < sndgs.opts.packetPlayers; i++) {
         stream = (SNDSTREAMCHANNEL*)sndss[i];
         if (!stream || !stream->active.count)
             continue;
@@ -453,7 +446,7 @@ int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int players, void* memory, 
     int overhead;
     void* created;
 
-    for (i = 0; i < *(unsigned char*)(sndgs + 71); i++) {
+    for (i = 0; i < sndgs.opts.packetPlayers; i++) {
         if (!sndss[i]) {
             index = i;
             goto found;
@@ -497,13 +490,13 @@ found:
     stream->unknown0c = count = 0;
     stream->voice = -1;
     stream->opts = *opts;
-    for (i = 0; i < *(unsigned char*)(sndgs + 71); i++) {
+    for (i = 0; i < sndgs.opts.packetPlayers; i++) {
         if (sndss[i])
             count++;
     }
     if (!count) {
         iSNDserveraddclient(SNDSTRMI_service);
-        *(void (**)(void))(sndgs + 464) = (void (*)(void))SNDSTRMI_destroyall;
+        sndgs.destroystreams = (void (*)(void))SNDSTRMI_destroyall;
     }
     sndss[index] = stream;
     stream->newAttr.buffer[0] = 0;
@@ -536,7 +529,7 @@ int SNDSTRM_purge(int);
 
 /* inferred: the stream an index names, or null */
 static inline SNDSTREAMCHANNEL* streamptr(int index) {
-    if (index >= *(unsigned char*)(sndgs + 71) || index < 0)
+    if (index >= sndgs.opts.packetPlayers || index < 0)
         return 0;
     return (SNDSTREAMCHANNEL*)sndss[index];
 }
@@ -546,7 +539,7 @@ static inline int streamcount(void) {
     int count = 0;
     int i;
 
-    for (i = 0; i < *(unsigned char*)(sndgs + 71); i++) {
+    for (i = 0; i < sndgs.opts.packetPlayers; i++) {
         if (sndss[i])
             count++;
     }
@@ -598,7 +591,7 @@ extern "C" int SNDSTRM_destroy(int index) {
     SNDSTRM_purge(index);
     if (streamcount() == 1) {
         iSNDserverremoveclient(SNDSTRMI_service);
-        *(void**)(sndgs + 464) = 0;
+        sndgs.destroystreams = 0;
     }
     SNDPKTPLAY_destroy(stream->packetPlayer);
     {

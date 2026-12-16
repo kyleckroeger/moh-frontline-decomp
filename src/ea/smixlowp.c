@@ -1,10 +1,10 @@
-// MIX_setlowpass: set a mixer channel's low-pass cutoff (a fraction of the
-// sample rate), creating its RC filter stage on first use, or remove the stage
-// for a cutoff of 1.0 or more. sndmix and sndgs layouts are not known; their
-// fields are accessed through inferred offsets. LPFRCSTATE is named by the
+// MIX_setlowpass: set a mixer channel's low-pass cutoff (a fraction of the sample rate), creating
+// its RC filter stage on first use, or remove the stage for a cutoff of 1.0 or more. sndmix's
+// layout is not known; its fields are accessed through inferred offsets. LPFRCSTATE is named by the
 // mangled symbols; this view of it is inferred.
+#include "game/SNDSystem.h"
+
 extern "C" char sndmix[];
-extern "C" char sndgs[];
 
 struct LPFRCSTATE {
     int field0;
@@ -33,8 +33,8 @@ extern "C" void MIX_setlowpass(int channel, float cutoff) {
             SFILTER_createLPFRC(*(LPFRCSTATE**)(entry + 72));
             SFILTER_add(entry + 48, *(LPFRCSTATE**)(entry + 72));
         }
-        params[0] = (int)(cutoff * *(unsigned short*)(sndgs + 42)) << 7;
-        params[1] = (unsigned short)*(unsigned short*)(sndgs + 42) << 8;
+        params[0] = (int)(cutoff * sndgs.opts.outputRate) << 7;
+        params[1] = sndgs.opts.outputRate << 8;
         params[2] = 256;
         SFILTER_modifyLPFRC(*(LPFRCSTATE**)(entry + 72), params);
     } else if (*(LPFRCSTATE**)(entry + 72)) {

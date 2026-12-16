@@ -1,33 +1,11 @@
-/* EA's sound memory manager (smemman.c): the pool is laid out in caller
-   memory with a table of (offset, size) allocation records at its end,
-   indexed downward (the count kept as a negative number). SNDMEMI_init lays
-   the pool out (data 16-byte aligned after a 24-byte header, the free and
-   lowest-free sizes set), SNDMEMI_restore asks for the high-water mark,
-   SNDMEMI_allocz takes the first gap between records large enough for the
-   16-byte-rounded size (moving the lower records down to make room for its
-   record) and SNDMEMI_free removes a block's record. The pool and record
-   views, the inline record test and sndgs's view are inferred. */
-struct SNDMEMRECORDVIEW {
-    unsigned int offset;
-    int size;
-};
-
-/* inferred: the sound memory pool header */
-struct SNDMEMPOOLVIEW {
-    char* base;
-    SNDMEMRECORDVIEW* records;
-    int size;
-    unsigned int free;
-    int lowest;
-    int count;
-};
-
-struct SNDGSVIEW {
-    unsigned char unknown000[516];
-    SNDMEMPOOLVIEW* pool;
-};
-
-extern SNDGSVIEW sndgs;
+/* EA's sound memory manager (smemman.c): the pool is laid out in caller memory with a table of
+   (offset, size) allocation records at its end, indexed downward (the count kept as a negative
+   number). SNDMEMI_init lays the pool out (data 16-byte aligned after a 24-byte header, the free
+   and lowest-free sizes set), SNDMEMI_restore asks for the high-water mark, SNDMEMI_allocz takes
+   the first gap between records large enough for the 16-byte-rounded size (moving the lower records
+   down to make room for its record) and SNDMEMI_free removes a block's record. The inline record
+   test is inferred. */
+#include "game/SNDSystem.h"
 
 extern "C" int SNDMEM_gethighwater();
 

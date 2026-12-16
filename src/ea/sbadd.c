@@ -1,21 +1,10 @@
-// SNDbankadd: register a bank whose header is in memory, download its sample
-// data to sound memory in 4 KB pieces and resolve its patches; and the
-// user-data callback run for each timbre of a patch. sndgs's layout is not
-// known; the members used here are inferred views. The struct names come
-// from the mangled symbols.
+// SNDbankadd: register a bank whose header is in memory, download its sample data to sound memory
+// in 4 KB pieces and resolve its patches; and the user-data callback run for each timbre of a
+// patch. The struct names come from the mangled symbols.
 #include "game/SNDBank.h"
+#include "game/SNDSystem.h"
 
 struct TAGGEDPATCH;
-
-struct SNDGSVIEW {
-    char field0[366];
-    signed char userdataclients;
-    char field16F[57];
-    void (*userdataclient[7])(void*);
-    int (*removebank)(int);
-    char field1C8[16];
-    struct SNDBANKSLOT* slots;
-};
 
 // Passed to the user-data clients. Only the first three members are set
 // here; its size is not known (20 to 32 bytes give the original frame).
@@ -27,7 +16,6 @@ struct SNDUSERDATAINFO {
 };
 
 extern "C" {
-extern SNDGSVIEW sndgs;
 int SNDbankremove(int);
 }
 int SNDBANKI_alloc(void);
@@ -59,7 +47,7 @@ extern "C" int SNDbankadd(int* bank, void* data) {
 
     sndgs.removebank = SNDbankremove;
     *bank = SNDBANKI_alloc();
-    slot = &sndgs.slots[*bank];
+    slot = &sndgs.banks[*bank];
     slot->header = (BANKVER5*)data;
     slot->loading = 1;
     slot->samples = 0;

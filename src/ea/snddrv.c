@@ -1,17 +1,15 @@
-// snddrv.c: EA's GameCube sound driver (compiled as C++). sndgs and snddrv
-// are named by their symbols; the views of them, of the channel, packet
-// player and DMA records and of the AX voice are inferred. Where the
-// functions read one slot of a record in two ways, the views keep both names
-// in an anonymous union; sndgs is read through byte offsets except where a
-// function reads its view (SNDGS). everyother is the file's frame counter.
-// The file is compiled without automatic inlining (-inline on): with
-// -inline auto one unit inlines SNDPLATFORM_setvol, the pitch and position
-// setters and the stop path into their callers, which the original calls.
+// snddrv.c: EA's GameCube sound driver (compiled as C++). snddrv is named by its symbol; the views
+// of it, of the channel, packet player and DMA records and of the AX voice are inferred. Where the
+// functions read one slot of a record in two ways, the views keep both names in an anonymous union.
+// everyother is the file's frame counter. The file is compiled without automatic inlining (-inline
+// on): with -inline auto one unit inlines SNDPLATFORM_setvol, the pitch and position setters and
+// the stop path into their callers, which the original calls.
 /* The OS, ARQ, DSP, AI and AX structures and prototypes are the SDK's (2001 headers). The
    driver reads a voice's user context (the driver voice), its state and its current address. */
 #define GAME_SDK_NO_LIBC
 #include "game/GameAddr.h"
 #include "game/SNDBank.h"
+#include "game/SNDSystem.h"
 #include <dolphin/os.h>
 #include <dolphin/ar.h>
 #include <dolphin/arq.h>
@@ -19,80 +17,9 @@
 #include <dolphin/ax.h>
 #include <dolphin/ai.h>
 
-extern "C" {
-extern char sndgs[];
-}
-
 struct CHANPUB;
 struct SNDSAMPLEFORMAT;
 struct SNDFILTERDEF;
-
-/* inferred: the gain fields of a voice record */
-struct SNDVOICEFXVIEW {
-    unsigned char unknown48[11];
-    signed char gain;
-    unsigned char unknown54[9];
-    signed char field5D;
-    unsigned char unknown5e[32];
-};
-
-/* inferred: a sound voice record of sndgs's voice table (128 bytes). The
-   channel numbers are indexed up to the channel count (at most 13), over
-   the fields that follow the first six. */
-struct SNDVOICEVIEW {
-    unsigned char unknown00[4];
-    short channels[6];
-    union {
-        int value10;
-        unsigned int length;
-    };
-    unsigned char unknown14[4];
-    unsigned short azimuth;
-    unsigned char unknown1a[2];
-    unsigned short rate;
-    union {
-        unsigned char format;
-        unsigned char type;
-    };
-    union {
-        unsigned char channelCount;
-        unsigned char count;
-    };
-    unsigned short flags;
-    unsigned char unknown22[2];
-    short master;
-    unsigned char priority;
-    unsigned char unknown27[30];
-    signed char volume;
-    unsigned char unknown46[2];
-    union {
-        unsigned short azimuths[27];
-        SNDVOICEFXVIEW fx;
-    };
-    unsigned short pitch;
-};
-
-/* inferred: the sndgs fields the driver reads by name (others are read
-   through byte offsets into sndgs) */
-struct SNDGSVIEW {
-    unsigned char unknown000[42];
-    unsigned short sampleRate;
-    unsigned char unknown02c[7];
-    union {
-        unsigned char channelBase;
-        unsigned char firstVoice;
-    };
-    unsigned char unknown034[19];
-    unsigned char packetCount;
-    unsigned char outputs;
-    unsigned char unknown049[295];
-    short voiceCount;
-    unsigned char unknown172[2];
-    int ticks;
-    unsigned char unknown178[92];
-    SNDVOICEVIEW* voices;
-};
-#define SNDGS (*(SNDGSVIEW*)sndgs)
 
 /* inferred: a driver channel record (48 bytes): its start offset, packet
    player, flags and AX voice */
@@ -283,12 +210,8 @@ void SNDI_mutexfree();
 void SNDI_mutexlock();
 void SNDI_mutexunlock();
 
-// Freeing the AX voices queued for release at the next frame, and the software
-// mixer's voice-free hook. sndgs and snddrv are named by their symbols; the
-// views of them are inferred from offsets.
-extern "C" {
-extern char sndgs[];
-}
+// Freeing the AX voices queued for release at the next frame, and the software mixer's voice-free
+// hook.
 void SNDVOICEI_free(int);
 
 void SNDDRV_freenextframe() {
@@ -309,19 +232,16 @@ void SNDDRV_freenextframe() {
 }
 
 void SNDDRV_mixvoicefree(int voice) {
-    SNDVOICEI_free(voice + *(unsigned char*)(sndgs + 51));
+    SNDVOICEI_free(voice + sndgs.opts.dspVoices);
 }
 
-// The AX callback for a dropped voice releases the AX voices behind every
-// channel of its sound voice (or the master's), the dropped one with reason 1
-// and the others with reason 2. sndgs and snddrv are named by their symbols;
-// their views, the voice records and the AX block's user index are inferred.
-extern "C" char sndgs[];
-
+// The AX callback for a dropped voice releases the AX voices behind every channel of its sound
+// voice (or the master's), the dropped one with reason 1 and the others with reason 2. The AX
+// block's user index is inferred.
 void SNDDRV_callbackdropvoice(void* data) {
     _AXVPB* dropped = (_AXVPB*)data;
     int index = (int)dropped->userContext;
-    SNDVOICEVIEW* voices = *(SNDVOICEVIEW**)(sndgs + 468);
+    SNDVOICEVIEW* voices = sndgs.voices;
     int master = voices[index].master;
     SNDVOICEVIEW* sound;
     int i;
@@ -329,7 +249,7 @@ void SNDDRV_callbackdropvoice(void* data) {
     if (master == -1)
         master = index;
     sound = &voices[master];
-    for (i = 0; i < sound->count; i++) {
+    for (i = 0; i < sound->channelCount; i++) {
         if (snddrv.voices[sound->channels[i]].axvoice) {
             if (sound->channels[i] == (int)dropped->userContext)
                 SNDDRV_freeaxvoice(sound->channels[i], 1);
@@ -340,13 +260,10 @@ void SNDDRV_callbackdropvoice(void* data) {
     }
 }
 
-// The sound driver's AX voice management and mixer callbacks: acquiring and
-// releasing the AX voices behind a sound voice's channels, the DMA completion
-// callback, the audio frame callback that feeds the software mixer's output to
-// AX, and mixer creation. sndgs and snddrv are named by their symbols; the
-// views of them are inferred from offsets.
+// The sound driver's AX voice management and mixer callbacks: acquiring and releasing the AX voices
+// behind a sound voice's channels, the DMA completion callback, the audio frame callback that feeds
+// the software mixer's output to AX, and mixer creation.
 extern "C" {
-extern char sndgs[];
 float* MIX_getwetbuffer(void);
 void SNDI_memcpy(void*, const void*, int);
 void SNDSYS_linkmaincpumixer(void);
@@ -361,7 +278,7 @@ void SNDDRV_DSPMixerReleaseChannel(_AXVPB*);
 
 int SNDDRV_allocateaxvoice(int voice) {
     int i;
-    SNDVOICEVIEW* entry = &(*(SNDVOICEVIEW**)(sndgs + 468))[voice];
+    SNDVOICEVIEW* entry = &sndgs.voices[voice];
 
     for (i = 0; i < entry->channelCount; i++) {
         int priority;
@@ -386,7 +303,7 @@ int SNDDRV_allocateaxvoice(int voice) {
                         snddrv.voices[entry->channels[i]].field15 = 1;
                         snddrv.voices[entry->channels[i]].axvoice = 0;
                     }
-                    if ((*(SNDVOICEVIEW**)(sndgs + 468))[entry->channels[i]].fx.field5D)
+                    if (sndgs.voices[entry->channels[i]].state)
                         SNDVOICEI_free(entry->channels[i]);
                 }
             }
@@ -397,13 +314,13 @@ int SNDDRV_allocateaxvoice(int voice) {
 }
 
 void SNDDRV_freeaxvoice(int channel, int mode) {
-    SNDVOICEVIEW* entry = &(*(SNDVOICEVIEW**)(sndgs + 468))[channel];
+    SNDVOICEVIEW* entry = &sndgs.voices[channel];
     SNDDRVVOICE* drv = &snddrv.voices[channel];
     _AXVPB* axvoice = drv->axvoice;
 
     SNDDRV_DSPMixerReleaseChannel(axvoice);
     drv->field08 = -1;
-    if (entry->fx.field5D)
+    if (entry->state)
         SNDVOICEI_free(channel);
     if (mode == 0) {
         if (axvoice) {
@@ -459,7 +376,7 @@ void SNDDRV_audiocallback(void* buffers, void* context) {
         for (i = 0; i < 160; i++)
             *dst++ = (float)*src++;
         SNDI_memcpy(((void**)buffers)[1], snddrv.mixbuffer[0], 640);
-        if (*(unsigned char*)(sndgs + 72) < 3) {
+        if (sndgs.opts.speakers < 3) {
             SNDI_memcpy(((void**)buffers)[0], snddrv.mixbuffer[1], 640);
         } else {
             SNDI_memcpy(((void**)buffers)[0], snddrv.mixbuffer[2], 640);
@@ -485,12 +402,12 @@ void SNDDRV_initmixer() {
     int i;
 
     SNDSYS_linkmaincpumixer();
-    params.field04 = *(unsigned char*)(sndgs + 46);
-    if (*(unsigned char*)(sndgs + 72) != 1)
-        params.channels = *(unsigned char*)(sndgs + 72);
+    params.field04 = sndgs.opts.mixVoices;
+    if (sndgs.opts.speakers != 1)
+        params.channels = sndgs.opts.speakers;
     else
         params.channels = 2;
-    params.rate = *(unsigned short*)(sndgs + 42);
+    params.rate = sndgs.opts.outputRate;
     params.voicefree = SNDDRV_mixvoicefree;
     params.field06 = 0;
     ((void (*)(MIXINITVIEW*))MIXinitfn)(&params);
@@ -503,20 +420,17 @@ void SNDDRV_initmixer() {
     snddrv.mixerinited = 1;
 }
 
-// The sound driver's packet buffer fill, mixing thread and platform output
-// capabilities and settings. SNDDRV_fillbufwithpackets copies 1536 bytes per
-// channel from the packet player's packets (silence when none is queued) into
-// the channel's half buffer and posts each half to ARAM by DMA; the thread runs
-// the sndgs hooks, mixes a 160-sample slice into the mix buffers and runs the
-// 100 Hz server every other frame; SNDPLATFORM_outputcaps fills sndgs with the
-// GameCube output parameters and the ARAM range; SNDPLATFORM_outputset clamps
-// the requested output options against those limits and applies them. sndgs and
-// snddrv are named by their symbols; the views of them, of the channel records
-// and the DMA helpers are inferred. everyother is the file's frame counter.
+// The sound driver's packet buffer fill, mixing thread and platform output capabilities and
+// settings. SNDDRV_fillbufwithpackets copies 1536 bytes per channel from the packet player's
+// packets (silence when none is queued) into the channel's half buffer and posts each half to ARAM
+// by DMA; the thread runs the sndgs hooks, mixes a 160-sample slice into the mix buffers and runs
+// the 100 Hz server every other frame; SNDPLATFORM_outputcaps fills sndgs with the GameCube output
+// parameters and the ARAM range; SNDPLATFORM_outputset clamps the requested output options against
+// those limits and applies them. The DMA helpers are inferred. everyother is the file's frame
+// counter.
 struct _AXVPB;
 
 extern "C" {
-extern char sndgs[];
 void SNDI_memcpy(void*, const void*, int);
 extern void* MIXaudioslicefn;
 }
@@ -550,7 +464,7 @@ static inline void postdma(int j, unsigned long owner, char* source, char* dest,
     snddrv.dma[j].source = source;
     snddrv.dma[j].dest = dest;
     snddrv.dma[j].length = length;
-    snddrv.dma[j].field34 = *(int*)(sndgs + 372);
+    snddrv.dma[j].field34 = sndgs.ticks;
     ARQPostRequest(&snddrv.dma[j].request, owner, 0, 1, (GameAddr)source, (GameAddr)dest, length, SNDDRV_dmcallback);
 }
 
@@ -610,334 +524,96 @@ void SNDDRV_fillbufwithpackets(int handle, SNDDRVPKTCHAN* chan, CHANPUB* pub) {
 void SNDDRV_thread(void* param) {
     for (;;) {
         SNDI_mutexlock();
-        if (*(void (**)(void))(sndgs + 552))
-            (*(void (**)(void))(sndgs + 552))();
+        if (sndgs.premix)
+            sndgs.premix();
         if (snddrv.mixerinited) {
             ((void (*)(void**, int))MIXaudioslicefn)(snddrv.mixbuffer, 160);
             SNDPKTPLAYI_flushcallbackdata();
         }
         if (everyother & 1)
             SNDSYSI_100hzserver();
-        if (*(void (**)(void))(sndgs + 556))
-            (*(void (**)(void))(sndgs + 556))();
+        if (sndgs.postmix)
+            sndgs.postmix();
         SNDI_mutexunlock();
         OSSleepThread(&snddrv.threadqueue);
     }
 }
 
-/* sndgs fields by offset */
-#define U8(o) (*(unsigned char*)(sndgs + (o)))
-#define U16(o) (*(unsigned short*)(sndgs + (o)))
-#define U32(o) (*(unsigned long*)(sndgs + (o)))
-
 int SNDPLATFORM_outputcaps() {
     unsigned long base;
 
-    U8(6) = 16;
-    U8(11) = 61;
-    U16(0) = 32000;
-    U16(2) = 32000;
-    U8(4) = 1;
-    U8(5) = 3;
-    U8(74) = 1;
-    U8(19) = 2;
-    U16(20) = 544;
-    U16(22) = 36;
-    U8(77) = 2;
-    U16(80) = 544;
-    U16(82) = 36;
-    U8(46) = 8;
-    U8(51) = 48;
-    U8(71) = 8;
-    U16(42) = 32000;
-    U8(72) = 2;
-    U8(70) = 1;
+    sndgs.caps.maxMixVoices = 16;
+    sndgs.caps.maxDspVoices = 61;
+    sndgs.caps.unknown00 = 32000;
+    sndgs.caps.unknown02 = 32000;
+    sndgs.caps.minSpeakers = 1;
+    sndgs.caps.maxSpeakers = 3;
+    sndgs.opts.unknown4a = 1;
+    sndgs.caps.unknown13 = 2;
+    sndgs.caps.unknown14[0] = 544;
+    sndgs.caps.unknown14[1] = 36;
+    sndgs.opts.rendermodeCount = 2;
+    sndgs.opts.rendermodes[0] = 544;
+    sndgs.opts.rendermodes[1] = 36;
+    sndgs.opts.mixVoices = 8;
+    sndgs.opts.dspVoices = 48;
+    sndgs.opts.packetPlayers = 8;
+    sndgs.opts.outputRate = 32000;
+    sndgs.opts.speakers = 2;
+    sndgs.opts.useAram = 1;
     base = ARGetBaseAddress() + 256;
-    U32(92) = base;
-    U32(96) = 0x800000 - base;
-    U8(52) = 10;
-    U16(120) = 0;
-    U16(128) = 0x4000;
-    U16(130) = 0xc000;
-    U16(136) = 0x4000;
-    U16(138) = 0x8000;
-    U16(140) = 0xc000;
+    sndgs.opts.aramBase = base;
+    sndgs.opts.aramSize = 0x800000 - base;
+    sndgs.opts.unknown34 = 10;
+    sndgs.opts.azimuths[0][0] = 0;
+    sndgs.opts.azimuths[1][0] = 0x4000;
+    sndgs.opts.azimuths[1][1] = 0xc000;
+    sndgs.opts.azimuths[2][0] = 0x4000;
+    sndgs.opts.azimuths[2][1] = 0x8000;
+    sndgs.opts.azimuths[2][2] = 0xc000;
     return 0;
 }
-
-/* inferred: an 8-byte member (two words) */
-struct SNDPAIR {
-    int a[2];
-};
-
-/* inferred: a 7-byte name */
-struct SNDNAME7 {
-    char c[7];
-};
-
-/* inferred: the output options: the options block's first 152 bytes */
-struct SNDOUTOPTS {
-    int field00;
-    int field04;
-    unsigned short field08;
-    unsigned short field0a;
-    unsigned short field0c;
-    unsigned char field0e;
-    unsigned char field0f;
-    unsigned char field10;
-    unsigned char field11;
-    unsigned char field12;
-    unsigned char field13;
-    unsigned char field14;
-    SNDNAME7 name;
-    unsigned char field1c;
-    unsigned char field1d;
-    unsigned char field1e;
-    unsigned char field1f;
-    unsigned char field20;
-    unsigned char field21;
-    unsigned char field22;
-    unsigned char field23;
-    unsigned char field24;
-    unsigned char field25;
-    unsigned char field26;
-    unsigned char field27;
-    unsigned char field28;
-    unsigned char field29;
-    unsigned char field2a;
-    unsigned char field2b;
-    unsigned char field2c;
-    unsigned char field2d;
-    unsigned char field2e;
-    SNDPAIR field30;
-    int field38;
-    int field3c;
-    int field40;
-    int field44;
-    int field48;
-    int field4c;
-    int field50;
-    int field54;
-    SNDPAIR field58;
-    SNDPAIR field60;
-    SNDPAIR field68;
-    SNDPAIR field70;
-    SNDPAIR field78;
-    SNDPAIR field80;
-    SNDPAIR field88;
-    SNDPAIR field90;
-};
-
-/* inferred: the global state as the output settings see it */
-struct SNDPLATGSVIEW {
-    unsigned char unknown00[4];
-    unsigned char minfield28;
-    unsigned char maxfield28;
-    unsigned char maxfield0e;
-    unsigned char unknown07;
-    unsigned char unknown08[3];
-    unsigned char maxfield13;
-    unsigned char unknown0c[20];
-    SNDOUTOPTS opts;
-    unsigned char unknownb8[24];
-    SNDOUTOPTS applied;
-    signed char useapplied;
-    unsigned char unknown169[7];
-    unsigned short channels;
-};
 
 int SNDPLATFORM_outputset(void) {
-    SNDPLATGSVIEW* gs = (SNDPLATGSVIEW*)sndgs;
-    SNDOUTOPTS opts;
+    SNDSYSOPTS opts;
 
-    opts.field00 = gs->opts.field00;
-    opts.field04 = gs->opts.field04;
-    opts.field08 = gs->opts.field08;
-    opts.field0a = gs->opts.field0a;
-    opts.field0c = gs->opts.field0c;
-    opts.field0e = gs->opts.field0e;
-    opts.field0f = gs->opts.field0f;
-    opts.field10 = gs->opts.field10;
-    opts.field11 = gs->opts.field11;
-    opts.field12 = gs->opts.field12;
-    opts.field13 = gs->opts.field13;
-    opts.field14 = gs->opts.field14;
-    opts.name = gs->opts.name;
-    opts.field1c = ((SNDPLATGSVIEW*)sndgs)->opts.field1c;
-    opts.field1d = ((SNDPLATGSVIEW*)sndgs)->opts.field1d;
-    opts.field1e = ((SNDPLATGSVIEW*)sndgs)->opts.field1e;
-    opts.field1f = ((SNDPLATGSVIEW*)sndgs)->opts.field1f;
-    opts.field20 = ((SNDPLATGSVIEW*)sndgs)->opts.field20;
-    opts.field21 = ((SNDPLATGSVIEW*)sndgs)->opts.field21;
-    opts.field22 = ((SNDPLATGSVIEW*)sndgs)->opts.field22;
-    opts.field23 = ((SNDPLATGSVIEW*)sndgs)->opts.field23;
-    opts.field24 = ((SNDPLATGSVIEW*)sndgs)->opts.field24;
-    opts.field25 = ((SNDPLATGSVIEW*)sndgs)->opts.field25;
-    opts.field26 = ((SNDPLATGSVIEW*)sndgs)->opts.field26;
-    opts.field27 = ((SNDPLATGSVIEW*)sndgs)->opts.field27;
-    opts.field28 = ((SNDPLATGSVIEW*)sndgs)->opts.field28;
-    opts.field29 = ((SNDPLATGSVIEW*)sndgs)->opts.field29;
-    opts.field2a = ((SNDPLATGSVIEW*)sndgs)->opts.field2a;
-    opts.field2b = ((SNDPLATGSVIEW*)sndgs)->opts.field2b;
-    opts.field2c = ((SNDPLATGSVIEW*)sndgs)->opts.field2c;
-    opts.field2d = ((SNDPLATGSVIEW*)sndgs)->opts.field2d;
-    opts.field2e = ((SNDPLATGSVIEW*)sndgs)->opts.field2e;
-    opts.field30 = ((SNDPLATGSVIEW*)sndgs)->opts.field30;
-    opts.field38 = ((SNDPLATGSVIEW*)sndgs)->opts.field38;
-    opts.field3c = ((SNDPLATGSVIEW*)sndgs)->opts.field3c;
-    opts.field40 = ((SNDPLATGSVIEW*)sndgs)->opts.field40;
-    opts.field44 = ((SNDPLATGSVIEW*)sndgs)->opts.field44;
-    opts.field48 = ((SNDPLATGSVIEW*)sndgs)->opts.field48;
-    opts.field4c = ((SNDPLATGSVIEW*)sndgs)->opts.field4c;
-    opts.field50 = ((SNDPLATGSVIEW*)sndgs)->opts.field50;
-    opts.field54 = ((SNDPLATGSVIEW*)sndgs)->opts.field54;
-    opts.field58 = ((SNDPLATGSVIEW*)sndgs)->opts.field58;
-    opts.field60 = ((SNDPLATGSVIEW*)sndgs)->opts.field60;
-    opts.field68 = ((SNDPLATGSVIEW*)sndgs)->opts.field68;
-    opts.field70 = ((SNDPLATGSVIEW*)sndgs)->opts.field70;
-    opts.field78 = ((SNDPLATGSVIEW*)sndgs)->opts.field78;
-    opts.field80 = ((SNDPLATGSVIEW*)sndgs)->opts.field80;
-    opts.field88 = ((SNDPLATGSVIEW*)sndgs)->opts.field88;
-    opts.field90 = ((SNDPLATGSVIEW*)sndgs)->opts.field90;
-    if (((SNDPLATGSVIEW*)sndgs)->useapplied) {
-        gs->opts.field00 = ((SNDPLATGSVIEW*)sndgs)->applied.field00;
-        gs->opts.field04 = ((SNDPLATGSVIEW*)sndgs)->applied.field04;
-        gs->opts.field08 = ((SNDPLATGSVIEW*)sndgs)->applied.field08;
-        gs->opts.field0a = ((SNDPLATGSVIEW*)sndgs)->applied.field0a;
-        gs->opts.field0c = ((SNDPLATGSVIEW*)sndgs)->applied.field0c;
-        gs->opts.field0e = ((SNDPLATGSVIEW*)sndgs)->applied.field0e;
-        gs->opts.field0f = ((SNDPLATGSVIEW*)sndgs)->applied.field0f;
-        gs->opts.field10 = ((SNDPLATGSVIEW*)sndgs)->applied.field10;
-        gs->opts.field11 = ((SNDPLATGSVIEW*)sndgs)->applied.field11;
-        gs->opts.field12 = ((SNDPLATGSVIEW*)sndgs)->applied.field12;
-        gs->opts.field13 = ((SNDPLATGSVIEW*)sndgs)->applied.field13;
-        gs->opts.field14 = ((SNDPLATGSVIEW*)sndgs)->applied.field14;
-        ((SNDPLATGSVIEW*)sndgs)->opts.name = ((SNDPLATGSVIEW*)sndgs)->applied.name;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field1c = ((SNDPLATGSVIEW*)sndgs)->applied.field1c;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field1d = ((SNDPLATGSVIEW*)sndgs)->applied.field1d;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field1e = ((SNDPLATGSVIEW*)sndgs)->applied.field1e;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field1f = ((SNDPLATGSVIEW*)sndgs)->applied.field1f;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field20 = ((SNDPLATGSVIEW*)sndgs)->applied.field20;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field21 = ((SNDPLATGSVIEW*)sndgs)->applied.field21;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field22 = ((SNDPLATGSVIEW*)sndgs)->applied.field22;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field23 = ((SNDPLATGSVIEW*)sndgs)->applied.field23;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field24 = ((SNDPLATGSVIEW*)sndgs)->applied.field24;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field25 = ((SNDPLATGSVIEW*)sndgs)->applied.field25;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field26 = ((SNDPLATGSVIEW*)sndgs)->applied.field26;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field27 = ((SNDPLATGSVIEW*)sndgs)->applied.field27;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field28 = ((SNDPLATGSVIEW*)sndgs)->applied.field28;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field29 = ((SNDPLATGSVIEW*)sndgs)->applied.field29;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field2a = ((SNDPLATGSVIEW*)sndgs)->applied.field2a;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field2b = ((SNDPLATGSVIEW*)sndgs)->applied.field2b;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field2c = ((SNDPLATGSVIEW*)sndgs)->applied.field2c;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field2d = ((SNDPLATGSVIEW*)sndgs)->applied.field2d;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field2e = ((SNDPLATGSVIEW*)sndgs)->applied.field2e;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field30 = ((SNDPLATGSVIEW*)sndgs)->applied.field30;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field38 = ((SNDPLATGSVIEW*)sndgs)->applied.field38;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field3c = ((SNDPLATGSVIEW*)sndgs)->applied.field3c;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field40 = ((SNDPLATGSVIEW*)sndgs)->applied.field40;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field44 = ((SNDPLATGSVIEW*)sndgs)->applied.field44;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field48 = ((SNDPLATGSVIEW*)sndgs)->applied.field48;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field4c = ((SNDPLATGSVIEW*)sndgs)->applied.field4c;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field50 = ((SNDPLATGSVIEW*)sndgs)->applied.field50;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field54 = ((SNDPLATGSVIEW*)sndgs)->applied.field54;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field58 = ((SNDPLATGSVIEW*)sndgs)->applied.field58;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field60 = ((SNDPLATGSVIEW*)sndgs)->applied.field60;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field68 = ((SNDPLATGSVIEW*)sndgs)->applied.field68;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field70 = ((SNDPLATGSVIEW*)sndgs)->applied.field70;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field78 = ((SNDPLATGSVIEW*)sndgs)->applied.field78;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field80 = ((SNDPLATGSVIEW*)sndgs)->applied.field80;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field88 = ((SNDPLATGSVIEW*)sndgs)->applied.field88;
-        ((SNDPLATGSVIEW*)sndgs)->opts.field90 = ((SNDPLATGSVIEW*)sndgs)->applied.field90;
-    }
-    opts.field0a = 32000;
-    if (opts.field28 < ((SNDPLATGSVIEW*)sndgs)->minfield28)
-        opts.field28 = ((SNDPLATGSVIEW*)sndgs)->minfield28;
-    if (opts.field28 > ((SNDPLATGSVIEW*)sndgs)->maxfield28)
-        opts.field28 = ((SNDPLATGSVIEW*)sndgs)->maxfield28;
-    if (opts.field0e > ((SNDPLATGSVIEW*)sndgs)->maxfield0e)
-        opts.field0e = ((SNDPLATGSVIEW*)sndgs)->maxfield0e;
-    if (opts.field13 > ((SNDPLATGSVIEW*)sndgs)->maxfield13)
-        opts.field13 = ((SNDPLATGSVIEW*)sndgs)->maxfield13;
-    if (opts.field27 > 32)
-        opts.field27 = 32;
+    opts = sndgs.opts;
+    if (sndgs.running)
+        sndgs.opts = sndgs.applied;
+    opts.outputRate = 32000;
+    if (opts.speakers < sndgs.caps.minSpeakers)
+        opts.speakers = sndgs.caps.minSpeakers;
+    if (opts.speakers > sndgs.caps.maxSpeakers)
+        opts.speakers = sndgs.caps.maxSpeakers;
+    if (opts.mixVoices > sndgs.caps.maxMixVoices)
+        opts.mixVoices = sndgs.caps.maxMixVoices;
+    if (opts.dspVoices > sndgs.caps.maxDspVoices)
+        opts.dspVoices = sndgs.caps.maxDspVoices;
+    if (opts.packetPlayers > 32)
+        opts.packetPlayers = 32;
     {
-        int rate = gs->opts.field14;
-        if (rate < 1)
-            rate = 1;
-        else if (rate > 200)
-            rate = 200;
-        gs->opts.field14 = rate;
+        int value = sndgs.opts.unknown34;
+        if (value < 1)
+            value = 1;
+        else if (value > 200)
+            value = 200;
+        sndgs.opts.unknown34 = value;
     }
-    if (((SNDPLATGSVIEW*)sndgs)->useapplied)
+    if (sndgs.running)
         return 0;
-    int const a = opts.field0e;
-    int const b = opts.field13;
-    ((SNDPLATGSVIEW*)sndgs)->channels = a + b;
-    gs->opts.field00 = opts.field00;
-    gs->opts.field04 = opts.field04;
-    gs->opts.field08 = opts.field08;
-    gs->opts.field0a = opts.field0a;
-    gs->opts.field0c = opts.field0c;
-    gs->opts.field0e = a;
-    gs->opts.field0f = opts.field0f;
-    gs->opts.field10 = opts.field10;
-    gs->opts.field11 = opts.field11;
-    gs->opts.field12 = opts.field12;
-    gs->opts.field13 = b;
-    gs->opts.field14 = opts.field14;
-    ((SNDPLATGSVIEW*)sndgs)->opts.name = opts.name;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field1c = opts.field1c;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field1d = opts.field1d;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field1e = opts.field1e;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field1f = opts.field1f;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field20 = opts.field20;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field21 = opts.field21;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field22 = opts.field22;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field23 = opts.field23;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field24 = opts.field24;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field25 = opts.field25;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field26 = opts.field26;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field27 = opts.field27;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field28 = opts.field28;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field29 = opts.field29;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field2a = opts.field2a;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field2b = opts.field2b;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field2c = opts.field2c;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field2d = opts.field2d;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field2e = opts.field2e;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field30 = opts.field30;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field38 = opts.field38;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field3c = opts.field3c;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field40 = opts.field40;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field44 = opts.field44;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field48 = opts.field48;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field4c = opts.field4c;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field50 = opts.field50;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field54 = opts.field54;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field58 = opts.field58;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field60 = opts.field60;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field68 = opts.field68;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field70 = opts.field70;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field78 = opts.field78;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field80 = opts.field80;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field88 = opts.field88;
-    ((SNDPLATGSVIEW*)sndgs)->opts.field90 = opts.field90;
+    sndgs.voiceCount = opts.mixVoices + opts.dspVoices;
+    sndgs.opts = opts;
     return 0;
 }
 
-// SNDPLATFORM_init sets up the platform layer (DSP mixer, ARAM and the ARAM
-// request queue once, the DMA slot table, the ARAM pool, an aligned transfer
-// buffer posted to ARAM twice through inline DMA helpers, AI/AX, the voice
-// records, the software mixer when a voice type needs it, the driver thread,
-// the AUX A callback and the 100 Hz clients). SNDPLATFORM_restore undoes it -
-// the installed reset hook is called, the AUX A callback removed, the software
-// mixer's buffers freed and the mixer restored (when it was set up), ARAM
-// restored, pending critical sections drained, the driver thread cancelled, the
-// 100 Hz clients removed and AX shut down. sndgs and snddrv are named by their
-// symbols; their views are inferred.
+// SNDPLATFORM_init sets up the platform layer (DSP mixer, ARAM and the ARAM request queue once, the
+// DMA slot table, the ARAM pool, an aligned transfer buffer posted to ARAM twice through inline DMA
+// helpers, AI/AX, the voice records, the software mixer when a voice type needs it, the driver
+// thread, the AUX A callback and the 100 Hz clients). SNDPLATFORM_restore undoes it - the installed
+// reset hook is called, the AUX A callback removed, the software mixer's buffers freed and the
+// mixer restored (when it was set up), ARAM restored, pending critical sections drained, the driver
+// thread cancelled, the 100 Hz clients removed and AX shut down.
 extern "C" {
-extern char sndgs[];
 void AXInit(void);
 void SNDSYS_add100hzclient(void (*)(void));
 extern void (*MIXrestorefn)(void);
@@ -962,7 +638,7 @@ static inline void postrestoredma(void* source, void* dest, int length) {
     snddrv.dma[i].source = source;
     snddrv.dma[i].dest = dest;
     snddrv.dma[i].length = length;
-    snddrv.dma[i].extra = *(int*)(sndgs + 372);
+    snddrv.dma[i].extra = sndgs.ticks;
     ARQPostRequest(&snddrv.dma[i].request, id, 0, 1, (GameAddr)source, (GameAddr)dest, length,
                    SNDDRV_dmcallback);
     OSRestoreInterrupts(level);
@@ -974,17 +650,17 @@ int SNDPLATFORM_init(void) {
     int i;
     unsigned long aram;
 
-    SNDDRV_DSPMixerInit(*(unsigned char*)(sndgs + 72));
-    if (*(unsigned char*)(sndgs + 70) && !araminited) {
+    SNDDRV_DSPMixerInit(sndgs.opts.speakers);
+    if (sndgs.opts.useAram && !araminited) {
         ARInit(0, 0);
         ARQInit();
         araminited = 1;
     }
     for (i = 0; i < 64; i++)
         snddrv.dma[i].id = -1;
-    if (!*(void**)(sndgs + 184) || !*(void**)(sndgs + 188)) {
-        SNDARAM_init(*(unsigned short*)(sndgs + 40) + 32);
-        SNDARAM_setpool(*(unsigned int*)(sndgs + 92), *(int*)(sndgs + 96));
+    if (!sndgs.hooks.memalloc || !sndgs.hooks.memfree) {
+        SNDARAM_init(sndgs.opts.bankCount + 32);
+        SNDARAM_setpool(sndgs.opts.aramBase, sndgs.opts.aramSize);
     }
     aram = (unsigned long)SNDPLATFORM_memalloc(0, 1280);
     snddrv.aram = aram;
@@ -995,7 +671,7 @@ int SNDPLATFORM_init(void) {
     postrestoredma(snddrv.alignedbuffer, (void*)ARGetBaseAddress(), 256);
     AIInit(0);
     AXInit();
-    if (*(unsigned char*)(sndgs + 72) == 3)
+    if (sndgs.opts.speakers == 3)
         AXSetMode(1);
     else
         AXSetMode(0);
@@ -1007,8 +683,8 @@ int SNDPLATFORM_init(void) {
         snddrv.voices[i].field15 = 1;
         snddrv.voices[i].active = 0;
     }
-    for (i = 0; i < *(unsigned char*)(sndgs + 77); i++) {
-        if ((*(unsigned short*)(sndgs + 80 + i * 2) & 4) && !snddrv.mixerinited) {
+    for (i = 0; i < sndgs.opts.rendermodeCount; i++) {
+        if ((sndgs.opts.rendermodes[i] & 4) && !snddrv.mixerinited) {
             SNDDRV_initmixer();
             break;
         }
@@ -1018,7 +694,7 @@ int SNDPLATFORM_init(void) {
     OSInitThreadQueue(&snddrv.threadqueue);
     OSResumeThread(&snddrv.thread);
     AXRegisterAuxACallback(SNDDRV_audiocallback, 0);
-    *(unsigned char*)(sndgs + 360) = 1;
+    sndgs.running = 1;
     SNDSYS_add100hzclient(SNDDRV_freenextframe);
     SNDSYS_add100hzclient(SNDDRV_DSPMixerUpdate);
     return 0;
@@ -1029,7 +705,7 @@ static inline void freemixbuffers(void) {
     int i;
 
     SNDSYS_entercritical();
-    for (i = 0; i < *(unsigned char*)(sndgs + 72); i++)
+    for (i = 0; i < sndgs.opts.speakers; i++)
         SNDMEMI_free(snddrv.mixalloc[i]);
     SNDSYS_leavecritical();
 }
@@ -1044,7 +720,7 @@ int SNDPLATFORM_restore(void) {
         MIXrestorefn();
     }
     SNDARAM_restore();
-    while (*(signed char*)(sndgs + 363))
+    while (sndgs.critical)
         SNDSYS_leavecritical();
     OSCancelThread(&snddrv.thread);
     SNDSYS_remove100hzclient(SNDDRV_freenextframe);
@@ -1053,35 +729,23 @@ int SNDPLATFORM_restore(void) {
     return 0;
 }
 
-// ISNDserve, the driver's service pass. For every packet player with a voice it
-// counts down the start delay (then sets the voice's pitch, position and volume
-// and starts each channel's AX voice as a 16-bit stream over its DSP buffer),
-// and when playback passes the middle of the buffer into the other half it
-// frees that half's frames and refills it; it then flushes the packet callbacks
-// and frees the AX voices of software voices whose first AX voice has stopped.
-// Then the voice range a render mode may use (mode bit 0x200: none below the
-// first driver voice; bit 4: from the first driver voice to the voice count),
-// resolving a timbre's sample data asynchronously (the data offset is taken
-// from the header when none is given, and the sample pointer becomes the buffer
-// plus the remaining offset), and SNDPLATFORM_playtimbre, which starts a timbre
-// on a voice: through the mixer (each channel's mixer voice initialised with
-// its sample data, length and loop, the voice's pitch, position, effect, time
-// and filters set, then played) or, for DSP voices, through AX (ADPCM or 16-bit
-// PCM addresses in nibbles or samples with the loop, or a silent loop, ADPCM
-// coefficients and loop context per channel; -9 when no AX voice is free).
-// sndgs, snddrv and the AX types are named by their symbols; the views of
-// sndgs, snddrv, the AX voice, the packet player, the voice record and the
-// patch header's members are inferred. The driver voice's active flag is
-// volatile: the AX callback clears it.
+// ISNDserve, the driver's service pass. For every packet player with a voice it counts down the
+// start delay (then sets the voice's pitch, position and volume and starts each channel's AX voice
+// as a 16-bit stream over its DSP buffer), and when playback passes the middle of the buffer into
+// the other half it frees that half's frames and refills it; it then flushes the packet callbacks
+// and frees the AX voices of software voices whose first AX voice has stopped. Then the voice range
+// a render mode may use (mode bit 0x200: none below the first driver voice; bit 4: from the first
+// driver voice to the voice count), resolving a timbre's sample data asynchronously (the data
+// offset is taken from the header when none is given, and the sample pointer becomes the buffer
+// plus the remaining offset), and SNDPLATFORM_playtimbre, which starts a timbre on a voice: through
+// the mixer (each channel's mixer voice initialised with its sample data, length and loop, the
+// voice's pitch, position, effect, time and filters set, then played) or, for DSP voices, through
+// AX (ADPCM or 16-bit PCM addresses in nibbles or samples with the loop, or a silent loop, ADPCM
+// coefficients and loop context per channel; -9 when no AX voice is free). The driver voice's
+// active flag is volatile: the AX callback clears it.
 extern "C" {
 void* memset(void*, int, unsigned long);
 void SNDI_memcpy(void*, const void*, int);
-}
-
-
-
-
-extern "C" {
 }
 
 void SNDPKTPLAYI_freeframes(int, int, int);
@@ -1097,12 +761,12 @@ void iSNDserve() {
     int j;
     int half;
 
-    for (i = 0; i < SNDGS.packetCount; i++) {
+    for (i = 0; i < sndgs.opts.packetPlayers; i++) {
         packet = snddrv.packets[i];
         if (!packet || packet->voice < 0)
             continue;
         channel = &snddrv.voices[packet->voice];
-        voice = &SNDGS.voices[packet->voice];
+        voice = &sndgs.voices[packet->voice];
         if (packet->delay >= 0) {
             packet->delay--;
             if (packet->delay < 0) {
@@ -1146,12 +810,12 @@ void iSNDserve() {
         }
     }
     SNDPKTPLAYI_flushcallbackdata();
-    for (i = 0; i < SNDGS.firstVoice; i++) {
+    for (i = 0; i < sndgs.opts.dspVoices; i++) {
         channel = &snddrv.voices[i];
-        voice = &SNDGS.voices[i];
+        voice = &sndgs.voices[i];
         if (channel->axvoice && channel->vallocated && !channel->axvoice->pb.state && channel->offset >= 0 &&
             channel->vallocated == 1) {
-            for (j = 0; j < SNDGS.voices[i].channelCount; j++) {
+            for (j = 0; j < sndgs.voices[i].channelCount; j++) {
                 if (snddrv.voices[voice->channels[j]].vallocated) {
                     SNDDRV_freeaxvoice(voice->channels[j], 0);
                     snddrv.voices[voice->channels[j]].vallocated = 0;
@@ -1164,10 +828,10 @@ void iSNDserve() {
 void SNDPLATFORM_getvoicerange(int mode, int* low, int* high) {
     if (mode & 0x200) {
         *low = 0;
-        *high = SNDGS.firstVoice;
+        *high = sndgs.opts.dspVoices;
     } else if (mode & 4) {
-        *low = SNDGS.firstVoice;
-        *high = SNDGS.voiceCount;
+        *low = sndgs.opts.dspVoices;
+        *high = sndgs.voiceCount;
     }
 }
 
@@ -1195,14 +859,14 @@ int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* header, void* data, int index, int t
     unsigned int end;
     int i;
 
-    voice = &SNDGS.voices[index];
+    voice = &sndgs.voices[index];
     drv = &snddrv.voices[index];
     voice->rate = header->rate;
     voice->length = header->length;
     step = 0;
     offset = 0;
     voice->channelCount = header->channels;
-    if (voice->flags & 0x200) {
+    if (voice->rendermode & 0x200) {
         AXPBADPCMLOOP loop;
         AXPBADDR addr;
         AXPBADPCM adpcm;
@@ -1214,13 +878,13 @@ int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* header, void* data, int index, int t
             start = header->loopStart;
         } else {
             addr.loopFlag = 0;
-            if (voice->format == 18)
+            if (voice->type == 18)
                 start = snddrv.silenceAdpcm;
             else
                 start = snddrv.silence;
             end = header->length - 1;
         }
-        if (voice->format == 18) {
+        if (voice->type == 18) {
             addr.format = 0;
             adpcm.gain = 0;
             adpcm.yn1 = 0;
@@ -1229,7 +893,7 @@ int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* header, void* data, int index, int t
             offset = (unsigned int)GAME_ADDR32(*header->data) << 1;
             start = start * 8 / 7;
             end = end * 8 / 7;
-        } else if (voice->format == 7) {
+        } else if (voice->type == 7) {
             addr.format = 10;
             adpcm.gain = 0x800;
             step = header->length;
@@ -1243,7 +907,7 @@ int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* header, void* data, int index, int t
         SNDPLATFORM_setpitch(index);
         SNDPLATFORM_setfxlevel(voice->channels[0], 0);
         for (i = 0; i < header->channels; i++) {
-            if (voice->format == 18) {
+            if (voice->type == 18) {
                 SNDI_memcpy(&adpcm, header->coefs[i], 32);
                 adpcm.pred_scale = header->coefs[i][32];
                 if (header->loopEnd > 0) {
@@ -1256,7 +920,7 @@ int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* header, void* data, int index, int t
             loopAddress = header->loopEnd > 0 ? current + start : start;
             endAddress = current + end;
             endAddress -= 2;
-            if (voice->format == 18) {
+            if (voice->type == 18) {
                 current += 2;
                 if ((loopAddress & 15) == 0)
                     loopAddress += 2;
@@ -1282,7 +946,7 @@ int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* header, void* data, int index, int t
         }
     } else {
         for (i = 0; i < voice->channelCount; i++)
-            MIX_playinit(voice->channels[i] - SNDGS.firstVoice, header->mixmode, 1, (char*)data + header->offsets[i], -1,
+            MIX_playinit(voice->channels[i] - sndgs.opts.dspVoices, header->type, 1, (char*)data + header->offsets[i], -1,
                          header->extra[i], voice->channelCount, voice->length, header->loopStart, header->loopEnd, 0, 0, i);
         SNDPLATFORM_setpitch(voice->channels[0]);
         SNDPLATFORM_set3dpos(voice->channels[0]);
@@ -1291,22 +955,21 @@ int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* header, void* data, int index, int t
         SNDPLATFORM_lowpass(voice->channels[0], lowpass);
         SNDPLATFORM_highpass(voice->channels[0], highpass);
         for (i = 0; i < voice->channelCount; i++)
-            MIX_play(voice->channels[i] - SNDGS.firstVoice);
+            MIX_play(voice->channels[i] - sndgs.opts.dspVoices);
     }
     return 0;
 }
 
-// A driver voice's master voice (itself when it has none; the master field is
-// read through a byte offset into the voice table, as the original adds the
-// field offset to the scaled index before the table base) and the channel a
-// driver voice occupies within its master voice (1 to 3, or 0; an inline
-// search). sndgs is named by its symbol; its view and the voice records are
-// inferred.
-extern "C" char sndgs[];
+// A driver voice's master voice (itself when it has none) and the channel a driver voice occupies
+// within its master voice (1 to 3, or 0; an inline search).
+/* inferred: a voice's record */
+static inline SNDVOICEVIEW* voiceptr(int index) {
+    return &sndgs.voices[index];
+}
 
 int SNDDRV_getmastervoice(int voice) {
-    int index = voice + *(unsigned char*)(sndgs + 51);
-    int master = *(short*)(*(char**)(sndgs + 468) + index * 128 + 36);
+    int index = voice + sndgs.opts.dspVoices;
+    int master = voiceptr(index)->master;
 
     if (master == -1)
         master = index;
@@ -1325,8 +988,8 @@ static inline int channelof(SNDVOICEVIEW* master, int index) {
 }
 
 int SNDDRV_getsamplechan(int voice) {
-    SNDVOICEVIEW* voices = *(SNDVOICEVIEW**)(sndgs + 468);
-    int index = voice + *(unsigned char*)(sndgs + 51);
+    SNDVOICEVIEW* voices = sndgs.voices;
+    int index = voice + sndgs.opts.dspVoices;
     int master = voices[index].master;
 
     if (master == -1)
@@ -1363,15 +1026,12 @@ int SNDPLATFORM_packetplaycreate(int index, void* memory) {
     return 0;
 }
 
-// SNDPLATFORM_packetplay starts a packet-stream voice. Software voices start a
-// mixer channel per channel and are set up through the pitch, position, volume,
-// effect, time, low-pass and high-pass setters before playing; hardware voices
-// reset the packet player's state, take an AX voice, and for each channel clear
-// the staging area, flush it and queue its DMA to the channel's ARAM buffer
-// (through a free DMA request slot), then set the AX sample-rate converter.
-// snddrv and sndgs are named by their symbols; their views, the voice, channel,
-// packet-player and DMA-slot records, the sample-format view and the DMA
-// helpers are inferred.
+// SNDPLATFORM_packetplay starts a packet-stream voice. Software voices start a mixer channel per
+// channel and are set up through the pitch, position, volume, effect, time, low-pass and high-pass
+// setters before playing; hardware voices reset the packet player's state, take an AX voice, and
+// for each channel clear the staging area, flush it and queue its DMA to the channel's ARAM buffer
+// (through a free DMA request slot), then set the AX sample-rate converter. The DMA helpers are
+// inferred.
 /* inferred: the sample format */
 struct SNDSAMPLEFORMAT {
     unsigned short rate;
@@ -1390,7 +1050,7 @@ static inline void postplaydma(int j, unsigned long owner, void* source, unsigne
     snddrv.dma[j].source = source;
     snddrv.dma[j].destination = dest;
     snddrv.dma[j].length = length;
-    snddrv.dma[j].time = SNDGS.ticks;
+    snddrv.dma[j].time = sndgs.ticks;
     ARQPostRequest(&snddrv.dma[j].request, owner, 0, 1, (GameAddr)source, dest, length, SNDDRV_dmcallback);
 }
 
@@ -1411,14 +1071,14 @@ int SNDPLATFORM_packetplay(int player, int index, int timemult, int, int lowpass
     unsigned int start;
     unsigned int end;
 
-    voice = &SNDGS.voices[index];
+    voice = &sndgs.voices[index];
     voice->rate = format->rate;
-    voice->value10 = 0;
+    voice->length = 0;
     snddrv.voices[index].player = player;
     voice->channelCount = format->channels;
-    if (voice->flags & 4) {
+    if (voice->rendermode & 4) {
         for (i = 0; i < voice->channelCount; i++)
-            MIXplayinitfn(voice->channels[i] - SNDGS.channelBase, voice->format, 0, 0, -1, data[i],
+            MIXplayinitfn(voice->channels[i] - sndgs.opts.dspVoices, voice->type, 0, 0, -1, data[i],
                           voice->channelCount, 0, -1, -1, 0, 0, i);
         SNDPLATFORM_setpitch(voice->channels[0]);
         SNDPLATFORM_set3dpos(voice->channels[0]);
@@ -1428,7 +1088,7 @@ int SNDPLATFORM_packetplay(int player, int index, int timemult, int, int lowpass
         SNDPLATFORM_lowpass(voice->channels[0], lowpass);
         SNDPLATFORM_highpass(voice->channels[0], highpass);
         for (i = 0; i < voice->channelCount; i++)
-            MIXplayfn(voice->channels[i] - SNDGS.channelBase);
+            MIXplayfn(voice->channels[i] - sndgs.opts.dspVoices);
         return 0;
     } else {
         packet = snddrv.packets[player];
@@ -1454,13 +1114,11 @@ int SNDPLATFORM_packetplay(int player, int index, int timemult, int, int lowpass
     }
 }
 
-// Destroying a packet player's platform record (freeing its two DSP buffers and
-// unregistering it), the fixed output latency, and SNDPLATFORM_setvol, which
-// applies a voice's volume (the product of its two volume bytes) to each of its
-// channels: through the DSP mixer for hardware voices, else as dry gains of the
-// software mixer per output. snddrv and sndgs are named by their symbols; their
-// views, the voice and channel records and the platform record are inferred,
-// and the scale factors are entries of the file's .sdata2 pool.
+// Destroying a packet player's platform record (freeing its two DSP buffers and unregistering it),
+// the fixed output latency, and SNDPLATFORM_setvol, which applies a voice's volume (the product of
+// its two volume bytes) to each of its channels: through the DSP mixer for hardware voices, else as
+// dry gains of the software mixer per output. The scale factors are entries of the file's .sdata2
+// pool.
 void SNDDRV_DSPMixerSetVol(_AXVPB*, int);
 extern "C" void SNDMIX_setdrygain(int, int, float);
 
@@ -1478,61 +1136,53 @@ int SNDPLATFORM_outputlatency(void) {
 }
 
 void SNDPLATFORM_setvol(int index) {
-    SNDVOICEVIEW* voice = &SNDGS.voices[index];
+    SNDVOICEVIEW* voice = &sndgs.voices[index];
     int i;
     int j;
 
-    if (voice->flags & 0x200) {
-        int volume = (int)(0.007874016f * ((float)voice->volume * (float)voice->fx.gain));
+    if (voice->rendermode & 0x200) {
+        int volume = (int)(0.007874016f * ((float)voice->outVolume * (float)voice->dryLevel));
         volume <<= 8;
         for (i = 0; i < voice->channelCount; i++)
             SNDDRV_DSPMixerSetVol(snddrv.channels[voice->channels[i]].voice, volume);
     } else {
-        float gain = 1.8921513e-09f * ((float)voice->volume * (float)voice->fx.gain);
-        int outputs = SNDGS.outputs == 1 ? 2 : SNDGS.outputs;
+        float gain = 1.8921513e-09f * ((float)voice->outVolume * (float)voice->dryLevel);
+        int outputs = sndgs.opts.speakers == 1 ? 2 : sndgs.opts.speakers;
         for (i = 0; i < voice->channelCount; i++) {
             SNDDRVCHANNELVIEW* channel = &snddrv.channels[voice->channels[i]];
             for (j = 0; j < outputs; j++)
-                SNDMIX_setdrygain(voice->channels[i] - SNDGS.channelBase, j, gain * (float)channel->levels[j]);
+                SNDMIX_setdrygain(voice->channels[i] - sndgs.opts.dspVoices, j, gain * (float)channel->levels[j]);
         }
     }
 }
 
-// The dry level, applied through the volume for AX and mixer voices. sndgs is
-// named by its symbol; its view is inferred. The voice record's flags are read
-// through a byte offset into the voice table (the original adds the field
-// offset to the scaled index before the table base).
-extern "C" char sndgs[];
-
+// The dry level, applied through the volume for AX and mixer voices.
 void SNDPLATFORM_setdrylevel(int voice) {
-    if (*(unsigned short*)(*(char**)(sndgs + 468) + voice * 128 + 32) & 0x200 || *(unsigned short*)(*(char**)(sndgs + 468) + voice * 128 + 32) & 4)
+    if (voiceptr(voice)->rendermode & 0x200 || voiceptr(voice)->rendermode & 4)
         SNDPLATFORM_setvol(voice);
 }
 
-// SNDPLATFORM_set3dpos recomputes a voice's channel levels from its azimuth
-// (both levels at 0x6000 for mono output) and applies them: through the DSP
-// mixer's pan for hardware voices (in three-speaker mode, first easing the
-// front levels of channels whose second level exceeds 15000), else through the
-// volume. SNDPLATFORM_setpitch then sets a voice's pitch from its rate over the
-// output rate: as a source ratio on each hardware channel's AX voice (-8 for a
-// channel without one), else through the mixer's pitch hook (the mixer channel
-// is relative to the channel base). snddrv and sndgs are named by their
-// symbols; their views and the voice and channel records are inferred, and the
-// constants are entries of the file's .sdata2 pool.
+// SNDPLATFORM_set3dpos recomputes a voice's channel levels from its azimuth (both levels at 0x6000
+// for mono output) and applies them: through the DSP mixer's pan for hardware voices (in
+// three-speaker mode, first easing the front levels of channels whose second level exceeds 15000),
+// else through the volume. SNDPLATFORM_setpitch then sets a voice's pitch from its rate over the
+// output rate: as a source ratio on each hardware channel's AX voice (-8 for a channel without
+// one), else through the mixer's pitch hook (the mixer channel is relative to the channel base).
+// The constants are entries of the file's .sdata2 pool.
 void SNDDRV_DSPMixerSetPan(_AXVPB*, unsigned short*);
 void SNDI_aztospkrvol(int, short*);
 
 void SNDPLATFORM_set3dpos(int index) {
-    SNDVOICEVIEW* voice = &SNDGS.voices[index];
+    SNDVOICEVIEW* voice = &sndgs.voices[index];
     SNDDRVCHANNELVIEW* own = &snddrv.channels[index];
     int i;
 
-    if (SNDGS.outputs == 1) {
+    if (sndgs.opts.speakers == 1) {
         for (i = 0; i < voice->channelCount; i++) {
             snddrv.channels[voice->channels[i]].levels[0] = 0x6000;
             snddrv.channels[voice->channels[i]].levels[1] = 0x6000;
         }
-        if (voice->flags & 0x200) {
+        if (voice->rendermode & 0x200) {
             for (i = 0; i < voice->channelCount; i++)
                 SNDDRV_DSPMixerSetPan(snddrv.channels[voice->channels[i]].voice,
                                       (unsigned short*)snddrv.channels[voice->channels[i]].levels);
@@ -1547,8 +1197,8 @@ void SNDPLATFORM_set3dpos(int index) {
         for (i = 0; i < voice->channelCount; i++)
             SNDI_aztospkrvol(voice->azimuths[i], snddrv.channels[voice->channels[i]].levels);
     }
-    if (voice->flags & 0x200) {
-        if (SNDGS.outputs == 3) {
+    if (voice->rendermode & 0x200) {
+        if (sndgs.opts.speakers == 3) {
             for (i = 0; i < 3; i++) {
                 SNDDRVCHANNELVIEW* channel = &snddrv.channels[voice->channels[i]];
                 if (channel->levels[1] > 15000) {
@@ -1572,14 +1222,14 @@ extern "C" void AXSetVoiceSrcRatio(_AXVPB*, float);
 extern void (*MIXsetpitchfn)(int, int);
 
 int SNDPLATFORM_setpitch(int index) {
-    SNDVOICEVIEW* voice = &SNDGS.voices[index];
+    SNDVOICEVIEW* voice = &sndgs.voices[index];
     unsigned int pitch;
     float ratio;
     int i;
 
-    if (voice->flags & 0x200) {
-        pitch = (voice->rate << 12) / SNDGS.sampleRate;
-        pitch = (pitch * voice->pitch) >> 12;
+    if (voice->rendermode & 0x200) {
+        pitch = (voice->rate << 12) / sndgs.opts.outputRate;
+        pitch = (pitch * voice->outPitch) >> 12;
         ratio = 1.0f / 4096.0f * (float)pitch;
         for (i = 0; i < voice->channelCount; i++) {
             if (!snddrv.channels[voice->channels[i]].voice)
@@ -1587,55 +1237,48 @@ int SNDPLATFORM_setpitch(int index) {
             AXSetVoiceSrcRatio(snddrv.channels[voice->channels[i]].voice, ratio);
         }
     } else {
-        pitch = (voice->rate << 15) / SNDGS.sampleRate;
-        pitch = (pitch * voice->pitch) >> 11;
+        pitch = (voice->rate << 15) / sndgs.opts.outputRate;
+        pitch = (pitch * voice->outPitch) >> 11;
         for (i = 0; i < voice->channelCount; i++)
-            MIXsetpitchfn(voice->channels[i] - SNDGS.channelBase, pitch);
+            MIXsetpitchfn(voice->channels[i] - sndgs.opts.dspVoices, pitch);
     }
     return 0;
 }
 
-// The time multiplier and the low-pass cutoff (the value over half the output
-// rate at +42; the constants are entries of the file's .sdata2 pool) of a mixer
-// voice's channels. sndgs is named by its symbol; its view and the voice
-// records are inferred.
-extern "C" char sndgs[];
-
+// The time multiplier and the low-pass cutoff (the value over half the output rate; the constants
+// are entries of the file's .sdata2 pool) of a mixer voice's channels.
 extern "C" void MIX_settimemult(int, int);
 
 extern "C" void MIX_setlowpass(int, float);
 
 int SNDPLATFORM_timemult(int voice, int value) {
-    SNDVOICEVIEW* sound = &(*(SNDVOICEVIEW**)(sndgs + 468))[voice];
+    SNDVOICEVIEW* sound = &sndgs.voices[voice];
     int i;
 
-    if (sound->flags & 4) {
-        for (i = 0; i < sound->count; i++)
-            MIX_settimemult(sound->channels[i] - *(unsigned char*)(sndgs + 51), value);
+    if (sound->rendermode & 4) {
+        for (i = 0; i < sound->channelCount; i++)
+            MIX_settimemult(sound->channels[i] - sndgs.opts.dspVoices, value);
     }
     return 0;
 }
 
 void SNDPLATFORM_lowpass(int voice, int value) {
-    SNDVOICEVIEW* sound = &(*(SNDVOICEVIEW**)(sndgs + 468))[voice];
+    SNDVOICEVIEW* sound = &sndgs.voices[voice];
     int i;
 
-    if (sound->flags & 4) {
-        int cutoff = value * (1.0f / (0.5f * *(unsigned short*)(sndgs + 42)));
-        for (i = 0; i < sound->count; i++)
-            MIX_setlowpass(sound->channels[i] - *(unsigned char*)(sndgs + 51), cutoff);
+    if (sound->rendermode & 4) {
+        int cutoff = value * (1.0f / (0.5f * sndgs.opts.outputRate));
+        for (i = 0; i < sound->channelCount; i++)
+            MIX_setlowpass(sound->channels[i] - sndgs.opts.dspVoices, cutoff);
     }
 }
 
-// The high-pass setting of a mixer voice's channels, and the current frame of a
-// voice (for an AX voice, its playback address minus the start, scaled by 7/8
-// for type 18 samples; otherwise the software mixer's frame). SNDPLATFORM_stop
-// stops a voice: an AX voice's packet player is detached (through an inline
-// helper) and its AX voices stopped and released; a mixer voice's channels are
-// stopped and freed. sndgs and snddrv are named by their symbols; their views,
-// the voice records and the AX voice block's members are inferred.
+// The high-pass setting of a mixer voice's channels, and the current frame of a voice (for an AX
+// voice, its playback address minus the start, scaled by 7/8 for type 18 samples; otherwise the
+// software mixer's frame). SNDPLATFORM_stop stops a voice: an AX voice's packet player is detached
+// (through an inline helper) and its AX voices stopped and released; a mixer voice's channels are
+// stopped and freed.
 extern "C" {
-extern char sndgs[];
 extern void (*MIXstopfn)(int);
 int MIX_getframe(int);
 }
@@ -1643,20 +1286,20 @@ void SNDVOICEI_free(int);
 extern "C" void MIX_sethighpass(int, int);
 
 void SNDPLATFORM_highpass(int voice, int value) {
-    SNDVOICEVIEW* sound = &(*(SNDVOICEVIEW**)(sndgs + 468))[voice];
+    SNDVOICEVIEW* sound = &sndgs.voices[voice];
     int i;
 
-    if (sound->flags & 4) {
-        for (i = 0; i < sound->count; i++)
-            MIX_sethighpass(sound->channels[i] - *(unsigned char*)(sndgs + 51), value);
+    if (sound->rendermode & 4) {
+        for (i = 0; i < sound->channelCount; i++)
+            MIX_sethighpass(sound->channels[i] - sndgs.opts.dspVoices, value);
     }
 }
 
 int SNDPLATFORM_getcurframe(int voice) {
     SNDDRVVOICE* driver = &snddrv.voices[voice];
-    SNDVOICEVIEW* sound = &(*(SNDVOICEVIEW**)(sndgs + 468))[voice];
+    SNDVOICEVIEW* sound = &sndgs.voices[voice];
 
-    if (sound->flags & 0x200) {
+    if (sound->rendermode & 0x200) {
         int position;
 
         if (!driver->axvoice)
@@ -1666,7 +1309,7 @@ int SNDPLATFORM_getcurframe(int voice) {
             return ((position - driver->start) * 7) >> 3;
         return position - driver->start;
     }
-    return MIX_getframe(voice - *(unsigned char*)(sndgs + 51));
+    return MIX_getframe(voice - sndgs.opts.dspVoices);
 }
 
 /* inferred: detaches a voice from its packet player */
@@ -1678,13 +1321,13 @@ static inline void stoppacket(SNDDRVVOICE* driver) {
 }
 
 int SNDPLATFORM_stop(int voice) {
-    SNDVOICEVIEW* sound = &(*(SNDVOICEVIEW**)(sndgs + 468))[voice];
+    SNDVOICEVIEW* sound = &sndgs.voices[voice];
     SNDDRVVOICE* driver = &snddrv.voices[voice];
     int i;
 
-    if (sound->flags & 0x200) {
+    if (sound->rendermode & 0x200) {
         stoppacket(driver);
-        for (i = 0; i < sound->count; i++) {
+        for (i = 0; i < sound->channelCount; i++) {
             if (!snddrv.voices[sound->channels[i]].axvoice)
                 return -8;
             AXSetVoiceState(snddrv.voices[sound->channels[i]].axvoice, 0);
@@ -1694,27 +1337,21 @@ int SNDPLATFORM_stop(int voice) {
             }
         }
     } else {
-        for (i = 0; i < sound->count; i++) {
-            MIXstopfn(sound->channels[i] - *(unsigned char*)(sndgs + 51));
+        for (i = 0; i < sound->channelCount; i++) {
+            MIXstopfn(sound->channels[i] - sndgs.opts.dspVoices);
             SNDVOICEI_free(sound->channels[i]);
         }
     }
     return 0;
 }
 
-// Filter installation (unsupported), memory allocation and freeing through the
-// installed allocator or ARAM (sizes rounded up to 32 bytes), and
-// SNDPLATFORM_download, which flushes the block and posts its transfer to ARAM
-// through ARQ in a new DMA slot, returning the request number, and
-// SNDPLATFORM_downloadcomplete, which reports whether a request is finished (1
-// when no DMA slot holds it any more) and re-posts every slot of a request that
-// has been pending for more than 200 ticks. snddrv and sndgs are named by their
-// symbols; their views, the DMA slot layout and the slot, posting and
-// re-posting inline helpers are inferred. A slot's id is volatile: the DMA
-// callback frees the slot.
-extern "C" {
-extern char sndgs[];
-}
+// Filter installation (unsupported), memory allocation and freeing through the installed allocator
+// or ARAM (sizes rounded up to 32 bytes), and SNDPLATFORM_download, which flushes the block and
+// posts its transfer to ARAM through ARQ in a new DMA slot, returning the request number, and
+// SNDPLATFORM_downloadcomplete, which reports whether a request is finished (1 when no DMA slot
+// holds it any more) and re-posts every slot of a request that has been pending for more than 200
+// ticks. The slot, posting and re-posting inline helpers are inferred. A slot's id is volatile: the
+// DMA callback frees the slot.
 void* SNDARAM_alloc(int);
 void SNDARAM_free(unsigned int);
 
@@ -1731,7 +1368,7 @@ static inline int postmemdma(int slot, int priority, unsigned int source, unsign
         snddrv.dma[index].sourceaddr = source;
         snddrv.dma[index].destination = dest;
         snddrv.dma[index].length = (length + 31) & ~31;
-        snddrv.dma[index].time = *(unsigned int*)(sndgs + 372);
+        snddrv.dma[index].time = sndgs.ticks;
     } else {
         index = slot;
         id = snddrv.dma[index].vid;
@@ -1747,14 +1384,14 @@ int SNDPLATFORM_filteradd(int, SNDFILTERDEF*) {
 
 void* SNDPLATFORM_memalloc(int, int size) {
     size = (size + 31) & ~31;
-    if (*(void* (**)(int))(sndgs + 184))
-        return (*(void* (**)(int))(sndgs + 184))(size);
+    if (sndgs.hooks.memalloc)
+        return sndgs.hooks.memalloc(size);
     return SNDARAM_alloc(size);
 }
 
 int SNDPLATFORM_memfree(int, unsigned int memory) {
-    if (*(void (**)(unsigned int))(sndgs + 188)) {
-        (*(void (**)(unsigned int))(sndgs + 188))(memory);
+    if (sndgs.hooks.memfree) {
+        sndgs.hooks.memfree(memory);
         return 0;
     }
     SNDARAM_free(memory);
@@ -1791,7 +1428,7 @@ int SNDPLATFORM_downloadcomplete(int id) {
     level = OSDisableInterrupts();
     for (i = 0; i < 64; i++) {
         if (snddrv.dma[i].vid != -1 && snddrv.dma[i].vid == id) {
-            if (*(unsigned int*)(sndgs + 372) - snddrv.dma[i].time > 200) {
+            if (sndgs.ticks - snddrv.dma[i].time > 200) {
                 OSRestoreInterrupts(level);
                 repostdma(id);
             } else {
@@ -1809,8 +1446,6 @@ int SNDPLATFORM_downloadcomplete(int id) {
 // (freeing it does nothing). snddrv is named by its symbol; the view of it is
 // inferred (only the mutex's offset is known; the rest of the 0xab20-byte
 // structure is opaque).
-extern "C" {
-}
 
 void SNDI_mutexalloc() {
     OSInitMutex(&snddrv.mutex);

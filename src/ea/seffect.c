@@ -1,16 +1,6 @@
-// Effect buses: bus records (20 bytes, two per group: reverb at 476 and the
-// second effect at 496 in sndgs), their set-up and master send levels.
-// sndgs's layout is not known; the members used here are inferred.
-extern "C" char sndgs[];
-
-struct SNDFXBUS {
-    short type;
-    unsigned char level;
-    unsigned char field3;
-    int param1;
-    int param2;
-    char fieldC[8];
-};
+// Effect buses: bus records (20 bytes, two per group: the mixer's and the DSP's, in sndgs), their
+// set-up and master send levels.
+#include "game/SNDSystem.h"
 
 extern "C" {
 void SNDSYS_entercritical(void);
@@ -23,9 +13,9 @@ void SNDPLATFORM_fxinit(int, int);
 SNDFXBUS* SNDCTRLI_getfxbus(int group, int bus) {
     switch (bus & 0x71c) {
     case 4:
-        return (SNDFXBUS*)(sndgs + group * 20 + 476);
+        return &sndgs.reverb[group];
     case 512:
-        return (SNDFXBUS*)(sndgs + group * 20 + 496);
+        return &sndgs.auxbus[group];
     }
     return 0;
 }
@@ -69,14 +59,14 @@ extern "C" int SNDfxmasterlevel(int bus, int level) {
     if (!(bus & 0x1f8))
         bus |= 0x1f8;
     if (bus & 0x10)
-        ((SNDFXBUS*)(sndgs + 476))[group].level = level;
+        sndgs.reverb[group].level = level;
     if (bus & 8)
-        ((SNDFXBUS*)(sndgs + 496))[group].level = level;
+        sndgs.auxbus[group].level = level;
     SNDSYS_entercritical();
-    for (i = 0; i < *(short*)(sndgs + 368); i++) {
-        char* entry = *(char**)(sndgs + 468) + i * 128;
+    for (i = 0; i < sndgs.voiceCount; i++) {
+        SNDVOICEVIEW* entry = &sndgs.voices[i];
 
-        SNDfxlevel(*(int*)entry, group, (entry + 85)[group]);
+        SNDfxlevel(entry->handle, group, entry->fxLevel[group]);
     }
     SNDSYS_leavecritical();
     return 0;

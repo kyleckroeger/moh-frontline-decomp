@@ -1,9 +1,9 @@
-// MIX_sethighpass: set a mixer channel's high-pass cutoff, creating its FIR
-// stage on first use, or remove the stage for a cutoff of 0. sndmix and sndgs
-// layouts are not known; their fields are accessed through inferred offsets.
-// HPFSTATE is named by the mangled symbols.
+// MIX_sethighpass: set a mixer channel's high-pass cutoff, creating its FIR stage on first use, or
+// remove the stage for a cutoff of 0. sndmix's layout is not known; its fields are accessed through
+// inferred offsets. HPFSTATE is named by the mangled symbols.
+#include "game/SNDSystem.h"
+
 extern "C" char sndmix[];
-extern "C" char sndgs[];
 
 struct HPFSTATE {
     int field0;
@@ -33,7 +33,7 @@ extern "C" void MIX_sethighpass(int channel, int frequency) {
             SFILTER_add(entry + 48, *(HPFSTATE**)(entry + 76));
         }
         params[0] = frequency << 8;
-        params[1] = *(unsigned short*)(sndgs + 42) << 8;
+        params[1] = sndgs.opts.outputRate << 8;
         SFILTER_modifyHPFFIR8(*(HPFSTATE**)(entry + 76), params);
     } else if (*(HPFSTATE**)(entry + 76)) {
         SFILTER_remove(entry + 48, *(HPFSTATE**)(entry + 76));

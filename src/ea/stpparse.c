@@ -1,12 +1,11 @@
-// SNDI_parsetimbre (stpparse.c): parses a timbre's tag stream into its patch
-// header. Tags 0..37 and 128..167 keep their last value and data pointer (with
-// the defaults below); tag 20 also appends a (data, length) pair, tags
-// 152..155 set four (data, length) pairs, tag 254 ends the timbre (the
-// result is 1). The header is then filled from the tags; the channel
-// table at sndgs+512 gives the per-channel offsets. SNDIPATCHHEADER and
-// SNDTAGINFO are named by the mangled symbols; the header (game/SNDBank.h) and
-// the tag meanings are inferred.
+// SNDI_parsetimbre (stpparse.c): parses a timbre's tag stream into its patch header. Tags 0..37 and
+// 128..167 keep their last value and data pointer (with the defaults below); tag 20 also appends a
+// (data, length) pair, tags 152..155 set four (data, length) pairs, tag 254 ends the timbre (the
+// result is 1). The header is then filled from the tags; sndgs.pan gives each channel's azimuth,
+// plus tags 156..159. SNDIPATCHHEADER and SNDTAGINFO are named by the mangled symbols; the header
+// (game/SNDBank.h) and the tag meanings are inferred.
 #include "game/SNDBank.h"
+#include "game/SNDSystem.h"
 
 struct SNDTAGINFO {
     unsigned char* p;
@@ -16,7 +15,6 @@ struct SNDTAGINFO {
     unsigned int length;
 };
 
-extern "C" char sndgs[];
 int snddefaultenvelope[2] = {0x7fffffff, 0x7f}; /* the default envelope */
 int SNDI_gettag(SNDTAGINFO*);
 
@@ -122,39 +120,39 @@ int SNDI_parsetimbre(void** stream, SNDIPATCHHEADER* header) {
             break;
         }
     }
-    header->lowVolume = tagvalue[1];
-    header->highVolume = tagvalue[2];
+    header->lowVelocity = tagvalue[1];
+    header->highVelocity = tagvalue[2];
     header->lowKey = tagvalue[3];
     header->highKey = tagvalue[4];
     header->priority = tagvalue[6];
     header->rootKey = tagvalue[7];
-    header->field0e = tagvalue[8];
-    header->field0f = tagvalue[9];
-    header->fineTune = tagvalue[10];
+    header->unknown0e = tagvalue[8];
+    header->envStages = tagvalue[9];
+    header->wheelRange = tagvalue[10];
     header->pan = tagvalue[12];
     header->panRandom = tagvalue[13];
     header->volume = tagvalue[14];
     header->volumeRandom = tagvalue[15];
-    header->pitch = tagvalue[16];
-    header->pitchRandom = tagvalue[17];
-    header->field20 = tagdata[18] + tagvalue[18];
-    header->field16 = tagvalue[19];
-    header->field24 = tagdata[23] + tagvalue[23];
+    header->detune = tagvalue[16];
+    header->detuneRandom = tagvalue[17];
+    header->volumeCurve = (signed char*)(tagdata[18] + tagvalue[18]);
+    header->fxSend = tagvalue[19];
+    header->wheelCurve = (signed char*)(tagdata[23] + tagvalue[23]);
     header->envelope = (int*)(tagdata[25] + tagvalue[25]);
-    header->field78 = tagvalue[26];
+    header->unknown78 = tagvalue[26];
     header->envelopeLevel = tagvalue[28];
-    header->field2c = tagdata[29] + tagvalue[29];
-    header->field1b = tagvalue[30];
-    header->field1c = tagvalue[31];
-    header->field30 = tagdata[32] + tagvalue[32];
-    header->field1d = tagvalue[33];
-    header->field54 = tagvalue[34];
-    header->field1e = tagvalue[35];
+    header->volLfo = (signed char*)(tagdata[29] + tagvalue[29]);
+    header->volLfoLength = tagvalue[30];
+    header->volLfoRandom = tagvalue[31];
+    header->pitchLfo = (signed char*)(tagdata[32] + tagvalue[32]);
+    header->pitchLfoLength = tagvalue[33];
+    header->pitchLfoDepth = tagvalue[34];
+    header->pitchLfoRandom = tagvalue[35];
     header->detuneRange = tagvalue[36];
-    header->field1f = tagvalue[37];
-    header->field02 = extvalue[0];
+    header->unknown1f = tagvalue[37];
+    header->unknown02 = extvalue[0];
     header->channels = extvalue[2];
-    header->mixmode = extvalue[32];
+    header->type = extvalue[32];
     header->rate = extvalue[4];
     header->length = extvalue[5];
     header->loopStart = extvalue[6];
@@ -178,9 +176,9 @@ int SNDI_parsetimbre(void** stream, SNDIPATCHHEADER* header) {
     if (header->channels == 3)
         header->loopContext[2] = (unsigned short*)extdata[11];
     for (i = 0; i < header->channels; i++) {
-        if ((unsigned char)sndgs[72] == 2 && header->channels == 2)
+        if (sndgs.opts.speakers == 2 && header->channels == 2)
             chan[i] = 0;
-        header->links[i] = *(unsigned short*)(sndgs + 512 + header->channels * 8 + i * 2) + chan[i];
+        header->azimuths[i] = sndgs.pan[header->channels - 1][i] + chan[i];
     }
     *stream = info.p;
     return result;

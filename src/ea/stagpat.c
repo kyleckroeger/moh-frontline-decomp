@@ -1,80 +1,23 @@
-/* EA's stagpat.c: SNDBANKI_playtimbre starts one timbre of a patch on the
-   first render mode that has a free voice: the voice record is filled from the
-   timbre header (pan with optional random spread, pitch from the root key,
-   detune and random pitch, volume with random spread scaled by the play
-   volume, fine tune, envelope and its first step, random start offsets, the
-   play options' fields and the timbre's channel voices), the pitch, effect
-   level and volume are calculated and the platform plays it; on failure its
-   voices are freed and the next render mode is tried (success ends the
-   search). SNDBANKI_playpatch plays a patch: it takes a new patch key that no
-   active voice uses, parses the patch's timbres and starts every timbre whose
-   volume and key ranges hold the play options (one random detune for the
-   whole patch), drops the voices that are already over, tags the remaining
-   voices with the patch key and marks the last one; when a timbre fails or
+/* EA's stagpat.c: SNDBANKI_playtimbre starts one timbre of a patch on the first render mode that
+   has a free voice: the voice record is filled from the timbre header (pan with optional random
+   spread, pitch from the root key, detune and random pitch, volume with random spread scaled by the
+   play volume, fine tune, envelope and its first step, random start offsets, the play options'
+   fields and the timbre's channel voices), the pitch, effect level and volume are calculated and
+   the platform plays it; on failure its voices are freed and the next render mode is tried (success
+   ends the search). SNDBANKI_playpatch plays a patch: it takes a new patch key that no active voice
+   uses, parses the patch's timbres and starts every timbre whose volume and key ranges hold the
+   play options (one random detune for the whole patch), drops the voices that are already over,
+   tags the remaining voices with the patch key and marks the last one; when a timbre fails or
    nothing is left the started voices are stopped. The functions and
-   SNDIPATCHHEADER/SNDPLAYOPTS/TAGGEDPATCH are named by the mangled symbols;
-   the views (fields named by offset where their meaning is not established)
-   are inferred. Locals are declared in the order that gives the original's
-   registers; in SNDBANKI_playpatch one function-level 'i' serves the key
-   search, the voice tagging and the stop loops (the tagging loop's 'i = 0'
-   re-assigns it, so the compiler shares that zero with the stored 0, as in
-   the original). The patch header is game/SNDBank.h's. */
+   SNDIPATCHHEADER/SNDPLAYOPTS/TAGGEDPATCH are named by the mangled symbols; their members are
+   inferred. Locals are declared in the order that gives the original's registers; in
+   SNDBANKI_playpatch one function-level 'i' serves the key search, the voice tagging and the stop
+   loops (the tagging loop's 'i = 0' re-assigns it, so the compiler shares that zero with the stored
+   0, as in the original). */
 #include "game/SNDBank.h"
+#include "game/SNDSystem.h"
 
 struct TAGGEDPATCH;
-
-struct SNDVOICEVIEW {
-    unsigned char unknown0000[4];
-    short links[4];
-    short field0c;
-    short field0e;
-    int field10;
-    int field14;
-    unsigned short field18;
-    short field1a;
-    unsigned short field1c;
-    unsigned char field1e;
-    unsigned char field1f;
-    short mode;
-    unsigned char patchKey;
-    unsigned char lastOfPatch;
-    unsigned char unknown0024[8];
-    int field2c;
-    unsigned char unknown0030[4];
-    int field34;
-    int envelopeStep;
-    int envelopeLevel;
-    int envelopeTime;
-    unsigned char volume;
-    unsigned char unknown0045[1];
-    unsigned short azimuth;
-    short links2[4];
-    unsigned char field50;
-    unsigned char field51;
-    unsigned char field52;
-    unsigned char field53;
-    unsigned char field54;
-    unsigned char field55;
-    unsigned char unknown0056[2];
-    unsigned char field58;
-    unsigned char field59;
-    unsigned char field5a;
-    unsigned char field5b;
-    unsigned char field5c;
-    signed char active;
-    unsigned short field5e;
-    int* envelope;
-    int field64;
-    int field68;
-    int field6c;
-    int field70;
-    short field74;
-    short fineTune;
-    short pitch;
-    short field7a;
-    unsigned short field7c;
-    unsigned char unknown007e[2];
-};
 
 struct SNDPLAYOPTS {
     signed char field00;
@@ -93,15 +36,6 @@ struct SNDPLAYOPTS {
     unsigned short field14;
     unsigned short field16;
 };
-
-struct SNDGSVIEW {
-    unsigned char unknown000[368];
-    short voiceCount;
-    unsigned char unknown172[98];
-    SNDVOICEVIEW* voices;
-};
-
-extern "C" SNDGSVIEW sndgs;
 
 int SNDI_validrendermode(int*, SNDIPATCHHEADER*);
 void SNDPLATFORM_getvoicerange(int, int*, int*);
@@ -152,17 +86,17 @@ int SNDBANKI_playtimbre(int handle, int bank, void* data, SNDPLAYOPTS* options, 
                 else if (pan > 127)
                     pan = 127;
             }
-            v->azimuth = SNDI_pantoazimuth(pan);
-            v->pitch = header->pitch;
-            v->pitch -= (header->rootKey - key) * 100;
+            v->baseAzimuth = SNDI_pantoazimuth(pan);
+            v->detune = header->detune;
+            v->detune -= (header->rootKey - key) * 100;
             if (detune)
-                v->pitch += detune;
-            if (header->pitchRandom)
-                v->pitch += randrange(header->pitchRandom);
-            v->field64 = header->field20;
-            v->field68 = header->field24;
-            v->field2c = 0;
-            v->field34 = start;
+                v->detune += detune;
+            if (header->detuneRandom)
+                v->detune += randrange(header->detuneRandom);
+            v->volumeCurve = header->volumeCurve;
+            v->wheelCurve = header->wheelCurve;
+            v->fadeRate = 0;
+            v->volume = start;
             level = header->volume;
             if (header->volumeRandom)
                 level += randrange(header->volumeRandom);
@@ -170,56 +104,56 @@ int SNDBANKI_playtimbre(int handle, int bank, void* data, SNDPLAYOPTS* options, 
                 level = 127;
             if (level < 0)
                 level = 0;
-            v->volume = level * volume / 127;
-            v->fineTune = header->fineTune * 100;
-            v->field58 = field01;
+            v->soundVolume = level * volume / 127;
+            v->wheelRange = header->wheelRange * 100;
+            v->pitchWheel = field01;
             v->envelope = header->envelope;
-            v->envelopeLevel = header->envelopeLevel << 16;
-            v->field51 = 0;
-            v->field50 = header->field0f;
-            v->field52 = header->field0e;
-            v->envelopeTime = v->envelope[0];
-            if (v->envelopeTime < 0)
-                v->envelopeTime = 0x7fffffff;
-            v->envelopeStep = ((v->envelope[1] << 16) - v->envelopeLevel) / v->envelopeTime;
-            v->field6c = header->field2c;
-            v->field70 = header->field30;
-            v->field59 = header->field1b;
-            v->field5a = header->field1d;
-            v->field74 = header->field54;
-            if (header->field1c)
-                v->field5b = iSNDrandom() % header->field1c;
+            v->envLevel = header->envelopeLevel << 16;
+            v->envStage = 0;
+            v->envStages = header->envStages;
+            v->unknown52 = header->unknown0e;
+            v->envTime = v->envelope[0];
+            if (v->envTime < 0)
+                v->envTime = 0x7fffffff;
+            v->envRate = ((v->envelope[1] << 16) - v->envLevel) / v->envTime;
+            v->volLfo = header->volLfo;
+            v->pitchLfo = header->pitchLfo;
+            v->volLfoLength = header->volLfoLength;
+            v->pitchLfoLength = header->pitchLfoLength;
+            v->pitchLfoDepth = header->pitchLfoDepth;
+            if (header->volLfoRandom)
+                v->volLfoPhase = iSNDrandom() % header->volLfoRandom;
             else
-                v->field5b = 0;
-            if (header->field1e)
-                v->field5c = iSNDrandom() % header->field1d;
+                v->volLfoPhase = 0;
+            if (header->pitchLfoRandom)
+                v->pitchLfoPhase = iSNDrandom() % header->pitchLfoLength;
             else
-                v->field5c = 0;
-            v->field5e = options->field0e;
-            v->field7c = options->field0c;
-            v->field7a = 0;
+                v->pitchLfoPhase = 0;
+            v->timeMult = options->field0e;
+            v->pitchMult = options->field0c;
+            v->pitch = 0;
             iSNDcalcpitch(voice);
-            v->field0e = handle;
-            v->field0c = bank;
-            v->field18 = v->azimuth + options->field08;
-            v->field1a = options->field0a;
-            v->field14 = header->loopEnd;
-            v->field10 = header->length;
-            v->field1c = header->rate;
-            v->field1e = header->mixmode;
-            v->field1f = header->channels;
-            v->mode = mode;
+            v->bank = handle;
+            v->patch = bank;
+            v->azimuth = v->baseAzimuth + options->field08;
+            v->elevation = options->field0a;
+            v->loopEnd = header->loopEnd;
+            v->length = header->length;
+            v->rate = header->rate;
+            v->type = header->type;
+            v->channelCount = header->channels;
+            v->rendermode = mode;
             for (i = 0; i < header->channels; i++)
-                v->links2[i] = header->links[i];
-            v->field53 = options->field04;
-            v->field54 = header->field16;
-            v->field55 = field05;
+                v->azimuths[i] = header->azimuths[i];
+            v->dryLevel = options->field04;
+            v->fxSend = header->fxSend;
+            v->fxLevel[0] = field05;
             SNDI_calcfxlevel(0, voice);
             iSNDcalcvol(voice);
             if (SNDPLATFORM_playtimbre(header, data, voice, options->field0e, options->field12, options->field14,
                                        options->field16) < 0) {
                 for (i = 0; i < header->channels; i++)
-                    SNDVOICEI_free(sndgs.voices[voice].links[i]);
+                    SNDVOICEI_free(sndgs.voices[voice].channels[i]);
                 result = -9;
             } else
                 break;
@@ -270,7 +204,7 @@ retry:
     {
         SNDVOICEVIEW* v = voices;
         for (i = 0; i < n; i++) {
-            if (v->active && v->patchKey == patchKey)
+            if (v->state && v->patchKey == patchKey)
                 goto retry;
             v++;
         }
@@ -284,7 +218,7 @@ retry:
                 detune = randrange(header.detuneRange);
             randomized = 1;
         }
-        if (volume >= header.lowVolume && volume <= header.highVolume && key >= header.lowKey && key <= header.highKey) {
+        if (volume >= header.lowVelocity && volume <= header.highVelocity && key >= header.lowKey && key <= header.highKey) {
             result = SNDBANKI_playtimbre(handle, bank, data, options, &header, key, volume, detune);
             if (result < 0)
                 goto stop;

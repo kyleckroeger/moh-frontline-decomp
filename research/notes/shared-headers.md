@@ -4267,3 +4267,27 @@ their accessor inlines are gone: the users write `m_extentMinX->value`. All 71 i
   counted loop (its result is unused), so ShellMenu's view had nothing behind it but the unsigned count. The +4 byte is
   the message's length (SUserMessage::m_length), not a type.
 - player, mainloop, Moh2 and Pause had three private views of umTable; they use CUserMessageTable.h.
+
+## Cleanup run 2, lane dC: EA library headers (2026-12-16)
+
+### SNDSystem.h: sndgs, the voice record, the system options
+
+One definition each of SNDGSVIEW (568 B, the symbol's size), SNDVOICEVIEW (128 B), SNDSYSOPTS/SNDSYSCAPS/SNDSYSHOOKS/SNDSYSTEM, SNDFXBUS and
+the sound memory pool. All 52 users exact, none relabelled. `sndgs` is only named by its symbol, so the `...VIEW` names stay. What decided
+the members where two views disagreed:
+
+- The options are copied by plain structure assignment. CW copies a structure (C++) member by member when the copy's inline size allows,
+  so `sndgs.opts = system->opts` gives exactly the run of loads and stores that ssysinit.c and snddrv.c had spelled out: 1- and 2-byte
+  members singly, `char[7]` through `__copy`, an array row of 8 bytes as a word pair. The same copy also shows the nesting: SNDSYS_getopts
+  copies the whole 208 bytes as three blocks, so limits, options and hooks are nested records.
+- The options end in one `unsigned short azimuths[8][4]`, not two `[4][4]`: with two arrays the generated operator= is over the default
+  `inline_max_size` (512) by one statement and SNDPLATFORM_outputset calls it instead of copying in place.
+- slib.c's "per-key scale" table (+0x6c, index +0x5b) is the volume oscillator: ssysreal.c steps the index once per tick and stagpat.c
+  starts it at random. stagpat.c's `links2`/the patch header's `links` are channel azimuths, not voice numbers: snddrv.c hands them to
+  SNDI_aztospkrvol, and they start from sndgs.pan. svol.c's "channel table" is the voice table.
+- +0x5d (state) is a signed char: salloc.c and ssysreal.c sign-extend it; comparisons with 1 elsewhere don't show the sign.
+- +0x2a..0x80 of sound.cpp's SoundSysOptsView gave the game's side: speakers 1/2/3 for mono/stereo/surround, two render modes.
+
+SNDDRV_getmastervoice and SNDPLATFORM_setdrylevel add the member's offset to the scaled index before the table's base. Plain
+`sndgs.voices[i].master` doesn't; any extra layer does (a cast, or an inline function returning the record's address). snddrv.c uses an
+inferred inline `voiceptr(index)`, like sst.c's `streamptr`.

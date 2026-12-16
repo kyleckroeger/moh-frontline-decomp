@@ -1,7 +1,6 @@
-// SNDautovol: fade a sound's volume over `time` updates on every platform
-// voice. sndgs's layout is not known; the voice table is accessed through
-// inferred offsets (16.16 fixed-point volumes).
-extern "C" char sndgs[];
+// SNDautovol: fade a sound's volume over `time` updates on every platform voice.
+#include "game/SNDSystem.h"
+
 int SNDVOICEI_get(int);
 int iSNDpatchkey(int, int*);
 
@@ -16,10 +15,10 @@ extern "C" int SNDautovol(int handle, int time, int volume) {
         key = -1;
         volume <<= 16;
         while (iSNDpatchkey(voice, &key)) {
-            int* entry = (int*)(*(char**)(sndgs + 468) + key * 128);
+            SNDVOICEVIEW* entry = &sndgs.voices[key];
 
-            entry[12] = volume;
-            entry[11] = (entry[12] - entry[13]) / time;
+            entry->fadeTarget = volume;
+            entry->fadeRate = (entry->fadeTarget - entry->volume) / time;
         }
     }
     return voice;

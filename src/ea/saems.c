@@ -27,7 +27,6 @@ struct AEMSCOMPINFOVIEW {
 
 extern AEMSCOMPINFOVIEW aemscompinfo[];
 
-
 /* inferred: a parameter or trigger reference, by ids as loaded, then
    resolved to the bank id and module and component indices */
 struct AEMSPARAMREFVIEW {
@@ -92,6 +91,7 @@ struct AEMSMODULERECVIEW {
 };
 
 #include "game/AEMSModuleBank.h"
+#include "game/SNDSystem.h"
 
 /* inferred: a reference list (offset, then count) */
 struct AEMSREFLISTVIEW {
@@ -119,13 +119,6 @@ struct AEMSSYSTEMVIEW {
     GAME_PTR32(AEMSTRIGGERVIEW) triggers;
     GAME_PTR32(AEMSREFLISTVIEW) globals;
 };
-
-struct SNDGSVIEW {
-    unsigned char unknown000[440];
-    void (*aemsRestore)();
-};
-
-extern SNDGSVIEW sndgs;
 
 /* inferred: the AEMS state (rate, system, banks, global state, the player, bank and stream
    hooks, and the event handlers) */
@@ -173,7 +166,6 @@ int SNDAEMSI_stufftrigger(int, int, int);
 int SNDAEMSI_stuffparam(int, int, int, int);
 int SNDAEMSI_setglobal(int, int);
 void SNDAEMSI_updatemodules(int);
-
 
 /* inferred: a component definition's kind (an index into aemscompinfo) */
 struct AEMSCOMPDEFHEADERVIEW {
@@ -352,7 +344,6 @@ unsigned int iSNDrandom();
 int iSNDsin(int);
 
 void SNDAEMSI_updatemodule(int, int, int);
-
 
 /* AEMSCOMPDYNAMICPLAYER is named by the mangled symbols; its members (the
    player's inputs, voice handle, stream and sound id) are inferred. */

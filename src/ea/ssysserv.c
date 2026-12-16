@@ -1,15 +1,5 @@
-// Sound server clients: callbacks run by SNDSYS_service. sndgs's layout is
-// not known; the members used here are an inferred view.
-struct SNDGSVIEW {
-    char field0[360];
-    signed char running;
-    char field169[4];
-    signed char serverclients;
-    char field16E[34];
-    void (*serverclient[1])(void);
-};
-
-extern "C" SNDGSVIEW sndgs;
+// Sound server clients: callbacks run by SNDSYS_service.
+#include "game/SNDSystem.h"
 
 void iSNDserveraddclient(void (*client)(void)) {
     sndgs.serverclient[sndgs.serverclients] = client;

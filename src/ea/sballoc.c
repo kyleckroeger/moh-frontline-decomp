@@ -1,14 +1,13 @@
 // Bank slots: find a free slot, and look up a patch through a bank's table of
 // self-relative offsets (game/SNDBank.h).
 #include "game/SNDBank.h"
-
-extern "C" char sndgs[];
+#include "game/SNDSystem.h"
 
 int SNDBANKI_alloc(void) {
     int i;
-    SNDBANKSLOT* slots = *(SNDBANKSLOT**)(sndgs + 472);
+    SNDBANKSLOT* slots = sndgs.banks;
 
-    for (i = 0; i < *(unsigned short*)(sndgs + 40); i++) {
+    for (i = 0; i < sndgs.opts.bankCount; i++) {
         if (!slots[i].header)
             return i;
     }

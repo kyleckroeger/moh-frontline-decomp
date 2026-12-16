@@ -1,6 +1,5 @@
-// Sound server critical sections: the sound mutex with a nesting count in
-// sndgs (inferred offset).
-extern "C" char sndgs[];
+// Sound server critical sections: the sound mutex with a nesting count in sndgs.
+#include "game/SNDSystem.h"
 
 void SNDI_mutexlock(void);
 void SNDI_mutexunlock(void);
@@ -10,10 +9,10 @@ void SNDI_mutexunlock(void);
 
 extern "C" void SNDSYS_entercritical(void) {
     SNDI_mutexlock();
-    sndgs[363]++;
+    sndgs.critical++;
 }
 
 extern "C" void SNDSYS_leavecritical(void) {
-    sndgs[363]--;
+    sndgs.critical--;
     SNDI_mutexunlock();
 }

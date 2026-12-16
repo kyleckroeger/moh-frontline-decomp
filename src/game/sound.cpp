@@ -7,26 +7,9 @@ struct SSndStreamStatus;
 enum ESoundMode {};
 
 /* Inferred: the stream play settings (filled by SNDplaysetdef; the volume
-   byte and a short at +8 are set for the music track) and the sound system
-   options (output mode byte at +72, flags at +82). */
+   byte and a short at +8 are set for the music track). */
 #include "game/CSoundStream.h"
-
-struct SoundSysOptsView {
-    unsigned char unknown00[32];
-    int m_unknown20;
-    unsigned char unknown24[4];
-    short m_unknown28;
-    unsigned char unknown2a[21];
-    unsigned char m_unknown3f;
-    unsigned char unknown40[8];
-    unsigned char mode;
-    unsigned char unknown49[4];
-    unsigned char m_unknown4d;
-    unsigned char unknown4e[2];
-    unsigned short m_unknown50;
-    unsigned short flags;
-    unsigned char unknown54[124];
-};
+#include "game/SNDSystem.h"
 
 extern "C" {
 unsigned long strlen(const char*);
@@ -60,8 +43,8 @@ void SNDAEMS_streaminit(void*, int, int);
 void SNDAEMS_streamrestore(void);
 void SNDSYS_entercritical(void);
 void SNDSYS_leavecritical(void);
-void SNDSYS_getopts(SoundSysOptsView*);
-void SNDSYS_setopts(SoundSysOptsView*);
+void SNDSYS_getopts(SNDSYSTEM*);
+void SNDSYS_setopts(SNDSYSTEM*);
 void SNDSYS_vectortoreal(void);
 int SNDSYSI_init(void*, int, int);
 void SNDSYS_adduserdataclient(void (*)(SNDUSERDATACBINFO*));
@@ -257,29 +240,29 @@ void EndianSwap(SOUND_MULTISUBTITLEDATA& data) {
 }
 
 int SoundInit(ESoundMode mode) {
-    SoundSysOptsView opts;
+    SNDSYSTEM opts;
     int flags;
     if (SoundHasBeenInitialized)
         return -7;
     SNDSYS_vectortoreal();
     SNDSYS_getopts(&opts);
-    opts.m_unknown28 = 8;
-    opts.m_unknown20 = 512;
-    opts.mode = 2;
-    opts.m_unknown3f = 0;
-    opts.m_unknown4d = 2;
+    opts.opts.bankCount = 8;
+    opts.opts.unknown20 = 512;
+    opts.opts.speakers = 2;
+    opts.opts.unknown3f = 0;
+    opts.opts.rendermodeCount = 2;
     if (mode == 2) {
-        opts.mode = 3;
+        opts.opts.speakers = 3;
         flags = 32;
     } else if (mode == 1) {
-        opts.mode = 2;
+        opts.opts.speakers = 2;
         flags = 32;
     } else {
-        opts.mode = 1;
+        opts.opts.speakers = 1;
         flags = 32;
     }
-    opts.m_unknown50 = flags | 512;
-    opts.flags = flags | 4;
+    opts.opts.rendermodes[0] = flags | 512;
+    opts.opts.rendermodes[1] = flags | 4;
     SNDSYS_setopts(&opts);
     if (SNDSYSI_init(SoundBankHeapStart, SoundBankHeapSize, 0x72b00))
         return -1;
@@ -399,20 +382,20 @@ void SoundSync() {
 
 void SoundSetMode(ESoundMode mode) {
     CSoundSysLock lock;
-    SoundSysOptsView opts;
+    SNDSYSTEM opts;
     unsigned short flags;
     SNDSYS_getopts(&opts);
     if (mode == 2) {
-        opts.mode = 3;
+        opts.opts.speakers = 3;
         flags = 32;
     } else if (mode == 1) {
-        opts.mode = 2;
+        opts.opts.speakers = 2;
         flags = 32;
     } else {
-        opts.mode = 1;
+        opts.opts.speakers = 1;
         flags = 32;
     }
-    opts.flags = flags | 4;
+    opts.opts.rendermodes[1] = flags | 4;
     SNDSYS_setopts(&opts);
 }
 

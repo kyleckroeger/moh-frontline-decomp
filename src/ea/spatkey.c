@@ -1,30 +1,19 @@
-// iSNDpatchkey: step *key through the platform voices that play the same
-// patch as a voice (or yield the voice itself once when it has no patch).
-// sndgs's layout is not known; the voice table (128-byte records) is viewed
-// through inferred members.
-extern "C" char sndgs[];
-
-struct SNDVOICEVIEW {
-    int handle;
-    char field4[30];
-    unsigned char patch;
-    char field23[58];
-    unsigned char state;
-    char field5E[34];
-};
+// iSNDpatchkey: step *key through the platform voices that play the same patch as a voice (or yield
+// the voice itself once when it has no patch).
+#include "game/SNDSystem.h"
 
 int iSNDpatchkey(int voice, int* key) {
-    int patch = (*(SNDVOICEVIEW**)(sndgs + 468))[voice].patch;
+    int patch = sndgs.voices[voice].patchKey;
 
     if (patch != 0) {
         for (;;) {
             SNDVOICEVIEW* entry;
 
             (*key)++;
-            if (*key >= *(short*)(sndgs + 368))
+            if (*key >= sndgs.voiceCount)
                 break;
-            entry = &(*(SNDVOICEVIEW**)(sndgs + 468))[*key];
-            if (entry->patch == patch && (int)entry->state == 1 && entry->handle >= 0)
+            entry = &sndgs.voices[*key];
+            if (entry->patchKey == patch && (int)entry->state == 1 && entry->handle >= 0)
                 return 1;
         }
     } else if (*key < 0) {

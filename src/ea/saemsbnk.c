@@ -1,14 +1,11 @@
-/* EA's AEMS bank player file: SNDAEMSI_updateplayerbank starts the
-   player's sound from its bank on a rising play input (with play settings
-   from the clamped pitch, volume, position, effect, filter, time and, from
-   bank version 9, dry inputs), stops it on a zero input, and while playing
-   reports the time remaining and the current position in milliseconds
-   (64-bit arithmetic for large frame counts) and applies the inputs that
-   changed to the voice; SNDAEMS_linkbank installs it in sndaems. sndaems,
-   sndgs, AEMSCOMPDYNAMICPLAYER, SINT64 and the functions are named by their
-   symbols; the player, definition, play settings, voice and sndgs views
-   (fields named by use) and the clamp helper are inferred, following
-   saemsstr.c. */
+/* EA's AEMS bank player file: SNDAEMSI_updateplayerbank starts the player's sound from its bank on
+   a rising play input (with play settings from the clamped pitch, volume, position, effect, filter,
+   time and, from bank version 9, dry inputs), stops it on a zero input, and while playing reports
+   the time remaining and the current position in milliseconds (64-bit arithmetic for large frame
+   counts) and applies the inputs that changed to the voice; SNDAEMS_linkbank installs it in
+   sndaems. sndaems, AEMSCOMPDYNAMICPLAYER, SINT64 and the functions are named by their symbols; the
+   player, definition, and play settings views (fields named by use) and the clamp helper are
+   inferred, following saemsstr.c. */
 #include "game/GamePtr32.h"
 
 struct AEMSCOMPDYNAMICPLAYER {
@@ -56,32 +53,7 @@ struct SINT64 {
 };
 
 #include "game/AEMSModuleBank.h"
-
-struct SNDVOICEVIEW {
-    unsigned char unknown00[24];
-    short azimuth;
-    short elevation;
-    unsigned short rate;
-    unsigned char unknown1e[22];
-    int volume;
-    unsigned char unknown38[13];
-    unsigned char volumeLevel;
-    unsigned char unknown46[15];
-    unsigned char fxLevel;
-    unsigned char unknown56[8];
-    short time;
-    unsigned char unknown60[30];
-    short pitch;
-};
-
-struct SNDGSVIEW {
-    unsigned char unknown000[361];
-    signed char masterVolume;
-    unsigned char unknown16a[106];
-    SNDVOICEVIEW* voices;
-};
-
-extern "C" SNDGSVIEW sndgs;
+#include "game/SNDSystem.h"
 
 extern "C" {
 int SNDplaysetdef(SNDPLAYOPTS*);
@@ -195,13 +167,13 @@ void SNDAEMSI_updateplayerbank(AEMSCOMPDYNAMICPLAYER* player) {
             }
             if (player->in[0] != player->pitch) {
                 player->pitch = AEMS_CLAMP(player->in[0], 0, 0xFFFF);
-                voice->pitch = player->pitch;
+                voice->outPitch = player->pitch;
                 SNDPLATFORM_setpitch(index);
             }
             if (player->in[2] != player->volume) {
                 player->volume = AEMS_CLAMP(player->in[2], 0, 32767);
                 voice->volume = player->volume << 8;
-                voice->volumeLevel = player->volume * sndgs.masterVolume / 32767;
+                voice->outVolume = player->volume * sndgs.masterVolume / 32767;
                 SNDPLATFORM_setvol(index);
             }
             if (player->in[3] != player->azimuth || player->in[4] != player->elevation) {
@@ -213,7 +185,7 @@ void SNDAEMSI_updateplayerbank(AEMSCOMPDYNAMICPLAYER* player) {
             }
             if (player->in[5] != player->fx) {
                 player->fx = AEMS_CLAMP(player->in[5], 0, 32767);
-                voice->fxLevel = player->fx >> 8;
+                voice->fxLevel[0] = player->fx >> 8;
                 SNDI_calcfxlevel(0, index);
                 SNDPLATFORM_setfxlevel(index, 0);
             }
@@ -227,7 +199,7 @@ void SNDAEMSI_updateplayerbank(AEMSCOMPDYNAMICPLAYER* player) {
             }
             if (player->in[1] != player->time) {
                 player->time = AEMS_CLAMP(player->in[1], 0, 0xFFFF);
-                voice->time = player->time;
+                voice->timeMult = player->time;
                 SNDPLATFORM_timemult(index, player->time);
             }
             if (def->bank->version >= 9 && player->in[10] != player->dry) {

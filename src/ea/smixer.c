@@ -13,6 +13,7 @@
 //
 // The functions, the globals, SNDMIXVOICE and FT24_32STATE are named by the symbols. The other types, all members and
 // the meaning of the arguments are inferred.
+#include "game/SNDSystem.h"
 
 enum { MIX_OUTPUTS = 4, MIX_SENDS = 1 };
 
@@ -111,12 +112,6 @@ struct SNDFX {
     int idle;
 };
 
-/* inferred: the sound system's globals, as far as they are used here */
-struct SNDGSVIEW {
-    unsigned char unknown000[367];
-    unsigned char value16f;
-};
-
 namespace SND {
 void CODASetNew(void* (*)(unsigned long));
 void CODASetDelete(void (*)(void*));
@@ -128,7 +123,6 @@ void SFILTER_ft24_32init(FT24_32STATE*);
 void SFILTER_timestretchinit(TIMESTRETCHSTATE*, unsigned char*, int);
 
 extern "C" {
-extern SNDGSVIEW sndgs;
 extern SNDFX sndfx;
 void SNDSYS_entercritical(void);
 void SNDSYS_leavecritical(void);
@@ -356,7 +350,7 @@ extern "C" void MIX_playinit(int index, int format, int mode, int value3, int va
         params.value10 = value8;
         params.value14 = value9;
         params.channel = index;
-        params.value20 = sndgs.value16f;
+        params.value20 = sndgs.highQuality;
         voice->unpack->release = 0;
         voice->unpack->priority = 240;
         voice->unpack->value1a = value12;

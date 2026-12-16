@@ -1,7 +1,7 @@
-// SND3dpos: set a sound's 3D position on every platform voice (azimuth
-// relative to the voice's base azimuth, distance clamped to 15 bits). sndgs's
-// layout is not known; the voice table is accessed through inferred offsets.
-extern "C" char sndgs[];
+// SND3dpos: set a sound's 3D position on every platform voice (azimuth relative to the voice's base
+// azimuth, distance clamped to 15 bits).
+#include "game/SNDSystem.h"
+
 int SNDVOICEI_get(int);
 int iSNDpatchkey(int, int*);
 void SNDPLATFORM_set3dpos(int);
@@ -18,10 +18,10 @@ extern "C" int SND3dpos(int handle, int azimuth, int distance) {
         int key = -1;
 
         while (iSNDpatchkey(voice, &key)) {
-            char* entry = *(char**)(sndgs + 468) + key * 128;
+            SNDVOICEVIEW* entry = &sndgs.voices[key];
 
-            *(short*)(entry + 24) = *(unsigned short*)(entry + 70) + azimuth;
-            *(short*)(entry + 26) = distance;
+            entry->azimuth = entry->baseAzimuth + azimuth;
+            entry->elevation = distance;
             SNDPLATFORM_set3dpos(key);
         }
     }

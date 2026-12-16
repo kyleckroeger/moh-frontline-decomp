@@ -16,6 +16,7 @@
    packet count and released-packet index are volatile (the original rereads
    them, or loads them in source order). The patch header is game/SNDBank.h's. */
 #include "game/SNDBank.h"
+#include "game/SNDSystem.h"
 /* inferred: a packet as queued in a player */
 struct SNDPKTPLAYPACKET {
     int sequence;
@@ -70,7 +71,6 @@ struct SNDPPSVIEW {
 };
 
 extern "C" {
-extern char sndgs[];
 SNDPPSVIEW sndpps;
 void SNDSYS_entercritical(void);
 void SNDSYS_leavecritical(void);
@@ -122,55 +122,6 @@ struct SNDPLAYOPTS {
     unsigned short unknown16;
 };
 
-/* inferred: a voice record */
-struct SNDVOICEVIEW {
-    unsigned char unknown00[4];
-    short voices[4];
-    unsigned char unknown0c[2];
-    short unknown0e;
-    int unknown10;
-    int unknown14;
-    unsigned short unknown18;
-    unsigned char unknown1a[2];
-    unsigned short rate;
-    unsigned char type;
-    unsigned char channels;
-    short mode;
-    unsigned char unknown22;
-    unsigned char unknown23;
-    unsigned char unknown24[8];
-    int unknown2c;
-    unsigned char unknown30[4];
-    int unknown34;
-    int unknown38;
-    int unknown3c;
-    int unknown40;
-    unsigned char unknown44;
-    unsigned char unknown45;
-    short unknown46;
-    unsigned short unknown48[4];
-    unsigned char unknown50;
-    unsigned char unknown51;
-    unsigned char unknown52;
-    unsigned char unknown53;
-    unsigned char unknown54;
-    unsigned char unknown55;
-    unsigned char unknown56[2];
-    unsigned char unknown58;
-    unsigned char unknown59[7];
-    int unknown60;
-    int unknown64;
-    int unknown68;
-    int unknown6c;
-    int unknown70;
-    unsigned char unknown74[2];
-    short unknown76;
-    short unknown78;
-    short unknown7a;
-    unsigned short unknown7c;
-    unsigned char unknown7e[2];
-};
-
 int SNDI_validrendermode(int*, SNDIPATCHHEADER*);
 void SNDPLATFORM_getvoicerange(int, int*, int*);
 int SNDVOICEI_alloc(int, int, int*, int, int);
@@ -187,8 +138,8 @@ static inline int loudestvoice(SNDVOICEVIEW* voices, int slot, int count) {
     int i;
 
     for (i = 0; i < count; i++) {
-        if (voices[slot].voices[i] > best) {
-            best = voices[slot].voices[i];
+        if (voices[slot].channels[i] > best) {
+            best = voices[slot].channels[i];
             loudest = i;
         }
     }
@@ -207,7 +158,7 @@ extern "C" int SNDPKTPLAY_create(void (*release)(void*, void*), void (*framesdon
     SNDPKTPLAYER* player;
 
     SNDSYS_entercritical();
-    for (i = 0; i < *(unsigned char*)(sndgs + 71); i++) {
+    for (i = 0; i < sndgs.opts.packetPlayers; i++) {
         if (!sndpps.players[i])
             goto found;
     }
@@ -276,43 +227,43 @@ extern "C" int SNDPKTPLAY_start(int index, SNDSAMPLEFORMAT* format, SNDSAMPLEATT
             continue;
         }
         player->handle = handle;
-        player->primary = loudestvoice(*(SNDVOICEVIEW**)(sndgs + 468), slot, format->channels);
-        voice = &(*(SNDVOICEVIEW**)(sndgs + 468))[slot];
-        voice->unknown46 = 0;
-        voice->unknown18 = opts->unknown08;
-        voice->unknown0e = -1;
-        voice->unknown78 = attr->unknown00;
-        voice->unknown7c = opts->unknown0c;
-        voice->unknown2c = 0;
-        voice->unknown34 = opts->unknown00 << 16;
-        voice->unknown38 = 0;
-        voice->unknown40 = 0x7FFFFFFF;
-        voice->unknown3c = 0x7F0000;
-        voice->unknown44 = attr->unknown03;
-        voice->unknown58 = opts->unknown01;
-        voice->unknown50 = 1;
-        voice->unknown51 = 0;
+        player->primary = loudestvoice(sndgs.voices, slot, format->channels);
+        voice = &sndgs.voices[slot];
+        voice->baseAzimuth = 0;
+        voice->azimuth = opts->unknown08;
+        voice->bank = -1;
+        voice->detune = attr->unknown00;
+        voice->pitchMult = opts->unknown0c;
+        voice->fadeRate = 0;
+        voice->volume = opts->unknown00 << 16;
+        voice->envRate = 0;
+        voice->envTime = 0x7FFFFFFF;
+        voice->envLevel = 0x7F0000;
+        voice->soundVolume = attr->unknown03;
+        voice->pitchWheel = opts->unknown01;
+        voice->envStages = 1;
+        voice->envStage = 0;
         voice->unknown52 = 0;
-        voice->unknown54 = attr->unknown05;
-        voice->unknown53 = opts->unknown04;
-        voice->unknown55 = opts->unknown05;
-        voice->unknown76 = attr->unknown06 * 100;
-        voice->unknown22 = 0;
-        voice->unknown23 = 0;
-        voice->unknown60 = 0;
-        voice->unknown64 = 0;
-        voice->unknown68 = 0;
-        voice->unknown6c = 0;
-        voice->unknown70 = 0;
+        voice->fxSend = attr->unknown05;
+        voice->dryLevel = opts->unknown04;
+        voice->fxLevel[0] = opts->unknown05;
+        voice->wheelRange = attr->unknown06 * 100;
+        voice->patchKey = 0;
+        voice->lastOfPatch = 0;
+        voice->envelope = 0;
+        voice->volumeCurve = 0;
+        voice->wheelCurve = 0;
+        voice->volLfo = 0;
+        voice->pitchLfo = 0;
         for (i = 0; i < format->channels; i++)
-            voice->unknown48[i] = attr->unknown0c[i];
-        voice->unknown14 = -1;
-        voice->unknown10 = 0;
+            voice->azimuths[i] = attr->unknown0c[i];
+        voice->loopEnd = -1;
+        voice->length = 0;
         voice->rate = format->rate;
         voice->type = format->type;
-        voice->channels = format->channels;
-        voice->mode = render;
-        voice->unknown7a = 0;
+        voice->channelCount = format->channels;
+        voice->rendermode = render;
+        voice->pitch = 0;
         iSNDcalcpitch(slot);
         iSNDcalcvol(slot);
         SNDI_calcfxlevel(0, slot);
@@ -320,7 +271,7 @@ extern "C" int SNDPKTPLAY_start(int index, SNDSAMPLEFORMAT* format, SNDSAMPLEATT
         if (result >= 0)
             break;
         for (i = 0; i < channels; i++)
-            SNDVOICEI_free((*(SNDVOICEVIEW**)(sndgs + 468))[slot].voices[i]);
+            SNDVOICEI_free(sndgs.voices[slot].channels[i]);
         player->handle = result;
     }
     return player->handle;

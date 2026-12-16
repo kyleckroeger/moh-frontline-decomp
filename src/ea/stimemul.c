@@ -1,7 +1,6 @@
-// SNDCTRL_timemult: set the time multiplier on every platform voice of a
-// sound. sndgs's layout is not known; the voice table is accessed through
-// inferred offsets.
-extern "C" char sndgs[];
+// SNDCTRL_timemult: set the time multiplier on every platform voice of a sound.
+#include "game/SNDSystem.h"
+
 int SNDVOICEI_get(int);
 int iSNDpatchkey(int, int*);
 void SNDPLATFORM_timemult(int, int);
@@ -13,7 +12,7 @@ extern "C" int SNDCTRL_timemult(int handle, int multiplier) {
         int key = -1;
 
         while (iSNDpatchkey(voice, &key)) {
-            *(short*)(*(char**)(sndgs + 468) + key * 128 + 94) = multiplier;
+            sndgs.voices[key].timeMult = multiplier;
             SNDPLATFORM_timemult(key, multiplier);
         }
     }

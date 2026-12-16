@@ -1,18 +1,16 @@
-// SNDI_patchtohdr (the whole of spat2hdr.c): converts a tagged patch into a
-// sample format, attributes and description. The three records are cleared
-// and given their defaults (24000 Hz, one channel, seven-bit samples, flags
-// 0x200), then the patch's tags are read: format (rate, channels, bits),
-// attribute bytes, four copied data blocks (allocated and copied, with their
-// lengths), up to four extra blocks, the description's sample addresses, a
-// loop table and per-channel pan offsets. Finally, for each channel from the
-// last, the pan comes from the sound globals' speaker table plus its offset
-// (no offset in two-channel output on a two-speaker platform), the address
-// is rebased on the bank for absolute or unflagged samples, and looped
-// samples take their addresses from the loop table. The functions and
-// SNDTAGINFO, TAGGEDPATCH, SNDSAMPLEFORMAT, SNDSAMPLEATTR and SNDSAMPLEDESC
-// are named by the mangled symbols; the record members, the tag numbers'
-// meanings and the sound-globals view (platform mode at +72, pan table at
-// +512) are inferred. The offsets' zero initialiser is the file's .rodata.
+// SNDI_patchtohdr (the whole of spat2hdr.c): converts a tagged patch into a sample format,
+// attributes and description. The three records are cleared and given their defaults (24000 Hz, one
+// channel, seven-bit samples, flags 0x200), then the patch's tags are read: format (rate, channels,
+// bits), attribute bytes, four copied data blocks (allocated and copied, with their lengths), up to
+// four extra blocks, the description's sample addresses, a loop table and per-channel pan offsets.
+// Finally, for each channel from the last, the pan comes from the sound globals' speaker table plus
+// its offset (no offset in two-channel output on a two-speaker platform), the address is rebased on
+// the bank for absolute or unflagged samples, and looped samples take their addresses from the loop
+// table. The functions and SNDTAGINFO, TAGGEDPATCH, SNDSAMPLEFORMAT, SNDSAMPLEATTR and
+// SNDSAMPLEDESC are named by the mangled symbols; the record members and the tag numbers' meanings
+// are inferred. The offsets' zero initialiser is the file's .rodata.
+#include "game/SNDSystem.h"
+
 struct SNDTAGINFO {
     unsigned char* p;
     int tag;
@@ -50,17 +48,8 @@ struct SNDSAMPLEDESC {
     int address[4];
 };
 
-/* inferred: the sound globals' platform mode (+72) and speaker pan table (+512) */
-struct SNDGSVIEW {
-    unsigned char unknown000[72];
-    unsigned char mode;
-    unsigned char unknown049[439];
-    unsigned short pan[5][4];
-};
-
 extern "C" {
 void* memset(void*, int, unsigned long);
-extern SNDGSVIEW sndgs;
 void SND_attrsetdef(SNDSAMPLEATTR*);
 void SNDI_memcpy(void*, const void*, unsigned int);
 }
@@ -146,9 +135,9 @@ void SNDI_patchtohdr(void* bank, TAGGEDPATCH* patch, SNDSAMPLEFORMAT* format, SN
     }
     attr->flags = flags;
     for (i = format->channels - 1; i >= 0; i--) {
-        if (sndgs.mode == 2 && format->channels == 2)
+        if (sndgs.opts.speakers == 2 && format->channels == 2)
             offsets[i] = 0;
-        attr->pan[i] = sndgs.pan[format->channels][i] + offsets[i];
+        attr->pan[i] = sndgs.pan[format->channels - 1][i] + offsets[i];
         if ((attr->flags & 20) || !attr->flags)
             desc->address[i] = (int)bank + desc->address[i];
         if ((attr->flags & 776) && loop) {

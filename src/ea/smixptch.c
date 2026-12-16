@@ -1,9 +1,9 @@
-// MIX_setpitch: set a mixer channel's pitch (at most 4.0 in 16.16), creating
-// its resampling stage on first use. sndmix and sndgs layouts are not known;
-// their fields are accessed through inferred offsets. RSFSTATE is named by the
-// mangled symbols.
+// MIX_setpitch: set a mixer channel's pitch (at most 4.0 in 16.16), creating its resampling stage
+// on first use. sndmix's layout is not known; its fields are accessed through inferred offsets.
+// RSFSTATE is named by the mangled symbols.
+#include "game/SNDSystem.h"
+
 extern "C" char sndmix[];
-extern "C" char sndgs[];
 
 struct RSFSTATE {
     int field0;
@@ -29,7 +29,7 @@ extern "C" void MIX_setpitch(int channel, int pitch) {
             highquality = 1;
         (*(RSFSTATE**)(entry + 64))->field4 = 0;
         (*(RSFSTATE**)(entry + 64))->field18 = 160;
-        SFILTER_rsfinit(*(RSFSTATE**)(entry + 64), *(unsigned char*)(sndgs + 367), highquality);
+        SFILTER_rsfinit(*(RSFSTATE**)(entry + 64), sndgs.highQuality, highquality);
         SFILTER_add(entry + 48, *(RSFSTATE**)(entry + 64));
     }
     SFILTER_rsfsetpitch(*(RSFSTATE**)(entry + 64), pitch);

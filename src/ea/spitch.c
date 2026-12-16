@@ -1,7 +1,7 @@
-// SNDpitchmult: set the pitch multiplier on every platform voice of a sound
-// (stopping early when it is unchanged). sndgs's layout is not known; the
-// voice table is accessed through inferred offsets.
-extern "C" char sndgs[];
+// SNDpitchmult: set the pitch multiplier on every platform voice of a sound (stopping early when it
+// is unchanged).
+#include "game/SNDSystem.h"
+
 int SNDVOICEI_get(int);
 int iSNDpatchkey(int, int*);
 void iSNDcalcpitch(int);
@@ -14,11 +14,11 @@ extern "C" int SNDpitchmult(int handle, int multiplier) {
         int key = -1;
 
         while (iSNDpatchkey(voice, &key)) {
-            char* entry = *(char**)(sndgs + 468) + key * 128;
+            SNDVOICEVIEW* entry = &sndgs.voices[key];
 
-            if (*(unsigned short*)(entry + 124) == multiplier)
+            if (entry->pitchMult == multiplier)
                 return 0;
-            *(unsigned short*)(entry + 124) = multiplier;
+            entry->pitchMult = multiplier;
             iSNDcalcpitch(key);
             SNDPLATFORM_setpitch(key);
         }

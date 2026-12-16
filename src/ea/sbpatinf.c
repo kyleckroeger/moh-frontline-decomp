@@ -1,11 +1,8 @@
-// SNDBANK_patchinfo: describe a bank patch's sample format, attributes and
-// data, dropping the per-channel buffers that the header conversion
-// allocates. sndgs's layout is not known; the slot table and the attribute
-// record are accessed through inferred offsets. The struct names come from
-// the mangled symbols.
+// SNDBANK_patchinfo: describe a bank patch's sample format, attributes and data, dropping the
+// per-channel buffers that the header conversion allocates. The struct names come from the mangled
+// symbols.
 #include "game/SNDBank.h"
-
-extern "C" char sndgs[];
+#include "game/SNDSystem.h"
 
 struct TAGGEDPATCH;
 struct SNDSAMPLEDESC;
@@ -37,11 +34,11 @@ extern "C" int SNDBANK_patchinfo(int bank, int patch, SNDSAMPLEFORMAT* format, S
 
     if (SNDBANKI_valid(bank) < 0)
         return -8;
-    tagged = SNDBANKI_getppatch((*(SNDBANKSLOT**)(sndgs + 472))[bank].header, patch);
+    tagged = SNDBANKI_getppatch(sndgs.banks[bank].header, patch);
     if (!tagged)
         return -8;
     SNDSYS_entercritical();
-    SNDI_patchtohdr((*(SNDBANKSLOT**)(sndgs + 472))[bank].header, tagged, format, attr, desc);
+    SNDI_patchtohdr(sndgs.banks[bank].header, tagged, format, attr, desc);
     for (i = 0; i < format->channels; i++) {
         if (attr->buffer[i]) {
             SNDMEMI_free(attr->buffer[i]);

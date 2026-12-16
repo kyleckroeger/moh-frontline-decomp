@@ -30,6 +30,7 @@
    that they belong to sbasync.c is inferred: they follow its last function
    and start the loader it implements. */
 #include "game/SNDBank.h"
+#include "game/SNDSystem.h"
 
 extern "C" {
 void SNDI_memcpy(void*, void*, int);
@@ -190,17 +191,6 @@ int FILESYS_completeop(int);
 void SNDSYS_remove100hzclient(void (*)(void));
 void SNDSYS_add100hzclient(void (*)(void));
 }
-/* Inferred: the sound globals' bank count at +0x28 and slots at +0x1d8. */
-struct SndGlobalsView {
-    unsigned char unknown000[0x28];
-    unsigned short bankCount;
-    unsigned char unknown02a[0x1d8 - 0x2a];
-    SNDBANKSLOT* banks;
-    unsigned char unknown1dc[0x238 - 0x1dc];
-};
-
-extern SndGlobalsView sndgs;
-
 void SNDBANKI_asyncissuedownloads(void) {
     SndBankReadView* read;
     int i;
@@ -406,7 +396,7 @@ extern "C" int SNDBANK_asyncload(const char* name, int offset, void* memory, int
     load->reads[3].buffer = (char*)memory + (sndbas.load->chunkSize + 0x40) * 3 + 0xc0;
     load->reads[3].buffer += 0x40;
     load->reads[3].buffer = (char*)((unsigned long)load->reads[3].buffer & ~0x3f);
-    count = sndgs.bankCount;
+    count = sndgs.opts.bankCount;
     slot = sndgs.banks;
     for (; count > 0; count--, slot++, index++) {
         if (!slot->header) {
