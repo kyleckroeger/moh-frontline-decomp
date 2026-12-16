@@ -18,7 +18,7 @@
     "off",
     "-O4,p",
     "-inline",
-    "on",
+    "auto",
     "-pragma",
     "cats off",
     "-nosyspath",
@@ -34,7 +34,7 @@
   "include_dirs": [
     "include"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "src/ea",
   "sections": [
     {
@@ -47,6 +47,12 @@
       "name": ".data",
       "address": "0x80193e50",
       "size": 1152,
+      "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x80351af0",
+      "size": 76,
       "type": 1
     }
   ],
@@ -88,106 +94,13 @@
     "_savegpr_17": "0x801389e8"
   },
   "undefined_in_discarded_code": [],
-  "discarded_functions": [],
+  "discarded_functions": [
+    "interpolate__FPf"
+  ],
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "sdecmut.c",
-  "original_file_index": 13080,
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 4,
-      "address": "0x80351af0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 4,
-      "size": 4,
-      "address": "0x80351af4"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 4,
-      "address": "0x80351af8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 16,
-      "size": 8,
-      "address": "0x80351b00"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 24,
-      "size": 4,
-      "address": "0x80351b14"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 28,
-      "size": 4,
-      "address": "0x80351b18"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 32,
-      "size": 4,
-      "address": "0x80351b1c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 36,
-      "size": 4,
-      "address": "0x80351b20"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 40,
-      "size": 8,
-      "address": "0x80351b28"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 48,
-      "size": 4,
-      "address": "0x80351b30"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 52,
-      "size": 4,
-      "address": "0x80351b34"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 56,
-      "size": 4,
-      "address": "0x80351b08"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 60,
-      "size": 4,
-      "address": "0x80351b0c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 64,
-      "size": 4,
-      "address": "0x80351b10"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 68,
-      "size": 4,
-      "address": "0x80351b38"
-    }
-  ]
+  "original_file_index": 13080
 }

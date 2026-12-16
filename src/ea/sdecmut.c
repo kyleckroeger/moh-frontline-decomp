@@ -22,8 +22,7 @@
    pitch-predicted history plus the excitation; then the history moves down
    and the filter runs four times as the coefficients step to their targets.
    Compiled as C++ like the rest of the sound library, with GC 1.3 (1.3.2
-   hoists readsamples' table addresses) and inlining of functions marked
-   inline only. The functions, UTALKSTATE and the file's tables (bitmask,
+   hoists readsamples' table addresses) and automatic inlining. The functions, UTALKSTATE and the file's tables (bitmask,
    coeff_table, index_table, decode_table, defined here with the original
    values) are named by the symbols; the state's members, the code record's
    members, the bit-reader macro, the inline getbits helper and the locals
@@ -201,6 +200,16 @@ void readsamples(UTALKSTATE* s, int huffman, float* out) {
     }
 }
 
+/* Inferred: every other sample from its neighbours. decodemut expands it; its three constants stand in the original's .sdata2
+   between readsamples' and reftolpc's. */
+static void interpolate(float* p) {
+    int j;
+
+    for (j = 0; j < 108; j += 2)
+        p[j] = 0.59738594f * (p[j - 1] + p[j + 1]) + -0.11459156f * (p[j - 3] + p[j + 3]) +
+               0.018032679f * (p[j - 5] + p[j + 5]);
+}
+
 static void reftolpc(float* k, float* a) {
     float t[12];
     float h[12];
@@ -334,9 +343,7 @@ void decodemut(UTALKSTATE* s) {
             e[116] = 0.0f;
             e[117] = 0.0f;
             p = q - align;
-            for (j = 0; j < 108; j += 2)
-                p[j] = 0.59738594f * (p[j - 1] + p[j + 1]) + -0.11459156f * (p[j - 3] + p[j + 3]) +
-                       0.018032679f * (p[j - 5] + p[j + 5]);
+            interpolate(p);
             gain *= 0.5f;
         }
         for (j = 0; j < 108; j++)
