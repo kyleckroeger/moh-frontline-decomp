@@ -481,7 +481,7 @@
     "src/game/skeleton.cpp": "e5af257d9c2e7904a8573871ee4a355c3d3bd855c78897c42f5603a40b7c0ab6",
     "src/game/skybox.cpp": "0d75377241617ac6208d1498be0de341f70292541ee22f6fec683291bdaa5373",
     "src/game/sound.cpp": "aeb737455c08b98e5ce9d64dbcd02befe56d55aec3f5535336330b4c3d2c6615",
-    "src/game/soundschedule.cpp": "a730589c8b76cc689339ca3477862526860f92a31aa61d509cc982f357b1c5aa",
+    "src/game/soundschedule.cpp": "e809d8b1252009ec74fb5fa01be98ba4c572e8360c8c841cf1dc8c548069afed",
     "src/game/soundtable.cpp": "2a9a75c672765de4906b42cd3b3a4c06cb41d8041bf2e6b72611c593097b1e6e",
     "src/game/sphere.cpp": "ba7c1ab942c76d8727a041bb30c74636dc18791029448fe6218ea5a50ee4018d",
     "src/game/sprite.cpp": "5a9f381b1a8fb923171d102cb8423fe87c0ceb769e866d26227980939a0d6cae",
@@ -1633,7 +1633,7 @@
     "config/GMFE69/smixtmul.json": "37f93dd19460569e21edd1a0a60fc37651d392a42d8313b9ac31b49488492459",
     "config/GMFE69/snddrv.json": "1923a2e8c4a0230c30b29c5e45cb8e4a7e4bb4ad7520b1aef4172d0d0015455d",
     "config/GMFE69/sound.json": "2b9611cbe20c017d294f2ae7fe2b20b4ff62b80f9aad8d8367b0b148239d858b",
-    "config/GMFE69/soundschedule.json": "a1aaf9ea8b44742308090e8b5374c50820478bfd2b7e22cb734e93369c4cc047",
+    "config/GMFE69/soundschedule.json": "7ca8190e091691c88db427ab36143276e481e7d04f1f6d806ece2f425515294e",
     "config/GMFE69/soundtable.json": "54236c6ecaebb8abc8ea3d5f1c79bb6b1605b881a7b24be11047bebaa0c3fec2",
     "config/GMFE69/sover.json": "3adbd7adb3647dfb6a6fc9a6874cdb99eba1bbe269e934ceea5bdaf5fc526641",
     "config/GMFE69/spantoaz.json": "0e3c799ee99a0820131c59ca50dbae62300eb93899d8495888384884db8c42db",
@@ -21250,7 +21250,7 @@
         "on",
         "-O4,p",
         "-inline",
-        "auto",
+        "auto,deferred",
         "-pragma",
         "cats off",
         "-pragma",
@@ -21266,9 +21266,11 @@
         "on"
       ],
       "strip_unused": true,
-      "discarded_functions": [],
-      "object_sha256": "0979a0f831f992448ca9e01cb788e0767bd863f7d12d517c266866bc87afd7a8",
-      "linked_sha256": "c6cc85c6dafc0dc3697ea222b505a4e574365132ed495acb2403db1e6fe08011"
+      "discarded_functions": [
+        "ObjectSpeed__FP13CStaticObject"
+      ],
+      "object_sha256": "1997772b68f9c9804dd89851011ce93640e565d75398f53c7547fd9ba95314fb",
+      "linked_sha256": "1e99e1e05319143654e76f4cc19d4d671650e8f18bd5f02f336cdac2773a8336"
     },
     {
       "id": "AIStatus",

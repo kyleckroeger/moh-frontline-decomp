@@ -29,6 +29,8 @@
 // (NodeAzimuth, NodeDistance, PositionAzimuth, PositionDistance, ObjectSpeed),
 // the static object, scene and shell views are inferred; the helpers' grouping
 // follows the original's stack-slot layout; the free-list inline is inferred.
+// The file compiles with -inline auto,deferred; the
+// definitions are written last to first, and the compiler emits them in reverse.
 class BSObject;
 #ifndef GAME_EBSEVENTENUM
 #define GAME_EBSEVENTENUM
@@ -165,108 +167,37 @@ static inline float PositionDistance(const CVector3& position) {
     listener.d.v[2] -= position.d.v[2];
     return sqrtf(listener.d.v[0] * listener.d.v[0] + listener.d.v[1] * listener.d.v[1] + listener.d.v[2] * listener.d.v[2]);
 }
-static inline unsigned int ObjectSpeed(CStaticObject* object) {
-    unsigned int speed;
-    if (g_Shell.Get_currentMission() == 4 && g_Shell.Get_currentStage() == 2 && !g_bInMultiplayerMode) {
-        if (object->IsFollowingPath()) {
-            speed = (0.16f + object->m_speed) * (220.0f / (0.16f + object->m_pathMaxSpeed));
-        } else {
-            float length = ObjectVelocityLength(object);
-            speed = length * (220.0f * object->m_speedScale);
-        }
-    } else {
-        if (object->IsFollowingPath()) {
-            speed = object->m_speed * (220.0f / object->m_pathMaxSpeed);
-        } else {
-            float length = ObjectVelocityLength(object);
-            speed = length * (220.0f * object->m_speedScale);
-        }
-    }
-    return speed;
-}
-void SoundSchedule::Update(int frames) {
-    SoundScheduleRegistrationRecord* record;
-    for (record = m_records; record; record = record->next) {
-        if (record->delay != 0)
-            continue;
-        if (record->type == 0) {
-            record->aemsEvent[record->azimuthParam] = NodeAzimuth(record);
-            float distance = NodeDistance(record);
-            record->aemsEvent[record->distanceParam] = (int)(256.0f * (record->distanceScale * distance));
-            CStaticObject* object = record->node->AsStaticObject();
-            if (object && record->speedParam != -1) {
-                record->aemsEvent[record->speedParam] = ObjectSpeed(object);
-            }
-        } else {
-            record->aemsEvent[record->azimuthParam] = PositionAzimuth(record->position);
-            float distance = PositionDistance(record->position);
-            record->aemsEvent[record->distanceParam] = (int)(256.0f * (record->distanceScale * distance));
-        }
-    }
-    SNDSYS_entercritical();
-    for (record = m_records; record; record = record->next) {
-        if (record->delay != 0) {
-            record->delay -= frames;
-            if (record->delay < 0)
-                record->delay = 0;
-        } else if (AEMS_UpdateEvent(record->aemsEvent, record->aemsHandle) < 0) {
-            record->done = 1;
-        }
-    }
-    SNDSYS_leavecritical();
-    SoundScheduleRegistrationRecord* previous = 0;
-    record = m_records;
-    while (record) {
-        SoundScheduleRegistrationRecord* next = record->next;
-        if (record->done) {
-            if (record->object && record->endEvent != -1)
-                BSObjectTriggerEvent(record->object, record->endEvent, 0, 0, false);
-            if (record->soldier)
-                record->soldier->m_voice = -1;
-            record->next = g_FreeRecordList;
-            g_FreeRecordList = record;
-            m_count--;
-            if (previous)
-                previous->next = next;
-            else
-                m_records = next;
-        } else {
-            previous = record;
-        }
-        record = next;
-    }
+unsigned int ObjectSpeed(CStaticObject* object);
+
+SoundSchedule::SoundSchedule() {
+    m_records = 0;
+    m_count = 0;
 }
 
-void SoundSchedule::UpdateSound(int handle, void* data, int size) {
-    SoundScheduleRegistrationRecord* record = Find(handle);
-    if (record)
-        memcpy(record->aemsEvent, data, size);
+SoundSchedule::~SoundSchedule() {
 }
 
-void SoundSchedule::RemoveSound(int handle, bool end) {
+void SoundSchedule::Init() {
+    m_records = 0;
+    m_count = 0;
+    LinkFreeRecords();
+}
+
+void SoundSchedule::Shutdown() {
     SoundScheduleRegistrationRecord* record = m_records;
-    SoundScheduleRegistrationRecord* previous = 0;
     while (record) {
         SoundScheduleRegistrationRecord* next = record->next;
-        if (record->aemsHandle == handle) {
-            if (record->object && record->endEvent != -1)
-                BSObjectTriggerEvent(record->object, record->endEvent, 0, 0, false);
-            if (end)
-                AEMS_EndEvent(record->aemsEvent, handle);
-            if (record->soldier && record->voice)
-                record->soldier->m_voice = -1;
-            record->next = g_FreeRecordList;
-            g_FreeRecordList = record;
-            m_count--;
-            if (previous)
-                previous->next = next;
-            else
-                m_records = next;
-            return;
-        }
-        previous = record;
+        if (record->object && record->endEvent != -1)
+            BSObjectTriggerEvent(record->object, record->endEvent, 0, 0, false);
+        AEMS_EndEvent(record->aemsEvent, record->aemsHandle);
+        record->next = g_FreeRecordList;
+        g_FreeRecordList = record;
         record = next;
+        m_count--;
     }
+    m_records = 0;
+    m_count = 0;
+    g_FreeRecordList = 0;
 }
 
 void SoundSchedule::AddSound(ESoundScheduleObjectType type, ISceneNode* node, CVector3* position,
@@ -320,33 +251,109 @@ void SoundSchedule::AddSound(ESoundScheduleObjectType type, ISceneNode* node, CV
     }
 }
 
-void SoundSchedule::Shutdown() {
+void SoundSchedule::RemoveSound(int handle, bool end) {
     SoundScheduleRegistrationRecord* record = m_records;
+    SoundScheduleRegistrationRecord* previous = 0;
     while (record) {
         SoundScheduleRegistrationRecord* next = record->next;
-        if (record->object && record->endEvent != -1)
-            BSObjectTriggerEvent(record->object, record->endEvent, 0, 0, false);
-        AEMS_EndEvent(record->aemsEvent, record->aemsHandle);
-        record->next = g_FreeRecordList;
-        g_FreeRecordList = record;
+        if (record->aemsHandle == handle) {
+            if (record->object && record->endEvent != -1)
+                BSObjectTriggerEvent(record->object, record->endEvent, 0, 0, false);
+            if (end)
+                AEMS_EndEvent(record->aemsEvent, handle);
+            if (record->soldier && record->voice)
+                record->soldier->m_voice = -1;
+            record->next = g_FreeRecordList;
+            g_FreeRecordList = record;
+            m_count--;
+            if (previous)
+                previous->next = next;
+            else
+                m_records = next;
+            return;
+        }
+        previous = record;
         record = next;
-        m_count--;
     }
-    m_records = 0;
-    m_count = 0;
-    g_FreeRecordList = 0;
 }
 
-void SoundSchedule::Init() {
-    m_records = 0;
-    m_count = 0;
-    LinkFreeRecords();
+void SoundSchedule::UpdateSound(int handle, void* data, int size) {
+    SoundScheduleRegistrationRecord* record = Find(handle);
+    if (record)
+        memcpy(record->aemsEvent, data, size);
 }
 
-SoundSchedule::~SoundSchedule() {
+void SoundSchedule::Update(int frames) {
+    SoundScheduleRegistrationRecord* record;
+    for (record = m_records; record; record = record->next) {
+        if (record->delay != 0)
+            continue;
+        if (record->type == 0) {
+            record->aemsEvent[record->azimuthParam] = NodeAzimuth(record);
+            float distance = NodeDistance(record);
+            record->aemsEvent[record->distanceParam] = (int)(256.0f * (record->distanceScale * distance));
+            CStaticObject* object = record->node->AsStaticObject();
+            if (object && record->speedParam != -1) {
+                record->aemsEvent[record->speedParam] = ObjectSpeed(object);
+            }
+        } else {
+            record->aemsEvent[record->azimuthParam] = PositionAzimuth(record->position);
+            float distance = PositionDistance(record->position);
+            record->aemsEvent[record->distanceParam] = (int)(256.0f * (record->distanceScale * distance));
+        }
+    }
+    SNDSYS_entercritical();
+    for (record = m_records; record; record = record->next) {
+        if (record->delay != 0) {
+            record->delay -= frames;
+            if (record->delay < 0)
+                record->delay = 0;
+        } else if (AEMS_UpdateEvent(record->aemsEvent, record->aemsHandle) < 0) {
+            record->done = 1;
+        }
+    }
+    SNDSYS_leavecritical();
+    SoundScheduleRegistrationRecord* previous = 0;
+    record = m_records;
+    while (record) {
+        SoundScheduleRegistrationRecord* next = record->next;
+        if (record->done) {
+            if (record->object && record->endEvent != -1)
+                BSObjectTriggerEvent(record->object, record->endEvent, 0, 0, false);
+            if (record->soldier)
+                record->soldier->m_voice = -1;
+            record->next = g_FreeRecordList;
+            g_FreeRecordList = record;
+            m_count--;
+            if (previous)
+                previous->next = next;
+            else
+                m_records = next;
+        } else {
+            previous = record;
+        }
+        record = next;
+    }
 }
 
-SoundSchedule::SoundSchedule() {
-    m_records = 0;
-    m_count = 0;
+// Inferred: the speed parameter of an object's sound event. Update expands it; its constants stand
+// in the original's .sdata2 where this function was compiled before the linker dropped it.
+unsigned int ObjectSpeed(CStaticObject* object) {
+    unsigned int speed;
+    if (g_Shell.Get_currentMission() == 4 && g_Shell.Get_currentStage() == 2 && !g_bInMultiplayerMode) {
+        if (object->IsFollowingPath()) {
+            speed = (0.16f + object->m_speed) * (220.0f / (0.16f + object->m_pathMaxSpeed));
+        } else {
+            float length = ObjectVelocityLength(object);
+            speed = length * (220.0f * object->m_speedScale);
+        }
+    } else {
+        if (object->IsFollowingPath()) {
+            speed = object->m_speed * (220.0f / object->m_pathMaxSpeed);
+        } else {
+            float length = ObjectVelocityLength(object);
+            speed = length * (220.0f * object->m_speedScale);
+        }
+    }
+    return speed;
 }
