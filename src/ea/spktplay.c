@@ -1,76 +1,18 @@
-/* The packet player: the memory a player needs (a 100-byte record, 24 bytes
-   per packet and the platform's share), creating a player in caller-supplied
-   memory, starting it (validating the render mode, allocating a voice and
-   setting it up from the format, attributes and options, picking the primary
-   channel), submitting a packet (copied into the next free slot with a
-   sequence number, its channels' data counted as queued), the free packet
-   slots and outstanding frames, stopping a player (stopping its voice,
-   flushing the deferred callbacks and freeing the channel buffers) and
-   destroying it, fetching a channel's next packet (frame count and first flag
-   out, the primary channel also releasing the oldest delivered packet and
-   moving its frames from queued to pending), returning played frames, and
-   running the deferred frames-done and release callbacks.
-   Built with GC 1.3: only that compiler keeps the strength-reduced voice
-   pointer's zero start offset (addi rX,rY,0) in SNDPKTPLAY_start. Player
-   records and sndpps are inferred views; the sequence number, queued counts,
-   packet count and released-packet index are volatile (the original rereads
-   them, or loads them in source order). The patch header is game/SNDBank.h's. */
+/* The packet player: the memory a player needs (a 100-byte record, 24 bytes per packet and the
+   platform's share), creating a player in caller-supplied memory, starting it (validating the
+   render mode, allocating a voice and setting it up from the format, attributes and options,
+   picking the primary channel), submitting a packet (copied into the next free slot with a sequence
+   number, its channels' data counted as queued), the free packet slots and outstanding frames,
+   stopping a player (stopping its voice, flushing the deferred callbacks and freeing the channel
+   buffers) and destroying it, fetching a channel's next packet (frame count and first flag out, the
+   primary channel also releasing the oldest delivered packet and moving its frames from queued to
+   pending), returning played frames, and running the deferred frames-done and release callbacks.
+   Built with GC 1.3: only that compiler keeps the strength-reduced voice pointer's zero start
+   offset (addi rX,rY,0) in SNDPKTPLAY_start. */
 #include "game/SNDBank.h"
+#include "game/SNDPacketPlayer.h"
 #include "game/SNDSystem.h"
 #include "game/SNDTypes.h"
-/* inferred: a packet as queued in a player */
-struct SNDPKTPLAYPACKET {
-    int sequence;
-    int frames : 31;
-    int first : 1;
-    void* data[4];
-};
-
-/* inferred: a packet as submitted (the stream layer's packet) */
-struct SNDPKTSUBMIT {
-    int unknown00;
-    unsigned int frames : 31;
-    unsigned int first : 1;
-    int unknown08;
-    void* data[4];
-};
-
-struct SNDPKTPLAYER {
-    int handle;
-    volatile int sequence;
-    short read[4];
-    volatile short queued[4];
-    volatile short maxpackets;
-    signed char primary;
-    signed char active;
-    volatile short released;
-    volatile short write;
-    unsigned int frames;
-    unsigned int pending;
-    void* memory;
-    void (*release)(void*, void*);
-    void (*framesdone)(int, int, void*);
-    void* data;
-    unsigned short rate;
-    unsigned char channels;
-    unsigned char type;
-    void* buffers[4];
-    SNDPKTPLAYPACKET packets[1];
-};
-
-/* inferred: a deferred callback (type 0: frames done, 1: packet released) */
-struct SNDPKTCALLBACK {
-    unsigned short type;
-    unsigned short player;
-    int data;
-};
-
-struct SNDPPSVIEW {
-    int count;
-    SNDPKTCALLBACK callbacks[96];
-    SNDPKTPLAYER* players[32];
-};
-
 extern "C" {
 SNDPPSVIEW sndpps;
 void SNDSYS_entercritical(void);
@@ -175,7 +117,7 @@ extern "C" int SNDPKTPLAY_start(int index, SNDSAMPLEFORMAT* format, SNDSAMPLEATT
     for (i = 0; i < player->channels; i++) {
         player->queued[i] = 0;
         player->read[i] = 0;
-        player->buffers[i] = attr->buffer[i];
+        player->buffers[i] = attr->stretch[i];
     }
     for (;;) {
         render = SNDI_validrendermode(&mode, &header);
@@ -228,7 +170,7 @@ extern "C" int SNDPKTPLAY_start(int index, SNDSAMPLEFORMAT* format, SNDSAMPLEATT
         iSNDcalcpitch(slot);
         iSNDcalcvol(slot);
         SNDI_calcfxlevel(0, slot);
-        result = SNDPLATFORM_packetplay(index, slot, opts->timeMult, opts->unknown12, opts->lowpass, opts->highpass, format, attr->buffer);
+        result = SNDPLATFORM_packetplay(index, slot, opts->timeMult, opts->unknown12, opts->lowpass, opts->highpass, format, attr->stretch);
         if (result >= 0)
             break;
         for (i = 0; i < channels; i++)

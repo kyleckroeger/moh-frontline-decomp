@@ -87,8 +87,8 @@ struct SNDIPATCHHEADER {
                                        sound memory */
     int offsets[4];                 /* tags 136, 137, 148, 149: each channel's sample offset */
     int unknown78;                  /* tag 26 */
-    int extra[4];                   /* tags 152..155 data (passed on to MIX_playinit) */
-    short extraLength[4];           /* tags 152..155 length */
+    int stretch[4];                 /* tags 152..155 data: each channel's time-stretch data (stretch.c) */
+    short stretchSize[4];           /* tags 152..155 length */
     unsigned short azimuths[4];     /* each channel's azimuth */
     unsigned char* coefs[4];        /* tags 143, 144, 145 data: each channel's ADPCM coefficients */
     unsigned short* loopContext[4]; /* tags 141, 142, 139 data: each channel's loop context */

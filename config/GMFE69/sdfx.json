@@ -32,6 +32,8 @@
     "c++"
   ],
   "include_dirs": [
+    "include/dolsdk2001",
+    "include/dolsdk2001/libc",
     "include"
   ],
   "strip_unused": false,

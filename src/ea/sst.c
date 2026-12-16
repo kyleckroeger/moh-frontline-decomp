@@ -18,6 +18,7 @@
 // handle, taken from the stream's free request list with a new serial number in the upper bits of
 // its handle), and the public SNDSTRM_create, SNDSTRM_destroy, SNDSTRM_queuefile and SNDSTRM_purge;
 // stream lookup goes through an inline range check of the stream index.
+#include "game/SNDPacketPlayer.h"
 #include "game/SNDStream.h"
 #include "game/SNDSystem.h"
 
@@ -37,7 +38,7 @@ int SNDPKTPLAY_start(int, SNDSAMPLEFORMAT*, SNDSAMPLEATTR*, SNDPLAYOPTS*);
 void SNDCTRL_filteradd(int, void*);
 void* STREAM_gettable(int);
 int STREAM_state(int);
-void SNDPKTPLAY_submit(int, void*);
+void SNDPKTPLAY_submit(int, SNDPKTSUBMIT*);
 int SNDPKTPLAY_framesoutstanding(int);
 int SNDPKTPLAY_submitspace(int);
 void SNDPKTPLAY_stop(int);
@@ -171,14 +172,14 @@ int SNDSTRMI_parseheader(int index, STREAMCHUNKHDR* chunk) {
     STREAM_release(stream->handle, (unsigned char*)chunk);
     request->rate = SNDSTRMI_calcdatarate(&stream->newFormat);
     if (memcmp(&stream->format, &stream->newFormat, sizeof(SNDSAMPLEFORMAT)) != 0
-        || memcmp(&stream->attr, &stream->newAttr, sizeof(SNDSAMPLEATTR)) != 0 || stream->newAttr.buffer[0]) {
+        || memcmp(&stream->attr, &stream->newAttr, sizeof(SNDSAMPLEATTR)) != 0 || stream->newAttr.stretch[0]) {
         if (stream->format.rate) {
             stream->state = 2;
             return 0;
         }
         stream->format = stream->newFormat;
         stream->attr = stream->newAttr;
-        stream->newAttr.buffer[0] = 0;
+        stream->newAttr.stretch[0] = 0;
     }
     if (stream->state != 1) {
         stream->voice = SNDPKTPLAY_start(stream->player, &stream->format, &stream->attr, &stream->opts);
@@ -190,18 +191,8 @@ int SNDSTRMI_parseheader(int index, STREAMCHUNKHDR* chunk) {
     return 0;
 }
 
-/* inferred: a packet for the packet player: a frame count, a flag marking a
-   request's first packet, and the channels' sample data */
-struct SNDSTREAMPACKET {
-    int unknown00;
-    unsigned int frames : 31;
-    unsigned int first : 1;
-    int unknown08;
-    unsigned char* data[4];
-};
-
 void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, STREAMCHUNKHDR* chunk) {
-    SNDSTREAMPACKET packet;
+    SNDPKTSUBMIT packet;
     SNDSTREAMREQUEST* request;
     int i;
     int* offsets = (int*)((char*)chunk + 12);
@@ -288,7 +279,7 @@ void SNDSTRMI_service(void) {
                 continue;
             stream->format = stream->newFormat;
             stream->attr = stream->newAttr;
-            stream->newAttr.buffer[0] = 0;
+            stream->newAttr.stretch[0] = 0;
             SNDPKTPLAY_stop(stream->player);
             stream->voice = SNDPKTPLAY_start(stream->player, &stream->format, &stream->attr, &stream->opts);
             if (stream->filterSet)
@@ -379,7 +370,7 @@ found:
         sndgs.destroystreams = (void (*)(void))SNDSTRMI_destroyall;
     }
     sndss[index] = stream;
-    stream->newAttr.buffer[0] = 0;
+    stream->newAttr.stretch[0] = 0;
     SNDSTRM_purge(index);
     return index;
 }
@@ -496,9 +487,9 @@ extern "C" int SNDSTRM_purge(int index) {
     stream->voice = -1;
     if (!stream->external)
         STREAM_kill(stream->handle);
-    if (stream->newAttr.buffer[0]) {
+    if (stream->newAttr.stretch[0]) {
         for (i = 0; i < stream->newFormat.channels; i++)
-            SNDMEMI_free(stream->newAttr.buffer[i]);
+            SNDMEMI_free(stream->newAttr.stretch[i]);
     }
     do {
         node = (SNDSTREAMREQUEST*)SNDLINKI_pop(&stream->active);

@@ -27,8 +27,8 @@ int SNDI_parsetimbre(void** stream, SNDIPATCHHEADER* header) {
     for (i = 0; i < 40; i++)
         extdata[i] = 0;
     for (i = 0; i < 4; i++) {
-        header->extra[i] = 0;
-        header->extraLength[i] = 0;
+        header->stretch[i] = 0;
+        header->stretchSize[i] = 0;
     }
     for (i = 0; i < 4; i++) {
         header->coefs[i] = 0;
@@ -95,17 +95,17 @@ int SNDI_parsetimbre(void** stream, SNDIPATCHHEADER* header) {
             extvalue[info.tag - 128] = info.value;
             extdata[info.tag - 128] = (int)info.data;
             if (info.tag == 152) {
-                header->extra[0] = (int)info.data;
-                header->extraLength[0] = info.length;
+                header->stretch[0] = (int)info.data;
+                header->stretchSize[0] = info.length;
             } else if (info.tag == 153) {
-                header->extra[1] = (int)info.data;
-                header->extraLength[1] = info.length;
+                header->stretch[1] = (int)info.data;
+                header->stretchSize[1] = info.length;
             } else if (info.tag == 154) {
-                header->extra[2] = (int)info.data;
-                header->extraLength[2] = info.length;
+                header->stretch[2] = (int)info.data;
+                header->stretchSize[2] = info.length;
             } else if (info.tag == 155) {
-                header->extra[3] = (int)info.data;
-                header->extraLength[3] = info.length;
+                header->stretch[3] = (int)info.data;
+                header->stretchSize[3] = info.length;
             }
         } else if (info.tag == 254) {
             result = 1;

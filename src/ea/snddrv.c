@@ -1,169 +1,20 @@
-// snddrv.c: EA's GameCube sound driver (compiled as C++). snddrv is named by its symbol; the views
-// of it, of the channel, packet player and DMA records and of the AX voice are inferred. Where the
-// functions read one slot of a record in two ways, the views keep both names in an anonymous union.
-// everyother is the file's frame counter. The file is compiled without automatic inlining (-inline
-// on): with -inline auto one unit inlines SNDPLATFORM_setvol, the pitch and position setters and
-// the stop path into their callers, which the original calls.
+// snddrv.c: EA's GameCube sound driver (compiled as C++). everyother is the file's frame counter.
+// The file is compiled without automatic inlining (-inline on): with -inline auto one unit inlines
+// SNDPLATFORM_setvol, the pitch and position setters and the stop path into their callers, which
+// the original calls.
 /* The OS, ARQ, DSP, AI and AX structures and prototypes are the SDK's (2001 headers). The
    driver reads a voice's user context (the driver voice), its state and its current address. */
-#define GAME_SDK_NO_LIBC
-#include "game/GameAddr.h"
 #include "game/SNDBank.h"
+#include "game/SNDDriver.h"
+#include "game/SNDMixer.h"
 #include "game/SNDSystem.h"
 #include "game/SNDTypes.h"
-#include <dolphin/os.h>
 #include <dolphin/ar.h>
-#include <dolphin/arq.h>
 #include <dolphin/dsp.h>
-#include <dolphin/ax.h>
 #include <dolphin/ai.h>
 
 struct CHANPUB;
 struct SNDFILTERDEF;
-
-/* inferred: a driver channel record (48 bytes): its start offset, packet
-   player, flags and AX voice */
-struct SNDDRVVOICE {
-    char field00[8];
-    union {
-        int field08;
-        int start;
-        int offset;
-    };
-    union {
-        signed char field0C;
-        signed char packet;
-        unsigned char player;
-    };
-    char field0D[2];
-    unsigned char active;
-    char field10[4];
-    union {
-        unsigned char field14;
-        unsigned char allocated;
-        volatile unsigned char vallocated;
-    };
-    unsigned char field15;
-    char field16[22];
-    _AXVPB* axvoice;
-};
-
-/* inferred: the same record as output levels (3D position and volume) */
-struct SNDDRVCHANNELVIEW {
-    short levels[22];
-    _AXVPB* voice;
-};
-
-/* inferred: the packet player's platform record: the sample buffer, its
-   32-byte aligned staging areas, the voice, half and start delay, the DSP
-   buffers in ARAM, the frames played per half and the current packets */
-struct SNDDRVPKTCHAN {
-    unsigned char buffer[4800];
-    unsigned char* staging[3];
-    union {
-        signed char state;
-        signed char voice;
-    };
-    unsigned char half;
-    signed char delay;
-    unsigned char unknown12cf;
-    union {
-        unsigned int dsp[3];
-        void* dspmem[3];
-        char* aram[3];
-    };
-    unsigned int middle;
-    union {
-        short frames[2];
-        short played[4];
-    };
-    union {
-        int value12e8;
-        char* packet[3];
-    };
-    int size;
-    int offset;
-};
-
-/* inferred: a DMA request record (64 bytes) */
-struct SNDDRVDMA {
-    union {
-        int id;
-        volatile int vid;
-    };
-    ARQRequest request;
-    union {
-        int active;
-        int mode;
-        int priority;
-        int pending;
-    };
-    union {
-        void* source;
-        unsigned int sourceaddr;
-    };
-    union {
-        void* dest;
-        unsigned int destination;
-    };
-    int length;
-    union {
-        int field34;
-        int extra;
-        unsigned int time;
-    };
-    char field38[8];
-};
-
-/* inferred: the driver record: 77 channel records, the ARAM layout, the
-   packet players, the silence buffer, the driver thread with its queue and
-   stack, the DMA request table, the mutex, the mixer flags and the mix
-   buffers */
-struct SNDDRVVIEW {
-    union {
-        SNDDRVVOICE voices[77];
-        SNDDRVCHANNELVIEW channels[77];
-    };
-    unsigned long aram;
-    union {
-        unsigned long aramhalf;
-        unsigned int silence;
-    };
-    union {
-        unsigned long aramdouble;
-        unsigned int silenceAdpcm;
-    };
-    void (*reset)(int);
-    unsigned char unknown0e80[4];
-    SNDDRVPKTCHAN* packets[8];
-    unsigned char unknown0ea4[0xf20 - 0xea4];
-    unsigned char buffer[0x1540 - 0xf20];
-    union {
-        unsigned char* alignedbuffer;
-        void* silencebuffer;
-    };
-    unsigned char unknown1544[4];
-    OSThread thread;
-    OSThreadQueue threadqueue;
-    unsigned char stack[0x8000];
-    int lastdma;
-    union {
-        int nextdma;
-        int dmacount;
-        int requests;
-        int dmaCounter;
-    };
-    unsigned char unknown9868[0x98a8 - 0x9868];
-    SNDDRVDMA dma[64];
-    OSMutex mutex;
-    unsigned char unknowna8c0[0xaac0 - 0xa8c0];
-    signed char mixerinited;
-    unsigned char activevoices;
-    unsigned char unknownaac2[6];
-    void* mixalloc[4];
-    void* mixbuffer[3];
-    unsigned char unknownaae4[0xab20 - 0xaae4];
-};
 
 SNDDRVVIEW snddrv;
 
@@ -217,14 +68,14 @@ void SNDVOICEI_free(int);
 void SNDDRV_freenextframe() {
     int i;
 
-    if (snddrv.activevoices) {
+    if (snddrv.freeingvoices) {
         for (i = 0; i < 61; i++) {
-            if (snddrv.voices[i].active) {
+            if (snddrv.voices[i].freeing) {
                 AXFreeVoice(snddrv.voices[i].axvoice);
-                snddrv.voices[i].active = 0;
-                snddrv.activevoices--;
+                snddrv.voices[i].freeing = 0;
+                snddrv.freeingvoices--;
                 snddrv.voices[i].axvoice = 0;
-                if (!snddrv.activevoices)
+                if (!snddrv.freeingvoices)
                     return;
             }
         }
@@ -255,7 +106,7 @@ void SNDDRV_callbackdropvoice(void* data) {
                 SNDDRV_freeaxvoice(sound->channels[i], 1);
             else
                 SNDDRV_freeaxvoice(sound->channels[i], 2);
-            snddrv.voices[sound->channels[i]].allocated = 0;
+            snddrv.voices[sound->channels[i]].playing = 0;
         }
     }
 }
@@ -292,15 +143,15 @@ int SNDDRV_allocateaxvoice(int voice) {
         else if (priority > 31)
             priority = 30;
         if ((snddrv.voices[entry->channels[i]].axvoice = AXAcquireVoice(priority, SNDDRV_callbackdropvoice, entry->channels[i])) != 0) {
-            snddrv.voices[entry->channels[i]].field15 = 0;
+            snddrv.voices[entry->channels[i]].idle = 0;
             SNDDRV_DSPMixerInitChannel(snddrv.voices[entry->channels[i]].axvoice, 0, 0, 0, 0);
         } else {
-            snddrv.voices[entry->channels[i]].field15 = 1;
+            snddrv.voices[entry->channels[i]].idle = 1;
             if (i > 0) {
                 for (; i >= 0; i--) {
                     if (snddrv.voices[entry->channels[i]].axvoice) {
                         AXFreeVoice(snddrv.voices[entry->channels[i]].axvoice);
-                        snddrv.voices[entry->channels[i]].field15 = 1;
+                        snddrv.voices[entry->channels[i]].idle = 1;
                         snddrv.voices[entry->channels[i]].axvoice = 0;
                     }
                     if (sndgs.voices[entry->channels[i]].state)
@@ -319,7 +170,7 @@ void SNDDRV_freeaxvoice(int channel, int mode) {
     _AXVPB* axvoice = drv->axvoice;
 
     SNDDRV_DSPMixerReleaseChannel(axvoice);
-    drv->field08 = -1;
+    drv->start = -1;
     if (entry->state)
         SNDVOICEI_free(channel);
     if (mode == 0) {
@@ -328,32 +179,27 @@ void SNDDRV_freeaxvoice(int channel, int mode) {
             drv->axvoice = 0;
         }
     } else if (mode == 2) {
-        if (!drv->field15 && axvoice) {
-            drv->active = 1;
-            snddrv.activevoices++;
+        if (!drv->idle && axvoice) {
+            drv->freeing = 1;
+            snddrv.freeingvoices++;
         }
     } else if (mode == 1) {
-        if (drv->active == 1) {
-            drv->active = 0;
-            snddrv.activevoices--;
+        if (drv->freeing == 1) {
+            drv->freeing = 0;
+            snddrv.freeingvoices--;
         }
         drv->axvoice = 0;
     }
-    if (!drv->field15)
-        drv->field15 = 1;
+    if (!drv->idle)
+        drv->idle = 1;
 }
-
-struct SNDDMAREQVIEW {
-    char field0[4];
-    int id;
-};
 
 void SNDDRV_dmcallback(unsigned long request) {
     int i;
 
-    snddrv.lastdma = ((SNDDMAREQVIEW*)request)->id;
+    snddrv.lastdma = (int)((ARQRequest*)request)->owner;
     for (i = 0; i < 64; i++) {
-        if (snddrv.dma[i].id == ((SNDDMAREQVIEW*)request)->id) {
+        if (snddrv.dma[i].id == (int)((ARQRequest*)request)->owner) {
             snddrv.dma[i].id = -1;
             return;
         }
@@ -388,30 +234,21 @@ void SNDDRV_audiocallback(void* buffers, void* context) {
     OSRestoreInterrupts(enabled);
 }
 
-/* inferred: the mixer's creation parameters */
-struct MIXINITVIEW {
-    int rate;
-    unsigned char field04;
-    unsigned char channels;
-    unsigned char field06;
-    void (*voicefree)(int);
-};
-
 void SNDDRV_initmixer() {
-    MIXINITVIEW params;
+    SNDMIXOPTS params;
     int i;
 
     SNDSYS_linkmaincpumixer();
-    params.field04 = sndgs.opts.mixVoices;
+    params.voices = sndgs.opts.mixVoices;
     if (sndgs.opts.speakers != 1)
-        params.channels = sndgs.opts.speakers;
+        params.outputs = sndgs.opts.speakers;
     else
-        params.channels = 2;
+        params.outputs = 2;
     params.rate = sndgs.opts.outputRate;
-    params.voicefree = SNDDRV_mixvoicefree;
-    params.field06 = 0;
-    ((void (*)(MIXINITVIEW*))MIXinitfn)(&params);
-    for (i = 0; i < params.channels; i++) {
+    params.stop = SNDDRV_mixvoicefree;
+    params.unknown06 = 0;
+    ((void (*)(SNDMIXOPTS*))MIXinitfn)(&params);
+    for (i = 0; i < params.outputs; i++) {
         SNDSYS_entercritical();
         snddrv.mixalloc[i] = SNDMEMI_allocz(672);
         snddrv.mixbuffer[i] = (void*)(((unsigned long)snddrv.mixalloc[i] + 31) & ~31);
@@ -460,22 +297,22 @@ static inline int allocdma(int id) {
 
 /* inferred inline helper */
 static inline void postdma(int j, unsigned long owner, char* source, char* dest, int length) {
-    snddrv.dma[j].active = 1;
-    snddrv.dma[j].source = source;
-    snddrv.dma[j].dest = dest;
+    snddrv.dma[j].priority = 1;
+    snddrv.dma[j].source = (GameAddr)source;
+    snddrv.dma[j].dest = (GameAddr)dest;
     snddrv.dma[j].length = length;
-    snddrv.dma[j].field34 = sndgs.ticks;
+    snddrv.dma[j].time = sndgs.ticks;
     ARQPostRequest(&snddrv.dma[j].request, owner, 0, 1, (GameAddr)source, (GameAddr)dest, length, SNDDRV_dmcallback);
 }
 
 /* inferred inline helper */
 static inline void transfer(char* source, char* dest, int length) {
     int enabled = OSDisableInterrupts();
-    int j = allocdma(snddrv.dmacount);
+    int j = allocdma(snddrv.nextdma);
 
-    postdma(j, snddrv.dmacount, source, dest, length);
+    postdma(j, snddrv.nextdma, source, dest, length);
     OSRestoreInterrupts(enabled);
-    snddrv.dmacount++;
+    snddrv.nextdma++;
 }
 
 void SNDDRV_fillbufwithpackets(int handle, SNDDRVPKTCHAN* chan, CHANPUB* pub) {
@@ -503,7 +340,7 @@ void SNDDRV_fillbufwithpackets(int handle, SNDDRVPKTCHAN* chan, CHANPUB* pub) {
             }
             if (remaining > avail)
                 count = avail;
-            chan->played[chan->half] += count >> 1;
+            chan->frames[chan->half] += count >> 1;
             for (i = 0; i < pub->channels; i++)
                 src[i] = chan->packet[i] + chan->offset;
             chan->offset += count;
@@ -517,7 +354,7 @@ void SNDDRV_fillbufwithpackets(int handle, SNDDRVPKTCHAN* chan, CHANPUB* pub) {
     }
     for (i = 0; i < pub->channels; i++) {
         DCFlushRange(chan->staging[i], 1536);
-        transfer((char*)chan->staging[i], chan->aram[i] + chan->half * 1536, 1536);
+        transfer((char*)chan->staging[i], (char*)chan->dsp[i] + chan->half * 1536, 1536);
     }
 }
 
@@ -634,11 +471,11 @@ static inline void postrestoredma(void* source, void* dest, int length) {
     int i = allocdma(snddrv.nextdma);
     int id = snddrv.nextdma;
 
-    snddrv.dma[i].mode = 1;
-    snddrv.dma[i].source = source;
-    snddrv.dma[i].dest = dest;
+    snddrv.dma[i].priority = 1;
+    snddrv.dma[i].source = (GameAddr)source;
+    snddrv.dma[i].dest = (GameAddr)dest;
     snddrv.dma[i].length = length;
-    snddrv.dma[i].extra = sndgs.ticks;
+    snddrv.dma[i].time = sndgs.ticks;
     ARQPostRequest(&snddrv.dma[i].request, id, 0, 1, (GameAddr)source, (GameAddr)dest, length,
                    SNDDRV_dmcallback);
     OSRestoreInterrupts(level);
@@ -663,12 +500,12 @@ int SNDPLATFORM_init(void) {
         SNDARAM_setpool(sndgs.opts.aramBase, sndgs.opts.aramSize);
     }
     aram = (unsigned long)SNDPLATFORM_memalloc(0, 1280);
-    snddrv.aram = aram;
-    snddrv.aramhalf = aram >> 1;
-    snddrv.aramdouble = aram << 1;
-    snddrv.alignedbuffer = (unsigned char*)((unsigned long)(snddrv.buffer + 31) & ~31);
-    postrestoredma(snddrv.alignedbuffer, (void*)snddrv.aram, 1280);
-    postrestoredma(snddrv.alignedbuffer, (void*)ARGetBaseAddress(), 256);
+    snddrv.silence = aram;
+    snddrv.silencePcm = aram >> 1;
+    snddrv.silenceAdpcm = aram << 1;
+    snddrv.silencebuffer = (unsigned char*)((unsigned long)(snddrv.buffer + 31) & ~31);
+    postrestoredma(snddrv.silencebuffer, (void*)snddrv.silence, 1280);
+    postrestoredma(snddrv.silencebuffer, (void*)ARGetBaseAddress(), 256);
     AIInit(0);
     AXInit();
     if (sndgs.opts.speakers == 3)
@@ -676,12 +513,12 @@ int SNDPLATFORM_init(void) {
     else
         AXSetMode(0);
     for (i = 0; i < 61; i++) {
-        snddrv.voices[i].field08 = -1;
-        snddrv.voices[i].field0C = -1;
+        snddrv.voices[i].start = -1;
+        snddrv.voices[i].player = -1;
         snddrv.voices[i].axvoice = 0;
-        snddrv.voices[i].field14 = 0;
-        snddrv.voices[i].field15 = 1;
-        snddrv.voices[i].active = 0;
+        snddrv.voices[i].playing = 0;
+        snddrv.voices[i].idle = 1;
+        snddrv.voices[i].freeing = 0;
     }
     for (i = 0; i < sndgs.opts.rendermodeCount; i++) {
         if ((sndgs.opts.rendermodes[i] & 4) && !snddrv.mixerinited) {
@@ -689,7 +526,7 @@ int SNDPLATFORM_init(void) {
             break;
         }
     }
-    snddrv.activevoices = 0;
+    snddrv.freeingvoices = 0;
     OSCreateThread(&snddrv.thread, (void* (*)(void*))SNDDRV_thread, 0, snddrv.stack + sizeof(snddrv.stack), sizeof(snddrv.stack), 1, 1);
     OSInitThreadQueue(&snddrv.threadqueue);
     OSResumeThread(&snddrv.thread);
@@ -711,8 +548,8 @@ static inline void freemixbuffers(void) {
 }
 
 int SNDPLATFORM_restore(void) {
-    if (snddrv.reset)
-        snddrv.reset(4);
+    if (snddrv.setfx)
+        snddrv.setfx(4);
     AXRegisterAuxACallback(0, 0);
     if (snddrv.mixerinited) {
         snddrv.mixerinited = 0;
@@ -794,7 +631,7 @@ void iSNDserve() {
                     addr.loopAddressLo = start;
                     AXSetVoiceAddr(snddrv.voices[voice->channels[j]].axvoice, &addr);
                     AXSetVoiceState(snddrv.voices[voice->channels[j]].axvoice, 1);
-                    snddrv.voices[voice->channels[j]].vallocated = 1;
+                    snddrv.voices[voice->channels[j]].playing = 1;
                 }
             }
         }
@@ -813,12 +650,12 @@ void iSNDserve() {
     for (i = 0; i < sndgs.opts.dspVoices; i++) {
         channel = &snddrv.voices[i];
         voice = &sndgs.voices[i];
-        if (channel->axvoice && channel->vallocated && !channel->axvoice->pb.state && channel->offset >= 0 &&
-            channel->vallocated == 1) {
+        if (channel->axvoice && channel->playing && !channel->axvoice->pb.state && channel->start >= 0 &&
+            channel->playing == 1) {
             for (j = 0; j < sndgs.voices[i].channelCount; j++) {
-                if (snddrv.voices[voice->channels[j]].vallocated) {
+                if (snddrv.voices[voice->channels[j]].playing) {
                     SNDDRV_freeaxvoice(voice->channels[j], 0);
-                    snddrv.voices[voice->channels[j]].vallocated = 0;
+                    snddrv.voices[voice->channels[j]].playing = 0;
                 }
             }
         }
@@ -881,7 +718,7 @@ int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* header, void* data, int index, int t
             if (voice->type == 18)
                 start = snddrv.silenceAdpcm;
             else
-                start = snddrv.silence;
+                start = snddrv.silencePcm;
             end = header->length - 1;
         }
         if (voice->type == 18) {
@@ -899,7 +736,7 @@ int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* header, void* data, int index, int t
             step = header->length;
             offset = (unsigned int)GAME_ADDR32(*header->data) >> 1;
         }
-        drv->offset = offset;
+        drv->start = offset;
         if (!SNDDRV_allocateaxvoice(index))
             return -9;
         SNDPLATFORM_set3dpos(index);
@@ -942,12 +779,12 @@ int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* header, void* data, int index, int t
             addr.loopAddressLo = loopAddress;
             AXSetVoiceAddr(snddrv.voices[voice->channels[i]].axvoice, &addr);
             AXSetVoiceState(snddrv.voices[voice->channels[i]].axvoice, 1);
-            snddrv.voices[voice->channels[i]].vallocated = 1;
+            snddrv.voices[voice->channels[i]].playing = 1;
         }
     } else {
         for (i = 0; i < voice->channelCount; i++)
             MIX_playinit(voice->channels[i] - sndgs.opts.dspVoices, header->type, 1, (char*)data + header->offsets[i], -1,
-                         header->extra[i], voice->channelCount, voice->length, header->loopStart, header->loopEnd, 0, 0, i);
+                         header->stretch[i], voice->channelCount, voice->length, header->loopStart, header->loopEnd, 0, 0, i);
         SNDPLATFORM_setpitch(voice->channels[0]);
         SNDPLATFORM_set3dpos(voice->channels[0]);
         SNDPLATFORM_setfxlevel(voice->channels[0], 0);
@@ -1012,16 +849,16 @@ int SNDPLATFORM_packetplaycreate(int index, void* memory) {
     SNDDRVPKTCHAN* packet = (SNDDRVPKTCHAN*)memory;
 
     memset(packet, 0, sizeof(SNDDRVPKTCHAN));
-    packet->dspmem[0] = SNDPLATFORM_memalloc(0, 3072);
-    if (!packet->dspmem[0])
+    packet->dsp[0] = (unsigned int)SNDPLATFORM_memalloc(0, 3072);
+    if (!packet->dsp[0])
         return -9;
-    packet->dspmem[1] = SNDPLATFORM_memalloc(0, 3072);
-    if (!packet->dspmem[1])
+    packet->dsp[1] = (unsigned int)SNDPLATFORM_memalloc(0, 3072);
+    if (!packet->dsp[1])
         return -9;
     packet->staging[0] = (unsigned char*)(((unsigned int)packet->buffer + 31) & ~31);
     packet->staging[1] = (unsigned char*)(((unsigned int)packet->buffer + 1631) & ~31);
     packet->staging[2] = (unsigned char*)(((unsigned int)packet->buffer + 3231) & ~31);
-    packet->state = -1;
+    packet->voice = -1;
     snddrv.packets[index] = packet;
     return 0;
 }
@@ -1041,9 +878,9 @@ void* memset(void*, int, unsigned long);
 void SNDPLATFORM_setfxlevel(int, int);
 
 static inline void postplaydma(int j, unsigned long owner, void* source, unsigned int dest, unsigned int length) {
-    snddrv.dma[j].pending = 1;
-    snddrv.dma[j].source = source;
-    snddrv.dma[j].destination = dest;
+    snddrv.dma[j].priority = 1;
+    snddrv.dma[j].source = (GameAddr)source;
+    snddrv.dma[j].dest = (GameAddr)dest;
     snddrv.dma[j].length = length;
     snddrv.dma[j].time = sndgs.ticks;
     ARQPostRequest(&snddrv.dma[j].request, owner, 0, 1, (GameAddr)source, dest, length, SNDDRV_dmcallback);
@@ -1051,11 +888,11 @@ static inline void postplaydma(int j, unsigned long owner, void* source, unsigne
 
 static inline void dmatoaram(void* source, unsigned int dest, unsigned int length) {
     int enabled = OSDisableInterrupts();
-    int j = allocdma(snddrv.dmaCounter);
+    int j = allocdma(snddrv.nextdma);
 
-    postplaydma(j, snddrv.dmaCounter, source, dest, length);
+    postplaydma(j, snddrv.nextdma, source, dest, length);
     OSRestoreInterrupts(enabled);
-    snddrv.dmaCounter++;
+    snddrv.nextdma++;
 }
 
 int SNDPLATFORM_packetplay(int player, int index, int timemult, int, int lowpass, int highpass,
@@ -1090,7 +927,7 @@ int SNDPLATFORM_packetplay(int player, int index, int timemult, int, int lowpass
         packet->voice = index;
         packet->frames[0] = 0;
         packet->frames[1] = 0;
-        packet->value12e8 = 0;
+        packet->packet[0] = 0;
         packet->delay = 2;
         packet->half = 1;
         SNDDRV_allocateaxvoice(index);
@@ -1103,7 +940,7 @@ int SNDPLATFORM_packetplay(int player, int index, int timemult, int, int lowpass
             DCFlushRange(packet->staging[i], 1536);
             dmatoaram(packet->staging[i], packet->dsp[i], 1536);
             AXSetVoiceSrcType(snddrv.voices[voice->channels[i]].axvoice, 1);
-            snddrv.voices[voice->channels[i]].allocated = 1;
+            snddrv.voices[voice->channels[i]].playing = 1;
         }
         return 0;
     }
@@ -1120,8 +957,8 @@ extern "C" void SNDMIX_setdrygain(int, int, float);
 int SNDPLATFORM_packetplaydestroy(int index) {
     SNDDRVPKTCHAN* packet = snddrv.packets[index];
 
-    SNDPLATFORM_memfree(0, (unsigned int)packet->dspmem[0]);
-    SNDPLATFORM_memfree(0, (unsigned int)packet->dspmem[1]);
+    SNDPLATFORM_memfree(0, packet->dsp[0]);
+    SNDPLATFORM_memfree(0, packet->dsp[1]);
     snddrv.packets[index] = 0;
     return 0;
 }
@@ -1139,12 +976,12 @@ void SNDPLATFORM_setvol(int index) {
         int volume = (int)(0.007874016f * ((float)voice->outVolume * (float)voice->dryLevel));
         volume <<= 8;
         for (i = 0; i < voice->channelCount; i++)
-            SNDDRV_DSPMixerSetVol(snddrv.channels[voice->channels[i]].voice, volume);
+            SNDDRV_DSPMixerSetVol(snddrv.voices[voice->channels[i]].axvoice, volume);
     } else {
         float gain = 1.8921513e-09f * ((float)voice->outVolume * (float)voice->dryLevel);
         int outputs = sndgs.opts.speakers == 1 ? 2 : sndgs.opts.speakers;
         for (i = 0; i < voice->channelCount; i++) {
-            SNDDRVCHANNELVIEW* channel = &snddrv.channels[voice->channels[i]];
+            SNDDRVVOICE* channel = &snddrv.voices[voice->channels[i]];
             for (j = 0; j < outputs; j++)
                 SNDMIX_setdrygain(voice->channels[i] - sndgs.opts.dspVoices, j, gain * (float)channel->levels[j]);
         }
@@ -1169,18 +1006,18 @@ void SNDI_aztospkrvol(int, short*);
 
 void SNDPLATFORM_set3dpos(int index) {
     SNDVOICEVIEW* voice = &sndgs.voices[index];
-    SNDDRVCHANNELVIEW* own = &snddrv.channels[index];
+    SNDDRVVOICE* own = &snddrv.voices[index];
     int i;
 
     if (sndgs.opts.speakers == 1) {
         for (i = 0; i < voice->channelCount; i++) {
-            snddrv.channels[voice->channels[i]].levels[0] = 0x6000;
-            snddrv.channels[voice->channels[i]].levels[1] = 0x6000;
+            snddrv.voices[voice->channels[i]].levels[0] = 0x6000;
+            snddrv.voices[voice->channels[i]].levels[1] = 0x6000;
         }
         if (voice->rendermode & 0x200) {
             for (i = 0; i < voice->channelCount; i++)
-                SNDDRV_DSPMixerSetPan(snddrv.channels[voice->channels[i]].voice,
-                                      (unsigned short*)snddrv.channels[voice->channels[i]].levels);
+                SNDDRV_DSPMixerSetPan(snddrv.voices[voice->channels[i]].axvoice,
+                                      (unsigned short*)snddrv.voices[voice->channels[i]].levels);
         } else {
             SNDPLATFORM_setvol(index);
         }
@@ -1190,24 +1027,24 @@ void SNDPLATFORM_set3dpos(int index) {
         SNDI_aztospkrvol(voice->azimuth, own->levels);
     } else {
         for (i = 0; i < voice->channelCount; i++)
-            SNDI_aztospkrvol(voice->azimuths[i], snddrv.channels[voice->channels[i]].levels);
+            SNDI_aztospkrvol(voice->azimuths[i], snddrv.voices[voice->channels[i]].levels);
     }
     if (voice->rendermode & 0x200) {
         if (sndgs.opts.speakers == 3) {
             for (i = 0; i < 3; i++) {
-                SNDDRVCHANNELVIEW* channel = &snddrv.channels[voice->channels[i]];
+                SNDDRVVOICE* channel = &snddrv.voices[voice->channels[i]];
                 if (channel->levels[1] > 15000) {
                     channel->levels[0] = (float)channel->levels[0] *
                                          (float)(1.0 - (0.5f * (float)channel->levels[1]) / 100000.0f);
-                    channel = &snddrv.channels[voice->channels[i]];
+                    channel = &snddrv.voices[voice->channels[i]];
                     channel->levels[2] = (float)channel->levels[2] *
                                          (1.0f - (0.5f * (float)channel->levels[1]) / 100000.0f);
                 }
             }
         }
         for (i = 0; i < voice->channelCount; i++)
-            SNDDRV_DSPMixerSetPan(snddrv.channels[voice->channels[i]].voice,
-                                  (unsigned short*)snddrv.channels[voice->channels[i]].levels);
+            SNDDRV_DSPMixerSetPan(snddrv.voices[voice->channels[i]].axvoice,
+                                  (unsigned short*)snddrv.voices[voice->channels[i]].levels);
     } else {
         SNDPLATFORM_setvol(index);
     }
@@ -1227,9 +1064,9 @@ int SNDPLATFORM_setpitch(int index) {
         pitch = (pitch * voice->outPitch) >> 12;
         ratio = 1.0f / 4096.0f * (float)pitch;
         for (i = 0; i < voice->channelCount; i++) {
-            if (!snddrv.channels[voice->channels[i]].voice)
+            if (!snddrv.voices[voice->channels[i]].axvoice)
                 return -8;
-            AXSetVoiceSrcRatio(snddrv.channels[voice->channels[i]].voice, ratio);
+            AXSetVoiceSrcRatio(snddrv.voices[voice->channels[i]].axvoice, ratio);
         }
     } else {
         pitch = (voice->rate << 15) / sndgs.opts.outputRate;
@@ -1309,9 +1146,9 @@ int SNDPLATFORM_getcurframe(int voice) {
 
 /* inferred: detaches a voice from its packet player */
 static inline void stoppacket(SNDDRVVOICE* driver) {
-    if (driver->packet >= 0) {
-        snddrv.packets[driver->packet]->state = -1;
-        driver->packet = -1;
+    if (driver->player >= 0) {
+        snddrv.packets[driver->player]->voice = -1;
+        driver->player = -1;
     }
 }
 
@@ -1326,9 +1163,9 @@ int SNDPLATFORM_stop(int voice) {
             if (!snddrv.voices[sound->channels[i]].axvoice)
                 return -8;
             AXSetVoiceState(snddrv.voices[sound->channels[i]].axvoice, 0);
-            if (snddrv.voices[sound->channels[i]].allocated) {
+            if (snddrv.voices[sound->channels[i]].playing) {
                 SNDDRV_freeaxvoice(sound->channels[i], 0);
-                snddrv.voices[sound->channels[i]].allocated = 0;
+                snddrv.voices[sound->channels[i]].playing = 0;
             }
         }
     } else {
@@ -1357,20 +1194,20 @@ static inline int postmemdma(int slot, int priority, unsigned int source, unsign
     int index;
 
     if (slot == -1) {
-        index = allocdma(snddrv.requests);
-        id = snddrv.requests;
+        index = allocdma(snddrv.nextdma);
+        id = snddrv.nextdma;
         snddrv.dma[index].priority = priority;
-        snddrv.dma[index].sourceaddr = source;
-        snddrv.dma[index].destination = dest;
+        snddrv.dma[index].source = (GameAddr)source;
+        snddrv.dma[index].dest = (GameAddr)dest;
         snddrv.dma[index].length = (length + 31) & ~31;
         snddrv.dma[index].time = sndgs.ticks;
     } else {
         index = slot;
-        id = snddrv.dma[index].vid;
+        id = snddrv.dma[index].id;
     }
     ARQPostRequest(&snddrv.dma[index].request, id, 0, priority, source, dest, (length + 31) & ~31, SNDDRV_dmcallback);
     OSRestoreInterrupts(level);
-    return snddrv.requests++;
+    return snddrv.nextdma++;
 }
 
 int SNDPLATFORM_filteradd(int, SNDFILTERDEF*) {
@@ -1403,9 +1240,9 @@ static inline void repostdma(int id) {
 
     level = OSDisableInterrupts();
     for (j = 0; j < 64; j++) {
-        if (snddrv.dma[j].vid == id) {
+        if (snddrv.dma[j].id == id) {
             ARQRemoveRequest(&snddrv.dma[j].request);
-            postmemdma(j, snddrv.dma[j].priority, snddrv.dma[j].sourceaddr, snddrv.dma[j].destination, snddrv.dma[j].length);
+            postmemdma(j, snddrv.dma[j].priority, snddrv.dma[j].source, snddrv.dma[j].dest, snddrv.dma[j].length);
         }
     }
     OSRestoreInterrupts(level);
@@ -1422,7 +1259,7 @@ int SNDPLATFORM_downloadcomplete(int id) {
 
     level = OSDisableInterrupts();
     for (i = 0; i < 64; i++) {
-        if (snddrv.dma[i].vid != -1 && snddrv.dma[i].vid == id) {
+        if (snddrv.dma[i].id != -1 && snddrv.dma[i].id == id) {
             if (sndgs.ticks - snddrv.dma[i].time > 200) {
                 OSRestoreInterrupts(level);
                 repostdma(id);

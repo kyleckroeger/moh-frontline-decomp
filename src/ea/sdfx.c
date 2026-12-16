@@ -1,14 +1,11 @@
 // Platform effect handling: select or restore the mixer reverb from bus 0's type, and apply a
 // voice's effect send level either as a DSP aux bus level (hardware voices, flag 0x200) or as the
-// software mixer's wet gain (flag 4). sndmix's and snddrv's layouts are not known; their fields are
-// accessed through inferred offsets. _AXVPB is named by the mangled symbols.
+// software mixer's wet gain (flag 4).
+#include "game/SNDDriver.h"
+#include "game/SNDMixer.h"
 #include "game/SNDSystem.h"
 
-struct _AXVPB;
-
 extern "C" {
-extern char sndmix[];
-extern struct SNDDRVVIEW snddrv;
 char fxdefault[0x18] = { /* the default effect settings; layout not known */
     0x46, 0x58, 0x00, 0x00, 0x04, 0x00, 0x00, (char)0xfa, 0x00, 0x64, 0x40, 0x00,
     0x00, 0x46, 0x40, 0x5f, 0x00, 0x31, 0x4c, 0x00, 0x00, 0x22, 0x4c, 0x5f,
@@ -28,8 +25,8 @@ void SNDDRV_setfx(int bus) {
     SNDSYS_entercritical();
     type = sndgs.reverb[0].type;
     if (type == 0) {
-        *(int*)(sndmix + 16) = 0;
-        *(int*)(sndmix + 20) = 0;
+        sndmix.effectInit = 0;
+        sndmix.effect = 0;
         MIX_restorereverb();
     } else {
         void* params;
@@ -42,13 +39,6 @@ void SNDDRV_setfx(int bus) {
     }
     SNDSYS_leavecritical();
 }
-
-struct SNDDRVVIEW {
-    char field0[3708];
-    void (*setfx)(int);
-    char fieldE80[40000];
-    signed char mixerinited;
-};
 
 int SNDPLATFORM_fxinit(int group, int bus) {
     snddrv.setfx = SNDDRV_setfx;
@@ -67,7 +57,7 @@ int SNDPLATFORM_setfxlevel(int voice, int bus) {
         float level = (1.0f / 127.0f) * ((float)entry->outVolume * (float)entry->fxVolume[bus]);
 
         for (i = 0; i < entry->channelCount; i++)
-            SNDDRV_DSPMixerSetAuxBus(*(_AXVPB**)((char*)&snddrv + entry->channels[i] * 48 + 44), level, 1);
+            SNDDRV_DSPMixerSetAuxBus(snddrv.voices[entry->channels[i]].axvoice, level, 1);
     } else if (entry->rendermode & 4) {
         float gain = (1.0f / (127.0f * 32767.0f)) * ((float)entry->outVolume * (float)entry->fxVolume[bus]);
 

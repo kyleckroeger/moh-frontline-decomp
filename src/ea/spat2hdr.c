@@ -1,7 +1,7 @@
 // SNDI_patchtohdr (the whole of spat2hdr.c): converts a tagged patch into a sample format,
 // attributes and description. The three records are cleared and given their defaults (24000 Hz, one
 // channel, type 7, render mode 0x200), then the patch's tags are read: format (rate, channels,
-// type), attribute bytes, four copied data blocks (allocated and copied, with their lengths), up to
+// type), attribute bytes, each channel's time-stretch data (allocated and copied), up to
 // four user-data blocks, the description's sample addresses, a loop table and per-channel pan
 // offsets. Finally, for each channel from the last, the azimuth comes from the sound globals'
 // speaker table plus its offset (no offset in two-channel output on a two-speaker platform), the
@@ -49,21 +49,21 @@ void SNDI_patchtohdr(void* bank, TAGGEDPATCH* patch, SNDSAMPLEFORMAT* format, SN
         else if (info.tag == 159)
             offsets[3] = info.value;
         else if (info.tag == 152) {
-            attr->buffer[0] = SNDMEMI_allocz(info.length);
-            SNDI_memcpy(attr->buffer[0], info.data, info.length);
-            attr->size[0] = info.length;
+            attr->stretch[0] = SNDMEMI_allocz(info.length);
+            SNDI_memcpy(attr->stretch[0], info.data, info.length);
+            attr->stretchSize[0] = info.length;
         } else if (info.tag == 153) {
-            attr->buffer[1] = SNDMEMI_allocz(info.length);
-            SNDI_memcpy(attr->buffer[1], info.data, info.length);
-            attr->size[1] = info.length;
+            attr->stretch[1] = SNDMEMI_allocz(info.length);
+            SNDI_memcpy(attr->stretch[1], info.data, info.length);
+            attr->stretchSize[1] = info.length;
         } else if (info.tag == 154) {
-            attr->buffer[2] = SNDMEMI_allocz(info.length);
-            SNDI_memcpy(attr->buffer[2], info.data, info.length);
-            attr->size[2] = info.length;
+            attr->stretch[2] = SNDMEMI_allocz(info.length);
+            SNDI_memcpy(attr->stretch[2], info.data, info.length);
+            attr->stretchSize[2] = info.length;
         } else if (info.tag == 155) {
-            attr->buffer[3] = SNDMEMI_allocz(info.length);
-            SNDI_memcpy(attr->buffer[3], info.data, info.length);
-            attr->size[3] = info.length;
+            attr->stretch[3] = SNDMEMI_allocz(info.length);
+            SNDI_memcpy(attr->stretch[3], info.data, info.length);
+            attr->stretchSize[3] = info.length;
         } else if (info.tag == 128)
             attr->unknown07 = info.value;
         else if (info.tag == 130)

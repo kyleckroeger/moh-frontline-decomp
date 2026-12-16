@@ -26,10 +26,10 @@ extern "C" int SNDBANK_patchinfo(int bank, int patch, SNDSAMPLEFORMAT* format, S
     SNDSYS_entercritical();
     SNDI_patchtohdr(sndgs.banks[bank].header, tagged, format, attr, desc);
     for (i = 0; i < format->channels; i++) {
-        if (attr->buffer[i]) {
-            SNDMEMI_free(attr->buffer[i]);
-            attr->buffer[i] = 0;
-            attr->size[i] = 0;
+        if (attr->stretch[i]) {
+            SNDMEMI_free(attr->stretch[i]);
+            attr->stretch[i] = 0;
+            attr->stretchSize[i] = 0;
         }
     }
     SNDSYS_leavecritical();

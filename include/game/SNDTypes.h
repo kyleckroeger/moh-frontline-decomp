@@ -44,8 +44,8 @@ struct SNDSAMPLEATTR {
     unsigned short rendermode;       /* 0x200, tag 140 */
     unsigned short unknown0a;
     unsigned short azimuths[4];      /* each channel's */
-    void* buffer[4];                 /* each channel's extra data, allocated (tags 152..155) */
-    int size[4];
+    void* stretch[4];                /* each channel's time-stretch data (stretch.c), allocated (tags 152..155) */
+    int stretchSize[4];
     unsigned char* userdata[4];      /* for the user-data clients (tag 20) */
     int userdatasize[4];
 };

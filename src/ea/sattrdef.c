@@ -18,7 +18,7 @@ extern "C" int SND_attrsetdef(SNDSAMPLEATTR* attr) {
     }
     for (i = 0; i < 4; i++) {
         attr->azimuths[i] = 0;
-        attr->buffer[i] = 0;
+        attr->stretch[i] = 0;
     }
     return 0;
 }

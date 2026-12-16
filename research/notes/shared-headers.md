@@ -4330,3 +4330,16 @@ All 40 users exact, none relabelled. What decided the members:
 
 Left private: smixfx.c's FXMODULEVIEW (it steps the filter records in units of 20 bytes, where sfxrevc.c steps them in bytes: the original
 differs there) and sfxrevc.c's REVERBHEADERVIEW (the version 0 effect file, one user).
+
+### SNDDriver.h, SNDPacketPlayer.h: the driver and the packet player
+
+All users exact. What decided the members:
+
+- A driver voice (48 bytes) had two views, one per group of functions. +0x08 is the sample's ARAM address or -1, +0x0f is set when the AX
+  voice is to be freed at the next tick (SNDDRV_freenextframe counts them down), +0x15 is set whenever there is no AX voice.
+- snddrv.silence, silencePcm and silenceAdpcm are one address in bytes, 16-bit samples and ADPCM nibbles (times 1, /2, *2 at their store).
+- The transfers' +0x34 is sndgs.ticks when they are posted; nextdma is one counter that had four names.
+- The DMA callback's argument is an ARQRequest: the id it reads at +4 is the request's owner.
+- sdfx.c now takes the SDK's include directories, for the driver record's AX types.
+- Tags 152..155 (SNDIPATCHHEADER.stretch, SNDSAMPLEATTR.stretch): the driver hands them to MIX_playinit, which hands them to
+  SFILTER_timestretchinit.
