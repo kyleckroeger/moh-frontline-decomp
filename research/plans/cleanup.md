@@ -68,11 +68,19 @@ unit can place, so it goes with step 1. The rest: evidence in research/notes/uno
 
 - 2026-12-16: dB finished: 2,033 B of initialised data stay from the original. Run 3 (step 4) started: eA docs, eB research/tools proposal.
 
+- 2026-12-16: dD finished: 8 types in src/game still have more than one definition (109 before), 426 placeholder members there (775 before);
+  reasons in shared-headers.md. The port's rename table: research/layout/port-renames-2026-12-16.tsv.
+- 2026-12-16: eA finished: README and docs/ rewritten as current pages. eB's proposal for research/ and tools/ is ready: keep 231 files, move
+  1, remove 1,312 (5.7 MB); scratch/cleanup/eB/proposal.tsv, summary.md, worktrees.tsv. eB also found that the build depended on the
+  checkout's path length; fixed in c14d0d5c. 2a08c63c verified in two clean clones (195 tests OK) and pushed.
+
 ### Next
 
-1. Run 2 (agents' handoffs: scratch/cleanup/NAME/notes.md). Blockers: research/notes/compartment-merge.md, merge-matrix.md, merge-AIObject.md.
-2. Step 4, the final pass: comments in docs/ and src/ that describe the former fragments, the docs, research/, the tools, and the old
-   worktrees under scratch/ (about 80). Removing research/archive needs the maintainer's confirmation first.
+1. **Waits for the maintainer's yes:** the removal list, and separately the local worktrees and branches. Then, in eB's order: tag; take draft
+   handling out of the tools; fix the citations; remove; the log and the plans last.
+2. Source opening comments that still say "a fragment of" their file; research/README.md; line numbers in pc-hazards.md; the leftovers in
+   research/data that units now define.
+3. A last play test of the rebuilt image, then a release tag.
 
 ### Inventory for step 4 (2026-12-16, read-only survey)
 
