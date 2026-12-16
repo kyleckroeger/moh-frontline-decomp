@@ -1,35 +1,6 @@
-// Unpacker for MicroTalk (UTALK) audio streamed through the packet player:
-// fetch packets, decode blocks of 432 samples and copy them out, then return
-// the consumed frames on the next call. UNPACKINITPARAMS and UTALKSTATE are
-// named by the mangled symbols; the state record (UNPACKMTPSTATE, not an
-// original name) and the decoder's first members are inferred from offsets.
-struct UTALKSTATE {
-    unsigned char* data;
-    int field4;
-    int field8;
-    char fieldC[1652];
-};
-
-struct UNPACKINITPARAMS {
-    char field0[28];
-    int voice;
-    int field20[2];
-    int (*getframe)(void*);
-};
-
-struct UNPACKMTPSTATE {
-    int (*unpack)(void*, int, void*, void*, int);
-    char field4[24];
-    unsigned char* packet;
-    int packetlength;
-    int handle;
-    unsigned int consumed;
-    unsigned short position;
-    unsigned short available;
-    UTALKSTATE utalk;
-    float samples[432];
-    unsigned char channel;
-};
+// Unpacker for MicroTalk (UTALK) audio streamed through the packet player: fetch packets, decode
+// blocks of 432 samples and copy them out, then return the consumed frames on the next call.
+#include "game/SNDUnpack.h"
 
 extern "C" {
 void SNDI_memcpy(void*, const void*, int);
@@ -68,9 +39,9 @@ int SFILTER_unpackmtpf(void* data, int count, void* unused, void* output, int ch
                 state->available = 0;
                 initmut((char*)state->packet + 1, &state->utalk);
             } else {
-                state->utalk.field4 = state->packet[1];
-                state->utalk.field8 = 8;
-                state->utalk.data = state->packet + 2;
+                state->utalk.bits = state->packet[1];
+                state->utalk.count = 8;
+                state->utalk.ptr = state->packet + 2;
             }
         }
         if (state->available == 0) {
@@ -82,7 +53,7 @@ int SFILTER_unpackmtpf(void* data, int count, void* unused, void* output, int ch
             n = count;
         if (state->available < n)
             n = state->available;
-        SNDI_memcpy(out, &state->samples[432 - state->available], n * 4);
+        SNDI_memcpy(out, &state->utalk.samples[432 - state->available], n * 4);
         out += n;
         count -= n;
         state->position += n;
@@ -95,7 +66,7 @@ int SFILTER_unpackmtpf(void* data, int count, void* unused, void* output, int ch
 void SFILTER_unpackmtpfinit(void* data, UNPACKINITPARAMS* params) {
     UNPACKMTPSTATE* state = (UNPACKMTPSTATE*)data;
 
-    state->unpack = SFILTER_unpackmtpf;
+    state->process = SFILTER_unpackmtpf;
     state->handle = SNDPKTPLAYI_voicetopackethandle(SNDDRV_getmastervoice(params->voice));
     state->channel = SNDDRV_getsamplechan(params->voice);
     state->packet = 0;

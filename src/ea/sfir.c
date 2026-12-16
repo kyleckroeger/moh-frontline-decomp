@@ -1,11 +1,6 @@
 // FIR coefficient design for the sound filters: a windowed-sinc low-pass,
 // high-pass or band-pass response for the 8-tap symmetric filter.
-struct SNDFIRSTATE {
-    float history[8];
-    float coeffs[5];
-    float low;
-    float high;
-};
+#include "game/SNDFilter.h"
 
 float SNDI_sin(float);
 float SNDI_cos(float);

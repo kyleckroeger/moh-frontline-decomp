@@ -3,31 +3,14 @@
    channel count) is restored through its own callback and freed, then the
    filter list, the six head entries and the head block are cleared and freed
    and the effect lists and the initialised flag are reset. Its file record is
-   not known (the file map only guesses smixc.c), so this unit claims none. The
-   filter, header and list views are inferred.
-*/
-struct MIXFXFILTERVIEW {
-    unsigned char unknown00[4];
-    void (*restore)(MIXFXFILTERVIEW*);
-};
+   not known (the file map only guesses smixc.c), so this unit claims none. */
+#include "game/SNDMixer.h"
 
 int SNDI_getb(void*, int);
 void SNDMEMI_free(void*);
 
-/* inferred view of the fx header: a filter count per output channel count */
-struct MIXFXHEADERVIEW {
-    unsigned char unknown00[8];
-    int filtercount[1];
-};
-
-extern MIXFXHEADERVIEW* pheaderinfo;
-extern int lastoutputchannels;
-extern MIXFXFILTERVIEW** pfilterlist;
-extern void** phead;
-extern void* modlist;
-extern void* conlist;
-extern void* pconhead;
-extern void* plisthead;
+extern unsigned char* modlist;
+extern unsigned char* conlist;
 extern int SNDMIXfxv2inited;
 
 void SNDMIXI_restorefx2() {

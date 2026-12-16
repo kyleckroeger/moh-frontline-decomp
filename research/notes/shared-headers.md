@@ -4309,3 +4309,24 @@ SINT64. SNDStream.h: SNDSTREAMCHANNEL (0x110), SNDSTREAMREQUEST, SSndStreamStatu
 - SINT64 is lo, hi (slinklst.c defines the functions); saemsbnk.c had them swapped, unseen because it only passes the value on.
 - SSndStreamStatus/SSndStrmRequestStatus are the game's mangled names (CSoundStream::GetStatus) for what SNDSTRM_status and
   SNDSTRM_requeststatus fill in; pathxSND.c and saemsstr.c had views of the same records.
+
+### SNDFilter.h, SNDMixer.h, SNDUnpack.h: the software mixer
+
+All 40 users exact, none relabelled. What decided the members:
+
+- SFILTER (28 B): process, restore, in[2], out[2], priority, port. sfilter.c (the chain functions) and the create functions of all ten effect
+  filters set the same seven members. Deriving the states from it gives exactly the sizes in sfxrevc.c's filtersizetable and in the mixer's
+  allocations, so those are written as sizeof. The FIR filters' "cutoff" at +80/+84 are SNDFIRSTATE's low and high (sfir.c), which makes
+  the three states 88 bytes as the table says.
+- port (+0x1a): SFILTER_connect stores the output number in it and every process function hands it to its input's process as the last
+  argument; MIX_playinit stores the channel there.
+- The mixer's scale function is (count, scale, source, destination): smixfx.c loads the buffer argument after the constant, smixer.c fits
+  both orders. mixc's own code doesn't show it (float and integer registers are numbered apart).
+- sndmix.unpackInit/unpackSize hold three entries per format: once, looping, from packets (the sinit*.c files and MIX_playinit agree).
+- UTALKSTATE includes its 432 decoded samples (sdecmut.c); the unpackers had split them off. CEAXABLKDecf ends in a MXAPACKETF, which it
+  had cast its last four members to.
+- The reverb's comb filter was sfxrevc.c's SNDFBENTRYVIEW, smixfx.c's REVERBVIEW and sfxrev.c's REVERBSTATE: the last one's names say what
+  the members do, so they stay.
+
+Left private: smixfx.c's FXMODULEVIEW (it steps the filter records in units of 20 bytes, where sfxrevc.c steps them in bytes: the original
+differs there) and sfxrevc.c's REVERBHEADERVIEW (the version 0 effect file, one user).

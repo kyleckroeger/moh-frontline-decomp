@@ -1,24 +1,10 @@
-// The one-pole (RC) low-pass filter. Field meanings beyond the code are not
-// established.
-struct LPFRCSTATE {
-    int (*process)(void*, int, void*, void*, int);
-    int field04;
-    LPFRCSTATE* input;
-    int field0c;
-    int field10;
-    int field14;
-    unsigned char unknown18[2];
-    unsigned char field1a;
-    unsigned char field1b;
-    float output;
-    float feedback;
-    float gain;
-};
+// The one-pole (RC) low-pass filter.
+#include "game/SNDFilter.h"
 
 int SFILTER_lpfRC(void* filter, int count, void* source, void* destination, int) {
     LPFRCSTATE* state = static_cast<LPFRCSTATE*>(filter);
-    if (state->input) {
-        int result = state->input->process(state->input, count, destination, source, state->field1a);
+    if (state->in[0]) {
+        int result = state->in[0]->process(state->in[0], count, destination, source, state->port);
         if (result <= 0)
             return result;
     }
@@ -32,12 +18,12 @@ int SFILTER_lpfRC(void* filter, int count, void* source, void* destination, int)
 }
 
 int SFILTER_createLPFRC(LPFRCSTATE* state) {
-    state->input = 0;
-    state->field0c = 0;
-    state->field10 = 0;
-    state->field14 = 0;
-    state->field1b = 0;
-    state->field04 = 0;
+    state->in[0] = 0;
+    state->in[1] = 0;
+    state->out[0] = 0;
+    state->out[1] = 0;
+    state->unknown1b = 0;
+    state->restore = 0;
     state->process = SFILTER_lpfRC;
     state->output = 0.0f;
     return 0;

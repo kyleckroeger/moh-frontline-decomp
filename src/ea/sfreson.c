@@ -1,39 +1,13 @@
-/* EA's resonance filter (sfreson.c, the whole file): resonx87 runs the
-   two-pole resonator over the samples (output = coefficient2 * input plus
-   the feedback of the last two outputs, a 1e-20 bias keeping the input out
-   of denormals) when the bandwidth, frequency and rate are usable, and
-   copies the input otherwise. Processing runs an optional source plug-in
-   first (stopping if it produces nothing) and then the resonator over the
-   samples, and creating installs the process function and clears the state
-   and filter history. SFILTER_modifyRESON sets the resonator from the
-   frequency, rate, bandwidth and gain parameters (radius 1 - pi *
-   bandwidth / rate, the two coefficients through SNDI_cos and
-   SNDI_rootof1plusx). The file is compiled with -inline on (no automatic
-   inlining), as SFILTER_reson calls resonx87 out of line. RESONSTATE and
-   the functions are named by the mangled symbols; the state layout and the
-   plug-in view are inferred. */
-struct SFILTERPLUGINVIEW {
-    int (*process)(SFILTERPLUGINVIEW*, int, void*, void*, int);
-};
-
-struct RESONSTATE {
-    int (*filter)(void*, int, void*, void*, int);
-    void (*restore)(void*);
-    SFILTERPLUGINVIEW* plugin;
-    int unknown0c;
-    int unknown10;
-    int unknown14;
-    unsigned char unknown18[2];
-    unsigned char pluginFlags;
-    unsigned char unknown1b;
-    int rate;
-    float frequency;
-    float bandwidth;
-    float radius;
-    float coefficient1;
-    float coefficient2;
-    float history[3];
-};
+/* EA's resonance filter (sfreson.c, the whole file): resonx87 runs the two-pole resonator over the
+   samples (output = coefficient2 * input plus the feedback of the last two outputs, a 1e-20 bias
+   keeping the input out of denormals) when the bandwidth, frequency and rate are usable, and copies
+   the input otherwise. Processing runs the input filter, if any, first (stopping if it produces
+   nothing) and then the resonator over the samples, and creating installs the process function and
+   clears the state and filter history. SFILTER_modifyRESON sets the resonator from the frequency,
+   rate, bandwidth and gain parameters (radius 1 - pi * bandwidth / rate, the two coefficients
+   through SNDI_cos and SNDI_rootof1plusx). The file is compiled with -inline on (no automatic
+   inlining), as SFILTER_reson calls resonx87 out of line. */
+#include "game/SNDFilter.h"
 
 float SNDI_cos(float);
 float SNDI_rootof1plusx(float);
@@ -61,8 +35,8 @@ void resonx87(RESONSTATE* state, int count, void* source, void* destination) {
 int SFILTER_reson(void* p, int count, void* in, void* out, int) {
     RESONSTATE* state = (RESONSTATE*)p;
     int result;
-    if (state->plugin) {
-        result = state->plugin->process(state->plugin, count, out, in, state->pluginFlags);
+    if (state->in[0]) {
+        result = state->in[0]->process(state->in[0], count, out, in, state->port);
         if (result <= 0)
             return result;
     } else {
@@ -73,13 +47,13 @@ int SFILTER_reson(void* p, int count, void* in, void* out, int) {
 }
 
 int SFILTER_createRESON(RESONSTATE* state) {
-    state->plugin = 0;
-    state->unknown0c = 0;
-    state->unknown10 = 0;
-    state->unknown14 = 0;
+    state->in[0] = 0;
+    state->in[1] = 0;
+    state->out[0] = 0;
+    state->out[1] = 0;
     state->unknown1b = 0;
     state->restore = 0;
-    state->filter = SFILTER_reson;
+    state->process = SFILTER_reson;
     state->history[0] = 0.0f;
     state->history[1] = 0.0f;
     state->history[2] = 0.0f;

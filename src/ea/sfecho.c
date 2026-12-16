@@ -1,41 +1,19 @@
-/* The echo filter: SFILTER_echo first runs the chained filter (out to in),
-   then processes the block in runs up to the end of the circular delay
-   buffer, four samples at a time: each output is the delayed sample plus
-   the new delay value times the negated gain, and the delay buffer takes
-   the input plus the delayed sample times the gain (with a 1e-20
-   anti-denormal bias). The run loop is an inline helper that declares its
-   pointers src, dst but assigns dst, src (register order).
-   The echo filter's state functions, the last of the file: restoring frees
-   the delay buffer, creating installs the echo and restore functions and
-   clears the state, and modifying sets the feedback gain from the first
-   parameter (in 1/127 steps), sizes a 16-byte-aligned delay buffer from the
-   other two and clears it (its float constants are entries of the file's
-   .sdata2 pool). ECHOSTATE and the functions are named by the
-   mangled symbols; the state layout is inferred. */
+/* The echo filter: SFILTER_echo first runs the chained filter (out to in), then processes the block
+   in runs up to the end of the circular delay buffer, four samples at a time: each output is the
+   delayed sample plus the new delay value times the negated gain, and the delay buffer takes the
+   input plus the delayed sample times the gain (with a 1e-20 anti-denormal bias). The run loop is
+   an inline helper that declares its pointers src, dst but assigns dst, src (register order). The
+   echo filter's state functions, the last of the file: restoring frees the delay buffer, creating
+   installs the echo and restore functions and clears the state, and modifying sets the feedback
+   gain from the first parameter (in 1/127 steps), sizes a 16-byte-aligned delay buffer from the
+   other two and clears it (its float constants are entries of the file's .sdata2 pool). */
+#include "game/SNDFilter.h"
+
 extern "C" void* memset(void*, int, unsigned long);
 
 void SNDMEMI_free(void*);
 void* SNDMEMI_allocz(int);
 int SNDI_findmult16(int, int);
-
-struct ECHOSTATE;
-struct ECHOSTATE {
-    int (*filter)(void*, int, void*, void*, int);
-    void (*restore)(void*);
-    ECHOSTATE* next;
-    int unknown0c;
-    int unknown10;
-    int unknown14;
-    unsigned char unknown18[2];
-    unsigned char nextMode;
-    unsigned char unknown1b;
-    float* buffer;
-    void* memory;
-    int position;
-    int length;
-    float gain;
-    float negGain;
-};
 
 inline void echoblock(ECHOSTATE* state, float* out, float* in, int n) {
     float* src;
@@ -69,8 +47,8 @@ int SFILTER_echo(void* p, int count, void* in, void* out, int mode) {
     float* src;
     float* dst;
     int remaining;
-    if (state->next) {
-        int result = state->next->filter(state->next, count, out, in, state->nextMode);
+    if (state->in[0]) {
+        int result = state->in[0]->process(state->in[0], count, out, in, state->port);
         if (result <= 0)
             return result;
     }
@@ -102,13 +80,13 @@ void SFILTER_echorestore(void* p) {
 }
 
 int SFILTER_createECHO(ECHOSTATE* state) {
-    state->next = 0;
-    state->unknown0c = 0;
-    state->unknown10 = 0;
-    state->unknown14 = 0;
+    state->in[0] = 0;
+    state->in[1] = 0;
+    state->out[0] = 0;
+    state->out[1] = 0;
     state->unknown1b = 0;
     state->restore = SFILTER_echorestore;
-    state->filter = SFILTER_echo;
+    state->process = SFILTER_echo;
     state->memory = 0;
     state->buffer = 0;
     return 0;

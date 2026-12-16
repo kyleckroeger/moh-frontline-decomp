@@ -1,25 +1,14 @@
-// decodexac and SND::CEAXABLKDecf, the EA-XA block decoder to float samples.
-// decodexac decodes a request's 15-byte blocks (a filter/shift byte and 14
-// bytes of two 4-bit codes) into float samples through the filter
-// coefficients (xafilterf) and the per-shift sample table (xatablef), keeping
-// the last two samples in the request. CEAXABLKDecf: allocation
-// through the CODA hooks, construction, feeding a block of input and decoding,
-// and the decoder state accessors (GetState returns the two previous samples
-// by value, SetState restores them). CEAXABLKDecf, XAFSTATE, MXAPACKETF and
-// decodexac are named by the mangled symbols; the members are inferred from
-// offsets and are not original.
+// decodexac and SND::CEAXABLKDecf, the EA-XA block decoder to float samples. decodexac decodes a
+// request's 15-byte blocks (a filter/shift byte and 14 bytes of two 4-bit codes) into float samples
+// through the filter coefficients (xafilterf) and the per-shift sample table (xatablef), keeping
+// the last two samples in the request. CEAXABLKDecf: allocation through the CODA hooks,
+// construction, feeding a block of input and decoding, and the decoder state accessors (GetState
+// returns the two previous samples by value, SetState restores them).
+#include "game/SNDUnpack.h"
+
 namespace SND {
 extern void* (*CODANew)(unsigned long);
 extern void (*CODADelete)(void*);
-
-/* inferred: a decode request */
-struct MXAPACKETF {
-    int count;
-    float previous;
-    float previous2;
-    unsigned char* in;
-    float* out;
-};
 
 /* The XA ADPCM filter coefficients and the per-shift sample table. */
 float xafilterf[8] = {0.0f, 0.9375f, 1.796875f, 1.53125f, 0.0f, 0.0f, -0.8125f, -0.859375f};
@@ -61,8 +50,8 @@ float xatablef[256] = {
 
 void decodexac(MXAPACKETF* packet) {
     unsigned char* start = packet->in;
-    packet->out[-2] = packet->previous2;
-    packet->out[-1] = packet->previous;
+    packet->out[-2] = packet->state.previous2;
+    packet->out[-1] = packet->state.previous;
     while (packet->count > 0) {
         float* filter;
         int ix;
@@ -86,38 +75,10 @@ void decodexac(MXAPACKETF* packet) {
         }
         packet->in += 14;
     }
-    packet->previous2 = packet->out[-2];
-    packet->previous = packet->out[-1];
+    packet->state.previous2 = packet->out[-2];
+    packet->state.previous = packet->out[-1];
     packet->in = start;
 }
-
-struct XAFSTATE {
-    float previous0;
-    float previous1;
-};
-
-class CEAXABLKDecf {
-public:
-    CEAXABLKDecf();
-    void* operator new(unsigned long);
-    void operator delete(void*);
-    int Feed(void*, int, int);
-    int Decode(float**, int);
-    XAFSTATE GetState();
-    void SetState(XAFSTATE*);
-
-    int field0;
-    int field4;
-    int m_frames;
-    int m_bytes;
-    float* m_read;
-    char field14[16];
-    float m_buffer[28];
-    int m_count;
-    XAFSTATE m_state;
-    void* m_data;
-    float* m_out;
-};
 
 // GetState and SetState follow Decode in their own unit.
 
@@ -132,9 +93,9 @@ void CEAXABLKDecf::operator delete(void* p) {
 CEAXABLKDecf::CEAXABLKDecf() {
     m_bytes = 0;
     m_frames = 0;
-    field4 = 0;
-    m_state.previous0 = 0.0f;
-    m_state.previous1 = 0.0f;
+    m_left = 0;
+    m_packet.state.previous = 0.0f;
+    m_packet.state.previous2 = 0.0f;
 }
 
 int CEAXABLKDecf::Feed(void* data, int bytes, int frames) {
@@ -144,7 +105,7 @@ int CEAXABLKDecf::Feed(void* data, int bytes, int frames) {
         return -1;
     m_frames = frames;
     m_bytes = bytes;
-    m_data = data;
+    m_packet.in = (unsigned char*)data;
     return 0;
 }
 
@@ -156,49 +117,49 @@ int CEAXABLKDecf::Decode(float** out, int count) {
     int remaining;
     int rest;
     int i;
-    m_out = *out;
+    m_packet.out = *out;
     if (!m_frames)
         return 0;
     remaining = wanted < m_frames ? wanted : m_frames;
-    if (field4) {
-        int n = field4 <= remaining ? field4 : remaining;
+    if (m_left) {
+        int n = m_left <= remaining ? m_left : remaining;
         for (i = 0; i < n; i++) {
-            *m_out = *m_read;
-            m_out++;
+            *m_packet.out = *m_read;
+            m_packet.out++;
             m_read++;
         }
         done = n;
         remaining -= n;
         m_frames -= n;
-        field4 -= n;
+        m_left -= n;
     }
     {
         int samples = remaining / 28 * 28;
-        m_count = samples;
-        rest = remaining - m_count;
-        if (m_count > 0) {
-            decodexac((MXAPACKETF*)&m_count);
+        m_packet.count = samples;
+        rest = remaining - m_packet.count;
+        if (m_packet.count > 0) {
+            decodexac(&m_packet);
             done += samples;
             m_frames -= samples;
-            m_data = (char*)m_data + samples / 28 * 15;
+            m_packet.in = m_packet.in + samples / 28 * 15;
         }
     }
     if (rest > 0) {
-        float* save = m_out;
-        m_out = m_buffer;
-        m_count = rest;
-        decodexac((MXAPACKETF*)&m_count);
+        float* save = m_packet.out;
+        m_packet.out = m_buffer;
+        m_packet.count = rest;
+        decodexac(&m_packet);
         m_frames -= rest;
-        m_data = (char*)m_data + 15;
-        m_read = m_out + m_count;
-        field4 = -m_count;
-        m_out -= 28;
+        m_packet.in = m_packet.in + 15;
+        m_read = m_packet.out + m_packet.count;
+        m_left = -m_packet.count;
+        m_packet.out -= 28;
         for (i = 0; i < rest; i++)
-            save[i] = m_out[i];
+            save[i] = m_packet.out[i];
         done += rest;
     }
     if (m_frames <= 0)
-        field4 = 0;
+        m_left = 0;
     return done;
 }
 
@@ -207,12 +168,12 @@ int CEAXABLKDecf::Decode(float** out, int count) {
 XAFSTATE CEAXABLKDecf::GetState() {
     XAFSTATE state;
 
-    state.previous0 = m_state.previous0;
-    state.previous1 = m_state.previous1;
+    state.previous = m_packet.state.previous;
+    state.previous2 = m_packet.state.previous2;
     return state;
 }
 
 void CEAXABLKDecf::SetState(XAFSTATE* state) {
-    m_state = *state;
+    m_packet.state = *state;
 }
 }

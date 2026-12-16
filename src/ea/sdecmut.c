@@ -28,17 +28,7 @@
    values) are named by the symbols; the state's members, the code record's
    members, the bit-reader macro, the inline getbits helper and the locals
    are inferred (names not original). */
-struct UTALKSTATE {
-    unsigned char* ptr;
-    unsigned int bits;
-    int count;
-    int shift;
-    float table[64];
-    float a[12];
-    float b[12];
-    float c[324];       /* history; the pitch lag reads on into samples */
-    float samples[432];
-};
+#include "game/SNDUnpack.h"
 
 struct UTALKCODE {
     int next;

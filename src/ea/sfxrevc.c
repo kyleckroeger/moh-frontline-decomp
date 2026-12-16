@@ -1,37 +1,22 @@
-/* EA's reverb set-up file (sfxrevc.c) from 0x80167c18 to its end.
-   SNDMIXI_initfx sets up a version-2 effect's filters for the chosen
-   output channel count: it allocates each filter (sized by type through
-   filtersizetable), creates it and passes its parameters (16-bit values
-   from the module, some scaled by 256, and the rate scaled by 256), records
-   filters with an output channel in the head table through mapchannel, and
-   connects the filters as the connection list says.
-   SNDMIXI_initfx2 copies a version-2 effect file's header, finds the
-   highest output channel count it has filters for (from the mixer's output
-   count down), walks past the filter modules (each sized by its type
-   through filtermodsizetable) and entries of the lower channel counts to
-   find the module and connection lists of that count, and then runs the
-   effect set-up. findprime returns the first prime at or above a delay
-   length (rate * milliseconds / 1000, at least 3), testing divisors up to
-   the root found by a search. MIX_initreverb restores the reverb, installs
-   the effect callbacks and either hands a version-10 effect file to
-   SNDMIXI_initfx2 or sets up the three groups of filter-bank entries (gains
-   from signed bytes / 127 scaled by (level + 100) / 350, delay lines of a
-   prime length allocated and cleared). MIX_restorereverb clears the
-   mixer's reverb state, restores the second-generation effects when they
-   were initialised, frees the eleven filter-bank buffers and clears the
-   reverb flag. The file is compiled with -inline on (no automatic
-   inlining), as MIX_initreverb calls findprime out of line. The header,
-   module, mixer and filter-bank views are inferred; the effect globals and
-   callbacks belong to sdfx.c. */
-struct MIXFXFILTHEADER;
-
-/* inferred view of a version-2 fx header: a filter count and an entry count
-   per output channel count */
-struct MIXFXHEADERVIEW {
-    unsigned char unknown00[8];
-    int filtercount[6];
-    int entrycount[6];
-};
+/* EA's reverb set-up file (sfxrevc.c) from 0x80167c18 to its end. SNDMIXI_initfx sets up a
+   version-2 effect's filters for the chosen output channel count: it allocates each filter (sized
+   by type through filtersizetable), creates it and passes its parameters (16-bit values from the
+   module, some scaled by 256, and the rate scaled by 256), records filters with an output channel
+   in the head table through mapchannel, and connects the filters as the connection list says.
+   SNDMIXI_initfx2 copies a version-2 effect file's header, finds the highest output channel count
+   it has filters for (from the mixer's output count down), walks past the filter modules (each
+   sized by its type through filtermodsizetable) and entries of the lower channel counts to find the
+   module and connection lists of that count, and then runs the effect set-up. findprime returns the
+   first prime at or above a delay length (rate * milliseconds / 1000, at least 3), testing divisors
+   up to the root found by a search. MIX_initreverb restores the reverb, installs the effect
+   callbacks and either hands a version-10 effect file to SNDMIXI_initfx2 or sets up the three
+   groups of filter-bank entries (gains from signed bytes / 127 scaled by (level + 100) / 350, delay
+   lines of a prime length allocated and cleared). MIX_restorereverb clears the mixer's reverb
+   state, restores the second-generation effects when they were initialised, frees the eleven
+   filter-bank buffers and clears the reverb flag. The file is compiled with -inline on (no
+   automatic inlining), as MIX_initreverb calls findprime out of line. The header views are
+   inferred; the effect globals and callbacks belong to sdfx.c. */
+#include "game/SNDMixer.h"
 
 /* inferred view of a reverb header and its 4-byte filter-bank entries */
 struct REVERBENTRYVIEW {
@@ -49,36 +34,12 @@ struct REVERBHEADERVIEW {
     REVERBENTRYVIEW entries[1];
 };
 
-struct SNDMIXVIEW {
-    unsigned char unknown000[5];
-    unsigned char outputs;
-    unsigned char unknown006[9];
-    unsigned char reverbOn;
-    void* reverb0;
-    void* reverb1;
-    unsigned char unknown018[488];
-};
-
-/* inferred: a 36-byte filter-bank entry (a delay line and its gains) */
-struct SNDFBENTRYVIEW {
-    int position;
-    int length;
-    int length2;
-    int* buffer;
-    float gain;
-    float negativeGain;
-    float state;
-    float mix;
-    float dry;
-};
-
 extern "C" {
-extern SNDMIXVIEW sndmix;
 void SNDI_memcpy(void*, const void*, int);
 void* memset(void*, int, unsigned long);
 void SNDMIXI_fxinit(MIXFXFILTHEADER*);
-void SNDMIXI_fxadd();
-void SNDMIXI_modlapifxadd();
+void SNDMIXI_fxadd(int);
+void SNDMIXI_modlapifxadd(int);
 }
 int SNDI_getb(void*, int);
 void SNDMIXI_initfx(int);
@@ -88,27 +49,15 @@ void SNDMEMI_free(void*);
 extern "C" void MIX_restorereverb();
 
 extern int filtermodsizetable[];
-extern int lastoutputchannels;
-extern int validstructoutputs;
+
 /* The file's zero-initialised data, in the original's order (its .bss and .sbss
    section symbols open at sndfb and modlist). */
-SNDFBENTRYVIEW sndfb[11];
+REVERBSTATE sndfb[11];
 int sndfxnummodules[3];
-MIXFXHEADERVIEW filehead;
+MIXFXFILTHEADER filehead;
 unsigned char* modlist;
 unsigned char* conlist;
 int SNDMIXfxv2inited;
-
-struct SRCSTATE;
-struct LPFRCSTATE;
-struct LPFSTATE;
-struct HPFSTATE;
-struct BPFSTATE;
-struct RESONSTATE;
-struct AMPLFSTATE;
-struct ECHOSTATE;
-struct MIXERSTATE;
-struct SPLITSTATE;
 
 void SFILTER_createSOURCE(SRCSTATE*);
 void SFILTER_createLPFRC(LPFRCSTATE*);
@@ -127,17 +76,12 @@ void SFILTER_createECHO(ECHOSTATE*);
 void SFILTER_modifyECHO(ECHOSTATE*, int*);
 void SFILTER_createMIX(MIXERSTATE*);
 void SFILTER_createSPLIT(SPLITSTATE*);
-extern "C" void SFILTER_connect(void*, void*, unsigned char, unsigned char);
 
-extern MIXFXHEADERVIEW* pheaderinfo;
-extern void** pfilterlist;
-extern void** phead;
-extern unsigned char* plisthead;
-extern unsigned char* pconhead;
 /* The file's initialised data (.data, ahead of its functions' switch table): each
    filter module's state size, and the output channel of each filter per structure
    outputs, mixer outputs and module channel. */
-int filtersizetable[10] = {32, 40, 88, 88, 88, 64, 32, 52, 36, 40};
+int filtersizetable[10] = {sizeof(SRCSTATE), sizeof(LPFRCSTATE), sizeof(LPFSTATE), sizeof(HPFSTATE), sizeof(BPFSTATE),
+                           sizeof(RESONSTATE), sizeof(AMPLFSTATE), sizeof(ECHOSTATE), sizeof(MIXERSTATE), sizeof(SPLITSTATE)};
 
 unsigned char mapchannel[6][6][6] = {
     {{1, 0, 0, 0, 0, 0}, {1, 0, 0, 0, 0, 0}, {1, 0, 0, 0, 0, 0}, {1, 0, 0, 0, 0, 0}, {1, 0, 0, 0, 0, 0}, {1, 0, 0, 0, 0, 0}},
@@ -157,16 +101,16 @@ void SNDMIXI_initfx(int rate) {
     int i;
 
     pheaderinfo = &filehead;
-    phead = (void**)SNDMEMI_allocz(28);
-    memset(phead, 0, 28);
+    phead = (SFILTER**)SNDMEMI_allocz(7 * sizeof(SFILTER*));
+    memset(phead, 0, 7 * sizeof(SFILTER*));
     last = validstructoutputs - 1;
     plisthead = modlist;
     pconhead = conlist;
     count = SNDI_getb(&pheaderinfo->filtercount[last], 4);
-    pfilterlist = (void**)SNDMEMI_allocz(count * 4);
+    pfilterlist = (SFILTER**)SNDMEMI_allocz(count * sizeof(SFILTER*));
     module = plisthead;
     for (i = 0; i < count; i++) {
-        pfilterlist[i] = SNDMEMI_allocz(filtersizetable[*module]);
+        pfilterlist[i] = (SFILTER*)SNDMEMI_allocz(filtersizetable[*module]);
         memset(params, 0, 16);
         switch (*module) {
         case 0:
@@ -259,8 +203,8 @@ void SNDMIXI_initfx2(int which, MIXFXFILTHEADER* header) {
     int last;
 
     SNDMIXfxv2inited = 1;
-    SNDI_memcpy(&filehead, header, 56);
-    p = (unsigned char*)header + 56;
+    SNDI_memcpy(&filehead, header, sizeof(MIXFXFILTHEADER));
+    p = (unsigned char*)header + sizeof(MIXFXFILTHEADER);
     last = sndmix.outputs - 1;
     if (SNDI_getb(&filehead.filtercount[last], 4)) {
         validstructoutputs = sndmix.outputs;
@@ -322,7 +266,7 @@ extern "C" void MIX_initreverb(int rate, MIXFXFILTHEADER* data) {
     REVERBHEADERVIEW* header = (REVERBHEADERVIEW*)data;
     REVERBENTRYVIEW* entries;
     REVERBENTRYVIEW* entry;
-    SNDFBENTRYVIEW* fb;
+    REVERBSTATE* fb;
     int i;
     int group;
     int n;
@@ -330,13 +274,13 @@ extern "C" void MIX_initreverb(int rate, MIXFXFILTHEADER* data) {
     int delay;
 
     MIX_restorereverb();
-    sndmix.reverb0 = (void*)SNDMIXI_fxinit;
+    sndmix.effectInit = SNDMIXI_fxinit;
     if (header->version == 0) {
-        sndmix.reverb1 = (void*)SNDMIXI_fxadd;
+        sndmix.effect = SNDMIXI_fxadd;
     } else if (header->version == 10) {
         SNDMIXI_initfx2(rate, data);
-        sndmix.reverb1 = (void*)SNDMIXI_modlapifxadd;
-        sndmix.reverbOn = 1;
+        sndmix.effect = SNDMIXI_modlapifxadd;
+        sndmix.effects[0] = 1;
         return;
     }
     entries = header->entries;
@@ -346,31 +290,31 @@ extern "C" void MIX_initreverb(int rate, MIXFXFILTHEADER* data) {
         for (i = 0; i < sndfxnummodules[group]; i++) {
             entry = &entries[n];
             fb = &sndfb[n];
-            fb->mix = (float)entry->mix / 127.0f;
-            fb->dry = 1.0f - fb->mix;
-            fb->mix *= (float)(header->level + 100) / 350.0f;
-            fb->dry *= (float)(header->level + 100) / 350.0f;
-            fb->gain = (float)entry->gain / 127.0f;
-            fb->negativeGain = -fb->gain;
+            fb->lowpasscoef = (float)entry->mix / 127.0f;
+            fb->inputcoef = 1.0f - fb->lowpasscoef;
+            fb->lowpasscoef *= (float)(header->level + 100) / 350.0f;
+            fb->inputcoef *= (float)(header->level + 100) / 350.0f;
+            fb->feedback = (float)entry->gain / 127.0f;
+            fb->feedforward = -fb->feedback;
             delay = SNDI_getb(entry->delay, 2);
             length = findprime(rate, delay);
-            fb->buffer = (int*)SNDMEMI_allocz(length * 4);
+            fb->buffer = (float*)SNDMEMI_allocz(length * 4);
             memset(fb->buffer, 0, length * 4);
-            fb->length2 = length;
             fb->length = length;
-            fb->position = 0;
-            fb->state = 0.0f;
+            fb->readpos = length;
+            fb->writepos = 0;
+            fb->lowpass = 0.0f;
             n++;
         }
     }
     SNDMIXI_fxinit(data);
-    sndmix.reverbOn = 2;
+    sndmix.effects[0] = 2;
 }
 
 extern "C" void MIX_restorereverb() {
     int i;
-    sndmix.reverb0 = 0;
-    sndmix.reverb1 = 0;
+    sndmix.effectInit = 0;
+    sndmix.effect = 0;
     if (SNDMIXfxv2inited)
         SNDMIXI_restorefx2();
     for (i = 0; i < 11; i++) {
@@ -379,5 +323,5 @@ extern "C" void MIX_restorereverb() {
             sndfb[i].buffer = 0;
         }
     }
-    sndmix.reverbOn = 0;
+    sndmix.effects[0] = 0;
 }

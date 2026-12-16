@@ -1,20 +1,6 @@
-// The splitter filter: on alternate calls it pulls from its input and keeps a
-// copy, then replays the copy. Field meanings beyond the code are not
-// established.
-struct SPLITSTATE {
-    int (*process)(void*, int, void*, void*, int);
-    void (*restore)(void*);
-    SPLITSTATE* input;
-    int field0c;
-    int field10;
-    int field14;
-    unsigned char unknown18[3];
-    unsigned char field1b;
-    float* buffer;
-    int bufferCount;
-    short replayed;
-    short pull;
-};
+// The splitter filter: on alternate calls it pulls from its input and keeps a copy, then replays
+// the copy.
+#include "game/SNDFilter.h"
 
 void* SNDMEMI_allocz(int);
 void SNDMEMI_free(void*);
@@ -34,7 +20,7 @@ int SFILTER_splitter(void* filter, int count, void* source, void* destination, i
         state->bufferCount = count;
     }
     if (state->pull) {
-        int result = state->input->process(state->input, count, destination, source, 1);
+        int result = state->in[0]->process(state->in[0], count, destination, source, 1);
         if (result <= 0)
             return result;
         SNDI_memcpy(destination, source, bytes);
@@ -54,11 +40,11 @@ void SFILTER_splitrestore(void* filter) {
 }
 
 int SFILTER_createSPLIT(SPLITSTATE* state) {
-    state->input = 0;
-    state->field0c = 0;
-    state->field10 = 0;
-    state->field14 = 0;
-    state->field1b = 0;
+    state->in[0] = 0;
+    state->in[1] = 0;
+    state->out[0] = 0;
+    state->out[1] = 0;
+    state->unknown1b = 0;
     state->restore = SFILTER_splitrestore;
     state->process = SFILTER_splitter;
     state->bufferCount = 0;

@@ -1,36 +1,8 @@
-// Unpacker for 16-bit PCM streamed through the packet player. UNPACKINITPARAMS
-// is named by the mangled symbols; the state record (UNPACKPSTATE, not an
-// original name) has members inferred from offsets. sndmix's sample converter
-// is read through an inferred offset.
-struct UNPACKINITPARAMS {
-    char field0[24];
-    int convert;
-    int voice;
-    int field20[2];
-    int (*getframe)(void*);
-};
-
-struct UNPACKPSTATE {
-    int (*unpack)(void*, int, void*, void*, int);
-    char field4[24];
-    short* packet;
-    int packetlength;
-    int position;
-    int handle;
-    unsigned int consumed;
-    unsigned char convert;
-    unsigned char channel;
-};
-
-typedef void (*CONVERTFUNC)(int, short*, void*);
-
-struct SNDMIXVIEW {
-    char field0[508];
-    CONVERTFUNC convert;
-};
+// Unpacker for 16-bit PCM streamed through the packet player.
+#include "game/SNDMixer.h"
+#include "game/SNDUnpack.h"
 
 extern "C" {
-extern SNDMIXVIEW sndmix;
 void* memset(void*, int, unsigned long);
 }
 void SNDPKTPLAYI_freeframes(int, int, int);
@@ -43,7 +15,7 @@ int SFILTER_unpackpf(void* data, int count, void* unused, void* output, int chan
     UNPACKPSTATE* state = (UNPACKPSTATE*)data;
     float* out = (float*)output;
     int n;
-    SNDMIXVIEW* mix;
+    SNDMIX* mix;
 
     if (state->consumed) {
         SNDPKTPLAYI_freeframes(state->handle, state->channel, state->consumed);
@@ -68,7 +40,7 @@ int SFILTER_unpackpf(void* data, int count, void* unused, void* output, int chan
         if (count < n)
             n = count;
         if (state->convert)
-            mix->convert(n, state->packet + state->position, out);
+            mix->decode16(n, state->packet + state->position, out);
         state->position += n;
         out += n;
         count -= n;
@@ -80,7 +52,7 @@ int SFILTER_unpackpf(void* data, int count, void* unused, void* output, int chan
 void SFILTER_unpackpfinit(void* data, UNPACKINITPARAMS* params) {
     UNPACKPSTATE* state = (UNPACKPSTATE*)data;
 
-    state->unpack = SFILTER_unpackpf;
+    state->process = SFILTER_unpackpf;
     state->handle = SNDPKTPLAYI_voicetopackethandle(SNDDRV_getmastervoice(params->voice));
     state->channel = SNDDRV_getsamplechan(params->voice);
     state->packet = 0;

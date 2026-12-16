@@ -1,116 +1,19 @@
-// smixer.c: the software mixer.
-//
-// MIX_create takes the mixer's options, allocates the aligned work and mix buffers and the voice records and gives
-// every output a float-to-integer stage; MIX_destroy frees them. MIX_reset installs the plain mixing and decoding
-// routines. MIX_playinit prepares a voice: it picks the unpacker for the sample format and the mode (its state goes on
-// the voice's filter chain with priority 240) and adds a time-stretch stage (priority 200) when one is given; MIX_play
-// starts it and MIX_stop frees its filters, adding what it last put out to the totals that fade out.
-// MIX_audioslice mixes one slice: it fades out those totals (MIXI_interpolateto0), clears the mix buffers, runs every
-// playing voice's filter chain into the work buffer, adds the result to each output and to the effect send, and runs the
-// outputs' filter chains into the caller's buffers. A voice whose gains were set (SNDMIX_setdrygain, SNDMIX_setwetgain)
-// first plays a block of 16 samples that moves from the old gains to the new ones (SNDMIXI_volramp,
-// MIXI_interpolatemix). SNDI_New and SNDI_Delete are the allocation hooks of the coda library.
-//
-// The functions, the globals, SNDMIXVOICE and FT24_32STATE are named by the symbols. The other types, all members and
-// the meaning of the arguments are inferred.
+// smixer.c: the software mixer. MIX_create takes the mixer's options, allocates the aligned work
+// and mix buffers and the voice records and gives every output a float-to-integer stage;
+// MIX_destroy frees them. MIX_reset installs the plain mixing and decoding routines. MIX_playinit
+// prepares a voice: it picks the unpacker for the sample format and for memory or packets (its
+// state goes on the voice's filter chain with priority 240) and adds a time-stretch stage (priority
+// 200) when one is given; MIX_play starts it and MIX_stop frees its filters, adding what it last
+// put out to the totals that fade out. MIX_audioslice mixes one slice: it fades out those totals
+// (MIXI_interpolateto0), clears the mix buffers, runs every playing voice's filter chain into the
+// work buffer, adds the result to each output and to the effect send, and runs the outputs' filter
+// chains into the caller's buffers. A voice whose gains were set (SNDMIX_setdrygain,
+// SNDMIX_setwetgain) first plays a block of 16 samples that moves from the old gains to the new
+// ones (SNDMIXI_volramp, MIXI_interpolatemix). SNDI_New and SNDI_Delete are the allocation hooks of
+// the coda library. The meaning of the arguments is inferred.
+#include "game/SNDMixer.h"
 #include "game/SNDSystem.h"
-
-enum { MIX_OUTPUTS = 4, MIX_SENDS = 1 };
-
-struct FT24_32STATE;
-struct TIMESTRETCHSTATE;
-
-/* inferred: the parameters handed to an unpacker's init function */
-struct SNDUNPACKPARAMS {
-    int value00;
-    int value04;
-    int value08;
-    int value0c;
-    int value10;
-    int value14;
-    int value18;
-    int channel;
-    int value20;
-    int result;
-};
-
-/* inferred: the header of a filter stage (sfilter.c), which a filter's own state follows */
-struct SFILTER {
-    int (*process)(SFILTER*, int, void*, void*, int);
-    void (*release)(SFILTER*);
-    SFILTER* next;
-    unsigned char unknown0c[12];
-    unsigned short priority;
-    unsigned char value1a;
-};
-
-/* a float-to-integer stage (named by SFILTER_ft24_32init's symbol) */
-struct FT24_32STATE : SFILTER {};
-
-/* a voice (80 bytes) */
-struct SNDMIXVOICE {
-    unsigned char state;                    // 1 ready, 2 playing
-    signed char dirty;                      // a gain was set
-    unsigned char unknown02[2];
-    float dry[MIX_OUTPUTS];                 // +0x04 the current gains
-    float targetDry[MIX_OUTPUTS];           // +0x14 the gains as set
-    float wet[MIX_SENDS];                   // +0x24
-    float targetWet[MIX_SENDS];             // +0x28
-    float last;                             // +0x2c the last sample mixed
-    SFILTER* filters;                       // +0x30
-    int value34;
-    SFILTER* unpack;                        // +0x38
-    SFILTER* stretch;
-    int value40;
-    unsigned char unknown44[4];
-    int value48;
-    int value4c;
-};
-
-/* inferred: the creation options */
-struct SNDMIXOPTS {
-    unsigned int value00;
-    unsigned char voices;
-    unsigned char outputs;
-    unsigned char value06;
-    unsigned char value07;
-    void (*stop)(int);
-};
-
-/* inferred: the mixer's state */
-struct SNDMIX {
-    unsigned int value00;
-    unsigned char voiceCount;
-    unsigned char outputs;
-    unsigned char value06;
-    unsigned char value07;
-    void (*stop)(int);                      // +0x08 called when a voice ends
-    short frameSamples;                     // +0x0c
-    unsigned char unknown0e;
-    signed char effects[MIX_SENDS];         // +0x0f the send's mode; 0: none
-    unsigned char unknown10[4];
-    void (*post)(int);                      // +0x14 called before the outputs' filters run
-    void (*unpackInit[33])(SFILTER*, SNDUNPACKPARAMS*);  // +0x18
-    int unpackSize[33];                     // +0x9c
-    void* work[2];                          // +0x120
-    float* alignedWork[2];
-    void* mix[MIX_OUTPUTS];                 // +0x130
-    float* alignedMix[MIX_OUTPUTS];
-    float dryTotal[MIX_OUTPUTS];            // +0x150 what the stopped voices put out last
-    float wetTotal[MIX_SENDS];
-    SFILTER* filters[MIX_OUTPUTS];          // +0x164
-    SFILTER* effectFilters[MIX_OUTPUTS];
-    FT24_32STATE ft[MIX_OUTPUTS];           // +0x184
-    SNDMIXVOICE* voices;                    // +0x1f4
-    void (*scalemix)(int, float*, float*, float);
-    void (*decode16)(void);                 // +0x1fc
-};
-
-/* inferred: the effect send's buffer and its idle counter (smixfx.c) */
-struct SNDFX {
-    float samples[480];
-    int idle;
-};
+#include "game/SNDUnpack.h"
 
 namespace SND {
 void CODASetNew(void* (*)(unsigned long));
@@ -123,15 +26,13 @@ void SFILTER_ft24_32init(FT24_32STATE*);
 void SFILTER_timestretchinit(TIMESTRETCHSTATE*, unsigned char*, int);
 
 extern "C" {
-extern SNDFX sndfx;
 void SNDSYS_entercritical(void);
 void SNDSYS_leavecritical(void);
 void MIXI_initunpack16(void);
 void MIXI_initunpackxa(void);
 void MIXI_initunpackmt(void);
-void SFILTER_add(SFILTER**, SFILTER*);
-void mixc(int, float*, float*, float);
-void decode16x87(void);
+void mixc(int, float, float*, float*);
+void decode16x87(int, short*, float*);
 void* memset(void*, int, unsigned long);
 
 void MIX_reset(void);
@@ -203,10 +104,10 @@ int SNDMIXI_volramp(SNDMIXVOICE* voice) {
     m = &sndmix;
     if (m->effects[0]) {
         if (voice->wet[0] != voice->targetWet[0]) {
-            MIXI_interpolatemix(voice->wet[0], voice->targetWet[0], sndmix.alignedWork[1], sndfx.samples);
+            MIXI_interpolatemix(voice->wet[0], voice->targetWet[0], sndmix.alignedWork[1], sndfx.samples[0]);
             voice->wet[0] = voice->targetWet[0];
         } else if (0.0f != voice->targetWet[0]) {
-            m->scalemix(16, sndmix.alignedWork[1], sndfx.samples, voice->targetWet[0]);
+            m->scalemix(16, voice->targetWet[0], sndmix.alignedWork[1], sndfx.samples[0]);
         }
     }
     for (int i = 0; i < sndmix.outputs; i++) {
@@ -214,7 +115,7 @@ int SNDMIXI_volramp(SNDMIXVOICE* voice) {
             MIXI_interpolatemix(voice->dry[i], voice->targetDry[i], sndmix.alignedWork[1], m->alignedMix[i]);
             voice->dry[i] = voice->targetDry[i];
         } else if (0.0f != voice->targetDry[i]) {
-            m->scalemix(16, sndmix.alignedWork[1], m->alignedMix[i], voice->targetDry[i]);
+            m->scalemix(16, voice->targetDry[i], sndmix.alignedWork[1], m->alignedMix[i]);
         }
     }
     return 16;
@@ -234,11 +135,11 @@ extern "C" void MIX_create(SNDMIXOPTS* opts) {
     SND::CODASetNew(SNDI_New);
     SND::CODASetDelete(SNDI_Delete);
     sndmix.effects[0] = 0;
-    sndmix.value00 = opts->value00;
+    sndmix.rate = opts->rate;
     sndmix.voiceCount = opts->voices;
     sndmix.outputs = opts->outputs;
-    sndmix.value06 = opts->value06;
-    sndmix.value07 = opts->value07;
+    sndmix.unknown06 = opts->unknown06;
+    sndmix.unknown07 = opts->unknown07;
     sndmix.stop = opts->stop;
     SNDSYS_entercritical();
     for (i = 0; i < 2; i++) {
@@ -301,27 +202,27 @@ extern "C" void MIX_reset(void) {
     sndmix.frameSamples = 320;
 }
 
-extern "C" void MIX_playinit(int index, int format, int mode, int value3, int value4, unsigned char* stretch,
-                             int value6, int value7, int value8, int value9, int, int, int value12) {
+extern "C" void MIX_playinit(int index, int format, int memory, void* data, int unknown04, unsigned char* stretch,
+                             int channels, int length, int loopstart, int loopend, int, int, int port) {
     SNDMIXVOICE* voice = &sndmix.voices[index];
-    SNDUNPACKPARAMS params;
+    UNPACKINITPARAMS params;
     int unpack;
 
     voice->filters = 0;
     voice->unpack = 0;
-    voice->value40 = 0;
-    voice->value48 = 0;
-    voice->value4c = 0;
+    voice->resample = 0;
+    voice->lowpass = 0;
+    voice->highpass = 0;
     voice->stretch = 0;
-    params.value18 = 1;
-    params.result = 0;
+    params.convert = 1;
+    params.getframe = 0;
     unpack = 0;
     if (format == 8)
         unpack = 3;
     else if (format == 7)
         unpack = 3;
     else if (format == 9) {
-        params.value18 = 0;
+        params.convert = 0;
         unpack = 0;
     } else if (format == 10)
         unpack = 6;
@@ -335,36 +236,36 @@ extern "C" void MIX_playinit(int index, int format, int mode, int value3, int va
         unpack = 18;
     else if (format == 64)
         unpack = 21;
-    if (mode == 1) {
-        if (value9 > 0)
+    if (memory == 1) {
+        if (loopend > 0)
             unpack += 1;
-    } else if (mode == 0) {
+    } else if (memory == 0) {
         unpack += 2;
     }
     if (sndmix.unpackInit[unpack]) {
         voice->unpack = (SFILTER*)SNDMEMI_allocz(sndmix.unpackSize[unpack]);
-        params.value00 = value3;
-        params.value04 = value4;
-        params.value08 = value6;
-        params.value0c = value7;
-        params.value10 = value8;
-        params.value14 = value9;
-        params.channel = index;
-        params.value20 = sndgs.highQuality;
-        voice->unpack->release = 0;
+        params.data = data;
+        params.unknown04 = unknown04;
+        params.channels = channels;
+        params.length = length;
+        params.loopstart = loopstart;
+        params.loopend = loopend;
+        params.voice = index;
+        params.highQuality = sndgs.highQuality;
+        voice->unpack->restore = 0;
         voice->unpack->priority = 240;
-        voice->unpack->value1a = value12;
+        voice->unpack->port = port;
         sndmix.unpackInit[unpack](voice->unpack, &params);
-        voice->value34 = params.result;
+        voice->getframe = params.getframe;
         SFILTER_add(&voice->filters, voice->unpack);
     }
     if (stretch) {
-        if (mode)
+        if (memory)
             index = -1;
-        voice->stretch = (SFILTER*)SNDMEMI_allocz(6184);
-        voice->stretch->release = 0;
+        voice->stretch = (TIMESTRETCHSTATE*)SNDMEMI_allocz(sizeof(TIMESTRETCHSTATE));
+        voice->stretch->restore = 0;
         voice->stretch->priority = 200;
-        SFILTER_timestretchinit((TIMESTRETCHSTATE*)voice->stretch, stretch, index);
+        SFILTER_timestretchinit(voice->stretch, stretch, index);
         SFILTER_add(&voice->filters, voice->stretch);
     }
     voice->state = 1;
@@ -391,9 +292,9 @@ extern "C" void MIX_stop(int index) {
     for (i = 0; i < sndmix.outputs; i++)
         sndmix.dryTotal[i] += voice->dry[i] * voice->last;
     do {
-        if (voice->filters->release)
-            voice->filters->release(voice->filters);
-        next = voice->filters->next;
+        if (voice->filters->restore)
+            voice->filters->restore(voice->filters);
+        next = voice->filters->in[0];
         SNDMEMI_free(voice->filters);
         voice->filters = next;
     } while (next);
@@ -425,7 +326,7 @@ extern "C" void MIX_audioslice(float** out, int samples) {
     /* the original loops over the sends although there is only one */
     for (i = 0; i < 1; i++) {
         if (sndmix.effects[0] && sndmix.wetTotal[i] != 0.0f)
-            MIXI_interpolateto0(&sndmix.wetTotal[i], sndfx.samples);
+            MIXI_interpolateto0(&sndmix.wetTotal[i], sndfx.samples[0]);
     }
     for (i = 0; i < sndmix.outputs; i++) {
         memset(sndmix.alignedMix[i], 0, samples * 4);
@@ -458,17 +359,17 @@ extern "C" void MIX_audioslice(float** out, int samples) {
         voice->last = sndmix.alignedWork[1][count - 1];
         for (i = 0; i < sndmix.outputs; i++) {
             if (voice->targetDry[i])
-                sndmix.scalemix(count, sndmix.alignedWork[1], sndmix.alignedMix[i] + ramp, voice->targetDry[i]);
+                sndmix.scalemix(count, voice->targetDry[i], sndmix.alignedWork[1], sndmix.alignedMix[i] + ramp);
         }
         for (i = 0; i < 1; i++) {
             if (sndmix.effects[0] && voice->targetWet[i]) {
-                sndmix.scalemix(count, sndmix.alignedWork[1], sndfx.samples + ramp, voice->targetWet[i]);
+                sndmix.scalemix(count, voice->targetWet[i], sndmix.alignedWork[1], sndfx.samples[0] + ramp);
                 sndfx.idle = 0;
             }
         }
     }
-    if (sndmix.post)
-        sndmix.post(samples);
+    if (sndmix.effect)
+        sndmix.effect(samples);
     for (i = 0; i < sndmix.outputs; i++) {
         if (sndmix.effectFilters[i]) {
             sndmix.effectFilters[i]->process(sndmix.effectFilters[i], samples, sndmix.alignedMix[i], sndmix.alignedWork[0], 0);

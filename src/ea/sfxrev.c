@@ -1,18 +1,6 @@
-// MIXI_reverbblock: one comb filter stage of the mixer reverb, with a
-// one-pole low-pass in the feedback path. The 1e-30 offset keeps the filter
-// out of denormals. The state record's members are inferred from offsets and
-// are not original.
-struct REVERBSTATE {
-    int writepos;
-    int readpos;
-    int field8;
-    float* buffer;
-    float feedback;
-    float feedforward;
-    float lowpass;
-    float lowpasscoef;
-    float inputcoef;
-};
+// MIXI_reverbblock: one comb filter stage of the mixer reverb, with a one-pole low-pass in the
+// feedback path. The 1e-30 offset keeps the filter out of denormals.
+#include "game/SNDMixer.h"
 
 extern "C" void MIXI_reverbblock(REVERBSTATE* state, int count, float* source, float* dest) {
     float* write = state->buffer + state->writepos;
