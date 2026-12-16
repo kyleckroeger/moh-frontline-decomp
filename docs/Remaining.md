@@ -247,6 +247,10 @@ gives the original's code with the file's one handle check.
 - (q1) Accepted: the inferred linker-stripped functions in anim_callback.cpp (`TurnTowardTarget`), explosion.cpp (`IsAbove`),
   box.cpp (`SegmentBoxSqrDistance`) and proxtrig.cpp (`IsPointInLightVolume`). Declined: one each for path.c, AISplinePath.cpp and
   AIObject.cpp, where only constants are known and the content would be invented. Those constants stay taken from the original.
+  Under the same ruling (coordinator's reading, 2026-12-16), accepted because each holds code its live caller runs, with the constant
+  order as evidence: ObjectSpeed (soundschedule), BlendValues (skelblend), FadeFrom (lightvolman_volumes), `CCollision::Reset`,
+  `CCamera::UpdateProjection`, TopMessageY (pumhandler), ClearScreen (dvdStatus_base), AngleTolerance (plane_ctor), interpolate
+  (sdecmut), ResetFontScale (ConfigGC). Declined, as invented content: one each for Pause.cpp and animskinned.cpp.
 - (q2) Accepted: used named locals that keep a function a call (AIFilter.cpp's two UpdateFromGameObject, ShellMenu.cpp,
   bsbifunc.cpp), under the named-copy rule above.
 - (q3) Accepted for compartment.cpp only, as a last resort if it can't be one unit: two manifests that share one source file.

@@ -284,7 +284,7 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
      A function that then gets expanded although the original calls it has too few statements: declare its locals first, assign after.
   4. A weak class's type-record order follows the order its inline members are emitted in (skybox: CRenderBin::IsUsed inline).
 
-  End: .data 135 B, .rodata 513, .sdata2 1,475, .sdata and .sbss 0 (2,123 B).
+  End: .data 135, .rodata 513, .sdata2 1,385, every other section 0 (2,033 B).
 
   **What stays taken from the original, and why:**
   - player.cpp .sdata2 (475 B): EjectCasing, as an ordinary function, explains -0.5, 0.01668 and 2.0. But 5.0 (@2756) and 0.5, 3.0, 0.5f, 2.5
@@ -297,6 +297,8 @@ slots). Check the code is unchanged (cmp.sh), then `port_unit.py --like` and `on
     functions (memory card and progressive-scan screens; a reset function and the option parser; ARAM_free).
   - projectilebullet.cpp .sdata2 (88 B): a 1.0f 49 labels before Link's 0.0f, from an unknown function between the destructor and Link.
   - Pause.cpp .sdata2 (58 B): DrawObjectives as an ordinary function explains 56.0; an unsigned conversion after it belongs to an unknown function.
+    Final: a helper for it was declined 2026-12-16 (invented content).
   - bullet.cpp .sdata2 (16 B): we compile a 1.0f between the others, from ISceneNode's inline direction getters, which the original lacks.
   - animskinned.cpp .sdata2 (8 B): a dropped helper cleared a vector; BindSkeleton and UpdateAnimation both fit as its user.
+    Final: declined 2026-12-16 (invented content).
   - path.c (49), AISplinePath.cpp (68), AIObject.cpp (328): an invented function each, declined 2026-12-16. matrix.cpp (72): agent dA.
