@@ -37,7 +37,7 @@
     "include/dolphin-sdk/libc",
     "include"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "source_root": "src/game",
   "sections": [
     {
@@ -87,6 +87,12 @@
       "address": "0x8034ebb0",
       "size": 14,
       "type": 8
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x803509a8",
+      "size": 96,
+      "type": 1
     }
   ],
   "functions": [
@@ -262,7 +268,9 @@
     "strncpy": "0x8013fffc"
   },
   "undefined_in_discarded_code": [],
-  "discarded_functions": [],
+  "discarded_functions": [
+    "TopMessageY__Fv"
+  ],
   "upstream": {},
   "local_externals": [],
   "discarded_local_functions": [],
@@ -271,130 +279,5 @@
     "g_bInMultiplayerMode"
   ],
   "original_file": "pumhandler.cpp",
-  "original_file_index": 7152,
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 4,
-      "address": "0x803509a8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 4,
-      "size": 4,
-      "address": "0x803509ac"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 4,
-      "address": "0x803509b0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 16,
-      "size": 8,
-      "address": "0x803509b8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 24,
-      "size": 4,
-      "address": "0x803509c0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 28,
-      "size": 4,
-      "address": "0x803509c4"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 32,
-      "size": 4,
-      "address": "0x803509cc"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 36,
-      "size": 4,
-      "address": "0x803509d0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 40,
-      "size": 4,
-      "address": "0x803509d4"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 44,
-      "size": 4,
-      "address": "0x803509d8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 48,
-      "size": 4,
-      "address": "0x803509dc"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 52,
-      "size": 4,
-      "address": "0x803509c8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 56,
-      "size": 4,
-      "address": "0x803509e0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 64,
-      "size": 8,
-      "address": "0x803509e8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 72,
-      "size": 4,
-      "address": "0x803509f0"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 76,
-      "size": 4,
-      "address": "0x803509f4"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 80,
-      "size": 4,
-      "address": "0x803509f8"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 84,
-      "size": 4,
-      "address": "0x803509fc"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 88,
-      "size": 4,
-      "address": "0x80350a00"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 92,
-      "size": 4,
-      "address": "0x80350a04"
-    }
-  ]
+  "original_file_index": 7152
 }

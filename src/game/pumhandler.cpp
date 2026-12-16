@@ -19,9 +19,7 @@
 // QueuedSubtitle's constructor sets its colour bytes in its body (a CColor initialiser takes
 // the colour's address and keeps the temporary's times on the stack in the initialiser);
 // UpdateSubtitles passes the colour by value to a small inline (ShowSubtitle, inferred), which
-// gives the original's word copy of it. 12.0f has its own .sdata2 label between UpdateSubtitles'
-// and PromptUserMessage's extab labels (probably a function the original linker removed), so .sdata2 is
-// pooled.
+// gives the original's word copy of it.
 #include "game/LevelFileContents.h"
 extern "C" unsigned long strlen(const char*);
 extern "C" char* strchr(const char*, int);
@@ -401,6 +399,8 @@ void PopUpMessageHandler::PopUpMessageHandler_Loop() {
     }
 }
 
+float TopMessageY();
+
 void PopUpMessageHandler::AddPopUpMessage(char* text, unsigned char placement, unsigned short x, unsigned short y,
                                           unsigned char property, unsigned char time, unsigned char size,
                                           unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
@@ -464,13 +464,13 @@ void PopUpMessageHandler::AddPopUpMessage(char* text, unsigned char placement, u
             message->Set_screenLocs(x, y);
             break;
         case 4:
-            message->Set_screenLocs(320, 12.0f * g_screen.m_heightScale);
-            message->Set_top(12.0f * g_screen.m_heightScale);
+            message->Set_screenLocs(320, TopMessageY());
+            message->Set_top(TopMessageY());
             message->Set_bottom(88.0f * g_screen.m_heightScale);
             message->Set_placement(4);
             break;
         default:
-            message->Set_screenLocs(320, 12.0f * g_screen.m_heightScale);
+            message->Set_screenLocs(320, TopMessageY());
             break;
         }
         switch (property) {
@@ -516,6 +516,12 @@ static inline void ShowSubtitle(PopUpMessageHandler* handler, char* text, unsign
                                 unsigned char time, CColor color) {
     handler->AddPopUpMessage(text, 1, x, y, 1, time, 22, color.r, color.g, color.b, color.a);
 }
+// Inferred: where the messages at the top of the screen start. AddPopUpMessage expands it; its constants stand
+// in the original's .sdata2 where this function was compiled before the linker dropped it.
+float TopMessageY() {
+    return 12.0f * g_screen.m_heightScale;
+}
+
 void UpdateSubtitles(float elapsed) {
     if (!g_subtitle_queue_initialized) {
         g_subtitle_queue.reserve(20, "Subtitle queue");

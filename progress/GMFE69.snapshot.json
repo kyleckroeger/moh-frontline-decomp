@@ -467,7 +467,7 @@
     "src/game/propdat.cpp": "3838e180eed7e061c72ce84e48282fd45dcb3defba8eb101d74468c5890b90a8",
     "src/game/proxtrig.cpp": "7d772a7f358f39d2c5c6b6deb86a2ac6fd8a5385ccf0155b37adeec87f95acc7",
     "src/game/publisher.cpp": "e2c2b6446968397f00afa71b5bbbfa97f70864ff933ae0e5d8e60c6498e5cadc",
-    "src/game/pumhandler.cpp": "506e62f6cad637baf6f49984f3866bcf06af8e5c72e7e0c025487d2667e901f8",
+    "src/game/pumhandler.cpp": "b51f34c99d37f8ef83ad4949b6481d18fad7c5599129e4843d2752742f2ea837",
     "src/game/quaternion.cpp": "b9f6b0e9094472d7808febb2cc7d819887c3b658792b42ba811fb3b9a903fa6d",
     "src/game/rcmp_main.cpp": "a148cb0b9e0dccd8f4bac019f63704e5f463d48bab085a70dae3a1162e35e2f7",
     "src/game/rcmp_main_block.h": "86b0d7bad76a670b3e5800c5b2d9d2f351eca22e90a5347476fb4698cbb7c7d7",
@@ -1542,7 +1542,7 @@
     "config/GMFE69/proxtrig.json": "2c57dd75e22b9dcd58f048819e7eca31450c0d17ce8b08effb333b631a7f3785",
     "config/GMFE69/ptmf.json": "b261bfb2316a4aae28596c05a3ae448164b71e7fc35a597b7f09e1115a699973",
     "config/GMFE69/publisher.json": "e13b6dee5c9dcfa256c1e0f959424cf832304f1ec43fc463661074e14eddb75f",
-    "config/GMFE69/pumhandler.json": "bf56712789f263bf04496fe489fb4cbcbea7e8d29c0ff174336ee02a5d623b1c",
+    "config/GMFE69/pumhandler.json": "bc2a7cc996ce1c89cc6385d4db628219ac853b2c87190fc1dd6168faaea56fbb",
     "config/GMFE69/qsort.json": "277ba29abda5c2279b4e2863c6a9b8fbe0b1f4f180473d48b6a194e2e91b7498",
     "config/GMFE69/quaternion.json": "01c509cb987245f218d793dcb18c0aaaf83e2159ccbacb8437e8fbd3538a4b89",
     "config/GMFE69/rand.json": "958d1564ced02e430faca2258c920c5b7f36bd3ba70f168d2cbb54dace181f59",
@@ -20450,10 +20450,12 @@
         "-fp_contract",
         "on"
       ],
-      "strip_unused": false,
-      "discarded_functions": [],
-      "object_sha256": "c39d439806b9c79e8f59abd591af28d9ecafce9ca0e8a5fef9b0d7ff39c386d1",
-      "linked_sha256": "fd73bef541f63fffb45dc97f1e73a7d8001ce4c5969a3e45bec82c1c3e02666e"
+      "strip_unused": true,
+      "discarded_functions": [
+        "TopMessageY__Fv"
+      ],
+      "object_sha256": "98e065fb45aaf95e5b5368d2043a7084f560459d3868e95f3db6582095279a8f",
+      "linked_sha256": "65a903ef15a876b038f18b67e2e675423d0ef62788a0e43e0036e713ad7922ac"
     },
     {
       "id": "saems",
