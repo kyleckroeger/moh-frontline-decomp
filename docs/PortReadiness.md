@@ -763,6 +763,8 @@ The port's source-list generator needs one generated file, not a crawl of the re
 - The current hand-off list for the port session is
   `research/plans/port-handoff-2026-12-07.md` (its "Afternoon update" section lists what changed since
   the morning).
+- Renames for the port when it takes the headers of the 2026-12-14 merges: `CDMeshVertexRecord` is now `CDMeshListRecord` (it is a
+  display-list record; the port's loader uses the old name), and `CCDBTriangle`'s array `m_vertices` is now `m_v0`, `m_v1`, `m_v2`.
 
 ## Order of work
 
@@ -786,5 +788,3 @@ Step 4 fills gaps between these and stays in port order.
 Compiling this source for PC is the port's job, in its own repository. Here, a PC
 compiler (clang, installed in WSL on 2026-11-09) may only check the decomp's own source,
 for example that every file declares a class with the same layout (step 3.1).
-- Renames for the port when it takes the headers of the 2026-12-14 merges: `CDMeshVertexRecord` is now `CDMeshListRecord` (it is a
-  display-list record; the port's loader uses the old name), and `CCDBTriangle`'s array `m_vertices` is now `m_v0`, `m_v1`, `m_v2`.
