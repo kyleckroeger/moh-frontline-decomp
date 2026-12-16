@@ -5,9 +5,8 @@
 // symbols), so they are defined __declspec(weak). The names come from the
 // mangled symbols; the result types (a volume pointer and bool) are inferred,
 // and the visitor's table lists its destructor and a pure Visit. The virtuals
-// are declared in table order. Defining IVolume's destructor out of line makes
-// it the key function, so the compiler emits a global copy of the weak
-// original table: both tables are weak duplicates, linked to the originals.
+// are declared in table order. RTTI is on: the file has both tables' first
+// copies in the image, with their type records and names.
 class ISceneNode;
 
 namespace dwi {

@@ -25,7 +25,7 @@
     "inline_max_total_size(6300)",
     "-nosyspath",
     "-RTTI",
-    "off",
+    "on",
     "-str",
     "reuse,readonly",
     "-use_lmw_stmw",
@@ -37,7 +37,7 @@
     "include/dolphin-sdk/libc",
     "include"
   ],
-  "strip_unused": true,
+  "strip_unused": false,
   "source_root": "src/game",
   "sections": [
     {
@@ -56,6 +56,30 @@
       "name": "extabindex",
       "address": "0x80010190",
       "size": 24,
+      "type": 1
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8016e500",
+      "size": 26,
+      "type": 1
+    },
+    {
+      "name": ".data",
+      "address": "0x80181e28",
+      "size": 92,
+      "type": 1
+    },
+    {
+      "name": ".sdata",
+      "address": "0x8034d9c8",
+      "size": 16,
+      "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x8034f5f0",
+      "size": 8,
       "type": 1
     }
   ],
@@ -170,9 +194,7 @@
     }
   ],
   "externals": {
-    "__dl__FPv": "0x8001ca2c",
-    "__vt__7IVolume": "0x80181e28",
-    "__vt__Q23dwi22IVisitor<10ISceneNode>": "0x80181e74"
+    "__dl__FPv": "0x8001ca2c"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -181,12 +203,5 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "volume_query_test.cpp",
-  "original_file_index": 261,
-  "stripped_sections": [
-    ".data"
-  ],
-  "weak_duplicates": [
-    "__vt__7IVolume",
-    "__vt__Q23dwi22IVisitor<10ISceneNode>"
-  ]
+  "original_file_index": 261
 }

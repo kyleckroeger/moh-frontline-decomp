@@ -54,10 +54,7 @@
       "linked_offset": 0,
       "linked_size": 148,
       "stripped_objects": [
-        "@211",
-        "@297",
-        "@301",
-        "@307"
+        "@211"
       ]
     },
     {
@@ -68,10 +65,7 @@
       "linked_offset": 0,
       "linked_size": 192,
       "stripped_objects": [
-        "@212",
-        "@298",
-        "@302",
-        "@308"
+        "@212"
       ]
     },
     {
@@ -93,6 +87,14 @@
       "address": "0x8034de78",
       "size": 40,
       "type": 1
+    },
+    {
+      "name": ".sdata2",
+      "address": "0x80350468",
+      "size": 12,
+      "type": 1,
+      "linked_offset": 0,
+      "linked_size": 16
     }
   ],
   "functions": [
@@ -230,6 +232,7 @@
     "AsPlayerObject__10ISceneNodeFv": "0x8001afe0",
     "AsPlayerWeaponObject__10ISceneNodeCFv": "0x8001afe8",
     "AsPlayerWeaponObject__10ISceneNodeFv": "0x8001aff0",
+    "AsProjectile__7CBulletFv": "0x800950e8",
     "AsSoldierObject__10ISceneNodeCFv": "0x8001afc8",
     "AsSoldierObject__10ISceneNodeFv": "0x8001afd0",
     "AsStaticObject__10ISceneNodeCFv": "0x8001af88",
@@ -249,10 +252,14 @@
     "GetAIDoodad__10ISceneNodeFv": "0x8001b040",
     "GetAttachedLight__10ISceneNodeCFv": "0x8001b04c",
     "GetCollisionId__10ISceneNodeCFv": "0x8001af6c",
+    "GetDamage__7CBulletCFv": "0x800950d0",
+    "GetFiredBy__7CBulletCFv": "0x800950c8",
     "GetForward__10ISceneNodeCFR8CVector3": "0x8001af2c",
+    "GetForward__7CBulletCFR8CVector3": "0x800950a4",
     "GetLocalBoundingVolume__10ISceneNodeCFQ210ISceneNode11EVolumeType": "0x8001aecc",
     "GetPosition__10ISceneNodeCFR8CVector3": "0x8001af00",
     "GetRightward__10ISceneNodeCFR8CVector3": "0x8001af14",
+    "GetScriptBulletType__7CBulletCFv": "0x800950d8",
     "GetScriptObject__10ISceneNodeCFv": "0x8001af78",
     "GetTMLocalToWorld__10ISceneNodeCFR7CMatrix": "0x8001aedc",
     "GetUpward__10ISceneNodeCFR8CVector3": "0x8001af44",
@@ -280,12 +287,7 @@
     "__vt__8ISubject": "0x8018a1d4",
     "__vt__9IObserver": "0x8018a1c0",
     "g_scene": "0x8019484c",
-    "s_ClassInit__7CMatrix": "0x8034eab0",
-    "AsProjectile__7CBulletFv": "0x800950e8",
-    "GetDamage__7CBulletCFv": "0x800950d0",
-    "GetFiredBy__7CBulletCFv": "0x800950c8",
-    "GetForward__7CBulletCFR8CVector3": "0x800950a4",
-    "GetScriptBulletType__7CBulletCFv": "0x800950d8"
+    "s_ClassInit__7CMatrix": "0x8034eab0"
   },
   "undefined_in_discarded_code": [],
   "discarded_functions": [],
@@ -358,28 +360,5 @@
     "__dt__10ISceneNodeFv",
     "__dt__13IDestructibleFv",
     "__vt__10ISceneNode"
-  ],
-  "pooled_sections": [
-    ".sdata2"
-  ],
-  "pool_references": [
-    {
-      "section": ".sdata2",
-      "offset": 0,
-      "size": 4,
-      "address": "0x80350468"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 4,
-      "size": 4,
-      "address": "0x8035046c"
-    },
-    {
-      "section": ".sdata2",
-      "offset": 8,
-      "size": 4,
-      "address": "0x80350470"
-    }
   ]
 }

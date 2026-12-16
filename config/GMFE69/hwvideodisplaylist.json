@@ -77,10 +77,8 @@
     {
       "name": ".data",
       "address": "0x8018c2d8",
-      "size": 44,
-      "type": 1,
-      "linked_offset": 0,
-      "linked_size": 76
+      "size": 76,
+      "type": 1
     },
     {
       "name": ".sdata",
@@ -197,7 +195,6 @@
     "PSMTXIdentity": "0x80116bb0",
     "ReleaseFrame__Q24RCMP7DECODERFPQ24RCMP5FRAME": "0x80105304",
     "__dl__FPv": "0x8001ca2c",
-    "__vt__Q24RCMP12VIDEO_DRIVER": "0x8018c304",
     "g_screen": "0x80196ac0",
     "rcmp_sys__4RCMP": "0x803158ac",
     "tBigYUVSwizzler_DrawSetup__FP15tBigYUVSwizzlerP9_GXTexObjP9_GXTexObjP9_GXTexObj": "0x800fc5ac"
@@ -211,8 +208,5 @@
   "discarded_local_functions": [],
   "sda_externals": [],
   "original_file": "hwvideodisplaylist.cpp",
-  "original_file_index": 10127,
-  "weak_duplicates": [
-    "__vt__Q24RCMP12VIDEO_DRIVER"
-  ]
+  "original_file_index": 10127
 }

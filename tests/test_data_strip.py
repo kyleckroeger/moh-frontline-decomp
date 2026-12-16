@@ -266,8 +266,9 @@ class DataStripping(unittest.TestCase):
             strip_objects(compiled, unit)
 
     def global_vtable_duplicate_unit(self):
-        compiled = (self.build / 'units/volume_query_test/compiled.o').read_bytes()
-        return compiled, json.loads((CONFIG / 'volume_query_test.json').read_text())
+        # volume_query_test as it was without RTTI: the unit now owns the tables itself.
+        unit, description = elf_fixture.load('volume_query_test')
+        return elf_fixture.build(description), unit
 
     def test_global_vtable_duplicate_goes_to_the_weak_original(self):
         compiled, unit = self.global_vtable_duplicate_unit()

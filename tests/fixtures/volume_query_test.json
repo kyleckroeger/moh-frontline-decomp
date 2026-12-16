@@ -1,0 +1,192 @@
+{
+  "id": "volume_query_test",
+  "source": "src/game/volume_query_test.cpp",
+  "category": "reconstructed_game",
+  "compiler_family": "GC",
+  "compiler_version": "1.3.2",
+  "compiler_flags": [
+    "-nodefaults",
+    "-proc",
+    "gekko",
+    "-align",
+    "powerpc",
+    "-enum",
+    "int",
+    "-fp",
+    "hardware",
+    "-Cpp_exceptions",
+    "on",
+    "-O4,p",
+    "-inline",
+    "auto",
+    "-pragma",
+    "cats off",
+    "-pragma",
+    "inline_max_total_size(6300)",
+    "-nosyspath",
+    "-RTTI",
+    "off",
+    "-str",
+    "reuse,readonly",
+    "-use_lmw_stmw",
+    "on",
+    "-fp_contract",
+    "on"
+  ],
+  "include_dirs": [
+    "include/dolphin-sdk/libc",
+    "include"
+  ],
+  "strip_unused": true,
+  "source_root": "src/game",
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8001c030",
+      "size": 264,
+      "type": 1
+    },
+    {
+      "name": "extab",
+      "address": "0x8000977c",
+      "size": 16,
+      "type": 1
+    },
+    {
+      "name": "extabindex",
+      "address": "0x80010190",
+      "size": 24,
+      "type": 1
+    }
+  ],
+  "functions": [
+    {
+      "name": "__dt__Q23dwi22IVisitor<10ISceneNode>Fv",
+      "address": "0x8001c030",
+      "size": 72,
+      "binding": 2
+    },
+    {
+      "name": "__dt__7IVolumeFv",
+      "address": "0x8001c078",
+      "size": 72,
+      "binding": 2
+    },
+    {
+      "name": "GetExtents__7IVolumeCFR8CVector3R8CVector3",
+      "address": "0x8001c134",
+      "size": 4,
+      "binding": 2
+    },
+    {
+      "name": "TestVisibility__7IVolumeCFR12CDrawContext",
+      "address": "0x8001c12c",
+      "size": 8,
+      "binding": 2
+    },
+    {
+      "name": "TestCollision__7IVolumeCFRC7IVolumeR10CCollisionb",
+      "address": "0x8001c124",
+      "size": 8,
+      "binding": 2
+    },
+    {
+      "name": "TestCollision__7IVolumeCFRC7CVolBoxR10CCollisionb",
+      "address": "0x8001c11c",
+      "size": 8,
+      "binding": 2
+    },
+    {
+      "name": "TestCollision__7IVolumeCFRC10CVolSphereR10CCollisionb",
+      "address": "0x8001c114",
+      "size": 8,
+      "binding": 2
+    },
+    {
+      "name": "TestCollision__7IVolumeCFRC11CVolCapsuleR10CCollisionb",
+      "address": "0x8001c10c",
+      "size": 8,
+      "binding": 2
+    },
+    {
+      "name": "TestCollision__7IVolumeCFRC10CCDBObjectR10CCollisionb",
+      "address": "0x8001c104",
+      "size": 8,
+      "binding": 2
+    },
+    {
+      "name": "TestCollision__7IVolumeCFRC9CVolFiberR10CCollisionb",
+      "address": "0x8001c0fc",
+      "size": 8,
+      "binding": 2
+    },
+    {
+      "name": "TestCollision__7IVolumeCFRC15CAnimatedVolumeR10CCollisionb",
+      "address": "0x8001c0f4",
+      "size": 8,
+      "binding": 2
+    },
+    {
+      "name": "TestCollision__7IVolumeCFRC12CWorldVolumeR10CCollisionb",
+      "address": "0x8001c0ec",
+      "size": 8,
+      "binding": 2
+    },
+    {
+      "name": "TestCollision__7IVolumeCF8CVector3R10CCollisionb",
+      "address": "0x8001c0e4",
+      "size": 8,
+      "binding": 2
+    },
+    {
+      "name": "TestCollision__7IVolumeCFRC6CLine3R10CCollisionb",
+      "address": "0x8001c0dc",
+      "size": 8,
+      "binding": 2
+    },
+    {
+      "name": "TestCollision__7IVolumeCFRC6CPlaneR10CCollisionb",
+      "address": "0x8001c0d4",
+      "size": 8,
+      "binding": 2
+    },
+    {
+      "name": "TestCollision__7IVolumeCFRC9CTriangleR10CCollisionb",
+      "address": "0x8001c0cc",
+      "size": 8,
+      "binding": 2
+    },
+    {
+      "name": "TransformedCopy__7IVolumeFRC7IVolumeRC7CMatrix",
+      "address": "0x8001c0c8",
+      "size": 4,
+      "binding": 2
+    },
+    {
+      "name": "Create__7IVolumeCFv",
+      "address": "0x8001c0c0",
+      "size": 8,
+      "binding": 2
+    }
+  ],
+  "externals": {
+    "__dl__FPv": "0x8001ca2c",
+    "__vt__7IVolume": "0x80181e28",
+    "__vt__Q23dwi22IVisitor<10ISceneNode>": "0x80181e74"
+  },
+  "undefined_in_discarded_code": [],
+  "discarded_functions": [],
+  "upstream": {},
+  "local_externals": [],
+  "discarded_local_functions": [],
+  "sda_externals": [],
+  "original_file": "volume_query_test.cpp",
+  "original_file_index": 261,
+  "stripped_sections": [
+    ".data"
+  ],
+  "weak_duplicates": [
+    "__vt__7IVolume",
+    "__vt__Q23dwi22IVisitor<10ISceneNode>"
+  ]
+}
