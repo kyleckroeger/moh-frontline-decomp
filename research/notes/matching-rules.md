@@ -1200,3 +1200,24 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   carry-in added in any order, loses the `addi rX,rY,0`: 9 off), and so is reading `a` at the call (8). The unused carry parameter, the
   `b = c` copy, the split `carry` assignment and the unused add0 helper were not needed and are gone. MIX_audioslice: the two one-pass
   loops over the sends are needed (one written out 38 and 20 off, both 103, indexed by `i` throughout 84); its struct-field wrapper is gone already.
+
+## Carried over from removed notes (2026-12-16, cleanup eB)
+
+Facts that only notes proposed for removal held (game-code.md, loop-audit-2026-11-12.md, undefined-survey-2026-11-13.md).
+
+- **`int`, `unsigned int` and `unsigned long` locals are coloured differently**, though all are 32 bits wide. When only register numbers differ, try
+  the other types early (CheckIfValidPassword's last 36 lines were one `unsigned int` parameter).
+- **Stack slots:** an inline helper's locals take slots in source order, lower address first; a function's own locals take them in reverse
+  declaration order. This tells which of the two the original had.
+- **A loop counter in the register of `this`** (or of another long-lived value): the original's loop is in a small inline member with its own `int i`
+  (the CShellMenu constructor, 330 lines off to 0).
+- **An extern object needs a declared size near its real one.** Declared too small, it is reached through r13 instead of `lis`/`addi`
+  (CDualConfig, CShellMenu).
+- **The compiler unswitches loops:** values computed ahead of an `if` that picks one of two loop copies mean one loop in the source with the `if` inside.
+  The unroll factor follows the size of the body.
+- **objdump misreads the second saved FPR:** `stfd f31` followed by `xscmpgtdp` is `psq_st f31`, the normal prologue, not paired-single code.
+- **Compiler release:** GC 1.3 to 2.7 gave the same code for bsmachin.cpp; 3.0 did not.
+- **Helpers that looked redundant and are needed** (each removed in a copy, 2026-11-12; the unit then no longer matched): WriteSwapVCD beside WriteVCD
+  in CCompartment::Init, and DumpBuddyVector's vector parameter in BIFunc_BuddyDied.
+- **Names the source mentions and the original lacks** come from functions the linker dropped: `C_VECDotProduct`, `C_VECNormalize`, `PSVECCrossProduct` and
+  `PSVECNormalize` (mtx.c), `__CARDIsWritable` (CARDFastDeleteAsync), `__double_max` and `nextafter` (`__dec2num`). `_eti_init_info` is written by the linker.

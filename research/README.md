@@ -26,6 +26,7 @@ grep -n "GetPeekLocation" research/log/* research/notes/*
 | `notes/matching-tricks.md` | Source forms that fixed specific compiler output. Try these on a near-miss. |
 | `notes/game-code.md`, `notes/register-tools.md` | Compiler behaviour and register-allocation findings |
 | `notes/autopilot-loop.md`, `notes/parallel-*.md`, `notes/parallel-agents.md` | How the agent runs were organised (finished, kept as a record) |
+| `notes/checkout-path.md` | Why `reconstruct.py` can fail in a clone whose path has an unlucky length |
 | `notes/pure-link.md` | The pure-source image (endgame W1): how `pure_link.py` links it, each problem found, where it stops |
 | `notes/sdk-views.md`, `notes/shared-headers.md` | Game files' own SDK struct views, and the shared-header moves (endgame W2) |
 | `notes/ptr32.md` | 32-bit pointer fields and byte order in loaded data, for the PC port (`include/game/GamePtr32.h`) |
