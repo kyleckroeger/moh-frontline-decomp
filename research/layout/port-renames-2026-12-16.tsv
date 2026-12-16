@@ -1,0 +1,594 @@
+# Names changed in include/game since 61ed75f2 (cleanup run 1's last two, run 2 and dda1752d), for a port that uses the old ones.
+# HAZARD: in CAIObject the old m_flags (+0x1b0) is now m_statusFlags, and the old m_flags1a8 (+0x1a8) is now m_flags. Rename m_flags first.
+# The same holds for every row whose note has NAME REUSED: the old name is now another member, so code that keeps it can still compile and
+# read the wrong field. Rename those first, per source file, and a chain from its end (SNDUSERDATAINFO: data to size, then event to data); SINT64's hi and lo
+# changed places, which takes a third name. They are: AEMSDEFVIEW::outputs, AnimMotWeightFrame_t::m_weight, CAIFilterSoundInfo::m_source, CAIObject::m_flags, CFog::m_far, CFog::m_near, CHUNK::m_data, CImpact::m_closest, CImpact::m_damage, REVERBSTATE::length, SINT64::hi, SINT64::lo, SNDDRVVIEW::silence, SNDPLAYOPTS::volume, SNDUSERDATAINFO::data, SNDUSERDATAINFO::event, SNDVOICEVIEW::azimuth, SNDVOICEVIEW::channels, SNDVOICEVIEW::fxLevel, SNDVOICEVIEW::fxSend, SNDVOICEVIEW::patch, SNDVOICEVIEW::pitch, SNDVOICEVIEW::rate, SNDVOICEVIEW::volume, UISInfo_t::flags, UISModal_t::stack.
+# SNDGSVIEW::pan kept its name but starts one row later.
+# "source only": the private copy of a class in one .cpp or .c, compared with the header that replaced it; other renames in private copies
+# aren't listed. evidenced: the new name or type is in a symbol, string or named accessor (for a private type, that it is the same record was
+# read from its use and layout). inferred: it isn't. Offsets are the original's.
+header	record	old	new	kind	evidence	commit	note
+game/AEMS.h	AEMSCOMPDYNAMICPLAYER	AEMSCOMPDYNAMICPLAYER	AEMSCOMPDYNAMICPLAYER	type	evidenced	05802faf	was private to saems.c, saemsbnk.c, saemsstr.c
+game/AEMS.h	AEMSLINKVIEW	AEMSLINKVIEW	AEMSLINKVIEW	type	inferred	05802faf	was private to saems.c
+game/AEMS.h	AEMSSTREAMPOOLVIEW	AEMSSTREAMPOOLVIEW	AEMSSTREAMPOOLVIEW	type	inferred	05802faf	was private to saemsstr.c
+game/AEMS.h	AEMSSTREAMREQUESTVIEW	AEMSSTREAMREQUESTVIEW	AEMSSTREAMREQUESTVIEW	type	inferred	05802faf	was private to saemsstr.c
+game/AEMS.h	AEMSSTREAMSTATUS	AEMSSTREAMSTATUS	AEMSSTREAMSTATUS	type	evidenced	05802faf	was private to saemsstr.c
+game/AEMS.h	SNDAEMSVIEW	SNDAEMSVIEW	SNDAEMSVIEW	type	inferred	05802faf	was private to saems.c, saemsamb.c, saemsbnk.c, saemsmbf.c, saemsstr.c
+game/AEMSModuleBank.h	AEMSBANKINFOVIEW	soundBank	patchBank	member	evidenced	05802faf	
+game/AEMSModuleBank.h	AEMSBANKINFOVIEW	soundBank2	midiBank	member	evidenced	05802faf	
+game/AEMSModuleBank.h	AEMSBANKINFOVIEW	name	streamFile	member	evidenced	05802faf	
+game/AEMSModuleBank.h	AEMSBANKINFOVIEW	user	streamOffset	member	evidenced	05802faf	
+game/AEMSModuleBank.h	AEMSDEFVIEW	AEMSCOMPDEFHEADERVIEW	AEMSDEFVIEW	type	inferred	05802faf	private to saems.c
+game/AEMSModuleBank.h	AEMSDEFVIEW	AEMSMERGEDEFVIEW	AEMSDEFVIEW	type	inferred	05802faf	private to saems.c
+game/AEMSModuleBank.h	AEMSDEFVIEW	AEMSPLAYERDEFVIEW::outputs	links	member	inferred	05802faf	NAME REUSED: outputs is now AEMSDEFVIEW's count of outputs (+0x06, a byte); the old outputs (+0x08) is links
+game/AEMSModuleBank.h	AEMSLINKDEFVIEW	AEMSPLAYEROUTPUTSVIEW	AEMSLINKDEFVIEW	type	inferred	05802faf	was in AEMSModuleBank.h
+game/AEMSModuleBank.h	AEMSLINKDEFVIEW	AEMSLINKDEFVIEW	AEMSLINKDEFVIEW	type	inferred	05802faf	was private to saems.c
+game/AEMSModuleBank.h	AEMSLINKDEFVIEW	AEMSLINKIDVIEW	AEMSLINKDEFVIEW	type	inferred	05802faf	private to saems.c
+game/AEMSModuleBank.h	AEMSLINKDEFVIEW	AEMSPLAYEROUTPUTSVIEW::timeUsed	count	member	inferred	05802faf	of the second link
+game/AEMSModuleBank.h	AEMSLINKDEFVIEW	AEMSPLAYEROUTPUTSVIEW::frameUsed	count	member	inferred	05802faf	of the third link
+game/AEMSModuleBank.h	AEMSPLAYERDEFVIEW	struct AEMSPLAYERDEFVIEW	struct AEMSPLAYERDEFVIEW : AEMSDEFVIEW	type	inferred	05802faf	
+game/AEMSModuleBank.h	MODULE	MODULE	MODULE	type	evidenced	05802faf	was private to saems.c
+game/AEMSModuleBank.h	MODULE	AEMSMODULERECVIEW	MODULE	type	evidenced	05802faf	private to saems.c
+game/AEMSModuleBank.h	MODULE	AEMSMODULETIMERVIEW	MODULE	type	evidenced	05802faf	private to saems.c
+game/AEMSModuleBank.h	MODULEINSTANCELISTVIEW	MODULEINSTANCELISTVIEW	MODULEINSTANCELISTVIEW	type	inferred	05802faf	was private to saems.c
+game/AEMSModuleBank.h	MODULEINSTANCELISTVIEW	AEMSMODULELISTVIEW	MODULEINSTANCELISTVIEW	type	inferred	05802faf	private to saems.c
+game/AEMSModuleBank.h	MODULEINSTANCELISTVIEW	AEMSINSTANCELISTVIEW	MODULEINSTANCELISTVIEW	type	inferred	05802faf	private to saems.c
+game/AnimFile.h	AnimCompressedData_t	SkelFrameRef_t	AnimCompressedData_t	type	inferred	f666cdc9	private to skelblend.cpp
+game/AnimMotFrame.h	AnimMotFrameList_t	AnimMotFrameList_t	AnimMotFrameList_t	type	evidenced	f666cdc9	was private to animmorph.cpp, skelblend.cpp
+game/AnimMotFrame.h	AnimMotFrameList_t	AnimMotFrameListView	AnimMotFrameList_t	type	evidenced	f666cdc9	private to animmot.cpp
+game/AnimMotFrame.h	AnimMotWeightFrame_t	AnimMotWeightFrame_t	AnimMotWeightFrame_t	type	evidenced	f666cdc9	was private to animmot.cpp, skelblend.cpp
+game/AnimMotFrame.h	AnimMotWeightFrame_t	AnimMotFrame_t	AnimMotWeightFrame_t	type	evidenced	f666cdc9	private to animmorph.cpp
+game/AnimMotFrame.h	AnimMotWeightFrame_t	m_weight	m_blendWeight	member (source only)	inferred	f666cdc9	NAME REUSED, rename first: m_weight is now +0x0; this one (+0x4) is m_blendWeight; skelblend.cpp
+game/AnimMotFrame.h	CharFrame_t	CharFrame_t	CharFrame_t	type	evidenced	f666cdc9	was private to dmcluster.cpp, skelblend.cpp
+game/AnimMotFrame.h	CharOrient3_t	CharOrient3_t	CharOrient3_t	type	evidenced	f666cdc9	was private to dmcluster.cpp
+game/AnimMotFrame.h	Orient3View	Orient3View	Orient3View	type	inferred	f666cdc9	was private to animmot.cpp
+game/AnimRuntime.h	AnimSeqAnimInfo_t	value1C	framesParsed	member	inferred	25abd132	
+game/AnimRuntime.h	AnimSeqAnimInfo_t	flag1E	flags	member	inferred	25abd132	
+game/AnimRuntime.h	AnimSeqAnimInfo_t	flag1F	loopDepth	member	inferred	25abd132	
+game/AnimRuntime.h	AnimSeqFrameList_t	AnimMotChannelDataView	AnimSeqFrameList_t	type	evidenced	f666cdc9	private to animmot.cpp
+game/AnimRuntime.h	AnimSeqFrameList_t	unsigned char[7] field01	unsigned char[3] field01	type of member	inferred	f666cdc9	
+game/BIFFile.h	BSValueView	BSValueView	BSValueView	type	inferred	6af1dbdc	was private to alarm.cpp, bsbifunc.cpp
+game/BIFTable.h	BIFCRCEntry	BIFCRCEntry	BIFCRCEntry	type	inferred	0aac6ada	was private to bsbifunc.cpp
+game/BPDFile.h	BPDHeader	field20	particleShapes	member	evidenced	25abd132	
+game/BPDFile.h	BPDHeader	field24	particleShapeCount	member	inferred	25abd132	
+game/BPDFile.h	BPDHeader	field28	triggers	member	evidenced	25abd132	
+game/BPDFile.h	BPDHeader	field2c	triggerCount	member	evidenced	25abd132	
+game/BPDFile.h	BPDHeader	field30	particles	member	evidenced	25abd132	
+game/BPDFile.h	BPDHeader	field34	particleCount	member	inferred	25abd132	
+game/BPDFile.h	BPDHeader	field38	animatedLights	member	evidenced	25abd132	
+game/BPDFile.h	BPDHeader	field3c	animatedLightCount	member	inferred	25abd132	
+game/BPDFile.h	BPDHeader	field40	lightVolumes	member	evidenced	25abd132	
+game/BPDFile.h	BPDHeader	field44	lightVolumeCount	member	inferred	25abd132	
+game/BPDFile.h	BPDHeader	field4c	tweakerCount48	member	inferred	25abd132	
+game/BPDFile.h	BPDHeader	field54	tweakerCount50	member	inferred	25abd132	
+game/BPDFile.h	BPDParticleValues	field88	systemLifetime	member	evidenced	25abd132	
+game/BPDFile.h	BPDParticleValues	field8c	seed	member	evidenced	25abd132	
+game/BPDFile.h	BPDParticleValues	fieldcc	size0cc	member	inferred	25abd132	
+game/BPDFile.h	BPDParticleValues	fieldd0	size0d0	member	inferred	25abd132	
+game/BPDFile.h	BPDParticleValues	fieldd4	size0d4	member	inferred	25abd132	
+game/BPDFile.h	BPDParticleValues	fieldd8	size0d8	member	inferred	25abd132	
+game/BPDFile.h	BPDParticleValues	fielddc	size0dc	member	inferred	25abd132	
+game/BPDFile.h	BPDParticleValues	fielde0	particleLifetime	member	evidenced	25abd132	
+game/BPDFile.h	BPDParticleWords	field88	systemLifetime	member	evidenced	25abd132	
+game/BPDFile.h	BPDParticleWords	field8c	seed	member	evidenced	25abd132	
+game/BPDFile.h	BPDParticleWords	field90	positionX	member	evidenced	25abd132	
+game/BPDFile.h	BPDParticleWords	field94	positionY	member	evidenced	25abd132	
+game/BPDFile.h	BPDParticleWords	field98	positionZ	member	evidenced	25abd132	
+game/BPDFile.h	BPDParticleWords	field9c	positionRangeX	member	evidenced	25abd132	
+game/BPDFile.h	BPDParticleWords	fielda0	positionRangeY	member	evidenced	25abd132	
+game/BPDFile.h	BPDParticleWords	fielda4	positionRangeZ	member	evidenced	25abd132	
+game/BPDFile.h	BPDParticleWords	fielda8	velocityX	member	evidenced	25abd132	
+game/BPDFile.h	BPDParticleWords	fieldac	velocityY	member	evidenced	25abd132	
+game/BPDFile.h	BPDParticleWords	fieldb0	velocityZ	member	evidenced	25abd132	
+game/BPDFile.h	BPDParticleWords	fieldb4	velocityRangeX	member	evidenced	25abd132	
+game/BPDFile.h	BPDParticleWords	fieldb8	velocityRangeY	member	evidenced	25abd132	
+game/BPDFile.h	BPDParticleWords	fieldbc	velocityRangeZ	member	evidenced	25abd132	
+game/BPDFile.h	BPDParticleWords	fieldc0	accelerationX	member	evidenced	25abd132	
+game/BPDFile.h	BPDParticleWords	fieldc4	accelerationY	member	evidenced	25abd132	
+game/BPDFile.h	BPDParticleWords	fieldc8	accelerationZ	member	evidenced	25abd132	
+game/BPDFile.h	BPDParticleWords	fieldcc	size0cc	member	inferred	25abd132	
+game/BPDFile.h	BPDParticleWords	fieldd0	size0d0	member	inferred	25abd132	
+game/BPDFile.h	BPDParticleWords	fieldd4	size0d4	member	inferred	25abd132	
+game/BPDFile.h	BPDParticleWords	fieldd8	size0d8	member	inferred	25abd132	
+game/BPDFile.h	BPDParticleWords	fielddc	size0dc	member	inferred	25abd132	
+game/BPDFile.h	BPDParticleWords	fielde0	particleLifetime	member	evidenced	25abd132	
+game/BPDFile.h	BPDParticleWords	fielde4	rotation	member	evidenced	25abd132	
+game/BPDFile.h	BPDParticleWords	fielde8	rotationRate	member	evidenced	25abd132	
+game/BPDFile.h	MOH_particle_Struct	field7e	endColorG	member	evidenced	25abd132	
+game/BPDFile.h	MOH_particle_Struct	field7f	endColorB	member	evidenced	25abd132	
+game/BPDFile.h	MOH_particle_Struct	field80	endColorA	member	evidenced	25abd132	
+game/BPDRecords.h	MOH_core_Struct	BSDataView	MOH_core_Struct	type	evidenced	f666cdc9	private to impact_dtor.cpp
+game/BPDRecords.h	MOH_core_Struct	field04	recordSize	member	inferred	25abd132	
+game/BPDRecords.h	MOH_core_Struct	field38	propId	member	evidenced	25abd132	
+game/BPDRecords.h	MOH_core_Struct	field40	triggerScriptName	member	inferred	25abd132	
+game/BPDRecords.h	MOH_enemy_Struct	field73	trackSpreadLevel	member	inferred	25abd132	
+game/BPDRecords.h	MOH_enemy_Struct	field75	trackPeriodLevel	member	inferred	25abd132	
+game/BPDRecords.h	MOH_enemy_Struct	field80	sightDistance	member	inferred	25abd132	
+game/BPDRecords.h	MOH_enemy_Struct	field82	hearing	member	inferred	25abd132	
+game/BPDRecords.h	MOH_enemy_Struct	field84	state	member	inferred	25abd132	
+game/BPDRecords.h	xyzProperty_Struct	field00	id	member	inferred	25abd132	
+game/BPDRecords.h	xyzProperty_Struct	field04	recordSize	member	inferred	25abd132	
+game/BPDRecords.h	xyzProperty_Struct	field0c	type	member	inferred	25abd132	
+game/BPDRecords.h	xyzProperty_Struct	field10	positionX	member	evidenced	25abd132	
+game/BPDRecords.h	xyzProperty_Struct	field14	positionY	member	evidenced	25abd132	
+game/BPDRecords.h	xyzProperty_Struct	field18	positionZ	member	evidenced	25abd132	
+game/BPDRecords.h	xyzProperty_Struct	field1c	rotationW	member	inferred	25abd132	
+game/BPDRecords.h	xyzProperty_Struct	field20	rotationX	member	inferred	25abd132	
+game/BPDRecords.h	xyzProperty_Struct	field24	rotationY	member	inferred	25abd132	
+game/BPDRecords.h	xyzProperty_Struct	field28	rotationZ	member	inferred	25abd132	
+game/BSCode.h	BSClass_struct	BSClass_struct	BSClass_struct	type	evidenced	48518e05	was private to bsfile.cpp, bsobject.cpp, bsutil.cpp
+game/BSCode.h	BSClass_struct	BSScriptClassView	BSClass_struct	type	evidenced	48518e05	private to bsmachin.cpp
+game/BSCode.h	BSClass_struct	BSClassListView	BSClass_struct	type	evidenced	48518e05	private to bsmachin.cpp
+game/BSCode.h	BSCode_EventHandlerEntry_struct	BSCode_EventHandlerEntry_struct	BSCode_EventHandlerEntry_struct	type	evidenced	48518e05	was private to bsevents.cpp
+game/BSCode.h	BSCode_EventHandlerEntry_struct	BSArg	BSCode_EventHandlerEntry_struct	type	evidenced	48518e05	private to bsfile.cpp
+game/BSCode.h	BSCode_EventHandlerEntry_struct	BSEventView	BSCode_EventHandlerEntry_struct	type	evidenced	48518e05	private to bsmachin.cpp
+game/BSCode.h	BSCode_MessageHandlerEntry_struct	BSCode_MessageHandlerEntry_struct	BSCode_MessageHandlerEntry_struct	type	evidenced	48518e05	was private to bsmachin.cpp, bsmessage.cpp
+game/BSCode.h	BSCode_MessageHandlerEntry_struct	BSParam	BSCode_MessageHandlerEntry_struct	type	evidenced	48518e05	private to bsfile.cpp
+game/BSCode.h	BSCode_struct	BSCode_struct	BSCode_struct	type	evidenced	48518e05	was private to bsevents.cpp, bsmachin.cpp, bsmessage.cpp, bsobject.cpp
+game/BSCode.h	BSCode_struct	BSState	BSCode_struct	type	evidenced	48518e05	private to bsfile.cpp
+game/BSCode.h	BSMachineThread_struct	BSMachineThread_struct	BSMachineThread_struct	type	evidenced	48518e05	was private to bsevents.cpp, bsmachin.cpp, bsmessage.cpp, bsobject.cpp
+game/BSCode.h	BSMachineThread_struct	MessageTargetView	BSMachineThread_struct	type	evidenced	48518e05	private to bsmessage.cpp
+game/BSCode.h	BSMessageListView	BSMessageListView	BSMessageListView	type	inferred	48518e05	was private to bsmachin.cpp
+game/BSCode.h	BSMessageListView	MessageNodeView	BSMessageListView	type	inferred	48518e05	private to bsmessage.cpp
+game/BSCode.h	BSMessageRegistration_struct	BSMessageRegistration_struct	BSMessageRegistration_struct	type	evidenced	48518e05	was private to bsmessage.cpp
+game/BSCode.h	BSMessageRegistration_struct	BSMessageRegistrationView	BSMessageRegistration_struct	type	evidenced	48518e05	private to bsmachin.cpp
+game/BSCode.h	BSStateView	BSStateView	BSStateView	type	inferred	48518e05	was private to bsevents.cpp, bsmachin.cpp, bsutil.cpp, buddy.cpp
+game/BSCode.h	BSStateView	BSOpcode	BSStateView	type	inferred	48518e05	private to bsfile.cpp
+game/BSSchedule.h	BSSchedule	m_field10	m_frame	member	inferred	25abd132	
+game/BSSchedule.h	BSSchedule	m_field14	m_period	member	inferred	25abd132	
+game/BSSchedule.h	BSSchedule	m_field18	m_maxPerUpdate	member	inferred	25abd132	
+game/CAIDoodad.h	CAIDoodad	ShooterAIView	CAIDoodad	type	evidenced	6af1dbdc	private to world_object.cpp
+game/CAIFilterObject.h	CAIFilterObject	AIFilterScriptView	CAIFilterObject	type	evidenced	97826670	private to CoverPoint.cpp
+game/CAIFilterRealEulerDirection.h	CAIFilterRealEulerDirection	CAIFilterRealEulerDirection	CAIFilterRealEulerDirection	type	evidenced	97826670	was private to AIFilter.cpp, ObstacleAvoidance.cpp, bsbifunc.cpp
+game/CAIFilterSoundInfo.h	CAIFilterSoundInfo	CAIFilterSoundInfo	CAIFilterSoundInfo	type	evidenced	97826670	was private to AIFilter.cpp, AIObject.cpp, bsbifunc.cpp
+game/CAIFilterSoundInfo.h	CAIFilterSoundInfo	m_source	m_filter	member (source only)	inferred	dda1752d	NAME REUSED, rename first: m_source is now a void* at +0x00; this one (+0x04) is m_filter; AIObject.cpp
+game/CAIFilterSoundInfo.h	CAIFilterSoundInfo	x	m_position.x	member (source only)	inferred	dda1752d	AIObject.cpp (+0x8)
+game/CAIFilterSoundInfo.h	CAIFilterSoundInfo	y	m_position.y	member (source only)	inferred	dda1752d	AIObject.cpp (+0xc)
+game/CAIFilterSoundInfo.h	CAIFilterSoundInfo	z	m_position.z	member (source only)	inferred	dda1752d	AIObject.cpp (+0x10)
+game/CAIFilterSoundInfo.h	CAIFilterSoundInfo	m_type	m_object	member (source only)	inferred	dda1752d	AIObject.cpp (+0x1c)
+game/CAIFilterSoundInfo.h	CAIFilterSoundInfo	m_value2c	m_value	member (source only)	inferred	dda1752d	AIObject.cpp (+0x2c)
+game/CAIFilterSoundInfo.h	CAIFilterSoundInfo	int m_type	void* m_object	type of member (source only)	inferred	dda1752d	AIObject.cpp (+0x1c)
+game/CAIFilterSoundInfo.h	CAIFilterSoundInfo	unsigned char m_status	bool m_status	type of member (source only)	inferred	dda1752d	AIObject.cpp (+0x28)
+game/CAIFilterTankObject.h	CAIFilterTankObject	CAIFilterTankObject	CAIFilterTankObject	type	evidenced	97826670	was private to AIFilter.cpp, AITankDoodad.cpp
+game/CAIObject.h	CAIFilterTrackVector	CAIFilterTrackVector	CAIFilterTrackVector	type	inferred	97826670	was private to AIObject.cpp
+game/CAIObject.h	CAIFilterTrackVectorPair	CAIFilterTrackVectorPair	CAIFilterTrackVectorPair	type	inferred	97826670	was private to AIObject.cpp
+game/CAIObject.h	CAIFilterTrackView	CAIFilterTrackView	CAIFilterTrackView	type	inferred	97826670	was private to AIObject.cpp
+game/CAIObject.h	CAIObject	CAIObject	CAIObject	type	evidenced	97826670	was private to AIFilter.cpp, AIObject.cpp, AIObject_ctor.cpp, AIPlayerObject.cpp, AISoldierObject.cpp, AISplinePath.cpp, AIStatus.cpp, AITankObject.cpp, CoverPoint.cpp, ObstacleAvoidance.cpp, anim_callback.cpp, bsbifunc.cpp
+game/CAIObject.h	CAIObject	AIObjectView	CAIObject	type	evidenced	6af1dbdc	private to Soldier_object.cpp, thrownbullet.cpp
+game/CAIObject.h	CAIObject	void StartCoverPointWalkToStored(bool)	bool StartCoverPointWalkToStored(bool)	signature (source only)	inferred	dda1752d	AIObject.cpp
+game/CAIObject.h	CAIObject	void ChooseCoverPoint(ECoverPointSelectionType, const ISceneNode*, float, float)	CCoverPoint* ChooseCoverPoint(ECoverPointSelectionType, const ISceneNode*, float, float)	signature (source only)	inferred	dda1752d	AIObject.cpp
+game/CAIObject.h	CAIObject	void ResetGlobalList()	static void ResetGlobalList()	signature (source only)	inferred	dda1752d	AIObject.cpp
+game/CAIObject.h	CAIObject	CAIObject* GetGlobalListStart()	static CAIObject* GetGlobalListStart()	signature (source only)	inferred	dda1752d	AIObject.cpp
+game/CAIObject.h	CAIObject	m_flags	m_statusFlags	member (source only)	inferred	dda1752d 97826670	NAME REUSED, rename first: m_flags is now +0x1a8, the old m_flags1a8; this one (+0x1b0) is m_statusFlags; AIObject.cpp, CAISoldierObject in AISoldierDoodad.cpp, ObstacleAvoidance.cpp, anim_callback.cpp
+game/CAIObject.h	CAIObject	m_unknown00c	m_updateTime	member (source only)	inferred	dda1752d	AIObject.cpp (+0xc)
+game/CAIObject.h	CAIObject	m_angle060	m_angles.pitch	member (source only)	inferred	dda1752d	AIObject.cpp (+0x60)
+game/CAIObject.h	CAIObject	m_value064	m_angles.roll	member (source only)	inferred	dda1752d	AIObject.cpp (+0x64)
+game/CAIObject.h	CAIObject	m_angle068	m_angles.yaw	member (source only)	inferred	dda1752d	AIObject.cpp (+0x68)
+game/CAIObject.h	CAIObject	m_unknown0c0	m_nonAITarget	member (source only)	inferred	dda1752d	AIObject.cpp (+0xc0)
+game/CAIObject.h	CAIObject	m_unknown150	m_lookPoint	member (source only)	inferred	dda1752d	AIObject.cpp (+0x150)
+game/CAIObject.h	CAIObject	m_flags1a8	m_flags	member (source only)	inferred	dda1752d	AIObject.cpp (+0x1a8); only after the old m_flags (+0x1b0) has become m_statusFlags
+game/CAIObject.h	CAIObject	m_unknown1ac	m_previousFlags	member (source only)	inferred	dda1752d	AIObject.cpp (+0x1ac)
+game/CAIObject.h	CAIObject	m_unknown1ec	m_targetedCount	member (source only)	inferred	dda1752d	AIObject.cpp (+0x1ec)
+game/CAIObject.h	CAIObject	m_unknown2e0	m_arbitraryPointOut	member (source only)	inferred	dda1752d	AIObject.cpp (+0x2e0)
+game/CAIObject.h	CAIObject	m_unknown2e4	m_avoidObstacles	member (source only)	inferred	dda1752d	AIObject.cpp (+0x2e4)
+game/CAIObject.h	CAIObject	m_unknown670	m_obstacleAvoidance.m_owner	member (source only)	inferred	dda1752d	AIObject.cpp (+0x670)
+game/CAIObject.h	CAIObject	m_unknown67c	m_obstacleAvoidance.m_clearanceSquared	member (source only)	inferred	dda1752d	AIObject.cpp (+0x67c)
+game/CAIObject.h	CAIObject	m_unknown688	m_avoidanceTarget	member (source only)	inferred	dda1752d	AIObject.cpp (+0x688)
+game/CAIObject.h	CAIObject	m_unknown6d8	m_targetSeen	member (source only)	inferred	dda1752d	AIObject.cpp (+0x6d8)
+game/CAIObject.h	CAIObject	m_unknown730	m_inShadow	member (source only)	inferred	dda1752d	AIObject.cpp (+0x730)
+game/CAIObject.h	CAIObject	m_unknown731	m_lookPointSet	member (source only)	inferred	dda1752d	AIObject.cpp (+0x731)
+game/CAIObject.h	CAIObject	m_unknown004	m_next	member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x4)
+game/CAIObject.h	CAIObject	m_unknown010	m_targetTime	member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x10)
+game/CAIObject.h	CAIObject	m_unknown1a8	m_flags	member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x1a8)
+game/CAIObject.h	CAIObject	m_unknown1b0	m_statusFlags	member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x1b0)
+game/CAIObject.h	CAIObject	m_unknown290	m_coverPoint	member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x290)
+game/CAIObject.h	CAIObject	m_unknown2c4	m_nextCoverCheck	member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x2c4)
+game/CAIObject.h	CAIObject	m_unknown2d8	m_arbitraryPointType	member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x2d8)
+game/CAIObject.h	CAIObject	m_obstacle	m_obstacleAvoidance	member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x2e8)
+game/CAIObject.h	CAIObject	m_unknown698	m_listObject	member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x698)
+game/CAIObject.h	CAIObject	m_unknown69c	m_seekObject	member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x69c)
+game/CAIObject.h	CAIObject	unsigned long m_flags1a8	unsigned int m_flags	type of member (source only)	inferred	dda1752d	AIObject.cpp (+0x1a8); only after the old m_flags (+0x1b0) has become m_statusFlags
+game/CAIObject.h	CAIObject	int m_unknown1ac	unsigned int m_previousFlags	type of member (source only)	inferred	dda1752d	AIObject.cpp (+0x1ac)
+game/CAIObject.h	CAIObject	int m_unknown004	CAIObject* m_next	type of member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x4)
+game/CAIObject.h	CAIObject	int m_unknown1a8	unsigned int m_flags	type of member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x1a8)
+game/CAIObject.h	CAIObject	int m_unknown1b0	unsigned long m_statusFlags	type of member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x1b0)
+game/CAIObject.h	CAIObject	int m_unknown290	CCoverPoint* m_coverPoint	type of member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x290)
+game/CAIObject.h	CAIObject	int m_unknown698	CAIObject* m_listObject	type of member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x698)
+game/CAIObject.h	CAIObject	int m_unknown69c	CAIObject* m_seekObject	type of member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x69c)
+game/CAIObject.h	CAIObjectParameters	CAIObjectParameters	CAIObjectParameters	type	evidenced	97826670	was private to AIObject.cpp, AIObject_ctor.cpp
+game/CAIObject.h	CAIObjectParameters	m_unknown00	m_searchScale	member (source only)	inferred	dda1752d	AIObject.cpp (+0x0)
+game/CAIObject.h	CAIObjectParameters	m_unknown08	m_trackPeriod	member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x8)
+game/CAIObject.h	CAIObjectParameters	m_unknown0c	m_trackSpread	member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0xc)
+game/CAIObject.h	CAIObjectParameters	m_unknown18	m_sightDistance	member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x18)
+game/CAIObject.h	CAIObjectParameters	m_unknown20	m_hearing	member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x20)
+game/CAIObject.h	CAIObjectParameters	m_unknown28	m_moveMode	member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x28)
+game/CAIObject.h	CAIObjectParameters	m_unknown2c	m_nextCheck	member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x2c)
+game/CAIObject.h	CAIObjectParameters	m_unknown38	m_state	member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x38)
+game/CAIObject.h	CAIObjectParameters	int m_unknown38	unsigned long m_state	type of member (source only)	inferred	dda1752d	AIObject_ctor.cpp (+0x38)
+game/CAIObject.h	CAIObjectVectorView	CAIObjectVectorView	CAIObjectVectorView	type	inferred	97826670	was private to AIObject.cpp, AIObject_ctor.cpp
+game/CAIObject.h	ECollisionTestDirection	ECollisionTestDirection	ECollisionTestDirection	type	inferred	97826670	was private to AIObject.cpp, bsbifunc.cpp
+game/CAIObject.h	EMovePointType	EMovePointType	EMovePointType	type	evidenced	97826670	was private to AIObject.cpp, bsbifunc.cpp
+game/CAIPlayerObject.h	CAIPlayerObject	CAIPlayerObject	CAIPlayerObject	type	evidenced	97826670	was private to AIFilter.cpp, AIPlayerDoodad.cpp, AIPlayerObject.cpp
+game/CAISoldierObject.h	CAISoldierObject	CAISoldierObject	CAISoldierObject	type	evidenced	97826670	was private to AIFilter.cpp, AISoldierDoodad.cpp, AISoldierObject.cpp
+game/CAISplinePath.h	_aifilter_simple_v3	_aifilter_simple_v3	_aifilter_simple_v3	type	evidenced	97826670	was private to AIFilter.cpp, AISplinePath.cpp
+game/CAITankObject.h	CAITankObject	CAITankObject	CAITankObject	type	evidenced	97826670	was private to AIFilter.cpp, AITankDoodad.cpp, AITankObject.cpp
+game/CAnimObject.h	CAnimObject	m_flag2450	m_velocityConstrained	member	inferred	25abd132	
+game/CAnimObject.h	CAnimObject	m_flag2451	m_canBePushed	member	evidenced	25abd132	
+game/CBullet.h	CBullet	virtual int GetScriptBulletType() const	virtual EScriptBulletType GetScriptBulletType() const	signature	inferred	6af1dbdc	
+game/CBullet.h	CBullet	data24	m_collisionId	member	inferred	6af1dbdc	
+game/CBullet.h	CBullet	data28	m_kind	member	inferred	6af1dbdc	
+game/CBullet.h	CBullet	int data24	EClsnId m_collisionId	type of member	inferred	6af1dbdc	
+game/CBullet.h	EScriptBulletType	EScriptBulletType	EScriptBulletType	type	evidenced	6af1dbdc	was private to animplayer.cpp, bsbifunc.cpp, explosion.cpp, thrownbullet.cpp
+game/CBulletDecalManager.h	CBulletDecalManager	CBulletDecalManager	CBulletDecalManager	type	evidenced	b6b75a37	was private to Moh2.cpp, decal.cpp, mainloop.cpp, world_object.cpp
+game/CCamera.h	CCamera	CFrustumView	CCamera	type	evidenced	f666cdc9	private to sphere.cpp
+game/CCamera.h	CCamera	m_flag141	m_worldToCameraValid	member	inferred	25abd132	
+game/CCamera.h	CCamera	m_flag143	m_worldToScreenValid	member	inferred	25abd132	
+game/CCDBTriangle.h	CCDBTriangle	m_vertices	m_v0, m_v1, m_v2	member	inferred	818db10c	
+game/CCharacterShadow.h	CCharacterShadow	m_value6C	m_drawAlpha	member	inferred	25abd132	
+game/CCollisionVolume.h	CCollisionVolume	CCollisionVolume	CCollisionVolume	type	evidenced	f666cdc9	was private to collisionvolume.cpp, objcreate.cpp
+game/CCoverPoint.h	CCoverPoint	CCoverPoint	CCoverPoint	type	evidenced	97826670	was private to AIFilter.cpp, AIObject.cpp, CoverPoint.cpp, bsbifunc.cpp
+game/CCoverPoint.h	CoverPointObjectView	CoverPointObjectView	CoverPointObjectView	type	inferred	97826670	was private to AIObject.cpp, CoverPoint.cpp
+game/CDBFile.h	CDBTri	SurfaceInfo	CDBTri	type	evidenced	ad582133	private to decal.cpp
+game/CDBFile.h	CDBTri	SurfaceView	CDBTri	type	evidenced	ad582133	private to impact_dtor.cpp, player.cpp, thrown_obj.cpp
+game/CDMesh.h	CDMesh	DMMesh	CDMesh	type	evidenced	6af1dbdc	private to dmmorph.cpp
+game/CDMesh.h	CDMesh	m_count5c	m_positionCount	member	inferred	25abd132	
+game/CDMesh.h	CDMesh	m_data60	m_positions	member	evidenced	25abd132	
+game/CDMesh.h	CDMesh	m_count64	m_normalCount	member	inferred	25abd132	
+game/CDMesh.h	CDMesh	m_data68	m_normals	member	evidenced	25abd132	
+game/CDMesh.h	CDMesh	m_count6c	m_texCoordCount	member	inferred	25abd132	
+game/CDMesh.h	CDMesh	m_data70	m_texCoords	member	evidenced	25abd132	
+game/CDMesh.h	CDMeshListRecord	CDMeshVertexRecord	CDMeshListRecord	type	inferred	ee7a0b69	
+game/CDMesh.h	CDMeshListRecord	DMDisplayList	CDMeshListRecord	type	inferred	6af1dbdc	private to dmmorph.cpp
+game/CDrawContext.h	CDrawContext	DRAWCONTEXTVIEW	CDrawContext	type	evidenced	f666cdc9	private to thrown_obj.cpp
+game/CExplosion.h	CExplosion	CExplosion	CExplosion	type	evidenced	6af1dbdc	was private to bsbifunc.cpp, compartment.cpp, compartment_fastvec_tri.cpp, explosion.cpp, thrownbullet.cpp
+game/CExplosion.h	CExplosion	unsigned char[1] m_sphere	CVolSphere m_sphere	type of member (source only)	inferred	dda1752d	compartment.cpp (+0x10)
+game/CFadeOut.h	CFadeOut	CFadeOut	CFadeOut	type	evidenced	b6b75a37	was private to Moh2.cpp, player.cpp
+game/CFog.h	CFog	CFog	CFog	type	evidenced	ad582133	was private to Moh2.cpp, scene.cpp
+game/CFog.h	CFog	FogView	CFog	type	evidenced	dda1752d	private to compartment.cpp
+game/CFog.h	CFog	m_near	m_nearPlane	member (source only)	inferred	ad582133	NAME REUSED, rename first: m_near is now +0x44; this one (+0x0) is m_nearPlane; scene.cpp
+game/CFog.h	CFog	m_far	m_farPlane	member (source only)	inferred	ad582133	NAME REUSED, rename first: m_far is now +0x48; this one (+0x20) is m_farPlane; scene.cpp
+game/CFog.h	CFog	r	m_color.r	member (source only)	inferred	dda1752d	FogView in compartment.cpp (+0x40)
+game/CFog.h	CFog	g	m_color.g	member (source only)	inferred	dda1752d	FogView in compartment.cpp (+0x41)
+game/CFog.h	CFog	b	m_color.b	member (source only)	inferred	dda1752d	FogView in compartment.cpp (+0x42)
+game/CFog.h	CFog	start	m_near	member (source only)	inferred	dda1752d	FogView in compartment.cpp (+0x44)
+game/CFog.h	CFog	end	m_far	member (source only)	inferred	dda1752d	FogView in compartment.cpp (+0x48)
+game/CFog.h	CFog	type	m_type	member (source only)	inferred	dda1752d	FogView in compartment.cpp (+0x4c)
+game/CFog.h	CFog	m_nearDistance	m_near	member (source only)	inferred	ad582133	only after the old m_near (+0x0) has been renamed; scene.cpp (+0x44)
+game/CFog.h	CFog	m_farDistance	m_far	member (source only)	inferred	ad582133	only after the old m_far (+0x20) has been renamed; scene.cpp (+0x48)
+game/CImpact.h	CImpact	CImpact	CImpact	type	evidenced	6af1dbdc	was private to bsbifunc.cpp, impact_dtor.cpp
+game/CImpact.h	CImpact	m_damage	m_strength	member (source only)	inferred	6af1dbdc	NAME REUSED, rename first: m_damage is now +0x34; this one (+0x30) is m_strength; bsbifunc.cpp
+game/CImpact.h	CImpact	m_closest	m_closestDistance	member (source only)	inferred	6af1dbdc	NAME REUSED, rename first: m_closest is now +0x44; this one (+0x48) is m_closestDistance; impact_dtor.cpp
+game/CImpact.h	CImpact	m_target	m_closest	member (source only)	inferred	6af1dbdc	only after the old m_closest (+0x48) has been renamed; impact_dtor.cpp (+0x44)
+game/CInputManager.h	CInputManager	field2444	m_anyInput	member	inferred	25abd132	
+game/CJawController.h	CJawController	m_value00	m_closeStart	member	inferred	25abd132	
+game/CJawController.h	CJawController	m_value04	m_openStart	member	inferred	25abd132	
+game/CJawController.h	CJawController	m_value08	m_openTime	member	inferred	25abd132	
+game/CJawController.h	CJawController	m_value0c	m_closeTime	member	inferred	25abd132	
+game/CJawController.h	CJawController	m_value10	m_pauseTime	member	inferred	25abd132	
+game/CJawController.h	CJawController	m_value14	m_cyclesLeft	member	inferred	25abd132	
+game/CJawController.h	CJawController	m_value18	m_cycles	member	inferred	25abd132	
+game/CJawController.h	CJawController	m_value1c	m_lowWeight	member	inferred	25abd132	
+game/CJawController.h	CJawController	m_value20	m_highWeight	member	inferred	25abd132	
+game/CJawController.h	CJawController	m_value24	m_previousTarget	member	evidenced	25abd132	
+game/CJawController.h	CJawController	m_value28	m_target	member	evidenced	25abd132	
+game/CJawController.h	CJawController	m_value2c	m_timeLeft	member	inferred	25abd132	
+game/CJawController.h	CJawController	m_value30	m_weight	member	evidenced	25abd132	
+game/CJawController.h	CJawController	m_value34	m_restTime	member	inferred	25abd132	
+game/CJawController.h	CJawController	m_value38	m_resting	member	inferred	25abd132	
+game/CJawController.h	CJawController	m_value3c	m_type	member	inferred	25abd132	
+game/CMemFactory.h	CMemFactory	CMemFactory	CMemFactory	type	evidenced	6af1dbdc	was private to world_object.cpp
+game/CMemoryCard.h	CMemoryCard	unsigned char[20] m_fileInfo	CARDFileInfo m_fileInfo	type of member	inferred	f666cdc9	
+game/CMotionBlur.h	CMotionBlur	CMotionBlur	CMotionBlur	type	evidenced	b6b75a37	was private to Moh2.cpp, motionblur.cpp
+game/CObstacleAvoidance.h	CObstacleAvoidance	CObstacleAvoidance	CObstacleAvoidance	type	evidenced	97826670	was private to AIObject.cpp, AIObject_ctor.cpp, ObstacleAvoidance.cpp
+game/CObstacleAvoidance.h	CObstacleAvoidance	m_unknown368	m_position	member (source only)	inferred	dda1752d	AIObject.cpp (+0x368)
+game/CObstacleAvoidance.h	CObstacleGridEntry	CObstacleGridEntry	CObstacleGridEntry	type	evidenced	97826670	was private to ObstacleAvoidance.cpp
+game/ConfigView.h	ConfigView	ConfigView	ConfigView	type	inferred	ad582133	was private to Moh2.cpp, Soldier_object.cpp, anim_obj.cpp, compartment_head.cpp, particlesystem.cpp, player_weapon_object.cpp, skybox.cpp, sprite.cpp, staticmesh.cpp
+game/ConfigView.h	ConfigView	ShadowConfigView	ConfigView	type	inferred	ad582133	private to shadow.cpp
+game/ConfigView.h	ConfigView	m_noDraw	m_noStaticMeshes	member (source only)	inferred	dda1752d	compartment.cpp (+0x0)
+game/ConfigView.h	ConfigView	unsigned char m_noDraw	bool m_noStaticMeshes	type of member (source only)	inferred	dda1752d	compartment.cpp (+0x0)
+game/ConfigView.h	ConfigView	unsigned char m_noWorldDraw	bool m_noWorldDraw	type of member (source only)	inferred	dda1752d	compartment.cpp (+0x1)
+game/CPartBin.h	CPart	CPart	CPart	type	evidenced	6af1dbdc	was private to dmesh.cpp
+game/CPartBin.h	CPartBin	CPartBin	CPartBin	type	evidenced	6af1dbdc	was private to animated.cpp, dmesh.cpp
+game/CPartBin.h	CPartBin	DMMorphTarget	CPartBin	type	evidenced	6af1dbdc	private to dmmorph.cpp; it began at the part's +0x30 (list is m_lists)
+game/CParticleSystem.h	CParticleSystem	AttachedEffectView	CParticleSystem	type	evidenced	6af1dbdc	private to projectilebullet.cpp
+game/CParticleSystem.h	CParticleSystem	ParticleSystemView	CParticleSystem	type	evidenced	6af1dbdc	private to world_object.cpp
+game/CPathNode.h	CPathNode	PathNodeView	CPathNode	type	evidenced	97826670	private to bsbifunc.cpp
+game/CPathNodeList.h	CPathNodeList	CPathNodeList	CPathNodeList	type	evidenced	97826670	was private to AIFilter.cpp, PathNodeList.cpp, bsbifunc.cpp
+game/CPathNodeList.h	PathNodes	PathNodes	PathNodes	type	evidenced	97826670	was private to PathNodeList.cpp
+game/CPlane.h	CPlane	CFrustumPlane	CPlane	type	evidenced	f666cdc9	private to sphere.cpp
+game/CPlayerWeaponObject.h	CPlayerWeaponObject	m_unknown30f4	m_muzzleFlash	member	evidenced	25abd132	
+game/CPlayerWeaponObject.h	CPlayerWeaponObject	m_value318c	m_recoilYaw	member	inferred	25abd132	
+game/CPlayerWeaponObject.h	CPlayerWeaponObject	m_value3190	m_recoilPitch	member	inferred	25abd132	
+game/CPlayerWeaponObject.h	CPlayerWeaponObject	m_flag0	m_aiming	member	inferred	25abd132	
+game/CPlayerWeaponObject.h	CPlayerWeaponObject	m_flag3	m_hasMuzzleFlash	member	inferred	25abd132	
+game/CPlayerWeaponObject.h	CPlayerWeaponObject	m_unknown31d4	m_lastReserve	member	inferred	25abd132	
+game/CProjectileBullet.h	CProjectileBullet	virtual int GetScriptBulletType() const	virtual EScriptBulletType GetScriptBulletType() const	signature	inferred	6af1dbdc	
+game/CProjectileBullet.h	CProjectileBullet	AttachedEffectView* m_effect	CParticleSystem* m_effect	type of member	evidenced	6af1dbdc	
+game/CScreen.h	CScreen	CScreenView	CScreen	type	evidenced	ad582133	private to ConfigGC.cpp, popup.cpp
+game/CScreen.h	CScreen	virtual unsigned long Wait()	virtual int Wait()	signature	inferred	f666cdc9	
+game/CShellMenu.h	CShellMenu	m_flag6569	m_turnedOff	member	evidenced	25abd132	
+game/CSkyBox.h	CSkyBox	CSkyBox	CSkyBox	type	evidenced	b6b75a37	was private to Moh2.cpp, mainloop.cpp, skybox.cpp
+game/CSkyBox.h	SVertex	SVertex	SVertex	type	evidenced	b6b75a37	was private to skybox.cpp
+game/CSoundStream.h	CSoundStream	PlayOpts m_play	SNDPLAYOPTS m_play	type of member	evidenced	ff01a2a5	
+game/CSoundTable.h	SSoundParms	m_volumeMin	m_soundMin	member	inferred	262f1216	
+game/CSoundTable.h	SSoundParms	m_volumeMax	m_soundMax	member	inferred	262f1216	
+game/CSoundTable.h	SSoundParms	m_value2	m_volume	member	inferred	262f1216	
+game/CStaticAnimMesh.h	CStaticAnimMesh	CStaticAnimMesh	CStaticAnimMesh	type	evidenced	f666cdc9	was private to hierobject.cpp, staticmesh.cpp, staticobjfactory.cpp
+game/CStaticObject.h	CStaticObject	StaticObjectView	CStaticObject	type	evidenced	6af1dbdc	private to thrownbullet.cpp
+game/CStaticObject.h	CStaticObject	m_value1b0	m_scriptScaleRate	member	inferred	25abd132	
+game/CStaticObject.h	CStaticObject	m_value1b4	m_scriptScale	member	inferred	25abd132	
+game/CTexture.h	CTexture	m_value34	m_hasPalette	member	inferred	25abd132	
+game/CTexturePack.h	CTextureRecord	value34	hasPalette	member	inferred	25abd132	
+game/CThrownBullet.h	CThrownBullet	virtual int GetScriptBulletType() const	virtual EScriptBulletType GetScriptBulletType() const	signature	inferred	6af1dbdc	
+game/CThrownBullet.h	CThrownBullet	m_flag10	m_exploding	member	evidenced	25abd132	
+game/CThrownBullet.h	CThrownBullet	m_flag08	m_noExplosion	member	inferred	25abd132	
+game/CThrownObject.h	CThrownObject	flag0	airborne	member	inferred	25abd132	
+game/CThrownObject.h	CThrownObject	flag1	onGround	member	inferred	25abd132	
+game/CThrownObject.h	CThrownObject	flag2	pushed	member	inferred	25abd132	
+game/CThrownObject.h	CThrownObject	flag3	recycled	member	inferred	25abd132	
+game/CUserMessageTable.h	CUserMessageTable	MessageTableView	CUserMessageTable	type	evidenced	b3391907	private to Moh2.cpp, mainloop.cpp, player.cpp
+game/CUserMessageTable.h	CUserMessageTable	ObjectiveTextTableView	CUserMessageTable	type	evidenced	b3391907	private to Pause.cpp
+game/CVector4.h	CVector4	DMLightView	CVector4	type	evidenced	6af1dbdc	private to dmrender.cpp
+game/CViewport.h	CViewport	ViewportView	CViewport	type	evidenced	ad582133	private to player.cpp, player_weapon_object.cpp, pumhandler.cpp, sprite.cpp
+game/CWorldObject.h	CWorldObject	unsigned char[0x18] m_factory	dwi::CMemFactory m_factory	type of member	evidenced	6af1dbdc	
+game/DMRender.h	DMLighting_T	DMLighting_T	DMLighting_T	type	evidenced	6af1dbdc	was private to animated.cpp, dmrender.cpp
+game/FILEHANDLE.h	FILE	FILE	FILE	type	inferred	d6b3a5a0	was private to filedev.cpp
+game/FILEHANDLE.h	HANDLE_def	HANDLE_def	HANDLE_def	type	evidenced	d6b3a5a0	was private to filedev.cpp, filesys.cpp
+game/FILESYS.h	FILESYSOPTSVIEW	FILESYSOPTSVIEW	FILESYSOPTSVIEW	type	inferred	d6b3a5a0	was private to filesys.cpp, filesysopts.cpp, hlafile.cpp
+game/FILESYS.h	FILESYSOPTSVIEW	FILESYSOPTS	FILESYSOPTSVIEW	type	inferred	d6b3a5a0	private to hlsfile.cpp
+game/FONTDRIVER.h	FONTBATCH	FONTBATCH	FONTBATCH	type	inferred	d6b3a5a0	was private to fontdraw.cpp
+game/FONTDRIVER.h	FONTDRIVER	FONTDRIVER	FONTDRIVER	type	inferred	d6b3a5a0	was private to fontcreate.cpp, fontdraw.cpp, fontnull.cpp
+game/FONTDRIVER.h	FONTDRIVEREXT	FONTDRIVEREXT	FONTDRIVEREXT	type	inferred	d6b3a5a0	was private to fontdraw.cpp, fontdriver.cpp
+game/ISceneNode.h	ISceneNode	ShooterView	ISceneNode	type	evidenced	6af1dbdc	private to world_object.cpp
+game/ISceneNode.h	ISceneNode	void* m_extentMinX	SExtent* m_extentMinX	type of member	evidenced	7d2e3032	
+game/ISceneNode.h	ISceneNode	void* m_extentMaxX	SExtent* m_extentMaxX	type of member	evidenced	7d2e3032	
+game/ISceneNode.h	ISceneNode	void* m_extentMinY	SExtent* m_extentMinY	type of member	evidenced	7d2e3032	
+game/ISceneNode.h	ISceneNode	void* m_extentMaxY	SExtent* m_extentMaxY	type of member	evidenced	7d2e3032	
+game/ISceneNode.h	SExtent	ExtentNodeView	SExtent	type	evidenced	7d2e3032	private to anim_obj.cpp, animplayer.cpp, collisionvolume.cpp, hierobject.cpp, projectilebullet.cpp, static_obj.cpp
+game/ISceneNode.h	SExtent	CameraFollowerView	SExtent	type	evidenced	7d2e3032	private to camera.cpp
+game/ISceneNode.h	SExtent	SortKeyView	SExtent	type	evidenced	7d2e3032	private to hearingvolume.cpp
+game/ISceneNode.h	SExtent	SweepEndpoint	SExtent	type	evidenced	7d2e3032	private to player.cpp
+game/ISceneNode.h	SExtent	BOUNDVIEW	SExtent	type	evidenced	7d2e3032	private to thrown_obj.cpp
+game/ISceneNode.h	SExtent	SExtentView	SExtent	type	evidenced	7d2e3032	private to thrownbullet.cpp
+game/ISceneNode.h	SExtent	WorldBoundView	SExtent	type	evidenced	7d2e3032	private to world_object.cpp
+game/LevelFileContents.h	TLTPlayerWeaponResource	value3190	recoilPitch	member	inferred	25abd132	
+game/LevelFileContents.h	TLTPlayerWeaponResource	value318c	recoilYaw	member	inferred	25abd132	
+game/MGTriggerObject.h	MGTriggerObjectView	MGTriggerObjectView	MGTriggerObjectView	type	inferred	f666cdc9	was private to player.cpp, propdat.cpp
+game/MPC_CODEC_INTERNAL.h	ChunkDataView	ChunkDataView	ChunkDataView	type	inferred	7401911b	was private to rcmp_mpc_codec.cpp
+game/MPC_CODEC_INTERNAL.h	MPC_CODEC_INTERNAL	MPC_CODEC_INTERNAL	MPC_CODEC_INTERNAL	type	evidenced	7401911b	was private to getpic.cpp, rcmp_mpc_codec.cpp
+game/MPC_CODEC_INTERNAL.h	MPC_FRAME	MPC_FRAME	MPC_FRAME	type	evidenced	7401911b	was private to rcmp_mpc_codec.cpp
+game/MPC_CODEC_INTERNAL.h	TDLIST	TDLIST	TDLIST	type	evidenced	7401911b	was private to rcmp_mpc_codec.cpp
+game/MPC_CODEC_INTERNAL.h	TDLNODE	TDLNODE	TDLNODE	type	evidenced	7401911b	was private to rcmp_mpc_codec.cpp
+game/mpeg2dec.h	layer_data	layer_data	layer_data	type	inferred	7401911b	was private to getblk.cpp, gethdr.cpp, getpic.cpp, rcmp_mpc_codec.cpp
+game/mpeg2dec.h	layer_data	LayerDataView	layer_data	type	inferred	7401911b	private to getbits.cpp, getvlc.cpp
+game/ObjectiveList.h	ObjectiveListView	ObjectiveListView	ObjectiveListView	type	inferred	b3391907	was private to Pause.cpp, ShellMenu.cpp
+game/ObjectiveList.h	ObjectiveView	ObjectiveView	ObjectiveView	type	inferred	b3391907	was private to Pause.cpp, ShellMenu.cpp
+game/Pause.h	Pause	m_flag95	m_quitGame	member	evidenced	25abd132	
+game/PropBSP.h	_PropBSPLeaf	field04	waypointCount	member	inferred	25abd132	
+game/PropBSP.h	_PropBSPLeaf	field24	waypoints	member	inferred	25abd132	
+game/PropBSP.h	PBSPHeader	field24	rootOffset	member	inferred	25abd132	
+game/RCMP.h	AUDIO_PLAYER	AUDIO_PLAYER	AUDIO_PLAYER	type	evidenced	7401911b	was private to audioplayer.cpp, avplayer.cpp
+game/RCMP.h	AV_PLAYER	AV_PLAYER	AV_PLAYER	type	evidenced	7401911b	was private to avplayer.cpp, rcmp_main.cpp
+game/RCMP.h	CHUNK	CHUNK	CHUNK	type	evidenced	7401911b	was private to avplayer.cpp, rcmp_mpc_codec.cpp, rcmpbase.cpp
+game/RCMP.h	CHUNK	m_data	m_block	member (source only)	inferred	7401911b	NAME REUSED, rename first: m_data is now +0x4; this one (+0x0) is m_block; avplayer.cpp, rcmpbase.cpp
+game/RCMP.h	CHUNK	m_next	m_data	member (source only)	inferred	7401911b	only after the old m_data (+0x0) has been renamed; avplayer.cpp (+0x4), rcmpbase.cpp (+0x4)
+game/RCMP.h	CODEC	CODEC	CODEC	type	evidenced	7401911b	was private to getpic.cpp, rcmp_mpc_codec.cpp, rcmpbase.cpp
+game/RCMP.h	CODEC_IDATA	CODEC_IDATA	CODEC_IDATA	type	evidenced	7401911b	was private to avplayer.cpp, rcmpbase.cpp
+game/RCMP.h	DECODER	DECODER	DECODER	type	evidenced	7401911b	was private to avplayer.cpp, hwvideodisplaylist.cpp, rcmp_mpc_codec.cpp, rcmpbase.cpp, swvideodisplaylist.cpp
+game/RCMP.h	FRAME	FRAME	FRAME	type	evidenced	7401911b	was private to getpic.cpp, hwvideodisplaylist.cpp, rcmp_main.cpp, rcmp_mpc_codec.cpp, swvideodisplaylist.cpp
+game/RCMP.h	FrameShapeView	MPDImageView	FrameShapeView	type	inferred	7401911b	private to getpic.cpp
+game/RCMP.h	FrameShapeView	FrameDataView	FrameShapeView	type	inferred	7401911b	private to hwvideodisplaylist.cpp
+game/RCMP.h	FrameShapeView	FrameHeaderView	FrameShapeView	type	inferred	7401911b	private to rcmp_mpc_codec.cpp, swvideodisplaylist.cpp
+game/RCMP.h	FrameShapeView	FrameInfo	FrameShapeView	type	inferred	7401911b	private to rcmp_main.cpp
+game/RCMP.h	GETCHUNKFUNC	GETCHUNKFUNC	GETCHUNKFUNC	type	inferred	7401911b	was private to avplayer.cpp, rcmpbase.cpp
+game/RCMP.h	LOAD_ENUM	LOAD_ENUM	LOAD_ENUM	type	evidenced	7401911b	was private to avplayer.cpp, rcmp_main.cpp
+game/RCMP.h	RCMP_SYSTEM	RCMP_SYSTEM	RCMP_SYSTEM	type	evidenced	7401911b	was private to rcmp2real.cpp, audioplayer.cpp, avplayer.cpp, bigswizzler.cpp, bigyuvswizzler.cpp, hwvideodisplaylist.cpp, rcmp_main.cpp, rcmp_mpc_codec.cpp, rcmpbase.cpp, swvideodisplaylist.cpp
+game/RCMP.h	RELEASECHUNKFUNC	RELEASECHUNKFUNC	RELEASECHUNKFUNC	type	inferred	7401911b	was private to avplayer.cpp, rcmpbase.cpp
+game/RCMP.h	SOUND_ENUM	SOUND_ENUM	SOUND_ENUM	type	evidenced	7401911b	was private to avplayer.cpp, rcmp_main.cpp
+game/RCMP.h	STREAMER	STREAMER	STREAMER	type	evidenced	7401911b	was private to avplayer.cpp
+game/RCMP.h	VIDEO_DRIVER	VIDEO_DRIVER	VIDEO_DRIVER	type	evidenced	7401911b	was private to hwvideodisplaylist.cpp, swvideodisplaylist.cpp
+game/RCMP.h	VIDEO_DRIVER	VIDEO_DISPLAY	VIDEO_DRIVER	type	evidenced	7401911b	private to rcmp_main.cpp
+game/REALMemory.h	BList	BList	BList	type	inferred	d6b3a5a0	was private to aramalloc.cpp
+game/REALMemory.h	BNode	BNode	BNode	type	inferred	d6b3a5a0	was private to aramalloc.cpp, bmem.cpp
+game/REALMemory.h	BPool	BPool	BPool	type	evidenced	d6b3a5a0	was private to bmem.cpp
+game/REALMemory.h	BPoolMan	BPoolMan	BPoolMan	type	evidenced	d6b3a5a0	was private to aramalloc.cpp, bmem.cpp
+game/REALMemory.h	MEMBLOCK	MEMBLOCK	MEMBLOCK	type	evidenced	d6b3a5a0	was private to memalloc.cpp, memblock.cpp, memclass.cpp, memfree.cpp, memlist.cpp, memstd.cpp, resize.cpp
+game/REALMemory.h	MEMCLASS	MEMCLASS	MEMCLASS	type	evidenced	d6b3a5a0	was private to memalloc.cpp, memclass.cpp, memfree.cpp, meminit.cpp, memlist.cpp, memrestore.cpp, resize.cpp
+game/REALPrint.h	PRINTCHANNEL	PRINTCHANNEL	PRINTCHANNEL	type	evidenced	d6b3a5a0	was private to printn3.cpp, printstr.cpp
+game/REALPrint.h	PrintDeviceView	PrintDeviceView	PrintDeviceView	type	inferred	d6b3a5a0	was private to printn3.cpp, printstr.cpp
+game/REALThread.h	MUTEX	MUTEX	MUTEX	type	inferred	d6b3a5a0	was private to mutex2.cpp
+game/REALThread.h	SIGNAL	SIGNAL	SIGNAL	type	inferred	d6b3a5a0	was private to signals.cpp, threads.cpp
+game/REALThread.h	TIMERMSG	TIMERMSG	TIMERMSG	type	evidenced	d6b3a5a0	was private to inittmr.cpp, timerthread.cpp
+game/ScreenExport.h	LibraryInfoView	LibraryInfoView	LibraryInfoView	type	inferred	b3391907	was private to ShellMenu.cpp, TibPolygon_process.cpp, TibText.cpp, isShellLibrary.cpp, ispauselibrary.cpp
+game/ScreenExport.h	ScreenInfoView	ScreenInfoView	ScreenInfoView	type	inferred	b3391907	was private to IStudioFuncs.cpp, isShellGroup.cpp, ispausegroup.cpp
+game/ScriptData.h	PlayerScriptDataView	PlayerScriptDataView	PlayerScriptDataView	type	inferred	f666cdc9	was private to bsbifunc.cpp, player.cpp
+game/ScriptData.h	PlayerScriptDataView	PlayerHiddenView	PlayerScriptDataView	type	inferred	f666cdc9	private to bsbifunc.cpp
+game/ScriptData.h	PlayerScriptDataView	DisguiseView	PlayerScriptDataView	type	inferred	f666cdc9	private to bsbifunc.cpp
+game/ScriptData.h	ScriptDataView	ScriptDataView	ScriptDataView	type	inferred	f666cdc9	was private to bsbifunc.cpp, player.cpp
+game/ScriptData.h	ScriptDataView	ObjectInfoView	ScriptDataView	type	inferred	f666cdc9	private to bsbifunc.cpp
+game/ScriptData.h	SoldierScriptDataView	SharedDataView	SoldierScriptDataView	type	inferred	f666cdc9	private to bsbifunc.cpp
+game/ScriptData.h	SoldierScriptDataView	PlayerGrenadeView	SoldierScriptDataView	type	inferred	f666cdc9	private to bsbifunc.cpp
+game/ScriptData.h	SoldierScriptDataView	MovePointInstanceView	SoldierScriptDataView	type	inferred	f666cdc9	private to bsbifunc.cpp
+game/ScriptData.h	SoldierScriptDataView	ScriptMovePointView	SoldierScriptDataView	type	inferred	f666cdc9	private to bsbifunc.cpp
+game/ScriptData.h	SoldierScriptDataView	ObjectInfoView	SoldierScriptDataView	type	inferred	f666cdc9	private to bsbifunc.cpp; its type word is ScriptDataView, its x/y/z are this record's position
+game/ShellSoundEvent.h	ShellSoundEvent	ShellSoundEvent	ShellSoundEvent	type	inferred	b3391907	was private to GameMessage.cpp, ShellMenu.cpp
+game/SNDBank.h	SNDIPATCHHEADER	field02	codecVersion	member	evidenced	c91022ff	
+game/SNDBank.h	SNDIPATCHHEADER	pitch	detune	member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	pitchRandom	detuneRandom	member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	lowVolume	lowVelocity	member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	highVolume	highVelocity	member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	field0e	unknown0e	member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	field0f	envStages	member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	fineTune	wheelRange	member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	mixmode	type	member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	field16	fxSend	member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	field1b	volLfoLength	member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	field1c	volLfoRandom	member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	field1d	pitchLfoLength	member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	field1e	pitchLfoRandom	member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	field1f	unknown1f	member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	field20	volumeCurve	member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	field24	wheelCurve	member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	field2c	volLfo	member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	field30	pitchLfo	member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	field54	pitchLfoDepth	member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	field78	loopDataOffset	member	inferred	c91022ff	
+game/SNDBank.h	SNDIPATCHHEADER	extra	stretch	member	inferred	9b07cb35	
+game/SNDBank.h	SNDIPATCHHEADER	extraLength	stretchSize	member	inferred	9b07cb35	
+game/SNDBank.h	SNDIPATCHHEADER	links	azimuths	member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	int field20	signed char* volumeCurve	type of member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	int field24	signed char* wheelCurve	type of member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	int field2c	signed char* volLfo	type of member	inferred	a183c68c	
+game/SNDBank.h	SNDIPATCHHEADER	int field30	signed char* pitchLfo	type of member	inferred	a183c68c	
+game/SNDDriver.h	SNDDRVDMA	SNDDRVDMA	SNDDRVDMA	type	inferred	9b07cb35	was private to snddrv.c
+game/SNDDriver.h	SNDDRVPKTCHAN	SNDDRVPKTCHAN	SNDDRVPKTCHAN	type	evidenced	9b07cb35	was private to snddrv.c
+game/SNDDriver.h	SNDDRVVIEW	SNDDRVVIEW	SNDDRVVIEW	type	inferred	9b07cb35	was private to sdfx.c, snddrv.c
+game/SNDDriver.h	SNDDRVVIEW	silence	silencePcm	member (source only)	inferred	9b07cb35	NAME REUSED, rename first: silence is now +0xe70, the old aram; this one (+0xe74) is silencePcm; snddrv.c
+game/SNDDriver.h	SNDDRVVIEW	aramhalf	silencePcm	member (source only)	inferred	9b07cb35	snddrv.c (+0xe74)
+game/SNDDriver.h	SNDDRVVIEW	aram	silence	member (source only)	inferred	9b07cb35	only after the old silence (+0xe74) has become silencePcm; snddrv.c (+0xe70)
+game/SNDDriver.h	SNDDRVVOICE	SNDDRVVOICE	SNDDRVVOICE	type	inferred	9b07cb35	was private to snddrv.c
+game/SNDDriver.h	SNDDRVVOICE	SNDDRVCHANNELVIEW	SNDDRVVOICE	type	inferred	9b07cb35	private to snddrv.c
+game/SNDFilter.h	AMPLFSTATE	AMPLFSTATE	AMPLFSTATE	type	evidenced	a5548115	was private to sfamplf.c
+game/SNDFilter.h	BPFSTATE	BPFSTATE	BPFSTATE	type	evidenced	a5548115	was private to sfbpffir8.c
+game/SNDFilter.h	ECHOSTATE	ECHOSTATE	ECHOSTATE	type	evidenced	a5548115	was private to sfecho.c
+game/SNDFilter.h	FT24_32STATE	FT24_32STATE	FT24_32STATE	type	evidenced	a5548115	was private to sfft24.c, smixer.c, smixfx.c
+game/SNDFilter.h	HPFSTATE	HPFSTATE	HPFSTATE	type	evidenced	a5548115	was private to sfhpffir8.c, smixhip.c
+game/SNDFilter.h	LPFRCSTATE	LPFRCSTATE	LPFRCSTATE	type	evidenced	a5548115	was private to sflpf.c, smixlowp.c
+game/SNDFilter.h	LPFSTATE	LPFSTATE	LPFSTATE	type	evidenced	a5548115	was private to sflpffir8.c
+game/SNDFilter.h	MIXERSTATE	MIXERSTATE	MIXERSTATE	type	evidenced	a5548115	was private to sfmixer.c
+game/SNDFilter.h	RESONSTATE	RESONSTATE	RESONSTATE	type	evidenced	a5548115	was private to sfreson.c
+game/SNDFilter.h	RSFSTATE	RSFSTATE	RSFSTATE	type	inferred	a5548115	was private to sfrsf.c, smixptch.c
+game/SNDFilter.h	SFILTER	SFILTER	SFILTER	type	inferred	a5548115	was private to sfilter.c, smixer.c
+game/SNDFilter.h	SFILTER	SFILTERPLUGINVIEW	SFILTER	type	inferred	a5548115	private to sfreson.c
+game/SNDFilter.h	SFILTER	SNDSOURCE	SFILTER	type	inferred	a5548115	private to sfrsf.c
+game/SNDFilter.h	SFILTER	MIXFXFILTERVIEW	SFILTER	type	inferred	a5548115	private to smix_restorefx2.c
+game/SNDFilter.h	SFILTER	MIXFXHEADVIEW	SFILTER	type	inferred	a5548115	private to smixfx.c
+game/SNDFilter.h	SNDFIRSTATE	SNDFIRSTATE	SNDFIRSTATE	type	evidenced	a5548115	was private to sfir.c, sfir8.c
+game/SNDFilter.h	SPLITSTATE	SPLITSTATE	SPLITSTATE	type	evidenced	a5548115	was private to sfsplit.c
+game/SNDFilter.h	SRCSTATE	SRCSTATE	SRCSTATE	type	evidenced	a5548115	was private to sfsrc.c
+game/SNDFilter.h	TIMESTRETCHSTATE	TIMESTRETCHSTATE	TIMESTRETCHSTATE	type	evidenced	a5548115	was private to stretch.c
+game/SNDMixer.h	MIXFXFILTHEADER	MIXFXHEADERVIEW	MIXFXFILTHEADER	type	evidenced	a5548115	private to sfxrevc.c, smix_restorefx2.c, smixfx.c
+game/SNDMixer.h	REVERBSTATE	REVERBSTATE	REVERBSTATE	type	inferred	a5548115	was private to sfxrev.c
+game/SNDMixer.h	REVERBSTATE	SNDFBENTRYVIEW	REVERBSTATE	type	inferred	a5548115	private to sfxrevc.c
+game/SNDMixer.h	REVERBSTATE	REVERBVIEW	REVERBSTATE	type	inferred	a5548115	private to smixfx.c
+game/SNDMixer.h	REVERBSTATE	length	readpos	member (source only)	inferred	a5548115	NAME REUSED, rename first: length is now +0x8; this one (+0x4) is readpos; SNDFBENTRYVIEW in sfxrevc.c
+game/SNDMixer.h	REVERBSTATE	length2	length	member (source only)	inferred	a5548115	only after the old length (+0x4) has been renamed; SNDFBENTRYVIEW in sfxrevc.c (+0x8)
+game/SNDMixer.h	SNDFX	SNDFX	SNDFX	type	inferred	a5548115	was private to smixer.c
+game/SNDMixer.h	SNDMIX	SNDMIX	SNDMIX	type	inferred	a5548115	was private to smixer.c
+game/SNDMixer.h	SNDMIX	SNDMIXVIEW	SNDMIX	type	inferred	a5548115	private to sfxrevc.c, smixfx.c, suppf.c
+game/SNDMixer.h	SNDMIXOPTS	SNDMIXOPTS	SNDMIXOPTS	type	inferred	a5548115	was private to smixer.c
+game/SNDMixer.h	SNDMIXOPTS	MIXINITVIEW	SNDMIXOPTS	type	inferred	9b07cb35	private to snddrv.c
+game/SNDMixer.h	SNDMIXVOICE	SNDMIXVOICE	SNDMIXVOICE	type	evidenced	a5548115	was private to smixer.c
+game/SNDPacketPlayer.h	SNDPKTCALLBACK	SNDPKTCALLBACK	SNDPKTCALLBACK	type	inferred	9b07cb35	was private to spktplay.c
+game/SNDPacketPlayer.h	SNDPKTPLAYER	SNDPKTPLAYER	SNDPKTPLAYER	type	inferred	9b07cb35	was private to spktplay.c
+game/SNDPacketPlayer.h	SNDPKTPLAYPACKET	SNDPKTPLAYPACKET	SNDPKTPLAYPACKET	type	inferred	9b07cb35	was private to spktplay.c
+game/SNDPacketPlayer.h	SNDPKTSUBMIT	SNDPKTSUBMIT	SNDPKTSUBMIT	type	inferred	9b07cb35	was private to spktplay.c
+game/SNDPacketPlayer.h	SNDPKTSUBMIT	SNDSTREAMPACKET	SNDPKTSUBMIT	type	inferred	9b07cb35	private to sst.c
+game/SNDPacketPlayer.h	SNDPPSVIEW	SNDPPSVIEW	SNDPPSVIEW	type	inferred	9b07cb35	was private to spktctoh.c, spktplay.c
+game/SNDStream.h	SNDSTREAMCHANNEL	SNDSTREAMCHANNEL	SNDSTREAMCHANNEL	type	evidenced	ff01a2a5	was private to sst.c
+game/SNDStream.h	SSndStreamStatus	SSndStreamStatus	SSndStreamStatus	type	evidenced	ff01a2a5	was in CSoundStream.h
+game/SNDStream.h	SSndStreamStatus	SNDSTRMSTATUSVIEW	SSndStreamStatus	type	evidenced	7401911b	private to avplayer.cpp
+game/SNDStream.h	SSndStreamStatus	unknown00	m_requests, m_request, m_buffered	member	inferred	ff01a2a5	
+game/SNDStream.h	SSndStrmRequestStatus	SSndStrmRequestStatus	SSndStrmRequestStatus	type	evidenced	ff01a2a5	was in CSoundStream.h
+game/SNDStream.h	SSndStrmRequestStatus	PathxRequestStatusView	SSndStrmRequestStatus	type	evidenced	ff01a2a5	private to pathxSND.c
+game/SNDStream.h	SSndStrmRequestStatus	STREAMREQUESTVIEW	SSndStrmRequestStatus	type	evidenced	ff01a2a5	private to saemsstr.c
+game/SNDStream.h	SSndStrmRequestStatus	SNDSTRMREQUESTVIEW	SSndStrmRequestStatus	type	evidenced	7401911b	private to avplayer.cpp
+game/SNDStream.h	SSndStrmRequestStatus	unknown04	m_played, m_remaining, m_buffered	member	inferred	ff01a2a5	
+game/SNDSystem.h	SNDFXBUS	SNDFXBUS	SNDFXBUS	type	inferred	a183c68c	was private to seffect.c
+game/SNDSystem.h	SNDGSVIEW	SNDGSVIEW	SNDGSVIEW	type	inferred	a183c68c	was private to saems.c, saemsbnk.c, salloc.c, satospkr.c, sbadd.c, sclnt100.c, smemman.c, smixer.c, snddrv.c, spat2hdr.c, ssysinit.c, ssysserv.c, stagpat.c, susercb.c, svol.c
+game/SNDSystem.h	SNDGSVIEW	SndGlobalsView	SNDGSVIEW	type	inferred	a183c68c	private to sbasync.c
+game/SNDSystem.h	SNDGSVIEW	SNDGSView	SNDGSVIEW	type	inferred	a183c68c	private to ssysreal.c
+game/SNDSystem.h	SNDGSVIEW	SNDPLATGSVIEW	SNDGSVIEW	type	inferred	a183c68c	private to snddrv.c
+game/SNDSystem.h	SNDGSVIEW	pan[5][4]	pan[4][4]	type of member (source only)	inferred	a183c68c	SAME NAME, OTHER INDEX: starts one row later (+0x208, was +0x200), so pan[channels] is now pan[channels - 1]; spat2hdr.c
+game/SNDSystem.h	SNDMEMPOOLVIEW	SNDMEMPOOLVIEW	SNDMEMPOOLVIEW	type	inferred	a183c68c	was private to smemman.c
+game/SNDSystem.h	SNDMEMRECORDVIEW	SNDMEMRECORDVIEW	SNDMEMRECORDVIEW	type	inferred	a183c68c	was private to smemman.c
+game/SNDSystem.h	SNDSYSOPTS	SNDSYSOPTS	SNDSYSOPTS	type	inferred	a183c68c	was private to ssysinit.c
+game/SNDSystem.h	SNDSYSOPTS	SNDOUTOPTS	SNDSYSOPTS	type	inferred	a183c68c	private to snddrv.c
+game/SNDSystem.h	SNDSYSOPTS	SNDSYSOPTSCORE	SNDSYSOPTS	type	inferred	a183c68c	private to ssysinit.c
+game/SNDSystem.h	SNDSYSTEM	SNDSYSOPTSHOLDER	SNDSYSTEM	type	inferred	a183c68c	private to ssysinit.c
+game/SNDSystem.h	SNDSYSTEM	SNDSYSOPTSALL	SNDSYSTEM	type	inferred	a183c68c	private to ssysinit.c
+game/SNDSystem.h	SNDSYSTEM	SoundSysOptsView	SNDSYSTEM	type	inferred	a183c68c	private to sound.cpp
+game/SNDSystem.h	SNDVOICEVIEW	SNDVOICEVIEW	SNDVOICEVIEW	type	inferred	a183c68c	was private to saemsbnk.c, scalcfx.c, scalcpitch.c, sdfx.c, sgetpvol.c, slib.c, smasterv.c, snddrv.c, spatkey.c, spktplay.c, ssysreal.c, stagpat.c
+game/SNDSystem.h	SNDVOICEVIEW	SNDVOICE	SNDVOICEVIEW	type	inferred	a183c68c	private to salloc.c
+game/SNDSystem.h	SNDVOICEVIEW	SNDVOICEFXVIEW	SNDVOICEVIEW	type	inferred	a183c68c	private to snddrv.c
+game/SNDSystem.h	SNDVOICEVIEW	SNDCHANVIEW	SNDVOICEVIEW	type	inferred	a183c68c	private to svol.c
+game/SNDSystem.h	SNDVOICEVIEW	pitch	outPitch	member (source only)	inferred	a183c68c	NAME REUSED, rename first: pitch is now +0x7a; this one (+0x7e) is outPitch; saemsbnk.c, snddrv.c
+game/SNDSystem.h	SNDVOICEVIEW	rate	pitchMult	member (source only)	inferred	a183c68c	NAME REUSED, rename first: rate is now +0x1c; this one (+0x7c) is pitchMult; scalcpitch.c
+game/SNDSystem.h	SNDVOICEVIEW	channels	channelCount	member (source only)	inferred	a183c68c	NAME REUSED, rename first: channels is now +0x4; this one (+0x1f) is channelCount; sdfx.c, spktplay.c
+game/SNDSystem.h	SNDVOICEVIEW	volume	outVolume	member (source only)	inferred	a183c68c	NAME REUSED, rename first: volume is now +0x34; this one (+0x45) is outVolume; sdfx.c, snddrv.c
+game/SNDSystem.h	SNDVOICEVIEW	patch	patchKey	member (source only)	inferred	a183c68c	NAME REUSED, rename first: patch is now +0xc; this one (+0x22) is patchKey; spatkey.c
+game/SNDSystem.h	SNDVOICEVIEW	volume	soundVolume	member (source only)	inferred	a183c68c	NAME REUSED, rename first: volume is now +0x34; this one (+0x44) is soundVolume; stagpat.c
+game/SNDSystem.h	SNDVOICEVIEW	azimuth	baseAzimuth	member (source only)	inferred	a183c68c	NAME REUSED, rename first: azimuth is now +0x18; this one (+0x46) is baseAzimuth; stagpat.c
+game/SNDSystem.h	SNDVOICEVIEW	pitch	detune	member (source only)	inferred	a183c68c	NAME REUSED, rename first: pitch is now +0x7a; this one (+0x78) is detune; stagpat.c
+game/SNDSystem.h	SNDVOICEVIEW	fxSend	channels	member (source only)	inferred	a183c68c	NAME REUSED, rename first: fxSend is now +0x54; this one (+0x4) is channels; SNDCHANVIEW in svol.c
+game/SNDSystem.h	SNDVOICEVIEW	fxLevel	fxVolume	member (source only)	inferred	a183c68c	NAME REUSED, rename first: fxLevel is now +0x55; this one (+0x56) is fxVolume; SNDCHANVIEW in svol.c
+game/SNDSystem.h	SNDVOICEVIEW	channel	channels	member (source only)	inferred	a183c68c	only after the old channels (+0x1f) has been renamed; sdfx.c (+0x4)
+game/SNDSystem.h	SNDVOICEVIEW	voices	channels	member (source only)	inferred	a183c68c	only after the old channels (+0x1f) has been renamed; spktplay.c (+0x4)
+game/SNDTypes.h	SINT64	SINT64	SINT64	type	inferred	ff01a2a5	was private to saemsbnk.c, slinklst.c, sstrstat.c
+game/SNDTypes.h	SINT64	hi	lo	member (source only)	inferred	ff01a2a5	NAME REUSED, rename first: hi is now +0x4; this one (+0x0) is lo; saemsbnk.c
+game/SNDTypes.h	SINT64	lo	hi	member (source only)	inferred	ff01a2a5	NAME REUSED, rename first: lo is now +0x0; this one (+0x4) is hi; saemsbnk.c
+game/SNDTypes.h	SNDLINKLIST	SNDLINKLIST	SNDLINKLIST	type	evidenced	ff01a2a5	was private to slinklst.c, sst.c
+game/SNDTypes.h	SNDLINKNODE	SNDLINKNODE	SNDLINKNODE	type	evidenced	ff01a2a5	was private to slinklst.c, sst.c
+game/SNDTypes.h	SNDPLAYOPTS	CSoundStream::PlayOpts	SNDPLAYOPTS	type	evidenced	ff01a2a5	was in CSoundStream.h
+game/SNDTypes.h	SNDPLAYOPTS	SNDPLAYOPTS	SNDPLAYOPTS	type	evidenced	ff01a2a5	was private to pathxSND.c, saemsbnk.c, spktplay.c, splysdef.c, sst.c, stagpat.c, audioplayer.cpp
+game/SNDTypes.h	SNDPLAYOPTS	PLAYOPTSVIEW	SNDPLAYOPTS	type	evidenced	ff01a2a5	private to saemsstr.c
+game/SNDTypes.h	SNDPLAYOPTS	CSoundStream::PlayOpts::m_unknown08	azimuth	member	inferred	ff01a2a5	
+game/SNDTypes.h	SNDPLAYOPTS	volume	velocity	member (source only)	inferred	ff01a2a5	NAME REUSED, rename first: volume is now +0x0; this one (+0x3) is velocity; stagpat.c
+game/SNDTypes.h	SNDSAMPLEATTR	SNDSAMPLEATTR	SNDSAMPLEATTR	type	evidenced	ff01a2a5	was private to sbpatinf.c, spat2hdr.c, spktplay.c, sst.c
+game/SNDTypes.h	SNDSAMPLEATTR	PathxAttrView	SNDSAMPLEATTR	type	evidenced	ff01a2a5	private to pathxSND.c
+game/SNDTypes.h	SNDSAMPLEATTR	SNDATTR	SNDSAMPLEATTR	type	evidenced	ff01a2a5	private to sattrdef.c
+game/SNDTypes.h	SNDSAMPLEDESC	SNDSAMPLEDESC	SNDSAMPLEDESC	type	evidenced	ff01a2a5	was private to spat2hdr.c, sst.c
+game/SNDTypes.h	SNDSAMPLEDESC	PathxDescView	SNDSAMPLEDESC	type	evidenced	ff01a2a5	private to pathxSND.c
+game/SNDTypes.h	SNDSAMPLEFORMAT	SNDSAMPLEFORMAT	SNDSAMPLEFORMAT	type	evidenced	ff01a2a5	was private to sbpatinf.c, snddrv.c, spat2hdr.c, spktplay.c, sst.c
+game/SNDTypes.h	SNDSAMPLEFORMAT	PathxFormatView	SNDSAMPLEFORMAT	type	evidenced	ff01a2a5	private to pathxSND.c
+game/SNDTypes.h	SNDTAGINFO	SNDTAGINFO	SNDTAGINFO	type	evidenced	ff01a2a5	was private to sgettag.c, spat2hdr.c, stpparse.c
+game/SNDTypes.h	SNDUSERDATAINFO	SNDUSERDATAINFO	SNDUSERDATAINFO	type	inferred	ff01a2a5	was private to sbadd.c
+game/SNDTypes.h	SNDUSERDATAINFO	SNDSTREAMEVENT	SNDUSERDATAINFO	type	inferred	ff01a2a5	private to sst.c
+game/SNDTypes.h	SNDUSERDATAINFO	event	data	member (source only)	inferred	ff01a2a5	NAME REUSED, rename first: event is now +0x0; this one (+0x4) is data; SNDSTREAMEVENT in sst.c
+game/SNDTypes.h	SNDUSERDATAINFO	data	size	member (source only)	inferred	ff01a2a5	NAME REUSED, rename first: data is now +0x4; this one (+0x8) is size; SNDSTREAMEVENT in sst.c
+game/SNDTypes.h	SNDUSERDATAINFO	type	event	member (source only)	inferred	ff01a2a5	only after the old event (+0x4) has been renamed; SNDSTREAMEVENT in sst.c (+0x0)
+game/SNDUnpack.h	CEAXABLKDecf	CEAXABLKDecf	CEAXABLKDecf	type	evidenced	a5548115	was private to eaxadecf.cpp, supxaf.cpp, supxalf.cpp, supxapf.cpp
+game/SNDUnpack.h	MXAPACKETF	MXAPACKETF	MXAPACKETF	type	evidenced	a5548115	was private to eaxadecf.cpp
+game/SNDUnpack.h	UNPACKINITPARAMS	UNPACKINITPARAMS	UNPACKINITPARAMS	type	evidenced	a5548115	was private to supf.c, suplf.c, supmutf.c, supmutpf.c, suppf.c, supxaf.cpp, supxalf.cpp, supxapf.cpp
+game/SNDUnpack.h	UNPACKINITPARAMS	SNDUNPACKPARAMS	UNPACKINITPARAMS	type	evidenced	a5548115	private to smixer.c
+game/SNDUnpack.h	UNPACKLOOPSTATE	UNPACKLOOPSTATE	UNPACKLOOPSTATE	type	inferred	a5548115	was private to suplf.c
+game/SNDUnpack.h	UNPACKMTPSTATE	UNPACKMTPSTATE	UNPACKMTPSTATE	type	inferred	a5548115	was private to supmutpf.c
+game/SNDUnpack.h	UNPACKMTSTATE	UNPACKMTSTATE	UNPACKMTSTATE	type	inferred	a5548115	was private to supmutf.c
+game/SNDUnpack.h	UNPACKPSTATE	UNPACKPSTATE	UNPACKPSTATE	type	inferred	a5548115	was private to suppf.c
+game/SNDUnpack.h	UNPACKSTATE	UNPACKSTATE	UNPACKSTATE	type	inferred	a5548115	was private to supf.c
+game/SNDUnpack.h	UNPACKXALOOPSTATE	UNPACKXALOOPSTATE	UNPACKXALOOPSTATE	type	inferred	a5548115	was private to supxalf.cpp
+game/SNDUnpack.h	UNPACKXAPACKETSTATE	UNPACKXAPACKETSTATE	UNPACKXAPACKETSTATE	type	inferred	a5548115	was private to supxapf.cpp
+game/SNDUnpack.h	UNPACKXASTATE	UNPACKXASTATE	UNPACKXASTATE	type	inferred	a5548115	was private to supxaf.cpp
+game/SNDUnpack.h	UTALKSTATE	UTALKSTATE	UTALKSTATE	type	evidenced	a5548115	was private to sdecmut.c, supmutf.c, supmutpf.c
+game/SNDUnpack.h	XAFSTATE	XAFSTATE	XAFSTATE	type	evidenced	a5548115	was private to eaxadecf.cpp, supxalf.cpp, supxapf.cpp
+game/SysCriticalSection.h	MUTEXView	MUTEXView	MUTEXView	type	inferred	f666cdc9	was private to gcSystem.cpp
+game/SysCriticalSection.h	SysCriticalSectionView	SysCriticalSectionView	SysCriticalSectionView	type	inferred	f666cdc9	was private to gcSystem.cpp, system.cpp
+game/TibLibraryObject.h	TibLibraryObject	TibLibraryObject	TibLibraryObject	type	inferred	f666cdc9	was private to TibPolygon_process.cpp, TibText.cpp
+game/UISParam_t.h	UISParam_t	struct UISParam_t	union UISParam_t	type	evidenced	e58012db	
+game/UISParam_t.h	UISParam_t	UISStringParamView	UISParam_t	type	evidenced	e58012db	private to UISUtils.c
+game/UIStudio.h	UISControlInfo_t	UISControlInfo_t	UISControlInfo_t	type	evidenced	e58012db	was private to UISStack.c, UISUtils.c, UIStudio.c
+game/UIStudio.h	UISControlInfo_t	UISControlColorView	UISControlInfo_t	type	evidenced	e58012db	private to UIStudio.c
+game/UIStudio.h	UISInfo_t	UISInfo_t	UISInfo_t	type	evidenced	e58012db	was private to UISActionProcess.c, UISEvent.c, UISStack.c, UISUtils.c, UIStudio.c
+game/UIStudio.h	UISInfo_t	flags	eventMask	member (source only)	inferred	e58012db	NAME REUSED, rename first: flags is now +0x4; this one (+0x20) is eventMask; UISStack.c
+game/UIStudio.h	UISLoadFnc_t	UISLoadFnc_t	UISLoadFnc_t	type	inferred	e58012db	was private to UIStudio.c
+game/UIStudio.h	UISMessageFnc_t	UISCallback	UISMessageFnc_t	type	inferred	e58012db	private to UIStudio.c
+game/UIStudio.h	UISMessageFnc_t	UISExtFnc	UISMessageFnc_t	type	inferred	e58012db	private to UISStack.c
+game/UIStudio.h	UISModal_t	UISModal_t	UISModal_t	type	inferred	e58012db	was private to UISUtils.c, UIStudio.c
+game/UIStudio.h	UISModal_t	UISSavedStack_t	UISModal_t	type	inferred	e58012db	private to UISStack.c
+game/UIStudio.h	UISModal_t	stack	saved	member (source only)	inferred	e58012db	NAME REUSED, rename first: stack is now +0x20; this one (+0x0) is saved; UISSavedStack_t in UISStack.c
+game/UIStudio.h	UISModal_t	parent	stack	member (source only)	inferred	e58012db	only after the old stack (+0x0) has been renamed; UISSavedStack_t in UISStack.c (+0x20)
+game/UIStudio.h	UISPluginFnc_t	UISPluginFnc_t	UISPluginFnc_t	type	inferred	e58012db	was private to UIStudio.c
+game/UIStudio.h	UISPluginFnc_t	UISFunction_t	UISPluginFnc_t	type	inferred	e58012db	private to UIStudio.c
+game/UIStudio.h	UISPluginFnc_t	UISVisFunction_t	UISPluginFnc_t	type	inferred	e58012db	private to UIStudio.c
+game/UIStudio.h	UISPluginFnc_t	UISCallFnc	UISPluginFnc_t	type	inferred	e58012db	private to UISStack.c
+game/UIStudio.h	UISRateFnc_t	UISRateFnc_t	UISRateFnc_t	type	inferred	e58012db	was private to UISEvent.c, UIStudio.c
+game/UIStudio.h	UISRateFnc_t	UISRecord48_t	UISRateFnc_t	type	inferred	e58012db	private to UISUtils.c
+game/UIStudio.h	UISRateFnc_t	UISScreenRefView	UISRateFnc_t	type	inferred	e58012db	private to UIStudio.c
+game/UIStudio.h	UISScreen_t	UISScreen_t	UISScreen_t	type	evidenced	e58012db	was private to UISStack.c, UISUtils.c, UIStudio.c
+game/UIStudio.h	UISStackInfo_t	UISStackInfo_t	UISStackInfo_t	type	evidenced	e58012db	was private to UISStack.c, UISUtils.c, UIStudio.c
+game/UIStudio.h	UISThreadActionT	UISThreadActionT	UISThreadActionT	type	evidenced	e58012db	was private to UISActionProcess.c, UISStack.c, UIStudio.c
+game/UIStudio.h	UISThreadGroupInfoT	UISThreadGroupInfoT	UISThreadGroupInfoT	type	inferred	e58012db	was private to UISActionProcess.c, UISStack.c, UIStudio.c
+game/UIStudio.h	UISTransform_t	UISTransform_t	UISTransform_t	type	evidenced	e58012db	was private to IStudioFuncs.cpp
+game/UIStudio.h	UISTransformAction	UISTransformAction	UISTransformAction	type	evidenced	e58012db	was private to IStudio.cpp, IStudioFuncs.cpp, UIStudio.c
+src/game/AIObject.cpp	SoundEventView	type	object	member (source only)	inferred	dda1752d	AIObject.cpp (+0xc)
+src/game/AIObject.cpp	SoundEventView	int type	void* object	type of member (source only)	inferred	dda1752d	AIObject.cpp (+0xc)
