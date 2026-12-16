@@ -5,12 +5,13 @@
 // the duplicate). The whole file: MarkForDestruction is IDestructible's key
 // function, so the file holds its virtual table, type information and class
 // name (compiled with RTTI on); its inline destructor and Destroy are weak
-// duplicates, and the strings link to the file's .rodata pool. The class and
+// duplicates. The class and
 // member function names come from the symbols; the member names, the entry
 // view and the inline constructor, destructor, begin/end and push_back
 // helpers are inferred (push_back indexes through the singleton, as the code
 // reloads it). The vtable order of IDestructible (MarkForDestruction, the
-// destructor, Destroy) follows __vt__13IDestructible.
+// destructor, Destroy) follows __vt__13IDestructible. The file compiles with -inline auto,deferred; the
+// definitions are written last to first, and the compiler emits them in reverse.
 extern "C" void MEM_free(void*);
 void DebugMsg(const char*, ...);
 void* DWI_allocalign(const char*, int, int, int);
@@ -45,6 +46,30 @@ inline void CDestructorQueue::push_back(IDestructible* object, int delay) {
 
 CDestructorQueue* CDestructorQueue::sm_pSingleton;
 
+void IDestructible::MarkForDestruction(int delay) {
+    CDestructorQueue* queue = CDestructorQueue::sm_pSingleton;
+    for (CDestructorQueue::Entry* it = queue->begin(); it != queue->end(); it++) {
+        if (it->object == this) {
+            DebugMsg("Object already added to destructor queue. Ignoring duplicate request\n");
+            return;
+        }
+    }
+    queue->push_back(this, delay);
+}
+
+void CDestructorQueue::Init(int capacity) {
+    sm_pSingleton = new CDestructorQueue(capacity);
+}
+
+void CDestructorQueue::Reset() {
+    sm_pSingleton->m_count = 0;
+}
+
+void CDestructorQueue::Shutdown() {
+    delete sm_pSingleton;
+    sm_pSingleton = 0;
+}
+
 void CDestructorQueue::Execute() {
     CDestructorQueue::Entry* dst = sm_pSingleton->m_entries;
     CDestructorQueue::Entry* src = sm_pSingleton->m_entries;
@@ -58,28 +83,4 @@ void CDestructorQueue::Execute() {
             *dst++ = *src;
         }
     }
-}
-
-void CDestructorQueue::Shutdown() {
-    delete sm_pSingleton;
-    sm_pSingleton = 0;
-}
-
-void CDestructorQueue::Reset() {
-    sm_pSingleton->m_count = 0;
-}
-
-void CDestructorQueue::Init(int capacity) {
-    sm_pSingleton = new CDestructorQueue(capacity);
-}
-
-void IDestructible::MarkForDestruction(int delay) {
-    CDestructorQueue* queue = CDestructorQueue::sm_pSingleton;
-    for (CDestructorQueue::Entry* it = queue->begin(); it != queue->end(); it++) {
-        if (it->object == this) {
-            DebugMsg("Object already added to destructor queue. Ignoring duplicate request\n");
-            return;
-        }
-    }
-    queue->push_back(this, delay);
 }

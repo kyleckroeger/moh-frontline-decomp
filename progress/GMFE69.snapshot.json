@@ -415,7 +415,7 @@
     "src/game/debug_picker.cpp": "ca1ce94366dc57924a2e30e5ee82a6e21ce74205ea84d2961b1ce7654e135531",
     "src/game/debug_prof.cpp": "c290953518e0f8048e3fd930954764e9ccd02f5a9fd478d3ac79f009a98c83f7",
     "src/game/decal.cpp": "2482fda03065eef9a8416de651f0551575b4544c8c578dcb592a1c2216ee001e",
-    "src/game/destructor_queue.cpp": "56bbb292d75df34f340e4efc620c44bcb194a112887a82520dabaa1869f56faa",
+    "src/game/destructor_queue.cpp": "33b320a49fcbac5f64d860759984bc8e759e0c5abdca7d8962eb2d813321c716",
     "src/game/devicemgr.cpp": "0bcf8d6ced36e12554f118a3300a0e344b18999b5444dea2ec9c1ad1332008d2",
     "src/game/dmcluster.cpp": "ca82987dace27d4acbb21dd91315110fe5005d131b5ee72b7ea41f7b5aa28d7d",
     "src/game/dmesh.cpp": "371a51b52a43d937521e211dc8823094cebcfd9cf73cbf7be8525872b38d6434",
@@ -1379,7 +1379,7 @@
     "config/GMFE69/debug_prof.json": "1a5e9e5890614daf564e99b002491dbd615eac2b6431301dd24f0dd7482f9d2b",
     "config/GMFE69/debugger.json": "9058b43ca5abd4621fdbbb48cdcedf6f319054d6aa1ad9edf90bee5665ed0784",
     "config/GMFE69/decal.json": "761834fa85d76fee477f8f0f83fef0617b3b0f9283823adcb7855467fb43ebc1",
-    "config/GMFE69/destructor_queue.json": "06345b6f0691f99e2894c1ec650b55a1fb720bfb2bdaf8ab3c5739c33b52b530",
+    "config/GMFE69/destructor_queue.json": "90c55422da9f5b4c79bb68c3590faf5b51da653774d010e1d859cc2594a07393",
     "config/GMFE69/devicemgr.json": "34647ec8800f4e3516f0373a24395dcb30f9e36d69b15b5e14679afd27a9c80f",
     "config/GMFE69/direct_io.json": "c999df3784fa70e3b51fbbc274ec3a709a290dc5fb35828c1f0b61a696cec590",
     "config/GMFE69/dispatch.json": "9785b3256f8baf02b4d894ff082a1103522e7730d2bea7f05c504b418b5a462f",
@@ -17628,7 +17628,7 @@
         "on",
         "-O4,p",
         "-inline",
-        "auto",
+        "auto,deferred",
         "-pragma",
         "cats off",
         "-pragma",
@@ -17645,8 +17645,8 @@
       ],
       "strip_unused": true,
       "discarded_functions": [],
-      "object_sha256": "e140f695588ecd1699581a6d2bfb81d8ba0eba32aaa7d503ff347f10c566c1b8",
-      "linked_sha256": "9a90d482c9306b5362d99ceaf063380681eb33e14f6b4e30dda9f9b50295ed21"
+      "object_sha256": "85dbeefdffe35036acc2ffab1686f17b570759a5b2c7cbc21ff9bb4ae4af4af2",
+      "linked_sha256": "f031e65ed64bcba3344810d7177dcb5ee4bad06025c3f072363804a8d64caeaa"
     },
     {
       "id": "AITankDoodad",

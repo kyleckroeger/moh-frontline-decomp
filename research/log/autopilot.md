@@ -3447,3 +3447,4 @@ dB4 b6: skeleton/static-mesh/particle/player-health views onto CharSkel.h, Stati
 - 2026-12-16 [cleanup dD] ConfigView.h, CFog.h (new): ConfigView 9 -> 1 + compartment_head's, CFog 2 -> 1, FogView 4 -> compartment_head's; ViewportView x4, CScreenView x2, SurfaceView x3, SurfaceInfo, ShadowConfigView and Moh2's CDrawContext gone.
 - 2026-12-16 [cleanup dB] skelblend.cpp: .sdata2 owned (+24 B). BlendValues is an ordinary function in front of _unpack_skel_frame (it was static inline): its 4095.0f stands first in the pool. auto,deferred, reversed.
 - 2026-12-16 [cleanup dC] AEMS: game/AEMS.h (5 files). 20 views of saems.c are gone; the player's two unnamed outputs are its remaining time and position in ms; the modules' word at +6 says whether events or the 100 Hz timer update them.
+- 2026-12-16 [cleanup dB] destructor_queue.cpp: .rodata owned (+86 B). Only the order changes: both strings now come out in the original's order. auto,deferred, reversed.

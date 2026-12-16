@@ -18,7 +18,7 @@
     "on",
     "-O4,p",
     "-inline",
-    "auto",
+    "auto,deferred",
     "-pragma",
     "cats off",
     "-pragma",
@@ -51,7 +51,7 @@
       "address": "0x8000ec60",
       "size": 48,
       "type": 1,
-      "linked_offset": 0,
+      "linked_offset": 8,
       "linked_size": 56
     },
     {
@@ -59,8 +59,14 @@
       "address": "0x800158c0",
       "size": 48,
       "type": 1,
-      "linked_offset": 0,
+      "linked_offset": 12,
       "linked_size": 60
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80178240",
+      "size": 86,
+      "type": 1
     },
     {
       "name": ".data",
@@ -133,22 +139,5 @@
   "weak_duplicates": [
     "Destroy__13IDestructibleFv",
     "__dt__13IDestructibleFv"
-  ],
-  "pooled_sections": [
-    ".rodata"
-  ],
-  "pool_references": [
-    {
-      "section": ".rodata",
-      "offset": 0,
-      "size": 70,
-      "address": "0x80178250"
-    },
-    {
-      "section": ".rodata",
-      "offset": 72,
-      "size": 14,
-      "address": "0x80178240"
-    }
   ]
 }
