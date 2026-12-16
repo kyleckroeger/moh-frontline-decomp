@@ -5,8 +5,8 @@
 // event/hint kind in the top bits, an id and a code address) and a screen by
 // its two ids; the file-local _UISFindHintPC comes first in the image.
 // UISExecuteFnc pushes a result slot, the parameters and the control on the
-// UIS stack and runs it from the given code pointer (it is called, not
-// inlined: '#pragma auto_inline off' keeps it out of _ParseHints). The setters and getters
+// UIS stack and runs it from the given code pointer (_ParseHints calls
+// it). The setters and getters
 // of the additive and multiplier colour factors (four floats each; the
 // result type of the getters is inferred), then UISGetActionPtrValue, which
 // returns the address of the control value an action (16 to 39) changes, the
@@ -188,12 +188,14 @@ static void* _UISFindHintPC(UISControl_t* control, unsigned long id) {
     return 0;
 }
 
-inline void Push(UISStackInfo_t* stack, unsigned long value) {
-    stack->sp->value = value;
-    stack->sp++;
-}
+/* Inferred: a macro. As an inline function it leaves UISExecuteFnc small enough for the compiler to expand in _ParseHints, where
+   the original calls it. */
+#define PUSH(stack, v)          \
+    {                           \
+        (stack)->sp->value = v; \
+        (stack)->sp++;          \
+    }
 
-#pragma auto_inline off
 signed char UISExecuteFnc(UISInfo_t* info, UISScreen_t* screen, UISControlInfo_t* control, UISStackInfo_t* stack,
                           void* pc, unsigned long count, UISParam_t* params, unsigned long count2,
                           UISParam_t* params2, unsigned char extra, long extraValue, UISParam_t* result) {
@@ -206,13 +208,13 @@ signed char UISExecuteFnc(UISInfo_t* info, UISScreen_t* screen, UISControlInfo_t
         frame->value = result->value;
     stack->sp++;
     if (extra)
-        Push(stack, extraValue);
+        PUSH(stack, extraValue);
     for (unsigned long i = 0; i < count; i++)
-        Push(stack, params[i].value);
+        PUSH(stack, params[i].value);
     for (unsigned long i = 0; i < count2; i++)
-        Push(stack, params2[i].value);
-    Push(stack, (unsigned long)control);
-    Push(stack, 0);
+        PUSH(stack, params2[i].value);
+    PUSH(stack, (unsigned long)control);
+    PUSH(stack, 0);
     stack->pc = pc;
     int status = UISStackProcess(info, frame, stack, scr, control);
     if (result)
@@ -221,7 +223,6 @@ signed char UISExecuteFnc(UISInfo_t* info, UISScreen_t* screen, UISControlInfo_t
         stack->sp = frame;
     return status;
 }
-#pragma auto_inline reset
 
 float* UISGetActionPtrValue(unsigned long action, UISControlInfo_t* control) {
     switch (action) {

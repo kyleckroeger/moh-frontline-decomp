@@ -135,7 +135,7 @@ struct WeaponAttachmentView {
 // ---- player_lightvolume
 struct BPDLightVolume;
 // ---- player_mmg
-template <class T> __declspec(weak) T MathFunClamp(T, T, T);
+template <class T> T MathFunClamp(T, T, T);
 extern const float CONTACT_EPSILON;
 struct MGTriggerObjectView {
     TriggerObject_struct* waypoint;
@@ -518,14 +518,13 @@ static CScreen* g_pScreen;
 static int g_cScreenWidth;
 static int g_cScreenHeight;
 static ISceneNode* g_pCamera;
-template <class T> __declspec(weak) T MathFunClamp(T value, T low, T high) {
+template <class T> T MathFunClamp(T value, T low, T high) {
     if (value < low)
         return low;
     if (value > high)
         return high;
     return value;
 }
-template float MathFunClamp<float>(float, float, float);
 
 __declspec(weak) void CPlayerObject::Destroy() {
     delete this;

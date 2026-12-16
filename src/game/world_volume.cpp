@@ -341,7 +341,6 @@ public:
     int data48;
 };
 
-#pragma auto_inline off
 template <class T>
 __declspec(weak) int CWorldVolume::TestCollisionWithSubVolumes(const T& other, CCollision& collision, bool flag) const {
     const dwi::list_node<const CCDBObject*>* node = m_subVolumes.m_head.m_next;
@@ -367,7 +366,6 @@ __declspec(weak) int CWorldVolume::TestCollisionWithSubVolumes(const T& other, C
     }
     return result;
 }
-#pragma auto_inline reset
 
 
 CWorldVolume::CWorldVolume(int count) {
@@ -400,12 +398,10 @@ void CWorldVolume::RemoveSubVolume(const CCDBObject& object) {
     }
 }
 
-#pragma auto_inline off
 void CWorldVolume::RemoveSubVolume(dwi::list_iter<const CCDBObject*> it) {
     m_subVolumes.erase(it.m_node);
     UpdateExtents();
 }
-#pragma auto_inline reset
 
 int CWorldVolume::TestCollision(const IVolume& other, CCollision& collision, bool flag) const {
     collision.SwapOrder();

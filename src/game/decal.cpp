@@ -17,7 +17,7 @@
 // The classes, functions and globals are named by the symbols; the members, the resource layout and the
 // inline helpers (AddChild, SetXYZ, SendVertex, InitDecalList) are inferred. The render bin is a private base
 // of the manager: its type record's base list marks the render-bin bases with the non-public flag
-// (0x80000000). In Init__NotTheVirtualOne the copy into m_resource is made inside the first test, and the
+// (0x80000000). In Init__NotTheVirtualOne the
 // bin's angle index is written '(unsigned int)(i * 6) + 5' and the name index '(unsigned int)(i * 6 + 1)':
 // these spellings give the original's registers and its two offset induction variables.
 //
@@ -150,7 +150,8 @@ void CBulletDecalManager::Init__NotTheVirtualOne() {
     m_decals = g_DecalList;
     InitDecalList();
     resource = TLT_FindNextResourceByType((TLTResourceID)20, 0);
-    if (TLT_RESOURCE_DATA(TLTDecalResource, (m_resource = resource))->count.value > 13) {
+    m_resource = resource;
+    if (TLT_RESOURCE_DATA(TLTDecalResource, resource)->count.value > 13) {
         DebugMsg("WARNING:  WARNING:  WARNING:  WARNING:  WARNING:  WARNING:  \n");
         DebugMsg("WARNING:  The engine is only aware of %d number of decals while\n", 13);
         DebugMsg("decal.crp is specifying %d.  That's wasting memory\n", TLT_RESOURCE_DATA(TLTDecalResource, resource)->count.value);

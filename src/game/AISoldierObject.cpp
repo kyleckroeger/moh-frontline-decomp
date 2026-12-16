@@ -241,12 +241,5 @@ CAIObject* CAISoldierObject::ChooseTarget(CAIObject* list, float range) {
 }
 
 void CAISoldierObject::SetUpperLocation(CAIFilterRealPosition& location) {
-    // the copy written out (decision (k)): the header's inline operator= numbers its registers differently here
-    float y;
-    float z = location.z;
-    y = location.y;
-    float x = location.x;
-    m_upperLocation.x = x;
-    m_upperLocation.y = y;
-    m_upperLocation.z = z;
+    m_upperLocation.Set(location.x, location.y, location.z);
 }

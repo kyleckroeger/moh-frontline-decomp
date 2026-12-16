@@ -403,10 +403,10 @@ void CSoldierObject::UpdateAnimation(float dt) {
                     flat.Normalize();
                     /* the reflection of flat off the body's front: the dot product is
                        written out through a const reference (flat is reloaded for the
-                       sum, as in the original) and front.x is kept in fx from the test */
+                       sum, as in the original) and front.x is kept in fx */
                     const CVector3& cf = flat;
-                    float fx;
-                    if (cf.d.v[0] * (fx = front.d.v[0]) + cf.d.v[1] * front.d.v[1] + cf.d.v[2] * front.d.v[2] < 0.0f) {
+                    float fx = front.d.v[0];
+                    if (cf.d.v[0] * fx + cf.d.v[1] * front.d.v[1] + cf.d.v[2] * front.d.v[2] < 0.0f) {
                         flat += ((cf.d.v[0] * fx + cf.d.v[1] * front.d.v[1] + cf.d.v[2] * front.d.v[2]) * -2.0f) * CVector3(fx, front.d.v[1], front.d.v[2]);
                         scale = dir.d.v[0] * dir.d.v[0] + dir.d.v[1] * dir.d.v[1];
                     }

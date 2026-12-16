@@ -52,17 +52,13 @@ static CRenderList* g_pRenderList;
 static CColor g_color(0, 0, 0, 0);
 static CFaderBin g_FaderBin;
 
-#pragma auto_inline off
-template <class T> __declspec(weak) T MathFunClamp(T value, T low, T high) {
+template <class T> T MathFunClamp(T value, T low, T high) {
     if (value < low)
         return low;
     if (value > high)
         return high;
     return value;
 }
-
-template int MathFunClamp<int>(int, int, int);
-#pragma auto_inline reset
 
 void CFader::Init(CRenderList* list) {
     g_pRenderList = list;

@@ -17,8 +17,7 @@
 // pools' Alloc/Free/Reset/Init) and the views of the animated-light record, the default light
 // records (research/data/init/compartment.cpp's views; the data moved here from there), the
 // GX light object, the colour and the sphere volume. CVector3 is the shared header with the
-// assignment through the double-pair union; SetDefaultLight normalises a double-pair/float
-// union view of the direction (the shared vector swaps two registers there).
+// assignment through the double-pair union.
 // The unit is compiled -inline auto,deferred, which emits the functions in reverse source
 // order (and lets the weak CInstancedAnimLight destructor inline the later destructors), so
 // they are written last to first.

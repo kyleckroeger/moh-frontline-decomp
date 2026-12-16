@@ -178,10 +178,15 @@ void CObstacleAvoidance::RunEnvironmentCollisionChecks() {
     CopyPosition(start, m_owner->m_position);
     start.z += m_height;
     m_owner->GetCoordinateAxisDirection(&forward, &right, &up);
-    if (m_line == 12)
-        start += (offset = forward) *= -0.5f;
-    else if (m_line == 11)
-        start += (offset = forward) *= 0.5f;
+    if (m_line == 12) {
+        offset = forward;
+        offset *= -0.5f;
+        start += offset;
+    } else if (m_line == 11) {
+        offset = forward;
+        offset *= 0.5f;
+        start += offset;
+    }
     forward *= scale * f_rv3ObstacleAvoidanceLines[m_line].d.v[0];
     right *= scale * f_rv3ObstacleAvoidanceLines[m_line].d.v[1];
     up *= scale * f_rv3ObstacleAvoidanceLines[m_line].d.v[2];
