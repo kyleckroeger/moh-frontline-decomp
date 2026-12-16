@@ -4268,6 +4268,15 @@ their accessor inlines are gone: the users write `m_extentMinX->value`. All 71 i
   the message's length (SUserMessage::m_length), not a type.
 - player, mainloop, Moh2 and Pause had three private views of umTable; they use CUserMessageTable.h.
 
+### ConfigView.h, CFog.h; viewport, screen and surface views
+- ConfigView.h (new): g_config's nine partial views (and shadow.cpp's ShadowConfigView) are one struct; a switch is named
+  after the drawing code it turns off (inferred; in no symbol). Nothing in the image sets one after the constructor.
+- CFog.h (new): Moh2's colour/distances and scene.cpp's two planes are one 0x50-byte class; FogView (staticmesh, dmesh,
+  particlesystem) is CDrawContext::m_fog itself. compartment_head.cpp keeps its ConfigView and FogView until dA moves it.
+- ViewportView (player, pumhandler, sprite, player_weapon_object) is CViewport; CScreenView (popup, ConfigGC) is
+  CScreenFieldMode; Moh2's CDrawContext is the shared one.
+- SurfaceView (player, thrown_obj, impact_dtor) and decal's SurfaceInfo are CDBFile.h's CDBTri info word.
+
 ## Cleanup run 2, lane dC: EA library headers (2026-12-16)
 
 ### SNDSystem.h: sndgs, the voice record, the system options

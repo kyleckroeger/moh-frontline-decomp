@@ -53,14 +53,7 @@ void PlayImpactSound(unsigned short, unsigned short, CVector3, bool);
 
 #include "game/CShellMenu.h"
 
-/* inferred: the configuration flag at +3 that stops animated objects drawing */
-struct ConfigView {
-    unsigned char unknown00[3];
-    bool noAnimObjects;
-    unsigned char unknown04[16];
-};
-
-extern ConfigView g_config;
+#include "game/ConfigView.h"
 
 #include "game/CCamera.h"
 
@@ -279,7 +272,7 @@ void CAnimObject::SetNodeState(long node, long state) {
 }
 
 void CAnimObject::Draw(CDrawContext& context) {
-    if (!g_config.noAnimObjects) {
+    if (!g_config.m_noAnimObjects) {
         context.m_localToWorld = &m_tm;
         CVector3 min;
         CVector3 max;

@@ -22,7 +22,7 @@
 // Compiled with deferred inlining and RTTI on, so the image holds the functions
 // in the reverse of this order. IsVisible is the class's key function. The
 // classes, functions, g_Cam2clip and g_fNearMultiplier are named by the symbols.
-// Inferred: the viewport, and configuration views, the inline
+// Inferred: the inline
 // helpers and the members (CPlayerWeaponObject.h). A few calls go through
 // ISceneNode* because the original calls ISceneNode's own weak copies there.
 extern "C" {
@@ -67,22 +67,9 @@ enum EDumpType {};
 #include "game/CScene.h"
 #include "game/Cheats.h"
 
-struct ViewportView {
-    float scaleX;
-    float scaleY;
-    float offsetX;
-    unsigned char unknown0c[4];
-    float width;
-    float height;
-};
+#include "game/CViewport.h"
 
-struct ConfigView {
-    unsigned char unknown00[3];
-    bool m_noWeapon;
-    unsigned char unknown04;
-    bool m_noWeapon2;
-    unsigned char unknown06[14];
-};
+#include "game/ConfigView.h"
 
 void* TLT_LoadFromRepository(const char*, int*, bool*);
 CThrownObject* CreateSpecialThrownObject(TriggerObject_struct*, int, int);
@@ -93,9 +80,8 @@ void MathFunRotateAboutY(float*, float*, float);
 extern bool g_bInMultiplayerMode;
 extern int g_NumPlayers;
 extern int g_pStaticObjectMuzzleFlashPlayer;
-extern ConfigView g_config;
 extern CScreenFieldMode g_screen;
-extern ViewportView g_viewport;
+extern CViewport g_viewport;
 extern CScene g_scene;
 extern const float DEFAULT_FOV;
 
@@ -280,7 +266,7 @@ void CPlayerWeaponObject::Draw(CDrawContext& context) {
     }
     if (g_bInMultiplayerMode && m_sleeveTexture)
         m_skinned.BindSleeveTexture(m_sleeveTexture);
-    if (g_config.m_noWeapon || g_config.m_noWeapon2)
+    if (g_config.m_noAnimObjects || g_config.m_noPlayerWeapon)
         return;
     float far; float near; float aspect;
     CMatrix saved;
@@ -296,8 +282,8 @@ void CPlayerWeaponObject::Draw(CDrawContext& context) {
     if (m_weapon->GetMuzzleFlashStatus() && !m_player->m_noShells && !g_cheats.m_noMuzzleFlash) {
         float width = g_screen.GetWidth();
         float height = g_screen.GetHeight();
-        float x = width * g_viewport.scaleX;
-        float y = height * g_viewport.scaleY;
+        float x = width * g_viewport.m_left;
+        float y = height * g_viewport.m_top;
         CVector4 clip;
         g_Cam2clip.Transform(clip, m_flashPosition);
         clip.x /= m_flashPosition.d.v[2];
@@ -305,8 +291,8 @@ void CPlayerWeaponObject::Draw(CDrawContext& context) {
         clip.x *= -320.0f;
         clip.y *= 224.0f;
         clip.y = g_NumPlayers == 2 ? 0.5f * clip.y : clip.y;
-        x += (4.0f + (320.0f + clip.x)) * g_viewport.width;
-        float top = (224.0f + clip.y) * g_viewport.height + y;
+        x += (4.0f + (320.0f + clip.x)) * g_viewport.m_width;
+        float top = (224.0f + clip.y) * g_viewport.m_height + y;
         float size = m_flashScale;
         if (g_bInMultiplayerMode)
             size *= 0.5f;

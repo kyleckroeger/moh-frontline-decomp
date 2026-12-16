@@ -37,20 +37,9 @@ void* DWI_alloc(const char*, int, int);
 
 extern bool g_bInMultiplayerMode;
 
-/* inferred: the configuration flag at +6 that turns particles off */
-struct ConfigView {
-    unsigned char unknown00[6];
-    bool noParticles;
-    unsigned char unknown07[13];
-};
-extern ConfigView g_config;
+#include "game/ConfigView.h"
 
-/* inferred: the fog's end distance and type */
-struct FogView {
-    unsigned char unknown00[0x48];
-    float m_end;
-    int m_type;
-};
+#include "game/CFog.h"
 
 /* A particle system described by a level's particle record, which it reads (and writes) in place. */
 class CPropertyParticleSystem : public CParticleSystem {
@@ -247,7 +236,7 @@ static float g_WidthScale;
 static float g_HeightScale;
 static bool g_bReady;
 static bool g_bPaused;
-static FogView* g_pFog;
+static CFog* g_pFog;
 int g_RenderTypeCache;
 static int g_ParticleCounter;
 static int g_ParticleCounterMax;
@@ -882,7 +871,7 @@ void CParticleSystemManager::Draw(CDrawContext& context) {
     context.m_camera->GetUpward(g_YAxis);
     context.m_camera->GetForward(g_ZAxis);
     g_WorldToCamera = *context.m_worldToCamera;
-    g_pFog = (FogView*)context.m_fog;
+    g_pFog = context.m_fog;
     for (CObjectPool<CInstancedParticleSystem>::Node* node = m_instanced.m_used; node; node = node->next) {
         if (((CParticleSystem*)node)->IsVisible(context))
             AddBin((CParticleSystem*)node);
@@ -901,7 +890,7 @@ bool CParticleSystemManager::IsVisible(CDrawContext&) const {
 }
 
 bool CParticleSystemManager::IsDrawEnabled() const {
-    return !g_config.noParticles;
+    return !g_config.m_noParticles;
 }
 
 void CParticleSystemManager::BeginUpdate(float dt) {
@@ -1039,7 +1028,7 @@ bool CParticleSystem::RenderSystem(CDmaPacket&) {
         z *= -1.0f;
         float x = g_WorldToCamera.pos.d.v[0] + (toWorld.pos.d.v[0] * g_WorldToCamera.right.d.v[0] + toWorld.pos.d.v[1] * g_WorldToCamera.front.d.v[0] + toWorld.pos.d.v[2] * g_WorldToCamera.up.d.v[0]);
         x *= -1.0f;
-        float fadeEnd = 2.0f * g_pFog->m_end;
+        float fadeEnd = 2.0f * g_pFog->m_far;
         float fadeStart = (9.0f * fadeEnd) / 10.0f;
         fadeStart *= fadeStart;
         fadeEnd *= fadeEnd;

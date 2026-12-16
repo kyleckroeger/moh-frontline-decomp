@@ -91,15 +91,7 @@ typedef CSprite::EPolyPrimType EPolyPrimType;
 
 
 
-/* inferred: the viewport's scale and offsets */
-struct ViewportView {
-    float m_x;
-    float m_y;
-    unsigned char unknown08[8];
-    float m_scaleX;
-    float m_scaleY;
-    unsigned char unknown18[88];
-};
+#include "game/CViewport.h"
 
 #include "game/Pause.h"
 
@@ -116,7 +108,7 @@ struct ViewportView {
 
 
 extern CScreenFieldMode g_screen;
-extern ViewportView g_viewport;
+extern CViewport g_viewport;
 extern CScene g_scene;
 #include "game/CShellMenu.h"
 extern bool g_bInMultiplayerMode;
@@ -275,14 +267,14 @@ void PopUpMessageHandler::PopUpMessageHandler_Loop() {
     screen = CScreen::GetCurrent();
     screenX = screen->GetWidth();
     screenY = screen->GetHeight();
-    scaleX = g_viewport.m_scaleX;
+    scaleX = g_viewport.m_width;
     elapsed = (1.0f / 59.94f) * m_speed;
-    scaleY = g_viewport.m_scaleY;
+    scaleY = g_viewport.m_height;
     if (g_bInMultiplayerMode) {
-        left = 10.0f * scaleX + (float)screenX * g_viewport.m_x;
-        right = (right - 10.0f) * scaleX + (float)screenX * g_viewport.m_x;
-        top = top * scaleY + (float)screenY * g_viewport.m_y;
-        bottom = bottom * scaleY + (float)screenY * g_viewport.m_y;
+        left = 10.0f * scaleX + (float)screenX * g_viewport.m_left;
+        right = (right - 10.0f) * scaleX + (float)screenX * g_viewport.m_left;
+        top = top * scaleY + (float)screenY * g_viewport.m_top;
+        bottom = bottom * scaleY + (float)screenY * g_viewport.m_top;
     }
     switch (g_NumPlayers) {
     case 1:
@@ -310,13 +302,13 @@ void PopUpMessageHandler::PopUpMessageHandler_Loop() {
                 { 1.0f, 1.0f, right, 110.0f * g_screen.m_heightScale, 0.0f, 0x80808040 },
                 { 0.0f, 1.0f, left, 110.0f * g_screen.m_heightScale, 0.0f, 0x80808040 },
             };
-            sy0 = g_viewport.m_y;
+            sy0 = g_viewport.m_top;
             verts[0].y += sy0 * (float)g_screen.GetHeight();
-            sy1 = g_viewport.m_y;
+            sy1 = g_viewport.m_top;
             verts[1].y += sy1 * (float)g_screen.GetHeight();
-            sy2 = g_viewport.m_y;
+            sy2 = g_viewport.m_top;
             verts[2].y += sy2 * (float)g_screen.GetHeight() - (float)shrink;
-            sy3 = g_viewport.m_y;
+            sy3 = g_viewport.m_top;
             verts[3].y += sy3 * (float)g_screen.GetHeight() - (float)shrink;
             m_background->DrawPoly(verts, 4, (EPolyPrimType)5);
         }
@@ -373,9 +365,9 @@ void PopUpMessageHandler::PopUpMessageHandler_Loop() {
                             m_font->GetScale(fontScaleX, fontScaleY);
                             if (g_bInMultiplayerMode) {
                                 static int MP_PUM_LEFT_JUSTIFY = 30;
-                                float textX = scaleX * MP_PUM_LEFT_JUSTIFY + (float)screenX * g_viewport.m_x;
+                                float textX = scaleX * MP_PUM_LEFT_JUSTIFY + (float)screenX * g_viewport.m_left;
                                 float locY = message->Get_screenLocY();
-                                float textY = fontScaleY * locY + (float)screenY * g_viewport.m_y;
+                                float textY = fontScaleY * locY + (float)screenY * g_viewport.m_top;
                                 textY += 8.0f;
                                 m_font->DrawText(textX, textY, message->GetString());
                             } else {

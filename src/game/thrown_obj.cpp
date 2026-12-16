@@ -131,12 +131,7 @@ struct MotionKey {
 
 #include "game/CLightVolumeManager.h"
 
-/* a surface record, its impact sound index in the top 11 bits of the halfword at +12 */
-struct SurfaceView {
-    unsigned char unknown00[12];
-    short m_sound : 11;
-    short m_flags : 5;
-};
+#include "game/CDBFile.h"
 
 /* a collision contact: normal, point, surface, next contact */
 #include "game/SClsnContact.h"
@@ -352,8 +347,8 @@ public:
     }
     void PickImpactSound(ISceneNode* other, const SClsnContact* contact) {
         if (m_pendingSound == 0 && other->AsWorldObject()) {
-            if (contact->m_tri && ((SurfaceView*)contact->m_tri)->m_sound >= 0)
-                m_pendingSound = CSurfaceType::GetSoundIndex(((SurfaceView*)contact->m_tri)->m_sound);
+            if (contact->m_tri && contact->m_tri->m_info.m_word.m_surface >= 0)
+                m_pendingSound = CSurfaceType::GetSoundIndex(contact->m_tri->m_info.m_word.m_surface);
             else
                 m_pendingSound = 1;
         }

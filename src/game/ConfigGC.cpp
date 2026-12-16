@@ -188,12 +188,7 @@ extern "C" void FONT_getrecta(FONT*, const char*, float*, float*, float*, float*
 
 
 
-class CScreenView {
-public:
-    unsigned char unknown00[44];
-    float m_scale;
-};
-extern CScreenView g_screen;
+extern CScreenFieldMode g_screen;
 
 
 /* Inferred view: 28 bytes of members, then the virtual table pointer with the
@@ -561,7 +556,7 @@ void CDualConfig::DisplayControlsForNewConfigRendererer() {
             FONT_getrecta(m_rowFont->m_font, text, &rx, &ry, &rw, &rh);
             float half = 0.5f;
             rx = 320.0f - rw * half;
-            m_rowFont->DrawText(rx, half + (312.0f * g_screen.m_scale + (float)(row * 20 - 9)), text);
+            m_rowFont->DrawText(rx, half + (312.0f * g_screen.m_heightScale + (float)(row * 20 - 9)), text);
             if (entry == m_selected)
                 m_rowFont->SetColor(CColor(64, 64, 64, 64));
         }

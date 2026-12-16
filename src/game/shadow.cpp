@@ -53,14 +53,7 @@ namespace std {
 #include "game/DwiContainers.h"
 
 
-/* inferred: the configuration's shadow switch at +2 */
-struct ShadowConfigView {
-    unsigned char unknown0[2];
-    bool m_noShadows;
-    unsigned char unknown3[61];
-};
-
-extern ShadowConfigView g_config;
+#include "game/ConfigView.h"
 
 #include "game/CTexture.h"
 

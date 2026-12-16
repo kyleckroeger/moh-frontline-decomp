@@ -4,8 +4,7 @@
 // stepping the property; Reset once the display time has run out) and
 // UpdateDisplayTime. PopUpMessage is named by the mangled symbols; the members
 // are inferred from the accessors' offsets and their names follow the accessor
-// names; g_screen is viewed through an inferred record (its height scale at
-// +0x2C). The file is compiled with -inline deferred,auto, so the functions are
+// names. The file is compiled with -inline deferred,auto, so the functions are
 // listed in reverse image order and Scroll inlines Reset. Reset's scaled
 // positions go through int ('(int)(12.0f * scale)'): the int-to-short mask this
 // leaves is dead after the halfword store and is deleted before allocation, and
@@ -18,12 +17,9 @@ void* memset(void*, int, unsigned long);
 char* strncpy(char*, const char*, unsigned long);
 }
 
-struct CScreenView {
-    unsigned char field00[44];
-    float scale;
-};
+#include "game/CScreen.h"
 
-extern CScreenView g_screen;
+extern CScreenFieldMode g_screen;
 
 #include "game/PopUpMessage.h"
 
@@ -38,9 +34,9 @@ PopUpMessage::~PopUpMessage() {
 void PopUpMessage::Reset() {
     onScreenTime = 5.0f;
     screenLocX = 320;
-    screenLocY = (int)(12.0f * g_screen.scale);
-    top = (int)(12.0f * g_screen.scale);
-    bottom = (int)(88.0f * g_screen.scale);
+    screenLocY = (int)(12.0f * g_screen.m_heightScale);
+    top = (int)(12.0f * g_screen.m_heightScale);
+    bottom = (int)(88.0f * g_screen.m_heightScale);
     field16 = 4;
     a = 35;
     b = 35;

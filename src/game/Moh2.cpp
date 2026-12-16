@@ -44,7 +44,6 @@ extern "C" void AnimSystem_Init();
 void DMRenderInit();
 
 class CMatrix;
-class CFog;
 class CViewport;
 #include "game/SProfileBin.h"
 
@@ -132,23 +131,7 @@ struct BPDLightVolume;
 class CPlayerObject;
 #include "game/CScene.h"
 
-class CFog {
-public:
-    CFog() {
-        CColor c(128, 128, 128, 128);
-        SetColor(c);
-        m_near = 80.0f;
-        m_far = 100.0f;
-        m_enabled = 1;
-    }
-    ~CFog() {}
-    void SetColor(CColor c) { m_color = c; }
-    unsigned char unknown00[64];
-    CColor m_color;
-    float m_near;
-    float m_far;
-    int m_enabled;
-} __attribute__((aligned(16)));
+#include "game/CFog.h"
 
 #include "game/Pause.h"
 
@@ -156,12 +139,7 @@ public:
 enum ESoundMode {};
 #include "game/CShellMenu.h"
 
-struct ConfigView {
-    ConfigView() { value0c = 0; flag00 = 0; flag01 = 0; flag02 = 1; flag03 = 0; flag04 = 0; flag05 = 0; flag06 = 0; flag07 = 0; flag08 = 0; flag09 = 0; flag0a = 0; }
-    unsigned char flag00, flag01, flag02, flag03, flag04, flag05, flag06, flag07, flag08, flag09, flag0a;
-    int value0c;
-    unsigned char unknown10[4];
-};
+#include "game/ConfigView.h"
 #include "game/Cheats.h"
 
 #include "game/KEYMAP.h"
@@ -235,15 +213,7 @@ void Gameloop_Init(void (*)(CSprite*, CSprite*, float), CSprite*, CSprite*);
 
 #include "game/CAIFilterGlobal.h"
 
-class CDrawContext {
-public:
-    CDrawContext(const CMatrix&, const CMatrix&, const CMatrix&, const CMatrix&, int);
-    CMatrix m_m0;
-    CMatrix m_m1;
-    CMatrix m_m2;
-    const CMatrix* m_world;
-    unsigned char unknownc4[92];
-};
+#include "game/CDrawContext.h"
 #include "game/PopUpMessageHandler.h"
 void DebugProfTimerStart(int);
 void DebugProfTimerPause(int);
@@ -664,7 +634,7 @@ static void GameLoop() {
     DebugProfTimerResume(2);
     CDrawContext context(g_camera.m_worldToCamera, g_camera.m_projection, g_viewport.GetTMClipToView(), g_screen.GetTMViewToScreen(), 0);
     static CMatrix ident(true);
-    context.m_world = &ident;
+    context.m_localToWorld = &ident;
     DebugProfTimerPause(2);
     DebugProfTimerResume(4);
     DebugProfTimerPause(4);

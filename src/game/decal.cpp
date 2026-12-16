@@ -81,12 +81,7 @@ inline double fabs(double x) { return __fabs(x); }
 float MathFunRandomReal(float, float);
 float MathFunRandomRealSigned(float, float);
 
-/* inferred: a collision triangle's surface type */
-struct SurfaceInfo {
-    unsigned char unknown00[12];
-    short m_type : 11;
-    short unknown0c : 5;
-};
+#include "game/CDBFile.h"
 
 /* inferred: writes one vertex to the pipe */
 inline void SendVertex(const SDecalVertex& v) {
@@ -242,7 +237,7 @@ void CBulletDecalManager::AddBulletDecal(const CCollision& collision, bool flag)
         }
         m_active++;
         InitBulletDecalFromCollision(decal, contact, flag);
-        int index = CSurfaceType::GetDecalIndex(((SurfaceInfo*)contact->m_tri)->m_type);
+        int index = CSurfaceType::GetDecalIndex(contact->m_tri->m_info.m_word.m_surface);
         decal->m_next = m_bins[index].m_decals;
         m_bins[index].m_decals = decal;
         m_bins[index].m_count++;
@@ -250,7 +245,7 @@ void CBulletDecalManager::AddBulletDecal(const CCollision& collision, bool flag)
 }
 
 void CBulletDecalManager::InitBulletDecalFromCollision(BulletDecal* decal, const SClsnContact* contact, bool flag) {
-    decal->m_bin = CSurfaceType::GetDecalIndex(((SurfaceInfo*)contact->m_tri)->m_type);
+    decal->m_bin = CSurfaceType::GetDecalIndex(contact->m_tri->m_info.m_word.m_surface);
     CVector3 normal = contact->m_normal;
     int first = decal->m_bin * 6;
     float width = TLT_RESOURCE_DATA(TLTDecalResource, m_resource)->params[first + 1].value;

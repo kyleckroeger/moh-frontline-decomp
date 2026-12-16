@@ -50,15 +50,7 @@ extern long g_updateTime;
 extern const float TIME_STEP_EPSILON = 0.015625f;  // also read by collision.cpp
 static const float MAX_TIME_STEP = 1.0f;
 
-/* inferred view: a level's fog and its two planes */
-class CFog {
-public:
-    CPlane m_near;
-    CPlane m_far;
-    unsigned char unknown40[4];
-    float m_nearDistance;
-    float m_farDistance;
-};
+#include "game/CFog.h"
 
 /* inferred view: the event block sent with event 43 */
 struct ExclusionEventView {
@@ -850,16 +842,16 @@ inline void CScene::SetupFog(CFog& fog) {
     CCamera* camera = static_cast<CCamera*>(m_camera);
     CMatrix tm;
     camera->GetTMLocalToWorld(tm);
-    fog.m_near.m_normal.d.v[0] = 0.0f;
-    fog.m_near.m_normal.d.v[1] = 1.0f;
-    fog.m_near.m_normal.d.v[2] = 0.0f;
-    fog.m_near.m_d = fog.m_nearDistance;
-    fog.m_near.Transform(tm);
-    fog.m_far.m_normal.d.v[0] = 0.0f;
-    fog.m_far.m_normal.d.v[1] = -1.0f;
-    fog.m_far.m_normal.d.v[2] = 0.0f;
-    fog.m_far.m_d = fog.m_farDistance;
-    fog.m_far.Transform(tm);
+    fog.m_nearPlane.m_normal.d.v[0] = 0.0f;
+    fog.m_nearPlane.m_normal.d.v[1] = 1.0f;
+    fog.m_nearPlane.m_normal.d.v[2] = 0.0f;
+    fog.m_nearPlane.m_d = fog.m_near;
+    fog.m_nearPlane.Transform(tm);
+    fog.m_farPlane.m_normal.d.v[0] = 0.0f;
+    fog.m_farPlane.m_normal.d.v[1] = -1.0f;
+    fog.m_farPlane.m_normal.d.v[2] = 0.0f;
+    fog.m_farPlane.m_d = fog.m_far;
+    fog.m_farPlane.Transform(tm);
 }
 
 void CScene::Draw(CViewport& viewport, CScreen& screen, CRenderList& list, CFog& fog) {

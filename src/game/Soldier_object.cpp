@@ -87,12 +87,7 @@ public:
     void Explode();
 };
 
-struct ConfigView {
-    unsigned char unknown00[3];
-    bool m_flag3;
-    bool m_flag4;
-    unsigned char unknown05[15];
-};
+#include "game/ConfigView.h"
 
 /* inferred: the script object's chain to the soldier's data: the class
    record (name at +8) and the trigger's data (position at +16, kind at +53,
@@ -161,8 +156,6 @@ void* BSEventGetEventMemoryBlock(unsigned int);
 bool BSObjectTriggerEvent(BSObject*, unsigned short, void*, BSObject*, bool);
 void PlayImpactSound(unsigned short, unsigned short, CVector3, bool);
 CThrownObject* CreateSpecialThrownObject(TriggerObject_struct*, int, int);
-
-extern ConfigView g_config;
 extern CScene g_scene;
 
 // Keeps a soldier's head in front of its body and within 30 degrees of level.
@@ -558,7 +551,7 @@ inline void DrawAttached(CSoldierObject* self, CDrawContext& local, CMatrix& mat
 
 void CSoldierObject::Draw(CDrawContext& context) {
     CDrawContext local = context;
-    if (g_config.m_flag3 || g_config.m_flag4)
+    if (g_config.m_noAnimObjects || g_config.m_noSoldiers)
         return;
     m_skinned.BindTexture(m_modelTexture, m_modelTextureFlag);
     m_head.BindTexture(m_headTexture, -1);

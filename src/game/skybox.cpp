@@ -64,13 +64,7 @@ public:
 #include "game/CDrawContext.h"
 #include "game/CCamera.h"
 
-/* inferred: the configuration flag at +7 that turns the sky box off */
-struct ConfigView {
-    unsigned char unknown00[7];
-    bool noSkyBox;
-    unsigned char unknown08[12];
-};
-extern ConfigView g_config;
+#include "game/ConfigView.h"
 
 /* Inferred: the sky-box resource's six face entries (8 bytes each, the shape
    file name at +4). */
@@ -234,7 +228,7 @@ __declspec(weak) CSkyBox::SVertex::SVertex() {
 
 void CSkyBox::Draw(CDrawContext& context) {
     g_ProjectionMatrix = *context.m_cameraToClip;
-    if (g_config.noSkyBox) {
+    if (g_config.m_noSkyBox) {
         sm_pScreen->SetClear(true);
         for (int i = 0; i < 6; i++)
             g_skyBoxRenderBin[i].m_enabled = false;

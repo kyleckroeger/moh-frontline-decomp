@@ -131,17 +131,7 @@ struct DynamicLightListView {
     int count;
 };
 
-/* inferred: the fog (colour at +64, start, end, type) */
-struct FogView {
-    unsigned char unknown00[64];
-    unsigned char r;
-    unsigned char g;
-    unsigned char b;
-    unsigned char unknown43;
-    float start;
-    float end;
-    int type;
-};
+#include "game/CFog.h"
 
 /* inferred: the draw context's matrices (+0xc0), camera, fog and dynamic lights (+0xf0) */
 #include "game/CDrawContext.h"
@@ -159,12 +149,7 @@ struct SLightParam {
     unsigned char unknown54[12];
 };
 
-/* inferred: the configuration's switches */
-struct ConfigView {
-    unsigned char m_noDraw;
-    unsigned char unknown01[0x13]; // g_config is 0x14 bytes, addressed absolutely
-};
-extern ConfigView g_config;
+#include "game/ConfigView.h"
 
 static GXFogType g_GCFogType[4] = {GX_FOG_NONE, GX_FOG_LIN, GX_FOG_EXP, GX_FOG_EXP2};
 
@@ -184,7 +169,7 @@ static BPDLightVolume* g_pLightVolume;
 static unsigned char g_bAllowLighting;
 static CDrawContext* g_pContext;
 static CPlane* g_pFrustum;
-static FogView* g_pFog;
+static CFog* g_pFog;
 static CMatrix* g_pModelToWorld;
 bool g_bCacheLightParam;
 static int g_CurrState;
@@ -564,7 +549,7 @@ __declspec(weak) void CStaticMesh::DrawNode(MSHNode& node, unsigned long planes)
     }
     item = node.chunk;
     if (item) {
-        if (!g_config.m_noDraw) {
+        if (!g_config.m_noStaticMeshes) {
             for (j = 0; j < node.chunkCount; j++) {
                 m2 = item->material;
                 item->next = m2->m_chunks;
@@ -581,7 +566,7 @@ __declspec(weak) void CStaticMesh::DrawNode(MSHNode& node, unsigned long planes)
 }
 
 void CStaticMesh::Draw(CDrawContext& context, int) {
-    if (g_config.m_noDraw)
+    if (g_config.m_noStaticMeshes)
         return;
     g_pContext = &context;
     g_bCacheLightParam = false;
@@ -601,7 +586,7 @@ void CStaticMesh::Draw(CDrawContext& context, int) {
     g_ClipToScreenMatrix.Multiply(*context.m_clipToNDC, *context.m_NDCToScreen);
     g_ModelToScreenMatrix.Multiply(g_ModelToClipMatrix, g_ClipToScreenMatrix);
     g_pFrustum = context.m_camera->m_planes;
-    g_pFog = (FogView*)context.m_fog;
+    g_pFog = context.m_fog;
     DrawNode(*m_mesh->nodes, 0x3ff);
 
     CMSHMatBin* bin = m_mesh->materials;
@@ -725,10 +710,10 @@ void CMSHMatBin::Link(CDmaTag* tag, CDmaPacket&) {
                 GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
                 GXColor fogColor;
                 fogColor.a = 255;
-                fogColor.r = g_pFog->r;
-                fogColor.g = g_pFog->g;
-                fogColor.b = g_pFog->b;
-                GXSetFog(g_GCFogType[g_pFog->type], g_pFog->start, g_pFog->end, g_NearPlane, g_FarPlane, fogColor);
+                fogColor.r = g_pFog->m_color.r;
+                fogColor.g = g_pFog->m_color.g;
+                fogColor.b = g_pFog->m_color.b;
+                GXSetFog(g_GCFogType[g_pFog->m_type], g_pFog->m_near, g_pFog->m_far, g_NearPlane, g_FarPlane, fogColor);
                 if (command == 1) {
                     GXSetBlendMode(GX_BM_BLEND, GX_BL_ONE, GX_BL_ZERO, GX_LO_NOOP);
                     GXSetZCompLoc(GX_FALSE);

@@ -57,17 +57,7 @@ struct DMeshPacketView {
     float projection[4][4];
 };
 
-/* Inferred: the CFog members the bins use. */
-struct FogView {
-    unsigned char unknown00[64];
-    unsigned char r;
-    unsigned char g;
-    unsigned char b;
-    unsigned char unknown43;
-    float start;
-    float end;
-    int type;
-};
+#include "game/CFog.h"
 
 extern CScreenFieldMode g_screen;
 
@@ -145,7 +135,7 @@ static CFinishPartBin _finish_bin;
 static CFinishPartBin _finish_bin_weapon;
 static CRemapBin _remap_pool[32];
 static int _remap_next;
-static FogView* g_pFog;
+static CFog* g_pFog;
 static float g_NearPlane;
 static float g_FarPlane;
 static CMatrix g_PerspectiveMatrix;
@@ -296,7 +286,7 @@ void CDMesh::BindTextures(CTexturePack* pack, char*) {
 }
 
 void CDMesh::Draw(CDrawContext& context, DMRenderObject_T* object) {
-    g_pFog = (FogView*)context.m_fog;
+    g_pFog = context.m_fog;
     g_NearPlane = context.m_camera->m_near;
     g_FarPlane = context.m_camera->m_far;
     g_PerspectiveMatrix = *context.m_cameraToClip;
@@ -411,10 +401,10 @@ void CPartBin::Link(CDmaTag* tag, CDmaPacket& packet) {
         GXSetFog(GX_FOG_NONE, 0.0f, 0.0f, 0.0f, 0.0f, fogColor);
     } else {
         fogColor.a = 255;
-        fogColor.r = g_pFog->r;
-        fogColor.g = g_pFog->g;
-        fogColor.b = g_pFog->b;
-        GXSetFog(g_GCFogType[g_pFog->type], g_pFog->start, g_pFog->end, g_NearPlane, g_FarPlane, fogColor);
+        fogColor.r = g_pFog->m_color.r;
+        fogColor.g = g_pFog->m_color.g;
+        fogColor.b = g_pFog->m_color.b;
+        GXSetFog(g_GCFogType[g_pFog->m_type], g_pFog->m_near, g_pFog->m_far, g_NearPlane, g_FarPlane, fogColor);
     }
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
     GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);

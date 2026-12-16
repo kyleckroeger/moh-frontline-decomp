@@ -50,16 +50,9 @@ template <class T> T MathFunClamp(T, T, T);
 /* Inferred: a render tag: the next tag and the packet data. */
 #include "game/CDmaTag.h"
 
-/* Inferred: the viewport's normalised edges (the rest is not used here). */
-struct ViewportView {
-    float left;
-    float top;
-    float right;
-    float bottom;
-    unsigned char unknown10[96];
-};
+#include "game/CViewport.h"
 
-extern ViewportView g_viewport;
+extern CViewport g_viewport;
 
 /* Inferred: the screen's scale factors at +40 (as in TibText.cpp). */
 struct ScreenScaleView {
@@ -99,14 +92,7 @@ class CRenderBin;
 #include "game/CScreen.h"
 
 
-/* inferred: the configuration flag at +8 that turns sprites off */
-struct ConfigView {
-    unsigned char unknown00[8];
-    bool noSprites;
-    unsigned char unknown09[11];
-};
-
-extern ConfigView g_config;
+#include "game/ConfigView.h"
 
 
 #include "game/CRenderBin.h"
@@ -204,7 +190,7 @@ void CSprite::InitClass(CRenderList* list, CScreen* screen) {
 }
 
 void CSprite::Draw(float x, float y, CColor color) {
-    if (!g_config.noSprites) {
+    if (!g_config.m_noSprites) {
         g_DrawContext.m_sprite = this;
         g_DrawContext.m_polygon = 0;
         g_DrawContext.m_x = x;
@@ -215,7 +201,7 @@ void CSprite::Draw(float x, float y, CColor color) {
 }
 
 void CSprite::DrawPoly(_spritepolyvert* verts, int count, EPolyPrimType type) {
-    if (!g_config.noSprites) {
+    if (!g_config.m_noSprites) {
         g_DrawContext.m_verts = verts;
         g_DrawContext.m_count = count;
         g_DrawContext.m_sprite = this;
@@ -226,7 +212,7 @@ void CSprite::DrawPoly(_spritepolyvert* verts, int count, EPolyPrimType type) {
 }
 
 void CSprite::DrawPolyNoTex(_spritepolyvert* verts, int count, EPolyPrimType type) {
-    if (!g_config.noSprites) {
+    if (!g_config.m_noSprites) {
         g_DrawContext.m_sprite = 0;
         g_DrawContext.m_verts = verts;
         g_DrawContext.m_count = count;
@@ -264,8 +250,8 @@ void CSprite::Link(CDmaTag* tag, CDmaPacket& packet) {
         Mtx44 ortho;
         float projection[GX_PROJECTION_SZ];
         GXGetProjectionv(projection);
-        C_MTXOrtho(ortho, 448.0f * g_viewport.top, 448.0f * g_viewport.bottom, 640.0f * g_viewport.left,
-                   640.0f * g_viewport.right, 5.0f, 2000.0f);
+        C_MTXOrtho(ortho, 448.0f * g_viewport.m_top, 448.0f * g_viewport.m_bottom, 640.0f * g_viewport.m_left,
+                   640.0f * g_viewport.m_right, 5.0f, 2000.0f);
         GXSetProjection(ortho, GX_ORTHOGRAPHIC);
         PSMTXIdentity(view);
         view[2][3] = -1200.0f;

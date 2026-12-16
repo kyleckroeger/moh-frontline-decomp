@@ -106,13 +106,7 @@ class ISceneNode;
 
 #include "game/CCollision.h"
 
-/* inferred: a surface's packed type fields (+12) */
-struct SurfaceView {
-    unsigned char unknown00[12];
-    signed int m_surface : 11;
-    signed int m_texSwap : 11;
-    unsigned int m_rest : 10;
-};
+#include "game/CDBFile.h"
 
 #include "game/SClsnContact.h"
 
@@ -304,8 +298,8 @@ bool CImpact::Visit(ISceneNode& node) {
         {
             IVolume* world = (IVolume*)g_scene.m_world->GetWorldBoundingVolume((ISceneNode::EVolumeType)0);
             CCollision collision;
-            if (world->TestCollision(fiber, collision, true) == 2 && ((SurfaceView*)collision.m_contacts->m_tri)->m_surface >= 0 &&
-                !CSurfaceType::IsShootThru(((SurfaceView*)collision.m_contacts->m_tri)->m_surface))
+            if (world->TestCollision(fiber, collision, true) == 2 && collision.m_contacts->m_tri->m_info.m_word.m_surface >= 0 &&
+                !CSurfaceType::IsShootThru(collision.m_contacts->m_tri->m_info.m_word.m_surface))
                 return false;
         }
         if (sqrtf(delta.d.v[2] * delta.d.v[2] + (delta.d.v[0] * delta.d.v[0] + delta.d.v[1] * delta.d.v[1])) < m_closest) {

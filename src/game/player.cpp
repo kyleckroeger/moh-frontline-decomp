@@ -218,10 +218,7 @@ struct ScriptOwnerView {
 };
 class CStaticObject;
 void* HitDumpObject(CStaticObject*, int*, int*, EDumpType*, int*);
-struct SurfaceView {
-    unsigned char unknown00[12];
-    short m_type : 11;
-};
+#include "game/CDBFile.h"
 static inline void Give(CPlayerObject* self, const int& crc, const int& amount, CPlayerWeaponObject* weapon, int health,
                         void* dump) {
     if (weapon)
@@ -437,17 +434,8 @@ struct EmbeddedVolumeView {
     unsigned char data[80];
 };
 // ---- player_draw
-/* inferred: the current viewport's corners (fractions of the screen) and scale */
-struct ViewportView {
-    float m_left;
-    float m_top;
-    float m_right;
-    float m_bottom;
-    float m_scaleX;
-    float m_scaleY;
-    unsigned char unknown18[88];
-};
-extern ViewportView g_viewport;
+#include "game/CViewport.h"
+extern CViewport g_viewport;
 extern PopUpMessageHandler* g_pPopUpMessageHandler[];
 extern int g_bMPEndLevel;
 extern int g_NumPlayers;
@@ -1093,9 +1081,9 @@ void CPlayerObject::Draw(CDrawContext& context) {
         case 30: {
             int edge;
             if (g_NumPlayers == 2)
-                edge = (int)(33.0f * g_viewport.m_scaleX + (float)((right - left) / 4));
+                edge = (int)(33.0f * g_viewport.m_width + (float)((right - left) / 4));
             else
-                edge = (int)(66.0f * g_viewport.m_scaleX);
+                edge = (int)(66.0f * g_viewport.m_width);
             _spritepolyvert verts[4] = {
                 { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0x80808080 },
                 { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0x80808080 },
@@ -1183,20 +1171,20 @@ void CPlayerObject::Draw(CDrawContext& context) {
                 int insetLeft;
                 int insetRight;
                 if (g_NumPlayers == 2) {
-                    insetLeft = (int)(54.0f * g_viewport.m_scaleX + (float)(span / 4));
-                    insetRight = (int)(54.0f * g_viewport.m_scaleX + (float)(span / 4));
+                    insetLeft = (int)(54.0f * g_viewport.m_width + (float)(span / 4));
+                    insetRight = (int)(54.0f * g_viewport.m_width + (float)(span / 4));
                 } else {
-                    insetLeft = (int)(108.0f * g_viewport.m_scaleX);
-                    insetRight = (int)(108.0f * g_viewport.m_scaleX);
+                    insetLeft = (int)(108.0f * g_viewport.m_width);
+                    insetRight = (int)(108.0f * g_viewport.m_width);
                 }
-                int insetTop = (int)(82.0f * g_viewport.m_scaleY);
+                int insetTop = (int)(82.0f * g_viewport.m_height);
                 _spritepolyvert reticle[4] = {
                     { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0x80808080 },
                     { 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0x80808080 },
                     { 1.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0x80808080 },
                     { 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0x80808080 },
                 };
-                int insetBottom = (int)(68.0f * g_viewport.m_scaleY);
+                int insetBottom = (int)(68.0f * g_viewport.m_height);
                 reticle[0].x = left + insetLeft;
                 reticle[0].y = top + insetTop;
                 reticle[1].x = right - insetRight;
@@ -2211,9 +2199,9 @@ void CPlayerObject::OnCollision(const CCollision& collision) {
             if (other->AsWorldObject()) {
                 if (contact->m_normal.d.v[2] > m_highestContact) {
                     m_highestContact = contact->m_normal.d.v[2];
-                    SurfaceView* surface = (SurfaceView*)(contact->m_tri);
-                    if (surface && surface->m_type >= 0)
-                        m_soundHandle = CSurfaceType::GetSoundIndex(surface->m_type);
+                    const CDBTri* surface = contact->m_tri;
+                    if (surface && surface->m_info.m_word.m_surface >= 0)
+                        m_soundHandle = CSurfaceType::GetSoundIndex(surface->m_info.m_word.m_surface);
                     else
                         m_soundHandle = 1;
                 }
