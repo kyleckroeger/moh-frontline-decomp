@@ -1,7 +1,7 @@
 """one_unit.py <id>: compile, link and verify one manifest like build_project (research helper).
 
 Work goes to $SCRATCH_WORK/one/<id> (default scratch/one/<id>): agents sharing the checkout set SCRATCH_WORK to
-their own directory (e.g. scratch/loop11/NAME), and fixweak/header_change/move_header read the same place."""
+their own directory (e.g. scratch/loop11/NAME), and fixweak and header_change read the same place."""
 import json, os, shutil, sys
 from pathlib import Path
 sys.path.insert(0, "tools")

@@ -1,4 +1,4 @@
-"""The committed port manifest matches the manifests, snapshot and drafts.
+"""The committed port manifest matches the manifests and the snapshot.
 
 Skipped without the original ELF (CI has none), like the other local-only tests.
 """

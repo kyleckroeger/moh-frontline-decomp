@@ -5,8 +5,8 @@
 // frame by frame (with clock_probe.cpp): it keeps the game's main heap below
 // 32 MB.
 //
-// Dolphin runs these images with 64 MB of MEM1 (dolphin_boot.py: the drafts'
-// code segment takes heap, and with 24 MB Mission 1 runs out). The main heap
+// Dolphin runs these images with 64 MB of MEM1 (dolphin_boot.py: added
+// code takes heap, and with 24 MB Mission 1 ran out). The main heap
 // then reaches 0x827fce00 (mallocinit keeps the top 24 MB of an arena larger
 // than 24 MB out of it), and the shell fonts, allocated near its top, sit
 // above 0x82000000. A GameCube TLUT load ignores the upper bits of its source

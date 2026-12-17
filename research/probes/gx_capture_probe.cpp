@@ -2,7 +2,7 @@
 // replaces: Link__23CPropertyParticleSystemFP7CDmaTagR10CDmaPacket
 //
 // Test harness, not game code. CPropertyParticleSystem::Link (body as in
-// src/game/particlesystem_link.cpp) with its virtual RenderSystem call wrapped:
+// src/game/particlesystem.cpp) with its virtual RenderSystem call wrapped:
 // the write-gather pipe is redirected into a buffer for the call
 // (GXRedirectWriteGatherPipe), the bytes are hashed and logged
 // ("GXC call this bytes hash"), then replayed to the GPU with GXCallDisplayList so
@@ -13,9 +13,9 @@
 // logged; SCRIBBLE overwrites 4 KB of stack below the caller after each call, and DELAY
 // busy-waits that many loop steps (the 2026-11-13 timing experiments, docs/Emulator.md).
 //
-// Link it with `link_drafts.py --probe` and keep it in the control
+// Link it with `add_probes.py` and keep it in the control
 // (`dolphin_boot.py control --keep ... Link__23CPropertyParticleSystemFP7CDmaTagR10CDmaPacket`),
-// then compare the GXC lines of the two runs. The same wrapping works for any draft
+// then compare the GXC lines of the two runs. The same wrapping works for any function
 // reached through one call site that draws through the FIFO.
 extern "C" {
 void OSReport(const char*, ...);

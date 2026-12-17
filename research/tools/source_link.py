@@ -1,38 +1,30 @@
 #!/usr/bin/env python3
-"""source_link.py: resolve every unit, draft and data file with no original bytes, and count what's left.
+"""source_link.py: resolve every unit and data file with no original bytes, and count what's left.
 
-PortReadiness step 2.4. source_symbols.py asks which of the original's symbols some
-source defines; this asks a linker's question too: which symbols does some
-source *refer to* that nothing defines (a view naming a global the game doesn't have, a
-call to a function nobody has written), and which are defined twice.
+This asks a linker's question: which symbols does some source *refer to* that nothing defines (a
+view naming a global the game doesn't have, a call to a function nobody has written), and which
+are defined twice.
 
 Inputs, all compiled from source:
     units   build/reconstruction/units/*/compiled.o (run tools/reconstruct.py first)
-    drafts  research/drafts/index.tsv, each compiled with its listed settings
     data    research/data/**/*.cpp, with the settings each names (check_data.py's rule)
-    stopgap research/data_stopgap/*.cpp: the generated vtables of files whose key-function
-            units can't own their table yet (gen_vtable_stopgap.py; endgame plan D1). When a
-            unit comes to own one, it is reported as a duplicate: drop it from vtables.txt.
 
-A draft may be an open version of a function some unit's fragment also contains, so in
-draft objects every symbol a unit defines is made weak (source_symbols.py counts these
-the same way). What's left defined twice is a real duplicate: two units, two drafts, or a
-unit and a data file.
+Resolution is done from the objects' symbol and relocation tables, as a linker would: GNU ld
+(build/tools/powerpc-eabi-ld) stops relocating at the first small-data relocation it can't resolve,
+so it can't give the whole count while any are left. Symbols the link script defines (_stack_addr,
+_ctors, ...) aren't counted. The kinds reported:
+    undefined       referenced, defined nowhere. It should be 0
+    fragment_local  a static one unit defines and another unit of the same original file reaches with extern
+    duplicate       defined strongly by two objects
+    small_data      reached as small data but defined in another kind of section
+    no_compile      a data file that does not compile
+    stripped        reached only from functions the original's linker dropped (the unit's
+                    discarded_functions): the original's linker drops the reference with them
 
-Resolution is done from the objects' symbol and relocation tables, as a linker would:
-GNU ld (build/tools/powerpc-eabi-ld) stops relocating at the first unresolvable small-data
-relocation, so it can't give the whole count while any are left (tried 2026-11-11: it
-stopped after the units starting with "A"). Symbols the link script defines (_stack_addr,
-_ctors, ...) aren't counted. "fragment_local" is a symbol one object refers to that another defines file-locally: the
-original file is split into fragments (units, drafts) and its statics are reached across
-them with extern; merging a file's fragments resolves it. "stripped" is a symbol only a unit's
-discarded functions refer to (its config's discarded_functions: the original's linker dead-stripped
-them, so the reference never reaches the link); listed, not counted as undefined. "small_data" is a symbol one object reaches through r13/r2 (SDA21) that its defining
-object put in a large-data section: the two disagree on its size or type.
+    source_link.py [--jobs N]     compile, resolve, print counts, write build/source_link/source_link.tsv
+    source_link.py --list KIND    print that kind's rows from the last run
 
-    source_link.py [--jobs N]     resolve; write research/layout/source_link.tsv and print the counts
-    source_link.py --list KIND    print the symbols of one kind (undefined, fragment_local, duplicate, small_data,
-                                  no_compile)
+pure_link.py does the link itself.
 """
 import argparse, collections, csv, glob, json, re, shutil, struct, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
@@ -43,7 +35,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from formats import Elf32  # noqa: E402
 
 WORK = ROOT / "build/source_link"
-OUT = ROOT / "research/layout/source_link.tsv"
+OUT = WORK / "source_link.tsv"
 DEFAULT_SETTINGS = "config/GMFE69/ConfigGC.json"
 
 
@@ -54,22 +46,20 @@ def compile_one(job):
     t = json.load(open(ROOT / settings))
     compiler, wrapper = setup_compiler(t["compiler_version"], "GC")
     src = ROOT / source
-    suffixes = [src.suffix] + ([".cpp"] if src.suffix == ".c" else [])  # some C drafts need C++
     log = ""
     with tempfile.TemporaryDirectory() as work:
-        for suffix in suffixes:
-            probe = Path(work) / ("probe" + suffix)
-            probe.write_text(src.read_text(errors="replace"))
-            cmd = [str(wrapper), str(compiler / "mwcceppc.exe"), "-c", *t["compiler_flags"], "-I-",
-                   f"-I{src.parent}", *[f"-I{ROOT / p}" for p in t.get("include_dirs", []) + ([] if "include" in t.get("include_dirs", []) else ["include"])], str(probe), "-o", "probe.o"]
-            for _ in range(3):  # wibo occasionally fails under parallel load
-                r = subprocess.run(cmd, cwd=work, capture_output=True, text=True)
-                if r.returncode == 0:
-                    shutil.copy(Path(work) / "probe.o", obj)
-                    return source, None
-                log = (r.stdout + r.stderr)[-300:]
-                if "Error" in log:
-                    break
+        probe = Path(work) / ("probe" + src.suffix)
+        probe.write_text(src.read_text(errors="replace"))
+        cmd = [str(wrapper), str(compiler / "mwcceppc.exe"), "-c", *t["compiler_flags"], "-I-",
+               f"-I{src.parent}", *[f"-I{ROOT / p}" for p in t.get("include_dirs", []) + ([] if "include" in t.get("include_dirs", []) else ["include"])], str(probe), "-o", "probe.o"]
+        for _ in range(3):  # wibo occasionally fails under parallel load
+            r = subprocess.run(cmd, cwd=work, capture_output=True, text=True)
+            if r.returncode == 0:
+                shutil.copy(Path(work) / "probe.o", obj)
+                return source, None
+            log = (r.stdout + r.stderr)[-300:]
+            if "Error" in log:
+                break
     return source, log or "no object"
 
 
@@ -80,18 +70,10 @@ def defined_globals(path):
 
 
 def compile_all(jobs):
-    for d in ("drafts", "data"):
-        (WORK / d).mkdir(parents=True, exist_ok=True)
-    work = []
-    for i, row in enumerate(csv.DictReader(open(ROOT / "research/drafts/index.tsv"), delimiter="\t")):
-        work.append((row["draft"], row["compile_settings_from"], None))
-    seen, todo = set(), []
-    for source, settings, _ in work:
-        if source not in seen:  # one draft file may hold several open functions
-            seen.add(source)
-            todo.append((source, settings, str(WORK / "drafts" / (Path(source).stem + ".o"))))
-    stopgap = sorted(glob.glob(str(ROOT / "research/data_stopgap/*.cpp")))
-    for f in sorted(glob.glob(str(ROOT / "research/data/**/*.cpp"), recursive=True)) + stopgap:
+    """Compile research/data/: ([(source, settings, object)], {source: error})."""
+    (WORK / "data").mkdir(parents=True, exist_ok=True)
+    todo = []
+    for f in sorted(glob.glob(str(ROOT / "research/data/**/*.cpp"), recursive=True)):
         rel = str(Path(f).relative_to(ROOT))
         m = re.search(r"//\s*settings:\s*(\S+)", Path(f).read_text())
         todo.append((rel, m.group(1) if m else DEFAULT_SETTINGS,
@@ -114,7 +96,7 @@ LINKER = {"_stack_addr", "_stack_end", "_db_stack_addr", "_db_stack_end", "_ctor
 
 def discarded(path):
     """A unit's functions that the original's linker dead-stripped (its config's
-    discarded_functions and discarded_local_functions); empty for drafts and data."""
+    discarded_functions and discarded_local_functions); empty for data files."""
     if "/units/" not in str(path):
         return set()
     config = ROOT / "config/GMFE69" / (Path(path).parent.name + ".json")
@@ -176,21 +158,18 @@ def table(path):
     return defined, referenced, small, local, stripped
 
 
-def resolve(units, drafts, data):
+def resolve(units, data):
     """What a linker would report, from symbol and relocation tables.
 
     GNU ld stops relocating at the first unresolvable SDA21 relocation, so it can't give
-    the whole count while any are left; this can. In drafts, a symbol some unit defines
-    counts as weak (a draft may be an open copy of code a unit fragment also holds)."""
-    tables = {o: table(o) for o in units + drafts + data}
-    unit_defs = set().union(*(tables[o][0] for o in units))
+    the whole count while any are left; this can."""
+    tables = {o: table(o) for o in units + data}
     strong, any_def, where = collections.defaultdict(list), {}, {}
     locals_ = set().union(*(t[3] for t in tables.values()))
     for o, (defined, _, _, _, _) in tables.items():
         for name, (binding, section) in defined.items():
-            weak = binding == 2 or (o in drafts and name in unit_defs)
             any_def.setdefault(name, section)
-            if not weak:
+            if binding != 2:
                 strong[name].append(o)
                 where[name] = section
     found = collections.defaultdict(lambda: collections.defaultdict(set))
@@ -203,8 +182,7 @@ def resolve(units, drafts, data):
                 found["stripped"][name].add(o)
         for name in referenced:
             if name not in any_def and name not in LINKER:
-                # Static in another fragment of the same original file: resolves once the
-                # fragments are merged into one file, not a missing definition.
+                # Static in another unit of the same original file, not a missing definition.
                 found["fragment_local" if name in locals_ else "undefined"][name].add(o)
         for name in small:
             section = where.get(name, any_def.get(name))
@@ -220,7 +198,7 @@ def label(path):
     p = Path(path)
     if "/units/" in path:
         return "unit:" + p.parent.name
-    return ("draft:" if "/drafts/" in path else "data:") + p.name.replace(".weak.o", "").replace(".o", "")
+    return "data:" + p.name.replace(".o", "")
 
 
 def main():
@@ -237,9 +215,8 @@ def main():
     if not units:
         raise SystemExit("no unit objects: run tools/reconstruct.py first")
     built, failed = compile_all(a.jobs)
-    drafts = [o for s, _, o in built if s.startswith("research/drafts/")]
-    data = [o for s, _, o in built if s.startswith(("research/data/", "research/data_stopgap/"))]
-    found = resolve(units, drafts, data)
+    data = [o for _, _, o in built]
+    found = resolve(units, data)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT, "w") as f:
         f.write("kind\tsymbol\tobjects\n")
@@ -249,7 +226,7 @@ def main():
                 f.write(f"{kind}\t{sym}\t{' '.join(objs)[:300]}\n")
         for source, err in sorted(failed.items()):
             f.write(f"no_compile\t{source}\t{' '.join(err.split())[:200]}\n")
-    print(f"objects: {len(units)} units, {len(drafts)} drafts, {len(data)} data files; {len(failed)} failed to compile")
+    print(f"objects: {len(units)} units, {len(data)} data files; {len(failed)} failed to compile")
     for kind in ("undefined", "fragment_local", "duplicate", "small_data", "stripped"):
         print(f"{kind:15} {len(found[kind]):6} symbols")
     print(f"wrote {OUT.relative_to(ROOT)}")

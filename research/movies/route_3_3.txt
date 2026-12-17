@@ -1,7 +1,7 @@
 # Route 3_3 (probe form: times are game updates). Boot, the shell to a new game as in
 # m1_opening.txt, with research/probes/levels/level_3_3.cpp forcing level 3_3, then the
 # first minutes of play (level_play.txt). Link: input_script.py route_3_3.txt OUT.cpp, then
-# link_drafts.py --coverage --probe OUT.cpp research/probes/clock_probe.cpp
+# add_probes.py --coverage OUT.cpp research/probes/clock_probe.cpp
 # research/probes/levels/level_3_3.cpp; keep the level probe in the control.
 trace 30
 at 1900

@@ -3,12 +3,12 @@
 // replaces: MathFunSRandom__FUi
 //
 // Test harness, not game code. Linked into a test image by
-// `link_drafts.py --probe`, it takes CPU timing out of the game's state, so a
-// drafted image and its control replay the same input script identically:
+// `add_probes.py`, it takes CPU timing out of the game's state, so a
+// changed image and its control replay the same input script identically:
 //
 // - CScreen::Wait holds every frame to exactly FRAME_VSYNCS (3) vertical retraces
 //   and returns that number instead of the number that really passed. The game
-//   scales every update by that number, so with the real count a draft that
+//   scales every update by that number, so with the real count a function that
 //   runs a little slower or faster moves the game's state ("timing drift",
 //   11-09). Holding the frame also keeps updates in step with emulated time,
 //   which paces the audio streams and movies that scripts wait on: without it,

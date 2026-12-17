@@ -34,15 +34,9 @@ while args and args[0].startswith('--'):
 if not args: sys.exit(__doc__)
 headers = [str(Path(h).resolve().relative_to(ROOT)) if Path(h).exists() else h for h in args]
 
-# move_header.py's relabel() without running its command loop
-_src = (ROOT / 'research/tools/move_header.py').read_text().split('\nfor u in sys.argv[2:]:')[0]
-_argv, sys.argv = sys.argv, ['move_header.py', 'X']
-MH = {'__file__': str(ROOT / 'research/tools/move_header.py'), '__name__': 'move_header'}
-exec(compile(_src, 'move_header.py', 'exec'), MH)
-sys.argv = _argv
-# fixweak.py's fixweak() (drops weak copies a unit no longer compiles)
-FW = {'__name__': 'fixweak', '__file__': str(ROOT / 'research/tools/fixweak.py')}
-exec(compile((ROOT / 'research/tools/fixweak.py').read_text(), 'fixweak.py', 'exec'), FW)
+sys.path.insert(0, str(ROOT / 'research/tools'))
+from fixweak import fixweak  # noqa: E402  (drops weak copies a unit no longer compiles)
+from move_header import one, relabel  # noqa: E402
 
 
 def includes(text):
@@ -68,10 +62,6 @@ def users(hs):
         if seen & need:
             out.append(cfg['id'])
     return sorted(out)
-
-
-def one(u):
-    return MH['one'](u)
 
 
 def run_all(us):
@@ -109,7 +99,7 @@ for u in good:
     if 'VERIFIED' in res[u]:
         status[u] = 'VERIFIED'; continue
     cfgp = CFG / f'{u}.json'; before = cfgp.read_text(); cfg = json.loads(before)
-    if (SCRATCH / f'one/{u}/compiled.o').exists() and MH['relabel'](cfg, WORK / f'ctl/{u}.o', SCRATCH / f'one/{u}/compiled.o'):
+    if (SCRATCH / f'one/{u}/compiled.o').exists() and relabel(cfg, WORK / f'ctl/{u}.o', SCRATCH / f'one/{u}/compiled.o'):
         cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
         r = one(u)
         if 'VERIFIED' in r:
@@ -118,7 +108,7 @@ for u in good:
     # the change stopped the unit compiling weak copies (e.g. a class got a key function): fixweak.py's step
     if (SCRATCH / f'one/{u}/compiled.o').exists() and (cfg.get('weak_duplicates') or cfg.get('file_duplicates')):
         relabelled = cfgp.read_text(); cfg = json.loads(before)
-        if not FW['fixweak'](cfg, WORK / f'ctl/{u}.o', SCRATCH / f'one/{u}/compiled.o', log=lambda m: None):
+        if not fixweak(cfg, WORK / f'ctl/{u}.o', SCRATCH / f'one/{u}/compiled.o', log=lambda m: None):
             cfgp.write_text(json.dumps(cfg, indent=2) + '\n')
             r = one(u)
             if 'VERIFIED' in r:

@@ -160,7 +160,7 @@ static void DoXalf(void) {
 // dol4: at update BOXTRI_AT, call CCDBVolBox::TestCollision(const CTriangle&) on
 // BOXTRI_COUNT pseudo-random box and triangle pairs (no game code calls it, see
 // docs/Emulator.md) and log every 100th result, the counts of each result and an FNV-1a hash
-// of the result sequence. The box is laid out as the draft's view: vtable pointer, half
+// of the result sequence. The box is laid out as CCDBVolBox's: vtable pointer, half
 // sizes at +4, three axes at +0x10 and the centre at +0x40 (16-byte vectors).
 %s
 struct BTVec { float x, y, z, w; };

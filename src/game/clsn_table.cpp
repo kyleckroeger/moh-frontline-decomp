@@ -5,10 +5,10 @@
 // with a pair of collision types. There are 29 types and the table is the lower
 // triangle of a symmetric 29x29 matrix: the pair (a, b) with a <= b is entry
 // a + b * (b + 1) / 2, so row b below lists a = 0..b. CScene::SweepExtents reads it
-// (GetCollisionOrder in research/drafts/SweepExtents.800d9e48.cpp). 0 means the pair is
+// (GetCollisionOrder in scene.cpp). 0 means the pair is
 // never queued for a collision test; otherwise the value is stored as the pair's order,
-// and the query passes order - 1 on to the collision (scene.cpp,
-// scene.cpp: m_order = order > 1 ? order - 1 : 0).
+// and the query passes order - 1 on to the collision (scene.cpp:
+// m_order = order > 1 ? order - 1 : 0).
 
 extern const signed char g_theCollisionTable[435];
 const signed char g_theCollisionTable[435] = {

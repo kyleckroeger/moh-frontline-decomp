@@ -10,16 +10,17 @@ from November and December 2026, when some functions were still drafts.
 
 ## The two images
 
-**The original with replaced functions.** `research/tools/link_drafts.py` adds compiled functions to the original image and
-patches each original function with a branch to its replacement. With no drafts left, its use is `--probe`: putting
-test code into the game. The new code goes into an extra segment at the old start of free memory.
+**The original with replaced functions.** `research/tools/add_probes.py FILE...` compiles the files, adds them to the original
+image in an extra segment at the old start of free memory, and turns the first instruction of each function they replace
+into a branch to the new one. Use it for test code (the probes below), and for a changed copy of a game file: a function
+may have another size, because nothing else moves. The file's first line names its compiler settings and `// replaces:`
+lines name the functions. `--coverage` logs `COVER name` when a replaced function first runs.
 
 ### The image built from source alone
 
 `research/tools/pure_link.py` links every unit with GNU `ld` at a fresh layout, with no bytes from the original. Besides
-the units it uses what is in `research/data/` (leftover variables and constants) and a generated file of virtual tables,
-`research/data_stopgap/vtables.cpp`. Ten functions that only dropped code refers to get a stub. The output is
-`build/pure/Moh2RelGC_pure.elf`. Run `tools/reconstruct.py` first.
+the units it uses `research/data/`, which holds the one named constant that no unit defines (`DEFAULT_FOV`). Ten functions
+that only dropped code refers to get a stub. The output is `build/pure/Moh2RelGC_pure.elf`. Run `tools/reconstruct.py` first.
 
 `research/tools/source_link.py` resolves the same files without linking, and lists what is undefined or defined twice. On
 2026-12-16 nothing was undefined. How the link works and each problem it had are in [`pure-link.md`](../research/notes/pure-link.md).
@@ -72,7 +73,7 @@ into `scratch/`.
 
 ## Comparing two images
 
-Link these probes into both images:
+Link these probes into both images (`add_probes.py FILE...` or `pure_link.py --probe FILE...`):
 
 - `research/probes/clock_probe.cpp` removes timing from the game's state. `CScreen::Wait` holds each frame to exactly three
   vertical retraces and reports three, and the random generator gets a fixed seed. Every 30th frame it logs a hash of
@@ -82,8 +83,8 @@ Link these probes into both images:
 - The input probe logs a `TRACE` line every 30 updates: pad, player position and direction, weapon, ammunition and a hash
   of the player object.
 
-The **control** is the same ELF with every replaced function switched back to the original
-(`dolphin_boot.py control`), so the memory layout is the same in both. Then:
+For an image from `add_probes.py`, the **control** is the same ELF with every replaced function except the probes
+switched back to the original (`dolphin_boot.py control`, with `--keep` for a probe it does not know), so the memory layout is the same in both. Then:
 
 - `dolphin_boot.py diff TEST.log CONTROL.log` names the first line that differs.
 - `dolphin_boot.py bisect --reference CONTROL.log` halves the set of replaced functions until it finds the one that causes the difference.
@@ -102,7 +103,7 @@ Nearly every function that was a draft at the time ran on a route or in a probe 
 Three real bugs were found that way, all in drafts and all fixed:
 
 - A drawing function kept a value in register f19 across `CMatrix::Multiply`, whose hand-written assembly overwrites f14
-  to f19 without saving them. `research/tools/fprclob.py` checks for this.
+  to f19 without saving them.
 - A file declared two pointer variables as arrays, so its scratch stack overwrote other data.
 - A class view had its virtual table pointer in the wrong place, which crashed level loading.
 

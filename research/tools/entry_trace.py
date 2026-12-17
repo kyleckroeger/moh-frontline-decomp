@@ -10,7 +10,7 @@ registers, and that changed the run. The stub then executes the moved instructio
 The stub uses r11, r12 and cr0, which are free at a function's entry, plus one flag byte
 per function.
 
-Traced: the functions of game and EA units (src/game, src/ea) and drafts, except those
+Traced: the functions of game and EA units (src/game, src/ea), except those
 whose first instruction is a relative branch. Writes OUT and OUT.map (k -> name), then:
 
     entry_trace.py --decode OUT.map dolphin.log   print the functions in first-entry order
@@ -40,8 +40,8 @@ def branch(frm, to, link=False):
 
 def game_functions(elf):
     """Function symbols that come from game code: those defined in .text whose names a
-    game/EA unit config or a draft lists."""
-    import json, csv
+    game/EA unit config lists."""
+    import json
     names = set()
     for cfg in (ROOT / "config/GMFE69").glob("*.json"):
         try:
@@ -50,8 +50,6 @@ def game_functions(elf):
             continue
         if isinstance(c, dict) and str(c.get("source", "")).startswith(("src/game", "src/ea")):
             names |= {f["name"] for f in c.get("functions", [])}
-    for row in csv.DictReader(open(ROOT / "research/drafts/index.tsv"), delimiter="\t"):
-        names.add(row["function"])
     text = next(s for s in elf.sections if s["name"] == ".text")
     seen, out = set(), []
     for s in elf.symbols():

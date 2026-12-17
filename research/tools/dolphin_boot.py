@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Boot a linked ELF in Dolphin from WSL, and bisect drafts that crash it.
+"""Boot a changed image in Dolphin from WSL, and find the replaced function that breaks it.
 
 The game's ELF is loaded from the disc by a boot loader, so testing a linked
 build means putting it in a disc image. This tool keeps a private copy of the
@@ -9,28 +9,27 @@ the disc, points the FST entry at it, and runs Dolphin with a logging profile.
   dolphin_boot.py prepare --iso ORIGINAL.iso --dolphin Dolphin.exe --work DIR
   dolphin_boot.py prepare --work DIR          (refresh the settings of an existing DIR)
   dolphin_boot.py run    --work DIR ELF [--secs 35] [--movie M.dtm] [--tag NAME]
-  dolphin_boot.py control --work DIR ELF [...]  (run ELF with every draft restored)
+  dolphin_boot.py control --work DIR ELF [...]  (run ELF with every replaced function restored)
   dolphin_boot.py bisect --work DIR ELF [--secs 35] [--reference CONTROL.log | --reach N]
   dolphin_boot.py diff A.log B.log
-  dolphin_boot.py prove --route NAME TEST.log CONTROL.log   (mark the drafts TEST ran proven)
 
 DIR must be on the Windows side (for example under /mnt/c/.../Temp) so Dolphin
 can read it. `run` prints one JSON line: exception number, SRR0, LR, the
 logged stack, how many movies played and whether the game booted. `bisect`
 restores patched functions in the linked ELF to their original first
-instruction, halving the set until it finds the draft that causes the crash,
+instruction, halving the set until it finds the one that causes the crash,
 then repeats until the rest boot cleanly. It prints and writes
 DIR/bisect.json. One run takes about a minute.
 
-Comparing play: link the drafts with research/probes/input_probe.cpp (the
+Comparing play: build the image (add_probes.py or pure_link.py --probe) with research/probes/input_probe.cpp (the
 input script and a state trace) and research/probes/clock_probe.cpp (a fixed
 frame time, a fixed random seed and a frame-buffer hash, "FRAME n hash h") and
 research/probes/arena_probe.cpp (the main heap kept below 32 MB, where the GPU
 reads palettes from the address they are at; docs/Emulator.md).
 With the clock probe, the game's state no longer depends on CPU timing, so the
 control (`control`: the same ELF with every patched function restored) and the
-drafted image must log identical TRACE and FRAME lines, and `bisect
---reference CONTROL.log` finds the first draft that changes them. Without it,
+test image must log identical TRACE and FRAME lines, and `bisect
+--reference CONTROL.log` finds the function that changes them. Without it,
 bisect a hang with --reach: changed code changes CPU timing and the game's
 frame timing then drifts a little from the reference (11-09).
 
@@ -71,8 +70,8 @@ BOOT = True
 CORE = True
 MI = True
 """
-# 64 MB of MEM1 instead of 24: the drafts' code segment takes about 510 KB from the
-# game's heap, and with 24 MB Mission 1 runs out while loading. Control and test
+# 64 MB of MEM1 instead of 24: added code takes memory from the game's heap, and with
+# 24 MB Mission 1 ran out while loading (with a segment of 510 KB). Control and test
 # images get the same memory, so comparisons stay fair. The clock is fixed too:
 # with the real time, two runs of the same image drift apart within a minute.
 # The speed limit is off: emulated time doesn't depend on it, and runs finish sooner.
@@ -329,48 +328,6 @@ def cmd_diff(args):
         sys.exit(1)
 
 
-def covered(path, lines=None, skip=0):
-    """Drafts a run first entered (link_drafts.py --coverage) after update or frame `skip`
-    and before the `lines`-th trace line counted from there."""
-    names, seen, started = [], 0, skip == 0
-    for m in re.finditer(r"(COVER|TRACE|FRAME) (\S*)", open(path, errors="replace").read()):
-        if m.group(1) == "COVER":
-            if started:
-                names.append(m.group(2))
-        elif int(m.group(2)) >= skip:
-            started = True
-            seen += 1
-            if lines is not None and seen >= lines:
-                break
-    return names
-
-
-def cmd_prove(args):
-    test = traces(args.test, args.skip, args.no_hash, args.ignore_frames)
-    control = traces(args.control, args.skip, args.no_hash, args.ignore_frames)
-    d = first_difference(test, control)
-    if d is not None and not (d[0] == min(len(test), len(control)) and d[0] >= args.min_lines):
-        sys.exit(f"not proven: first difference at line {d[0]}:\n  test:    {d[1]}\n  control: {d[2]}")
-    same = d[0] if d else len(test)
-    if same < args.min_lines:
-        sys.exit(f"not proven: only {same} matching lines")
-    names = covered(args.test, same, args.skip)
-    if not names:
-        sys.exit("no COVER lines: link the test image with link_drafts.py --coverage")
-    print(f"{same} trace lines identical; {len(names)} drafts ran")
-    # Keep the route that first proved a draft: mark only drafts without a mark
-    # (check_draft.py --all clears a mark when its draft changes).
-    with open(os.path.join(ROOT, "research", "drafts", "status.tsv")) as f:
-        rows = [line.rstrip("\n").split("\t") for line in f]
-    marked = {r[rows[0].index("function")] for r in rows[1:] if r[rows[0].index("proven")]}
-    names = [n for n in names if n not in marked]
-    if not names:
-        print("no drafts without a mark")
-        return
-    subprocess.run([sys.executable, os.path.join(ROOT, "research", "tools", "check_draft.py"),
-                    "--prove", args.route] + names, cwd=ROOT, check=True)
-
-
 def cmd_prepare(args):
     config = os.path.join(args.work, "user", "Config")
     os.makedirs(config, exist_ok=True)
@@ -430,7 +387,7 @@ def cmd_bisect(args):
         if args.reach:
             # A hang or crash, not drift: changed code changes CPU timing, and the
             # game's frame timing then drifts from the reference after a few
-            # thousand updates even when a draft is correct.
+            # thousand updates even when the new code is correct.
             return r["trace_lines"] >= args.reach
         return reference is None or r["differs_at"] is None
 
@@ -477,17 +434,6 @@ def main():
     s.add_argument("a")
     s.add_argument("b")
     s.set_defaults(func=cmd_diff)
-    s = sub.add_parser("prove", help="mark the drafts a matching run entered as proven in status.tsv")
-    s.add_argument("--route", required=True)
-    s.add_argument("--min-lines", type=int, default=100, help="at least this many identical trace lines")
-    s.add_argument("--skip", type=int, default=0,
-                   help="ignore lines before this update or frame; drafts first entered before it are not marked")
-    s.add_argument("--no-hash", action="store_true", help="compare TRACE lines without the player-object hash")
-    s.add_argument("--ignore-frames", type=lambda v: {int(x) for x in v.split(",")}, default=set(),
-                   help="comma-separated frame numbers whose FRAME lines are left out (timing-dependent even in the original)")
-    s.add_argument("test")
-    s.add_argument("control")
-    s.set_defaults(func=cmd_prove)
     for name, func in (("run", cmd_run), ("control", cmd_control), ("bisect", cmd_bisect)):
         s = sub.add_parser(name)
         s.add_argument("--work", required=True)

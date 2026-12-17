@@ -6,8 +6,8 @@ declaration whose virtuals come in the original's order, and every virtual call 
 makes uses the slot its own declaration order gives. research/layout/vtables.tsv
 (vtables.py --tsv) holds the original's order, from the relocations.
 
-This reads every class view in the source (src/, include/game/, and with --drafts the
-drafts) as text, computes the slot each declared virtual gets (bases first, overrides
+This reads every class view in the source (src/, include/game/)
+as text, computes the slot each declared virtual gets (bases first, overrides
 keep the base's slot, new virtuals append in declaration order; MWCC also appends an
 override of a secondary base's virtual, as CParticleSystemManager's table shows), and
 compares the primary part with the original's:
@@ -25,7 +25,7 @@ Only classes the original has a __vt__ for are compared, by (qualified) name. Te
 parsing, not the compiler (MWCC's DWARF 1 has no member functions): templates are skipped,
 and a view whose base can't be found is reported as such.
 
-    vtable_order.py [--drafts]           summary per class, mismatching views listed
+    vtable_order.py                      summary per class, mismatching views listed
     vtable_order.py --class NAME         every view of one class with its computed slots
     vtable_order.py --md                 the mismatch table as Markdown
 """
@@ -333,25 +333,21 @@ def compare(slots, orig):
     return out
 
 
-def files(drafts):
-    fs = sorted(glob.glob(str(ROOT / "src/**/*.cpp"), recursive=True) +
-                glob.glob(str(ROOT / "src/**/*.h"), recursive=True) +
-                glob.glob(str(ROOT / "src/**/*.c"), recursive=True) +
-                glob.glob(str(ROOT / "include/game/*.h")))
-    if drafts:
-        fs += sorted(glob.glob(str(ROOT / "research/drafts/**/*.c*"), recursive=True))
-    return fs
+def files():
+    return sorted(glob.glob(str(ROOT / "src/**/*.cpp"), recursive=True) +
+                  glob.glob(str(ROOT / "src/**/*.h"), recursive=True) +
+                  glob.glob(str(ROOT / "src/**/*.c"), recursive=True) +
+                  glob.glob(str(ROOT / "include/game/*.h")))
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--drafts", action="store_true")
     ap.add_argument("--class", dest="cls")
     ap.add_argument("--md", action="store_true")
     a = ap.parse_args()
     orig, _ = original()
     results = collections.defaultdict(list)  # class -> [(file, line, slots, problems or error)]
-    for f in files(a.drafts):
+    for f in files():
         if "virtual" not in open(f, errors="replace").read():
             continue
         visible = [(f, classes_of(f))] + [(p, classes_of(p)) for p in resolve_includes(f)]

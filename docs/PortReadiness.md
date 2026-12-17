@@ -39,7 +39,7 @@ REUSED`: rename those first, in the order the header gives.
 Two other changes affect every file:
 
 - **`CVector3`** (2026-12-07) keeps its components in a union: write `v.d.v[0]`, `[1]`, `[2]` instead of `v.x`, `v.y`, `v.z`.
-  Size, alignment and mangled names did not change. `research/tools/cvector3_respell.py` rewrites a file. An accessor
+  Size, alignment and mangled names did not change. An accessor
   layer for the PC must stay in the port, because the GameCube compiler can't compile anonymous structs.
 - **Include paths.** Files now take SDK types from the SDK's own headers instead of private copies. `Screen.cpp` and
   `light.cpp`, for example, include `<dolphin/gx.h>`, so the port's include path must supply it.

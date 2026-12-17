@@ -2,10 +2,10 @@
 """pure_link.py: link the pure-source image with GNU ld (endgame plan W1.2, PortReadiness step 2.4).
 
 source_link.py counts what a link would report. This performs the link: every unit
-(build/reconstruction/units/*/compiled.o, the compiler's own output), every draft and
-every data file (as source_link.py compiles them, with the generated vtable stopgap), with
-no original bytes, at a fresh layout. Before linking, it makes the fragmentation of
-original files work as one file would:
+(build/reconstruction/units/*/compiled.o, the compiler's own output) and every data file
+(research/data/, as source_link.py compiles them), with no original bytes, at a fresh layout.
+Two original files are still split into several units ("fragments" below). Before linking, it
+makes them work as one file would:
 
     fragment-local  a static one fragment defines and another reaches with extern: every
                     copy the same original file's fragments define is renamed name.FILE and
@@ -15,13 +15,9 @@ original files work as one file would:
     duplicates      the same global in several objects (inline copies, file statics
                     several fragments define, .bss declared in a unit and a data file):
                     one copy stays, the others are made weak.
-    drafts          a draft file holds a whole fragment; only the functions it is the draft
-                    of (research/drafts/index.tsv) stay strong, the rest are weak.
     anchors         MWCC reaches a file's statics through a section anchor (`...bss.0` +
                     offset); those relocations are pointed at the static's own symbol first,
                     so that merging the static moves them too.
-    ctors           a draft compiles its fragment's whole file, static initialiser included: only
-                    the drafts of a __sinit function keep their .ctors entry.
     weak copies     a unit's weak functions placed at their original address (the verified
                     copies) are made strong, so another fragment's copy can't win.
     SDA21           MWCC records R_PPC_EMB_SDA21 at the instruction's low halfword; GNU ld
@@ -146,58 +142,41 @@ SECTIONS
 """
 
 
-def own_functions():
-    """draft file -> the functions it is the draft of."""
-    own = collections.defaultdict(set)
-    for row in csv.DictReader(open(ROOT / "research/drafts/index.tsv"), delimiter="\t"):
-        own[str(Path(row["draft"]).stem)].add(row["function"])
-    return own
-
-
 def symbols(path):
     return list(Elf32(Path(path).read_bytes()).symbols())
 
 
-def plan(units, drafts, data, probes=(), probe_origin=None):
-    found = sl.resolve(units, drafts, data)
-    tables = {o: sl.table(o) for o in units + drafts + data}
-    unit_defs = set().union(*(tables[o][0] for o in units))
-    own = own_functions()
+def plan(units, data, probes=(), probe_origin=None):
+    found = sl.resolve(units, data)
+    tables = {o: sl.table(o) for o in units + data}
     weaken = collections.defaultdict(set)
     globalize = collections.defaultdict(set)
     notes = []
-    # Drafts: only their own functions stay strong.
-    for o in drafts:
-        stem = Path(o).stem.replace(".weak", "")
-        for name, (binding, _) in tables[o][0].items():
-            if binding == 1 and (name in unit_defs or name not in own.get(stem, ())):
-                weaken[o].add(name)
-    # Strong duplicates that remain: keep one (a unit before a data file before a draft).
+    # Strong duplicates that remain: keep one (a unit before a data file).
     strong = collections.defaultdict(list)
     for o, t in tables.items():
         for name, (binding, _) in t[0].items():
             if binding == 1 and name not in weaken[o]:
                 strong[name].append(o)
-    rank = lambda o: (0 if o in units else 1 if o in data else 2, o)
+    rank = lambda o: (0 if o in units else 1, o)
     for name, objs in strong.items():
         if len(objs) > 1:
             objs.sort(key=rank)
             for o in objs[1:]:
                 weaken[o].add(name)
             notes.append(f"duplicate {name}: kept {sl.label(objs[0])}, weakened {len(objs) - 1}")
-    # One original file's writable statics. Its fragments (units, drafts, data files) each
+    # One original file's writable statics. Its fragments (units, data files) each
     # compile their own copy of a file static they use; in the original there is one. Every
     # writable data object (.data/.sdata/.bss/.sbss) that several objects of one file define
     # becomes one: renamed name.FILE (or kept as name when some copy is global), global, and
-    # weak in all but one copy (one with the original's size, then a data file's, a unit's,
-    # a draft's). Statics reached from another fragment with extern are
+    # weak in all but one copy (one with the original's size, then a data file's, a unit's). Statics reached from another fragment with extern are
     # renamed in the reaching objects too. Statics of the same name in other files stay apart.
-    origin = original_files(units, drafts, data)
+    origin = original_files(units, data)
     origin.update(probe_origin or {})
     rename = collections.defaultdict(dict)
     WRITABLE = {".data", ".sdata", ".bss", ".sbss"}
     defs = collections.defaultdict(list)      # (file, base name) -> [(object, real name, binding)]
-    for o in units + data + drafts + list(probes):
+    for o in units + data + list(probes):
         elf = Elf32(Path(o).read_bytes())
         for sym in elf.symbols():
             if sym["type"] != 1 or not (0 < sym["section"] < 0xFF00) or not sym["name"] or sym["name"].startswith(("@", "...")):
@@ -217,11 +196,11 @@ def plan(units, drafts, data, probes=(), probe_origin=None):
         for o, real, _ in copies:
             sym = next((x for x in symbols(o) if x["name"] == real and x["type"] == 1 and 0 < x["section"] < 0xFF00), None)
             sizes[(o, real)] = sym["size"] if sym else -1
-    # The copy that stays: one with the original's size (a draft's view may be larger or smaller),
-    # then a data file's, then a unit's (verified code), then a draft's.
+    # The copy that stays: one with the original's size (a probe's view may be larger or smaller),
+    # then a data file's, then a unit's (verified code).
     unify_rank = lambda d: (d[0] in probes,
                             sizes.get((d[0], d[1])) not in orig_sizes.get(re.sub(r"\$\d+$", "", d[1]), {sizes.get((d[0], d[1]))}),
-                            0 if d[0] in data else 1 if d[0] in units else 2, d[0])
+                            0 if d[0] in data else 1, d[0])
     merged = {}
     for (f, base), copies in defs.items():
         if f is None or len({c[0] for c in copies}) < 2 or not any(c[2] == 0 for c in copies):
@@ -248,12 +227,12 @@ def plan(units, drafts, data, probes=(), probe_origin=None):
                     unique = cands[0][1]
             if unique is None:
                 # a static function or a single copy: make that copy global under name.FILE
-                every = [(o, sym["name"]) for o in units + data + drafts for sym in symbols(o)
+                every = [(o, sym["name"]) for o in units + data for sym in symbols(o)
                          if sym["binding"] == 0 and 0 < sym["section"] < 0xFF00 and sym["type"] in (1, 2)
                          and re.sub(r"\$\d+$", "", sym["name"]) == name
                          and origin.get(o) in (f, None)]
                 if not every:
-                    every = [(o, sym["name"]) for o in units + data + drafts for sym in symbols(o)
+                    every = [(o, sym["name"]) for o in units + data for sym in symbols(o)
                              if sym["binding"] == 0 and 0 < sym["section"] < 0xFF00 and sym["type"] in (1, 2)
                              and re.sub(r"\$\d+$", "", sym["name"]) == name]
                     if len({origin.get(o) for o, _ in every}) != 1:
@@ -285,35 +264,13 @@ def plan(units, drafts, data, probes=(), probe_origin=None):
     return weaken, globalize, rename, stripped, notes
 
 
-def original_files(units, drafts, data):
-    """object -> its original file name (units and drafts from their configs; data files
-    from their file name)."""
+def original_files(units, data):
+    """object -> its original file name (units from their configs; data files from their
+    file name)."""
     origin = {}
     for o in units:
         c = json.load(open(ROOT / "config/GMFE69" / (Path(o).parent.name + ".json")))
         origin[o] = c.get("original_file") or Path(c["source"]).name
-    settings, address = {}, {}
-    for row in csv.DictReader(open(ROOT / "research/drafts/index.tsv"), delimiter="\t"):
-        settings[Path(row["draft"]).stem] = row["compile_settings_from"]
-        if row["address"]:
-            address.setdefault(Path(row["draft"]).stem, int(row["address"], 16))
-    # A draft's file when its settings' config doesn't name one: the unit just below its address.
-    starts = []
-    for o in units:
-        c = json.load(open(ROOT / "config/GMFE69" / (Path(o).parent.name + ".json")))
-        for sec in c["sections"]:
-            if sec["name"] == ".text" and c.get("original_file"):
-                starts.append((int(sec["address"], 16), c["original_file"]))
-    starts.sort()
-    for o in drafts:
-        stem = Path(o).stem.replace(".weak", "")
-        cfg = settings.get(stem)
-        if cfg:
-            origin[o] = json.load(open(ROOT / cfg)).get("original_file")
-        if not origin.get(o) and stem in address:
-            below = [f for a, f in starts if a <= address[stem]]
-            if below:
-                origin[o] = below[-1]
     for o in data:
         stem = Path(o).name.replace(".cpp.o", "").replace(".o", "")
         origin[o] = stem.split("_", 1)[1] + ".cpp" if stem.startswith(("bss_", "init_")) else stem + ".cpp"
@@ -449,15 +406,6 @@ def strengthen(path, names):
     Path(path).write_bytes(data)
 
 
-DROP_CTORS = set()
-
-
-def drafts_without_sinit(drafts):
-    """Drafts that aren't the draft of a file's static initialiser (research/drafts/index.tsv)."""
-    own = own_functions()
-    return {o for o in drafts if not any(f.startswith("__sinit_") for f in own.get(Path(o).stem.replace(".weak", ""), ()))}
-
-
 _ORIGINAL_DATA = None
 
 
@@ -531,11 +479,6 @@ def prepare(objs, weaken, globalize, rename, strong=None):
         if args:
             subprocess.run([str(OBJCOPY), *args, src, str(dst) + ".g"], check=True)
             src = str(dst) + ".g"
-        if o in DROP_CTORS:
-            # A draft holds a whole fragment, so it compiles its file's static initialiser again;
-            # the units already run it. Only a draft of the initialiser itself keeps .ctors.
-            subprocess.run([str(OBJCOPY), "-R", ".ctors", "-R", ".rela.ctors", src, str(dst) + ".c"], check=True)
-            src = str(dst) + ".c"
         weak = [f"--weaken-symbol={name}" for name in sorted(weaken.get(o, ()))]
         if weak:  # a separate pass: objcopy weakens before it globalizes
             subprocess.run([str(OBJCOPY), *weak, src, str(dst)], check=True)
@@ -617,20 +560,6 @@ def object_table_matches(path, name, want):
     return True
 
 
-def override_object(names):
-    """Compile the original's copies of these tables (gen_vtable_stopgap.py's generator)."""
-    import gen_vtable_stopgap as gv
-    from check_data import Image, ORIGINAL, compile_file
-    src = OUT / "vt_override.cpp"
-    src.write_text(gv.generate(Image(ORIGINAL), names))
-    obj, log = compile_file(src, gv.SETTINGS)
-    if not obj:
-        raise SystemExit("vt_override.cpp does not compile:\n" + log)
-    shutil.copy(obj, OUT / "vt_override.o")
-    fix_sda21(OUT / "vt_override.o")
-    return str(OUT / "vt_override.o")
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", type=int, default=4)
@@ -646,8 +575,7 @@ def main():
     built, failed = sl.compile_all(a.jobs)
     if failed:
         print("failed to compile:", ", ".join(sorted(failed)))
-    drafts = [o for s, _, o in built if s.startswith("research/drafts/")]
-    data = [o for s, _, o in built if s.startswith(("research/data/", "research/data_stopgap/"))]
+    data = [o for _, _, o in built]
     probes, replaced, probe_origin = [], set(), {}
     for path in a.probe:
         from check_data import compile_file
@@ -664,28 +592,28 @@ def main():
         replaced |= set(re.findall(r"//\s*replaces:\s*(\S+)", text))
         cfg = json.load(open(ROOT / (m.group(1) if m else sl.DEFAULT_SETTINGS)))
         probe_origin[str(dst)] = cfg.get("original_file")
-    weaken, globalize, rename, stripped, notes = plan(units, drafts, data, probes, probe_origin)
-    for o in units + data + drafts:
+    weaken, globalize, rename, stripped, notes = plan(units, data, probes, probe_origin)
+    for o in units + data:
         names = {x["name"] for x in symbols(o) if x["section"] and 0 < x["section"] < 0xFF00 and x["binding"] in (1, 2)}
         for n in replaced & names:
             weaken[o].add(n)
     OUT.mkdir(parents=True, exist_ok=True)
     override = sorted(set((OUT / "vt_override.txt").read_text().split())) if (OUT / "vt_override.txt").exists() else []
     for _ in range(3):
-        r, objs, errors = link(units, data, drafts, weaken, globalize, rename, stripped, override, probes, a.output,
+        r, objs, errors = link(units, data, weaken, globalize, rename, stripped, override, probes, a.output,
                                a.probe_space)
         bad = vtable_mismatches(a.output) if r.returncode == 0 else []
         if not bad:
             break
         override = sorted(set(override) | set(bad))
         (OUT / "vt_override.txt").write_text("\n".join(override) + "\n")
-        print(f"vtables differing from the original, regenerated: {', '.join(bad)}")
-    notes += [f"vtable {n}: the original's copy (vt_override.o) replaces the compiled ones" for n in override]
+        print(f"vtables differing from the original, linked again with a matching copy: {', '.join(bad)}")
+    notes += [f"vtable {n}: a compiled copy that matches the original's is kept" for n in override]
     (OUT / "decisions.txt").write_text("\n".join(notes) + "\n")
     kinds = collections.Counter(re.sub(r".*?: ", "", l).split("`")[0].strip() for l in errors)
-    print(f"objects: {len(units)} units, {len(data)} data, {len(drafts)} drafts; "
+    print(f"objects: {len(units)} units, {len(data)} data; "
           f"weakened {sum(map(len, weaken.values()))}, globalized {sum(map(len, globalize.values()))}, "
-          f"trap stubs: {len(stripped)}, vtables from the original: {len(override)}")
+          f"trap stubs: {len(stripped)}, vtables with one copy preferred: {len(override)}")
     print(f"link exit {r.returncode}, {len(errors)} error lines")
     for k, n in kinds.most_common(8):
         print(f"  {n:5} {k}")
@@ -693,15 +621,14 @@ def main():
     return r.returncode
 
 
-def link(units, data, drafts, weaken, globalize, rename, stripped, override, probes=(), output=None, probe_space=0):
+def link(units, data, weaken, globalize, rename, stripped, override, probes=(), output=None, probe_space=0):
     weaken = {o: set(v) for o, v in weaken.items()}
-    generate = []
     if override:
         want = collections.defaultdict(dict)
         for r in csv.DictReader(open(ROOT / "research/layout/vtables.tsv"), delimiter="\t"):
             want[r["vtable"]][int(r["word"], 16)] = r["value"]
         for n in override:
-            holders = [o for o in units + data + drafts
+            holders = [o for o in units + data
                        if any(x["name"] == n and 0 < x["section"] < 0xFF00 for x in symbols(o))]
             good = [o for o in holders if object_table_matches(o, n, want[n])]
             for o in holders:
@@ -710,13 +637,11 @@ def link(units, data, drafts, weaken, globalize, rename, stripped, override, pro
                 else:
                     weaken.setdefault(o, set()).add(n)
             if not good:
-                generate.append(n)                   # no copy matches: the original's, generated
-    DROP_CTORS.clear()
-    DROP_CTORS.update(drafts_without_sinit(drafts))
-    objs = prepare(units + data + drafts + list(probes), weaken, globalize, rename, verified_weak_copies(units))
-    origin = original_files(units, drafts, data)
-    renamed = {o: p for o, p in zip(units + data + drafts, objs)}
-    placed = bss_placement(units + data + drafts, origin)
+                raise SystemExit(f"{n}: no unit compiles the original's table (research/layout/vtables.tsv)")
+    objs = prepare(units + data + list(probes), weaken, globalize, rename, verified_weak_copies(units))
+    origin = original_files(units, data)
+    renamed = {o: p for o, p in zip(units + data, objs)}
+    placed = bss_placement(units + data, origin)
     script = SCRIPT.replace("@PROBE_SPACE@", hex(probe_space))
     for name, (_, start, phdr) in BSS_ORIGINAL.items():
         lines = [f'  {name}.{i} ({start} + {off:#x}) (NOLOAD) : {{ "{renamed[o]}"({name}) }} :{phdr}'
@@ -730,9 +655,8 @@ def link(units, data, drafts, weaken, globalize, rename, stripped, override, pro
     stub.write_text(".text\n" + "".join(f'.globl "{n}"\n"{n}":\n  trap\n' for n in stripped))
     subprocess.run([str(ROOT / "build/tools/powerpc-eabi-as"), "-mgekko", "-o", str(OUT / "stripped.o"), str(stub)],
                    check=True)
-    extra = [override_object(generate)] if generate else []
     cmd = [str(LD), "-T", str(OUT / "link.ld"), "-o", str(output or OUT / "Moh2RelGC_pure.elf"),
-           "--no-warn-mismatch", "--no-check-sections", "-z", "max-page-size=0x20", f"@{OUT / 'objects.rsp'}", str(OUT / "stripped.o"), *extra]
+           "--no-warn-mismatch", "--no-check-sections", "-z", "max-page-size=0x20", f"@{OUT / 'objects.rsp'}", str(OUT / "stripped.o")]
     r = subprocess.run(cmd, capture_output=True, text=True)
     (OUT / "link.log").write_text(r.stdout + r.stderr)
     errors = [l for l in (r.stdout + r.stderr).splitlines() if "undefined reference" in l or "error" in l.lower()]

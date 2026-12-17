@@ -9,7 +9,7 @@ or into a Dolphin input movie.
 
 Then link it into a test image:
 
-  python3 research/tools/link_drafts.py --probe OUT.cpp --output build/linked/test.elf
+  python3 research/tools/add_probes.py OUT.cpp --output build/linked/test.elf
 
 Script lines (times are pad updates, counted from boot; `#` starts a comment):
 

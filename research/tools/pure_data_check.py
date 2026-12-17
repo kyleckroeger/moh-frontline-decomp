@@ -5,8 +5,7 @@ Every named data object in .data, .sdata, .rodata and .sdata2 of the original is
 pure image by name (file statics by name and size), and its bytes are compared with the words the
 original relocates masked out (pointers differ with the layout). A difference means the object the
 pure image uses comes from a view whose initial values aren't the original's: a unit fragment's
-compiled copy (in the verified build its data is stripped, so nothing checked it), a draft's, or a
-data file's. Prints one line per differing object, most bytes first.
+compiled copy (in the verified build its data is stripped, so nothing checked it), or a data file's. Prints one line per differing object, most bytes first.
 
     pure_data_check.py                       build/pure/Moh2RelGC_pure.elf
     pure_data_check.py build/pure/pure_l12.elf

@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 """layout_lint.py: do all the files that declare a class agree on its layout?
 
-Most game units and drafts declare their own partial view of each class they touch
-(CVector3 in 256 files, ISceneNode in 170). A view that puts a field at the wrong offset
-still compiles, and still runs until it reads the wrong word. Every gameplay draft bug
-found in Dolphin on 2026-11-09 was one of these: BSGO_Basic's vtable pointer,
-CCompartment's light pool, BSGO_Soldier::m_node, CScene::m_exclusions.
+Types belong in include/game/, but some files declare their own partial view of a class.
+A view that puts a field at the wrong offset still compiles, and still runs until it reads
+the wrong word.
 
-This compiles every game unit and every draft with `-sym on` (code is unchanged; see
+This compiles every game unit with `-sym on` (code is unchanged; see
 dw.py), reads each struct/class layout from the DWARF 1 debug section, and compares the
 views of each class by name:
 
@@ -26,24 +24,21 @@ uses them for whatever it doesn't know.
 
 Outputs (research/layout/, committed):
     conflicts.tsv   one row per conflict: class, kind, key, then each variant with the
-                    files that hold it (matched source first)
+                    files that hold it
     classes.tsv     per class: views, sizes seen, members every view agrees on
 and build/layout/views.json, the raw layouts (for --class, --check and --reuse; not
 committed, so run a full lint first).
 
-Matched code (src/) proves the offsets it uses, so the column to read first is
-draft_only: a draft holding a variant that no matched file holds. That is a lead, not a
-verdict. On 2026-11-10 the 23 such leads outside multiplayer were all names reused for different fields (a BSP
-leaf's waypoint list called "triggers"), not bugs. Two matched files disagreeing on a
-name is a step-3 header problem, not a code bug: both are byte-exact.
+Most conflicts are one name used for different fields in two files' private types, not bugs:
+every file is byte-exact, so each view is right about the offsets its code uses. A view that no
+code proves (a new file, the port's) can be checked with --check.
 
-Validated on the drafts before the 2026-11-09 fixes: it flags the old SweepAllExtents
-(m_exclusions +0x108 against +0x118 in three matched files) and the old
-CreateCollisionVolume (BSGO_Basic's vtable pointer at +0 against +0xc in 62 views). The
-old BSGO_Soldier and LightPool views only conflict with their own fixed copies, since no
-matched file names those classes the same way, so the lint can't see every layout bug.
+Four play bugs in unfinished functions were wrong offsets (2026-11-09). The lint flags two of
+them, CScene::m_exclusions and BSGO_Basic's vtable pointer. It can't see the other two,
+CCompartment's light pool and BSGO_Soldier::m_node, because it only compares views that use the
+same class name.
 """
-import argparse, collections, csv, glob, json, os, re, struct, subprocess, sys, tempfile
+import argparse, collections, glob, json, os, re, struct, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -252,21 +247,18 @@ def compile_sym(job):
     t = json.load(open(ROOT / settings))
     compiler, wrapper = setup_compiler(t["compiler_version"], "GC")
     src = ROOT / path
-    # As in link_drafts.py, a few .c drafts only compile as C++.
-    suffixes = [src.suffix] + ([".cpp"] if src.suffix == ".c" and path.startswith("research/") else [])
     with tempfile.TemporaryDirectory() as work:
-        for suffix in suffixes:
-            probe = Path(work) / ("probe" + suffix)
-            probe.write_text(src.read_text(errors="replace"))
-            cmd = [str(wrapper), str(compiler / "mwcceppc.exe"), "-c", *t["compiler_flags"], "-sym", "on", "-I-",
-                   f"-I{src.parent}", *[f"-I{ROOT / p}" for p in t.get("include_dirs", []) + ([] if "include" in t.get("include_dirs", []) else ["include"])], str(probe), "-o", "probe.o"]
-            for _ in range(3):  # wibo occasionally fails under parallel load
-                r = subprocess.run(cmd, cwd=work, capture_output=True, text=True)
-                if r.returncode == 0 and (Path(work) / "probe.o").exists():
-                    d = debug_bytes(Path(work) / "probe.o")
-                    return label, (layouts(d) if d else []), ""
-                if "Error" in r.stdout + r.stderr:
-                    break  # a real compile error: retrying won't help
+        probe = Path(work) / ("probe" + src.suffix)
+        probe.write_text(src.read_text(errors="replace"))
+        cmd = [str(wrapper), str(compiler / "mwcceppc.exe"), "-c", *t["compiler_flags"], "-sym", "on", "-I-",
+               f"-I{src.parent}", *[f"-I{ROOT / p}" for p in t.get("include_dirs", []) + ([] if "include" in t.get("include_dirs", []) else ["include"])], str(probe), "-o", "probe.o"]
+        for _ in range(3):  # wibo occasionally fails under parallel load
+            r = subprocess.run(cmd, cwd=work, capture_output=True, text=True)
+            if r.returncode == 0 and (Path(work) / "probe.o").exists():
+                d = debug_bytes(Path(work) / "probe.o")
+                return label, (layouts(d) if d else []), ""
+            if "Error" in r.stdout + r.stderr:
+                break  # a real compile error: retrying won't help
         return label, None, (r.stdout + r.stderr)[-300:]
 
 
@@ -277,8 +269,6 @@ def jobs(only):
         if t.get("category") != "reconstructed_game" or "source" not in t:
             continue
         out.append((t["source"], os.path.relpath(f, ROOT), t["source"]))
-    for row in csv.DictReader(open(ROOT / "research/drafts/index.tsv"), delimiter="\t"):
-        out.append((row["draft"], row["compile_settings_from"], row["draft"]))
     return [j for j in out if not only or only in j[0]]
 
 
@@ -291,13 +281,8 @@ def scalar(ty):
     return ty in SCALARS or ty.endswith(("*", "&", " const", " volatile")) or ty == "enum"
 
 
-def matched(label):
-    return label.startswith("src/")
-
-
-
 def fmt_files(files):
-    files = sorted(set(files), key=lambda f: (not matched(f), f))
+    files = sorted(set(files))
     return f"{len(files)}: " + ", ".join(files[:6]) + (" ..." if len(files) > 6 else "")
 
 
@@ -340,26 +325,16 @@ def compare(views):
                                    for s, fs in sorted(sizes.items(), key=lambda kv: -len(kv[1]))]))
         sizes = collections.Counter(lay["size"] for _, lay in vs)
         agreed = [n for n, v in sorted(by_member.items(), key=lambda kv: min(k[0] for k in kv[1])) if len(v) == 1]
-        summary.append((cls, len(vs), sum(matched(f) for f, _ in vs),
+        summary.append((cls, len(vs),
                         " ".join("%#x×%d" % (s, c) for s, c in sorted(sizes.items())),
                         " ".join("%s@%#x" % (n, next(iter(by_member[n]))[0]) for n in agreed)))
     return conflicts, summary
 
 
-def draft_only(c):
-    """Draft files holding a variant that no matched file holds, when matched files hold another."""
-    variants = c[3]
-    if not any(matched(f) for _, fs in variants for f in fs):
-        return []
-    return sorted({f for _, fs in variants if not any(matched(x) for x in fs) for f in fs})
-
-
 def severity(c):
-    """Sort key: conflicts with a draft against matched source first, then by kind."""
-    cls, kind, key, variants = c
-    drafty = any(not matched(f) for _, fs in variants for f in fs)
-    has_src = any(matched(f) for _, fs in variants for f in fs)
-    return ({"vptr": 0, "base": 1, "member": 2, "width": 3}[kind], not draft_only(c), not (drafty and has_src), cls, key)
+    """Sort key: by kind, the ones that break most first."""
+    cls, kind, key, _ = c
+    return {"vptr": 0, "base": 1, "member": 2, "width": 3}[kind], cls, key
 
 
 def main():
@@ -399,7 +374,7 @@ def main():
         return
     if a.cls:
         data = json.load(open(VIEWS))
-        for f, lays in sorted(data["views"].items(), key=lambda kv: (not matched(kv[0]), kv[0])):
+        for f, lays in sorted(data["views"].items()):
             for lay in lays:
                 if lay["name"] == a.cls:
                     print(f"{f}  size {lay['size']:#x}  bases {lay['bases']}")
@@ -436,19 +411,18 @@ def main():
         json.dump(dict(views=results, failed=failed), open(VIEWS, "w"), separators=(",", ":"))
     if not a.only:
         with open(OUT / "conflicts.tsv", "w") as o:
-            o.write("class\tkind\tkey\tdraft_only\tvariants\n")
+            o.write("class\tkind\tkey\tvariants\n")
             for c in conflicts:
                 cls, kind, key, variants = c
-                o.write(f"{cls}\t{kind}\t{key}\t{' '.join(Path(f).name for f in draft_only(c))}\t" +
+                o.write(f"{cls}\t{kind}\t{key}\t" +
                         " | ".join(f"{v} [{fmt_files(fs)}]" for v, fs in variants) + "\n")
         with open(OUT / "classes.tsv", "w") as o:
-            o.write("class\tviews\tmatched_views\tsizes\tagreed_members\n")
+            o.write("class\tviews\tsizes\tagreed_members\n")
             for row in summary:
                 o.write("\t".join(map(str, row)) + "\n")
     kinds = collections.Counter(c[1] for c in conflicts)
-    dvs = sum(1 for c in conflicts if draft_only(c))
     print(f"{len(results)} files compiled, {len(failed)} failed; {len(views)} classes; "
-          f"{len(conflicts)} conflicts {dict(kinds)}; {dvs} where a draft has a layout no matched file has")
+          f"{len(conflicts)} conflicts {dict(kinds)}")
     for f, e in list(failed.items())[:10]:
         print("  failed:", f, e.strip().splitlines()[-1:] if e.strip() else "")
     if a.only:

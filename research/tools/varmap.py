@@ -1,4 +1,4 @@
-"""varmap.py <tmpl> <draft> <func> <start> <end>: which NAMED variables sit in the wrong register. Compiles with -sym on (same code), aligns against the original, prints var: ours -> orig votes, and a suggested declaration order for callee-saved locals (earlier declared = higher register, 85-91% on landed code) (research helper)."""
+"""varmap.py <tmpl> <source> <func> <start> <end>: which NAMED variables sit in the wrong register. Compiles with -sym on (same code), aligns against the original, prints var: ours -> orig votes, and a suggested declaration order for callee-saved locals (earlier declared = higher register, 85-91% on landed code) (research helper)."""
 import sys,json,re,struct,subprocess,tempfile,difflib,collections
 import fast,dw
 def rows(args):
@@ -35,8 +35,8 @@ def pick(votes,r):
     c=votes.get(r)
     return c.most_common(1)[0][0] if c else None
 if __name__=='__main__':
-    tmpl,draft,func,start,end=sys.argv[1:6]
-    vs,votes=analyse(tmpl,open(draft,errors='replace').read(),func,start,end)
+    tmpl,source,func,start,end=sys.argv[1:6]
+    vs,votes=analyse(tmpl,open(source,errors='replace').read(),func,start,end)
     for k,n,r in vs:
         c=votes.get(r,{})
         print(f'{k:5} {n:18} {str(r):5} -> {dict(c) if c else "-"}{"" if not c or list(c)==[r] else "   <<"}')

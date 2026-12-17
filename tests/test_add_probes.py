@@ -1,4 +1,4 @@
-"""build_elf in research/tools/link_drafts.py, on a small synthetic ELF."""
+"""build_elf in research/tools/add_probes.py, on a small synthetic ELF."""
 import struct
 import sys
 import unittest
@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "research/tools"))
-from link_drafts import (ARENA_LO_HI, ARENA_LO_LO, ARENA_STACK_HI, ARENA_STACK_LO, build_elf,
+from add_probes import (ARENA_LO_HI, ARENA_LO_LO, ARENA_STACK_HI, ARENA_STACK_LO, build_elf,
                          choose_address, references_in)
 
 PHOFF, PHSIZE, SHSIZE = 0x34, 32, 40
@@ -58,7 +58,7 @@ class BuildElf(unittest.TestCase):
         self.assertEqual((h[2], h[4], h[5]), (self.ARENA, len(self.BLOB), len(self.BLOB)))
         self.assertEqual(self.data[h[1]:h[1] + h[4]], self.BLOB)
 
-    def test_function_start_branches_to_its_draft(self):
+    def test_function_start_branches_to_its_replacement(self):
         self.assertEqual(self.word(self.patch), 0x48000000 | ((self.ARENA - self.patch) & 0x03fffffc))
 
     def test_both_arena_assignments_move_past_the_segment(self):

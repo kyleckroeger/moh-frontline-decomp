@@ -13,19 +13,15 @@ compile is read from $SCRATCH_WORK/one/UNIT/compiled.o (default scratch/), so ru
    function each extabindex entry covers (move_header.extab_mapping), the others by a unique signature;
 4. each section with stripped objects gets the new compile's size as linked_size; stripped_sections left empty go.
 Prints what it dropped and any UNMAPPED label (then the config needs a manual look). Run one_unit.py afterwards.
-Decisions (p) and (ab) in research/plans/port-first.md cover this bookkeeping.
+docs/SourceForms.md, decisions (p) and (ab), covers this bookkeeping.
 """
 import json, os, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ONE = ROOT / os.environ.get('SCRATCH_WORK', 'scratch') / 'one'  # one_unit.py's work (SCRATCH_WORK)
-_src = (ROOT / 'research/tools/move_header.py').read_text().split('\nfor u in sys.argv[2:]:')[0]
-_argv, sys.argv = sys.argv, ['move_header.py', 'X']
-MH = {'__file__': str(ROOT / 'research/tools/move_header.py'), '__name__': 'move_header'}
-exec(compile(_src, 'move_header.py', 'exec'), MH)
-sys.argv = _argv
-Elf32 = MH['Elf32']
+sys.path.insert(0, str(ROOT / 'research/tools'))
+from move_header import Elf32, extab_mapping, extab_pairs, label_sigs  # noqa: E402
 
 
 def info(path):
@@ -48,11 +44,11 @@ def fixweak(cfg, control, new, log=print):
                 if n not in nu: cfg.get('externals', {}).pop(n, None)
             if not cfg[key]: del cfg[key]
             if gone: log(f'{key} dropped {gone}')
-    cext = MH['extab_pairs'](control)
-    newfns = {fn for fn, _ in MH['extab_pairs'](new).values()}
+    cext = extab_pairs(control)
+    newfns = {fn for fn, _ in extab_pairs(new).values()}
     dead = {l for l, (fn, t) in cext.items() if fn not in newfns} | {t for fn, t in cext.values() if fn not in newfns and t}
-    m = MH['extab_mapping'](control, new)
-    cs, ns = MH['label_sigs'](control), MH['label_sigs'](new)
+    m = extab_mapping(control, new)
+    cs, ns = label_sigs(control), label_sigs(new)
     inv = {}
     for k, v in ns.items(): inv.setdefault(v, []).append(k)
     for k, v in cs.items():

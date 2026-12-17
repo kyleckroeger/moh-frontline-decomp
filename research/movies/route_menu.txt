@@ -1,6 +1,6 @@
 # Menu route (probe form: times are game updates): boot, Start at the title, then down
-# the main menu into the Mission Log screens and back out with B. Proves the drafts that
-# run during boot and in the shell (compare with --ignore-frames 1530, docs/Emulator.md).
+# the main menu into the Mission Log screens and back out with B. Covers what
+# runs during boot and in the shell (compare with --ignore-frames 1530, docs/Emulator.md).
 trace 30
 at 1900
 press START

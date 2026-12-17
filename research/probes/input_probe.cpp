@@ -2,7 +2,7 @@
 // replaces: iPAD_update__Fv
 //
 // Test harness, not game code. Linked into a test image by
-// `link_drafts.py --probe`, it replaces the pad driver's per-frame update:
+// `add_probes.py`, it replaces the pad driver's per-frame update:
 // controller 1 follows a fixed input script instead of the real pad, and every
 // TRACE_EVERY updates the game's state is printed with OSReport, which Dolphin
 // logs. Two images built with the same probe get identical input, so their

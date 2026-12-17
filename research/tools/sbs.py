@@ -1,4 +1,4 @@
-"""sbs.py <tmpl> <draft> <func> <start> <end>: side-by-side orig | ours with << on register differences (research helper)."""
+"""sbs.py <tmpl> <source> <func> <start> <end>: side-by-side orig | ours with << on register differences (research helper)."""
 import sys,json,re
 import fast,varmap,tempfile
 tm,dr,f,a,e=sys.argv[1:6]

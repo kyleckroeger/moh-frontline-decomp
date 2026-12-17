@@ -1,4 +1,4 @@
-"""Dolphin test inputs: input_script.py's movie writer and link_drafts.py's coverage stubs."""
+"""Dolphin test inputs: input_script.py's movie writer and add_probes.py's coverage stubs."""
 import struct
 import sys
 import unittest
@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "research/tools"))
 import input_script
-from link_drafts import coverage_stubs
+from add_probes import coverage_stubs
 
 
 class Movie(unittest.TestCase):

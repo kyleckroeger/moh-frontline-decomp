@@ -1,39 +1,33 @@
 #!/usr/bin/env python3
-"""link_drafts.py: link the partial-source drafts into a non-matching, runnable ELF.
+"""add_probes.py: put test code into the original image.
 
-Partial functions differ in size, so they can't sit at their original addresses.
-Instead of a complete relink, each draft is compiled with small data turned off, its
-symbols are resolved against the original image, the compiled code and data go into
-a new load segment where the arena used to start, and the original function's first
-instruction becomes a branch to the draft. Everything else stays original.
+Each source file given is compiled with small data turned off, its symbols are resolved
+against the original image, its code and data go into a new load segment where the arena
+used to start, and the first instruction of each function it replaces becomes a branch to
+the new one. Everything else stays original.
 
-    link_drafts.py                  link every draft that can be linked
-    link_drafts.py --only A B       only functions whose name contains A or B
-    link_drafts.py --exclude A B    leave these out, to bisect a crash
-    link_drafts.py --report-only    write the figures but no ELF
-    link_drafts.py --probe P.cpp --coverage --output X.elf
-                                    a test image (research/tools/dolphin_boot.py) that
-                                    also logs "COVER name" the first time each draft runs
+    add_probes.py FILE... [--output ELF]    (default build/linked/Moh2RelGC_linked.elf)
+    add_probes.py --coverage FILE...        log "COVER name" when a replaced function first runs
 
-Writes build/linked/Moh2RelGC_linked.elf and progress/GMFE69.linked.json. "Linked" means
-every symbol a draft can reach was resolved. It doesn't mean the draft behaves
-correctly; only running the game shows that. Exceptions thrown through a draft aren't
-supported, because the drafts' exception tables are dropped.
+A file names the functions it replaces with lines "// replaces: MANGLED_NAME", and its compiler
+settings with a first line "// settings: config/GMFE69/UNIT.json" (default: ipad.json). It may be
+one of research/probes/*.cpp, the output of input_script.py, or a changed copy of a game file:
+that is the way to test a change that alters a function's size without relinking the game.
+docs/Emulator.md has the method.
 """
-import argparse, bisect, collections, csv, json, os, re, struct, sys, tempfile
+import argparse, bisect, collections, json, os, re, struct, sys, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "research/tools"), str(ROOT / "tools")]
 import fast
 from formats import Elf32
-import sync_docs
 
 ADDR32, ADDR16_LO, ADDR16_HI, ADDR16_HA, REL24, REL14, REL32, SDA21 = 1, 4, 5, 6, 10, 11, 26, 109
 UADDR32 = 24  # unaligned ADDR32: debug info of probes with asm functions or file statics
 SKIP_SECTIONS = {"extab", "extabindex", ".comment", ".ctors", ".dtors"}
 ARENA_LO_HI, ARENA_LO_LO = 0x801104bc, 0x801104c0  # lis/addi of __ArenaLo in OSInit.
 ARENA_STACK_HI, ARENA_STACK_LO = 0x801104f4, 0x801104f8  # lis/addi of _stack_addr in OSInit.
-LOOSE = set()  # Symbols matched by name and class only, since a draft's parameter types differed.
+LOOSE = set()  # Symbols matched by name and class only, since a probe's parameter types differed.
 
 
 def original_symbols(elf):
@@ -82,7 +76,7 @@ def choose_address(candidates, hints):
 
 
 def loose_key(name):
-    """A mangled name without its parameter types: drafts use their own views of types."""
+    """A mangled name without its parameter types: probes use their own views of types."""
     m = re.match(r"(.+?)__(\d+)(\w+)", name)
     if m and m[1]:
         return f"{m[1]}__{m[2]}{m[3][:int(m[2])]}"
@@ -91,7 +85,7 @@ def loose_key(name):
 
 
 class Unit:
-    """One compiled draft, with its sections placed at load addresses."""
+    """One compiled probe, with its sections placed at load addresses."""
     def __init__(self, path, base):
         self.elf = Elf32(Path(path).read_bytes())
         self.place, self.blob = {}, bytearray()
@@ -116,7 +110,7 @@ class Unit:
         for s in self.symbols:
             if s["name"] and s["section"] in self.place and s["size"] and s["type"] == 2:
                 self.funcs[s["name"]] = (s["section"], s["address"], s["size"])
-        self.hints = []  # What the original versions of this draft's functions refer to.
+        self.hints = []  # What the original versions of this probe's functions refer to.
 
 
 def resolve(sym, unit, wanted, orig):
@@ -142,7 +136,7 @@ def resolve(sym, unit, wanted, orig):
 
 
 def reachable(unit, name, wanted, orig):
-    """Unresolved symbols a function can reach through the draft's own code."""
+    """Unresolved symbols a function can reach through the probe's own code."""
     seen, missing, todo = set(), set(), [name]
     while todo:
         f = todo.pop()
@@ -194,124 +188,71 @@ def apply_relocs(unit, wanted, orig):
     return unresolved
 
 
-def compile_draft(draft, settings, work):
+def compile_probe(path, text, settings, work):
     template = dict(json.load(open(ROOT / settings)))
     # With pooling on, neighbouring globals are reached from a section anchor plus fixed
-    # offsets, which would leave the draft using a private copy instead of the original's.
+    # offsets, which would leave the probe using a private copy instead of the original's.
     template["compiler_flags"] = list(template["compiler_flags"]) + ["-sdata", "0", "-sdata2", "0", "-pool", "off"]
-    text = (ROOT / draft).read_text(errors="replace")
-    # As in check_draft.py; a few .c drafts only compile as C++, and some names are mangled.
-    os.environ["SUFFIX"] = "cpp"
-    obj, log = fast.compile_object(template, text, work)
-    if not obj and draft.endswith(".c"):
-        os.environ["SUFFIX"] = "c"
-        obj, log = fast.compile_object(template, text, work)
-    return obj, log
+    os.environ["SUFFIX"] = Path(path).suffix.lstrip(".")
+    return fast.compile_object(template, text, work)
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--only", nargs="*", default=[])
-    ap.add_argument("--exclude", nargs="*", default=[])
-    ap.add_argument("--report-only", action="store_true")
-    ap.add_argument("--probe", nargs="*", default=[],
-                    help="extra source files whose functions replace originals of the same name "
-                         "(test harnesses such as research/probes/input_probe.cpp); not counted as progress")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("files", nargs="+", metavar="FILE")
     ap.add_argument("--coverage", action="store_true",
-                    help="enter each draft through a stub that logs 'COVER name' with OSReport on its first call")
+                    help="enter each replaced function through a stub that logs 'COVER name' with OSReport on its first call")
     ap.add_argument("--output", default="build/linked/Moh2RelGC_linked.elf")
     args = ap.parse_args()
+    files = [Path(f).resolve() for f in args.files]
     os.chdir(ROOT)
-    snapshot = json.load(open("progress/GMFE69.snapshot.json"))
-    open_sizes = {name: size for _, name, size in sync_docs.remaining(snapshot)}
-    rows = [r for r in csv.DictReader(open("research/drafts/index.tsv"), delimiter="\t") if r["function"] in open_sizes]
-    if args.only:
-        rows = [r for r in rows if any(k in r["function"] for k in args.only)]
-    rows = [r for r in rows if not any(k in r["function"] for k in args.exclude)]
-    groups = collections.defaultdict(list)
-    for r in rows:
-        groups[(r["draft"], r["compile_settings_from"])].append(r)
-
     original = Path(fast.ELF).read_bytes()
     orig_elf = Elf32(original)
     orig = original_symbols(orig_elf)
-    probes = set()
-    for path in args.probe:
-        path = str(Path(path).resolve())
-        first = Path(path).read_text().splitlines()[0]
-        settings = first.split("settings:")[1].strip() if "settings:" in first else "config/GMFE69/ipad.json"
-        names = re.findall(r"^//\s*replaces:\s*(\S+)", Path(path).read_text(), re.M)
-        for name in names:
-            groups[(path, settings)].append(dict(function=name, address=f"{orig[0][name]:x}"))
-            probes.add(name)
-            open_sizes.setdefault(name, 0)
+    sizes = {s["name"]: s["size"] for s in reversed(list(orig_elf.symbols())) if s["type"] == 2 and s["name"]}
     refs = original_references(orig_elf)
     arena = (orig[0]["__ArenaLo"] + 31) & ~31
-    linked, failed, blob, patches = [], [], bytearray(), []
-    unresolved_data = 0
-    for (draft, settings), group in sorted(groups.items()):
+    blob, patches, names, unresolved = bytearray(), [], {}, 0
+    for path in files:
+        text = path.read_text()
+        first = text.splitlines()[0]
+        settings = first.split("settings:")[1].strip() if "settings:" in first else "config/GMFE69/ipad.json"
+        wanted = set(re.findall(r"^//\s*replaces:\s*(\S+)", text, re.M))
+        if not wanted or wanted - sizes.keys():
+            raise SystemExit(f"{path}: no '// replaces:' line" if not wanted else
+                             f"{path}: not in the original: {' '.join(sorted(wanted - sizes.keys()))}")
         with tempfile.TemporaryDirectory() as work:
-            obj, log = compile_draft(draft, settings, work)
+            obj, log = compile_probe(path, text, settings, work)
             if not obj:
-                failed += [(r["function"], "does not compile") for r in group]
-                continue
+                raise SystemExit(f"{path} does not compile:\n{log}")
             while (arena + len(blob)) % 32:
                 blob.append(0)
             unit = Unit(obj, arena + len(blob))
-        unit.hints = [t for r in group for t in references_in(refs, int(r["address"], 16), open_sizes[r["function"]])]
-        wanted = {r["function"] for r in group}
-        good = []
-        for r in group:
-            name = "__sinit_probe_cpp" if r["function"].startswith("__sinit_") else r["function"]
-            if name not in unit.funcs:
-                failed.append((r["function"], "not emitted"))
-                continue
-            missing = reachable(unit, name, wanted | {"__sinit_probe_cpp"}, orig)
+        unit.hints = [t for f in sorted(wanted) for t in references_in(refs, orig[0][f], sizes[f])]
+        for f in sorted(wanted):
+            if f not in unit.funcs:
+                raise SystemExit(f"{path} does not define {f}")
+            missing = reachable(unit, f, wanted, orig)
             if missing:
-                failed.append((r["function"], "; ".join(sorted(missing))[:300]))
-                continue
-            good.append((r, name))
-        if not good:
-            continue
-        unresolved_data += apply_relocs(unit, wanted | {"__sinit_probe_cpp"}, orig)
-        for r, name in good:
-            sec, start, _ = unit.funcs[name]
-            patches.append((int(r["address"], 16), unit.place[sec] + start))
-            if r["function"] not in probes:
-                linked.append(r["function"])
+                raise SystemExit(f"{path}: {f} reaches undefined names: {'; '.join(sorted(missing))}")
+            section, start, _ = unit.funcs[f]
+            patches.append((orig[0][f], unit.place[section] + start))
+            names[orig[0][f]] = f
+        unresolved += apply_relocs(unit, wanted, orig)
         blob += unit.blob
-
-    p = snapshot["progress"]
-    linked_bytes = sum(open_sizes[f] for f in linked)
-    total = p["matching_code_bytes"] + linked_bytes
-    figures = dict(
-        exact_bytes=p["matching_code_bytes"], linked_draft_bytes=linked_bytes, linked_bytes=total,
-        total_bytes=p["total_executable_code_bytes"],
-        linked_percent=round(100 * total / p["total_executable_code_bytes"], 2),
-        linked_functions=len(linked), failed_functions=len(failed), segment_bytes=len(blob),
-        symbols_matched_loosely=len(LOOSE), unresolved_unreachable_references=unresolved_data,
-        failed=dict(sorted(failed)))
-    if not args.only and not args.exclude and not args.probe:
-        Path("progress/GMFE69.linked.json").write_text(json.dumps(figures, indent=1) + "\n")
-    print(f"linked {len(linked)} functions, {linked_bytes:,} bytes -> {total:,} ({figures['linked_percent']}%); "
-          f"failed {len(failed)}; segment {len(blob):,} bytes; {len(LOOSE)} symbols matched loosely; "
-          f"{unresolved_data} unresolved references outside reachable code")
-    for name, why in sorted(failed):
-        print(f"  {name[:60]}: {why[:160]}")
+    print(f"replaced {len(patches)} functions; segment {len(blob):,} bytes; {len(LOOSE)} symbols matched loosely; "
+          f"{unresolved} unresolved references outside reachable code")
     if args.coverage:
-        names = {int(r["address"], 16): r["function"] for g in groups.values() for r in g}
-        patches = coverage_stubs(patches, {a: names[a] for a, _ in patches if names[a] not in probes},
-                                 orig[0]["OSReport"], arena, blob)
-    if not args.report_only:
-        write_elf(original, orig_elf, patches, arena, blob, args.output)
+        patches = coverage_stubs(patches, names, orig[0]["OSReport"], arena, blob)
+    write_elf(original, orig_elf, patches, arena, blob, args.output)
 
 
 def coverage_stubs(patches, names, osreport, arena, blob):
-    """Route each patch in `names` through a stub that reports the draft's first call.
+    """Route each patch in `names` through a stub that reports the new function's first call.
 
     The stub tests its flag byte, and on the first call saves the argument registers
     (r3-r10, f1-f8, CR), calls OSReport("COVER name\n"), restores them and branches on to
-    the draft. r11, r12 and r0 are free at a function's entry. Appends to `blob`."""
+    the new function. r11, r12 and r0 are free at a function's entry. Appends to `blob`."""
     def ha(v):
         return ((v + 0x8000) >> 16) & 0xffff
 

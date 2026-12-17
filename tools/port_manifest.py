@@ -5,9 +5,6 @@ The port's source-list generator reads this instead of crawling the repository.
 
 functions: [address, size, name, status, source]
   status  verified   byte-exact in the complete-image build; source is the unit's file
-          exact      a draft that compiles to the original's code but hasn't landed
-          consistent a draft the content checker agrees with (not proof of behaviour)
-          differs    a draft the content checker flags; read status.tsv before using it
           none       no source
 data:      [address, size, name, section, source]
   source  a unit's file, or "original" while no accepted unit owns the symbol
@@ -16,7 +13,6 @@ data:      [address, size, name, section, source]
 Run after tools/progress_report.py; the tests check that the committed file is
 current. docs/PortReadiness.md says how the port uses it.
 """
-import csv
 import glob
 import json
 import struct
@@ -65,19 +61,12 @@ def expected():
                 data_ranges.append((start, start + s["size"], s["name"], unit["source"]))
     snapshot = json.load(open(ROOT / "progress/GMFE69.snapshot.json"))
     verified_units = {u["id"] for u in snapshot["units"]}
-    status = {r["function"]: r for r in csv.DictReader(open(ROOT / "research/drafts/status.tsv"), delimiter="\t")}
-    drafts = {int(r["address"], 16): r for r in csv.DictReader(open(ROOT / "research/drafts/index.tsv"), delimiter="\t")}
 
     functions, data = [], []
     for section, value, size, kind, name in symbols(ROOT / "orig/GMFE69/Moh2RelGC.elf"):
         if section in CODE and kind == 2 and size:
             if value in units:
                 functions.append([value, size, name, "verified", units[value]])
-            elif value in drafts:
-                row = drafts[value]
-                st = status.get(row["function"], {}).get("status", "consistent")
-                st = {"code_exact": "exact"}.get(st, st)
-                functions.append([value, size, name, st, row["draft"]])
             else:
                 functions.append([value, size, name, "none", None])
         elif section in DATA and size:
