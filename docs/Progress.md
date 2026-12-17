@@ -29,7 +29,8 @@ python3 -m unittest discover -s tests -v
 - `port_manifest.py` writes the list of files the [PC port](PortReadiness.md) reads.
 - `sync_docs.py` writes the figures and the unit index in `README.md` and `docs/`.
 
-Commit all of it together with the change. `research/tools/land.sh` does these steps and the commit in one go. Changes to documents only,
+Commit all of it together with the change. `sh research/tools/land.sh "SUBJECT" "BODY" PATH...` does these
+steps and commits the named files with the generated ones. Changes to documents only,
 and to tools that verification does not load (`tools/inputs.py` decides), need no rebuild.
 
 ## What CI checks

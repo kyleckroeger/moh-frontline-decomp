@@ -6,8 +6,8 @@ maintainer's rulings, see [SourceForms.md](SourceForms.md).
 
 ## Open items
 
-- **A play test of the rebuilt image.** It is identical to the original, byte for byte, so no difference is expected. The image built
-  from source alone was last played with scripted routes ([Emulator.md](Emulator.md)).
+- **A play test.** The rebuilt image is identical to the original, byte for byte, so no difference is expected there. The image built
+  from source alone links without errors but was not played since the last functions became exact ([Emulator.md](Emulator.md)).
 - **A release tag.**
 
 Nothing else is planned. The rest of this page lists what stays as it is until someone finds new evidence.
