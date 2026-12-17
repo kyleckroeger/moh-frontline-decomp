@@ -9,7 +9,7 @@ Two kinds of entry appear here:
 - A **ruling** was made by the maintainer. It stands until the maintainer changes it.
 - A **coordinator decision** was made by the session that ran the work at the time. It is reversible, and a ruling overrides it.
 
-Dates are when the form was decided. The discussions behind them are in the work log and the plans, which were removed from
+Dates are when the form was decided; (q1) to (q3) are questions of the cleanup that the maintainer answered on 2026-12-16. The discussions behind them are in the work log and the plans, which were removed from
 the tree on 2026-12-16 and can be read in the tag `pre-cleanup-2026-12-16`
 (`git show pre-cleanup-2026-12-16:research/log/autopilot.md`).
 
