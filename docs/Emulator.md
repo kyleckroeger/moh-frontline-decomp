@@ -5,8 +5,8 @@ image behave like the original? It was used while functions were unfinished, and
 not identical to the original. This page has the method. The tools run Dolphin for Windows from WSL.
 
 **State on 2026-12-16:** the exact image needs no test of its own, because its bytes are the original's. The image built
-from source alone links without errors, but was not played since the last functions became exact. The results below are
-from November and December 2026, when some functions were still drafts.
+from source alone was played that day, through the opening of Mission 1 (below). The other results are from November and
+December 2026, when some functions were still drafts.
 
 ## The two images
 
@@ -91,13 +91,18 @@ switched back to the original (`dolphin_boot.py control`, with `--keep` for a pr
 
 The same image gives the same log on every run. Differences that are not bugs:
 
-- **Frame 1530** is in an intro movie, whose frames follow the audio stream's timing. Use `--ignore-frames 1530`.
+- **Frames 1500 and 1530** are in an intro movie, whose frames follow the audio stream's timing. Use `--ignore-frames 1500,1530`.
 - **In-level pictures can depend on speed.** The GPU reads some memory while the CPU still changes it. For a drawing
   function, compare its graphics commands instead: `research/probes/gx_capture_probe.cpp` logs their length and hash.
 - **Stale stack memory.** Some original code reads stack memory it never wrote, so the player object's hash can differ
   after a change of stack use. Use `--no-hash`.
 
 ## What was tested
+
+**Source-only image, 2026-12-16 (commit 291c1b8c).** It ran `m1_opening.txt` from boot through the shell to the beach, against the original with
+the same probes (input, clock, arena). It did not crash. All 777 common `TRACE` lines agree in pad, position, direction, flags, weapon
+and ammunition. The player object's hash differs from the moment the player exists; it covers pointers, whose values depend on the link, so
+compare with `--no-hash`. Of 779 common `FRAME` hashes one differs: 1500, in the intro movies. Only this route was repeated with the final source.
 
 Nearly every function that was a draft at the time ran on a route or in a probe and gave the same trace as the original.
 Three real bugs were found that way, all in drafts and all fixed:
