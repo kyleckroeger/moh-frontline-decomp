@@ -53,7 +53,7 @@ void BSFileGetClass(const char*, BSClass_struct**);
 
 // Inferred inline: the original's DoWeOwnThisMemory and its copy inlined into
 // BSUtilFreeObjectInstanceMemory colour alike only when both expand an inline (an inline's
-// locals are numbered in reverse declaration order; research/notes/loop3-tricks-2026-11-12.md).
+// locals are numbered in reverse declaration order; research/notes/matching-tricks.md).
 inline bool BSUtilObjectInstanceMemoryAllocator::OwnsElement(void* element) {
     int offset;
     unsigned long* base = m_base;

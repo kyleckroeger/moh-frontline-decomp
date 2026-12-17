@@ -50,7 +50,7 @@ Decompiles: re-run Ghidra decompile on 0x800567e8, 0x80056bd4, 0x80057164, 0x800
 - BuddyInfo = { CBuddySoldier* soldier; int progress; BuddyState state; } (BuddyState POD: path, moving, active, typed
   operator= in layout order); ctor ': soldier(0), progress(0) { BuddyState unused = state; state.moving = 0;
   state.active = false; state.path = 0; }' (the dead copy is inferred: it keeps only the state region in memory).
-  See research/notes/loop3-tricks-2026-11-12.md. Range ctor + ~list now in buddy_list_reserve (reserve's unit).
+  See research/notes/matching-tricks.md. Range ctor + ~list now in buddy_list_reserve (reserve's unit).
 
 ## 2026-11-13 (loop buddy3) x,y,z GiveBuddyOrders body vs the landed users: no all-zero form, nothing landed
 Tools and the full write-up: scratch/loop3/buddy3 (ms.py scores a file and per-function aliases NAME_ZZtag in one

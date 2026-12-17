@@ -36,7 +36,7 @@ grep -rn "GetPeekLocation" docs research/notes src/game
 | [`merge-matrix.md`](notes/merge-matrix.md), [`merge-AIObject.md`](notes/merge-AIObject.md) | Why two original files are still split |
 | [`merge-path.md`](notes/merge-path.md), [`compartment-merge.md`](notes/compartment-merge.md), [`buddy.md`](notes/buddy.md) | How the pieces of those files were joined |
 | [`mwcc-allocator.md`](notes/mwcc-allocator.md) | How the compiler allocates registers and orders instructions |
-| [`matching-rules.md`](notes/matching-rules.md), [`matching-tricks.md`](notes/matching-tricks.md), [`loop3-tricks-2026-11-12.md`](notes/loop3-tricks-2026-11-12.md), [`loop7-tricks-2026-11-30.md`](notes/loop7-tricks-2026-11-30.md) | What the compiler does with particular source forms. Look here before you rewrite a line that seems odd |
+| [`matching-rules.md`](notes/matching-rules.md), [`matching-tricks.md`](notes/matching-tricks.md), [`loop7-tricks-2026-11-30.md`](notes/loop7-tricks-2026-11-30.md) | What the compiler does with particular source forms. Look here before you rewrite a line that seems odd |
 | [`cvector3-header-variants.md`](notes/cvector3-header-variants.md) | How `CVector3`'s declaration was settled |
 | `*-rowNN.md` | One hard function each: which forms were tried, and why the accepted one is what it is |
 | [`pure-link.md`](notes/pure-link.md) | How the image built from source alone came to run |

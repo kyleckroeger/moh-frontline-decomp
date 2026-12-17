@@ -5,7 +5,7 @@
 // its inline members are this file's own view (inferred: the
 // range constructor through link_range/init_free, the destructor through clear(): the
 // out-of-line ~list and its copy inlined into reserve colour alike only when both expand an
-// inline holding the loop, research/notes/loop3-tricks-2026-11-12.md). AlarmInfo's members are inferred
+// inline holding the loop, research/notes/matching-tricks.md). AlarmInfo's members are inferred
 // (the object registered and the script occupying it). CAIFilterRealPosition is named by its
 // out-of-line constructor; deriving it from CVector3 (16 bytes, 8-aligned) is inferred.
 extern "C" void MEM_free(void*);

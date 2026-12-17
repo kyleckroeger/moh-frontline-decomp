@@ -115,7 +115,7 @@ public:
     }
     // Through clear(): an expanded inline numbers its locals in reverse declaration order, so
     // the weak out-of-line ~list and its copies inlined into reserve colour node/next alike
-    // only when both expand clear() (research/notes/loop3-tricks-2026-11-12.md).
+    // only when both expand clear() (research/notes/matching-tricks.md).
     ~list() {
         clear();
         if (m_owned)
