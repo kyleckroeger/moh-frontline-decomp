@@ -6,8 +6,8 @@
 // GetScriptObject, AsPlayerWeaponObject and Init overridden (no new slots). GetScriptObject, both
 // AsPlayerWeaponObject and Init() are weak in the original, placed by player_weapon_object: only declared
 // here, that file defines them __declspec(weak) (decision (y)); every other member is out of line
-// (player_weapon*.cpp). Member functions and parameter types from the mangled names, result types from the defining
-// fragments. IsVisible is declared first, so it is the key function: the table (0x80187ee8) lies in
+// (player_weapon*.cpp). Member functions and parameter types from the mangled names, result types from the
+// definitions. IsVisible is declared first, so it is the key function: the table (0x80187ee8) lies in
 // player_weapon_object.cpp's .data, which defines IsVisible and emits the table with its RTTI records (decision (ar)).
 //
 // Inferred, not in any mangled name: the data members from +0x30e0, named as most matched views name them

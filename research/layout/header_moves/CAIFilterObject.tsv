@@ -1,2 +1,0 @@
-unit	source	status	detail
-thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\thrownbullet.cpp # -------------------------------- #     594: m_scriptObject.m_aiObject = 0;

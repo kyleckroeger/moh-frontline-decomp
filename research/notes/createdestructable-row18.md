@@ -1,5 +1,9 @@
 # Row 18 CreateDestructable (2,028 B): landed 2026-12-13 (loop15 mAN)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 2 (6 with SCORE_REGS=1) -> 0, appended to unit objcreate_createplayer.
 
 1. The old draft got its ranks from two const copies of the parameters (`c_param`, `c_trigger`) and lost the direct

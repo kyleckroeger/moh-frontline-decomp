@@ -1,5 +1,9 @@
 # Vtable order: the original's tables against the source's class views
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 PortReadiness steps 2.3 and 3.2 (agent vt1, 2026-11-13). A compiler regenerates a `__vt__`
 symbol only from a class declaration whose virtuals come in the original's order, and a
 view's virtual calls use the slots its own declaration order gives.

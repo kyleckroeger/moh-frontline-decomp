@@ -1,5 +1,9 @@
 # Row 32 CCDBVolBox::TestCollision(CTriangle) (0x8006e0b0, 3,856 B): landed 2026-12-13 (loop15 mAO)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 437 -> 0, in unit cdbgeom_volbox_line (prepended). Every draft since loop12 was blind 0 (right instructions, wrong
 float registers), so the line score said nothing. What closed it was scoring each form on the compiler's own graph:
 for every web, in our pop order, count the registers the original's colour needs taken first that aren't (`order`),

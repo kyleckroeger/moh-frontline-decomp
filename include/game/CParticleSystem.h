@@ -7,11 +7,11 @@
 // the destructor, DeActivate, Terminate, GetTexture, UpdateSystem, RenderSystem, UpdateBoundingBox, IsVisible and
 // the statics (particlesystem*.cpp). Weak in the original (inline there), only declared here: IsActive, IsEmitting,
 // IsBoundingBoxValid, IsMoving, HasRotation, the empty setters, SetLocalToWorld, SetSystemInitialVelocity and
-// ValidateBoundingBox; their placing fragments define them __declspec(weak) (as CSoldierObject::SetMood). There is
+// ValidateBoundingBox; the files that place them define them __declspec(weak) (as CSoldierObject::SetMood). There is
 // no constructor symbol: the constructor is inline in the original (CPropertyParticleSystem's inlines it); the
 // files that need it keep their view until a header carries it.
 //
-// Inferred, not in any mangled name: the result types (from the defining fragments; CPropertyParticleSystem's
+// Inferred, not in any mangled name: the result types (from the functions' definitions; CPropertyParticleSystem's
 // getters for the pure slots; GetEmmisionRate/GetEmmisionDelay are int: UpdateSystem uses their results without
 // sign-extending them, and the getters' lha of a short field is the same code either way), and the data members:
 // the bounding boxes and centre (particlesystem.cpp), the texture bin (+0x74,

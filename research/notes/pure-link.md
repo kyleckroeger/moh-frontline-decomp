@@ -1,8 +1,15 @@
 # The pure-source GameCube image (endgame W1, 2026-11-17)
 
-`research/tools/pure_link.py` links every unit, data file (with the vtable stopgap) and draft with
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
+`research/tools/pure_link.py` links every unit and data file with
 GNU ld at a fresh layout and no original bytes, into `build/pure/Moh2RelGC_pure.elf`, and
-`dolphin_boot.py run` boots it. What it takes, in the order the problems were found:
+`dolphin_boot.py run` boots it. [Emulator.md](../../docs/Emulator.md#the-image-built-from-source-alone) says how to use it and
+where it stands. This note is the log of getting there: at the time, files were split into fragments, unfinished functions
+were drafts and some tables were generated stand-ins. Today every function and table comes from a unit, so points 1, 3 and 6 rarely
+matter. What it took, in the order the problems were found:
 
 1. **Fragment statics.** One original file's fragments each compile a copy of the statics they
    use. Writable statics defined by several objects of one file merge into one global symbol

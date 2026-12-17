@@ -1,5 +1,9 @@
 # DoTargetCheck (row 90): landed 2026-12-12 (loop14 mAI2)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 Landed into unit bsbifunc_targetsearch, prepended (0x8001e59c, before DoTargetSearch; one_unit VERIFIED, full
 reconstruct identical). Score history: 96 -> 2 (loop10 mC, reference bound to a temporary) -> 0 (mAI2).
 

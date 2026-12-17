@@ -1,5 +1,9 @@
 # Row 59 aim_cb (0x8005e9ec, 2,264 B): landed 2026-12-07 (loop13 mAE) as unit anim_callback_aim
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 History (queue row 59 has the full list): 18 -> 8 (mA, shared CVector3.h) -> 2 (mD, Q14 reference local `tr`) -> 0 (mAE).
 
 ## loop13 mAE, 2026-12-07: 2 -> 0, landed (probes scratch/loop13/mAE/, notes.md there)

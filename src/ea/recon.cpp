@@ -28,7 +28,7 @@
  *
  */
 
-// A fragment of recon.cpp (0x80105644): the reference decoder's
+// recon.cpp (0x80105644): the reference decoder's
 // form_component_prediction and its motion compensation entry point
 // form_predictions, with form_prediction inlined. Changes from the reference:
 // the decoder's globals carry the game's MPD names, chroma is fixed at 4:2:0

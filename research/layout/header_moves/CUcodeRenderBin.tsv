@@ -1,3 +1,0 @@
-unit	source	status	detail
-compartment_bins	scratch/try/compartment_bins/src/compartment_bins.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\compartment_bins.cpp # ------------------------------------ #      17: __declspec(weak) int CRenderBin::Render(CDmaPacket&, void*) {
-compartment_shadowbins	scratch/try/compartment_shadowbins/src/compartment_shadowbins.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\compartment_shadowbins.cpp # ------------------------------------------ #      77: __declspec(weak) CUcodeRenderBin::~CUcodeRenderBin() {}

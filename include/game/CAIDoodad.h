@@ -4,9 +4,9 @@
 // From the original: __vt__9CAIDoodad and __vt__16CAISoldierDoodad (destructor, GetSceneNode, FireAtCurrentTarget,
 // FireMMGAtCurrentTarget). Out of line: both constructors and destructors, CAIDoodad::Init (AIDoodad.cpp),
 // CAISoldierDoodad's Fire overrides, Update, PreUpdate, CleanUp and Init(CSoldierObject*) (AISoldierDoodad.cpp).
-// Weak in the original (inline there), only declared here, as their placing fragments define them
+// Weak in the original (inline there), only declared here, as the files that place them define them
 // __declspec(weak): both GetSceneNode (AIDoodad.cpp, AISoldierDoodad.cpp) and CAIDoodad's empty Fire defaults
-// (bsbifunc_obstacle.cpp).
+// (bsbifunc.cpp).
 //
 // Inferred, not in any mangled name: the result types (GetSceneNode's ISceneNode*, as AIDoodad.cpp has it) and the
 // data. +4 is the doodad's AI filter (`CAIFilterObject* filter` in most views; the soldier's is a

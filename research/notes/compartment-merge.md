@@ -1,5 +1,9 @@
 # compartment.cpp: one unit (2026-12-16, cleanup dA)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 The file is one unit, 0x80073ac0-0x8007761c (67 functions, 15,196 B), with every data section. It took 25 units until 2026-12-14 and 16
 until 2026-12-16. Both blockers were questions of **where a function is defined**, not of the compiler's options:
 
@@ -12,7 +16,7 @@ until 2026-12-16. Both blockers were questions of **where a function is defined*
    destructor of fast_vec come after all other instances because they call another inline member; DwiContainers.h has it as
    `release()` (the name and the split are inferred from this order). push_back is declared before begin in the class.
 
-The file's .sbss statics are in the source too (research/data/bss/compartment.cpp is gone). Dropped by the original linker, as before: the
+The file's .sbss statics are in the source too. Dropped by the original linker, as before: the
 constructors of CCPTMatBin and CCptShadowBin, `~fast_vec<int>`, IVolume's type record and its name string.
 
 What did not matter (tried by mX3 and cD before): inline budgets, explicit instantiation or specialisation of fast_vec<CLight*>, members

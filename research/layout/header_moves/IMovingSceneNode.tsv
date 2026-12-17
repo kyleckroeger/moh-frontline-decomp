@@ -1,4 +1,0 @@
-unit	source	status	detail
-Soldier_object_attach	scratch/port1/hA17/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\..\..\include\game\ISceneNode.h #    From: ..\src\Soldier_object_attach.cpp # -----------------------------------------
-projectilebullet	scratch/port1/hA17/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\..\..\include\game\ISceneNode.h #    From: ..\src\projectilebullet.cpp # ------------------------------------
-thrown_obj	scratch/port1/hA17/try/thrown_obj/src/thrown_obj.cpp	lost	Compiler data layout differs from manifest

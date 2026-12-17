@@ -10,7 +10,7 @@
 // CThrownObject's CleanUp at +0x164).
 //
 // Inferred, not in any mangled name: the data members (named by offset or role; CStaticObject
-// is hierobject.cpp's declaration, whose names the fragments' views map onto: the bounds
+// is hierobject.cpp's declaration, whose names this file's use fits: the bounds
 // entries are ISceneNode's data words at +0x0c..+0x18, the sphere and the colliders the local
 // volume at +0x10c and the volumes at +0x110/+0x114, the saved position +0x120, the owner the
 // collision id at +0x1dc), the result types, the inline helpers (bounds, saved state, the

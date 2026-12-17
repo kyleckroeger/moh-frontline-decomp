@@ -1,5 +1,9 @@
 # Row 84 DMMorphBlendDisplayLists (1,260 B): LANDED 2026-12-14 (loop16 nA) into unit dmmorph_buffers (now dmmorph, the whole file) (since the same day part of the whole-file unit dmmorph)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 ## What closed the last two lines
 
 The draft had the meaning of the count wrong. The gathering adds the base shape (index 0, weight 1) after the morph weights and counts it:

@@ -1,5 +1,9 @@
 # Row 86 CParticleSystem::RenderSystem (0x8007d704, 4,532 B): landed 2026-12-13 (loop15 mAM)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 191 -> 0, as the fragment unit particlesystem_render. The earlier history (854 -> 191) is in this note's second part.
 
 **The method that closed it.** The three open blocks are all scheduled a second time after allocation, so the line score

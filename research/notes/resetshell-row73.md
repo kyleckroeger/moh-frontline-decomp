@@ -1,5 +1,9 @@
 # Row 73 CShellMenu::ResetShell (860 B): LANDED 2026-12-14 into unit ShellMenu_dtor
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 Found by loop15 mAP (2026-12-13); the maintainer accepted the dead `++` on 2026-12-14. ResetShell is appended to ShellMenu_dtor.cpp (0x800e7a7c, right after
 the destructor), on the shared headers (CShellMenu.h, Cheats.h): 0 lines, against 11 with the plain inline.
 

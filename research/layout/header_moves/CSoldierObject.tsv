@@ -1,5 +1,0 @@
-unit	source	status	detail
-Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\Soldier_object_attach.cpp # -----------------------------------------
-Soldier_object_bounds	scratch/try/Soldier_object_bounds/src/Soldier_object_bounds.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object_bounds.cpp # ----------------------------------------- #     271: CMatrix bone = m_matrices[m_skeleton->bones[m_emitterIndex].boneIndex];
-alarm	scratch/try/alarm/src/alarm.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\alarm.cpp # ------------------------- #      56: struct list_node {
-thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CAIFilterObject.h #    From: ..\src\thrownbullet.cpp # --------------------------------

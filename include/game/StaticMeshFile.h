@@ -1,5 +1,5 @@
 // A static mesh file (loaded through the level big file's repository by the object factories):
-// the on-disc structs, shared by the loader (staticmesh_init.cpp, CStaticMesh's constructor) and
+// the on-disc structs, shared by the loader (staticmesh.cpp, CStaticMesh's constructor) and
 // the files that read a mesh (research/notes/disc-formats.md).
 //
 // Byte order: big-endian on the disc. Nothing in the game swaps it; the display lists and

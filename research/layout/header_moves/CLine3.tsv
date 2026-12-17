@@ -1,7 +1,0 @@
-unit	source	status	detail
-cdbgeom	scratch/try/cdbgeom/src/cdbgeom.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\cdbgeom.cpp # ---------------------------
-cdbgeom_triangle_line	scratch/try/cdbgeom_triangle_line/src/cdbgeom_triangle_line.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\cdbgeom_triangle_line.cpp # -----------------------------------------
-cdbgeom_vector	scratch/try/cdbgeom_vector/src/cdbgeom_vector.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\cdbgeom_vector.cpp # ----------------------------------
-cdbobject_leaf	scratch/try/cdbobject_leaf/src/cdbobject_leaf.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\cdbobject_leaf.cpp # ----------------------------------
-debug_picker	scratch/try/debug_picker/src/debug_picker.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CLine3.h #    From: ..\src\debug_picker.cpp # --------------------------------
-projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	lost	Stripped object is not one compiler object: @430

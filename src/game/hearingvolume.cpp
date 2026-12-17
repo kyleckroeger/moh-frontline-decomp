@@ -4,9 +4,8 @@
 // exclude the bullet from the volume and let it pass; with the bullet-shield cheat, a spark
 // effect along the bullet's direction reflected about the contact normal), CBullet's empty
 // SetExclusionPair and Penetrate (weak inline copies emitted here), the update and row
-// accessors, Init, the destructor and the constructor. Merged from the fragments
-// hearingvolume, hearingvolume_bullet, hearingvolume_rows, hearingvolume_init and
-// hearingvolume_ctor; it defines __vt__14CHearingVolume.
+// accessors, Init, the destructor and the constructor. The file
+// defines __vt__14CHearingVolume.
 //
 // Names from the mangled symbols and the vtables (__vt__14CHearingVolume, __vt__7CBullet,
 // __vt__10CVolSphere). CHearingVolume, IVolume, CVolSphere, CBullet are the shared headers'

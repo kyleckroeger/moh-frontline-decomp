@@ -1,4 +1,4 @@
-// A fragment of shadow.cpp (0x8008144c): CCharacterShadow's weak IsDrawEnabled
+// shadow.cpp (0x8008144c): CCharacterShadow's weak IsDrawEnabled
 // (inline in the original; defined out of line first to keep the text order),
 // then CCharacterShadow::Draw (unless the
 // configuration's switch at +2 disables shadows or drawing is off: copies the

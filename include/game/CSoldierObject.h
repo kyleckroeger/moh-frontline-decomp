@@ -6,10 +6,9 @@
 // volume getters, HandleBulletCollision, AsSoldierObject, GetAIDoodad, SetAttachedLight, Init,
 // UpdateAnimation, UpdateLocalBoundingVolume, AttachObject, DetachObject, GetAttachPointMatrix and the
 // floating-bone pair overridden, and one more slot (InitAI). AsSoldierObject, GetAIDoodad and SetMood are
-// weak in the original (declared only here: their weak copies are placed by Soldier_object, SetMood's own fragment
-// and bsbifunc_obstacle);
+// weak in the original (declared only here: their weak copies are placed by Soldier_object, and bsbifunc.cpp);
 // every other member is out of line (Soldier_object*.cpp). Member functions and parameter types from the
-// mangled names; result types from the defining fragments.
+// mangled names; result types from the definitions.
 //
 // Inferred, not in any mangled name: the data members, named by offset or role as most matched views name
 // them (the views disagree on several; offsets are what they agree on), the result types. The head

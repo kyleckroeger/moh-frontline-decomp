@@ -1,3 +1,0 @@
-unit	source	status	detail
-Moh2	scratch/try/Moh2/src/Moh2.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Moh2.cpp # ------------------------ #     680: ra.m_projection, g_viewport.GetTMClipToView(), g_screen.GetTMViewToScreen(), 0);
-sprite	scratch/try/sprite/src/sprite.cpp	lost	Stripped object is not one compiler object: @301

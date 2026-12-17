@@ -1,4 +1,4 @@
-// A fragment of plane.cpp (0x800910ac): CPlane::GetIntersection (the line
+// plane.cpp (0x800910ac): CPlane::GetIntersection (the line
 // parameter of the plane crossing, with a cached-length parallel test and a
 // near-plane fallback), CPlane::Transform (the normal scaled by the distance is
 // transformed as a point, the normal as a vector, and the distance is

@@ -1,5 +1,5 @@
-/* Frontline's file-support requests, the functions at the start of the
-   file record. TRKRequestSend follows Pikmin's CC0 support.c
+/* Frontline's file-support requests.
+   TRKRequestSend follows Pikmin's CC0 support.c
    (https://github.com/doldecomp/pikmin) with its two reply bytes declared in
    the other order; the one-byte append is inlined (local inline copy of
    msgbuf.c's TRKAppendBuffer1_ui8). The open, close and position requests are

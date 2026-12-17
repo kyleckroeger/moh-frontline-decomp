@@ -1,5 +1,5 @@
 // CPathNode: a node of the level's A* path graph (24 bytes; CPathNodeList holds them in one array and buckets them
-// in a hash map by position). Shared by every file that reads path nodes (port-first item 1, decision (da)).
+// in a hash map by position). Shared by every file that reads path nodes (decision (da)).
 //
 // From the original: the class name (mangled names: CAIObject::ComputeAStarPath, GetNextPathNode,
 // AddChildrenToSearchNodeQueue, CSearchNode::Setup); "children" follows AddChildrenToSearchNodeQueue. Inferred: the

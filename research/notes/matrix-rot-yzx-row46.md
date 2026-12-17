@@ -1,5 +1,9 @@
 # Row 46 _matrix_rot_yzx (1,016 B): landed 2026-12-13 (loop15 mAL)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 62 -> 0, in unit dmcluster (it is the first function of dmcluster.cpp; static). The row had
 been blind 0 with nmap STUCK since loop13: right instructions, wrong float registers.
 

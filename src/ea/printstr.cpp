@@ -7,8 +7,7 @@
 // message for a channel and passing it to each enabled output device, the C and C++ variadic entry
 // points (the latter on channel 2), and the device and channel enable switches (which initialise
 // the print system first). The va_list tag is named by the mangled symbols (va_list is MSL's
-// std::__tag_va_List array). The channel table and the device list are defined with the file's data
-// (research/data/init/printstr.cpp, unit printn3). PRINT_movechannel and PRINT_init are called, not
+// std::__tag_va_List array). The channel table and the device list are this file's data. PRINT_movechannel and PRINT_init are called, not
 // inlined, in the original: '#pragma auto_inline off' around their definitions reproduces that.
 #include "game/GameVarargs.h"
 #include "game/REALPrint.h"

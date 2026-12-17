@@ -15,8 +15,8 @@
 // hierobject_weak, bsbifunc.cpp, objcreate.cpp,
 // bsbifunc.cpp).
 //
-// Inferred, not in any mangled name: the data members (named by offset, as the fragments'
-// views did: the script object at +0x118, the collision id at +0x1dc, the flag byte at
+// Inferred, not in any mangled name: the data members (named by offset:
+// the script object at +0x118, the collision id at +0x1dc, the flag byte at
 // +0x1e0, the attached light at +0x24c, the matrix at +0x40, the doodad at +0x740, the
 // look sub-object at +0x794), the result types, and the views of CWeapon, CBullet,
 // CParticleSystem, IVolume and the collision's hit. CTankObject declares its destructor

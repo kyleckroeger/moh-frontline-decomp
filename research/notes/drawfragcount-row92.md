@@ -1,5 +1,9 @@
 # Row 92 UserInterface::DrawFragCount (2,212 B): 23 -> 0, landed 2026-12-13 (loop15 mAT)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 Merged into unit UserInterface_score, which now compiles with `-inline auto,deferred` and holds its functions in reverse order
 (DrawScore, DrawViewportEdge, DrawFragCount): that gives the original's text order and its order of function statics in .data, with
 DrawViewportEdge's unused `static char buffer[255]` (`buffer$836` in the original's symbols) between DrawScore's and this function's.

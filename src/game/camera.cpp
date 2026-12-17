@@ -6,8 +6,8 @@
 // IMovingSceneNode transform overrides (each marks the view and the frustum stale), the row
 // accessors, AttemptUpdate (rebuilds the view, projection, world-to-screen matrix and the
 // frustum, and outside multiplayer stores the camera's x/y in the sweep-extent records),
-// BeginUpdate and the destructor; CCamera::ASPECT_4x3. Merged from the fragments
-// camera_frustum, camera_rows and camera_dtor; it defines __vt__7CCamera.
+// BeginUpdate and the destructor; CCamera::ASPECT_4x3. The file
+// defines __vt__7CCamera.
 //
 // Names from the mangled symbols and the vtable. UpdateWorldToCamera's local matrix is copy-constructed
 // from m_tm (the original has no class-init check there, so no default construction). Inferred:

@@ -1,2 +1,0 @@
-unit	source	status	detail
-csg_volume	scratch/port1/hA17/try/csg_volume/src/csg_volume.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\csg_volume.cpp # ------------------------------ #     134: contact.m_tri = other;

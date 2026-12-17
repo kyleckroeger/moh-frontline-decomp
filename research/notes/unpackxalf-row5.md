@@ -1,5 +1,9 @@
 # Row 5 SFILTER_unpackxalf (508 B): LANDED 2026-12-14 into unit supxalf
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 Found by loop16 nD: 1 -> 0. The unit supxalf (724 B, four functions) is one_unit VERIFIED.
 
 The earlier runs looked for a dead 8-byte object between `saved` (24) and `discard` (40). The maintainer's lead was to doubt the draft's

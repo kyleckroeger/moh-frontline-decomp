@@ -7,11 +7,11 @@
 // declared below, then 16 new slots (Init .. CommitPathMotionUpdate), in order. Weak copies in the
 // original, so inline here: SetCollisionId, GetScriptObject, TriggerScriptEvent, both
 // AsStaticObject, IsDrawEnabled, GetAttachedLight,
-// AsWeaponObject, AsHierTankObject, IsFollowingPath (bodies as the placing fragments have them:
+// AsWeaponObject, AsHierTankObject, IsFollowingPath (bodies as in the files that place them:
 // bsbifunc.cpp, soundschedule).
 // AsThrownObject's one weak copy is placed by bsbifunc.cpp (after CParticleSystem::SetLocalToWorld):
 // declared here, defined __declspec(weak) there (decision (y)); likewise GetObjectType's (returns 0) in
-// static_obj, and SetScript's in objcreate.cpp, the files that place them (hA10).
+// static_obj, and SetScript's in objcreate.cpp, the files that place them.
 // Everything else is out of line in static_obj.cpp (0x800ae80c..0x800b2024); the parameter types
 // are the mangled names'. 0x280 bytes: staticobjfactory's `new CStaticObject[n]` passes element size 640 to
 // __construct_new_array (decision (am); CHierObject's own members start at +0x280, Tank_object's view).

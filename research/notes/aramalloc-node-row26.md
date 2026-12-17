@@ -1,5 +1,9 @@
 # Row 26 ARAM_alloc_node (712 B): landed 2026-12-13 (loop15 mAP)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 25 (56 with the landed helper bodies) -> 0. aramalloc.cpp is now one whole-file unit that also owns its .data strings; aramalloc_alloc is
 gone. Three steps, each read from the allocator replay:
 

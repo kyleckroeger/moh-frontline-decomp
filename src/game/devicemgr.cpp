@@ -1,4 +1,4 @@
-// CDeviceManager, the functions at the start of the file: the manager holds
+// CDeviceManager and the controller device, CGCDevice: the manager holds
 // four controller devices; it updates their actuators, sets an actuator's
 // state (a level chosen by the actuator type, and a duration), reports a
 // device's state while its pad reads without error, updates the pads and

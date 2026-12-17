@@ -1,4 +1,4 @@
-// A fragment of animtran.cpp (0x800681b0, the start of the file):
+// animtran.cpp (0x800681b0):
 // _AnimTranQuickScan checks whether an object's animation set has a
 // transition for its current state (the database fills the transition list
 // array): a direct match of from/to (a 0xFFFF from matches any entry whose

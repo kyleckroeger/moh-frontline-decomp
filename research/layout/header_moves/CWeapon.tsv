@@ -1,4 +1,0 @@
-unit	source	status	detail
-Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\Soldier_object_attach.cpp # -----------------------------------------
-Soldier_object_bounds	scratch/try/Soldier_object_bounds/src/Soldier_object_bounds.cpp	kept	
-weapon	scratch/try/weapon/src/weapon.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\weapon.cpp # -------------------------- #     190: void* CWeapon::GetBulletSprite() const {

@@ -10,9 +10,7 @@
 // dwi::list<CWorldObject::SRequest>/dwi::list<CCompartment> reserve and destructors,
 // dwi::list_node<CCompartment>'s and dwi::CMemFactory's weak destructors, the two big-file
 // filename hooks and the static initialiser of the filename tables (with CFilenameTable's weak
-// destructor). Merged from the fragments world_object_draw, world_object_explosion,
-// world_object_dtor, world_object_request_reserve, world_object_list_reserve,
-// world_object_list, world_object_node_dtor and world_object; it defines __vt__12CWorldObject,
+// destructor). The file defines __vt__12CWorldObject,
 // the file's RTTI records and the class's statics.
 //
 // Names from the mangled symbols and the vtables (__vt__12CWorldObject, __vt__12CCompartment).

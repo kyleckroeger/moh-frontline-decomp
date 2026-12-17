@@ -125,8 +125,7 @@ thing on a 64-bit little-endian PC.
     some files cast between position types of the same layout.
 
 [`pc-hazards.md`](../research/notes/pc-hazards.md) has more detail on most of these, and on class casts that are right
-only while a base class sits at offset 0. Its line numbers and several file names date from 2026-12-07, before the
-last file merges: search for the function instead.
+only while a base class sits at offset 0.
 
 Some original code also reads stack memory it never wrote, so a different compiler can change what the game does even
 where the source is right. `SweepAllExtents` (`scene.cpp`) is the known case.

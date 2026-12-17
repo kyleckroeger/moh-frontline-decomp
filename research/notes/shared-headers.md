@@ -1,8 +1,14 @@
 # Shared class headers: what each move kept and lost (PortReadiness step 3.3)
 
-`research/tools/try_header.py CLASS` moves every unit with its own view of CLASS onto
-`include/game/CLASS.h` in a copy and verifies it as `one_unit.py` does. Tables:
-`research/layout/header_moves/CLASS.tsv`. CVector3 (2026-11-11): see docs/PortReadiness.md.
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
+The record of how each class got its shared header: which of the original's symbols and units a member follows, and why some files
+kept their own version of a type. To find what is known about a class, search for its name; later sections correct earlier ones.
+
+The moves were made with `try_header.py CLASS`, which put every unit with its own view of CLASS onto `include/game/CLASS.h`
+in a copy and verified it as `one_unit.py` does. Its result tables were `research/layout/header_moves/CLASS.tsv`. Both are in the tag.
 
 ## CMatrix (2026-11-12, agent hdr1)
 

@@ -1,5 +1,9 @@
 # Row 89 BIFunc_PlayerScreenFlash (bsbifunc.cpp, 0x80030658, 388 B): landed 2026-12-13
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 39 -> 0 (loop15 mAQ), appended to unit bsbifunc_death. No by-value `operator=` (that form stays declined and is not needed).
 
 The original builds the `from` colour first, at 16(r1) with a copy at 20(r1), then `to` at 8 and 12. One `Set(to, from, time)`

@@ -1,4 +1,4 @@
-// A fragment of TibText.cpp (0x8008c828): TibTextDraw and TibTextProcessFnc.
+// TibText.cpp (0x8008c828): TibTextDraw and TibTextProcessFnc.
 // TibTextDraw skips drawing while the shell's flag at +0x19a7 is set without
 // the one at +0x199b, colours the library font from the text's colour plus the
 // interface studio's additive colour times its multiplier (alpha halved), sets

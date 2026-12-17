@@ -1,5 +1,9 @@
 # Disc-file formats: on-disc structs, 32-bit offsets and byte order (port-first item 3)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 The game loads many files and uses them in place, through structs that mirror the file's layout,
 after turning the file's stored offsets into pointers (research/notes/ptr32.md). For the PC port,
 each format needs one shared header with its on-disc structs: fixed-size fields, every stored
@@ -74,7 +78,6 @@ Byte order documented: little-endian on the disc, swapped by the loader.
   it (player_respawn, weaponfactory, objcreate, compartment_sharedsize, shadow).
 - PC check (clang -fsyntax-only with the port's flags and game_types.h, scratch/port1/dA/pc.sh):
   no new errors in any of the 25 files; toilet.cpp 6 -> 2 (the remaining two are DwiHashMap.h).
-- Not converted: research/drafts/InitMultiplayer.800a6408.cpp (a draft, own view).
 - The per-type records (tltheader.h in the original) stay per-unit views, except types 11 and 13
   (below).
 
@@ -130,7 +133,7 @@ its stripped `@` labels renumbered), the type-13 shadow settings (`hasShadow`, `
 fade/alpha/projection/scale/z-delta floats at +0x208..+0x24c) and type 11's `shadowImage`
 (+0x190) from shadow; UserInterface_init's raw `[7]` is `multiplayerFont`. No reader of a
 level-contents record keeps its own view now (type 22, the multiplayer weapon set, is only looked
-up, not read; research/drafts/InitMultiplayer still has one). All 25 users VERIFIED; PC errors in
+up, not read). All 25 users VERIFIED; PC errors in
 those 9 sources 6 -> 6.
 
 ### Skeleton (CharSkel_t), 2026-12-05 [port dA]
@@ -899,7 +902,7 @@ AnimFrameListHeaderView (dB4 notes). Run-time EA views (sndgs, SNDVOICEVIEW, SND
 - Compartment / CDB / static mesh: the largest pointer sets (offsetPtr 28 + 12 + 17), big-endian
   raw; they wait on question 1 for the byte order, but their `GAME_PTR32` fields don't.
 
-### Rulings on Q6-Q8 (maintainer, 2026-12-06; research/plans/port-first.md ruling 8)
+### Rulings on Q6-Q8 (maintainer, 2026-12-06; ruling 8 in docs/SourceForms.md)
 
 - Q6 BIF code pointer: the decomp declares the slot as a plain 32-bit field (`unsigned int`,
   commented as a run-time code pointer) behind one accessor; the PC resolves it through a side

@@ -1,6 +1,0 @@
-unit	source	status	detail
-mainloop_game	scratch/try/mainloop_game/src/mainloop.cpp	lost	Compiler data layout differs from manifest
-publisher	scratch/try/publisher/src/publisher.cpp	lost	Compiler data layout differs from manifest
-publisher_setsubject	scratch/try/publisher_setsubject/src/publisher_setsubject.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\DwiHashMap.h #    From: ..\src\publisher_setsubject.cpp # ----------------------------------------
-static_obj_setlight	scratch/try/static_obj_setlight/src/static_obj_setlight.cpp	lost	Unexpected allocated compiler output
-thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	lost	Stripped object is not one compiler object: @567

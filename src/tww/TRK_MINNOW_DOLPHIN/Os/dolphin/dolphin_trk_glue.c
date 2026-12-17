@@ -14,7 +14,7 @@
 // discarded), the communication-table set-up (with Frontline's two OSReport
 // messages, which Pikmin's version lacks) and the interrupt callback. Only
 // GC 1.3 matches TRKReadUARTPoll's buffer read (GC 1.3.2 adds the buffer
-// offset first), as for the targimpl.c fragments; this is a working profile,
+// offset first), as for targimpl.c; this is a working profile,
 // not proof of the original release.
 
 #define BUFF_LEN 4362

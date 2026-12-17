@@ -1,5 +1,9 @@
 # ChooseCoverPointByType (row 22): mL, loop11, 2026-12-07
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 Best form found: **20 -> 8**. Decision (cy) accepted the out-reference form; loop13 mV moved the draft to it (8, blind 0).
 The form was scratch/loop11/mL/c22_best8.cpp.
 

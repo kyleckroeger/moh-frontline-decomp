@@ -1,2 +1,0 @@
-unit	source	status	detail
-ConfigGC	scratch/try/ConfigGC/src/ConfigGC.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\ConfigGC.cpp # ---------------------------- #     394: float halfHeight = 0.5f * m_sprite->m_height;

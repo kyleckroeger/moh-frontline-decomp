@@ -1,4 +1,0 @@
-unit	source	status	detail
-Moh2	scratch/try/Moh2/src/Moh2.cpp	kept	
-Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\Soldier_object_attach.cpp # -----------------------------------------
-Soldier_object_bounds	scratch/try/Soldier_object_bounds/src/Soldier_object_bounds.cpp	lost	Unexpected compiler function set

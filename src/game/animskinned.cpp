@@ -29,7 +29,7 @@
 // structures' fields and the C functions' parameter types are inferred (the
 // frame is embedded at +3280; m_frame only marks its start, its size unknown,
 // and its first word is the count the constructor sets; the cache slot
-// follows animated_bind.cpp). CAnimated's members are the constructor's view
+// follows animated.cpp). CAnimated's members are the constructor's view
 // with the skeleton code's names (the header, rotation, motion channels,
 // state machine, animation data, render and geometry objects).
 #include "game/CMatrix.h"

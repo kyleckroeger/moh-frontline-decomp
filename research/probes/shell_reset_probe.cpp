@@ -3,7 +3,7 @@
 //
 // Test harness (dol4), not game code: ResLoadScreen from src/game/IStudioFuncs.cpp plus a
 // log line naming the shell screen being loaded ("SCREEN group id"). Keep it in the control.
-// shell_log_probe.cpp without SEND_340 only logs; this copy also sends message 340 once.
+// It also sends message 340 once; without SEND_340 it only logs.
 #define SEND_340 1
 extern "C" void OSReport(const char*, ...);
 void* TLT_LoadFileFromShellBigFile(const char*, int*);

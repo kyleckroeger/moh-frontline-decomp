@@ -1,6 +1,0 @@
-unit	source	status	detail
-compartment_bins	scratch/try/compartment_bins/src/compartment_bins.cpp	lost	Unexpected compiler function set
-compartment_draw	scratch/try/compartment_draw/src/compartment_draw.cpp	lost	Unexpected compiler function set
-compartment_initclass	scratch/try/compartment_initclass/src/compartment_initclass.cpp	lost	Unexpected compiler function set
-compartment_renderbin	scratch/try/compartment_renderbin/src/compartment_renderbin.cpp	lost	Unexpected compiler function set
-compartment_renderbin_dtor	scratch/try/compartment_renderbin_dtor/src/compartment_renderbin_dtor.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\compartment_renderbin_dtor.cpp # ---------------------------------------------- #      16: __declspec(weak) CRenderBin::~CRenderBin() {

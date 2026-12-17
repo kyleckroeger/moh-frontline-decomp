@@ -1,7 +1,0 @@
-unit	source	status	detail
-cdbobject	scratch/try/cdbobject/src/cdbobject.cpp	lost	'.text'
-cdbobject_ctor	scratch/try/cdbobject_ctor/src/cdbobject_ctor.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\cdbobject_ctor.cpp # ----------------------------------
-cdbobject_intersect	scratch/try/cdbobject_intersect/src/cdbobject_intersect.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\cdbobject_intersect.cpp # --------------------------------------- #     147: stack.push_back(m_db->m_root);
-cdbobject_line	scratch/try/cdbobject_line/src/cdbobject_line.cpp	lost	'extab'
-scene_query	scratch/try/scene_query/src/scene_query.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\scene_query.cpp # -------------------------------
-world_volume	scratch/try/world_volume/src/world_volume.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\world_volume.cpp # -------------------------------- #      68: struct list_node {

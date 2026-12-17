@@ -13,8 +13,7 @@ HOOKS.txt lines (# starts a comment); all hooks run inside iPAD_update, before t
   BOXTRI UPDATE COUNT           run CCDBVolBox::TestCollision(CTriangle) on COUNT random
                                 box and triangle pairs ("BOXTRI")
 Build the probe into both the test image and its control (the hooks are part of the
-iPAD_update probe, so `control --keep iPAD_update__Fv` keeps them). docs/Emulator.md, "Probe
-routes (dol4)", has the routes that use them.
+iPAD_update probe, so `control --keep iPAD_update__Fv` keeps them). research/movies/ has the routes.
 """
 import sys
 p, t = sys.argv[1], sys.argv[2]

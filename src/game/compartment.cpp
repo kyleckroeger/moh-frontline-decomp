@@ -217,7 +217,7 @@ void CCompartment::Reset() {
     }
 }
 
-// The shape's palette record, when its type is known (as in staticmesh_init.cpp and
+// The shape's palette record, when its type is known (as in staticmesh.cpp and
 // texture_load.cpp).
 static inline ShapePalette* GetPalette(Shape* header) {
     int offset = header->paletteOffset;

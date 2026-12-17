@@ -1,5 +1,0 @@
-unit	source	status	detail
-cdbgeom	scratch/try/cdbgeom/src/cdbgeom.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\cdbgeom.cpp # ---------------------------
-cdbgeom_triangle_ctor	scratch/try/cdbgeom_triangle_ctor/src/cdbgeom_triangle_ctor.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\cdbgeom_triangle_ctor.cpp # -----------------------------------------
-cdbgeom_triangle_line	scratch/try/cdbgeom_triangle_line/src/cdbgeom_triangle_line.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\cdbgeom_triangle_line.cpp # -----------------------------------------
-cdbobject_leaf	scratch/try/cdbobject_leaf/src/cdbobject_leaf.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\cdbobject_leaf.cpp # ----------------------------------

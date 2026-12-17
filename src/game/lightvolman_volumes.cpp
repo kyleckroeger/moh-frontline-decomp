@@ -1,4 +1,4 @@
-// A fragment of lightvolman.cpp (0x80078a3c): CLightVolumeManager, which
+// lightvolman.cpp (0x80078a3c): CLightVolumeManager, which
 // keeps up to four active light volumes ordered by priority (the first one
 // lights the scene; the list is full when the fourth slot is used). GetVolume
 // returns the first volume (or the default one) unless a fade is under way:

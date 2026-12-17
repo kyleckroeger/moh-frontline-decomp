@@ -3,8 +3,8 @@
 //
 // From the original: the 133 member functions' mangled names (all out of line, no virtual functions), g_Shell's size
 // (6620 bytes), StarLevelsInBits and UnlockedLevelsInBits (SetStarRatingStatus/SetUnlockedLevelStatus).
-// Inferred, not in any mangled name: the result types (each from the fragment that defines the function), the members
-// and their types, and every name below that no mangled name gives. Member names: the defining fragments' where they
+// Inferred, not in any mangled name: the result types (each from the function's definition), the members
+// and their types, and every name below that no mangled name gives. Member names: those of ShellMenu.cpp where they
 // name the field's use, else the majority of the views (decision (c)); the accessors' names decide m_currentMission,
 // m_currentStage, m_currentDifficulty, m_currentControllerSetting, m_languageSuffix and m_languageSubtitleIndex.
 // Everything before m_crc is the save data (ShellMenu.cpp copy and check it as the bytes up to m_crc).
@@ -191,8 +191,8 @@ struct MPPlayerData {
 };
 
 // The multiplayer game's settings, one 188-byte record: Moh2 and mainloop_game take its address and read it through
-// the pointer (players[i] is what CPlayerObject::InitMultiplayer gets). Field names from the ShellMenu fragments that
-// set them (ShellMenu.cpp); activePlayers[i] is player i's controller or -1 (SetActivePlayers).
+// the pointer (players[i] is what CPlayerObject::InitMultiplayer gets). Field names from ShellMenu.cpp, which
+// sets them; activePlayers[i] is player i's controller or -1 (SetActivePlayers).
 struct MPSettingsView {
     int multiplayer;                        // +0x00
     int activeWindowCount;
@@ -287,12 +287,12 @@ public:
     int FadeTheVolume(int);
     bool CheckDataCRC(unsigned char*, int, unsigned long) const;
     // Inferred (no symbol): the CRC-32 of the save data that CheckDataCRC inlines; declared inline here and defined,
-    // with the same body, by each fragment that uses it (ShellMenu.cpp), as decision (z3).
+    // with the same body, by ShellMenu.cpp (decision (z3)).
     inline unsigned long DataCRC(unsigned char*, unsigned long) const;
     // Inferred (no symbol): ShellMenu.cpp's "Formatting" and format-failed message boxes, declared inline here and defined there.
     inline void ShowFormatting(CFont&, int);
     inline void ShowFormatFailed(CFont&, char);
-    // Inferred (no symbol): the preferences file's load and save (they call strncmp/strncpy, which the fragments
+    // Inferred (no symbol): the preferences file's load and save (they call strncmp/strncpy, which files
     // declare differently): declared inline here, defined by ShellMenu.cpp.
     inline bool LoadPrefsNow();
     inline bool SavePrefsFile(int);

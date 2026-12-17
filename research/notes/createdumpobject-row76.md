@@ -1,5 +1,9 @@
 # Row 76 CreateDumpObject (1,640 B): landed 2026-12-13 (loop15 mAN)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 30 -> 0, appended to unit objcreate_dump. The nested placement new (declined 2026-11-29) is not used.
 
 1. With `node`, `kind`, `extra` declared first and plain direct calls (the 77-line form), every colour follows from +2

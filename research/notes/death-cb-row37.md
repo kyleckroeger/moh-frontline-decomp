@@ -1,5 +1,9 @@
 # Row 37 CAnimCallbacks::death_cb (1,064 B): landed 2026-12-13 (loop15 mAR)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 5 -> 0, put in front of turn_cb in unit anim_callback_init. The colours were always right; two filter-loop preheaders had
 their instructions in another order.
 

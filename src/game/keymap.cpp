@@ -5,7 +5,7 @@
 // masterEventTable (0x8dc bytes): the template for every input device's 189 input events.
 // CDeviceManager copies it into each device record (src/game/devicemgr.cpp, memcpy of 2268
 // bytes); CInputManager then keeps each event's state and value in the copy (InputKeyView in
-// src/game/input_manager.cpp, whose layout this follows). Only the first word is set in the
+// src/game/input.cpp, whose layout this follows). Only the first word is set in the
 // template; it looks like flags: 0x20000 on 120 events, 0x12000 on 16, 0x52000 on 13,
 // 0xd2000 on 9. The other words start at 0.
 //

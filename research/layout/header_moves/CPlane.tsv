@@ -1,4 +1,0 @@
-unit	source	status	detail
-box_testtriangle	scratch/try/box_testtriangle/src/box_testtriangle.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\box_testtriangle.cpp # ------------------------------------
-cdbobject_leaf	scratch/try/cdbobject_leaf/src/cdbobject_leaf.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CVector3.h #    From: ..\src\cdbobject_leaf.cpp # ----------------------------------
-fiber	scratch/try/fiber/src/fiber.cpp	lost	Stripped object is not one compiler object: @341

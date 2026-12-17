@@ -1,5 +1,9 @@
 # CCompartment::DrawNode (row 60, 0x80075024)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 LANDED 2026-12-07 (loop13 mX2) into unit compartment_draw (src/game/compartment_draw.cpp, after Draw; one_unit
 VERIFIED, full reconstruct identical). The original copy is weak, so the definition (and the class view's
 declaration) is `inline`; Draw's call comes first, so it is not inlined. Ported from the draft's own views to the

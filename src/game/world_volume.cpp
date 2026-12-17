@@ -4,9 +4,7 @@
 // and generic volumes swap the order and let the other volume test; the rest go through the
 // TestCollisionWithSubVolumes template), both RemoveSubVolume overloads, AddSubVolume, the
 // destructor, the weak dwi::list<const CCDBObject*> destructor, the constructor, the weak
-// reserve and the six weak TestCollisionWithSubVolumes instances. Merged from the fragments
-// world_volume, world_volume_edit, world_volume_remove, world_volume_dtor, world_volume_list,
-// world_volume_ctor, world_volume_list_reserve and world_volume_subvol; it defines
+// reserve and the six weak TestCollisionWithSubVolumes instances. The file defines
 // __vt__12CWorldVolume and the file's RTTI records.
 //
 // Names from the mangled symbols and the vtables (__vt__12CWorldVolume, __vt__7IVolume).

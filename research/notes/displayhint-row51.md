@@ -1,5 +1,9 @@
 # Row 51 DisplayHint (400 B): LANDED 2026-12-14 (loop16 nC), unit bsbifunc_displayhint
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
     slot = g_HintTextArray[objective - 1];      // const char* [20][3], as bsbifunc.cpp and bsbifunc_level.cpp declare it
     texts = slot++;
     if (texts[next = *(int*)++slot]) {

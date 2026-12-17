@@ -8,7 +8,7 @@
 // constructors, Init, DisablePassThru and GetIntersectingTris are out of line (cdbobject*.cpp). The two node
 // test templates are declared only: their instances are weak, defined by cdbobject.cpp
 // (TestCDBBranchNodeCollision<CLine3> is global). Member functions and parameter types from the mangled
-// names, result types from the defining fragments.
+// names, result types from the definitions.
 //
 // Inferred, not in any mangled name: the member names (Init's: the database at +4 and its extents
 // at +8/+0x18). 0x28 bytes.

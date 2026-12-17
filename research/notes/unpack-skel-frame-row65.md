@@ -1,5 +1,9 @@
 # Row 65 _unpack_skel_frame (1,820 B): landed 2026-12-13 (loop15 mAK)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 149 -> 0, in unit skelblend (prepended at 0x80069c80). How it closed:
 
 1. **Local types.** The five flag locals (`noangle`, `noposition`, `noheight`, `hasbend`, `mirrored`) are `unsigned char`, not

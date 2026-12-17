@@ -4,6 +4,14 @@ Every function compiles to the original's exact bytes. That proves the instructi
 the bytes do not prove and what still comes from the original. For the accepted and declined source forms and the
 maintainer's rulings, see [SourceForms.md](SourceForms.md).
 
+## Open items
+
+- **A play test of the rebuilt image.** It is identical to the original, byte for byte, so no difference is expected. The image built
+  from source alone was last played with scripted routes ([Emulator.md](Emulator.md)).
+- **A release tag.**
+
+Nothing else is planned. The rest of this page lists what stays as it is until someone finds new evidence.
+
 ## What is certain and what is not
 
 | | Where it comes from |

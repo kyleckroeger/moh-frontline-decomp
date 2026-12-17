@@ -5,7 +5,7 @@
 // CVolSphere.h); those and GetWidth, GetDepth, SetWidth, SetDepth, SetHeight, SetCorners, SetBasis, SetCenter
 // and operator= are out of line (box_*.cpp). The constructor (an empty weak copy placed by compartment.cpp)
 // is inline; EndianSwap is weak too and declared only (its body uses AnimObjFactory's file-private swap
-// helpers; that fragment places it). The views' inline operator new (DWI_alloc, flags 1024; the original
+// helpers, and that file places it). The views' inline operator new (DWI_alloc, flags 1024; the original
 // has no operator new symbol) is kept, as in CSprite.h.
 //
 // Inferred, not in any mangled name: the member names (most views': the half extents at +4/+8/+0xc, the

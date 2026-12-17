@@ -1,5 +1,9 @@
 # Layout conflicts: which view is right (layout_lint, 2026-11-12)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 Full recompiling run of `research/tools/layout_lint.py` (agent lint1, three-day loop, under
 the landing lock; 1 minute with `--jobs 4`): 1,185 files, 0 failed, 1,304 classes,
 **170 conflicts: 163 member, 6 width, 1 vptr**; 18 rows where a draft holds a layout no

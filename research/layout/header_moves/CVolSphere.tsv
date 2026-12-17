@@ -1,3 +1,0 @@
-unit	source	status	detail
-cdbobject_leaf	scratch/try/cdbobject_leaf/src/cdbobject_leaf.cpp	lost	Trimmed data cuts through a compiler object
-light	scratch/try/light/src/light.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\light.cpp # -------------------------

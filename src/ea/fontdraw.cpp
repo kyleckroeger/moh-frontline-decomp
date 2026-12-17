@@ -11,7 +11,7 @@
 // time, with the user data and a first-batch flag when given). The file is compiled with -inline
 // on, -fp_contract off and -use_lmw_stmw off. FONT, the functions and the template names come from
 // the mangled symbols; the font and glyph records (game/FontFile.h) and the local helper are
-// inferred, as are the result types. The rest of the file is in other units.
+// inferred, as are the result types.
 #include "game/FONTDRIVER.h"
 #include "game/FontFile.h"
 

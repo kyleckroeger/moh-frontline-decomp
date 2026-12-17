@@ -3,8 +3,8 @@
 //
 // Evidence: the mangled names of its members (__ct__, __dt__, PrepareForTraversalForward,
 // SetupNextSegmentForward, MakeModifiedNextPoint, ContinueTraversalForwardAStar); 0x28 bytes, as
-// the CStaticObject views leave for it. Inferred: the members, from the AISplinePath fragments'
-// view (state, parameter, segment index, path, segment, the point).
+// the CStaticObject views leave for it. Inferred: the members, from AISplinePath.cpp's
+// use (state, parameter, segment index, path, segment, the point).
 #ifndef GAME_CAISPLINEPATHTRAVERSAL_H
 #define GAME_CAISPLINEPATHTRAVERSAL_H
 

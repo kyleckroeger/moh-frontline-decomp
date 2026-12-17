@@ -1,5 +1,9 @@
 # AIObject.cpp: 14 units -> 2, and what stops 1 (cleanup cC, 2026-12-14)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 Landed as `AIObject` (everything but the constructor and destructor) and `AIObject_ctor`. The drafts named below are in
 scratch/cleanup/cC/ (not committed); everything needed to resume is stated here.
 

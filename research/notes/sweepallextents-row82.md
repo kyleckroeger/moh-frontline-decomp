@@ -1,5 +1,9 @@
 # Row 82 CScene::SweepAllExtents (scene.cpp, 0x800d8bac, 800 B): LANDED 2026-12-14 into unit scene_sweepall
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 Found by loop15 mAQ (2026-12-13), 185 -> 0; the maintainer accepted the one-pass timer loops on 2026-12-14. The loops are
 `for (int k = 0; k < 1; k++) t0 -= OSGetTick();`. They give exactly the original's three dead `neg`s in r29-r31 and its 32-byte
 frame, so the draft's invented `volatile long pad[4]` is gone.

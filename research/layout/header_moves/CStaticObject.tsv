@@ -1,4 +1,0 @@
-unit	source	status	detail
-Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\Soldier_object_attach.cpp # ----------------------------------------- #     659: if (player->GetAIDoodad()->m_filter->m_object->m_status.GetVarValue((aistatus_var)5) == 1)
-bsbifunc_mmg	scratch/try/bsbifunc_mmg/src/bsbifunc_mmg.cpp	lost	Unexpected compiler function set
-thrown_obj	scratch/try/thrown_obj/src/thrown_obj.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CStaticObject.h #    From: ..\src\thrown_obj.cpp # ------------------------------

@@ -6,12 +6,11 @@
 // destructor is weak (the implicit one; input.cpp, which defines g_inputMgr: 0x2450 bytes, emits
 // it). No virtuals.
 // The device manager is a member at +0, not a base: the weak destructor destroys it with -1
-// (a base would get 0), as input.cpp's matched view has it. Input.cpp
-// views it as a base, which gives the same code for their calls. CInputManager's own fields
+// (a base would get 0). CInputManager's own fields
 // start at +0x2430.
 // Inferred: the member's name (m_deviceMgr), return types (the matched definitions';
 // VerifyAnalog's bool is Moh2.cpp's, the one caller), field names and types (input.cpp; m_zooming, one byte per
-// player at +0x244b, and m_inverted at +0x244a are player_beginupdate.cpp's). Init clears
+// player at +0x244b, and m_inverted at +0x244a are player.cpp's). Init clears
 // +0x244a..+0x244e.
 #ifndef GAME_CINPUTMANAGER_H
 #define GAME_CINPUTMANAGER_H

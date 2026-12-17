@@ -108,8 +108,8 @@ Three real bugs were found that way, all in drafts and all fixed:
 - A class view had its virtual table pointer in the wrong place, which crashed level loading.
 
 Functions the routes cannot reach were called by probes. `CCDBVolBox::TestCollision(const CTriangle&)`,
-`RCMP_SYSTEM`'s destructor, `YUV_WriteRow` and `TRKSuppAccessFile` are unreachable in the game. The full record of runs is in
-`research/log/autopilot.md` and [`pure-link.md`](../research/notes/pure-link.md).
+`RCMP_SYSTEM`'s destructor, `YUV_WriteRow` and `TRKSuppAccessFile` are unreachable in the game. The record of runs is in
+[`pure-link.md`](../research/notes/pure-link.md) and, for the earlier ones, in the work log of the tag `pre-cleanup-2026-12-16`.
 
 ## The debugger
 

@@ -1,4 +1,9 @@
 # buddy.cpp merge notes (2026-10-21)
+
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 Target unit: one merged unit 0x80056728 (buddy_head) .. 0x80058508, owning buddy.cpp .rodata (base 0x8016fdd0, dwi_prime_list first) and
 .bss 0x801c6c20 (g_attached_buddies vector @? , g_ready_buddies list (count, cap, pool, free @+0x34?, head @0x801c6c58 prev/next), g_buddy_path_base).
 Weak templates inside the range: vector<BuddyInfo>::end/begin (0x80056b6c/84), vec_iter<BuddyInfo>::~vec_iter (0x80056b90): folded into buddy_head (2026-11-11), which now covers 0x80056728..0x80057164.

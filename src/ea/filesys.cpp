@@ -1,4 +1,4 @@
-// EA's file system, the functions at the start of the file: default memory callbacks that abort
+// EA's file system: default memory callbacks that abort
 // with a message, initialisation (installing the default callbacks when none are set, allocating
 // the device's memory through the callback, or taking caller-supplied memory), the memory overhead
 // for a number of handles and operations, and shutdown. The function and global names come from the

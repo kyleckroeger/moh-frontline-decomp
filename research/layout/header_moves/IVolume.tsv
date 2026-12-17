@@ -1,6 +1,0 @@
-unit	source	status	detail
-bsbifunc_particle	scratch/try/bsbifunc_particle/src/bsbifunc_particle.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\bsbifunc_particle.cpp # ------------------------------------- #     157: matrix.SetPos(volume->center);
-cdbobject_ctor	scratch/try/cdbobject_ctor/src/cdbobject_ctor.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\IVolume.h #    From: ..\src\cdbobject_ctor.cpp # ----------------------------------
-light	scratch/try/light/src/light.cpp	lost	Stripped object is not one compiler object: @508
-projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	lost	Unexpected compiler function set
-volume_query_test	scratch/try/volume_query_test/src/volume_query_test.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\volume_query_test.cpp # ------------------------------------- #      45: __declspec(weak) IVolume::~IVolume() {

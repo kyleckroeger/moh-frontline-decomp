@@ -15,7 +15,7 @@
 // Inferred, not in any mangled name: the data members (named by offset or role), the result
 // types, the inline helpers (CLight's constructor-time updates, SetRange and rows, the light
 // pools' Alloc/Free/Reset/Init) and the views of the animated-light record, the default light
-// records (research/data/init/compartment.cpp's views; the data moved here from there), the
+// records, the
 // GX light object, the colour and the sphere volume. CVector3 is the shared header with the
 // assignment through the double-pair union.
 // The unit is compiled -inline auto,deferred, which emits the functions in reverse source

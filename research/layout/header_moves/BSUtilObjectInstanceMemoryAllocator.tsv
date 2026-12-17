@@ -1,4 +1,0 @@
-unit	source	status	detail
-objcreate_collvol	scratch/try/objcreate_collvol/src/objcreate_collvol.cpp	lost	Stripped object is not one compiler object: @362
-objcreate_destroy	scratch/try/objcreate_destroy/src/objcreate_destroy.cpp	lost	Pool item size differs: .bss+0xc
-objcreate_german	scratch/try/objcreate_german/src/objcreate_german.cpp	lost	Pool item size differs: .bss+0xc

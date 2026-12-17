@@ -1,5 +1,9 @@
 # YUV_WriteRow (row 44, 0x801083dc, 620 B): landed 2026-12-07 (loop13 mR2)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 Lands into unit swvideodisplaylist (src/game/swvideodisplaylist.cpp; .text now 0x801080c8..0x80108648, extab and
 extabindex grown by one record each; YUV_WriteRow is file-local, binding 0, no longer a local external).
 

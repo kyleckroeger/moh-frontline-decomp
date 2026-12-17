@@ -1,4 +1,4 @@
-// The end of ObstacleAvoidance.cpp (0x80053738): CObstacleAvoidance::
+// ObstacleAvoidance.cpp (0x80053738): CObstacleAvoidance::
 // DetermineNewObjectivePosition (state 3 and unknown states keep the
 // objective; state 4 keeps it and, once the owner is within the clearance of
 // the avoidance position, returns to state 3 and triggers script event 144;

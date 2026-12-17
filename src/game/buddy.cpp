@@ -1,5 +1,5 @@
-// The start of buddy.cpp (0x80056728..0x80057640): the built-in script
-// functions SetBuddyPathGroup (stores a path base in g_buddy_path_base),
+// buddy.cpp (0x80056728): the buddies, soldiers who follow the player along a path
+// of their own. The built-in script functions SetBuddyPathGroup (stores a path base in g_buddy_path_base),
 // UpdateBuddyCheckpoints (records the player's checkpoint, gives every active
 // attached buddy its orders, then dumps the attached list through DebugMsg),
 // UpdateBuddyProgress (moves an attached buddy on to a checkpoint, or
@@ -10,8 +10,8 @@
 // begin/end and vec_iter<BuddyInfo> destructor CW emits after their first user.
 // The file's .rodata block starts with the dwi header's prime table, so it is
 // defined here and the block is pooled (the functions address their strings
-// from the block base). The globals are defined by buddy.cpp's unit, which
-// holds the file's static initialiser. Views of the script objects, the
+// from the block base). The file's globals and their static initialiser are
+// further down. Views of the script objects, the
 // soldier, the containers and the buddy records are inferred.
 extern "C" void MEM_free(void*);
 void* DWI_allocalign(const char*, int, int, int);

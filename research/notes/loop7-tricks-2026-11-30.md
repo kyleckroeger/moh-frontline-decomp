@@ -1,5 +1,9 @@
 # loop7 tricks (2026-11-30)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 ## dB (particles, 2026-11-30)
 - **Literal float arguments of a store inline are re-loaded at every use; named locals are hoisted.** RenderSystem's
   `GXTexCoord2f32(0.0f, 1.0f)` (inline FIFO stores) loads the pool constant before each store inside the loop

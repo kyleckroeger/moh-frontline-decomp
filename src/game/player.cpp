@@ -1,9 +1,8 @@
 // player.cpp: CPlayerObject, the player: movement, crouch/lean, camera shake and field of view, weapons and
 // mounted guns, health and pickups, bullet hits, the death sequence, drawing (HUD overlays, crosshair, sleeve) and
 // multiplayer set-up (InitMultiplayer, the MP weapon sets).
-// The whole file as one unit (merged from 30 fragments by loop11 mH/mH2, 2026-12-07): it owns the file's virtual
-// table, RTTI records, file statics and function statics. "// ---- <name>" marks the declarations each former
-// fragment unit brought; each function keeps its fragment's comment.
+// The unit is the whole file: it owns the file's virtual table, RTTI records, file statics and function statics.
+// "// ---- <name>" heads the declarations that one group of functions uses.
 //
 // Compiled as the original was: RTTI on and deferred inlining, `-inline on,deferred` (decision (bu): the template
 // MathFunClamp is called out of line 11 times), under the game C++ profile's inline budget (`-pragma

@@ -1,3 +1,0 @@
-unit	source	status	detail
-Soldier_object_lit	scratch/try/Soldier_object_lit/src/Soldier_object_lit.cpp	lost	'.text'
-thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\thrownbullet.cpp # -------------------------------- #    1070: if (mesh->UsesLightVolume())

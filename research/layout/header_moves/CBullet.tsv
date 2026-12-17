@@ -1,7 +1,0 @@
-unit	source	status	detail
-Soldier_object_attach	scratch/try/Soldier_object_attach/src/Soldier_object_attach.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\ISceneNode.h #    From: ..\src\Soldier_object_attach.cpp # -----------------------------------------
-player	scratch/try/player/src/player.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player.cpp # -------------------------- #    2263: event->m_type = bullet->GetDamageType();
-projectilebullet	scratch/try/projectilebullet/src/projectilebullet.cpp	no_compile	### mwcceppc.exe Compiler: #      In: ..\..\..\..\include\game\CMatrix.h #    From: ..\src\projectilebullet.cpp # ------------------------------------
-static_obj_setlight	scratch/try/static_obj_setlight/src/static_obj_setlight.cpp	lost	Unexpected compiler function set
-thrownbullet	scratch/try/thrownbullet/src/thrownbullet.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\thrownbullet.cpp # -------------------------------- #     429: m_collisionId = clsnId;
-world_object	scratch/try/world_object/src/world_object.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\world_object.cpp # -------------------------------- #     731: filter = bullet->GetFiredBy()->GetAI()->m_filter;

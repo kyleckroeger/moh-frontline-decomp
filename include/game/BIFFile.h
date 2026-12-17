@@ -1,5 +1,5 @@
 // BIFFile.h: the level's script built-in function table ("bif" file), as BSInitBIFuncs
-// (bsbifunc_schedules.cpp) loads it: a header and `count` 16-byte entries, one per built-in the
+// (bsbifunc.cpp) loads it: a header and `count` 16-byte entries, one per built-in the
 // level's scripts call, each named by a CRC. Little-endian on the disc; the game swaps it after
 // loading (skipped on the PC under GAME_LITTLE_ENDIAN). The entry table is an offset from the
 // file start, relocated in place.

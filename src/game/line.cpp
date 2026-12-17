@@ -1,4 +1,4 @@
-// The start of line.cpp (0x800922f4..0x80092c54). CLine3::IsDegenerate:
+// line.cpp (0x800922f4..0x80092c54). CLine3::IsDegenerate:
 // whether the squared length of the direction (computed once and cached with
 // its flag) is below 1e-12 (an entry of the file's .sdata2 pool). CLine3 is
 // named by the mangled symbols; the layout (start, end and direction vectors,

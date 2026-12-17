@@ -1,8 +1,8 @@
 // staticmesh.cpp: CStaticMesh, the drawable mesh of the static, hierarchy and animated objects;
 // CStaticAnimMesh, a mesh with one frame per animation step; and the mesh's render bins (CMSHMatBin,
 // the file's materials, and CMshSimpleBin, the two file-level simple bins they are linked under).
-// The whole file as one unit (merged from 15 fragments, 2026-12-06): it owns the file's virtual
-// tables and RTTI records, its file statics and its literal pools.
+// The unit is the whole file: it owns the file's virtual tables and RTTI records, its file statics
+// and its literal pools.
 //
 // CStaticMesh::Draw sets up the per-draw state (context, camera position in model space, near and
 // far planes, the model, camera, clip and screen matrices, frustum and fog), walks the node tree

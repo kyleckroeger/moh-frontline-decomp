@@ -1,4 +1,4 @@
-// A fragment of AIObject.cpp (0x8004eee0): CAIObject's destructor, its constructor and the empty destructor of
+// One of AIObject.cpp's two units (0x8004eee0): CAIObject's destructor, its constructor and the empty destructor of
 // CAIObjectParameters. The destructor drops the target as SetTarget(0) does, leaves the global list and deletes the search
 // nodes; the constructor clears the members or sets their defaults (the parameters' come from their inline constructor).
 // A unit of its own because in one file the compiler expands RemoveFromGlobalList in the destructor

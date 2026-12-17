@@ -2,9 +2,7 @@
 //
 // Layout: four rows (CVector3Base, see below), 64 bytes, 16-byte aligned (91 of the 148 matched views say
 // so, and 13 matched units lose their match without it: the original realigns the stack
-// for local matrices; s_TempMat is 16-aligned). player_ctor.cpp's CPlayerObject view puts
-// matrices at 8-aligned offsets (m_matrix518...) and loses its match with it: that view's
-// layout, not this alignment, is the open question (research/notes/shared-headers.md). The rows
+// for local matrices; s_TempMat is 16-aligned). The rows
 // are right (+0), front (+0x10), up (+0x20) and pos (+0x30), named after the original's
 // SetRight/SetFront/SetUp/SetPos (classes.tsv: every matched view that names its rows puts
 // them at these offsets). The fourth float of each row is the CVector3's w.
@@ -12,8 +10,7 @@
 // Matched views also spell the storage float m[4][4], float m[16], or the rows forward /
 // position / m_right / m_front / m_up / m_pos; MWCC 1.3.2 can't reach an anonymous
 // struct's members, so one spelling has to win and moving a file to this header rewrites
-// the others (research/tools/try_header.py). A fragment whose own view differs keeps it
-// behind a guard until it is re-matched with this one; see research/notes/shared-headers.md.
+// the others; see research/notes/shared-headers.md.
 #ifndef GAME_CMATRIX_H
 #define GAME_CMATRIX_H
 

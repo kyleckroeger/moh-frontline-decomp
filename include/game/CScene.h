@@ -15,9 +15,8 @@
 // Inferred, not in any mangled name: the return types (the matched views'), the field names
 // and pointer types, UNodePair's members (scene.cpp's), SExclusionEntry's (the views'
 // common names; one view reads +8 as an int) and SModCommand's (scene.cpp's; a plain
-// struct with no constructor: scene.cpp's inlined ProcessCommands copies it as a POD). The containers are typed when game/DwiContainers.h was included first (the
-// weak-copy fragments scene.cpp keep their own fast_vec view, which the
-// header would redefine) and byte ranges otherwise; the extent lists also need
+// struct with no constructor: scene.cpp's inlined ProcessCommands copies it as a POD). The containers are typed when game/DwiContainers.h was included first, and
+// byte ranges otherwise; the extent lists also need
 // game/ISceneNode.h (ISceneNode::SExtent). VisitAllNodesInVolume takes ISceneNode's nested
 // EVolumeType, so it is declared only where game/ISceneNode.h is included (files still on
 // their own ISceneNode view can't name it).

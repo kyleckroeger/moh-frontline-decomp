@@ -1,5 +1,9 @@
 # Row 31 _AnimTranDoTransition (1,740 B): 30 -> 0 (2026-12-13, loop15 mAS)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 Landed in unit animtran_quickscan, which it follows directly (0x8006862c), now `_AnimTranQuickScan` and `_AnimTranDoTransition`.
 
 What closed it, in order:

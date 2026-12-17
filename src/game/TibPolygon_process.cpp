@@ -1,4 +1,4 @@
-// A fragment of TibPolygon.cpp (0x8008bcd4): the polygon plugin of the UI
+// TibPolygon.cpp (0x8008bcd4): the polygon plugin of the UI
 // studio. TibPolyDraw (skipped for library 12 while the shell's flag at
 // +0x19a7 is set and +0x199b is not) transforms the four vertices by the
 // current matrix and the screen scale, colours them from the vertex bytes

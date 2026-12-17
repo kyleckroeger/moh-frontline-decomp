@@ -1,10 +1,8 @@
 // alarm.cpp (0x80059974..0x8005a3cc): the alarm list builtins (SetAlarmActivated,
 // IsAlarmActivated, AlarmIsAvailable, GetClosestAlarm, SetAlarmOccupy, UnregisterAlarm,
 // RegisterAlarm), the weak dwi::list<AlarmInfo> copies emitted here (reserve, the destructor,
-// the range constructor) and the static initialisation of g_alarms. Merged from the
-// fragments alarm_builtins, alarm_register, alarm_list_reserve, alarm_list, alarm_list_ctor
-// and alarm. The dwi templates and AlarmInfo are named by the symbols; the list layout and
-// its inline members are this file's own view (inferred, as the fragments had them: the
+// the range constructor) and the static initialisation of g_alarms. The dwi templates and AlarmInfo are named by the symbols; the list layout and
+// its inline members are this file's own view (inferred: the
 // range constructor through link_range/init_free, the destructor through clear(): the
 // out-of-line ~list and its copy inlined into reserve colour alike only when both expand an
 // inline holding the loop, research/notes/loop3-tricks-2026-11-12.md). AlarmInfo's members are inferred

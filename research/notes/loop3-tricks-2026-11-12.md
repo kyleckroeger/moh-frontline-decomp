@@ -1,6 +1,10 @@
 # Cross-lane tricks found by the parallel agents (append; newest last). Try these on FP/colouring near-misses.
 
-> Paths `scratch/loop3/...` below are archived at `research/archive/loop3-scratch/loop3/...` (notes, scripts, cited probes). Day summary: `research/notes/loop-2026-11-13.md`.
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
+> Most files under `scratch/loop3/` are in that tag at `research/archive/loop3-scratch/loop3/`.
 - (lines) inline fabs: '#undef fabs' + 'inline double fabs(double x){ return __fabs(x); }' fixed the line-test colouring (FindIntersection excepted: keep the macro there).
 - (lines) Named 'struct { float x, y, z, w; } c;' inside the CVector3 union; access components through it, not v[].
 - (lines) Per-axis products in REVERSE order = a 3-float ctor 'CVector3 l(a.Dot(v), b.Dot(v), c.Dot(v))' (args evaluate right to left).

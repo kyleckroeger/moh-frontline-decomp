@@ -2,7 +2,7 @@
 // (PortReadiness step 3.3).
 //
 // From the original: out of line (line.cpp): GetProjection, GetSquaredDistanceBetweenSegments,
-// IsDegenerate. Weak (inline) copies: the constructor from two points (placed by player_vec_sub.cpp),
+// IsDegenerate. Weak (inline) copies: the constructor from two points (placed by player.cpp),
 // SetSD (cdbgeom.cpp) and the destructor (debug_picker.cpp), whose bodies these follow. The
 // constructor sets the end points through SetSE, inline everywhere. 0x40 bytes, 16-byte aligned.
 //

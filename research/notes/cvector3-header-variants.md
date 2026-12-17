@@ -1,5 +1,9 @@
 # CVector3 header variants: one header, or several? (cv1, 2026-11-12)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 Question: did every translation unit of the original see one CVector3 with a user copy
 constructor, or do the units that only matched with a constructor-free view show that some
 TUs saw a different CVector3 (no copy constructor, a C struct, an out-of-line one)?

@@ -1,5 +1,9 @@
 # Row 28 PATHI_seeknextnode (908 B): landed 2026-12-13 (loop15 mAJ)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 64 -> 0, in unit path_restore. How it closed:
 
 1. The original colours the nine words of the saved track's tail (codegen temps) before `pfstate->nodeindex` and

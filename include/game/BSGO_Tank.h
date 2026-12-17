@@ -1,6 +1,6 @@
 // BSGO_Tank: the script game object of a tank, shared by every file that uses it (PortReadiness step 3.3).
 //
-// From the original: __vt__9BSGO_Tank (global, with Destroy__9BSGO_TankFv, objcreate.cpp's fragment
+// From the original: __vt__9BSGO_Tank (global, with Destroy__9BSGO_TankFv, in
 // objcreate.cpp: Destroy is the key function); GetScriptData, GetSceneNode and GetProximityData are weak copies
 // placed by objcreate.cpp (declared here, defined __declspec(weak) there, decision (y)).
 //

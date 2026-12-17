@@ -1,5 +1,9 @@
 # Row 6 TestCDBBranchNodeCollision<CLine3> (2,696 B): LANDED 2026-12-14 into unit cdbobject_line
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 Form found by loop15 mAR (2026-12-13); the maintainer accepted the dead timer on 2026-12-14. The unit uses the shared CPlane.h and
 CCDBVolBox.h, and replaces cdbobject_fastvec_push and cdbobject_fastvec_frame (the weak members are emitted with the template).
 

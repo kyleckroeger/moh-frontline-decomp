@@ -1,5 +1,9 @@
 # Row 41 CQuaternion::Multiply (0x8009174c, 164 B): landed 2026-12-12 (loop14 mAH)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 Landed into unit quaternion (since 2026-12-14 the whole file). The last draft
 (26 lines, statement climb over member reads and named products) had the wrong operand order in the three final
 adds and an nmap STUCK colouring. Steps, each checked with scratch/loop13/mU/sd.py:

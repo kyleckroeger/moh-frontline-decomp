@@ -1,5 +1,9 @@
 # Unowned data: moving data into the units that own it (port-first item 4)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 "Unowned" is `research/tools/unowned_data.py`'s measure: a data symbol outside every unit's section
 ranges in `config/GMFE69/*.json`. A definition in `research/data/` (pure-source link) does not count;
 once a unit defines a symbol, its `research/data/` line is removed so the pure link has one definition.

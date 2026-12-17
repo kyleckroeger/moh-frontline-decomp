@@ -1,5 +1,9 @@
 # Row 30 PATHI_eventstart (2,296 B): landed 2026-12-13 (loop15 mAJ)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 160 -> 0, in unit path_restore. How it closed (each step blind 0):
 
 1. Row 28's forms first: getnode as the `#define`, choosebranch's landed declaration order, and both enter calls through

@@ -1,5 +1,9 @@
 # Matching rules found in the matching-plan run (2026-11-17)
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 Compiler behaviours that closed a queue row; each was tried on the other rows of its group.
 
 - **An empty member destructor changes a constructor's registers.** A class member whose type has
@@ -559,7 +563,7 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   order is not the declaration order, not the order of the second definitions and not the use order. DrawNode needs
   f1's late web numbered first, but the dot statements must stay in order 2,1,0 for the schedule. A dead initialiser
   (`double f0, f1 = 0.0, f2;`) gives f1 the first definition with no code and no pool constant, and the draft becomes
-  code-exact. It does not land until the policy question on dead initialisers is answered (research/plans/tierBC-agents.md).
+  code-exact. It landed: a dead initialiser that emits nothing is accepted (docs/SourceForms.md).
   Declaring the locals apart from their statements (`double f0, f1, f2;` then the assignments) keeps the statement
   order for the schedule and lets the declaration order set the user-local numbers.
 - **Reused variables put later webs above every named local** (bC, SNDVOICEI_alloc 53 -> 44, 2026-12-05). One variable
@@ -609,7 +613,7 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
   state at the end of the file applies (push/pop around one function has no effect). With the budget at 6000 the
   32-bucket cut gives BeginUpdate's original out-of-line set exactly (fragment probe
   research/probes/player_beginupdate_budget.cpp scores 0) when CMatrix's constructors cost <= 32 and CVector3(x,y,z)
-  and operator= cost > 32; on today's CVector3.h/CMatrix.h they don't (see research/notes/known-unmatched.md row 91).
+  and operator= cost > 32; on the CVector3.h/CMatrix.h of that time they did not (decision (al) changed that).
   Every other player.cpp fragment stays exact under auto,deferred, RTTI on and the 6000 budget.
 - **Correction (mE, 2026-12-07): the budget is not tied to deferred mode.** On GC 1.3.2 `-inline auto` already
   inlines bottom-up: `#pragma inline_bottom_up off` switches the budget off (the player probe goes 0 -> 948 under
@@ -1203,7 +1207,8 @@ Compiler behaviours that closed a queue row; each was tried on the other rows of
 
 ## Carried over from removed notes (2026-12-16, cleanup eB)
 
-Facts that only notes proposed for removal held (game-code.md, loop-audit-2026-11-12.md, undefined-survey-2026-11-13.md).
+Facts that only removed notes held (game-code.md, loop-audit-2026-11-12.md, undefined-survey-2026-11-13.md, known-unmatched.md and the archive
+of the November loop).
 
 - **`int`, `unsigned int` and `unsigned long` locals are coloured differently**, though all are 32 bits wide. When only register numbers differ, try
   the other types early (CheckIfValidPassword's last 36 lines were one `unsigned int` parameter).
@@ -1221,3 +1226,16 @@ Facts that only notes proposed for removal held (game-code.md, loop-audit-2026-1
   in CCompartment::Init, and DumpBuddyVector's vector parameter in BIFunc_BuddyDied.
 - **Names the source mentions and the original lacks** come from functions the linker dropped: `C_VECDotProduct`, `C_VECNormalize`, `PSVECCrossProduct` and
   `PSVECNormalize` (mtx.c), `__CARDIsWritable` (CARDFastDeleteAsync), `__double_max` and `nextafter` (`__dec2num`). `_eti_init_info` is written by the linker.
+- **A function can be emitted later than it stands.** In a file compiled with plain `-inline auto`, the compiler postpones some function definitions until
+  the next inline definition or the end of the file (PATHX_queuefile and PATHX_createtrack in pathxSND). An inline definition right
+  after the function restores the order.
+- **Placement new is always null-checked**, with a global or a class `operator new`, with or without `throw()`, and for a reference argument.
+- **The template of a local array in an inline** (`char path[20] = ""`) is created once, at the inline's definition, and all its expansions share it.
+  A function's own identical array never shares it.
+- **An `mr.` is formed only when the compare is on the copy:** `b = (T*)m; if (b)` gives `mr. rB,rM`, while `if (m)` gives a compare and a separate move.
+- **A local structure is either wholly in memory or wholly in registers.** It stays in memory if its address is taken or if it has no user-written copy
+  constructor (it is then copied as a block). A named pointer or reference bound to it is enough to keep it there.
+- **A large inline stays a call:** GC 1.3.2 does not expand a 6 KB inline function, so GetObjInfo (bsbifunc.cpp) is not split as in Rising Sun.
+- **By-value structure arguments** are built from right to left, and the first argument gets the highest stack slot.
+- **CPartBin::Link's chain of named copies** (dmesh.cpp): the original stores three copies of the light position to the slots 72, 56 and 88.
+  Only the chain of named copies makes the first read's copy before the others.

@@ -57,7 +57,7 @@ static int _UISInternalLoad(UISInfo_t*, unsigned short, unsigned short, unsigned
 // action of the control's maps either recurses into the control it refers to
 // (type 0xffff) or is called through the table, its state set to whether the
 // value is -1. UISInfo_t and UISScreen_t are named by the mangled symbols; the
-// views follow UISUtils_siblingenable.c and the initialiser, function-table and
+// views follow UISFindSiblingEnableControl and the initialiser, function-table and
 // parameter meanings, the hoisted declarations and the reuse of one counter for
 // the initialiser and action loops are inferred.
 static void _ParseInitialize(UISInfo_t* info, UISScreen_t* screen, unsigned long index, unsigned long value) {
@@ -101,7 +101,7 @@ static void _ParseInitialize(UISInfo_t* info, UISScreen_t* screen, unsigned long
 // there), level 8 a control (its maps are searched when it is visible) and
 // level 7 a map (the controls its 0xffff actions refer to are searched when its
 // condition holds). UISScreen_t is named by the mangled symbol; the views
-// follow UISUtils_siblingenable.c and the level meanings are inferred (the
+// follow UISFindSiblingEnableControl and the level meanings are inferred (the
 // found pointer and the result are cleared in one assignment, as the code
 // shares the zero).
 static long _DetermineVisibility(UISScreen_t* screen, void** found, unsigned long level, void* node) {
@@ -605,7 +605,7 @@ void UISRegisterTransformFncs(UISInfo_t* info, UISTransformFnc_t transform) {
 // when it was loaded already or could not be loaded). UISInfo_t, UISScreen_t,
 // UISScrData_t, UISStackInfo_t, UISParam_t, UISTransformAction and the
 // functions are named by the symbols; the views follow UISIdleProcess and
-// UISUtils_siblingenable.c and the meanings of the values, events and results
+// UISFindSiblingEnableControl and the meanings of the values, events and results
 // are inferred. UISRegisterPluginFnc stores a plugin function in the studio's
 // plugin table (+60) at the given index and counts it (+56; the table's element
 // type is inferred; the file's inlining is deferred, so it is defined before
@@ -961,7 +961,7 @@ extern "C" void UISDrawObjects(UISInfo_t* info, unsigned long value) {
 // UISIdleProcess runs the queued thread actions, then the idle maps of every
 // screen with the studio's busy flag (bit 1 of the flags at +4) set for each
 // pass. UISInfo_t, UISScreen_t, UISStackInfo_t and UISParam_t are named by the
-// mangled symbols; the views follow UISUtils_dohint.c and the parameter
+// mangled symbols; the views follow UISDoHint and the parameter
 // meanings (-10 the idle event) are inferred.
 extern "C" void UISIdleProcess(UISInfo_t* info, unsigned long value) {
     UISProcessThreadAction(info, 0);
@@ -1048,11 +1048,8 @@ void UISInternalActivateControl(UISInfo_t* info, unsigned char activate, unsigne
 // enables its first control and sends it internal event -4; each event is sent
 // with the studio's busy flag (bit 1 of +4) set. UISInfo_t, UISScreen_t,
 // UISStackInfo_t, UISParam_t and UISControlInfo_t are named by the mangled
-// symbols; the views follow UIStudio_internal.c, UISUtils_siblingenable.c and
-// UISInternalUnloadModal, UISProcessInternalEvents's body follows
-// UIStudio_internal.c (the file defers inlining; this unit marks it inline so
-// that it is inlined without being emitted), and the event meanings are
-// inferred.
+// symbols; the views follow UISFindSiblingEnableControl and
+// UISInternalUnloadModal, and the event meanings are inferred.
 void UISInternalActivateScreen(UISInfo_t* info, unsigned char activate, unsigned short group, unsigned short id) {
     if (info->modalCount == 0) {
         info->flags |= 2;

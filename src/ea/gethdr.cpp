@@ -28,7 +28,7 @@
  *
  */
 
-// A fragment of gethdr.cpp (0x800ff8fc): the reference decoder's header
+// gethdr.cpp (0x800ff8fc): the reference decoder's header
 // parsers from Get_Hdr through marker_bit, in the reference's definition
 // order (the game emits them reversed). Changes from the reference:
 // the decoder's globals carry the game's MPD names, all printing (the verbose

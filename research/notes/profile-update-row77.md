@@ -1,5 +1,9 @@
 # Row 77 PROFILE_UPDATE (0x800f3578, 980 B): landed 2026-12-07 (loop13 mAC) into unit debug_prof
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 History: 196 (index) -> 113 -> 88 (harvest1, unfused cube) -> 82 (knots2, hoisted locals) -> 80 (bB, `/ 128.0f`,
 pointer setup order) -> 80 (mZ, scratch/loop13/mZ/p/pu_L1.cpp: the six `hist->m_valueN = g_HistoryCursor;` stores
 direct, the pointer assignments inside the k loop so the IR hoists them into the original's preheader order) -> 0.

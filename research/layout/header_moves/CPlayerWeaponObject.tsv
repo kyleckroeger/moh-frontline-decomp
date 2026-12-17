@@ -1,3 +1,0 @@
-unit	source	status	detail
-Moh2	scratch/try/Moh2/src/Moh2.cpp	kept	
-player_weapon_object_init	scratch/try/player_weapon_object_init/src/player_weapon_object_init.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\player_weapon_object_init.cpp # --------------------------------------------- #     135: AttachMeshView* mesh = m_mesh;

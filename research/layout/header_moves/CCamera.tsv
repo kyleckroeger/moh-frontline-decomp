@@ -1,3 +1,0 @@
-unit	source	status	detail
-camera	scratch/try/camera/src/camera.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\camera.cpp # -------------------------- #      98: CPlane* plane = m_planes.m_planes;
-scene_draw	scratch/try/scene_draw/src/scene_draw.cpp	no_compile	### mwcceppc.exe Compiler: #    File: ..\src\scene_draw.cpp # ------------------------------ #      63: camera->m_planes.Set(*camera, screen, viewport);

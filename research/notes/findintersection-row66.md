@@ -1,5 +1,9 @@
 # FindIntersection(const CLine3&, const CVolCapsule&, float*) (row 66, 0x800c5cb4), landed
 
+> Written during the matching work, which ended on 2026-12-14. Tools, drafts and plans named here that are no longer in the tree can be read
+> in the tag `pre-cleanup-2026-12-16` (`git show pre-cleanup-2026-12-16:PATH`); files under `scratch/` were never committed. Unit names are
+> those of the time, and "row N" is a place in the old work queue.
+
 ## mS2, loop13 2026-12-07: LANDED (0) into unit capsule_plane
 
 The draft's 11 closed with `fA = LengthSqXY(kD)` (named fA, the helper `float f = x * x; f += y * y; return f;`):

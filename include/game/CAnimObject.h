@@ -9,7 +9,7 @@
 // GetWorldLinearVelocity are declared only too, defined by the files that hold
 // their copies (objcreate.cpp, AIFilter.cpp; decision (y)); inline: GetScriptObject
 // (bsbifunc.cpp) and SetCollisionId (bsbifunc.cpp emits it after its first use, where the original has it),
-// bodies as those fragments have them; every other
+// bodies as in those files; every other
 // member is out of line (anim_obj.cpp). Member functions and parameter types from the mangled names.
 //
 // Inferred, not in any mangled name: the data members (anim_obj.cpp's names, one name where it has a

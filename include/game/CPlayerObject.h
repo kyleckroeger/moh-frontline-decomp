@@ -7,12 +7,11 @@
 //   (GetScriptObject at +0x60, which some views called GetInventory; SetScript, which some
 //   called SetScriptObject).
 // - Weak in the original, so inline here with the matched bodies: GetAIDoodad (bsbifunc.cpp),
-//   SetCollisionId (bsbifunc_playercoll.cpp). GetScriptObject's one weak copy is placed by
+//   SetCollisionId (bsbifunc.cpp). GetScriptObject's one weak copy is placed by
 //   objcreate.cpp, and Destroy, both AsPlayerObject, GetWorldLinearVelocity and
 //   GetAIDoodad const by player.cpp: declared here, defined __declspec(weak) there (decision (y)).
 //   Every other member function is out of line (player*.cpp units).
-// - The table is emitted with the destructor, the first virtual declared here (player_dtor.cpp, a
-//   player.cpp fragment: the table and the virtuals it names are file duplicates/externals there).
+// - The table is emitted with the destructor, the first virtual declared here (player.cpp).
 // - 0x12d0 bytes (mainloop.cpp: `new CPlayerObject`). Field offsets: the matched views and the
 //   layout lint (research/layout/classes.tsv); names are the most common matched ones.
 //
@@ -121,7 +120,7 @@ public:
     bool IsPlayerCrouching() const;
     unsigned char IsPlayerJumping() const; // returns the flag byte unconverted (player_crouch); result type inferred
     bool CanPlayerSwitchWeapon();
-    bool CycleWeapon(int, int);                                             // result: player_weapon.cpp (defining file)
+    bool CycleWeapon(int, int);                                             // result: player.cpp (defining file)
     void FireMyWeapon(float);
     void StartGrenadeCook();
     void DropMPDumpObject();
