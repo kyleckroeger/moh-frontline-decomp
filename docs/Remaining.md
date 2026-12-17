@@ -6,9 +6,7 @@ maintainer's rulings, see [SourceForms.md](SourceForms.md).
 
 ## Open items
 
-- **A release tag.**
-
-Nothing else is planned. The rest of this page lists what stays as it is until someone finds new evidence.
+No work is planned. Improvements are welcome: the rest of this page lists what could still get better with new evidence.
 
 ## What is certain and what is not
 

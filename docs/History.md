@@ -15,6 +15,7 @@ served was done. The tag `pre-cleanup-2026-12-16` holds the tree as it was befor
 | 2026-12-06 | Every loaded file format has its structures in shared headers; all 27 levels have a test route |
 | 2026-12-14 | The last function, `DMClusterSkelTraverseHeirarchy`, is exact: 100% of the code |
 | 2026-12-14 to 12-16 | Cleanup: 942 units become 554, nearly one per original file; private copies of types move into shared headers; placeholder names are replaced where there is evidence; `research/` shrinks from 1,482 files to what explains or checks the source |
+| 2026-12-16 | Tag `v1.0`: all code exact, the cleanup done. A milestone, not an end: work can go on from here |
 
 For most of that time, files were split into "fragments": several units per original file, each holding the functions
 that already matched. Older notes and commit messages use that word, names such as `bsbifunc_coverleave`, and "row N" for
