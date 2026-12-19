@@ -104,6 +104,13 @@ python3 research/tools/dolphin_boot.py run --work WORK build/parity/route_1_2.el
 ```
 
 The `PT` lines in `WORK/route_1_2_a.log` then compare with the port's trace (`tools/trace_compare.py` in the port).
+`--until N` ends the run as soon as the trace reaches update N (about 2 to 3 minutes for a route), instead of after
+`--secs`.
+
+The trace also logs the end of every disc read (`PT u D n=N vi=V`: the update, the read's number since boot and the
+retraces since that update's pad read), from `cbForReadAsync`. Reads take emulated time in Dolphin and the game keeps
+updating while it waits for some (a level's world, movies, streams), so the port replays these ends
+(`--dvd-schedule`) to make as many updates as the original does while it loads.
 
 For an image from `add_probes.py`, the **control** is the same ELF with every replaced function except the probes
 switched back to the original (`dolphin_boot.py control`, with `--keep` for a probe it does not know), so the memory layout is the same in both. Then:

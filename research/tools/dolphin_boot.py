@@ -233,7 +233,7 @@ def set_ini(path, settings):
         f.write("\n".join(lines) + "\n")
 
 
-def run(work, elf, secs, tag="run", movie=None, shot=15):
+def run(work, elf, secs, tag="run", movie=None, shot=15, until=None):
     put_elf(work, elf)
     # A fresh, empty memory card every run: a save left by one run changes the next.
     for card in glob.glob(os.path.join(work, "user", "GC", "*", "Card ?")):
@@ -254,12 +254,29 @@ def run(work, elf, secs, tag="run", movie=None, shot=15):
             break
         except PermissionError:
             time.sleep(2)
-    subprocess.run(
+    shell = subprocess.Popen(
         ["timeout", str(secs + 40), POWERSHELL, "-NoProfile", "-ExecutionPolicy", "Bypass",
          "-File", winpath(os.path.join(work, "run.ps1")), "-exe", config["dolphin"],
          "-iso", winpath(os.path.join(work, "patched.iso")), "-user", winpath(os.path.join(work, "user")),
          "-secs", str(secs), "-out", winpath(os.path.join(work, tag)), "-shot", str(shot)] + extra,
-        cwd=work, capture_output=True)
+        cwd=work, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    # --until N: stop as soon as the parity trace (research/probes/parity_trace.cpp) has
+    # logged update N or later, rather than after --secs.
+    seen = 0
+    while shell.poll() is None:
+        time.sleep(5)
+        if until is None or not os.path.exists(log):
+            continue
+        with open(log, "rb") as f:
+            f.seek(seen)
+            chunk = f.read()
+        chunk = chunk[:chunk.rfind(b"\n") + 1]
+        seen += len(chunk)
+        if any(int(u) >= until for u in re.findall(rb"PT (\d+) ", chunk)):
+            time.sleep(2)
+            subprocess.run(["/mnt/c/Windows/System32/taskkill.exe", "/IM", "Dolphin.exe", "/F"], capture_output=True)
+            break
+    shell.wait()
     text = open(log, errors="replace").read() if os.path.exists(log) else ""
     text = text[text.find("Calling entry point"):]
     with open(os.path.join(work, tag + ".log"), "w") as f:
@@ -352,7 +369,8 @@ def cmd_prepare(args):
 
 
 def cmd_run(args):
-    print(json.dumps(run(args.work, open(args.elf, "rb").read(), args.secs, args.tag or "run", args.movie, args.shot)))
+    print(json.dumps(run(args.work, open(args.elf, "rb").read(), args.secs, args.tag or "run", args.movie, args.shot,
+                         args.until)))
 
 
 def cmd_control(args):
@@ -453,6 +471,8 @@ def main():
         s.add_argument("--skip", type=int, default=0,
                        help="bisect: ignore lines before this update or frame (the intro movies and shell "
                             "are paced by emulated time, so their frames differ when CPU timing does)")
+        s.add_argument("--until", type=int,
+                       help="run: stop once the parity trace has logged this update (at most --secs)")
         s.add_argument("elf")
         s.set_defaults(func=func)
     args = p.parse_args()
