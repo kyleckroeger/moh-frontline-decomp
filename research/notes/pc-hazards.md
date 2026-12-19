@@ -84,3 +84,21 @@ Three more were found by the port's prototype check (`tools/proto_check.py` in m
 original leaves in r3, with the same bytes: `MEM_initadr` (meminitadr.cpp, read by `MEM_init` and `MallocInit.cpp`),
 `SNDMEMI_restore` (smemman.c, read by `SNDSYS_restore`) and `aems_BankAlloc` (sound.cpp, which `SNDAEMSI_addmodulebank`
 calls to move the bank and then uses the block it returns).
+
+## Declarations that differ from the definition on purpose
+
+A caller whose bytes need another result type keeps its own declaration (decision (ax)). These differ from the definition
+in a way that matters on a 64-bit PC, which has to declare them as defined:
+
+| Where | Declared | Defined |
+| --- | --- | --- |
+| `UIStudio.c` | `int UISExecuteFnc(...)` | `signed char` (UISUtils.c); declared as `signed char`, the callers' bytes change |
+| `sound.cpp` | `int SNDAEMS_asyncloadmodulebankdone(void)` | `unsigned char` (saemsmbf.c); declared as `unsigned char`, the caller's `> 0` test changes bytes |
+| `snddrv.c` | `MIX_playinit(...)` with an `int` sixth parameter | `unsigned char* stretch` (smixer.c): the caller passes the patch header's `stretch[]`, which `stpparse.c` fills with pointers kept in ints (above) |
+| `IStudio.cpp` | `UISProcessEvent(..., float*, ...)` | `UISParam_t*` (UIStudio.c): the caller passes a float that the studio reads as a parameter |
+
+## Reads past the end of an array
+
+| Where | What | Why it is kept, and what the port needs |
+| --- | --- | --- |
+| `Soldier_object.cpp`, `CSoldierObject::OnCollision` | Looks for a contact whose normal points up with `contact++`, not along `m_next`, so it walks through `collision.cpp`'s pool of 300 `g_aClsnContacts` from the first contact on, and past the pool's end if no later contact points up. | It is the original's code. On the GameCube what follows the pool is the same every run; on the PC it is different memory. The port stops at the pool's end (`contact < g_aClsnContacts + 300`), which gives the same answer whenever the original stays in the pool. |

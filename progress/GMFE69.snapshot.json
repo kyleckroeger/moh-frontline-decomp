@@ -355,7 +355,7 @@
     "src/game/SearchNode.cpp": "c18fab36cdc8ebdf1aae4fc7859e85f0124a6547caa0dc328988b8e776ab0b92",
     "src/game/SearchNodeList.cpp": "3b255771672a685d7d68fa79501881f7ab01f94a17b8b31d832aa74e350c7f51",
     "src/game/ShellMenu.cpp": "742a4f51a67fe91805c7cd8f85fad95b1687c9405f895ebf020038c49d7b8260",
-    "src/game/Soldier_object.cpp": "4ed3d800df028f18c8431c3275539d90d2dcde31e926d53e0585d6fe276610ba",
+    "src/game/Soldier_object.cpp": "717896f2565a75ef43fb9c5e82247e4fed4d90c294a0f15f29da3445cb07fecc",
     "src/game/Tank_object.cpp": "fb85574ea30b68007a91caba9e38b031d96a023183408aeb01e7857cdf9b4748",
     "src/game/TibPolygon_process.cpp": "b91f09c2f2464861827478ebfc1825852f5c7828f037b1be4881f8d4d5d38192",
     "src/game/TibText.cpp": "c5a7b954a3c591c223db1f16b95f55bfeab4722e6b9a27c9a39254db73701167",

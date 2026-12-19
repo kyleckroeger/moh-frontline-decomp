@@ -807,6 +807,8 @@ void CSoldierObject::OnCollision(const CCollision& collision) {
         vertical.d.v[0] = 0.0f;
         vertical.d.v[1] = 0.0f;
         vertical.d.v[2] = 1.0f;
+        // Steps to the next contact in memory, not along m_next: through collision.cpp's pool of 300 contacts, and past
+        // its end if no contact from the first one on points up (research/notes/pc-hazards.md).
         for (SClsnContact* contact = collision.m_contacts; contact; contact++) {
             if (contact->m_normal.d.v[0] * vertical.d.v[0] + contact->m_normal.d.v[1] * vertical.d.v[1] + contact->m_normal.d.v[2] * vertical.d.v[2] > 0.8f) {
                 up = true;
