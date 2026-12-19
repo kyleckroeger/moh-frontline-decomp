@@ -173,15 +173,15 @@ unsigned long strlen(const char*);
 int sprintf(char*, const char*, ...);
 void PATHX_initservice(void (*)(), void (*)());
 void PATHX_endservice(void);
-int PATHX_createtrack(char*, char*, int, int, int, char*, int, int);
+int PATHX_createtrack(char*, char*, void*, int, int, char*, int, void*);
 void PATHX_destroytrack(int);
-int PATHX_overheadtrack(int);
+int PATHX_overheadtrack(int, int);
 int PATHX_milliseconds(void);
 void PATHX_statusall(int);
 int PATHX_status(int, int*, int*);
 int PATHX_timeremaining(int, int);
 int PATHX_readyfornewrequest(int);
-int PATHX_queuefile(int, int, void*, int, int, signed char, int, unsigned int);
+int PATHX_queuefile(int, int, char*, int, int, signed char, int, unsigned int);
 int PATHX_modifyhold(int, int);
 int PATHX_getvolume(int);
 void PATHX_volume(int, int);
@@ -640,8 +640,8 @@ extern "C" int PATH_latency(unsigned int handle, int latency) {
     return 0;
 }
 
-extern "C" int PATH_overheadtrack(int nodes) {
-    int size = PATHX_overheadtrack(nodes) + 232;
+extern "C" int PATH_overheadtrack(int nodes, int streams) {
+    int size = PATHX_overheadtrack(nodes, streams) + 232;
     size += nodes * 16;
     size += 16 - size % 16;
     return size;
@@ -688,7 +688,7 @@ static inline int projectindex(unsigned int id) {
     return i;
 }
 
-extern "C" int PATH_createtrackfrombuf(unsigned int handle, int slot, char* name, unsigned int latency, int p5, int nodes, int p7, char* buffer, int size, int p10) {
+extern "C" int PATH_createtrackfrombuf(unsigned int handle, int slot, char* name, unsigned int latency, void* p5, int nodes, int p7, char* buffer, int size, void* p10) {
     char* start = buffer;
     int result;
 
@@ -801,8 +801,8 @@ static inline void pfinit() {
     inited = 1;
     paused = 0;
 }
-extern "C" int PATH_createtrack(int a, int b, int c, int d, int e, int f, int g, int h, int i) {
-    return PATH_createtrackfrombuf(a, b, (char*)c, d, e, f, g, (char*)h, i, 0);
+extern "C" int PATH_createtrack(int a, int b, char* c, int d, void* e, int f, int g, void* h, int i) {
+    return PATH_createtrackfrombuf(a, b, c, d, e, f, g, (char*)h, i, 0);
 }
 
 extern "C" int PATH_addmapfile(PATHMAP* map) {

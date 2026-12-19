@@ -49,8 +49,8 @@ extern "C" void SNDvol(int, int);
 extern "C" void SNDSTRM_vol(int, int);
 extern "C" int SNDBANK_play(int, int, SNDPLAYOPTS*);
 extern "C" void SNDSTRM_purge(int);
-extern "C" int SNDSTRM_queuemem(int, void*, void*, int);
-extern "C" int SNDSTRM_queuefile(int, void*, int, int);
+extern "C" int SNDSTRM_queuemem(int, int, char*, int);
+extern "C" int SNDSTRM_queuefile(int, int, char*, int);
 extern "C" void SNDSTRM_pitchmult(int, int);
 extern "C" void SNDpitchmult(int, int);
 extern "C" void SNDstop(int);
@@ -158,7 +158,7 @@ extern "C" void PATHX_modifyhold(int track, int hold) {
         SNDSTRM_modifyhold(info->queue->handle, hold);
 }
 
-extern "C" int PATHX_queuefile(int track, void* file, int offset, int size, int length, signed char volume, int start,
+extern "C" int PATHX_queuefile(int track, int priority, char* name, int offset, int length, signed char volume, int start,
                                unsigned int purge) {
     int result;
     PathxTrackView* info = pathxinfo[track];
@@ -171,7 +171,7 @@ extern "C" int PATHX_queuefile(int track, void* file, int offset, int size, int 
     if (info->isSound) {
         if (start < 0)
             start = 0;
-        info->patch = size + start - 1;
+        info->patch = offset + start - 1;
         SNDSYS_entercritical();
         result = SNDBANK_play(info->stream, info->patch, &info->opts);
         SNDSYS_leavecritical();
@@ -186,10 +186,10 @@ extern "C" int PATHX_queuefile(int track, void* file, int offset, int size, int 
                 info->queue[i - 1].length = -1;
             }
         }
-        if (info->memory && size * 4 < info->memorySize)
-            result = SNDSTRM_queuemem(info->stream, file, info->memory, size * 4);
+        if (info->memory && offset * 4 < info->memorySize)
+            result = SNDSTRM_queuemem(info->stream, priority, (char*)info->memory, offset * 4);
         else
-            result = SNDSTRM_queuefile(info->stream, file, offset, size * 4);
+            result = SNDSTRM_queuefile(info->stream, priority, name, offset * 4);
         if (result >= 0) {
             for (i = info->queueCount - 1; i > 0; i--)
                 info->queue[i] = info->queue[i - 1];
