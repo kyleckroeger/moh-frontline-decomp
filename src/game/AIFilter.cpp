@@ -60,7 +60,7 @@ struct BPDPathFindingNode;
 
 // A sound heard lately (the name from the fast_vec<NoiseInfo> destructor; the members inferred).
 struct NoiseInfo {
-    unsigned int source;
+    const void* source;
     unsigned short priority;
     float time;
 };
@@ -155,7 +155,7 @@ void CAIFilterGlobal::UpdateToGlobals() {
 // keeps the list below 15 by dropping the oldest, then tells every AI object.
 void CAIFilterGlobal::PropagateSoundToAllObjects(const CAIFilterSoundInfo& info) {
     NoiseInfo noise;
-    noise.source = (unsigned int)info.m_source;
+    noise.source = info.m_source;
     float now = g_aigAIFilterGlobalObject.m_time;
     noise.priority = info.m_sound;
     noise.time = now;

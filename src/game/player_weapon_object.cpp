@@ -79,7 +79,8 @@ void MathFunRotateAboutY(float*, float*, float);
 
 extern bool g_bInMultiplayerMode;
 extern int g_NumPlayers;
-extern int g_pStaticObjectMuzzleFlashPlayer;
+class CStaticObject;
+extern CStaticObject* g_pStaticObjectMuzzleFlashPlayer;
 extern CScreenFieldMode g_screen;
 extern CViewport g_viewport;
 extern CScene g_scene;

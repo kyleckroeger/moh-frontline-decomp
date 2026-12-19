@@ -18,8 +18,8 @@ public:
         m_used = 0;
         m_owned = true;
         for (int i = count - 1; i >= 0; i--) {
-            *(void**)((char*)m_data + m_size * i) = (void*)m_free;
-            m_free = (int)((char*)m_data + m_size * i);
+            *(void**)((char*)m_data + m_size * i) = m_free;
+            m_free = (char*)m_data + m_size * i;
         }
     }
     ~CMemFactory() {
@@ -33,7 +33,7 @@ public:
     }
 
     void* m_data;
-    int m_free;
+    void* m_free;
     int m_size;
     int m_count;
     int m_used;

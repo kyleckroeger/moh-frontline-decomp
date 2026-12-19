@@ -201,7 +201,7 @@ void CWorldObject::Acquire(const SAcquireSet& set, bool reset) {
             if (buffer) {
                 m_factory.m_used--;
                 *buffer = (char*)m_factory.m_free;
-                m_factory.m_free = (int)buffer;
+                m_factory.m_free = buffer;
             }
             RequestNode* next;
             RequestNode* prev;
@@ -302,7 +302,7 @@ void CWorldObject::ServiceDataStreamer(float dt) {
         case 0:
             if (m_factory.m_used < m_factory.m_count) {
                 char** buffer = (char**)m_factory.m_free;
-                m_factory.m_free = (int)*buffer;
+                m_factory.m_free = *buffer;
                 m_factory.m_used++;
                 request->m_data.m_buffer = (char*)buffer;
             } else {

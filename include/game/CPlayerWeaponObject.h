@@ -19,6 +19,7 @@
 #include "game/CAnimObject.h"
 
 class CPlayerObject;
+class CStaticObject;
 class CWeapon;
 class CSprite;
 class CTexture;
@@ -68,7 +69,7 @@ public:
     CSprite* m_scopeSprite;
     CSprite* m_scopeSprite2;
     CSprite* m_crosshair;                   // +0x30f0
-    unsigned int m_muzzleFlash;             // unsigned: BeginUpdate tests it with cmplwi (player_weapon_object)
+    CStaticObject* m_muzzleFlash;           // g_pStaticObjectMuzzleFlashPlayer for weapons that flash, else 0
     CVector3 m_offset;                      // +0x30f8
     float m_rotation[3];                    // +0x3108
     unsigned char unknown3114[4];
