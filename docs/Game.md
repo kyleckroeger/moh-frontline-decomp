@@ -331,7 +331,7 @@ has no code. A name in brackets is the original file's where it differs.
 | `memfree.cpp` | 1 | 336 | `0x8014f83c` | MEM\_free: frees a block, merging it with free neighbours on both sides, and when the block before it is in use moves the freed block's header down to just after that block's (aligned) data, then returns it to the class's free list. |
 | `resize.cpp` | 1 | 360 | `0x8014f98c` | MEM\_resize shrinks or grows a block in place (a size of -1 means as large as possible), absorbing a free block after it, moving the block's tail data to the new end, and splitting off the rest as a free block when it is large enough. |
 | `meminit.cpp` | 1 | 136 | `0x8014faf4` | MEM\_init: take the largest block the OS heap can give and make it the default memory class, freeing everything again at exit (MEM\_restore). |
-| `meminitadr.cpp` | 1 | 80 | `0x8014fb7c` | MEMCLASS\_create's parameter types are not established; the arguments are passed exactly as the original call passes them. |
+| `meminitadr.cpp` | 1 | 80 | `0x8014fb7c` | Functions: `MEM_initadr`. |
 | `memrestore.cpp` | 1 | 372 | `0x8014fbcc` | MEM\_restore (registered by MEM\_init as an exit handler): clear duplicate memclass entries, then remove every class from 62 down to 0 and give the OS-heap block behind it back. |
 | `memblock.cpp` | 1 | 44 | `0x8014fd40` | MEM\_initblock: write a block header ('BM', flags, size and the neighbour links) and return the block's total length. The name and tail-size arguments are not stored. |
 | `memlist.cpp` | 5 | 464 | `0x8014fd6c` | Free list of a REAL memory class: a circular list through the free blocks' list links, kept in address order, with the class's 'BS' sentinel (size 0x7fffffff) as head and tail. |

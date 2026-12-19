@@ -869,7 +869,7 @@ int SNDPLATFORM_packetplaycreate(int index, void* memory) {
 // for each channel clear the staging area, flush it and queue its DMA to the channel's ARAM buffer
 // (through a free DMA request slot), then set the AX sample-rate converter. The DMA helpers are
 // inferred.
-extern void (*MIXplayinitfn)(int, int, int, int, int, void*, int, int, int, int, int, int, int);
+extern void (*MIXplayinitfn)(int, int, int, void*, int, unsigned char*, int, int, int, int, int, int, int);
 extern void (*MIXplayfn)(int);
 
 extern "C" {
@@ -910,7 +910,7 @@ int SNDPLATFORM_packetplay(int player, int index, int timemult, int, int lowpass
     voice->channelCount = format->channels;
     if (voice->rendermode & 4) {
         for (i = 0; i < voice->channelCount; i++)
-            MIXplayinitfn(voice->channels[i] - sndgs.opts.dspVoices, voice->type, 0, 0, -1, data[i],
+            MIXplayinitfn(voice->channels[i] - sndgs.opts.dspVoices, voice->type, 0, 0, -1, (unsigned char*)data[i],
                           voice->channelCount, 0, -1, -1, 0, 0, i);
         SNDPLATFORM_setpitch(voice->channels[0]);
         SNDPLATFORM_set3dpos(voice->channels[0]);
@@ -1184,7 +1184,7 @@ int SNDPLATFORM_stop(int voice) {
 // holds it any more) and re-posts every slot of a request that has been pending for more than 200
 // ticks. The slot, posting and re-posting inline helpers are inferred. A slot's id is volatile: the
 // DMA callback frees the slot.
-void* SNDARAM_alloc(int);
+int SNDARAM_alloc(int);
 void SNDARAM_free(unsigned int);
 
 /* inferred: posts a transfer, in a new slot when slot is -1 */
@@ -1218,7 +1218,7 @@ void* SNDPLATFORM_memalloc(int, int size) {
     size = (size + 31) & ~31;
     if (sndgs.hooks.memalloc)
         return sndgs.hooks.memalloc(size);
-    return SNDARAM_alloc(size);
+    return (void*)SNDARAM_alloc(size);
 }
 
 int SNDPLATFORM_memfree(int, unsigned int memory) {

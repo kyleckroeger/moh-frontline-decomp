@@ -10,7 +10,7 @@ int OSSetCurrentHeap(int);
 void MEM_init(void);
 void* MEM_alloc(const char*, unsigned long, int);
 int MEM_free(void*);
-extern unsigned int memclass[64];
+extern struct MEMCLASS* memclass[64];
 
 int iGC_OsMemory = 0x2000;
 }

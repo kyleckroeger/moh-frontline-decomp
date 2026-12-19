@@ -20,8 +20,8 @@ void SNDMEMI_init(void* memory, int size) {
     sndgs.pool->lowest = size - 15;
 }
 
-void SNDMEMI_restore() {
-    SNDMEM_gethighwater();
+int SNDMEMI_restore() {
+    return SNDMEM_gethighwater();
 }
 
 void* SNDMEMI_allocz(int size) {

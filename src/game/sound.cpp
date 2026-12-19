@@ -37,7 +37,7 @@ extern int (*SNDAEMS_removemodulebank)(int);
 extern int (*SNDAEMS_removesystem)(void);
 extern int (*SNDAEMS_asyncloadmodulebank)(char*, int, char*, int, void*, int, void* (*)(int));
 extern int (*SNDAEMS_addsystem)(void*);
-extern int (*SNDAEMS_addmodulebank)(void*, char*, int, void (*)(void*, int, int));
+extern int (*SNDAEMS_addmodulebank)(void*, char*, int, void* (*)(void*, int, int));
 int SNDAEMS_asyncloadmodulebankdone(void);
 void SNDAEMS_streaminit(void*, int, int);
 void SNDAEMS_streamrestore(void);
@@ -185,7 +185,7 @@ static void msg(char*, ...);
 static void err(char*, ...);
 static void fail(char*, ...);
 static void _userdata_client(SNDUSERDATACBINFO*);
-static void aems_BankAlloc(void*, int, int);
+static void* aems_BankAlloc(void*, int, int);
 static int BeginEvent(int*);
 static void CalcDistanceAndAzimuth(unsigned short*, unsigned short*, CVector3, const CPlayerObject*);
 static void LoadMusicTrack(char*, char*);
@@ -547,8 +547,8 @@ void* AEMSOneShotMalloc(int size) {
     return block;
 }
 
-static void aems_BankAlloc(void*, int size, int) {
-    gAEMSBank[gAEMSBankCount] = DWI_allocalign("AEMS Bank", size, 16, 1024);
+static void* aems_BankAlloc(void*, int size, int) {
+    return gAEMSBank[gAEMSBankCount] = DWI_allocalign("AEMS Bank", size, 16, 1024);
 }
 
 static void aems_Init(char* path, char* system, char* bank, char* name, bool shell) {

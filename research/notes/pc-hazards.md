@@ -80,3 +80,7 @@ Users of the header: `ConfigGC.cpp`, `Moh2.cpp`, `Pause.cpp`, `ShellMenu.cpp`, `
 ## Functions whose result is read but which return nothing
 
 None. `CAnimObject::SetAnimationState` is declared `long` and returns the value the original leaves in r3 (decision (af)).
+Three more were found by the port's prototype check (`tools/proto_check.py` in moh-frontline-pc) and now return what the
+original leaves in r3, with the same bytes: `MEM_initadr` (meminitadr.cpp, read by `MEM_init` and `MallocInit.cpp`),
+`SNDMEMI_restore` (smemman.c, read by `SNDSYS_restore`) and `aems_BankAlloc` (sound.cpp, which `SNDAEMSI_addmodulebank`
+calls to move the bank and then uses the block it returns).
