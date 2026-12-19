@@ -2,6 +2,7 @@
 // replaces: PAD_update
 // replaces: rand
 // replaces: srand
+// replaces: cbForReadAsync
 //
 // Test harness, not game code. The parity trace: one file that the game's own compiler
 // links into the original (add_probes.py, for Dolphin) and that clang builds into the
@@ -17,6 +18,8 @@
 //   is the input probe's s_update N.
 // - rand and srand: MSL's own (src/prime/runtime/rand.c), with the state kept where the
 //   trace can read it (the original's `next` is file-local) and a count of draws.
+// - cbForReadAsync (src/dolsdk2001/dvd/dvdfs.c): the end of every DVDReadAsyncPrio, which
+//   it logs (a D line) before calling the reader's callback as the original does.
 // The port calls ParityTraceUpdate after its own iPAD_update, with its own count, and
 // keeps rand's state itself (pc/parity.h).
 //
@@ -26,6 +29,11 @@
 //   PT u S ...  the game every EVERY updates: shell, level, random generators, objectives
 //   PT u P ...  the player then: position, view, velocity, health, flags, weapon, ammunition
 //   PT u A ...  each AI object then, in the global list's order
+//   PT u D ...  a disc read has ended (DVDReadAsyncPrio's callback is about to run): n counts
+//               them from boot, vi is the retraces since this update's pad read. Disc reads
+//               take emulated time in Dolphin and none in the port's lockstep, and the game
+//               keeps updating while it waits for some (a level's world, streams, movies), so
+//               the port replays these times (--dvd-schedule) to update in step with Dolphin.
 //   PT u E ...  an event, the update it happens: the shell on or off, the game state's
 //               bits (2: menus, 4: playing, 1: ending the level, 8: quit), the level,
 //               the player appearing, dying and respawning, health, weapon, objectives,
@@ -45,9 +53,12 @@
 #include "game/CAITankObject.h"
 #include "game/CShellMenu.h"
 #include "game/ObjectiveList.h"
+#include "game/CScreen.h"
 
 extern "C" {
 int sprintf(char*, const char*, ...);
+int OSDisableInterrupts(void);
+int OSRestoreInterrupts(int);
 #ifdef TARGET_PC
 void pcParityTrace(const char*, ...);
 int pcParityRandState(unsigned int* next, unsigned int* draws);
@@ -59,10 +70,13 @@ void srand(unsigned int);
 #endif
 void ParityTraceSetEvery(unsigned int every);
 void ParityTraceUpdate(unsigned int update);
+void ParityTraceDvd(unsigned int update);
+unsigned int ParityTraceVsyncsSincePad(void);
 }
 
 void iPAD_update(void);
 extern CScene g_scene;
+extern CScreenFieldMode g_screen;
 extern unsigned int g_uiGameState;
 extern unsigned int seed[6];  // src/ea/random.cpp: the game's own generator (unsigned long there; 32 bits on both)
 extern int g_player_checkpoint;
@@ -79,6 +93,8 @@ extern PtPadView gPadStatus[];
 // Every name here is new to the game: add_probes.py resolves a name the original also has
 // to the original's.
 static unsigned int s_ptEvery = 30;
+static unsigned int s_ptPadVsyncs;  // the retrace count at the last pad read
+static unsigned int s_ptDvdReads;   // disc reads ended since boot
 
 static void PtOut(const char* line) {
 #ifdef TARGET_PC
@@ -107,6 +123,19 @@ extern "C" int rand(void) {
 
 extern "C" void srand(unsigned int value) {
     s_ptRandNext = value;
+}
+
+// Only the callback of DVDFileInfo (dolphin/dvd.h), which starts with its command block.
+struct PtDvdFileInfo {
+    unsigned char cb[0x38];
+    void (*callback)(long result, PtDvdFileInfo* fileInfo);
+};
+
+extern "C" void cbForReadAsync(long result, void* block) {
+    PtDvdFileInfo* fileInfo = (PtDvdFileInfo*)block;
+    ParityTraceDvd(s_ptUpdate);
+    if (fileInfo->callback)
+        fileInfo->callback(result, fileInfo);
 }
 #endif
 
@@ -304,8 +333,51 @@ extern "C" void ParityTraceSetEvery(unsigned int every) {
     s_ptEvery = every ? every : 30;
 }
 
+// The disc reads' ends, kept until the next pad read prints them: they come in an
+// interrupt, where printing could cut into another line.
+struct PtDvdEnd {
+    unsigned int update;
+    unsigned int vi;
+};
+static PtDvdEnd s_ptDvdEnds[512];
+static unsigned int s_ptDvdKept;
+static unsigned int s_ptDvdLost;
+
+extern "C" void ParityTraceDvd(unsigned int update) {
+    if (s_ptDvdKept < sizeof(s_ptDvdEnds) / sizeof(s_ptDvdEnds[0])) {
+        s_ptDvdEnds[s_ptDvdKept].update = update;
+        s_ptDvdEnds[s_ptDvdKept].vi = ParityTraceVsyncsSincePad();
+        s_ptDvdKept++;
+    } else {
+        s_ptDvdLost++;
+    }
+}
+
+static void PtDvdFlush(char* buffer) {
+    int enabled = OSDisableInterrupts();
+    for (unsigned int i = 0; i < s_ptDvdKept; i++) {
+        sprintf(buffer, "PT %u D n=%u vi=%u\n", s_ptDvdEnds[i].update, s_ptDvdReads, s_ptDvdEnds[i].vi);
+        PtOut(buffer);
+        s_ptDvdReads++;
+    }
+    if (s_ptDvdLost) {
+        sprintf(buffer, "PT %u D lost=%u\n", s_ptDvdEnds[s_ptDvdKept - 1].update, s_ptDvdLost);
+        PtOut(buffer);
+        s_ptDvdReads += s_ptDvdLost;
+    }
+    s_ptDvdKept = 0;
+    s_ptDvdLost = 0;
+    OSRestoreInterrupts(enabled);
+}
+
+extern "C" unsigned int ParityTraceVsyncsSincePad(void) {
+    return (unsigned int)g_screen.GetVSyncs() - s_ptPadVsyncs;
+}
+
 extern "C" void ParityTraceUpdate(unsigned int update) {
     char buffer[320];
+    PtDvdFlush(buffer);
+    s_ptPadVsyncs = (unsigned int)g_screen.GetVSyncs();
     PtEvents(buffer, update);
     if (update % s_ptEvery == 0)
         PtState(buffer, update);
