@@ -108,8 +108,8 @@ int AnimStTransPreCheck(void*, void*, unsigned short);
 long AnimStStartState(void*, void*, void*, unsigned short, void*, void*, float);
 void AnimChanInitChannels(void*, void*);
 void AnimStInitStructure(void*);
-void AnimStProcess(void*, void*, void*, void*);
-void AnimChanProcess(float, void*, void*, void*);
+void AnimStProcess(void*, void*, void*, void*, float);
+void AnimChanProcess(void*, void*, void*, float);
 void* AnimMotCreateWeightList(void*, void*, void*);
 }
 
@@ -170,8 +170,8 @@ int CAnimated::FinishAnimationState(unsigned short state) {
 }
 
 void CAnimated::UpdateAnimation(float time) {
-    AnimStProcess(&m_stateMachine, &m_header, m_channels, this);
-    AnimChanProcess(time, &m_header, m_channels, this);
+    AnimStProcess(&m_stateMachine, &m_header, m_channels, this, time);
+    AnimChanProcess(&m_header, m_channels, this, time);
     m_weightList = AnimMotCreateWeightList(&m_header, m_channels, &m_stateMachine);
 }
 

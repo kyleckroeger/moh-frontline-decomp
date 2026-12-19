@@ -86,7 +86,7 @@ extern "C" int AnimChanStartAnim(AnimObjHdr_t*, AnimChannel_t*, void*, unsigned 
 extern "C" void* AnimStGetStateUserMemory(AnimStInfo_t*, unsigned short);
 extern "C" void AnimStSetStateFlags(AnimStInfo_t*, unsigned short, int);
 extern "C" unsigned short AnimStGetCurrentState(AnimStInfo_t*);
-extern "C" void AnimWgtSet(void*, int, int, float, float);
+extern "C" void AnimWgtSet(AnimWgtInfo_t*, float, float, int, void*);
 void _find_aim_blend_values(float, float, float*);
 
 #define X(a) (a).d.v[0]
@@ -764,8 +764,8 @@ int CAnimCallbacks::floco_cb(AnimFileStateAnimList_t* list, unsigned short state
             w1 = (speed - low) / (high - low);
             w0 = 1.0f - w1;
         }
-        AnimWgtSet(&channel[memory->channel0].weight, 0, 0, w0, w0);
-        AnimWgtSet(&channel[memory->channel1].weight, 0, 0, w1, w1);
+        AnimWgtSet(&channel[memory->channel0].weight, w0, w0, 0, 0);
+        AnimWgtSet(&channel[memory->channel1].weight, w1, w1, 0, 0);
         memory->speed0 = 1.0f + w0;
         memory->speed1 = 0.5f * w1 + 0.5f;
         animated->SetAnimSpeed(memory->channel0, memory->speed0);
@@ -892,7 +892,7 @@ float a = 0.017453 * pitch;
                 float scale = 1.0f / (tanHalf * d);
                 _find_aim_blend_values(scale * (horizontal - 0.2f), scale * (vertical - 1.15f), weights);
                 for (i = 0, v = weights; i < 5; i++, v++) {
-                    AnimWgtSet(&channel[memory->slots[i].channel].weight, 0, 0, *v, *v);
+                    AnimWgtSet(&channel[memory->slots[i].channel].weight, *v, *v, 0, 0);
                     memory->slots[i].weight = *v;
                 }
             }

@@ -210,7 +210,7 @@ inline unsigned short _AnimStGetUnusedStateID(AnimStInfo_t* owner) {
     return id;
 }
 
-extern "C" int AnimStStartState(AnimStInfo_t* owner, AnimObjHdr_t* object, AnimChannel_t* channel, unsigned short state, void* user, unsigned long extra, float blend) {
+extern "C" int AnimStStartState(AnimStInfo_t* owner, AnimObjHdr_t* object, AnimChannel_t* channel, unsigned short state, void* user, void* extra, float blend) {
     unsigned short current = AnimStGetCurrentState(owner);
     for (int i = 0; i < 4; i++) {
         if (owner->states[i].status == 3) {
@@ -257,7 +257,7 @@ extern "C" int AnimStStartState(AnimStInfo_t* owner, AnimObjHdr_t* object, AnimC
     owner->states[index].status = 3;
     owner->states[index].delay = 0.0f;
     AnimWgtSetLinear(&owner->states[index].weight, 0.0f, blend, 10);
-    _AnimStCallStateCallback(state, object, channel, user, 0, (void*)extra, 1.0f);
+    _AnimStCallStateCallback(state, object, channel, user, 0, extra, 1.0f);
     _AnimTranDoTransition(owner, object, channel, state, current, 2, user);
     return 0;
 }
