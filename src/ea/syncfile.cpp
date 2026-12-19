@@ -19,16 +19,16 @@ struct SyncIO {
 
 extern "C" {
 int FILESYS_completeop(int);
-int FILESYS_callbackop(int, void (*)(int, int, void*));
+void FILESYS_callbackop(int, void (*)(int, int, void*));
 int FILESYS_waitop(int);
 int FILESYS_opstatus(int);
-int FILESYS_open(const char*, int, int, int);
+int FILESYS_open(const char*, int, int, void*);
 int FILESYS_read(int, int, void*, int, int, void*);
-int FILESYS_close(int, int, int);
-int FILESYS_size(int, int, int);
-int FILESYS_addbig(const char*, int, int, int);
-int FILESYS_delbig(const char*, int, int);
-int FILESYS_exists(const char*, int, int);
+int FILESYS_close(int, int, void*);
+int FILESYS_size(int, int, void*);
+int FILESYS_addbig(const char*, int, int, void*);
+int FILESYS_delbig(int, int, void*);
+int FILESYS_exists(const char*, int, void*);
 }
 
 static void synccallback(int op, int status, void* data) {
@@ -138,9 +138,9 @@ extern "C" bool FILESYS_addbigsync(const char* name, int mode, int priority, int
     return result;
 }
 
-extern "C" bool FILESYS_delbigsync(const char* name, int priority) {
+extern "C" bool FILESYS_delbigsync(int handle, int priority) {
     bool result = false;
-    int op = FILESYS_delbig(name, priority, 0);
+    int op = FILESYS_delbig(handle, priority, 0);
 
     if (op) {
         FILESYS_waitop(op);

@@ -47,7 +47,7 @@
 #include "game/FILESYS.h"
 
 extern "C" {
-bool THREAD_iscurrent(int);
+bool THREAD_iscurrent(struct OSThread*);
 void SYNCTASK_run(int);
 void THREAD_yield(int);
 char* strncpy(char*, const char*, unsigned long);
@@ -583,7 +583,7 @@ extern "C" int FILESYS_delbig(HANDLE_def* handle, int priority, void* callbackDa
     return op->id.value;
 }
 
-extern "C" int FILESYS_atomic(int (*function)(int, int), int, int a, int b) {
+extern "C" int FILESYS_atomic(int (*function)(int, void*), int, int a, void* b) {
     int result;
     int saved = gFileDevice.maxPriority;
 

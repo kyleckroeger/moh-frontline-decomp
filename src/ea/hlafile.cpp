@@ -22,7 +22,7 @@ void MUTEX_lock(void*);
 void MUTEX_unlock(void*);
 void MUTEX_destroy(void*);
 void MUTEX_create(void*);
-bool THREAD_iscurrent(int);
+bool THREAD_iscurrent(struct OSThread*);
 void SYNCTASK_run(int);
 void THREAD_yield(int);
 int FILESYS_open(const char*, int, int, void*);

@@ -59,12 +59,12 @@ void PlayBackgroundImpactSound(CBullet*, int);
 void MakeNoise(void*, CAIFilterObject*, const CVector3&, int, float, bool, int);
 
 extern "C" {
-int FILESYS_opensync(const char*, int, int, int*);
-int FILESYS_closesync(int, int);
+bool FILESYS_opensync(const char*, int, int, int*);
+bool FILESYS_closesync(int, int);
 int ASYNCFILE_cancel(int);
 int ASYNCFILE_read(int, int, void*, int);
 int ASYNCFILE_getstatus(int);
-int ASYNCFILE_release(int, int*, int*);
+int ASYNCFILE_release(int, void**, int*);
 }
 
 
@@ -390,8 +390,8 @@ void CWorldObject::ServiceDataStreamer(float dt) {
         case 7:
             if (ASYNCFILE_getstatus(request->m_data.m_async) == 1) {
                 int got = 0;
-                int status = 0;
-                ASYNCFILE_release(request->m_data.m_async, &status, &got);
+                void* buffer = 0;
+                ASYNCFILE_release(request->m_data.m_async, &buffer, &got);
                 request->m_data.m_cursor += got;
                 request->m_data.m_offset += got;
                 m_progress += (float)got / (float)((LoadedHeaderView*)request->m_data.m_cdb)->size;

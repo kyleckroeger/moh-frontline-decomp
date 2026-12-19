@@ -104,7 +104,7 @@ void MEM_copy(void*, const void*, int);
 void MEM_clear(void*, int);
 void MUTEX_create(void*);
 void MUTEX_destroy(void*);
-bool THREAD_iscurrent(int);
+bool THREAD_iscurrent(struct OSThread*);
 void SYNCTASK_run(int);
 void THREAD_yield(int);
 bool FILESYS_closesync(int, int);

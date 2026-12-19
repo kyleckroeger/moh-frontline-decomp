@@ -343,7 +343,7 @@ void SNDBANKI_asyncservice(void) {
     }
 }
 
-extern "C" int FILESYS_open(const char*, int, int, int);
+extern "C" int FILESYS_open(const char*, int, int, void*);
 void iSNDserveraddclient(void (*)(void));
 
 extern "C" int SNDBANK_asyncload(const char* name, int offset, void* memory, int size, void* (*alloc)(int)) {
