@@ -94,7 +94,8 @@ EmulationSpeed = 0.00000000
 # Frame buffer copies go to main memory, where clock_probe.cpp hashes them.
 GFX_SETTINGS = {"Hacks": {"XFBToTextureEnable": "False"}}
 # Functions the test probes replace: never restored by bisect or control.
-PROBES = ["iPAD_update__Fv", "Wait__7CScreenFv", "MathFunSRandom__FUi", "mallocinit"]
+PROBES = ["iPAD_update__Fv", "Wait__7CScreenFv", "MathFunSRandom__FUi", "mallocinit",
+          "PAD_update", "rand", "srand"]  # the last three: parity_trace.cpp
 
 
 def winpath(path):

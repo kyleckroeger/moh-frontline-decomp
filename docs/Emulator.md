@@ -83,6 +83,28 @@ Link these probes into both images (`add_probes.py FILE...` or `pure_link.py --p
 - The input probe logs a `TRACE` line every 30 updates: pad, player position and direction, weapon, ammunition and a hash
   of the player object.
 
+### The parity trace: comparing with the PC port
+
+`research/probes/parity_trace.cpp` prints the game's state in a form the PC port (`moh-frontline-pc`) prints too: the
+port compiles the same file with clang and writes the same lines to a file (`--trace`), so the original in Dolphin and
+the port can be compared update by update. It reads named members through the headers, not offsets. Every 30
+updates it prints the pad, the shell and level, the game's random generator (a hash of `seed`) and MSL's `rand` state
+and draw count, the objectives, the player (position, view, velocity, health, flags, weapon, every weapon's clip and
+reserve) and every AI object (kind, team, position, health, flags, target); and it prints events the update they
+happen: the shell, the game-state bits, the level, the player appearing, dying and respawning, health, weapon,
+objectives, the buddies' checkpoint, the level's end. Floats are printed as their bits. It replaces `PAD_update`, to
+run after the input probe's `iPAD_update`, and `rand` and `srand` with MSL's own, to keep their state readable.
+
+```sh
+python3 research/tools/input_script.py research/movies/route_1_2.txt build/parity/route_1_2.cpp
+python3 research/tools/add_probes.py build/parity/route_1_2.cpp research/probes/clock_probe.cpp \
+    research/probes/arena_probe.cpp research/probes/levels/level_1_2.cpp research/probes/parity_trace.cpp \
+    --output build/parity/route_1_2.elf
+python3 research/tools/dolphin_boot.py run --work WORK build/parity/route_1_2.elf --secs 480 --tag route_1_2_a
+```
+
+The `PT` lines in `WORK/route_1_2_a.log` then compare with the port's trace (`tools/trace_compare.py` in the port).
+
 For an image from `add_probes.py`, the **control** is the same ELF with every replaced function except the probes
 switched back to the original (`dolphin_boot.py control`, with `--keep` for a probe it does not know), so the memory layout is the same in both. Then:
 
