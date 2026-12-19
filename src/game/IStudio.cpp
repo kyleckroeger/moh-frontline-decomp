@@ -29,7 +29,7 @@ int DummyPluginProcessFnc(void*, unsigned long, unsigned long, UISParam_t*, UISP
 
 extern "C" {
 int UISSetScreenActive(UISInfo_t*, unsigned short, unsigned short);
-int UISLoadScreen(UISInfo_t*, unsigned short, unsigned short, int, int);
+int UISLoadScreen(UISInfo_t*, unsigned short, unsigned short, unsigned char, UISParam_t*);
 void UISIdleProcess(UISInfo_t*, unsigned long);
 void UISDrawObjects(UISInfo_t*, unsigned long);
 void UISShutdown(UISInfo_t*);
@@ -43,7 +43,7 @@ void UISRegisterMessageFnc(UISInfo_t*,
 void UISRegisterPluginFnc(UISInfo_t*, int, int (*)(void*, unsigned long, unsigned long, UISParam_t*, UISParam_t*));
 void* memset(void*, int, unsigned long);
 void MEM_free(void*);
-int UISProcessEvent(UISInfo_t*, unsigned long, int, int, float*, int);
+void UISProcessEvent(UISInfo_t*, long, unsigned long, unsigned long, float*, unsigned char); // params: UISParam_t* (a float here)
 }
 
 #include "game/CInputManager.h"

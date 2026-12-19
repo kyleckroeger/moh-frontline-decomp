@@ -341,7 +341,7 @@
     "src/game/ConfigGC.cpp": "ae3933a6cdd2dba6de2e06fa976538c4a59a73595167c2490dd9240eb3cd8913",
     "src/game/CoverPoint.cpp": "1e792a73c678462c8c6f2871c0c50ad7571d18ca4ab55d2a1c01dfaf1e458c6a",
     "src/game/GameMessage.cpp": "af8a8a3daaf337758ac79c100e8c5568d4375a9196e8591b38e0f2e093d8b4a6",
-    "src/game/IStudio.cpp": "6ec3098639d75ea22635c86788b8f47a3c4f9663c042554e88928809bc1a6c1b",
+    "src/game/IStudio.cpp": "5a62bf01fe054986a957170e3d374ac86b22d41536f7a91cc48bd074203906ac",
     "src/game/IStudioFuncs.cpp": "87c50c819c97a1d3a46f28467a153e1c1fee39ec8950b54e1817c3f4d4dcb4ba",
     "src/game/LinkedList.cpp": "e52e8269cdf158f9defeb9ab51ee663d4c60aa1171e5ee40c9de4ad14dfa880a",
     "src/game/MallocInit.cpp": "ba35f4c9ac530c717f81930ab9aa3a203ea81844e4776914ae6b51acf4188a74",
