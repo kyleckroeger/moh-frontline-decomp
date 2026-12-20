@@ -112,6 +112,20 @@ retraces since that update's pad read), from `cbForReadAsync`. Reads take emulat
 updating while it waits for some (a level's world, movies, streams), so the port replays these ends
 (`--dvd-schedule`) to make as many updates as the original does while it loads.
 
+Two optional parts are compiled in with `add_probes.py --define`, which puts `#define NAME[=VALUE]` at the top of
+each probe file (`--include DIR` adds a header folder). The default image is byte-identical without them.
+
+- `--define PT_PICTURES=U,U,...` prints the frame buffer after each of those updates, at the next pad read: the half of
+  `g_screen`'s double buffer the video interface shows, as the YUYV words it scans out (`PIC U begin WxH`, then
+  `PIX U OFFSET WORDS` in 64-word chunks, `=WORD` for a chunk of one value, then `PIC U end hash=H`). A picture costs
+  Dolphin about 30 retraces (a `SLIP` line), so the port replays that run's own log as its schedule.
+- `--define PT_SOUND --include include/dolsdk2001` prints a line for each of EA's sound voices whenever what it plays
+  changes: `PT u N v=VOICE st=STATE h=HANDLE patch= bank= rm= type= rate= pitch= vol= dry= az= fx=`, and for a voice
+  the DSP plays, its AX voice: `ax=STATE ratio= mix=L,R,S,AL,AR,AS ve=VOLUME`. The port prints the same with
+  `--trace-sound`.
+
+The port's `tools/picture_check.py` and `tools/sound_check.py` build these images, run them and compare.
+
 For an image from `add_probes.py`, the **control** is the same ELF with every replaced function except the probes
 switched back to the original (`dolphin_boot.py control`, with `--keep` for a probe it does not know), so the memory layout is the same in both. Then:
 

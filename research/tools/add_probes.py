@@ -6,7 +6,7 @@ against the original image, its code and data go into a new load segment where t
 used to start, and the first instruction of each function it replaces becomes a branch to
 the new one. Everything else stays original.
 
-    add_probes.py FILE... [--output ELF]    (default build/linked/Moh2RelGC_linked.elf)
+    add_probes.py FILE... [--output ELF] [--define NAME=VALUE] [--include DIR]   (default build/linked/Moh2RelGC_linked.elf)
     add_probes.py --coverage FILE...        log "COVER name" when a replaced function first runs
 
 A file names the functions it replaces with lines "// replaces: MANGLED_NAME", and its compiler
@@ -188,8 +188,9 @@ def apply_relocs(unit, wanted, orig):
     return unresolved
 
 
-def compile_probe(path, text, settings, work):
+def compile_probe(path, text, settings, work, include=()):
     template = dict(json.load(open(ROOT / settings)))
+    template["include_dirs"] = list(template.get("include_dirs", [])) + list(include)
     # With pooling on, neighbouring globals are reached from a section anchor plus fixed
     # offsets, which would leave the probe using a private copy instead of the original's.
     template["compiler_flags"] = list(template["compiler_flags"]) + ["-sdata", "0", "-sdata2", "0", "-pool", "off"]
@@ -203,7 +204,12 @@ def main():
     ap.add_argument("--coverage", action="store_true",
                     help="enter each replaced function through a stub that logs 'COVER name' with OSReport on its first call")
     ap.add_argument("--output", default="build/linked/Moh2RelGC_linked.elf")
+    ap.add_argument("--define", action="append", default=[], metavar="NAME[=VALUE]",
+                    help="#define NAME VALUE in every file (after its first line), e.g. PT_PICTURES=100,200")
+    ap.add_argument("--include", action="append", default=[], metavar="DIR",
+                    help="another include directory for every file, after its settings' (relative to the repository)")
     args = ap.parse_args()
+    defines = "".join("#define %s %s\n" % tuple((d.split("=", 1) + ["1"])[:2]) for d in args.define)
     files = [Path(f).resolve() for f in args.files]
     os.chdir(ROOT)
     original = Path(fast.ELF).read_bytes()
@@ -216,13 +222,15 @@ def main():
     for path in files:
         text = path.read_text()
         first = text.splitlines()[0]
+        if defines:
+            text = first + "\n" + defines + text[len(first) + 1:]
         settings = first.split("settings:")[1].strip() if "settings:" in first else "config/GMFE69/ipad.json"
         wanted = set(re.findall(r"^//\s*replaces:\s*(\S+)", text, re.M))
         if not wanted or wanted - sizes.keys():
             raise SystemExit(f"{path}: no '// replaces:' line" if not wanted else
                              f"{path}: not in the original: {' '.join(sorted(wanted - sizes.keys()))}")
         with tempfile.TemporaryDirectory() as work:
-            obj, log = compile_probe(path, text, settings, work)
+            obj, log = compile_probe(path, text, settings, work, args.include)
             if not obj:
                 raise SystemExit(f"{path} does not compile:\n{log}")
             while (arena + len(blob)) % 32:

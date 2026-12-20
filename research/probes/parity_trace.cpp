@@ -34,6 +34,9 @@
 //               take emulated time in Dolphin and none in the port's lockstep, and the game
 //               keeps updating while it waits for some (a level's world, streams, movies), so
 //               the port replays these times (--dvd-schedule) to update in step with Dolphin.
+//   PT u N ...  sound (PT_SOUND on the GameCube, --trace-sound in the port): each voice of the sound
+//               system whose state changed since the last update: its state, sound, pitch, volume and
+//               pan as the game set them, and for a DSP voice its AX voice as the DSP is told
 //   PT u E ...  an event, the update it happens: the shell on or off, the game state's
 //               bits (2: menus, 4: playing, 1: ending the level, 8: quit), the level,
 //               the player appearing, dying and respawning, health, weapon, objectives,
@@ -54,6 +57,11 @@
 #include "game/CShellMenu.h"
 #include "game/ObjectiveList.h"
 #include "game/CScreen.h"
+#if defined(TARGET_PC) || defined(PT_SOUND)
+#include "game/SNDSystem.h"
+#include "game/SNDDriver.h"
+#include <dolphin/ax.h>
+#endif
 
 extern "C" {
 int sprintf(char*, const char*, ...);
@@ -63,12 +71,15 @@ int OSRestoreInterrupts(int);
 void pcParityTrace(const char*, ...);
 int pcParityRandState(unsigned int* next, unsigned int* draws);
 #else
+#ifndef PT_SOUND  // there dolphin/os.h has declared it (as the 2001 SDK does, with char*)
 void OSReport(const char*, ...);
+#endif
 void PAD_update(void);
 int rand(void);
 void srand(unsigned int);
 #endif
 void ParityTraceSetEvery(unsigned int every);
+void ParityTraceSetSound(int on);
 void ParityTraceUpdate(unsigned int update);
 void ParityTraceDvd(unsigned int update);
 unsigned int ParityTraceVsyncsSincePad(void);
@@ -109,7 +120,67 @@ static unsigned int s_ptUpdate;
 static unsigned int s_ptRandNext = 1;
 static unsigned int s_ptRandDraws;
 
+#ifdef PT_PICTURES
+// Pictures (built with add_probes.py --define PT_PICTURES=U,U,...): at the pad read after each
+// listed update U, the frame the game last copied out, which the player sees then. Flip copies
+// the frame to m_copyBuffer and Wait then switches m_copyBuffer to the other buffer, so the
+// picture is in the other one, as YUYV words (Dolphin writes it to memory with "Store XFB Copies
+// to Texture Only" off). Printed as "PIC U begin WxH", 64-word chunks "PIX U offset hex" (or
+// "=word" for a chunk of one word repeated) and "PIC U end hash=H". The port's --picture-updates
+// dumps the same frames.
+static const unsigned int s_ptPictures[] = {PT_PICTURES};
+
+static void PtPicture(unsigned int update) {
+    unsigned int i;
+    for (i = 0; i < sizeof(s_ptPictures) / sizeof(s_ptPictures[0]); i++) {
+        if (s_ptPictures[i] == update)
+            break;
+    }
+    if (i == sizeof(s_ptPictures) / sizeof(s_ptPictures[0]) || !g_screen.m_copyBuffer)
+        return;
+    const unsigned int* xfb = (const unsigned int*)(g_screen.m_copyBuffer == g_screen.m_frameBuffer0
+                                                        ? g_screen.m_frameBuffer1
+                                                        : g_screen.m_frameBuffer0);
+    int width = g_screen.m_mode->fbWidth;
+    int height = g_screen.m_mode->xfbHeight;
+    int words = ((width + 15) & ~15) * height / 2;
+    static const char hex[] = "0123456789abcdef";
+    char line[600];
+    sprintf(line, "PIC %u begin %dx%d\n", update, width, height);
+    OSReport("%s", line);
+    unsigned int h = 2166136261u;
+    for (int at = 0; at < words; at += 64) {
+        int n = words - at < 64 ? words - at : 64;
+        int same = 1;
+        for (int k = 0; k < n; k++) {
+            h = (h ^ xfb[at + k]) * 16777619u;
+            if (xfb[at + k] != xfb[at])
+                same = 0;
+        }
+        int c = sprintf(line, "PIX %u %d ", update, at);
+        if (same) {
+            sprintf(line + c, "=%08x\n", xfb[at]);
+        } else {
+            for (int k = 0; k < n; k++) {
+                unsigned int w = xfb[at + k];
+                for (int b = 28; b >= 0; b -= 4)
+                    line[c++] = hex[(w >> b) & 15];
+            }
+            line[c++] = '\n';
+            line[c] = 0;
+        }
+        OSReport("%s", line);
+    }
+    sprintf(line, "PIC %u end hash=%08x\n", update, h);
+    OSReport("%s", line);
+}
+#endif
+
 extern "C" void PAD_update(void) {
+#ifdef PT_PICTURES
+    if (s_ptUpdate > 0)
+        PtPicture(s_ptUpdate - 1);
+#endif
     iPAD_update();
     ParityTraceUpdate(s_ptUpdate);
     s_ptUpdate++;
@@ -329,6 +400,76 @@ static void PtState(char* buffer, unsigned int update) {
     }
 }
 
+#if defined(TARGET_PC) || defined(PT_SOUND)
+// Sound: a line per voice of the sound system (sndgs.voices, EA's layer over AX) whenever what it plays
+// changed since the last update. The game's side: the state (0 free, 1 playing, 2 finished in a patch still
+// playing), the sound's handle, patch and bank, how it is rendered (0x200: a DSP voice, 4: EA's software
+// mixer), the sample's rate and format, the resulting pitch (4096 is 1.0), volume, dry level, azimuth (pan)
+// and effect send. For a DSP voice, what its AX voice tells the DSP: the state (which the DSP clears when a
+// sample ends), the source ratio, the mix (left, right, surround, effect bus A left, right, surround) and
+// the volume envelope's current level (which the DSP moves).
+#ifdef TARGET_PC
+static int s_ptSound;
+#else
+static int s_ptSound = 1;
+#endif
+static unsigned int s_ptSoundSeen[128];
+
+static unsigned int PtHashText(const char* text) {
+    unsigned int h = 2166136261u;
+    for (; *text; text++)
+        h = (h ^ (unsigned char)*text) * 16777619u;
+    return h | 1;  // never 0, which is "not seen"
+}
+
+static void PtSound(char* buffer, unsigned int update) {
+    SNDVOICEVIEW* voices = sndgs.voices;
+    if (!voices)
+        return;
+    int count = sndgs.voiceCount;
+    if (count > 128)
+        count = 128;
+    for (int i = 0; i < count; i++) {
+        SNDVOICEVIEW* v = &voices[i];
+        int c;
+        if (v->state == 0) {
+            c = sprintf(buffer, "PT %u N v=%d st=0\n", update, i);
+        } else {
+            c = sprintf(buffer,
+                        "PT %u N v=%d st=%d h=0x%x patch=%d bank=%d rm=0x%x type=%u rate=%u pitch=%u vol=%d dry=%d "
+                        "az=%u fx=%d",
+                        update, i, v->state, v->handle, v->patch, v->bank, v->rendermode, v->type, v->rate,
+                        v->outPitch, v->outVolume, v->dryLevel, v->azimuth, v->fxVolume[0]);
+            _AXVPB* ax = i < 77 ? snddrv.voices[i].axvoice : 0;
+            if ((v->rendermode & 0x200) && ax) {
+                AXVPB* vpb = (AXVPB*)ax;
+                c += sprintf(buffer + c, " ax=%u ratio=0x%04x%04x mix=%x,%x,%x,%x,%x,%x ve=%x", vpb->pb.state,
+                             vpb->pb.src.ratioHi, vpb->pb.src.ratioLo, vpb->pb.mix.vL, vpb->pb.mix.vR,
+                             vpb->pb.mix.vS, vpb->pb.mix.vAuxAL, vpb->pb.mix.vAuxAR, vpb->pb.mix.vAuxAS,
+                             vpb->pb.ve.currentVolume);
+            }
+            buffer[c++] = '\n';
+            buffer[c] = 0;
+        }
+        // The update number is not part of what is compared.
+        const char* body = buffer;
+        while (*body && *body != 'N')
+            body++;
+        unsigned int h = PtHashText(body);
+        if (h != s_ptSoundSeen[i]) {
+            s_ptSoundSeen[i] = h;
+            PtOut(buffer);
+        }
+    }
+}
+#endif
+
+#ifdef TARGET_PC
+extern "C" void ParityTraceSetSound(int on) {
+    s_ptSound = on;
+}
+#endif
+
 extern "C" void ParityTraceSetEvery(unsigned int every) {
     s_ptEvery = every ? every : 30;
 }
@@ -379,6 +520,10 @@ extern "C" void ParityTraceUpdate(unsigned int update) {
     PtDvdFlush(buffer);
     s_ptPadVsyncs = (unsigned int)g_screen.GetVSyncs();
     PtEvents(buffer, update);
+#if defined(TARGET_PC) || defined(PT_SOUND)
+    if (s_ptSound)
+        PtSound(buffer, update);
+#endif
     if (update % s_ptEvery == 0)
         PtState(buffer, update);
 }
