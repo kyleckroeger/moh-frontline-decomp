@@ -28,6 +28,14 @@ Evidence:
 - The weak `CVector3::Length` (`Length__8CVector3CFv`, 0x8006c3a4) has three `fmuls` and two `fadds`. The same sum on
   locals in registers is two `fmadds`, for example `CPlayerObject::ConstrainVelocity`'s crease axis.
 - Small test files compiled with the original compiler (`GC/1.3.2`, the same flags) give the same pattern.
+- `CLine3::GetSquaredDistanceBetweenSegments` (`line.cpp`), the two parallel cases that end in `fT * (...)`: `fT` is a
+  reference parameter, stored and then loaded again, and the expression uses it twice. The outer product is `fmuls`
+  and then `fadds` in both: `fA00 + 2*fB0 + fC + fT * (fA11*fT + 2*(fA01 + fB1))` is
+  `fma(2, fB0, fA00) + fC`, `fma(fA11, fT, 2*(...))`, then a separate `fT * that` added on; and
+  `fC + fT * (2*fB1 + fA11*fT)` rounds `fA11*fT`, fuses `2*fB1` onto it and adds `fT * that` unfused. clang fused the
+  outer product, one rounding fewer: a capsule against a nearly vertical edge got a squared distance 1 ulp larger, which
+  chose another closest point and contact normal (`route_7_3` at update 5849, `route_1_4` and `route_2_2` too). The
+  port writes those products `pcMul`.
 - **The same source text can compile differently at two sites.** In `box.cpp`'s `Face`, the `fLSqr` sum of its first
   branch fuses, but the identical line in the second branch does not, because the second branch reuses those squares.
   So each site needs checking against the original's code.
