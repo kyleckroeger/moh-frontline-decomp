@@ -9,7 +9,8 @@ the new one. Everything else stays original.
     add_probes.py FILE... [--output ELF] [--define NAME=VALUE] [--include DIR]   (default build/linked/Moh2RelGC_linked.elf)
     add_probes.py --coverage FILE...        log "COVER name" when a replaced function first runs
 
-A file names the functions it replaces with lines "// replaces: MANGLED_NAME", and its compiler
+A file names the functions it replaces with lines "// replaces: MANGLED_NAME" (or "// replaces-if NAME:
+MANGLED_NAME", only when --define NAME is given), and its compiler
 settings with a first line "// settings: config/GMFE69/UNIT.json" (default: ipad.json). It may be
 one of research/probes/*.cpp, the output of input_script.py, or a changed copy of a game file:
 that is the way to test a change that alters a function's size without relinking the game.
@@ -226,6 +227,8 @@ def main():
             text = first + "\n" + defines + text[len(first) + 1:]
         settings = first.split("settings:")[1].strip() if "settings:" in first else "config/GMFE69/ipad.json"
         wanted = set(re.findall(r"^//\s*replaces:\s*(\S+)", text, re.M))
+        defined = {d.split("=", 1)[0] for d in args.define}
+        wanted |= {f for name, f in re.findall(r"^//\s*replaces-if\s+(\S+):\s*(\S+)", text, re.M) if name in defined}
         if not wanted or wanted - sizes.keys():
             raise SystemExit(f"{path}: no '// replaces:' line" if not wanted else
                              f"{path}: not in the original: {' '.join(sorted(wanted - sizes.keys()))}")
