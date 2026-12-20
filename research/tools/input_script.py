@@ -22,6 +22,8 @@ Script lines (times are pad updates, counted from boot; `#` starts a comment):
   stick X Y N [BUTTONS]    main stick at X,Y (-128..127, up is +Y) for N updates
   cstick X Y N [BUTTONS]   C stick
   trigger L|R N [BUTTONS]  press a trigger fully for N updates
+  pad N SX SY CX CY [BUTTONS]  the whole pad for N updates: main stick, C stick and buttons, the
+                           analog triggers following L and R (routes written by the PC port's bot)
 
 Buttons: LEFT RIGHT DOWN UP Z R L A B X Y START (the D-pad is LEFT/RIGHT/DOWN/UP).
 
@@ -89,6 +91,10 @@ def parse(text):
                     add(n, b, sx=x, sy=y)
                 else:
                     add(n, b, cx=x, cy=y)
+            elif op == "pad":
+                b = buttons(rest[5]) if len(rest) > 5 else 0
+                add(int(rest[0]), b, sx=int(rest[1]), sy=int(rest[2]), cx=int(rest[3]), cy=int(rest[4]),
+                    tl=255 if b & BUTTONS["L"] else 0, tr=255 if b & BUTTONS["R"] else 0)
             elif op == "trigger":
                 n = int(rest[1])
                 b = buttons(rest[2]) if len(rest) > 2 else 0
