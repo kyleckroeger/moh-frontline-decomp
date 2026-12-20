@@ -86,3 +86,14 @@ are in [`mwcc-fp-contract.md`](mwcc-fp-contract.md).
 ## Functions whose result is read but which return nothing
 
 None. `CAnimObject::SetAnimationState` is declared `long` and returns the value the original leaves in r3 (decision (af)).
+
+## Results that depend on what memory held before
+
+The original reads memory nobody wrote for this purpose, and scripts branch on it. A PC build that gives a natural value
+(0, or a cleared block) gets the other branch. Each was found with the parity trace.
+
+| Where | What | What the port needs |
+| --- | --- | --- |
+| `animemot.cpp`, `AnimFileRelocate` | The transitions share their data records, and each pointer to a record swaps it once more, so a record with an even number of pointers stays in the file's byte order and reads as a type that matches no case. Details in [`anim-transition-blobs.md`](anim-transition-blobs.md). | Its files are little-endian, so it swaps nothing; it swaps a record once for every pointer after the first. |
+| `bsbifunc.cpp`, `BIFunc_GetWayPointInfo`, info 4 | `result = *(int*)&flag` reads the word that holds the bool: 0x00 and three stale stack bytes, never 0 in Dolphin. Details in [`getwaypointinfo-stale-flag.md`](getwaypointinfo-stale-flag.md). | A nonzero constant of the same form. |
+| `explosion.cpp`, `CExplosion::Visit`; `bsutil.cpp`, `GetFreeElement` | The copy of an unhandled hit is the block just freed, and scripts read event blocks after the event. Details in [`explosion-event-block-reuse.md`](explosion-event-block-reuse.md). | The event blocks must not be cleared when handed out. |
