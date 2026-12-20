@@ -77,6 +77,12 @@ initialisers with a macro that packs r, g, b, a for the host, or have its `DrawP
 Users of the header: `ConfigGC.cpp`, `Moh2.cpp`, `Pause.cpp`, `ShellMenu.cpp`, `TibPolygon_process.cpp`, `UserInterface.cpp`,
 `player.cpp`, `player_weapon_object.cpp`, `pumhandler.cpp` and `sprite.cpp`.
 
+## Floating-point contraction
+
+MWCC and clang don't fuse the same multiply-adds under `-fp_contract on` / `-ffp-contract=on`. MWCC leaves a square of a
+value it loads in the same expression, and a product it reuses, unfused. The rule, the evidence and how to check a site
+are in [`mwcc-fp-contract.md`](mwcc-fp-contract.md).
+
 ## Functions whose result is read but which return nothing
 
 None. `CAnimObject::SetAnimationState` is declared `long` and returns the value the original leaves in r3 (decision (af)).
