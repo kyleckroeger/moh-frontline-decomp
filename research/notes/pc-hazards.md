@@ -108,3 +108,14 @@ in a way that matters on a 64-bit PC, which has to declare them as defined:
 | Where | What | Why it is kept, and what the port needs |
 | --- | --- | --- |
 | `Soldier_object.cpp`, `CSoldierObject::OnCollision` | Looks for a contact whose normal points up with `contact++`, not along `m_next`, so it walks through `collision.cpp`'s pool of 300 `g_aClsnContacts` from the first contact on, and past the pool's end if no later contact points up. | It is the original's code. On the GameCube what follows the pool is the same every run; on the PC it is different memory. The port stops at the pool's end (`contact < g_aClsnContacts + 300`), which gives the same answer whenever the original stays in the pool. |
+
+## Results that depend on what memory held before
+
+The original reads memory nobody wrote for this purpose, and scripts branch on it. A PC build that gives a natural value
+(0, or a cleared block) gets the other branch. Each was found with the parity trace.
+
+| Where | What | What the port needs |
+| --- | --- | --- |
+| `animemot.cpp`, `AnimFileRelocate` | The transitions share their data records, and each pointer to a record swaps it once more, so a record with an even number of pointers stays in the file's byte order and reads as a type that matches no case. Details in [`anim-transition-blobs.md`](anim-transition-blobs.md). | Its files are little-endian, so it swaps nothing; it swaps a record once for every pointer after the first. |
+| `bsbifunc.cpp`, `BIFunc_GetWayPointInfo`, info 4 | `result = *(int*)&flag` reads the word that holds the bool: 0x00 and three stale stack bytes, never 0 in Dolphin. Details in [`getwaypointinfo-stale-flag.md`](getwaypointinfo-stale-flag.md). | A nonzero constant of the same form. |
+| `explosion.cpp`, `CExplosion::Visit`; `bsutil.cpp`, `GetFreeElement` | The copy of an unhandled hit is the block just freed, and scripts read event blocks after the event. Details in [`explosion-event-block-reuse.md`](explosion-event-block-reuse.md). | The event blocks must not be cleared when handed out. |
