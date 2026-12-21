@@ -13,7 +13,8 @@ Then link it into a test image:
 
 Script lines (times are pad updates, counted from boot; `#` starts a comment):
 
-  trace N                  print the state trace every N updates (default 30)
+  trace N                  print the state trace every N updates (default 30), the input probe's TRACE
+                           lines and the parity trace's state lines (add_probes.py: PT_EVERY)
   pads N                   N controllers connected (default 1); 2-4 idle (multiplayer)
   at N                     move the cursor to update N
   wait N                   move the cursor forward N updates
@@ -123,7 +124,11 @@ def pads_of(text):
 
 def probe_source(steps, trace, real_pad=False, pads=1):
     rows = "\n".join("    {%d, 0x%x, %d, %d, %d, %d, %d, %d}," % s for s in steps)
-    block = (f"// SCRIPT BEGIN\nstatic const Step s_script[] = {{\n{rows}\n}};\n"
+    # The parity trace (parity_trace.cpp, linked beside this probe) prints its state lines every `trace N` updates
+    # too: add_probes.py gives every file this file's "// define:" lines. Left out at the default, 30, so those
+    # images stay as they were.
+    every = f"// define: PT_EVERY={trace}\n" if trace != 30 else ""
+    block = (f"// SCRIPT BEGIN\n{every}static const Step s_script[] = {{\n{rows}\n}};\n"
              f"static const unsigned int TRACE_EVERY = {trace};\n"
              f"static const int REAL_PAD = {int(real_pad)};\n"
              f"static const int PADS = {pads};\n// SCRIPT END")

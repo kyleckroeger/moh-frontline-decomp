@@ -10,7 +10,8 @@ the new one. Everything else stays original.
     add_probes.py --coverage FILE...        log "COVER name" when a replaced function first runs
 
 A file names the functions it replaces with lines "// replaces: MANGLED_NAME" (or "// replaces-if NAME:
-MANGLED_NAME", only when --define NAME is given), and its compiler
+MANGLED_NAME", only when --define NAME is given), defines it wants in every file with lines
+"// define: NAME[=VALUE]" (as --define), and its compiler
 settings with a first line "// settings: config/GMFE69/UNIT.json" (default: ipad.json). It may be
 one of research/probes/*.cpp, the output of input_script.py, or a changed copy of a game file:
 that is the way to test a change that alters a function's size without relinking the game.
@@ -210,6 +211,12 @@ def main():
     ap.add_argument("--include", action="append", default=[], metavar="DIR",
                     help="another include directory for every file, after its settings' (relative to the repository)")
     args = ap.parse_args()
+    # A file can ask for defines in every file with lines "// define: NAME[=VALUE]" (input_script.py's
+    # `trace N` gives the parity trace PT_EVERY=N).
+    for f in args.files:
+        for d in re.findall(r"^//\s*define:\s*(\S+)", Path(f).read_text(), re.M):
+            if d not in args.define:
+                args.define.append(d)
     defines = "".join("#define %s %s\n" % tuple((d.split("=", 1) + ["1"])[:2]) for d in args.define)
     files = [Path(f).resolve() for f in args.files]
     os.chdir(ROOT)
