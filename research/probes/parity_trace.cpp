@@ -142,9 +142,15 @@ struct PtPadView {
 };
 extern PtPadView gPadStatus[];
 
+// The state lines' interval: 30 updates, or the input script's `trace N` (input_script.py asks add_probes.py for
+// PT_EVERY=N); the port sets it with ParityTraceSetEvery.
+#ifndef PT_EVERY
+#define PT_EVERY 30
+#endif
+
 // Every name here is new to the game: add_probes.py resolves a name the original also has
 // to the original's.
-static unsigned int s_ptEvery = 30;
+static unsigned int s_ptEvery = PT_EVERY;
 static unsigned int s_ptPadVsyncs;  // the retrace count at the last pad read
 static unsigned int s_ptDvdReads;   // disc reads ended since boot
 
